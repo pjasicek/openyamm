@@ -1,0 +1,42 @@
+# Kore intended views for D14 Midsummer: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d14
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d14_v1_lamp_room
+  position:
+  - 320
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.2618
+- name: d14_v2_calendar_hall
+  position:
+  - 5504
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1745
+- name: d14_v3_ice_wall_bursts
+  position:
+  - 6912
+  - 4352
+  - 0
+  yaw: 3.1416
+  pitch: 0.0698
+- name: d14_v4_the_bridge
+  position:
+  - 10432
+  - -1792
+  - 0
+  yaw: 0.0000
+  pitch: 0.1745
+- name: d14_v5_both_decks_from_the_bridge
+  position:
+  - 13056
+  - -2624
+  - 0
+  yaw: 4.7124
+  pitch: -0.3491

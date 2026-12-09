@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise object edit. Recolor image 1, the transparent 1536x2048 guide. Lock its alpha and all internal geometry; absolutely preserve the position, scale and contour of every render. Three columns, four rows, 512px square cells. Row 1 front back left; row 2 right top blank. Rows 3 and 4 repeat exactly these positions for material masks. Keep every transparent pixel including gaps and blank cells. In the top half alone paint the unlit base colors of this folded Wayfarer's Cape, matching the coarse worn warm brown cloth, lighter crude woven patch and stitches, textile cords and simple dull round metal clasp of image 2 with palette of image 3. No new folds or details outside the mesh. No illumination, highlights, cast shadows, AO or reflections. In the bottom half fill each guide silhouette with totally flat pure blue #0000FF for ALL cloth including patches, thread and cords, and pure red #FF0000 for every visible metal clasp pixel only. Pure black for gems/glass and pure green for leather/fur only if present. No internal blended colors, gradients, outlines or texture in masks. Background fully transparent. No text or grid lines. Maintain all four rows at exact guide positions with the original breathing space.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "d3ef26f74cef7f2bf673232dd16e7238c3732f9172e10e625b84db5d5d347256"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "c1a3500fb8bbe2c9137d78ffdc4712135278c65af47518586279a6db3ed60d01"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "d726e15b56a07573e17f272df82ce59dac7f2265c29c941a2f0cbad08ed25307"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579d-5485-7bd1-91b1-b9390ae77302/exec-b7709a87-f887-482b-a3e4-be0f2581dbde.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

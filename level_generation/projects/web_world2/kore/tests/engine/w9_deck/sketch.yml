@@ -1,0 +1,55 @@
+format: 0
+grid: 512
+map_cells: 160
+notes: "Lane E's W-9 fixture deck (Kore K-15), from Studio's odm_v2_vale: a glass pane (thin) and a stone block that break, a box that runs an event. Cells [x, y], x east, y south, 0 to 160."
+frame:
+  playable: [24, 24, 112, 112]
+  rim:
+    - {side: north, form: ridge, height: [2200, 3400], floor: 1400, roughness: 100}
+    - {side: west, form: ridge, height: [2000, 3000], floor: 1200, roughness: 100}
+    - {side: south, form: level, height: 640, meet: 4}
+    - {side: east, form: ridge, height: [1800, 2800], floor: 1000, roughness: 100}
+heights:
+  bands:
+    - {band: band:vale, polygon: [[0, 0], [160, 0], [160, 160], [0, 160]]}
+    - {band: band:hills, polygon: [[100, 30], [136, 30], [136, 60], [100, 60]]}
+water:
+  bodies:
+    - {id: water:lake, level: 576, polygon: [[50, 100], [70, 98], [76, 112], [62, 122], [48, 116]]}
+roads:
+  - {link: link:east_road, line: [[48, 48], [80, 48], [120, 80], [160, 80]]}
+districts:
+  - space: town:vale
+    polygon: [[36, 36], [64, 36], [64, 64], [36, 64]]
+    plots:
+      - {building: building:home, index: 1, at: [40, 40], facing: s, house: 904, title: Home}
+      - {building: building:home, index: 2, at: [46, 40], facing: s}
+      - {building: building:home, index: 3, at: [40, 50], facing: e}
+points:
+  - {id: entrance:start, at: [50, 56], facing: n}
+areas:
+  - {id: pop:wolves, slot: 1, circle: {at: [110, 110], r: 3}}
+structures:
+  - {id: thing:far_tower, kind: obelisk, at: [150, 150], height: 1600, sides: 8, title: A tower past the classic frame}
+  - {id: thing:near_tower, kind: obelisk, at: [130, 130], height: 800, title: A tower inside the square}
+  - id: thing:w9_pane
+    kind: platform
+    at: [52, 62]
+    size: [512, 32]
+    height: 384
+    title: Fixture pane
+    destructible: {hp: 30, material: glass, thin: true, description: A thin pane that casts no baked shadow., on_destroyed: evt:pane_broken, on_damaged: evt:pane_hit}
+  - id: thing:w9_block
+    kind: platform
+    at: [58, 62]
+    size: [512, 512]
+    height: 768
+    title: Fixture block
+    destructible: {hp: 60, description: Its shade leaves with it., on_destroyed: evt:block_broken}
+trigger_volumes:
+  - {id: volume:north_walk, at: [50, 50], size: [1024, 1024, 512], event: evt:volume_walk}
+events:
+  - {id: evt:pane_broken, trigger: called, lua: "evt.SetGlobalVar('kw9_pane_broken', evt.GetGlobalVar('kw9_pane_broken', 0) + 1)"}
+  - {id: evt:pane_hit, trigger: called, lua: "evt.SetGlobalVar('kw9_pane_hit', evt.GetGlobalVar('kw9_pane_hit', 0) + 1)"}
+  - {id: evt:block_broken, trigger: called, lua: "evt.SetGlobalVar('kw9_block_broken', evt.GetGlobalVar('kw9_block_broken', 0) + 1)"}
+  - {id: evt:volume_walk, trigger: called, lua: "evt.SetGlobalVar('kw9_volume', evt.GetGlobalVar('kw9_volume', 0) + 1)"}

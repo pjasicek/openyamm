@@ -1,0 +1,17 @@
+# Gold and food too wide for their parts of the plate: shrunk, then shortened (1.20M), never over the time.
+output_dir: captures
+exit: true
+steps:
+  - wait: 2
+  - pointer_move: [800, 450]
+  - console: gold set 200581
+  - wait: 0.6
+  - capture: gold_200k
+  - console: gold set 1200581
+  - console: food set 1200
+  - wait: 0.6
+  - capture: gold_1m
+  - console: gold set 150000000
+  - console: food set 99999
+  - wait: 0.6
+  - capture: gold_150m

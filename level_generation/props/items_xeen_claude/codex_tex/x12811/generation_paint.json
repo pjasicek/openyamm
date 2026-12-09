@@ -1,0 +1,23 @@
+{
+  "prompt": "Precisely recolor the grey render sheet paint_mask_guide.png in place. Lock its alpha channel and every object's pixel position, exact geometry and gaps. Portrait 1536x2048 (3:4), 3 columns by 4 rows, equal square tiles. Rows 1 and 2: paint unlit albedo only. Aether silver ring, ornate engraved scrolls with fine warm metal edging holding large violet-blue faceted crystal and small blue gems. Use design_reference.png for facets, engravings and inner swirls; icon_x8.png for colors only. Stay within the existing grey pixels. Row 1 front, back, left; row 2 right, top, empty. Preserve each unusual orthographic projection and original scale. Rows 3 and 4: same views repeated precisely 50% canvas height lower with absolutely flat two-color material IDs. Every visible metal pixel pure #FF0000. Every gem/crystal/glass/enamel pixel opaque pure #000000. No outlines, gradients, texture, antialiased color blends or shading in mask. All openings and all background alpha zero. Row 4 rightmost tile empty. No text, grid, shadows, lighting, AO, hot highlights, reflections, glow halo, sparkles or ground. Corrective pass: trace the guide's alpha precisely, particularly the open spaces in the metal framework. Generate crisp isolated cutouts on perfectly clear alpha, including all space between and around the lower red masks. Avoid all scattered paint or red speckling outside the objects. Keep the two-color masks solid and perfectly clean.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "d51fe8e4c788ebcb2d8a2cf49141fa4acb2a8551f3058ead90baec44b224a35d"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "db5633ff2f0e1ad16e917c948642fd78a18a74111cfad1131f6e6603d39cece1"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "c0373a30ffbc092c50a9b6c0c6ebfa109387412eb647f559a08898e2c2fbbe57"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a0-7b30-7671-9f78-a289da0160e7/exec-78b04bb4-d948-4bf1-83e5-b41737f8cda5.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

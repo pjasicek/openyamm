@@ -1,0 +1,23 @@
+{
+  "prompt": "Recolor paint_mask_guide.png in place. Keep its exact 1536x2048 transparent canvas, alpha and orthographic projections. The other two images are detail and color swatches only. Four rows of 512px square cells. Preserve the huge transparent margins. Top half: five painted islands at their existing pixels. At y256 in row one: two tiny end views then one horizontal baton with chain on left. At y768 in row two: one horizontal baton chain on right then paired splayed vertical batons chain at top, then empty. Paint unlit black lacquer wood with sinuous inlaid gold dragons, ornate gold collars with green gemstone insets, green gemstone terminals, gold chain. Scale scrollwork and facet designs from reference. No highlights, reflections, lighting, shadows, outlines, labels, or background. Bottom half repeats upper silhouettes translated down precisely 1024 pixels. Fill identical individual material regions in hard solid ID colors: yellow #FFFF00 lacquered wood, red #FF0000 all gold including inlaid dragons and chain and caps, black #000000 all gems; blue #0000FF only for cloth/hair if present. No shading or intermediate shades anywhere in bottom half. Keep every chain hole and gap transparent. Do not enlarge or move objects. Bottom right cell empty. Correction: lock the original guide's alpha channel in both halves. Clear all overspray and all color between handles and inside openings. Trace the gold dragon shapes in pure red on each yellow shaft in the lower half at exactly the corresponding painted positions. Copy actual opaque alpha for the black gems. All visible surfaces must be opaque.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "41e3df45b959d1ed11f6600b57195dbee0d43fa8db41ad0779e9ae84fa810942"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "4166235bb95bca810a5cf0ee0a24bcc8be9a2734e953f1ea715fb6f3c575dc96"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "298df918f5fee0aa9ece9074935d13a12e35150340d299b5b5296d211b37e81e"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a5-4e32-79f2-9f63-21782f7b8813/exec-9d6e6872-edb9-43d7-93f7-452049a0b5cc.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

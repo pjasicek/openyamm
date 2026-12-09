@@ -62,6 +62,23 @@ HUD code (any file)                GameplayUiRuntime                      bgfx, 
 That is all a HUD author has to know. The draw list, the palette redirection and the flush are inside
 `GameplayUiRuntime`; no HUD file refers to them.
 
+## HUD size
+
+Interface settings resize the gameplay HUD: **HUD size** (`gameplay.hud_size`, 50–150 %) and three groups that
+follow it until the player sizes them, **Party bar**, **Top bar** and **Minimap** (`party_bar_size`, `top_bar_size`,
+`minimap_size`: a percentage, or `global` to follow). A group with its own size ignores the HUD size; the two never
+multiply. The group's factor multiplies an element's window-fit scale (after its `scale` limits) in
+`GameplayHudCommon::resolveHudLayoutElement`, so drawing, hit-testing, gamepad targets and the touch groups' lift
+all follow it.
+
+- A top-level element of `gameplay.yml` (or `touch_controls.yml`, which redefines some) joins a group with
+  `scale_group: party_bar | top_bar | minimap | hud`; children inherit it. `hud` follows the HUD size only (the
+  combat log panel, the turn dock). Elements without a group (the fullscreen screens' `OutdoorBasebar`, the touch
+  buttons) keep their size.
+- A new HUD element takes its group's size by being in the group. Size it from its resolved rect's `scale`, never
+  from `height / 480`; where it is placed against an element of another group, measure each part at its own
+  group's scale (the solo HUD's minimap drop under the top bar does).
+
 ## Facts that are costly to work out
 
 The Web of Worlds chart reads planet counters, beacon availability and purge progress together. Its open overlay

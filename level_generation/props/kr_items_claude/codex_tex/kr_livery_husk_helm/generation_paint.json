@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise object edit. Image 1 paint_mask_guide.png is the edit target. Image 2 design_reference.png and image 3 icon_x8.png are appearance references only. Lock guide alpha pixel for pixel. Preserve its 3:4 portrait composition and all ten silhouettes. Apply the following art brief:\n# Seed-husk Helm: paint + material mask view atlas\n\nScope: image generation only. Write ONLY into `level_generation/props/kr_items_claude/codex_tex/kr_livery_husk_helm/`. Do not edit any other file, do not run builds.\n\nInputs (attached):\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Seed-husk Helm: a round helm of ivory-gold enamel plates like a seed husk with a pointed bud finial on top, a bark-brown faceplate with a narrow visor slit, wings of pink and green leaves on both sides, turquoise studs, moss on the rim; it stands upright. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure green #00FF00: every leather part (straps, padding, hide, suede) and fur\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Seed-husk Helm: a round helm of ivory-gold enamel plates like a seed husk with a pointed bud finial on top, a bark-brown faceplate with a narrow visor slit, wings of pink and green leaves on both sides, turquoise studs, moss on the rim; it stands upright\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n\nCorrection: The entire area outside the exact original guide silhouettes MUST be fully clear alpha 0, including empty cells, gaps and all space around the objects. Hard isolated decals. No cloudy semitransparent fill, shadows, bloom or soft fringe. Mask interiors use exact digital palette values only, with no relief or color variation. Trace the base guide at the same coordinates.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "042427dd6e47be35182e1179a95fd2b22d610432bfd0937298c964100dfd1972"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "655ddc3b2a4b419e418e10e5d3946377eae37fd228fc09222bfeeb2c6da47e94"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "8db32f398b6e518a1f73886fb5dd549cb128fdee7442ede2fc23bfdca6741a2e"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24668-4e20-7092-baf4-95924ac6fef6/exec-89db2f9c-bf8e-41af-9bd6-59a9b469eadd.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

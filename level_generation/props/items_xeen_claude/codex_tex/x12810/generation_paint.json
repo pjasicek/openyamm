@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked alpha stencil. Preserve the full transparent 1536x2048 canvas, exact silhouettes, openings, positions, proportions and large transparent spaces. 3 columns x 4 rows in 512px square cells. Upper half: five orthographic projections of Malice painted with unlit base color following design_reference and icon_x8 (ignore magenta). Row 1: tiny end-on pommel, tiny opposite end-on, thin horizontal blade pointing left. Row 2: thin horizontal blade pointing right, broad view blade pointing up, empty. Match the dark steel curved blade, winding red sheen, black guard with bronze scrollwork, ruby gems and red cord grip over dark backing. No lighting, highlights, shadows, outline or text. Lower half repeat those EXACT guide shapes and positions offset vertically 1024 px but in perfectly flat material ID colors. Metal including red-sheened blade and all fittings = #FF0000. Cord = #0000FF. Leather = #00FF00. Matte nonmetal solids = #FFFF00. Gemstones = #000000 opaque. Only these exact RGB values inside bottom-half objects, no shading, blended pixels or outlines. Empty cells stay transparent. Never expand any view or redesign geometry.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "5a0879a1a44b00523750fef1bbd728658b90da4aa2dfae51e4ff4b2e3e3add1c"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "0825236e115a431365d08e41be232c61d00303cb35a5232cac93025f02fa734d"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "27e469b2d38f09c555aa4101b102c4d0f5df0a59640cb4b4a1d51d830bb1323f"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a4-35b3-7c80-b024-7120f94324f3/exec-5cc8f1d5-e908-4e6c-b477-f8d73649553f.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

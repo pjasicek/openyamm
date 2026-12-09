@@ -1,0 +1,376 @@
+actors:
+- descriptor: hes_ward_turret
+  model: worlds/hesper/models/hes_ward_turret_actor.glb
+  scale: 100
+  yaw_offset: -1.570796327
+  animation:
+    run: Standing
+    sockets:
+      muzzle: Socket_Muzzle
+    events:
+      attack_melee:
+        impact: 0.167
+      attack_ranged:
+        impact: 0.167
+        release: muzzle
+    look:
+      target: combat
+      nodes:
+      - B_Barrel
+      max_yaw_degrees: 8
+      max_pitch_degrees: 30
+      min_pitch_degrees: -35
+      hold_clip: Attack
+    stride_length: 1.0
+    upper_body_root: B_Root
+  clips:
+    standing: Standing
+    walking: Standing
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Standing
+- descriptor: hes_drone A
+  model: worlds/hesper/models/hes_drone.glb
+  skin: hdr_a
+  scale: 100
+  yaw_offset: -1.570796327
+  animation:
+    cast: Attack
+    run: Running
+    stride_length: 2.5
+    run_stride_length: 3.5
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Body
+    sockets:
+      muzzle: Socket_Muzzle
+    events:
+      attack_melee:
+        impact: 0.292
+      attack_ranged:
+        impact: 0.292
+        release: muzzle
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+- descriptor: hes_drone B
+  model: worlds/hesper/models/hes_drone.glb
+  skin: hdr_b
+  scale: 100
+  yaw_offset: -1.570796327
+  animation:
+    cast: Attack
+    run: Running
+    stride_length: 2.5
+    run_stride_length: 3.5
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Body
+    sockets:
+      muzzle: Socket_Muzzle
+      muzzle2: Socket_Muzzle2
+    events:
+      attack_melee:
+        impact: 0.292
+      attack_ranged:
+        impact: 0.292
+        glow:
+        - muzzle
+        - muzzle2
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/hesper/models/hes_drone_twin_emitter.glb
+    node: GearEmitter
+  - model: worlds/hesper/models/hes_drone_twin_emitter_glow.glb
+    node: GearEmitterGlow
+- descriptor: hes_trooper A
+  model: worlds/hesper/models/hes_kreegan_trooper.glb
+  skin: hkr_a
+  scale: 104.8623316
+  yaw_offset: -1.570796327
+  animation:
+    run: Carbine_Running
+    stride_length: 1.217
+    run_stride_length: 2.946
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    sockets:
+      muzzle: Socket_Muzzle
+    events:
+      attack_melee:
+        impact: 0.367
+      attack_ranged:
+        impact: 0.367
+        release: muzzle
+  clips:
+    standing: Carbine_Standing
+    walking: Carbine_Walking
+    attack_melee: Carbine_Attack
+    attack_ranged: Carbine_Attack
+    hit: Carbine_Hit
+    dying: Carbine_Death
+    dead: Carbine_Dead
+    fidget: Carbine_Fidget
+  attachments:
+  - model: worlds/hesper/models/hes_kreegan_crest.glb
+    node: B_Head
+  - model: worlds/hesper/models/hes_kreegan_pauldron_l.glb
+    node: B_L_Pauldron
+  - model: worlds/hesper/models/hes_kreegan_spikes_l.glb
+    node: B_L_Spikes
+  - model: worlds/hesper/models/hes_kreegan_pauldron_r.glb
+    node: B_R_Pauldron
+  - model: worlds/hesper/models/hes_kreegan_spikes_r.glb
+    node: B_R_Spikes
+  - model: worlds/hesper/models/hes_kreegan_buckler.glb
+    node: B_L_Buckler
+  - model: worlds/hesper/models/hes_kreegan_carbine.glb
+    node: Rifle
+- descriptor: hes_drudge B
+  model: worlds/hesper/models/hes_drudge.glb
+  scale: 120.59168134
+  yaw_offset: -1.570796327
+  animation:
+    run: Drudge_Running
+    stride_length: 1.2469
+    run_stride_length: 1.1026
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 30
+      max_pitch_degrees: 15
+    events:
+      attack_melee:
+        impact: 0.5
+  clips:
+    standing: Demon_Standing
+    walking: Drudge_Walking
+    attack_melee: Demon_Attack
+    attack_ranged: Demon_Attack
+    hit: Demon_Hit
+    dying: Drudge_Death
+    dead: Drudge_Dead
+    fidget: Demon_Fidget
+  skin: hsd_b
+  attachments:
+  - model: worlds/hesper/models/hes_drudge_shoulder.glb
+    node: B_L_Pauldron
+- descriptor: hes_drudge C
+  model: worlds/hesper/models/hes_drudge.glb
+  scale: 136.32103108
+  yaw_offset: -1.570796327
+  animation:
+    run: Drudge_Running
+    stride_length: 1.2469
+    run_stride_length: 1.1026
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 30
+      max_pitch_degrees: 15
+    events:
+      attack_melee:
+        impact: 0.5
+  clips:
+    standing: Demon_Standing
+    walking: Drudge_Walking
+    attack_melee: Demon_Attack
+    attack_ranged: Demon_Attack
+    hit: Demon_Hit
+    dying: Drudge_Death
+    dead: Drudge_Dead
+    fidget: Demon_Fidget
+  skin: hsd_c
+  attachments:
+  - model: worlds/hesper/models/hes_drudge_shoulder.glb
+    node: B_L_Pauldron
+  - model: worlds/hesper/models/hes_drudge_slabs.glb
+    node: B_Spine2
+- descriptor: hes_drudge A
+  model: worlds/hesper/models/hes_drudge.glb
+  scale: 104.8623316
+  yaw_offset: -1.570796327
+  animation:
+    run: Drudge_Running
+    stride_length: 1.2469
+    run_stride_length: 1.1026
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 30
+      max_pitch_degrees: 15
+    events:
+      attack_melee:
+        impact: 0.5
+  clips:
+    standing: Demon_Standing
+    walking: Drudge_Walking
+    attack_melee: Demon_Attack
+    attack_ranged: Demon_Attack
+    hit: Demon_Hit
+    dying: Drudge_Death
+    dead: Drudge_Dead
+    fidget: Demon_Fidget
+  skin: hsd_a
+- descriptor: hes_trooper B
+  model: worlds/hesper/models/hes_kreegan_trooper.glb
+  skin: hkr_a
+  scale: 104.8623316
+  yaw_offset: -1.570796327
+  animation:
+    run: Carbine_Running
+    stride_length: 1.217
+    run_stride_length: 2.946
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    sockets:
+      muzzle: Socket_Muzzle
+    events:
+      attack_melee:
+        impact: 0.367
+      attack_ranged:
+        impact: 0.367
+        release: muzzle
+  clips:
+    standing: Carbine_Standing
+    walking: Carbine_Walking
+    attack_melee: Carbine_Attack
+    attack_ranged: Carbine_Attack
+    hit: Carbine_Hit
+    dying: Carbine_Death
+    dead: Carbine_Dead
+    fidget: Carbine_Fidget
+  attachments:
+  - model: worlds/hesper/models/hes_kreegan_crest.glb
+    node: B_Head
+  - model: worlds/hesper/models/hes_kreegan_pauldron_l.glb
+    node: B_L_Pauldron
+  - model: worlds/hesper/models/hes_kreegan_spikes_l.glb
+    node: B_L_Spikes
+  - model: worlds/hesper/models/hes_kreegan_pauldron_r.glb
+    node: B_R_Pauldron
+  - model: worlds/hesper/models/hes_kreegan_spikes_r.glb
+    node: B_R_Spikes
+  - model: worlds/hesper/models/hes_kreegan_buckler.glb
+    node: B_L_Buckler
+  - model: worlds/hesper/models/hes_kreegan_carbine.glb
+    node: Rifle
+- descriptor: hes_drone C
+  model: worlds/hesper/models/hes_drone.glb
+  skin: hdr_c
+  scale: 110
+  yaw_offset: -1.570796327
+  animation:
+    cast: Attack
+    run: Running
+    stride_length: 2.5
+    run_stride_length: 3.5
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Body
+    sockets:
+      muzzle: Socket_Muzzle
+    events:
+      attack_melee:
+        impact: 0.292
+      attack_ranged:
+        impact: 0.292
+        release: muzzle
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/hesper/models/hes_drone_shield_ring.glb
+    node: GearRing
+  - model: worlds/hesper/models/hes_drone_shield_ring_glow.glb
+    node: GearRingGlow
+- descriptor: hes_trooper C
+  model: worlds/hesper/models/hes_kreegan_trooper.glb
+  skin: hkr_c
+  scale: 115.3485648
+  yaw_offset: -1.570796327
+  animation:
+    run: Carbine_Running
+    stride_length: 1.217
+    run_stride_length: 2.946
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    sockets:
+      muzzle: Socket_Muzzle
+    events:
+      attack_melee:
+        impact: 0.367
+      attack_ranged:
+        impact: 0.367
+        release: muzzle
+  clips:
+    standing: Carbine_Standing
+    walking: Carbine_Walking
+    attack_melee: Carbine_Attack
+    attack_ranged: Carbine_Attack
+    hit: Carbine_Hit
+    dying: Carbine_Death
+    dead: Carbine_Dead
+    fidget: Carbine_Fidget
+  attachments:
+  - model: worlds/hesper/models/hes_kreegan_crest.glb
+    node: B_Head
+  - model: worlds/hesper/models/hes_kreegan_pauldron_l.glb
+    node: B_L_Pauldron
+  - model: worlds/hesper/models/hes_kreegan_spikes_l.glb
+    node: B_L_Spikes
+  - model: worlds/hesper/models/hes_kreegan_pauldron_r.glb
+    node: B_R_Pauldron
+  - model: worlds/hesper/models/hes_kreegan_spikes_r.glb
+    node: B_R_Spikes
+  - model: worlds/hesper/models/hes_kreegan_buckler.glb
+    node: B_L_Buckler
+  - model: worlds/hesper/models/hes_kreegan_carbine.glb
+    node: Rifle

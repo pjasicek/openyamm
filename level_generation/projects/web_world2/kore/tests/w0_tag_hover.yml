@@ -1,0 +1,43 @@
+# Lane W (lane P's question, W_STATE.md): on the test room kr_w0.blv a fault tag with its hint ("Fault tag") answers
+# the hover where it stands before a breakable, and one with no hint and no event lets the hover through to the
+# breakable behind it (the engine skips such a decoration in hover picking). Each tag stands 300 east of a standing
+# point, facing it; a Thin Hedge Panel row (12570) stands 600 east of each point.
+id: kore.w0_tag_hover
+title: "Kore fault tags: a tag with a hint answers the hover; one with no hint lets it reach the breakable behind"
+world: kore
+mode: faithful
+tags: [kore, w0]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - spawn_actor: {monster_id: 12570, x: 600, y: -600, z: 0}
+  - spawn_actor: {monster_id: 12570, x: 600, y: 600, z: 0}
+  - advance_runtime: {seconds: 1}
+  - note: The tag with its hint (gen.py tag_hint, kr_fault_tag_stake160)
+  - set_pose: {map: kr_w0.blv, x: 0, y: -600, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        local text = hover()
+        log("hover before the hinted tag: " .. text)
+        if not text:find("Fault tag") then error("the hinted tag should answer the hover, got: " .. text) end
+  - note: The tag with no hint (maps/w0/binding.yml kr_w0_blank_tag, the same model)
+  - set_pose: {map: kr_w0.blv, x: 0, y: 600, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        local text = hover()
+        log("hover before the blank tag: " .. text)
+        if text:find("Fault tag") then error("a tag with no hint answered the hover") end
+        if not text:find("Thin Hedge Panel") then error("the hover did not reach the panel behind: " .. text) end
+  - note: Beside the hinted tag (aimed past it at its panel) the hover names the panel too
+  - set_pose: {map: kr_w0.blv, x: 0, y: -600, z: 0, yaw: 0.25, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        log("hover beside the hinted tag: " .. hover())

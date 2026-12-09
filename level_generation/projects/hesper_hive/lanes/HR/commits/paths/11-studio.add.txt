@@ -1,0 +1,6 @@
+openyamm-studio/core/OutdoorThings.h
+openyamm-studio/core/Project.cpp
+openyamm-studio/core/Project.h
+openyamm-studio/core/Service.cpp
+openyamm-studio/schema/objects.schema.json
+openyamm-studio/schema/rpc/contract/expected/tool_methods.json

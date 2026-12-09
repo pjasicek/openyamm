@@ -1,0 +1,58 @@
+# Lane W, lane E's batch 5 (chest `refill: false`, for the seed canisters: placement.yml `canisters`): on the test room
+# kr_w0.blv, a seed canister (event 8, objects.yml `refill: false`, an Ironwood nut) and a loot canister (event 9, a
+# Skyseed) are both emptied, kept so through a save and a load, then the map refills (672 days away: its variables
+# reset): the seed canister stays empty, the loot canister holds its Skyseed again.
+id: kore.w2_canister_refill
+title: "Kore canisters: a seed canister keeps what the party left through a refill; a loot canister refills"
+world: kore
+mode: faithful
+tags: [kore, w0, batch5]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+          - {name: Bo, class: Cleric, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - set_pose: {map: kr_w0.blv, x: 0, y: -800, z: 0, yaw: -1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        if item_count(13001) ~= 0 or item_count(13002) ~= 0 then error("the party starts with no seed") end
+        loot_chest(8); wait(1); while held() ~= 0 do stow() end; close(); wait(0.3)
+        loot_chest(9); wait(1); while held() ~= 0 do stow() end; close(); wait(0.3)
+        if item_count(13001) ~= 1 then error("the seed canister gave its Ironwood nut: " .. item_count(13001)) end
+        if item_count(13002) ~= 1 then error("the loot canister gave its Skyseed: " .. item_count(13002)) end
+        log("W2 canisters looted: nut " .. item_count(13001) .. ", skyseed " .. item_count(13002))
+  - lua_event:
+      world_common: true
+      source: |
+        evt.SetMapVar("kr_w0_marker", 1)
+  - save_game: {name: w2_canister}
+  - load_game: {name: w2_canister}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        loot_chest(8); wait(1); while held() ~= 0 do stow() end; close(); wait(0.3)
+        loot_chest(9); wait(1); while held() ~= 0 do stow() end; close(); wait(0.3)
+        if item_count(13001) ~= 1 or item_count(13002) ~= 1 then
+          error("both canisters stay empty after the load: nut " .. item_count(13001) .. ", skyseed " .. item_count(13002))
+        end
+  # A refill: away to another Kore map past the 672 days, and back.
+  - set_pose: {map: kr_p0.blv, x: -512, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - advance_game_time: {days: 673}
+  - set_pose: {map: kr_w0.blv, x: 0, y: -800, z: 0, yaw: -1.5708, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("kr_w0_marker", 0) == 0, "the map refilled (its variables reset)")
+  - play_lua:
+      source: |
+        loot_chest(8); wait(1); while held() ~= 0 do stow() end; close(); wait(0.3)
+        if item_count(13001) ~= 1 then error("the seed canister came back after the refill: nut " .. item_count(13001)) end
+        loot_chest(9); wait(1); while held() ~= 0 do stow() end; close(); wait(0.3)
+        if item_count(13002) ~= 2 then error("the loot canister refilled: skyseed " .. item_count(13002)) end
+        log("W2 canisters after the refill: nut " .. item_count(13001) .. " (kept empty), skyseed " .. item_count(13002) .. " (refilled)")

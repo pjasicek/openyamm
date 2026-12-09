@@ -1,0 +1,5 @@
+Saved all five Sower references as transparent 1024×1024 PNGs. The built-in image generator produced the paint, and each finished silhouette matches its clay guide pixel-for-pixel at 50% alpha. The right profile took one corrective generation to restore the missing leg.
+
+[Review the five views beside their clay guides](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_sower_claude/references_hd/selected_views_review.png) · [Open the reference folder](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_sower_claude/references_hd) · [Prompts, hashes, and selection records](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_sower_claude/references_hd/generation_runs.json)
+
+The checks cover the 2D references. Cross-view texture continuity on the 3D mesh remains unverified.

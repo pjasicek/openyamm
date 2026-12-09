@@ -1,0 +1,16 @@
+# Lane E, E-4 (Kore): the shared AI's MM9 flier loop (`mm9_ai: {archetype: flier}`) on a row that is not MM9's, on an
+# outdoor map: Kore's Pruner A (12010) on the proof field kr_p1.odm (the Kore root), its map actors cleared, the party at
+# the map's start on the terrace, the Pruner 1,600 to the east and 300 up. Decisions traced.
+name: kore_e4_pruner
+world: kore
+map: kr_p1.odm
+party:
+  position: [-30720, 5632, 2816]
+  yaw_degrees: 0
+  pitch_degrees: 8
+  invulnerable: true
+trace: true
+monsters:
+  - monster_id: 12010
+    position: [-29120, 5632, 3116]
+    yaw_degrees: 180

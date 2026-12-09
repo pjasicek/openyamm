@@ -1,0 +1,24 @@
+# Kore's flake looks (lane T). First version, 2026-12-05 (T0-2). Lane W's build merges this `flakes` section into
+# Kore's worlds/kore/rendering/weather/weather.yml beside the maps' entries it writes from outdoor.yml and
+# environment.yml (`always: ash`, `ash_look: <name>`, `peak`). Schema: engine/rendering/weather/weather.yml's
+# `flakes` (game/outdoor/WeatherModel.cpp): colour linear before the sky light, fall speed in units a second, size
+# (flake radius) and alpha for the [near, far] layers, sway and sway rate, haze none (petals and leaves do not
+# thicken the air). A world may not change `snow` or `ash` themselves, so every look has its own name.
+#
+# Discs, not textured petals: the snow shader draws soft round flakes (W-4: if discs do not read as petals, a
+# textured flake is lane E's small shader item).
+version: 1
+flakes:
+  # Firstleaf until the year turns (121060): pale pink petals, slow, swaying wide; peak 0.35 in the map's entry.
+  kr_petals: {color: [1.05, 0.62, 0.7], fall_speed: 26, size: [2.6, 4.2], alpha: [0.9, 0.7], sway: 70,
+              sway_rate: 0.45, haze: none}
+  # Lastleaf until the year turns: amber and red leaves, a little faster, tumbling; peak 0.3. Seen on kr_p1 under
+  # Lastleaf's theme (2026-12-05, output/kore/review/T/w3_sap_leaves_r1.jpg): the right colour but specks beside
+  # last_v1's leaves, so a quarter larger (was [3.0, 4.8]).
+  kr_leaves: {color: [0.95, 0.42, 0.14], fall_speed: 40, size: [3.8, 6.0], alpha: [0.95, 0.75], sway: 60,
+              sway_rate: 0.7, haze: none}
+  # Frozen air in a hard wind, for an outdoor test of the Rind's snow only (an open-sky BLV takes the engine's snow,
+  # so kr_rind.blv never uses it). Not a deck's weather: kr_p1.odm, the proof of Firstleaf, takes kr_petals as
+  # Firstleaf does; the Fall's snow is lane P's column shell. No haze (2026-12-05: its haze greyed all of kr_p1).
+  kr_air_snow: {color: [1.15, 1.2, 1.28], fall_speed: 170, size: [2.4, 4.6], alpha: [0.85, 0.65], sway: 20,
+                sway_rate: 1.6, haze: none}

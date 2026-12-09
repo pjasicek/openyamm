@@ -1,0 +1,6 @@
+devdocs/WORLD_DECORATION_CONTRIBUTIONS.md	whole
+game/indoor/IndoorBakeSceneExport.cpp	whole
+game/maps/MapAssetLoader.cpp	whole
+game/tables/LiquidTable.cpp	whole
+game/tables/LiquidTable.h	whole
+tests/GameplayRuleRegressionTests.cpp	hesper-hunks

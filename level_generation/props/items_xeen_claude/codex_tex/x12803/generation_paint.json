@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit image 1 (paint_mask_guide.png) as a locked alpha stencil. Output a transparent 1536x2048 portrait atlas. Keep its exact three-column four-row 512px grid, all ten existing silhouettes precisely registered to the source with the same footprint and every transparent gap. Only recolour the existing grey pixels. Images 2 and 3 supply the approved design and game colours. Upper two rows: unlit Hexweave folded cloak, deep purple cloth, burgundy lining, silver arcane scrollwork and crescent moons, faceted violet gem in silver clasp, purple tassels. Scale detail to each orthographic view; keep cloth folds, clasp positions and proportions of guide. No cast shadows, AO, hot highlights, outlines, glows, text or ground. Lower two rows: exactly repeat same five shapes but flat categorical material IDs ONLY. Pure #0000FF cloth, lining, cords, ribbons and hair; pure #FF0000 metal including silver settings; pure opaque #000000 gems, glass, enamel; pure #00FF00 leather/fur where present. No shading, texture or blended colours in mask. Object edges, framing, position and orientation fixed in every cell. Last column of rows 2 and 4 entirely transparent. Preserve all surrounding transparency.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "7fef2cac482133f3224907ff574ed12f3f67f408a378be7b68217f201c7f1131"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "f911ab19f7e3afc4b19d47e8cd813ff9b12028d5559c2b9b1930c80184d0c232"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "3003b0551a1f8f95891a30429c67fb51f187bd4650cfbd0946f9332b793e4c45"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a0-6fcf-7562-96ba-c68857eaa3b2/exec-45f041eb-0aea-4bfc-97dc-e38c9b1ef7b8.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,5 @@
+Generated all five Arborist references with the built-in image tool and saved them in the [requested folder](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_arborist_claude/references_hd). Each PNG is 1024×1536 with a transparent background and the whole figure inside the frame.
+
+I flipped the three-quarter master horizontally to match the requested camera side, then used that saved master for the other four views. In the strict profiles, the far limbs overlap the near ones, so finger counts are clearest in the front view.
+
+[Side-by-side review with the concept](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_arborist_claude/references_hd/selected_views_review.png) · [Generation prompts, hashes and selection records](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_arborist_claude/references_hd/generation_runs.json)

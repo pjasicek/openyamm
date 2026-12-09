@@ -1,0 +1,13 @@
+Sources for 3.6: MM6-MM8 decoration GLBs, the ice ground layer, MM7 hkm3elw surface maps
+
+The accepted sources of runtime files already in the main repository:
+- engine/models: the 14 MM6 and MM8 decoration models re-exported on 2026-11-23 (braziers, campfire, candle,
+  cauldrons, flambeaux, fountain, log fire, sconces, candlestick; their cooks were committed in 3.2) and the three
+  MM7 decorations mm7_deco_7dec12, mm7_deco_7dec41 and mm7_deco_haybale2 (cooked models in 3.0's Xeen assets).
+- engine/terrain_materials/ice: the packed frozen-lake layer of Xeen's X5 (D-6.3; ambientCG Ice003, CC0, recorded
+  in sources.yml; the raw download stays local by the folder's .gitignore). Its cooked layers are in the main
+  repository since 3.0.
+- worlds/mm7/surface_materials: hkm3elw's height and mask maps and its textures.yml row (wrap ''), the sources of
+  surface_materials_x4/hkm3elw_{d,n}.oytex.
+
+Changelog: none

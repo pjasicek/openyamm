@@ -1,0 +1,61 @@
+# Lane W, wave 1 (baseline/combat/abilities.md section 5): on the test room kr_w0.blv a Mister (12040) mends the most
+# damaged Gardener near it by 6 % every 5 s (mister.lua asks the map Lua, kore_things.lua Kore.healPass), and a Snap
+# Pod (12033) leaves after 45 s (snap_pod.lua).
+id: kore.w0_scripts
+title: "Kore actor scripts: the Mister's mending, the Snap Pod's 45 seconds"
+world: kore
+mode: faithful
+tags: [kore, w0]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - spawn_actor: {monster_id: 12010, x: -1500, y: 0, z: 0}
+  - spawn_actor: {monster_id: 12040, x: -1300, y: 0, z: 0}
+  - spawn_actor: {monster_id: 12033, x: 1500, y: 700, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local function find(id)
+            local index = 0
+            while evt.GetMapActorMonsterId(index) ~= nil do
+                if evt.GetMapActorMonsterId(index) == id then return index end
+                index = index + 1
+            end
+        end
+        local pruner = find(12010)
+        local mister = find(12040)
+        assert(pruner ~= nil and mister ~= nil, "the Pruner and the Mister stand")
+        -- The Mister keeps its missile range while the Pruner runs into the party (2026-12-05 diagnostic: they drew
+        -- more than 1,024 apart), so both are held 300 apart: this tests the mending, not the AI's spacing.
+        evt.SetActorImmobile(pruner, true)
+        evt.SetActorImmobile(mister, true)
+        local px, py, pz = evt.GetMapActorPosition(pruner)
+        evt.SetMapActorPosition(mister, px + 300, py, pz)
+        evt.SetGlobalVar("kr_test_mister", mister)
+        local hp, maxHp = evt.GetMapActorHp(pruner)
+        evt.SetMapActorHp(pruner, maxHp // 2)
+        evt.SetGlobalVar("kr_test_pruner", pruner)
+        evt.SetGlobalVar("kr_test_pruner_hp", maxHp // 2)
+  - advance_runtime: {seconds: 11}
+  - lua_event:
+      world_common: true
+      source: |
+        local pruner = evt.GetGlobalVar("kr_test_pruner", -1)
+        local mister = evt.GetGlobalVar("kr_test_mister", -1)
+        local hp, maxHp = evt.GetMapActorHp(pruner)
+        local px, py = evt.GetMapActorPosition(pruner)
+        local mx, my = evt.GetMapActorPosition(mister)
+        local apart = math.floor(math.sqrt((px - mx) ^ 2 + (py - my) ^ 2))
+        print("W0 mister " .. tostring(hp) .. " / " .. tostring(maxHp) .. ", " .. apart .. " apart")
+        assert(hp > evt.GetGlobalVar("kr_test_pruner_hp", 0), "the Mister mended the Pruner: " .. tostring(hp)
+               .. " (" .. apart .. " apart)")
+  - note: "The test room has no scene actors: the spawned Pruner, Mister and Snap Pod are actors 0, 1 and 2"
+  - assert: {actor_visible: {actor_index: 2, hidden: false}}
+  - advance_runtime: {seconds: 40}
+  - assert: {actor_visible: {actor_index: 2, hidden: true}}

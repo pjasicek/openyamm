@@ -1,0 +1,284 @@
+# Lane P (level_generation/projects/web_world2/kore/lanes/P.md): set pieces (route B), the First Tree's crown and the
+# deck miniatures. Kore's build.py (lane W) merges this into worlds/kore/models/decorations.yml and
+# indoor_decorations.yml and gives each row its number (decoration rows 5001-5999). Models are installed by
+# tools/install_model.py --world kore (into output/kore/root until lane E's mount switch, plan rule 9).
+# Units: map units; origin at the bottom centre, front glTF +Z. A binding's `height` is the model's own height
+# extent times the scale wanted, so each row below says its scale. Hand-written by lane P until scripts/binding.py
+# takes over (wave 1).
+decorations: &decorations
+# --- The fault tag (K-25): one plate, four mounts, three scales. No light: the lamp is an emissive pulse of 2 s.
+# Hints empty (the orchestrator's ruling, 2026-12-05, after lane W's w0_tag_hover test): the hover passes the tag and
+# names the breakable behind it; the tag's look carries its meaning (K-25).
+- name: kr_fault_tag            # on a wall, panel, pane or prop, 1x: plate 96 x 128, its back on the surface
+  model: worlds/kore/models/kr_fault_tag.glb
+  height: 128
+  yaw: facing
+  row: {hint: '', radius: 0, height: 128}
+- name: kr_fault_tag_15         # the same at 1.5x (on a prop over 512 tall)
+  model: worlds/kore/models/kr_fault_tag.glb
+  height: 192
+  yaw: facing
+  row: {hint: '', radius: 0, height: 192}
+- name: kr_fault_tag_20         # the same at 2x
+  model: worlds/kore/models/kr_fault_tag.glb
+  height: 256
+  yaw: facing
+  row: {hint: '', radius: 0, height: 256}
+- name: kr_fault_tag_stake128   # on a stake 128 tall at a floor plate's or crust's corner; plate middle at 128
+  model: worlds/kore/models/kr_fault_tag_stake128.glb
+  height: 192
+  yaw: facing
+  row: {hint: '', radius: 0, height: 192}
+- name: kr_fault_tag_stake160   # on a stake 160 tall before a hedge panel; plate middle at 160
+  model: worlds/kore/models/kr_fault_tag_stake160.glb
+  height: 224
+  yaw: facing
+  row: {hint: '', radius: 0, height: 224}
+- name: kr_fault_tag_hung       # 64 under a hung thing (icicle, hive, pod, lamp): place it 192 under the hang point
+  model: worlds/kore/models/kr_fault_tag_hung.glb
+  height: 192
+  yaw: facing
+  row: {hint: '', radius: 0, height: 192}
+- name: kr_fault_tag_slab       # 2x, 96 under a ceiling slab's near edge: place it 352 under the slab
+  model: worlds/kore/models/kr_fault_tag_slab.glb
+  height: 352
+  yaw: facing
+  row: {hint: '', radius: 0, height: 352}
+# --- The Fall (plan 10.11, proof P11): the column under kr_fall_panel (a structure, kore_structures.py).
+- name: kr_snow_column          # 2,048 across, 7,680 tall: the panel's underside at 7,168 over the frost circle
+  model: worlds/kore/models/kr_snow_column.glb
+  height: 7680
+  yaw: random
+  row: {hint: Snow falling through the broken sky, radius: 0, height: 7680}
+# --- The First Tree's crown: a true-size box in wave 0 (the far-crown check); the model in wave 2.
+- name: kr_first_tree_crown     # 9,216 across, 3,840 to 6,400 over its origin (the trunk's foot on the hilltop)
+  model: worlds/kore/models/kr_first_tree_crown.glb
+  height: 2560
+  yaw: facing
+  row: {hint: The First Tree, radius: 0, height: 2560}
+# --- Deck miniatures (ENGINE_WORK.md W-3): self-lit, no collision, kept out of the room's light bake.
+# Kreegfall's heights by kore/tools/mini_deck.py (model 59,025 across and 10,668 tall at 1:1, its front glTF +Z
+# the deck's south: place it facing south). Unlit, no collision; keep it out of the room's light bake.
+- name: kr_mini_standin         # proofs P1 to P3 at 0.16 (P_INVENTORY.md 5): 9,444 across
+  model: worlds/kore/models/kr_mini_standin.glb
+  height: 1706.9
+  yaw: facing
+  row: {hint: '', radius: 0, height: 1707}
+- name: kr_mini_standin_view    # the same at 0.13, 7,673 across: fits kr_p0's view room (8,192, room 3)
+  model: worlds/kore/models/kr_mini_standin.glb
+  height: 1386.8
+  yaw: facing
+  row: {hint: '', radius: 0, height: 1387}
+- name: kr_mini_standin_court   # the same at 0.068, 4,014 across: fits under kr_p0's glass disc (4,096, room 2)
+  model: worlds/kore/models/kr_mini_standin.glb
+  height: 725.4
+  yaw: facing
+  row: {hint: '', radius: 0, height: 725}
+# --- wave 1 names (boxes until each model is installed; kr_structures_claude/wave1.py) ---
+- name: kr_gate_ring          # model 1920 x 596 x 1360: R00 room 1, on the Dock's pad: a ring 1,280 across on two stepped feet, its inner face a band of light; the opening along the model's Y: front toward the arrival (+x, gen.py facing 270)
+  model: worlds/kore/models/kr_gate_ring.glb
+  height: 1360
+  yaw: facing
+  collision: model
+  row: {hint: 'The Web''s gate ring', radius: 0, height: 1360, light: {radius: 640, color: [90, 140, 200]}}
+- name: kr_antenna_mast          # model 256 x 256 x 3072: R00 room 6: 24 masts 1,536 to 3,072 tall (rows _m 2,304 and _s 1,536 below)
+  model: worlds/kore/models/kr_antenna_mast.glb
+  height: 3072
+  yaw: facing
+  row: {hint: 'Antenna mast', radius: 96, height: 3072}
+- name: kr_antenna_mast_m          # model 192 x 192 x 2304: the mast at 0.75
+  model: worlds/kore/models/kr_antenna_mast_m.glb
+  height: 2304
+  yaw: facing
+  row: {hint: 'Antenna mast', radius: 72, height: 2304}
+- name: kr_antenna_mast_s          # model 128 x 128 x 1536: the mast at 0.5
+  model: worlds/kore/models/kr_antenna_mast_s.glb
+  height: 1536
+  yaw: facing
+  row: {hint: 'Antenna mast', radius: 48, height: 1536}
+- name: kr_radiator_fin          # model 2560 x 384 x 5120: R00 room 8: fins 5,120 tall glowing along their edges; the middle one frames D03's door at its foot (base 2,560 long and 384 thick after painting r03)
+  model: worlds/kore/models/kr_radiator_fin.glb
+  height: 5120
+  yaw: facing
+  collision: model
+  row: {hint: 'Radiator fin', radius: 0, height: 5120}
+- name: kr_radiator_fin_door          # model 2566 x 409 x 5120: R00 room 8: the middle fin, a round-headed tunnel 896 wide and 1,024 tall through its foot at x 0 to D03's door (lane D's wall face behind it); back face on the wall: front toward the room (gen.py facing 180)
+  model: worlds/kore/models/kr_radiator_fin_door.glb
+  height: 5120
+  yaw: facing
+  collision: model
+  row: {hint: 'Radiator fin', radius: 0, height: 5120}
+- name: kr_spill_arch          # model 1574 x 932 x 2673: R00 room 9: the frozen river, a wave of translucent ice across the 1,024-wide Spill canyon, a tunnel 1,024 wide and 1,280 tall through it at the canyon floor, its feet in the canyon walls; no collision
+  model: worlds/kore/models/kr_spill_arch.glb
+  height: 2673
+  yaw: facing
+  row: {hint: 'The frozen river', radius: 0, height: 2673}
+- name: kr_ice_shelf          # model 768 x 384 x 264: R00: ice shelf over a leak (8, 150 hit points, tag tied); hung from the ridge: origin at its bottom
+  model: worlds/kore/models/kr_ice_shelf.glb
+  height: 264
+  yaw: facing
+  collision: model
+  row: {hint: 'Ice shelf', radius: 0, height: 264}
+- name: kr_icicle          # model 96 x 96 x 320: R00 and D01: icicle (40 hit points, tag hung), hung at 640: origin at its tip, place it 320 under the hang point
+  model: worlds/kore/models/kr_icicle.glb
+  height: 320
+  yaw: facing
+  row: {hint: 'Icicle', radius: 0, height: 320}
+- name: kr_ice_blister          # model 768 x 768 x 320: R00 room 6: a dome of clear ice 768 across and 320 high with a Rime Walker inside (100 hit points)
+  model: worlds/kore/models/kr_ice_blister.glb
+  height: 320
+  yaw: facing
+  collision: model
+  row: {hint: 'Ice blister', radius: 0, height: 320}
+- name: kr_ice_case          # model 768 x 576 x 522: R00 room 7: the ice round loot canisters 6 and 7 (150 hit points), at 1.5x to case kr_canister at its 1.5x (rind_v5's lying canisters)
+  model: worlds/kore/models/kr_ice_case.glb
+  height: 522
+  yaw: facing
+  collision: model
+  row: {hint: 'Ice-cased canister', radius: 0, height: 522}
+- name: kr_pressure_tank          # model 256 x 256 x 256: D01 (lane D's request, 2026-12-05): a low domed frosted tank 256 across and 256 tall, a cyan gauge; four as cover
+  model: worlds/kore/models/kr_pressure_tank.glb
+  height: 256
+  yaw: facing
+  row: {hint: 'Pressure tank', radius: 112, height: 256}
+- name: kr_ice_spike          # model 192 x 192 x 768: D01's Pressure hall (lane D's request): a great clear spike hung from the rail, 768 long: origin at its tip, place it 768 under the hang point, tips at 960 (kr_icicle is the small one)
+  model: worlds/kore/models/kr_ice_spike.glb
+  height: 768
+  yaw: facing
+  row: {hint: 'Ice spike', radius: 0, height: 768}
+- name: kr_typebed_plate          # model 160 x 32 x 160: cradles.md 5: the type bed's brass plate on its post, for beds whose type tree is not planted
+  model: worlds/kore/models/kr_typebed_plate.glb
+  height: 160
+  yaw: facing
+  row: {hint: 'Type bed', radius: 0, height: 160}
+- name: kr_rail_pylon          # model 208 x 208 x 768: outdoor.yml monorail: a slender cream pylon 768 tall every two cells (first_v2), collides as a cylinder (radius 56)
+  model: worlds/kore/models/kr_rail_pylon.glb
+  height: 768
+  yaw: facing
+  row: {hint: 'Monorail pylon', radius: 56, height: 768}
+- name: kr_rail_beam          # model 1024 x 80 x 64: outdoor.yml monorail: the beam, 1,024 long, out of reach on the pylons (place its foot 768 up)
+  model: worlds/kore/models/kr_rail_beam.glb
+  height: 64
+  yaw: facing
+  row: {hint: 'Monorail', radius: 0, height: 64}
+- name: kr_signal_lamp          # model 111 x 111 x 640: a halt's signal lamp (p03, p05); a lamp carries a light (H-114)
+  model: worlds/kore/models/kr_signal_lamp.glb
+  height: 640
+  yaw: facing
+  row: {hint: 'Signal lamp', radius: 48, height: 640, light: {radius: 640, color: [120, 225, 255]}}
+- name: kr_beacon_lamp          # model 237 x 237 x 768: environment.yml beacons: unlit until the party first reaches its deck (Firstleaf beside the lift door, Lastleaf beside the Lock halt)
+  model: worlds/kore/models/kr_beacon_lamp.glb
+  height: 768
+  yaw: facing
+  row: {hint: 'Beacon lamp', radius: 96, height: 768}
+- name: kr_beacon_lamp_lit          # model 237 x 237 x 768: the lit row of the same mesh (SetSprite literal)
+  model: worlds/kore/models/kr_beacon_lamp_lit.glb
+  height: 768
+  yaw: facing
+  row: {hint: 'Beacon lamp', radius: 96, height: 768, light: {radius: 1024, color: [255, 214, 140]}}
+- name: kr_scan_emitter          # model 224 x 192 x 188: D01: scan-bar emitter (60 hit points, tag tied): a squat dome on the floor, its back flat on the wall, the lens 112 up (the scan bar's source)
+  model: worlds/kore/models/kr_scan_emitter.glb
+  height: 188
+  yaw: facing
+  row: {hint: 'Scan-bar emitter', radius: 0, height: 188}
+- name: kr_specimen_tube          # model 320 x 320 x 768: D02: twelve tubes on plinths 640 apart (40 hit points, tag pane), glass translucent
+  model: worlds/kore/models/kr_specimen_tube.glb
+  height: 768
+  yaw: facing
+  row: {hint: 'Specimen tube', radius: 128, height: 768}
+- name: kr_specimen_tube_broken          # model 320 x 320 x 768: the broken row (SetSprite when the first breaks)
+  model: worlds/kore/models/kr_specimen_tube_broken.glb
+  height: 768
+  yaw: facing
+  row: {hint: 'Broken specimen tube', radius: 128, height: 768}
+- name: kr_index_lamp          # model 192 x 108 x 256: D02: one on each of the four drawer banks (400 hit points, tag tied): its back on the bank
+  model: worlds/kore/models/kr_index_lamp.glb
+  height: 256
+  yaw: facing
+  row: {hint: 'Index lamp', radius: 0, height: 256}
+- name: kr_spray_valve          # model 192 x 126 x 138: D04: spray pipe valve (80 hit points, tag tied; also D07's sprinkler valve)
+  model: worlds/kore/models/kr_spray_valve.glb
+  height: 138
+  yaw: facing
+  row: {hint: 'Spray valve', radius: 0, height: 138}
+# --- end of wave 1 names ---
+# --- wave 1 finished by hand (rows with parts, proxies or clips; tools/wave1_boxes.py leaves them out of its block) ---
+- name: kr_antenna_dish   # model 4096 x 3280 x 4051: R00 room 6, its back 48 off the west wall, origin 2,048 in front of it; a walk-through tunnel 896 wide, 960 at its crown, from the drum's front to the Lock's hatch; front toward +x (gen.py facing 270)
+  model: worlds/kore/models/kr_antenna_dish.glb
+  height: 4051
+  yaw: facing
+  collision: model
+  collision_model: worlds/kore/models/kr_antenna_dish_collision.glb
+  row: {hint: 'The great dish', radius: 0, height: 4051}
+- name: kr_mini_first_0135   # Firstleaf's miniature (kore/tools/mini_deck.py from lane O's installed land, round 1e, 18:06): 9,193 across, the Great Skylight (kr_rind.blv): Firstleaf at 0.135; place facing south, unlit, no collision, out of the light bake
+  model: worlds/kore/models/kr_mini_first.glb
+  height: 1101.6
+  yaw: facing
+  row: {hint: '', radius: 0, height: 1102}
+- name: kr_mini_first_45   # Firstleaf's miniature (kore/tools/mini_deck.py from lane O's installed land, round 1e, 18:06): 15,131 across, D01's window: Firstleaf at 1:4.5; place facing south, unlit, no collision, out of the light bake
+  model: worlds/kore/models/kr_mini_first.glb
+  height: 1813.1
+  yaw: facing
+  row: {hint: '', radius: 0, height: 1813}
+- name: kr_mini_first_45_crown   # Firstleaf's miniature (kore/tools/mini_deck.py from lane O's installed land, round 1e, 18:06): 15,131 across, D06's crown: 1:4.5 (the First Tree's blocks come with its model, wave 2); place facing south, unlit, no collision, out of the light bake
+  model: worlds/kore/models/kr_mini_first.glb
+  height: 1813.1
+  yaw: facing
+  row: {hint: '', radius: 0, height: 1813}
+# D04's beds and benches (lane D's request, stint 3): route R, engine models of MM8's 3D decorations reused as they are
+- name: kr_palm   # MM8's palm (engine mm8_deco_tree01) at 1,536: the Palm house's beds
+  model: engine/models/mm8_deco_tree01.glb
+  height: 1536
+  yaw: random
+  row: {hint: 'Palm', radius: 48, height: 1536}
+- name: kr_palm_s   # a second palm (mm8_deco_tree02) at 896: benches, under the galleries
+  model: engine/models/mm8_deco_tree02.glb
+  height: 896
+  yaw: random
+  row: {hint: 'Palm', radius: 40, height: 896}
+- name: kr_fern   # MM8's fern (mm8_deco_plant05) at 256: bed edges, under benches; walk-through
+  model: engine/models/mm8_deco_plant05.glb
+  height: 256
+  yaw: random
+  row: {hint: 'Fern', radius: 0, height: 256}
+- name: kr_bed_plant   # a leafy plant (mm8_deco_plant04) at 224: beds and bench tops; walk-through
+  model: engine/models/mm8_deco_plant04.glb
+  height: 224
+  yaw: random
+  row: {hint: 'Plant', radius: 0, height: 224}
+- name: kr_bed_flowers   # flowers (mm8_deco_plant21) at 160: bench tops and bed fronts; walk-through
+  model: engine/models/mm8_deco_plant21.glb
+  height: 160
+  yaw: random
+  row: {hint: 'Flowers', radius: 0, height: 160}
+# --- wave 2 (hand-written): D05's hives, lane C's static copies of its Hung Hive (C-03), installed by lane P ---
+- name: kr_hung_hive          # 101 x 94 x 160, stalk included: origin at the bottom tip, the stalk's ring 160 over it: place it 160 under the hang point; its kr_fault_tag_hung 64 under the tip (D05 room 4, 60 hit points)
+  model: worlds/kore/models/kr_hung_hive.glb
+  height: 160
+  yaw: facing
+  row: {hint: 'Hung hive', radius: 0, height: 160}
+- name: kr_hung_hive_fallen   # 131 x 159 x 112, split open on its side, no stalk: origin on the floor (SetSprite literal when a hive falls)
+  model: worlds/kore/models/kr_hung_hive_fallen.glb
+  height: 112
+  yaw: facing
+  row: {hint: 'Fallen hive', radius: 0, height: 112}
+- name: kr_petal_storm   # model, 6,092 across, 2,816 tall: D06 the crown's petal storm, three open shells (4,992, 5,504 and 6,144 across) of lane T's petal_storm.png scrolling down at about 92, 66 and 49 units a second with a little drift, alpha-blended, two-sided: origin at the bottom centre, place it 256 under the bough platform's top at the platform's middle; no collision, unlit (setpieces/petal_storm.py)
+  model: worlds/kore/models/kr_petal_storm.glb
+  height: 2816
+  yaw: facing
+  row: {hint: '', radius: 0, height: 2816}
+- name: kr_fungus_cap   # model 1,346 x 1,049 x 448: D06 the Hollow's shelf-fungus landings, three lobes of lane T's kr_hwfung, its back flat (glTF -Z, 512 behind the origin), its top flat at 448: place it with its top just under the landing's slab, its back on the wall; no collision (setpieces/wave2_b.py)
+  model: worlds/kore/models/kr_fungus_cap.glb
+  height: 448
+  yaw: facing
+  row: {hint: 'Shelf fungus', radius: 0, height: 448}
+- name: kr_impeller   # model 1,024 x 232 x 1,024: D03 Pump hall's impeller, five pitched alloy blades, hub and rim, turning one whole turn in 4 s by its idle clip `spin` about its front axis (glTF +Z, out of the recess); origin at the rim's bottom, the axis 512 up (setpieces/wave2_b.py, tools/add_spin.py)
+  model: worlds/kore/models/kr_impeller.glb
+  height: 1024
+  yaw: facing
+  idle: spin
+  row: {hint: 'Impeller', radius: 0, height: 1024}
+# --- end of wave 2 (hand-written) ---
+# --- wave 2 names (boxes until each model is installed; kr_structures_claude/wave2.py) ---
+# --- end of wave 2 names ---
+indoor_decorations: *decorations

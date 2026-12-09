@@ -1,0 +1,4 @@
+assets_dev/languages/templates/engine.pot
+assets_dev/languages/templates/hesper.pot
+assets_dev/languages/templates/mm6.pot
+assets_dev/languages/templates/xeen.pot

@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: Rime Alloy, the inside of an Ancient nursery ship frozen for a thousand years: smooth bone-white and cream ceramic-metal panels with rounded corners and thin inlaid lines, aged with hairline cracks, faint stains and moss in the seams, hoar frost and short icicles in the cold rooms, small cyan signal lights used sparingly, fittings of verdigris bronze.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. a wall of specimen drawers seen straight on, as in Reference 1 and in the same style and colours as Reference 3 but with far fewer, larger drawers: exactly two columns and four rows of equal drawer fronts, each twice as wide as tall, pale cream and bone-grey ceramic-metal with a softly rounded rim and a dark pull handle in its middle; a thicker frame divider along all four edges of the canvas and a thin one between the drawers, so the grid repeats; thin white frost and a few tiny icicles along each drawer's top edge, faint grey stains; one tiny cyan index light beside the handle of the top-left drawer only. Pale, cold, orderly and quiet: no glass, no frost patterns on the fronts, no blue tint.

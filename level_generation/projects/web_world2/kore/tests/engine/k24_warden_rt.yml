@@ -1,0 +1,18 @@
+id: kore.e.k24_warden_rt
+title: 'Lane E, K-24: what the Hatch Warden decides in real time'
+world: kore
+mode: faithful
+tags: [kore, lane_e, turn_based]
+steps:
+  - note:
+      text: >-
+        Kore root: --asset-root output/kore/root. Real time first (it fires), then turn-based turns; the Warden's
+        (actor 9) decisions are dumped.
+  - new_game_flow:
+      start_map: kr_d01.blv
+  - ai_arena: {path: k24_warden.arena.yml}
+  - advance_runtime: {seconds: 0.2}
+  - advance_runtime: {seconds: 6}
+  - ai_trace_dump: {actor_index: 9, decisions_only: false}
+  - assert:
+      ai_trace: {actor_index: 9, decision: attack_ranged, min_count: 1}

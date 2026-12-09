@@ -1,0 +1,12 @@
+derived: t_kr_lantern_drop_after_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: They were behind the lit frames in the ceiling. I was watching the floor, as
+  you were. Lit frames, then.

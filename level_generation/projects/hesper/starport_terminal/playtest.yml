@@ -1,0 +1,52 @@
+id: hesper.terminal.gun_feed
+title: Loot the baggage hall, break the gun feed and check the silenced landing field
+world: hesper
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hex_reach.odm
+      party:
+        members:
+          - {name: Rowan, class: Knight, level: 50, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {main_hand: 1}}
+          - {name: Ash, class: Cleric, level: 50, skills: [{name: Mace, level: 5, mastery: 2}], equipment: {}}
+  - load_map: {map: hex_term.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert: {actor_count: {monster_id: 10001, hostile: true, min: 2, max: 2}}
+  - assert_mechanism: {id: 1, state: closed}
+  - walk_to: {x: -230, y: 0, z: 0, radius: 64, timeout_seconds: 30}
+  - play_lua: {source: "open_door(2, 1)"}
+  - walk_to: {x: 2850, y: 490, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - play_lua: {source: "loot_chest(4)"}
+  - walk_to: {x: 5250, y: 0, z: 0, radius: 72, timeout_seconds: 90, clear_hostiles: 1500}
+  - console: {line: destructible 1 state, expect_contains: standing}
+  - play_lua: {source: "for i=0,1 do remember('xp' .. i, experience(i)) end"}
+  - console: {line: destructible 1 damage 119}
+  - console: {line: destructible 1 state, expect_contains: "hp 1, standing"}
+  - set_pose: {map: hex_term.blv, x: 5290, y: 0, z: 0, yaw: 0, pitch: 0}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  - assert: {qbit_set: [120001, 120002, 120003], qbit_clear: [120000]}
+  - play_lua:
+      source: |
+        assert(not journal_quest(120000), "closed objective still listed")
+        assert(journal_quest(120002) and journal_quest(120003), "next targets missing")
+        for i=0,1 do assert(experience(i) == recall('xp' .. i) + 100000, "objective XP") end
+  - walk_to: {x: 2300, y: -620, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -1200, y: 0, z: 0, radius: 96, timeout_seconds: 90}
+  - play_lua: {source: "click(3)"}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hex_reach.odm, qbit_clear: [120000]}
+  - lua_event:
+      source: |
+        if not evt.CheckMonstersKilled(ActorKillCheck.Group, 22, 0, true) then error("battery still active") end
+  - save_game: {name: hesper_terminal_clear}
+  - load_game: {name: hesper_terminal_clear}
+  - load_map: {map: hex_term.blv}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  # A refill can recreate the feed. Calling its destruction handler again must also be safe.
+  - execute_event: {id: 1}
+  - play_lua:
+      source: |
+        for i=0,1 do assert(experience(i) == recall('xp' .. i) + 100000, "repeat XP") end

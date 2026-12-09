@@ -66,12 +66,15 @@ Adding a screen means drawing its buttons through one of those, or calling `addH
 ## Settings
 
 `[gamepad]` in `settings.ini` (`enabled`, `look_speed`, `pointer_speed`, `dead_zone`, `invert_look_y`,
-`prompts`) and
+`swap_ab`, `prompts`) and
 `[gamepad_input]` (one line per changed action: `attack = rt`, `quick_save = back+rb`, `cast_ready = unbound`). Only
 values that differ from the defaults are written. The Controls tab has the Gamepad group (catalog rows
 `gamepad*`, desktop only); the Keyboard tab's device switch shows the pad list, where a binding is captured by
 pressing a button (Back held with it for the second layer, Start cancels). Restore on the Keyboard tab in pad mode
 restores the pad bindings only.
+
+`swap_ab` trades the south and east buttons (A and B) as the pad state is read; the button names shown, the pad
+drawing's callouts and the capture of a new binding all follow it, so bindings keep their meaning.
 
 Button names (`prompts`: `auto`, `xbox`, `playstation`, `nintendo`) chooses whose names the menus show; Connected pad
 follows the connected pad (`SDL_GetGamepadType`; a generic pad or none shows Xbox names). Buttons are read by

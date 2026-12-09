@@ -1,0 +1,158 @@
+# Kore's plant families (lane T, written by art/tools/kr_plants.py write; do not edit by hand). Atlas kr_plants.png:
+# 0-1 short meadow grass (MM's clump cards), 2-3 clover, 4-5 white and yellow flowers, 6 flower spikes, 7 tall
+# seed-head grass, 8-9 reeds, 10 frost grass, 11 fern, 12-13 grain, 14 stubble, 15 dry orchard grass.
+# Global blocks (meadow, clump, bushes, verges, overhead fade) are MM7's.
+version: 2
+tuft_atlas_grid: [4, 4]
+meadow:
+  dry_tint: [1.12, 1.02, 0.72]
+  lush_tint: [0.84, 0.97, 0.86]
+  density: 0.35
+  height: 0.3
+overhead_fade:
+  layers: [0, 1]
+  start: 600
+  end: 1400
+  ground: 0.8
+ground_shade: 0.2
+clump:
+  layers: [0, 1]
+  cards: 5
+  lean: 25
+  card_scale: 0.75
+  distance: 1500
+bushes:
+  models:
+  - {model: engine/models/meadow_bush01.glb, height: 125, weight: 3}
+  - {model: engine/models/meadow_bush02.glb, height: 105, weight: 3}
+  - {model: engine/models/meadow_bush03.glb, height: 180, weight: 1.5}
+  - {model: engine/models/meadow_bush04.glb, height: 78, weight: 3}
+  height_jitter: 0.2
+  spacing: 640
+  meadow_chance: 0.02
+  lush_chance: 0.3
+  lush_below: -0.3
+  verge_chance: 0.3
+  verge_distance: 260
+  edge_chance: 0.45
+  edge_radius: [300, 650]
+  group_max: 3
+  group_spread: 150
+  radius: 90
+  clearance: 60
+  minimum_normal_z: 0.8
+  max_count: 600
+  fade_distance: [5000, 6500]
+verges: {distance: 108, tall_chance: 0.55}
+tuft_texture: kr_plants.png
+flowers:
+  coverage: 0.3
+  cluster_size: 1050
+  chance: 0.35
+  tint: [0.92, 0.98, 0.9]
+  variants:
+  - {layer: 4, weight: 1, width_scale: 1, height_scale: 0.8}
+  - {layer: 5, weight: 1, width_scale: 1, height_scale: 0.8}
+  - {layer: 6, weight: 0.4, width_scale: 1.0, height_scale: 1.0}
+undergrowth:
+  decorations: [tree, snotre, stump]
+  inner_radius: 135
+  outer_radius: 390
+  candidates: 10
+  variants:
+  - {layer: 11, weight: 4, width_scale: 1, height_scale: 1.1}
+  - {layer: 7, weight: 1, width_scale: 1, height_scale: 1.35}
+families:
+  meadow:
+    kind: grass
+    candidates: 8
+    width: 165
+    height: 105
+    tint: [0.93, 0.9, 0.62]
+    variants:
+    - {layer: 0, weight: 45, width_scale: 1.0, height_scale: 1.0}
+    - {layer: 1, weight: 40, width_scale: 1, height_scale: 0.9}
+    - {layer: 2, weight: 3, width_scale: 1, height_scale: 0.9}
+    - {layer: 15, weight: 3, width_scale: 0.85, height_scale: 0.85}
+    full_footprint: false
+    wind_strength: 2.5
+    tall_variants:
+    - {layer: 7, weight: 3, width_scale: 1, height_scale: 1.45}
+    - {layer: 7, weight: 2, width_scale: 1.0, height_scale: 1.6}
+    flowers: true
+  clover:
+    kind: grass
+    candidates: 8
+    width: 150
+    height: 70
+    tint: [0.95, 0.95, 0.72]
+    variants:
+    - {layer: 2, weight: 30, width_scale: 1.0, height_scale: 1.0}
+    - {layer: 3, weight: 40, width_scale: 1, height_scale: 0.9}
+    - {layer: 0, weight: 10, width_scale: 1, height_scale: 0.8}
+    full_footprint: false
+    wind_strength: 1.5
+  reeds:
+    kind: grass
+    candidates: 6
+    width: 120
+    height: 150
+    tint: [0.9, 0.92, 0.82]
+    variants:
+    - {layer: 8, weight: 1, width_scale: 1.0, height_scale: 1.0}
+    - {layer: 9, weight: 1, width_scale: 1.0, height_scale: 1.0}
+    full_footprint: false
+    wind_strength: 3.0
+  frost_grass:
+    kind: grass
+    candidates: 6
+    width: 110
+    height: 70
+    tint: [1.0, 1.0, 1.0]
+    variants:
+    - {layer: 10, weight: 1, width_scale: 1.0, height_scale: 1.0}
+    full_footprint: false
+    wind_strength: 1.0
+  fern:
+    kind: grass
+    candidates: 4
+    width: 140
+    height: 110
+    tint: [0.9, 0.92, 0.82]
+    variants:
+    - {layer: 11, weight: 1, width_scale: 1.0, height_scale: 1.0}
+    full_footprint: false
+    wind_strength: 1.5
+  grain:
+    kind: grass
+    candidates: 24
+    width: 150
+    height: 128
+    tint: [1.0, 0.97, 0.9]
+    variants:
+    - {layer: 12, weight: 1, width_scale: 1.0, height_scale: 1.0}
+    - {layer: 13, weight: 1, width_scale: 1.0, height_scale: 1.0}
+    full_footprint: true
+    wind_strength: 3.0
+  stubble:
+    kind: grass
+    candidates: 8
+    width: 110
+    height: 40
+    tint: [1.0, 0.97, 0.9]
+    variants:
+    - {layer: 14, weight: 1, width_scale: 1.0, height_scale: 1.0}
+    full_footprint: false
+    wind_strength: 0.5
+  dry_grass:
+    kind: grass
+    candidates: 9
+    width: 120
+    height: 85
+    tint: [1.0, 0.95, 0.8]
+    variants:
+    - {layer: 15, weight: 3, width_scale: 1.0, height_scale: 1.0}
+    - {layer: 0, weight: 1, width_scale: 1, height_scale: 0.9}
+    - {layer: 1, weight: 1, width_scale: 1, height_scale: 0.9}
+    full_footprint: false
+    wind_strength: 2.5

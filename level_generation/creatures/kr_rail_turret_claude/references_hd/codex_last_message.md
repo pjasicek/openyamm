@@ -1,0 +1,5 @@
+Generated all five Hatch Warden references with the built-in image tool and saved them in [references_hd](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_rail_turret_claude/references_hd/). Each PNG is 1024×1024 with a transparent background and clear margins around the whole pod.
+
+I froze the three-quarter master before generating the other four angles. Visual review confirmed the twin muzzle openings in front, the correct barrel direction in both profiles, and a clear rear shell. No corrective regenerations were needed.
+
+[Side-by-side review with the concept crop](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_rail_turret_claude/references_hd/selected_views_review.png) · [Generation prompts, hashes, and selection records](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_rail_turret_claude/references_hd/generation_runs.json)

@@ -1,0 +1,12 @@
+Monster Descriptor Data	Descriptor																		Hit reaction
+#	InternalName	Height	Radius	MovementSpeed	ToHitRadius	TintColor	AttackSoundId	DeathSoundId	WinceSoundId	AwareSoundId	SpriteStanding	SpriteWalking	SpriteAttackMelee	SpriteAttackRanged	SpriteGotHit	SpriteDying	SpriteDead	SpriteBored	InspectYOffset	InspectAttackChance	InspectFidgetWhenMoving	HitMaterial
+10065	hes_ward_turret	160	60	1	0	0x0093c4ba	2280	2281	2282	2283	m388s	m388w	m388a	m388a	m388n	m388d	m388x	m388f	-100	100	0	MetalHollow
+10050	hes_drone A	60	40	1	0	0x00000000	2280	2281	2282	2283	m387s	m387w	m387a	m387a	m387n	m387d	m387x	m387f	-100	100	0	MetalHollow
+10051	hes_drone B	60	40	1	0	0x0093c4ba	2280	2281	2282	2283	m388s	m388w	m388a	m388a	m388n	m388d	m388x	m388f	-100	100	0	MetalHollow
+10010	hes_trooper A	198	55	140	0	0x00e7e7e7	2620	2621	2622	2623	dAnstda	dAnwalka	dAnatkA0	dAnatkA0	dAnwnca0	dAndtha0	m498x	dAnfgta	0	30	0	Flesh
+10001	hes_drudge B	208	55	140	0	0x00e7e7e7	2620	2621	2622	2623	dBnstda	dBnwalka	dBnatkA0	dBnatkA0	dBnwnca0	dBndtha0	m498x	dBnfgta	0	30	0	Flesh
+10002	hes_drudge C	218	60	140	0	0x00e7e7e7	2620	2621	2622	2623	dCnstda	dCnwalka	dCnatkA0	dCnatkA0	dCnwnca0	dCndtha0	m498x	dCnfgta	0	30	0	Flesh
+10000	hes_drudge A	179	55	140	0	0x00e7e7e7	2620	2621	2622	2623	dAnstda	dAnwalka	dAnatkA0	dAnatkA0	dAnwnca0	dAndtha0	m498x	dAnfgta	0	30	0	Flesh
+10011	hes_trooper B	210	55	140	0	0x00e7e7e7	2620	2621	2622	2623	dBnstda	dBnwalka	dBnatkA0	dBnatkA0	dBnwnca0	dBndtha0	m498x	dBnfgta	0	30	0	Flesh
+10052	hes_drone C	60	40	1	0	0x00d8c462	2280	2281	2282	2283	m389s	m389w	m389a	m389a	m389n	m389d	m389x	m389f	-100	100	0	MetalHollow
+10012	hes_trooper C	218	60	140	0	0x00e7e7e7	2620	2621	2622	2623	dCnstda	dCnwalka	dCnatkA0	dCnatkA0	dCnwnca0	dCndtha0	m498x	dCnfgta	0	30	0	Flesh

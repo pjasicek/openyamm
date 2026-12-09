@@ -1,0 +1,29 @@
+format: 0
+sectors:
+  room:apron: 1
+  room:baggage: 2
+  room:concourse: 3
+  room:drone: 4
+  room:feed: 5
+  room:gallery: 6
+events:
+  evt:cut_power: 1
+  evt:cycle_leaf: 2
+  evt:leave: 3
+  evt:manifest: 4
+doors:
+  door:pressure_leaf: 1
+containers:
+  chest:manifest: 0
+cogs:
+  platform:gun_feed: 1
+decorations:
+  deco:cable_reel: 0
+  deco:case_stack: 1
+  deco:feed_lamp: 2
+  deco:loading_bins: 3
+  deco:overturned_cart: 4
+  deco:service_loader: 5
+  deco:tram_cart: 6
+destructibles:
+  destructible:gun_feed: 1

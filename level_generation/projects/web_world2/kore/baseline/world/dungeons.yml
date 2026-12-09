@@ -1,0 +1,683 @@
+# Kore baseline, lane W: the fourteen dungeons as buildable rooms (2026-12-04).
+#
+# The source for dungeons.md: `python3 tools/build_docs.py` checks this file against `rules` and writes the tables
+# and floor plans. Read dungeons.md for the reasons.
+#
+# Units are map units (the party is 74 across and 192 tall; one outdoor cell is 512). x east, y north, z up.
+# A room is its outer box `rect: [x0, y0, x1, y1]`, its floor `z` and its clear height `h` (floor to ceiling, or to
+# the sky faces of an open room). `shape` says what stands in the box: rect, oct (8 sides), hex, round (12 sides).
+# `kind` is checked against `rules`:
+#   entry     first room behind the door
+#   fight     a room monsters are placed in
+#   big       one of the dungeon's named big rooms
+#   arena     the boss room, by the dungeon's size class
+#   side      optional or secret room without a planned fight
+#   corridor  a passage (width is the short side of its box)
+#   shaft     a tall room climbed by a lift, ramp or ladders (`rise` is the climb)
+#   ramp      a sloped passage under or beside another room (`rise`)
+#   platform  a deck inside another room (`inside: <n>`), at its own z
+#   vista     a room nobody enters: open sky round a deck miniature, seen through glass (ENGINE_WORK.md W-3)
+#   court     open-sky ground of the arrival map (walls are ice ridges or hull structures; `h` is their height)
+#   street    an open-sky way between courts (width is the short side)
+# Ambush spaces, breakables and water are in breakables.yml (revision 2).
+# `links` are openings `{a, b, door: [width, height], kind}`; kinds: door, arch, gate (boss door), lift, ramp,
+# ladder, hole (floor opening), pane (glass, not passable), bridge.
+
+rules:
+  party: {radius: 37, height: 192, eye: 176, run_speed: 768}
+  body_classes:            # collision bodies in monster_descriptors.txt (radius, height)
+    man: {radius: 60, height: 220, examples: "Wasp Warrior 60 x 220, Unicorn 60 x 160, Couatl 60 x 160"}
+    large: {radius: 120, height: 300, examples: "Thunder Lizard 100 x 160, Dire Wolf 100 x 160, Griffin 108 x 140"}
+    huge: {radius: 300, height: 500, examples: "Dragon 200 x 500, Dragon Turtle 80 x 400"}
+  body_rule: "A class is by radius. Lane C's rows as placed (combat/BODIES.md): the widest body that roams indoors is the Pavonine Hydra, 180 x 396; the tallest is the Lamp Arborist, 69 x 346. A body passes an opening 2 x radius + 64 wide and height + 16 high (lane C's rule). Each dungeon's `roamer` is its largest and every opening a monster can use must pass it."
+  corridor: {width: 512, height: 448, max_run: 1536}
+  door: {width: 384, height: 384}
+  main_door: {width: 512, height: 448}
+  gate: {width: 768, height: 640}
+  side: {short: 768, height: 448}
+  entry: {short: 1024, height: 512}
+  fight: {short: 1280, area: 2000000, height: 640}
+  big: {short: 2048, long: 2560, height: 1280}
+  arena:
+    S: {short: 3072, height: 1536}
+    M: {short: 3584, height: 1792}
+    L: {short: 4096, height: 2048}
+    A: {short: 3072, height: 1536}      # the arrival map's marked hunt
+  court: {short: 2048, height: 1024}
+  street: {width: 1024, height: 1024}
+  big_rooms_per_dungeon: 2          # big rooms and the arena together, at least
+
+dungeons:
+  - id: R00
+    name: The Rind
+    stem: kr_rind.blv
+    map: arrival
+    size: A
+    tiles: Rime Alloy
+    open_air: true
+    door: {from: "the Web of Worlds: the gate ring in the Dock", to: "kr_d01.blv (the Lock), kr_d02.blv (the Cold Stacks), kr_d03.blv (the Rimeworks)"}
+    sized_for: large
+    boss: The Thawed (marked hunt)
+    rooms:
+      - {n: 1, name: The Dock, kind: court, rect: [-3072, -15360, 3072, -11264], z: -384, h: 2048, shape: rect,
+         note: "The gate ring on a pad in the middle; gantry walls on the south and west. The east side is open over a parapet 96 high (with an unseen wall above it): the Limb, whose ice runs on flush with the parapet's top. The party arrives facing east, so the first thing seen is ice running to a near horizon and curving away to stars. Quiet. The Web beacon and the death point are here."}
+      - {n: 2, name: Heated track, kind: street, rect: [1024, -11008, 3072, -6912], z: -384, h: 2048, shape: rect,
+         note: "2,048 wide, rising 384 to the Skylight's rim, along the hull's edge: its east side is the same parapet over the Limb for all its 4,096. Free of ice. The first leak on its west side, with its ice shelf hanging over it from the ridge, in plain view."}
+      - {n: 3, name: Skylight court, kind: court, rect: [-6656, -6656, 6656, 6656], z: 0, h: 2560, shape: round,
+         note: "13,312 across. A rim walk 2,048 wide round the glass. Where the track meets the rim is the first sight of the glow, a quiet spot: from the rim walk the steepest line through the glass is about 9 degrees, so the miniature's light shows on the glass and the well's far wall, and the model itself only from the glass."}
+      - {n: 4, name: The Great Skylight, kind: platform, rect: [-4608, -4608, 4608, 4608], z: 0, h: 2560, shape: round, inside: 3,
+         note: "Clear glass 9,216 across (the Rime Alloy set's glass face), flush with the rim: eight translucent wedge platforms the party walks on. Nothing is placed on it. The look down is taken standing on it, and Look Down completes when the party steps onto it."}
+      - {n: 5, name: The well (view), kind: vista, rect: [-4608, -4608, 4608, 4608], z: -1792, h: 1792, shape: round, inside: 3,
+         note: "A sunk level under the glass, 1,792 deep, holding the Firstleaf miniature at 0.135 (9,216 across: the 180 deck, K-33), its north to the map's north, lighting itself (W-3), with a thin mist layer as cloud."}
+      - {n: 6, name: Antenna Field, kind: court, rect: [-15872, -4096, -6912, 4096], z: 0, h: 2560, shape: rect,
+         note: "Twenty-four masts 1,536 to 3,072 tall and the great dish, 4,096 across, at the west end. The Lock's hatch is under the dish. Six ice blisters off the cleared way: domes of clear ice on the floor, 768 across and 320 high, each with a Rime Walker inside. No pits: a freed walker walks out."}
+      - {n: 7, name: The Drift, kind: court, rect: [6912, -4096, 15872, 4096], z: -256, h: 2560, shape: rect,
+         note: "Blue ice 256 under the rim. Fourteen ejected canisters half sunk in it: eight hold loot, numbered 1 to 8 from the west, and six hold stock. Loot canisters 6 and 7 are cased in ice. The Cold Stacks' hatch at the east end."}
+      - {n: 8, name: Rimeworks foot, kind: court, rect: [-4608, 6912, 4608, 11520], z: 0, h: 2560, shape: rect,
+         note: "Ice ridges 2,560 high, as the other courts'. Three radiator fins 5,120 tall, twice the ridges, glowing along their edges, stand across the court at x -3,072, 0 and 3,072, their feet on the line y 10,000; three more stand behind the north ridge and show over it. The Rimeworks' door is in the middle fin's foot, facing south."}
+      - {n: 9, name: Spill canyon, kind: street, rect: [-9216, 8192, -4864, 9216], z: -256, h: 2048, shape: rect,
+         note: "An ice canyon 1,024 wide under the frozen river's arch."}
+      - {n: 10, name: The Thawed's pocket, kind: arena, rect: [-13056, 6912, -9472, 10496], z: -256, h: 2560, shape: round,
+         note: "3,584 across, roofed: a vault of clear river ice at 2,560 (the frozen river of the canyon runs on over it), laid translucent over sky faces, so starlight and the aurora show through. A meltwater pool 2,560 across and 768 deep with three ice floes 512 across, 48 above the water. Six icicles hang from the vault, their tips 640 over the water. A sunk canister on the pool's bed. The far wall holds the hollow the Thawed was frozen in; one cold glow in the vault."}
+      - {n: 11, name: The Limb overlook, kind: side, rect: [16128, -1024, 17664, 1024], z: -256, h: 1024, shape: rect,
+         note: "Optional. A ledge through a gap in the ridge where the hull ends: stars below the parapet. A canister."}
+      - {n: 12, name: The Limb (view), kind: vista, rect: [3328, -15360, 9472, -7168], z: -2432, h: 4480, shape: rect,
+         note: "Nobody enters. The hull beyond the parapet: ice 6,144 wide and 8,192 long. Its first 2,048 east of the parapet lie flush with the parapet's top (-288 beside the Dock, rising with the track to 96 at its north end), so the parapet is the ice's own lip; then the ice curves down to its far edge at -2,432, and past it open sky with stars below the horizon. From anywhere in the Dock and along the track the ice runs to a near horizon just under the eye and curves away to stars (K-16)."}
+    links:
+      - {a: 1, b: 2, door: [2048, 1024], kind: arch}
+      - {a: 2, b: 3, door: [2048, 1024], kind: arch}
+      - {a: 3, b: 4, door: [9216, 2560], kind: bridge}
+      - {a: 4, b: 5, door: [9216, 1792], kind: pane}
+      - {a: 3, b: 6, door: [2048, 1024], kind: arch}
+      - {a: 3, b: 7, door: [2048, 1024], kind: arch}
+      - {a: 3, b: 8, door: [2048, 1024], kind: arch}
+      - {a: 8, b: 9, door: [1024, 1024], kind: arch}
+      - {a: 9, b: 10, door: [1024, 1024], kind: arch}
+      - {a: 7, b: 11, door: [768, 640], kind: arch}
+      - {a: 1, b: 12, door: [4096, 1952], kind: pane}
+      - {a: 2, b: 12, door: [4096, 1952], kind: pane}
+    set_piece: "A moon first, then a ship. The party arrives looking over the Limb, where the ice curves away into stars. Then the look down: the party walks out onto glass with a spring valley under its feet and a black sky over its head."
+    needs:
+      - {what: "Open-sky courts this large", status: exists, source: "Studio's open-air BLVs for Xeen: D7 Skyroads is one room 65,280 by 45,056; XD-17's valley is 20,448 by 17,848 (devdocs/xeen/briefs/xd17/L4)"}
+      - {what: "Glass to walk on over the miniature", status: proof, source: "a translucent platform is solid and walkable, and decoration models in a pit below it show through (devdocs/INDOOR_TRANSLUCENT_FACES.md). Nobody has built this pair yet: ENGINE_WORK.md W-3"}
+      - {what: "A miniature that lights itself", status: exists, source: "model materials have an emissive factor and texture (game/shaders/fs_model.sc)"}
+      - {what: "Black sky, and stars under the Limb", status: exists, source: "`open_sky` with a preset that has `below_horizon: sky` (Xeen's xeen_skyroads); the Limb is a room of sky surfaces beyond an open side, with a sloping floor (`floor_points`); the aurora is the theme's `rim_glow`"}
+      - {what: "An open side nobody falls from", status: exists, source: "a parapet and an unseen wall (`visible: false`), Hesper's H-113"}
+      - {what: "Held night", status: engine, source: "ENGINE_WORK.md W-1, on the indoor runtime"}
+      - {what: "Falling air-snow", status: exists, source: "`open_sky.weather: snow` (devdocs/INDOOR_OPEN_SKY.md, Weather)"}
+      - {what: "Outdoor spell rules", status: exists, source: "`openAirMaps: [kr_rind.blv]` in Kore's world.yml"}
+      - {what: "A pool to dive in", status: exists, source: "objects.yml `water` (a volume with `top` and `bottom`)"}
+      - {what: "Leaks that throw the party", status: lua, source: "`evt.Jump` and `evt.PushParty` work indoors (game/indoor/IndoorWorldRuntime.cpp:16699); MM9's knockbacks use them"}
+    arena: {room: 10, clear: [3584, 3584], ceiling: 2560, features: "a pool 2,560 across and 768 deep, three ice floes, a shore 512 wide all round, six icicles overhead"}
+
+  - id: D01
+    name: The Lock
+    stem: kr_d01.blv
+    map: rind
+    size: S
+    tiles: Rime Alloy
+    door: {from: "kr_rind.blv, the hatch under the great dish in the Antenna Field", to: "kr_firstleaf.odm Arrival Terrace cell (30, 78)"}
+    sized_for: large
+    roamer: {widest: "Glass Widow (80 x 126)", needs: [224, 336]}
+    boss: The Hatch Warden
+    rooms:
+      - {n: 1, name: Outer hatch, kind: entry, rect: [0, -640, 1280, 640], z: 0, h: 512, shape: rect,
+         note: "Frosted airlock. No arrival text of its own: the Lantern's line has the first six seconds. The ship's voice first speaks in the next room."}
+      - {n: 2, name: Decon vestibule, kind: fight, rect: [1536, -1152, 3328, 1152], z: 0, h: 768, shape: rect,
+         note: "Three bars of scan light slide along the room (sliding movers with glow faces). They do no damage; the voice names the party a specimen. First Pruner flight."}
+      - {n: 3, name: Pressure hall, kind: arena, rect: [3584, -1664, 6912, 1664], z: 0, h: 1536, shape: rect,
+         note: "Boss room. A ceiling rail runs east-west at 1,280, its ends 2,560 apart; the floor under each end is clear for a turret's mast. Four pressure tanks 256 across, off the rail's line, give cover. Six icicles overhead (destructibles, 40). The east hatch opens when both turrets are down."}
+      - {n: 4, name: Lift shaft, kind: shaft, rect: [7168, -768, 8704, 768], z: -3072, h: 3584, rise: 3072, shape: oct,
+         note: "Lift platform 1,024 across, travel 3,072 at speed 256 (12 s). Upper half frost and cyan light, lower half moss and warm light."}
+      - {n: 5, name: Window gallery, kind: big, rect: [8960, -1536, 11008, 1536], z: -3072, h: 1280, shape: rect,
+         note: "No fight. The east wall is one glass wall 2,560 wide of the Rime Alloy set's clear glass, from a sill 64 over the floor to 1,152: the eye (176) looks down through it, so the valley under glass is seen, not only sky. Warm light and moss, as the lift's lower half."}
+      - {n: 6, name: The valley (view), kind: vista, rect: [11264, -8192, 27648, 8192], z: -4608, h: 6144, shape: rect,
+         note: "Open sky (Firstleaf's preset) round the Firstleaf miniature at 1:4.5 (15,132 across; K-33), centred in the room, its north to the map's north, seen from the wall's height. The model's land beyond the walls is flattened to the walls' foot (W-3), so its west wall (top 570 under the gallery's eye, 1,430 out) is the nearest thing in view and the valley shows past it from about 20 cells in, as from the terrace."}
+      - {n: 7, name: Terrace door, kind: entry, rect: [9472, -2816, 10496, -1792], z: -3072, h: 512, shape: rect,
+         note: "Exit to the Arrival Terrace. The real valley is outside this door."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: door}
+      - {a: 2, b: 3, door: [768, 640], kind: gate}
+      - {a: 3, b: 4, door: [768, 640], kind: gate}
+      - {a: 4, b: 5, door: [512, 448], kind: lift}
+      - {a: 5, b: 6, door: [2560, 1088], kind: pane}
+      - {a: 5, b: 7, door: [512, 448], kind: door}
+    set_piece: "The lift ride: frost turns to moss on the way down, and the doors open on a glass wall over the valley."
+    needs:
+      - {what: "Lift, travel 3,072", status: exists, source: "Studio `lifts`; Hesper D13 `lift:sinew` travels 1,536 at speed 256. Twice that travel is untested: check in slice 1"}
+      - {what: "Glass wall onto a vista room", status: proof, source: "translucent surface set in an opening: devdocs/INDOOR_TRANSLUCENT_FACES.md (rooms behind a pane are drawn). ENGINE_WORK.md W-3"}
+      - {what: "Sliding scan bars", status: exists, source: "Studio `movers` with `travel` and `auto_return_seconds`"}
+      - {what: "Open sky with a held hour", status: engine, source: "ENGINE_WORK.md W-1"}
+    arena: {room: 3, clear: [3328, 3328], ceiling: 1536, features: "ceiling rail at 1,280 (a beam) with two clear floor spots under its ends, 2,560 apart; four tanks for cover; six icicles; gate east"}
+
+  - id: D02
+    name: The Cold Stacks
+    stem: kr_d02.blv
+    map: rind
+    size: M
+    tiles: Rime Alloy
+    door: {from: "kr_rind.blv, the hatch at the east end of the Drift"}
+    sized_for: large
+    roamer: {widest: "Rime Colossus (91 x 286)", needs: [246, 336]}
+    boss: The Archivist
+    rooms:
+      - {n: 1, name: Hatch, kind: entry, rect: [0, -640, 1280, 640], z: 0, h: 512, shape: rect,
+         note: "Frosted hatch room."}
+      - {n: 2, name: Index hall, kind: big, rect: [1536, -1280, 4608, 1280], z: 0, h: 1280, shape: rect,
+         note: "Six index towers 384 square in two rows, 1,024 apart. Drawer walls to the ceiling."}
+      - {n: 3, name: Tube gallery, kind: big, rect: [4864, -1024, 8960, 1024], z: 0, h: 1536, shape: rect,
+         note: "Twelve specimen tubes on plinths along both walls, 640 apart; the clear floor between the rows is 1,280 wide. Tubes break (loot or the specimen)."}
+      - {n: 4, name: Thaw bay, kind: fight, rect: [9216, -1280, 11776, 1280], z: 0, h: 1280, shape: oct,
+         note: "Set piece. The centre tube, 512 across, cracks during the fight and the first griffin comes out. Height for a flyer."}
+      - {n: 5, name: The tall drawers, kind: side, rect: [5888, -2816, 7424, -1280], z: 0, h: 896, shape: rect,
+         note: "Optional (K-6). Drawers 256 wide and 640 high. A click answers 'sealed' at once. One line from the Lantern."}
+      - {n: 6, name: Pest file, kind: side, rect: [4096, -2816, 5632, -1536], z: 0, h: 640, shape: rect,
+         note: "Optional. One bank of drawers in oxblood red, sealed. A chest."}
+      - {n: 7, name: Manifest console, kind: fight, rect: [12032, -896, 13824, 896], z: 0, h: 768, shape: rect,
+         note: "The console completes Read the Manifest. A light guard."}
+      - {n: 8, name: The Archivist's stack, kind: arena, rect: [11008, -4992, 14848, -1408], z: 0, h: 1792, shape: rect,
+         note: "Boss room. Four shelf walls 1,536 long, 256 thick and 768 high slide 1,024 between two places; with every wall in, the lanes are still 768 wide. Four drawer banks in the long walls, each with an index lamp (a destructible, 400)."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: door}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [768, 640], kind: arch}
+      - {a: 3, b: 5, door: [384, 384], kind: door}
+      - {a: 5, b: 6, door: [384, 384], kind: door}
+      - {a: 4, b: 7, door: [512, 448], kind: door}
+      - {a: 7, b: 8, door: [768, 640], kind: gate}
+    set_piece: "A tube cracks in the middle of a fight and the first griffin comes out of it."
+    needs:
+      - {what: "Breakable tubes", status: exists, source: "decoration destructibles with `on_destroyed`: devdocs/INDOOR_DESTRUCTIBLES.md"}
+      - {what: "Sliding shelf walls", status: exists, source: "Studio `movers`; Hesper D05 `mover:pyre_gate` is 768 x 48 x 1,088 and travels 1,104. A mover stays inside one room"}
+      - {what: "Glass tubes", status: exists, source: "translucent surfaces: devdocs/INDOOR_TRANSLUCENT_FACES.md"}
+    arena: {room: 8, clear: [3840, 3584], ceiling: 1792, features: "four sliding shelf walls moved by the boss's script, a ceiling rail with the Archivist fixed under its east end, four drawer banks with an index lamp each (destructibles, 400)"}
+
+  - id: D03
+    name: The Rimeworks
+    stem: kr_d03.blv
+    map: rind
+    size: M
+    tiles: Rime Alloy
+    door: {from: "kr_rind.blv, the middle fin at the Rimeworks' foot"}
+    sized_for: large
+    roamer: {widest: "Rime Colossus (91 x 286)", needs: [246, 336]}
+    boss: The Winter Warden
+    rooms:
+      - {n: 1, name: Fin root, kind: entry, rect: [0, -768, 1536, 768], z: 0, h: 640, shape: rect,
+         note: "Inside the foot of a radiator fin."}
+      - {n: 2, name: Coolant gallery, kind: big, rect: [1792, -1152, 6400, 1152], z: 0, h: 1280, shape: rect,
+         note: "A grating floor 2,304 wide over cyan light. Two coolant channels 384 wide cross it from wall to wall, centred at x 3,328 and 4,864, under bridges 768 wide on the way. D03-1's two hatch plates lie between the channels, one each side of the way. Coolant pipes behind glass along both walls. The channels are the hazard, not the way."}
+      - {n: 3, name: Pump hall, kind: big, rect: [6656, -1536, 9728, 1536], z: 0, h: 1536, shape: oct,
+         note: "Four impellers turn in recesses in the four diagonal walls; the four straight walls hold the openings (west arch from the gallery, north arch to the Vane stair, south door to the Cold room; the east wall plain). A pump column 768 across stands in the middle in a moat of coolant."}
+      - {n: 4, name: Cold room, kind: side, rect: [7296, -3584, 9088, -1792], z: 0, h: 768, shape: rect,
+         note: "Optional. Cold damage while inside (environment.yml cold_room). A chest."}
+      - {n: 5, name: Vane stair, kind: shaft, rect: [6912, 1792, 9472, 4352], z: 0, h: 3840, rise: 3072, shape: rect,
+         note: "Set piece. Three landings 1,280 by 1,024: at 0 on the floor by the south arch, at 1,536 on the west side and at 3,072 by the gate to the Fin crown, high in the east wall. Ramps 640 wide wind up round the walls between them, and one ladder up the north wall is the short cut. The east wall is ice with the aurora behind it, the shaft's light. On the west wall beside the second landing an ice panel 1,280 wide and 640 high holds a giant frozen with one fist raised: the face of D03-2's vault, its middle 768 the leaf that breaks."}
+      - {n: 6, name: Fin crown, kind: arena, rect: [9728, 1408, 13824, 4992], z: 3072, h: 2048, shape: rect,
+         note: "Boss room, open to the black sky. Four coolant couplings near the corners. A parapet and unseen walls stop a fall."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: door}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [512, 448], kind: door}
+      - {a: 3, b: 5, door: [768, 640], kind: arch}
+      - {a: 5, b: 6, door: [768, 640], kind: gate}
+    set_piece: "The climb up the fin beside a wall of ice with the aurora moving behind it, and a boss fight under the open sky."
+    needs:
+      - {what: "Indoor open sky, held at night", status: engine, source: "devdocs/INDOOR_OPEN_SKY.md; the held hour is ENGINE_WORK.md W-1"}
+      - {what: "Ice wall", status: exists, source: "translucent surface over a sky face"}
+      - {what: "Turning impellers", status: studio, source: "the engine spins movers (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md); Studio writes only turns by degrees. ENGINE_WORK.md W-6"}
+      - {what: "Coolant that hurts", status: lua, source: "liquid faces and a 2 s position poll, as Hesper's D10 ichor"}
+      - {what: "Breakable couplings", status: exists, source: "destructible platforms or decorations"}
+      - {what: "Ladder", status: exists, source: "objects.yml `ladders`; Hesper D07"}
+    arena: {room: 6, clear: [4096, 3584], ceiling: 2048, features: "four couplings to break (destructibles, 600 each), open sky, parapet"}
+
+  - id: D04
+    name: The Glasshouse
+    stem: kr_d04.blv
+    map: first
+    size: M
+    tiles: Glasshouse
+    door: {from: "kr_firstleaf.odm cell (45, 40)"}
+    sized_for: large
+    roamer: {widest: "Ghost Mantis (72 x 240)", needs: [208, 256]}
+    boss: The Pale Lady
+    rooms:
+      - {n: 1, name: Potting hall, kind: entry, rect: [0, -896, 1792, 896], z: 0, h: 640, shape: rect,
+         note: "Benches and stacked pots. A light first fight."}
+      - {n: 2, name: Palm house, kind: big, rect: [2048, -1280, 7168, 1280], z: 0, h: 2048, shape: rect,
+         note: "Set piece. A glass nave with the sky above, ridge at 2,048. Raised beds 64 high as islands. Mist to the knee every minute."}
+      - {n: 3, name: Fern house, kind: fight, rect: [7424, -3328, 8960, 768], z: 0, h: 896, shape: rect,
+         note: "The concept's Fern tunnel, widened to 1,536. Snapdragons root along both walls; the middle 768 stays clear."}
+      - {n: 4, name: Orchid house, kind: big, rect: [9216, -1280, 11776, 1280], z: 0, h: 1280, shape: rect,
+         note: "Tiered benches round a sunk floor."}
+      - {n: 5, name: Lily tank, kind: fight, rect: [4864, -3584, 7168, -1536], z: 0, h: 1024, shape: rect,
+         note: "Optional loop. A see-through pool 1,536 square and 512 deep; its rim is 48 over the water and a ramp leaves it. A chest on the bed: the first short dive. A koi serpent."}
+      - {n: 6, name: Stove house, kind: arena, rect: [12032, -1920, 15872, 1920], z: 0, h: 1792, shape: oct,
+         note: "Boss room under a glass dome. Four banks of white orchids 768 across, 1,280 from the centre on the diagonals (north-east, south-east, south-west, north-west), so the gate's axis stays clear."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: door}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 2, b: 5, door: [512, 448], kind: door}
+      - {a: 5, b: 3, door: [512, 448], kind: door}
+      - {a: 3, b: 4, door: [768, 640], kind: arch}
+      - {a: 4, b: 6, door: [768, 640], kind: gate}
+    set_piece: "Every minute the spray pipes fill the Palm house with mist to the knee, and the mantises move."
+    needs:
+      - {what: "Glass roofs with the sky above", status: exists, source: "sky faces behind translucent ribs: devdocs/INDOOR_OPEN_SKY.md"}
+      - {what: "Mist on a timer", status: exists, source: "atmosphere.yml `mist` and `evt.SetMist(amount, seconds)` from a timer event: devdocs/MIST.md. It scales all the map's mist at once, so mist is placed only in the Palm house"}
+      - {what: "See-through pool", status: exists, source: "liquids.yml `opacity` below 1, indoor faces"}
+      - {what: "Held morning sky", status: engine, source: "ENGINE_WORK.md W-1"}
+    arena: {room: 6, clear: [3840, 3840], ceiling: 1792, features: "four orchid banks to hide in (decoration destructibles, 400 each, with a sway clip), glass dome"}
+
+  - id: D05
+    name: The Apiary
+    stem: kr_d05.blv
+    map: first
+    size: M
+    tiles: Comb
+    door: {from: "kr_firstleaf.odm cell (128, 42.5)"}
+    sized_for: large
+    roamer: {widest: "Sower (70 x 170)", needs: [204, 336]}
+    boss: The Comb Queen
+    rooms:
+      - {n: 1, name: Entrance cleft, kind: entry, rect: [0, -512, 1536, 512], z: 0, h: 1280, shape: rect,
+         note: "The concept's Entrance slit: a cleft 1,024 wide and 1,280 tall. It looks narrow because it is tall."}
+      - {n: 2, name: Honey hall, kind: big, rect: [1792, -1408, 5632, 1408], z: 0, h: 1280, shape: rect,
+         note: "The concept's Honey galleries as one hall. Three honey channels 512 wide cross it from the north wall to the south wall, centred at x 2,432, 3,712 and 4,992, between wax terraces 768 wide (a half terrace of 384 at each end), so the way crosses all three. Capped cells in the side walls."}
+      - {n: 3, name: Brood comb, kind: fight, rect: [5888, -1408, 8704, 1408], z: 0, h: 1024, shape: hex,
+         note: "Open cells in the walls; larvae come out of six of them."}
+      - {n: 4, name: The dance floor, kind: big, rect: [8960, -1792, 12544, 1792], z: 0, h: 1536, shape: round,
+         note: "Set piece. Gardeners, bees and party in one room. Three smokers on the floor."}
+      - {n: 5, name: Wax works, kind: fight, rect: [4608, -3712, 9728, -1920], z: 0, h: 768, shape: rect,
+         note: "Optional loop from the Honey hall to the dance floor. Wax vats, a honey tap, a chest."}
+      - {n: 6, name: Royal cell, kind: arena, rect: [12800, -2368, 16896, 2368], z: 0, h: 1792, shape: hex,
+         note: "Boss room. A hexagon 4,096 across its flat sides, which face west (the gate is in the middle of that wall) and east; corner to corner it is 4,730, north to south. Six brood cells, one in each wall, open for the waves."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: door}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [768, 640], kind: arch}
+      - {a: 2, b: 5, door: [512, 448], kind: door}
+      - {a: 5, b: 4, door: [512, 448], kind: door}
+      - {a: 4, b: 6, door: [768, 640], kind: gate}
+    set_piece: "The Gardeners are smoking the hive when the party arrives. Light a smoker and the swarm calms for half a minute."
+    needs:
+      - {what: "Honey that slows", status: exists, source: "a shallow liquid with `wade_speed` on indoor faces: game/tables/LiquidTable.cpp:190, game/indoor/IndoorPartyRuntime.cpp:537"}
+      - {what: "Wax walls lit from behind", status: exists, source: "translucent surfaces with glow maps"}
+      - {what: "Three sides in one room", status: exists, source: "relations.yml: devdocs/ENERGY_SHIELDS_AND_RELATIONS.md (lane C)"}
+      - {what: "Smokers", status: lua, source: "a click event, a 15 game minute timer, `evt.SetMonsterRelation` or a group bit (lane C)"}
+    arena: {room: 6, clear: [4096, 4730], ceiling: 1792, features: "flat sides west and east, the gate in the west one; six wall cells that open (destructibles, 500 each), honey ring 512 wide round the wall; no smoker here"}
+
+  - id: D06
+    name: Heartwood
+    stem: kr_d06.blv
+    map: first
+    size: L
+    tiles: Heartwood
+    door: {from: "kr_firstleaf.odm cell (90, 73.5), the foot of the First Tree"}
+    sized_for: large
+    roamer: {widest: "Royal Pheasant Griffin (90 x 213)", needs: [244, 362]}
+    boss: The Spring Warden
+    rooms:
+      - {n: 1, name: Root cellar, kind: fight, rect: [-1536, -4352, 1536, -1792], z: 0, h: 896, shape: rect, level: roots,
+         note: "Root pillars 256 across on a 1,024 grid."}
+      - {n: 2, name: Root gallery, kind: side, rect: [1792, -3840, 3328, -2304], z: 0, h: 640, shape: rect, level: roots,
+         note: "A sap tap."}
+      - {n: 3, name: Sapwood spiral, kind: ramp, rect: [-1536, -1536, 1536, 1536], z: 0, h: 640, rise: 1536, shape: round, level: roots,
+         note: "A ring ramp 896 wide round a core 1,280 across, one and a half turns. Two landings 1,280 by 1,024."}
+      - {n: 4, name: The Hollow, kind: big, rect: [-1536, -1536, 1536, 1536], z: 1536, h: 4096, rise: 4096, shape: round, level: hollow,
+         note: "Set piece. A well 3,072 across and 4,096 high. A ledge ramp 640 wide runs two turns up the wall past four shelf-fungus landings 1,024 by 1,280: at 2,560 on the north wall (D06-1's knot beside it), 3,328 on the west, 4,096 on the south (D06-2's) and 4,864 on the east. Three ladders as short cuts, one up the north wall. The burl door at 3,584 in the west wall, the arch to the Bough hall at the top of the east wall. Amber sap windows in the bark all the way up."}
+      - {n: 5, name: Burl chamber, kind: side, rect: [-3584, -896, -1792, 896], z: 3584, h: 768, shape: rect, level: burls,
+         note: "Optional. A treant asleep in the wall."}
+      - {n: 6, name: Sap cistern, kind: big, rect: [-6400, -1280, -3840, 1280], z: 3328, h: 1280, shape: round, level: burls,
+         note: "Optional. An amber pool 1,792 across (glowing sap, not water: it is not swum) fills the middle, a rim 384 wide round it; an island 384 across in its middle holds the chest. The sap tap on the west wall by the pool's edge."}
+      - {n: 7, name: Bough hall, kind: big, rect: [1792, -1280, 5888, 1280], z: 5632, h: 1280, shape: rect, level: bough,
+         note: "A hollow bough. Windows of amber sap along both walls."}
+      - {n: 8, name: The Knot, kind: side, rect: [6144, -768, 7680, 768], z: 5888, h: 768, shape: rect, level: bough,
+         note: "The last quiet room before the crown."}
+      - {n: 9, name: The crown, kind: arena, rect: [7936, -2304, 12544, 2304], z: 6144, h: 2560, shape: round, level: bough, inside: 10,
+         note: "Boss room. A bough platform 4,608 across under the open sky, a living-wood parapet with unseen walls above it. Four cable anchors where Arborists come down. Its sky is the crown's own preset (kr_first_crown): Firstleaf's morning with the lamp due east at 4 degrees, so the lamp hangs ahead at the party's eye."}
+      - {n: 10, name: The deck (view), kind: vista, rect: [7808, -8192, 24192, 8192], z: 4608, h: 6144, shape: rect, level: bough,
+         note: "Open sky (kr_first_crown) round the Firstleaf miniature at 1:4.5 (15,132 across; K-33), centred in this room (x 16,000), its north to the map's north, its base 144 below the crown's floor (production wave 2: raised from 1,536 below, so that d06_v5_crown's camera sees the valley over the parapet). The crown hangs over the deck's west third; the valley spreads east to the Season Lock wall under the lamp, about 15,000 from the crown's gate. This copy leaves out the First Tree, which the party stands in, and lights itself (W-3). The trunk hides the west."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: door}
+      - {a: 1, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [896, 640], kind: ramp}
+      - {a: 4, b: 5, door: [512, 448], kind: door}
+      - {a: 5, b: 6, door: [512, 448], kind: door}
+      - {a: 4, b: 7, door: [768, 640], kind: arch}
+      - {a: 7, b: 8, door: [512, 448], kind: door}
+      - {a: 8, b: 9, door: [768, 640], kind: gate}
+    set_piece: "The Hollow, and then the crown: a platform in the open with the whole deck below and the lamp level with the party's eyes."
+    needs:
+      - {what: "A well 4,096 high with a ramp up its wall", status: exists, source: "Hesper D10's Coil Well is 1,536 square and 3,584 high, climbed by seven `path` rooms"}
+      - {what: "Ladders", status: exists, source: "objects.yml `ladders` (the party climbs at 192 per second; monsters never climb)"}
+      - {what: "The deck seen from the crown", status: proof, source: "the deck miniature in a vista room: ENGINE_WORK.md W-3"}
+      - {what: "The lamp level with the eye", status: exists, source: "a preset of the crown's own, kr_first_crown (a pinned `sun_direction` at 4 degrees, as Hesper's presets pin theirs); the miniature lights itself, so the low lamp does not relight it"}
+      - {what: "Petal storm", status: exists, source: "mist volumes on the platform and `evt.SetMist`; falling petals are shells with a scrolling texture, since an indoor open sky's weather is rain or snow only (game/maps/IndoorSceneYml.cpp:2019)"}
+      - {what: "Sap windows", status: exists, source: "translucent surfaces with glow"}
+    arena: {room: 9, clear: [4608, 4608], ceiling: 2560, features: "four cable anchors (destructibles, 500 each), parapet, the view"}
+
+  - id: D07
+    name: The Aviary
+    stem: kr_d07.blv
+    map: first
+    size: S
+    tiles: Glasshouse
+    door: {from: "kr_firstleaf.odm cell (145, 123.5)"}
+    sized_for: large
+    roamer: {widest: "Hunting Griffin (80 x 190)", needs: [224, 206]}
+    boss: The Sunbird
+    optional: true
+    rooms:
+      - {n: 1, name: Wire gate, kind: entry, rect: [-3840, -640, -2816, 640], z: 0, h: 640, shape: rect,
+         note: "A cage door."}
+      - {n: 2, name: Lower perches, kind: big, rect: [-2560, -2560, 2560, 2560], z: 0, h: 3840, shape: round,
+         note: "The floor of the dome: 5,120 across, 3,840 to the glass. Everything else in the Aviary stands inside it."}
+      - {n: 3, name: Hanging gardens, kind: platform, rect: [-2560, -2560, 2560, 2560], z: 1024, h: 2816, shape: round, inside: 2,
+         note: "A ring gantry 768 wide along the wall with four garden decks 1,280 square at the north-west, north-east, south-east and south-west; the north-west one is the first (D07-1's baskets over it). Two ramps 640 wide from the floor."}
+      - {n: 4, name: Sprinkler valve, kind: platform, rect: [-512, 1536, 512, 2560], z: 1792, h: 2048, shape: rect, inside: 2,
+         note: "Set piece. A deck 1,024 square on the north wall with the valve wheel, reached by a ladder from the gardens."}
+      - {n: 5, name: The nest, kind: arena, rect: [-1536, -1536, 1536, 1536], z: 2304, h: 1536, shape: round, inside: 2,
+         note: "Boss room. A platform 3,072 across on a column 1,024 across. Two bridges 640 wide from the gardens' ramps."}
+    links:
+      - {a: 1, b: 2, door: [768, 640], kind: gate}
+      - {a: 2, b: 3, door: [640, 448], kind: ramp}
+      - {a: 3, b: 4, door: [512, 448], kind: ladder}
+      - {a: 3, b: 5, door: [640, 448], kind: bridge}
+    set_piece: "The Sunbird burns to ash and rises again until the party turns the valve that starts the sprinklers on its nest."
+    needs:
+      - {what: "Decks and bridges inside one tall room", status: exists, source: "floating platforms (`base`) and ramps (`thickness`); Hesper D12's Bridge of Fangs, D10's well"}
+      - {what: "Sprinklers", status: exists, source: "a click event: `evt.SetMist` for the spray and a map variable the boss script reads (lane C)"}
+      - {what: "Falls from the decks", status: exists, source: "parapets and unseen walls (`visible: false`), as Hesper's H-113"}
+      - {what: "Events on deck tops", status: lua, source: "step events do not fire on floating platforms (Hesper D09): poll the party's position"}
+    arena: {room: 5, clear: [3072, 3072], ceiling: 1536, features: "the nest in the middle, 1,024 across; the dome's air for the Sunbird; two bridges"}
+
+  - id: D08
+    name: The Granary
+    stem: kr_d08.blv
+    map: last
+    size: M
+    tiles: Granary
+    door: {from: "kr_lastleaf.odm cell (128, 42.5)"}
+    sized_for: large
+    roamer: {widest: "Sporemother (88 x 238)", needs: [240, 362]}
+    boss: The Miller
+    rooms:
+      - {n: 1, name: Weighhouse, kind: entry, rect: [0, -896, 1792, 896], z: 0, h: 768, shape: rect,
+         note: "Scales and sacks."}
+      - {n: 2, name: Silo floor, kind: big, rect: [2048, -1536, 5120, 1536], z: 0, h: 2560, shape: round,
+         note: "The inside of a silo, 3,072 across and 2,560 high, lit by a band of slatted vents high in its wall. A seed drift heaped 640 high against the east wall (a lift floor) buries the arch to the Chute hall to its top until the gate lever, by the west door, sinks it 640 to the floor."}
+      - {n: 3, name: Chute hall, kind: big, rect: [5376, -1536, 8448, 1536], z: 0, h: 1280, shape: rect,
+         note: "The concept's Chute maze as a pillar hall: nine chute columns 384 square on a 1,024 grid, lanes 640 wide, chutes overhead."}
+      - {n: 4, name: Dust loft, kind: big, rect: [5632, -5632, 8192, -2048], z: 512, h: 1280, shape: rect,
+         note: "Set piece. Flour hangs in the air. Six spark lamps hang from the roof (environment.yml flour_dust)."}
+      - {n: 5, name: Seed vault, kind: side, rect: [8448, -4608, 10240, -2816], z: 512, h: 768, shape: rect,
+         note: "Optional. Seeds and a chest."}
+      - {n: 6, name: Mill room, kind: arena, rect: [8704, -1920, 12544, 1920], z: 0, h: 1792, shape: rect,
+         note: "Boss room. A four-arm sweep 3,072 across turns round the middle, its arms 96 to 352 above the floor. A brake lever in the north-east and in the south-west corner bay."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: door}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [768, 640], kind: ramp}
+      - {a: 4, b: 5, door: [512, 448], kind: door}
+      - {a: 3, b: 6, door: [768, 640], kind: gate}
+    set_piece: "The dust loft. Break a spark lamp and all the flour in the air burns at once: it hurts everyone in the room."
+    needs:
+      - {what: "Seed drifts that drain", status: exists, source: "Studio `lifts` (a floor that sinks 640, the arch's height) driven by a lever event"}
+      - {what: "Spark lamps", status: exists, source: "decoration destructibles with `on_destroyed`"}
+      - {what: "Flour haze", status: exists, source: "a mist volume lifted for good by `evt.SetMist(0)` once it has burnt"}
+      - {what: "The blast on monsters", status: lua, source: "`evt.DamagePlayer` for the party; monsters through an event missile or `evt.KillMapActor`-style damage (lane C names the call)"}
+      - {what: "The turning sweep", status: studio, source: "spin and `bodies: push` exist in the engine, not in Studio: ENGINE_WORK.md W-6. Its damage is a Lua zone poll (movers deal none)"}
+    arena: {room: 6, clear: [3840, 3840], ceiling: 1792, features: "the four-arm sweep, four corner bays 768 deep out of its reach, two brake levers in opposite bays (a click stalls the sweep for 20 s; 45 s to reset)"}
+
+  - id: D09
+    name: The Sunken Terraces
+    stem: kr_d09.blv
+    map: last
+    size: M
+    tiles: Glasshouse
+    door: {from: "kr_lastleaf.odm cell (49.5, 47)"}
+    sized_for: huge
+    roamer: {widest: "Pavonine Hydra (180 x 396)", needs: [424, 412]}
+    boss: The Seven-Crowned
+    rooms:
+      - {n: 1, name: Sluice stair, kind: entry, rect: [0, -768, 2048, 768], z: -768, h: 896, shape: rect,
+         note: "A stair hall 1,536 wide going down 768 from the door (floor 0) to the arch, in two flights with two landings; its ceiling of grates follows the stair, 896 over every step. A sluice channel 512 wide and 96 deep runs down the north side of the stair, with a pool 768 across at each of its two landings (lane C's koi; leash radius 384). The First cistern's water (surface -320) reaches through the open arch into the last flight: the lowest steps, 448 of the fall, are under water, so the stair walks into the first swim."}
+      - {n: 2, name: First cistern, kind: big, rect: [2304, -1536, 6400, 1536], z: -768, h: 1280, shape: rect,
+         note: "Columns 256 across on a 1,024 grid. Clear water 448 deep until the first valve is turned: the party swims across to the gallery's stair, which rises out of the water. A chest on the bed."}
+      - {n: 3, name: Valve gallery, kind: fight, rect: [2304, 1792, 9728, 3072], z: -128, h: 768, shape: rect,
+         note: "Set piece. A gallery 1,280 wide and 640 above the cistern floors, open to them through arches. The three valves stand here."}
+      - {n: 4, name: Second cistern, kind: big, rect: [6656, -1536, 9728, 1536], z: -768, h: 1280, shape: rect,
+         note: "Clear water 640 deep, to the gallery's level, until the second valve is turned. The party may swim and dive it at once: from the gallery it sees what waits below. Under water in the south wall is the culvert to the Drowned seedbank."}
+      - {n: 5, name: Third cistern, kind: fight, rect: [9984, -1280, 12544, 1280], z: -768, h: 1024, shape: rect,
+         note: "Clear water 640 deep. The third valve is a wheel on its bed: a dive of 640 to turn it. The door on is under the waterline and opens as the water falls."}
+      - {n: 6, name: Drowned seedbank, kind: side, rect: [7296, -3584, 9088, -1792], z: -896, h: 768, shape: rect,
+         note: "Optional. Reached by diving: a culvert 768 wide, 640 high and 1,024 long, all under water, about 5 s from air to air. Water to 640 with 128 of air under the ceiling. A chest on the bed. It drains with the second cistern."}
+      - {n: 7, name: Root siphon, kind: fight, rect: [12800, -896, 15872, 896], z: -1280, h: 1024, shape: rect,
+         note: "The floor slopes down 512 eastward, under a flat ceiling at -256 hung with lotus roots. Dry until the party is at its low point: then water rises 448 in 12 s (breakables.yml), to -832, and the boss gate at the low end stands half under it. The siphon's water and the deep cistern's are two volumes (prisms) that meet at the gate's plane: the gate opens at any level, and a party in the flood swims out through its upper half and drops onto the cistern's shelf. The drain wheel is at the high end."}
+      - {n: 8, name: The deep cistern, kind: arena, rect: [16128, -2048, 20224, 2048], z: -1280, h: 1792, shape: round,
+         note: "Boss room. A shelf 1,024 wide round the wall under 64 of water, with six broken columns and four braziers (a click flings coals at the hydra; 30 s to burn up again). In the middle a well 2,048 across and 768 deep: the hydra's water. A chest on its bed."}
+    links:
+      - {a: 1, b: 2, door: [768, 640], kind: arch}
+      - {a: 2, b: 3, door: [768, 640], kind: ramp}
+      - {a: 2, b: 4, door: [768, 640], kind: door}
+      - {a: 3, b: 4, door: [768, 640], kind: ramp}
+      - {a: 4, b: 5, door: [768, 640], kind: door}
+      - {a: 4, b: 6, door: [768, 640], kind: door}
+      - {a: 5, b: 7, door: [768, 640], kind: door}
+      - {a: 7, b: 8, door: [768, 640], kind: gate}
+    set_piece: "Three valves drain three cisterns in turn. Each one drained shows what was waiting under the water."
+    needs:
+      - {what: "See-through water", status: exists, source: "liquids.yml `opacity`, indoor faces"}
+      - {what: "Water to swim and dive in", status: exists, source: "objects.yml `water` volumes: swimming, diving, 15 s of breath (devdocs/INDOOR_OPEN_SKY.md, Swimming)"}
+      - {what: "A water level that falls and rises", status: studio, source: "the engine moves a volume's surface with a door mover (`mover_door_id`, game/maps/IndoorSceneYml.cpp:1428; MM9's Verhoffin Ruins); Studio's `water` has no key for it: ENGINE_WORK.md W-7. Without it the valves open sluice doors under water and the cisterns stay full"}
+      - {what: "Doors under the waterline", status: exists, source: "Studio `doors` opened by the valve events (wiring.yml)"}
+      - {what: "Light through grates", status: exists, source: "baked indoor lighting and pulsing lights"}
+    arena: {room: 8, clear: [4096, 4096], ceiling: 1792, features: "a shelf 1,024 wide under ankle-deep water, a middle well 2,048 across and 768 deep, six columns for cover, four braziers as click events"}
+
+  - id: D10
+    name: The Rot
+    stem: kr_d10.blv
+    map: last
+    size: M
+    tiles: Rot
+    door: {from: "kr_lastleaf.odm cell (142.5, 75.5)"}
+    sized_for: huge
+    roamer: {widest: "Great Cull (168 x 360)", needs: [400, 376]}
+    boss: Old Mould
+    rooms:
+      - {n: 1, name: Midden hatch, kind: entry, rect: [0, -768, 1536, 768], z: 0, h: 640, shape: rect,
+         note: "A ramp down from the hatch. Steam."}
+      - {n: 2, name: First warm cellar, kind: fight, rect: [1792, -1152, 4096, 1152], z: 0, h: 768, shape: rect,
+         note: "The concept's Warm tunnels as two vaulted cellars joined by an arch 768 wide."}
+      - {n: 3, name: Second warm cellar, kind: fight, rect: [4352, -1152, 6656, 1152], z: 0, h: 768, shape: rect,
+         note: "Glowing caps for light."}
+      - {n: 4, name: Mycelium veils, kind: big, rect: [6912, -1280, 10752, 1280], z: 0, h: 1280, shape: rect,
+         note: "Five rows of three veils cross the hall 640 apart (x 7,552 to 10,112), each veil 640 wide and 640 tall, leaving 320 clear at each wall. Each hangs to the floor from a rail 640 up, and the rails hang from the ceiling on chains. Cut through them or go round by the walls."}
+      - {n: 5, name: Spore hall, kind: big, rect: [11008, -1536, 14080, 1536], z: 0, h: 1280, shape: rect,
+         note: "The concept's Spore galleries as one hall. Two great caps stand in it on stems 384 across, at (12,160, -640) and (13,056, 640): the caps (1,024 across) close D10-2's recesses in the ceiling and are the hall's only pillars. Twelve spore sacs on the walls and the two stems."}
+      - {n: 6, name: The Cull pit, kind: big, rect: [10752, -5376, 14336, -1792], z: -1024, h: 2048, shape: round,
+         note: "Set piece. A pit 3,584 across and 1,024 deep. A ledge 640 wide goes down round its wall from the ramp at the rim (0) to the floor; halfway down, at -512, it passes the east wall, where the door to the cathedral opens level with that room's floor. The Culls rise when the party reaches the floor."}
+      - {n: 7, name: Glowcap cathedral, kind: arena, rect: [14592, -2816, 19712, 768], z: -512, h: 2304, shape: rect,
+         note: "Boss room. The boss gate from the Spore hall (floor 0) opens on a stair 768 wide that falls 512 through the gate's neck and the room's first 512. Six cap pillars 512 across in two rows of three (x 16,384, 17,664 and 18,944 on the lines y -2,304 and 256), their glowing caps under the roof the room's light. Eight marked spots on the floor, 1,024 apart, where lane C's Mould Carpets grow. A mound 1,280 across and 128 high at the east end for Old Mould."}
+    links:
+      - {a: 1, b: 2, door: [768, 640], kind: door}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [768, 640], kind: arch}
+      - {a: 4, b: 5, door: [768, 640], kind: arch}
+      - {a: 5, b: 6, door: [768, 640], kind: ramp}
+      - {a: 5, b: 7, door: [768, 640], kind: gate}
+      - {a: 6, b: 7, door: [512, 448], kind: door}
+    set_piece: "The Cull pit. Everything the ship rejected was composted here, and not all of it stayed down."
+    needs:
+      - {what: "Veils to cut", status: exists, source: "destructible panels, translucent"}
+      - {what: "Spore sacs", status: exists, source: "decoration destructibles; the burst is Lua (`evt.DamagePlayer`, a world effect)"}
+      - {what: "Steam and spore haze", status: exists, source: "mist volumes"}
+      - {what: "Carpets that grow back and burn", status: exists, source: "lane C's Mould Carpet monster rows on eight marked spots (combat/bosses.md). Not destructibles: a broken destructible is not known to come back, and it takes every kind of damage alike"}
+    arena: {room: 7, clear: [5120, 3584], ceiling: 2304, features: "six cap pillars, eight marked carpet spots (lane C's rows), Old Mould's mound at the east end"}
+
+  - id: D11
+    name: The Byre
+    stem: kr_d11.blv
+    map: last
+    size: S
+    tiles: Granary
+    door: {from: "kr_lastleaf.odm cell (54.5, 121)"}
+    sized_for: huge
+    roamer: {widest: "Iron Bull (134 x 291)", needs: [332, 336]}
+    boss: The First Bull
+    optional: true
+    rooms:
+      - {n: 1, name: Yard gate, kind: entry, rect: [0, -768, 1536, 768], z: 0, h: 768, shape: rect,
+         note: "A brass gate bent outward."}
+      - {n: 2, name: Stall rows, kind: big, rect: [1792, -1280, 5888, 1280], z: 0, h: 1280, shape: rect,
+         note: "An aisle 1,280 wide down the middle with four open stalls 896 wide and 640 deep along each long wall, 256 of wall at each end. The second and third stalls on each side have gates (D11-1). The Feed store's door is in the back wall of the first stall on the south side."}
+      - {n: 3, name: Feed store, kind: side, rect: [1792, -3328, 3584, -1536], z: 0, h: 768, shape: rect,
+         note: "Optional. Deep straw, a chest. Reached through the back of the first south stall."}
+      - {n: 4, name: The pen, kind: arena, rect: [6144, -1792, 9728, 1792], z: 0, h: 1536, shape: round,
+         note: "Boss room. Four ceramic pillars 384 across, 1,024 from the centre: destructibles that only the Bull's script breaks (`trigger_only`), so the party cannot waste them."}
+    links:
+      - {a: 1, b: 2, door: [768, 640], kind: gate}
+      - {a: 2, b: 3, door: [512, 448], kind: door}
+      - {a: 2, b: 4, door: [768, 640], kind: gate}
+    set_piece: "A charge that misses the party and hits a pillar stuns the bull and drops part of the roof."
+    needs:
+      - {what: "Pillars that break", status: exists, source: "destructible platforms; the charge that breaks one is the boss's script (`evt.DestroyDestructible`, lane C), since monsters do not damage destructibles"}
+      - {what: "Falling roof", status: lua, source: "a world effect, camera shake and `evt.DamagePlayer` in a circle"}
+    arena: {room: 4, clear: [3584, 3584], ceiling: 1536, features: "four pillars the bull can be led into"}
+
+  - id: D12
+    name: The Threshing Hall
+    stem: kr_d12.blv
+    map: last
+    size: L
+    tiles: Granary
+    door: {from: "kr_lastleaf.odm cell (92.5, 85), the Combine's reel"}
+    sized_for: huge
+    roamer: {widest: "Tiller (150 x 220)", needs: [364, 362]}
+    boss: The Harvest Warden
+    rooms:
+      - {n: 1, name: Intake throat, kind: big, rect: [0, -1280, 3072, 1280], z: 0, h: 1536, shape: rect,
+         note: "The floor climbs 512. The stalled reel's blades cross overhead as beams."}
+      - {n: 2, name: Belt hall, kind: big, rect: [3328, -1536, 8448, 1536], z: 512, h: 1280, shape: rect,
+         note: "The concept's Belt galleries as one hall. Three belts 768 wide run its length, 192 above the floor: the outer two against the long walls, and between them two floor lanes 384 wide."}
+      - {n: 3, name: Threshing drum, kind: big, rect: [8704, -1792, 11776, 1792], z: 512, h: 2048, shape: rect,
+         note: "Set piece. A drum 1,536 across and 2,816 long hangs across the room on a north-south axle borne in the north and south walls, its underside 448 above the floor. Railed catwalks 640 wide at floor level pass it on its west and east sides."}
+      - {n: 4, name: Sieve decks, kind: big, rect: [12032, -1536, 16128, 1536], z: 0, h: 1280, shape: rect,
+         note: "Three decks, each about 1,365 long, step down eastward: at 512 (level with the drum room's arch), 256 and 0, with rails at each step. Grate floors over the chaff pit. The arch to the hangar and the gate to the cab open off the last deck (0)."}
+      - {n: 5, name: Chaff pit, kind: fight, rect: [12544, -1280, 15104, 1280], z: -1024, h: 768, shape: rect,
+         note: "Optional, under the sieve decks. Dust haze; the chaff heaped on its floor glows dim gold and lights the grates from below. A chest."}
+      - {n: 6, name: Tiller hangar, kind: big, rect: [12032, -4864, 16128, -1792], z: 0, h: 1536, shape: rect,
+         note: "Six Tillers asleep in bays 1,024 wide. A starter coil on each bay's wall (a destructible, 300): a Tiller whose coil is broken cannot start."}
+      - {n: 7, name: Engine room, kind: side, rect: [9344, 2048, 11136, 3840], z: 512, h: 1024, shape: rect,
+         note: "The start lever and the governor."}
+      - {n: 8, name: Driver's cab, kind: arena, rect: [16384, -3328, 20480, 1280], z: 0, h: 2048, shape: rect,
+         note: "Boss room, its floor level with the last sieve deck and the hangar. Gates from both in the west wall. A row of tall windows in the east wall, sills 512 over the floor and heads at 1,792, shows only sky: the cab sits at the Combine's front over its reel and looks toward the lamp, so the map's sky is kr_last_cab, Lastleaf's afternoon with the lamp turned to the map's east at 30 degrees. The disc shows only from within about 3,200 of the windows; the low gold light falls through them across the middle of the floor."}
+    links:
+      - {a: 1, b: 2, door: [768, 640], kind: arch}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [768, 640], kind: arch}
+      - {a: 3, b: 7, door: [512, 448], kind: door}
+      - {a: 4, b: 5, door: [768, 640], kind: ramp}
+      - {a: 5, b: 6, door: [768, 640], kind: ramp}
+      - {a: 4, b: 6, door: [768, 640], kind: arch}
+      - {a: 4, b: 8, door: [1024, 768], kind: gate}
+      - {a: 6, b: 8, door: [1024, 768], kind: gate}
+    set_piece: "The Harvest Warden starts the engine. The drum turns, the belts run, the floor shakes, and the fight moves through a machine that is working again."
+    needs:
+      - {what: "The turning drum", status: studio, source: "spin: ENGINE_WORK.md W-6. Its damage is a Lua zone poll"}
+      - {what: "Running belts", status: exists, source: "scrolling textures for the look; `evt.PushParty` from a 1 s poll for the pull"}
+      - {what: "Shaking floor", status: exists, source: "`evt.CameraShake`: devdocs/mm9_rework/MM9_CUTSCENES.md"}
+      - {what: "Grate floors", status: exists, source: "alpha-cut textures on platforms"}
+      - {what: "Sky in the windows", status: exists, source: "sky faces behind translucent panes"}
+    arena: {room: 8, clear: [4096, 4608], ceiling: 2048, features: "two gates 1,024 by 768 so the Tillers (at most 336 across) can enter, the scythe reel's sweep across the middle; no hazard of lane W's in the cab"}
+
+  - id: D13
+    name: The Sun Rail
+    stem: kr_d13.blv
+    map: last
+    size: M
+    tiles: Sunworks
+    door: {from: "kr_lastleaf.odm cell (27.5, 68.5), the tower on the Season Lock wall (Lastleaf's west wall) beside the gate", to: "kr_d14.blv"}
+    sized_for: large
+    roamer: {widest: "Solar Array (115 x 345)", needs: [294, 362]}
+    boss: The Lamplighter
+    rooms:
+      - {n: 1, name: Tower climb, kind: shaft, rect: [0, -896, 1792, 896], z: 0, h: 3584, rise: 3072, shape: rect,
+         note: "A lift 1,024 square, travel 3,072 (12 s). A ramp 640 wide round the wall for those who walk."}
+      - {n: 2, name: Sky hatch, kind: fight, rect: [2048, -1024, 4096, 1024], z: 3072, h: 1024, shape: rect,
+         note: "Set piece. The dark honeycomb back of a sky panel, lit only by light leaking at its seams. A ramp 768 wide rises 512 from the floor's middle to the east wall; over its head, in the ceiling's east edge, is the round hatch, 1,024 across, opened by a hand wheel on the east wall. Open, the ramp goes up through it into the open, onto the gantries' west end."}
+      - {n: 3, name: Rail gantries, kind: big, rect: [4352, -1024, 10496, 1024], z: 3584, h: 2560, shape: rect, inside: 8,
+         note: "A deck 2,048 wide and 6,144 long with glass panes 1,024 square down its middle. The rail runs south along the top of the Season Lock wall, so this map's east is the ship's south: the glass strip lies over the Lock wall's miniature, Firstleaf below on the right (south), Lastleaf on the left. Five shutters 768 wide on the deck's north half, 1,152 apart (x 5,120 to 9,728). The lamp is ahead, low."}
+      - {n: 4, name: Heliostat array, kind: big, rect: [10752, -1792, 14336, 1792], z: 3584, h: 2560, shape: rect, inside: 8,
+         note: "A deck 3,584 square above the Season Lock wall, at the decks' south end. Four mirror mounts, fixed plinths 768 across, each with a hand wheel (a click event). The mirrors on them are lane C's Lamp Mirrors, which face the lamp ahead."}
+      - {n: 5, name: Panel store, kind: side, rect: [2304, 1280, 4096, 3072], z: 3072, h: 896, shape: rect,
+         note: "Optional. Spare sky panels, a chest."}
+      - {n: 6, name: Lamp approach, kind: arena, rect: [14592, -1920, 19200, 1920], z: 3584, h: 2560, shape: rect, inside: 8,
+         note: "Boss room, open. The rail runs down the middle on a beam 256 high with three marked stops (west, middle, east), the floor clear for 512 beside each. Two shutters, at (16,000, 1,280) and (17,280, -1,280). It lies past the decks' south walls: open sky under it, both decks behind and below, the lamp ahead."}
+      - {n: 7, name: To Midsummer, kind: entry, rect: [19456, -640, 20992, 640], z: 3584, h: 768, shape: rect,
+         note: "The door to D14."}
+      - {n: 8, name: Both decks (view), kind: vista, rect: [4224, -7168, 19328, 7168], z: 2304, h: 6144, shape: rect,
+         note: "Open sky, kr_sun_rail: black with stars above and below the horizon, the lamp ahead (due east in this map) 15 degrees up, held 12:00. Both deck miniatures at 1:10 (6,810 each; K-33) lie either side of the line y 0, which is the Season Lock wall's, under the rail: Firstleaf to the south, Lastleaf to the north, their north walls at x 4,224 (the map's west is the ship's north) and their south walls under the Heliostat array's west edge, their ground 1,280 under the decks. Past them, under the Lamp approach, open sky to the lamp. They light themselves (W-3)."}
+    links:
+      - {a: 1, b: 2, door: [512, 448], kind: lift}
+      - {a: 2, b: 3, door: [768, 640], kind: ramp}
+      - {a: 2, b: 5, door: [512, 448], kind: door}
+      - {a: 3, b: 4, door: [2048, 640], kind: bridge}
+      - {a: 4, b: 6, door: [768, 640], kind: gate}
+      - {a: 6, b: 7, door: [768, 640], kind: gate}
+    set_piece: "The lamp flares on a cycle. Between flares the party runs from shutter to shutter with both decks under its feet."
+    needs:
+      - {what: "Decks in the open with both decks below", status: proof, source: "floating platforms in a vista room over two miniatures: ENGINE_WORK.md W-3"}
+      - {what: "The lamp ahead, low, at a held noon", status: engine, source: "a preset of the map's own, kr_sun_rail (stars, `below_horizon: sky`, `sun_direction` pinned east at 15 degrees), held 12:00 by ENGINE_WORK.md W-1"}
+      - {what: "Glass floor panes", status: proof, source: "translucent platforms (openyamm-studio/tests/CoreTests.cpp tests one); nobody has walked on one over a view yet"}
+      - {what: "The flare", status: lua, source: "`evt.SetLight` pulses, a 1 s position poll against the shutters' shadows, `evt.DamagePlayer`"}
+      - {what: "Mirror mounts and hand wheels", status: exists, source: "fixed plinths and click events; turning a mirror is lane C's rule on its Lamp Mirror row (the mirror changes side)"}
+      - {what: "Lift", status: exists, source: "as D01"}
+    arena: {room: 6, clear: [4608, 3840], ceiling: 2560, features: "the rail beam down the middle with three marked stops, two shutters for the flare, open sky. The flare is lane W's loop and stops when the Lamplighter dies (QBit 121061)"}
+
+  - id: D14
+    name: Midsummer
+    stem: kr_d14.blv
+    map: last
+    size: L
+    tiles: Sunworks
+    door: {from: "kr_d13.blv"}
+    sized_for: huge
+    roamer: {widest: "Deep Tiller (168 x 246)", needs: [400, 362]}
+    boss: The Husbandman
+    rooms:
+      - {n: 1, name: The Lamp Room, kind: big, rect: [0, -1792, 3584, 1792], z: 0, h: 2304, shape: round,
+         note: "The lamp in its dock: a sphere 1,280 across hung in the middle of the room, its centre 960 over the floor, in a cage of heat-blued grilles. It is the room's light (and, through the ship, the lamp both decks see over the Season Lock wall); the arch to the gallery is under it in the east wall. No fight."}
+      - {n: 2, name: Lamp gallery, kind: corridor, rect: [3840, -384, 5120, 384], z: 0, h: 640, shape: rect,
+         note: "The only corridor on Kore's main line: 768 wide, 1,280 long."}
+      - {n: 3, name: Calendar hall, kind: big, rect: [5376, -2304, 9984, 2304], z: 0, h: 2560, shape: round,
+         note: "Set piece. The orrery: four brass rings, 1,280, 2,048, 2,816 and 3,584 across, hang level and concentric about the hall's middle, 1,280 above the floor, and turn overhead. Four pedestals 1,100 north, east, south and west of the middle. Lit by glowing gold seams in the floor and walls."}
+      - {n: 4, name: Winter ring, kind: fight, rect: [4864, 2560, 7424, 5632], z: 0, h: 1280, shape: rect,
+         note: "The hall of the first ring's lock. Cold, as the Rimeworks: frost on every surface. Its west wall is ice lit from within (the room's light, with small cyan lamps), D14-1's cell behind it. Two glass-fronted exhibit cases, each 1,024 wide and 640 deep, stand against the south wall west of the arch, with the ring's case lever between them (lane C's dormant exhibits)."}
+      - {n: 5, name: Spring ring, kind: fight, rect: [7680, 2560, 10240, 5632], z: 0, h: 1280, shape: rect,
+         note: "The hall of the second ring's lock. Mist and blossom; gold seams. Two exhibit cases against the south wall east of the arch, with the ring's case lever between them, as the Winter ring's."}
+      - {n: 6, name: Harvest ring, kind: fight, rect: [6400, -5632, 8960, -2560], z: 0, h: 1280, shape: rect,
+         note: "The hall of the third ring's lock. Chaff and a turning reel."}
+      - {n: 7, name: The bridge, kind: arena, rect: [10240, -2816, 15872, 1792], z: 0, h: 2560, shape: rect,
+         note: "Boss room. A tree grown through the deck, trunk 1,024 across at (13,824, -768), off centre, its roots over the floor and its crown pressed to the ceiling; the gate to the helm is in the east wall behind it. Three glass panes 1,280 wide in the south wall, from the floor to 1,024 (a look down needs glass to the floor), centred at x 11,648, 13,056 and 14,464, look down on both decks. Six bloom nodes on the walls, two each on the north, east and south walls (the south wall's two beyond the panes). Lit by gold seams and the blossoms; starlight in the panes."}
+      - {n: 8, name: The helm, kind: entry, rect: [16128, -768, 17920, 768], z: 0, h: 1024, shape: rect,
+         note: "The Lantern takes the helm here. The ending: it cannot move the lamp, so it turns it down in its dock."}
+      - {n: 9, name: Both decks (view), kind: vista, rect: [9216, -11264, 17920, -3072], z: -1536, h: 6144, shape: rect,
+         note: "Open sky with no sun, kr_midsummer (black with stars above and below the horizon: the lamp is in this map's Lamp Room), round both deck miniatures at 1:16 (4,256 each), seen through the bridge's panes. They lie north to north, side by side: Firstleaf west and Lastleaf east of the Season Lock wall's line at x 13,568, nearly straight ahead of the middle pane, so the bridge looks south along the wall; their north walls about 2,600 from the panes. They light themselves (W-3)."}
+    links:
+      - {a: 1, b: 2, door: [768, 640], kind: arch}
+      - {a: 2, b: 3, door: [768, 640], kind: arch}
+      - {a: 3, b: 4, door: [768, 640], kind: arch}
+      - {a: 3, b: 5, door: [768, 640], kind: arch}
+      - {a: 3, b: 6, door: [768, 640], kind: arch}
+      - {a: 3, b: 7, door: [1024, 768], kind: gate}
+      - {a: 7, b: 8, door: [768, 640], kind: gate}
+      - {a: 7, b: 9, door: [1280, 1024], kind: pane}
+    set_piece: "The calendar is a brass orrery of four rings. Each Almanac frees one ring; the fourth is held by the Husbandman."
+    needs:
+      - {what: "Orrery rings that turn without end", status: studio, source: "spin: ENGINE_WORK.md W-6. With today's Studio each ring turns a fixed angle when its Almanac is set"}
+      - {what: "The decks through the bridge's panes", status: proof, source: "ENGINE_WORK.md W-3"}
+      - {what: "Bloom nodes to cut", status: exists, source: "decoration destructibles (lane C's boss rule)"}
+      - {what: "The year turning", status: engine, source: "the held hour is released by the ending's QBit: ENGINE_WORK.md W-1; the cinematic is devdocs/mm9_rework/MM9_CUTSCENES.md"}
+    arena: {room: 7, clear: [5632, 4608], ceiling: 2560, features: "the tree off centre, six bloom nodes on the walls (destructibles, 900 each), three panes, room for seed pods to land"}

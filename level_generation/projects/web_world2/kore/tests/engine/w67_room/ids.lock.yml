@@ -1,0 +1,6 @@
+format: 0
+sectors:
+  room:hall: 1
+doors:
+  mover:gauge: 1
+  mover:sweep: 2

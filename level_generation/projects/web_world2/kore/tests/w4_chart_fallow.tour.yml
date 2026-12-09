@@ -1,0 +1,13 @@
+# Lane W, wave 4: the star chart's last state, opened fresh from the after-Year save (output/kore/W/saves/
+# kr_after_year.oysav: 121060 set by tests/w4_year.yml; Kore named here). Run with
+#   tools/run_game.sh --isolated kore-w-chart-fallow --binary output/kore/bin/openyamm --assets <root> --world kore
+#     --save output/kore/W/saves/kr_after_year.oysav --set debug.screenshot_tour_path=<this file>
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/W/chart
+settle_seconds: 2
+exit: true
+shots:
+  - name: chart_fallow_from_save
+    position: [-30720, 5632, 2900]
+    yaw: 0
+    pitch: 0
+    commands: ['lua SetQBit(QBit(121050))', 'townportal web']

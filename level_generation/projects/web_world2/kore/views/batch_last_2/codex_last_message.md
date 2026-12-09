@@ -1,0 +1,3 @@
+Generated all four Lastleaf views with the built-in image tool and verified each saved file as a 1536 × 1024 PNG. [DONE.md](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/views/batch_last_2/DONE.md) links each image and records its contents.
+
+All four use the first generation. One detail differs from the brief: five parked Tillers are clearly visible in Old Share’s left row, which calls for six.

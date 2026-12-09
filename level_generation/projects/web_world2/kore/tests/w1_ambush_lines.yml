@@ -1,0 +1,136 @@
+# Lane W, wave 1 (W_INVENTORY.md section F; L_lantern_triggers.md section 2; K-32): who speaks after a drop. D01's
+# ceiling drop (D01-1, Gardeners: six Pruners) springs on its plate: the ship says its line as it opens (ship.D01-1,
+# each opening) and the Lantern says nothing then; once the drop's group is dead the Lantern says the first drop's
+# teaching line (voice.drop_after, once a game), from the kill hook (Kore.ambushesCleared) or D01's own after event,
+# whichever comes first, never both. Then the burst (F-1 on Firstleaf: mantises in the fogged second glasshouse,
+# sprung by the party's step inside, no Gardeners so no ship): once its group is dead the Lantern says the first burst's
+# teaching line (voice.burst_after, once a game) from the kill hook; Firstleaf's events call only "sprung".
+# Lines play as text until lane L's clips are installed; evt.VoiceLinesStarted() lists them all the same.
+id: kore.w1_ambush_lines
+title: "Kore: the ship speaks as a drop opens, the Lantern after it and after a burst, once each"
+world: kore
+mode: faithful
+tags: [kore, w1]
+steps:
+  - new_game_flow:
+      start_map: kr_d01.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 60, skills: [], equipment: {}}
+          - {name: Bram, class: Paladin, level: 60, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - note: "The arrival's four lines play out first (about 35 s as text): the ship's line would queue behind them"
+  - advance_runtime: {seconds: 45}
+  - lua_event:
+      world_common: true
+      source: |
+        local function words(key) return KoreData.lines[key].choices[1].parts[1].text end
+        local function started(text)
+            local count = 0
+            for _, line in ipairs(evt.VoiceLinesStarted()) do
+                if string.find(line.text, text, 1, true) then count = count + 1 end
+            end
+            return count
+        end
+        assert(started(words("ship.D01-1")) == 0, "no ship line before the drop")
+        assert(started(words("voice.drop_after")) == 0, "no teaching line before the drop")
+  - note: "Onto the drop's plate in the decon vestibule (D01 event 6): both slabs come down with the Pruners"
+  - walk_to: {x: 1800, y: 0, z: 0, z_tolerance: 300, radius: 200, timeout_seconds: 60}
+  - walk_to: {x: 2432, y: 640, z: 0, z_tolerance: 300, radius: 200, timeout_seconds: 60}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function words(key) return KoreData.lines[key].choices[1].parts[1].text end
+        local function started(text)
+            local count = 0
+            for _, line in ipairs(evt.VoiceLinesStarted()) do
+                if string.find(line.text, text, 1, true) then count = count + 1 end
+            end
+            return count
+        end
+        assert(evt.GetMapVar("kr_amb_d01_1_sprung", 0) == 1, "the drop sprang")
+        for _, line in ipairs(evt.VoiceLinesStarted()) do
+            print(string.format("W1 voice at %.1f s: %s", line.start or -1, line.text))
+        end
+        assert(started(words("ship.D01-1")) == 1, "the ship speaks once as the drop opens: "
+               .. started(words("ship.D01-1")))
+        assert(started(words("voice.drop_after")) == 0, "the Lantern holds her line while the Pruners live")
+  - note: "The drop's six Pruners (Pruner A, 12010) die; the turrets beyond the hatch are left alone"
+  - damage_actor: {all: true, monster_ids: [12010], amount: 100000}
+  - advance_runtime: {seconds: 20}
+  - lua_event:
+      world_common: true
+      source: |
+        local function words(key) return KoreData.lines[key].choices[1].parts[1].text end
+        local function started(text)
+            local count = 0
+            for _, line in ipairs(evt.VoiceLinesStarted()) do
+                if string.find(line.text, text, 1, true) then count = count + 1 end
+            end
+            return count
+        end
+        assert(evt.CheckMonstersKilled(ActorKillCheck.Group, 60, 0, false), "the drop's group is dead")
+        local after = started(words("voice.drop_after"))
+        print("W1 ambush lines: ship " .. started(words("ship.D01-1")) .. ", drop_after " .. after)
+        assert(after == 1, "the first drop's teaching line once after the group's death: " .. after)
+        assert(started(words("ship.D01-1")) == 1, "the ship said its line once")
+        assert(evt.GetGlobalVar("kr_ambush_open_D01-1", 0) == 2, "the drop's after is handled")
+  - note: "Firstleaf's Arrival Terrace (D01's lift): Through the Lock's lines first (about 40 s as text)"
+  - set_pose: {map: kr_firstleaf.odm, x: -30720, y: 5632, z: 2816, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 45}
+  - lua_event:
+      world_common: true
+      source: |
+        local function words(key) return KoreData.lines[key].choices[1].parts[1].text end
+        local function started(text)
+            local count = 0
+            for _, line in ipairs(evt.VoiceLinesStarted()) do
+                if string.find(line.text, text, 1, true) then count = count + 1 end
+            end
+            return count
+        end
+        assert(started(words("voice.burst_after")) == 0, "no burst line before the burst")
+        assert(evt.GetGlobalVar("kr_ambush_open_F-1", 0) == 0, "F-1 still waits")
+  - note: "Into the fogged second glasshouse (F-1's ring, 640 round (-28096, 27136), Firstleaf's west clock)"
+  - set_pose: {map: kr_firstleaf.odm, x: -28096, y: 26752, z: 1344, yaw: 1.57, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local function words(key) return KoreData.lines[key].choices[1].parts[1].text end
+        local function started(text)
+            local count = 0
+            for _, line in ipairs(evt.VoiceLinesStarted()) do
+                if string.find(line.text, text, 1, true) then count = count + 1 end
+            end
+            return count
+        end
+        assert(evt.GetMapVar("kr_f1_open", 0) == 1, "the burst sprang")
+        assert(evt.GetGlobalVar("kr_ambush_open_F-1", 0) == 1, "F-1 is open")
+        assert(started(words("voice.burst_after")) == 0, "the Lantern holds the burst line while the mantises live")
+  - note: "F-1's mantises (Mantis A and B, 12230 and 12231) die"
+  - damage_actor: {all: true, monster_ids: [12230, 12231], amount: 100000}
+  - advance_runtime: {seconds: 20}
+  - lua_event:
+      world_common: true
+      source: |
+        local function words(key) return KoreData.lines[key].choices[1].parts[1].text end
+        local function started(text)
+            local count = 0
+            for _, line in ipairs(evt.VoiceLinesStarted()) do
+                if string.find(line.text, text, 1, true) then count = count + 1 end
+            end
+            return count
+        end
+        for _, line in ipairs(evt.VoiceLinesStarted()) do
+            print(string.format("W1 voice at %.1f s: %s", line.start or -1, line.text))
+        end
+        assert(evt.CheckMonstersKilled(ActorKillCheck.Group, 60, 0, false), "the burst's group is dead")
+        local after = started(words("voice.burst_after"))
+        print("W1 ambush lines: burst_after " .. after)
+        assert(after == 1, "the first burst's teaching line once after the group's death: " .. after)
+        assert(started(words("voice.drop_after")) == 0, "the drop's line is not said again here")
+        assert(evt.GetGlobalVar("kr_said_voice.drop_after", 0) == 1, "the drop's line was said once, in D01")
+        assert(evt.GetGlobalVar("kr_ambush_open_F-1", 0) == 2, "the burst's after is handled")

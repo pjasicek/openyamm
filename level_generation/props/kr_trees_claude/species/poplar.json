@@ -1,0 +1,146 @@
+{
+ "note": "Kore Lombardy poplar (Lastleaf's windbreak rows, 107): a narrow column of upswept branches with small leaves turning gold (Lastleaf is the autumn deck), widest a little under half way, rounded tip; ~1,100 tall, ~260 across. Conifer route (conifer_build.py) with the leaf atlas. First version.",
+ "kind": "conifer",
+ "atlas": "leaves",
+ "seed": 5401,
+ "conifer": {
+  "crown_low": 0.06,
+  "whorl_top": 0.94,
+  "whorl_spacing": [
+   0.55,
+   0.32
+  ],
+  "branches_per_whorl": [
+   5,
+   4
+  ],
+  "elevation": [
+   60,
+   76
+  ],
+  "droop": [
+   0.02,
+   0.01
+  ],
+  "tip_lift": 0.0,
+  "reach": 1.0,
+  "trunk_radius": 0.22,
+  "flare": 0.3,
+  "roll": 35,
+  "aspect": 0.85,
+  "main_width": 1.0,
+  "leader": 0.05,
+  "coverage": 0.4,
+  "inner_shade": 0.35,
+  "normal_up": 0.5,
+  "spray": {
+   "u": [
+    0.2,
+    0.9
+   ],
+   "yaw": [
+    20,
+    50
+   ],
+   "pitch": [
+    20,
+    45
+   ],
+   "length": [
+    0.3,
+    0.5
+   ],
+   "roll": 55,
+   "scale": 1.1
+  },
+  "seg_main": [
+   2,
+   1,
+   1
+  ],
+  "seg_spray": [
+   2,
+   1,
+   1
+  ],
+  "cone_ao": {
+   "floor": 0.45,
+   "power": 1.4,
+   "low": 0.72
+  },
+  "shell": {
+   "inset": 0.4,
+   "dark": 0.25,
+   "z1": 0.88
+  }
+ },
+ "leaves": {
+  "cells": [
+   14,
+   15,
+   12,
+   13
+  ],
+  "target_srgb": [
+   200,
+   176,
+   60
+  ],
+  "sun": {
+   "value": 0.07,
+   "sat": 0.08,
+   "lo": 0.45,
+   "hi": 0.85
+  },
+  "floor": 0.17
+ },
+ "bark": {
+  "target_srgb": [
+   140,
+   132,
+   116
+  ],
+  "tile": 1.2,
+  "occlusion_floor": 0.5
+ },
+ "lod": {
+  "triangles": [
+   3000,
+   1300,
+   500
+  ],
+  "grow": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.06,
+    1.18
+   ],
+   [
+    1.2,
+    1.6
+   ]
+  ],
+  "tone": [
+   1.0,
+   0.8,
+   0.765
+  ]
+ },
+ "impostor_tone": [
+  1.03,
+  1.03,
+  1.03
+ ],
+ "transparent_bounces": 64,
+ "occlusion": {
+  "floor": 0.3,
+  "range": 0.7,
+  "power": 1.25
+ },
+ "translucency": 0.3,
+ "sprite": "poplar.png",
+ "height_units": 1100
+}

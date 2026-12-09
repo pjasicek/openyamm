@@ -1,0 +1,18 @@
+MAW: MM9's artifact, relic and set weapons get MAW damage and keep their own effects
+
+Discord, 2026-11-27: under MAW Black's Heart hit for 1 and Everstrike loosed no arrow. MAW takes a weapon's damage
+only from a base or an artifact row, and MM9's artifact, relic and set weapons had neither (decided by a design
+decider session, devdocs/maw/MM9_BALANCE_DESIGN.md section 7):
+- the 24 artifacts and relics (10175-10199) are world artifact rows in worlds/mm9/item_bases.yml (drop 0, weapon
+  base, rung 6, the item's dice, strength 1.10 or 1.15 for relics), the set weapons 10219, 10224, 10229 and 10234
+  rows at rung 3.5, and the Wooden Sword a base;
+- `own_effects: true` (MawArtifact::ownEffects): the item keeps MM9's own stats, resistances and skills, and its
+  description keeps its "(Effects: ...)" note;
+- written by tools/maw/mm9_balance.py from balance.yml (items.artifact_weapons, set_weapons, extra_bases); the tool
+  fails when an MM9 weapon has no row.
+Tests: MawCraftingTests "MM9's artifact, relic and set weapons have MAW damage and keep their own effects";
+tests/scenarios/mm9/maw_artifact_weapons.yml.
+
+Changelog:
+MAW:
+- MM9's artifact, relic and set weapons (Black's Heart, Everstrike and others) deal MAW damage and keep their effects.

@@ -1,0 +1,25 @@
+{
+  "prompt": "Edit the first image paint_mask_guide.png in place as a geometry-locked texture atlas, transparent 1536x2048 (3:4). Treat its alpha as a locked stencil. Preserve all ten silhouettes, original cameras, outlines, gaps, margins and pixel registration. Three columns of four rows of 512px square cells. First two rows: paint only existing geometry with unlit albedo of the Sandcaster Jeweled Ring. Use second image design_reference for engraved scroll shoulders, gold bezel, oval ruby and two small emeralds; third image icon_x8 for palette, ignore magenta. Gold band curving in front of setting in first view must occlude the gems exactly as guide shows. Facet and scroll detail consistent across views, no reflections or hot highlights, light, ambient occlusion, shadows, text or outlines. In bottom half use identical corresponding silhouettes but ONLY solid uniform pure RGB #FF0000 for all metal and opaque #000000 for all visible gem surfaces; no shading, blended colours, linework or texture inside masks. Ring openings and all outside pixels fully transparent. Cells row 2 column 3 and row 4 column 3 entirely blank transparent. Never rearrange, enlarge, redesign or reproject. Trace geometry exactly.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "1dad9cf42687c4dfeef3be1c9ac1352518b32125d7a9fb0ded7fb8a095499e44"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "4ab69e97a4e8542d8f4d9fab665db18c56f4a8c220e43606619af32a1325520b"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "285148802c1f65aa86b8e39e153221f5191e5c5bcb4ab88ddab317009c359d65"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a2-59fb-7922-8748-0c9460fa0bab/exec-cc3cb6d1-1451-42c7-af9b-cf6e1e69a6dd.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ],
+  "corrective_prompt": "Edit the first image paint_mask_guide.png in place as a geometry-locked texture atlas, transparent 1536x2048 (3:4). Treat its alpha as a locked stencil. Preserve all ten silhouettes, original cameras, outlines, gaps, margins and pixel registration. Three columns of four rows of 512px square cells. First two rows: paint only existing geometry with unlit albedo of the Sandcaster Jeweled Ring. Use second image design_reference for engraved scroll shoulders, gold bezel, oval ruby and two small emeralds; third image icon_x8 for palette, ignore magenta. Gold band curving in front of setting in first view must occlude the gems exactly as guide shows. Facet and scroll detail consistent across views, no reflections or hot highlights, light, ambient occlusion, shadows, text or outlines. In bottom half use identical corresponding silhouettes but ONLY solid uniform pure RGB #FF0000 for all metal and opaque #000000 for all visible gem surfaces; no shading, blended colours, linework or texture inside masks. Ring openings and all outside pixels fully transparent. Cells row 2 column 3 and row 4 column 3 entirely blank transparent. Never rearrange, enlarge, redesign or reproject. Trace geometry exactly. Corrective instruction: completely eliminate stray red pixels and flecks outside the lower shapes and inside the loop openings. Use clean isolated hard-edged silhouette cutouts. Copy the guide's entire alpha channel as the output alpha; strictly preserve the band's shape and the flat cylindrical raised setting. Canvas width exactly three quarters of its height.",
+  "selection": "First generation retained because it preserved the emeralds in the side views. Stray mask pixels and silhouette differences remain."
+}

@@ -1,0 +1,745 @@
+{
+ "_note": "Lane P's Kore kit (wave 1, sub-worker P-M). Heights are binding heights in map units (prep_uv scales to height/80 internal metres). route ST = Smart Topology from the master; BP = built in Blender (scripts/build_<prop>.py -> work/<prop>/geometry.glb) and painted by Meshy on our UVs from Codex paint-overs of clay renders.",
+ "kr_canister": {
+  "title": "Canister",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 288,
+  "tris": 6000,
+  "lod_ratios": [
+   0.5,
+   0.25
+  ],
+  "geometry_source": "work/kr_canister/geometry.glb",
+  "chest": {
+   "open_deg": -100.0
+  },
+  "crop": [
+   "level_generation/projects/web_world2/kore/art/raw/p05_kit.png",
+   [
+    690,
+    150,
+    1300,
+    560
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/rind_v5_drift_thaw.png",
+   [
+    470,
+    330,
+    1000,
+    700
+   ]
+  ],
+  "concept_extra_note": "the same canisters lying in the frozen Drift: the bone-white body and verdigris straps in the field",
+  "identity": "Kore's loot canister, an Ancient storage capsule about 4.7 m long and 3.5 m tall: a horizontal capsule of bone-white ceramic-metal with gently domed ends, resting on two verdigris-bronze A-frame feet, a broad verdigris-bronze band round the capsule near each end, a hinged lid panel on top between the bands with a small bronze grip at its front edge, thin inlaid panel lines, and one small cyan signal lamp set in the outer face of each foot",
+  "materials": "smooth bone-white and cream ceramic-metal with rounded edges, aged with hairline cracks, faint stains and a little green moss in the seams; verdigris bronze bands, feet and grip; small cyan lamp lenses",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    90,
+    236,
+    255
+   ],
+   "strength": 2.0
+  },
+  "sharp_deg": 30
+ },
+ "kr_canister_stock": {
+  "title": "Canister (frosted)",
+  "route": "BP",
+  "paint_of": "kr_canister",
+  "kind": "decoration",
+  "height": 288,
+  "tris": 6000,
+  "lod_ratios": [
+   0.5,
+   0.25
+  ],
+  "identity": "The same loot canister after a thousand years in the frozen Drift: white hoarfrost crusted over the bone-white body and the straps, clear blue ice filling the seams and the lid's edge, a frost rime along the lower half, the cyan lamps glowing faintly through the frost",
+  "materials": "bone-white ceramic-metal under white hoarfrost and clear blue-white ice; verdigris bronze showing through the frost; faint cyan lamp lenses",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    90,
+    236,
+    255
+   ],
+   "strength": 1.4
+  },
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/rind_v5_drift_thaw.png",
+   [
+    470,
+    330,
+    1000,
+    700
+   ]
+  ]
+ },
+ "kr_index_console": {
+  "title": "Index console",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 352,
+  "tris": 3000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_index_console/geometry.glb",
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d02_v1_hatch_index_hall.png",
+   [
+    640,
+    540,
+    900,
+    680
+   ]
+  ],
+  "identity": "The Cold Stacks' index console and manifest desk, about 9.4 m long, 4.7 m deep and 4.3 m tall: a long low desk of bone-white ceramic-metal with chamfered rounded ends, its top sloping toward the reader, holding three framed glass panels side by side that glow soft pale cyan from within, a recessed dark plinth at its foot, thin inlaid lines along its faces",
+  "materials": "bone-white ceramic-metal aged with hairline cracks, frost in the lower seams and a little moss; verdigris bronze panel frames; pale cyan glowing glass panels",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    150,
+    235,
+    255
+   ],
+   "strength": 1.6
+  },
+  "sharp_deg": 30,
+  "uv": {
+   "charts": "xatlas",
+   "packer": "xatlas",
+   "seam_rounds": 0
+  }
+ },
+ "kr_orchid_bank": {
+  "title": "Orchid bank",
+  "route": "ST",
+  "kind": "decoration",
+  "height": 512,
+  "tris": 7000,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d04_v3_orchid_house.png",
+   [
+    95,
+    395,
+    345,
+    765
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d04_v3_orchid_house.png",
+   [
+    1225,
+    410,
+    1440,
+    760
+   ]
+  ],
+  "concept_extra_note": "more of the same orchid planting in the Orchid house",
+  "identity": "A bank of white orchids big enough to hide behind, square in plan (as wide as it is deep) and about two thirds as tall as it is wide: a low square raised bed of pale glazed ceramic tiles with a blue-green tile band round it, densely planted with arching sprays of white and pale-pink moth orchids on long stems over broad glossy dark-green strap leaves, the sprays heaped highest in the middle so the whole bank reads as one dense rounded mound",
+  "materials": "pale cream glazed ceramic tiles with a blue-green band, a little moss; glossy dark-green strap leaves; white and pale-pink orchid flowers with yellow throats",
+  "brief_extra": "One compact solid mass of foliage and flowers, no thin isolated stems sticking far out, no gaps you can see through.",
+  "remesh_voxel": 0.01,
+  "bloom_cut_frac": 0.24
+ },
+ "kr_planter_urn": {
+  "title": "Planter urn",
+  "route": "ST",
+  "kind": "decoration",
+  "height": 320,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d04_v1_potting_hall.png",
+   [
+    1335,
+    580,
+    1536,
+    910
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d04_v1_potting_hall.png",
+   [
+    1020,
+    520,
+    1120,
+    648
+   ]
+  ],
+  "concept_extra_note": "the same kind of urn, whole, further down the potting hall",
+  "identity": "A large fluted planter urn, a little taller than it is wide: a wide rolled lip, a bulbous body with broad vertical flutes narrowing to a short round foot ring, filled with dark soil just under the lip, no plant",
+  "materials": "pale grey-green glazed stoneware, weathered and crazed, patches of green moss and lichen, a few thin cracks; dark soil",
+  "brief_extra": "Do not draw the paper tag or any string: the tag is a separate prop."
+ },
+ "kr_hanging_basket": {
+  "title": "Hanging basket",
+  "route": "ST",
+  "kind": "decoration",
+  "height": 190,
+  "tris": 5000,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d04_v2_palm_house.png",
+   [
+    200,
+    0,
+    760,
+    330
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d04_v2_palm_house.png",
+   [
+    930,
+    380,
+    1085,
+    545
+   ]
+  ],
+  "concept_extra_note": "a smaller basket of the same kind, whole",
+  "identity": "A wide shallow hanging basket heaped with white orchids, about twice as wide as it is deep: a bowl of woven verdigris-bronze lattice straps with a solid rim band, overflowing with white orchid flowers and dark-green leaves, short sprays of flowers trailing over the rim on all sides",
+  "materials": "verdigris bronze lattice and rim; dark-green leaves; white orchid flowers with yellow throats",
+  "brief_extra": "Draw the basket only: NO chains, no hook, no ring above it (they are added separately). Trailing sprays stay short and close to the basket.",
+  "chains": {
+   "top": 384,
+   "rim_z_frac": 0.55,
+   "note": "three chains from the rim to a ring at `top` (map units over the basket bottom), added at export"
+  }
+ },
+ "kr_cradle_bed": {
+  "title": "Cradle",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 220,
+  "tris": 3000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_cradle_bed/geometry.glb",
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/first_v6_tree_halt.png",
+   [
+    880,
+    560,
+    1536,
+    960
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/art/raw/p01_cradle.png",
+   [
+    90,
+    600,
+    420,
+    790
+   ]
+  ],
+  "concept_extra_note": "an older painting of the same bed (the intended view in concept_crop.png wins where they differ)",
+  "identity": "The Cradle, an Ancient round planting bed about 6.9 m across and 1.4 m tall: a ring wall of curved bone-white ceramic-metal with a rounded top edge, a thin verdigris-bronze inlay line running round its outer face and a darker plinth band at its foot, filled to just under the rim with dark rich soil; on the rim behind and to the right a rounded ceramic pedestal (the base of the watering arm, which is separate); on the rim front left a slender verdigris-bronze lamp post with a small lantern cap (its glass is separate); the soil is bare",
+  "materials": "bone-white ceramic-metal blocks aged with hairline cracks, moss and small creeping leaves at the foot and in the joints; verdigris bronze lamp housing; dark brown soil with a few pebbles",
+  "sharp_deg": 30,
+  "keep_xy": true,
+  "note": "height 220 = the lantern cap top (the bed rim is 112): 1 unit = 1/80 m, so cradle/build_cradle.py scales the finished bed by 80 back to map units",
+  "uv": {
+   "repack_runs": 4,
+   "repack_seconds": 60,
+   "sparrow_runs": 4,
+   "sparrow_seconds": 60
+  }
+ },
+ "kr_dew_basin": {
+  "title": "Dew basin",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 224,
+  "tris": 3000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_dew_basin/geometry.glb",
+  "crop": [
+   "level_generation/projects/web_world2/kore/art/raw/p05_kit.png",
+   [
+    775,
+    595,
+    1075,
+    825
+   ]
+  ],
+  "identity": "A dew basin, an Ancient drinking well about 4.7 m across and 2.7 m tall: a wide shallow round bowl of bone-white ceramic-metal with a rolled rim, raised on a slender fluted pedestal that flares into a round foot, verdigris-bronze inlay lines running down the pedestal and round the bowl, the bowl filled with clear still water",
+  "materials": "bone-white ceramic-metal aged with hairline cracks, moss at the foot; verdigris bronze inlays; clear water with a faint cyan tint",
+  "sharp_deg": 30
+ },
+ "kr_handcar": {
+  "title": "Handcar",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 320,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/web_world2/kore/art/raw/p03_station.png",
+   [
+    555,
+    370,
+    885,
+    525
+   ]
+  ],
+  "identity": "A monorail handcar, about 9.4 m long, 4.7 m wide and 3.9 m tall at its lever: a flat low cart deck of bone-white ceramic-metal plates with thin inlaid lines on four small spoked verdigris-bronze wheels with bronze axles, in the middle a tapered bronze pump pedestal with a pivot and a short lever arm ending in a polished brass ball",
+  "materials": "bone-white ceramic-metal deck aged with stains, hairline cracks and moss at the edges; verdigris bronze wheels (paint the spokes on the wheel discs), axles, pedestal and lever; a polished brass ball",
+  "lod_ratios": [],
+  "geometry_source": "work/kr_handcar/geometry.glb",
+  "rods_file": "work/kr_handcar/rods.json",
+  "sharp_deg": 30,
+  "brief_extra": "The thin rail fence round the deck is added separately: do not draw it.",
+  "uv": {
+   "charts": "xatlas",
+   "packer": "xatlas",
+   "seam_rounds": 0
+  }
+ },
+ "kr_planter_urn_broken": {
+  "title": "Broken planter urn",
+  "route": "cut",
+  "paint_of": "kr_planter_urn",
+  "kind": "decoration",
+  "height": 320,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d04_v1_potting_hall.png",
+   [
+    1335,
+    580,
+    1536,
+    910
+   ]
+  ],
+  "note": "scripts/break_urn.py cuts it from export/kr_planter_urn.glb (same paint); then finalize.py kr_planter_urn_broken",
+  "double_sided": true
+ },
+ "kr_honey_tap": {
+  "title": "Honey tap",
+  "route": "ST",
+  "kind": "decoration",
+  "height": 448,
+  "tris": 6000,
+  "lod_ratios": [
+   0.5,
+   0.25
+  ],
+  "crop": [
+   "level_generation/projects/web_world2/kore/art/raw/p05_kit.png",
+   [
+    560,
+    470,
+    810,
+    830
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d05_v2_honey_hall.png",
+   [
+    20,
+    250,
+    420,
+    620
+   ]
+  ],
+  "concept_extra_note": "the Apiary's comb walls, wax and honey glow: the look of the wax and the honey only",
+  "identity": "A honey tap, an Ancient drinking well of the Apiary, about 4 m wide, 3.2 m deep and 5.6 m tall: a tall slab-like pillar of golden beeswax honeycomb with big hexagonal cells, thick rounded runs of wax and honey dripping down its front and sides, its back flat and upright (it stands against a wall); a polished brass tap with a short curved spout and a small wheel handle set into the front of the pillar at about two thirds of its height; on the floor directly under the spout, in front of the pillar, a round bone-white ceramic basin with a verdigris-bronze rim band, brimming with glowing golden honey; pillar and basin stand together on one low rounded bone-white ceramic plinth with a little moss at its foot",
+  "materials": "golden translucent-looking beeswax comb, amber honey runs; polished brass tap; bone-white ceramic-metal basin and plinth aged with hairline cracks and moss; verdigris bronze rim band; bright glowing honey",
+  "brief_extra": "Seen from the front the pillar is wider than the basin and fills the back; the basin is close in front of it, under the spout. One compact object, no loose drips floating free, no thin parts sticking out.",
+  "glow": {
+   "hue": "none",
+   "color": [
+    235,
+    140,
+    35
+   ],
+   "strength": 1.6
+  },
+  "glow_boxes": [
+   {
+    "what": "honey in the basin",
+    "box": [
+     0.29,
+     0.07,
+     0.288,
+     0.745,
+     0.525,
+     0.316
+    ],
+    "up": 0.9
+   }
+  ],
+  "glow_style": {
+   "color": [
+    235,
+    140,
+    35
+   ],
+   "base": [
+    150,
+    82,
+    16
+   ],
+   "rough": 0.12
+  }
+ },
+ "kr_sap_tap": {
+  "title": "Sap tap",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 416,
+  "tris": 4000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_sap_tap/geometry.glb",
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d06_v3_sap_cistern.png",
+   [
+    1040,
+    190,
+    1360,
+    500
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/first_v7_heartwood_door.png",
+   [
+    870,
+    500,
+    1010,
+    650
+   ]
+  ],
+  "concept_extra_note": "the small bronze tap beside Heartwood's door: the same kind of fitting",
+  "identity": "A sap tap, an Ancient well inside a living tree, about 3.3 m wide, 3.1 m deep and 5.2 m tall: a round verdigris-bronze flange plate fixed flat on the wall with a raised riveted rim and a domed boss in its middle, from the boss a thick bronze spout pipe reaching out and curving down, with a small cross handle on top of the bend; under the spout, standing on the floor, a wide bone-white ceramic bowl on a short stem and round foot, brimming with glowing amber sap, a thin glowing amber stream running from the spout into the bowl",
+  "materials": "verdigris bronze (green-blue patina over warm bronze, brighter bronze on worn edges and rivets); bone-white ceramic-metal bowl aged with hairline cracks, moss and small creeping leaves at its foot; glowing translucent amber sap",
+  "glow": {
+   "hue": "none",
+   "color": [
+    230,
+    125,
+    30
+   ],
+   "strength": 1.7
+  },
+  "glow_style": {
+   "color": [
+    230,
+    125,
+    30
+   ],
+   "base": [
+    140,
+    66,
+    12
+   ],
+   "rough": 0.12
+  }
+ },
+ "kr_smoker": {
+  "title": "Smoker",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 384,
+  "tris": 5000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_smoker/geometry.glb",
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d05_v3_dance_floor.png",
+   [
+    1230,
+    590,
+    1530,
+    850
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d05_v3_dance_floor.png",
+   [
+    0,
+    540,
+    390,
+    920
+   ]
+  ],
+  "concept_extra_note": "the nearer smoker of the same three in the Apiary's dance floor",
+  "identity": "An Ancient hive smoker, a squat bronze furnace about 5.2 m across and 4.8 m tall: a broad flared bell skirt with a rolled foot and four arched buttress feet, a collar ring, a cylindrical drum pierced with rows of small round smoke holes, a flared rim round its open top with a dark iron grate glowing with embers inside, and two big loop handles on its sides",
+  "materials": "warm copper-bronze heavily patinated with green verdigris in streaks and patches, worn bright on edges and handles; soot darkening round the holes and the top; dark iron grate with orange embers",
+  "glow": {
+   "hue": "none",
+   "color": [
+    255,
+    105,
+    28
+   ],
+   "strength": 1.8
+  },
+  "glow_style": {
+   "color": [
+    255,
+    105,
+    28
+   ],
+   "base": [
+    72,
+    26,
+    10
+   ],
+   "rough": 0.9
+  }
+ },
+ "kr_wax_vat": {
+  "title": "Wax vat",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 288,
+  "tris": 4000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_wax_vat/geometry.glb",
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d05_v2_honey_hall.png",
+   [
+    20,
+    250,
+    420,
+    620
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/art/raw/p05_kit.png",
+   [
+    665,
+    725,
+    800,
+    825
+   ]
+  ],
+  "concept_extra_note": "the honey basin of the Kore prop sheet: ceramic, verdigris band, glowing honey",
+  "identity": "An Ancient wax vat of the Apiary's wax works, about 7.2 m across and 3.6 m tall: a squat round vat of bone-white ceramic-metal on a round foot, its belly cast with a shallow pattern of hexagonal honeycomb cells, two verdigris-bronze bands round it and a thick verdigris-bronze rim, filled almost to the rim with molten glowing honey-gold wax, wax runs dried on its outside below the rim",
+  "materials": "bone-white ceramic-metal stained honey-yellow and amber with wax, hairline cracks; verdigris bronze bands and rim; glowing molten golden wax surface",
+  "glow": {
+   "hue": "none",
+   "color": [
+    240,
+    155,
+    45
+   ],
+   "strength": 1.5
+  },
+  "uv_sectors": 6,
+  "glow_style": {
+   "color": [
+    240,
+    155,
+    45
+   ],
+   "base": [
+    168,
+    100,
+    22
+   ],
+   "rough": 0.15
+  }
+ },
+ "kr_comb_chest": {
+  "title": "Comb chest",
+  "route": "BP",
+  "paint_of": "kr_canister",
+  "kind": "decoration",
+  "height": 288,
+  "tris": 6000,
+  "lod_ratios": [
+   0.5,
+   0.25
+  ],
+  "chest": {
+   "open_deg": -100.0
+  },
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d05_v2_honey_hall.png",
+   [
+    20,
+    250,
+    420,
+    620
+   ]
+  ],
+  "identity": "The same canister kept in the Apiary for a thousand years: its bone-white body crusted with golden beeswax and honeycomb, thick rounded wax runs and drips over the lid's edge and down the sides, amber honey glazing the seams, the straps and feet still verdigris bronze under a wax film, the small lamp lenses on the feet still glowing cyan",
+  "materials": "bone-white ceramic-metal under golden beeswax, honeycomb crust and amber honey glaze; verdigris bronze straps and feet; cyan lamp lenses",
+  "paint_note": "Wax, comb and honey are PAINTED on the existing surfaces, no new lumps, drips or volumes: the outline stays identical.",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    90,
+    236,
+    255
+   ],
+   "strength": 2.0
+  },
+  "glow_boxes": [
+   {
+    "what": "right foot lamp",
+    "box": [
+     0.812,
+     0.44,
+     0.12,
+     0.84,
+     0.56,
+     0.24
+    ],
+    "color": [
+     90,
+     236,
+     255
+    ]
+   },
+   {
+    "what": "left foot lamp",
+    "box": [
+     0.16,
+     0.44,
+     0.12,
+     0.188,
+     0.56,
+     0.24
+    ],
+    "color": [
+     90,
+     236,
+     255
+    ]
+   }
+  ]
+ },
+ "kr_coolant_coupling": {
+  "title": "Coolant coupling",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 420,
+  "tris": 6000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_coolant_coupling/geometry.glb",
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d03_v4_fin_crown.png",
+   [
+    0,
+    455,
+    290,
+    675
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d03_v4_fin_crown.png",
+   [
+    1250,
+    455,
+    1536,
+    675
+   ]
+  ],
+  "concept_extra_note": "the other coolant coupling of the same view",
+  "identity": "An Ancient coolant coupling on a frozen radiator fin, a squat machine about 9.4 m long, 3.8 m deep and 5.2 m tall: a heavy horizontal cylinder body with broad bolted flanges at both ends and raised rib rings, a glowing cyan sight-glass band round its middle, resting in two saddle blocks on a low chamfered plinth; from each end a thick pipe bends down in an elbow into the floor, with a bolted flange at the floor; a small valve hand-wheel on top; a few icicles under the flanges",
+  "materials": "verdigris bronze (deep green patina, bronze showing on bolt heads and worn edges) for the body, flanges, pipes and wheel; pale grey-white alloy plinth and saddles; frost and snow crust on the top surfaces and the plinth; clear blue-white icicles; glowing cyan glass band",
+  "glow": {
+   "hue": "none",
+   "color": [
+    110,
+    240,
+    255
+   ],
+   "strength": 2.0
+  }
+ },
+ "kr_valve_cover": {
+  "title": "Coolant valve cover",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 384,
+  "tris": 4000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_valve_cover/geometry.glb",
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d03_v1_fin_root.png",
+   [
+    1230,
+    220,
+    1536,
+    420
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d03_v2_pump_hall.png",
+   [
+    640,
+    150,
+    1100,
+    480
+   ]
+  ],
+  "concept_extra_note": "the Rimeworks' pump column: pale alloy with riveted verdigris bands, the tile set's look",
+  "identity": "An Ancient coolant valve cover standing against a wall in a frozen machine hall, about 4.8 m wide, 2.1 m deep and 4.8 m tall: a housing of pale bone-white alloy with a top sloping back to the wall on a wider plinth, a round domed hatch on its front with a riveted verdigris-bronze rim, a verdigris-bronze valve hand-wheel with four spokes in the middle of the hatch, and a narrow glowing cyan sight-glass window across the housing above the hatch",
+  "materials": "pale bone-white Ancient alloy panels with fine seams, hairline cracks and grime; verdigris bronze rim, rivets and wheel; frost and a crust of ice along the plinth and in the seams; glowing cyan glass",
+  "glow": {
+   "hue": "none",
+   "color": [
+    110,
+    240,
+    255
+   ],
+   "strength": 2.0
+  }
+ },
+ "kr_cable_anchor": {
+  "title": "Cable anchor",
+  "route": "BP",
+  "kind": "decoration",
+  "height": 802.5,
+  "tris": 6000,
+  "lod_ratios": [],
+  "geometry_source": "work/kr_cable_anchor/geometry.glb",
+  "sharp_deg": 30,
+  "crop": [
+   "level_generation/projects/web_world2/kore/views/raw/d06_v5_crown.png",
+   [
+    60,
+    330,
+    300,
+    640
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/web_world2/kore/views/raw/d06_v5_crown.png",
+   [
+    1240,
+    330,
+    1480,
+    640
+   ]
+  ],
+  "concept_extra_note": "the other cable anchor of the same view",
+  "identity": "An Ancient cable anchor on a living-wood platform, about 4 m across: a heavy verdigris-bronze bollard shaped like a bell with rounded stepped shoulders and two curved side fins on a square plinth, a domed top holding a thick shackle ring, a round lamp boss with a glowing cyan lens low on its front; from the shackle a thick braided rope cable (0.8 m thick) in a bronze socket rises straight up, very long",
+  "materials": "verdigris bronze (green-blue patina over warm bronze, worn bright on edges), moss in the joints and on the plinth; a cyan lamp lens; the cable a twisted rope of pale hemp-grey strands",
+  "brief_extra": "The rope cable runs out of the top of the frame in every view: paint it as twisted braided rope.",
+  "glow": {
+   "hue": "none",
+   "color": [
+    110,
+    240,
+    255
+   ],
+   "strength": 2.0
+  },
+  "repeat_up": {
+   "z0": 556.0,
+   "z1": 802.5,
+   "copies": 7,
+   "r_max": 32.5
+  },
+  "note": "height 802.5 = the painted model (anchor and one eighth of the cable); blend_stage export copies the cable piece seven times upward: the installed model is 2,528 tall, bound at height 2528"
+ }
+}

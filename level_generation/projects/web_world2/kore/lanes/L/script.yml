@@ -1,0 +1,4399 @@
+# Kore: every spoken line of the Lantern and the ship (lane L). Read by lane W's build.py.
+# v0 (2026-12-05) seeded by tools/seed_script.py from lanes/L_lantern_triggers.md and the baseline.
+# One entry a clip; `sound` is its unique name. status: open (no words yet), baseline (the baseline's
+# words), agreed (the writers' rounds), recorded, installed. `id` is the sound id from lane L's block
+# (agreed with lane W; empty until then). `needs`/`unless`/`until` are QBits; `needs_said` a said-once
+# flag. `state` is the earliest state the line can fire in (triggers file section 3); `wave` the wave of
+# the first map it fires on; `batch` (when it differs) the recording batch (lanes/L.md section 5).
+# Check with tools/check_script.py.
+schema: kore.lantern.script.v1
+version: 0
+states:
+  S0:
+    set: 121000
+    name: the Dock
+  S1:
+    set: 121001
+    name: Look Down
+  S2:
+    set: 121002
+    name: the Hail
+  S3:
+    set: 121003
+    name: Firstleaf
+  S4:
+    set: 121004
+    name: the Manifest (optional, any time after S0)
+  S5:
+    set: 121011
+    name: Lastleaf
+  S6:
+    set: kr_said_voice.regard_first
+    name: the Regard
+  S7:
+    set: 121017
+    name: the Eye
+  S8:
+    set: 121060
+    name: fallow
+rules:
+  reaction_free_after_seconds: 8.0
+  reaction_gap_map_seconds: 180
+  turn_based_clock_per_turn: 1.66
+  reaction_caps:
+    rind: 3
+    dungeon: 4
+    deck: 6
+  sprung_delay_seconds: 1.5
+  after_wait_seconds: 20
+  sprung_max_chars: 40
+  max_chars: 110
+  limit_seconds:
+    lantern: 7.0
+    ship: 3.5
+    web.first_open: 6.0
+  ship_max_chars: 30
+  no_reaction_rooms:
+  - kr_d13 Lamp approach
+  - kr_d14 bridge
+  until_fallow_qbit: 121060
+voices:
+  lantern:
+    voice_id: SAz9YHcvj6GT2YYXdXww
+    name: River
+    model: eleven_multilingual_v2
+    voice_settings:
+      stability: 0.85
+      similarity_boost: 0.8
+    takes: 3
+    treatment:
+      ring:
+        hz: 78
+        mix: 0.13
+      highpass_hz: 170
+      lowpass_hz: 6600
+  ship:
+    voice_id: ''
+    name: cast at G0 (lanes/L.md 6.3; candidates on output/kore/review/L/index.html)
+    takes: 3
+    treatment: no ring; a public-address band, a short room, loudness matched to her clips
+ship_format: 'The ship: "{line}"'
+lines:
+- key: web.first_open
+  speaker: lantern
+  class: S
+  limit: once
+  text: Gate network online, what is left of it. Not every thread is dead.
+  must_keep: ''
+  state: '-'
+  needs: null
+  unless: null
+  until: null
+  note: Slow, distant; a pause after "online,".
+  prompt: ''
+  sound: hh_lantern_wake
+  id: 60100
+  wave: 1
+  status: agreed
+  world: hesper
+  fired_by: engine
+  not_yet: Any world's name, any count of worlds. At most 6.0 s. Recorded in hh_vo, booked under lane L
+  source: progression.md 6.3 (K-3); Hesper directives.yml web_of_worlds.first_open
+- key: voice.arrival_new
+  speaker: lantern
+  class: S
+  limit: once
+  text: Lantern online. I am an Ancient seeker; your gate woke me. I will not pretend I was busy.
+  must_keep: Who she is; what a Directive is
+  state: S0
+  needs: null
+  unless: 120000
+  until: null
+  note: Polite, even; a beat before "I will not pretend"; flat ending.
+  prompt: ''
+  sound: kr_lantern_arrival_new
+  id: 64000
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: W
+  not_yet: S0
+  source: baseline/systems/directives.yml
+- key: voice.arrival_new
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'Here I set Directives: one task, one condition, paid the moment it is met. Ask me for them at any time.'
+  must_keep: Who she is; what a Directive is
+  state: S0
+  needs: null
+  unless: 120000
+  until: null
+  note: Even; flat ending.
+  prompt: ''
+  sound: kr_lantern_arrival_new_2
+  id: 64001
+  wave: 1
+  status: agreed
+  part: 2
+  fired_by: W
+  not_yet: S0
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.arrival_known
+  speaker: lantern
+  class: S
+  limit: once
+  text: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+  must_keep: ''
+  state: S0
+  needs: 120000
+  unless: null
+  until: null
+  note: Polite and level; a beat before "I am not sure".
+  prompt: ''
+  sound: kr_lantern_arrival_known
+  id: 64002
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: S0
+  source: baseline/systems/directives.yml
+- key: voice.no_flight
+  speaker: lantern
+  class: T
+  limit: once
+  text: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.'
+  must_keep: Nothing flies; Fly comes out as Fleet Foot
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Matter-of-fact; no smile.
+  prompt: ''
+  sound: kr_lantern_no_flight
+  id: 64003
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: W
+  not_yet: 'S0: neither "ship" nor "deck" (PLAN.md 10.17: lane L rewords, lane W corrects the baseline)'
+  source: baseline/systems/directives.yml
+- key: voice.no_flight
+  speaker: lantern
+  class: T
+  limit: once
+  text: ''
+  must_keep: Nothing flies; Fly comes out as Fleet Foot
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: one clip (the writers)
+  prompt: ''
+  sound: kr_lantern_no_flight_2
+  id: 64004
+  wave: 1
+  status: cut
+  part: 2
+  fired_by: W
+  not_yet: 'S0: neither "ship" nor "deck" (PLAN.md 10.17: lane L rewords, lane W corrects the baseline)'
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.first_directive
+  speaker: lantern
+  class: S
+  limit: once
+  text: There is a glow north of this gate that is not a sunrise. Follow the heated track.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Low, curious; a beat after "sunrise".
+  prompt: ''
+  sound: kr_lantern_first_directive
+  id: 64005
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: What the glow is
+  source: baseline/systems/directives.yml
+- key: voice.return_first
+  speaker: lantern
+  class: S
+  limit: once
+  text: You came back. I had made no plans for the other case.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Flat; a beat after "came back"; the second sentence quieter.
+  prompt: ''
+  sound: kr_lantern_return_first
+  id: 64006
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: Must hold from S0, or carry `needs` (the baseline's "gardening" needs S1)
+  source: baseline/systems/directives.yml
+- key: voice.return_a
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Back again. I kept watch while you were gone. Nothing happened, very slowly.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: 121060
+  note: Dry, slow on "very slowly".
+  prompt: ''
+  sound: kr_lantern_return_a
+  id: 64007
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: Must hold from S0
+  source: baseline/systems/directives.yml
+- key: voice.return_b
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Welcome back. I have been keeping your place. It was not in demand.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: 121060
+  note: ''
+  prompt: ''
+  sound: kr_lantern_return_b
+  id: 64008
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: Must hold from S0, or carry `needs` (the baseline's "spring down there" needs S3)
+  source: baseline/systems/directives.yml
+- key: voice.return_c
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Here again. We were in the middle of something.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: 121060
+  note: Matter-of-fact, companionable.
+  prompt: ''
+  sound: kr_lantern_return_c
+  id: 64009
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: Must hold from S0
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.return_fallow
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Kore lies fallow. The nights are good for it.
+  must_keep: ''
+  state: S8
+  needs: 121060
+  unless: null
+  until: null
+  note: Soft, slower.
+  prompt: ''
+  sound: kr_lantern_return_fallow
+  id: 64010
+  wave: 4
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.return_fallow_b
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Back again. The lamp still comes up on time. I check, every morning.
+  must_keep: ''
+  state: S8
+  needs: 121060
+  unless: null
+  until: null
+  note: Gentle; a beat before "I check".
+  prompt: ''
+  sound: kr_lantern_return_fallow_b
+  id: 64011
+  wave: 4
+  status: agreed
+  fired_by: W
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.leave
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Go, then. It will all still be here when you come back, and so will I.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: 121060
+  note: Plain, warm under it.
+  prompt: ''
+  sound: kr_lantern_leave
+  id: 64012
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: Must hold for a party with no tree planted
+  source: baseline/systems/directives.yml
+- key: voice.leave_b
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Off you go. Come back stronger, if you can.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: 121060
+  note: Brisk, kind.
+  prompt: ''
+  sound: kr_lantern_leave_b
+  id: 64013
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: Must hold for a party with no tree planted
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.leave_fallow
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Go. I will mind the garden.
+  must_keep: ''
+  state: S8
+  needs: 121060
+  unless: null
+  until: null
+  note: Gentle, short.
+  prompt: ''
+  sound: kr_lantern_leave_fallow
+  id: 64014
+  wave: 4
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: hesper.beacon_home
+  speaker: lantern
+  class: T
+  limit: once
+  text: This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell.
+  must_keep: It sends the party home at no cost
+  state: '-'
+  needs: null
+  unless: null
+  until: null
+  note: Practical; a beat before "Coming back".
+  prompt: ''
+  sound: hh_lantern_beacon_home
+  id: null
+  wave: 1
+  status: agreed
+  world: hesper
+  fired_by: W
+  not_yet: 'Hesper: nothing of Kore'
+  source: progression.md 4.4 (K-22), Hesper's first lit beacon
+- key: hesper.gate_home
+  speaker: lantern
+  class: T
+  limit: once
+  text: The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch.
+  must_keep: ''
+  state: '-'
+  needs: null
+  unless: null
+  until: null
+  note: 'reopened: round two''s words repeat beacon_home''s (lane W''s condition)'
+  prompt: ''
+  sound: hh_lantern_gate_home
+  id: null
+  wave: 1
+  status: agreed
+  world: hesper
+  fired_by: 'W (Hesper: first click on the Gate Mesa''s gate ring, before the box opens)'
+  new_key: true
+  not_yet: Nothing of Kore; not beacon_home's words or turn (lane W)
+  source: BUILD_ORDER.md counts two Hesper way-home clips; lane W names the second (request)
+- key: enter.d01
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Low; "I doubt" deadpan.
+  prompt: ''
+  sound: kr_lantern_enter_d01
+  id: 64015
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: What the ship will call the party, unless she has heard it; nothing about the ceiling
+  source: baseline/systems/directives.yml
+- key: enter.d02
+  speaker: lantern
+  class: S
+  limit: once
+  text: The seed vault. The first of every kind is in here. Some of it is still in a temper.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Hushed, then flat.
+  prompt: ''
+  sound: kr_lantern_enter_d02
+  id: 64016
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: The manifest's content
+  source: baseline/systems/directives.yml
+- key: enter.d03
+  speaker: lantern
+  class: S
+  limit: once
+  text: The fins bleed the ship's warmth into the dark. Whatever keeps them has the coldest post on board.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: 121003
+  until: null
+  note: Even; dry on "coldest post".
+  prompt: ''
+  sound: kr_lantern_enter_d03_early
+  id: 64017
+  wave: 2
+  status: agreed
+  twin: early
+  fired_by: W
+  new_key: true
+  not_yet: 'Before S3: no Almanac by name (the baseline line, on the s3 twin, names it)'
+  source: baseline/systems/directives.yml
+- key: enter.d03
+  speaker: lantern
+  class: S
+  limit: once
+  text: The fins shed the ship's heat. Winter's Almanac is at the crown, with whatever keeps the winter.
+  must_keep: ''
+  state: S3
+  needs: 121003
+  unless: null
+  until: null
+  note: Even; a touch slower on "keeps the winter".
+  prompt: ''
+  sound: kr_lantern_enter_d03
+  id: 64018
+  wave: 2
+  status: agreed
+  twin: s3
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: enter.d04
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Glasshouse. Every pane polished and every bed weeded. Something here has standards.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Admiring, then a shade wary.
+  prompt: ''
+  sound: kr_lantern_enter_d04
+  id: 64019
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: The Pale Lady as "first of her kind" (said at her death)
+  source: baseline/systems/directives.yml
+- key: enter.d05
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Gardeners are smoking this hive today. We are not on either side. Neither side knows that.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Level; a beat before "Neither".
+  prompt: ''
+  sound: kr_lantern_enter_d05
+  id: 64020
+  wave: 2
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: enter.d06
+  speaker: lantern
+  class: S
+  limit: once
+  text: The First Tree, from the inside. Spring's Almanac is in the crown. It is a long climb.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quiet awe, then plain.
+  prompt: ''
+  sound: kr_lantern_enter_d06
+  id: 64021
+  wave: 2
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: enter.d08
+  speaker: lantern
+  class: S
+  limit: once
+  text: Seven silos of seed. Do not light anything in the dust loft unless you mean it.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Practical; dry on "unless you mean it".
+  prompt: ''
+  sound: kr_lantern_enter_d08
+  id: 64022
+  wave: 3
+  status: agreed
+  fired_by: W
+  not_yet: What is under the seed
+  source: baseline/systems/directives.yml
+- key: enter.d09
+  speaker: lantern
+  class: S
+  limit: once
+  text: The cisterns under the paddies. Each valve drains a hall. The water has been still a very long time.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Low, unhurried.
+  prompt: ''
+  sound: kr_lantern_enter_d09
+  id: 64023
+  wave: 3
+  status: agreed
+  fired_by: W
+  not_yet: What is under the water
+  source: baseline/systems/directives.yml
+- key: enter.d10
+  speaker: lantern
+  class: S
+  limit: once
+  text: Everything the ship rejected was composted here. I have some sympathy for it.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Flat; the last sentence quieter.
+  prompt: ''
+  sound: kr_lantern_enter_d10
+  id: 64024
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: enter.d12
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Combine. It last ran before the Silence. Harvest's Almanac is up in the driver's cab.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Even, plain.
+  prompt: ''
+  sound: kr_lantern_enter_d12
+  id: 64025
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: enter.d13
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'The far side of the sky. Both decks are under your feet. The lamp flares on a cycle: count it.'
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Slow on the first sentence, then practical.
+  prompt: ''
+  sound: kr_lantern_enter_d13
+  id: 64026
+  wave: 4
+  status: agreed
+  fired_by: W
+  not_yet: No seconds (the flare cycle)
+  source: baseline/systems/directives.yml
+- key: enter.d14
+  speaker: lantern
+  class: S
+  limit: once
+  text: Midsummer. The mind that tends this ship is here. It will try to prune you, as it has pruned everything.
+  must_keep: ''
+  state: S7
+  needs: null
+  unless: null
+  until: null
+  note: Slow, hushed; no irony in the voice.
+  prompt: ''
+  sound: kr_lantern_enter_d14
+  id: 64027
+  wave: 4
+  status: agreed
+  fired_by: W
+  not_yet: No joke
+  source: baseline/systems/directives.yml
+- key: enter.d07
+  speaker: lantern
+  class: S
+  limit: once
+  text: An aviary. The ship lets these fly and keeps you on your feet. It has favourites, it seems.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Dry; a beat before "It has favourites".
+  prompt: ''
+  sound: kr_lantern_enter_d07
+  id: 64028
+  wave: 5
+  status: agreed
+  fired_by: W
+  source: lanes/L_lantern_triggers.md section 4
+- key: enter.d11
+  speaker: lantern
+  class: S
+  limit: once
+  text: A byre. The brass gate is bent outward, which is the wrong way for a gate to give.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Observational, quietly ominous.
+  prompt: ''
+  sound: kr_lantern_enter_d11
+  id: 64029
+  wave: 5
+  status: agreed
+  fired_by: W
+  source: lanes/L_lantern_triggers.md section 4
+- key: directive.look_down
+  speaker: lantern
+  class: S
+  limit: once
+  text: Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: The slowest of the Rind; full stops as pauses.
+  prompt: ''
+  sound: kr_lantern_look_down
+  id: 64030
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: Weight. The image of the world. No joke
+  source: baseline/systems/directives.yml
+- key: directive.look_down.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: There is a way in. The great dish, through the arch west of here, stands over it.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Plain, practical.
+  prompt: ''
+  sound: kr_lantern_look_down_next
+  id: 64031
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.hail
+  speaker: lantern
+  class: S
+  limit: once
+  text: The dish is hailing Enroth. This ship is on its way to your world, and it is calling ahead.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Grave; "calling ahead" flat.
+  prompt: ''
+  sound: kr_lantern_hail
+  id: 64032
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.hail.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: The hatch under the dish is the Lock. It goes down.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_hail_next
+  id: 64033
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: W
+  not_yet: '`next` is 156 characters today'
+  source: baseline/systems/directives.yml
+- key: directive.hail.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Practical; "the why" lightly.
+  prompt: ''
+  sound: kr_lantern_hail_next_2
+  id: 64034
+  wave: 1
+  status: agreed
+  part: 2
+  fired_by: W
+  not_yet: '`next` is 156 characters today'
+  source: lanes/L_lantern_triggers.md section 4
+  state_ok:
+    manifest: names the document, not its content ("should be in the Cold Stacks"); the three voters, round two
+- key: directive.lock
+  speaker: lantern
+  class: S
+  limit: once
+  text: Firstleaf. It is spring here, and it has been for a thousand years. The beacon lamp on this terrace is lit.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Slow, wonder held down; then plain.
+  prompt: ''
+  sound: kr_lantern_lock
+  id: 64035
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: First sight of Firstleaf
+  source: baseline/systems/directives.yml
+- key: directive.lock.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: The lamp over the far wall has not moved since the Silence.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quiet; weight on "since the Silence".
+  prompt: ''
+  sound: kr_lantern_lock_next
+  id: 64036
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: W
+  not_yet: Names the Almanacs (S3 starts here)
+  source: baseline/systems/directives.yml
+- key: directive.lock.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: Three Almanacs turn its calendar. Spring's is in that tree.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quiet.
+  prompt: ''
+  sound: kr_lantern_lock_next_2
+  id: 64037
+  wave: 1
+  status: agreed
+  part: 2
+  fired_by: W
+  not_yet: Names the Almanacs (S3 starts here)
+  source: lanes/L_lantern_triggers.md section 4
+- key: directive.manifest
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'Destination: Enroth. Bed status: cleared, assumed. Planting on arrival.'
+  must_keep: The reading stays word for word (the ship cuts in)
+  state: S4
+  needs: null
+  unless: null
+  until: null
+  note: Read aloud, flat as a label; no comment in the voice.
+  prompt: ''
+  sound: kr_lantern_manifest
+  id: 64038
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.manifest.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: It does not know the Destroyer failed. Nobody was left to tell it.
+  must_keep: ''
+  state: S4
+  needs: null
+  unless: null
+  until: null
+  note: Low, slow; a beat between the sentences.
+  prompt: ''
+  sound: kr_lantern_manifest_next
+  id: 64039
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.manifest.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives.
+  must_keep: ''
+  state: S4
+  needs: null
+  unless: null
+  until: null
+  note: Plain; weight on "your world".
+  prompt: ''
+  sound: kr_lantern_manifest_next_2
+  id: 64040
+  wave: 1
+  status: agreed
+  part: 2
+  fired_by: W
+  source: lanes/L_lantern_triggers.md section 4
+- key: directive.manifest.next_interrupted
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'As I was saying before the ship objected: it does not know the Destroyer failed. Nobody was left to tell it.'
+  must_keep: ''
+  state: S4
+  needs: null
+  unless: null
+  until: null
+  note: Composed; dry on "objected", then back to the weight.
+  prompt: ''
+  sound: kr_lantern_manifest_next_interrupted
+  id: 64041
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  not_yet: 'When ambush D02-3 interrupted: this twin owns the interruption, then next part 2 follows'
+  source: lanes/L_lantern_triggers.md section 4
+- key: directive.winter
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'The Winter Warden is down, and I have what it kept: winter, written down. I will hold on to it.'
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: 121003
+  until: null
+  note: Slow, curious; plain ending.
+  prompt: ''
+  sound: kr_lantern_winter_early
+  id: 64042
+  wave: 2
+  status: agreed
+  twin: early
+  fired_by: W
+  new_key: true
+  not_yet: 'Before S3: no Almanac by name, no count of Almanacs'
+  source: baseline/systems/directives.yml
+- key: directive.winter
+  speaker: lantern
+  class: S
+  limit: once
+  text: Winter's Almanac. I have it. The shears on the hull have stopped.
+  must_keep: ''
+  state: S3
+  needs: 121003
+  unless: null
+  until: null
+  note: Satisfied, understated.
+  prompt: ''
+  sound: kr_lantern_winter
+  id: 64043
+  wave: 2
+  status: agreed
+  twin: s3
+  fired_by: W
+  not_yet: No count of Almanacs
+  source: baseline/systems/directives.yml
+- key: directive.leaks
+  speaker: lantern
+  class: S
+  limit: once
+  text: Last leak plugged. The hull is whole. The ship will not thank you. I will.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: 120000
+  until: null
+  note: Report; "I will." small and sincere.
+  prompt: ''
+  sound: kr_lantern_leaks
+  id: 64044
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.first_planting
+  speaker: lantern
+  class: S
+  limit: once
+  text: Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_planted_first
+  id: 64045
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.banks_first
+  speaker: lantern
+  class: S
+  limit: once
+  text: Last bank shut. Nothing new will be decanted here. The ship will have to garden with what it has.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Report, then dry.
+  prompt: ''
+  sound: kr_lantern_banks_first
+  id: 64046
+  wave: 2
+  status: agreed
+  fired_by: W
+  not_yet: 'Today repeats Hesper''s pod line ("still your problem"): rewrite'
+  source: baseline/systems/directives.yml
+- key: directive.banks_last
+  speaker: lantern
+  class: S
+  limit: once
+  text: Last bank shut. This deck has stopped making things. I find it restful.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Flat; "restful" slower.
+  prompt: ''
+  sound: kr_lantern_banks_last
+  id: 64047
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.glass
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Respectful, slow.
+  prompt: ''
+  sound: kr_lantern_glass
+  id: 64048
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: 'Holotype: respect, at most a dry edge'
+  source: baseline/systems/directives.yml
+- key: directive.glass.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_glass_next
+  id: 64049
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.hive
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Comb Queen is dead, the mother of every hive since. The Gardeners came to smoke her out. They are late.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Respectful first sentence; "They are late." flat.
+  prompt: ''
+  sound: kr_lantern_hive
+  id: 64050
+  wave: 2
+  status: agreed
+  fired_by: W
+  not_yet: 'Holotype: respect, at most a dry edge'
+  source: baseline/systems/directives.yml
+- key: directive.hive.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'Her seed has its bed at the halt. The First Tree is next: the Spring Warden nests in its crown.'
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_hive_next
+  id: 64051
+  wave: 2
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.spring
+  speaker: lantern
+  class: S
+  limit: once
+  text: Spring's Almanac. She kept it to the last. Nothing on this deck is cutting now.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quiet respect; plain ending.
+  prompt: ''
+  sound: kr_lantern_spring
+  id: 64052
+  wave: 2
+  status: agreed
+  fired_by: W
+  not_yet: 'Holotype: respect, at most a dry edge'
+  source: baseline/systems/directives.yml
+- key: directive.spring.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Season Lock in the east wall is opening. Autumn is on the other side.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Plain, a little anticipation.
+  prompt: ''
+  sound: kr_lantern_spring_next
+  id: 64053
+  wave: 2
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+  state_ok:
+    autumn: 'said as the Season Lock opens on autumn: the moment she learns it; the three voters, round two'
+- key: directive.lastleaf
+  speaker: lantern
+  class: S
+  limit: once
+  text: Lastleaf. The same lamp, seen from behind. The beacon lamp at this halt is lit.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Slow on the second sentence, then plain.
+  prompt: ''
+  sound: kr_lantern_lastleaf
+  id: 64054
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.lastleaf.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: Harvest's Almanac is in the Combine, the machine at the end of the mown swath.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_lastleaf_next
+  id: 64055
+  wave: 3
+  status: agreed
+  part: 1
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.lastleaf.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: The tower on this forecourt goes up to the lamp. It wants all three Almanacs.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_lastleaf_next_2
+  id: 64056
+  wave: 3
+  status: agreed
+  part: 2
+  fired_by: W
+  source: lanes/L_lantern_triggers.md section 4
+- key: directive.terraces
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'The Seven-Crowned is dead: the first hydra, and now the last of these. Its seed has a bed at the halt.'
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Respectful, even.
+  prompt: ''
+  sound: kr_lantern_terraces
+  id: 64057
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.silos
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Miller has stopped. The seed it was keeping is yours.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Flat.
+  prompt: ''
+  sound: kr_lantern_silos
+  id: 64058
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.rot
+  speaker: lantern
+  class: S
+  limit: once
+  text: Old Mould is dead, as far as that word applies. Do not breathe deeply on the way out.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Flat; the advice drier.
+  prompt: ''
+  sound: kr_lantern_rot
+  id: 64059
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.harvest
+  speaker: lantern
+  class: S
+  limit: once
+  text: Harvest's Almanac. The Combine has stopped again, this time for good.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Even.
+  prompt: ''
+  sound: kr_lantern_harvest
+  id: 64060
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.harvest.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Sun Rail tower stands in the Lock Forecourt, inside Lastleaf's gate. It opens to three Almanacs.
+  must_keep: ''
+  state: S5
+  needs: 121051
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_harvest_next
+  id: 64061
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.harvest.next_missing
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Sun Rail tower opens to three Almanacs. We are one short.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: 121051
+  until: null
+  note: Practical; "one short" plain.
+  prompt: ''
+  sound: kr_lantern_harvest_next_missing
+  id: 64062
+  wave: 3
+  status: agreed
+  part: 1
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.harvest.next_missing
+  speaker: lantern
+  class: S
+  limit: once
+  text: Winter's is in the Rimeworks, up on the hull. The beacon at the gate will take you there.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: 121051
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_harvest_next_missing_2
+  id: 64063
+  wave: 3
+  status: agreed
+  part: 2
+  fired_by: W
+  source: lanes/L_lantern_triggers.md section 4
+- key: directive.eye
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'The Lamplighter is dead. The lamp is only a lamp now: it has stopped looking for you.'
+  must_keep: ''
+  state: S7
+  needs: null
+  unless: null
+  until: null
+  note: Slow, relieved, no humour.
+  prompt: ''
+  sound: kr_lantern_eye
+  id: 64064
+  wave: 4
+  status: agreed
+  fired_by: W
+  not_yet: Weight
+  source: baseline/systems/directives.yml
+- key: directive.eye.next
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'Midsummer is ahead: the calendar, and whatever keeps it.'
+  must_keep: ''
+  state: S7
+  needs: null
+  unless: null
+  until: null
+  note: Low.
+  prompt: ''
+  sound: kr_lantern_eye_next
+  id: 64065
+  wave: 4
+  status: agreed
+  fired_by: W
+  not_yet: Weight
+  source: baseline/systems/directives.yml
+- key: directive.year
+  speaker: lantern
+  class: S
+  limit: once
+  text: Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.
+  must_keep: ''
+  state: S8
+  needs: null
+  unless: null
+  until: null
+  note: The slowest line; a long pause after "fallow"; the last clause soft.
+  prompt: ''
+  sound: kr_lantern_year
+  id: 64066
+  wave: 4
+  status: agreed
+  part: 1
+  fired_by: W
+  not_yet: The finale. The slowest line. No joke
+  source: baseline/systems/directives.yml
+- key: directive.year
+  speaker: lantern
+  class: S
+  limit: once
+  text: I cannot move its lamp; the rail seized long ago. I can turn it down. Go out and look.
+  must_keep: ''
+  state: S8
+  needs: null
+  unless: null
+  until: null
+  note: The last clause soft.
+  prompt: ''
+  sound: kr_lantern_year_2
+  id: 64067
+  wave: 4
+  status: agreed
+  part: 2
+  fired_by: W
+  not_yet: The finale. The slowest line. No joke
+  source: lanes/L_lantern_triggers.md section 4
+- key: directive.thawed
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Even; a small warmth at the end.
+  prompt: ''
+  sound: kr_lantern_thawed
+  id: 64068
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: True whether or not the party already has Implants
+  source: baseline/systems/directives.yml
+- key: directive.white_hart
+  speaker: lantern
+  class: S
+  limit: once
+  text: The White Hart is dead. The herd will find another. Its eye is a graft; one of you should wear it.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Even, plain.
+  prompt: ''
+  sound: kr_lantern_white_hart
+  id: 64069
+  wave: 2
+  status: agreed
+  fired_by: W
+  not_yet: True whether or not the party already has Implants
+  source: baseline/systems/directives.yml
+- key: directive.sire
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'The Sire is dead: the first gold dragon. The wood had grown into it. Wear what it left better than it did.'
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Respectful; the last clause gentle.
+  prompt: ''
+  sound: kr_lantern_sire
+  id: 64070
+  wave: 3
+  status: agreed
+  fired_by: W
+  not_yet: True whether or not the party already has Implants
+  source: baseline/systems/directives.yml
+- key: directive.old_share
+  speaker: lantern
+  class: S
+  limit: once
+  text: Old Share has stopped. It ploughed the same yard for a thousand years. The yard is very well ploughed.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Deadpan; a beat before "The yard".
+  prompt: ''
+  sound: kr_lantern_old_share
+  id: 64071
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.orchard
+  speaker: lantern
+  class: S
+  limit: once
+  text: Fourteen trees, and you chose every one. The ship never let anything choose before.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Warm under dry.
+  prompt: ''
+  sound: kr_lantern_orchard
+  id: 64072
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.catalogue
+  speaker: lantern
+  class: S
+  limit: once
+  text: One of each, all catalogued. I believe that makes you the first to read the whole collection.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Even, a little impressed.
+  prompt: ''
+  sound: kr_lantern_catalogue
+  id: 64073
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.sunbird
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Sunbird is out, and this time it stays out. Its seed has a bed at the Lakeside halt.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Even; dry edge only.
+  prompt: ''
+  sound: kr_lantern_sunbird
+  id: 64074
+  wave: 5
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: directive.first_bull
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'The First Bull is dead: the first gorgon. Its seed has a bed at the Russetwood halt.'
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Respectful, plain.
+  prompt: ''
+  sound: kr_lantern_first_bull
+  id: 64075
+  wave: 5
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: kill.hatch_warden
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Practical, warmer at the end.
+  prompt: ''
+  sound: kr_lantern_hatch_warden
+  id: 64076
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: kill.archivist
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Archivist has stopped filing. In all that time, I doubt it misplaced a single drawer.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Plain, faintly admiring.
+  prompt: ''
+  sound: kr_lantern_archivist
+  id: 64077
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: kill.first_griffin
+  speaker: lantern
+  class: S
+  limit: once
+  text: That was the first griffin. It waited a thousand years in that tube to be angry at someone.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Respectful; dry on "angry at someone".
+  prompt: ''
+  sound: kr_lantern_first_griffin
+  id: 64078
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: kill.islandback
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Islandback is still. The canister on its shell is yours. It did not need it.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Flat.
+  prompt: ''
+  sound: kr_lantern_islandback
+  id: 64079
+  wave: 2
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: kill.husbandman
+  speaker: lantern
+  class: S
+  limit: once
+  text: The Husbandman has stopped tending. The helm is behind it. Let me.
+  must_keep: ''
+  state: S7
+  needs: null
+  unless: null
+  until: null
+  note: Plain; "Let me." quiet and certain.
+  prompt: ''
+  sound: kr_lantern_husbandman
+  id: 64080
+  wave: 4
+  status: agreed
+  fired_by: W
+  not_yet: 'Plain: the helm follows. No joke'
+  source: baseline/systems/directives.yml
+- key: voice.break_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: 'A leak: warm air escaping. The ice shelf over it wears a plate with a blinking lamp. Hit the shelf.'
+  must_keep: The plate with the blinking lamp; hit the shelf
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Practical; fact first.
+  prompt: ''
+  sound: kr_lantern_break_first
+  id: 64081
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: D
+  not_yet: 'S0: not "hull", not "the Gardeners"'
+  source: baseline/systems/directives.yml
+- key: voice.break_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: ''
+  must_keep: The plate with the blinking lamp; hit the shelf
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: one clip (the writers)
+  prompt: ''
+  sound: kr_lantern_break_first_2
+  id: 64082
+  wave: 1
+  status: cut
+  part: 2
+  fired_by: D
+  not_yet: 'S0: not "hull", not "the Gardeners"'
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.break_rule
+  speaker: lantern
+  class: T
+  limit: once
+  text: 'That plate is a fault tag: a mark on whatever needs mending. What wears one breaks. Nothing else does.'
+  must_keep: What wears a fault tag breaks; nothing else does (K-25)
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Fact voice; even.
+  prompt: ''
+  sound: kr_lantern_break_rule
+  id: 64083
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: D
+  not_yet: 'S0: not "hull", not "the Gardeners"'
+  source: baseline/systems/directives.yml
+- key: voice.break_rule
+  speaker: lantern
+  class: T
+  limit: once
+  text: ''
+  must_keep: What wears a fault tag breaks; nothing else does (K-25)
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: one clip (the writers)
+  prompt: ''
+  sound: kr_lantern_break_rule_2
+  id: 64084
+  wave: 1
+  status: cut
+  part: 2
+  fired_by: D
+  not_yet: 'S0: not "hull", not "the Gardeners"'
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.spell_wasted
+  speaker: lantern
+  class: T
+  limit: once
+  text: 'Spells slide off that one. It wants something solid: an arrow, a blade.'
+  must_keep: It wants a blow or an arrow
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_spell_wasted
+  id: 64085
+  wave: 2
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.drop_after
+  speaker: lantern
+  class: T
+  limit: once
+  text: They were behind the lit frames in the ceiling. I will know a lit frame next time. So will you.
+  must_keep: The lit frame, named after the fact
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Even; she was caught too.
+  prompt: ''
+  sound: kr_lantern_drop_after
+  id: 64086
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+  hold: 'proofs P4 and P5 (baseline/world/SLICE_0.md): a fallback turns drops into bursts'
+- key: voice.burst_after
+  speaker: lantern
+  class: T
+  limit: once
+  text: That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment.
+  must_keep: The panel wore a tag; it can be opened first
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_burst_after
+  id: 64087
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.broke_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: They were slow to understand what you had done. Use that.
+  must_keep: They were slow to react. No number
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Approving, brief.
+  prompt: ''
+  sound: kr_lantern_broke_first
+  id: 64088
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.swim_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: Deep water. You can swim it. Stay on top and it costs you nothing.
+  must_keep: The surface costs nothing
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_swim_first
+  id: 64089
+  wave: 3
+  status: agreed
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: voice.dive_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: There is something on the bottom. Your air is short down there, and the bar will count it for you.
+  must_keep: Air is short, the bar counts it, bows do not fire, nothing there outswims the party
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_dive_first
+  id: 64090
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: voice.dive_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: Bows are no use under water. Nothing down there swims faster than you.
+  must_keep: Air is short, the bar counts it, bows do not fire, nothing there outswims the party
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Practical, reassuring at the end.
+  prompt: ''
+  sound: kr_lantern_dive_first_2
+  id: 64091
+  wave: 1
+  status: agreed
+  part: 2
+  fired_by: D
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.valve_kill
+  speaker: lantern
+  class: T
+  limit: once
+  text: The valve did that, not you, so there is no lesson in it. The bodies are still there to search.
+  must_keep: No experience; the body can be searched
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_valve_kill
+  id: 64092
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.hazard_kill
+  speaker: lantern
+  class: T
+  limit: once
+  text: The ship did that, not you. It teaches you nothing, but what it carried is still on it.
+  must_keep: No experience; the body can be searched
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_hazard_kill
+  id: 64093
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.watched_kill
+  speaker: lantern
+  class: T
+  limit: once
+  text: That one was not yours, so you learn nothing from it. What it carried is still there to take.
+  must_keep: No experience; the body can be searched
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_watched_kill
+  id: 64094
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.other_side_kill
+  speaker: lantern
+  class: T
+  limit: once
+  text: Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours.
+  must_keep: 'No experience; the body can be searched (a boss: its Directive still completes)'
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_other_side_kill
+  id: 64095
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.sweep_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: It is not angry. It is tidy. It will prune the stock as readily as it prunes you.
+  must_keep: It prunes stock as readily as the party
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm; a beat after "It is tidy."
+  prompt: ''
+  sound: kr_lantern_sweep_first
+  id: 64096
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.sweep_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: ''
+  must_keep: It prunes stock as readily as the party
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: one clip (the writers)
+  prompt: ''
+  sound: kr_lantern_sweep_first_2
+  id: 64097
+  wave: 1
+  status: cut
+  part: 2
+  fired_by: W
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.regard_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: 'The lamp has found you. The bright circle burns: walk out of it. It cannot see under a roof or a windbreak.'
+  must_keep: Walk out of it; a roof or a windbreak hides the party
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Urgent but level.
+  prompt: ''
+  sound: kr_lantern_regard_first
+  id: 64098
+  wave: 3
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.cradle_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: A Cradle. The ship grows its stock in beds like this.
+  must_keep: A seed grows a tree; the canister
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Plain, a little grave.
+  prompt: ''
+  sound: kr_lantern_cradle_first
+  id: 64099
+  wave: 1
+  status: agreed
+  part: 1
+  fired_by: O
+  source: baseline/systems/directives.yml
+- key: voice.cradle_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: Give it a seed, and it will grow you a tree instead. Try the canister.
+  must_keep: A seed grows a tree; the canister
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_cradle_first_2
+  id: 64100
+  wave: 1
+  status: agreed
+  part: 2
+  fired_by: O
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.planted
+  speaker: lantern
+  class: T
+  limit: once
+  text: Planted. One day, then four fruit. The ship has never had volunteers before.
+  must_keep: One day, four fruit
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical, then dry.
+  prompt: ''
+  sound: kr_lantern_planted
+  id: 64101
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.halt_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: A halt. The handcar runs to any halt you have stood on. This one knows you now.
+  must_keep: The handcar runs to any halt stood on
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_halt_first
+  id: 64102
+  wave: 1
+  status: agreed
+  fired_by: O
+  source: baseline/systems/directives.yml
+- key: voice.food_free
+  speaker: lantern
+  class: T
+  limit: once
+  text: A rest on the decks costs you no food. Everything here was planted to be eaten by something.
+  must_keep: A rest on the decks costs no food
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Fact, then dry.
+  prompt: ''
+  sound: kr_lantern_food_free
+  id: 64103
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.beacon_home
+  speaker: lantern
+  class: T
+  limit: once
+  text: This lamp will take you home whenever you touch it, free of charge. It does not do return journeys.
+  must_keep: It sends the party home at no cost
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical, then flat.
+  prompt: ''
+  sound: kr_lantern_beacon_home
+  id: 64104
+  wave: 1
+  status: agreed
+  fired_by: W
+  source: baseline/systems/directives.yml
+- key: voice.tall_drawers
+  speaker: lantern
+  class: T
+  limit: once
+  text: These drawers are sized for you. I would not open them.
+  must_keep: One line; nothing opens (K-6)
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Low, flat.
+  prompt: ''
+  sound: kr_lantern_tall_drawers
+  id: 64105
+  wave: 1
+  status: agreed
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: voice.night_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: The lamp is down and the panels have cleared. That is night. Nothing in this garden has ever seen one.
+  must_keep: ''
+  state: S8
+  needs: null
+  unless: null
+  until: null
+  note: Hushed, slow; wonder under it.
+  prompt: ''
+  sound: kr_lantern_night_first
+  id: 64106
+  wave: 4
+  status: agreed
+  fired_by: W
+  not_yet: Weight; wonder under the deadpan
+  source: baseline/systems/directives.yml
+- key: voice.dawn_first
+  speaker: lantern
+  class: T
+  limit: once
+  text: The lamp is coming up again, where it has always stood. Call it morning. It will be evening too, from now on.
+  must_keep: ''
+  state: S8
+  needs: null
+  unless: null
+  until: null
+  note: Soft; a beat before "It will be evening".
+  prompt: ''
+  sound: kr_lantern_dawn_first
+  id: 64107
+  wave: 4
+  status: agreed
+  fired_by: W
+  not_yet: Weight; wonder under the deadpan
+  source: baseline/systems/directives.yml
+- key: surprise.D02-1
+  speaker: lantern
+  class: S
+  limit: once
+  text: We asked the index what it was keeping. It is a very literal index.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Flat; a beat before "It is".
+  prompt: ''
+  sound: kr_lantern_surprise_d02_1
+  id: 64108
+  wave: 1
+  status: agreed
+  moment: after
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: surprise.D04-2
+  speaker: lantern
+  class: S
+  limit: once
+  text: The bed was overdue, it said. We happened to be standing in it.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Dry, unhurried.
+  prompt: ''
+  sound: kr_lantern_surprise_d04_2
+  id: 64109
+  wave: 1
+  status: agreed
+  moment: after
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: surprise.D06-1
+  speaker: lantern
+  class: S
+  limit: once
+  text: The tree has a lodger.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quick, flat.
+  prompt: ''
+  sound: kr_lantern_surprise_d06_1
+  id: 64110
+  wave: 2
+  status: agreed
+  moment: sprung
+  fired_by: W
+  new_key: true
+  not_yet: 'Sprung: at most 40 characters (the treant never leaves its cell)'
+  source: lanes/L_lantern_triggers.md section 4
+- key: surprise.D08-1
+  speaker: lantern
+  class: S
+  limit: once
+  text: Buried since the Silence, and it started on the second cough. Nothing my makers built ever learned to stop.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: After; slow, rueful on the last sentence.
+  prompt: ''
+  sound: kr_lantern_surprise_d08_1
+  id: 64111
+  wave: 3
+  status: agreed
+  moment: after
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: surprise.D09-2
+  speaker: lantern
+  class: S
+  limit: once
+  text: It stopped short of the ceiling. I am choosing to take that as a courtesy.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Dry; "courtesy" level.
+  prompt: ''
+  sound: kr_lantern_surprise_d09_2
+  id: 64112
+  wave: 3
+  status: agreed
+  moment: after
+  fired_by: W
+  new_key: true
+  not_yet: After the wheel is turned or the koi are dead
+  source: lanes/L_lantern_triggers.md section 4
+- key: surprise.F-2
+  speaker: lantern
+  class: S
+  limit: once
+  text: So that was the snipping. I had taken it for weather.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Rueful, light.
+  prompt: ''
+  sound: kr_lantern_surprise_f_2
+  id: 64113
+  wave: 2
+  status: agreed
+  moment: after
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: surprise.D14
+  speaker: lantern
+  class: S
+  limit: once
+  text: The ship kept a spare of everything we have met. A nursery would.
+  must_keep: ''
+  state: S7
+  needs: null
+  unless: null
+  until: null
+  note: After; low, flat; then silence.
+  prompt: ''
+  sound: kr_lantern_surprise_d14
+  id: 64114
+  wave: 4
+  status: agreed
+  moment: after
+  fired_by: W
+  new_key: true
+  not_yet: 'One line after the first of D14-1 and D14-2: the ship kept a spare of everything. Then silence'
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.drop.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Down they come.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Flat, quick.
+  prompt: ''
+  sound: kr_lantern_pool_drop_sprung_1
+  id: 64115
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: sprung
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: No lit frame unless drop_after was said. Names no place and no story fact
+  source: lanes/L_lantern_triggers.md section 4
+  hold: 'proofs P4 and P5 (baseline/world/SLICE_0.md): a fallback turns drops into bursts'
+- key: pool.drop.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: The roof had passengers.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quick, dry.
+  prompt: ''
+  sound: kr_lantern_pool_drop_sprung_2
+  id: 64116
+  wave: 1
+  status: agreed
+  variant: 2
+  moment: sprung
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: No lit frame unless drop_after was said. Names no place and no story fact
+  source: lanes/L_lantern_triggers.md section 4
+  hold: 'proofs P4 and P5 (baseline/world/SLICE_0.md): a fallback turns drops into bursts'
+- key: pool.drop.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: The roof is quiet again. It was quiet before, too.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Flat; a beat before "too".
+  prompt: ''
+  sound: kr_lantern_pool_drop_after_1
+  id: 64117
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: No lit frame unless drop_after was said. Names no place and no story fact
+  source: lanes/L_lantern_triggers.md section 4
+  hold: 'proofs P4 and P5 (baseline/world/SLICE_0.md): a fallback turns drops into bursts'
+- key: pool.drop.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: I keep forgetting to look up. They keep reminding me.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Dry, at her own expense.
+  prompt: ''
+  sound: kr_lantern_pool_drop_after_2
+  id: 64118
+  wave: 1
+  status: agreed
+  variant: 2
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: No lit frame unless drop_after was said. Names no place and no story fact
+  source: lanes/L_lantern_triggers.md section 4
+  hold: 'proofs P4 and P5 (baseline/world/SLICE_0.md): a fallback turns drops into bursts'
+- key: pool.drop.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: I begin to think the ceilings on this ship are mostly doors.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Dry, level.
+  prompt: ''
+  sound: kr_lantern_pool_drop_after_3
+  id: 64119
+  wave: 1
+  status: agreed
+  variant: 3
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: No lit frame unless drop_after was said. Names no place and no story fact
+  source: lanes/L_lantern_triggers.md section 4
+  hold: 'proofs P4 and P5 (baseline/world/SLICE_0.md): a fallback turns drops into bursts'
+- key: pool.burst.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Not as solid as it looked.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Quick.
+  prompt: ''
+  sound: kr_lantern_pool_burst_sprung_1
+  id: 64120
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: sprung
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: Fits a wall, a pane, wax and a silo alike
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.burst.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: It was hollow. It was not empty.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Flat, two beats.
+  prompt: ''
+  sound: kr_lantern_pool_burst_sprung_2
+  id: 64121
+  wave: 1
+  status: agreed
+  variant: 2
+  moment: sprung
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: Fits a wall, a pane, wax and a silo alike
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.burst.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Everything here that looks solid is merely shut.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Dry, even.
+  prompt: ''
+  sound: kr_lantern_pool_burst_after_1
+  id: 64122
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: Fits a wall, a pane, wax and a silo alike
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.burst.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: I will look more closely at the next wall. From further off.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: ''
+  prompt: ''
+  sound: kr_lantern_pool_burst_after_2
+  id: 64123
+  wave: 1
+  status: agreed
+  variant: 2
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: Fits a wall, a pane, wax and a silo alike
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.hatch.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Underfoot. Noted.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Clipped.
+  prompt: ''
+  sound: kr_lantern_pool_hatch_sprung_1
+  id: 64124
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: sprung
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: 'R-2 can fire at S0: two of the four hold there'
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.hatch.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Something under us is awake.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Low, quick.
+  prompt: ''
+  sound: kr_lantern_pool_hatch_sprung_2
+  id: 64125
+  wave: 1
+  status: agreed
+  variant: 2
+  moment: sprung
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: 'R-2 can fire at S0: two of the four hold there'
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.hatch.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Nothing here stays buried. I had thought that was a figure of speech.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Dry; a beat before "I had thought".
+  prompt: ''
+  sound: kr_lantern_pool_hatch_after_1
+  id: 64126
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: 'R-2 can fire at S0: two of the four hold there'
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.hatch.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: The ground is ground again. For now.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Flat; "For now" quieter.
+  prompt: ''
+  sound: kr_lantern_pool_hatch_after_2
+  id: 64127
+  wave: 1
+  status: agreed
+  variant: 2
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: 'R-2 can fire at S0: two of the four hold there'
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.cells.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: The bars are down.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Quick, flat.
+  prompt: ''
+  sound: kr_lantern_pool_cells_sprung_1
+  id: 64128
+  wave: 3
+  status: agreed
+  variant: 1
+  moment: sprung
+  chance: 2
+  batch: 1
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.cells.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Empty now, and it can stay that way.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: ''
+  prompt: ''
+  sound: kr_lantern_pool_cells_after_1
+  id: 64129
+  wave: 3
+  status: agreed
+  variant: 1
+  moment: after
+  chance: 2
+  batch: 1
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.thaw.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Thawed, and not grateful.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Flat.
+  prompt: ''
+  sound: kr_lantern_pool_thaw_sprung_1
+  id: 64130
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: sprung
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: R-1 can fire at S0
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.thaw.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Some things keep better frozen. That was one of them.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Flat.
+  prompt: ''
+  sound: kr_lantern_pool_thaw_after_1
+  id: 64131
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: after
+  chance: 2
+  fired_by: W
+  new_key: true
+  not_yet: R-1 can fire at S0
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.reveal.sprung
+  speaker: lantern
+  class: R
+  limit: pool
+  text: It moved.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: ''
+  prompt: ''
+  sound: kr_lantern_pool_reveal_sprung_1
+  id: 64132
+  wave: 2
+  status: agreed
+  variant: 1
+  moment: sprung
+  chance: 2
+  batch: 1
+  fired_by: W
+  new_key: true
+  not_yet: Fits compost, water and leaves
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.reveal.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: The rest of it is only scenery. I think.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Level; "I think" after a beat.
+  prompt: ''
+  sound: kr_lantern_pool_reveal_after_1
+  id: 64133
+  wave: 2
+  status: agreed
+  variant: 1
+  moment: after
+  chance: 2
+  batch: 1
+  fired_by: W
+  new_key: true
+  not_yet: Fits compost, water and leaves
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.broke.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: You are learning the ship's handwriting. It will not like that.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: ''
+  prompt: ''
+  sound: kr_lantern_pool_broke_after_1
+  id: 64134
+  wave: 1
+  status: agreed
+  variant: 1
+  moment: after
+  chance: 2
+  needs_said: voice.broke_first
+  fired_by: W
+  new_key: true
+  not_yet: Praise, dry. The party did something clever
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.broke.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: I do like it when the surprise goes the other way.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: ''
+  prompt: ''
+  sound: kr_lantern_pool_broke_after_2
+  id: 64135
+  wave: 1
+  status: agreed
+  variant: 2
+  moment: after
+  chance: 2
+  needs_said: voice.broke_first
+  fired_by: W
+  new_key: true
+  not_yet: Praise, dry. The party did something clever
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.broke.after
+  speaker: lantern
+  class: R
+  limit: pool
+  text: They never quite got started. I have no complaints.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: ''
+  prompt: ''
+  sound: kr_lantern_pool_broke_after_3
+  id: 64136
+  wave: 1
+  status: agreed
+  variant: 3
+  moment: after
+  chance: 2
+  needs_said: voice.broke_first
+  fired_by: W
+  new_key: true
+  not_yet: Praise, dry. The party did something clever
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.threeway_first
+  speaker: lantern
+  class: R
+  limit: once
+  text: They are busy with each other. I suggest we arrive late.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Low, dry; a beat before "I suggest".
+  prompt: ''
+  sound: kr_lantern_event_threeway_first
+  id: 64137
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.threeway
+  speaker: lantern
+  class: R
+  limit: pool
+  text: That one died of local politics.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Flat.
+  prompt: ''
+  sound: kr_lantern_pool_threeway_1
+  id: 64138
+  wave: 1
+  status: agreed
+  variant: 1
+  chance: 6
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.threeway
+  speaker: lantern
+  class: R
+  limit: pool
+  text: One fewer, and not by us. I will allow it.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_pool_threeway_2
+  id: 64139
+  wave: 1
+  status: agreed
+  variant: 2
+  chance: 6
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.threeway
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Both sides want us dead, and they keep getting distracted.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_pool_threeway_3
+  id: 64140
+  wave: 1
+  status: agreed
+  variant: 3
+  chance: 6
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.sweep
+  speaker: lantern
+  class: R
+  limit: pool
+  text: The deck is never quite tidy enough for them.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: 121060
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_pool_sweep_1
+  id: 64141
+  wave: 1
+  status: agreed
+  variant: 1
+  chance: 3
+  needs_said: voice.sweep_first
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.sweep
+  speaker: lantern
+  class: R
+  limit: pool
+  text: The shears are out again. They do not take requests.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: 121060
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_pool_sweep_2
+  id: 64142
+  wave: 1
+  status: agreed
+  variant: 2
+  chance: 3
+  needs_said: voice.sweep_first
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.decant_first
+  speaker: lantern
+  class: R
+  limit: once
+  text: The bank has decanted. New stock, still damp, and already looking at us.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Observational; slower on "looking at us".
+  prompt: ''
+  sound: kr_lantern_event_decant_first
+  id: 64143
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.bank_first
+  speaker: lantern
+  class: R
+  limit: once
+  text: Shut, and it stays shut. Whatever it was about to make can stay unmade.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Satisfied, even.
+  prompt: ''
+  sound: kr_lantern_event_bank_first
+  id: 64144
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  not_yet: No halfway line (cut 3 of 3 on Hesper)
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.post_first
+  speaker: lantern
+  class: R
+  limit: once
+  text: The post is down, and its Tillers have parked. They will wait for instructions that are not coming.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Plain; the last clause quieter.
+  prompt: ''
+  sound: kr_lantern_event_post_first
+  id: 64145
+  wave: 3
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.leak_thrown
+  speaker: lantern
+  class: R
+  limit: once
+  text: You flew after all. I would not make a habit of that method.
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: Dry; a beat after "after all".
+  prompt: ''
+  sound: kr_lantern_event_leak_thrown
+  id: 64146
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.regard_hit
+  speaker: lantern
+  class: R
+  limit: once
+  text: That was the lamp. It burns where you stand; keep moving.
+  must_keep: ''
+  state: S6
+  needs: null
+  unless: null
+  until: 121061
+  note: Urgent, level.
+  prompt: ''
+  sound: kr_lantern_event_regard_hit
+  id: 64147
+  wave: 3
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.regard_dodged
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Missed. I would not tell it.
+  must_keep: ''
+  state: S6
+  needs: null
+  unless: null
+  until: 121061
+  note: Dry, quick.
+  prompt: ''
+  sound: kr_lantern_pool_regard_dodged_1
+  id: 64148
+  wave: 3
+  status: agreed
+  variant: 1
+  chance: 4
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: pool.regard_dodged
+  speaker: lantern
+  class: R
+  limit: pool
+  text: Well aimed, at nothing at all.
+  must_keep: ''
+  state: S6
+  needs: null
+  unless: null
+  until: 121061
+  note: ''
+  prompt: ''
+  sound: kr_lantern_pool_regard_dodged_2
+  id: 64149
+  wave: 3
+  status: agreed
+  variant: 2
+  chance: 4
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.flour_lit
+  speaker: lantern
+  class: R
+  limit: once
+  text: I will assume you meant that.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Deadpan, slow.
+  prompt: ''
+  sound: kr_lantern_event_flour_lit
+  id: 64150
+  wave: 3
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.spore
+  speaker: lantern
+  class: R
+  limit: once
+  text: The spores do not trouble anything that grows here. Only us.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_event_spore
+  id: 64151
+  wave: 3
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.mill_sweep
+  speaker: lantern
+  class: R
+  limit: once
+  text: The sweep does not stop for us. The levers in the corner bays might stop it for a while.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_event_mill_sweep
+  id: 64152
+  wave: 3
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.drum
+  speaker: lantern
+  class: R
+  limit: once
+  text: The drum is turning again. It does not know grain from us.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Even.
+  prompt: ''
+  sound: kr_lantern_event_drum
+  id: 64153
+  wave: 3
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.flare
+  speaker: lantern
+  class: R
+  limit: once
+  text: So that is what the shutters are for.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Realising; plain.
+  prompt: ''
+  sound: kr_lantern_event_flare
+  id: 64154
+  wave: 4
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.coolant
+  speaker: lantern
+  class: R
+  limit: once
+  text: Coolant. It carries the ship's heat away, and it is not fussy about whose.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_event_coolant
+  id: 64155
+  wave: 2
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.honey_wade
+  speaker: lantern
+  class: R
+  limit: once
+  text: Honey to the knee. It slows us and not the bees, which must be the point of it.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_event_honey_wade
+  id: 64156
+  wave: 2
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.mist
+  speaker: lantern
+  class: R
+  limit: once
+  text: The mist is for the plants. The mantises have found another use for it.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Even, a little wary.
+  prompt: ''
+  sound: kr_lantern_event_mist
+  id: 64157
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.breath_out
+  speaker: lantern
+  class: R
+  limit: once
+  text: Up. Whatever is down there will keep.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Quick, firm; the second sentence dry.
+  prompt: ''
+  sound: kr_lantern_event_breath_out
+  id: 64158
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  not_yet: After the engine's "You are drowning!"
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.honey_tap
+  speaker: lantern
+  class: R
+  limit: once
+  text: Stronger and slower. The bees seem to manage on it.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_event_honey_tap
+  id: 64159
+  wave: 2
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.sap_tap
+  speaker: lantern
+  class: R
+  limit: once
+  text: The tree's sap. It has filled your spells to the brim.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_event_sap_tap
+  id: 64160
+  wave: 2
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.dew_basin
+  speaker: lantern
+  class: R
+  limit: once
+  text: Dew from a morning that never ends. It cures what ails you, once a day.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Gentle.
+  prompt: ''
+  sound: kr_lantern_event_dew_basin
+  id: 64161
+  wave: 1
+  status: agreed
+  fired_by: O
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.windfall_drunk
+  speaker: lantern
+  class: R
+  limit: once
+  text: One of you has found the fermented windfall. Autumn has its compensations.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Dry, indulgent.
+  prompt: ''
+  sound: kr_lantern_event_windfall_drunk
+  id: 64162
+  wave: 3
+  status: agreed
+  fired_by: O
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.smoker
+  speaker: lantern
+  class: R
+  limit: once
+  text: The smoke calms them, for a while. I would use the while.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_event_smoker
+  id: 64163
+  wave: 2
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.handcar
+  speaker: lantern
+  class: R
+  limit: once
+  text: We have arrived, and I did not have to push. I approve of this railway.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: ''
+  prompt: ''
+  sound: kr_lantern_event_handcar
+  id: 64164
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.ripe_a
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Ripe fruit, waiting for you.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Plain, short.
+  prompt: ''
+  sound: kr_lantern_ripe_a
+  id: 64165
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: The unvoiced ripe_one or ripe_many follows as text, with the place or the count
+  source: lanes/L_lantern_triggers.md section 4
+- key: voice.ripe_b
+  speaker: lantern
+  class: S
+  limit: in_turn
+  text: Something you planted is ready.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Plain, brief.
+  prompt: ''
+  sound: kr_lantern_ripe_b
+  id: 64166
+  wave: 1
+  status: agreed
+  fired_by: W
+  not_yet: The unvoiced ripe_one or ripe_many follows as text, with the place or the count
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.fruit_first
+  speaker: lantern
+  class: R
+  limit: once
+  text: That will not wear off. It is the first thing here grown for your benefit.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quiet, pleased.
+  prompt: ''
+  sound: kr_lantern_event_fruit_first
+  id: 64167
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.fruit_full
+  speaker: lantern
+  class: R
+  limit: once
+  text: That is all one body can take of that kind. Share the rest.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Practical.
+  prompt: ''
+  sound: kr_lantern_event_fruit_full
+  id: 64168
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.tree_bare
+  speaker: lantern
+  class: R
+  limit: once
+  text: That tree has given everything it had. It stays, and it is still yours.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Gentle.
+  prompt: ''
+  sound: kr_lantern_event_tree_bare
+  id: 64169
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.type_planted
+  speaker: lantern
+  class: R
+  limit: once
+  text: A type seed, back in its own bed. The first of a kind, giving a little back.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quiet respect.
+  prompt: ''
+  sound: kr_lantern_event_type_planted
+  id: 64170
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.seed_first
+  speaker: lantern
+  class: R
+  limit: once
+  text: A seed. Keep it; something on this ship will want it planted.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Plain.
+  prompt: ''
+  sound: kr_lantern_event_seed_first
+  id: 64171
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.griffin_tube
+  speaker: lantern
+  class: R
+  limit: once
+  text: That tube is opening by itself.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Quick, tense.
+  prompt: ''
+  sound: kr_lantern_event_griffin_tube
+  id: 64172
+  wave: 1
+  status: agreed
+  moment: sprung
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.thawed_wakes
+  speaker: lantern
+  class: R
+  limit: once
+  text: It is coming out of the wall.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Quick.
+  prompt: ''
+  sound: kr_lantern_event_thawed_wakes
+  id: 64173
+  wave: 1
+  status: agreed
+  moment: sprung
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.shelves
+  speaker: lantern
+  class: R
+  limit: once
+  text: It is rearranging the furniture.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Dry, quick.
+  prompt: ''
+  sound: kr_lantern_event_shelves
+  id: 64174
+  wave: 1
+  status: agreed
+  moment: sprung
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.engine_start
+  speaker: lantern
+  class: R
+  limit: once
+  text: It still runs.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Flat, a little awed.
+  prompt: ''
+  sound: kr_lantern_event_engine_start
+  id: 64175
+  wave: 3
+  status: agreed
+  moment: sprung
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.island
+  speaker: lantern
+  class: R
+  limit: once
+  text: That island has legs.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Flat.
+  prompt: ''
+  sound: kr_lantern_event_island
+  id: 64176
+  wave: 2
+  status: agreed
+  moment: sprung
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.rebirth
+  speaker: lantern
+  class: R
+  limit: once
+  text: It rose again. Something in this dome must be meant to put fires out.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Thoughtful.
+  prompt: ''
+  sound: kr_lantern_event_rebirth
+  id: 64177
+  wave: 5
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.death_wake
+  speaker: lantern
+  class: R
+  limit: in_turn
+  text: ''
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: 'cut: the on-load hook cannot tell a death (lane W, 2026-12-05)'
+  prompt: ''
+  sound: kr_lantern_event_death_wake_1
+  id: 64178
+  wave: 1
+  status: cut
+  variant: 1
+  fired_by: W
+  new_key: true
+  not_yet: Needs lane W to say whether the on-load hook can tell a death; cut if not
+  source: lanes/L_lantern_triggers.md section 4
+  cut_words: You are awake. Good. I did not enjoy the wait.
+- key: event.death_wake
+  speaker: lantern
+  class: R
+  limit: in_turn
+  text: ''
+  must_keep: ''
+  state: S0
+  needs: null
+  unless: null
+  until: null
+  note: 'cut: the on-load hook cannot tell a death (lane W, 2026-12-05)'
+  prompt: ''
+  sound: kr_lantern_event_death_wake_2
+  id: 64179
+  wave: 1
+  status: cut
+  variant: 2
+  fired_by: W
+  new_key: true
+  not_yet: Needs lane W to say whether the on-load hook can tell a death; cut if not
+  source: lanes/L_lantern_triggers.md section 4
+  cut_words: Back on your feet. Let us try that part again, differently.
+- key: voice.manifest_skipped
+  speaker: lantern
+  class: S
+  limit: once
+  text: 'This door carries the ship''s orders, in my makers'' hand: replant your world, and clear it first.'
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: 121004
+  until: null
+  note: Slow, cold; no joke.
+  prompt: ''
+  sound: kr_lantern_manifest_skipped
+  id: 64180
+  wave: 3
+  status: agreed
+  fired_by: W
+  not_yet: The Sun Rail door's short reason (progression.md 2); lane W adds the key (PLAN.md 10.17)
+  source: baseline/systems/directives.yml (lane W added the key, W_STATE 0.8)
+- key: event.fallow_first
+  speaker: lantern
+  class: S
+  limit: once
+  text: Summer. This deck has never had one, and it seems to know exactly what to do.
+  must_keep: ''
+  state: S8
+  needs: null
+  unless: null
+  until: null
+  note: Wonder under the deadpan.
+  prompt: ''
+  sound: kr_lantern_event_fallow_first
+  id: 64181
+  wave: 4
+  status: agreed
+  fired_by: W
+  new_key: true
+  not_yet: Summer on the other deck
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.fallow_last
+  speaker: lantern
+  class: S
+  limit: once
+  text: Snow on the stubble. It does not settle yet. Give it a year; it has those now.
+  must_keep: ''
+  state: S8
+  needs: null
+  unless: null
+  until: null
+  note: Gentle; a beat before "it has those now".
+  prompt: ''
+  sound: kr_lantern_event_fallow_last
+  id: 64182
+  wave: 4
+  status: agreed
+  fired_by: W
+  new_key: true
+  not_yet: Snow that does not settle
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.gardeners_neutral
+  speaker: lantern
+  class: R
+  limit: once
+  text: It walked past us. We are not on its list any more.
+  must_keep: ''
+  state: S8
+  needs: null
+  unless: 120000
+  until: null
+  note: Flat, faintly relieved.
+  prompt: ''
+  sound: kr_lantern_event_gardeners_neutral
+  id: 64183
+  wave: 4
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: event.gardeners_neutral
+  speaker: lantern
+  class: R
+  limit: once
+  text: It walked straight past us. On Hesper, nothing ever did us that kindness.
+  must_keep: ''
+  state: S8
+  needs: 120000
+  unless: null
+  until: null
+  note: Warm.
+  prompt: ''
+  sound: kr_lantern_twin_known_1
+  id: 64184
+  wave: 4
+  status: agreed
+  variant: 1
+  fired_by: W
+  new_key: true
+  not_yet: ''
+  source: lanes/L_lantern_triggers.md section 4
+  twin: known
+  twin_of: kr_lantern_event_gardeners_neutral
+- key: directive.leaks
+  speaker: lantern
+  class: S
+  limit: once
+  text: Last leak plugged. The hull is whole. I never once got to say that about anything on Hesper.
+  must_keep: ''
+  state: S1
+  needs: 120000
+  unless: null
+  until: null
+  note: Warm, a little wondering.
+  prompt: ''
+  sound: kr_lantern_twin_known_2
+  id: 64185
+  wave: 1
+  status: agreed
+  variant: 2
+  fired_by: W
+  new_key: true
+  not_yet: ''
+  source: lanes/L_lantern_triggers.md section 4
+  twin: known
+  twin_of: kr_lantern_leaks
+- key: place.limb
+  speaker: lantern
+  class: R
+  limit: once
+  text: The ice simply ends here, and the stars go on beneath it. I have never seen my makers' work from outside.
+  must_keep: ''
+  state: S1
+  needs: 121001
+  unless: null
+  until: null
+  note: Slow, quiet.
+  prompt: ''
+  sound: kr_lantern_place_limb
+  id: 64186
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: place.glass
+  speaker: lantern
+  class: R
+  limit: once
+  text: The valley is still down there. I keep checking.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Soft.
+  prompt: ''
+  sound: kr_lantern_place_glass
+  id: 64187
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  not_yet: The Skylight's glass on a later visit
+  source: lanes/L_lantern_triggers.md section 4
+- key: place.lift
+  speaker: lantern
+  class: R
+  limit: once
+  text: The frost is turning to moss. Somewhere below us, it is warm.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Quiet wonder.
+  prompt: ''
+  sound: kr_lantern_place_lift
+  id: 64188
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: place.tree
+  speaker: lantern
+  class: R
+  limit: once
+  text: The First Tree. I have seen smaller hills.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Deadpan.
+  prompt: ''
+  sound: kr_lantern_place_tree
+  id: 64189
+  wave: 2
+  status: agreed
+  fired_by: O
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: place.fall
+  speaker: lantern
+  class: R
+  limit: once
+  text: Snow, through a broken sky panel. This deck's only winter.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Quiet; a beat before "This deck's".
+  prompt: ''
+  sound: kr_lantern_place_fall
+  id: 64190
+  wave: 1
+  status: agreed
+  fired_by: O
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: place.season_lock
+  speaker: lantern
+  class: R
+  limit: once
+  text: Spring on one side, autumn on the other. We are about to skip summer.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Light.
+  prompt: ''
+  sound: kr_lantern_place_season_lock
+  id: 64191
+  wave: 2
+  status: agreed
+  fired_by: O
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+  state_ok:
+    autumn: inside the open Season Lock, after spring.next named it; the three voters, round two
+- key: place.swath
+  speaker: lantern
+  class: R
+  limit: once
+  text: It mowed one row and stopped, and has stood here since. I know something about that.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Quiet; the last sentence lower.
+  prompt: ''
+  sound: kr_lantern_place_swath
+  id: 64192
+  wave: 3
+  status: agreed
+  fired_by: O
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: place.midden
+  speaker: lantern
+  class: R
+  limit: once
+  text: The smell is the ship's own. Even a garden this tidy has a back corner.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Dry.
+  prompt: ''
+  sound: kr_lantern_place_midden
+  id: 64193
+  wave: 3
+  status: agreed
+  fired_by: O
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.D01-1
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Specimen out of its bed.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Calm, administrative.
+  prompt: ''
+  sound: kr_ship_specimen
+  id: 64194
+  wave: 1
+  status: agreed
+  also: ship.standing
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: ship.D02-3
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Unscheduled reader.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_reader
+  id: 64195
+  wave: 1
+  status: agreed
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: ship.D04-2
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: This bed is overdue.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_overdue
+  id: 64196
+  wave: 1
+  status: agreed
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: ship.D06-3
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Clearing.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_clearing
+  id: 64197
+  wave: 2
+  status: agreed
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: ship.D12-3
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Unscheduled start.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_start
+  id: 64198
+  wave: 3
+  status: agreed
+  fired_by: D
+  source: baseline/systems/directives.yml
+- key: ship.D03-1
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Web removal in progress.
+  must_keep: ''
+  state: S1
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_d03_1
+  id: 64199
+  wave: 2
+  status: agreed
+  standin: ship.standing
+  fired_by: D
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.D08-1
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Tillage resumed.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_d08_1
+  id: 64200
+  wave: 3
+  status: agreed
+  standin: ship.standing
+  fired_by: D
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.D12-1
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Hopper crew to the belts.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_d12_1
+  id: 64201
+  wave: 3
+  status: agreed
+  standin: ship.standing
+  fired_by: D
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.D13-1
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Hatch open. Lowering mirrors.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_d13_1
+  id: 64202
+  wave: 4
+  status: agreed
+  standin: ship.standing
+  fired_by: D
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.D13-2
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Focusing.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Calm public notice.
+  prompt: ''
+  sound: kr_ship_d13_2
+  id: 64203
+  wave: 4
+  status: agreed
+  standin: ship.standing
+  fired_by: D
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.D14-3
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Ground preparation.
+  must_keep: ''
+  state: S7
+  needs: null
+  unless: null
+  until: null
+  note: Calm public notice.
+  prompt: ''
+  sound: kr_ship_d14_3
+  id: 64204
+  wave: 4
+  status: agreed
+  standin: ship.standing
+  fired_by: D
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.F-2
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: 'Hedge maintenance: resuming.'
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_f_2
+  id: 64205
+  wave: 2
+  status: agreed
+  standin: ship.standing
+  fired_by: O
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.L-1
+  speaker: ship
+  class: ship
+  limit: each_open
+  text: Field bays open. Harrowing.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_l_1
+  id: 64206
+  wave: 3
+  status: agreed
+  standin: ship.standing
+  fired_by: O
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.sweep_a
+  speaker: ship
+  class: R
+  limit: once_a_stay
+  text: Pruning round begins.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_sweep_a
+  id: 64207
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.sweep_b
+  speaker: ship
+  class: R
+  limit: once_a_stay
+  text: Beds under review.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_sweep_b
+  id: 64208
+  wave: 1
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.decant
+  speaker: ship
+  class: R
+  limit: once
+  text: Decanting new stock.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm public notice.
+  prompt: ''
+  sound: kr_ship_decant
+  id: 64209
+  wave: 1
+  status: agreed
+  chance: 3
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.season_lock
+  speaker: ship
+  class: R
+  limit: once
+  text: Season Lock open.
+  must_keep: ''
+  state: S3
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_season_lock
+  id: 64210
+  wave: 2
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.lift
+  speaker: ship
+  class: R
+  limit: once
+  text: Lift to the beds.
+  must_keep: ''
+  state: S2
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_lift
+  id: 64211
+  wave: 1
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.flare
+  speaker: ship
+  class: R
+  limit: once
+  text: Flare. Shade the seedlings.
+  must_keep: ''
+  state: S5
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_flare
+  id: 64212
+  wave: 4
+  status: agreed
+  fired_by: D
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+- key: ship.helm
+  speaker: ship
+  class: R
+  limit: once
+  text: 'Helm: awaiting instructions.'
+  must_keep: ''
+  state: S7
+  needs: null
+  unless: null
+  until: null
+  note: Calm.
+  prompt: ''
+  sound: kr_ship_helm
+  id: 64213
+  wave: 4
+  status: agreed
+  fired_by: W
+  new_key: true
+  source: lanes/L_lantern_triggers.md section 4
+text_only:
+- key: voice.ripe_one
+  text: Your tree at {place} is ripe. It is on your map.
+  status: baseline
+- key: voice.ripe_many
+  text: '{count} of your trees are ripe. They are on your map.'
+  status: baseline
+- key: voice.leak_plugged
+  text: Leak plugged. {count} of 8.
+  status: baseline
+- key: voice.sun_rail_shut
+  text: The Sun Rail opens to three Almanacs. You hold {count}. {missing}
+  status: baseline
+id_block:
+- 64000
+- 64399
+text_changes:
+- where: directives.yml lantern.greeting
+  now: The Lantern hums, as if it had been waiting. "Ask."
+  new: The Lantern hums, as if waiting all along. "Ask."
+  votes: A B C (3/3)
+  why: 'Rule 8: no pronoun for the Lantern in third-person text.'
+- where: Topic 51002, its title
+  now: Ship status
+  new: Status
+  votes: A B C (3/3)
+  why: The title shows from S0, before "ship" is hers to say.
+- where: Topic 51002, a new text shown until 121001
+  now: '(none: status_tending from the start)'
+  new: Unknown. Ice, a gate, and a glow to the north.
+  votes: A B (2/3)
+  why: Only what she knows at S0, in the status texts' clipped form.
+- where: Topic 51002, status_tending, shown in steps
+  now: 'Kore: tending. Course set for Enroth.\nAlmanacs: {almanacs} of 3. ...'
+  new: '"Kore: tending." from 121001; "Course set for Enroth." from 121002; the Almanacs row from 121003; the words unchanged'
+  votes: A B C (3/3 on the staging; A's "Course not yet read." before 121002 had one vote)
+  why: Each fact appears at the state she learns it.
+- where: directives.yml home.text (the gate box)
+  now: The gate is open the way you came. Leave Kore? Your trees will keep growing.
+  new: The gate is open the way you came. Go home?
+  votes: A B C (3/3)
+  why: Names no Kore at S0 and promises no trees; the box is furniture.
+- where: directives.yml directive catalogue, hint
+  now: Every kind of stock on the three maps counts once. Ask me which are missing.
+  new: Every kind of stock the ship grows counts once, wherever you meet it.
+  votes: A B C (3/3)
+  why: '"Maps" is game talk, and no topic answers which kinds are missing.'
+- where: directives.yml directive winter, its name in the list before 121003 (lane S's call)
+  now: 'Winter''s Almanac (name); Winter''s Almanac: defeat the Winter Warden in the Rimeworks. (text)'
+  new: The Fin Crown, as the name and the text's first words, until 121003; the hint unchanged
+  votes: B C (2/3)
+  why: The list should not name the Almanac before S3, as the voiced early twins do not.
+- where: directives.yml directive leaks, name and text
+  now: 'Seal the Hull: plug all eight leaks on the Rind by breaking the ice shelf over each.'
+  new: 'Seal the Leaks: plug all eight leaks on the Rind by breaking the ice shelf over each.'
+  votes: A B C (3/3)
+  why: It opens at the first leak, at S0, where "hull" is not hers yet.
+- where: directives.yml ship.standing and ship.D01-1
+  now: This specimen is out of its bed.
+  new: Specimen out of its bed.
+  votes: A B C (3/3)
+  why: The ship's 30 characters; the same words as kr_ship_specimen.
+- where: cradles.md section 10, lantern_planted (the text shown at each later planting)
+  now: Planted. One day, then four fruit. I will tell you when it is ripe.
+  new: Planted. One day, then four fruit. The ship has never had volunteers before.
+  votes: A B (2/3)
+  why: The screen says what voice.planted says.

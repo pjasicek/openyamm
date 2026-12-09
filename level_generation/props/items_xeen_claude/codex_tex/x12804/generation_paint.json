@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png in place as a pixel-registered transparent 1536x2048 (3:4) texture projection atlas. Preserve the entire guide alpha and every silhouette, size, opening, orientation, location and margin. Three columns, four rows of square cells. Ten small silhouettes total, five per half. Row 1 cuff end, finger end, horizontal side (fingers left); row 2 opposite horizontal side (fingers right), dorsal top view fingers up, empty. Repeat identically 1024 pixels lower. Paint only the existing grey pixels. Top half: unlit base color of Kensei gauntlet, lacquered red leather plates, dark leather bands, ornate gold fittings, engraved gold scrolls and round gold hand medallion, green jade cuff bead, red cord and tassels. Match design_reference.png for detail and icon_x8.png for color; exclude reference backgrounds. No shading, highlights, cast shadows, glow, outlines, text or ground. Bottom half: same views, same surface boundaries, pure flat material-ID fills. Metal including gold = #FF0000. All leather/fur = #00FF00. All cloth, lining, cords and tassels = #0000FF. Jade/gem = opaque #000000. No gradients, texture, antialiased color blends or lighting in IDs. Outside silhouettes and in empty cells use full alpha transparency. Do not enlarge or recompose the views.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "c1bad85a3b2c8cb32681dea7bce087e9341486c45e6d856db9d3404657cb48db"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "fe9027bf90d7174b7b84d1c70aced18653f914ca32e00259a251a0a44518d0f9"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "d32062a8d47fb3eb1284523301156a8e716ac90ae286a364fc842cc55ef8b183"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579c-02c5-7b82-ba94-6facdc97bded/exec-bb059fdb-0397-4fd7-9cc5-abce411dcfc2.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

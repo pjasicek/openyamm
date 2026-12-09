@@ -1,0 +1,186 @@
+# Library rows of Kore's own terrain materials, written by art/tools/kr_terrain.py library:
+# do not edit by hand. Lane W merges them into the root's engine/terrain_materials/library.yml (deliveries.yml engine_rows); cooked layers in art/terrain/work/cooked.
+version: 1
+materials:
+  kr_clover:
+    albedo_height: kr_clover/albedo_height.oytex
+    normal_ao_rough: kr_clover/normal_ao_rough.oytex
+    mean_color:
+    - 0.3271
+    - 0.3679
+    - 0.1975
+    physical_size_m: 2.0
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_clover.png (Codex painting, lane T)
+    specular: 0.08
+    wet_sheen: 0
+  kr_flagstone:
+    albedo_height: kr_flagstone/albedo_height.oytex
+    normal_ao_rough: kr_flagstone/normal_ao_rough.oytex
+    mean_color:
+    - 0.5246
+    - 0.49
+    - 0.4315
+    physical_size_m: 2.6
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_flagstone.png (Codex painting, lane T)
+    specular: 0.15
+    wet_sheen: 0
+  kr_stubble:
+    albedo_height: kr_stubble/albedo_height.oytex
+    normal_ao_rough: kr_stubble/normal_ao_rough.oytex
+    mean_color:
+    - 0.611
+    - 0.4303
+    - 0.2716
+    physical_size_m: 2.2
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_stubble.png (Codex painting, lane T)
+    specular: 0.06
+    wet_sheen: 0
+  kr_leaflitter:
+    albedo_height: kr_leaflitter/albedo_height.oytex
+    normal_ao_rough: kr_leaflitter/normal_ao_rough.oytex
+    mean_color:
+    - 0.4998
+    - 0.2467
+    - 0.1831
+    physical_size_m: 2.2
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_leaflitter.png (Codex painting, lane T)
+    specular: 0.08
+    wet_sheen: 0
+  kr_moss:
+    albedo_height: kr_moss/albedo_height.oytex
+    normal_ao_rough: kr_moss/normal_ao_rough.oytex
+    mean_color:
+    - 0.2923
+    - 0.3092
+    - 0.1537
+    physical_size_m: 2.2
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_moss.png (Codex painting, lane T)
+    specular: 0.06
+    wet_sheen: 0
+  kr_frost:
+    albedo_height: kr_frost/albedo_height.oytex
+    normal_ao_rough: kr_frost/normal_ao_rough.oytex
+    mean_color:
+    - 0.7215
+    - 0.7391
+    - 0.7536
+    physical_size_m: 2.0
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_frost.png (Codex painting, lane T)
+    specular: 0.12
+    wet_sheen: 0
+  kr_petalfall:
+    albedo_height: kr_petalfall/albedo_height.oytex
+    normal_ao_rough: kr_petalfall/normal_ao_rough.oytex
+    mean_color:
+    - 0.4406
+    - 0.441
+    - 0.27
+    physical_size_m: 2.2
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_petalfall.png (Codex painting, lane T)
+    specular: 0.08
+    wet_sheen: 0
+  kr_rindice:
+    albedo_height: kr_rindice/albedo_height.oytex
+    normal_ao_rough: kr_rindice/normal_ao_rough.oytex
+    mean_color:
+    - 0.5069
+    - 0.5948
+    - 0.6491
+    physical_size_m: 4.0
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_rindice.png (Codex painting, lane T)
+    specular: 0.35
+    wet_sheen: 0
+  kr_crust:
+    albedo_height: kr_crust/albedo_height.oytex
+    normal_ao_rough: kr_crust/normal_ao_rough.oytex
+    mean_color:
+    - 0.7031
+    - 0.7479
+    - 0.8112
+    physical_size_m: 3.0
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_crust.png (Codex painting, lane T)
+    specular: 0.1
+    wet_sheen: 0
+  kr_hullplate:
+    albedo_height: kr_hullplate/albedo_height.oytex
+    normal_ao_rough: kr_hullplate/normal_ao_rough.oytex
+    mean_color:
+    - 0.5906
+    - 0.5809
+    - 0.5674
+    physical_size_m: 4.0
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_hullplate.png (Codex painting, lane T)
+    specular: 0.15
+    wet_sheen: 0
+  kr_furrow:
+    albedo_height: kr_furrow/albedo_height.oytex
+    normal_ao_rough: kr_furrow/normal_ao_rough.oytex
+    mean_color:
+    - 0.405
+    - 0.2645
+    - 0.1866
+    physical_size_m: 2.4
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_furrow.png (Codex painting, lane T)
+    specular: 0.05
+    wet_sheen: 0
+  kr_compost:
+    albedo_height: kr_compost/albedo_height.oytex
+    normal_ao_rough: kr_compost/normal_ao_rough.oytex
+    mean_color:
+    - 0.3174
+    - 0.1895
+    - 0.1453
+    physical_size_m: 2.2
+    license: OpenYAMM original
+    origin: Kore art/textures/finished/kr_compost.png (Codex painting, lane T)
+    specular: 0.05
+    wet_sheen: 0
+  kr_pebbles_dry:
+    albedo_height: road_pebbles/albedo_height.oytex
+    normal_ao_rough: road_pebbles/normal_ao_rough.oytex
+    mean_color:
+    - 0.2592
+    - 0.2286
+    - 0.1947
+    physical_size_m: 2.0
+    license: CC0 1.0
+    origin: https://polyhaven.com/a/large_pebbles (the stock road_pebbles layer, Kore
+      gloss)
+    specular: 0.12
+    wet_sheen: 0
+  kr_cliff_dry:
+    albedo_height: rock_cliff/albedo_height.oytex
+    normal_ao_rough: rock_cliff/normal_ao_rough.oytex
+    mean_color:
+    - 0.3795
+    - 0.2719
+    - 0.1931
+    physical_size_m: 2.38
+    license: CC0 1.0
+    origin: https://polyhaven.com/a/rock_face (the stock rock_cliff layer, Kore gloss)
+    specular: 0.2
+    wet_sheen: 0
+  kr_soilstony_dry:
+    albedo_height: soil_stony/albedo_height.oytex
+    normal_ao_rough: soil_stony/normal_ao_rough.oytex
+    mean_color:
+    - 0.5757
+    - 0.5033
+    - 0.4181
+    physical_size_m: 2.0
+    license: CC0 1.0
+    origin: https://polyhaven.com/a/rocky_trail (the stock soil_stony layer, Kore
+      gloss)
+    specular: 0.08
+    wet_sheen: 0

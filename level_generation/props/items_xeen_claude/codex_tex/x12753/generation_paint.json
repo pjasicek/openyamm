@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png in place as a 1536x2048 transparent RGBA atlas. Lock its alpha channel and camera projections. Three equal columns, four equal rows. Change only RGB inside each existing grey silhouette. Preserve every opening and silhouette pixel. Top two rows paint the exact visible surfaces using unlit gold and royal blue enamel from design_reference.png and icon_x8.png. Gold crowned rampant lion on blue rectangular face, gold scrollwork on blue shoulders, plain gold inside band and reverse of bezel. In the two edge-on diagonal views keep the exact narrow straight strap and angled bezel profile. Do not turn any view toward camera. No shadows, lighting, reflections, hot highlights, outlines, text or background. In rows 3 and 4 duplicate the corresponding top-half paint as a categorical material ID mask: all gold including lion, crown and flourishes solid pure #FF0000, all enamel opaque pure #000000, holes transparent, absolutely no blended colors, gradients or outlines. Empty cells at row 2 column 3 and row 4 column 3 are transparent. Keep original margins and layout exactly. Corrective instruction: trace the grey guide exactly. The shoulders join halfway down the block; preserve the transparent space above each join. Apply ornament as surface paint only. Upper left view shows plain gold BACK of block above band, no emblem there. Pixel hard edges in material IDs. Keep all transparent space completely free of speckles, with alpha zero.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "ee33f1cb5f4a4ad173519d01420f5972f36a8f4035b81d2d61456cf3813f3f66"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "929b8caa0566f55b9239e5271be9dc606fe5b59d7ecf5759bba9165d7cd9e2a5"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "6348ec5dc9f05acd8979b3184e78e40d9541af26bc6342a587e68de8f5ad2b5a"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a2-ca8f-7310-9afd-d8a4cffe684f/exec-b257d8ad-9411-4fe8-a7bf-239118cc7a7e.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked transparent stencil, pixel aligned. Return a 1536x2048 3:4 RGBA sheet. Keep all geometry, margins, silhouette, negative spaces, scale and orientation exactly. Three columns of 512, four rows of 512: row 1 front pair, rear pair, one right-facing profile. Row 2 one left-facing profile, overhead pair, transparent empty cell. Row 3 and row 4 exactly repeat the same shapes and positions in material-ID colors. Upper two rows: unlit base color from design_reference.png and icon_x8.png, lilac-white faceted quartz plates and pointed knee crest, riveted gold trim, buckles, brown leather, dark soles. Follow reference facets, engravings, scrollwork and inner swirls. No cast shadows, AO, lighting, hot highlights, outlines, text, ground or glow. Bottom half: precisely flat solid pure #FF0000 for all metal including gold bands and rivets, #00FF00 all leather/fur including leather sole, #0000FF cloth linings/hair, #FFFF00 stone including quartz, wood or other matte solid. No in-between colors, outlines, texture, shading or antialiased interior color boundaries. Every silhouette pixel labeled, every exterior pixel transparent. Do not shift, redesign or add geometry. Never straighten or mirror the overhead pair; preserve the guide exactly. Correction: match the guide's alpha channel like a pixel-for-pixel tracing. Both halves MUST be identical in placement, with clear transparent margins above and below every row. Each mask shape is exactly one half-canvas-height underneath its painted counterpart. Preserve the unclipped bottom margin. Use the complete original portrait canvas.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "b3a4392e5e716d1cac881b98ad6ee8805a77490081d4a546d663e38b8d2cac9b"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "43d8c1c278650c3faa9df8f10b8bf3b5d191cd0042efeddeac9fdc3380a71344"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "5486744803988ce0a3086f0913e6f1f73a31b759a679cd79ac0e07cab1331552"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579a-35b9-76e3-a736-d731366b98f1/exec-d4348c3d-f38e-4ec7-a8b0-7e3d17acbb06.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

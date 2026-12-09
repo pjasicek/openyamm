@@ -1,0 +1,3 @@
+Generated Arrival, Evenfall, and Meridian in order with the built-in image tool. All three are saved and verified as 1536 × 1024 PNGs. The [batch index](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/proposals/cataclysm/art/batch_a/done.md) links each image and describes its scene.
+
+No image required regeneration. I also read the repository’s asset-generation guide before seeing the brief’s narrower file-access instruction.

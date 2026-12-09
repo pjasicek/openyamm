@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png (first input), locking its alpha and every silhouette exactly. Keep the whole 1536x2048 transparent 3:4 sheet, three columns by four rows of 512px square cells. Preserve generous margins, gaps, original tiny foreshortened views and their exact scale, pose and position. Rows 1-2: paint only the grey surface with unlit base colour from design_reference.png (second input) and icon_x8.png (third, ignore magenta): a single gauntlet of black volcanic glass with orange-red lava fissures, articulated fingers and fiery orange gems. Match facets, engravings, scrollwork and inner swirls across the views. No lighting, cast shadows, AO, hot highlights, reflections, glow halo, sparkles, aura, ground, outlines or text. Rows 3-4 are material ID passes for the same five views: fill the identical guide silhouettes with hard solid flat RGB only. Obsidian is glass: opaque pure black #000000 for all glass armor plates, fiery gemstones and crystals; pure red #FF0000 only for actual metal, pure green #00FF00 only for actual leather/fur and pure blue #0000FF only for actual cloth/hair. No shaded or blended pixels inside ID shapes. True transparency everywhere outside every silhouette and in original gaps. Both halves laid out FRONT BACK LEFT / RIGHT TOP empty. Absolutely preserve empty right cells in rows 2 and 4. Never enlarge, move, redraw or redesign the grey shapes.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "7a06a758aad2c26bb003666fbe0c62b7d462fbb1edb2f9cab0f31f23ddf0af52"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "0e6454748a957bf6ee24f6d67678dfc99f1599e8b6393323bfe34d70e7670f36"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "ded8b332d24ba77e0b4665513e3f4b1f9237187eff26ef2bfaa2dadab75ee523"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579b-e481-7a91-8841-3fd316bd6ddf/exec-ce60980b-6eaa-4368-9103-d4e9b5cd4e48.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

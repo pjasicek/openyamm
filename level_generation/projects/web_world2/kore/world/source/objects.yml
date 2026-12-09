@@ -1,0 +1,14 @@
+# Kore's own objects (lane W): data_tables/object_descriptors.txt rows, each a copy of an engine object row (`like`: its
+# ObjectId in engine object_list.txt) under a new ObjectId in idRanges.objects (24000-24999). The five missiles of the
+# combat baseline (baseline/combat/monsters.yml `missiles`, abilities.md "New projectiles"); the tokens that fly them
+# are written by build_world.py into monster_projectiles.yml from that same block, so ids and likes live there and
+# here they are checked against it. Their looks are effect bindings by object name (source/effect_bindings.yml,
+# PLAN.md 10.4); until a binding exists an object flies with its like-row's look.
+schema: kore.objects.v1
+
+objects:
+  - {id: 24001, like: 545, name: KR saw disc}         # KRSawDisc: the Arborist's thrown saw blade (Arrow)
+  - {id: 24002, like: 560, name: KR seed pod}         # KRSeedPod: the Sower's lobbed pod (Cannonball; arcs, bursts)
+  - {id: 24003, like: 520, name: KR pollen spit}      # KRSpit: the Snapdragon's spit (Body)
+  - {id: 24004, like: 2060, name: KR sunbeam}         # KRSunbeam: the Heliostat's beam (Lightning Bolt's row)
+  - {id: 24005, like: 560, name: KR honey glob}       # KRHoney: the Comb Queen's glob (Cannonball; arcs, bursts)

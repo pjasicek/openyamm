@@ -489,11 +489,11 @@ spawns:
     slot: 1
   - id: spawn:larder
     room: room:larder
-    at: [-1100, 1200]
+    at: [-1376, 1088]
     slot: 2
   - id: spawn:midden
     room: room:midden
-    at: [-700, -1100]
+    at: [-832, -768]
     slot: 1
   - id: spawn:mouth
     room: room:mouth

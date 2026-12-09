@@ -492,6 +492,22 @@ lantern:
     creep_beacon: {sound: hh_lantern_creep_beacon, text: "This pylon was ours once. It still knows me. The beacon is awake: a second gate on the web."}
     relay: {sound: hh_lantern_relay, text: "The relay is awake. It found your weakest point and improved it. It did not have to look far."}
     lectern: {sound: hh_lantern_lectern, text: "Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did."}
+    # Kore's lane W, task 0.4 (K-22, Kore's progression.md 4.4; words: Kore's lane L, FINAL_SCRIPT.md): the way home.
+    # beacon_home once, as a lit beacon's box first opens; gate_home once, as the Gate Mesa's gate ring's box first
+    # opens. Text only until lane L's clips hh_lantern_beacon_home and hh_lantern_gate_home are installed (then
+    # their `sound`).
+    beacon_home: {text: "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell."}
+    gate_home: {text: "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."}
+  # The way home (K-22): the gate ring on the Gate Mesa and every lit beacon ask first, one button for each campaign
+  # the party has finished (the Web's unlock QBits), each to that town's own Town Portal arrival (the engine's
+  # town_portal_switch.txt, by its name). Refused while the enemy detector is not green (until lane E's S-13).
+  home:
+    text: "The gate is open the way you came. Leave Hesper? The hive will keep."
+    refused: "The gate will not open while something is hunting you."
+    answers:
+      - {qbit: 784, button: New Sorpigal, town_portal: New Sorpigal}        # MM6 finished
+      - {qbit: 783, button: Harmondale, town_portal: Castle Harmondale}     # MM7 finished
+      - {qbit: 228, button: Ravenshore, town_portal: Ravenshore}            # MM8 finished
   # Each dungeon's first entry, once a game, `after` seconds from the load: the map's own arrival text holds the
   # status bar that long (its reading time, 12 characters a second, at least its seconds, plus half a second).
   enter:

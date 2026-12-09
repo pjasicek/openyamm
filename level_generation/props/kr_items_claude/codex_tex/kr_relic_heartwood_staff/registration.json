@@ -1,0 +1,38 @@
+{
+  "min_iou": 0.95,
+  "max_displacement_p95": 0.04,
+  "passed": false,
+  "failures": [
+    "paint_top: iou 0.936 p95 0.0064"
+  ],
+  "views": {
+    "front": {
+      "skipped": "sliver"
+    },
+    "back": {
+      "skipped": "sliver"
+    },
+    "left": {
+      "skipped": "sliver"
+    },
+    "right": {
+      "skipped": "sliver"
+    },
+    "paint_top": {
+      "bbox_ratio": [
+        1.1506,
+        1.1568
+      ],
+      "iou_affine": 0.8009,
+      "iou_warped": 0.936,
+      "displacement_p95": 0.0064,
+      "displacement_max": 0.0165,
+      "raw": "master",
+      "passed": false,
+      "raw_sha256": "a5c1afbd1aef78a0b90094edbb619ddefe47eb286cf2f28725a5cb9624d12e68",
+      "candidates": [
+        "master: iou 0.936"
+      ]
+    }
+  }
+}

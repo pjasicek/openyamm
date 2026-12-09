@@ -1,0 +1,35 @@
+# Kore intended views for D05 The Apiary: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d05
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d05_v1_entrance_cleft
+  position:
+  - 192
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1745
+- name: d05_v2_honey_hall
+  position:
+  - 2048
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0349
+- name: d05_v3_dance_floor
+  position:
+  - 9216
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1396
+- name: d05_v4_royal_cell
+  position:
+  - 13056
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.2094

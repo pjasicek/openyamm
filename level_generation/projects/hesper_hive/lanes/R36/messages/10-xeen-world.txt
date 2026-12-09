@@ -1,0 +1,27 @@
+Xeen: a player's fifth pin archive (F78-F86): every outdoor map and 59 dungeons rebuilt, single doors on town houses, the mermaid statue, bronze Gorgons, mirrors that say their state
+
+A player's fifth pin archive (62 pins on the Darkside, devdocs/xeen/reviews/PLAYER_FEEDBACK_20261127.md): 59 resolved,
+DD-09 p1/p3/p4 answered (decisions D-201-D-213).
+- Maps rebuilt, installed and re-baked on the new Map Studio: every outdoor map (D1-D6, X1-X5, X7; D7 and P2-P4
+  open-air) and 59 dungeons (DD-02-DD-26, FD-01-FD-04, P1, XD-01-XD-16, XD-18-XD-27): door leaves inside their frames,
+  Yes/No buttons, covered faces gone, 18 stair findings 0, ceilings and two-room planes lowered.
+- D-203: one single door on every house-scale kit-town building (town halls keep their pair), Sandcaster's east gate
+  wings swapped, D1 Kalindra's gate portcullis 384 x 448.
+- D-201: a free mermaid statue (xeen_deco_statue_mermaid, row 4070) on D4; D-202: xeen_m484, the bronze Gorgon
+  minotaur tier (Minotaur A/B/C rebound); D-204-D-206 dungeon fixes; DD-26's sconces raised.
+- D-207: Sandcaster's mirror says each state (asleep with Ellinger's hint, awake and alone, travel).
+- D3 p12: the stalls sell what their names say (world.yml house_rules, data_tables/house_rules.txt).
+- MAW: Leafpoint lets MAW's Shaman and Sekhem count for the Light path (Xeen.PromotionQualifiers;
+  devdocs/maw/XEEN_SUPPORT.md; scenario maw_shaman_leafpoint).
+- NPC texts, quest hooks and the Lua of D3, D5-D7, DD-01, DD-09, DD-19 and others; terrain weights of D1-D4 and D6;
+  MAW's pack reserve of DD-21. Android cooks of the two new models' textures.
+- Scenarios: d2_great_tree_roots_walk, d3_stalls_sell_their_names, d5_d6_pin_clicks, darlene_sells_water_walk,
+  mirror_states; the main playthrough's segment 19 and q-c23 follow the new wording.
+
+Changelog:
+Xeen:
+- Fixes from a player's fifth pin archive: Darkside doors, stairs, walls, ceilings and props in every dungeon and town.
+- Town houses have one door; Sandcaster's mirror tells you what it needs; its stalls sell what their names say.
+- A mermaid statue and bronze Gorgons.
+MAW:
+- Xeen: a Shaman or Sekhem can take Leafpoint's Light path.

@@ -1188,7 +1188,10 @@ def placed_decorations():
     out = []
     out.append({'id': 'thing:gate_ring_model', 'kind': 'decoration', 'at': [R(GATE[0]), R(GATE[1])],
                 'decoration': 'hh_gate_ring', 'turn': -90, 'title': 'The Ancient Gate',
-                'notes': "Lane M's gate ring on the mesa, facing east over the lowlands (K8: the ring platform)."})
+                # Kore's lane W, task 0.4 (K-22): the way home's box (hesper_common.lua Hesper.gateRing).
+                'lua': 'Hesper.gateRing(eventId, continueStep)',
+                'notes': "Lane M's gate ring on the mesa, facing east over the lowlands (K8: the ring platform). "
+                         "A click opens the way home (K-22)."})
     out.append({'id': 'thing:fallen_pod', 'kind': 'decoration', 'at': list(CRATER), 'decoration': 'hh_crashed_pod_giant',
                 'title': 'The Fallen Pod', 'notes': 'The hive pod cracked open in its crater.'})
     out.append({'id': 'thing:crucible_model', 'kind': 'decoration', 'at': [66.5, 89], 'decoration': 'hh_crucible_chimney_tall',
@@ -1428,12 +1431,14 @@ def structures():
     # Web beacon 2: the Ancient pylon under the creep; the Ancient relay pylon by Glassfall.
     out.append({'id': 'thing:creep_beacon', 'kind': 'obelisk', 'at': list(CREEP_BEACON), 'height': 1400, 'sides': 8,
                 'title': 'Ancient beacon', 'textures': {'side': 'hh_alloywl', 'top': 'hh_alloytr'},
-                'condition': {'not': {'qbit': 'creep_beacon'}},
-                'lua': ('if evt.CheckMonstersKilled(ActorKillCheck.Group, %d, 0, false) then '
+                # Kore's lane W, task 0.4 (K-22): once lit, a click opens the way home (Hesper.beacon).
+                'lua': ('if IsQBitSet(QBit(120052)) then Hesper.beacon(eventId, continueStep) '
+                        'elseif evt.CheckMonstersKilled(ActorKillCheck.Group, %d, 0, false) then '
                         'SetQBit(QBit(120052)); '
                         'Hesper.lantern("creep_beacon") '
                         'else Hesper.say("Living creep chokes the pylon. Burn it away first.") end') % G_CREEP,
-                'notes': 'Web beacon 2 (lit_qbit 120052): lit once the creep round it (group 44) is dead.'})
+                'notes': 'Web beacon 2 (lit_qbit 120052): lit once the creep round it (group 44) is dead; '
+                         'then the way home (K-22).'})
     out.append({'id': 'thing:ancient_pylon', 'kind': 'obelisk', 'at': list(PYLON), 'height': 1100, 'sides': 8,
                 'title': 'Ancient relay', 'textures': {'side': 'hh_alloywl', 'top': 'hh_alloytr'},
                 'condition': {'lua': 'evt.GetMapVar("pylon_restored", 0) == 0'},

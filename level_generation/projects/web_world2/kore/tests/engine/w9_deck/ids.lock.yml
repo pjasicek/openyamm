@@ -1,0 +1,18 @@
+format: 0
+events:
+  evt:block_broken: 9
+  "evt:door:building:home#1": 1
+  "evt:name:building:home#1": 2
+  evt:pane_broken: 7
+  evt:pane_hit: 8
+  evt:thing:far_tower: 3
+  evt:thing:near_tower: 4
+  evt:thing:w9_block: 6
+  evt:thing:w9_pane: 5
+  evt:volume_walk: 10
+cogs:
+  cog:thing:w9_block: 2
+  cog:thing:w9_pane: 1
+destructibles:
+  destructible:thing:w9_block: 2
+  destructible:thing:w9_pane: 1

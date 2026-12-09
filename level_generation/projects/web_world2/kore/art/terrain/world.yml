@@ -1,0 +1,347 @@
+# Kore terrain grounds, written by level_generation/projects/web_world2/kore/art/tools/kr_terrain.py write:
+# do not edit by hand. Installs as worlds/kore/terrain_materials/world.yml (lane W's build). The world
+# stands on MM8's tile table (world.yml terrainTileset: mm8); the game draws no tile art.
+# The grounds are an offer: lane O chooses each deck's eight layers (plan 10.12) and writes its choice
+# per map in art/terrain/INDEX.md; the rules below are the defaults (Firstleaf's reading) and Lastleaf's.
+version: 1
+tile_table: terrain_tile_data.txt
+tile_art_world: mm8
+continuous_bank_projection: true
+edge_softness: 110
+fringe: {strength: 1.6, scale: 2048}
+meadow:
+  dry: [1.16, 1.06, 0.7]
+  lush: [0.82, 0.96, 0.84]
+materials:
+  meadow:
+    library: grass_meadow
+    reference_tile: grastyl
+    tint_scale: [2.122, 1.885, 1.438]
+    repeat: 380
+    meadow: 1.0
+    variant: meadow_patchy
+    variant_amount: 0.25
+    height_contrast: 0.45
+    macro_brightness: 0.14
+    macro_tint: [1.06, 1.04, 0.88]
+    cavity: 0.3
+    cliff_from: loam
+  meadow_patchy:
+    library: grass_patchy
+    tint_scale: [0.7, 0.74, 0.62]
+    repeat: 640
+    meadow: 0.8
+    height_contrast: 0.25
+    cavity: 0.35
+  clover:
+    library: kr_clover
+    reference_tile: rktyl
+    tint_scale: [2.134, 2.423, 0.857]
+    repeat: 420
+    meadow: 0.9
+    height_contrast: 0.3
+    cavity: 0.3
+    cliff_from: loam
+  moss:
+    library: kr_moss
+    reference_tile: rctyl
+    tint_scale: [0.647, 1.287, 1.275]
+    repeat: 520
+    height_contrast: 0.4
+    macro_brightness: 0.15
+    cavity: 0.45
+    cliff_from: loam
+  loam:
+    library: soil
+    reference_tile: dirttyl
+    tint_scale: [1.884, 2.458, 3.582]
+    repeat: 520
+    variant: loam_stony
+    variant_amount: 0.1
+    height_contrast: 0.4
+    macro_brightness: 0.16
+    cavity: 0.6
+    normal_strength: 1.5
+  loam_stony:
+    library: kr_soilstony_dry
+    tint_scale: [0.57, 0.5, 0.48]
+    repeat: 640
+    height_contrast: 0.5
+    cavity: 0.8
+    normal_strength: 1.8
+  gravel:
+    library: kr_pebbles_dry
+    reference_tile: gstyl
+    tint_scale: [3.962, 3.796, 3.378]
+    repeat: 640
+    edge_softness: 24
+    fringe: 0.15
+    height_contrast: 0.6
+    cavity: 1.0
+    normal_strength: 2.0
+    cliff_from: loam
+  flagstones:
+    library: kr_flagstone
+    reference_tile: gdtyl
+    tint_scale: [2.022, 1.792, 1.526]
+    repeat: 768
+    edge_softness: 24
+    fringe: 0.1
+    height_contrast: 0.55
+    cavity: 0.9
+    normal_strength: 1.8
+    cliff_from: loam
+  petals:
+    library: kr_petalfall
+    reference_tile: plntyl
+    tint_scale: [0.72, 1.417, 3.483]
+    repeat: 520
+    height_contrast: 0.3
+    macro_brightness: 0.12
+    cavity: 0.3
+    cliff_from: loam
+  frost:
+    library: kr_frost
+    reference_tile: voltyl
+    tint_scale: [5.824, 5.772, 5.834]
+    repeat: 640
+    height_contrast: 0.3
+    macro_brightness: 0.06
+    macro_tint: [0.96, 0.98, 1.04]
+    cavity: 0.15
+    normal_strength: 1.3
+    cliff_from: loam
+  stubble:
+    library: kr_stubble
+    reference_tile: rktyl
+    tint_scale: [2.247, 1.772, 1.237]
+    repeat: 520
+    meadow: 0.4
+    height_contrast: 0.3
+    cavity: 0.35
+    cliff_from: compost
+  field:
+    library: kr_stubble
+    reference_tile: dirttyl
+    tint_scale: [2.446, 2.697, 3.353]
+    repeat: 520
+    meadow: 0.4
+    height_contrast: 0.3
+    cavity: 0.35
+    cliff_from: loam
+  furrow:
+    library: kr_furrow
+    reference_tile: dirttyl
+    tint_scale: [1.621, 1.658, 2.303]
+    repeat: 600
+    height_contrast: 0.5
+    cavity: 0.7
+    normal_strength: 1.6
+    cliff_from: compost
+  litter:
+    library: kr_leaflitter
+    reference_tile: plntyl
+    tint_scale: [0.817, 0.792, 2.362]
+    repeat: 560
+    height_contrast: 0.45
+    cavity: 0.6
+    cliff_from: compost
+  dry_grass:
+    library: grass_patchy
+    reference_tile: grastyl
+    tint_scale: [2.007, 1.609, 2.157]
+    repeat: 640
+    meadow: 0.6
+    height_contrast: 0.25
+    cavity: 0.35
+    cliff_from: compost
+  mud:
+    library: soil
+    reference_tile: rctyl
+    tint_scale: [0.66, 1.012, 1.561]
+    repeat: 560
+    height_contrast: 0.35
+    cavity: 0.5
+    cliff_from: compost
+  compost:
+    library: kr_compost
+    reference_tile: voltyl
+    tint_scale: [2.123, 1.268, 0.974]
+    repeat: 560
+    height_contrast: 0.45
+    cavity: 0.6
+  seed_drift:
+    library: sand_flat
+    reference_tile: plsatyl
+    tint_scale: [1.069, 1.387, 1.925]
+    repeat: 520
+    height_contrast: 0.3
+    cavity: 0.3
+    cliff_from: compost
+  ice:
+    library: kr_rindice
+    reference_tile: gdtyl
+    tint_scale: [1.519, 1.788, 2.037]
+    repeat: 900
+    height_contrast: 0.3
+    cavity: 0.2
+  snow_crust:
+    library: kr_crust
+    reference_tile: rktyl
+    tint_scale: [2.586, 3.08, 3.694]
+    repeat: 640
+    height_contrast: 0.35
+    cavity: 0.2
+    normal_strength: 1.4
+  hull_plate:
+    library: kr_hullplate
+    reference_tile: plsatyl
+    tint_scale: [0.839, 1.3, 3.027]
+    repeat: 1024
+    height_contrast: 0.4
+    cavity: 0.7
+    normal_strength: 1.4
+  heated_track:
+    library: kr_hullplate
+    reference_tile: gstyl
+    tint_scale: [2.958, 2.9, 2.798]
+    repeat: 1024
+    height_contrast: 0.4
+    cavity: 0.7
+    normal_strength: 1.4
+  cliff:
+    library: kr_cliff_dry
+    reference_tile: dirttyl
+    tint_scale: [1.852, 2.654, 4.647]
+    repeat: 640
+    height_contrast: 0.5
+    macro_brightness: 0.15
+    cavity: 0.4
+    normal_strength: 1.3
+  sand:
+    library: sand_ripples
+    reference_tile: dirttyl
+    tint_scale: [2.355, 3.244, 5.034]
+    repeat: 520
+    height_contrast: 0.3
+    macro_brightness: 0.12
+    cavity: 0.35
+    normal_strength: 1.2
+shore: {material: sand, beach_width: 120, beach_slope: 0.3, seabed_slope: 0.4, seabed_depth: 96, opaque_depth: 72, detail_depth: 24,
+  range: 1024}
+tiles:
+- match: [wtrtyl, hdwtr*]
+  water: true
+- match: [lavtyl, tartyl, hdlav*, hwoil*]
+  water: true
+  shore: false
+- match: [lv*]
+  material: loam
+  shore: false
+- match: [grastyl, grastyl2]
+  material: meadow
+- match: [dirttyl, dirt1, dirt2]
+  material: loam
+- match: [rktyl, rktylx]
+  material: clover
+- match: [voltyl, voltylx]
+  material: frost
+- match: [rctyl, rctylx]
+  material: moss
+- match: [gstyl, gstylx]
+  material: gravel
+- match: [gdtyl]
+  material: flagstones
+- match: [plntyl]
+  material: petals
+- match: [plsatyl, plsatylx]
+  material: gravel
+- match: [grdrt*]
+  materials: [meadow, loam]
+- match: [rk*]
+  materials: [clover, meadow]
+- match: [vol*]
+  materials: [frost, loam]
+- match: [rc*]
+  materials: [moss, loam]
+- match: [gs*]
+  materials: [gravel, flagstones]
+- match: [plsa*]
+  materials: [gravel, petals]
+- match: [plrd*]
+  materials: [flagstones, petals]
+- match: [gdrd*]
+  materials: [flagstones, gravel]
+  shape_from: [gdrd, drsr]
+- match: [drsr*, rd*]
+  materials: [flagstones, loam]
+- match: [wtrdr*]
+  material: loam
+- match: [tr*, wa*]
+  material: loam
+slope: {material: cliff, start: 0.36, end: 0.56}
+maps:
+  kr_p1.odm:
+    tiles:
+    - match: [rk*]
+      materials: [clover, meadow]
+    - match: [dirttyl, dirt1, dirt2]
+      material: field
+    - match: [wtrdr*]
+      material: field
+    - match: [tr*, wa*]
+      material: field
+    - match: [grdrt*]
+      materials: [meadow, field]
+    - match: [drsr*]
+      materials: [flagstones, field]
+    - match: [rd*]
+      materials: [flagstones, field]
+    - match: [gs*]
+      materials: [gravel, field]
+    slope: {material: loam}
+    shore: {material: loam}
+  kr_firstleaf.odm:
+    tiles:
+    - match: [dirt2]
+      material: frost
+    slope: {material: loam}
+    shore: {material: loam}
+  kr_lastleaf.odm:
+    tiles:
+    - match: [grastyl, grastyl2]
+      material: dry_grass
+    - match: [rktyl, rktylx]
+      material: stubble
+    - match: [plsatyl, plsatylx]
+      material: seed_drift
+    - match: [plntyl]
+      material: litter
+    - match: [voltyl, voltylx]
+      material: compost
+    - match: [rctyl, rctylx]
+      material: mud
+    - match: [vol*]
+      materials: [compost, furrow]
+    - match: [rc*]
+      materials: [mud, furrow]
+    - match: [plsa*]
+      materials: [seed_drift, litter]
+    - match: [plrd*]
+      materials: [flagstones, litter]
+    - match: [dirttyl, dirt1, dirt2]
+      material: furrow
+    - match: [wtrdr*]
+      material: furrow
+    - match: [tr*, wa*]
+      material: furrow
+    - match: [grdrt*]
+      materials: [dry_grass, furrow]
+    - match: [rk*]
+      materials: [stubble, furrow]
+    - match: [drsr*]
+      materials: [flagstones, furrow]
+    - match: [rd*]
+      materials: [flagstones, furrow]
+    slope: {material: compost}
+    shore: {material: mud}

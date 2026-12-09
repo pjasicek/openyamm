@@ -1,0 +1,31 @@
+# Kore's look numbers (lane T, the look lock T0-3, 2026-12-05). Read by art/tools/look_metrics.py.
+# places: each place's range for a game capture's middle 1350 x 900, [low, high], null = not checked. Measured from
+# the place's intended views (views/metrics.md, make_views.py --measure) and widened because a game frame is not a
+# painting (Hesper's CALIBRATION.md): mean 12 below the darkest view to 8 above the brightest; share darker than 40
+# at most 6 points over the views'; share brighter than 215 at most 2 points over (nothing blown out); saturation
+# 0.06 under the views' lowest to 0.03 over their highest (the ceiling guards against the candy look); darkest
+# 16 x 9 cell at most 10 over the views' highest (a flat, evenly lit frame fails). A floor, not the goal, and never
+# met with fog.
+# pair: how far a capture may stand from its own painting (the view from the same camera) on each number.
+places:
+  # Firstleaf: 12 views
+  firstleaf: {mean: [98, 157], dark: [null, 8.5], bright: [null, 7.3], sat: [0.15, 0.47], pool_min: [null, 105]}
+  # Lastleaf: 12 views
+  lastleaf: {mean: [74, 139], dark: [null, 9.6], bright: [null, 3.5], sat: [0.34, 0.71], pool_min: [null, 98]}
+  # The Rind: 7 views
+  rind: {mean: [56, 118], dark: [null, 46.0], bright: [null, 3.4], sat: [0.16, 0.42], pool_min: [null, 66]}
+  # Rime Alloy rooms: 11 views
+  rime_alloy: {mean: [60, 150], dark: [null, 50.6], bright: [null, 7.7], sat: [0.02, 0.4], pool_min: [null, 104]}
+  # Glasshouse rooms: 11 views
+  glasshouse: {mean: [79, 165], dark: [null, 6.8], bright: [null, 8.6], sat: [0.08, 0.52], pool_min: [null, 96]}
+  # Comb rooms: 4 views
+  comb: {mean: [73, 126], dark: [null, 7.4], bright: [null, 2.1], sat: [0.55, 0.91], pool_min: [null, 76]}
+  # Heartwood rooms: 5 views
+  heartwood: {mean: [57, 144], dark: [null, 19.1], bright: [null, 2.6], sat: [0.25, 0.86], pool_min: [null, 101]}
+  # Granary rooms: 12 views
+  granary: {mean: [84, 143], dark: [null, 6.7], bright: [null, 2.7], sat: [0.42, 0.69], pool_min: [null, 103]}
+  # Rot rooms: 4 views
+  rot: {mean: [58, 110], dark: [null, 17.3], bright: [null, 2.7], sat: [0.21, 0.37], pool_min: [null, 61]}
+  # Sunworks rooms: 9 views
+  sunworks: {mean: [72, 156], dark: [null, 31.4], bright: [null, 7.4], sat: [0.22, 0.54], pool_min: [null, 124]}
+pair: {mean: 25, dark: 15, bright: 4, sat: 0.12, pool_min: 30}

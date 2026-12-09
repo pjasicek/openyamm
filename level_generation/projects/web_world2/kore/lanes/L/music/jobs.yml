@@ -1,0 +1,58 @@
+# Written by lanes/L/tools/gen_audio_jobs.py music --wave 1; edit the briefs there, not this.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 24000  # the tool's guard at list prices (orchestrator, 2026-12-05); the real limit is PLAN.md section 4's music split, 24,000 charged credits, held by book.py against SPENDING.md
+music: true
+defaults:
+  variants: 1
+  formats:
+  - wav_48000
+  - mp3_44100_192
+jobs:
+- id: kr_music_rind
+  kind: music
+  group: Music
+  title: kr_music_rind (94001)
+  use: The Rind, D01, D02, D03
+  prompt: A ship of ice adrift under a black sky of hard stars and a faint green aurora. Sparse, cold and wondering, very
+    wide and still. A low sustained drone like a vast hull humming far beneath the ice; glassy bowed tones that hang and
+    fade into one another; soft metallic ticks and pings of metal contracting in deep cold. Now and then the world's signature,
+    two clear glass-bell notes rising a fourth, slow and distant like a beacon calling across the ice. One soft low string
+    chord comes and goes, a hint of warm light far below. Calm, spacious, faintly ominous, never horror. No beat and no
+    percussion groove. Leave the speech range open for a guide's voice. No orchestra hits, human choir, heroic tune, swell
+    to a climax or jump scare. Original instrumental game score, already in progress at both ends, suitable for a continuous
+    loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+  duration: 120
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -18.0
+  formats:
+  - pcm_48000
+  variants: 1
+  track: 94001
+  wave: 1
+  target_lufs: -16.8
+- id: kr_music_firstleaf
+  kind: music
+  group: Music
+  title: kr_music_firstleaf (94002)
+  use: Firstleaf
+  prompt: 'An endless spring morning in a vast garden under glass, tended by patient machines and empty of people. Warm,
+    bright and pastoral: a slow lilting woodwind melody and gently plucked strings over a soft sustained pad, like sunlight,
+    pollen and petals drifting in still air. Under it, quiet but never stopping, the world''s signature: a soft, even clockwork
+    tick like far-off shears keeping time, and now and then two clear glass-bell notes rising a fourth. Gentle, open and
+    unhurried, and a little uncanny in its perfection, as if the morning has been held too long. No birdsong, no drums,
+    no sentimental piano ballad. Leave the speech range open for a guide''s voice. No orchestra hits, human choir, heroic
+    tune, swell to a climax or jump scare. Original instrumental game score, already in progress at both ends, suitable
+    for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.'
+  duration: 120
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -22.0
+  formats:
+  - pcm_48000
+  variants: 1
+  track: 94002
+  wave: 1
+  target_lufs: -21.4

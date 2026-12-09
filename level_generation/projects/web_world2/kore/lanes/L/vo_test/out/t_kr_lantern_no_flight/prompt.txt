@@ -1,0 +1,12 @@
+derived: t_kr_lantern_no_flight_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out
+  as Fleet Foot: fast legs.'

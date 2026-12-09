@@ -1,0 +1,37 @@
+# W-1 (Kore, lane E): an open-air indoor map's held hour. xeen_x8.blv holds 00:00 (the test mount's weather.yml) until
+# QBit 121061: at the clock's noon the map shows midnight and Sunray (a daylight spell on a map open to the sky) fails;
+# past midnight it still shows midnight; the QBit gives the map the clock's own hour again and Sunray is cast.
+#   level_generation/projects/web_world2/kore/tests/engine/run_engine_scenarios.sh [game] held_hour_indoor
+id: kore_engine.held_hour_indoor
+title: "W-1: an open-air indoor map's held night refuses Sunray at the clock's noon until its QBit"
+world: xeen
+mode: faithful
+tags: [kore, engine, weather]
+steps:
+  - new_game_flow:
+      start_map: xeen_x8.blv
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - {name: Brokk, class: Knight, level: 46, skills: [], equipment: {}}
+          - {name: Hild, class: Cleric, level: 46, skills: [], equipment: {}}
+          - {name: Ivar, class: Archer, level: 46, skills: [], equipment: {}}
+          - {name: Sefa, class: Sorcerer, level: 46, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - play_lua: {source: "wait(2); close()"}
+  - assert: {map: xeen_x8.blv, shown_hour: 0}
+  - console: {line: "time set 12:30"}
+  - assert: {game_hour: 12, shown_hour: 0}
+  - spawn_actor: {monster_id: 258, near_party: true}
+  - cast_spell: {member_index: 1, spell_id: 87, skill: 10, mastery: 4, actor_index: last, expect: refused,
+                 expect_status: failed}
+  # Past midnight the map still shows midnight.
+  - advance_game_time: {hours: 15}
+  - assert: {game_hour: 3, shown_hour: 0}
+  - console: {line: "time set 12:30"}
+  - lua_event: {source: "SetQBit(QBit(121061))"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {qbit_set: [121061], game_hour: 12, shown_hour: 12}
+  - spawn_actor: {monster_id: 258, near_party: true}
+  - cast_spell: {member_index: 1, spell_id: 87, skill: 10, mastery: 4, actor_index: last, expect_status: succeeded}

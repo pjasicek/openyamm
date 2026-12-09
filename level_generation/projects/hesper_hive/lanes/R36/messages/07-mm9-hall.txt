@@ -1,0 +1,11 @@
+MM9 Training Hall: the pole room's beams push the party into the water
+
+Discord, 2026-11-27: the Training Hall's traps stopped on the player instead of pushing. The converter gave every
+sliding MM9 door `bodies: hold`; the three Pushers now say `bodies: push` (mm9r_traininghall/overrides.yml, a rule's
+`bodies` in mm9r_common/dungeon/movers.py). traininghall.scene.yml rebuilt by its converter, its lightmap transfer
+again (traininghall.lighting). devdocs/agents/MM9_GENERATED_MAP_FILES.md: install built files by rename (hard links)
+and re-transfer a lit map's lighting after a scene change. Scenario tests/scenarios/mm9/traininghall_pushers_push.yml.
+
+Changelog:
+MM9:
+- Training Hall: the moving beams push you off the poles again.

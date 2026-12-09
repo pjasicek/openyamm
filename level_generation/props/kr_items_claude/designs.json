@@ -1,0 +1,829 @@
+{
+ "kr_seed_ironwood": {
+  "title": "Ironwood Nut",
+  "family": "seed",
+  "route": "procedural",
+  "items": [
+   13001
+  ],
+  "icon": "kr_seed_ironwood",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_seed_ironwood.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_seed_ironwood_master.png",
+  "identity": "Ironwood Nut: a large glossy red-brown nut shaped like an acorn, lying on its side, its cap of overlapping brown bark scales at one end with a short woody stem, held by an ivory-gold filigree band with tiny leaves and small turquoise studs",
+  "materials": "Ironwood Nut: a large glossy red-brown nut shaped like an acorn, lying on its side, its cap of overlapping brown bark scales at one end with a short woody stem, held by an ivory-gold filigree band with tiny leaves and small turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_seed_skyseed": {
+  "title": "Skyseed",
+  "family": "seed",
+  "route": "procedural",
+  "items": [
+   13002
+  ],
+  "icon": "kr_seed_skyseed",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_seed_skyseed.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_seed_skyseed_master.png",
+  "identity": "Skyseed: a blue egg-shaped seed lying on its side with two long translucent pale blue-white wings like a maple key fanning from one end, an ivory-gold leafy filigree collar at the wing root and a smaller one at the tip, small turquoise studs",
+  "materials": "Skyseed: a blue egg-shaped seed lying on its side with two long translucent pale blue-white wings like a maple key fanning from one end, an ivory-gold leafy filigree collar at the wing root and a smaller one at the tip, small turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_seed_pearl": {
+  "title": "Pearl Seed",
+  "family": "seed",
+  "route": "procedural",
+  "items": [
+   13003
+  ],
+  "icon": "kr_seed_pearl",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_seed_pearl.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_seed_pearl_master.png",
+  "identity": "Pearl Seed: a smooth pearly ivory-white ovoid seed lying on its side with faint pale veins, wrapped by a thin ivory-gold filigree band with small green leaves and turquoise studs",
+  "materials": "Pearl Seed: a smooth pearly ivory-white ovoid seed lying on its side with faint pale veins, wrapped by a thin ivory-gold filigree band with small green leaves and turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_seed_stonefruit": {
+  "title": "Stonefruit Pit",
+  "family": "seed",
+  "route": "procedural",
+  "items": [
+   13004
+  ],
+  "icon": "kr_seed_stonefruit",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_seed_stonefruit.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_seed_stonefruit_master.png",
+  "identity": "Stonefruit Pit: a big wrinkled dark plum-purple fruit stone with deep winding furrows, lying on its side, held by an ivory-gold filigree band with little leaves and turquoise studs",
+  "materials": "Stonefruit Pit: a big wrinkled dark plum-purple fruit stone with deep winding furrows, lying on its side, held by an ivory-gold filigree band with little leaves and turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_seed_aimgrain": {
+  "title": "Aim-grain",
+  "family": "seed",
+  "route": "procedural",
+  "items": [
+   13005
+  ],
+  "icon": "kr_seed_aimgrain",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_seed_aimgrain.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_seed_aimgrain_master.png",
+  "identity": "Aim-grain: a pointed almond-shaped grain of golden amber with a finely faceted glossy surface, lying on its side, an ivory-gold filigree band round its blunt end with turquoise studs",
+  "materials": "Aim-grain: a pointed almond-shaped grain of golden amber with a finely faceted glossy surface, lying on its side, an ivory-gold filigree band round its blunt end with turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_seed_quickpod": {
+  "title": "Quickpod",
+  "family": "seed",
+  "route": "procedural",
+  "items": [
+   13006
+  ],
+  "icon": "kr_seed_quickpod",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_seed_quickpod.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_seed_quickpod_master.png",
+  "identity": "Quickpod: a green seed pod coiled like a snail shell, its spiral ridges striped light and dark green, wrapped in ivory-gold filigree bands with leaves and turquoise studs",
+  "materials": "Quickpod: a green seed pod coiled like a snail shell, its spiral ridges striped light and dark green, wrapped in ivory-gold filigree bands with leaves and turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_seed_clover": {
+  "title": "Clover Seed",
+  "family": "seed",
+  "route": "procedural",
+  "items": [
+   13007
+  ],
+  "icon": "kr_seed_clover",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_seed_clover.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_seed_clover_master.png",
+  "identity": "Clover Seed: a pale silver-grey seed of four rounded lobes like a four-leaf clover, lying flat, ivory-gold filigree bands in the grooves between the lobes meeting at a turquoise stud in the middle, small green leaves",
+  "materials": "Clover Seed: a pale silver-grey seed of four rounded lobes like a four-leaf clover, lying flat, ivory-gold filigree bands in the grooves between the lobes meeting at a turquoise stud in the middle, small green leaves. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_typeseed_mantis": {
+  "title": "Mantis Type Seed",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13011
+  ],
+  "icon": "kr_typeseed_mantis",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_typeseed_mantis.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_typeseed_mantis_master.png",
+  "identity": "Mantis Type Seed: a flat oval pale crystalline seed like a cut gem, lying face up in an ivory-gold oval clasp ring with turquoise studs and a small brass nameplate on its front edge engraved \"Mantis candida\"",
+  "materials": "Mantis Type Seed: a flat oval pale crystalline seed like a cut gem, lying face up in an ivory-gold oval clasp ring with turquoise studs and a small brass nameplate on its front edge engraved \"Mantis candida\". Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "template": "amulet_flat"
+ },
+ "kr_typeseed_queen": {
+  "title": "Queen Type Seed",
+  "family": "typeseed",
+  "route": "procedural",
+  "items": [
+   13012
+  ],
+  "icon": "kr_typeseed_queen",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_typeseed_queen.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_typeseed_queen_master.png",
+  "identity": "Queen Type Seed: a waxed pale-golden almond seed lying on its side in a wide brass clasp band with a nameplate stamped \"Apis regalis\", turquoise studs, two small pink petals",
+  "materials": "Queen Type Seed: a waxed pale-golden almond seed lying on its side in a wide brass clasp band with a nameplate stamped \"Apis regalis\", turquoise studs, two small pink petals. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "tris": 2000,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_typeseed_hydra": {
+  "title": "Hydra Type Seed",
+  "family": "typeseed",
+  "route": "procedural",
+  "items": [
+   13013
+  ],
+  "icon": "kr_typeseed_hydra",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_typeseed_hydra.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_typeseed_hydra_master.png",
+  "identity": "Hydra Type Seed: a pale ivory bulb-shaped seed with seven ridges, lying on its side, its base in a wide brass clasp band with a nameplate stamped \"Hydra pavonina\", turquoise studs",
+  "materials": "Hydra Type Seed: a pale ivory bulb-shaped seed with seven ridges, lying on its side, its base in a wide brass clasp band with a nameplate stamped \"Hydra pavonina\", turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "tris": 2000,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_typeseed_phoenix": {
+  "title": "Phoenix Type Seed",
+  "family": "typeseed",
+  "route": "procedural",
+  "items": [
+   13014
+  ],
+  "icon": "kr_typeseed_phoenix",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_typeseed_phoenix.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_typeseed_phoenix_master.png",
+  "identity": "Phoenix Type Seed: a warm flame-orange seed and a smaller pale seed side by side in a brass clasp with a burnt brass plate, pink-cream petals and green leaves round them",
+  "materials": "Phoenix Type Seed: a warm flame-orange seed and a smaller pale seed side by side in a brass clasp with a burnt brass plate, pink-cream petals and green leaves round them. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "tris": 2000,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_typeseed_bull": {
+  "title": "Bull Type Seed",
+  "family": "typeseed",
+  "route": "procedural",
+  "items": [
+   13015
+  ],
+  "icon": "kr_typeseed_bull",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_typeseed_bull.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_typeseed_bull_master.png",
+  "identity": "Bull Type Seed: a pointed pale seed like a big brass rivet, lying on its side, its base in a brass cuff with a plate stamped \"Taurus aeneus\" and a bull's head, turquoise studs",
+  "materials": "Bull Type Seed: a pointed pale seed like a big brass rivet, lying on its side, its base in a brass cuff with a plate stamped \"Taurus aeneus\" and a bull's head, turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "tris": 2000,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_relic_hatch_seal": {
+  "title": "Hatch Seal",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13101
+  ],
+  "icon": "kr_relic_hatch_seal",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_relic_hatch_seal.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_relic_hatch_seal_master.png",
+  "identity": "Hatch Seal: an eight-pointed star amulet lying face up: four long and four short ivory-enamel blade petals edged in gold radiating from a gold rim round a large oval violet gem, small turquoise studs between the petals",
+  "materials": "Hatch Seal: an eight-pointed star amulet lying face up: four long and four short ivory-enamel blade petals edged in gold radiating from a gold rim round a large oval violet gem, small turquoise studs between the petals. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 35.6,
+  "master": "painting",
+  "template": "amulet_flat"
+ },
+ "kr_relic_monocle": {
+  "title": "Archivist's Monocle",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   13102
+  ],
+  "icon": "kr_relic_monocle",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_relic_monocle.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_relic_monocle_master.png",
+  "identity": "Archivist's Monocle: a curved headband of ivory-gold metal strips with small turquoise studs and a little cluster of pink-cream petals, and on one side a round lens of clear glass in a thick gold ring with a small hanging petal charm; it lies on its side",
+  "materials": "Archivist's Monocle: a curved headband of ivory-gold metal strips with small turquoise studs and a little cluster of pink-cream petals, and on one side a round lens of clear glass in a thick gold ring with a small hanging petal charm; it lies on its side. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "metal",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 52.0,
+  "master": "painting",
+  "rest": "pca"
+ },
+ "kr_relic_petal": {
+  "title": "Pale Lady's Petal",
+  "family": "weapon",
+  "route": "procedural",
+  "items": [
+   13105
+  ],
+  "icon": "kr_relic_petal",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_relic_petal.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_relic_petal_master.png",
+  "identity": "Pale Lady's Petal: a forearm blade like a long white orchid petal, lying flat on its side: a broad curved blade of pearly white with faint pink veins and layered petal ridges, sweeping up into a hooked point, a row of fine sharp teeth along its inner curve, a white grip wrapped in overlapping petal layers with one narrow gold ring, a rounded bud pommel",
+  "materials": "Pale Lady's Petal: a forearm blade like a long white orchid petal, lying flat on its side: a broad curved blade of pearly white with faint pink veins and layered petal ridges, sweeping up into a hooked point, a row of fine sharp teeth along its inner curve, a white grip wrapped in overlapping petal layers with one narrow gold ring, a rounded bud pommel. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 121.0,
+  "master": "painting",
+  "geometry": "procedural",
+  "builder": "arms",
+  "haft_from": 0.56
+ },
+ "kr_graft_mycelial_net": {
+  "title": "Mycelial Net",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13401
+  ],
+  "icon": "kr_graft_mycelial_net",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_graft_mycelial_net.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_graft_mycelial_net_master.png",
+  "identity": "Mycelial Net: a flat oval plate of clear blue-white glass lying face up, inside it a glowing net of fine white branching fungal threads, in an ivory-gold oval frame with turquoise studs and tiny pale mushrooms on its rim",
+  "materials": "Mycelial Net: a flat oval plate of clear blue-white glass lying face up, inside it a glowing net of fine white branching fungal threads, in an ivory-gold oval frame with turquoise studs and tiny pale mushrooms on its rim. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "template": "amulet_flat"
+ },
+ "kr_arm_shear_blade": {
+  "title": "Verdigris Shear Blade",
+  "family": "weapon",
+  "route": "procedural",
+  "items": [
+   13201
+  ],
+  "icon": "kr_arm_shear_blade",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_arm_shear_blade.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_arm_shear_blade_master.png",
+  "identity": "Verdigris Shear Blade: a long curved shear blade like a crescent hook of verdigris-green and ivory enamel with a gold rim and a leafy engraving, a smaller hook below it, on a pale ivory haft with gold collars and turquoise studs, a grip wound in brown leather, a bud pommel; it lies flat on the ground",
+  "materials": "Verdigris Shear Blade: a long curved shear blade like a crescent hook of verdigris-green and ivory enamel with a gold rim and a leafy engraving, a smaller hook below it, on a pale ivory haft with gold collars and turquoise studs, a grip wound in brown leather, a bud pommel; it lies flat on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 148.1,
+  "master": "painting",
+  "geometry": "procedural",
+  "builder": "arms"
+ },
+ "kr_arm_pole_pruner": {
+  "title": "Pole-pruner Glaive",
+  "family": "weapon",
+  "route": "procedural",
+  "items": [
+   13202
+  ],
+  "icon": "kr_arm_pole_pruner",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_arm_pole_pruner.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_arm_pole_pruner_master.png",
+  "identity": "Pole-pruner Glaive: a long slender ivory haft with gold rings and turquoise studs, at its head a tall thin spike, a saw-toothed crescent blade with a cream flower engraving on one side and a curved hook blade on the other, a brown leather grip, a bud butt cap; it lies flat on the ground",
+  "materials": "Pole-pruner Glaive: a long slender ivory haft with gold rings and turquoise studs, at its head a tall thin spike, a saw-toothed crescent blade with a cream flower engraving on one side and a curved hook blade on the other, a brown leather grip, a bud butt cap; it lies flat on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 257.4,
+  "master": "painting",
+  "geometry": "procedural",
+  "builder": "arms"
+ },
+ "kr_arm_plough_share": {
+  "title": "Plough-share Axe",
+  "family": "weapon",
+  "route": "procedural",
+  "items": [
+   13203
+  ],
+  "icon": "kr_arm_plough_share",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_arm_plough_share.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_arm_plough_share_master.png",
+  "identity": "Plough-share Axe: a pale ivory haft with gold collars and turquoise studs, at its head a broad ploughshare axe blade of ivory enamel with verdigris patches and a gold rim, a curved back spike and a pointed top spike, a round leaf medallion, a brown leather grip, a bud butt cap; it lies flat on the ground",
+  "materials": "Plough-share Axe: a pale ivory haft with gold collars and turquoise studs, at its head a broad ploughshare axe blade of ivory enamel with verdigris patches and a gold rim, a curved back spike and a pointed top spike, a round leaf medallion, a brown leather grip, a bud butt cap; it lies flat on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 243.9,
+  "master": "painting",
+  "geometry": "procedural",
+  "builder": "arms"
+ },
+ "kr_arm_dew_lance": {
+  "title": "Dew Lance",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   13204
+  ],
+  "icon": "kr_arm_dew_lance",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_arm_dew_lance.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_arm_dew_lance_master.png",
+  "identity": "Dew Lance: a stout lance-like sprayer of ivory enamel and gold fittings: a long body with a clear glass tank of water and bubbles, a curved clear glass pipe looping beside it, pink and green leaf scales wrapped round the body, a short side handle and a bark-brown grip at the bottom that bends to one side",
+  "materials": "Dew Lance: a stout lance-like sprayer of ivory enamel and gold fittings: a long body with a clear glass tank of water and bubbles, a curved clear glass pipe looping beside it, pink and green leaf scales wrapped round the body, a short side handle and a bark-brown grip at the bottom that bends to one side. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 111.6,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "kr_livery_husk_helm": {
+  "title": "Seed-husk Helm",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   13304
+  ],
+  "icon": "kr_livery_husk_helm",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_husk_helm.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_husk_helm_master.png",
+  "identity": "Seed-husk Helm: a round helm of ivory-gold enamel plates like a seed husk with a pointed bud finial on top, a bark-brown faceplate with a narrow visor slit, wings of pink and green leaves on both sides, turquoise studs, moss on the rim; it stands upright",
+  "materials": "Seed-husk Helm: a round helm of ivory-gold enamel plates like a seed husk with a pointed bud finial on top, a bark-brown faceplate with a narrow visor slit, wings of pink and green leaves on both sides, turquoise studs, moss on the rim; it stands upright. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 62.6,
+  "master": "codex"
+ },
+ "kr_livery_petal_cloak": {
+  "title": "Petal Cloak",
+  "family": "cloak",
+  "route": "meshy",
+  "items": [
+   13306
+  ],
+  "icon": "kr_livery_petal_cloak",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_petal_cloak.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_petal_cloak_master.png",
+  "identity": "Petal Cloak: a folded cloak of overlapping pink-red and cream rose petals with green leaf edges, an ivory-gold collar with a turquoise clasp stud, lying folded on the ground",
+  "materials": "Petal Cloak: a folded cloak of overlapping pink-red and cream rose petals with green leaf edges, an ivory-gold collar with a turquoise clasp stud, lying folded on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "cloth",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "cloth",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 88.2,
+  "master": "painting",
+  "rest": "pca"
+ },
+ "kr_livery_gauntlets": {
+  "title": "Pruner's Gauntlets",
+  "family": "gauntlets",
+  "route": "meshy",
+  "items": [
+   13307
+  ],
+  "icon": "kr_livery_gauntlets",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_gauntlets.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_gauntlets_master.png",
+  "identity": "Pruner's Gauntlets: a gauntlet of overlapping bark-brown scales on the back of the hand and fingers, ivory-gold knuckle plates and cuff bands with turquoise studs, a few green leaves at the cuff; it lies flat, palm down",
+  "materials": "Pruner's Gauntlets: a gauntlet of overlapping bark-brown scales on the back of the hand and fingers, ivory-gold knuckle plates and cuff bands with turquoise studs, a few green leaves at the cuff; it lies flat, palm down. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 63.9,
+  "master": "codex",
+  "rest": "pca_front"
+ },
+ "kr_livery_boots": {
+  "title": "Wax-sealed Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   13308
+  ],
+  "icon": "kr_livery_boots",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_boots.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_boots_master.png",
+  "identity": "Wax-sealed Boots: a pair of tall boots, ivory-white enamel plates over bark-brown scaled shins, a thick cream wax collar dripping at the top, gold ankle medallions, dark ridged soles; they stand upright side by side",
+  "materials": "Wax-sealed Boots: a pair of tall boots, ivory-white enamel plates over bark-brown scaled shins, a thick cream wax collar dripping at the top, gold ankle medallions, dark ridged soles; they stand upright side by side. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather"
+  ],
+  "unseen_material": "horn",
+  "tris": 3000,
+  "normal": 1.0,
+  "length": 42.3,
+  "master": "codex"
+ },
+ "kr_livery_bark_cuirass": {
+  "title": "Bark Cuirass",
+  "family": "armor",
+  "route": "meshy",
+  "items": [
+   13300
+  ],
+  "icon": "kr_livery_bark_cuirass",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_bark_cuirass.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_bark_cuirass_master.png",
+  "identity": "Bark Cuirass: a breastplate cuirass of overlapping bark-brown leaf scales with ivory-gold plate rims, rounded pauldrons and tassets, turquoise studs, green moss; it lies on its back",
+  "materials": "Bark Cuirass: a breastplate cuirass of overlapping bark-brown leaf scales with ivory-gold plate rims, rounded pauldrons and tassets, turquoise studs, green moss; it lies on its back. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 3000,
+  "normal": 1.0,
+  "length": 137.5,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "kr_livery_sapwood_mail": {
+  "title": "Sapwood Mail",
+  "family": "armor",
+  "route": "meshy",
+  "items": [
+   13301
+  ],
+  "icon": "kr_livery_sapwood_mail",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_sapwood_mail.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_sapwood_mail_master.png",
+  "identity": "Sapwood Mail: a short-sleeved coat of woven pale sapwood strips crossing each other, an ivory-gold collar and belt with a round leaf medallion and turquoise studs; it lies flat, face up",
+  "materials": "Sapwood Mail: a short-sleeved coat of woven pale sapwood strips crossing each other, an ivory-gold collar and belt with a round leaf medallion and turquoise studs; it lies flat, face up. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 3000,
+  "normal": 1.0,
+  "length": 184.9,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "kr_livery_petal_jerkin": {
+  "title": "Petal Jerkin",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13302
+  ],
+  "icon": "kr_livery_petal_jerkin",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_petal_jerkin.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_petal_jerkin_master.png",
+  "identity": "Petal Jerkin: a jerkin of overlapping pink-red and cream petals with ivory-gold shoulder plates and belt",
+  "materials": "Petal Jerkin: a jerkin of overlapping pink-red and cream petals with ivory-gold shoulder plates and belt. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 120.5,
+  "master": "painting",
+  "template": "armour"
+ },
+ "kr_livery_mirror_shield": {
+  "title": "Mirror-plate Shield",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13303
+  ],
+  "icon": "kr_livery_mirror_shield",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_mirror_shield.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_mirror_shield_master.png",
+  "identity": "Mirror-plate Shield: a heater shield, its face a mirror showing a glasshouse, a gold lattice top and gold rim",
+  "materials": "Mirror-plate Shield: a heater shield, its face a mirror showing a glasshouse, a gold lattice top and gold rim. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 144.9,
+  "master": "painting",
+  "template": "shields"
+ },
+ "kr_herb_sunhip": {
+  "title": "Sunhip",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13021
+  ],
+  "icon": "kr_herb_sunhip",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_herb_sunhip.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_herb_sunhip_master.png",
+  "identity": "Sunhip: a rose-hip sprig with a pink flower, leaves and one red hip",
+  "materials": "Sunhip: a rose-hip sprig with a pink flower, leaves and one red hip. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 38.2,
+  "master": "painting",
+  "template": "herb"
+ },
+ "kr_livery_vine_girdle": {
+  "title": "Vine Girdle",
+  "family": "belt",
+  "route": "procedural",
+  "items": [
+   13305
+  ],
+  "icon": "kr_livery_vine_girdle",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_livery_vine_girdle.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_livery_vine_girdle_master.png",
+  "identity": "Vine Girdle: a belt of ivory-gold metal bands laid in a loop, a woven band of green vine and pink leaves between its rails, a star-shaped gold buckle plate with turquoise studs and a small cream flower at the front",
+  "materials": "Vine Girdle: a belt of ivory-gold metal bands laid in a loop, a woven band of green vine and pink leaves between its rails, a star-shaped gold buckle plate with turquoise studs and a small cream flower at the front. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "horn",
+   "metal",
+   "gem",
+   "cloth"
+  ],
+  "unseen_material": "horn",
+  "tris": 1600,
+  "normal": 1.0,
+  "length": 56.7,
+  "master": "painting",
+  "geometry": "procedural"
+ },
+ "kr_herb_dewbell": {
+  "title": "Dewbell",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13022
+  ],
+  "icon": "kr_herb_dewbell",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_herb_dewbell.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_herb_dewbell_master.png",
+  "identity": "Dewbell: a curved green stem with pale blue-violet bell flowers hanging from it, green leaves, small buds at its tip and a water drop at a bell's rim",
+  "materials": "Dewbell: a curved green stem with pale blue-violet bell flowers hanging from it, green leaves, small buds at its tip and a water drop at a bell's rim. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 35.6,
+  "master": "painting",
+  "template": "herb_thin",
+  "relief_scale": 5.0
+ },
+ "kr_graft_pollinators_eye": {
+  "title": "Pollinator's Eye",
+  "family": "relief",
+  "route": "relief",
+  "items": [
+   13402
+  ],
+  "icon": "kr_graft_pollinators_eye",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_graft_pollinators_eye.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_graft_pollinators_eye_master.png",
+  "identity": "Pollinator's Eye: a large oval faceted amber-orange gem with glowing branching veins and pale flowers inside, in an ivory-gold frame with turquoise studs, green and pink leaves and a bud on its rim; it lies face up",
+  "materials": "Pollinator's Eye: a large oval faceted amber-orange gem with glowing branching veins and pale flowers inside, in an ivory-gold frame with turquoise studs, green and pink leaves and a bud on its rim; it lies face up. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [],
+  "unseen_material": "horn",
+  "tris": 0,
+  "normal": 1.0,
+  "length": 25.2,
+  "master": "painting",
+  "template": "amulet_flat",
+  "relief_scale": 3.0
+ },
+ "kr_relic_heartwood_staff": {
+  "title": "Heartwood Staff",
+  "family": "weapon",
+  "route": "procedural",
+  "items": [
+   13107
+  ],
+  "icon": "kr_relic_heartwood_staff",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_relic_heartwood_staff.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_relic_heartwood_staff_master.png",
+  "identity": "Heartwood Staff: a long slender staff of pale ivory-gold wood with a brown vine spiralling up the haft, green moss and small leaves, at its head a carved ivory mask-like finial with two round dark green glass eyes and a pink bud on top, flanked by branching brown twigs with green leaves and small cream flowers, a pointed gold butt cap; it lies flat on the ground",
+  "materials": "Heartwood Staff: a long slender staff of pale ivory-gold wood with a brown vine spiralling up the haft, green moss and small leaves, at its head a carved ivory mask-like finial with two round dark green glass eyes and a pink bud on top, flanked by branching brown twigs with green leaves and small cream flowers, a pointed gold butt cap; it lies flat on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 259.2,
+  "master": "painting",
+  "geometry": "procedural",
+  "builder": "arms",
+  "paint_from_master": true,
+  "surface_material": "horn"
+ },
+ "kr_relic_rimefin": {
+  "title": "Rimefin Mantle",
+  "family": "cloak",
+  "route": "meshy",
+  "items": [
+   13103
+  ],
+  "icon": "kr_relic_rimefin",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_relic_rimefin.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_relic_rimefin_master.png",
+  "identity": "Rimefin Mantle: a folded mantle of layered pale ivory fin plates veined like leaves, white frost crystals along its upper folds, a deep rose-red lining and pink leaf edges showing in the folds, ivory-gold filigree bands with turquoise studs, green moss, a small cluster of seed pods hanging from a clasp; it lies folded on the ground",
+  "materials": "Rimefin Mantle: a folded mantle of layered pale ivory fin plates veined like leaves, white frost crystals along its upper folds, a deep rose-red lining and pink leaf edges showing in the folds, ivory-gold filigree bands with turquoise studs, green moss, a small cluster of seed pods hanging from a clasp; it lies folded on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "cloth",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "cloth",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 88.2,
+  "master": "painting",
+  "rest": "pca"
+ },
+ "kr_relic_jelly_crown": {
+  "title": "Royal Jelly Crown",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   13106
+  ],
+  "icon": "kr_relic_jelly_crown",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/install/icons_x2/kr_relic_jelly_crown.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/ui/finished/kr_relic_jelly_crown_master.png",
+  "identity": "Royal Jelly Crown: a round crown whose dome is a honeycomb of pale golden wax cells with a bud finial on top, ringed by tall curved ivory horn spikes with turquoise studs and moss, an ivory-gold band below with three oval amber cabochons holding leaf shapes, pink petals, cream flowers and green leaves, a row of turquoise studs; it stands upright",
+  "materials": "Royal Jelly Crown: a round crown whose dome is a honeycomb of pale golden wax cells with a bud finial on top, ringed by tall curved ivory horn spikes with turquoise studs and moss, an ivory-gold band below with three oval amber cabochons holding leaf shapes, pink petals, cream flowers and green leaves, a row of turquoise studs; it stands upright. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too",
+  "material_classes": [
+   "metal",
+   "horn",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2600,
+  "normal": 1.0,
+  "length": 41.4,
+  "master": "codex"
+ }
+}

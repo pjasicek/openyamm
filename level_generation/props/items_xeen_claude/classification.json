@@ -1396,5 +1396,1125 @@
   "master": "assets_source/worlds/xeen/armour_contrib/10_frostbound/item727.png",
   "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12629.png",
   "description": "Frostbound Boots: a pair of boots with deep-blue gold-edged lapis plates on the shins and feet, grey chain mail, thick white-grey fur cuffs, brown leather straps, dark soles"
+ },
+ "x12630": {
+  "icon": "xeen_item_12630",
+  "name": "Nightwatch Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12630
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 11,
+  "master": "assets_source/worlds/xeen/armour_contrib/11_silver/item731.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12630.png",
+  "description": "Nightwatch Chainmail: a long-sleeved battered silver chain-mail coat with dented silver plates on the shoulders and chest, a dark red bat emblem, a brown leather belt with an iron buckle, a torn cream tabard with red edging hanging in ragged strips"
+ },
+ "x12631": {
+  "icon": "xeen_item_12631",
+  "name": "Nightwatch Hat",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12631
+  ],
+  "length": 64.8,
+  "source": "armour_contrib",
+  "set": 11,
+  "master": "assets_source/worlds/xeen/armour_contrib/11_silver/item732.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12631.png",
+  "description": "Nightwatch Hat: a vampire hunter's broad-brimmed dark brown leather hat, battered and creased, a riveted leather band with an iron buckle round the crown, a ragged dark red ribbon hanging from the brim"
+ },
+ "x12632": {
+  "icon": "xeen_item_12632",
+  "name": "Nightwatch Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12632
+  ],
+  "length": 56.7,
+  "source": "armour_contrib",
+  "set": 11,
+  "master": "assets_source/worlds/xeen/armour_contrib/11_silver/item733.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12632.png",
+  "description": "Nightwatch Boots: a pair of tall brown leather boots with battered silver plates on the shins and toes, leather straps with iron buckles, ragged dark red cloth bindings, thick studded soles"
+ },
+ "x12633": {
+  "icon": "xeen_item_12633",
+  "name": "Amberbark Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12633
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 12,
+  "master": "assets_source/worlds/xeen/armour_contrib/12_amber/item734.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12633.png",
+  "description": "Amberbark Leather Armor: a leather tunic covered in layered orange and gold autumn leaves, golden amber plates and twisted brown bark branches, an amber jewel at the chest"
+ },
+ "x12634": {
+  "icon": "xeen_item_12634",
+  "name": "Amberbark Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12634
+  ],
+  "length": 64.8,
+  "source": "armour_contrib",
+  "set": 12,
+  "master": "assets_source/worlds/xeen/armour_contrib/12_amber/item735.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12634.png",
+  "description": "Amberbark Helmet: a helmet of brown bark and leather covered in orange and gold autumn leaves, two twisted bark antlers rising from the sides, a glowing golden amber jewel on the brow, a face opening framed by leafy cheek guards"
+ },
+ "x12635": {
+  "icon": "xeen_item_12635",
+  "name": "Amberbark Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12635
+  ],
+  "length": 60.3,
+  "source": "armour_contrib",
+  "set": 12,
+  "master": "assets_source/worlds/xeen/armour_contrib/12_amber/item736.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12635.png",
+  "description": "Amberbark Boots: a pair of brown leather boots wrapped in twisted bark vines with orange and gold autumn leaves and amber studs, dark soles"
+ },
+ "x12636": {
+  "icon": "xeen_item_12636",
+  "name": "Darkstone Sentinel Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12636
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 13,
+  "master": "assets_source/worlds/xeen/armour_contrib/13_ebony/item737.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12636.png",
+  "description": "Darkstone Sentinel Chainmail: a long-sleeved dark grey chain-mail coat with overlapping black-purple ebony scale plates, layered pauldrons, glowing violet rune gems"
+ },
+ "x12637": {
+  "icon": "xeen_item_12637",
+  "name": "Darkstone Sentinel Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12637
+  ],
+  "length": 42.8,
+  "source": "armour_contrib",
+  "set": 13,
+  "master": "assets_source/worlds/xeen/armour_contrib/13_ebony/item738.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12637.png",
+  "description": "Darkstone Sentinel Helmet: a closed great helm of black-purple ebony steel with faceted plates, a glowing violet rune on the brow and cheeks, a dark mesh visor, a grey chain-mail aventail round the neck"
+ },
+ "x12638": {
+  "icon": "xeen_item_12638",
+  "name": "Darkstone Sentinel Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12638
+  ],
+  "length": 62.6,
+  "source": "armour_contrib",
+  "set": 13,
+  "master": "assets_source/worlds/xeen/armour_contrib/13_ebony/item739.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12638.png",
+  "description": "Darkstone Sentinel Boots: a pair of plated boots of black-purple ebony steel with faceted plates and glowing violet runes, grey chain mail, buckled straps, dark soles"
+ },
+ "x12639": {
+  "icon": "xeen_item_12639",
+  "name": "Veteran's Plate",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12639
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 14,
+  "master": "assets_source/worlds/xeen/armour_contrib/14_steel/item743.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12639.png",
+  "description": "Veteran's Plate: a battered grey steel breastplate and pauldrons over chain mail, dents and rivets, a stained cream cloth tabard hanging from the waist"
+ },
+ "x12640": {
+  "icon": "xeen_item_12640",
+  "name": "Veteran's Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12640
+  ],
+  "length": 35.6,
+  "source": "armour_contrib",
+  "set": 14,
+  "master": "assets_source/worlds/xeen/armour_contrib/14_steel/item744.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12640.png",
+  "description": "Veteran's Helmet: a battered grey steel close helm with a pointed visor pierced by rows of breathing holes, dents and rivets, a riveted neck guard"
+ },
+ "x12641": {
+  "icon": "xeen_item_12641",
+  "name": "Veteran's Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12641
+  ],
+  "length": 62.1,
+  "source": "armour_contrib",
+  "set": 14,
+  "master": "assets_source/worlds/xeen/armour_contrib/14_steel/item745.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12641.png",
+  "description": "Veteran's Boots: a pair of battered grey steel-plated boots with overlapping riveted steel bands on the shins, a torn steel cuff, buckled straps, dark soles"
+ },
+ "x12642": {
+  "icon": "xeen_item_12642",
+  "name": "Prismatic Quartzmail",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12642
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 15,
+  "master": "assets_source/worlds/xeen/armour_contrib/15_quartz/item740.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12642.png",
+  "description": "Prismatic Quartzmail: a long-sleeved coat of lilac-white faceted quartz plates edged in gold, gold pauldrons with quartz spikes, chain mail at the sides"
+ },
+ "x12643": {
+  "icon": "xeen_item_12643",
+  "name": "Prismatic Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12643
+  ],
+  "length": 49.1,
+  "source": "armour_contrib",
+  "set": 15,
+  "master": "assets_source/worlds/xeen/armour_contrib/15_quartz/item741.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12643.png",
+  "description": "Prismatic Helmet: a gilded helmet with lilac-white faceted quartz plates edged in gold, a gold face grille, a tall plume of crimson and ivory feathers sweeping back from the crest, a red ribbon"
+ },
+ "x12644": {
+  "icon": "xeen_item_12644",
+  "name": "Prismatic Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12644
+  ],
+  "length": 54.5,
+  "source": "armour_contrib",
+  "set": 15,
+  "master": "assets_source/worlds/xeen/armour_contrib/15_quartz/item742.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12644.png",
+  "description": "Prismatic Boots: a pair of tall boots with lilac-white faceted quartz plates edged in gold, gold buckles, a pointed quartz crest at each knee, dark soles"
+ },
+ "x12700": {
+  "icon": "xeen_item_12700",
+  "name": "Leatherbound Gloves",
+  "family": "gauntlets",
+  "kind": "gauntlets",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12700
+  ],
+  "length": 65.7,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/gauntlets/xeenleatherboundgloves.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12700.png",
+  "description": "Leatherbound Gloves: a single brown leather glove, padded knuckles, stitched seams, a buckled strap at the wrist, a flared leather cuff"
+ },
+ "x12701": {
+  "icon": "xeen_item_12701",
+  "name": "Bronze Gauntlets",
+  "family": "gauntlets",
+  "kind": "gauntlets",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12701
+  ],
+  "length": 63.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/gauntlets/xeenbronzegauntlets.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12701.png",
+  "description": "Bronze Gauntlets: a single bronze gauntlet of overlapping riveted bronze plates, articulated bronze fingers, a brown leather strap with a buckle at the wrist, a flared bronze cuff"
+ },
+ "x12702": {
+  "icon": "xeen_item_12702",
+  "name": "Coralweave Gauntlets",
+  "family": "gauntlets",
+  "kind": "gauntlets",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12702
+  ],
+  "length": 61.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/gauntlets/xeencoralweavegauntlets.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12702.png",
+  "description": "Coralweave Gauntlets: a single glove of pink-red leather covered with branching red-orange coral, braided cords and a white pearl at the cuff"
+ },
+ "x12703": {
+  "icon": "xeen_item_12703",
+  "name": "Runic Gauntlets",
+  "family": "gauntlets",
+  "kind": "gauntlets",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12703
+  ],
+  "length": 59.9,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/gauntlets/xeenrunicgauntlets.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12703.png",
+  "description": "Runic Gauntlets: a single silver-steel gauntlet with articulated fingers, glowing violet runes engraved on the back of the hand and round the cuff"
+ },
+ "x12704": {
+  "icon": "xeen_item_12704",
+  "name": "Obsidian Gauntlets",
+  "family": "gauntlets",
+  "kind": "gauntlets",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12704
+  ],
+  "length": 62.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/gauntlets/xeenobisidiangauntlets.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12704.png",
+  "description": "Obsidian Gauntlets: a single gauntlet of black volcanic glass with glowing orange-red fissures like lava, articulated fingers, fiery orange gems"
+ },
+ "x12710": {
+  "icon": "xeen_item_12710",
+  "name": "Traveler's Buckler",
+  "family": "shield",
+  "kind": "small_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12710
+  ],
+  "length": 67.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/small_shields/xeentravelersbuckler.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12710.png",
+  "description": "Traveler's Buckler: a round buckler of brown leather on wood with a riveted iron rim and a domed iron boss in the centre"
+ },
+ "x12711": {
+  "icon": "xeen_item_12711",
+  "name": "Sandstrider Shield",
+  "family": "shield",
+  "kind": "small_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12711
+  ],
+  "length": 67.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/small_shields/xeensandstridershield.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12711.png",
+  "description": "Sandstrider Shield: a tall oval shield of tooled tan leather with a raised gold-bronze spine and boss and scrolled ornament"
+ },
+ "x12712": {
+  "icon": "xeen_item_12712",
+  "name": "Fairywood Guard",
+  "family": "shield",
+  "kind": "small_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12712
+  ],
+  "length": 67.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/small_shields/xeenfairywoodguard.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12712.png",
+  "description": "Fairywood Guard: a leaf-shaped shield of green enamelled wood with gold vine scrollwork and a small green gem"
+ },
+ "x12713": {
+  "icon": "xeen_item_12713",
+  "name": "Skyhunter Buckler",
+  "family": "shield",
+  "kind": "small_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12713
+  ],
+  "length": 67.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/small_shields/xeenskyhunterbuckler.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12713.png",
+  "description": "Skyhunter Buckler: a heater shield of silver steel with a sky-blue field, white spread wings and a silver boss"
+ },
+ "x12714": {
+  "icon": "xeen_item_12714",
+  "name": "Obsidian Disc",
+  "family": "shield",
+  "kind": "small_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12714
+  ],
+  "length": 67.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/small_shields/xeenobsidiandisc.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12714.png",
+  "description": "Obsidian Disc: a hexagonal shield of black obsidian with glowing orange-red fissures, a riveted dark iron rim and boss"
+ },
+ "x12720": {
+  "icon": "xeen_item_12720",
+  "name": "Watchman's Shield",
+  "family": "shield",
+  "kind": "large_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12720
+  ],
+  "length": 124.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/large_shields/xeenwatchmansshield.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12720.png",
+  "description": "Watchman's Shield: a heater shield of brown wooden planks with an iron rim, an iron cross band and a round iron boss"
+ },
+ "x12721": {
+  "icon": "xeen_item_12721",
+  "name": "River Ward Shield",
+  "family": "shield",
+  "kind": "large_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12721
+  ],
+  "length": 124.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/large_shields/xeenriverwardshield.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12721.png",
+  "description": "River Ward Shield: a heater shield with a blue and green field showing a flowing river and golden reeds in a silver frame"
+ },
+ "x12722": {
+  "icon": "xeen_item_12722",
+  "name": "Dwarven Bastion",
+  "family": "shield",
+  "kind": "large_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12722
+  ],
+  "length": 124.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/large_shields/xeendwarverbastion.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12722.png",
+  "description": "Dwarven Bastion: a rectangular dwarven shield of dark steel plates in an ornate bronze frame with knotwork and an anvil"
+ },
+ "x12723": {
+  "icon": "xeen_item_12723",
+  "name": "Kalindran Tower Shield",
+  "family": "shield",
+  "kind": "large_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12723
+  ],
+  "length": 124.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/large_shields/xeenkalindrantowershield.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12723.png",
+  "description": "Kalindran Tower Shield: a tall rectangular tower shield with a crimson field, a golden sun in the centre, gold and blue borders"
+ },
+ "x12724": {
+  "icon": "xeen_item_12724",
+  "name": "Dragonguard Aegis",
+  "family": "shield",
+  "kind": "large_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12724
+  ],
+  "length": 124.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/large_shields/xeendragonguardaegis.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12724.png",
+  "description": "Dragonguard Aegis: a curved kite shield of dark iron with overlapping crimson dragon scales and a dragon crest with ember eyes"
+ },
+ "x12730": {
+  "icon": "xeen_item_12730",
+  "name": "Wayfarer's Cape",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12730
+  ],
+  "length": 79.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeenwayfarerscape.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12730.png",
+  "description": "Wayfarer's Cape: a folded coarse brown cloth cape lying in a heap of soft folds, crude patches, a simple round metal clasp"
+ },
+ "x12731": {
+  "icon": "xeen_item_12731",
+  "name": "Sandstrider's Wrap",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12731
+  ],
+  "length": 79.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeensandstriderswrap.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12731.png",
+  "description": "Sandstrider's Wrap: a folded sand-orange cloth wrap with a faded desert-pattern border, a bronze sun-shaped clasp"
+ },
+ "x12732": {
+  "icon": "xeen_item_12732",
+  "name": "Ferryman's Cape",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12732
+  ],
+  "length": 62.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeenferrymanscape.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12732.png",
+  "description": "Ferryman's Cape: a folded deep green cape with pale wave-pattern embroidery along its edge, a bronze clasp and tassels"
+ },
+ "x12733": {
+  "icon": "xeen_item_12733",
+  "name": "Fairywood Veil",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12733
+  ],
+  "length": 79.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeenfairywoodveil.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12733.png",
+  "description": "Fairywood Veil: a folded violet cape with pale lilac and silver floral embroidery and small crystals, a violet gem clasp with hanging charms"
+ },
+ "x12734": {
+  "icon": "xeen_item_12734",
+  "name": "Frostbound Mantle",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12734
+  ],
+  "length": 78.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeenfrostboundmantle.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12734.png",
+  "description": "Frostbound Mantle: a folded deep blue mantle with silver embroidery of a leaping stag, a sapphire clasp with tassels"
+ },
+ "x12735": {
+  "icon": "xeen_item_12735",
+  "name": "Ashen Mantle",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12735
+  ],
+  "length": 78.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeenashenmantle.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12735.png",
+  "description": "Ashen Mantle: a folded charcoal-brown mantle with scorched ragged edges, bronze embroidery, a clasp with a fiery orange gem and dark tassels"
+ },
+ "x12740": {
+  "icon": "xeen_item_12740",
+  "name": "Wanderer's Belt",
+  "family": "belt",
+  "kind": "belt",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12740
+  ],
+  "length": 66.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/belts/xeenwanderersbelt.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12740.png",
+  "description": "Wanderer's Belt: a brown leather belt with a brass buckle, a small leather pouch and a little hanging coin sack"
+ },
+ "x12741": {
+  "icon": "xeen_item_12741",
+  "name": "Scout's Belt",
+  "family": "belt",
+  "kind": "belt",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12741
+  ],
+  "length": 67.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/belts/xeenscoutsbelt.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12741.png",
+  "description": "Scout's Belt: a dark green leather belt with engraved star motifs, a silver buckle, a small pouch and a hanging compass"
+ },
+ "x12742": {
+  "icon": "xeen_item_12742",
+  "name": "Ironbound Girdle",
+  "family": "belt",
+  "kind": "belt",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12742
+  ],
+  "length": 56.7,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/belts/xeenironboundgirdle.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12742.png",
+  "description": "Ironbound Girdle: a wide red leather girdle reinforced with riveted iron plates, a bronze buckle with a bearded face"
+ },
+ "x12743": {
+  "icon": "xeen_item_12743",
+  "name": "Runekeeper's Sash",
+  "family": "belt",
+  "kind": "belt",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12743
+  ],
+  "length": 49.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/belts/xeenrunekeeperssash.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12743.png",
+  "description": "Runekeeper's Sash: a purple cloth sash with gold and silver fittings, blue gems, glowing runes and hanging gem charms"
+ },
+ "x12750": {
+  "icon": "xeen_item_12750",
+  "name": "Vertigo Copper Band",
+  "family": "ring",
+  "kind": "ring",
+  "route": "blender",
+  "builder": "ring_xeen",
+  "items": [
+   12750
+  ],
+  "length": 28.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/rings/xeensimplering.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12750.png",
+  "description": "Vertigo Copper Band: a plain wide copper band engraved with a running wave scroll"
+ },
+ "x12751": {
+  "icon": "xeen_item_12751",
+  "name": "Rivercity Pearl Ring",
+  "family": "ring",
+  "kind": "ring",
+  "route": "blender",
+  "builder": "ring_xeen",
+  "items": [
+   12751
+  ],
+  "length": 28.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/rings/xeenornatering.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12751.png",
+  "description": "Rivercity Pearl Ring: a silver ring with scrolled shoulders holding a large white pearl in a claw setting"
+ },
+ "x12752": {
+  "icon": "xeen_item_12752",
+  "name": "Sandcaster Jeweled Ring",
+  "family": "ring",
+  "kind": "ring",
+  "route": "blender",
+  "builder": "ring_xeen",
+  "items": [
+   12752
+  ],
+  "length": 28.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/rings/xeenjeweledring.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12752.png",
+  "description": "Sandcaster Jeweled Ring: a gold ring with engraved scroll shoulders, an oval red ruby in a gold bezel flanked by two small green emeralds"
+ },
+ "x12753": {
+  "icon": "xeen_item_12753",
+  "name": "Kalindran Royal Signet",
+  "family": "ring",
+  "kind": "ring",
+  "route": "blender",
+  "builder": "ring_xeen",
+  "items": [
+   12753
+  ],
+  "length": 28.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/rings/xeenroyalring.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12753.png",
+  "description": "Kalindran Royal Signet: a gold signet ring with a rectangular blue enamel face bearing a gold lion and crown, blue enamel on the shoulders"
+ },
+ "x12760": {
+  "icon": "xeen_item_12760",
+  "name": "Shangri-La Charm",
+  "family": "amulet",
+  "kind": "amulet",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12760
+  ],
+  "length": 39.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/amulets/xeenshangrilacharm.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12760.png",
+  "description": "Shangri-La Charm: a round silver locket framing a painted mountain landscape with a pagoda and a waterfall, blue gems"
+ },
+ "x12761": {
+  "icon": "xeen_item_12761",
+  "name": "Fairywood Pendant",
+  "family": "amulet",
+  "kind": "amulet",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12761
+  ],
+  "length": 39.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/amulets/xeenfairywoodpendant.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12761.png",
+  "description": "Fairywood Pendant: a pendant of twisted green-gold vines with white flowers and a long green crystal in the centre"
+ },
+ "x12762": {
+  "icon": "xeen_item_12762",
+  "name": "Necropolis Onyx Amulet",
+  "family": "amulet",
+  "kind": "amulet",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12762
+  ],
+  "length": 39.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/amulets/xeennecropolisonyxamulet.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12762.png",
+  "description": "Necropolis Onyx Amulet: a dark silver star-shaped amulet with a black onyx skull in the centre and violet gems"
+ },
+ "x12763": {
+  "icon": "xeen_item_12763",
+  "name": "Pyramid Sun Medallion",
+  "family": "amulet",
+  "kind": "amulet",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12763
+  ],
+  "length": 39.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/amulets/xeenpyramidsunmedallion.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12763.png",
+  "description": "Pyramid Sun Medallion: a gold sun medallion with radiating points and a pyramid with an eye in the centre"
+ },
+ "x12770": {
+  "icon": "xeen_item_12770",
+  "name": "Wakazashi",
+  "family": "sword",
+  "kind": "wakazashi",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12770
+  ],
+  "length": 116.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/wakazashi/xeenwakazashi.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12770.png",
+  "description": "Wakazashi: a short slightly curved Japanese sword lying flat: a polished steel blade, a small round dark iron guard, a brown cord-wrapped grip"
+ },
+ "x12771": {
+  "icon": "xeen_item_12771",
+  "name": "Honed Wakazashi",
+  "family": "sword",
+  "kind": "wakazashi",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12771
+  ],
+  "length": 116.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/wakazashi/xeenhonedwakazashi.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12771.png",
+  "description": "Honed Wakazashi: a short slightly curved Japanese sword lying flat: a polished steel blade, a small round dark guard, a blue-black cord-wrapped grip"
+ },
+ "x12772": {
+  "icon": "xeen_item_12772",
+  "name": "Veteran Wakazashi",
+  "family": "sword",
+  "kind": "wakazashi",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12772
+  ],
+  "length": 116.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/wakazashi/xeenveteranwakazashi.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12772.png",
+  "description": "Veteran Wakazashi: a short slightly curved Japanese sword lying flat: a polished steel blade, a gold guard, a red and black cord-wrapped grip with gold fittings"
+ },
+ "x12773": {
+  "icon": "xeen_item_12773",
+  "name": "Master Wakazashi",
+  "family": "sword",
+  "kind": "wakazashi",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12773
+  ],
+  "length": 116.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/wakazashi/xeemasterwakazashi.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12773.png",
+  "description": "Master Wakazashi: a short slightly curved Japanese sword lying flat: a polished steel blade, a gold guard, a dark green and gold cord-wrapped grip"
+ },
+ "x12780": {
+  "icon": "xeen_item_12780",
+  "name": "Nunchakas",
+  "family": "nunchakas",
+  "kind": "nunchakas",
+  "route": "blender",
+  "builder": "nunchakas",
+  "items": [
+   12780
+  ],
+  "length": 89.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/nunchakas/xeennunchakas.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12780.png",
+  "description": "Nunchakas: nunchakus lying flat: two plain round wooden sticks joined at one end by a short twisted rope"
+ },
+ "x12781": {
+  "icon": "xeen_item_12781",
+  "name": "Reinforced Nunchakas",
+  "family": "nunchakas",
+  "kind": "nunchakas",
+  "route": "blender",
+  "builder": "nunchakas",
+  "items": [
+   12781
+  ],
+  "length": 112.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/nunchakas/xeenreinforcednunchakas.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12781.png",
+  "description": "Reinforced Nunchakas: nunchakus lying flat: two dark red wooden sticks with steel end caps and steel bands, joined by a short steel chain"
+ },
+ "x12782": {
+  "icon": "xeen_item_12782",
+  "name": "War Nunchakas",
+  "family": "nunchakas",
+  "kind": "nunchakas",
+  "route": "blender",
+  "builder": "nunchakas",
+  "items": [
+   12782
+  ],
+  "length": 108.0,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/nunchakas/xeenwarnunchakas.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12782.png",
+  "description": "War Nunchakas: nunchakus lying flat: two red wooden sticks wrapped criss-cross with black cord, steel end caps, joined by a short steel chain"
+ },
+ "x12783": {
+  "icon": "xeen_item_12783",
+  "name": "Master Nunchakas",
+  "family": "nunchakas",
+  "kind": "nunchakas",
+  "route": "blender",
+  "builder": "nunchakas",
+  "items": [
+   12783
+  ],
+  "length": 93.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/nunchakas/xeenmasternunchakas.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12783.png",
+  "description": "Master Nunchakas: nunchakus lying flat: two black lacquered sticks inlaid with gold dragons, gold end caps with green gems, joined by a short gold chain"
+ },
+ "x12800": {
+  "icon": "xeen_item_12800",
+  "name": "Solaris",
+  "family": "amulet",
+  "kind": "amulet",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12800
+  ],
+  "length": 39.6,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/amulets/xeenartifact_solaris.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12800.png",
+  "description": "Solaris: a large gold medallion with dragon wings, a radiant sun centre, red and blue enamel and gems"
+ },
+ "x12801": {
+  "icon": "xeen_item_12801",
+  "name": "Equinox",
+  "family": "belt",
+  "kind": "belt",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12801
+  ],
+  "length": 67.5,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/belts/xeenartifact_equinox.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12801.png",
+  "description": "Equinox: a gold belt with four coloured gems (green, red, orange, blue) and a round gold buckle with gem inlay"
+ },
+ "x12802": {
+  "icon": "xeen_item_12802",
+  "name": "Glamour",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12802
+  ],
+  "length": 79.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeenartifact_glamour.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12802.png",
+  "description": "Glamour: a folded cloak of iridescent teal, green and turquoise cloth shimmering like butterfly wings, silver-white embroidery, a silver gem clasp with hanging feather charms"
+ },
+ "x12803": {
+  "icon": "xeen_item_12803",
+  "name": "Hexweave",
+  "family": "cloak",
+  "kind": "cloak",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12803
+  ],
+  "length": 79.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/cloaks/xeenrelic_hexweave.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12803.png",
+  "description": "Hexweave: a folded deep purple cloak with silver arcane patterns and crescent moon motifs, a violet gem clasp"
+ },
+ "x12804": {
+  "icon": "xeen_item_12804",
+  "name": "Kensei",
+  "family": "gauntlets",
+  "kind": "gauntlets",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12804
+  ],
+  "length": 67.0,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/gauntlets/xeenartifact_kensei.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12804.png",
+  "description": "Kensei: a single gauntlet of lacquered red leather plates with gold trim and fittings, a round gold medallion on the back of the hand, a green jade bead and red tassels at the cuff"
+ },
+ "x12805": {
+  "icon": "xeen_item_12805",
+  "name": "Monolith",
+  "family": "gauntlets",
+  "kind": "gauntlets",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12805
+  ],
+  "length": 56.7,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/gauntlets/xeenrelic_monolith.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12805.png",
+  "description": "Monolith: a huge single gauntlet of carved brown stone plates engraved with key patterns, stone fingers, a glowing orange-amber gem set in the back of the hand"
+ },
+ "x12806": {
+  "icon": "xeen_item_12806",
+  "name": "Sentinel",
+  "family": "shield",
+  "kind": "large_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12806
+  ],
+  "length": 124.2,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/large_shields/xeenartifact_sentinel.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12806.png",
+  "description": "Sentinel: a heater shield with a blue field, a white castle in a gold frame and gold fleurs-de-lis"
+ },
+ "x12807": {
+  "icon": "xeen_item_12807",
+  "name": "Overlord",
+  "family": "shield",
+  "kind": "large_shield",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12807
+  ],
+  "length": 113.0,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/large_shields/xeenrelic_overlord.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12807.png",
+  "description": "Overlord: a dark angular shield of black and red metal plates with glowing red circuit lines and a red central gem"
+ },
+ "x12808": {
+  "icon": "xeen_item_12808",
+  "name": "Harmony",
+  "family": "nunchakas",
+  "kind": "nunchakas",
+  "route": "blender",
+  "builder": "nunchakas",
+  "items": [
+   12808
+  ],
+  "length": 58.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/nunchakas/xeenartifact_harmony.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12808.png",
+  "description": "Harmony: nunchakus lying flat: two ivory-white sticks with gold caps and bands and small blue gems, joined by a short gold chain"
+ },
+ "x12809": {
+  "icon": "xeen_item_12809",
+  "name": "Whisper",
+  "family": "sword",
+  "kind": "wakazashi",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12809
+  ],
+  "length": 116.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/wakazashi/xeenrelic_whisper.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12809.png",
+  "description": "Whisper: a short slightly curved Japanese sword lying flat: a pale blue-white steel blade, an ornate gold guard, a dark blue and white cord-wrapped grip with gold fittings"
+ },
+ "x12810": {
+  "icon": "xeen_item_12810",
+  "name": "Malice",
+  "family": "sword",
+  "kind": "wakazashi",
+  "route": "blender",
+  "builder": "auto_weapon",
+  "items": [
+   12810
+  ],
+  "length": 116.1,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/wakazashi/xeenrelic_malice.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12810.png",
+  "description": "Malice: a short slightly curved Japanese sword lying flat: a dark steel blade with a red sheen, a black guard, a red cord-wrapped grip"
+ },
+ "x12811": {
+  "icon": "xeen_item_12811",
+  "name": "Aether",
+  "family": "ring",
+  "kind": "ring",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12811
+  ],
+  "length": 28.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/rings/xeenartifact_aether.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12811.png",
+  "description": "Aether: a silver ring with ornate scrolls holding a large round glowing violet-blue crystal, small blue gems"
+ },
+ "x12812": {
+  "icon": "xeen_item_12812",
+  "name": "Panacea",
+  "family": "ring",
+  "kind": "ring",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12812
+  ],
+  "length": 28.8,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/rings/xeenartifact_panacea.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12812.png",
+  "description": "Panacea: a gold ring with floral engraving, a large oval green emerald in a gold bezel ringed by small flowers and orange gems"
+ },
+ "x12813": {
+  "icon": "xeen_item_12813",
+  "name": "Marrow",
+  "family": "ring",
+  "kind": "ring",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12813
+  ],
+  "length": 28.4,
+  "source": "accessories_contrib",
+  "master": "assets_source/worlds/xeen/accessories_contrib/rings/xeenrelic_marrow.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12813.png",
+  "description": "Marrow: a dark silver-purple ring whose bone-like claws grip a large purple gem, skull motifs on the band"
  }
 }

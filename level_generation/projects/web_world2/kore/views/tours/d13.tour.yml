@@ -1,0 +1,35 @@
+# Kore intended views for D13 The Sun Rail: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d13
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d13_v1_sky_hatch
+  position:
+  - 2240
+  - 0
+  - 3072
+  yaw: 0.0000
+  pitch: 0.2094
+- name: d13_v2_rail_gantries
+  position:
+  - 4544
+  - -256
+  - 3584
+  yaw: 0.0000
+  pitch: -0.1745
+- name: d13_v3_both_decks
+  position:
+  - 10880
+  - -1664
+  - 3584
+  yaw: 3.1416
+  pitch: -0.4363
+- name: d13_v4_lamp_approach
+  position:
+  - 18944
+  - -512
+  - 3584
+  yaw: 3.1416
+  pitch: -0.0698

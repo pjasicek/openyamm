@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image, paint_mask_guide.png, as a locked pixel stencil. Preserve the 1536x2048 3:4 transparent canvas and the exact positions, outlines and gaps of all opaque grey geometry in its 3 columns by 4 rows of square cells. Change only surface colours. Row 1 front-facing pair, rear-facing pair, single profile toe pointing right. Row 2 single profile toe pointing left, pair seen directly from above, empty. Rows 3 and 4 duplicate those positions exactly as material ID masks. Use design_reference.png for the facets, engravings, scrollwork and inner swirls and icon_x8.png for colours only (ignore magenta). Top half: unlit base colour of Wax-sealed Boots. Matte bone-ivory enamel plates over bark-brown scaled shins, thick cream wax collar dripping at the top, gold ankle medallions, dark ridged soles. Worn gold-brass filigree with small turquoise studs, green moss in crevices, pale green leaves and pink-cream petals. Bottom half: exactly three flat solid RGB fills, #FFFF00 every matte non-metal solid including bark, bone, wax and stone; #FF0000 all metal including gold medallions and brass filigree; #00FF00 all leather including straps, padding, hide, suede, and fur. Every silhouette pixel exactly one ID, without shading, texture, outlines or antialiased colour blends. Both halves perfectly registered. Nothing outside the original silhouettes. Keep empty cells transparent. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, sparkles, aura, ground or text. Do not move, redraw, enlarge or redesign any boot.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "7bf37af447cbf147ac3d183a16fc9f7038ddc57db206a9cd09befb0bf20b998a"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "cae0f568b5631e35bbceac9de92b479bef694219ad1bd249d48b3fca0e7e9a7f"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "f9aaa82bd60beba9ccd0e9a6e1d628d14e583b6e3e5576ea659f8a118a05553c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2466b-57ef-7700-a1ba-7346964e8be2/exec-961103b6-cab5-4682-9e64-36db4ebd051b.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

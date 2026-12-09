@@ -1,0 +1,19 @@
+format: 0
+events:
+  evt:assign_battery: 2
+  evt:disable_battery: 3
+  evt:studio_relations: 10
+  evt:thing:brood_cache: 6
+  evt:thing:crown_cache: 9
+  evt:thing:glass_cache: 4
+  evt:thing:picket_cache: 7
+  evt:thing:relay_cache: 5
+  evt:thing:scrap_cache: 8
+  evt:thing:terminal_airlock: 1
+containers:
+  chest:thing:brood_cache: 2
+  chest:thing:crown_cache: 5
+  chest:thing:glass_cache: 0
+  chest:thing:picket_cache: 3
+  chest:thing:relay_cache: 1
+  chest:thing:scrap_cache: 4

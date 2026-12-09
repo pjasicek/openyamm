@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image as an alpha-locked stencil. Output one transparent PNG 1536x2048 (3:4). Keep the exact same pixel positions, sizes, orientations, silhouettes, openings, and wide transparent spaces, three columns by four rows of 512px square cells. Recolour only existing grey pixels. Reference 2 supplies surface ornament, reference 3 supplies colour. Rows 1-2 paint the five orthographic projections of Harmony, twin ivory-white sticks with gold caps and bands and small blue gems, short gold chain. Scale the reference's fine gold scrollwork, facets, engravings and inner swirls to each projection. Flat unlit albedo only, no lighting, shading, cast shadows, AO, hot highlights, reflections, glow, sparkles, outlines, text or ground. Rows 3-4 are identical projections exactly 1024px below their paint counterparts, but filled with perfectly flat segmentation IDs: pure yellow #FFFF00 matte ivory solid, pure red #FF0000 all metal including gold bands, scrolls and chain, pure black #000000 gems, glass, enamel, crystals and pearls, pure blue #0000FF only actual cloth or hair. No blended colours inside masks. Row 1 and 3: foreshortened front, foreshortened back, horizontal left side. Rows 2 and 4: horizontal right side, splayed top view, empty. All openings and all background including empty cells fully transparent. Preserve exact grey rendering geometry throughout. Correction: copy the first input alpha channel exactly throughout, with zero alpha outside the guide. Eliminate all isolated stray pixels, colour mist and speckles around silhouettes. Precisely trace the low-poly grey chain, caps, stick contours and small central medallion. Mask fills must use only exact hard spot colours, with crisp edges.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "0f5d23b049612eb646a07d4a8115bfea3a4497b3df77aa3447c672d60209cb7b"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "aa5c2d06a032722f718e5df3b321515317abb67970540c2eef0339ab9bbd5429"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "b7b88834ce8aaf60086d3369c95add760e47ac890c756fbb7b94992ee5c612fb"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a5-bb43-7f21-ab7f-482a681f0a77/exec-11c414ce-a1f8-4223-b078-bcc160e2293e.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

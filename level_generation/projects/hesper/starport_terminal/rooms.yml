@@ -1,0 +1,104 @@
+format: 0
+themes:
+  - id: theme:terminal
+    wall: {texture: hcpanel, size: [128, 128]}
+    floor: {texture: hcfloor, size: [128, 128]}
+    ceiling: {texture: hcceiling, size: [128, 128]}
+    reveal: {texture: hctrim, size: [128, 128]}
+    door: {texture: hcdoor, size: [256, 256], fit: true}
+defaults: {theme: theme:terminal, ambient: 20}
+rooms:
+  - id: room:apron
+    name: Apron airlock
+    outline: [[-1344, -320], [-1216, -448], [-64, -448], [-64, 448], [-1216, 448], [-1344, 320]]
+    floor: 0
+    ceiling: 384
+    platforms:
+      - {id: platform:freight_scale, at: [-790, 315], size: [340, 120], rise: 24, surface: {texture: hcgirder, size: [128, 128]}, top_surface: {texture: hchazard, size: [128, 128]}}
+  - id: room:baggage
+    name: Baggage belt
+    outline: [[1536, 320], [3200, 320], [3200, 1088], [2976, 1312], [1792, 1312], [1536, 1088]]
+    floor: 0
+    ceiling: 448
+    platforms:
+      - {id: platform:belt_west, at: [2020, 890], size: [512, 200], rise: 108, surface: {texture: hcbagside, size: [128, 128]}, top_surface: {texture: hcconvey, size: [128, 128]}}
+      - {id: platform:belt_east, at: [2680, 700], size: [540, 220], rise: 108, surface: {texture: hcbagside, size: [128, 128]}, top_surface: {texture: hcconvey, size: [128, 128]}}
+  - id: room:concourse
+    name: Broken concourse
+    outline: [[0, -960], [256, -1280], [1216, -1280], [1472, -1024], [1472, 1024], [1216, 1280], [256, 1280], [0, 960]]
+    floor: 0
+    ceiling: 768
+    platforms:
+      - {id: platform:customs_counter, at: [690, 220], size: [700, 120], rise: 144, surface: {texture: hccounter, size: [128, 128]}, top_surface: {texture: hcgrille, size: [128, 128]}}
+      - {id: platform:ticket_back, at: [700, -620], size: [360, 164], rise: 236, surface: {texture: hcbagside, size: [128, 128]}, top_surface: {texture: hcboard, size: [128, 128]}}
+  - id: room:drone
+    name: Drone bay
+    outline: [[1536, -1056], [1760, -1280], [2816, -1280], [3200, -960], [3200, -320], [1728, -320], [1536, -512]]
+    floor: 0
+    ceiling: 608
+    platforms:
+      - {id: platform:charging_plinth, at: [2410, -980], size: [420, 320], rise: 48, surface: {texture: hchazard, size: [128, 128]}, top_surface: {texture: hcgrille, size: [128, 128]}}
+  - id: room:feed
+    name: Capacitor well
+    outline: [[4736, -384], [4992, -640], [5664, -640], [5920, -384], [5920, 384], [5664, 640], [4992, 640], [4736, 384]]
+    floor: 0
+    ceiling: 576
+    platforms:
+      - {id: platform:gun_feed, at: [5500, 0], size: [324, 288], rise: 204, surface: {texture: hcmachon, size: [128, 128]}, top_surface: {texture: hchazard, size: [128, 128]}}
+  - id: room:gallery
+    name: Gun gallery
+    outline: [[3264, -1056], [3456, -1248], [4480, -1248], [4672, -1024], [4672, 1024], [4448, 1248], [3520, 1248], [3264, 1024]]
+    floor: 0
+    ceiling: 800
+    platforms:
+      - {id: platform:gun_bus_north, at: [3900, 870], size: [680, 192], rise: 176, surface: {texture: hcmachine, size: [128, 128]}, top_surface: {texture: hcgirder, size: [128, 128]}}
+      - {id: platform:gun_bus_south, at: [3920, -900], size: [740, 192], rise: 176, surface: {texture: hcmachine, size: [128, 128]}, top_surface: {texture: hcgirder, size: [128, 128]}}
+openings:
+  - id: open:apron_concourse
+    from: room:apron
+    to: room:concourse
+    from_wall: east
+    to_wall: west
+    link: link:apron_concourse
+    width: 448
+    height: 320
+  - id: open:baggage_gallery
+    from: room:baggage
+    to: room:gallery
+    from_wall: east
+    to_wall: west
+    link: link:baggage_gallery
+    width: 360
+    height: 320
+  - id: open:concourse_baggage
+    from: room:concourse
+    to: room:baggage
+    from_wall: east
+    to_wall: west
+    link: link:concourse_baggage
+    width: 360
+    height: 320
+  - id: open:concourse_drone
+    from: room:concourse
+    to: room:drone
+    from_wall: east
+    to_wall: west
+    link: link:concourse_drone
+    width: 360
+    height: 320
+  - id: open:drone_gallery
+    from: room:drone
+    to: room:gallery
+    from_wall: east
+    to_wall: west
+    link: link:drone_gallery
+    width: 360
+    height: 320
+  - id: open:gallery_feed
+    from: room:gallery
+    to: room:feed
+    from_wall: east
+    to_wall: west
+    link: link:gallery_feed
+    width: 448
+    height: 320

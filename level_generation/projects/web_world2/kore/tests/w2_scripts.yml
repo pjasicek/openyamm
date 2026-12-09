@@ -1,0 +1,208 @@
+# Lane W, wave 2 (baseline/combat/bosses.md, abilities.md): the five wave-2 actor scripts. On the test room kr_w0.blv,
+# whose built.json carries two couplings, three brood cells and three cable anchors (maps/w0/built.py BOSS_POINTS):
+# the Winter Warden at 75 % walks to the nearest coupling, docks 5 s and its shield is whole again; at 50 % it docks
+# again and the coupling broken under it stuns it with no shield; its death is Winter's Almanac (121005). The Comb
+# Queen at 2/3 opens every standing brood cell (two Brood Pollinators each, a Soldier for every two cells); her death
+# is the Hive (121008). The Spring Warden at 75 % brings two Senior Arborists down two standing cables; her death is
+# Spring (121010). A Unicorn mends a hurt Bloomstag beside it. Then on kr_p1's lawn: the Islandback, woken by its
+# canister, calms once the party has been out of the lake a minute.
+# The test room has no scene actors: spawned actors are found by row (lua) or by monster_ids.
+id: kore.w2_scripts
+title: "Kore wave 2 actor scripts: the Winter Warden's dock, the brood, the cables, the herd's cure, the Islandback"
+world: kore
+mode: faithful
+tags: [kore, w2]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 60, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  # --- The Winter Warden (12112: 2,350 health, a KoreField shield of 1,175 that does not come back by itself).
+  - spawn_actor: {monster_id: 12112, x: -900, y: 300, z: 0}
+  - advance_runtime: {seconds: 1}
+  # Single hits on actor 0 (`all: true` would hit again until it died).
+  - damage_actor: {actor_index: 0, amount: 1175}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_visible: {actor_index: 0, monster_id: 12112, shield_raised: false}}
+  - damage_actor: {actor_index: 0, amount: 700}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, maxHp = evt.GetMapActorHp(0)
+        print("W2 Winter Warden " .. tostring(hp) .. " of " .. tostring(maxHp) .. ", going to coupling "
+              .. evt.GetMapVar("kr_winter_coupling", 0))
+        assert(evt.GetMapVar("kr_winter_coupling", 0) == 1, "at 75 % it goes to the nearest coupling (1)")
+  - play_lua:
+      max_seconds: 40
+      source: |
+        while mapvar("kr_winter_until") == 0 do wait(0.5) end
+        remember("dock_until", mapvar("kr_winter_until"))
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetMapActorPosition(0)
+        print("W2 Winter Warden at " .. math.floor(x) .. ", " .. math.floor(y) .. ", dock until "
+              .. evt.GetMapVar("kr_winter_until", 0))
+        assert(evt.GetMapVar("kr_winter_until", 0) > 0, "it reached coupling 1 and docked")
+  - advance_runtime: {seconds: 7}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: true}}
+  # 50 %: the shield again, then below half; the dock is cut by breaking the coupling under it.
+  - damage_actor: {actor_index: 0, amount: 1175}
+  - advance_runtime: {seconds: 0.5}
+  - damage_actor: {actor_index: 0, amount: 600}
+  - play_lua:
+      max_seconds: 40
+      source: |
+        while mapvar("kr_winter_until") <= recall("dock_until") do wait(0.5) end
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("kr_winter_coupling", 0) == 1, "at 50 % it docks at coupling 1 again")
+        assert(Kore.winterCouplingBroken(1), "the coupling broken under the docked Warden undocks it")
+        assert(evt.GetMapVar("kr_winter_coupling", 0) == 0, "no dock left")
+  - advance_runtime: {seconds: 7}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: false}}
+  - damage_actor: {all: true, monster_ids: [12112], amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121005]}
+  # --- The Comb Queen (12229): at 2/3 every standing brood cell opens.
+  - spawn_actor: {monster_id: 12229, x: 900, y: 300, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local function find(id)
+            local i = 0
+            while evt.GetMapActorMonsterId(i) ~= nil do
+                if evt.GetMapActorMonsterId(i) == id and not evt.IsMapActorDead(i) then return i end
+                i = i + 1
+            end
+        end
+        local queen = find(12229)
+        local hp, maxHp = evt.GetMapActorHp(queen)
+        evt.SetMapActorHp(queen, math.floor(maxHp * 0.6))
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local function count(id)
+            local n, i = 0, 0
+            while evt.GetMapActorMonsterId(i) ~= nil do
+                if evt.GetMapActorMonsterId(i) == id and not evt.IsMapActorDead(i) then n = n + 1 end
+                i = i + 1
+            end
+            return n
+        end
+        print("W2 brood: " .. count(12223) .. " Brood Pollinators, " .. count(12222) .. " Soldiers")
+        assert(count(12223) == 6 and count(12222) == 1, "three cells: six brood and one Soldier")
+  - damage_actor: {all: true, monster_ids: [12223, 12222], amount: 1000000}
+  - damage_actor: {all: true, monster_ids: [12229], amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121008]}
+  # --- The Spring Warden (12113): at 75 % two Senior Arborists (12021) down two standing cables.
+  - spawn_actor: {monster_id: 12113, x: 0, y: 900, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local i = 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if evt.GetMapActorMonsterId(i) == 12113 and not evt.IsMapActorDead(i) then
+                local hp, maxHp = evt.GetMapActorHp(i)
+                evt.SetMapActorHp(i, math.floor(maxHp * 0.7))
+            end
+            i = i + 1
+        end
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local n, i = 0, 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if evt.GetMapActorMonsterId(i) == 12021 and not evt.IsMapActorDead(i) then
+                local x, y = evt.GetMapActorPosition(i)
+                print("W2 Senior Arborist at " .. math.floor(x) .. ", " .. math.floor(y))
+                n = n + 1
+            end
+            i = i + 1
+        end
+        assert(n == 2, "two Senior Arborists came down the cables: " .. n)
+  - damage_actor: {all: true, monster_ids: [12021, 12113], amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121010]}
+  # --- A Unicorn (12250) and a hurt Bloomstag (12200) beside it: the herd's cure, 6 % of its health every 8 s.
+  - spawn_actor: {monster_id: 12250, x: 1200, y: 600, z: 0}
+  - spawn_actor: {monster_id: 12200, x: 1500, y: 600, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local i = 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            local id = evt.GetMapActorMonsterId(i)
+            if (id == 12250 or id == 12200) and not evt.IsMapActorDead(i) then
+                evt.SetActorImmobile(i, true)
+                if id == 12200 then
+                    local hp, maxHp = evt.GetMapActorHp(i)
+                    evt.SetMapActorHp(i, maxHp // 2)
+                    evt.SetGlobalVar("kr_test_stag", i)
+                    evt.SetGlobalVar("kr_test_stag_hp", maxHp // 2)
+                end
+            end
+            i = i + 1
+        end
+  - advance_runtime: {seconds: 9}
+  - lua_event:
+      world_common: true
+      source: |
+        local stag = evt.GetGlobalVar("kr_test_stag", 0)
+        local hp, maxHp = evt.GetMapActorHp(stag)
+        local before = evt.GetGlobalVar("kr_test_stag_hp", 0)
+        print("W2 Bloomstag " .. before .. " -> " .. hp .. " of " .. maxHp)
+        assert(hp > before, "the Unicorn mended the hurt Bloomstag")
+  # --- The Islandback (12299) on kr_p1's lawn by station A: woken by its canister, calm after a minute out of reach.
+  - set_pose: {map: kr_p1.odm, x: -19456, y: 5632, z: 1100, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - spawn_actor: {monster_id: 12299, x: -18000, y: 5632, z: 1100}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local turtle = nil
+        local i = 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if evt.GetMapActorMonsterId(i) == 12299 and not evt.IsMapActorDead(i) then turtle = i end
+            i = i + 1
+        end
+        assert(turtle ~= nil, "the Islandback stands")
+        evt.SetGlobalVar("kr_test_turtle", turtle)
+        -- A spawned actor comes hostile; the map places the Islandback passive (lane O's peaceful group). A monster
+        -- bit lands after the event, so each check is its own step.
+        evt.SetMonsterBit(turtle, MonsterBits.Hostile, 0)
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      world_common: true
+      source: |
+        local turtle = evt.GetGlobalVar("kr_test_turtle", 0)
+        assert(not evt.IsMapActorHostile(turtle), "it is passive until its canister is touched")
+        assert(Kore.islandbackWake(), "the canister's click wakes it")
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.IsMapActorHostile(evt.GetGlobalVar("kr_test_turtle", 0)), "hostile once woken")
+  - note: "The party goes 12,000 away (past its leash of 4,096 and the lake's 6,080) for a minute"
+  - set_pose: {map: kr_p1.odm, x: -7168, y: 19968, z: 1300, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 64}
+  - lua_event:
+      world_common: true
+      source: |
+        local turtle = evt.GetGlobalVar("kr_test_turtle", 0)
+        local x, y = evt.GetMapActorPosition(turtle)
+        print("W2 Islandback at " .. math.floor(x) .. ", " .. math.floor(y) .. ", hostile "
+              .. tostring(evt.IsMapActorHostile(turtle)))
+        assert(not evt.IsMapActorHostile(turtle), "a minute out of the lake calms it")

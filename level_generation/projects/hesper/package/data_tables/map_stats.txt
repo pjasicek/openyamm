@@ -1,0 +1,5 @@
+	Map Stats			First					x5	D20's		Random Encounter																					
+			Reset	Visit	Per	Refil	Alert	Steal	Lock	Trap	Tres	Enc	M1	M2	M3			Dif	Appear			Dif	Appear			Dif	Appear	Redbook					
+#	Name	File name	#	Day	0-20	Days	Days	Perm	0-20	0-10	0-6	%	%	%	%	Mon1 Pic	Mon 1	 1-5	#	Mon2 Pic	Mon 2	 1-5	#	Mon3 Pic	Mon 3	 1-5	#	Track	EAX Environments	Map Designer	Notes	area	in area	world_id
+12501	Starport Reach	hex_reach.odm	0	0	0	672	0	0	0	1	6	10	40	35	25	hes_drudge	hes_drudge	3	 2-3	hes_drone	hes_drone	3	 1-2	hes_trooper	hes_trooper	3	 1-3	101	PLAINS	map_studio	0	0	-	
+12502	Starport Terminal	hex_term.blv	0	0	0	672	0	0	0	1	6	0	0	0	0			0	0			0	0			0	0	102	HANGAR	map_studio	0	0	-	

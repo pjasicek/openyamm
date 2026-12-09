@@ -1,0 +1,7 @@
+format: 0
+id: kw9_deck
+name: W-9 Fixture Deck
+world: mm8
+kind: outdoor
+profile: odm
+terrain: {side: 160}

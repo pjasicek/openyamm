@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final 3: Around the minimap</title>
+<style>
+@font-face { font-family: Fondamento; src: url(../shared/fonts/fondamento_regular.ttf); }
+@font-face { font-family: Arrus; src: url(../shared/fonts/openyamm_arrus_faithful.ttf); }
+@font-face { font-family: Lucida; src: url(../shared/fonts/openyamm_lucida_faithful.ttf); }
+
+html, body { margin: 0; height: 100%; background: #0b0d0e; color: #e5dcc7; overflow: hidden; font-family: Arrus, serif; }
+#bar { position: fixed; left: 0; right: 0; top: 0; height: 74px; box-sizing: border-box; padding: 7px 12px;
+       background: linear-gradient(#1b2226, #101518); border-bottom: 2px solid #8c7448; z-index: 10; }
+#bar .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#bar a { font-family: Fondamento, serif; font-size: 15px; color: #e5dcc7; text-decoration: none; padding: 2px 10px;
+         border: 1px solid #5d4c30; border-radius: 3px; background: #182024; }
+#bar a.on { border-color: #d6b46a; color: #ffe9b0; background: #2a2a1e; }
+#bar .title { font-family: Fondamento, serif; font-size: 18px; color: #d9b46a; margin-right: 10px; }
+#bar .sep { width: 1px; height: 22px; background: #5d4c30; margin: 0 6px; }
+#bar #desc { font-size: 14px; margin-top: 5px; color: #cfc3a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view { position: absolute; left: 0; right: 0; top: 74px; bottom: 0; }
+#stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; background-repeat: no-repeat; background-size: 100% 100%;
+         overflow: hidden; }
+#svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+body.capture #bar { display: none; }
+body.capture #view { top: 0; }
+body.capture * { animation-play-state: paused !important; animation-delay: 0s !important; }
+
+.abs { position: absolute; box-sizing: border-box; }
+
+/* Ledger plate: gold, clock and food on today's clock plate, widened (proposal E, as in Final 2). */
+.ledger { border-radius: 999px; background: linear-gradient(#262f34, #161c20 55%, #11161a);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px #3a3f3f, 0 2px 4px rgba(0,0,0,.55); }
+.ledger .seg { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.ledger .num { font-family: Lucida, serif; color: #e5dcc7; white-space: nowrap; }
+.ledger .time { font-style: italic; }
+.ledger img { display: block; }
+.ledger .dia { position: absolute; top: 50%; transform: translate(-50%, -50%); opacity: .9; }
+
+/* Brass ring shared by the command studs and the Wizard Eye socket. */
+.stud, .socket { border-radius: 50%; box-shadow: 0 0 0 1px #2a2415, inset 0 0 0 1px rgba(0,0,0,.6), 0 2px 5px rgba(0,0,0,.6); }
+.stud { background: radial-gradient(circle at 45% 35%, #2b353a, #12181b 70%); }
+.socket { background: radial-gradient(circle at 50% 45%, #1f2a30, #0c1012 70%); }
+.stud::before, .socket::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 200deg, #6e5530, #e0c27a, #8c6a35, #d9b96c, #6e5530);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px)); }
+.stud img, .socket img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.7)); }
+.socket img { top: 52%; }
+.socket.exp::before { background: conic-gradient(#ffb347 var(--frac), #4a2a12 0); }
+.socket.exp { box-shadow: 0 0 0 1px #2a2415, 0 0 12px 3px rgba(255, 150, 60, .55); }
+.socket.exp img { animation: blink 1s steps(1) infinite; }
+
+/* Proposal A: socketed medallions in a crescent outside the map's left rim. */
+.sock { border-radius: 50%; background: radial-gradient(circle at 50% 40%, #232c35 0%, #0e1318 70%);
+  box-shadow: 0 0 0 1px #2a2418, inset 0 0 0 1px rgba(0,0,0,.8), 0 2px 4px rgba(0,0,0,.55); }
+.sock .ring { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 200deg, #6d5a30, #e3cf8c, #8a7240, #3f331b, #b79c5c, #6d5a30);
+  -webkit-mask: radial-gradient(circle, transparent 0 61%, #000 63% 100%);
+          mask: radial-gradient(circle, transparent 0 61%, #000 63% 100%); }
+.sock .icon { position: absolute; border-radius: 50%; overflow: hidden; }
+.sock .icon img { width: 100%; height: 100%; display: block; transform: scale(1.12); }
+.sock.hot .ring { background: conic-gradient(from 200deg, #fff1c2, #ffe39a, #f6d27a, #fff1c2); }
+.sock.hot { box-shadow: 0 0 0 1px #2a2418, 0 0 6px 2px rgba(255,226,150,.55); }
+.sock.exp .ring { background: conic-gradient(#ffb35a 0 var(--left), #ff5a1f var(--left), #3a160c var(--left) 100%); }
+.sock.exp { box-shadow: 0 0 0 1px #2a2418, 0 0 calc(var(--u) * 3) rgba(255, 120, 32, .85); }
+.sock.exp .icon { animation: blink 1s steps(1) infinite; }
+.sock .pip { position: absolute; border-radius: 50%; background: #11171a; box-shadow: 0 0 0 1px #d6b46a;
+             font-family: Lucida, serif; color: #ffe9b0; text-align: center; }
+.sock.more { display: flex; align-items: center; justify-content: center; font-family: Lucida, serif; color: #f3dfa4;
+             background: radial-gradient(circle at 38% 30%, #3a3324 0%, #18140c 70%); }
+
+/* party=composite: today's layered skull and armour-doll panels inside brass medallions (Final 1 / proposal D). */
+.medal { border-radius: 50%;
+         background: conic-gradient(from 200deg, #f3dea0, #8b6a33 18%, #e3c27c 34%, #5e4522 52%, #d8b56e 68%, #7b5a2b 84%, #f3dea0);
+         box-shadow: 0 0 0 1px #20170a, 0 2px 7px rgba(0, 0, 0, .75); }
+.medal .well { position: absolute; border-radius: 50%; overflow: hidden;
+               background: radial-gradient(circle at 50% 42%, #2a3a32 0%, #15201b 55%, #090d0b 100%);
+               box-shadow: inset 0 0 0 1px #000, inset 0 2px 6px rgba(0, 0, 0, .8); }
+.medal .shine { position: absolute; border-radius: 50%; pointer-events: none;
+                background: radial-gradient(ellipse at 35% 18%, rgba(255, 245, 220, .16), rgba(255, 245, 220, 0) 45%); }
+.medal.warn { background: conic-gradient(from 200deg, #ffd27a, #b8641c 18%, #ffbf5a 34%, #8a3f10 52%, #ffc768 68%, #a2521a 84%, #ffd27a);
+              box-shadow: 0 0 0 1px #20170a, 0 0 10px 2px rgba(255, 160, 60, .55), 0 2px 7px rgba(0, 0, 0, .75); }
+.medal.hot { box-shadow: 0 0 0 1px #20170a, 0 0 0 3px rgba(255, 235, 180, .6), 0 0 12px rgba(255, 235, 180, .5), 0 2px 7px rgba(0, 0, 0, .75); }
+.panel128 { position: absolute; left: 0; top: 0; width: 128px; height: 128px; transform-origin: 0 0; }
+.panel128 .ly { position: absolute; overflow: hidden; }
+.panel128 .ly img { position: absolute; max-width: none; }
+.panel128 .ly.blink { animation: blink 1s steps(1) infinite; }
+.surface { position: relative; flex: none; background: linear-gradient(#1b2a22, #101a15); overflow: hidden;
+           box-shadow: inset 0 0 0 2px rgba(136, 126, 106, .77); }
+.tag img { vertical-align: middle; margin-right: .2em; }
+
+/* Resistance gems set into the rim's lower arc (fixed places). */
+.gemsock { border-radius: 50%; background: radial-gradient(circle at 50% 45%, #1b2229 0%, #07090b 75%);
+  box-shadow: 0 0 0 1px rgba(160,140,90,.45), inset 0 -1px 1px rgba(255,240,200,.18), 0 1px 2px rgba(0,0,0,.8); }
+.gem { position: absolute; filter: drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 0 4px rgba(255,240,200,.35)); }
+.gem.exp { animation: blink 1s steps(1) infinite;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 0 5px rgba(255,150,50,.95)); }
+
+.rimglow { border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 18px 6px rgba(255,170,70,.35), inset 0 0 22px 6px rgba(255,170,70,.28); }
+.move { filter: drop-shadow(0 2px 3px rgba(0,0,0,.85)); }
+.move.exp { filter: drop-shadow(0 0 5px rgba(255,150,50,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.85));
+  animation: blink 1s steps(1) infinite; }
+.tag { font-family: Lucida, serif; color: #ffd9a8; white-space: nowrap; background: rgba(40,18,6,.9);
+  border: 1px solid #c7782a; border-radius: 2px; padding: 0 .25em; line-height: 1.15; }
+
+/* Personal beads on the mana arc (proposal C's rosary, as in Finals 1 and 2). */
+.bead { position: absolute; border-radius: 50%; box-sizing: border-box; }
+.bead .ring { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 210deg, #f4e2ad, #9c7a3e 22%, #f0d898 38%, #6b5229 55%, #e9cf8e 72%, #8f7038 88%, #f4e2ad);
+  box-shadow: 0 0 0 1px rgba(20, 14, 6, .95), 0 2px 5px rgba(0, 0, 0, .75); }
+.bead.potion .ring {
+  background: conic-gradient(from 210deg, #f2f4f6, #8b939a 22%, #e3e8ec 38%, #5b6268 55%, #dfe5ea 72%, #7a8288 88%, #f2f4f6); }
+.bead .disc { position: absolute; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 38% 30%, #2f3b33 0%, #121a15 62%, #070b08 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .9), inset 0 -3px 6px rgba(0, 0, 0, .6); }
+.bead .disc img { position: absolute; left: 50%; top: 50%; width: 150%; height: 150%; transform: translate(-50%, -50%);
+  object-fit: contain; }
+.bead .disc img.g { width: 74%; height: 74%; }
+.bead .gloss { position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 40% 18%, rgba(255, 250, 230, .28) 0%, rgba(255, 250, 230, 0) 45%); }
+.bead.more .disc { background: radial-gradient(circle at 38% 30%, #3a3324 0%, #18140c 70%, #0b0905 100%); }
+.bead.more .count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: Lucida, serif; color: #f3dfa4; text-shadow: 0 1px 2px #000; letter-spacing: -0.02em; }
+.bead.exp .ring { background: conic-gradient(#ffb35a 0 var(--left), #ff5a1f var(--left), #3a160c var(--left) 100%);
+  box-shadow: 0 0 0 1px rgba(30, 8, 2, .95), 0 0 calc(var(--u) * 2.5) rgba(255, 110, 32, .95),
+              0 0 calc(var(--u) * 5) rgba(255, 90, 20, .5); }
+body:not(.capture) .bead.exp .ring { animation: ember 1s steps(2, jump-none) infinite; }
+.bead.hot .ring { box-shadow: 0 0 0 1px #000, 0 0 0 calc(var(--u) * .9) #fff3c8, 0 0 calc(var(--u) * 3.5) rgba(255, 240, 190, .8); }
+
+/* personal=star: today's personal-buff star, unchanged. */
+.star img { width: 100%; height: 100%; display: block; }
+.star.hot { filter: drop-shadow(0 0 calc(var(--u) * 1.5) rgba(255, 240, 190, .95)); }
+
+/* Popups in the game's dark stone with a brass rim. */
+.popup { background: linear-gradient(#1a2328, #10161a); border-radius: 3px;
+         box-shadow: inset 0 0 0 1px #2a2415, 0 0 0 2px #8c7448, 0 0 0 3px #2a2415, 0 6px 16px rgba(0,0,0,.7); }
+.popup .hd { font-family: Fondamento, serif; color: #d9b46a; white-space: nowrap; }
+.popup .hd small { font-family: Arrus, serif; color: #a99c7c; }
+.popup .rule { height: 1px; background: linear-gradient(90deg, rgba(168, 138, 79, 0), #a88a4f 15%, #a88a4f 85%, rgba(168, 138, 79, 0)); }
+.popup .grp { font-family: Fondamento, serif; color: #b9a06a; border-bottom: 1px solid rgba(140, 116, 72, .5); }
+.popup .r { display: flex; align-items: center; }
+.popup .r .nm { flex: 1; font-family: Arrus, serif; color: #e5dcc7; white-space: nowrap; }
+.popup .r .nm .src { color: #9aa3a8; font-style: italic; }
+.popup .r .tm { font-family: Lucida, serif; color: #e5dcc7; white-space: nowrap; }
+.popup .r.exp .nm, .popup .r.exp .tm { color: #ffb347; }
+.popup .r.hot { background: rgba(214, 180, 106, .13); }
+.popup .r.after { border-top: 1px dashed rgba(168, 138, 79, .5); }
+.popup .r .ic { flex: none; display: flex; align-items: center; justify-content: center; position: relative; }
+.popup .r .ic img { object-fit: contain; }
+.popup .r .ic.round { border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 38% 30%, #2f3b33, #0a0f0c);
+  box-shadow: 0 0 0 1px #8f7038; }
+.popup .r .ic.round img { position: absolute; left: 50%; top: 50%; width: 128%; height: 128%; transform: translate(-50%, -50%); }
+.popup .r .ic.round img.g { width: 76%; height: 76%; }
+.cursor { width: 0; height: 0; }
+.cursor svg { position: absolute; left: 0; top: 0; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.6)); }
+
+/* Comparison overlay. */
+.ghost { border: 3px dashed #ff4a3d; background: rgba(255, 74, 61, .13); }
+.ghost span { position: absolute; left: 6px; top: 4px; right: 4px; font: 600 18px/1.15 sans-serif; color: #fff;
+              text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; }
+.mine { border: 3px dashed #59e07a; background: rgba(89, 224, 122, .10); }
+.legend { background: rgba(10, 12, 14, .86); border: 2px solid #8c7448; padding: 14px 18px; font: 22px/1.35 sans-serif;
+          color: #eee; white-space: nowrap; }
+.legend b { color: #ffcf7a; }
+
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: .28; } }
+@keyframes ember { 0% { filter: brightness(1.15); } 100% { filter: brightness(.55); } }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="row" id="buttons"></div>
+  <div id="desc"></div>
+</div>
+<div id="view"><div id="stage"><svg id="svg"></svg></div></div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 2560) === 1600 ? 1600 : 2560;
+const H = W === 1600 ? 900 : 1440;
+// The backdrops: five members at 2560 x 1440; one or two members at 1600 x 900.
+const PARTY = W === 1600 ? (Q.get('members') === '2' ? 2 : 1) : 5;
+const STATE = Q.get('state') || 'typical';
+// crescent: proposal A's medallion per buff, rim gems, eye jewel. composite: today's skull and armour-doll panels
+// as two medallions (Final 1), resistances and the Wizard Eye drawn inside them as today.
+// composite is the user's pick (7 December 2026), so it is the default.
+const VIEW = Q.get('party') === 'crescent' ? 'crescent' : 'composite';
+// star: per-character buffs as today (ObsidianPcNPersonalBuffs, the user's pick); beads: proposal C's rosary.
+const PERSONAL = Q.get('personal') === 'beads' ? 'beads' : 'star';
+const GHOST = Q.get('ghost') === '1';
+const CAPTURE = Q.get('capture') === '1';
+const S = H / 480;                          // one HUD unit in screen pixels (3 at 1440, 1.875 at 900)
+// The art is the study's own, already in proposal A's and Final 2's folders: A's buff icons, gems, Wizard Eye map
+// and animation frames; Final 2's backdrops, commands, bead icons and plate parts.
+const A_ART = /^(icon_|minimap_|small_personal_buffs|gem_(red_drop|cyan_drop|amber_orb|green_rect|purple_rect|blue_orb)|sp21a|sp27a)/;
+// Final 1's folder has today's layered panel atlases (skull, armour doll, their effect layers, the badge frame).
+const F1_ART = /^obsidian_(buff_(resistances|combat|hero|skull)|hud_buff_normal)/;
+function artPath(name) {
+  if (A_ART.test(name)) return '../proposal_a/art/' + name;
+  if (F1_ART.test(name)) return '../final_1_medallions/art/' + name;
+  return '../final_2_tray/art/' + name;
+}
+const stage = document.getElementById('stage');
+const svg = document.getElementById('svg');
+
+if (CAPTURE) document.body.classList.add('capture');
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+stage.style.setProperty('--u', S + 'px');
+stage.style.backgroundImage = `url(${artPath(W === 2560 ? 'backdrop_2560.jpg'
+  : PARTY === 2 ? 'backdrop_1600_2members.jpg' : 'backdrop_1600_1member.jpg')})`;
+svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Buff data
+// ---------------------------------------------------------------------------------------------------------------
+// Party buffs. place: crescent (medallion on the left rim), gem (rim's lower arc), eye (top of the map),
+// move (animated, left of the ledger plate). group: the popup's sections.
+const PB = {
+  fly:        { name: 'Fly', still: 'sp21a10', frames: 'sp21a', place: 'move', group: 'travel' },
+  levitate:   { name: 'Levitate', still: 'sp109-01', place: 'move', group: 'travel' },
+  waterwalk:  { name: 'Water Walk', still: 'sp27a10', frames: 'sp27a', place: 'move', group: 'travel' },
+  feather:    { name: 'Feather Fall', icon: 'icon_sba02a', place: 'crescent', group: 'travel' },
+  res_fire:   { name: 'Fire Resistance', gem: 'red_drop', place: 'gem', group: 'wards' },
+  res_water:  { name: 'Water Resistance', gem: 'cyan_drop', place: 'gem', group: 'wards' },
+  res_air:    { name: 'Air Resistance', gem: 'amber_orb', place: 'gem', group: 'wards' },
+  res_earth:  { name: 'Earth Resistance', gem: 'green_rect', place: 'gem', group: 'wards' },
+  res_mind:   { name: 'Mind Resistance', gem: 'purple_rect', place: 'gem', group: 'wards' },
+  res_body:   { name: 'Body Resistance', gem: 'blue_orb', place: 'gem', group: 'wards' },
+  shield:     { name: 'Shield', icon: 'icon_sba06a', place: 'crescent', group: 'battle' },
+  stoneskin:  { name: 'Stoneskin', icon: 'icon_sbe05a', place: 'crescent', group: 'battle' },
+  heroism:    { name: 'Heroism', icon: 'icon_sbs07a', place: 'crescent', group: 'battle' },
+  haste:      { name: 'Haste', icon: 'icon_sbf05a', place: 'crescent', group: 'battle' },
+  immolation: { name: 'Immolation', icon: 'icon_sbf08a', place: 'crescent', group: 'battle' },
+  dog:        { name: 'Day of the Gods', icon: 'icon_sbl06a', place: 'crescent', group: 'battle' },
+  pfm:        { name: 'Protection from Magic', icon: 'icon_sbb09a', place: 'crescent', group: 'battle' },
+  glamour:    { name: 'Glamour', icon: 'icon_sbde01a', place: 'crescent', group: 'battle' },
+  torch:      { name: 'Torch Light', icon: 'icon_sbf01a', place: 'crescent', group: 'senses' },
+  detect:     { name: 'Detect Life', icon: 'icon_sbs01a', place: 'crescent', group: 'senses' },
+  wizard:     { name: 'Wizard Eye', icon: 'eye_near', place: 'eye', group: 'senses' },
+};
+const GROUPS = [
+  { id: 'travel', name: 'Travel' }, { id: 'wards', name: 'Wards' }, { id: 'battle', name: 'Battle' },
+  { id: 'senses', name: 'Senses' },
+];
+// Proposal A's crescent order, top to bottom, and its gem order left to right along the lower arc.
+const CRESCENT_ORDER = ['torch', 'detect', 'feather', 'stoneskin', 'dog', 'pfm', 'shield', 'heroism', 'haste',
+  'immolation', 'glamour'];
+const GEM_ORDER = ['res_fire', 'res_water', 'res_air', 'res_earth', 'res_mind', 'res_body'];
+const MOVE_ORDER = ['fly', 'levitate', 'waterwalk'];
+
+// Personal buffs (CharacterBuffId order = rank); icons as GameplaySoloHud.cpp characterBuffIcon().
+const CB = {
+  bless:          { name: 'Bless', icon: 'obsidian_buff_sbs02a', crescentIcon: 'icon_sbs02a', rank: 0 },
+  fate:           { name: 'Fate', icon: 'obsidian_buff_sbs03a', rank: 1 },
+  preservation:   { name: 'Preservation', icon: 'obsidian_buff_sbl08a', rank: 2 },
+  regeneration:   { name: 'Regeneration', icon: 'obsidian_buff_sbb07a', rank: 3 },
+  hammerhands:    { name: 'Hammerhands', icon: 'obsidian_buff_sbdk07a', rank: 4 },
+  painreflection: { name: 'Pain Reflection', icon: 'obsidian_buff_sbdk07a', rank: 5 },
+  fireaura:       { name: 'Fire Aura', icon: 'obsidian_buff_sbf08a', rank: 6 },
+  haste_p:        { name: 'Haste', icon: 'obsidian_buff_sbf05a', rank: 10, potion: true },
+  stoneskin_p:    { name: 'Stoneskin', icon: 'obsidian_buff_sbe05a', rank: 13, potion: true },
+  might:          { name: 'Might +25', stats: true, rank: 15, potion: true },
+  res_fire_p:     { name: 'Fire Resistance', gem: 'fire', rank: 22, potion: true },
+};
+const ROSTER = [['Ariel', 'Cleric'], ['Alexis', 'Sorceress'], ['Vernon', 'Knight'], ['Serena', 'Druid'], ['Zoltan', 'Archer']];
+const MEMBERS = PARTY === 1 ? [ROSTER[2]] : PARTY === 2 ? [ROSTER[0], ROSTER[3]] : ROSTER;
+
+const H_ = 3600, M_ = 60;
+const TYPICAL = {
+  party: { torch: 2 * H_ + 40 * M_, wizard: 3 * H_ + 10 * M_, fly: 52 * M_, res_fire: 2 * H_ + 5 * M_,
+           shield: H_ + 30 * M_, heroism: 47 * M_ },
+  personal: [[['bless', 58 * M_]], [], [['bless', H_ + 4 * M_]], [], []],
+};
+const ALL = {
+  party: { fly: 52 * M_, waterwalk: H_ + 40 * M_, feather: 2 * H_ + 15 * M_,
+           res_fire: 2 * H_ + 5 * M_, res_air: 2 * H_ + 5 * M_, res_water: H_ + 50 * M_, res_earth: H_ + 50 * M_,
+           res_mind: 3 * H_ + 20 * M_, res_body: 3 * H_ + 20 * M_,
+           shield: H_ + 30 * M_, stoneskin: H_ + 12 * M_, heroism: 47 * M_, haste: 38 * M_, immolation: 9 * M_,
+           dog: 3 * H_, pfm: 2 * H_ + 20 * M_, glamour: 50 * M_,
+           torch: 2 * H_ + 40 * M_, detect: 55 * M_, wizard: 3 * H_ + 10 * M_ },
+  personal: [
+    [['bless', 58 * M_], ['hammerhands', 25 * M_], ['might', 50 * M_]],
+    [],
+    [['bless', H_ + 4 * M_], ['fate', 7 * M_], ['regeneration', 2 * H_], ['painreflection', 40 * M_],
+     ['fireaura', 35 * M_]],
+    [],
+    [['preservation', 33 * M_], ['stoneskin_p', H_ + 6 * M_], ['res_fire_p', 2 * H_]],
+  ],
+};
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function forParty(d) {
+  // 1600 x 900: one member carries member 3's long list; two members carry members 1 and 3.
+  if (PARTY === 1) d.personal = [d.personal[2].length ? d.personal[2] : d.personal[0]];
+  if (PARTY === 2) d.personal = [d.personal[0], d.personal[2]];
+  return d;
+}
+const STATES = {
+  none:     { label: 'none', desc: 'No buffs: six empty gem sockets on the rim, the five command studs on the right rim, gold · time · food on the plate.', data: { party: {}, personal: [[], [], [], [], []] } },
+  typical:  { label: 'typical', desc: 'Torch Light (medallion and warm rim), Wizard Eye (eye under the plate, monster dots on the map), Fly (left of the plate), Fire gem, Shield, Heroism; Bless on two members as beads.', data: TYPICAL },
+  all:      { label: 'all', desc: 'Every party buff: 10 medallions in the crescent, all six gems, Fly and Water Walk by the plate. Beads: 3 on member 1, 2 + "+3" on member 3 (Fate expiring), 3 on member 5.', data: ALL },
+  expiring: { label: 'expiring', desc: 'Typical with Fly (6m) and Wizard Eye (4m) and Heroism (8m) in their last ten minutes, and member 3\'s Bless at 8m: amber ring that drains, time tag, blink (frozen in captures).', data: (() => { const d = clone(TYPICAL); d.party.fly = 6 * M_; d.party.wizard = 4 * M_; d.party.heroism = 8 * M_; d.personal[2] = [['bless', 8 * M_]]; return d; })() },
+  hoverparty: { label: 'hover party', desc: 'Pointer on a medallion: one popup left of the crescent lists every party buff by group with its exact time; the hovered entry is lit.', data: ALL, hover: { kind: 'party', id: 'heroism' } },
+  hovermember: { label: 'hover member', desc: 'Pointer on a member\'s beads: every personal buff with its time, including those behind "+N" (after the dashed rule).', data: ALL, hover: { kind: 'member', index: PARTY === 5 ? 2 : PARTY - 1 } },
+  shared:   { label: 'shared', desc: 'Bless on every member folds into one crescent medallion with a party pip instead of one bead per member.', data: (() => { const d = clone(TYPICAL); d.personal = [[['bless', 58 * M_]], [['bless', 58 * M_]], [['bless', 61 * M_], ['might', 40 * M_]], [['bless', 58 * M_]], [['bless', 58 * M_]]]; return d; })() },
+};
+const COMPOSITE_DESC = {
+  none: 'No buffs: no medallion on the left rim; the five command studs on the right rim, gold · time · food on the plate.',
+  typical: 'Skull medallion (Torch Light, Wizard Eye layers), armour-doll medallion (Fire gem, Shield, Heroism layers), Fly left of the plate; Bless on two members: today\'s star by their portraits.',
+  all: 'Every party buff still makes only two medallions: all six gems, sword, shield, wings, flames and the Glamour badge on the doll; eye, halo, garland, clouds, torch and stone on the skull.',
+  expiring: 'Wizard Eye (4m) and Heroism (8m): the medallion rings turn amber with a tag naming the soonest buff; the eye layer blinks in game; Fly (6m) blinks by the plate.',
+  hoverparty: 'Pointer on a medallion: the popup shows both panels at today\'s full size, then every party buff by group with its time.',
+  hovermember: 'Pointer on a member\'s star (or beads): every personal buff with its time, as today\'s popup.',
+  shared: 'Bless on every member folds into one small chip with a party pip, under the armour doll.',
+};
+const st = STATES[STATE] || STATES.typical;
+const DATA = forParty(clone(st.data));
+const hover = st.hover || null;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------------------------------------------
+const EXPIRY = 600; // seconds: the last ten game minutes
+function px(v) { return (v * S) + 'px'; }
+function el(cls, x, y, w, h, parent) {
+  const d = document.createElement('div');
+  d.className = 'abs ' + cls;
+  if (x != null) d.style.left = x + 'px';
+  if (y != null) d.style.top = y + 'px';
+  if (w != null) d.style.width = w + 'px';
+  if (h != null) d.style.height = h + 'px';
+  (parent || stage).appendChild(d);
+  return d;
+}
+function div(cls, parent) { const d = document.createElement('div'); if (cls) d.className = cls; parent.appendChild(d); return d; }
+function img(src, w, h, parent, cls) {
+  const i = document.createElement('img');
+  i.src = artPath(src + '.png');
+  if (w != null) i.style.width = w + 'px';
+  if (h != null) i.style.height = h + 'px';
+  if (cls) i.className = cls;
+  parent.appendChild(i);
+  return i;
+}
+function svgEl(tag, attrs) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, v);
+  svg.appendChild(e);
+  return e;
+}
+function shortTime(s) {
+  if (s >= 3600) return Math.floor(s / 3600) + 'h';
+  return Math.max(1, Math.round(s / 60)) + 'm';
+}
+function longTime(s) {
+  const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+  return h > 0 ? (m > 0 ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
+}
+function tag(text, x, y) {
+  const t = el('tag', x, y);
+  t.style.fontSize = px(5.6);
+  t.textContent = text;
+  return t;
+}
+const audit = { mine: [], today: [] };
+// Every element this design adds, by group, for the overlap check (px boxes [x, y, w, h]).
+const placedBoxes = [];
+function keep(group, name, box) { placedBoxes.push({ group, name, box: box.map(v => Math.round(v * 10) / 10) }); }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Minimap cluster (OutdoorMinimapFrame: top right, map centre 76.72 units from the right edge, 80 down, radius 56)
+// ---------------------------------------------------------------------------------------------------------------
+const CX = W - 76.72 * S, CY = 80 * S;
+const P = (deg, r) => [CX + Math.cos(deg * Math.PI / 180) * r * S, CY + Math.sin(deg * Math.PI / 180) * r * S];
+
+// Wizard Eye: the map shows monster markers (cut from today's all-buffs screenshot).
+if (DATA.party.wizard) {
+  const r = 166 * W / 2560;
+  const i = img('minimap_wizard_eye_2560', 2 * r, 2 * r, stage, 'abs');
+  i.style.left = (CX - r) + 'px'; i.style.top = (CY - r) + 'px';
+}
+// Torch Light: a warm haze on the rim (in addition to its medallion).
+if (DATA.party.torch) {
+  const r = 57 * S;
+  el('rimglow', CX - r, CY - r, 2 * r, 2 * r);
+}
+
+// Ledger plate: today's clock plate widened; the time stays centred over the map (as in Final 2).
+const LEDGER = { x: CX - 80 * S, y: 5 * S, w: 150 * S, h: 14 * S };
+{
+  const p = el('ledger', LEDGER.x, LEDGER.y, LEDGER.w, LEDGER.h);
+  const seg = (x0, x1) => el('seg', x0 - LEDGER.x, 0, x1 - x0, null, p);
+  const gold = seg(CX - 79 * S, CX - 26 * S);
+  img('scorebg_gold', 15 * S, 7.7 * S, gold).style.marginRight = (2.5 * S) + 'px';
+  const g = document.createElement('span'); g.className = 'num'; g.textContent = '10000'; g.style.fontSize = px(9.6);
+  gold.appendChild(g);
+  const time = seg(CX - 23 * S, CX + 23 * S);
+  const t = document.createElement('span'); t.className = 'num time'; t.textContent = '9:07 am'; t.style.fontSize = px(10.4);
+  time.appendChild(t);
+  const food = seg(CX + 26 * S, CX + 68 * S);
+  img('scorebg_food', 15 * S, 7.7 * S, food).style.marginRight = (2.5 * S) + 'px';
+  const f = document.createElement('span'); f.className = 'num'; f.textContent = '7'; f.style.fontSize = px(9.6);
+  food.appendChild(f);
+  for (const gx of [CX - 24.5 * S, CX + 24.5 * S]) {
+    const d = img('obsidian_hud_selection_diamond', 5 * S, 5 * S, p, 'dia');
+    d.style.left = (gx - LEDGER.x) + 'px';
+  }
+  keep('ledger', 'Ledger plate', [LEDGER.x, LEDGER.y, LEDGER.w, LEDGER.h]);
+  // Today's clock plate stays under the ledger: count only the widening.
+  audit.mine.push(['Ledger plate (widening of the clock plate)', LEDGER.w * LEDGER.h - 58 * S * 14 * S]);
+}
+const LEDGER_BOTTOM_GAP = 2 * S;   // nothing hangs closer than this under the plate
+
+// The five commands: studs on the map's right rim, top to bottom, between the plate and the "+" button.
+const COMMANDS = ['obsidian_books', 'obsidian_party', 'obsidian_statistics', 'obsidian_rest', 'obsidian_options'];
+const STUD_R = 66, STUD_D = 16 * S, STUD_FROM = -50, STUD_STEP = 15.2;
+COMMANDS.forEach((icon, i) => {
+  const [x, y] = P(STUD_FROM + STUD_STEP * i, STUD_R);
+  const s = el('stud', x - STUD_D / 2, y - STUD_D / 2, STUD_D, STUD_D);
+  s.style.setProperty('--ring', (0.95 * S) + 'px');
+  img(icon, 11.8 * S, 11.8 * S, s);
+  keep('studs', 'Command stud ' + (i + 1), [x - STUD_D / 2, y - STUD_D / 2, STUD_D, STUD_D]);
+  audit.mine.push(['Command stud', STUD_D * STUD_D]);
+});
+
+// Wizard Eye: a jewel at the top of the map, clear of the plate (Final 2's hung over the plate's lower edge).
+// With party=composite the eye is the skull's own layer, as today.
+if (DATA.party.wizard && VIEW === 'crescent') {
+  const d = 14 * S;
+  const y = LEDGER.y + LEDGER.h + LEDGER_BOTTOM_GAP;
+  const s = el('socket', CX - d / 2, y, d, d);
+  s.style.setProperty('--ring', (1.1 * S) + 'px');
+  img('eye_near', 11.5 * S, null, s);
+  s.dataset.buff = 'wizard';
+  if (DATA.party.wizard <= EXPIRY) {
+    s.classList.add('exp');
+    s.style.setProperty('--frac', (DATA.party.wizard / EXPIRY * 360) + 'deg');
+    const t = tag(shortTime(DATA.party.wizard), CX + d * 0.45, y + d * 0.55);
+    keep('tags', 'Wizard Eye time', [CX + d * 0.45, y + d * 0.55, 12 * S, 7 * S]);
+  }
+  keep('eye', 'Wizard Eye', [CX - d / 2, y, d, d]);
+  audit.mine.push(['Wizard Eye jewel', d * d]);
+}
+
+// Movement spells: animated, right-aligned left of the plate (proposal A had them right of today's narrow clock).
+{
+  const size = 20 * S, gapX = 2 * S;
+  let x = LEDGER.x - 3 * S;
+  for (const id of MOVE_ORDER) {
+    if (!DATA.party[id]) continue;
+    const def = PB[id];
+    x -= size;
+    const y = LEDGER.y + LEDGER.h / 2 - size / 2;
+    const m = img(def.still, size, size, stage, 'abs move');
+    m.style.left = x + 'px'; m.style.top = y + 'px';
+    m.dataset.buff = id;
+    if (DATA.party[id] <= EXPIRY) {
+      m.classList.add('exp');
+      tag(shortTime(DATA.party[id]), x + size * 0.5, y + size * 0.82);
+      keep('tags', def.name + ' time', [x + size * 0.5, y + size * 0.82, 12 * S, 7 * S]);
+    }
+    if (!CAPTURE && def.frames) {
+      let f = 1;
+      setInterval(() => { f = f % 8 + 1; m.src = artPath(def.frames + f + '0.png'); }, 110);
+    }
+    keep('move', def.name, [x, y, size, size]);
+    audit.mine.push([def.name + ' indicator', size * size]);
+    x -= gapX;
+  }
+}
+
+// Six resistance gems set into the rim's lower arc, between the zoom buttons (fixed places; empty sockets stay).
+// With party=composite they are the armour doll's gem layers instead.
+if (VIEW === 'crescent') GEM_ORDER.forEach((id, i) => {
+  const [gx, gy] = P(122.5 - i * 13, 57);
+  const sockD = 7 * S;
+  el('gemsock', gx - sockD / 2, gy - sockD / 2, sockD, sockD).dataset.buff = id;
+  if (DATA.party[id]) {
+    const g = img('gem_' + PB[id].gem, 12 * S, 12 * S, stage, 'gem');
+    g.style.left = (gx - 6 * S) + 'px'; g.style.top = (gy - 6 * S) + 'px';
+    g.dataset.buff = id;
+    if (DATA.party[id] <= EXPIRY) g.classList.add('exp');
+    audit.mine.push([PB[id].name + ' gem', 12 * S * 12 * S]);
+  }
+  keep('gems', PB[id].name, [gx - 6 * S, gy - 6 * S, 12 * S, 12 * S]);
+});
+
+// Personal buffs every member has fold into the crescent (two or more members only).
+const folded = [];
+if (PARTY >= 2) {
+  for (const id of Object.keys(CB)) {
+    if (DATA.personal.slice(0, PARTY).every(list => list.some(([b]) => b === id))) {
+      const secs = Math.min(...DATA.personal.map(list => list.find(([b]) => b === id)[1]));
+      folded.push([id, secs]);
+      DATA.personal = DATA.personal.map(list => list.filter(([b]) => b !== id));
+    }
+  }
+}
+
+// Crescent of medallions outside the map's left rim. It starts at 220 degrees (proposal A: 236) so the first
+// medallion clears the widened plate, and runs down past the "-" button.
+const CRES_R = 79, CRES_D = 15.5 * S, CRES_FROM = 220, CRES_STEP = 12.3, CRES_SLOTS = 11;
+const crescentItems = CRESCENT_ORDER.filter(id => DATA.party[id]).map(id => ({ id, def: PB[id], secs: DATA.party[id] }))
+  .concat(folded.map(([id, secs]) => ({ id, def: { name: CB[id].name, icon: CB[id].crescentIcon || CB[id].icon }, secs, fold: true })));
+const crescentShown = crescentItems.length > CRES_SLOTS
+  ? crescentItems.slice(0, CRES_SLOTS - 1).concat([{ more: crescentItems.length - CRES_SLOTS + 1 }]) : crescentItems;
+const crescentEls = [];
+if (VIEW === 'crescent') crescentShown.forEach((item, i) => {
+  const [x, y] = P(CRES_FROM - i * CRES_STEP, CRES_R);
+  const d = CRES_D;
+  const so = el('sock', x - d / 2, y - d / 2, d, d);
+  keep('crescent', item.more ? 'More' : item.def.name, [x - d / 2, y - d / 2, d, d]);
+  audit.mine.push(['Crescent medallion', d * d]);
+  if (item.more) {
+    so.classList.add('more');
+    so.textContent = '+' + item.more;
+    so.style.fontSize = (d * 0.42) + 'px';
+    return;
+  }
+  div('ring', so);
+  const ic = el('icon', 2.2 * S, 2.2 * S, d - 4.4 * S, d - 4.4 * S, so);
+  img(item.def.icon, null, null, ic);
+  so.dataset.buff = item.id;
+  if (item.fold) {
+    const pip = el('pip', d - 5.2 * S, -0.6 * S, 5.6 * S, 5.6 * S, so);
+    pip.textContent = PARTY; pip.style.fontSize = px(4.6); pip.style.lineHeight = (5.6 * S) + 'px';
+  }
+  if (item.secs <= EXPIRY) {
+    so.classList.add('exp');
+    so.style.setProperty('--left', Math.round(item.secs / EXPIRY * 100) + '%');
+    // The time tag sits just outside the crescent, on the medallion's own radius, clear of its neighbours.
+    const [ox, oy] = P(CRES_FROM - i * CRES_STEP, CRES_R + 15.5 / 2 + 7);
+    const tx = ox - 6 * S, ty = oy - 3.5 * S;
+    tag(shortTime(item.secs), tx, ty);
+    keep('tags', item.def.name + ' time', [tx, ty, 12 * S, 7 * S]);
+  }
+  if (hover && hover.kind === 'party' && hover.id === item.id) so.classList.add('hot');
+  crescentEls.push({ id: item.id, x, y });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// party=composite: today's two layered panels (game/ui/GameplayBuffHud.h) in medallions on the left rim
+// ---------------------------------------------------------------------------------------------------------------
+// Atlas, atlas size, atlas px rect, placement in the 128 box (Final 1's table; the gems in colour sense:
+// Fire red, Water cyan, Air gold orb, Earth green, Mind purple, Body dark orb).
+const GEMCELL = { purple: [82, 78, 374, 369], cyan: [616, 50, 305, 415], darkorb: [1085, 83, 358, 358],
+                  red: [105, 556, 299, 400], goldorb: [587, 575, 361, 360], green: [1105, 568, 358, 370] };
+const RES = 'obsidian_buff_resistances';
+const LAYER = {
+  fire:  [RES, 1536, 1024, GEMCELL.red, [82, 4.5, 18, 24]],
+  water: [RES, 1536, 1024, GEMCELL.cyan, [3, 37, 18, 24]],
+  air:   [RES, 1536, 1024, GEMCELL.goldorb, [23, 6.5, 24, 24]],
+  earth: [RES, 1536, 1024, GEMCELL.green, [5.5, 69, 24, 24]],
+  mind:  [RES, 1536, 1024, GEMCELL.purple, [99.5, 29, 24, 24]],
+  body:  [RES, 1536, 1024, GEMCELL.darkorb, [97, 61.5, 24, 24]],
+  sword: ['obsidian_buff_combat', 1254, 1254, [75, 51, 505, 565], [11, 6, 45, 80]],
+  shield:['obsidian_buff_combat', 1254, 1254, [764, 130, 374, 449], [57, 24, 52, 62]],
+  wings: ['obsidian_buff_combat', 1254, 1254, [51, 775, 525, 373], [48, 81, 40, 35]],
+  flames:['obsidian_buff_combat', 1254, 1254, [644, 717, 599, 482], [9, 77, 114, 51], 'under'],
+  neareye:['obsidian_buff_skull_effects', 1536, 1024, [74, 89, 366, 335], [44, 55, 43, 35]],
+  fareye:['obsidian_buff_skull_effects', 1536, 1024, [661, 151, 214, 214], [23, 57, 23, 26]],
+  garland:['obsidian_buff_skull_effects', 1536, 1024, [1025, 103, 495, 303], [24, 30, 81, 37]],
+  halo:  ['obsidian_buff_skull_effects', 1536, 1024, [29, 603, 472, 295], [10, 0, 118, 60]],
+  torch: ['obsidian_buff_skull_effects', 1536, 1024, [512, 517, 496, 461], [0, 23, 128, 72], 'under'],
+  clouds:['obsidian_buff_skull_effects', 1536, 1024, [1025, 657, 505, 288], [0, 79, 128, 49], 'under'],
+  stone: ['obsidian_buff_skull_stone', 1254, 1254, [0, 0, 1254, 1254], [0, 0, 128, 128], 'base'],
+};
+// Draw order as GameplayBuffHudDefinitions: [buff, panel, layer].
+const COMPOSITE = [
+  ['torch', 'skull', 'torch'], ['wizard', 'skull', 'neareye'], ['feather', 'skull', 'clouds'],
+  ['detect', 'skull', 'fareye'], ['stoneskin', 'skull', 'stone'], ['dog', 'skull', 'halo'], ['pfm', 'skull', 'garland'],
+  ['res_fire', 'hero', 'fire'], ['res_water', 'hero', 'water'], ['res_air', 'hero', 'air'], ['res_earth', 'hero', 'earth'],
+  ['res_mind', 'hero', 'mind'], ['res_body', 'hero', 'body'], ['shield', 'hero', 'shield'], ['heroism', 'hero', 'sword'],
+  ['haste', 'hero', 'wings'], ['immolation', 'hero', 'flames'], ['glamour', 'hero', 'badge'],
+];
+const PANEL_NAME = { skull: 'Skull', hero: 'Armour doll' };
+const compositeKeys = g => COMPOSITE.filter(([id, p]) => p === g && DATA.party[id]).map(([id]) => id);
+// Only the Wizard Eye blinks inside a panel; any other expiring buff shows on the medallion's ring and tag.
+const panelBlink = DATA.party.wizard && DATA.party.wizard <= EXPIRY ? ['wizard'] : [];
+// One panel in its 128-unit box: Underlay, Base, Overlay, then the badge (Glamour).
+function panel128(group, keys) {
+  const box = document.createElement('div');
+  box.className = 'panel128';
+  const add = (spec, blink) => {
+    const [atlas, aw, ah, [ux, uy, uw, uh], [px0, py0, pw, ph]] = spec;
+    const d = document.createElement('div');
+    d.className = 'ly' + (blink ? ' blink' : '');
+    const k = Math.min(pw / uw, ph / uh);
+    const dw = uw * k, dh = uh * k;
+    Object.assign(d.style, { left: (px0 + (pw - dw) / 2) + 'px', top: (py0 + (ph - dh) / 2) + 'px', width: dw + 'px', height: dh + 'px' });
+    const i = document.createElement('img');
+    i.src = artPath(atlas + '.png');
+    Object.assign(i.style, { left: (-ux * k) + 'px', top: (-uy * k) + 'px', width: (aw * k) + 'px', height: (ah * k) + 'px' });
+    d.appendChild(i);
+    box.appendChild(d);
+  };
+  const mine = COMPOSITE.filter(([id, p]) => p === group && keys.includes(id));
+  const spec = ([, , layer]) => LAYER[layer];
+  mine.filter(b => spec(b) && spec(b)[5] === 'under').forEach(b => add(spec(b), panelBlink.includes(b[0])));
+  const base = mine.find(b => spec(b) && spec(b)[5] === 'base');
+  if (base) add(spec(base), false);
+  else add([group === 'hero' ? 'obsidian_buff_hero' : 'obsidian_buff_skull', 1254, 1254, [0, 0, 1254, 1254], [0, 0, 128, 128]], false);
+  mine.filter(b => spec(b) && !spec(b)[5]).forEach(b => add(spec(b), panelBlink.includes(b[0])));
+  mine.filter(b => b[2] === 'badge').forEach(() => {
+    const d = document.createElement('div');
+    d.className = 'ly';
+    Object.assign(d.style, { left: '98px', top: '98px', width: '25.6px', height: '25.6px',
+                             background: `url(${artPath('obsidian_hud_buff_normal.png')}) 0 0 / 100% 100%` });
+    const i = document.createElement('img');
+    i.src = artPath('obsidian_buff_sbde01a.png');
+    Object.assign(i.style, { left: '1px', top: '1px', width: '23.6px', height: '23.6px' });
+    d.appendChild(i);
+    box.appendChild(d);
+  });
+  return box;
+}
+// Seats on the left rim (this page's angles: 0 = 3 o'clock, positive = down): the skull high up under the plate's
+// left end (4 units below it), the doll below it, both well clear of the "-" button (the user asked for them higher;
+// first seats 198 / 168). A buff every member has gets a small chip under the doll.
+const MED_R = 75, MED_D = 30 * S, MED_SEAT = { skull: 214, hero: 182 }, CHIP_SEAT = [158, 80], CHIP_D = 17 * S;
+if (VIEW === 'composite') {
+  for (const g of ['skull', 'hero']) {
+    const keys = compositeKeys(g);
+    if (!keys.length) continue;
+    const [x, y] = P(MED_SEAT[g], MED_R);
+    const d = MED_D, ring = d * 0.075, inner = d - 2 * ring;
+    const m = el('medal', x - d / 2, y - d / 2, d, d);
+    const well = el('well', ring, ring, inner, inner, m);
+    const pb = panel128(g, keys);
+    pb.style.transform = `translate(${-inner * 0.02}px, ${-inner * 0.02}px) scale(${inner * 1.04 / 128})`;
+    well.appendChild(pb);
+    el('shine', ring, ring, inner, inner, m);
+    keep('composite', PANEL_NAME[g], [x - d / 2, y - d / 2, d, d]);
+    audit.mine.push([PANEL_NAME[g] + ' medallion', d * d]);
+    // Expiry: the ring turns amber and a tag under the medallion names the soonest buff and its time.
+    const soon = keys.filter(id => DATA.party[id] <= EXPIRY).sort((a, b) => DATA.party[a] - DATA.party[b])[0];
+    if (soon) {
+      m.classList.add('warn');
+      const t = tag('', x - 11 * S, y + d / 2 - 3 * S);
+      const def = PB[soon];
+      img(def.icon || 'gem_' + def.gem, 5.6 * S, 5.6 * S, t);
+      t.appendChild(document.createTextNode(shortTime(DATA.party[soon])));
+      keep('tags', PANEL_NAME[g] + ' time', [x - 11 * S, y + d / 2 - 3 * S, 22 * S, 7.5 * S]);
+    }
+    if (hover && hover.kind === 'party' && keys.includes(hover.id)) m.classList.add('hot');
+    for (const id of keys) crescentEls.push({ id, x, y });
+  }
+  folded.forEach(([id, secs], i) => {
+    const [x, y] = P(CHIP_SEAT[0] - i * 14, CHIP_SEAT[1]);
+    const d = CHIP_D;
+    const so = el('sock', x - d / 2, y - d / 2, d, d);
+    div('ring', so);
+    const ic = el('icon', 2 * S, 2 * S, d - 4 * S, d - 4 * S, so);
+    img(CB[id].crescentIcon || CB[id].icon, null, null, ic);
+    const pip = el('pip', d - 5.2 * S, -0.6 * S, 5.6 * S, 5.6 * S, so);
+    pip.textContent = PARTY; pip.style.fontSize = px(4.6); pip.style.lineHeight = (5.6 * S) + 'px';
+    keep('chips', CB[id].name + ' (party)', [x - d / 2, y - d / 2, d, d]);
+    audit.mine.push(['Shared buff chip', d * d]);
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Personal beads (proposal C's rosary): along the outside of the mana arc, from today's star upward.
+// ---------------------------------------------------------------------------------------------------------------
+const MEMBER_PITCH = 80 * S;
+const OVAL_CY = H - (104 - 51.97) * S, ARC_RX = 32.5 * S, ARC_RY = 40.7 * S;
+const BEAD_D = 10 * S, BEAD_PITCH = 11 * S, BEAD_GAP = 1.5 * S;
+const ORBIT_FROM = 45;   // degrees below 3 o'clock: bead 1 sits on today's star (ObsidianPcNPersonalBuffs)
+const CAP = 3;           // beads per member; 4 or more show 2 beads and "+N"
+const FRAME_TOP = H - 104 * S;
+function memberX(i) { return W / 2 + (i - (PARTY - 1) / 2) * MEMBER_PITCH; }
+function ellipseWalk(cx, cy, rx, ry, a0, a1, pitch, count) {
+  const pts = [];
+  const steps = 2000, da = (a1 - a0) / steps;
+  let acc = 0, px0 = cx + rx * Math.cos(a0 * Math.PI / 180), py0 = cy + ry * Math.sin(a0 * Math.PI / 180);
+  pts.push({ x: px0, y: py0, a: a0 });
+  for (let i = 1; i <= steps && pts.length < count; i++) {
+    const a = a0 + da * i;
+    const x = cx + rx * Math.cos(a * Math.PI / 180), y = cy + ry * Math.sin(a * Math.PI / 180);
+    acc += Math.hypot(x - px0, y - py0);
+    px0 = x; py0 = y;
+    if (acc >= pitch) { pts.push({ x, y, a }); acc -= pitch; }
+  }
+  return pts;
+}
+function sortedPersonal(list) {
+  return [...list].sort((a, b) => (a[1] <= EXPIRY ? 0 : 1) - (b[1] <= EXPIRY ? 0 : 1) || CB[a[0]].rank - CB[b[0]].rank);
+}
+function statsChevron(d) {
+  return `<svg viewBox="0 0 20 20" width="${d}" height="${d}" style="position:absolute;left:0;top:0">
+    <defs><linearGradient id="gch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/>
+    <stop offset=".55" stop-color="#d6ac55"/><stop offset="1" stop-color="#7a5824"/></linearGradient></defs>
+    <path d="M10 3.2 L16.2 10.6 L12.6 10.6 L12.6 16.4 L7.4 16.4 L7.4 10.6 L3.8 10.6 Z" fill="url(#gch)"
+      stroke="#2a1d08" stroke-width=".7" stroke-linejoin="round"/></svg>`;
+}
+function bead(x, y, d, item) {
+  const e = el('bead', x - d / 2, y - d / 2, d, d);
+  const rim = Math.max(1.5, d * 0.085);
+  div('ring', e);
+  const disc = div('disc', e); disc.style.inset = rim + 'px';
+  div('gloss', e).style.inset = rim + 'px';
+  const dd = d - 2 * rim;
+  let secs = null;
+  if (item.more) {
+    e.classList.add('more');
+    const c = div('count', e); c.textContent = '+' + item.more; c.style.fontSize = (d * 0.46) + 'px';
+    secs = item.minHidden;
+  } else {
+    const def = CB[item.b[0]];
+    secs = item.b[1];
+    if (def.potion) e.classList.add('potion');
+    if (def.icon) img(def.icon, null, null, disc);
+    else if (def.gem) img('gem_' + def.gem, null, null, disc, 'g');
+    else if (def.stats) disc.innerHTML = statsChevron(dd);
+  }
+  if (secs != null && secs <= EXPIRY) {
+    e.classList.add('exp');
+    e.style.setProperty('--left', Math.round(secs / EXPIRY * 100) + '%');
+  }
+  return e;
+}
+const beadCols = [];
+// personal=star: today's star where ObsidianPcNPersonalBuffs puts it (15.4 units at 60.3 / 63.62 in the portrait
+// overlay: 29 units right of the oval's centre, 35.8 below), shown while the member has any personal buff; hovering
+// it opens the member popup, as today.
+const STAR_D = 15.4 * S;
+if (PERSONAL === 'star') for (let m = 0; m < PARTY; m++) {
+  const list = sortedPersonal(DATA.personal[m] || []);
+  if (!list.length) continue;
+  const x = memberX(m) + 29 * S, y = OVAL_CY + 35.8 * S;
+  const e = el('star', x - STAR_D / 2, y - STAR_D / 2, STAR_D, STAR_D);
+  img('small_personal_buffs', null, null, e);
+  if (hover && hover.kind === 'member' && hover.index === m) e.classList.add('hot');
+  beadCols.push({ m, list, beads: [{ x, y, e }], shownCount: list.length });
+}
+if (PERSONAL === 'beads') for (let m = 0; m < PARTY; m++) {
+  const list = sortedPersonal(DATA.personal[m] || []);
+  if (!list.length) continue;
+  const shown = list.length > CAP ? list.slice(0, CAP - 1) : list;
+  const items = shown.map(b => ({ b }));
+  if (list.length > CAP) {
+    const hidden = list.slice(CAP - 1);
+    items.push({ more: hidden.length, minHidden: Math.min(...hidden.map(b => b[1])) });
+  }
+  const cx = memberX(m);
+  const rx = ARC_RX + BEAD_GAP + BEAD_D / 2, ry = ARC_RY + BEAD_GAP + BEAD_D / 2;
+  const pts = ellipseWalk(cx, OVAL_CY, rx, ry, ORBIT_FROM, -60, BEAD_PITCH, items.length);
+  if (items.length > 1) {
+    const a = pts[0], b = pts[pts.length - 1];
+    const d = `M ${a.x} ${a.y} A ${rx} ${ry} 0 0 0 ${b.x} ${b.y}`;
+    svgEl('path', { d, fill: 'none', stroke: '#1a1208', 'stroke-width': 0.9 * S + 1.4, opacity: .9 });
+    svgEl('path', { d, fill: 'none', stroke: '#b8975a', 'stroke-width': 0.4 * S + .4, opacity: .9 });
+  }
+  const beads = items.map((it, k) => {
+    const e = bead(pts[k].x, pts[k].y, BEAD_D, it);
+    if (hover && hover.kind === 'member' && hover.index === m) e.classList.add('hot');
+    return { x: pts[k].x, y: pts[k].y, e };
+  });
+  beadCols.push({ m, list, beads, shownCount: shown.length });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Popups
+// ---------------------------------------------------------------------------------------------------------------
+function iconCell(def, size, parent, round) {
+  const c = div('ic' + (round ? ' round' : ''), parent);
+  c.style.width = c.style.height = size + 'px'; c.style.marginRight = (3 * S) + 'px';
+  const src = def.icon || def.still;
+  if (src) img(src, round ? null : size, round ? null : size, c);
+  else if (def.gem) img('gem_' + def.gem, round ? null : size * .8, round ? null : size * .8, c, 'g');
+  else if (def.stats) c.innerHTML = statsChevron(size);
+}
+function row(parent, def, secs, opts) {
+  const o = opts || {};
+  const r = div('r' + (secs <= EXPIRY ? ' exp' : '') + (o.hot ? ' hot' : '') + (o.after ? ' after' : ''), parent);
+  r.style.height = (10.4 * S) + 'px'; r.style.padding = `0 ${2 * S}px`;
+  iconCell(def, 8.8 * S, r, o.round);
+  const n = div('nm', r); n.style.fontSize = px(6.6);
+  n.textContent = def.name + (o.note || '');
+  if (o.src) { const sp = document.createElement('span'); sp.className = 'src'; sp.textContent = ' ' + o.src; n.appendChild(sp); }
+  const t = div('tm', r); t.textContent = longTime(secs); t.style.fontSize = px(6.4); t.style.marginLeft = (6 * S) + 'px';
+}
+function popup(x, y, w) {
+  const p = el('popup', x, y, w, null);
+  p.style.padding = `${3 * S}px ${3.5 * S}px ${3.5 * S}px`;
+  return p;
+}
+function drawCursor(x, y) {
+  const c = el('cursor', x, y, 0, 0);
+  const s = 9 * S;
+  c.innerHTML = `<svg width="${s}" height="${s * 1.4}" viewBox="0 0 10 14"><path d="M0 0 L0 11 L3 8.4 L5.2 13 L7 12.2 L4.9 7.7 L8.6 7.7 Z" fill="#f4ead2" stroke="#2a2016" stroke-width=".9"/></svg>`;
+}
+const popBoxes = [];
+const NOTES = { crescent: '', gem: '', eye: '', move: '' };
+if (hover && hover.kind === 'party') {
+  // One popup for every party buff, left of the crescent, its top just under the plate.
+  const w = 132 * S;
+  const LEFT_GROUPS = ['crescent', 'composite', 'chips', 'tags'];
+  const crescentLeft = Math.min(...placedBoxes.filter(b => LEFT_GROUPS.includes(b.group)).map(b => b.box[0]));
+  const p = popup(crescentLeft - 5 * S - w, LEDGER.y + LEDGER.h + 6 * S, w);
+  const hd = div('hd', p); hd.textContent = 'Party spells'; hd.style.fontSize = px(8.5); hd.style.marginBottom = (1.5 * S) + 'px';
+  if (VIEW === 'composite') {
+    // Both panels at today's full size above the list (Final 1's flyout), so every layer can be read.
+    const art = div('', p);
+    art.style.cssText = `display:flex;gap:${4 * S}px;margin:${1 * S}px 0 ${1.5 * S}px`;
+    for (const g of ['hero', 'skull']) {
+      const keys = compositeKeys(g);
+      if (!keys.length) continue;
+      const box = div('surface', art);
+      box.style.width = box.style.height = (52 * S) + 'px';
+      const pb = panel128(g, keys);
+      pb.style.transform = `scale(${52 * S / 128})`;
+      box.appendChild(pb);
+    }
+  }
+  for (const g of GROUPS) {
+    const ids = Object.keys(PB).filter(id => PB[id].group === g.id && DATA.party[id]);
+    const fl = g.id === 'battle' ? folded : [];
+    if (!ids.length && !fl.length) continue;
+    const gh = div('grp', p); gh.textContent = g.name;
+    gh.style.fontSize = px(6.2); gh.style.margin = `${2 * S}px 0 ${1 * S}px`;
+    for (const id of ids) row(p, PB[id], DATA.party[id], { hot: id === hover.id, note: NOTES[PB[id].place] });
+    for (const [id, secs] of fl) row(p, CB[id], secs, { note: ` (all ${PARTY})` });
+  }
+  const h = crescentEls.find(c => c.id === hover.id);
+  if (h) drawCursor(h.x + CRES_D * .1, h.y + CRES_D * .12);
+  popBoxes.push(p);
+}
+if (hover && hover.kind === 'member') {
+  const col = beadCols.find(c => c.m === hover.index);
+  if (col) {
+    const w = 124 * S;
+    const x = Math.min(W - w - 6 * S, Math.max(6 * S, memberX(col.m) - w / 2));
+    const p = popup(x, null, w);
+    p.style.bottom = (H - FRAME_TOP + 7 * S) + 'px';
+    const hd = div('hd', p); hd.style.fontSize = px(8.5);
+    const [nm, cls] = MEMBERS[hover.index];
+    hd.innerHTML = `${nm}, ${cls} <small style="font-size:${6.2 * S}px">· ${col.list.length + folded.length} effects</small>`;
+    const rule = div('rule', p); rule.style.margin = `${1.5 * S}px 0 ${1.2 * S}px`;
+    col.list.forEach(([id, secs], j) => row(p, CB[id], secs, { round: true, src: CB[id].potion ? 'potion' : '',
+      after: col.list.length > CAP && j === col.shownCount }));
+    for (const [id, secs] of folded) row(p, CB[id], secs, { round: true, src: 'whole party', after: true });
+    const last = col.beads[col.beads.length - 1];
+    drawCursor(last.x + 3 * S, last.y + 3.2 * S);
+    popBoxes.push(p);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Today's footprint and the overlap check
+// ---------------------------------------------------------------------------------------------------------------
+{
+  const sb = S;                       // top bar scale group: 298 x 26 units
+  const sp = W / 965;                 // the buff panels and movement icons scale with width (reference_width 965)
+  audit.today.push(['Top bar (gold, food, five commands)', [0, 0, 298 * sb, 26 * sb]]);
+  const src = st.data.party;
+  const any = (ids) => Object.keys(src).some(id => ids.includes(id));
+  const heroIds = ['res_fire', 'res_air', 'res_water', 'res_earth', 'res_mind', 'res_body', 'shield', 'heroism', 'haste', 'immolation', 'glamour'];
+  const skullIds = ['torch', 'wizard', 'feather', 'detect', 'stoneskin', 'dog', 'pfm'];
+  const panelX = 3 * sb, panelY = 26 * sb + 6 * sb, panel = 60 * sp;
+  if (any(heroIds)) audit.today.push(['Armour-doll panel', [panelX, panelY, panel, panel]]);
+  if (any(skullIds)) audit.today.push(['Skull panel', [panelX + panel + 7 * sp, panelY, panel, panel]]);
+  let mx = panelX + 2 * panel + 14 * sp;
+  for (const id of ['fly', 'levitate', 'waterwalk']) {
+    if (!src[id]) continue;
+    const m = 48 * sp;
+    audit.today.push([PB[id].name + ' indicator', [mx, panelY + (panel - m) / 2, m, m]]);
+    mx += m + 4 * sp;
+  }
+}
+const todayArea = audit.today.reduce((a, [, r]) => a + r[2] * r[3], 0);
+const mineArea = audit.mine.reduce((a, [, v]) => a + v, 0);
+// The HUD neighbours that stay where they are today (measured on the 2560 x 1440 captures, in units).
+const ZOOM_D = 12 * S;
+const fixedBoxes = [
+  ['Zoom "-" button', (() => { const [x, y] = P(143, 59.4); return [x - ZOOM_D / 2, y - ZOOM_D / 2, ZOOM_D, ZOOM_D]; })()],
+  ['Zoom "+" button', (() => { const [x, y] = P(37, 59.4); return [x - ZOOM_D / 2, y - ZOOM_D / 2, ZOOM_D, ZOOM_D]; })()],
+  ['Combat log / formation / followers tabs', [W - 58 * S, 148 * S, 58 * S, 25 * S]],
+  ['Party frame', [W / 2 - (23 + 40 * PARTY + 38) * S, FRAME_TOP, (46 + 80 * PARTY + 76) * S, 104 * S]],
+];
+function overlap(a, b) { return a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]; }
+function gap(a, b) {
+  const dx = Math.max(0, b[0] - (a[0] + a[2]), a[0] - (b[0] + b[2]));
+  const dy = Math.max(0, b[1] - (a[1] + a[3]), a[1] - (b[1] + b[3]));
+  return Math.hypot(dx, dy);
+}
+// Round elements are checked as circles against each other (their boxes' corners may touch).
+const ROUND = new Set(['studs', 'crescent', 'eye', 'gems', 'composite', 'chips']);
+function collide(a, b) {
+  if (ROUND.has(a.group) && ROUND.has(b.group)) {
+    const ra = a.box[2] / 2, rb = b.box[2] / 2;
+    return Math.hypot(a.box[0] + ra - b.box[0] - rb, a.box[1] + ra - b.box[1] - rb) < ra + rb;
+  }
+  return overlap(a.box, b.box);
+}
+const collisions = [];
+for (let i = 0; i < placedBoxes.length; i++) {
+  const a = placedBoxes[i];
+  if (a.box[0] < 0 || a.box[1] < 0 || a.box[0] + a.box[2] > W || a.box[1] + a.box[3] > H) collisions.push(`${a.name}: off screen`);
+  for (let j = i + 1; j < placedBoxes.length; j++) {
+    const b = placedBoxes[j];
+    if (a.group === b.group && a.group !== 'tags') continue;
+    // A time tag is a badge on its own element's corner; it may only touch that one.
+    if (a.name === b.name + ' time' || b.name === a.name + ' time') continue;
+    if (collide(a, b)) collisions.push(`${a.name} x ${b.name}`);
+  }
+  for (const [n, f] of fixedBoxes) if (!ROUND.has(a.group) ? overlap(a.box, f) : (() => {
+    const r = a.box[2] / 2, fr = f[2] / 2;
+    return f[2] === ZOOM_D ? Math.hypot(a.box[0] + r - f[0] - fr, a.box[1] + r - f[1] - fr) < r + fr : overlap(a.box, f);
+  })()) collisions.push(`${a.name} x ${n}`);
+}
+const ledgerBox = [LEDGER.x, LEDGER.y, LEDGER.w, LEDGER.h];
+const underPlate = placedBoxes.filter(b => b.group !== 'ledger' && b.group !== 'move' && b.group !== 'tags')
+  .map(b => gap(ledgerBox, b.box));
+const report = { W, H, PARTY, state: STATE, todayArea: Math.round(todayArea), mineArea: Math.round(mineArea),
+  freed: Math.round(todayArea - mineArea), view: VIEW, crescent: VIEW === 'crescent' ? crescentShown.length : 0,
+  closestToPlatePx: underPlate.length ? Math.round(Math.min(...underPlate) * 10) / 10 : null,
+  collisions, popups: [] };
+const pre = document.createElement('pre'); pre.id = 'audit'; pre.style.display = 'none';
+document.body.appendChild(pre);
+function writeReport() {
+  report.popups = popBoxes.map(p => { const r = [p.offsetLeft, p.offsetTop, p.offsetWidth, p.offsetHeight];
+    const hits = placedBoxes.filter(b => overlap(r, b.box)).map(b => b.name);
+    return { box: r, inside: r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= W && r[1] + r[3] <= H, covers: hits }; });
+  pre.textContent = JSON.stringify(report);
+}
+writeReport();
+document.fonts && document.fonts.ready.then(writeReport);
+
+if (GHOST) {
+  for (const [n, r] of audit.today) {
+    const g = el('ghost', r[0], r[1], r[2], r[3]);
+    const s = document.createElement('span'); s.innerHTML = `${n}<br>${Math.round(r[2])}×${Math.round(r[3])}`; g.appendChild(s);
+  }
+  for (const b of placedBoxes) el('mine', b.box[0] - 2, b.box[1] - 2, b.box[2] + 4, b.box[3] + 4);
+  const k = (v) => (v / 1000).toFixed(1) + 'k';
+  const lg = el('legend', 40 * S, 95 * S, null, null);
+  lg.innerHTML = `<b>Red, today (${STATE}):</b> ${k(todayArea)} px² of HUD over the 3D view, all in the top left<br>` +
+    `<b>Final 3 (${VIEW}):</b> ${k(mineArea)} px² (ledger widening, five studs, ${VIEW === 'composite' ? 'two panel medallions' : 'medallions, gems, eye'}, movement icons)<br>` +
+    `<b>Freed:</b> ${k(todayArea - mineArea)} px² (${Math.round((todayArea - mineArea) / todayArea * 100)} %)<br>` +
+    `<span style="color:#aaa">Personal beads sit inside the party frame and cost the 3D view nothing.</span>`;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Viewer chrome: buttons, description, fit to window
+// ---------------------------------------------------------------------------------------------------------------
+{
+  const b = document.getElementById('buttons');
+  const t = document.createElement('span'); t.className = 'title'; t.textContent = 'Final 3 · Around the minimap'; b.appendChild(t);
+  const cur = { state: STATE, party: VIEW, personal: PERSONAL, w: W, members: PARTY === 5 ? 1 : PARTY, ghost: GHOST ? '1' : '0' };
+  const link = (label, params, on) => {
+    const a = document.createElement('a'); a.textContent = label; a.className = on ? 'on' : '';
+    a.href = '?' + new URLSearchParams({ ...cur, ...params }).toString(); b.appendChild(a);
+  };
+  const sep = () => { const s = document.createElement('span'); s.className = 'sep'; b.appendChild(s); };
+  for (const [id, s] of Object.entries(STATES)) link(s.label, { state: id }, id === STATE);
+  sep();
+  link('party: crescent', { party: 'crescent' }, VIEW === 'crescent');
+  link('party: composite', { party: 'composite' }, VIEW === 'composite');
+  sep();
+  link('members: star', { personal: 'star' }, PERSONAL === 'star');
+  link('members: beads', { personal: 'beads' }, PERSONAL === 'beads');
+  sep();
+  link('2560×1440 · 5', { w: 2560 }, W === 2560);
+  link('1600×900 · 1', { w: 1600, members: 1 }, W === 1600 && PARTY === 1);
+  link('1600×900 · 2', { w: 1600, members: 2 }, W === 1600 && PARTY === 2);
+  sep();
+  link(GHOST ? 'hide today' : 'today\'s footprint', { ghost: GHOST ? '0' : '1' }, GHOST);
+  const full = document.createElement('a'); full.textContent = 'full size';
+  full.href = '?' + new URLSearchParams({ ...cur, capture: '1' }).toString(); full.target = '_blank'; b.appendChild(full);
+  document.getElementById('desc').textContent = VIEW === 'composite' ? (COMPOSITE_DESC[STATE] || st.desc) : st.desc;
+}
+function fit() {
+  const view = document.getElementById('view');
+  const k = CAPTURE ? 1 : Math.min(view.clientWidth / W, view.clientHeight / H);
+  stage.style.transform = `scale(${k})`;
+  stage.style.left = CAPTURE ? '0px' : Math.max(0, (view.clientWidth - W * k) / 2) + 'px';
+}
+window.addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>

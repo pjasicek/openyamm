@@ -1,0 +1,352 @@
+# Kore baseline, lane W: the two outdoor maps as buildable ground (2026-12-04; revision 2, K-11; revision 3, K-33).
+# The Rind is no longer an outdoor map: it is the arrival map kr_rind.blv, in dungeons.yml (R00).
+# What breaks outdoors and where ambushes wait is in breakables.yml (`first`, `last`).
+#
+# The source for the generated tables in outdoor.md (`python3 tools/build_docs.py`). Read outdoor.md for the reasons.
+# Cells [x, y]: x east, y south, 512 units each, on the 180-cell ODM v2 grid (K-33; Hesper's maps and kore_data.py's
+# concept tables are 160). A cell's map units: x = (cell_x - 90) * 512, y = (90 - cell_y) * 512.
+# Heights are map units above 0 (stored in steps of 32, at most 8,160).
+
+format:
+  side: 180
+  cell: 512
+  walk: [23.5, 156.5]        # the engine stops the party at +/-34,048 units: the map's map_navigation row, written by
+                             # hand (Studio's own grid gives 23,143 x 180 / 128 = 32,544 for side 180; slice 0, P14)
+  wall_line: [27.5, 152.5]   # Kore's closing walls stand here, four cells inside the engine's stop
+  height_step: 32
+  height_max: 8160
+  default_far_clip: 16192    # game/outdoor/OutdoorGameView.cpp:328, times the map's view_distance
+
+speeds:                      # units per real second (game/outdoor/OutdoorMovementDriver.h:70, game/party/WorldSpells.cpp)
+  walk: 384
+  run: 768
+  fleet_foot_master: 1152          # +50 %
+  fleet_foot_master_calm: 1248     # +62.5 % while no hostile is near
+  fleet_foot_grandmaster_calm: 1488
+  game_minutes_per_real_second: 0.5
+
+travel:
+  detour: 1.2                # walked distance over the straight line
+  max_cells_to_halt: 34      # straight line: no site of a deck is farther than this from a halt (K-33: the Sire, 33.9)
+  cradle_max_cells: 3        # a Cradle and a type bed stand this close to their halt
+  handcar: "A click on a halt's handcar opens the game's choice box with the other halts of the deck that are lit, in the loop's order (lane S, progression.md 4.2). The party is moved at once (evt.MoveToMap with no map name: no reload). A ride costs 10 game minutes. No bank has to be shut."
+  lighting_a_halt: "A halt is lit for good when the party first comes within 768 of its platform's middle (the map's 1 s poll; QBit 121130 + N, N the halt's bed number 1 to 14)."
+  beds: "One Cradle beside every halt, fourteen in all, numbered 1 to 14 in lane S's order (`bed`). Five halts also have a type bed (`typebed`, lane S's 1 to 5; 4 and 5 belong to the optional dungeons, K-5)."
+  way_home: "The gate ring in the Dock (on kr_rind.blv: position 0, -13,312, -352, facing east over the Limb; also the Rind's Web beacon and death point) and the two beacon lamps are things to click; each opens lane S's way-home box. A beacon lamp is lit when the party first reaches its deck (QBits 121054, 121055)."
+  map_size: "Both decks are on a 180-cell grid (K-33, which replaces K-17's 160). The loader and Studio take any even side from 32 to 256 (game/outdoor/OutdoorMapData.cpp:122, openyamm-studio/core/OutdoorGrid.cpp:56), but no 180 map has ever been built: every map is 128 or 160 and the tests cover 160 only (tests/OutdoorMapV2Tests.cpp). Slice 0 builds, bakes and loads a 180 proof field first (SLICE_0.md P14). A 180 deck's walkable square is 133 cells and 125 lie between its walls: 1.42 times the ground of a 160 deck (105) and 1.93 times that of an MM6 to MM8 map (90 cells walkable). The layout of both decks was scaled by 62.5 / 52.5 about the middle; built things kept their size (CHANGES.md, revision 3)."
+
+qbits:                       # lane S's numbers (systems/directives.yml, systems/REVIEW.md)
+  year_turned: 121060        # `until_qbit` of every held map's weather entry; the sky themes' `when_qbit`
+  regard_ended: 121061       # set by the Lamplighter's kill hook (lane C); the Regard's loop and D13's flare loop stop
+  beacons_lit: [121054, 121055]
+  halts_lit: "121131 to 121144 (121130 + the halt's bed number)"
+  banks_shut: "121151 to 121172 (each bank site's `qbit`)"
+  leaks_plugged: "121401 to 121408 (on kr_rind.blv now: dungeons.yml R00, breakables.yml)"
+  lanes_stopped: "121411 to 121416 (each sensor post's `qbit`)"
+
+budget:
+  trees_per_map: 1500               # MM8 Murmurwoods runs 1,480 tree models
+  tree_lod0_triangles: 3000
+  trees_in_view: 500
+  grass_tufts_per_map: 115000       # the grass system's own ceiling on a 128-cell map; measured again at 180 (SLICE_0.md P14)
+  vegetation_gpu_ms: 1.2            # trees 0.8 (Murmurwoods) + meadow 0.2 (Xeen X1) + grain 0.2, at 1600 x 900 on the reference card
+  hedge_faces: 2400
+  view_distance: {first: 5, last: 5}   # K-37 (amends K-36's 4): 158 cells, far clip 80,960, haze from about 44,500
+
+maps:
+  first:
+    name: Firstleaf
+    stem: kr_firstleaf.odm
+    hold_time: "08:30"
+    after_ending: "the clock runs: day and night. The Lantern cannot move the lamp; it turns it down in its dock at dusk and up at dawn. The light keeps its direction (east)"
+    datum: 1024
+    heights:
+      valley_floor: "1,024; the Sluice's water 992; the Lilymere 992"
+      lawns_and_meads: "1,024 to 1,280"
+      orchards_and_rows: "1,152 to 1,408, rising to the north wall"
+      first_tree_hill: "2,560 at the top, radius 10.5 cells"
+      first_tree: "trunk 2,048 across and 4,096 tall, crown to 6,400 over the hilltop (a GLB structure)"
+      arrival_terrace: "2,816: a shelf 3.5 cells deep on the west wall (its edge on cell 31, a waist-high balustrade 0.7 cell before the arrival), with a ramp 4 cells wide falling 1,792 over 12 cells (16 degrees) east off its face from cells 74 to 78, north of the arrival (lane O, 2026-12-05, change O4: view first_v1_arrival looks over the balustrade close and low in the frame into the valley)"
+      aviary_cliff: 1792
+      hull_wall_top: 5120
+      beyond: "terrain behind each wall lies 32 under that wall's top to the grid's edge (5,088 behind the 4,096 walls, 4,064 behind the Season Lock wall); the first two nodes behind a wall's face keep the land in front of it (lane O, 2026-12-05: land above a wall's top shows over it from across the deck)"
+    zones:
+      - {name: Arrival Terrace, polygon: [[27.5, 68.5], [31, 68.5], [31, 90], [27.5, 90]], z: "2,816", ground: "alloy flagstones, moss",
+         note: "The lift door, a beacon lamp, the first halt with its Cradle and the seed canister, a dew basin. Quiet. The whole valley in view."}
+      - {name: West Lawns, polygon: [[39, 59], [65, 59], [65, 109], [39, 109]], z: "1,024 to 1,152", ground: "clover lawn, flower meadow",
+         note: "The first open ground. Bloomstags, the first decanting bank."}
+      - {name: Nursery Rows, polygon: [[29.5, 28.5], [62.5, 28.5], [62.5, 58], [29.5, 58]], z: "1,152 to 1,408", ground: "moss, loam, rows",
+         note: "Sapling rows two cells apart and three glasshouses; the Glasshouse dungeon is the largest."}
+      - {name: The First Tree, polygon: [[79.5, 62.5], [100.5, 62.5], [100.5, 84], [79.5, 84]], z: "1,280 to 2,560", ground: "moss, root, flower meadow",
+         note: "The Tree and Heartwood's door between two roots, facing south."}
+      - {name: North meads and the aqueduct, polygon: [[62.5, 28.5], [104.5, 28.5], [104.5, 61.5], [62.5, 61.5]], z: "1,088 to 1,408", ground: "flower meadow, river gravel",
+         note: "The Sluice's upper course from the foot of its fall. Decanting banks 2 and 3."}
+      - {name: Blossom Orchards, polygon: [[104.5, 28.5], [150.5, 28.5], [150.5, 64], [106.5, 61.5]], z: "1,152 to 1,408", ground: "petal carpet, orchard grass",
+         note: "Trees on a 2.5-cell grid. The Apiary's three comb spires, 3,584 tall. Eight hung hives, 512 over the ground."}
+      - {name: River Meads, polygon: [[65, 92.5], [114, 92.5], [111.5, 116], [65, 116]], z: "1,024 to 1,088", ground: "flower meadow, river gravel, mud bank",
+         note: "The herd road (68.5, 99.5) to (85, 104.5) to (104.5, 106.5). Round (83, 104.5) a square of 8 by 8 cells is flat within 32 and has no tree within 1,024 of the road: the White Hart's ground. Three river pools for koi."}
+      - {name: The Lilymere, polygon: [[111.5, 109], [145, 109], [145, 141], [111.5, 141]], z: "water 992, bed 896 to 960", ground: "shallows, mud bank",
+         note: "Shallow everywhere: the party wades. The Islandback grazes it."}
+      - {name: Aviary cliff, polygon: [[137.5, 116], [150.5, 116], [150.5, 130.5], [137.5, 130.5]], z: "1,792", ground: "moss, flagstones",
+         note: "A bluff over the lake with the Aviary's dome, 5,120 across. Sealed until D07 is built."}
+      - {name: Lock Approach, polygon: [[134, 75.5], [152, 75.5], [152, 104.5], [134, 104.5]], z: "1,024", ground: "clover lawn, flagstones",
+         note: "A paved forecourt in the Season Lock wall's shadow. The river leaves through the Lock's sluice."}
+      - {name: The Parterre, polygon: [[62.5, 120], [84, 120], [84, 141], [62.5, 141]], z: "1,088", ground: "hedge, gravel walks",
+         note: "A hedge maze 9,216 across (18 cells; it kept its size in K-33, so a gravel walk 1.5 to 2 cells wide runs round it inside the zone): four rings and four spokes. Hedges 384 tall, walks 768 wide. A dew basin and a chest in the middle."}
+      - {name: The Fall, polygon: [[35, 125.5], [49.5, 125.5], [49.5, 140], [35, 140]], z: "1,024", ground: "frost grass, snow",
+         note: "A frozen circle 7 cells in radius under a broken sky panel. A column of falling snow. A canister."}
+    edges:
+      - {side: West, closure: "Hull wall of alloy panels (a wall structure in 6-cell modules), with the Arrival Terrace shelf on it between cells 68.5 and 90",
+         line: "x 27.5", height: "4,096 over the valley floor (top at 5,120)",
+         beyond: "Terrain behind the wall 32 under its top (5,088) to the grid's edge. Lower than the wall's top, it is never in view from the ground or the terrace",
+         seen: "A white wall with a rib every eight cells, moss on its lower third, the terrace's balustrade"}
+      - {side: North, closure: "Hull wall; the aqueduct's mouth 1,536 up it at cell 68.5, the Sluice falling from it",
+         line: "y 27.5", height: "4,096 (top at 5,120)",
+         beyond: "As west",
+         seen: "The wall behind the Nursery Rows and the orchards, the waterfall, mist at its foot"}
+      - {side: East, closure: "The Season Lock wall: a lower, thicker hull wall with the Lock's gate (4 cells wide, 2,048 tall) at cell 90 and the river's sluice beside it",
+         line: "x 152.5", height: "3,072 (top at 4,096)",
+         beyond: "As west. Lastleaf is another map: nothing of it is drawn",
+         seen: "The wall in its own shadow, the shut gate, the lamp on its rail directly above"}
+      - {side: South, closure: "Hull wall, unbroken",
+         line: "y 152.5", height: "4,096 (top at 5,120)",
+         beyond: "As west",
+         seen: "The wall behind the Parterre and the lake. The broken sky panel is above the Fall, in the sky, not in the wall"}
+    edge_from_high_ground: "The highest ground is the Arrival Terrace (2,816) and the hilltop (2,560). Both are more than 2,000 under the lowest wall top, so no one sees over a wall. Above the walls the sky's horizon ring paints the hull ribs rising into the vault."
+    sites:
+      - {id: lift, kind: gate, cell: [30, 78], name: Lift door from the Lock}
+      - {id: d04, kind: dungeon, cell: [45, 40], name: D04 The Glasshouse}
+      - {id: d05, kind: dungeon, cell: [128, 42.5], name: D05 The Apiary}
+      - {id: d06, kind: dungeon, cell: [90, 73.5], name: D06 Heartwood}
+      - {id: d07, kind: dungeon, cell: [145, 123.5], name: D07 The Aviary}
+      - {id: lock, kind: gate, cell: [152.5, 90], name: The Season Lock, in_wall: true}
+      - {id: islandback, kind: boss, cell: [123.5, 131.5], name: The Islandback}
+      - {id: hart, kind: boss, cell: [83, 104.5], name: The White Hart}
+      - {id: parterre, kind: mark, cell: [73.5, 130.5], name: The Parterre's middle}
+      - {id: fall, kind: mark, cell: [42.5, 133], name: The Fall}
+      - {id: aqueduct, kind: mark, cell: [68.5, 29], name: The Sluice's fall}
+      - {id: h_terrace, kind: halt, cell: [28.9, 81.4], name: Terrace halt}
+      - {id: h_glass, kind: halt, cell: [47, 45], name: Glasshouse halt}
+      - {id: h_apiary, kind: halt, cell: [123.5, 47], name: Apiary halt}
+      - {id: h_lock, kind: halt, cell: [147, 87.5], name: Lock halt}
+      - {id: h_lake, kind: halt, cell: [130.5, 109], name: Lakeside halt}
+      - {id: h_tree, kind: halt, cell: [87.5, 85], name: Tree halt}
+      - {id: h_parterre, kind: halt, cell: [64, 118.5], name: Parterre halt}
+      - {id: c1, kind: cradle, cell: [29.5, 84.25], name: Cradle 1, order: 1, bed: 1}
+      - {id: c2, kind: cradle, cell: [48, 47], name: Cradle 2, order: 2, bed: 2}
+      - {id: c3, kind: cradle, cell: [88.5, 87], name: Cradle 3, order: 3, bed: 3}
+      - {id: c4, kind: cradle, cell: [124.5, 49], name: Cradle 4, order: 4, bed: 4}
+      - {id: c5, kind: cradle, cell: [146, 89.5], name: Cradle 5, order: 5, bed: 5}
+      - {id: c6, kind: cradle, cell: [131.5, 111], name: Cradle 6, order: 6, bed: 6}
+      - {id: c7, kind: cradle, cell: [65, 120.5], name: Cradle 7, order: 7, bed: 7}
+      - {id: t1, kind: typebed, cell: [49, 45], name: Type bed 1 (Mantis), halt: h_glass}
+      - {id: t2, kind: typebed, cell: [121.5, 46], name: Type bed 2 (Queen), halt: h_apiary}
+      - {id: t4, kind: typebed, cell: [129.5, 111], name: Type bed 4 (Phoenix; with D07), halt: h_lake}
+      - {id: seedcan, kind: canister, cell: [28.25, 85.75], name: Seed canister (a chest)}
+      - {id: beacon, kind: beacon, cell: [28.75, 75.6], name: Beacon lamp (Arrival Terrace)}
+      - {id: b1, kind: bank, cell: [42.5, 64], name: Decanting bank 1, qbit: 121151}
+      - {id: b2, kind: bank, cell: [71, 35], name: Decanting bank 2, qbit: 121152}
+      - {id: b3, kind: bank, cell: [95, 42.5], name: Decanting bank 3, qbit: 121153}
+      - {id: b4, kind: bank, cell: [114, 68.5], name: Decanting bank 4, qbit: 121154}
+      - {id: b5, kind: bank, cell: [142.5, 71], name: Decanting bank 5, qbit: 121155}
+      - {id: b6, kind: bank, cell: [128, 95], name: Decanting bank 6, qbit: 121156}
+      - {id: b7, kind: bank, cell: [102, 123.5], name: Decanting bank 7, qbit: 121157}
+      - {id: b8, kind: bank, cell: [83, 111.5], name: Decanting bank 8, qbit: 121158}
+      - {id: b9, kind: bank, cell: [56.5, 125.5], name: Decanting bank 9, qbit: 121159}
+      - {id: b10, kind: bank, cell: [52, 95], name: Decanting bank 10, qbit: 121160}
+    legs:
+      - {from: lift, to: d04}
+      - {from: lift, to: d06}
+      - {from: d04, to: d06}
+      - {from: d06, to: d05}
+      - {from: d05, to: lock}
+      - {from: d06, to: lock}
+      - {from: lock, to: d07}
+      - {from: lift, to: lock, note: "the longest walk on the deck; the handcar makes it one click"}
+      - {from: h_parterre, to: fall}
+    monorail: "A single rail on pylons 768 tall, one every two cells, from decoration models (pylons collide as cylinders; the beam is out of reach). It joins the seven halts in a loop. A halt is a platform 1,536 by 1,024 at ground level with a canopy, a signal lamp and one handcar."
+    water:
+      - {name: The Sluice, kind: water, depth: shallow, level: 992, width_cells: 3, line: [[68.5, 28], [66, 42.5], [61.5, 56.5], [66, 75.5], [75.5, 90], [92.5, 98.5], [106.5, 104.5], [117.5, 115]], note: "wade anywhere; four gravel fords marked for the eye"}
+      - {name: Lock stream, kind: water, depth: shallow, level: 992, width_cells: 2, line: [[140, 117.5], [147, 106.5], [152, 92.5]]}
+      - {name: The Lilymere, kind: water, depth: shallow, level: 992, polygon: [[111.5, 114], [128, 109], [142.5, 116], [145, 130.5], [130.5, 141], [114, 136.5]], at: [128, 125.5], radius: 6080}
+      - {name: River pools, kind: water, depth: shallow, level: 992, count: 3, at: [[75.5, 90], [92.5, 98.5], [106.5, 104.5]], radius: 1024, note: "the Sluice widened to 4 cells; one koi serpent each"}
+      - {name: The aqueduct's fall, kind: waterfall, at: [68.5, 28], drop: 1536}
+    herd_road: [[68.5, 99.5], [85, 104.5], [104.5, 106.5]]
+    arrivals:
+      - {name: "Web beacon and death point: the Arrival Terrace", cell: [30, 79], position: [-30720, 5632, 2816], facing: east, note: "lit on first reaching Firstleaf (QBit 121054); death point of Firstleaf and D04 to D07 (the arrival map and D01 to D03 use the Dock; Lastleaf has its own, K-20)"}
+    mist:
+      layers:
+        - {name: river mist, base: 1024, thins_over: 160, colour: [236, 244, 240], visibility: 7000}
+      volumes:
+        - {name: foot of the fall, at: [68.5, 30], size: [1500, 1500, 900], colour: [240, 248, 250], visibility: 1400}
+        - {name: the Fall's cold air, at: [42.5, 133], size: [3000, 3000, 1200], colour: [226, 238, 250], visibility: 1800}
+        - {name: Lilymere, at: [128, 125.5], size: [5000, 4500, 400], colour: [232, 244, 240], visibility: 3000}
+    weather: {always: ash, ash_look: kr_petals, peak: 0.35, note: "petal fall every day (pale pink discs, slow, swaying); no sunshower before the ending: W-4 found that an `always` entry rolls no rain (game/outdoor/WeatherModel.cpp), lane O 2026-12-05"}
+    weather_after_ending: {rain: 25, note: "no petals; rain on 25 days in 100 with the weather's own storms and lightning"}
+    sky:
+      preset: kr_first_morning
+      look: "pale blue vault, panel seams and one broken panel as a painted layer that does not move, hull ribs as the horizon ring"
+      lamp: "the sky's sun disc, 2.4 degrees across, pinned by `sun_direction` due east at 40 degrees. One lamp for both decks: it hangs over the Season Lock wall above the gate (cell 90), in its dock at the end of the Sun Rail, which runs south along the wall's top from the tower (dungeons.yml D13, D14). Morning here, late afternoon on Lastleaf"
+      after_ending: "theme kr_first_summer by `when_qbit`: deeper blue by day, clear panels and stars by night; `sun_direction` stays pinned"
+    lighting:
+      bake: {sun_azimuth: "due east", sun_elevation: 40, sun_energy: 2.6, sky_energy: 0.35}
+      held_weights: "at 08:30 the baked sun weighs 0.80 and the sky fill 0.83 (game/outdoor/OutdoorSunlight.h)"
+      wall_shadows: "the 3,072 Season Lock wall throws a shadow 3,660 long (7 cells) over the Lock Approach; every other wall faces the lamp or lies along it"
+    vegetation:
+      grass: "three flower-meadow families, clover (short), frost grass at the Fall, reeds on the banks; none on walks, fords, flagstones or under hedges. Rows in the Nursery by the per-cell density mask."
+      trees:
+        - {where: Blossom Orchards, kind: blossom tree, count: 241, model: "new: a broadleaf skeleton with a pink and white leaf atlas", note: "2.5-cell grid, rows broken where the Apiary stands"}
+        - {where: Nursery Rows, kind: sapling, count: 85, model: "the same skeleton at a third of its height"}
+        - {where: West Lawns, kind: broadleaf, count: 57, model: "existing engine broadleaf (MM6 New Sorpigal set)"}
+        - {where: River Meads and banks, kind: willow, count: 71, model: "new: one skeleton from build_tree.py", note: "on the banks only; none within 2 cells of the herd road. A line: grows with the river's length (x 1.19)"}
+        - {where: Lock Approach, kind: cypress avenue, count: 29, model: "new: conifer_build.py", note: "a line: grows with its length (x 1.19)"}
+        - {where: The Parterre, kind: cypress, count: 40, model: "as above", note: "the maze kept its size (K-33)"}
+        - {where: Lilymere shore and Aviary cliff, kind: broadleaf, count: 48, model: "existing", note: "along the shore: grows with its length (x 1.19)"}
+        - {where: scattered, kind: broadleaf, count: 113, model: "existing"}
+      hedges: "The Parterre: about 160 hedge walls 512 long, 256 thick and 384 tall (wall structures with a leaf texture, its top edge cut by alpha); the maze kept its size in K-33. Nursery hedgerows: 48 more (40 at 160; the rows grew with the zone). About 2,100 faces."
+
+  last:
+    name: Lastleaf
+    stem: kr_lastleaf.odm
+    hold_time: "17:00"
+    after_ending: "the clock runs: day and night. The lamp is turned down in its dock at dusk and up at dawn; its light keeps its direction (west). First snow falls"
+    datum: 1024
+    heights:
+      gold_fields: "1,056 to 1,120, nearly flat"
+      sunken_terraces: "five paddy steps from 1,152 down to 896"
+      fallow: "1,088, ploughed ridges 32 high"
+      russetwood: "1,152 to 1,536, rolling; the Sire's hollow 1,024"
+      granary_plinth: "1,280; silos 1,536 across and 4,096 tall"
+      midden: "mounds to 1,792"
+      combine: "a GLB structure 6,144 long, 3,072 wide and 3,584 tall at the east end of its swath"
+      sun_rail_tower: "a tower 1,792 square on the west wall, rising past the wall top"
+      hull_wall_top: 5120
+      beyond: "terrain behind each wall lies 32 under that wall's top to the grid's edge (5,088 behind the 4,096 walls, 4,064 behind the Season Lock wall; lane O, 2026-12-05)"
+    zones:
+      - {name: Lock Forecourt, polygon: [[27.5, 64], [37.5, 64], [37.5, 102], [27.5, 102]], z: "1,024", ground: "flagstones, orchard grass",
+         note: "The Season Lock's east gate, the Sun Rail tower's door, the first halt with its Cradle, a beacon lamp. Quiet. In the wall's shadow. Lane C's placement.yml calls it Season Lock gate."}
+      - {name: Sunken Terraces, polygon: [[30.5, 30.5], [66, 30.5], [68.5, 64], [33, 66]], z: "896 to 1,152", ground: "paddy shallows, mud, dikes",
+         note: "Lotus paddies on five steps. The cisterns' stair in the third dike."}
+      - {name: The Fallow, polygon: [[73.5, 30.5], [114, 30.5], [114, 61.5], [73.5, 61.5]], z: "1,088", ground: "ploughed earth, stubble",
+         note: "Bare ground the Tillers keep turning. Gleaners."}
+      - {name: The Granary, polygon: [[120, 34.5], [136, 34.5], [136, 50.5], [120, 50.5]], z: "1,280", ground: "tiled plinth, seed drifts",
+         note: "Seven silos in a ring 16 cells across: the plinth and the ring kept their size in K-33."}
+      - {name: Gold Fields, polygon: [[42.5, 68.5], [125.5, 66], [128, 109], [45, 111.5]], z: "1,056 to 1,120", ground: "standing grain, stubble in the swath",
+         note: "Grain 128 tall, under the party's eye. The mown swath is 4 cells wide from the Lock road to the Combine. Tiller lanes, sensor posts, the Regard."}
+      - {name: The Midden, polygon: [[130.5, 59], [152, 59], [152, 97], [133, 99.5]], z: "1,152 to 1,792", ground: "compost, mud",
+         note: "Steaming mounds, leachate pools, the Rot's hatch."}
+      - {name: Tiller Yard, polygon: [[133, 111.5], [152, 111.5], [152, 145], [137.5, 145]], z: "1,024", ground: "alloy plate, ploughed earth",
+         note: "Parking bays 2 cells wide in three rows. Between the rows a clear floor of 10 by 8 cells (5,120 by 4,096) round (142.5, 128): Old Share's ground; the floor, the bays and the hulks kept their size in K-33. Eight dead hulks in the bays, solid, 512 by 768 and 448 tall. Six parked Tillers in the north row."}
+      - {name: The Russetwood, polygon: [[35, 116], [128, 114], [137.5, 152], [30.5, 152]], z: "1,024 to 1,536", ground: "red and gold leaf litter",
+         note: "One tree to 3.6 cells with rides 3 cells wide between blocks. The Byre's mound on its north edge. Eight seed pods hung 448 over the rides. A pond 7 cells across at (125.5, 123.5). The Sire's hollow, a clearing 12 cells across ringed by 24 trunks 256 thick, about 800 apart: the only cover from its breath."}
+    edges:
+      - {side: West, closure: "The Season Lock wall, with the gate at cell 90 and the Sun Rail tower built onto it at cell 68.5",
+         line: "x 27.5", height: "3,072 (top at 4,096); the tower passes 8,160",
+         beyond: "Terrain 32 under the wall's top (4,064) to the grid's edge. Firstleaf is another map: nothing of it is drawn",
+         seen: "From outside its shadow: a dark wall with the lamp's glare directly above it, the tower climbing into the sky beside the gate"}
+      - {side: North, closure: "Hull wall; the river's culvert from the Lock runs along its foot to the paddies",
+         line: "y 27.5", height: "4,096 (top at 5,120)",
+         beyond: "As west",
+         seen: "The wall in full gold light behind the paddies, the Fallow and the silos"}
+      - {side: East, closure: "Hull wall, the ship's stern: the same panels with six sealed loading doors 3 cells wide",
+         line: "x 152.5", height: "4,096 (top at 5,120)",
+         beyond: "As west",
+         seen: "The best-lit wall on the deck: it faces the lamp. Steam from the Midden in front of it"}
+      - {side: South, closure: "Hull wall behind the Russetwood",
+         line: "y 152.5", height: "4,096 (top at 5,120)",
+         beyond: "As west",
+         seen: "Mostly hidden by trees until the party is within ten cells"}
+    edge_from_high_ground: "The highest ground is the Midden's mounds (1,792). No one sees over a wall. The Sun Rail tower is entered at its foot; its top is D13, another map."
+    sites:
+      - {id: lock, kind: gate, cell: [27.5, 90], name: The Season Lock, in_wall: true}
+      - {id: d13, kind: dungeon, cell: [27.5, 68.5], name: D13 The Sun Rail, in_wall: true}
+      - {id: d09, kind: dungeon, cell: [49.5, 47], name: D09 The Sunken Terraces}
+      - {id: d12, kind: dungeon, cell: [92.5, 85], name: D12 The Threshing Hall}
+      - {id: d08, kind: dungeon, cell: [128, 42.5], name: D08 The Granary}
+      - {id: d10, kind: dungeon, cell: [142.5, 75.5], name: D10 The Rot}
+      - {id: d11, kind: dungeon, cell: [54.5, 121], name: D11 The Byre}
+      - {id: sire, kind: boss, cell: [109, 140], name: The Sire}
+      - {id: share, kind: boss, cell: [142.5, 128], name: Old Share}
+      - {id: h_lock, kind: halt, cell: [31.5, 92.5], name: Lock halt}
+      - {id: h_terraces, kind: halt, cell: [54.5, 59], name: Terraces halt}
+      - {id: h_combine, kind: halt, cell: [87.5, 78], name: Combine halt}
+      - {id: h_granary, kind: halt, cell: [121, 47], name: Granary halt}
+      - {id: h_midden, kind: halt, cell: [135, 71], name: Midden halt}
+      - {id: h_yard, kind: halt, cell: [133, 116], name: Yard halt}
+      - {id: h_russet, kind: halt, cell: [80.5, 121], name: Russetwood halt}
+      - {id: c1, kind: cradle, cell: [32.5, 94.5], name: Cradle 8, order: 1, bed: 8}
+      - {id: c2, kind: cradle, cell: [55.5, 61], name: Cradle 9, order: 2, bed: 9}
+      - {id: c3, kind: cradle, cell: [88.5, 80], name: Cradle 10, order: 3, bed: 10}
+      - {id: c4, kind: cradle, cell: [122, 49], name: Cradle 11, order: 4, bed: 11}
+      - {id: c5, kind: cradle, cell: [136, 73], name: Cradle 12, order: 5, bed: 12}
+      - {id: c6, kind: cradle, cell: [81.5, 123], name: Cradle 13, order: 6, bed: 13}
+      - {id: c7, kind: cradle, cell: [134, 118], name: Cradle 14, order: 7, bed: 14}
+      - {id: t3, kind: typebed, cell: [53.5, 61], name: Type bed 3 (Hydra), halt: h_terraces}
+      - {id: t5, kind: typebed, cell: [79.5, 123], name: Type bed 5 (Bull; with D11), halt: h_russet}
+      - {id: beacon, kind: beacon, cell: [30.5, 93.5], name: Beacon lamp (Lock halt)}
+      - {id: b1, kind: bank, cell: [47, 78], name: Decanting bank 11, qbit: 121161}
+      - {id: b2, kind: bank, cell: [66, 68.5], name: Decanting bank 12, qbit: 121162}
+      - {id: b3, kind: bank, cell: [83, 102], name: Decanting bank 13, qbit: 121163}
+      - {id: b4, kind: bank, cell: [104.5, 71], name: Decanting bank 14, qbit: 121164}
+      - {id: b5, kind: bank, cell: [121, 83], name: Decanting bank 15, qbit: 121165}
+      - {id: b6, kind: bank, cell: [102, 35], name: Decanting bank 16, qbit: 121166}
+      - {id: b7, kind: bank, cell: [80.5, 56.5], name: Decanting bank 17, qbit: 121167}
+      - {id: b8, kind: bank, cell: [49.5, 135], name: Decanting bank 18, qbit: 121168}
+      - {id: b9, kind: bank, cell: [97, 133], name: Decanting bank 19, qbit: 121169}
+      - {id: b10, kind: bank, cell: [128, 118.5], name: Decanting bank 20, qbit: 121170}
+      - {id: b11, kind: bank, cell: [145, 104.5], name: Decanting bank 21, qbit: 121171}
+      - {id: b12, kind: bank, cell: [61.5, 42.5], name: Decanting bank 22, qbit: 121172}
+      - {id: p1, kind: post, cell: [56.5, 83], name: Sensor post 1, qbit: 121411}
+      - {id: p2, kind: post, cell: [71, 78], name: Sensor post 2, qbit: 121412}
+      - {id: p3, kind: post, cell: [106.5, 80.5], name: Sensor post 3, qbit: 121413}
+      - {id: p4, kind: post, cell: [114, 95], name: Sensor post 4, qbit: 121414}
+      - {id: p5, kind: post, cell: [78, 104.5], name: Sensor post 5, qbit: 121415}
+      - {id: p6, kind: post, cell: [59, 102], name: Sensor post 6, qbit: 121416}
+    legs:
+      - {from: lock, to: d13}
+      - {from: lock, to: d09}
+      - {from: lock, to: d12, detour: 1.0, note: "the Lock road, then the mown swath: straight"}
+      - {from: d12, to: d08}
+      - {from: d08, to: d10}
+      - {from: d12, to: d10}
+      - {from: lock, to: d08, note: "the longest walk on the deck"}
+      - {from: lock, to: d11}
+      - {from: d11, to: sire}
+      - {from: h_yard, to: share}
+    monorail: "As Firstleaf's: seven halts in a loop."
+    water:
+      - {name: Lock river, kind: water, depth: shallow, level: 1024, width_cells: 2, line: [[28, 90], [35, 78], [40, 64], [46, 52]]}
+      - {name: The paddies, kind: water, depth: shallow, level: "1,152 down to 896 in five steps", polygon: [[37.5, 37.5], [61.5, 35], [64, 59], [40, 61.5]], count: 5, radius: 2432, note: "five pools, one a step; koi are leashed to their own pool"}
+      - {name: Paddy drain, kind: water, depth: shallow, level: 1056, width_cells: 2, line: [[66, 47], [90, 49.5], [114, 54.5], [131.5, 66]]}
+      - {name: Leachate pools, kind: tar, depth: shallow, level: 1152, count: 5, note: "dark and glossy; they do nothing to the party"}
+      - {name: Wood pond, kind: water, depth: shallow, level: 1120, at: [125.5, 123.5], radius: 1824, note: "a pond in the Russetwood where lane C's hydras lie"}
+    arrivals:
+      - {name: "Web beacon and death point: the Lock halt", cell: [31.5, 92.5], position: [-29952, -1280, 1024], facing: east, note: "lit on first reaching Lastleaf (QBit 121055); death point of Lastleaf and D08 to D14 (lane S's S-10, ruled in by K-20: world data)"}
+    mist:
+      layers:
+        - {name: evening mist, base: 1056, thins_over: 128, colour: [250, 226, 180], visibility: 9000}
+      volumes:
+        - {name: Midden steam, count: 3, at: [[140, 68.5], [145, 80.5], [137.5, 90]], size: [1800, 1800, 1200], colour: [244, 238, 220], visibility: 1200}
+        - {name: paddies, at: [49.5, 47], size: [5000, 5000, 350], colour: [240, 240, 220], visibility: 3500}
+        - {name: Russetwood hollows, count: 2, at: [[109, 140], [64, 137.5]], size: [3000, 3000, 400], colour: [250, 220, 170], visibility: 2500}
+    weather: {always: ash, ash_look: kr_leaves, peak: 0.3, note: "leaf fall every day (amber and red discs, swaying); no rain before the ending, as on Firstleaf (W-4: an `always` entry rolls no rain)"}
+    weather_after_ending: {always: snow, peak: 0.3, note: "first snow, falling. It does not settle: the engine has no snow cover"}
+    sky:
+      preset: kr_last_afternoon
+      look: "amber vault, the same painted seams and ribs"
+      lamp: "the sun disc pinned due west at 30 degrees: behind the party as it leaves the Lock. The same lamp as Firstleaf's, over the Season Lock wall above the gate; the Sun Rail runs south to it along the wall's top from the tower at (27.5, 68.5)"
+      after_ending: "theme kr_last_winter by `when_qbit`"
+    lighting:
+      bake: {sun_azimuth: "due west", sun_elevation: 30, sun_energy: 2.6, sky_energy: 0.35}
+      held_weights: "at 17:00 the baked sun weighs 0.63 and the sky fill 0.67"
+      wall_shadows: "the 3,072 Season Lock wall throws a shadow 5,320 long (10.4 cells): the Lock Forecourt is in shade and the plain beyond is lit. Trees throw shadows 1.7 times their height, pointing east"
+    vegetation:
+      grass: "grain (a tall card family, 128) over the Gold Fields by the per-cell mask, none in the swath, the lanes and the bays; orchard grass; stubble (short); leaf litter carries ferns only"
+      trees:
+        - {where: The Russetwood, kind: russet maple and beech, count: 1170, model: "existing: MM8 autumn maples tree62c and tree63b, the shared autumn leaf atlas", note: "blocks of trees with rides between them; one tree to 3.6 cells (3.3 at 160): the wood takes most of the deck's growth, but x 1.42 would be 1,278 and pass the budget"}
+        - {where: Sunken Terraces dikes, kind: willow, count: 60, model: "Firstleaf's willow with the autumn atlas", note: "held at the 160 count for the budget (71 by length)"}
+        - {where: Gold Fields windbreaks, kind: poplar rows, count: 107, model: "new: conifer_build.py, narrow", note: "six rows; each row is shade from the Regard. Rows: grow with their length (x 1.19)"}
+        - {where: The Fallow, kind: bare tree, count: 40, model: "the maple skeleton without leaf cards", note: "held at the 160 count for the budget (57 by area): bare ground stays bare"}
+        - {where: Byre and Lock Forecourt, kind: orchard tree, count: 85, model: "Firstleaf's blossom tree with the autumn atlas and fruit"}
+        - {where: The Midden, kind: giant cap, count: 20, model: "new: a simple modelled mushroom, 768 to 1,536 tall", note: "held at the 160 count for the budget (28 by area)"}
+      hedges: "None. The Byre's yard has 20 brass fence panels."

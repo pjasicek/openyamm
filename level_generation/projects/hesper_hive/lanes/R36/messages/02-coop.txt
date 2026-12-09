@@ -1,0 +1,33 @@
+Co-op: monsters hold their target, the quest pouch no longer doubles, MM9 guests talk and train, broken walls and hidden faces reach guests, guests' recovery and solo HUD
+
+Seven reports of two MM9 co-op players (Discord, 2026-11-27), each reproduced as a two-game scenario on the kind of
+map they play and fixed, then an independent review of the fixes (devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-192 to
+CO-222). Co-op ProtocolVersion 24.
+- CO-192: a monster hurt by two players keeps the player it fights until another hits it from much nearer or holds
+  it long enough (monsterTargetCandidates, actorPartyTarget, monsterBlowTakesHold, MonsterHoldBreakDistance); before,
+  every blow passed the threat and it ran between them. `coop targets` lists who each monster fights.
+- CO-193 and CO-215: the quest pouch no longer doubles at every join after the first (the campaign and rules are
+  sent again at each join; questPouchAdditions), and a guest's game no longer runs an MM9 conversation's exit event
+  itself (a talk's gift came twice).
+- CO-194: in a session a guest's quest pouch is look-only (lookOnlyText, sortPouch refuses; `item sort`).
+- CO-197: in MM9 a guest can talk to people without a click event of their own (every teacher) and see every page
+  of a conversation (Message::DialoguePage); CO-216: the Schedule timetable is the guest's own screen and closing it
+  keeps the dialogue.
+- CO-201: a broken wall and every evt.SetFacetBit reach a guest (MapSection::FaceAttributes, replicaFaceAttributes),
+  with the break's debris (showReplicaDestructibleBreaks); a joined guest no longer walks into a broken wall.
+- CO-202, CO-203, CO-209, CO-217: a guest's solo HUD shows its blow's recovery; under MAW a guest's recovery no longer
+  stands still while its game keeps changing the character (regeneration, talent timers), and the host answers each
+  guest's change for that guest alone, at once.
+- CO-205: 24 new co-op scenarios (MM9 indoors, people without click events, breakable walls, movers, slow lines),
+  tests/scenarios/coop/run.sh runs the folder with and without COOP_LINE; AGENTS.md and tests/scenarios/README.md say
+  that a players' report is reproduced first. The scenario runner's play.take, recovery_progress and new `coop check`
+  fields (skill_points, actions, pouch_items). CoopNetTests, CoopRulesTests, IndoorMovingFloorRuntimeTests.
+- tools/coop_local: MM9 two-party solo profiles.
+
+Changelog:
+All worlds:
+- Co-op: monsters no longer switch between players with every hit; they keep fighting one player.
+- Co-op: quest items no longer duplicate when a player joins again.
+- Co-op: in MM9 joined players can talk to every person and train skills, and see every page of a conversation.
+- Co-op: broken walls and opened passages show for joined players, who no longer bump into them.
+- Co-op: joined players' recovery shows in the solo HUD, and under MAW they are no longer stun-locked in combat.

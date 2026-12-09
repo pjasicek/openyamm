@@ -1,0 +1,8 @@
+# A click on the Rest stud (the fourth on the minimap's right rim) opens the rest screen.
+output_dir: captures
+exit: true
+steps:
+  - wait: 2
+  - click: [1579, 140]
+  - wait: 1.0
+  - capture: party_click_rest

@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hesper · Migration audit</title><link rel="stylesheet" href="folio.css"></head><body><article class="read"><h1>Hesper expedition · design audit</h1>
+<p>23 November 2026 · Proposal for the first Web of Worlds destination</p>
+<p>Hesper gets one landing point in Town Portal. A party that has finished MM6, MM7 or MM8 can land, clear Kreegan strongholds, collect treasure and return. The final target sustains the planet’s brood. Destroying it marks Hesper cleared. The ship AI supplies short objectives and reports completion on the spot. The expedition can be finished with the party’s existing weapons, spells and skills. <a href="viewer.html">Interactive review</a> · <a href="atlas.html">Map-by-map redesign</a></p>
+<h2>What survives the change in direction</h2>
+<p>The October stage holds four outdoor regions, 16 numbered dungeons and the Undervault, plus two developer test rooms. The four outdoor maps already have reciprocal edge arrangements, distinctive landscapes and sets of entrance landmarks. D14 was cut during the old design. The numbered map references in this proposal identify the old material to inspect, independently of the game’s numeric map IDs. <a href="../../hesper_stage/maps.yml">Legacy map registry</a> · <a href="../../hesper_stage/edges.yml">Outdoor edge pairs</a></p>
+<table>
+<thead>
+<tr>
+<th>Existing material</th>
+<th>Decision for the Studio rebuild</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starport Reach, the Scour, Brood Spires, the Crown</td>
+<td>Preserve the crater and broken port, terraced excavation, resin spires and cannon skyline. Land on a ship pad the player can recognize on the return journey. Give the roads a visible destination or a loot detour. Replace Landfall’s housing and friendly guard rescue with an occupied approach to the gun battery.</td>
+</tr>
+<tr>
+<td>Hangar Nine, Starport Terminal, Pumping Station, Colony Archive, Undervault</td>
+<td>Keep hangar volume, machinery, flooded service passages and underground architecture. D01 houses the landing-gun objective. Use D00, D02, D10 and the Undervault for optional hostile sites and treasure. Retire the ship-repair sockets, Aster shards, homes, clinic, classrooms and town services.</td>
+</tr>
+<tr>
+<td>Quarry Outpost, Labor Pens, Foundry, Relay Spire, Brood Pits, Seedship</td>
+<td>Keep industrial lifts, pens, furnaces, relay hardware, hatching chambers and ship interiors as combat spaces. D08 and D11 each disable a distinct source of reinforcements. Replace prisoner rescue, switchable allies, dialogue duels, part deliveries and return-to-giver errands.</td>
+</tr>
+<tr>
+<td>Lattice Nodes West, East and North, Undercroft, Crownspire, Deepwell</td>
+<td>Optional node raids reduce Crown defences. The Undercroft supplies an optional route or cache with ordinary interactions. The main assault passes through D12 to D13. Retire the Master/Grandmaster Hacking gates, throne dialogue, moral choice, civilian evacuation and planet-destruction movie. The cleared planet can be revisited.</td>
+</tr>
+<tr>
+<td>Staged creatures, FX, environmental art and audio</td>
+<td>Reuse selected rigged enemies, projectiles, decals, chitin and metal materials, regional skies, weather, machinery beds and combat sound effects. The old loader found 95 descriptors using 41 models. Scout drones, Harvester, crawlers and brood beasts already supply contrasting silhouettes. Keep the recognizable devil as one caste. Add the proposed new body plans as separate creature work following design approval. <a href="../../hesper_stage/monsters.yml">Monster roster</a> · <a href="../../hesper_stage/audio.yml">Audio inventory</a></td>
+</tr>
+<tr>
+<td>People and services</td>
+<td>Archive all old quest-giver, prisoner, colonist and vendor placements, household entrances, NPC topics, portraits and reputation/faction flips. An empty workshop or gatehouse can survive as fight geometry if it serves the encounter. Strip its house event. Drop the spoken campaign lines. The ship AI is the one expedition contact, carried with the party. <a href="../../hesper_stage/relations.yml">Original faction rules</a> · <a href="../../hesper_stage/npcs.yml">Original conversations</a></td>
+</tr>
+<tr>
+<td>Items and combat rules</td>
+<td>Start with standard treasure and the party’s ordinary damage types. Recheck resistance, shield regeneration and telegraphs against melee, ranged and spell parties. Remove the global Hum, specialist teachers, tech points, implants, crafting dependency and item/skill checks from Hesper’s critical path. Existing shared engine features can remain available to their other consumers. Later loot candidates include a shotgun on the existing Blaster skill, energy blades using an existing weapon skill, and one-use stat items. Rarity, bonuses and models are balance/art decisions. <a href="../../hesper_stage/items.yml">Stage item registrations</a> · <a href="../../../../design/kreegan_world/data/hesper_loot.txt">World loot sources</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Travel and the AI</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Current code</th>
+<th>Proposed change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When does the Web open?</td>
+<td>The campaign’s completion bits are MM6 <strong>784</strong> for the good Hive ending, MM7 <strong>783</strong> for either ending, and MM8 <strong>228</strong> for the endgame movie. The certificate system reads these bits from world manifests. A party can already have them in an old save. <a href="../../../../assets_dev/worlds/mm6/world.yml">MM6</a> · <a href="../../../../assets_dev/worlds/mm7/world.yml">MM7</a> · <a href="../../../../assets_dev/worlds/mm8/world.yml">MM8</a> · <a href="../../../../game/content/CompletionCertificates.cpp">Certificate reader</a></td>
+<td>Evaluate the three eligible worlds’ declared bits against the current campaign when building the screen. Any one opens the Web. This also works for an existing finisher or a character currently visiting another world. MM9/Xeen completion alone does not qualify.</td>
+</tr>
+<tr>
+<td>Where does the new control go?</td>
+<td>Five worlds supply up to <strong>six</strong> continent pages. Xeen contributes Cloudside and Darkside separately. Each ordinary destination has one unlock bit. The loader expects the current map’s continent to have a home group. <a href="../../../../assets_dev/engine/ui/gameplay/town_portal.yml">Tab layout</a> · <a href="../../../../game/ui/GameplayUiRuntime.cpp">Page loader</a> · <a href="../../../../game/gameplay/GameplayPartyOverlayInputController.cpp">Selection and casting</a></td>
+<td>Add an explicit Web of Worlds action to the existing chooser. Changing pages spends nothing. Choosing Hesper passes through normal travel validation and commits the cast once. Back or cancel returns without spending it. List only installed planets. The landing ship also offers a return to the departure world so a spent caster can always leave. Test Town Portal on Hesper itself with its newly assigned continent.</td>
+</tr>
+<tr>
+<td>Can the helper join?</td>
+<td>Lua provides HasFollowerNpc, AddFollowerNpc and RemoveFollowerNpc. Ordinary hirelings have NPC IDs, may cost gold, and normal hiring checks a four-follower limit. Scripted addition can bypass that check. <a href="../../../../game/events/EventRuntime.cpp">Follower bindings</a> · <a href="../../../../game/events/EventDialogContent.cpp">Standard hiring</a></td>
+<td>Present a planet-scoped ship contact with a follower portrait, active on landing and visible again after reload. Show its objectives on request. Reuse the followers UI with a separate contact entry so a full roster keeps its four hires and the AI has no wage, profession or party slot. This presentation needs integration. Objective issuance never depends on opening the portrait.</td>
+</tr>
+<tr>
+<td>Can objectives pay out immediately?</td>
+<td>The engine supports saved quest bits, quest-text rows, destructible callbacks, load events, named monster group checks and event XP targeting the party. <a href="../../../../openyamm-studio/schema/wiring.schema.json">Studio wiring schema</a> · <a href="../../../../assets_dev/worlds/xeen/events/maps/xeen_d7.lua">Monster group check</a> · <a href="../../../../game/events/EventRuntime.cpp">Event XP</a></td>
+<td>Give each objective a visible journal bit and a distinct permanent completion bit. On the verified kill or destruction, guard on completion, set the bit, clear the journal row, grant party XP and issue newly available objectives in that event. Re-evaluate the gates on arrival. A reload, return visit, map refill or repeated callback must preserve progression and cannot pay twice.</td>
+</tr>
+</tbody>
+</table>
+<h3>Five automatic journal objectives</h3>
+<table>
+<thead>
+<tr>
+<th>Journal objective</th>
+<th>Completion and consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D01 · Silence the landing guns</strong></td>
+<td>Destroy the feed in Starport Terminal’s gun gallery. The ship AI marks the Foundry and the Seedship at once.</td>
+</tr>
+<tr>
+<td><strong>D08 · Destroy the Forge</strong></td>
+<td>Break the armored crucible at the end of the casting line. One Crownspire seal loses power.</td>
+</tr>
+<tr>
+<td><strong>D11 · Sterilize the Seedship</strong></td>
+<td>Kill the spawning heart where the gut and dorsal galleries meet. The other seal loses power. D08 and D11 can be completed in either order.</td>
+</tr>
+<tr>
+<td><strong>D12 · Breach the Spire</strong></td>
+<td>Enter Crownspire once both seals are down. Kill the Gatekeeper to open the Deepwell shaft.</td>
+</tr>
+<tr>
+<td><strong>D13 · Destroy the brood core</strong></td>
+<td>Kill the Crown Siphon suspended above the core chamber. Its death ends the infestation, opens the relic vault and marks Hesper cleared on the Web.</td>
+</tr>
+</tbody>
+</table>
+<p>Each row pays party XP on completion. Count the designated encounter targets, so a straggler under a ledge or an ambient creature cannot hold the whole planet open. Make these targets visibly identifiable and keep ordinary loot immediately collectible. The final cache’s claimed state survives a refill. Optional hunts and the three defence nodes have their own target and reward flags.</p>
+<h2>What the old build proves</h2>
+<p>The archived October 29 run contains 105 passing scenarios out of 109. It records failures for D05, D12 and D15 pursuit and D08 hazard damage. New maps need those conditions checked at the same elevations, around moving geometry and inside the hazard volumes. The November 23 opening check of the archived stage stopped at step one because its copy lacks the current engine’s transition_map_texts.txt. Use the old scenes, plans and captures as evidence for scale and landmarks. Build the new world against the current assets. <a href="../../../../output/hesper_stage/logs/scenarios_232923_1412685/">October logs</a> · <a href="../../../../assets_dev/engine/data_tables/transition_map_texts.txt">Current transition table</a></p>
+<p><strong>The old numeric IDs cannot be installed as a block.</strong> Prototype continent 5 is now Chedian. Xeen declares maps 9101–9199, overlapping the staged Hesper maps, including Starport Reach at 9101. MM9 reserves QBits 90000–99999, Xeen reserves 110000–119999, and Hesper’s former story already assigned 100000–100999. Reserve fresh expedition bits and map/continent identities after checking every mounted world and ruleset, and record the assignments in the new world manifest. Old story progress cannot stand in for the new objective flags. Shared map state uses a layout identity, while campaign bits and inventory survive a layout reset. Keep prototype saves and the old asset root separate from expedition testing. <a href="../../hesper_stage/stage.py">Hesper stage</a> · <a href="../../../../design/kreegan_world/WORK_PACKAGES/README.md">Prototype QBits</a> · <a href="../../../../assets_dev/worlds/xeen/world.yml">Xeen reservations</a> · <a href="../../../../devdocs/SAVED_MAP_STATE_IDENTITY.md">Saved map state</a></p>
+<h2>Rebuild in OpenYAMM Studio</h2>
+<ol>
+<li><strong>Start a new world workspace.</strong> Use a sibling Studio project per map under <code>level_generation/projects/hesper/</code>. Keep this <code>expedition/</code> directory for designs and review. Give each runtime map a unique name and each placed target, door, chest and spawn a stable project ID. The old <code>hesper_*/</code> generators and the October stage remain the source archive for the abandoned campaign.</li>
+<li><strong>Build one round trip first.</strong> Author Starport Reach and D01. Outdoor projects own <code>project.yml</code>, <code>plan.yml</code> and <code>sketch.yml</code> (terrain heights, materials, landmarks, entrance, approach and spawn groups). Indoor projects own the project/plan, <code>rooms.yml</code>, <code>objects.yml</code> and <code>wiring.yml</code>. Keep <code>ids.lock.yml</code> and focused <code>playtest.yml</code> with each. Build from those editable sources. Place selected existing props and models through the world’s own package. <a href="../../../../devdocs/xeen/briefs/x1/L4/">Outdoor example</a> · <a href="../../../../devdocs/xeen/briefs/xd01/L4/">Indoor example</a></li>
+<li><strong>Prove the full route, then expand the optional sites.</strong> Author the Scour/D08 and Brood Spires/D11 concurrently as routes a player can choose in either order. Connect the Crown, D12 and D13. Add each remaining interior, including the hostile Undervault, to its region’s map list. Carry over the relative positions of the four region edges while checking new arrival heights and headings. Landmarks, cover, pursuit space, shortcut rewards and fallback exits earn their places in the level. The atlas supplies each redesign. <a href="../../../../devdocs/map_studio/REBUILD_PROCEDURE.md">Indoor practice</a> · <a href="../../../../devdocs/map_studio/OUTDOOR_REBUILD_PROCEDURE.md">Outdoor practice</a></li>
+<li><strong>Verify the authored map through the game.</strong> Run <code>oymap fmt</code>, <code>validate</code>, then a capped <code>tools/heavy.sh 8 .../oymap build</code> with scratch output. Render the plan and built map, inspect the Studio audit and install to a private development mount. Walk both sides of every edge/door and climb each lift; review the entrance sightline and the boss room at player height. Run focused headless scenarios under the 6 GB game cap for each target, XP, journal and one-time reward. Replay the final chain in both target orders, including save/load between kills and return trips. Publish the integrated package after these checks pass against a current checkout. <a href="../../../../openyamm-studio/README.md">Studio commands</a></li>
+</ol>
+<p><strong>First playable acceptance.</strong> A qualifying old save opens the Web, sees Hesper once, lands, receives the AI objective, clears D01, sees the two next targets, goes home and returns with progress intact. A pre-ending save can use its ordinary portal destinations. An MM9- or Xeen-only completion keeps the Web locked. The party can return with zero spell points and keep its existing followers. At completion the ship lists Hesper as cleared, the objective log is resolved, and re-entering the core pays no second reward.</p>
+<p>This audit covers source, staged assets and historical scenario evidence. The atlas and travel screens are design mockups. New map binaries, runtime UI, production creature models and reward tuning belong to the implementation pass.</p></article><script src="fit.js"></script></body></html>

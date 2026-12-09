@@ -1,0 +1,6 @@
+devdocs/PROJECTILE_VFX_ALL_PROPOSAL.md
+game/SpriteObjectDefs.h
+game/gameplay/GameplayProjectileService.cpp
+game/gameplay/GameplayProjectileService.h
+game/tables/ObjectTable.cpp
+tests/GameplayProjectileServiceTests.cpp

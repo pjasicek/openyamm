@@ -1,0 +1,23 @@
+# W-1 proof (anything drawn): New Sorpigal by day, at 08:30 and by night at fixed clock hours, HUD off. Run with the
+# "before" and "after" binaries (capture_tour.sh); with the test mount, oute3 holds 08:30, so the 02:00 shot shows the
+# held morning.
+output_dir: "@OUT@"
+exit: true
+settle_seconds: 2.5
+shots:
+  - name: noon
+    position: [-9728, -11319, 400]
+    yaw: 0.6
+    pitch: 0.05
+    time: "12:00"
+    commands: ["render hud off"]
+  - name: night
+    position: [-9728, -11319, 400]
+    yaw: 0.6
+    pitch: 0.05
+    time: "02:00"
+  - name: morning
+    position: [-9728, -11319, 400]
+    yaw: 0.6
+    pitch: 0.05
+    time: "08:30"

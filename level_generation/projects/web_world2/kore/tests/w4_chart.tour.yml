@@ -1,0 +1,19 @@
+# Lane W, wave 4: the star chart's last state (directives.yml web_of_worlds: Kore named, the Year turned: "Lying
+# fallow", FALLOW, kr_web_planet_fallow, "Course cancelled. Nights again.", the gold colour, the bar full of what is
+# set), then Kore's completion certificate as 121060 is set (world.yml `completion`). On the proof field kr_p1.odm (it loads fast), HUD on (a UI shot). Run with
+#   tools/run_game.sh --isolated kore-w-chart --binary output/kore/bin/openyamm --assets <root> --world kore
+#     --map kr_p1.odm --set debug.screenshot_tour_path=<this file>
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/W/chart
+settle_seconds: 2
+exit: true
+shots:
+  - name: chart_named
+    position: [-30720, 5632, 2900]
+    yaw: 0
+    pitch: 0
+    commands: ['lua SetQBit(QBit(121050))', 'townportal web']
+  - name: kore_certificate
+    position: [-30720, 5632, 2900]
+    yaw: 0
+    pitch: 0
+    commands: ['lua SetQBit(QBit(121051)); SetQBit(QBit(121052)); SetQBit(QBit(121053)); SetQBit(QBit(121061)); SetQBit(QBit(121060))']

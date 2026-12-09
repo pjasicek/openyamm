@@ -1,0 +1,28 @@
+# Kore intended views for D01 The Lock: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d01
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d01_v1_outer_hatch
+  position:
+  - 1088
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0000
+- name: d01_v2_pressure_hall
+  position:
+  - 3712
+  - -1280
+  - 0
+  yaw: 0.9076
+  pitch: 0.2094
+- name: d01_v3_window_gallery
+  position:
+  - 10912
+  - 0
+  - -3072
+  yaw: 0.0000
+  pitch: -0.3491

@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise object edit. Recolor image 1 paint_mask_guide.png in place. Preserve its 1536x2048 3:4 transparent canvas, exact silhouettes, pixel positions, sizes, empty spaces and gaps, every boot and orientation. Layout is 3 columns x 4 rows of 512px square cells. Row 1: paired front, paired back, single side pointing right. Row 2: single side pointing left, paired overhead, empty. Lower half duplicates upper geometry exactly. Never redraw or recompose. Rows 1-2 unlit albedo only: copy materials and details of Veteran's Boots in image 2 design_reference.png and palette of image 3 icon_x8.png. Battered grey weathered steel, riveted overlapping bands, torn steel cuff, dark leather backing, buckled straps and dark soles. No lighting, reflections, hot highlights, ambient occlusion, cast shadow, ground, outline, halo or text. Rows 3-4 are per-part material IDs in the corresponding silhouettes. Use only perfectly flat pure red #FF0000 for all metal including buckles, rivets, cuff and steel plates; pure green #00FF00 for leather straps, soles, leather padding and fur; pure blue #0000FF for any cloth lining or hair; pure yellow #FFFF00 for any matte nonmetal solid like wood or bone. No shading, gradients, texture, outlines or antialiased interior color blends in mask. Every silhouette pixel labeled, every exterior pixel transparent. Empty last cell of rows 2 and 4 stays fully clear. Preserve exact guide registration as this sheet is projected on an existing mesh.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "063e8f25dbdf271cc2dfe02deb7b716b01d7e5f485c5ef1db139bdc8d0597a65"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9a32c9d2a37a675658d97ec2a03293ed69ef6cad1bd072173100ad65388af18f"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "0ef9f6aeb97a50fa598e222bcf955e5af8a4244759a96202bcb11f5bd48f1d4f"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25798-b586-7901-abb5-070ba2693b99/exec-ea7254c8-d91f-4df2-9bf3-2068a4681951.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

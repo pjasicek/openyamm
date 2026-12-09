@@ -39,8 +39,24 @@ def wood_stock_below(split):
     return rule
 
 
-# Per-design mask rules (MM9's: d10067 all_metal, d10188 wood_stock_below(0.43)); no Xeen design has needed one.
-FALLBACK = {}
+def cord_grip_below(split):
+    """Metal above `split` (the blade); below it the gold guard, collar and pommel fittings stay metal and the rest
+    (the wrapped cord grip) is cloth (Veteran Wakazashi, D-247 Q8)."""
+    def rule(rgb, rows):
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        saturation = (np.max(rgb, -1) - np.min(rgb, -1)) / np.maximum(np.max(rgb, -1), 1)
+        classes = np.full(rgb.shape[:2], 'metal', dtype=object)
+        gold = (r > 120) & (g > 85) & (b < 0.75 * g) & (saturation > 0.3)
+        classes[(rows[:, None] >= split) & ~gold] = 'cloth'
+        return classes
+    return rule
+
+
+# Per-design mask rules (MM9's: d10067 all_metal, d10188 wood_stock_below(0.43)). x12772 Veteran Wakazashi: OpenAI's
+# image filter refused its paint brief twice, the neutral one too ("violence" at the input stage, 2026-12-08); x12773
+# Master Wakazashi: its neutral painting came on an 887x1774 canvas with no usable mask half (both halves paint, the
+# grip in flat mask colours; kept in codex_tex/x12773/superseded/).
+FALLBACK = {'x12772': cord_grip_below(0.66), 'x12773': cord_grip_below(0.62)}
 
 
 def load(path):

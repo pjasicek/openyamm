@@ -1,0 +1,9 @@
+assets_dev/engine/rulesets/maw/worlds/mm9/balance.yml	whole
+assets_dev/engine/rulesets/maw/worlds/mm9/item_bases.yml	whole
+devdocs/maw/MM9_BALANCE_DESIGN.md	whole
+game/rules/maw/MawItemData.cpp	whole
+game/rules/maw/MawItemData.h	whole
+game/rules/maw/MawItemRules.cpp	whole
+tests/MawCraftingTests.cpp	whole
+tests/scenarios/mm9/maw_artifact_weapons.yml	whole
+tools/maw/mm9_balance.py	whole

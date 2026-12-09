@@ -1,0 +1,32 @@
+id: hesper.reach.round_trip
+title: Walk from the landing shelf to the terminal and return through its hatch
+world: hesper
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hex_reach.odm}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert: {qbit_set: [120000], party_position: {x: -5120, y: -4096, radius: 128}}
+  - assert: {actor_count: {hostile: true, min: 43}}
+  - assert: {actor_count: {monster_id: 10065, min: 2, max: 2}}
+  - play_lua:
+      source: |
+        for _, id in ipairs({252, 253, 254}) do
+          assert(ground_items(id) >= 1, "missing field pickup " .. id)
+        end
+  - play_lua: {source: "assert(journal_quest(120000):find('Starport Terminal', 1, true))"}
+  - lua_event:
+      source: |
+        if evt.CheckMonstersKilled(ActorKillCheck.Group, 22, 0, true) then error("landing battery missing") end
+  - walk_to: {x: 1980, y: 1740, z: 640, radius: 110, timeout_seconds: 100}
+  - play_lua: {source: "click(1)"}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hex_term.blv, party_position: {x: -900, y: 0, radius: 128}}
+  - walk_to: {x: -1220, y: 0, z: 0, radius: 80, timeout_seconds: 15}
+  - play_lua: {source: "click(3)"}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hex_reach.odm, qbit_set: [120000], party_position: {x: 2048, y: 1760, radius: 128}}
+  - set_pose: {map: hex_reach.odm, x: -11776, y: -102, z: 1504, yaw_degrees: 180}
+  - walk_to: {x: -12850, y: -102, z: 1440, radius: 110, timeout_seconds: 25}
+  - play_lua: {source: "loot_chest(4)"}

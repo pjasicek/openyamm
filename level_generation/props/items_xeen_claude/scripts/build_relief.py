@@ -8,6 +8,9 @@ power-of-two canvas; the base colour is the same original at 4x that size (1024 
 into the transparent pixels (make_icon_textures.py's dilation: the outline samples just outside the painting, mips
 never reach the background). The painted light stays, as on every engine relief. The binding's length (classify.py:
 the icon rule x 1.3, the engine armour family's scale) sets the world size.
+The second delivery (D-247 Q8) adds shields, belts and amulets: designs.json `relief_template` names the engine
+template (shields: dome 0.18, rolled 4 degrees; amulets: dome 0.08, flat; belts: misc, dome 0.1, flat), at the icon
+rule's length.
 Writes work/relief/<design>_alpha.png, <design>_texture.png, <design>.json and <design>_export.glb (the install
 source, install_xeen.py).
 Usage: python3 -I scripts/build_relief.py [<design> ...]     (no designs: every relief design of designs.json; runs
@@ -22,6 +25,7 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.join(HERE, 'work', 'relief')
 DESIGNS = json.load(open(os.path.join(HERE, 'designs.json')))
 TEXTURE_SCALE = 4
+TEXTURE_MAX = 1024   # the base colour at most 1024 (a large shield's 512 canvas at 2x)
 
 
 def prepare(design):
@@ -32,20 +36,22 @@ def prepare(design):
     original = Image.open(entry['painting']).convert('RGBA')
     original = original.crop(original.getchannel('A').point(lambda alpha: 255 if alpha > 8 else 0).getbbox())
     with Image.open(entry['icon_path']) as icon:
-        side = max(icon.getchannel('A').point(lambda alpha: 255 if alpha > 16 else 0).getbbox()[2:])
+        box = icon.getchannel('A').point(lambda alpha: 255 if alpha > 16 else 0).getbbox()
+        side = max(box[2] - box[0], box[3] - box[1])
     scale = side / max(original.size)
     width, height = round(original.width * scale), round(original.height * scale)
     canvas = 1 << (max(width, height) - 1).bit_length()
     alpha = Image.new('RGBA', (canvas, canvas))   # the relief reads the alpha channel (alpha_of)
     alpha.paste(original.resize((width, height), Image.LANCZOS), (0, 0))
     alpha.save(os.path.join(OUT, f'{design}_alpha.png'))
-    big = canvas * TEXTURE_SCALE
+    texel = max(1, min(TEXTURE_SCALE, TEXTURE_MAX // canvas))
+    big = canvas * texel
     texture = np.zeros((big, big, 4), np.uint8)
-    texture[:height * TEXTURE_SCALE, :width * TEXTURE_SCALE] = np.array(
-        original.resize((width * TEXTURE_SCALE, height * TEXTURE_SCALE), Image.LANCZOS))
+    texture[:height * texel, :width * texel] = np.array(
+        original.resize((width * texel, height * texel), Image.LANCZOS))
     known = texture[:, :, 3] >= 128
     rgb = texture[:, :, :3].astype(np.float32)
-    for _ in range(8 * TEXTURE_SCALE):
+    for _ in range(8 * texel):
         total = np.zeros_like(rgb)
         count = np.zeros(known.shape, np.float32)
         for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
@@ -73,8 +79,8 @@ def build(designs):
     import build_icon_relief as relief_builder
     pl = relief_builder.pl
     pl.WORK = OUT
-    template = relief_builder.TEMPLATES['armour']
     for design in designs:
+        template = relief_builder.TEMPLATES[DESIGNS[design].get('relief_template', 'armour')]
         pl.reset()
         entry = json.load(open(os.path.join(OUT, f'{design}.json')))
         alpha = relief_builder.alpha_of(os.path.join(OUT, f'{design}_alpha.png'))

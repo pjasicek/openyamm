@@ -1,0 +1,43 @@
+# S-4 proof (anything drawn, and clicks): event boxes with a title and a picture (evt.AskChoiceWithAnswerSteps' fifth
+# argument), at 1600 by 900, HUD on (the box is the HUD). Three rows (the mock-up's 02_plant), eight rows (S-3 with
+# S-4: the rows shrink to fit under the picture), the pointer on row seven, the status line after a click on rows six,
+# seven and eight (events 64990 registered by the test mount's kore_engine_probe.lua: needs the mount), and the
+# message with no answers under the same heading. PICTURE: a HUD texture name (MM6: an NPC portrait such as npc0107;
+# Kore's root: kr_box_cradle).
+#   menu_tour.sh <label> <binary> <world> <map> s4_box_heading PICTURE=<name> ROWX=<x> ROW6Y=<y> ROW7Y=<y> ROW8Y=<y>
+output_dir: "@OUT@"
+exit: true
+steps:
+  - wait: 2.0
+  - console: render hud on
+  - pointer_move: [800, 300]
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'A Cradle. Plant a seed and a tree grows here for good. In 1 day it bears 4 fruit. Each fruit raises one attribute of one character by 5, permanently. Which seed?', {{Answer='Ironwood nut: +5 Might', Step=1}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=3}}, {Title='Cradle', Picture='@PICTURE@'})"
+  - wait: 1.0
+  - capture: plant3
+  - key: Escape
+  - wait: 0.8
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'A Cradle. Plant a seed and a tree grows here for good. In 1 day it bears 4 fruit. Each fruit raises one attribute of one character by 5, permanently. Which seed?', {{Answer='Ironwood nut: +5 Might', Step=1}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=3}, {Answer='Skyseed: +5 Intellect', Step=4}, {Answer='Hearthroot: +5 Endurance', Step=5}, {Answer='Glimmerbean: +5 Personality', Step=6}, {Answer='Steadfern: +5 Accuracy', Step=7}, {Answer='Leave it', Step=8}}, {Title='Cradle', Picture='@PICTURE@'})"
+  - wait: 1.0
+  - capture: plant8
+  - pointer_move: [@ROWX@, @ROW7Y@]
+  - wait: 0.5
+  - capture: hover7
+  - click: [@ROWX@, @ROW7Y@]
+  - wait: 0.8
+  - capture: clicked7
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'Which seed?', {{Answer='Ironwood nut: +5 Might', Step=1}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=3}, {Answer='Skyseed: +5 Intellect', Step=4}, {Answer='Hearthroot: +5 Endurance', Step=5}, {Answer='Glimmerbean: +5 Personality', Step=6}, {Answer='Steadfern: +5 Accuracy', Step=7}, {Answer='Leave it', Step=8}}, {Title='Cradle', Picture='@PICTURE@'})"
+  - wait: 1.0
+  - click: [@ROWX@, @ROW6Y@]
+  - wait: 0.8
+  - capture: clicked6
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'Which seed?', {{Answer='Ironwood nut: +5 Might', Step=1}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=3}, {Answer='Skyseed: +5 Intellect', Step=4}, {Answer='Hearthroot: +5 Endurance', Step=5}, {Answer='Glimmerbean: +5 Personality', Step=6}, {Answer='Steadfern: +5 Accuracy', Step=7}, {Answer='Leave it', Step=8}}, {Title='Cradle', Picture='@PICTURE@'})"
+  - wait: 1.0
+  - click: [@ROWX@, @ROW8Y@]
+  - wait: 0.8
+  - capture: clicked8
+  - pointer_move: [800, 300]
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'A Cradle. You carry no seed: the canister by the halt holds two.', {}, {Title='Cradle', Picture='@PICTURE@'})"
+  - wait: 1.0
+  - capture: noseed
+  - key: Escape
+  - wait: 0.8

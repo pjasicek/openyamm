@@ -467,8 +467,6 @@ gates.md
 /projects/brackenford_greywatch/source/lg01.decorations.json
 /projects/brackenford_greywatch/source/lg01.scene.yml
 /projects/brackenford_terrain_lab/source/lg01.scene.yml
-/projects/hesper_dressing_study/data/mechanisms.json
-/projects/hesper_dressing_study/data/sectors.json
 /projects/hesper_hive/lanes/BZ/after/records.json
 /projects/hesper_hive/lanes/BZ/try/all.json
 /projects/hesper_hive/lanes/KI3/orig/vharakesh_project/sketch.yml
@@ -482,9 +480,6 @@ gates.md
 /projects/hesper_hive/maps/d14/rooms.yml
 /projects/hesper_hive/maps/kreegfall/sketch.yml
 /projects/hesper_hive/maps/vharakesh/sketch.yml
-/projects/hesper_out1/source/hes_out1.scene.yml
-/projects/hesper_out2/source/hes_out2.scene.yml
-/projects/hesper_out3/source/hes_out3.scene.yml
 /projects/mm5_castleview_kalindra/implementation/architecture.json
 /projects/mm5_castleview_kalindra/implementation/scenery.json
 /projects/mm5_castleview_kalindra/implementation/source/mm5_sw.scene.yml
@@ -527,6 +522,9 @@ gates.md
 /projects/mm9r_sturmfordcity/source/sturmfordcity.geometry.yml
 /projects/mm9r_thjorgardcity/props.json
 /projects/mm9r_thjorgardcity/source/thjorgardcity.geometry.yml
+/projects/web_world2/kore/baseline/systems/cradle_ui.html
+/projects/web_world2/kore/baseline/systems/viewer.html
+/projects/web_world2/kore/site/index.html
 /props/items_claude/oblivion_weapon_skins_20261114/creature_3d_progress.json
 /props/items_claude/parallel_20261018/inventory.json
 /props/items_claude/view_model_weapons_20261114/creature_3d_progress.json

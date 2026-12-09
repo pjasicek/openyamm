@@ -1,0 +1,827 @@
+{
+ "s_a_kr_ship_specimen": {
+  "line": "This specimen is out of its bed.",
+  "trigger": "ship.D01-1",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 2.51 s (limit 3.5 s), Whisper 0/0, pitch spread 2.28 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.51,
+    "small": 0,
+    "base": 0,
+    "heard": "This specimen is out of its bed.",
+    "heard_base": "This specimen is out of its bed.",
+    "pitch_spread": 2.28,
+    "median_hz": 140,
+    "rate": 2.79,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.56,
+    "small": 0,
+    "base": 0,
+    "heard": "This specimen is out of its bed.",
+    "heard_base": "This specimen is out of its bed.",
+    "pitch_spread": 2.82,
+    "median_hz": 133,
+    "rate": 2.73,
+    "passed": true
+   }
+  ]
+ },
+ "s_a_kr_ship_reader": {
+  "line": "Unscheduled reader.",
+  "trigger": "ship.D02-3",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.64 s (limit 3.5 s), Whisper 0/0, pitch spread 2.57 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.64,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled Reader",
+    "heard_base": "unscheduled reader.",
+    "pitch_spread": 2.57,
+    "median_hz": 130,
+    "rate": 1.22,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.7,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled reader.",
+    "heard_base": "unscheduled reader.",
+    "pitch_spread": 3.1,
+    "median_hz": 134,
+    "rate": 1.17,
+    "passed": true
+   }
+  ]
+ },
+ "s_a_kr_ship_overdue": {
+  "line": "This bed is overdue.",
+  "trigger": "ship.D04-2",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.78 s (limit 3.5 s), Whisper 0/0, pitch spread 2.42 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.78,
+    "small": 0,
+    "base": 0,
+    "heard": "This bed is overdue.",
+    "heard_base": "This bed is overdue.",
+    "pitch_spread": 2.42,
+    "median_hz": 136,
+    "rate": 2.25,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.83,
+    "small": 0,
+    "base": 0,
+    "heard": "This bed is overdue.",
+    "heard_base": "This bed is overdue.",
+    "pitch_spread": 2.48,
+    "median_hz": 132,
+    "rate": 2.18,
+    "passed": true
+   }
+  ]
+ },
+ "s_a_kr_ship_clearing": {
+  "line": "Clearing.",
+  "trigger": "ship.D06-3",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.1 s (limit 3.5 s), Whisper 0/0, pitch spread 2.29 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.1,
+    "small": 0,
+    "base": 0,
+    "heard": "Clearing.",
+    "heard_base": "Clearing.",
+    "pitch_spread": 2.29,
+    "median_hz": 131,
+    "rate": 0.91,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.11,
+    "small": 0,
+    "base": 0,
+    "heard": "Clearing.",
+    "heard_base": "Clearing.",
+    "pitch_spread": 2.93,
+    "median_hz": 124,
+    "rate": 0.9,
+    "passed": true
+   }
+  ]
+ },
+ "s_a_kr_ship_start": {
+  "line": "Unscheduled start.",
+  "trigger": "ship.D12-3",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.72 s (limit 3.5 s), Whisper 0/0, pitch spread 2.84 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.72,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled start.",
+    "heard_base": "Unscheduled start.",
+    "pitch_spread": 2.84,
+    "median_hz": 140,
+    "rate": 1.16,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.75,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled start.",
+    "heard_base": "Unscheduled Start.",
+    "pitch_spread": 2.95,
+    "median_hz": 147,
+    "rate": 1.15,
+    "passed": true
+   }
+  ]
+ },
+ "s_b_kr_ship_specimen": {
+  "line": "This specimen is out of its bed.",
+  "trigger": "ship.D01-1",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 2.68 s (limit 3.5 s), Whisper 0/0, pitch spread 3.08 st (driest of 1 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.68,
+    "small": 0,
+    "base": 0,
+    "heard": "This specimen is out of its bed.",
+    "heard_base": "This specimen is out of its bed.",
+    "pitch_spread": 3.08,
+    "median_hz": 235,
+    "rate": 2.62,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.45,
+    "small": 0,
+    "base": 0,
+    "heard": "This specimen is out of its bed.",
+    "heard_base": "This specimen is out of its bed.",
+    "pitch_spread": 2.17,
+    "median_hz": 250,
+    "rate": 2.86,
+    "passed": true
+   }
+  ]
+ },
+ "s_b_kr_ship_reader": {
+  "line": "Unscheduled reader.",
+  "trigger": "ship.D02-3",
+  "speaker": "ship",
+  "choice": "v2.wav",
+  "why": "v2.wav: 2.06 s (limit 3.5 s), Whisper 0/0, pitch spread 3.11 st (driest of 1 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.72,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled reader.",
+    "heard_base": "unscheduled reader.",
+    "pitch_spread": 2.68,
+    "median_hz": 311,
+    "rate": 1.16,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.06,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled reader.",
+    "heard_base": "unscheduled reader.",
+    "pitch_spread": 3.11,
+    "median_hz": 278,
+    "rate": 0.97,
+    "passed": true
+   }
+  ]
+ },
+ "s_b_kr_ship_overdue": {
+  "line": "This bed is overdue.",
+  "trigger": "ship.D04-2",
+  "speaker": "ship",
+  "choice": "v2.wav",
+  "why": "v2.wav: 1.9 s (limit 3.5 s), Whisper 0/0, pitch spread 2.13 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.78,
+    "small": 0,
+    "base": 0,
+    "heard": "This bed is overdue.",
+    "heard_base": "This bed is overdue.",
+    "pitch_spread": 2.88,
+    "median_hz": 216,
+    "rate": 2.25,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.9,
+    "small": 0,
+    "base": 0,
+    "heard": "This bed is overdue.",
+    "heard_base": "This bed is overdue.",
+    "pitch_spread": 2.13,
+    "median_hz": 205,
+    "rate": 2.1,
+    "passed": true
+   }
+  ]
+ },
+ "s_b_kr_ship_clearing": {
+  "line": "Clearing.",
+  "trigger": "ship.D06-3",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.12 s (limit 3.5 s), Whisper 0/0, pitch spread 2.74 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.12,
+    "small": 0,
+    "base": 0,
+    "heard": "Clearing",
+    "heard_base": "Clearing.",
+    "pitch_spread": 2.74,
+    "median_hz": 327,
+    "rate": 0.89,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.11,
+    "small": 0,
+    "base": 0,
+    "heard": "Clearing",
+    "heard_base": "Clearing.",
+    "pitch_spread": 3.93,
+    "median_hz": 314,
+    "rate": 0.9,
+    "passed": true
+   }
+  ]
+ },
+ "s_b_kr_ship_start": {
+  "line": "Unscheduled start.",
+  "trigger": "ship.D12-3",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 2.07 s (limit 3.5 s), Whisper 0/0, pitch spread 2.66 st (driest of 1 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.07,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled start.",
+    "heard_base": "unscheduled start.",
+    "pitch_spread": 2.66,
+    "median_hz": 271,
+    "rate": 0.97,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.76,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled start.",
+    "heard_base": "unscheduled start.",
+    "pitch_spread": 2.27,
+    "median_hz": 267,
+    "rate": 1.13,
+    "passed": true
+   }
+  ]
+ },
+ "s_c_kr_ship_specimen": {
+  "line": "This specimen is out of its bed.",
+  "trigger": "ship.D01-1",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 2.17 s (limit 3.5 s), Whisper 0/0, pitch spread 2.23 st (driest of 1 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.17,
+    "small": 0,
+    "base": 0,
+    "heard": "This specimen is out of its bed.",
+    "heard_base": "This specimen is out of its bed.",
+    "pitch_spread": 2.23,
+    "median_hz": 134,
+    "rate": 3.22,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.22,
+    "small": 1,
+    "base": 1,
+    "heard": "The specimen is out of its bed.",
+    "heard_base": "The specimen is out of its bed.",
+    "pitch_spread": 1.69,
+    "median_hz": 132,
+    "rate": 3.15,
+    "passed": false
+   }
+  ]
+ },
+ "s_c_kr_ship_reader": {
+  "line": "Unscheduled reader.",
+  "trigger": "ship.D02-3",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.66 s (limit 3.5 s), Whisper 0/0, pitch spread 2.44 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.66,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled Reader.",
+    "heard_base": "Unscheduled Reader.",
+    "pitch_spread": 2.44,
+    "median_hz": 172,
+    "rate": 1.2,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.65,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled Reader",
+    "heard_base": "Unscheduled Reader.",
+    "pitch_spread": 3.07,
+    "median_hz": 148,
+    "rate": 1.21,
+    "passed": true
+   }
+  ]
+ },
+ "s_c_kr_ship_overdue": {
+  "line": "This bed is overdue.",
+  "trigger": "ship.D04-2",
+  "speaker": "ship",
+  "choice": "v2.wav",
+  "why": "v2.wav: 1.7 s (limit 3.5 s), Whisper 0/0, pitch spread 2.77 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.61,
+    "small": 0,
+    "base": 0,
+    "heard": "This bed is overdue.",
+    "heard_base": "This bed is overdue.",
+    "pitch_spread": 2.88,
+    "median_hz": 158,
+    "rate": 2.48,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.7,
+    "small": 0,
+    "base": 0,
+    "heard": "This bed is overdue.",
+    "heard_base": "This bed is overdue.",
+    "pitch_spread": 2.77,
+    "median_hz": 128,
+    "rate": 2.36,
+    "passed": true
+   }
+  ]
+ },
+ "s_c_kr_ship_clearing": {
+  "line": "Clearing.",
+  "trigger": "ship.D06-3",
+  "speaker": "ship",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.09 s (limit 3.5 s), Whisper 0/0, pitch spread 2.38 st (driest of 1 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.09,
+    "small": 0,
+    "base": 0,
+    "heard": "Clearing.",
+    "heard_base": "Clearing.",
+    "pitch_spread": 2.38,
+    "median_hz": 163,
+    "rate": 0.92,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 0.99,
+    "small": 0,
+    "base": 0,
+    "heard": "Clearing.",
+    "heard_base": "Clearing.",
+    "pitch_spread": 99.0,
+    "median_hz": 0,
+    "rate": 1.01,
+    "passed": true
+   }
+  ]
+ },
+ "s_c_kr_ship_start": {
+  "line": "Unscheduled start.",
+  "trigger": "ship.D12-3",
+  "speaker": "ship",
+  "choice": "v2.wav",
+  "why": "v2.wav: 1.68 s (limit 3.5 s), Whisper 0/0, pitch spread 1.52 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.66,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled start.",
+    "heard_base": "Unscheduled Start.",
+    "pitch_spread": 2.62,
+    "median_hz": 163,
+    "rate": 1.21,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.68,
+    "small": 0,
+    "base": 0,
+    "heard": "Unscheduled start.",
+    "heard_base": "Unscheduled Start.",
+    "pitch_spread": 1.52,
+    "median_hz": 212,
+    "rate": 1.19,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_arrival_known": {
+  "line": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+  "trigger": "voice.arrival_known",
+  "speaker": "lantern",
+  "choice": "v1.wav",
+  "why": "v1.wav: 5.32 s (limit 7.0 s), Whisper 0/0, pitch spread 1.91 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.32,
+    "small": 0,
+    "base": 0,
+    "heard": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+    "heard_base": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+    "pitch_spread": 1.91,
+    "median_hz": 172,
+    "rate": 3.76,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.22,
+    "small": 0,
+    "base": 0,
+    "heard": "Lantern online, this is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+    "heard_base": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+    "pitch_spread": 2.32,
+    "median_hz": 188,
+    "rate": 3.83,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_no_flight": {
+  "line": "Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.",
+  "trigger": "voice.no_flight",
+  "speaker": "lantern",
+  "choice": "v2.wav",
+  "why": "v2.wav: 6.27 s (limit 7.0 s), Whisper 0/0, pitch spread 2.39 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.87,
+    "small": 0,
+    "base": 0,
+    "heard": "Nothing of yours will fly here. Something holds us to the ice. Fly comes out as fleet foot. Fast legs.",
+    "heard_base": "Nothing of yours will fly here, something holds us to the ice. Fly comes out as fleet foot, fast legs.",
+    "pitch_spread": 3.2,
+    "median_hz": 193,
+    "rate": 3.41,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.27,
+    "small": 0,
+    "base": 0,
+    "heard": "Nothing of yours will fly here. Something holds us to the ice. Fly comes out as fleet foot, fast legs.",
+    "heard_base": "Nothing of yours will fly here, something holds us to the ice. Fly comes out as fleet foot, fast legs.",
+    "pitch_spread": 2.39,
+    "median_hz": 186,
+    "rate": 3.19,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_enter_d01": {
+  "line": "The Lock. Every ship checks who comes aboard. I doubt we are on its list.",
+  "trigger": "enter.d01",
+  "speaker": "lantern",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.02 s (limit 7.0 s), Whisper 0/0, pitch spread 2.64 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.24,
+    "small": 0,
+    "base": 0,
+    "heard": "The lock. Every ship checks who comes aboard. I doubt we are on its list.",
+    "heard_base": "The lock, every ship checks who comes aboard. I doubt we are on its list. // // // // // // // // // // // // // // // // // // // // // // // //",
+    "pitch_spread": 3.0,
+    "median_hz": 165,
+    "rate": 3.54,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.02,
+    "small": 0,
+    "base": 0,
+    "heard": "The Lock. Every ship checks who comes aboard. I doubt we are on its list.",
+    "heard_base": "The lock. Every ship checks who comes aboard. I doubt we are on its list.",
+    "pitch_spread": 2.64,
+    "median_hz": 174,
+    "rate": 3.73,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_glass": {
+  "line": "The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.",
+  "trigger": "directive.glass",
+  "speaker": "lantern",
+  "choice": "v1.wav",
+  "why": "v1.wav: 4.92 s (limit 7.0 s), Whisper 0/0, pitch spread 2.3 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.92,
+    "small": 0,
+    "base": 0,
+    "heard": "The pale lady is dead. She was the first of her kind and the pattern for everyone since.",
+    "heard_base": "The pale lady is dead. She was the first of her kind and the pattern for everyone since.",
+    "pitch_spread": 2.3,
+    "median_hz": 172,
+    "rate": 3.86,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.98,
+    "small": 0,
+    "base": 0,
+    "heard": "The pale lady is dead. She was the first of her kind and the pattern for everyone since.",
+    "heard_base": "The pale lady is dead. She was the first of her kind and the pattern for everyone since.",
+    "pitch_spread": 2.56,
+    "median_hz": 167,
+    "rate": 3.81,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_drop_after": {
+  "line": "They were behind the lit frames in the ceiling. I was watching the floor, as you were. Lit frames, then.",
+  "trigger": "voice.drop_after",
+  "speaker": "lantern",
+  "choice": "v2.wav",
+  "why": "v2.wav: 5.15 s (limit 7.0 s), Whisper 0/0, pitch spread 2.47 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.11,
+    "small": 0,
+    "base": 0,
+    "heard": "They were behind the lit frames in the ceiling. I was watching the floor as you were. Lit frames then.",
+    "heard_base": "They were behind the lit frames in the ceiling. I was watching the floor as you were. Lit frames then.",
+    "pitch_spread": 2.63,
+    "median_hz": 182,
+    "rate": 3.92,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.15,
+    "small": 0,
+    "base": 0,
+    "heard": "They were behind the lit frames in the ceiling. I was watching the floor as you were. Lit frames then.",
+    "heard_base": "They were behind the lit frames in the ceiling. I was watching the floor as you were. Lit frames then.",
+    "pitch_spread": 2.47,
+    "median_hz": 180,
+    "rate": 3.88,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_pool_drop_sprung_1": {
+  "line": "The roof had passengers.",
+  "trigger": "pool.drop.sprung",
+  "speaker": "lantern",
+  "choice": "v2.wav",
+  "why": "v2.wav: 1.18 s (limit 7.0 s), Whisper 0/0, pitch spread 1.91 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.22,
+    "small": 0,
+    "base": 0,
+    "heard": "The roof had passengers.",
+    "heard_base": "The roof had passengers.",
+    "pitch_spread": 3.4,
+    "median_hz": 184,
+    "rate": 3.28,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.18,
+    "small": 0,
+    "base": 0,
+    "heard": "the roof had passengers.",
+    "heard_base": "The roof had passengers.",
+    "pitch_spread": 1.91,
+    "median_hz": 170,
+    "rate": 3.4,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_pool_burst_after_1": {
+  "line": "So that is where the extra ones are kept.",
+  "trigger": "pool.burst.after",
+  "speaker": "lantern",
+  "choice": "v1.wav",
+  "why": "v1.wav: 1.81 s (limit 7.0 s), Whisper 0/0, pitch spread 3.1 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.81,
+    "small": 0,
+    "base": 0,
+    "heard": "So that is where the extra ones are kept.",
+    "heard_base": "So that is where the extra ones are kept.",
+    "pitch_spread": 3.1,
+    "median_hz": 211,
+    "rate": 4.98,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.85,
+    "small": 0,
+    "base": 0,
+    "heard": "So that is where the extra ones are kept.",
+    "heard_base": "So that is where the extra ones are kept.",
+    "pitch_spread": 3.45,
+    "median_hz": 198,
+    "rate": 4.86,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_surprise_f_2": {
+  "line": "So that was the snipping. I had taken it for weather.",
+  "trigger": "surprise.F-2",
+  "speaker": "lantern",
+  "choice": "v1.wav",
+  "why": "v1.wav: 2.44 s (limit 7.0 s), Whisper 0/0, pitch spread 1.67 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.44,
+    "small": 0,
+    "base": 0,
+    "heard": "So that was the snipping. I had taken it for weather.",
+    "heard_base": "So that was the snipping. I had taken it for weather.",
+    "pitch_spread": 1.67,
+    "median_hz": 176,
+    "rate": 4.51,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.6,
+    "small": 0,
+    "base": 0,
+    "heard": "So that was the snipping. I had taken it for weather.",
+    "heard_base": "So that was the snipping. I had taken it for weather.",
+    "pitch_spread": 2.53,
+    "median_hz": 188,
+    "rate": 4.23,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_event_flour_lit": {
+  "line": "I will assume you meant that.",
+  "trigger": "event.flour_lit",
+  "speaker": "lantern",
+  "choice": "v2.wav",
+  "why": "v2.wav: 1.14 s (limit 7.0 s), Whisper 0/0, pitch spread 1.59 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.18,
+    "small": 0,
+    "base": 0,
+    "heard": "I will assume you meant that.",
+    "heard_base": "I will assume you meant that.",
+    "pitch_spread": 2.11,
+    "median_hz": 151,
+    "rate": 5.07,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.14,
+    "small": 0,
+    "base": 0,
+    "heard": "I will assume you meant that.",
+    "heard_base": "I will assume you meant that.",
+    "pitch_spread": 1.59,
+    "median_hz": 229,
+    "rate": 5.26,
+    "passed": true
+   }
+  ]
+ },
+ "t_kr_lantern_year": {
+  "line": "Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.",
+  "trigger": "directive.year",
+  "speaker": "lantern",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.31 s (limit 7.0 s), Whisper 0/0, pitch spread 1.95 st (driest of 2 unhurried passing takes of 2)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.22,
+    "small": 0,
+    "base": 0,
+    "heard": "Planting canceled. The ship lies fallow. Nobody was left to tell it so I have.",
+    "heard_base": "Planting cancelled, the ship lies fallow, nobody was left to tell it so I have.",
+    "pitch_spread": 2.2,
+    "median_hz": 176,
+    "rate": 3.56,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.31,
+    "small": 0,
+    "base": 0,
+    "heard": "Planting canceled. The ship lies fallow. Nobody was left to tell it, so I have.",
+    "heard_base": "Planting canceled. The ship lies fallow. Nobody was left to tell it, so I have.",
+    "pitch_spread": 1.95,
+    "median_hz": 168,
+    "rate": 3.48,
+    "passed": true
+   }
+  ]
+ }
+}

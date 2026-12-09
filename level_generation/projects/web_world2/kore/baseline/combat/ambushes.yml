@@ -1,0 +1,523 @@
+# Kore: the ambushes (revision 2, K-14), lane C's half. Lane W gives each space, trigger and tell
+# (world/breakables.yml, 41 spaces); who waits is in placement.yml (the groups with `ambush: <id>`); this file says,
+# for each, what the player sees and hears, why it is fair, and how a Studio map scripts it. tools/derive.py joins
+# the three into AMBUSH_TABLE.md and refuses a space left empty, an occupant too tall for its recess or too wide for
+# its opening.
+#
+# Studio terms (openyamm-studio/README.md; lane W's breakables.md "K-14"): occupants are objects.yml monsters with
+# `hidden: true` and a `group`; an event (`trigger: step | click | timer | call`, `once: true`) runs effects:
+# `destroy` (a destructible), `show_actors: <group>`, `opens`, `summon`, `lua`. A hidden monster does not think and
+# cannot be hit. Monsters take no fall damage.
+#
+# Rulings K-15 to K-30 (2026-12-04). Every slab (150 hit points), plate and blister (100) carries lane W's fault tag
+# and may be broken first (K-25). Each `drop` has a `fallback`: where the same group waits in the second form
+# (K-19; `flyers: true` where it needs no engine allowance). `dormant: true` is a Studio key now (K-20, W-10): what
+# is seen waiting stands in the open. `turn_based` says what every kind, tell and count does in turn-based mode
+# (K-24). On the decks every trigger asks Kore.partyNear (K-30; placement.yml `party_near`).
+schema: kore.ambushes.v1
+
+rules:
+  three_free_seconds: >-
+    Everything an ambush hides behind carries the fault tag and has hit points (K-25): a wall or pane lane W's
+    number, a ceiling slab 150, a floor plate or an ice blister 100. The party may break it first. Then the
+    occupants are shown at once but turn hostile three seconds later (the breakable's `on_destroyed` calls an event
+    that does `show_actors` and starts a 3 s `timer` whose `lua` effect is evt.SetMonGroupBit(group, Hostile, 1)).
+    Breaking in first buys three seconds of free blows: two free turns in turn-based mode. The same on every map,
+    so it is learned once. Bars (cells) have no tag and do not break; the Byre's stall gates do (200).
+  one_voice: >-
+    Where Gardeners are the occupants the ship's voice speaks one calm line as the space opens ("This bed is
+    overdue." "Unscheduled reader." "Clearing."). Where stock is, there is no voice: only the thing itself.
+  never: >-
+    No ambush in a map's first room, within six cells of a halt, Cradle, type bed or beacon (lane W's check), on the
+    way back out of a boss room, or twice in one room. No occupant has a missile it can fire in the first second.
+    Nothing an ambush releases is stronger than the room's own tier.
+  xp_and_loot: >-
+    Occupants are ordinary placed monsters: they pay XP and loot when the party kills them, are counted in
+    TOTALS.md, and come back with a map refill (the slab, wall or pane is rebuilt by the refill too).
+  secrets: >-
+    Lane W's six secret vaults (D01-S, D06-S, D07-S, D08-S, D10-S, D13-S) hold a chest and nobody. A secret is a
+    reward for breaking the right panel, and the player must be able to trust that.
+
+kinds:
+  drop: >-
+    First form: the occupants stand hidden on a hanging platform that closes a ceiling recess. Event (`step` on a
+    plate or `click`, `once`): `destroy` the platform's destructible, `show_actors` the group. They fall with the
+    rubble and land where the slab was. Flyers (Pruners, pollinators, seedlights, mycoids, shrikes) unfold in the
+    air instead. Second form (K-19, if the first fails proof P4): the slab hangs empty and the same group waits
+    hidden in the room (`fallback.waits`); the event first moves each member to the slab's place at the recess's
+    height (evt.SetMapActorPosition in a `lua` effect), then `destroy`, then `show_actors`, all in one event, so
+    the fall looks the same. Never a summon: the bodies are the room's own, counted, paid and saved as placed. A
+    walker in the air needs lane W's W-12; a flyer does not. Last resort: lane W's `last_resort` for that room.
+    The slab has 150 hit points and the tag: an arrow at it springs the drop from the door.
+  burst: >-
+    The occupants stand hidden in a sealed vault behind a door leaf that is a destructible. Event: `destroy` the
+    leaf, `show_actors`. They come out through one opening, so they arrive in a file, not as a ring.
+  cells: >-
+    The occupants are seen behind bars from the start: placed with `dormant: true` (K-20, lane W's W-10), in the
+    open, neither hidden nor hostile. Event: `opens` the bars and wakes the group (evt.WakeGroup).
+  hatch: >-
+    The occupants wait hidden under a breakable plate (100 hit points, tagged on a stake). Event: `destroy` the
+    plate, `show_actors`. Flyers rise; walkers walk up a sloped side or a ramp, or (the Heliostats) are lifted on a
+    platform (`opens` a lift).
+  dome: >-
+    The occupant stands hidden at floor level inside a dome of clear ice on the floor (a destructible decoration
+    of 100 hit points, tagged on a stake), over a plate of its own. Event (`step` on the plate, `once`): `destroy`
+    the dome, `show_actors`. No pit: the walker stands up out of the shards on the court's own floor and walks out.
+  thaw: >-
+    The occupant stands hidden inside a tube or canister decoration. Event: the lid or glass plays its clip
+    (`evt.PlayDecorationClip` through `lua`) or is destroyed, a mist puff, then `show_actors` 2 s later (a timer).
+  flood: >-
+    A water volume tied to a mover rises (lane W's W-7, in by K-20, before slice 3). The swimmers are hidden at the
+    grate and shown when the water is up (a 12 s timer).
+  reveal: >-
+    The occupants are hidden in plain sight under seed, compost, leaves or water. Event: `show_actors` with a burst
+    effect. Outdoors the trigger is an event somebody set off (a broken structure; with W-9 a trigger volume) or
+    the deck's one-second clock asking Kore.partyNear (K-30, PLAN.md 10.8), never a test of the host's place.
+
+# K-24: what turn-based mode does. Verified in devdocs/TURN_BASED_COMBAT_AUDIT.md and the code it names: while the
+# party acts the game clock stands still, and each completed turn passes 213 ticks, 1.66 s
+# (TurnBasedCombatRuntime.cpp CompletedTurnGameTimeTicks; GameplayController::advanceTurnBasedGameMinutes). Map
+# timers follow that clock. Floor triggers fire on the party's step (TB-14). Physics, movers and animation run on
+# frame time. A monster shown in a fight joins the queue at the next attack stage. Breath runs down by the turn's
+# time (TB-13). Wind-ups of `charge` and `detonate` last until the monster's next turn (MONSTER_MODIFIERS.md).
+turn_based:
+  clock: >-
+    One completed turn is 1.66 s of the map's clock. A timer fires at the end of the first turn that carries the
+    clock past it: a 2 s tell or a 3 s gurgle is two turns, the ten seconds of standing by a thing (F-3, L-3)
+    seven turns, twelve seconds eight turns.
+  free_three_seconds: >-
+    Two free turns. The occupants of a thing the party broke first stand in view and do nothing for two completed
+    turns, then join the queue. In real time three seconds are three or four blows a member; two turns are two to
+    four, so the reward is the same. Restated in the rule as "three seconds, or two turns".
+  tells: >-
+    A tell that is a timer keeps its length in turns (above), so it is never shorter than in real time. A tell
+    that is a wind-up (`charge`, `detonate`: the Bull, Old Share, the reel sweep, the stomps) lasts until that
+    monster's next turn, so the party always has one whole turn to step out. One tell is a long attack clip, the
+    Heliostat's beam (2.4 s with the hit at 2.0 s): the turn engine resolves a monster's action within one second
+    (ActorActionResolutionMaxTicks), so it is the one to watch when slice 1 plays the Hatch Warden and the first
+    Heliostat in turn-based mode. If the clip is cut, the beam becomes a `detonate`-style wind-up to the next turn.
+  flood: >-
+    The water rises with its mover in real seconds (twelve) whatever the turns do; the koi come on the clock,
+    eight turns after the trigger. In turn-based mode the party therefore has the risen water to itself longer,
+    never shorter. 576 of air stays under the ceiling, so the flood asks for no breath in either mode.
+  breath: >-
+    Fifteen seconds are nine turns. A turn's swim is about 390 units (130 movement points at 384 a second), so a
+    breath carries 3,500 units in turn-based mode against 5,760 in real time. Lane W's dives fit: the Lily tank's
+    chest 3 turns, the third valve 4, the Thawed's sunk canister 5, the Drowned seedbank 6 of the 9. After the
+    ninth turn every member loses a sixth of its health about once a turn (five times in six turns). A fight under
+    water spends breath at one turn a turn: the meter must show ninths (lane S; proof P6).
+  kinds:
+    drop: >-
+      The plate's event runs on the party's step; a console's or a wheel's on the click, which costs no turn. The
+      slab and the bodies fall in real time and are down before the next attack stage; they act in it, first.
+      Broken first: two free turns. Second form: the same, the move is in the same event.
+    burst: >-
+      As the drop. The occupants leave the vault in their own turns, about half a second of walking each, so the
+      file is longer and the party has more turns per body.
+    cells: >-
+      The bars open in real time on the step or the lever; the dormant occupants wake and join the next attack
+      stage. A gate broken first (D11-1, 200): that stall's occupant alone wakes, after two free turns.
+    hatch: >-
+      The plate breaks on the step. Flyers rise and act in the next attack stage. Walkers climb in their turns:
+      the Tillers' three seconds of ramp (L-1) are about six turns.
+    dome: >-
+      The dome breaks on the step and its walker stands up at once on the floor, acting in the next attack stage;
+      no climb, so no turns spent coming out. Broken first from range: two free turns, then it comes.
+    thaw: >-
+      The lid's clip plays in real time; the occupant is shown two turns after it starts (a 2 s timer). Six
+      canisters (R-1) and five tubes (D02-2, 2 s apart): one every two turns.
+    flood: >-
+      See `flood` above: the rise is real time, the koi eight turns.
+    reveal: >-
+      Indoors the reveal is an event of the lever, the valve or the step and runs at once. On the decks the clock
+      that asks Kore.partyNear runs once a completed turn, and a turn's walk is about 390 units, so a pack may
+      stand up one turn's walk inside its ring: L-4's 768 becomes 380 at the least, still outside a blow's reach.
+
+ambushes:
+  # ------------------------------------------------------------------------------------------------ the Rind
+  R-1:
+    name: Thawing canisters
+    sees: >-
+      Six of the Drift's fourteen canisters steam. As the party comes within 640 a seam lights round the lid,
+      meltwater runs for two seconds with a hiss and a crack of ice, the lid drops and what waited a thousand years
+      steps out: two Yetis, or two Rime Sentries, or four Rime Weavers, or one Rime Colossus, or a Silverback.
+    fair: >-
+      Only steaming canisters are trapped; the eight loot canisters never steam. Each opens once, alone, with open
+      ice on every side, and the ring that wakes it can be walked round.
+    script: 'thaw. One plate ring and one group a canister (groups 61 to 66).'
+  R-2:
+    name: Shapes under the ice
+    sees: >-
+      Beside the cleared way across the Antenna Field are six blisters of clear ice, each with a dark shape curled
+      in it and a fault tag on a stake beside it. The ice ticks. A step on the ice beside one, or a blow that
+      breaks it, and it shatters upward: a Rime Walker stands up out of the shards (two of the six are Rime
+      Sentries).
+    fair: >-
+      The cleared way between the track and the hatch is never trapped. Every blister shows its shape from 2,000
+      units, and each wakes alone. A blister has 100 hit points: two arrows from the way break one and its walker
+      stands for three seconds (two turns) before it comes. The party that never leaves the way meets none of them.
+    script: >-
+      dome. Each blister is a destructible dome of 100 hit points on the court's floor over its own plate, with no
+      pit under it (lane W's R-2, a floor-level dome). The occupant stands hidden at floor level inside it. One
+      plate, one destructible and one group a blister.
+  # ------------------------------------------------------------------------------------------------ D01-D03
+  D01-1:
+    name: The ceiling drawers
+    sees: >-
+      Two long drawers in the vestibule's ceiling are framed in cyan light. Three scan bars slide down the room.
+      When a bar crosses the party the frames flash, the ship's voice says "This specimen is out of its bed", the
+      drawers tip open and three Pruners unfold from each.
+    fair: >-
+      The first ambush on Kore and the gentlest: six light bodies (140 hit points), the frames lit from the door,
+      the west door open behind. Shoot out the three scan emitters (60 each) and the drawers never open.
+    script: 'drop. A plate under each bar''s path; the event checks that an emitter still stands.'
+    fallback: {waits: 'in the air against the vestibule''s north wall, over the lockers', flyers: true}
+  D02-1:
+    name: Filed overhead
+    memorable: true
+    sees: >-
+      The index console at the hall's east end shows three tags lit, and three ceiling drawers are framed in the
+      same cyan. Click the console: the frames flash for two seconds, the drawers tip, and six frozen bodies come
+      down in a shower of frost and stand up: four Rime Walkers, two Rime Sentries. The hall's crew turns on them.
+    fair: >-
+      It is the party's own click, on a console that also lights the hall's loot drawers. What falls is stock, so
+      the Gardener crew in the hall (six Pruners and an Arborist) fights it: the player has ordered a three-way.
+    script: 'drop on `click`. Three slabs, one group (67).'
+    fallback: {waits: 'on the floor behind the north row of index towers, against the drawer wall', flyers: false}
+  D02-2:
+    name: The five tubes
+    sees: >-
+      Of the gallery's twelve tubes five are lit from below and what floats in them is whole. Break any tube, or
+      walk past the middle, and a crack runs up the first with a note like a wet finger on glass; then the next,
+      two seconds apart: a Glass Widow, two Yetis, two Rime Sentries.
+    fair: >-
+      They can be counted from the door, they come one at a time, and the gallery's patrol (two Arborists, six
+      Pruners) goes for them. Breaking a lit tube early starts the same chain: there is no quiet way, only the
+      party's choice of when.
+    script: 'thaw. Five tube destructibles, five timers 2 s apart, one group each (68 to 72).'
+  D02-3:
+    name: Unscheduled reader
+    memorable: true
+    sees: >-
+      Beside the manifest console one wall panel is free of frost and scratched from the inside; something hums
+      behind it. The party clicks the console and the Lantern begins to read: "Destination: Enroth. Bed status:
+      cleared, assumed. Planting on arrival." The ship's voice cuts in, "Unscheduled reader", the panel bulges for two seconds and
+      bursts: two Arborists and four Hedge Pruners file out.
+    fair: >-
+      The panel is in view from the door and has 300 hit points: break it first and the detail is met before the
+      reading, with three free seconds. The Directive completes on the click either way. The door to the Thaw bay
+      stays open.
+    script: 'burst on `click`. The Lantern''s line is queued first (evt.PlayVoiceLine); the burst is a 3 s timer after it.'
+  D03-1:
+    name: The coolant grates
+    sees: >-
+      Two grates lie in the gallery floor over the coolant, each with a blinking service lamp, steam and a rattle.
+      A step onto the first bridge: the lamps go steady, the grates drop into the channel and a flight of six
+      Pruners rises through the steam from each, into the weavers' webs.
+    fair: >-
+      Flyers only, and light. The bridges stay. The webs' six Rime Weavers are stock: twelve Pruners arrive in the
+      middle of them.
+    script: 'hatch. Two plates, groups 73 and 74; flyers rise by themselves.'
+  D03-2:
+    name: The shape in the fin
+    sees: >-
+      In a panel of clear ice in the west wall beside the second landing a giant stands frozen with one fist
+      raised, lit by the aurora moving in the east wall's ice across the shaft. As the party steps onto the landing
+      the panel cracks outward from the fist for two seconds. A Rime Colossus and a Rime Sentry step out.
+    fair: >-
+      It is seen from the first landing. The panel has 200 hit points: break it from below with arrows and they
+      stumble out with three free seconds. The ramp down stays open.
+    script: 'burst. The vault is at the landing''s height (z 1,536).'
+  # ------------------------------------------------------------------------------------------------ D04-D07
+  D04-1:
+    name: The hanging baskets
+    sees: >-
+      Three great baskets of white orchids hang over the nave. The pipes hiss for two seconds before each mist; in
+      those two seconds the baskets sway and shed petals. On the first mist after the party has passed the middle
+      the baskets tip and two orchid mantises drop from each.
+    fair: >-
+      The sway is the tell and comes two seconds ahead. Break the spray valve (80) and no mist ever rises: the
+      baskets never tip, and the mantises in the beds lose their cover too. The nave is open both ways.
+    script: 'drop. The mist''s own timer event runs it once a map variable says the party passed the middle plate.'
+    fallback: {waits: 'among the palms on the raised beds of the nave''s south side', flyers: false}
+  D04-2:
+    name: The cold frame
+    memorable: true
+    sees: >-
+      One pane of the Fern house's glass wall is fogged from inside and shapes move behind it. Past the room's
+      middle the ship's voice says "This bed is overdue", the pane bursts, and a Sower rolls out with its Mister
+      over it and four Snap Pods already rooted in the frame behind. It begins to weed: its first pods go at the
+      snapdragons that were spitting at the party.
+    fair: >-
+      Gardeners burst out into a room of stock, so the ambush starts a three-way that favours whoever stands back.
+      The pane has 30 hit points: one blow opens it early. Both ends of the Fern house stay open; the rooted pods
+      never leave the frame.
+    script: 'burst. Its own group; the Snap Pods are placed rooted in the vault and shown with the rest.'
+  D05-1:
+    name: Honey rain
+    sees: >-
+      Two caps in the brood comb's ceiling are ringed with slow threads of honey, and the comb's hum rises as the
+      party nears the middle. The caps tear and four brood pollinators fall from each in a rain of honey.
+    fair: 'Brood are the weakest bodies in the hive (170 hit points). Both arches stay open. The threads show from the arch.'
+    script: 'drop. Two slabs, one group (78).'
+    fallback: {waits: 'in the air inside the open cells of the comb''s two side walls', flyers: true}
+  D05-2:
+    name: Honey has a price
+    sees: >-
+      One wall of the Wax works glows from behind and shapes crawl on it; the buzz grows when the honey tap runs. A
+      click on the tap or on the chest: the wall splits and six Foragers and two Soldiers pour out.
+    fair: >-
+      It is a click, and the room is optional. The wall has 150 hit points: break it first for three free seconds.
+      Both doors of the Wax works stay open.
+    script: 'burst on `click` (the tap and the chest call the same event, once).'
+  D06-1:
+    name: The wall opens its eyes
+    memorable: true
+    sees: >-
+      Across the Hollow, beside the first landing, there is a knot in the bark the size of a door. As the party
+      steps onto the landing two amber eyes light in it, the bark swings open like shutters and a blossom treant
+      stands rooted in the cell behind, already swinging. It does not come out. It throws root shards across the
+      Hollow at the ladders.
+    fair: >-
+      The eyes light the moment a foot is on the landing and the first slam takes two seconds to fall. The ramp
+      passes 1,024 from the knot and the slam reaches about 400: the outer rail is out of its reach, though not
+      out of its shards. The ramp is open both ways.
+    script: 'cells. The treant is rooted (anchored) and hidden behind shut bark doors (only its eyes show, so it stays `hidden`, not `dormant`); the event `opens` the doors and `show_actors`.'
+  D06-2:
+    name: The second knot
+    sees: 'The same knot at the third landing, 1,536 higher. The player who met the first sees the eyes and knows.'
+    fair: 'The same tell, the same reach. By now the party can shoot it before stepping onto the landing: its eyes are lit, its bark is shut, and a shut knot takes no damage, so there is nothing to gain but the knowledge.'
+    script: 'cells, as D06-1.'
+  D06-3:
+    name: Cables
+    sees: >-
+      Two seams in the Bough hall's ceiling have cables hanging slack from them. Past the middle the ship's voice
+      says "Clearing", the seams open and four Arborists come down on the cables, two a side, landing either side
+      of the party. The garrison's Sowers and Misters are already in the hall.
+    fair: >-
+      Slack cables are this map's tell and the Spring Warden's: the party that learns it here reads her fight. The
+      seams shake for two seconds before they give. Both ends of the hall stay open.
+    script: 'drop. Recess 640. The cables are dressing: the Arborists fall with the slab and take no harm.'
+    fallback: {waits: 'on the floor behind the piers of the amber windows, two a side', flyers: false}
+  D07-1:
+    name: The nest baskets
+    sees: 'Two nest baskets over the first garden deck rock and shed feathers. A step onto the deck and two Butcher Shrikes burst from each.'
+    fair: 'Four light flyers; the ramp down stays open; the rocking shows from the ramp.'
+    script: 'drop. Flyers: the baskets open, nothing falls.'
+    fallback: {waits: 'in the air under the ring gantry, against the wall', flyers: true}
+  # ------------------------------------------------------------------------------------------------ D08-D10
+  D08-1:
+    name: The drift
+    memorable: true
+    sees: >-
+      The gate lever drains the seed drift that buries the silo's east door. As the seed sinks a mound stays behind,
+      and moves. Seed pours off a prow; an eye opens cyan; an engine coughs twice. A Tiller that was buried here a
+      thousand years ago starts, and charges the nearest thing in a straight line.
+    fair: >-
+      The party pulled the lever and stands at it, across the silo from the drift. The mound shows for the 3 s the
+      seed takes to sink and the charge has its 1.2 s wind-up. The west door stays open, and the silo's crew is
+      between the Tiller and the lever.
+    script: 'reveal. The lever''s event lowers the drift (a lift floor) and starts a 3 s timer: `show_actors` 79.'
+  D08-2:
+    name: The chutes
+    sees: >-
+      Seed and chaff sift from three chute mouths in the ceiling, each over a worn brass plate between the columns.
+      A step on a plate: its chute coughs and dumps its load. Two chutes hold three Chaff Lights each, glowing in
+      the dust; the third drops two Mycoids that puff where they land.
+    fair: >-
+      One plate a chute, each plain to see, and the lanes between the columns stay open: the party that steps on
+      none meets none.
+    script: 'drop. Three plates, three groups (80 to 82).'
+    fallback: {waits: 'in the air over the heads of the chute columns', flyers: true}
+  D09-1:
+    name: The sluice grates
+    sees: >-
+      Swimming the First cistern the party passes two sluice grates under the water in the south wall, and bubbles
+      rise from both. Nothing comes out. When the first valve is turned in the gallery above, the water falls, the
+      grates swing down and four basilisks walk out along the bed and up the ramp.
+    fair: >-
+      The bubbles are seen on the swim, a room before the valve. The basilisks walk under water at half speed and
+      the party stands on the gallery above them with bows: the water that hid them is the party's advantage.
+    script: 'cells. The valve''s event `opens` both grates and `show_actors` 83; the cells are flooded with the cistern.'
+  D09-2:
+    name: The siphon floods
+    memorable: true
+    sees: >-
+      The Root siphon slopes down under hanging lotus roots, dry. At its lowest point water drips from above and
+      the floor grate gurgles for three seconds. Then the water comes up, knee, waist, over the head, 448 in twelve
+      seconds, and three koi serpents come in with it. The drain wheel is at the high end, between two russet
+      treants that have been rooted there all along.
+    fair: >-
+      Both doors stay open and 576 of air stays under the ceiling, so nobody is shut in or drowned. The koi are
+      slower than a swimmer (360 against 384). The wheel drains the room in twelve seconds, and a koi whose water
+      is gone dies where it lies (no XP for that, section 9 of abilities.md): the party may fight in the water or
+      empty it.
+    script: 'flood: the water volume rises with its mover (lane W''s W-7, in by K-20); a 12 s timer shows the koi.'
+  D09-3:
+    name: What waits below
+    sees: >-
+      From the gallery the party looks down through 640 of clear water at the Second cistern's bed, where two
+      Peacock Hydras stand among clay jars, ten heads turning to follow it. Turn the second valve and the water
+      falls off them.
+    fair: >-
+      Nothing is hidden: it is an ambush the party springs on itself. Before the valve the hydras are slow (a
+      walker under water moves at half speed) and can be shot from the surface or the gallery, and they spit back.
+      The gallery's stair is the way out.
+    script: 'reveal without hiding: the two are placed on the bed; the valve only lowers the water.'
+  D10-1:
+    name: The crust breathes
+    sees: >-
+      Two patches of crust in the first cellar's floor rise and fall and leak steam. Past the middle each breaks
+      and a Cull drags itself up the pit's slope.
+    fair: >-
+      The breathing is slow and plain. A Cull is slow (170) and climbs for two seconds. Both arches stay open.
+      This room's lesson is used again outdoors on the Midden (L-2).
+    script: 'hatch. Sloped pits, so the walkers climb; groups 86 and 87.'
+  D10-2:
+    name: Under the great caps
+    sees: >-
+      Two giant caps overhang the Spore hall and spores drift from their gills. The first spore sac the party
+      bursts in the hall (or its step past the middle) shakes them: three Puffcaps let go of each and float down.
+    fair: >-
+      The party's own shot starts it, and the chain of sacs was always going to make noise. Puffcaps are slow
+      (170). Three ways out stay open.
+    script: 'drop. The sacs'' shared `on_destroyed` calls it once; flyers.'
+    fallback: {waits: 'in the air behind the stems of the two great caps', flyers: true}
+  D10-3:
+    name: The Cull pit
+    sees: >-
+      The pit's floor is compost with mounds in it. On the ledge at the rim, two Arborists and a Sower tip a load
+      down the wall. When the party reaches the floor the mounds move: eight Culls stand up, and the first of them
+      goes up the ledge for the crew.
+    fair: >-
+      A mound that moves is the tell. The ledge up and the door to the cathedral stay open. The crew above is the
+      Culls' enemy as much as the party is.
+    script: 'reveal. One group (88), shown in three waves 2 s apart.'
+  # ------------------------------------------------------------------------------------------------ D11-D14
+  D11-1:
+    name: The stalls
+    sees: >-
+      Four Bronze Bulls stand behind brass gates, two each side of the aisle, watching. Three wranglers work the
+      far end. The release lever is beside them. Pull it, or walk past the middle, and all four gates drop.
+    fair: >-
+      Everything is in view from the yard gate. Each gate has 200 hit points: break one and take its bull alone,
+      four times. Or pull the lever from the door's side with a missile and let the bulls meet the wranglers first.
+    script: 'cells. Four gate destructibles (200, tagged) and one lever; the bulls are `dormant: true` and the event wakes them.'
+  D12-1:
+    name: The hoppers
+    sees: >-
+      Chaff sifts from two hoppers in the Belt hall's roof. Past the middle one opens and two Arborists drop out;
+      the other spills four Pruners.
+    fair: 'The sifting shows from the arch; both arches stay open; the rest of the crew was in view already.'
+    script: 'drop. Recess 640 for the Arborists.'
+    fallback: {waits: 'the two Arborists on the floor between the first belt and the south wall, the four Pruners in the air over the belts (flyers; only the Arborists need W-12)', flyers: false}
+  D12-2:
+    name: The rattling grates
+    sees: >-
+      Two grates in the sieve decks rattle over the chaff. A step onto the second deck and they fly up: eight
+      Ember Seedlights and four Mycoids rise out of the nest below, into the Pruner flight that hunts them.
+    fair: 'Flyers only, slow ones. The decks stay. It is a three-way from its first second.'
+    script: 'hatch. Flyers; its own group.'
+  D12-3:
+    name: The governor
+    sees: >-
+      Beside the start lever a wall panel is dented outward. Pull the lever: the engine turns over, the ship's
+      voice says "Unscheduled start", the panel flies off and two Harvest Arborists step out of the governor bay.
+    fair: >-
+      The dent is the tell and the panel has 300 hit points. The door to the drum stays open. Two bodies, the
+      room's own tier.
+    script: 'burst on the lever''s event.'
+  D13-1:
+    name: The covers
+    sees: >-
+      Two covers in the Sky hatch's ceiling hang on loose seams with cables. Turn the hatch's wheel: daylight
+      comes in, and a Heliostat is lowered out of each cover, turning to face the party.
+    fair: >-
+      A Heliostat's beam has its two-second tell and its mirror dome is down while it is lowered. The lift stays.
+    script: 'drop. Recess 640; one Heliostat a cover.'
+    fallback: {waits: 'on the floor in the hall''s two east corners, behind the honeycomb ribs', flyers: false}
+  D13-2:
+    name: Under the glass
+    sees: >-
+      Two of the gantries' floor panes show a mirror wheel folded in a cradle below. On the second flare after the
+      party steps out, the panes slide and the two Burning Glasses are lifted into the light.
+    fair: >-
+      They are seen through the floor from the first step, and the flare that raises them is the one the party is
+      already timing. The shutters stay.
+    script: 'hatch by lift (`opens`), on the flare loop''s second pass.'
+  D14-1:
+    name: The cold cell
+    sees: 'A giant shape frozen in the Winter ring''s ice wall, as in the Rimeworks. Past the middle it cracks: two Rime Colossi.'
+    fair: 'The player has seen this exact wall in D03 and can break it first (200) for three free seconds. The arch stays open.'
+    script: 'burst.'
+  D14-2:
+    name: The last baskets
+    sees: 'Three hanging baskets sway and shed petals, as in the Glasshouse. Past the middle a Ghost Mantis drops from each.'
+    fair: 'The Glasshouse taught it. The arch stays open.'
+    script: 'drop.'
+    fallback: {waits: 'in the blossom of the ring''s raised beds', flyers: false}
+  D14-3:
+    name: The Deep Tiller
+    sees: >-
+      Behind bars at the west side of the Harvest ring a Deep Tiller sits with its eye dark. Past the middle the
+      eye lights, the bars drop and it charges.
+    fair: 'It is seen from the arch and its charge has the Tiller''s 1.2 s wind-up and straight line. The arch stays open.'
+    script: 'cells; opening 1,024 x 768 for a body 168 x 246.'
+  # ------------------------------------------------------------------------------------------------ the decks
+  F-1:
+    name: The fogged house
+    sees: >-
+      Of the two glasshouses in the Nursery Rows one is clear and one is fogged white inside, with shapes pressed
+      to the glass and a ticking on the panes. Walk between the houses and eight panes burst outward at once: five
+      Orchid Mantises and three Petal Mantises.
+    fair: >-
+      The fogged house is plain from sixty paces. One arrow through a pane lets them out early, through that one
+      hole, in a file. Open ground all round; fourteen cells from the Glasshouse halt.
+    script: >-
+      burst outdoors: the eighteen panes are structures, each with the tag (outdoor destructibles with W-9; the
+      Glasshouse Pane stand-in row in slice 1). A broken pane, or the deck clock (Kore.partyNear, the gap between
+      the houses), shows its group.
+  F-2:
+    name: The shears come close
+    memorable: true
+    sees: >-
+      The whole deck has a distant snip of shears under the wind. In the Parterre's second ring it grows loud, and
+      a stretch of hedge with brown leaves shakes. As the party passes, the hedge falls outward and a pruning crew
+      steps through: an Arborist, a Sower and six Pruners, a thousand years behind on this maze.
+    fair: >-
+      The sound and the brown leaves. The panel has 120 hit points: cut it first and the crew is caught at work,
+      three seconds late. The walk runs on both ways, and the maze's mantises are stock: they are waiting for the
+      crew, not only for the party.
+    script: 'burst outdoors: the thin hedge panel is a structure (W-9; the Thin Hedge Panel stand-in row until then). Its breaking, or the deck clock (Kore.partyNear), shows its group.'
+  F-3:
+    name: The Fall's ice
+    sees: 'A block of ice in the frost circle with a lit seam and meltwater round it, and two big shapes inside. Break it for the canister under it, or stand by it ten seconds: two Silverback Yetis.'
+    fair: 'The shapes are seen. The party chooses when, and the ten seconds are a warning, not a trap. Open ground. The Rime Walkers under the snow stand up at the yetis'' roar, the Fall''s second beat.'
+    script: 'thaw outdoors: the ice block is a structure (W-9; a stand-in row until then). Its breaking, or ten seconds of Kore.partyNear, shows its group.'
+  F-4:
+    name: Rings on the water
+    sees: 'In the Lilymere''s west reeds rings spread on still water. Wade in and four koi serpents rise.'
+    fair: 'The shore is two cells behind and koi never leave the water. A party that reads the rings shoots from the bank.'
+    script: 'reveal outdoors: the deck clock (Kore.partyNear, the reed bed); its own group; leashed by koi.lua.'
+  L-1:
+    name: The field bays
+    sees: >-
+      South of the swath lies a bare rectangle of stubble with four warning posts. Cross it and two hatches lift:
+      a Harrow Tiller drives up the ramp out of each.
+    fair: 'Four posts and bare ground in a field of grain. The Tillers climb a ramp for three seconds before they can charge. Open field.'
+    script: 'hatch outdoors: the hatches are faces hidden by the deck clock''s event (Kore.partyNear, the bare rectangle); the bays have ramps. Its own group.'
+  L-2:
+    name: The Midden breathes
+    sees: 'Six crusts on the Midden rise and fall and steam. Three hold loot. Under the other three a Cull waits: a Great Cull under one.'
+    fair: 'The Rot''s first cellar taught it. Each crust is a fixture of 100 hit points: break it from a distance and the Cull climbs out toward a party that is ready. Open ground.'
+    script: 'hatch outdoors: the crust plate is a structure (W-9; a stand-in row until then). Its breaking, or Kore.partyNear on the crust, shows that pit''s group.'
+  L-3:
+    name: The cracked silo
+    sees: 'Seed trickles from a crack in one silo''s wall. Break the wall for the ramp of seed it makes, or stand under the crack ten seconds: the wall gives and a flock of eight gleaners boils out with the seed.'
+    fair: 'Gleaners go for the party only while it carries a seed and Lastleaf has an empty Cradle; otherwise they scatter over its head, and the Granary''s Pruners chase them. The trickle is the tell.'
+    script: 'burst outdoors: the cracked silo wall is a structure (W-9; a stand-in row until then). Its breaking, or ten seconds of Kore.partyNear under the crack, shows its group.'
+  L-4:
+    name: The leaf drifts
+    sees: 'In three clearings of the Russetwood a drift of leaves turns in a slow swirl with no wind. Within 768 the drift explodes: a Leafmane Alpha and four Greenwolves.'
+    fair: 'A swirl with no wind, seen down the ride. The rides run on both ways, and a pod hung over two of the three drifts can be shot down on the pack first. Fleet Foot outruns them.'
+    script: 'reveal outdoors: the deck clock (Kore.partyNear, 768 from the drift); one group a drift (101 to 103).'

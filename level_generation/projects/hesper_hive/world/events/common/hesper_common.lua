@@ -38,141 +38,50 @@ local function isSet(bit)
     return bit ~= nil and bit ~= 0 and IsQBitSet(QBit(bit))
 end
 
-local function findDirective(key)
-    for _, directive in ipairs(data().directives) do
-        if directive.key == key then
-            return directive
-        end
-    end
-    return nil
-end
+-- The Web of Worlds' Lantern library (Kore's lane W, K-22): the general half of this file moved to
+-- level_generation/projects/web_world2/shared/web_guide.lua, which Hesper's build installs as world_common.lua (loaded
+-- before this file). Hesper's names stay, each one line on Hesper.guide.
+Hesper.guide = WebGuide.new{world = "hesper", prefix = "hh_", planet = "Hesper", data = data,
+                            unknown = "Unknown Hesper directive: {key}",
+                            after = function(key) return (Hesper.AFTER or {})[key] end}
 
 -- A map's own hook (lane V-W; hesper_crown.lua "Map hooks"): the active map's event titled "hook:<name>" runs right
 -- after this event, in the map's program; arg (a whole number) waits in the named map variable hh_hook_<name>.
-function Hesper.callMapHook(name, arg)
-    evt.SetMapVar("hh_hook_" .. name, arg or 0)
-    evt.CallMapHook(name)
-end
+function Hesper.callMapHook(name, arg) return Hesper.guide:callMapHook(name, arg) end
 
--- A status line held by its length (over 30 characters 2 seconds and one more for each 15, at most 6). With a sound
--- (lane VO) it is the Lantern speaking: the engine's voice queue (evt.PlayVoiceLine) plays the clip on the voice
--- volume with the line as its subtitle, after any line still playing and never over a cinematic; delaySeconds holds
--- it back (a dungeon's first line waits for the map's own arrival text). The clip's length comes from the build
--- (HesperData.voice_seconds).
-function Hesper.say(text, sound, delaySeconds)
-    if text == nil or text == "" then
-        return
-    end
-    if sound ~= nil and sound ~= "" then
-        evt.PlayVoiceLine(text, sound, (data().voice_seconds or {})[sound] or 0, delaySeconds or 0)
-        return
-    end
-    if #text <= 30 then
-        evt.StatusText(text)
-    else
-        evt.StatusText(text, math.max(2, math.min(6, 2 + #text // 15)))
-    end
-end
+-- A Lantern line: status text, or with a sound the engine's voice queue (evt.PlayVoiceLine; the clip's length from
+-- HesperData.voice_seconds); a line of text in the Lantern's turn; the line `key` of directives.yml lantern.voice.
+function Hesper.say(text, sound, delaySeconds) return Hesper.guide:say(text, sound, delaySeconds) end
+function Hesper.sayAfter(text, delaySeconds, alone) return Hesper.guide:sayAfter(text, delaySeconds, alone) end
+function Hesper.lantern(key, delaySeconds) return Hesper.guide:lantern(key, delaySeconds) end
 
--- A line of text in the Lantern's turn, shown right after the line queued just before it has been spoken (an
--- implant's name after the boss line, the relay's stat after its line). alone: no line of its own to follow; it waits
--- delaySeconds and its turn.
-function Hesper.sayAfter(text, delaySeconds, alone)
-    if text ~= nil and text ~= "" then
-        evt.PlayVoiceLine(text, "", 0, delaySeconds or 0, not alone)
-    end
-end
-
--- The Lantern's line `key` (directives.yml lantern.voice: {text, sound}; HesperData names the text `lantern`), spoken.
--- Returns false for an unknown key.
-function Hesper.lantern(key, delaySeconds)
-    local line = (data().lantern.voice or {})[key]
-    if line == nil then
-        return false
-    end
-    Hesper.say(tr(line.lantern), line.sound, delaySeconds)
-    return true
-end
-
--- Implants (H-99) come identified, as the Archive lectern gives its four. With actorIndex (the boss whose death paid
--- it, H-106) the items join that corpse's loot, looted like the rest and never on the cursor; a death with no actor
--- to hold them (an emptied corpse, a scenario's replay) and a reward that is no kill give them. Returns the names of
--- the implants paid.
+-- Pay (H-99, H-106: with actorIndex the items join that boss's corpse), the implants a boss carries, and a line with
+-- the implants it paid, each "Implant: ..." a line of its own.
 local function pay(experience, items, sets, actorIndex)
-    for _, bit in ipairs(sets or {}) do
-        SetQBit(QBit(bit))
-    end
-    if experience ~= nil and experience > 0 then
-        evt.ForPlayer(Players.All)
-        AddValue(Experience, experience)
-        evt.ForPlayer(Players.Current)
-    end
-    local implants = {}
-    for _, item in ipairs(items or {}) do
-        local name = (data().implants or {})[item]
-        local options = name ~= nil and {identified = true} or {}   -- never nil: GiveItem reads (level, type)
-        if actorIndex == nil or not evt.AddMonsterLoot(actorIndex, item, options) then
-            evt.GiveItem(item, options)
-        end
-        if name ~= nil then
-            table.insert(implants, name)
-        end
-    end
-    return implants
+    return Hesper.guide:pay(experience, items, sets, actorIndex)
 end
 
--- The implants a boss's scene item holds (H-106 `carried`), for the Lantern's line at its death.
 local function carriedImplants(carried, implants)
-    for _, item in ipairs(carried or {}) do
-        local name = (data().implants or {})[item]
-        if name ~= nil then
-            table.insert(implants, name)
-        end
-    end
-    return implants
+    return Hesper.guide:carriedImplants(carried, implants)
 end
 
--- A Lantern line and the implants a reward paid or a dead boss holds (H-99, H-106): the line spoken, then each
--- "Implant: Chitin Graft." as a line of its own (lane VO: the subtitle is the spoken words, nothing appended).
--- delaySeconds holds the implant lines back when there is no spoken line, so a line another Directive of the same
--- kill speaks goes first (Lord Xith: Depose the Court speaks for him).
 local function sayWithImplants(line, sound, implants, delaySeconds)
-    local spoken = line ~= nil and line ~= ""
-    if spoken then
-        Hesper.say(tr(line), sound, delaySeconds)
-    end
-    for _, name in ipairs(implants) do
-        Hesper.sayAfter(tr("Implant: {item}.", {item = tr(name)}), spoken and 0 or 0.5, not spoken)
-    end
+    return Hesper.guide:sayWithImplants(line, sound, implants, delaySeconds)
 end
 
-function Hesper.isDone(key)
-    local directive = findDirective(key)
-    return directive ~= nil and isSet(directive.done)
-end
+function Hesper.isDone(key) return Hesper.guide:isDone(key) end
 
-function Hesper.complete(key, actorIndex, quiet)
-    local directive = findDirective(key)
-    if directive == nil then
-        evt.StatusText(tr("Unknown Hesper directive: {key}", {key = tostring(key)}))
-        return false
-    end
-    if isSet(directive.done) then
-        return false
-    end
-    SetQBit(QBit(directive.done))
-    local implants = carriedImplants(directive.carried,
-                                     pay(directive.experience, directive.items, directive.sets, actorIndex))
-    if not quiet then
-        sayWithImplants(directive.lantern, directive.sound, implants)
-    end
-    -- Lane V-W: what a Directive opens beyond its bits (hesper_crown.lua: the Crown, the storm, the Archive vault).
-    local after = (Hesper.AFTER or {})[key]
-    if after ~= nil then
-        after(directive)
-    end
-    return true
-end
+-- Complete a Directive by its key; Hesper.AFTER[key] (hesper_crown.lua) runs after it. Returns true when this call
+-- completed it.
+function Hesper.complete(key, actorIndex, quiet) return Hesper.guide:complete(key, actorIndex, quiet) end
+
+-- The way home (K-22, progression.md 4.4): the Gate Mesa's gate ring and each lit beacon open the box (Kore's lane W,
+-- task 0.4: Kreegfall's and Vharakesh's gen.py wire them); the gate ring says gate_home once and a beacon
+-- beacon_home once, as the box first opens. And the one test of where a party is (K-30).
+function Hesper.home(eventId, continueStep) return Hesper.guide:home(eventId, continueStep) end
+function Hesper.gateRing(eventId, continueStep) return Hesper.guide:home(eventId, continueStep, "gate_home") end
+function Hesper.beacon(eventId, continueStep) return Hesper.guide:home(eventId, continueStep, "beacon_home") end
+function Hesper.partyNear(point, radius) return Hesper.guide:partyNear(point, radius) end
 
 function Hesper.armouryReached()
     return Hesper.complete("derelict")
@@ -256,18 +165,7 @@ end
 
 -- Directives whose condition is a set of QBits (Depose the Court: the three lords' bits).
 local function checkBits()
-    for _, directive in ipairs(data().directives) do
-        local bits = (directive.when or {}).bits
-        if bits ~= nil and not isSet(directive.done) then
-            local all = true
-            for _, bit in ipairs(bits) do
-                all = all and isSet(bit)
-            end
-            if all then
-                Hesper.complete(directive.key)
-            end
-        end
-    end
+    return Hesper.guide:checkBits()
 end
 Hesper.checkBits = checkBits
 
@@ -511,9 +409,9 @@ end
 
 local function signalText()
     if isSet(data().qbits.cleansed) then
-        return "The second signal is clear now: a frozen moon, further out on the web."
+        return tr("The second signal is clear now: a frozen moon, further out on the web.")
     end
-    return "A second signal answers on the web. It is too faint to follow while this hive lives."
+    return tr("A second signal answers on the web. It is too faint to follow while this hive lives.")
 end
 
 -- What the story finished stays gone (DECISIONS H-79, lane V-Q) ----------------------------------------------------
@@ -891,6 +789,20 @@ Hesper.FONTS = {
 -- the other's day.
 Hesper.FONTS.hall_fount = {known = "hh_font_ember", limit = "party_daily", drink = Hesper.FONTS.ember_font.drink}
 
+-- Each font's known picture as a literal SetSprite: a map loads only the decoration models its scripts name in a
+-- literal SetSprite (DecorationModelManifest.cpp, mapEventSpriteNames). With the computed name a drunk font vanished
+-- and kept its collision, an invisible wall (D12's Black Ichor Pool, Discord 2026-12-04).
+local SHOW_KNOWN = {
+    hh_font_ember = function(cog) evt.SetSprite(cog, 1, "hh_font_ember") end,
+    hh_well_fury = function(cog) evt.SetSprite(cog, 1, "hh_well_fury") end,
+    hh_well_brood = function(cog) evt.SetSprite(cog, 1, "hh_well_brood") end,
+    hh_font_hive_mind = function(cog) evt.SetSprite(cog, 1, "hh_font_hive_mind") end,
+    hh_well_furnace = function(cog) evt.SetSprite(cog, 1, "hh_well_furnace") end,
+    hh_font_ember_skin = function(cog) evt.SetSprite(cog, 1, "hh_font_ember_skin") end,
+    hh_well_queen = function(cog) evt.SetSprite(cog, 1, "hh_well_queen") end,
+    hh_pool_black = function(cog) evt.SetSprite(cog, 1, "hh_pool_black") end,
+}
+
 -- limitKey (lane V-W): the name of the party's daily limit when one font kind stands in several places (each
 -- dungeon's Black Ichor Pool keeps its own day); the font's key by default.
 function Hesper.drinkFont(key, cog, broodSlot, broodGroup, limitKey)
@@ -926,7 +838,7 @@ function Hesper.drinkFont(key, cog, broodSlot, broodGroup, limitKey)
     end
     -- A map-2 well without its own "known" decoration yet (lane V-P) keeps its picture.
     if cog ~= nil and cog ~= 0 and font.known ~= nil then
-        evt.SetSprite(cog, 1, font.known)
+        SHOW_KNOWN[font.known](cog)
     end
     evt.ForPlayer(Players.Current)
     Hesper.say(line)

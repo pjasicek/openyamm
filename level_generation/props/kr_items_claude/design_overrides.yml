@@ -1,0 +1,5 @@
+# Hand corrections per design, applied over designs.py's family defaults.
+kr_relic_monocle:
+  # A headband of metal strips and a lens: nothing of leather; the inside of the band is metal.
+  unseen_material: metal
+  material_classes: [metal, gem, horn]

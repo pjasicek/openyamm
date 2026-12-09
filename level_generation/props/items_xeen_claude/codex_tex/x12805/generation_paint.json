@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png in place. Use its alpha as a locked stencil. Preserve the entire 1536x2048 (3:4) transparent canvas with 3 columns by 4 rows of 512px square cells. Preserve every grey pixel's location, outline, size, camera, foreshortening, openings and gaps. Rows 1-2 show FRONT, BACK, LEFT / RIGHT, TOP, empty. Rows 3-4 repeat exactly these five views, same positions offset by half the height. Paint ONLY grey surfaces. Upper half: unlit game albedo of Monolith, a huge single gauntlet of carved brown stone plates engraved with key patterns, stone fingers, orange-amber faceted luminous gemstone in the back of the hand. Match design_reference.png for facets, engraving, scrollwork, swirls, and ornament placement on each surface. Match icon_x8.png for color, ignore its magenta backdrop. No cast shadows, AO, hot highlights, reflections, external glow, outlines, sparkles, ground, text or grid lines. Lower half: material-ID pass only, registered pixel for pixel to upper half. Fill every part of each silhouette with one flat solid pure RGB color: metal including bronze trim #FF0000, leather and fur #00FF00, cloth and hair #0000FF, gemstones/crystal/glass/enamel #000000. Use opaque black for stone as the neutral category. No shading, texture, outlines, blended interior colors or antialiasing between material IDs. Maintain real alpha transparency outside all silhouettes and in all guide gaps. Leave col 3 of rows 2 and 4 transparent. Return one PNG.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "36ae837deed079f9f90bb1eb47143725b0c220158499be88d29fdc972573eed7"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "ab9ba9eb46058abb8eee79a553c32405372ce2bdf8978eeb8df5b9c602cda4f2"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "8942cde5171fdfeb9c6eacac544bbaa3951a464188556bc33f8fb1576722fd28"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579c-f3fd-7830-9756-bece8c5bf852/exec-f2799f74-0190-416d-a9d7-b84dc194662c.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

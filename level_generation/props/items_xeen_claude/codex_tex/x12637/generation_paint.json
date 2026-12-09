@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png (the grey sheet) in place as a pixel-registered texture projection atlas. Use design_reference.png only for painted details and icon_x8.png only for palette. Preserve the grey sheet's entire alpha channel and every object's camera, size, angle, outline and location. Output 1536x2048 portrait 3:4 PNG with actual transparency. Three columns by FOUR rows of square cells. Row 1 FRONT BACK LEFT as posed in guide, row 2 RIGHT TOP empty. Paint these five views with unlit base color of Darkstone Sentinel Helmet, closed great helm of black-purple ebony steel with faceted plates, etched glowing violet rune on brow and cheeks, dark mesh visor, grey chain-mail aventail. Follow master facets, engravings, scrollwork, swirls and trim. No lighting, cast shadows, AO, hot highlights, reflections, glow halo, sparkles, aura, ground, outlines, text. Rows 3 and 4 are the exact same five silhouettes again, in exact same positions relative to their cells, this time ONLY solid material identification colors. Metal including mesh, mail, rims, steel and engraved metal is flat pure RGB(255,0,0). Leather/fur pure green #00FF00, cloth/hair pure blue #0000FF, actual gems/crystal/enamel/glass pure black #000000, matte nonmetal solid pure yellow #FFFF00 only where actually present. Inside mask silhouettes every pixel exactly one of these values, zero texture/shading/lines/color blends. Preserve every transparent opening; bottom right of each two-row block completely transparent. Never redraw geometry, move objects or rearrange the atlas.\nCorrection: use the guide as a locked alpha stencil. Lower half should look like five clean, completely solid, flat red stickers on transparent, perfectly tracing EACH opaque guide region, including dark gray surfaces. No red speckling or mist between shapes, no internal edge lines, no cutouts where the guide is opaque. Paint smoothly up to these same five stencil boundaries in the upper half.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "3bd68446297d8e75fb7948767cc548c8ec6e30ae59691d227f195674accd6879"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "476b78f57d2cf19845ed18c93ab96d5b720d92aabb8f99318e7efd3ecdf060d4"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "39780343994e1aa0745311112f4ee6b19bcca58093a5577d6631efd8d061b07f"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25798-72e3-7a92-b031-f0b8d474a9e0/exec-5ba7f1f9-ea2f-4fd0-9f53-82c16ce12872.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

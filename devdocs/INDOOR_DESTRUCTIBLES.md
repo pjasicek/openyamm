@@ -31,6 +31,42 @@ destructibles:
 `game/indoor/IndoorMapData.h` `IndoorDestructible`; parsed by `game/maps/IndoorSceneYml.cpp` (an overlay's list
 replaces the base scene's). An entry needs a cog or a decoration cog and a positive hp.
 
+## Outdoor maps (Kore W-9, 2026-12-05)
+
+An outdoor scene's `destructibles` (a whole BModel each, `OutdoorDestructible`) are allowed on ordinary (classic)
+maps too, as are its `trigger_volumes`, and take the indoor contract's additions:
+
+```yaml
+destructibles:
+  - source_object_index: 901        # the save key and the Lua id
+    runtime_object_id: 0
+    source_name: "thing:pane_03"
+    initial_hp: 20
+    initially_damage_enabled: true  # default false
+    destruction_sound: Events/glass_smash.wav
+    effect: openyamm:fx/destructible/glass
+    effect_scale: 0.5
+    destroyed_event: 64994          # run once, at the next world update after it breaks
+    damaged_event: 64995            # run after every hit that damages it
+    title: Glass pane               # right-click inspect, as indoors
+    description: "A pane of the nursery's glass."
+    thin: true                      # the outdoor bake: casts no baked shadow (a pane, a panel)
+    binding: {target_kind: odm_bmodel, bmodel_index: 63, bmodel_name: SgnTavernW, auxiliary_bmodel_indices: []}
+trigger_volumes:
+  - source_object_index: 902
+    source_name: "thing:gate"
+    position: {x: -9728, y: -10600, z: 256}
+    half_extents: {x: 192, y: 192, z: 256}
+    outputs:
+      - {action: event, event: 64996}                       # runs the map event when the party walks in
+      - {action: destroy, target_source_object_index: 901}  # damage_on, damage_off, damage, destroy, remove
+```
+
+A broken outdoor destructible stays broken through a map refill (its state is kept; indoors a refill still restores
+them). An outdoor scene overlay may carry both lists (each replaces the base scene's). Tests: runtime
+`tests/OutdoorClassicMechanismTests.cpp` (Kore W-9 cases); scenario
+`level_generation/projects/web_world2/kore/tests/engine/w9_outdoor_destructible.yml`.
+
 ## Runtime
 
 `IndoorWorldRuntime` (game/indoor):

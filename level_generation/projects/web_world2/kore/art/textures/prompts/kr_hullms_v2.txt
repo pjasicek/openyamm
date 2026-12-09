@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: Rime Alloy, the inside of an Ancient nursery ship frozen for a thousand years: smooth bone-white and cream ceramic-metal panels with rounded corners and thin inlaid lines, aged with hairline cracks, faint stains and moss in the seams, hoar frost and short icicles in the cold rooms, small cyan signal lights used sparingly, fittings of verdigris bronze.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. the same pale warm-cream ashlar hull slabs as Reference 3, exactly two staggered courses with thin joints (one horizontal joint through the middle and along the top and bottom edges, the upper course's vertical joints at the edges and the middle, the lower course's at the quarters), weathered low on a garden wall: soft olive and green moss in uneven drifts and damp darker streaks running down, thickest in the joints, covering about a third of the canvas spread evenly over it, the cream showing everywhere between. Fine textures only: no ivy leaves, no rosettes, no large clumps, no single eye-catching patch, so the canvas repeats without a visible pattern.

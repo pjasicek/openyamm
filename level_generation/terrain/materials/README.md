@@ -64,8 +64,13 @@ distant sea, plus the coverage mask of every liquid edge tile (`worlds/<world>/t
   chromatic fringe). The seabed samples the main web with its lines bent by a few sine waves and a faint finer web
   drifting the other way; the 2-layer array takes stage 0.
 - **Seabed cost**: the water turns opaque at `opaque_depth` (72), so only open-water cells with some vertex
-  shallower than that draw their seabed; the water's opacity reads the same rendered heights, so it is already
-  opaque wherever the seabed stops (no cell edge can show). Below `detail_depth` (24) the seabed is plain: one sand
+  shallower than that draw their seabed, plus the open-water cells within `seabed_depth / 0.096` units of them (two
+  cells at the usual 96). The water's opacity follows the depth straight down, so a slanting view enters the
+  see-through shallows and meets the seabed further out, up to `seabed_depth / tan(angle)` away: without the margin
+  the sky showed through the shallows at cell edges (issue #93, Castle Ironfist's beach). The margin covers views
+  down to about 5.5 degrees; flatter views are mostly the surface's reflection. Seabed cells wholly under the water
+  are their own index range, left out of the sun shadow casters and of the water reflections whose plane lies above
+  them (the reflection's clip plane discarded them anyway). Below `detail_depth` (24) the seabed is plain: one sand
   sample, the bake as it is, no detail normals, anti-tiling, relighting or mesh shadows; the full path fades into
   it over the half depth above, so there is no seam. Drawing the full seabed under all the sea cost +0.3 ms at a
   shore pose looking out to sea.

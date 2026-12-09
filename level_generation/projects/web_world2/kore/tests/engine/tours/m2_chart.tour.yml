@@ -1,0 +1,42 @@
+# M-2 proof (anything drawn): the Web of Worlds chart at 1600 by 900 (the Town Portal page is 640 by 480 page units,
+# drawn 1.875 times at x 200). Every state twice, 0.4 s apart, so a comparison keeps only the pixels each binary agrees
+# with itself on (the halo pulses and the threads run). The pointer rests off the chart. With Kore absent this is
+# Hesper's chart, infested, then cleansed, then its Signal II chosen; with Kore mounted (KORE=1 runs the Kore tour,
+# m2_kore.tour.yml) the same shots show both planets.
+#   menu_tour.sh <label> <binary> mm6 oute3.odm m2_chart
+output_dir: "@OUT@"
+exit: true
+steps:
+  - wait: 2.0
+  - console: render hud on
+  - pointer_move: [1560, 880]
+  - console: qbit set 784
+  - wait: 0.5
+  # The campaign's QBit pops its completion certificate: dismiss it and let its status line pass.
+  - key: Escape
+  - wait: 4.0
+  - console: townportal web
+  - wait: 1.0
+  - capture: infested_a
+  - wait: 0.4
+  - capture: infested_b
+  - key: Escape
+  - wait: 0.5
+  - console: qbit set 120060
+  - wait: 0.5
+  - key: Escape
+  - wait: 4.0
+  - console: townportal web
+  - wait: 1.0
+  - capture: cleansed_a
+  - wait: 0.4
+  - capture: cleansed_b
+  - click: [828, 609]
+  - wait: 0.3
+  - pointer_move: [1560, 880]
+  - wait: 0.5
+  - capture: signal_a
+  - wait: 0.4
+  - capture: signal_b
+  - key: Escape
+  - wait: 0.5

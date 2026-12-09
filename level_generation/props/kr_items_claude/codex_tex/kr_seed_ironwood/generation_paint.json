@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked alpha stencil. Preserve the 1536x2048 3:4 transparent sheet and all ten exact contours, sizes, gaps, cell positions and orientations. Three equal columns, four equal rows. Row 1 horizontal nut stem right, horizontal nut stem left, circular nut end. Row 2 circular cap end stem toward viewer, horizontal top view stem right, transparent empty cell. Rows 3 and 4 repeat precisely the geometry directly above offset 1024 px. Recolor only inside the existing grey silhouettes. Rows 1-2 unlit base color: Ironwood Nut, a large glossy red-brown acorn on its side with overlapping brown bark scales on the stem end, short woody stem, matte bone-ivory and worn gold-brass filigree band with pale green leaves and pink-cream petals, tiny turquoise studs, moss in crevices. Follow design_reference.png for facets, engraving, scrollwork and texture, icon_x8.png for color. No highlights, reflections, lighting, shadows, AO, outlines, scene, text or glow. Rows 3-4 are the pixel-registered material classification of rows 1-2. Fill each entire silhouette in solid categorical colors, hard internal edges, ZERO shading, variation or blends. Exact RGB 255,255,0 for nut, bark, stem, bone ivory, vegetation and all matte nonmetals; exact RGB 255,0,0 only for metal filigree, bezels and brass; exact opaque RGB 0,0,0 for turquoise gemstones. Transparent background everywhere outside all silhouettes; row 2 column 3 and row 4 column 3 entirely transparent. Corrective instruction: tightly clip artwork to source alpha for all ten silhouettes. Clean cutouts with absolutely clear negative space between objects, no flecks or fringe. Use uniform solid flood fills in the masks, omit all bark lines and leaf lines inside yellow regions. Preserve the exact guide canvas margins.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "1ec80a8a7897db79b06cf643783a3273934a467cf7a4e8382cc823e4d1e9dfae"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "44160d38b6a10475dce10e823563655e89af41bc9470b43f547f27486391a23b"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "5a1643b7d0de61417e6cff34191855002048fc1e140e72d0a87e8bc74ccd197c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24657-a868-7c32-96e5-e2d9a7f148dd/exec-3af203e1-d2b5-4f8a-b036-ce86511a8bea.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

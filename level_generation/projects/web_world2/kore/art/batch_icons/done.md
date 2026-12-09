@@ -1,0 +1,3 @@
+- [i01_signal](../raw/i01_signal.png) shows a pale frozen moon with frost-softened craters and long, straight ice ridges.
+- [i02_kore](../raw/i02_kore.png) reveals a green-gold garden through a round hull window, with a green aurora above the fins and a trailing frost wake.
+- [i03_fallow](../raw/i03_fallow.png) shows the same garden at night, with scattered warm lights and a thin crescent of daylight along the window’s edge.

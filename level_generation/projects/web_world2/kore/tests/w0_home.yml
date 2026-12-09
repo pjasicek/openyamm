@@ -1,0 +1,71 @@
+# Lane W, task 0.5 (progression.md 4.4, K-22): the gate ring's event on kr_w0.blv refuses where the rules refuse a
+# Town Portal (lane E's S-13; the rules' answer stood in for); otherwise its box has one button per finished campaign
+# and the button sends the party to that town's Town Portal arrival, at no cost; Kore's goodbye is said there and the
+# return line on the next Kore map. Through a save, a load and a refill.
+id: kore.w0_home
+title: "Kore's way home: refused where the rules refuse, a button per finished campaign, home and back, across a refill"
+world: kore
+mode: faithful
+tags: [kore, w0]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - lua_event: {source: "SetQBit(QBit(784)) SetQBit(QBit(783)) evt.SetMapVar('kr_w0_marker', 1)"}
+  - spawn_actor: {monster_id: 12320, x: 700, y: 0, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local asked = nil
+        AskChoiceWithAnswerSteps = function(eventId, fallback, text, choices) asked = choices end
+        local yellow, red = evt.GetEnemyDetectorState()
+        assert(yellow or red, "something hunts the party")
+        -- Lane E's S-13: the gate refuses where a Town Portal would be refused (Standard refuses none here: the rules'
+        -- refusal is stood in for; w0_beacon.yml shows the gate open while hunted under Standard).
+        local refusal = evt.TownPortalRefusal
+        evt.TownPortalRefusal = function() return "Madness is not a place for cowards" end
+        Kore.home(3, nil)
+        evt.TownPortalRefusal = refusal
+        assert(asked == nil, "the gate refuses where the rules refuse")
+  - play_lua: {source: "clear_hostiles(5000)"}
+  - advance_runtime: {seconds: 1}
+  - save_game: {name: w0_home}
+  - load_game: {name: w0_home}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kr_p0.blv, x: -512, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - advance_game_time: {days: 673}
+  - set_pose: {map: kr_w0.blv, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        local asked = nil
+        AskChoiceWithAnswerSteps = function(eventId, fallback, text, choices) asked = choices end
+        assert(evt.GetMapVar("kr_w0_marker", 0) == 0, "the map refilled (its variables reset)")
+        Kore.home(3, nil)
+        assert(asked ~= nil and #asked == 2, "one button per finished campaign (MM6, MM7)")
+  - play_lua:
+      source: |
+        click(3)
+        wait(0.5)
+  - select_topic: {match_label: "New Sorpigal"}
+  - advance_runtime: {seconds: 4}
+  - assert: {map: oute3.odm}
+  - lua_event:
+      source: |
+        assert(evt.GetGlobalVar("kr_away", 0) == 1, "Kore marks a trip home")
+        -- The goodbye was queued by Kore's on-leave hook (its rotation advanced); the voice queue plays it on arrival.
+        assert(evt.GetGlobalVar("kr_turn_leave", 0) == 1, "Kore's goodbye was queued")
+  - set_pose: {map: kr_w0.blv, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_away", 0) == 0, "back on Kore")
+        assert(evt.GetGlobalVar("kr_said_voice.return_first", 0) == 1, "the first return line is said")

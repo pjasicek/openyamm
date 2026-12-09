@@ -1,0 +1,23 @@
+# Lane W, wave 4: the star chart's last state, from the after-Year save (output/kore/W/saves/kr_after_year.oysav:
+# 121060 set by tests/w4_year.yml). The save brings up Kore's completion certificate on load (it predates the
+# record), which hid the chart in the screenshot tour (tests/w4_chart_fallow.tour.yml). This menu tour closes it with
+# Escape first (WinGameScreen takes Escape, Return or a click after 0.6 s), then opens the chart by the console and
+# clicks Kore's disc (1600x900 canvas). Run with
+#   tools/run_game.sh --isolated kore-w-chart-fallow --binary output/kore/bin/openyamm --assets <root> --world kore
+#     --save output/kore/W/saves/kr_after_year.oysav --seconds 40
+#     --set debug.menu_input_tour_path=<this file>
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/W/chart
+exit: true
+steps:
+  - wait: 2
+  - capture: 03-fallow_certificate_on_load
+  - key: Escape
+  - wait: 2
+  - expect: gameplay
+  - console: lua SetQBit(QBit(121050))
+  - console: townportal web
+  - wait: 2
+  - capture: 04-chart_fallow
+  - click: [828, 608]
+  - wait: 1
+  - capture: 05-chart_fallow_kore_selected

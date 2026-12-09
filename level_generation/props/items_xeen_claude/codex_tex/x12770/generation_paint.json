@@ -1,0 +1,14 @@
+{
+  "prompt": "Edit image 1 paint_mask_guide.png as a locked alpha stencil. Preserve the entire 1536x2048 transparent 3:4 canvas, 3 columns by 4 rows, including all blank space. Recolour only existing grey pixels. Image 2 is the design reference and image 3 is the colour reference. Top two rows: unlit albedo matching the reference polished steel facets, brass collar, small round dark iron guard, brown crossed grip cords and metal pommel. Preserve all original views and proportions including the two tiny end views and the two extremely thin edge views. Lower two rows duplicate the silhouettes exactly but use only flat ID colours: metal pure #FF0000, cords/cloth pure #0000FF, leather/fur pure #00FF00, matte solids pure #FFFF00, gemstones/glass/enamel/liquid pure #000000. No gradients, shading, outlines, antialiased colour blends inside masks, lighting, reflections, glow, ground, text or added objects. Row 2 and row 4 column 3 empty. Keep every gap transparent.",
+  "inputs": {
+    "paint_mask_guide.png": "21ca3cc6e2f4b9002b186aa7e4df1271a137e4e343b9909169ca3098033416aa",
+    "design_reference.png": "82b747a8305b95061eee00e1fb815874b61af5a9a2a0a4a5f02264ad7dea36fe",
+    "icon_x8.png": "46a088798b36e8f3f890a9d41ad915abeda084d3d8062f0e2d526a421b409734"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a8-1c57-7e41-bd13-865ae3d8df39/exec-60d4266f-a124-460c-a42b-cf621b41cb6c.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

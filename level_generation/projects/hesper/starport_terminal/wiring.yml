@@ -1,0 +1,27 @@
+format: 0
+events:
+  - id: evt:cut_power
+    preset: script
+    trigger: call
+    condition: {not: {qbit: guns_destroyed}}
+    effects:
+      - qbit: guns_destroyed
+      - clear_qbit: guns_active
+      - qbit: forge_active
+      - qbit: seedship_active
+      - lua: |-
+          evt.ForPlayer(Players.All)
+          AddValue(Experience, 100000)
+      - text: "Ship AI: Landing guns offline. Foundry and Seedship targets added."
+  - id: evt:cycle_leaf
+    preset: door
+    source: door:pressure_leaf
+    title: Cycle pressure door
+  - id: evt:leave
+    preset: exit
+    source: exit:apron_hatch
+    title: Return to Starport Reach
+  - id: evt:manifest
+    preset: chest
+    source: chest:manifest
+    title: Chest

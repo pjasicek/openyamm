@@ -13,6 +13,11 @@ closed by an inner copy just under the scalp and a rim), which the paint carries
 lowest point as Meshy stood it: of the convex hull's faces that hold the surface's centroid above them (stable), the
 one closest to facing down becomes the floor, so a tricorn whose ribbon hangs below the brim lies on brim and ribbon
 instead of floating on the ribbon's tip. Tilts over 35 degrees (`settle_limit`) are refused (the item stays as worn).
+`lay` (the gauntlets, designs.py): Meshy stands a gauntlet fingers up as painted; it is first laid down with its
+painted side up and its fingers to +Y, then settled; `lay: flat` (the Meshy rings): the thinnest principal axis turned
+up, so the ring lies on its side, then settled (designs.py `settle_limit` 60). `drop_inside` (design_overrides.yml):
+spheres [x, y, z, radius] in the stood item's frame; loose islands wholly inside one are removed after the settle (a
+stone Meshy left lying in a ring's finger hole).
 Usage: blender --background --python stand_meshy.py -- <design> [...]"""
 import json
 import math
@@ -21,7 +26,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -156,7 +161,8 @@ def settle(bm, limit=35.0):
 def stand(design):
     entry = DESIGNS[design]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(HERE, 'meshy', 'meshy', f'{design}_st_v1', 'model_urls_glb.glb'))
+    job = entry.get('meshy_job', f'{design}_st_v1')   # design_overrides.yml: a retried shape's job
+    bpy.ops.import_scene.gltf(filepath=os.path.join(HERE, 'meshy', 'meshy', job, 'model_urls_glb.glb'))
     meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
     bm = bmesh.new()
     for obj in meshes:
@@ -185,6 +191,20 @@ def stand(design):
                 flipped += len(island)
     loose = [v for v in bm.verts if not v.link_faces]
     bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    if entry.get('lay') == 'flat':
+        # A ring stands on its band as painted: its thinnest principal axis (the band's axis) turned up, so it lies
+        # on its side; settle then tips it toward its setting.
+        import numpy
+        points = numpy.array([v.co[:] for v in bm.verts])
+        _, vectors = numpy.linalg.eigh(numpy.cov((points - points.mean(axis=0)).T))
+        axis = Vector(vectors[:, 0].tolist())
+        if axis.z < 0:
+            axis.negate()
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=Vector(),
+                         matrix=axis.rotation_difference(Vector((0, 0, 1))).to_matrix())
+    elif entry.get('lay'):
+        # A gauntlet stands fingers up as painted: laid down with the painted (front, -Y) side up, fingers to +Y.
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=Vector(), matrix=Matrix.Rotation(math.radians(-90), 3, 'X'))
     tilt = settle(bm, entry.get('settle_limit', 35.0)) if entry.get('settle') else 0.0
     points = [v.co for v in bm.verts]
     lo = Vector([min(p[i] for p in points) for i in range(3)])
@@ -193,6 +213,18 @@ def stand(design):
     shift = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
     for v in bm.verts:
         v.co = (v.co - shift) * scale
+    drop = entry.get('drop_inside', [])
+    if drop:
+        # Loose pieces Meshy left where they do not belong (a stone lying in a ring's finger hole): islands wholly
+        # inside one of the spheres [x, y, z, radius] of the stood item are removed. The settle is done first, so
+        # the spheres stay where a stand without them put the piece.
+        bm.faces.index_update()
+        for island in islands(bm):
+            corners = [v.co for face in island for v in face.verts]
+            if any(all((c - Vector(s[:3])).length < s[3] for c in corners) for s in drop):
+                removed += len(island)
+                bmesh.ops.delete(bm, geom=island, context='FACES')
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     cap = entry.get('hair_cap')
     if cap:
         removed_hair, capped = hair_cap(bm, cap, (hi.z - lo.z) * scale)

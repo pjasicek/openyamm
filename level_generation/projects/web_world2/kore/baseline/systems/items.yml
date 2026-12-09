@@ -1,0 +1,729 @@
+# Kore items (lane S baseline, 2026-12-04, rulings K-15 to K-30: the four herbs are capped, K-20; nothing else changed). Design data, not yet a build input: the schema is Hesper's
+# `level_generation/projects/hesper_hive/world/source/items.yml` (hesper.items.v1), so Kore's build_world.py can read
+# it as it stands once ids are final. Columns named here are those of `assets_dev/engine/data_tables/items.txt`
+# (Value, Equip Stat, Skill Group, Mod1 damage or armour, Mod2 bonus) and `item_effects.txt` (effect columns by name).
+#
+# Ranges inside Kore's items 13000-13999 (progression.md "Ids"):
+#   13001-13007 seeds, 13011-13015 type seeds, 13021-13024 primal reagents, 13101-13119 relics,
+#   13201-13204 Gardener arms, 13300-13308 the Arborist's Livery, 13401-13403 living grafts.
+#
+# Rules used for the numbers:
+#   R1  Kore's difficulty is Hesper's (the user). An arm or armour row has the base damage, armour and MAW row of
+#       Hesper's Kreegan row of the same class (H-100: 20 % over MM6-MM8's strongest ordinary row), so neither
+#       planet outclasses the other. Kore's rows differ in their property, taken from effect columns that exist.
+#   R2  A relic has the stat budget of the Hesper relic at the same point of the curve (Rind = Kreegfall's first
+#       half, Firstleaf = its second, Lastleaf = Vharakesh, the Sun Rail and Midsummer = the Crown) and the same
+#       `maw_artifact: 3.6`.
+#   R3  A boss holds one scene item (H-106 `carried`): its relic, or for three marked hunts its graft. What else
+#       its death pays (a type seed) goes into the corpse beside it (directives.yml `items`). The First Griffin
+#       (D02, optional) carries nothing; the Islandback carries the level-6 canister on its shell (lane C's rows).
+#       `boss:` uses lane C's row keys (combat/monsters.yml).
+#   R4  Seeds and type seeds are worth nothing and are not gear, so `ItemRules::questItem`
+#       (game/rules/ItemRules.cpp:351) makes them quest items: never sold by accident, and in co-op they lie in the
+#       world's quest pouch where every player's click finds them.
+#   R5  A graft's parts use Hesper's per-level shape (base + per level x Implants level, at most 50; stage II doubles
+#       both) with existing effect kinds only (game/tables/ItemTable.h:88 ImplantEffect). K-4: thin sockets only.
+#
+# Not items, on purpose:
+#   Fruit and type fruit   eaten at the tree (K-8). Nothing to carry, sell, duplicate or lose.
+#   The three Almanacs     QBits the Lantern keeps (directives.yml qbits almanac_*). An Almanac that could be dropped
+#                          or sold could lock the Sun Rail for good.
+schema: kore.items.v1
+
+sets:
+  # The Arborist's Livery (nine pieces, three of them body armour, so seven can be worn). Thresholds as Hesper's
+  # Kreegan Chitin (3 and 5). Living armour heals: 1 hit point a second is what MM9's regenerating artifacts give
+  # (assets_dev/worlds/mm9/data_tables/item_effects.txt, health_regen_per_second 1.0).
+  arborists_livery:
+    3: {body_resistance: 12}
+    5: {armor_class: 12, health_regen_per_second: 1}
+
+items:
+  # --- Seeds: one per attribute. A seed's only use is a Cradle (cradles.md). Icons from painting p02. ------------
+  # `world`: every seed of the kind that exists (second-pass ruling 2). Four of each kind, 28 in all, for the
+  # fourteen Cradles: 14 planted, 14 spare. `fixed` lists where two are placed or given; `field: 2` is the cap on
+  # what party kills may leave, held per kind in a saved global (kr_seed_field_<kind>), so a refill gives no more.
+  # The first field seed of a kind drops from the first party kill of a family that carries it; the second by
+  # lane C's chance with a floor, so a party that has cleared both decks once holds all four.
+  # Which families carry which kind is lane C's (combat/monsters.yml `seed`). Bosses and single banks give none.
+  # Revision 2: two of the Drift's eight loot canisters are cased in ice (lane W). Exactly one of those two holds
+  # one of the four Drift seeds; the six canisters that steam (ambush R-1) hold none.
+  ironwood_nut:
+    id: 13001
+    name: Ironwood Nut
+    like: 182
+    icon: kr_seed_ironwood
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 5
+    seed: {attribute: might, tree: Ironwood, fruit_colour: '#c43a28'}
+    world: {total: 4, fixed: [Terrace halt canister, 'Close the Banks: Firstleaf'], field: 2}
+    notes: >-
+      An acorn the size of a fist, heavy as a stone. (A seed. Plant it in a Cradle: in one day the tree bears four
+      fruit, each +5 Might for one character, permanently.)
+  skyseed:
+    id: 13002
+    name: Skyseed
+    like: 182
+    icon: kr_seed_skyseed
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 5
+    seed: {attribute: intellect, tree: Skyseed, fruit_colour: '#3f5fb8'}
+    world: {total: 4, fixed: [First Planting, a Drift canister], field: 2}
+    notes: >-
+      A winged seed, blue as the built sky. It turns in the hand to face the lamp. (A seed. Plant it in a Cradle:
+      in one day the tree bears four fruit, each +5 Intellect for one character, permanently.)
+  pearl_seed:
+    id: 13003
+    name: Pearl Seed
+    like: 182
+    icon: kr_seed_pearl
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 5
+    seed: {attribute: personality, tree: Pearl, fruit_colour: '#e9e4d2'}
+    world: {total: 4, fixed: [a Drift canister, 'Close the Banks: Firstleaf'], field: 2}
+    notes: >-
+      A smooth white seed with a seam like a closed eye. (A seed. Plant it in a Cradle: in one day the tree bears
+      four fruit, each +5 Personality for one character, permanently.)
+  stonefruit_pit:
+    id: 13004
+    name: Stonefruit Pit
+    like: 182
+    icon: kr_seed_stonefruit
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 5
+    seed: {attribute: endurance, tree: Stonefruit, fruit_colour: '#5a3a5e'}
+    world: {total: 4, fixed: [First Planting, 'Close the Banks: Lastleaf'], field: 2}
+    notes: >-
+      A black, ridged pit that will not crack. (A seed. Plant it in a Cradle: in one day the tree bears four fruit,
+      each +5 Endurance for one character, permanently.)
+  aim_grain:
+    id: 13005
+    name: Aim-grain
+    like: 182
+    icon: kr_seed_aimgrain
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 5
+    seed: {attribute: accuracy, tree: Aim-grain, fruit_colour: '#d6a93a'}
+    world: {total: 4, fixed: [a Drift canister, 'Close the Banks: Lastleaf'], field: 2}
+    notes: >-
+      An ear of grain whose every kernel points the same way. (A seed. Plant it in a Cradle: in one day the tree
+      bears four fruit, each +5 Accuracy for one character, permanently.)
+  quickpod:
+    id: 13006
+    name: Quickpod
+    like: 182
+    icon: kr_seed_quickpod
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 5
+    seed: {attribute: speed, tree: Quickpod, fruit_colour: '#5fae4f'}
+    world: {total: 4, fixed: [Terrace halt canister, 'Close the Banks: Lastleaf'], field: 2}
+    notes: >-
+      A coiled green pod, wound tight. It twitches. (A seed. Plant it in a Cradle: in one day the tree bears four
+      fruit, each +5 Speed for one character, permanently.)
+  clover_seed:
+    id: 13007
+    name: Clover Seed
+    like: 182
+    icon: kr_seed_clover
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 5
+    seed: {attribute: luck, tree: Clover, fruit_colour: '#b9c2c8'}
+    world: {total: 4, fixed: [a Drift canister, 'Close the Banks: Firstleaf'], field: 2}
+    notes: >-
+      Four silver lobes, always four. (A seed. Plant it in a Cradle: in one day the tree bears four fruit, each
+      +5 Luck for one character, permanently.)
+
+  # --- Type seeds: one from each first of its kind, planted in the type bed at that dungeon's halt. --------------
+  mantis_type_seed:
+    id: 13011
+    name: Mantis Type Seed
+    like: 182
+    icon: kr_typeseed_mantis
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    type_seed: {bed: 1, halt: Glasshouse halt, from: pale_lady, gives: {skill_points: 15}}
+    notes: >-
+      A pale seed in a brass clasp stamped Mantis candida. (A type seed. Plant it in the type bed at the Glasshouse
+      halt on Firstleaf: in one day its tree bears fruit that every character may eat once, +15 skill points.)
+  queen_type_seed:
+    id: 13012
+    name: Queen Type Seed
+    like: 182
+    icon: kr_typeseed_queen
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    type_seed: {bed: 2, halt: Apiary halt, from: comb_queen, gives: {body_resistance: 15}}
+    notes: >-
+      A waxed seed in a brass clasp stamped Apis regalis. (A type seed. Plant it in the type bed at the Apiary halt
+      on Firstleaf: in one day its tree bears fruit that every character may eat once, +15 Body resistance.)
+  hydra_type_seed:
+    id: 13013
+    name: Hydra Type Seed
+    like: 182
+    icon: kr_typeseed_hydra
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    type_seed: {bed: 3, halt: Terraces halt, from: seven_crowned, gives: {water_resistance: 15}}
+    notes: >-
+      A seed with seven ridges in a brass clasp stamped Hydra pavonina. (A type seed. Plant it in the type bed at
+      the Terraces halt on Lastleaf: in one day its tree bears fruit that every character may eat once, +15 Water
+      resistance.)
+  # K-5: the next two exist only once the Aviary and the Byre are built. Their ids are reserved now.
+  phoenix_type_seed:
+    id: 13014
+    name: Phoenix Type Seed
+    like: 182
+    icon: kr_typeseed_phoenix
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    built: last
+    type_seed: {bed: 4, halt: Lakeside halt, from: sunbird, gives: {fire_resistance: 15}}
+    notes: >-
+      A warm seed in a brass clasp, its stamp burnt away. (A type seed. Plant it in the type bed at the Lakeside
+      halt on Firstleaf: in one day its tree bears fruit that every character may eat once, +15 Fire resistance.)
+  bull_type_seed:
+    id: 13015
+    name: Bull Type Seed
+    like: 182
+    icon: kr_typeseed_bull
+    value: 0
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    built: last
+    type_seed: {bed: 5, halt: Russetwood halt, from: first_bull, gives: {earth_resistance: 15}}
+    notes: >-
+      A seed like a brass rivet, stamped Taurus aeneus. (A type seed. Plant it in the type bed at the Russetwood
+      halt on Lastleaf: in one day its tree bears fruit that every character may eat once, +15 Earth resistance.)
+
+  # --- Primal reagents: herbs picked on the decks. K-20 rules S-8 in (a world may add reagents) and caps the herbs
+  # at the best existing reagent's power: 50 for a coloured one (Phoenix Feather, Dragon Turtle Fang, Unicorn Horn),
+  # 75 for the catalyst (Philosopher's Stone). So a Kore herb is as good as Enroth's best of its colour, never
+  # better; what makes it worth picking is that it grows wild where no shop is. `power` is items.txt Mod1.
+  # `maw_power` is its MAW row: MAW lowers the top reagents to 30 and the catalyst to 45
+  # (assets_dev/engine/rulesets/maw/ruleset.yml, the content patch's note), and Kore's build writes the same for
+  # these four into Kore's MAW item file, beside the arms' and relics' rows.
+  # Each herb's `base_potion` is its row in reagent_settings, which Kore's package contributes (S-8).
+  sunhip:
+    id: 13021
+    name: Sunhip
+    like: 204            # Phoenix Feather: red, power 50
+    icon: kr_herb_sunhip
+    value: 500
+    power: 50
+    maw_power: 30
+    base_potion: 222     # red (Cure Wounds)
+    flags: [NoRandom, NoShop, 'World:kore']
+    where: "Firstleaf, the Blossom Orchards and the West Lawns (map pickups, lane W)"
+    notes: "A rose hip that has ripened under the same lamp for a thousand years."
+  dewbell:
+    id: 13022
+    name: Dewbell
+    like: 209            # Dragon Turtle Fang: blue, power 50
+    icon: kr_herb_dewbell
+    value: 500
+    power: 50
+    maw_power: 30
+    base_potion: 223     # blue (Magic Potion)
+    flags: [NoRandom, NoShop, 'World:kore']
+    where: "Firstleaf, the River Meads and the Lilymere shore"
+    notes: "A blue bell flower that is never dry."
+  goldcap:
+    id: 13023
+    name: Goldcap
+    like: 214            # Unicorn Horn: yellow, power 50
+    icon: kr_herb_goldcap
+    value: 500
+    power: 50
+    maw_power: 30
+    base_potion: 224     # yellow (Cure Weakness)
+    flags: [NoRandom, NoShop, 'World:kore']
+    where: "Lastleaf, the Russetwood and the edge of the Midden"
+    notes: "A mushroom the colour of the grain it grows under."
+  moonflower:
+    id: 13024
+    name: Moonflower
+    like: 219            # Philosopher's Stone: catalyst, power 75
+    icon: kr_herb_moonflower
+    value: 500
+    power: 75
+    maw_power: 45
+    base_potion: 221     # catalyst
+    flags: [NoRandom, NoShop, 'World:kore']
+    where: "Both decks, only after Turn the Year and only while it is night (the first reagent of the new nights)"
+    notes: "It had never opened. There had never been a night."
+
+  # --- Relics (R2, R3). One per boss; `boss` is lane C's monsters.yml key. -----------------------------------------
+  # The Rind (Hesper's first relics: Collar of Three-Jaws +30 +30 +40, value 30000).
+  hatch_seal:
+    id: 13101
+    name: Hatch Seal
+    like: 151
+    icon: kr_relic_hatch_seal
+    rarity: Artifact
+    value: 30000
+    maw_artifact: 3.6
+    boss: hatch_warden          # D01 The Lock
+    effects: {endurance: 30, armor_class: 10, water_resistance: 40}
+    notes: >-
+      The Lock's own seal, worn as an amulet. It still wants to keep things out. (Effects: +30 Endurance, +10 armour
+      class, +40 Water resistance)
+  archivists_monocle:
+    id: 13102
+    name: Archivist's Monocle
+    like: 113
+    icon: kr_relic_monocle
+    rarity: Artifact
+    value: 30000
+    maw_artifact: 3.6
+    boss: archivist             # D02 The Cold Stacks
+    effects: {intellect: 30, accuracy: 30, mind_resistance: 40}
+    notes: >-
+      A lens on a headband that files everything it sees. (Effects: +30 Intellect, +30 Accuracy, +40 Mind
+      resistance)
+  rimefin_mantle:
+    id: 13103
+    name: Rimefin Mantle
+    like: 126
+    icon: kr_relic_rimefin
+    rarity: Artifact
+    value: 35000
+    maw_artifact: 3.6
+    boss: winter_warden         # D03 The Rimeworks
+    effects: {endurance: 30, water_resistance: 50, max_sp: 30}
+    notes: >-
+      A cloak cut from a radiator fin's skin, cold on the outside only. (Effects: +30 Endurance, +50 Water
+      resistance, +30 spell points)
+  old_shares_coulter:
+    id: 13104
+    name: Old Share's Coulter
+    like: 40
+    icon: kr_relic_coulter
+    rarity: Artifact
+    value: 45000
+    maw_artifact: 3.6
+    damage: 3d8
+    bonus: 20
+    boss: old_share             # marked, the Tiller Yard (a machine: no graft)
+    effects: {might: 40, melee_damage: 15, earth_resistance: 30}
+    notes: >-
+      The front knife of the oldest plough on the ship, hafted as an axe. (Effects: +40 Might, +15 melee damage,
+      +30 Earth resistance)
+  # Firstleaf (Hesper's second-half relics, value 40000).
+  pale_ladys_petal:
+    id: 13105
+    name: Pale Lady's Petal
+    like: 1624                # Divine Dagger 2d3+9; Hesper's Hive Sting 2d4+11
+    icon: kr_relic_petal
+    rarity: Artifact
+    value: 40000
+    maw_artifact: 3.6
+    damage: 2d4
+    bonus: 11
+    boss: pale_lady             # D04 The Glasshouse
+    effects: {speed: 30, accuracy: 30, melee_recovery_reduction_ticks: 10}
+    notes: >-
+      A forearm blade the white of an orchid, light as one. (Effects: +30 Speed, +30 Accuracy, faster blows)
+  royal_jelly_crown:
+    id: 13106
+    name: Royal Jelly Crown
+    like: 521
+    icon: kr_relic_jelly_crown
+    rarity: Artifact
+    value: 40000
+    maw_artifact: 3.6
+    boss: comb_queen            # D05 The Apiary
+    effects: {personality: 30, luck: 30, body_resistance: 40}
+    notes: >-
+      A crown of sealed comb. What is inside has not gone off. (Effects: +30 Personality, +30 Luck, +40 Body
+      resistance)
+  heartwood_staff:
+    id: 13107
+    name: Heartwood Staff
+    like: 83
+    icon: kr_relic_heartwood_staff
+    rarity: Artifact
+    value: 40000
+    maw_artifact: 3.6
+    damage: 2d5
+    bonus: 11
+    boss: spring_warden         # D06 Heartwood
+    effects: {intellect: 30, personality: 30, spell_regen_per_second: 1}
+    notes: >-
+      A branch from the First Tree's crown. It is still growing. (Effects: +30 Intellect, +30 Personality, spell
+      points return faster)
+  # Lastleaf (Hesper's map-2 relics: +40 +30..50 and a third effect, value 45000).
+  seventh_crown:
+    id: 13108
+    name: The Seventh Crown
+    like: 521
+    icon: kr_relic_seventh_crown
+    rarity: Artifact
+    value: 45000
+    maw_artifact: 3.6
+    boss: seven_crowned         # D09 The Sunken Terraces
+    effects: {endurance: 40, max_health: 80, health_regen_per_second: 1}
+    notes: >-
+      The crest of the head that did not grow back. (Effects: +40 Endurance, +80 hit points, hit points return
+      over time)
+  millers_stone:
+    id: 13109
+    name: Miller's Stone
+    like: 75
+    icon: kr_relic_millers_stone
+    rarity: Artifact
+    value: 45000
+    maw_artifact: 3.6
+    damage: 2d6
+    bonus: 17
+    boss: miller                # D08 The Granary
+    effects: {might: 40, melee_damage: 15, armor_class: 10}
+    notes: >-
+      A quern stone on a brass haft. It has ground finer things than bone. (Effects: +40 Might, +15 melee damage,
+      +10 armour class)
+  mouldheart:
+    id: 13110
+    name: Mouldheart
+    like: 151
+    icon: kr_relic_mouldheart
+    rarity: Artifact
+    value: 45000
+    maw_artifact: 3.6
+    boss: old_mould             # D10 The Rot
+    effects: {endurance: 30, body_resistance: 50, max_health: 80}
+    notes: >-
+      A knot of dry mycelium that is not dead. (Effects: +30 Endurance, +50 Body resistance, +80 hit points)
+  reapers_share:
+    id: 13111
+    name: Reaper's Share
+    like: 10
+    icon: kr_relic_reapers_share
+    rarity: Artifact
+    value: 45000
+    maw_artifact: 3.6
+    damage: 4d6
+    bonus: 20
+    boss: harvest_warden        # D12 The Threshing Hall
+    effects: {might: 40, speed: 30, melee_damage: 15}
+    notes: >-
+      One blade of the Combine's reel, sized for two hands. (Effects: +40 Might, +30 Speed, +15 melee damage)
+  # The Sun Rail and Midsummer (Hesper's Crown relics, value 50000).
+  lamplighters_lens:
+    id: 13112
+    name: Lamplighter's Lens
+    like: 146
+    icon: kr_relic_lens
+    rarity: Artifact
+    value: 50000
+    maw_artifact: 3.6
+    boss: lamplighter           # D13 The Sun Rail
+    effects: {accuracy: 40, fire_resistance: 50, ranged_damage: 15}
+    notes: >-
+      A ring ground from the lens that aimed the Regard. (Effects: +40 Accuracy, +50 Fire resistance, +15 ranged
+      damage)
+  husbandmans_shears:
+    id: 13113
+    name: Husbandman's Shears
+    like: 15
+    icon: kr_relic_shears
+    rarity: Artifact
+    value: 60000
+    maw_artifact: 3.6
+    damage: 3d5
+    bonus: 18
+    boss: husbandman            # D14 Midsummer
+    effects: {all_resistances: 25, speed: 40, melee_recovery_reduction_ticks: 20}
+    notes: >-
+      One half of the shears that pruned a world's worth of creatures. It is tidy. (Effects: +25 to all
+      resistances, +40 Speed, much faster blows)
+  # K-5: reserved for the Aviary and the Byre.
+  sunbird_plume:
+    id: 13114
+    name: Sunbird Plume
+    like: 113
+    icon: kr_relic_plume
+    rarity: Artifact
+    value: 40000
+    maw_artifact: 3.6
+    built: last
+    boss: sunbird               # D07 The Aviary
+    effects: {speed: 30, fire_resistance: 50, max_sp: 30}
+    notes: >-
+      A feather that is always the temperature of a hand. (Effects: +30 Speed, +50 Fire resistance, +30 spell
+      points)
+  bullhorn:
+    id: 13115
+    name: Bullhorn
+    like: 120
+    icon: kr_relic_bullhorn
+    rarity: Artifact
+    value: 45000
+    maw_artifact: 3.6
+    built: last
+    boss: first_bull            # D11 The Byre
+    effects: {might: 40, earth_resistance: 50, max_health: 80}
+    notes: >-
+      A brass-plated horn on a belt. (Effects: +40 Might, +50 Earth resistance, +80 hit points)
+
+  # --- Gardener arms (R1). Skills that exist: Sword, Spear, Axe, Blaster, Shield. ---------------------------------
+  verdigris_shear_blade:
+    id: 13201
+    name: Verdigris Shear Blade
+    like: 15                  # Archangel Broadsword 3d4+15; Hesper's Ember Blade 3d5+18
+    icon: kr_arm_shear_blade
+    value: 1800
+    damage: 3d5
+    bonus: 18
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 9, 22]
+    maw: [6, 3, 0, 0, 0, 1.25]
+    effects: {melee_recovery_reduction_ticks: 10}
+    from: "Pruners and Arborists; treasure levels 5 and 6 on Kore"
+    notes: >-
+      One half of a Pruner's shears, green with a thousand years of sap. It was made to cut quickly. (Faster blows)
+  pole_pruner_glaive:
+    id: 13202
+    name: Pole-pruner Glaive
+    like: 840                 # Mighty Halberd 3d5+16; Hesper's Ion Pike 3d7+20
+    icon: kr_arm_pole_pruner
+    value: 2400
+    damage: 3d7
+    bonus: 20
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 9, 22]
+    maw: [6, 3, 1, 0, 0, 1.25]
+    effects: {melee_attack: 10}
+    from: "Arborists; treasure levels 5 and 6 on Kore"
+    notes: >-
+      An Arborist's saw on its long pole. It reaches what it is pointed at. (+10 to hit)
+  plough_share_axe:
+    id: 13203
+    name: Plough-share Axe
+    like: 40                  # Minotaur Herdsman Axe 3d7+16; Hesper's Pit Cleaver 3d8+20
+    icon: kr_arm_plough_share
+    value: 2700
+    damage: 3d8
+    bonus: 20
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 6, 16]
+    maw: [6, 3, 1, 0, 0, 1.25]
+    effects: {might: 15}
+    from: "Tillers; treasure levels 5 and 6 on Lastleaf"
+    notes: >-
+      A Tiller's share on an alloy haft. It goes through what is in front of it. (+15 Might)
+  dew_lance:
+    id: 13204
+    name: Dew Lance
+    like: 867                 # Blaster Rifle 5d5+12 (the engine's own row; Hesper's guns are its user-set specials)
+    icon: kr_arm_dew_lance
+    value: 0
+    damage: 5d5
+    bonus: 12
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 0, 8]
+    maw: [6, 5, 0, 0, 0, 1.25]
+    effects: {gun_recovery_reduction_ticks: 10}
+    projectile: kr_dew_jet    # a party projectile row in Kore's monster_projectiles.yml (lane C draws it): a white jet
+    from: "Misters; one fixed in the Granary's seed vault"
+    notes: >-
+      A Mister's nozzle with a grip. It fires water hard enough to cut. (A Blaster; fires a little faster. Its jet
+      does the Blaster's own damage: a Water damage type would need a new item flag, which this baseline does not ask
+      for.)
+
+  # --- The Arborist's Livery (R1): Hesper's Kreegan Chitin in armour, class for class. `damage` is the armour's
+  # base and `bonus` its added armour, as in Hesper's rows.
+  bark_cuirass:
+    id: 13300
+    name: Bark Cuirass
+    like: 880
+    icon: kr_livery_bark_cuirass
+    value: 5700
+    damage: 18
+    bonus: 59
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 14, 35]
+    maw: [6, 0, 0, 64, 64, 1.25]
+    effects: {body_resistance: 18}
+    notes: "Plates of living bark over alloy. It closes its own cuts. (Effects: +18 Body resistance)"
+  sapwood_mail:
+    id: 13301
+    name: Sapwood Mail
+    like: 877
+    icon: kr_livery_sapwood_mail
+    value: 3150
+    damage: 6
+    bonus: 44
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 48, 48, 1.25]
+    effects: {body_resistance: 12}
+    notes: "Rings of pale wood that never dried. (Effects: +12 Body resistance)"
+  petal_jerkin:
+    id: 13302
+    name: Petal Jerkin
+    like: 88
+    icon: kr_livery_petal_jerkin
+    value: 1950
+    damage: 3
+    bonus: 30
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 32, 32, 1.25]
+    effects: {body_resistance: 12}
+    notes: "Leather grown, not tanned, in overlapping petals. (Effects: +12 Body resistance)"
+  mirror_plate_shield:
+    id: 13303
+    name: Mirror-plate Shield
+    like: 885
+    icon: kr_livery_mirror_shield
+    value: 1500
+    damage: 4
+    bonus: 22
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 44, 44, 1.25]
+    effects: {fire_resistance: 12}
+    notes: "One plate of a Heliostat's ring. It sends the lamp's light elsewhere. (Effects: +12 Fire resistance)"
+  seed_husk_helm:
+    id: 13304
+    name: Seed-husk Helm
+    like: 113
+    icon: kr_livery_husk_helm
+    value: 1600
+    damage: 1
+    bonus: 17
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 15, 15, 1.25]
+    notes: "Half of the husk of something that grew very large."
+  vine_girdle:
+    id: 13305
+    name: Vine Girdle
+    like: 120
+    icon: kr_livery_vine_girdle
+    value: 1200
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 12, 12, 1.25]
+    effects: {max_health: 30}
+    notes: "A belt that tightens when its wearer is hurt. (Effects: +30 hit points)"
+  petal_cloak:
+    id: 13306
+    name: Petal Cloak
+    like: 126
+    icon: kr_livery_petal_cloak
+    value: 1400
+    damage: 1
+    bonus: 12
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 11, 11, 1.25]
+    effects: {water_resistance: 18}
+    notes: "Rain runs off it, and so does most else. (Effects: +18 Water resistance)"
+  pruners_gauntlets:
+    id: 13307
+    name: Pruner's Gauntlets
+    like: 131
+    icon: kr_livery_gauntlets
+    value: 1500
+    damage: 1
+    bonus: 17
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 15, 15, 1.25]
+    notes: "Bark-backed gloves with verdigris knuckles."
+  wax_sealed_boots:
+    id: 13308
+    name: Wax-sealed Boots
+    like: 136
+    icon: kr_livery_boots
+    value: 1500
+    damage: 1
+    bonus: 17
+    set: arborists_livery
+    flags: ['World:kore']
+    random: [0, 0, 0, 0, 11, 28]
+    maw: [6, 0, 0, 15, 15, 1.25]
+    notes: "Sealed with the Apiary's wax. Honey does not hold them."
+
+  # --- Living grafts (K-4, R5). Implants of Kore's own, in the thin sockets: optic had one implant (Hunter's Eye),
+  # neural one (Converter). Each is the scene item of a marked hunt and never on the main line: one hunt a map
+  # (the Thawed on the Rind, the White Hart on Firstleaf, the Sire on Lastleaf). Lane C suggested the Islandback
+  # in the Thawed's place; the Islandback keeps the level-6 canister on its shell, and the Rind's only hunt would
+  # otherwise pay least. Old Share is a machine and carries a relic. The party that kills
+  # the hunt learns Implants 1 on the spot (directives.yml `teaches`), so a graft is never dead loot.
+  # `maw` repeats the Standard values on purpose: K-4 asks for the MAW columns filled, and Hesper's rows without
+  # MAW values use their Standard ones (only Adrenaline Gland differs). Slice 5 (balance) may change them.
+  mycelial_net:
+    id: 13401
+    name: Mycelial Net
+    like: 182
+    icon: kr_graft_mycelial_net
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    boss: the_thawed            # marked, the pool at the end of the Spill's canyon on the Rind (lane C's key)
+    notes: >-
+      A web of cold-loving threads that kept a serpent's nerves alive in the ice for a thousand years. It shares
+      what each thread has. (Neural implant.)
+    implant:
+      socket: neural
+      evolve_ii: 250
+      parts:
+        # Half each of Kreegan Heart and Mana Gland ([4, 0.4] / [8, 0.8]), so it rivals neither in its own socket.
+        - {effect: max_health, stage1: [2, 0.2], stage2: [4, 0.4], maw: {stage1: [2, 0.2], stage2: [4, 0.4]}}
+        - {effect: max_sp, stage1: [2, 0.2], stage2: [4, 0.4], maw: {stage1: [2, 0.2], stage2: [4, 0.4]}}
+  pollinators_eye:
+    id: 13402
+    name: Pollinator's Eye
+    like: 182
+    icon: kr_graft_pollinators_eye
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    boss: white_hart            # marked, the River Meads on Firstleaf
+    notes: >-
+      A faceted eye. The ship gave its herd leaders these, to find the meadow in flower from a deck away.
+      (Optic implant.)
+    implant:
+      socket: optic
+      evolve_ii: 250
+      parts:
+        # Half of Hunter's Eye's Accuracy ([5, 0.5] / [10, 1]) and 60 % of Kinetic Coil's speed ([5, 1] / [10, 2]).
+        - {effect: accuracy, stage1: [2.5, 0.25], stage2: [5, 0.5], maw: {stage1: [2.5, 0.25], stage2: [5, 0.5]}}
+        - {effect: projectile_speed, stage1: [3, 0.6], stage2: [6, 1.2], maw: {stage1: [3, 0.6], stage2: [6, 1.2]}}
+  heartwood_graft:
+    id: 13403
+    name: Heartwood Graft
+    like: 182
+    icon: kr_graft_heartwood
+    value: 8000
+    flags: [NoRandom, NoShop, 'World:kore']
+    tier: 6
+    boss: the_sire              # marked, the Russetwood on Lastleaf (the hardest hunt on Kore; lane C's key)
+    notes: >-
+      A living splint of heartwood that grew along the sleeper's spine. It grows along yours. (Neural implant.)
+    implant:
+      socket: neural
+      evolve_ii: 250
+      parts:
+        # All seven attributes, a little: 2/7 of what Neural Loom gives two attributes ([5, 0.5] / [10, 1]).
+        - {effect: all_stats, stage1: [1.5, 0.15], stage2: [3, 0.3], maw: {stage1: [1.5, 0.15], stage2: [3, 0.3]}}

@@ -1,0 +1,3 @@
+Generated the three Kore atlas paintings with the built-in image tool. The [atlas index](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/batch_atlas/done.md) links to the Rind, Firstleaf, and Lastleaf PNGs and describes each scene.
+
+All three passed visual review on the first attempt. I resized the 1254×1254 originals without cropping and verified each saved PNG is 1024×1024.

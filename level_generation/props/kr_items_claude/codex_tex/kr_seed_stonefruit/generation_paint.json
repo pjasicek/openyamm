@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked alpha stencil. Output a single transparent 1536x2048 portrait 3:4 PNG. Preserve its three columns and four rows with 512-square cells, all ten silhouettes precisely registered, same position, outline, size, gaps and orthographic pose. Paint grey pixels only. First two rows are unlit base color (front, back, left / right, top, empty). Stonefruit Pit lying on side, deep winding furrows on dark plum-purple wrinkled pit, matte bone-ivory band with worn gold-brass filigree, little pale green leaves, turquoise studs, tiny moss in crevices and pink-cream petals. Follow exact model ridges and band locations; scale design_reference.png detailing to each view and follow icon_x8.png colors, ignoring magenta. No lighting, shadows, AO, hot highlights, reflections, outlines, text, scenery, halos or sparkle. Bottom two rows repeat the five registered views as hard-edged material IDs. Every matte solid including fruit stone, ivory, organic petals, leaves, moss is flat pure RGB 255,255,0. Every metallic gold/brass part pure RGB 255,0,0. Every gemstone pure opaque RGB 0,0,0. No other mask colors, internal antialiasing, shading or texture. Keep outside and both empty cells (row 2 and row 4 column 3) fully transparent. Correction: use the exact hard alpha boundary of the guide. Eliminate all stray colored speckles around silhouettes, especially in the mask rows. The ivory center of the band must also be yellow in the mask; only its thin brass rims are red. Mask shapes should be digitally solid uniform fills.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "5971826bc37de8e64b63fef3fe929d01c577608c54abc6ecc201c8aa87ae5e09"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e4c6cb7f390e82d696aed1e1286831fe8d817c3ff1b525dbd0e2ac984f5d60ed"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "84aa43d3b4a34e84785dad2f82d98c80bc0fda7c2d8d26c35101e5d94c37707c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24657-a940-7593-89c6-05e4b87aa344/exec-5ecb2d6a-b5fc-453f-bf6e-771ca52566e4.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

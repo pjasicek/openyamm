@@ -1,0 +1,908 @@
+# Kore Directives, the Lantern and the Web of Worlds entry (lane S baseline, 2026-12-04, rulings K-15 to K-30).
+# K-26: only the planting bed is a Cradle. The arrival room is the Dock; D14's first room is the Lamp Room.
+# Revision 2 (K-11 to K-14): the Rind is the arrival map kr_rind.blv, an indoor map open to the sky (lane W's R00,
+# eleven rooms); the lines for breaking, ambushes and water are under `lantern.voice` and `ship`. Design data in the schema of
+# Hesper's `level_generation/projects/hesper_hive/world/source/directives.yml` (hesper.directives.v1), so Kore's
+# build_world.py can write quests.txt, the Lantern's npc tables, web_of_worlds.yml and kore_data.lua from it.
+#
+# As on Hesper: a Directive completes the moment its condition is met, wherever the party is. The Lantern says one
+# line, the journal entry closes, experience goes to every member, and what a boss's death pays as an item is loot
+# in its corpse (H-106: `carried` is its scene item, `items` join the corpse).
+#
+# Added keys (the shared library reads them; ENGINE_WORK.md "Zero engine work" and S-5):
+#   next:      what the Lantern says after the completion line when the player has to be sent somewhere. Every
+#              main-line Directive has one, so the answer to "where now?" is always spoken once and then stands
+#              in the journal as the next Directive's `hint`.
+#   teaches:   a skill every member without it learns at level 1 when the entry is paid (K-4).
+#   built:     `last` marks the two K-5 dungeons: the entry and its QBits are reserved and left out of every
+#              counter and of the Lantern's list until the dungeon exists.
+#   next_interrupted (production wave 0, lane L's request): said instead of the first clip of `next` when the
+#              `next_after` ambush interrupted the reading; the rest of `next` follows (all of it while `next` is
+#              one clip).
+#   early:     a twin said instead of `lantern` (or an entry's `text`) while its `unless` QBit is not set; the base
+#              line is then said only once that QBit is set. `{unless: <QBit>, sound: <name>}`; the words are lane L's.
+#   stage:     the stage of progression.md section 2.1 it pays in (1 the Rind and D01-D03, 2 Firstleaf and D04-D07,
+#              3 Lastleaf and D08-D12, 4 the Sun Rail and Midsummer); every entry has one (production wave 5, K-29:
+#              MAW's factor is per stage, `maw_balance.yml` `directives.experience_factor`; `tools/derive.py` and
+#              `tools/balance.py` sum the stages from it).
+# Words (production wave 0): every voiced line's words are lane L's `lanes/L/script.yml`, one entry a clip by its
+# `sound`; the texts in this file are the design's and stand only where the script has no words yet. Keys:
+# `directive.<key>`, `directive.<key>.next` (`.next_missing`, `.next_interrupted`), `kill.<monster>`,
+# `voice.<name>`, `enter.<map>`, `ship.<ambush>` and `ship.<event>`, `event.<name>`, `place.<name>`,
+# `surprise.<ambush>`, `pool.<name>` or `pool.<name>.<moment>`, `hesper.<name>` (a `twin: known` clip rides on its row's key). An entry with an
+# empty text is a key whose words lane L writes.
+# Experience (second-pass ruling 8): the sum of kills and Directives runs parallel to Hesper's, counted for one
+# member of a party of four, because kill experience is shared out (Party::grantSharedExperience) and a
+# Directive's is paid to each member. Kore's dungeons hold far fewer bodies than Hesper's last six, so its
+# Directives pay more from Lastleaf on: 6,650,000 in all against Hesper's 5,250,000 (progression.md section 2.1
+# has the stages). MAW scales event experience by its own rule (MawExperienceRules::eventExperience), as it does
+# Hesper's. K-29: under MAW the last stage runs a quarter to a third over Hesper's because of the two last
+# Directives; slice 5 corrects it with a factor in Kore's MAW balance file that `pay` reads under MAW only
+# (`directives.experience_factor`, as Hesper's Lua reads `meteors.damage_factor`). These Standard numbers stay.
+schema: kore.directives.v1
+
+owner: ''
+
+qbits:
+  arrived: 121000            # the party has landed on Kore once: the Lantern's first lines are spent
+  named: 121050              # Look Down: the star chart shows Kore instead of Signal II
+  almanac_winter: 121051     # the three Almanacs (the Lantern keeps them; they are no items)
+  almanac_spring: 121052     # also opens the Season Lock
+  almanac_harvest: 121053
+  firstleaf_arrived: 121054  # Web beacon 2 (Arrival Terrace) lit
+  lastleaf_arrived: 121055   # Web beacon 3 (Lock halt, Lastleaf) lit
+  banks_first: 121056        # every decanting bank on Firstleaf shut: nothing new decants there
+  banks_last: 121057
+  regard_ended: 121061       # the Lamplighter dead: the Regard stops (lane W's loop and lane C's rows read it)
+  seeds_carried: 121062      # set while the party carries a stat seed (lane C's gleaners; its 5 s timer keeps it)
+  fallow: 121060             # Turn the Year: the planet's cleared state (sky, weather, chart, Gardeners neutral)
+  d01_cleared: 121031        # dungeons cleared: 121030 + dungeon number
+  d02_cleared: 121032
+  d03_cleared: 121033
+  d04_cleared: 121034
+  d05_cleared: 121035
+  d06_cleared: 121036
+  d07_cleared: 121037        # K-5, reserved
+  d08_cleared: 121038
+  d09_cleared: 121039
+  d10_cleared: 121040
+  d11_cleared: 121041        # K-5, reserved
+  d12_cleared: 121042
+  d13_cleared: 121043
+  d14_cleared: 121044
+  cradles_first: 121101      # Cradle N planted: 121100 + N (N = 1..14; cradles.md section 9 lists the beds)
+  typebeds_first: 121121     # type bed T planted: 121120 + T (T = 1..5)
+  halts_first: 121131        # monorail halt H lit: 121130 + H (H = 1..14, the Cradles' numbering)
+  banks_shut_first: 121151   # decanting bank B shut: 121150 + B (1..10 Firstleaf, 11..22 Lastleaf; lanes W and C)
+  families_first: 121301     # the Catalogue: 121300 + family number, set by the first death of that family the kill
+                             # hook sees: the party's kill, or one it watched (lane C, abilities.md section 6)
+  husbandman_dead: 121070    # the Husbandman's kill (kills): the helm answers then (Turn the Year sets 121060)
+  first_griffin_dead: 121071 # the two boss rows that are no Directive's (lane C): their kills' once-bits
+  islandback_dead: 121072
+  leaks_first: 121401        # hull leak L plugged: 121400 + L (L = 1..8). The ice shelves are indoor destructibles
+                             # (revision 2): each one's destroyed event calls Kore.leakPlugged(L), which sets the bit,
+                             # says the count and checks Seal the Hull. No kill hook is involved
+  posts_first: 121411        # sensor post P broken: 121410 + P (P = 1..6; lane W)
+  # 121201-121230 journal lines. 121420-121699 are left for lanes W and C.
+
+# The hard gates and sealed doors (progression.md section 2): each shut one answers a click in one sentence that names
+# the place to go (kore_things.lua Kore.gate(key, eventId): true when open, so the map's event opens or moves). `opens`
+# the QBit that opens it (none: never opens). `ship` the ship's line the first time it opens. The Sun Rail's
+# counting answer (lantern.voice sun_rail_shut, manifest_skipped) is wave 4's.
+gates:
+  season_lock: {opens: 121052, ship: season_lock,
+                text: "The Season Lock is shut. It opens to Spring's Almanac: the First Tree, on the hill behind you."}
+  tall_drawer: {text: "Sealed."}               # D02's tall drawers (K-6)
+  sealed_exterior: {text: "Sealed from inside."}   # D07's and D11's doors until they are built (K-5)
+  # Wave 4: the Sun Rail tower's door on Lastleaf (progression.md section 2) is the Lantern's, not a status line:
+  # open with every QBit of `opens_all`; shut, `before.line` once while `before.directive` is open, then `line`
+  # (lantern.voice sun_rail_shut) with {count} held and {missing}, the first missing Almanac's place.
+  sun_rail:
+    opens_all: [121051, 121052, 121053]
+    line: sun_rail_shut
+    before: {directive: manifest, line: manifest_skipped}
+    missing:
+      121051: "Winter's is in the Rimeworks, on the hull."
+      121052: "Spring's is in Heartwood, the First Tree on Firstleaf."
+      121053: "Harvest's is in the Combine, out in the Gold Fields."
+
+# Event ids of kore_common.lua's hooks (uint16; Hesper uses 64101-64147).
+events:
+  on_load: 64201
+  monster_killed: 64202
+  on_leave: 64203
+  rest_food: 64204           # lane W: the decks' free rest (progression.md 4.4)
+  cradle_tick: 64210         # every ten game minutes on the two decks: ripens trees, speaks, pins the ripe ones
+  # Lane W, production wave 0 (W_INVENTORY.md section D): the library's clocks.
+  deck_clock: 64211          # every second on every Kore map: partyNear's positions, the ambushes' free window
+  seeds_clock: 64212         # the seeds-carried timer (lane C's gleaners, QBit 121062)
+  # Lane W, wave 1: calls from actor scripts (self:runEvent; W_INVENTORY.md section D, 64220-64259).
+  heal_pass: 64220           # mister.lua: the most damaged Gardener near each Mister mends (abilities.md section 5)
+  pale_hide: 64221           # pale_lady.lua: the map Lua hides her in a standing orchid bank, which sways (bosses.md)
+  pale_strike: 64222         # pale_lady.lua, 3 s later: she shows and lunges
+  archivist_thaw: 64223      # archivist.lua every 25 s (20 s below a third): two frozen stock from a lit drawer bank
+  archivist_shelves_1: 64224 # archivist.lua at 66 %: the map's hook moves the shelf walls
+  archivist_shelves_2: 64225 # archivist.lua at 33 %
+  bank_decant: 64226         # bank.lua every 40 s: each bank a party is near decants two young (placement.yml rules.bank)
+  mister_arrived: 64227      # a Mister's evt.MoveActorTo arrival beside the wounded Gardener it flew to: it mends
+  # Lane W, wave 2 (bosses.md, abilities.md section 5).
+  winter_dock: 64228         # winter_warden.lua at 75/50/25 %: the map sends it to the nearest standing coupling
+  winter_docked: 64229       # its evt.MoveActorTo arrival at the coupling: it docks 5 s, then its shield is whole
+  comb_brood: 64230          # comb_queen.lua at 2/3 and 1/3: every standing brood cell opens
+  spring_cables: 64231       # spring_warden.lua at 75/50/25 %: two Senior Arborists down the standing cables
+  herd_cure: 64232           # unicorn.lua every 8 s: the most hurt grazer near each Unicorn mends 6 %
+  islandback_calm: 64233     # islandback.lua: the party out of the Lilymere a minute: it calms
+  old_share_tillers: 64234   # old_share.lua at half health: the map's hook `old_share_tillers` starts two parked Tillers
+  # Lane W, wave 3 (bosses.md, abilities.md section 5; the map halves in kore_lastleaf.lua).
+  regrow_pass: 64235         # regrow.lua every 4 s: each hydra and Cull not hurt for 6 s regains 2 % of its health
+  mould_grow: 64236          # old_mould.lua every 20 s: a Mould Carpet grows on an empty marked spot, six alive at most
+  mould_heal: 64237          # old_mould.lua every 4 s: each living carpet within 2,000 gives it back 1 % along a beam
+  hydra_head: 64238          # seven_crowned.lua: a head falls; the map counts the fire that lands on it for 10 s
+  hydra_stump: 64239         # seven_crowned.lua, 10 s later: 150 fire sealed the stump, else the head grows back
+  hydra_damage: 64240        # the map's monster damage hook (indoor maps): fire landing on the Seven-Crowned
+  harvest_tillers: 64241     # harvest_warden.lua at 2/3 and 1/3: two dormant hangar Tillers with whole coils start
+  harvest_engine: 64242      # harvest_warden.lua, the fight's start: the Combine's engine runs (drum, belts, shake)
+  # Lane W, wave 4 (bosses.md "The Husbandman"; the map half in kore_midsummer.lua).
+  husband_pruners: 64243     # husbandman.lua every 30 s in its Prune: six Pruners while fewer than twelve live
+  husband_sow: 64244         # husbandman.lua every 20 s in its Sow: three Seed Pods round the party
+  husband_bloom: 64245       # husbandman.lua from 40 %, every 4 s: its ward while a bloom node stands, 1 % a node
+  old_share_charge: 64246    # old_share.lua (E-3 onChargeEnd, a miss): a whole fuel cell within 300 of it breaks
+
+# Wave 4's numbers (lane W; kore_midsummer.lua reads them as KoreData.midsummer). Minutes are of the day, from
+# midnight; the engine's day runs 05:00 to 21:00 (game/outdoor/OutdoorFogProfile.h).
+midsummer:
+  decks: [firstleaf, lastleaf]   # where night_first and dawn_first are said, and Moonflowers grow
+  night_from: 1260               # 21:00
+  dawn_at: 300                   # 05:00: dawn_first, once, between this and dawn_until after night_first
+  dawn_until: 420
+  turn_to: 1290                  # Turn the Year moves the clock to the next 21:30 (progression.md section 2)
+  husbandman_dead: 121070        # the helm answers only once the Husbandman is dead (kills: husbandman)
+  orrery_bits: [121051, 121052, 121053, 121070]   # D14's four rings: the Almanacs, then the Husbandman's death
+  moonflower_item: 13024
+  mirror_row: 12063              # the Lamp Mirror
+  flare:                         # D13 (bosses.md "The Lamplighter", ruling 6): seconds of the deck clock
+    cycle: 20
+    glow: 3
+    burn: 3
+    damage: 40                   # Light, each second of the burn, to a party in the open
+    glow_effect: openyamm:fx/arcane_pulse   # stand-ins: no lamp-flare or streak effect yet
+    ride_effect: openyamm:fx/arc_beam
+  pruners: {row: 12072, count: 6, cap: 12, radius: 512, height: 256}   # Master Pruners (D14's pruners2.C)
+  pods: {row: 12130, lobbed: 3, spread: 256, hatch_seconds: 6, cap: 6, hatch: [12430, 12460, 12440], effect: ''}
+
+directives:
+  # ---------------------------------------------------------------- The Rind
+  - key: look_down
+    sound: kr_lantern_look_down
+    name: Look Down
+    done: 121001
+    journal: 121201
+    text: "Look Down: follow the heated track north from the gate to the glow."
+    when: {called: look_down}            # the party steps from the rim walk onto the Skylight's glass (kr_rind.blv,
+                                         # lane W's rooms 3 and 4: the walk is flush with the glass, no parapet)
+    experience: 50000
+    stage: 1
+    sets: [121050]
+    lantern: "Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down."
+    next: "There is a way in. The great dish, through the arch west of here, stands over it."
+    hint: The glow north of the gate, along the heated track.
+  - key: hail
+    sound: kr_lantern_hail
+    name: Answer the Hail
+    done: 121002
+    journal: 121202
+    text: "Answer the Hail: reach the great dish in the Antenna Field."
+    when: {called: hail}                 # the party reaches the dish at the Antenna Field's west end (kr_rind.blv, room 6)
+    experience: 50000
+    stage: 1
+    lantern: "The dish is hailing Enroth. This ship is on its way to your world, and it has not said why."
+    next: "The hatch under the dish is the Lock. It goes down. The ship's manifest will be in the Cold Stacks, across the glass to the east, if you want the why first."
+    hint: The great dish stands at the west end of the Antenna Field, through the arch west of the Skylight.
+  - key: lock
+    sound: kr_lantern_lock
+    name: Through the Lock
+    done: 121003
+    journal: 121203
+    text: "Through the Lock: take the lift down through the hull."
+    when: {called: terrace}              # the first load of kr_firstleaf.odm
+    experience: 100000
+    stage: 1
+    sets: [121054]
+    lantern: "Firstleaf. It is spring here, and it has been for a thousand years. I have lit a beacon lamp on this terrace."
+    next: "The lamp over the far wall has not moved since the Silence. Three Almanacs turn its calendar. Spring's is in that tree."
+    hint: The Lock is the hatch under the great dish, at the west end of the Antenna Field. The Hatch Warden holds its lift.
+  - key: manifest
+    sound: kr_lantern_manifest
+    name: Read the Manifest
+    done: 121004
+    journal: 121204
+    text: "Read the Manifest: reach the console at the end of the Cold Stacks."
+    when: {called: manifest}             # the console in kr_d02.blv
+    experience: 100000
+    stage: 1
+    # Lane C's ambush D02-3 interrupts the reading: the click completes the Directive and the Lantern reads the three
+    # short sentences below; the ship says its line and a wall bursts three seconds later. `next` is held back until
+    # that fight's last body is dead (lane C's event calls Kore.lantern("manifest_after")), or follows at once when
+    # the party broke the scratched panel first and there is no interruption.
+    lantern: "Destination: Enroth. Bed status: cleared, assumed. Planting on arrival."
+    next: "It does not know the Destroyer failed. Nobody was left to tell it. A nursery clears the bed before it plants. We turn its calendar before it arrives: three Almanacs, then the sun-works."
+    next_after: ambush D02-3
+    next_interrupted: "Where was I."     # interim words; lane L writes the line (sound kr_lantern_manifest_next_interrupted)
+    hint: The Cold Stacks' hatch is at the east end of the Drift, through the arch east of the Skylight.
+  - key: winter
+    sound: kr_lantern_winter
+    name: "Winter's Almanac"
+    done: 121005
+    journal: 121205
+    text: "Winter's Almanac: defeat the Winter Warden in the Rimeworks."
+    when: {killed: [winter_warden]}
+    experience: 150000
+    stage: 1
+    carried: rimefin_mantle
+    sets: [121051, 121033]
+    lantern: "Winter's Almanac. I have it. The shears on the hull have stopped."
+    # The Rimeworks can be cleared at S1, before Firstleaf: then the early twin, which names no Almanac.
+    early: {unless: 121003, sound: kr_lantern_winter_early}
+    # Lane L's text change (FINAL_SCRIPT.md v1): until 121003 the list and the journal call it The Fin Crown (its own
+    # journal row, early_journal); the hint stays.
+    early_name: The Fin Crown
+    early_text: "The Fin Crown: defeat the Winter Warden in the Rimeworks."
+    early_journal: 121230
+    hint: The Rimeworks' door is in the middle fin at the Rimeworks' foot, through the arch north of the Skylight.
+  - key: leaks
+    sound: kr_lantern_leaks
+    name: Seal the Leaks                 # lane L's text change: "hull" is not hers at S0
+    optional: true
+    done: 121029
+    journal: 121229
+    text: "Seal the Leaks: plug all eight leaks on the Rind by breaking the ice shelf over each."
+    when: {bits: [121401, 121402, 121403, 121404, 121405, 121406, 121407, 121408]}
+    experience: 100000
+    stage: 1
+    lantern: "Last leak plugged. The hull is whole. The ship will not thank you. I will."
+    hint: Eight cracks vent warm air on the Rind, the first beside the heated track. Break the ice shelf over one and it is plugged for good.
+  # ---------------------------------------------------------------- Firstleaf
+  - key: first_planting
+    sound: kr_lantern_planted_first
+    name: First Planting
+    done: 121006
+    journal: 121206
+    text: "First Planting: plant a seed in the Cradle beside the Terrace halt."
+    when: {called: first_planting}       # Kore.cradle plants the first seed, in any Cradle
+    experience: 50000
+    stage: 2
+    items: [skyseed, stonefruit_pit]     # given (no kill): two more seeds, of kinds the canister did not hold
+    lantern: "Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt."
+    hint: A Cradle stands beside the Terrace halt, below the lift. The canister next to it holds seed.
+  - key: glass
+    sound: kr_lantern_glass
+    name: Break the Glass
+    done: 121007
+    journal: 121207
+    text: "Break the Glass: kill the Pale Lady in the Glasshouse."
+    when: {killed: [pale_lady]}
+    experience: 150000
+    stage: 2
+    carried: pale_ladys_petal
+    items: [mantis_type_seed]            # into her corpse
+    sets: [121034]
+    lantern: "The Pale Lady is dead. She was the first of her kind, and the pattern for every one since."
+    next: "Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards."
+    hint: The Glasshouse stands in the Nursery Rows, north-west of the terrace. One handcar stop.
+  - key: hive
+    sound: kr_lantern_hive
+    name: Smoke the Hive
+    done: 121008
+    journal: 121208
+    text: "Smoke the Hive: kill the Comb Queen in the Apiary."
+    when: {killed: [comb_queen]}
+    experience: 150000
+    stage: 2
+    carried: royal_jelly_crown
+    items: [queen_type_seed]
+    sets: [121035]
+    lantern: "The Comb Queen is dead. The Gardeners came to smoke her out. You have saved them the trouble."
+    next: "Her seed has its bed at the halt. The First Tree is next: the Spring Warden nests in its crown."
+    hint: The Apiary's comb spires stand in the Blossom Orchards, north-east.
+  - key: banks_first
+    sound: kr_lantern_banks_first
+    name: "Close the Banks: Firstleaf"
+    done: 121009
+    journal: 121209
+    text: "Close the Banks: shut all ten decanting banks on Firstleaf."
+    when: {called: banks_first}
+    experience: 100000
+    stage: 2
+    items: [ironwood_nut, pearl_seed, clover_seed]   # given
+    sets: [121056]
+    lantern: "Last bank shut. Nothing new will be decanted on this deck. What is already out is still your problem."
+    hint: Ten decanting banks stand in the meadows of Firstleaf. Each shut bank stays shut.
+  - key: spring
+    sound: kr_lantern_spring
+    name: "Spring's Almanac"
+    done: 121010
+    journal: 121210
+    text: "Spring's Almanac: defeat the Spring Warden in the crown of the First Tree."
+    when: {killed: [spring_warden]}
+    experience: 200000
+    stage: 2
+    carried: heartwood_staff
+    sets: [121052, 121036]
+    lantern: "Spring's Almanac. Listen: the shears on this deck have stopped."
+    next: "The Season Lock in the east wall is opening. Autumn is on the other side."
+    hint: Heartwood is inside the First Tree, on the hill in the middle of the deck. The Tree halt is at its foot.
+  # ---------------------------------------------------------------- Lastleaf
+  - key: lastleaf
+    sound: kr_lantern_lastleaf
+    name: Through the Season Lock
+    done: 121011
+    journal: 121211
+    text: "Through the Season Lock: cross from Firstleaf to Lastleaf."
+    when: {called: lastleaf}             # the first load of kr_lastleaf.odm
+    experience: 100000
+    stage: 3
+    sets: [121055]
+    lantern: "Lastleaf. The same lamp, seen from behind. I have lit a beacon lamp at this halt."
+    next: "Harvest's Almanac is in the Combine, the machine at the end of the mown swath. The tower on this forecourt goes up to the lamp. It wants all three Almanacs."
+    hint: The Season Lock is the gate in Firstleaf's east wall, under the lamp. It opens with Spring's Almanac.
+  - key: terraces
+    sound: kr_lantern_terraces
+    name: Drain the Terraces
+    done: 121012
+    journal: 121212
+    text: "Drain the Terraces: kill the Seven-Crowned under the paddies."
+    when: {killed: [seven_crowned]}
+    experience: 300000
+    stage: 3
+    carried: seventh_crown
+    items: [hydra_type_seed]
+    sets: [121039]
+    lantern: "The Seven-Crowned is dead: the first hydra, and now the last of these. Its seed has a bed at the halt."
+    hint: The Sunken Terraces are the lotus paddies north of the Season Lock.
+  - key: silos
+    sound: kr_lantern_silos
+    name: Empty the Silos
+    done: 121013
+    journal: 121213
+    text: "Empty the Silos: defeat the Miller in the Granary."
+    when: {killed: [miller]}
+    experience: 300000
+    stage: 3
+    carried: millers_stone
+    sets: [121038]
+    lantern: "The Miller has stopped. The seed it was keeping is yours."
+    hint: The Granary's seven silos stand in the north-east of Lastleaf.
+  - key: rot
+    sound: kr_lantern_rot
+    name: Turn the Rot
+    done: 121014
+    journal: 121214
+    text: "Turn the Rot: kill Old Mould under the Midden."
+    when: {killed: [old_mould]}
+    experience: 300000
+    stage: 3
+    carried: mouldheart
+    sets: [121040]
+    lantern: "Old Mould is dead, as far as that word applies. Do not breathe deeply on the way out."
+    hint: The Rot's hatch is in the Midden, east of the Granary, where the ground steams.
+  - key: banks_last
+    sound: kr_lantern_banks_last
+    name: "Close the Banks: Lastleaf"
+    done: 121015
+    journal: 121215
+    text: "Close the Banks: shut all twelve decanting banks on Lastleaf."
+    when: {called: banks_last}
+    experience: 200000
+    stage: 3
+    items: [aim_grain, quickpod, stonefruit_pit]
+    sets: [121057]
+    lantern: "Last bank shut. This deck has stopped making things. I find it restful."
+    hint: Twelve decanting banks stand in the fields and the wood of Lastleaf.
+  - key: harvest
+    sound: kr_lantern_harvest
+    name: "Harvest's Almanac"
+    done: 121016
+    journal: 121216
+    text: "Harvest's Almanac: defeat the Harvest Warden inside the Combine."
+    when: {killed: [harvest_warden]}
+    experience: 400000
+    stage: 3
+    carried: reapers_share
+    sets: [121053, 121042]
+    lantern: "Harvest's Almanac. The Combine has stopped again, this time for good."
+    next: "The Sun Rail tower stands in the Lock Forecourt, inside Lastleaf's gate. It opens to three Almanacs."
+    next_missing: "The Sun Rail tower opens to three Almanacs. We still need Winter's: the Rimeworks, up on the hull. The beacon at the gate will take you."
+    missing: 121051                      # next_missing instead of next while Winter's Almanac is not held
+    hint: The Combine stands at the end of its one mown swath, in the middle of the Gold Fields.
+  - key: eye
+    sound: kr_lantern_eye
+    name: Put Out the Eye
+    done: 121017
+    journal: 121217
+    text: "Put Out the Eye: defeat the Lamplighter on the Sun Rail."
+    when: {killed: [lamplighter]}
+    experience: 700000
+    stage: 4
+    carried: lamplighters_lens
+    sets: [121061, 121043]
+    lantern: "The Lamplighter is dead. The lamp is only a lamp now: it has stopped looking for you."
+    next: "Midsummer is ahead: the calendar, and whatever keeps it."
+    hint: The Sun Rail tower's door is in the wall of the Lock Forecourt on Lastleaf, north of the Season Lock. It needs Winter's, Spring's and Harvest's Almanacs.
+  - key: year
+    sound: kr_lantern_year
+    name: Turn the Year
+    done: 121018
+    journal: 121218
+    text: "Turn the Year: defeat the Husbandman in Midsummer and let the Lantern take the helm."
+    when: {called: year}                 # the helm, after the Husbandman's death (kr_d14.blv)
+    experience: 1200000
+    stage: 4
+    sets: [121060, 121044]
+    lantern: "Planting cancelled. The ship lies fallow. I cannot move its lamp: the rail seized long ago. I can turn it down. Go out and look."
+    hint: Midsummer is the sun-works at the end of the Sun Rail.
+  # ---------------------------------------------------------------- Optional, any time
+  - key: thawed
+    sound: kr_lantern_thawed
+    name: "Marked: the Thawed"
+    optional: true
+    done: 121021
+    journal: 121221
+    text: "Marked: the Thawed lies in the meltwater pool at the end of the Spill's canyon. Kill it."
+    when: {killed: [the_thawed]}
+    experience: 100000
+    stage: 1
+    carried: mycelial_net
+    teaches: Implants
+    lantern: "The Thawed is dead. Something kept it alive in the ice. I can show you how to wear it."
+    hint: The Spill's canyon opens off the Rimeworks' foot. The Thawed's pool is in the pocket at its end.
+  - key: white_hart
+    sound: kr_lantern_white_hart
+    name: "Marked: the White Hart"
+    optional: true
+    done: 121022
+    journal: 121222
+    text: "Marked: the White Hart leads the herd across the River Meads. Kill it."
+    when: {killed: [white_hart]}
+    experience: 100000
+    stage: 2
+    carried: pollinators_eye
+    teaches: Implants
+    lantern: "The White Hart is dead. The herd will find another. Its eye is a graft: I can show you how to wear it."
+    hint: The herd crosses the River Meads, south of the First Tree, on a fixed path.
+  - key: sire
+    sound: kr_lantern_sire
+    name: "Marked: the Sire"
+    optional: true
+    done: 121023
+    journal: 121223
+    text: "Marked: the Sire sleeps under the leaves of the Russetwood. Kill it."
+    when: {killed: [the_sire]}
+    experience: 400000
+    stage: 3
+    carried: heartwood_graft
+    teaches: Implants
+    lantern: "The Sire is dead: the first gold dragon. The wood had grown into it. Wear what it left better than it did."
+    hint: Deep in the Russetwood, in the south of Lastleaf.
+  - key: old_share
+    sound: kr_lantern_old_share
+    name: "Marked: Old Share"
+    optional: true
+    done: 121024
+    journal: 121224
+    text: "Marked: Old Share never left the Tiller Yard. Break it."
+    when: {killed: [old_share]}
+    experience: 200000
+    stage: 3
+    carried: old_shares_coulter
+    lantern: "Old Share has stopped. It ploughed the same yard for a thousand years. The yard is very well ploughed."
+    hint: The Tiller Yard is in the south-east of Lastleaf.
+  - key: orchard
+    sound: kr_lantern_orchard
+    name: A Full Orchard
+    optional: true
+    done: 121025
+    journal: 121225
+    text: "A Full Orchard: grow a tree in every Cradle, fourteen in all."
+    when: {bits: [121101, 121102, 121103, 121104, 121105, 121106, 121107, 121108, 121109, 121110, 121111, 121112,
+                  121113, 121114]}
+    experience: 300000
+    stage: 3
+    lantern: "Fourteen trees, and you chose every one. The ship never let anything choose before."
+    hint: A Cradle stands beside every monorail halt, seven on each deck. Ask me about Cradles.
+  - key: catalogue
+    sound: kr_lantern_catalogue
+    name: The Catalogue
+    optional: true
+    done: 121026
+    journal: 121226
+    text: "The Catalogue: kill one of every kind the ship grows."
+    when: {families: all}                # every family of lane C's monsters.yml that is no boss, young, fixture or
+                                         # `cut_with` row; a death the party watched counts
+    experience: 400000
+    stage: 3
+    lantern: "One of each. You have read the whole library, in your own way."
+    hint: Every kind of stock the ship grows counts once, wherever you meet it.
+  # ---------------------------------------------------------------- K-5: built last, not counted until built
+  - key: sunbird
+    sound: kr_lantern_sunbird
+    name: Douse the Sunbird
+    optional: true
+    built: last
+    done: 121027
+    journal: 121227
+    text: "Douse the Sunbird: kill the Sunbird in the Aviary."
+    when: {killed: [sunbird]}
+    experience: 150000
+    stage: 2
+    carried: sunbird_plume
+    items: [phoenix_type_seed]
+    sets: [121037]
+    lantern: "The Sunbird is out, and this time it stays out. Its seed has a bed at the Lakeside halt."
+    hint: The Aviary is the dome on the cliff over the Lilymere.
+  - key: first_bull
+    sound: kr_lantern_first_bull
+    name: The First Bull
+    optional: true
+    built: last
+    done: 121028
+    journal: 121228
+    text: "The First Bull: kill the First Bull in the Byre."
+    when: {killed: [first_bull]}
+    experience: 300000
+    stage: 3
+    carried: bullhorn
+    items: [bull_type_seed]
+    sets: [121041]
+    lantern: "The First Bull is dead. The pillars did most of it. Its seed has a bed at the Russetwood halt."
+    hint: The Byre is dug into the north edge of the Russetwood.
+
+# Kills that are no Directive's condition but clear a dungeon (Hesper's `kills`): the first bit pays the entry once.
+kills:
+  - monster: hatch_warden
+    sound: kr_lantern_hatch_warden
+    sets: [121031]
+    carried: hatch_seal
+    lantern: "The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride."
+  - monster: archivist
+    sound: kr_lantern_archivist
+    sets: [121032]
+    carried: archivists_monocle
+    lantern: "The Archivist has stopped filing. Everything it filed is still here. Leave the drawers shut."
+  - monster: first_griffin
+    sound: kr_lantern_first_griffin
+    sets: [121071]
+    lantern: "That was the first griffin. It waited a thousand years in that tube to be angry at someone."
+  - monster: islandback
+    sound: kr_lantern_islandback
+    sets: [121072]
+    lantern: "The Islandback is still. The canister on its shell is yours. It did not need it."
+  - monster: husbandman
+    sound: kr_lantern_husbandman
+    sets: [121070]
+    carried: husbandmans_shears
+    lantern: "The Husbandman has stopped tending. The helm is behind it. Let me."
+
+lantern:
+  # Kore's own row for the same Lantern (progression.md "The Lantern on two planets"): added as a follower on every
+  # Kore map's load and removed on leaving, exactly as Hesper does with its row 6001.
+  npc: 6101
+  name: The Lantern
+  portrait: 6101               # a copy of Hesper's npc6001 art in worlds/kore/icons_x2
+  greeting: "The Lantern hums, as if waiting all along. \"Ask.\""
+  topics:
+    # The engine shows five. The texts show only where kore_common.lua is not loaded: off Kore.
+    - {id: 51001, title: Directives, text: "The Lantern dims. \"Directives are issued on Kore.\""}
+    - {id: 51002, title: Status, text: "The Lantern dims. \"The ship's status is read on Kore.\""}
+    - {id: 51003, title: Cradles, text: "The Lantern dims. \"Cradles are read on Kore.\""}
+    - {id: 51004, title: Grafts, text: "The Lantern dims. \"Grafts are read where they were cut.\""}
+    - {id: 51005, title: The other signal, text: "Another world answers on the web. The chart will take you."}
+  # What each live topic shows (kore_common.lua).
+  topic_text:
+    directives: "Open Directives.\n{list}"               # each open one as `{name}: {hint}`, main line first
+    # Lane L's text change: each fact shows from the state she learns it (status_steps, in order; `same_line` joins
+    # the step to the line before). Before Look Down, status_unknown.
+    status_unknown: "Unknown. Ice, a gate, and a glow to the north."
+    status_steps:
+      - {from: 121001, text: "Kore: tending."}
+      - {from: 121002, text: "Course set for Enroth.", same_line: true}
+      - {from: 121003, text: "Almanacs: {almanacs} of 3."}
+      - {from: 121003, text: "The Rind: {rind}."}
+      - {from: 121003, text: "Firstleaf: {first}."}
+      - {from: 121011, text: "Lastleaf: {last}."}
+    status_fallow: "Kore: lying fallow. Course cancelled.\nNights again."
+    cradles: "Cradles.\nRipe: {ripe}.\nGrowing: {growing}.\nEmpty: {empty_first} on Firstleaf, {empty_last} on Lastleaf.\nBare: {bare}.\nSeeds you carry: {seeds}."
+    grafts_none: "You carry no grafts I can read. Three of the marked hunts here carry one. I will show you how to wear the first."
+    grafts: "No one teaches grafts. They grow with your skill, up to level 50, and with the kills they see. (Implants {level}.)"
+    signal_unseen: "Another signal answers on the web: a Kreegan hive world. The chart calls it Hesper."
+    signal_seen: "Hesper. You know the way."
+  voice:
+    # Said in the Dock, where the party arrives facing east over the Limb (lane W, K-16: a moon first, then a ship).
+    # arrival_new: the party has never met the Lantern (Hesper's QBit 120000 `arrived` is not set). arrival_known:
+    # it has. Both are followed by no_flight (K-7: the reason, at the gate) and then first_directive.
+    arrival_new: {sound: kr_lantern_arrival_new, text: "Lantern online. I am an Ancient seeker; your gate woke me. I will set you Directives here: simple things, paid the moment they are done. Ask me for them at any time."}
+    arrival_known: {sound: kr_lantern_arrival_known, text: "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that."}
+    # PLAN.md 10.17: it names nothing the party has not yet seen (no "ship", no "deck" before Look Down). Lane W's
+    # interim words; lane L writes the line (L_lantern_triggers.md A: must keep that nothing flies and that Fly comes
+    # out as Fleet Foot), and its script.yml then replaces this text.
+    no_flight: {sound: kr_lantern_no_flight, text: "Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs."}
+    first_directive: {sound: kr_lantern_first_directive, text: "There is a glow north of this gate that is not a sunrise. Follow the heated track."}
+    return_first: {sound: kr_lantern_return_first, text: "Kore again. It kept gardening while you were away."}
+    return_a: {sound: kr_lantern_return_a, text: "You are back. Something has grown. Something always has."}
+    return_b: {sound: kr_lantern_return_b, text: "Back under the ice. It is still spring down there. It is always still spring."}
+    return_fallow: {sound: kr_lantern_return_fallow, text: "Kore lies fallow. The nights are good for it."}
+    leave: {sound: kr_lantern_leave, text: "Go home and train. The trees will keep growing without you."}
+    leave_fallow: {sound: kr_lantern_leave_fallow, text: "Go. I will mind the garden."}
+    # Production wave 0 (lane L): the rotations grow. return_first once, then return_a, b, c in turn; return_fallow
+    # and return_fallow_b in turn after 121060; leave and leave_b in turn (they must hold for a party that planted
+    # nothing). Words are lane L's; a line with no words yet is left out of its rotation.
+    return_c: {sound: kr_lantern_return_c, text: ""}
+    return_fallow_b: {sound: kr_lantern_return_fallow_b, text: ""}
+    leave_b: {sound: kr_lantern_leave_b, text: ""}
+    cradle_first: {sound: kr_lantern_cradle_first, text: "A Cradle. The ship grows its stock in beds like this. It will grow something for you, if you give it a seed. Try the canister."}
+    planted: {sound: kr_lantern_planted, text: "Planted. One day, then four fruit. I will tell you when it is ripe."}
+    # A tree ripens (the Cradle tick) or a return finds ripe trees: ripe_a or ripe_b in turn is spoken, then the
+    # unvoiced ripe_one or ripe_many follows as text with the place or the count.
+    ripe_a: {sound: kr_lantern_ripe_a, text: ""}
+    ripe_b: {sound: kr_lantern_ripe_b, text: ""}
+    ripe_one: {sound: '', text: "Your tree at {place} is ripe. It is on your map."}     # text only: the place varies
+    ripe_many: {sound: '', text: "{count} of your trees are ripe. They are on your map."}
+    halt_first: {sound: kr_lantern_halt_first, text: "A halt. The handcar runs to any halt you have stood on. This one knows you now."}
+    sweep_first: {sound: kr_lantern_sweep_first, text: "It is not angry. It is tidy. It prunes the stock as readily as you: the two will fight each other, if you let them."}
+    # Lane C's two rules, said once each: the first time a monster dies to the other side in the party's sight, and
+    # the first time another side lands the last blow on a boss or a marked hunt (its Directive still completes).
+    watched_kill: {sound: kr_lantern_watched_kill, text: "That one was not yours. It teaches you nothing, but what it carried is still on it."}
+    other_side_kill: {sound: kr_lantern_other_side_kill, text: "Something else finished that. It is yours all the same."}
+    # The Regard (lane W's loop on the Gold Fields and the Fallow): once, at the first circle.
+    regard_first: {sound: kr_lantern_regard_first, text: "The lamp has found you. The bright circle burns: walk out of it. It cannot see under a roof or a windbreak."}
+    leak_plugged: {sound: '', text: "Leak plugged. {count} of 8."}
+    # Food and the way home (second-pass ruling 11; progression.md section 4.4).
+    food_free: {sound: kr_lantern_food_free, text: "You will not go hungry on the decks. Everything here was planted to be eaten by something. A rest costs you no food."}
+    beacon_home: {sound: kr_lantern_beacon_home, text: "This lamp answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell."}
+    # --- Revision 2: breaking, ambushes, water (progression.md section 2.2). Each is said once in a game. -----------
+    # Breaking (K-12). break_first: a step plate on the heated track, in sight of the first leak. break_rule: with the
+    # first thing the party breaks anywhere on Kore (in practice that leak's ice shelf, after its "1 of 8").
+    break_first: {sound: kr_lantern_break_first, text: "A leak: the hull is losing its air there. See the plate on the ice shelf over it, with the blinking lamp? Hit the shelf, and it will fall in and plug the hole."}
+    break_rule: {sound: kr_lantern_break_rule, text: "Remember that plate. It is a fault tag: the Gardeners hang one on whatever they mean to mend. What wears one, breaks. Nothing else does."}
+    # K-15: three tagged kinds on the decks shrug off every spell (hung hives, hung seed pods, sensor posts). Said
+    # the first time a spell is spent on one (lane C's rows call Kore.lantern("spell_wasted") from their script).
+    spell_wasted: {sound: kr_lantern_spell_wasted, text: "Spells slide off that one. It wants something solid: an arrow, a blade."}
+    # Ambushes (K-14). Nothing is said before one. drop_after and burst_after are said when the last body of the
+    # first ceiling drop and of the first wall burst is dead; broke_first when the party first breaks an ambush's
+    # wall or slab itself (lane C's three free seconds). The other five kinds have no line: their tells speak.
+    drop_after: {sound: kr_lantern_drop_after, text: "They were behind the lit frames in the ceiling the whole time. I will know a lit frame the next time. So will you."}
+    burst_after: {sound: kr_lantern_burst_after, text: "That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment."}
+    # K-24: no line names a number of seconds, so each holds in turn-based mode (the free window is two turns there).
+    broke_first: {sound: kr_lantern_broke_first, text: "They were slow to understand what you had done. Use that."}
+    # Water (K-13). swim_first: a step plate at the edge of the first deep water the party meets (lane W: D09's
+    # First cistern, where nothing is in the water). dive_first: a plate on the shore of the first pool with
+    # something on its bed (the Thawed's pool once it is dead, the Lily tank, or D09's Second cistern).
+    swim_first: {sound: kr_lantern_swim_first, text: "Deep water. You can swim it. Stay on top and it costs you nothing."}
+    dive_first: {sound: kr_lantern_dive_first, text: "There is something on the bottom. Your air is short, and the bar will count it for you. Bows are no use down there. Nothing down there swims faster than you."}
+    # What pays nothing (lane C, abilities.md sections 6 and 9): the first time a valve or drain kills what swims,
+    # and the first time a hazard (an icicle, the flour, the Regard, a falling roof) kills anything in sight.
+    valve_kill: {sound: kr_lantern_valve_kill, text: "The valve did that, not you. It teaches you nothing. They are still there to search."}
+    hazard_kill: {sound: kr_lantern_hazard_kill, text: "The ship did that, not you. It teaches you nothing, but what it carried is still on it."}
+    tall_drawers: {sound: kr_lantern_tall_drawers, text: "These drawers are sized for you. I would not open them."}
+    sun_rail_shut: {sound: '', text: "The Sun Rail opens to three Almanacs. You hold {count}. {missing}"}
+    # PLAN.md 10.17, L_lantern_triggers.md G `event.manifest_skipped`: the Sun Rail's door, clicked while Read the
+    # Manifest (121004) is not done, gives the short reason once (progression.md section 2), before sun_rail_shut.
+    # Lane W's interim words; lane L writes the line.
+    manifest_skipped: {sound: kr_lantern_manifest_skipped, text: "This door carries the ship's orders, in my makers' hand: replant your world, and clear it first."}
+    night_first: {sound: kr_lantern_night_first, text: "Look up. I have turned the lamp down, and the panels have cleared. That is night. Nothing here has seen one."}
+    dawn_first: {sound: kr_lantern_dawn_first, text: "The lamp is coming up again, where it has always stood. Call it morning. It will be evening too, from now on."}
+  # The ship's voice (K-14; lane C's rule "one voice"): one calm line as an ambush opens where Gardeners are the
+  # occupants, and nothing where stock is. It never addresses the party as people. Shown in the status plate as
+  # The ship: "<line>" (the Lantern's lines carry no speaker), with its own clip. The five are lane C's proposals,
+  # accepted as written; a Gardener ambush without a line of its own uses `standing`.
+  ship:
+    format: 'The ship: "{line}"'
+    standing: {sound: kr_ship_specimen, text: "Specimen out of its bed."}
+    lines:
+      - {ambush: D01-1, sound: kr_ship_specimen, text: "Specimen out of its bed."}
+      - {ambush: D02-3, sound: kr_ship_reader, text: "Unscheduled reader."}
+      - {ambush: D04-2, sound: kr_ship_overdue, text: "This bed is overdue."}
+      - {ambush: D06-3, sound: kr_ship_clearing, text: "Clearing."}
+      - {ambush: D12-3, sound: kr_ship_start, text: "Unscheduled start."}
+      # Production wave 0 (lane L): the other eight Gardener ambushes. Until lane L writes a line, `standing` stands in.
+      - {ambush: D03-1, sound: kr_ship_d03_1, text: "", standin: standing}
+      - {ambush: D08-1, sound: kr_ship_d08_1, text: "", standin: standing}
+      - {ambush: D12-1, sound: kr_ship_d12_1, text: "", standin: standing}
+      - {ambush: D13-1, sound: kr_ship_d13_1, text: "", standin: standing}
+      - {ambush: D13-2, sound: kr_ship_d13_2, text: "", standin: standing}
+      - {ambush: D14-3, sound: kr_ship_d14_3, text: "", standin: standing}
+      - {ambush: F-2, sound: kr_ship_f_2, text: "", standin: standing}
+      - {ambush: L-1, sound: kr_ship_l_1, text: "", standin: standing}
+    # The ship's other remarks (keys ship.<name>; L_lantern_triggers.md H), class R: only when she is free.
+    events:
+      sweep_a: {sound: kr_ship_sweep_a, by: W, limit: once_a_stay, fires: "A sweep starts on the deck the party is on; sweep_a and sweep_b in turn, one a stay"}
+      sweep_b: {sound: kr_ship_sweep_b, by: W, limit: once_a_stay, fires: "As sweep_a"}
+      decant: {sound: kr_ship_decant, by: W, limit: once, fires: "A decanting bank releases young in the party's sight (lane L's chance)"}
+      season_lock: {sound: kr_ship_season_lock, by: W, limit: once, fires: "The Season Lock opens (Kore.gate)"}
+      lift: {sound: kr_ship_lift, by: D, limit: once, fires: "D01's long lift starts"}
+      flare: {sound: kr_ship_flare, by: D, limit: once, fires: "D13's first flare"}
+      helm: {sound: kr_ship_helm, by: W, limit: once, fires: "The Lantern takes the helm (directive year)"}
+  # The way home that costs nothing (ruling 11; K-22: on Hesper too, from the shared library): a click on the gate
+  # ring in the Dock, or on a lit beacon lamp, opens the choice box. One button for each campaign the party has finished (the Web's unlock QBits); each
+  # goes to that town's own Town Portal arrival (assets_dev/engine/data_tables/town_portal_switch.txt). Close stays.
+  home:
+    title: The gate                # S-4 (K-20): the box's title and picture
+    picture: kr_box_gate
+    text: "The gate is open the way you came. Go home?"
+    # K-22: where the ruleset or the map would refuse a Town Portal now, the gate refuses too. The rules' own words
+    # are shown when they give any (ENGINE_WORK.md S-13); otherwise this line.
+    refused: "The gate will not open while something is hunting you."
+    answers:
+      - {qbit: 784, button: New Sorpigal, town_portal: New Sorpigal}        # MM6 finished
+      - {qbit: 783, button: Harmondale, town_portal: Castle Harmondale}     # MM7 finished
+      - {qbit: 228, button: Ravenshore, town_portal: Ravenshore}            # MM8 finished
+  enter:
+    - {key: d01, after: 6.0, sound: kr_lantern_enter_d01, text: "The Lock. It will scan you and call you a specimen. It is not wrong, from where it stands."}
+    - {key: d02, after: 6.0, sound: kr_lantern_enter_d02, text: "The seed vault. The first of every kind is in here. Some of it is still in a temper."}
+    - {key: d03, after: 6.0, sound: kr_lantern_enter_d03, text: "The fins shed the ship's heat. Winter's Almanac is at the crown. So is the cold.",
+       early: {unless: 121003, sound: kr_lantern_enter_d03_early}}    # before S3 the twin names no Almanac
+    - {key: d04, after: 6.0, sound: kr_lantern_enter_d04, text: "A propagation house. Count the orchids on the way in, and again on the way out."}
+    - {key: d05, after: 6.0, sound: kr_lantern_enter_d05, text: "The Gardeners are smoking this hive today. We are not on either side. Neither side knows that."}
+    - {key: d06, after: 6.0, sound: kr_lantern_enter_d06, text: "We are inside the First Tree. Spring's Almanac is at the top. Everything between is alive."}
+    - {key: d08, after: 6.0, sound: kr_lantern_enter_d08, text: "Seven silos of seed. Do not light anything in the dust loft unless you mean it."}
+    - {key: d09, after: 6.0, sound: kr_lantern_enter_d09, text: "The cisterns under the paddies. Each valve drains a hall. Each hall has been keeping something wet."}
+    - {key: d10, after: 6.0, sound: kr_lantern_enter_d10, text: "Everything the ship rejected was composted here. Some of it disagreed."}
+    - {key: d12, after: 6.0, sound: kr_lantern_enter_d12, text: "We are inside the Combine. It has not run in a thousand years. Harvest's Almanac is in the cab."}
+    - {key: d13, after: 6.0, sound: kr_lantern_enter_d13, text: "The far side of the sky. Both decks are under your feet. The lamp flares on a cycle: count it."}
+    - {key: d14, after: 6.0, sound: kr_lantern_enter_d14, text: "Midsummer. The calendar, the helm, and the mind that tends them. It will try to prune you. It means nothing by it."}
+    # K-5 (wave 5): said once those two dungeons exist.
+    - {key: d07, after: 6.0, built: last, sound: kr_lantern_enter_d07, text: ""}
+    - {key: d11, after: 6.0, built: last, sound: kr_lantern_enter_d11, text: ""}
+  # --- Production wave 0 (lane W, lane L's request of 2026-12-05): the rest of lane L's keys --------------------------
+  # L_lantern_triggers.md sections F and G. `by`: who calls (D, O: a map event; W: an actor script, the kill hook or
+  # the library). `limit`: once (in a game), in_turn, pool (variants drawn without putting back), once_a_stay. A
+  # reaction (class R in lane L's script: every event, place and pool) speaks only when she is free, after the gap and
+  # under the stay's cap; lane L's script carries each one's chance and the talk rules' numbers. Words: lane L's.
+  # Calls: Kore.lantern(key) for a line said once (story or teaching), Kore.react(key) for a reaction,
+  # Kore.ambush(ambush, moment) for an ambush's moment (sprung or after), Kore.ship(key) for the ship.
+  events:
+    threeway_first: {by: D, limit: once, fires: "The first fight between Gardeners and stock in the party's sight (the hatch crew and the weavers under the dish)"}
+    decant_first: {by: W, limit: once, fires: "A decanting bank releases young in the party's sight"}
+    bank_first: {by: W, limit: once, fires: "The first bank shut, on either deck"}
+    post_first: {by: W, limit: once, fires: "The first sensor post broken: its Tillers park"}
+    leak_thrown: {by: D, limit: once, fires: "A hull leak throws the party"}
+    regard_hit: {by: W, limit: once, until: 121061, fires: "The Regard burns a member"}
+    flour_lit: {by: D, limit: once, fires: "The Dust loft burns with the party inside (D08)"}
+    spore: {by: D, limit: once, fires: "A spore sac first hurts a member"}
+    mill_sweep: {by: D, limit: once, fires: "The mill's arm first hurts a member"}
+    drum: {by: D, limit: once, fires: "The threshing drum or a belt first hurts a member"}
+    flare: {by: D, limit: once, fires: "D13's flare first hurts a member"}
+    coolant: {by: D, limit: once, fires: "The coolant first hurts a member"}
+    honey_wade: {by: D, limit: once, fires: "First wading in honey (D05)"}
+    mist: {by: D, limit: once, fires: "The first spray mist with mantises in it (D04)"}
+    breath_out: {by: D, limit: once, fires: "Breath runs out, after the engine's drowning line"}
+    honey_tap: {by: D, limit: once, fires: "The first drink at a honey tap"}
+    sap_tap: {by: D, limit: once, fires: "The first drink at a sap tap"}
+    dew_basin: {by: O, limit: once, fires: "The first drink at a dew basin"}
+    windfall_drunk: {by: O, limit: once, fires: "The first fermented windfall pile"}
+    smoker: {by: D, limit: once, fires: "The first smoker lit (D05)"}
+    handcar: {by: W, limit: once, fires: "The first handcar ride (Kore.handcar)"}
+    fruit_first: {by: W, limit: once, fires: "The first fruit eaten"}
+    fruit_full: {by: W, limit: once, fires: "A member at ten of a kind"}
+    tree_bare: {by: W, limit: once, fires: "The first tree bare"}
+    type_planted: {by: W, limit: once, fires: "The first type seed in its bed"}
+    seed_first: {by: W, limit: once, fires: "The first seed found on a kill"}
+    griffin_tube: {by: W, limit: once, moment: sprung, fires: "The thirteenth tube cracks by itself (D02)"}
+    thawed_wakes: {by: W, limit: once, moment: sprung, fires: "The Thawed leaves the wall (its boss room's own line)"}
+    shelves: {by: W, limit: once, moment: sprung, fires: "The Archivist's shelf walls first move"}
+    engine_start: {by: W, limit: once, moment: sprung, fires: "The Combine's engine starts (D12)"}
+    island: {by: W, limit: once, moment: sprung, fires: "The Islandback first moves"}
+    rebirth: {by: W, limit: once, fires: "The Sunbird's first rebirth (wave 5)"}
+    fallow_first: {by: W, limit: once, fires: "The first load of Firstleaf after the ending: summer"}
+    fallow_last: {by: W, limit: once, fires: "The first load of Lastleaf after the ending: snow that does not settle"}
+    gardeners_neutral: {by: W, limit: once, fires: "The first Gardener that passes the party by after the ending"}
+  # A plate or Kore.partyNear at a place (keys place.<name>), once each.
+  places:
+    limb: {by: D, limit: once, needs: 121001, fires: "The Limb overlook (the Rind), after Look Down"}
+    glass: {by: D, limit: once, fires: "The Skylight's glass on a later visit"}
+    lift: {by: D, limit: once, fires: "D01's long lift"}
+    tree: {by: O, limit: once, fires: "The First Tree's foot"}
+    fall: {by: O, limit: once, fires: "The Fall's snow"}
+    season_lock: {by: O, limit: once, fires: "Inside the Season Lock"}
+    swath: {by: O, limit: once, fires: "The Combine's swath"}
+    midden: {by: O, limit: once, fires: "The Midden"}
+  # An ambush's own line (keys surprise.<ambush>), once, said at its moment (L_lantern_triggers.md section 2 rule 7).
+  surprises:
+    - {ambush: D02-1, moment: after}
+    - {ambush: D04-2, moment: after}
+    - {ambush: D06-1, moment: sprung}     # the treant never leaves its cell
+    - {ambush: D08-1, moment: after}
+    - {ambush: D09-2, moment: after}      # after the wheel is turned or the koi are dead
+    - {ambush: F-2, moment: after}
+    - {ambush: D14, moment: after, ambushes: [D14-1, D14-2]}   # after the first of the two; then silence
+  # Pools (keys pool.<name>.<moment>, or pool.<name> with no moment): a pool line names no place and no story fact.
+  # `ambushes` draw on the pool at their moment; a spent pool is silent. An ambush in no list and with no surprise or
+  # ship line of its own has no line (D06-2, D09-3, D14-3: silence).
+  pools:
+    drop: {moments: [sprung, after], ambushes: [D04-1, D05-1, D06-3, D07-1, D08-2, D10-2, D12-1, D13-1]}
+    burst: {moments: [sprung, after], ambushes: [D03-2, D05-2, D12-3, F-1, L-3]}   # the first burst: voice.burst_after
+    hatch: {moments: [sprung, after], ambushes: [R-2, D03-1, D10-1, D12-2, D13-2, L-1, L-2]}
+    cells: {moments: [sprung, after], ambushes: [D09-1, D11-1]}
+    thaw: {moments: [sprung, after], ambushes: [R-1, D02-2, F-3]}
+    reveal: {moments: [sprung, after], ambushes: [D10-3, F-4, L-4]}
+    broke: {moments: [after], by: W, needs_said: voice.broke_first, fires: "The party breaks an ambush open itself (Kore.brokeIn)"}
+    threeway: {by: W, fires: "A later kill by the other side in the party's sight (the kill hook)"}
+    sweep: {by: W, needs_said: voice.sweep_first, until: 121060, fires: "A sweep arrives"}
+    regard_dodged: {by: W, until: 121061, fires: "A circle of the Regard burns with nobody in it"}
+  # Twins that mention Hesper: at most two rows besides arrival_known carry a `twin: known` clip (needs 120000), said
+  # instead of the row, which then carries `unless: 120000`. Lane L's final script: event.gardeners_neutral and
+  # directive.leaks.
+  twins:
+    known: {needs: 120000, most: 2}
+  # K-22 on Hesper (keys hesper.<name>): Hesper's own lines (Hesper's directives.yml lantern.voice), recorded in
+  # Hesper's hh_vo delivery. beacon_home: the first lit beacon; gate_home: the first click on the Gate Mesa's gate
+  # ring, before the box opens (it repeats nothing of beacon_home). Words: lane L's final script.
+  hesper:
+    beacon_home: {sound: hh_lantern_beacon_home, by: W, limit: once}
+    gate_home: {sound: hh_lantern_gate_home, by: W, limit: once, text: "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."}
+  # Keys lane L's script may still carry that the game cannot fire (the build leaves their clips out).
+  cut:
+    - event.death_wake        # the on-load hook cannot tell a death (lane W's answer of 2026-12-05)
+
+# The Lantern's "Ship status" lines per map (Hesper's `regions`): what is left to do there.
+regions:
+  - {key: rind, name: The Rind, done: 121051}        # Winter's Almanac taken
+  - {key: first, name: Firstleaf, done: 121052}      # Spring's
+  - {key: last, name: Lastleaf, done: 121053}        # Harvest's
+
+# The star chart entry (progression.md "The star chart"). Keys marked NEW need ENGINE_WORK.md M-2; without it the
+# planet shows with its named texts from the start and no course line.
+web_of_worlds:
+  unlock_qbits: [784, 783, 228]
+  locked_hint: "The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it."
+  open_hint: "Travel between worlds through the Ancients' gates."
+  known_worlds:
+    - {name: Enroth, subtitle: "Enroth · Antagarich · Jadame", position: [130, 280], radius: 13,
+       continents: [TPEnroth, Antagrich, townport]}
+    - {name: Xeen, subtitle: "Cloudside · Darkside", position: [75, 195], radius: 9,
+       continents: [TPCloudside, TPDarkside]}
+    - {name: Chedian, position: [90, 365], radius: 9, continents: [TPChedian]}
+  planets:
+    - key: kore
+      world: kore
+      name: Kore
+      epithet: A nursery adrift
+      cleared_epithet: Lying fallow
+      status: TENDING
+      cleared_status: FALLOW
+      icon: kr_web_planet_kore            # painting i02
+      cleared_icon: kr_web_planet_fallow  # painting i03
+      position: [335, 325]                # where Hesper's Signal II is drawn today
+      radius: 16
+      thread_from: Enroth
+      threat: 4
+      cleared_qbit: 121060
+      # NEW: until `named_qbit` is set the planet is drawn with these (painting i01), and can be travelled to.
+      named_qbit: 121050
+      unnamed: {name: Signal II, epithet: A frozen moon, status: UNKNOWN, icon: kr_web_planet_signal,
+                message: "A faint answer from far out on the web, beyond any gate the Ancients built."}
+      # NEW: one line under the status, per state.
+      message: "Course set for Enroth. Planting on arrival."
+      cleared_message: "Course cancelled. Nights again."
+      # NEW: the thread to this world is drawn as a course while the planet is named and not cleared: dashes that
+      # run from the planet to the world, in the planet's colour.
+      course_to: Enroth
+      colour: '5fe0e6'
+      cleared_colour: 'd9c27a'
+      # NEW: the label of the progress bar (Hesper's reads "Purged").
+      progress_label: Year turned
+      counters:
+        - {label: Almanacs, qbits: [121051, 121052, 121053]}
+        - {label: Dungeons cleared, qbits: [121031, 121032, 121033, 121034, 121035, 121036, 121038, 121039, 121040,
+                                            121042, 121043, 121044]}    # 12; 121037 and 121041 join when built (K-5)
+        - {label: Directives, qbits: [121001, 121002, 121003, 121004, 121005, 121006, 121007, 121008, 121009,
+                                      121010, 121011, 121012, 121013, 121014, 121015, 121016, 121017, 121018,
+                                      121021, 121022, 121023, 121024, 121025, 121026, 121029]}
+      purge_qbits: [121051, 121052, 121053, 121061, 121060]   # the bar: three Almanacs, the Eye, the Year
+      beacons:
+        # The arrival is the indoor map kr_rind.blv: lane W's pad in the Dock, facing east over the Limb (K-16).
+        - {name: "The Dock · The Rind", travel: "the Dock, the Rind", map: kr_rind.blv,
+           position: [0, -13312, -352], direction: 0, lit_qbit: 0}
+        - {name: "Arrival Terrace · Firstleaf", travel: "the Arrival Terrace, Firstleaf", map: kr_firstleaf.odm,
+           position: [-30720, 5632, 2816], direction: 0, lit_qbit: 121054}   # lane W: cell (30, 79) of the 180 grid (K-33), facing east
+        - {name: "Lock halt · Lastleaf", travel: "the Lock halt, Lastleaf", map: kr_lastleaf.odm,
+           position: [-29952, -1280, 1024], direction: 0, lit_qbit: 121055}  # lane W's Lock halt, cell (31.5, 92.5) (K-33), east

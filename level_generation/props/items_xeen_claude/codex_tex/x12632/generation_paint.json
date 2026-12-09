@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked pixel stencil at 1536x2048 (3:4). Return the entire sheet, 3 columns by 4 rows of equal 512px square cells. Preserve the existing alpha, gaps, negative spaces, exact object silhouettes, sizes and orthographic poses. Paint ONLY existing grey pixels. Row 1: front pair, rear pair, single side boot toe pointing right. Row 2: single side boot toe pointing left, overhead pair, transparent empty cell. Row 3 repeats row 1 and row 4 repeats row 2 in exact register as material IDs. In rows 1 and 2, paint unlit albedo of Nightwatch Boots matching design_reference.png for material details, facets, engravings and wear, icon_x8.png for colours (ignore magenta). Brown leather tall boots, battered silver shin and toe plates, leather straps with iron buckles, ragged dark red cloth bindings, thick studded soles. No lighting, cast shadows, AO, hot highlights, reflections, glow, ground, outlines or text. In rows 3 and 4 assign every boot pixel the matching pure flat material ID: #FF0000 for all metal including plates, buckles and studs, #00FF00 for all leather, padding and fur, #0000FF for all cloth, lining, ribbons and hair, #FFFF00 only for matte non-metal solids e.g. wood or bone. Hard edges between colours, no blending, texture, shading or outlines. Empty cells and outside silhouette fully transparent. Do not copy the arrangement of the reference painting: the grey guide is the exact edit target.\nCorrection: the first result filled the empty cells and negative space with a semi-transparent gradient. Preserve the transparent silhouette stencil of the grey input, with alpha ZERO everywhere outside boots. Render as isolated cutout texture sprites with no backdrop, contact shadow, edge bloom or matte. Pixel-pure ID labels, including blue for pale fabric strips.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "7dce195f66da7ad66294579b86c43ac41a775ed1765a5a0179470ad5190f388d"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "b464ffe492ec09afca83d3ab8ffb7d84839d39c171bad8454d691568c55b425a"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "6db858a52310a08bddd7dc90892e896e0b0200ffe572f09ce0a43d56ddff5a30"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25796-c158-7430-b5ab-5ef3cdecabb6/exec-e732c1d7-b97e-4032-9059-9f44101af032.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

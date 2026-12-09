@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image paint_mask_guide.png as a locked pixel stencil, 1536x2048 transparent canvas. Preserve exactly its existing ten silhouettes, their pixel coordinates and scale, negative space and blank cells. 3 columns x 4 rows of 512px square cells. Never crop, center differently, enlarge or redraw. Images 2 and 3 supply only design and color. Upper half: paint five orthographic views of one bronze gauntlet, overlapping riveted bronze plates, articulated bronze fingers, brown leather strap with bronze buckle at wrist and flared bronze cuff. Match reference surface detail, bronze patina and subtle wear using unlit albedo only. No highlights, lighting, AO, cast shadows, glow or outlines. Bottom half: same five silhouettes in same places as guide. Material IDs only, absolutely flat pure #FF0000 metal including buckle, #00FF00 leather including wrist strap and padding, #0000FF only actual cloth, #000000 only gems/glass/enamel. NO shading, outlines, detail lines or blended interior colors in lower half. Row 1 and 3 depict cuff end-on, fingertips end-on, side pointing left. Row 2 and 4 depict side pointing right, back of hand with fingers up, fully empty right cell. All surrounding space and silhouette gaps transparent. No text or grid lines.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "1bc5e2c8a6caf66ba501c2a9351a8983857d153bfd78791463c67d28cf685346"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "f874c6ac0963271260427815d473409a79abbbde209d1c96889e3edc62109d2d"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "a49a923bd787246522fdb7f21de828b30eeece2a272e9e6f6ec647c24e443215"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579a-6668-7540-a785-509bcaff1ee9/exec-bae9d8ad-ffa7-4aea-8674-094d26e95226.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

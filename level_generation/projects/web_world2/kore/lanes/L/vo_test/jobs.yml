@@ -1,0 +1,844 @@
+# Written by lanes/L/tools/voice_test.py from vo_test/spec.yml (L0.4); edit the spec, not this.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 2000
+defaults:
+  variants: 1
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: s_a_kr_ship_specimen_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: This specimen is out of its bed.
+  line: 'The ship: This specimen is out of its bed.'
+  variants: 2
+  voice_id: onwK4e9ZLuTAKqWW03F9
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_a_kr_ship_specimen
+  kind: derived
+  each: true
+  from:
+  - s_a_kr_ship_specimen_take
+  group: Ship casting
+  line: This specimen is out of its bed.
+  title: ship.D01-1
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: a
+    sound: kr_ship_specimen
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_a_kr_ship_reader_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Unscheduled reader.
+  line: 'The ship: Unscheduled reader.'
+  variants: 2
+  voice_id: onwK4e9ZLuTAKqWW03F9
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_a_kr_ship_reader
+  kind: derived
+  each: true
+  from:
+  - s_a_kr_ship_reader_take
+  group: Ship casting
+  line: Unscheduled reader.
+  title: ship.D02-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: a
+    sound: kr_ship_reader
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_a_kr_ship_overdue_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: This bed is overdue.
+  line: 'The ship: This bed is overdue.'
+  variants: 2
+  voice_id: onwK4e9ZLuTAKqWW03F9
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_a_kr_ship_overdue
+  kind: derived
+  each: true
+  from:
+  - s_a_kr_ship_overdue_take
+  group: Ship casting
+  line: This bed is overdue.
+  title: ship.D04-2
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: a
+    sound: kr_ship_overdue
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_a_kr_ship_clearing_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Clearing.
+  line: 'The ship: Clearing.'
+  variants: 2
+  voice_id: onwK4e9ZLuTAKqWW03F9
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_a_kr_ship_clearing
+  kind: derived
+  each: true
+  from:
+  - s_a_kr_ship_clearing_take
+  group: Ship casting
+  line: Clearing.
+  title: ship.D06-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: a
+    sound: kr_ship_clearing
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_a_kr_ship_start_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Unscheduled start.
+  line: 'The ship: Unscheduled start.'
+  variants: 2
+  voice_id: onwK4e9ZLuTAKqWW03F9
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_a_kr_ship_start
+  kind: derived
+  each: true
+  from:
+  - s_a_kr_ship_start_take
+  group: Ship casting
+  line: Unscheduled start.
+  title: ship.D12-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: a
+    sound: kr_ship_start
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_b_kr_ship_specimen_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: This specimen is out of its bed.
+  line: 'The ship: This specimen is out of its bed.'
+  variants: 2
+  voice_id: Xb7hH8MSUJpSbSDYk0k2
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_b_kr_ship_specimen
+  kind: derived
+  each: true
+  from:
+  - s_b_kr_ship_specimen_take
+  group: Ship casting
+  line: This specimen is out of its bed.
+  title: ship.D01-1
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: b
+    sound: kr_ship_specimen
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_b_kr_ship_reader_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Unscheduled reader.
+  line: 'The ship: Unscheduled reader.'
+  variants: 2
+  voice_id: Xb7hH8MSUJpSbSDYk0k2
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_b_kr_ship_reader
+  kind: derived
+  each: true
+  from:
+  - s_b_kr_ship_reader_take
+  group: Ship casting
+  line: Unscheduled reader.
+  title: ship.D02-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: b
+    sound: kr_ship_reader
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_b_kr_ship_overdue_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: This bed is overdue.
+  line: 'The ship: This bed is overdue.'
+  variants: 2
+  voice_id: Xb7hH8MSUJpSbSDYk0k2
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_b_kr_ship_overdue
+  kind: derived
+  each: true
+  from:
+  - s_b_kr_ship_overdue_take
+  group: Ship casting
+  line: This bed is overdue.
+  title: ship.D04-2
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: b
+    sound: kr_ship_overdue
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_b_kr_ship_clearing_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Clearing.
+  line: 'The ship: Clearing.'
+  variants: 2
+  voice_id: Xb7hH8MSUJpSbSDYk0k2
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_b_kr_ship_clearing
+  kind: derived
+  each: true
+  from:
+  - s_b_kr_ship_clearing_take
+  group: Ship casting
+  line: Clearing.
+  title: ship.D06-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: b
+    sound: kr_ship_clearing
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_b_kr_ship_start_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Unscheduled start.
+  line: 'The ship: Unscheduled start.'
+  variants: 2
+  voice_id: Xb7hH8MSUJpSbSDYk0k2
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_b_kr_ship_start
+  kind: derived
+  each: true
+  from:
+  - s_b_kr_ship_start_take
+  group: Ship casting
+  line: Unscheduled start.
+  title: ship.D12-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: b
+    sound: kr_ship_start
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_c_kr_ship_specimen_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: This specimen is out of its bed.
+  line: 'The ship: This specimen is out of its bed.'
+  variants: 2
+  voice_id: pqHfZKP75CvOlQylNhV4
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_c_kr_ship_specimen
+  kind: derived
+  each: true
+  from:
+  - s_c_kr_ship_specimen_take
+  group: Ship casting
+  line: This specimen is out of its bed.
+  title: ship.D01-1
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: c
+    sound: kr_ship_specimen
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_c_kr_ship_reader_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Unscheduled reader.
+  line: 'The ship: Unscheduled reader.'
+  variants: 2
+  voice_id: pqHfZKP75CvOlQylNhV4
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_c_kr_ship_reader
+  kind: derived
+  each: true
+  from:
+  - s_c_kr_ship_reader_take
+  group: Ship casting
+  line: Unscheduled reader.
+  title: ship.D02-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: c
+    sound: kr_ship_reader
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_c_kr_ship_overdue_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: This bed is overdue.
+  line: 'The ship: This bed is overdue.'
+  variants: 2
+  voice_id: pqHfZKP75CvOlQylNhV4
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_c_kr_ship_overdue
+  kind: derived
+  each: true
+  from:
+  - s_c_kr_ship_overdue_take
+  group: Ship casting
+  line: This bed is overdue.
+  title: ship.D04-2
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: c
+    sound: kr_ship_overdue
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_c_kr_ship_clearing_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Clearing.
+  line: 'The ship: Clearing.'
+  variants: 2
+  voice_id: pqHfZKP75CvOlQylNhV4
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_c_kr_ship_clearing
+  kind: derived
+  each: true
+  from:
+  - s_c_kr_ship_clearing_take
+  group: Ship casting
+  line: Clearing.
+  title: ship.D06-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: c
+    sound: kr_ship_clearing
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: s_c_kr_ship_start_take
+  kind: tts
+  group: Ship takes (untreated)
+  prompt: Unscheduled start.
+  line: 'The ship: Unscheduled start.'
+  variants: 2
+  voice_id: pqHfZKP75CvOlQylNhV4
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.75
+    similarity_boost: 0.8
+- id: s_c_kr_ship_start
+  kind: derived
+  each: true
+  from:
+  - s_c_kr_ship_start_take
+  group: Ship casting
+  line: Unscheduled start.
+  title: ship.D12-3
+  speaker: ship
+  limit_seconds: 3.5
+  review:
+    section: ship
+    candidate: c
+    sound: kr_ship_start
+  highpass_hz: 280
+  lowpass_hz: 4200
+  room:
+    seconds: 0.5
+    mix: 0.14
+    lowpass_hz: 3500
+    predelay_ms: 10
+  loudness_db: -14.0
+- id: t_kr_lantern_arrival_known_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+  line: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_arrival_known
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_arrival_known_take
+  group: Lantern lines
+  line: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+  title: voice.arrival_known
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: An arrival (the party met her on Hesper)
+    writer: A and C (the baseline kept)
+    note: Polite and level; a beat before "I am not sure".
+    compare: hh_lantern_arrival
+    carry: true
+    why: The G0 check that her voice carries over; two writers kept the baseline words.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_no_flight_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.'
+  line: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.'
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_no_flight
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_no_flight_take
+  group: Lantern lines
+  line: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.'
+  title: voice.no_flight
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: A teaching line at the Dock (the corrected words)
+    writer: B
+    note: Matter-of-fact; no smile.
+    compare: hh_lantern_vharakesh
+    carry: false
+    why: The fact first; neither "ship" nor "deck" before Look Down (PLAN.md 10.17).
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_enter_d01_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+  line: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_enter_d01
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_enter_d01_take
+  group: Lantern lines
+  line: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+  title: enter.d01
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: A dungeon entered
+    writer: B
+    note: Low; "I doubt" deadpan.
+    compare: hh_lantern_enter_d09
+    carry: false
+    why: Adds a view the arrival text lacks; the joke is on the ship.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_glass_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+  line: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_glass
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_glass_take
+  group: Lantern lines
+  line: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+  title: directive.glass
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: A holotype dead (a Directive)
+    writer: A, B and C (the baseline kept)
+    note: Quiet, respectful.
+    compare: hh_lantern_custodian
+    carry: false
+    why: Weight, no joke; all three writers kept it.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_drop_after_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: They were behind the lit frames in the ceiling. I was watching the floor, as you were. Lit frames, then.
+  line: They were behind the lit frames in the ceiling. I was watching the floor, as you were. Lit frames, then.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_drop_after
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_drop_after_take
+  group: Lantern lines
+  line: They were behind the lit frames in the ceiling. I was watching the floor, as you were. Lit frames, then.
+  title: voice.drop_after
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: After the first ceiling drop (teaching, after the fact)
+    writer: B
+    note: Rueful; a beat before "Lit frames, then."
+    compare: hh_lantern_swollen
+    carry: false
+    why: The surprise she shared; the tell named once, after it.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_pool_drop_sprung_1_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: The roof had passengers.
+  line: The roof had passengers.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_pool_drop_sprung_1
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_pool_drop_sprung_1_take
+  group: Lantern lines
+  line: The roof had passengers.
+  title: pool.drop.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: A ceiling drop, as it springs (a pool, 40 characters at most)
+    writer: B
+    note: Quick, dry.
+    compare: hh_lantern_pod_first
+    carry: false
+    why: Said while it happens; explains nothing.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_pool_burst_after_1_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: So that is where the extra ones are kept.
+  line: So that is where the extra ones are kept.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_pool_burst_after_1
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_pool_burst_after_1_take
+  group: Lantern lines
+  line: So that is where the extra ones are kept.
+  title: pool.burst.after
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: After a wall burst (a pool)
+    writer: C
+    note: Flat realisation.
+    compare: hh_lantern_tyrant
+    carry: false
+    why: Fits a wall, a pane, wax or a silo.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_surprise_f_2_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: So that was the snipping. I had taken it for weather.
+  line: So that was the snipping. I had taken it for weather.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_surprise_f_2
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_surprise_f_2_take
+  group: Lantern lines
+  line: So that was the snipping. I had taken it for weather.
+  title: surprise.F-2
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: A starred surprise, after (the hedge bursts)
+    writer: B
+    note: Rueful, light.
+    compare: hh_lantern_matriarch
+    carry: false
+    why: She was caught too; the shears were the tell all along.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_event_flour_lit_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: I will assume you meant that.
+  line: I will assume you meant that.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_event_flour_lit
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_event_flour_lit_take
+  group: Lantern lines
+  line: I will assume you meant that.
+  title: event.flour_lit
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: Something the party did (the one dig a stage)
+    writer: B
+    note: Deadpan, slow.
+    compare: hh_lantern_relay
+    carry: false
+    why: Calls back her entry line ("unless you mean it") at the party's expense, once.
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: t_kr_lantern_year_take
+  kind: tts
+  group: Lantern takes (untreated)
+  prompt: Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.
+  line: Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.
+  variants: 2
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: t_kr_lantern_year
+  kind: derived
+  each: true
+  from:
+  - t_kr_lantern_year_take
+  group: Lantern lines
+  line: Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.
+  title: directive.year
+  speaker: lantern
+  limit_seconds: 7.0
+  review:
+    section: lines
+    kind: The ending (weight, no joke)
+    writer: A
+    note: The slowest line; a long pause after "fallow"; the last clause soft.
+    compare: hh_lantern_brood
+    carry: false
+    why: The finale; it answers the manifest's "nobody was left to tell it". B and C end on "your world will never know".
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600

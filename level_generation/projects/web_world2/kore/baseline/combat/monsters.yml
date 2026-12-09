@@ -1,0 +1,1619 @@
+# Kore monsters (baseline, lane C, 2026-12-04). The schema is Hesper's `hesper.monsters.v1`
+# (level_generation/projects/hesper_hive/world/source/monsters.yml, built by its world/tools/build_world.py) with the
+# additions listed under "New keys". Nothing is built from this file yet: it is the design the Kore build tool will
+# read. `tools/derive.py` beside it computes every row's numbers (ROWS.md) and checks ids, borrows and spells.
+#
+# Ids: 12000-12999 (lane S's progression.md section 11; a monster id must stay below 32768, which
+# game/tables/MonsterShields.cpp checks). A family has a block of ten: tiers A, B, C at block+0..2 are what map_stats
+# spawn slots draw; extra tiers (D...) and bosses sit at block+3..9 and are placed or summoned only.
+# Descriptor = "<picture> <letter>" for a tier, the boss's own `picture` for a boss.
+#
+# Numbers follow Hesper's rules unchanged, so the two planets run parallel (difficulty.md):
+#   HP = L^2/10 + 3L, rounded to 10 (to 50 from 1,000), times hp_x; XP = L(L+10) times xp_x;
+#   AC, damage per hit, resistances and recovery on Hesper's curves (copied below, not changed);
+#   a boss has hp_x (2-4) times its elite's HP (`elite_level`, or the family's C tier).
+# Levels: the Rind 30-75 (bosses 85-110), Firstleaf 50-92 (bosses 100-120), Lastleaf 100-125 (bosses 125-150),
+# the Sun Rail and Midsummer 105-125 (bosses 145 and 160). Hesper: Kreegfall 30-95 (bosses 80-120), Vharakesh
+# 95-125 (bosses 115-145), the Hive Queen 160.
+#
+# New keys (the Kore build tool needs them; each is a few lines over Hesper's):
+#   damage_x      multiplies the curve's damage per hit (swarm bodies hit lighter; Hesper had only explicit dice).
+#   faction       the family's relations group (the `factions` block at the end is generated from it).
+#   seed          the seed kind a party kill may leave (rules in `seed_drops`). Never on Gardeners, young, fixtures
+#                 or bosses.
+#   sets_qbit     the QBit a row's death sets (lane S's numbers: fixtures, the First Griffin, the Islandback).
+#   behavior      the family's or row's actor script (worlds/kore/behaviors/<name>.lua; abilities.md describes each).
+#   tactics       the row's behaviors.yml tactics (devdocs/ACTOR_SCRIPTING_INVESTIGATION.md "Tactics").
+#   body          the reused 3D body: `from` world, `glb`, the `descriptor` actors.yml binds it under today, `scale_x`
+#                 (times that binding's scale) and `work`: reskin (new textures only), attach (plus rigid parts on
+#                 existing bones), clip (plus new animation clips), rig (bones or skinning change), mesh (a new mesh
+#                 on an existing rig and its clips), new (new model and rig). abilities.md "Bodies" has the audit.
+#   young_of      a decanted tier (budgeted, low XP, no loot, no seed): what a decanting bank releases.
+#   drops         a boss's fixed drops, in lane S's item keys (systems/items.yml): `relic`, `graft`, `type_seed`,
+#                 `chest`; `sets_qbit` and `almanac_qbit` are the QBits its death sets. No stat seeds on bosses.
+#   arena         the bosses.md section that sizes its room for lane W.
+#   cut_with      the row ships only with that optional dungeon (K-5: D07 and D11 can be cut).
+#   hp            explicit hit points (fixtures whose toughness lane W sets: ice shelf 150, sensor post 200).
+#   body.file     the model file in KORE'S OWN PACKAGE (kr_*.glb). Every Kore body is its own file: the package needs
+#                 only the engine and MM6-MM8 mounted (second pass, ruling 7). `from` and `glb` name the source the
+#                 build copies mesh, rig and clips from (assets_source/worlds/<from>/models/<glb>); nothing is
+#                 referenced at run time. REVIEW.md lists the MM9-, Xeen- and Hesper-sourced ones.
+schema: kore.monsters.v1
+id_base: 12000
+
+# Hesper's curves, unchanged (lane KB's extrapolation of MM6-MM8; see that file's header).
+curves:
+  ac: [[30, 25], [50, 40], [70, 60], [90, 80], [100, 90], [125, 110], [145, 125], [160, 135]]
+  damage: [[30, 26], [50, 42], [70, 58], [90, 85], [100, 115], [110, 145], [125, 210], [145, 250], [160, 280]]
+  resist_base: [[30, 15], [50, 25], [70, 35], [90, 45], [100, 55], [125, 65], [145, 72], [160, 75]]
+  phys_base: [[30, 5], [50, 10], [70, 20], [90, 30], [100, 35], [125, 45], [145, 50], [160, 55]]
+  recovery: [[40, 80], [999, 70]]
+
+# Resistance themes (school: value; unlisted schools keep the level base, +N adds to it).
+themes:
+  gardener: {mind: Imm, spirit: Imm, body: Imm, air: 0, light: '+20', phys: '+15'}   # machines: lightning is the answer
+  stock: {body: '+10', earth: '+10'}                                                  # living primal stock
+  insect: {fire: 0, body: '+10', mind: '+10'}                                         # smoke and fire
+  plant: {fire: 0, earth: Imm, mind: Imm, water: '+20', body: '+20'}
+  fungus: {fire: 0, mind: Imm, body: Imm, dark: '+10'}
+  cold: {water: Imm, fire: 0, air: '+10'}                                             # the Rind's stock
+  light: {mind: Imm, light: Imm, dark: 0, phys: '+20'}                                # motes
+  brass: {fire: Imm, air: Imm, phys: '+15'}                                           # MM8's gorgons
+
+# Seeds (lane S owns the economy: systems/cradles.md section 2.1; this is the drop mechanism that adds up to it).
+# The world holds exactly 4 seeds of each of the 7 kinds: 2 at fixed places (lane S's table: canisters and
+# Directives) and 2 from the field. Bosses and banks give none. A party kill of a row whose family has `seed`:
+#   the FIRST such kill of a kind drops that kind's first field seed for certain;
+#   the second comes by `chance` a kill (by tier) and for certain on the `floor`-th such kill after the first;
+#   after two the chance is 0 for good. Counts are saved globals (kr_seed_field_<kind>, kr_seed_kills_<kind>), so a
+#   map refill gives no third. Young, summons and fixtures never drop. Every kind has a family before the Season
+#   Lock (the Rind: aimgrain, stonefruit, ironwood; Firstleaf: quickpod, clover, pearl, skyseed).
+seed_drops: {per_kind_cap: 2, first: certain, chance: {A: 0.02, B: 0.03, C: 0.05}, floor: 25,
+             globals: [kr_seed_field_<kind>, kr_seed_kills_<kind>]}
+seed_kinds: {ironwood: Might, skyseed: Intellect, pearl: Personality, stonefruit: Endurance, aimgrain: Accuracy,
+             quickpod: Speed, clover: Luck}
+
+# World missile tokens the rows name (abilities.md "New projectiles" describes each; format as Hesper's
+# world/monster_projectiles.yml). Objects 24001+ are proposed ids.
+missiles:
+  KRSawDisc: {object: 24001, like: 545, tier: physical}       # the Arborist's thrown saw blade
+  KRSeedPod: {object: 24002, like: 560, impact_object: 601}   # the Sower's lobbed pod (arcs, bursts)
+  KRSpit: {object: 24003, like: 520}                          # the Snapdragon's pollen spit (Body)
+  KRSunbeam: {object: 24004, like: 2060}                      # the Heliostat's beam (Light, 8,000 units a second)
+  KRHoney: {object: 24005, like: 560, impact_object: 601}     # the Comb Queen's honey glob (Body, arcs, bursts)
+
+families:
+  # =================================================================================================================
+  # GARDENERS. Calm, tidy machines; hostile to stock and to the party until the year is turned.
+  # =================================================================================================================
+
+  # Pruners: flying shear drones in flights of six. Melee only, so outdoors they come down to the party
+  # (OutdoorWorldRuntime: only a ranged flyer hovers out of reach). Light bodies: one area spell clears a flight.
+  pruners:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12010
+    picture: KR Pruner
+    borrow: Wasp Warrior
+    theme: gardener
+    fly: Y
+    move: Long
+    ai: Aggress
+    speed: 420
+    height: 70
+    radius: 45
+    hp_x: 0.6
+    damage_x: 0.7
+    xp_x: 0.6
+    gold: 0
+    body: {file: kr_pruner.glb, from: new, work: new, note: 'rigid, two blades and a hover bob; three clips'}
+    modifiers: [{mm9_ai: {archetype: flier, movement: fly, attack_reach: 110, melee_sweep: 96, alert_radius: 3072,
+                          fly_speed: 840, lunge_velocity: 600}}]
+    tiers:
+      A: {name: Pruner, level: 35}
+      B: {name: Hedge Pruner, level: 50}
+      C: {name: Topiary Pruner, size: 1.1, level: 65, loot: L5Misc, loot_chance: 10}
+
+  # Arborists: the elite. A tall biped with a pole saw; its second attack throws a saw disc that bends round cover.
+  arborists:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12020
+    picture: KR Arborist
+    borrow: Golem
+    theme: gardener
+    fly: N
+    move: Med
+    ai: Aggress
+    speed: 230
+    height: 320
+    radius: 64
+    type: Phys
+    gold: 0
+    body: {file: kr_arborist.glb, from: new, work: new,
+           note: 'a humanoid on the rig-first route with a polearm clip set; NOT the Hesper Custodian (CHANGES C-9)'}
+    modifiers: [{true_aim: {turn_degrees_per_second: 90, max_seconds: 1.5}}]
+    tiers:
+      A: {name: Arborist, level: 60, loot: L5, attack2: [Phys, curve, KRSawDisc, 25]}
+      B: {name: Senior Arborist, level: 75, loot: L5, attack2: [Phys, curve, KRSawDisc, 30],
+          modifiers: [never_staggers, {true_aim: {turn_degrees_per_second: 90, max_seconds: 1.5}}]}
+      C: {name: Head Arborist, size: 1.08, level: 90, loot: L6, attack2: [Phys, curve, KRSawDisc, 35],
+          spell: [Blades, M, 17, 15],
+          modifiers: [never_staggers, {true_aim: {turn_degrees_per_second: 90, max_seconds: 1.5}}]}
+
+  # Sowers: slow tripod mortars. The lobbed pod bursts (192) and leaves a Snap Pod where it lands (engine item E-1,
+  # ruled in by K-20 for slice 1: the `missile_spawn` modifier). At most four pods alive per Sower.
+  sowers:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12030
+    picture: KR Sower
+    borrow: Robot
+    theme: gardener
+    fly: N
+    move: Short
+    ai: Normal
+    speed: 160
+    height: 170
+    radius: 70
+    type: Earth
+    missile: KRSeedPod
+    gold: 0
+    body: {file: kr_sower.glb, from: new, work: new,
+           note: 'rigid tripod and bowl, own 9-bone rig; the Hesper siege turret rig has no legs (CHANGES C-9)'}
+    # missile_spawn is engine item E-1 (in by K-20): the Snap Pod (12033) roots where the pod strikes, four alive
+    # at most. No sower.lua any more.
+    modifiers: [{missile_blast: {attack1: 192}}, {missile_spawn: {attack1: 12033, max_alive: 4}},
+                {kites_party: {min_distance: 1024, max_distance: 3072}}]
+    tiers:
+      A: {name: Sower, level: 55, loot: L5Misc}
+      B: {name: Broadcast Sower, level: 70, loot: L5Misc}
+      C: {name: Drill Sower, size: 1.1, level: 85, loot: L6Misc,
+          modifiers: [{missile_blast: {attack1: 256}}, {missile_spawn: {attack1: 12033, max_alive: 4}},
+                      {kites_party: {min_distance: 1024, max_distance: 3072}}]}
+      # The pod once rooted: a rooted biter. No XP, no loot (it is a summon without end). It bites stock too.
+      D: {name: Snap Pod, descriptor: KR Snap Pod, level: 45, hp_x: 0.4, xp_x: 0, move: Stationary, type: Phys,
+          missile: 0, height: 90, radius: 45, treasure: 0, behavior: kore/snap_pod, modifiers: [anchored],
+          body: {file: kr_snap_pod.glb, from: mm9, glb: mm9_lobberpod.glb, descriptor: MM9 Lobber A, scale_x: 1.4, work: reskin}}
+
+  # Misters: sprayer drones. They mend other Gardeners and their spray soaks the party. A ranged flyer hovers above
+  # melee reach outdoors, so the Mister is the thing to shoot down first; it has little health for that reason.
+  misters:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12040
+    picture: KR Mister
+    borrow: BRobot
+    theme: gardener
+    fly: Y
+    move: Med
+    ai: Normal
+    speed: 220
+    height: 110
+    radius: 60
+    type: Water
+    missile: Water
+    hp_x: 0.6
+    damage_x: 0.5
+    bonus: Weak                # "Soaked". No party slow is asked for (second pass: lane W's W-5 is not needed)
+    gold: 0
+    behavior: kore/mister
+    body: {file: kr_mister.glb, from: hesper, glb: hh_drone_corrupt.glb, descriptor: HH Machine A, scale_x: 1.5, work: mesh,
+           note: 'new dome-and-nozzles mesh on the drone rig (18 bones) with its eight clips'}
+    tiers:
+      A: {name: Mister, level: 50}
+      B: {name: Fogger, level: 65}
+      C: {name: Rainmaker, size: 1.1, level: 80, loot: L5Misc, loot_chance: 15}
+
+  # Tillers (Lastleaf): plough tanks. A long straight charge, a prow that turns blows aside, and a slow turn.
+  tillers:
+    faction: gardeners
+    hit_material: Metal
+    blood: 0
+    block: 12050
+    picture: KR Tiller
+    borrow: Juggernaut
+    theme: gardener
+    fly: N
+    move: Long
+    ai: Aggress
+    speed: 200
+    height: 220
+    radius: 150
+    type: Phys
+    hp_x: 1.3
+    gold: 0
+    loot: L6Misc
+    behavior: kore/tiller
+    tactics: {traverse_degrees_per_second: 45}
+    body: {file: kr_tiller.glb, from: new, work: new, note: 'rigid: hull, two track loops, prow, one eye'}
+    modifiers: [never_staggers, {charge: {use_melee: true, trigger_min_distance: 512, trigger_max_distance: 2560,
+                windup_seconds: 1.2, speed: 1300, max_distance: 3584, knockback: 512, cooldown_seconds: 7,
+                stumble_seconds: 2.5}}]
+    tiers:
+      A: {name: Tiller, level: 100}
+      B: {name: Harrow Tiller, level: 110}
+      C: {name: Deep Tiller, size: 1.12, level: 120}
+    bosses:
+      - {key: old_share, id: 12059, name: Old Share, picture: KR Old Share, look: C, level: 125, elite_level: 120,
+         hp_x: 2.5, xp_x: 5, height: 520, radius: 380, speed: 170, placed_name: Old Share,
+         tactics: {traverse_degrees_per_second: 30}, behavior: kore/old_share,
+         modifiers: [never_staggers, {charge: {use_melee: true, trigger_min_distance: 768, trigger_max_distance: 4096,
+                     windup_seconds: 1.5, speed: 1400, max_distance: 5120, knockback: 768, cooldown_seconds: 9,
+                     stumble_seconds: 3.0}}],
+         drops: {relic: old_shares_coulter}, arena: old-share,
+         body: {file: kr_tiller.glb, from: new, scale_x: 3.0, work: reskin, note: 'the Tiller at three times, rust-green skin'}}
+
+  # Heliostats (Lastleaf, the Sun Rail): mirror wheels. A beam after a two-second tell; a mirror dome that stops
+  # missiles from outside, so the party closes in. They drift over the ground (the model hovers, the body walks).
+  heliostats:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12060
+    picture: KR Heliostat
+    borrow: Robot
+    theme: gardener
+    resist: {light: Imm}
+    fly: N
+    move: Short
+    ai: Normal
+    speed: 140
+    height: 300
+    radius: 100
+    type: Light
+    missile: KRSunbeam
+    recovery: 110              # one beam about every four seconds with the 2.0 s tell in its attack clip
+    gold: 0
+    loot: L6Misc
+    behavior: kore/heliostat
+    tactics: {traverse_degrees_per_second: 60}
+    body: {file: kr_heliostat.glb, from: new, work: new, note: 'rigid, two counter-turning rings of mirror plates'}
+    modifiers: [never_staggers]
+    tiers:
+      A: {name: Heliostat, level: 105}
+      B: {name: Burning Glass, level: 115}
+      C: {name: Solar Array, size: 1.15, level: 125, spell: [Light Bolt, G, 84, 20]}
+      # The Lamplighter's four mirrors on the Heliostat array's mounts (D13): the links of its ward. Turned at its
+      # hand wheel, a mirror changes side.
+      D: {name: Lamp Mirror, descriptor: KR Lamp Mirror, level: 125, hp_x: 0.8, xp_x: 1,
+          shield: {link: {radius: 6000, regen_multiplier: 2, drop_on_death: true, beam: 'openyamm:fx/ward_link'}}}
+
+  # Lastleaf tiers of the two-deck Gardeners (new rows, Firstleaf's unchanged: Hesper's H-72 pattern).
+  pruners2:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12070
+    picture: KR Pruner II
+    borrow: Wasp Warrior
+    theme: gardener
+    fly: Y
+    move: Long
+    ai: Aggress
+    speed: 420
+    height: 70
+    radius: 45
+    hp_x: 0.6
+    damage_x: 0.7
+    xp_x: 0.6
+    gold: 0
+    body: {file: kr_pruner.glb, from: new, work: reskin, note: 'as pruners B, C, C'}
+    modifiers: [{mm9_ai: {archetype: flier, movement: fly, attack_reach: 110, melee_sweep: 96, alert_radius: 3072,
+                          fly_speed: 840, lunge_velocity: 600}}]
+    tiers:
+      A: {name: Orchard Pruner, level: 100}
+      B: {name: Reaper Pruner, level: 108}
+      C: {name: Master Pruner, size: 1.1, level: 116, loot: L6Misc, loot_chance: 10}
+  arborists2:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12080
+    picture: KR Arborist II
+    borrow: Golem
+    theme: gardener
+    fly: N
+    move: Med
+    ai: Aggress
+    speed: 230
+    height: 320
+    radius: 64
+    type: Phys
+    gold: 0
+    loot: L6
+    body: {file: kr_arborist.glb, from: new, work: reskin, note: 'as arborists B, C, C'}
+    tiers:
+      A: {name: Orchard Arborist, level: 105, attack2: [Phys, curve, KRSawDisc, 30],
+          modifiers: [never_staggers, {true_aim: {turn_degrees_per_second: 90, max_seconds: 1.5}}]}
+      B: {name: Harvest Arborist, level: 115, attack2: [Phys, curve, KRSawDisc, 30], spell: [Blades, M, 33, 15],
+          modifiers: [never_staggers, {true_aim: {turn_degrees_per_second: 90, max_seconds: 1.5}}]}
+      C: {name: Lamp Arborist, size: 1.08, level: 125, attack2: [Phys, curve, KRSawDisc, 35],
+          spell: [Blades, G, 42, 20], shield: {shield: 1200, grade: KoreField, regen_delay_seconds: 4},
+          modifiers: [never_staggers, {true_aim: {turn_degrees_per_second: 90, max_seconds: 1.5}}]}
+  sowers2:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12090
+    picture: KR Sower II
+    borrow: Robot
+    theme: gardener
+    fly: N
+    move: Short
+    ai: Normal
+    speed: 160
+    height: 170
+    radius: 70
+    type: Earth
+    missile: KRSeedPod
+    gold: 0
+    loot: L6Misc
+    body: {file: kr_sower.glb, from: new, work: reskin, note: 'as sowers B, C, C'}
+    modifiers: [{missile_blast: {attack1: 256}}, {missile_spawn: {attack1: 12093, max_alive: 4}},
+                {kites_party: {min_distance: 1024, max_distance: 3072}}]
+    tiers:
+      A: {name: Field Sower, level: 102}
+      B: {name: Row Sower, level: 110}
+      C: {name: Seed Drill, size: 1.1, level: 118}
+      D: {name: Snap Pod, descriptor: KR Snap Pod II, level: 92, hp_x: 0.4, xp_x: 0, move: Stationary, type: Phys,
+          missile: 0, height: 90, radius: 45, treasure: 0, behavior: kore/snap_pod, modifiers: [anchored],
+          body: {file: kr_snap_pod.glb, from: mm9, glb: mm9_lobberpod.glb, descriptor: MM9 Lobber A, scale_x: 1.4, work: reskin}}
+
+  # The Hatch Warden (D01): two rail turrets, one row placed twice. Each feeds the other's shield (link); the
+  # survivor's shield falls with its twin and it overclocks (frenzy on the break).
+  turrets:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12100
+    picture: KR Rail Turret
+    placed_only: true
+    borrow: Robot
+    theme: gardener
+    fly: N
+    move: Stationary
+    gold: 0
+    bosses:
+      - {key: hatch_warden, id: 12109, name: The Hatch Warden, picture: KR Hatch Warden, look: C, level: 90,
+         elite_level: 65, hp_x: 2, xp_x: 2.5, height: 200, radius: 100, type: Ener, missile: Ener, damage_x: 0.8,
+         placed_name: The Hatch Warden, tactics: {traverse_degrees_per_second: 90}, behavior: kore/hatch_warden,
+         modifiers: [never_staggers, anchored, {frenzy: {on_shield_break: true, seconds: 8, attack_rate_multiplier: 1.6,
+                     speed_multiplier: 1.0, spent_seconds: 3, cooldown_seconds: 30}}],
+         shield: {shield: 800, grade: KoreField, regen_delay_seconds: 4,
+                  link: {radius: 4096, regen_multiplier: 2, drop_on_death: true, beam: 'openyamm:fx/ward_link'}},
+         drops: {relic: hatch_seal}, arena: hatch-warden,
+         body: {file: kr_rail_turret.glb, from: hesper, glb: hh_lightning_turret.glb, descriptor: HH Lightning Turret B, scale_x: 1.0, work: mesh,
+                note: 'new mesh on the 7-bone turret rig (Attack, Charge, Hit, Death kept): a gun pod on a mast that hangs from
+                lane W''s ceiling rail down to the floor, so the body stands on the floor and can be struck'}}
+
+  # The season Wardens and the Lamplighter: one tall humanoid rig, one polearm clip set, four skins with their own
+  # attachments (ice mantle, blossom, wheat and reel, mirror plates). New model work, not a kitbash (CHANGES C-9).
+  wardens:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12110
+    picture: KR Warden
+    placed_only: true
+    borrow: Titan
+    theme: gardener
+    fly: N
+    move: Med
+    ai: Aggress
+    speed: 220
+    gold: 0
+    body: {file: kr_warden.glb, from: new, work: new, note: 'one humanoid rig (rig-first route), polearm set'}
+    bosses:
+      - {key: winter_warden, id: 12112, name: The Winter Warden, picture: KR Winter Warden, look: C, level: 110,
+         elite_level: 75, hp_x: 3, xp_x: 6, height: 420, radius: 80, type: Water, attack2: [Water, curve, Cold, 30],
+         spell: [IceBlast, G, 20, 25], spell2: [IceBolt, G, 36, 25], bonus: Paralyze, resist: {water: Imm, fire: 0},
+         placed_name: The Winter Warden, behavior: kore/winter_warden,
+         modifiers: [never_staggers, {frenzy: {health_below: 0.34}}],
+         shield: {shield_fraction: 0.5, grade: KoreField, regen_delay_seconds: 600},
+         drops: {relic: rimefin_mantle, almanac_qbit: 121051}, arena: winter-warden}
+      - {key: spring_warden, id: 12113, name: The Spring Warden, picture: KR Spring Warden, look: C, level: 115,
+         elite_level: 95, hp_x: 3, xp_x: 6, height: 420, radius: 80, type: Phys,
+         spell: [Blades, G, 33, 30], spell2: [Deadly Swarm, G, 40, 15], placed_name: The Spring Warden,
+         behavior: kore/spring_warden,
+         modifiers: [never_staggers, {charge: {use_melee: true, trigger_min_distance: 384, trigger_max_distance: 1536,
+                     windup_seconds: 0.8, speed: 1500, max_distance: 1792, knockback: 384, cooldown_seconds: 10}}],
+         drops: {relic: heartwood_staff, almanac_qbit: 121052}, arena: spring-warden}
+      - {key: harvest_warden, id: 12115, name: The Harvest Warden, picture: KR Harvest Warden, look: C, level: 140,
+         elite_level: 125, hp_x: 3, xp_x: 8, height: 440, radius: 90, type: Phys,
+         spell: [Shrapmetal, G, 14, 25], spell2: [Blades, G, 48, 20], bonus: BrkArmor,
+         placed_name: The Harvest Warden, behavior: kore/harvest_warden,
+         modifiers: [never_staggers, {frenzy: {health_below: 0.34, seconds: 10, cooldown_seconds: 25}},
+                     {detonate: {radius: 640, melee_multiplier: 1.5, windup_seconds: 2, cooldown_seconds: 12,
+                      damage_type: physical}}],
+         drops: {relic: reapers_share, almanac_qbit: 121053}, arena: harvest-warden}
+      - {key: lamplighter, id: 12116, name: The Lamplighter, picture: KR Lamplighter, look: C, level: 145,
+         elite_level: 125, hp_x: 3, xp_x: 8, height: 420, radius: 80, type: Phys,
+         attack2: [Light, curve, KRSunbeam, 40], spell: [Light Bolt, G, 100, 30], resist: {light: Imm},
+         placed_name: The Lamplighter, behavior: kore/lamplighter,
+         # No flare of its own: the lamp's flare in this room is lane W's loop (ruling 6). Its ward is fed by the
+         # four Lamp Mirrors of the Heliostat array next door (link radius 6,000, as Hesper's Throne Conduits).
+         modifiers: [never_staggers, {frenzy: {health_below: 0.34, seconds: 8, cooldown_seconds: 25}}],
+         shield: {shield_fraction: 0.5, grade: KoreWard, requires_link: true},
+         drops: {relic: lamplighters_lens, sets_qbit: 121061}, arena: lamplighter}
+
+  # The two great machines that are not humanoid: the Archivist (D02) and the Miller (D08).
+  great_machines:
+    faction: gardeners
+    hit_material: Metal
+    blood: 0
+    block: 12120
+    picture: KR Great Machine
+    placed_only: true
+    borrow: Robot
+    theme: gardener
+    fly: N
+    gold: 0
+    bosses:
+      - {key: archivist, id: 12121, name: The Archivist, picture: KR Archivist, look: C, level: 100, elite_level: 75,
+         hp_x: 3, xp_x: 5, height: 420, radius: 160, move: Stationary, type: Water, missile: Cold,
+         attack2: [Water, curve, Cold, 40], spell: [IceBolt, G, 29, 25], placed_name: The Archivist,
+         behavior: kore/archivist, tactics: {traverse_degrees_per_second: 60},
+         modifiers: [never_staggers, anchored, {missile_blast: {attack1: 192}}],
+         drops: {relic: archivists_monocle}, arena: archivist,
+         body: {file: kr_archivist.glb, from: new, work: new,
+                note: 'a hanging carriage with seven tube arms on its own rig; stands at the rail end (CHANGES C-10)'}}
+      - {key: miller, id: 12124, name: The Miller, picture: KR Miller, look: C, level: 130, elite_level: 120, hp_x: 3,
+         xp_x: 7, height: 440, radius: 140, move: Short, speed: 170, type: Phys, bonus: BrkArmor,
+         spell: [Rock Blast, G, 49, 30], placed_name: The Miller, behavior: kore/miller,
+         modifiers: [never_staggers, {detonate: {radius: 640, melee_multiplier: 1.25, windup_seconds: 2.5,
+                     cooldown_seconds: 18, damage_type: physical}}],
+         shield: {shield_fraction: 0.33, grade: KoreField, regen_delay_seconds: 5},
+         drops: {relic: millers_stone}, arena: miller,
+         body: {file: kr_miller.glb, from: new, work: new, note: 'a squat torso with two millstone arms, own rig'}}
+
+  # The Husbandman (D14) and its Seed Pods. Rooted, like Hesper's Hive Queen.
+  husbandman:
+    faction: gardeners
+    hit_material: MetalHollow
+    blood: 0
+    block: 12130
+    picture: KR Husbandman
+    placed_only: true
+    borrow: Titan
+    theme: gardener
+    fly: N
+    move: Stationary
+    gold: 0
+    tiers:
+      # Sow (phase 2): a lobbed pod that hatches stock after 6 s unless it is broken first.
+      A: {name: Seed Pod, descriptor: KR Seed Pod, level: 110, hp_x: 0.2, xp_x: 0, no_attack: true, ai: Wimp,
+          height: 120, radius: 70, resist: {phys: 0, fire: 0}, modifiers: [anchored], behavior: kore/seed_pod,
+          body: {file: kr_seed_pod.glb, from: new, work: new, note: 'a prop-actor: Standing, Hatch, Death'}}
+    bosses:
+      - {key: husbandman, id: 12139, name: The Husbandman, picture: KR Husbandman Boss, look: C, level: 160,
+         elite_level: 125, hp_x: 4, xp_x: 10, height: 1400, radius: 330, type: Phys,
+         attack2: [Phys, curve, KRSawDisc, 35], spell: [Blades, G, 56, 30], spell2: [Shrapmetal, G, 18, 20],
+         bonus: BrkArmor, placed_name: The Husbandman, behavior: kore/husbandman,
+         modifiers: [never_staggers, anchored, {true_aim: {turn_degrees_per_second: 60, max_seconds: 2}},
+                     {detonate: {radius: 1280, trigger_distance: 1280, melee_multiplier: 1.25, windup_seconds: 3,
+                      cooldown_seconds: 16, damage_type: physical}}],
+         # Bloom: the ward stands while one of lane W's six bloom nodes (destructibles) does; the script raises and
+         # drops it (Hesper's Ward bosses: conductor.lua), so no link row.
+         shield: {shield_fraction: 0.5, grade: KoreWard},
+         drops: {relic: husbandmans_shears, sets_qbit: 121070}, arena: husbandman,   # the kill's bit (directives.yml
+         # kills); 121060 is Turn the Year's, at the helm after it (wave 4)
+         body: {file: kr_husbandman.glb, from: new, work: new,
+                note: 'a torso and six rigid arms on a tree; the one expensive model (as the concept says)'}}
+
+  # =================================================================================================================
+  # STOCK OF THE RIND. Cold stock that got out through the Drift. Hostile to Gardeners and to the party.
+  # =================================================================================================================
+
+  weavers:
+    faction: stock
+    hit_material: Chitin
+    block: 12340
+    picture: KR Frost Weaver
+    borrow: Spider
+    theme: cold
+    fly: N
+    move: Med
+    ai: Aggress
+    speed: 320
+    height: 110
+    radius: 70
+    hp_x: 0.8
+    seed: aimgrain
+    body: {file: kr_weaver.glb, from: mm7, glb: mm7_m402.glb, descriptor: Spider A, scale_x: 1.5, work: reskin}
+    tiers:
+      A: {name: Frost Weaver, level: 30, bonus: Poison2}
+      B: {name: Rime Weaver, level: 42, bonus: Poison3}
+      # The web shot: Paralyze as the carrier of a two-minute paralysis (the spell_conditions modifier).
+      C: {name: Glass Widow, size: 1.15, level: 55, bonus: Poison3, spell: [Paralyze, M, 5, 25],
+          modifiers: [{spell_conditions: {spell1: paralyzed, chance: 0.5, spell1_minutes: 2}}]}
+
+  rime_walkers:
+    faction: stock
+    hit_material: Stone
+    blood: 0
+    block: 12320
+    picture: KR Rime Walker
+    borrow: Crystal Walker
+    theme: cold
+    fly: N
+    move: Short
+    ai: Aggress
+    speed: 200
+    height: 220
+    radius: 70
+    type: Water
+    hp_x: 1.2
+    seed: stonefruit
+    body: {file: kr_rime_walker.glb, from: mm8, glb: mm8_m596.glb, descriptor: Crystal Walker A, scale_x: 1.0, work: reskin}
+    tiers:
+      A: {name: Rime Walker, level: 35, attack2: [Water, curve, Cold, 25]}
+      B: {name: Rime Sentry, size: 1.15, level: 50, attack2: [Water, curve, Cold, 30]}
+      C: {name: Rime Colossus, size: 1.3, level: 65, attack2: [Water, curve, Cold, 30], bonus: Paralyze,
+          spell: [IceBolt, M, 13, 20], modifiers: [never_staggers], loot: L5Gem, loot_chance: 20}
+
+  yetis:
+    faction: stock
+    hit_material: Flesh
+    block: 12330
+    picture: KR Yeti
+    borrow: Ogre Warrior
+    theme: cold
+    fly: N
+    move: Long
+    ai: Aggress
+    speed: 280
+    height: 250
+    radius: 70
+    type: Phys
+    seed: ironwood
+    body: {file: kr_yeti.glb, from: mm9, glb: mm9_bigfoot.glb, descriptor: MM9 Bigfoot C, scale_x: 1.0, work: reskin,
+           note: 'MM9 already names its C tier Yeti'}
+    modifiers: [{frenzy: {health_below: 0.34}}]
+    tiers:
+      A: {name: Yeti Yearling, size: 0.85, level: 40, attack2: [Phys, curve, Rock, 25]}
+      B: {name: Yeti, level: 55, attack2: [Phys, curve, Rock, 30]}
+      C: {name: Silverback Yeti, size: 1.15, level: 70, attack2: [Phys, curve, Rock, 30], bonus: Weak,
+          modifiers: [never_staggers, {frenzy: {health_below: 0.34}}]}
+
+  # =================================================================================================================
+  # SPRING STOCK (Firstleaf). `herd` families graze: they notice the party only at short range.
+  # =================================================================================================================
+
+  bloomstags:
+    faction: herd
+    hit_material: Flesh
+    block: 12200
+    picture: KR Bloomstag
+    borrow: Unicorn
+    theme: stock
+    fly: N
+    move: Long
+    ai: Normal
+    speed: 330
+    height: 170
+    radius: 55
+    type: Phys
+    seed: quickpod
+    body: {file: kr_bloomstag.glb, from: mm9, glb: mm9_goat.glb, descriptor: MM9 268 Goat, work: mesh,
+           note: 'a new stag mesh on the MM9 goat rig (38 bones) with its clips, RunAttack for the charge; blossom
+                  antlers as rigid attachments. The quadruped playbook route if the rig does not fit'}
+    modifiers: [{charge: {use_melee: true, trigger_min_distance: 512, trigger_max_distance: 1792, windup_seconds: 0.7,
+                speed: 1400, max_distance: 2304, knockback: 320, cooldown_seconds: 9}}]
+    tiers:
+      A: {name: Bloomstag Hind, size: 0.9, level: 55}
+      B: {name: Bloomstag, level: 65}
+      # A Royal feeds the White Hart's shield (link). Without the Hart near, the link does nothing.
+      C: {name: Royal Bloomstag, size: 1.12, level: 78,
+          shield: {link: {radius: 2048, regen_multiplier: 2, drop_on_death: true, beam: 'openyamm:fx/ward_link'}}}
+      D: {name: Bloomstag Fawn, size: 0.7, level: 45, hp_x: 0.5, xp_x: 0.25, treasure: 0, young_of: bloomstags}
+    bosses:
+      - {key: white_hart, id: 12209, name: The White Hart, picture: KR White Hart, look: C, level: 105,
+         elite_level: 85, hp_x: 2.5, xp_x: 4, height: 260, radius: 80, speed: 360, attack2: [Light, curve, Light, 25],
+         placed_name: The White Hart,
+         modifiers: [never_staggers, {charge: {use_melee: true, trigger_min_distance: 512, trigger_max_distance: 2560,
+                     windup_seconds: 0.9, speed: 1500, max_distance: 3072, knockback: 512, cooldown_seconds: 8}},
+                     {blink: {on_shield_break: true, cooldown_seconds: 12, min_distance: 768, max_distance: 1536}}],
+         shield: {shield: 1500, grade: KoreField, regen_delay_seconds: 5, requires_link: true},
+         drops: {graft: pollinators_eye}, arena: white-hart,
+         body: {file: kr_bloomstag.glb, from: mm9, glb: mm9_goat.glb, scale_x: 1.5, work: reskin, note: 'the Bloomstag at 1.5, white'}}
+
+  # Snapdragons: rooted spitters (Heroes IV's waspwort). MM9's Lobber is this creature already: a rooted plant.
+  snapdragons:
+    faction: stock
+    block: 12210
+    picture: KR Snapdragon
+    borrow: Treant
+    theme: plant
+    fly: N
+    move: Stationary
+    ai: Aggress
+    height: 200
+    radius: 60
+    type: Body
+    missile: KRSpit
+    seed: aimgrain
+    tactics: {traverse_degrees_per_second: 120, scan: {half_width_degrees: 60, degrees_per_second: 20}}
+    body: {file: kr_snapdragon.glb, from: mm9, glb: mm9_lobber.glb, descriptor: MM9 Lobber C, scale_x: 1.3, work: reskin,
+           note: 'not a new family after all (CHANGES C-8): Standing, AttackRanged, Cast, Fidget, Aware, Hit, Death'}
+    modifiers: [anchored, {missile_blast: {attack1: 160}}]
+    tiers:
+      A: {name: Snapdragon, level: 50, bonus: Poison2}
+      B: {name: Tall Snapdragon, size: 1.15, level: 62, bonus: Poison2}
+      C: {name: Tyrant Snapdragon, size: 1.3, level: 75, bonus: Poison3, spell: [Poison Spray, M, 12, 25]}
+
+  pollinators:
+    faction: stock
+    hit_material: Chitin
+    block: 12220
+    picture: KR Pollinator
+    borrow: Wasp Warrior
+    theme: insect
+    fly: Y
+    move: Long
+    ai: Aggress
+    speed: 340
+    height: 120
+    radius: 50
+    hp_x: 0.7
+    damage_x: 0.8
+    seed: clover              # lane S's request C-c: Clover is met on Firstleaf (quickpod keeps stags and wolves)
+    body: {file: kr_pollinator.glb, from: mm8, glb: mm8_m556.glb, descriptor: Wasp Warrior A, scale_x: 1.0, work: reskin}
+    tiers:
+      A: {name: Pollinator, level: 50, bonus: Poison2}
+      B: {name: Forager, level: 60, bonus: Poison2}
+      C: {name: Soldier Pollinator, size: 1.15, level: 72, bonus: Poison3}
+      D: {name: Brood Pollinator, size: 0.75, level: 45, hp_x: 0.5, xp_x: 0.25, treasure: 0, bonus: Poison1,
+          young_of: pollinators}
+    bosses:
+      - {key: comb_queen, id: 12229, name: The Comb Queen, picture: KR Comb Queen, look: C, level: 105,
+         elite_level: 85, hp_x: 3, xp_x: 6, fly: Y, move: Short, speed: 200, height: 380, radius: 140, damage_x: 1,
+         bonus: Poison3, attack2: [Body, curve, KRHoney, 35], spell: [Deadly Swarm, G, 31, 25],
+         placed_name: The Comb Queen, behavior: kore/comb_queen,
+         modifiers: [never_staggers, {missile_blast: {attack2: 256}}, {frenzy: {health_below: 0.34}}],
+         drops: {relic: royal_jelly_crown, type_seed: queen_type_seed}, arena: comb-queen,
+         body: {file: kr_comb_queen.glb, from: mm8, glb: mm8_m556.glb, descriptor: Wasp Warrior C, scale_x: 2.4,
+                work: attach, note: 'the wasp at 2.4, hovering (its clips are Fly, FlyFast, Attack, Fidget, Hit,
+                Death), with a rigid royal abdomen and crown. Not the Xeen hornet (second pass, ruling 7)'}}
+
+  # Orchid mantises: ambushers. Placed hidden (the Invisible bit) and revealed when the party is near (placement.yml).
+  mantises:
+    faction: stock
+    hit_material: Chitin
+    block: 12230
+    picture: KR Mantis
+    borrow: Spider
+    theme: stock
+    fly: N
+    move: Med
+    ai: Aggress
+    speed: 300
+    height: 200
+    radius: 60
+    type: Phys
+    seed: aimgrain
+    body: {file: kr_mantis.glb, from: xeen, glb: xeen_mantis.glb, descriptor: Xeen Mantis A, scale_x: 1.0, work: reskin}
+    modifiers: [{blink: {on_hit_chance: 0.15, cooldown_seconds: 8, min_distance: 384, max_distance: 896}}]
+    tiers:
+      A: {name: Orchid Mantis, level: 60, bonus: Weak}
+      B: {name: Petal Mantis, level: 72, bonus: Weak}
+      C: {name: Ghost Mantis, size: 1.2, level: 85, bonus: Paralyze, loot: L5Misc, loot_chance: 20}
+    bosses:
+      - {key: pale_lady, id: 12239, name: The Pale Lady, picture: KR Pale Lady, look: C, level: 100, elite_level: 85,
+         hp_x: 3, xp_x: 5, height: 330, radius: 90, speed: 320, bonus: Paralyze, placed_name: The Pale Lady,
+         behavior: kore/pale_lady,
+         modifiers: [never_staggers, {charge: {use_melee: true, trigger_min_distance: 256, trigger_max_distance: 1280,
+                     windup_seconds: 0.5, speed: 1700, max_distance: 1536, knockback: 256, cooldown_seconds: 6,
+                     stumble_seconds: 2.0}}],
+         drops: {relic: pale_ladys_petal, type_seed: mantis_type_seed}, arena: pale-lady,
+         body: {file: kr_mantis.glb, from: xeen, glb: xeen_mantis.glb, scale_x: 1.65, work: reskin, note: 'white orchid skin'}}
+
+  # Blossom treants: rooted. The MM7 Treant body has no walk clip (its row's move is `stand`), so on Kore it guards a
+  # spot: a heavy slam for whoever comes close and thrown root shards for whoever does not (CHANGES C-7).
+  treants:
+    faction: stock
+    block: 12240
+    picture: KR Treant
+    borrow: Treant
+    theme: plant
+    fly: N
+    move: Stationary
+    ai: Aggress
+    height: 420
+    radius: 90
+    type: Phys
+    hp_x: 1.3
+    seed: ironwood
+    body: {file: kr_treant.glb, from: mm7, glb: mm7_m479.glb, descriptor: Treant A, scale_x: 1.0, work: reskin,
+           note: 'clips: Standing, Attack, Hit, Death only'}
+    modifiers: [anchored, never_staggers, {missile_blast: {attack2: 192}}]
+    tiers:
+      A: {name: Blossom Treant, level: 62, attack2: [Earth, curve, Earth, 40]}
+      B: {name: Old Blossom Treant, size: 1.15, level: 76, attack2: [Earth, curve, Earth, 40]}
+      C: {name: Crown Blossom Treant, size: 1.3, level: 90, attack2: [Earth, curve, Earth, 45], bonus: Weak,
+          loot: L5Gem, loot_chance: 25}
+
+  unicorns:
+    faction: herd
+    hit_material: Flesh
+    block: 12250
+    picture: KR Unicorn
+    borrow: Unicorn
+    theme: stock
+    resist: {light: '+20', mind: '+20'}
+    fly: N
+    move: Med
+    ai: Normal
+    speed: 320
+    height: 200
+    radius: 60
+    type: Phys
+    seed: pearl
+    behavior: kore/unicorn
+    body: {file: kr_unicorn.glb, from: mm8, glb: mm8_m544.glb, descriptor: Unicorn A, scale_x: 1.0, work: reskin}
+    modifiers: [{charge: {use_melee: true, trigger_min_distance: 512, trigger_max_distance: 1792, windup_seconds: 0.7,
+                speed: 1400, max_distance: 2304, knockback: 320, cooldown_seconds: 10}}]
+    tiers:
+      A: {name: Ribbon Unicorn, level: 65, attack2: [Light, curve, Light, 20]}
+      B: {name: Banded Unicorn, level: 78, attack2: [Light, curve, Light, 25], spell: [Heal, M, 20, 15]}
+      C: {name: Herd Sire, size: 1.12, level: 90, attack2: [Light, curve, Light, 25], spell: [Heal, G, 30, 20],
+          loot: L5Ring, loot_chance: 20}
+
+  # Griffins: melee flyers that dive (the charge modifier; a flyer keeps its height over the floor in the dash).
+  griffins:
+    faction: stock
+    hit_material: Flesh
+    block: 12260
+    picture: KR Griffin
+    borrow: Griffin
+    theme: stock
+    fly: Y
+    move: Long
+    ai: Aggress
+    speed: 330
+    height: 190
+    radius: 80
+    type: Phys
+    seed: skyseed
+    body: {file: kr_griffin.glb, from: mm7, glb: mm7_m258.glb, descriptor: Griffin A, scale_x: 1.6, work: attach,
+           note: 'two wings as built; pheasant skin, a rigid tail fan and crest'}
+    modifiers: [{charge: {use_melee: true, trigger_min_distance: 768, trigger_max_distance: 2304, windup_seconds: 0.8,
+                speed: 1700, max_distance: 2816, knockback: 384, cooldown_seconds: 10, stumble_seconds: 1.5}}]
+    tiers:
+      A: {name: Pheasant Griffin, level: 60}
+      B: {name: Hunting Griffin, level: 72}
+      C: {name: Royal Pheasant Griffin, size: 1.12, level: 84, bonus: Afraid}
+    bosses:
+      # D02's set piece: the holotype in the cracked tube. Two wings (K-23): a holotype is the standard of its kind.
+      # A second pair is a change to kr_griffin.glb alone (six bones and copied wing motion); no row, map or script
+      # changes with it, so it may be added in any later slice.
+      - {key: first_griffin, id: 12269, name: The First Griffin, picture: KR First Griffin, look: C, level: 85,
+         elite_level: 65, hp_x: 2, xp_x: 3, height: 240, radius: 100, bonus: Afraid, placed_name: The First Griffin,
+         modifiers: [never_staggers, {charge: {use_melee: true, trigger_min_distance: 768, trigger_max_distance: 2304,
+                     windup_seconds: 0.8, speed: 1700, max_distance: 2816, knockback: 512, cooldown_seconds: 8,
+                     stumble_seconds: 2.0}}],
+         drops: {sets_qbit: 121071}, arena: first-griffin,
+         body: {file: kr_griffin.glb, from: mm7, glb: mm7_m258.glb, scale_x: 2.0, work: attach,
+                note: 'two wings, as the tiers at twice the size (K-23); a second pair may come later as a model change'}}
+
+  damselflies:
+    faction: stock
+    hit_material: Chitin
+    block: 12270
+    picture: KR Damselfly
+    borrow: Dragonfly
+    theme: insect
+    fly: Y
+    move: Free
+    ai: Aggress
+    speed: 440
+    height: 90
+    radius: 60
+    hp_x: 0.6
+    damage_x: 0.7
+    seed: pearl
+    body: {file: kr_damselfly.glb, from: mm7, glb: mm7_m186.glb, descriptor: Dragonfly A, scale_x: 1.4, work: reskin}
+    modifiers: [{mm9_ai: {archetype: flier, movement: fly, attack_reach: 110, melee_sweep: 96, alert_radius: 3072,
+                          fly_speed: 880, lunge_velocity: 600}}]
+    tiers:
+      A: {name: Damselfly, level: 50}
+      B: {name: Jewel Damselfly, level: 60, bonus: Weak}
+      C: {name: Emperor Damselfly, size: 1.2, level: 70, bonus: Weak}
+
+  # Koi serpents: they keep to their water, bite who wades or swims and spit at the shore. Revision 2: swimmers.
+  koi:
+    faction: stock
+    hit_material: Flesh
+    block: 12280
+    picture: KR Koi Serpent
+    borrow: Sea Monster
+    theme: stock
+    resist: {water: Imm, air: 0}
+    fly: YS                   # swims: bound to its water volume indoors (the engine), leashed outdoors (koi.lua)
+    move: Free
+    ai: Aggress
+    speed: 180                # chases at 360: never faster than a swimming party (384)
+    height: 260
+    radius: 100
+    type: Phys
+    seed: pearl
+    behavior: kore/koi
+    body: {file: kr_koi.glb, from: mm7, glb: mm7_m394.glb, descriptor: Sea Monster A, scale_x: 1.0, work: reskin,
+           note: 'koi colours; 13 bones, Standing, Walking, Attack, Hit, Death'}
+    modifiers: [{missile_blast: {attack2: 160}}]
+    tiers:
+      A: {name: Koi Serpent, level: 65, attack2: [Water, curve, Water, 35]}
+      B: {name: Brocade Serpent, size: 1.12, level: 78, attack2: [Water, curve, Water, 40]}
+      C: {name: Dragon Koi, size: 1.25, level: 92, attack2: [Water, curve, Water, 40], bonus: Afraid}
+    bosses:
+      - {key: the_thawed, id: 12289, name: The Thawed, picture: KR The Thawed, look: C, level: 95, elite_level: 75,
+         hp_x: 2.5, xp_x: 4, height: 420, radius: 170, attack2: [Water, curve, Cold, 40], bonus: Afraid,
+         resist: {water: Imm, air: 0, fire: 0}, placed_name: The Thawed, behavior: kore/the_thawed,
+         modifiers: [never_staggers, {missile_blast: {attack2: 224}},
+                     {detonate: {radius: 512, melee_multiplier: 1.5, windup_seconds: 2, cooldown_seconds: 15,
+                      damage_type: water}},
+                     {blink: {every_seconds: 14, cooldown_seconds: 14, min_distance: 512, max_distance: 1280}}],
+         drops: {graft: mycelial_net}, arena: the-thawed,
+         body: {file: kr_koi.glb, from: mm7, glb: mm7_m394.glb, scale_x: 1.7, work: reskin, note: 'frost-rimed koi skin'}}
+
+  # The Islandback: one turtle the size of a hill in the Lilymere. The MM8 Dragon Turtle body only swims (clips
+  # SwimIdle, Swim, Bite), so it never leaves the lake. Passive until its canister is touched.
+  islandback:
+    faction: herd
+    hit_material: Stone
+    block: 12290
+    picture: KR Islandback
+    placed_only: true
+    borrow: Dragon Turtle
+    theme: stock
+    fly: N
+    move: Short
+    gold: 0
+    bosses:
+      - {key: islandback, id: 12299, name: The Islandback, picture: KR Islandback Boss, look: C, level: 110,
+         elite_level: 95, hp_x: 3, xp_x: 4, ac_x: 1.4, height: 700, radius: 480, speed: 120, type: Phys,
+         attack2: [Water, curve, Water, 35], resist: {water: Imm, phys: 70, fire: 30},
+         placed_name: The Islandback, behavior: kore/islandback,
+         modifiers: [never_staggers, {missile_blast: {attack2: 256}},
+                     {detonate: {radius: 896, melee_multiplier: 1.0, windup_seconds: 3, cooldown_seconds: 20,
+                      damage_type: water}}],
+         drops: {chest: canister_L6, sets_qbit: 121072}, arena: islandback,
+         body: {file: kr_islandback.glb, from: mm8, glb: mm8_m580.glb, descriptor: Dragon Turtle C, scale_x: 2.2, work: attach,
+                note: 'meadow and a canister as rigid parts on the Shell bone'}}
+
+  # Couatls walk (MM8's row is not a flyer), so a party on foot can reach them. They keep their distance and cast.
+  couatls:
+    faction: stock
+    hit_material: Flesh
+    block: 12300
+    picture: KR Couatl
+    borrow: Couatl (winged snake)
+    theme: stock
+    resist: {air: Imm}
+    fly: N
+    move: Med
+    ai: Normal
+    speed: 240
+    height: 180
+    radius: 60
+    type: Phys
+    seed: skyseed
+    body: {file: kr_couatl.glb, from: mm8, glb: mm8_m408.glb, descriptor: Couatl (winged snake) A, scale_x: 1.5, work: reskin}
+    modifiers: [{kites_party: {min_distance: 768, max_distance: 2560}}]
+    tiers:
+      A: {name: Plumed Couatl, level: 68, spell: [Lightning Bolt, M, 12, 35], spell2: [Sparks, M, 10, 15]}
+      B: {name: Sun Couatl, level: 80, spell: [Lightning Bolt, M, 16, 35], spell2: [Sparks, M, 14, 20]}
+      C: {name: Feathered Elder, size: 1.15, level: 92, spell: [Lightning Bolt, G, 20, 40],
+          spell2: [Sparks, G, 16, 20], loot: L5Gem, loot_chance: 25}
+
+  seedlights:
+    faction: stock
+    hit_material: Ethereal
+    blood: 0
+    block: 12310
+    picture: KR Seedlight
+    borrow: Will ' O Wisp
+    theme: light
+    fly: Y
+    move: Free
+    ai: Normal
+    speed: 260
+    height: 80
+    radius: 40
+    type: Light
+    hp_x: 0.6
+    damage_x: 0.7
+    bonus: DrainSP
+    seed: skyseed
+    body: {file: kr_seedlight.glb, from: mm8, glb: mm8_m528.glb, descriptor: Will ' O Wisp A, scale_x: 1.0, work: reskin}
+    tiers:
+      A: {name: Seedlight, level: 55}
+      B: {name: Pollen Light, level: 68, spell: [Mind Blast, E, 18, 20]}
+      C: {name: Corona Seedlight, size: 1.2, level: 80, spell: [Mind Blast, M, 24, 25]}
+
+  # The ten decanting banks of Firstleaf: one row each, so each death sets its own QBit (Hesper's pods). No attack.
+  # Gardeners leave them alone (own faction). bank.lua decants young while the party is near, on a lifetime budget.
+  banks1:
+    faction: banks
+    stays: true          # K-15: a monster in its own right; tagged, and left out of MAW's map completion
+    tag: tied
+    hit_material: MetalHollow
+    blood: 0
+    height: 260
+    radius: 152
+    fly: N
+    block: 12350
+    picture: KR Decanting Bank
+    placed_only: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    kind: [Immobile]
+    resist: {fire: 20, phys: 20, air: 0, water: 50, earth: 50, mind: Imm, spirit: Imm, body: Imm, light: 50, dark: 50}
+    gold: 0
+    behavior: kore/bank
+    modifiers: [anchored]
+    body: {file: kr_decanting_bank_actor.glb, from: new, work: new,
+           note: 'a prop-actor like Hesper''s spawn pod: Standing, Decant (lids), Hit, Death'}
+    tiers:
+      A: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 1}
+      B: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 2}
+      C: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 3}
+      D: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 4}
+      E: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 5}
+      F: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 6}
+      G: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 7}
+      H: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 8}
+      I: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 9}
+      J: {name: Decanting Bank, level: 70, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 10}
+
+  # The Aviary's birds (D07, built last, can be cut: K-5). The Sunbird is the first phoenix.
+  shrikes:
+    faction: stock
+    hit_material: Flesh
+    block: 12360
+    picture: KR Shrike
+    borrow: Harpy
+    theme: stock
+    fly: Y
+    move: Long
+    ai: Aggress
+    speed: 380
+    height: 80
+    radius: 50
+    hp_x: 0.7
+    damage_x: 0.8
+    cut_with: D07
+    body: {file: kr_crow.glb, from: mm9, glb: mm9_crow.glb, descriptor: MM9 Bird A, scale_x: 1.3, work: reskin}
+    tiers:
+      A: {name: Shrike, level: 70}
+      B: {name: Butcher Shrike, level: 80, bonus: Weak}
+      C: {name: Lammergeier, size: 1.3, level: 90, bonus: Afraid}
+    bosses:
+      - {key: sunbird, id: 12369, name: The Sunbird, picture: KR Sunbird, look: C, level: 120, elite_level: 95,
+         hp_x: 3, xp_x: 6, damage_x: 1, height: 330, radius: 150, speed: 300, type: Fire, missile: Fire,
+         spell: [Incinerate, G, 19, 25], spell2: [Fireball, G, 32, 25], resist: {fire: Imm, water: 0},
+         placed_name: The Sunbird, behavior: kore/sunbird,
+         modifiers: [never_staggers, {missile_blast: {attack1: 256}}],
+         drops: {relic: sunbird_plume, type_seed: phoenix_type_seed}, arena: sunbird,
+         body: {file: kr_sunbird.glb, from: mm8, glb: mm8_m572.glb, descriptor: Phoenix C, scale_x: 1.0, work: reskin,
+                note: 'MM8''s phoenix as it is; gold-white skin'}}
+
+  # =================================================================================================================
+  # AUTUMN STOCK (Lastleaf)
+  # =================================================================================================================
+
+  hydras:
+    faction: stock
+    hit_material: Flesh
+    block: 12400
+    picture: KR Hydra
+    borrow: Hydra
+    theme: stock
+    fly: N
+    move: Short
+    ai: Aggress
+    speed: 200
+    height: 330
+    radius: 150
+    type: Phys
+    hp_x: 1.3
+    seed: stonefruit
+    behavior: kore/regrow
+    body: {file: kr_hydra.glb, from: mm7, glb: mm7_m266.glb, descriptor: Hydra C, scale_x: 1.0, work: attach,
+           note: 'five heads (Head1-5); peacock crests as rigid parts on the head bones, no rig change'}
+    modifiers: [never_staggers, {missile_blast: {attack2: 224}}]
+    tiers:
+      A: {name: Peacock Hydra, level: 105, attack2: [Water, curve, Water, 35]}
+      B: {name: Crested Hydra, size: 1.1, level: 115, attack2: [Water, curve, Water, 35], bonus: Poison3}
+      C: {name: Pavonine Hydra, size: 1.2, level: 125, attack2: [Water, curve, Water, 40], bonus: Poison3,
+          spell: [Acid Burst, M, 40, 20], loot: L6, loot_chance: 25}
+    bosses:
+      - {key: seven_crowned, id: 12409, name: The Seven-Crowned, picture: KR Seven-Crowned, look: C, level: 130,
+         elite_level: 120, hp_x: 3, xp_x: 7, height: 520, radius: 240, fly: S, speed: 180, attack2: [Water, curve, Water, 40],
+         spell: [Acid Burst, G, 42, 30], spell2: [Poison Spray, G, 20, 20], bonus: Poison3,
+         placed_name: The Seven-Crowned, behavior: kore/seven_crowned,
+         modifiers: [never_staggers, {missile_blast: {attack2: 320}}],
+         drops: {relic: seventh_crown, type_seed: hydra_type_seed}, arena: seven-crowned,
+         body: {file: kr_hydra.glb, from: mm7, glb: mm7_m266.glb, scale_x: 1.6, work: attach,
+                note: 'five crested heads and two burnt stumps as rigid parts: seven crowns once (CHANGES C-11)'}}
+
+  treants2:
+    faction: stock
+    block: 12410
+    picture: KR Treant II
+    borrow: Treant
+    theme: plant
+    fly: N
+    move: Stationary
+    ai: Aggress
+    height: 480
+    radius: 100
+    type: Phys
+    hp_x: 1.3
+    seed: ironwood
+    body: {file: kr_treant.glb, from: mm7, glb: mm7_m479.glb, descriptor: Treant C, scale_x: 1.15, work: reskin, note: 'russet leaf'}
+    modifiers: [anchored, never_staggers, {missile_blast: {attack2: 256}}]
+    tiers:
+      A: {name: Russet Treant, level: 104, attack2: [Earth, curve, Earth, 40]}
+      B: {name: Old Russet Treant, size: 1.1, level: 112, attack2: [Earth, curve, Earth, 40], bonus: Weak}
+      C: {name: Crown Russet Treant, size: 1.2, level: 122, attack2: [Earth, curve, Earth, 45], bonus: Weak,
+          spell: [Rock Blast, M, 44, 20], loot: L6Gem, loot_chance: 25}
+
+  # Furrowbacks: grazers the size of a barn. A trampling charge and a stomp to step out of (the detonate modifier).
+  furrowbacks:
+    faction: herd
+    hit_material: Flesh
+    block: 12420
+    picture: KR Furrowback
+    borrow: Thunder Lizard
+    theme: stock
+    fly: N
+    move: Med
+    ai: Normal
+    speed: 220
+    height: 380
+    radius: 190
+    type: Phys
+    hp_x: 1.5
+    seed: ironwood
+    body: {file: kr_furrowback.glb, from: mm8, glb: mm8_m516.glb, descriptor: Thunder Lizard C, scale_x: 2.2, work: reskin}
+    modifiers: [never_staggers,
+                {charge: {use_melee: true, trigger_min_distance: 512, trigger_max_distance: 2048, windup_seconds: 1.0,
+                 speed: 1200, max_distance: 2560, knockback: 512, cooldown_seconds: 12, stumble_seconds: 2.0}},
+                {detonate: {radius: 512, melee_multiplier: 1.0, windup_seconds: 2, cooldown_seconds: 16,
+                 damage_type: physical}}]
+    tiers:
+      A: {name: Furrowback, level: 104}
+      B: {name: Bull Furrowback, size: 1.1, level: 114}
+      C: {name: Elder Furrowback, size: 1.2, level: 124, loot: L6Misc, loot_chance: 25}
+
+  # Greenwolves: the pack that outruns a party without Fleet Foot (pursuit 800 against a run of 768).
+  greenwolves:
+    faction: stock
+    hit_material: Flesh
+    block: 12430
+    picture: KR Greenwolf
+    borrow: Dire Wolf
+    theme: stock
+    fly: N
+    move: Long
+    ai: Aggress
+    speed: 400
+    height: 130
+    radius: 55
+    type: Phys
+    hp_x: 0.8
+    seed: quickpod
+    body: {file: kr_greenwolf.glb, from: mm8, glb: mm8_wolf.glb, descriptor: Dire Wolf C, scale_x: 1.0, work: attach,
+           note: 'green-grey skin; a rigid leaf mane on the Neck bone'}
+    tiers:
+      A: {name: Greenwolf, level: 100}
+      B: {name: Mossback Wolf, level: 108, bonus: Weak}
+      C: {name: Leafmane Alpha, size: 1.2, level: 118, bonus: Afraid,
+          modifiers: [never_staggers, {frenzy: {every_seconds: 25, seconds: 6, cooldown_seconds: 10}}]}
+      D: {name: Greenwolf Whelp, size: 0.7, level: 92, hp_x: 0.4, xp_x: 0.25, treasure: 0, young_of: greenwolves}
+
+  # Basilisks: the gaze is Paralyze carrying a condition (spell_conditions): paralysis on A, stone on B and C.
+  basilisks:
+    faction: stock
+    hit_material: Flesh
+    block: 12440
+    picture: KR Basilisk
+    borrow: Thunder Lizard
+    theme: stock
+    resist: {earth: Imm}
+    fly: N
+    move: Med
+    ai: Aggress
+    speed: 220
+    height: 130
+    radius: 80
+    type: Phys
+    seed: stonefruit
+    body: {file: kr_basilisk.glb, from: mm9, glb: mm9_basilisk.glb, descriptor: MM9 Basilisk A, scale_x: 1.4, work: reskin}
+    tiers:
+      A: {name: Garden Basilisk, level: 102, bonus: Poison3, spell: [Paralyze, M, 5, 25],
+          modifiers: [{spell_conditions: {spell1: paralyzed, chance: 0.4, spell1_minutes: 3}}]}
+      B: {name: Hedge Basilisk, size: 1.1, level: 112, bonus: Poison3, spell: [Paralyze, M, 8, 25],
+          modifiers: [{spell_conditions: {spell1: stoned, chance: 0.3}}]}
+      C: {name: King Basilisk, size: 1.25, level: 122, bonus: Stone, spell: [Paralyze, G, 10, 30],
+          modifiers: [never_staggers, {spell_conditions: {spell1: stoned, chance: 0.35}}], loot: L6Gem,
+          loot_chance: 25}
+
+  # The Byre's heavy stock (D11, built last, can be cut: K-5).
+  bulls:
+    faction: stock
+    hit_material: Metal
+    block: 12450
+    picture: KR Brass Bull
+    borrow: Gorgon
+    theme: brass
+    fly: N
+    move: Med
+    ai: Aggress
+    speed: 240
+    height: 260
+    radius: 120
+    type: Phys
+    hp_x: 1.2
+    seed: ironwood
+    cut_with: D11
+    behavior: kore/bull
+    body: {file: kr_bull.glb, from: mm8, glb: mm8_m564.glb, descriptor: Gorgon C, scale_x: 1.0, work: reskin}
+    modifiers: [never_staggers,
+                {charge: {use_melee: true, trigger_min_distance: 512, trigger_max_distance: 2048, windup_seconds: 0.9,
+                 speed: 1400, max_distance: 2560, knockback: 448, cooldown_seconds: 9, stumble_seconds: 2.0}}]
+    tiers:
+      A: {name: Brass Calf, size: 0.85, level: 108}
+      B: {name: Bronze Bull, level: 116, bonus: Paralyze}
+      C: {name: Iron Bull, size: 1.12, level: 124, bonus: Paralyze}
+    bosses:
+      - {key: first_bull, id: 12459, name: The First Bull, picture: KR First Bull, look: C, level: 135,
+         elite_level: 125, hp_x: 3, xp_x: 7, height: 420, radius: 190, speed: 260, bonus: Paralyze,
+         spell: [Stone Skin, G, 30, 10], placed_name: The First Bull, behavior: kore/first_bull,
+         modifiers: [never_staggers,
+                     {charge: {use_melee: true, trigger_min_distance: 512, trigger_max_distance: 2560,
+                      windup_seconds: 1.0, speed: 1500, max_distance: 3072, knockback: 512, cooldown_seconds: 7,
+                      stumble_seconds: 2.5}}],
+         drops: {relic: bullhorn, type_seed: bull_type_seed}, arena: first-bull,
+         body: {file: kr_bull.glb, from: mm8, glb: mm8_m564.glb, scale_x: 1.6, work: reskin, note: 'burnished brass'}}
+
+  # Mycoids: slow drifting spore bodies that burst when they die (the monster table's `explode` special) and leave a
+  # cloud. Tier D is Old Mould's carpet: a patch that heals it.
+  mycoids:
+    faction: stock
+    hit_material: Slime
+    blood: 0
+    block: 12460
+    picture: KR Mycoid
+    borrow: Gargoyle
+    theme: fungus
+    fly: Y
+    move: Short
+    ai: Suicidal
+    speed: 170
+    height: 190
+    radius: 70
+    type: Body
+    seed: clover
+    behavior: kore/mycoid
+    body: {file: kr_mycoid.glb, from: mm9, glb: mm9_jelly.glb, descriptor: MM9 Jellyspore A, scale_x: 1.3, work: reskin}
+    tiers:
+      A: {name: Mycoid, level: 100, spell: [Toxic Cloud, E, 8, 20], special: 'explode,13D7+40,body'}
+      B: {name: Puffcap, size: 1.12, level: 108, spell: [Toxic Cloud, M, 10, 25], special: 'explode,16D7+47,body',
+          bonus: Poison3}
+      C: {name: Sporemother, size: 1.25, level: 116, spell: [Toxic Cloud, M, 14, 25],
+          special: 'explode,20D7+57,body', bonus: Disease3}
+      D: {name: Mould Carpet, descriptor: KR Mould Carpet, level: 110, hp_x: 0.3, xp_x: 0.25, fly: N,
+          move: Stationary, ai: Wimp, no_attack: true, height: 60, radius: 160, treasure: 0, special: 0, behavior: '',
+          resist: {fire: 0, phys: 80, air: 50, water: 50, earth: 50, light: 50, dark: 50}, modifiers: [anchored],
+          body: {file: kr_mould_carpet_actor.glb, from: new, work: new, note: 'a flat prop-actor: Standing, Hit, Death'}}
+    bosses:
+      - {key: old_mould, id: 12469, name: Old Mould, picture: KR Old Mould, look: C, level: 135, elite_level: 120,
+         hp_x: 3, xp_x: 7, fly: N, move: Stationary, ai: Aggress, height: 620, radius: 300, missile: KRSpit,
+         attack2: [Body, curve, KRSpit, 40], spell: [Toxic Cloud, G, 30, 30], spell2: [Poison Spray, G, 22, 20],
+         bonus: Disease3, special: 'explode,26D7+80,body', placed_name: Old Mould, behavior: kore/old_mould,
+         modifiers: [never_staggers, anchored, {missile_blast: {attack1: 256, attack2: 256}}],
+         drops: {relic: mouldheart}, arena: old-mould,
+         body: {file: kr_mycoid.glb, from: mm9, glb: mm9_jelly.glb, scale_x: 4.5, work: attach,
+                note: 'the Jellyspore at 4.5 with rigid shelf-fungus parts; rooted on its mound'}}
+
+  # Culls: the drafts the ship rejected. Not the Xeen Swamp Thing (it is the Treant body again and cannot walk):
+  # rejected drafts of the firsts, on MM6's hydra and wyrm bodies (CHANGES C-5).
+  culls:
+    faction: stock
+    hit_material: Flesh
+    block: 12470
+    picture: KR Cull
+    borrow: BHydra
+    theme: stock
+    resist: {dark: '+20', body: Imm}
+    fly: N
+    move: Short
+    ai: Aggress
+    speed: 170
+    height: 300
+    radius: 140
+    type: Phys
+    hp_x: 1.4
+    seed: stonefruit
+    behavior: kore/regrow      # abilities.md "Peacock hydra, Cull: regrows" (production wave 3, lane W)
+    body: {file: kr_cull.glb, from: mm6, glb: mm6_hyd.glb, descriptor: BHydra A, scale_x: 1.0, work: reskin,
+           note: 'A: MM6 hydra, pallid (a three-headed hydra draft). B and C wear kr_cull_wyrm.glb (their own body)'}
+    modifiers: [never_staggers]
+    tiers:
+      A: {name: Cull, level: 104, bonus: Disease3}
+      # B and C: their own body (PLAN.md 10.17), MM6's wingless dragon draft at 0.45 of its binding scale. The Great
+      # Cull's `size: 1.2` scales its binding once (to 0.54), so its body names 0.45 too, not 0.55.
+      B: {name: Wingless Cull, level: 112, bonus: Disease3, spell: [Spirit Lash, M, 32, 20],
+          body: {file: kr_cull_wyrm.glb, from: mm6, glb: mm6_wyrm.glb, descriptor: DragonLand A, scale_x: 0.45,
+                 work: reskin, note: 'a wingless dragon draft, pallid'}}
+      C: {name: Great Cull, size: 1.2, level: 120, bonus: Curse, spell: [Spirit Lash, G, 40, 25], loot: L6,
+          loot_chance: 20,
+          body: {file: kr_cull_wyrm.glb, from: mm6, glb: mm6_wyrm.glb, descriptor: DragonLand A, scale_x: 0.45,
+                 work: reskin, note: 'the B body; size 1.2 makes it 0.54 of the binding scale'}}
+
+  # Gleaners: crow flocks. Hostile only while QBit 121062 (seeds carried) is set: the party carries a stat seed AND a
+  # Cradle on Lastleaf is still empty (second pass: with every Lastleaf bed planted the crows lose interest for good).
+  gleaners:
+    faction: gleaners
+    hit_material: Flesh
+    block: 12480
+    picture: KR Gleaner
+    borrow: Harpy
+    theme: stock
+    fly: Y
+    move: Long
+    ai: Aggress
+    speed: 420
+    height: 60
+    radius: 40
+    hp_x: 0.5
+    damage_x: 0.6
+    xp_x: 0.5
+    seed: aimgrain
+    body: {file: kr_crow.glb, from: mm9, glb: mm9_crow.glb, descriptor: MM9 Bird A, scale_x: 1.0, work: reskin,
+           note: 'MM9''s crow as it is; a plain reskin or none'}
+    modifiers: [{mm9_ai: {archetype: flier, movement: fly, attack_reach: 100, melee_sweep: 64, alert_radius: 3072,
+                          fly_speed: 840, lunge_velocity: 589}}]
+    tiers:
+      A: {name: Gleaner, level: 100}
+      B: {name: Rook Gleaner, size: 1.15, level: 106}
+      C: {name: Carrion Gleaner, size: 1.3, level: 112, bonus: Disease2}
+
+  seedlights2:
+    faction: stock
+    hit_material: Ethereal
+    blood: 0
+    block: 12490
+    picture: KR Seedlight II
+    borrow: Will ' O Wisp
+    theme: light
+    fly: Y
+    move: Free
+    ai: Normal
+    speed: 260
+    height: 80
+    radius: 40
+    type: Light
+    hp_x: 0.6
+    damage_x: 0.7
+    bonus: DrainSP
+    seed: skyseed
+    body: {file: kr_seedlight.glb, from: mm8, glb: mm8_m528.glb, descriptor: Will ' O Wisp A, scale_x: 1.0, work: reskin, note: 'amber'}
+    tiers:
+      A: {name: Chaff Light, level: 100, spell: [Mind Blast, M, 39, 20]}
+      B: {name: Ember Seedlight, level: 108, spell: [Mind Blast, M, 47, 25]}
+      C: {name: Harvest Corona, size: 1.2, level: 116, spell: [Psychic Shock, M, 17, 25]}
+
+  koi2:
+    faction: stock
+    hit_material: Flesh
+    block: 12500
+    picture: KR Koi Serpent II
+    borrow: Sea Monster
+    theme: stock
+    resist: {water: Imm, air: 0}
+    fly: YS                   # swims: bound to its water volume indoors (the engine), leashed outdoors (koi.lua)
+    move: Free
+    ai: Aggress
+    speed: 180                # chases at 360: never faster than a swimming party (384)
+    height: 290
+    radius: 110
+    type: Phys
+    seed: pearl
+    behavior: kore/koi
+    body: {file: kr_koi.glb, from: mm7, glb: mm7_m394.glb, descriptor: Sea Monster C, scale_x: 1.12, work: reskin, note: 'as koi B, C, C'}
+    modifiers: [{missile_blast: {attack2: 192}}]
+    tiers:
+      A: {name: Paddy Serpent, level: 104, attack2: [Water, curve, Water, 40]}
+      B: {name: Lotus Serpent, size: 1.1, level: 112, attack2: [Water, curve, Water, 40], bonus: Afraid}
+      C: {name: Cistern Dragon, size: 1.2, level: 120, attack2: [Water, curve, Water, 45], bonus: Afraid,
+          modifiers: [never_staggers, {missile_blast: {attack2: 224}}]}
+
+  # Lastleaf's twelve decanting banks: a block holds ten, so two rows follow in banks3 (as Hesper's pods2).
+  banks2:
+    faction: banks
+    stays: true          # K-15: a monster in its own right; tagged, and left out of MAW's map completion
+    tag: tied
+    hit_material: MetalHollow
+    blood: 0
+    height: 260
+    radius: 152
+    fly: N
+    block: 12510
+    picture: KR Decanting Bank II
+    placed_only: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    kind: [Immobile]
+    resist: {fire: 20, phys: 20, air: 0, water: 50, earth: 50, mind: Imm, spirit: Imm, body: Imm, light: 50, dark: 50}
+    gold: 0
+    behavior: kore/bank
+    modifiers: [anchored]
+    body: {file: kr_decanting_bank_actor.glb, from: new, work: reskin}
+    tiers:
+      A: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 11}
+      B: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 12}
+      C: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 13}
+      D: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 14}
+      E: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 15}
+      F: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 16}
+      G: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 17}
+      H: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 18}
+      I: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 19}
+      J: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 20}
+  banks3:
+    faction: banks
+    stays: true          # K-15: a monster in its own right; tagged, and left out of MAW's map completion
+    tag: tied
+    hit_material: MetalHollow
+    blood: 0
+    height: 260
+    radius: 152
+    fly: N
+    block: 12520
+    picture: KR Decanting Bank III
+    placed_only: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    kind: [Immobile]
+    resist: {fire: 20, phys: 20, air: 0, water: 50, earth: 50, mind: Imm, spirit: Imm, body: Imm, light: 50, dark: 50}
+    gold: 0
+    behavior: kore/bank
+    modifiers: [anchored]
+    body: {file: kr_decanting_bank_actor.glb, from: new, work: reskin}
+    tiers:
+      A: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 21}
+      B: {name: Decanting Bank, level: 110, hp_x: 3, xp_x: 2, descriptor: KR Decanting Bank 22}
+
+  # The Sire: the first gold dragon, asleep under the leaves. It fights on the ground (K-7: the party cannot fly; the
+  # MM8 dragon body has Standing, Walking, Running, Attack, Cast and no flight clip). The hardest fight outside D14.
+  sire:
+    faction: stock
+    hit_material: Flesh
+    block: 12530
+    picture: KR Sire
+    placed_only: true
+    borrow: Dragon
+    theme: stock
+    fly: N
+    move: Med
+    gold: 0
+    bosses:
+      - {key: the_sire, id: 12539, name: The Sire, picture: KR The Sire, look: C, level: 150, elite_level: 125,
+         hp_x: 4, xp_x: 10, height: 600, radius: 330, speed: 260, type: Phys, attack2: [Fire, curve, Fire, 30],
+         spell: [Dragon Breath, G, 26, 35], bonus: Afraid,
+         resist: {fire: 90, air: 80, water: 80, earth: 80, mind: Imm, spirit: 80, body: 80, light: 60, dark: 60,
+                  phys: 60},
+         placed_name: The Sire, behavior: kore/the_sire,
+         modifiers: [never_staggers, {missile_blast: {attack2: 320}},
+                     {detonate: {radius: 768, melee_multiplier: 1.25, windup_seconds: 2.5, cooldown_seconds: 14,
+                      damage_type: physical}},
+                     {frenzy: {health_below: 0.34, seconds: 10, cooldown_seconds: 30}}],
+         drops: {graft: heartwood_graft}, arena: the-sire,
+         body: {file: kr_sire.glb, from: mm8, glb: mm8_m492.glb, descriptor: Dragon C, scale_x: 1.0, work: clip,
+                note: 'gold skin; one new clip pair Sleep and Wake (S), else a held Fidget frame'}}
+
+  # =================================================================================================================
+  # FIXTURES (ruling K-15). Three kinds of fixture stay monster rows for good: sensor posts, hung hives and hung
+  # seed pods (`stays: true`; the decanting banks above stay too, they are monsters in their own right). No attack,
+  # no XP, no loot, no seed, never a target for monsters (faction `fixtures`). Counts and hit points are lane W's
+  # (world/breakables.yml `built: row`). What each does when it breaks is in abilities.md section 7.
+  #   tag      where lane W's fault tag sits on it (K-25): nothing untagged breaks.
+  #   shield   the KoreTag grade below: one point that takes nothing from the Spell tier. Armageddon gives every
+  #            actor on the map 50 + skill through that tier with no resistance roll
+  #            (OutdoorWorldRuntime::resolveArmageddonDetonation), so a resistance cannot keep it out and this does.
+  #            The price: no spell breaks these three kinds. Blows, arrows and blasters do. The banks carry no such
+  #            shield: mages must be able to shut one, and 2,100 or 4,600 hit points are 20 or 42 casts at a Dark
+  #            skill of 60 (110 a cast, three or four casts a day).
+  #   maw      tools/derive.py lists the row in maw_balance.yml `completion_exclude` and gives it a `bosses`
+  #            multiplier that keeps its own hit points as a share of a monster of its level.
+  # The eleven kinds in `breakables` stand in for lane W's deck structures and RETIRE with W-9 (`retires_with`):
+  # they exist for slice 0's proof P13 and for slice 1 only, and no deck is released with one.
+  # =================================================================================================================
+
+  # Six sensor posts, one to a Tiller lane on the Gold Fields (lane W's p1-p6); a row each (QBits 121411-121416).
+  sensor_posts:
+    faction: fixtures
+    hit_material: MetalHollow
+    blood: 0
+    block: 12550
+    picture: KR Sensor Post
+    placed_only: true
+    borrow: Gargoyle
+    fly: N
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    kind: [Immobile]
+    height: 360
+    radius: 50
+    hp: 200
+    xp_x: 0
+    treasure: 0
+    resist: {fire: 20, phys: 0, air: 0, water: 50, earth: 50, mind: Imm, spirit: Imm, body: Imm, light: 50, dark: 50}
+    modifiers: [anchored]
+    stays: true
+    tag: tied
+    shield: {shield: 1, grade: KoreTag, regen_delay_seconds: 0, regen_seconds: 0.05}
+    body: {file: kr_sensor_post_actor.glb, from: new, work: new, note: 'a prop-actor: Standing (the eye sweeps), Hit, Death'}
+    tiers:
+      A: {name: Sensor Post, level: 100, descriptor: KR Sensor Post 1, sets_qbit: 121411}
+      B: {name: Sensor Post, level: 100, descriptor: KR Sensor Post 2, sets_qbit: 121412}
+      C: {name: Sensor Post, level: 100, descriptor: KR Sensor Post 3, sets_qbit: 121413}
+      D: {name: Sensor Post, level: 100, descriptor: KR Sensor Post 4, sets_qbit: 121414}
+      E: {name: Sensor Post, level: 100, descriptor: KR Sensor Post 5, sets_qbit: 121415}
+      F: {name: Sensor Post, level: 100, descriptor: KR Sensor Post 6, sets_qbit: 121416}
+
+  # Things to shoot down, outdoors (indoors lane W uses decoration destructibles for the same things). They hang:
+  # `fly: Y` and `anchored` hold a body at the height it is placed at, out of sword reach on purpose.
+  hung:
+    faction: fixtures
+    blood: 0
+    block: 12560
+    picture: KR Hung
+    placed_only: true
+    borrow: Gargoyle
+    fly: Y
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    kind: [Immobile]
+    xp_x: 0
+    treasure: 0
+    resist: {fire: 0, phys: 0, mind: Imm, spirit: Imm, body: Imm}
+    modifiers: [anchored]
+    stays: true
+    tag: hung
+    shield: {shield: 1, grade: KoreTag, regen_delay_seconds: 0, regen_seconds: 0.05}
+    tiers:
+      # Eight in the Blossom Orchards. Broken: 20 to 40 Physical within 256 under it and four Pollinators.
+      # kill_hook (lane W, production wave 0, lane O's request for proof P12): its death calls the map's hook:p12_hive.
+      A: {name: Hung Hive, kill_hook: p12_hive, descriptor: KR Hung Hive, level: 50, hp: 60, height: 160, radius: 70, hit_material: Chitin,
+          body: {file: kr_hung_hive_actor.glb, from: new, work: new, note: 'a prop-actor: Standing (sways), Hit, Death (falls)'}}
+      # Eight in the Russetwood. Broken: a Sower's pod burst (192) under it and one Snap Pod rooted there.
+      B: {name: Hung Seed Pod, descriptor: KR Hung Seed Pod, level: 100, hp: 60, height: 140, radius: 60,
+          body: {file: kr_hung_seed_pod_actor.glb, from: new, work: new, note: 'a prop-actor: Standing (sways), Death (falls)'}}
+
+  # Stand-ins for lane W's deck structures (K-15): eleven kinds, 61 placed. Each is the body the party hits; its
+  # death in the kill hook hides the hedge, wall, pane or plate it stands for and runs what lane W's table says.
+  # They retire with W-9 (before slice 2), when the structures become outdoor destructibles. Until then they are
+  # left out of MAW's map completion like the rows that stay. They carry no KoreTag shield: a destructible breaks
+  # under a spell's missile, and a stand-in should too. (So Armageddon breaks all of them in a slice-1 build; a
+  # released deck has none.)
+  breakables:
+    faction: fixtures
+    retires_with: W-9
+    blood: 0
+    block: 12570
+    picture: KR Breakable
+    placed_only: true
+    borrow: Gargoyle
+    fly: N
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    kind: [Immobile]
+    xp_x: 0
+    treasure: 0
+    resist: {fire: 0, phys: 0, mind: Imm, spirit: Imm, body: Imm}
+    modifiers: [anchored]
+    body: {file: kr_breakable_actor.glb, from: new, work: new,
+           note: 'no model of its own: an unseen box the size of the structure it stands for, with a Death clip of one
+                  frame. Ten boxes, one file'}
+    tiers:
+      # kill_hook (lane O's request for proof P13): its death calls the map's hook:p13_panel.
+      # kill_hook fl_ice (C) and fl_pane (K): lane O's Firstleaf hooks (2026-12-05), once a death, as P13's.
+      A: {name: Thin Hedge Panel, kill_hook: p13_panel, descriptor: KR Thin Hedge Panel, level: 50, hp: 120, height: 384, radius: 256}
+      B: {name: Cracked Pier, descriptor: KR Cracked Pier, level: 50, hp: 400, height: 640, radius: 200,
+          hit_material: Stone}
+      C: {name: Ice Block, kill_hook: fl_ice, descriptor: KR Ice Block, level: 50, hp: 150, height: 320, radius: 200, hit_material: Stone}
+      D: {name: Wax Cap, descriptor: KR Wax Cap, level: 50, hp: 80, height: 160, radius: 120, fly: Y}
+      E: {name: Cracked Silo Wall, descriptor: KR Cracked Silo Wall, level: 100, hp: 400, height: 640, radius: 256,
+          hit_material: Stone}
+      F: {name: Brass Fence Panel, descriptor: KR Brass Fence Panel, level: 100, hp: 200, height: 320, radius: 256,
+          hit_material: Metal}
+      G: {name: Crust Plate, descriptor: KR Crust Plate, level: 100, hp: 100, height: 48, radius: 400,
+          hit_material: Slime}
+      H: {name: Hollow Log, descriptor: KR Hollow Log, level: 100, hp: 300, height: 320, radius: 300}
+      # The fuel cell's blast is lane C's: 150 to 300 Fire within 512 to everything, machines too (abilities.md 9).
+      I: {name: Fuel Cell, descriptor: KR Fuel Cell, level: 100, hp: 150, height: 256, radius: 120,
+          hit_material: MetalHollow}
+      J: {name: Side Hatch, descriptor: KR Side Hatch, level: 100, hp: 300, height: 448, radius: 256,
+          hit_material: Metal}
+      # Slice 1's stand-in (the Nursery Rows are in Firstleaf's west third): eighteen panes of the two glasshouses.
+      K: {name: Glasshouse Pane, kill_hook: fl_pane, descriptor: KR Glasshouse Pane, level: 50, hp: 30, height: 320, radius: 128,
+          hit_material: Stone}
+
+# Factions (generated from each family's `faction`; listed here for reading).
+factions:
+  gardeners: [pruners, arborists, sowers, misters, tillers, heliostats, pruners2, arborists2, sowers2, turrets,
+              wardens, great_machines, husbandman]
+  stock: [weavers, rime_walkers, yetis, snapdragons, pollinators, mantises, treants, griffins, damselflies, koi,
+          couatls, seedlights, shrikes, hydras, treants2, greenwolves, basilisks, bulls, mycoids, culls, seedlights2,
+          koi2, sire]
+  herd: [bloomstags, unicorns, islandback, furrowbacks]
+  banks: [banks1, banks2, banks3]
+  gleaners: [gleaners]
+  fixtures: [sensor_posts, hung, breakables]
+
+# Relations in the engine's format (worlds/kore/relations.yml, schema openyamm.monsterRelations.v1;
+# devdocs/ENERGY_SHIELDS_AND_RELATIONS.md). Faction ids get the `kore_` prefix when written. No `to: any` rule: in
+# game/tables/MonsterRelationAddOns.cpp `any` includes the rule's own faction, which would set a side on itself.
+# QBits are lane S's (systems/REVIEW.md C-j): 121060 the year turned, 121062 seeds carried.
+relations:
+  - {from: gardeners, to: party, relation: long, until_qbit: 121060}   # they ignore the party afterwards
+  - {from: stock, to: party, relation: long}
+  - {from: herd, to: party, relation: short}            # grazers: noticed only inside 2,560 units
+  - {from: banks, to: party, relation: long}            # targets; they do not attack
+  - {from: fixtures, to: party, relation: long}         # targets too (ice shelves, posts, hung things)
+  - {from: gleaners, to: party, relation: long, after_qbit: 121062}
+  - {from: gardeners, to: [stock, herd, gleaners], relation: short}   # pruning: on sight within 2,560
+  - {from: [stock, herd, gleaners], to: gardeners, relation: short}
+  - {from: gardeners, to: [banks, fixtures], relation: friendly}    # ship's equipment: Gardeners never shut a bank
+  - {from: [banks, fixtures], to: [gardeners, stock, herd, gleaners, banks, fixtures], relation: friendly}
+  - {from: [stock, herd, gleaners], to: [stock, herd, gleaners, banks, fixtures], relation: friendly}
+  - {from: gardeners, to: gardeners, relation: friendly}
+kin:
+  herd: []          # a hit on one grazer rouses its own herd (same faction within 4,096), not the predators
+  stock: []
+
+# Energy shields (worlds/kore/shields.yml). Kore declares NO `rules` block: Hesper's world already does, and a
+# second world declaring them is a load error (game/tables/MonsterShields.cpp). Grade names are global and must be
+# new: Hesper owns Ward, Standard and Light.
+# Plan 10.18 (lane E, published 2026-12-05 17:30): a second world may repeat the first world's shield rules word for
+# word (a difference is refused). Kore's are Hesper's, so its shields behave the same with Hesper mounted or not (the
+# engine's defaults with no rules are 1.5 and 1.25). The build checks them against Hesper's installed shields.yml.
+shield_rules:
+  exposed_energy_multiplier: 1.0
+  party: {hardened_exposed_multiplier: 1.0}
+shield_grades:
+  KoreTag:         # K-15: the fixture rows' guard against spells that strike a whole map. A pool of one point that
+                   # returns in 0.05 s: a blow, an arrow or a blaster bolt breaks it and passes on all but one point;
+                   # the Spell tier (spells, wands, breath, traps) finds it raised and does nothing
+                   # (game/tables/MonsterShields.cpp resolveMonsterShieldHit: rate 0 is absorbed whole). No shell.
+    rates: {physical: 1.0, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 0.0}
+    color: [0.37, 0.88, 0.90]
+    intensity: 0.0
+    regen_seconds: 0.05
+  KoreWard:        # a mechanic shield: takes nothing until its links are gone
+    rates: {physical: 0.0, classic_blaster: 0.0, kreegan_energy: 0.0, spell: 0.0}
+    color: [0.37, 0.88, 0.90]       # signal cyan
+    intensity: 0.9
+    regen_seconds: 2.0
+  KoreField:       # an extra health pool, every damage tier at 1.0 (Hesper's flat rule)
+    rates: {physical: 1.0, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 1.0}
+    color: [0.60, 0.92, 0.80]       # verdigris-cyan
+    intensity: 0.7
+    regen_seconds: 2.0

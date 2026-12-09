@@ -1,0 +1,31 @@
+format: 0
+id: hex_reach
+name: Starport Reach
+world: hesper
+kind: outdoor
+profile: odm
+units: {plan_grid: 512}
+extent: {terrain_cells: 128}
+map_stats:
+  id: 12501
+  reference: out02.odm
+  continent: 8
+  encounter_chance: 10
+  treasure_level: 6
+  refill_days: 672
+  music: 101
+  slots:
+    - {monster: hes_drudge, tier: 3, per_marker: [2, 3], weight: 40}
+    - {monster: hes_drone, tier: 3, per_marker: [1, 2], weight: 35}
+    - {monster: hes_trooper, tier: 3, per_marker: [1, 3], weight: 25}
+neighbours:
+  - id: exit:hex_term
+    to: hex_term.blv
+    kind: door
+    arrival: [-900, 0, 0]
+    direction: 0
+qbits:
+  forge_active: 120002
+  guns_active: 120000
+  guns_destroyed: 120001
+  seedship_active: 120003

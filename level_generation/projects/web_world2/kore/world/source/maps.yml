@@ -1,0 +1,201 @@
+# Kore map registry (lane W, hand-written; PLAN.md section 7, W_INVENTORY.md section A). world/tools/build_world.py
+# writes map_stats.txt, bolster_maps.txt, continent_settings.txt and map_navigation.txt from it. Ids never move once a
+# built map uses them: progression.md section 11 (the Rind 9301, the decks 9302 and 9303, dungeons 9310 + number,
+# 9317 and 9321 the K-5 pair); PLAN.md 10.15 (proof maps 9305 and 9306, never shipped); 9399 lane W's test map.
+# 9397 is held free: lane P's private test field kr_pfield.odm (its private mount only, never in this file).
+#
+# Every map listed here gets its rows whether it is installed or not (the game cannot load a map without its map_stats
+# row). Spawn slots are NOT written here: the build reads each map's `slots` from baseline/combat/placement.yml (its
+# `maps.<key>`), so one copy holds them. Map lanes O and D send changes (music, environment, held hour) as requests.
+#
+# `held`: the map's held hour and sky (K-2, ENGINE_WORK.md W-1, PLAN.md 10.15). Kept here as data; the build writes
+# it into the package only once lane E publishes W-1 and names its key (code before data, PLAN.md rule 7).
+# When the year turns (the fallow bit 121060): the decks' rows release by outdoor.yml; a row with `until_qbit` releases
+# on it; a row with `forever: true` never releases (K-2: the Rind and what looks onto black space); any other row that
+# holds a deck's sky releases with the decks. A row with both `forever` and `until_qbit` is refused.
+# `area`: the death point's group (map_stats column 32, GameApplication effectiveRespawnAreaIdForMap): 9301 the Dock
+# on the Rind, 9302 Firstleaf's Arrival Terrace, 9303 Lastleaf's Lock halt (progression.md section 8). Until S-10 the
+# continent has two death points: a death in area 9303 wakes on Firstleaf (W_INVENTORY.md section F).
+# `music`: 0 until lane L's tracks (94001 up) are installed.
+schema: kore.maps.v1
+
+continent:
+  id: 9
+  name: Kore
+  # The Dock's pad on the Rind, facing east over the Limb (progression.md 4.3; lane W's design, K-16).
+  death: {map: kr_rind.blv, at: [0, -13312, -352], direction: 0}
+  # Firstleaf's Arrival Terrace, cell (30, 79) of the 180 grid (K-33), facing east (directives.yml beacons).
+  death2: {map: kr_firstleaf.odm, at: [-30720, 5632, 2816], direction: 0}
+  # S-10 adds Lastleaf's Lock halt, (-29,952, -1,280, 1,024), for area 9303 (progression.md section 8).
+  death3: {map: kr_lastleaf.odm, at: [-29952, -1280, 1024], direction: 0}
+  # Lane T's sky alias, three entries (orchestrator, 2026-12-05, from lane T's finding): the fog ladder's length is this
+  # list's (game/outdoor/WeatherModel.cpp weatherLadderFog: fog past a third of it, position = cloud cover x the
+  # overcast step + rain or snow's share). With one entry the threshold is 0, so the always-on petals' and leaves'
+  # cloud cover (0.74) made every day a fog day; with three it is 1, and only heavy rain or snow passes it (Lastleaf's
+  # after-ending snow at 0.3 of the 0.72 storm threshold: a light fog). The decks' themes pick their presets (sky.yml).
+  skies: [kr_first_morning, kr_first_morning, kr_first_morning]
+  loading: []
+
+defaults:
+  encounter_chance: 10
+  # MM's 672 days, as Hesper's (progression.md section 8); what the story finished stays gone through its QBits.
+  refill_days: 672
+  alert_days: 0
+  steal_perm: 0
+  treasure_level: 6
+  lock: 15
+  trap: 8
+  perception: 15
+  # LowerToEqual with spells and summons on every Kore map, as Hesper's (K-3).
+  bolster: {kind: LowerToEqual, spells: true, summons: true}
+  environment: {odm: PLAINS, blv: STONEROOM}
+
+maps:
+  # ---------------------------------------------------------------------------------------------------- The Rind
+  - key: rind
+    id: 9301
+    stem: kr_rind.blv
+    name: The Rind
+    area: 9301
+    # The open sky held at night (PLAN.md 10.15) under lane T's kr_rind theme, which carries the aurora as its
+    # rim_glow (lane D's request, 14:25).
+    held: {hour: 0, sky: kr_rind, forever: true, note: 'no sun: the open sky held at night (PLAN.md 10.15)'}
+    # The Rind's frozen air falling back round the leaks: an open-sky BLV takes the engine's snow (lane T's
+    # art/weather/INDEX.md; lane D's request for the Glass court).
+    weather: {always: snow, peak: 0.25}
+  # ---------------------------------------------------------------------------------------------------- The decks
+  - key: firstleaf
+    id: 9302
+    stem: kr_firstleaf.odm
+    deck: true                 # the decks' rules: a rest costs no food, six reactions a stay
+    name: Firstleaf
+    # 180-cell map (K-33): Studio's build.json reports 32,544 for the side; the row gives 34,048 by hand.
+    outdoor_bounds: 34048
+    weather: true
+    held: {hour: 8.5, sky: kr_first_morning, note: 'morning; the lamp due east at 40 degrees'}
+  - key: lastleaf
+    id: 9303
+    stem: kr_lastleaf.odm
+    deck: true                 # the decks' rules: a rest costs no food, six reactions a stay
+    name: Lastleaf
+    outdoor_bounds: 34048
+    weather: true
+    held: {hour: 17, sky: kr_last_afternoon, note: 'late afternoon; the lamp due west at 30 degrees'}
+  # ---------------------------------------------------------------------------------------------------- Dungeons
+  - key: d01
+    id: 9311
+    stem: kr_d01.blv
+    name: The Lock
+    area: 9301
+    # D01's only sky is the valley under the Window gallery: Firstleaf's morning (dungeons.yml D01 room 6, view
+    # d01_v3), released with the decks on 121060 (lane D's request, 14:25).
+    held: {hour: 8.5, sky: kr_first_morning, until_qbit: 121060, then: {}, note: "the Window gallery's valley"}
+  - key: d02
+    id: 9312
+    stem: kr_d02.blv
+    name: The Cold Stacks
+    area: 9301
+  - key: d03
+    id: 9313
+    stem: kr_d03.blv
+    name: The Rimeworks
+    area: 9301
+    # Its boss room is open to the black sky with the aurora behind the ice wall (dungeons.yml D03): the Rind's theme.
+    held: {hour: 0, sky: kr_rind, forever: true, note: "the Rind's sunless sky"}
+  - key: d04
+    id: 9314
+    stem: kr_d04.blv
+    name: The Glasshouse
+    area: 9302
+    held: {hour: 8.5, sky: kr_first_morning, note: "Firstleaf's morning"}
+  - key: d05
+    id: 9315
+    stem: kr_d05.blv
+    name: The Apiary
+    area: 9302
+  - key: d06
+    id: 9316
+    stem: kr_d06.blv
+    name: Heartwood
+    area: 9302
+    held: {hour: 8.5, sky: kr_first_crown, note: 'the crown: the lamp at 4 degrees'}
+  - key: d07
+    id: 9317
+    stem: kr_d07.blv
+    name: The Aviary
+    area: 9302
+    built: last         # K-5: may be cut; nothing counts it until it exists
+    held: {hour: 8.5, sky: kr_first_morning, note: "Firstleaf's morning"}
+  - key: d08
+    id: 9318
+    stem: kr_d08.blv
+    name: The Granary
+    area: 9303
+  - key: d09
+    id: 9319
+    stem: kr_d09.blv
+    name: The Sunken Terraces
+    area: 9303
+  - key: d10
+    id: 9320
+    stem: kr_d10.blv
+    name: The Rot
+    area: 9303
+  - key: d11
+    id: 9321
+    stem: kr_d11.blv
+    name: The Byre
+    area: 9303
+    built: last         # K-5
+  - key: d12
+    id: 9322
+    stem: kr_d12.blv
+    name: The Threshing Hall
+    area: 9303
+    held: {hour: 17, sky: kr_last_cab, note: "Lastleaf's afternoon, the lamp turned to its windows"}
+  - key: d13
+    id: 9323
+    stem: kr_d13.blv
+    name: The Sun Rail
+    area: 9303
+    # It runs along the decks' vault to the lamp, so after the ending it follows the decks: released on the fallow
+    # bit with them (orchestrator's ruling, 2026-12-05).
+    held: {hour: 12, sky: kr_sun_rail, until_qbit: 121060, then: {},
+           note: 'noon, the sun fixed at the lamp, 15 degrees ahead'}
+  - key: d14
+    id: 9324
+    stem: kr_d14.blv
+    name: Midsummer
+    area: 9303
+    refill_days: 0      # never refills (progression.md section 8), as Hesper's D14
+    # It looks onto black space and has no sun: held for ever, as the Rind (K-2; orchestrator's ruling, 2026-12-05).
+    held: {hour: 0, sky: kr_midsummer, forever: true, note: 'black space, no sun'}
+  # ---------------------------------------------------------------------------------------------------- Proofs
+  # Slice 0's throwaway maps (baseline/world/SLICE_0.md; PLAN.md 10.15): never shipped, left out of the package at G5.
+  - key: p0
+    id: 9305
+    stem: kr_p0.blv
+    name: Kore Proof House
+    area: 9301
+    # P7: held at 00:00 until the decks' fallow bit (121060) releases it (lane D's request: the decks' own mechanism).
+    held: {hour: 0, sky: none, until_qbit: 121060, then: {}, note: 'P7: held at 00:00'}
+    # The Rind's frozen air falling back round the leaks: an open-sky BLV takes the engine's snow (lane T's
+    # art/weather/INDEX.md; lane D's request for the Glass court).
+    weather: {always: snow, peak: 0.25}
+  - key: p1
+    id: 9306
+    stem: kr_p1.odm
+    name: Kore Proof Field
+    outdoor_bounds: 34048
+    # Lane O's P10 and lane T's look: the decks' petals, held at 08:30 until the fallow bit (121060) gives the clock
+    # back (then: {}), as the decks' chain.
+    weather: {always: ash, ash_look: kr_petals, peak: 0.35}
+    held: {hour: 8.5, sky: kr_first_morning, until_qbit: 121060, then: {}, note: 'P10: held at 08:30'}
+  # Lane W's one-room test map (task 0.5): arrival, Cradles, type beds, handcars, the way home, the free rest.
+  - key: w0
+    id: 9399
+    stem: kr_w0.blv
+    deck: true                 # the decks' rules: a rest costs no food, six reactions a stay (the test room plays a deck)
+    sites_from: first          # its built.json names its halts, Cradles and type bed by Firstleaf's site ids
+    name: Kore Test Room
+    area: 9301

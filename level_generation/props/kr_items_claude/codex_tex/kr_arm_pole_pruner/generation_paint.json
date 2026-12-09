@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image, paint_mask_guide.png, locking its exact alpha channel, dimensions, and all ten tiny grey islands. Design reference and icon only supply colors and decoration. # Pole-pruner Glaive: paint + material mask view atlas\n\nScope: image generation only. Write ONLY into `level_generation/props/kr_items_claude/codex_tex/kr_arm_pole_pruner/`. Do not edit any other file, do not run builds.\n\nInputs (attached):\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Pole-pruner Glaive: a long slender ivory haft with gold rings and turquoise studs, at its head a tall thin spike, a saw-toothed crescent blade with a cream flower engraving on one side and a curved hook blade on the other, a brown leather grip, a bud butt cap; it lies flat on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure green #00FF00: every leather part (straps, padding, hide, suede) and fur\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Pole-pruner Glaive: a long slender ivory haft with gold rings and turquoise studs, at its head a tall thin spike, a saw-toothed crescent blade with a cream flower engraving on one side and a curved hook blade on the other, a brown leather grip, a bud butt cap; it lies flat on the ground\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "dd4242f228e2fa9cf1f53f4f99b56648885cf68d67cdaa734f99a97a3cc4dcad"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "34028616c91063962bbf6a55b57870810b37fffd121bee955608d3e055eb3f63"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "ce0e96d453468f55e43a5a5a4f1711d723dbf56801df24ae6983c86feb0df453"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24664-aaa7-7ba1-a610-13af83f16be0/exec-92551843-c090-4208-b1e7-082ef19478c5.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

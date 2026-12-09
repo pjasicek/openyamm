@@ -1,0 +1,31 @@
+# M-2 (Kore): both planets on the Web of Worlds chart. Off any planet the chart opens on the first (Hesper); a click
+# on Kore, still unnamed (Signal II), chooses it and Travel lands on its first beacon, the Dock of the Rind. On Kore the
+# chart opens on Kore; a click on Hesper chooses it and Travel goes to Kreegfall. HUD coordinates are native 640 x 480
+# (the chart's page units). Needs the Kore root:
+#   <game> --asset-root output/kore/root --headless-run-scenario <this file>
+id: kore.engine.m2_kore_travel
+title: "The chart shows both planets: Kore is chosen and travelled to, then Hesper from Kore"
+world: mm6
+mode: faithful
+tags: [kore, engine, travel]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        members:
+          - {name: Miranda, class: "Master Wizard", level: 60, skills: [{name: WaterMagic, level: 12, mastery: 4}], spells: [31], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 100}
+  - console: {line: "qbit set 784"}
+  - console: {line: "townportal cast"}
+  - play_lua: {source: "hud_click(581, 19); hud_click(335, 325); hud_click(473, 411)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: kr_rind.blv, member_points: {member_index: 0, spell_points_min: 80, spell_points_max: 80}}
+  - clear_hostiles: {radius: 8000, min: 0}
+  - advance_runtime: {seconds: 5}
+  - assert: {recovering_members: 0}
+  - console: {line: "townportal", expect_contains: "Town Portal open on Web of Worlds"}
+  - console: {line: "townportal cast"}
+  - play_lua: {source: "hud_click(275, 195); hud_click(473, 411)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm, member_points: {member_index: 0, spell_points_min: 60, spell_points_max: 60}}

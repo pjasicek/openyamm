@@ -1,0 +1,3 @@
+Generated Arrival, Firstleaf, and Lastleaf with the built-in image tool and verified all three saved PNGs are 1536 × 1024. [done.md](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/proposals/garden/art/run1/done.md) links each image and describes its scene.
+
+Each image passed visual review on the first generation. I also read the repository asset guide before seeing the brief’s narrower file-access instruction.

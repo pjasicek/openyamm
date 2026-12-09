@@ -1,0 +1,266 @@
+# Lane W, wave 2 (gate G2: two Almanacs taken and the Season Lock opens; seven Cradles, three type beds and seven
+# halts work): the spring route, built leg by leg as lanes D and O install wave 2's maps. Today's legs:
+#   D05 the Apiary (lane D's r1): the Comb Queen at its real site; at 2/3 her script opens the six real brood cells
+#     (built.json `brood_cell_<n>`: two Brood Pollinators each, a Soldier for every two cells); her death is the Hive
+#     (121008); the honey tap through its real event (37) gives once a day to the active member; the way back to
+#     Firstleaf through the Apiary's door (event 31).
+#   D06 the First Tree (lane D's r1): the Spring Warden in the crown; at 75 % two Senior Arborists come down two of the
+#     four real cables (built.json `cable_anchor_<n>`); her death is Spring and its Almanac (121010, 121052).
+#   D03 the Fin crown (lane D's r1): the Winter Warden at 75 % walks to the nearest real coupling and docks; its death
+#     is Winter and its Almanac (121005, 121051); out by the Rind's door (event 23). With both Almanacs the Season
+#     Lock answers open (Kore.gate).
+#   Firstleaf's east (lane O's round 2b): the five east halts lit by walking up to them (Tree 3, Apiary 4, Lock 5,
+#     Lakeside 6, Parterre 7); the Apiary halt's handcar to the Lakeside halt through its real event and box; Cradles 3
+#     to 7 planted through their real events and boxes; type bed 2 with the Comb Queen's type seed; the doors into
+#     D05 and D06 (events 451, 452) to their maps.
+# Stand-ins (lane W_STATE.md): slice 1's end as QBits set by Lua (route_slice1 plays it); the party posed at D05's
+# entrance at the start and between Firstleaf's east sites (the walks between them); the Season Lock answered by
+# Kore.gate in Lua (its door, event 450, has no handler in round 2b); the seeds given by Lua; an immortal party and the Queen's health set
+# by Lua, single hits only (damage_actor `all: true` repeats until death).
+id: kore.route_slice2
+title: "Kore spring route (G2), leg by leg: the Apiary's Comb Queen and the Hive, the honey tap, back to Firstleaf"
+world: kore
+mode: faithful
+tags: [kore, route, w2]
+steps:
+  - new_game_flow:
+      start_map: kr_firstleaf.odm
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 60, skills: [], equipment: {}}
+          - {name: Bo, class: Cleric, level: 60, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 3}
+  - setup_shortcut: {kind: immortal, value: true}
+  - lua_event:
+      world_common: true
+      source: |
+        -- Slice 1's end (route_slice1 plays it): the arrival, Look Down, the Hail, D01, D02, the Lock, the first
+        -- planting, the Pale Lady.
+        for _, bit in ipairs({121000, 121001, 121002, 121003, 121006, 121007, 121031, 121032, 121054}) do
+            SetQBit(QBit(bit))
+        end
+  # --- D05 the Apiary.
+  - set_pose: {map: kr_d05.blv, x: 384, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - assert: {map: kr_d05.blv}
+  # The honey tap in the Honey hall (event 37): the active member drinks once a game day.
+  - set_pose: {map: kr_d05.blv, x: 3712, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(37); wait(0.5)"}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_well_honey_tap_1_day", -1) >= 0, "the honey tap gave today")
+        assert(not Kore.drink("honey_tap", 1), "the same member drinks once a day")
+  # The Royal cell: the Comb Queen (12229) at her site; at 2/3 every standing brood cell opens.
+  - set_pose: {map: kr_d05.blv, x: 12800, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        local i, queen = 0, nil
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if evt.GetMapActorMonsterId(i) == 12229 and not evt.IsMapActorDead(i) then queen = i end
+            i = i + 1
+        end
+        assert(queen ~= nil, "the Comb Queen stands in D05")
+        local x, y = evt.GetMapActorPosition(queen)
+        print("ROUTE2 queen at " .. math.floor(x) .. ", " .. math.floor(y))
+        local brood = 0
+        i = 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if evt.GetMapActorMonsterId(i) == 12223 and not evt.IsMapActorDead(i) then brood = brood + 1 end
+            i = i + 1
+        end
+        evt.SetMapVar("kr_route2_brood_before", brood)
+        local hp, maxHp = evt.GetMapActorHp(queen)
+        evt.SetMapActorHp(queen, math.floor(maxHp * 0.6))
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function count(id)
+            local n, i = 0, 0
+            while evt.GetMapActorMonsterId(i) ~= nil do
+                if evt.GetMapActorMonsterId(i) == id and not evt.IsMapActorDead(i) then n = n + 1 end
+                i = i + 1
+            end
+            return n
+        end
+        local opened = count(12223) - evt.GetMapVar("kr_route2_brood_before", 0)
+        print("ROUTE2 brood: " .. opened .. " new Brood Pollinators, " .. count(12222) .. " Soldiers alive")
+        assert(opened == 12, "six standing cells open: twelve Brood Pollinators (" .. opened .. ")")
+  - damage_actor: {all: true, monster_ids: [12229], amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [121008]}
+  # Back to Firstleaf by the Apiary's door (event 31).
+  - set_pose: {map: kr_d05.blv, x: 384, y: 0, z: 0, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(31); wait(0.5)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  # The exit's entrance window (Studio's `exit` preset): OK takes the party out.
+  - assert: {dialog: {active: true, action_label_present: "OK"}}
+  - select_topic: {match_label: "OK"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: kr_firstleaf.odm}
+  # --- D06 the First Tree: the Spring Warden in the crown.
+  - set_pose: {map: kr_d06.blv, x: 1024, y: -3968, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - assert: {map: kr_d06.blv}
+  - set_pose: {map: kr_d06.blv, x: 9000, y: 0, z: 6144, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        local id = KoreData.bosses.spring_warden.id
+        local i, warden, arborists = 0, nil, 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            local row = evt.GetMapActorMonsterId(i)
+            if row == id and not evt.IsMapActorDead(i) then warden = i end
+            if row == 12021 and not evt.IsMapActorDead(i) then arborists = arborists + 1 end
+            i = i + 1
+        end
+        assert(warden ~= nil, "the Spring Warden stands in D06's crown")
+        evt.SetMapVar("kr_route2_arborists", arborists)
+        local hp, maxHp = evt.GetMapActorHp(warden)
+        evt.SetMapActorHp(warden, math.floor(maxHp * 0.7))
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local i, arborists = 0, 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if evt.GetMapActorMonsterId(i) == 12021 and not evt.IsMapActorDead(i) then arborists = arborists + 1 end
+            i = i + 1
+        end
+        local came = arborists - evt.GetMapVar("kr_route2_arborists", 0)
+        print("ROUTE2 cables: " .. came .. " Senior Arborists came down")
+        assert(came == 2, "at 75 % two Senior Arborists come down the cables (" .. came .. ")")
+  - damage_actor: {all: true, monster_ids: [12113], amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [121010, 121052]}
+  # --- D03 the Fin crown: the Winter Warden docks at a real coupling.
+  - set_pose: {map: kr_d03.blv, x: 384, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - assert: {map: kr_d03.blv}
+  - set_pose: {map: kr_d03.blv, x: 11000, y: 3200, z: 3072, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        local id = KoreData.bosses.winter_warden.id
+        local i, warden = 0, nil
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if evt.GetMapActorMonsterId(i) == id and not evt.IsMapActorDead(i) then warden = i end
+            i = i + 1
+        end
+        assert(warden ~= nil, "the Winter Warden stands in D03's crown")
+        evt.SetMapVar("kr_route2_winter", warden)
+        local hp, maxHp = evt.GetMapActorHp(warden)
+        evt.SetMapActorHp(warden, math.floor(maxHp * 0.7))
+  - play_lua:
+      max_seconds: 45
+      source: |
+        while mapvar("kr_winter_until") == 0 do wait(0.5) end
+        log("ROUTE2 the Winter Warden docked at coupling " .. mapvar("kr_winter_coupling"))
+  - damage_actor: {all: true, monster_ids: [12112], amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [121005, 121051]}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Kore.gate("season_lock", 0), "with both Almanacs the Season Lock opens")
+  # Out by the Rind's door (event 23).
+  - set_pose: {map: kr_d03.blv, x: 384, y: 0, z: 0, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(23); wait(0.5)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "OK"}}
+  - select_topic: {match_label: "OK"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: kr_rind.blv}
+  # --- Firstleaf's east (lane O's round 2b built.json): halts, a handcar ride, Cradles 3 to 7, type bed 2, two doors.
+  - set_pose: {map: kr_firstleaf.odm, x: 17152, y: 21504, z: 1408, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - assert: {map: kr_firstleaf.odm, qbit_set: [121134]}
+  - set_pose: {map: kr_firstleaf.odm, x: 28672, y: 1280, z: 1152, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - set_pose: {map: kr_firstleaf.odm, x: 20736, y: -9216, z: 1216, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - set_pose: {map: kr_firstleaf.odm, x: -1280, y: 3072, z: 1216, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - set_pose: {map: kr_firstleaf.odm, x: -13312, y: -14080, z: 1248, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121133, 121134, 121135, 121136, 121137]}
+  # The Apiary halt's handcar (event 459, lane O's handcar_3: the halt is found by the party's place) to the Lakeside
+  # halt through its box.
+  - set_pose: {map: kr_firstleaf.odm, x: 17152, y: 21504, z: 1408, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(459); wait(0.5)"}
+  - select_topic: {match_label: "Lakeside halt"}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local near, x, y = Kore.partyNear({20736, -9728}, 1024)
+        print("ROUTE2 handcar to " .. tostring(x) .. ", " .. tostring(y))
+        assert(near, "the handcar took the party to the Lakeside halt")
+        for _ = 1, 5 do evt.GiveItem(13001, {}) end
+        evt.GiveItem(13012, {})
+  - set_pose: {map: kr_firstleaf.odm, x: -384, y: 1536, z: 1088, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(453); wait(0.5)"}
+  - select_topic: {match_label: "Ironwood"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kr_firstleaf.odm, x: 18048, y: 20992, z: 1280, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(454); wait(0.5)"}
+  - select_topic: {match_label: "Ironwood"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kr_firstleaf.odm, x: 29056, y: 256, z: 1024, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(455); wait(0.5)"}
+  - select_topic: {match_label: "Ironwood"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kr_firstleaf.odm, x: 21632, y: -10752, z: 1088, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(456); wait(0.5)"}
+  - select_topic: {match_label: "Ironwood"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kr_firstleaf.odm, x: -12416, y: -15616, z: 1104, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(457); wait(0.5)"}
+  - select_topic: {match_label: "Ironwood"}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [121103, 121104, 121105, 121106, 121107]}
+  - lua_event:
+      world_common: true
+      source: |
+        for n = 3, 7 do
+          assert(Kore.cradleState(n) == "sapling", "a sapling in Cradle " .. n .. ": " .. tostring(Kore.cradleState(n)))
+        end
+  # Type bed 2 by the Apiary halt (event 458): the Comb Queen's type seed.
+  - set_pose: {map: kr_firstleaf.odm, x: 16512, y: 22528, z: 1280, yaw: 3.1416, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Kore.typeBed(2, 458, 1), "the Queen type seed planted in type bed 2")
+        assert(Kore.typeBedState(2) == "growing", "the type tree grows")
+  # The doors into D05 and D06 (lane O's door walls, `into` their entrance:from_firstleaf).
+  - set_pose: {map: kr_firstleaf.odm, x: 19456, y: 23552, z: 1312, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(451); wait(0.5)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "OK"}}
+  - select_topic: {match_label: "OK"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: kr_d05.blv}
+  - set_pose: {map: kr_firstleaf.odm, x: 0, y: 7680, z: 2496, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(452); wait(0.5)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: "OK"}}
+  - select_topic: {match_label: "OK"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: kr_d06.blv}

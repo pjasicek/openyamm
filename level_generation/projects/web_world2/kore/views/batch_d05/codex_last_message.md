@@ -1,0 +1,3 @@
+Generated all four D05 Apiary views with the built-in image tool and verified each saved file as a 1536×1024 PNG. [DONE.md](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/views/batch_d05/DONE.md) links to each image and records its subject. All four were kept on the first pass.
+
+In the Royal Cell view, the entrance frames the foreground, but the gate is only partly visible.

@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit image 1 in place as a precisely registered texture atlas. Lock the alpha of the entire guide. Preserve all its spacing, empty space, scale, jagged low-poly silhouette and orientation exactly. Canvas 1536x2048 (3:4), 3 columns x 4 rows of equal square cells. Centers x=256,768,1280 and y=256,768,1280,1792. Rows 1,3 show right-pointing side view, left-pointing side view, round blunt end. Rows 2,4 show round pointed end head-on, right-pointing top view, empty. Only change the RGB of grey pixels. Top half: unlit game base color of golden amber Aim-grain with fine elongated facets, ivory and worn gold-brass filigree band around blunt end, tiny turquoise studs. Match master image 2 for facet, engraving, scroll and inner swirl shapes and moss in crevices, pale green leaf and pink-cream petal details; match image 3 for colors (ignore magenta). Detail stays on the supplied 3D geometry. No hot highlights, directional light, shadows, AO, reflections, halos, outlines, ground or text. Bottom half: same five silhouettes again aligned vertically with painted views, replace colors with exact categorical material ID flat fills. Amber gemstone body and turquoise studs opaque pure BLACK #000000, matte nonmetal including bone ivory and botanical details pure YELLOW #FFFF00, metallic filigree and brass pure RED #FF0000. Every internal pixel exactly one of those three RGBs. Flat unshaded, untextured, no outlines or antialiased color blends. Actual transparent background and gaps, including both empty cells. No labels or layout marks. Corrective pass: trace the original alpha boundary precisely. No fringe, dust or scattered specks around any shape. Preserve polygonal ends and all margins. Render the lower material map like a digital indexed-color segmentation image with solid bucket fills, perfectly uniform colors all the way up to each region boundary.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "30202a875b79e5b48a23dd92500cb07d1fc242e16432b5f38e47f33128b18c94"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "078f42c50a6ae49bd0a9f913ee51c9ab059237f2d2c95a24e6ee2d02ef7fd598"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "49b4637cc5f8200de5c0a8d7425568cc59c69df8ecb6ef074c343283c65e94ef"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24657-a89f-7931-951c-5e51127f37e5/exec-3d0aea2c-49c1-45fe-86ea-7ba1986f4c0b.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

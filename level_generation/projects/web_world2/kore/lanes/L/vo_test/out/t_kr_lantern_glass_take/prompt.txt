@@ -1,0 +1,12 @@
+The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+
+kind: tts
+loop: false
+variants: 2
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: The Pale Lady is dead. She was the first of her kind, and the pattern for every
+  one since.

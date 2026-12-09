@@ -1,0 +1,27 @@
+{
+  "prompt": "Use the attached 3:4 guide as the actual image to recolor in place. Canvas width 1536 height 2048, cells square. Preserve the existing alpha channel precisely including all holes and the open space between the two sticks. Every existing transparent pixel stays transparent. First 2 rows: paint the five grey objects with warm reddish brown natural wood grain and ochre twisted rope and wrapped collars, flat unlit game albedo. Last 2 rows: color every wood pixel exact flat yellow #FFFF00, every rope or wrap pixel flat blue #0000FF. Solid two-color region fill, no spill or speckles. Keep each object's exact shape, scale, placement, direction, top and bottom padding. Three columns FOUR rows. No added details outside guide, lighting, text or outlines. Export whole 3:4 atlas.",
+  "initial_prompt": "Edit the first image as a locked alpha stencil. Output that entire 1536x2048 transparent orthographic atlas. Copy its exact framing, every outline and hole pixel for pixel. Upper half: color only existing grey pixels with unlit warm brown longitudinal wood grain on both sticks, end grain on ends, ochre twisted fiber on rope and wraps matching reference images 2 and 3. No highlights, shadows, outline or text. Lower half: identical views exactly 1024 pixels lower, flat binary material IDs only, wood pure #FFFF00, rope and wraps pure #0000FF. Preserve generous transparent space: column centers 256,768,1280; rows centered at y256,768,1280,1792. Three narrow horizontal figures across row one and row three; rows two and four have one narrow horizontal side view left and one upright splayed full item center, absolutely empty right cell. Preserve the reference guide's angles, scale, linear ends and polygonal arch. Never enlarge objects to fill empty space.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "ee514c01800d21fd9e3ce788d90aa287d7ccf20d531d72f847a773e54e887ba7"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "fe2f5bced0faf8a30bd4e0a1c57b510f5cba6a442672d25cd36487da9a4d18bf"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "7271ff7917d190b0d2da805c6fdc1d94bf5db1927032075db783cb81547898cf"
+    }
+  ],
+  "corrective_inputs": [
+    "paint_mask_guide.png"
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a4-758d-7813-af45-e37b99f6565f/exec-bdf73e1a-0925-41e4-8cad-ae2feab66548.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

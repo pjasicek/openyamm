@@ -39,3 +39,13 @@ x12368:   # Speed Doll: Meshy's shard hair becomes a cap (stand_meshy.py), paint
     painted as thick yarn strands), a cream felt face, a green felt tunic with a thin brown belt, cream felt arms and
     legs, brown felt boots with little white felt wings
 x12628: {settle_limit: 45}   # Frostbound Helmet: lies back on its fur rather than standing on the veil's point and tassels
+# Second delivery (D-247 Q8)
+x12772: {guard_span: [148, 168]}   # Veteran Wakazashi: its openwork guard's rows read as narrow runs; built as a slab
+# Cloaks whose first Smart Topology (the contributor's front painting) came out as a hollow turban ring: retried from
+# a Codex master of the folded stack seen from above (meshy_masters.py cloak), job _st_v2.
+x12732: {meshy_job: x12732_st_v2}   # Ferryman's Cape
+x12733: {meshy_job: x12733_st_v2}   # Fairywood Veil
+x12735: {meshy_job: x12735_st_v2}   # Ashen Mantle
+x12802: {meshy_job: x12802_st_v2}   # Glamour
+x12803: {meshy_job: x12803_st_v2}   # Hexweave
+x12812: {drop_inside: [[0.96, 5.57, 2.29, 4.0]]}   # Panacea: Meshy left one orange stone lying in the finger hole

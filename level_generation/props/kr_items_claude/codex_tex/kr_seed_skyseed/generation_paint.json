@@ -1,0 +1,23 @@
+{
+  "prompt": "# Skyseed: paint + material mask view atlas\n\nScope: image generation only. Write ONLY into `level_generation/props/kr_items_claude/codex_tex/kr_seed_skyseed/`. Do not edit any other file, do not run builds.\n\nInputs (attached):\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Skyseed: a blue egg-shaped seed lying on its side with two long translucent pale blue-white wings like a maple key fanning from one end, an ivory-gold leafy filigree collar at the wing root and a smaller one at the tip, small turquoise studs. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Skyseed: a blue egg-shaped seed lying on its side with two long translucent pale blue-white wings like a maple key fanning from one end, an ivory-gold leafy filigree collar at the wing root and a smaller one at the tip, small turquoise studs\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n\nUse paint_mask_guide.png as the locked RGBA edit target. Preserve its generous blank margins. Side-on wings are hair-thin and nearly superimposed; only top view shows two broad leaves. Paint straight into existing pixels.\nCorrect the silhouette fringes: copy the guide's alpha channel verbatim, zero alpha even immediately outside the exact contour. Crisp opaque flat mask regions with only three exact RGB values, absolutely no speckles, soft edges, outlines or color gradients. Use full 3:4 canvas.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "f200d9ef32812770bcda65a42e14522ec5864c8779ca0aa371a8357e90e09e07"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "a0116dd792bfbe2caec719c0862b4072c020fb4fc7e06e04ed2b377778df7622"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "eaa8297713dcd30b30042f45719c7cb17b14011b398f6096b76cb3764d9d53d4"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24657-a8d7-7b42-bdd5-cef3b53cec81/exec-2e9a1cd9-4184-4497-98d6-81f7a0be6ffd.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

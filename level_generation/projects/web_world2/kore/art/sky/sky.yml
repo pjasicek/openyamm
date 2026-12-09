@@ -1,0 +1,251 @@
+# Kore's sky presets and themes, written by level_generation/projects/web_world2/kore/art/tools/kr_sky.py write:
+# do not edit by hand. Installs as worlds/kore/rendering/sky/sky.yml (lane W's build adds the `maps` section
+# from outdoor.yml). Schema: level_generation/lighting/SKY_RENDERING.md; colours linear RGB. The held presets
+# have one key (every value constant: the sky keeps its hour before W-1 holds the clock); the lamp never
+# moves. Each theme pins its own preset, so a map entry needs only {theme: <name>}.
+version: 1
+aliases: {kr_rind: kr_rind, kr_first_morning: kr_first_morning, kr_last_afternoon: kr_last_afternoon, kr_first_crown: kr_first_crown,
+  kr_last_cab: kr_last_cab, kr_sun_rail: kr_sun_rail, kr_midsummer: kr_midsummer, kr_first_summer: kr_first_summer, kr_last_winter: kr_last_winter}
+presets:
+  kr_rind:
+    inherits: base
+    keys:
+    - time: 00:00
+      zenith: &id001 [0.0006, 0.0008, 0.0013]
+      horizon: &id002 [0.002, 0.0026, 0.0036]
+      horizon_exponent: 5.0
+      fog: &id003 [0.01, 0.013, 0.016]
+      sun_glow: [0, 0, 0]
+      sun_glow_exponent: 6.0
+      sun_glow_strength: 0.0
+      sun_disc: [0, 0, 0]
+      sun_disc_visibility: 0.0
+      cloud_lit: [0.32, 2.9, 1.15]
+      cloud_shadow: [0.5, 0.17, 0.87]
+      ambient_tint: [0.78, 0.88, 1.0]
+      water_sun: [0.2, 0.3, 0.35]
+      water_sky: [0.02, 0.03, 0.04]
+      stars: 1.0
+      moon_visibility: 0.0
+      aerial_haze: 0.2
+    below_horizon: sky
+    horizon_ring: {texture: worlds/kore/rendering/sky/kr_ring_aurora, opacity: 1.0, height: 0.82}
+    stars: {texture: worlds/kore/rendering/sky/kr_rind_stars, density: 0.85, brightness: 1.4, pole_elevation_deg: 70}
+    clouds: []
+  kr_first_morning:
+    inherits: base
+    keys:
+    - time: 08:30
+      zenith: [0.2, 0.33, 0.55]
+      horizon: [0.42, 0.53, 0.66]
+      horizon_exponent: 3.0
+      fog: [0.45, 0.54, 0.64]
+      sun_glow: [1.0, 0.88, 0.66]
+      sun_glow_exponent: 8.0
+      sun_glow_strength: 0.22
+      sun_disc: [1.0, 0.95, 0.82]
+      sun_disc_visibility: 1.0
+      cloud_lit: [0.7, 0.67, 0.58]
+      cloud_shadow: [0.13, 0.22, 0.4]
+      ambient_tint: [1.0, 0.99, 0.95]
+      water_sun: [1.0, 0.92, 0.78]
+      water_sky: [0.3, 0.42, 0.56]
+      stars: 0.0
+      moon_visibility: 0.0
+      aerial_haze: 0.2
+    sun_disc_degrees: 2.4
+    sun_direction: [0.766044, 0.0, 0.642788]
+    horizon_ring: {texture: worlds/kore/rendering/sky/kr_ring_ribs, opacity: 0.95, height: 0.97}
+    clouds:
+    - {texture: worlds/kore/rendering/sky/kr_sky_seams, mode: color, scale: 0.8, speed: 0.0, direction_deg: 0, coverage: 1.0,
+      softness: 0.5, opacity: 1.0, curvature: 0.3}
+  kr_last_afternoon:
+    inherits: base
+    keys:
+    - time: '17:00'
+      zenith: [0.66, 0.34, 0.17]
+      horizon: [0.78, 0.46, 0.25]
+      horizon_exponent: 3.0
+      fog: [0.72, 0.46, 0.28]
+      sun_glow: [1.0, 0.7, 0.36]
+      sun_glow_exponent: 6.0
+      sun_glow_strength: 0.4
+      sun_disc: [1.0, 0.86, 0.6]
+      sun_disc_visibility: 1.0
+      cloud_lit: [0.95, 0.76, 0.54]
+      cloud_shadow: [0.62, 0.36, 0.2]
+      ambient_tint: [1.0, 0.92, 0.82]
+      water_sun: [1.0, 0.78, 0.5]
+      water_sky: [0.4, 0.28, 0.2]
+      stars: 0.0
+      moon_visibility: 0.0
+      aerial_haze: 0.25
+    sun_disc_degrees: 2.4
+    sun_direction: [-0.866025, 0.0, 0.5]
+    horizon_ring: {texture: worlds/kore/rendering/sky/kr_ring_ribs_w, opacity: 0.95, height: 0.97}
+    clouds:
+    - {texture: worlds/kore/rendering/sky/kr_sky_seams, mode: color, scale: 0.8, speed: 0.0, direction_deg: 0, coverage: 1.0,
+      softness: 0.5, opacity: 1.0, curvature: 0.3}
+  kr_first_crown:
+    inherits: kr_first_morning
+    sun_direction: [0.997564, 0.0, 0.069756]
+  kr_last_cab:
+    inherits: kr_last_afternoon
+    sun_direction: [0.866025, 0.0, 0.5]
+  kr_sun_rail:
+    inherits: kr_rind
+    keys:
+    - time: '12:00'
+      zenith: *id001
+      horizon: *id002
+      horizon_exponent: 5.0
+      fog: *id003
+      sun_glow: [1.0, 0.86, 0.6]
+      sun_glow_exponent: 10.0
+      sun_glow_strength: 0.3
+      sun_disc: [1.0, 0.95, 0.82]
+      sun_disc_visibility: 1.0
+      cloud_lit: [0.02, 0.025, 0.03]
+      cloud_shadow: [0.005, 0.006, 0.008]
+      ambient_tint: [1.0, 0.97, 0.9]
+      water_sun: [1.0, 0.92, 0.78]
+      water_sky: [0.02, 0.03, 0.04]
+      stars: 1.0
+      moon_visibility: 0.0
+      aerial_haze: 0.2
+    sun_disc_degrees: 2.4
+    sun_direction: [0.965926, 0.0, 0.258819]
+    horizon_ring: {opacity: 0.0}
+  kr_midsummer:
+    inherits: kr_rind
+    horizon_ring: {opacity: 0.0}
+  kr_first_summer:
+    inherits: base
+    sun_disc_degrees: 2.4
+    keys:
+    - time: 02:00
+      zenith: &id004 [0.003, 0.012, 0.034]
+      horizon: &id005 [0.008, 0.03, 0.078]
+      fog: &id006 [0.008, 0.022, 0.05]
+    - time: 04:40
+      zenith: [0.008, 0.018, 0.052]
+      horizon: [0.07, 0.07, 0.12]
+      fog: [0.06, 0.055, 0.07]
+    - time: 05:20
+      zenith: [0.05, 0.08, 0.2]
+      horizon: [0.75, 0.42, 0.25]
+      fog: [0.4, 0.3, 0.28]
+    - time: 06:15
+      zenith: [0.1, 0.2, 0.45]
+      horizon: [0.7, 0.62, 0.55]
+      fog: [0.55, 0.53, 0.52]
+    - time: '12:00'
+      zenith: [0.1, 0.25, 0.62]
+      horizon: [0.55, 0.68, 0.85]
+      fog: [0.56, 0.6, 0.66]
+    - time: '17:30'
+      zenith: [0.09, 0.22, 0.55]
+      horizon: [0.6, 0.66, 0.78]
+      fog: [0.56, 0.58, 0.62]
+    - time: '19:50'
+      zenith: [0.07, 0.14, 0.36]
+      horizon: [0.85, 0.62, 0.4]
+      fog: [0.55, 0.45, 0.4]
+    - time: '20:35'
+      zenith: [0.04, 0.06, 0.18]
+      horizon: [0.8, 0.36, 0.18]
+      fog: [0.42, 0.28, 0.26]
+    - time: '21:10'
+      zenith: [0.008, 0.02, 0.06]
+      horizon: [0.2, 0.1, 0.12]
+      fog: [0.1, 0.08, 0.1]
+    - time: '22:00'
+      zenith: *id004
+      horizon: *id005
+      fog: *id006
+    moon_texture: worlds/kore/rendering/sky/kr_moon_skylight
+    moon_disc_degrees: 9.0
+    stars: {texture: worlds/kore/rendering/sky/kr_night_ice, density: 0.85, brightness: 1.0, pole_elevation_deg: 55.0}
+    horizon_ring: {texture: worlds/kore/rendering/sky/kr_ring_ribs_free, opacity: 0.95, height: 0.97}
+    clouds:
+    - {texture: worlds/kore/rendering/sky/kr_sky_seams, mode: color, scale: 0.8, speed: 0.0, direction_deg: 0, coverage: 1.0,
+      softness: 0.5, opacity: 1.0, curvature: 0.3}
+  kr_last_winter:
+    inherits: base
+    sun_disc_degrees: 2.4
+    keys:
+    - time: 02:00
+      zenith: &id007 [0.003, 0.012, 0.034]
+      horizon: &id008 [0.008, 0.03, 0.078]
+      fog: &id009 [0.008, 0.022, 0.05]
+    - time: 04:40
+      zenith: [0.008, 0.018, 0.052]
+      horizon: [0.07, 0.07, 0.12]
+      fog: [0.06, 0.055, 0.07]
+    - time: 05:20
+      zenith: [0.05, 0.08, 0.2]
+      horizon: [0.75, 0.42, 0.25]
+      fog: [0.4, 0.3, 0.28]
+    - time: 06:15
+      zenith: [0.1, 0.2, 0.45]
+      horizon: [0.7, 0.62, 0.55]
+      fog: [0.55, 0.53, 0.52]
+    - time: '12:00'
+      zenith: [0.1, 0.25, 0.62]
+      horizon: [0.55, 0.68, 0.85]
+      fog: [0.56, 0.6, 0.66]
+    - time: '17:30'
+      zenith: [0.09, 0.22, 0.55]
+      horizon: [0.6, 0.66, 0.78]
+      fog: [0.56, 0.58, 0.62]
+    - time: '19:50'
+      zenith: [0.07, 0.14, 0.36]
+      horizon: [0.85, 0.62, 0.4]
+      fog: [0.55, 0.45, 0.4]
+    - time: '20:35'
+      zenith: [0.04, 0.06, 0.18]
+      horizon: [0.8, 0.36, 0.18]
+      fog: [0.42, 0.28, 0.26]
+    - time: '21:10'
+      zenith: [0.008, 0.02, 0.06]
+      horizon: [0.2, 0.1, 0.12]
+      fog: [0.1, 0.08, 0.1]
+    - time: '22:00'
+      zenith: *id007
+      horizon: *id008
+      fog: *id009
+    moon_texture: worlds/kore/rendering/sky/kr_moon_skylight
+    moon_disc_degrees: 9.0
+    stars: {texture: worlds/kore/rendering/sky/kr_night_ice, density: 0.85, brightness: 1.0, pole_elevation_deg: 55.0}
+    horizon_ring: {texture: worlds/kore/rendering/sky/kr_ring_ribs_free, opacity: 0.95, height: 0.97}
+    clouds:
+    - {texture: worlds/kore/rendering/sky/kr_sky_seams, mode: color, scale: 0.8, speed: 0.0, direction_deg: 0, coverage: 1.0,
+      softness: 0.5, opacity: 1.0, curvature: 0.3}
+themes:
+  kr_rind:
+    preset: kr_rind
+    stars: 1.3
+    rim_glow:
+      direction_deg: 0
+      width_deg: 110
+      height_deg: 9
+      below_deg: 3
+      color: [0.015, 0.11, 0.05]
+      day: 1.0
+      night: 1.0
+  kr_first_morning: {preset: kr_first_morning}
+  kr_last_afternoon: {preset: kr_last_afternoon}
+  kr_first_crown: {preset: kr_first_crown}
+  kr_last_cab: {preset: kr_last_cab}
+  kr_sun_rail: {preset: kr_sun_rail}
+  kr_midsummer: {preset: kr_midsummer, stars: 1.3}
+  kr_first_summer:
+    preset: kr_first_summer
+    sky_tint: [0.85, 0.95, 1.08]
+    saturation: 1.05
+  kr_last_winter:
+    preset: kr_last_winter
+    sky_tint: [1.0, 1.0, 1.05]
+    sun_tint: [0.95, 0.97, 1.05]
+    saturation: 0.6
+    haze: 0.15

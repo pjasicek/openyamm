@@ -1,0 +1,13 @@
+# A solo run: the same plate and studs round the minimap; its buffs stay in the unit frame's rows and its movement
+# indicators beside the frame (no medallions).
+output_dir: captures
+exit: true
+steps:
+  - wait: 2
+  - pointer_move: [800, 450]
+  - console: lua evt.ApplyPartyBuff([[TorchLight]], 7200) evt.ApplyPartyBuff([[Fly]], 3600) evt.ApplyPartyBuff([[Shield]], 7200)
+  - wait: 1.2
+  - capture: solo_buffs
+  - pointer_move: [1535, 56]
+  - wait: 0.4
+  - capture: solo_hover_books

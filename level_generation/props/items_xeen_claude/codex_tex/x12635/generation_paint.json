@@ -1,0 +1,23 @@
+{
+  "prompt": "Precisely recolor the first attached image, paint_mask_guide.png, retaining its alpha stencil and geometry pixel for pixel. Transparent 1536x2048 3:4 sheet, three columns by four rows of 512px square cells. First row FRONT (two boots), BACK (two boots), LEFT (single side profile pointing right). Second row RIGHT (single profile pointing left), TOP (two boots from above), empty. Third and fourth rows exactly duplicate that layout with flat material IDs. Preserve object position, scale, silhouette, geometry, holes and all transparent space. Do not redraw or rearrange the model. Rows 1-2 only: paint unlit diffuse base color following design_reference.png (second image) details and icon_x8.png (third image) palette. Amberbark Boots: brown leather, dark leather soles, twisted bark vines, overlapping orange and gold autumn leaves with veins, small green-gold leaves, amber studs, brass hardware. Match facets, engravings and swirls to corresponding geometry. No directional lighting, highlight, shadow, AO, reflection, glow, outline or text. Rows 3-4 are strict categorical masks: pure red #FF0000 for metal including buckles and settings; pure green #00FF00 for leather, soles, straps, padding, hide and fur; pure blue #0000FF for actual cloth, lining fabric, cords or hair; pure yellow #FFFF00 for matte nonmetal solids including bark vines, leaves and amber. Each interior pixel exactly one allowed RGB triplet. Absolutely flat, no shading, outlines, grain, or antialiased color blends in masks. All surrounding space, gaps, and last cells in rows 2 and 4 transparent. Return only the full painted and masked sheet.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "b5d542e1cfa12a6e310d79aca1f69779fdf5fae6f9ba9e394688f7b77b480ad4"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9686b207dbf09517198198fad018e49256ae428139feb17441a383ee16d8b261"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "f2eaaac5f0ef18813f307844a47ee2ce659d0bc94d4fba120ae51701f46eead3"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25796-c15a-7152-a7b6-e4b20255d29b/exec-4c81f1e1-b573-42ac-93f1-d72dc78976ab.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

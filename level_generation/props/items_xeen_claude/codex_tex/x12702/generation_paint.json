@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as an immutable alpha stencil. Use design_reference.png as material/detail reference and icon_x8.png as colour reference. Return one transparent 1536x2048 (3:4) PNG. Keep exact original scale, positions, every outline and gap, and all transparent margins. Three columns, FOUR rows of 512px square cells. Rows 1-2: FRONT BACK LEFT / RIGHT TOP empty. Paint only the grey surfaces with unlit base colour: one pink-red leather Coralweave Gauntlet with branching red-orange coral, braided cords and a white pearl at the cuff. Facets, engravings, scrollwork and inner swirls follow reference scaled to each view. No lighting, shadows, AO, highlights, reflections, glow, text, ground or outlines. Rows 3-4 are the exact duplicate silhouettes from the same guide, with corresponding materials filled using flat pure ID colours only: metal #FF0000, leather and fur #00FF00, cloth/linings/cords/hair #0000FF, gemstones/crystal/glass/pearl/enamel #000000 (include precious coral here). No texture, shading or blended pixels inside masks. Keep both empty cells and all original negative space fully transparent. Never redraw, enlarge, reposition or redesign any view. Correction: pin the guide to the entire portrait canvas corner to corner. Copy its alpha including all outer margins. The bottom top-view cuff must end at y=2015/2048, leaving a clear bottom margin. Use identical crisp contours for both repetitions. Cuff pearl and knuckle pearls must be solid opaque BLACK in masks; only their narrow metal settings are red. No stray mask speckles.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "47b7764f04f7af755df4c8c891636bdc43f395af8b6f40addd54f2439c0011ba"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "7156c31a2b6af2fae3a88a9d89c2b800b91cf3c4f3ce5125f8636a9ca77599d0"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "aab6bf554705079d389ab759e09b468a54c0e0df00d4cee8348c2401fe902516"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579b-be8b-7a71-9c13-29245bab73d1/exec-3a49af13-a7c7-4325-8b8a-967e5f50a9c2.png",
+  "output": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12702/paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

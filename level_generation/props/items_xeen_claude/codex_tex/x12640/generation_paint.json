@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png in place. Treat its alpha as a locked stencil. Return one transparent 1536x2048 (3:4) PNG. Preserve each object's exact outline, scale, tilt, position, gaps and orthographic view. Three columns and four rows of 512px square cells. Row 1 FRONT BACK LEFT, row 2 RIGHT TOP empty. Repeat those exact positions and silhouettes for rows 3 and 4. In top two rows only, paint the existing surfaces with unlit base color of the Veteran's Helmet, following design_reference.png for battered grey steel, warm weathering, rows of visor breathing holes, dents, facets, seams, rivets and riveted neck guard; icon_x8.png is the color reference, ignore magenta. Keep back solid. No lighting, cast shadows, AO, hot highlights, reflections, glow, ground, outlines or text. In bottom two rows give each part a single exact RGB material ID. Every metal surface including rivets is pure #FF0000. Only where actually present use pure #00FF00 for leather/fur, #0000FF cloth/hair, #000000 gems/glass/enamel, #FFFF00 matte nonmetal solids. Perfectly flat interior colors with no shading, texture, contours or color blends. Keep all original transparent pixels transparent, including the two empty cells. Do not recenter or draw new silhouettes.\nCorrection: Canvas width must be exactly three quarters of its height. SQUARE cells. Use the complete first reference image as the base canvas, keeping ALL its margins. Do not pack the views tighter. The lower five views must be simply their alpha silhouette filled uniformly solid pure #FF0000. Do not draw any details on these red shapes. Zero red haze around them.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "99e9209e82fc0285b8e170ef4a606d029ddc7c7b21656f480ab24c1d6eea2338"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "43fb4121f397993336419b4386a35695e7f27097afb10d50444a871337c89788"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "bb4251403049b72037472d467015626cea426e54548c58dfc2bfc371324d47e4"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25798-9c57-7bf2-be0c-d3b8397bb4fc/exec-82e2ddde-ed9b-46df-a5cf-a99176afc600.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

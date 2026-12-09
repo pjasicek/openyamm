@@ -1,0 +1,14 @@
+Hesper project: lanes VO, DT, BZ and GX, tests/deco_clearance.py, the Lantern's voice sources
+
+The Hesper project's sources of the follow-up lanes (level_generation/projects/hesper_hive):
+- the map generators (gen.py, wings.py, objects.yml, wiring.yml of D01-D14 and Kreegfall), the world's Lua, tables
+  and build_world.py, DECISIONS H-112 and H-113, MAP_OWNERS.md, SPENDING.md (VO's 195 takes);
+- lanes/VO (the script, its drafts and votes, the inventory and tools) and level_generation/sounds/hh_vo (jobs,
+  picks and the ledger; hh_slice1's and hh_map2's Lantern jobs retired);
+- lanes/BZ (audit, before/after records, checks) and tests/deco_clearance.py, run by lanes/ES/hesper_suite.sh;
+- tests/dt_d13_balconies.yml and tests/vo_lantern_lines.yml; the campaign routes and the slice route follow the new
+  maps; lanes/HR/commits/RELEASE_READY.md (how the Hesper release was committed);
+- level_generation/.gitignore: lane HR's re-include lines kept and update_gitignore.py's list refreshed (two BZ
+  records over 256 KB).
+
+Changelog: none

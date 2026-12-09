@@ -1,0 +1,3 @@
+Generated all three images with the built-in image tool and verified each saved PNG is **1536 × 1024**. The [batch index](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/proposals/cataclysm/art/batch_b/done.md) links each file and describes what it shows.
+
+The bestiary’s Destroyer appears closer to three times the scale post’s height than the requested two. Scale was outside the brief’s permitted reasons for regeneration, so I kept the first pass.

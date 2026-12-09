@@ -1,0 +1,23 @@
+{
+  "prompt": "Precisely edit input 1 paint_mask_guide.png as a locked alpha stencil. Input 2 design_reference.png supplies detail/materials, input 3 icon_x8.png supplies colours. Return one transparent 1536x2048 (3:4) PNG. Preserve canvas, every position, scale, silhouette, opening and all margins pixel-for-pixel. Three columns \u00d7 four rows of 512-square cells. Row 1 FRONT BACK LEFT, row 2 RIGHT TOP empty, row 3 FRONT BACK LEFT, row 4 RIGHT TOP empty. The small narrow belts must remain thin and straight in elevation, the top is a thin elliptical ring with transparent interior. Paint existing grey pixels only. Rows 1\u20132 unlit albedo of Vine Girdle, ivory-gold rails on a belt loop, woven green vine with pink leaves between rails, gold star front buckle with small turquoise studs and a small cream flower. Kore's living garden: matte bone-ivory, worn gold-brass filigree, moss in crevices, pale green leaves, pink-cream petals, matte bark. Scale engravings, facets, scrollwork and inner swirls to the existing forms. No lighting, shadows, AO, hot highlights, reflections, outlines, halos, sparkles, aura, ground or text. Rows 3\u20134 are the exact corresponding material ID segmentation of rows 1\u20132; solid pure #FFFF00 every matte nonmetal including bone, bark, foliage, flowers; solid #FF0000 all metal including gold/brass; opaque #000000 all gems including turquoise and any glass, pearl, enamel; #0000FF only cloth and hair if present. No shading, gradients, texture, outlines or antialiased colour blends inside the ID shapes. Every silhouette pixel gets one material, all exterior and gaps transparent. Keep both empty cells fully transparent. Do not redraw, enlarge, reposition or redesign any silhouette. Correction: maintain perfectly clean transparent negative space. In particular both elliptical rings must be completely hollow, with zero colored pixels in their holes. No speckles, halos, edge bleed or debris. Trace the original alpha exactly. Make the ID mask a hard edged graphic of solid primary colours, with black gem disks and red metal settings.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "432ec02c33d0990ba86e98a8b773524cf953f3e4e0bd2b0cbce863c2c4f91d21"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "8fddeaf669acd621f746c5fcd0d9d78f7e1bf0db86c6477faea67a7394e87eed"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "f2f5dc089af0f6fc4ad89e6048b65aa57edab8ab139689401eb39e9b04fcee41"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2466e-7f2f-78d1-bf0f-3cac6855713d/exec-5baabbb3-7505-41e3-bbe4-0add9c39fe62.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

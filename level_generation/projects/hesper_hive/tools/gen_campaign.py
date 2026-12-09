@@ -334,6 +334,25 @@ def map2():
     return out
 
 
+def way_home():
+    """Kore's lane W, task 0.4 (K-22): home without a spell from the lit Creep beacon (its box, New Sorpigal's button);
+    the ending's camp pose then brings the party back to the Gate Mesa. tests/kw_home.yml tests the gate ring, the
+    refusals and the once-lines."""
+    return [note('The way home without a spell (K-22): the lit Creep beacon\'s box sends the party to New Sorpigal; '
+                 'the camp pose below brings it back to the Gate Mesa'),
+            {'set_pose': {'map': KREEGFALL, 'x': 13312, 'y': 6758, 'z': 936, 'yaw': 1.5708, 'pitch': -0.12}},
+            {'play_lua': {'source': 'clear_hostiles(2500)'}},
+            {'advance_runtime': {'seconds': 1}},
+            {'set_pose': {'map': KREEGFALL, 'x': 13312, 'y': 6758, 'z': 936, 'yaw': 1.5708, 'pitch': -0.12}},
+            {'advance_runtime': {'seconds': 0.4}},
+            {'press_interact': {'expect': {'kind': 'event_target'}}},
+            {'advance_runtime': {'seconds': 0.5}},
+            {'assert': {'dialog': {'active': True, 'text_contains': 'Leave Hesper?'}}},
+            {'select_topic': {'match_label': 'New Sorpigal'}},
+            {'advance_runtime': {'seconds': 2, 'follow_map_move': True}},
+            {'assert': {'map': 'oute3.odm', 'follower_left': [{'npc_id': 6001}]}}]
+
+
 def home():
     slice_steps = load('tests/slice_route.yml')['steps']
     camp = next(i for i, s in enumerate(slice_steps) if kind(s) == 'set_pose'
@@ -354,6 +373,7 @@ def home():
              {'select_topic': {'match_label': 'Signal'}},
              {'assert': {'dialog': {'text_contains': 'a frozen moon'}}},
              {'press_action': {'action': 'cancel_dialog'}},
+             *way_home(),
              note('Home (tests/slice_route.yml\'s ending): camp on Gate Mesa, Town Portal\'s Web tab to Enroth, '
                   'save and load'),
              # A reward the packs had no room for waits on the cursor (MM's rule), and a held item keeps the member

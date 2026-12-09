@@ -1,0 +1,284 @@
+format_version: 1
+kind: world_decoration_sprite_frames
+package_id: hesper
+sprites:
+- sprite_id: 25002
+  sprite_name: hes_container
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25003
+  sprite_name: hes_fuel_tank
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25004
+  sprite_name: hes_gantry_segment
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25018
+  sprite_name: hes_salvage_heap
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25019
+  sprite_name: hes_resin_rib
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25025
+  sprite_name: hes_salvage_crane
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25026
+  sprite_name: hes_kreegan_outpost
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25028
+  sprite_name: hes_glass_shards_blue
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25029
+  sprite_name: hes_glass_boulder_blue
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25030
+  sprite_name: hes_relay_post
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25031
+  sprite_name: hes_baggage_cart
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25032
+  sprite_name: hes_baggage_cart_over
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25035
+  sprite_name: hes_luggage_pile
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25037
+  sprite_name: hes_fallen_plates
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25048
+  sprite_name: hes_loader_mech
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25051
+  sprite_name: hes_crate_clean
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25060
+  sprite_name: hes_light_pylon
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25068
+  sprite_name: hes_fungus_tree
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25069
+  sprite_name: hes_fungus_tree_b
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25072
+  sprite_name: hes_fungus_clump
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25076
+  sprite_name: hes_glass_tree
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25077
+  sprite_name: hes_wire_thicket
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25078
+  sprite_name: hes_ash_hoodoo
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25110
+  sprite_name: hes_vent_glow
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25128
+  sprite_name: hes_ore_crates
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25152
+  sprite_name: hes_spoil_heap
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25178
+  sprite_name: hes_cable_spool
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25181
+  sprite_name: hes_crawler_wreck
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25183
+  sprite_name: hes_spire_great
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25184
+  sprite_name: hes_spire_mid
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25185
+  sprite_name: hes_spire_cluster
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25188
+  sprite_name: hes_hive_mound
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25189
+  sprite_name: hes_egg_mound
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25197
+  sprite_name: hes_hatchery_tower
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0
+- sprite_id: 25198
+  sprite_name: hes_relay_spire
+  frames:
+  - texture_name: pending
+    frame_length_raw: 0
+    flags:
+    - First
+    scale: 1.0

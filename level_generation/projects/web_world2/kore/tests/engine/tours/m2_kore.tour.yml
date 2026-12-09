@@ -1,0 +1,52 @@
+# M-2 proof with Kore mounted (the Kore root): both planets on the chart at 1600 by 900 (page units x 1.875, page at
+# x 200). Off any planet it opens on Hesper (the first); Kore stands where Hesper's Signal II was, unnamed. A click on
+# Kore shows its unnamed panel; then named (QBit 121050: the course line to Enroth), then fallow (121060), each opened
+# again on Kore (the last chosen). Every state twice, 0.4 s apart.
+#   menu_tour.sh <label> <binary> mm6 oute3.odm m2_kore -- --assets output/kore/root
+output_dir: "@OUT@"
+exit: true
+steps:
+  - wait: 2.0
+  - console: render hud on
+  - pointer_move: [1560, 880]
+  - console: qbit set 784
+  - wait: 0.5
+  - key: Escape
+  - wait: 4.0
+  - console: townportal web
+  - wait: 1.0
+  - capture: both_hesper_a
+  - wait: 0.4
+  - capture: both_hesper_b
+  - pointer_move: [828, 609]
+  - wait: 0.4
+  - capture: hover_kore
+  - click: [828, 609]
+  - wait: 0.3
+  - pointer_move: [1560, 880]
+  - wait: 0.5
+  - capture: unnamed_a
+  - wait: 0.4
+  - capture: unnamed_b
+  - key: Escape
+  - wait: 0.5
+  - console: qbit set 121050
+  - wait: 2.0
+  - console: townportal web
+  - wait: 1.0
+  - capture: named_a
+  - wait: 0.4
+  - capture: named_b
+  - key: Escape
+  - wait: 0.5
+  - console: qbit set 121060
+  - wait: 0.5
+  - key: Escape
+  - wait: 4.0
+  - console: townportal web
+  - wait: 1.0
+  - capture: fallow_a
+  - wait: 0.4
+  - capture: fallow_b
+  - key: Escape
+  - wait: 0.5

@@ -761,7 +761,10 @@ def objects():
         {'id': 'spawn:camp_s', 'room': 'room:camp', 'at': [-1700, -450], 'slot': 2},
         {'id': 'spawn:hub', 'room': 'room:hub', 'at': [-4300, 900], 'slot': 1},
         {'id': 'spawn:warren_tunnel', 'room': 'room:warren_tunnel', 'at': [-4256, 2300], 'slot': 1},
-        {'id': 'spawn:larder', 'room': 'room:larder', 'at': [-1100, 1200], 'slot': 2},
+        # Discord 2026-12-04 (save5): the larder and midden spawns stood under the skulls' low overhang (their
+        # undersides hang 22-78 above the floor), so the whole group was placed on the point, inside the skull.
+        # Both now keep 180+ clear of every solid: a group spreads up to 64 round its point.
+        {'id': 'spawn:larder', 'room': 'room:larder', 'at': [-1376, 1088], 'slot': 2},
         {'id': 'spawn:pens', 'room': 'room:pens', 'at': [-2650, 3100], 'slot': 2},
         {'id': 'spawn:falls_descent', 'room': 'room:falls_descent', 'at': [-4256, -2400], 'slot': 3},
         {'id': 'spawn:falls_w', 'room': 'room:falls', 'at': [-5850, -3200], 'slot': 3},
@@ -769,7 +772,7 @@ def objects():
         {'id': 'spawn:falls_m', 'room': 'room:falls', 'at': [-5300, -3150], 'slot': 3},
         {'id': 'spawn:vents', 'room': 'room:vents', 'at': [-1950, -1300], 'slot': 3},
         {'id': 'spawn:vents_2', 'room': 'room:vents', 'at': [-2200, -1000], 'slot': 3},
-        {'id': 'spawn:midden', 'room': 'room:midden', 'at': [-700, -1100], 'slot': 1},
+        {'id': 'spawn:midden', 'room': 'room:midden', 'at': [-832, -768], 'slot': 1},
         {'id': 'spawn:brood_ledge', 'room': 'room:brood_ledge', 'at': [-5600, 3200], 'slot': 1},
         {'id': 'spawn:seep', 'room': 'room:seep', 'at': [-2376, -3758], 'slot': 2},
     ]

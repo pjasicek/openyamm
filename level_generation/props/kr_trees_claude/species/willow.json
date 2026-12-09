@@ -1,0 +1,166 @@
+{
+ "note": "Kore willow (River Meads and banks, 71; Lastleaf's dikes with the autumn cells, 60): MM8 tree59's Sapling skeleton under the Codex-painted card's envelope (silhouettes/willow.png, paint_silhouettes.py: a dome made entirely of hanging strands, the envelope 927 units (11.35 m) tall so that the model, cards included, stands about 960, about as wide), the upper crown in willow-leaf clumps (make_willow_atlas.py) and draped strands (crown.moss.drape) from every clump's outer side down to the card's curtain line, layered. Second version (2026-12-05 evening); the first's upper crown was maple clumps.",
+ "kind": "clump",
+ "atlas": "willow",
+ "sprite": "willow.png",
+ "height_units": 927,
+ "seed": 5501,
+ "sapling": {
+  "scale": 9.6,
+  "ratio": 0.065,
+  "baseSize": 0.3,
+  "branches": [
+   0,
+   22,
+   10,
+   6
+  ],
+  "length": [
+   1.0,
+   0.6,
+   0.35,
+   0.3
+  ],
+  "downAngle": [
+   90,
+   40,
+   40,
+   45
+  ],
+  "downAngleV": [
+   0,
+   15,
+   10,
+   10
+  ],
+  "attractUp": [
+   0,
+   0.25,
+   0.3,
+   0
+  ],
+  "curve": [
+   0,
+   30,
+   0,
+   0
+  ],
+  "shape": "2",
+  "seed": 59,
+  "segSplits": [
+   0.05,
+   0.2,
+   0.25,
+   0
+  ],
+  "splitAngle": [
+   30,
+   15,
+   15,
+   0
+  ],
+  "baseSplits": 3,
+  "splitHeight": 0.3
+ },
+ "crown": {
+  "canopy_low": 0.5,
+  "centre": 0.72,
+  "clumps": 40,
+  "inner_clumps": 4,
+  "coverage": 0.35,
+  "local": [
+   0.45,
+   0.7
+  ],
+  "moss": {
+   "strands": 800,
+   "length": [
+    1.8,
+    4.0
+   ],
+   "width": 0.7,
+   "seed": 591,
+   "tinted": true,
+   "keep": [
+    1.0,
+    0.33,
+    0.12
+   ],
+   "grow": [
+    1.0,
+    1.35,
+    2.4
+   ],
+   "value": [
+    0.95,
+    1.15
+   ],
+   "drape": {
+    "up": 0.6,
+    "end": [
+     0.38,
+     0.12
+    ],
+    "end_jitter": 0.06,
+    "spread": 0.6,
+    "depth": [
+     0.9,
+     1.0
+    ]
+   }
+  },
+  "card": [
+   0.7,
+   0.9
+  ]
+ },
+ "lod": {
+  "triangles": [
+   3000,
+   1300,
+   500
+  ],
+  "grow": [
+   1.0,
+   1.3,
+   1.6
+  ],
+  "tone": [
+   1.0,
+   1.0,
+   1.05
+  ]
+ },
+ "occlusion": {
+  "floor": 0.5,
+  "range": 0.5,
+  "power": 1.1
+ },
+ "leaves": {
+  "cells": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "target_srgb": [
+   218,
+   220,
+   92
+  ]
+ },
+ "bark": {
+  "target_srgb": [
+   150,
+   132,
+   108
+  ],
+  "budget": [
+   700,
+   460,
+   170
+  ],
+  "occlusion_floor": 0.65
+ },
+ "impostor_dilate": 1
+}

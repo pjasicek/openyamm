@@ -1,0 +1,63 @@
+# Lane W, wave 1 (baseline/combat/abilities.md section 8, placement.yml seed rules): field seeds through the kill hook
+# on the test room kr_w0.blv. The first kill of a seed family leaves its seed (certain); then a seed by chance or at
+# the floor's kill (25), never more than the cap (2) a kind in a campaign. The counts are saved globals
+# (kr_seed_kills_<kind>, kr_seed_field_<kind>): a save, a load and a refill (away past 672 days) keep them.
+id: kore.w1_seeds
+title: "Kore field seeds: first kill certain, the floor, the cap of two, across a save, a load and a refill"
+world: kore
+mode: faithful
+tags: [kore, w1]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - lua_event: {source: "evt.SetMapVar('kr_w0_marker', 1)"}
+  # 12340: KR Frost Weaver A, an aimgrain family (KoreData.seeds.rows).
+  - spawn_actor: {monster_id: 12340, x: 900, y: 0, z: 0}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, monster_ids: [12340], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(KoreData.seeds.rows[12340].kind == "aimgrain", "12340 is an aimgrain family")
+        assert(evt.GetGlobalVar("kr_seed_field_aimgrain", 0) == 1, "the first kill left its seed")
+        assert(evt.GetGlobalVar("kr_seed_kills_aimgrain", 0) == 0, "a seed restarts the kill count")
+        evt.SetGlobalVar("kr_seed_kills_aimgrain", 3)
+  - save_game: {name: w1_seeds}
+  - load_game: {name: w1_seeds}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kr_p0.blv, x: -512, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - advance_game_time: {days: 673}
+  - set_pose: {map: kr_w0.blv, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("kr_w0_marker", 0) == 0, "the map refilled (its variables reset)")
+        assert(evt.GetGlobalVar("kr_seed_kills_aimgrain", 0) == 3, "the kill count survives the refill")
+        assert(evt.GetGlobalVar("kr_seed_field_aimgrain", 0) == 1, "the seed count survives the refill")
+        -- One short of the floor's kill: the next kill reaches it (whatever the chance did meanwhile, see below).
+        evt.SetGlobalVar("kr_seed_kills_aimgrain", KoreData.seeds.rules.floor - 1)
+  - spawn_actor: {monster_id: 12340, x: 900, y: 0, z: 0}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, monster_ids: [12340], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_seed_field_aimgrain", 0) == 2, "the floor's kill left the second seed")
+  - spawn_actor: {monster_id: 12340, count: 6, x: 900, y: 0, z: 0}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, monster_ids: [12340], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_seed_field_aimgrain", 0) == 2, "never more than two a kind")
+        assert(evt.GetGlobalVar("kr_seed_kills_aimgrain", 0) == 6, "a seed restarts the count; the six still count")

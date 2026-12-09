@@ -1,0 +1,320 @@
+# Kore baseline, lane W: every environmental factor with its numbers (2026-12-04).
+#
+# The source for the tables in environment.md (`python3 tools/build_docs.py`).
+# Damage is Standard rules, per party member unless said, with the engine's damage kinds (evt.DamagePlayer: Fire,
+# Air, Water, Earth, Physical, Spirit, Mind, Body, Light, Dark). Cold is Water. Under MAW a scripted number is
+# replaced by MAW's trap damage indoors, and outdoors for every kind but Physical and Water
+# (game/rules/maw/MawCombatRules.cpp:2727), so lane C's MAW pass needs no numbers from here.
+# Seconds are real seconds; game time runs at half a game minute per second.
+# `state`: exists (data or Studio today), lua (map Lua on the 1 s timer, as Hesper's hazards), prop (a stationary
+# monster row from lane C, as Hesper's spawn pods), studio or engine (ENGINE_WORK.md), lane-c or lane-s (their rule).
+# `rule` says which Hesper number each was derived from.
+
+rules:
+  timer: "Lua timers tick once a real second at the fastest (30 game seconds, game/events/ScriptedEventTimer.cpp:17). A hazard polls the party's position with evt.GetPartyPosition: there are no zone-enter events and step events do not fire on floating decks."
+  party_near: "On the two decks every timer or trigger that asks where the party is goes through lane C's one helper, Kore.partyNear(point, radius) (ruling K-30), never through evt.GetPartyPosition directly. So the Regard, the halts' lighting, the canisters and the decks' ambushes fire for any player's party in co-op, and the co-op fix is made once, in the helper. Indoor maps use floor plates."
+  telegraph: "Every hazard that can hit for more than 40 warns for at least 2 s with a sound and something seen (evt.SpawnWorldEffect, evt.Beam, evt.SetLight or mist)."
+  daily: "A daily well refills at midnight of the game clock (evt.CurrentGameMinutes() // 1440), as Hesper's fonts. Its dry text states the hours left, since Kore's sky does not show the time (K-2)."
+  no_stack: "An until-rest drink is refused while the member still has it (a per-member day mark, as Hesper.drinkFont)."
+  save: "What must outlive a map refill is a QBit, in lane S's numbers: plugged leaks 121401 to 121408, stopped lanes 121411 to 121416, shut banks 121151 to 121172, lit halts 121131 to 121144, the Regard ended 121061, the year turned 121060. The rest are map variables and come back with the map."
+  monsters: "What a hazard does to monsters is lane C's (combat/abilities.md section 7). The Regard and a spore sac hit monsters at the party's roll; the flour blast at four times it; leaks, coolant, the Cold room, the flare, the sweep, the drum and the belts do nothing to them. A hazard's kill pays no experience and leaves the loot."
+  falls: "The engine's rule: a fall of more than 512 costs distance x (max HP / 10) / 256, so 1,024 costs 40 % of max HP (game/party/Party.cpp:3470). Every deck, bough and gantry has a parapet and unseen walls; the Skylight's glass has no drop."
+
+hazards:
+  - id: leak
+    name: Hull leaks
+    where: "The arrival map kr_rind.blv, eight: one beside the heated track, two on the Skylight court's rim, one in the Antenna Field, two in the Drift, one at the Rimeworks' foot, one in the Spill's canyon"
+    count: 8
+    does: "A crack vents warm air: every 6 s a blast 2 s long. A party within 320 is thrown 640 away and 250 up (no fall damage) and takes 20 to 40 Water. Snow falls back round it. Plug it for good by breaking the ice shelf that hangs over it."
+    numbers: {period_s: 6, warning_s: 1, radius: 320, damage: [20, 40], kind: Water, throw: 640, ice_shelf_hp: 150}
+    built: "1 s Lua poll; evt.Jump for the throw (it works indoors: game/indoor/IndoorWorldRuntime.cpp:16699); a mist volume and a snow puff for the plume. The ice shelf is an indoor destructible now (150 hit points, breakables.yml R00) that hangs over its leak from the ridge, fin or mast beside it, its underside 512 over the crack; broken, it falls into the crack, and its `on_destroyed` sets the leak's QBit, 121401 to 121408. Eight plugged complete lane S's Seal the Hull. Lane C's Ice Shelf rows are no longer needed"
+    state: lua + exists
+    rule: "Hesper's geysers (every 10 s, 2 s warning, 60 to 120 Fire within 288), at a third of the damage because the Rind is the first map"
+  - id: regard
+    name: The Regard
+    where: "Lastleaf only: the Gold Fields and the Fallow, until the Lamplighter dies (QBit 121061). Never under a windbreak row, a halt's canopy, the Combine, within 1,024 of a wall, or within four cells of a marked hunt's lair"
+    count: 1
+    does: "Every 25 to 40 s a circle 512 in radius brightens where the party stands. Three seconds later the lamp sterilises it: 120 to 240 Light to members inside, half beyond 256. Monsters in the circle take the same roll (Heliostats are immune to Light). A party that keeps moving is never hit: it runs 2,304 in the warning."
+    numbers: {every_s: [25, 40], warning_s: 3, radius: 512, damage: [120, 240], half_beyond: 256, kind: Light, shade_discs: 14}
+    built: "Hesper's storm strike loop (hesper_crown.lua), with every 'is a party in the fields, in shade, in the circle' test made through Kore.partyNear(point, radius), so each party in co-op is regarded on its own: evt.SpawnWorldEffect for the circle, evt.Beam from the lamp's bearing, a rising tone, evt.DamagePlayer, an event missile for monsters. The shade is a list of discs in the map's Lua"
+    state: lua
+    rule: "Hesper's lightning (every 20 to 45 s, 2 s warning, 150 to 300 Air within 320): larger and slower, a fifth weaker, and aimed at the party every time"
+  - id: tiller_lanes
+    name: Tiller lanes
+    where: "Lastleaf: six lanes 3 cells wide across the Gold Fields, each with one sensor post (outdoor.yml p1 to p6)"
+    count: 6
+    does: "Two Tillers to a lane cross in straight lines through anything. Break a lane's sensor post and its two Tillers park for good."
+    numbers: {lane_width_cells: 3, sensor_post_hp: 200}
+    built: "The Tiller's behaviour and damage are lane C's. The post is lane C's row Sensor Post 1 to 6 (200 health, body 50 x 360); its death sets the lane's QBit, 121411 to 121416"
+    state: lane-c + prop
+    rule: "lane C"
+  - id: coolant
+    name: Coolant
+    where: "D03: two channels in the Coolant gallery, a moat round the Pump hall's column"
+    count: 3
+    does: "Standing in it costs 15 Water every 2 s."
+    numbers: {tick_s: 2, damage: 15, kind: Water}
+    built: "Liquid faces (a water kind tinted cyan with a glow map) and a 2 s position poll"
+    state: lua
+    rule: "Hesper's dungeon ichor (10 Fire every 2 s) and tar (12 Body)"
+  - id: cold_room
+    name: The Cold room
+    where: "D03, the optional room"
+    count: 1
+    does: "12 Water every 2 s while inside. A chest at the far wall, 1,536 away: there and back is 4 s at a run, two ticks."
+    numbers: {tick_s: 2, damage: 12, kind: Water}
+    built: "2 s position poll"
+    state: lua
+    rule: "as coolant"
+  - id: honey
+    name: Honey
+    where: "D05: three channels in the Honey hall, a ring round the Royal cell"
+    count: 4
+    does: "The party wades at half speed. No damage."
+    numbers: {wade_speed: 0.5}
+    built: "A world liquid: kind tar, amber, depth shallow, wade_speed 0.5 (game/tables/LiquidTable.cpp:190). It slows the party only, not monsters, and only on indoor faces"
+    state: exists
+    rule: "the engine's own key"
+  - id: spray_mist
+    name: Spray mist
+    where: "D04, the Palm house"
+    count: 1
+    does: "Every 60 s the pipes hiss for 2 s, then mist stands to the knee for 20 s. It does no damage; lane C's mantises move and hide in it."
+    numbers: {period_s: 60, warning_s: 2, lasts_s: 20, mist_top: 96}
+    built: "atmosphere.yml mist (one layer, thinning over 96) and evt.SetMist(1, 4) / evt.SetMist(0, 4) from a timer event. It scales all the map's mist together, so the Glasshouse has mist nowhere else"
+    state: exists
+    rule: "devdocs/MIST.md"
+  - id: flour_dust
+    name: Flour dust
+    where: "D08, the Dust loft"
+    count: 1
+    does: "Flour hangs in the air. Six spark lamps hang from the roof. Break one and the room burns once: 80 to 160 Fire to every party member in the loft and four times that roll to every monster in it (lane C). Then the air is clear until the map refills. The party chooses when, or never."
+    numbers: {lamps: 6, lamp_hp: 20, damage: [80, 160], kind: Fire}
+    built: "The lamps are decoration destructibles with on_destroyed; the haze is a mist volume lifted by evt.SetMist(0); the monsters' share is lane C's event missile. The concept's trigger, any fire spell, cannot be read by a script: a lamp can be hit by any blow, arrow or spell"
+    state: exists + lua
+    rule: "Hesper's meteor (250 to 500 Fire) at a third: it hits the whole party at once and the party sets it off"
+  - id: spore_sacs
+    name: Spore sacs
+    where: "D10: twelve in the Spore hall, four in the Second warm cellar"
+    count: 16
+    does: "A sac bursts when hit: 30 to 60 Body within 384 to party and monsters, and Poisoned to members within 256. Sacs within 512 burst half a second later. The Rot's own stock and every Gardener are immune to Body (lane C): here a sac is a danger to the party, not a weapon."
+    numbers: {hp: 30, radius: 384, damage: [30, 60], kind: Body, chain: 512}
+    built: "Decoration destructibles; on_destroyed runs the burst and evt.DamageDestructible on the neighbours"
+    state: exists + lua
+    rule: "Hesper's bloat burst (30 to 90 Body)"
+  - id: veils
+    name: Mycelium veils
+    where: "D10, the Mycelium veils: five rows of three"
+    count: 15
+    does: "A veil 640 wide blocks the way and the view until it is cut (40 hit points)."
+    numbers: {hp: 40, width: 640, height: 640}
+    built: "Destructible panels, translucent"
+    state: exists
+    rule: "devdocs/INDOOR_DESTRUCTIBLES.md"
+  - id: flare
+    name: The lamp's flare
+    where: "D13: the Rail gantries and the Lamp approach"
+    count: 1
+    does: "A cycle of 20 s: 14 s dark, 3 s of rising glow, 3 s of flare. In the flare every member outside a shutter's shadow takes 40 Light a second. Seven shutters: five on the gantries 1,152 apart, two in the boss room. From shutter to shutter is 1.5 s at a run. It does nothing to monsters. It is the only flare in D13 (the Lamplighter has none of its own) and it stops for good when the Lamplighter dies (QBit 121061)."
+    numbers: {cycle_s: 20, warning_s: 3, flare_s: 3, damage_per_s: 40, kind: Light, shutters: 7, shadow: [768, 1024]}
+    built: "evt.SetLight ramps for the glow, a 1 s poll against the shadow boxes, evt.DamagePlayer"
+    state: lua
+    rule: "three seconds in the open is 120: the Regard's lower number, which this lamp also throws"
+  - id: drum
+    name: The threshing drum and the belts
+    where: "D12, once the Harvest Warden starts the engine"
+    count: 2
+    does: "Touching the turning drum costs 60 to 100 Physical a second and throws the party 256 back. A running belt carries the party 192 a second toward the drum. Before the engine starts both are still."
+    numbers: {drum_damage_per_s: [60, 100], kind: Physical, push: 256, belt_speed: 192}
+    built: "The drum is a spinning mover (Studio work W-6); movers deal no damage, so the hurt is a 1 s zone poll with evt.DamagePlayer and evt.PushParty. Belts: a scrolling texture and evt.PushParty"
+    state: studio + lua
+    rule: "Hesper's lava (a tenth of max HP a second) is harsher; this is a fixed number so that it stays a nuisance at high level"
+  - id: sweep
+    name: The mill sweep
+    where: "D08, the Mill room"
+    count: 1
+    does: "A four-arm sweep turns once in 12 s. An arm that passes through a member costs 50 to 90 Physical and pushes it 384 along. It passes over the Miller. A brake lever in each of two opposite corner bays stalls it for 20 s; a lever resets in 45 s."
+    numbers: {turn_s: 12, damage: [50, 90], kind: Physical, push: 384}
+    built: "As the drum: a spinning mover with `bodies: push` that an event can stop and start (W-6), and a zone poll by the arm's angle"
+    state: studio + lua
+    rule: "as the drum"
+  - id: breath
+    name: Running out of breath
+    where: "Wherever the party dives: the Thawed's pool on the arrival map, the Lily tank of D04, the cisterns of D09 (breakables.yml `water`)"
+    count: 8
+    does: "With the eye under water the party has 15 s of breath. After that every member loses a sixth of its maximum hit points every 2 s. Breath is whole again at once in air. No dive Kore asks for is longer than 5 s."
+    numbers: {breath_s: 15, tick_s: 2, damage: "a sixth of max HP", kind: Water}
+    built: "The engine's water volumes (game/indoor/IndoorPartyRuntime.cpp:1026). Nothing to script"
+    state: exists
+    rule: "the engine's own rule, first used in MM9's Verhoffin Ruins. The first pass's 'nobody swims' is withdrawn (K-13)"
+  - id: rising_water
+    name: Rising water
+    where: "D09, the Root siphon (ambush D09-2)"
+    count: 1
+    does: "Water rises 448 in 12 s when the party is at the siphon's low point, with 3 s of warning. Both doors stay open and 576 of air stays under the ceiling. A wheel at the high end drains it."
+    numbers: {warning_s: 3, rise: 448, seconds: 12}
+    built: "A water volume whose surface follows a door mover: the engine has it, Studio's `water` cannot write it yet (ENGINE_WORK.md W-7)"
+    state: studio
+    rule: "Verhoffin's trap rises 415 in 16 s"
+  - id: slow
+    name: Being slowed outside honey
+    where: "nowhere in this lane"
+    count: 0
+    does: "The concept slowed the party at honey taps and in the Mister's spray. The engine has no way to slow the party except indoor wading. The tap takes Speed instead (below). If lane C wants the Mister to slow, that is engine work W-5."
+    numbers: {}
+    built: "-"
+    state: engine (only if lane C asks)
+    rule: "game/party/Party.cpp:4030: movement is rules x spell x talent, with no event share"
+
+wells:
+  - id: honey_tap
+    name: Honey tap
+    where: "D05 Wax works; Firstleaf: one at each of the Apiary's three spires; Lastleaf: the Byre's yard"
+    count: 5
+    does: "The active member drinks: +30 Might, +30 Endurance and -20 Speed until rest. Once a game day for each member."
+    numbers: {might: 30, endurance: 30, speed: -20, until: rest, limit: "member, daily"}
+    built: "evt.AddStatUntilRest three times and a per-member day mark, as Hesper's Fury font. The marks are player bits 13091 to 13095, one a tap (lane S reserves 13091 to 13099)"
+    state: lua
+    rule: "Hesper's Fury (+40 to three stats, -40 to two, until rest, daily for a member). The concept's 'slowed while it lasts' is the Speed loss"
+  - id: sap_tap
+    name: Sap tap
+    where: "D06 Root gallery and Sap cistern; Firstleaf: the First Tree's foot beside Heartwood's door"
+    count: 3
+    does: "Fills the whole party's spell points. Once a game day for each tap."
+    numbers: {spell_points: full, limit: "party, daily"}
+    built: "AddValue(CurrentSpellPoints) for each member and a day mark"
+    state: lua
+    rule: "Hesper's Ember font (full HP and SP, party, daily), without the hit points. The concept's 'spell points come back faster' has no engine buff"
+  - id: dew_basin
+    name: Dew basin
+    where: "Firstleaf: Arrival Terrace, Tree halt, Lakeside halt, the Parterre's middle. Lastleaf: Terraces halt"
+    count: 5
+    does: "Cures Poisoned, Diseased and Weak for the whole party. Once a game day for each basin."
+    numbers: {cures: [Poisoned, Diseased, Weak], limit: "party, daily"}
+    built: "SubtractValue for each condition and a day mark"
+    state: lua
+    rule: "Hesper's Ember font cures Weak. The concept refilled a basin 'each morning the lamp gives', which is once before the ending: changed to the calendar's midnight"
+  - id: windfall
+    name: Windfall
+    where: "Lastleaf: twelve piles under the Russetwood's trees and in the Byre's orchard"
+    count: 12
+    does: "A click feeds the active member: 50 hit points back. One pile in five is fermented and also makes the member Drunk. A pile is back at midnight. It is a heal, not food: a rest on either deck costs no food (lane S)."
+    numbers: {heal: 50, drunk_chance: 0.2, limit: "pile, daily"}
+    built: "A decoration with two states (evt.SetSprite), AddValue(CurrentHealth), SetValue(Drunk)"
+    state: lua
+    rule: "small on purpose: a flavour heal, a twentieth of a party's pool at this level"
+
+interactables:
+  - id: handcar
+    name: Monorail handcars
+    where: "Seven halts on each deck (outdoor.yml)"
+    count: 14
+    does: "A halt is lit for good when the party first comes within 768 of its platform (QBits 121131 to 121144). A click on its handcar lists the deck's other lit halts. Choosing one moves the party there at once and costs 10 game minutes."
+    built: "A 1 s timer that asks Kore.partyNear(the platform's middle, 768) for the lighting; evt.AskChoiceWithAnswerSteps and evt.MoveToMap with no map name, as Xeen's mirrors (xeen_common.lua). Six other halts are one more than the box's five rows: lane S's S-3"
+    state: lua
+  - id: canister
+    name: Canisters
+    where: "The arrival map: fourteen in the Drift, loot canisters 6 and 7 cased in ice (150 hit points; 6 holds the Clover seed), one more on the Limb overlook and one sunk in the Thawed's pool. Firstleaf: one in an ice block at the Fall, one on the Islandback's shell, and the seed canister beside the Terrace halt's Cradle"
+    count: 19
+    does: "A canister opens when the party comes within 640. Eight in the Drift hold loot, six hold stock that has waited a thousand years. Loot canisters 2, 4, 6 and 8, counted from the west, each hold one of lane S's seeds. The Terrace's seed canister is a plain chest with an Ironwood nut and a Quickpod."
+    built: "A decoration with a lid clip (evt.PlayDecorationClip); indoors a ring of floor plates with a `step` event, outdoors a 1 s timer that asks Kore.partyNear(the canister, 640); `show_actors` or a chest event"
+    state: lua
+  - id: tubes
+    name: Specimen tubes
+    where: "D02: twelve in the Tube gallery, one in the Thaw bay"
+    count: 13
+    does: "Break the glass (40 hit points): loot in six, the specimen in five, nothing in one. The Thaw bay's cracks by itself."
+    built: "Decoration destructibles with on_destroyed"
+    state: exists
+  - id: hung
+    name: Things to shoot down
+    where: "Hung hives: eight in the Blossom Orchards, four over the dance floor of D05. Icicles: six in D01's Pressure hall, six on D03's Vane stair, six over the Thawed's pocket on the arrival map. Seed pods: eight in the Russetwood"
+    count: 38
+    does: "Hive: four pollinators that attack whatever is nearest, and 20 to 40 Physical to anything within 256 under it. Icicle: 40 to 80 Physical within 192; on the Thawed and on a Hatch Warden turret it does more (lane C). Seed pod: a Sower's pod burst and one Snap Pod rooted under it for 45 s. They hang within bow shot and out of sword reach: hives 512 over the ground, pods 448, icicles 640."
+    built: "Indoors (four hives, eighteen icicles, the arrival map's included): decoration destructibles, 60 and 40 hit points; the fall on monsters is an event missile. Outdoors (eight hives, eight pods): lane C's rows Hung Hive and Hung Seed Pod, which stay rows by ruling K-15. Lane C's outdoor Icicle row is no longer needed. A map refill brings them back"
+    state: exists (indoors), prop (outdoors)
+  - id: valves
+    name: Valves, levers and wheels
+    where: "D07 sprinkler valve; D08 two gate levers and two brake levers; D09 three cistern valves and four braziers; D12 the start lever; D13 four mirror hand wheels; D14 four pedestals and the two ring halls' case levers (lane C's exhibits)"
+    count: 23
+    does: "Each is one click with one result, stated on the status bar. None has a wrong position."
+    built: "Click events driving wiring.yml doors, lifts, movers and map variables"
+    state: exists
+  - id: smokers
+    name: Smokers
+    where: "D05, the dance floor"
+    count: 3
+    does: "Light one: the room's pollinators are not hostile for 30 s. Each smoker works again after 120 s. There is none in the Royal cell."
+    built: "A click event and a timer; lane C's group bit (evt.SetMonGroupBit)"
+    state: lua
+  - id: boss_breakables
+    name: What bosses hang on
+    where: "D02 four index lamps (400), D03 four couplings (600), D04 four orchid banks (400), D05 six wall cells (500), D06 four cable anchors (500), D11 four pillars (600; the Bull's charge breaks one, and so can the party), D12 six starter coils (300), D14 six bloom nodes (900)"
+    count: 38
+    does: "The room's rule, in lane C's bosses.md; the hit points are lane C's asks. Lane W gives each its place in dungeons.yml. A destructible takes every kind of damage alike and does not come back until the map refills."
+    built: "Destructible platforms, panels and decorations, each with the fault tag. A monster cannot break one: the Bull's charge breaks a pillar through evt.DestroyDestructible in its script"
+    state: exists + lane-c
+  - id: carpet_spots
+    name: Old Mould's carpet spots
+    where: "D10, the Glowcap cathedral: eight marked spots 1,024 apart"
+    count: 8
+    does: "Places, not things. Lane C's Mould Carpet rows grow on them, burn and grow back."
+    built: "Named points in the room for lane C's script (self:summonAt). The first pass listed eight destructible floor regions: withdrawn, because the carpet must regrow and resist blades"
+    state: lane-c
+  - id: hulks
+    name: Dead Tiller hulks
+    where: "Lastleaf, the Tiller Yard: eight in the bays round Old Share's floor"
+    count: 8
+    does: "Solid, 512 by 768 and 448 tall. Cover from a charge; a charge that ends against one leaves Old Share stuck (lane C)."
+    built: "Decoration models with their own collision. Nothing breaks them"
+    state: exists
+  - id: beacons
+    name: The gate ring and the beacon lamps
+    where: "The Rind: the gate ring on the Dock's pad. Firstleaf: a lamp beside the lift door. Lastleaf: a lamp beside the Lock halt"
+    count: 3
+    does: "A click opens lane S's way-home box. A lamp is lit when the party first reaches its deck; the gate ring always works. Each is also a Web of Worlds arrival point (outdoor.yml `arrivals`)."
+    built: "Click events and lane S's choice box"
+    state: lane-s
+  - id: props
+    name: Monster rows that stay rows
+    where: "Both decks: six sensor posts, eight hung hives, eight hung seed pods and twenty-two decanting banks"
+    count: 44
+    does: "Ruling K-15: these stay stationary monster rows with their own hit points; lane C keeps them out of MAW's map completion and safe from map-wide spells by row data. Posts and banks set a QBit and stay gone; hives and pods come back with the map. All carry the fault tag."
+    built: "Lane C's rows and RegisterMonsterKilledHook"
+    state: prop
+  - id: deck_structures
+    name: The decks' breakable structures
+    where: "Firstleaf 38 (hedge panels, glasshouse panes, a pier, an ice block, wax caps); Lastleaf 23 (silo walls, fence panels, crust plates, logs, fuel cells, a hatch)"
+    count: 61
+    does: "Outdoor destructibles to the indoor contract: hit points, a title, an event when broken, saved with the map (ENGINE_WORK.md W-9, done before slice 2 by ruling K-15). No deck is released with a monster row standing in for one."
+    built: "A `destructible` on the sketch's structure, once W-9 is in"
+    state: engine
+  - id: all_breakables
+    name: Everything else that breaks
+    where: "Every map: breakables.md"
+    count: 339
+    does: "339 things placed on seventeen maps, every one carrying the fault tag (K-25): short cuts, secrets, fight tools and ambush triggers. Nothing without a tag breaks. This file keeps only those with a rule of their own."
+    built: "breakables.yml"
+    state: exists
+  - id: drawers
+    name: The tall drawers
+    where: "D02"
+    count: 1
+    does: "A click answers 'Sealed.' at once (K-6). One line from the Lantern on entering."
+    built: "A click event"
+    state: exists
+  - id: cradles
+    name: Cradles
+    where: "One beside each of the fourteen halts (beds 1 to 14), and a type bed at five of them: the Glasshouse, Apiary and Lakeside halts on Firstleaf, the Terraces and Russetwood halts on Lastleaf (outdoor.yml)"
+    count: 19
+    does: "Lane S's rules (systems/cradles.md). The Lakeside and Russetwood type beds stand sealed until the Aviary and the Byre are built (K-5)."
+    built: "lane S"
+    state: lane-s
+
+harmless:
+  - {name: Scan bars, where: "D01 Decon vestibule", does: "Light and the ship's voice. No damage."}
+  - {name: Leachate pools, where: "Lastleaf, the Midden", does: "Dark glossy pools. Nothing."}
+  - {name: The Fall's snow, where: "Firstleaf", does: "A column of falling snow and frost grass. Nothing."}
+  - {name: Petals and leaves, where: "both decks", does: "Weather to look at. Hesper's ash has no effect either."}
+  - {name: River and lake, where: "both decks", does: "Shallow: the party wades at full speed. Nothing drowns outdoors, and nothing is dived in: outdoor maps take no water volumes."}
+  - {name: The Rind's cold, where: "the arrival map", does: "None as a map-wide hazard. The danger off the track is lane C's Rime Walkers under the ice blisters (breakables.yml R-2)."}

@@ -1,0 +1,6 @@
+game/events/EventRuntime.cpp
+game/events/ISceneEventContext.h
+game/gameplay/CorpseLootRuntime.cpp
+game/gameplay/CorpseLootRuntime.h
+tests/EventScriptingTests.cpp
+tests/MonsterLootEventRuntimeTests.cpp

@@ -1,0 +1,204 @@
+# Lane P (kore/lanes/P.md): Meshy props and the Cradle's rows, merged by Kore's build.py (lane W) into
+# worlds/kore/models/decorations.yml (numbers 5001-5999). Models installed by tools/install_model.py
+# --world kore. Origin at the bottom centre, front glTF +Z (the Cradle's lamp faces front).
+decorations: &decorations
+# --- cradle rows (cradle/binding_rows.py; trees from kr_trees_claude, bed kr_cradle_bed, arm parts) ---
+- name: kr_cradle_empty          # lamp white; triangles a level [3060]
+  model: worlds/kore/models/kr_cradle_empty.glb
+  height: 220
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Cradle (empty)', radius: 280, height: 112}
+- name: kr_cradle_sapling          # lamp cyan, pulsing; triangles a level [3787, 3347, 3225, 3064]
+  model: worlds/kore/models/kr_cradle_sapling.glb
+  height: 220
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore_water.glb]
+  idle: water
+  row: {hint: 'Cradle: growing', radius: 280, height: 112}
+- name: kr_cradle_young          # lamp cyan, pulsing; triangles a level [4996, 4045, 3475, 3064]
+  model: worlds/kore/models/kr_cradle_young.glb
+  height: 418
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Cradle: growing', radius: 280, height: 112}
+- name: kr_cradle_ripe_ironwood          # lamp gold; triangles a level [6200, 4668, 3875, 3384]
+  model: worlds/kore/models/kr_cradle_ripe_ironwood.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Ironwood tree: ripe', radius: 280, height: 112}
+- name: kr_cradle_ripe_skyseed          # lamp gold; triangles a level [6200, 4668, 3875, 3384]
+  model: worlds/kore/models/kr_cradle_ripe_skyseed.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Skyseed tree: ripe', radius: 280, height: 112}
+- name: kr_cradle_ripe_pearl          # lamp gold; triangles a level [6200, 4668, 3875, 3384]
+  model: worlds/kore/models/kr_cradle_ripe_pearl.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Pearl tree: ripe', radius: 280, height: 112}
+- name: kr_cradle_ripe_stonefruit          # lamp gold; triangles a level [6200, 4668, 3875, 3384]
+  model: worlds/kore/models/kr_cradle_ripe_stonefruit.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Stonefruit tree: ripe', radius: 280, height: 112}
+- name: kr_cradle_ripe_aimgrain          # lamp gold; triangles a level [6200, 4668, 3875, 3384]
+  model: worlds/kore/models/kr_cradle_ripe_aimgrain.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Aim-grain tree: ripe', radius: 280, height: 112}
+- name: kr_cradle_ripe_quickpod          # lamp gold; triangles a level [6200, 4668, 3875, 3384]
+  model: worlds/kore/models/kr_cradle_ripe_quickpod.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Quickpod tree: ripe', radius: 280, height: 112}
+- name: kr_cradle_ripe_clover          # lamp gold; triangles a level [6200, 4668, 3875, 3384]
+  model: worlds/kore/models/kr_cradle_ripe_clover.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Clover tree: ripe', radius: 280, height: 112}
+- name: kr_cradle_bare          # lamp green; triangles a level [5880, 4348, 3555, 3064]
+  model: worlds/kore/models/kr_cradle_bare.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'A tree of yours', radius: 280, height: 112}
+- name: kr_typebed_empty          # lamp white; triangles a level [3072]
+  model: worlds/kore/models/kr_typebed_empty.glb
+  height: 220
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Type bed (empty)', radius: 280, height: 112}
+- name: kr_typebed_growing          # lamp cyan, pulsing; triangles a level [4992, 4041, 3487, 3076]
+  model: worlds/kore/models/kr_typebed_growing.glb
+  height: 418
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Type bed: growing', radius: 280, height: 112}
+- name: kr_typebed_ripe          # lamp gold; triangles a level [6120, 4688, 3887, 3396]
+  model: worlds/kore/models/kr_typebed_ripe.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'Type tree: ripe', radius: 280, height: 112}
+- name: kr_typebed_eaten          # lamp green; triangles a level [5800, 4368, 3567, 3076]
+  model: worlds/kore/models/kr_typebed_eaten.glb
+  height: 648
+  yaw: facing
+  parts: [worlds/kore/models/kr_cradle_arm_upper.glb, worlds/kore/models/kr_cradle_arm_fore.glb]
+  row: {hint: 'A type tree', radius: 280, height: 112}
+# --- end of cradle rows ---
+# --- wave 1 names (boxes until each model is installed; kr_structures_claude/wave1.py) ---
+- name: kr_door_lamp          # model 96 x 64 x 160: lane W, revision 4: small wall lamp with a cyan lens and its own light, beside doors (the Rind's three hatches in wave 1): its back on the wall, origin at its bottom
+  model: worlds/kore/models/kr_door_lamp.glb
+  height: 160
+  yaw: facing
+  row: {hint: 'Door lamp', radius: 0, height: 160, light: {radius: 512, color: [120, 225, 255]}}
+# --- end of wave 1 names ---
+# --- wave 1 finished (hand-written by P-M: scripts/kit_rows.py; models installed over their boxes) ---
+- name: kr_canister          # Kore's chest at 1.5x its model (intended view rind_v5: big lying banded cylinders): about 576 long, 372 deep and 432 tall; the lid part (clips open/close, 0.9 s about its rear seam edge) is played by the chest event (ANIMATED_DECORATIONS.md "Chest lids")
+  model: worlds/kore/models/kr_canister.glb
+  parts: [worlds/kore/models/kr_canister_lid.glb]
+  height: 432
+  yaw: facing
+  row: {hint: 'Canister', radius: 192, height: 432}
+- name: kr_seed_canister          # the Terrace halt's seed canister: kr_canister's model and lid at the same 1.5x
+  model: worlds/kore/models/kr_canister.glb
+  parts: [worlds/kore/models/kr_canister_lid.glb]
+  height: 432
+  yaw: facing
+  row: {hint: 'Seed canister', radius: 192, height: 432}
+- name: kr_canister_stock          # the frosted second paint of the canister's mesh, closed, at 3x (about 1,152 long, 744 deep and 864 tall: a yeti thaws out of it in ambush R-1; no lid part)
+  model: worlds/kore/models/kr_canister_stock.glb
+  height: 864
+  yaw: facing
+  row: {hint: 'Canister', radius: 384, height: 864}
+- name: kr_planter_urn          # D04's planter urn (40 hit points, tag tied): fluted glazed stoneware with soil, 272 across and 320 tall
+  model: worlds/kore/models/kr_planter_urn.glb
+  height: 320
+  yaw: facing
+  row: {hint: 'Planter urn', radius: 128, height: 320}
+- name: kr_hanging_basket          # D04-1's hung basket of white orchids on three bronze chains, 386 across (wider than the box: the view's baskets are wide): origin at the basket's bottom, the ring 384 over it (place it 384 under the hang point); clip `sway` (3.2 s loop, swinging 2.5 degrees about the ring), whole model
+  model: worlds/kore/models/kr_hanging_basket.glb
+  height: 384
+  yaw: random
+  row: {hint: 'Hanging basket', radius: 0, height: 384}
+- name: kr_orchid_bank          # D04's bank of white orchids to hide in (400 hit points, tag tied): 768 across (the blooms' spread) and 446 tall; the model is the tile bed (114.3 of it), the blooms are a part with the looping clip `sway` (3.0 s, 1.8 degrees about the bed's top) that lane W's Pale Lady script plays
+  model: worlds/kore/models/kr_orchid_bank.glb
+  parts: [worlds/kore/models/kr_orchid_bank_bloom.glb]
+  height: 114.3
+  yaw: facing
+  row: {hint: 'Orchid bank', radius: 0, height: 446}
+- name: kr_planter_urn_broken          # the broken urn at the urn's scale: broken off along a jagged line (219.4 of the urn's 320 left), hollow, three fragments on the floor (same paint, drawn double-sided)
+  model: worlds/kore/models/kr_planter_urn_broken.glb
+  height: 219.4
+  yaw: facing
+  row: {hint: 'Broken planter urn', radius: 128, height: 220}
+- name: kr_dew_basin          # a dew basin (environment.yml wells, five): 384 across and 224 tall, a bowl of clear teal water on a fluted pedestal; the row carries the well's cyan light (H-114)
+  model: worlds/kore/models/kr_dew_basin.glb
+  height: 224
+  yaw: random
+  row: {hint: 'Dew basin', radius: 160, height: 224, light: {radius: 384, color: [120, 225, 255]}}
+- name: kr_handcar          # a halt's handcar (environment.yml handcar, the click): a cart deck on four wheels with a bronze rail fence and a pump lever, about 744 long, 360 wide and 320 tall at the lever's ball; solid by its model (a cylinder fits a long cart poorly)
+  model: worlds/kore/models/kr_handcar.glb
+  height: 320
+  yaw: facing
+  collision: model
+  row: {hint: 'Handcar', radius: 0, height: 320}
+- name: kr_index_console          # D02's index console and manifest desk: 768 long, 384 deep, 352 tall, three framed panels glowing pale cyan (emissive) on its top sloping to the reader (front); solid by its model
+  model: worlds/kore/models/kr_index_console.glb
+  height: 352
+  yaw: facing
+  collision: model
+  row: {hint: 'Index console', radius: 0, height: 352}
+# --- end of wave 1 finished ---
+# --- wave 2 names (boxes until each model is installed; kr_structures_claude/wave2.py) ---
+- name: kr_honey_tap          # box 320 x 256 x 448: environment.yml honey_tap (five: D05 Wax works; Firstleaf one at the foot of each Apiary spire; Lastleaf the Byre's yard): a bronze tap over a wax basin on a comb-ceramic pedestal, the honey glowing (proposed size); a well carries a light
+  model: worlds/kore/models/kr_honey_tap.glb
+  height: 448
+  yaw: facing
+  row: {hint: 'Honey tap', radius: 128, height: 448, light: {radius: 384, color: [255, 196, 96]}}
+- name: kr_sap_tap          # box 288 x 224 x 416: environment.yml sap_tap (three: D06 Root gallery and Sap cistern, Firstleaf beside Heartwood's door): a small bronze tap on a knot of grown wood, an amber sap bowl; its back flat so it stands against a wall or the trunk (proposed size)
+  model: worlds/kore/models/kr_sap_tap.glb
+  height: 416
+  yaw: facing
+  row: {hint: 'Sap tap', radius: 112, height: 416, light: {radius: 384, color: [240, 172, 72]}}
+- name: kr_smoker          # box 256 x 256 x 512: D05 dance floor, three (environment.yml smokers): a brass bee smoker with its bellows on a tripod, embers glowing in its grate (emissive, no light); a click calms the swarm (proposed size)
+  model: worlds/kore/models/kr_smoker.glb
+  height: 512
+  yaw: facing
+  row: {hint: 'Smoker', radius: 96, height: 512}
+- name: kr_wax_vat          # box 640 x 640 x 512: D05 Wax works, three (lane D's request, 19:20): a round comb-ceramic vat of molten wax, honey-gold, a bronze rim (proposed size)
+  model: worlds/kore/models/kr_wax_vat.glb
+  height: 512
+  yaw: facing
+  row: {hint: 'Wax vat', radius: 288, height: 512}
+- name: kr_comb_chest          # box 384 x 256 x 288: D05's chest (lane D's request, 19:20): kr_canister's mesh and lid part (clips open/close) with a wax and comb paint; bind it at lane D's scale as kr_canister (1.5x)
+  model: worlds/kore/models/kr_comb_chest.glb
+  height: 288
+  yaw: facing
+  row: {hint: 'Comb chest', radius: 128, height: 288}
+- name: kr_coolant_coupling          # box 768 x 768 x 1024: D03 Fin crown, four near the corners (600 hit points, tag tied; the Winter Warden docks there): a flanged coolant column rising from the floor, valves and frost, a cyan glow in its sight glass (proposed size)
+  model: worlds/kore/models/kr_coolant_coupling.glb
+  height: 1024
+  yaw: facing
+  row: {hint: 'Coolant coupling', radius: 256, height: 1024}
+- name: kr_valve_cover          # box 384 x 160 x 384: D03 room 2, two (80 hit points, tag tied; breaking one shuts a channel): an alloy cover over a coolant valve, its back on the wall (proposed size)
+  model: worlds/kore/models/kr_valve_cover.glb
+  height: 384
+  yaw: facing
+  row: {hint: 'Coolant valve cover', radius: 0, height: 384}
+- name: kr_cable_anchor          # box 448 x 448 x 2560: D06 the crown, four (500 hit points, tag tied; Arborists come down its cable): a bronze anchor block 512 tall on the bough platform, its cable (64 thick) rising 2,560 to the room's top (proposed size)
+  model: worlds/kore/models/kr_cable_anchor.glb
+  height: 2560
+  yaw: facing
+  row: {hint: 'Cable anchor', radius: 192, height: 2560}
+# --- end of wave 2 names ---
+indoor_decorations: *decorations

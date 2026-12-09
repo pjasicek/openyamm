@@ -1,0 +1,6 @@
+Languages for 3.6: templates extracted from the committed tree
+
+tools/l10n.py extract on the final tree of this release: engine.pot, hesper.pot (the Lantern's lines), mm6.pot (the
+MMMerge supplements) and xeen.pot (the fifth archive's texts). The language packs are not updated here.
+
+Changelog: none

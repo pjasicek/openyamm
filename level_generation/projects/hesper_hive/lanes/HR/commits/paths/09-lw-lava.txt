@@ -1,0 +1,3 @@
+game/outdoor/OutdoorMovementDriver.cpp	whole
+game/outdoor/OutdoorMovementDriver.h	whole
+tests/GameplayRuleRegressionTests.cpp	whole

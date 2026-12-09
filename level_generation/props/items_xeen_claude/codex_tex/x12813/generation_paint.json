@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked pixel stencil. Preserve the exact transparent 1536x2048 3:4 sheet, three columns by four rows of 512px square cells. Keep all ten silhouettes precisely registered including their holes, dimensions and viewing angles. Rows 1-2: paint unlit base colour only onto existing grey pixels. Marrow, dark silver-purple ring, bone-shaped metal claws gripping a large faceted violet gem, skull motifs and engraved scrollwork from design_reference.png. icon_x8.png gives the palette; ignore magenta background. Preserve all grey geometry and openings. No lighting, shadows, AO, hot highlights, reflections, halos, sparkle, text or outlines. Rows 3-4 are strictly flat material ID segmentation of the exact corresponding five guide views: every metal pixel including claw and skull metal is pure #FF0000. Every gem/crystal/glass/pearl/enamel pixel is opaque pure #000000. No other colours, shading, detail, outlines or interior antialias blends. Exterior and openings transparent throughout. Each half uses FRONT BACK LEFT / RIGHT TOP empty, exactly following the provided stencil. Both rightmost cells of rows 2 and 4 fully transparent. Return one transparent PNG. Correction: directly trace the original guide's alpha including all solid areas of grey, particularly the fully solid broad back band at top-middle. Use exactly zero alpha across every empty area, including both unused cells and all ring holes. No haze, grid or residue. Rich engraved silver-purple filigree and clearly faceted amethyst in the paint views.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "3e48abc49a165ab9974fdbfcf51328d2a0c27ef25fb56e7f692fd05d6133842a"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "26f95adff62d7850f3e540e1e43a1005f6171127ecf72be2d8a00bcc13b77fd1"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "3b67db6b7a1a2cb7f7d8f2db0e264b9298fa33caf9ac61d892234c980e8910a4"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a1-1684-7763-b007-38edc6653e0e/exec-1a002e74-0041-40b4-83d4-e9b84ce645bf.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

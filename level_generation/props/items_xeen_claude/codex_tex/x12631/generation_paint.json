@@ -1,0 +1,14 @@
+{
+  "prompt": "Edit the FIRST image, paint_mask_guide.png, in place as a pixel-registered game texture projection atlas. Preserve its exact alpha stencil for all ten objects, every gap, every contour, placement, camera and negative space. 1536x2048 portrait, fixed 3 columns x 4 rows of 512px square cells. Row 1 front/back/left, row 2 right/top/transparent empty, row 3 front/back/left and row 4 right/top/transparent empty. Never pack, move, enlarge or redesign. Upper five grey renders: paint unlit albedo only using design_reference.png for the worn dark brown leather, creases, leather band, rivets, iron buckle, engraved metal brim edging and ragged dark red ribbon and its tails. Follow icon_x8.png colours, ignore its magenta backdrop. Scale details to each view and follow the geometry. No lighting, shadows, AO, glints, reflections, halos, ground, borders, text. Lower five renders: registered hard-edged categorical material masks matching the upper views, only flat pure #FF0000 all metal including buckle, trim and rivets, #00FF00 all leather/fur including crown, band and brim, #0000FF cloth, lining, ribbon and hair, #000000 gems/glass/enamel/liquid, #FFFF00 matte nonmetal solids. Every silhouette pixel exactly one class; zero shading, antialiased colour blends, outlines or texture in masks. All background and guide openings fully transparent. Correction: lock the original grey sheet's alpha channel in all four rows. Solid mask areas must be opaque right up to clean boundaries. Eliminate all speckled overspray, fuzzy crowns, doubled edges and stray pixels. Copy each upper silhouette exactly half a canvas height down for its matching mask.",
+  "inputs": {
+    "paint_mask_guide.png": "4ebea813abbc2dd937a4a53e1370d22471ce4178a4bdcc5a3dcbf192d84af33f",
+    "design_reference.png": "b26cff4406e1eed55e4333cbb2948b8530a7e1517568c98317d0f3be788662fa",
+    "icon_x8.png": "3cf04a89fd1ff99d7bddd80b93b07cce3ea0b8012842772f8b810f87ca4dc206"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25796-c158-7323-abe9-61cffbf24dec/exec-76213e41-af54-494b-9ebe-5f72dba8b058.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

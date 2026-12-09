@@ -67,4 +67,13 @@ function syncNative(){
 }
 """.replace('NATIVE_DATA',json.dumps(nat))
 page=page.replace('const clock =',nativejs+'\nconst clock =').replace('  controls.update();\n  const w','  syncNative(); controls.update();\n  const w')
+page=page.replace("const clock =", """window.a12Range = (pixels) => {
+  const dist=1.706*canvas.clientHeight/(2*Math.tan(camera.fov*Math.PI/360)*pixels);
+  const target=new THREE.Vector3(0,.84,0);
+  camera.position.copy(target).addScaledVector(new THREE.Vector3(.58,.13,1).normalize(),dist);
+  controls.target.copy(target); controls.update();
+};
+const clock =""").replace("g.position.y = box.min.y","g.position.y = 0").replace("side.attach = (side.attach || []).concat([a]);","")
+page=page.replace("dist = h * 2.2","dist = h * 2.95")
+page=page.replace("<title>MM6–MM8 Before / After</title>","<title>MM7 Goblin · A12 comparison</title>")
 (v/'index.html').write_text(page)

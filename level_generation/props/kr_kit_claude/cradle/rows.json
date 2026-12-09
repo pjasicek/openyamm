@@ -1,0 +1,206 @@
+[
+ {
+  "row": "kr_cradle_empty",
+  "parts": "export/parts/kr_cradle_empty.glb",
+  "tree": null,
+  "extent": 220.0,
+  "triangles": 3060,
+  "lod_triangles": [
+   3060
+  ],
+  "glb": "export/kr_cradle_empty.glb"
+ },
+ {
+  "row": "kr_cradle_sapling",
+  "parts": "export/parts/kr_cradle_sapling.glb",
+  "tree": "cradle_sapling",
+  "extent": 220.0,
+  "triangles": 3787,
+  "lod_triangles": [
+   3787,
+   3347,
+   3225,
+   3064
+  ],
+  "glb": "export/kr_cradle_sapling.glb"
+ },
+ {
+  "row": "kr_cradle_young",
+  "parts": "export/parts/kr_cradle_young.glb",
+  "tree": "cradle_young",
+  "extent": 418.0,
+  "triangles": 4996,
+  "lod_triangles": [
+   4996,
+   4045,
+   3475,
+   3064
+  ],
+  "glb": "export/kr_cradle_young.glb"
+ },
+ {
+  "row": "kr_cradle_ripe_ironwood",
+  "parts": "export/parts/kr_cradle_ripe_ironwood.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 6200,
+  "lod_triangles": [
+   6200,
+   4668,
+   3875,
+   3384
+  ],
+  "glb": "export/kr_cradle_ripe_ironwood.glb"
+ },
+ {
+  "row": "kr_cradle_ripe_skyseed",
+  "parts": "export/parts/kr_cradle_ripe_skyseed.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 6200,
+  "lod_triangles": [
+   6200,
+   4668,
+   3875,
+   3384
+  ],
+  "glb": "export/kr_cradle_ripe_skyseed.glb"
+ },
+ {
+  "row": "kr_cradle_ripe_pearl",
+  "parts": "export/parts/kr_cradle_ripe_pearl.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 6200,
+  "lod_triangles": [
+   6200,
+   4668,
+   3875,
+   3384
+  ],
+  "glb": "export/kr_cradle_ripe_pearl.glb"
+ },
+ {
+  "row": "kr_cradle_ripe_stonefruit",
+  "parts": "export/parts/kr_cradle_ripe_stonefruit.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 6200,
+  "lod_triangles": [
+   6200,
+   4668,
+   3875,
+   3384
+  ],
+  "glb": "export/kr_cradle_ripe_stonefruit.glb"
+ },
+ {
+  "row": "kr_cradle_ripe_aimgrain",
+  "parts": "export/parts/kr_cradle_ripe_aimgrain.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 6200,
+  "lod_triangles": [
+   6200,
+   4668,
+   3875,
+   3384
+  ],
+  "glb": "export/kr_cradle_ripe_aimgrain.glb"
+ },
+ {
+  "row": "kr_cradle_ripe_quickpod",
+  "parts": "export/parts/kr_cradle_ripe_quickpod.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 6200,
+  "lod_triangles": [
+   6200,
+   4668,
+   3875,
+   3384
+  ],
+  "glb": "export/kr_cradle_ripe_quickpod.glb"
+ },
+ {
+  "row": "kr_cradle_ripe_clover",
+  "parts": "export/parts/kr_cradle_ripe_clover.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 6200,
+  "lod_triangles": [
+   6200,
+   4668,
+   3875,
+   3384
+  ],
+  "glb": "export/kr_cradle_ripe_clover.glb"
+ },
+ {
+  "row": "kr_cradle_bare",
+  "parts": "export/parts/kr_cradle_bare.glb",
+  "tree": "cradle_grown",
+  "extent": 648.0,
+  "triangles": 5880,
+  "lod_triangles": [
+   5880,
+   4348,
+   3555,
+   3064
+  ],
+  "glb": "export/kr_cradle_bare.glb"
+ },
+ {
+  "row": "kr_typebed_empty",
+  "parts": "export/parts/kr_typebed_empty.glb",
+  "tree": null,
+  "extent": 220.0,
+  "triangles": 3072,
+  "lod_triangles": [
+   3072
+  ],
+  "glb": "export/kr_typebed_empty.glb"
+ },
+ {
+  "row": "kr_typebed_growing",
+  "parts": "export/parts/kr_typebed_growing.glb",
+  "tree": "cradle_type_young",
+  "extent": 418.0,
+  "triangles": 4992,
+  "lod_triangles": [
+   4992,
+   4041,
+   3487,
+   3076
+  ],
+  "glb": "export/kr_typebed_growing.glb"
+ },
+ {
+  "row": "kr_typebed_ripe",
+  "parts": "export/parts/kr_typebed_ripe.glb",
+  "tree": "cradle_type_grown",
+  "extent": 648.0,
+  "triangles": 6120,
+  "lod_triangles": [
+   6120,
+   4688,
+   3887,
+   3396
+  ],
+  "glb": "export/kr_typebed_ripe.glb"
+ },
+ {
+  "row": "kr_typebed_eaten",
+  "parts": "export/parts/kr_typebed_eaten.glb",
+  "tree": "cradle_type_grown",
+  "extent": 648.0,
+  "triangles": 5800,
+  "lod_triangles": [
+   5800,
+   4368,
+   3567,
+   3076
+  ],
+  "glb": "export/kr_typebed_eaten.glb"
+ }
+]

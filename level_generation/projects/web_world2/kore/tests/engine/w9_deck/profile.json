@@ -1,0 +1,15 @@
+{
+  "world": "mm8",
+  "map": "kw9_deck.odm",
+  "azimuth": 315,
+  "elevation": 40,
+  "samples": 16,
+  "sun_energy": 2.6,
+  "sky_energy": 0.35,
+  "units_per_texel": 32,
+  "building_page_size": 1024,
+  "terrain_size": 512,
+  "decoration_shadows": false,
+  "preview_position": [-14000, 8000, 1600],
+  "preview_target": [-12000, 10000, 300]
+}

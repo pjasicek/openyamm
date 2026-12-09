@@ -1,0 +1,28 @@
+# Kore intended views for D11 The Byre: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d11
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d11_v1_yard_gate
+  position:
+  - 192
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0349
+- name: d11_v2_stalls_open
+  position:
+  - 2048
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1047
+- name: d11_v3_the_pen
+  position:
+  - 6400
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1047

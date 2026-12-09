@@ -10791,6 +10791,46 @@ steps:
       text_contains: a frozen moon
 - press_action:
     action: cancel_dialog
+- note: 'The way home without a spell (K-22): the lit Creep beacon''s box sends the party to New Sorpigal; the camp pose below
+    brings it back to the Gate Mesa'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 13312
+    y: 6758
+    z: 936
+    yaw: 1.5708
+    pitch: -0.12
+- play_lua:
+    source: clear_hostiles(2500)
+- advance_runtime:
+    seconds: 1
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 13312
+    y: 6758
+    z: 936
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- assert:
+    dialog:
+      active: true
+      text_contains: Leave Hesper?
+- select_topic:
+    match_label: New Sorpigal
+- advance_runtime:
+    seconds: 2
+    follow_map_move: true
+- assert:
+    map: oute3.odm
+    follower_left:
+    - npc_id: 6001
 - note: 'Home (tests/slice_route.yml''s ending): camp on Gate Mesa, Town Portal''s Web tab to Enroth, save and load'
 - play_lua:
     source: "for _ = 1, 40 do\n  if held() == 0 or stow() then break end\n  local spare\n  for id in pack_items():gmatch(\"\

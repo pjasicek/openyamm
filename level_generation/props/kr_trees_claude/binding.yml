@@ -1,0 +1,53 @@
+# Lane P (kore/lanes/P.md): Kore's trees (route T), merged by Kore's build.py (lane W) into
+# worlds/kore/models/decorations.yml with numbers in 5001-5999. Models installed by tools/install_model.py
+# --world kore. Origin at the trunk's foot; a binding's height is the tree's height (the model's own extent).
+# Wave 0: true-size boxes until the species are built (state file, Stand-ins).
+decorations:
+- name: kr_tree_cypress         # 14 m, 224 across (Parterre, Lock Approach avenue)
+  model: worlds/kore/models/kr_tree_cypress.glb
+  height: 1152
+  height_jitter: 0.12
+  lod_pixels: [650, 320, 180]
+  row: {hint: Cypress, radius: 64, height: 96}
+- name: kr_tree_broadleaf       # 11 m, 800 across; nearest level at most 3,000 triangles (plan 10.13)
+  model: worlds/kore/models/kr_tree_broadleaf.glb
+  height: 900
+  height_jitter: 0.12
+  lod_pixels: [650, 320, 180]
+  row: {hint: Tree, radius: 96, height: 96}
+- name: kr_tree_sapling         # a green young tree at 200 (85: Nursery and Blossom Orchards rows; first_v3, stint 3)
+  model: worlds/kore/models/kr_tree_sapling.glb
+  height: 200
+  height_jitter: 0.12
+  lod_pixels: [650, 320, 180]
+  row: {hint: Sapling, radius: 32, height: 96}
+- name: kr_tree_blossom         # 8.5 m, about 790 across, pink and white blossom (241: Blossom Orchards, 2.5-cell grid; first_v5)
+  model: worlds/kore/models/kr_tree_blossom.glb
+  height: 698
+  height_jitter: 0.12
+  lod_pixels: [650, 320, 180]
+  yaw: random
+  row: {hint: 'Blossom tree', radius: 80, height: 96}
+- name: kr_tree_willow          # 11.6 m, about 900 across, a dome of hanging strands (71: River Meads' banks; first_v8)
+  model: worlds/kore/models/kr_tree_willow.glb
+  height: 946
+  height_jitter: 0.12
+  lod_pixels: [650, 320, 180]
+  yaw: random
+  row: {hint: 'Willow', radius: 96, height: 96}
+# --- wave 1 names (boxes until each model is installed; kr_structures_claude/wave1.py) ---
+# --- end of wave 1 names ---
+# --- wave 2 names (boxes until each model is installed; kr_structures_claude/wave2.py) ---
+# --- end of wave 2 names ---
+# --- wave 4 names (boxes until each model is installed; kr_structures_claude/wave4.py) ---
+- name: kr_moonflower          # box 224 x 224 x 160: a clump of pale night-blooming flowers, open, a faint glow in the blooms (emissive, no light); walk-through (proposed size); the herb kr_herb_moonflower is what a pick gives
+  model: worlds/kore/models/kr_moonflower.glb
+  height: 160
+  yaw: facing
+  row: {hint: 'Moonflower', radius: 0, height: 160}
+- name: kr_moonflower_picked          # box 224 x 224 x 96: the same clump picked: closed buds and leaves only (SetSprite literal after a pick)
+  model: worlds/kore/models/kr_moonflower_picked.glb
+  height: 96
+  yaw: facing
+  row: {hint: 'Moonflower (picked)', radius: 0, height: 96}
+# --- end of wave 4 names ---

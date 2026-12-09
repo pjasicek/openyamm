@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image paint_mask_guide.png as a locked pixel stencil. Return a 1536x2048 transparent PNG (3 columns x 4 rows of square cells). Keep all ten original silhouettes and every transparent pixel exactly registered. The second image is the approved material and engraving reference, third is the icon palette only. In rows 1 and 2, paint the five gray orthographic views in place FRONT BACK LEFT / RIGHT TOP empty. Keep the seed lying on its side exactly as modeled. Seven ridges in matte pale bone ivory, green moss in crevices, wide worn gold-brass clasp with filigree, turquoise studs, botanical details in pale green and pink-cream and stamped nameplate 'Hydra pavonina' on the front clasp oriented to the sideways model. Use unlit albedo only: no lighting, cast shadows, AO, highlights, reflections or halo. No labels or other text. In rows 3 and 4 fill the same five views as strictly flat binary-edged material IDs matching the paint above: exact RGB 255,255,0 matte nonmetal; 255,0,0 all brass and other metal including filigree; 0,0,0 opaque for turquoise stones or other gems/glass/enamel. Every silhouette pixel exactly one of these colors, zero texture/shading/outlines/interior antialiasing. Preserve every gap and opening. Row 2 column 3 and row 4 column 3 entirely transparent. Do not redraw silhouettes, rotate, resize, move, rearrange, or import the master silhouette. Correction: previous output was far too tall and narrow, with large vertical gaps. Match the first input image canvas boundaries and its exact width-to-height ratio 0.75. All cells are SQUARE with minimal margins. In normalized canvas coordinates, centers are x 16.7%, 50%, 83.3%, y 12.5%, 37.5%, 62.5%, 87.5%. Objects occupy about 80 percent of cell height. Use the existing alpha stencil as the outer boundary; no colored fringes. Keep the opaque black gemstone IDs in the mask.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "e8e310c943a4f0bf29e99ab21d6328ec8a21d6a95db927507c4febb6fa5a4e4f"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "8826286730c5e7f1d92f8bdd27125c7fe05c60b7b740aa15276af5390aa06243"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "28f2dff37d85ab14feff925ae206bc6027cfbcfae4ccba40a70cfd442d08fd10"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2465c-cb73-78a0-af7e-4cbbd43dbc65/exec-ec25f73c-816f-4521-ad70-8644e4158c54.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

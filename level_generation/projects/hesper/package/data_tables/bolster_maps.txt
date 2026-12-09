@@ -1,0 +1,3 @@
+#	Note	Continent	Bolster kind	Spells	Summons	Weather	Bolster extra	Profs max rarity	Custom sky	Rain	Snow
+12501	Starport Reach	8	-	-	-	-	0	0		-	-
+12502	Starport Terminal	8	-	-	-	-	0	0		-	-

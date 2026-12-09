@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image as an exact registered texture projection sheet. Keep the 1536x2048 transparent 3:4 canvas, 3 columns x 4 rows, 512px square cells. Lock its alpha pixel for pixel, including all holes. Recolor only existing grey pixels. Preserve exact shapes, orientation, position and size in every cell. Row 1 FRONT BACK LEFT; row 2 RIGHT TOP empty. Rows 3 and 4 repeat the identical views as material IDs. Images 2 and 3 supply the surface appearance and palette only. Upper half: unlit base color of folded Petal Cloak. Overlapping pink-red and cream rose petals, green leaf edges, pale green leaves, matte bone ivory collar with worn gold-brass filigree and small turquoise clasp studs, moss in crevices. Match reference petal veins, engravings, scrollwork, facets and inner swirls fitted to existing geometry. No lighting, cast shadows, AO, hot highlights, reflections, halos, ground, outlines or text. Lower half: EXACT hard flat material ID segmentation. Fill all nonmetal body including petal cloth, leaves, lining, ivory and moss solid #0000FF; every actual metal fitting and filigree solid #FF0000; gemstones/glass/enamel including turquoise studs solid opaque #000000. No gradients, shading, texture, colour blends or outlines. Empty cells and all background fully transparent. Preserve the grey guide's spacing exactly, do not redesign any piece.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "2f89d6b8480ccefd2cee063c13dc0a5eeffb38dc7c81aaabef75349d67f66d35"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "152528574317d11818efd40ef5b314a3a0dece766993427af7d44b900c13a5f8"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "6f1c2030f93ae86b43eace8ac7c3261b518ab373e3e8aab1d2cbe8d3e435be5c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24668-4e10-7943-b602-f262263c2568/exec-d7781279-e4c8-4758-91c9-4c3309ee2787.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image as an exact alpha-locked stencil. Preserve the 1536x2048 transparent canvas, 3 columns x 4 rows, margins, holes, exact outlines and positions. Top two rows only: paint the four straight side views as unlit warm copper, a single running wave scroll engraved between narrow copper rims following image 2's design and image 3's copper palette. The overhead view is a thin plain copper circular rim with transparent center. No lighting, highlights, shading, shadows or scenery. Bottom two rows: fill all five existing silhouettes including the thin annulus uniformly RGB(255,0,0), a perfectly flat pure red segmentation mask, no other colors, engraving, shading or outlines. Empty cells stay transparent. No magenta. No text. Do not recompose, resize, move or redraw any objects. Output one transparent PNG with original registration. Corrective pass: trace the guide's alpha precisely, leaving every background pixel and both circular holes fully transparent. Especially avoid all stray red flecks or translucent haze around mask shapes. Render crisp solid red stencil cutouts. Retain the fine copper grain and narrow curling engraved line of the master, under even diffuse light.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "d7c1014f6ac2adb3034a8a470026f94343dbdfe4335e95c4de26253e20a159b4"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "297a927b970e613c99edc46ae252e4055bddf3a1867b113eaaa92b59667cd1e9"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "df0b26f876650bf099e840964891061b364905461975e7ea306bc9560c7d54e6"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a2-2066-7f81-932f-90203f88ad6f/exec-88febe3b-afff-4df9-b96a-376d21ed1278.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

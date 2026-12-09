@@ -1,0 +1,14 @@
+{
+  "prompt": "Precisely recolor image 1, the 1536x2048 transparent grey atlas. Lock its alpha and all geometry exactly. Image 2 is the surface detail reference only, image 3 is the colour reference only. Keep the 3 columns by 4 rows of 512px square cells. Upper half FRONT BACK LEFT / RIGHT TOP empty. Lower half exact duplicate positions, shapes and details as upper half, but material ID colors. Paint only inside existing grey pixels. Side views remain horizontal stubby pods with two narrow raised bands; follow every edge, gap, nub, and slender protrusion. In rows 1 and 2, paint unlit albedo of Quickpod: coiled green seed pod like snail shell with alternating light and dark green spiral ridges wrapped with matte bone-ivory plates and worn gold-brass filigree bands, small turquoise studs, moss in crevices, pale green leaves, pink-cream petals. Facets, engravings, scrollwork and swirls match reference scaled to each view. No lighting, cast shadows, AO, hot highlights, reflections, glow, ground, outlines, text. Rows 3 and 4: same five silhouettes, same material boundaries, flat categorical mask: fill all organic and matte solid regions pure yellow #FFFF00, all metal regions pure red #FF0000, all gemstone regions opaque pure black #000000. No shading, texture, outlines, antialiased color blends internally. Every exterior pixel including both empty cells and all gaps stays transparent. Output one transparent PNG in original 3:4 portrait layout. Correction: use image 1's alpha strictly as a stencil. Remove absolutely all surrounding noise, flecks, fringe or displaced color, especially between the lower rows. Background fully transparent up to clean cut edges. Use clean contiguous solid vector-like fills in the material mask. Opaque pure black centers of studs. No engraved lines or leaf veins in ID mask.",
+  "inputs": {
+    "paint_mask_guide.png": "8cb912d5a9d0f7b7c6d8d1e1fa0a47270e959cd753965ebe79570d6e4a6639a5",
+    "design_reference.png": "435349e2f72c06603aa02dcc6b6c62468b9f3f6dba0ab0bb79abf30ac069339b",
+    "icon_x8.png": "5b02786c9ebec97e6df85b61ea6f2bb35c79900041ad9024f2aa6c84cc0c7b42"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24657-a8d9-7ce3-b6b1-ccaabc3a9814/exec-a423ac8e-c1ff-4866-b9a2-44f3cd73cf99.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

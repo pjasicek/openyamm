@@ -1,0 +1,15 @@
+output_dir: reach-review
+settle_seconds: 0.9
+exit: true
+shots:
+  - {name: disembark, position: [-5120, -4096, 640], yaw: -1.5708, pitch: 0.0658}
+  - {name: landed-ship, position: [-11264, -4096, 2158], yaw: -0.588, pitch: -0.1648}
+  - {name: terminal-approach, position: [-512, -512, 800], yaw: 0.7854, pitch: 0.0083}
+  - {name: receiver-ridge, position: [-8700, 7950, 2600], yaw: 0.73, pitch: 0.16}
+  - {name: brood-vents, position: [10240, -3072, 1168], yaw: 0.0, pitch: 0.1233}
+  - {name: basalt-picket, position: [-11264, -11264, 1300], yaw: -2.4469, pitch: 0.1936}
+  - {name: ship-engines, position: [1024, -6656, 690], yaw: -2.7828, pitch: 0.0411}
+  - {name: glass-cut, position: [-12288, 2048, 1408], yaw: -2.2143, pitch: 0.0273}
+  - {name: moonrise-at-the-pad, position: [-11800, -8100, 1750], yaw: -0.24, pitch: 0.17, commands: ['time set 22:45']}
+  - {name: shattered-moon, position: [-11000, -6500, 1850], yaw: -0.3, pitch: 0.36}
+  - {name: relay-ground-contact, position: [3138.955, 15778.941, 1526.633], yaw: 3.514, pitch: 0.43500586, commands: ['time set 10:15']}

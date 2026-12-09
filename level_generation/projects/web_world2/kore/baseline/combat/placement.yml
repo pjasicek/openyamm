@@ -1,0 +1,831 @@
+# Kore: which monsters where (baseline, lane C, 2026-12-04). placement.md explains it; tools/derive.py counts it.
+#
+# Outdoor positions are cells of the decks' 180 grid (K-33; lane W's world/outdoor.yml), x east, y south, 512 units a
+# cell; kore_data.py MAPS is still on the 160 grid of the concept. Dungeon groups
+# name the rooms of kore_data.py DUNGEONS; lane W gives the rooms their sizes and lane C the largest body per room
+# (`largest`, collision height/radius in units) so the doors fit.
+#
+# who: {<family>.<tier> | boss.<key>: count}. Rows are monsters.yml's.
+# mode: placed (stands or wanders), patrol (walks `path`, scene `patrol`), hidden (the Invisible bit until the party is
+#   within `reveal` units: ambushers, things in ice, tubes and canisters), dormant (stands in view and does not act
+#   until `wakes` or its ambush's event: Studio's `dormant: true`, lane W's W-10, in by K-20),
+#   herd (grazes, walks `path` slowly), scripted (a map script summons it: `when`).
+# spawn: {slot, markers}: map_stats spawn markers of that slot (count and tier from the map's `slots`).
+# three_way: true marks a place built so that Gardeners and stock are fighting when the party arrives.
+schema: kore.placement.v1
+
+rules:
+  quiet_radius_cells: 6        # nothing hostile this near an arrival point (gate, lift, Season Lock) or a first-look spot
+  cradle_quiet_cells: 3        # no placed group nearer a Cradle, a type bed, a halt, a beacon lamp or the seed
+                               # canister (lane W's cells in world/outdoor.yml); spawn markers at least 5 cells.
+                               # Third pass: every group is placed with 2 cells of margin over both numbers, and
+                               # tools/derive.py refuses less. Ambushes and sweeps keep 6 cells (lane W's rule)
+  boss_lair_cells: 4           # no Gardener patrol, sweep stop or opposing group this near a marked hunt's lair
+  active_cap: 48               # the engine thinks for 48 monsters round the party outdoors (OutdoorWorldRuntime):
+                               # no set piece puts more than 36 within 5,632 units of one spot
+  sweep: {budget_per_deck: 12, live_at_once: 1, min_minutes_between: 8, min_cells_from_party: 5,
+          min_cells_from_sites: 6, rail_leg_fractions: [0.25, 0.5, 0.75], ends_with: the deck's Almanac}
+          # A sweep comes down from the rail BETWEEN halts, never at one (a halt has a Cradle, a handcar and at five a
+          # type bed beside it). Its drop points are the quarter, half and three-quarter points of each rail leg
+          # (lane W's halts joined in their listed order, the loop closed) that lie at least `min_cells_from_sites`
+          # from every halt, Cradle, type bed, beacon lamp and seed canister, outside the quiet radius of the
+          # arrival points and `boss_lair_cells` from a marked hunt. It uses the valid point nearest the party that
+          # is at least `min_cells_from_party` away. tools/derive.py works the points out, lists them in TOTALS.md
+          # and refuses a deck whose rail leg keeps none.
+  bank: {young_per_decant: 2, seconds_between: 40, live_per_bank: 6, lifetime_budget: 12, reach_units: 2500}
+  refill: 'MM''s 672 days (Hesper H-79); bosses, marked hunts, banks, sweeps and field seeds never come back
+           (QBits and saved globals, re-applied on map load as Hesper.keepDead does)'
+
+# K-30. Every deck trigger of this lane that asks where a party is goes through ONE helper, so the co-op fix
+# (devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md CO-111, the per-party test) is made in one place. No deck script of this
+# lane calls evt.GetPartyPosition itself. The other deck triggers are events somebody set off: a broken structure
+# or row, a click, and (with W-9) a trigger volume. tools/derive.py lists the callers in TOTALS.md and refuses a
+# deck group with `reveal`, `ambush`, `wakes`, `when` or `young` that no caller class covers.
+party_near:
+  helper: 'Kore.partyNear(point, radius)'
+  file: 'worlds/kore/events/common/kore_common.lua (hand-written; the Lantern library of K-22 may host it for both planets)'
+  returns: 'true and the nearest such party''s x, y, z when any player''s party is within `radius` units of `point`
+            ([x, y] in map units); false otherwise'
+  today: 'one party: evt.GetPartyPosition(), the host''s (Hesper''s hesper_crown.lua has the same test as a local
+          function). With CO-111 it asks every party; no caller changes.'
+  clock_seconds: 1         # one deck timer drives every caller (a run covers 768 units in that time, a walk 384); the
+                           # engine's shortest map timer is one second (PLAN.md 10.8, game/events/ScriptedEventTimer.cpp)
+  callers:
+    - {use: sweep clock, radius: '5 cells from each drop point', match: sweeps,
+       asks: 'which valid drop point is nearest a party and at least five cells from every party; no party on the deck, no sweep'}
+    - {use: first sweep, radius: 2000, match: when, asks: 'a party within 2,000 units of the West Lawns herd, once'}
+    - {use: bank decant, radius: 2500, match: young, asks: 'a party within reach of this bank (bank.lua asks the map Lua, which asks the helper)'}
+    - {use: reveal by distance, radius: 'the group''s `reveal`', match: reveal, asks: 'a party within the reveal distance: the Invisible bit is cleared'}
+    - {use: deck ambush, radius: 'lane W''s trigger space', match: ambush,
+       asks: 'a party in the trigger space (between the houses, on the crust, under the crack, within 768 of a drift) or standing by for ten seconds'}
+    - {use: wake by distance, radius: 'the group''s `wakes`', match: wakes, asks: 'a party within the wake distance of a sleeping hunt'}
+    - {use: the Regard hook, radius: 4096, match: heliostats,
+       asks: 'a party within 4,096 units of a living Heliostat on the Gold Fields or the Fallow; lane W''s Regard loop must pick its target through the same helper'}
+  not_covered: 'The gleaners'' rule asks what a party carries (evt.CountItems over the seven seeds), not where it is. It
+                reads the host''s party until CO-111. Noted for the co-op list; it is not a nearness test.'
+
+# K-27: this lane's stand-in rows for lane W's slice 0 (world/SLICE_0.md). Rows of monsters.yml wearing their `borrow`
+# bodies (no Kore art exists yet, K-28). P4, P5 and P6 are also run in turn-based mode (K-24; ambushes.yml
+# `turn_based` says what should be seen).
+slice0:
+  - {proof: P4, map: kr_p0.blv, room: Drop room, who: {rime_walkers.A: 3}, mode: hidden,
+     note: 'three walkers hidden on slab A (70 x 220 each under a recess of 448; a slab 1,024 by 768 holds four)'}
+  - {proof: P5, map: kr_p0.blv, room: Drop room, who: {rime_walkers.A: 3}, mode: hidden,
+     note: 'three walkers hidden in the corner, moved under slab B in the event that breaks it (W-12)'}
+  - {proof: P4, map: kr_p0.blv, room: Drop room, who: {pruners.A: 3}, mode: hidden, asked_of: lane W,
+     note: 'a second run of slab A with three flyers: five of the eleven drops hold flyers only, and a flyer may be
+            placed in the air today, so those five do not wait on W-12'}
+  - {proof: P6, map: kr_p0.blv, room: Pool room, who: {koi.A: 1}, mode: placed,
+     note: 'the swimmer (`YS`, 100 x 260) bound to the pool, 1,536 square and 512 deep'}
+  - {proof: P12, map: kr_p1.odm, where: 'patch A, on a bough', who: {hung.A: 1}, mode: placed,
+     note: 'the Hung Hive 512 over the ground, with its KoreTag shield: an arrow breaks it, a Fire Bolt and an
+            Armageddon do not (K-15), and its kill hook fires once'}
+  - {proof: P13, map: kr_p1.odm, where: 'patch D, in a hedge panel', who: {breakables.A: 1}, mode: placed,
+     note: 'the Thin Hedge Panel stand-in: the unseen-box row'}
+
+sweeps:
+  kr_rind:      {name: de-icing flight, who: {pruners.A: 6}, budget: 6, from: 'the arch of the Rimeworks foot or of the
+                 Antenna Field (29 and 39 cells from the gate ring''s beacon, 22 and 27 from the first sight of the glow), never the track
+                 or the Dock'}
+  kr_firstleaf: {name: pruning sweep, who: {pruners.B: 6, sowers.A: 1, misters.A: 1}, every_third_adds: {arborists.A: 1},
+                 from: 'a drop point on the rail between two halts (rules.sweep)'}
+  kr_lastleaf:  {name: harvest sweep, who: {pruners2.A: 6, sowers2.A: 1, arborists2.A: 1},
+                 from: 'a drop point on the rail between two halts (rules.sweep)'}
+
+maps:
+  # ===============================================================================================================
+  kr_rind:
+    stem: kr_rind.blv
+    name: The Rind
+    size: A
+    levels: [30, 75]
+    note: 'Revision 2 (K-11): the arrival map, indoors and open to the sky, eleven rooms (lane W''s R00). It is in
+           openAirMaps, so spells follow the outdoor rules. Monsters notice by sight through the arches.'
+    slots:
+      - {slot: 1, family: KR Frost Weaver, tier: 2, count: [3, 5], weight: 40}
+      - {slot: 2, family: KR Rime Walker, tier: 2, count: [2, 3], weight: 35}
+      - {slot: 3, family: KR Yeti, tier: 2, count: [2, 3], weight: 25}
+    # The Drift's fourteen canisters (lane W's count: eight with loot, six with stock; two of the loot ones cased
+    # in ice, 150 hit points). Loot canisters are numbered 1 to 8 from the Drift's west side, as lane W's
+    # environment.yml counts them. Lane S: four hold a seed, and exactly one of the two ice-cased ones is among
+    # them. Lane W cases canisters 6 and 7 (world/breakables.yml and dungeons.yml, room 7); tools/derive.py refuses
+    # a pair that differs from lane W's or does not hold exactly one seed.
+    canisters:
+      loot: {1: loot, 2: skyseed, 3: loot, 4: pearl, 5: loot, 6: clover, 7: loot, 8: aimgrain}
+      ice_cased: [6, 7]            # lane W's pair: 6 holds the Clover seed, 7 holds loot only
+      # The seed canisters keep what the party left through a refill (seeds never come back, `refill` above): the map
+      # lane writes each as objects.yml `chests[].refill: false` with its seed as a fixed item (lane E's batch 5;
+      # refused with random levels). The loot canisters refill with the map. build_world.py refuses a list that is not
+      # the canisters holding a seed.
+      no_refill: [2, 4, 6, 8]
+      stock:                       # the six that steam (ambush R-1); never cased in ice, never a seed
+        - {yetis.B: 2}
+        - {yetis.B: 2}
+        - {rime_walkers.B: 2}
+        - {weavers.B: 4}
+        - {rime_walkers.C: 1}
+        - {yetis.C: 1}
+    rooms:
+      - {room: The Dock, groups: [], note: 'quiet (K-16): the gate ring, the beacon, the death point; the Limb over the east parapet'}
+      - {room: Heated track, groups: [], note: 'quiet (K-16): it runs along the hull''s edge now, 2,048 further east, with the Limb on its east side and the first leak and its ice shelf on its west'}
+      - {room: Skylight court, groups: [
+           {id: rind.rim.flight_w, who: {pruners.A: 6}, mode: patrol,
+            note: 'the first enemy: a de-icing flight on the west arc of the rim walk, in view across the glass from
+            the first sight of the glow, 21 cells away'},
+           {id: rind.rim.flight_e, who: {pruners.A: 6}, mode: patrol, three_way: true,
+            note: 'the east arc from the Drift''s arch northward, never south of that arch: 16 cells from the first
+            sight of the glow at the nearest (the track meets the rim south-south-east now, K-16); the north arc''s weavers are on it'},
+           {id: rind.rim.ice, who: {rime_walkers.A: 6}, mode: hidden, reveal: 700,
+            note: 'three pairs under the ice outside the rim walk''s cleared lane, never on it: on the west, north-west
+            and north-east arcs, none on the south or south-east arc between the track and the Drift''s arch'},
+           {id: rind.rim.yetis, who: {yetis.A: 2}, mode: placed, note: 'warming at the leak on the north-east arc'},
+           {id: rind.rim.webs, spawn: {slot: 1, markers: 2}, note: 'the north arc'}],
+         largest: '70/220', note: 'where the track meets the rim (the first sight of the glow, at x 2,048 on the south-south-east
+         rim since K-16) is quiet: nothing within 6 cells of it, and the way from it east to the Drift''s arch is clear'}
+      - {room: The Great Skylight, groups: [], note: 'nothing is placed on the glass (lane W)'}
+      - {room: Antenna Field, groups: [
+           {id: rind.ant.webs, spawn: {slot: 1, markers: 3}, note: 'webs between the masts'},
+           {id: rind.ant.dish, who: {weavers.C: 2}, mode: placed, note: 'Glass Widows in the great dish''s struts'},
+           {id: rind.ant.lock, who: {pruners.A: 6, arborists.A: 1}, mode: placed, three_way: true,
+            note: 'the Lock''s hatch crew under the dish, with weavers coming at them'},
+           {id: rind.ant.lock_webs, spawn: {slot: 1, markers: 1}},
+           {id: rind.ant.ice, ambush: R-2, who: {rime_walkers.A: 4, rime_walkers.B: 2}, mode: hidden,
+            note: 'one under each of lane W''s six ice blisters, off the cleared way'},
+           {id: rind.leak.ant, spawn: {slot: 3, markers: 1}}],
+         largest: '80/253'}
+      - {room: The Drift, groups: [
+           {id: rind.drift.yetis, spawn: {slot: 3, markers: 3}},
+           {id: rind.drift.canisters, ambush: R-1, who: {yetis.B: 4, rime_walkers.B: 2, weavers.B: 4, rime_walkers.C: 1,
+            yetis.C: 1}, mode: hidden,
+            note: 'the six canisters that steam (the `canisters` block below); they hold stock, no loot and no seed'},
+           {id: rind.drift.hatch, who: {pruners.A: 4, arborists.A: 1}, mode: placed, note: 'the Cold Stacks hatch crew'},
+           {id: rind.leak.drift, who: {yetis.A: 2, yetis.B: 1}, mode: placed}],
+         largest: '91/286'}
+      - {room: Rimeworks foot, groups: [
+           {id: rind.rime.flight, who: {pruners.A: 6}, mode: patrol, three_way: true,
+            note: 'de-icing the fins; the Rime Sentries below stand up as it passes'},
+           {id: rind.rime.sentries, who: {rime_walkers.B: 4, rime_walkers.C: 2}, mode: hidden, reveal: 900,
+            note: 'revealed by distance off the fins; no ambush space of their own (the old R-3 request is withdrawn,
+            PLAN.md 10.17)'},
+           {id: rind.rime.door, who: {arborists.A: 1}, mode: placed},
+           {id: rind.rime.walkers, spawn: {slot: 2, markers: 3}},
+           {id: rind.leak.ne, who: {yetis.B: 2}, mode: placed},
+           {id: rind.rime.silverback, who: {yetis.C: 1, yetis.B: 2}, mode: placed, note: 'at the mouth of the Spill canyon'},
+           {id: rind.rime.yetis, spawn: {slot: 3, markers: 1}}],
+         largest: '91/286'}
+      - {room: Spill canyon, groups: [
+           {id: rind.spill.webs, spawn: {slot: 1, markers: 2}, note: 'webs across the canyon, 1,024 wide'},
+           {id: rind.spill.walkers, spawn: {slot: 2, markers: 3}}],
+         largest: '80/253'}
+      - {room: The Thawed's pocket, kind: boss, groups: [
+           {id: rind.spill.thawed, who: {boss.the_thawed: 1}, mode: hidden,
+            note: 'marked hunt; frozen in the far wall until the party steps into the pocket; a swimmer bound to the
+            pool (2,560 across, 768 deep). Lane W''s six icicles overhead are destructibles'}],
+         largest: '170/420 (bound to its pool)'}
+      - {room: The Limb overlook, kind: opt, groups: [], note: 'quiet: stars below the parapet, a canister'}
+
+  # ===============================================================================================================
+  kr_firstleaf:
+    stem: kr_firstleaf.odm
+    name: Firstleaf
+    levels: [50, 92]
+    # environment.yml `canister` (lane W, 2026-12-05, lane O's request): the Fall's canister in its ice block holds loot
+    # only (treasure level 3, no fixed item; it refills with the map); the Terrace's seed canister an Ironwood nut and a
+    # Quickpod, kept through a refill (seeds never come back).
+    canisters:
+      fall: {treasure_level: 3, fixed: []}
+      seed_canister: {fixed: [ironwood, quickpod], refill: false}   # objects.yml chests[].refill: false (batch 5)
+    slots:
+      - {slot: 1, family: KR Pollinator, tier: 2, count: [4, 6], weight: 40}
+      - {slot: 2, family: KR Bloomstag, tier: 2, count: [3, 5], weight: 35}
+      - {slot: 3, family: KR Mantis, tier: 2, count: [1, 3], weight: 25}
+    areas:
+      - area: Arrival Terrace
+        note: 'Nothing hostile. The view is the event.'
+        groups: []
+      - area: West Lawns
+        note: 'The first fights and the first three-way. Banks 1 (42.5, 64) and 10 (52, 95).'
+        groups:
+          - {id: fl.lawns.herd, at: [49.5, 73.5], who: {bloomstags.A: 5, bloomstags.B: 3}, mode: herd,
+             path: [[45, 68.5], [59, 78], [54.5, 97]]}
+          - {id: fl.lawns.first_sweep, at: [38.2, 63.2], who: {pruners.B: 6, sowers.A: 1}, mode: scripted, three_way: true,
+             when: 'once, when the party first comes within 2,000 units of the herd: it comes down from the rail at the
+             middle of the Terrace to Glasshouse leg, 20 cells from either halt and 13 from the herd and the party,
+             and its script sends it to the herd''s cell (behaviour `moveTo`), so the party watches the Gardeners
+             open on the stock. Not counted against the sweep budget.'}
+          - {id: fl.lawns.clover, at: [59, 66], spawn: {slot: 1, markers: 2}}
+          - {id: fl.lawns.stags, at: [47, 102], spawn: {slot: 2, markers: 2}}
+          - {id: fl.lawns.bank1, at: [42.5, 64], who: {banks1.A: 1}, mode: placed, young: bloomstags.D}
+          - {id: fl.lawns.bank10, at: [52, 95], who: {banks1.J: 1}, mode: placed, young: bloomstags.D}
+      - area: Nursery Rows
+        note: 'The Glasshouse (45, 40). Snapdragons in planted rows; the crew works the rows, nine and a half cells west of the Glasshouse halt (47, 45).'
+        groups:
+          - {id: fl.rows.snaps, at: [39, 49.5], who: {snapdragons.A: 10, snapdragons.B: 4}, mode: placed,
+             note: 'in two straight rows the path runs between: the party sees the spacing and picks a gap'}
+          - {id: fl.rows.crew, at: [37.5, 45], who: {sowers.A: 3, misters.A: 2, pruners.A: 6}, mode: placed, three_way: true,
+             note: 'weeding the rows: the Pruners are at the snapdragons when the party arrives'}
+          - {id: fl.rows.house, ambush: F-1, at: [37.5, 35], who: {mantises.A: 5, mantises.B: 3}, mode: hidden,
+             note: 'inside the fogged second glasshouse'}
+          - {id: fl.rows.panes, at: [37.5, 35], who: {breakables.K: 18}, mode: placed,
+             note: 'stand-ins for lane W''s eighteen glasshouse panes (structures): slice 1 only, gone with W-9'}
+          - {id: fl.rows.bees, at: [56.5, 33], spawn: {slot: 1, markers: 1}}
+      - area: North meads and the aqueduct
+        note: 'Bank 2 (71, 35), bank 3 (95, 42.5).'
+        groups:
+          - {id: fl.north.couatls, at: [68.5, 30], who: {couatls.A: 2}, mode: placed, note: 'at the foot of the Sluice'}
+          - {id: fl.north.lights, at: [87.5, 59], who: {seedlights.A: 6}, mode: placed}
+          - {id: fl.north.stags, at: [78, 45], spawn: {slot: 2, markers: 2}}
+          - {id: fl.north.pier, at: [72.5, 30], who: {breakables.B: 1}, mode: placed, note: 'fixture: the cracked aqueduct pier'}
+          - {id: fl.north.bank2, at: [71, 35], who: {banks1.B: 1}, mode: placed, young: pollinators.D}
+          - {id: fl.north.bank3, at: [95, 42.5], who: {banks1.C: 1}, mode: placed, young: pollinators.D}
+      - area: The First Tree
+        note: 'The hill at (90, 73.5). The felling is the deck''s clearest three-way: watch it or join it.'
+        groups:
+          - {id: fl.tree.ring, at: [90, 78], who: {treants.A: 4, treants.B: 2}, mode: placed,
+             note: 'rooted in a ring round the hill; gaps of 6 cells between them'}
+          - {id: fl.tree.door, at: [90, 74.5], who: {treants.C: 2}, mode: placed, note: 'either side of the root door'}
+          - {id: fl.tree.felling, at: [83, 80.5], who: {arborists.A: 2, arborists.B: 1, pruners.B: 6}, mode: placed,
+             three_way: true, note: 'sawing at the western treant of the ring'}
+          - {id: fl.tree.mantis, at: [97, 66], spawn: {slot: 3, markers: 1}}
+      - area: Blossom Orchards
+        note: 'The Apiary (128, 42.5) and its halt (123.5, 47). Eight hung hives to shoot down (lane W''s count).'
+        groups:
+          - {id: fl.orch.bees, at: [114, 54.5], spawn: {slot: 1, markers: 5}}
+          - {id: fl.orch.hives, at: [130.5, 49.5], who: {hung.A: 8}, mode: placed,
+             note: 'fixtures: lane W''s eight hung hives on the orchard boughs; shoot one down on what stands under it'}
+          - {id: fl.orch.soldiers, at: [130, 42.5], who: {pollinators.C: 4}, mode: placed, note: 'the spire''s door guard'}
+          - {id: fl.orch.couatls, at: [116, 35], who: {couatls.A: 3, couatls.B: 2}, mode: placed}
+          - {id: fl.orch.griffins, at: [135, 35], who: {griffins.A: 3, griffins.B: 1}, mode: placed,
+             note: 'roosting on the eastern comb spires'}
+          - {id: fl.orch.smokers, at: [118.5, 56.5], who: {misters.A: 2, arborists.A: 1, pruners.B: 6}, mode: placed,
+             three_way: true, note: 'smoking a wild comb; the swarm is on them'}
+          - {id: fl.orch.mantis, at: [142.5, 47], spawn: {slot: 3, markers: 2}}
+          - {id: fl.orch.caps, at: [129, 40.5], who: {breakables.D: 6}, mode: placed,
+             note: 'fixtures: six wax caps on the spires; loot in four, two Brood Pollinators in each of the other two'}
+          - {id: fl.orch.bank4, at: [114, 68.5], who: {banks1.D: 1}, mode: placed, young: pollinators.D}
+          - {id: fl.orch.bank5, at: [142.5, 71], who: {banks1.E: 1}, mode: placed, young: pollinators.D}
+      - area: River Meads
+        note: 'The herd road and the White Hart (83, 104.5). Bank 8 (83, 111.5). Tree halt (87.5, 85).'
+        groups:
+          - {id: fl.meads.hart, at: [83, 104.5], who: {boss.white_hart: 1, bloomstags.A: 6, bloomstags.B: 4, bloomstags.C: 2},
+             mode: herd, path: [[68.5, 99.5], [85, 104.5], [104.5, 106.5], [85, 104.5]], note: 'marked hunt; the Royals feed its shield'}
+          - {id: fl.meads.unicorns, at: [99.5, 102], who: {unicorns.A: 4, unicorns.B: 2, unicorns.C: 1}, mode: herd,
+             path: [[95, 97], [106.5, 102]]}
+          - {id: fl.meads.damsels, at: [78, 92.5], who: {damselflies.A: 8, damselflies.B: 4}, mode: placed,
+             note: 'three flights of four along the Sluice'}
+          - {id: fl.meads.koi, at: [92.5, 98.5], who: {koi.A: 3}, mode: placed, note: 'one to a river pool'}
+          - {id: fl.meads.bees, at: [73.5, 109], spawn: {slot: 1, markers: 1}}
+          - {id: fl.meads.bank8, at: [83, 111.5], who: {banks1.H: 1}, mode: placed, young: bloomstags.D}
+      - area: The Parterre
+        note: 'The hedge maze at (73.5, 130.5), a dew basin and a chest at its centre. Bank 9 (56.5, 125.5), bank 7 (102, 123.5).'
+        groups:
+          - {id: fl.part.mantis, at: [73.5, 128.5], who: {mantises.B: 4, mantises.C: 1}, mode: hidden, reveal: 500}
+          - {id: fl.part.snaps, at: [71.5, 132.5], who: {snapdragons.B: 4, snapdragons.C: 2}, mode: placed,
+             note: 'at the dead ends, never on the through route'}
+          - {id: fl.part.crew, ambush: F-2, at: [77.5, 134.5], who: {arborists.B: 1, sowers.B: 1, pruners.B: 6}, mode: hidden,
+             three_way: true, note: 'in the hedge room behind a thin panel of the second ring; the mantises of the maze are waiting for them'}
+          - {id: fl.part.stags, at: [61.5, 135], spawn: {slot: 2, markers: 1}}
+          - {id: fl.part.panels, at: [73.5, 130.5], who: {breakables.A: 12}, mode: placed, note: 'fixtures: lane W''s twelve thin hedge panels'}
+          - {id: fl.part.bank9, at: [56.5, 125.5], who: {banks1.I: 1}, mode: placed, young: bloomstags.D}
+          - {id: fl.part.bank7, at: [102, 123.5], who: {banks1.G: 1}, mode: placed, young: bloomstags.D}
+      - area: The Fall
+        note: 'The frozen circle at (42.5, 133): Rind stock on the spring deck. A canister.'
+        groups:
+          - {id: fl.fall.rime, at: [42.5, 133], who: {rime_walkers.B: 3, rime_walkers.C: 1}, mode: hidden, reveal: 700}
+          - {id: fl.fall.block, at: [42.5, 133], who: {breakables.C: 1}, mode: placed, note: 'fixture: the ice block over the Fall''s canister'}
+          - {id: fl.fall.yetis, ambush: F-3, at: [42.5, 133], who: {yetis.C: 2}, mode: hidden}
+      - area: The Lilymere
+        note: 'The lake. Islandback (123.5, 131.5). The Aviary stands sealed on its cliff (145, 123.5). Lakeside halt (130.5, 109).'
+        groups:
+          - {id: fl.mere.island, at: [123.5, 131.5], who: {boss.islandback: 1}, mode: placed,
+             note: 'passive until the canister on its shell is touched'}
+          - {id: fl.mere.koi, ambush: F-4, at: [118.5, 118.5], who: {koi.B: 3, koi.C: 1}, mode: hidden}
+          - {id: fl.mere.damsels, at: [118.5, 116], who: {damselflies.B: 4, damselflies.C: 4}, mode: placed}
+          - {id: fl.mere.cliff, at: [142.5, 121], who: {griffins.B: 2, griffins.C: 1}, mode: placed}
+          - {id: fl.mere.bees, at: [135, 99.5], spawn: {slot: 1, markers: 1}}
+          - {id: fl.mere.mantis, at: [114, 140], spawn: {slot: 3, markers: 2}}
+          - {id: fl.mere.bank6, at: [128, 95], who: {banks1.F: 1}, mode: placed, young: pollinators.D}
+      - area: Lock Approach
+        note: 'The Gardeners'' strongpoint before the Season Lock (152.5, 90).'
+        groups:
+          - {id: fl.lock.guard, at: [141, 96], who: {arborists.B: 2, arborists.C: 1, sowers.B: 2, misters.B: 1, pruners.C: 6},
+             mode: placed}
+          - {id: fl.lock.stags, at: [137.5, 80.5], spawn: {slot: 2, markers: 1}}
+
+  # ===============================================================================================================
+  kr_lastleaf:
+    stem: kr_lastleaf.odm
+    name: Lastleaf
+    levels: [100, 125]
+    slots:
+      - {slot: 1, family: KR Greenwolf, tier: 2, count: [3, 5], weight: 35}
+      - {slot: 2, family: KR Mycoid, tier: 2, count: [2, 4], weight: 30}
+      - {slot: 3, family: KR Basilisk, tier: 2, count: [1, 3], weight: 35}
+    areas:
+      - area: Lock Forecourt
+        note: 'Quiet. The Sun Rail tower (27.5, 68.5) stands locked in view; its guard appears with the third Almanac.'
+        groups:
+          - {id: ll.gate.tower, at: [28, 70.5], who: {arborists2.C: 2, heliostats.C: 2}, mode: scripted,
+             when: 'when all three Almanacs are held (hidden group revealed)'}
+      - area: Sunken Terraces
+        note: 'The paddies. D09 (49.5, 47). Bank 12 (61.5, 42.5). Terraces halt (54.5, 59).'
+        groups:
+          - {id: ll.terr.koi, at: [45, 47], who: {koi2.A: 4, koi2.B: 2}, mode: placed, note: 'one or two to a pool'}
+          - {id: ll.terr.hydras, at: [54.5, 52], who: {hydras.A: 3, hydras.B: 1}, mode: placed,
+             note: 'in the third pool, as the painting has it'}
+          - {id: ll.terr.lights, at: [40, 54.5], who: {seedlights2.A: 6}, mode: placed}
+          - {id: ll.terr.crew, at: [56.5, 37.5], who: {sowers2.A: 2, pruners2.A: 6}, mode: placed, three_way: true,
+             note: 'replanting lotus beside the hydra pool'}
+          - {id: ll.terr.wolves, at: [64, 61.5], spawn: {slot: 1, markers: 1}}
+          - {id: ll.terr.bank12, at: [61.5, 42.5], who: {banks3.B: 1}, mode: placed, young: greenwolves.D}
+      - area: The Fallow
+        note: 'Ploughed earth; the Regard works here too (lane W). Banks 6 (102, 35) and 7 (80.5, 56.5).'
+        groups:
+          - {id: ll.fallow.column, at: [92.5, 47], who: {tillers.A: 3}, mode: patrol, path: [[75.5, 47], [111.5, 47]]}
+          - {id: ll.fallow.herd, at: [87.5, 37.5], who: {furrowbacks.A: 4, furrowbacks.B: 2}, mode: herd,
+             path: [[78, 35], [106.5, 40]], three_way: true, note: 'the column ploughs through the herd''s road'}
+          - {id: ll.fallow.basilisks, at: [104.5, 56.5], spawn: {slot: 3, markers: 2}}
+          - {id: ll.fallow.bank6, at: [102, 35], who: {banks2.F: 1}, mode: placed, young: greenwolves.D}
+          - {id: ll.fallow.bank7, at: [80.5, 56.5], who: {banks2.G: 1}, mode: placed, young: greenwolves.D}
+      - area: Gold Fields
+        note: 'Standing grain, the Regard and lane W''s six Tiller lanes, one sensor post each (p1 to p6). The Combine
+               (92.5, 85) and its halt (87.5, 78). Banks 1 (47, 78), 2 (66, 68.5), 3 (83, 102), 4 (104.5, 71), 5 (121, 83).'
+        groups:
+          - {id: ll.gold.lane1, at: [56.5, 83], who: {tillers.A: 1, tillers.B: 1}, mode: patrol, lane: 1, post: p1}
+          - {id: ll.gold.lane2, at: [71, 78], who: {tillers.A: 1, tillers.B: 1}, mode: patrol, lane: 2, post: p2}
+          - {id: ll.gold.lane3, at: [106.5, 80.5], who: {tillers.A: 1, tillers.B: 1}, mode: patrol, lane: 3, post: p3}
+          - {id: ll.gold.lane4, at: [114, 95], who: {tillers.A: 1, tillers.B: 1}, mode: patrol, lane: 4, post: p4}
+          - {id: ll.gold.lane5, at: [78, 104.5], who: {tillers.A: 1, tillers.B: 1}, mode: patrol, lane: 5, post: p5}
+          - {id: ll.gold.lane6, at: [59, 102], who: {tillers.A: 1, tillers.C: 1}, mode: patrol, lane: 6, post: p6,
+             note: 'two Tillers a lane, end to end along lane W''s lane; a lane''s post down, its pair parks for good'}
+          - {id: ll.gold.posts, at: [56.5, 83], who: {sensor_posts.A: 1, sensor_posts.B: 1, sensor_posts.C: 1, sensor_posts.D: 1,
+             sensor_posts.E: 1, sensor_posts.F: 1}, mode: placed, note: 'fixtures: post N at lane W''s cell pN'}
+          - {id: ll.gold.bays, ambush: L-1, at: [66, 90], who: {tillers.B: 2}, mode: hidden, note: 'one in each field bay under its hatch'}
+          - {id: ll.gold.heliostats, at: [87.5, 95], who: {heliostats.A: 6, heliostats.B: 3}, mode: placed,
+             note: 'one to a mirror stand, at least 8 cells apart'}
+          - {id: ll.gold.gleaners, at: [78, 83], who: {gleaners.A: 20, gleaners.B: 12}, mode: placed,
+             note: 'four flocks of eight; they ignore a party that carries no seed'}
+          - {id: ll.gold.swath_herd, at: [114, 85], who: {furrowbacks.B: 3, furrowbacks.C: 1}, mode: herd,
+             path: [[102, 85], [142.5, 85]], note: 'grazing the one mown swath'}
+          - {id: ll.gold.wolves, at: [64, 104.5], spawn: {slot: 1, markers: 4}}
+          - {id: ll.gold.hatch, at: [96.5, 87], who: {breakables.J: 1}, mode: placed, note: 'fixture: the Combine''s side hatch'}
+          - {id: ll.gold.combine, at: [94.5, 87], who: {arborists2.B: 2, sowers2.A: 2}, mode: placed}
+          - {id: ll.gold.bank1, at: [47, 78], who: {banks2.A: 1}, mode: placed, young: greenwolves.D}
+          - {id: ll.gold.bank2, at: [66, 68.5], who: {banks2.B: 1}, mode: placed, young: greenwolves.D}
+          - {id: ll.gold.bank3, at: [83, 102], who: {banks2.C: 1}, mode: placed, young: greenwolves.D}
+          - {id: ll.gold.bank4, at: [104.5, 71], who: {banks2.D: 1}, mode: placed, young: greenwolves.D}
+          - {id: ll.gold.bank5, at: [121, 83], who: {banks2.E: 1}, mode: placed, young: greenwolves.D}
+      - area: The Russetwood
+        note: 'The Sire (109, 140) in its hollow, 12 cells across. The Byre stands sealed (54.5, 121). Russetwood halt
+               (80.5, 121). Banks 8 (49.5, 135) and 9 (97, 133). Eight hung seed pods (lane W''s count).'
+        groups:
+          - {id: ll.wood.fence, at: [54.5, 119], who: {breakables.F: 8}, mode: placed, note: 'fixtures: the Byre yard''s eight fence panels'}
+          - {id: ll.wood.logs, at: [118.5, 128], who: {breakables.H: 2}, mode: placed, note: 'fixtures: two hollow logs across the rides'}
+          - {id: ll.wood.treants, at: [78, 133], who: {treants2.A: 10, treants2.B: 5, treants2.C: 2}, mode: placed,
+             note: 'rooted among the real trees in threes; the party learns to look for the faces'}
+          - {id: ll.wood.wolves, at: [71, 137.5], spawn: {slot: 1, markers: 3}}
+          - {id: ll.wood.alphas, ambush: L-4, at: [95, 130.5], who: {greenwolves.C: 3, greenwolves.A: 12}, mode: hidden, note: 'three leaf drifts: an Alpha and four wolves under each'}
+          - {id: ll.wood.basilisks, at: [47, 128], spawn: {slot: 3, markers: 6}}
+          - {id: ll.wood.kings, at: [42.5, 145], who: {basilisks.C: 2}, mode: placed}
+          - {id: ll.wood.pods, at: [73.5, 128], who: {hung.B: 8}, mode: placed,
+             note: 'fixtures: lane W''s eight hung seed pods over the rides, where the wolves run'}
+          - {id: ll.wood.lights, at: [64, 125.5], who: {seedlights2.A: 8, seedlights2.B: 6}, mode: placed}
+          - {id: ll.wood.pool, at: [125.5, 123.5], who: {hydras.B: 2, hydras.C: 1}, mode: placed}
+          - {id: ll.wood.crew, at: [87.5, 116], who: {arborists2.A: 3, pruners2.A: 6}, mode: placed, three_way: true,
+             note: 'felling at the wood''s edge by the Russetwood halt'}
+          - {id: ll.wood.sire, at: [109, 140], who: {boss.the_sire: 1}, mode: dormant,
+             wakes: 'a hit, or the party within 600 units', note: 'marked hunt, asleep under the leaves'}
+          - {id: ll.wood.bank8, at: [49.5, 135], who: {banks2.H: 1}, mode: placed, young: greenwolves.D}
+          - {id: ll.wood.bank9, at: [97, 133], who: {banks2.I: 1}, mode: placed, young: greenwolves.D}
+      - area: The Granary
+        note: 'The seven silos (128, 42.5). Granary halt (121, 47).'
+        groups:
+          - {id: ll.gran.silos, at: [134, 38.5], who: {breakables.E: 2}, mode: placed, note: 'fixtures: the two cracked silo walls'}
+          - {id: ll.gran.crew, at: [130, 40.5], who: {arborists2.A: 2, arborists2.B: 1, sowers2.B: 2, pruners2.B: 12},
+             mode: placed}
+          - {id: ll.gran.gleaners, ambush: L-3, at: [134, 38.5], who: {gleaners.B: 6, gleaners.C: 2}, mode: hidden, three_way: true,
+             note: 'at the spilled grain; the Pruners drive them off and they come back'}
+      - area: The Midden
+        note: 'D10 (142.5, 75.5). The compost steams. Bank 11 (145, 104.5). Midden halt (135, 71).'
+        groups:
+          - {id: ll.mid.pits, ambush: L-2, at: [145, 85], who: {culls.A: 1, culls.B: 1, culls.C: 1}, mode: hidden,
+             note: 'one in each of the three pits that hold no loot'}
+          - {id: ll.mid.crusts, at: [145, 85], who: {breakables.G: 6}, mode: placed, note: 'fixtures: six crust plates; loot under three, a pit of L-2 under three'}
+          - {id: ll.mid.culls, at: [142.5, 80.5], who: {culls.A: 4, culls.B: 2}, mode: placed}
+          - {id: ll.mid.spores, at: [137.5, 90], spawn: {slot: 2, markers: 8}}
+          - {id: ll.mid.crew, at: [140, 66], who: {arborists2.A: 1, sowers2.A: 1, pruners2.A: 6}, mode: placed,
+             three_way: true, note: 'tipping a load at the Midden halt; the Culls come up the heap'}
+          - {id: ll.mid.basilisks, at: [149.5, 64], spawn: {slot: 3, markers: 2}}
+          - {id: ll.mid.bank11, at: [145, 104.5], who: {banks3.A: 1}, mode: placed, young: greenwolves.D}
+      - area: Tiller Yard
+        note: 'Old Share (142.5, 128). Bank 10 (128, 118.5). Yard halt (133, 116).'
+        groups:
+          - {id: ll.yard.cells, at: [142.5, 124], who: {breakables.I: 4}, mode: placed, note: 'fixtures: four fuel cells round Old Share''s floor'}
+          - {id: ll.yard.share, at: [142.5, 128], who: {boss.old_share: 1}, mode: dormant,
+             wakes: 'the party within 2,000 units', note: 'marked hunt'}
+          - {id: ll.yard.parked, at: [142.5, 122], who: {tillers.A: 4, tillers.B: 2}, mode: dormant,
+             wakes: 'two start when Old Share is at half health; any one starts when it is hit', note: 'lane W''s north row'}
+          - {id: ll.yard.mirror, at: [149.5, 114], who: {heliostats.B: 2, heliostats.C: 1}, mode: placed}
+          - {id: ll.yard.wolves, at: [135, 140], spawn: {slot: 1, markers: 1}}
+          - {id: ll.yard.bank10, at: [128, 118.5], who: {banks2.J: 1}, mode: placed, young: greenwolves.D}
+
+  # ===============================================================================================================
+  # Dungeons. Slots as Hesper's: tier 3 for the natives. `largest`: the biggest collision body that must pass the
+  # room's doors (height/radius); bosses and rooted bodies never leave their room.
+  kr_d01:
+    stem: kr_d01.blv
+    name: The Lock
+    size: S
+    levels: [30, 65]
+    slots:
+      - {slot: 1, family: KR Pruner, tier: 2, count: [3, 5], weight: 60}
+      - {slot: 2, family: KR Frost Weaver, tier: 3, count: [2, 4], weight: 40}
+    rooms:
+      - {room: Outer hatch, groups: [{id: d01.hatch.webs, who: {weavers.A: 4}, mode: placed}], largest: '110/70'}
+      - {room: Decon vestibule, groups: [{id: d01.decon.crew, who: {pruners.B: 2, arborists.A: 1},
+                                          mode: placed},
+                                         {id: d01.decon.drawers, ambush: D01-1, who: {pruners.A: 6}, mode: hidden, note: 'three in each ceiling drawer'},
+                                         {id: d01.decon.sp, spawn: {slot: 2, markers: 1}},
+                                         {id: d01.decon.sp2, spawn: {slot: 1, markers: 2}}], largest: '320/64'}
+      - {room: Pressure hall, kind: boss, groups: [{id: d01.boss, who: {boss.hatch_warden: 2}, mode: placed}],
+         largest: '200/100 (anchored)', note: 'lane W hangs six icicles here (destructibles)'}
+      - {room: Lift shaft, groups: [], note: 'no fight: the ride is the set piece'}
+      - {room: Window gallery, groups: [], note: 'no fight (lane W): the glass wall over the valley'}
+      - {room: Terrace door, groups: []}
+  kr_d02:
+    stem: kr_d02.blv
+    name: The Cold Stacks
+    size: M
+    levels: [35, 75]
+    slots:
+      - {slot: 1, family: KR Pruner, tier: 3, count: [3, 5], weight: 40}
+      - {slot: 2, family: KR Rime Walker, tier: 3, count: [2, 3], weight: 35}
+      - {slot: 3, family: KR Yeti, tier: 3, count: [1, 2], weight: 25}
+    rooms:
+      - {room: Hatch, groups: []}
+      - {room: Index hall, groups: [{id: d02.index.crew, who: {pruners.A: 6, arborists.A: 1}, mode: placed},
+                                    {id: d02.index.ice, ambush: D02-1, who: {rime_walkers.A: 4, rime_walkers.B: 2}, mode: hidden}], largest: '320/64'}
+      - {room: Tube gallery, groups: [{id: d02.tube.patrol, who: {arborists.A: 2, pruners.B: 6}, mode: patrol},
+                                      {id: d02.tube.specimens, ambush: D02-2, who: {weavers.C: 1, yetis.B: 2, rime_walkers.B: 2},
+                                       mode: hidden, note: 'lane W''s twelve tubes: loot in six, one of these in five, one empty'},
+                                      {id: d02.tube.sp, spawn: {slot: 2, markers: 1}}], three_way: true, largest: '320/64'}
+      - {room: Thaw bay, kind: set, groups: [{id: d02.thaw.stock, who: {yetis.B: 3, weavers.B: 5}, mode: placed},
+                                             {id: d02.thaw.griffin, who: {boss.first_griffin: 1}, mode: scripted,
+                                              when: 'when half the bay''s stock is dead its tube cracks'}],
+         largest: '240/100 (flyer; the bay needs 1,280 of height)'}
+      - {room: The tall drawers, kind: opt, groups: [], note: 'K-6: nothing here. The quiet is the point.'}
+      - {room: Pest file, kind: opt, groups: [{id: d02.pest.guard, who: {arborists.B: 2}, mode: placed}], largest: '320/64'}
+      - {room: Manifest console, groups: [{id: d02.manifest.detail, ambush: D02-3, who: {arborists.A: 2, pruners.B: 4}, mode: hidden, note: 'the guard bay behind the scratched panel'}], largest: '250/70'}
+      - {room: The Archivist's stack, kind: boss, groups: [{id: d02.boss, who: {boss.archivist: 1}, mode: placed}],
+         largest: '420/160 (anchored)'}
+  kr_d03:
+    stem: kr_d03.blv
+    name: The Rimeworks
+    size: M
+    levels: [40, 80]
+    slots:
+      - {slot: 1, family: KR Rime Walker, tier: 3, count: [2, 3], weight: 40}
+      - {slot: 2, family: KR Frost Weaver, tier: 3, count: [3, 5], weight: 35}
+      - {slot: 3, family: KR Pruner, tier: 3, count: [3, 5], weight: 25}
+    rooms:
+      - {room: Fin root, groups: [{id: d03.root.walkers, who: {rime_walkers.A: 4}, mode: hidden, reveal: 600}],
+         largest: '220/70'}
+      - {room: Coolant gallery, groups: [{id: d03.cool.flight, ambush: D03-1, who: {pruners.B: 6, pruners.A: 6}, mode: hidden},
+                                         {id: d03.cool.webs, who: {weavers.B: 6}, mode: placed},
+                                         {id: d03.cool.sp, spawn: {slot: 2, markers: 1}}], three_way: true,
+         largest: '110/70'}
+      - {room: Pump hall, groups: [{id: d03.pump.crew, who: {arborists.A: 2, arborists.B: 1, misters.A: 2, pruners.B: 6},
+                                    mode: placed},
+                                   {id: d03.pump.ice, who: {rime_walkers.B: 3}, mode: hidden, reveal: 700},
+                                   {id: d03.pump.sp, spawn: {slot: 1, markers: 2}}], three_way: true, largest: '320/64'}
+      - {room: Vane stair, kind: set, groups: [{id: d03.vane.ice, ambush: D03-2, who: {rime_walkers.C: 1, rime_walkers.B: 1}, mode: hidden, note: 'frozen behind the ice panel in the west wall beside the second landing'},
+                                               {id: d03.vane.webs, who: {weavers.B: 4, weavers.C: 2}, mode: placed}], largest: '127/80',
+         note: 'nothing with a missile above a ladder: the climb is fought on the landings'}
+      - {room: Cold room, kind: opt, groups: [{id: d03.cold.colossi, who: {rime_walkers.C: 1}, mode: hidden, reveal: 500}],
+         largest: '286/91'}
+      - {room: Fin crown, kind: boss, groups: [{id: d03.boss, who: {boss.winter_warden: 1}, mode: placed}],
+         largest: '420/80'}
+  kr_d04:
+    stem: kr_d04.blv
+    name: The Glasshouse
+    size: M
+    levels: [50, 85]
+    slots:
+      - {slot: 1, family: KR Mantis, tier: 3, count: [1, 3], weight: 35}
+      - {slot: 2, family: KR Snapdragon, tier: 3, count: [1, 2], weight: 30}
+      - {slot: 3, family: KR Pollinator, tier: 3, count: [4, 6], weight: 35}
+    rooms:
+      - {room: Potting hall, groups: [{id: d04.pot.crew, who: {sowers.A: 1, pruners.B: 6}, mode: placed}], largest: '170/70'}
+      - {room: Palm house, kind: set, groups: [{id: d04.palm.baskets, ambush: D04-1, who: {mantises.A: 4, mantises.B: 2}, mode: hidden, note: 'two in each of the three hanging baskets'},
+                                               {id: d04.palm.mantis, who: {mantises.A: 1, mantises.B: 1}, mode: hidden,
+                                               reveal: 0, note: 'two step out with each mist cycle (once a minute)'},
+                                              {id: d04.palm.snaps, who: {snapdragons.A: 4}, mode: placed},
+                                              {id: d04.palm.sp, spawn: {slot: 3, markers: 1}}], largest: '200/60'}
+      - {room: Fern house, groups: [{id: d04.fern.snaps, who: {snapdragons.B: 4}, mode: placed,
+                                      note: 'rooted where the party has to walk, with gaps a party can pick'},
+                                     {id: d04.fern.frame, ambush: D04-2, who: {sowers.A: 1, misters.A: 1, sowers.D: 4}, mode: hidden, note: 'a Sower, its Mister and four rooted Snap Pods sealed in the cold frame'}], largest: '230/69'}
+      - {room: Orchid house, groups: [{id: d04.orchid.mantis, who: {mantises.B: 4, mantises.C: 2}, mode: hidden, reveal: 450},
+                                      {id: d04.orchid.misters, who: {misters.A: 1}, mode: placed},
+                                      {id: d04.orchid.sp, spawn: {slot: 1, markers: 1}}], three_way: true, largest: '240/72'}
+      - {room: Lily tank, kind: opt, groups: [{id: d04.lily.koi, who: {koi.B: 1}, mode: placed, note: 'one, bound to the tank (512 deep); the chest on the bed is a dive of 3 s'},
+                                              {id: d04.lily.damsels, who: {damselflies.A: 4}, mode: placed}],
+         largest: '291/112 (leashed to the tank)'}
+      - {room: Stove house, kind: boss, groups: [{id: d04.boss, who: {boss.pale_lady: 1}, mode: hidden, reveal: 0}],
+         largest: '330/90'}
+  kr_d05:
+    stem: kr_d05.blv
+    name: The Apiary
+    size: M
+    levels: [45, 85]
+    slots:
+      - {slot: 1, family: KR Pollinator, tier: 3, count: [4, 6], weight: 70}
+      - {slot: 2, family: KR Seedlight, tier: 2, count: [2, 4], weight: 30}
+    rooms:
+      - {room: Entrance cleft, groups: [{id: d05.slit.guard, who: {pollinators.A: 6}, mode: placed}], largest: '120/50'}
+      - {room: Honey hall, groups: [{id: d05.honey.bees, who: {pollinators.A: 8, pollinators.B: 4}, mode: placed},
+                                         {id: d05.honey.sp, spawn: {slot: 1, markers: 1}}], largest: '120/50'}
+      - {room: Brood comb, groups: [{id: d05.brood.drop, ambush: D05-1, who: {pollinators.D: 8}, mode: hidden, note: 'four on each ceiling cap'},
+                                    {id: d05.brood.cells, who: {pollinators.D: 4}, mode: hidden, reveal: 400,
+                                     note: 'capped cells open in fours as the party passes; no more than twelve'},
+                                    {id: d05.brood.soldiers, who: {pollinators.C: 3}, mode: placed}], largest: '138/58'}
+      - {room: The dance floor, kind: set, groups: [{id: d05.dance.crew, who: {arborists.B: 2, misters.A: 2, sowers.A: 1,
+                                                    pruners.B: 6}, mode: placed},
+                                                   {id: d05.dance.swarm, who: {pollinators.B: 10, pollinators.C: 4},
+                                                    mode: placed},
+                                                   {id: d05.dance.sp, spawn: {slot: 1, markers: 2}}], three_way: true,
+         largest: '320/64', note: '36 bodies with the spawns: the engine''s indoor cap is 48. Lane W''s three smokers and four
+         hung hives (destructibles) are here'}
+      - {room: Wax works, kind: opt, groups: [{id: d05.wax.lights, who: {seedlights.A: 6}, mode: placed},
+                                              {id: d05.wax.chamber, ambush: D05-2, who: {pollinators.B: 6, pollinators.C: 2}, mode: hidden, note: 'the sealed brood chamber behind the wax wall'}], largest: '138/58'}
+      - {room: Royal cell, kind: boss, groups: [{id: d05.boss, who: {boss.comb_queen: 1}, mode: placed}], largest: '380/140'}
+  kr_d06:
+    stem: kr_d06.blv
+    name: Heartwood
+    size: L
+    levels: [55, 92]
+    slots:
+      - {slot: 1, family: KR Mantis, tier: 3, count: [1, 3], weight: 35}
+      - {slot: 2, family: KR Seedlight, tier: 3, count: [2, 4], weight: 35}
+      - {slot: 3, family: KR Griffin, tier: 2, count: [1, 2], weight: 30}
+    rooms:
+      - {room: Root cellar, groups: [{id: d06.root.snaps, who: {snapdragons.B: 4}, mode: placed},
+                                     {id: d06.root.lights, who: {seedlights.A: 6}, mode: placed},
+                                     {id: d06.root.sp, spawn: {slot: 2, markers: 2}}], largest: '230/69'}
+      - {room: Root gallery, kind: opt, groups: [], note: 'a sap tap (lane W); quiet'}
+      - {room: Sapwood spiral, groups: [{id: d06.sap.treants, who: {treants.A: 3}, mode: placed,
+                                        note: 'grown into the wall at the three landings'},
+                                       {id: d06.sap.mantis, who: {mantises.B: 4}, mode: hidden, reveal: 450},
+                                       {id: d06.sap.sp, spawn: {slot: 1, markers: 3}}], largest: '420/90 (rooted)'}
+      - {room: The Hollow, kind: set, groups: [{id: d06.hollow.knot1, ambush: D06-1, who: {treants.B: 1}, mode: hidden, note: 'rooted in the knot cell at the first landing'},
+                                              {id: d06.hollow.knot2, ambush: D06-2, who: {treants.B: 1}, mode: hidden, note: 'rooted in the knot cell at the third landing'},
+                                               {id: d06.hollow.griffins, who: {griffins.A: 3, griffins.B: 2}, mode: placed,
+                                               note: 'nesting on the shelf fungus; they dive at the ladders'' landings'},
+                                              {id: d06.hollow.sp, spawn: {slot: 3, markers: 3}}], largest: '190/80 (flyer)'}
+      - {room: Burl chamber, kind: opt, groups: [{id: d06.burl.treants, who: {treants.B: 1}, mode: placed},
+                                                  {id: d06.burl.couatls, who: {couatls.B: 2}, mode: placed},
+                                                  {id: d06.burl.sp, spawn: {slot: 1, markers: 2}}], largest: '483/104 (rooted)'}
+      - {room: Sap cistern, kind: opt, groups: [{id: d06.cistern.lights, who: {seedlights.B: 6}, mode: placed},
+                                                {id: d06.cistern.couatls, who: {couatls.A: 2}, mode: placed},
+                                                {id: d06.cistern.sp, spawn: {slot: 2, markers: 2}}], largest: '180/60'}
+      - {room: Bough hall, groups: [{id: d06.bough.cables, ambush: D06-3, who: {arborists.B: 3, arborists.C: 1}, mode: hidden, note: 'two on each slab, lowered on cables'},
+                                    {id: d06.bough.garrison, who: {sowers.B: 2, misters.B: 2, pruners.C: 6}, mode: placed},
+                                   {id: d06.bough.sp, spawn: {slot: 3, markers: 2}}], three_way: true, largest: '346/69',
+         note: 'the garrison holds the hall; the griffins of the spawn markers come in through the open knots'}
+      - {room: The Knot, groups: [], note: 'quiet, before the crown (lane W)'}
+      - {room: The crown, kind: boss, groups: [{id: d06.boss, who: {boss.spring_warden: 1}, mode: placed},
+                                               {id: d06.boss.cables, who: {arborists.B: 6}, mode: scripted,
+                                                when: 'two at 75 %, 50 % and 25 % of her health, one down each standing
+                                                cable'}], largest: '420/80'}
+  kr_d07:
+    stem: kr_d07.blv
+    name: The Aviary
+    size: S
+    optional: true
+    levels: [70, 90]
+    slots:
+      - {slot: 1, family: KR Shrike, tier: 3, count: [3, 5], weight: 100}
+    rooms:
+      - {room: Wire gate, groups: [{id: d07.gate.shrikes, who: {shrikes.A: 6}, mode: placed}], largest: '80/50'}
+      - {room: Lower perches, groups: [{id: d07.perch.shrikes, who: {shrikes.A: 6, shrikes.B: 4}, mode: placed},
+                                       {id: d07.perch.griffins, who: {griffins.B: 2}, mode: placed},
+                                       {id: d07.perch.sp, spawn: {slot: 1, markers: 1}}], largest: '190/80 (flyer)'}
+      - {room: Hanging gardens, groups: [{id: d07.garden.snaps, who: {snapdragons.C: 3}, mode: placed},
+                                         {id: d07.garden.baskets, ambush: D07-1, who: {shrikes.B: 4}, mode: hidden, note: 'two in each nest basket'},
+                                         {id: d07.garden.birds, who: {shrikes.B: 2, shrikes.C: 2}, mode: placed},
+                                         {id: d07.garden.sp, spawn: {slot: 1, markers: 2}}], largest: '260/78'}
+      - {room: Sprinkler valve, kind: set, groups: [{id: d07.valve.keepers, who: {misters.C: 3}, mode: placed},
+                                                   {id: d07.valve.birds, who: {shrikes.B: 4}, mode: placed}],
+         three_way: true, largest: '66/121 (flyers only)',
+         note: 'lane W''s valve deck is 1,024 square and reached by a ladder: only flyers are placed on it'}
+      - {room: The nest, kind: boss, groups: [{id: d07.boss, who: {boss.sunbird: 1}, mode: placed}], largest: '330/150'}
+  kr_d08:
+    stem: kr_d08.blv
+    name: The Granary
+    size: M
+    levels: [100, 125]
+    slots:
+      - {slot: 1, family: KR Pruner II, tier: 3, count: [3, 5], weight: 40}
+      - {slot: 2, family: KR Mycoid, tier: 3, count: [2, 3], weight: 30}
+      - {slot: 3, family: KR Seedlight II, tier: 3, count: [2, 4], weight: 30}
+    rooms:
+      - {room: Weighhouse, groups: [{id: d08.weigh.crew, who: {sowers2.A: 2, pruners2.A: 6}, mode: placed}], largest: '170/70'}
+      - {room: Silo floor, groups: [{id: d08.silo.drift, ambush: D08-1, who: {tillers.A: 1}, mode: hidden, note: 'buried in the seed drift'},
+                                    {id: d08.silo.crew, who: {arborists2.A: 3, arborists2.B: 1, pruners2.B: 6}, mode: placed},
+                                    {id: d08.silo.gleaners, who: {gleaners.A: 8}, mode: placed,
+                                     note: 'always hostile in here: it is all seed'},
+                                    {id: d08.silo.sp, spawn: {slot: 1, markers: 2}}], three_way: true, largest: '320/64'}
+      - {room: Chute hall, groups: [{id: d08.chute.load, ambush: D08-2, who: {seedlights2.A: 6, mycoids.A: 2}, mode: hidden, note: 'three Chaff Lights in two chutes, two Mycoids in the third'},
+                                    {id: d08.chute.rot, who: {mycoids.A: 4}, mode: placed},
+                                    {id: d08.chute.sp, spawn: {slot: 2, markers: 2}}], largest: '190/70'}
+      - {room: Dust loft, kind: set, groups: [{id: d08.dust.gleaners, who: {gleaners.A: 6, gleaners.B: 4}, mode: placed},
+                                              {id: d08.dust.flight, who: {pruners2.B: 6}, mode: placed}], three_way: true,
+         largest: '70/45', note: 'sixteen light bodies in the flour. Break one of lane W''s six spark lamps and the room burns once'}
+      - {room: Seed vault, kind: opt, groups: [{id: d08.vault.guard, who: {arborists2.C: 1, sowers2.B: 2}, mode: placed}],
+         largest: '346/69'}
+      - {room: Mill room, kind: boss, groups: [{id: d08.boss, who: {boss.miller: 1}, mode: placed},
+                                               {id: d08.mill.sp, spawn: {slot: 3, markers: 2}}], largest: '440/140',
+         note: 'the spawn markers are in the antechamber, not the arena'}
+  kr_d09:
+    stem: kr_d09.blv
+    name: The Sunken Terraces
+    size: M
+    levels: [100, 125]
+    note: 'Revision 2 (K-13): a diving dungeon. Swimmers (koi) are placed, never spawned: a spawn marker cannot
+           promise water. Hydras walk the beds at half speed while a cistern is full.'
+    slots:
+      - {slot: 1, family: KR Hydra, tier: 2, count: [1, 2], weight: 30}
+      - {slot: 2, family: KR Seedlight II, tier: 3, count: [2, 4], weight: 35}
+      - {slot: 3, family: KR Basilisk, tier: 3, count: [1, 3], weight: 35}
+    rooms:
+      - {room: Sluice stair, groups: [{id: d09.sluice.koi, who: {koi2.A: 2}, mode: placed,
+                                       note: 'one in each landing pool (lane W: 768 across, leash 384)'}],
+         largest: '290/110 (leashed)'}
+      - {room: First cistern, groups: [{id: d09.first.culverts, ambush: D09-1, who: {basilisks.A: 2, basilisks.B: 2},
+                                        mode: hidden, note: 'two in each culvert behind its sluice grate'}],
+         largest: '143/88', note: 'the first swim on the main way: nothing is in the water while the party crosses'}
+      - {room: Valve gallery, kind: set, groups: [{id: d09.valve.lights, who: {seedlights2.A: 6}, mode: placed},
+                                                 {id: d09.valve.guard, who: {basilisks.A: 1}, mode: placed},
+                                                 {id: d09.valve.sp, spawn: {slot: 3, markers: 3}},
+                                                 {id: d09.valve.sp2, spawn: {slot: 2, markers: 2}}], largest: '143/88'}
+      - {room: Second cistern, groups: [{id: d09.second.wait, ambush: D09-3, who: {hydras.A: 2}, mode: placed,
+                                         note: 'standing on the bed under 640 of clear water, seen from the gallery'}],
+         largest: '330/150'}
+      - {room: Third cistern, groups: [{id: d09.third.koi, who: {koi2.B: 2, koi2.C: 1}, mode: placed,
+                                        note: 'swimmers over the third valve''s wheel: kill them from the ramp, or dive past them'}],
+         largest: '348/132 (bound to the cistern)'}
+      - {room: Drowned seedbank, kind: opt, groups: [{id: d09.seed.dragon, who: {koi2.C: 1}, mode: placed,
+                                                      note: 'the keeper of the chest; bound to the seedbank''s water'}],
+         largest: '348/132 (bound)'}
+      - {room: Root siphon, groups: [{id: d09.root.treants, who: {treants2.A: 2}, mode: placed,
+                                      note: 'rooted at the high end, either side of the drain wheel'},
+                                     {id: d09.root.flood, ambush: D09-2, who: {koi2.A: 3}, mode: hidden,
+                                      note: 'they come in through the floor grate with the water'},
+                                     {id: d09.root.sp, spawn: {slot: 1, markers: 3}}], largest: '363/165'}
+      - {room: The deep cistern, kind: boss, groups: [{id: d09.boss, who: {boss.seven_crowned: 1}, mode: placed}],
+         largest: '520/240 (bound to its well)'}
+  kr_d10:
+    stem: kr_d10.blv
+    name: The Rot
+    size: M
+    levels: [100, 125]
+    slots:
+      - {slot: 1, family: KR Mycoid, tier: 3, count: [2, 4], weight: 45}
+      - {slot: 2, family: KR Cull, tier: 3, count: [1, 2], weight: 30}
+      - {slot: 3, family: KR Seedlight II, tier: 2, count: [2, 3], weight: 25}
+    rooms:
+      - {room: Midden hatch, groups: [], note: 'the map''s first room: no ambush here (lane W''s fairness rule); the ramp down and the steam'}
+      - {room: First warm cellar, groups: [{id: d10.hatch.culls, ambush: D10-1, who: {culls.A: 2}, mode: hidden,
+                                            note: 'under the two breathing crusts past the cellar''s middle (lane W''s D10-1, room 2)'},
+                                           {id: d10.warm1.spores, who: {mycoids.A: 6}, mode: placed}], largest: '300/140'}
+      - {room: Second warm cellar, groups: [{id: d10.warm2.spores, who: {mycoids.B: 2}, mode: placed},
+                                            {id: d10.warm.sp, spawn: {slot: 1, markers: 2}}], largest: '213/78',
+         note: 'four of lane W''s spore sacs hang here'}
+      - {room: Mycelium veils, groups: [{id: d10.veil.spores, who: {mycoids.B: 4}, mode: placed},
+                                        {id: d10.veil.culls, who: {culls.A: 2}, mode: hidden, reveal: 500,
+                                         note: 'behind the veils the party cuts'},
+                                        {id: d10.veil.sp, spawn: {slot: 3, markers: 2}}], largest: '300/140'}
+      - {room: Spore hall, groups: [{id: d10.gallery.drop, ambush: D10-2, who: {mycoids.B: 6}, mode: hidden, note: 'three under each of the two great caps'},
+                                    {id: d10.gallery.caps, who: {mycoids.C: 2}, mode: placed},
+                                         {id: d10.gallery.sp, spawn: {slot: 1, markers: 2}}], largest: '238/88'}
+      - {room: The Cull pit, kind: set, groups: [{id: d10.pit.culls, ambush: D10-3, who: {culls.A: 4, culls.B: 3, culls.C: 1}, mode: hidden, note: 'they rise out of the compost'},
+                                                {id: d10.pit.crew, who: {arborists2.A: 2, sowers2.A: 1}, mode: placed,
+                                                 note: 'on the ledge at the pit''s rim, tipping a load down the wall'},
+                                                {id: d10.pit.sp, spawn: {slot: 2, markers: 2}}], three_way: true,
+         largest: '360/168'}
+      - {room: Glowcap cathedral, kind: boss, groups: [{id: d10.boss, who: {boss.old_mould: 1, mycoids.D: 3}, mode: placed}],
+         largest: '620/300 (rooted)', note: 'three Mould Carpets lie on three of lane W''s eight carpet spots at the start'}
+  kr_d11:
+    stem: kr_d11.blv
+    name: The Byre
+    size: S
+    optional: true
+    levels: [108, 124]
+    slots:
+      - {slot: 1, family: KR Brass Bull, tier: 3, count: [1, 2], weight: 100}
+    rooms:
+      - {room: Yard gate, groups: [{id: d11.gate.calves, who: {bulls.A: 3}, mode: placed}], largest: '221/102'}
+      - {room: Stall rows, groups: [{id: d11.stall.bulls, ambush: D11-1, who: {bulls.B: 4}, mode: dormant,
+                                    wakes: 'its stall''s release lever, pulled by the party'},
+                                   {id: d11.stall.wranglers, who: {arborists2.B: 2, sowers2.A: 1}, mode: placed},
+                                   {id: d11.stall.sp, spawn: {slot: 1, markers: 2}}], three_way: true, largest: '320/64',
+         note: 'the levers let the party set the bulls on the wranglers'}
+      - {room: Feed store, kind: opt, groups: [{id: d11.feed.gleaners, who: {gleaners.A: 8}, mode: placed},
+                                               {id: d11.feed.bull, who: {bulls.C: 1}, mode: placed},
+                                               {id: d11.feed.sp, spawn: {slot: 1, markers: 1}}], largest: '291/134'}
+      - {room: The pen, kind: boss, groups: [{id: d11.boss, who: {boss.first_bull: 1}, mode: placed}], largest: '420/190'}
+  kr_d12:
+    stem: kr_d12.blv
+    name: The Threshing Hall
+    size: L
+    levels: [100, 125]
+    slots:
+      - {slot: 1, family: KR Pruner II, tier: 3, count: [3, 5], weight: 40}
+      - {slot: 2, family: KR Arborist II, tier: 2, count: [1, 2], weight: 30}
+      - {slot: 3, family: KR Seedlight II, tier: 3, count: [2, 4], weight: 30}
+    rooms:
+      - {room: Intake throat, groups: [{id: d12.intake.gleaners, who: {gleaners.A: 8}, mode: placed},
+                                       {id: d12.intake.flight, who: {pruners2.A: 6}, mode: placed},
+                                       {id: d12.intake.sp, spawn: {slot: 1, markers: 1}}], three_way: true, largest: '70/45'}
+      - {room: Belt hall, groups: [{id: d12.belt.hoppers, ambush: D12-1, who: {arborists2.A: 2, pruners2.B: 4}, mode: hidden, note: 'two Arborists in one hopper, four Pruners in the other'},
+                                   {id: d12.belt.crew, who: {arborists2.A: 1, sowers2.A: 2, pruners2.B: 2}, mode: placed},
+                                        {id: d12.belt.sp, spawn: {slot: 2, markers: 2}}], largest: '320/64'}
+      - {room: Threshing drum, kind: set, groups: [{id: d12.drum.crew, who: {arborists2.B: 2, pruners2.B: 6}, mode: placed},
+                                                  {id: d12.drum.sp, spawn: {slot: 1, markers: 2}}], largest: '320/64'}
+      - {room: Engine room, kind: opt, groups: [{id: d12.engine.governor, ambush: D12-3, who: {arborists2.B: 2}, mode: hidden,
+                                                  note: 'the governor bay behind the dented panel'}], largest: '320/64',
+         note: 'the start lever (lane W)'}
+      - {room: Sieve decks, groups: [{id: d12.sieve.nest, ambush: D12-2, who: {seedlights2.B: 8, mycoids.A: 4}, mode: hidden},
+                                     {id: d12.sieve.flight, who: {pruners2.B: 6}, mode: placed},
+                                     {id: d12.sieve.sp, spawn: {slot: 3, markers: 3}}], three_way: true, largest: '190/70'}
+      - {room: Tiller hangar, groups: [{id: d12.hangar.tillers, who: {tillers.A: 4, tillers.B: 2}, mode: dormant,
+                                       wakes: 'the Harvest Warden''s call, unless its starter coil is broken first'},
+                                      {id: d12.hangar.sp, spawn: {slot: 2, markers: 2}}], largest: '220/150'}
+      - {room: Chaff pit, kind: opt, groups: [{id: d12.chaff.den, who: {greenwolves.C: 1, greenwolves.A: 6}, mode: placed},
+                                              {id: d12.chaff.sp, spawn: {slot: 3, markers: 2}}], largest: '156/66'}
+      - {room: Driver's cab, kind: boss, groups: [{id: d12.boss, who: {boss.harvest_warden: 1}, mode: placed}],
+         largest: '440/90, and the Tillers'' 220/150 through the hangar door'}
+  kr_d13:
+    stem: kr_d13.blv
+    name: The Sun Rail
+    size: M
+    levels: [105, 125]
+    slots:
+      - {slot: 1, family: KR Pruner II, tier: 3, count: [3, 5], weight: 45}
+      - {slot: 2, family: KR Arborist II, tier: 3, count: [1, 2], weight: 35}
+      - {slot: 3, family: KR Heliostat, tier: 2, count: [1, 1], weight: 20}
+    rooms:
+      - {room: Tower climb, groups: [{id: d13.tower.guard, who: {arborists2.B: 2, pruners2.C: 6}, mode: placed},
+                                     {id: d13.tower.sp, spawn: {slot: 1, markers: 2}}], largest: '320/64'}
+      - {room: Sky hatch, kind: set, groups: [{id: d13.hatch.mirrors, ambush: D13-1, who: {heliostats.A: 2}, mode: hidden}],
+         largest: '300/100'}
+      - {room: Rail gantries, groups: [{id: d13.rail.cradles, ambush: D13-2, who: {heliostats.B: 2}, mode: hidden, note: 'one under each glass plate'},
+                                       {id: d13.rail.mirrors, who: {heliostats.A: 2}, mode: placed},
+                                       {id: d13.rail.guard, who: {arborists2.C: 2, pruners2.C: 6}, mode: placed},
+                                       {id: d13.rail.sp, spawn: {slot: 2, markers: 2}}], largest: '346/69'}
+      - {room: Heliostat array, groups: [{id: d13.array.mirrors, who: {heliostats.D: 4}, mode: placed,
+                                          note: 'one on each of lane W''s four mirror mounts; its hand wheel turns it'},
+                                         {id: d13.array.guard, who: {heliostats.B: 2, sowers2.C: 2}, mode: placed},
+                                         {id: d13.array.sp, spawn: {slot: 3, markers: 1}}], largest: '345/115',
+         note: 'a turned mirror changes side (evt.SetMonsterGroup, evt.SetMonsterRelation): it fires on the guard and
+         stops feeding the Lamplighter''s ward'}
+      - {room: Panel store, kind: opt, groups: [{id: d13.panel.guard, who: {arborists2.C: 2}, mode: placed},
+                                                {id: d13.panel.sp, spawn: {slot: 1, markers: 1}}], largest: '346/69'}
+      - {room: Lamp approach, kind: boss, groups: [{id: d13.boss, who: {boss.lamplighter: 1}, mode: placed}],
+         largest: '420/80'}
+      - {room: To Midsummer, groups: []}
+  kr_d14:
+    stem: kr_d14.blv
+    name: Midsummer
+    size: L
+    levels: [110, 125]
+    refill_days: 0
+    slots:
+      - {slot: 1, family: KR Arborist II, tier: 3, count: [1, 2], weight: 40}
+      - {slot: 2, family: KR Pruner II, tier: 3, count: [3, 5], weight: 40}
+      - {slot: 3, family: KR Heliostat, tier: 3, count: [1, 1], weight: 20}
+    rooms:
+      - {room: The Lamp Room, groups: [], note: 'no fight (lane W): the lamp behind its grilles'}
+      - {room: Lamp gallery, groups: [], note: 'Kore''s one corridor (lane W); quiet'}
+      - {room: Calendar hall, kind: set, groups: [{id: d14.hall.guard, who: {arborists2.C: 2, heliostats.C: 2}, mode: placed},
+                                                 {id: d14.hall.flights, who: {pruners2.C: 12}, mode: patrol},
+                                                 {id: d14.hall.sp, spawn: {slot: 1, markers: 3}}], largest: '346/69'}
+      - {room: Winter ring, groups: [{id: d14.winter.cell, ambush: D14-1, who: {rime_walkers.C: 2}, mode: hidden, exhibit: true, note: 'frozen in the cold cell behind the ice wall'},
+                                     {id: d14.winter.cases, who: {rime_walkers.C: 2}, mode: dormant, exhibit: true,
+                                     wakes: 'the ring''s case lever, pulled by the party'},
+                                    {id: d14.winter.keepers, who: {arborists2.B: 3}, mode: placed},
+                                    {id: d14.winter.sp, spawn: {slot: 2, markers: 1}}], three_way: true, largest: '320/64',
+         note: 'the Colossi are L65 on a L115 map: bolstered to the party (LowerToEqual), and the keepers still win slowly'}
+      - {room: Spring ring, groups: [{id: d14.spring.baskets, ambush: D14-2, who: {mantises.C: 3}, mode: hidden, exhibit: true, note: 'one in each hanging basket'},
+                                     {id: d14.spring.cases, who: {snapdragons.C: 4}, mode: dormant, exhibit: true,
+                                     wakes: 'the ring''s case lever'},
+                                    {id: d14.spring.keepers, who: {sowers2.B: 2, arborists2.A: 2}, mode: placed},
+                                    {id: d14.spring.sp, spawn: {slot: 2, markers: 1}}], three_way: true, largest: '320/64'}
+      - {room: Harvest ring, groups: [{id: d14.harvest.cell, ambush: D14-3, who: {tillers.C: 1}, mode: dormant, note: 'a Deep Tiller behind bars, in view'},
+                                      {id: d14.harvest.tillers, who: {tillers.B: 2}, mode: placed},
+                                      {id: d14.harvest.drills, who: {sowers2.C: 2}, mode: placed},
+                                      {id: d14.harvest.sp, spawn: {slot: 3, markers: 2}}], largest: '246/168'}
+      - {room: The bridge, kind: boss, groups: [{id: d14.boss, who: {boss.husbandman: 1}, mode: placed},
+                                                {id: d14.boss.pods, who: {husbandman.A: 3}, mode: scripted,
+                                                 when: 'phase 2 (70 % to 40 %): three Seed Pods every 20 s'}],
+         largest: '1400/330 (rooted)', note: 'lane W''s six bloom nodes on the walls are destructibles, not rows'}
+      - {room: The helm, groups: []}

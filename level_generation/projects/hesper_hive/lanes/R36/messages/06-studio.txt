@@ -1,0 +1,16 @@
+Map Studio: covered contact faces of solid blocks are not built, door leaves inside their frames, Yes/No question buttons, bridge kerb ends, buttress fronts, scatter clear of clicked decorations
+
+Map Studio work of Xeen's fifth pin archive (devdocs/xeen/DECISIONS.md D-208-D-213, F83, RQ-2, RQ-3, P7). Every world's
+map changes at its next build.
+- D-213: faces of solid blocks covered by another block's face are not built (core/ContactFaces, dropCoveredContactFaces
+  at the end of lowering; contactFaces and contactFaceArea in the build result and the audit; Coplanar's projection
+  helpers shared). ContactFacesTests.
+- F83: slab, hinged and folding door leaves and trapdoors end LeafInset inside their frames and holes (no plane
+  clash with the jambs).
+- Yes-form questions are wired as Yes/No buttons (isYesAnswer, questionCall, the audit skips them).
+- RQ-2: bridge kerbs and rope bars get end faces; RQ-3: a buttress's `front`; P7: scatter keeps 48 clear of a placed
+  decoration with a click event (sketch and wiring schemas).
+- walls.foot_gap: a wall's foot reaches the lowest land under its whole footprint.
+- README: the new rules. CoreTests, OutdoorTests.
+
+Changelog: none

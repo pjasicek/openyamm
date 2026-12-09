@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal A - around the minimap</title>
+<style>
+@font-face { font-family: Fondamento; src: url(../shared/fonts/fondamento_regular.ttf); }
+@font-face { font-family: Arrus; src: url(../shared/fonts/openyamm_arrus_faithful.ttf); }
+@font-face { font-family: Lucida; src: url(../shared/fonts/openyamm_lucida_faithful.ttf); }
+@font-face { font-family: SmallNum; src: url(../shared/fonts/openyamm_smallnum_faithful.ttf); }
+
+html, body { margin: 0; padding: 0; background: #0b0e12; overflow: hidden; height: 100%; }
+body { font-family: Arrus, serif; color: #e5dcc7; }
+
+#toolbar {
+  position: fixed; left: 0; right: 0; top: 0; height: 44px; z-index: 50; display: flex; gap: 6px; align-items: center;
+  padding: 0 10px; background: linear-gradient(#1a2129, #0e1318); border-bottom: 1px solid #7d6a3f;
+  font-family: Fondamento, serif; font-size: 15px;
+}
+#toolbar .group { display: flex; gap: 4px; align-items: center; margin-right: 14px; }
+#toolbar .label { color: #a8996f; margin-right: 4px; }
+#toolbar button {
+  font-family: Fondamento, serif; font-size: 14px; color: #e5dcc7; background: linear-gradient(#26303a, #141a20);
+  border: 1px solid #5e5233; padding: 4px 10px; cursor: pointer;
+}
+#toolbar button.on { border-color: #d9c27a; color: #fff3cf; background: linear-gradient(#3b3420, #201c12); }
+#note { margin-left: auto; font-family: Arrus, serif; font-style: italic; color: #a8996f; font-size: 13px; }
+
+#stage { position: absolute; left: 0; top: 44px; right: 0; bottom: 0; overflow: hidden; }
+#screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+body.capture #toolbar { display: none; }
+body.capture #stage { top: 0; }
+body.capture * { animation-play-state: paused !important; }
+
+#screen > img.bg { position: absolute; left: 0; top: 0; }
+.abs { position: absolute; }
+
+/* Slim top bar */
+.topbar { position: absolute; left: 0; top: 0; background: url(art/obsidian_hud_topbar_flat.png) 0 0 / 100% 100%;
+  box-shadow: 0 0 0 0 transparent; }
+.topbar .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(150,128,74,.0), rgba(150,128,74,.55) 8%, rgba(150,128,74,.55) 92%, rgba(150,128,74,0)); }
+.topbar .val { position: absolute; font-family: Lucida, sans-serif; font-style: italic; color: #e5dcc7;
+  white-space: nowrap; display: flex; align-items: center; }
+.topbar .btn { position: absolute; display: flex; align-items: center; justify-content: center; }
+.topbar .btn img { display: block; }
+.topbar .btn.hover { background: url(art/obsidian_hud_command_hover.png) 0 0 / 100% 100%; }
+.topbar .sep { position: absolute; width: 1px; background: linear-gradient(rgba(150,128,74,0), rgba(150,128,74,.6), rgba(150,128,74,0)); }
+
+/* Socketed buff medallion (crescent) */
+.sock { position: absolute; border-radius: 50%; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 40%, #232c35 0%, #0e1318 70%);
+  box-shadow: 0 0 0 1px #2a2418, inset 0 0 0 1px rgba(0,0,0,.8); }
+.sock .ring { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 200deg, #6d5a30, #e3cf8c, #8a7240, #3f331b, #b79c5c, #6d5a30);
+  -webkit-mask: radial-gradient(circle, transparent 0 61%, #000 63% 100%);
+          mask: radial-gradient(circle, transparent 0 61%, #000 63% 100%); }
+.sock .icon { position: absolute; border-radius: 50%; overflow: hidden; }
+.sock .icon img { width: 100%; height: 100%; display: block; transform: scale(1.12); }
+.sock.hot .ring { background: conic-gradient(from 200deg, #fff1c2, #ffe39a, #f6d27a, #fff1c2); }
+.sock.hot { box-shadow: 0 0 6px 2px rgba(255,226,150,.55); }
+.sock.low .ring { background: conic-gradient(from 200deg, #7a1d10, #ff7b45, #b23518, #5a140a, #e8603a, #7a1d10); }
+.sock.low { box-shadow: 0 0 8px 2px rgba(255,90,40,.55); }
+.blink { animation: blink 1s steps(1, end) infinite; }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: .18; } }
+.tag { position: absolute; font-family: Lucida, sans-serif; font-style: italic; color: #ffd9c4; white-space: nowrap;
+  background: rgba(40,10,6,.88); border: 1px solid #b2452a; border-radius: 2px; padding: 0 .25em; line-height: 1.15; }
+.overflow { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: Lucida, sans-serif; color: #e5dcc7; background: radial-gradient(circle, #2a333d, #0e1318);
+  box-shadow: inset 0 0 0 1px #8a7240; }
+
+/* Rim gem sockets */
+.gemsock { position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #1b2229 0%, #07090b 75%);
+  box-shadow: 0 0 0 1px rgba(160,140,90,.45), inset 0 -1px 1px rgba(255,240,200,.18), 0 1px 2px rgba(0,0,0,.8); }
+.gem { position: absolute; filter: drop-shadow(0 0 2px rgba(0,0,0,.9)); }
+.gem.lit { filter: drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 0 4px rgba(255,240,200,.35)); }
+
+.rimglow { position: absolute; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 18px 6px rgba(255,170,70,.35), inset 0 0 22px 6px rgba(255,170,70,.28); }
+
+.eye { position: absolute; filter: drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
+.move { position: absolute; filter: drop-shadow(0 2px 3px rgba(0,0,0,.85)); }
+.move.low { filter: drop-shadow(0 0 5px rgba(255,90,40,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.85)); }
+
+/* Personal star */
+.star { position: absolute; }
+.star img { width: 100%; height: 100%; display: block; }
+.star.low { filter: drop-shadow(0 0 5px rgba(255,90,40,.95)); }
+.star .count { position: absolute; right: -18%; bottom: -14%; min-width: 46%; text-align: center;
+  font-family: Lucida, sans-serif; color: #fff3cf; background: #10151a; border: 1px solid #a88f55; border-radius: 40%;
+  line-height: 1.1; }
+
+/* Popups */
+.popup { position: absolute; background: linear-gradient(#141b22, #0b0f13); border: 1px solid #9a8455;
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 2px #0b0f13, inset 0 0 0 3px rgba(154,132,85,.35), 0 6px 18px rgba(0,0,0,.6);
+  box-sizing: border-box; }
+.popup h3 { margin: 0; font-family: Fondamento, serif; font-weight: normal; color: #f0e2bb; white-space: nowrap; }
+.popup .sub { font-family: Arrus, serif; font-style: italic; color: #a8996f; }
+.popup .row { display: flex; align-items: center; white-space: nowrap; }
+.popup .row img { flex: none; border-radius: 2px; box-shadow: 0 0 0 1px #5e5233; }
+.popup .row .nm { flex: 1; font-family: Arrus, serif; font-style: italic; color: #e5dcc7; }
+.popup .row .tm { font-family: Arrus, serif; font-style: italic; color: #cbbf9e; }
+.popup .row.low .nm, .popup .row.low .tm { color: #ff8a62; }
+.popup .row.cur { background: linear-gradient(90deg, rgba(217,194,122,.18), rgba(217,194,122,0)); }
+.popup .rule { height: 1px; background: linear-gradient(90deg, rgba(154,132,85,0), rgba(154,132,85,.7), rgba(154,132,85,0)); }
+.popup .gemdot { flex: none; }
+
+.ghost { position: absolute; border: 3px dashed rgba(255,60,40,.9); background: rgba(255,60,40,.12); box-sizing: border-box; }
+.ghostlabel { position: absolute; font: italic 22px Arrus, serif; color: #ffd0c0; text-shadow: 0 0 3px #000, 0 0 6px #000; }
+.newmark { position: absolute; border: 3px dashed rgba(90,220,120,.95); box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <div class="group"><span class="label">State</span>
+    <button data-state="none">none</button><button data-state="typical">typical</button>
+    <button data-state="all">all</button><button data-state="expiring">expiring</button>
+    <button data-state="hover">hover: party</button><button data-state="hover_member">hover: member</button>
+  </div>
+  <div class="group"><span class="label">Screen</span>
+    <button data-size="2560">2560 x 1440, 5 members</button><button data-size="1600">1600 x 900, 1 member</button>
+  </div>
+  <div class="group"><button id="ghostBtn">Today's footprint</button></div>
+  <span id="note">Proposal A: party buffs around the minimap</span>
+</div>
+<div id="stage"><div id="screen"></div></div>
+
+<script>
+'use strict';
+const params = new URLSearchParams(location.search);
+const STATE = params.get('state') || 'typical';
+const W = parseInt(params.get('w') || '2560', 10);
+const H = parseInt(params.get('h') || (W === 1600 ? '900' : '1440'), 10);
+const CAPTURE = params.get('capture') === '1';
+const GHOST = params.get('ghost') === '1';
+if (CAPTURE) document.body.classList.add('capture');
+
+// Logical-pixel scale the game uses at this height (2560x1440 -> 3, 1600x900 -> 1.875).
+const s = H / 480;
+const k = W / 2560;
+const big = W >= 2000;
+
+// Party buffs: name, icon, where they show.
+const PARTY = {
+  torch:   { name: 'Torch Light', icon: 'icon_sbf01a', kind: 'crescent' },
+  detect:  { name: 'Detect Life', icon: 'icon_sbs01a', kind: 'crescent' },
+  feather: { name: 'Feather Fall', icon: 'icon_sba02a', kind: 'crescent' },
+  stone:   { name: 'Stoneskin', icon: 'icon_sbe05a', kind: 'crescent' },
+  dotg:    { name: 'Day of the Gods', icon: 'icon_sbl06a', kind: 'crescent' },
+  pfm:     { name: 'Protection from Magic', icon: 'icon_sbb09a', kind: 'crescent' },
+  shield:  { name: 'Shield', icon: 'icon_sba06a', kind: 'crescent' },
+  hero:    { name: 'Heroism', icon: 'icon_sbs07a', kind: 'crescent' },
+  haste:   { name: 'Haste', icon: 'icon_sbf05a', kind: 'crescent' },
+  immo:    { name: 'Immolation', icon: 'icon_sbf08a', kind: 'crescent' },
+  glamour: { name: 'Glamour', icon: 'icon_sbde01a', kind: 'crescent' },
+  invis:   { name: 'Invisibility', icon: 'icon_sba08a', kind: 'portraits' },
+  eye:     { name: 'Wizard Eye', icon: 'icon_sba01a', kind: 'eye' },
+  fire:    { name: 'Fire Resistance', icon: 'icon_sbf03a', kind: 'gem', gem: 'gem_red_drop' },
+  water:   { name: 'Water Resistance', icon: 'icon_sbw03a', kind: 'gem', gem: 'gem_cyan_drop' },
+  air:     { name: 'Air Resistance', icon: 'icon_sba03a', kind: 'gem', gem: 'gem_amber_orb' },
+  earth:   { name: 'Earth Resistance', icon: 'icon_sbe03a', kind: 'gem', gem: 'gem_green_rect' },
+  mind:    { name: 'Mind Resistance', icon: 'icon_sbm03a', kind: 'gem', gem: 'gem_purple_rect' },
+  body:    { name: 'Body Resistance', icon: 'icon_sbb03a', kind: 'gem', gem: 'gem_blue_orb' },
+  fly:     { name: 'Fly', icon: 'icon_sba10a', kind: 'move', frames: 'sp21a' },
+  lev:     { name: 'Levitate', icon: 'icon_sbv02a', kind: 'move', frames: 'sp109' },
+  ww:      { name: 'Water Walk', icon: 'icon_sbw05a', kind: 'move', frames: 'sp27a' },
+};
+const CRESCENT_ORDER = ['torch', 'detect', 'feather', 'stone', 'dotg', 'pfm', 'shield', 'hero', 'haste', 'immo',
+  'glamour'];
+const GEM_ORDER = ['fire', 'water', 'air', 'earth', 'mind', 'body'];
+const MOVE_ORDER = ['fly', 'lev', 'ww'];
+
+const PERSONAL_NAMES = {
+  bless: ['Bless', 'icon_sbs02a'], hammer: ['Hammerhands', 'icon_sbb07a'], regen: ['Regeneration', 'icon_sbb03a'],
+  might: ['Might +25', 'icon_sbs07a'], aura: ['Fire Aura', 'icon_sbf03a'], pres: ['Preservation', 'icon_sbl09a'],
+  pain: ['Pain Reflection', 'icon_sbdk07a'], vamp: ['Vampiric Weapon', 'icon_sbdk07a'], fate: ['Fate', 'icon_sbs03a'],
+};
+
+// Minutes left per buff for each state.
+const TYPICAL = { torch: 160, eye: 72, fly: 48, fire: 185, shield: 90, hero: 55 };
+const STATES = {
+  none: { party: {}, personal: {} },
+  typical: { party: TYPICAL, personal: { 0: { bless: 64 }, 2: { bless: 64 } } },
+  all: {
+    party: { torch: 160, detect: 35, feather: 300, stone: 140, dotg: 230, pfm: 125, shield: 90, hero: 55,
+      haste: 22, immo: 8, glamour: 75, invis: 30, eye: 72, fire: 185, water: 185, air: 185, earth: 185, mind: 185,
+      body: 185, fly: 48, lev: 95, ww: 110 },
+    personal: { 0: { bless: 64, hammer: 40, regen: 120, might: 600 }, 2: { bless: 64, aura: 6, pres: 50 },
+      3: { pain: 30, vamp: 45 } },
+  },
+  expiring: { party: Object.assign({}, TYPICAL, { fly: 7, eye: 4 }), personal: { 0: { bless: 64 }, 2: { bless: 9 } } },
+};
+STATES.hover = STATES.typical;
+STATES.hover_member = STATES.all;
+const data = STATES[STATE] || STATES.typical;
+
+function fmt(min)
+{
+  if (min >= 60) return Math.floor(min / 60) + 'h ' + (min % 60 ? (min % 60) + 'm' : '');
+  return min + 'm';
+}
+
+const screen = document.getElementById('screen');
+screen.style.width = W + 'px';
+screen.style.height = H + 'px';
+
+function el(tag, cls, parent, style)
+{
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (style) Object.assign(e.style, style);
+  (parent || screen).appendChild(e);
+  return e;
+}
+const px = v => v + 'px';
+function box(e, x, y, w, h) { e.style.left = px(x); e.style.top = px(y); e.style.width = px(w); e.style.height = px(h); }
+function img(src, cls, x, y, w, h, parent)
+{
+  const e = el('img', cls, parent);
+  e.src = 'art/' + src + '.png';
+  e.style.position = 'absolute';
+  box(e, x, y, w, h);
+  return e;
+}
+
+// Backdrop: today's screen with the top-left bar and buff panels painted out.
+const bg = el('img', 'bg');
+bg.src = big ? 'backdrops/bg_2560_5m.png' : 'backdrops/bg_1600_1m.png';
+bg.style.width = px(W); bg.style.height = px(H);
+
+// Minimap geometry (gameplay.yml OutdoorMinimapFrame: top_right -14, 24; minimap 112 at 6.72, 0).
+const frameLeft = W - 14 * s - 125.44 * s;
+const cx = frameLeft + (6.72 + 56) * s;
+const cy = (24 + 56) * s;
+const P = (angleDeg, r) => [cx + Math.cos(angleDeg * Math.PI / 180) * r * s,
+  cy + Math.sin(angleDeg * Math.PI / 180) * r * s];
+
+// Wizard Eye: the minimap shows monster markers (cut from today's all-buffs screenshot).
+if (data.party.eye) {
+  const r = 166 * k;
+  img('minimap_wizard_eye_2560', '', cx - r, cy - r, 2 * r, 2 * r);
+}
+// Torch Light: a warm haze on the rim (in addition to its crescent medallion).
+if (data.party.torch) {
+  const g = el('div', 'rimglow');
+  const r = 57 * s;
+  box(g, cx - r, cy - r, 2 * r, 2 * r);
+}
+
+// ---- Slim top bar (top left) ----
+(function topBar()
+{
+  const h = 17, wLogical = 176;
+  const bar = el('div', 'topbar');
+  box(bar, 0, 0, wLogical * s, h * s);
+  el('div', 'rule', bar);
+  img('scorebg_gold', '', 4 * s, 3.2 * s, 15 * s, 10.6 * s, bar);
+  const gold = el('div', 'val', bar);
+  box(gold, 20.5 * s, 0, 30 * s, h * s);
+  gold.style.fontSize = px(8.4 * s);
+  gold.textContent = '10000';
+  img('scorebg_food', '', 52 * s, 3.2 * s, 15 * s, 10.6 * s, bar);
+  const food = el('div', 'val', bar);
+  box(food, 68.5 * s, 0, 14 * s, h * s);
+  food.style.fontSize = px(8.4 * s);
+  food.textContent = big ? '7' : '7';
+  const sep = el('div', 'sep', bar);
+  box(sep, 84.5 * s, 2 * s, 1, 13 * s);
+  const icons = ['small_books', 'small_party', 'small_statistics', 'small_rest', 'small_options'];
+  icons.forEach((name, i) => {
+    const b = el('div', 'btn', bar);
+    box(b, (87 + i * 17.6) * s, 0.5 * s, 17 * s, 16 * s);
+    img(name, '', 0, 0, 14 * s, 13.4 * s, b).style.position = 'static';
+  });
+})();
+
+// ---- Movement indicators: right of the clock plate, animated ----
+const moves = MOVE_ORDER.filter(key => data.party[key]);
+moves.forEach((key, i) => {
+  const size = 20 * s;
+  let x, y;
+  // Two fit between the clock plate and the screen edge; a third drops below the second.
+  if (i < 2) { x = cx + (32 + i * 22) * s; y = 0.5 * s; }
+  else { x = cx + 54 * s; y = 22.5 * s; }
+  const def = PARTY[key];
+  const m = img(def.frames === 'sp109' ? 'sp109-01' : def.frames + '10', 'move', x, y, size, size);
+  const low = data.party[key] <= 10;
+  if (low) { m.classList.add('low'); m.classList.add('blink'); }
+  let f = 1;
+  if (!CAPTURE && def.frames !== 'sp109') {
+    setInterval(() => { f = f % 8 + 1; m.src = 'art/' + def.frames + f + '0.png'; }, 110);
+  }
+  m.dataset.buff = key;
+  if (low) addTag(fmt(data.party[key]), x + size * 0.55, y + size * 0.78);
+});
+
+function addTag(text, x, y)
+{
+  const t = el('div', 'tag');
+  t.style.left = px(x); t.style.top = px(y);
+  t.style.fontSize = px(6.4 * s);
+  t.textContent = text;
+  return t;
+}
+
+// ---- Wizard Eye mark: hangs from the rim under the clock ----
+if (data.party.eye) {
+  const w = 19 * s, h = 17 * s;
+  const e = img('eye_near', 'eye', cx - w / 2, (25.5 * s) - h / 2, w, h);
+  e.dataset.buff = 'eye';
+  if (data.party.eye <= 10) { e.classList.add('blink'); addTag(fmt(data.party.eye), cx + 6 * s, 27 * s); }
+}
+
+// ---- Six resistance gems set into the rim's lower arc (fixed places) ----
+GEM_ORDER.forEach((key, i) => {
+  const a = 122.5 - i * 13;
+  const [gx, gy] = P(a, 57);
+  const sockD = 7 * s;
+  const sock = el('div', 'gemsock');
+  box(sock, gx - sockD / 2, gy - sockD / 2, sockD, sockD);
+  if (data.party[key]) {
+    const g = img(PARTY[key].gem, 'gem lit', gx - 6 * s, gy - 6 * s, 12 * s, 12 * s);
+    g.dataset.buff = key;
+    if (data.party[key] <= 10) g.classList.add('blink');
+  }
+  sock.dataset.buff = key;
+});
+
+// ---- Crescent of medallions outside the rim's left arc ----
+const SLOT_COUNT = 11;
+const crescent = CRESCENT_ORDER.filter(key => data.party[key]);
+const sockR = 79, sockD = 15.5;
+const slotAngle = i => 236 - i * 12.3;
+const crescentEls = {};
+crescent.slice(0, SLOT_COUNT).forEach((key, i) => {
+  const [x, y] = P(slotAngle(i), sockR);
+  const d = sockD * s;
+  const so = el('div', 'sock');
+  box(so, x - d / 2, y - d / 2, d, d);
+  el('div', 'ring', so);
+  const ic = el('div', 'icon', so);
+  const inset = 2.2 * s;
+  box(ic, inset, inset, d - 2 * inset, d - 2 * inset);
+  const im = el('img', '', ic);
+  im.src = 'art/' + PARTY[key].icon + '.png';
+  so.dataset.buff = key;
+  crescentEls[key] = so;
+  if (data.party[key] <= 10) {
+    so.classList.add('low');
+    addTag(fmt(data.party[key]), x - d * 0.95, y + d * 0.12);
+  }
+});
+
+// ---- Personal buffs: today's star, now with a count and an expiry ember ----
+const MEMBERS = big ? 5 : 1;
+function starCenter(i)
+{
+  if (big) return [886 + 240 * i, 1392, 46];
+  return [855, 869, 29];
+}
+for (let i = 0; i < MEMBERS; ++i) {
+  const p = data.personal[i];
+  if (!p) continue;
+  const keys = Object.keys(p);
+  const [x, y, d] = starCenter(i);
+  const st = el('div', 'star');
+  box(st, x - d / 2, y - d / 2, d, d);
+  const im = el('img', '', st);
+  im.src = 'art/small_personal_buffs.png';
+  if (keys.length > 1) {
+    const c = el('div', 'count', st);
+    c.style.fontSize = px(d * 0.36);
+    c.textContent = keys.length;
+  }
+  if (keys.some(key => p[key] <= 10)) st.classList.add('low');
+  st.dataset.member = i;
+}
+
+// ---- Popups ----
+let popupEl = null;
+function closePopup() { if (popupEl) { popupEl.remove(); popupEl = null; } }
+
+function partyPopup(currentKey)
+{
+  closePopup();
+  const keys = Object.keys(data.party).sort((a, b) => data.party[a] - data.party[b]);
+  if (!keys.length) return;
+  const pw = 124 * s, rowH = 11 * s;
+  const p = el('div', 'popup');
+  popupEl = p;
+  p.style.width = px(pw);
+  p.style.padding = px(4 * s) + ' ' + px(5 * s);
+  const h3 = el('h3', '', p); h3.style.fontSize = px(10 * s);
+  h3.textContent = 'Party buffs';
+  const sub = el('div', 'sub', p); sub.style.fontSize = px(6.2 * s);
+  sub.textContent = 'shortest first';
+  const rule = el('div', 'rule', p); rule.style.margin = px(2.5 * s) + ' 0';
+  keys.forEach(key => {
+    const def = PARTY[key];
+    const r = el('div', 'row', p);
+    r.style.height = px(rowH);
+    r.style.gap = px(4 * s);
+    if (data.party[key] <= 10) r.classList.add('low');
+    if (key === currentKey) r.classList.add('cur');
+    const icon = el('img', '', r);
+    icon.src = 'art/' + (def.gem || def.icon) + '.png';
+    icon.style.width = px(9 * s); icon.style.height = px(9 * s);
+    if (def.gem) { icon.style.boxShadow = 'none'; }
+    const nm = el('span', 'nm', r); nm.style.fontSize = px(7.4 * s);
+    nm.textContent = def.name + (def.kind === 'portraits' ? ' (portraits)' : '');
+    const tm = el('span', 'tm', r); tm.style.fontSize = px(7.4 * s);
+    tm.textContent = fmt(data.party[key]);
+  });
+  // To the left of the crescent, top aligned with the clock.
+  const left = cx - (sockR + sockD / 2 + 4) * s - pw;
+  p.style.left = px(left);
+  p.style.top = px(4 * s);
+}
+
+function memberPopup(i)
+{
+  closePopup();
+  const pers = data.personal[i];
+  if (!pers) return;
+  const pw = 112 * s, rowH = 11 * s;
+  const p = el('div', 'popup');
+  popupEl = p;
+  p.style.width = px(pw);
+  p.style.padding = px(4 * s) + ' ' + px(5 * s);
+  const names = ['Ariel', 'Serena', 'Gerrard', 'Lys', 'Kestrel'];
+  const h3 = el('h3', '', p); h3.style.fontSize = px(10 * s);
+  h3.textContent = names[i] + "'s buffs";
+  const rule = el('div', 'rule', p); rule.style.margin = px(2.5 * s) + ' 0';
+  Object.keys(pers).sort((a, b) => pers[a] - pers[b]).forEach(key => {
+    const r = el('div', 'row', p);
+    r.style.height = px(rowH); r.style.gap = px(4 * s);
+    if (pers[key] <= 10) r.classList.add('low');
+    const icon = el('img', '', r);
+    icon.src = 'art/' + PERSONAL_NAMES[key][1] + '.png';
+    icon.style.width = px(9 * s); icon.style.height = px(9 * s);
+    const nm = el('span', 'nm', r); nm.style.fontSize = px(7.4 * s); nm.textContent = PERSONAL_NAMES[key][0];
+    const tm = el('span', 'tm', r); tm.style.fontSize = px(7.4 * s); tm.textContent = fmt(pers[key]);
+  });
+  const [x, y, d] = starCenter(i);
+  p.style.left = px(Math.min(W - pw - 4 * s, x - pw / 2));
+  p.style.visibility = 'hidden';
+  requestAnimationFrame(() => {
+    p.style.top = px((big ? 1128 : 702) - 3 * s - p.offsetHeight);
+    p.style.visibility = 'visible';
+  });
+}
+
+if (STATE === 'hover') {
+  partyPopup('hero');
+  if (crescentEls.hero) crescentEls.hero.classList.add('hot');
+}
+if (STATE === 'hover_member') memberPopup(big ? 2 : 0);
+
+// Live hover in the browser.
+screen.addEventListener('mouseover', ev => {
+  const t = ev.target.closest('[data-buff],[data-member]');
+  if (!t) return;
+  if (t.dataset.member !== undefined) memberPopup(parseInt(t.dataset.member, 10));
+  else partyPopup(t.dataset.buff);
+});
+
+// ---- Today's footprint (red) versus the new elements (green) ----
+if (GHOST) {
+  const g = (x, y, w, h, label, cls) => {
+    const e = el('div', cls || 'ghost'); box(e, x * k, y * k, w * k, h * k);
+    if (label) { const l = el('div', 'ghostlabel'); l.style.left = px(x * k + 6); l.style.top = px((y + h) * k + 4);
+      l.textContent = label; }
+  };
+  g(0, 0, 894, 78, '');
+  g(10, 97, 157, 157, 'today: 894 x 78 bar, two 157 px panels, 144 px Fly and Water Walk');
+  g(187, 97, 158, 157, '');
+  g(354, 100, 144, 144, '');
+  g(500, 100, 144, 144, '');
+}
+
+// ---- Fit to window ----
+function fit()
+{
+  const stage = document.getElementById('stage');
+  const sc = CAPTURE ? 1 : Math.min(stage.clientWidth / W, stage.clientHeight / H);
+  screen.style.transform = 'scale(' + sc + ')';
+  screen.style.left = px(CAPTURE ? 0 : (stage.clientWidth - W * sc) / 2);
+}
+window.addEventListener('resize', fit);
+fit();
+
+// ---- Toolbar ----
+function go(changes)
+{
+  const q = new URLSearchParams(location.search);
+  Object.entries(changes).forEach(([key, v]) => { if (v === null) q.delete(key); else q.set(key, v); });
+  location.search = q.toString();
+}
+document.querySelectorAll('[data-state]').forEach(b => {
+  if (b.dataset.state === STATE) b.classList.add('on');
+  b.onclick = () => go({ state: b.dataset.state });
+});
+document.querySelectorAll('[data-size]').forEach(b => {
+  if ((b.dataset.size === '2560') === big) b.classList.add('on');
+  b.onclick = () => go(b.dataset.size === '2560' ? { w: null, h: null } : { w: 1600, h: 900 });
+});
+const gb = document.getElementById('ghostBtn');
+if (GHOST) gb.classList.add('on');
+gb.onclick = () => go({ ghost: GHOST ? null : 1 });
+</script>
+</body>
+</html>

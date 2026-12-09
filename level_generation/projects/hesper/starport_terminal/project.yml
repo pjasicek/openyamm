@@ -1,0 +1,26 @@
+format: 0
+id: hex_term
+name: Starport Terminal
+world: hesper
+kind: indoor
+profile: dungeon
+units: {plan_grid: 512}
+map_stats:
+  id: 12502
+  reference: sci-fi.blv
+  continent: 8
+  encounter_chance: 0
+  treasure_level: 6
+  refill_days: 672
+  music: 102
+neighbours:
+  - id: exit:hex_reach
+    to: hex_reach.odm
+    kind: door
+    arrival: [2048, 1760, 640]
+    direction: 270
+qbits:
+  forge_active: 120002
+  guns_active: 120000
+  guns_destroyed: 120001
+  seedship_active: 120003

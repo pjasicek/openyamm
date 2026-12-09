@@ -1,0 +1,174 @@
+# Lane W, wave 3 (baseline/combat/bosses.md, abilities.md): the wave-3 actor scripts and their map halves
+# (kore_lastleaf.lua) on the test room kr_w0.blv, whose built.json carries three carpet spots, a brazier and three
+# hangar bays (maps/w0/built.py BOSS_POINTS). A hurt Peacock Hydra regrows after resting; Old Mould grows a carpet on a
+# spot, the carpets feed it, at two thirds it calls four Mycoids (whose deaths leave their cloud); the Seven-Crowned's
+# fallen head regrows 20 % with no fire, and a brazier's coals seal the next stump; the Harvest Warden starts the engine
+# and at two thirds wakes two hangar Tillers; the Miller's brake lever stalls the sweep 20 s and resets in 45 s; a
+# Tiller, a Heliostat and the Sire run their scripts beside an immortal party. The room has no scene actors: spawned
+# actors are numbered from 0 in spawn order.
+id: kore.w3_scripts
+title: "Kore wave 3 actor scripts: regrowth, Old Mould's carpets, the hydra's stumps, the hangar, the brake lever"
+world: kore
+mode: faithful
+tags: [kore, w3]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 60, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  # --- 0: a Peacock Hydra (12400) at half health regrows 2 % every 4 s once it has rested 6 s.
+  - spawn_actor: {monster_id: 12400, x: 1800, y: -1300, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, maxHp = evt.GetMapActorHp(0)
+        evt.SetMapActorHp(0, maxHp // 2)
+        evt.SetMapVar("w3_half", maxHp // 2)
+  - advance_runtime: {seconds: 16}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, maxHp = evt.GetMapActorHp(0)
+        print("W3 hydra " .. hp .. " of " .. maxHp .. " (set to " .. evt.GetMapVar("w3_half", 0) .. ")")
+        assert(hp > evt.GetMapVar("w3_half", 0), "the resting hydra regrows")
+  - damage_actor: {all: true, monster_ids: [12400], amount: 1000000}
+  # --- 1: Old Mould (12469): a carpet on a spot within 20 s, their feed, four Mycoids at two thirds.
+  - spawn_actor: {monster_id: 12469, x: 1450, y: 0, z: 0}
+  - advance_runtime: {seconds: 23}
+  - lua_event:
+      world_common: true
+      source: |
+        local carpets = 0
+        for i = 0, 40 do
+          if evt.GetMapActorMonsterId(i) == 12463 and not evt.IsMapActorDead(i) then carpets = carpets + 1 end
+        end
+        print("W3 Old Mould carpets " .. carpets)
+        assert(carpets >= 1, "a Mould Carpet grew on a marked spot")
+        local hp, maxHp = evt.GetMapActorHp(1)
+        evt.SetMapActorHp(1, maxHp * 60 // 100)
+        evt.SetMapVar("w3_mould", maxHp * 60 // 100)
+  - advance_runtime: {seconds: 6}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, maxHp = evt.GetMapActorHp(1)
+        local mycoids = 0
+        for i = 0, 40 do
+          if evt.GetMapActorMonsterId(i) == 12460 and not evt.IsMapActorDead(i) then mycoids = mycoids + 1 end
+        end
+        print("W3 Old Mould " .. hp .. " of " .. maxHp .. " (set to " .. evt.GetMapVar("w3_mould", 0) .. "), mycoids "
+              .. mycoids)
+        assert(hp > evt.GetMapVar("w3_mould", 0), "the carpets feed it")
+        assert(mycoids == 4, "at two thirds it calls four Mycoids")
+  - damage_actor: {all: true, monster_ids: [12460], amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, monster_ids: [12469, 12463], amount: 1000000}
+  # --- The Seven-Crowned (12409): a head falls at 70 %; with no fire it regrows 20 %; coals seal the next stump.
+  - spawn_actor: {monster_id: 12409, x: -1000, y: 0, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local hydra = nil
+        for i = 0, 60 do
+          if evt.GetMapActorMonsterId(i) == 12409 then hydra = i end
+        end
+        evt.SetMapVar("w3_seven", hydra)
+        local hp, maxHp = evt.GetMapActorHp(hydra)
+        evt.SetMapActorHp(hydra, maxHp * 70 // 100)
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: 'if mapvar("kr_hydra_counting") ~= 1 then error("a fallen head starts the stump''s clock") end'}
+  - advance_runtime: {seconds: 10}
+  - lua_event:
+      world_common: true
+      source: |
+        local hydra = evt.GetMapVar("w3_seven", 0)
+        local hp, maxHp = evt.GetMapActorHp(hydra)
+        print("W3 Seven-Crowned " .. hp .. " of " .. maxHp .. ", regrown " .. evt.GetMapVar("kr_hydra_regrown", 0))
+        assert(evt.GetMapVar("kr_hydra_regrown", 0) == 1 and hp >= maxHp * 90 // 100 - 1, "no fire: it regrows 20 %")
+        evt.SetMapActorHp(hydra, maxHp * 70 // 100)
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("kr_hydra_counting", 0) == 1, "the next head's clock")
+        assert(Kore.brazier(1), "the brazier flings its coals")
+        print("W3 brazier fire " .. evt.GetMapVar("kr_hydra_fire", 0))
+        assert(evt.GetMapVar("kr_hydra_fire", 0) >= 150, "the coals count as fire on the stump")
+  - advance_runtime: {seconds: 10}
+  - play_lua: {source: 'if mapvar("kr_hydra_regrown") ~= 1 then error("the sealed stump did not regrow") end'}
+  - damage_actor: {all: true, monster_ids: [12409], amount: 1000000}
+  # --- The Harvest Warden (12115): the engine starts with the fight; at two thirds two bay Tillers wake.
+  - spawn_actor: {monster_id: 12050, x: -600, y: 600, z: 0}
+  - spawn_actor: {monster_id: 12050, x: 0, y: 600, z: 0}
+  - spawn_actor: {monster_id: 12050, x: 600, y: 600, z: 0}
+  - spawn_actor: {monster_id: 12115, x: 0, y: -600, z: 0}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("kr_engine_on", 0) == 1, "the Warden starts the engine")
+        local warden = nil
+        for i = 0, 60 do
+          if evt.GetMapActorMonsterId(i) == 12115 then warden = i end
+        end
+        local hp, maxHp = evt.GetMapActorHp(warden)
+        evt.SetMapActorHp(warden, maxHp * 60 // 100)
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        local started = 0
+        for n = 1, 3 do started = started + evt.GetMapVar("kr_bay_" .. n .. "_started", 0) end
+        print("W3 hangar Tillers started " .. started)
+        assert(started == 2, "two hangar Tillers start at two thirds")
+  - damage_actor: {all: true, monster_ids: [12050, 12115], amount: 1000000}
+  # --- The Miller (12124): a brake lever stalls the sweep 20 s; the lever resets in 45 s.
+  - spawn_actor: {monster_id: 12124, x: 0, y: 900, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Kore.millBrake(1), "the lever stalls the sweep")
+        assert(evt.GetMapVar("kr_mill_stall_until", 0) > 0, "for 20 s")
+        assert(not Kore.millBrake(1), "the lever is resetting")
+  - advance_runtime: {seconds: 22}
+  - play_lua: {source: 'if mapvar("kr_mill_stall_until") ~= 0 then error("the sweep should turn again after 20 s") end'}
+  - damage_actor: {all: true, monster_ids: [12124], amount: 1000000}
+  # --- A Tiller, a Heliostat and the Sire beside the party (scripts run; the log shows no behaviour error).
+  - spawn_actor: {monster_id: 12050, x: 600, y: -300, z: 0}
+  - spawn_actor: {monster_id: 12060, x: 900, y: 300, z: 0}
+  - spawn_actor: {monster_id: 12539, x: -1400, y: -900, z: 0}
+  - advance_runtime: {seconds: 16}
+  - console: {line: actor behavior}
+  - damage_actor: {all: true, monster_ids: [12050, 12060, 12539], amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  # --- E-3 (batch 6): Old Share's missed charge breaks the whole fuel cell beside it (a stand-in Fuel Cell row 12578
+  # here; with W-9 a destructible `fuel_cell_<n>`). Its script loads with onChargeEnd (no stopped script).
+  - spawn_actor: {monster_id: 12578, x: -1500, y: -900, z: 0}
+  - lua_event:
+      world_common: true
+      source: |
+        local share = KoreData.bosses.old_share.id
+        evt.SummonMonstersById{monster = share, x = -1300, y = -900, z = 0, count = 1, radius = 0, loot = false}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local cell = nil
+        for i = 0, 80 do
+          if evt.GetMapActorMonsterId(i) == 12578 and not evt.IsMapActorDead(i) then cell = i end
+        end
+        assert(cell ~= nil, "a fuel cell stands")
+        assert(Kore.oldShareCharged(), "Old Share's charge breaks the fuel cell beside it")
+        evt.SetMapVar("w3_cell", cell)
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.IsMapActorDead(evt.GetMapVar("w3_cell", 0)), "the fuel cell is broken")
+        print("W3 Old Share's charge broke the fuel cell")

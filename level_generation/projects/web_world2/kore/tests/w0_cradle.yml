@@ -1,0 +1,97 @@
+# Lane W, task 0.5 (cradles.md): on the test room kr_w0.blv, plant a seed in Cradle 1 and the Mantis type seed in type
+# bed 1, keep them through a save, a load and a refill (672 days away: map variables reset, the trees do not), then
+# the ripe tree is announced, a member at ten fruit of the kind is refused, another eats the four fruit by name
+# (+5 Might each) and the tree is bare; the type tree feeds every member once (+15 skill points).
+# The choice boxes are stood in for (the event's own buttons are its continueStep): the box itself is the engine's.
+id: kore.w0_cradle
+title: "Kore Cradles: plant, ripen across a save, a load and a refill, eat by name to the cap; a type bed feeds all once"
+world: kore
+mode: faithful
+tags: [kore, w0]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+          - {name: Bo, class: Cleric, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: grant_item, item_id: 13001}
+  - setup_shortcut: {kind: grant_item, item_id: 13001}
+  - setup_shortcut: {kind: grant_item, item_id: 13011}
+  - lua_event:
+      world_common: true
+      source: |
+        AskChoiceWithAnswerSteps = function() end
+        assert(Kore.cradleState(1) == "empty", "Cradle 1 starts empty")
+        assert(evt.CountItems(13001, 13001) == 2, "two Ironwood nuts carried")
+        assert(Kore.cradle(1, 1, 1), "the box's Ironwood button plants it")
+        assert(Kore.cradleState(1) == "sapling", "a sapling stands")
+        assert(IsQBitSet(QBit(121101)), "Cradle 1 planted is its QBit")
+        assert(Kore.typeBed(1, 6, 1), "the Mantis type seed planted")
+        assert(Kore.typeBedState(1) == "growing", "the type tree grows")
+        evt.SetMapVar("kr_w0_marker", 1)
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.CountItems(13001, 13001) == 1, "one nut left after planting: " .. evt.CountItems(13001, 13001))
+        assert(evt.CountItems(13011, 13011) == 0, "the type seed is planted")
+        -- The first planting pays two more seeds (directives.yml first_planting: Skyseed, Stonefruit pit).
+        assert(evt.CountItems(13002, 13002) + evt.CountItems(13004, 13004) == 2, "the first planting's two seeds")
+        assert(Kore.isDone("first_planting"), "the first planting is a Directive")
+  - save_game: {name: w0_cradle}
+  - load_game: {name: w0_cradle}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Kore.cradleState(1) == "sapling", "the sapling after the load")
+        assert(evt.GetGlobalVar("kr_cradle_1_kind", 0) == 1, "its kind is a saved global")
+  # A refill: away to another Kore map past the 672 days, and back.
+  - set_pose: {map: kr_p0.blv, x: -512, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - advance_game_time: {days: 673}
+  - set_pose: {map: kr_w0.blv, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 6}
+  # S-2: the ripe tree has its pin on the journal map (cradles.md "Journal map pins", id 121100 + N).
+  - assert: {journal_map_note: {map: kr_w0.blv, id: 121101}}
+  - lua_event:
+      world_common: true
+      source: |
+        AskChoiceWithAnswerSteps = function() end
+        local function value(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do
+            local mid = (low + high) // 2
+            if IsAtLeast(var, mid) then low = mid else high = mid end
+          end
+          evt.ForPlayer(Players.Current)
+          return low
+        end
+        assert(evt.GetMapVar("kr_w0_marker", 0) == 0, "the map refilled (its variables reset)")
+        assert(Kore.cradleState(1) == "ripe", "the tree is ripe after the refill: " .. Kore.cradleState(1))
+        assert(evt.GetGlobalVar("kr_cradle_1_said", 0) == 1, "the ripe tree was announced")
+        -- Bo has eaten ten Ironwood fruit already: no more for Bo.
+        evt.ForPlayer(1)
+        for n = 0, 9 do SetPlayerBit(PlayerBit(13001 + n)) end
+        evt.ForPlayer(Players.Current)
+        assert(not Kore.cradle(1, 1, 2), "a member at ten of a kind cannot eat")
+        local might = value(BaseMight, 0)
+        for _ = 1, 4 do assert(Kore.cradle(1, 1, 1), "Ada eats") end
+        assert(value(BaseMight, 0) == might + 20, "four fruit, +20 Might: " .. might .. " -> " .. value(BaseMight, 0))
+        assert(Kore.cradleState(1) == "bare", "the tree is bare and stays")
+        assert(not Kore.cradle(1, 1, 1), "a bare tree feeds nobody")
+        local points0, points1 = value(SkillPoints, 0), value(SkillPoints, 1)
+        assert(Kore.typeBedState(1) == "ripe", "the type tree is ripe")
+        Kore.typeBed(1, 6, nil)
+        assert(value(SkillPoints, 0) == points0 + 15 and value(SkillPoints, 1) == points1 + 15,
+               "the type tree feeds each member once: +15 skill points")
+        assert(Kore.typeBedState(1) == "eaten", "every member has eaten here")
+        Kore.typeBed(1, 6, nil)
+        assert(value(SkillPoints, 0) == points0 + 15, "and only once")
+  # The pin goes with the last fruit.
+  - advance_runtime: {seconds: 1}
+  - assert: {journal_map_note: {map: kr_w0.blv, id: 121101, present: false}}

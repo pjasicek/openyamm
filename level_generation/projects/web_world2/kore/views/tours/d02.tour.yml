@@ -1,0 +1,35 @@
+# Kore intended views for D02 The Cold Stacks: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d02
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d02_v1_hatch_index_hall
+  position:
+  - 1088
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0000
+- name: d02_v2_tube_gallery
+  position:
+  - 5120
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0698
+- name: d02_v3_thaw_bay
+  position:
+  - 9472
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.2618
+- name: d02_v4_archivists_stack
+  position:
+  - 11392
+  - -1792
+  - 0
+  yaw: 5.4454
+  pitch: 0.1396

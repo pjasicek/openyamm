@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as a stencil, transparent 1536 by 2048 PNG, 3:4 portrait. Conserve its alpha pixel for pixel. Preserve all margins and exact registrations. Each 512px square has the same center as the input. Row 1 front back left (three low, horizontal paired-lobe silhouettes); row 2 right (low horizontal paired lobes), top (large square four lobes), empty; repeat identically in rows 3 and 4 for material IDs. The 8 horizontal silhouettes are ~445x172 inside their cells with ample blank space above and below. Top views ~445x445. Never substitute the perspective reference for these orthographic views. Paint only inside existing objects. Upper half: unlit game albedo of pale silver-grey matte seed lobes, delicate branching veins, bone ivory bands with thin worn gold brass filigree meeting at a turquoise stud, small green leaves and moss; use design_reference.png for details and icon_x8.png for palette. No lighting, cast shadows, AO, hot highlights, reflections or glow. Bottom half EXACT categorical material map of same five paintings: every matte nonmetal (seed, leaves, moss, bone ivory) solid pure #FFFF00, every metal incl brass edging solid pure #FF0000, gemstones including turquoise opaque pure #000000. Flat hard pure colors only; no shading, outlines, blends, texture, writing or background. Every gap and empty cell transparent.\nCorrection: output canvas width:height exactly 3:4, like the supplied stencil. Use the actual guide as the fixed alpha layer. All 12 cells are SQUARE. Outside each grey shape use absolute zero alpha right up to its edge. No colored fringes or scattered pixels. Centers in normalized canvas coordinates: columns 1/6, 1/2, 5/6; rows 1/8, 3/8, 5/8, 7/8. No additional margins. Render one atlas.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "a82e7e16d6209410271f1490ffd40df0b08c267ef736b81ab936ee8dc6038c01"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "96f4bc6233b899dcd1e02970a7d86ef0c644f849996051673a3c1fe3075c8ec6"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "950ff893b907dd3e9159f9c118478d29567de05fc87524abdf8651598b8f0c1c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24676-1a5b-7482-8c20-f3b7a15be31b/exec-1d682379-0255-4b3f-9b45-f62d401034e2.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

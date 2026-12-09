@@ -1,0 +1,28 @@
+# Kore W-6 and W-7 in the game, on lane E's Studio fixture room (w67_room/, built and installed into a test mount by
+# w67_room/make_mount.sh, which runs this): the pool's surface follows the gauge block (water `follows`: 48 deep, the
+# party wades; the block rises 200, the water with it, the party's eye goes under; it sinks, the water too), and the
+# sweep bar keeps turning from the start (turn `spin`, `start_on`) until evt.SpinMover stops it.
+#   <game> --extra-mount output/kore/E/W-67/mount --headless-run-scenario <this file>
+id: kore.engine.w67_room
+title: "W-6, W-7: a pool's surface rides a mover, a spinner turns until an event stops it"
+world: mm6
+mode: faithful
+tags: [kore, engine]
+steps:
+  - new_game_flow:
+      start_map: kw67_room.blv
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - assert: {mechanism: {id: 2, spinning: true, spin_rate_min: 0.9}}
+  - set_pose: {map: kw67_room.blv, x: 256, y: 256, z: 0, yaw_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {water: {state: wading, eye_under: false}}
+  - lua_event: {source: "evt.SetDoorState(1, 0)"}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {water: {eye_under: true}}
+  - lua_event: {source: "evt.SetDoorState(1, 1)"}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {water: {state: wading, eye_under: false}}
+  - lua_event: {source: "evt.SpinMover(2, 'off')"}
+  - advance_runtime: {seconds: 1}
+  - assert: {mechanism: {id: 2, spinning: false}}

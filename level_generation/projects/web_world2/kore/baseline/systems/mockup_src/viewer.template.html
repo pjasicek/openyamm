@@ -1,0 +1,162 @@
+<title>Kore Cradle Mock-ups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  Kore baseline, lane S: the viewer of the Cradle mock-up. Built by mockup_src/build_cradle_ui.py from
+  mockup_src/viewer.template.html and the marked parts of cradle_ui.template.html; edit those, not this file.
+  It is published as an Artifact with cradle_ui.html and captures/*.jpg beside it.
+-->
+<style>
+/* Layout: one column. The game canvas at full width, its states as tabs above it, then every state as a captured
+   still. The page's own chrome is quiet stone and brass so the game screens carry the colour. */
+:root {
+  --ground: #e8ebe4; --surface: #f6f7f2; --ink: #1b231d; --muted: #56615a; --line: #c3c9bd; --brass: #7d5a12;
+  --ok: #2c7340; --work: #94560c;
+  --display: "Fondamento", "Palatino Linotype", Palatino, Georgia, serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #101512; --surface: #18201b; --ink: #e6dfcc; --muted: #a3a892; --line: #2f3a33; --brass: #d9b25c;
+    --ok: #86d394; --work: #f0b96c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #101512; --surface: #18201b; --ink: #e6dfcc; --muted: #a3a892; --line: #2f3a33; --brass: #d9b25c;
+  --ok: #86d394; --work: #f0b96c; color-scheme: dark;
+}
+{{fonts_css}}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 16px/1.5 var(--body); }
+.page { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1 { font: 400 clamp(28px, 4.2vw, 42px)/1.12 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 400 26px/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 650 16px/1.3 var(--body); margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 17px; }
+.eyebrow { font: 650 12.5px/1 var(--body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--brass); }
+header { display: flex; flex-direction: column; gap: 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button, .switches label, #full {
+  font: 14.5px/1.2 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 5px; padding: 7px 11px; cursor: pointer; text-decoration: none;
+}
+.tabs button[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); font-weight: 650; }
+.tabs button:focus-visible, #full:focus-visible, .still:focus-visible, .switches input:focus-visible {
+  outline: 2px solid var(--brass); outline-offset: 2px; }
+.switches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.switches label { display: inline-flex; gap: 7px; align-items: center; }
+#full { color: var(--brass); }
+#fit { min-width: 0; }
+#frame { position: relative; width: 100%; max-width: 100%; overflow: hidden; background: #000; border: 1px solid var(--line); }
+#note { display: flex; flex-direction: column; gap: 6px; }
+#note h2 { font: 650 18px/1.3 var(--body); }
+#note .tag, .still .tag { display: inline-block; font: 650 12px/1.5 var(--body); padding: 0 8px; border-radius: 9px;
+  border: 1px solid currentColor; margin-right: 6px; white-space: nowrap; }
+.tag.ok { color: var(--ok); } .tag.work { color: var(--work); }
+#note .muted { color: var(--muted); font-size: 14.5px; }
+.stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.still { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.still img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #000; }
+.still p { font-size: 14.5px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 28px; }
+.facts div { display: flex; flex-direction: column; gap: 4px; min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.facts p { font-size: 15px; }
+code { font: 13.5px/1.4 var(--mono); overflow-wrap: anywhere; }
+section { display: flex; flex-direction: column; gap: 12px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+{{stage_css}}
+</style>
+
+<div class="page">
+  <header>
+    <span class="eyebrow">Kore baseline &middot; lane S &middot; rulings K-15 to K-30 &middot; 4 December 2026</span>
+    <h1>The Cradle, as the player sees it</h1>
+    <p class="lede">Thirteen moments of one planting bed, drawn at the game's 1600 by 900 canvas in its own screens:
+      the choice box, the status plate, the Lantern's topic and the journal map. No new screen is added (ruling K-8).</p>
+  </header>
+
+  <section aria-label="Live mock-up">
+    <div class="tabs" id="tabs" role="group" aria-label="State"></div>
+    <div class="switches">
+      <label for="opt-names"><input type="checkbox" id="opt-names" checked> Member names (engine work S-1)</label>
+      <label for="opt-title"><input type="checkbox" id="opt-title" checked> Title and picture on the box (engine work S-4)</label>
+      <a id="full" href="cradle_ui.html" target="_blank" rel="noopener">Full size</a>
+    </div>
+    <div id="fit"><div id="frame">{{stage_html}}</div></div>
+    <div id="note"></div>
+  </section>
+
+  <section aria-label="Every state">
+    <h2>Every state, as a still</h2>
+    <p>Each is a capture of the mock-up above at 1600 by 900. Choose one to show it live.</p>
+    <div class="stills" id="stills"></div>
+  </section>
+
+  <section aria-label="The rules behind it">
+    <h2>The rules behind it</h2>
+    <div class="facts">
+      <div><h3>Fourteen Cradles</h3><p>One beside every monorail halt, seven on each deck. A Cradle grows one tree, once, for good.</p></div>
+      <div><h3>One day, four fruit</h3><p>A tree is ripe 24 game hours after planting. Each fruit gives one character +5 to the tree's attribute, permanently.</p></div>
+      <div><h3>Ten of a kind</h3><p>A character eats at most ten fruit of one kind: +50, the size of a black potion.</p></div>
+      <div><h3>Twenty-eight seeds</h3><p>Four of each of the seven kinds exist: fourteen are planted, fourteen are spare, so every planting is a choice.</p></div>
+      <div><h3>Never lost</h3><p>Fruit is eaten at the tree and never spoils. A seed's only use is a Cradle. The tree stays.</p></div>
+      <div><h3>Found again</h3><p>The Lantern says when a tree is ripe and lists every bed; the journal map pins the ripe ones and nothing else.</p></div>
+      <div><h3>What is a stand-in</h3><p>The frames, party bar and fonts are the game's own. The world is a concept painting, the journal map a painted atlas, the faces a stock party.</p></div>
+    </div>
+    <p>The rules in full are in <code>cradles.md</code>, beside this page in
+      <code>level_generation/projects/web_world2/kore/baseline/systems/</code>.</p>
+  </section>
+</div>
+
+<script>window.KORE_VIEWER = true;</script>
+<script>
+{{script}}
+</script>
+<script>
+// The stills: one per state, in order, and the two boxes as they look without the optional engine work.
+(function () {
+  const extra = {
+    plant: { file: "02_plant_plain", label: "Plant, without S-4", what: "The same box with no title or picture: what the engine shows today." },
+    eat: { file: "08_eat_fallback", label: "Who eats, without S-1", what: "Until Lua can read names the buttons give each member's place and class." }
+  };
+  const grid = document.getElementById("stills");
+  function card(file, label, what, engine, id, hash) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "still";
+    const image = document.createElement("img");
+    image.src = "captures/" + file + ".jpg";
+    image.width = 1600; image.height = 900; image.loading = "lazy";
+    image.alt = label + ": " + what;
+    const title = document.createElement("h3");
+    title.textContent = label;
+    const text = document.createElement("p");
+    text.textContent = what;
+    const tags = document.createElement("div");
+    for (const [kind] of engine) {
+      const tag = document.createElement("span");
+      tag.className = "tag " + kind;
+      tag.textContent = kind === "ok" ? "Exists" : "Engine work";
+      tags.appendChild(tag);
+    }
+    button.append(image, title, tags, text);
+    button.addEventListener("click", () => {
+      if (hash) location.hash = hash; else window.kore.show(id);
+      document.getElementById("tabs").scrollIntoView({ block: "start" });
+    });
+    grid.appendChild(button);
+  }
+  window.kore.states.forEach((state, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    card(number + "_" + state.id, state.tab, state.what, state.engine, state.id, "");
+    if (extra[state.id]) {
+      const more = extra[state.id];
+      card(more.file, more.label, more.what, [["ok"]], state.id, state.id + (state.id === "plant" ? "-plain" : "-fallback"));
+    }
+  });
+})();
+</script>

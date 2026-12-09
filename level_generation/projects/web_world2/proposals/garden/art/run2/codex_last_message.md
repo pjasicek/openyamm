@@ -1,0 +1,3 @@
+Generated all three images with the built-in image tool and verified each saved PNG is 1536 × 1024. [done.md](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/proposals/garden/art/run2/done.md) links to the Apiary, Bestiary, and Cradle images and describes each one.
+
+The Cradle tree has six golden fruit instead of five. I kept the first generation because the fruit count falls outside the brief’s regeneration criteria.

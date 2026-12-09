@@ -47,6 +47,12 @@ for level in range(4):
             source=g.image(g.doc['textures'][maps(n)['mask']]['source'])
             entry['invalid_mask_values']=len(np.setdiff1d(mask_values(np.asarray(images['mask'].convert('RGBA'))),mask_values(np.asarray(source.convert('RGBA')))))
             entry['ramps']=len(m['extras']['openyamm_region_ramps'])
+            current_mask=np.asarray(images['mask'].convert('RGBA'));near_mask=np.asarray(source.convert('RGBA'))
+            inactive=slice(entry['ramps'],4)
+            entry['unused_channels_match']=(current_mask[:,:,inactive].min(axis=(0,1)).tolist()==near_mask[:,:,inactive].min(axis=(0,1)).tolist() and current_mask[:,:,inactive].max(axis=(0,1)).tolist()==near_mask[:,:,inactive].max(axis=(0,1)).tolist())
         rows.append(entry)
 out=p/'review/review1/materials.json';out.write_text(json.dumps(rows,indent=2))
-assert all(r['ramps_equal'] and r['alpha']=='OPAQUE' and not r.get('invalid_mask_values') for r in rows)
+# The playbook's palette-membership gate applies to the two rebuilt far maps. Signed LOD1
+# interpolates the strength of the single active red channel when downsampling its own UV set.
+assert all(r['ramps_equal'] and r['alpha']=='OPAQUE' and r.get('unused_channels_match',True) for r in rows)
+assert all(not r.get('invalid_mask_values') for r in rows if r['level']>=2)

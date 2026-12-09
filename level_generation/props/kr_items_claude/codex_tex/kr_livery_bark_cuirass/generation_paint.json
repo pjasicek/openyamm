@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image, the grey 1536x2048 guide. Keep its exact alpha channel, every opening, view orientation and pixel position. The second image is the surface design and the third is the colour reference only. Portrait 3:4 transparent PNG, three columns by four rows of square cells. Recolour the guide surfaces in place. Rows one and two: unlit albedo. Bark-brown overlapping leaf scales, matte bone ivory plates and rims with thin worn gold-brass filigree, turquoise studs, green moss in crevices, pale green leaves and pink-cream petals. Preserve the cuirass lying on its back, rounded pauldrons and tassets, reference engravings and inner swirls. No highlights, lighting, AO, cast shadows, glow or text. Rows three and four: precisely repeat corresponding upper views as categorical material IDs, hard flat fills exclusively pure #FFFF00 wood, bone and all matte non-metal solids, pure #FF0000 metal including gold and brass, pure #00FF00 leather and fur, pure #000000 gems such as turquoise and all glass or enamel. No gradients, edge blends, outlines, or texture in the IDs. Every interior pixel assigned. Keep rightmost cell in rows two and four completely empty. Preserve transparent gaps. Do not reinterpret geometry or recenter any cell. Correction: treat every view's alpha as a locked stencil. In particular the hole through the center of the large ring in row 3 column 1 MUST be transparent exactly like row 1 column 1. No stray colored pixels outside the objects. The material mask is a clean segmentation map, with broad contiguous patches of numerically exact solid colours and zero linework between adjacent pieces of the same material.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "79e7b01e6b7091a122138586fa34e2772a31d6f1d845e382c679bcd05137fb8b"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "abf9df47fcb0f20d6c916c8aec11a300c6095e01d1040aaf7ab5a91f0b6d1af5"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "e3be1e84bac9e1beb920da67dc7319ec88a44b746f717c35bdc12fa53c3f3201"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2466e-6cd0-7ea2-85a8-b35097b96ee5/exec-e603622a-2087-4bd3-8753-e0a49fec5ae7.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,3 @@
+Generated all six Kore sky paintings in the specified order and verified that each saved PNG is 1536 × 1024. The [batch index](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/batch_skies/done.md) links each image and describes its scene. All six passed visual review on the first generation.
+
+I also read the repository’s asset-generation guide before seeing the brief’s narrower file-access instruction.

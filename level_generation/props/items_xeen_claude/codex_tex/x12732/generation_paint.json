@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise object edit. Recolor only the existing grey pixels in paint_mask_guide.png. Lock its alpha and pixel registration. Output one transparent 1536x2048 3:4 PNG with the exact 3 columns by 4 rows of 512px square cells. Preserve all margins and gaps, ten orthographic silhouettes: FRONT BACK LEFT / RIGHT TOP empty / FRONT BACK LEFT / RIGHT TOP empty. Upper half: Ferryman's Cape, folded deep green woven fabric, pale embroidered waves along hem, bronze round boat-engraved clasp, braided gold-coloured textile cords, bronze ferrules and green tassels. Use design_reference.png for materials and ornament and icon_x8.png for palette. Match existing mesh shapes and views precisely. Paint unlit albedo without lighting, ambient occlusion, shadows, reflections, highlights, glow, exterior decorations or text. Lower half: duplicate the exact five guide silhouettes in position as categorical mask, every cloth including embroidery, cords and tassel threads solid pure #0000FF; metal clasp and metal tassel caps #FF0000. Only use #000000 for actual gemstone/glass and #00FF00 for actual leather/fur. No blended colours, texture, shading, outlines, gradients or seams in mask. All guide transparency preserved, including empty cells at row 2 column 3 and row 4 column 3. No grid, no labels.\nCorrection: the mask needs five isolated, hard-edged, uniformly filled vector-like cutouts on entirely clear alpha. Zero blue overspray, haze, shadow, fold lines or fringe whatsoever. Use the original guide as the pixel stencil for both halves. Flat solid blue from edge to edge except red metal islands.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "8c11a97aa74acdcf6c3fccc7dfa3e5f73e87e7a6e13ec02e2394d5c1c190164d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "ba16c552279b7b243f2df9830931893fad1af4b39f8737f704069d8cd0ff2c22"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "e4f99e256cbd8db79fd0563ad1d8b8f9795f146fe95132ab50be0fc7a7262749"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579d-b078-7a50-a5a4-ea350c7a346a/exec-6b546b3b-5fbf-4669-a8cb-2381f4c3b58d.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

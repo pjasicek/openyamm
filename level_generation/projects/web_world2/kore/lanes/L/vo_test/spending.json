@@ -1,0 +1,202 @@
+{
+ "vo_test/s_a_kr_ship_specimen_take v1 (ba91abf267)": {
+  "booked": 20,
+  "charged": 14
+ },
+ "vo_test/s_a_kr_ship_specimen_take v2 (ba91abf267)": {
+  "booked": 20,
+  "charged": 14
+ },
+ "vo_test/s_a_kr_ship_reader_take v1 (5af86ae8c7)": {
+  "booked": 12,
+  "charged": 8
+ },
+ "vo_test/s_a_kr_ship_reader_take v2 (5af86ae8c7)": {
+  "booked": 12,
+  "charged": 8
+ },
+ "vo_test/s_a_kr_ship_overdue_take v1 (61b2f014ee)": {
+  "booked": 12,
+  "charged": 9
+ },
+ "vo_test/s_a_kr_ship_overdue_take v2 (61b2f014ee)": {
+  "booked": 12,
+  "charged": 9
+ },
+ "vo_test/s_a_kr_ship_clearing_take v1 (afd8867e75)": {
+  "booked": 6,
+  "charged": 4
+ },
+ "vo_test/s_a_kr_ship_clearing_take v2 (afd8867e75)": {
+  "booked": 6,
+  "charged": 4
+ },
+ "vo_test/s_a_kr_ship_start_take v1 (42a1925a16)": {
+  "booked": 11,
+  "charged": 8
+ },
+ "vo_test/s_a_kr_ship_start_take v2 (42a1925a16)": {
+  "booked": 11,
+  "charged": 8
+ },
+ "vo_test/s_b_kr_ship_specimen_take v1 (f57ff39d47)": {
+  "booked": 20,
+  "charged": 14
+ },
+ "vo_test/s_b_kr_ship_specimen_take v2 (f57ff39d47)": {
+  "booked": 20,
+  "charged": 14
+ },
+ "vo_test/s_b_kr_ship_reader_take v1 (39b543a322)": {
+  "booked": 12,
+  "charged": 8
+ },
+ "vo_test/s_b_kr_ship_reader_take v2 (39b543a322)": {
+  "booked": 12,
+  "charged": 8
+ },
+ "vo_test/s_b_kr_ship_overdue_take v1 (a2fd2d3111)": {
+  "booked": 12,
+  "charged": 9
+ },
+ "vo_test/s_b_kr_ship_overdue_take v2 (a2fd2d3111)": {
+  "booked": 12,
+  "charged": 9
+ },
+ "vo_test/s_b_kr_ship_clearing_take v1 (fdbc04e6af)": {
+  "booked": 6,
+  "charged": 4
+ },
+ "vo_test/s_b_kr_ship_clearing_take v2 (fdbc04e6af)": {
+  "booked": 6,
+  "charged": 4
+ },
+ "vo_test/s_b_kr_ship_start_take v1 (20e995edf7)": {
+  "booked": 11,
+  "charged": 8
+ },
+ "vo_test/s_b_kr_ship_start_take v2 (20e995edf7)": {
+  "booked": 11,
+  "charged": 8
+ },
+ "vo_test/s_c_kr_ship_specimen_take v1 (d39c679632)": {
+  "booked": 20,
+  "charged": 14
+ },
+ "vo_test/s_c_kr_ship_specimen_take v2 (d39c679632)": {
+  "booked": 20,
+  "charged": 14
+ },
+ "vo_test/s_c_kr_ship_reader_take v1 (2d5b4d37f8)": {
+  "booked": 12,
+  "charged": 8
+ },
+ "vo_test/s_c_kr_ship_reader_take v2 (2d5b4d37f8)": {
+  "booked": 12,
+  "charged": 8
+ },
+ "vo_test/s_c_kr_ship_overdue_take v1 (029fec2380)": {
+  "booked": 12,
+  "charged": 9
+ },
+ "vo_test/s_c_kr_ship_overdue_take v2 (029fec2380)": {
+  "booked": 12,
+  "charged": 9
+ },
+ "vo_test/s_c_kr_ship_clearing_take v1 (9f19b60b0d)": {
+  "booked": 6,
+  "charged": 4
+ },
+ "vo_test/s_c_kr_ship_clearing_take v2 (9f19b60b0d)": {
+  "booked": 6,
+  "charged": 4
+ },
+ "vo_test/s_c_kr_ship_start_take v1 (803b752bfe)": {
+  "booked": 11,
+  "charged": 8
+ },
+ "vo_test/s_c_kr_ship_start_take v2 (803b752bfe)": {
+  "booked": 11,
+  "charged": 8
+ },
+ "vo_test/t_kr_lantern_arrival_known_take v1 (34392ef102)": {
+  "booked": 58,
+  "charged": 42
+ },
+ "vo_test/t_kr_lantern_arrival_known_take v2 (34392ef102)": {
+  "booked": 58,
+  "charged": 42
+ },
+ "vo_test/t_kr_lantern_no_flight_take v1 (a8180261d1)": {
+  "booked": 62,
+  "charged": 45
+ },
+ "vo_test/t_kr_lantern_no_flight_take v2 (a8180261d1)": {
+  "booked": 62,
+  "charged": 45
+ },
+ "vo_test/t_kr_lantern_enter_d01_take v1 (c865d809d7)": {
+  "booked": 44,
+  "charged": 32
+ },
+ "vo_test/t_kr_lantern_enter_d01_take v2 (c865d809d7)": {
+  "booked": 44,
+  "charged": 32
+ },
+ "vo_test/t_kr_lantern_glass_take v1 (8cf0708002)": {
+  "booked": 54,
+  "charged": 40
+ },
+ "vo_test/t_kr_lantern_glass_take v2 (8cf0708002)": {
+  "booked": 54,
+  "charged": 40
+ },
+ "vo_test/t_kr_lantern_drop_after_take v1 (7aa66952a4)": {
+  "booked": 63,
+  "charged": 46
+ },
+ "vo_test/t_kr_lantern_drop_after_take v2 (7aa66952a4)": {
+  "booked": 63,
+  "charged": 46
+ },
+ "vo_test/t_kr_lantern_pool_drop_sprung_1_take v1 (fbc90203a2)": {
+  "booked": 15,
+  "charged": 11
+ },
+ "vo_test/t_kr_lantern_pool_drop_sprung_1_take v2 (fbc90203a2)": {
+  "booked": 15,
+  "charged": 11
+ },
+ "vo_test/t_kr_lantern_pool_burst_after_1_take v1 (2ad20e243e)": {
+  "booked": 25,
+  "charged": 18
+ },
+ "vo_test/t_kr_lantern_pool_burst_after_1_take v2 (2ad20e243e)": {
+  "booked": 25,
+  "charged": 18
+ },
+ "vo_test/t_kr_lantern_surprise_f_2_take v1 (fc3a26a376)": {
+  "booked": 32,
+  "charged": 23
+ },
+ "vo_test/t_kr_lantern_surprise_f_2_take v2 (fc3a26a376)": {
+  "booked": 32,
+  "charged": 23
+ },
+ "vo_test/t_kr_lantern_event_flour_lit_take v1 (547f28f0a7)": {
+  "booked": 18,
+  "charged": 13
+ },
+ "vo_test/t_kr_lantern_event_flour_lit_take v2 (547f28f0a7)": {
+  "booked": 18,
+  "charged": 13
+ },
+ "vo_test/t_kr_lantern_year_take v1 (605ab19ce1)": {
+  "booked": 48,
+  "charged": 35
+ },
+ "vo_test/t_kr_lantern_year_take v2 (605ab19ce1)": {
+  "booked": 48,
+  "charged": 35
+ }
+}

@@ -704,6 +704,10 @@ def auto_weapon(design):
         guard_end = guard
         while guard_end + 1 in width and width[guard_end + 1] >= 1.3 * shaft and guard_end - guard < 30:
             guard_end += 1
+        if entry.get('guard_span'):
+            # An openwork guard splits its rows into runs the tracker reads as narrow (Veteran Wakazashi): the
+            # icon rows the guard spans, from design_overrides.yml.
+            guard, guard_end = entry['guard_span']
         blade = {y: rows[y] for y in ordered if y < guard}
         grip = {y: rows[y] for y in ordered if y > guard_end}
         if meshy == 'hilt':
@@ -1123,6 +1127,104 @@ def build_x12347():
     bridle('x12347')
 
 
+# --- The second delivery's rings and Nunchakas (D-247 Q8) -------------------------------------------------------
+def ring_xeen(design):
+    """The normal rings (12750-12753): a band lying on its side and the setting each original shows, built at the
+    band's +Y and turned up by ring_group (the three artifact rings, sculpted settings, are Meshy)."""
+    if design == 'x12750':
+        # Vertigo Copper Band: a plain wide band (the wave scroll is painted), lying flat.
+        ring_band(8, 5.0, 1.3, 'copper', segments=40)
+        return
+
+    def pearl():
+        # Rivercity Pearl Ring: a slim silver band, scrolled shoulders, five petal claws holding a big pearl.
+        ring_band(8, 2.4, 1.0, 'steel', segments=36)
+        cyl(2.2, 1.6, 'steel', (0, 9.4, 0), (90, 0, 0), sides=12, radius2=2.8)
+        for k in range(5):
+            a = 2 * math.pi * k / 5
+            # Each claw hugs the pearl: up its side to just above its widest ring.
+            sweep([(2.0 * math.cos(a), 9.9, 2.0 * math.sin(a)), (3.25 * math.cos(a), 11.7, 3.25 * math.sin(a)),
+                   (2.85 * math.cos(a), 13.3, 2.85 * math.sin(a))], [0.55, 0.45, 0.3], 'steel', sides=6,
+                  up=(0, 1, 0))
+        sphere(3.1, 'gem', (0, 12.3, 0), segments=16, rings=10)
+        for side in (-1, 1):
+            # The scrolled shoulder: a swelling along the band's outside, tapering away from the setting.
+            angles = [math.radians(90 - side * d) for d in (14, 26, 38, 50)]
+            sweep([(9.0 * math.cos(a), 9.0 * math.sin(a), 0) for a in angles], [1.1, 1.0, 0.75, 0.4], 'steel',
+                  sides=8, section=(0.8, 1.2))
+            sphere(0.9, 'steel', (side * 3.9, 8.9, 0), segments=8, rings=5)
+
+    def jeweled():
+        # Sandcaster Jeweled Ring: a gold band, an oval bezel with a cabochon ruby, a small emerald each side.
+        ring_band(8, 2.8, 1.1, 'gold', segments=36)
+        cyl(3.0, 2.4, 'gold', (0, 9.6, 0), (90, 0, 0), sides=20, scale=(1.25, 1, 1))
+        sphere(2.6, 'gem', (0, 10.9, 0), scale=(1.25, 0.55, 1), segments=16, rings=8)
+        for side in (-1, 1):
+            a = math.radians(90 + side * 32)
+            centre = Vector((9.4 * math.cos(a), 9.4 * math.sin(a), 0))
+            cyl(1.2, 1.4, 'gold', centre, (90, 0, math.degrees(a) - 90), sides=10)
+            sphere(0.95, 'gem', centre + Vector((math.cos(a), math.sin(a), 0)) * 0.8, segments=10, rings=6)
+
+    def signet():
+        # Kalindran Royal Signet: a heavy gold band and a flat rectangular face (the enamel lion is painted).
+        ring_band(7.8, 3.6, 1.6, 'gold', segments=36)
+        box((8.6, 3.2, 10.0), 'gold', (0, 9.6, 0), bevel=0.7)
+        box((7.0, 0.6, 8.4), 'gem', (0, 11.3, 0), bevel=0.2)
+
+    ring_group({'x12751': pearl, 'x12752': jeweled, 'x12753': signet}[design])
+
+
+# Per Nunchaka: stick (length, radius at the chain end, radius at the far end), the bottom ends' spread, the link
+# (rope or chain), metal bands as (position along the stick 0-1, length, extra radius), the far ends' knob (radius)
+# and a medallion in the chain's middle.
+NUNCHAKAS = {
+    'x12780': {'stick': (30, 2.3, 2.6), 'spread': 3, 'link': 'rope', 'bands': [(0.93, 2.6, 0.35), (0.84, 2.2, 0.3)]},
+    'x12781': {'stick': (30, 2.4, 2.4), 'spread': 2, 'link': 'chain',
+               'bands': [(0.96, 3.4, 0.45), (0.5, 3.0, 0.4), (0.04, 3.4, 0.45)]},
+    'x12782': {'stick': (30, 2.4, 2.4), 'spread': 2, 'link': 'chain', 'bands': [(0.95, 3.6, 0.45), (0.05, 3.6, 0.45)]},
+    'x12783': {'stick': (30, 2.4, 2.4), 'spread': 2, 'link': 'chain', 'bands': [(0.95, 3.6, 0.5), (0.07, 3.4, 0.5)],
+               'knob': 1.9},
+    'x12808': {'stick': (30, 2.2, 2.5), 'spread': 6, 'link': 'chain', 'bands': [(0.95, 3.4, 0.5), (0.05, 3.0, 0.5)],
+               'knob': 1.6, 'medallion': 2.0},
+}
+
+
+def nunchakas(design):
+    """Two sticks lying on the ground, their near ends together and their far ends a little apart (as dropped), joined
+    by a short slack rope or chain lying in an arc between the near ends; metal bands, knobs and the medallion per
+    NUNCHAKAS."""
+    spec = NUNCHAKAS[design]
+    length, near_radius, far_radius = spec['stick']
+    radius = max(near_radius, far_radius)
+    ends = []
+    for side in (-1, 1):
+        near = Vector((side * 5.0, length, 0))
+        far = Vector((side * (5.0 + spec['spread']), 0, 0))
+        axis = (near - far).normalized()
+        lift = Vector((0, 0, radius))
+        sweep([far + lift, far.lerp(near, 0.5) + lift, near + lift],
+              [far_radius, (near_radius + far_radius) / 2, near_radius], 'wood', sides=14)
+        for position, band, extra in spec.get('bands', []):
+            centre = far.lerp(near, position) + lift
+            r = near_radius + (far_radius - near_radius) * (1 - position) + extra
+            sweep([centre - axis * band / 2, centre + axis * band / 2], r, 'steel', sides=14)
+        if spec.get('knob'):
+            sphere(spec['knob'], 'gem', far - axis * spec['knob'] * 0.6 + lift, segments=12, rings=7)
+        # The eye the link is fixed to, standing on the near end.
+        eye = near + axis * 1.2 + lift
+        torus(1.0, 0.35, 'steel', eye, (90, 0, math.degrees(math.atan2(axis.y, axis.x))), segments=10, sides=5)
+        ends.append(eye + axis * 0.8)
+    left, right = ends
+    top = max(left.y, right.y) + 5.5
+    arc = [(left.x, left.y), (left.x * 0.7, top - 1.2), (0, top), (right.x * 0.7, top - 1.2), (right.x, right.y)]
+    if spec['link'] == 'rope':
+        sweep([(x, y, 1.0) for x, y in arc], 1.0, 'cloth', sides=8)
+    else:
+        chain(arc, link=2.6, wire=0.45, cls='steel')
+    if spec.get('medallion'):
+        cyl(spec['medallion'], 0.8, 'gold', (0, top, 0.9), sides=16)
+
+
 def generic(design):
     """Every design without a build_<design> of its own, by the builder classify.py gave it."""
     entry = DESIGNS[design]
@@ -1136,7 +1238,8 @@ def generic(design):
         build_sphere(design)
     elif builder == 'disc':
         build_disc(design)
-    elif builder in ('auto_weapon', 'ring_generic', 'amulet_generic', 'book_generic', 'vessel_upright'):
+    elif builder in ('auto_weapon', 'ring_generic', 'amulet_generic', 'book_generic', 'vessel_upright', 'ring_xeen',
+                     'nunchakas'):
         globals()[builder](design)
     else:
         raise ValueError(f'{design}: no builder {builder}')

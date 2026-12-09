@@ -162,6 +162,7 @@ Engine and gameplay
   [Spellbook expansion study](devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md)
 - Turn-based combat and its scenarios: [Turn-based combat audit](devdocs/TURN_BASED_COMBAT_AUDIT.md)
 - Battle orders and the upkeep list: [Battle orders](devdocs/BATTLE_ORDERS.md)
+- MM6–MM8 quest markers (`questHandIns` metadata, door and NPC `?`): [Quest markers](devdocs/QUEST_MARKERS.md)
 - Scripted monsters and bosses (per-actor Lua): [Actor scripting](devdocs/ACTOR_SCRIPTING_INVESTIGATION.md)
 - Monster `modifiers.yml`: [Monster modifiers](devdocs/MONSTER_MODIFIERS.md); `shields.yml`, `relations.yml`:
   [Energy shields and relations](devdocs/ENERGY_SHIELDS_AND_RELATIONS.md)
@@ -216,6 +217,9 @@ Worlds and content
 - World of Xeen: [Xeen agent guide](devdocs/xeen/AGENT_GUIDE.md)
 - Hesper (Kreegan hive planet, Map Studio): [Hesper](devdocs/hesper/README.md), [handoff](devdocs/hesper/HANDOFF.md)
 - Legends of Might and Magic dungeons: [LoMM content](devdocs/lomm/README.md)
+- Kreegan campaign for MM6 (play the devils; design only, nothing built): [Mandate of the Hive](devdocs/kreegan/README.md)
+- Doomfall mutators, Rise of Baa and the Advanced Class pack (HotN mods rebuilt natively, 3D only; design only):
+  [HotN](devdocs/hotn/README.md)
 - Maps (indoor/outdoor creation or revision), Blender MCP, `level_generation/` git rules, creatures (`CREATURE_TO_3D`,
   `CREATURE_RESTORE` requests), sprites, portraits, 3D models: [Asset generation](devdocs/agents/ASSET_GENERATION.md);
   read it before any asset work

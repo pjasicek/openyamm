@@ -1,0 +1,91 @@
+# Kore intended views for Firstleaf: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/first
+settle_seconds: 2.0
+exit: true
+shots:
+- name: first_v1_arrival
+  position:
+  - -30720
+  - 5632
+  - 2816
+  yaw: 6.1087
+  pitch: -0.1396
+- name: first_v2_terrace_from_lawns
+  position:
+  - -20480
+  - 3072
+  - 1088
+  yaw: 3.0020
+  pitch: 0.0873
+- name: first_v3_glasshouse
+  position:
+  - -24576
+  - 17920
+  - 1216
+  yaw: 1.4835
+  pitch: 0.0349
+- name: first_v4_aqueduct
+  position:
+  - -8192
+  - 22016
+  - 1216
+  yaw: 1.7453
+  pitch: 0.0698
+- name: first_v5_apiary
+  position:
+  - 19456
+  - 15360
+  - 1216
+  yaw: 1.5708
+  pitch: 0.0698
+- name: first_v6_tree_halt
+  position:
+  - -2816
+  - -1024
+  - 1056
+  yaw: 1.1868
+  pitch: 0.1745
+- name: first_v7_heartwood_door
+  position:
+  - 1536
+  - 1792
+  - 1152
+  yaw: 1.8151
+  pitch: 0.3142
+- name: first_v8_white_hart
+  position:
+  - -9216
+  - -11264
+  - 1056
+  yaw: 0.4887
+  pitch: 0.0524
+- name: first_v9_lilymere
+  position:
+  - 9472
+  - -17920
+  - 1088
+  yaw: 0.0349
+  pitch: 0.0349
+- name: first_v10_season_lock
+  position:
+  - 23040
+  - 0
+  - 1024
+  yaw: 0.0000
+  pitch: 0.2618
+- name: first_v11_parterre
+  position:
+  - -8448
+  - -24832
+  - 1088
+  yaw: 1.5708
+  pitch: 0.0698
+- name: first_v12_the_fall
+  position:
+  - -19456
+  - -19456
+  - 1120
+  yaw: 3.6303
+  pitch: 0.1396

@@ -82,6 +82,9 @@ loot, shops) and how each drink effect uses it, with the MMerge overrides.
 (`openchest0101`), the separate trap-explosion path and silent close-button/Escape exit. Its
 [chest-audio annotations](mm8_rel_5326d564_chest_audio.rz) target the same original executable.
 
+[Map music](MUSIC.md) verifies that a map's CD track plays once per map load and nothing restarts it.
+Its [music annotations](mm8_rel_5326d564_music.rz) target the same original executable.
+
 [Creature inspect portrait](CREATURE_INSPECT.md) traces front-view selection, native-size rendering,
 the complete MM8 family offset table, hardware/software clipping and the independent preview animation.
 It verifies the copied-AI-state action choice and 128-tick timing, and compares the current atlas preview.

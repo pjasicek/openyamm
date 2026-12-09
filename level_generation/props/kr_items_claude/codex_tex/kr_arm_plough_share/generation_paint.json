@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise-object-edit. First input paint_mask_guide.png is the edit canvas. LOCK its original alpha exactly. It is an extremely sparse 3:4 portrait texture sheet (1536x2048), three columns and four rows of 512 square cells. Preserve the huge transparent spaces. Fill existing gray pixels only. Inputs 2 and 3 supply materials and colors. All views horizontal, narrow and small as in guide. At y=256 edge views centered x=256,768 and tiny end view at 1280. At y=768 tiny end view at x=256 and broad plan view x=768 with butt left, tip right, axe blade above shaft and curved spike below. Third column empty. Repeat these precise shapes 1024px lower for masks. Upper half unlit albedo matching approved axe: matte pale bone-ivory haft with worn gold-brass filigree collars, small turquoise studs, verdigris patches on ivory enamel blade and gold rim, curved back spike and pointed top spike, round leaf medallion, brown wrapped leather grip, bud butt cap. Scale reference engravings, pale green leaves, pink-cream petals and moss in crevices to the small views. Lower half is corresponding perfectly flat material IDs: metal pure #FF0000, matte nonmetal bone wood horn stone pure #FFFF00, leather or fur pure #00FF00, enamel including ivory blade enamel and turquoise gemstones pure opaque #000000. No other mask colors, shading or blended pixels. Keep exact outlines and openings, no added text, shadows, light, highlights, glow or ground. Transparent background.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "49045c7975bff3f7adce3645caacaa80187e21c5603a08db9f9bcf34946df9bb"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "5fbc06702ffac64a0a6a2e5072396955f62ef7b84fc770c471b2f76549af1cb3"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "2ddd7427f0f1f54a99710261b03e1524b20ea12e68b3998ff6e0cc03b563aabb"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24664-aaa6-7690-aab4-b88dab0d36d8/exec-4da428a6-b483-478e-8376-36763412ef8c.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,511 @@
+format: 0
+grid: 512
+frame:
+  playable: [19, 19, 90, 90]
+heights:
+  grid:
+    step: 4
+    unit: 32
+    rows: [[201, 195, 189, 158, 105, 68, 68, 66, 44, 40, 40, 44, 35, 38, 37, 37, 39, 61, 77, 72, 45, 30, 44, 58, 56, 57, 60, 62, 63, 63, 64, 63], [203, 197, 189, 157, 104, 74, 60, 48, 42, 41, 43, 39, 38, 39, 38, 37, 38, 50, 77, 73, 56, 32, 57, 57, 59, 58, 61, 62, 61, 62, 63, 63], [204, 197, 189, 162, 109, 79, 53, 45, 51, 49, 42, 44, 38, 39, 38, 37, 35, 43, 68, 70, 63, 40, 56, 58, 59, 60, 59, 61, 62, 61, 60, 61], [204, 198, 193, 168, 124, 81, 55, 40, 53, 48, 41, 48, 38, 39, 39, 36, 33, 37, 63, 67, 70, 41, 59, 61, 63, 63, 63, 59, 61, 62, 63, 61], [204, 198, 193, 175, 130, 92, 72, 58, 48, 46, 39, 40, 38, 36, 35, 35, 33, 42, 68, 69, 75, 43, 61, 61, 61, 61, 60, 60, 60, 59, 60, 60], [202, 197, 193, 176, 133, 99, 87, 69, 44, 44, 46, 38, 37, 35, 33, 33, 35, 44, 67, 67, 79, 44, 61, 60, 60, 61, 60, 60, 60, 59, 60, 59], [200, 196, 193, 179, 131, 93, 91, 75, 41, 45, 49, 35, 36, 35, 35, 35, 37, 39, 49, 60, 76, 37, 62, 62, 60, 62, 61, 59, 59, 58, 58, 58], [196, 195, 194, 171, 122, 98, 81, 79, 50, 43, 49, 35, 36, 37, 41, 42, 41, 39, 42, 57, 79, 40, 54, 60, 60, 62, 63, 61, 62, 59, 56, 55], [199, 196, 195, 177, 128, 96, 79, 62, 41, 43, 49, 40, 46, 54, 61, 58, 51, 50, 56, 83, 92, 48, 57, 58, 59, 60, 62, 64, 63, 61, 56, 57], [204, 199, 197, 183, 132, 98, 69, 42, 40, 41, 53, 41, 42, 58, 71, 63, 59, 62, 71, 90, 55, 54, 61, 59, 59, 59, 61, 64, 64, 60, 59, 57], [207, 202, 195, 187, 133, 99, 61, 42, 40, 43, 47, 49, 34, 38, 50, 51, 51, 55, 52, 74, 48, 54, 59, 59, 59, 57, 59, 61, 60, 59, 59, 59], [203, 198, 188, 164, 139, 112, 73, 36, 36, 34, 37, 33, 29, 30, 31, 35, 39, 36, 36, 71, 44, 52, 58, 57, 55, 55, 56, 58, 58, 59, 60, 61], [196, 190, 171, 153, 146, 126, 87, 46, 34, 34, 33, 26, 26, 26, 26, 28, 29, 28, 29, 49, 39, 52, 57, 57, 55, 53, 55, 56, 57, 61, 62, 61], [194, 187, 167, 145, 140, 120, 83, 47, 36, 34, 32, 27, 21, 21, 21, 21, 22, 22, 22, 37, 43, 49, 56, 52, 38, 38, 44, 47, 54, 59, 62, 62], [191, 177, 153, 131, 121, 100, 71, 54, 49, 36, 35, 27, 21, 20, 20, 20, 20, 20, 20, 30, 36, 40, 31, 31, 31, 32, 32, 35, 40, 53, 57, 42], [193, 176, 156, 139, 118, 102, 74, 58, 42, 42, 43, 27, 21, 20, 20, 20, 20, 20, 20, 27, 36, 40, 32, 31, 31, 30, 34, 35, 36, 35, 37, 35], [201, 190, 167, 140, 129, 97, 68, 44, 43, 46, 45, 27, 21, 20, 20, 20, 20, 20, 20, 24, 40, 43, 33, 31, 30, 31, 33, 35, 35, 37, 34, 35], [210, 199, 176, 156, 121, 94, 77, 46, 41, 39, 41, 27, 21, 20, 20, 20, 20, 20, 20, 19, 18, 40, 32, 31, 30, 32, 34, 34, 35, 36, 34, 35], [208, 198, 189, 155, 122, 99, 68, 49, 37, 49, 45, 20, 20, 20, 20, 20, 20, 20, 20, 23, 11, 34, 33, 34, 31, 35, 35, 32, 32, 34, 35, 35], [207, 201, 193, 165, 116, 71, 66, 66, 38, 34, 33, 20, 20, 20, 20, 20, 20, 20, 20, 25, 13, 31, 41, 37, 35, 35, 32, 31, 31, 32, 35, 35], [204, 199, 194, 166, 108, 63, 68, 65, 44, 38, 32, 20, 20, 20, 20, 20, 20, 22, 22, 24, 14, 12, 14, 17, 53, 34, 32, 30, 31, 33, 33, 34], [206, 202, 195, 169, 116, 84, 80, 65, 49, 42, 35, 20, 20, 20, 20, 20, 20, 28, 30, 27, 30, 37, 28, 17, 40, 34, 32, 30, 31, 32, 32, 31], [209, 201, 193, 172, 131, 109, 40, 47, 51, 50, 44, 36, 20, 20, 20, 20, 20, 35, 34, 31, 33, 35, 38, 13, 40, 36, 34, 30, 31, 32, 31, 32], [206, 198, 188, 163, 139, 115, 39, 49, 55, 53, 44, 34, 31, 31, 27, 34, 35, 36, 33, 34, 46, 35, 41, 17, 35, 36, 35, 31, 34, 34, 38, 38], [200, 191, 182, 156, 142, 123, 40, 48, 53, 51, 44, 36, 28, 29, 32, 34, 39, 37, 33, 33, 32, 36, 47, 40, 48, 42, 42, 39, 46, 46, 45, 41], [202, 190, 179, 153, 149, 130, 41, 44, 46, 45, 43, 40, 32, 32, 38, 52, 37, 41, 48, 32, 45, 48, 44, 49, 51, 46, 51, 68, 58, 43, 40, 42], [208, 201, 198, 192, 174, 151, 43, 40, 38, 38, 41, 45, 40, 45, 61, 81, 71, 55, 62, 58, 67, 73, 81, 85, 59, 59, 66, 78, 74, 81, 81, 83], [214, 216, 217, 206, 194, 181, 174, 162, 129, 102, 102, 102, 68, 73, 89, 94, 100, 82, 80, 81, 80, 99, 136, 128, 95, 85, 89, 89, 90, 111, 120, 129], [224, 224, 222, 213, 203, 194, 189, 178, 150, 121, 109, 105, 106, 106, 112, 115, 124, 113, 113, 106, 118, 129, 149, 146, 113, 111, 114, 105, 116, 140, 149, 151], [238, 225, 217, 212, 209, 202, 189, 164, 159, 151, 141, 143, 153, 148, 131, 136, 133, 141, 147, 146, 151, 144, 136, 136, 131, 127, 130, 127, 140, 169, 176, 151], [246, 230, 216, 213, 213, 208, 193, 175, 173, 172, 165, 174, 186, 179, 166, 154, 154, 163, 176, 174, 174, 166, 149, 154, 160, 153, 154, 157, 169, 190, 192, 173], [250, 247, 236, 230, 223, 214, 201, 191, 192, 194, 197, 195, 198, 196, 189, 189, 191, 194, 197, 196, 194, 193, 192, 192, 191, 190, 194, 197, 197, 197, 197, 193]]
+roads:
+  - link: link:runway
+    line: [[54, 72], [58, 70], [61, 67], [64, 66], [66, 63], [68, 62], [68, 60]]
+    width: road
+    surface: dirt
+points:
+  - {id: entrance:party_start, at: [54, 72], facing: s}
+  - {id: entrance:terminal, at: [68, 61], facing: n}
+areas:
+  - id: pop:glass_1
+    kind: encounter
+    count: 2
+    slot: 1
+    circle: {at: [39, 59], r: 2.25}
+  - id: pop:glass_2
+    kind: encounter
+    count: 2
+    slot: 2
+    circle: {at: [35, 66], r: 2.25}
+  - id: zone:glass
+    kind: items
+    count: 2
+    level: 5
+    circle: {at: [39, 62], r: 1.5}
+  - id: pop:relay_1
+    kind: encounter
+    count: 2
+    slot: 2
+    circle: {at: [65, 42], r: 2.25}
+  - id: pop:relay_2
+    kind: encounter
+    count: 2
+    slot: 3
+    circle: {at: [59, 36], r: 2.25}
+  - id: pop:relay_3
+    kind: encounter
+    count: 1
+    slot: 2
+    circle: {at: [54, 32], r: 2.25}
+  - id: zone:relay
+    kind: items
+    count: 2
+    level: 6
+    circle: {at: [63, 35], r: 1.5}
+  - id: pop:brood_1
+    kind: encounter
+    count: 3
+    slot: 1
+    circle: {at: [86, 71], r: 2.25}
+  - id: pop:brood_2
+    kind: encounter
+    count: 2
+    slot: 3
+    circle: {at: [93, 66], r: 2.25}
+  - id: pop:brood_3
+    kind: encounter
+    count: 1
+    slot: 1
+    circle: {at: [91, 79], r: 2.25}
+  - id: zone:brood
+    kind: items
+    count: 2
+    level: 6
+    circle: {at: [93, 68], r: 1.5}
+  - id: pop:freight_1
+    kind: encounter
+    count: 1
+    slot: 1
+    circle: {at: [60, 65], r: 2.25}
+  - id: pop:freight_2
+    kind: encounter
+    count: 1
+    slot: 2
+    circle: {at: [66, 65], r: 2.25}
+  - id: zone:freight
+    kind: items
+    count: 2
+    level: 5
+    circle: {at: [66, 61], r: 1.5}
+  - id: pop:picket_1
+    kind: encounter
+    count: 2
+    slot: 3
+    circle: {at: [40, 89], r: 2.25}
+  - id: pop:picket_2
+    kind: encounter
+    count: 2
+    slot: 1
+    circle: {at: [32, 93], r: 2.25}
+  - id: pop:picket_3
+    kind: encounter
+    count: 1
+    slot: 3
+    circle: {at: [37, 99], r: 2.25}
+  - id: zone:picket
+    kind: items
+    count: 2
+    level: 6
+    circle: {at: [38, 89], r: 1.5}
+  - id: pop:scrap_1
+    kind: encounter
+    count: 2
+    slot: 1
+    circle: {at: [75, 92], r: 2.25}
+  - id: pop:scrap_2
+    kind: encounter
+    count: 2
+    slot: 2
+    circle: {at: [81, 96], r: 2.25}
+  - id: zone:scrap
+    kind: items
+    count: 2
+    level: 5
+    circle: {at: [79, 92], r: 1.5}
+  - id: pop:crown_1
+    kind: encounter
+    count: 2
+    slot: 3
+    circle: {at: [84, 44], r: 2.25}
+  - id: pop:crown_2
+    kind: encounter
+    count: 2
+    slot: 2
+    circle: {at: [90, 34], r: 2.25}
+  - id: zone:crown
+    kind: items
+    count: 2
+    level: 5
+    circle: {at: [88, 37], r: 1.5}
+scatter:
+  - id: scatter:crater_glass
+    kinds:
+      hes_glass_boulder_blue: 1
+      hes_glass_shards_blue: 3
+    count: 70
+    spacing: 1.05
+    polygon: [[33, 57], [48, 55], [51, 63], [46, 73], [35, 69]]
+  - id: scatter:ash_spines
+    kinds:
+      hes_ash_hoodoo: 1
+    count: 65
+    spacing: 1.8
+    polygon: [[72, 42], [93, 50], [93, 74], [78, 78], [73, 64]]
+  - id: scatter:west_rim
+    kinds:
+      hes_glass_boulder_blue: 1
+      hes_glass_tree: 2
+      hes_wire_thicket: 4
+    count: 58
+    spacing: 0.95
+    polygon: [[22, 39], [36, 34], [49, 45], [41, 54], [24, 53]]
+  - id: scatter:north_saddle
+    kinds:
+      hes_ash_hoodoo: 2
+      hes_spire_cluster: 1
+      hes_wire_thicket: 5
+    count: 46
+    spacing: 0.95
+    polygon: [[46, 27], [76, 25], [70, 34], [51, 40]]
+  - id: scatter:brood_verge
+    kinds:
+      hes_egg_mound: 1
+      hes_fungus_clump: 6
+      hes_fungus_tree: 2
+      hes_fungus_tree_b: 1
+    count: 78
+    spacing: 0.95
+    polygon: [[79, 62], [103, 58], [103, 84], [94, 82], [83, 76]]
+  - id: scatter:south_cut
+    kinds:
+      hes_ash_hoodoo: 2
+      hes_resin_rib: 1
+      hes_wire_thicket: 6
+    count: 53
+    spacing: 0.95
+    polygon: [[24, 81], [44, 86], [49, 99], [27, 104]]
+  - id: scatter:east_gully
+    kinds:
+      hes_fallen_plates: 1
+      hes_glass_shards_blue: 4
+      hes_glass_tree: 1
+    count: 55
+    spacing: 0.95
+    polygon: [[64, 88], [86, 88], [103, 97], [90, 104], [68, 101]]
+  - id: scatter:apron_edge
+    kinds:
+      hes_glass_boulder_blue: 1
+      hes_wire_thicket: 3
+    count: 24
+    spacing: 0.95
+    polygon: [[46, 58], [52, 57], [56, 64], [54, 69], [46, 68]]
+ground:
+  - material: volcanic
+    polygon: [[0, 0], [128, 0], [128, 128], [0, 128]]
+  - material: redrock
+    polygon: [[33, 78], [46, 63], [61, 59], [80, 53], [82, 65], [56, 78]]
+  - material: dirt
+    polygon: [[49, 72], [53, 68], [57, 71], [54, 76]]
+  - material: redrock
+    steeper_than: 0.24
+    polygon: [[0, 0], [128, 0], [128, 128], [0, 128]]
+structures:
+  - id: thing:salvage_crane
+    kind: decoration
+    at: [58.4, 69.2]
+    decoration: hes_salvage_crane
+  - id: thing:buckled_gantry
+    kind: decoration
+    at: [60.8, 67.2]
+    decoration: hes_gantry_segment
+  - id: thing:upturned_gantry
+    kind: decoration
+    at: [62.9, 65.7]
+    decoration: hes_gantry_segment
+  - id: thing:container_west
+    kind: decoration
+    at: [62, 64.2]
+    decoration: hes_container
+  - id: thing:container_east
+    kind: decoration
+    at: [65.5, 64.4]
+    decoration: hes_container
+  - id: thing:crushed_cart
+    kind: decoration
+    at: [64.8, 62.8]
+    decoration: hes_baggage_cart_over
+  - id: thing:beacon_west
+    kind: decoration
+    at: [67.15, 61.15]
+    decoration: hes_light_pylon
+  - id: thing:beacon_east
+    kind: decoration
+    at: [68.85, 61.15]
+    decoration: hes_light_pylon
+  - id: thing:fuel_drum
+    kind: decoration
+    at: [64, 67.6]
+    decoration: hes_fuel_tank
+  - id: thing:freight_loader
+    kind: decoration
+    at: [69.85, 61.8]
+    decoration: hes_loader_mech
+  - id: thing:west_bunker
+    kind: building
+    at: [64.3, 56.75]
+    size: [1.8, 3.5]
+    kit: stone
+    textures: {base: hcgirder, roof: hcgrille, wall: hcpanel}
+    wall_height: 400
+    windows: none
+    roof: none
+    door: none
+  - id: thing:east_bunker
+    kind: building
+    at: [70, 56.75]
+    size: [1.8, 3.5]
+    kit: stone
+    textures: {base: hcgirder, roof: hcgrille, wall: hcpanel}
+    wall_height: 480
+    windows: none
+    roof: none
+    door: none
+  - id: thing:customs
+    kind: building
+    at: [66.25, 56.4]
+    size: [3.5, 3.5]
+    kit: stone
+    textures: {base: hcgirder, roof: hcgrille, wall: hcpanel}
+    wall_height: 680
+    windows: none
+    roof: none
+    door: none
+  - id: thing:terminal_airlock
+    kind: doorway
+    at: [68, 60]
+    height: 352
+    width: 384
+    depth: 196
+    hood: 80
+    textures: {door: hcdoor, wall: hchazard}
+    facing: s
+    title: Enter Starport Terminal
+    into: {map: hex_term.blv, at: [-900, 0, 0], facing: 0}
+    frame_height: 480
+    frame_width: 672
+  - id: thing:landed_ship
+    kind: model
+    at: [54, 80]
+    raise: 512
+    from: {map: 7out15.odm, world: mm7, models: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 31]}
+  - id: thing:landing_foot_1
+    kind: platform
+    at: [50, 80]
+    size: [420, 300]
+    height: 96
+    textures: {top: hcgrille, wall: hcgirder}
+  - id: thing:landing_foot_2
+    kind: platform
+    at: [57.5, 78.9]
+    size: [420, 300]
+    height: 96
+    textures: {top: hcgrille, wall: hcgirder}
+  - id: thing:landing_foot_3
+    kind: platform
+    at: [57.5, 81.1]
+    size: [420, 300]
+    height: 96
+    textures: {top: hcgrille, wall: hcgirder}
+  - id: thing:glass_1
+    kind: decoration
+    at: [37, 64]
+    decoration: hes_salvage_crane
+  - id: thing:glass_2
+    kind: decoration
+    at: [38, 65]
+    decoration: hes_ore_crates
+  - id: thing:glass_3
+    kind: decoration
+    at: [35.6, 64.9]
+    decoration: hes_loader_mech
+  - id: thing:glass_4
+    kind: decoration
+    at: [36, 63]
+    decoration: hes_spoil_heap
+  - id: thing:glass_5
+    kind: decoration
+    at: [34.2, 63.2]
+    decoration: hes_spoil_heap
+  - id: thing:glass_cache
+    kind: chest
+    at: [38.4, 64.2]
+    title: Chest
+    chest: {level: 6, random_items: 3, trapped: false}
+  - id: thing:relay_1
+    kind: decoration
+    at: [61, 37]
+    # Seat the broad root skirt below the downhill side of Receiver Ridge.
+    raise: -928
+    decoration: hes_relay_spire
+  - id: thing:relay_2
+    kind: decoration
+    at: [62.5, 39]
+    decoration: hes_relay_post
+  - id: thing:relay_3
+    kind: decoration
+    at: [63.5, 41]
+    decoration: hes_relay_post
+  - id: thing:relay_4
+    kind: decoration
+    at: [64, 43]
+    decoration: hes_relay_post
+  - id: thing:relay_5
+    kind: decoration
+    at: [60, 38]
+    decoration: hes_cable_spool
+  - id: thing:relay_cache
+    kind: chest
+    at: [62.4, 37.2]
+    title: Chest
+    chest: {level: 6, random_items: 3, trapped: false}
+  - id: thing:brood_1
+    kind: decoration
+    at: [91, 70]
+    decoration: hes_hatchery_tower
+  - id: thing:brood_2
+    kind: decoration
+    at: [93.5, 71.5]
+    decoration: hes_hive_mound
+  - id: thing:brood_3
+    kind: decoration
+    at: [88.5, 69]
+    decoration: hes_hive_mound
+  - id: thing:brood_4
+    kind: decoration
+    at: [92.4, 68.3]
+    decoration: hes_egg_mound
+  - id: thing:brood_5
+    kind: decoration
+    at: [89.4, 71.8]
+    decoration: hes_egg_mound
+  - id: thing:brood_6
+    kind: decoration
+    at: [90.1, 71.8]
+    decoration: hes_vent_glow
+  - id: thing:brood_cache
+    kind: chest
+    at: [92.4, 70.2]
+    title: Chest
+    chest: {level: 6, random_items: 3, trapped: true}
+  - id: thing:freight_1
+    kind: decoration
+    at: [63, 62.5]
+    decoration: hes_gantry_segment
+  - id: thing:freight_2
+    kind: decoration
+    at: [65, 63.9]
+    decoration: hes_crate_clean
+  - id: thing:freight_3
+    kind: decoration
+    at: [65.8, 64.4]
+    decoration: hes_container
+  - id: thing:freight_4
+    kind: decoration
+    at: [64, 63.8]
+    decoration: hes_baggage_cart
+  - id: thing:picket_1
+    kind: decoration
+    at: [36, 91]
+    decoration: hes_kreegan_outpost
+  - id: thing:picket_2
+    kind: decoration
+    at: [37.5, 92.4]
+    decoration: hes_resin_rib
+  - id: thing:picket_3
+    kind: decoration
+    at: [38.6, 92.5]
+    decoration: hes_resin_rib
+  - id: thing:picket_4
+    kind: decoration
+    at: [35, 92.2]
+    decoration: hes_fuel_tank
+  - id: thing:picket_cache
+    kind: chest
+    at: [37.4, 91.2]
+    title: Chest
+    chest: {level: 6, random_items: 3, trapped: true}
+  - id: thing:scrap_1
+    kind: decoration
+    at: [77, 94]
+    decoration: hes_crawler_wreck
+  - id: thing:scrap_2
+    kind: decoration
+    at: [78.2, 93.4]
+    decoration: hes_salvage_heap
+  - id: thing:scrap_3
+    kind: decoration
+    at: [76, 94.8]
+    decoration: hes_fallen_plates
+  - id: thing:scrap_4
+    kind: decoration
+    at: [79, 95.4]
+    decoration: hes_cable_spool
+  - id: thing:scrap_5
+    kind: decoration
+    at: [76.2, 92.5]
+    decoration: hes_spoil_heap
+  - id: thing:scrap_cache
+    kind: chest
+    at: [78.4, 94.2]
+    title: Chest
+    chest: {level: 6, random_items: 3, trapped: false}
+  - id: thing:crown_1
+    kind: decoration
+    at: [86, 39]
+    decoration: hes_spire_great
+  - id: thing:crown_2
+    kind: decoration
+    at: [83, 40]
+    decoration: hes_spire_mid
+  - id: thing:crown_3
+    kind: decoration
+    at: [88, 41]
+    decoration: hes_spire_cluster
+  - id: thing:crown_4
+    kind: decoration
+    at: [87, 38]
+    decoration: hes_resin_rib
+  - id: thing:crown_cache
+    kind: chest
+    at: [87.4, 39.2]
+    title: Chest
+    chest: {level: 6, random_items: 3, trapped: false}
+  - id: thing:port_drive
+    kind: model
+    at: [58.625, 78.25]
+    raise: 517
+    from: {map: 7out15.odm, world: mm7, models: [29]}
+  - id: thing:starboard_drive
+    kind: model
+    at: [58.625, 81.75]
+    raise: 517
+    from: {map: 7out15.odm, world: mm7, models: [30]}
+actors:
+  - {id: monster:gun_west, monster: "10065", at: [64.9, 61.4], group: 22, hostile: true}
+  - {id: monster:gun_east, monster: "10065", at: [70.4, 61.2], group: 22, hostile: true}
+items:
+  - {id: item:medkit, item: 253, at: [55.25, 74.2]}
+  - {id: item:picket_cache, item: 252, at: [37.1, 92.4]}
+  - {id: item:relay_cell, item: 254, at: [62.15, 37.8]}
+relations:
+  - {of: [10000, 10001, 10002, 10010, 10011, 10012, 10050, 10051, 10052], toward: party, relation: hostile}
+events:
+  - id: evt:assign_battery
+    trigger: load
+    condition: {not: {qbit: guns_destroyed}}
+    effects:
+      - qbit: guns_active
+  - id: evt:disable_battery
+    trigger: load
+    condition: {qbit: guns_destroyed}
+    effects:
+      - hide_actors: 22

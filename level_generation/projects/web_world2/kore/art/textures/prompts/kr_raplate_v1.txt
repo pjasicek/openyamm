@@ -1,0 +1,11 @@
+Asset: a flat single-picture surface texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: Rime Alloy, the inside of an Ancient nursery ship frozen for a thousand years: smooth bone-white and cream ceramic-metal panels with rounded corners and thin inlaid lines, aged with hairline cracks, faint stains and moss in the seams, hoar frost and short icicles in the cold rooms, small cyan signal lights used sparingly, fittings of verdigris bronze.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: full bleed, the subject fills the whole 1024x1024 (square) canvas edge to edge. a square floor hatch plate seen straight from above, filling the whole square: a slightly raised bone-white ceramic-metal plate, unlike the plain deck around it, clean of frost, with four verdigris bronze latches at the corners, a ring-shaped cyan lamp set in a groove round its middle, and a thin dark gap along its four edges.
+Every edge row and column is the material itself: no dark outline, frame line or vignette along the canvas edges.

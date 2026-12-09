@@ -1,0 +1,22 @@
+id: hesper
+name: Hesper
+contentSchemaVersion: 1
+dependencies: [engine, mm6, mm7, mm8]
+start: {map: hex_reach.odm}
+terrainTileset: mm8
+surfaceGlowContent: true
+tavernHirelings: false
+idRanges:
+  maps: {begin: 12501, end: 12521}
+  continents: {begin: 8, end: 8}
+  qbits: {begin: 120000, end: 120099}
+  monsters: {begin: 10000, end: 10999}
+  decorations: {begin: 3001, end: 3999}
+tableContributions:
+  - {table: map_stats, idDomain: maps, mode: append, path: data_tables/map_stats.txt}
+  - {table: continent_settings, idDomain: continents, mode: append, path: data_tables/continent_settings.txt}
+  - {table: bolster_maps, idDomain: maps, mode: append, path: data_tables/bolster_maps.txt}
+  - {table: quests, idDomain: qbits, mode: append, path: data_tables/english/quests.txt}
+  - {table: decorations, idDomain: decorations, mode: append, path: data_tables/decoration_data.txt}
+  - {table: monster_data, idDomain: monsters, mode: append, path: data_tables/monster_data.txt}
+  - {table: monster_descriptors, idDomain: monsters, mode: append, path: data_tables/monster_descriptors.txt}

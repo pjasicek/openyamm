@@ -1,0 +1,11 @@
+Unscheduled reader.
+
+kind: tts
+loop: false
+variants: 2
+model: eleven_multilingual_v2
+voice_id: onwK4e9ZLuTAKqWW03F9
+voice_settings:
+  stability: 0.75
+  similarity_boost: 0.8
+line: 'The ship: Unscheduled reader.'

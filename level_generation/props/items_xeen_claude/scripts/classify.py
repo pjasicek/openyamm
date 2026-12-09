@@ -18,6 +18,9 @@ The contributed armour ladder (tools/xeen/armour_art.yml, read only; the main se
 item: body armour route relief, helms and boots route meshy (the original is the Smart Topology master, then the same
 paint + mask bake). Its paths (`master`: the HD original, `icon_file`: the installed x2 icon) are repo-relative
 (`source: armour_contrib`), the icon project's are relative to that project.
+The second delivery (armour_art.yml `accessories`, D-247 Q8, `source: accessories_contrib`) adds one design per item
+by kind (ACCESSORY_KINDS): shields, belts and amulets route relief, gauntlets and cloaks route meshy, rings (builder
+ring_xeen), Wakazashi (auto_weapon) and Nunchakas (nunchakas) route blender.
 """
 import csv
 import json
@@ -30,6 +33,7 @@ REPO = HERE.parents[2]
 ICON_PROJECT = HERE.parents[1] / 'ui/xeen_item_icons'
 ARMOUR_ART = REPO / 'tools/xeen/armour_art.yml'
 ARMOUR_ICONS = 'assets_dev/worlds/xeen/icons_x2'
+ITEMS = 'assets_dev/worlds/xeen/data_tables/items.txt'
 ARMOUR_SLOTS = (('armor', 'armor', 0), ('helm', 'helm', 1), ('boots', 'boots', 2))
 # Per armour set (armour_art.yml n): the set's name and, per slot, the item's title and what the original shows (the
 # paint brief's object and materials).
@@ -110,6 +114,144 @@ ARMOUR = {
                  'chain-mail veil and leather ear flaps with tassels'),
         'boots': ('Frostbound Boots', 'a pair of boots with deep-blue gold-edged lapis plates on the shins and '
                   'feet, grey chain mail, thick white-grey fur cuffs, brown leather straps, dark soles')}),
+    # Sets 11-15 (DECISIONS U-21, D-247 Q8, 2026-12-08); titles as items.txt.
+    11: ('Nightwatch', {
+        'armor': ('Nightwatch Chainmail', 'a long-sleeved battered silver chain-mail coat with dented silver '
+                  'plates on the shoulders and chest, a dark red bat emblem, a brown leather belt with an iron '
+                  'buckle, a torn cream tabard with red edging hanging in ragged strips'),
+        'helm': ('Nightwatch Hat', "a vampire hunter's broad-brimmed dark brown leather hat, battered and creased, "
+                 'a riveted leather band with an iron buckle round the crown, a ragged dark red ribbon hanging from '
+                 'the brim'),
+        'boots': ('Nightwatch Boots', 'a pair of tall brown leather boots with battered silver plates on the shins '
+                  'and toes, leather straps with iron buckles, ragged dark red cloth bindings, thick studded '
+                  'soles')}),
+    12: ('Amberbark', {
+        'armor': ('Amberbark Leather Armor', 'a leather tunic covered in layered orange and gold autumn leaves, '
+                  'golden amber plates and twisted brown bark branches, an amber jewel at the chest'),
+        'helm': ('Amberbark Helmet', 'a helmet of brown bark and leather covered in orange and gold autumn leaves, '
+                 'two twisted bark antlers rising from the sides, a glowing golden amber jewel on the brow, a face '
+                 'opening framed by leafy cheek guards'),
+        'boots': ('Amberbark Boots', 'a pair of brown leather boots wrapped in twisted bark vines with orange and '
+                  'gold autumn leaves and amber studs, dark soles')}),
+    13: ('Darkstone Sentinel', {
+        'armor': ('Darkstone Sentinel Chainmail', 'a long-sleeved dark grey chain-mail coat with overlapping '
+                  'black-purple ebony scale plates, layered pauldrons, glowing violet rune gems'),
+        'helm': ('Darkstone Sentinel Helmet', 'a closed great helm of black-purple ebony steel with faceted '
+                 'plates, a glowing violet rune on the brow and cheeks, a dark mesh visor, a grey chain-mail '
+                 'aventail round the neck'),
+        'boots': ('Darkstone Sentinel Boots', 'a pair of plated boots of black-purple ebony steel with faceted '
+                  'plates and glowing violet runes, grey chain mail, buckled straps, dark soles')}),
+    14: ("Veteran's", {
+        'armor': ("Veteran's Plate", 'a battered grey steel breastplate and pauldrons over chain mail, dents and '
+                  'rivets, a stained cream cloth tabard hanging from the waist'),
+        'helm': ("Veteran's Helmet", 'a battered grey steel close helm with a pointed visor pierced by rows of '
+                 'breathing holes, dents and rivets, a riveted neck guard'),
+        'boots': ("Veteran's Boots", 'a pair of battered grey steel-plated boots with overlapping riveted steel '
+                  'bands on the shins, a torn steel cuff, buckled straps, dark soles')}),
+    15: ('Prismatic', {
+        'armor': ('Prismatic Quartzmail', 'a long-sleeved coat of lilac-white faceted quartz plates edged in gold, '
+                  'gold pauldrons with quartz spikes, chain mail at the sides'),
+        'helm': ('Prismatic Helmet', 'a gilded helmet with lilac-white faceted quartz plates edged in gold, a gold '
+                 'face grille, a tall plume of crimson and ivory feathers sweeping back from the crest, a red '
+                 'ribbon'),
+        'boots': ('Prismatic Boots', 'a pair of tall boots with lilac-white faceted quartz plates edged in gold, '
+                  'gold buckles, a pointed quartz crest at each knee, dark soles')}),
+}
+# The second delivery's accessories (armour_art.yml `accessories`, DECISIONS U-21, D-247 Q8): kind -> (family,
+# route, builder). Shields, belts and amulets are the icon relief, gauntlets and cloaks Meshy Smart Topology, rings,
+# Wakazashi and Nunchakas Blender components.
+ACCESSORY_KINDS = {
+    'gauntlets': ('gauntlets', 'meshy', ''), 'cloak': ('cloak', 'meshy', ''),
+    'small_shield': ('shield', 'relief', 'relief'), 'large_shield': ('shield', 'relief', 'relief'),
+    'belt': ('belt', 'relief', 'relief'), 'amulet': ('amulet', 'relief', 'relief'),
+    'ring': ('ring', 'blender', 'ring_xeen'), 'wakazashi': ('sword', 'blender', 'auto_weapon'),
+    'nunchakas': ('nunchakas', 'blender', 'nunchakas'),
+}
+# Moved to Meshy (the user's 2026-12-08 ruling: quality first, no credit cap): the three artifact rings, whose
+# settings are sculpted (Aether's orbital cage and star, Panacea's flowers and leaves, Marrow's bone claws), which a
+# band-and-setting builder cannot carry; and the five belts, painted as an oblique view of a closed loop with pouches
+# and charms, which the relief flattened into a picture of a belt lying on the ground.
+MESHY_ACCESSORIES = {12811, 12812, 12813, 12740, 12741, 12742, 12743, 12801}
+# What each accessory's original shows (the paint brief's object and materials); titles come from items.txt.
+ACCESSORIES = {
+    12700: 'a single brown leather glove, padded knuckles, stitched seams, a buckled strap at the wrist, a flared '
+           'leather cuff',
+    12701: 'a single bronze gauntlet of overlapping riveted bronze plates, articulated bronze fingers, a brown '
+           'leather strap with a buckle at the wrist, a flared bronze cuff',
+    12702: 'a single glove of pink-red leather covered with branching red-orange coral, braided cords and a white '
+           'pearl at the cuff',
+    12703: 'a single silver-steel gauntlet with articulated fingers, glowing violet runes engraved on the back of '
+           'the hand and round the cuff',
+    12704: 'a single gauntlet of black volcanic glass with glowing orange-red fissures like lava, articulated '
+           'fingers, fiery orange gems',
+    12804: 'a single gauntlet of lacquered red leather plates with gold trim and fittings, a round gold medallion on '
+           'the back of the hand, a green jade bead and red tassels at the cuff',
+    12805: 'a huge single gauntlet of carved brown stone plates engraved with key patterns, stone fingers, a '
+           'glowing orange-amber gem set in the back of the hand',
+    12710: 'a round buckler of brown leather on wood with a riveted iron rim and a domed iron boss in the centre',
+    12711: 'a tall oval shield of tooled tan leather with a raised gold-bronze spine and boss and scrolled ornament',
+    12712: 'a leaf-shaped shield of green enamelled wood with gold vine scrollwork and a small green gem',
+    12713: 'a heater shield of silver steel with a sky-blue field, white spread wings and a silver boss',
+    12714: 'a hexagonal shield of black obsidian with glowing orange-red fissures, a riveted dark iron rim and boss',
+    12720: 'a heater shield of brown wooden planks with an iron rim, an iron cross band and a round iron boss',
+    12721: 'a heater shield with a blue and green field showing a flowing river and golden reeds in a silver frame',
+    12722: 'a rectangular dwarven shield of dark steel plates in an ornate bronze frame with knotwork and an anvil',
+    12723: 'a tall rectangular tower shield with a crimson field, a golden sun in the centre, gold and blue borders',
+    12724: 'a curved kite shield of dark iron with overlapping crimson dragon scales and a dragon crest with ember eyes',
+    12806: 'a heater shield with a blue field, a white castle in a gold frame and gold fleurs-de-lis',
+    12807: 'a dark angular shield of black and red metal plates with glowing red circuit lines and a red central gem',
+    12730: 'a folded coarse brown cloth cape lying in a heap of soft folds, crude patches, a simple round metal clasp',
+    12731: 'a folded sand-orange cloth wrap with a faded desert-pattern border, a bronze sun-shaped clasp',
+    12732: 'a folded deep green cape with pale wave-pattern embroidery along its edge, a bronze clasp and tassels',
+    12733: 'a folded violet cape with pale lilac and silver floral embroidery and small crystals, a violet gem clasp '
+           'with hanging charms',
+    12734: 'a folded deep blue mantle with silver embroidery of a leaping stag, a sapphire clasp with tassels',
+    12735: 'a folded charcoal-brown mantle with scorched ragged edges, bronze embroidery, a clasp with a fiery '
+           'orange gem and dark tassels',
+    12802: 'a folded cloak of iridescent teal, green and turquoise cloth shimmering like butterfly wings, silver-white '
+           'embroidery, a silver gem clasp with hanging feather charms',
+    12803: 'a folded deep purple cloak with silver arcane patterns and crescent moon motifs, a violet gem clasp',
+    12740: 'a brown leather belt with a brass buckle, a small leather pouch and a little hanging coin sack',
+    12741: 'a dark green leather belt with engraved star motifs, a silver buckle, a small pouch and a hanging compass',
+    12742: 'a wide red leather girdle reinforced with riveted iron plates, a bronze buckle with a bearded face',
+    12743: 'a purple cloth sash with gold and silver fittings, blue gems, glowing runes and hanging gem charms',
+    12801: 'a gold belt with four coloured gems (green, red, orange, blue) and a round gold buckle with gem inlay',
+    12760: 'a round silver locket framing a painted mountain landscape with a pagoda and a waterfall, blue gems',
+    12761: 'a pendant of twisted green-gold vines with white flowers and a long green crystal in the centre',
+    12762: 'a dark silver star-shaped amulet with a black onyx skull in the centre and violet gems',
+    12763: 'a gold sun medallion with radiating points and a pyramid with an eye in the centre',
+    12800: 'a large gold medallion with dragon wings, a radiant sun centre, red and blue enamel and gems',
+    12750: 'a plain wide copper band engraved with a running wave scroll',
+    12751: 'a silver ring with scrolled shoulders holding a large white pearl in a claw setting',
+    12752: 'a gold ring with engraved scroll shoulders, an oval red ruby in a gold bezel flanked by two small green '
+           'emeralds',
+    12753: 'a gold signet ring with a rectangular blue enamel face bearing a gold lion and crown, blue enamel on the '
+           'shoulders',
+    12811: 'a silver ring with ornate scrolls holding a large round glowing violet-blue crystal, small blue gems',
+    12812: 'a gold ring with floral engraving, a large oval green emerald in a gold bezel ringed by small flowers and '
+           'orange gems',
+    12813: 'a dark silver-purple ring whose bone-like claws grip a large purple gem, skull motifs on the band',
+    12770: 'a short slightly curved Japanese sword lying flat: a polished steel blade, a small round dark iron guard, '
+           'a brown cord-wrapped grip',
+    12771: 'a short slightly curved Japanese sword lying flat: a polished steel blade, a small round dark guard, a '
+           'blue-black cord-wrapped grip',
+    12772: 'a short slightly curved Japanese sword lying flat: a polished steel blade, a gold guard, a red and black '
+           'cord-wrapped grip with gold fittings',
+    12773: 'a short slightly curved Japanese sword lying flat: a polished steel blade, a gold guard, a dark green and '
+           'gold cord-wrapped grip',
+    12809: 'a short slightly curved Japanese sword lying flat: a pale blue-white steel blade, an ornate gold guard, a '
+           'dark blue and white cord-wrapped grip with gold fittings',
+    12810: 'a short slightly curved Japanese sword lying flat: a dark steel blade with a red sheen, a black guard, a '
+           'red cord-wrapped grip',
+    12780: 'nunchakus lying flat: two plain round wooden sticks joined at one end by a short twisted rope',
+    12781: 'nunchakus lying flat: two dark red wooden sticks with steel end caps and steel bands, joined by a short '
+           'steel chain',
+    12782: 'nunchakus lying flat: two red wooden sticks wrapped criss-cross with black cord, steel end caps, joined '
+           'by a short steel chain',
+    12783: 'nunchakus lying flat: two black lacquered sticks inlaid with gold dragons, gold end caps with green gems, '
+           'joined by a short gold chain',
+    12808: 'nunchakus lying flat: two ivory-white sticks with gold caps and bands and small blue gems, joined by a '
+           'short gold chain',
 }
 WEAPON_FAMILIES = {'sword', 'sword2h', 'dagger', 'axe', 'axe2h', 'mace', 'hammer', 'flail', 'spear', 'halberd',
                    'staff', 'bow'}
@@ -174,6 +316,41 @@ def armour_designs():
     return designs
 
 
+def item_names():
+    """Item id -> name from the Xeen items.txt (generated by tools/xeen/gen_items.py)."""
+    names = {}
+    for line in (REPO / ITEMS).read_text().splitlines()[2:]:
+        fields = line.split('\t')
+        if fields[0].isdigit():
+            names[int(fields[0])] = fields[2]
+    return names
+
+
+def accessory_designs():
+    """The second delivery's accessories (armour_art.yml `accessories`, D-247 Q8): one design per item, the
+    contributor's HD original as the design painting and Meshy master. Every length is the icon rule (the icon's
+    longest side x 0.9): gauntlets are laid on their side and cloaks are folded heaps, so their longest side lies
+    flat."""
+    art = yaml.safe_load(ARMOUR_ART.read_text())
+    names = item_names()
+    designs = {}
+    for accessory in art['accessories']:
+        item = accessory['id']
+        family, route, builder = ACCESSORY_KINDS[accessory['kind']]
+        if item in MESHY_ACCESSORIES:
+            route, builder = 'meshy', ''
+        if item not in ACCESSORIES:
+            raise SystemExit(f'accessory {item}: no description in classify.py ACCESSORIES')
+        icon = f'{ARMOUR_ICONS}/xeen_item_{item}.png'
+        designs[f'x{item}'] = {
+            'icon': f'xeen_item_{item}', 'name': names[item], 'family': family, 'kind': accessory['kind'],
+            'route': route, 'builder': builder, 'items': [item], 'length': length(REPO / icon),
+            'source': 'accessories_contrib',
+            'master': f"{art['accessories_root']}/{accessory['folder']}/{accessory['icon']}",
+            'icon_file': icon, 'description': f"{names[item]}: {ACCESSORIES[item]}"}
+    return designs
+
+
 def build_family(design, target):
     family = FAMILY.get(design, target['family'])
     if family in WEAPON_FAMILIES or family in ('ring', 'amulet', 'book'):
@@ -202,7 +379,7 @@ def main():
             'description': f"{target['name']}: {' '.join(target['draw'].split())}"}
         rows.append([design, target['file'], classification[design]['family'], target['name'],
                      ' '.join(str(item) for item in items), route, builder])
-    for design, entry in armour_designs().items():
+    for design, entry in {**armour_designs(), **accessory_designs()}.items():
         classification[design] = entry
         rows.append([design, entry['icon'], entry['family'], entry['name'], str(entry['items'][0]), entry['route'],
                      entry['builder']])

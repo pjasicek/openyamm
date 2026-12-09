@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked pixel stencil. Preserve the entire 1536x2048 transparent canvas, 3:4 portrait, three columns by four rows of 512px square cells. Recolour opaque pixels only. Retain all original occupied pixel positions, sizes, gaps, silhouette boundaries, orientations, overlaps and extensive empty margins. Each half contains five orthographic views in reading order FRONT, BACK, LEFT / RIGHT, TOP, empty. End-on views show two circular steel ends with chain glimpsed behind them; side views show just one rod hiding the other. Top view preserves the slight splay. Rows 1-2: unlit game base colour, dark red wood with lengthwise grain, steel end caps with fine ornate steel scrollwork, riveted steel middle bands and steel chain, following design_reference.png for details and icon_x8.png for colours. No baked highlights, reflections, lighting, AO, cast shadows, outlines, halos or ground. Rows 3-4 are identical views with FLAT material ID colours only: wood pure yellow #FFFF00, all metal including rivets, bands, end faces, scrolls and chain pure red #FF0000. Every silhouette pixel assigned exactly one solid colour; no gradients, internal antialias blends, outlines, texture or shading. All openings and exterior truly transparent. Row 2 column 3 and row 4 column 3 completely transparent. No text, grid, extra pieces or resizing. Corrective pass: trace the original guide alpha precisely. In the lower half never copy any decorative strokes or rivet details, use single uninterrupted regions of solid pure red for the entire caps/bands/links; holes are transparent. No loose flecks, splashes, outlines or edge halos. In the upper half use the reference's russet wood grain and worked steel surface colour.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "bc94f5fc2d7acd7e95279773d05aa7196c0d10a571a46f9e952ec9b282590d88"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "1728af21b58ed8c806b20164bbe1ed271d70d1b673a271b3ea77538fa17780d0"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "d174404bface816da03a8c86c4588ed9f5067b6e18edce075e00a1c361043ff6"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a8-8282-7762-8729-b556a58d5675/exec-b994477f-9671-4b76-aa25-166f7c0d73a5.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "title": "The Porcelain Parasite",
+  "thesis": "Stand at the port and follow one vermilion seam. It crosses a human right angle, lifts a tile like an oyster valve, enters an ore belt and disappears into a ship full of eggs. The square colony underneath survives long enough for its loss to register. A red horned devil under the larger shells identifies who is doing the feeding.",
+  "sources": [
+    {
+      "title": "MM6 manual · Roland’s letters",
+      "url": "https://files.replacementdocs.com/Might_and_Magic_VI_-_Manual_-_PC.pdf",
+      "note": "Published game manual. The letters give the field witnesses’ perspective on the invaders. They do not describe a home planet’s ecology."
+    },
+    {
+      "title": "The Oracle · MM6 dialogue transcript",
+      "url": "https://www.mj-oystein.no/index_htm_files/MM6.pdf",
+      "note": "The Oracle identifies the crashed vessel and its main reactor. Compare original local MM6 NPCText rows 1784–1785 for colony raids, population pressure and departure by ship."
+    },
+    {
+      "title": "The Hive · MM6 playthrough footage",
+      "url": "https://www.youtube.com/watch?v=Pfr3I_N5cMw&t=79214s",
+      "note": "The playable late-game Hive sequence offers a visual cross-check for occupied interiors, devil silhouettes and reactor machinery."
+    },
+    {
+      "title": "MM6 game text · NPCText",
+      "url": "../../../../../assets_dev/worlds/mm6/_legacy/tables/NPCText.txt",
+      "note": "Original dialogue rows 1784–1785 and 2130. The Oracle describes a resource-consuming interstellar life cycle; the Seer names reactor and queen."
+    }
+  ],
+  "canon": "The MM6 Oracle describes extraterrestrial raiders that strip colonies, multiply until resources run short and launch ships elsewhere. The Hive has a reactor and queen. Hesper is an original destination. MM6’s special reactor solution belongs to that encounter.",
+  "inference": "A long-occupied colony should show how invaders acquire food, carry it to brood chambers and send offspring onward. On an invaded world, domestic and industrial remnants can outlast their owners.",
+  "invention": "The white fluted shell, vermilion tissues, mineral sky palettes and every local habitat are proposed Hesper art. The recognizable devil is the visual reference point. The illustrated castes and their anatomical relationships are speculative.",
+  "scope": "Postgame expedition for a party that has completed MM6, MM7 or MM8. The intact ship stays on its landing shelf, its AI supplies objectives and all encounters are hostile. Existing party skills suffice. D14 is a derelict hull in the Scour wreck field. Pickups and Walkability were developer-only test maps. Remove the old residences, traders, prison rescue and dialogue gates.",
+  "medium": "Generated target illustrations, painted at standing eye level. Creature plates compare silhouettes at independent scales.",
+  "outdoors": [
+    {
+      "id": "out1",
+      "name": "Starport Reach",
+      "look": "An intact blue-bellied ship rests at the left edge of the landing shelf. Across the hard black runway the square port terminal buckles under its first shell plates.",
+      "build": "Shape the basin in the ODM height grid. Keep the apron, gantry, ship and gun housing separate models. Show daylight beneath the return craft.",
+      "image": "out1.webp",
+      "sky": "Cobalt noon, apricot moon, clear horizon.",
+      "terrain": "Vitreous black ash interrupted by straight aprons and fractured concrete.",
+      "life": "Sparse saffron glassgrass in cracks. Scout disks skim above the gantry.",
+      "props": "Cargo hooks, square booths, gun barrel and shuttered lift.",
+      "landmark": "The barrel cuts across the white shell above the Terminal door."
+    },
+    {
+      "id": "out2",
+      "name": "The Scour",
+      "look": "View over three cinnamon mine benches. The conveyor crosses the skyline while a pale mining beast works the optional bowl. The derelict swarmship lies beyond the west cut.",
+      "build": "Terrace the height grid. Build the overhead belt and supports as BModels. Walk under the belt in a trench or along the upper road. Lay D14 wreck sections on the surface.",
+      "image": "out2.webp",
+      "sky": "Low mustard sulphur cloud with a brighter downwind edge.",
+      "terrain": "Striped iron earth, oxidized haul roads and chilled slag channels.",
+      "life": "Sulphur crusts around vents; an armored limpet resembles an ore heap until it moves.",
+      "props": "Ore skips, cable drums and the collapsed D14 hull.",
+      "landmark": "Square white Foundry chimney at the head of the conveyor."
+    },
+    {
+      "id": "out3",
+      "name": "Brood Spires",
+      "look": "A single dry rib path across jade shallows leads to the dark-bellied Seedship suspended broadside in two giant valves. Lilac fan beds crowd the shallows.",
+      "build": "Use shallow terrain and opaque tinted acid flats. Build continuous causeway collision under repeated rib segments. Reserve the largest shell silhouette for the boarding cradle.",
+      "image": "out3.webp",
+      "sky": "Dusty pink light with cool violet distance.",
+      "terrain": "Acid basins, drowned dome tops and carbonate ridges.",
+      "life": "Fan algae and egg clutches gather against the current; striders silhouette above the reeds.",
+      "props": "Flooded lamps, hatch troughs and sheared-off dome ribs.",
+      "landmark": "The horizontal Seedship and its paired lifting valves."
+    },
+    {
+      "id": "out4",
+      "name": "The Crown",
+      "look": "A black approach trench doubles back under a green aurora. Three great dome sectors close around the red seam above Crownspire. A horned guard is small against the gate.",
+      "build": "Put the dome and cannon sectors on separate BModels. Carry cover through the two outdoor approaches. Darken the local gun seam when its matching node falls.",
+      "image": "out4.webp",
+      "sky": "Violet-black night with a low green auroral arc.",
+      "terrain": "Black basalt rim, crushed lava and pale parade slabs.",
+      "life": "Scour-resistant crust in sheltered seams; shell growth concentrates on the dome.",
+      "props": "Three cannon housings, ramp baffles and red conduit slots.",
+      "landmark": "Crownspire’s three-valve dome."
+    }
+  ],
+  "interiors": [
+    {
+      "id": "d00",
+      "name": "Hangar Nine",
+      "look": "A dead cargo lighter exposes its orange belly beneath a square lifting frame. The scout nest sits in the maintenance shadow.",
+      "build": "Loop a lower aisle around the hull, put the nest in sight of the upper catwalk, and bind the belly cache to its defeat.",
+      "image": "d00.webp"
+    },
+    {
+      "id": "d01",
+      "name": "Starport Terminal",
+      "look": "From the petrol-blue control booth two lanes meet at a striped gun feed. Shell valves have wedged themselves into the roof joints.",
+      "build": "Flank the booth with two BLV wings. Keep the destructible feed visible from either entrance, with floor space for a melee party.",
+      "image": "d01.webp"
+    },
+    {
+      "id": "d02",
+      "name": "Pumping Station",
+      "look": "Verdigris pump barrels rise between cold pools. A scarlet wheel sits on the low maintenance island.",
+      "build": "Place three dry islands and floor-level spillways. Give the wheel a direct use event opening the lower cache.",
+      "image": "d02.webp"
+    },
+    {
+      "id": "d10",
+      "name": "Colony Archive",
+      "look": "Ceramic racks form parallel blind aisles. The warm bronze custodian is the one moving color in a quiet white room.",
+      "build": "Make the shelving into chunky occluding solids; offset adjacent openings and expose the vault beyond the custodian.",
+      "image": "d10.webp"
+    },
+    {
+      "id": "uv",
+      "name": "Undervault",
+      "look": "Four tiled supports surround a dead fountain. A burrow has split its basin; the red seam leads under the lost civic floor.",
+      "build": "Keep the lift and the four-pier service ring; close residential wings with rubble and place the optional cache beneath the basin.",
+      "image": "uv.webp"
+    },
+    {
+      "id": "d03",
+      "name": "Quarry Outpost",
+      "look": "A red open battery stair climbs to an alarm mast and a single boxed gun position. A low chute intersects its shadow.",
+      "build": "Use an open-topped BLV courtyard with stepped and rear approaches; place the magazine key on the gunner.",
+      "image": "d03.webp"
+    },
+    {
+      "id": "d04",
+      "name": "Brood Stockades",
+      "look": "Pearl eggs float in parallel wine-colored feeding troughs. Keeper bridges cast bars across the floor.",
+      "build": "Make the pens sunken rooms with discrete gates, overhead walks and one clear path around the egg shipment.",
+      "image": "d04.webp"
+    },
+    {
+      "id": "d08",
+      "name": "The Foundry",
+      "look": "A bulbous ivory crucible hangs between black tongs. A glowing casting line divides two brick galleries below.",
+      "build": "Build both crossing heights, put the breakable forge where a melee attack reaches it, and open the near sluice exit on completion.",
+      "image": "d08.webp"
+    },
+    {
+      "id": "d05",
+      "name": "Relay Spire",
+      "look": "Through the open mast the far sky is always visible. A terracotta stair winds up to a crescent roost and its winged defender.",
+      "build": "Use stepped BLV ramp sections around a central void, landings at each bend and a lift from the summit.",
+      "image": "d05.webp"
+    },
+    {
+      "id": "d09",
+      "name": "Brood Pits",
+      "look": "At each ledge the green sinkhole reveals another tier of shells. Three pale basalt ribs divide the mother’s floor into pockets.",
+      "build": "Build broad descending ledges and a grounded boss bowl. Open the short return chimney on the mother’s death.",
+      "image": "d09.webp"
+    },
+    {
+      "id": "d11",
+      "name": "The Seedship",
+      "look": "Rosy gut floor and two mirror-folded shell galleries bring the eye to the exposed heart. Translucent-looking walls have opaque pearly edges.",
+      "build": "Use fixed opaque rib meshes around two clear BLV lanes. Give the heart a reachable base in their shared room.",
+      "image": "d11.webp"
+    },
+    {
+      "id": "d06",
+      "name": "West Lattice Node",
+      "look": "One bright copper coil unrolls against a cobalt annulus. Stripes along the inner curb track the keeper’s patrol.",
+      "build": "Loop the floor back to a relief hatch. Keep the west coil and optional exit on one circuit.",
+      "image": "d06.webp"
+    },
+    {
+      "id": "d07",
+      "name": "East Lattice Node",
+      "look": "The ceiling descends into press heads over golden baffles; the dark Bulwark fills one lane but leaves its flank exposed.",
+      "build": "Build fixed side pockets beside the moving line, with a walkable bypass to the coupler.",
+      "image": "d07.webp"
+    },
+    {
+      "id": "d16",
+      "name": "North Lattice Node",
+      "look": "Towering cylinders carry luminous violet rings. The Conductor’s baton rises above a switchback midway up the room.",
+      "build": "Alternate capacitor columns with open landings; keep the last perch and return hatch accessible on foot.",
+      "image": "d16.webp"
+    },
+    {
+      "id": "d15",
+      "name": "The Undercroft",
+      "look": "Dust hangs over a stalled freight tram. The one shaft of ochre light lands on the loot wagon rather than the dead-end tunnel.",
+      "build": "Join paired platforms to the southwest exterior ledge. Place the cache on the tram and keep Crownspire’s seals independent.",
+      "image": "d15.webp"
+    },
+    {
+      "id": "d12",
+      "name": "Crownspire",
+      "look": "The pearl dome resolves into two sealed defense wards. A broad-shouldered devil stands on the circular descent lift.",
+      "build": "Mark Forge and Seedship conduits separately at the entrance. Connect the two wards to a single Gatekeeper floor and Deepwell lift.",
+      "image": "d12.webp"
+    },
+    {
+      "id": "d13",
+      "name": "Deepwell",
+      "look": "A suspended shell flower spreads over a blue-black well. Its feeding tongue reaches a red lane on the floor where a melee party can hit it.",
+      "build": "Connect upper rim and lower ledge to an unobstructed core floor. Give the grounded hurt target one completion event and the vault a permanent claimed state.",
+      "image": "d13.webp"
+    }
+  ],
+  "monsters": [
+    {
+      "id": "scout",
+      "name": "Scout Drone",
+      "look": "Left on the port patrol plate. A small hovering disc carries one red tracking lens.",
+      "build": "Reuse the staged drone rig. Let its silhouette clear the runway horizon.",
+      "image": "patrol.webp"
+    },
+    {
+      "id": "crawler",
+      "name": "Brood Crawler",
+      "look": "Center on the port patrol plate. A low animal scuttles under nested shell scales.",
+      "build": "Reuse the staged crawler rig and group its pods where a side view can read them.",
+      "image": "patrol.webp"
+    },
+    {
+      "id": "devil",
+      "name": "Kreegan Devil",
+      "look": "Right on the port patrol plate. A muscular red biped, horned head and hoofed legs keep a recognizable devil among the industrial castes.",
+      "build": "Start from the staged overseer or winged Kreegan for mobile enemies. Retain an open face and silhouette between shoulder plates.",
+      "image": "patrol.webp"
+    },
+    {
+      "id": "limpet",
+      "name": "Siege Limpet",
+      "look": "Left on the quarry and relay plate. The whole back forms one low fluted wedge; its lip tips up before the charge.",
+      "build": "New rig. Start the charge on a grounded animation and leave a lateral gap wide enough to dodge.",
+      "image": "morphs.webp"
+    },
+    {
+      "id": "strider",
+      "name": "Arc Strider",
+      "look": "Right on the quarry and relay plate. Three slender, widely spaced struts carry two raised conductor tips.",
+      "build": "New tripod rig. Telegraph the bolt by planting the feet and raising the prongs above available cover.",
+      "image": "morphs.webp"
+    }
+  ],
+  "bosses": [
+    {
+      "id": "harvester",
+      "name": "The Harvester",
+      "look": "Left on the armored pair plate. Two enormous digging buckets pull a six-footed shell along the Scour floor.",
+      "build": "Use the staged Harvester as the starting point. Fight it on the wide pit bench with space around each bucket.",
+      "image": "armored.webp"
+    },
+    {
+      "id": "gatekeeper",
+      "name": "Crownspire Gatekeeper",
+      "look": "Right on the armored pair plate. A red horned devil carries two immense plates as forearm shields; the head and torso remain visible.",
+      "build": "Fit shield pieces to a staged noble rig. Leave an opening after the visibly committed bash, and open the Deepwell lift on defeat.",
+      "image": "armored.webp"
+    },
+    {
+      "id": "heart",
+      "name": "Spawning Heart",
+      "look": "Left on the brood-organs plate. A scarlet asymmetric bundle leaks between a spiral of ribs.",
+      "build": "Root the Seedship heart at the intersection of dorsal and gut approaches so attacks reach the soft tissue.",
+      "image": "organs.webp"
+    },
+    {
+      "id": "siphon",
+      "name": "Crown Siphon",
+      "look": "Right on the brood-organs plate. A radial canopy opens high overhead; one long feeding tip strikes the arena tile.",
+      "build": "New fixed boss rig with a grounded attack target. Mark a floor lane before each pulse and keep a visible side exit from it.",
+      "image": "organs.webp"
+    },
+    {
+      "id": "mother",
+      "name": "Brood Mother",
+      "look": "A broad backed dam wedges her red abdominal sac under a shell arch. Pale stone ribs break up the engagement floor.",
+      "build": "Reuse the staged brood mother. Separate cover enough for the existing actor radius.",
+      "image": "b01.webp"
+    },
+    {
+      "id": "conductor",
+      "name": "The Conductor",
+      "look": "An upright devil with a raised baton moves between violet batteries, distinct against the dark service landing.",
+      "build": "Reuse the staged Conductor and baton. Give each perch a navigable stair and cover on the approach.",
+      "image": "b02.webp"
+    },
+    {
+      "id": "forge",
+      "name": "Armored Crucible",
+      "look": "A stationary industrial objective. The vermilion lip hangs out from shell armor while molten metal fills the channel.",
+      "build": "Use a destructible forge body beside the approach platform. Reserve the hottest emissive material for its mouth.",
+      "image": "b03.webp"
+    },
+    {
+      "id": "keeper",
+      "name": "West Coil Keeper",
+      "look": "A long spear stands out against round copper windings on the annular floor. The room painting shows its setting.",
+      "build": "Reuse the staged keeper and spear. Keep the fight and destructible coil spatially distinct.",
+      "image": "d06.webp"
+    },
+    {
+      "id": "bulwark",
+      "name": "East Bulwark",
+      "look": "A low armored shield wall blocks the press aisle. The room painting shows its setting.",
+      "build": "Use the staged Bulwark rig with a broad flank route between baffles.",
+      "image": "d07.webp"
+    },
+    {
+      "id": "custodian",
+      "name": "Archive Custodian",
+      "look": "A bronze shell travels across white shelving gaps. Its intermittent silhouette signals the next intersecting aisle.",
+      "build": "Use a hostile staged automaton body; defeat releases the armory door.",
+      "image": "d10.webp"
+    }
+  ]
+}

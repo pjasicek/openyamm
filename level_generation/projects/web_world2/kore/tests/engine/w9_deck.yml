@@ -1,0 +1,81 @@
+# W-9 (Kore, K-15), done when: on a fixture deck built by Map Studio (w9_deck/, a structure's `destructible`, a thin
+# pane and a stone block, `trigger_volumes`, `trigger: called` events) and baked by tools/lighting/bake_outdoor.py, a
+# pane breaks, runs its events (the hit once, the break once) and stays broken over a save and a refill; the block's
+# shade leaves the land with it (its land-shade state), the thin pane never shaded it; the box runs its event on each
+# walk in. Fixture: w9_deck/make_mount.sh builds, bakes and assembles output/kore/E/W-9/deck/mount, then runs this:
+#   output/kore/bin/openyamm --extra-mount output/kore/E/W-9/deck/mount --headless-run-scenario <this file>
+id: kore.engine.w9_deck
+title: "W-9: a Studio deck's pane and block break once and stay broken, the block's shade leaves with it, a box runs an event"
+world: mm8
+mode: faithful
+tags: [kore, engine]
+steps:
+  - new_game_flow:
+      start_map: kw9_deck.odm
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "destructible 1 state", expect_contains: "hp 30, standing"}
+  - console: {line: "destructible 2 state", expect_contains: "hp 60, standing"}
+  # The block shades the land north-west of it (sun from the south-east); the thin pane shades nothing.
+  - assert: {land_shade: {x: -11770, y: 9722, states: 0, direct_max: 0.05, report: true}}
+  - assert: {land_shade: {x: -14636, y: 9516, states: 0, direct_min: 0.45, report: true}}
+  - console: {line: "destructible 1 damage 5"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "destructible 1 damage 50"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "destructible 1 destroy", expect_refusal: "Nothing changed"}
+  - lua_event:
+      source: |
+        assert(evt.IsDestructibleDestroyed(1), "the pane is broken")
+        assert(evt.GetGlobalVar("kw9_pane_hit", 0) == 2, "both hits ran on_damaged: " .. evt.GetGlobalVar("kw9_pane_hit", 0))
+        assert(evt.GetGlobalVar("kw9_pane_broken", 0) == 1, "on_destroyed ran once")
+        assert(not evt.IsDestructibleDestroyed(2), "the block stands")
+  - assert: {land_shade: {x: -11770, y: 9722, states: 0, direct_max: 0.05, report: true}}
+  - console: {line: "destructible 2 damage 100"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        assert(evt.IsDestructibleDestroyed(2), "the block is broken")
+        assert(evt.GetGlobalVar("kw9_block_broken", 0) == 1, "its on_destroyed ran once")
+        evt.SetMapVar("kw9_marker", 1)
+  # Its shade left with it: the land-shade state is laid and the land is lit.
+  - assert: {land_shade: {x: -11770, y: 9722, states: 1, direct_min: 0.45, report: true}}
+  - save_game: {name: w9_deck}
+  - load_game: {name: w9_deck}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: |
+        assert(evt.IsDestructibleDestroyed(1) and evt.IsDestructibleDestroyed(2), "both broken after the load")
+        assert(evt.GetMapVar("kw9_marker", 0) == 1, "the map as saved")
+  - assert: {land_shade: {x: -11770, y: 9722, states: 1, direct_min: 0.45, report: true}}
+  # A refill: away for 800 days, then back. The map's variable resets; the pane and the block stay broken, their
+  # events do not run again, the shade stays gone.
+  - advance_game_time: {days: 800}
+  - set_pose: {map: out02.odm, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kw9_deck.odm, x: -15360, y: 12288, z: 640, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: |
+        assert(evt.GetMapVar("kw9_marker", 0) == 0, "the map refilled")
+        assert(evt.IsDestructibleDestroyed(1) and evt.IsDestructibleDestroyed(2), "both stay broken over the refill")
+        assert(evt.GetGlobalVar("kw9_pane_broken", 0) == 1 and evt.GetGlobalVar("kw9_block_broken", 0) == 1,
+               "their events did not run again")
+  - console: {line: "destructible 1 state", expect_contains: "broken"}
+  - assert: {land_shade: {x: -11770, y: 9722, states: 1, direct_min: 0.45, report: true}}
+  # The box north of the start: its event on each walk in.
+  - set_pose: {map: kw9_deck.odm, x: -15360, y: 15360, z: 640, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        assert(evt.GetGlobalVar("kw9_volume", 0) == 1, "the walk in ran its event: " .. evt.GetGlobalVar("kw9_volume", 0))
+  - set_pose: {map: kw9_deck.odm, x: -15360, y: 12288, z: 640, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - set_pose: {map: kw9_deck.odm, x: -15360, y: 15360, z: 640, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        assert(evt.GetGlobalVar("kw9_volume", 0) == 2, "each walk in runs it: " .. evt.GetGlobalVar("kw9_volume", 0))

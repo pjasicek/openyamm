@@ -1,0 +1,20 @@
+# Lane W, task 0.7: a MAW game loads with Kore mounted, so MAW reads Kore's balance.yml and item_bases.yml
+# (rulesets/maw/worlds/kore/, written by build.py; a file MAW cannot read stops the load) and `kore` in MAW's
+# worlds line. Run on the root that mounts Kore (output/kore/root until lane E's mount switch).
+id: kore.w0_maw_load
+title: A MAW game loads with Kore's MAW files mounted
+world: mm6
+mode: faithful
+tags: [kore, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw}
+      party:
+        members:
+          - {name: Gardener, class: Knight, level: 110, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: oute3.odm}
+  - lua_event:
+      source: |
+        assert(evt.RulesetInfo().id == "maw", "the MAW ruleset")

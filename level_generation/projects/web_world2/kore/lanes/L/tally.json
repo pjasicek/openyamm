@@ -1,0 +1,2377 @@
+{
+ "hh_lantern_wake": {
+  "verdict": "agreed",
+  "text": "Gate network online, what is left of it. Not every thread is dead.",
+  "votes": {
+   "hh_lantern_wake": {
+    "A": "Gate network online, what is left of it. Not every thread is dead.",
+    "B": "Gate network online, what is left of it. Not every thread is dead.",
+    "C": "Gate network online, what is left of it. Not every thread is dead."
+   }
+  }
+ },
+ "voice.arrival_new|": {
+  "verdict": "agreed",
+  "texts": [
+   "Lantern online. I am an Ancient seeker; your gate woke me. I will not pretend I was busy.",
+   "Here I set Directives: one task, one condition, paid the moment it is met. Ask me for them at any time."
+  ],
+  "votes": {
+   "kr_lantern_arrival_new": {
+    "A": "Lantern online. I am an Ancient seeker; your gate woke me. I will not pretend I was busy.",
+    "B": "Lantern online. I am an Ancient seeker; your gate woke me. I will not pretend I was busy.",
+    "C": "Lantern online. I am an Ancient seeker. Your gate woke me, and I do not yet know where it has brought us."
+   },
+   "kr_lantern_arrival_new_2": {
+    "A": "Here I set Directives: one task, one condition, paid the moment it is met. Ask me for them at any time.",
+    "B": "Here I set Directives: one task, one condition, paid the moment it is met. Ask me for them at any time.",
+    "C": "I set Directives: simple tasks, paid the moment they are done. Ask me at any time. I have nowhere else to be."
+   }
+  }
+ },
+ "kr_lantern_arrival_known": {
+  "verdict": "agreed",
+  "text": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+  "votes": {
+   "kr_lantern_arrival_known": {
+    "A": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+    "B": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.",
+    "C": "Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that."
+   }
+  }
+ },
+ "voice.no_flight|": {
+  "verdict": "agreed",
+  "texts": [
+   "Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.",
+   ""
+  ],
+  "votes": {
+   "kr_lantern_no_flight": {
+    "A": "Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.",
+    "B": "Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.",
+    "C": "Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs."
+   },
+   "kr_lantern_no_flight_2": {
+    "A": "-",
+    "B": "-",
+    "C": "-"
+   }
+  }
+ },
+ "kr_lantern_first_directive": {
+  "verdict": "agreed",
+  "text": "There is a glow north of this gate that is not a sunrise. Follow the heated track.",
+  "votes": {
+   "kr_lantern_first_directive": {
+    "A": "There is a glow north of this gate that is not a sunrise. Follow the heated track.",
+    "B": "There is a glow north of this gate that is not a sunrise. Follow the heated track.",
+    "C": "There is a glow north of this gate that is not a sunrise. Follow the heated track."
+   }
+  }
+ },
+ "kr_lantern_return_first": {
+  "verdict": "agreed",
+  "text": "You came back. I had made no plans for the other case.",
+  "votes": {
+   "kr_lantern_return_first": {
+    "A": "You came back. I had made no plans for the other case.",
+    "B": "You came back. I had made no plans for the other case.",
+    "C": "You came back. In my experience, that is not usual."
+   }
+  }
+ },
+ "kr_lantern_return_a": {
+  "verdict": "agreed",
+  "text": "Back again. I kept watch while you were gone. Nothing happened, very slowly.",
+  "votes": {
+   "kr_lantern_return_a": {
+    "A": "Back again. I kept watch while you were gone. Nothing happened, very slowly.",
+    "B": "Back again. I kept watch while you were gone. Nothing happened, very slowly.",
+    "C": "You are back. The ice kept your place."
+   }
+  }
+ },
+ "kr_lantern_return_b": {
+  "verdict": "split",
+  "text": "",
+  "votes": {
+   "kr_lantern_return_b": {
+    "A": "Through the gate again. Let us see what has moved since.",
+    "B": "Welcome back. I have been keeping your place. It was not in demand.",
+    "C": "Welcome back. I counted the stars while you were gone. There are still a great many."
+   }
+  }
+ },
+ "kr_lantern_return_c": {
+  "verdict": "agreed",
+  "text": "Here again. We were in the middle of something.",
+  "votes": {
+   "kr_lantern_return_c": {
+    "A": "Here again. We were in the middle of something.",
+    "B": "Here again. We were in the middle of something.",
+    "C": "Here again. We were in the middle of something."
+   }
+  }
+ },
+ "kr_lantern_return_fallow": {
+  "verdict": "agreed",
+  "text": "Kore lies fallow. The nights are good for it.",
+  "votes": {
+   "kr_lantern_return_fallow": {
+    "A": "Kore lies fallow. The nights are good for it.",
+    "B": "Kore lies fallow. The nights are good for it.",
+    "C": "Kore lies fallow. The nights are good for it."
+   }
+  }
+ },
+ "kr_lantern_return_fallow_b": {
+  "verdict": "agreed",
+  "text": "Back again. The lamp still comes up on time. I check, every morning.",
+  "votes": {
+   "kr_lantern_return_fallow_b": {
+    "A": "Back again. The lamp still comes up on time. I check, every morning.",
+    "B": "Back again. The lamp still comes up on time. I check, every morning.",
+    "C": "You came back again. I am beginning to expect it."
+   }
+  }
+ },
+ "kr_lantern_leave": {
+  "verdict": "agreed",
+  "text": "Go, then. It will all still be here when you come back, and so will I.",
+  "votes": {
+   "kr_lantern_leave": {
+    "A": "Go home and sleep in a bed. One of us should.",
+    "B": "Go, then. It will all still be here when you come back, and so will I.",
+    "C": "Go, then. It will all still be here when you come back, and so will I."
+   }
+  }
+ },
+ "kr_lantern_leave_b": {
+  "verdict": "agreed",
+  "text": "Off you go. Come back stronger, if you can.",
+  "votes": {
+   "kr_lantern_leave_b": {
+    "A": "Go and get stronger. I will be at the gate when you want me.",
+    "B": "Off you go. Come back stronger, if you can.",
+    "C": "Off you go. Come back stronger, if you can."
+   }
+  }
+ },
+ "kr_lantern_leave_fallow": {
+  "verdict": "agreed",
+  "text": "Go. I will mind the garden.",
+  "votes": {
+   "kr_lantern_leave_fallow": {
+    "A": "Go. I will mind the garden.",
+    "B": "Go. I will mind the garden.",
+    "C": "Go. I will mind the garden."
+   }
+  }
+ },
+ "hh_lantern_beacon_home": {
+  "verdict": "agreed",
+  "text": "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell.",
+  "votes": {
+   "hh_lantern_beacon_home": {
+    "A": "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell.",
+    "B": "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell.",
+    "C": "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell."
+   }
+  }
+ },
+ "hh_lantern_way_home_2": {
+  "verdict": "agreed",
+  "text": "The gate ring will send you home from the mesa, at no cost. Coming back to the hive is your own idea.",
+  "votes": {
+   "hh_lantern_way_home_2": {
+    "A": "The gate ring will send you home from the mesa, at no cost. Coming back to the hive is your own idea.",
+    "B": "The gate ring will send you home from the mesa, at no cost. Coming back to the hive is your own idea.",
+    "C": "The gate ring will send you home from the mesa, at no cost. Coming back to the hive is your own idea."
+   }
+  }
+ },
+ "kr_lantern_enter_d01": {
+  "verdict": "agreed",
+  "text": "The Lock. Every ship checks who comes aboard. I doubt we are on its list.",
+  "votes": {
+   "kr_lantern_enter_d01": {
+    "A": "The Lock. Every ship checks who comes aboard. I doubt we are on its list.",
+    "B": "The Lock. A hatch this size was built for traffic. Nobody has come through it since the Silence.",
+    "C": "The Lock. Every ship checks who comes aboard. I doubt we are on its list."
+   }
+  }
+ },
+ "kr_lantern_enter_d02": {
+  "verdict": "agreed",
+  "text": "The seed vault. The first of every kind is in here. Some of it is still in a temper.",
+  "votes": {
+   "kr_lantern_enter_d02": {
+    "A": "The seed vault. The first of every kind is in here. Some of it is still in a temper.",
+    "B": "The seed vault. The first of every kind is in here. Some of it is still in a temper.",
+    "C": "The seed vault. The first of every kind is in here. Some of it is still in a temper."
+   }
+  }
+ },
+ "kr_lantern_enter_d03_early": {
+  "verdict": "agreed",
+  "text": "The fins bleed the ship's warmth into the dark. Whatever keeps them has the coldest post on board.",
+  "votes": {
+   "kr_lantern_enter_d03_early": {
+    "A": "The fins bleed the ship's warmth into the dark. Whatever keeps them has the coldest post on board.",
+    "B": "The fins bleed the ship's warmth into the dark. Whatever keeps them has the coldest post on board.",
+    "C": "The fins bleed the ship's warmth into the dark. Whatever keeps them has the coldest post on board."
+   }
+  }
+ },
+ "kr_lantern_enter_d03": {
+  "verdict": "agreed",
+  "text": "The fins shed the ship's heat. Winter's Almanac is at the crown, with whatever keeps the winter.",
+  "votes": {
+   "kr_lantern_enter_d03": {
+    "A": "The fins shed the ship's heat. Winter's Almanac is at the crown, with whatever keeps the winter.",
+    "B": "The fins bleed the ship's warmth into the dark. Winter's Almanac is at the crown, under bare sky.",
+    "C": "The fins shed the ship's heat. Winter's Almanac is at the crown, with whatever keeps the winter."
+   }
+  }
+ },
+ "kr_lantern_enter_d04": {
+  "verdict": "agreed",
+  "text": "The Glasshouse. Every pane polished and every bed weeded. Something here has standards.",
+  "votes": {
+   "kr_lantern_enter_d04": {
+    "A": "The Glasshouse. Every pane polished and every bed weeded. Something here has standards.",
+    "B": "A propagation house. Warm, wet and kept just so. Everything in here was grown on purpose.",
+    "C": "The Glasshouse. Every pane polished and every bed weeded. Something here has standards."
+   }
+  }
+ },
+ "kr_lantern_enter_d05": {
+  "verdict": "agreed",
+  "text": "The Gardeners are smoking this hive today. We are not on either side. Neither side knows that.",
+  "votes": {
+   "kr_lantern_enter_d05": {
+    "A": "The Gardeners are smoking this hive today. We are not on either side. Neither side knows that.",
+    "B": "The Gardeners are smoking this hive today. We are not on either side. Neither side knows that.",
+    "C": "The Gardeners are smoking this hive today. We are not on either side. Neither side knows that."
+   }
+  }
+ },
+ "kr_lantern_enter_d06": {
+  "verdict": "agreed",
+  "text": "The First Tree, from the inside. Spring's Almanac is in the crown. It is a long climb.",
+  "votes": {
+   "kr_lantern_enter_d06": {
+    "A": "The First Tree, from the inside. Spring's Almanac is in the crown. It is a long climb.",
+    "B": "The First Tree, from the inside. Spring's Almanac is in the crown. It is a long climb.",
+    "C": "The First Tree, from the inside. Spring's Almanac is in the crown. It is a long climb."
+   }
+  }
+ },
+ "kr_lantern_enter_d08": {
+  "verdict": "agreed",
+  "text": "Seven silos of seed. Do not light anything in the dust loft unless you mean it.",
+  "votes": {
+   "kr_lantern_enter_d08": {
+    "A": "Seven silos of seed. Do not light anything in the dust loft unless you mean it.",
+    "B": "Seven silos of seed. Do not light anything in the dust loft unless you mean it.",
+    "C": "Seven silos of seed. Do not light anything in the dust loft unless you mean it."
+   }
+  }
+ },
+ "kr_lantern_enter_d09": {
+  "verdict": "agreed",
+  "text": "The cisterns under the paddies. Each valve drains a hall. The water has been still a very long time.",
+  "votes": {
+   "kr_lantern_enter_d09": {
+    "A": "The cisterns under the paddies. Each valve drains a hall. Each hall has been keeping something wet.",
+    "B": "The cisterns under the paddies. Each valve drains a hall. The water has been still a very long time.",
+    "C": "The cisterns under the paddies. Each valve drains a hall. The water has been still a very long time."
+   }
+  }
+ },
+ "kr_lantern_enter_d10": {
+  "verdict": "agreed",
+  "text": "Everything the ship rejected was composted here. I have some sympathy for it.",
+  "votes": {
+   "kr_lantern_enter_d10": {
+    "A": "Everything the ship rejected was composted here. Some of it disagreed.",
+    "B": "Everything the ship rejected was composted here. I have some sympathy for it.",
+    "C": "Everything the ship rejected was composted here. I have some sympathy for it."
+   }
+  }
+ },
+ "kr_lantern_enter_d12": {
+  "verdict": "agreed",
+  "text": "The Combine. It last ran before the Silence. Harvest's Almanac is up in the driver's cab.",
+  "votes": {
+   "kr_lantern_enter_d12": {
+    "A": "The Combine. It last ran before the Silence. Harvest's Almanac is up in the driver's cab.",
+    "B": "The Combine. It last ran before the Silence. Harvest's Almanac is up in the driver's cab.",
+    "C": "The Combine. It last ran before the Silence. Harvest's Almanac is up in the driver's cab."
+   }
+  }
+ },
+ "kr_lantern_enter_d13": {
+  "verdict": "agreed",
+  "text": "The far side of the sky. Both decks are under your feet. The lamp flares on a cycle: count it.",
+  "votes": {
+   "kr_lantern_enter_d13": {
+    "A": "The far side of the sky. Both decks are under your feet. The lamp flares on a cycle: count it.",
+    "B": "The far side of the sky. Both decks are under your feet. The lamp flares on a cycle: count it.",
+    "C": "The far side of the sky. Both decks are under your feet. The lamp flares on a cycle: count it."
+   }
+  }
+ },
+ "kr_lantern_enter_d14": {
+  "verdict": "agreed",
+  "text": "Midsummer. The mind that tends this ship is here. It will try to prune you, as it has pruned everything.",
+  "votes": {
+   "kr_lantern_enter_d14": {
+    "A": "Midsummer. The mind that tends this ship is here. It will try to prune you, as it has pruned everything.",
+    "B": "Midsummer: the calendar, the helm, and the mind that tends them. This is where the planting is ordered.",
+    "C": "Midsummer. The mind that tends this ship is here. It will try to prune you, as it has pruned everything."
+   }
+  }
+ },
+ "kr_lantern_enter_d07": {
+  "verdict": "agreed",
+  "text": "An aviary. The ship lets these fly and keeps you on your feet. It has favourites, it seems.",
+  "votes": {
+   "kr_lantern_enter_d07": {
+    "A": "The Aviary. The nest at the top of the dome is still warm. Something up there has kept its fire lit.",
+    "B": "An aviary. The ship lets these fly and keeps you on your feet. It has favourites, it seems.",
+    "C": "An aviary. The ship lets these fly and keeps you on your feet. It has favourites, it seems."
+   }
+  }
+ },
+ "kr_lantern_enter_d11": {
+  "verdict": "agreed",
+  "text": "A byre. The brass gate is bent outward, which is the wrong way for a gate to give.",
+  "votes": {
+   "kr_lantern_enter_d11": {
+    "A": "A byre. The brass gate is bent outward, which is the wrong way for a gate to give.",
+    "B": "A byre. The brass gate is bent outward, which is the wrong way for a gate to give.",
+    "C": "A byre. The brass gate is bent outward, which is the wrong way for a gate to give."
+   }
+  }
+ },
+ "kr_lantern_look_down": {
+  "verdict": "agreed",
+  "text": "Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down.",
+  "votes": {
+   "kr_lantern_look_down": {
+    "A": "Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down.",
+    "B": "Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down.",
+    "C": "Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down."
+   }
+  }
+ },
+ "kr_lantern_look_down_next": {
+  "verdict": "agreed",
+  "text": "There is a way in. The great dish, through the arch west of here, stands over it.",
+  "votes": {
+   "kr_lantern_look_down_next": {
+    "A": "There is a way in. The great dish, through the arch west of here, stands over it.",
+    "B": "There is a way in. The great dish, through the arch west of here, stands over it.",
+    "C": "There is a way in. The great dish, through the arch west of here, stands over it."
+   }
+  }
+ },
+ "kr_lantern_hail": {
+  "verdict": "agreed",
+  "text": "The dish is hailing Enroth. This ship is on its way to your world, and it is calling ahead.",
+  "votes": {
+   "kr_lantern_hail": {
+    "A": "The dish is hailing Enroth. This ship is on its way to your world, and it has not said why.",
+    "B": "The dish is hailing Enroth. This ship is on its way to your world, and it is calling ahead.",
+    "C": "The dish is hailing Enroth. This ship is on its way to your world, and it is calling ahead."
+   }
+  }
+ },
+ "directive.hail.next|": {
+  "verdict": "agreed",
+  "texts": [
+   "The hatch under the dish is the Lock. It goes down.",
+   "If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass."
+  ],
+  "votes": {
+   "kr_lantern_hail_next": {
+    "A": "The hatch under the dish is the Lock. It goes down.",
+    "B": "The hatch under the dish is the Lock. It goes down.",
+    "C": "The hatch under the dish is the Lock. It goes down."
+   },
+   "kr_lantern_hail_next_2": {
+    "A": "If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass.",
+    "B": "If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass.",
+    "C": "If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass."
+   }
+  }
+ },
+ "kr_lantern_lock": {
+  "verdict": "agreed",
+  "text": "Firstleaf. It is spring here, and it has been for a thousand years. The beacon lamp on this terrace is lit.",
+  "votes": {
+   "kr_lantern_lock": {
+    "A": "Firstleaf. It is spring here, and it has been for a thousand years. The beacon lamp on this terrace is lit.",
+    "B": "Firstleaf. It is spring here, and it has been for a thousand years. The beacon lamp on this terrace is lit.",
+    "C": "Firstleaf. It is spring here, and it has been for a thousand years. A beacon lamp is lit on this terrace."
+   }
+  }
+ },
+ "directive.lock.next|": {
+  "verdict": "agreed",
+  "texts": [
+   "The lamp over the far wall has not moved since the Silence.",
+   "Three Almanacs turn its calendar. Spring's is in that tree."
+  ],
+  "votes": {
+   "kr_lantern_lock_next": {
+    "A": "The lamp has not moved since the Silence. Three Almanacs turn its calendar. Spring's is in that tree.",
+    "B": "The lamp over the far wall has not moved since the Silence.",
+    "C": "The lamp over the far wall has not moved since the Silence."
+   },
+   "kr_lantern_lock_next_2": {
+    "A": "-",
+    "B": "Three Almanacs turn its calendar. Spring's is in that tree.",
+    "C": "Three Almanacs turn its calendar. Spring's is in that tree."
+   }
+  }
+ },
+ "kr_lantern_manifest": {
+  "verdict": "agreed",
+  "text": "Destination: Enroth. Bed status: cleared, assumed. Planting on arrival.",
+  "votes": {
+   "kr_lantern_manifest": {
+    "A": "Destination: Enroth. Bed status: cleared, assumed. Planting on arrival.",
+    "B": "Destination: Enroth. Bed status: cleared, assumed. Planting on arrival.",
+    "C": "Destination: Enroth. Bed status: cleared, assumed. Planting on arrival."
+   }
+  }
+ },
+ "directive.manifest.next|": {
+  "verdict": "agreed",
+  "texts": [
+   "It does not know the Destroyer failed. Nobody was left to tell it.",
+   "A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives."
+  ],
+  "votes": {
+   "kr_lantern_manifest_next": {
+    "A": "It does not know the Destroyer failed. Nobody was left to tell it.",
+    "B": "It does not know the Destroyer failed. Nobody was left to tell it.",
+    "C": "It does not know the Destroyer failed. Nobody was left to tell it."
+   },
+   "kr_lantern_manifest_next_2": {
+    "A": "A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives.",
+    "B": "A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives.",
+    "C": "A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives."
+   }
+  }
+ },
+ "kr_lantern_manifest_next_interrupted": {
+  "verdict": "agreed",
+  "text": "As I was saying before the ship objected: it does not know the Destroyer failed. Nobody was left to tell it.",
+  "votes": {
+   "kr_lantern_manifest_next_interrupted": {
+    "A": "As I was saying before the ship objected: it does not know the Destroyer failed. Nobody was left to tell it.",
+    "B": "As I was saying before the ship objected: it does not know the Destroyer failed. Nobody was left to tell it.",
+    "C": "As I was saying. It does not know the Destroyer failed. Nobody was left to tell it."
+   }
+  }
+ },
+ "kr_lantern_winter_early": {
+  "verdict": "agreed",
+  "text": "The Winter Warden is down, and I have what it kept: winter, written down. I will hold on to it.",
+  "votes": {
+   "kr_lantern_winter_early": {
+    "A": "The Winter Warden is down, and I have what it kept: winter, written down. I will hold on to it.",
+    "B": "The Winter Warden is down, and I have what it kept: winter, written down. I will hold on to it.",
+    "C": "The Winter Warden is down, and I have what it kept: winter, written down. I will hold on to it."
+   }
+  }
+ },
+ "kr_lantern_winter": {
+  "verdict": "agreed",
+  "text": "Winter's Almanac. I have it. The shears on the hull have stopped.",
+  "votes": {
+   "kr_lantern_winter": {
+    "A": "Winter's Almanac. I have it. The shears on the hull have stopped.",
+    "B": "Winter's Almanac. I have it. The shears on the hull have stopped.",
+    "C": "Winter's Almanac. I have it. Up on the hull, the shears have gone quiet."
+   }
+  }
+ },
+ "kr_lantern_leaks": {
+  "verdict": "agreed",
+  "text": "Last leak plugged. The hull is whole. The ship will not thank you. I will.",
+  "votes": {
+   "kr_lantern_leaks": {
+    "A": "Last leak plugged. The hull is whole. The ship will not thank you. I will.",
+    "B": "Last leak plugged. The hull is whole. The ship will not thank you. I will.",
+    "C": "Last leak plugged. The hull is whole. The ship will not thank you. I will."
+   }
+  }
+ },
+ "kr_lantern_planted_first": {
+  "verdict": "agreed",
+  "text": "Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.",
+  "votes": {
+   "kr_lantern_planted_first": {
+    "A": "Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.",
+    "B": "Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.",
+    "C": "Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt."
+   }
+  }
+ },
+ "kr_lantern_banks_first": {
+  "verdict": "agreed",
+  "text": "Last bank shut. Nothing new will be decanted here. The ship will have to garden with what it has.",
+  "votes": {
+   "kr_lantern_banks_first": {
+    "A": "Last bank shut. Nothing new will be decanted here. The ship will have to garden with what it has.",
+    "B": "That was the last bank on this deck. It will have to make do with the stock it has.",
+    "C": "Last bank shut. Nothing new will be decanted here. The ship will have to garden with what it has."
+   }
+  }
+ },
+ "kr_lantern_banks_last": {
+  "verdict": "agreed",
+  "text": "Last bank shut. This deck has stopped making things. I find it restful.",
+  "votes": {
+   "kr_lantern_banks_last": {
+    "A": "Last bank shut. This deck has stopped making things. I find it restful.",
+    "B": "Last bank shut. This deck has stopped making things. I find it restful.",
+    "C": "Last bank shut. This deck has stopped making things. I find it restful."
+   }
+  }
+ },
+ "kr_lantern_glass": {
+  "verdict": "agreed",
+  "text": "The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.",
+  "votes": {
+   "kr_lantern_glass": {
+    "A": "The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.",
+    "B": "The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.",
+    "C": "The Pale Lady is dead. She was the first of her kind, and the pattern for every one since."
+   }
+  }
+ },
+ "kr_lantern_glass_next": {
+  "verdict": "agreed",
+  "text": "Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards.",
+  "votes": {
+   "kr_lantern_glass_next": {
+    "A": "Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards.",
+    "B": "Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards.",
+    "C": "Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards."
+   }
+  }
+ },
+ "kr_lantern_hive": {
+  "verdict": "agreed",
+  "text": "The Comb Queen is dead, the mother of every hive since. The Gardeners came to smoke her out. They are late.",
+  "votes": {
+   "kr_lantern_hive": {
+    "A": "The Comb Queen is dead, the mother of every hive since. The Gardeners came to smoke her out. They are late.",
+    "B": "The Comb Queen is dead, the mother of every hive since. The Gardeners came to smoke her out. They are late.",
+    "C": "The Comb Queen is dead. Every hive on this ship was hers first. The Gardeners can put their smokers away."
+   }
+  }
+ },
+ "kr_lantern_hive_next": {
+  "verdict": "agreed",
+  "text": "Her seed has its bed at the halt. The First Tree is next: the Spring Warden nests in its crown.",
+  "votes": {
+   "kr_lantern_hive_next": {
+    "A": "Her seed has its bed at the halt. The First Tree is next: the Spring Warden nests in its crown.",
+    "B": "Her seed has its bed at the halt. The First Tree is next: the Spring Warden nests in its crown.",
+    "C": "Her seed has its bed at the halt. The First Tree is next: the Spring Warden nests in its crown."
+   }
+  }
+ },
+ "kr_lantern_spring": {
+  "verdict": "agreed",
+  "text": "Spring's Almanac. She kept it to the last. Nothing on this deck is cutting now.",
+  "votes": {
+   "kr_lantern_spring": {
+    "A": "Spring's Almanac. She kept it to the last. Nothing on this deck is cutting now.",
+    "B": "Spring's Almanac. She kept it to the last. Nothing on this deck is cutting now.",
+    "C": "Spring's Almanac. She kept it to the last. Nothing on this deck is cutting now."
+   }
+  }
+ },
+ "kr_lantern_spring_next": {
+  "verdict": "agreed",
+  "text": "The Season Lock in the east wall is opening. Autumn is on the other side.",
+  "votes": {
+   "kr_lantern_spring_next": {
+    "A": "The Season Lock in the east wall is opening. Autumn is on the other side.",
+    "B": "The Season Lock in the east wall is opening. Autumn is on the other side.",
+    "C": "The Season Lock in the east wall is opening. Autumn is on the other side."
+   }
+  }
+ },
+ "kr_lantern_lastleaf": {
+  "verdict": "agreed",
+  "text": "Lastleaf. The same lamp, seen from behind. The beacon lamp at this halt is lit.",
+  "votes": {
+   "kr_lantern_lastleaf": {
+    "A": "Lastleaf. The same lamp, seen from behind. The beacon lamp at this halt is lit.",
+    "B": "Lastleaf. The same lamp, seen from behind. The beacon lamp at this halt is lit.",
+    "C": "Lastleaf. The same lamp, seen from behind. A beacon lamp is lit at this halt."
+   }
+  }
+ },
+ "directive.lastleaf.next|": {
+  "verdict": "agreed",
+  "texts": [
+   "Harvest's Almanac is in the Combine, the machine at the end of the mown swath.",
+   "The tower on this forecourt goes up to the lamp. It wants all three Almanacs."
+  ],
+  "votes": {
+   "kr_lantern_lastleaf_next": {
+    "A": "Harvest's Almanac is in the Combine: the machine at the end of the mown swath.",
+    "B": "Harvest's Almanac is in the Combine, the machine at the end of the mown swath.",
+    "C": "Harvest's Almanac is in the Combine, the machine at the end of the mown swath."
+   },
+   "kr_lantern_lastleaf_next_2": {
+    "A": "The tower on this forecourt goes up to the lamp. It will not open without all three Almanacs.",
+    "B": "The tower on this forecourt goes up to the lamp. It wants all three Almanacs.",
+    "C": "The tower on this forecourt goes up to the lamp. It wants all three Almanacs."
+   }
+  }
+ },
+ "kr_lantern_terraces": {
+  "verdict": "agreed",
+  "text": "The Seven-Crowned is dead: the first hydra, and now the last of these. Its seed has a bed at the halt.",
+  "votes": {
+   "kr_lantern_terraces": {
+    "A": "The Seven-Crowned is dead: the first hydra, and now the last of these. Its seed has a bed at the halt.",
+    "B": "The Seven-Crowned is dead: the first hydra, and now the last of these. Its seed has a bed at the halt.",
+    "C": "The Seven-Crowned is dead: the first hydra, and now the last of these. Its seed has a bed at the halt."
+   }
+  }
+ },
+ "kr_lantern_silos": {
+  "verdict": "agreed",
+  "text": "The Miller has stopped. The seed it was keeping is yours.",
+  "votes": {
+   "kr_lantern_silos": {
+    "A": "The Miller has stopped. The seed it was keeping is yours.",
+    "B": "The Miller has stopped. The seed it was keeping is yours.",
+    "C": "The Miller has stopped. The seed it was keeping is yours."
+   }
+  }
+ },
+ "kr_lantern_rot": {
+  "verdict": "agreed",
+  "text": "Old Mould is dead, as far as that word applies. Do not breathe deeply on the way out.",
+  "votes": {
+   "kr_lantern_rot": {
+    "A": "Old Mould is dead, as far as that word applies. Do not breathe deeply on the way out.",
+    "B": "Old Mould is dead, as far as that word applies. Do not breathe deeply on the way out.",
+    "C": "Old Mould is dead, as far as that word applies. Do not breathe deeply on the way out."
+   }
+  }
+ },
+ "kr_lantern_harvest": {
+  "verdict": "agreed",
+  "text": "Harvest's Almanac. The Combine has stopped again, this time for good.",
+  "votes": {
+   "kr_lantern_harvest": {
+    "A": "Harvest's Almanac. The Combine has stopped again, this time for good.",
+    "B": "Harvest's Almanac. The Combine has stopped again, this time for good.",
+    "C": "Harvest's Almanac. The Combine has stopped again, this time for good."
+   }
+  }
+ },
+ "kr_lantern_harvest_next": {
+  "verdict": "agreed",
+  "text": "The Sun Rail tower stands in the Lock Forecourt, inside Lastleaf's gate. It opens to three Almanacs.",
+  "votes": {
+   "kr_lantern_harvest_next": {
+    "A": "The Sun Rail tower stands in the Lock Forecourt, inside Lastleaf's gate. It opens to three Almanacs.",
+    "B": "The Sun Rail tower stands in the Lock Forecourt, inside Lastleaf's gate. It opens to three Almanacs.",
+    "C": "The Sun Rail tower stands in the Lock Forecourt, inside Lastleaf's gate. It opens to three Almanacs."
+   }
+  }
+ },
+ "directive.harvest.next_missing|": {
+  "verdict": "agreed",
+  "texts": [
+   "The Sun Rail tower opens to three Almanacs. We are one short.",
+   "Winter's is in the Rimeworks, up on the hull. The beacon at the gate will take you there."
+  ],
+  "votes": {
+   "kr_lantern_harvest_next_missing": {
+    "A": "The Sun Rail tower opens to three Almanacs. We are one short.",
+    "B": "The Sun Rail tower opens to three Almanacs. We are one short.",
+    "C": "The Sun Rail tower opens to three Almanacs. We are one short."
+   },
+   "kr_lantern_harvest_next_missing_2": {
+    "A": "Winter's is in the Rimeworks, up on the hull. The beacon at the gate will take you there.",
+    "B": "Winter's is in the Rimeworks, up on the hull. The beacon at the gate will take you there.",
+    "C": "Winter's is in the Rimeworks, up on the hull. The beacon at the gate will take you there."
+   }
+  }
+ },
+ "kr_lantern_eye": {
+  "verdict": "agreed",
+  "text": "The Lamplighter is dead. The lamp is only a lamp now: it has stopped looking for you.",
+  "votes": {
+   "kr_lantern_eye": {
+    "A": "The Lamplighter is dead. The lamp is only a lamp now: it has stopped looking for you.",
+    "B": "The Lamplighter is dead. The lamp is only a lamp now: it has stopped looking for you.",
+    "C": "The Lamplighter is dead. The lamp is only a lamp now: it has stopped looking for you."
+   }
+  }
+ },
+ "kr_lantern_eye_next": {
+  "verdict": "agreed",
+  "text": "Midsummer is ahead: the calendar, and whatever keeps it.",
+  "votes": {
+   "kr_lantern_eye_next": {
+    "A": "Midsummer is ahead: the calendar, and whatever keeps it.",
+    "B": "Midsummer is ahead: the calendar, and whatever keeps it.",
+    "C": "Midsummer is ahead: the calendar, and whatever keeps it."
+   }
+  }
+ },
+ "directive.year|": {
+  "verdict": "agreed",
+  "texts": [
+   "Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.",
+   "I cannot move its lamp; the rail seized long ago. I can turn it down. Go out and look."
+  ],
+  "votes": {
+   "kr_lantern_year": {
+    "A": "Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.",
+    "B": "Planting cancelled. The ship lies fallow, and your world will never know what nearly came.",
+    "C": "Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have."
+   },
+   "kr_lantern_year_2": {
+    "A": "I cannot move its lamp; the rail seized long ago. I can turn it down. Go out and look.",
+    "B": "I cannot move its lamp; the rail seized long ago. But I can turn it down. Go out and look.",
+    "C": "I cannot move its lamp; the rail seized long ago. I can turn it down. Go out and look."
+   }
+  }
+ },
+ "kr_lantern_thawed": {
+  "verdict": "agreed",
+  "text": "The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead.",
+  "votes": {
+   "kr_lantern_thawed": {
+    "A": "The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead.",
+    "B": "The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead.",
+    "C": "The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead."
+   }
+  }
+ },
+ "kr_lantern_white_hart": {
+  "verdict": "agreed",
+  "text": "The White Hart is dead. The herd will find another. Its eye is a graft; one of you should wear it.",
+  "votes": {
+   "kr_lantern_white_hart": {
+    "A": "The White Hart is dead. The herd will find another. Its eye is a graft; one of you should wear it.",
+    "B": "The White Hart is dead. The herd will find another. Its eye is a graft; one of you should wear it.",
+    "C": "The White Hart is dead. The herd will choose another. Its eye was a graft, and the graft is yours."
+   }
+  }
+ },
+ "kr_lantern_sire": {
+  "verdict": "agreed",
+  "text": "The Sire is dead: the first gold dragon. The wood had grown into it. Wear what it left better than it did.",
+  "votes": {
+   "kr_lantern_sire": {
+    "A": "The Sire is dead: the first gold dragon. The wood had grown into it. Wear what it left better than it did.",
+    "B": "The Sire is dead: the first gold dragon, asleep so long the wood had begun to keep it. Its graft is yours.",
+    "C": "The Sire is dead: the first gold dragon. The wood had grown into it. Wear what it left better than it did."
+   }
+  }
+ },
+ "kr_lantern_old_share": {
+  "verdict": "agreed",
+  "text": "Old Share has stopped. It ploughed the same yard for a thousand years. The yard is very well ploughed.",
+  "votes": {
+   "kr_lantern_old_share": {
+    "A": "Old Share has stopped. It ploughed the same yard for a thousand years. The yard is very well ploughed.",
+    "B": "Old Share has stopped. It ploughed the same yard for a thousand years. The yard is very well ploughed.",
+    "C": "Old Share has stopped. It ploughed the same yard for a thousand years. The yard is very well ploughed."
+   }
+  }
+ },
+ "kr_lantern_orchard": {
+  "verdict": "agreed",
+  "text": "Fourteen trees, and you chose every one. The ship never let anything choose before.",
+  "votes": {
+   "kr_lantern_orchard": {
+    "A": "Fourteen trees, and you chose every one. The ship never let anything choose before.",
+    "B": "Fourteen trees, and you chose every one. The ship never let anything choose before.",
+    "C": "Fourteen trees, and you chose every one. The ship never let anything choose before."
+   }
+  }
+ },
+ "kr_lantern_catalogue": {
+  "verdict": "agreed",
+  "text": "One of each, all catalogued. I believe that makes you the first to read the whole collection.",
+  "votes": {
+   "kr_lantern_catalogue": {
+    "A": "One of each, all catalogued. I believe that makes you the first to read the whole collection.",
+    "B": "One of each, all catalogued. I believe that makes you the first to read the whole collection.",
+    "C": "One of each, all catalogued. I believe that makes you the first to read the whole collection."
+   }
+  }
+ },
+ "kr_lantern_sunbird": {
+  "verdict": "agreed",
+  "text": "The Sunbird is out, and this time it stays out. Its seed has a bed at the Lakeside halt.",
+  "votes": {
+   "kr_lantern_sunbird": {
+    "A": "The Sunbird is out, and this time it stays out. Its seed has a bed at the Lakeside halt.",
+    "B": "The Sunbird is out, and this time it stays out. Its seed has a bed at the Lakeside halt.",
+    "C": "The Sunbird is out, and this time it stays out. Its seed has a bed at the Lakeside halt."
+   }
+  }
+ },
+ "kr_lantern_first_bull": {
+  "verdict": "agreed",
+  "text": "The First Bull is dead: the first gorgon. Its seed has a bed at the Russetwood halt.",
+  "votes": {
+   "kr_lantern_first_bull": {
+    "A": "The First Bull is dead: the first gorgon. Its seed has a bed at the Russetwood halt.",
+    "B": "The First Bull is dead: the first gorgon. Its seed has a bed at the Russetwood halt.",
+    "C": "The First Bull is dead: the first gorgon. Its seed has a bed at the Russetwood halt."
+   }
+  }
+ },
+ "kr_lantern_hatch_warden": {
+  "verdict": "agreed",
+  "text": "The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride.",
+  "votes": {
+   "kr_lantern_hatch_warden": {
+    "A": "The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride.",
+    "B": "The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride.",
+    "C": "The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride."
+   }
+  }
+ },
+ "kr_lantern_archivist": {
+  "verdict": "agreed",
+  "text": "The Archivist has stopped filing. In all that time, I doubt it misplaced a single drawer.",
+  "votes": {
+   "kr_lantern_archivist": {
+    "A": "The Archivist has stopped filing. In all that time, I doubt it misplaced a single drawer.",
+    "B": "The Archivist has stopped filing. In all that time, I doubt it misplaced a single drawer.",
+    "C": "The Archivist has stopped filing. Everything it kept is still here, in perfect order."
+   }
+  }
+ },
+ "kr_lantern_first_griffin": {
+  "verdict": "agreed",
+  "text": "That was the first griffin. It waited a thousand years in that tube to be angry at someone.",
+  "votes": {
+   "kr_lantern_first_griffin": {
+    "A": "That was the first griffin. It waited a thousand years in that tube to be angry at someone.",
+    "B": "That was the first griffin. It waited a thousand years in that tube to be angry at someone.",
+    "C": "That was the first griffin. It waited a thousand years in that tube to be angry at someone."
+   }
+  }
+ },
+ "kr_lantern_islandback": {
+  "verdict": "agreed",
+  "text": "The Islandback is still. The canister on its shell is yours. It did not need it.",
+  "votes": {
+   "kr_lantern_islandback": {
+    "A": "The Islandback is still. The canister on its shell is yours. It did not need it.",
+    "B": "The Islandback is still. The canister on its shell is yours. It did not need it.",
+    "C": "The Islandback is still. The canister on its shell is yours. It did not need it."
+   }
+  }
+ },
+ "kr_lantern_husbandman": {
+  "verdict": "agreed",
+  "text": "The Husbandman has stopped tending. The helm is behind it. Let me.",
+  "votes": {
+   "kr_lantern_husbandman": {
+    "A": "The Husbandman has stopped tending. The helm is behind it. Let me.",
+    "B": "The Husbandman has stopped tending. The helm is behind it. Let me.",
+    "C": "The Husbandman has stopped tending. The helm is behind it. Let me."
+   }
+  }
+ },
+ "voice.break_first|": {
+  "verdict": "agreed",
+  "texts": [
+   "A leak: warm air escaping. The ice shelf over it wears a plate with a blinking lamp. Hit the shelf.",
+   ""
+  ],
+  "votes": {
+   "kr_lantern_break_first": {
+    "A": "A leak: warm air from under the ice. See the plate on the ice shelf above it, with the blinking lamp?",
+    "B": "A leak: warm air escaping. The ice shelf over it wears a plate with a blinking lamp. Hit the shelf.",
+    "C": "A leak: warm air escaping. The ice shelf over it wears a plate with a blinking lamp. Hit the shelf."
+   },
+   "kr_lantern_break_first_2": {
+    "A": "Hit the shelf, and it will fall in and plug the hole.",
+    "B": "-",
+    "C": "-"
+   }
+  }
+ },
+ "voice.break_rule|": {
+  "verdict": "agreed",
+  "texts": [
+   "That plate is a fault tag: a mark on whatever needs mending. What wears one breaks. Nothing else does.",
+   ""
+  ],
+  "votes": {
+   "kr_lantern_break_rule": {
+    "A": "That plate is a fault tag: a mark on whatever needs mending. What wears one breaks. Nothing else does.",
+    "B": "Remember that plate. It is a fault tag: what wears one, breaks. Nothing else does.",
+    "C": "That plate is a fault tag: a mark on whatever needs mending. What wears one breaks. Nothing else does."
+   },
+   "kr_lantern_break_rule_2": {
+    "A": "-",
+    "B": "Whatever keeps this place hangs them on what it means to mend. It has fallen somewhat behind.",
+    "C": "-"
+   }
+  }
+ },
+ "kr_lantern_spell_wasted": {
+  "verdict": "agreed",
+  "text": "Spells slide off that one. It wants something solid: an arrow, a blade.",
+  "votes": {
+   "kr_lantern_spell_wasted": {
+    "A": "Spells slide off that one. It wants something solid: an arrow, a blade.",
+    "B": "Spells slide off that one. It wants something solid: an arrow, a blade.",
+    "C": "Spells slide off that one. It wants something solid: an arrow, a blade."
+   }
+  }
+ },
+ "kr_lantern_drop_after": {
+  "verdict": "agreed",
+  "text": "They were behind the lit frames in the ceiling. I will know a lit frame next time. So will you.",
+  "votes": {
+   "kr_lantern_drop_after": {
+    "A": "They were behind the lit frames in the ceiling. I will know a lit frame next time. So will you.",
+    "B": "They were behind the lit frames in the ceiling. I will know a lit frame next time. So will you.",
+    "C": "They were behind the lit frames in the ceiling. I will know a lit frame next time. So will you."
+   }
+  }
+ },
+ "kr_lantern_burst_after": {
+  "verdict": "agreed",
+  "text": "That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment.",
+  "votes": {
+   "kr_lantern_burst_after": {
+    "A": "That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment.",
+    "B": "That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment.",
+    "C": "That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment."
+   }
+  }
+ },
+ "kr_lantern_broke_first": {
+  "verdict": "agreed",
+  "text": "They were slow to understand what you had done. Use that.",
+  "votes": {
+   "kr_lantern_broke_first": {
+    "A": "They were slow to understand what you had done. Use that.",
+    "B": "They were slow to understand what you had done. Use that.",
+    "C": "They were slow to understand what you had done. Use that."
+   }
+  }
+ },
+ "kr_lantern_swim_first": {
+  "verdict": "agreed",
+  "text": "Deep water. You can swim it. Stay on top and it costs you nothing.",
+  "votes": {
+   "kr_lantern_swim_first": {
+    "A": "Deep water. You can swim it. Stay on top and it costs you nothing.",
+    "B": "Deep water. You can swim it. Stay on top and it costs you nothing.",
+    "C": "Deep water. You can swim it. Stay on top and it costs you nothing."
+   }
+  }
+ },
+ "voice.dive_first|": {
+  "verdict": "agreed",
+  "texts": [
+   "There is something on the bottom. Your air is short down there, and the bar will count it for you.",
+   "Bows are no use under water. Nothing down there swims faster than you."
+  ],
+  "votes": {
+   "kr_lantern_dive_first": {
+    "A": "There is something on the bottom. Your air is short down there, and the bar will count it for you.",
+    "B": "There is something on the bottom. Your air is short down there, and the bar will count it for you.",
+    "C": "There is something on the bottom. Your air is short down there, and the bar will count it for you."
+   },
+   "kr_lantern_dive_first_2": {
+    "A": "Bows are no use under water. Nothing down there swims faster than you.",
+    "B": "Bows are no use under water. Nothing down there swims faster than you.",
+    "C": "Bows are no use under water. Nothing down there swims faster than you."
+   }
+  }
+ },
+ "kr_lantern_valve_kill": {
+  "verdict": "agreed",
+  "text": "The valve did that, not you, so there is no lesson in it. The bodies are still there to search.",
+  "votes": {
+   "kr_lantern_valve_kill": {
+    "A": "The valve did that, not you. It teaches you nothing. They are still there to search.",
+    "B": "The valve did that, not you, so there is no lesson in it. The bodies are still there to search.",
+    "C": "The valve did that, not you, so there is no lesson in it. The bodies are still there to search."
+   }
+  }
+ },
+ "kr_lantern_hazard_kill": {
+  "verdict": "agreed",
+  "text": "The ship did that, not you. It teaches you nothing, but what it carried is still on it.",
+  "votes": {
+   "kr_lantern_hazard_kill": {
+    "A": "The ship did that, not you. It teaches you nothing, but what it carried is still on it.",
+    "B": "The ship did that, not you. It teaches you nothing, but what it carried is still on it.",
+    "C": "The ship did that, not you. It teaches you nothing, but what it carried is still on it."
+   }
+  }
+ },
+ "kr_lantern_watched_kill": {
+  "verdict": "agreed",
+  "text": "That one was not yours, so you learn nothing from it. What it carried is still there to take.",
+  "votes": {
+   "kr_lantern_watched_kill": {
+    "A": "That kill was not yours, so it teaches you nothing. Search it all the same.",
+    "B": "That one was not yours, so you learn nothing from it. What it carried is still there to take.",
+    "C": "That one was not yours, so you learn nothing from it. What it carried is still there to take."
+   }
+  }
+ },
+ "kr_lantern_other_side_kill": {
+  "verdict": "agreed",
+  "text": "Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours.",
+  "votes": {
+   "kr_lantern_other_side_kill": {
+    "A": "Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours.",
+    "B": "Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours.",
+    "C": "Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours."
+   }
+  }
+ },
+ "voice.sweep_first|": {
+  "verdict": "agreed",
+  "texts": [
+   "It is not angry. It is tidy. It will prune the stock as readily as it prunes you.",
+   ""
+  ],
+  "votes": {
+   "kr_lantern_sweep_first": {
+    "A": "That sweep prunes the stock as readily as it prunes you. Let the two of them meet.",
+    "B": "It is not angry. It is tidy. It will prune the stock as readily as it prunes you.",
+    "C": "It is not angry. It is tidy. It will prune the stock as readily as it prunes you."
+   },
+   "kr_lantern_sweep_first_2": {
+    "A": "It is not angry. It is tidy.",
+    "B": "-",
+    "C": "-"
+   }
+  }
+ },
+ "kr_lantern_regard_first": {
+  "verdict": "agreed",
+  "text": "The lamp has found you. The bright circle burns: walk out of it. It cannot see under a roof or a windbreak.",
+  "votes": {
+   "kr_lantern_regard_first": {
+    "A": "The lamp has found you. The bright circle burns: walk out of it. It cannot see under a roof or a windbreak.",
+    "B": "The lamp has found you. The bright circle burns: walk out of it. It cannot see under a roof or a windbreak.",
+    "C": "The lamp has found you. The bright circle burns: walk out of it. It cannot see under a roof or a windbreak."
+   }
+  }
+ },
+ "voice.cradle_first|": {
+  "verdict": "agreed",
+  "texts": [
+   "A Cradle. The ship grows its stock in beds like this.",
+   "Give it a seed, and it will grow you a tree instead. Try the canister."
+  ],
+  "votes": {
+   "kr_lantern_cradle_first": {
+    "A": "A Cradle. The ship grows its stock in beds like this.",
+    "B": "A Cradle. The ship grows its stock in beds like this.",
+    "C": "A Cradle. The ship grows its stock in beds like this."
+   },
+   "kr_lantern_cradle_first_2": {
+    "A": "Give it a seed, and it will grow you a tree instead. Try the canister.",
+    "B": "Give it a seed, and it will grow you a tree instead. Try the canister.",
+    "C": "Give it a seed, and it will grow you a tree instead. Try the canister."
+   }
+  }
+ },
+ "kr_lantern_planted": {
+  "verdict": "agreed",
+  "text": "Planted. One day, then four fruit. The ship has never had volunteers before.",
+  "votes": {
+   "kr_lantern_planted": {
+    "A": "Planted. One day, then four fruit. The ship has never had volunteers before.",
+    "B": "Planted. One day, then four fruit. The ship has never had volunteers before.",
+    "C": "Planted. One day, then four fruit. The ship has never had volunteers before."
+   }
+  }
+ },
+ "kr_lantern_halt_first": {
+  "verdict": "agreed",
+  "text": "A halt. The handcar runs to any halt you have stood on. This one knows you now.",
+  "votes": {
+   "kr_lantern_halt_first": {
+    "A": "A halt. The handcar runs to any halt you have stood on. This one knows you now.",
+    "B": "A halt. The handcar runs to any halt you have stood on. This one knows you now.",
+    "C": "A halt. The handcar runs to any halt you have stood on. This one knows you now."
+   }
+  }
+ },
+ "kr_lantern_food_free": {
+  "verdict": "agreed",
+  "text": "A rest on the decks costs you no food. Everything here was planted to be eaten by something.",
+  "votes": {
+   "kr_lantern_food_free": {
+    "A": "A rest on the decks costs you no food. Everything here was planted to be eaten by something.",
+    "B": "A rest on the decks costs you no food. Everything here was planted to be eaten by something.",
+    "C": "A rest on the decks costs you no food. Everything here was planted to be eaten by something."
+   }
+  }
+ },
+ "kr_lantern_beacon_home": {
+  "verdict": "agreed",
+  "text": "This lamp will take you home whenever you touch it, free of charge. It does not do return journeys.",
+  "votes": {
+   "kr_lantern_beacon_home": {
+    "A": "Touch this lamp and it sends you home at no cost, as the gate does. I will keep it lit.",
+    "B": "This lamp will take you home whenever you touch it, free of charge. It does not do return journeys.",
+    "C": "This lamp will take you home whenever you touch it, free of charge. It does not do return journeys."
+   }
+  }
+ },
+ "kr_lantern_tall_drawers": {
+  "verdict": "agreed",
+  "text": "These drawers are sized for you. I would not open them.",
+  "votes": {
+   "kr_lantern_tall_drawers": {
+    "A": "These drawers are sized for you. I would not open them.",
+    "B": "These drawers are sized for you. I would not open them.",
+    "C": "These drawers are sized for you. I would not open them."
+   }
+  }
+ },
+ "kr_lantern_night_first": {
+  "verdict": "agreed",
+  "text": "The lamp is down and the panels have cleared. That is night. Nothing in this garden has ever seen one.",
+  "votes": {
+   "kr_lantern_night_first": {
+    "A": "The lamp is down and the panels have cleared. That is night. Nothing in this garden has ever seen one.",
+    "B": "The lamp is down and the panels have cleared. That is night. Nothing in this garden has ever seen one.",
+    "C": "The lamp is down and the panels have cleared. That is night. Nothing in this garden has ever seen one."
+   }
+  }
+ },
+ "kr_lantern_dawn_first": {
+  "verdict": "agreed",
+  "text": "The lamp is coming up again, where it has always stood. Call it morning. It will be evening too, from now on.",
+  "votes": {
+   "kr_lantern_dawn_first": {
+    "A": "The lamp is coming up again, where it has always stood. Call it morning. It will be evening too, from now on.",
+    "B": "The lamp is coming up again, where it has always stood. Call it morning. It will be evening too, from now on.",
+    "C": "The lamp is coming up again, where it has always stood. Call it morning. It will be evening too, from now on."
+   }
+  }
+ },
+ "kr_lantern_surprise_d02_1": {
+  "verdict": "agreed",
+  "text": "We asked the index what it was keeping. It is a very literal index.",
+  "votes": {
+   "kr_lantern_surprise_d02_1": {
+    "A": "We asked the index what it was keeping. It is a very literal index.",
+    "B": "So that is what the index does. It does not find things. It sends for them.",
+    "C": "We asked the index what it was keeping. It is a very literal index."
+   }
+  }
+ },
+ "kr_lantern_surprise_d04_2": {
+  "verdict": "agreed",
+  "text": "The bed was overdue, it said. We happened to be standing in it.",
+  "votes": {
+   "kr_lantern_surprise_d04_2": {
+    "A": "The bed was overdue, it said. We happened to be standing in it.",
+    "B": "The bed was overdue, it said. We happened to be standing in it.",
+    "C": "The bed was overdue, it said. We happened to be standing in it."
+   }
+  }
+ },
+ "kr_lantern_surprise_d06_1": {
+  "verdict": "agreed",
+  "text": "The tree has a lodger.",
+  "votes": {
+   "kr_lantern_surprise_d06_1": {
+    "A": "The tree has a lodger.",
+    "B": "The tree has a lodger.",
+    "C": "The tree has a lodger."
+   }
+  }
+ },
+ "kr_lantern_surprise_d08_1": {
+  "verdict": "agreed",
+  "text": "Buried since the Silence, and it started on the second cough. Nothing my makers built ever learned to stop.",
+  "votes": {
+   "kr_lantern_surprise_d08_1": {
+    "A": "Buried since the Silence, and it started on the second cough. Nothing my makers built ever learned to stop.",
+    "B": "Buried since the Silence, and it started on the second cough. Nothing my makers built ever learned to stop.",
+    "C": "Buried since the Silence, and it started on the second cough. Nothing my makers built ever learned to stop."
+   }
+  }
+ },
+ "kr_lantern_surprise_d09_2": {
+  "verdict": "agreed",
+  "text": "It stopped short of the ceiling. I am choosing to take that as a courtesy.",
+  "votes": {
+   "kr_lantern_surprise_d09_2": {
+    "A": "It stopped short of the ceiling. I am choosing to take that as a courtesy.",
+    "B": "It stopped short of the ceiling. I am choosing to take that as a courtesy.",
+    "C": "It stopped short of the ceiling. I am choosing to take that as a courtesy."
+   }
+  }
+ },
+ "kr_lantern_surprise_f_2": {
+  "verdict": "agreed",
+  "text": "So that was the snipping. I had taken it for weather.",
+  "votes": {
+   "kr_lantern_surprise_f_2": {
+    "A": "So that was the snipping. I had taken it for weather.",
+    "B": "So that was the snipping. I had taken it for weather.",
+    "C": "So that was the snipping. I had taken it for weather."
+   }
+  }
+ },
+ "kr_lantern_surprise_d14": {
+  "verdict": "agreed",
+  "text": "The ship kept a spare of everything we have met. A nursery would.",
+  "votes": {
+   "kr_lantern_surprise_d14": {
+    "A": "The ship kept a spare of everything we have met. A nursery would.",
+    "B": "The ship kept a spare of everything we have met. A nursery would.",
+    "C": "It kept a spare of everything. A nursery never throws a pattern away."
+   }
+  }
+ },
+ "pool.drop.sprung": {
+  "verdict": "agreed",
+  "agreed": [
+   "Down they come.",
+   "The roof had passengers."
+  ],
+  "open_slots": 0,
+  "candidates": {},
+  "votes": {
+   "kr_lantern_pool_drop_sprung_1": {
+    "A": "Down they come.",
+    "B": "Down they come.",
+    "C": "Down they come."
+   },
+   "kr_lantern_pool_drop_sprung_2": {
+    "A": "The roof had passengers.",
+    "B": "The roof had passengers.",
+    "C": "The roof had passengers."
+   }
+  }
+ },
+ "pool.drop.after": {
+  "verdict": "agreed",
+  "agreed": [
+   "The roof is quiet again. It was quiet before, too.",
+   "I keep forgetting to look up. They keep reminding me.",
+   "I begin to think the ceilings on this ship are mostly doors."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "Down and dead. I prefer my company to arrive by the door.": 1,
+   "I have started looking up more often. It has not helped yet.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_drop_after_1": {
+    "A": "The roof is quiet again. It was quiet before, too.",
+    "B": "I begin to think the ceilings on this ship are mostly doors.",
+    "C": "The roof is quiet again. It was quiet before, too."
+   },
+   "kr_lantern_pool_drop_after_2": {
+    "A": "I keep forgetting to look up. They keep reminding me.",
+    "B": "The roof is quiet again. It was quiet before, too.",
+    "C": "I begin to think the ceilings on this ship are mostly doors."
+   },
+   "kr_lantern_pool_drop_after_3": {
+    "A": "Down and dead. I prefer my company to arrive by the door.",
+    "B": "I keep forgetting to look up. They keep reminding me.",
+    "C": "I have started looking up more often. It has not helped yet."
+   }
+  }
+ },
+ "pool.burst.sprung": {
+  "verdict": "agreed",
+  "agreed": [
+   "Not as solid as it looked.",
+   "It was hollow. It was not empty."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "Not a wall, then.": 1,
+   "That was full.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_burst_sprung_1": {
+    "A": "Not as solid as it looked.",
+    "B": "Not a wall, then.",
+    "C": "Not as solid as it looked."
+   },
+   "kr_lantern_pool_burst_sprung_2": {
+    "A": "It was hollow. It was not empty.",
+    "B": "It was hollow. It was not empty.",
+    "C": "That was full."
+   }
+  }
+ },
+ "pool.burst.after": {
+  "verdict": "split",
+  "agreed": [
+   "Everything here that looks solid is merely shut."
+  ],
+  "open_slots": 1,
+  "candidates": {
+   "The ship wastes no space, not even inside its walls.": 1,
+   "Quiet again, and the room is a little larger.": 1,
+   "I will look more closely at the next wall. From further off.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_burst_after_1": {
+    "A": "Everything here that looks solid is merely shut.",
+    "B": "Everything here that looks solid is merely shut.",
+    "C": "Everything here that looks solid is merely shut."
+   },
+   "kr_lantern_pool_burst_after_2": {
+    "A": "The ship wastes no space, not even inside its walls.",
+    "B": "Quiet again, and the room is a little larger.",
+    "C": "I will look more closely at the next wall. From further off."
+   }
+  }
+ },
+ "pool.hatch.sprung": {
+  "verdict": "agreed",
+  "agreed": [
+   "Underfoot. Noted.",
+   "Something under us is awake."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "From below, then.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_hatch_sprung_1": {
+    "A": "Underfoot. Noted.",
+    "B": "Something under us is awake.",
+    "C": "Underfoot. Noted."
+   },
+   "kr_lantern_pool_hatch_sprung_2": {
+    "A": "Something under us is awake.",
+    "B": "Underfoot. Noted.",
+    "C": "From below, then."
+   }
+  }
+ },
+ "pool.hatch.after": {
+  "verdict": "agreed",
+  "agreed": [
+   "Nothing here stays buried. I had thought that was a figure of speech.",
+   "The ground is ground again. For now."
+  ],
+  "open_slots": 0,
+  "candidates": {},
+  "votes": {
+   "kr_lantern_pool_hatch_after_1": {
+    "A": "Nothing here stays buried. I had thought that was a figure of speech.",
+    "B": "Nothing here stays buried. I had thought that was a figure of speech.",
+    "C": "Nothing here stays buried. I had thought that was a figure of speech."
+   },
+   "kr_lantern_pool_hatch_after_2": {
+    "A": "The ground is ground again. For now.",
+    "B": "The ground is ground again. For now.",
+    "C": "The ground is ground again. For now."
+   }
+  }
+ },
+ "pool.cells.sprung": {
+  "verdict": "agreed",
+  "agreed": [
+   "The bars are down."
+  ],
+  "open_slots": 0,
+  "candidates": {},
+  "votes": {
+   "kr_lantern_pool_cells_sprung_1": {
+    "A": "The bars are down.",
+    "B": "The bars are down.",
+    "C": "The bars are down."
+   }
+  }
+ },
+ "pool.cells.after": {
+  "verdict": "split",
+  "agreed": [],
+  "open_slots": 1,
+  "candidates": {
+   "Empty now, and it can stay that way.": 1,
+   "I would like a word with whoever holds the keys here.": 1,
+   "Empty cells now. That is how I prefer them.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_cells_after_1": {
+    "A": "Empty now, and it can stay that way.",
+    "B": "I would like a word with whoever holds the keys here.",
+    "C": "Empty cells now. That is how I prefer them."
+   }
+  }
+ },
+ "pool.thaw.sprung": {
+  "verdict": "agreed",
+  "agreed": [
+   "Thawed, and not grateful."
+  ],
+  "open_slots": 0,
+  "candidates": {},
+  "votes": {
+   "kr_lantern_pool_thaw_sprung_1": {
+    "A": "Thawed, and not grateful.",
+    "B": "Thawed, and not grateful.",
+    "C": "Thawed, and not grateful."
+   }
+  }
+ },
+ "pool.thaw.after": {
+  "verdict": "agreed",
+  "agreed": [
+   "Some things keep better frozen. That was one of them."
+  ],
+  "open_slots": 0,
+  "candidates": {},
+  "votes": {
+   "kr_lantern_pool_thaw_after_1": {
+    "A": "Some things keep better frozen. That was one of them.",
+    "B": "Some things keep better frozen. That was one of them.",
+    "C": "Some things keep better frozen. That was one of them."
+   }
+  }
+ },
+ "pool.reveal.sprung": {
+  "verdict": "split",
+  "agreed": [],
+  "open_slots": 1,
+  "candidates": {
+   "It moved.": 1,
+   "It moved. All of it.": 1,
+   "Not scenery, then.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_reveal_sprung_1": {
+    "A": "It moved.",
+    "B": "It moved. All of it.",
+    "C": "Not scenery, then."
+   }
+  }
+ },
+ "pool.reveal.after": {
+  "verdict": "agreed",
+  "agreed": [
+   "The rest of it is only scenery. I think."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "I took that for scenery. This ship does not seem to keep any.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_reveal_after_1": {
+    "A": "I took that for scenery. This ship does not seem to keep any.",
+    "B": "The rest of it is only scenery. I think.",
+    "C": "The rest of it is only scenery. I think."
+   }
+  }
+ },
+ "pool.broke.after": {
+  "verdict": "split",
+  "agreed": [],
+  "open_slots": 3,
+  "candidates": {
+   "You are learning the ship's handwriting. It will not like that.": 2,
+   "I do like it when the surprise goes the other way.": 2,
+   "They never quite got started. I have no complaints.": 2,
+   "You knocked first. They had not planned for that.": 2,
+   "You let them out on your terms. They did not care for the terms.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_broke_after_1": {
+    "A": "You are learning the ship's handwriting. It will not like that.",
+    "B": "You knocked first. They had not planned for that.",
+    "C": "I do like it when the surprise goes the other way."
+   },
+   "kr_lantern_pool_broke_after_2": {
+    "A": "I do like it when the surprise goes the other way.",
+    "B": "You let them out on your terms. They did not care for the terms.",
+    "C": "You knocked first. They had not planned for that."
+   },
+   "kr_lantern_pool_broke_after_3": {
+    "A": "They never quite got started. I have no complaints.",
+    "B": "They never quite got started. I have no complaints.",
+    "C": "You are learning the ship's handwriting. It will not like that."
+   }
+  }
+ },
+ "kr_lantern_event_threeway_first": {
+  "verdict": "agreed",
+  "text": "They are busy with each other. I suggest we arrive late.",
+  "votes": {
+   "kr_lantern_event_threeway_first": {
+    "A": "They are busy with each other. I suggest we arrive late.",
+    "B": "They are busy with each other. I suggest we arrive late.",
+    "C": "They are busy with each other. I suggest we arrive late."
+   }
+  }
+ },
+ "pool.threeway": {
+  "verdict": "agreed",
+  "agreed": [
+   "That one died of local politics.",
+   "One fewer, and not by us. I will allow it.",
+   "Both sides want us dead, and they keep getting distracted."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "They do our work for us and never ask for a share.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_threeway_1": {
+    "A": "That one died of local politics.",
+    "B": "That one died of local politics.",
+    "C": "That one died of local politics."
+   },
+   "kr_lantern_pool_threeway_2": {
+    "A": "Both sides want us dead, and they keep getting distracted.",
+    "B": "One fewer, and not by us. I will allow it.",
+    "C": "One fewer, and not by us. I will allow it."
+   },
+   "kr_lantern_pool_threeway_3": {
+    "A": "One fewer, and not by us. I will allow it.",
+    "B": "Both sides want us dead, and they keep getting distracted.",
+    "C": "They do our work for us and never ask for a share."
+   }
+  }
+ },
+ "pool.sweep": {
+  "verdict": "agreed",
+  "agreed": [
+   "The deck is never quite tidy enough for them.",
+   "The shears are out again. They do not take requests."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "Tidying again. This garden has never once been tidy enough.": 1,
+   "Here come the shears again.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_sweep_1": {
+    "A": "The deck is never quite tidy enough for them.",
+    "B": "Tidying again. This garden has never once been tidy enough.",
+    "C": "Here come the shears again."
+   },
+   "kr_lantern_pool_sweep_2": {
+    "A": "The shears are out again. They do not take requests.",
+    "B": "The shears are out again. They do not take requests.",
+    "C": "The deck is never quite tidy enough for them."
+   }
+  }
+ },
+ "kr_lantern_event_decant_first": {
+  "verdict": "agreed",
+  "text": "The bank has decanted. New stock, still damp, and already looking at us.",
+  "votes": {
+   "kr_lantern_event_decant_first": {
+    "A": "The bank has decanted. New stock, still damp, and already looking at us.",
+    "B": "The bank has decanted. New stock, still damp, and already looking at us.",
+    "C": "The bank has decanted. New stock, still damp, and already looking at us."
+   }
+  }
+ },
+ "kr_lantern_event_bank_first": {
+  "verdict": "agreed",
+  "text": "Shut, and it stays shut. Whatever it was about to make can stay unmade.",
+  "votes": {
+   "kr_lantern_event_bank_first": {
+    "A": "That bank is shut for good. Nothing more will come out of it.",
+    "B": "Shut, and it stays shut. Whatever it was about to make can stay unmade.",
+    "C": "Shut, and it stays shut. Whatever it was about to make can stay unmade."
+   }
+  }
+ },
+ "kr_lantern_event_post_first": {
+  "verdict": "agreed",
+  "text": "The post is down, and its Tillers have parked. They will wait for instructions that are not coming.",
+  "votes": {
+   "kr_lantern_event_post_first": {
+    "A": "The post is down and its Tillers have parked. No orders, so they wait. I know how that is.",
+    "B": "The post is down, and its Tillers have parked. They will wait for instructions that are not coming.",
+    "C": "The post is down, and its Tillers have parked. They will wait for instructions that are not coming."
+   }
+  }
+ },
+ "kr_lantern_event_leak_thrown": {
+  "verdict": "agreed",
+  "text": "You flew after all. I would not make a habit of that method.",
+  "votes": {
+   "kr_lantern_event_leak_thrown": {
+    "A": "You flew after all. I would not make a habit of that method.",
+    "B": "You flew after all. I would not make a habit of that method.",
+    "C": "You flew after all. I would not make a habit of that method."
+   }
+  }
+ },
+ "kr_lantern_event_regard_hit": {
+  "verdict": "agreed",
+  "text": "That was the lamp. It burns where you stand; keep moving.",
+  "votes": {
+   "kr_lantern_event_regard_hit": {
+    "A": "That was the lamp. It burns where you stand; keep moving.",
+    "B": "That was the lamp. It burns where you stand; keep moving.",
+    "C": "That was the lamp. It burns where you stand; keep moving."
+   }
+  }
+ },
+ "pool.regard_dodged": {
+  "verdict": "split",
+  "agreed": [
+   "Missed. I would not tell it."
+  ],
+  "open_slots": 1,
+  "candidates": {
+   "That circle of field is very clean now. I am glad you were not in it.": 1,
+   "Well aimed, at nothing at all.": 1,
+   "A patch of empty field, sterilised. It will never trouble anyone again.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_regard_dodged_1": {
+    "A": "Missed. I would not tell it.",
+    "B": "Missed. I would not tell it.",
+    "C": "Missed. I would not tell it."
+   },
+   "kr_lantern_pool_regard_dodged_2": {
+    "A": "That circle of field is very clean now. I am glad you were not in it.",
+    "B": "Well aimed, at nothing at all.",
+    "C": "A patch of empty field, sterilised. It will never trouble anyone again."
+   }
+  }
+ },
+ "kr_lantern_event_flour_lit": {
+  "verdict": "agreed",
+  "text": "I will assume you meant that.",
+  "votes": {
+   "kr_lantern_event_flour_lit": {
+    "A": "I will assume you meant that.",
+    "B": "I will assume you meant that.",
+    "C": "I will assume you meant that."
+   }
+  }
+ },
+ "kr_lantern_event_spore": {
+  "verdict": "agreed",
+  "text": "The spores do not trouble anything that grows here. Only us.",
+  "votes": {
+   "kr_lantern_event_spore": {
+    "A": "The spores do not trouble anything that grows here. Only us.",
+    "B": "One sac, and then its neighbours. They are a sociable growth.",
+    "C": "The spores do not trouble anything that grows here. Only us."
+   }
+  }
+ },
+ "kr_lantern_event_mill_sweep": {
+  "verdict": "agreed",
+  "text": "The sweep does not stop for us. The levers in the corner bays might stop it for a while.",
+  "votes": {
+   "kr_lantern_event_mill_sweep": {
+    "A": "The sweep does not stop for us. The levers in the corner bays might stop it for a while.",
+    "B": "The sweep does not stop for us. The levers in the corner bays might stop it for a while.",
+    "C": "The sweep has right of way in here. It always has."
+   }
+  }
+ },
+ "kr_lantern_event_drum": {
+  "verdict": "agreed",
+  "text": "The drum is turning again. It does not know grain from us.",
+  "votes": {
+   "kr_lantern_event_drum": {
+    "A": "The drum is turning again. It does not know grain from us.",
+    "B": "The drum is turning again. It does not know grain from us.",
+    "C": "The drum is turning again. It does not know grain from us."
+   }
+  }
+ },
+ "kr_lantern_event_flare": {
+  "verdict": "agreed",
+  "text": "So that is what the shutters are for.",
+  "votes": {
+   "kr_lantern_event_flare": {
+    "A": "So that is what the shutters are for.",
+    "B": "That is the flare. Shade under a shutter, and cross between them in the dark.",
+    "C": "So that is what the shutters are for."
+   }
+  }
+ },
+ "kr_lantern_event_coolant": {
+  "verdict": "agreed",
+  "text": "Coolant. It carries the ship's heat away, and it is not fussy about whose.",
+  "votes": {
+   "kr_lantern_event_coolant": {
+    "A": "Coolant. It carries the ship's heat away, and it is not fussy about whose.",
+    "B": "Coolant. It carries the ship's heat away, and it is not fussy about whose.",
+    "C": "Coolant. It carries the ship's heat away, and it is not fussy about whose."
+   }
+  }
+ },
+ "kr_lantern_event_honey_wade": {
+  "verdict": "agreed",
+  "text": "Honey to the knee. It slows us and not the bees, which must be the point of it.",
+  "votes": {
+   "kr_lantern_event_honey_wade": {
+    "A": "Honey to the knee. It slows us and not the bees, which must be the point of it.",
+    "B": "Honey to the knee. It slows us and not the bees, which must be the point of it.",
+    "C": "Honey to the knee. It slows us, not them. The hive was built for its own."
+   }
+  }
+ },
+ "kr_lantern_event_mist": {
+  "verdict": "agreed",
+  "text": "The mist is for the plants. The mantises have found another use for it.",
+  "votes": {
+   "kr_lantern_event_mist": {
+    "A": "The mist is for the plants. The mantises have found another use for it.",
+    "B": "The mist is for the plants. The mantises have found another use for it.",
+    "C": "The mist is for the plants. The mantises have found another use for it."
+   }
+  }
+ },
+ "kr_lantern_event_breath_out": {
+  "verdict": "agreed",
+  "text": "Up. Whatever is down there will keep.",
+  "votes": {
+   "kr_lantern_event_breath_out": {
+    "A": "Up. Whatever is down there will keep.",
+    "B": "Up. Whatever is down there will keep.",
+    "C": "Up. Whatever is down there will keep."
+   }
+  }
+ },
+ "kr_lantern_event_honey_tap": {
+  "verdict": "agreed",
+  "text": "Stronger and slower. The bees seem to manage on it.",
+  "votes": {
+   "kr_lantern_event_honey_tap": {
+    "A": "Stronger and slower. The bees seem to manage on it.",
+    "B": "Stronger and slower. The bees seem to manage on it.",
+    "C": "Stronger and slower. The bees seem to manage on it."
+   }
+  }
+ },
+ "kr_lantern_event_sap_tap": {
+  "verdict": "agreed",
+  "text": "The tree's sap. It has filled your spells to the brim.",
+  "votes": {
+   "kr_lantern_event_sap_tap": {
+    "A": "The tree's sap. It has filled your spells to the brim.",
+    "B": "The tree's sap. It has filled your spells to the brim.",
+    "C": "The tree's sap. It has filled your spells to the brim."
+   }
+  }
+ },
+ "kr_lantern_event_dew_basin": {
+  "verdict": "agreed",
+  "text": "Dew from a morning that never ends. It cures what ails you, once a day.",
+  "votes": {
+   "kr_lantern_event_dew_basin": {
+    "A": "Dew from a morning that never ends. It cures what ails you, once a day.",
+    "B": "Dew from a morning that never ends. It cures what ails you, once a day.",
+    "C": "Dew from a morning that never ends. It cures what ails you, once a day."
+   }
+  }
+ },
+ "kr_lantern_event_windfall_drunk": {
+  "verdict": "agreed",
+  "text": "One of you has found the fermented windfall. Autumn has its compensations.",
+  "votes": {
+   "kr_lantern_event_windfall_drunk": {
+    "A": "That pile had fermented. I cannot drink, and for once I do not envy you.",
+    "B": "One of you has found the fermented windfall. Autumn has its compensations.",
+    "C": "One of you has found the fermented windfall. Autumn has its compensations."
+   }
+  }
+ },
+ "kr_lantern_event_smoker": {
+  "verdict": "agreed",
+  "text": "The smoke calms them, for a while. I would use the while.",
+  "votes": {
+   "kr_lantern_event_smoker": {
+    "A": "The smoke calms them, for a while. I would use the while.",
+    "B": "The swarm has calmed. Briefly. Bees do not stay fooled.",
+    "C": "The smoke calms them, for a while. I would use the while."
+   }
+  }
+ },
+ "kr_lantern_event_handcar": {
+  "verdict": "split",
+  "text": "",
+  "votes": {
+   "kr_lantern_event_handcar": {
+    "A": "The handcar. It is not flying, but it is not walking either.",
+    "B": "We have arrived, and I did not have to push. I approve of this railway.",
+    "C": "That is the first ride it has given in a very long time. It did not seem to mind."
+   }
+  }
+ },
+ "kr_lantern_ripe_a": {
+  "verdict": "agreed",
+  "text": "Ripe fruit, waiting for you.",
+  "votes": {
+   "kr_lantern_ripe_a": {
+    "A": "Ripe fruit, waiting for you.",
+    "B": "Ripe fruit, waiting for you.",
+    "C": "Ripe fruit, waiting for you."
+   }
+  }
+ },
+ "kr_lantern_ripe_b": {
+  "verdict": "agreed",
+  "text": "Something you planted is ready.",
+  "votes": {
+   "kr_lantern_ripe_b": {
+    "A": "Something you planted is ready.",
+    "B": "Something you planted is ready.",
+    "C": "Something you planted is ready."
+   }
+  }
+ },
+ "kr_lantern_event_fruit_first": {
+  "verdict": "agreed",
+  "text": "That will not wear off. It is the first thing here grown for your benefit.",
+  "votes": {
+   "kr_lantern_event_fruit_first": {
+    "A": "That will not wear off. It is the first thing here grown for your benefit.",
+    "B": "That will not wear off. It is the first thing here grown for your benefit.",
+    "C": "That will not wear off. It is the first thing here grown for your benefit."
+   }
+  }
+ },
+ "kr_lantern_event_fruit_full": {
+  "verdict": "agreed",
+  "text": "That is all one body can take of that kind. Share the rest.",
+  "votes": {
+   "kr_lantern_event_fruit_full": {
+    "A": "That is all one body can take of that kind. Share the rest.",
+    "B": "That is all one body can take of that kind. Share the rest.",
+    "C": "That is all one body can take of that kind. Share the rest."
+   }
+  }
+ },
+ "kr_lantern_event_tree_bare": {
+  "verdict": "agreed",
+  "text": "That tree has given everything it had. It stays, and it is still yours.",
+  "votes": {
+   "kr_lantern_event_tree_bare": {
+    "A": "That tree has given everything it had. It stays, and it is still yours.",
+    "B": "It has given all it had. It will stand there now and do nothing, which it has earned.",
+    "C": "That tree has given everything it had. It stays, and it is still yours."
+   }
+  }
+ },
+ "kr_lantern_event_type_planted": {
+  "verdict": "agreed",
+  "text": "A type seed, back in its own bed. The first of a kind, giving a little back.",
+  "votes": {
+   "kr_lantern_event_type_planted": {
+    "A": "A type seed, back in its own bed. The first of a kind, giving a little back.",
+    "B": "A type seed, back in its own bed. The first of a kind, giving a little back.",
+    "C": "A type seed, back in its own bed. The first of a kind, giving a little back."
+   }
+  }
+ },
+ "kr_lantern_event_seed_first": {
+  "verdict": "agreed",
+  "text": "A seed. Keep it; something on this ship will want it planted.",
+  "votes": {
+   "kr_lantern_event_seed_first": {
+    "A": "A seed. Keep it; something on this ship will want it planted.",
+    "B": "A seed. Keep it; something on this ship will want it planted.",
+    "C": "A seed. Keep it; something on this ship will want it planted."
+   }
+  }
+ },
+ "kr_lantern_event_griffin_tube": {
+  "verdict": "agreed",
+  "text": "That tube is opening by itself.",
+  "votes": {
+   "kr_lantern_event_griffin_tube": {
+    "A": "That tube is opening by itself.",
+    "B": "That tube is opening by itself.",
+    "C": "That tube is opening by itself."
+   }
+  }
+ },
+ "kr_lantern_event_thawed_wakes": {
+  "verdict": "agreed",
+  "text": "It is coming out of the wall.",
+  "votes": {
+   "kr_lantern_event_thawed_wakes": {
+    "A": "It is coming out of the wall.",
+    "B": "It is coming out of the wall.",
+    "C": "It is coming out of the wall."
+   }
+  }
+ },
+ "kr_lantern_event_shelves": {
+  "verdict": "agreed",
+  "text": "It is rearranging the furniture.",
+  "votes": {
+   "kr_lantern_event_shelves": {
+    "A": "It is rearranging the furniture.",
+    "B": "It is rearranging the furniture.",
+    "C": "It is rearranging the furniture."
+   }
+  }
+ },
+ "kr_lantern_event_engine_start": {
+  "verdict": "agreed",
+  "text": "It still runs.",
+  "votes": {
+   "kr_lantern_event_engine_start": {
+    "A": "Harvest time, apparently.",
+    "B": "It still runs.",
+    "C": "It still runs."
+   }
+  }
+ },
+ "kr_lantern_event_island": {
+  "verdict": "agreed",
+  "text": "That island has legs.",
+  "votes": {
+   "kr_lantern_event_island": {
+    "A": "That island has legs.",
+    "B": "The island is getting up.",
+    "C": "That island has legs."
+   }
+  }
+ },
+ "kr_lantern_event_rebirth": {
+  "verdict": "agreed",
+  "text": "It rose again. Something in this dome must be meant to put fires out.",
+  "votes": {
+   "kr_lantern_event_rebirth": {
+    "A": "It rose again. Something in this dome must be meant to put fires out.",
+    "B": "It rose again. Something in this dome must be meant to put fires out.",
+    "C": "It rose again. Something in this dome must be meant to put fires out."
+   }
+  }
+ },
+ "kr_lantern_event_death_wake_1": {
+  "verdict": "agreed",
+  "text": "You are awake. Good. I did not enjoy the wait.",
+  "votes": {
+   "kr_lantern_event_death_wake_1": {
+    "A": "You are awake. Good. I did not enjoy the wait.",
+    "B": "You are awake. Good. I did not enjoy the wait.",
+    "C": "You are awake. Good. I did not enjoy the wait."
+   }
+  }
+ },
+ "kr_lantern_event_death_wake_2": {
+  "verdict": "agreed",
+  "text": "Back on your feet. Let us try that part again, differently.",
+  "votes": {
+   "kr_lantern_event_death_wake_2": {
+    "A": "Up you get. I kept your place.",
+    "B": "Back on your feet. Let us try that part again, differently.",
+    "C": "Back on your feet. Let us try that part again, differently."
+   }
+  }
+ },
+ "kr_lantern_manifest_skipped": {
+  "verdict": "agreed",
+  "text": "This door carries the ship's orders, in my makers' hand: replant your world, and clear it first.",
+  "votes": {
+   "kr_lantern_manifest_skipped": {
+    "A": "This door carries the ship's orders, in my makers' hand: replant your world, and clear it first.",
+    "B": "This door carries the ship's orders, in my makers' hand: replant your world, and clear it first.",
+    "C": "This door carries the ship's orders, in my makers' hand: replant your world, and clear it first."
+   }
+  }
+ },
+ "kr_lantern_event_fallow_first": {
+  "verdict": "agreed",
+  "text": "Summer. This deck has never had one, and it seems to know exactly what to do.",
+  "votes": {
+   "kr_lantern_event_fallow_first": {
+    "A": "Summer. This deck has never had one, and it seems to know exactly what to do.",
+    "B": "Summer. This deck has never had one, and it seems to know exactly what to do.",
+    "C": "Summer, at last. Spring had been waiting a very long time to hand it over."
+   }
+  }
+ },
+ "kr_lantern_event_fallow_last": {
+  "verdict": "agreed",
+  "text": "Snow on the stubble. It does not settle yet. Give it a year; it has those now.",
+  "votes": {
+   "kr_lantern_event_fallow_last": {
+    "A": "Snow on the stubble. It does not settle yet. Give it a year; it has those now.",
+    "B": "Snow on the stubble. It does not settle yet. Give it a year; it has those now.",
+    "C": "Snow on the stubble. It does not settle yet. Give it a year; it has those now."
+   }
+  }
+ },
+ "kr_lantern_event_gardeners_neutral": {
+  "verdict": "agreed",
+  "text": "It walked past us. We are not on its list any more.",
+  "votes": {
+   "kr_lantern_event_gardeners_neutral": {
+    "A": "It walked past us. We are not on its list any more.",
+    "B": "It walked past us. We are not on its list any more.",
+    "C": "It walked past us. We are not on its list any more."
+   }
+  }
+ },
+ "twin.known": {
+  "verdict": "agreed",
+  "agreed": [
+   "[event.gardeners_neutral] It walked straight past us. On Hesper, nothing ever did us that kindness.",
+   "[directive.leaks] Last leak plugged. The hull is whole. I never once got to say that about anything on Hesper."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "[event.threeway_first] On Hesper, everything wanted us. Here they want each other first. I find that a relief.": 1
+  },
+  "votes": {
+   "kr_lantern_twin_known_1": {
+    "A": "[directive.leaks] Last leak plugged. The hull is whole. I never once got to say that about anything on Hesper.",
+    "B": "[event.threeway_first] On Hesper, everything wanted us. Here they want each other first. I find that a relief.",
+    "C": "[directive.leaks] Last leak plugged. The hull is whole. I never once got to say that about anything on Hesper."
+   },
+   "kr_lantern_twin_known_2": {
+    "A": "[event.gardeners_neutral] It walked straight past us. On Hesper, nothing ever did us that kindness.",
+    "B": "[event.gardeners_neutral] It walked straight past us. On Hesper, nothing ever did us that kindness.",
+    "C": "[event.gardeners_neutral] It walked straight past us. On Hesper, nothing ever did us that kindness."
+   }
+  }
+ },
+ "kr_lantern_place_limb": {
+  "verdict": "agreed",
+  "text": "The ice simply ends here, and the stars go on beneath it. I have never seen my makers' work from outside.",
+  "votes": {
+   "kr_lantern_place_limb": {
+    "A": "The ice simply ends here, and the stars go on beneath it. I have never seen my makers' work from outside.",
+    "B": "From here it makes a convincing moon. It is the ship's own air, frozen onto the hull.",
+    "C": "The ice simply ends here, and the stars go on beneath it. I have never seen my makers' work from outside."
+   }
+  }
+ },
+ "kr_lantern_place_glass": {
+  "verdict": "agreed",
+  "text": "The valley is still down there. I keep checking.",
+  "votes": {
+   "kr_lantern_place_glass": {
+    "A": "The valley is still down there. I keep checking.",
+    "B": "The valley is still down there. I keep checking.",
+    "C": "The valley is still down there. I keep checking."
+   }
+  }
+ },
+ "kr_lantern_place_lift": {
+  "verdict": "agreed",
+  "text": "The frost is turning to moss. Somewhere below us, it is warm.",
+  "votes": {
+   "kr_lantern_place_lift": {
+    "A": "The frost is turning to moss. Somewhere below us, it is warm.",
+    "B": "The frost is turning to moss. Somewhere below us, it is warm.",
+    "C": "The frost is turning to moss. Somewhere below us, it is warm."
+   }
+  }
+ },
+ "kr_lantern_place_tree": {
+  "verdict": "agreed",
+  "text": "The First Tree. I have seen smaller hills.",
+  "votes": {
+   "kr_lantern_place_tree": {
+    "A": "The First Tree. I have seen smaller hills.",
+    "B": "The First Tree. I have seen smaller hills.",
+    "C": "The First Tree. I have seen smaller hills."
+   }
+  }
+ },
+ "kr_lantern_place_fall": {
+  "verdict": "agreed",
+  "text": "Snow, through a broken sky panel. This deck's only winter.",
+  "votes": {
+   "kr_lantern_place_fall": {
+    "A": "Snow, through a broken sky panel. This deck's only winter.",
+    "B": "Snow, through a broken sky panel. This deck's only winter.",
+    "C": "Snow, through a broken sky panel. This deck's only winter."
+   }
+  }
+ },
+ "kr_lantern_place_season_lock": {
+  "verdict": "agreed",
+  "text": "Spring on one side, autumn on the other. We are about to skip summer.",
+  "votes": {
+   "kr_lantern_place_season_lock": {
+    "A": "Spring on one side, autumn on the other. We are about to skip summer.",
+    "B": "Spring on one side, autumn on the other. We are about to skip summer.",
+    "C": "Spring on one side, autumn on the other. We are about to skip summer."
+   }
+  }
+ },
+ "kr_lantern_place_swath": {
+  "verdict": "agreed",
+  "text": "It mowed one row and stopped, and has stood here since. I know something about that.",
+  "votes": {
+   "kr_lantern_place_swath": {
+    "A": "One mown path, straight as a rule, and not a stalk cut either side of it.",
+    "B": "It mowed one row and stopped, and has stood here since. I know something about that.",
+    "C": "It mowed one row and stopped, and has stood here since. I know something about that."
+   }
+  }
+ },
+ "kr_lantern_place_midden": {
+  "verdict": "agreed",
+  "text": "The smell is the ship's own. Even a garden this tidy has a back corner.",
+  "votes": {
+   "kr_lantern_place_midden": {
+    "A": "The smell is the ship's own. Even a garden this tidy has a back corner.",
+    "B": "The Midden. It smells, I am told. I have no way to check, and I am grateful.",
+    "C": "The smell is the ship's own. Even a garden this tidy has a back corner."
+   }
+  }
+ },
+ "kr_ship_specimen": {
+  "verdict": "agreed",
+  "text": "Specimen out of its bed.",
+  "votes": {
+   "kr_ship_specimen": {
+    "A": "Specimen out of its bed.",
+    "B": "Specimen out of its bed.",
+    "C": "Specimen out of its bed."
+   }
+  }
+ },
+ "kr_ship_reader": {
+  "verdict": "agreed",
+  "text": "Unscheduled reader.",
+  "votes": {
+   "kr_ship_reader": {
+    "A": "Unscheduled reader.",
+    "B": "Unscheduled reader.",
+    "C": "Unscheduled reader."
+   }
+  }
+ },
+ "kr_ship_overdue": {
+  "verdict": "agreed",
+  "text": "This bed is overdue.",
+  "votes": {
+   "kr_ship_overdue": {
+    "A": "This bed is overdue.",
+    "B": "This bed is overdue.",
+    "C": "This bed is overdue."
+   }
+  }
+ },
+ "kr_ship_clearing": {
+  "verdict": "agreed",
+  "text": "Clearing.",
+  "votes": {
+   "kr_ship_clearing": {
+    "A": "Clearing.",
+    "B": "Clearing.",
+    "C": "Clearing."
+   }
+  }
+ },
+ "kr_ship_start": {
+  "verdict": "agreed",
+  "text": "Unscheduled start.",
+  "votes": {
+   "kr_ship_start": {
+    "A": "Unscheduled start.",
+    "B": "Unscheduled start.",
+    "C": "Unscheduled start."
+   }
+  }
+ },
+ "kr_ship_d03_1": {
+  "verdict": "agreed",
+  "text": "Web removal in progress.",
+  "votes": {
+   "kr_ship_d03_1": {
+    "A": "Web removal in progress.",
+    "B": "Pest control in progress.",
+    "C": "Web removal in progress."
+   }
+  }
+ },
+ "kr_ship_d08_1": {
+  "verdict": "agreed",
+  "text": "Tillage resumed.",
+  "votes": {
+   "kr_ship_d08_1": {
+    "A": "Tillage resumed.",
+    "B": "Tillage resumed.",
+    "C": "Seed drift lowered. Resuming."
+   }
+  }
+ },
+ "kr_ship_d12_1": {
+  "verdict": "agreed",
+  "text": "Hopper crew to the belts.",
+  "votes": {
+   "kr_ship_d12_1": {
+    "A": "Hopper crew to the belts.",
+    "B": "Harvest crew deployed.",
+    "C": "Hopper crew to the belts."
+   }
+  }
+ },
+ "kr_ship_d13_1": {
+  "verdict": "agreed",
+  "text": "Hatch open. Lowering mirrors.",
+  "votes": {
+   "kr_ship_d13_1": {
+    "A": "Hatch open. Lowering mirrors.",
+    "B": "Hatch open. Lowering mirrors.",
+    "C": "Hatch open. Lowering mirrors."
+   }
+  }
+ },
+ "kr_ship_d13_2": {
+  "verdict": "agreed",
+  "text": "Focusing.",
+  "votes": {
+   "kr_ship_d13_2": {
+    "A": "Focusing.",
+    "B": "Focusing.",
+    "C": "Focusing."
+   }
+  }
+ },
+ "kr_ship_d14_3": {
+  "verdict": "agreed",
+  "text": "Ground preparation.",
+  "votes": {
+   "kr_ship_d14_3": {
+    "A": "Ground preparation.",
+    "B": "Ground preparation.",
+    "C": "Ground preparation."
+   }
+  }
+ },
+ "kr_ship_f_2": {
+  "verdict": "agreed",
+  "text": "Hedge maintenance: resuming.",
+  "votes": {
+   "kr_ship_f_2": {
+    "A": "Hedge maintenance: resuming.",
+    "B": "Hedge maintenance: resuming.",
+    "C": "This hedge is overgrown."
+   }
+  }
+ },
+ "kr_ship_l_1": {
+  "verdict": "agreed",
+  "text": "Field bays open. Harrowing.",
+  "votes": {
+   "kr_ship_l_1": {
+    "A": "Field bays open. Harrowing.",
+    "B": "Field bays open. Harrowing.",
+    "C": "Field bays open. Harrowing."
+   }
+  }
+ },
+ "kr_ship_sweep_a": {
+  "verdict": "agreed",
+  "text": "Pruning round begins.",
+  "votes": {
+   "kr_ship_sweep_a": {
+    "A": "Pruning sweep: commencing.",
+    "B": "Pruning round begins.",
+    "C": "Pruning round begins."
+   }
+  }
+ },
+ "kr_ship_sweep_b": {
+  "verdict": "agreed",
+  "text": "Beds under review.",
+  "votes": {
+   "kr_ship_sweep_b": {
+    "A": "Beds under review.",
+    "B": "Beds under review.",
+    "C": "Beds under review."
+   }
+  }
+ },
+ "kr_ship_decant": {
+  "verdict": "agreed",
+  "text": "Decanting new stock.",
+  "votes": {
+   "kr_ship_decant": {
+    "A": "Decanting new stock.",
+    "B": "Decanting new stock.",
+    "C": "Decanting new stock."
+   }
+  }
+ },
+ "kr_ship_season_lock": {
+  "verdict": "agreed",
+  "text": "Season Lock open.",
+  "votes": {
+   "kr_ship_season_lock": {
+    "A": "Season Lock open.",
+    "B": "Season Lock open.",
+    "C": "Season Lock open."
+   }
+  }
+ },
+ "kr_ship_lift": {
+  "verdict": "agreed",
+  "text": "Lift to the beds.",
+  "votes": {
+   "kr_ship_lift": {
+    "A": "Lift to the beds.",
+    "B": "Lift to the beds.",
+    "C": "Lift to the beds."
+   }
+  }
+ },
+ "kr_ship_flare": {
+  "verdict": "agreed",
+  "text": "Flare. Shade the seedlings.",
+  "votes": {
+   "kr_ship_flare": {
+    "A": "Flare. Shade the seedlings.",
+    "B": "Flare. Shade the seedlings.",
+    "C": "Flare. Shade the seedlings."
+   }
+  }
+ },
+ "kr_ship_helm": {
+  "verdict": "agreed",
+  "text": "Helm: awaiting instructions.",
+  "votes": {
+   "kr_ship_helm": {
+    "A": "Helm: awaiting instructions.",
+    "B": "Helm: awaiting instructions.",
+    "C": "Unscheduled gardener."
+   }
+  }
+ }
+}

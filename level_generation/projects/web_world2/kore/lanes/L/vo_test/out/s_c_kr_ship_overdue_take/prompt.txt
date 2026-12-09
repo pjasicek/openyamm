@@ -1,0 +1,11 @@
+This bed is overdue.
+
+kind: tts
+loop: false
+variants: 2
+model: eleven_multilingual_v2
+voice_id: pqHfZKP75CvOlQylNhV4
+voice_settings:
+  stability: 0.75
+  similarity_boost: 0.8
+line: 'The ship: This bed is overdue.'

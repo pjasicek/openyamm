@@ -1,0 +1,12 @@
+format: 0
+mist:
+  layer:
+    color_rgb: [124, 99, 148]
+    base_height: 340
+    falloff_height: 320
+    visibility: 5800
+    max_opacity: 0.39
+    noise: 0.44
+    noise_size: 1550
+    drift: [13, 5]
+sky_theme: hesper

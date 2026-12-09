@@ -1,0 +1,12 @@
+derived: t_kr_lantern_arrival_known_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what
+  to make of that.

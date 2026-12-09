@@ -1,0 +1,31 @@
+# Lane W, tasks 0.1 and 0.7: a game started with Kore loads a Kore map. kr_p1.odm (lane O's proof field) loads with
+# Kore's package (its terrain grounds, sky and weather entries), holds its hour (W-1: worlds/kore/rendering/weather/
+# weather.yml `hold_time: 08:30`, written by build.py from world/source/maps.yml) while the clock runs, the Lantern
+# joins (kore_common.lua's arrival), and Fleet Foot's picture is Kore's own copy (icons_x2/sba10a.png in the package).
+# Run on the root that mounts Kore (output/kore/root until the package moves; then with --mount-world kore).
+id: kore.w0_kore_map_load
+title: A game started on a Kore map loads it, holds its hour and brings the Lantern
+world: kore
+mode: faithful
+tags: [kore]
+steps:
+  - new_game_flow:
+      start_map: kr_p1.odm
+      party:
+        members:
+          - {name: Gardener, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 4}
+  - assert: {map: kr_p1.odm, shown_hour: 8}
+  - console: {line: "time set 20:30"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {game_hour: 20, shown_hour: 8}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(HasFollowerNpc(KoreData.lantern.npc), "the Lantern joins on a Kore map")
+        assert(IsQBitSet(QBit(KoreData.qbits.arrived)), "the first landing is marked")
+        local found = false
+        for _, line in ipairs(evt.VoiceLinesStarted()) do
+          if line.text == KoreData.lines["voice.arrival_new"].choices[1].parts[1].text then found = true end
+        end
+        assert(found, "the Lantern's first line is spoken")

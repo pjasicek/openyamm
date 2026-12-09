@@ -1,0 +1,35 @@
+{
+  "prompt": "use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Prismatic Helmet: a gilded helmet with lilac-white faceted quartz plates edged in gold, a gold face grille, a tall plume of crimson and ivory feathers sweeping back from the crest, a red ribbon.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure green #00FF00: every leather part (straps, padding, hide, suede) and fur\n  - pure blue #0000FF: every cloth part (tabards, quilting, linings, cords, ribbons) and hair\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Prismatic Helmet: a gilded helmet with lilac-white faceted quartz plates edged in gold, a gold face grille, a tall plume of crimson and ivory feathers sweeping back from the crest, a red ribbon\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent. Input 1 is the exact guide canvas to edit. Input 2 is the design reference. Input 3 is the colour reference. Plume feather vanes use blue in the mask as hair. Every mask region matches its painted material directly above.\nCorrection: use the guide as a locked stencil. Preserve all margins and the polygonal tips of feathers, cheek plates and flared neck. Do not shift or rescale independently. Copy the guide alpha exactly. The lower-half silhouettes must register identically to the upper half. Mask any visible brown leather padding GREEN, and every gemstone opaque black. Use perfectly crisp opaque flat spot colours to edges with no stray pixels.",
+  "inputs": [
+    {
+      "file": "to",
+      "sha256": "Failed"
+    },
+    {
+      "file": "to",
+      "sha256": "Failed"
+    },
+    {
+      "file": "to",
+      "sha256": "Failed"
+    },
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "5015e3e89cc095ae6140dabf5e1b841eab7d7bee39dd1ce35ea9b367d10b7e06"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "692fdd08fe67fce028a82925bb1a0743df52c68490f55b83519bc3902e5f4243"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "2335d956208400af369f91e50b8c9c837ee1ecaeeeaac1f07b40c9444a850892"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579a-0e3d-7ab1-8c57-e836aa06a9ee/exec-b575e213-d3d7-4037-83cf-d13e810d5e36.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

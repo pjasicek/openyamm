@@ -1,0 +1,2 @@
+#	Note	Rep affects guards	Rep affects shops	Rep affects NPC	Tell prof news	NPC Followers	Saturation	Softness	Death movie	Specific water	Death map 1	X	Y	Z	Dir	Death map 2	X	Y	Z	Dir	Skies (from clear to storm, divided by ",")	Loading pics
+8	Hesper						1	1	7losegame		hex_reach.odm	-5120	-4096	640	0	hex_reach.odm	-5120	-4096	640	0	sky12

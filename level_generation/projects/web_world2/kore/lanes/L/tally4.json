@@ -1,0 +1,13 @@
+{
+ "hh_lantern_gate_home": {
+  "verdict": "agreed",
+  "text": "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch.",
+  "votes": {
+   "hh_lantern_gate_home": {
+    "A": "The gate ring opens on your own world. It asks nothing of you, only where.",
+    "B": "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch.",
+    "C": "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."
+   }
+  }
+ }
+}

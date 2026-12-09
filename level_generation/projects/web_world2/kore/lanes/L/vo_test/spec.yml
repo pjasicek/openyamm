@@ -1,0 +1,111 @@
+# Lane L, task L0.4: wave 0's voice tests (read by tools/voice_test.py, which writes jobs.yml beside this file).
+# budget: the stint's cap set by the orchestrator (2,000 ElevenLabs credits, 2026-12-05). The tool checks it at the
+# docs rate (a credit a character), above what TTS is charged, so what is charged stays under it as well.
+budget: 2000
+takes: 2
+
+# The ship's second voice (lanes/L.md 6.3; PLAN.md section 12, G0): three premade voices of different register,
+# none like the Lantern's River (neutral, calm, American). Each reads the ship's five baseline lines. The ship is
+# calm, administrative, horticultural; it never jokes or threatens. The user picks at G0.
+ship:
+  model: eleven_multilingual_v2
+  settings: {stability: 0.75, similarity_boost: 0.8}
+  candidates:
+    - id: a
+      name: Daniel
+      voice_id: onwK4e9ZLuTAKqWW03F9
+      register: A steady, formal broadcaster (male, middle-aged, British). The station announcer reading a schedule.
+    - id: b
+      name: Alice
+      voice_id: Xb7hH8MSUJpSbSDYk0k2
+      register: A clear, professional educator (female, middle-aged, British). The records office, clinical and precise.
+    - id: c
+      name: Bill
+      voice_id: pqHfZKP75CvOlQylNhV4
+      register: A mild, crisp, old voice (male, old, American). The head gardener reading his ledger aloud.
+  lines: [kr_ship_specimen, kr_ship_reader, kr_ship_overdue, kr_ship_clearing, kr_ship_start]
+
+# Round one's lines across the kinds, in the Lantern's voice and treatment, each beside a Hesper clip of the same
+# kind. Chosen from draft_A/B/C.md once they are in; one carries the G0 check that her voice carries over.
+lantern:
+  - sound: kr_lantern_arrival_known
+    key: voice.arrival_known
+    kind: An arrival (the party met her on Hesper)
+    writer: A and C (the baseline kept)
+    text: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+    note: Polite and level; a beat before "I am not sure".
+    compare: hh_lantern_arrival
+    carry: true
+    why: The G0 check that her voice carries over; two writers kept the baseline words.
+  - sound: kr_lantern_no_flight
+    key: voice.no_flight
+    kind: A teaching line at the Dock (the corrected words)
+    writer: B
+    text: "Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs."
+    note: Matter-of-fact; no smile.
+    compare: hh_lantern_vharakesh
+    why: The fact first; neither "ship" nor "deck" before Look Down (PLAN.md 10.17).
+  - sound: kr_lantern_enter_d01
+    key: enter.d01
+    kind: A dungeon entered
+    writer: B
+    text: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+    note: Low; "I doubt" deadpan.
+    compare: hh_lantern_enter_d09
+    why: Adds a view the arrival text lacks; the joke is on the ship.
+  - sound: kr_lantern_glass
+    key: directive.glass
+    kind: A holotype dead (a Directive)
+    writer: A, B and C (the baseline kept)
+    text: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+    note: Quiet, respectful.
+    compare: hh_lantern_custodian
+    why: Weight, no joke; all three writers kept it.
+  - sound: kr_lantern_drop_after
+    key: voice.drop_after
+    kind: After the first ceiling drop (teaching, after the fact)
+    writer: B
+    text: They were behind the lit frames in the ceiling. I was watching the floor, as you were. Lit frames, then.
+    note: Rueful; a beat before "Lit frames, then."
+    compare: hh_lantern_swollen
+    why: The surprise she shared; the tell named once, after it.
+  - sound: kr_lantern_pool_drop_sprung_1
+    key: pool.drop.sprung
+    kind: A ceiling drop, as it springs (a pool, 40 characters at most)
+    writer: B
+    text: The roof had passengers.
+    note: Quick, dry.
+    compare: hh_lantern_pod_first
+    why: Said while it happens; explains nothing.
+  - sound: kr_lantern_pool_burst_after_1
+    key: pool.burst.after
+    kind: After a wall burst (a pool)
+    writer: C
+    text: So that is where the extra ones are kept.
+    note: Flat realisation.
+    compare: hh_lantern_tyrant
+    why: Fits a wall, a pane, wax or a silo.
+  - sound: kr_lantern_surprise_f_2
+    key: surprise.F-2
+    kind: A starred surprise, after (the hedge bursts)
+    writer: B
+    text: So that was the snipping. I had taken it for weather.
+    note: Rueful, light.
+    compare: hh_lantern_matriarch
+    why: She was caught too; the shears were the tell all along.
+  - sound: kr_lantern_event_flour_lit
+    key: event.flour_lit
+    kind: Something the party did (the one dig a stage)
+    writer: B
+    text: I will assume you meant that.
+    note: Deadpan, slow.
+    compare: hh_lantern_relay
+    why: Calls back her entry line ("unless you mean it") at the party's expense, once.
+  - sound: kr_lantern_year
+    key: directive.year
+    kind: The ending (weight, no joke)
+    writer: A
+    text: Planting cancelled. The ship lies fallow. Nobody was left to tell it, so I have.
+    note: The slowest line; a long pause after "fallow"; the last clause soft.
+    compare: hh_lantern_brood
+    why: The finale; it answers the manifest's "nobody was left to tell it". B and C end on "your world will never know".

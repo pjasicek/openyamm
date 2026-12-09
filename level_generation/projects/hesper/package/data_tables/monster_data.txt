@@ -1,0 +1,12 @@
+Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 2			    Spell Attack		    Spell Attack 2		Resistances										Misc
+#	Name	Picture	LVL	 HP 	AC	 EXP 	Treasure	Blood	Fly	Move	AI Type	Hst	Spd	Rec	Pref	Bonus	Type	Damage	Miss	Att%	Type	Damage	Miss	Use%	Spl,Mas,Skil	Use%	Spl,Mas,Skil	Fire	Air	Water	Earth	Mind	Spirit	Body	Light	Dark	Phys	Special
+10065	Ward Turret	hes_ward_turret	100	1600	110	12000	0	1	N	Stationary	Normal	0	0	55	0	0	Ener	20D5+20	Ener	0	0	0	0	0	0	0	0	30	0	30	30	Imm	Imm	Imm	30	30	30	0
+10050	Seeker Drone	hes_drone A	90	1080	100	9000	5%6D50+LH1	0	Y	Long	Aggress	4	420	40	0	0	Ener	16D5+20	Ener	0	0	0	0	0	0	0	0	30	0	30	30	Imm	Imm	Imm	30	30	30	0
+10051	Hunter Drone	hes_drone B	105	1320	105	12500	8%8D50+LH2	0	Y	Long	Aggress	4	440	40	0	0	Ener	18D5+20	Ener	0	0	0	0	0	0	0	0	30	0	30	30	Imm	Imm	Imm	30	30	30	0
+10010	Trooper	hes_trooper A	100	1300	70	16000	10%15D50+LH1	1	N	Med	Normal	4	250	50	0	0	Ener	6D8+20	Ener	30	Phys	3D10+15	0	0	0	0	0	Imm	30	30	30	Imm	30	30	30	30	10	0
+10001	Drudge Brute	hes_drudge B	85	1100	85	13600	8%10D50+LH2	1	N	Med	Suicidal	4	250	50	0	Disease2	Phys	6D10+32	0	0	0	0	0	0	0	0	0	Imm	20	20	20	Imm	25	20	20	20	40	0
+10002	Drudge Hulk	hes_drudge C	100	1500	70	17000	10%12D50+LH3	1	N	Med	Suicidal	4	250	50	0	Disease3	Phys	5D10+30	0	0	0	0	0	0	0	0	0	Imm	20	20	20	Imm	25	20	20	20	0	0
+10000	Drudge	hes_drudge A	70	800	50	10500	5%8D50+LH1	1	N	Med	Suicidal	4	250	50	0	Disease2	Phys	3D10+20	0	0	0	0	0	0	0	0	0	Imm	20	20	20	Imm	25	20	20	20	0	0
+10011	Veteran Trooper	hes_trooper B	115	1600	80	19000	12%18D50+LH2	1	N	Med	Normal	4	250	50	0	0	Ener	7D8+25	Ener	30	Phys	4D10+15	0	0	0	0	0	Imm	30	30	30	Imm	30	30	30	30	10	0
+10052	Reaver Drone	hes_drone C	125	1600	115	17000	10%10D50+LH3	0	Y	Long	Aggress	4	460	35	0	0	Ener	20D5+22	Ener	0	0	0	0	0	0	0	0	30	0	30	30	Imm	Imm	Imm	30	30	30	0
+10012	Spire Guard	hes_trooper C	135	2000	90	23000	15%20D50+LH3	1	N	Med	Normal	4	250	50	0	0	Ener	8D8+30	Ener	30	Phys	5D10+20	0	0	0	0	0	Imm	30	30	30	Imm	30	30	30	30	10	0

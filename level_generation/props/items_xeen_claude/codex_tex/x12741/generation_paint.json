@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png in place as a locked pixel stencil. Output one transparent 1536x2048 (3:4) PNG with three columns and four rows of 512px square cells. Preserve the exact alpha, all holes, every edge and all poses, scales and object positions of the gray orthographic renders. No resizing to fill whitespace. Rows 1-2 show FRONT, BACK, LEFT / RIGHT, TOP, empty. Recolor only gray pixels with unlit base color matching design_reference.png (approved details and materials) and icon_x8.png (palette, ignore magenta background). Scout's Belt: dark green leather with engraved star motifs, silver buckle, small pouch, hanging compass. Fit engravings, scrollwork, facets and swirls to existing geometry in each view. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, sparkles, ground, outlines or text. Rows 3-4 are the exact same five silhouettes in the same sequence, but material ID masks. Hard flat solid #FF0000 for all metals including buckle, compass metal and rivets; #00FF00 for all leather and fur; #0000FF for cloth, cords, ribbons and hair; #000000 for gemstones, glass, enamel, pearls or liquid seen through glass. Every inside pixel exactly one of these four RGB values. Absolutely no shading, texture, outlines or antialiased color blends inside masks. Preserve transparent gaps. Column 3 of rows 2 and 4 fully transparent.\nCorrection: lock transparency to the first input stencil for both halves, including full transparency between the five lower views and inside the top ring. Lower-half green is a solid fill clipped to the leather shapes, never a mist, halo, glow or background. Remove all engraved ornament from the material mask. Use simple solid regions with perfectly uniform RGB values.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "942c64555f23ac5be866936b2368b6d3bd8b1deb84e447cdeb49d87794595530"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "ad34ee69265e0ed4a4b976575ce6741b071f925c073a29d26c6a2d0f35806bf3"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "ad34e8ef51947e38225fdddb06a77a66758fb22f23f08a8dc90d4b812fb16e97"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a9-aa86-72b1-8214-e1821a6ce650/exec-1de4b7c5-df6a-4de9-8d45-6b48b5236158.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

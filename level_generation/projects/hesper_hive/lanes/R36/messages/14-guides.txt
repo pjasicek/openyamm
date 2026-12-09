@@ -1,0 +1,12 @@
+Guides: one OpenYAMM Guide for every world, MM6-MM8 monster portraits and arrival views, Hesper's Ancient Gate
+
+- tools/oy_guide: the OpenYAMM Guide, one site with a book per game (MM6, MM7, MM8, MM9, Xeen, Hesper) and MAW, at
+  https://jasicek.net/openyamm/guide/ (build.py, deploy.sh, PLAN.md, web/). The MM9, Xeen and MAW guides' old
+  addresses redirect there; their deploy.sh publish the whole guide.
+- tools/mm678_site: capture_monsters.py (bestiary portraits in each continent's Arena pit) and capture_shots.py (map
+  arrival views), site_config.yml's exclusions.
+- tools/hesper_site: capture_shots.py shoots the Ancient Gate behind Kreegfall's arrival; the pages, FAQ and story
+  quote the Lantern's spoken lines and D05's two pyres; tools/xeen_site: the story follows the fifth archive's
+  wording.
+
+Changelog: none

@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: the ground of Kore's two decks, a garden under a built sky planted by machines and left feral for a thousand years: flower meadow and clover lawn, orchard grass, loam rows, river gravel, old alloy flagstones, golden stubble fields and autumn leaf litter, in natural restrained colours under soft daylight.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. rich dark compost ground seen straight from above, as ground for a game terrain: crumbly near-black and umber humus mixed with rotting leaves in russet and brown, bits of straw, small twigs and husks, a few pale threads of mould, damp darker patches, spread evenly with nothing centred. Deep restrained earth colours, no steam, no puddles, no mushrooms, no bones.

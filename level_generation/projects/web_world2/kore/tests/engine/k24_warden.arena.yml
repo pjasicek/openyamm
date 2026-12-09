@@ -1,0 +1,12 @@
+# Lane E, K-24: the Hatch Warden (12109, a stationary ranged turret with tactics traverse 90) on kr_d01, its map actors
+# kept (actors 9 and 10 are the Wardens), the party where lane C's turn-based check stood. Decisions traced.
+name: kore_k24_warden
+world: kore
+map: kr_d01.blv
+clear_actors: false
+party:
+  position: [4600, -1000, 0]
+  yaw_degrees: 122
+  invulnerable: true
+trace: true
+monsters: []

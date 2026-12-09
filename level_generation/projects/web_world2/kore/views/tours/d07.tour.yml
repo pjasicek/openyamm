@@ -1,0 +1,28 @@
+# Kore intended views for D07 The Aviary: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d07
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d07_v1_wire_gate
+  position:
+  - -2944
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.2618
+- name: d07_v2_hanging_gardens
+  position:
+  - -2176
+  - -512
+  - 1024
+  yaw: 0.6981
+  pitch: 0.1396
+- name: d07_v3_nest
+  position:
+  - -1280
+  - -256
+  - 2304
+  yaw: 0.1745
+  pitch: 0.2443

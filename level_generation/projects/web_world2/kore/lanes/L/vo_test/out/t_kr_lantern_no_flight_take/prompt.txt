@@ -1,0 +1,12 @@
+Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.
+
+kind: tts
+loop: false
+variants: 2
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out
+  as Fleet Foot: fast legs.'

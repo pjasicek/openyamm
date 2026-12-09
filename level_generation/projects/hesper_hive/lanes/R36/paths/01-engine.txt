@@ -1,0 +1,45 @@
+devdocs/maw/DEVIATIONS.md	whole
+game/app/GameApplication.cpp	hunks of engine
+game/data/GameDataLoader.cpp	whole
+game/data/GameDataLoader.h	whole
+game/gameplay/GameplayScreenController.cpp	whole
+game/gameplay/GameplayScreenController.h	whole
+game/indoor/IndoorGameView.cpp	whole
+game/indoor/IndoorMovementController.cpp	whole
+game/indoor/IndoorWorldRuntime.cpp	hunks of engine
+game/outdoor/OutdoorGameView.cpp	whole
+game/outdoor/OutdoorInteractionController.cpp	whole
+game/outdoor/OutdoorMovementController.cpp	whole
+game/outdoor/OutdoorTerrainMaterials.cpp	whole
+game/render/WaterMath.h	whole
+game/render/WaterRenderer.cpp	whole
+game/render/WaterRenderer.h	whole
+game/rules/MonsterRules.cpp	whole
+game/rules/MonsterRules.h	whole
+game/rules/SpellRules.h	whole
+game/rules/maw/MawMonsterRules.cpp	whole
+game/rules/maw/MawMonsterRules.h	whole
+game/rules/maw/MawSpellRules.cpp	whole
+game/scenario/ScenarioRunner.cpp	hunks of engine
+game/shaders/fs_water.sc	whole
+game/shaders/water_surface.sh	whole
+game/tables/MergedBaseTables.cpp	whole
+game/tables/MergedBaseTables.h	whole
+game/ui/GameplayHudOverlaySupport.cpp	whole
+game/ui/GameplayHudOverlaySupport.h	whole
+tests/IndoorActorDetectionRuntimeTests.cpp	whole
+tests/IndoorMovementRecoveryTests.cpp	whole
+tests/MawAuditCombatSpellTests.cpp	whole
+tests/MawMonsterItemAuditTests.cpp	whole
+tests/MawMonsterLevelTests.cpp	whole
+tests/MergedBaseTablesTests.cpp	whole
+tests/OutdoorPathfindingBuilderTests.cpp	whole
+tests/WaterRenderingTests.cpp	whole
+tests/scenarios/mm6/fixture_corner_6d06_torch.yml	whole
+tests/scenarios/mm6/outdoor_actor_tree_oute3.yml	whole
+tests/scenarios/xeen/dd06_spirit_lash_reach.yml	whole
+tests/scenarios/xeen/dd25_save_free_in_town.yml	whole
+tests/scenarios/xeen/fixture_corner_dd12_sconce.yml	whole
+tests/scenarios/xeen/fixture_corner_xd12_torch.yml	whole
+tests/scenarios/xeen/outdoor_actor_d2_mushrooms.yml	whole
+tests/scenarios/xeen/outdoor_hidden_face_not_used.yml	whole

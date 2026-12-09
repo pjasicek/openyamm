@@ -1,0 +1,5 @@
+devdocs/WORLD_DECORATION_CONTRIBUTIONS.md
+game/indoor/IndoorBakeSceneExport.cpp
+game/maps/MapAssetLoader.cpp
+game/tables/LiquidTable.cpp
+game/tables/LiquidTable.h

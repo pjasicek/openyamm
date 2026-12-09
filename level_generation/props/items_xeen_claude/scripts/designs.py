@@ -7,7 +7,9 @@ surfaces no view sees. Every design is built in Blender (`geometry: procedural`,
 work/procedural/<design>.glb), except route meshy (lane S's statuettes and dolls: `geometry: meshy_st`, the Meshy Smart
 Topology shape stood up by scripts/stand_meshy.py into the same file). The contributed armour ladder
 (classify.py, `source: armour_contrib`): helms and boots are route meshy with their family's mask classes and budget,
-body armour route relief (`geometry: relief`, scripts/build_relief.py; no paint or bake).
+body armour route relief (`geometry: relief`, scripts/build_relief.py; no paint or bake). The second delivery
+(`source: accessories_contrib`, D-247 Q8) the same way by family: gauntlets (`lay`) and cloaks meshy, shields, belts
+and amulets relief (`relief_template`), rings, Wakazashi and Nunchakas procedural.
 Usage: python3 -I scripts/designs.py"""
 import json
 from pathlib import Path
@@ -32,7 +34,11 @@ FAMILIES = {
     'bottle': (['gem', 'metal', 'horn', 'cloth'], 'gem', 1200, None),
     'key': (['metal'], 'metal', 600, None),
     'misc': (['metal', 'leather', 'cloth', 'horn', 'gem'], 'horn', 2400, None),
+    'cloak': (['cloth', 'metal', 'gem', 'leather'], 'cloth', 3000, None),
+    'nunchakas': (['horn', 'metal', 'cloth', 'gem'], 'horn', 2400, None),
 }
+# Relief templates per family (build_relief.py): the engine's (items_claude build_icon_relief.py TEMPLATES).
+RELIEF_TEMPLATE = {'armor': 'armour', 'shield': 'shields', 'amulet': 'amulets', 'belt': 'misc'}
 WEAPON = (['metal', 'leather', 'cloth', 'horn', 'gem'], 'metal', 2400, None)
 # Route meshy (sculptural, lane S): dolls by default; the statuettes are one material (design_overrides.yml).
 MESHY = (['cloth', 'leather', 'metal', 'horn'], 'cloth', 3000, None)
@@ -48,9 +54,9 @@ def main():
         if entry['route'] not in ('blender', 'meshy', 'relief'):
             continue   # reuse (an engine model) and dropped designs are not built here
         meshy = entry['route'] == 'meshy'
-        armour = entry.get('source') == 'armour_contrib'
+        armour = entry.get('source') in ('armour_contrib', 'accessories_contrib')
         root = REPO if armour else ICON_PROJECT
-        classes, unseen, budget, _ = FAMILIES[entry['family']] if armour else MESHY if meshy else \
+        classes, unseen, budget, _ = FAMILIES.get(entry['family'], WEAPON) if armour else MESHY if meshy else \
             FAMILIES.get(entry['family'], WEAPON)
         record = {
             'title': entry['name'], 'family': entry['family'], 'route': entry['route'], 'items': entry['items'],
@@ -62,11 +68,16 @@ def main():
         }
         if entry['route'] == 'relief':
             record['geometry'] = 'relief'
+            record['relief_template'] = RELIEF_TEMPLATE[entry['family']]
         elif meshy:
             # Smart Topology at about 3,000 triangles; prep reduces only what is well over the budget.
             record.update({'geometry': 'meshy_st', 'tris': budget, 'smooth_angle': 40})
             if armour:
                 record['settle'] = True   # stand_meshy.py: rests on its stable hull face, not Meshy's lowest point
+            if entry['family'] == 'gauntlets':
+                record['lay'] = True      # stand_meshy.py: laid on its back or palm first, then settled
+            elif entry['family'] == 'ring':
+                record.update(lay='flat', settle_limit=60)   # laid on its side (thinnest axis up), then settled
         else:
             # Built to its own budget in build_xeen.py: prep must not reduce it.
             record['geometry'] = 'procedural'

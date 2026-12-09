@@ -56,6 +56,10 @@ evt = {
     end,
     -- Lane K10's meteor clock reads and writes named map variables on load (no strikes in this stub).
     GetMapVar = function(name, default) return (mapVars or {})[name] or default end,
+    -- Lane VO's arrival lines keep saved globals (hh_vo_*); the voice queue takes the spoken lines (Kore lane W).
+    GetGlobalVar = function(name, default) return (globalVars or {})[name] or default end,
+    SetGlobalVar = function(name, value) globalVars = globalVars or {}; globalVars[name] = value end,
+    PlayVoiceLine = function(text) table.insert(said, text) end,
     SetMapVar = function(name, value) mapVars = mapVars or {}; mapVars[name] = value end,
     RandomBetween = function(low) return low end,
     GetPartyPosition = function() return 0, 0, 0 end,
@@ -68,6 +72,8 @@ evt = {
     end,
 }
 
+-- The shared Lantern library (Kore lane W, K-22), installed as world_common.lua and loaded before hesper_common.lua.
+dofile(root .. "/../web_world2/shared/web_guide.lua")
 dofile(common .. "hesper_common.lua")
 dofile(common .. "hesper_data.lua")
 

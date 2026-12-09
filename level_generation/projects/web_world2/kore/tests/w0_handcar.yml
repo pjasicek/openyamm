@@ -1,0 +1,61 @@
+# Lane W, task 0.5 (progression.md 4.2): on kr_w0.blv a halt is lit by walking up to it (the deck clock asks
+# Kore.partyNear, 768 of its platform); with one lit halt the handcar says so; with two, its box's button moves the
+# party to the other platform at once and ten game minutes pass. The lit halts hold through a save, a load and a
+# refill. The box is stood in for (its buttons are the event's continueStep).
+id: kore.w0_handcar
+title: "Kore handcars: halts lit by walking up, the ride between them, across a save, a load and a refill"
+world: kore
+mode: faithful
+tags: [kore, w0]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - set_pose: {map: kr_w0.blv, x: 1100, y: 800, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2.5}
+  - lua_event:
+      world_common: true
+      source: |
+        AskChoiceWithAnswerSteps = function() error("no box with one lit halt") end
+        assert(IsQBitSet(QBit(121131)), "the Terrace halt is lit by walking up")
+        assert(not IsQBitSet(QBit(121132)), "the Glasshouse halt is not")
+        assert(evt.GetGlobalVar("kr_said_voice.halt_first", 0) == 1, "the Lantern explains at the first halt")
+        assert(not Kore.handcar(1, 4, nil), "one lit halt: the handcar says so")
+        evt.SetMapVar("kr_w0_marker", 1)
+  - set_pose: {map: kr_w0.blv, x: 1100, y: -800, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2.5}
+  - save_game: {name: w0_handcar}
+  - load_game: {name: w0_handcar}
+  - advance_runtime: {seconds: 1}
+  # A refill: away to another Kore map past the 672 days, and back.
+  - set_pose: {map: kr_p0.blv, x: -512, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - advance_game_time: {days: 673}
+  - set_pose: {map: kr_w0.blv, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        local asked = nil
+        AskChoiceWithAnswerSteps = function(eventId, fallback, text, choices) asked = choices end
+        assert(evt.GetMapVar("kr_w0_marker", 0) == 0, "the map refilled (its variables reset)")
+        assert(IsQBitSet(QBit(121131)) and IsQBitSet(QBit(121132)), "both halts stay lit")
+        assert(Kore.handcar(1, 4, nil) and asked ~= nil and #asked == 1 and asked[1].Step == 2,
+               "the box offers the other lit halt")
+        evt.SetGlobalVar("kr_test_minutes", evt.CurrentGameMinutes())
+  # The real path: the handcar's event opens its box, and the button runs the event again with its step.
+  - play_lua:
+      source: |
+        click(4)
+        wait(0.5)
+  - select_topic: {match_label: "Glasshouse halt"}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetPartyPosition()
+        assert(math.abs(x - 1280) < 64 and math.abs(y + 896) < 64, "on the Glasshouse platform: " .. x .. ", " .. y)
+        assert(evt.CurrentGameMinutes() - evt.GetGlobalVar("kr_test_minutes", 0) >= 10, "the ride takes ten minutes")

@@ -1,0 +1,32 @@
+# W-1 (Kore, lane E): an outdoor map's held hour. oute3.odm holds 08:30 (the test mount's weather.yml) until QBit
+# 121060: the clock passes midnight and noon while the map shows the morning, Sunray (a daylight spell) is cast at the
+# clock's 02:00, and the QBit gives the map the clock's own hour again (at its night Sunray fails).
+#   level_generation/projects/web_world2/kore/tests/engine/run_engine_scenarios.sh [game] held_hour_outdoor
+id: kore_engine.held_hour_outdoor
+title: "W-1: an outdoor map's held hour keeps its sky and Sunray's daylight while the clock runs"
+world: mm6
+mode: faithful
+tags: [kore, engine, weather]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert: {map: oute3.odm, shown_hour: 8}
+  # New Sorpigal's square; each Sunray target stands 500 east, within reach.
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  # Past midnight: the clock's 02:30 (half past, clear of the clock's float rounding), the map's 08:30.
+  - console: {line: "time set 02:30"}
+  - assert: {game_hour: 2, shown_hour: 8}
+  - spawn_actor: {monster_id: 258, x: -9228, y: -11319, z: 160}
+  - cast_spell: {member_index: 0, spell_id: 87, skill: 10, mastery: 4, actor_index: last, expect_status: succeeded}
+  # Past noon: still the morning.
+  - advance_game_time: {hours: 12}
+  - assert: {game_hour: 14, shown_hour: 8}
+  # The year turns: the clock's own hour, and at its night Sunray fails.
+  - lua_event: {source: "SetQBit(QBit(121060))"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {qbit_set: [121060], game_hour: 14, shown_hour: 14}
+  - console: {line: "time set 02:30"}
+  - assert: {game_hour: 2, shown_hour: 2}
+  - spawn_actor: {monster_id: 258, x: -9228, y: -11219, z: 160}
+  - cast_spell: {member_index: 0, spell_id: 87, skill: 10, mastery: 4, actor_index: last, expect: refused,
+                 expect_status: failed}

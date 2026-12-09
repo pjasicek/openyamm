@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image as an immutable alpha stencil. Output one transparent PNG 1536 by 2048 (3:4 portrait). Keep every opaque shape and transparent gap exactly registered in the same position, size, outline, and orientation. Preserve the generous transparent space in every 512px square cell. Change only the RGB of grey pixels. Row 1 front, back, left. Row 2 right, top, blank. Row 3 front, back, left. Row 4 right, top, blank. Rows 1-2 unlit albedo of Frostbound Mantle: folded deep navy blue cloth, silver embroidery of a leaping stag and vine scrollwork, sapphire clasp with metal frame and two capped cloth tassels, according to second image for design and third for color (discard magenta background). Follow actual geometric folds, visible facets and engraving per view. No cast shadows, AO, lighting, hot highlights, reflections, glow, ground, outlines or text. Rows 3-4 are pixel-registered material IDs of same five views directly above: pure flat #0000FF cloth, lining, ribbon, cord, tassel fibers and hair; #FF0000 all metal including silver ornament and tassel caps; #000000 opaque for gemstones/glass/enamel; #00FF00 leather/fur only if present. Hard flat solid fills with absolutely no blended interior pixels, grain, lines or shading. All background fully transparent. Do not pack cells more tightly or reshape the guide.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "033e5872a5f133892827a9c38c0f699f72ce14234aebb21547506aa090502d95"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "2362f2a7b40066ad542472f286e433d6ff64d7a59746ffacd5bcc3a9cee5b3c9"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "fa4cbb6fb758084a06c4a3eea7a51bbacf1a9d9a7fbdc97b9ac4be9873c98bd6"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579e-c3a3-7421-8252-bbb8d54af63b/exec-91be4644-a617-46e3-ae7b-2290710c2396.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

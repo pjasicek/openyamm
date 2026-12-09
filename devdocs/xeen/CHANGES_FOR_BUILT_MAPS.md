@@ -83,3 +83,17 @@ which updates its L4 project and NOTES, rebuilds, re-walks and ticks the item he
 | XD05-2 | Levels 4–10 (orcs 5/7/10), Drum-Master a boss row at 12; Tres 1 | MAPS §0 |
 | XD05-3 | The drums use the source's outpost wording: "You have found an observation post for the Orcs! Destroy?" (adapted to the drums) and "The outpost collapses in a heap of ashes, smoke, and smoldering timber." | Original lines |
 | XD05-4 | The back exit to X7's south slopes stays; X7's south edge has orcs 5–12 when X7 is built | X7 sheet |
+
+## Held artifact chests (D-247, 2026-12-08)
+
+Four artifacts and relics of the second delivery (U-21) are map items, placed at each map's next scheduled rebuild (no
+forced rebuild, D-243). If a map has no rebuild before the next release, its chest goes in with that release's map pass.
+The items exist (`source/items.yml` `artifacts`, ids below); only the chest contents wait. Tick each when its map's pass
+puts it in.
+
+| # | Map | Item | Where |
+| --- | --- | --- | --- |
+| ART-1 | XD-22 Ninja Pagoda | Harmony (12808, Nunchakas, Mace) | the top-floor chest |
+| ART-2 | XD-13 | Sentinel (12806, large shield) | the sword vault's chest |
+| ART-3 | DD-22 | Overlord (12807, large shield) | the map's chest (D-247 Q5) |
+| ART-4 | P3 | Monolith (12805, gauntlets) | the Earth test's chest |

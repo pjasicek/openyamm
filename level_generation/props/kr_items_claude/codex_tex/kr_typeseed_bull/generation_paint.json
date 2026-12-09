@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked-alpha texture atlas. Use its exact portrait 1536x2048 canvas, three columns by four rows of 512px square cells. Preserve the exact coordinates and contours of every grey pixel including the blunt ends and circular end views. Design reference and icon supply ONLY colours and interior details. Do not copy their shape or orientation. Keep alpha zero in all gaps, outside the objects and in row 2 column 3 and row 4 column 3.\nPaint rows 1 and 2 as unlit albedo of the Bull Type Seed lying on its side. Front, back, left / right, top, empty. Matte bone ivory seed, pale warm striations following the facets, worn gold-brass cuff, rim and filigree, small turquoise studs, green moss in crevices, pale green leaves and pink-cream petals. On the existing plate stamp \"Taurus aeneus\" and a bull's head as in design reference, no other writing. Preserve all geometry, plate and stud positions. No lighting, shadows, AO, hot highlights, reflections, halos, sparkles, outlines or ground.\nRows 3 and 4 are matching material ID masks only. Precisely repeat the corresponding upper shapes and use solid flat exact RGB fills: #FFFF00 matte nonmetal including bone, wood, plants; #FF0000 all metal including brass cuff edges, filigree and plate; #000000 gems, glass, enamel, turquoise stud centers. No intermediate colours, shading, texturing, outlining or antialiased colour blends inside. Black is opaque inside gemstones. Return one transparent 3:4 PNG.\nCorrection: the first render spilled coloured speckles into transparent space. Use the original guide as the immutable stencil. Leave wide clean transparent margins around all objects, identical to the guide. Do not scatter any pixels outside. Make each matte ID a single exact RGB value across its entire region; the engraving in the brass plate is brass too.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "98fbf8100d577454767a0fa0f66aa9b937136e6d95970000ce6ceb09a0bc064e"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "6ea37fe92750a580a4da360d776243b5f17118c5be7cbc47a386eead1cb1e25f"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "368144de41049cddecf30948151392423e5f0344489018340d2aff429b2708d0"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2465c-cb72-7f91-bebc-c6efad95782e/exec-4ce24e42-284d-4445-ac03-bc90255fe0b5.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

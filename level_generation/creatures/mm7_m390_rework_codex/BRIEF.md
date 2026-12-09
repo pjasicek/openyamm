@@ -1,0 +1,16 @@
+# A21 · MM7 Roc and MM8 Thunderbird
+
+Build one private bird pilot for six native actors. Read [the orchestrator brief](../rework_20261202/ORCHESTRATOR.md), the repository instructions, the asset generation guide and the linked flyer, texture and LOD playbooks. Acquire both leases, `mm7:m390` and `mm8:m552`, before authoring. Back up both installed sources, cooks, desktop textures and their actor rows under `work/before_rework/`. At preflight, only MM7 and MM8 bound these files. Verify against all worlds again at dispatch.
+
+The MM7 and MM8 birds share their origin and painted feather layout. Each has its own reduction, palettes, scale progression and bindings. Preserve both file identities. The [Roc native comparison](../mm7_m390_claude/README.md) shows grey-olive, red-brown and near-black flight feathers. MM8 retains green flight feathers on Mist Hawk, Storm Eagle and Thunderbird. The [Thunderbird masters and build](../mm8_m552_claude/README.md) restored the eight folded primaries, the hooked beak and all four toes per foot. Reuse those shapes and the [existing 4K paint](../mm8_m552_texpass_claude/README.md). Retain MM7's greater size from tier to tier and MM8's constant sprite scale.
+
+The raw donor `mm9/extracted/MODELS/MODELS/CROW.abc` has 28 joints and 13 clips. Its 400 ms flight loop marks the flap at 334 ms. Its 450 ms airborne attack lunges at 0 and marks a beak bite at 299 ms. The [MM9 Crow project](../mm9_crow_claude/README.md) documents the rig fit, tail weights and wing pivots. Use it for flight and reactions. Match the native birds' talons-forward melee strike at 875 ms and the one-second flight loop. MM8 has a separate head-led Cast with lightning released from `HeadSocket` at 875 ms. MM7 binds Attack for Cast. Keep the wing fold, death roll and feet-up corpse. Compare against native frames and the installed behaviour through the actual bound event.
+
+| Model | Installed source prefix | Desktop cook prefix | Visible triangle ladder | Attack / MM9 | Worst excess | Atlas / fragments |
+|---|---|---|---|---:|---|---|
+| MM7 Roc | `498614f55a2b4f` | `16547f1e965cf1` | 6,237 / 3,118 / 2,495 / 1,559 | 0.57 | 6.8 pp Attack leg | 53.8% / 10.8% |
+| MM8 Thunderbird | `98a786e528b636` | `a359a7c840e52a` | 6,867 / 3,432 / 3,087 / 1,715 | 0.56 | 9.2 pp Attack leg | 56.0% / 5.3% |
+
+Verify the §5 targets on both sources. Inspect individual feathers, hooked beak, claws, underside and shadow at both sides of each runtime mesh switch, using cooked material culling. Check the lowest feather in flight, rise above the collision box at all native scales, contact on the strike, lightning release and the settled corpse. Put all six skins in a matched before/after viewer and actual game captures. Include normal-speed flight and attack, motion and atlas measurements, winding, the 647-descriptor test on the exact staged pair, switch evidence and source/cook hashes. Stop at user review before installing either body.
+
+Use the shared heavy-job guard and the four-thread creature Blender wrapper. Work locally in this project. No git commands. Prefer reuse and zero paid work. The paired pilot has one 45-credit ceiling. Check the balance before each paid job and the animation library before purchasing motion.

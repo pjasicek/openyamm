@@ -1,0 +1,18 @@
+# Lane W, task 0.7: Fleet Foot's own picture on the HUD of a Kore map (the movement icons are drawn outdoors: the proof
+# field kr_p1.odm, its arrival), HUD on. Run with
+#   tools/run_game.sh --isolated kore-w-fleet --binary output/kore/bin/openyamm --assets <root> --world kore
+#     --map kr_p1.odm --set debug.screenshot_tour_path=<this file>
+# (the console splits on quotes: the buff's name goes in Lua long brackets).
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/W/fleet
+settle_seconds: 2
+exit: true
+shots:
+  - name: p1_before
+    position: [-30720, 5632, 2900]
+    yaw: 0
+    pitch: 0
+  - name: p1_fleet_foot_on
+    position: [-30720, 5632, 2900]
+    yaw: 0
+    pitch: 0
+    commands: ['lua evt.ApplyPartyBuff([[FleetFoot]], 3600)']

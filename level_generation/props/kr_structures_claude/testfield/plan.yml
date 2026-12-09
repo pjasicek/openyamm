@@ -1,0 +1,18 @@
+format: 0
+pitch: "Lane P's test field: Kore's structures, set pieces and rows on a level field for captures."
+spaces:
+  - id: zone:field
+    kind: zone
+entrances:
+  - id: entrance:start
+    space: zone:field
+    kind: arrival
+    facing: e
+height_bands:
+  - id: band:behind
+    range: [5088, 5152]
+  - id: band:field
+    range: [992, 1056]
+  - id: band:terrace
+    range: [2784, 2848]
+sketch: {file: sketch.yml, grid: 512}

@@ -1,0 +1,10 @@
+format: 0
+id: kr_pfield
+name: Lane P Test Field
+world: kore
+kind: outdoor
+profile: odm
+terrain: {side: 96}
+map_stats:
+  id: 9397
+  continent: 9

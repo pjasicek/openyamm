@@ -1,0 +1,4 @@
+# Lane E W-9 fixture deck (kw9_deck), test mount only.
+	Map Stats			First					x5	D20's		Random Encounter																					
+			Reset	Visit	Per	Refil	Alert	Steal	Lock	Trap	Tres	Enc	M1	M2	M3			Dif	Appear			Dif	Appear			Dif	Appear	Redbook					
+9990	W-9 Fixture Deck	kw9_deck.odm	0	0	1	672	0	2	1	1	1	10	0	50	50	Human Mercenary	Human Mercenary	3	 2-5	Centaur	Centaur	1	 1-3	Dire Wolf	Dire Wolf	1	 1-3	9	PLAINS	2			x

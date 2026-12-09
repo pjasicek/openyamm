@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: the Rot, the Ancient ship's compost works left to the fungus for a thousand years: dark brown loam bound with fine white mycelium threads, pale lace-like fungus veils, walls of softly glowing pale green-white caps, wet grey stone with moss, compost floors with small bones and rotting leaves, walls of translucent cream spore sacs, ceilings of matted roots; dim brown rooms lit only by the caps' soft pale glow, damp and quiet, never black, never neon.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. a hanging veil of fungus lace seen straight on: pale cream and ivory mycelium threads woven into a loose irregular net of soft drooping strands and thin membranes, like old cobweb lace, denser in soft drifts and open in others, every strand running off the edges so the net repeats; the open holes between the strands, about half of the picture, are flat pure magenta.

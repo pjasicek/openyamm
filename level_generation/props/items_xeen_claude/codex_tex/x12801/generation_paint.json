@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png in place as a pixel-registered orthographic atlas. 1536x2048 portrait 3:4 transparent canvas. Its alpha is a locked stencil. Preserve every contour, hole, angle, scale and cell position. Paint ONLY existing gray pixels. Three columns of four rows of 512px square cells. Row 1 front, back, left profile (buckle on right). Row 2 opposite profile, top circular ring (large transparent center), transparent empty. Repeat identical geometry directly below, at y+1024. Keep wide transparent space between rows per guide. No labels. Rows 1-2 unlit albedo of Equinox belt from design_reference.png with colors from icon_x8.png. Gold edges, clasps, scrollwork, seasonal enamel motifs on dark leather, reddish inner strap, round gold sun buckle with green gem above, red below, orange right and blue left. Follow the actual low-poly shapes of each view. No cast shadows, AO, hot highlights, reflections or glow. Rows 3-4 are categorical material IDs of the painted surfaces, strictly solid pure red #FF0000 for every metal including gold fittings and trim; pure green #00FF00 for leather/fur; pure blue #0000FF only for cloth/hair; opaque black #000000 for gems/enamel/glass. No shading, texture, outlines or antialiased color blends within mask; all gaps transparent. Last cell entirely transparent.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "6ca3f09d53917d8da152f3f4c846fffc04787e927f378e54e8b0ea6cd2f27ea6"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "19bf6eb5ea72bbe39406685986167fc915b5737885bbf4f357fa09da5aa1da7b"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "5ef4288e7e63aad833d3787f479cbd496619f1149e3ff98308058a852c3aaa2b"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257ab-2db8-74c2-b877-6c78f8ce38a2/exec-15c2dae2-61d3-4b9c-8150-617822eeb4a5.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

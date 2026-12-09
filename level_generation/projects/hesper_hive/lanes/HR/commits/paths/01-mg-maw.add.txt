@@ -1,0 +1,5 @@
+game/items/CraftingRuntime.cpp
+game/items/CraftingRuntime.h
+game/rules/CraftingRules.h
+game/rules/maw/MawCraftingRules.cpp
+game/ui/GameplayCraftingBenchView.cpp

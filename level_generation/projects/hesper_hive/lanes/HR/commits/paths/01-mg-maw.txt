@@ -1,0 +1,10 @@
+devdocs/maw/DEVIATIONS.md	hesper-hunks
+game/items/CraftingRuntime.cpp	whole
+game/items/CraftingRuntime.h	whole
+game/rules/CraftingRules.h	whole
+game/rules/maw/MawCraftingRules.cpp	whole
+game/rules/maw/MawItemData.cpp	hesper-hunks
+game/rules/maw/MawItemData.h	hesper-hunks
+game/rules/maw/MawItemRules.cpp	hesper-hunks
+game/ui/GameplayCraftingBenchView.cpp	whole
+tests/MawCraftingTests.cpp	hesper-hunks

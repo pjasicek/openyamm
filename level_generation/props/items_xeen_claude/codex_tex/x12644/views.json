@@ -1,0 +1,38 @@
+{
+  "centre": [
+    0.0,
+    0.0,
+    30.189176559448242
+  ],
+  "scale": 69.43510608673095,
+  "size": 1024,
+  "views": {
+    "front": [
+      0,
+      -1,
+      0
+    ],
+    "back": [
+      0,
+      1,
+      0
+    ],
+    "left": [
+      -1,
+      0,
+      0
+    ],
+    "right": [
+      1,
+      0,
+      0
+    ],
+    "top": [
+      0,
+      0,
+      1
+    ]
+  },
+  "paint_layout": "individual",
+  "mask_layout": "individual"
+}

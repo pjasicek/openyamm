@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image paint_mask_guide.png in place. Lock its alpha channel as a stencil and preserve all ten objects' pixel positions, sizes, gaps, silhouette edges and exact orthographic geometry. Output transparent 1536x2048 portrait 3:4 PNG, 3 columns x 4 rows in equal 512 squares. Row 1 front/back/left, row 2 right/top/transparent empty. For these five views paint only unlit base color matching the other two reference images: Sandstrider's Wrap, folded woven sand-orange cloth, faded reddish desert scrollwork border and stripes, bronze engraved sun clasp, rust tassels with bronze caps. Continue markings around the folds realistically. No light, AO, cast shadow, highlights, reflections, halos, ground, outline or text. Rows 3 and 4 are the exact corresponding material ID stencils of rows 1 and 2, displaced vertically by 1024 pixels. One perfectly flat RGB color per occupied pixel: #0000FF all cloth including cord and tassel fibers, #FF0000 every bronze metal part including clasp and tassel ferrules; #000000 gems/glass and #00FF00 leather/fur only if present. No shading, textures, outlines or antialiased color blends in masks. All gaps and empty cells transparent. Preserve all margins and the generous clear space around each view. Never redraw, enlarge, reposition or redesign.\nCorrection: use the portrait guide's original 3:4 aspect ratio exactly. Four rows of SQUARE cells. Each row center is at 12.5%, 37.5%, 62.5%, or 87.5% of total height. Use crisp clean cutout transparency without any scattered dots, shadow plates or residual paint around any silhouette. Metal caps red; cords and tassel ends blue.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "69c6acc2cc8ab5b72de095c97e9999e410af90ff3492a8e1bca765f4a77a6d90"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "f113c6aababec2995c2dc4bfab4e805b9f00ad16698bc2fd44c9d97130352d48"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "a865f0f5fb4ef15948257c9dee6b20b13d5b5130691afb4a555462e2ec8804bd"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579d-6c53-7c31-87bd-03b610b4faea/exec-bd6bd724-9986-4d1d-966d-99dc64cf9440.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "prompt": "precise-object-edit. Edit the FIRST input as a locked stencil. Preserve the 1536x2048 RGBA canvas, every position, silhouette, hole, notch, pixel footprint and exact orthographic view. Three columns, four rows of 512px square cells. Row 1 front pair, rear pair, single profile toe pointing right. Row 2 opposite profile pointing left, overhead pair, transparent empty. Rows 3 and 4 repeat exactly that geometry. Paint upper half only with unlit Darkstone Sentinel Boots base color following input 2 for material/details and input 3 for palette (ignore magenta background). Black-purple ebony steel faceted plates, engraved violet runes on front diamonds, bronze trim, fine grey chainmail, dark buckled leather straps and dark soles. Scale motifs to each view, no lighting, AO, cast shadows, hot highlights, reflections or halos. Lower half ONLY categorical material segmentation, corresponding exactly to upper surfaces. All metal including mail, engraved steel and buckles pure #FF0000. Leather straps, padding, hide and fur pure #00FF00. Cloth linings, cords and hair pure #0000FF. Matte nonmetal solid wood/bone/horn/stone etc pure #FFFF00. Exactly one flat pure RGB per silhouette pixel, no shading, texture, outlines or antialiased color blends inside masks. Retain guide alpha everywhere, all gaps and both empty cells fully transparent. No text, borders, extra objects, rearrangement, resizing or perspective.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "43aca256a5b9ef52c53e2b2ec562fa3684d41fb8b49c3c96fc547da7b65fe599"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "aba3c4c0d12be0d5cd50fa5d7037596d01ff13a25b05158ca2de6496aed5f766"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "c32c1f2edde0247e0a1ad7ae0ad519fa61ef4cf93b127edb5c89ab186b876f63"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25798-7c38-7a00-ac3e-c8feedbc65eb/exec-d1f1697c-43ff-4415-8cc6-31d3fda2cfca.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

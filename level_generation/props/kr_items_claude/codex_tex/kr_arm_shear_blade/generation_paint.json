@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked transparent stencil. 1536x2048, 3:4 portrait. Preserve the entire guide alpha pixel for pixel, including huge empty spaces. Only recolor existing grey pixels. The two other images are only decoration and color references. Keep every view tiny, horizontal and aligned: at native resolution row 1 x36\u2013475 y239\u2013273, x549\u2013988 y239\u2013273, x1230\u20131318 y239\u2013273; row 2 x218\u2013307 y751\u2013785 and x545\u2013991 y711\u2013824. Rows 3 and 4 duplicate these exact shapes translated 1024 pixels down. Third cell of rows 2 and 4 empty. First two long opposing views are EDGE ON: no visible hook face. Only middle cell of second and fourth rows shows broad hooked blade facing down and right. Upper half unlit base color matching design_reference.png and icon_x8.png: verdigris green and ivory enamel blade with worn gold rim, botanical gold leafy engraving, smaller hook, matte bone ivory haft, gold collars, turquoise studs, brown wrapped leather grip and bud pommel; moss in crevices, pale green leaves and pink-cream petal details. No illumination, shadows, highlights, reflections, glow, ground, text, outlines. Lower half exact corresponding material IDs: pure red FF0000 all metal including gold filigree; pure yellow FFFF00 matte solids including bone ivory; pure green 00FF00 leather and fur; pure opaque black 000000 enamel, gems, glass or liquid. Every mask pixel one flat pure color, no blended interiors. Keep openings transparent. Output one transparent PNG.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "b5ea2beeb548fecb7599a219ab1db60a867d46d04169f9c379c503b92f05e9e4"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "95e765335e30582c791bc9dba63390f9eb0a9fb1ae44f29696410ab3248d5fde"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "b6fe060f19012af3c12ec783a55fd2e9de1d68557889822641c0106d240a34ae"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24661-ca72-78d1-bb86-220ac670be4a/exec-3b178012-1d4a-496e-8c2b-1dd4513b3712.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked pixel registration template. Output one transparent 1536x2048 (3:4) PNG, retaining the exact 3 columns x 4 rows of 512px square cells. Grey objects only are painted in place; preserve exact pixel silhouettes, size, positions, every gap and opening, ample empty margins, and every fold, without redrawing or redesigning. Rows 1-2 show FRONT, BACK, LEFT / RIGHT, TOP, empty. Use design_reference.png for materials, facets, scrollwork and embroidery; icon_x8.png for color (ignore magenta background). Paint unlit base color of Fairywood Veil, folded violet cape with pale lilac and silver floral embroidery and small crystals, violet gem clasp with hanging charms. Scale detailing to each view. No lighting, cast shadows, AO, hot highlights, reflections, glow, sparkles, ground, outlines or text. Rows 3-4 are the exact corresponding five registered material masks, same views, size and positions as in guide. Use precisely flat pure #0000FF cloth, linings, cords, ribbons and hair, #FF0000 all metal including gold/silver, #000000 opaque gemstones/crystal/glass/pearl/enamel, #00FF00 leather/fur only if present. Each interior pixel has exactly one class, no shading, gradients, texture, outlines or antialiased color blends. Outside all silhouettes fully transparent; row 2 column 3 and row 4 column 3 fully empty. Exact position and silhouette take precedence.\nCritical edge correction: the lower five masks must be isolated solid die-cut shapes with perfectly clean transparent margins. No stray blue speckles, bleed, haze, dithering or partial-alpha clouds around them. Use the guide's alpha channel for all ten objects.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "cbfe585772d75872e3acc190f10cb71dfecffafdb68a263f898a1914b0003976"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "2dc3b641d5490731d4178480945f6dfad2dc3ea6eff8d91444e04ae8585fcc07"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "0c0be7def5065a42e0bf78266c163bf13f71abfb0901e44c97c5ce80d6ebf2fd"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579e-b88d-7f20-8f9b-15af8ec151e3/exec-fb357727-6207-4f48-989b-57a0d295f654.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

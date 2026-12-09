@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal E: the Compass Hub</title>
+<style>
+@font-face { font-family: Fondamento; src: url(fonts/fondamento_regular.ttf); }
+@font-face { font-family: Arrus; src: url(fonts/openyamm_arrus_faithful.ttf); }
+@font-face { font-family: Lucida; src: url(fonts/openyamm_lucida_faithful.ttf); }
+@font-face { font-family: SmallNum; src: url(fonts/openyamm_smallnum_faithful.ttf); }
+
+html, body { margin: 0; height: 100%; background: #0b0d0e; color: #e5dcc7; overflow: hidden; font-family: Arrus, serif; }
+#bar { position: fixed; left: 0; right: 0; top: 0; height: 74px; box-sizing: border-box; padding: 7px 12px;
+       background: linear-gradient(#1b2226, #101518); border-bottom: 2px solid #8c7448; z-index: 10; }
+#bar .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#bar a { font-family: Fondamento, serif; font-size: 15px; color: #e5dcc7; text-decoration: none; padding: 2px 10px;
+         border: 1px solid #5d4c30; border-radius: 3px; background: #182024; }
+#bar a.on { border-color: #d6b46a; color: #ffe9b0; background: #2a2a1e; }
+#bar .title { font-family: Fondamento, serif; font-size: 18px; color: #d9b46a; margin-right: 10px; }
+#bar .sep { width: 1px; height: 22px; background: #5d4c30; margin: 0 6px; }
+#bar #desc { font-size: 14px; margin-top: 5px; color: #cfc3a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view { position: absolute; left: 0; right: 0; top: 74px; bottom: 0; }
+#stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; background-repeat: no-repeat; background-size: 100% 100%;
+         overflow: hidden; }
+body.capture #bar { display: none; }
+body.capture #view { top: 0; }
+body.capture * { animation-play-state: paused !important; animation-delay: 0s !important; }
+
+.abs { position: absolute; box-sizing: border-box; }
+
+/* The ledger plate: gold, clock and food on today's clock plate, widened. */
+.ledger { border-radius: 999px; background: linear-gradient(#262f34, #161c20 55%, #11161a);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px #3a3f3f, 0 2px 4px rgba(0,0,0,.55);
+          display: flex; align-items: center; }
+.ledger .seg { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.ledger .num { font-family: Lucida, serif; color: #e5dcc7; white-space: nowrap; }
+.ledger .time { font-style: italic; }
+.ledger img { display: block; }
+.ledger .gem { position: absolute; top: 50%; transform: translate(-50%, -50%) rotate(0deg); opacity: .9; }
+
+/* Command studs on the minimap's left rim. */
+.stud { border-radius: 50%; background: radial-gradient(circle at 45% 35%, #2b353a, #12181b 70%);
+        box-shadow: 0 0 0 1px #2a2415, inset 0 0 0 1px rgba(0,0,0,.6), 0 2px 5px rgba(0,0,0,.6); }
+.stud::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+                background: conic-gradient(from 200deg, #6e5530, #e0c27a, #8c6a35, #d9b96c, #6e5530);
+                -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px));
+                mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px)); }
+.stud img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            filter: drop-shadow(0 1px 1px rgba(0,0,0,.7)); }
+.stud.hot { box-shadow: 0 0 0 1px #2a2415, 0 0 10px 2px rgba(255, 214, 130, .45); }
+
+/* Wizard Eye jewel under the ledger plate. */
+.socket { border-radius: 50%; background: radial-gradient(circle at 50% 45%, #1f2a30, #0c1012 70%);
+          box-shadow: 0 0 0 1px #2a2415, 0 2px 4px rgba(0,0,0,.6); }
+.socket::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+                  background: conic-gradient(from 200deg, #6e5530, #e0c27a, #8c6a35, #d9b96c, #6e5530);
+                  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px));
+                  mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px)); }
+.socket img { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); }
+.socket.exp::before { background: conic-gradient(#ffb347 var(--frac), #4a2a12 0); }
+.socket.exp { box-shadow: 0 0 0 1px #2a2415, 0 0 12px 3px rgba(255, 150, 60, .55); }
+.socket.exp img { animation: blink 1s steps(1) infinite; }
+
+/* Party buff tray slots. */
+.slot { background: linear-gradient(#1d2a31, #121a1f 70%, #0e1316);
+        box-shadow: inset 0 0 0 1px #6f5b37, inset 0 0 0 2px rgba(0,0,0,.6), 0 2px 4px rgba(0,0,0,.55); border-radius: 2px; }
+.slot .icon { position: absolute; }
+.slot .timer { position: absolute; left: 0; right: 0; text-align: center; font-family: Lucida, serif; color: #e5dcc7;
+               white-space: nowrap; letter-spacing: .02em; }
+.slot.exp { box-shadow: inset 0 0 0 2px #ffb347, inset 0 0 0 3px rgba(0,0,0,.6), 0 0 14px 4px rgba(255, 130, 40, .75); }
+.slot.exp .timer { color: #ffb347; }
+.slot.exp.blink .icon { animation: blink 1s steps(1) infinite; }
+.slot .wipe { position: absolute; border-radius: 1px;
+              background: conic-gradient(transparent var(--frac), rgba(5, 8, 10, .62) 0); }
+.slot.hot { box-shadow: inset 0 0 0 1px #f0d48a, inset 0 0 0 2px rgba(0,0,0,.6), 0 0 9px 2px rgba(255, 220, 140, .5); }
+.slot .pip { position: absolute; border-radius: 50%; background: #11171a; box-shadow: 0 0 0 1px #d6b46a;
+             font-family: Lucida, serif; color: #ffe9b0; text-align: center; }
+.slot.anim .icon { animation: bob 1.6s ease-in-out infinite; }
+.gemsock { position: absolute; border-radius: 50%; background: radial-gradient(#0c1013, #1b2226);
+           box-shadow: 0 0 0 1px #4a3d26; }
+.gem { position: absolute; }
+.divider { background: linear-gradient(transparent, #9b7f4a 20%, #d6b46a 50%, #9b7f4a 80%, transparent); }
+.divider img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* Personal buff coins, the column that grows out of today's star. */
+.coin { border-radius: 50%; background: radial-gradient(circle at 45% 35%, #26323a, #0e1316 72%);
+        box-shadow: 0 0 0 1px #1b1710, 0 1px 3px rgba(0,0,0,.8); }
+.coin { overflow: hidden; }
+.coin::after { content: ''; position: absolute; inset: 0; border-radius: 50%;
+                background: conic-gradient(from 200deg, #6e5530, #e0c27a, #8c6a35, #d9b96c, #6e5530);
+                -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px));
+                mask: radial-gradient(circle closest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px)); }
+.coin img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; }
+.coin .letter { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                font-family: Fondamento, serif; color: #f1e4c2; }
+.coin.more .letter { font-family: Lucida, serif; color: #ffe9b0; }
+.coin.exp::after { background: conic-gradient(#ffb347 var(--frac), #4a2a12 0); }
+.coin.exp { box-shadow: 0 0 0 1px #1b1710, 0 0 9px 2px rgba(255, 140, 50, .65); }
+.coin.hot { box-shadow: 0 0 0 1px #1b1710, 0 0 9px 2px rgba(255, 220, 140, .6); }
+
+/* Popups in the game's dark stone with a brass rim. */
+.popup { background: linear-gradient(#1a2328, #10161a); border-radius: 3px;
+         box-shadow: inset 0 0 0 1px #2a2415, 0 0 0 2px #8c7448, 0 0 0 3px #2a2415, 0 6px 16px rgba(0,0,0,.7); }
+.popup .hd { font-family: Fondamento, serif; color: #d9b46a; }
+.popup .grp { font-family: Fondamento, serif; color: #b9a06a; border-bottom: 1px solid rgba(140, 116, 72, .5); }
+.popup .r { display: flex; align-items: center; }
+.popup .r .nm { flex: 1; font-family: Arrus, serif; color: #e5dcc7; white-space: nowrap; }
+.popup .r .tm { font-family: Lucida, serif; color: #e5dcc7; white-space: nowrap; }
+.popup .r.exp .nm, .popup .r.exp .tm { color: #ffb347; }
+.popup .r.hot { background: rgba(214, 180, 106, .13); }
+.popup .r .ic { flex: none; display: flex; align-items: center; justify-content: center; }
+.popup .note { font-family: Arrus, serif; color: #9f957f; font-style: italic; }
+.cursor { width: 0; height: 0; }
+.cursor svg { position: absolute; left: 0; top: 0; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.6)); }
+
+/* Comparison overlay. */
+.ghost { border: 3px dashed #ff4a3d; background: rgba(255, 74, 61, .13); }
+.ghost span, .mine span { position: absolute; left: 6px; top: 4px; right: 4px; font: 600 18px/1.15 sans-serif; color: #fff;
+                          text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.mine { border: 3px dashed #59e07a; background: rgba(89, 224, 122, .10); }
+.legend { background: rgba(10, 12, 14, .86); border: 2px solid #8c7448; padding: 14px 18px; font: 22px/1.35 sans-serif;
+          color: #eee; white-space: nowrap; }
+.legend b { color: #ffcf7a; }
+
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: .28; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="row" id="buttons"></div>
+  <div id="desc"></div>
+</div>
+<div id="view"><div id="stage"></div></div>
+<script>
+'use strict';
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 2560);
+const H = W === 1600 ? 900 : 1440;
+const PARTY = W === 1600 ? 1 : 5;          // the backdrops: five members at 2560 x 1440, one at 1600 x 900
+const STATE = P.get('state') || 'typical';
+const GHOST = P.get('ghost') === '1';
+const CAPTURE = P.get('capture') === '1';
+const S = H / 480;                          // one HUD unit in screen pixels (3 at 1440, 1.875 at 900)
+const ART = 'art/';
+const stage = document.getElementById('stage');
+
+if (CAPTURE) document.body.classList.add('capture');
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+stage.style.backgroundImage = `url(${ART}${W === 1600 ? 'backdrop_1600_1member.jpg' : 'backdrop_2560.jpg'})`;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Buff data
+// ---------------------------------------------------------------------------------------------------------------
+// Party buffs. group: travel (next to the map), wards (one six-gem slot), battle, senses (furthest out).
+const PB = {
+  fly:        { name: 'Fly', icon: 'sp21a10', group: 'travel', anim: true, blink: true },
+  levitate:   { name: 'Levitate', icon: 'sp109-01', group: 'travel', anim: true },
+  waterwalk:  { name: 'Water Walk', icon: 'sp27a10', group: 'travel', anim: true },
+  feather:    { name: 'Feather Fall', icon: 'obsidian_buff_sba02a', group: 'travel' },
+  res_fire:   { name: 'Fire Resistance', gem: 'fire', group: 'wards' },
+  res_air:    { name: 'Air Resistance', gem: 'air', group: 'wards' },
+  res_water:  { name: 'Water Resistance', gem: 'water', group: 'wards' },
+  res_earth:  { name: 'Earth Resistance', gem: 'earth', group: 'wards' },
+  res_mind:   { name: 'Mind Resistance', gem: 'mind', group: 'wards' },
+  res_body:   { name: 'Body Resistance', gem: 'body', group: 'wards' },
+  shield:     { name: 'Shield', icon: 'obsidian_buff_sba06a', group: 'battle' },
+  stoneskin:  { name: 'Stoneskin', icon: 'obsidian_buff_sbe05a', group: 'battle' },
+  heroism:    { name: 'Heroism', icon: 'obsidian_buff_sbs07a', group: 'battle' },
+  haste:      { name: 'Haste', icon: 'obsidian_buff_sbf05a', group: 'battle' },
+  immolation: { name: 'Immolation', icon: 'obsidian_buff_sbf08a', group: 'battle' },
+  dog:        { name: 'Day of the Gods', icon: 'obsidian_buff_sbl06a', group: 'battle' },
+  pfm:        { name: 'Protection from Magic', icon: 'obsidian_buff_sbb09a', group: 'battle' },
+  glamour:    { name: 'Glamour', icon: 'obsidian_buff_sbde01a', group: 'battle' },
+  torch:      { name: 'Torch Light', icon: 'obsidian_buff_sbf01a', group: 'senses' },
+  detect:     { name: 'Detect Life', icon: 'obsidian_buff_sbs01a', group: 'senses' },
+  wizard:     { name: 'Wizard Eye', icon: 'obsidian_buff_sba01a', group: 'senses', onMap: true, blink: true },
+};
+const GROUPS = [
+  { id: 'travel', name: 'Travel' },
+  { id: 'wards', name: 'Wards' },
+  { id: 'battle', name: 'Battle' },
+  { id: 'senses', name: 'Senses' },
+];
+const GEM_ORDER = ['fire', 'air', 'water', 'earth', 'mind', 'body'];
+
+// Personal buffs (CharacterBuffId); icons reuse the spell icons, stat boosts are lettered, resistances use the gems.
+const CB = {
+  bless:          { name: 'Bless', icon: 'obsidian_buff_sbs02a', rank: 0 },
+  fate:           { name: 'Fate', icon: 'obsidian_buff_sbs03a', rank: 1 },
+  preservation:   { name: 'Preservation', icon: 'obsidian_buff_sbl09a', rank: 2 },
+  regeneration:   { name: 'Regeneration', icon: 'obsidian_buff_sbl08a', rank: 3 },
+  hammerhands:    { name: 'Hammerhands', icon: 'obsidian_buff_sbb07a', rank: 4 },
+  painreflection: { name: 'Pain Reflection', icon: 'obsidian_buff_sbdk07a', rank: 5 },
+  fireaura:       { name: 'Fire Aura', icon: 'obsidian_buff_sbf08a', rank: 6 },
+  stoneskin_p:    { name: 'Stoneskin (potion)', icon: 'obsidian_buff_sbe05a', rank: 8 },
+  haste_p:        { name: 'Haste (potion)', icon: 'obsidian_buff_sbf05a', rank: 8 },
+  might:          { name: 'Temp Might', letter: 'Mi', rank: 10 },
+  speed:          { name: 'Temp Speed', letter: 'Sp', rank: 10 },
+  res_fire_p:     { name: 'Fire Resistance (potion)', gem: 'fire', rank: 12 },
+};
+const NAMES = ['Ariel', 'Alexis', 'Vernon', 'Serena', 'Zoltan'];
+const CLASSES = ['Cleric', 'Sorceress', 'Knight', 'Druid', 'Archer'];
+
+const H_ = 3600, M_ = 60;
+const TYPICAL = {
+  party: { torch: 2 * H_ + 40 * M_, wizard: 3 * H_ + 10 * M_, fly: 52 * M_, res_fire: 2 * H_ + 5 * M_,
+           shield: H_ + 30 * M_, heroism: 47 * M_ },
+  personal: [[['bless', 58 * M_]], [], [['bless', H_ + 4 * M_]], [], []],
+};
+const ALL = {
+  party: { fly: 52 * M_, waterwalk: H_ + 40 * M_, feather: 2 * H_ + 15 * M_,
+           res_fire: 2 * H_ + 5 * M_, res_air: 2 * H_ + 5 * M_, res_water: H_ + 50 * M_, res_earth: H_ + 50 * M_,
+           res_mind: 3 * H_ + 20 * M_, res_body: 3 * H_ + 20 * M_,
+           shield: H_ + 30 * M_, stoneskin: H_ + 12 * M_, heroism: 47 * M_, haste: 38 * M_, immolation: 9 * M_,
+           dog: 3 * H_, pfm: 2 * H_ + 20 * M_, glamour: 50 * M_,
+           torch: 2 * H_ + 40 * M_, detect: 55 * M_, wizard: 3 * H_ + 10 * M_ },
+  personal: [
+    [['bless', 58 * M_], ['hammerhands', 25 * M_], ['might', 50 * M_]],
+    [],
+    [['bless', H_ + 4 * M_], ['fate', 7 * M_], ['regeneration', 2 * H_], ['painreflection', 40 * M_],
+     ['fireaura', 35 * M_]],
+    [],
+    [['preservation', 33 * M_], ['stoneskin_p', H_ + 6 * M_]],
+  ],
+};
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function forParty(st) {
+  // The 1600 x 900 backdrop has one member: give it member 3's buffs so the column shows (Bless, Fate, ...).
+  if (PARTY === 1) st.personal = [st.personal[2] && st.personal[2].length ? st.personal[2] : st.personal[0]];
+  return st;
+}
+const STATES = {
+  none:     { label: 'none', desc: 'No buffs: the top left and the top bar are gone; gold and food sit on the clock plate, the five commands on the minimap rim.', data: { party: {}, personal: [[], [], [], [], []] } },
+  typical:  { label: 'typical', desc: 'Torch Light, Wizard Eye (the eye on the map), Fly, Fire Resistance, Shield, Heroism; Bless on two members (one coin each where the star was).', data: TYPICAL },
+  all:      { label: 'all', desc: 'Every party buff: 13 slots in two rows grouped Travel | Wards | Battle | Senses; personal buffs on three members (3+ coins fold to "+N").', data: ALL },
+  expiring: { label: 'expiring', desc: 'Typical with Fly (6 m) and Wizard Eye (4 m) in their last ten minutes: amber rim, draining sweep, blink (frozen here).', data: (() => { const d = clone(TYPICAL); d.party.fly = 6 * M_; d.party.wizard = 4 * M_; return d; })() },
+  hover:    { label: 'hover (tray)', desc: 'Pointer on any tray slot: one popup lists every party buff by group with its time; the hovered one is lit.', data: ALL, hover: { kind: 'tray', id: 'res_fire' } },
+  hovermember: { label: 'hover (member)', desc: 'Pointer on a member\'s coins: that member\'s personal buffs, soonest out first.', data: ALL, hover: { kind: 'member', index: PARTY === 1 ? 0 : 2 } },
+  shared:   { label: 'shared', desc: 'Bless on all five members folds into one tray slot with a party pip instead of five coins (a personal buff the whole party has).', data: (() => { const d = clone(TYPICAL); d.personal = [[['bless', 58 * M_]], [['bless', 58 * M_]], [['bless', 61 * M_], ['might', 40 * M_]], [['bless', 58 * M_]], [['bless', 58 * M_]]]; return d; })() },
+};
+const st = STATES[STATE] || STATES.typical;
+const DATA = forParty(clone(st.data));
+
+// ---------------------------------------------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------------------------------------------
+const EXPIRY = 600; // seconds: the last ten game minutes
+function px(v) { return (v * S) + 'px'; }
+function el(cls, x, y, w, h, parent) {
+  const d = document.createElement('div');
+  d.className = 'abs ' + cls;
+  d.style.left = x + 'px'; d.style.top = y + 'px';
+  if (w != null) d.style.width = w + 'px';
+  if (h != null) d.style.height = h + 'px';
+  (parent || stage).appendChild(d);
+  return d;
+}
+function img(src, w, h, parent, cls) {
+  const i = document.createElement('img');
+  i.src = ART + src + '.png';
+  if (w != null) i.style.width = w + 'px';
+  if (h != null) i.style.height = h + 'px';
+  if (cls) i.className = cls;
+  parent.appendChild(i);
+  return i;
+}
+function shortTime(s) {
+  if (s >= 3600) return Math.floor(s / 3600) + 'h';
+  return Math.max(1, Math.round(s / 60)) + 'm';
+}
+function longTime(s) {
+  const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+  return h > 0 ? (m > 0 ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
+}
+const audit = { mine: [], today: [] };
+
+// ---------------------------------------------------------------------------------------------------------------
+// The compass hub: minimap geometry (OutdoorMinimapFrame: top right, offset -14/24, map 112 at 6.72)
+// ---------------------------------------------------------------------------------------------------------------
+const CX = W - 76.72 * S, CY = 80 * S;
+
+// Ledger plate: today's clock plate widened; the time stays centred over the map.
+const LEDGER = { x: CX - 80 * S, y: 5 * S, w: 150 * S, h: 14 * S };
+{
+  const p = el('ledger', LEDGER.x, LEDGER.y, LEDGER.w, LEDGER.h);
+  const seg = (x0, x1) => { const s = el('seg', x0 - LEDGER.x, 0, x1 - x0, null, p); s.style.height = '100%'; return s; };
+  const gold = seg(CX - 79 * S, CX - 26 * S);
+  img('scorebg_gold', 15 * S, 7.7 * S, gold).style.marginRight = (2.5 * S) + 'px';
+  const g = document.createElement('span'); g.className = 'num'; g.textContent = '10000'; g.style.fontSize = px(9.6);
+  gold.appendChild(g);
+  const time = seg(CX - 23 * S, CX + 23 * S);
+  const t = document.createElement('span'); t.className = 'num time'; t.textContent = '9:07 am'; t.style.fontSize = px(10.4);
+  time.appendChild(t);
+  const food = seg(CX + 26 * S, CX + 68 * S);
+  img('scorebg_food', 15 * S, 7.7 * S, food).style.marginRight = (2.5 * S) + 'px';
+  const f = document.createElement('span'); f.className = 'num'; f.textContent = '7'; f.style.fontSize = px(9.6);
+  food.appendChild(f);
+  for (const gx of [CX - 24.5 * S, CX + 24.5 * S]) {
+    const d = img('obsidian_hud_selection_diamond', 5 * S, 5 * S, p, 'gem');
+    d.style.left = (gx - LEDGER.x) + 'px';
+  }
+  // Today's clock plate is part of the backdrop and stays under the ledger: count only the widening.
+  audit.mine.push(['Ledger plate (widening of the clock plate)', LEDGER.w * LEDGER.h - 58 * S * 14 * S]);
+}
+
+// Command studs on the map's left rim, top to bottom.
+const STUDS = [
+  ['obsidian_books', 'Spellbook and journal'], ['obsidian_party', 'Quick reference'],
+  ['obsidian_statistics', 'Statistics'], ['obsidian_rest', 'Rest'], ['obsidian_options', 'Options'],
+];
+const STUD_R = 72 * S, STUD_D = 17 * S;
+STUDS.forEach(([icon], i) => {
+  const a = (140 + 15 * i) * Math.PI / 180;
+  const x = CX + STUD_R * Math.cos(a) - STUD_D / 2, y = CY - STUD_R * Math.sin(a) - STUD_D / 2;
+  const s = el('stud', x, y, STUD_D, STUD_D);
+  s.style.setProperty('--ring', (0.95 * S) + 'px');
+  img(icon, 12.5 * S, 12.5 * S, s);
+  audit.mine.push(['Command stud', STUD_D * STUD_D]);
+});
+
+// Wizard Eye: a jewel hanging from the ledger plate over the top of the map.
+if (DATA.party.wizard) {
+  const d = 15 * S;
+  const s = el('socket', CX - d / 2, 15 * S, d, d);
+  s.style.setProperty('--ring', (1.1 * S) + 'px');
+  img('eye_near', 12.5 * S, null, s);
+  if (DATA.party.wizard <= EXPIRY) {
+    s.classList.add('exp');
+    s.style.setProperty('--frac', (DATA.party.wizard / EXPIRY * 360) + 'deg');
+  }
+  audit.mine.push(['Wizard Eye jewel', d * d]);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Party buff tray: right-aligned left of the ledger plate, grows left, wraps to a second row after 8 slots.
+// ---------------------------------------------------------------------------------------------------------------
+const SLOT_W = 17 * S, SLOT_H = 20.3 * S, GAP = 2 * S, GROUP_GAP = 6 * S, ROW_GAP = 2.4 * S, PER_ROW = 8;
+const TRAY_RIGHT = LEDGER.x - 3.5 * S, TRAY_TOP = 5 * S;
+const PARTY_SIZE = PARTY;
+
+// Personal buffs every member has fold into the tray (only with two or more members).
+const folded = [];
+if (PARTY_SIZE >= 2) {
+  for (const id of Object.keys(CB)) {
+    if (DATA.personal.slice(0, PARTY_SIZE).every(list => list.some(([b]) => b === id))) {
+      const secs = Math.min(...DATA.personal.map(list => list.find(([b]) => b === id)[1]));
+      folded.push([id, secs]);
+      DATA.personal = DATA.personal.map(list => list.filter(([b]) => b !== id));
+    }
+  }
+}
+
+const traySlots = []; // {kind, group, ...}
+for (const g of GROUPS) {
+  const ids = Object.keys(PB).filter(id => PB[id].group === g.id && DATA.party[id] && !PB[id].onMap);
+  if (g.id === 'wards') {
+    if (ids.length) traySlots.push({ kind: 'ward', group: g.id, ids, secs: Math.min(...ids.map(i => DATA.party[i])) });
+  } else {
+    for (const id of ids) traySlots.push({ kind: 'buff', group: g.id, id, secs: DATA.party[id] });
+  }
+  if (g.id === 'battle') for (const [id, secs] of folded) traySlots.push({ kind: 'fold', group: g.id, id, secs });
+}
+
+const placed = [];
+{
+  let x = TRAY_RIGHT, row = 0, inRow = 0, prevGroup = null;
+  for (const s of traySlots) {
+    if (inRow === PER_ROW) { row++; inRow = 0; x = TRAY_RIGHT; prevGroup = null; }
+    if (prevGroup && prevGroup !== s.group) {
+      // a divider between groups
+      const dx = x - GROUP_GAP / 2 - GAP / 2;
+      placed.push({ divider: true, x: dx - 0.6 * S, y: TRAY_TOP + row * (SLOT_H + ROW_GAP) + 1.5 * S });
+      x -= GROUP_GAP;
+    } else if (inRow > 0) {
+      x -= GAP;
+    }
+    x -= SLOT_W;
+    placed.push({ ...s, x, y: TRAY_TOP + row * (SLOT_H + ROW_GAP) });
+    inRow++;
+    prevGroup = s.group;
+  }
+}
+const hover = st.hover || null;
+for (const p of placed) {
+  if (p.divider) {
+    const d = el('divider', p.x, p.y, 1.2 * S, SLOT_H - 3 * S);
+    img('obsidian_hud_selection_diamond', 4.4 * S, 4.4 * S, d);
+    continue;
+  }
+  const s = el('slot', p.x, p.y, SLOT_W, SLOT_H);
+  audit.mine.push(['Tray slot', SLOT_W * SLOT_H]);
+  const icoX = 1.5 * S, icoY = 1.5 * S, ico = 14 * S;
+  if (p.kind === 'ward') {
+    const box = el('icon', icoX, icoY, ico, ico, s);
+    if (p.ids.length === 1) {
+      // One ward: its gem fills the slot (the popup names it); the other five stay as faint pips.
+      const sz = 10.5 * S;
+      const i = img('gem_' + p.ids[0].slice(4), sz, sz, box, 'gem');
+      i.style.left = (ico - sz) / 2 + 'px'; i.style.top = (ico - sz) / 2 + 'px'; i.style.objectFit = 'contain';
+    }
+    if (p.ids.length > 1) GEM_ORDER.forEach((gem, k) => {
+      const a = (90 - 60 * k) * Math.PI / 180;
+      const gx = ico / 2 + 4.5 * S * Math.cos(a), gy = ico / 2 - 4.5 * S * Math.sin(a);
+      const on = p.ids.includes('res_' + gem);
+      const sz = 5.2 * S;
+      if (!on) {
+        el('gemsock', gx - 1.4 * S, gy - 1.4 * S, 2.8 * S, 2.8 * S, box);
+      } else {
+        const i = img('gem_' + gem, sz, sz, box, 'gem');
+        i.style.left = (gx - sz / 2) + 'px'; i.style.top = (gy - sz / 2) + 'px'; i.style.objectFit = 'contain';
+      }
+    });
+  } else {
+    const def = p.kind === 'fold' ? CB[p.id] : PB[p.id];
+    const i = img(def.icon, ico, ico, s, 'icon');
+    i.style.left = icoX + 'px'; i.style.top = icoY + 'px'; i.style.objectFit = 'contain';
+    if (def.anim) s.classList.add('anim');
+    if (def.blink) s.classList.add('blink');
+    if (p.kind === 'fold') {
+      const pip = el('pip', SLOT_W - 6.2 * S, 0.6 * S, 5.6 * S, 5.6 * S, s);
+      pip.textContent = PARTY_SIZE; pip.style.fontSize = px(4.6); pip.style.lineHeight = (5.6 * S) + 'px';
+    }
+  }
+  if (p.secs <= EXPIRY) {
+    s.classList.add('exp');
+    const w = el('wipe', icoX, icoY, ico, ico, s);
+    w.style.setProperty('--frac', (p.secs / EXPIRY * 360) + 'deg');
+  }
+  const t = el('timer', 0, 15.6 * S, null, 4.7 * S, s);
+  t.style.fontSize = px(5.4); t.style.lineHeight = (4.7 * S) + 'px';
+  t.textContent = shortTime(p.secs);
+  if (hover && hover.kind === 'tray' && (p.id === hover.id || (p.kind === 'ward' && hover.id.startsWith('res_')))) {
+    s.classList.add('hot');
+    p.hot = true;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Personal coins: a column in the gap right of each portrait's mana arc, growing up from today's star.
+// ---------------------------------------------------------------------------------------------------------------
+const MEMBER_PITCH = 80 * S, COIN_D = 10.5 * S;
+// Coin centres relative to the portrait oval's centre (H - 52.2 units): the first sits exactly on today's star
+// (ObsidianPcNPersonalBuffs), the next two climb along the outside of the mana arc.
+const OVAL_CY = H - 52.2 * S;
+const COIN_POS = [[29, 35.2], [35.6, 25.2], [39.3, 14.2]];
+function memberX(i) { return W / 2 + (i - (PARTY_SIZE - 1) / 2) * MEMBER_PITCH; }
+function sortedPersonal(list) {
+  return [...list].sort((a, b) => {
+    const ea = a[1] <= EXPIRY ? 0 : 1, eb = b[1] <= EXPIRY ? 0 : 1;
+    return ea - eb || CB[a[0]].rank - CB[b[0]].rank || a[1] - b[1];
+  });
+}
+const coinCols = [];
+for (let m = 0; m < PARTY_SIZE; m++) {
+  const list = sortedPersonal(DATA.personal[m] || []);
+  if (!list.length) continue;
+  const shown = list.length > 3 ? list.slice(0, 2) : list;
+  const items = shown.map(b => ({ b }));
+  if (list.length > 3) items.push({ more: list.length - 2 });
+  const last = COIN_POS[items.length - 1];
+  const cx = memberX(m) + last[0] * S;
+  items.forEach((it, k) => {
+    const x = memberX(m) + COIN_POS[k][0] * S - COIN_D / 2, y = OVAL_CY + COIN_POS[k][1] * S - COIN_D / 2;
+    const c = el('coin', x, y, COIN_D, COIN_D);
+    c.style.setProperty('--ring', (0.65 * S) + 'px');
+    if (it.more) {
+      c.classList.add('more');
+      const l = el('letter', 0, 0, null, null, c); l.style.position = 'absolute'; l.style.inset = '0';
+      l.textContent = '+' + it.more; l.style.fontSize = px(5.2);
+    } else {
+      const def = CB[it.b[0]];
+      if (def.icon) img(def.icon, 11.5 * S, 11.5 * S, c);
+      else if (def.gem) img('gem_' + def.gem, 6.5 * S, 6.5 * S, c).style.borderRadius = '0';
+      else { const l = el('letter', 0, 0, null, null, c); l.style.inset = '0'; l.textContent = def.letter; l.style.fontSize = px(5.4); }
+      if (it.b[1] <= EXPIRY) { c.classList.add('exp'); c.style.setProperty('--frac', (it.b[1] / EXPIRY * 360) + 'deg'); }
+    }
+    if (hover && hover.kind === 'member' && hover.index === m) c.classList.add('hot');
+  });
+  coinCols.push({ m, cx, top: OVAL_CY + last[1] * S - COIN_D / 2, list });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Popups
+// ---------------------------------------------------------------------------------------------------------------
+function iconCell(def, size, parent) {
+  const c = document.createElement('div'); c.className = 'ic';
+  c.style.width = c.style.height = size + 'px'; c.style.marginRight = (3 * S) + 'px';
+  if (def.icon) { const i = img(def.icon, size, size, c); i.style.objectFit = 'contain'; }
+  else if (def.gem) img('gem_' + def.gem, size * .8, size * .8, c).style.objectFit = 'contain';
+  else { c.style.fontFamily = 'Fondamento'; c.style.fontSize = (size * .62) + 'px'; c.style.color = '#f1e4c2'; c.textContent = def.letter; }
+  parent.appendChild(c);
+}
+function row(parent, def, secs, hot, note) {
+  const r = document.createElement('div'); r.className = 'r' + (secs <= EXPIRY ? ' exp' : '') + (hot ? ' hot' : '');
+  r.style.height = (10.4 * S) + 'px'; r.style.padding = `0 ${2 * S}px`;
+  iconCell(def, 8.8 * S, r);
+  const n = document.createElement('div'); n.className = 'nm'; n.textContent = def.name + (note || '');
+  n.style.fontSize = px(6.6);
+  const t = document.createElement('div'); t.className = 'tm'; t.textContent = longTime(secs); t.style.fontSize = px(6.4);
+  t.style.marginLeft = (6 * S) + 'px';
+  r.appendChild(n); r.appendChild(t); parent.appendChild(r);
+}
+function popup(x, y, w) {
+  const p = el('popup', x, y, w, null);
+  p.style.padding = `${3 * S}px ${3.5 * S}px ${3.5 * S}px`;
+  return p;
+}
+if (hover && hover.kind === 'tray') {
+  const w = 132 * S;
+  const lowest = Math.max(...placed.filter(p => !p.divider).map(p => p.y + SLOT_H));
+  const p = popup(TRAY_RIGHT - w, lowest + 4 * S, w);
+  const hd = document.createElement('div'); hd.className = 'hd'; hd.textContent = 'Party spells';
+  hd.style.fontSize = px(8.5); hd.style.marginBottom = (1.5 * S) + 'px'; p.appendChild(hd);
+  for (const g of GROUPS) {
+    const ids = Object.keys(PB).filter(id => PB[id].group === g.id && DATA.party[id]);
+    const fl = g.id === 'battle' ? folded : [];
+    if (!ids.length && !fl.length) continue;
+    const gh = document.createElement('div'); gh.className = 'grp'; gh.textContent = g.name;
+    gh.style.fontSize = px(6.2); gh.style.margin = `${2 * S}px 0 ${1 * S}px`; p.appendChild(gh);
+    for (const id of ids) row(p, PB[id], DATA.party[id], id === hover.id, PB[id].onMap ? ' (on the map)' : '');
+    for (const [id, secs] of fl) row(p, CB[id], secs, false, ` (all ${PARTY_SIZE})`);
+  }
+  // pointer over the hovered slot
+  const h = placed.find(q => q.hot);
+  if (h) drawCursor(h.x + SLOT_W * .62, h.y + SLOT_H * .55);
+}
+if (hover && hover.kind === 'member') {
+  const col = coinCols.find(c => c.m === hover.index);
+  if (col) {
+    const w = 118 * S;
+    const list = col.list;
+    const hgt = (3 + 3.5 + 10 + list.length * 10.4) * S;
+    const x = Math.min(W - w - 6 * S, Math.max(6 * S, col.cx - w / 2));
+    const p = popup(x, H - 106 * S - hgt, w);
+    const hd = document.createElement('div'); hd.className = 'hd';
+    hd.textContent = `${NAMES[hover.index]}, ${CLASSES[hover.index]}`; hd.style.fontSize = px(8.5);
+    hd.style.marginBottom = (1.5 * S) + 'px'; p.appendChild(hd);
+    for (const [id, secs] of list) row(p, CB[id], secs, false);
+    drawCursor(col.cx + 2 * S, col.top + 6 * S);
+  }
+}
+function drawCursor(x, y) {
+  const c = el('cursor', x, y, 0, 0);
+  const s = 9 * S;
+  c.innerHTML = `<svg width="${s}" height="${s * 1.4}" viewBox="0 0 10 14"><path d="M0 0 L0 11 L3 8.4 L5.2 13 L7 12.2 L4.9 7.7 L8.6 7.7 Z" fill="#f4ead2" stroke="#2a2016" stroke-width=".9"/></svg>`;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Today's footprint (for the comparison overlay and the measured numbers)
+// ---------------------------------------------------------------------------------------------------------------
+{
+  const sb = S;                       // top bar scale group: 298 x 26 units
+  const sp = W / 965;                 // the buff panels and movement icons scale with width (reference_width 965)
+  const bar = [0, 0, 298 * sb, 26 * sb];
+  audit.today.push(['Top bar (gold, food, five commands)', bar]);
+  const any = (grp) => Object.keys(DATA.party).some(id => grp(id));
+  const heroIds = ['res_fire', 'res_air', 'res_water', 'res_earth', 'res_mind', 'res_body', 'shield', 'heroism', 'haste', 'immolation', 'glamour'];
+  const skullIds = ['torch', 'wizard', 'feather', 'detect', 'stoneskin', 'dog', 'pfm'];
+  const panelX = 3 * sb, panelY = 26 * sb + 6 * sb, panel = 60 * sp;
+  if (any(id => heroIds.includes(id))) audit.today.push(['Armour-doll panel', [panelX, panelY, panel, panel]]);
+  if (any(id => skullIds.includes(id))) audit.today.push(['Skull panel', [panelX + panel + 7 * sp, panelY, panel, panel]]);
+  let mx = panelX + 2 * panel + 14 * sp;
+  for (const id of ['fly', 'levitate', 'waterwalk']) {
+    if (!DATA.party[id]) continue;
+    const m = 48 * sp;
+    audit.today.push([PB[id].name + ' indicator', [mx, panelY + (panel - m) / 2, m, m]]);
+    mx += m + 4 * sp;
+  }
+}
+const todayArea = audit.today.reduce((a, [, r]) => a + r[2] * r[3], 0);
+const mineArea = audit.mine.reduce((a, [, v]) => a + v, 0);
+const tl = { x: 0, y: 0, w: 0, h: 0 };
+for (const [, r] of audit.today) { tl.w = Math.max(tl.w, r[0] + r[2]); tl.h = Math.max(tl.h, r[1] + r[3]); }
+const pre = document.createElement('pre'); pre.id = 'audit'; pre.style.display = 'none';
+pre.textContent = JSON.stringify({ W, H, state: STATE, todayArea: Math.round(todayArea), mineArea: Math.round(mineArea),
+  freed: Math.round(todayArea - mineArea), topLeftBox: [Math.round(tl.w), Math.round(tl.h)],
+  today: audit.today.map(([n, r]) => [n, r.map(Math.round)]),
+  trayBox: placed.length ? (() => { const xs = placed.filter(p => !p.divider); return [Math.round(Math.min(...xs.map(p => p.x))), Math.round(TRAY_TOP), Math.round(TRAY_RIGHT), Math.round(Math.max(...xs.map(p => p.y)) + SLOT_H)]; })() : null,
+  slots: placed.filter(p => !p.divider).length });
+document.body.appendChild(pre);
+
+if (GHOST) {
+  for (const [n, r] of audit.today) {
+    const g = el('ghost', r[0], r[1], r[2], r[3]);
+    const s = document.createElement('span'); s.innerHTML = `${n}<br>${Math.round(r[2])}×${Math.round(r[3])}`; g.appendChild(s);
+  }
+  // The proposal's own pieces over the 3D view, in green.
+  const mineBoxes = [['Ledger', LEDGER.x, LEDGER.y, LEDGER.w, LEDGER.h]];
+  const studXs = STUDS.map((_, i) => CX + STUD_R * Math.cos((140 + 15 * i) * Math.PI / 180));
+  const studYs = STUDS.map((_, i) => CY - STUD_R * Math.sin((140 + 15 * i) * Math.PI / 180));
+  mineBoxes.push(['Studs', Math.min(...studXs) - STUD_D / 2, Math.min(...studYs) - STUD_D / 2,
+    Math.max(...studXs) - Math.min(...studXs) + STUD_D, Math.max(...studYs) - Math.min(...studYs) + STUD_D]);
+  const slotsOnly = placed.filter(p => !p.divider);
+  if (slotsOnly.length) {
+    const x0 = Math.min(...slotsOnly.map(p => p.x)), y1 = Math.max(...slotsOnly.map(p => p.y)) + SLOT_H;
+    mineBoxes.push(['Tray', x0, TRAY_TOP, TRAY_RIGHT - x0, y1 - TRAY_TOP]);
+  }
+  for (const [n, x, y, w, h] of mineBoxes) {
+    const g = el('mine', x - 4, y - 4, w + 8, h + 8);
+    if (n === 'Tray') { const s = document.createElement('span'); s.style.top = (h + 12) + 'px'; s.style.whiteSpace = 'nowrap';
+      s.textContent = `Tray: ${slotsOnly.length} slots`; g.appendChild(s); }
+  }
+  const k = (v) => (v / 1000).toFixed(1) + 'k';
+  const lg = el('legend', 40 * S, 120 * S, null, null);
+  lg.innerHTML = `<b>Red, today (${STATE}):</b> ${k(todayArea)} px² of HUD over the 3D view, all of it in the top left<br>` +
+    `<b>Proposal E:</b> ${k(mineArea)} px² (ledger widening, five studs, tray${DATA.party.wizard ? ', eye jewel' : ''})<br>` +
+    `<b>Freed:</b> ${k(todayArea - mineArea)} px²; the top-left ${Math.round(tl.w)}×${Math.round(tl.h)} box is empty<br>` +
+    `<span style="color:#aaa">Personal coins sit inside the party frame and cost the 3D view nothing.</span>`;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Viewer chrome: buttons, description, fit to window
+// ---------------------------------------------------------------------------------------------------------------
+{
+  const b = document.getElementById('buttons');
+  const t = document.createElement('span'); t.className = 'title'; t.textContent = 'E · Compass Hub'; b.appendChild(t);
+  const link = (label, params, on) => {
+    const a = document.createElement('a'); a.textContent = label; a.className = on ? 'on' : '';
+    const q = new URLSearchParams({ state: STATE, w: W, ghost: GHOST ? '1' : '0', ...params });
+    a.href = '?' + q.toString(); b.appendChild(a);
+  };
+  for (const [id, s] of Object.entries(STATES)) link(s.label, { state: id }, id === STATE);
+  const sep = () => { const s = document.createElement('span'); s.className = 'sep'; b.appendChild(s); };
+  sep();
+  link('2560×1440 · 5 members', { w: 2560 }, W === 2560);
+  link('1600×900 · 1 member', { w: 1600 }, W === 1600);
+  sep();
+  link(GHOST ? 'hide today\'s footprint' : 'show today\'s footprint', { ghost: GHOST ? '0' : '1' }, GHOST);
+  const full = document.createElement('a'); full.textContent = 'full size';
+  full.href = '?' + new URLSearchParams({ state: STATE, w: W, ghost: GHOST ? '1' : '0', capture: '1' }).toString();
+  full.target = '_blank'; b.appendChild(full);
+  document.getElementById('desc').textContent = st.desc;
+}
+function fit() {
+  const view = document.getElementById('view');
+  const vw = view.clientWidth, vh = view.clientHeight;
+  const k = CAPTURE ? 1 : Math.min(vw / W, vh / H);
+  stage.style.transform = `scale(${k})`;
+  stage.style.left = CAPTURE ? '0px' : Math.max(0, (vw - W * k) / 2) + 'px';
+}
+window.addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>

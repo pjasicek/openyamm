@@ -1,0 +1,12 @@
+format: 0
+id: kw67_room
+name: W-6 and W-7 Fixture Room
+world: mm6
+kind: indoor
+profile: dungeon
+map_stats:
+  id: 9401
+  reference: 6d01.blv
+  encounter_chance: 0
+  treasure_level: 1
+notes: "Lane E's fixture for Kore W-6 and W-7: a pool whose surface follows a rising block (water `follows`), and a sweep bar that keeps turning and pushes (turn `spin`, `bodies: push`). Run by w67_room/make_mount.sh."

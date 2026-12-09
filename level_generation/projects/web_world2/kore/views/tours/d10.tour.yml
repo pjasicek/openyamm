@@ -1,0 +1,35 @@
+# Kore intended views for D10 The Rot: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d10
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d10_v1_mycelium_veils
+  position:
+  - 7040
+  - 1088
+  - 0
+  yaw: 6.0214
+  pitch: 0.0698
+- name: d10_v2_spore_hall
+  position:
+  - 11136
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1396
+- name: d10_v3_culls_rise
+  position:
+  - 12544
+  - -2560
+  - -1024
+  yaw: 4.7124
+  pitch: 0.1396
+- name: d10_v4_glowcap_cathedral
+  position:
+  - 15744
+  - -1024
+  - -512
+  yaw: 0.0000
+  pitch: 0.1396

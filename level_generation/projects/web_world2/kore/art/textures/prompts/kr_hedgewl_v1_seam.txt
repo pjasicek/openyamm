@@ -1,0 +1,7 @@
+Use case: precise-object-edit.
+Reference 1 is a texture for a fantasy RPG that will repeat seamlessly from left to right only; it was rolled
+sideways by half, so it shows a hard straight seam along its vertical centre line where mismatched parts meet.
+Repaint only a narrow band, about one tenth of the width, along that vertical centre line, so everything continues
+naturally and invisibly across it, with the same features, colours, brightness and scale as on either side, the
+top and bottom edges kept exactly where they are. Keep every other part of the picture exactly as it is, at the same
+positions and the same framing. No new objects, no frame, no vignette, flat even lighting.

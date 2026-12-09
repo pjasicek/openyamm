@@ -1392,7 +1392,7 @@ rooms:
     platforms:
       - {rise: 16, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[1896, 237], [1757, 98], [1757, -98], [1896, -237], [2092, -237], [2231, -98], [2231, 98], [2092, 237]], top_surface: {texture: hh_alloyfl, size: [256, 256]}}
     ceiling_levels:
-      - ceiling: 1600
+      - ceiling: 1440
         top_scale: 0.45
         surface: {texture: hh_alloywl, size: [256, 256]}
     beams:
@@ -1400,97 +1400,97 @@ rooms:
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1250
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[1994, 626], [1994, 312]]
         width: 48
         depth: 40
-        bottom: 1250
-        bottom_end: 1531
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
       - path: [[1537, 457], [1551, 443]]
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1249
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[1551, 443], [1773, 221]]
         width: 48
         depth: 40
-        bottom: 1249
-        bottom_end: 1530
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
       - path: [[1348, 0], [1368, 0]]
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1250
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[1368, 0], [1682, 0]]
         width: 48
         depth: 40
-        bottom: 1250
-        bottom_end: 1531
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
       - path: [[1537, -457], [1551, -443]]
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1249
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[1551, -443], [1773, -221]]
         width: 48
         depth: 40
-        bottom: 1249
-        bottom_end: 1530
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
       - path: [[1994, -646], [1994, -626]]
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1250
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[1994, -626], [1994, -312]]
         width: 48
         depth: 40
-        bottom: 1250
-        bottom_end: 1531
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
       - path: [[2451, -457], [2437, -443]]
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1249
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[2437, -443], [2215, -221]]
         width: 48
         depth: 40
-        bottom: 1249
-        bottom_end: 1530
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
       - path: [[2640, 0], [2620, 0]]
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1250
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[2620, 0], [2306, 0]]
         width: 48
         depth: 40
-        bottom: 1250
-        bottom_end: 1531
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
       - path: [[2451, 457], [2437, 443]]
         width: 48
         depth: 40
         bottom: 1184
-        bottom_end: 1249
+        bottom_end: 1239
         surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
       - path: [[2437, 443], [2215, 221]]
         width: 48
         depth: 40
-        bottom: 1249
-        bottom_end: 1530
+        bottom: 1239
+        bottom_end: 1379
         surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
     notes: "Painting d10_b: the purest Ancient room; the console on the east side."
   - id: room:vestry

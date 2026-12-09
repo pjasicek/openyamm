@@ -1,0 +1,35 @@
+# Kore intended views for D08 The Granary: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d08
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d08_v1_silo_floor
+  position:
+  - 2176
+  - -192
+  - 0
+  yaw: 0.0000
+  pitch: 0.2094
+- name: d08_v2_chute_hall
+  position:
+  - 5504
+  - -512
+  - 0
+  yaw: 0.0873
+  pitch: 0.1396
+- name: d08_v3_dust_loft
+  position:
+  - 6912
+  - -2176
+  - 512
+  yaw: 4.9742
+  pitch: 0.1396
+- name: d08_v4_mill_room
+  position:
+  - 8896
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1047

@@ -1,0 +1,1307 @@
+# Kore intended views, list A: the Rind (R00, kr_rind.blv, 7 views) and D01 to D07 (S 3, M 4, L 5).
+# Format and rules: views/SPEC.md. Drawn from baseline/world (dungeons, breakables, environment, outdoor),
+# baseline/combat (placement, bosses, ambushes, monsters) and lanes T, D, P (2026-12-04).
+#
+# Every camera stands inside its room's box at floor z + 176 and was checked by projection: what in_frame names is
+# inside the 82 by 60 degree frame. Where the baseline leaves a position open (fin spacing, bank or landing places,
+# the miniatures' orientation) the in_frame says which plain reading the view takes. Where the baseline's own
+# numbers stop the view from showing its set piece (the Lock's window sill, the Limb from the gate ring) the
+# in_frame says so; those points are listed for lane W in the orchestrator's report.
+#
+# Revision 4 (lane W's fix pass, 2026-12-04): the baseline now gives those positions and fixes (views/BASELINE_GAPS.md,
+# baseline/world/CHANGES.md "Revision 4"). Entries were brought into line with it; rind_v1 and rind_v2 changed what
+# they show (the Limb now runs level to a near horizon) and are to be repainted.
+
+# ===================================================================================================== R00 the Rind
+- id: rind_v1_dock_arrival
+  map: kr_rind.blv
+  title: The Dock, the arrival
+  kind: room
+  room: 1
+  camera:
+    at: [640, -13312, -208]
+    yaw: 0
+    pitch: 0
+  light: "Held 00:00 for good (kr_rind): black sky, hard stars above and below the horizon, green aurora low in the north; night ambient (never under 0.18); the gate ring's cyan glow from behind the camera; air-snow in a hard wind"
+  in_frame: >-
+    The Dock (6,144 east-west by 4,096 north-south, floor -384), from 640 east of the gate ring (0, -13,312, on its
+    pad, behind the camera), facing east as the party arrives. Ahead 2,432 of open floor to the parapet (96 high,
+    its top 80 under the eye) that runs the whole east side and spans the frame edge to edge (4,096 across at that
+    distance). Beyond it the Limb's ice (room 12) runs on flush with the parapet's top for 2,048 (revision 4): from
+    here a thin bright band of ice between the parapet's line (1.9 degrees under the eye) and a near horizon about
+    4,700 away (1 degree under the eye), where the ice curves down out of sight toward its far edge 2,144 lower.
+    From that horizon up, sky: stars start right at the ice's edge, a little under the eye line (preset
+    below_horizon: sky), so the hull reads as the limb of a small moon. Left edge: the east jamb of the arch to the
+    heated track (2,048 wide, 1,024 high) in the north side. The south gantry wall stays just outside the right
+    edge. Aurora low on the left.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing on a wide
+    landing pad of bone-white hull plate at night, looking east. The snow-dusted plate floor runs 24 m ahead to a
+    low parapet 1 m high that spans the whole view. Beyond the parapet the ground goes on as a pale band of
+    blue-white ice, flush with the parapet's top, to a horizon only 47 m away and just below eye level, where it
+    visibly curves down out of sight like the edge of a small moon. Past that near horizon there is only black sky
+    with hard stars, beginning right at the ice's edge. On the far left, the square jamb of a wide opening 20 m wide
+    and 10 m tall. A green aurora hangs low on the left. Fine snow streams sideways in a hard wind. Cold cyan light
+    from a glowing ring behind the viewer falls across the floor. Weathered bone-white alloy plate with inlaid
+    seams, blue ice in the joints. Vast, quiet, empty. No people, no creatures, no text.
+  built: >-
+    An open-sky court: floor faces kr_rahull with the Rind's ground drawn as terrain where lane T has the materials
+    (snow crust, bare plate in two shades of kr_hullplate). The east side is the parapet (96 high, kr_rahull with
+    kr_ratrim) with an unseen wall (visible: false) above it; past it the Limb view room 12: an ice floor
+    (floor_points) flush with the parapet's top (-288) for its first 2,048, then curving down to -2,432 at its far
+    edge, and sky surfaces. Sky: open_sky with the kr_rind preset (below_horizon: sky, rim_glow aurora), weather
+    snow, held 00:00 (W-1). The gate ring kr_gate_ring on its pad behind the camera, its glow a bake emitter. Arch
+    1-2 an opening 2,048 by 1,024 in the north side. Nothing placed: the room is quiet (K-16).
+  checks:
+    - "Past the parapet a band of ice runs flush with its top to a near horizon just under the eye line, curving away"
+    - "Stars begin right at the ice's edge; no far ground or horizon haze beyond it"
+    - "The parapet spans the frame edge to edge at about 24 m, knee high"
+    - "Cyan light from the gate ring behind the camera falls across the floor; the floor is not evenly lit"
+    - "The aurora is low on the left and snow blows across the frame"
+  refs: [r01_dock, s01_sky_rind]
+
+- id: rind_v2_heated_track
+  map: kr_rind.blv
+  title: The heated track beside the Limb
+  kind: room
+  room: 2
+  camera:
+    at: [2944, -10880, -196]
+    yaw: 95
+    pitch: 0
+  light: "Held 00:00 (kr_rind): black sky, stars above and below the horizon, aurora low in the north; night ambient; the leak's white plume; air-snow"
+  in_frame: >-
+    The heated track (2,048 wide, 4,096 long, rising 384 northward to the Skylight court's rim; floor -372 at the
+    camera), from its south end, 128 from the parapet, looking north. Right: the parapet (96 high) runs north the
+    whole length; beyond it the Limb (room 12), blue ice 6,144 wide that runs on flush with the parapet's top for
+    2,048 (revision 4) and then curves down to its far edge: from here a broad level shelf of ice to the right, out to
+    a near horizon about 2,400 east, just under the eye, where it curves away out of sight, and past it stars below
+    the horizon. The falling part is never seen; the shelf and the curve are, from anywhere on the track. Ahead, a
+    little left: the bare plate of the track, free of ice, rising to the arch into the Skylight court (2,048 wide,
+    1,024 high) 3,950 away, the court's far ice ridges through it. Left: the west side's ice ridge (2,048 high), in
+    frame from about 2,300 ahead; by its foot, about halfway up the track, the first leak venting a plume of warm air
+    and snow, with its ice shelf hanging over it from the ridge.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing at the foot of a
+    broad road of dark hull plate at night, beside its outer edge, looking north along it. The road is 20 m wide and
+    climbs gently for 41 m to a wide square opening 20 m wide and 10 m tall. On the right a low parapet, knee high,
+    runs straight ahead along the road's whole edge; beyond it a broad shelf of blue ice, flush with the parapet's
+    top, runs out 20 m to a near horizon just below eye level and curves away out of sight, and past it there is only
+    black sky full of stars, below the horizon as well as above it. On the left a ridge of wind-carved ice 20 m tall;
+    halfway along it a crack in the road vents a white plume of warm air and snow, and a thick slab of ice hangs over
+    it. Bare dark grey plate with seams; green aurora far left. No people, no creatures, no text.
+  built: >-
+    Open-sky street: floor faces kr_rahull in the darker shade (the heated track's ground), a ramp rising 384 over
+    4,096. The parapet with its unseen wall along the east side as in the Dock; room 12 beyond with its ice floor
+    (floor_points: flush with the parapet's top for 2,048, then curving down) and sky surfaces (kr_rind, below_horizon
+    sky). West side an ice ridge 2,048 high of kr_raice. The leak is lane W's Lua hazard with a mist volume and a snow
+    puff for its plume; its shelf is kr_ice_shelf as a destructible (150, tag tied). Arch 2-3 an opening 2,048 by
+    1,024.
+  checks:
+    - "Beyond the parapet a level shelf of ice runs to a near horizon and curves away, stars below the horizon past it"
+    - "The track is bare dark plate, free of ice, rising toward the arch"
+    - "The leak's plume and the ice shelf over it stand by the west ridge, left of centre"
+    - "The arch into the Skylight court is ahead, a little left"
+  refs: [r01_dock, s01_sky_rind]
+
+- id: rind_v3_look_down
+  map: kr_rind.blv
+  title: The look down through the Great Skylight
+  kind: room
+  room: 4
+  camera:
+    at: [1792, -3840, 176]
+    yaw: 110
+    pitch: -30
+  light: "Held 00:00 (kr_rind); the black sky is above the frame. The light is the self-lit miniature's warm glow coming up through the glass, softened by a thin mist layer"
+  in_frame: >-
+    Standing on the Great Skylight (glass 9,216 across, flush with the rim walk at z 0), 371 inside its south-east
+    edge where the way from the heated track comes onto it, looking north-north-west and 30 degrees down. Under the
+    glass the well (1,792 deep) holds the Firstleaf miniature at 0.135 (9,216 across), lighting itself, with a thin
+    mist layer as cloud. With the deck's north to the map's north (ENGINE_WORK.md W-3): at the bottom of the frame the
+    Lilymere and the River Meads, about 1,800 under the eye; near the centre the First Tree on its hill, 5,300 away
+    (hill about 250 over the valley floor, trunk about 330 across, crown about 1,000 tall at this scale); the orchards
+    and nursery rows beyond; the deck's walls (about 650 tall here) round the edge, the north wall about 8,400 away;
+    at the top edge the far side of the well and the rim walk. The glass's eight wedge joins run toward the centre.
+    From the rim walk itself the valley floor cannot be seen (from 1,145 back the steepest line through the glass is 9
+    degrees), so the look down is taken on the glass.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted 30 degrees down,
+    standing on a vast floor of clear glass at night and looking down through it. Under the feet, 18 m below, lies
+    a whole valley in miniature, 92 m across, glowing softly from within like a lit model: a small lake right
+    below, a winding river through meadows, a round hill near the middle with one great tree 10 m tall, orchards in
+    neat rows and pink blossom, terraced nursery beds and small glasshouses, ringed at its edges by low walls. A
+    thin layer of mist drifts over it like cloud. The glass is perfectly clear, crossed by the faint seams of eight
+    huge wedges that meet toward the centre. At the top of the frame, the far edge of the glass and a rim of
+    bone-white alloy and ice. Warm spring light rises from below and lights the seams from underneath; above,
+    everything is night. No people, no creatures, no text.
+  built: >-
+    Room 4 is eight translucent wedge platforms (kr_raglass, the clear glass face lane T adds to Rime Alloy) over the
+    sunk level 5: the well's walls kr_rawall and kr_rafrost, the miniature kr_mini_first_0135 (lane P, self-lit by its
+    emissive map, no collision) on its floor, and an atmosphere.yml mist layer as cloud. Proof P1 (W-3); fallback a
+    valley painted on the well's floor in glowing textures under the same glass. Light: the model's emission and the
+    night ambient. Look Down completes on the glass by a Kore.partyNear poll (platform tops run no step events).
+  checks:
+    - "The miniature reads from above through the glass: lake, river, the Tree on its hill and the walls"
+    - "The glass reads as a surface (seams, faint reflection) without hiding the model"
+    - "The model glows warm from within; the glass seams are lit from below"
+    - "The far rim of the well is at the top edge; nothing stands on the glass"
+  refs: [k01_look_down, m02_atlas_firstleaf]
+
+- id: rind_v4_antenna_field
+  map: kr_rind.blv
+  title: The Antenna Field and the great dish
+  kind: room
+  room: 6
+  camera:
+    at: [-7424, 0, 176]
+    yaw: 180
+    pitch: 6
+  light: "Held 00:00 (kr_rind): starlight and the aurora low in the north (right of frame); night ambient; two small cyan lamps at the Lock's hatch"
+  in_frame: >-
+    The Antenna Field (8,960 east-west by 8,192 north-south, floor 0, ice ridges 2,560 high), from 512 inside its
+    east arch (from the Skylight court), looking west along the cleared way of bare plate. The great dish (4,096
+    across) at the west end, its centre about 5,900 away, with the Lock's hatch under it; the west ridge 8,450 away
+    behind it. Twenty-four masts (1,536 to 3,072 tall) stand over the field on both sides of the way, the nearest
+    about 4,200 away and rising out of the top of the frame. Six ice blisters (domes of clear ice 768 across and 320
+    high) lie off the way on the ice and snow crust; three in frame, at about 2,600 (right, north), 3,600 (left) and
+    5,200 (right), each holding a dark curled shape (R-2's tell) with a fault tag on a stake 128 tall at its edge.
+    The north and south ridges show only in the far half of the frame.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing
+    at the edge of a vast icy field at night, looking west along a cleared path of bare hull plate. The path runs
+    straight 60 m to a colossal dish antenna 41 m across on a heavy mount, with a round pressure hatch glowing cyan
+    in a low bunker beneath it. Slender masts of bone-white alloy, 15 to 31 m tall, stand scattered across the
+    field on both sides, glazed with ice and hung with icicles, the nearest rising out of the frame. Off the path,
+    domes of clear ice 8 m across and 3 m high sit on the snow crust, each with a dark curled shape frozen inside
+    and a small enamel tag on a stake beside it, its one cyan light blinking. Ridges of blue ice 26 m tall close the
+    field in the distance. Black sky, hard stars, a green aurora low on the right. Snow crust, blue ice, bone-white
+    alloy, verdigris fittings. No people, no text.
+  built: >-
+    Open-sky court: ground drawn as terrain (ice, snow crust) with the cleared way as bare plate (kr_hullplate);
+    ridges of kr_raice 2,560 high. Lane P's kr_antenna_mast (24, three heights, solid) and kr_antenna_dish (solid);
+    the Lock's hatch a door picture kr_rahatch in a low structure under the dish, two small cyan lamps as its
+    light. Six kr_ice_blister decorations as destructibles (100, tag stake), each over a plate, its Rime Walker
+    hidden at floor level inside (R-2). Sky kr_rind with snow. The weavers and the hatch crew are lane C's and not
+    painted.
+  checks:
+    - "The great dish and the Lock's hatch under it close the view down the cleared way"
+    - "At least three blisters stand off the way, each with a dark shape inside and a tagged stake"
+    - "Masts read tall and scattered, the nearest cut by the top of the frame"
+    - "The way is bare plate; the field round it is ice and snow"
+  refs: [r05_antenna, s01_sky_rind]
+
+- id: rind_v5_drift_thaw
+  map: kr_rind.blv
+  title: The Drift, a canister thaws
+  kind: moment
+  room: 7
+  camera:
+    at: [8192, -1536, -80]
+    yaw: 10
+    pitch: -4
+  light: "Held 00:00 (kr_rind): starlight, aurora low on the left (north); warm light from the opening canister's seam; night ambient; air-snow"
+  in_frame: >-
+    The Drift (8,960 by 8,192, blue ice at -256, 256 under the rim), from 1,280 inside its west arch, looking east.
+    The moment is ambush R-1: 1,300 ahead, slightly left, one of the six stock canisters, half sunk in the ice, has
+    lit its seam, run meltwater for 2 s and dropped its lid in a burst of mist; two Yetis (250 tall) step out of
+    it. Round it more of the fourteen canisters lie half sunk at angles out to the east end; one of the two cased
+    in ice (loot canisters 6 and 7, numbered from the west) is in frame on the right at about 3,400. Far ahead,
+    7,800 away in the east ridge (2,560 high): the Cold Stacks' hatch, and beside it the ice sheet across the
+    ridge gap to the Limb overlook. The side ridges are outside the frame near the camera. Canister size is not in
+    the baseline: a canister holds up to four bodies or one 286 tall, so it is drawn about 500 long.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing on a field of
+    rough blue ice at night, looking east. 13 m ahead a long ejected canister of bone-white alloy, about 5 m long
+    and half sunk in the ice at a tilt, has just burst open: warm light glows from the seam round its lid,
+    meltwater pours out, a cloud of white mist rolls off, the lid has fallen aside, and two shaggy white Yetis, each
+    2.5 m tall, are climbing out of it, steaming. Across the ice a dozen more canisters lie half buried at all
+    angles, some cracked, one cased in a block of clear ice. Far ahead, 78 m away, a ridge of ice with a sealed
+    pressure hatch glowing faint cyan, and beside it a gap closed by a sheet of clear ice. Black sky, stars, a green
+    aurora low on the left, blown snow. Blue ice, bone-white alloy, verdigris hinges. No people, no text.
+  built: >-
+    Open-sky court, ground as terrain (blue ice) 256 under the rim, ridges kr_raice. Canisters are lane P's
+    kr_canister and kr_canister_stock (the frosted paint, for the six that steam), the lid kr_canister_lid playing
+    its open clip; canisters 6 and 7 wear kr_ice_case (150, tag tied). R-1: a ring of floor plates round each stock
+    canister, a step event playing the lid clip and a mist puff, show_actors 2 s later. The hatch to kr_d02 is a
+    door picture kr_rahatch with a small cyan lamp; the ice sheet is a destructible door leaf of kr_raice (250, tag
+    wall) in the 768 by 640 opening to room 11.
+  checks:
+    - "The opening canister is the focal point: lit seam, meltwater, mist, lid down, two Yetis climbing out"
+    - "Other canisters lie half sunk all over the ice; one is cased in clear ice"
+    - "The Cold Stacks' hatch and the ice sheet read far ahead in the east ridge"
+    - "Mist comes from the canister, not from the whole field"
+  refs: [r04_drift, s01_sky_rind]
+
+- id: rind_v6_rimeworks_foot
+  map: kr_rind.blv
+  title: The Rimeworks' foot
+  kind: room
+  room: 8
+  camera:
+    at: [-3584, 7296, 176]
+    yaw: 40
+    pitch: 12
+  light: "Held 00:00 (kr_rind): the fins' glowing edges light the court; aurora behind the fins; cyan lamp at the Rimeworks' door; air-snow"
+  in_frame: >-
+    The Rimeworks' foot (9,216 east-west by 4,608 north-south, floor 0, ice ridges 2,560 high), from its south-west
+    part, looking north-east along the fins. Three radiator fins (5,120 tall) stand in a row across the court's north
+    half, evenly across the width at x -3,072, 0 and 3,072 with their feet on the line y 10,000 (dungeons.yml since
+    revision 4): the west fin's foot 2,700 away at the left edge, the middle fin 4,100 away right of centre with the
+    Rimeworks' door (a pressure hatch about 512 wide) in its foot, the east fin 7,200 away. All three rise out of the
+    top of the frame, their edges glowing. Over the north wall, three more fins against the aurora. The Spill canyon's
+    arch in the west wall is outside the frame on the left.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing on
+    a snow-swept court of hull plate at night, looking along a row of colossal radiator fins. Three thin tapering
+    blades of bone-white alloy, each 51 m tall, stand in a line across the court and recede from left to right: the
+    nearest 27 m away at the left edge, the middle one 41 m away with a round pressure hatch 5 m wide in its broad
+    foot, glowing cyan, the third 72 m away. Their edges glow a soft pale green-white along their whole height, and
+    ice glazes their flanks; all three rise out of the top of the frame. Beyond a high wall of ice at the back, more
+    fins stand against a curtain of green aurora. Black sky, stars, snow blowing in a hard wind. Plate floor, blue
+    ice, bone-white alloy. Big simple slabs. No people, no creatures, no text.
+  built: >-
+    Open-sky court: ground as terrain (snow crust over plate), walls of kr_raice. Three kr_radiator_fin decorations
+    (lane P, solid, glowing edges as their emissive), the middle framing the door to kr_d03 (door picture kr_rahatch
+    with a small cyan lamp); three more fins outside the north wall. Light: the fins' edges as bake emitters, the
+    night ambient, the kr_rind sky with snow. The Pruner flight and the hidden Rime Sentries are lane C's and not
+    painted.
+  checks:
+    - "Three fins recede in a row, all rising out of the top of the frame"
+    - "The middle fin's foot holds the Rimeworks' door, lit cyan"
+    - "The fins' edges glow and give the court its light"
+    - "More fins show beyond the north wall against the aurora"
+  refs: [r03_rimeworks, s01_sky_rind]
+
+- id: rind_v7_thaweds_pocket
+  map: kr_rind.blv
+  title: The Thawed's pocket
+  kind: room
+  room: 10
+  camera:
+    at: [-9856, 8704, -80]
+    yaw: 180
+    pitch: 4
+  light: "Held 00:00 (kr_rind): faint starlight and green aurora through the clear ice of the vault; a cool emitter in the vault so the pool reads; the water dark"
+  in_frame: >-
+    The Thawed's pocket (round, 3,584 across, floor -256, clear height 2,560), from the east shore where the Spill
+    canyon's arch (1,024 by 1,024) comes in, looking west. A shore 512 wide runs round a meltwater pool 2,560 across
+    and 768 deep, its surface 48 under the shore; the pool's near edge is just below the frame. Three ice floes (512
+    across, 48 over the water) at 1,300 to 2,200. The Thawed (a frost-rimed koi serpent, 420 tall, 170 radius) rears
+    out of the pool's middle about 1,750 away. Six icicles hang over the pool with their tips 640 over the water, four
+    in frame; their roots are above the frame. The far ice wall 3,200 away holds the hollow where the Thawed was
+    frozen. The pocket is roofed (dungeons.yml since revision 4): a vault of clear river ice at 2,560, which is what
+    the icicles hang from.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing on a narrow
+    shore of ice at the edge of a round frozen grotto at night, looking across a pool of dark meltwater 26 m wide.
+    Three flat floes of ice, 5 m across, float on the pool just above the water. In the middle of the pool a huge
+    serpent-like koi, its scales white and orange under a crust of frost, rears 4 m out of the water with jaws open
+    and long fins spread, water streaming off it. Six great icicles hang over the pool from a vault of clear ice
+    above, their points 6 m over the water, each with a small enamel tag hanging under its tip. The far wall of
+    blue ice, 32 m away, holds a ragged hollow in the shape of the creature. Cold light: starlight and a faint green
+    aurora glow through the clear vault; the water is black-green. Blue ice, frost, black water. No people, no
+    text.
+  built: >-
+    Room 10: round (12 sides), walls kr_raice, the vault kr_raice laid translucent over sky faces. The pool an
+    objects.yml water volume 2,560 across and 768 deep, surface 48 under the shore; three floes as platforms 48 over
+    the water. Six kr_icicle destructibles (40, tag hung) with tips 640 over the water; the sunk canister kr_canister
+    on the bed. The Thawed placed hidden by lane C in the far wall's hollow until the threshold step. Light: night
+    ambient plus one cool emitter in the vault.
+  checks:
+    - "The Thawed rears from the pool's middle; floes and shore read as places to stand"
+    - "Icicles hang over the water within bow shot, each with a tag under it"
+    - "The far wall shows the hollow where it was frozen"
+    - "The water is dark, its surface just below the shore"
+  refs: [r02_spill, s01_sky_rind]
+
+# ===================================================================================================== D01 the Lock
+- id: d01_v1_outer_hatch
+  map: kr_d01.blv
+  title: The Outer hatch onto the Decon vestibule
+  kind: room
+  room: 1
+  camera:
+    at: [1088, 0, 176]
+    yaw: 0
+    pitch: 0
+  light: "Indoor, cold: frost in the airlock; beyond the door, cyan trim strips, the three glowing scan bars and the cyan frames round the ceiling drawers"
+  in_frame: >-
+    The Outer hatch (1,280 square, 512 high, a frosted airlock), 192 short of its east door (512 by 448, neck 256
+    deep, open), looking east through it into the Decon vestibule (1,792 deep, 2,304 wide, 768 high). The door's
+    frosted jambs and lintel frame the view; the vestibule's full width is in view from its middle on. Three scan
+    bars (movers with glow faces) span the room and slide along it; their three emitters (tags tied) sit at the
+    walls. In the ceiling, two drawers (slabs 1,024 by 768) framed in cyan light (D01-1's tell), their tags hanging
+    96 under the near edges at twice size. In the far wall, 2,240 away, the gate to the Pressure hall (768 by 640),
+    shut.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing inside a small
+    frosted airlock 13 m square and 5 m high, close to its open inner door, 5 m wide and 4.5 m high, looking
+    through it into the next room. The near walls and the door frame are rimed with thick frost and short icicles.
+    Beyond the door lies a clean, cold chamber 23 m wide, 18 m deep and 7.7 m high: three thin bars of pale cyan
+    light span it from wall to wall at different depths, sliding slowly, each from a small emitter on the wall. In
+    its low ceiling, two long rectangular drawer panels, 10 m by 8 m, are outlined by a thin frame of cyan light,
+    a small enamel tag hanging under each. In the far wall, 22 m away, a heavy shut gate 7.7 m wide and 6.4 m high.
+    Bone-white alloy panels with inlaid lines and rounded corners, frost, cyan light strips. Quiet, clinical,
+    empty. No people, no creatures, no text.
+  built: >-
+    Room 1: walls and ceiling kr_rafrost, floor kr_rafloor; door 1-2 open for the shot. Room 2: walls kr_rawall
+    with kr_ratrim, floor kr_rafloor; three scan bars as Studio movers with glow faces and auto_return; three
+    kr_scan_emitter destructibles (60, tag tied); two ceiling recesses (ceiling_levels, 448) closed by hanging
+    platforms (base) faced kr_raslab (150, tag slab at twice size), each with an emissive cyan frame strip (the
+    tell). Gate 2-3 a door picture kr_rahatch. Light: trim and bars as emitters, low ambient.
+  checks:
+    - "The two ceiling drawers' cyan frames and their hanging tags read from this door"
+    - "Three bars of light span the vestibule"
+    - "The airlock's frost frames the view; the gate is shut in the far wall"
+  refs: [t01_rime_alloy, d01_lock]
+
+- id: d01_v2_pressure_hall
+  map: kr_d01.blv
+  title: The Pressure hall and the Hatch Warden
+  kind: room
+  room: 3
+  camera:
+    at: [3712, -1280, 176]
+    yaw: 52
+    pitch: 12
+  light: "Indoor, cold blue-white: cyan trim, the turrets' cyan eyes, a thin cyan link beam between the two turrets"
+  in_frame: >-
+    The Pressure hall (3,328 square, 1,536 high), from just inside its west gate in the south-west part, looking
+    north-east along the ceiling rail (a beam at 1,280 running east-west down the middle, its ends 2,560 apart).
+    The Hatch Warden is two turrets, each a gun pod on a mast that hangs from a rail end to the floor (body 100 by
+    200 at the floor): the west turret 1,300 away left of centre, its mast rising out of the top of the frame to
+    the rail; the east turret 3,100 away right of centre with the rail in view above it. Four pressure tanks (256
+    across) stand off the rail's line, three in frame. Six icicles hang from the ceiling with tips 640 over the
+    floor, tags under them. The east hatch (768 by 640), shut, 3,450 away in the far wall.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing
+    in the corner of a square bone-white hall 33 m across and 15 m high, looking diagonally across it. A heavy rail
+    beam runs along the ceiling 13 m up. From each end of it, 26 m apart, a slender verdigris mast hangs straight
+    down to the floor, ending in a rounded bone-white gun pod 2 m tall with twin short barrels and one glowing cyan
+    eye: two turrets, one 13 m away on the left, one 31 m away on the right, a thin thread of cyan light joining
+    them. Squat frosted pressure tanks 2.6 m across stand between them. Six long icicles hang from the ceiling,
+    their points 6 m above the floor, each with a small enamel tag below the tip. A shut round-cornered hatch in
+    the far wall. Bone-white alloy with inlaid lines, frost, cyan strips. No people, no text.
+  built: >-
+    Walls kr_rawall and kr_rafrost, floor kr_rafloor, ceiling kr_rawall; the rail a beam faced kr_rawall with
+    kr_ratrim. The two Hatch Warden turrets are lane C's kr_rail_turret, anchored under the rail ends; four tank
+    decorations (lane P dressing, solid); six kr_icicle destructibles (40, tag hung). Gate 3-4 a door picture
+    kr_rahatch, opened by the turrets' deaths. Light: cyan trim emitters; the link beam is lane C's
+    openyamm:fx/ward_link.
+  checks:
+    - "Both turrets in frame, each a pod at the foot of a mast from the rail, standing on the floor"
+    - "The rail reads as one beam joining the two masts"
+    - "Tanks stand between the turrets, off the rail's line"
+    - "Icicles with tags hang in bow shot over the floor"
+  refs: [d01_lock, b01_gardeners, t01_rime_alloy]
+
+- id: d01_v3_window_gallery
+  map: kr_d01.blv
+  title: The Window gallery over the valley
+  kind: room
+  room: 5
+  camera:
+    at: [10912, 0, -2896]
+    yaw: 0
+    pitch: -20
+  light: "Indoor, warm and mossy: daylight through the glass from the view room's sky, Firstleaf's held 08:30 (kr_first_morning; the lamp due east at 40 degrees, above the frame)"
+  in_frame: >-
+    The Window gallery (2,048 by 3,072, 1,280 high, floor -3,072), 96 from its east wall, looking east and 20 degrees
+    down through the glass wall (2,560 wide, from a sill 64 over the floor to 1,152; revision 4 lowered the sill from
+    256, which stood above the party's eye and showed only sky), which fills the frame above the sill. Beyond, the
+    valley view room (room 6, 16,384 square, floor -4,608) with the Firstleaf miniature at 1:4.5 (15,132 across,
+    centred in the room, its north to the map's north, the land outside its walls flattened) under Firstleaf's open
+    sky. The miniature's west wall runs across the view 1,430 ahead, its top 570 under the eye; past it, from about 20
+    cells in, the valley: the First Tree on its hill about 8,500 away a little left, its crown top about level with
+    the eye; the River Meads and the Lilymere to the right (south); orchards and rows to the left (north); the Season
+    Lock wall at the far side about 15,600 away; over it the hull ribs at the horizon and the pale vault. The lamp is
+    above the frame.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted 20 degrees down,
+    standing right at a window wall of glass 26 m wide, looking out and down over a whole valley in miniature. A
+    long low wall runs across the view 18 m ahead, just below eye level, and past it a green spring valley 145 m
+    across spreads out like a model: a hill with one great tree near the middle 88 m away, meadows, a winding river
+    to a lake on the right, orchards in neat rows and pink blossom on the left, small glasshouses, and at the far
+    side, 150 m off, a high dividing wall. Above the far wall, the built sky: a pale luminous vault with faint
+    panel seams and colossal pale hull ribs rising at the horizon. Bright morning light falls from high ahead. A
+    low sill and the window's alloy frame cross the bottom of the frame; the gallery's bone-white alloy is soft
+    with moss. No people, no creatures, no text.
+  built: >-
+    Room 5: walls kr_ramoss over kr_rawall, floor kr_rafloor and kr_ramoss, ceiling kr_rawall; the east wall's opening
+    (2,560 by 1,088 over a sill of 64) holds kr_raglass laid translucent (the clear glass lane T adds to Rime Alloy)
+    onto room 6. Room 6: sky surfaces with kr_first_morning held 08:30 (W-1) and the miniature kr_mini_first_45 on its
+    floor, self-lit, no collision. Proof P2 (W-3); fallback a painted panel. Light: the pane's daylight and a warm
+    ambient, matching the lift shaft's lower half (moss and warm light).
+  checks:
+    - "Through the pane the miniature's ground is seen below the horizon (fails with a sill above the eye)"
+    - "The First Tree and the Season Lock wall read in the valley"
+    - "The built sky's vault and the hull ribs show above the far wall"
+    - "The pane reads as glass in a frame; the gallery is mossy and warm"
+  refs: [d01_lock, f01_terrace, s02_sky_firstleaf]
+
+# =============================================================================================== D02 the Cold Stacks
+- id: d02_v1_hatch_index_hall
+  map: kr_d02.blv
+  title: From the Hatch into the Index hall
+  kind: room
+  room: 1
+  camera:
+    at: [1088, 0, 176]
+    yaw: 0
+    pitch: 0
+  light: "Indoor, cold: the frozen drawer walls' faint glow, cyan trim, the cyan frames round three ceiling drawers"
+  in_frame: >-
+    The Hatch (1,280 square, 512 high, frosted), 192 short of its east door (512 by 448, open), looking east into
+    the Index hall (3,072 deep, 2,560 wide, 1,280 high). The door's frosted frame edges the view; past it two rows
+    of three index towers (384 square, floor to ceiling), the rows 1,024 apart either side of the way, the nearest
+    at 1,300; drawer walls to the ceiling on both long sides, frosted and glowing faintly, with marked drawer
+    fronts (tags at 160); three ceiling drawers (slabs 768 by 1,024) framed in cyan over the hall's middle
+    (D02-1's tell); the index console at the east end, 3,260 away, showing three lit tags; behind it the arch (768
+    by 640) to the Tube gallery, lit tubes beyond.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a small
+    frosted hatch room close to its open door, 5 m wide and 4.5 m high, looking through it into a long cold hall
+    31 m deep, 26 m wide and 13 m high. Both side walls are drawers from floor to ceiling, hundreds of frosted
+    drawer fronts each glowing faintly from inside, a few marked with small enamel tags. Down the middle stand two
+    rows of three square index towers, 3.8 m wide, rising to the ceiling and covered in drawers too. In the ceiling
+    over the middle of the hall, three large rectangular panels are outlined in thin cyan light. At the far end a
+    console with three lit tags stands before an arch 7.7 m wide, and through the arch glow tall glass tubes.
+    Bone-white alloy, frost, cyan light lines: a filing hall for a world's species. No people, no creatures, no
+    text.
+  built: >-
+    Room 1 kr_rafrost; door 1-2 open for the shot. Room 2: long walls and the six towers faced kr_radrawr (glowing
+    frozen drawers); eight marked drawer fronts as destructible panels (60, tag wall); three ceiling recesses (448)
+    closed by hanging platforms faced kr_raslab (150, tag slab) with cyan frame strips; kr_index_console at the
+    east end. Arch 2-3 open. Light: the drawer faces' glow and kr_ratrim.
+  checks:
+    - "Towers and drawer walls rise to the ceiling and read as filing"
+    - "Three ceiling panels framed in cyan, with tags under them, read from the door"
+    - "The console and the arch to the tubes close the far end"
+  refs: [d02_cold_stacks, t01_rime_alloy]
+
+- id: d02_v2_tube_gallery
+  map: kr_d02.blv
+  title: The Tube gallery
+  kind: room
+  room: 3
+  camera:
+    at: [5120, 0, 176]
+    yaw: 0
+    pitch: 4
+  light: "Indoor, cold: five tubes lit from below in white-cyan, the others dim; cyan trim; meltwater sheen on the floor"
+  in_frame: >-
+    The Tube gallery (4,096 long, 2,048 wide, 1,536 high), from 256 inside its west arch, looking east down its
+    length. Twelve specimen tubes on plinths, six along each wall, 640 apart, the clear floor between the rows
+    1,280 wide; the nearest pair stand beside the camera, out of frame, and the rows recede to the far end. Five
+    tubes are lit from below with a whole frozen specimen floating in each (D02-2's tell), the rest dim. At the far
+    end, 3,840 away, the arch (768 by 640) to the Thaw bay, its centre tube glowing beyond. In the right (south)
+    wall, 1,850 away, the small door (384 by 384) to the tall drawers.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing at the end of
+    a long cold gallery 41 m long, 20 m wide and 15 m high, looking down its length. Two rows of tall glass specimen
+    tubes, each on a round alloy plinth, line both walls and recede into the distance, 6.4 m apart, leaving a clear
+    floor 13 m wide down the middle. Five of the tubes are lit from below in cold white-cyan and hold a whole dark
+    creature shape floating in frosted liquid; the others are dim. Frost crusts their caps, and meltwater shines on
+    the floor. At the far end an arch opens onto a further chamber where one larger tube glows. A small door in the
+    right wall. Bone-white alloy, frost, glass, cyan light. Calm and still. No people, no text.
+  built: >-
+    Walls kr_rawall with kr_racool bands, floor kr_rafloor, ceiling kr_rawall. Twelve kr_specimen_tube decorations
+    (40, tag pane, translucent glass) on plinths: five with a lit base and their occupant hidden inside (D02-2), six
+    with loot, one empty; broken rows by evt.SetSprite. Door 3-5 a 384 door picture. Light: the lit tube bases and
+    trim.
+  checks:
+    - "Two rows of tubes recede to the far arch with a clear floor between"
+    - "The five lit tubes with whole shapes stand apart from the dim ones"
+    - "The Thaw bay's tube glows through the far arch"
+  refs: [d02_cold_stacks]
+
+- id: d02_v3_thaw_bay
+  map: kr_d02.blv
+  title: The Thaw bay, the First Griffin
+  kind: moment
+  room: 4
+  camera:
+    at: [9472, 0, 176]
+    yaw: 0
+    pitch: 15
+  light: "Indoor: cold white light blazing from the broken tube's base; cyan trim; the drawer walls' glow"
+  in_frame: >-
+    The Thaw bay (eight-sided, 2,560 across, 1,280 high), from 256 inside its west arch, looking east at the
+    centre tube (512 across) 1,030 ahead. The moment is the set piece: the tube cracks (2 s and a camera shake)
+    and the First Griffin (two wings, body 100 by 240, pheasant skin, a rigid tail fan and crest) breaks out with
+    its wings spread, rising into the bay's height. Glass and meltwater spill over the plinth in a cloud of frost.
+    Behind it the door (512 by 448) to the Manifest console in the east wall, 2,300 away; frozen drawer walls
+    round the octagon. The bay's remaining stock is left out of the painting.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing at
+    the entrance of an eight-sided chamber 26 m across and 13 m high. In its centre, 10 m ahead, a great glass
+    specimen tube 5 m across on a round plinth has just shattered: curved sheets of glass fly outward, frozen
+    liquid gushes over the plinth in a cloud of frost, and out of it bursts a griffin 2.4 m tall, eagle head and
+    lion body, its feathers patterned like a pheasant's in russet, gold and green, with a stiff fanned tail and a
+    crest, its two great wings flung wide as it rears. Cold white light blazes up from the broken tube's base. The
+    walls round the room are frosted drawers glowing faintly; a door in the far wall. Bone-white alloy, frost,
+    glass. No people, no text.
+  built: >-
+    Eight-sided room, walls kr_radrawr and kr_rawall, floor kr_rafloor. The centre tube is the thirteenth
+    kr_specimen_tube scaled to 512 across, with its broken row. The First Griffin is summoned by the map script at
+    the tube (evt.SummonMonstersById) with a shard-and-mist world effect and evt.CameraShake. Light: the tube base's
+    emitter and trim.
+  checks:
+    - "The centre tube breaks with shards, meltwater and mist, and the griffin comes out of it"
+    - "The griffin has two wings, a pheasant-patterned body, a tail fan and a crest"
+    - "There is open air over the tube for it to rise into"
+  refs: [d02_cold_stacks, b02_spring_stock]
+
+- id: d02_v4_archivists_stack
+  map: kr_d02.blv
+  title: The Archivist's stack
+  kind: room
+  room: 8
+  camera:
+    at: [11392, -1792, 176]
+    yaw: 312
+    pitch: 8
+  light: "Indoor, cold: four index lamps on the drawer banks, the Archivist's cyan eye, cyan trim"
+  in_frame: >-
+    The Archivist's stack (3,840 by 3,584, 1,792 high), from just inside the gate in its north wall (west part),
+    looking south-east. Four free-standing shelf walls (1,536 long, 256 thick, 768 high) stand in the floor with
+    lanes at least 768 wide between them, the nearest 1,300 away; each slides 1,024 on a floor track. In the south
+    wall two of the four drawer banks, each with an index lamp (tag tied), 3,300 and 4,100 away. The ceiling rail
+    runs east-west across the frame near the ceiling; the Archivist hangs at its east end 3,150 away: a carriage
+    with seven tube arms, 420 tall and 160 across over all, its arms down to the floor.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing at
+    the entrance of a high archive vault 38 m by 36 m and 18 m high. Four massive free-standing shelf walls, each
+    15 m long, 7.7 m high and 2.6 m thick, packed with frozen drawers, stand across the floor in a loose grid with
+    lanes 7.7 m wide between them and dark tracks in the floor where they slide. In the far wall, banks of drawers,
+    each crowned by a glowing index lamp with a small tag. A heavy rail runs along the ceiling; at its far end
+    hangs the Archivist: a domed bone-white carriage with one cyan eye and seven jointed arms, each ending in a
+    frosted canister tube, reaching down to the floor, 4.2 m tall over all. Frost, bone-white alloy, verdigris
+    joints, cyan light. No people, no text.
+  built: >-
+    Walls kr_radrawr with four drawer banks, floor kr_rafloor with track strips, ceiling kr_rawall; the rail a
+    beam. Four shelf walls as Studio movers (1,536 by 256 by 768, travel 1,024) faced kr_radrawr, moved by the boss
+    script; four kr_index_lamp destructibles (400, tag tied) on the banks, with named points for the summons. The
+    Archivist is lane C's kr_archivist, anchored under the rail's east end. Light: the index lamps and trim.
+  checks:
+    - "Four shelf walls stand in the floor with clear lanes between them"
+    - "Drawer banks with lit, tagged index lamps in the long wall"
+    - "The Archivist hangs at the rail's east end, arms down to the floor"
+  refs: [d02_cold_stacks, b04_wardens]
+
+# ================================================================================================ D03 the Rimeworks
+- id: d03_v1_fin_root
+  map: kr_d03.blv
+  title: From the Fin root into the Coolant gallery
+  kind: room
+  room: 1
+  camera:
+    at: [1344, 0, 176]
+    yaw: 0
+    pitch: 0
+  light: "Indoor, cold: cyan glow up through the grating, the coolant channels' glow, the pipes behind glass"
+  in_frame: >-
+    The Fin root (1,536 square, 640 high, inside the fin's foot), 192 short of its east door (512 by 448, open),
+    looking east into the Coolant gallery (4,608 long, 2,304 wide, 1,280 high). A grating floor over cyan light
+    across the full width; two coolant channels 384 wide cross it from wall to wall (the baseline gives no places:
+    this view puts them at about 2,000 and 3,500 ahead), each under a bridge 768 wide on the way; two grates 1,024
+    square in the floor, one each side of the way, each with a blinking service lamp, steam and a fault tag on a
+    stake (D03-1's tell). Coolant pipes behind glass along the walls. The arch (768 by 640) to the Pump hall at
+    the far end, 5,050 away.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing inside the low
+    root of a giant machine, close to its open door 5 m wide, looking out into a long industrial gallery 46 m long,
+    23 m wide and 13 m high. Its whole floor is heavy grating with cold cyan light glowing up through it. Two
+    channels of glowing cyan coolant, 3.8 m wide, cross the floor from wall to wall, each spanned by a flat bridge
+    7.7 m wide. Beside the way, two square grates 10 m across sit in the floor, each with a small blinking lamp,
+    wisps of steam and a tagged stake. Along both walls run thick coolant pipes behind glass, glowing. At the far
+    end an arch opens into a larger hall. Bone-white alloy, frost, verdigris, cyan light. No people, no creatures,
+    no text.
+  built: >-
+    Room 1 kr_rawall and kr_rafrost; door 1-2 open for the shot. Room 2: floor kr_ragrate (glow), walls kr_racool,
+    ceiling kr_rawall; two channels as sunk sectors of kr_coolant (it hurts: a 2 s Lua poll), bridges as floor; two
+    hatch plates over pits 512 deep as destructible platforms (100, tag stake), each with a small blinking lamp and
+    a steam mist volume; two kr_valve_cover destructibles (80) at the channels. Light: grating and pipe glows.
+  checks:
+    - "The grating floor glows cyan; two channels cross it under bridges"
+    - "Both grates show a lamp, steam and a tagged stake"
+    - "The arch to the Pump hall closes the far end"
+  refs: [d03_rimeworks, t01_rime_alloy]
+
+- id: d03_v2_pump_hall
+  map: kr_d03.blv
+  title: The Pump hall
+  kind: room
+  room: 3
+  camera:
+    at: [6912, 0, 176]
+    yaw: 15
+    pitch: 6
+  light: "Indoor, cold: the coolant moat's glow, cyan trim, light in the impeller recesses"
+  in_frame: >-
+    The Pump hall (eight-sided, 3,072 across, 1,536 high), from 256 inside its west arch, looking east and a little
+    north. The pump column (768 across, floor to ceiling) 1,300 ahead, ringed by a moat of coolant. Four impellers
+    turn in recesses; the baseline gives no walls, so this view puts them in the four diagonal walls, the cardinal
+    walls carrying the openings: the two east ones in frame either side of the column, 2,700 away. The arch (768
+    by 640) to the Vane stair in the north wall on the left, 2,000 away. The door to the Cold room (south) is out
+    of frame.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing in
+    an eight-sided pump hall 31 m across and 15 m high. In its centre, 13 m ahead, a massive round pump column 7.7 m
+    thick rises from floor to ceiling, ringed by a moat of glowing cyan coolant. In two of the angled walls beyond
+    it, deep round recesses hold huge turning impellers with broad curved blades of verdigris bronze, blurred with
+    motion. On the left an arch 7.7 m wide leads on. Riveted bands on the column, frost in the corners, walls of
+    bone-white alloy panels with inlaid cyan lines. Cold industrial light from the moat and the strips. No people,
+    no creatures, no text.
+  built: >-
+    Walls kr_rawall with kr_racool, floor kr_ragrate, ceiling kr_rawall; the column a solid block faced kr_racool;
+    the moat a ring of kr_coolant (it hurts). Impellers as spinning movers in recesses trimmed kr_ratrim (W-6;
+    fallback a turn by degrees on a timer). Light: the moat's glow and trim.
+  checks:
+    - "The column with its coolant moat is central"
+    - "Two impellers read as turning, in deep recesses"
+    - "The arch to the Vane stair shows on the left"
+  refs: [d03_rimeworks]
+
+- id: d03_v3_vane_stair
+  map: kr_d03.blv
+  title: The Vane stair
+  kind: room
+  room: 5
+  camera:
+    at: [7936, 1920, 176]
+    yaw: 72
+    pitch: 40
+  light: "Held night (kr_rind): the aurora through the east ice wall, green and moving, lights the shaft; small cyan lamps on the landings"
+  in_frame: >-
+    The Vane stair (2,560 square, 3,840 high, climbing 3,072), from its floor 128 inside the south arch, looking
+    north-north-east and 40 degrees up. Three landings (1,280 by 1,024) joined by ramps 640 wide; D03-2's vault
+    is at 1,536 beside the second landing, so this view reads the landings as the floor by the arch, one at 1,536
+    on the west side and one at 3,072 by the gate to the Fin crown, with two ramps winding up round the walls.
+    Right: the east wall, ice over the sky with the aurora behind it, from about 700 up to the top. Upper left: on
+    the west wall beside the second landing, the ice panel (1,280 wide, 640 high) with a giant frozen in it, one
+    fist raised (D03-2; tag at 160 over the landing). Ahead: the ladder (the short cut) up the north wall;
+    icicles under the ceiling. The gate (768 by 640) 3,072 up in the east wall, right of centre.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted steeply up, standing at
+    the foot of a tall square shaft 26 m wide and 38 m high, looking up into it. Broad ramps 6.4 m wide with
+    verdigris rails wind up round its walls to a landing halfway up and another at the top beside a gate. The whole
+    right-hand wall is a sheet of clear blue ice, and behind it a green and violet aurora ripples across a black
+    starry sky, lighting the shaft. High on the left wall, beside the middle landing, a panel of ice holds the dark
+    frozen shape of a giant with one fist raised, a small tag below it. A straight ladder climbs the far wall.
+    Icicles hang under the ceiling. Bone-white alloy and frost, small cyan lamps on the landings. No people, no
+    text.
+  built: >-
+    Shaft room: floor kr_ragrate, walls kr_rawall and kr_rafrost, the east wall kr_raice laid translucent over sky
+    faces (kr_rind, held night); ramps and landings as path rooms or platforms faced kr_rafloor with rails and
+    unseen walls; the ladder (objects.yml ladders); six kr_icicle destructibles (40, tag hung). D03-2: a door leaf
+    of kr_raice (200, tag wall) in the 768 by 640 opening to the vault outside the west wall at z 1,536, the frozen
+    occupant seen through it. Gate 5-6 at 3,072.
+  checks:
+    - "The east wall is ice with the aurora behind it, lighting the shaft"
+    - "Ramps and the upper landings read as one climb"
+    - "The frozen giant shows in the west wall's ice by the middle landing"
+    - "The ladder and the gate at the top are in view"
+  refs: [d03_rimeworks, r03_rimeworks]
+
+- id: d03_v4_fin_crown
+  map: kr_d03.blv
+  title: The Fin crown and the Winter Warden
+  kind: room
+  room: 6
+  camera:
+    at: [9984, 3200, 3248]
+    yaw: 0
+    pitch: 6
+  light: "Held night (kr_rind): black sky, stars above and below the horizon, aurora low on the left; the couplings' cyan ports; air-snow"
+  in_frame: >-
+    The Fin crown (4,096 by 3,584, floor 3,072, open to the sky), from 256 inside its west gate, looking east
+    across it. The Winter Warden (420 tall, 80 radius: a tall bone-white Gardener with an ice mantle and an
+    ice-crystal polearm) in the middle, 1,800 ahead. Two of the four coolant couplings near the east corners,
+    3,550 away left and right (tags tied); the other two are near the west corners beside the camera, out of
+    frame. The parapet round the edge, 3,840 away at the far side, and past it black sky with stars below the
+    horizon.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing on
+    the flat open top of a colossal radiator fin at night, 41 m by 36 m, with a low parapet round its edge and
+    nothing beyond it but black sky full of stars, above and below the horizon. In the middle, 18 m ahead, the
+    Winter Warden: a tall slender machine-knight 4.2 m tall of bone-white alloy, shoulders and arms wrapped in a
+    mantle of icicles and frost, one cyan eye, holding a long polearm of clear ice crystal, standing ready. In the
+    two far corners, heavy coolant couplings, squat verdigris machines with glowing cyan ports, each with a small
+    enamel tag tied on. A green aurora hangs low on the left. Wind-blown snow, frost on the plate. No people, no
+    text.
+  built: >-
+    Open-sky room (kr_rind, below_horizon sky, held night, snow); floor kr_rafloor and kr_ragrate; the parapet
+    kr_rawall with kr_ratrim and unseen walls above it; four kr_coolant_coupling destructibles (600, tag tied)
+    near the corners. The Winter Warden is lane C's (kr_warden with the ice mantle). Light: the couplings' glow as
+    emitters, night ambient.
+  checks:
+    - "The Winter Warden stands mid-platform: tall, ice-mantled, with a polearm"
+    - "Two tagged couplings at the far corners"
+    - "Open sky past the parapet on every side, stars below the horizon"
+  refs: [b04_wardens, d03_rimeworks, s01_sky_rind]
+
+# =============================================================================================== D04 the Glasshouse
+- id: d04_v1_potting_hall
+  map: kr_d04.blv
+  title: The Potting hall
+  kind: room
+  room: 1
+  camera:
+    at: [256, 0, 176]
+    yaw: 0
+    pitch: 0
+  light: "Indoor, cool and dim: daylight spills through the open door from the Palm house (held 08:30); a few small lamps over the benches"
+  in_frame: >-
+    The Potting hall (1,792 square, 640 high), from 256 inside its west end, looking east. Benches with stacked
+    pots along both walls (the nearest beside the camera, out of frame), planter urns among them (tag tied), the
+    door (512 by 448) to the Palm house in the east wall, 1,540 away, open and bright, palms and glazing beyond.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a long low
+    potting room 18 m square and 6.4 m high, looking toward its open door, 5 m wide, at the far end. Plain work
+    benches line both walls, stacked with clay pots, trays and seed boxes; a few large planter urns stand on the
+    floor, each with a small enamel tag tied on. The walls are white and green enamel tile, cracked and stained,
+    with moss in the joints; the floor is wet flagstones. Through the door, bright morning light, the green of
+    palms and white iron glazing. The room is cooler and dimmer than what lies beyond. No people, no creatures,
+    no text.
+  built: >-
+    Walls kr_ghtile, floor kr_ghflag, ceiling kr_ghtrim and kr_ghtile; benches and pots as lane P dressing;
+    kr_planter_urn destructibles (40, tag tied), part of the six in rooms 1 and 4. Door 1-2 kr_ghdoor, open for
+    the shot. Light: two or three small lamp decorations as emitters (the baseline names none) and the doorway's
+    daylight.
+  checks:
+    - "Benches and pots along both walls, urns with tags"
+    - "The door ahead glows with the Palm house's daylight"
+    - "Enamel tile walls and flagstones"
+  refs: [t02_glasshouse, d04_glasshouse]
+
+- id: d04_v2_palm_house
+  map: kr_d04.blv
+  title: The Palm house, the mist and the baskets
+  kind: moment
+  room: 2
+  camera:
+    at: [2304, 0, 176]
+    yaw: 0
+    pitch: 12
+  light: "Held 08:30 (kr_first_morning): the lamp due east at 40 degrees, seen through the glass roof near the top of the frame; bright soft morning light through glass"
+  in_frame: >-
+    The Palm house (5,120 long, 2,560 wide, ridge 2,048), from 256 inside its west door, looking east down the
+    nave. The moment is the set piece with ambush D04-1: the pipes have hissed and mist stands to the knee (96)
+    over the floor; the three hanging baskets of white orchids (slabs 768 square under ceiling recesses of 448) at
+    about 1,800, 2,600 and 3,500 tip over the nave, shedding petals, and two orchid mantises drop from each. Raised
+    beds (64 high) with palms are islands in the mist. The arch (768 by 640) to the Fern house at the far end, 4,870
+    away; the door (512 by 448) to the Lily tank in the right (south) wall, 3,900 away. Glass roof on white iron
+    ribs; through it the pale vault with its seams and the lamp disc ahead near the top of the frame.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing at
+    the end of a glass palm house 51 m long, 26 m wide and 20 m high at the ridge, looking down its nave. White iron
+    ribs arch overhead with clear glass between; through the glass the pale luminous built sky with faint panel
+    seams, and a small hard white-gold sun disc ahead near the top. Raised beds of palms and ferns stand like
+    islands in a sheet of white mist knee deep across the whole floor, and spray pipes along the ribs hiss. Three
+    huge round hanging baskets of white orchids, 8 m across, swing and tip over the nave, petals pouring down,
+    and from each two pale pink-white orchid mantises, 2 m tall, drop into the mist. An arch at the far end, a
+    door in the right wall. Glass, white iron, enamel tile, wet flagstones. No people, no text.
+  built: >-
+    Glass nave: walls and roof kr_ghrib with kr_ghpane laid translucent over sky faces (kr_first_morning held
+    08:30, W-1); floor kr_ghflag; raised beds as low blocks faced kr_ghbed with palm decorations. Spray pipes as
+    dressing, the timer event with evt.SetMist and one atmosphere.yml mist layer 96 thick; kr_spray_valve
+    destructible (80). Three recesses (448) closed by hanging platforms (150, tag slab) dressed as
+    kr_hanging_basket, the mantis group hidden on them (D04-1). Light: the sky through the glass. A live run, not a
+    tour, captures this one (tours hold timers).
+  checks:
+    - "Mist stands knee deep over the floor; beds and palms rise out of it"
+    - "Three baskets tip and mantises drop from them"
+    - "The sky, its seams and the lamp disc show through the glass roof"
+    - "The far arch and the door on the right are in view"
+  refs: [d04_glasshouse, t02_glasshouse, b02_spring_stock]
+
+- id: d04_v3_orchid_house
+  map: kr_d04.blv
+  title: The Orchid house
+  kind: room
+  room: 4
+  camera:
+    at: [9472, 0, 176]
+    yaw: 0
+    pitch: 0
+  light: "Held 08:30: soft daylight through frosted roof panes, a little dimmer than the Palm house"
+  in_frame: >-
+    The Orchid house (2,560 square, 1,280 high), from 256 inside its west arch, looking east. Tiered benches of
+    orchids step down on all four sides round a sunk floor in the middle (the baseline gives no depth: a few
+    steps); the near tiers on both sides are beside the camera, the far tier and the sunk floor ahead. Planter urns
+    on the tiers (tag tied). The gate (768 by 640) to the Stove house in the east wall, 2,300 away. Roof of white
+    iron ribs and frosted panes.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing at the entrance
+    of a square orchid house 26 m across and 13 m high. The floor steps down in tiers toward a sunk square floor in
+    the middle, a few steps below, and every tier is a long bench crowded with orchids in white, pale pink and
+    violet, overgrown out of their pots. A few large planter urns stand on the tiers with small enamel tags. Across
+    the sunk floor, a tall shut gate in the far wall, 23 m away. The roof is white iron ribs with frosted panes
+    letting in soft daylight. Enamel tile, wet flagstones, white iron. No people, no creatures, no text.
+  built: >-
+    Walls kr_ghtile and kr_ghbed, floor kr_ghflag, a sunk floor sector with steps faced kr_ghbed and bench dressing;
+    roof kr_ghrib with kr_ghfog laid translucent over sky faces (this view's light source; the baseline names none
+    for the room). kr_planter_urn destructibles. Gate 4-6 the gate picture kr_ghgate (768 by 640).
+  checks:
+    - "Tiers of benches step down round a sunk floor"
+    - "Orchids fill the tiers; the gate is shut in the far wall"
+    - "Soft daylight comes from the roof"
+  refs: [d04_glasshouse, t02_glasshouse]
+
+- id: d04_v4_stove_house
+  map: kr_d04.blv
+  title: The Stove house and the Pale Lady
+  kind: room
+  room: 6
+  camera:
+    at: [12288, 0, 176]
+    yaw: 0
+    pitch: 14
+  light: "Held 08:30 (kr_first_morning): daylight through the glass dome, the lamp ahead through the glass near the top of the frame"
+  in_frame: >-
+    The Stove house (eight-sided, 3,840 across, 1,792 high, under a glass dome), from 256 inside its west gate,
+    looking east. Four banks of white orchids (768 across) stand 1,280 from the centre; the baseline gives only the
+    distance, so this view puts them on the diagonals and keeps the gate's axis clear: the two far banks in frame
+    at 2,700, left and right; the near two beside the camera, out of frame. The Pale Lady (330 tall, 90 radius, a
+    white orchid mantis) lunges from the left (north-east) bank toward the camera, 1,500 away; the bank she left
+    sways. The dome's ribs overhead; the far wall 3,650 away.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing
+    inside an eight-sided glasshouse 38 m across under a domed roof of white iron ribs and glass, 18 m high. Ahead,
+    left and right of the middle, two big banks of white orchids 8 m across, lush and pale. Out of the left bank,
+    still swaying, the Pale Lady lunges: a giant orchid mantis 3.3 m tall, all white and blush pink, with
+    petal-shaped limbs and wing-shields like an orchid flower, raptorial forelegs raised. Petals swirl behind her.
+    Through the dome, the pale built sky with panel seams and a small white-gold sun disc ahead near the top. Wet
+    flagstones, white iron, glass, enamel. No people, no text.
+  built: >-
+    Eight-sided room, walls kr_ghtile and kr_ghrib, floor kr_ghflag; the dome kr_ghrib with kr_ghpane translucent
+    over sky faces (kr_first_morning). Four kr_orchid_bank destructibles (400, tag tied, a sway clip). The Pale
+    Lady placed hidden by lane C. Light: the sky through the dome.
+  checks:
+    - "The Pale Lady lunges out of a swaying orchid bank"
+    - "Two orchid banks and the glass dome read"
+    - "The lamp disc shows through the dome ahead"
+  refs: [d04_glasshouse, b02_spring_stock]
+
+# =================================================================================================== D05 the Apiary
+- id: d05_v1_entrance_cleft
+  map: kr_d05.blv
+  title: The Entrance cleft
+  kind: room
+  room: 1
+  camera:
+    at: [192, 0, 176]
+    yaw: 0
+    pitch: 10
+  light: "Indoor, warm amber: capped cells lit from behind in both walls; deeper gold through the door"
+  in_frame: >-
+    The Entrance cleft (1,536 long, 1,024 wide, 1,280 high), from 192 inside its outer end, looking east along it.
+    Walls of open and capped comb cells rising 1,280 close on both sides; the door (512 by 448) to the Honey hall
+    at the far end, 1,345 away, honey light beyond.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing at
+    the mouth of a tall narrow cleft inside a giant beehive, 10 m wide, 13 m high and 15 m long, looking along it.
+    Both walls are honeycomb, six-sided cells as big as a chest, some open and dark, many capped with wax and
+    glowing warm amber from within, so the cleft is lit by its own walls. Dark reddish propolis forms ribs where
+    the walls meet the floor and the top. The floor is worn yellow wax. At the far end a door 5 m wide opens onto
+    deeper golden light. Tall and narrow, warm and humming. Wax, comb, propolis. No people, no creatures, no text.
+  built: >-
+    Walls kr_cbcell and kr_cbcap (glow, translucent over a lit void or glow-mapped), floor kr_cbflor, top kr_cbprop.
+    Door 1-2 kr_cbdoor, open. Light: the capped cells' glow.
+  checks:
+    - "The cleft reads tall and narrow, its walls of comb"
+    - "Capped cells glow and light the cleft"
+    - "The door to the Honey hall glows at the end"
+  refs: [d05_apiary, t04_comb]
+
+- id: d05_v2_honey_hall
+  map: kr_d05.blv
+  title: The Honey hall
+  kind: room
+  room: 2
+  camera:
+    at: [2048, 0, 176]
+    yaw: 0
+    pitch: 2
+  light: "Indoor, warm gold: capped cells glowing in both side walls, the honey's sheen, small cyan lights on the alloy frames"
+  in_frame: >-
+    The Honey hall (3,840 long, 2,816 wide, 1,280 high), from 256 inside its west door, looking east. Three honey
+    channels 512 wide cross the floor from the north wall to the south wall between wax terraces 768 wide (three
+    channels, two terraces and a half terrace of 384 at each end fill the 3,840 exactly, so the channels cross the
+    way): the first 384 ahead, the others at 1,670 and 2,950. Capped cells (twelve, tags at 160) in both side
+    walls. The arch (768 by 640) to the Brood comb in the east wall, 3,590 away; the door (512 by 448) to the Wax
+    works in the right (south) wall, 3,380 away.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing at the entrance
+    of a long hall inside a giant hive, 38 m long, 28 m wide and 13 m high. Three channels of slow golden honey,
+    5 m wide, cross the floor from wall to wall, the first just ahead, with broad raised terraces of yellow wax
+    between them. Both side walls are honeycomb, and along them a row of big capped cells glows amber from within,
+    each with a small enamel tag. Thick dark propolis arches frame the far end, where an arch leads on, and a
+    doorway opens in the right wall. Warm golden light, honey gleaming. Wax, comb, propolis, honey. No people, no
+    creatures, no text.
+  built: >-
+    Walls kr_cbwax with kr_cbcell; twelve capped cells as destructible panels faced kr_cbcap (60, tag wall); floor
+    kr_cbflor on the terraces; three channels as shallow sunk sectors of kr_honey (wade_speed 0.5). Arch and door
+    framed in kr_cbprop. Light: the capped cells' glow and kr_cbfram's cyan accents.
+  checks:
+    - "Three honey channels cross the way between wax terraces"
+    - "Capped cells glow in the side walls, tagged"
+    - "The arch to the Brood comb ahead, the Wax works door on the right"
+  refs: [d05_apiary, t04_comb]
+
+- id: d05_v3_dance_floor
+  map: kr_d05.blv
+  title: The dance floor, the Gardeners smoking the hive
+  kind: moment
+  room: 4
+  camera:
+    at: [9216, 0, 176]
+    yaw: 0
+    pitch: 8
+  light: "Indoor, warm amber: glowing comb walls; grey smoke from the smokers softening it; the Gardeners' cyan eyes"
+  in_frame: >-
+    The dance floor (round, 3,584 across, 1,536 high), from 256 inside its west arch, looking east. The moment is
+    the set piece: the Gardeners are smoking the hive as the party arrives. Three smokers on the floor, 1,100 to
+    2,200 away, pour grey smoke; the crew (two Arborists, two Misters, a Sower, six Pruners) works them while a
+    swarm of pollinators wheels round and attacks. Four hung hives hang 512 over the floor, two in frame (tags 64
+    under them). The gate (768 by 640) to the Royal cell in the east wall, 3,330 away.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing at
+    the entrance of a round chamber inside a giant hive, 36 m across and 15 m high, its walls glowing honeycomb.
+    Three bronze smoker machines stand on the worn wax floor pouring thick grey smoke. Round them work the tending
+    machines, bone-white with single cyan eyes: two tall slender ones with long pole saws, hovering bell-shaped
+    sprayers, a squat pot-bodied one on three legs and small flying shear-drones, while a swarm of big striped
+    wasp-like pollinators wheels and stings at them through the smoke. Two hanging hives dangle from the ceiling
+    over the floor, each with a small tag beneath. A shut gate in the far wall. Wax, comb, propolis, bronze. No
+    people, no text.
+  built: >-
+    Round room: walls kr_cbcell and kr_cbcap, floor kr_cbflor, ceiling kr_cbprop. Three kr_smoker decorations (a
+    click event and a timer), each with a mist volume for its smoke; four kr_hung_hive destructibles (60, tag hung)
+    hung 512 over the floor. Who stands where is lane C's (the three-way). Gate 4-6 kr_cbdoor. A live run captures
+    this one.
+  checks:
+    - "Smokers pour smoke; Gardeners and pollinators fight round them"
+    - "Hung hives hang from the ceiling, tagged"
+    - "The gate to the Royal cell in the far wall"
+  refs: [d05_apiary, b01_gardeners, b02_spring_stock]
+
+- id: d05_v4_royal_cell
+  map: kr_d05.blv
+  title: The Royal cell and the Comb Queen
+  kind: room
+  room: 6
+  camera:
+    at: [13056, 0, 176]
+    yaw: 0
+    pitch: 12
+  light: "Indoor, warm gold: the six brood cells glowing in the walls, the honey ring's sheen"
+  in_frame: >-
+    The Royal cell (six-sided, 4,096 across, 1,792 high), from 256 inside its west gate, looking east. The hexagon's
+    flat sides face west, where the gate sits in the middle of the wall, and east (4,096 across them; dungeons.yml
+    since revision 4). A honey ring 512 wide runs round the walls; six brood cells (tags at 160), one in each wall,
+    three in frame (north-east, east, south-east) behind the ring, 3,100 to 3,600 away. The Comb Queen (380 tall, 140
+    radius) hovers at head height in the middle, 1,550 ahead.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing at
+    the entrance of a six-sided royal chamber inside a giant hive, 41 m across and 18 m high. Its walls are dark
+    royal comb, and set in each wall is a huge capped brood cell glowing amber from within, with a small tag. A ring
+    of glistening honey 5 m wide runs round the foot of the walls. In the middle, hovering at head height on
+    blurred wings, the Comb Queen: a giant wasp 3.8 m tall, black and gold, with a heavy swollen royal abdomen,
+    armoured forelimbs and a crown of golden wax spikes, her sting lowered. Warm golden light. Wax, comb, propolis,
+    honey. No people, no text.
+  built: >-
+    Six walls kr_cbroyl with six brood cells as destructible panels (500, tag wall); floor kr_cbflor with a ring
+    of kr_honey 512 wide at the walls; ceiling kr_cbprop. The Comb Queen is lane C's kr_comb_queen. Gate kr_cbdoor.
+  checks:
+    - "The Comb Queen hovers mid-room at head height, crowned"
+    - "Brood cells glow in the walls behind the honey ring"
+    - "Six-sided room with the gate in a flat wall"
+  refs: [d05_apiary, t04_comb, b02_spring_stock]
+
+# ===================================================================================================== D06 Heartwood
+- id: d06_v1_root_cellar
+  map: kr_d06.blv
+  title: The Root cellar
+  kind: room
+  room: 1
+  camera:
+    at: [1024, -4096, 176]
+    yaw: 125
+    pitch: 4
+  light: "Indoor, dim and warm: seams of amber sap glowing in the bark, sap weeping from the lattice"
+  in_frame: >-
+    The Root cellar (3,072 by 2,560, 896 high, level roots), from its south-east part near the door from outside
+    (the baseline does not place it; the First Tree's door faces south), looking north-west. Root pillars (256
+    across) on a 1,024 grid hold the low root ceiling. On the west wall, left of centre, 2,600 to 3,100 away, the
+    root lattice (1,536 wide; D06-S, bulging and weeping sap, tag at 160). The arch (768 by 640) to the Sapwood
+    spiral in the north wall, right of centre, 2,500 away. The door to the Root gallery (east) is out of frame.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a low cellar
+    among the roots of a colossal tree, 31 m by 26 m and 9 m high. Root pillars 2.6 m thick stand in a regular grid
+    10 m apart and merge into a ceiling of woven roots. On the left wall a broad lattice of interlaced roots, 15 m
+    wide, bulges outward and weeps glistening amber sap, a small enamel tag pinned to it. Ahead on the right, an
+    arch 7.7 m wide leads to a ramp curving up. Moss on the grown wooden floor, fungus on the pillars, amber light
+    glowing from seams of sap in the bark. No people, no creatures, no text.
+  built: >-
+    Walls kr_hwbark and kr_hwroot, pillars as solid blocks faced kr_hwbark, floor kr_hwflor and kr_hwmoss, ceiling
+    kr_hwroot. D06-S: a door leaf faced kr_hwroot (250, tag wall) in the 768 by 640 opening to the root nest. Arch
+    1-3 open. Light: kr_hwambr seams as emitters (the baseline names no source for the room).
+  checks:
+    - "Root pillars on a grid hold a low root ceiling"
+    - "The bulging lattice on the west wall weeps sap and carries a tag"
+    - "The arch to the spiral is in view"
+  refs: [d06_heartwood, t03_heartwood]
+
+- id: d06_v2_hollow
+  map: kr_d06.blv
+  title: The Hollow
+  kind: room
+  room: 4
+  camera:
+    at: [0, -1280, 1712]
+    yaw: 90
+    pitch: 45
+  light: "Indoor: amber sap windows in the bark all the way up the well; warm and shadowed below, brighter toward the top"
+  in_frame: >-
+    The Hollow (round, 3,072 across, 4,096 high, floor 1,536), from its floor 256 inside the south wall where the
+    Sapwood spiral's ramp arrives, looking north and 45 degrees up. A ledge ramp 640 wide winds twice round the wall
+    to the top (5,632), past four shelf-fungus landings (1,024 by 1,280); this view puts them at 2,560, 3,328,
+    4,096 and 4,864 (the first and third at D06-1's and D06-2's cells): the first on the north wall ahead, the
+    second west (left), the fourth east (right); the third is on the south wall behind the camera. On the north wall
+    beside the first landing, about 1,000 over the floor, the knot (1,024 wide, 640 high) with two amber eyes lit
+    (D06-1's tell). Three ladders as short cuts, one up the north wall. The door to the burls (west, at 3,584) on
+    the left; the arch to the Bough hall at the top of the east wall, right. The top of the well is 3,900 over the
+    eye.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted 45 degrees up, standing
+    at the bottom of a vast round well hollowed inside a giant living tree, 31 m across and 41 m high, looking up
+    its far wall. A ledge path 6.4 m wide with a living-wood railing spirals twice up the inner bark wall, passing
+    huge shelf fungi that jut out as landings 10 by 13 m. Wooden ladders climb between them. Low on the far wall,
+    just above a landing, a great knot in the bark the size of a door, with two glowing amber eyes. Amber windows of
+    sap glow in the bark at intervals, and the light grows toward the top, where an archway opens high in the right
+    wall. Ridged bark, sapwood rings, moss and ivy. No people, no text.
+  built: >-
+    Round shaft: walls kr_hwbark with kr_hwambr windows (glow, translucent), floor kr_hwflor; the ledge ramp as
+    straight path rooms (as Hesper D10) with railings and unseen walls; four landings as platforms faced kr_hwfung;
+    three ladders (objects.yml). D06-1 and D06-2: cells behind bark doors opened by event in the north wall at
+    2,560 and the south wall at 4,096, the eyes an emissive face. Door 4-5 at 3,584, arch 4-7 at 5,632.
+  checks:
+    - "The ledge ramp winds up the wall past shelf-fungus landings"
+    - "The knot with two lit amber eyes on the north wall by the first landing"
+    - "Ladders and the top arch read; the well feels 40 m tall"
+  refs: [d06_heartwood, t03_heartwood]
+
+- id: d06_v3_sap_cistern
+  map: kr_d06.blv
+  title: The Sap cistern
+  kind: room
+  room: 6
+  camera:
+    at: [-4096, 0, 3504]
+    yaw: 180
+    pitch: -6
+  light: "Indoor, warm gold: the amber pool's own glow and sap windows in the bark"
+  in_frame: >-
+    The Sap cistern (round, 2,560 across, 1,280 high, floor 3,328), from 256 inside its east door (from the Burl
+    chamber, whose floor is 256 higher), looking west. An amber pool fills the middle (the baseline gives no size;
+    this view makes it about 1,800 across) with a small island at its centre, 1,030 away, the chest on it; the sap
+    tap on the far wall by the pool's edge, 2,260 away. Walls of sapwood with rings.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly down, standing
+    at the edge of a round chamber hollowed in a tree, 26 m across and 13 m high. Most of the floor is a still pool
+    of thick glowing amber sap, golden and translucent, with a small mossy island in its middle holding a chest, a
+    small rounded canister of bone-white alloy. On the far wall a sap tap of verdigris bronze juts from the wood
+    over a small basin. The walls show the concentric rings of cut sapwood, pale gold, with ridged bark near the
+    top. Warm golden light rises from the pool. Sap, sapwood, bark, moss. No people, no creatures, no text.
+  built: >-
+    Round room: walls kr_hwsap with kr_hwbark near the top, floor kr_hwflor; the pool a sunk sector of a glowing
+    amber liquid (sap is not water and is not swum, breakables.md K-13: no water volume); the island a raised block
+    with kr_hwmoss; kr_sap_tap on the wall; the chest kr_canister. Light: the pool's glow and kr_hwambr windows.
+  checks:
+    - "An amber pool with an island holding the chest"
+    - "The sap tap on the far wall"
+    - "Sapwood rings on the walls; warm gold light"
+  refs: [t03_heartwood, d06_heartwood]
+
+- id: d06_v4_bough_hall
+  map: kr_d06.blv
+  title: The Bough hall, Arborists on cables
+  kind: moment
+  room: 7
+  camera:
+    at: [2048, 0, 5808]
+    yaw: 0
+    pitch: 14
+  light: "Indoor, warm: tall amber sap windows along both walls; the Gardeners' cyan eyes"
+  in_frame: >-
+    The Bough hall (4,096 long, 2,560 wide, 1,280 high, floor 5,632), from 256 inside its west arch, looking east.
+    The moment is ambush D06-3: two seams in the ceiling (slabs 1,024 square under recesses of 640), at about 1,400
+    and 2,500 ahead, have opened, and four Arborists (346 tall) come down on cables, two a side, landing either side
+    of the way. Further down the hall, the garrison's Sower and Mister. Amber sap windows (six panes, tags at 160)
+    along both walls. The door (512 by 448) to the Knot at the far end, 3,840 away.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing at
+    the end of a long hall hollowed inside a giant bough, 41 m long, 26 m wide and 13 m high, its walls ridged bark
+    with tall glowing windows of amber sap along both sides, each with a small tag. In the ceiling two square seams
+    10 m across have just split open, and four tall slender tending machines, 3.5 m tall, bone-white with single
+    cyan eyes and long pole saws, slide down on taut cables, two on each side of the way, about to land. Further
+    down the hall a squat pot-bodied machine on three legs and a hovering bell-shaped one. A door at the far end.
+    Bark, sapwood, amber, moss. No people, no text.
+  built: >-
+    Walls kr_hwbark with six kr_hwambr panes as destructibles (40, tag pane; loot niches behind two), floor
+    kr_hwflor, ceiling kr_hwseam at the two slabs; two recesses (640) closed by hanging platforms (150, tag slab)
+    with slack-cable dressing, the Arborists hidden on them. Door 7-8 kr_hwdoor.
+  checks:
+    - "Two ceiling seams open and Arborists come down on cables either side"
+    - "Amber windows along both walls, tagged"
+    - "The hall's length and the far door read"
+  refs: [d06_heartwood, b01_gardeners]
+
+- id: d06_v5_crown
+  map: kr_d06.blv
+  title: The crown and the Spring Warden
+  kind: room
+  room: 9
+  camera:
+    at: [8192, 0, 6320]
+    yaw: 0
+    pitch: 0
+  light: "Held 08:30 under the crown's own preset (kr_first_crown: Firstleaf's morning with the lamp due east at 4 degrees), bright morning; the lamp straight ahead, level with the eye, as the set piece says"
+  in_frame: >-
+    The crown (a round bough platform 4,608 across, floor 6,144, open sky), from 256 inside its west gate, looking
+    east. The Spring Warden (420 tall, 80 radius: a tall Gardener covered in blossom, with long shears) in the middle,
+    2,050 ahead, inside her petal vortex (a dome of radius 640). Two of the four cable anchors (tags tied) at 3,550,
+    left and right, their cables rising out of frame; the other two beside the camera. The living-wood parapet round
+    the edge, 4,350 away at the far side. Past it and 1,536 below the platform, the deck view (room 10) with the
+    Firstleaf miniature at 1:4.5 (centred in room 10, so the crown hangs over its west third; this copy has no First
+    Tree) spread east to its far wall, the Season Lock wall, about 14,900 away; the trunk hides the west, behind the
+    camera. The lamp straight ahead at eye level, over the Lock wall.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, level, standing on a broad round
+    platform of living wood high in the crown of a giant tree, 46 m across and open to the sky, ringed by a low
+    parapet of grown wood. In the middle, 20 m ahead, the Spring Warden: a tall slender machine-knight 4.2 m tall of
+    bone-white alloy, draped in pink and white blossom and young leaves, one cyan eye, holding huge verdigris shears,
+    inside a swirling dome of petals. Left and right, bronze cable anchors with taut cables rising out of the frame.
+    Beyond the parapet, far below, a whole spring valley spreads out like a model to a far wall, and straight ahead
+    at eye level hangs a small hard white-gold sun disc on a thin bright rail. Pale built sky with faint seams
+    above. No people, no text.
+  built: >-
+    Open-sky room (kr_first_crown held 08:30: the lamp due east at 4 degrees) inside view room 10; platform and
+    parapet faced kr_hwbark and kr_hwflor, unseen walls over the parapet; four kr_cable_anchor destructibles (500, tag
+    tied); the petal storm as mist volumes and scrolling shells. Room 10: sky surfaces with kr_mini_first_45_crown
+    (the 1:4.5 copy without the First Tree, self-lit) 1,536 below, centred at x 16,000. The Spring Warden is lane C's.
+  checks:
+    - "The Spring Warden stands mid-platform in a dome of petals"
+    - "Cable anchors with cables rising out of frame"
+    - "The valley miniature far below past the parapet"
+    - "The lamp ahead at eye level"
+  refs: [d06_heartwood, b04_wardens, s02_sky_firstleaf]
+
+# ==================================================================================================== D07 the Aviary
+- id: d07_v1_wire_gate
+  map: kr_d07.blv
+  title: The Wire gate into the dome
+  kind: room
+  room: 1
+  camera:
+    at: [-2944, 0, 176]
+    yaw: 0
+    pitch: 15
+  light: "Held 08:30 (kr_first_morning): daylight through the glass dome, the lamp ahead through the glass at 40 degrees"
+  in_frame: >-
+    The Wire gate (1,024 by 1,280, 640 high), 128 short of its cage door (768 by 640), looking east through the
+    wire into the dome (Lower perches: round, 5,120 across, 3,840 to the glass). The column (1,024 across) 2,400
+    ahead rising to the nest platform (3,072 across at 2,304), seen from below with its far rim in view; the ring
+    gantry (768 wide at 1,024) along the wall with garden decks, its far side 5,200 away; the valve deck on the
+    north wall (left) at 1,792; perches and feed bins (tag tied) on the floor; the glass dome's ribs and panes; the
+    lamp ahead through the glass near the top of the frame.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted up, standing behind a
+    tall cage door of fine wire mesh and white iron, looking through it into a vast glass aviary dome 51 m across
+    and 38 m high. In the middle, 24 m ahead, a thick white column rises to a broad round platform 31 m across and
+    23 m up, seen from below. Round the dome's wall, 10 m up, runs a gantry walkway with garden decks spilling vines
+    and flowers, and ramps climb to it from the floor. High on the left wall, a small deck with a large valve wheel.
+    Perches and feed bins stand on the floor. The dome is white iron ribs and clear glass, and beyond it the pale
+    built sky with a small white-gold sun disc ahead. No people, no creatures, no text.
+  built: >-
+    Room 1 walls kr_ghtile; door 1-2 a wire cage door (a see-through cut-out face). Room 2: round, walls kr_ghrib
+    with kr_ghpane translucent over sky faces up to 3,840 (kr_first_morning held 08:30); floor kr_ghflag; the
+    column a solid block; the gardens, valve deck and nest as floating platforms (base), the ramps by thickness,
+    parapets with unseen walls. Four kr_feed_bin destructibles (60, tag tied). Light: the sky.
+  checks:
+    - "The dome reads huge, the column and the nest platform overhead"
+    - "The gantry ring with garden decks runs round the wall"
+    - "The valve deck on the left wall"
+    - "Sky and lamp through the glass"
+  refs: [d07_aviary, t02_glasshouse]
+
+- id: d07_v2_hanging_gardens
+  map: kr_d07.blv
+  title: The Hanging gardens
+  kind: room
+  room: 3
+  camera:
+    at: [-2176, -512, 1200]
+    yaw: 40
+    pitch: 8
+  light: "Held 08:30: daylight through the dome from above and ahead"
+  in_frame: >-
+    The Hanging gardens (a ring gantry 768 wide at 1,024 along the dome's wall, four garden decks 1,280 square),
+    from the west part of the ring, looking north-east across the dome. Left: the first garden deck (the baseline
+    does not say which; this view takes the north-west one) with two nest baskets (D07-1: rocking and shedding
+    feathers, tags hung under them) over it, 2,450 away. Centre: the ladder up to the valve deck (1,024 square at
+    1,792 on the north wall, the valve wheel on it), 3,140 away. Overhead right: the nest platform's rim (2,304)
+    and a bridge climbing to it. Across the dome, the east garden deck, 4,100 away; the dome's glass above.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing on
+    a gantry walkway 7.7 m wide that rings the inside of a glass aviary dome 10 m above its floor, looking across
+    the dome. Along the ring, square garden decks overflow with ferns, vines and flowering shrubs. Over the nearest
+    deck on the left hang two big woven nest baskets, rocking and shedding feathers, each with a small tag below.
+    Ahead, a ladder climbs the far wall to a small deck with a large bronze valve wheel. On the right, overhead, the
+    rim of a great round platform on a column, with a ramped bridge climbing to it. Far across, more garden decks.
+    The dome of white iron ribs and clear glass, the pale built sky beyond. No people, no creatures, no text.
+  built: >-
+    Ring and decks as platforms (base) topped kr_ghflag, rails kr_ghtrim with unseen walls, plant dressing. D07-1:
+    two hanging platforms (150, tag slab) under recesses in the dome, dressed as nest baskets (a kr_hanging_basket
+    variant). The ladder to platform 4; the valve wheel is kr_spray_valve (the click). Bridges 3-5 as ramps.
+  checks:
+    - "Nest baskets over the first garden deck rock and carry tags"
+    - "The ladder and the valve deck with its wheel"
+    - "The nest platform's rim and a bridge overhead"
+  refs: [d07_aviary, t02_glasshouse]
+
+- id: d07_v3_nest
+  map: kr_d07.blv
+  title: The nest and the Sunbird
+  kind: room
+  room: 5
+  camera:
+    at: [-1280, -256, 2480]
+    yaw: 10
+    pitch: 14
+  light: "Held 08:30 (kr_first_morning): daylight through the dome, the lamp ahead near the top; the Sunbird's fire"
+  in_frame: >-
+    The nest (a platform 3,072 across at 2,304 on a column, 1,536 of air over it), from its west part near the
+    bridges' landing, looking east. The nest (1,024 across) in the middle, 1,300 ahead, with the Sunbird (330 tall,
+    150 radius, a phoenix in gold-white fire) rising from it, wings wide. The platform's far edge, the dome's glass
+    and ribs, sprinkler heads in the glass over the nest, and the lamp ahead through the glass near the top of the
+    frame. The valve deck (north wall) is outside the frame on the left.
+  paint: >-
+    First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing on
+    a broad round platform high inside a glass aviary dome, 31 m across. In its middle, 13 m ahead, a huge nest of
+    woven twigs and straw 10 m across, and rising from it the Sunbird: a phoenix 3.3 m tall of gold and white
+    flame-feathers, wings flung wide, trailing sparks and heat shimmer. Beyond the platform's edge the dome's white
+    iron ribs and clear glass curve over, with sprinkler heads set in the glass above the nest, and through the
+    glass the pale built sky and a small white-gold sun disc ahead. Flagstone platform, white iron, glass, straw.
+    No people, no text.
+  built: >-
+    Platform (base) on the column, topped kr_ghflag, parapet with unseen walls; the nest a decoration (lane P
+    dressing); sprinkler heads as dressing, the valve's click doing evt.SetMist. The Sunbird is lane C's. Sky
+    kr_first_morning through kr_ghpane.
+  checks:
+    - "The Sunbird rises from the nest in gold-white fire"
+    - "The platform's edge and the dome's glass beyond"
+    - "Sprinkler heads over the nest"
+  refs: [d07_aviary, t02_glasshouse]

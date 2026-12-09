@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image paint_mask_guide.png in place. Lock its alpha pixel for pixel. Preserve its huge empty spaces, tiny foreshortened end views and exact four rows, three columns, portrait 1536x2048. Images 2 and 3 supply materials and palette only. Upper two rows: hand paint unlit diffuse surface colour of Dew Lance directly inside grey forms. Worn gold-brass filigree, matte bone ivory, turquoise studs, clear glass with pale blue water and bubbles, curved glass tube, pink cream petals, pale green leaf scales, moss crevices, brown bark grip. No shading, highlights, cast shadows, outlines or text. Bottom two rows repeat corresponding forms exactly, replacing every material with pure flat hard-edged ID colours: red FF0000 all metal fittings; yellow FFFF00 matte solids including bone ivory panels, wood, bark and plant parts; green 00FF00 leather and fur only; opaque black 000000 all gems, enamel, glass, liquid. Zero blended RGBs in masks. All gaps and background alpha zero. Row 2 and 4 column 3 empty. Never reposition or enlarge any object. Match guide outlines precisely.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "5aeec8dd3d8f0c1c0475bf85f705182981dbc91c0d52180bab81b2700a545e82"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "5a9b6d2e73e3150ebbb79bcf71a6f629eced4c9f27e6e8765e69c48fa3615d45"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "9878f8bf6925eb25f3a66c00823b282a6f92b70815902e7fa5972ee37609abb1"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24664-d34b-7c02-9fda-5952157ff477/exec-a9bdc35a-edb6-4bb2-8fdb-c0bb7fdb6d2c.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

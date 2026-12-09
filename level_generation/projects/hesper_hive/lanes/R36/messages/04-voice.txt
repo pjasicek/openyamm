@@ -1,0 +1,13 @@
+evt.PlayVoiceLine: spoken lines with subtitles, one at a time; on-leave events know the destination
+
+For Hesper's Lantern (lane VO). evt.PlayVoiceLine(text, sound[, seconds[, delaySeconds[, follows]]]) and
+evt.VoiceLinesStarted(): EventRuntimeState::PendingVoiceLine, played by GameplayScreenRuntime::updateVoiceLines through
+game/gameplay/VoiceLineQueue: one line at a time, its clip on the voice volume (PlaybackGroup::Speech) and its subtitle
+on the status bar for the clip's length (or the text's reading time); no line starts over a cinematic or an open
+dialog; a delayed line is dropped when the party leaves its map; a following line starts right after the one before;
+lines queued while leaving a map play on the next. On-leave events get the destination map
+(evt.GetHookContext().destinationMapName), so a companion can say goodbye only when the party leaves its world.
+tools/l10n.py extracts Hesper's `lantern = "..."` texts. Tests: VoiceLineQueueTests. Co-op guests hear none of it yet
+(CO-222).
+
+Changelog: none

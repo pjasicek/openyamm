@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked alpha stencil. Output one transparent 1536x2048 portrait 3:4 PNG, exactly tracing the ten existing grey objects across the three columns and four rows of 512px square cells. Retain all original negative space, camera angles, finger poses, scale, foreshortening and exact pixel positions. Cells 6 and 12 are completely transparent. Never rearrange or enlarge the objects. Rows 1-2: paint unlit base color of one silver-steel gauntlet with articulated fingers, violet runes engraved on the hand back and around cuff. Match design_reference.png for facets, gem, engravings, scrolls and inner swirls scaled onto the existing geometry; icon_x8.png sets colors, ignore its magenta backdrop. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, external glow or sparkles. Rows 3-4 are the same silhouettes and material locations as rows 1-2 but EXACT FLAT MATERIAL ID colors: every metal pixel #FF0000 red, every leather or fur pixel #00FF00 green, every cloth lining, cord or hair pixel #0000FF blue, gemstones/crystal/glass/pearl/enamel/liquid through glass #000000 opaque black. Use only these categorical colors inside bottom silhouettes, no shading, texture, outlines, antialiased color blends, grid, text or ground. Keep gaps and openings of the stencil transparent. Only recolor pixels within existing forms. Correction: maintain guide bounding boxes strictly. In each 512-square cell local coordinates: end views x143–369 y178–334, both side profiles x33–479 y178–334, overhead x143–369 y33–479. Scale those coordinates proportionally with the whole sheet. Duplicate exact placement 2 rows below. Mask is almost entirely a solid red silhouette, including steel scrolls and incised steel runes. Only actual jewel is black. No drawn lines or speckles. Keep clear gutters.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "fb614420848165a15a98561c3c64bf690264e1e6affde95c0dfe7784cb0edb3d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9426f2428da2f63c507c3d6427a938f58e945b55235e6675e8b699c8ba5959a1"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "31c79bdfe2ee1910564b50300362ac75e6f76c2d3e55992d1dabe7f2bed9840b"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579b-c386-7823-9024-f0c52b8b49e8/exec-6a219e8a-b7a5-457f-850a-61ae7995d0e1.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

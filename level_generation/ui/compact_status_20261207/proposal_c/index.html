@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal C: buffs on the portrait ovals (Rosary and Astrolabe)</title>
+<style>
+@font-face { font-family: Fondamento; src: url(../shared/fonts/fondamento_regular.ttf); }
+@font-face { font-family: Arrus; src: url(../shared/fonts/openyamm_arrus_faithful.ttf); }
+@font-face { font-family: Lucida; src: url(../shared/fonts/openyamm_lucida_faithful.ttf); }
+@font-face { font-family: SmallNum; src: url(../shared/fonts/openyamm_smallnum_faithful.ttf); }
+
+html, body { margin: 0; padding: 0; background: #0b0f0c; overflow: hidden; height: 100%; }
+body { font-family: Arrus, serif; color: #e5dcc7; }
+
+#bar {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 54px; display: flex; align-items: center; gap: 8px;
+  padding: 0 12px; background: linear-gradient(#1a201b, #0f1410); border-top: 1px solid #6b5a36; z-index: 10;
+  font-family: Fondamento, serif; font-size: 15px; box-sizing: border-box;
+}
+#bar .group { display: flex; gap: 4px; align-items: center; }
+#bar .sep { width: 1px; height: 30px; background: #4a3f28; margin: 0 6px; }
+#bar button {
+  font-family: Fondamento, serif; font-size: 15px; color: #e5dcc7; cursor: pointer; padding: 5px 11px;
+  background: linear-gradient(#2a332b, #161d17); border: 1px solid #7d6a42; border-radius: 3px;
+}
+#bar button:hover { border-color: #d8bd7a; }
+#bar button.on { background: linear-gradient(#5b4b28, #3a2f17); border-color: #f0d79a; color: #fff3d0; }
+#bar .note { font-family: Arrus, serif; font-size: 14px; color: #c9bc9c; margin-left: 10px; flex: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar a { color: #e8cf8c; font-family: Arrus, serif; font-size: 14px; }
+
+#viewport { position: absolute; left: 0; top: 0; right: 0; bottom: 54px; display: flex; align-items: center;
+  justify-content: center; overflow: hidden; }
+body.capture #bar { display: none; }
+body.capture #viewport { bottom: 0; }
+
+#stage { position: relative; transform-origin: 0 0; flex: none; overflow: hidden; }
+#stage > img.backdrop { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* ---------- beads ---------- */
+.bead { position: absolute; border-radius: 50%; box-sizing: border-box; }
+.bead .ring { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 210deg, #f4e2ad, #9c7a3e 22%, #f0d898 38%, #6b5229 55%, #e9cf8e 72%, #8f7038 88%, #f4e2ad);
+  box-shadow: 0 0 0 1px rgba(20, 14, 6, .95), 0 2px 5px rgba(0, 0, 0, .75); }
+.bead.potion .ring {
+  background: conic-gradient(from 210deg, #f2f4f6, #8b939a 22%, #e3e8ec 38%, #5b6268 55%, #dfe5ea 72%, #7a8288 88%, #f2f4f6); }
+.bead .disc { position: absolute; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 38% 30%, #2f3b33 0%, #121a15 62%, #070b08 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .9), inset 0 -3px 6px rgba(0, 0, 0, .6); }
+.bead .disc img { position: absolute; left: 50%; top: 50%; width: 150%; height: 150%; transform: translate(-50%, -50%);
+  object-fit: contain; }
+.bead .gloss { position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 40% 18%, rgba(255, 250, 230, .28) 0%, rgba(255, 250, 230, 0) 45%); }
+.bead.more .disc { background: radial-gradient(circle at 38% 30%, #3a3324 0%, #18140c 70%, #0b0905 100%); }
+.bead.more .count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: Fondamento, serif; color: #f3dfa4; text-shadow: 0 1px 2px #000; letter-spacing: -0.02em; }
+
+/* the expiry warning: an ember ring that drains over the last ten minutes, blinking in game */
+.bead.expiring .ring { background: conic-gradient(#ffb35a 0 var(--left), #ff5a1f var(--left),
+  #3a160c var(--left) 100%); box-shadow: 0 0 0 1px rgba(30, 8, 2, .95), 0 0 calc(var(--u) * 3) rgba(255, 96, 32, .95),
+  0 0 calc(var(--u) * 7) rgba(255, 80, 20, .55); }
+body:not(.capture) .bead.expiring .ring { animation: ember 1s steps(2, jump-none) infinite; }
+@keyframes ember { 0% { filter: brightness(1.15); } 100% { filter: brightness(.55); } }
+.timetag { position: absolute; transform: translate(-50%, -50%); padding: 0 .35em; border-radius: .3em; white-space: nowrap;
+  font-family: SmallNum, Lucida, sans-serif; color: #ffd9a8; background: rgba(16, 10, 6, .88);
+  border: 1px solid #b2552a; box-shadow: 0 1px 3px #000; line-height: 1.25; }
+
+.hovered .ring { box-shadow: 0 0 0 1px #000, 0 0 0 calc(var(--u) * 1.2) #fff3c8, 0 0 calc(var(--u) * 4) rgba(255, 240, 190, .8); }
+
+/* ---------- popup ---------- */
+.popup { position: absolute; box-sizing: border-box; color: #e5dcc7;
+  background: linear-gradient(#17201a, #0d130f); border: 1px solid #0a0d0b;
+  box-shadow: 0 0 0 calc(var(--u) * .9) #a88a4f, 0 0 0 calc(var(--u) * 1.4) #2b2314, 0 calc(var(--u) * 2) calc(var(--u) * 8) rgba(0, 0, 0, .8); }
+.popup .stud { position: absolute; width: calc(var(--u) * 3.2); height: calc(var(--u) * 3.2); border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff1c4, #b58f4c 55%, #4f3c1c); }
+.popup h3 { margin: 0; font-family: Fondamento, serif; font-weight: normal; color: #f0d79a; }
+.popup h3 small { color: #a99c7c; font-family: Arrus, serif; }
+.popup .rule { height: 1px; background: linear-gradient(90deg, rgba(168, 138, 79, 0), #a88a4f 20%, #a88a4f 80%, rgba(168, 138, 79, 0)); }
+.popup .row { display: flex; align-items: center; }
+.popup .row .ico { flex: none; border-radius: 50%; overflow: hidden; position: relative;
+  background: radial-gradient(circle at 38% 30%, #2f3b33, #0a0f0c); box-shadow: 0 0 0 1px #8f7038; }
+.popup .row .ico img { position: absolute; left: 50%; top: 50%; width: 128%; height: 128%; transform: translate(-50%, -50%); }
+.popup .row .name { flex: 1; font-family: Arrus, serif; white-space: nowrap; }
+.popup .row .src { color: #9aa3a8; font-style: italic; }
+.popup .row .time { font-family: Lucida, sans-serif; color: #e5dcc7; white-space: nowrap; }
+.popup .row.warn .name, .popup .row.warn .time { color: #ffb070; }
+.popup .row.hidden-before { border-top: 1px dashed rgba(168, 138, 79, .45); }
+.popup .row.cur { background: rgba(240, 215, 154, .10); }
+
+.cursor { position: absolute; pointer-events: none; }
+
+/* ---------- ghost: where today's panels were ---------- */
+.ghost { position: absolute; border: 3px dashed rgba(255, 92, 70, .95); background: rgba(255, 60, 40, .10); box-sizing: border-box; }
+.ghostlabel { position: absolute; font-family: Fondamento, serif; color: #fff; background: rgba(120, 20, 10, .85);
+  padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+
+pre#measure { display: none; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage"><img class="backdrop" id="backdrop" alt=""><svg id="svg"></svg></div></div>
+<div id="bar">
+  <div class="group" id="states"></div>
+  <div class="sep"></div>
+  <div class="group" id="sizes"></div>
+  <div class="sep"></div>
+  <div class="group"><button id="ghostBtn">Freed area</button></div>
+  <div class="note" id="note"></div>
+  <a href="README.md">README</a>
+</div>
+<pre id="measure"></pre>
+
+<script>
+'use strict';
+const ART = '../shared/art/';
+const OWN = 'art/';
+const q = new URLSearchParams(location.search);
+const W = parseInt(q.get('w') || '2560', 10);
+const H = parseInt(q.get('h') || '1440', 10);
+const STATE = q.get('state') || 'typical';
+const GHOST = q.get('ghost') === '1';
+const CAPTURE = q.get('capture') === '1';
+const SMALL = W < 2000;
+const MEMBERS = SMALL ? 1 : 5;
+if (CAPTURE) document.body.classList.add('capture');
+
+// ---------- buff catalogue ----------
+// Personal buffs (CharacterBuffId); icons follow GameplaySoloHud.cpp characterBuffIcon().
+const P = {
+  bless: {name: 'Bless', icon: 'sbs02a'},
+  fate: {name: 'Fate', icon: 'sbs03a'},
+  preservation: {name: 'Preservation', icon: 'sbl08a'},
+  regeneration: {name: 'Regeneration', icon: 'sbb07a'},
+  hammerhands: {name: 'Hammerhands', icon: 'sbdk07a'},
+  painReflection: {name: 'Pain Reflection', icon: 'sbdk07a'},
+  fireAura: {name: 'Fire Aura', icon: 'sbf08a'},
+  vampiric: {name: 'Vampiric Weapon', icon: 'sbdk07a'},
+  mistform: {name: 'Mistform', icon: 'sba08a'},
+  glamour: {name: 'Glamour', icon: 'sbde01a'},
+  haste: {name: 'Haste', icon: 'sbf05a', potion: true},
+  heroism: {name: 'Heroism', icon: 'sbs07a', potion: true},
+  shield: {name: 'Shield', icon: 'sba06a', potion: true},
+  stoneskin: {name: 'Stoneskin', icon: 'sbe05a', potion: true},
+  waterBreathing: {name: 'Water Breathing', icon: 'sbw05a', potion: true},
+  stats: {name: 'Stat boosts', kind: 'stats', potion: true},
+  resist: {name: 'Resistances', kind: 'rosette', potion: true},
+};
+// Party buffs, in the fixed orbit order (movement first, nearest the clock).
+const R = {
+  fly: {name: 'Fly', icon: 'sba10a'},
+  waterWalk: {name: 'Water Walk', icon: 'sbw05a'},
+  wizardEye: {name: 'Wizard Eye', icon: 'sba01a'},
+  torch: {name: 'Torch Light', icon: 'sbf01a'},
+  detectLife: {name: 'Detect Life', icon: 'sbs01a'},
+  featherFall: {name: 'Feather Fall', icon: 'sba02a'},
+  resist: {name: 'Resistances', kind: 'rosette'},
+  shield: {name: 'Shield', icon: 'sba06a'},
+  stoneskin: {name: 'Stoneskin', icon: 'sbe05a'},
+  pfm: {name: 'Protection from Magic', icon: 'sbb09a'},
+  dog: {name: 'Day of the Gods', icon: 'sbl06a'},
+  heroism: {name: 'Heroism', icon: 'sbs07a'},
+  haste: {name: 'Haste', icon: 'sbf05a'},
+  immolation: {name: 'Immolation', icon: 'sbf08a'},
+  glamour: {name: 'Glamour', icon: 'sbde01a'},
+};
+const ORDER = Object.keys(R);
+// Six resistance gems (crops of obsidian_buff_resistances.png), clockwise from the top.
+const GEMS = [
+  {id: 'fire', name: 'Fire', file: 'gem_red'}, {id: 'air', name: 'Air', file: 'gem_orb_blue'},
+  {id: 'water', name: 'Water', file: 'gem_cyan'}, {id: 'earth', name: 'Earth', file: 'gem_green'},
+  {id: 'mind', name: 'Mind', file: 'gem_purple'}, {id: 'body', name: 'Body', file: 'gem_orb_gold'},
+];
+const STATS = ['Might', 'Intellect', 'Personality', 'Endurance', 'Accuracy', 'Speed', 'Luck'];
+
+// ---------- states ----------
+// t = minutes left. Fly and Wizard Eye blink in their last ten minutes.
+function typicalParty() {
+  return [{id: 'fly', t: 125}, {id: 'wizardEye', t: 190}, {id: 'torch', t: 240},
+    {id: 'resist', t: 65, gems: {fire: 65}}, {id: 'shield', t: 65}, {id: 'heroism', t: 65}];
+}
+function allParty() {
+  return ORDER.map(id => ({id, t: id === 'fly' ? 125 : id === 'dog' ? 180 : 65,
+    gems: id === 'resist' ? {fire: 65, air: 65, water: 65, earth: 65, mind: 52, body: 52} : undefined}));
+}
+const BIG = [
+  {id: 'bless', t: 52}, {id: 'fate', t: 4}, {id: 'preservation', t: 55}, {id: 'regeneration', t: 90},
+  {id: 'hammerhands', t: 60}, {id: 'painReflection', t: 60}, {id: 'fireAura', t: 60}, {id: 'vampiric', t: 45},
+  {id: 'heroism', t: 30}, {id: 'stoneskin', t: 30}, {id: 'stats', t: 180, stats: {Might: 25, Endurance: 25}},
+  {id: 'resist', t: 180, gems: {fire: 180, body: 180}},
+];
+const STATES = {
+  none: {label: 'none', party: [], members: {}},
+  typical: {label: 'typical', party: typicalParty(), members: {0: [{id: 'bless', t: 52}], 3: [{id: 'bless', t: 52}]}},
+  all: {label: 'all', party: allParty(), members: {
+    0: [{id: 'bless', t: 52}, {id: 'fate', t: 6}, {id: 'hammerhands', t: 60}, {id: 'haste', t: 30}],
+    2: BIG,
+    4: [{id: 'glamour', t: 70}, {id: 'resist', t: 120, gems: {fire: 120, mind: 120}}]}},
+  expiring: {label: 'expiring', party: typicalParty().map(b => b.id === 'fly' ? {...b, t: 7}
+    : b.id === 'wizardEye' ? {...b, t: 3} : b), members: {0: [{id: 'bless', t: 52}], 3: [{id: 'bless', t: 52}]}},
+  hover: {label: 'hover (member)', base: 'all', popup: {member: 2}},
+  hoverparty: {label: 'hover (party)', base: 'all', popup: {party: 'resist'}},
+  before: {label: 'today', before: true},
+};
+if (SMALL) {
+  // One-member party at 1600 x 900: the single portrait carries the long list.
+  STATES.typical.members = {0: [{id: 'bless', t: 52}, {id: 'haste', t: 30}]};
+  STATES.expiring.members = {0: [{id: 'bless', t: 52}, {id: 'haste', t: 30}]};
+  STATES.all.members = {0: BIG};
+  STATES.hover.popup = {member: 0};
+}
+for (const key of Object.keys(STATES)) {
+  const st = STATES[key];
+  if (st.base) {
+    st.party = STATES[st.base].party;
+    st.members = STATES[st.base].members;
+  }
+}
+const NOTES = {
+  none: 'No buffs: nothing is drawn; the top left under the bar is clear 3D view.',
+  typical: 'Party buffs orbit the minimap (one ring); Bless sits where the star was on members 1 and 4.',
+  all: 'Every party buff: two rings, resistances fold into one gem rosette. Member 3 has 12 buffs: 7 beads + "+5".',
+  expiring: 'Fly (7m) and Wizard Eye (3m): ember ring drains over the last 10 minutes, blinks in game, time tag outside.',
+  hover: 'Hovering a member\'s beads lists every personal buff, including the ones behind "+N".',
+  hoverparty: 'Hovering a party bead; the rosette lists the six resistances.',
+  before: 'Today\'s HUD with every party buff, for comparison.',
+};
+
+// ---------- geometry ----------
+const s = H / 480;                 // party_bar scale group (3 at 1440p)
+const k = W / 2560;                // minimap scale (the minimap tracks screen width at 16:9)
+const frameW = (46 + 80 * MEMBERS) * s;
+const frameL = (W - frameW) / 2;
+const frameT = H - 104 * s;
+function oval(i) {
+  return {cx: frameL + (24 + 80 * i + 39) * s, cy: frameT + 51.973 * s, rx: 32.5 * s, ry: 40.7 * s};
+}
+const MAP = {cx: W - 230 * k, cy: 240 * k, r: 170 * k};
+const PB = 10 * s;                 // personal bead diameter (30 px at 1440p)
+const PPITCH = 11 * s;             // arc-length pitch between personal beads
+const ORBIT_FROM = 54;            // degrees from 3 o'clock, positive = down: the old star's place
+const ORBIT_TO = -74;
+const PCAP = 8;                    // beads shown per member before "+N"
+const RB = 40 * k;                 // party bead diameter
+const RPITCH = 44 * k;
+const RINGS = [{R: MAP.r + 4 * k + RB / 2, from: 329, to: 247}, {R: MAP.r + 8 * k + RB * 1.5, from: 326, to: 243}];
+
+// Walk along an ellipse from angle a0 to a1 (degrees, 0 = 3 o'clock, positive = down) and drop points every pitch.
+function ellipseWalk(cx, cy, rx, ry, a0, a1, pitch, count) {
+  const pts = [];
+  const steps = 2000;
+  const da = (a1 - a0) / steps;
+  let acc = 0;
+  let px = cx + rx * Math.cos(a0 * Math.PI / 180), py = cy + ry * Math.sin(a0 * Math.PI / 180);
+  pts.push({x: px, y: py, a: a0});
+  for (let i = 1; i <= steps && pts.length < count; i++) {
+    const a = a0 + da * i;
+    const x = cx + rx * Math.cos(a * Math.PI / 180), y = cy + ry * Math.sin(a * Math.PI / 180);
+    acc += Math.hypot(x - px, y - py);
+    px = x; py = y;
+    if (acc >= pitch) {
+      pts.push({x, y, a});
+      acc -= pitch;
+    }
+  }
+  return pts;
+}
+
+// ---------- drawing helpers ----------
+const stage = document.getElementById('stage');
+const svg = document.getElementById('svg');
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+stage.style.setProperty('--u', s + 'px');
+svg.setAttribute('width', W);
+svg.setAttribute('height', H);
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, v);
+  svg.appendChild(e);
+  return e;
+}
+function el(tag, cls, parent) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  (parent || stage).appendChild(e);
+  return e;
+}
+const used = [];   // footprints of everything drawn in the 3D view (outside the party frame)
+
+function bead(x, y, d, b, def, opts) {
+  const e = el('div', 'bead');
+  e.style.left = (x - d / 2) + 'px';
+  e.style.top = (y - d / 2) + 'px';
+  e.style.width = d + 'px';
+  e.style.height = d + 'px';
+  if (def.potion) e.classList.add('potion');
+  const ring = el('div', 'ring', e);
+  const rim = Math.max(1.5, d * 0.085);
+  const disc = el('div', 'disc', e);
+  disc.style.inset = rim + 'px';
+  const gloss = el('div', 'gloss', e);
+  gloss.style.inset = rim + 'px';
+  if (b && b.t <= 10) {
+    e.classList.add('expiring');
+    e.style.setProperty('--left', Math.round(b.t / 10 * 100) + '%');
+  }
+  if (opts && opts.hovered) e.classList.add('hovered');
+  const litGems = def.kind === 'rosette' ? GEMS.filter(g => (b.gems || {})[g.id]) : [];
+  if (def.kind === 'rosette' && litGems.length === 1) {
+    // one resistance: its gem alone, large; the rosette appears from two on
+    const img = el('img', '', disc);
+    img.src = OWN + litGems[0].file + '.png';
+    Object.assign(img.style, {width: '78%', height: '78%'});
+  } else if (def.kind === 'rosette' && litGems.length <= 3) {
+    // two or three: only the lit gems, side by side / in a triangle, so each colour stays readable
+    const dd = d - 2 * rim, g = dd * (litGems.length === 2 ? 0.56 : 0.5), r = dd * (litGems.length === 2 ? 0.2 : 0.22);
+    litGems.forEach((gem, i) => {
+      const a = (litGems.length === 2 ? 180 * i - 180 : -90 + 120 * i) * Math.PI / 180;
+      const img = el('img', '', disc);
+      img.src = OWN + gem.file + '.png';
+      Object.assign(img.style, {width: g + 'px', height: g + 'px', transform: 'none',
+        left: (dd / 2 + r * Math.cos(a) - g / 2) + 'px', top: (dd / 2 + r * Math.sin(a) - g / 2) + 'px'});
+    });
+  } else if (def.kind === 'rosette') {
+    // four or more: the six-gem rosette, unlit gems dark
+    drawRosette(disc, d - 2 * rim, b.gems || {});
+  } else if (def.kind === 'stats') {
+    drawStats(disc, d - 2 * rim);
+  } else if (def.kind === 'more') {
+    e.classList.add('more');
+    const c = el('div', 'count', e);
+    c.textContent = '+' + def.n;
+    c.style.fontSize = (d * 0.52) + 'px';
+  } else {
+    const img = el('img', '', disc);
+    img.src = ART + 'obsidian_buff_' + def.icon + '.png';
+  }
+  return e;
+}
+function drawRosette(disc, d, lit) {
+  const g = d * 0.42;
+  const r = d * 0.29;
+  GEMS.forEach((gem, i) => {
+    const a = (-90 + i * 60) * Math.PI / 180;
+    const img = el('img', '', disc);
+    img.src = OWN + gem.file + '.png';
+    Object.assign(img.style, {position: 'absolute', width: g + 'px', height: g + 'px', transform: 'none',
+      left: (d / 2 + r * Math.cos(a) - g / 2) + 'px', top: (d / 2 + r * Math.sin(a) - g / 2) + 'px'});
+    if (!lit[gem.id]) img.style.filter = 'grayscale(1) brightness(.42)';
+  });
+}
+function drawStats(disc, d) {
+  // An embossed brass chevron: "a stat is raised"; the popup says which.
+  disc.innerHTML = `<svg viewBox="0 0 20 20" width="${d}" height="${d}" style="position:absolute;left:0;top:0">
+    <defs><linearGradient id="gch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/>
+    <stop offset=".55" stop-color="#d6ac55"/><stop offset="1" stop-color="#7a5824"/></linearGradient></defs>
+    <path d="M10 3.2 L16.2 10.6 L12.6 10.6 L12.6 16.4 L7.4 16.4 L7.4 10.6 L3.8 10.6 Z" fill="url(#gch)"
+      stroke="#2a1d08" stroke-width=".7" stroke-linejoin="round"/></svg>`;
+}
+function fmt(t) {
+  if (t < 60) return t + 'm';
+  const h = Math.floor(t / 60), m = t % 60;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
+
+// ---------- personal rosary on each oval ----------
+const memberSlots = {};
+function drawMember(i, list) {
+  const o = oval(i);
+  const rx = o.rx + 1 * s + PB / 2, ry = o.ry + 1 * s + PB / 2;
+  const shown = list.length > PCAP ? list.slice(0, PCAP - 1) : list.slice();
+  const items = shown.map(b => ({b, def: P[b.id]}));
+  if (list.length > PCAP) items.push({b: null, def: {kind: 'more', n: list.length - (PCAP - 1)}});
+  const pts = ellipseWalk(o.cx, o.cy, rx, ry, ORBIT_FROM, ORBIT_TO, PPITCH, items.length);
+  // the track: a thin brass thread along the orbit, from the first bead to the last
+  if (items.length > 1) {
+    const a = pts[0], b = pts[pts.length - 1];
+    svgEl('path', {d: `M ${a.x} ${a.y} A ${rx} ${ry} 0 0 0 ${b.x} ${b.y}`, fill: 'none', stroke: '#1a1208',
+      'stroke-width': 2.6 * s / 3 + 1.4, opacity: .9});
+    svgEl('path', {d: `M ${a.x} ${a.y} A ${rx} ${ry} 0 0 0 ${b.x} ${b.y}`, fill: 'none', stroke: '#b8975a',
+      'stroke-width': 1.2 * s / 3 + .4, opacity: .9});
+  }
+  memberSlots[i] = [];
+  items.forEach((it, j) => {
+    const p = pts[j];
+    const e = bead(p.x, p.y, PB, it.b, it.def);
+    memberSlots[i].push({x: p.x, y: p.y, e});
+  });
+}
+
+// ---------- party astrolabe around the minimap ----------
+const partySlots = {};
+function drawParty(list) {
+  if (!list.length) return;
+  const order = list.slice().sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+  let idx = 0;
+  RINGS.forEach((ring, ri) => {
+    if (idx >= order.length) return;
+    const dth = RPITCH / ring.R * 180 / Math.PI;
+    const cap = Math.floor((ring.from - ring.to) / dth) + 1;
+    const n = Math.min(cap, order.length - idx);
+    const th0 = ring.from, th1 = ring.from - dth * (n - 1);
+    // the astrolabe track
+    const pt = th => ({x: MAP.cx + ring.R * Math.sin(th * Math.PI / 180), y: MAP.cy - ring.R * Math.cos(th * Math.PI / 180)});
+    const a = pt(th0 + dth * 0.45), b = pt(th1 - dth * 0.45);
+    const d = `M ${a.x} ${a.y} A ${ring.R} ${ring.R} 0 0 0 ${b.x} ${b.y}`;
+    svgEl('path', {d, fill: 'none', stroke: 'rgba(10,8,4,.75)', 'stroke-width': 5 * k + 1});
+    svgEl('path', {d, fill: 'none', stroke: '#c8a865', 'stroke-width': 1.6 * k + .6, opacity: .95});
+    for (const end of [a, b]) svgEl('circle', {cx: end.x, cy: end.y, r: 3.2 * k + 1, fill: '#d9bd7c', stroke: '#2a1d08',
+      'stroke-width': 1});
+    for (let j = 0; j < n; j++, idx++) {
+      const th = th0 - dth * j;
+      const p = pt(th);
+      const b2 = order[idx];
+      const e = bead(p.x, p.y, RB, b2, R[b2.id]);
+      partySlots[b2.id] = {x: p.x, y: p.y, th, e};
+      used.push({x: p.x - RB / 2, y: p.y - RB / 2, w: RB, h: RB});
+      if (b2.t <= 10) {
+        // time tag pushed outward along the radius
+        const R2 = ring.R + RB / 2 + 18 * k;
+        const tx = MAP.cx + R2 * Math.sin(th * Math.PI / 180) - 8 * k, ty = MAP.cy - R2 * Math.cos(th * Math.PI / 180);
+        const tag = el('div', 'timetag');
+        tag.textContent = fmt(b2.t);
+        tag.style.left = tx + 'px';
+        tag.style.top = ty + 'px';
+        tag.style.fontSize = (20 * k) + 'px';
+      }
+    }
+  });
+}
+
+// ---------- popups ----------
+function popupBox(x, y, w, h) {
+  const p = el('div', 'popup');
+  Object.assign(p.style, {left: x + 'px', top: y + 'px', width: w + 'px', minHeight: h + 'px'});
+  const st = 1.6 * s;
+  for (const [sx, sy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+    const d = el('div', 'stud', p);
+    d.style.left = sx ? `calc(100% - ${st}px)` : `-${st}px`;
+    d.style.top = sy ? `calc(100% - ${st}px)` : `-${st}px`;
+  }
+  return p;
+}
+function popupRows(p, rows, u, iconD) {
+  rows.forEach(r => {
+    const row = el('div', 'row' + (r.warn ? ' warn' : '') + (r.sep ? ' hidden-before' : '') + (r.cur ? ' cur' : ''), p);
+    Object.assign(row.style, {gap: (3.2 * u) + 'px', padding: (1.1 * u) + 'px ' + (1.4 * u) + 'px',
+      fontSize: (7.4 * u) + 'px'});
+    const ico = el('div', 'ico', row);
+    Object.assign(ico.style, {width: iconD + 'px', height: iconD + 'px'});
+    if (r.gem) {
+      const img = el('img', '', ico);
+      img.src = OWN + r.gem + '.png';
+      img.style.width = '86%';
+      img.style.height = '86%';
+    } else if (r.def && r.def.kind === 'rosette') {
+      drawRosette(ico, iconD, r.gems || {});
+    } else if (r.def && r.def.kind === 'stats') {
+      drawStats(ico, iconD);
+    } else if (r.def) {
+      const img = el('img', '', ico);
+      img.src = ART + 'obsidian_buff_' + r.def.icon + '.png';
+    }
+    const n = el('div', 'name', row);
+    n.innerHTML = r.name + (r.src ? ` <span class="src">${r.src}</span>` : '');
+    const t = el('div', 'time', row);
+    t.textContent = r.time;
+  });
+}
+function memberPopup(i, list) {
+  const o = oval(i);
+  const u = s;
+  const w = 128 * u;
+  const rows = [];
+  list.forEach((b, j) => {
+    const def = P[b.id];
+    if (def.kind === 'stats') {
+      Object.entries(b.stats).forEach(([stat, v], m) => rows.push({def, name: `${stat} +${v}`, src: 'potion',
+        time: fmt(b.t), sep: j === PCAP - 1 && m === 0}));
+    } else if (def.kind === 'rosette') {
+      GEMS.filter(g => b.gems[g.id]).forEach((g, m) => rows.push({gem: g.file, name: `${g.name} Resistance`,
+        src: 'potion', time: fmt(b.gems[g.id]), sep: j === PCAP - 1 && m === 0}));
+    } else {
+      rows.push({def, name: def.name, src: def.potion ? 'potion' : '', time: fmt(b.t), warn: b.t <= 10,
+        sep: list.length > PCAP && j === PCAP - 1, cur: j === 3});
+    }
+  });
+  const rowH = 11.2 * u;
+  const h = 18 * u + rows.length * rowH;
+  const x = Math.min(Math.max(o.cx - w / 2, 8), W - w - 8);
+  const y = frameT - 7 * u - h;
+  const p = popupBox(x, y, w, h);
+  p.style.padding = (3 * u) + 'px ' + (2.4 * u) + 'px ' + (2.6 * u) + 'px';
+  const h3 = el('h3', '', p);
+  h3.style.fontSize = (9.5 * u) + 'px';
+  h3.style.padding = '0 ' + (1.4 * u) + 'px ' + (1.6 * u) + 'px';
+  h3.innerHTML = `Ariel <small style="font-size:${6.4 * u}px">· ${list.length} effects</small>`;
+  el('div', 'rule', p).style.marginBottom = (1.4 * u) + 'px';
+  popupRows(p, rows, u, 8.6 * u);
+  // a pointer arrow resting on the 4th bead
+  const slot = memberSlots[i][Math.min(3, memberSlots[i].length - 1)];
+  slot.e.classList.add('hovered');
+  drawCursor(slot.x + 2 * u, slot.y + 2 * u, 7 * u);
+}
+function partyPopup(id) {
+  const slot = partySlots[id];
+  const st = STATES[STATE];
+  const b = st.party.find(x => x.id === id);
+  const u = k * 3;
+  const rows = GEMS.map(g => ({gem: g.file, name: `${g.name} Resistance`, time: b.gems[g.id] ? fmt(b.gems[g.id]) : '—',
+    warn: false}));
+  const w = 132 * u;
+  const h = 18 * u + rows.length * 11.2 * u;
+  const left = Math.min(...used.map(r => r.x));
+  const p = popupBox(left - 10 * u - w, slot.y - h / 2, w, h);
+  p.style.padding = (3 * u) + 'px ' + (2.4 * u) + 'px ' + (2.6 * u) + 'px';
+  const h3 = el('h3', '', p);
+  h3.style.fontSize = (9.5 * u) + 'px';
+  h3.style.padding = '0 ' + (1.4 * u) + 'px ' + (1.6 * u) + 'px';
+  h3.innerHTML = `Resistances <small style="font-size:${6.4 * u}px">· party</small>`;
+  el('div', 'rule', p).style.marginBottom = (1.4 * u) + 'px';
+  popupRows(p, rows, u, 8.6 * u);
+  slot.e.classList.add('hovered');
+  drawCursor(slot.x + 3 * u, slot.y + 3 * u, 7 * u);
+}
+function drawCursor(x, y, size) {
+  const c = el('div', 'cursor');
+  Object.assign(c.style, {left: x + 'px', top: y + 'px', width: size + 'px', height: size * 1.5 + 'px'});
+  c.innerHTML = `<svg viewBox="0 0 12 18" width="100%" height="100%"><path d="M1 1 L1 15 L4.6 11.6 L7.2 17 L9.4 16 L6.9 10.7
+    L11.5 10.7 Z" fill="#f6eedc" stroke="#1a140a" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+}
+
+// ---------- ghost: today's footprint ----------
+const TODAY = (() => {
+  // Today's panels at 1440p (top_bar scale 2560/965): hero 10,97; skull 187,97 (157 px); Fly, Water Walk 127 px.
+  const t = W / 2560;
+  return {
+    hero: {x: 10 * t, y: 97 * t, w: 157 * t, h: 157 * t},
+    skull: {x: 187 * t, y: 97 * t, w: 157 * t, h: 157 * t},
+    fly: {x: 365 * t, y: 112 * t, w: 127 * t, h: 127 * t},
+    walk: {x: 500 * t, y: 112 * t, w: 127 * t, h: 127 * t},
+  };
+})();
+function drawGhost(st) {
+  const g = Object.values(TODAY);
+  const box = {x: 8 * k, y: 95 * k, w: 632 * k, h: 161 * k};
+  const e = el('div', 'ghost');
+  Object.assign(e.style, {left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px'});
+  const lab = el('div', 'ghostlabel');
+  Object.assign(lab.style, {left: box.x + 'px', top: (box.y + box.h + 10 * k) + 'px', fontSize: (26 * k) + 'px'});
+  lab.textContent = `today's party buffs (all on): ${Math.round(box.w)} × ${Math.round(box.h)} = ` +
+    `${Math.round(box.w * box.h).toLocaleString('en')} px² → 0 px² now`;
+  if (used.length) {
+    const xs = used.map(r => r.x), ys = used.map(r => r.y);
+    const bx = Math.min(...xs) - 2, by = Math.min(...ys) - 2;
+    const bw = Math.max(...used.map(r => r.x + r.w)) - bx + 2, bh = Math.max(...used.map(r => r.y + r.h)) - by + 2;
+    const g2 = el('div', 'ghost');
+    Object.assign(g2.style, {left: bx + 'px', top: by + 'px', width: bw + 'px', height: bh + 'px',
+      borderColor: 'rgba(120,220,255,.95)', background: 'rgba(80,200,255,.06)'});
+    const area = used.reduce((a, r) => a + r.w * r.h, 0);
+    const l2 = el('div', 'ghostlabel');
+    Object.assign(l2.style, {left: (bx - 470 * k) + 'px', top: (by + bh + 12 * k) + 'px', fontSize: (24 * k) + 'px',
+      background: 'rgba(10,60,90,.88)'});
+    l2.textContent = `orbit beads: ${used.length} × ${Math.round(RB)}² = ${Math.round(area).toLocaleString('en')} px²`;
+  }
+}
+
+// ---------- build ----------
+function build() {
+  const st = STATES[STATE] || STATES.typical;
+  const bd = document.getElementById('backdrop');
+  if (st.before) {
+    bd.src = SMALL ? '../refs/current_1member_1600x900.png' : '../refs/current_5members_allbuffs_2560x1440.png';
+  } else {
+    bd.src = SMALL ? OWN + 'backdrop_1600_1member.png' : OWN + 'backdrop_2560.png';
+    for (const [i, list] of Object.entries(st.members)) if (+i < MEMBERS) drawMember(+i, list);
+    drawParty(st.party);
+    if (st.popup && st.popup.member !== undefined) memberPopup(st.popup.member, st.members[st.popup.member]);
+    if (st.popup && st.popup.party) partyPopup(st.popup.party);
+  }
+  if (GHOST) drawGhost(st);
+  // numbers for the README (read with --dump-dom)
+  const area = used.reduce((a, r) => a + r.w * r.h, 0);
+  let bbox = null;
+  if (used.length) {
+    const x0 = Math.min(...used.map(r => r.x)), y0 = Math.min(...used.map(r => r.y));
+    const x1 = Math.max(...used.map(r => r.x + r.w)), y1 = Math.max(...used.map(r => r.y + r.h));
+    bbox = [Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1)];
+  }
+  const firstOval = oval(0);
+  const pts = ellipseWalk(firstOval.cx, firstOval.cy, firstOval.rx + s + PB / 2, firstOval.ry + s + PB / 2, ORBIT_FROM, ORBIT_TO,
+    PPITCH, 20);
+  document.getElementById('measure').textContent = JSON.stringify({W, H, state: STATE, partyBeads: used.length,
+    partyBeadArea: Math.round(area), partyBBox: bbox, personalBead: PB, personalSlotsOnOrbit: pts.length,
+    firstOvalSlots: pts.slice(0, 9).map(p => [Math.round(p.x), Math.round(p.y)])});
+}
+
+// ---------- toolbar + fit ----------
+function link(over) {
+  const p = new URLSearchParams(location.search);
+  for (const [a, v] of Object.entries(over)) { if (v === null) p.delete(a); else p.set(a, v); }
+  return '?' + p.toString();
+}
+const states = document.getElementById('states');
+for (const [key, st] of Object.entries(STATES)) {
+  const b = el('button', key === STATE ? 'on' : '', states);
+  b.textContent = st.label;
+  b.onclick = () => { location.search = link({state: key}); };
+}
+const sizes = document.getElementById('sizes');
+[[2560, 1440, '2560×1440 · 5'], [1600, 900, '1600×900 · 1']].forEach(([w, h, lab]) => {
+  const b = el('button', w === W ? 'on' : '', sizes);
+  b.textContent = lab;
+  b.onclick = () => { location.search = link({w, h}); };
+});
+const gb = document.getElementById('ghostBtn');
+if (GHOST) gb.classList.add('on');
+gb.onclick = () => { location.search = link({ghost: GHOST ? null : '1'}); };
+document.getElementById('note').textContent = NOTES[STATE] || '';
+
+function fit() {
+  const vp = document.getElementById('viewport');
+  const sc = Math.min(vp.clientWidth / W, vp.clientHeight / H);
+  stage.style.transform = `scale(${sc})`;
+  stage.style.marginRight = (W * sc - W) + 'px';
+  stage.style.marginBottom = (H * sc - H) + 'px';
+}
+build();
+fit();
+window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

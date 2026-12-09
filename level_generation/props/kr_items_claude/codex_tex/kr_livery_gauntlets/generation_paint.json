@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as a locked pixel stencil. Preserve the 1536x2048 transparent canvas, margins, every silhouette and all ten positions exactly. Three columns of four rows of 512-square cells. Row 1 FRONT BACK LEFT, row 2 RIGHT TOP empty. Repeat positions exactly 1024 px lower for the masks. Paint only the grey surfaces. design_reference.png supplies details and icon_x8.png supplies colours. Upper five views are unlit base colour of Pruner's Gauntlets, lying flat palm down: overlapping bark-brown scales on hand and fingers, matte bone-ivory knuckle plates and cuff bands, worn gold-brass filigree and tiny turquoise studs, green moss in crevices, pale green cuff leaves and pink-cream petals. Facets, engravings, scrollwork, swirls as in design reference, scaled to each view. No lighting, AO, cast shadows, hot highlights, reflections, glow, outlines, text or ground. Bottom five views are corresponding material ID segmentation, every silhouette pixel filled with exactly one flat pure colour: #FFFF00 wood, bone and all other matte nonmetal solids, #FF0000 all metal including gold filigree and brass rims, #00FF00 leather and fur, #000000 opaque gemstones including turquoise. Hard mask edges inside, no blends, shading or textures in masks. All negative space stays alpha transparent, including empty cells at row 2 and 4 column 3. Do not redraw, enlarge, reposition or redesign any form.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "3a48b9377afad432c6f93e02a96d7699b906f27e6284ae4b4b63528ab35ab2e5"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "c21288d5cdf8cfb8845db41fd4b7e3d323c3af0c16df90e55b2f33593e473386"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "d60255fdb5ca4399525f70c7f5d855d3f637742c4322fd39dedcc190a8da84b4"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2466b-57f0-7620-b216-261da9d91a05/exec-822e1196-6876-40e3-8f7b-ed5aa6daeba8.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

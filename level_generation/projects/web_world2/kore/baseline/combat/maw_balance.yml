@@ -1,0 +1,121 @@
+# MAW in Kore: the numbers MAW uses, in the form of Hesper's world/source/maw_balance.yml (the engine reads
+# `maps`, `bosses` and `completion_exclude`: game/rules/maw/MawMonsterLevels.cpp loadWorldBalance). Written by
+# tools/derive.py; difficulty.md explains.
+# Bands: each native family's B level X = 105 + 0.6 (B - 40), low/mid/high over the map's slots; Beyond
+# Madness level 5 x the band's high. The same rule as Hesper, so the two planets sit on one MAW curve.
+# Installed as rulesets/maw/worlds/kore/balance.yml (lane S, progression.md).
+version: 4
+changelog:
+  - {version: 1, date: 2026-12-04, note: "baseline: Hesper's formula on Kore's natives"}
+  - {version: 2, date: 2026-12-04, note: "second pass: no change to the bands; fixtures are not natives"}
+  - {version: 3, date: 2026-12-04, note: "K-15: fixture rows and banks left out of a map's clearing, and their own hit points kept as a share of a monster of their level; K-29: the desk check is TOTALS.md"}
+  - {version: 4, date: 2026-12-05, note: "PLAN.md 10.17: implants.evolve_factor, Hesper's 3 (a graft's stage II at 750 party-credited kills under MAW)"}
+regard:
+  damage_factor: 1.0   # the Regard and other scripted strikes, as Hesper's meteors (H-43)
+# Implants (Hesper's H-91): MAW multiplies stage II's kill threshold by this, read by MawMapLevels
+# (game/rules/maw/MawMonsterLevels.cpp). Kore's three grafts evolve at 250 x 3 = 750 kills (progression.md 10).
+implants:
+  evolve_factor: 3.0
+# K-15: rows that do not count toward a map's clearing: the sensor posts, the hung hives and seed pods, the
+# decanting banks (shut by their own Directives) and, until W-9, the stand-ins for lane W's structures.
+completion_exclude: [12350, 12351, 12352, 12353, 12354, 12355, 12356, 12357, 12358, 12359, 12510, 12511, 12512, 12513, 12514, 12515, 12516, 12517, 12518, 12519, 12520, 12521, 12550, 12551, 12552, 12553, 12554, 12555, 12560, 12561, 12570, 12571, 12572, 12573, 12574, 12575, 12576, 12577, 12578, 12579, 12580]
+maps:
+  # The Rind: natives KR Frost Weaver B42, KR Rime Walker B50, KR Yeti B55.
+  kr_rind.blv: {band: [106, 111, 114], madness_level: 570}
+  # Firstleaf: natives KR Pollinator B60, KR Bloomstag B65, KR Mantis B72.
+  kr_firstleaf.odm: {band: [117, 120, 124], madness_level: 620}
+  # Lastleaf: natives KR Greenwolf B108, KR Mycoid B108, KR Basilisk B112.
+  kr_lastleaf.odm: {band: [146, 146, 148], madness_level: 740}
+  # The Lock: natives KR Pruner B50, KR Frost Weaver B42.
+  kr_d01.blv: {band: [106, 108, 111], madness_level: 555}
+  # The Cold Stacks: natives KR Pruner B50, KR Rime Walker B50, KR Yeti B55.
+  kr_d02.blv: {band: [111, 111, 114], madness_level: 570}
+  # The Rimeworks: natives KR Rime Walker B50, KR Frost Weaver B42, KR Pruner B50.
+  kr_d03.blv: {band: [106, 111, 111], madness_level: 555}
+  # The Glasshouse: natives KR Mantis B72, KR Snapdragon B62, KR Pollinator B60.
+  kr_d04.blv: {band: [117, 118, 124], madness_level: 620}
+  # The Apiary: natives KR Pollinator B60, KR Seedlight B68.
+  kr_d05.blv: {band: [117, 120, 122], madness_level: 610}
+  # Heartwood: natives KR Mantis B72, KR Seedlight B68, KR Griffin B72.
+  kr_d06.blv: {band: [122, 124, 124], madness_level: 620}
+  # The Aviary: natives KR Shrike B80.
+  kr_d07.blv: {band: [129, 129, 129], madness_level: 645}
+  # The Granary: natives KR Pruner II B108, KR Mycoid B108, KR Seedlight II B108.
+  kr_d08.blv: {band: [146, 146, 146], madness_level: 730}
+  # The Sunken Terraces: natives KR Hydra B115, KR Seedlight II B108, KR Basilisk B112.
+  kr_d09.blv: {band: [146, 148, 150], madness_level: 750}
+  # The Rot: natives KR Mycoid B108, KR Cull B112, KR Seedlight II B108.
+  kr_d10.blv: {band: [146, 146, 148], madness_level: 740}
+  # The Byre: natives KR Brass Bull B116.
+  kr_d11.blv: {band: [151, 151, 151], madness_level: 755}
+  # The Threshing Hall: natives KR Pruner II B108, KR Arborist II B115, KR Seedlight II B108.
+  kr_d12.blv: {band: [146, 146, 150], madness_level: 750}
+  # The Sun Rail: natives KR Pruner II B108, KR Arborist II B115, KR Heliostat B115.
+  kr_d13.blv: {band: [146, 150, 150], madness_level: 750}
+  # Midsummer: natives KR Arborist II B115, KR Pruner II B108, KR Heliostat B115.
+  kr_d14.blv: {band: [146, 150, 150], madness_level: 750}
+# `bosses` multiplies a row's MAW health once (any row, above 0 and at most 20). Bosses: their hp_x.
+bosses:
+  12059: 2.5  # Old Share
+  12109: 2  # The Hatch Warden
+  12112: 3  # The Winter Warden
+  12113: 3  # The Spring Warden
+  12115: 3  # The Harvest Warden
+  12116: 3  # The Lamplighter
+  12121: 3  # The Archivist
+  12124: 3  # The Miller
+  12139: 4  # The Husbandman
+  12209: 2.5  # The White Hart
+  12229: 3  # The Comb Queen
+  12239: 3  # The Pale Lady
+  12269: 2  # The First Griffin
+  12289: 2.5  # The Thawed
+  12299: 3  # The Islandback
+  12369: 3  # The Sunbird
+  12409: 3  # The Seven-Crowned
+  12459: 3  # The First Bull
+  12469: 3  # Old Mould
+  12539: 4  # The Sire
+  # K-15: fixtures and banks keep their own hit points as a share of a plain monster of their level. MAW would
+  # otherwise size a hung hive as a monster of the map.
+  12350: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12351: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12352: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12353: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12354: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12355: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12356: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12357: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12358: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12359: 3  # Decanting Bank: 2100 of a level-70 monster's 700
+  12510: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12511: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12512: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12513: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12514: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12515: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12516: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12517: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12518: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12519: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12520: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12521: 2.968  # Decanting Bank: 4600 of a level-110 monster's 1550
+  12550: 0.154  # Sensor Post: 200 of a level-100 monster's 1300
+  12551: 0.154  # Sensor Post: 200 of a level-100 monster's 1300
+  12552: 0.154  # Sensor Post: 200 of a level-100 monster's 1300
+  12553: 0.154  # Sensor Post: 200 of a level-100 monster's 1300
+  12554: 0.154  # Sensor Post: 200 of a level-100 monster's 1300
+  12555: 0.154  # Sensor Post: 200 of a level-100 monster's 1300
+  12560: 0.15  # Hung Hive: 60 of a level-50 monster's 400
+  12561: 0.046  # Hung Seed Pod: 60 of a level-100 monster's 1300
+  12570: 0.3  # Thin Hedge Panel: 120 of a level-50 monster's 400; retires with W-9
+  12571: 1  # Cracked Pier: 400 of a level-50 monster's 400; retires with W-9
+  12572: 0.375  # Ice Block: 150 of a level-50 monster's 400; retires with W-9
+  12573: 0.2  # Wax Cap: 80 of a level-50 monster's 400; retires with W-9
+  12574: 0.308  # Cracked Silo Wall: 400 of a level-100 monster's 1300; retires with W-9
+  12575: 0.154  # Brass Fence Panel: 200 of a level-100 monster's 1300; retires with W-9
+  12576: 0.077  # Crust Plate: 100 of a level-100 monster's 1300; retires with W-9
+  12577: 0.231  # Hollow Log: 300 of a level-100 monster's 1300; retires with W-9
+  12578: 0.115  # Fuel Cell: 150 of a level-100 monster's 1300; retires with W-9
+  12579: 0.231  # Side Hatch: 300 of a level-100 monster's 1300; retires with W-9
+  12580: 0.075  # Glasshouse Pane: 30 of a level-50 monster's 400; retires with W-9

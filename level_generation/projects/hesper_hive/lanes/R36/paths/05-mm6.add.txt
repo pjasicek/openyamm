@@ -1,0 +1,5 @@
+assets_dev/worlds/mm6/events/maps/6d07_mmmerge.lua
+assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua
+assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua
+tests/ScriptedMapRegressionTests.cpp
+tests/scenarios/mm6/castle_alamos_password_plate.yml

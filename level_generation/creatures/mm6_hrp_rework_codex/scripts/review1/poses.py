@@ -12,11 +12,11 @@ sources=sys.argv[sys.argv.index('--')+2:]
 views=[('spread','Standing',.35,(0,-1,.17)),('reverse','Walking',.35,(.4,1,-.28)),
        ('strike','Attack',1.181,(.4,-1,.13)),('palm','Cast',1.09,(-.5,-1,.2)),
        ('fold','Dead',0,(.55,.8,.55))]
-cameras={}
+cameras={k:(Vector(v[0]),v[1]) for k,v in json.loads((folder/'cameras.json').read_text()).items()}
 for src in sources:
  for tier in range(556,559):
   loc=folder/f'{src}-{tier}'
-  for lod in range(4):
+  for lod in (2,3):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(loc/f'lod{lod}.glb'))
     scene=bpy.context.scene

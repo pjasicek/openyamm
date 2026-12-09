@@ -1,0 +1,14 @@
+MM6 MMMerge supplements: Castle Alamos asks for its password again; Silver Helm Outpost's and the Temple of the Moon's map variables
+
+GrayFace's map variables are OpenYAMM's minus 2, and three hand-written MMMerge supplements took MMMerge's numbers
+literally (Discord, 2026-11-27: players walked through Castle Alamos' password plate without a prompt):
+- cd1_mmmerge.lua: the answered password is MapVar(8) (MMMerge's MapVar6); our MapVar(6) is the fourth tree, so
+  reading it switched the plate off. Scenario tests/scenarios/mm6/castle_alamos_password_plate.yml.
+- 6d07_mmmerge.lua: Gharik's key chest uses MapVar(6) (MapVar(4) is the mural's count).
+- 6d13_mmmerge.lua: the evil altar reads MapVar(9) (MapVar(7) is Strange tree 21's).
+The unit test "mm6 remaining mmmerge delta overlays port map event fixes" checks the new numbers (CO-220).
+
+Changelog:
+MM6:
+- Castle Alamos: the password plate asks for the password even after the trees are read.
+- Silver Helm Outpost's key chest and the Temple of the Moon's altar keep their own state.

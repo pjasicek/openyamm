@@ -1,0 +1,20 @@
+# Lane W's note (lane E, 2026-12-05): a scenario's lua_event run while a map event's choice box waits for its answer
+# left the box with no choice to answer (running the scenario's Lua as an event cleared the pending prompt). The box
+# now stays: event 64992 (the test mount's kore_engine_probe.lua) asks Yes or No, a lua_event runs in between, the
+# box still offers both and Yes still runs its step (QBit 121063).
+#   level_generation/projects/web_world2/kore/tests/engine/run_engine_scenarios.sh [game] lua_event_keeps_choice
+id: kore_engine.lua_event_keeps_choice
+title: "A scenario's lua_event leaves a waiting choice box open"
+world: mm6
+mode: faithful
+tags: [kore, engine, scenario]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - advance_runtime: {seconds: 1}
+  - execute_event: {id: 64992}
+  - assert: {dialog: {active: true, action_count: 2}}
+  - lua_event: {source: "evt.StatusText('in between')"}
+  - assert: {dialog: {active: true, action_count: 2}}
+  - select_topic: {match_label: "Yes"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_set: [121063]}

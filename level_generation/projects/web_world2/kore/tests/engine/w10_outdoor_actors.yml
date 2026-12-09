@@ -1,0 +1,35 @@
+# W-10 (Kore, lane E): the game's half of outdoor sketch actors' `dormant`, `patrol` and height (plan 10.6), on actors an
+# overlay adds to New Sorpigal as Map Studio writes them (w10_outdoor_actors.mount): the resting Bandit (group 91)
+# stays put with the party in view until evt.WakeGroup(91), then comes; the Peasant walks its patrol; the immobile
+# Giant Bat (a flyer) put 300 over the ground stays up there, and the immobile Bandit (a walker) put as high falls. The overlay's actors follow the map's own 43 (actors 43, 44, 45); the
+# map's spawns come after them.
+#   level_generation/projects/web_world2/kore/tests/engine/run_engine_scenarios.sh [game] w10_outdoor_actors
+id: kore_engine.w10_outdoor_actors
+title: "W-10: outdoor actors rest until woken, walk a patrol and keep a height over the ground"
+world: mm6
+mode: faithful
+tags: [kore, engine, actors]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 8}
+  - assert:
+      actor_visible: {actor_index: 43, near: {x: -9228, y: -11319, max_distance: 40}}
+  - assert:
+      actor_visible: {actor_index: 44, far: {x: -10728, y: -11819, min_distance: 250}}
+  - assert:
+      actor_visible: {actor_index: 46, near: {x: -10228, y: -12319, max_distance: 40, min_z: 450}}
+  # The engine's answer to the height (2026-12-05): a walker put over the ground falls to it (actor 45 stands at the
+  # ground's 260 under its 500); only a flyer keeps its height. Hung rows are flyers, held by `immobile`.
+  - assert:
+      actor_visible: {actor_index: 45, near: {x: -9728, y: -12319, max_distance: 40}}
+  - lua_event: {source: "evt.WakeGroup(91)"}
+  - advance_runtime: {seconds: 8}
+  - assert:
+      actor_visible: {actor_index: 43, far: {x: -9228, y: -11319, min_distance: 100}}
+  # Woken, it comes at the party (a Bandit stops about 354 from it: mm6/outdoor_actor_tree_oute3.yml).
+  - assert:
+      actor_visible: {actor_index: 43, near: {x: -9728, y: -11319, max_distance: 420}}
+  - assert:
+      actor_visible: {actor_index: 46, near: {x: -10228, y: -12319, max_distance: 40, min_z: 450}}

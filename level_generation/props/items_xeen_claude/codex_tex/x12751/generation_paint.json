@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as a locked alpha stencil. Keep its 1536x2048 portrait canvas, 3 columns x 4 rows of square cells, and exact original pixel positions, sizes, angles, contours and holes for all ten silhouettes. Recolour only existing opaque areas. In upper half paint five orthographic views with unlit diffuse base colour, silver with scrolled shoulder engraving, claw setting and large creamy white pearl. Use design_reference.png for scroll shapes, icon_x8.png for warm silver and pearl hues. Do not copy reference lighting or pose. No cast shadows, ambient occlusion, specular highlights, reflections, glow, outline, text or ground. In lower half apply a flat binary material ID pass to the five corresponding original grey shapes: every metal pixel exactly solid RGB(255,0,0), every exposed pearl pixel exactly opaque RGB(0,0,0). No internal antialiasing, blends, shading or detailing in lower half. Transparent background, fully transparent finger holes and empty rightmost cells of rows 2 and 4. Preserve all margins and view spacing exactly as supplied. Corrective pass: trace the guide alpha edge exactly. The lower silhouettes must be clean solid fills with crisp edges on a completely clear alpha field, including the ring openings. Absolutely no speckles or stray pixels. Flood each entire metal area flat pure red with zero engraved lines in the mask. Only paint scrolls on the upper views.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "b4113b973498ef348adfd9e42fb7df3c17c9d6f3705dc126a58b4ff9256273c2"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "779e4be094221b5df418723e5118eeed7fd9a725383d5b6f7cbefec387e48f01"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "974073105851ebf223d969df80a9f380f4c0d04d30005c523122836ddce17ca5"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a2-24ee-7e10-a172-6e1ee2a5b303/exec-1a516790-d071-4913-b112-f98a2dfb7a0f.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

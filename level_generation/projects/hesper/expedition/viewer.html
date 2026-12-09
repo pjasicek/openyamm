@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Hesper expedition · Design review</title><link rel="stylesheet" href="review.css"></head><body>
+<header class="mast"><strong>OpenYAMM</strong><i></i><span>Design review</span><time>23 NOV 2026</time></header>
+<main><div class="intro"><div><div class="kicker">Post-game expeditions</div><h1>Hesper</h1></div><p>A hostile planet reached through Town Portal.<br>Land, break the Kreegan brood, and bring the spoils home.</p></div>
+<nav id="sections" aria-label="Review sections"><button data-tab="travel">Star travel</button><button data-tab="atlas">World atlas</button><button data-tab="creatures">Creature designs</button><button data-tab="audit">Migration audit</button><button data-tab="captures">Captures</button></nav>
+<section id="content"></section>
+</main>
+<script>
+const sections={
+ travel:['Star travel','Try the Town Portal unlock, travel to Hesper, and simulate kills or destroyed targets in the ship AI’s objective list.'],
+ atlas:['World atlas','Open a region, then select a dungeon entrance to inspect its proposed floor plan and the changes from the October build.'],
+ creatures:['Kreegan body plans','Three proposed models for the mine approaches, relay fields and final brood chamber.'],
+ audit:['Migration audit','The existing Hesper stage, the content to retire, and the route to editable Studio projects.'],
+ captures:['Captured views','Open a still at its captured resolution or return to its live mockup.']
+};
+const states={open:'Web unlocked',locked:'Before completion',portal:'Town Portal',field:'Landed',cleared:'Planet cleared'};
+const root=document.querySelector('#content');
+const params=new URLSearchParams(location.search);
+let tab=Object.hasOwn(sections,params.get('view'))?params.get('view'):'travel';
+let state=Object.hasOwn(states,params.get('state'))?params.get('state'):'open';
+const shots=[['travel','Star chart','travel.html'],['portal','Town Portal entry','travel.html?state=portal'],['locked','Locked entry','travel.html?state=locked'],['field','Ship AI objectives','travel.html?state=field'],['cleared','Cleared planet','travel.html?state=cleared'],['world','Four-region atlas','atlas.html'],['scour','Scour region','atlas.html?map=out2'],['deepwell','Deepwell floor plan','atlas.html?map=d13'],['creatures','Creature concepts','creatures.html']];
+function view(){
+ const url=new URL(location.href);url.searchParams.set('view',tab);url.searchParams.set('state',state);history.replaceState(null,'',url);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
+ const paths={travel:'travel.html?state='+state,atlas:'atlas.html',creatures:'creatures.html',audit:'audit.html'};
+ const choices=tab==='travel'?'<label>Preview state <select id="state">'+Object.entries(states).map(([key,value])=>'<option value="'+key+'" '+(key===state?'selected':'')+'>'+value+'</option>').join('')+'</select></label>':'';
+ root.innerHTML='<div class="tools"><div><h2>'+sections[tab][0]+'</h2><p>'+sections[tab][1]+'</p></div><div class="actions">'+choices+(paths[tab]?'<a href="'+paths[tab]+'" target="_blank" rel="noopener" id="full">Full size ↗</a>':'')+'</div></div>';
+ if(tab==='captures'){root.innerHTML+='<div class="gallery">'+shots.map(([file,label,live])=>'<figure><a href="stills/'+file+'.png"><img loading="lazy" src="stills/'+file+'.png" alt="'+label+'"></a><figcaption><strong>'+label+'</strong><a href="'+live+'">Live view</a></figcaption></figure>').join('')+'</div>';return}
+ const frame=document.createElement('iframe');frame.id='preview';frame.title=sections[tab][0];frame.src=paths[tab];frame.className=tab;root.append(frame);
+ if(choices)document.querySelector('#state').onchange=e=>{state=e.target.value;view()};
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;view()});
+window.addEventListener('message',e=>{const f=document.querySelector('#preview');if(!f||e.source!==f.contentWindow)return;
+ if(tab==='travel'&&typeof e.data?.travel==='string'){
+ const snap=new URLSearchParams(e.data.travel);
+ if(Object.hasOwn(states,snap.get('state')))document.querySelector('#full').href='travel.html?'+snap;
+ }
+ if(e.data?.height>180&&e.data.height<10000)f.style.height=Math.ceil(e.data.height)+'px';
+ if(e.data?.map&&tab==='atlas'&&/^(out[1-4]|d\d\d|uv|world)$/.test(e.data.map))document.querySelector('#full').href='atlas.html?map='+e.data.map});
+view();
+</script></body></html>

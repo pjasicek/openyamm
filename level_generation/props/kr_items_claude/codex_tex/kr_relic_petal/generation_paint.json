@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit image 1 (guide). Image 2 is the HD design and image 3 is the colour reference. Inputs (attached):\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Pale Lady's Petal: a forearm blade like a long white orchid petal, lying flat on its side: a broad curved blade of pearly white with faint pink veins and layered petal ridges, sweeping up into a hooked point, a row of fine sharp teeth along its inner curve, a white grip wrapped in overlapping petal layers with one narrow gold ring, a rounded bud pommel. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure green #00FF00: every leather part (straps, padding, hide, suede) and fur\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Pale Lady's Petal: a forearm blade like a long white orchid petal, lying flat on its side: a broad curved blade of pearly white with faint pink veins and layered petal ridges, sweeping up into a hooked point, a row of fine sharp teeth along its inner curve, a white grip wrapped in overlapping petal layers with one narrow gold ring, a rounded bud pommel\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "91c4bc174601dd13afc349a75a82bca7d31b4ad15bbee74fbc5a60d51e99bf19"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "b07f21c07487554c3dc7105a321e02911837a87a230e677465d08ddf1a7df607"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "64c2850e77d9e05b2da7c2fb68a82e867dd7efde813f467a7b9c8b442dc8d8ad"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24745-be7e-77b1-88b6-4d10f04b2fb9/exec-e783b5ab-1cea-4279-a391-2c0bb2283d03.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

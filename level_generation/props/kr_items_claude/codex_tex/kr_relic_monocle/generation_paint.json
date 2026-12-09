@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png using its existing alpha as an immutable stencil. Output a transparent 1536x2048 (3:4) PNG. Preserve its 3 columns by 4 rows of 512px square cells. Paint only the gray surfaces pixel-for-pixel, keeping all silhouettes, holes, placement, size, angles and occlusion identical. Five views in each half: FRONT, BACK, LEFT / RIGHT, TOP, empty. Use design_reference.png only for the surface details and icon_x8.png only for palette; ignore magenta background. Rows 1-2: unlit base colors of Archivist's Monocle. Curved matte bone-ivory strips with worn gold-brass filigree, small turquoise studs, green moss in crevices, pale green leaves and pink-cream petals; round clear glass lens in a thick gold ring and small hanging petal charm. Match engravings, facets, inner swirls and scrollwork at this scale. Matte wood and bark. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, sparkles, outlines, ground or text. Rows 3-4 are the same silhouettes precisely, with a material ID map made of exactly THREE solid RGB values: pure red #FF0000 for every metal part, pure black #000000 for every gem, glass lens, crystal, pearl or enamel (opaque black), pure yellow #FFFF00 for every matte nonmetal (bone, bark, petals, moss, leaves etc.). Flat uniform fills, hard boundaries, no antialiased colour blends, shading, texture or outlines. Empty cells and all gaps fully transparent in both halves. Never redraw or recompose the guide.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "a387100f32f2a40e3f3c3629d07e8cef051d24859ad5da119e36777efe6e6a17"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "91cb6690143860e410eca604f1088c92ee472b250b1d75138cd0a8ca51527801"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "58756fc4fcb5923e1d59d0b8c0edf744910e8f34de6fc9d6447eeab289f3922b"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2465e-d61b-7233-87b5-b8a28dd4e21f/exec-c7560422-a77a-4d23-94ad-5a0c06a62050.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,35 @@
+# Kore intended views for D04 The Glasshouse: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d04
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d04_v1_potting_hall
+  position:
+  - 256
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0000
+- name: d04_v2_palm_house
+  position:
+  - 2304
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.2094
+- name: d04_v3_orchid_house
+  position:
+  - 9472
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0000
+- name: d04_v4_stove_house
+  position:
+  - 12288
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.2443

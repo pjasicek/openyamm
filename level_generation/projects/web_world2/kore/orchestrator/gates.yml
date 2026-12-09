@@ -1,0 +1,77 @@
+# What the page's "Production" section shows at each gate (PLAN.md section 8 and 12). Written by the orchestrator;
+# build_page.py reads it, converts the listed images to site/art/g_<id>.webp and copies the audio to site/audio/.
+# Paths are relative to the repository root.
+gates:
+- id: g0
+  title: Gate G0, foundations and proofs
+  date: 2026-12-05
+  verdict: >-
+    Passed. All fourteen proofs of slice 0 pass in their proven form; two took their written fallbacks (P13 and P14's
+    plant count), neither of which changes the design. Every lane started wave 1 early on the proven forms, so the
+    first slice's route already plays end to end.
+  proofs:
+  - [P1, Glass over the miniature, kr_p0, "Pass: the party walks the glass, the model shows through it and is lit at night"]
+  - [P2, A glass wall onto a view room, kr_p0, "Pass: the pane stops the party and its arrows; the model's ground shows from the gallery (the low sill of revision 4)"]
+  - [P3, A glass deck over a view, kr_p0, "Pass"]
+  - [P4, "The slab drop, first form", kr_p0, "Pass in real time and turn-based, after two engine fixes: hidden monsters stay out of the turn queue, dropped bodies fall at real-time speed"]
+  - [P5, "The slab drop, second form", kr_p0, "Works; not needed, as the first form passed"]
+  - [P6, A swimming monster, kr_p0, "Pass in real time and turn-based: breath 15 s, no bows under water, the party climbs out over the rim"]
+  - [P7, The held hour indoors, kr_p0, "Pass: the clock runs, the sky stays at its hour, Sunray is refused; a QBit releases it"]
+  - [P8, "A lift of 3,072", kr_p0, "Pass"]
+  - [P9, Frame rate on four patches, kr_p1, "Pass with no fallback: 418-656 us a frame at view distance 2.4, 498-769 at 4, against 1,200; the trees are the whole vegetation cost"]
+  - [P10, The held hour outdoors, kr_p1, "Pass: 08:30 held while the clock passes midnight; the ending's QBit gives back the clock, and the turned year's night shows (after a reload in a tour)"]
+  - [P11, The built sky, kr_p1, "Pass: the seams stand still, the lamp due east 40 degrees where the shadows say; the ribs redrawn as thin vault hoops"]
+  - [P12, A hanging fixture, kr_p1, "Pass: the Hung Hive hangs 512 up; a sword cannot reach it, an arrow can; its tag reads from the ground"]
+  - [P13, An unseen-box row, kr_p1, "Pass with its fallback: the stand-in panel is drawn but not solid until the engine's outdoor breakables (W-9) land"]
+  - [P14, A 180-cell deck (K-33), kr_p1, "Pass: Studio builds it, the walk stops at the walls, the bake costs no more than a 160 map's, the minimap is right, 97,000 plant cards against the 115,000 ceiling after the written thinning"]
+  decisions:
+  - "K-35: Firstleaf's frost grass grows on a spare dirt tile laid only in the Fall's circle (one decider); Map Studio gained a key to lay one named tile."
+  - "K-36: both decks at view distance 4 (126 cells), so the far wall the views paint from the terrace is drawn; re-measured on each built deck (one decider, on P9's numbers)."
+  - "The Lock's four pressure tanks stay as the painting's low domed tanks; fault tags on ceiling slabs are the views' small hung plaques; a fault tag's hover passes to the thing that breaks."
+  - "Midsummer (D14) stays at its hour for ever, like the Rind; the Sun Rail (D13) gets its night back with the decks."
+  gallery:
+  - [output/kore/review/D/p0_rooms_3_4_r9.jpg, "kr_p0, the proof house: two rooms beside lane T's paint-overs after the relight"]
+  - [output/kore/review/O/p1-r3d-look.jpg, "kr_p1, the proof field: its stations beside the intended views"]
+  - [output/kore/review/T/p1_ribs_r3.jpg, "The built sky: the hull ribs as thin hoops over the vault (right) against the views (left)"]
+  - [output/kore/review/P/p_wave0_testfield.jpg, "Lane P's test field: the broken sky panel and snow column, the Cradle's rows, hedges, the hull wall"]
+  - [output/kore/review/C/lineup_pruner.png, "The Pruner, the first Kore-built creature, every tier and pose on the proof field"]
+  - [output/kore/review/E/m2_sheet.jpg, "The Web of Worlds chart with two planets (engine item M-2)"]
+  - [output/kore/review/E/s4_sheet.jpg, "A Cradle's choice box with a title, a picture and eight rows (engine items S-3, S-4)"]
+  wave_next:
+    title: Wave 1 so far (built ahead of the gate)
+    text: >-
+      The first slice's route scenario plays from a finished MM6 save: the Web's chart, the Rind and its first look
+      down, D02's manifest and the Archivist, D01's turrets, Firstleaf's beacon and first planting, D04's Pale Lady,
+      and home from a beacon lamp. All four of wave 1's dungeons are installed with their bakes; Firstleaf's whole
+      deck and west third are in their first round. Every sheet below is a working round, not a finished map.
+    gallery:
+    - [output/kore/review/D/rind_r7.jpg, "The Rind, round 7: painting, paint-over, game"]
+    - [output/kore/review/D/d01_r4.jpg, "D01 the Lock, round 4"]
+    - [output/kore/review/D/d02_r3.jpg, "D02 the Cold Stacks, round 3"]
+    - [output/kore/review/D/d04_r1.jpg, "D04 the Glasshouse, round 1"]
+    - [output/kore/review/O/firstleaf-r1.jpg, "Firstleaf, round 1: every intended view (left) beside the game (right)"]
+    - [output/kore/review/C/lineup_warden.png, "The Hatch Warden, D01's boss, on its rail"]
+    - [output/kore/review/T/w4_night_r1.jpg, "The turned year's first night on a deck (wave 4's sky, made ahead)"]
+  voice:
+    title: Pick the ship's voice
+    text: >-
+      The ship speaks a few calm, administrative lines (never jokes, never "you"), in its own public-address
+      treatment so it is never confused with the Lantern. Three voices read its lines; which one? Below them, the
+      Lantern's Kore arrival in her Hesper voice beside her Hesper arrival, to confirm she carries over, and three
+      of her round-one lines.
+    candidates:
+    - [A, "Daniel: a steady, formal broadcaster (British). The station announcer reading a schedule."]
+    - [B, "Alice: a clear, professional educator (British). The records office, clinical and precise."]
+    - [C, "Bill: a mild, crisp, old voice (American). The head gardener reading his ledger aloud."]
+    lines:
+    - [specimen, "This specimen is out of its bed."]
+    - [reader, "Unscheduled reader."]
+    - [overdue, "This bed is overdue."]
+    - [clearing, "Clearing."]
+    - [start, "Unscheduled start."]
+    lantern:
+    - [vo_test_t_kr_lantern_arrival_known_v1.mp3, "Kore: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that."]
+    - [hesper_hh_lantern_arrival.mp3, "Hesper (installed): Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you."]
+    - [vo_test_t_kr_lantern_enter_d01_v1.mp3, "Entering D01: The Lock. Every ship checks who comes aboard. I doubt we are on its list."]
+    - [vo_test_t_kr_lantern_no_flight_v1.mp3, "Teaching: Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs."]
+    - [vo_test_t_kr_lantern_glass_v1.mp3, "A boss dead: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since."]

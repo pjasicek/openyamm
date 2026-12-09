@@ -1,0 +1,22 @@
+Hesper: the Lantern speaks, D13's balconies closed, D05 with two pyres, braziers out of doorways
+
+The world package after the Hesper follow-up lanes of 2026-11-28 (level_generation/projects/hesper_hive, DECISIONS
+H-112 and H-113, lanes/MAP_OWNERS.md):
+- VO: the Lantern's 65 voiced lines (22 clips remade with the ring modulation, 43 new: 60400-60455 in sounds.txt):
+  the first landing, each dungeon's first entry after its arrival text, Vharakesh, leaving Hesper and coming back,
+  every Directive and boss with a clip, Hornholt's muster and radar, the creep beacon, the relay and the Archive's
+  lectern, through evt.PlayVoiceLine (hesper_common.lua, hesper_data.lua, the maps' Lua). The 13 boss-death map
+  texts and Ward II/III's texts are spoken instead; implant names follow as their own line.
+- DT (H-113): D13's eight balconies have an unseen wall across their openings; the party enters the Reactor Heart
+  only through the throne irises. DT (H-112): D05's Pyre Gate opens with two pyres, Wrath and Pride; Hunger and
+  Greed stay as optional chapels whose pyres already burn.
+- BZ: 83 fire bowls, hot scoria and founts moved out of doorways, stair ends, chests and narrow corridors in D01, D02,
+  D04, D05, D07-D09 and D11-D14 (6 kept by decision).
+- Maps rebuilt from current sources and re-baked (stale_bakes 0); npc_greet.txt, web_of_worlds.yml.
+
+Changelog:
+Hesper:
+- The Lantern speaks: about sixty voiced lines on your way through Hesper.
+- Hive-Ship: you can no longer jump from the balconies into the Reactor Heart.
+- Hall of Sins: two pyres open the Pyre Gate instead of four.
+- Braziers and fire bowls no longer block doorways, stairs, chests and corridors.

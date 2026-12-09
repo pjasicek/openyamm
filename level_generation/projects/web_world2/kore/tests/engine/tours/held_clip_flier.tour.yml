@@ -1,0 +1,20 @@
+# Lane C's held clip (lane E, 2026-12-05): a summoned Pruner (12010, a flier whose AI hovers in its Walking state)
+# plays Death and holds it when evt.PlayActorClip's fourth argument is true; with three arguments it shows its flight
+# as before. Kore root, kr_p0.blv; after lane C's repro (output/kore/C/lineup/debug/tour.yml).
+#   menu_tour.sh <label> <binary> kore kr_p0.blv held_clip_flier OVER=<true|false> -- --assets output/kore/root
+#     --position -900 1800 0 --set debug.immortal=true
+output_dir: "@OUT@"
+exit: true
+steps:
+  - console: render hud off
+  - console: tp -900 1800 0 0.0 -9.0
+  - wait: 3.0
+  - console: lua local z=evt.FloorHeight(-540,1800,200) or 0 local n,ids=evt.SummonMonstersById{monster=12010,count=1,radius=0,x=-540,y=1800,z=z,yawDegrees=235,hostile=false} evt.SetActorImmobile(ids[1],true) evt.SetMapVar('kre_1',ids[1]+1)
+  - wait: 1.0
+  - capture: d0
+  - console: lua local i=evt.GetMapVar('kre_1')-1 evt.PlayActorClip(i,[[Death]],[[hold]],@OVER@)
+  - wait: 0.4
+  - capture: d1
+  - wait: 1.5
+  - capture: d2
+  - wait: 0.5

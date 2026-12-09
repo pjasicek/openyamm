@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked, alpha-preserving stencil. Output ONE transparent 1536x2048 (3:4) PNG. Preserve all ten silhouettes, exact position, scale, shape, camera, cutouts, negative space and blank cells. Three columns of 512px square cells by four rows. Row 1 FRONT BACK LEFT, row 2 RIGHT TOP EMPTY. Rows 3 and 4 duplicate precisely the geometry and placement 1024px below. Paint grey pixels only. Rows 1-2 unlit albedo of Ironbound Girdle, wide red leather reinforced with riveted iron plates, bronze buckle with an engraved bearded face. Follow design_reference.png for facets, knotwork, engraving and metallic trim and icon_x8.png for colours (magenta is background). No lighting, cast shadows, AO, hot highlights, reflections, glow, outside outlines, ground or text. Rows 3-4 are pixel-flat semantic masks of those same views. Every metal surface and metallic ornament pure RGB 255,0,0. Leather and fur pure 0,255,0. Cloth and hair pure 0,0,255. Gems, enamel and glass pure 0,0,0. Bronze face including sculpted beard is metal. No internal antialiasing, blends, tones or texture on mask rows. Empty cells and all openings fully transparent. Preserve the generous transparent margins of the exact source layout; never enlarge, relocate, redesign or redraw the objects. Correction: trace only the grey atlas as the sole geometry source. The FRONT view has the two tiny hanging plates overlapping the band behind them, all three pointed ends level with the band's lower edge. The reference icon has a different camera. Do not copy its longer hanging silhouette! The front view's bounding box is x47..465 y153..358, repeated at y1177..1382. Clean transparent negative space. In mask rows merge contiguous metal into a completely uniform red shape, including buckle, rivets and face, with absolutely no drawn detail within it.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "24524660bf7dca45e82a866558f29928a9dcf9061ae2202e7b91735e40ec0d77"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "8d7369496e12b22ecabe7a1ccc4fe9d0e901ef4950648e64d274a61175bd3d50"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "bca2f639c9ddd9e05238614d1c093a176f7adc664e4a7594594d804f4f08e632"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a9-c6ac-79a1-b99f-6a11b9d8f915/exec-faa3d403-75fd-4487-8651-faaf408f1efd.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

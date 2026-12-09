@@ -1,0 +1,352 @@
+{
+ "kr_arm_dew_lance": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_arm_dew_lance_export.glb",
+  "items": [
+   13204
+  ],
+  "length": 111.6,
+  "model": "worlds/kore/world_items/models/kr_arm_dew_lance.glb",
+  "route": "meshy",
+  "sha256": "6c7980d16e781f59d10aa1d363d1d268e7df3cef6839866a7b3ae68a0742e992"
+ },
+ "kr_arm_plough_share": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_arm_plough_share_export.glb",
+  "items": [
+   13203
+  ],
+  "length": 243.9,
+  "model": "worlds/kore/world_items/models/kr_arm_plough_share.glb",
+  "route": "procedural",
+  "sha256": "4e07a043f0face71213fbe4382d42dc19a5b9058499418d42f8b966405ec52bf"
+ },
+ "kr_arm_pole_pruner": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_arm_pole_pruner_export.glb",
+  "items": [
+   13202
+  ],
+  "length": 257.4,
+  "model": "worlds/kore/world_items/models/kr_arm_pole_pruner.glb",
+  "route": "procedural",
+  "sha256": "a0c29faa1ad6ffdbaeaa7762311769657017b116e8cd5841528d088e7d44afad"
+ },
+ "kr_arm_shear_blade": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_arm_shear_blade_export.glb",
+  "items": [
+   13201
+  ],
+  "length": 148.1,
+  "model": "worlds/kore/world_items/models/kr_arm_shear_blade.glb",
+  "route": "procedural",
+  "sha256": "ff7cf0879cfd7f17a04d483850de41b30316216ea649348acdb9cecaa2e0d16b"
+ },
+ "kr_graft_mycelial_net": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_graft_mycelial_net_export.glb",
+  "items": [
+   13401
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_graft_mycelial_net.glb",
+  "route": "relief",
+  "sha256": "e76981229394080d0f0c3a75366449b721bd7c36f71da9b90fda2298a9f453a2"
+ },
+ "kr_graft_pollinators_eye": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_graft_pollinators_eye_export.glb",
+  "items": [
+   13402
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_graft_pollinators_eye.glb",
+  "route": "relief",
+  "sha256": "8b41459c6428f49d23715a5a54c80316ba2199d2a199a35c15707e1dfe71c603"
+ },
+ "kr_herb_dewbell": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_herb_dewbell_export.glb",
+  "items": [
+   13022
+  ],
+  "length": 35.6,
+  "model": "worlds/kore/world_items/models/kr_herb_dewbell.glb",
+  "route": "relief",
+  "sha256": "a9a511ec14bbe89cb326f2cc2c68468dab3af51cf31330dc8d87894249250e28"
+ },
+ "kr_herb_sunhip": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_herb_sunhip_export.glb",
+  "items": [
+   13021
+  ],
+  "length": 38.2,
+  "model": "worlds/kore/world_items/models/kr_herb_sunhip.glb",
+  "route": "relief",
+  "sha256": "788417f766025d12dc7e2225c1f1f99ad96db78cb422697520eb0e2a56616e00"
+ },
+ "kr_livery_bark_cuirass": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_livery_bark_cuirass_export.glb",
+  "items": [
+   13300
+  ],
+  "length": 137.5,
+  "model": "worlds/kore/world_items/models/kr_livery_bark_cuirass.glb",
+  "route": "meshy",
+  "sha256": "a130235ef31db7be8becd1eee7b3ba61fb41e5aabb0991526f5083fdabf92462"
+ },
+ "kr_livery_boots": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_livery_boots_export.glb",
+  "items": [
+   13308
+  ],
+  "length": 42.3,
+  "model": "worlds/kore/world_items/models/kr_livery_boots.glb",
+  "route": "meshy",
+  "sha256": "1a5a30b1618e5b733f3ef94d970330c0813c3c8ddbacfee6dfad95dfb6d20bed"
+ },
+ "kr_livery_gauntlets": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_livery_gauntlets_export.glb",
+  "items": [
+   13307
+  ],
+  "length": 63.9,
+  "model": "worlds/kore/world_items/models/kr_livery_gauntlets.glb",
+  "route": "meshy",
+  "sha256": "d9850dbca00dea29271fb569dbd96af2ca25a0a7c3da8a8fe37a8cb0a2a8864a"
+ },
+ "kr_livery_husk_helm": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_livery_husk_helm_export.glb",
+  "items": [
+   13304
+  ],
+  "length": 62.6,
+  "model": "worlds/kore/world_items/models/kr_livery_husk_helm.glb",
+  "route": "meshy",
+  "sha256": "8d52d0edd96425b661e16c6c16c06f5151325550a7e3a52301b74404582b2744"
+ },
+ "kr_livery_mirror_shield": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_livery_mirror_shield_export.glb",
+  "items": [
+   13303
+  ],
+  "length": 144.9,
+  "model": "worlds/kore/world_items/models/kr_livery_mirror_shield.glb",
+  "route": "relief",
+  "sha256": "2158013b7ba46f7c2ec5eb27c5c8045d86d26f191e5e4d89e283da2ebe10ccd1"
+ },
+ "kr_livery_petal_cloak": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_livery_petal_cloak_export.glb",
+  "items": [
+   13306
+  ],
+  "length": 88.2,
+  "model": "worlds/kore/world_items/models/kr_livery_petal_cloak.glb",
+  "route": "meshy",
+  "sha256": "471acb55d5ea2aebd36a2c23acc83ae753c7a2910d3b4f1d6eace6f9ee7c077d"
+ },
+ "kr_livery_petal_jerkin": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_livery_petal_jerkin_export.glb",
+  "items": [
+   13302
+  ],
+  "length": 120.5,
+  "model": "worlds/kore/world_items/models/kr_livery_petal_jerkin.glb",
+  "route": "relief",
+  "sha256": "c6e61577ba2fc978245f335333bd4050d4fd96dfdbec39234e4ccd76a23ba804"
+ },
+ "kr_livery_sapwood_mail": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_livery_sapwood_mail_export.glb",
+  "items": [
+   13301
+  ],
+  "length": 184.9,
+  "model": "worlds/kore/world_items/models/kr_livery_sapwood_mail.glb",
+  "route": "meshy",
+  "sha256": "4366c710e9935ea9972a4bdc20c694f32ab33e3648963fb715c803f127716780"
+ },
+ "kr_livery_vine_girdle": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_livery_vine_girdle_export.glb",
+  "items": [
+   13305
+  ],
+  "length": 56.7,
+  "model": "worlds/kore/world_items/models/kr_livery_vine_girdle.glb",
+  "route": "procedural",
+  "sha256": "6f8a2904ded32117de132589073fb168c85e6227e60b5dcc825bf8faf1ea5a07"
+ },
+ "kr_relic_hatch_seal": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_relic_hatch_seal_export.glb",
+  "items": [
+   13101
+  ],
+  "length": 35.6,
+  "model": "worlds/kore/world_items/models/kr_relic_hatch_seal.glb",
+  "route": "relief",
+  "sha256": "8320534a711e256e1062a8eab556da52fde203b1cf22247259898f2823309ed0"
+ },
+ "kr_relic_heartwood_staff": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_relic_heartwood_staff_export.glb",
+  "items": [
+   13107
+  ],
+  "length": 259.2,
+  "model": "worlds/kore/world_items/models/kr_relic_heartwood_staff.glb",
+  "route": "procedural",
+  "sha256": "c2c5987f66707925428e0891bbc7a6184c049bc4745463a5adf30b8fbb6db397"
+ },
+ "kr_relic_jelly_crown": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_relic_jelly_crown_export.glb",
+  "items": [
+   13106
+  ],
+  "length": 41.4,
+  "model": "worlds/kore/world_items/models/kr_relic_jelly_crown.glb",
+  "route": "meshy",
+  "sha256": "fb6115a0acb5abee20d3715ae59dbc8bd5ef9ab1276a2d913defc0cfac69b239"
+ },
+ "kr_relic_monocle": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_relic_monocle_export.glb",
+  "items": [
+   13102
+  ],
+  "length": 52.0,
+  "model": "worlds/kore/world_items/models/kr_relic_monocle.glb",
+  "route": "meshy",
+  "sha256": "a1ea7889d43e9feb62b68b105fdad38fef065d630d67d5f316d9e5bd40e4e597"
+ },
+ "kr_relic_petal": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_relic_petal_export.glb",
+  "items": [
+   13105
+  ],
+  "length": 121.0,
+  "model": "worlds/kore/world_items/models/kr_relic_petal.glb",
+  "route": "procedural",
+  "sha256": "d985a29f9235a915f5578995dff89cd468ae02550e1b5888a84c6be35e6eaaf8"
+ },
+ "kr_relic_rimefin": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_relic_rimefin_export.glb",
+  "items": [
+   13103
+  ],
+  "length": 88.2,
+  "model": "worlds/kore/world_items/models/kr_relic_rimefin.glb",
+  "route": "meshy",
+  "sha256": "8f0fea589d03f2cb17690cc14833ae5e9110410fa445a38671ad49e44ba52a11"
+ },
+ "kr_seed_aimgrain": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_seed_aimgrain_export.glb",
+  "items": [
+   13005
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_seed_aimgrain.glb",
+  "route": "procedural",
+  "sha256": "e6abe0fbd7dcbef325e06784ca95c34e82d88938daf915653e0fe166dc280b50"
+ },
+ "kr_seed_clover": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_seed_clover_export.glb",
+  "items": [
+   13007
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_seed_clover.glb",
+  "route": "procedural",
+  "sha256": "459456c8fbfa59ab5429f8f4ff3681046e48003048986e6f97e071db5329c6d9"
+ },
+ "kr_seed_ironwood": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_seed_ironwood_export.glb",
+  "items": [
+   13001
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_seed_ironwood.glb",
+  "route": "procedural",
+  "sha256": "413c03f03aa3e4a11598d1dfb75cc1d87dc745f23dab7e6288dae2bf8a610f68"
+ },
+ "kr_seed_pearl": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_seed_pearl_export.glb",
+  "items": [
+   13003
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_seed_pearl.glb",
+  "route": "procedural",
+  "sha256": "92484449ac966ed01146b6ed1cc1b62899c772695e8c0aa25317951723c433f4"
+ },
+ "kr_seed_quickpod": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_seed_quickpod_export.glb",
+  "items": [
+   13006
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_seed_quickpod.glb",
+  "route": "procedural",
+  "sha256": "167ba915210387a0f5ab5d47e968f506ca1b1c1e9c6487356d9cdaecb705fafd"
+ },
+ "kr_seed_skyseed": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_seed_skyseed_export.glb",
+  "items": [
+   13002
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_seed_skyseed.glb",
+  "route": "procedural",
+  "sha256": "43732b1477ea570bd1ba136639d0c9433c52972c2c34117303782fed36ddb185"
+ },
+ "kr_seed_stonefruit": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_seed_stonefruit_export.glb",
+  "items": [
+   13004
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_seed_stonefruit.glb",
+  "route": "procedural",
+  "sha256": "8fe9f39aa7c79b4742a2bc49106e2ac15dd4686f17a1e4b11313d1e219716b88"
+ },
+ "kr_typeseed_bull": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_typeseed_bull_export.glb",
+  "items": [
+   13015
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_typeseed_bull.glb",
+  "route": "procedural",
+  "sha256": "dc1a4c14ef41d81e44210c2a4069c83ca724629bc3272dcb890199cc24441b9c"
+ },
+ "kr_typeseed_hydra": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_typeseed_hydra_export.glb",
+  "items": [
+   13013
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_typeseed_hydra.glb",
+  "route": "procedural",
+  "sha256": "2a47c7ade9ec82d1a593f1082cfeb4823e5b74106c1740e2551e6c7954455538"
+ },
+ "kr_typeseed_mantis": {
+  "export": "level_generation/props/kr_items_claude/work/relief/kr_typeseed_mantis_export.glb",
+  "items": [
+   13011
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_typeseed_mantis.glb",
+  "route": "relief",
+  "sha256": "b943fb837261fde12491b2ac6a969ba7a54a3655b665e6755f9aead59fc1996b"
+ },
+ "kr_typeseed_phoenix": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_typeseed_phoenix_export.glb",
+  "items": [
+   13014
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_typeseed_phoenix.glb",
+  "route": "procedural",
+  "sha256": "0244468f3e275e3f9aa3f4849fee1c42816ef4a5b951fd59f54b6ddee1d9ba12"
+ },
+ "kr_typeseed_queen": {
+  "export": "level_generation/props/kr_items_claude/work/codex_tex/kr_typeseed_queen_export.glb",
+  "items": [
+   13012
+  ],
+  "length": 25.2,
+  "model": "worlds/kore/world_items/models/kr_typeseed_queen.glb",
+  "route": "procedural",
+  "sha256": "ca071fe129de71d2deac5cf5ecedb4b7c6a505539f226a4ada7354853179d8af"
+ }
+}

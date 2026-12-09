@@ -1,0 +1,50 @@
+# Lane W, task 0.5 (progression.md 4.4): a rest on a deck costs no food (kr_w0.blv plays a deck: maps.yml deck: true),
+# and the Lantern says so once; a rest on a Kore map that is no deck (the Rind) costs what it costs. Through a save,
+# a load and a refill.
+id: kore.w0_rest
+title: "Kore's free rest on the decks, said once; a rest elsewhere costs food; across a save, a load and a refill"
+world: kore
+mode: faithful
+tags: [kore, w0]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        food: 10
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - lua_event: {source: "evt.SetMapVar('kr_w0_marker', 1)"}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 12}
+  - console: {line: "rest close"}
+  - assert: {food: 10}
+  - lua_event:
+      source: |
+        assert(evt.GetGlobalVar("kr_said_voice.food_free", 0) == 1, "the Lantern says the rest is free, once")
+  - save_game: {name: w0_rest}
+  - load_game: {name: w0_rest}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: kr_rind.blv, x: 0, y: -13312, z: -384, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 12}
+  - console: {line: "rest close"}
+  - lua_event:
+      source: |
+        assert(not IsAtLeast(Food, 10), "a rest on the Rind costs food")
+  - advance_game_time: {days: 673}
+  - set_pose: {map: kr_w0.blv, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      source: |
+        assert(evt.GetMapVar("kr_w0_marker", 0) == 0, "the map refilled (its variables reset)")
+        evt.SetGlobalVar("kr_test_food", 0)
+        for n = 1, 10 do if IsAtLeast(Food, n) then evt.SetGlobalVar("kr_test_food", n) end end
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 12}
+  - console: {line: "rest close"}
+  - lua_event:
+      source: |
+        local food = evt.GetGlobalVar("kr_test_food", 0)
+        assert(IsAtLeast(Food, food) and not IsAtLeast(Food, food + 1), "the deck's rest is free after the refill")

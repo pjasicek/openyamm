@@ -1,0 +1,56 @@
+# Kore intended views for R00 The Rind: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/rind
+settle_seconds: 2.0
+exit: true
+shots:
+- name: rind_v1_dock_arrival
+  position:
+  - 640
+  - -13312
+  - -384
+  yaw: 0.0000
+  pitch: 0.0000
+- name: rind_v2_heated_track
+  position:
+  - 2944
+  - -10880
+  - -372
+  yaw: 1.6581
+  pitch: 0.0000
+- name: rind_v3_look_down
+  position:
+  - 1792
+  - -3840
+  - 0
+  yaw: 1.9199
+  pitch: -0.5236
+- name: rind_v4_antenna_field
+  position:
+  - -7424
+  - 0
+  - 0
+  yaw: 3.1416
+  pitch: 0.1047
+- name: rind_v5_drift_thaw
+  position:
+  - 8192
+  - -1536
+  - -256
+  yaw: 0.1745
+  pitch: -0.0698
+- name: rind_v6_rimeworks_foot
+  position:
+  - -3584
+  - 7296
+  - 0
+  yaw: 0.6981
+  pitch: 0.2094
+- name: rind_v7_thaweds_pocket
+  position:
+  - -9856
+  - 8704
+  - -256
+  yaw: 3.1416
+  pitch: 0.0698

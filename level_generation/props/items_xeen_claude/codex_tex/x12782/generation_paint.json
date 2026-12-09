@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image paint_mask_guide.png as a locked transparent stencil, 1536x2048 (3:4). Preserve every pixel of its alpha, position, size, outline, gaps, orientation and all blank space. Second image design_reference.png guides decoration, third icon_x8.png guides colors. Paint only the grey surfaces. The 3-column 4-row grid consists of two identical five-view layouts FRONT,BACK,LEFT / RIGHT,TOP,empty. Upper half: unlit base color of War Nunchakas, two red wooden sticks with black criss-cross cord, steel end caps with the reference's fine gold rims and teardrop and stud motifs, short steel chain. No lighting, highlights, shadows, AO, reflections, glow, outlines, text, backdrop. Lower half: EXACT same views as upper, material ID only: pure #FFFF00 wood, #FF0000 all metal including caps, fittings and chain, #0000FF cords, #000000 gems/glass if any. Perfectly flat fills, no gradients, textures or blended internal colors. The two end-on views in each half are very short, mostly transparent cells with two small end faces and chain seen edgewise. Keep them so. Rows 2 and 4 column 3 empty. True transparent background throughout. Corrective pass: trace the guide's entire silhouettes including the splay of the sticks and every tiny hole. Keep the exterior pristinely transparent with crisp, clean edges, absolutely zero stray pixels or colored fringe. The cap teardrops and rivets are metal and must be solid RED in the mask. Only cord is blue; the little gold studs are red. Render at exact 3:4 ratio.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "a2764fe9b97ced3bcf391292fdaa28ff8d448f84b31845006a313aee04ca3155"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "3ca1f35e776d3c8853150a7038cd22274fb29b320cd5b24b7833748b8f6bb97d"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "2de09e2dd886a3996c0d04e95925fb3a900a2647920798f5df32e1d12df964db"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a5-353d-79d3-89c1-5c9609a81440/exec-da94b934-c62c-4d04-b508-cf705bf8c423.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -85,7 +85,9 @@ Each sky texture the data can select (a continent's weather ladder entry, a cust
 - Untinted fog weather mixes 65% of the original renderer's neutral grey fog (bright by day, dark at night) into the
   preset fog colour. Fog over a brown painting therefore stays grey, as it was in the original.
 - At night, cloud colours follow the moon: the moon's height, phase and visibility. Under a new moon clouds drop to
-  30% and read as dark shapes over the stars; a bright full moon keeps the preset's night cloud colours.
+  30%, and a bright full moon keeps the preset's night cloud colours. `fs_sky.sc` keeps every night cloud (layers,
+  painted skies, horizon banks) at 75–90% of the sky gradient behind it, weighted by the stars: under a new moon a
+  cloud is a dull starless patch, not a black hole in the sky.
 
 Re-run the generator after changing the source textures or the base ramps. It rewrites the generated alias and preset
 blocks in `sky.yml`, the layer PNGs and `legacy_skies.json`.
@@ -262,6 +264,8 @@ Hesper's are cooked into its stage (`level_generation/projects/hesper_stage`).
   - Sources, attempts and prompts are in `sky_art/codex/`, outside the runtime package.
   - Runtime files are made by `tools/sky/prepare_sky_art.py` (ring wrap blend and alpha, night-sky pole fade, moon
     crop). Hashes are in `sky_art.json`.
+  - The night sky keeps only the Milky Way's glow: the script removes the source's painted stars, because one texel
+    spans about 0.09° and a painted star drew as a blurred blob beside the shader's sharp point stars (issue #79).
 
 ## Checking changes
 

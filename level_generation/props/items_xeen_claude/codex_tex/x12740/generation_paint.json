@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as an alpha-locked paintover, portrait 1536x2048 (3:4). Keep the exact guide cameras, placement, scale, negative space and silhouette including every cutout. The template is 3 columns x 4 rows, 512px square cells. Rows 1 and 3 show FRONT, BACK, LEFT. Rows 2 and 4 show RIGHT, TOP, empty. Preserve generous padding. Even when the belt looks upside down paint it exactly as posed. Never replace a guide view with the pose in the HD reference. In the upper half paint all grey model surfaces in unlit base colour, using design_reference.png for details and icon_x8.png for hue: worn brown stitched leather belt and pouch, brass buckle and fittings, little tan cloth coin sack with cords and tied parchment scroll. Match detail to the exact model planes. No lighting, cast shadows, AO, reflections, hot highlights, outlines, text, ground or glow. In the lower half fill the identical views with categorical material IDs only. Exact RGB(255,0,0) for all metal including buckle, rings, studs; RGB(0,255,0) for leather, straps, hide, fur; RGB(0,0,255) for cloth, cords, ribbons and hair; RGB(0,0,0) for gemstones, glass, enamel, pearl, liquid through glass. Every silhouette pixel gets one pure colour, no internal shading, texture, outlines or blended colours. Everywhere else including belt openings and empty cells is transparent. Return one transparent PNG.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "95bd9389b44b57ccb7f2dcf9e6b893f61a6a64a9e2b5b123605028186fcab8e9"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "18374f572bf689d964f835cd1ff35e224f53348ef2baa2b24be2e0f7560392e3"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "941d37552cda7bba357b23d526359ec6970d199b70723430677910376a30717c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a9-60a7-7731-bcc2-d3c667006136/exec-0874cf82-05a2-4752-a924-43c557d998d1.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

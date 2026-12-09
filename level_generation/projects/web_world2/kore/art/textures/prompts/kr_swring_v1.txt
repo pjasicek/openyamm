@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: the Sunworks, the Ancient ship's lamp works out in the hull's black space, kept polished by machines for a thousand years: warm cream alloy panels inlaid with thin polished gold lines, brass orrery rings and gear teeth, mirror plates in brass frames, heat-blued iron grilles, perforated gantry plates, the dark honeycomb backs of the sky panels with warm light leaking through; a little green moss and verdigris in the joints; gold reads as polished metal, never as yellow paint; warm gold light against black space.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. four identical horizontal trim bands stacked one above the other, each band exactly one quarter of the canvas height and running the whole width, so the picture repeats left to right and top to bottom: each band a polished brass orrery ring seen as a flat strap, a row of square gear teeth along its top edge, an engraved scale of fine tick marks along its middle, a thin rolled lip along its bottom, worn bright, a little green verdigris in the engraving, a thin dark gap between one band and the next.

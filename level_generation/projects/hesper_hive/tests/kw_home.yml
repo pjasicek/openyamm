@@ -1,0 +1,64 @@
+# Kore's lane W, task 0.4 (K-22; Kore's baseline/systems/progression.md 4.4): Hesper's way home. From the finished
+# MM6 save by Town Portal's Web tab to the Gate Mesa: the gate ring's box (gate_home said once as it first opens) sends
+# the party to New Sorpigal at no cost. Back on Kreegfall, the
+# Creep beacon refuses while its creep lives, lights when the creep is dead, and once lit opens the same box
+# (beacon_home said once), through a save and a load. Run from a run folder whose user data holds
+# saves/hh_finished_mm6.oysav (output/kore/W/load_check.sh with SAVE_FILES).
+id: hesper.kw_home
+title: "Hesper's way home: the gate ring and a lit beacon send the party home without a spell"
+world: mm6
+mode: faithful
+tags: [hesper, kore_w]
+steps:
+  - load_game: {path: saves/hh_finished_mm6.oysav}
+  - assert: {map: oute3.odm, qbit_set: [784], qbit_clear: [120000]}
+  - setup_shortcut: {kind: immortal}
+  - console: {line: townportal cast}
+  - play_lua: {source: "hud_click(581, 19); hud_click(473, 411)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm, qbit_set: [120000]}
+  - note: >-
+      The gate ring, behind the arrival (gen.py GATE, cell 31.5, 120). Its refusal is the library's (lane E's S-13:
+      where a Town Portal would be refused; tested by Kore's w0_home.yml, w0_beacon.yml and both stub tests)
+  - play_lua: {source: "clear_hostiles(5000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: hh_kreegfall.odm, x: -24250, y: -20480, z: 3600, yaw: 3.1416, pitch: -0.1}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "click(27); wait(0.5)"}
+  - assert: {dialog: {active: true, text_contains: "Leave Hesper?"}}
+  # (No lua_event while the box waits: an event run then drops the pending choice.)
+  - select_topic: {match_label: New Sorpigal}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: oute3.odm, follower_left: [{npc_id: 6001}]}
+  - lua_event:
+      source: assert(evt.GetGlobalVar("hh_said_gate_home", 0) == 1, "gate_home said as the box first opened")
+  - note: Back on Kreegfall at the Creep beacon (gen.py CREEP_BEACON); the encounter's pose
+  - set_pose: {map: hh_kreegfall.odm, x: 13312, y: 6758, z: 936, yaw: 1.5708, pitch: -0.12}
+  - advance_runtime: {seconds: 1}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_clear: [120052], dialog: {active: false}}
+  - play_lua: {source: "clear_hostiles(5000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: hh_kreegfall.odm, x: 13312, y: 6758, z: 936, yaw: 1.5708, pitch: -0.12}
+  - advance_runtime: {seconds: 0.4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_set: [120052], dialog: {active: false}}
+  - lua_event:
+      source: assert(evt.GetGlobalVar("hh_said_beacon_home", 0) == 0, "lighting the beacon opens no box")
+  - save_game: {name: kw_home, path: saves/kw_home.oysav}
+  - load_game: {path: saves/kw_home.oysav}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: hh_kreegfall.odm, x: 13312, y: 6758, z: 936, yaw: 1.5708, pitch: -0.12}
+  - advance_runtime: {seconds: 0.4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, text_contains: "Leave Hesper?"}}
+  - select_topic: {match_label: New Sorpigal}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: oute3.odm, follower_left: [{npc_id: 6001}]}
+  - lua_event:
+      source: |
+        assert(evt.GetGlobalVar("hh_said_beacon_home", 0) == 1, "beacon_home said as a lit beacon's box first opened")
+        assert(evt.GetGlobalVar("hh_said_gate_home", 0) == 1, "gate_home stays said through the save")

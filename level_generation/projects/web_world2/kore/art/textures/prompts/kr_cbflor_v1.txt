@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: the Comb, a giant wild bee hive grown over an Ancient machine for a thousand years: golden beeswax in hexagonal cells, capped cells glowing amber from within with dim curled shapes inside, dark red-brown propolis built up like rough arch stone with threads of honey running down it, worn smooth wax floors, a few bone-white ceramic-metal frame bars showing through the wax with a single small cyan light; warm deep amber and honey gold, rich but natural colour, never neon.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. a worn wax floor seen straight from above: smooth golden beeswax worn flat, the faint ghost outlines of flattened hexagonal cells showing through in places, soft darker trodden patches and scuffs, fine hairline cracks, spread evenly with nothing centred. Warm honey colours, no puddles, no glare.

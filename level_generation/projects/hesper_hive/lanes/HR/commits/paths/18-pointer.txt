@@ -1,0 +1,1 @@
+assets_source	gitlink to the submodule commit of the Hesper sources (made first)

@@ -1,0 +1,270 @@
+# Lane W, wave 1 (W.md section 5, G1): the slice-1 route over the maps built on 2026-12-05 (the Rind, D01, D02,
+# west Firstleaf, D04). The finished MM6 save goes to Kore and arrives on the Rind at the Dock (arrival_new, the Lantern
+# joins), walks up the heated track onto the Skylight's glass (Look Down) and west to the great dish (Answer the Hail);
+# reads the manifest in the Cold Stacks (D02) while D02-3 bursts in (the Lantern's next line waits for that fight) and
+# fights the Archivist (a lit drawer bank thaws its stock, the shelf walls move at 66 % and 33 %; D02 cleared);
+# goes down the Lock into D01, springs its ceiling drop (D01-1) and kills the Hatch Warden's two turrets (D01 cleared);
+# rides the lift to Firstleaf's Arrival Terrace (Through the Lock, beacon 2 lit), takes the seed canister, plants the
+# first seed in Cradle 1 (First Planting), meets the first sweep on the West Lawns, breaks the Glass in D04 (the Pale
+# Lady thrown out of the orchid bank she hides in) and goes home from the Terrace's beacon lamp to New Sorpigal.
+# Stand-ins, each named: the chart is opened by the console's `townportal web` (no Town Portal caster in the save's
+# party is assumed); poses replace the walks between encounters (the map lanes' walk tests cover navigation): into D02,
+# D01, Firstleaf (D01's lift, entrance:lift) and D04 (the Glasshouse's door) and back.
+# The MM6 ending save: output/hesper_hive/review/calibration/r1-play/saves/hh_finished_mm6.oysav, copied into the
+# run's saves folder (output/kore/W/batch_w1.sh, load_check.sh SAVE_FILES).
+id: kore.route_slice1
+title: "Kore slice 1: the MM6 ending to the Rind, the manifest and the Archivist, the Hatch Warden, Firstleaf, the Pale Lady, home"
+world: mm6
+mode: faithful
+tags: [kore, route, g1]
+steps:
+  - load_game: {path: saves/hh_finished_mm6.oysav}
+  - assert: {map: oute3.odm, qbit_set: [784], qbit_clear: [121000, 121001, 121031]}
+  - setup_shortcut: {kind: immortal}
+  # The star chart (lane E's M-2, published 17:55): the Web of Worlds page of Town Portal (opened by the console, the
+  # route's one shortcut: no caster needed), a click on Kore's disc (still "Signal II", [335, 325]) and Travel; it
+  # lands on the Rind's Dock (entrance:web).
+  - console: {line: "townportal web", expect_contains: "Web of Worlds open"}
+  - play_lua: {source: "hud_click(335, 325); hud_click(473, 411)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - advance_runtime: {seconds: 3}
+  - assert: {map: kr_rind.blv, qbit_set: [121000]}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(HasFollowerNpc(KoreData.lantern.npc), "the Lantern joined at the gate")
+        assert(evt.GetGlobalVar("kr_said_voice.arrival_new", 0) == 1, "arrival_new: Kore is the first planet")
+  # Look Down: up the heated track and onto the Skylight's glass (the Rind's poll, within 4,352 of its middle).
+  - walk_to: {x: 2048, y: -8960, z: -384, z_tolerance: 900, radius: 400, timeout_seconds: 120}
+  - walk_to: {x: 0, y: -3200, z: 0, z_tolerance: 900, radius: 300, timeout_seconds: 120}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [121001]}
+  # Answer the Hail: west through the court's arch into the Antenna Field, to the great dish (the Rind's poll,
+  # within 1,792 of (-13824, 0)).
+  - play_lua: {source: "clear_hostiles(4000)"}
+  - walk_to: {x: -6144, y: 0, z: 0, z_tolerance: 900, radius: 400, timeout_seconds: 120}
+  - play_lua: {source: "clear_hostiles(4000)"}
+  - walk_to: {x: -13200, y: 0, z: 0, z_tolerance: 900, radius: 300, timeout_seconds: 120}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [121002]}
+  # The Cold Stacks (D02), "if you want the why first": in by the Drift's hatch (entrance:from_rind).
+  - set_pose: {map: kr_d02.blv, x: 384, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 20}
+  - assert: {map: kr_d02.blv, qbit_clear: [121004, 121032]}
+  # The Manifest console at the stacks' east end (event 41): Read the Manifest. D02-3's wall bursts three seconds later
+  # and the ship speaks; the Lantern's next line waits for that fight's last body (directives.yml next_after), then
+  # comes as "interrupted" (next_interrupted, then the rest).
+  - set_pose: {map: kr_d02.blv, x: 12160, y: 0, z: 0, yaw: 0, pitch: 0}
+  - play_lua: {source: "clear_hostiles(2500)"}
+  - advance_runtime: {seconds: 15}
+  - play_lua:
+      source: |
+        click(41)
+        wait(1)
+  - assert: {qbit_set: [121004]}
+  - advance_runtime: {seconds: 6}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_ambush_open_D02-3", 0) == 1, "D02-3 burst in after the console")
+        assert(evt.GetGlobalVar("kr_said_directive.manifest.next", 0) == 0, "the manifest's next waits for the fight")
+  - play_lua: {source: "clear_hostiles(3000)"}
+  # The Lantern's queue runs well behind by now (every line so far as text, each its reading time and a gap: the
+  # diagnostic output/kore/W/diag/d02_manifest_diag.yml heard the interrupted line 9 s after burst_after).
+  - advance_runtime: {seconds: 60}
+  - lua_event:
+      world_common: true
+      source: |
+        local function words(key)
+            local line = KoreData.lines[key]
+            return line and line.choices[1] and line.choices[1].parts[1] and line.choices[1].parts[1].text or nil
+        end
+        local function started(text)
+            local count, first = 0, nil
+            for _, line in ipairs(evt.VoiceLinesStarted()) do
+                if text ~= nil and string.find(line.text, text, 1, true) then
+                    count = count + 1
+                    first = first or line.start
+                end
+            end
+            return count, first
+        end
+        for _, line in ipairs(evt.VoiceLinesStarted()) do
+            print(string.format("ROUTE voice at %.1f s: %s", line.start or -1, line.text))
+        end
+        assert(evt.CheckMonstersKilled(ActorKillCheck.Group, 73, 0, false), "D02-3's group is dead")
+        assert(evt.GetGlobalVar("kr_ambush_open_D02-3", 0) == 2, "D02-3's after is handled")
+        assert(evt.GetGlobalVar("kr_said_directive.manifest.next", 0) == 1, "the manifest's next came after the fight")
+        local read, readAt = started(words("directive.manifest"))
+        local cut, cutAt = started(words("directive.manifest.next_interrupted"))
+        assert(read == 1, "the manifest is read once: " .. read)
+        assert(cut == 1 and cutAt > readAt, "the interrupted line once, after the reading: " .. cut)
+  # The Archivist's stack, through the gate south of the console (event 33). A party in its stack wakes it: every 25 s
+  # a lit drawer bank thaws two frozen stock (six alive at most).
+  - play_lua:
+      source: |
+        click(33)
+        wait(1)
+  - lua_event:
+      world_common: true
+      source: |
+        -- Thawed stock are new actors: count the map's actors now, and the thaw rows among the newer ones later (a
+        -- bank may stand 3,500 from the Archivist: diagnostic output/kore/W/diag/d02_archivist_diag.yml).
+        local i = 0
+        while evt.GetMapActorMonsterId(i) ~= nil do i = i + 1 end
+        print("ROUTE actors before the stack: " .. i)
+        evt.SetGlobalVar("kr_route_actors_before", i)
+  - set_pose: {map: kr_d02.blv, x: 12928, y: -3200, z: 0, yaw: -0.74, pitch: 0}
+  - advance_runtime: {seconds: 28}
+  - lua_event:
+      world_common: true
+      source: |
+        local rows = {[12331] = true, [12321] = true, [12342] = true}
+        local i, n = evt.GetGlobalVar("kr_route_actors_before", 0), 0
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            if rows[evt.GetMapActorMonsterId(i)] then
+                local x, y = evt.GetMapActorPosition(i)
+                print("ROUTE thawed: actor " .. i .. " row " .. evt.GetMapActorMonsterId(i) .. " at "
+                      .. math.floor(x or 0) .. ", " .. math.floor(y or 0))
+                n = n + 1
+            end
+            i = i + 1
+        end
+        assert(n >= 1, "a lit drawer bank thawed its stock within 28 s of the party entering the stack")
+  # The shelf walls at 66 % and 33 % of its 2,350 (the map's hooks archivist_shelves_1 and _2 trigger doors 3 to 6).
+  # Single hits on actor 0, D02's first scene actor (`all: true` would hit again until it died).
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(0) == 12121, "actor 0 is the Archivist")
+        assert(evt.IsMapActorHostile(0) ~= nil, "it stands")
+  - play_lua: {source: "remember('shelf', door_state(3)); log('shelf wall 3 before 66 %: ' .. door_state(3))"}
+  - damage_actor: {actor_index: 0, amount: 900}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, maxHp = evt.GetMapActorHp(0)
+        print("ROUTE the Archivist at " .. tostring(hp) .. " of " .. tostring(maxHp))
+        assert(hp > 0 and hp < maxHp * 0.66, "below 66 % and alive")
+  - play_lua: {source: "assert(door_state(3) ~= recall('shelf'), 'the shelf walls moved at 66 %: ' .. door_state(3))"}
+  - damage_actor: {actor_index: 0, amount: 800}
+  - advance_runtime: {seconds: 2}
+  - damage_actor: {all: true, monster_ids: [12121], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121032]}
+  # Stand-in: Hail's "the hatch under the dish is the Lock". Down the Lock into D01 (entrance:from_rind), through the
+  # decon vestibule over the ceiling drop's plate.
+  - set_pose: {map: kr_d01.blv, x: 384, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: kr_d01.blv}
+  # Along the vestibule's middle line: the scan bars may spring the drop (D01-1) and its slab lies over the
+  # plates; route_slice1_tb.yml steps onto a plate on purpose.
+  - walk_to: {x: 1800, y: 0, z: 0, z_tolerance: 300, radius: 200, timeout_seconds: 60}
+  - advance_runtime: {seconds: 4}
+  - play_lua: {source: "clear_hostiles(3000)"}
+  - advance_runtime: {seconds: 1}
+  # The Pressure hall: both turrets, the second after the first's death drops its shield.
+  - walk_to: {x: 2432, y: 0, z: 0, z_tolerance: 300, radius: 250, timeout_seconds: 60}
+  # The hatch into the Pressure hall opens by a click (D01 event 12, "Hatch").
+  - play_lua:
+      source: |
+        click(12)
+        wait(0.5)
+  - advance_runtime: {seconds: 3}
+  - walk_to: {x: 3800, y: 0, z: 0, z_tolerance: 300, radius: 300, timeout_seconds: 60}
+  - walk_to: {x: 4600, y: -1000, z: 0, z_tolerance: 300, radius: 300, timeout_seconds: 90}
+  - damage_actor: {all: true, monster_ids: [12109], amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, monster_ids: [12109], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121031]}
+  # The lift down to Firstleaf (D01's lower door, entrance:lift on the Arrival Terrace): the deck's first load is
+  # Through the Lock (121003), which lights the Terrace's beacon lamp (121054).
+  - set_pose: {map: kr_firstleaf.odm, x: -30720, y: 5632, z: 2816, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 4}
+  - assert: {map: kr_firstleaf.odm, qbit_set: [121003, 121054], qbit_clear: [121006, 121007]}
+  # The Terrace's seed canister (event 331): an Ironwood nut and a Quickpod (placement.yml kr_firstleaf.canisters).
+  - play_lua:
+      source: |
+        click(331)
+        wait(0.5)
+        take_chest()
+        close()
+        assert(item_count(13001) >= 1 and item_count(13006) >= 1,
+               "the canister held an Ironwood nut and a Quickpod: " .. item_count(13001) .. ", " .. item_count(13006))
+  # First Planting: the Ironwood nut in Cradle 1 beside the Terrace halt (event 328, its planting box).
+  - play_lua:
+      source: |
+        click(328)
+        wait(0.5)
+  - select_topic: {match_label: "Ironwood"}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121006]}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Kore.cradleState(1) == "sapling", "a sapling in Cradle 1: " .. tostring(Kore.cradleState(1)))
+  # The first sweep: a party within 2,000 of the West Lawns herd; six Pruners and a Sower come down from the rail at
+  # the leg's middle (built.json's rail) and walk to the herd.
+  - set_pose: {map: kr_firstleaf.odm, x: -21760, y: 9984, z: 1120, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local first = KoreData.sweeps.firstleaf.first
+        assert(evt.GetGlobalVar("kr_first_sweep_firstleaf", 0) == 1, "the first sweep came down")
+        local rows, n, i = {}, 0, 0
+        for _, entry in ipairs(first.who) do rows[entry.row] = true end
+        while evt.GetMapActorMonsterId(i) ~= nil do
+            local x, y = evt.GetMapActorPosition(i)
+            if rows[evt.GetMapActorMonsterId(i)] and not evt.IsMapActorDead(i) and x ~= nil
+               and (x - first.drop.x) ^ 2 + (y - first.drop.y) ^ 2 <= 2500 * 2500 then
+                n = n + 1
+            end
+            i = i + 1
+        end
+        print(string.format("ROUTE first sweep bodies near its drop (%d, %d): %d", first.drop.x, first.drop.y, n))
+        assert(n >= 6, "the first sweep's bodies stand near its drop: " .. n)
+  - play_lua: {source: "clear_hostiles(5000)"}
+  # Break the Glass (D04, through the Glasshouse's door): the Pale Lady hides in an orchid bank as the party comes in;
+  # the bank she is in broken throws her out (Kore.paleLadyBankBroken); her death is the Directive (121007).
+  - set_pose: {map: kr_d04.blv, x: 384, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 4}
+  - assert: {map: kr_d04.blv, qbit_clear: [121007]}
+  - play_lua:
+      source: |
+        click(7)
+        wait(1)
+  - set_pose: {map: kr_d04.blv, x: 12544, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1.5}
+  - lua_event:
+      world_common: true
+      source: |
+        local bank = evt.GetMapVar("kr_pale_bank", 0)
+        print("ROUTE the Pale Lady hides in orchid bank " .. bank)
+        assert(bank >= 1 and bank <= 4, "she hid in an orchid bank as the party came in")
+        local site = KoreData.boss_sites.d04["orchid_bank_" .. bank]
+        evt.DestroyDestructible(site.destructible)
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("kr_pale_bank", 0) == 0, "her broken bank threw her out")
+  - damage_actor: {all: true, monster_ids: [12239], amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121007]}
+  # Back out through the Glasshouse to the Terrace, and home from its lit beacon lamp (event 327, the box of finished
+  # campaigns).
+  - set_pose: {map: kr_firstleaf.odm, x: -23040, y: 24064, z: 1280, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - set_pose: {map: kr_firstleaf.odm, x: -30720, y: 5632, z: 2816, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "clear_hostiles(6000)"}
+  - play_lua:
+      source: |
+        click(327)
+        wait(0.5)
+  - select_topic: {match_label: "New Sorpigal"}
+  - advance_runtime: {seconds: 4}
+  - assert: {map: oute3.odm}

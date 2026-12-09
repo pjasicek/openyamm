@@ -1,0 +1,5 @@
+Saved all five Bloomstag references as **1536×1024 transparent PNGs** in the [requested folder](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_bloomstag_claude/references_hd/). I used the built-in image generator and froze the three-quarter master before generating the other four views.
+
+The [side-by-side review sheet](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_bloomstag_claude/references_hd/selected_views_review.png) shows the concept and all five selections. Each view shows the whole antlerless stag with four visible hooves, and both profiles face the requested direction.
+
+The [generation record](/home/pjasicek/github/OpenYAMM/level_generation/creatures/kr_bloomstag_claude/references_hd/generation_runs.json) includes the prompts, input and output hashes, and selection reasons. Verification covered the reference images only.

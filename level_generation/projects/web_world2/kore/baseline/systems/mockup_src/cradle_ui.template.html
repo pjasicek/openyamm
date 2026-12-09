@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kore Cradle UI</title>
+<!--
+  Kore baseline, lane S: the Cradle as the player sees it, at the game's 1600 x 900 canvas.
+  Built by mockup_src/build_cradle_ui.py from mockup_src/cradle_ui.template.html; edit those, not this file.
+  Open with #<state> to start on a state, add "-bare" for the canvas alone (cradle_ui.html#eat-bare), and
+  "-fallback" or "-plain" for the two engine options (see the switches).
+-->
+<style>
+/*FONTS-BEGIN*/
+@font-face { font-family: "Arrus"; src: url("{{font_arrus}}") format("truetype"); }
+@font-face { font-family: "Lucida MM"; src: url("{{font_lucida}}") format("truetype"); }
+@font-face { font-family: "Create"; src: url("{{font_create}}") format("truetype"); }
+@font-face { font-family: "Fondamento"; src: url("{{font_fondamento}}") format("truetype"); }
+/*FONTS-END*/
+
+:root {
+  --page: #14181a; --ink: #e9e4d6; --muted: #a9a595; --line: #343c3a; --panel: #1c2223; --accent: #e0b25a;
+  --ok: #7fd08a; --work: #f0b86a;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --page: #f3efe4; --ink: #22261f; --muted: #5d6157; --line: #cfc8b4; --panel: #fbf8ef; --accent: #8a5a12;
+    --ok: #2c7a3a; --work: #9a5a0c;
+  }
+}
+:root[data-theme="light"] {
+  --page: #f3efe4; --ink: #22261f; --muted: #5d6157; --line: #cfc8b4; --panel: #fbf8ef; --accent: #8a5a12;
+  --ok: #2c7a3a; --work: #9a5a0c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); }
+body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#tools { padding: 12px 16px 4px; max-width: 1632px; margin: 0 auto; }
+#tools h1 { font-size: 17px; margin: 0 0 8px; font-weight: 650; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button, .switches label {
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 10px; cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+.switches { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; align-items: center; }
+.switches label { display: inline-flex; gap: 6px; align-items: center; }
+#fit { max-width: 1632px; margin: 10px auto 0; padding: 0 16px; }
+#frame { position: relative; width: 100%; overflow: hidden; background: #000; border: 1px solid var(--line); }
+#note { max-width: 1632px; margin: 0 auto; padding: 10px 16px 24px; }
+#note h2 { font-size: 16px; margin: 6px 0 4px; }
+#note p { margin: 4px 0; max-width: 1000px; }
+#note .tag { display: inline-block; font-size: 12.5px; font-weight: 650; padding: 1px 8px; border-radius: 10px;
+  border: 1px solid currentColor; margin-right: 6px; }
+#note .tag.ok { color: var(--ok); } #note .tag.work { color: var(--work); }
+#note .muted { color: var(--muted); }
+body.bare #tools, body.bare #note { display: none; }
+body.bare #fit { max-width: none; margin: 0; padding: 0; }
+body.bare #frame { border: 0; }
+
+/*STAGE-CSS-BEGIN*/
+/* ---- The game canvas: 1600 x 900, scaled to the frame ---------------------------------------------------- */
+#stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; overflow: hidden;
+  background: #0b0f0c; color: #e5dcc7; -webkit-font-smoothing: antialiased; user-select: none; }
+#stage * { position: absolute; }
+.layer { left: 0; top: 0; width: 1600px; height: 900px; display: none; }
+.layer.on { display: block; }
+
+/* Dialogue screen (assets_dev/engine/ui/gameplay/dialogue.yml at scale 1.875) */
+#dlg { background: url("{{dialogue}}") 0 0 / 1600px 900px no-repeat; }
+#pict { left: 214px; top: 54px; width: 864px; height: 634px; background-repeat: no-repeat;
+  background-size: 1067.3px auto; background-position: -203.6px 0; }
+#side { left: 1078px; top: 0; width: 322px; height: 690px; background: url("{{sidebar}}") 0 0 / 322px 690px no-repeat; }
+#side-title { left: 8px; top: 20px; width: 306px; text-align: center; font: 33.75px/40px "Create"; color: #e5dcc7;
+  text-shadow: 1px 2px 0 #000; }
+#side-pic { left: 95px; top: 69px; width: 132px; height: 152px; border: 3px solid #9d6a45; outline: 1px solid #1a120c;
+  background: #000 center / cover no-repeat; box-shadow: inset 0 0 0 1px #2a1c12; }
+#side-name { left: 8px; top: 216px; width: 306px; text-align: center; font: 33.5px/38px "Create"; color: #e4c793;
+  text-shadow: 1px 2px 0 #000; }
+#rows { left: 0; width: 322px; bottom: 19px; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; gap: 7.5px; transform: translateY(-15px); }
+#rows .row { position: static; width: 262px; min-height: 67.5px; display: flex; align-items: center;
+  justify-content: center; text-align: center; font: 31.9px/31.9px "Lucida MM"; color: #e8d1a4;
+  text-shadow: 1px 2px 0 #000; cursor: pointer; }
+#rows .row:hover, #rows .row.hot { color: #ffe84a; }
+#sheet { left: 210px; width: 874px; bottom: 212px; background: url("{{sheet_row}}") 0 0 / 874px 8px repeat-y; }
+#sheet-top { left: 0; top: 0; width: 874px; height: 54px; background: url("{{sheet_top}}") 0 0 / 874px 54px no-repeat; }
+#sheet-text { position: relative; margin: 0; padding: 30px 34px 16px 28px; font: 35.5px/30px "Arrus"; color: #e5dcc7;
+  text-shadow: 2px 2px 0 #000; white-space: pre-line; }
+#rail { left: 236px; top: 693px; width: 846px; height: 30px; text-align: center; font: 26px/30px "Lucida MM";
+  color: #e5dcc7; text-shadow: 1px 2px 0 #000; }
+
+/* Gameplay HUD (the Obsidian HUD, potion and scroll sockets of 2026-11-02) */
+#hud { background-repeat: no-repeat; background-size: 1600px auto; background-position: 0 -112.8px; }
+#hud-bar { left: 0; top: 0; width: 502px; height: 48px; background: url("{{hud_bar}}") 0 0 / 502px 48px; }
+#hud-buffs { left: 6px; top: 60px; width: 210px; height: 100px; background: url("{{hud_buffs}}") 0 0 / 210px 100px; }
+#clock { left: 1401px; top: 9px; width: 110px; height: 28px; border-radius: 6px; background: #182024;
+  border: 1px solid #39464b; text-align: center; font: 20px/26px "Lucida MM"; color: #e5dcc7; letter-spacing: 1px; }
+#mini { left: 1355px; top: 50px; width: 200px; height: 200px; border-radius: 50%; overflow: hidden;
+  background: url("{{atlas}}") no-repeat; background-size: 760px 760px; }
+#mini-arrow { left: 92px; top: 90px; width: 0; height: 0; border-left: 8px solid transparent;
+  border-right: 8px solid transparent; border-bottom: 18px solid #fff; filter: drop-shadow(0 0 2px #000);
+  transform: rotate(60deg); }
+#ring { left: 1335px; top: 35px; width: 240px; height: 230px; background: url("{{hud_ring}}") 0 0 / 240px 230px; }
+#hud-side { left: 1500px; top: 274px; width: 100px; height: 50px; background: url("{{hud_side}}") 0 0 / 100px 50px; }
+#party { left: 300px; top: 696px; width: 1000px; height: 204px; background: url("{{hud_party}}") 0 0 / 1000px 204px; }
+#cross { left: 791px; top: 441px; width: 18px; height: 18px; }
+#cross::before, #cross::after { content: ""; position: absolute; background: #f4f0e2; box-shadow: 0 0 0 1px #0008; }
+#cross::before { left: 8px; top: 0; width: 2px; height: 18px; } #cross::after { left: 0; top: 8px; width: 18px; height: 2px; }
+#plate { left: 0; width: 1600px; bottom: 210px; display: flex; justify-content: center; }
+#plate span { position: static; max-width: 980px; padding: 5px 18px 6px; background: rgba(23, 34, 41, 0.9);
+  border: 1px solid rgba(70, 86, 94, 0.9); font: 23.9px/28px "Lucida MM"; color: #e9e2cf; text-align: center;
+  text-shadow: 1px 1px 0 #000; }
+
+/* Journal map (the Carved Obsidian journal) */
+#jrn { background: url("{{journal}}") 0 0 / 1600px 900px no-repeat; }
+#jrn-title { left: 380px; top: 104px; width: 700px; text-align: center; font: 56px/64px "Create"; color: #ecd9a6;
+  letter-spacing: 3px; text-shadow: 2px 3px 0 #000; }
+#jrn-map { left: 446px; top: 189px; width: 562px; height: 562px; background: url("{{atlas}}") 0 0 / 562px 562px; }
+.pin { width: 13px; height: 13px; margin: -7px 0 0 -7px; background: #efe6cf; border: 1.5px solid #171310;
+  transform: rotate(45deg); box-shadow: 0 0 3px #000; }
+.pin.hot { background: #ffe84a; box-shadow: 0 0 9px 3px #ffe84a99; }
+#jrn-arrow { width: 0; height: 0; margin: -9px 0 0 -8px; border-left: 8px solid transparent;
+  border-right: 8px solid transparent; border-bottom: 18px solid #fff; filter: drop-shadow(0 0 2px #000);
+  transform: rotate(60deg); }
+#jrn-note { left: 402px; top: 771px; width: 650px; height: 34px; font: 28px/34px "Lucida MM"; color: #e5dcc7;
+  white-space: nowrap; overflow: hidden; }
+#jrn-xy { left: 380px; top: 846px; width: 700px; text-align: center; font: 30px/36px "Create"; color: #e5dcc7;
+  letter-spacing: 2px; }
+/*STAGE-CSS-END*/
+</style>
+</head>
+<body>
+<div id="tools">
+  <h1>Kore: the Cradle, as the player sees it (1600 x 900)</h1>
+  <div class="tabs" id="tabs" role="group" aria-label="State"></div>
+  <div class="switches">
+    <label><input type="checkbox" id="opt-names" checked> Member names (engine work S-1)</label>
+    <label><input type="checkbox" id="opt-title" checked> Title and picture on the box (engine work S-4)</label>
+    <a id="full" href="#">Full size</a>
+  </div>
+</div>
+<div id="fit"><div id="frame"><!--STAGE-BEGIN--><div id="stage">
+  <div class="layer" id="hud">
+    <div id="hud-bar"></div><div id="hud-buffs"></div>
+    <div id="clock"></div><div id="mini"><div id="mini-arrow"></div></div><div id="ring"></div><div id="hud-side"></div>
+    <div id="cross"></div><div id="plate"><span></span></div><div id="party"></div>
+  </div>
+  <div class="layer" id="dlg">
+    <div id="pict"></div>
+    <div id="sheet"><div id="sheet-top"></div><p id="sheet-text"></p></div>
+    <div id="side"><div id="side-title"></div><div id="side-pic"></div><div id="side-name"></div><div id="rows"></div></div>
+    <div id="rail"></div>
+  </div>
+  <div class="layer" id="jrn">
+    <div id="jrn-title">Firstleaf</div><div id="jrn-map"></div><div id="jrn-note"></div>
+    <div id="jrn-xy">x: -10240&nbsp;&nbsp; y: 19456</div>
+  </div>
+</div><!--STAGE-END--></div></div>
+<div id="note"></div>
+
+<script>
+/*SCRIPT-BEGIN*/
+const WORLD = {
+  empty: "{{world_empty}}", planted: "{{world_planted}}", growing: "{{world_growing}}", ripe: "{{world_ripe}}",
+  bare: "{{world_bare}}"
+};
+const PICS = { lantern: "{{pic_lantern}}", cradle: "{{pic_cradle}}", seed: "{{pic_seed}}", fruit: "{{pic_fruit}}" };
+const PARTY = [["Roderick", "Knight"], ["Tobren", "Cleric"], ["Arius", "Dark Elf"], ["Simon", "Necromancer"],
+  ["Vetrinus", "Vampire"]];
+const EXISTS = ["ok", "Runs on the engine as it is"];
+
+// Each state: the screen (hud, dlg or jrn), the world picture, and what is on it. `rows` are the box's buttons.
+const STATES = [
+  { id: "empty", tab: "1 Empty", screen: "hud", world: "empty", clock: "8:04 am", plate: "Cradle (empty)",
+    what: "An empty Cradle beside a monorail halt. The lamp on the bed is white. Pointing at it shows the " +
+      "decoration's hint in the status plate above the party.",
+    engine: [EXISTS] },
+  { id: "plant", tab: "2 Plant", screen: "dlg", world: "empty", title: "Cradle", pic: "cradle",
+    text: "A Cradle. Plant a seed and a tree grows here for good. In 1 day it bears 4 fruit. Each fruit raises " +
+      "one attribute of one character by 5, permanently. Which seed?",
+    rows: ["Ironwood nut: +5 Might", "Quickpod: +5 Speed", "Clover seed: +5 Luck"],
+    what: "A click on the empty Cradle with seeds in the bags: the game's choice box. The sheet says what a Cradle " +
+      "does; each kind of seed carried is one button. Close or Escape plants nothing.",
+    engine: [EXISTS, ["work", "S-4 (ruled in, K-20) adds the title and the picture; without it the panel shows the buttons alone"]] },
+  { id: "plant7", tab: "3 Seven kinds", screen: "dlg", world: "empty", title: "Cradle", pic: "cradle",
+    text: "A Cradle. Plant a seed and a tree grows here for good. In 1 day it bears 4 fruit. Each fruit raises " +
+      "one attribute of one character by 5, permanently. Which seed?",
+    rows: ["Ironwood nut: +5 Might", "Quickpod: +5 Speed", "Clover seed: +5 Luck", "Skyseed: +5 Intellect",
+      "Other seeds"],
+    what: "The same box with all seven kinds in the bags. The panel draws five rows, so the fifth button leads to " +
+      "the other three kinds (Pearl seed, Stonefruit pit, Aim-grain).",
+    engine: [EXISTS, ["work", "S-3 lets the panel show seven rows and removes Other seeds"]] },
+  { id: "noseed", tab: "4 No seed", screen: "dlg", world: "empty", title: "Cradle", pic: "cradle",
+    text: "A Cradle: an empty planting bed. Give it a seed and it grows a tree. In 1 day the tree bears 4 fruit, " +
+      "and each fruit raises one attribute of one character by 5, permanently. You carry no seed. The creatures " +
+      "grown on this ship drop them.",
+    rows: [],
+    what: "A click with no seed still explains the whole thing and says where seeds come from.",
+    engine: [EXISTS] },
+  { id: "planted", tab: "5 Planted", screen: "hud", world: "planted", clock: "8:05 am",
+    plate: "Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.",
+    what: "The sapling stands at once, the arm waters it and the lamp turns cyan. The Lantern speaks; its line is " +
+      "the subtitle in the status plate. The first planting also completes the Directive First Planting.",
+    engine: [EXISTS] },
+  { id: "growing", tab: "6 Growing", screen: "hud", world: "growing", clock: "11:12 pm",
+    plate: "Ironwood tree. Ripe in 9 hours.",
+    what: "A click on a growing tree answers in the status plate with its kind and the time left, in words: the " +
+      "sky is held at morning, so the game's clock (top right) and this line are how a wait is read.",
+    engine: [EXISTS] },
+  { id: "ripe", tab: "7 Ripe", screen: "hud", world: "ripe", clock: "8:06 am",
+    plate: "Your tree at the Glasshouse halt is ripe. It is on your map.",
+    what: "One day later: four glowing fruit, a gold lamp. The Lantern says so wherever the party is on Kore, and the tree is pinned on the map. " +
+      "Pointing at the tree shows \"Ironwood tree: ripe\".",
+    engine: [EXISTS] },
+  { id: "eat", tab: "8 Who eats", screen: "dlg", world: "ripe", title: "Ironwood tree", pic: "fruit",
+    text: "Ironwood tree, ripe: 4 fruit. A fruit gives +5 Might, permanently. Who eats?",
+    members: [0, 0, 0, 0, 0],
+    what: "A click on the ripe tree: one button per party member, with the fruit of this kind each has eaten. " +
+      "Nobody has to remember which portrait was selected.",
+    engine: [EXISTS, ["work", "S-1 lets Lua read the names; without it the buttons read \"1 \u00b7 Knight (0 of 10)\""]] },
+  { id: "eat2", tab: "9 After a bite", screen: "dlg", world: "ripe", title: "Ironwood tree", pic: "fruit",
+    text: "Roderick eats. +5 Might. 3 fruit left. Who eats?", members: [1, 0, 0, 0, 10], rail: "+5 Might",
+    what: "The same box comes back after each fruit with the count. Vetrinus has eaten ten Ironwood fruit already " +
+      "(the cap, +50), so he has no button and the sheet says why. Close leaves the rest on the tree; fruit never spoils.",
+    full: "Vetrinus has had all the Ironwood fruit a body can take.",
+    engine: [EXISTS] },
+  { id: "bare", tab: "10 Harvested", screen: "hud", world: "bare", clock: "8:20 am",
+    plate: "Ironwood tree. It has given its fruit. It stays.",
+    what: "The tree stays for good and grows on; the lamp is green. A click says so. Fourteen of these are the " +
+      "orchard the party leaves behind.",
+    engine: [EXISTS] },
+  { id: "lantern", tab: "11 The Lantern", screen: "dlg", world: "bare", name: "The Lantern", pic: "lantern",
+    text: "Cradles.\nRipe: Tree halt (Skyseed, 4 fruit).\nGrowing: Apiary halt (Quickpod, 9 hours).\n" +
+      "Empty: 4 on Firstleaf, 7 on Lastleaf.\nBare: 1.\nSeeds you carry: Clover seed, Pearl seed x2.",
+    rows: ["Directives", "Ship status", "Cradles", "Grafts", "The other signal"], hot: 2,
+    what: "The Lantern's third topic lists every Cradle on both decks: ripe first, then growing with the time " +
+      "left, then how many beds are free. It is the answer to \"is anything ripe?\" from anywhere on Kore.",
+    engine: [EXISTS] },
+  { id: "map", tab: "12 Ripe on the map", screen: "jrn",
+    note: "Ripe: Skyseed, Tree halt (4 fruit)",
+    pins: [[79, 78, 1]], party: [48, 47],
+    what: "The journal map of the deck the party stands on. Only a ripe tree is pinned (K-20), so a Cradle pin " +
+      "always means fruit to eat. Pointing at it shows its line under the map; the pin goes when the last fruit " +
+      "is eaten. Empty, growing and harvested beds are in the Lantern's list.",
+    engine: [["work", "S-2: the pins, their saving and this line exist; Lua needs a call to place one"]] },
+  { id: "typebed", tab: "13 Type bed", screen: "dlg", world: "empty", title: "Type bed", pic: "cradle",
+    text: "A type bed, labelled Mantis candida. Plant the Pale Lady's type seed? In 1 day its tree bears fruit " +
+      "that every one of you may eat once: +15 skill points.",
+    rows: ["Plant it", "Not now"],
+    what: "The second kind of bed, at the door of each first-of-its-kind dungeon. It takes only that boss's type " +
+      "seed. Its ripe tree needs no box: a click feeds every member who has not eaten there.",
+    engine: [EXISTS] }
+];
+
+const $ = (id) => document.getElementById(id);
+const options = { names: true, title: true };
+// In viewer.html the full-size link opens this page's twin, cradle_ui.html, on the canvas alone.
+const FULL_PAGE = window.KORE_VIEWER ? "cradle_ui.html" : "";
+
+function memberLabel(index, eaten) {
+  const [name, job] = PARTY[index];
+  return (options.names ? name : (index + 1) + " \u00b7 " + job) + " (" + eaten + " of 10)";
+}
+
+function show(id) {
+  const state = STATES.find((entry) => entry.id === id) || STATES[0];
+  for (const layer of document.querySelectorAll(".layer")) layer.classList.toggle("on", layer.id === state.screen);
+  for (const button of $("tabs").children) button.setAttribute("aria-pressed", String(button.dataset.id === state.id));
+
+  if (state.screen === "hud") {
+    $("hud").style.backgroundImage = 'url("' + WORLD[state.world] + '")';
+    $("clock").textContent = state.clock;
+    $("plate").firstElementChild.textContent = state.plate;
+    // The minimap is centred on the Glasshouse halt (cell 44, 42 of 160).
+    $("mini").style.backgroundPosition = (100 - 44 / 160 * 760) + "px " + (100 - 42 / 160 * 760) + "px";
+  } else if (state.screen === "dlg") {
+    $("pict").style.backgroundImage = 'url("' + WORLD[state.world] + '")';
+    const isTalk = Boolean(state.name);
+    const decorated = isTalk || options.title;
+    $("side-title").textContent = !isTalk && options.title ? state.title : "";
+    $("side-pic").style.display = decorated ? "block" : "none";
+    $("side-pic").style.backgroundImage = decorated ? 'url("' + PICS[state.pic] + '")' : "none";
+    $("side-name").textContent = isTalk ? state.name : "";
+    $("rows").style.top = (isTalk ? 258 : decorated ? 232 : 37.5) + "px";
+    let rows = state.rows || [];
+    let text = state.text;
+    if (state.members) {
+      rows = [];
+      state.members.forEach((eaten, index) => { if (eaten < 10) rows.push(memberLabel(index, eaten)); });
+      if (state.full) text += "\n" + (options.names ? state.full : state.full.replace("Vetrinus", "Member 5"));
+      if (!options.names) text = text.replace("Roderick eats", "Member 1 eats");
+    }
+    $("sheet-text").textContent = text;
+    $("rows").replaceChildren(...rows.map((label, index) => {
+      const row = document.createElement("div");
+      row.className = "row" + (state.hot === index ? " hot" : "");
+      row.textContent = label;
+      return row;
+    }));
+    $("rail").textContent = state.rail || "";
+  } else {
+    $("jrn-note").textContent = state.note;
+    const map = $("jrn-map");
+    map.replaceChildren();
+    for (const [x, y, hot] of state.pins) {
+      const pin = document.createElement("div");
+      pin.className = "pin" + (hot ? " hot" : "");
+      pin.style.left = (x / 160 * 562) + "px";
+      pin.style.top = (y / 160 * 562) + "px";
+      map.appendChild(pin);
+    }
+    const arrow = document.createElement("div");
+    arrow.id = "jrn-arrow";
+    arrow.style.left = (state.party[0] / 160 * 562) + "px";
+    arrow.style.top = (state.party[1] / 160 * 562) + "px";
+    map.appendChild(arrow);
+  }
+
+  const note = $("note");
+  note.replaceChildren();
+  const heading = document.createElement("h2");
+  heading.textContent = state.tab.replace(/^\d+ /, "");
+  const what = document.createElement("p");
+  what.textContent = state.what;
+  note.append(heading, what);
+  for (const [kind, line] of state.engine) {
+    const row = document.createElement("p");
+    const tag = document.createElement("span");
+    tag.className = "tag " + kind;
+    tag.textContent = kind === "ok" ? "Exists" : "Engine work";
+    row.append(tag, line);
+    note.appendChild(row);
+  }
+  const source = document.createElement("p");
+  source.className = "muted";
+  source.textContent = "The screens' frames, party bar and fonts are the game's own (native captures and art of the " +
+    "approved Obsidian UI). The world behind them is concept painting f02 with the plant states of p01 pasted in; " +
+    "the journal map is the painted Firstleaf atlas. The party's faces are a stock MM8 party.";
+  note.appendChild(source);
+  current = state.id;
+  writeHash();
+}
+
+let current = STATES[0].id;
+function writeHash() {
+  const parts = [current];
+  if (document.body.classList.contains("bare")) parts.push("bare");
+  if (!options.names) parts.push("fallback");
+  if (!options.title) parts.push("plain");
+  try { history.replaceState(null, "", "#" + parts.join("-")); } catch (error) { /* a frame that refuses it */ }
+  $("full").href = FULL_PAGE + "#" + [current, "bare"].concat(parts.slice(1).filter((part) => part !== "bare")).join("-");
+}
+
+function fit() {
+  const frame = $("frame");
+  const bare = document.body.classList.contains("bare");
+  const width = frame.clientWidth;
+  const scale = bare ? Math.min(window.innerWidth / 1600, window.innerHeight / 900) : width / 1600;
+  frame.style.height = Math.round(900 * scale) + "px";
+  if (bare) frame.style.width = Math.round(1600 * scale) + "px";
+  $("stage").style.transform = "scale(" + scale + ")";
+}
+
+function readHash() {
+  const parts = location.hash.replace(/^#/, "").split("-").filter(Boolean);
+  document.body.classList.toggle("bare", parts.includes("bare"));
+  options.names = !parts.includes("fallback");
+  options.title = !parts.includes("plain");
+  $("opt-names").checked = options.names;
+  $("opt-title").checked = options.title;
+  const id = parts.find((part) => STATES.some((entry) => entry.id === part));
+  fit();
+  show(id || current);
+}
+
+for (const state of STATES) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.id = state.id;
+  button.textContent = state.tab;
+  button.addEventListener("click", () => show(state.id));
+  button.title = state.what;
+  $("tabs").appendChild(button);
+}
+$("opt-names").addEventListener("change", (event) => { options.names = event.target.checked; show(current); });
+$("opt-title").addEventListener("change", (event) => { options.title = event.target.checked; show(current); });
+$("full").addEventListener("click", (event) => {
+  if (FULL_PAGE) return;
+  event.preventDefault();
+  document.body.classList.add("bare");
+  fit();
+  writeHash();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && document.body.classList.contains("bare")) {
+    document.body.classList.remove("bare");
+    $("frame").style.width = "";
+    fit();
+    writeHash();
+    return;
+  }
+  const index = STATES.findIndex((entry) => entry.id === current);
+  if (event.key === "ArrowRight") show(STATES[(index + 1) % STATES.length].id);
+  if (event.key === "ArrowLeft") show(STATES[(index + STATES.length - 1) % STATES.length].id);
+});
+window.addEventListener("resize", fit);
+window.addEventListener("hashchange", readHash);
+window.kore = { states: STATES, show };
+readHash();
+/*SCRIPT-END*/
+</script>
+</body>
+</html>

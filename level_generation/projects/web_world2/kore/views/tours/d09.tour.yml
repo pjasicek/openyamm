@@ -1,0 +1,35 @@
+# Kore intended views for D09 The Sunken Terraces: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d09
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d09_v1_sluice_stair
+  position:
+  - 192
+  - -256
+  - 0
+  yaw: 0.2618
+  pitch: -0.1745
+- name: d09_v2_first_cistern
+  position:
+  - 4096
+  - 1408
+  - -128
+  yaw: 4.7124
+  pitch: -0.0873
+- name: d09_v3_siphon_floods
+  position:
+  - 13056
+  - 0
+  - -811
+  yaw: 0.0000
+  pitch: 0.0000
+- name: d09_v4_deep_cistern
+  position:
+  - 16512
+  - -384
+  - -1280
+  yaw: 0.0000
+  pitch: 0.1396

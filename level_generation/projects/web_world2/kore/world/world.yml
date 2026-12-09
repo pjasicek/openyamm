@@ -1,0 +1,118 @@
+# Kore: the Garden Under the Ice (level_generation/projects/web_world2/kore, PLAN.md). Owner: lane W.
+# Hand-written. build.py copies this package into the private root output/kore/root/worlds/kore until lane E's mount
+# switch keeps Kore out of the default mounted worlds (PLAN.md rule 9, section 10 item 3); then into
+# assets_dev/worlds/kore. world/tools/build_world.py writes the tables listed under tableContributions.
+#
+# No new-game card: no `new_game_continents` contribution. The party reaches Kore only through the Web of Worlds
+# (baseline/systems/progression.md section 6). Its maps' rows carry world_id kore (map_stats column 34, filled by the
+# engine for a world's own rows).
+id: kore
+name: Kore
+contentSchemaVersion: 1
+# MM6-MM8 bodies and art only, never MM9, Xeen or Hesper (second-pass ruling 7: Kore plays with them unmounted). A
+# body from another world is a kr_*.glb of Kore's own package.
+dependencies:
+  - engine
+  - mm6
+  - mm7
+  - mm8
+# Never a new-game start; the map a direct `--world kore` start and the world's tools use.
+start:
+  map: kr_rind.blv
+terrainTileset: mm8
+# K-7: nothing flies on Kore. Fly's slot casts MM9's Fleet Foot on every Kore map, indoors too (progression.md 4.1).
+fleetFoot: true
+# S-10 (lane E, published 17:30): a defeat in Lastleaf's death area (9303: Lastleaf and D08 to D14) wakes at Lastleaf's
+# Lock halt (progression.md section 8); the Rind's (9301) and Firstleaf's (9302) stay the continent's two points.
+# build_world.py checks it against world/source/maps.yml continent.death3.
+deathPoints:
+  - {area: 9303, map: kr_lastleaf.odm, position: [-29952, -1280, 1024], yaw: 0}
+# The arrival map is an indoor map open to the sky (K-11): the outdoor spells work there, the indoor-only ones do not.
+openAirMaps:
+  - kr_rind.blv
+# Lane T's loading pages (art/ui/INDEX.md; art/ui/install/icons_x2, delivered to icons_x2).
+loadingScreens: [kr_load_rind, kr_load_firstleaf, kr_load_lastleaf]
+mapLoadingScreens:
+  kr_rind.blv: kr_load_rind
+  kr_d01.blv: kr_load_stacks
+  kr_d02.blv: kr_load_stacks
+  kr_d03.blv: kr_load_stacks
+  kr_firstleaf.odm: kr_load_firstleaf
+  kr_p1.odm: kr_load_firstleaf
+  kr_d04.blv: kr_load_glasshouse
+  kr_d07.blv: kr_load_glasshouse
+  kr_d09.blv: kr_load_glasshouse
+  kr_d05.blv: kr_load_comb
+  kr_d06.blv: kr_load_heartwood
+  kr_lastleaf.odm: kr_load_lastleaf
+  kr_d08.blv: kr_load_granary
+  kr_d11.blv: kr_load_granary
+  kr_d12.blv: kr_load_granary
+  kr_d10.blv: kr_load_rot
+  kr_d13.blv: kr_load_sunworks
+  kr_d14.blv: kr_load_sunworks
+# Kore's own completion certificate (progression.md: QBit 121060, Turn the Year, as Hesper's), from lane T's
+# art/ui/certificate/completion_block.yml (art krwinbg in icons_x2; layout as Hesper's); not in the grand certificate.
+completion:
+  qbit: 121060                # Turn the Year: the Husbandman dead, the Lantern at the helm
+  continent: Kore
+  art: krwinbg
+  headline: Congratulations!
+  text: >-
+    The Husbandman is dead and the planting is cancelled. The Lantern has the helm: she turns the lamp down at dusk,
+    and for the first time in a thousand years the gardens of Kore have a night.
+  layout:
+    text: [100, 80, 540, 410]
+    mark: [320, 422, 20]
+tavernHirelings: false
+streetNpcGroupNews: false
+idRanges:
+  # progression.md section 11, checked free on 2026-12-05 against the engine tables, MM9, Xeen, Hesper and MAW
+  # (build_world.py refuses an overlap). The test map kr_w0.blv is 9399.
+  maps: {begin: 9301, end: 9399}
+  continents: {begin: 9, end: 9}
+  qbits: {begin: 121000, end: 121999}
+  monsters: {begin: 12000, end: 12999}
+  items: {begin: 13000, end: 13999}
+  objects: {begin: 24000, end: 24999}
+  decorations: {begin: 5001, end: 5999}
+  sounds: {begin: 64000, end: 65535}
+  placed_monster_names: {begin: 601, end: 699}
+  autonotes: {begin: 6001, end: 6999}
+  awards: {begin: 601, end: 699}
+  npcs: {begin: 6101, end: 6199}
+  npc_topics: {begin: 51000, end: 51999}
+  transitions: {begin: 6101, end: 6199}
+# Every file below is written by world/tools/build_world.py (header-only where it has no rows yet): a listed file that
+# is missing stops the game. Hesper's list, plus the Web, implants and item sets (progression.md section 11).
+tableContributions:
+  - {table: monster_data, idDomain: monsters, mode: append, path: data_tables/monster_data.txt}
+  - {table: monster_descriptors, idDomain: monsters, mode: append, path: data_tables/monster_descriptors.txt}
+  - {table: bolster_monsters, idDomain: monsters, mode: append, path: data_tables/bolster_monsters.txt}
+  - {table: place_mon, idDomain: placed_monster_names, mode: append, path: data_tables/english/place_mon.txt}
+  - {table: items, idDomain: items, mode: append, path: data_tables/items.txt, sourceIdColumn: 19, canonicalIdColumn: 18}
+  - {table: item_effects, idDomain: items, mode: append, path: data_tables/item_effects.txt}
+  - {table: implants, idDomain: items, mode: append, path: data_tables/implants.txt}
+  - {table: potion_effects, idDomain: items, mode: append, path: data_tables/potion_effects.yml}
+  - {table: complex_item_pictures, idDomain: items, mode: append, path: data_tables/complex_item_pictures.txt}
+  - {table: random_items, idDomain: items, mode: append, path: data_tables/random_items.txt}
+  - {table: item_sets, idDomain: items, mode: append, path: data_tables/item_sets.txt}
+  # S-8: the four herbs as reagents (lane E, published 2026-12-05 17:30).
+  - {table: reagent_settings, idDomain: items, mode: append, path: data_tables/reagent_settings.txt}
+  - {table: object_descriptors, idDomain: objects, mode: append, path: data_tables/object_descriptors.txt}
+  - {table: npc, idDomain: npcs, mode: append, path: data_tables/npc.txt}
+  - {table: npc_greet, idDomain: npcs, mode: append, path: data_tables/npc_greet.txt}
+  - {table: npc_topic, idDomain: npc_topics, mode: append, path: data_tables/npc_topic.txt}
+  - {table: npc_topic_text, idDomain: npc_topics, mode: append, path: data_tables/npc_topic_text.txt}
+  - {table: web_of_worlds, idDomain: qbits, mode: append, path: data_tables/web_of_worlds.yml}
+  - {table: map_stats, idDomain: maps, mode: append, path: data_tables/map_stats.txt}
+  # The decks' walkable square on the 180 grid (K-33): 34,048 from the middle (maps.yml outdoor_bounds).
+  - {table: map_navigation, idDomain: maps, mode: append, path: data_tables/map_navigation.txt}
+  - {table: bolster_maps, idDomain: maps, mode: append, path: data_tables/bolster_maps.txt}
+  # The decks' dungeon doors, from the installed maps (tools/map_entrances.py, run by build_world.py).
+  - {table: map_entrances, idDomain: maps, mode: append, path: data_tables/map_entrances.txt}
+  - {table: continent_settings, idDomain: continents, mode: append, path: data_tables/continent_settings.txt}
+  - {table: quests, idDomain: qbits, mode: append, path: data_tables/english/quests.txt}
+  - {table: autonote, idDomain: autonotes, mode: append, path: data_tables/english/autonote.txt}
+  - {table: decorations, idDomain: decorations, mode: append, path: data_tables/decoration_data.txt}
+  - {table: sounds, idDomain: sounds, mode: append, path: data_tables/sounds.txt}

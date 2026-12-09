@@ -1,0 +1,320 @@
+# Kore baseline, lane W, revision 2: what breaks (K-12), where the party swims and dives (K-13), and the spaces
+# ambushes need (K-14), for the arrival map, the fourteen dungeons and both decks (2026-12-04).
+#
+# The source for breakables.md (`python3 tools/build_docs.py`, which checks every entry against dungeons.yml and
+# outdoor.yml). Lane W gives the space, the trigger and the tell; lane C decides who waits in each.
+#
+# `built` (how a breakable is made):
+#   indoor     an objects.yml destructible (`of` a platform, panel, door, region or decoration, `hp`, `on_destroyed`)
+#   structure  outdoors: part of the map's built geometry, an outdoor destructible once ENGINE_WORK.md W-9 is in
+#              (ruling K-15: before slice 2; no deck is released with a monster row standing in for one)
+#   row        outdoors: a stationary monster row of lane C's that stays a row (hung hives, seed pods, sensor
+#              posts, and the decanting banks, which are monsters in their own right)
+# `tag` (ruling K-25): where the fault tag sits on it. Every breakable has one, and nothing without one breaks.
+#   wall   on the panel at 160 above the floor      pane   on the glass at 160
+#   slab   the hung tag under the slab's near edge  stake  on a stake 128 tall at the plate's corner
+#   hedge  on a stake 160 tall before the panel     tied   tied to the thing
+#   hung   hanging 64 under the thing
+# Ambush kinds:
+#   drop     a slab in the ceiling breaks and what stood on it falls into the room
+#   burst    a wall panel breaks and a sealed vault's occupants come out; the vault is then a room with loot
+#   cells    bars or gates open on occupants the party could see
+#   hatch    a plate in the floor breaks and what waited in the pit under it rises
+#   dome     a dome of clear ice on the floor breaks and what crouched in it walks out
+#   thaw     a tube or canister opens
+#   flood    water rises
+#   reveal   something hidden in plain sight stands up (under seed, compost, leaves)
+# A vault or cell row is placed by `side` (the host room's N, S, E or W wall), `offset` along that wall from its
+# west or south end, and `size: [along the wall, deep]`; the build works out its box and refuses an overlap.
+
+rules:
+  breaking: "Indoors the party's blows, missiles and blasts break things; monsters never do (devdocs/INDOOR_DESTRUCTIBLES.md). A broken wall is passable and seen through only where an opening lies behind it, so every breach is a door leaf in an opening. What stands on a broken slab falls; monsters take no fall damage. Broken state is saved with the map."
+  outdoors: "Today the engine's outdoor destructibles load only on a scene profile no map uses, run no event and cannot be placed by Studio. Ruling K-15 puts the work (ENGINE_WORK.md W-9) before slice 2 as its own lane, to the indoor contract: hit points, a title, an event when broken, saved with the map. The decks' structures are outdoor destructibles from then on. Hung hives, seed pods, sensor posts and decanting banks stay monster rows."
+  fault_tag: "The one mark of everything that breaks (K-25): a Gardener's fault tag, the ship's own label on what it has listed for repair. An enamel plate 96 wide and 128 tall, bone white with a verdigris rim, stamped with a broken ring, with one cyan lamp 16 across that blinks once every 2 s. One decoration model, `kr_fault_tag`, placed by the map's generator from this file at one, one and a half or two times its size. On a ceiling slab it is the hung tag, the plate at its own size on its short chain, 64 under the slab's near edge as under an icicle, so it reads from the floor without giving the drop away. It is a thing in the world, never an outline drawn by the interface. Nothing without a tag breaks under the party's blows, and nothing with a tag is unbreakable. Bars, gates and lids that only open carry none."
+  drop_fallback: "Ruling K-19. First form: monsters hidden on a hanging slab that breaks under them. If that fails its proof in slice 0, second form: the slab still breaks, and the room's own hidden group is moved under it in the same instant so that it falls from the slab's height; never a summon. The second form needs ENGINE_WORK.md W-12 (a walker may be placed in the air). If neither reads as a fall, the room takes its `last_resort`, a kind already proven."
+  ambush_fair:
+    - "Never within 6 cells of a halt, a Cradle, a type bed or a beacon lamp; never in the first room of a map."
+    - "Never seals the way back: no door closes behind the party, and a flood leaves air and both doors open."
+    - "Each kind has one tell, the same everywhere, in view for at least 2 s before or from the room's door."
+    - "Where the wall or slab has hit points the party may break it first and start the fight on its own terms."
+  deck_triggers: "On the decks every trigger that asks where the party is goes through lane C's helper Kore.partyNear(point, radius) (ruling K-30), so an ambush fires for any player's party in co-op. Outdoor ambushes F-1 to F-4 and L-1 to L-4, and every 'the party stands by it for 10 s' or 'comes within N', are a 1 s timer (or, with W-9, a trigger volume's event) that asks the helper. No deck script reads evt.GetPartyPosition itself."
+  tells:
+    drop: "A frame of light or a trickle round the slab: cyan light (Rime Alloy), honey threads (Comb), chaff or seed sifting down (Granary), spores (Rot), petals (Glasshouse), a loose seam with cables (Heartwood, Sunworks)."
+    burst: "A panel that differs from its neighbours (bulged, cracked, frost-free or fogged) and a sound behind it. Where the wall is ice, glass or wax the shape inside shows through."
+    cells: "The occupants are seen behind the bars."
+    hatch: "A plate that differs from the floor round it, with a lamp, steam or a rattle."
+    thaw: "A lit seam and meltwater or mist."
+    flood: "Dripping from above and a gurgle from the floor grate for 3 s."
+    reveal: "A mound that moves."
+  sizes:
+    slab: {min: [768, 768], verhoffin: "768 x 410"}
+    recess: {min: 448, tall: 640, note: "the pocket over a slab: 448 for bodies up to 300 tall, 640 for the Arborists (320 to 346)"}
+    vault: {min: [1280, 1024], height: 448}
+    cell: {min: [1024, 768], height: 448}
+    breach: {min: [512, 448]}
+    plate: {min: [768, 768]}
+  swimming: "Indoor water volumes only (objects.yml `water`). The party swims at 384 a second, the speed of a walk, and sinks at 102 when still. Breath lasts 15 s under water; after that every member loses a sixth of its maximum hit points every 2 s. Breath is whole again the moment the eye is out. Bows, crossbows and thrown weapons do not fire under water: blows and spells do. Chests and wheels on the bed work. A fall into water does no harm. The party leaves water over a rim no more than 48 above the surface, or by a ramp or ladder (game/indoor/IndoorWater.h, devdocs/INDOOR_OPEN_SKY.md Swimming)."
+  no_swimming_outdoors: "An outdoor map's water cannot be dived in: outdoor scenes take no water volumes (game/maps/OutdoorSceneYml.cpp) and outdoor swimming was declined before (devdocs/mm9_rework/MM9_WATER_SWIMMING_DESIGN.md). The Sluice and the Lilymere stay shallow."
+
+maps:
+  R00:
+    breakables:
+      - {what: Ice shelf over a leak, room: "2, 3, 6, 7, 8, 9", count: 8, hp: 150, does: "Plugs its leak for good (QBits 121401 to 121408)", tag: tied, built: indoor}
+      - {what: Icicle, room: 10, count: 6, hp: 40, does: "Falls: 40 to 80 Physical within 192; lane C's rule on the Thawed", tag: hung, built: indoor}
+      - {what: Ice sheet across the ridge gap, room: 7, count: 1, hp: 250, does: "Opens the way to the Limb overlook", tag: wall, built: indoor}
+      - {what: Ice-cased canister, room: 7, count: 2, hp: 150, does: "Frees loot canisters 6 and 7 of the eight (numbered from the west). Canister 6 holds the Clover seed, 7 loot only (lanes C and S); seeds stay in 2, 4, 6 and 8", tag: tied, built: indoor}
+      - {what: Ice blister, room: 6, count: 6, hp: 100, does: "A dome of clear ice on the floor, 768 across and 320 high, with a Rime Walker crouched inside (ambush R-2). Broken, it is gone to the floor and the walker walks out. Break one from range and they come one at a time", tag: stake, built: indoor}
+    ambushes:
+      - {id: R-1, kind: thaw, room: 7, count: 6, trigger: "the party steps within 640 of the canister (a ring of floor plates), once each", tell: thaw,
+         holds: "one to four bodies a canister, man or large", back: "open ice on every side"}
+      - {id: R-2, kind: dome, room: 6, hp: 100, tag: stake, space: "6 domes of clear ice on the floor, each 768 across and 320 high, tagged, 100 hit points. No pit: the walker stands on the court's own floor and walks out when its dome breaks", trigger: "a step on the ice beside a blister, off the cleared way between the track and the hatch", tell: "a dark shape inside clear ice",
+         holds: "one large body a blister, up to 300 tall", back: "the cleared way is never trapped"}
+    water:
+      - {room: 10, name: The Thawed's pool, across: 2560, depth: 768, out: "three ice floes and a shore, all 48 over the water",
+         down_there: "A sunk canister on the bed (loot). The Thawed dives here; lane C's rules for a swimming party apply."}
+
+  D01:
+    breakables:
+      - {what: Scan-bar emitter, room: 2, count: 3, hp: 60, does: "Stops its bar. With all three out the drawers of D01-1 never open", tag: tied, built: indoor}
+      - {what: Frosted panel, room: 2, count: 1, hp: 200, does: "Opens the Quarantine locker (a secret)", tag: wall, built: indoor}
+      - {what: Icicle, room: 3, count: 6, hp: 40, does: "Falls: 40 to 80 Physical within 192; empties a turret's shield (lane C)", tag: hung, built: indoor}
+    ambushes:
+      - {id: D01-1, kind: drop, room: 2, slabs: 2, slab: [1024, 768], recess: 448, hp: 150, tag: slab, last_resort: "burst: two wall drawers 1,024 wide in the south wall, each a locker 1,280 by 1,024", trigger: "a scan bar passes over the party (a floor plate under each bar's path), once", tell: drop,
+         holds: "four man-sized or two large bodies a slab", back: "the west door stays open"}
+      - {id: D01-S, kind: burst, secret: true, room: 2, side: S, offset: 256, size: [1280, 1024], height: 448, opening: [512, 448], hp: 200, tag: wall, trigger: "the party breaks the panel", tell: burst,
+         holds: "a chest; lane C may leave one sleeper", back: "-"}
+    water: []
+
+  D02:
+    breakables:
+      - {what: Specimen tube, room: "3, 4", count: 13, hp: 40, does: "Loot in six, the specimen in five, nothing in one; the Thaw bay's cracks by itself", tag: pane, built: indoor}
+      - {what: Marked drawer front, room: 2, count: 8, hp: 60, does: "Loot in five, frost in three", tag: wall, built: indoor}
+      - {what: Index lamp, room: 8, count: 4, hp: 400, does: "Its drawer bank thaws nothing more (lane C)", tag: tied, built: indoor}
+      - {what: Scratched wall panel, room: 7, count: 1, hp: 300, does: "Opens the guard bay of D02-3 early", tag: wall, built: indoor}
+    ambushes:
+      - {id: D02-1, kind: drop, room: 2, slabs: 3, slab: [768, 1024], recess: 448, hp: 150, tag: slab, last_resort: "burst: three drawer bays in the north wall, each 1,280 by 1,024", trigger: "a click on the index console at the hall's east end", tell: drop,
+         holds: "three man-sized or two large bodies a slab", back: "they land in the hall's middle; both doors stay open"}
+      - {id: D02-2, kind: thaw, room: 3, count: 5, trigger: "breaking any tube, or a step past the gallery's middle: the five crack one after another, 2 s apart", tell: thaw,
+         holds: "one body a tube, up to 91 x 286", back: "open"}
+      - {id: D02-3, kind: burst, room: 7, side: N, offset: 128, size: [1536, 1280], height: 640, opening: [768, 640], hp: 300, tag: wall, trigger: "the party reads the manifest (a click)", tell: burst,
+         holds: "six man-sized or three large bodies", back: "the door to the Thaw bay stays open"}
+    water: []
+
+  D03:
+    breakables:
+      - {what: Coolant coupling, room: 6, count: 4, hp: 600, does: "The Winter Warden cannot dock there (lane C)", tag: tied, built: indoor}
+      - {what: Icicle, room: 5, count: 6, hp: 40, does: "Falls: 40 to 80 Physical within 192", tag: hung, built: indoor}
+      - {what: Coolant valve cover, room: 2, count: 2, hp: 80, does: "Shuts one channel: it stops hurting", tag: tied, built: indoor}
+      - {what: Ice panel, room: 5, count: 1, hp: 200, does: "Opens the ice pocket of D03-2 early: the panel of clear ice in the west wall by the second landing (not the east wall's ice, which is the aurora's)", tag: wall, built: indoor}
+    ambushes:
+      - {id: D03-1, kind: hatch, room: 2, plates: 2, plate: [1024, 1024], pit: 512, hp: 100, tag: stake, trigger: "a step onto the first bridge", tell: hatch,
+         holds: "flyers only: six man-sized a plate", back: "the bridges stay"}
+      - {id: D03-2, kind: burst, room: 5, side: W, offset: 512, size: [1280, 1024], height: 640, z: 1536, opening: [768, 640], hp: 200, tag: wall, trigger: "a step onto the second landing", tell: "a giant's shape frozen in the ice panel of the west wall",
+         holds: "four man-sized or two large bodies", back: "the ramp down stays open"}
+    water: []
+
+  D04:
+    breakables:
+      - {what: Orchid bank, room: 6, count: 4, hp: 400, does: "The Pale Lady cannot hide there (lane C)", tag: tied, built: indoor}
+      - {what: Spray pipe valve, room: 2, count: 1, hp: 80, does: "The mist never rises again: no camouflage, and D04-1 never falls", tag: tied, built: indoor}
+      - {what: Planter urn, room: "1, 4", count: 6, hp: 40, does: "Reagents or loot", tag: tied, built: indoor}
+      - {what: Fogged pane, room: 3, count: 1, hp: 30, does: "Opens the cold frame of D04-2 early", tag: pane, built: indoor}
+    ambushes:
+      - {id: D04-1, kind: drop, room: 2, slabs: 3, slab: [768, 768], recess: 448, hp: 150, tag: slab, last_resort: "hatch: three planters sunk in the raised beds, covers 768 by 768", trigger: "the first mist after the party has passed the nave's middle", tell: "hanging baskets sway and shed petals for the 2 s the pipes hiss",
+         holds: "two man-sized bodies a basket", back: "open nave"}
+      - {id: D04-2, kind: burst, room: 3, side: E, offset: 256, size: [1536, 1024], height: 448, opening: [768, 640], hp: 30, tag: pane, trigger: "a step past the Fern house's middle", tell: "a fogged pane with shapes behind it",
+         holds: "six man-sized bodies, or rooted pods", back: "both ends of the Fern house stay open"}
+    water:
+      - {room: 5, name: The Lily tank, across: 1536, depth: 512, out: "a rim 48 over the water and one ramp",
+         down_there: "A chest on the bed: a dive of about 3 s. One koi serpent, bound to the tank."}
+
+  D05:
+    breakables:
+      - {what: Capped cell, room: 2, count: 12, hp: 60, does: "Loot in six, larvae in six: the party chooses which to open", tag: wall, built: indoor}
+      - {what: Hung hive, room: 4, count: 4, hp: 60, does: "Falls: 20 to 40 Physical within 256 and four pollinators", tag: hung, built: indoor}
+      - {what: Royal wall cell, room: 6, count: 6, hp: 500, does: "No wave comes from it (lane C)", tag: wall, built: indoor}
+      - {what: Wax wall, room: 5, count: 1, hp: 150, does: "Opens the sealed brood chamber of D05-2 early", tag: wall, built: indoor}
+    ambushes:
+      - {id: D05-1, kind: drop, room: 3, slabs: 2, slab: [1024, 1024], recess: 448, hp: 150, tag: slab, last_resort: "burst: two capped brood cells in the comb's walls, each 1,280 by 1,024", trigger: "a step past the Brood comb's middle", tell: drop,
+         holds: "four man-sized bodies a slab", back: "both arches stay open"}
+      - {id: D05-2, kind: burst, room: 5, side: S, offset: 1024, size: [1280, 1280], height: 448, opening: [768, 640], hp: 150, tag: wall, trigger: "a click on the honey tap or the chest", tell: "a wax wall that glows and buzzes",
+         holds: "eight man-sized bodies", back: "both doors of the Wax works stay open"}
+    water: []
+
+  D06:
+    breakables:
+      - {what: Root lattice, room: 1, count: 1, hp: 250, does: "Opens the root nest (a secret)", tag: wall, built: indoor}
+      - {what: Sap window pane, room: 7, count: 6, hp: 40, does: "A niche with loot behind two of them", tag: pane, built: indoor}
+      - {what: Cable anchor, room: 9, count: 4, hp: 500, does: "No Arborist comes down that cable (lane C)", tag: tied, built: indoor}
+    ambushes:
+      - {id: D06-S, kind: burst, secret: true, room: 1, side: W, offset: 512, size: [1536, 1280], height: 640, opening: [768, 640], hp: 250, tag: wall, trigger: "the party breaks the lattice", tell: "a root lattice that bulges and weeps sap",
+         holds: "a chest and a sap tap; lane C may leave one sleeper. It is the first room, so nothing comes out by itself", back: "-"}
+      - {id: D06-1, kind: cells, room: 4, side: N, offset: 1024, size: [1024, 768], height: 640, z: 2560, count: 1, opening: [768, 640], hp: 0, trigger: "a step onto the first landing", tell: "a knot in the bark with two amber eyes that light",
+         holds: "one treant-sized body", back: "the ledge ramp stays open both ways"}
+      - {id: D06-2, kind: cells, room: 4, side: S, offset: 1024, size: [1024, 768], height: 640, z: 4096, count: 1, opening: [768, 640], hp: 0, trigger: "a step onto the third landing", tell: "a knot in the bark with two amber eyes that light",
+         holds: "one treant-sized body", back: "the ledge ramp stays open both ways"}
+      - {id: D06-3, kind: drop, room: 7, slabs: 2, slab: [1024, 1024], recess: 640, hp: 150, tag: slab, last_resort: "burst: two knots in the hall's north wall, each 1,280 by 1,024, 640 high", trigger: "a step past the Bough hall's middle", tell: drop,
+         holds: "two Arborists a slab", back: "both ends stay open"}
+    water: []
+
+  D07:
+    breakables:
+      - {what: Feed bin, room: 2, count: 4, hp: 60, does: "Loot", tag: tied, built: indoor}
+      - {what: Glass door, room: 2, count: 1, hp: 30, does: "Opens the keeper's store (a secret)", tag: pane, built: indoor}
+    ambushes:
+      - {id: D07-1, kind: drop, room: 3, slabs: 2, slab: [768, 768], recess: 448, hp: 150, tag: slab, last_resort: "hatch: two nest boxes sunk in the garden decks, covers 768 by 768", trigger: "a step onto the first garden deck", tell: "nest baskets rock and shed feathers",
+         holds: "two man-sized bodies a basket", back: "the ramp down stays open"}
+      - {id: D07-S, kind: burst, secret: true, room: 2, side: S, offset: 1920, size: [1280, 1024], height: 448, opening: [512, 448], hp: 30, tag: pane, trigger: "the party breaks the door", tell: burst,
+         holds: "a chest", back: "-"}
+    water: []
+
+  D08:
+    breakables:
+      - {what: Spark lamp, room: 4, count: 6, hp: 20, does: "Lights the flour (environment.yml)", tag: hung, built: indoor}
+      - {what: Cracked ceramic wall, room: 1, count: 1, hp: 300, does: "Opens the tally room (a secret)", tag: wall, built: indoor}
+      - {what: Grain sack, room: "1, 3", count: 8, hp: 30, does: "Loot or a puff of chaff", tag: tied, built: indoor}
+      - {what: Chute prop, room: 3, count: 1, hp: 150, does: "A chute falls and makes a ramp up to the Dust loft's door: a short cut", tag: tied, built: indoor}
+    ambushes:
+      - {id: D08-1, kind: reveal, room: 2, trigger: "the party pulls the gate lever and the drift sinks", tell: reveal,
+         holds: "what lane C buries in the drift", back: "the west door stays open"}
+      - {id: D08-2, kind: drop, room: 3, slabs: 3, slab: [768, 768], recess: 640, hp: 150, tag: slab, last_resort: "hatch: three chute mouths in the floor between the columns, covers 768 by 768, flyers only", trigger: "a step on a marked plate between the columns, one plate a chute", tell: drop,
+         holds: "three man-sized bodies a chute", back: "the lanes stay open"}
+      - {id: D08-S, kind: burst, secret: true, room: 1, side: N, offset: 256, size: [1280, 1024], height: 448, opening: [512, 448], hp: 300, tag: wall, trigger: "the party breaks the wall", tell: burst,
+         holds: "a chest", back: "-"}
+    water: []
+
+  D09:
+    breakables:
+      - {what: Rusted grate, room: 4, count: 1, hp: 100, does: "Opens the culvert to the Drowned seedbank. It is under water: blows and spells break it, arrows do not", tag: wall, built: indoor}
+      - {what: Root curtain, room: 7, count: 4, hp: 60, does: "Clears the swimmer's way through the siphon", tag: wall, built: indoor}
+      - {what: Clay jar, room: "2, 4, 5, 6", count: 8, hp: 20, does: "Loot on the beds", tag: tied, built: indoor}
+    ambushes:
+      - {id: D09-1, kind: cells, room: 2, side: S, offset: 1024, size: [1024, 768], height: 448, count: 2, opening: [512, 448], hp: 0, trigger: "the first valve is turned", tell: "bubbles from two sluice grates under the water",
+         holds: "swimmers: two a culvert", back: "the stair out of the water is 1,024 away"}
+      - {id: D09-2, kind: flood, room: 7, rise: 448, seconds: 12, trigger: "a step at the siphon's low point, once", tell: flood,
+         holds: "what swims in with the water", back: "both doors stay open and 576 of air stays under the ceiling; the boss gate, half under the flood, opens at any level (the siphon's water ends at its plane); a wheel at the high end drains it in 12 s"}
+      - {id: D09-3, kind: reveal, room: 4, trigger: "the second valve is turned and the water falls", tell: "seen from the gallery through clear water",
+         holds: "lane C's waiting group", back: "the gallery's stair"}
+    water:
+      - {room: 2, name: First cistern, across: 3072, depth: 448, out: "the gallery's stair rises out of the water",
+         down_there: "A chest on the bed. The first swim on Kore's main way: 4,096 across on the surface, 11 s, no breath spent."}
+      - {room: 4, name: Second cistern, across: 3072, depth: 640, out: "the gallery's stair",
+         down_there: "The culvert in the south wall, behind a rusted grate."}
+      - {room: 6, name: Drowned seedbank, across: 1792, depth: 640, out: "128 of air under the ceiling; back through the culvert",
+         down_there: "A chest. From the cistern's surface to the seedbank's air is about 2,000 units: 5 s of 15."}
+      - {room: 5, name: Third cistern, across: 2560, depth: 640, out: "a ramp at the east door",
+         down_there: "The third valve's wheel on the bed: a dive of 640, about 4 s there and back."}
+      - {room: 7, name: Root siphon (when flooded), across: 1792, depth: 448, out: "both doors",
+         down_there: "Nothing. The water is the ambush."}
+      - {room: 8, name: The hydra's well, across: 2048, depth: 768, out: "the shelf round it, under 64 of water",
+         down_there: "A chest on the bed. Lane C's rules for the fight."}
+
+  D10:
+    breakables:
+      - {what: Mycelium veil, room: 4, count: 15, hp: 40, does: "Clears the way and the view", tag: wall, built: indoor}
+      - {what: Spore sac, room: "3, 5", count: 16, hp: 30, does: "Bursts (environment.yml)", tag: tied, built: indoor}
+      - {what: Veil wall, room: 4, count: 1, hp: 80, does: "Opens the dry cellar (a secret)", tag: wall, built: indoor}
+      - {what: Compost bin, room: "2, 3", count: 6, hp: 40, does: "Loot", tag: tied, built: indoor}
+    ambushes:
+      - {id: D10-1, kind: hatch, room: 2, plates: 2, plate: [1024, 1024], pit: 384, hp: 100, tag: stake, trigger: "a step past the cellar's middle", tell: "a crust that breathes and steams",
+         holds: "one huge or two large bodies a pit; the pits' sides slope so walkers climb out", back: "both arches stay open"}
+      - {id: D10-2, kind: drop, room: 5, slabs: 2, slab: [1024, 1024], recess: 448, hp: 150, tag: slab, last_resort: "hatch: two more crust pits, as D10-1", trigger: "the first spore sac to burst in the hall, or a step past its middle", tell: drop,
+         holds: "four man-sized bodies a cap", back: "three ways out stay open"}
+      - {id: D10-3, kind: reveal, room: 6, trigger: "the party reaches the pit's floor", tell: reveal,
+         holds: "the Culls (lane C)", back: "the ledge up, and the door to the cathedral"}
+      - {id: D10-S, kind: burst, secret: true, room: 4, side: N, offset: 1280, size: [1280, 1024], height: 448, opening: [512, 448], hp: 80, tag: wall, trigger: "the party cuts the veil wall", tell: burst,
+         holds: "a chest", back: "-"}
+    water: []
+
+  D11:
+    breakables:
+      - {what: Stall gate, room: 2, count: 4, hp: 200, does: "Lets one occupant out: the party can take them one at a time", tag: wall, built: indoor}
+      - {what: Ceramic pillar, room: 4, count: 4, hp: 600, does: "The Bull's charge breaks one and stuns it (lane C). The party can break one too, and then has one fewer", tag: wall, built: indoor}
+      - {what: Straw bale, room: "2, 3", count: 6, hp: 30, does: "Loot", tag: tied, built: indoor}
+    ambushes:
+      - {id: D11-1, kind: cells, room: 2, inside: true, count: 4, size: [896, 640], opening: [768, 640], hp: 200, tag: wall, trigger: "a click on the release lever at the east end, or a step past the aisle's middle", tell: cells,
+         holds: "one body up to 134 x 291 a stall", back: "the yard gate stays open"}
+    water: []
+
+  D12:
+    breakables:
+      - {what: Bale crate, room: 2, count: 10, hp: 80, does: "Loot in six; lane C's in four", tag: tied, built: indoor}
+      - {what: Starter coil, room: 6, count: 6, hp: 300, does: "Its Tiller cannot start (lane C)", tag: tied, built: indoor}
+      - {what: Grain sight-glass, room: 4, count: 1, hp: 30, does: "Grain pours out and makes a ramp to a ledge with a chest", tag: pane, built: indoor}
+      - {what: Dented panel, room: 7, count: 1, hp: 300, does: "Opens the governor bay of D12-3 early", tag: wall, built: indoor}
+    ambushes:
+      - {id: D12-1, kind: drop, room: 2, slabs: 2, slab: [1024, 1024], recess: 640, hp: 150, tag: slab, last_resort: "burst: two hopper doors in the south wall, each bay 1,280 by 1,024, 640 high", trigger: "a step past the Belt hall's middle", tell: drop,
+         holds: "four man-sized or two Arborists a hopper", back: "both arches stay open"}
+      - {id: D12-2, kind: hatch, room: 4, plates: 2, plate: [1024, 1024], pit: 512, hp: 100, tag: stake, trigger: "a step onto the second deck", tell: "a grate that rattles",
+         holds: "flyers only: six man-sized a grate", back: "the decks stay"}
+      - {id: D12-3, kind: burst, room: 7, side: E, offset: 256, size: [1280, 1024], height: 640, opening: [768, 640], hp: 300, tag: wall, trigger: "the party pulls the start lever", tell: burst,
+         holds: "four man-sized or two large bodies", back: "the door to the drum stays open"}
+    water: []
+
+  D13:
+    breakables:
+      - {what: Crate wall, room: 5, count: 1, hp: 150, does: "Opens the spares room (a secret)", tag: wall, built: indoor}
+      - {what: Spare mirror plate, room: 5, count: 4, hp: 60, does: "Loot", tag: tied, built: indoor}
+    ambushes:
+      - {id: D13-1, kind: drop, room: 2, slabs: 2, slab: [1024, 768], recess: 640, hp: 150, tag: slab, last_resort: "burst: two cover plates in the east wall, each bay 1,280 by 1,024, 640 high", trigger: "a click on the hatch's wheel", tell: drop,
+         holds: "two Arborists or one Heliostat a cover", back: "the lift stays"}
+      - {id: D13-2, kind: hatch, room: 3, plates: 2, plate: [1024, 1024], pit: 448, hp: 100, tag: stake, trigger: "the second flare after the party steps onto the gantries", tell: "seen through the glass: the plate is a pane and the thing waits under it",
+         holds: "one Heliostat a bay, lifted on a platform", back: "the shutters stay"}
+      - {id: D13-S, kind: burst, secret: true, room: 5, side: N, offset: 256, size: [1280, 1024], height: 448, opening: [512, 448], hp: 150, tag: wall, trigger: "the party breaks the crates", tell: burst,
+         holds: "a chest", back: "-"}
+    water: []
+
+  D14:
+    breakables:
+      - {what: Bloom node, room: 7, count: 6, hp: 900, does: "The Husbandman's ward falls with the last (lane C)", tag: tied, built: indoor}
+      - {what: Ice wall, room: 4, count: 1, hp: 200, does: "Opens the cold cell of D14-1 early", tag: wall, built: indoor}
+    ambushes:
+      - {id: D14-1, kind: burst, room: 4, side: W, offset: 1024, size: [1280, 1024], height: 640, opening: [768, 640], hp: 200, tag: wall, trigger: "a step past the Winter ring's middle", tell: "the shape frozen in the ice wall",
+         holds: "four man-sized or two large bodies", back: "the arch to the Calendar hall stays open"}
+      - {id: D14-2, kind: drop, room: 5, slabs: 3, slab: [768, 768], recess: 448, hp: 150, tag: slab, last_resort: "hatch: three planters sunk in the floor, covers 768 by 768", trigger: "a step past the Spring ring's middle", tell: "hanging baskets sway and shed petals",
+         holds: "two man-sized bodies a basket", back: "the arch stays open"}
+      - {id: D14-3, kind: cells, room: 6, side: W, offset: 512, size: [2048, 1536], height: 640, count: 1, opening: [1024, 768], hp: 0, trigger: "a step past the Harvest ring's middle", tell: cells,
+         holds: "one Deep Tiller (168 x 246)", back: "the arch stays open"}
+    water: []
+
+  first:
+    breakables:
+      - {what: Thin hedge panel, where: "The Parterre", at: [73.5, 130.5], count: 12, hp: 120, does: "A gap 512 wide: a short cut through the maze. Brown leaves mark the thin ones", tag: hedge, built: structure}
+      - {what: Glasshouse pane, where: "Nursery Rows, two glasshouses", at: [37.5, 35], count: 18, hp: 30, does: "A way into a house: reagent planters in both; D-F1 waits in one", tag: pane, built: structure}
+      - {what: Cracked aqueduct pier, where: "North meads and the aqueduct", at: [72.5, 30], count: 1, hp: 400, does: "An arch falls and makes a ramp onto the aqueduct's walk: a chest and the view along the north wall", tag: wall, built: structure}
+      - {what: Ice block, where: "The Fall", at: [42.5, 133], count: 1, hp: 150, does: "Frees the Fall's canister", tag: tied, built: structure}
+      - {what: Wax cap, where: "Blossom Orchards, on the Apiary's spires", at: [129, 40.5], count: 6, hp: 80, does: "Loot in four, larvae in two", tag: wall, built: structure}
+      - {what: Hung hive, where: "Blossom Orchards", at: [118.5, 37.5], count: 8, hp: 60, does: "Falls (environment.yml)", tag: hung, built: row}
+      - {what: Decanting bank, where: "ten sites (outdoor.yml b1 to b10)", at: [95, 42.5], count: 10, hp: 2100, does: "Shut for good (lane C)", tag: tied, built: row}
+    ambushes:
+      - {id: F-1, kind: burst, at: [37.5, 35], where: "Nursery Rows, the second glasshouse", space: "the house itself, 3,072 by 1,536", trigger: "the party walks between the two houses", tell: "fogged panes with shapes behind them",
+         holds: "eight man-sized bodies", back: "open ground"}
+      - {id: F-2, kind: burst, at: [77.5, 134.5], where: "The Parterre, second ring", space: "a hedge room 1,536 square behind a thin panel", trigger: "the party passes the panel", tell: "the snip of shears grows louder and the hedge shakes",
+         holds: "a pruning crew of up to eight", back: "the walk runs on both ways"}
+      - {id: F-3, kind: thaw, at: [42.5, 133], where: "The Fall", space: "the frost circle", trigger: "the ice block is broken, or the party stands by it for 10 s", tell: thaw,
+         holds: "two large bodies", back: "open ground"}
+      - {id: F-4, kind: reveal, at: [118.5, 118.5], where: "The Lilymere's west reeds", space: "a reed bed 4 cells across", trigger: "the party wades in", tell: "rings on the water",
+         holds: "what lives in the lake", back: "the shore is two cells behind"}
+    water: []
+
+  last:
+    breakables:
+      - {what: Cracked silo wall, where: "The Granary, two silos that are not the dungeon", at: [134, 38.5], count: 2, hp: 400, does: "Seed pours out and makes a ramp to the silo's roof walk and a chest; L-3 comes out of one", tag: wall, built: structure}
+      - {what: Brass fence panel, where: "The Byre's yard", at: [54.5, 119], count: 8, hp: 200, does: "A way into the yard and its orchard", tag: wall, built: structure}
+      - {what: Crust plate, where: "The Midden", at: [145, 85], count: 6, hp: 100, does: "A pit under it: loot in three, L-2 in three", tag: stake, built: structure}
+      - {what: Hollow log, where: "The Russetwood's rides", at: [118.5, 128], count: 2, hp: 300, does: "Opens a ride: to the wood pond, and to the back of the Sire's hollow", tag: tied, built: structure}
+      - {what: Fuel cell, where: "Tiller Yard, round Old Share's floor", at: [142.5, 124], count: 4, hp: 150, does: "Blasts: 150 to 300 Fire within 512, to machines too (lane C)", tag: tied, built: structure}
+      - {what: Side hatch, where: "The Combine's flank", at: [96.5, 87], count: 1, hp: 300, does: "The tool bay: a chest", tag: wall, built: structure}
+      - {what: Sensor post, where: "Gold Fields (p1 to p6)", at: [71, 78], count: 6, hp: 200, does: "Its lane's Tillers park for good", tag: tied, built: row}
+      - {what: Hung seed pod, where: "The Russetwood's rides", at: [73.5, 128], count: 8, hp: 60, does: "Falls (environment.yml)", tag: hung, built: row}
+      - {what: Decanting bank, where: "twelve sites (outdoor.yml b1 to b12)", at: [104.5, 71], count: 12, hp: 4600, does: "Shut for good (lane C)", tag: tied, built: row}
+    ambushes:
+      - {id: L-1, kind: hatch, at: [66, 90], where: "Gold Fields, south of the swath", space: "two field hatches 1,536 by 2,048 over bays 512 deep with a ramp", trigger: "the party crosses the bare rectangle", tell: "a bare rectangle in the stubble with four warning posts",
+         holds: "one Tiller a bay", back: "open field"}
+      - {id: L-2, kind: hatch, at: [145, 85], where: "The Midden", space: "three pits 1,024 across and 384 deep under crust plates", trigger: "the party steps on a crust, or breaks it", tell: "a crust that breathes and steams",
+         holds: "one huge or two large bodies a pit", back: "open ground"}
+      - {id: L-3, kind: burst, at: [134, 38.5], where: "The Granary, the cracked silo", space: "the silo's inside, 1,536 across", trigger: "the wall is broken, or the party stands under the crack for 10 s", tell: "seed trickling from a crack",
+         holds: "a flock of flyers", back: "open plinth"}
+      - {id: L-4, kind: reveal, at: [95, 130.5], where: "The Russetwood, three leaf drifts", space: "clearings 4 cells across", trigger: "the party comes within 768 of a drift", tell: "a drift whose leaves turn in a slow swirl",
+         holds: "a pack of up to six", back: "the rides run on both ways"}
+    water: []

@@ -1,0 +1,269 @@
+# Kore's face textures: every BLV and BModel face name, frozen by lane T on 2026-12-05 (T0-2, plan 10.10).
+#
+# The one source for art/textures/INDEX.md and the placeholders (`art/tools/kr_faces.py index|placeholders`). Lane D's
+# kit reads it by role. Names never change once here; a face is added with a new key, never renamed.
+#
+# key       native key: `kr_`, two letters of the set, up to five more; ten bytes at most (BLV and ODM face names)
+# role      wall | calm (the calm wall for large areas, K5) | floor | ceiling | trim | door (384 x 384 openings and
+#           main doors 512 x 448) | gate (768 x 640 openings, boss doors) | special
+# kind      tile (repeats both ways) | trim (repeats along u) | picture (one face, laid whole: `fit`)
+# size      [w, h] in world units of one repeat at one texel per unit (the x4 master is four times that); always
+#           powers of two (the cooker refuses others)
+# art       a picture's painted proportions when they differ from its stored square (gates: 6:5, stored 256 x 256;
+#           the face's `fit` restores them, as Hesper's hatch)
+# cut       how the kit and the seam pass may cut it (hesper_hive/maps/common.py's classes):
+#             module [u, v]  visible tile lines every u and v texels (0: none that way, cut anywhere)
+#             organic        no tile lines: a cut anywhere shows only a step in the pattern
+#             structural     a strip shown whole across its short side (trims, ribs, bands)
+#             special        a picture meant whole
+# mat       the surface class it starts from (tools/cook/surface_materials.yml); glowing parts are listed in `glow`
+# glow      none | glass (glows at night outdoors, always indoors) | glowing (always): which part glows
+# lay       opaque | translucent (the map lays it with `translucent`, the texture's alpha times the opacity; outdoors
+#           the alpha alone) | cutout (clean alpha 0 and 255, laid as an ordinary face)
+# opacity   for `translucent`: the opacity the map gives the face (the texture's alpha is 255 unless `alpha` says)
+# alpha     a graded alpha painted in the texture: {bars, glass} (panes used outdoors too, where alpha is the opacity)
+# colour    placeholder colour, a PALETTE name of kore_data.py or a hex value
+# wave      the wave its final art is due in
+version: 1
+
+sets:
+  rime_alloy:
+    name: Rime Alloy
+    board: t01_rime_alloy
+    prefix: kr_ra
+    wave: 0
+    used: "R00 the Rind (hull structures), D01, D02, D03, kr_p0.blv, lane P's hull structures"
+    faces:
+      - {key: kr_rawall, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: Alloy bone,
+         what: "bone-white alloy, four rounded panels per tile parted by inlaid cross lines, hairline cracks, faint stains", where: "the set's main wall; beams, parapets"}
+      - {key: kr_racalm, role: calm, kind: tile, size: [256, 256], cut: {module: [256, 256]}, mat: bright_metal, glow: none, lay: opaque, colour: '#ddd5c3',
+         what: "the same alloy, one large plain panel a tile with a faint inlaid border, almost no marks", where: "large wall areas where kr_rawall reads busy; tall shafts"}
+      - {key: kr_rafrost, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: '#d6e6ec',
+         what: "kr_rawall's panels under hoar frost, short icicles along the lines", where: "airlocks, hatch rooms, the cold upper halves"}
+      - {key: kr_ramoss, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: '#9fae84',
+         what: "kr_rawall's panels under moss and lichen, roots in the lines, warm", where: "D01's lift lower half and Window gallery"}
+      - {key: kr_raice, role: special, kind: tile, size: [256, 256], cut: organic, mat: glass, glow: none, lay: translucent, opacity: 0.75, colour: Rime,
+         what: "blue ice, cracks and trapped bubbles, no panel lines", where: "D03's east wall over the aurora, ice panels and door leaves with a shape frozen behind (burst tell), D14's Winter ring"}
+      - {key: kr_rafloor, role: floor, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: '#cfc8b8',
+         what: "alloy deck plates, 2 x 2 a tile, worn walking line, frost in the seams", where: "every Rime Alloy floor, ramps, landings"}
+      - {key: kr_ragrate, role: floor, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: glowing (the cyan light between the bars), lay: opaque, colour: '#3f8f93',
+         what: "verdigris grating in 2 x 2 frames over cyan light", where: "D03's coolant gallery and pump hall, the Fin crown"}
+      - {key: kr_radrawr, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: glowing (each drawer's small index light), lay: opaque, colour: '#c9d3d6',
+         what: "a wall of frozen specimen drawers, 2 x 2 fronts a tile, frost behind each pane, a small cyan index light on each", where: "D02's index hall, towers, thaw bay and stacks; the shelf movers"}
+      - {key: kr_radrred, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: painted, glow: none, lay: opaque, colour: '#6e2a2a',
+         what: "kr_radrawr's drawers enamelled oxblood red, sealed, no lights", where: "D02's sealed optional room (the one Kreegan drawer bank)"}
+      - {key: kr_racool, role: wall, kind: tile, size: [256, 256], cut: {module: [0, 256]}, mat: bright_metal, glow: glowing (the coolant behind the glass), lay: opaque, colour: '#5fb8bd',
+         what: "horizontal coolant pipes behind glass in an alloy frame, cyan coolant, valves", where: "D02's tube gallery bands, D03's gallery walls and pump column"}
+      - {key: kr_ratrim, role: trim, kind: trim, size: [256, 64], cut: structural, mat: bright_metal, glow: glowing (the cyan strip in its middle channel), lay: opaque, colour: '#9fd4d2',
+         what: "alloy rail with a cyan light strip along its middle", where: "wall tops, door frames, ledges, recess rims"}
+      - {key: kr_raslit, role: trim, kind: trim, size: [256, 32], cut: structural, mat: bright_metal, glow: glowing (the slot), lay: opaque, colour: Signal cyan,
+         what: "a narrow slot of cyan light in an alloy lip", where: "the frame round every drop slab (the Rime Alloy drop tell)"}
+      - {key: kr_raslab, role: ceiling, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: '#d9d2c2',
+         what: "ceiling panels with inset rims, a little frost", where: "Rime Alloy ceilings; the underside of every drop slab"}
+      - {key: kr_rascan, role: special, kind: trim, size: [256, 64], cut: structural, mat: glowing, glow: glowing (all), lay: opaque, colour: Signal cyan,
+         what: "a bar of soft cyan scan light with a bright core", where: "D01's three scan bars (mover faces)"}
+      - {key: kr_raplate, role: special, kind: picture, size: [256, 256], cut: special, mat: bright_metal, glow: glowing (the lamp ring), lay: opaque, colour: '#b9b29f',
+         what: "a square hatch plate set in the deck, latches, a ring lamp, frost-free (the hatch tell)", where: "D03-1's two plates (faces 1,024 square); any hatch ambush in the set"}
+      - {key: kr_rabulge, role: special, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: bright_metal, glow: none, lay: opaque, colour: '#e4d9bf',
+         what: "a kr_rawall panel bulged and cracked from behind, scratched from inside, frost-free (the burst tell)", where: "burst door leaves in Rime Alloy walls (D01-S, D02-3; 768 x 640 and 512 x 448)"}
+      - {key: kr_radoor, role: door, kind: picture, size: [256, 256], cut: special, mat: bright_metal, glow: glowing (the pilot light), lay: opaque, colour: '#bdb6a5',
+         what: "a round-cornered alloy hatch door, inset latch, a cyan pilot light, full rim", where: "384 x 384 doors"}
+      - {key: kr_rahatch, role: gate, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: bright_metal, glow: glowing (the pilot lights), lay: opaque, colour: '#a9a392',
+         what: "a heavy double pressure hatch, ribbed leaves, frost in the seam, two pilot lights", where: "768 x 640 gates (D01 2-3, 3-4) and main doors"}
+      - {key: kr_rahull, role: wall, kind: tile, size: [256, 256], cut: {module: [256, 256]}, mat: bright_metal, glow: none, lay: opaque, colour: '#d8d2c4',
+         what: "weathered outer hull plate, one big plate a tile, pitted, ice in the seams", where: "the Rind's hull structures (lane P's hull wall module may take it), outside faces"}
+      # kr_raglass at 0.12 (2026-12-05, the orchestrator's relay of lane D): 0.3 laid the pale pane (luma 205) as a white
+      # haze over the deck miniature; at 0.12 the view keeps its colour (rind_v3, d01_v3 at lane D's r5 and r4), the
+      # glass read by its frames. kr_swpane (D13's floor) 0.2 by the same measure, judged again on D13's capture.
+      - {key: kr_raglass, role: special, kind: tile, size: [256, 256], cut: organic, mat: glass, glow: none, lay: translucent, opacity: 0.12, colour: '#cfe9f2',
+         what: "clear glass, faint frost veils, nearly no colour", where: "the Great Skylight's eight wedges, D01's Window gallery pane, kr_p0's glass"}
+      # Added 2026-12-05 (lane D's request: D01's and D02's ceiling rails took kr_ramoss, which read as a mossy lattice;
+      # d01_v2 paints a plain verdigris bronze box girder with rivet lines).
+      - {key: kr_ragird, role: trim, kind: tile, size: [256, 256], cut: {module: [256, 128]}, mat: patina, glow: none, lay: opaque, colour: '#4f8f7a',
+         what: "a plain verdigris bronze girder plate: rivet rows along the top and bottom edges, a weld seam through the middle", where: "D01's and D02's ceiling rails (the rail beam's sides and underside), girders"}
+
+  glasshouse:
+    name: Glasshouse
+    board: t02_glasshouse
+    prefix: kr_gh
+    wave: 0
+    used: "D04, D07, D09 (flooded), lane P's outdoor glasshouses"
+    faces:
+      - {key: kr_ghtile, role: wall, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: painted, glow: none, lay: opaque, colour: '#e8e6d8',
+         what: "white enamel tiles, crazed glaze, moss in some joints", where: "the set's main wall above the dado"}
+      - {key: kr_ghcalm, role: calm, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: painted, glow: none, lay: opaque, colour: '#efeee4',
+         what: "the same white tiles, clean, almost no marks", where: "large wall areas, domes' drums"}
+      - {key: kr_ghdado, role: wall, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: painted, glow: none, lay: opaque, colour: '#3f6e4a',
+         what: "green glazed tiles, crazed, darker in the joints", where: "the lower 256 of every tiled wall, kr_ghtrim laid along its top"}
+      - {key: kr_ghrib, role: trim, kind: trim, size: [256, 64], cut: structural, mat: painted, glow: none, lay: opaque, colour: '#e6e2d4',
+         what: "white-painted cast iron rib, rivets, flaking paint", where: "ribs, arches, mullion beams, the dome's frame"}
+      - {key: kr_ghpane, role: special, kind: tile, size: [256, 256], cut: {module: [128, 256]}, mat: glass, glow: none, lay: translucent, alpha: {bars: 255, glass: 64}, opacity: 1.0, colour: '#cde6ee',
+         what: "white glazing bars (opaque) round clear panes (alpha about 0.25), a bar every 128 across and 256 up", where: "glass roofs, walls and domes over sky faces; lane P's outdoor glasshouses (graded alpha)"}
+      - {key: kr_ghfog, role: special, kind: tile, size: [256, 256], cut: {module: [128, 256]}, mat: glass, glow: none, lay: translucent, alpha: {bars: 255, glass: 192}, opacity: 1.0, colour: '#a9c4a0',
+         what: "kr_ghpane's bars round fogged panes with algae and condensation (alpha about 0.75)", where: "the Orchid house roof; the fogged pane of D04-2 (the burst tell)"}
+      - {key: kr_ghbed, role: wall, kind: tile, size: [256, 128], cut: {module: [64, 128]}, mat: painted, glow: none, lay: opaque, colour: '#7e9a5e',
+         what: "a raised bed's wall: white and green tile under a stone coping, ferns spilling over the top edge; laid once up from the floor", where: "raised beds, tier risers, planter walls"}
+      - {key: kr_ghchan, role: special, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: painted, glow: none, lay: opaque, colour: '#4f8a84',
+         what: "green-blue tiled bed and sides of a water channel, a little algae", where: "channels, the Lily tank's bed and walls under water"}
+      - {key: kr_ghflag, role: floor, kind: tile, size: [256, 256], cut: organic, mat: stone, glow: none, lay: opaque, colour: '#7a7464',
+         what: "wet irregular flagstones, moss in the joints", where: "every Glasshouse floor"}
+      - {key: kr_ghtrim, role: trim, kind: trim, size: [256, 64], cut: structural, mat: painted, glow: none, lay: opaque, colour: '#4c6b4f',
+         what: "green-painted iron trim with a rolled edge and rivets", where: "wall tops, ceiling edges, door frames"}
+      - {key: kr_ghdoor, role: door, kind: picture, size: [256, 256], cut: special, mat: painted, glow: none, lay: opaque, colour: '#5d7f5c',
+         what: "a green-painted iron door, glazed upper half (opaque fogged glass), brass handle", where: "384 x 384 doors and main doors"}
+      - {key: kr_ghgate, role: gate, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: painted, glow: none, lay: opaque, colour: '#4d6e4d',
+         what: "a double iron gate with glazed fanlight (opaque fogged glass), fern-pattern ironwork", where: "768 x 640 gates (D04 4-6)"}
+      - {key: kr_ghcover, role: special, kind: picture, size: [256, 256], cut: special, mat: painted, glow: none, lay: opaque, colour: '#6d6250',
+         what: "a round iron planter cover in a stone rim, soil showing through its grille", where: "covers of sunk planters (a hatch ambush's plates, D04-1's last resort)"}
+      - {key: kr_ghalga, role: wall, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: painted, glow: none, lay: opaque, colour: '#5f7a52',
+         what: "kr_ghtile under green algae and silt (the flooded set)", where: "D09's walls below the waterline", wave: 3}
+
+  heartwood:
+    name: Heartwood
+    board: t03_heartwood
+    prefix: kr_hw
+    wave: 2
+    used: "D06, the root cellars"
+    faces:
+      - {key: kr_hwbark, role: wall, kind: tile, size: [256, 256], cut: organic, mat: wood, glow: none, lay: opaque, colour: '#5b4632', what: "deep ridged bark", where: "the set's main wall, ceilings"}
+      - {key: kr_hwsap, role: calm, kind: tile, size: [256, 256], cut: organic, mat: wood, glow: none, lay: opaque, colour: '#c9b48a', what: "pale sapwood with faint growth rings", where: "large walls, cut faces"}
+      - {key: kr_hwroot, role: special, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: wood, glow: none, lay: cutout, colour: '#6d5236', what: "a lattice of roots, open between (clean alpha)", where: "screens, railings, root walls seen through"}
+      - {key: kr_hwambr, role: special, kind: tile, size: [256, 256], cut: organic, mat: glass, glow: glowing (all), lay: translucent, opacity: 0.8, colour: Honey, what: "amber sap window, bubbles and a dark seed inside", where: "sap windows, the Sap cistern's glow"}
+      - {key: kr_hwfung, role: special, kind: tile, size: [256, 128], cut: {module: [128, 0]}, mat: wood, glow: none, lay: opaque, colour: '#b9a27a', what: "the tops and edges of shelf-fungus steps", where: "fungus steps and ledges"}
+      - {key: kr_hwflor, role: floor, kind: tile, size: [256, 256], cut: organic, mat: wood, glow: none, lay: opaque, colour: '#7d6446', what: "a floor grown in one piece, swirling grain", where: "every Heartwood floor"}
+      - {key: kr_hwmoss, role: floor, kind: tile, size: [256, 256], cut: organic, mat: foliage, glow: none, lay: opaque, colour: '#5e7a3f', what: "grown floor under moss", where: "the ring ramp's edges, the crown"}
+      - {key: kr_hwseam, role: ceiling, kind: picture, size: [256, 256], cut: special, mat: wood, glow: none, lay: opaque, colour: '#4a3a2b', what: "a loose ceiling seam with cables hanging out (the drop tell)", where: "round every Heartwood drop slab"}
+      - {key: kr_hwtrim, role: trim, kind: trim, size: [256, 64], cut: structural, mat: wood, glow: none, lay: opaque, colour: '#6a5137', what: "a band of twisted root", where: "wall tops, ledges, frames"}
+      - {key: kr_hwdoor, role: door, kind: picture, size: [256, 256], cut: special, mat: wood, glow: none, lay: opaque, colour: '#6f553a', what: "a door of grown wood, bark rim", where: "384 x 384 doors"}
+      - {key: kr_hwgate, role: gate, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: wood, glow: none, lay: opaque, colour: '#5e4732', what: "a double gate of grown wood, roots across it", where: "768 x 640 gates"}
+
+  comb:
+    name: Comb
+    board: t04_comb
+    prefix: kr_cb
+    wave: 2
+    used: "D05, the comb spires"
+    faces:
+      - {key: kr_cbcell, role: wall, kind: tile, size: [256, 256], cut: organic, mat: painted, glow: none, lay: opaque, colour: '#d9a441', what: "open hexagonal wax cells", where: "the set's main wall"}
+      - {key: kr_cbcap, role: special, kind: tile, size: [256, 256], cut: organic, mat: glass, glow: glowing (all), lay: translucent, opacity: 0.85, colour: '#f2c25a', what: "capped cells lit from behind, shapes inside", where: "lit walls, the burst tell (shapes through wax)"}
+      - {key: kr_cbprop, role: wall, kind: tile, size: [256, 256], cut: organic, mat: stone, glow: none, lay: opaque, colour: '#5a3a1e', what: "dark propolis arch stone", where: "arches, piers, frames"}
+      - {key: kr_cbflor, role: floor, kind: tile, size: [256, 256], cut: organic, mat: painted, glow: none, lay: opaque, colour: '#b98a3a', what: "worn wax floor", where: "every Comb floor"}
+      - {key: kr_cbwax, role: calm, kind: tile, size: [256, 256], cut: organic, mat: painted, glow: none, lay: opaque, colour: '#d6ac5c', what: "plain wax wall", where: "large areas, ceilings"}
+      - {key: kr_cbfram, role: trim, kind: trim, size: [256, 64], cut: structural, mat: painted, glow: glowing (the cyan light), lay: opaque, colour: '#8f7a45', what: "wax over an alloy frame with a cyan light", where: "trims, door frames"}
+      - {key: kr_cbroyl, role: wall, kind: tile, size: [256, 256], cut: organic, mat: painted, glow: none, lay: opaque, colour: '#c58a2e', what: "royal cell wall, deeper and richer", where: "the Royal cell"}
+      - {key: kr_cbdoor, role: door, kind: picture, size: [256, 256], cut: special, mat: painted, glow: none, lay: opaque, colour: '#a5762e', what: "a wax door over a frame", where: "384 x 384 doors"}
+      - {key: kr_cbgate, role: gate, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: painted, glow: none, lay: opaque, colour: '#94682a', what: "a double wax gate in propolis", where: "768 x 640 gates"}
+
+  granary:
+    name: Granary
+    board: t05_granary
+    prefix: kr_gr
+    wave: 3
+    used: "D08, D11, D12, the silos"
+    faces:
+      - {key: kr_grflut, role: wall, kind: tile, size: [256, 256], cut: {module: [32, 0]}, mat: painted, glow: none, lay: opaque, colour: '#ddd0aa', what: "fluted cream ceramic, flutes upright every 32", where: "the set's main wall"}
+      - {key: kr_grcalm, role: calm, kind: tile, size: [256, 256], cut: {module: [256, 256]}, mat: painted, glow: none, lay: opaque, colour: '#e3d8b8', what: "plain cream ceramic, faint panel line", where: "large walls"}
+      - {key: kr_grband, role: trim, kind: trim, size: [256, 64], cut: structural, mat: patina, glow: none, lay: opaque, colour: '#8a8a52', what: "brass band going green", where: "trims, wall bands, frames"}
+      - {key: kr_grtile, role: floor, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: painted, glow: none, lay: opaque, colour: '#b89a6a', what: "threshing tile with chaff", where: "floors"}
+      - {key: kr_grseed, role: floor, kind: tile, size: [256, 256], cut: organic, mat: earth, glow: none, lay: opaque, colour: Honey, what: "seed drift", where: "drifts, heaps"}
+      - {key: kr_grbelt, role: special, kind: trim, size: [256, 64], cut: {module: [64, 0]}, mat: patina, glow: none, lay: opaque, colour: '#7d6a3e', what: "bronze-link belt", where: "conveyor faces"}
+      - {key: kr_grvent, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: painted, glow: glowing (amber daylight through the slats), lay: opaque, colour: '#e0a64a', what: "slatted vent with leaves caught in it, amber daylight through (the light of every Granary room)", where: "vent bands in every room"}
+      - {key: kr_grpier, role: special, kind: tile, size: [128, 256], cut: {module: [128, 0]}, mat: painted, glow: none, lay: opaque, colour: '#cbbd94', what: "fluted pillar shaft with a brass collar", where: "piers, pillars"}
+      - {key: kr_grroof, role: ceiling, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: painted, glow: none, lay: opaque, colour: '#c2b48c', what: "roof panel", where: "ceilings, D11's falling roof"}
+      - {key: kr_grgrat, role: floor, kind: tile, size: [256, 256], cut: {module: [32, 32]}, mat: iron, glow: none, lay: cutout, colour: '#4a4436', what: "iron grate floor, open between (clean alpha)", where: "D12's sieve decks"}
+      - {key: kr_grchaf, role: floor, kind: tile, size: [256, 256], cut: organic, mat: earth, glow: glowing (dim gold), lay: opaque, colour: '#c9a14a', what: "heaped chaff glowing dim gold", where: "D12's Chaff pit floor"}
+      - {key: kr_grdoor, role: door, kind: picture, size: [256, 256], cut: special, mat: patina, glow: none, lay: opaque, colour: '#9a8a5c', what: "a ceramic door with brass bands", where: "384 x 384 doors"}
+      - {key: kr_grgate, role: gate, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: patina, glow: none, lay: opaque, colour: '#86784e', what: "a double silo gate, brass and ceramic", where: "768 x 640 gates"}
+
+  rot:
+    name: Rot
+    board: t06_rot
+    prefix: kr_rt
+    wave: 3
+    used: "D10, the Midden"
+    faces:
+      - {key: kr_rtloam, role: calm, kind: tile, size: [256, 256], cut: organic, mat: earth, glow: none, lay: opaque, colour: '#4a3b2c', what: "loam bound with white mycelium", where: "the set's main and calm wall"}
+      - {key: kr_rtveil, role: special, kind: tile, size: [256, 256], cut: organic, mat: foliage, glow: none, lay: translucent, opacity: 0.6, colour: '#cfc6b0', what: "fungus veil, lace-like", where: "veils across openings"}
+      - {key: kr_rtcaps, role: wall, kind: tile, size: [256, 256], cut: organic, mat: earth, glow: glowing (the caps), lay: opaque, colour: '#7fae7a', what: "wall of glowing caps", where: "the Glowcap cathedral, lit walls"}
+      - {key: kr_rtstone, role: wall, kind: tile, size: [256, 256], cut: organic, mat: stone, glow: none, lay: opaque, colour: '#5d5a4e', what: "wet stone", where: "old walls, steps"}
+      - {key: kr_rtcomp, role: floor, kind: tile, size: [256, 256], cut: organic, mat: earth, glow: none, lay: opaque, colour: '#3e3224', what: "compost floor with small bones", where: "every Rot floor"}
+      - {key: kr_rtsacs, role: wall, kind: tile, size: [256, 256], cut: organic, mat: painted, glow: none, lay: opaque, colour: '#8c7a58', what: "wall of spore sacs", where: "sac walls (destructible sacs)"}
+      - {key: kr_rtroot, role: ceiling, kind: tile, size: [256, 256], cut: organic, mat: wood, glow: none, lay: opaque, colour: '#3b2d20', what: "root ceiling", where: "every Rot ceiling"}
+      - {key: kr_rttrim, role: trim, kind: trim, size: [256, 64], cut: structural, mat: wood, glow: none, lay: opaque, colour: '#4d3a28', what: "a band of matted roots", where: "wall tops, frames"}
+      - {key: kr_rtdoor, role: door, kind: picture, size: [256, 256], cut: special, mat: wood, glow: none, lay: opaque, colour: '#4f3d2a', what: "a door of woven roots", where: "384 x 384 doors"}
+      - {key: kr_rtgate, role: gate, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: wood, glow: none, lay: opaque, colour: '#45352a', what: "a double gate of woven roots and fungus", where: "768 x 640 gates"}
+
+  sunworks:
+    name: Sunworks
+    board: t07_sunworks
+    prefix: kr_sw
+    wave: 4
+    used: "D13, D14"
+    faces:
+      - {key: kr_swgold, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: '#d8c79a', what: "alloy inlaid with gold lines", where: "the set's main wall"}
+      - {key: kr_swcalm, role: calm, kind: tile, size: [256, 256], cut: {module: [256, 256]}, mat: bright_metal, glow: none, lay: opaque, colour: '#e0d4b0', what: "plain alloy, one fine gold border", where: "large walls"}
+      - {key: kr_swmirr, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: '#b8b9b4', what: "mirror plates in brass frames", where: "mirror walls"}
+      - {key: kr_swcomb, role: wall, kind: tile, size: [256, 256], cut: organic, mat: bright_metal, glow: glowing (the light leaks), lay: opaque, colour: '#3a3528', what: "dark honeycomb back of a sky panel with light leaks", where: "the backs of the sky panels"}
+      - {key: kr_swgril, role: wall, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: iron, glow: none, lay: opaque, colour: '#3f4f6a', what: "heat-blued grille", where: "grilles, vents"}
+      - {key: kr_swdeck, role: floor, kind: tile, size: [256, 256], cut: {module: [64, 64]}, mat: bright_metal, glow: none, lay: opaque, colour: '#9a9380', what: "perforated gantry plate", where: "every Sunworks floor"}
+      - {key: kr_swpane, role: floor, kind: tile, size: [256, 256], cut: {module: [256, 256]}, mat: glass, glow: none, lay: translucent, opacity: 0.2, colour: '#bcd8e2', what: "glass floor pane in a gold frame", where: "glass floors over the decks"}
+      - {key: kr_swring, role: trim, kind: trim, size: [256, 64], cut: structural, mat: patina, glow: none, lay: opaque, colour: '#b08a3e', what: "brass orrery ring with gear teeth", where: "trims, rings"}
+      - {key: kr_swseam, role: trim, kind: trim, size: [256, 32], cut: structural, mat: bright_metal, glow: glowing (the seam), lay: opaque, colour: '#f0c75a', what: "gold seam inlay that glows", where: "the light of D14's halls and D13's decks"}
+      - {key: kr_swshut, role: wall, kind: tile, size: [256, 256], cut: {module: [0, 32]}, mat: bright_metal, glow: none, lay: opaque, colour: '#8f8a78', what: "shutter slats", where: "shutters"}
+      - {key: kr_swfrst, role: wall, kind: tile, size: [256, 256], cut: {module: [128, 128]}, mat: bright_metal, glow: none, lay: opaque, colour: '#d6dde0', what: "kr_swgold under frost", where: "D14's Winter ring"}
+      - {key: kr_swdoor, role: door, kind: picture, size: [256, 256], cut: special, mat: bright_metal, glow: none, lay: opaque, colour: '#c2a868', what: "a gold-inlaid alloy door", where: "384 x 384 doors"}
+      - {key: kr_swgate, role: gate, kind: picture, size: [256, 256], art: [384, 320], cut: special, mat: bright_metal, glow: none, lay: opaque, colour: '#b29858', what: "a double gate with a sun disc in gold", where: "768 x 640 gates"}
+
+  structures:
+    name: Structures (lane P's names, 2026-12-05)
+    board: t01_rime_alloy
+    prefix: kr_
+    wave: 1
+    kit: false
+    used: "lane P's deck structures: the hull wall and its ribs, the terrace rail, the hedges, the broken sky panel over the Fall (P11)"
+    faces:
+      - {key: kr_hullpn, role: wall, kind: tile, size: [512, 512], cut: {module: [256, 256]}, mat: bright_metal, glow: none, lay: opaque, colour: Alloy bone,
+         what: "the deck wall's inner face: big bone-white alloy hull panels, inlaid seams, weathered", where: "kr_hull_wall, kr_terrace_rail"}
+      - {key: kr_hullms, role: wall, kind: tile, size: [512, 512], cut: {module: [256, 256]}, mat: bright_metal, glow: none, lay: opaque, colour: '#a9b38c',
+         what: "kr_hullpn's panels with moss climbing from the foot (the wall's lower third)", where: "kr_hull_wall's lower third"}
+      - {key: kr_hulltr, role: trim, kind: trim, size: [512, 128], cut: structural, mat: bright_metal, glow: none, lay: opaque, colour: '#cfc6b2',
+         what: "the hull wall's plinth and cornice band: alloy mouldings", where: "kr_hull_wall plinth and cornice, kr_terrace_rail"}
+      - {key: kr_hullrb, role: special, kind: tile, size: [256, 512], cut: structural, mat: bright_metal, glow: none, lay: opaque, colour: '#e2dbc9',
+         what: "a hull rib: a long bone-white alloy strut with a seam down its middle", where: "kr_hull_wall_rib"}
+      - {key: kr_hedgewl, role: special, kind: tile, size: [256, 256], cut: organic, mat: foliage, glow: none, lay: cutout, colour: Deep leaf,
+         what: "clipped hedge leaves, its top edge cut by alpha into a leafy fringe; laid once up a side", where: "kr_hedge_wall's sides"}
+      - {key: kr_hedgetp, role: special, kind: tile, size: [256, 256], cut: organic, mat: foliage, glow: none, lay: opaque, colour: '#3c6e40',
+         what: "the clipped top of a hedge seen from above", where: "kr_hedge_wall's top"}
+      - {key: kr_hedgebr, role: special, kind: tile, size: [256, 256], cut: organic, mat: foliage, glow: none, lay: cutout, colour: '#6e5a3a',
+         what: "a thin brown sparse hedge, branches showing, top edge cut by alpha (the breakable one)", where: "kr_hedge_wall_thin"}
+      - {key: kr_railblk, role: special, kind: tile, size: [64, 64], cut: organic, mat: painted, glow: none, lay: cutout, colour: '#000000',
+         what: "nothing: fully transparent (lane P's invisible collision plane between balusters; `kr_railblock` is 12 bytes, a face name holds ten)", where: "kr_terrace_rail's blockers"}
+      - {key: kr_skypn, role: special, kind: tile, size: [512, 512], cut: {module: [512, 512]}, mat: painted, glow: none, lay: opaque, colour: Vault blue,
+         what: "a sky panel seen from below, the vault's colour with its seam at the edges (matches kr_sky_seams)", where: "kr_fall_panel's underside"}
+      - {key: kr_skybrk, role: special, kind: tile, size: [256, 256], cut: organic, mat: bright_metal, glow: none, lay: opaque, colour: '#2a2f38',
+         what: "the panel's torn skin: honeycomb backing, the dark outside", where: "kr_fall_panel's broken edge and backing"}
+
+  rind_ground:
+    name: The Rind's ground keys (lane D's request, 2026-12-05 19:00)
+    board: t01_rime_alloy
+    prefix: kr_rg
+    wave: 1
+    kit: false
+    used: "kr_rind.blv's floor faces drawn as terrain (maps/rind/atmosphere.yml `ground`): each key selects one layer of art/terrain/INDEX.md \"The Rind's ground\"; never laid on a wall, never seen as a face (the placeholder carries the layer's mean colour for Studio and the bake)"
+    faces:
+      - {key: kr_rgice, role: floor, kind: tile, size: [256, 256], cut: organic, mat: glass, glow: none, lay: opaque, colour: '#8198a6',
+         what: "the Rind's blue ice ground (terrain layer `ice`, kr_rindice)", where: "kr_rind.blv floors: the Limb's shelves, the Drift, round the blisters"}
+      - {key: kr_rgcrust, role: floor, kind: tile, size: [256, 256], cut: organic, mat: earth, glow: none, lay: opaque, colour: '#b3bfcf',
+         what: "the Rind's snow crust (terrain layer `snow_crust`, kr_crust)", where: "kr_rind.blv floors: the Dock's and courts' snow, the mast field"}
+      - {key: kr_rgplate, role: floor, kind: tile, size: [256, 256], cut: {module: [256, 256]}, mat: bright_metal, glow: none, lay: opaque, colour: '#979491',
+         what: "bare hull plate (terrain layer `hull_plate`, kr_hullplate)", where: "kr_rind.blv floors: the cleared way, bare plate"}
+      - {key: kr_rgtrack, role: floor, kind: tile, size: [256, 256], cut: {module: [256, 256]}, mat: bright_metal, glow: none, lay: opaque, colour: '#4b4a48',
+         what: "the heated track: hull plate darker, no ice (terrain layer `heated_track`)", where: "kr_rind.blv floors: the heated track of rind_v2"}
+
+# Faces drawn by the liquid renderer: no art, a row of art/liquids_kore.yml each.
+liquids:
+  - {key: kr_honey, kind: tar, colour: '#d4881e', where: "D05's honey channels and the Royal cell's ring (shallow, slows the party to half speed; lit by the room)"}
+  - {key: kr_sap, kind: lava, colour: '#e8a83a', where: "D06's Sap cistern: glowing amber sap, self-lit, not swum (added 2026-12-05, wave 2)"}
+  - {key: kr_coolant, kind: lava, colour: '#40d6de', where: "D03's coolant channels and moat (hurts); a cold cyan self-lit look"}
+  - {key: kr_water, kind: water, colour: '#1e4a46', where: "clear see-through water, faces only (lane D: D04's Lily tank, D09's cisterns, kr_p0's pool)"}
+  - {key: kr_dwater, kind: water, colour: '#1e4642', where: "the decks' shallow water, opaque, terrain and faces (lane O)"}

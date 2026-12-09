@@ -8,6 +8,12 @@ The contributed armour ladder's helms and boots (route meshy, `source: armour_co
 2026-12-01) need no Codex master: the contributor's originals are already HD three-quarter paintings on a transparent
 background. `armour` writes each one's design_painting.png and 00_three_quarter.png (the original trimmed, centred on
 a square transparent canvas with a 9 % margin), the Smart Topology input; `request` then works as for the seven.
+The second delivery's accessories (`source: accessories_contrib`, D-247 Q8) the same way: `armour` without designs
+covers its gauntlets and cloaks too; given a Blender design (rings, Wakazashi, Nunchakas) it writes only the
+design_painting.png the paint brief takes (xitem.py's own `reference` keys a magenta background, not an alpha).
+Cloaks whose first Smart Topology came out as a hollow turban ring: `cloak <design>...` writes a CODEX_BRIEF.md for a
+Codex master of the folded cloak seen from above as a solid stack (`xitem.py codex`), then `request --v2 <design>...`
+writes <design>_st_v2.json from it (design_overrides.yml `meshy_job` points stand_meshy.py at the new job).
 Usage: python3 -I scripts/meshy_masters.py [<design> ...]            (no designs: all seven)
        python3 -I scripts/meshy_masters.py armour [<design> ...]     (no designs: every armour helm and boots)
        python3 -I scripts/meshy_masters.py request [<design> ...]"""
@@ -107,16 +113,44 @@ Save the selected image (copy the file the tool produced, unresized) to `{folder
 """
 
 
-def request(design):
+CLOAK = ('{description}. The cloak lies on flat ground FOLDED into a SOLID, low, wide stack of cloth, like neatly '
+         'folded laundry: the front edge shows the stacked layers of soft folds as in the painting, and the TOP of '
+         'the stack is one continuous, closed, gently rumpled cloth surface with no opening, no hole, no hollow and '
+         'no ring shape; the clasp with its hanging tassels or charms sits on the front of the stack as painted')
+CLOAK_VIEW = ('View: front three-quarter, the folded cloak turned about 30 degrees to image RIGHT (we see its front '
+              'and its LEFT end), the camera clearly ABOVE it, about 35 degrees down, so the closed top of the '
+              'stack is visible, near-orthographic (little perspective). Even soft neutral studio')
+
+
+def cloak(design):
+    """A Codex master for a cloak whose first Smart Topology (from the contributor's front painting) came out as a
+    hollow turban ring: the same folded cloak seen from above as a solid stack. The original copy is kept as
+    00_three_quarter_original.png."""
+    entry = json.load(open(os.path.join(HERE, 'designs.json')))[design]
+    folder = os.path.join(HERE, 'meshy', design, 'references_hd')
+    first = os.path.join(folder, '00_three_quarter.png')
+    if os.path.exists(first) and not os.path.exists(os.path.join(folder, '00_three_quarter_original.png')):
+        os.replace(first, os.path.join(folder, '00_three_quarter_original.png'))
+    view = BRIEF[BRIEF.index('View: front'):BRIEF.index('light: no dramatic')]
+    brief = BRIEF.replace(view, CLOAK_VIEW + ' ').format(
+        title=entry['title'], folder=os.path.relpath(folder, REPO),
+        identity=CLOAK.format(description=entry['identity']))
+    with open(os.path.join(folder, 'CODEX_BRIEF.md'), 'w') as handle:
+        handle.write(brief)
+    print(os.path.relpath(folder, REPO))
+
+
+def request(design, revision=1):
     folder = os.path.join(HERE, 'meshy', design, 'references_hd')
     image = Image.open(os.path.join(folder, '00_three_quarter.png')).convert('RGBA')
     image.putalpha(image.split()[3].point(lambda value: 255 if value >= 100 else 0))
-    image.save(os.path.join(folder, '00_three_quarter_meshy.png'))
-    body = {'image_url': f'@file:{design}/references_hd/00_three_quarter_meshy.png', 'ai_model': 'meshy-t2',
+    suffix = '' if revision == 1 else f'_v{revision}'
+    image.save(os.path.join(folder, f'00_three_quarter_meshy{suffix}.png'))
+    body = {'image_url': f'@file:{design}/references_hd/00_three_quarter_meshy{suffix}.png', 'ai_model': 'meshy-t2',
             'model_type': 'smart-topology', 'target_polycount': 3000, 'should_texture': False,
             'target_formats': ['glb']}
     os.makedirs(os.path.join(HERE, 'meshy', 'requests'), exist_ok=True)
-    path = os.path.join(HERE, 'meshy', 'requests', f'{design}_st_v1.json')
+    path = os.path.join(HERE, 'meshy', 'requests', f'{design}_st_v{revision}.json')
     with open(path, 'w') as handle:
         json.dump(body, handle, indent=1)
     print(os.path.relpath(path, REPO))
@@ -132,13 +166,15 @@ def armour(design):
     canvas = Image.new('RGBA', (side, side))
     canvas.alpha_composite(original, ((side - original.width) // 2, (side - original.height) // 2))
     canvas.save(os.path.join(folder, 'design_painting.png'))
-    canvas.save(os.path.join(folder, '00_three_quarter.png'))
+    if entry['route'] == 'meshy':
+        canvas.save(os.path.join(folder, '00_three_quarter.png'))
     print(os.path.relpath(folder, REPO), canvas.size)
 
 
 def armour_designs():
     classification = json.load(open(os.path.join(HERE, 'classification.json')))
-    return [d for d, e in classification.items() if e.get('source') == 'armour_contrib' and e['route'] == 'meshy']
+    return [d for d, e in classification.items()
+            if e.get('source') in ('armour_contrib', 'accessories_contrib') and e['route'] == 'meshy']
 
 
 def main():
@@ -146,9 +182,14 @@ def main():
         for design in sys.argv[2:] or armour_designs():
             armour(design)
         return
+    if sys.argv[1:2] == ['cloak']:
+        for design in sys.argv[2:]:
+            cloak(design)
+        return
     if sys.argv[1:2] == ['request']:
-        for design in sys.argv[2:] or list(DESIGNS):
-            request(design)
+        revision = int(sys.argv[2][3:]) if sys.argv[2:3] and sys.argv[2].startswith('--v') else 1
+        for design in [a for a in sys.argv[2:] if not a.startswith('--')] or list(DESIGNS):
+            request(design, revision)
         return
     targets = sys.argv[1:] or list(DESIGNS)
     for design in targets:

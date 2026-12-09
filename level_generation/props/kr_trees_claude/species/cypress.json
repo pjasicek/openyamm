@@ -1,0 +1,146 @@
+{
+ "note": "Kore cypress (Parterre, Lock Approach avenue): an Italian cypress, a narrow dark-green flame widest a third up, sprays climbing steeply round a short trunk; 1,152 tall, ~224 across.",
+ "kind": "conifer",
+ "atlas": "needles_pine",
+ "seed": 5101,
+ "conifer": {
+  "crown_low": 0.03,
+  "whorl_top": 0.95,
+  "whorl_spacing": [
+   0.42,
+   0.26
+  ],
+  "branches_per_whorl": [
+   5,
+   4
+  ],
+  "elevation": [
+   58,
+   72
+  ],
+  "droop": [
+   0.03,
+   0.02
+  ],
+  "tip_lift": 0.0,
+  "reach": 1.05,
+  "trunk_radius": 0.16,
+  "flare": 0.3,
+  "roll": 32,
+  "aspect": 0.62,
+  "main_width": 1.0,
+  "leader": 0.05,
+  "coverage": 0.45,
+  "inner_shade": 0.55,
+  "normal_up": 0.5,
+  "spray": {
+   "u": [
+    0.2,
+    0.9
+   ],
+   "yaw": [
+    15,
+    45
+   ],
+   "pitch": [
+    25,
+    50
+   ],
+   "length": [
+    0.3,
+    0.5
+   ],
+   "roll": 55,
+   "scale": 1.2
+  },
+  "seg_main": [
+   2,
+   1,
+   1
+  ],
+  "seg_spray": [
+   2,
+   1,
+   1
+  ],
+  "cone_ao": {
+   "floor": 0.45,
+   "power": 1.4,
+   "low": 0.72
+  },
+  "shell": {
+   "inset": 0.4,
+   "dark": 0.25,
+   "z1": 0.88
+  }
+ },
+ "leaves": {
+  "cells": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "target_srgb": [
+   86,
+   122,
+   20
+  ],
+  "sun": {
+   "value": 0.07,
+   "sat": 0.08,
+   "lo": 0.45,
+   "hi": 0.85
+  },
+  "floor": 0.17
+ },
+ "bark": {
+  "target_srgb": [
+   100,
+   78,
+   58
+  ],
+  "tile": 1.2,
+  "occlusion_floor": 0.5
+ },
+ "lod": {
+  "triangles": [
+   3000,
+   1300,
+   500
+  ],
+  "grow": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.06,
+    1.18
+   ],
+   [
+    1.2,
+    1.6
+   ]
+  ],
+  "tone": [
+   1.0,
+   0.8,
+   0.765
+  ]
+ },
+ "impostor_tone": [
+  1.03,
+  1.03,
+  1.03
+ ],
+ "transparent_bounces": 64,
+ "occlusion": {
+  "floor": 0.14,
+  "range": 0.86,
+  "power": 1.25
+ },
+ "translucency": 0.09,
+ "sprite": "cypress.png",
+ "height_units": 1152
+}

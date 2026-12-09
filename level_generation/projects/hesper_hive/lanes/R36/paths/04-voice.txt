@@ -1,0 +1,13 @@
+game/CMakeLists.txt	whole
+game/app/GameApplication.cpp	whole (its last hunks)
+game/app/GameApplication.h	whole
+game/app/GameSession.cpp	whole
+game/events/EventRuntime.cpp	whole
+game/events/EventRuntime.h	whole
+game/gameplay/GameplayScreenRuntime.cpp	whole (its last hunks)
+game/gameplay/GameplayScreenRuntime.h	whole
+game/gameplay/VoiceLineQueue.cpp	whole
+game/gameplay/VoiceLineQueue.h	whole
+tests/CMakeLists.txt	whole
+tests/VoiceLineQueueTests.cpp	whole
+tools/l10n.py	whole

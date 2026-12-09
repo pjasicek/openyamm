@@ -1,0 +1,366 @@
+{
+ "head": "fc4eef1cd04353085da7af5c2340b5159f1b0fa6",
+ "head_tree": "f907ab8f34a1552be3a7b8549b571846eb0314c9",
+ "final_tree": "69b844115ac217d9edf6ec761246c88181c32489",
+ "pointer_pending": true,
+ "commits": [
+  {
+   "n": 1,
+   "key": "engine",
+   "title": "Engine fixes from Xeen's fifth pin archive: walkers round decorations and wall fixtures, water reflections by height, the HUD item under the pointer, a world's house rules; MAW's free saves and Spirit Lash",
+   "tree": "59df958fb7654cf37b1e7dad09e1fd0cdab1b4ab",
+   "parent_tree": "f907ab8f34a1552be3a7b8549b571846eb0314c9",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/01-engine.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/01-engine.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/01-engine.txt",
+   "paths": 45,
+   "plus": 2093,
+   "minus": 197,
+   "binary": 0,
+   "bytes": 4573052,
+   "largest": [
+    1047465,
+    "game/indoor/IndoorWorldRuntime.cpp"
+   ],
+   "hunk_files": [
+    "game/app/GameApplication.cpp",
+    "game/indoor/IndoorWorldRuntime.cpp",
+    "game/scenario/ScenarioRunner.cpp"
+   ],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 2,
+   "key": "coop",
+   "title": "Co-op: monsters hold their target, the quest pouch no longer doubles, MM9 guests talk and train, broken walls and hidden faces reach guests, guests' recovery and solo HUD",
+   "tree": "82c3afce8253329c1078d2554fa2f858ed0b5d11",
+   "parent_tree": "59df958fb7654cf37b1e7dad09e1fd0cdab1b4ab",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/02-coop.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/02-coop.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/02-coop.txt",
+   "paths": 69,
+   "plus": 4572,
+   "minus": 240,
+   "binary": 0,
+   "bytes": 6021786,
+   "largest": [
+    1051872,
+    "game/indoor/IndoorWorldRuntime.cpp"
+   ],
+   "hunk_files": [
+    "game/app/GameApplication.cpp",
+    "game/gameplay/GameplayScreenRuntime.cpp"
+   ],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 3,
+   "key": "maw-mm9",
+   "title": "MAW: MM9's artifact, relic and set weapons get MAW damage and keep their own effects",
+   "tree": "c90ebab12a0eb70185f2360dd1a9f8c92b92e30f",
+   "parent_tree": "82c3afce8253329c1078d2554fa2f858ed0b5d11",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/03-maw-mm9.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/03-maw-mm9.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/03-maw-mm9.txt",
+   "paths": 9,
+   "plus": 293,
+   "minus": 33,
+   "binary": 0,
+   "bytes": 304058,
+   "largest": [
+    138020,
+    "game/rules/maw/MawItemRules.cpp"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 4,
+   "key": "voice",
+   "title": "evt.PlayVoiceLine: spoken lines with subtitles, one at a time; on-leave events know the destination",
+   "tree": "0f3eb104070e75bb90be57f56dbf2174a94ee7db",
+   "parent_tree": "c90ebab12a0eb70185f2360dd1a9f8c92b92e30f",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/04-voice.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/04-voice.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/04-voice.txt",
+   "paths": 13,
+   "plus": 464,
+   "minus": 9,
+   "binary": 0,
+   "bytes": 1863390,
+   "largest": [
+    800696,
+    "game/app/GameApplication.cpp"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 5,
+   "key": "mm6",
+   "title": "MM6 MMMerge supplements: Castle Alamos asks for its password again; Silver Helm Outpost's and the Temple of the Moon's map variables",
+   "tree": "96b287b171c4e127aa92da663a62f755711d3e64",
+   "parent_tree": "0f3eb104070e75bb90be57f56dbf2174a94ee7db",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/05-mm6.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/05-mm6.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/05-mm6.txt",
+   "paths": 5,
+   "plus": 52,
+   "minus": 9,
+   "binary": 0,
+   "bytes": 445883,
+   "largest": [
+    441561,
+    "tests/ScriptedMapRegressionTests.cpp"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 6,
+   "key": "studio",
+   "title": "Map Studio: covered contact faces of solid blocks are not built, door leaves inside their frames, Yes/No question buttons, bridge kerb ends, buttress fronts, scatter clear of clicked decorations",
+   "tree": "af4ed0966dcd7772d48c172186776bcf2a4fb2d3",
+   "parent_tree": "96b287b171c4e127aa92da663a62f755711d3e64",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/06-studio.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/06-studio.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/06-studio.txt",
+   "paths": 23,
+   "plus": 1968,
+   "minus": 118,
+   "binary": 0,
+   "bytes": 4580398,
+   "largest": [
+    1145403,
+    "openyamm-studio/core/IndoorLowering.cpp"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 7,
+   "key": "mm9-hall",
+   "title": "MM9 Training Hall: the pole room's beams push the party into the water",
+   "tree": "ead7d60c543a15e086615bbc24c8798655e7249d",
+   "parent_tree": "af4ed0966dcd7772d48c172186776bcf2a4fb2d3",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/07-mm9-hall.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/07-mm9-hall.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/07-mm9-hall.txt",
+   "paths": 6,
+   "plus": 47,
+   "minus": 12,
+   "binary": 1,
+   "bytes": 3021847,
+   "largest": [
+    2680664,
+    "assets_dev/worlds/mm9/maps/traininghall.lighting"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 8,
+   "key": "engine-tex",
+   "title": "Engine model textures: the current cooks of five keys the MM6-MM8 decorations share with Xeen's mermaid and Hesper's fire props",
+   "tree": "5badf8fcdece0b2186225ad034ba4fcf4e22f838",
+   "parent_tree": "ead7d60c543a15e086615bbc24c8798655e7249d",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/08-engine-tex.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/08-engine-tex.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/08-engine-tex.txt",
+   "paths": 8,
+   "plus": 0,
+   "minus": 0,
+   "binary": 8,
+   "bytes": 1778942,
+   "largest": [
+    345933,
+    "assets_dev/engine/models/textures/f92796dcfce66cfdbc538e3f4d4ba8e0.oytex"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 9,
+   "key": "xeen-tools",
+   "title": "Xeen tools: door, face, stair, prompt, click, cliff and town-fit checks in regressions.sh; the mermaid and bronze Gorgon projects; texture classes of the doors",
+   "tree": "8d0fe29aa0fb3368cc8d51cd04bd2a0d626ec207",
+   "parent_tree": "5badf8fcdece0b2186225ad034ba4fcf4e22f838",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/09-xeen-tools.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/09-xeen-tools.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/09-xeen-tools.txt",
+   "paths": 97,
+   "plus": 4683,
+   "minus": 306,
+   "binary": 0,
+   "bytes": 4137088,
+   "largest": [
+    479746,
+    "assets_dev/engine/models/texture_classes.yml"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 10,
+   "key": "xeen-world",
+   "title": "Xeen: a player's fifth pin archive (F78-F86): every outdoor map and 59 dungeons rebuilt, single doors on town houses, the mermaid statue, bronze Gorgons, mirrors that say their state",
+   "tree": "17db8e8dc35ffabbf8a6f7bf39563bb0104965d7",
+   "parent_tree": "8d0fe29aa0fb3368cc8d51cd04bd2a0d626ec207",
+   "patch": null,
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/10-xeen-world.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/10-xeen-world.txt",
+   "paths": 415,
+   "plus": 11420,
+   "minus": 9820,
+   "binary": 208,
+   "bytes": 491558645,
+   "largest": [
+    31598321,
+    "assets_dev/worlds/xeen/maps/xeen_d1.lighting"
+   ],
+   "hunk_files": [],
+   "check": "add list (git --literal-pathspecs add --pathspec-from-file)"
+  },
+  {
+   "n": 11,
+   "key": "xeen-docs",
+   "title": "Xeen records: the fifth pin archive's reviews, decisions D-201-D-213, lane notes and briefs",
+   "tree": "97e1240023790e37856b1891124de79b4d4066c4",
+   "parent_tree": "17db8e8dc35ffabbf8a6f7bf39563bb0104965d7",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/11-xeen-docs.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/11-xeen-docs.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/11-xeen-docs.txt",
+   "paths": 184,
+   "plus": 7346,
+   "minus": 1331,
+   "binary": 0,
+   "bytes": 9667599,
+   "largest": [
+    361301,
+    "devdocs/xeen/briefs/d7/L4/rooms.yml"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 12,
+   "key": "hesper-world",
+   "title": "Hesper: the Lantern speaks, D13's balconies closed, D05 with two pyres, braziers out of doorways",
+   "tree": "4cdee368f6b3fbe6796886e8f6eecb018cfef513",
+   "parent_tree": "97e1240023790e37856b1891124de79b4d4066c4",
+   "patch": null,
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/12-hesper-world.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/12-hesper-world.txt",
+   "paths": 121,
+   "plus": 754,
+   "minus": 440,
+   "binary": 87,
+   "bytes": 127493370,
+   "largest": [
+    10484349,
+    "assets_dev/worlds/hesper/maps/hh_d13.lighting"
+   ],
+   "hunk_files": [],
+   "check": "add list (git --literal-pathspecs add --pathspec-from-file)"
+  },
+  {
+   "n": 13,
+   "key": "hesper-project",
+   "title": "Hesper project: lanes VO, DT, BZ and GX, tests/deco_clearance.py, the Lantern's voice sources",
+   "tree": "f265cfef21967f229662d73f3ac2b3027ceff875",
+   "parent_tree": "4cdee368f6b3fbe6796886e8f6eecb018cfef513",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/13-hesper-project.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/13-hesper-project.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/13-hesper-project.txt",
+   "paths": 268,
+   "plus": 34248,
+   "minus": 886,
+   "binary": 0,
+   "bytes": 3814610,
+   "largest": [
+    203469,
+    "level_generation/projects/hesper_hive/tests/campaign_route.yml"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 14,
+   "key": "guides",
+   "title": "Guides: one OpenYAMM Guide for every world, MM6-MM8 monster portraits and arrival views, Hesper's Ancient Gate",
+   "tree": "cff90f1a0d416820f869f453b81ad80705fbdf63",
+   "parent_tree": "f265cfef21967f229662d73f3ac2b3027ceff875",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/14-guides.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/14-guides.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/14-guides.txt",
+   "paths": 30,
+   "plus": 1391,
+   "minus": 95,
+   "binary": 0,
+   "bytes": 593481,
+   "largest": [
+    92454,
+    "tools/xeen_site/build_site.py"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 15,
+   "key": "languages",
+   "title": "Languages for 3.6: templates extracted from the committed tree",
+   "tree": "69b844115ac217d9edf6ec761246c88181c32489",
+   "parent_tree": "cff90f1a0d416820f869f453b81ad80705fbdf63",
+   "patch": "level_generation/projects/hesper_hive/lanes/R36/patches/15-languages.patch",
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/15-languages.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/15-languages.txt",
+   "paths": 4,
+   "plus": 3437,
+   "minus": 3237,
+   "binary": 0,
+   "bytes": 5484523,
+   "largest": [
+    3775365,
+    "assets_dev/languages/templates/engine.pot"
+   ],
+   "hunk_files": [],
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 16,
+   "key": "pointer",
+   "title": "assets_source: the sources for 3.6",
+   "tree": null,
+   "parent_tree": "69b844115ac217d9edf6ec761246c88181c32489",
+   "patch": null,
+   "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/16-pointer.add.txt",
+   "message": "level_generation/projects/hesper_hive/lanes/R36/messages/16-pointer.txt",
+   "paths": 0,
+   "plus": 0,
+   "minus": 0,
+   "binary": 0,
+   "bytes": 0,
+   "largest": [
+    0,
+    ""
+   ],
+   "hunk_files": [],
+   "check": "add list: `git add assets_source` after the submodule commit"
+  }
+ ],
+ "over_95_mib": [],
+ "submodule": {
+  "path": "assets_source",
+  "head": "9d3bd6fa8aa306d7c497a1272e2b68378f165193",
+  "tree": "17eb9e9f98abc37ef423c6b75310e2610abc2da5",
+  "adds": "level_generation/projects/hesper_hive/lanes/R36/paths/00-assets_source.add.txt",
+  "message": "level_generation/projects/hesper_hive/lanes/R36/messages/00-assets_source.txt",
+  "title": "Sources for 3.6: MM6-MM8 decoration GLBs, the ice ground layer, MM7 hkm3elw surface maps",
+  "paths": 23,
+  "bytes": 48972890,
+  "largest": [
+   6608528,
+   "engine/terrain_materials/ice/albedo_height.png"
+  ]
+ }
+}

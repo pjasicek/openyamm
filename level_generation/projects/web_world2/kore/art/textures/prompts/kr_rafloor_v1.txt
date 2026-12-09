@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: Rime Alloy, the inside of an Ancient nursery ship frozen for a thousand years: smooth bone-white and cream ceramic-metal panels with rounded corners and thin inlaid lines, aged with hairline cracks, faint stains and moss in the seams, hoar frost and short icicles in the cold rooms, small cyan signal lights used sparingly, fittings of verdigris bronze.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. an alloy deck floor seen straight from above: exactly a 2 by 2 grid of four equal square grey-cream deck plates with slightly rounded corners, parted by straight recessed seams through the middle and along the edges, worn smooth by a thousand years, a faint scuffed walking sheen, thin white frost in the seams, small pits and a few grey stains. Slightly darker and greyer than the walls. No lights, no text.

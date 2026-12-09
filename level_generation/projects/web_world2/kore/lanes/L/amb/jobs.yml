@@ -1,0 +1,134 @@
+# Written by lanes/L/tools/gen_audio_jobs.py amb --wave 1; edit the briefs there, not this.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 14400  # the tool's guard at list prices (orchestrator, 2026-12-05); the real limit is PLAN.md section 4's ambience split, 4,000 charged credits, held by book.py against SPENDING.md
+defaults:
+  variants: 1
+  formats:
+  - wav_48000
+  - mp3_44100_192
+jobs:
+- id: kr_amb_rind
+  kind: sfx
+  group: Ambience beds
+  title: kr_amb_rind (64400)
+  use: The Rind (lane D)
+  prompt: Thin cold wind moving over a wide field of ice under an open black sky, vast and still. Beneath it a distant,
+    steady low hum of an enormous metal hull deep under the ice; small sharp ticks and creaks of ice in hard cold; once
+    in a while a far, slow groan of metal contracting. Lonely, clean, wide open air. Continuous seamless environment loop.
+    No music, no voices.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  variants: 2
+  sound_id: 64400
+  wave: 1
+- id: kr_amb_firstleaf
+  kind: sfx
+  group: Ambience beds
+  title: kr_amb_firstleaf (64401)
+  use: Firstleaf (lane O)
+  prompt: 'A spring meadow in the morning: a light warm breeze through tall grass and flowers, bees and small insects drifting
+    past, distant running water, leaves stirring. Far away, faint but steady, the snip of garden shears at work. Bright,
+    calm and open. No birds and no birdsong. Continuous seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  variants: 2
+  sound_id: 64401
+  wave: 1
+- id: kr_amb_rime_alloy
+  kind: sfx
+  group: Ambience beds
+  title: kr_amb_rime_alloy (64405)
+  use: D01, D02, D03 (lane D)
+  prompt: 'Inside a sealed alloy hull far from any sun: a steady deep electrical hum, cold coolant trickling behind thick
+    glass, ice creaking in the walls, faint dry electronic ticks and a distant relay click. Clean, cold, quiet and enclosed.
+    Continuous seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  variants: 1
+  sound_id: 64405
+  wave: 1
+- id: kr_amb_glasshouse
+  kind: sfx
+  group: Ambience beds
+  title: kr_amb_glasshouse (64406)
+  use: D04, D07, D09 (lane D)
+  prompt: 'Inside a large hothouse of iron and glass in morning sun: water dripping onto broad leaves, a soft hiss of spray
+    mist, glass panes ticking as they warm, leaves rustling, a faint whirr of insect wings. Humid, close and green. Continuous
+    seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  variants: 1
+  sound_id: 64406
+  wave: 1
+- id: kr_loop_leak
+  kind: sfx
+  group: Placed loops
+  title: kr_loop_leak (64420)
+  use: the eight leaks, the Rind (lane D; the blast is the one-shot kr_leak_blast)
+  prompt: 'A crack in a frozen hull venting warm air: a steady breathy hiss of escaping pressure with a soft rise and fall,
+    fine ice crystals pattering around it. No sharp blasts. Continuous seamless environment loop. No music, no voices.'
+  duration: 8
+  loop: true
+  channels: 1
+  crossfade: 0.6
+  loop_rms_db: -20
+  variants: 1
+  sound_id: 64420
+  wave: 1
+- id: kr_loop_fall_snow
+  kind: sfx
+  group: Placed loops
+  title: kr_loop_fall_snow (64421)
+  use: the Fall, Firstleaf (lane O)
+  prompt: 'A soft column of snow falling steadily out of the sky onto a meadow: a gentle hush with a faint crystalline shimmer,
+    very quiet. Continuous seamless environment loop. No music, no voices.'
+  duration: 8
+  loop: true
+  channels: 1
+  crossfade: 0.6
+  loop_rms_db: -20
+  variants: 1
+  sound_id: 64421
+  wave: 1
+- id: kr_loop_halt
+  kind: sfx
+  group: Placed loops
+  title: kr_loop_halt (64422)
+  use: the fourteen halts (lane O)
+  prompt: 'A small monorail station idling: a low steady electric hum, a soft transformer buzz and now and then a quiet
+    relay click. Continuous seamless environment loop. No music, no voices.'
+  duration: 8
+  loop: true
+  channels: 1
+  crossfade: 0.6
+  loop_rms_db: -20
+  variants: 1
+  sound_id: 64422
+  wave: 1
+- id: kr_loop_bank
+  kind: sfx
+  group: Placed loops
+  title: kr_loop_bank (64423)
+  use: the decanting banks (lane O, beside lane C's rows)
+  prompt: 'A tall machine decanting creatures from tanks: a slow wet mechanical pulse, fluid gurgling through glass tubes,
+    a soft pump breathing in and out. Continuous seamless environment loop. No music, no voices.'
+  duration: 8
+  loop: true
+  channels: 1
+  crossfade: 0.6
+  loop_rms_db: -20
+  variants: 1
+  sound_id: 64423
+  wave: 1

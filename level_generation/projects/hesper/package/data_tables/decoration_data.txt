@@ -1,0 +1,38 @@
+Decoration Data			Descriptor							Comments	Map aliases
+#	InternalName	Hint	Type	Radius	Height	LightRadius	LightRed	LightGreen	LightBlue	SoundId	Flags	SpriteId	Comments	MapAliases
+
+3002	hes_container	container	0	120	129	0	0	0	0	0	0	25002	-
+3003	hes_fuel_tank	fuel tank	0	120	142	0	0	0	0	0	0	25003	-
+3004	hes_gantry_segment	gantry segment	0	150	106	0	0	0	0	0	0	25004	-
+3018	hes_salvage_heap	salvage heap	0	90	63	0	0	0	0	0	0	25018	-
+3019	hes_resin_rib	resin rib	0	60	700	0	0	0	0	0	0	25019	-
+3025	hes_salvage_crane	salvage crane	0	90	966	0	0	0	0	0	0	25025	-
+3026	hes_kreegan_outpost	kreegan outpost	0	380	1600	0	0	0	0	0	0	25026	-
+3028	hes_glass_shards_blue	glass shards blue	0	50	118	0	0	0	0	0	0	25028	-
+3029	hes_glass_boulder_blue	glass boulder blue	0	110	131	0	0	0	0	0	0	25029	-
+3030	hes_relay_post	relay post	0	40	241	0	0	0	0	0	0	25030	-
+3031	hes_baggage_cart	baggage cart	0	80	102	0	0	0	0	0	0	25031	-
+3032	hes_baggage_cart_over	baggage cart over	0	80	86	0	0	0	0	0	0	25032	-
+3035	hes_luggage_pile	luggage pile	0	90	53	0	0	0	0	0	0	25035	-
+3037	hes_fallen_plates	fallen plates	0	0	63	0	0	0	0	0	0	25037	-
+3048	hes_loader_mech	loader mech	0	150	221	0	0	0	0	0	0	25048	-
+3051	hes_crate_clean	crate clean	0	50	57	0	0	0	0	0	0	25051	-
+3060	hes_light_pylon	light pylon	0	30	271	420	116	135	155	0	0	25060	-
+3068	hes_fungus_tree	fungus tree	0	90	420	0	0	0	0	0	0	25068	-
+3069	hes_fungus_tree_b	fungus tree b	0	90	420	0	0	0	0	0	0	25069	-
+3072	hes_fungus_clump	fungus clump	0	0	68	0	0	0	0	0	0	25072	-
+3076	hes_glass_tree	glass tree	0	60	480	0	0	0	0	0	0	25076	-
+3077	hes_wire_thicket	wire thicket	0	90	147	0	0	0	0	0	0	25077	-
+3078	hes_ash_hoodoo	ash hoodoo	0	110	380	0	0	0	0	0	0	25078	-
+3110	hes_vent_glow	vent glow	0	0	109	512	255	140	60	0	0	25110	-
+3128	hes_ore_crates	ore crates	0	120	54	0	0	0	0	0	0	25128	-
+3152	hes_spoil_heap	spoil heap	0	150	186	0	0	0	0	0	0	25152	-
+3178	hes_cable_spool	cable spool	0	160	285	0	0	0	0	0	0	25178	-
+3181	hes_crawler_wreck	crawler wreck	0	0	362	0	0	0	0	0	0	25181	-
+3183	hes_spire_great	spire great	0	300	3000	0	0	0	0	0	0	25183	-
+3184	hes_spire_mid	spire mid	0	200	1600	0	0	0	0	0	0	25184	-
+3185	hes_spire_cluster	spire cluster	0	180	800	0	0	0	0	0	0	25185	-
+3188	hes_hive_mound	hive mound	0	400	605	0	0	0	0	0	0	25188	-
+3189	hes_egg_mound	egg mound	0	0	225	0	0	0	0	0	0	25189	-
+3197	hes_hatchery_tower	hatchery tower	0	0	2600	0	0	0	0	0	0	25197	-
+3198	hes_relay_spire	relay spire	0	0	6266	0	0	0	0	0	0	25198	-

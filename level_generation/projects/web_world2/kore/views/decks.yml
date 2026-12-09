@@ -1,0 +1,1056 @@
+# Kore intended views: the two decks (decision K-34; format views/SPEC.md). Written 2026-12-04 by the deck agent.
+#
+# Firstleaf (kr_firstleaf.odm) and Lastleaf (kr_lastleaf.odm) on the 180-cell grid of K-33: one overhead atlas each
+# and 12 eye-height views each. Cameras are `[cell_x, cell_y, z]`: x east, y south, a cell 512 units; a cell's map
+# units are x = (cell_x - 90) * 512, y = (90 - cell_y) * 512 (make_views.py writes the tours from them). z is the
+# ground height outdoor.yml gives at the camera plus 176, the party's eye. Yaw: 0 east, 90 north, 180 west, 270 south.
+#
+# Every camera was checked against baseline/world/outdoor.yml (revision 3): what `in_frame` names lies inside the
+# 82-degree cone (60 degrees up and down) and within the 158 cells the eye reaches (view_distance 5, K-37), the camera
+# stands on walkable ground (not in water, not on a halt platform, inside the walls), and nothing big that is not
+# named stands between it and what it names. Where a view fixes something the baseline leaves open (an avenue's line,
+# an orchard aisle, a ride, a windbreak row), `built` says so: lane O lays it on that line.
+#
+# The light is the held hour (outdoor.yml `sky`, `lighting`): Firstleaf 08:30, the lamp due east 40 degrees up,
+# baked sun 0.80 and sky 0.83, shadows 1.2 times a thing's height pointing west; Lastleaf 17:00, the lamp due west
+# 30 degrees up, sun 0.63 and sky 0.67, shadows 1.7 times a thing's height pointing east, the Season Lock wall's
+# shade 10.4 cells deep. The lamp's disc is in frame only where a view says so (Firstleaf v10, Lastleaf v2).
+# Creatures are painted only on the two boss grounds of each deck (the White Hart, the Islandback, Old Share, the
+# Sire), as lane C's targets. In paint texts metres are units / 100.
+
+decks:
+  first:
+    - id: first_v0_atlas
+      map: kr_firstleaf.odm
+      deck: first
+      title: Firstleaf from above
+      kind: atlas
+      room: the whole deck
+      light: "Held 08:30: the lamp due east at 40 degrees; every shadow falls west, 1.2 times its height."
+      in_frame: >-
+        The walled square, walls on cells 27.5 and 152.5 (125 cells, 64,000 units), with the twelve zones, the water,
+        the herd road, the monorail loop of seven halts and the sites of outdoor.yml `maps.first`, north up.
+      paint: >-
+        Top-down painted map of Firstleaf, north up, seen straight down with no perspective: a square spring valley
+        640 m a side inside four bone-white hull walls 41 m tall; the east wall, the Season Lock wall, is lower and
+        thicker, with one gate in its middle. Follow the attached layout exactly for every zone, water body and site.
+        West: a flagstone terrace shelf on the west wall. North-west: nursery rows of saplings and three white
+        glasshouses. North: meadows, and a river falling from an aqueduct in the north wall and winding south-east
+        across the valley into a broad shallow lake in the south-east, with a glass-domed aviary on a low bluff at its
+        east shore. North-east: blossom orchards in a strict pink and white grid round three tall comb spires. Middle:
+        a round green hill with one colossal tree. South: a square hedge maze of rings and spokes; in the south-west a
+        white frozen circle. A thin monorail loops through seven small halts. Morning light from the east, shadows
+        falling west. The same painted-map finish as the attached atlas painting.
+      built: >-
+        The whole of lane O's Firstleaf from outdoor.yml: terrain (valley 1,024 to 1,408, the hill to 2,560, the
+        terrace shelf at 2,816, land 32 under the walls' top behind them), eight ground layers, kr_hull_wall and kr_lock_wall
+        modules (about 84), the structures (glasshouses, spires, the dome, the Tree, the aqueduct, seven halts, the
+        maze's hedges), 684 trees, water at 992. Judged against `oymap render --view plan` and the minimap.
+      checks:
+        - "four walls closing a square, the Season Lock gate in the middle of the east wall"
+        - "the Sluice from the north wall to the Lilymere in the south-east"
+        - "the hill and the Tree in the middle, the maze in the south, the frost circle in the south-west"
+        - "the orchard grid round three spires in the north-east, the glasshouses in the north-west"
+        - "a monorail loop through seven halts"
+      refs: [m02_atlas_firstleaf]
+
+    - id: first_v1_arrival
+      map: kr_firstleaf.odm
+      deck: first
+      title: "The arrival: the Arrival Terrace"
+      kind: landmark
+      room: Arrival Terrace
+      camera:
+        at: [30, 79, 2992]          # the arrival point (outdoor.yml `arrivals`), on the terrace at 2,816
+        yaw: 350
+        pitch: -8
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, ahead and just above the frame: the valley is lit from the
+        front and its shadows fall toward the camera. Pale blue vault with faint panel seams; petals falling.
+      in_frame: >-
+        The arrival on the Arrival Terrace (2,816), 1,792 over the valley. Near: alloy flagstones and moss, the
+        balustrade 4.5 cells ahead; the Terrace halt's canopy (34, 83) cut by the right edge. Below: the ramp, 4 cells
+        wide, down to the West Lawns (1,024 to 1,152, clover, meadow, broadleaf trees); the Sluice crossing left of
+        centre (36 cells); the First Tree 60 cells ahead and 15 degrees left (trunk 2,048 across and 4,096 tall on a
+        hill to 2,560, crown to 6,400 over the hilltop); River Meads and willows right of centre (65 cells); the
+        Parterre's hedges at the right edge (67 cells). The Season Lock wall is 122 cells off, past the 76 the eye
+        reaches: haze, and the horizon ring's painted ribs.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly down. It stands
+        on a flagstone terrace 18 m above the floor of a vast walled valley, against its west wall, looking east.
+        Foreground: worn bone-white alloy flagstones with moss, a low rounded balustrade 23 m ahead; at the right edge
+        the curved canopy of a small rail halt. Below: a ramp runs down to open clover lawns with a few broadleaf
+        trees; a shallow river winds across the valley. Left of centre, 300 m away, one colossal tree on a round green
+        hill: a trunk 20 m thick and 41 m tall and a vast crown rising 64 m over the hilltop. Right, far off:
+        willow-lined meadows and the dark lines of a hedge maze. Beyond, the valley dissolves into pale haze, and
+        above the haze colossal pale hull ribs rise into a luminous blue vault with a faint grid of panel seams. The
+        lamp is above the frame, straight ahead: soft morning light from in front, shadows toward the camera. Petals
+        drift.
+      built: >-
+        Terrain: the terrace shelf at 2,816, 4.5 cells deep with the balustrade close in front of the arrival (lane O's
+        change O4), its ramp's head north of this frame (cells 74 to 78); the valley at 1,024 to 1,152; the First Tree's hill to
+        2,560 at radius 10.5. Ground layers flagstones, moss, clover, meadow. Structures kr_terrace_rail, kr_halt
+        (Terrace halt), kr_first_tree_trunk; decoration kr_first_tree_crown; kr_tree_broadleaf on the lawns; the
+        Sluice as water at 992, 3 cells wide. Sky kr_first_morning with kr_sky_seams and kr_ring_ribs; weather ash
+        kr_petals; view_distance 5 (K-37).
+      checks:
+        - "the terrace and its balustrade in the foreground, 18 m over the valley"
+        - "the First Tree on its hill left of centre, clear at 60 cells"
+        - "the Sluice crossing the lawns below"
+        - "haze and painted ribs where the far wall stands; no lamp in frame, light from ahead"
+      refs: [f01_terrace, s02_sky_firstleaf]
+
+    - id: first_v2_terrace_from_lawns
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Arrival Terrace and the west wall from the West Lawns
+      kind: landmark
+      room: West Lawns
+      camera:
+        at: [50, 84, 1264]          # West Lawns at 1,088
+        yaw: 172
+        pitch: 5
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, behind the camera: the west wall faces it and is evenly lit,
+        shadows fall away from the camera toward the wall.
+      in_frame: >-
+        The West Lawns at 1,088 (clover, meadow, two broadleaf trees); the monorail beam on pylons 768 tall crossing
+        between the camera and the wall; 16 to 22 cells off the Arrival Terrace, a shelf 1,792 high and 4.5 cells deep
+        along the wall from cell 68.5 to 90, with its balustrade, the ramp down its face, the Terrace halt (34, 83) on
+        its edge, the lift door from the Lock (30, 78) and the beacon lamp (29, 79) against the wall; the west hull
+        wall 22.5 cells off, 4,096 over the valley (top at 5,120), a rib every eight cells, moss on its lower third,
+        across the whole frame.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly up, standing on
+        an open clover lawn and looking west at the wall that closes the garden. Foreground: short clover and meadow
+        flowers, two broadleaf trees. A thin monorail beam on slender white pylons 8 m tall crosses the view. Middle
+        distance, 85 to 110 m away: a broad flagstone shelf 18 m up the foot of the wall, 36 m deep and 110 m long,
+        edged by a rounded white balustrade; a ramp 20 m wide slants down its face to the lawn; on the shelf a small
+        rail halt with a canopy, a low lift house with a door against the wall, and a lamp on a post. Behind it the
+        hull wall fills the width of the frame: smooth bone-white ceramic-metal panels 41 m tall, a shallow rib every
+        40 m, moss and lichen on the lower third, its top meeting the luminous vault where pale ribs rise. Morning light
+        from behind the camera lights the wall evenly. Petals drift.
+      built: >-
+        Structures kr_hull_wall (with `_rib`) on x 27.5, kr_terrace_rail (with the lift door's frame), kr_halt;
+        decorations kr_beacon_lamp, kr_rail_pylon, kr_rail_beam, kr_tree_broadleaf (keep the line from the camera to
+        the terrace clear). Terrain: the shelf at 2,816 and its ramp, the lawn at 1,088; land 32 under the wall's top behind
+        it, never seen. Ground layers clover, meadow, flagstones, moss; clover and meadow plant families.
+      checks:
+        - "the west wall across the frame, lit, with ribs and moss low on it"
+        - "the terrace shelf 18 m up, its balustrade and ramp"
+        - "the lift door and the beacon lamp on the terrace"
+        - "the monorail beam on pylons crossing the lawn"
+        - "no land seen over the wall's top"
+      refs: [f01_terrace, p03_station]
+
+    - id: first_v3_glasshouse
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Nursery Rows and the Glasshouse
+      kind: landmark
+      room: Nursery Rows
+      camera:
+        at: [42, 55, 1392]          # Nursery Rows at 1,216, rising north to 1,408
+        yaw: 85
+        pitch: 2
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, to the camera's right: light from the right, shadows falling
+        left (west).
+      in_frame: >-
+        Sapling rows two cells apart and hedgerows on moss and loam; D04's glasshouse, the largest of three, 15 cells
+        ahead a little right (45, 40); the two small glasshouses (3,072 by 1,536) round (37.5, 35), 20 cells off to
+        the left, one clear and one fogged inside (F-1's tell); the Glasshouse halt (47, 45) 11 cells off right with
+        Cradle 2 (48, 47) and type bed 1 (49, 45) at 10 to 12 cells; the north wall 27.5 cells off behind them, the
+        ground rising to 1,408 at its foot.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing between rows of
+        young saplings and looking north across a plant nursery. Foreground: straight rows of knee-to-shoulder-high
+        saplings 10 m apart on dark loam and moss, low clipped hedgerows between blocks, the rows a little overgrown.
+        80 m ahead, slightly right: a large propagation glasshouse of white iron ribs and clear glass with a vaulted
+        roof and an arched door. Left, 100 m away: two smaller glasshouses, 31 m long and 15 m wide; one is clear, the
+        other fogged white inside with dark shapes pressed to its panes. Right, 55 m away: a small rail halt with a
+        canopy, and beside it a round planting bed with a folded bronze arm and a small white lamp, and a second bed
+        with a brass plate. Behind everything the white hull wall rises 41 m, the ground climbing gently to its foot.
+        Morning light from the right.
+      built: >-
+        Structures kr_glasshouse_l (D04's, with its door mesh), two kr_glasshouse_s with 18 kr_glasshouse_pane (30
+        hit points, kr_fault_tag on the glass), kr_halt, kr_hull_wall. Decorations kr_cradle_* (Cradle 2),
+        kr_typebed_* with kr_typebed_plate (type bed 1); trees kr_tree_sapling in rows two cells apart (85);
+        kr_hedge_wall hedgerows (48). Ground layers loam and moss; the density mask keeps the rows' walks bare.
+      checks:
+        - "the large glasshouse ahead with its door, two smaller houses left, one fogged"
+        - "sapling rows running away from the camera"
+        - "the Glasshouse halt with a Cradle and a type bed at the right"
+        - "the north wall behind, the ground rising to it"
+      refs: [f01_terrace, t02_glasshouse, p01_cradle]
+
+    - id: first_v4_aqueduct
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Sluice's fall from the aqueduct
+      kind: landmark
+      room: North meads and the aqueduct
+      camera:
+        at: [74, 47, 1392]          # North meads at 1,216
+        yaw: 100
+        pitch: 4
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, to the right and behind: the north wall lit at a slant, the
+        fall's spray catching the light.
+      in_frame: >-
+        Flower meadow and river gravel at 1,216, rising to 1,408 at the wall; the Sluice's first stretch (3 cells wide,
+        shallow) leaving toward the left edge; 18 cells ahead the aqueduct's mouth in the north wall 1,536 up and the
+        water falling 1,536 into spray at its foot (68.5, 29; mist volume 1,500 square, 900 high); the aqueduct's arch
+        and walk along the wall's foot, the cracked pier (72.5, 30) just right of centre; the north wall 4,096 tall
+        (top 5,120) across the frame.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a flower
+        meadow and looking north at the hull wall. Foreground: meadow grass with white and yellow flowers and patches of
+        pale river gravel, the ground rising gently ahead. A shallow river 15 m wide runs from the fall toward the left
+        edge. 90 m ahead: the white hull wall, 41 m tall, across the whole frame; 15 m up it a square mouth pours a
+        ribbon of water straight down into a pool wrapped in low white spray. Along the wall's foot runs an aqueduct of
+        pale ceramic arches carrying a walkway; one pier just right of centre is cracked and leaning. Moss and lichen
+        on the lower wall, ivy on the arches. Above the wall pale ribs rise into the luminous vault with its faint grid
+        of panel seams. Morning light from the right, slanting across the wall. Petals drift.
+      built: >-
+        Structures kr_aqueduct (arch and walk), kr_aqueduct_pier (400 hit points, kr_fault_tag on the panel;
+        kr_aqueduct_fallen after), kr_hull_wall `_aqueduct` at cell 68.5; Studio `waterfall` (drop 1,536); the Sluice
+        as water at 992, 3 cells wide; mist volume `foot of the fall`. Terrain rising from 1,216 to 1,408; ground
+        layers meadow and gravel; meadow flower families. Decanting bank 2 (71, 35) stands near this line: a lane C
+        row, not painted.
+      checks:
+        - "the waterfall from a mouth in the north wall, spray at its foot"
+        - "the aqueduct's arches along the wall, one pier cracked"
+        - "the river leaving toward the left"
+        - "the wall across the frame, ribs and vault above"
+      refs: [f02_river_meads, s02_sky_firstleaf]
+
+    - id: first_v5_apiary
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Blossom Orchards and the Apiary
+      kind: landmark
+      room: Blossom Orchards
+      camera:
+        at: [128, 60, 1392]         # Blossom Orchards at 1,216, in an aisle of the grid
+        yaw: 90
+        pitch: 4
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, to the right: the right side of every tree and spire lit,
+        shadows falling left across the aisle.
+      in_frame: >-
+        An aisle of the orchard's 2.5-cell grid running north on x 128; blossom trees both sides; hung hives on boughs
+        512 over the ground, the first 4 cells ahead; at the aisle's end, 17.5 cells off, the Apiary's three comb
+        spires 3,584 tall round (128, 42.5), the middle one with D05's door; the north wall 32.5 cells off, its top
+        lower in the frame than the spires'.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a straight
+        aisle of an old orchard and looking north along it. Both sides: rows of blossom trees 13 m apart, pink and
+        white, petals carpeting the grass; the grid is strict but feral, a few trees fallen out of line. From some
+        boughs 5 m up hang pale papery hive pods. At the end of the aisle, 90 m away, three tall comb spires stand in a
+        clearing: tapering bone-white ceramic towers 36 m tall built of hexagonal cells, honey-gold at the seams, the
+        middle one with an arched door at its foot. Behind them the white hull wall, its top lower than the spires',
+        and the vault above with faint panel seams and pale ribs. Morning light from the right, shadows falling left
+        across the aisle. Petals drift.
+      built: >-
+        Trees kr_tree_blossom on a 2.5-cell grid whose aisles run north and south, one aisle on x 128 ending at the
+        spires (241 in the zone; rows broken round the Apiary). Structures kr_apiary_spire (three, the middle with
+        D05's door) and kr_wax_cap (six, 80 hit points); kr_hull_wall. Lane C's eight Hung Hive rows hang on boughs
+        512 up (fixtures). Ground layer petal carpet over meadow; weather kr_petals.
+      checks:
+        - "a straight orchard aisle leading the eye north"
+        - "three comb spires at the aisle's end, the middle one with a door"
+        - "hive pods hanging from boughs"
+        - "the wall's top lower than the spires"
+      refs: [f04_apiary, t04_comb]
+
+    - id: first_v6_tree_halt
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Tree halt and the First Tree
+      kind: landmark
+      room: The First Tree
+      camera:
+        at: [84.5, 92, 1232]        # meadow at 1,056 on the Sluice's north bank
+        yaw: 68
+        pitch: 10
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, to the right: the trunk's right side lit, the halt's canopy
+        throwing its shadow left.
+      in_frame: >-
+        Meadow on the Sluice's north bank; Cradle 3 (88.5, 87) 6.4 cells ahead right; the Tree halt (87.5, 85) 7.6
+        cells ahead, a platform 1,536 by 1,024 with canopy, signal lamp and handcar, the monorail beam leaving it on
+        pylons 768 tall; behind, the hill rising from 1,280 to 2,560 and the First Tree 19.5 cells off: trunk 2,048
+        across and 4,096 tall, crown to 6,400 over the hilltop filling the top of the frame. The canopy hides the
+        trunk's foot and Heartwood's door (first_v7).
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted 10 degrees up, standing
+        in a riverside meadow and looking north-north-east at a colossal tree. Right foreground, 33 m away: a round
+        planting bed of bone-white ceramic with a folded verdigris bronze arm and a small white lamp. Ahead, 40 m away:
+        a small rail halt, a flagstone platform 15 m long under a curved white canopy, with a cyan signal lamp and a
+        bronze handcar; a thin rail beam leaves it on slender pylons 8 m tall. Behind the halt a green hill rises, and
+        on its top, 100 m away, stands the First Tree: a trunk 20 m thick and 41 m tall, grey-green bark streaked with
+        moss, roots spreading over the hill, and a vast crown of spring leaves and white blossom rising 64 m over the
+        hilltop and filling the top of the frame. Pale ribs and vault behind. Morning light from the right. Petals
+        drift.
+      built: >-
+        Structures kr_halt (Tree halt) and kr_first_tree_trunk; decorations kr_first_tree_crown, kr_handcar,
+        kr_signal_lamp, kr_rail_pylon, kr_rail_beam, kr_cradle_* (Cradle 3, kr_cradle_empty until planted). Terrain:
+        the hill to 2,560 at radius 10.5 round (90, 73.5), the meadow at 1,056; ground layers meadow and moss; meadow
+        families, reeds on the bank.
+      checks:
+        - "a Cradle in the right foreground"
+        - "the halt with canopy, signal lamp and handcar, the rail leaving it on pylons"
+        - "the First Tree on its hill behind, its crown filling the top of the frame"
+        - "the tree far thicker and taller than the halt"
+      refs: [f02_river_meads, p03_station, p01_cradle]
+
+    - id: first_v7_heartwood_door
+      map: kr_firstleaf.odm
+      deck: first
+      title: "Heartwood's door: the foot of the First Tree"
+      kind: landmark
+      room: The First Tree
+      camera:
+        at: [93, 86.5, 1328]        # the hill's foot at 1,152
+        yaw: 104
+        pitch: 18                   # a look up at the Tree
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, to the right: the trunk's east side lit, the door between the
+        roots in half shade.
+      in_frame: >-
+        The hill's slope from 1,152 at the camera to 2,560 at the top, 13.5 cells off (radius 10.5): moss, roots and
+        meadow; Heartwood's door between two roots on the trunk's south face (90, 75.3), 11.6 cells off and above the
+        eye; the sap tap beside it; the trunk, 2,048 across and 4,096 tall; the crown from 6,656 to 8,960 across the
+        top of the frame.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted up 18 degrees, standing
+        at the foot of a round grassy hill and looking north up at a colossal tree. Foreground: flower meadow and moss
+        climbing the slope; long roots as thick as a person break the turf and run down toward the camera. Upper
+        middle, 60 m away and above the camera: the base of the trunk, 20 m thick, grey-green bark with moss and
+        lichen; between two huge roots a tall pointed doorway framed in pale ceramic and verdigris bronze, dark inside,
+        and a small bronze tap beside it. The trunk rises 41 m and spreads into a vast crown of fresh leaves and white
+        blossom that fills the top of the frame. Morning light from the right: the right side of the trunk bright, the
+        doorway in half shade. A few petals in the air.
+      built: >-
+        Structure kr_first_tree_trunk (trunk and roots; Heartwood's door mesh facing south); decoration
+        kr_first_tree_crown (no collision; a walk-through structure if wave 0's crown check fails); kr_sap_tap beside
+        the door. Terrain: the hill round (90, 73.5), 2,560 at the top, radius 10.5. Ground layers moss and meadow.
+        Lane C's treants stand rooted round the hill in play; none is painted.
+      checks:
+        - "the door between two roots, above the eye, facing the camera"
+        - "the trunk 20 m thick in the middle of the frame"
+        - "the crown across the top of the frame"
+        - "roots running down the slope toward the camera"
+      refs: [d06_heartwood, f02_river_meads]
+
+    - id: first_v8_white_hart
+      map: kr_firstleaf.odm
+      deck: first
+      title: "The White Hart's ground: River Meads"
+      kind: landmark
+      room: River Meads
+      camera:
+        at: [72, 112, 1232]         # River Meads at 1,056
+        yaw: 28
+        pitch: 3
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, to the right of the view: the stag and the willows lit from the
+        right, shadows falling left.
+      in_frame: >-
+        River Meads at 1,056; the herd road coming in from the left and running right through the White Hart's square
+        (8 by 8 cells, flat within 32, no tree within 1,024 of the road) round (83, 104.5), its west edge 10 cells
+        ahead; the White Hart on it, 13 cells off (80 x 260); the river pool (92.5, 98.5) behind it with reeds and
+        willows on the banks; the monorail beam crossing the far meadow; the Tree halt (87.5, 85) at 31 cells and the
+        First Tree at 43 cells, left, its crown cut by the left edge.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a riverside
+        meadow and looking north-east across a broad flat clearing. Foreground: flower meadow with blue and pink
+        spikes. A pale trodden herd road enters from the left and runs off to the right. 55 m ahead begins a flat open
+        square of short grass, 41 m across, with no tree on it; on it stands a great white stag, 2.6 m tall, wide pale
+        antlers hung with blossom, alert and facing the camera. Behind it a still river pool with reeds, and drooping
+        willows on its banks. Far off, a thin rail beam on pylons crosses the meadows; left, a small rail halt, and
+        beyond it the colossal First Tree on its hill, its crown cut by the left edge. Vault and pale ribs above.
+        Morning light from the right, shadows to the left. Petals drift.
+      built: >-
+        Terrain: River Meads at 1,024 to 1,088; the square round (83, 104.5) flat within 32; the herd road as a gravel
+        strip on outdoor.yml's line. Water: the river pool (radius 1,024) at 992; reeds. Trees kr_tree_willow on the
+        banks, none within 2 cells of the road. Meadow families with cell 6 (blue and pink spikes). Lane C's White Hart
+        (12209, 80 x 260) is the target for its body.
+      checks:
+        - "a flat treeless square with the herd road through it"
+        - "the White Hart standing on it"
+        - "willows on the river's banks behind"
+        - "the First Tree far off at the left"
+      refs: [f02_river_meads, b02_spring_stock]
+
+    - id: first_v9_lilymere
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Lilymere, the Islandback and the Aviary
+      kind: landmark
+      room: The Lilymere
+      camera:
+        at: [108.5, 125, 1264]      # the west shore, built land 1,088 (lane O, 2026-12-05), 4 cells from the water
+        yaw: 2
+        pitch: 2
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, straight ahead and just above the frame: the lake glares, the
+        dome and its bluff are backlit, the Season Lock wall beyond is in its own shadow.
+      in_frame: >-
+        The west shore (mud bank at 1,024), reeds; the Lilymere (water 992 over a bed of 896 to 960, shallow
+        everywhere) 30 cells across; the Islandback (123.5, 131.5) 16 cells off, right of centre (480 x 700), a
+        canister on its shell; ahead, 31 cells off, the Aviary bluff at 1,792 with the sealed dome 5,120 across and
+        3,840 high round (145, 123.5); left, 27 cells off on the north shore, the Lakeside halt (130.5, 109) with
+        Cradle 6 and type bed 4; behind the dome, the Season Lock wall (top 4,096) at 44 cells.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing on the muddy
+        west shore of a broad shallow lake and looking east across it. Foreground: reeds, lily pads and mud bank; calm
+        shallow water. Right of centre, 80 m out in the lake: a giant turtle the size of a small hill, 10 m across and
+        7 m tall, its domed shell grown over with moss and reeds and a young tree, a bone-white canister fixed on top;
+        it grazes with its head low. Straight ahead across the water, 160 m away: a low mossy bluff 8 m above the lake
+        carrying a sealed dome of white iron ribs and fogged glass, 51 m across and 38 m high. Left, on the north
+        shore 140 m away: a small rail halt with a canopy and two round planting beds. Beyond the dome, a lower and
+        thicker hull wall in its own shadow. Morning light from ahead and above: glare on the water, the dome rimmed
+        with light.
+      built: >-
+        Water: the Lilymere polygon at 992 (radius 6,080 for lane C's leash); reeds. Terrain: the bluff at 1,792, the
+        shore at 1,024. Structures kr_aviary_dome (sealed, K-5), kr_halt, kr_lock_wall. Decorations kr_cradle_*,
+        kr_typebed_* (bed 4 shows `_empty` until D07 exists), kr_canister on the Islandback; kr_tree_broadleaf on the
+        shore (48); the Lilymere mist volume. Lane C's Islandback (12299, 480 x 700) is the target for its body.
+      checks:
+        - "the lake wide and shallow from the west shore"
+        - "the Islandback in the water with a canister on its shell"
+        - "the glass dome on its bluff across the lake"
+        - "the Lakeside halt and its beds on the left shore"
+        - "the Season Lock wall behind the dome, in shadow"
+      refs: [f05_lilymere, d07_aviary, b02_spring_stock]
+
+    - id: first_v10_season_lock
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Season Lock and the lamp
+      kind: landmark
+      room: Lock Approach
+      camera:
+        at: [135, 90, 1200]         # Lock Approach at 1,024
+        yaw: 0
+        pitch: 15
+      light: >-
+        Held 08:30. The lamp is in frame: a small hard white-gold disc 2.4 degrees across, due east 40 degrees up,
+        straight above the gate on its thin bright rail. The wall's face is in its own shadow, the shade at its foot
+        3,660 (7 cells) deep; the avenue is in sun, shadows falling toward the camera.
+      in_frame: >-
+        The Lock Approach at 1,024, flagstones and clover; an avenue of cypresses on y 90 leading to the gate; the Lock
+        halt (147, 87.5) 12 cells off, left, with Cradle 5 (146, 89.5); the Season Lock wall 17.5 cells ahead, 3,072
+        tall (top 4,096), lower and thicker than the hull walls; the gate, 4 cells wide and 2,048 tall, shut, in its
+        middle at (152.5, 90); the Lock stream leaving through the sluice right of the gate; the lamp above.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted up 15 degrees, standing
+        at the head of a paved avenue and looking east at a massive dividing wall. An avenue of tall narrow cypresses
+        leads straight to it over flagstones and clover. 90 m away: the Season Lock wall, 31 m tall and very thick,
+        bone-white ceramic with verdigris fittings, its whole face in cool shadow; in its middle a shut gate 20 m wide
+        and 20 m tall of heavy bronze leaves; right of it a shallow stream runs out through a low sluice arch. Left of
+        the avenue, 60 m off: a small rail halt with a canopy and a round planting bed beside it. Above the wall the
+        lamp: a small hard white-gold disc on a thin bright rail, the one bright point in a pale blue vault with faint
+        panel seams and pale ribs. Shadows fall toward the camera.
+      built: >-
+        Structures kr_lock_wall and kr_lock_gate (door faces hidden by an event after Spring's Almanac), kr_halt;
+        trees kr_tree_cypress as an avenue on y 90 toward the gate (29); decorations kr_cradle_* (Cradle 5); the Lock
+        stream (2 cells wide, 992) through the sluice. Ground layers flagstones and clover. Sky kr_first_morning with
+        `sun_direction` due east 40 degrees, the bake's lamp the same, so the shade is 7 cells deep.
+      checks:
+        - "the lamp disc in frame straight above the gate"
+        - "the gate shut in the middle of the lower, thicker wall"
+        - "the wall's face in shadow, the avenue in sun"
+        - "the Lock halt and its Cradle left of the avenue"
+        - "the stream leaving through the sluice"
+      refs: [f06_season_lock, s02_sky_firstleaf]
+
+    - id: first_v11_parterre
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Parterre's south spoke
+      kind: landmark
+      room: The Parterre
+      camera:
+        at: [73.5, 138.5, 1264]     # the maze at 1,088, at the south spoke's mouth
+        yaw: 90
+        pitch: 4
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, to the right: the right-hand hedge shades about half the walk,
+        its shadow 460 long.
+      in_frame: >-
+        The south spoke of the maze (9,216 across round (73.5, 130.5)): a gravel walk 768 wide between hedges 384 tall,
+        running 8 cells to the middle with its dew basin and chest; ring walks crossing it; cypresses over the hedges;
+        far off over the right-hand hedge tops the First Tree's crown at 67 cells.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing in the mouth of
+        a hedge maze and looking north along a straight gravel walk. Both sides: clipped dark-green hedges 3.8 m tall,
+        just over head height; the walk between them is 7.7 m wide, with gaps where curving ring walks cross it. The
+        walk runs 40 m to the maze's centre: a small round court with a bone-white stone basin of dew and a low
+        bronze-bound chest beside it. A few tall narrow cypresses rise above the hedges. Far away, above the right-hand
+        hedge tops, the crown of a colossal tree on the horizon. Pale blue vault with faint panel seams above. Morning
+        light from the right; the right-hand hedge shades half the walk. Petals on the gravel. One stretch of hedge
+        along a ring has brown leaves.
+      built: >-
+        Structures kr_hedge_wall (about 160: four rings and four spokes, the maze 9,216 across round (73.5, 130.5),
+        kept at its size by K-33) and kr_hedge_wall_thin (12, brown, 120 hit points, kr_fault_tag on a stake);
+        decorations kr_dew_basin and kr_canister at the middle; trees kr_tree_cypress (40). Terrain flat at 1,088;
+        ground layer gravel on the walks.
+      checks:
+        - "a straight walk between hedges taller than the eye"
+        - "the maze's middle with a basin and a chest at the walk's end"
+        - "ring walks crossing the spoke"
+        - "the First Tree's crown far off over the right-hand hedges"
+      refs: [f07_parterre]
+
+    - id: first_v12_the_fall
+      map: kr_firstleaf.odm
+      deck: first
+      title: The Fall
+      kind: landmark
+      room: The Fall
+      camera:
+        at: [52, 128, 1296]         # lawn, built land 1,120 (lane O, 2026-12-05), 3.5 cells outside the frost circle
+        yaw: 208
+        pitch: 8
+      light: >-
+        Held 08:30. The lamp is due east 40 degrees up, behind the camera: the snow column and the frost lit from the
+        front, shadows falling away from the camera.
+      in_frame: >-
+        Lawn at 1,024 turning to frost grass 3.7 cells ahead at the edge of the frozen circle (radius 7 cells round
+        (42.5, 133)); at its middle, 10.7 cells off, the ice block with the canister inside, a lit seam and meltwater
+        (F-3's tell); the column of falling snow over the circle, rising out of the top of the frame toward the broken
+        sky panel; behind, the west wall (24.5 cells) and the south wall meeting in the deck's corner, 4,096 tall.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted up 8 degrees, standing
+        on a green spring lawn and looking south-west at a frozen place. Foreground: grass giving way to white frost
+        grass and a thin crust of snow, the edge sharp and clean. 55 m away, in the middle of a frozen circle 72 m
+        across: a block of clear blue ice the size of a cart with a bone-white canister inside it, a lit seam in the ice
+        and meltwater at its foot. From high above, a narrow column of falling snow descends straight onto the circle,
+        cold and grey against the warm vault, and rises out of the top of the frame. Behind, 125 to 175 m away, two
+        white hull walls 41 m tall meet in a corner, frost on their foot. Morning light from behind the camera; the
+        snow column is lit; everything outside the circle is green spring.
+      built: >-
+        Terrain flat at 1,024; ground layer frost in a circle of radius 7 cells round (42.5, 133); frost grass (plant
+        cell 10). Structure kr_ice_block (150 hit points, kr_fault_tag tied) over kr_canister; decoration
+        kr_snow_column under kr_fall_panel (lane P; dropped if P11 fails); mist volume `the Fall's cold air`;
+        kr_hull_wall on x 27.5 and y 152.5.
+      checks:
+        - "a sharp line where green lawn turns to frost"
+        - "the ice block with a canister inside at the circle's middle"
+        - "the column of snow falling onto the circle"
+        - "two hull walls meeting in the corner behind"
+      refs: [f03_the_fall]
+
+  last:
+    - id: last_v0_atlas
+      map: kr_lastleaf.odm
+      deck: last
+      title: Lastleaf from above
+      kind: atlas
+      room: the whole deck
+      light: "Held 17:00: the lamp due west at 30 degrees; every shadow points east, 1.7 times its height."
+      in_frame: >-
+        The walled square, walls on cells 27.5 and 152.5 (125 cells, 64,000 units), with the eight zones, the water,
+        the swath, the monorail loop of seven halts and the sites of outdoor.yml `maps.last`, north up.
+      paint: >-
+        Top-down painted map of Lastleaf, north up, seen straight down with no perspective: a square autumn valley 640 m
+        a side inside four bone-white hull walls 41 m tall; the west wall, the Season Lock wall, is lower and thicker,
+        with one gate in its middle and a slender square tower against it north of the gate. Follow the attached layout
+        exactly for every zone, water body and site. North-west: five lotus paddies stepping down inside willow-lined
+        dikes. North: a bare ploughed fallow; north-east a ring of seven round silos on a tiled plinth. Middle: wide
+        gold grain fields crossed by six windbreak rows of poplars, and a mown swath 20 m wide running east from the
+        gate to a great harvesting machine. East: steaming compost mounds. South-east: a yard of parking bays with dead
+        machines. South: a dense red and gold forest with straight rides, a round clearing ringed by trunks, a pond
+        and a long grassy mound on its north edge. A monorail loops through seven halts. Late light from the west,
+        shadows pointing east.
+      built: >-
+        The whole of lane O's Lastleaf from outdoor.yml: terrain (fields 1,056 to 1,120, paddy steps 1,152 down to 896,
+        the Midden's mounds to 1,792, the plinth at 1,280, land 32 under the walls' top behind them), eight ground layers, wall
+        modules with the stern's loading doors, the structures (the Combine, seven silos, the tower, seven halts, the
+        Byre's yard), 1,482 trees, water. Judged against `oymap render --view plan` and the minimap.
+      checks:
+        - "the gate in the middle of the west wall and the tower north of it"
+        - "the swath from the gate to the Combine"
+        - "paddies, fallow, silo ring, Midden, yard and forest where the layout has them"
+        - "a monorail loop through seven halts"
+        - "shadows pointing east"
+      refs: [m03_atlas_lastleaf]
+
+    - id: last_v1_arrival
+      map: kr_lastleaf.odm
+      deck: last
+      title: "The arrival: out of the Season Lock"
+      kind: landmark
+      room: Lock Forecourt
+      camera:
+        at: [34, 92.5, 1200]        # 2.5 cells east of the arrival at the Lock halt, off its platform; forecourt 1,024
+        yaw: 0
+        pitch: 0
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, behind the camera and hidden by the Season Lock wall: the
+        forecourt lies in the wall's shade, 10.4 cells deep; the plain beyond is lit gold, every shadow on it pointing
+        east, away from the camera, 1.7 times its height. Amber vault; leaves falling.
+      in_frame: >-
+        The forecourt's flagstones and orchard grass in shade at 1,024; the shade's straight edge 4 cells ahead; then
+        the Gold Fields (1,056 to 1,120), grain 128 tall on both sides of the mown swath (4 cells wide) running straight
+        east; poplar windbreak rows across the fields with long shadows; at the swath's far end, 59 cells off, the
+        Combine (6,144 long, 3,072 wide, 3,584 tall), hazy; the Russetwood's first trees at the right edge.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing on flagstones in
+        deep shade just out of a great gate and looking east over a sunlit autumn plain. Foreground: worn flagstones and
+        dry orchard grass in cool blue-grey shadow; 20 m ahead the shadow ends in a straight line across the ground.
+        Beyond it: wide fields of standing gold grain, waist high, just below the eye, with a mown stubble swath 20 m
+        wide running straight away from the camera. Rows of tall narrow poplars cross the fields as windbreaks, their
+        long shadows stretching away. At the swath's far end, 300 m off in light haze, a huge harvesting machine of
+        bone-white ceramic and verdigris bronze, 36 m tall. At the right edge, the first red and gold trees of a
+        forest. Above, an amber vault with faint panel seams and pale ribs. Low gold light from behind the camera.
+        Leaves drift.
+      built: >-
+        Ground layers flagstones and dry grass in the forecourt, stubble in the swath and under the grain; grain cards
+        128 tall by the density mask, none in the swath; kr_tree_poplar windbreak rows (107 in six rows); kr_combine at
+        the swath's east end. The shade line is the bake's: the Season Lock wall (3,072) under the lamp at 30 degrees
+        throws 5,320. Sky kr_last_afternoon; weather ash kr_leaves; the evening mist layer at 1,056.
+      checks:
+        - "the camera in shade, the shadow's edge straight across the ground ahead"
+        - "the swath running straight east between grain fields"
+        - "windbreak rows with long shadows pointing away"
+        - "the Combine hazy at the swath's end"
+        - "no lamp in frame"
+      refs: [l01_gold_fields, s03_sky_lastleaf]
+
+    - id: last_v2_season_lock
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Season Lock wall, the Sun Rail tower and the lamp
+      kind: landmark
+      room: Lock Forecourt
+      camera:
+        at: [46, 88.5, 1264]        # on the swath at 1,088, in sun
+        yaw: 160
+        pitch: 10
+      light: >-
+        Held 17:00. The lamp is in frame: a hard white-gold disc 2.4 degrees across, due west 30 degrees up, just above
+        the wall and a little right of the gate, on its thin bright rail. The wall and the forecourt are in its shade;
+        the camera stands in sun with its shadow pointing back.
+      in_frame: >-
+        Stubble and grain at 1,088 in the foreground; the forecourt at 1,024 in shade from 9 cells ahead, with orchard
+        trees; the Lock halt (31.5, 92.5) and the beacon lamp (30.5, 93.5) at the left edge; the Season Lock wall 18.6
+        cells off, 3,072 tall (top 4,096), the gate (27.5, 90), 4 cells wide and 2,048 tall, left of centre; the Sun
+        Rail tower (27.5, 68.5), 1,792 square, against the wall right of centre at 27 cells, its door at the foot,
+        rising past the wall's top to 8,160; the lamp above the wall.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted up 10 degrees, standing
+        in a sunlit stubble swath and looking back west at a massive dividing wall with the low sun above it.
+        Foreground: gold stubble and standing grain in warm light. 45 m ahead the ground falls into the wall's long
+        blue shadow: a flagstone forecourt with a few autumn orchard trees, and at the left a small rail halt and a lamp
+        on a post. The wall, 95 m away, 31 m tall and very thick, bone-white ceramic dark in its own shade; left of
+        centre a great shut bronze gate 20 m wide. Right of centre a slender square tower 18 m wide stands against the
+        wall with a door at its foot and climbs far above the wall's top, 71 m. Just above the wall, right of the
+        gate, the lamp: a small hard white-gold disc on a thin bright rail, in an amber vault with faint panel seams.
+        Leaves drift.
+      built: >-
+        Structures kr_lock_wall and kr_lock_gate (the Lastleaf face of Firstleaf's model), kr_sun_rail_tower with D13's
+        door (sealed until three Almanacs), kr_halt; decorations kr_beacon_lamp; trees kr_tree_orchard_autumn in the
+        forecourt. Ground layers stubble, flagstones, dry grass; grain cards. Sky kr_last_afternoon with
+        `sun_direction` due west 30 degrees, the bake's lamp the same, so the shade is 10.4 cells deep.
+      checks:
+        - "the lamp disc in frame just above the wall"
+        - "the gate shut in the wall, left of centre"
+        - "the tower against the wall, rising far past its top"
+        - "the forecourt in shade, the camera's ground in sun"
+      refs: [l05_sun_rail_tower, s03_sky_lastleaf]
+
+    - id: last_v3_sunken_terraces
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Sunken Terraces
+      kind: landmark
+      room: Sunken Terraces
+      camera:
+        at: [62, 61, 1328]          # the top dike at 1,152
+        yaw: 150
+        pitch: -3
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, ahead-left and just above the frame: the paddies glare gold,
+        the dikes and willows are backlit, shadows fall back toward the camera's right.
+      in_frame: >-
+        The top dike at 1,152; Cradle 9 (55.5, 61) and type bed 3 (53.5, 61) 6.5 to 8.5 cells off at the left, the
+        Terraces halt (54.5, 59) beyond them; five paddies stepping down from 1,152 to 896 inside dikes with willows,
+        lotus on the water; the cisterns' stair mouth in the third dike (49.5, 47), 19 cells off right of centre
+        (D09's door); mist over the paddies (5,000 square, 350 high); the north wall 38 cells off in gold light; the
+        Season Lock wall's shaded north end at 38 cells, left.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted slightly down, standing
+        on a high grassy dike and looking west-north-west down over a staircase of flooded paddies. Left foreground, 35
+        to 45 m away: two round bone-white planting beds, one with a small brass plate, and beyond them a small rail
+        halt with a canopy. Below: five rectangular paddies stepping down like a broad shallow stair, each about half a
+        metre lower than the last, their still water covered in lotus leaves, divided by straight earth dikes lined
+        with willows. In the third dike, right of centre and 95 m away, a dark square stair mouth framed in pale
+        ceramic leads underground. Thin evening mist lies on the water. Far behind, the white hull wall stands in gold
+        light. Low gold light from ahead-left: the water glares, the willows are backlit. Amber vault with panel seams
+        above. Leaves drift.
+      built: >-
+        Terrain: five paddy steps from 1,152 to 896 (the paddies polygon; five pools of radius 2,432) with dikes
+        between; water per step; ground layer mud on the beds and dikes; reeds (plant cells 8, 9);
+        kr_tree_willow_autumn on the dikes (60). Structure kr_stair_mouth in the third dike (D09); kr_halt;
+        kr_cradle_* and kr_typebed_* with its plate. The paddies' mist volume.
+      checks:
+        - "paddies stepping down like a stair of still water with lotus"
+        - "willow-lined dikes between them"
+        - "the stair mouth in the third dike"
+        - "the Terraces halt with a Cradle and a type bed at the left"
+      refs: [l04_sunken_terraces, d09_sunken_terraces]
+
+    - id: last_v4_granary
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Granary from the Fallow
+      kind: landmark
+      room: The Granary
+      camera:
+        at: [106, 44, 1264]         # the Fallow at 1,088
+        yaw: 354
+        pitch: 3
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, behind the camera: the silos and the stern wall fully lit gold,
+        long shadows pointing away, east.
+      in_frame: >-
+        The Fallow at 1,088: ploughed ridges 32 high and stubble, a bare tree; the Granary halt (121, 47) 15 cells
+        ahead with Cradle 11 (122, 49); behind it the tiled plinth at 1,280 and the seven silos (1,536 across, 4,096
+        tall) in a ring 16 cells across round (128, 42.5), 14 to 30 cells off, one with D08's door; two silos cracked
+        round (134, 38.5) with seed trickling (L-3's tell); right, 45 cells off, the Midden's steaming mounds; the stern
+        wall lit at 49 cells.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing on a bare
+        ploughed field and looking east at a ring of tall silos. Foreground: long straight furrows of dark earth and
+        pale stubble, one leafless grey tree. 75 m ahead: a small rail halt with a canopy and a round planting bed.
+        Behind it, on a low tiled plinth: seven round silos of bone-white ceramic, each 15 m wide and 41 m tall with
+        domed caps and verdigris bands, standing in a ring 82 m across; one has a tall door at its foot; down two of
+        them a vertical crack spills a thin stream of golden seed. Right, far off: low dark compost mounds trailing
+        white steam. Behind everything, the far hull wall glows in full gold light. Low warm light from behind the
+        camera, long shadows stretching away. Leaves drift.
+      built: >-
+        Terrain: the Fallow flat at 1,088, ground layer furrow (ridges 32 high); the plinth at 1,280 with flagstones
+        and seed drift, its ring kept at 16 cells by K-33. Structures kr_silo (seven, one with D08's door),
+        kr_silo_cracked (two, 400 hit points, kr_fault_tag), kr_halt; kr_cradle_* (Cradle 11); kr_tree_bare (40);
+        the Midden's mounds and steam volumes; kr_hull_wall `_door` on the stern.
+      checks:
+        - "seven silos in a ring on a plinth, one with a door"
+        - "two silos with seed trickling from a crack"
+        - "ploughed fallow in the foreground"
+        - "the Midden's steam and the lit stern wall to the right"
+      refs: [l03_granary, d08_granary]
+
+    - id: last_v5_combine_halt
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Combine halt and the Combine
+      kind: landmark
+      room: Gold Fields
+      camera:
+        at: [78, 85, 1264]          # in the swath at 1,088
+        yaw: 15
+        pitch: 4
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, behind the camera: the Combine's reel and the halt fully lit,
+        shadows running east, away from the camera, 1.7 times their height.
+      in_frame: >-
+        The swath (stubble, 4 cells wide) at 1,088 and standing grain on both sides; the Combine 14.5 cells ahead, right
+        of centre: its reel end facing the swath with D12's door (92.5, 85), its body 6,144 long, 3,072 wide and 3,584
+        tall going away east; left, the Combine halt (87.5, 78) 12 cells off with Cradle 10 (88.5, 80) beside it, its
+        rail leaving north-east on pylons; the Granary's silos 65 cells off in haze.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a mown
+        stubble swath between fields of standing gold grain and looking east-north-east. Ahead and right, 75 m away: a
+        colossal harvesting machine stopped at the end of the swath, 36 m tall and 61 m long, bone-white ceramic with
+        rounded edges and verdigris bronze, its huge reel of curved bronze blades facing the camera, a tall door set in
+        the middle of the reel. Left, 60 m away: a small rail halt with a curved canopy, a cyan signal lamp and a
+        handcar; beside it a round planting bed with a folded bronze arm and a lamp. A thin rail beam on slender pylons
+        leaves the halt and runs away over the grain toward a ring of silos far off in the haze. Low warm light from
+        behind the camera, long shadows stretching away. Amber vault and pale ribs above. Leaves drift.
+      built: >-
+        Structures kr_combine (at most 2,000 faces in two or three meshes, D12's door in the reel at the swath's end)
+        and kr_halt; decorations kr_handcar, kr_signal_lamp, kr_rail_pylon, kr_rail_beam, kr_cradle_* (Cradle 10);
+        ground layer stubble in the swath, grain cards outside it. The side hatch (kr_combine_hatch) is on the far
+        flank, out of frame.
+      checks:
+        - "the Combine's reel facing the swath with a door in it"
+        - "the halt with handcar and signal lamp, a Cradle beside it"
+        - "the rail leaving on pylons over the grain"
+        - "grain below the eye, stubble in the swath"
+      refs: [l01_gold_fields, d12_threshing_hall, p03_station]
+
+    - id: last_v6_gold_fields
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Gold Fields, the Regard's ground
+      kind: landmark
+      room: Gold Fields
+      camera:
+        at: [68, 80, 1264]          # standing grain at 1,088
+        yaw: 270
+        pitch: 2
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, to the right of the view: the grain lit from the right, every
+        shadow pointing left (east), 1.7 times its height; the windbreak row's shadow lies across the grain as a dark
+        band.
+      in_frame: >-
+        Standing grain 128 tall over the Gold Fields (1,056 to 1,120), the eye 48 above its ears; sensor post 5 (78,
+        104.5) left of centre and post 6 (59, 102) right of centre, 24 to 27 cells off, each in a bare stubble lane 3
+        cells wide; a windbreak row of poplars across the middle distance; the Russetwood's north edge 35 cells off;
+        at its edge the Byre's mound right of centre (43 cells) and the Russetwood halt left of centre (43 cells); the
+        south wall's top in haze over the trees at 72 cells.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a field of
+        standing gold grain and looking south across it. The grain is waist high, just below the eye: a wide sea of
+        gold ears. Left and right of centre, 120 to 140 m away, two slim white sensor posts with a single cyan eye
+        each, each standing in a bare strip of stubble 15 m wide that cuts across the grain. In the middle distance a
+        straight row of tall narrow poplars crosses the field, its shadow a long dark band on the grain. Far off, 180 m
+        away, the edge of a dense red and gold forest; at its edge, right of centre, a long low grassy mound with a
+        sealed gate, and left of centre a small rail halt. Above the trees, in haze, the top of a white hull wall. Low
+        warm light from the right, every shadow pointing left. Amber vault and pale ribs. Leaves drift.
+      built: >-
+        Grain cards 128 tall over the Gold Fields by the density mask, none in the lanes, the swath or the bays;
+        ground layer stubble; Tiller lanes 3 cells wide as bare strips (their line is lane W's); lane C's sensor post
+        rows p5 and p6 (fixtures, kr_fault_tag tied); one kr_tree_poplar windbreak row east to west across this view
+        (one of the Regard's 14 shade discs); the maples tree62c and tree63b at the wood's edge; the Byre's mound with
+        kr_byre_gate; kr_halt.
+      checks:
+        - "grain below the eye across the whole foreground"
+        - "two sensor posts in bare lanes"
+        - "a poplar windbreak row with a long shadow"
+        - "the forest's edge with the Byre's mound and a halt"
+      refs: [l06_tillers, l01_gold_fields]
+
+    - id: last_v7_midden
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Midden and the Rot's hatch
+      kind: landmark
+      room: The Midden
+      camera:
+        at: [131, 78, 1328]         # the Midden's low west edge at 1,152
+        yaw: 5
+        pitch: 4
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, behind the camera: the stern wall ahead faces it and is the
+        best-lit wall on the deck; the mounds lit on their west faces, shadows running east.
+      in_frame: >-
+        The Midden at 1,152 with compost mounds to 1,792; the Rot's hatch (142.5, 75.5) 12 cells ahead, a little left;
+        steam vents (mist volumes 1,800 square, 1,200 high) right of centre round (145, 80.5); the crust plates round
+        (145, 85) at the right, breathing (L-2's tell); leachate pools; giant caps 768 to 1,536 tall; Cradle 12 (136,
+        73) at the left edge; the stern wall (x 152.5) 21.5 cells off, 4,096 tall, with a sealed loading door 3 cells
+        wide.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing at the foot of a
+        field of steaming compost mounds and looking east. Foreground: dark wet compost and mud, a small black glossy
+        pool. Ahead: rounded mounds of dark brown compost up to 6 m high, white steam rising slowly from vents; a few
+        giant pale mushrooms 8 to 15 m tall stand among them. 60 m ahead, a little left, a round bone-white ceramic
+        hatch rimmed with verdigris bronze is set into the side of the nearest mound, shut. On the right a patch of
+        cracked crust on the compost heaves and leaks steam. At the left edge, a round planting bed. Behind it all,
+        110 m away, the far hull wall, 41 m tall, glows warm gold in full light, with one huge sealed loading door.
+        Low warm light from behind the camera. Amber vault above. Leaves drift.
+      built: >-
+        Terrain: mounds to 1,792 over the Midden at 1,152, ground layer compost; the leachate pools as tar at 1,152.
+        Structures kr_rot_hatch (D10) and kr_crust_plate (six, 100 hit points, kr_fault_tag on stakes); decorations
+        kr_midden_vent with the three steam volumes, kr_giant_cap (20), kr_cradle_* (Cradle 12); kr_hull_wall `_door`
+        on the stern.
+      checks:
+        - "the round hatch in the nearest mound"
+        - "steam rising from vents among the mounds"
+        - "a crust that heaves and steams at the right"
+        - "the stern wall lit gold behind, with a loading door"
+      refs: [l07_midden, d10_rot]
+
+    - id: last_v8_old_share
+      map: kr_lastleaf.odm
+      deck: last
+      title: "Old Share's floor: the Tiller Yard"
+      kind: landmark
+      room: Tiller Yard
+      camera:
+        at: [135.5, 128, 1200]      # the Yard's west edge at 1,024, 2 cells from the clear floor
+        yaw: 0
+        pitch: 6
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, behind the camera: the yard and the stern wall fully lit, the
+        machines' shadows long and pointing east, toward the wall.
+      in_frame: >-
+        The yard's alloy plate at 1,024; Old Share's clear floor, 10 by 8 cells (5,120 by 4,096) round (142.5, 128),
+        from 2 cells ahead; Old Share in its middle, 7 cells off (380 x 520), dormant; four fuel cells round the floor;
+        parking bays 2 cells wide in rows to the north and south, the north row (left) with six parked Tillers, dead
+        hulks (512 by 768, 448 tall) in the others; the stern wall 17 cells ahead, 4,096 tall, with a sealed loading
+        door.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing at the edge of a
+        wide yard of worn alloy plate and looking east toward the hull wall. Ahead lies a clear open floor 51 m across,
+        marked with faded lines. In its middle, 35 m away, stands a huge old ploughing machine, 8 m wide and 5 m tall:
+        a squat bone-white ceramic hull rusted green with verdigris, a broad bronze plough-share prow lowered toward
+        the camera, one dim cyan eye; it is still, as if parked. Four squat fuel cells with cyan bands stand round the
+        floor. Left and right, rows of parking bays 10 m wide: in the left row six smaller ploughing machines parked
+        nose out, in the others dead rusted hulks, some tipped. Behind, 87 m away, the white hull wall 41 m tall with
+        a huge sealed loading door, glowing in full gold light. Long shadows point toward the wall.
+      built: >-
+        Terrain flat at 1,024, ground layer flagstones (alloy plate) with ploughed earth at the edges; the floor and
+        bays kept at their size by K-33; structures kr_fuel_cell (four, 150 hit points, kr_fault_tag tied);
+        decorations kr_tiller_hulk (eight, solid); bay markings as a painted layer; kr_hull_wall `_door`. Lane C's Old
+        Share (12059, 380 x 520) and the parked Tillers are the targets for their bodies.
+      checks:
+        - "a clear floor with Old Share in its middle"
+        - "fuel cells round the floor"
+        - "bays with parked Tillers and dead hulks on both sides"
+        - "the stern wall lit, with a loading door"
+      refs: [l06_tillers, b03_autumn_stock]
+
+    - id: last_v9_byre
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Byre's mound
+      kind: landmark
+      room: The Russetwood
+      camera:
+        at: [55, 107, 1264]         # the Gold Fields' south edge at 1,088
+        yaw: 270
+        pitch: 2
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, to the right: the mound and the fence lit from the right,
+        shadows pointing left.
+      in_frame: >-
+        The south edge of the Gold Fields at 1,088 (stubble, the last grain); the Byre's yard 12 cells ahead behind its
+        brass fence (20 panels, 8 of them breakable) with fruit-bearing orchard trees and the honey tap; behind it the
+        Byre's mound on the Russetwood's north edge with its sealed gate (54.5, 121; D11, K-5), 14 cells off; the
+        Russetwood round and behind it.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing at the southern
+        edge of a grain field and looking south at a long grassy mound against a red forest. Foreground: stubble and
+        the last stalks of gold grain. 60 m ahead: a low fence of brass panels with verdigris, closing a small yard of
+        autumn fruit trees heavy with fruit, and a bronze tap on a post. Behind the yard, 70 m away, a long low mound
+        covered in grass and fallen leaves, with a heavy sealed gate of bone-white ceramic and bronze set into its face.
+        Behind and round it rises a dense forest of red and gold maples and beeches. Low warm light from the right,
+        shadows pointing left. Amber vault and pale ribs above. Leaves drift.
+      built: >-
+        Structures kr_byre_gate (sealed, K-5), kr_brass_fence (12) and kr_brass_fence_weak (8, 200 hit points,
+        kr_fault_tag); terrain: the Byre's mound on the Russetwood's north edge; trees kr_tree_orchard_autumn in the
+        yard, tree62c and tree63b behind; kr_honey_tap; ground layers stubble, leaf litter and dry grass.
+      checks:
+        - "the brass fence round a small orchard yard"
+        - "the long mound with a sealed gate"
+        - "the red and gold forest behind"
+        - "stubble in the foreground"
+      refs: [d11_byre, l02_russetwood]
+
+    - id: last_v10_sire_hollow
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Sire's hollow
+      kind: landmark
+      room: The Russetwood
+      camera:
+        at: [105.5, 136.5, 1200]    # inside the hollow's north-west rim at 1,024
+        yaw: 315
+        pitch: 3
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, behind and to the right: low light slants between the ring of
+        trunks, their shadows long across the clearing, pointing east.
+      in_frame: >-
+        The hollow at 1,024, a clearing 12 cells (6,144) across round (109, 140), deep leaf litter; the Sire curled
+        asleep under leaves in its middle, 5 cells off (330 x 600); the ring of 24 trunks 256 thick, about 800 apart,
+        the far ones 10 to 11 cells off; the Russetwood beyond; the south wall's top over the trees, 19 cells off.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing just inside a
+        round clearing in a red and gold forest and looking south-east across it. The clearing is 61 m across, its floor
+        deep in fallen red and amber leaves. In its middle, 25 m away, a great gold dragon lies curled asleep, half
+        buried in leaves, 6 m high where its back rises, wings folded, head on its forelegs. A ring of straight trunks,
+        each 2.6 m thick and 8 m apart, stands round the clearing's edge like pillars, crowned with red foliage. Beyond
+        them the dense forest; above the treetops, in haze, the top of a white hull wall. Low gold light from behind
+        and to the right slants between the trunks, and their shadows lie across the leaves like long bars. Amber vault
+        above. Leaves drift.
+      built: >-
+        Terrain: the hollow at 1,024 (kept 12 cells across by K-33), ground layer leaf litter with ferns; 24 trunks 256
+        thick at radius 6 cells round (109, 140) (tree62c with a clear stem, or a trunk decoration); the Russetwood's
+        blocks beyond; mist volume `Russetwood hollows`. Lane C's Sire (12539, 330 x 600), dormant, is the target for
+        its body.
+      checks:
+        - "a round clearing ringed by straight trunks"
+        - "the Sire asleep under leaves in its middle"
+        - "long trunk shadows across the clearing"
+        - "the hull wall's top over the far trees"
+      refs: [l02_russetwood, b03_autumn_stock]
+
+    - id: last_v11_ride
+      map: kr_lastleaf.odm
+      deck: last
+      title: A ride in the Russetwood
+      kind: landmark
+      room: The Russetwood
+      camera:
+        at: [72, 128, 1328]         # a ride at 1,152 (the wood rolls 1,024 to 1,536)
+        yaw: 355
+        pitch: 2
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up, behind the camera: light runs along the ride, its floor striped
+        by trunk shadows pointing ahead, east.
+      in_frame: >-
+        A ride 3 cells wide running east between blocks of maples and beeches (one tree to 3.6 cells), red and gold leaf
+        litter over rolling ground at 1,152; hung seed pods 448 over the ride, the first 4 cells ahead; 23 cells ahead
+        the ride opens into a leaf-drift clearing 4 cells across round (95, 130.5), one drift turning slowly (L-4's
+        tell).
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, level, standing in a straight
+        ride through a dense autumn forest and looking east along it. The ride is 15 m wide, its floor a thick carpet of
+        red, amber and gold leaves over gently rolling ground, ferns at its edges. Both sides: walls of tall maples and
+        beeches in deep red and gold. Hanging over the ride from high boughs, 4.5 m up, are pale seed pods the size of a
+        barrel, the nearest 20 m ahead. 120 m ahead the ride opens into a small round clearing where one drift of
+        leaves turns in a slow swirl with no wind. Low gold light from behind the camera runs down the ride; the
+        trunks' shadows stripe the leaves. Glimpses of the amber vault between the crowns. Leaves drift.
+      built: >-
+        Trees tree62c and tree63b in blocks, with one ride 3 cells wide laid on this view's line from (72, 128) east to
+        the drift clearing at (95, 130.5); ground layer leaf litter with ferns (plant cell 11); lane C's hung seed pod
+        rows 448 up (fixtures, kr_fault_tag hung); the drift as a decoration with a slow swirl; weather kr_leaves.
+      checks:
+        - "a straight ride between walls of red and gold trees"
+        - "pods hanging over the ride"
+        - "a clearing ahead with a swirling drift"
+        - "trunk shadows striping the ride's floor"
+      refs: [l02_russetwood]
+
+    - id: last_v12_sun_rail_tower
+      map: kr_lastleaf.odm
+      deck: last
+      title: The Sun Rail tower's door
+      kind: landmark
+      room: Lock Forecourt
+      camera:
+        at: [36, 80, 1200]          # the forecourt at 1,024, in the wall's shade
+        yaw: 118
+        pitch: 15
+      light: >-
+        Held 17:00. The lamp is due west 30 degrees up and hidden behind the Season Lock wall: the forecourt and the
+        tower's foot are in the wall's cool shade; above the wall's top the tower's edges catch low gold light.
+      in_frame: >-
+        The forecourt at 1,024 in shade: flagstones, orchard grass, orchard trees; the Sun Rail tower (27.5, 68.5),
+        1,792 square, against the Season Lock wall 14 cells off, its door at the foot on its east face (31, 68.5),
+        sealed until three Almanacs; the tower rising past the wall's top (4,096) to 8,160; the wall running away left
+        and right, its face shaded.
+      paint: >-
+        First-person game camera at human eye height, 60-degree vertical field of view, tilted up 15 degrees, standing
+        on a shaded flagstone forecourt and looking north-west at a slender tower built against a massive wall.
+        Foreground: worn flagstones, dry orchard grass and fallen leaves, a few autumn orchard trees in shade. 65 m
+        away: the tower, a square shaft 18 m wide of bone-white ceramic with rounded edges and thin inlaid lines, ribs
+        of verdigris bronze running up it; at its foot a tall sealed door. The tower climbs past the top of the 31 m
+        wall beside it and on to 71 m, its top near the top of the frame. Its lower part is in the wall's cool blue
+        shadow; above the wall's top its edges catch warm gold light. The wall runs away left and right, its face
+        shaded. Amber vault with faint panel seams. Leaves drift.
+      built: >-
+        Structures kr_sun_rail_tower (with D13's door, sealed until three Almanacs) and kr_lock_wall; trees
+        kr_tree_orchard_autumn in the forecourt, clear of the line from the camera to the door; ground layers
+        flagstones and dry grass; the shade is the bake's (the wall 3,072, the lamp at 30 degrees).
+      checks:
+        - "the tower against the wall with a sealed door at its foot"
+        - "the tower rising far above the wall's top"
+        - "the forecourt and the tower's foot in shade, the tower's top lit"
+        - "orchard trees in the forecourt"
+      refs: [l05_sun_rail_tower]

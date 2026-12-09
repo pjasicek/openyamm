@@ -1,0 +1,6 @@
+assets_dev/worlds/mm9/maps/traininghall.lighting
+assets_dev/worlds/mm9/maps/traininghall.scene.yml
+devdocs/agents/MM9_GENERATED_MAP_FILES.md
+level_generation/projects/mm9r_common/dungeon/movers.py
+level_generation/projects/mm9r_traininghall/overrides.yml
+tests/scenarios/mm9/traininghall_pushers_push.yml

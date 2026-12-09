@@ -1,0 +1,2655 @@
+# Written by lanes/L/tools/gen_jobs.py from lanes/L/script.yml; edit the script, not this.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 99000  # the tool's guard at list prices (orchestrator, 2026-12-05); the real limit is PLAN.md section 4's voice split, 45,000 charged credits, held by book.py against SPENDING.md
+defaults:
+  variants: 1
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: kr_lantern_arrival_new_take
+  kind: tts
+  group: takes
+  prompt: Lantern online. I am an Ancient seeker; your gate woke me. I will not pretend I was busy.
+  line: Lantern online. I am an Ancient seeker; your gate woke me. I will not pretend I was busy.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_arrival_new
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_arrival_new_take
+  group: clips
+  line: Lantern online. I am an Ancient seeker; your gate woke me. I will not pretend I was busy.
+  title: voice.arrival_new
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64000
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_arrival_new_2_take
+  kind: tts
+  group: takes
+  prompt: 'Here I set Directives: one task, one condition, paid the moment it is met. Ask me for them at any time.'
+  line: 'Here I set Directives: one task, one condition, paid the moment it is met. Ask me for them at any time.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_arrival_new_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_arrival_new_2_take
+  group: clips
+  line: 'Here I set Directives: one task, one condition, paid the moment it is met. Ask me for them at any time.'
+  title: voice.arrival_new
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64001
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_arrival_known_take
+  kind: tts
+  group: takes
+  prompt: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+  line: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_arrival_known
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_arrival_known_take
+  group: clips
+  line: Lantern online. This is not Hesper. Nothing here is on fire. I am not sure what to make of that.
+  title: voice.arrival_known
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64002
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_no_flight_take
+  kind: tts
+  group: takes
+  prompt: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.'
+  line: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_no_flight
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_no_flight_take
+  group: clips
+  line: 'Nothing of yours will fly here; something holds us to the ice. Fly comes out as Fleet Foot: fast legs.'
+  title: voice.no_flight
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64003
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_first_directive_take
+  kind: tts
+  group: takes
+  prompt: There is a glow north of this gate that is not a sunrise. Follow the heated track.
+  line: There is a glow north of this gate that is not a sunrise. Follow the heated track.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_first_directive
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_first_directive_take
+  group: clips
+  line: There is a glow north of this gate that is not a sunrise. Follow the heated track.
+  title: voice.first_directive
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64005
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_return_first_take
+  kind: tts
+  group: takes
+  prompt: You came back. I had made no plans for the other case.
+  line: You came back. I had made no plans for the other case.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_return_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_return_first_take
+  group: clips
+  line: You came back. I had made no plans for the other case.
+  title: voice.return_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64006
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_return_a_take
+  kind: tts
+  group: takes
+  prompt: Back again. I kept watch while you were gone. Nothing happened, very slowly.
+  line: Back again. I kept watch while you were gone. Nothing happened, very slowly.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_return_a
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_return_a_take
+  group: clips
+  line: Back again. I kept watch while you were gone. Nothing happened, very slowly.
+  title: voice.return_a
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64007
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_return_b_take
+  kind: tts
+  group: takes
+  prompt: Welcome back. I have been keeping your place. It was not in demand.
+  line: Welcome back. I have been keeping your place. It was not in demand.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_return_b
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_return_b_take
+  group: clips
+  line: Welcome back. I have been keeping your place. It was not in demand.
+  title: voice.return_b
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64008
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_return_c_take
+  kind: tts
+  group: takes
+  prompt: Here again. We were in the middle of something.
+  line: Here again. We were in the middle of something.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_return_c
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_return_c_take
+  group: clips
+  line: Here again. We were in the middle of something.
+  title: voice.return_c
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64009
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_leave_take
+  kind: tts
+  group: takes
+  prompt: Go, then. It will all still be here when you come back, and so will I.
+  line: Go, then. It will all still be here when you come back, and so will I.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_leave
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_leave_take
+  group: clips
+  line: Go, then. It will all still be here when you come back, and so will I.
+  title: voice.leave
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64012
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_leave_b_take
+  kind: tts
+  group: takes
+  prompt: Off you go. Come back stronger, if you can.
+  line: Off you go. Come back stronger, if you can.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_leave_b
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_leave_b_take
+  group: clips
+  line: Off you go. Come back stronger, if you can.
+  title: voice.leave_b
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64013
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_enter_d01_take
+  kind: tts
+  group: takes
+  prompt: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+  line: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_enter_d01
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_enter_d01_take
+  group: clips
+  line: The Lock. Every ship checks who comes aboard. I doubt we are on its list.
+  title: enter.d01
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64015
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_enter_d02_take
+  kind: tts
+  group: takes
+  prompt: The seed vault. The first of every kind is in here. Some of it is still in a temper.
+  line: The seed vault. The first of every kind is in here. Some of it is still in a temper.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_enter_d02
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_enter_d02_take
+  group: clips
+  line: The seed vault. The first of every kind is in here. Some of it is still in a temper.
+  title: enter.d02
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64016
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_enter_d04_take
+  kind: tts
+  group: takes
+  prompt: The Glasshouse. Every pane polished and every bed weeded. Something here has standards.
+  line: The Glasshouse. Every pane polished and every bed weeded. Something here has standards.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_enter_d04
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_enter_d04_take
+  group: clips
+  line: The Glasshouse. Every pane polished and every bed weeded. Something here has standards.
+  title: enter.d04
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64019
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_look_down_take
+  kind: tts
+  group: takes
+  prompt: Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down.
+  line: Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_look_down
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_look_down_take
+  group: clips
+  line: Signal II was never a moon. Moons do not carry their own gates. Do not look for the horizon. Look down.
+  title: directive.look_down
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64030
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_look_down_next_take
+  kind: tts
+  group: takes
+  prompt: There is a way in. The great dish, through the arch west of here, stands over it.
+  line: There is a way in. The great dish, through the arch west of here, stands over it.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_look_down_next
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_look_down_next_take
+  group: clips
+  line: There is a way in. The great dish, through the arch west of here, stands over it.
+  title: directive.look_down.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64031
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_hail_take
+  kind: tts
+  group: takes
+  prompt: The dish is hailing Enroth. This ship is on its way to your world, and it is calling ahead.
+  line: The dish is hailing Enroth. This ship is on its way to your world, and it is calling ahead.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_hail
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_hail_take
+  group: clips
+  line: The dish is hailing Enroth. This ship is on its way to your world, and it is calling ahead.
+  title: directive.hail
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64032
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_hail_next_take
+  kind: tts
+  group: takes
+  prompt: The hatch under the dish is the Lock. It goes down.
+  line: The hatch under the dish is the Lock. It goes down.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_hail_next
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_hail_next_take
+  group: clips
+  line: The hatch under the dish is the Lock. It goes down.
+  title: directive.hail.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64033
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_hail_next_2_take
+  kind: tts
+  group: takes
+  prompt: If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass.
+  line: If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_hail_next_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_hail_next_2_take
+  group: clips
+  line: If you want the why first, the ship's manifest should be in the Cold Stacks, east across the glass.
+  title: directive.hail.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64034
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_lock_take
+  kind: tts
+  group: takes
+  prompt: Firstleaf. It is spring here, and it has been for a thousand years. The beacon lamp on this terrace is lit.
+  line: Firstleaf. It is spring here, and it has been for a thousand years. The beacon lamp on this terrace is lit.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_lock
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_lock_take
+  group: clips
+  line: Firstleaf. It is spring here, and it has been for a thousand years. The beacon lamp on this terrace is lit.
+  title: directive.lock
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64035
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_lock_next_take
+  kind: tts
+  group: takes
+  prompt: The lamp over the far wall has not moved since the Silence.
+  line: The lamp over the far wall has not moved since the Silence.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_lock_next
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_lock_next_take
+  group: clips
+  line: The lamp over the far wall has not moved since the Silence.
+  title: directive.lock.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64036
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_lock_next_2_take
+  kind: tts
+  group: takes
+  prompt: Three Almanacs turn its calendar. Spring's is in that tree.
+  line: Three Almanacs turn its calendar. Spring's is in that tree.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_lock_next_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_lock_next_2_take
+  group: clips
+  line: Three Almanacs turn its calendar. Spring's is in that tree.
+  title: directive.lock.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64037
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_manifest_take
+  kind: tts
+  group: takes
+  prompt: 'Destination: Enroth. Bed status: cleared, assumed. Planting on arrival.'
+  line: 'Destination: Enroth. Bed status: cleared, assumed. Planting on arrival.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_manifest
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_manifest_take
+  group: clips
+  line: 'Destination: Enroth. Bed status: cleared, assumed. Planting on arrival.'
+  title: directive.manifest
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64038
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_manifest_next_take
+  kind: tts
+  group: takes
+  prompt: It does not know the Destroyer failed. Nobody was left to tell it.
+  line: It does not know the Destroyer failed. Nobody was left to tell it.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_manifest_next
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_manifest_next_take
+  group: clips
+  line: It does not know the Destroyer failed. Nobody was left to tell it.
+  title: directive.manifest.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64039
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_manifest_next_2_take
+  kind: tts
+  group: takes
+  prompt: A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives.
+  line: A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_manifest_next_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_manifest_next_2_take
+  group: clips
+  line: A nursery clears the bed before it plants. The bed is your world. We stop it before it arrives.
+  title: directive.manifest.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64040
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_manifest_next_interrupted_take
+  kind: tts
+  group: takes
+  prompt: 'As I was saying before the ship objected: it does not know the Destroyer failed. Nobody was left to tell it.'
+  line: 'As I was saying before the ship objected: it does not know the Destroyer failed. Nobody was left to tell it.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_manifest_next_interrupted
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_manifest_next_interrupted_take
+  group: clips
+  line: 'As I was saying before the ship objected: it does not know the Destroyer failed. Nobody was left to tell it.'
+  title: directive.manifest.next_interrupted
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64041
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_leaks_take
+  kind: tts
+  group: takes
+  prompt: Last leak plugged. The hull is whole. The ship will not thank you. I will.
+  line: Last leak plugged. The hull is whole. The ship will not thank you. I will.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_leaks
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_leaks_take
+  group: clips
+  line: Last leak plugged. The hull is whole. The ship will not thank you. I will.
+  title: directive.leaks
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64044
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_planted_first_take
+  kind: tts
+  group: takes
+  prompt: Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.
+  line: Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_planted_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_planted_first_take
+  group: clips
+  line: Planted. One day, then four fruit. I will tell you when it is ripe. There is a bed like this at every halt.
+  title: directive.first_planting
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64045
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_glass_take
+  kind: tts
+  group: takes
+  prompt: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+  line: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_glass
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_glass_take
+  group: clips
+  line: The Pale Lady is dead. She was the first of her kind, and the pattern for every one since.
+  title: directive.glass
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64048
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_glass_next_take
+  kind: tts
+  group: takes
+  prompt: Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards.
+  line: Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_glass_next
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_glass_next_take
+  group: clips
+  line: Her seed has a bed of its own, at the halt outside. The Apiary is across the valley, in the orchards.
+  title: directive.glass.next
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64049
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_thawed_take
+  kind: tts
+  group: takes
+  prompt: The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead.
+  line: The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_thawed
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_thawed_take
+  group: clips
+  line: The Thawed is dead. A graft kept it alive in the ice all this time. Take it; let it keep you instead.
+  title: directive.thawed
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64068
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_hatch_warden_take
+  kind: tts
+  group: takes
+  prompt: The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride.
+  line: The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_hatch_warden
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_hatch_warden_take
+  group: clips
+  line: The Hatch Warden is down. The lift is yours. It is a long way to the bottom, and worth the ride.
+  title: kill.hatch_warden
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64076
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_archivist_take
+  kind: tts
+  group: takes
+  prompt: The Archivist has stopped filing. In all that time, I doubt it misplaced a single drawer.
+  line: The Archivist has stopped filing. In all that time, I doubt it misplaced a single drawer.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_archivist
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_archivist_take
+  group: clips
+  line: The Archivist has stopped filing. In all that time, I doubt it misplaced a single drawer.
+  title: kill.archivist
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64077
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_first_griffin_take
+  kind: tts
+  group: takes
+  prompt: That was the first griffin. It waited a thousand years in that tube to be angry at someone.
+  line: That was the first griffin. It waited a thousand years in that tube to be angry at someone.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_first_griffin
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_first_griffin_take
+  group: clips
+  line: That was the first griffin. It waited a thousand years in that tube to be angry at someone.
+  title: kill.first_griffin
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64078
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_break_first_take
+  kind: tts
+  group: takes
+  prompt: 'A leak: warm air escaping. The ice shelf over it wears a plate with a blinking lamp. Hit the shelf.'
+  line: 'A leak: warm air escaping. The ice shelf over it wears a plate with a blinking lamp. Hit the shelf.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_break_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_break_first_take
+  group: clips
+  line: 'A leak: warm air escaping. The ice shelf over it wears a plate with a blinking lamp. Hit the shelf.'
+  title: voice.break_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64081
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_break_rule_take
+  kind: tts
+  group: takes
+  prompt: 'That plate is a fault tag: a mark on whatever needs mending. What wears one breaks. Nothing else does.'
+  line: 'That plate is a fault tag: a mark on whatever needs mending. What wears one breaks. Nothing else does.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_break_rule
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_break_rule_take
+  group: clips
+  line: 'That plate is a fault tag: a mark on whatever needs mending. What wears one breaks. Nothing else does.'
+  title: voice.break_rule
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64083
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_burst_after_take
+  kind: tts
+  group: takes
+  prompt: That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment.
+  line: That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_burst_after
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_burst_after_take
+  group: clips
+  line: That panel wore a fault tag before it burst. Open the next one yourself, and you choose the moment.
+  title: voice.burst_after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64087
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_broke_first_take
+  kind: tts
+  group: takes
+  prompt: They were slow to understand what you had done. Use that.
+  line: They were slow to understand what you had done. Use that.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_broke_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_broke_first_take
+  group: clips
+  line: They were slow to understand what you had done. Use that.
+  title: voice.broke_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64088
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_dive_first_take
+  kind: tts
+  group: takes
+  prompt: There is something on the bottom. Your air is short down there, and the bar will count it for you.
+  line: There is something on the bottom. Your air is short down there, and the bar will count it for you.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_dive_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_dive_first_take
+  group: clips
+  line: There is something on the bottom. Your air is short down there, and the bar will count it for you.
+  title: voice.dive_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64090
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_dive_first_2_take
+  kind: tts
+  group: takes
+  prompt: Bows are no use under water. Nothing down there swims faster than you.
+  line: Bows are no use under water. Nothing down there swims faster than you.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_dive_first_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_dive_first_2_take
+  group: clips
+  line: Bows are no use under water. Nothing down there swims faster than you.
+  title: voice.dive_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64091
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_hazard_kill_take
+  kind: tts
+  group: takes
+  prompt: The ship did that, not you. It teaches you nothing, but what it carried is still on it.
+  line: The ship did that, not you. It teaches you nothing, but what it carried is still on it.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_hazard_kill
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_hazard_kill_take
+  group: clips
+  line: The ship did that, not you. It teaches you nothing, but what it carried is still on it.
+  title: voice.hazard_kill
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64093
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_watched_kill_take
+  kind: tts
+  group: takes
+  prompt: That one was not yours, so you learn nothing from it. What it carried is still there to take.
+  line: That one was not yours, so you learn nothing from it. What it carried is still there to take.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_watched_kill
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_watched_kill_take
+  group: clips
+  line: That one was not yours, so you learn nothing from it. What it carried is still there to take.
+  title: voice.watched_kill
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64094
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_other_side_kill_take
+  kind: tts
+  group: takes
+  prompt: Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours.
+  line: Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_other_side_kill
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_other_side_kill_take
+  group: clips
+  line: Something else finished it. The kill still counts, though it teaches you nothing. Its body is yours.
+  title: voice.other_side_kill
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64095
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_sweep_first_take
+  kind: tts
+  group: takes
+  prompt: It is not angry. It is tidy. It will prune the stock as readily as it prunes you.
+  line: It is not angry. It is tidy. It will prune the stock as readily as it prunes you.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_sweep_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_sweep_first_take
+  group: clips
+  line: It is not angry. It is tidy. It will prune the stock as readily as it prunes you.
+  title: voice.sweep_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64096
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_cradle_first_take
+  kind: tts
+  group: takes
+  prompt: A Cradle. The ship grows its stock in beds like this.
+  line: A Cradle. The ship grows its stock in beds like this.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_cradle_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_cradle_first_take
+  group: clips
+  line: A Cradle. The ship grows its stock in beds like this.
+  title: voice.cradle_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64099
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_cradle_first_2_take
+  kind: tts
+  group: takes
+  prompt: Give it a seed, and it will grow you a tree instead. Try the canister.
+  line: Give it a seed, and it will grow you a tree instead. Try the canister.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_cradle_first_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_cradle_first_2_take
+  group: clips
+  line: Give it a seed, and it will grow you a tree instead. Try the canister.
+  title: voice.cradle_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64100
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_planted_take
+  kind: tts
+  group: takes
+  prompt: Planted. One day, then four fruit. The ship has never had volunteers before.
+  line: Planted. One day, then four fruit. The ship has never had volunteers before.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_planted
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_planted_take
+  group: clips
+  line: Planted. One day, then four fruit. The ship has never had volunteers before.
+  title: voice.planted
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64101
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_halt_first_take
+  kind: tts
+  group: takes
+  prompt: A halt. The handcar runs to any halt you have stood on. This one knows you now.
+  line: A halt. The handcar runs to any halt you have stood on. This one knows you now.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_halt_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_halt_first_take
+  group: clips
+  line: A halt. The handcar runs to any halt you have stood on. This one knows you now.
+  title: voice.halt_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64102
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_food_free_take
+  kind: tts
+  group: takes
+  prompt: A rest on the decks costs you no food. Everything here was planted to be eaten by something.
+  line: A rest on the decks costs you no food. Everything here was planted to be eaten by something.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_food_free
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_food_free_take
+  group: clips
+  line: A rest on the decks costs you no food. Everything here was planted to be eaten by something.
+  title: voice.food_free
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64103
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_beacon_home_take
+  kind: tts
+  group: takes
+  prompt: This lamp will take you home whenever you touch it, free of charge. It does not do return journeys.
+  line: This lamp will take you home whenever you touch it, free of charge. It does not do return journeys.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_beacon_home
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_beacon_home_take
+  group: clips
+  line: This lamp will take you home whenever you touch it, free of charge. It does not do return journeys.
+  title: voice.beacon_home
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64104
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_tall_drawers_take
+  kind: tts
+  group: takes
+  prompt: These drawers are sized for you. I would not open them.
+  line: These drawers are sized for you. I would not open them.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_tall_drawers
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_tall_drawers_take
+  group: clips
+  line: These drawers are sized for you. I would not open them.
+  title: voice.tall_drawers
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64105
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_surprise_d02_1_take
+  kind: tts
+  group: takes
+  prompt: We asked the index what it was keeping. It is a very literal index.
+  line: We asked the index what it was keeping. It is a very literal index.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_surprise_d02_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_surprise_d02_1_take
+  group: clips
+  line: We asked the index what it was keeping. It is a very literal index.
+  title: surprise.D02-1
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64108
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_surprise_d04_2_take
+  kind: tts
+  group: takes
+  prompt: The bed was overdue, it said. We happened to be standing in it.
+  line: The bed was overdue, it said. We happened to be standing in it.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_surprise_d04_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_surprise_d04_2_take
+  group: clips
+  line: The bed was overdue, it said. We happened to be standing in it.
+  title: surprise.D04-2
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64109
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_burst_sprung_1_take
+  kind: tts
+  group: takes
+  prompt: Not as solid as it looked.
+  line: Not as solid as it looked.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_burst_sprung_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_burst_sprung_1_take
+  group: clips
+  line: Not as solid as it looked.
+  title: pool.burst.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64120
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_burst_sprung_2_take
+  kind: tts
+  group: takes
+  prompt: It was hollow. It was not empty.
+  line: It was hollow. It was not empty.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_burst_sprung_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_burst_sprung_2_take
+  group: clips
+  line: It was hollow. It was not empty.
+  title: pool.burst.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64121
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_burst_after_1_take
+  kind: tts
+  group: takes
+  prompt: Everything here that looks solid is merely shut.
+  line: Everything here that looks solid is merely shut.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_burst_after_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_burst_after_1_take
+  group: clips
+  line: Everything here that looks solid is merely shut.
+  title: pool.burst.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64122
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_burst_after_2_take
+  kind: tts
+  group: takes
+  prompt: I will look more closely at the next wall. From further off.
+  line: I will look more closely at the next wall. From further off.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_burst_after_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_burst_after_2_take
+  group: clips
+  line: I will look more closely at the next wall. From further off.
+  title: pool.burst.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64123
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_hatch_sprung_1_take
+  kind: tts
+  group: takes
+  prompt: Underfoot. Noted.
+  line: Underfoot. Noted.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_hatch_sprung_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_hatch_sprung_1_take
+  group: clips
+  line: Underfoot. Noted.
+  title: pool.hatch.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64124
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_hatch_sprung_2_take
+  kind: tts
+  group: takes
+  prompt: Something under us is awake.
+  line: Something under us is awake.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_hatch_sprung_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_hatch_sprung_2_take
+  group: clips
+  line: Something under us is awake.
+  title: pool.hatch.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64125
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_hatch_after_1_take
+  kind: tts
+  group: takes
+  prompt: Nothing here stays buried. I had thought that was a figure of speech.
+  line: Nothing here stays buried. I had thought that was a figure of speech.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_hatch_after_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_hatch_after_1_take
+  group: clips
+  line: Nothing here stays buried. I had thought that was a figure of speech.
+  title: pool.hatch.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64126
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_hatch_after_2_take
+  kind: tts
+  group: takes
+  prompt: The ground is ground again. For now.
+  line: The ground is ground again. For now.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_hatch_after_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_hatch_after_2_take
+  group: clips
+  line: The ground is ground again. For now.
+  title: pool.hatch.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64127
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_cells_sprung_1_take
+  kind: tts
+  group: takes
+  prompt: The bars are down.
+  line: The bars are down.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_cells_sprung_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_cells_sprung_1_take
+  group: clips
+  line: The bars are down.
+  title: pool.cells.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64128
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_cells_after_1_take
+  kind: tts
+  group: takes
+  prompt: Empty now, and it can stay that way.
+  line: Empty now, and it can stay that way.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_cells_after_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_cells_after_1_take
+  group: clips
+  line: Empty now, and it can stay that way.
+  title: pool.cells.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64129
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_thaw_sprung_1_take
+  kind: tts
+  group: takes
+  prompt: Thawed, and not grateful.
+  line: Thawed, and not grateful.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_thaw_sprung_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_thaw_sprung_1_take
+  group: clips
+  line: Thawed, and not grateful.
+  title: pool.thaw.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64130
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_thaw_after_1_take
+  kind: tts
+  group: takes
+  prompt: Some things keep better frozen. That was one of them.
+  line: Some things keep better frozen. That was one of them.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_thaw_after_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_thaw_after_1_take
+  group: clips
+  line: Some things keep better frozen. That was one of them.
+  title: pool.thaw.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64131
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_reveal_sprung_1_take
+  kind: tts
+  group: takes
+  prompt: It moved.
+  line: It moved.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_reveal_sprung_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_reveal_sprung_1_take
+  group: clips
+  line: It moved.
+  title: pool.reveal.sprung
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64132
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_reveal_after_1_take
+  kind: tts
+  group: takes
+  prompt: The rest of it is only scenery. I think.
+  line: The rest of it is only scenery. I think.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_reveal_after_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_reveal_after_1_take
+  group: clips
+  line: The rest of it is only scenery. I think.
+  title: pool.reveal.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64133
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_broke_after_1_take
+  kind: tts
+  group: takes
+  prompt: You are learning the ship's handwriting. It will not like that.
+  line: You are learning the ship's handwriting. It will not like that.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_broke_after_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_broke_after_1_take
+  group: clips
+  line: You are learning the ship's handwriting. It will not like that.
+  title: pool.broke.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64134
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_broke_after_2_take
+  kind: tts
+  group: takes
+  prompt: I do like it when the surprise goes the other way.
+  line: I do like it when the surprise goes the other way.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_broke_after_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_broke_after_2_take
+  group: clips
+  line: I do like it when the surprise goes the other way.
+  title: pool.broke.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64135
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_broke_after_3_take
+  kind: tts
+  group: takes
+  prompt: They never quite got started. I have no complaints.
+  line: They never quite got started. I have no complaints.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_broke_after_3
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_broke_after_3_take
+  group: clips
+  line: They never quite got started. I have no complaints.
+  title: pool.broke.after
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64136
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_threeway_first_take
+  kind: tts
+  group: takes
+  prompt: They are busy with each other. I suggest we arrive late.
+  line: They are busy with each other. I suggest we arrive late.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_threeway_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_threeway_first_take
+  group: clips
+  line: They are busy with each other. I suggest we arrive late.
+  title: event.threeway_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64137
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_threeway_1_take
+  kind: tts
+  group: takes
+  prompt: That one died of local politics.
+  line: That one died of local politics.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_threeway_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_threeway_1_take
+  group: clips
+  line: That one died of local politics.
+  title: pool.threeway
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64138
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_threeway_2_take
+  kind: tts
+  group: takes
+  prompt: One fewer, and not by us. I will allow it.
+  line: One fewer, and not by us. I will allow it.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_threeway_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_threeway_2_take
+  group: clips
+  line: One fewer, and not by us. I will allow it.
+  title: pool.threeway
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64139
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_threeway_3_take
+  kind: tts
+  group: takes
+  prompt: Both sides want us dead, and they keep getting distracted.
+  line: Both sides want us dead, and they keep getting distracted.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_threeway_3
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_threeway_3_take
+  group: clips
+  line: Both sides want us dead, and they keep getting distracted.
+  title: pool.threeway
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64140
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_sweep_1_take
+  kind: tts
+  group: takes
+  prompt: The deck is never quite tidy enough for them.
+  line: The deck is never quite tidy enough for them.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_sweep_1
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_sweep_1_take
+  group: clips
+  line: The deck is never quite tidy enough for them.
+  title: pool.sweep
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64141
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_pool_sweep_2_take
+  kind: tts
+  group: takes
+  prompt: The shears are out again. They do not take requests.
+  line: The shears are out again. They do not take requests.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_pool_sweep_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_pool_sweep_2_take
+  group: clips
+  line: The shears are out again. They do not take requests.
+  title: pool.sweep
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64142
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_decant_first_take
+  kind: tts
+  group: takes
+  prompt: The bank has decanted. New stock, still damp, and already looking at us.
+  line: The bank has decanted. New stock, still damp, and already looking at us.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_decant_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_decant_first_take
+  group: clips
+  line: The bank has decanted. New stock, still damp, and already looking at us.
+  title: event.decant_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64143
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_bank_first_take
+  kind: tts
+  group: takes
+  prompt: Shut, and it stays shut. Whatever it was about to make can stay unmade.
+  line: Shut, and it stays shut. Whatever it was about to make can stay unmade.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_bank_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_bank_first_take
+  group: clips
+  line: Shut, and it stays shut. Whatever it was about to make can stay unmade.
+  title: event.bank_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64144
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_leak_thrown_take
+  kind: tts
+  group: takes
+  prompt: You flew after all. I would not make a habit of that method.
+  line: You flew after all. I would not make a habit of that method.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_leak_thrown
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_leak_thrown_take
+  group: clips
+  line: You flew after all. I would not make a habit of that method.
+  title: event.leak_thrown
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64146
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_mist_take
+  kind: tts
+  group: takes
+  prompt: The mist is for the plants. The mantises have found another use for it.
+  line: The mist is for the plants. The mantises have found another use for it.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_mist
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_mist_take
+  group: clips
+  line: The mist is for the plants. The mantises have found another use for it.
+  title: event.mist
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64157
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_breath_out_take
+  kind: tts
+  group: takes
+  prompt: Up. Whatever is down there will keep.
+  line: Up. Whatever is down there will keep.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_breath_out
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_breath_out_take
+  group: clips
+  line: Up. Whatever is down there will keep.
+  title: event.breath_out
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64158
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_dew_basin_take
+  kind: tts
+  group: takes
+  prompt: Dew from a morning that never ends. It cures what ails you, once a day.
+  line: Dew from a morning that never ends. It cures what ails you, once a day.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_dew_basin
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_dew_basin_take
+  group: clips
+  line: Dew from a morning that never ends. It cures what ails you, once a day.
+  title: event.dew_basin
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64161
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_handcar_take
+  kind: tts
+  group: takes
+  prompt: We have arrived, and I did not have to push. I approve of this railway.
+  line: We have arrived, and I did not have to push. I approve of this railway.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_handcar
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_handcar_take
+  group: clips
+  line: We have arrived, and I did not have to push. I approve of this railway.
+  title: event.handcar
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64164
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_ripe_a_take
+  kind: tts
+  group: takes
+  prompt: Ripe fruit, waiting for you.
+  line: Ripe fruit, waiting for you.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_ripe_a
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_ripe_a_take
+  group: clips
+  line: Ripe fruit, waiting for you.
+  title: voice.ripe_a
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64165
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_ripe_b_take
+  kind: tts
+  group: takes
+  prompt: Something you planted is ready.
+  line: Something you planted is ready.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_ripe_b
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_ripe_b_take
+  group: clips
+  line: Something you planted is ready.
+  title: voice.ripe_b
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64166
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_fruit_first_take
+  kind: tts
+  group: takes
+  prompt: That will not wear off. It is the first thing here grown for your benefit.
+  line: That will not wear off. It is the first thing here grown for your benefit.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_fruit_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_fruit_first_take
+  group: clips
+  line: That will not wear off. It is the first thing here grown for your benefit.
+  title: event.fruit_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64167
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_fruit_full_take
+  kind: tts
+  group: takes
+  prompt: That is all one body can take of that kind. Share the rest.
+  line: That is all one body can take of that kind. Share the rest.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_fruit_full
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_fruit_full_take
+  group: clips
+  line: That is all one body can take of that kind. Share the rest.
+  title: event.fruit_full
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64168
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_tree_bare_take
+  kind: tts
+  group: takes
+  prompt: That tree has given everything it had. It stays, and it is still yours.
+  line: That tree has given everything it had. It stays, and it is still yours.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_tree_bare
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_tree_bare_take
+  group: clips
+  line: That tree has given everything it had. It stays, and it is still yours.
+  title: event.tree_bare
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64169
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_type_planted_take
+  kind: tts
+  group: takes
+  prompt: A type seed, back in its own bed. The first of a kind, giving a little back.
+  line: A type seed, back in its own bed. The first of a kind, giving a little back.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_type_planted
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_type_planted_take
+  group: clips
+  line: A type seed, back in its own bed. The first of a kind, giving a little back.
+  title: event.type_planted
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64170
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_seed_first_take
+  kind: tts
+  group: takes
+  prompt: A seed. Keep it; something on this ship will want it planted.
+  line: A seed. Keep it; something on this ship will want it planted.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_seed_first
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_seed_first_take
+  group: clips
+  line: A seed. Keep it; something on this ship will want it planted.
+  title: event.seed_first
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64171
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_griffin_tube_take
+  kind: tts
+  group: takes
+  prompt: That tube is opening by itself.
+  line: That tube is opening by itself.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_griffin_tube
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_griffin_tube_take
+  group: clips
+  line: That tube is opening by itself.
+  title: event.griffin_tube
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64172
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_thawed_wakes_take
+  kind: tts
+  group: takes
+  prompt: It is coming out of the wall.
+  line: It is coming out of the wall.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_thawed_wakes
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_thawed_wakes_take
+  group: clips
+  line: It is coming out of the wall.
+  title: event.thawed_wakes
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64173
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_event_shelves_take
+  kind: tts
+  group: takes
+  prompt: It is rearranging the furniture.
+  line: It is rearranging the furniture.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_event_shelves
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_event_shelves_take
+  group: clips
+  line: It is rearranging the furniture.
+  title: event.shelves
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64174
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_twin_known_2_take
+  kind: tts
+  group: takes
+  prompt: Last leak plugged. The hull is whole. I never once got to say that about anything on Hesper.
+  line: Last leak plugged. The hull is whole. I never once got to say that about anything on Hesper.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_twin_known_2
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_twin_known_2_take
+  group: clips
+  line: Last leak plugged. The hull is whole. I never once got to say that about anything on Hesper.
+  title: directive.leaks
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64185
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_place_limb_take
+  kind: tts
+  group: takes
+  prompt: The ice simply ends here, and the stars go on beneath it. I have never seen my makers' work from outside.
+  line: The ice simply ends here, and the stars go on beneath it. I have never seen my makers' work from outside.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_place_limb
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_place_limb_take
+  group: clips
+  line: The ice simply ends here, and the stars go on beneath it. I have never seen my makers' work from outside.
+  title: place.limb
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64186
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_place_glass_take
+  kind: tts
+  group: takes
+  prompt: The valley is still down there. I keep checking.
+  line: The valley is still down there. I keep checking.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_place_glass
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_place_glass_take
+  group: clips
+  line: The valley is still down there. I keep checking.
+  title: place.glass
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64187
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_place_lift_take
+  kind: tts
+  group: takes
+  prompt: The frost is turning to moss. Somewhere below us, it is warm.
+  line: The frost is turning to moss. Somewhere below us, it is warm.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_place_lift
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_place_lift_take
+  group: clips
+  line: The frost is turning to moss. Somewhere below us, it is warm.
+  title: place.lift
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64188
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: kr_lantern_place_fall_take
+  kind: tts
+  group: takes
+  prompt: Snow, through a broken sky panel. This deck's only winter.
+  line: Snow, through a broken sky panel. This deck's only winter.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+- id: kr_lantern_place_fall
+  kind: derived
+  each: true
+  from:
+  - kr_lantern_place_fall_take
+  group: clips
+  line: Snow, through a broken sky panel. This deck's only winter.
+  title: place.fall
+  speaker: lantern
+  limit_seconds: 7.0
+  sound_id: 64190
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600

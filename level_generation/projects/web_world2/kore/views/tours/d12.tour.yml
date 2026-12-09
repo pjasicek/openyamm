@@ -1,0 +1,42 @@
+# Kore intended views for D12 The Threshing Hall: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d12
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d12_v1_intake_throat
+  position:
+  - 192
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.1047
+- name: d12_v2_hoppers_drop
+  position:
+  - 3456
+  - -640
+  - 512
+  yaw: 0.0000
+  pitch: 0.1745
+- name: d12_v3_threshing_drum
+  position:
+  - 8832
+  - -1600
+  - 512
+  yaw: 0.7854
+  pitch: 0.2094
+- name: d12_v4_sieve_decks
+  position:
+  - 12224
+  - 0
+  - 512
+  yaw: 0.0000
+  pitch: -0.1396
+- name: d12_v5_drivers_cab
+  position:
+  - 17024
+  - -1536
+  - 0
+  yaw: 0.1745
+  pitch: 0.1745

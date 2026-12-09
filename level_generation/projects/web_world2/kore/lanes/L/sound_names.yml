@@ -1,0 +1,2756 @@
+# Kore: every sound promised by name (lane L). Written by lanes/L/tools/make_sound_names.py from
+# script.yml and AUDIO_PLAN.md; ids inside the blocks of world/source/sound_ids.yml. Wire by name.
+schema: kore.sound_names.v1
+version: 0
+blocks:
+  source: world/source/sound_ids.yml (lane W with lane L, PLAN.md 10.19, 2026-12-05)
+  voice:
+  - 64000
+  - 64399
+  beds:
+  - 64400
+  - 64499
+  monsters:
+  - 64500
+  - 65099
+  things:
+  - 65100
+  - 65399
+  boss_sets:
+  - 65400
+  - 65427
+  reserve:
+  - 65428
+  - 65535
+voice:
+- name: hh_lantern_wake
+  key: web.first_open
+  speaker: lantern
+  wave: 1
+  id: 60100
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_arrival_new
+  key: voice.arrival_new
+  speaker: lantern
+  wave: 1
+  id: 64000
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_arrival_new_2
+  key: voice.arrival_new
+  speaker: lantern
+  wave: 1
+  id: 64001
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_arrival_known
+  key: voice.arrival_known
+  speaker: lantern
+  wave: 1
+  id: 64002
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_no_flight
+  key: voice.no_flight
+  speaker: lantern
+  wave: 1
+  id: 64003
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_first_directive
+  key: voice.first_directive
+  speaker: lantern
+  wave: 1
+  id: 64005
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_return_first
+  key: voice.return_first
+  speaker: lantern
+  wave: 1
+  id: 64006
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_return_a
+  key: voice.return_a
+  speaker: lantern
+  wave: 1
+  id: 64007
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_return_b
+  key: voice.return_b
+  speaker: lantern
+  wave: 1
+  id: 64008
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_return_c
+  key: voice.return_c
+  speaker: lantern
+  wave: 1
+  id: 64009
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_return_fallow
+  key: voice.return_fallow
+  speaker: lantern
+  wave: 4
+  id: 64010
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_return_fallow_b
+  key: voice.return_fallow_b
+  speaker: lantern
+  wave: 4
+  id: 64011
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_leave
+  key: voice.leave
+  speaker: lantern
+  wave: 1
+  id: 64012
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_leave_b
+  key: voice.leave_b
+  speaker: lantern
+  wave: 1
+  id: 64013
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_leave_fallow
+  key: voice.leave_fallow
+  speaker: lantern
+  wave: 4
+  id: 64014
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: hh_lantern_beacon_home
+  key: hesper.beacon_home
+  speaker: lantern
+  wave: 1
+  id: null
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: hh_lantern_gate_home
+  key: hesper.gate_home
+  speaker: lantern
+  wave: 1
+  id: null
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d01
+  key: enter.d01
+  speaker: lantern
+  wave: 1
+  id: 64015
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d02
+  key: enter.d02
+  speaker: lantern
+  wave: 1
+  id: 64016
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d03_early
+  key: enter.d03
+  speaker: lantern
+  wave: 2
+  id: 64017
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d03
+  key: enter.d03
+  speaker: lantern
+  wave: 2
+  id: 64018
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d04
+  key: enter.d04
+  speaker: lantern
+  wave: 1
+  id: 64019
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d05
+  key: enter.d05
+  speaker: lantern
+  wave: 2
+  id: 64020
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d06
+  key: enter.d06
+  speaker: lantern
+  wave: 2
+  id: 64021
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d08
+  key: enter.d08
+  speaker: lantern
+  wave: 3
+  id: 64022
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d09
+  key: enter.d09
+  speaker: lantern
+  wave: 3
+  id: 64023
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d10
+  key: enter.d10
+  speaker: lantern
+  wave: 3
+  id: 64024
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d12
+  key: enter.d12
+  speaker: lantern
+  wave: 3
+  id: 64025
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d13
+  key: enter.d13
+  speaker: lantern
+  wave: 4
+  id: 64026
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d14
+  key: enter.d14
+  speaker: lantern
+  wave: 4
+  id: 64027
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d07
+  key: enter.d07
+  speaker: lantern
+  wave: 5
+  id: 64028
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_enter_d11
+  key: enter.d11
+  speaker: lantern
+  wave: 5
+  id: 64029
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_look_down
+  key: directive.look_down
+  speaker: lantern
+  wave: 1
+  id: 64030
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_look_down_next
+  key: directive.look_down.next
+  speaker: lantern
+  wave: 1
+  id: 64031
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_hail
+  key: directive.hail
+  speaker: lantern
+  wave: 1
+  id: 64032
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_hail_next
+  key: directive.hail.next
+  speaker: lantern
+  wave: 1
+  id: 64033
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_hail_next_2
+  key: directive.hail.next
+  speaker: lantern
+  wave: 1
+  id: 64034
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_lock
+  key: directive.lock
+  speaker: lantern
+  wave: 1
+  id: 64035
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_lock_next
+  key: directive.lock.next
+  speaker: lantern
+  wave: 1
+  id: 64036
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_lock_next_2
+  key: directive.lock.next
+  speaker: lantern
+  wave: 1
+  id: 64037
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_manifest
+  key: directive.manifest
+  speaker: lantern
+  wave: 1
+  id: 64038
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_manifest_next
+  key: directive.manifest.next
+  speaker: lantern
+  wave: 1
+  id: 64039
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_manifest_next_2
+  key: directive.manifest.next
+  speaker: lantern
+  wave: 1
+  id: 64040
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_manifest_next_interrupted
+  key: directive.manifest.next_interrupted
+  speaker: lantern
+  wave: 1
+  id: 64041
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_winter_early
+  key: directive.winter
+  speaker: lantern
+  wave: 2
+  id: 64042
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_winter
+  key: directive.winter
+  speaker: lantern
+  wave: 2
+  id: 64043
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_leaks
+  key: directive.leaks
+  speaker: lantern
+  wave: 1
+  id: 64044
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_planted_first
+  key: directive.first_planting
+  speaker: lantern
+  wave: 1
+  id: 64045
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_banks_first
+  key: directive.banks_first
+  speaker: lantern
+  wave: 2
+  id: 64046
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_banks_last
+  key: directive.banks_last
+  speaker: lantern
+  wave: 3
+  id: 64047
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_glass
+  key: directive.glass
+  speaker: lantern
+  wave: 1
+  id: 64048
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_glass_next
+  key: directive.glass.next
+  speaker: lantern
+  wave: 1
+  id: 64049
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_hive
+  key: directive.hive
+  speaker: lantern
+  wave: 2
+  id: 64050
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_hive_next
+  key: directive.hive.next
+  speaker: lantern
+  wave: 2
+  id: 64051
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_spring
+  key: directive.spring
+  speaker: lantern
+  wave: 2
+  id: 64052
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_spring_next
+  key: directive.spring.next
+  speaker: lantern
+  wave: 2
+  id: 64053
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_lastleaf
+  key: directive.lastleaf
+  speaker: lantern
+  wave: 3
+  id: 64054
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_lastleaf_next
+  key: directive.lastleaf.next
+  speaker: lantern
+  wave: 3
+  id: 64055
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_lastleaf_next_2
+  key: directive.lastleaf.next
+  speaker: lantern
+  wave: 3
+  id: 64056
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_terraces
+  key: directive.terraces
+  speaker: lantern
+  wave: 3
+  id: 64057
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_silos
+  key: directive.silos
+  speaker: lantern
+  wave: 3
+  id: 64058
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_rot
+  key: directive.rot
+  speaker: lantern
+  wave: 3
+  id: 64059
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_harvest
+  key: directive.harvest
+  speaker: lantern
+  wave: 3
+  id: 64060
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_harvest_next
+  key: directive.harvest.next
+  speaker: lantern
+  wave: 3
+  id: 64061
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_harvest_next_missing
+  key: directive.harvest.next_missing
+  speaker: lantern
+  wave: 3
+  id: 64062
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_harvest_next_missing_2
+  key: directive.harvest.next_missing
+  speaker: lantern
+  wave: 3
+  id: 64063
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_eye
+  key: directive.eye
+  speaker: lantern
+  wave: 4
+  id: 64064
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_eye_next
+  key: directive.eye.next
+  speaker: lantern
+  wave: 4
+  id: 64065
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_year
+  key: directive.year
+  speaker: lantern
+  wave: 4
+  id: 64066
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_year_2
+  key: directive.year
+  speaker: lantern
+  wave: 4
+  id: 64067
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_thawed
+  key: directive.thawed
+  speaker: lantern
+  wave: 1
+  id: 64068
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_white_hart
+  key: directive.white_hart
+  speaker: lantern
+  wave: 2
+  id: 64069
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_sire
+  key: directive.sire
+  speaker: lantern
+  wave: 3
+  id: 64070
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_old_share
+  key: directive.old_share
+  speaker: lantern
+  wave: 3
+  id: 64071
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_orchard
+  key: directive.orchard
+  speaker: lantern
+  wave: 3
+  id: 64072
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_catalogue
+  key: directive.catalogue
+  speaker: lantern
+  wave: 3
+  id: 64073
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_sunbird
+  key: directive.sunbird
+  speaker: lantern
+  wave: 5
+  id: 64074
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_first_bull
+  key: directive.first_bull
+  speaker: lantern
+  wave: 5
+  id: 64075
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_hatch_warden
+  key: kill.hatch_warden
+  speaker: lantern
+  wave: 1
+  id: 64076
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_archivist
+  key: kill.archivist
+  speaker: lantern
+  wave: 1
+  id: 64077
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_first_griffin
+  key: kill.first_griffin
+  speaker: lantern
+  wave: 1
+  id: 64078
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_islandback
+  key: kill.islandback
+  speaker: lantern
+  wave: 2
+  id: 64079
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_husbandman
+  key: kill.husbandman
+  speaker: lantern
+  wave: 4
+  id: 64080
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_break_first
+  key: voice.break_first
+  speaker: lantern
+  wave: 1
+  id: 64081
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_break_rule
+  key: voice.break_rule
+  speaker: lantern
+  wave: 1
+  id: 64083
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_spell_wasted
+  key: voice.spell_wasted
+  speaker: lantern
+  wave: 2
+  id: 64085
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_drop_after
+  key: voice.drop_after
+  speaker: lantern
+  wave: 1
+  id: 64086
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_burst_after
+  key: voice.burst_after
+  speaker: lantern
+  wave: 1
+  id: 64087
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_broke_first
+  key: voice.broke_first
+  speaker: lantern
+  wave: 1
+  id: 64088
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_swim_first
+  key: voice.swim_first
+  speaker: lantern
+  wave: 3
+  id: 64089
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_dive_first
+  key: voice.dive_first
+  speaker: lantern
+  wave: 1
+  id: 64090
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_dive_first_2
+  key: voice.dive_first
+  speaker: lantern
+  wave: 1
+  id: 64091
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_valve_kill
+  key: voice.valve_kill
+  speaker: lantern
+  wave: 3
+  id: 64092
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_hazard_kill
+  key: voice.hazard_kill
+  speaker: lantern
+  wave: 1
+  id: 64093
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_watched_kill
+  key: voice.watched_kill
+  speaker: lantern
+  wave: 1
+  id: 64094
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_other_side_kill
+  key: voice.other_side_kill
+  speaker: lantern
+  wave: 1
+  id: 64095
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_sweep_first
+  key: voice.sweep_first
+  speaker: lantern
+  wave: 1
+  id: 64096
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_regard_first
+  key: voice.regard_first
+  speaker: lantern
+  wave: 3
+  id: 64098
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_cradle_first
+  key: voice.cradle_first
+  speaker: lantern
+  wave: 1
+  id: 64099
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_cradle_first_2
+  key: voice.cradle_first
+  speaker: lantern
+  wave: 1
+  id: 64100
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_planted
+  key: voice.planted
+  speaker: lantern
+  wave: 1
+  id: 64101
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_halt_first
+  key: voice.halt_first
+  speaker: lantern
+  wave: 1
+  id: 64102
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_food_free
+  key: voice.food_free
+  speaker: lantern
+  wave: 1
+  id: 64103
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_beacon_home
+  key: voice.beacon_home
+  speaker: lantern
+  wave: 1
+  id: 64104
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_tall_drawers
+  key: voice.tall_drawers
+  speaker: lantern
+  wave: 1
+  id: 64105
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_night_first
+  key: voice.night_first
+  speaker: lantern
+  wave: 4
+  id: 64106
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_dawn_first
+  key: voice.dawn_first
+  speaker: lantern
+  wave: 4
+  id: 64107
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_surprise_d02_1
+  key: surprise.D02-1
+  speaker: lantern
+  wave: 1
+  id: 64108
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_surprise_d04_2
+  key: surprise.D04-2
+  speaker: lantern
+  wave: 1
+  id: 64109
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_surprise_d06_1
+  key: surprise.D06-1
+  speaker: lantern
+  wave: 2
+  id: 64110
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_surprise_d08_1
+  key: surprise.D08-1
+  speaker: lantern
+  wave: 3
+  id: 64111
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_surprise_d09_2
+  key: surprise.D09-2
+  speaker: lantern
+  wave: 3
+  id: 64112
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_surprise_f_2
+  key: surprise.F-2
+  speaker: lantern
+  wave: 2
+  id: 64113
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_surprise_d14
+  key: surprise.D14
+  speaker: lantern
+  wave: 4
+  id: 64114
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_drop_sprung_1
+  key: pool.drop.sprung
+  speaker: lantern
+  wave: 1
+  id: 64115
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_drop_sprung_2
+  key: pool.drop.sprung
+  speaker: lantern
+  wave: 1
+  id: 64116
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_drop_after_1
+  key: pool.drop.after
+  speaker: lantern
+  wave: 1
+  id: 64117
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_drop_after_2
+  key: pool.drop.after
+  speaker: lantern
+  wave: 1
+  id: 64118
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_drop_after_3
+  key: pool.drop.after
+  speaker: lantern
+  wave: 1
+  id: 64119
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_burst_sprung_1
+  key: pool.burst.sprung
+  speaker: lantern
+  wave: 1
+  id: 64120
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_burst_sprung_2
+  key: pool.burst.sprung
+  speaker: lantern
+  wave: 1
+  id: 64121
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_burst_after_1
+  key: pool.burst.after
+  speaker: lantern
+  wave: 1
+  id: 64122
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_burst_after_2
+  key: pool.burst.after
+  speaker: lantern
+  wave: 1
+  id: 64123
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_hatch_sprung_1
+  key: pool.hatch.sprung
+  speaker: lantern
+  wave: 1
+  id: 64124
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_hatch_sprung_2
+  key: pool.hatch.sprung
+  speaker: lantern
+  wave: 1
+  id: 64125
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_hatch_after_1
+  key: pool.hatch.after
+  speaker: lantern
+  wave: 1
+  id: 64126
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_hatch_after_2
+  key: pool.hatch.after
+  speaker: lantern
+  wave: 1
+  id: 64127
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_cells_sprung_1
+  key: pool.cells.sprung
+  speaker: lantern
+  wave: 3
+  id: 64128
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_cells_after_1
+  key: pool.cells.after
+  speaker: lantern
+  wave: 3
+  id: 64129
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_thaw_sprung_1
+  key: pool.thaw.sprung
+  speaker: lantern
+  wave: 1
+  id: 64130
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_thaw_after_1
+  key: pool.thaw.after
+  speaker: lantern
+  wave: 1
+  id: 64131
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_reveal_sprung_1
+  key: pool.reveal.sprung
+  speaker: lantern
+  wave: 2
+  id: 64132
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_reveal_after_1
+  key: pool.reveal.after
+  speaker: lantern
+  wave: 2
+  id: 64133
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_broke_after_1
+  key: pool.broke.after
+  speaker: lantern
+  wave: 1
+  id: 64134
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_broke_after_2
+  key: pool.broke.after
+  speaker: lantern
+  wave: 1
+  id: 64135
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_broke_after_3
+  key: pool.broke.after
+  speaker: lantern
+  wave: 1
+  id: 64136
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_threeway_first
+  key: event.threeway_first
+  speaker: lantern
+  wave: 1
+  id: 64137
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_threeway_1
+  key: pool.threeway
+  speaker: lantern
+  wave: 1
+  id: 64138
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_threeway_2
+  key: pool.threeway
+  speaker: lantern
+  wave: 1
+  id: 64139
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_threeway_3
+  key: pool.threeway
+  speaker: lantern
+  wave: 1
+  id: 64140
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_sweep_1
+  key: pool.sweep
+  speaker: lantern
+  wave: 1
+  id: 64141
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_sweep_2
+  key: pool.sweep
+  speaker: lantern
+  wave: 1
+  id: 64142
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_decant_first
+  key: event.decant_first
+  speaker: lantern
+  wave: 1
+  id: 64143
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_bank_first
+  key: event.bank_first
+  speaker: lantern
+  wave: 1
+  id: 64144
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_post_first
+  key: event.post_first
+  speaker: lantern
+  wave: 3
+  id: 64145
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_leak_thrown
+  key: event.leak_thrown
+  speaker: lantern
+  wave: 1
+  id: 64146
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_regard_hit
+  key: event.regard_hit
+  speaker: lantern
+  wave: 3
+  id: 64147
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_regard_dodged_1
+  key: pool.regard_dodged
+  speaker: lantern
+  wave: 3
+  id: 64148
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_pool_regard_dodged_2
+  key: pool.regard_dodged
+  speaker: lantern
+  wave: 3
+  id: 64149
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_flour_lit
+  key: event.flour_lit
+  speaker: lantern
+  wave: 3
+  id: 64150
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_spore
+  key: event.spore
+  speaker: lantern
+  wave: 3
+  id: 64151
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_mill_sweep
+  key: event.mill_sweep
+  speaker: lantern
+  wave: 3
+  id: 64152
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_drum
+  key: event.drum
+  speaker: lantern
+  wave: 3
+  id: 64153
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_flare
+  key: event.flare
+  speaker: lantern
+  wave: 4
+  id: 64154
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_coolant
+  key: event.coolant
+  speaker: lantern
+  wave: 2
+  id: 64155
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_honey_wade
+  key: event.honey_wade
+  speaker: lantern
+  wave: 2
+  id: 64156
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_mist
+  key: event.mist
+  speaker: lantern
+  wave: 1
+  id: 64157
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_breath_out
+  key: event.breath_out
+  speaker: lantern
+  wave: 1
+  id: 64158
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_honey_tap
+  key: event.honey_tap
+  speaker: lantern
+  wave: 2
+  id: 64159
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_sap_tap
+  key: event.sap_tap
+  speaker: lantern
+  wave: 2
+  id: 64160
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_dew_basin
+  key: event.dew_basin
+  speaker: lantern
+  wave: 1
+  id: 64161
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_windfall_drunk
+  key: event.windfall_drunk
+  speaker: lantern
+  wave: 3
+  id: 64162
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_smoker
+  key: event.smoker
+  speaker: lantern
+  wave: 2
+  id: 64163
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_handcar
+  key: event.handcar
+  speaker: lantern
+  wave: 1
+  id: 64164
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_ripe_a
+  key: voice.ripe_a
+  speaker: lantern
+  wave: 1
+  id: 64165
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_ripe_b
+  key: voice.ripe_b
+  speaker: lantern
+  wave: 1
+  id: 64166
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_fruit_first
+  key: event.fruit_first
+  speaker: lantern
+  wave: 1
+  id: 64167
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_fruit_full
+  key: event.fruit_full
+  speaker: lantern
+  wave: 1
+  id: 64168
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_tree_bare
+  key: event.tree_bare
+  speaker: lantern
+  wave: 1
+  id: 64169
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_type_planted
+  key: event.type_planted
+  speaker: lantern
+  wave: 1
+  id: 64170
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_seed_first
+  key: event.seed_first
+  speaker: lantern
+  wave: 1
+  id: 64171
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_griffin_tube
+  key: event.griffin_tube
+  speaker: lantern
+  wave: 1
+  id: 64172
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_thawed_wakes
+  key: event.thawed_wakes
+  speaker: lantern
+  wave: 1
+  id: 64173
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_shelves
+  key: event.shelves
+  speaker: lantern
+  wave: 1
+  id: 64174
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_engine_start
+  key: event.engine_start
+  speaker: lantern
+  wave: 3
+  id: 64175
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_island
+  key: event.island
+  speaker: lantern
+  wave: 2
+  id: 64176
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_rebirth
+  key: event.rebirth
+  speaker: lantern
+  wave: 5
+  id: 64177
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_manifest_skipped
+  key: voice.manifest_skipped
+  speaker: lantern
+  wave: 3
+  id: 64180
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_fallow_first
+  key: event.fallow_first
+  speaker: lantern
+  wave: 4
+  id: 64181
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_fallow_last
+  key: event.fallow_last
+  speaker: lantern
+  wave: 4
+  id: 64182
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_event_gardeners_neutral
+  key: event.gardeners_neutral
+  speaker: lantern
+  wave: 4
+  id: 64183
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_twin_known_1
+  key: event.gardeners_neutral
+  speaker: lantern
+  wave: 4
+  id: 64184
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_twin_known_2
+  key: directive.leaks
+  speaker: lantern
+  wave: 1
+  id: 64185
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_limb
+  key: place.limb
+  speaker: lantern
+  wave: 1
+  id: 64186
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_glass
+  key: place.glass
+  speaker: lantern
+  wave: 1
+  id: 64187
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_lift
+  key: place.lift
+  speaker: lantern
+  wave: 1
+  id: 64188
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_tree
+  key: place.tree
+  speaker: lantern
+  wave: 2
+  id: 64189
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_fall
+  key: place.fall
+  speaker: lantern
+  wave: 1
+  id: 64190
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_season_lock
+  key: place.season_lock
+  speaker: lantern
+  wave: 2
+  id: 64191
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_swath
+  key: place.swath
+  speaker: lantern
+  wave: 3
+  id: 64192
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_lantern_place_midden
+  key: place.midden
+  speaker: lantern
+  wave: 3
+  id: 64193
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_specimen
+  key: ship.D01-1
+  speaker: ship
+  wave: 1
+  id: 64194
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_reader
+  key: ship.D02-3
+  speaker: ship
+  wave: 1
+  id: 64195
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_overdue
+  key: ship.D04-2
+  speaker: ship
+  wave: 1
+  id: 64196
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_clearing
+  key: ship.D06-3
+  speaker: ship
+  wave: 2
+  id: 64197
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_start
+  key: ship.D12-3
+  speaker: ship
+  wave: 3
+  id: 64198
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_d03_1
+  key: ship.D03-1
+  speaker: ship
+  wave: 2
+  id: 64199
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_d08_1
+  key: ship.D08-1
+  speaker: ship
+  wave: 3
+  id: 64200
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_d12_1
+  key: ship.D12-1
+  speaker: ship
+  wave: 3
+  id: 64201
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_d13_1
+  key: ship.D13-1
+  speaker: ship
+  wave: 4
+  id: 64202
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_d13_2
+  key: ship.D13-2
+  speaker: ship
+  wave: 4
+  id: 64203
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_d14_3
+  key: ship.D14-3
+  speaker: ship
+  wave: 4
+  id: 64204
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_f_2
+  key: ship.F-2
+  speaker: ship
+  wave: 2
+  id: 64205
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_l_1
+  key: ship.L-1
+  speaker: ship
+  wave: 3
+  id: 64206
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_sweep_a
+  key: ship.sweep_a
+  speaker: ship
+  wave: 1
+  id: 64207
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_sweep_b
+  key: ship.sweep_b
+  speaker: ship
+  wave: 1
+  id: 64208
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_decant
+  key: ship.decant
+  speaker: ship
+  wave: 1
+  id: 64209
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_season_lock
+  key: ship.season_lock
+  speaker: ship
+  wave: 2
+  id: 64210
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_lift
+  key: ship.lift
+  speaker: ship
+  wave: 1
+  id: 64211
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_flare
+  key: ship.flare
+  speaker: ship
+  wave: 4
+  id: 64212
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+- name: kr_ship_helm
+  key: ship.helm
+  speaker: ship
+  wave: 4
+  id: 64213
+  status: agreed
+  stand_in: text only (the voice queue shows the line)
+music:
+- name: kr_music_rind
+  track: 94001
+  plays_on: The Rind, D01, D02, D03
+  wave: 1
+  stand_in: silence (the map has no track)
+- name: kr_music_firstleaf
+  track: 94002
+  plays_on: Firstleaf
+  wave: 1
+  stand_in: silence (the map has no track)
+- name: kr_music_lastleaf
+  track: 94003
+  plays_on: Lastleaf
+  wave: 3
+  stand_in: silence (the map has no track)
+- name: kr_music_glasshouse
+  track: 94004
+  plays_on: D04, D07, D09
+  wave: 1
+  stand_in: silence (the map has no track)
+- name: kr_music_apiary
+  track: 94005
+  plays_on: D05
+  wave: 2
+  stand_in: silence (the map has no track)
+- name: kr_music_heartwood
+  track: 94006
+  plays_on: D06
+  wave: 2
+  stand_in: silence (the map has no track)
+- name: kr_music_granary
+  track: 94007
+  plays_on: D08, D11, D12
+  wave: 3
+  stand_in: silence (the map has no track)
+- name: kr_music_rot
+  track: 94008
+  plays_on: D10
+  wave: 3
+  stand_in: silence (the map has no track)
+- name: kr_music_sunworks
+  track: 94009
+  plays_on: D13, D14
+  wave: 4
+  stand_in: silence (the map has no track)
+- name: kr_music_husbandman
+  track: 94010
+  plays_on: D14's arena
+  wave: 4
+  stand_in: silence (the map has no track)
+- name: kr_music_turned_year
+  track: 94011
+  plays_on: both decks from QBit 121060
+  wave: 4
+  stand_in: silence (the map has no track)
+beds:
+- name: kr_amb_rind
+  where: The Rind
+  placed_by: D
+  wave: 1
+  id: 64400
+  stand_in: none
+- name: kr_amb_firstleaf
+  where: Firstleaf
+  placed_by: O
+  wave: 1
+  id: 64401
+  stand_in: none
+- name: kr_amb_firstleaf_fallow
+  where: Firstleaf after 121060
+  placed_by: O
+  wave: 4
+  id: 64402
+  stand_in: none
+- name: kr_amb_lastleaf
+  where: Lastleaf
+  placed_by: O
+  wave: 3
+  id: 64403
+  stand_in: none
+- name: kr_amb_lastleaf_fallow
+  where: Lastleaf after 121060
+  placed_by: O
+  wave: 4
+  id: 64404
+  stand_in: none
+- name: kr_amb_rime_alloy
+  where: D01, D02, D03
+  placed_by: D
+  wave: 1
+  id: 64405
+  stand_in: none
+- name: kr_amb_glasshouse
+  where: D04, D07, D09
+  placed_by: D
+  wave: 1
+  id: 64406
+  stand_in: none
+- name: kr_amb_comb
+  where: D05
+  placed_by: D
+  wave: 2
+  id: 64407
+  stand_in: none
+- name: kr_amb_heartwood
+  where: D06
+  placed_by: D
+  wave: 2
+  id: 64408
+  stand_in: none
+- name: kr_amb_granary
+  where: D08, D11, D12
+  placed_by: D
+  wave: 3
+  id: 64409
+  stand_in: none
+- name: kr_amb_rot
+  where: D10
+  placed_by: D
+  wave: 3
+  id: 64410
+  stand_in: none
+- name: kr_amb_sunworks
+  where: D13, D14
+  placed_by: D
+  wave: 4
+  id: 64411
+  stand_in: none
+loops:
+- name: kr_loop_leak
+  where: the eight leaks, the Rind
+  placed_by: D
+  wave: 1
+  id: 64420
+  stand_in: none
+- name: kr_loop_fall_snow
+  where: the Fall, Firstleaf
+  placed_by: O
+  wave: 1
+  id: 64421
+  stand_in: none
+- name: kr_loop_halt
+  where: the fourteen halts
+  placed_by: O
+  wave: 1
+  id: 64422
+  stand_in: none
+- name: kr_loop_bank
+  where: the decanting banks
+  placed_by: O
+  wave: 1
+  id: 64423
+  stand_in: none
+- name: kr_loop_sluice
+  where: the Sluice, Firstleaf
+  placed_by: O
+  wave: 2
+  id: 64424
+  stand_in: none
+- name: kr_loop_hive_spire
+  where: the Apiary's spires
+  placed_by: O
+  wave: 2
+  id: 64425
+  stand_in: none
+- name: kr_loop_coolant
+  where: D03's coolant
+  placed_by: D
+  wave: 2
+  id: 64426
+  stand_in: none
+- name: kr_loop_combine
+  where: the Combine, Lastleaf
+  placed_by: O
+  wave: 3
+  id: 64427
+  stand_in: none
+- name: kr_loop_midden
+  where: the Midden, Lastleaf
+  placed_by: O
+  wave: 3
+  id: 64428
+  stand_in: none
+- name: kr_loop_drum
+  where: D12's drum and belts
+  placed_by: D
+  wave: 3
+  id: 64429
+  stand_in: none
+monsters:
+- family: pruners
+  block: 12010
+  borrow: Wasp Warrior
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_pruners_attack
+    death: kr_pruners_death
+    wince: kr_pruners_wince
+    fidget: kr_pruners_fidget
+  ids:
+    attack: 64510
+    death: 64511
+    wince: 64512
+    fidget: 64513
+  stand_in: the borrow's sounds (Wasp Warrior)
+- family: arborists
+  block: 12020
+  borrow: Golem
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_arborists_attack
+    death: kr_arborists_death
+    wince: kr_arborists_wince
+    fidget: kr_arborists_fidget
+  ids:
+    attack: 64520
+    death: 64521
+    wince: 64522
+    fidget: 64523
+  stand_in: the borrow's sounds (Golem)
+- family: sowers
+  block: 12030
+  borrow: Robot
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_sowers_attack
+    death: kr_sowers_death
+    wince: kr_sowers_wince
+    fidget: kr_sowers_fidget
+  ids:
+    attack: 64530
+    death: 64531
+    wince: 64532
+    fidget: 64533
+  stand_in: the borrow's sounds (Robot)
+- family: misters
+  block: 12040
+  borrow: BRobot
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_misters_attack
+    death: kr_misters_death
+    wince: kr_misters_wince
+    fidget: kr_misters_fidget
+  ids:
+    attack: 64540
+    death: 64541
+    wince: 64542
+    fidget: 64543
+  stand_in: the borrow's sounds (BRobot)
+- family: tillers
+  block: 12050
+  borrow: Juggernaut
+  plan: own
+  wave: 3
+  sounds:
+    attack: kr_tillers_attack
+    death: kr_tillers_death
+    wince: kr_tillers_wince
+    fidget: kr_tillers_fidget
+  ids:
+    attack: 64550
+    death: 64551
+    wince: 64552
+    fidget: 64553
+  stand_in: the borrow's sounds (Juggernaut)
+- family: heliostats
+  block: 12060
+  borrow: Robot
+  plan: own
+  wave: 3
+  sounds:
+    attack: kr_heliostats_attack
+    death: kr_heliostats_death
+    wince: kr_heliostats_wince
+    fidget: kr_heliostats_fidget
+  ids:
+    attack: 64560
+    death: 64561
+    wince: 64562
+    fidget: 64563
+  stand_in: the borrow's sounds (Robot)
+- family: pruners2
+  block: 12070
+  borrow: Wasp Warrior
+  plan: pitch:pruners
+  wave: 3
+  sounds:
+    attack: kr_pruners2_attack
+    death: kr_pruners2_death
+    wince: kr_pruners2_wince
+    fidget: kr_pruners2_fidget
+  ids:
+    attack: 64570
+    death: 64571
+    wince: 64572
+    fidget: 64573
+  stand_in: the borrow's sounds (Wasp Warrior)
+- family: arborists2
+  block: 12080
+  borrow: Golem
+  plan: pitch:arborists
+  wave: 3
+  sounds:
+    attack: kr_arborists2_attack
+    death: kr_arborists2_death
+    wince: kr_arborists2_wince
+    fidget: kr_arborists2_fidget
+  ids:
+    attack: 64580
+    death: 64581
+    wince: 64582
+    fidget: 64583
+  stand_in: the borrow's sounds (Golem)
+- family: sowers2
+  block: 12090
+  borrow: Robot
+  plan: pitch:sowers
+  wave: 3
+  sounds:
+    attack: kr_sowers2_attack
+    death: kr_sowers2_death
+    wince: kr_sowers2_wince
+    fidget: kr_sowers2_fidget
+  ids:
+    attack: 64590
+    death: 64591
+    wince: 64592
+    fidget: 64593
+  stand_in: the borrow's sounds (Robot)
+- family: turrets
+  block: 12100
+  borrow: Robot
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_turrets_attack
+    death: kr_turrets_death
+    wince: kr_turrets_wince
+    fidget: kr_turrets_fidget
+  ids:
+    attack: 64600
+    death: 64601
+    wince: 64602
+    fidget: 64603
+  stand_in: the borrow's sounds (Robot)
+- family: wardens
+  block: 12110
+  borrow: Titan
+  plan: own
+  wave: 2
+  sounds:
+    attack: kr_wardens_attack
+    death: kr_wardens_death
+    wince: kr_wardens_wince
+    fidget: kr_wardens_fidget
+  ids:
+    attack: 64610
+    death: 64611
+    wince: 64612
+    fidget: 64613
+  stand_in: the borrow's sounds (Titan)
+- family: great_machines
+  block: 12120
+  borrow: Robot
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_great_machines_attack
+    death: kr_great_machines_death
+    wince: kr_great_machines_wince
+    fidget: kr_great_machines_fidget
+  ids:
+    attack: 64620
+    death: 64621
+    wince: 64622
+    fidget: 64623
+  stand_in: the borrow's sounds (Robot)
+- family: husbandman
+  block: 12130
+  borrow: Titan
+  plan: own
+  wave: 4
+  sounds:
+    attack: kr_husbandman_attack
+    death: kr_husbandman_death
+    wince: kr_husbandman_wince
+    fidget: kr_husbandman_fidget
+  ids:
+    attack: 64630
+    death: 64631
+    wince: 64632
+    fidget: 64633
+  stand_in: the borrow's sounds (Titan)
+- family: weavers
+  block: 12340
+  borrow: Spider
+  plan: borrow
+  wave: 1
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64840
+    death: 64841
+    wince: 64842
+    fidget: 64843
+  stand_in: the borrow's sounds (Spider)
+- family: rime_walkers
+  block: 12320
+  borrow: Crystal Walker
+  plan: borrow
+  wave: 1
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64820
+    death: 64821
+    wince: 64822
+    fidget: 64823
+  stand_in: the borrow's sounds (Crystal Walker)
+- family: yetis
+  block: 12330
+  borrow: Ogre Warrior
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_yetis_attack
+    death: kr_yetis_death
+    wince: kr_yetis_wince
+    fidget: kr_yetis_fidget
+  ids:
+    attack: 64830
+    death: 64831
+    wince: 64832
+    fidget: 64833
+  stand_in: the borrow's sounds (Ogre Warrior)
+- family: bloomstags
+  block: 12200
+  borrow: Unicorn
+  plan: own
+  wave: 2
+  sounds:
+    attack: kr_bloomstags_attack
+    death: kr_bloomstags_death
+    wince: kr_bloomstags_wince
+    fidget: kr_bloomstags_fidget
+  ids:
+    attack: 64700
+    death: 64701
+    wince: 64702
+    fidget: 64703
+  stand_in: the borrow's sounds (Unicorn)
+- family: snapdragons
+  block: 12210
+  borrow: Treant
+  plan: own
+  wave: 2
+  sounds:
+    attack: kr_snapdragons_attack
+    death: kr_snapdragons_death
+    wince: kr_snapdragons_wince
+    fidget: kr_snapdragons_fidget
+  ids:
+    attack: 64710
+    death: 64711
+    wince: 64712
+    fidget: 64713
+  stand_in: the borrow's sounds (Treant)
+- family: pollinators
+  block: 12220
+  borrow: Wasp Warrior
+  plan: borrow
+  wave: 2
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64720
+    death: 64721
+    wince: 64722
+    fidget: 64723
+  stand_in: the borrow's sounds (Wasp Warrior)
+- family: mantises
+  block: 12230
+  borrow: Spider
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_mantises_attack
+    death: kr_mantises_death
+    wince: kr_mantises_wince
+    fidget: kr_mantises_fidget
+  ids:
+    attack: 64730
+    death: 64731
+    wince: 64732
+    fidget: 64733
+  stand_in: the borrow's sounds (Spider)
+- family: treants
+  block: 12240
+  borrow: Treant
+  plan: borrow
+  wave: 2
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64740
+    death: 64741
+    wince: 64742
+    fidget: 64743
+  stand_in: the borrow's sounds (Treant)
+- family: unicorns
+  block: 12250
+  borrow: Unicorn
+  plan: borrow
+  wave: 2
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64750
+    death: 64751
+    wince: 64752
+    fidget: 64753
+  stand_in: the borrow's sounds (Unicorn)
+- family: griffins
+  block: 12260
+  borrow: Griffin
+  plan: borrow
+  wave: 1
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64760
+    death: 64761
+    wince: 64762
+    fidget: 64763
+  stand_in: the borrow's sounds (Griffin)
+- family: damselflies
+  block: 12270
+  borrow: Dragonfly
+  plan: borrow
+  wave: 2
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64770
+    death: 64771
+    wince: 64772
+    fidget: 64773
+  stand_in: the borrow's sounds (Dragonfly)
+- family: koi
+  block: 12280
+  borrow: Sea Monster
+  plan: borrow
+  wave: 2
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64780
+    death: 64781
+    wince: 64782
+    fidget: 64783
+  stand_in: the borrow's sounds (Sea Monster)
+- family: islandback
+  block: 12290
+  borrow: Dragon Turtle
+  plan: borrow
+  wave: 2
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64790
+    death: 64791
+    wince: 64792
+    fidget: 64793
+  stand_in: the borrow's sounds (Dragon Turtle)
+- family: couatls
+  block: 12300
+  borrow: Couatl (winged snake)
+  plan: borrow
+  wave: 2
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64800
+    death: 64801
+    wince: 64802
+    fidget: 64803
+  stand_in: the borrow's sounds (Couatl (winged snake))
+- family: seedlights
+  block: 12310
+  borrow: Will ' O Wisp
+  plan: borrow
+  wave: 1
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64810
+    death: 64811
+    wince: 64812
+    fidget: 64813
+  stand_in: the borrow's sounds (Will ' O Wisp)
+- family: banks1
+  block: 12350
+  borrow: Gargoyle
+  plan: own
+  wave: 1
+  sounds:
+    attack: kr_banks1_attack
+    death: kr_banks1_death
+    wince: kr_banks1_wince
+    fidget: kr_banks1_fidget
+  ids:
+    attack: 64850
+    death: 64851
+    wince: 64852
+    fidget: 64853
+  stand_in: the borrow's sounds (Gargoyle)
+- family: shrikes
+  block: 12360
+  borrow: Harpy
+  plan: own
+  wave: 2
+  sounds:
+    attack: kr_shrikes_attack
+    death: kr_shrikes_death
+    wince: kr_shrikes_wince
+    fidget: kr_shrikes_fidget
+  ids:
+    attack: 64860
+    death: 64861
+    wince: 64862
+    fidget: 64863
+  stand_in: the borrow's sounds (Harpy)
+- family: hydras
+  block: 12400
+  borrow: Hydra
+  plan: borrow
+  wave: 3
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64900
+    death: 64901
+    wince: 64902
+    fidget: 64903
+  stand_in: the borrow's sounds (Hydra)
+- family: treants2
+  block: 12410
+  borrow: Treant
+  plan: borrow
+  wave: 3
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64910
+    death: 64911
+    wince: 64912
+    fidget: 64913
+  stand_in: the borrow's sounds (Treant)
+- family: furrowbacks
+  block: 12420
+  borrow: Thunder Lizard
+  plan: own
+  wave: 3
+  sounds:
+    attack: kr_furrowbacks_attack
+    death: kr_furrowbacks_death
+    wince: kr_furrowbacks_wince
+    fidget: kr_furrowbacks_fidget
+  ids:
+    attack: 64920
+    death: 64921
+    wince: 64922
+    fidget: 64923
+  stand_in: the borrow's sounds (Thunder Lizard)
+- family: greenwolves
+  block: 12430
+  borrow: Dire Wolf
+  plan: borrow
+  wave: 3
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64930
+    death: 64931
+    wince: 64932
+    fidget: 64933
+  stand_in: the borrow's sounds (Dire Wolf)
+- family: basilisks
+  block: 12440
+  borrow: Thunder Lizard
+  plan: own
+  wave: 3
+  sounds:
+    attack: kr_basilisks_attack
+    death: kr_basilisks_death
+    wince: kr_basilisks_wince
+    fidget: kr_basilisks_fidget
+  ids:
+    attack: 64940
+    death: 64941
+    wince: 64942
+    fidget: 64943
+  stand_in: the borrow's sounds (Thunder Lizard)
+- family: bulls
+  block: 12450
+  borrow: Gorgon
+  plan: own
+  wave: 5
+  sounds:
+    attack: kr_bulls_attack
+    death: kr_bulls_death
+    wince: kr_bulls_wince
+    fidget: kr_bulls_fidget
+  ids:
+    attack: 64950
+    death: 64951
+    wince: 64952
+    fidget: 64953
+  stand_in: the borrow's sounds (Gorgon)
+- family: mycoids
+  block: 12460
+  borrow: Gargoyle
+  plan: own
+  wave: 3
+  sounds:
+    attack: kr_mycoids_attack
+    death: kr_mycoids_death
+    wince: kr_mycoids_wince
+    fidget: kr_mycoids_fidget
+  ids:
+    attack: 64960
+    death: 64961
+    wince: 64962
+    fidget: 64963
+  stand_in: the borrow's sounds (Gargoyle)
+- family: culls
+  block: 12470
+  borrow: BHydra
+  plan: own
+  wave: 3
+  sounds:
+    attack: kr_culls_attack
+    death: kr_culls_death
+    wince: kr_culls_wince
+    fidget: kr_culls_fidget
+  ids:
+    attack: 64970
+    death: 64971
+    wince: 64972
+    fidget: 64973
+  stand_in: the borrow's sounds (BHydra)
+- family: gleaners
+  block: 12480
+  borrow: Harpy
+  plan: own
+  wave: 3
+  sounds:
+    attack: kr_gleaners_attack
+    death: kr_gleaners_death
+    wince: kr_gleaners_wince
+    fidget: kr_gleaners_fidget
+  ids:
+    attack: 64980
+    death: 64981
+    wince: 64982
+    fidget: 64983
+  stand_in: the borrow's sounds (Harpy)
+- family: seedlights2
+  block: 12490
+  borrow: Will ' O Wisp
+  plan: borrow
+  wave: 3
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 64990
+    death: 64991
+    wince: 64992
+    fidget: 64993
+  stand_in: the borrow's sounds (Will ' O Wisp)
+- family: koi2
+  block: 12500
+  borrow: Sea Monster
+  plan: borrow
+  wave: 3
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 65000
+    death: 65001
+    wince: 65002
+    fidget: 65003
+  stand_in: the borrow's sounds (Sea Monster)
+- family: banks2
+  block: 12510
+  borrow: Gargoyle
+  plan: pitch:banks1
+  wave: 3
+  sounds:
+    attack: kr_banks2_attack
+    death: kr_banks2_death
+    wince: kr_banks2_wince
+    fidget: kr_banks2_fidget
+  ids:
+    attack: 65010
+    death: 65011
+    wince: 65012
+    fidget: 65013
+  stand_in: the borrow's sounds (Gargoyle)
+- family: banks3
+  block: 12520
+  borrow: Gargoyle
+  plan: pitch:banks1
+  wave: 3
+  sounds:
+    attack: kr_banks3_attack
+    death: kr_banks3_death
+    wince: kr_banks3_wince
+    fidget: kr_banks3_fidget
+  ids:
+    attack: 65020
+    death: 65021
+    wince: 65022
+    fidget: 65023
+  stand_in: the borrow's sounds (Gargoyle)
+- family: sire
+  block: 12530
+  borrow: Dragon
+  plan: borrow
+  wave: 3
+  sounds:
+    attack: null
+    death: null
+    wince: null
+    fidget: null
+  ids:
+    attack: 65030
+    death: 65031
+    wince: 65032
+    fidget: 65033
+  stand_in: the borrow's sounds (Dragon)
+- family: sensor_posts
+  block: 12550
+  borrow: Gargoyle
+  plan: fixture
+  wave: 3
+  note: 'no voice: the break sound of its material (things)'
+- family: hung
+  block: 12560
+  borrow: Gargoyle
+  plan: fixture
+  wave: 2
+  note: 'no voice: the break sound of its material (things)'
+- family: breakables
+  block: 12570
+  borrow: Gargoyle
+  plan: fixture
+  wave: 1
+  note: 'no voice: the break sound of its material (things)'
+bosses:
+- name: hatch_warden
+  family: great_machines
+  wave: 1
+  sounds:
+    attack: kr_hatch_warden_attack
+    death: kr_hatch_warden_death
+    wince: kr_hatch_warden_wince
+    fidget: kr_hatch_warden_fidget
+  ids:
+    attack: 65400
+    death: 65401
+    wince: 65402
+    fidget: 65403
+  stand_in: its family's set
+- name: miller
+  family: great_machines
+  wave: 3
+  sounds:
+    attack: kr_miller_attack
+    death: kr_miller_death
+    wince: kr_miller_wince
+    fidget: kr_miller_fidget
+  ids:
+    attack: 65404
+    death: 65405
+    wince: 65406
+    fidget: 65407
+  stand_in: its family's set
+- name: lamplighter
+  family: great_machines
+  wave: 4
+  sounds:
+    attack: kr_lamplighter_attack
+    death: kr_lamplighter_death
+    wince: kr_lamplighter_wince
+    fidget: kr_lamplighter_fidget
+  ids:
+    attack: 65408
+    death: 65409
+    wince: 65410
+    fidget: 65411
+  stand_in: its family's set
+- name: winter_warden
+  family: wardens
+  wave: 2
+  sounds:
+    attack: kr_winter_warden_attack
+    death: kr_winter_warden_death
+    wince: kr_winter_warden_wince
+    fidget: kr_winter_warden_fidget
+  ids:
+    attack: 65412
+    death: 65413
+    wince: 65414
+    fidget: 65415
+  stand_in: its family's set
+- name: spring_warden
+  family: wardens
+  wave: 2
+  sounds:
+    attack: kr_spring_warden_attack
+    death: kr_spring_warden_death
+    wince: kr_spring_warden_wince
+    fidget: kr_spring_warden_fidget
+  ids:
+    attack: 65416
+    death: 65417
+    wince: 65418
+    fidget: 65419
+  stand_in: its family's set
+- name: harvest_warden
+  family: wardens
+  wave: 3
+  sounds:
+    attack: kr_harvest_warden_attack
+    death: kr_harvest_warden_death
+    wince: kr_harvest_warden_wince
+    fidget: kr_harvest_warden_fidget
+  ids:
+    attack: 65420
+    death: 65421
+    wince: 65422
+    fidget: 65423
+  stand_in: its family's set
+- name: comb_queen
+  family: pollinators
+  wave: 2
+  sounds:
+    attack: kr_comb_queen_attack
+    death: kr_comb_queen_death
+    wince: kr_comb_queen_wince
+    fidget: kr_comb_queen_fidget
+  ids:
+    attack: 65424
+    death: 65425
+    wince: 65426
+    fidget: 65427
+  stand_in: its family's set
+missiles:
+- missile: KRSawDisc
+  launch: kr_missile_sawdisc_launch
+  impact: kr_missile_sawdisc_impact
+  wave: 2
+  ids:
+  - 65100
+  - 65101
+  stand_in: the `like` object's sound
+- missile: KRSeedPod
+  launch: kr_missile_seedpod_launch
+  impact: kr_missile_seedpod_impact
+  wave: 2
+  ids:
+  - 65102
+  - 65103
+  stand_in: the `like` object's sound
+- missile: KRSpit
+  launch: kr_missile_spit_launch
+  impact: kr_missile_spit_impact
+  wave: 2
+  ids:
+  - 65104
+  - 65105
+  stand_in: the `like` object's sound
+- missile: KRSunbeam
+  launch: kr_missile_sunbeam_launch
+  impact: kr_missile_sunbeam_impact
+  wave: 2
+  ids:
+  - 65106
+  - 65107
+  stand_in: the `like` object's sound
+- missile: KRHoney
+  launch: kr_missile_honey_launch
+  impact: kr_missile_honey_impact
+  wave: 2
+  ids:
+  - 65108
+  - 65109
+  stand_in: the `like` object's sound
+things:
+- name: kr_regard_warn
+  what: the Regard's rising tone
+  called_by: W
+  wave: 3
+  id: 65110
+- name: kr_regard_burn
+  what: the Regard's burn
+  called_by: W
+  wave: 3
+  id: 65111
+- name: kr_flour_ignite
+  what: the dust loft igniting
+  called_by: D
+  wave: 3
+  id: 65112
+- name: kr_spore_burst
+  what: a spore sac bursting
+  called_by: D
+  wave: 3
+  id: 65113
+- name: kr_flare_rise
+  what: the lamp's flare rising
+  called_by: D
+  wave: 4
+  id: 65114
+- name: kr_flare_sear
+  what: the lamp's flare
+  called_by: D
+  wave: 4
+  id: 65115
+- name: kr_mill_sweep
+  what: the mill sweep's arm passing
+  called_by: D
+  wave: 3
+  id: 65116
+- name: kr_coolant_hurt
+  what: coolant on a member
+  called_by: D
+  wave: 2
+  id: 65117
+- name: kr_break_ice
+  what: an ice shelf or block breaking
+  called_by: D, O
+  wave: 1
+  id: 65118
+- name: kr_break_alloy
+  what: an alloy panel breaking
+  called_by: D
+  wave: 1
+  id: 65119
+- name: kr_break_glass
+  what: a glass pane breaking
+  called_by: D, O
+  wave: 1
+  id: 65120
+- name: kr_break_tube
+  what: a specimen tube breaking
+  called_by: D
+  wave: 1
+  id: 65121
+- name: kr_break_hedge
+  what: a hedge panel breaking
+  called_by: O
+  wave: 2
+  id: 65122
+- name: kr_break_wax
+  what: a wax cap breaking
+  called_by: D, O
+  wave: 2
+  id: 65123
+- name: kr_break_ceramic
+  what: a ceramic silo wall breaking
+  called_by: O, D
+  wave: 3
+  id: 65124
+- name: kr_break_crust
+  what: a crust plate breaking
+  called_by: O
+  wave: 3
+  id: 65125
+- name: kr_break_wood
+  what: a log or pier breaking
+  called_by: O
+  wave: 3
+  id: 65126
+- name: kr_break_veil
+  what: a fungus veil torn
+  called_by: D
+  wave: 3
+  id: 65127
+- name: kr_tell_scratch
+  what: a panel scratched from inside
+  called_by: D, O
+  wave: 1
+  id: 65128
+- name: kr_tell_grate
+  what: a grate's rattle
+  called_by: D
+  wave: 1
+  id: 65129
+- name: kr_tell_scan
+  what: the scan bars' sweep
+  called_by: D
+  wave: 1
+  id: 65130
+- name: kr_tell_ticking
+  what: ticking on fogged panes
+  called_by: D, O
+  wave: 1
+  id: 65131
+- name: kr_tell_shears
+  what: shears growing near under the wind
+  called_by: O
+  wave: 2
+  id: 65132
+- name: kr_tell_siphon
+  what: the siphon's gurgle
+  called_by: D
+  wave: 3
+  id: 65133
+- name: kr_fault_tag
+  what: the fault tag's blink chirp (very quiet)
+  called_by: D, O
+  wave: 1
+  id: 65134
+- name: kr_cradle_plant
+  what: a seed planted
+  called_by: W
+  wave: 1
+  id: 65135
+- name: kr_cradle_ripe
+  what: a tree ripening
+  called_by: W
+  wave: 1
+  id: 65136
+- name: kr_cradle_eat
+  what: a fruit eaten
+  called_by: W
+  wave: 1
+  id: 65137
+- name: kr_handcar_ride
+  what: the handcar's ride
+  called_by: W
+  wave: 1
+  id: 65138
+- name: kr_halt_lit
+  what: a halt lit
+  called_by: W
+  wave: 1
+  id: 65139
+- name: kr_beacon_lit
+  what: a beacon lamp lit
+  called_by: W
+  wave: 1
+  id: 65140
+- name: kr_gate_ring
+  what: the gate ring opening (the way home)
+  called_by: W
+  wave: 1
+  id: 65141
+- name: kr_canister_open
+  what: a canister opening
+  called_by: D, O
+  wave: 1
+  id: 65142
+- name: kr_lever
+  what: a valve, lever or wheel
+  called_by: D
+  wave: 1
+  id: 65143
+- name: kr_smoker_lit
+  what: a smoker lit
+  called_by: D
+  wave: 2
+  id: 65144
+- name: kr_drawer_sealed
+  what: a tall drawer's sealed knock
+  called_by: D
+  wave: 1
+  id: 65145
+- name: kr_implant_evolve
+  what: a graft grows (Kore's three grafts)
+  called_by: W
+  wave: 1
+  id: 65146
+- name: kr_implant_fit
+  what: a graft fitted
+  called_by: W
+  wave: 1
+  id: 65147
+- name: kr_implant_remove
+  what: a graft removed
+  called_by: W
+  wave: 1
+  id: 65148
+- name: kr_leak_blast
+  what: a hull leak's blast (played by the map Lua at each blast)
+  called_by: D
+  wave: 1
+  id: 65149

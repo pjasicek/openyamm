@@ -1,0 +1,3 @@
+Generated all four Firstleaf views with the built-in image tool and verified each saved file as a 1536 × 1024 PNG. [DONE.md](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/views/batch_first_3/DONE.md) links to each painting and records what it shows.
+
+All four are first-pass images. Two composition differences matter for level building: Lilymere’s turtle appears closer than the specified 80 m, and the Season Lock lamp sits left of the gate’s centerline.

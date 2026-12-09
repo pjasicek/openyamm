@@ -1,0 +1,2 @@
+assets_dev/languages/templates/engine.pot	from level_generation/projects/hesper_hive/lanes/HR/commits/pots/engine.pot
+assets_dev/languages/templates/hesper.pot	from level_generation/projects/hesper_hive/lanes/HR/commits/pots/hesper.pot

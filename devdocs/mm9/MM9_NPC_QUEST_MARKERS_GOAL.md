@@ -8,6 +8,10 @@ shared resolver, eligibility revision, loaded-location cache, MM9-only indoor/ou
 save/map reconstruction, and focused automated/headless gates are in place. Markers anchor to the visible top of the
 actor sprite through its opacity mask.
 
+Since 2026-12-08 MM6–MM8 have quest markers of their own, from the Lua exporter's hand-in metadata
+([Quest markers](../QUEST_MARKERS.md)); the two glyph sprites moved to `engine/sprites` for them, the trainer book
+stays in the MM9 world.
+
 ## Objective
 
 Render clear, reactive quest-state markers above MM9 NPCs without adding marker behavior to MM6, MM7, or MM8:

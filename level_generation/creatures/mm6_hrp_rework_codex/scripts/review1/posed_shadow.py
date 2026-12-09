@@ -29,14 +29,21 @@ for source in map(Path,sys.argv[1:]):
     raw=Glb(source)
     parts=[arrays(raw,i) for i in range(8)]
     file=project/'review/review1'/f'{source.stem}-shadow.csv'
-    with file.open('w') as stream:
+    if file.exists():
+        with file.open() as stream:existing=list(csv.reader(stream))
+    else:existing=[['role','seconds','shadow','colour','samples','outside1_pct','outside2_pct','p99_world','maximum_world']]
+    complete={(r[0],int(r[2]),int(r[3])) for r in existing[1:]}
+    update=file.with_suffix('.partial.csv')
+    with update.open('w') as stream:
         writer=csv.writer(stream)
-        writer.writerow(['role','seconds','shadow','colour','samples','outside1_pct','outside2_pct','p99_world','maximum_world'])
+        writer.writerows(existing)
         for role,t in [('Standing',.35),('Walking',.35),('Attack',1.181),('Cast',1.09),('Dead',0)]:
             palette=model.world(model.sample(role,t))[model.joints]@model.inverse_binds
             xyz=[skin(p,palette) for p in parts]
             for shadow in range(4):
                 points=surface_samples(xyz[shadow+4],parts[shadow+4][1],6000,np.random.default_rng(413))
-                for colour in range(shadow+1):
+                for colour in range(4):
+                    if (role,shadow,colour) in complete:continue
                     delta=signed_outside(points,xyz[colour],parts[colour][1])*100
                     writer.writerow([role,t,shadow,colour,len(delta),100*(delta>1).mean(),100*(delta>2).mean(),np.percentile(delta,99),delta.max()])
+    update.replace(file)

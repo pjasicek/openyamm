@@ -1,0 +1,15 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked alpha stencil. Output one transparent 1536x2048 portrait 3:4 PNG. Preserve its exact 3 columns x 4 rows of square cells, whitespace, silhouettes, holes, geometry and scale. Row 1 front/back/left, row 2 right/top/empty, row 3 and 4 exact duplicate positions of rows 1 and 2. Paint only original opaque pixels. TOP HALF unlit albedo of Glamour folded cloak: use design_reference.png for the iridescent butterfly-wing teal, emerald and turquoise silk, silver-white botanical embroidery, facets, inner swirls, silver clasp, opal jewel and hanging feather charms. Match icon_x8.png colors excluding magenta background. Respect each view's geometry and actual visibility. No cast shadows, AO, hot highlights, outlines, reflections, text, glow or ground. BOTTOM HALF is categorical material ID, flood-filled shapes, with strictly exact RGB: all cloth including embroidered cloth and cords pure #0000FF, all silver and metal pure #FF0000, all gems pure opaque #000000, any leather/fur pure #00FF00. No other RGB, strokes, shading, texture or blended colors inside masks. Preserve transparent background including empty cells and all openings. Never enlarge or rearrange the guide shapes. Corrective instruction: the previous material silhouettes leaked blue noise into transparent space. Use clean solid cut-paper silhouettes on alpha, absolutely crisp clean edges, absolutely NO blue speckles outside, and solid uninterrupted blue across all fold boundaries, NO dark blue fold lines or embroidered lines in masks. Pixel-register both halves to the grey guide.",
+  "inputs": {
+    "paint_mask_guide.png": "a34d71375953a8805ff00ac32d47b480707dfc8a9884a44020629fdbde88e705",
+    "design_reference.png": "057aa1147ec6175c4b98cbeaa23872b0f3c7cbeb2b09e68659a04aed6db3ed5e",
+    "icon_x8.png": "3b93eebb4893f97b248c152a76ad5ddf11c447e3c794c790e76fdc63f54ffb60"
+  },
+  "input_hash_algorithm": "sha256",
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579f-58ca-7472-9b2a-2247ef997018/exec-cd7bf1d3-d9d6-4561-bca9-76ae1551f925.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

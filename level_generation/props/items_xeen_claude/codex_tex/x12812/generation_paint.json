@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as an immutable alpha stencil, 1536x2048 portrait. Return one transparent PNG exactly tracing its ten grey silhouettes and their holes pixel for pixel. Preserve all margins and spaces. 3 columns x 4 rows of 512px square cells. Rows 1 and 3 front/back/left; rows 2 and 4 right/top/empty. The second and fourth rows' circular center view has a large transparent central hole. Paint inside original model only. Upper two rows: Panacea ring unlit base color, rich antique gold with engraved botanical scrolls, oval faceted green emerald, tiny orange gems, ivory blossoms, lavender sprigs and green leaves as in design_reference.png and icon_x8.png. No lighting, highlights, shading, cast shadows, glow or text. Keep original cameras, silhouette and negative spaces. Lower two rows duplicate exactly the guide forms with flat binary material IDs: opaque pure RGB 255,0,0 for all metal including gold band, bezels and scrolls, opaque pure RGB 0,0,0 for each gem and enamel. No other colors, gradients, outlines or interior antialias blends. Exterior and openings alpha zero, distinct from opaque black gems. Rightmost cell of rows 2 and 4 entirely transparent. Do not copy the master ring pose, only its materials and details. Corrective pass: lock guide alpha including the outer blank margins. Keep the low-poly outline and use solid base gold all across band, engrave floral motifs into the gold rather than using dark enamel backgrounds. Lower half silhouettes should be SOLID uninterrupted pure red over the entire gold band even where engraved, with a few small opaque black jewel shapes only. Transparent holes MUST remain clean and empty, with absolutely no speckling or red outside the objects. Clean cutout edges, air clear. Output 3:4 portrait.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "6eed75c218cb37c78a20afe4b85bd23e06b8c622ff8463a1bd21a8be0db2ef90"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "d6204d2500acdbae384190d6983a653338ad6af8d8e2ac5f7357f61c75c1f818"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "cfe690a6f472c27a3b43835250cf8ef39c5e77e019c0e871d3f0693b1f1ecda6"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257bc-b872-7762-91ea-898a917d0c33/exec-a762ca0e-694c-48f6-94c8-8d21c144b4d4.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

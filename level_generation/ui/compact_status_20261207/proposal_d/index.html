@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal D: small emblems at the minimap, menu bar option</title>
+<style>
+@font-face { font-family: Fondamento; src: url(../shared/fonts/fondamento_regular.ttf); }
+@font-face { font-family: Lucida; src: url(../shared/fonts/openyamm_lucida_faithful.ttf); }
+@font-face { font-family: Arrus; src: url(../shared/fonts/openyamm_arrus_faithful.ttf); }
+@font-face { font-family: SmallNum; src: url(../shared/fonts/openyamm_smallnum_faithful.ttf); }
+
+html, body { margin: 0; background: #070908; color: #e5dcc7; font-family: Lucida, sans-serif; overflow: hidden; }
+#ui { position: fixed; left: 0; right: 0; top: 0; padding: 6px 10px; background: #101614; border-bottom: 1px solid #5d5440;
+      font: 13px/1.5 sans-serif; z-index: 10; }
+#ui .row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+#ui .lab { color: #b9ab86; min-width: 72px; }
+#ui a { color: #e5dcc7; text-decoration: none; padding: 1px 8px; border: 1px solid #4b4434; border-radius: 3px; background: #19211e; }
+#ui a.on { background: #6b5a2e; border-color: #c9a85e; color: #fff6dc; }
+#ui .note { color: #c8c2ad; margin-top: 3px; max-width: 1500px; }
+#viewport { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; transform-origin: 0 0; overflow: hidden; background-size: 100% 100%; flex: none; }
+body.capture #ui { display: none; }
+body.capture #viewport { top: 0 !important; }
+body.capture * { animation: none !important; }
+
+/* everything on the stage is placed by script in logical units x scale */
+.abs { position: absolute; box-sizing: border-box; }
+.plate { background: url(art/obsidian_hud_topbar_flat.png) 0 0 / 100% 100%; }
+.lbl { color: #e5dcc7; font-family: Lucida; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.cmd img, .ico { position: absolute; }
+
+/* medallions: brass ring, obsidian well, today's layered art inside */
+.medal { border-radius: 50%;
+         background: conic-gradient(from 200deg, #f3dea0, #8b6a33 18%, #e3c27c 34%, #5e4522 52%, #d8b56e 68%, #7b5a2b 84%, #f3dea0);
+         box-shadow: 0 0 0 1px #20170a, 0 2px 7px rgba(0, 0, 0, .75); }
+.medal .well { position: absolute; border-radius: 50%; overflow: hidden;
+               background: radial-gradient(circle at 50% 42%, #2a3a32 0%, #15201b 55%, #090d0b 100%);
+               box-shadow: inset 0 0 0 1px #000, inset 0 2px 6px rgba(0, 0, 0, .8); }
+.medal .shine { position: absolute; border-radius: 50%; pointer-events: none;
+                background: radial-gradient(ellipse at 35% 18%, rgba(255, 245, 220, .16), rgba(255, 245, 220, 0) 45%); }
+.medal.warn { background: conic-gradient(from 200deg, #ffd27a, #b8641c 18%, #ffbf5a 34%, #8a3f10 52%, #ffc768 68%, #a2521a 84%, #ffd27a);
+              box-shadow: 0 0 0 1px #20170a, 0 0 10px 2px rgba(255, 160, 60, .55), 0 2px 7px rgba(0, 0, 0, .75); }
+.medal.hot { box-shadow: 0 0 0 1px #20170a, 0 0 0 3px rgba(255, 235, 180, .55), 0 2px 7px rgba(0, 0, 0, .75); }
+.panel128 { position: absolute; left: 0; top: 0; width: 128px; height: 128px; transform-origin: 0 0; }
+.panel128 .ly { position: absolute; overflow: hidden; }
+.panel128 .ly img { position: absolute; max-width: none; }
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .12; } }
+
+.tag { display: flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap;
+       background: url(art/obsidian_hud_clock_plate.png) 0 0 / 100% 100%; color: #ffb54a; font-family: SmallNum; }
+.tag img { display: block; }
+
+/* square surfaces as today's panels (renderSurface + edge) */
+.surface { background: linear-gradient(#1b2a22, #101a15); box-shadow: inset 0 0 0 2px rgba(136, 126, 106, .77); overflow: hidden; }
+
+/* Carved Obsidian popup: reading surface, brass rails, carved corners */
+.popup { background: url(art/obsidian_reading_surface.png) center / cover; box-shadow: 0 4px 18px rgba(0, 0, 0, .7); }
+.popup .rail { position: absolute; }
+.popup .corner { position: absolute; background-size: 100% 100%; }
+.fly-title { font-family: Fondamento; color: #e6d1a8; position: absolute; white-space: nowrap; }
+.fly-hint { font-family: Lucida; color: #9d977f; position: absolute; white-space: nowrap; text-align: right; }
+.row-ico { position: absolute; background: url(art/obsidian_hud_buff_normal.png) 0 0 / 100% 100%; }
+.row-ico img { position: absolute; }
+.row-name { position: absolute; font-family: Lucida; color: #e5dcc7; white-space: nowrap; }
+.row-time { position: absolute; font-family: SmallNum; color: #e5dcc7; text-align: right; white-space: nowrap; }
+.exp { color: #ffb54a !important; }
+.divider { position: absolute; background: url(art/obsidian_value_divider.png) 0 0 / 100% 100%; }
+
+.turnplate { background: url(art/obsidian_hud_turn_normal.png) 0 0 / 100% 100%; }
+.log { background: rgba(12, 18, 16, .93); box-shadow: inset 0 0 0 1px #6f6447, inset 0 0 0 3px #141b18, inset 0 0 0 4px #3e3828; }
+.log .t { position: absolute; font-family: Fondamento; color: #e6d1a8; white-space: nowrap; }
+.log .chip { position: absolute; font-family: Lucida; color: #c8c7a7; display: flex; align-items: center; justify-content: center;
+             box-shadow: inset 0 0 0 1px #5b5238; background: #17201c; }
+.log .chip.on { color: #ffe9a8; box-shadow: inset 0 0 0 1px #c9a85e; background: #2c2a18; }
+.log .ln { position: absolute; font-family: Lucida; color: #c8c7a7; white-space: nowrap; overflow: hidden; }
+.log .ln i { font-style: normal; font-family: SmallNum; color: #8c8a78; }
+.log .ln .n { color: #e8d79e; } .log .ln .d { color: #ffb35c; } .log .ln .k { color: #ff7d6b; }
+
+.ghost { border: 3px dashed rgba(255, 70, 50, .9); background: rgba(255, 60, 40, .10); }
+.ghostlbl { font: 600 22px sans-serif; color: #ffd0c8; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="ui"></div>
+<div id="viewport"><div id="stage"></div></div>
+<script>
+'use strict';
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 2560);
+const H = +(P.get('h') || 1440);
+const SMALL = W < 2000;
+const S = H / 480;                      // HUD scale: 3.0 at 2560 x 1440, 1.875 at 1600 x 900
+const WU = W / S;                       // screen width in logical units
+const PARTY = SMALL ? 1 : 5;            // the backdrops: five members at 2560, one member at 1600
+const STATE = P.get('state') || 'typical';
+const MENU = P.get('menu') || 'top';    // top (default) | slim | bottom
+const TB = P.get('tb') === '1';
+const LOG = P.get('log') === '1';
+const GHOST = P.get('ghost') === '1';
+const CAPTURE = P.get('capture') === '1';
+const FLYOUT = STATE === 'hover' || P.get('flyout') === '1';
+const u = v => v * S;
+const stage = document.getElementById('stage');
+if (CAPTURE) document.body.classList.add('capture');
+
+const ART = 'art/';
+const SH = '../shared/art/';
+
+// ---------------------------------------------------------------- data
+// Party buffs: group, icon, layer (from game/ui/GameplayBuffHud.h: atlas px rect -> 128-panel placement)
+const L = {
+  fire:  ['obsidian_buff_resistances', 1536, 1024, [82, 78, 374, 369], [5.5, 69, 24, 24]],
+  water: ['obsidian_buff_resistances', 1536, 1024, [616, 50, 305, 415], [3, 37, 18, 24]],
+  air:   ['obsidian_buff_resistances', 1536, 1024, [1085, 83, 358, 358], [23, 6.5, 24, 24]],
+  earth: ['obsidian_buff_resistances', 1536, 1024, [105, 556, 299, 400], [82, 4.5, 18, 24]],
+  mind:  ['obsidian_buff_resistances', 1536, 1024, [587, 575, 361, 360], [99.5, 29, 24, 24]],
+  body:  ['obsidian_buff_resistances', 1536, 1024, [1105, 568, 358, 370], [97, 61.5, 24, 24]],
+  sword: ['obsidian_buff_combat', 1254, 1254, [75, 51, 505, 565], [11, 6, 45, 80]],
+  shield:['obsidian_buff_combat', 1254, 1254, [764, 130, 374, 449], [57, 24, 52, 62]],
+  wings: ['obsidian_buff_combat', 1254, 1254, [51, 775, 525, 373], [48, 81, 40, 35]],
+  flames:['obsidian_buff_combat', 1254, 1254, [644, 717, 599, 482], [9, 77, 114, 51], 'under'],
+  neareye:['obsidian_buff_skull_effects', 1536, 1024, [74, 89, 366, 335], [44, 55, 43, 35]],
+  fareye:['obsidian_buff_skull_effects', 1536, 1024, [661, 151, 214, 214], [23, 57, 23, 26]],
+  garland:['obsidian_buff_skull_effects', 1536, 1024, [1025, 103, 495, 303], [24, 30, 81, 37]],
+  halo:  ['obsidian_buff_skull_effects', 1536, 1024, [29, 603, 472, 295], [10, 0, 118, 60]],
+  torch: ['obsidian_buff_skull_effects', 1536, 1024, [512, 517, 496, 461], [0, 23, 128, 72], 'under'],
+  clouds:['obsidian_buff_skull_effects', 1536, 1024, [1025, 657, 505, 288], [0, 79, 128, 49], 'under'],
+  stone: ['obsidian_buff_skull_stone', 1254, 1254, [0, 0, 1254, 1254], [0, 0, 128, 128], 'base'],
+};
+// Definition order matters (overlays draw in this order), as GameplayBuffHudDefinitions.
+const PB = [
+  ['torch', 'Torch Light', 'sbf01a', 'skull', 'torch'],
+  ['eye', 'Wizard Eye', 'sba01a', 'skull', 'neareye'],
+  ['feather', 'Feather Fall', 'sba02a', 'skull', 'clouds'],
+  ['detect', 'Detect Life', 'sbs01a', 'skull', 'fareye'],
+  ['waterwalk', 'Water Walk', 'sbw05a', 'move', null, 'sp27a10'],
+  ['fly', 'Fly', 'sba10a', 'move', null, 'sp21a10'],
+  ['invis', 'Invisibility', 'sba08a', 'skull', null],
+  ['stone', 'Stoneskin', 'sbe05a', 'skull', 'stone'],
+  ['dog', 'Day of the Gods', 'sbl06a', 'skull', 'halo'],
+  ['pfm', 'Protection from Magic', 'sbb09a', 'skull', 'garland'],
+  ['fireres', 'Fire Resistance', 'sbf03a', 'hero', 'fire'],
+  ['waterres', 'Water Resistance', 'sbw03a', 'hero', 'water'],
+  ['airres', 'Air Resistance', 'sba03a', 'hero', 'air'],
+  ['earthres', 'Earth Resistance', 'sbe03a', 'hero', 'earth'],
+  ['mindres', 'Mind Resistance', 'sbm03a', 'hero', 'mind'],
+  ['bodyres', 'Body Resistance', 'sbb03a', 'hero', 'body'],
+  ['shield', 'Shield', 'sba06a', 'hero', 'shield'],
+  ['heroism', 'Heroism', 'sbs07a', 'hero', 'sword'],
+  ['haste', 'Haste', 'sbf05a', 'hero', 'wings'],
+  ['immolation', 'Immolation', 'sbf08a', 'hero', 'flames'],
+  ['glamour', 'Glamour', 'sbde01a', 'hero', 'badge'],
+];
+const PBI = Object.fromEntries(PB.map(b => [b[0], b]));
+
+const m = (h, mm) => h * 3600 + mm * 60;
+const TYPICAL = { torch: m(2, 10), eye: m(1, 5), fly: m(0, 48), fireres: m(3, 20), shield: m(0, 55), heroism: m(0, 52) };
+const STATES = {
+  none: { party: {}, personal: {} },
+  typical: { party: TYPICAL, personal: { 0: [['Bless', m(1, 20)]], 1: [['Bless', m(1, 20)]] } },
+  expiring: { party: Object.assign({}, TYPICAL, { fly: m(0, 7), eye: m(0, 4) }),
+              personal: { 0: [['Bless', m(1, 20)]], 1: [['Bless', m(1, 20)]] } },
+  all: { party: { torch: m(4, 0), eye: m(2, 0), feather: m(1, 50), detect: m(1, 30), waterwalk: m(1, 40), fly: m(1, 10),
+                  invis: m(0, 25), stone: m(1, 5), dog: m(3, 0), pfm: m(2, 30), fireres: m(3, 20), waterres: m(3, 20),
+                  airres: m(3, 20), earthres: m(3, 20), mindres: m(3, 20), bodyres: m(3, 20), shield: m(1, 0),
+                  heroism: m(0, 50), haste: m(0, 40), immolation: m(0, 35), glamour: m(1, 15) },
+         personal: { 0: [['Bless', m(1, 20)], ['Fate', m(0, 5)], ['Regeneration', m(2, 0)], ['Hammerhands', m(1, 0)]],
+                     2: [['Bless', m(1, 20)], ['Preservation', m(1, 40)], ['Pain Reflection', m(0, 45)], ['Temp Might', m(6, 0)]],
+                     3: [['Bless', m(1, 20)], ['Vampiric Weapon', m(1, 10)], ['Fire Aura', m(0, 58)], ['Water Breathing', m(3, 0)]] } },
+};
+STATES.hover = STATES.typical;
+STATES.hovermember = STATES.typical;
+const DATA = STATES[STATE] || STATES.typical;
+const ACTIVE = DATA.party;
+const WARN = 600;
+const has = k => ACTIVE[k] !== undefined;
+const fmt = s => s >= 3600 ? Math.floor(s / 3600) + 'h ' + Math.round((s % 3600) / 60) + 'm' : Math.max(1, Math.round(s / 60)) + 'm';
+
+// ---------------------------------------------------------------- helpers
+function el(cls, x, y, w, h, parent = stage) {
+  const d = document.createElement('div');
+  d.className = 'abs ' + (cls || '');
+  if (x !== null) { d.style.left = u(x) + 'px'; d.style.top = u(y) + 'px'; }
+  if (w !== null) { d.style.width = u(w) + 'px'; d.style.height = u(h) + 'px'; }
+  parent.appendChild(d);
+  return d;
+}
+function img(src, x, y, w, h, parent) {
+  const i = document.createElement('img');
+  i.src = src; i.className = 'abs';
+  Object.assign(i.style, { left: u(x) + 'px', top: u(y) + 'px', width: u(w) + 'px', height: u(h) + 'px' });
+  parent.appendChild(i);
+  return i;
+}
+function text(parent, x, y, w, h, str, size, cls = 'lbl', extra = {}) {
+  const d = el(cls, x, y, w, h, parent);
+  d.textContent = str;
+  d.style.fontSize = u(size) + 'px';
+  Object.assign(d.style, extra);
+  return d;
+}
+
+// One of today's layered panels in its 128 coordinate box (Underlay, Base, Overlay, then badges).
+function panel128(group, activeKeys, blinkKeys) {
+  const box = document.createElement('div');
+  box.className = 'panel128';
+  const add = (spec, blink) => {
+    const [atlas, aw, ah, [ux, uy, uw, uh], [px, py, pw, ph]] = spec;
+    const d = document.createElement('div');
+    d.className = 'ly' + (blink ? ' blink' : '');
+    Object.assign(d.style, { left: px + 'px', top: py + 'px', width: pw + 'px', height: ph + 'px' });
+    const i = document.createElement('img');
+    i.src = SH + atlas + '.png';
+    Object.assign(i.style, { left: (-ux * pw / uw) + 'px', top: (-uy * ph / uh) + 'px',
+                             width: (aw * pw / uw) + 'px', height: (ah * ph / uh) + 'px' });
+    d.appendChild(i);
+    box.appendChild(d);
+  };
+  const mine = PB.filter(b => b[3] === group && activeKeys.includes(b[0]));
+  mine.filter(b => b[4] && L[b[4]] && L[b[4]][5] === 'under').forEach(b => add(L[b[4]], blinkKeys.includes(b[0])));
+  const base = mine.find(b => b[4] && L[b[4]] && L[b[4]][5] === 'base');
+  if (base) add(L[base[4]], false);
+  else add(group === 'hero' ? ['obsidian_buff_hero', 1254, 1254, [0, 0, 1254, 1254], [0, 0, 128, 128]]
+                            : ['obsidian_buff_skull', 1254, 1254, [0, 0, 1254, 1254], [0, 0, 128, 128]], false);
+  mine.filter(b => b[4] && L[b[4]] && !L[b[4]][5]).forEach(b => add(L[b[4]], blinkKeys.includes(b[0])));
+  mine.filter(b => b[4] === 'badge').forEach(b => {
+    const d = document.createElement('div');
+    d.className = 'ly';
+    Object.assign(d.style, { left: '98px', top: '98px', width: '25.6px', height: '25.6px',
+                             background: 'url(art/obsidian_hud_buff_normal.png) 0 0 / 100% 100%' });
+    const i = document.createElement('img');
+    i.src = SH + 'obsidian_buff_' + b[2] + '.png';
+    Object.assign(i.style, { left: '1px', top: '1px', width: '23.6px', height: '23.6px' });
+    d.appendChild(i);
+    box.appendChild(d);
+  });
+  return box;
+}
+
+// ---------------------------------------------------------------- layout facts (logical units)
+const FRAME_LEFT = PARTY === 5 ? 165.7 : 326.4;     // party frame's left ornament (measured from the backdrops)
+const FRAME_TOP = 376.6;
+const portraitX = i => WU / 2 + (i - (PARTY - 1) / 2) * 80;
+const MAP_CX = WU - 76.72, MAP_CY = 80;            // OutdoorMinimapFrame: clip centre
+const CLOCK_L = WU - 14 - 125.44 + 33.72;          // clock plate left edge
+
+// ---------------------------------------------------------------- backdrop
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+stage.style.backgroundImage = `url(${ART}backdrop_${SMALL ? 1600 : 2560}.png)`;
+
+// ---------------------------------------------------------------- menu bar
+const menuRect = { x: 0, y: 0, w: 0, h: 0 };
+function menuButtons(parent, x0, y0, pitch, slot, icon) {
+  ['obsidian_books', 'obsidian_party', 'obsidian_statistics', 'obsidian_rest', 'obsidian_options'].forEach((n, i) => {
+    img(ART + n + '.png', x0 + i * pitch + (slot - icon) / 2, y0 + (slot * 26 / 28 - icon * 20.27 / 22.4) / 2,
+        icon, icon * 20.27 / 22.4, parent);
+  });
+}
+function goldFood(parent, x0, y0, k) {   // k = 1 for the full bar, smaller for the slim strip
+  img(ART + 'scorebg_gold.png', x0 + 6 * k, y0 + 5.8 * k, 19.73 * k, 14.4 * k, parent);
+  text(parent, x0 + 27 * k, y0, 42 * k, 26 * k, '10000', 9.6 * Math.sqrt(k));
+  img(ART + 'scorebg_food.png', x0 + 76.27 * k, y0 + 5.8 * k, 19.73 * k, 14.4 * k, parent);
+  text(parent, x0 + 97.6 * k, y0, 41.07 * k, 26 * k, '7', 9.6 * Math.sqrt(k));
+}
+function drawMenu() {
+  if (MENU === 'top') {
+    Object.assign(menuRect, { x: 0, y: 0, w: 298, h: 26 });
+    const bar = el('plate', 0, 0, 298, 26);
+    goldFood(bar, 0, 0, 1);
+    menuButtons(bar, 144, 0, 30, 28, 22.4);
+  } else if (MENU === 'slim') {
+    // One 17-unit strip: smaller coins and food, the five commands on a 19-unit pitch.
+    const k = 0.66;
+    Object.assign(menuRect, { x: 0, y: 0, w: 196, h: 17 });
+    const bar = el('plate', 0, 0, 196, 17);
+    goldFood(bar, -1, 0, k);
+    el('divider', 94, 3, 0.5, 11, bar).style.background = 'rgba(200,180,130,.35)';
+    menuButtons(bar, 98, 0, 19.5, 18.5, 15.2);
+  } else {
+    // Bottom left, flush with the corner as the top bar is flush with (0, 0): one row when it fits beside the
+    // party frame, else two rows (gold and food over the five commands).
+    const oneRow = 298 + 8 <= FRAME_LEFT;
+    if (oneRow) {
+      Object.assign(menuRect, { x: 0, y: 480 - 26, w: 298, h: 26 });
+      const bar = el('plate', 0, 480 - 26, 298, 26);
+      goldFood(bar, 0, 0, 1);
+      menuButtons(bar, 144, 0, 30, 28, 22.4);
+    } else {
+      Object.assign(menuRect, { x: 0, y: 480 - 50, w: 152, h: 50 });
+      const bar = el('plate', 0, 480 - 50, 152, 50);
+      goldFood(bar, 3, 0, 1);
+      el('divider', 8, 25, 136, 0.5, bar);
+      menuButtons(bar, 1, 24, 30, 28, 22.4);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- medallions at the minimap
+const polar = (deg, d) => [MAP_CX + d * Math.cos(deg * Math.PI / 180), MAP_CY - d * Math.sin(deg * Math.PI / 180)];
+const MED = 30, CHIP = 20;
+const medalRects = [];
+function medallion(cx, cy, size, inner, warn, tagInfo, hot = false) {
+  const ring = size * 0.075;
+  const d = el('medal' + (warn ? ' warn' : '') + (hot ? ' hot' : ''), cx - size / 2, cy - size / 2, size, size);
+  const well = el('well', ring, ring, size - 2 * ring, size - 2 * ring, d);
+  inner(well, size - 2 * ring);
+  el('shine', ring, ring, size - 2 * ring, size - 2 * ring, d);
+  medalRects.push([cx - size / 2, cy - size / 2, size, size]);
+  if (tagInfo) {
+    const tw = 25, th = 8.5;
+    const t = el('tag', cx - tw / 2, cy + size / 2 - 3.5, tw, th);
+    t.style.fontSize = u(6.2) + 'px';
+    const i = document.createElement('img');
+    i.src = SH + 'obsidian_buff_' + tagInfo[0] + '.png';
+    i.style.width = i.style.height = u(6.5) + 'px';
+    t.appendChild(i);
+    t.appendChild(document.createTextNode(fmt(tagInfo[1])));
+  }
+}
+function soonest(keys) {
+  let best = null;
+  keys.forEach(k => { if (ACTIVE[k] < WARN && (!best || ACTIVE[k] < ACTIVE[best])) best = k; });
+  return best;
+}
+function drawEmblems() {
+  const keysOf = g => PB.filter(b => b[3] === g && has(b[0])).map(b => b[0]);
+  const blinkKeys = Object.keys(ACTIVE).filter(k => (k === 'fly' || k === 'eye') && ACTIVE[k] < WARN);
+  const slots = [];
+  const hero = keysOf('hero'), skull = keysOf('skull').filter(k => k !== 'invis'), move = keysOf('move');
+  // Fixed seats on the rim, top to bottom: movement chips near the clock, then skull, then hero.
+  const seats = { move: [[127, 68.7], [146, 68.7]], skull: [168, 75], hero: [197, 75] };
+  const fillPanel = (group, keys) => (well, d) => {
+    const box = panel128(group, keys, blinkKeys);
+    const k = d * 1.04 / 128;
+    box.style.transform = `translate(${u(-d * 0.02)}px, ${u(-d * 0.02)}px) scale(${u(k)})`;
+    well.appendChild(box);
+  };
+  if (skull.length) {
+    const [x, y] = polar(...seats.skull);
+    const s = soonest(skull);
+    medallion(x, y, MED, fillPanel('skull', skull), !!s, s ? [PBI[s][2], ACTIVE[s]] : null, FLYOUT);
+  }
+  if (hero.length) {
+    const [x, y] = polar(...seats.hero);
+    const s = soonest(hero);
+    medallion(x, y, MED, fillPanel('hero', hero), !!s, s ? [PBI[s][2], ACTIVE[s]] : null);
+  }
+  // Movement order as gameplayMovementIndicators: Fly, (Levitate), Water Walk, ...
+  const order = ['fly', 'waterwalk'].filter(k => move.includes(k));
+  order.forEach((k, i) => {
+    const [x, y] = polar(...seats.move[i]);
+    const warn = ACTIVE[k] < WARN;
+    medallion(x, y, CHIP, (well, d) => {
+      const im = img(ART + PBI[k][5] + '.png', d * 0.02, d * 0.0, d * 0.98, d * 0.98, well);
+      if (warn) im.classList.add('blink');
+    }, warn, warn ? [PBI[k][2], ACTIVE[k]] : null);
+  });
+}
+
+// ---------------------------------------------------------------- flyout (hover / click to pin)
+function frameBox(x, y, w, h) {
+  const box = el('popup', x, y, w, h);
+  const c = 11, rail = 3.2;
+  const rails = [['top', 0, 0, w, rail], ['bottom', 0, h - rail, w, rail], ['left', 0, 0, rail, h], ['right', w - rail, 0, rail, h]];
+  rails.forEach(([n, rx, ry, rw, rh]) => {
+    const r = el('rail', rx, ry, rw, rh, box);
+    r.style.background = n === 'top' || n === 'bottom'
+      ? 'linear-gradient(#2a2416, #b9995a 35%, #6d5630 65%, #1a150c)'
+      : 'linear-gradient(90deg, #2a2416, #b9995a 35%, #6d5630 65%, #1a150c)';
+  });
+  [['tl', 0, 0], ['tr', w - c, 0], ['bl', 0, h - c], ['br', w - c, h - c]].forEach(([n, cx, cy]) => {
+    const k = el('corner', cx, cy, c, c, box);
+    k.style.backgroundImage = `url(${ART}obsidian_frame_${n}.png)`;
+  });
+  return box;
+}
+function drawFlyout() {
+  const keys = PB.filter(b => has(b[0])).map(b => b[0]).sort((a, b) => ACTIVE[a] - ACTIVE[b]);
+  if (!keys.length) return;
+  const right = Math.min(...medalRects.map(r => r[0])) - 5;
+  const cols = keys.length > 6 ? 2 : 1;
+  const colW = 122, rowH = 13.5;
+  const rows = Math.ceil(keys.length / cols);
+  const moving = ['fly', 'waterwalk'].filter(has).length;
+  const artW = 18 + 2 * 54 + moving * 42;
+  const w = Math.max(18 + cols * colW + (cols - 1) * 8, artW);
+  const artH = 50;
+  const h = 14 + 12 + artH + 8 + rows * rowH + 10;
+  const x = right - w, y = 8;
+  const box = frameBox(x, y, w, h);
+  text(box, 9, 6, 120, 12, 'Party buffs', 9.5, 'fly-title');
+  text(box, w - 120 - 9, 7.5, 120, 10, keys.length + ' active · click to pin', 5.4, 'fly-hint');
+  // The two panels at today's full size, then the movement indicators.
+  const blink = keys.filter(k => (k === 'fly' || k === 'eye') && ACTIVE[k] < WARN);
+  let ax = 9;
+  [['hero', 'hero'], ['skull', 'skull']].forEach(([g]) => {
+    const ks = PB.filter(b => b[3] === g && has(b[0]) && b[0] !== 'invis').map(b => b[0]);
+    if (!ks.length) return;
+    const s = el('surface', ax, 22, artH, artH, box);
+    const p = panel128(g, ks, blink);
+    p.style.transform = `scale(${u(artH) / 128})`;
+    s.appendChild(p);
+    ax += artH + 4;
+  });
+  ['fly', 'waterwalk'].filter(has).forEach(k => {
+    const s = el('', ax, 22 + (artH - 40) / 2, 40, 40, box);
+    const im = img(ART + PBI[k][5] + '.png', 0, 0, 40, 40, s);
+    if (blink.includes(k)) im.classList.add('blink');
+    ax += 42;
+  });
+  el('divider', 9, 22 + artH + 4, w - 18, 0.5, box);
+  keys.forEach((k, i) => {
+    const col = Math.floor(i / rows), row = i % rows;
+    const cw = cols === 1 ? w - 18 : colW;
+    const rx = 9 + col * (colW + 8), ry = 22 + artH + 9 + row * rowH;
+    const exp = ACTIVE[k] < WARN;
+    const ic = el('row-ico', rx, ry, 11.5, 11.5, box);
+    img(SH + 'obsidian_buff_' + PBI[k][2] + '.png', 0.6, 0.6, 10.3, 10.3, ic);
+    text(box, rx + 14.5, ry + 1.5, cw - 40, 10, PBI[k][1], 6.6, 'row-name' + (exp ? ' exp' : ''));
+    const t = text(box, rx + cw - 30, ry + 2.5, 28, 10, fmt(ACTIVE[k]), 6.4, 'row-time' + (exp ? ' exp' : ''));
+    if (exp) t.classList.add('blink');
+  });
+}
+
+// ---------------------------------------------------------------- personal buffs (unchanged: the star)
+function drawPersonal() {
+  Object.keys(DATA.personal).forEach(i => {
+    if (+i >= PARTY) return;
+    const cx = portraitX(+i) + 28.3, cy = 480 - 17.6;
+    img(ART + 'obsidian_personal_buffs.png', cx - 6.4, cy - 6.4, 12.8, 12.8, stage);
+  });
+  if (STATE === 'hovermember') {
+    const idx = PARTY > 1 ? 1 : 0;
+    const list = DATA.personal[idx] || [];
+    const w = 150, h = 26 + list.length * 13;
+    const x = Math.min(Math.max(portraitX(idx) - w / 2, 4), WU - w - 4);
+    const box = frameBox(x, 480 - 130.13 - h, w, h);
+    text(box, 9, 5, 130, 12, 'Lys', 9, 'fly-title');
+    list.forEach(([n, s], r) => {
+      text(box, 10, 20 + r * 13, 90, 10, n, 6.6, 'row-name');
+      text(box, w - 40, 21 + r * 13, 30, 10, fmt(s), 6.4, 'row-time');
+    });
+  }
+}
+
+// ---------------------------------------------------------------- bottom-left stack: menu, turn dock, combat log
+let stackTop = 480;   // set by drawMenu (bottom) and drawTurnDock: the corner stack grows upward
+function drawTurnDock() {
+  if (!TB) return;
+  const dw = 69.33, dh = 33.07;
+  const x = 14.93;
+  const y = MENU === 'bottom' ? menuRect.y - 4 - 3.2 - dh + 3.2 - 3.2 : 480 - 15.47 - dh;
+  const plate = el('turnplate', x - 3.2, y - 3.2, 75.73, 39.47);
+  text(stage, x + 4.27, y + 4.27, 60.8, 12.8, 'Your turn', 8.9, 'lbl', { fontFamily: 'Lucida' });
+  text(stage, x + 4.27, y + 18.13, 60.8, 9.6, 'Turn based', 6.3, 'lbl', { fontFamily: 'SmallNum' });
+  const pass = el('turnplate', x + 74.67, y - 3.2, 46.93, 39.47);
+  text(pass, 0, 0, 46.93, 39.47, 'Pass', 10, 'lbl', { fontFamily: 'Fondamento', color: '#e6d1a8' });
+  stackTop = y - 3.2;
+}
+function drawCombatLog() {
+  if (!LOG) return;
+  // The sword tab beside the minimap tabs, as the reporter's screenshot shows it.
+  const tab = img(ART + 'obsidian_follower_toggle_selected.png', WU - 81.3, 146, 26, 26, stage);
+  img(ART + 'obsidian_action_attack.png', WU - 78.3, 149, 20, 20, stage);
+  const x = 4, h = 136;
+  let bottom = stackTop === 480 ? 476 : stackTop - 4;
+  let w = 176;
+  if (bottom > FRAME_TOP && x + w > FRAME_LEFT - 4) w = Math.max(FRAME_LEFT - 4 - x, 150);
+  const box = el('log', x, bottom - h, w, h);
+  text(box, 6, 2, 70, 16, 'Combat log', 9.5, 't');
+  let cx = w - 6;
+  [['+', 0, 10], ['Taken', 0, 22], ['Dealt', 0, 22], ['All', 1, 16]].forEach(([n, on, cw]) => {
+    cx -= cw;
+    text(box, cx, 5, cw, 10, n, 6, 'chip' + (on ? ' on' : ''));
+    cx -= 3;
+  });
+  const lines = [
+    ['9:39', '<span class=n>Gerrard</span> shoots <span class=n>Goblin</span> for <span class=d>58</span> damage'],
+    ['9:39', '<span class=n>Lys</span> casts Fire Bolt on <span class=n>Goblin Shaman</span> for <span class=d>96</span> damage'],
+    ['9:40', '<span class=n>Goblin Shaman</span> casts Lightning Bolt on <span class=n>Gerrard</span>'],
+    ['9:40', '<span class=n>Ariel</span> hits <span class=n>Goblin Archer</span> for <span class=d>141</span> <span class=k>killing it</span>'],
+    ['9:40', '<span class=n>Goblin Archer</span> shoots <span class=n>Lys</span> for no damage'],
+    ['9:41', '<span class=n>Goblin Shaman</span> hits <span class=n>Ariel</span> for <span class=d>31</span> damage'],
+    ['9:41', '<span class=n>Lys</span> casts Fireball on 3 monsters for <span class=d>512</span>'],
+    ['9:41', '<span class=n>Ariel</span> hits <span class=n>Goblin Shaman</span> for <span class=d>168</span> (CRIT!)'],
+    ['9:42', '<span class=n>Goblin Shaman</span> casts Slow on <span class=n>Gerrard</span>'],
+    ['9:42', '<span class=n>Gerrard</span> shoots <span class=n>Goblin Shaman</span> for <span class=d>74</span> <span class=k>killing it</span>'],
+    ['9:42', '<span class=n>Ariel</span> hits <span class=n>Goblin</span> for <span class=d>122</span> damage'],
+  ];
+  lines.forEach(([t, s], i) => {
+    const d = el('ln', 6, 20 + i * 10, w - 12, 10, box);
+    d.style.fontSize = u(6.1) + 'px';
+    d.innerHTML = `<i>${t}</i>&nbsp; ${s}`;
+  });
+}
+
+// ---------------------------------------------------------------- ghost of today's footprint (?ghost=1)
+function drawGhost() {
+  if (!GHOST) return;
+  const k = W / 965;   // the panels' reference_width scale
+  const g = (x, y, w, h, label) => {
+    const d = document.createElement('div');
+    d.className = 'abs ghost';
+    Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    stage.appendChild(d);
+    if (label) {
+      const t = document.createElement('div');
+      t.className = 'abs ghostlbl';
+      t.style.left = (x + 6) + 'px'; t.style.top = (h < 100 ? y + 8 : y + h + 6) + 'px'; if (h < 100) t.style.left = (x + w + 12) + 'px';
+      t.textContent = label;
+      stage.appendChild(t);
+    }
+  };
+  const top = u(26) + u(6) * 1;
+  g(u(3), top, 60 * k, 60 * k, '');
+  g(u(3) + 67 * k, top, 60 * k, 60 * k, '');
+  g(u(3) + 134 * k, top + 6 * k, 48 * k, 48 * k, '');
+  g(u(3) + 186 * k, top + 6 * k, 48 * k, 48 * k, "today: hero, skull, Fly, Water Walk");
+  if (MENU !== 'top') g(0, 0, u(298), u(26), MENU === 'slim' ? '' : 'today: menu bar');
+}
+
+// ---------------------------------------------------------------- draw
+drawMenu();
+if (MENU === 'bottom') stackTop = menuRect.y;
+drawGhost();
+drawEmblems();
+drawPersonal();
+drawTurnDock();
+drawCombatLog();
+if (FLYOUT) drawFlyout();
+
+// ---------------------------------------------------------------- controls and fit
+const NOTES = {
+  none: 'No party buffs: nothing shows beside the minimap (the medallions appear only when something on them is active).',
+  typical: 'Torch Light, Wizard Eye, Fly, Fire Resistance, Shield, Heroism; Bless on two members (the star, unchanged).',
+  expiring: 'Fly and Wizard Eye in their last ten minutes: the layer and the chip blink as today, the medallion rim turns amber and a small tag shows the shortest time.',
+  all: 'Every party buff: still two medallions and two chips; personal buffs on three members.',
+  hover: 'Hovering a medallion (or clicking it to pin) opens the flyout: both panels at today\'s full size and every party buff with its time, soonest first. Add &flyout=1 to any state.',
+  hovermember: 'Hovering a member\'s star opens today\'s personal-buff popup (unchanged).',
+};
+const MENUNOTE = {
+  top: 'Menu bar: top left, as today (default).',
+  slim: 'Menu bar: slim strip at the top left (17 units instead of 26, about half the area).',
+  bottom: 'Menu bar: bottom left, flush with the corner. One row when it fits beside the party frame, else two rows; the turn dock and the combat log stack above it.',
+};
+function link(params, label) {
+  const q = new URLSearchParams(location.search);
+  Object.entries(params).forEach(([k, v]) => v === null ? q.delete(k) : q.set(k, v));
+  q.delete('capture');
+  const on = Object.entries(params).every(([k, v]) => (P.get(k) || defaults[k]) === (v === null ? defaults[k] : v));
+  return `<a class="${on ? 'on' : ''}" href="?${q.toString()}">${label}</a>`;
+}
+const defaults = { state: 'typical', menu: 'top', tb: '0', log: '0', w: '2560', h: '1440', ghost: '0', flyout: '0' };
+document.getElementById('ui').innerHTML = `
+<div class="row"><span class="lab">State</span>${['none', 'typical', 'all', 'expiring', 'hover', 'hovermember'].map(s => link({ state: s }, s)).join('')}
+ <span class="lab" style="margin-left:14px">Menu bar</span>${link({ menu: 'top' }, 'top (default)')}${link({ menu: 'slim' }, 'slim')}${link({ menu: 'bottom' }, 'bottom left')}
+ <span class="lab" style="margin-left:14px">Extras</span>${link({ tb: TB ? '0' : '1' }, (TB ? '✓ ' : '') + 'turn-based')}${link({ log: LOG ? '0' : '1' }, (LOG ? '✓ ' : '') + 'combat log')}${link({ flyout: P.get('flyout') === '1' ? '0' : '1' }, (P.get('flyout') === '1' ? '✓ ' : '') + 'flyout')}${link({ ghost: GHOST ? '0' : '1' }, (GHOST ? '✓ ' : '') + "today's footprint")}
+ <span class="lab" style="margin-left:14px">Screen</span>${link({ w: '2560', h: '1440' }, '2560×1440, 5 members')}${link({ w: '1600', h: '900' }, '1600×900, 1 member')}</div>
+<div class="note">${NOTES[STATE] || ''} ${MENUNOTE[MENU]}${TB ? ' Turn-based: the dock keeps its place unless the menu bar is at the bottom left; then it sits on the bar.' : ''}${LOG ? ' Combat log: placed above whatever stands in the corner (menu bar, then turn dock).' : ''}</div>`;
+function fit() {
+  const top = CAPTURE ? 0 : document.getElementById('ui').offsetHeight;
+  const vp = document.getElementById('viewport');
+  vp.style.top = top + 'px';
+  const k = Math.min(window.innerWidth / W, (window.innerHeight - top) / H);
+  stage.style.transform = `scale(${k})`;
+  stage.style.marginRight = (W * k - W) + 'px';
+  stage.style.marginBottom = (H * k - H) + 'px';
+}
+window.addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>

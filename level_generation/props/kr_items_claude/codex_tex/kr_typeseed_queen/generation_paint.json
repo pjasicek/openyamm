@@ -1,0 +1,23 @@
+{
+  "prompt": "Precise object edit. The FIRST image paint_mask_guide.png is the exact target stencil, lock its entire alpha and cell geometry. The second image is design_reference.png for materials and ornament only, the third icon_x8.png for colours only (ignore magenta). use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Queen Type Seed: a waxed pale-golden almond seed lying on its side in a wide brass clasp band with a nameplate stamped \"Apis regalis\", turquoise studs, two small pink petals. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Queen Type Seed: a waxed pale-golden almond seed lying on its side in a wide brass clasp band with a nameplate stamped \"Apis regalis\", turquoise studs, two small pink petals\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "cca44e2436278a1a39861a871a85e3aa9d742667068756ba6ba5526dcb6c3b0a"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "53ebfc5cf45773b15787dd245c28b049a2c76ad7a2e3ef1bfd1e36ad6dd48109"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "3ece4cb261c83aff028dc17f7de72e35951530de4e3992a25b149349505d6dba"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2465c-cb80-76f2-b057-53e84b0fb963/exec-5c7049ee-a608-429b-98d1-6cb72b855b13.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

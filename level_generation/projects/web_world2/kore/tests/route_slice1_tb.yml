@@ -1,0 +1,52 @@
+# Lane W, wave 1 (W.md section 5, G1; K-24): the slice's two turn-based moments in D01. The ceiling drop (D01-1) springs
+# under the party and the fight goes turn-based; then the Hatch Warden's two turrets in turn-based mode: the first dies,
+# the second's shield falls with it and the turret stands alone until it dies too (D01 cleared, 121031). route_slice1.yml
+# plays the same in real time from the finished MM6 save; this one starts in D01 with a fresh party.
+id: kore.route_slice1_tb
+title: "Kore slice 1, turn-based: D01's ceiling drop and the Hatch Warden"
+world: kore
+mode: faithful
+tags: [kore, route, g1, turn_based]
+steps:
+  - new_game_flow:
+      start_map: kr_d01.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 60, skills: [], equipment: {}}
+          - {name: Bram, class: Paladin, level: 60, skills: [], equipment: {}}
+          - {name: Cela, class: Archer, level: 60, skills: [], equipment: {}}
+          - {name: Dov, class: Cleric, level: 60, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert: {map: kr_d01.blv, qbit_clear: [121031]}
+  # The decon vestibule: onto the ceiling drop's plate, then turn-based as the slab comes down.
+  - walk_to: {x: 1800, y: 0, z: 0, z_tolerance: 300, radius: 200, timeout_seconds: 60}
+  - walk_to: {x: 2432, y: 640, z: 0, z_tolerance: 300, radius: 200, timeout_seconds: 60}
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: true}}
+  - advance_runtime: {seconds: 8}
+  - play_lua: {source: "clear_hostiles(3000)"}
+  - advance_runtime: {seconds: 2}
+  # Turn-based mode does not end by itself when the fight is over: leave it to walk on.
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: false}}
+  # The Pressure hall in turn-based mode.
+  - walk_to: {x: 2432, y: 0, z: 0, z_tolerance: 300, radius: 250, timeout_seconds: 60}
+  # The hatch into the Pressure hall opens by a click (D01 event 12, "Hatch").
+  - play_lua:
+      source: |
+        click(12)
+        wait(0.5)
+  - advance_runtime: {seconds: 3}
+  - walk_to: {x: 3800, y: 0, z: 0, z_tolerance: 300, radius: 300, timeout_seconds: 60}
+  - walk_to: {x: 4600, y: -1000, z: 0, z_tolerance: 300, radius: 300, timeout_seconds: 90}
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: true}}
+  - damage_actor: {all: true, monster_ids: [12109], amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - damage_actor: {all: true, monster_ids: [12109], amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [121031]}

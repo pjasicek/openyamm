@@ -1,0 +1,22 @@
+# The minimap cluster in a party game (issue #94, Final 3): no buffs, buffs ending soon, every buff, a stud under the
+# pointer and the skull medallion's popup. 1600 x 900: S = 1.875 px per unit, map centre (1456.2, 150).
+output_dir: captures
+exit: true
+steps:
+  - wait: 2
+  - pointer_move: [800, 450]
+  - capture: party_none
+  - console: lua evt.ApplyPartyBuff([[WizardEye]], 240) evt.ApplyPartyBuff([[Heroism]], 480) evt.ApplyPartyBuff([[TorchLight]], 7200) evt.ApplyPartyBuff([[FireResistance]], 7200) evt.ApplyPartyBuff([[Shield]], 7200) evt.ApplyPartyBuff([[Fly]], 360)
+  - wait: 1.2
+  - capture: party_expiring
+  - console: lua for _, n in ipairs({[[FeatherFall]], [[DetectLife]], [[Stoneskin]], [[DayOfGods]], [[ProtectionFromMagic]], [[WaterResistance]], [[AirResistance]], [[EarthResistance]], [[MindResistance]], [[BodyResistance]], [[Haste]], [[Immolation]], [[Glamour]], [[Levitate]], [[WaterWalk]]}) do evt.ApplyPartyBuff(n, 9000) end
+  - wait: 1.2
+  - capture: party_all
+  - pointer_move: [1579, 140]
+  - wait: 0.4
+  - capture: party_hover_rest
+  - right_down: [1340, 72]
+  - wait: 0.5
+  - capture: party_popup_skull
+  - right_up: [1340, 72]
+  - wait: 0.3

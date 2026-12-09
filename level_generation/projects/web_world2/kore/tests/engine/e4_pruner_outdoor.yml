@@ -1,0 +1,29 @@
+# Lane E, E-4 (Kore, a test): the MM9 flier loop on Kore's Pruner A (12010, `mm9_ai: {archetype: flier, movement: fly}`
+# in Kore's modifiers.yml), outdoors (kr_p1.odm). Kore root: --asset-root output/kore/root.
+id: kore.engine.e4_pruner_outdoor
+title: "E-4: Kore's Pruner flies MM9's flier loop on an outdoor map: passes, strikes, backs off, swoops back"
+world: kore
+mode: faithful
+tags: [kore, engine, ai]
+steps:
+  - new_game_flow:
+      start_map: kr_p1.odm
+  - ai_arena: {path: e4_pruner.arena.yml}
+  - advance_runtime: {seconds: 20}
+  - ai_trace_dump: {decisions_only: true}
+  # MM9's flier loop (BaseFly.inc): it notices with its taunt, flies at the party, passes it striking, backs off upward,
+  # swoops back in and pursues again; it never stands and waits in melee as the native melee flyer does.
+  - assert:
+      ai_trace: {arena_monster: 0, decision: taunt_detect, min_count: 1, max_count: 1}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: fly_pass, target: party, min_count: 4}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: attack_melee, min_count: 4}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: back_off, detail: up, min_count: 4}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: swoop, min_count: 4}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: pursue, min_count: 4}
+  - assert:
+      ai_trace: {arena_monster: 0, decision: wait_cooldown, max_count: 0}

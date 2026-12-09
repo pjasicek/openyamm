@@ -181,6 +181,9 @@ def package_files():
             if path.is_file():
                 files[destination / path.relative_to(source)] = path
     files[Path("rendering/sky/sky.yml")] = ART / "sky/sky.yml"
+    # The Web of Worlds' Lantern library both planets run (Kore's lane W, K-22): until lane E's S-5 a world's
+    # world_common.lua, which the engine loads before hesper_common.lua.
+    files[Path("events/common/world_common.lua")] = REPO / "level_generation/projects/web_world2/shared/web_guide.lua"
     # The world's own liquids file (lane HR): the engine reads it for Hesper's maps before engine/liquids/liquids.yml.
     files[Path("liquids/liquids.yml")] = ART / "liquids_hesper.yml"
     files[Path("terrain_materials/world.yml")] = ART / "terrain/world.yml"

@@ -56,6 +56,9 @@ CROWN = [[-768, -768], [768, -768], [768, 352], [1312, 352], [1312, 1792], [800,
 HATCH_ROOM = [[-2368, -448], [-1344, -448], [-1344, 448], [-1920, 448], [-2368, 0]]
 RELAY_C = (1994, 0)
 RELAY = ngon(RELAY_C, 704, 8)
+# The relay's vault top and the ribs under it stay under the Coolant Tank above (ichor 1504, catwalk 1536): at 1600
+# they rose 64 through the catwalk, an invisible wall mid-bridge (Discord 2026-12-04, save6).
+RELAY_VAULT = 1440
 POOL_C = (-1984, -96)
 STRIKES = [(-480, -480), (480, -480), (-820, 800), (820, 800), (-640, 1280), (640, 1280), (-720, 2000),
            (720, 2000)]
@@ -278,7 +281,7 @@ def rooms():
     rs.append(room('crawl', 'Maintenance Crawl', 0, 320, 'ancient', rect(1344, -256, 1856, 256),
                    notes='Secret.'))
     rs.append(room('relay', 'Relay Room', 512, 1280, 'ancient', RELAY,
-                   ceiling_levels=[{'ceiling': 1600, 'top_scale': 0.45, 'surface': ALLOY}],
+                   ceiling_levels=[{'ceiling': RELAY_VAULT, 'top_scale': 0.45, 'surface': ALLOY}],
                    platforms=[{'outline': ngon(RELAY_C, 256, 8), 'rise': 16, 'surface': TRIM, 'top_surface': DECK}],
                    notes='Painting d10_b: the purest Ancient room; the console on the east side.'))
     # ---- turn 2 side rooms: the graft
@@ -478,7 +481,7 @@ def form(rs, ops):
         wall['panels'] += [{'offset': lo, 'length': 256, 'bottom': 352, 'height': 256, 'surface': LAMP},
                            {'offset': lo - 24, 'length': 24, 'bottom': 352, 'height': 256, 'surface': TRIM},
                            {'offset': lo + 256, 'length': 24, 'bottom': 352, 'height': 256, 'surface': TRIM}]
-    ribs = dome_ribs(RELAY_C, 704, 8, 1280, 1600, 0.45, surface=IRON, width=48, depth=40, spring=96, crown=False)
+    ribs = dome_ribs(RELAY_C, 704, 8, 1280, RELAY_VAULT, 0.45, surface=IRON, width=48, depth=40, spring=96, crown=False)
     for k, beam in enumerate(ribs):
         # The two pieces of each rib meet in one plane: different surfaces there, never a phase step.
         beam['surface'] = {**(IRON if k % 2 == 0 else DECK), 'uneven': True}

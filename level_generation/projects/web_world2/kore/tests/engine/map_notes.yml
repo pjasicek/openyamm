@@ -1,0 +1,29 @@
+# S-1 and S-2 (Kore, lane E): evt.GetPartyMemberName names a member; evt.SetMapNote puts an event's pin on the journal
+# map (here New Sorpigal's), which a save keeps; evt.RemoveMapNote takes it off. Ids at or over 1000000 (the player's
+# own notes) are refused.
+#   level_generation/projects/web_world2/kore/tests/engine/run_engine_scenarios.sh [game] map_notes
+id: kore_engine.map_notes
+title: "S-1, S-2: a member's name in a script; an event's pin on the journal map survives a save and is removed"
+world: mm6
+mode: faithful
+tags: [kore, engine, journal]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - lua_event:
+      source: |
+        local name = evt.GetPartyMemberName(0)
+        if name ~= nil and name ~= "" and evt.GetPartyMemberName(9) == nil then SetQBit(QBit(121063)) end
+        evt.SetMapNote(121101, -9728, -11319, "A ripe Cradle")
+        if not evt.SetMapNote(1000000, 0, 0, "refused") then SetQBit(QBit(121064)) end
+  - assert:
+      qbit_set: [121063, 121064]
+      journal_map_note: {map: oute3.odm, id: 121101, text: "A ripe Cradle"}
+  - save_game: kore_map_notes
+  - load_map: {map: 6d01.blv}
+  - load_game: kore_map_notes
+  - assert:
+      map: oute3.odm
+      journal_map_note: {map: oute3.odm, id: 121101, text: "A ripe Cradle"}
+  - lua_event: {source: "evt.RemoveMapNote(121101)"}
+  - assert:
+      journal_map_note: {map: oute3.odm, id: 121101, present: false}

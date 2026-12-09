@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png as a locked stencil. Preserve the entire 1536x2048 (3:4) transparent atlas including generous padding. Preserve exact pixel registration of all ten grey silhouettes, holes, shapes and unusual foreshortening. Three columns of four 512px rows; centers x=256,768,1280 and y=256,768,1280,1792. In rows 2 and 4 leave column 3 empty. Paint ONLY existing solid pixels. Rows 1-2 unlit albedo of Sapwood Mail, lying flat face up, shown from five orthographic angles as rendered in the guide. Follow design_reference.png for woven pale sapwood strips, crossing grain, matte bone ivory collar, cuffs and belt, worn gold-brass filigree, round leaf medallion and turquoise studs, tiny moss in crevices, pale green leaves and pink-cream petals. Use icon_x8.png for color only. No highlights, reflections, cast shadows, AO, ground, outline or text. Rows 3-4 are the EXACT same views as rows 1-2 but material ID fills: flat pure yellow #FFFF00 for all matte nonmetal including wood, ivory and plant matter; pure red #FF0000 for metal including gold/brass filigree and stud settings; pure green #00FF00 only for actual leather/fur; pure opaque black #000000 for gemstones including turquoise. Hard precise ID borders without gradients, blended pixels, shading or texture. Preserve transparency outside the ten objects and in every opening. Never enlarge or rearrange the views.\nCorrection: lock alpha to the source guide exactly. Previous render bled red/yellow pixels into the transparent space. Use clean cutout edges, with all surrounding pixels fully transparent. Material IDs are solid flat fills with zero contour lines; all adjoining wood strips form one continuous yellow region. Match the guide's size and coordinates precisely for every view.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "ff3d1ecc395ba513a97956b2734039e83c16657fba17ca9f5521fcc95fc687cb"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "643d447fbb2b229cf3936cd93ab893a6073718c1a1215dab121eef790f61f87e"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "e69288a712e6c3066693d33a11746a39f633d96b03a01ba5d8850e1df491974d"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2466e-6cc9-7c31-acd9-c238cbadfbc1/exec-89fd468d-4301-451f-a564-ef1c52126e64.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

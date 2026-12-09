@@ -1,0 +1,121 @@
+{
+ "kr_lantern_return_b": {
+  "verdict": "agreed",
+  "text": "Welcome back. I have been keeping your place. It was not in demand.",
+  "votes": {
+   "kr_lantern_return_b": {
+    "A": "Welcome back. I have been keeping your place. It was not in demand.",
+    "B": "Welcome back. I have been keeping your place. It was not in demand.",
+    "C": "Welcome back. I have been keeping your place. It was not in demand."
+   }
+  }
+ },
+ "pool.burst.after": {
+  "verdict": "agreed",
+  "agreed": [
+   "I will look more closely at the next wall. From further off."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "Quiet again, and the room is a little larger.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_burst_after_2": {
+    "A": "Quiet again, and the room is a little larger.",
+    "B": "I will look more closely at the next wall. From further off.",
+    "C": "I will look more closely at the next wall. From further off."
+   }
+  }
+ },
+ "pool.cells.after": {
+  "verdict": "agreed",
+  "agreed": [
+   "Empty now, and it can stay that way."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "Empty cells now. That is how I prefer them.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_cells_after_1": {
+    "A": "Empty cells now. That is how I prefer them.",
+    "B": "Empty now, and it can stay that way.",
+    "C": "Empty now, and it can stay that way."
+   }
+  }
+ },
+ "pool.reveal.sprung": {
+  "verdict": "agreed",
+  "agreed": [
+   "It moved."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "It moved. All of it.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_reveal_sprung_1": {
+    "A": "It moved. All of it.",
+    "B": "It moved.",
+    "C": "It moved."
+   }
+  }
+ },
+ "pool.broke.after": {
+  "verdict": "agreed",
+  "agreed": [
+   "You are learning the ship's handwriting. It will not like that.",
+   "I do like it when the surprise goes the other way.",
+   "They never quite got started. I have no complaints."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "You knocked first. They had not planned for that.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_broke_after_1": {
+    "A": "You are learning the ship's handwriting. It will not like that.",
+    "B": "You are learning the ship's handwriting. It will not like that.",
+    "C": "You are learning the ship's handwriting. It will not like that."
+   },
+   "kr_lantern_pool_broke_after_2": {
+    "A": "I do like it when the surprise goes the other way.",
+    "B": "I do like it when the surprise goes the other way.",
+    "C": "I do like it when the surprise goes the other way."
+   },
+   "kr_lantern_pool_broke_after_3": {
+    "A": "You knocked first. They had not planned for that.",
+    "B": "They never quite got started. I have no complaints.",
+    "C": "They never quite got started. I have no complaints."
+   }
+  }
+ },
+ "pool.regard_dodged": {
+  "verdict": "agreed",
+  "agreed": [
+   "Well aimed, at nothing at all."
+  ],
+  "open_slots": 0,
+  "candidates": {
+   "That circle of field is very clean now. I am glad you were not in it.": 1
+  },
+  "votes": {
+   "kr_lantern_pool_regard_dodged_2": {
+    "A": "Well aimed, at nothing at all.",
+    "B": "That circle of field is very clean now. I am glad you were not in it.",
+    "C": "Well aimed, at nothing at all."
+   }
+  }
+ },
+ "kr_lantern_event_handcar": {
+  "verdict": "agreed",
+  "text": "We have arrived, and I did not have to push. I approve of this railway.",
+  "votes": {
+   "kr_lantern_event_handcar": {
+    "A": "We have arrived, and I did not have to push. I approve of this railway.",
+    "B": "We have arrived, and I did not have to push. I approve of this railway.",
+    "C": "We have arrived, and I did not have to push. I approve of this railway."
+   }
+  }
+ }
+}

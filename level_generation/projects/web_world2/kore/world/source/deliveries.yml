@@ -1,0 +1,26 @@
+# What build.py copies into the package besides world/ (lane W, a row per request; W_INVENTORY.md section A). Each
+# row: `from` (a folder or file relative to the Kore project folder), `to` (its place in the package), and whether
+# build.py stops when it is missing (`required`). Lane T's terrain-library and texture-frame rows (PLAN.md 10.10)
+# are named here too; build.py writes them into the engine files of the install root.
+schema: kore.deliveries.v1
+folders:
+  # Lane T (art/): Hesper's delivery places, under kore/art/.
+  - {from: art/textures/work/runtime/worlds/kore, to: ., required: false}
+  - {from: art/sky/work/cooked/engine/rendering/sky, to: rendering/sky, required: false}
+  - {from: art/ui/install, to: ., required: false}
+files:
+  # art/sky/sky.yml (lane T's presets and themes) and art/weather/flakes.yml are read by build_world.py, which writes
+  # rendering/sky/sky.yml and rendering/weather/weather.yml with each map's entry (W_INVENTORY.md C).
+  - {from: art/plants/kr_plants.png, to: terrain_decorations/kr_plants.png, required: false}
+  - {from: art/plants/families_v2.yml, to: terrain_decorations/families_v2.yml, required: false}
+  - {from: art/plants/plants.yml, to: terrain_decorations/plants.yml, required: false}
+  - {from: art/liquids_kore.yml, to: liquids/liquids.yml, required: false}
+  - {from: art/terrain/world.yml, to: terrain_materials/world.yml, required: false}
+# Files Kore adds to the engine folder (real files in the private root's engine mirror; plan 10.10): lane T's cooked
+# terrain layers beside its library rows.
+engine_folders:
+  - {from: art/terrain/work/cooked/engine/terrain_materials, to: terrain_materials}
+engine_rows:
+  # Lane T's rows for engine files (none delivered yet): terrain library rows and animated texture frames.
+  terrain_library: art/terrain/library_kore.yml
+  texture_frames: art/texture_frames_kore.txt

@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the paint_mask_guide.png (first image) as an alpha-locked raster. Output its exact 1536x2048 transparent 3:4 canvas, 3 columns x 4 rows, cells 512 square. Preserve all ten small silhouettes and transparent gaps exactly. At y=256 and 1280: tiny end-on guard and pommel views centered x=256,768, then a thin edge view pointing left centered x=1280. At y=768 and 1792: thin edge view pointing right centered x=256, upright broad view centered x=768, empty third cell. Keep scale and original grey silhouette edges. Upper half: paint only the grey pixels with unlit base color of Whisper, the slightly curved Japanese fantasy sword. Use design_reference.png for engraved gold scrollwork on pale blue-white steel, ornate golden guard with sapphire, dark blue and white cord-wrapped floral grip and gold pommel fittings. icon_x8.png supplies colors, ignore magenta. No lighting, cast shadows, AO, hot highlights, reflections, glow, ground, outlines or text. Lower half: same views, entirely flat material IDs, exact red #FF0000 for all metals including blade and gold fittings, green #00FF00 for leather/fur, blue #0000FF for cloth including cord, yellow #FFFF00 for matte nonmetal solids, opaque black #000000 for gemstones, glass, enamel, pearl. Every silhouette pixel gets one material color, hard boundaries, no blended colors, shading or texture. Everything outside guide alpha is fully transparent.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "8e9cd6545ac5bf1f22214099d81acdefdac4c38cd7d189566159a830db1b0221"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "d222a6481f99b13f33ce89a14ec3af096293a826c466cdd4666e1532d1603eac"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "ca6a182d612d8cefb7422d3e26a7f5d5bdb07981963fc6d35a311d1d4e4c4239"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a4-292b-7bd1-89c6-9101eb759f83/exec-d16e6869-abdf-4a0d-bafc-f85bf1eeaef0.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

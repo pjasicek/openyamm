@@ -1,0 +1,77 @@
+# W-9 (Kore, K-15): a destructible of the indoor contract on an ordinary outdoor map, and a trigger volume with an event.
+# Fixture: w9_outdoor_destructible.mount (New Sorpigal's tavern sign, BModel 63, as destructible 901; a volume on the
+# road south of the gate). A hit runs the damaged event, the breaking one the destroyed event once; the sign stays
+# broken over a save, a load and a refill (the map's own variable resets, the sign does not, its event does not run
+# again); the volume runs its event each time the party walks in. Run by run_engine_scenarios.sh (the test mount).
+id: kore.engine.w9_outdoor_destructible
+title: "W-9: an outdoor destructible breaks once and stays broken over a save and a refill; a trigger volume runs an event"
+world: mm6
+mode: faithful
+tags: [kore, engine]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "destructible 901 state", expect_contains: "hp 30, standing"}
+  - console: {line: "destructible 901 damage 5"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_w9_damaged", 0) == 1, "the hit ran the damaged event")
+        assert(evt.GetGlobalVar("kr_w9_destroyed", 0) == 0, "not broken yet")
+        assert(not evt.IsDestructibleDestroyed(901), "standing")
+  - console: {line: "destructible 901 damage 50"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "destructible 901 destroy", expect_refusal: "Nothing changed"}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.IsDestructibleDestroyed(901), "broken")
+        assert(evt.GetGlobalVar("kr_w9_destroyed", 0) == 1, "the destroyed event ran once: "
+               .. evt.GetGlobalVar("kr_w9_destroyed", 0))
+        assert(evt.GetGlobalVar("kr_w9_damaged", 0) == 2, "both hits ran the damaged event")
+        assert(not evt.DestroyDestructible(901), "a broken sign cannot break again")
+        evt.SetMapVar("kr_w9_marker", 1)
+  - save_game: {name: w9_outdoor}
+  - load_game: {name: w9_outdoor}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.IsDestructibleDestroyed(901), "broken after the load")
+        assert(evt.GetMapVar("kr_w9_marker", 0) == 1, "the map as saved")
+  - advance_game_time: {days: 800}
+  - set_pose: {map: oute2.odm, x: 0, y: 0, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 160, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("kr_w9_marker", 0) == 0, "the map refilled (its variables reset)")
+        assert(evt.IsDestructibleDestroyed(901), "the sign stays broken over the refill")
+        assert(evt.GetGlobalVar("kr_w9_destroyed", 0) == 1, "and its event did not run again")
+  - console: {line: "destructible 901 state", expect_contains: "broken"}
+  - set_pose: {map: oute3.odm, x: -9728, y: -10600, z: 160, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_w9_volume", 0) == 1, "walking into the volume ran its event once: "
+               .. evt.GetGlobalVar("kr_w9_volume", 0))
+  - advance_runtime: {seconds: 0.5}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 160, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - set_pose: {map: oute3.odm, x: -9728, y: -10600, z: 160, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_w9_volume", 0) == 2, "each walk in runs it: "
+               .. evt.GetGlobalVar("kr_w9_volume", 0))

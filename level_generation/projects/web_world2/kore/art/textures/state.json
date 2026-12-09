@@ -1,0 +1,3618 @@
+{
+ "kr_cbcap": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.284,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.944,
+      0.978,
+      1.246
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_cbcap_v1.txt",
+    "raw": "raw/kr_cbcap_v1.png",
+    "refs": [
+     "refs/kr_cbcap_v1_1.png",
+     "refs/kr_cbcap_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_cbcap_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_cbcell": {
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_cbcell_v1.txt",
+    "raw": "raw/kr_cbcell_v1.png",
+    "refs": [
+     "refs/kr_cbcell_v1_1.png",
+     "refs/kr_cbcell_v1_2.png"
+    ],
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 1.411,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.949,
+      1.032,
+      1.155
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "Wax and propolis only: no metal, no alloy frame, no bars, no lamp, no cyan light anywhere in this texture.",
+    "prompt": "prompts/kr_cbcell_v2.txt",
+    "raw": "raw/kr_cbcell_v2.png",
+    "refs": [
+     "refs/kr_cbcell_v2_1.png",
+     "refs/kr_cbcell_v2_2.png"
+    ],
+    "seam_raw": "raw/kr_cbcell_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_cbdoor": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.781,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_cbdoor_v1.txt",
+    "raw": "raw/kr_cbdoor_v1.png",
+    "refs": [
+     "refs/kr_cbdoor_v1_1.png",
+     "refs/kr_cbdoor_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_cbflor": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.616,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.975,
+      1.084,
+      1.86
+     ],
+     "seam_shift": [
+      0,
+      -1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_cbflor_v1.txt",
+    "raw": "raw/kr_cbflor_v1.png",
+    "refs": [
+     "refs/kr_cbflor_v1_1.png",
+     "refs/kr_cbflor_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_cbflor_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_cbfram": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.826,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.972,
+      1.049,
+      1.215
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_cbfram_v1.txt",
+    "raw": "raw/kr_cbfram_v1.png",
+    "refs": [
+     "refs/kr_cbfram_v1_1.png",
+     "refs/kr_cbfram_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_cbfram_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_cbgate": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.775,
+     "raw_size": [
+      1374,
+      1145
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_cbgate_v1.txt",
+    "raw": "raw/kr_cbgate_v1.png",
+    "refs": [
+     "refs/kr_cbgate_v1_1.png",
+     "refs/kr_cbgate_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_cbprop": {
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_cbprop_v1.txt",
+    "raw": "raw/kr_cbprop_v1.png",
+    "refs": [
+     "refs/kr_cbprop_v1_1.png"
+    ],
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.797,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.867,
+      0.967,
+      1.526
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "Wax and propolis only: no metal, no alloy frame, no bars, no lamp, no cyan light anywhere in this texture.",
+    "prompt": "prompts/kr_cbprop_v2.txt",
+    "raw": "raw/kr_cbprop_v2.png",
+    "refs": [
+     "refs/kr_cbprop_v2_1.png"
+    ],
+    "seam_raw": "raw/kr_cbprop_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_cbroyl": {
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_cbroyl_v1.txt",
+    "raw": "raw/kr_cbroyl_v1.png",
+    "refs": [
+     "refs/kr_cbroyl_v1_1.png",
+     "refs/kr_cbroyl_v1_2.png"
+    ],
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 2.101,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.952,
+      1.043,
+      1.385
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "Wax only: no metal, no alloy frame, no bars, no lamp, no cyan light anywhere in this texture.",
+    "prompt": "prompts/kr_cbroyl_v2.txt",
+    "raw": "raw/kr_cbroyl_v2.png",
+    "refs": [
+     "refs/kr_cbroyl_v2_1.png",
+     "refs/kr_cbroyl_v2_2.png"
+    ],
+    "seam_raw": "raw/kr_cbroyl_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_cbwax": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.213,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.912,
+      0.945,
+      1.412
+     ],
+     "seam_shift": [
+      0,
+      -1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_cbwax_v1.txt",
+    "raw": "raw/kr_cbwax_v1.png",
+    "refs": [
+     "refs/kr_cbwax_v1_1.png",
+     "refs/kr_cbwax_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_cbwax_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_clover": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.779,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.082,
+      1.02,
+      1.448
+     ],
+     "seam_shift": [
+      0,
+      -1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_clover_v1.txt",
+    "raw": "raw/kr_clover_v1.png",
+    "refs": [
+     "refs/kr_clover_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_clover_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_compost": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.156,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.031,
+      1.146,
+      1.256
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_compost_v1.txt",
+    "raw": "raw/kr_compost_v1.png",
+    "refs": [
+     "refs/kr_compost_v1_1.png",
+     "refs/kr_compost_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_compost_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_crust": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.402,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.063,
+      1.018,
+      0.978
+     ],
+     "seam_shift": [
+      0,
+      -1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_crust_v1.txt",
+    "raw": "raw/kr_crust_v1.png",
+    "refs": [
+     "refs/kr_crust_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_crust_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_flagstone": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.809,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.951,
+      0.963,
+      0.979
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_flagstone_v1.txt",
+    "raw": "raw/kr_flagstone_v1.png",
+    "refs": [
+     "refs/kr_flagstone_v1_1.png",
+     "refs/kr_flagstone_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_flagstone_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_frost": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.237,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.002,
+      0.984,
+      0.987
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_frost_v1.txt",
+    "raw": "raw/kr_frost_v1.png",
+    "refs": [
+     "refs/kr_frost_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_frost_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_furrow": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.196,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.075,
+      1.145,
+      1.197
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_furrow_v1.txt",
+    "raw": "raw/kr_furrow_v1.png",
+    "refs": [
+     "refs/kr_furrow_v1_1.png",
+     "refs/kr_furrow_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_furrow_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghalga": {
+  "aligned": [
+   -255,
+   0
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.901,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.995,
+      0.958,
+      1.307
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghalga_v1.txt",
+    "raw": "raw/kr_ghalga_v1.png",
+    "refs": [
+     "refs/kr_ghalga_v1_1.png",
+     "refs/kr_ghalga_v1_2.png",
+     "refs/kr_ghalga_v1_3.png"
+    ],
+    "seam_raw": "raw/kr_ghalga_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghbed": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.468,
+     "seam_gains": [
+      0.919,
+      0.92,
+      1.01
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghbed_v1.txt",
+    "raw": "raw/kr_ghbed_v1.png",
+    "refs": [
+     "refs/kr_ghbed_v1_1.png",
+     "refs/kr_ghbed_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghbed_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghcalm": {
+  "aligned": [
+   -254,
+   254
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.688,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.967,
+      0.976,
+      0.99
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghcalm_v1.txt",
+    "raw": "raw/kr_ghcalm_v1.png",
+    "refs": [
+     "refs/kr_ghcalm_v1_1.png",
+     "refs/kr_ghcalm_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghcalm_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghchan": {
+  "aligned": [
+   -253,
+   253
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.837,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.149,
+      1.064,
+      1.169
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghchan_v1.txt",
+    "raw": "raw/kr_ghchan_v1.png",
+    "refs": [
+     "refs/kr_ghchan_v1_1.png",
+     "refs/kr_ghchan_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghchan_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghcover": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.527,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghcover_v1.txt",
+    "raw": "raw/kr_ghcover_v1.png",
+    "refs": [
+     "refs/kr_ghcover_v1_1.png",
+     "refs/kr_ghcover_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghdado": {
+  "aligned": [
+   -254,
+   0
+  ],
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.919,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.945,
+      0.901,
+      1.09
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghdado_v1.txt",
+    "raw": "raw/kr_ghdado_v1.png",
+    "refs": [
+     "refs/kr_ghdado_v1_1.png",
+     "refs/kr_ghdado_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghdado_v1_seam.png",
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 1.543,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.95,
+      0.921,
+      1.268
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghdado_v2.txt",
+    "raw": "raw/kr_ghdado_v2.png",
+    "refs": [
+     "refs/kr_ghdado_v2_1.png",
+     "refs/kr_ghdado_v2_2.png"
+    ],
+    "seam_raw": "raw/kr_ghdado_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_ghdoor": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.827,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghdoor_v1.txt",
+    "raw": "raw/kr_ghdoor_v1.png",
+    "refs": [
+     "refs/kr_ghdoor_v1_1.png",
+     "refs/kr_ghdoor_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghflag": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.211,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.971,
+      0.955,
+      0.949
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghflag_v1.txt",
+    "raw": "raw/kr_ghflag_v1.png",
+    "refs": [
+     "refs/kr_ghflag_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_ghflag_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghfog": {
+  "chosen": 1,
+  "drawn": true,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.82,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.07,
+      0.963,
+      1.111
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghfog_v1.txt",
+    "raw": "raw/kr_ghfog_v1.png",
+    "refs": [
+     "refs/kr_ghfog_v1_1.png",
+     "refs/kr_ghfog_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghfog_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghgate": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.804,
+     "raw_size": [
+      1374,
+      1145
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghgate_v1.txt",
+    "raw": "raw/kr_ghgate_v1.png",
+    "refs": [
+     "refs/kr_ghgate_v1_1.png",
+     "refs/kr_ghgate_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghpane": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_ghrib": {
+  "chosen": 1,
+  "drawn": true,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.817,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.973,
+      0.978,
+      0.974
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghrib_v1.txt",
+    "raw": "raw/kr_ghrib_v1.png",
+    "refs": [
+     "refs/kr_ghrib_v1_1.png",
+     "refs/kr_ghrib_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghrib_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghtile": {
+  "aligned": [
+   -253,
+   253
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.702,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.951,
+      0.983,
+      1.042
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghtile_v1.txt",
+    "raw": "raw/kr_ghtile_v1.png",
+    "refs": [
+     "refs/kr_ghtile_v1_1.png",
+     "refs/kr_ghtile_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghtile_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ghtrim": {
+  "chosen": 1,
+  "drawn": true,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.138,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.923,
+      0.906,
+      0.945
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ghtrim_v1.txt",
+    "raw": "raw/kr_ghtrim_v1.png",
+    "refs": [
+     "refs/kr_ghtrim_v1_1.png",
+     "refs/kr_ghtrim_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ghtrim_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grband": {
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_grband_v1.txt",
+    "raw": "raw/kr_grband_v1.png",
+    "refs": [
+     "refs/kr_grband_v1_1.png"
+    ],
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.823,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.925,
+      0.946,
+      1.304
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "Exactly FOUR identical bands, each exactly one quarter of the canvas height, with exactly four rows of rivets in the whole picture, one along the middle of each band.",
+    "prompt": "prompts/kr_grband_v2.txt",
+    "raw": "raw/kr_grband_v2.png",
+    "refs": [
+     "refs/kr_grband_v2_1.png"
+    ],
+    "seam_raw": "raw/kr_grband_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_grbelt": {
+  "aligned": [
+   0,
+   -38
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.15,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.93,
+      0.987,
+      1.27
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grbelt_v1.txt",
+    "raw": "raw/kr_grbelt_v1.png",
+    "refs": [
+     "refs/kr_grbelt_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_grbelt_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grcalm": {
+  "aligned": [
+   -510,
+   -510
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.559,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.959,
+      0.978,
+      1.074
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grcalm_v1.txt",
+    "raw": "raw/kr_grcalm_v1.png",
+    "refs": [
+     "refs/kr_grcalm_v1_1.png",
+     "refs/kr_grcalm_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_grcalm_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grchaf": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.072,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.907,
+      1.006,
+      1.347
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grchaf_v1.txt",
+    "raw": "raw/kr_grchaf_v1.png",
+    "refs": [
+     "refs/kr_grchaf_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_grchaf_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grdoor": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.541,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grdoor_v1.txt",
+    "raw": "raw/kr_grdoor_v1.png",
+    "refs": [
+     "refs/kr_grdoor_v1_1.png",
+     "refs/kr_grdoor_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_grflut": {
+  "aligned": [
+   0,
+   -103
+  ],
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_grflut_v1.txt",
+    "raw": "raw/kr_grflut_v1.png",
+    "refs": [
+     "refs/kr_grflut_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_grflut_v1_seam.png",
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.65,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.925,
+      0.97,
+      1.306
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "The flutes are straight channels that run without any end right off the top edge and right off the bottom edge: no rounded or arched flute ends anywhere, no band, no moss line, no plinth, the same at the top as at the bottom.",
+    "prompt": "prompts/kr_grflut_v2.txt",
+    "raw": "raw/kr_grflut_v2.png",
+    "refs": [
+     "refs/kr_grflut_v2_1.png"
+    ],
+    "seam_raw": "raw/kr_grflut_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_grgate": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.472,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grgate_v1.txt",
+    "raw": "raw/kr_grgate_v1.png",
+    "refs": [
+     "refs/kr_grgate_v1_1.png",
+     "refs/kr_grgate_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_grgrat": {
+  "aligned": [
+   -49,
+   -119
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.0,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.927,
+      0.972,
+      0.972
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grgrat_v1.txt",
+    "raw": "raw/kr_grgrat_v1.png",
+    "refs": [
+     "refs/kr_grgrat_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_grgrat_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grpier": {
+  "aligned": [
+   0,
+   -5
+  ],
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_grpier_v1.txt",
+    "raw": "raw/kr_grpier_v1.png",
+    "refs": [
+     "refs/kr_grpier_v1_1.png",
+     "refs/kr_grpier_v1_2.png"
+    ],
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.694,
+     "raw_size": [
+      1024,
+      1536
+     ],
+     "seam_gains": [
+      0.931,
+      0.98,
+      1.246
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "The flutes are straight channels that run without any end right off the top edge and right off the bottom edge: no rounded or arched flute ends anywhere; the only thing across the shaft is the one brass collar at mid height.",
+    "prompt": "prompts/kr_grpier_v2.txt",
+    "raw": "raw/kr_grpier_v2.png",
+    "refs": [
+     "refs/kr_grpier_v2_1.png",
+     "refs/kr_grpier_v2_2.png"
+    ],
+    "seam_raw": "raw/kr_grpier_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_grroof": {
+  "aligned": [
+   -11,
+   -7
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.592,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.921,
+      0.996,
+      1.294
+     ],
+     "seam_shift": [
+      -1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grroof_v1.txt",
+    "raw": "raw/kr_grroof_v1.png",
+    "refs": [
+     "refs/kr_grroof_v1_1.png",
+     "refs/kr_grroof_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_grroof_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grseed": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.178,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.932,
+      0.956,
+      0.988
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grseed_v1.txt",
+    "raw": "raw/kr_grseed_v1.png",
+    "refs": [
+     "refs/kr_grseed_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_grseed_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grtile": {
+  "aligned": [
+   -126,
+   -137
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.553,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.972,
+      1.019,
+      1.163
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grtile_v1.txt",
+    "raw": "raw/kr_grtile_v1.png",
+    "refs": [
+     "refs/kr_grtile_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_grtile_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_grvent": {
+  "aligned": [
+   -54,
+   -49
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.095,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.962,
+      1.013,
+      1.104
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_grvent_v1.txt",
+    "raw": "raw/kr_grvent_v1.png",
+    "refs": [
+     "refs/kr_grvent_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_grvent_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hedgebr": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.0,
+     "seam_gains": [
+      0.931,
+      0.879,
+      0.975
+     ],
+     "seam_shift": [
+      0,
+      -1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hedgebr_v1.txt",
+    "raw": "raw/kr_hedgebr_v1.png",
+    "refs": [
+     "refs/kr_hedgebr_v1_1.png",
+     "refs/kr_hedgebr_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hedgebr_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hedgetp": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.647,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.059,
+      1.038,
+      1.148
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hedgetp_v1.txt",
+    "raw": "raw/kr_hedgetp_v1.png",
+    "refs": [
+     "refs/kr_hedgetp_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_hedgetp_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hedgewl": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.0,
+     "seam_gains": [
+      1.002,
+      0.919,
+      1.011
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hedgewl_v1.txt",
+    "raw": "raw/kr_hedgewl_v1.png",
+    "refs": [
+     "refs/kr_hedgewl_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_hedgewl_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hullms": {
+  "aligned": [
+   -1017,
+   -8
+  ],
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.702,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.966,
+      0.969,
+      1.032
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hullms_v1.txt",
+    "raw": "raw/kr_hullms_v1.png",
+    "refs": [
+     "refs/kr_hullms_v1_1.png",
+     "refs/kr_hullms_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hullms_v1_seam.png",
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.526,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.966,
+      0.998,
+      1.093
+     ],
+     "seam_shift": [
+      -1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hullms_v2.txt",
+    "raw": "raw/kr_hullms_v2.png",
+    "refs": [
+     "refs/kr_hullms_v2_1.png",
+     "refs/kr_hullms_v2_2.png",
+     "refs/kr_hullms_v2_3.png"
+    ],
+    "seam_raw": "raw/kr_hullms_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_hullplate": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.955,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.979,
+      0.991,
+      1.009
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hullplate_v1.txt",
+    "raw": "raw/kr_hullplate_v1.png",
+    "refs": [
+     "refs/kr_hullplate_v1_1.png",
+     "refs/kr_hullplate_v1_2.png",
+     "refs/kr_hullplate_v1_3.png"
+    ],
+    "seam_raw": "raw/kr_hullplate_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hullpn": {
+  "aligned": [
+   -1022,
+   -1
+  ],
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.622,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.94,
+      0.975,
+      1.033
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hullpn_v1.txt",
+    "raw": "raw/kr_hullpn_v1.png",
+    "refs": [
+     "refs/kr_hullpn_v1_1.png",
+     "refs/kr_hullpn_v1_2.png",
+     "refs/kr_hullpn_v1_3.png"
+    ],
+    "seam_raw": "raw/kr_hullpn_v1_seam.png",
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.793,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.954,
+      0.972,
+      1.017
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hullpn_v2.txt",
+    "raw": "raw/kr_hullpn_v2.png",
+    "refs": [
+     "refs/kr_hullpn_v2_1.png",
+     "refs/kr_hullpn_v2_2.png"
+    ],
+    "seam_raw": "raw/kr_hullpn_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_hullrb": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.708,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.959,
+      0.977,
+      1.002
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hullrb_v1.txt",
+    "raw": "raw/kr_hullrb_v1.png",
+    "refs": [
+     "refs/kr_hullrb_v1_1.png",
+     "refs/kr_hullrb_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hullrb_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hulltr": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_hwambr": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.249,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.963,
+      1.006,
+      1.207
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwambr_v1.txt",
+    "raw": "raw/kr_hwambr_v1.png",
+    "refs": [
+     "refs/kr_hwambr_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_hwambr_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwbark": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.999,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.936,
+      0.996,
+      1.225
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwbark_v1.txt",
+    "raw": "raw/kr_hwbark_v1.png",
+    "refs": [
+     "refs/kr_hwbark_v1_1.png",
+     "refs/kr_hwbark_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hwbark_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwdoor": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.862,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwdoor_v1.txt",
+    "raw": "raw/kr_hwdoor_v1.png",
+    "refs": [
+     "refs/kr_hwdoor_v1_1.png",
+     "refs/kr_hwdoor_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwflor": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.11,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.993,
+      1.027,
+      1.089
+     ],
+     "seam_shift": [
+      0,
+      1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwflor_v1.txt",
+    "raw": "raw/kr_hwflor_v1.png",
+    "refs": [
+     "refs/kr_hwflor_v1_1.png",
+     "refs/kr_hwflor_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hwflor_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwfung": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.421,
+     "raw_size": [
+      1536,
+      1024
+     ],
+     "seam_gains": [
+      0.97,
+      1.076,
+      1.376
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwfung_v1.txt",
+    "raw": "raw/kr_hwfung_v1.png",
+    "refs": [
+     "refs/kr_hwfung_v1_1.png",
+     "refs/kr_hwfung_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hwfung_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwgate": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.798,
+     "raw_size": [
+      1374,
+      1145
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwgate_v1.txt",
+    "raw": "raw/kr_hwgate_v1.png",
+    "refs": [
+     "refs/kr_hwgate_v1_1.png",
+     "refs/kr_hwgate_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwmoss": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.001,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.044,
+      1.104,
+      1.277
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwmoss_v1.txt",
+    "raw": "raw/kr_hwmoss_v1.png",
+    "refs": [
+     "refs/kr_hwmoss_v1_1.png",
+     "refs/kr_hwmoss_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hwmoss_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwroot": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.0,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.964,
+      0.87,
+      1.008
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwroot_v1.txt",
+    "raw": "raw/kr_hwroot_v1.png",
+    "refs": [
+     "refs/kr_hwroot_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_hwroot_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwsap": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.746,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.985,
+      1.081,
+      1.283
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwsap_v1.txt",
+    "raw": "raw/kr_hwsap_v1.png",
+    "refs": [
+     "refs/kr_hwsap_v1_1.png",
+     "refs/kr_hwsap_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hwsap_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwseam": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.855,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwseam_v1.txt",
+    "raw": "raw/kr_hwseam_v1.png",
+    "refs": [
+     "refs/kr_hwseam_v1_1.png",
+     "refs/kr_hwseam_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_hwtrim": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.158,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.947,
+      1.024,
+      1.065
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_hwtrim_v1.txt",
+    "raw": "raw/kr_hwtrim_v1.png",
+    "refs": [
+     "refs/kr_hwtrim_v1_1.png",
+     "refs/kr_hwtrim_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_hwtrim_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_leaflitter": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.305,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.948,
+      1.031,
+      1.217
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_leaflitter_v1.txt",
+    "raw": "raw/kr_leaflitter_v1.png",
+    "refs": [
+     "refs/kr_leaflitter_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_leaflitter_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_moss": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.769,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.135,
+      1.081,
+      1.553
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_moss_v1.txt",
+    "raw": "raw/kr_moss_v1.png",
+    "refs": [
+     "refs/kr_moss_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_moss_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_petalfall": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.972,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.034,
+      1.0,
+      1.228
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_petalfall_v1.txt",
+    "raw": "raw/kr_petalfall_v1.png",
+    "refs": [
+     "refs/kr_petalfall_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_petalfall_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rabulge": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.873,
+     "raw_size": [
+      1374,
+      1145
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rabulge_v1.txt",
+    "raw": "raw/kr_rabulge_v1.png",
+    "refs": [
+     "refs/kr_rabulge_v1_1.png",
+     "refs/kr_rabulge_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_racalm": {
+  "aligned": [
+   2,
+   -2
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.573,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.963,
+      0.975,
+      0.998
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_racalm_v1.txt",
+    "raw": "raw/kr_racalm_v1.png",
+    "refs": [
+     "refs/kr_racalm_v1_1.png",
+     "refs/kr_racalm_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_racalm_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_racool": {
+  "aligned": [
+   -336,
+   336
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.523,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.926,
+      0.924,
+      0.968
+     ],
+     "seam_shift": [
+      0,
+      1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_racool_v1.txt",
+    "raw": "raw/kr_racool_v1.png",
+    "refs": [
+     "refs/kr_racool_v1_1.png",
+     "refs/kr_racool_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_racool_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_radoor": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.705,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_radoor_v1.txt",
+    "raw": "raw/kr_radoor_v1.png",
+    "refs": [
+     "refs/kr_radoor_v1_1.png",
+     "refs/kr_radoor_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_radrawr": {
+  "aligned": [
+   -257,
+   -9
+  ],
+  "aligned_after_height": false,
+  "chosen": 3,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.844,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.039,
+      1.02,
+      1.004
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_radrawr_v1.txt",
+    "raw": "raw/kr_radrawr_v1.png",
+    "refs": [
+     "refs/kr_radrawr_v1_1.png",
+     "refs/kr_radrawr_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_radrawr_v1_seam.png",
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 1.211,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.95,
+      0.951,
+      0.983
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_radrawr_v2.txt",
+    "raw": "raw/kr_radrawr_v2.png",
+    "refs": [
+     "refs/kr_radrawr_v2_1.png",
+     "refs/kr_radrawr_v2_2.png"
+    ],
+    "seam_raw": "raw/kr_radrawr_v2_seam.png",
+    "version": 2
+   },
+   {
+    "finished": {
+     "gain": 0.927,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.996,
+      0.997,
+      0.991
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_radrawr_v3.txt",
+    "raw": "raw/kr_radrawr_v3.png",
+    "refs": [
+     "refs/kr_radrawr_v3_1.png",
+     "refs/kr_radrawr_v3_2.png",
+     "refs/kr_radrawr_v3_3.png"
+    ],
+    "seam_raw": "raw/kr_radrawr_v3_seam.png",
+    "version": 3
+   }
+  ]
+ },
+ "kr_radrred": {
+  "aligned": [
+   115,
+   -28
+  ],
+  "aligned_after_height": false,
+  "chosen": 3,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.453,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.947,
+      0.995,
+      1.041
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_radrred_v1.txt",
+    "raw": "raw/kr_radrred_v1.png",
+    "refs": [
+     "refs/kr_radrred_v1_1.png",
+     "refs/kr_radrred_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_radrred_v1_seam.png",
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.712,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.909,
+      0.978,
+      1.003
+     ],
+     "seam_shift": [
+      -1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_radrred_v2.txt",
+    "raw": "raw/kr_radrred_v2.png",
+    "refs": [
+     "refs/kr_radrred_v2_1.png",
+     "refs/kr_radrred_v2_2.png"
+    ],
+    "seam_raw": "raw/kr_radrred_v2_seam.png",
+    "version": 2
+   },
+   {
+    "finished": {
+     "gain": 1.679,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.897,
+      0.964,
+      1.008
+     ],
+     "seam_shift": [
+      -1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_radrred_v3.txt",
+    "raw": "raw/kr_radrred_v3.png",
+    "refs": [
+     "refs/kr_radrred_v3_1.png",
+     "refs/kr_radrred_v3_2.png"
+    ],
+    "seam_raw": "raw/kr_radrred_v3_seam.png",
+    "version": 3
+   }
+  ]
+ },
+ "kr_rafloor": {
+  "aligned": [
+   -508,
+   508
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.754,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.951,
+      0.971,
+      0.997
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rafloor_v1.txt",
+    "raw": "raw/kr_rafloor_v1.png",
+    "refs": [
+     "refs/kr_rafloor_v1_1.png",
+     "refs/kr_rafloor_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rafloor_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rafrost": {
+  "aligned": [
+   -508,
+   508
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.743,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.967,
+      0.972,
+      0.976
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rafrost_v1.txt",
+    "raw": "raw/kr_rafrost_v1.png",
+    "refs": [
+     "refs/kr_rafrost_v1_1.png",
+     "refs/kr_rafrost_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rafrost_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_ragird": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.83,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.135,
+      1.019,
+      1.274
+     ],
+     "seam_shift": [
+      0,
+      1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ragird_v1.txt",
+    "raw": "raw/kr_ragird_v1.png",
+    "refs": [
+     "refs/kr_ragird_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_ragird_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_raglass": {
+  "drawn": true,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_raglass_v1.txt",
+    "raw": "raw/kr_raglass_v1.png",
+    "refs": [
+     "refs/kr_raglass_v1_1.png",
+     "refs/kr_raglass_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_ragrate": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.632,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.158,
+      0.917,
+      0.925
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ragrate_v1.txt",
+    "raw": "raw/kr_ragrate_v1.png",
+    "refs": [
+     "refs/kr_ragrate_v1_1.png",
+     "refs/kr_ragrate_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ragrate_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rahatch": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.668,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rahatch_v1.txt",
+    "raw": "raw/kr_rahatch_v1.png",
+    "refs": [
+     "refs/kr_rahatch_v1_1.png",
+     "refs/kr_rahatch_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_rahull": {
+  "aligned": [
+   -75,
+   75
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.61,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.958,
+      0.963,
+      0.961
+     ],
+     "seam_shift": [
+      0,
+      1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rahull_v1.txt",
+    "raw": "raw/kr_rahull_v1.png",
+    "refs": [
+     "refs/kr_rahull_v1_1.png",
+     "refs/kr_rahull_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rahull_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_raice": {
+  "chosen": 3,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_raice_v1.txt",
+    "raw": "raw/kr_raice_v1.png",
+    "refs": [
+     "refs/kr_raice_v1_1.png"
+    ],
+    "version": 1
+   },
+   {
+    "note": "",
+    "prompt": "prompts/kr_raice_v2.txt",
+    "raw": "raw/kr_raice_v2.png",
+    "refs": [
+     "refs/kr_raice_v2_1.png"
+    ],
+    "version": 2
+   },
+   {
+    "finished": {
+     "gain": 0.94,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.115,
+      0.994,
+      0.97
+     ],
+     "seam_shift": [
+      0,
+      -1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_raice_v3.txt",
+    "raw": "raw/kr_raice_v3.png",
+    "refs": [
+     "refs/kr_raice_v3_1.png",
+     "refs/kr_raice_v3_2.png"
+    ],
+    "seam_raw": "raw/kr_raice_v3_seam.png",
+    "version": 3
+   }
+  ]
+ },
+ "kr_ramoss": {
+  "aligned": [
+   -508,
+   508
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.563,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.961,
+      0.982,
+      1.067
+     ],
+     "seam_shift": [
+      0,
+      1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_ramoss_v1.txt",
+    "raw": "raw/kr_ramoss_v1.png",
+    "refs": [
+     "refs/kr_ramoss_v1_1.png",
+     "refs/kr_ramoss_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_ramoss_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_raplate": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.713,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_raplate_v1.txt",
+    "raw": "raw/kr_raplate_v1.png",
+    "refs": [
+     "refs/kr_raplate_v1_1.png",
+     "refs/kr_raplate_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_rascan": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_raslab": {
+  "aligned": [
+   -507,
+   507
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.597,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.992,
+      1.004,
+      1.02
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_raslab_v1.txt",
+    "raw": "raw/kr_raslab_v1.png",
+    "refs": [
+     "refs/kr_raslab_v1_1.png",
+     "refs/kr_raslab_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_raslab_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_raslit": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_ratrim": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_rawall": {
+  "aligned": [
+   -509,
+   0
+  ],
+  "aligned_after_height": true,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.658,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.963,
+      0.975,
+      1.006
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rawall_v1.txt",
+    "raw": "raw/kr_rawall_v1.png",
+    "refs": [
+     "refs/kr_rawall_v1_1.png",
+     "refs/kr_rawall_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rawall_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rindice": {
+  "aligned_after_height": false,
+  "chosen": 2,
+  "versions": [
+   {
+    "note": "",
+    "prompt": "prompts/kr_rindice_v1.txt",
+    "raw": "raw/kr_rindice_v1.png",
+    "refs": [
+     "refs/kr_rindice_v1_1.png",
+     "refs/kr_rindice_v1_2.png"
+    ],
+    "version": 1
+   },
+   {
+    "finished": {
+     "gain": 0.748,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.053,
+      1.006,
+      0.985
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rindice_v2.txt",
+    "raw": "raw/kr_rindice_v2.png",
+    "refs": [
+     "refs/kr_rindice_v2_1.png",
+     "refs/kr_rindice_v2_2.png",
+     "refs/kr_rindice_v2_3.png"
+    ],
+    "seam_raw": "raw/kr_rindice_v2_seam.png",
+    "version": 2
+   }
+  ]
+ },
+ "kr_rtcaps": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.259,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.071,
+      1.053,
+      1.076
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtcaps_v1.txt",
+    "raw": "raw/kr_rtcaps_v1.png",
+    "refs": [
+     "refs/kr_rtcaps_v1_1.png",
+     "refs/kr_rtcaps_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rtcaps_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtcomp": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.093,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.938,
+      1.008,
+      1.115
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtcomp_v1.txt",
+    "raw": "raw/kr_rtcomp_v1.png",
+    "refs": [
+     "refs/kr_rtcomp_v1_1.png",
+     "refs/kr_rtcomp_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rtcomp_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtdoor": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.723,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtdoor_v1.txt",
+    "raw": "raw/kr_rtdoor_v1.png",
+    "refs": [
+     "refs/kr_rtdoor_v1_1.png",
+     "refs/kr_rtdoor_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtgate": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.86,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtgate_v1.txt",
+    "raw": "raw/kr_rtgate_v1.png",
+    "refs": [
+     "refs/kr_rtgate_v1_1.png",
+     "refs/kr_rtgate_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtloam": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.152,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.029,
+      1.042,
+      1.044
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtloam_v1.txt",
+    "raw": "raw/kr_rtloam_v1.png",
+    "refs": [
+     "refs/kr_rtloam_v1_1.png",
+     "refs/kr_rtloam_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rtloam_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtroot": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.785,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.06,
+      1.174,
+      1.282
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtroot_v1.txt",
+    "raw": "raw/kr_rtroot_v1.png",
+    "refs": [
+     "refs/kr_rtroot_v1_1.png",
+     "refs/kr_rtroot_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rtroot_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtsacs": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.501,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.954,
+      0.975,
+      1.031
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtsacs_v1.txt",
+    "raw": "raw/kr_rtsacs_v1.png",
+    "refs": [
+     "refs/kr_rtsacs_v1_1.png",
+     "refs/kr_rtsacs_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rtsacs_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtstone": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.804,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.914,
+      0.919,
+      0.967
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtstone_v1.txt",
+    "raw": "raw/kr_rtstone_v1.png",
+    "refs": [
+     "refs/kr_rtstone_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_rtstone_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rttrim": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.805,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.929,
+      1.003,
+      1.093
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rttrim_v1.txt",
+    "raw": "raw/kr_rttrim_v1.png",
+    "refs": [
+     "refs/kr_rttrim_v1_1.png",
+     "refs/kr_rttrim_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rttrim_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_rtveil": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.0,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.939,
+      0.907,
+      0.935
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_rtveil_v1.txt",
+    "raw": "raw/kr_rtveil_v1.png",
+    "refs": [
+     "refs/kr_rtveil_v1_1.png",
+     "refs/kr_rtveil_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_rtveil_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_skybrk": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.689,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.02,
+      1.034,
+      1.062
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_skybrk_v1.txt",
+    "raw": "raw/kr_skybrk_v1.png",
+    "refs": [
+     "refs/kr_skybrk_v1_1.png",
+     "refs/kr_skybrk_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_skybrk_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_skypn": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_stubble": {
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.035,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      1.002,
+      1.074,
+      1.292
+     ],
+     "seam_shift": [
+      0,
+      -1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_stubble_v1.txt",
+    "raw": "raw/kr_stubble_v1.png",
+    "refs": [
+     "refs/kr_stubble_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_stubble_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swcalm": {
+  "aligned": [
+   0,
+   0
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.826,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.947,
+      0.993,
+      1.126
+     ],
+     "seam_shift": [
+      0,
+      1
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swcalm_v1.txt",
+    "raw": "raw/kr_swcalm_v1.png",
+    "refs": [
+     "refs/kr_swcalm_v1_1.png",
+     "refs/kr_swcalm_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_swcalm_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swcomb": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.018,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.986,
+      1.017,
+      1.096
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swcomb_v1.txt",
+    "raw": "raw/kr_swcomb_v1.png",
+    "refs": [
+     "refs/kr_swcomb_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_swcomb_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swdeck": {
+  "aligned": [
+   -208,
+   -47
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.481,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.909,
+      0.945,
+      1.008
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swdeck_v1.txt",
+    "raw": "raw/kr_swdeck_v1.png",
+    "refs": [
+     "refs/kr_swdeck_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_swdeck_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swdoor": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.642,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swdoor_v1.txt",
+    "raw": "raw/kr_swdoor_v1.png",
+    "refs": [
+     "refs/kr_swdoor_v1_1.png",
+     "refs/kr_swdoor_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_swfrst": {
+  "aligned": [
+   0,
+   0
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.959,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.97,
+      0.992,
+      1.019
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swfrst_v1.txt",
+    "raw": "raw/kr_swfrst_v1.png",
+    "refs": [
+     "refs/kr_swfrst_v1_1.png",
+     "refs/kr_swfrst_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_swfrst_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swgate": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.73,
+     "raw_size": [
+      1254,
+      1254
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swgate_v1.txt",
+    "raw": "raw/kr_swgate_v1.png",
+    "refs": [
+     "refs/kr_swgate_v1_1.png",
+     "refs/kr_swgate_v1_2.png"
+    ],
+    "version": 1
+   }
+  ]
+ },
+ "kr_swgold": {
+  "aligned": [
+   -82,
+   -1
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.669,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.974,
+      1.017,
+      1.123
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swgold_v1.txt",
+    "raw": "raw/kr_swgold_v1.png",
+    "refs": [
+     "refs/kr_swgold_v1_1.png",
+     "refs/kr_swgold_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_swgold_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swgril": {
+  "aligned": [
+   -61,
+   -188
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 1.404,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.832,
+      0.863,
+      0.853
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swgril_v1.txt",
+    "raw": "raw/kr_swgril_v1.png",
+    "refs": [
+     "refs/kr_swgril_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_swgril_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swmirr": {
+  "aligned": [
+   -31,
+   -486
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.715,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.949,
+      0.954,
+      0.963
+     ],
+     "seam_shift": [
+      1,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swmirr_v1.txt",
+    "raw": "raw/kr_swmirr_v1.png",
+    "refs": [
+     "refs/kr_swmirr_v1_1.png",
+     "refs/kr_swmirr_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_swmirr_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swpane": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_swring": {
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.794,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.931,
+      1.005,
+      1.173
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swring_v1.txt",
+    "raw": "raw/kr_swring_v1.png",
+    "refs": [
+     "refs/kr_swring_v1_1.png"
+    ],
+    "seam_raw": "raw/kr_swring_v1_seam.png",
+    "version": 1
+   }
+  ]
+ },
+ "kr_swseam": {
+  "drawn": true,
+  "versions": []
+ },
+ "kr_swshut": {
+  "aligned": [
+   -14,
+   0
+  ],
+  "aligned_after_height": false,
+  "chosen": 1,
+  "versions": [
+   {
+    "finished": {
+     "gain": 0.599,
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "seam_gains": [
+      0.915,
+      0.94,
+      1.001
+     ],
+     "seam_shift": [
+      0,
+      0
+     ]
+    },
+    "note": "",
+    "prompt": "prompts/kr_swshut_v1.txt",
+    "raw": "raw/kr_swshut_v1.png",
+    "refs": [
+     "refs/kr_swshut_v1_1.png",
+     "refs/kr_swshut_v1_2.png"
+    ],
+    "seam_raw": "raw/kr_swshut_v1_seam.png",
+    "version": 1
+   }
+  ]
+ }
+}

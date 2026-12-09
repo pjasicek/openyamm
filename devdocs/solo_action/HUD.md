@@ -488,13 +488,12 @@ The user moved the bar to the left after seeing the 2 × 5 bar in game, and appr
 as a small plate on the minimap's lower rim, between the zoom buttons, as WoW shows its time. Everything below applies
 only while `GameplayScreenRuntime::soloHud()` holds; party games are unchanged (`native/left_party_unchanged.png`).
 
-- **Top right.** `OutdoorTopBar` and its children shift to the top-right corner. `OutdoorMinimapFrame`, its tabs, the
-  follower panel and MM9's hireling rail drop by `SoloTopRightDrop` (16 units), which puts the minimap's rim just under
-  the bar. All of this happens in `GameplayScreenRuntime::resolveHudLayoutElement`'s solo walk over each element's
-  owners, so every child, hover and click follows.
-- **Clock.** `ObsidianMinimapClock` resolves to a 40 × 11 unit plate centred on the circle's lower edge, with its text at
-  0.62 of its scale. The plate draws with the label (`GameplayUiRenderer`), over the minimap. Its own layout element
-  resolves empty so the layout pass does not draw it under the circle.
+- **Top right (superseded 2026-12-07).** The solo top bar in the top-right corner, the minimap dropped 16 units under
+  it and the clock plate on the minimap's lower rim are gone: a solo run uses the party HUD's minimap cluster
+  (issue #94, `game/ui/MinimapClusterLayout.h`): gold · time · food on one plate over the minimap and the five
+  commands as studs on its right rim, the minimap at its party place. The user asked for it in solo play too
+  ("it would unclutter a lot"). Party buffs stay in the unit frame's rows (no medallions) and the movement
+  indicators beside the frame's box.
 - **Unit frame.** It sits in the freed top-left corner (`SoloUnitFrame` at 7.47, 6.4 units).
 - **Potion and scroll buttons.** Two round sockets sit on the medallion's upper-left rim
   (`SoloUnitFrameLayout::scrollSocket`, `potionSocket`) and mirror the coin. `GameplayQuickItems::itemButtonAnchor`

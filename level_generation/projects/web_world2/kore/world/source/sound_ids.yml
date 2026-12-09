@@ -1,0 +1,30 @@
+# Kore's sound id blocks (lane W with lane L, PLAN.md 10.19; agreed 2026-12-05 before the first clip). Every id is
+# inside world.yml idRanges.sounds, 64000-65535: the last block under 65,536, because monster sound columns are 16-bit.
+# build_world.py refuses an installed sound (lanes/L/*/install.yml) whose id is outside its kind's block, or a name
+# without the `kr_` prefix. Lane L numbers inside each block; a block that runs short asks lane W for reserve.
+#
+# Changed from W_INVENTORY.md's first plan: the voice block is 400 (the 217 first-pass clips, the writers' later
+# rounds and reaction pools; a retake keeps its clip's id), beds and placed loops have their own block, and the
+# monsters' and things' blocks move up to make room.
+schema: kore.sound_ids.v1
+blocks:
+  voice:   {begin: 64000, end: 64399, what: "The Lantern's lines and the ship's voice (lanes/L/vo)"}
+  beds:    {begin: 64400, end: 64499, what: 'Ambience beds and placed loops (lanes/L/amb): twelve beds, ten loops'}
+  # A family's ten: 64500 + (its monsters.yml block - 12000) + n. Pruners (block 12010) have 64510-64519, the Sire
+  # (12530) 65030-65039. n: 0 attack, 1 death, 2 wince, 3 fidget, 4-9 the family's own (a second attack, a tell).
+  monsters: {begin: 64500, end: 65099, what: "Monster sounds, ten a family by its block (lanes/L/sfx)"}
+  things:  {begin: 65100, end: 65399, what: 'Missiles, hazards, breakables by material, the Cradle, handcar, gate, beacon lamp, grafts (lanes/L/sfx)'}
+  # Lane L's request (2026-12-05): seven boss sound sets that do not fit their families' spare slots, four each
+  # (n 0 attack, 1 death, 2 wince, 3 fidget), named kr_<boss key>_attack etc.; from the reserve.
+  boss_sets: {begin: 65400, end: 65427, what: 'Seven bosses, four sounds each (boss_sets below)'}
+  reserve: {begin: 65428, end: 65535, what: 'Handed out by lane W on request'}
+boss_sets:
+  hatch_warden: 65400
+  miller: 65404
+  lamplighter: 65408
+  winter_warden: 65412
+  spring_warden: 65416
+  harvest_warden: 65420
+  comb_queen: 65424
+# Music is not a sound id: tracks 94001 up (music/<track>.mp3; MM9 90001, Xeen 92001, Hesper 93001).
+music: {begin: 94001, end: 94099}

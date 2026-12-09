@@ -1,0 +1,82 @@
+# Lane W, wave 1: the outdoor twin of w1_mister_fight.yml. On kr_p1's lawn by station A a Mister (hovering 512 over the
+# party, as outdoor flyers with a missile do) and a wounded Pruner fight an immortal party freely; the heal pass sends
+# the Mister to the Pruner and it mends. WAITS ON LANE E: evt.SetMapActorHp is indoor only today (OutdoorWorldRuntime
+# has no setMapActorHp; the scene context's default returns false), so outdoors no Mister can mend (kore_things.lua
+# then shows no beam) and this scenario fails at its last step until the item lands. The Pruner is wounded by a party
+# blow (damage_actor), which works outdoors.
+id: kore.w1_mister_fight_out
+title: "Kore: a Mister on a deck flies to the wounded Gardener and mends it (waits on lane E)"
+world: kore
+mode: faithful
+tags: [kore, w1, waits_e]
+steps:
+  - new_game_flow:
+      start_map: kr_p1.odm
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - note: "kr_p1's lawn by station A; the Pruner west of the party, the Mister east, about 3,400 apart"
+  - set_pose: {map: kr_p1.odm, x: -19456, y: 5632, z: 1100, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - spawn_actor: {monster_id: 12010, x: -21000, y: 6400, z: 1200}
+  - spawn_actor: {monster_id: 12040, x: -17900, y: 4900, z: 1200}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        -- The spawned ones are the last actors of their rows (kr_p1 places Pruners of its own).
+        local function find(id)
+            local index, found = 0, nil
+            while evt.GetMapActorMonsterId(index) ~= nil do
+                if evt.GetMapActorMonsterId(index) == id and not evt.IsMapActorDead(index) then found = index end
+                index = index + 1
+            end
+            return found
+        end
+        local pruner, mister = find(12010), find(12040)
+        assert(pruner == 2 and mister == 3, "the spawned Pruner and Mister are actors 2 and 3: "
+               .. tostring(pruner) .. ", " .. tostring(mister))
+        local px, py = evt.GetMapActorPosition(pruner)
+        local mx, my = evt.GetMapActorPosition(mister)
+        print(string.format("W1 mister outdoors: pruner actor %d at (%d, %d), mister actor %d at (%d, %d)", pruner,
+                            math.floor(px), math.floor(py), mister, math.floor(mx), math.floor(my)))
+        evt.SetGlobalVar("kr_test_pruner", pruner)
+        evt.SetGlobalVar("kr_test_mister", mister)
+  - note: "kr_p1 places two actors of its own, so the spawned Pruner is actor 2 (asserted above)"
+  - damage_actor: {actor_index: 2, amount: 30}
+  - lua_event:
+      world_common: true
+      source: |
+        local pruner = evt.GetGlobalVar("kr_test_pruner", -1)
+        local hp, maxHp = evt.GetMapActorHp(pruner)
+        assert(hp < maxHp and hp > 0, "the Pruner is wounded, not dead: " .. hp .. " of " .. maxHp)
+        evt.SetGlobalVar("kr_test_pruner_hp", hp)
+  - advance_runtime: {seconds: 4}
+  - lua_event: &trace
+      world_common: true
+      source: |
+        local pruner, mister = evt.GetGlobalVar("kr_test_pruner", -1), evt.GetGlobalVar("kr_test_mister", -1)
+        local hp, maxHp = evt.GetMapActorHp(pruner)
+        local px, py, pz = evt.GetMapActorPosition(pruner)
+        local mx, my, mz = evt.GetMapActorPosition(mister)
+        print(string.format("W1 mister trace: pruner %d / %d, apart %d, mister z-pruner z %d, flying %s",
+                            math.floor(hp), math.floor(maxHp), math.floor(math.sqrt((px - mx) ^ 2 + (py - my) ^ 2 + (pz - mz) ^ 2)),
+                            math.floor(mz - pz), tostring(evt.IsActorMoving(mister))))
+  - advance_runtime: {seconds: 4}
+  - lua_event: *trace
+  - advance_runtime: {seconds: 4}
+  - lua_event: *trace
+  - advance_runtime: {seconds: 4}
+  - lua_event: *trace
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local pruner = evt.GetGlobalVar("kr_test_pruner", -1)
+        local hp, maxHp = evt.GetMapActorHp(pruner)
+        local start = evt.GetGlobalVar("kr_test_pruner_hp", 0)
+        print(string.format("W1 mister outdoors: %d -> %d of %d (%d mends of 6 %%)", start, hp, maxHp,
+                            (hp - start) // math.max(1, maxHp * 6 // 100)))
+        assert(hp > start, "outdoors the Mister mended the Pruner in a free fight: " .. tostring(hp))

@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image as an alpha-locked stencil. Output precisely its full 1536x2048 (3:4) transparent canvas. Trace its ten gray silhouettes pixel for pixel in their current positions, shapes, projection, size, spacing and orientations. Preserve every transparent gap. Only change gray pixels. Four rows, three columns, each cell 512 square. Top two rows: paint the leatherbound glove with unlit brown grained leather, padded knuckles, stitched seams, flared cuff, leather wrist strap and metal buckle following the second image as detail reference and third as color reference. Ignore magenta. No lighting, cast shadows, AO, hot highlights, reflections, glow, outlines, text, ground. Lower two rows: same five silhouettes exactly repeated at offset y+1024. Fill every part in flat pure material ID color only: all leather and fur pure green #00FF00 including strap and pads, metal buckle frame and pin pure red #FF0000, cloth/cords/hair pure blue #0000FF, gemstones/glass/enamel pure black #000000. No gradients, shading, outlines, antialiased color blends or texture in lower half. Row 1 and 3 cuff-end/front, fingers-end/back, left profile. Row 2 and 4 right profile, top view, empty. Keep both empty cells perfectly transparent. Never rearrange, scale, redraw or redesign the shapes.\nCorrection: Canvas width must be exactly three quarters its height, with twelve SQUARE grid cells. Lock composition to image 1 including all the surrounding transparent margins. On a 1536 by 2048 canvas, top paint view covers x652–884 y545–991; its mask twin is exactly 1024 px below. The entire backdrop must be perfectly clear, including around all lower material map shapes. Lower shapes are clean flat spot-color decals with razor-clean edges. No speckles.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "3aab5c3880065f18f27b507130d39a62ae0a734c4026771e48b379fa005a4ce4"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "b42ccca9870f2e121f13e16d3db62569b54e39c57e0da2b7010771ed0d275da2"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "15ca14b5a7fd5c638cf3b288f8632e27d6fd647f260093122398ece6957c4692"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579a-550f-7011-b240-d72313812f71/exec-a06598c8-2e75-44d4-956c-69fd696b6bc4.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    887,
+    1774
+  ]
+}

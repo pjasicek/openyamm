@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit input 1 in place, using its alpha as a locked stencil. Inputs 2 and 3 supply appearance and palette. Preserve all transparent margins of the entire guide including the large vertical spaces. # Rimefin Mantle: paint + material mask view atlas\n\nScope: image generation only. Write ONLY into `level_generation/props/kr_items_claude/codex_tex/kr_relic_rimefin/`. Do not edit any other file, do not run builds.\n\nInputs (attached):\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Rimefin Mantle: a folded mantle of layered pale ivory fin plates veined like leaves, white frost crystals along its upper folds, a deep rose-red lining and pink leaf edges showing in the folds, ivory-gold filigree bands with turquoise studs, green moss, a small cluster of seed pods hanging from a clasp; it lies folded on the ground. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure blue #0000FF: every cloth part (tabards, quilting, linings, cords, ribbons) and hair\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Rimefin Mantle: a folded mantle of layered pale ivory fin plates veined like leaves, white frost crystals along its upper folds, a deep rose-red lining and pink leaf edges showing in the folds, ivory-gold filigree bands with turquoise studs, green moss, a small cluster of seed pods hanging from a clasp; it lies folded on the ground\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\nSave the generated image (copy the file the tool produced) to `level_generation/props/kr_items_claude/codex_tex/kr_relic_rimefin/paint_mask_raw_v1.png` and write\n`generation_paint.json` (prompt, inputs with sha256, original output path, output, size). At most one corrective\nregeneration, only if the silhouettes or layout are clearly wrong.\n\nCorrection: Prioritize tracing the hard cutout contour and holes of each gray model exactly. Outside those contours use fully transparent zero alpha, absolutely clean edges, no wispy or dithered overflow. Mask panels must be solid blocks of exact RGB pure blue, red, black with zero tonal variation. Match the precise original guide's fold geometry, margins and per-cell position.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "69d6d2d7e50f9bda4ae8624f247785d13b495df9db0ab523608a61e2bf9fd54e"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "f566113b081687e77d24badcf59abceddfce3f73d50e56e9a3c125291e73f017"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "185dd75e413c27fcfab6414d5669c9701022e28f5546cb7607a1ae1a11e68870"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2478c-8b63-7ba3-94da-65e907a34c8c/exec-e3654dca-28f7-4b2b-acb6-37cde1a0c8c8.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

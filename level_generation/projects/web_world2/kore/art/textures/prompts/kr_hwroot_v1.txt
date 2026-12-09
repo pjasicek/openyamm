@@ -1,0 +1,11 @@
+Asset: a flat cut-out surface texture (the magenta is made transparent) for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: Heartwood, the inside of a colossal living tree that the Ancients grew into halls, stairs and cellars a thousand years ago: deep ridged brown bark with pale grey-green lichen and moss, pale sapwood with long growth lines where the wood is cut, lattices of roots, windows of glowing amber sap with bubbles, shelf fungus, floors grown in one piece with swirling grain (never planks or boards), warm amber light and soft green moss.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a lattice of living roots seen straight on: rounded roots as thick as an arm, barked brown and grey-brown with a little moss and lichen, crossing and twining over one another in a loose open diamond weave, about two roots crossing each half of the canvas, every root running off the edges so the lattice repeats; the open gaps between the roots, about half of the picture, are flat pure magenta.
+The magenta must be one perfectly flat colour #FF00FF with crisp edges against the iron, no gradient, no shadow on it.

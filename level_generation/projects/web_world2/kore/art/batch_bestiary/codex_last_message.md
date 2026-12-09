@@ -1,0 +1,3 @@
+Generated all five Kore bestiary images with the built-in image tool and verified each as a 1536 × 1024 PNG. [The completion index](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/batch_bestiary/done.md) links each file and describes what it shows.
+
+The Wardens stand on pale paving with a detailed nursery deck behind them. I kept that image under the brief’s retry rule because all five bosses are present.

@@ -1,0 +1,106 @@
+# Lane W, wave 1 (baseline/combat/bosses.md, abilities.md section 3): the actor scripts on the test room kr_w0.blv.
+# A Hatch Warden turret loses its shield to an icicle (Kore.icicle -> evt.TriggerActor -> hatch_warden.lua); the
+# Thawed loses a tenth of its health to one (Kore.icicle); a decanting bank (12350, bank 1) decants two young beside
+# a party within 2,500 every 40 s, keeps its campaign budget of twelve in a saved global across a save and a load, and
+# its death sets its shut QBit 121151; the Pale Lady cannot vanish where no orchid bank stands (the test room has none).
+# The Thawed's death completes its marked Directive (121021), which teaches Implants (K-4).
+# The test room has no scene actors: the spawned turret, Thawed, bank and Pale Lady are actors 0 to 3.
+id: kore.w1_scripts
+title: "Kore actor scripts: icicles, the decanting bank, the Pale Lady with no bank"
+world: kore
+mode: faithful
+tags: [kore, w1]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  - spawn_actor: {monster_id: 12109, x: -1500, y: 1000, z: 0}
+  - spawn_actor: {monster_id: 12289, x: 1500, y: 1000, z: 0}
+  - spawn_actor: {monster_id: 12350, x: -1000, y: -700, z: 0}
+  - spawn_actor: {monster_id: 12239, x: 1500, y: -1000, z: 0}
+  - advance_runtime: {seconds: 2}
+  # --- The turret's shield and the icicle.
+  - assert: {actor_visible: {actor_index: 0, monster_id: 12109, shield_raised: true}}
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetMapActorPosition(0)
+        Kore.icicle(x, y)
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: false}}
+  # --- The Thawed and the icicle: a tenth of its health.
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(1) == 12289, "actor 1 is the Thawed")
+        local hp, maxHp = evt.GetMapActorHp(1)
+        evt.SetGlobalVar("kr_test_thawed_hp", hp)
+        evt.SetGlobalVar("kr_test_thawed_loss", math.max(1, maxHp // 10))
+        local x, y = evt.GetMapActorPosition(1)
+        Kore.icicle(x, y)
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp = evt.GetMapActorHp(1)
+        local before, loss = evt.GetGlobalVar("kr_test_thawed_hp", 0), evt.GetGlobalVar("kr_test_thawed_loss", 0)
+        assert(hp <= before - loss + 5, "the icicle cost the Thawed a tenth: " .. tostring(before) .. " -> " .. tostring(hp))
+        assert(evt.GetPlayerSkill(0, "Implants") == 0, "nobody wears implants yet")
+  # --- Its death: Marked: the Thawed (121021), and the graft teaches Implants (K-4).
+  - damage_actor: {actor_index: 1, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121021]}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetPlayerSkill(0, "Implants") >= 1, "the Thawed's Directive taught Implants")
+  # --- The turret is done with: it goes, or as a Gardener it shoots the bank's stock young and spoils their count
+  # (2026-12-05 17:49 and 17:50 runs: 2 and 1 alive where 3 were due).
+  - damage_actor: {actor_index: 0, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  # --- The bank: two young at its first ask (the party at the middle, 1,800 away).
+  - lua_event:
+      world_common: true
+      source: |
+        local function young()
+          local n, index = 0, 0
+          while evt.GetMapActorMonsterId(index) ~= nil do
+            if evt.GetMapActorMonsterId(index) == KoreData.banks.rows[12350].young and not evt.IsMapActorDead(index) then
+              n = n + 1
+            end
+            index = index + 1
+          end
+          return n
+        end
+        assert(young() == 2, "the bank decanted two young: " .. young())
+        assert(evt.GetGlobalVar("kr_bank_1_young", 0) == 2, "the budget counts two")
+  - save_game: {name: w1_scripts}
+  - load_game: {name: w1_scripts}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("kr_bank_1_young", 0) == 2, "the budget survives a load")
+        evt.SetGlobalVar("kr_bank_1_young", 11)
+  - advance_runtime: {seconds: 42}
+  - lua_event:
+      world_common: true
+      source: |
+        local n, index = 0, 0
+        while evt.GetMapActorMonsterId(index) ~= nil do
+          if evt.GetMapActorMonsterId(index) == KoreData.banks.rows[12350].young and not evt.IsMapActorDead(index) then
+            n = n + 1
+          end
+          index = index + 1
+        end
+        assert(evt.GetGlobalVar("kr_bank_1_young", 0) == 12, "the budget stops at twelve")
+        assert(n == 3, "one more young, the last of the budget: " .. n)
+        evt.KillMapActor(2)
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [121151]}
+  # --- The Pale Lady woke (a party within 2,000) and found no bank to hide in.
+  - assert: {actor_visible: {actor_index: 3, monster_id: 12239, hidden: false}}

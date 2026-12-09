@@ -1,0 +1,11 @@
+Asset: a flat repeating surface albedo texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: Heartwood, the inside of a colossal living tree that the Ancients grew into halls, stairs and cellars a thousand years ago: deep ridged brown bark with pale grey-green lichen and moss, pale sapwood with long growth lines where the wood is cut, lattices of roots, windows of glowing amber sap with bubbles, shelf fungus, floors grown in one piece with swirling grain (never planks or boards), warm amber light and soft green moss.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. four identical horizontal bands stacked one above the other, each band exactly one quarter of the canvas height and running the whole width, so the picture repeats left to right and top to bottom: each band a thick twisted root lying along its length, two strands twisted round each other like rope, brown bark with a little moss, a thin dark shadow line between one band and the next. Seen straight on, even light.

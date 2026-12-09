@@ -1,0 +1,23 @@
+{
+  "prompt": "# Royal Jelly Crown: paint + material mask view atlas\n\nScope: image generation only. Write ONLY into `level_generation/props/kr_items_claude/codex_tex/kr_relic_jelly_crown/`. Do not edit any other file, do not run builds.\n\nInputs (attached):\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Royal Jelly Crown: a round crown whose dome is a honeycomb of pale golden wax cells with a bud finial on top, ringed by tall curved ivory horn spikes with turquoise studs and moss, an ivory-gold band below with three oval amber cabochons holding leaf shapes, pink petals, cream flowers and green leaves, a row of turquoise studs; it stands upright. Kore's living-garden materials: matte bone-ivory (a non-metal solid like bone) and worn gold-brass filigree with small turquoise studs, green moss in the crevices, pale green leaves and pink-cream petals; bark and wood are matte non-metal solids too.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure green #00FF00: every leather part (straps, padding, hide, suede) and fur\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: Royal Jelly Crown: a round crown whose dome is a honeycomb of pale golden wax cells with a bud finial on top, ringed by tall curved ivory horn spikes with turquoise studs and moss, an ivory-gold band below with three oval amber cabochons holding leaf shapes, pink petals, cream flowers and green leaves, a row of turquoise studs; it stands upright\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n\nCorrection: lock the guide alpha as an immutable stencil. Retain the distinct sloping side-view base bands, the exact curved horn tips, the foreshortened side cabochons and the original margins. Do not straighten the side views. The lower five views are hard-edged categorical labels only; for example each amber stone is solid pure black all the way to its metal bezel.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "0b909ce219d903b8720ff24476829c8b098d1753bd7497421c7c012480d4885a"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "8d6b246f24aca3b139e94871b3fe0264b3a9e537d686ffcc30b83d0926a812d8"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "eb817c4ac8e90075920d6a091c9092b5f012aeea539b10744ecc21b028e36c05"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2478c-8b64-7ad2-a15b-6f3ecea34d91/exec-2d14b1fe-2f4a-499f-b53b-59dc9a5d17cc.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,77 @@
+# Kore's own liquids (lane T). First version, 2026-12-05 (T0-2): names fixed; coolant, honey and sap settled in
+# wave 2 (2026-12-05, before lane D builds D03, D05, D06): a liquid change makes every bake that reads it stale.
+# Lane W's build installs this file as worlds/kore/liquids/liquids.yml, the world's liquids file (game/tables/LiquidTable.h appendWorldLiquids):
+# its entries apply to Kore's maps and are matched before engine/liquids/liquids.yml's. Format: the engine file's
+# header comment. Faces named by these textures load no art: the liquid shader draws them.
+liquids:
+
+  # D03's coolant channels and the pump's moat (wave 2, d03_v1 and d03_v2): a bright cold cyan glow, self-lit (lava
+  # kind; `tint` draws the ramp's troughs and veins in the coolant's own colour). No crust: the lava crust is
+  # near-black rock plates, and the views' coolant has none. A finer pattern than stock (`scale` 0.5) for channels
+  # 384 wide. It hurts (lane D's 2 s Lua poll), so it must read as a glowing machine fluid, never as water.
+  - id: coolant_kore
+    kind: lava
+    color: [84, 222, 214]
+    applies_to: [face]
+    worlds: [kore]
+    scale: 0.5
+    tint: true
+    match:
+      texture_names: [kr_coolant]
+
+  # D05's honey (wave 2, d05_v2): glossy deep amber, lit by the room (tar kind: slow, glossy, bubbling), shallow:
+  # the party wades through it at half speed (environment.yml `honey`), monsters at full. The Comb's capped cells
+  # light it and its glossy skin mirrors them.
+  - id: honey_kore
+    kind: tar
+    # Round 2 (kr_p0's pool in the game, 2026-12-05): [212, 136, 30] drew a dull brown [130, 102, 63] under a cool
+    # room; d05_v2's channels are [214, 139, 30]. Brighter body; the glossy skin still mirrors the room.
+    color: [240, 150, 32]
+    applies_to: [face]
+    worlds: [kore]
+    depth: shallow
+    wade_speed: 0.5
+    match:
+      texture_names: [kr_honey]
+
+  # D06's Sap cistern (wave 2, d06_v3): a pool of glowing amber sap, self-lit, its light the room's. Not swum, not
+  # waded for speed: a look only. Large slow pattern (`scale` 1.6), no crust.
+  - id: sap_kore
+    kind: lava
+    # Round 2 (kr_p0's pool in the game, 2026-12-05): [240, 172, 62] drew pale cream (median [185, 144, 82], the
+    # tinted ramp's highs go toward white); d06_v3's pool is a deep amber [211, 118, 4]: a deeper, more saturated glow.
+    # Round 3: [236, 130, 16] drew median [209, 134, 54] (red and green on the painting, blue 50 over it, highs peach):
+    # less blue.
+    color: [244, 122, 4]
+    applies_to: [face]
+    worlds: [kore]
+    scale: 1.6
+    tint: true
+    match:
+      texture_names: [kr_sap]
+
+  # The Glasshouse set's clear water (D04's Lily tank, D09's cisterns): see-through, so the tiled bed (kr_ghchan),
+  # the chest and the koi show. Faces only: the engine refuses a see-through liquid on terrain (2026-12-05: applied
+  # to terrain too, it stopped every Kore indoor bake export). Lane D lays `kr_water`.
+  - id: water_kore_clear
+    kind: water
+    color: [30, 74, 70]
+    applies_to: [face]
+    worlds: [kore]
+    opacity: 0.55
+    match:
+      texture_names: [kr_water]
+
+  # The decks' shallow water (the Sluice, the Lilymere, the river pools, the paddies: wading depth, outdoor water
+  # cannot be dived in): opaque, on terrain water tiles and on lane O's liquid faces over a carved bed. Lane O lays
+  # `kr_dwater` (faces) and MM8's water tiles (terrain); the same Kore colour on both, matched before the engine's.
+  - id: water_kore_deck
+    kind: water
+    color: [30, 70, 66]
+    applies_to: [terrain, face]
+    worlds: [kore]
+    depth: shallow
+    match:
+      texture_names: [kr_dwater, wtrtyl, hwtrtyl]
+      texture_prefixes: [wtrdr, hwtrdr, hdwtr]
+    terrain_transition_overlay: true

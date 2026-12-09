@@ -1,0 +1,11 @@
+Asset: a flat single-picture surface texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: the Glasshouse, an Ancient propagation glasshouse overgrown for a thousand years: white-painted cast iron ribs and glazing bars, white enamel wall tiles with a green glazed dado, raised planting beds spilling ferns, tiled water channels, wet irregular flagstones with moss in the joints, soft daylight.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: full bleed, the subject fills the whole 1024x1024 (square) canvas edge to edge. a round cast-iron planter cover seen straight from above in a square of stone flags: the cover a heavy iron disc filling most of the square, a radial grille of iron bars with dark soil and a few green shoots showing between them, a rim of worn stone round it, moss in the joints. Slightly raised, unlike the floor around it.
+Every edge row and column is the material itself: no dark outline, frame line or vignette along the canvas edges.

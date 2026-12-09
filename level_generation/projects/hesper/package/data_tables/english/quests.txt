@@ -1,0 +1,4 @@
+Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
+120000	Destroy the landing-gun feed in Starport Terminal.	Landing guns	Ship AI	120000	120001	Hesper
+120002	Break the forge crucible in the Foundry.	Forge	Ship AI	120002		Hesper
+120003	Destroy the Seedship’s spawning heart.	Seedship	Ship AI	120003		Hesper

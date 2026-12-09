@@ -3,5 +3,19 @@
   "meshy": {
     "jobs": {},
     "credit_limit": 45
+  },
+  "private_review": {
+    "round": "A12 pilot",
+    "decision": "hold",
+    "source_sha256": "c1a3094ae9d80a0849172421f97dbf8e4051e07d49ca3db4549fbb596855c161",
+    "desktop_sha256": "93c4e54cac8fa36daeb2db357cbfe54218ac5472779780542c4de6ae480f8078",
+    "credits_spent": 0,
+    "report": "REPORT.md",
+    "evidence": "http://127.0.0.1:8912/level_generation/creatures/mm7_m246_rework_codex/review/evidence.html",
+    "viewer": "http://127.0.0.1:8912/level_generation/creatures/mm7_m246_rework_codex/review/viewer/?t=0.15&role=standing#mm7_m246"
+  },
+  "final_decision": {
+    "status": "closed - keep original",
+    "receipt": "review/original-preserved.json"
   }
 }

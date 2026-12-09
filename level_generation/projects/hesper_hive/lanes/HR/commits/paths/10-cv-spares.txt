@@ -1,0 +1,8 @@
+devdocs/PROJECTILE_VFX_ALL_PROPOSAL.md	whole
+game/SpriteObjectDefs.h	whole
+game/gameplay/GameplayProjectileService.cpp	whole
+game/gameplay/GameplayProjectileService.h	whole
+game/indoor/IndoorWorldRuntime.cpp	hesper-hunks
+game/outdoor/OutdoorWorldRuntime.cpp	hesper-hunks
+game/tables/ObjectTable.cpp	whole
+tests/GameplayProjectileServiceTests.cpp	whole

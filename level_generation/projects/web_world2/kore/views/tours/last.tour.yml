@@ -1,0 +1,91 @@
+# Kore intended views for Lastleaf: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/last
+settle_seconds: 2.0
+exit: true
+shots:
+- name: last_v1_arrival
+  position:
+  - -28672
+  - -1280
+  - 1024
+  yaw: 0.0000
+  pitch: 0.0000
+- name: last_v2_season_lock
+  position:
+  - -22528
+  - 768
+  - 1088
+  yaw: 2.7925
+  pitch: 0.1745
+- name: last_v3_sunken_terraces
+  position:
+  - -14336
+  - 14848
+  - 1152
+  yaw: 2.6180
+  pitch: -0.0524
+- name: last_v4_granary
+  position:
+  - 8192
+  - 23552
+  - 1088
+  yaw: 6.1785
+  pitch: 0.0524
+- name: last_v5_combine_halt
+  position:
+  - -6144
+  - 2560
+  - 1088
+  yaw: 0.2618
+  pitch: 0.0698
+- name: last_v6_gold_fields
+  position:
+  - -11264
+  - 5120
+  - 1088
+  yaw: 4.7124
+  pitch: 0.0349
+- name: last_v7_midden
+  position:
+  - 20992
+  - 6144
+  - 1152
+  yaw: 0.0873
+  pitch: 0.0698
+- name: last_v8_old_share
+  position:
+  - 23296
+  - -19456
+  - 1024
+  yaw: 0.0000
+  pitch: 0.1047
+- name: last_v9_byre
+  position:
+  - -17920
+  - -8704
+  - 1088
+  yaw: 4.7124
+  pitch: 0.0349
+- name: last_v10_sire_hollow
+  position:
+  - 7936
+  - -23808
+  - 1024
+  yaw: 5.4978
+  pitch: 0.0524
+- name: last_v11_ride
+  position:
+  - -9216
+  - -19456
+  - 1152
+  yaw: 6.1959
+  pitch: 0.0349
+- name: last_v12_sun_rail_tower
+  position:
+  - -27648
+  - 5120
+  - 1024
+  yaw: 2.0595
+  pitch: 0.2618

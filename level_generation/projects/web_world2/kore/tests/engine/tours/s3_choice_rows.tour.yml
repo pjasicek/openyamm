@@ -1,0 +1,18 @@
+# S-3 proof (anything drawn): an event's choice box with eight rows (Kore's seven seeds and a way out) and one with
+# five, and an NPC's topics, before and after; HUD on (the box is the HUD). Run with capture_tour.sh.
+output_dir: "@OUT@"
+exit: true
+settle_seconds: 2.0
+shots:
+  - name: choice8
+    position: [-9728, -11319, 400]
+    yaw: 0.6
+    pitch: 0.05
+    commands:
+      - "lua evt.AskChoiceWithAnswerSteps(65535, 1, 'A Cradle. Plant a seed and a tree grows here for good. Which seed?', {{Answer='Ironwood nut: +5 Might', Step=2}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=2}, {Answer='Skyseed: +5 Intellect', Step=2}, {Answer='Hearthroot: +5 Endurance', Step=2}, {Answer='Glimmerbean: +5 Personality', Step=2}, {Answer='Steadfern: +5 Accuracy', Step=2}, {Answer='Leave it', Step=2}})"
+  - name: choice5
+    position: [-9728, -11319, 400]
+    yaw: 0.6
+    pitch: 0.05
+    commands:
+      - "lua evt.AskChoiceWithAnswerSteps(65535, 1, 'Which way?', {{Answer='North', Step=2}, {Answer='South', Step=2}, {Answer='East', Step=2}, {Answer='West', Step=2}, {Answer='Stay', Step=2}})"

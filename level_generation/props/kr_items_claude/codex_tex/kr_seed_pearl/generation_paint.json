@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit the first image paint_mask_guide.png as a locked stencil. Use the second image design_reference.png for materials and ornament and third icon_x8.png for color only. Deliver one transparent 1536x2048 (3:4) PNG. Three columns by FOUR rows of equal 512-square cells. Preserve exactly the guide alpha, cell centers, dimensions and silhouette of every grey render. Keep all gaps and empty cells transparent. Row 1 FRONT BACK LEFT, row 2 RIGHT TOP empty. Repeat same positions and geometry for material ID maps in rows 3 and 4. Never shift, enlarge or redesign. Paint only inside grey areas. Upper half: smooth pearly matte bone-ivory ovoid seed on its side, faint pale veins, thin worn ivory-gold brass filigree band, small pale green leaves, turquoise studs, moss in crevices, pink-cream petals. Scale reference facets, engraving, scrollwork and swirls to each orthographic view. Unlit albedo color only, no lighting, cast shadows, AO, specular highlights, reflections, glow, ground, outlines or text. Lower half: precisely matching material segmentation for each corresponding view. Use only opaque pure yellow #FFFF00 for matte bone-ivory seed and all other matte organic solids, opaque pure red #FF0000 for every metal/gold/brass detail, opaque pure black #000000 for turquoise studs, gemstones, crystal, glass, pearl, enamel or liquid seen through glass. Every interior pixel exactly one of these three flat colors. No shading, texture, contours or antialiased color blends in masks. Rightmost cell of rows 2 and 4 fully empty.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "dad198dbdf1e668be3ebff033d13a707497da7505b30cd271e30080115a1474e"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "75c6d2d5afcb69d01f546d9d2c29845fcfe8dee5403d6d964f2a609614955f42"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "edd2de2ebdc765bfc43822a16e203a766addb878aa14b69bbe7c4d29c762862d"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a24657-a89e-7a20-bbc2-7330173af879/exec-2f3833bf-fecc-4925-bd28-55f13c55e952.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

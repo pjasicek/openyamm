@@ -1,0 +1,270 @@
+{
+ "head": "77fa3d8287a4fbfaa22649e7e4574d24f14cf647",
+ "head_tree": "2d5dd37aeac7dde5fa807c5c2c5be26b76118b4f",
+ "final_tree": "5df94a9f6b74fe6737f28be92d8522fc9aeba4b4",
+ "commits": [
+  {
+   "n": 1,
+   "key": "mg-maw",
+   "title": "MAW: Kreegan items under MAW's grades; the Emerald keeps to the item's world and never downgrades",
+   "tree": "1c2240241b07143ead99b5032476ba3d8b4f14f2",
+   "paths": 10,
+   "plus": 307,
+   "minus": 59,
+   "binary": 0,
+   "bytes": 366556,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 2,
+   "key": "es-shields",
+   "title": "Energy shields: the rest of a breaking hit reaches the body, no flinch while a shield holds, shield meters; the Web of Worlds button on Town Portal's corner",
+   "tree": "cdfcf18f348da0ffb5b4064621b7425e12786e1e",
+   "paths": 21,
+   "plus": 353,
+   "minus": 242,
+   "binary": 0,
+   "bytes": 3161571,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 3,
+   "key": "hr-liquids",
+   "title": "World liquids: a world's own liquids file applies to that world alone",
+   "tree": "9c0feaf41da0fa77009eb61c5781960a213b384c",
+   "paths": 6,
+   "plus": 146,
+   "minus": 15,
+   "binary": 0,
+   "bytes": 706756,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 4,
+   "key": "hr-tests",
+   "title": "Tests: a mounted planet in assets_dev",
+   "tree": "216b64cd9ca78622af5ee4fdfa04ffd7f31ee34e",
+   "paths": 2,
+   "plus": 21,
+   "minus": 2,
+   "binary": 0,
+   "bytes": 44643,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 5,
+   "key": "il-loot",
+   "title": "evt.AddMonsterLoot: a script's item joins a dead actor's loot instead of the cursor",
+   "tree": "52e0514217d33d506d4c535472852b6cdae2f8ca",
+   "paths": 11,
+   "plus": 355,
+   "minus": 0,
+   "binary": 0,
+   "bytes": 2740850,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 6,
+   "key": "sp-spawn",
+   "title": "Outdoor spawn rings keep bodies out of solids; an indoor face's type from Newell's normal",
+   "tree": "091d81c6c7f430fa6f039989d3b84e479d9baa0c",
+   "paths": 3,
+   "plus": 142,
+   "minus": 30,
+   "binary": 0,
+   "bytes": 1091235,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 7,
+   "key": "ty-ward",
+   "title": "Ward links, inspectable destructibles, invulnerable bosses ripple; the path planner climbs 45-degree flights",
+   "tree": "aa068ae09b414fb9741368d572d3a1b2b8d41ca9",
+   "paths": 28,
+   "plus": 900,
+   "minus": 33,
+   "binary": 0,
+   "bytes": 4560767,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 8,
+   "key": "mk-entrances",
+   "title": "Map entrances: a world that lists its dungeon doors gets them on the minimap and the journal map",
+   "tree": "440041605f991b634270ce0bde03e922ec5f2074",
+   "paths": 19,
+   "plus": 746,
+   "minus": 134,
+   "binary": 2,
+   "bytes": 2201798,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 9,
+   "key": "lw-lava",
+   "title": "Lava Walk: outdoor lava no longer drowns a party that walks it",
+   "tree": "b2bce1597d9e35cfdfac692a96c01aa2b5924aba",
+   "paths": 3,
+   "plus": 48,
+   "minus": 2,
+   "binary": 0,
+   "bytes": 537392,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 10,
+   "key": "cv-spares",
+   "title": "SparesParty: an object's area burst harms no party (Hesper's Blaster Cannon)",
+   "tree": "a3a60c0ba7f246cf79879e86ee4d973597049ffc",
+   "paths": 8,
+   "plus": 78,
+   "minus": 4,
+   "binary": 0,
+   "bytes": 2235639,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 11,
+   "key": "studio",
+   "title": "Map Studio for Hesper: world liquids, actors step aside from solids, destructibles' title and ward links, AddMonsterLoot",
+   "tree": "fceb25e7ccc523ab0696045fb51da66e93ef5acc",
+   "paths": 12,
+   "plus": 601,
+   "minus": 4,
+   "binary": 0,
+   "bytes": 2665518,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 12,
+   "key": "tools",
+   "title": "Tools and packaging for Hesper: world liquids in the cooks and bakes, Android cook lines, packs and CI, the entrance table, the cannon effects, the Hesper guide",
+   "tree": "32eb86db205cb594891d8fd74a728c777fbacb34",
+   "paths": 29,
+   "plus": 4127,
+   "minus": 34,
+   "binary": 2,
+   "bytes": 788234,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 13,
+   "key": "engine-data",
+   "title": "Engine data for Hesper: icon policy, terrain library rows and layers, texture frame rows, MAW's Hesper files, the cannon's effect presets and bindings",
+   "tree": "e34efc2f89a5f0cdb31ba2d91e402fff38554369",
+   "paths": 22,
+   "plus": 720,
+   "minus": 10,
+   "binary": 12,
+   "bytes": 51468146,
+   "check": "path list (update-index --add)"
+  },
+  {
+   "n": 14,
+   "key": "world",
+   "title": "Hesper: the planet world package",
+   "tree": "4f068a443680935fc6431e3b4f9784d545614b2d",
+   "paths": 874,
+   "plus": 466371,
+   "minus": 0,
+   "binary": 741,
+   "bytes": 595438556,
+   "check": "path list (update-index --add)"
+  },
+  {
+   "n": 15,
+   "key": "world-models",
+   "title": "Hesper: the world's models",
+   "tree": "5c5229a32d10e15e82f42da6d3a6767997e92709",
+   "paths": 1600,
+   "plus": 4555,
+   "minus": 0,
+   "binary": 1558,
+   "bytes": 1565658947,
+   "check": "path list (update-index --add)"
+  },
+  {
+   "n": 16,
+   "key": "android",
+   "title": "Android cooks for Hesper",
+   "tree": "d4339c5b6d01ec74388195fe34349fa0b108c3c8",
+   "paths": 1560,
+   "plus": 0,
+   "minus": 0,
+   "binary": 1560,
+   "bytes": 453097224,
+   "check": "path list (update-index --add)"
+  },
+  {
+   "n": 17,
+   "key": "languages",
+   "title": "Languages: hesper.pot and engine.pot extracted from the committed tree",
+   "tree": "7a54fa1b067b35cb8e6c28e7113cb029d9dd8a9d",
+   "paths": 2,
+   "plus": 3982,
+   "minus": 444,
+   "binary": 0,
+   "bytes": 3933002,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 18,
+   "key": "pointer",
+   "title": "assets_source: the Hesper sources",
+   "tree": "7a54fa1b067b35cb8e6c28e7113cb029d9dd8a9d",
+   "paths": 1,
+   "plus": 0,
+   "minus": 0,
+   "binary": 0,
+   "bytes": 0,
+   "check": "path list (update-index --add)"
+  },
+  {
+   "n": 19,
+   "key": "project",
+   "title": "Hesper project and its asset projects",
+   "tree": "ac2e83b59e6d67fec8f254f9a1c6ec578f44259f",
+   "paths": 2682,
+   "plus": 343438,
+   "minus": 23,
+   "binary": 0,
+   "bytes": 18220826,
+   "check": "git apply --cached --check ok, same tree"
+  },
+  {
+   "n": 20,
+   "key": "devdocs",
+   "title": "Hesper guides: devdocs/hesper",
+   "tree": "5df94a9f6b74fe6737f28be92d8522fc9aeba4b4",
+   "paths": 3,
+   "plus": 867,
+   "minus": 0,
+   "binary": 0,
+   "bytes": 75221,
+   "check": "git apply --cached --check ok, same tree"
+  }
+ ],
+ "over_50_mib": [
+  [
+   103224018,
+   "assets_dev/worlds/hesper/maps/hh_vharakesh.lighting"
+  ]
+ ],
+ "over_95_mib": [
+  [
+   103224018,
+   "assets_dev/worlds/hesper/maps/hh_vharakesh.lighting"
+  ]
+ ],
+ "assets_source": {
+  "head": "4484be1b349f16b329a7fdbbaa628993e114cd92",
+  "tree": "73d874c73c275fad5e478b170b1e7616485996c9",
+  "paths": 341,
+  "bytes": 2865942125,
+  "over_95_mib": [],
+  "largest": [
+   49844956,
+   "worlds/hesper/models/hh_gate_ring.glb"
+  ]
+ }
+}

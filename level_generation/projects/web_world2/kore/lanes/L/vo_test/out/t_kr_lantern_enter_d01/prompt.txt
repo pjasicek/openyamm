@@ -1,0 +1,11 @@
+derived: t_kr_lantern_enter_d01_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: The Lock. Every ship checks who comes aboard. I doubt we are on its list.

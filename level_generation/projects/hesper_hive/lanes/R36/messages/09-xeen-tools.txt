@@ -1,0 +1,15 @@
+Xeen tools: door, face, stair, prompt, click, cliff and town-fit checks in regressions.sh; the mermaid and bronze Gorgon projects; texture classes of the doors
+
+The checks and generators of Xeen's fifth pin archive (devdocs/xeen/ORCHESTRATOR_SESSION4.md):
+- tools/xeen/regressions.sh runs the round's scenarios and new gates: heaps.py --check, check_empty_prompts,
+  check_door_leaves, check_faces --indoor with per-map counts, check_deco_facing, check_pale_floors, check_stairs,
+  deco_figures, door_check's new rules, town_fit_check (on_snow, in_building, ramp, trench, foot_gap,
+  buttress_step), check_cliff_feet, check_click_clear, check_wiring_rules yes/no, empty_zones with anchors, exits.
+- tools/xeen generators: gen_towns.py and towns.py (D-203: one single kit door on house-scale kit buildings),
+  wall_check.py, texture_classes_overrides.yml; assets_dev/engine/models/texture_classes.yml classes the door
+  textures (hclgdr, hcsmdr, tavsmdr, t07a03a, t07c03b, t09a03c, t30a03b1/2 as doors, a2c and c1d1 door tiles).
+- level_generation/projects/xeen: the maps' generators and sketches of the rebuilt maps, common/heaps.py;
+  creatures/xeen_tiers_claude: the bronze Gorgon minotaur tier (D-202); decorations/xeen_mermaid_claude: the free
+  mermaid statue (D-201).
+
+Changelog: none

@@ -1,0 +1,6 @@
+{
+ "generator": "scripts/icon_paint.py (OpenAI image filter refused every brief)",
+ "source": "meshy/x12773/references_hd/design_painting.png",
+ "mask_rule": "rule",
+ "output": "codex_tex/x12773/paint_mask_raw_v1.png"
+}

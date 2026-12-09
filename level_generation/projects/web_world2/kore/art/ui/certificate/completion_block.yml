@@ -1,0 +1,17 @@
+# The `completion` block for world/world.yml (lane W adds it; progression.md: "completion: QBit 121060 (Turn the
+# Year), its own certificate, as Hesper's"). Art by lane T: raw/kore_cert_b.png, middle 1365 x 1024 resized to
+# 1280 x 960 = art/ui/install/icons_x2/krwinbg.png (worlds/kore/icons_x2 in the package, by the art/ui/install row).
+# Layout as MM6's, Xeen's and Hesper's (text zone x 100-540, y 80-410; the OpenYAMM mark at (320, 422)): the text zone
+# measured paler than Hesper's (mean 230, 5th percentile 206), the mark's spot plain. The text is a proposal: the
+# words are lane W's (and lane S's directives for the Lantern).
+completion:
+  qbit: 121060                # Turn the Year: the Husbandman dead, the Lantern at the helm
+  continent: Kore
+  art: krwinbg
+  headline: Congratulations!
+  text: >-
+    The Husbandman is dead and the planting is cancelled. The Lantern has the helm: she turns the lamp down at dusk,
+    and for the first time in a thousand years the gardens of Kore have a night.
+  layout:
+    text: [100, 80, 540, 410]
+    mark: [320, 422, 20]

@@ -79,6 +79,8 @@ NEUTRAL_WORDS = [
     (r'\b(spear|lance|trident|pike|javelin)s?\b', 'long pole'),
     (r'\b(bow|crossbow|arrow|bolt)s?\b', 'curved wooden frame'),
     (r'\b(cannon|gun|pistol|musket|blackpowder|barrel)s?\b', 'metal tube'),
+    (r'\b(wakazashi|wakizashi|japanese)\b', 'decorative'),
+    (r'\b(nunchakas|nunchakus|nunchaku|nunchaka)\b', 'pair of wooden rods'),
     (r'\b(weapon|attack|strike|combat|fight\w*|lethal|deadly|sharp|edge|point|spike\w*)s?\b', 'part'),
 ]
 

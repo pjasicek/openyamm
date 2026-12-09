@@ -1,0 +1,23 @@
+{
+  "prompt": "precise-object-edit. Edit the FIRST image, paint_mask_guide.png, as an alpha-locked stencil. Exact 1536x2048 transparent atlas, three equal columns, four equal rows. Retain every existing grey pixel's position, contour and coverage. Keep the margins and holes exactly. In rows 1 and 2 apply unlit base color from design_reference.png (design) and icon_x8.png (palette, ignore magenta): purple cloth sash, teal lining, gold and silver fittings, blue gemstone facets, cyan runes, hanging gem charms. Transfer the engravings, scrollwork, inner swirls to the existing model surfaces. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, halos, sparkles, ground, outlines or text. Front/back/left across row 1; right/top/transparent across row 2. In rows 3 and 4 use the identical silhouettes and material boundaries with perfectly flat exact material IDs ONLY: #FF0000 all metal including gold edging and filigree; #00FF00 all leather or fur if present; #0000FF all cloth including lining and cord; #000000 opaque black all gems, glass, enamel, crystal. No shading, gradients, texture, outlines or antialiased color blends within mask. Row 3 front/back/left, row 4 right/top/transparent. Keep all ten views the exact size, outlines and locations shown in the first image; do not redraw or reframe. Keep the two blank cells, all background and all openings fully transparent.\nCorrection: trace the GREY GUIDE, preserving each fold tip and narrow pendant and its exact shape. The lower half is a pixel-aligned copy of the upper half shifted down exactly half a canvas. Keep transparent areas clean all the way up to the silhouette, no colored fringes. All teal silk lining is CLOTH and must therefore be solid blue in the mask. There is no leather or fur shown. Use only a red/blue/opaque black material mask.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "3ac700054feef1f1d345f5c712f7fcdc490181c98ad5146bbe2acfafe7689829"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "2a2c6fd79f7efbf7228c51cfdb7f072e9890cf01fce524f8f965986997348c08"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "31e79a5f1d409b96704292c99be20e6da26f5da7a828f46dd3364996c917c2b0"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257aa-32e2-7132-be02-70250c60719d/exec-654d0796-4f5f-4e99-9799-b1783b36cb76.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

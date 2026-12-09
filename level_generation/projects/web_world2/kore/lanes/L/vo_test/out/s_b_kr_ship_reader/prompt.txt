@@ -1,0 +1,14 @@
+derived: s_b_kr_ship_reader_take
+
+kind: derived
+loop: false
+variants: 1
+room:
+  seconds: 0.5
+  mix: 0.14
+  lowpass_hz: 3500
+  predelay_ms: 10
+highpass_hz: 280
+lowpass_hz: 4200
+loudness_db: -14.0
+line: Unscheduled reader.

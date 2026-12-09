@@ -1,0 +1,117 @@
+format: 1
+start:
+  room: room:apron
+  at: [-900, 0]
+  facing: e
+doors:
+  - id: door:pressure_leaf
+    opening: open:apron_concourse
+    speed: 180
+lights:
+  - id: light:apron
+    room: room:apron
+    at: [-875, 0]
+    radius: 800
+    color: [135, 109, 81]
+  - id: light:baggage
+    room: room:baggage
+    at: [2373, 906]
+    radius: 800
+    color: [80, 113, 146]
+  - id: light:concourse
+    room: room:concourse
+    at: [736, 0]
+    radius: 800
+    color: [135, 109, 81]
+  - id: light:drone
+    room: room:drone
+    at: [2253, -819]
+    radius: 800
+    color: [80, 113, 146]
+  - id: light:feed
+    room: room:feed
+    at: [5328, 0]
+    radius: 800
+    color: [135, 109, 81]
+  - id: light:gallery
+    room: room:gallery
+    at: [3972, -4]
+    radius: 800
+    color: [135, 109, 81]
+chests:
+  - id: chest:manifest
+    room: room:baggage
+    at: [2950, 540]
+    kind: ch1
+    treasure_level: 6
+    random_items: 3
+    gold: 800
+monsters:
+  - id: monster:bay_sentry
+    room: room:drone
+    monster: 10050
+    at: [2220, -680]
+    hostile: true
+    group: 21
+  - id: monster:bus_guard
+    room: room:gallery
+    monster: 10001
+    at: [4140, 200]
+    hostile: true
+    group: 21
+  - id: monster:loader_guard
+    room: room:baggage
+    monster: 10001
+    at: [2580, 1050]
+    hostile: true
+    group: 21
+  - id: monster:scanner
+    room: room:concourse
+    monster: 10050
+    at: [1110, 460]
+    hostile: true
+    group: 21
+  - id: monster:wing_sentry
+    room: room:drone
+    monster: 10050
+    at: [2890, -620]
+    hostile: true
+    group: 21
+decorations:
+  - id: deco:cable_reel
+    room: room:gallery
+    decoration: hes_cable_spool
+    at: [4390, 630]
+  - id: deco:case_stack
+    room: room:apron
+    decoration: hes_crate_clean
+    at: [-1110, -300]
+  - id: deco:feed_lamp
+    room: room:feed
+    decoration: hes_light_pylon
+    at: [5580, 465]
+  - id: deco:loading_bins
+    room: room:baggage
+    decoration: hes_luggage_pile
+    at: [2840, 1140]
+  - id: deco:overturned_cart
+    room: room:baggage
+    decoration: hes_baggage_cart_over
+    at: [1840, 540]
+  - id: deco:service_loader
+    room: room:drone
+    decoration: hes_loader_mech
+    at: [2860, -1010]
+  - id: deco:tram_cart
+    room: room:concourse
+    decoration: hes_baggage_cart
+    at: [470, 948]
+exits:
+  - id: exit:apron_hatch
+    room: room:apron
+    wall: west
+    size: [256, 288]
+    surface: {texture: hcdoor, size: [256, 256], fit: true}
+    to: exit:hex_reach
+destructibles:
+  - {id: destructible:gun_feed, of: platform:gun_feed, hp: 120, material: metal, on_destroyed: evt:cut_power}

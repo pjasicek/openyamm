@@ -1,0 +1,12 @@
+# S-3 proof (anything drawn): a house screen with its topics (New Sorpigal's Temple, event 3) must not change.
+#   menu_tour.sh <label> <binary> mm6 oute3.odm s3_house
+output_dir: "@OUT@"
+exit: true
+steps:
+  - wait: 2.0
+  - pointer_move: [800, 300]
+  - console: "event 3"
+  - wait: 2.5
+  - capture: house
+  - key: Escape
+  - wait: 1.0

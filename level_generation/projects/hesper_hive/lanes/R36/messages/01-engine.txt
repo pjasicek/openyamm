@@ -1,0 +1,40 @@
+Engine fixes from Xeen's fifth pin archive: walkers round decorations and wall fixtures, water reflections by height, the HUD item under the pointer, a world's house rules; MAW's free saves and Spirit Lash
+
+The engine side of a player's fifth pin archive (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261127.md, F78-F86, decisions
+D-201-D-213). Shared gameplay code: every world gets these.
+- D-208 (indoor): an actor whose slide along a wall is held by a decoration or a sprite object at the wall (a torch,
+  a sconce) steps round it at its own damped speed (IndoorMovementController::roundColliderDetour); before, a Water
+  Elemental or a Cleric of the Sun walked in place for 30-40 s. Scenarios on MM6 6d06, Xeen DD-12 and XD-12.
+- D-209 (outdoor): walkers no longer pass through decorations or sprite objects the body started a hair inside
+  (OutdoorMovementController keeps testing the sweep box and never goes deeper); the party is also stopped by a
+  decoration behind another in dense stands. Scenarios on MM6 oute3 and Xeen D2.
+- D-210 / F78 (water): a planar reflection capture serves water within 160 of its level, sloped water is grouped by
+  level (OutdoorGameView's water geometry in steps of 32), water away from its capture fades its reflection
+  (u_waterReflectionPlane, waterCaptureShare), and uncaptured water under the Enhanced sky shows the sky's gradient
+  (WaterRenderer, fs_water.sc, water_surface.sh; Classic and reflections off unchanged). WaterRenderingTests.
+- DD-05: right-clicking a HUD item picks the item whose picture is opaque under the pointer indoors as outdoors (the
+  paperdoll's cloak lay under the armour's rect); requireOpaqueHitTest is gone (GameplayScreenController,
+  GameplayHudOverlaySupport, IndoorGameView).
+- F82: the keyboard's Use reads the map's current face flags outdoors, so a face an event hid no longer answers
+  (OutdoorInteractionController; scenario outdoor_hidden_face_not_used).
+- DD-06: indoor area spells reach monsters in rooms the party has not seen (IndoorWorldRuntime).
+- D3 p12: a world may contribute house_rules rows (GameDataLoader::appendWorldHouseRuleRows, append mode in its
+  declared id range; MergedHouseRuleTable::appendWorldRows skips '#' rows and finds the header wherever it is);
+  MergedBaseTablesTests.
+- MAW (devdocs/maw/DEVIATIONS.md 206, 207): saving is free on a map with no monster that counts for its clear, slain
+  or alive (MonsterRules::saveFoodCost takes nothingToClear; Xeen's indoor towns charged food for ever); Master
+  Spirit Lash reaches 1152, half again the base 768 (384 made it shorter than Expert). Scenarios
+  dd25_save_free_in_town, dd06_spirit_lash_reach.
+- Tests: the shop debug command lists the stock's kinds (Xeen D3's stalls); the scenario runner's press_interact
+  accepts `expect: {kind: none}`; outdoor pathfinding, indoor movement recovery and actor detection tests.
+
+Changelog:
+All worlds:
+- Monsters no longer get stuck between a wall and a torch or sconce, and no longer walk through trees and statues.
+- Water reflects properly on rivers and at other heights; under the Enhanced sky unreflected water shows the sky.
+- Right-clicking an item on the paper doll shows the item under the pointer.
+- The Use key no longer opens doors or gates that have been hidden.
+- Area spells indoors also hit monsters in rooms you have not entered.
+MAW:
+- Saving is free on maps with no monsters to clear (towns and halls).
+- Master Spirit Lash reaches farther than Expert again.

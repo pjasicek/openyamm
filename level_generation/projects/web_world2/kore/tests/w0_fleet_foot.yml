@@ -1,0 +1,26 @@
+# Lane W, task 0.7 (progression.md 4.1, K-7): on a Kore map (the test room kr_w0.blv; world.yml fleetFoot: true) a Fly
+# cast at Master is Fleet Foot, indoors too, and Fly is not on. Its picture on the HUD (the package's own fleetfoot01-08,
+# copied from MM9 so Kore needs no MM9) is captured by w0_fleet_foot.tour.yml in a game run.
+id: kore.w0_fleet_foot
+title: "Kore's Fleet Foot: Fly's slot casts Fleet Foot on a Kore map, indoors too"
+world: kore
+mode: faithful
+tags: [kore, w0]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Sorcerer, level: 30, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 0, spell_id: 21, skill: 10, mastery: 3}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {buff: {spell_id: 21, present: true}}
+  - lua_event:
+      source: |
+        assert(evt.HasPartyBuff("FleetFoot"), "a Fly cast on Kore is Fleet Foot")
+        assert(not evt.HasPartyBuff("Fly"), "and Fly is not on")
+  - load_map: {map: oute3.odm}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: assert(not evt.HasPartyBuff("FleetFoot"), "Fleet Foot ends leaving Kore")

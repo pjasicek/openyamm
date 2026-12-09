@@ -1,0 +1,11 @@
+game/events/EventRuntime.cpp	whole
+game/events/ISceneEventContext.h	whole
+game/gameplay/CorpseLootRuntime.cpp	whole
+game/gameplay/CorpseLootRuntime.h	whole
+game/indoor/IndoorWorldRuntime.cpp	hesper-hunks
+game/indoor/IndoorWorldRuntime.h	hesper-hunks
+game/outdoor/OutdoorWorldRuntime.cpp	hesper-hunks
+game/outdoor/OutdoorWorldRuntime.h	hesper-hunks
+tests/CMakeLists.txt	hesper-hunks
+tests/EventScriptingTests.cpp	whole
+tests/MonsterLootEventRuntimeTests.cpp	whole

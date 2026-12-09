@@ -1,0 +1,14 @@
+assets_dev/engine/icons_x2/map-entrance-hover.png
+assets_dev/engine/icons_x2/map-entrance.png
+game/CMakeLists.txt
+game/data/GameDataRepository.cpp
+game/data/GameDataRepository.h
+game/gameplay/GameplayScreenRuntime.h
+game/tables/MapEntranceTable.cpp
+game/tables/MapEntranceTable.h
+game/ui/GameplayMapEntrances.cpp
+game/ui/GameplayMapEntrances.h
+game/ui/GameplayPartyOverlayRenderer.cpp
+game/ui/GameplayUiRenderer.cpp
+tests/CMakeLists.txt
+tests/MapEntranceTests.cpp

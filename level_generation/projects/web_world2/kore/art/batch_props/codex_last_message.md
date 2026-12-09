@@ -1,0 +1,3 @@
+Generated all six Kore prop images in order with the built-in image tool and verified each saved PNG is **1536 × 1024**. The [completion manifest](/home/pjasicek/github/OpenYAMM/level_generation/projects/web_world2/kore/art/batch_props/done.md) links every image and describes what it shows.
+
+Two visual details differ from the brief. The Cradle has a detailed landscape behind the pale ground, and the station’s spiral approach has steps. Both main subjects are present, so I kept the first generations under the brief’s retry rule.

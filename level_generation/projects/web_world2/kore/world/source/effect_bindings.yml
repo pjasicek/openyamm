@@ -1,0 +1,6 @@
+# Kore's projectile, strike and burst effects by object name (lane W, PLAN.md 10.4): the five missiles, four strikes
+# and two bursts of the combat baseline. Keys as engine/effects/projectiles.yml's: flight, impact, sprite,
+# light {rgb, radius}, impact_light {rgb, radius}. Since lane E's E-5 (2026-12-05 17:30) build_world.py writes them
+# into the package's own effects/projectiles.yml (no engine row). None yet (the objects fly with their like-rows'
+# looks).
+objects: {}

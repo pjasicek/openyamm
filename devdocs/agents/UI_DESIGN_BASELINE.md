@@ -38,6 +38,15 @@ earlier studies. Read it before changing the look or layout of any UI screen.
   HP bands, no-mana and nobody-ready rules.
   The user approved the final native appearance on 2026-09-29; this fitted split-arc implementation is the current
   gameplay portrait/basebar baseline, not a pending browser proposal.
+- **Minimap cluster (issue #94, user's pick 2026-12-07)** supersedes the top-left top bar and the hero/skull panels
+  under it: gold · time · food on one plate over the minimap (today's clock plate widened), the five commands as brass
+  studs on the minimap's right rim, today's skull and armour-doll panels inside two brass medallions high on its left
+  rim (shown while a buff of their own is active; amber rim and a time tag in a buff's last ten minutes), the movement
+  indicators left of the plate, per-character buffs still today's star, and the solo HUD's alert glow round the
+  minimap in party play too. Solo runs share the plate and studs (their buffs stay in the unit frame). Design:
+  [Final 3](../../level_generation/ui/compact_status_20261207/final_3_minimap/README.md); native notes:
+  [native/README.md](../../level_generation/ui/compact_status_20261207/native/README.md); geometry
+  `game/ui/MinimapClusterLayout.h`.
   The 2134 follow-up enlarges only the gameplay selection diamond from 16 to 20 logical pixels; keep the portrait
   dimensions and HP/mana arc widths unchanged. See the native reference's `refinement_2134/` captures.
   The 2135 follow-up uses Lucida scale 0.75 for gameplay event/hover status text and anchors its content-sized plate

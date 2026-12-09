@@ -1,0 +1,40 @@
+# Kore's ground plants: what grows on each ground of art/terrain/world.yml (lane T, written by
+# art/tools/kr_plants.py write). tools/terrain_materials.py plants --world kore writes each map's decoration
+# file from it (MEADOW.md "Plants by material"). Per deck as lane O chose: kr_p1 meadow, clover and grain
+# (on its dirt ground `field`); Firstleaf meadow, clover and sparse reeds on loam (lane O masks the rows and
+# walks); Lastleaf grain on stubble, dry orchard grass, short stubble on the furrow. Ferns come from the
+# families' undergrowth round trees. Painted grounds grow nothing.
+version: 1
+families_file: worlds/kore/terrain_decorations/families_v2.yml
+mask_size: 64
+settings: {minimum_normal_z: 0.62, density_variation: 0.55, patch_size: 768, tall_grass_chance: 0.12, tall_grass_scale: 1.5}
+materials:
+  meadow:
+    family: meadow
+    density: 0.8
+    tint: [0.93, 0.9, 0.62]
+  clover: {family: clover, density: 0.8}
+  frost: {family: frost_grass, density: 0.6}
+maps:
+  kr_p1.odm:
+    materials:
+      meadow:
+        family: meadow
+        density: 0.8
+        tint: [0.93, 0.9, 0.62]
+      clover: {family: clover, density: 0.8}
+      field: {family: grain, density: 1.0}
+  kr_firstleaf.odm:
+    materials:
+      meadow:
+        family: meadow
+        density: 0.8
+        tint: [0.93, 0.9, 0.62]
+      clover: {family: clover, density: 0.8}
+      loam: {family: reeds, density: 0.15}
+      frost: {family: frost_grass, density: 0.6}
+  kr_lastleaf.odm:
+    materials:
+      stubble: {family: grain, density: 0.31}
+      dry_grass: {family: dry_grass, density: 0.8}
+      furrow: {family: stubble, density: 0.7}

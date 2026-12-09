@@ -1,0 +1,141 @@
+# Lane W, wave 4 (baseline/combat/bosses.md "The Lamplighter", "The Husbandman"; systems/progression.md section 2, "The
+# ending"): wave 4's Lua on the test room kr_w0.blv (built.json: three rail stops and a mirror mount, maps/w0/built.py
+# BOSS_POINTS), then the decks after the Year from a save. The flare burns and the Lamplighter rides to another stop;
+# a mirror mount's wheel turns its Lamp Mirror; the Husbandman calls its Pruners, sows its pods from 70 % (which hatch
+# into stock at 6 s) and, with no bloom node standing, drops its ward at 40 %; the helm answers only after the
+# Husbandman: the clock jumps to the next 21:30 and the Year turns. The game is saved and loaded (the save is kept as
+# saves/kr_after_year.oysav for windowed looks at the decks), the party goes to Firstleaf: night_first is said, no
+# Gardener is hostile, and at the next dawn dawn_first. The room has no scene actors: spawned actors are numbered from
+# 0 in spawn order.
+id: kore.w4_year
+title: "Kore wave 4: the flare and the mirrors, the Husbandman, the helm, the decks after the Year"
+world: kore
+mode: faithful
+tags: [kore, w4]
+steps:
+  - new_game_flow:
+      start_map: kr_w0.blv
+      party:
+        members:
+          - {name: Ada, class: Knight, level: 60, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - setup_shortcut: {kind: immortal, value: true}
+  # --- 0: the Lamplighter (12116) at rail stop 1; 1: a Lamp Mirror (12063) on mount 1; 2: a Pruner (a Gardener).
+  - spawn_actor: {monster_id: 12116, x: -1200, y: 900, z: 0}
+  - spawn_actor: {monster_id: 12063, x: 1650, y: -500, z: 0}
+  - spawn_actor: {monster_id: 12010, x: 1700, y: 1000, z: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local clock = evt.GetGlobalVar("kr_clock", 0)
+        evt.SetMapVar("kr_flare_start", clock + 17)   -- 3 s into a 20 s cycle (never 0: unset)
+        local phase = Kore.flare({}, {{-4000, -4000, 4000, 4000}})
+        print("W4 flare phase " .. tostring(phase))
+        assert(phase == "burn", "three seconds in, the flare burns")
+        evt.SetMapVar("kr_flare_start", clock + 14)
+        assert(Kore.flare({}, {{-4000, -4000, 4000, 4000}}) == "ride", "then the Lamplighter rides")
+        assert(Kore.turnMirror(1), "mount 1's wheel turns its mirror")
+        assert(not Kore.turnMirror(1), "once")
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetMapActorPosition(0)
+        print("W4 Lamplighter at " .. x .. ", " .. y)
+        assert(math.abs(x + 1200) > 256, "it rode away from rail stop 1 (the move lands after its event)")
+        assert(not evt.IsMapActorDead(1), "the turned mirror stands")
+        SetQBit(QBit(121061))
+        assert(Kore.flare({}, {{-4000, -4000, 4000, 4000}}) == nil, "no flare once the Lamplighter is dead")
+  - damage_actor: {all: true, monster_ids: [12116, 12063, 12010], amount: 1000000}
+  # --- 3: the Husbandman (12139): Pruners within 30 s; pods from 70 %, hatched at 6 s; no node: the ward down at 40 %.
+  - spawn_actor: {monster_id: 12139, x: 1200, y: 0, z: 0}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local pruners = 0
+        for i = 0, 60 do
+          if evt.GetMapActorMonsterId(i) == 12072 and not evt.IsMapActorDead(i) then pruners = pruners + 1 end
+        end
+        print("W4 Pruners " .. pruners)
+        assert(pruners == 6, "a flight of six Pruners")
+        local hp, maxHp = evt.GetMapActorHp(3)
+        evt.SetMapActorHp(3, maxHp * 65 // 100)
+  - damage_actor: {all: true, monster_ids: [12072], amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local pods = 0
+        for i = 0, 60 do
+          if evt.GetMapActorMonsterId(i) == 12130 and not evt.IsMapActorDead(i) then pods = pods + 1 end
+        end
+        print("W4 pods " .. pods)
+        assert(pods == 3, "three Seed Pods round the party")
+  - advance_runtime: {seconds: 7}
+  - lua_event:
+      world_common: true
+      source: |
+        local hatched = Kore.podHatch()
+        local stock = 0
+        for i = 0, 60 do
+          local id = evt.GetMapActorMonsterId(i)
+          if (id == 12430 or id == 12460 or id == 12440) and not evt.IsMapActorDead(i) then stock = stock + 1 end
+        end
+        print("W4 hatched " .. hatched .. ", stock " .. stock)
+        assert(hatched == 3 and stock == 3, "pods six seconds old hatch into Lastleaf stock")
+        local hp, maxHp = evt.GetMapActorHp(3)
+        evt.SetMapActorHp(3, maxHp * 35 // 100)
+  - damage_actor: {all: true, monster_ids: [12430, 12460, 12440, 12130], amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Kore.husbandBloom() == 0, "no bloom node stands in this room: the ward stays down")
+  - damage_actor: {all: true, monster_ids: [12139], amount: 10000000}
+  # --- The helm: held until the Husbandman is dead (its kill's bit), then the clock to 21:30 and the Year.
+  - lua_event:
+      world_common: true
+      source: |
+        print("W4 kill bit " .. tostring(IsQBitSet(QBit(121070))))
+        SetQBit(QBit(121070))
+        local before = evt.CurrentGameMinutes()
+        assert(Kore.turnYear(0), "the Lantern takes the helm")
+        local minute = evt.CurrentGameMinutes() % 1440
+        print("W4 clock " .. before % 1440 .. " -> " .. minute)
+        assert(minute == 1290, "the clock is at 21:30")
+        assert(IsQBitSet(QBit(121060)) and IsQBitSet(QBit(121044)), "the Year turned")
+        assert(not Kore.turnYear(0), "once")
+  - save_game: {name: w4_after_year, path: saves/kr_after_year.oysav}
+  - load_game: {name: w4_after_year}
+  - advance_runtime: {seconds: 1}
+  # --- Firstleaf after the Year: night, the first night's line, no Gardener hostile; then the first dawn.
+  - set_pose: {map: kr_firstleaf.odm, x: -30720, y: 5632, z: 2816, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        local minute = evt.CurrentGameMinutes() % 1440
+        print("W4 Firstleaf at minute " .. minute .. ", fallow " .. tostring(Kore.yearTurned()))
+        assert(minute >= 1260 or minute < 300, "night on the deck")
+        assert(Kore.guide:global("said_" .. Kore.guide:lineKey("night_first")) == 1, "night_first was said")
+        local gardeners, hostile = 0, 0
+        for i = 0, 400 do
+          local id = evt.GetMapActorMonsterId(i)
+          if id == nil then break end
+          local row = (KoreData.rows or {})[id]
+          if row ~= nil and row.faction == "gardeners" and not evt.IsMapActorDead(i) then
+            gardeners = gardeners + 1
+            if evt.IsMapActorHostile(i) then hostile = hostile + 1 end
+          end
+        end
+        print("W4 Firstleaf Gardeners " .. gardeners .. ", hostile " .. hostile)
+        assert(gardeners > 0 and hostile == 0, "the Gardeners ignore the party")
+        evt.AdvanceGameMinutes((1440 - minute + 330) % 1440)
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        print("W4 dawn at minute " .. evt.CurrentGameMinutes() % 1440)
+        assert(Kore.guide:global("said_" .. Kore.guide:lineKey("dawn_first")) == 1, "dawn_first was said")

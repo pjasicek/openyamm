@@ -1,0 +1,14 @@
+# S-5 (Kore, lane E): a world's world.yml names a shared script under engine/scripts/shared/ (sharedScripts), and its
+# maps' events can call what it defines. The run mount gives MM6 `sharedScripts: [kore_engine_probe.lua]`
+# (run_engine_scenarios.sh writes that world.yml from the live one); the probe sets QBit 121062.
+#   level_generation/projects/web_world2/kore/tests/engine/run_engine_scenarios.sh [game] shared_scripts
+id: kore_engine.shared_scripts
+title: "S-5: a world's shared common script loads with its own and its function can be called"
+world: mm6
+mode: faithful
+tags: [kore, engine, scripts]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - assert: {qbit_clear: [121062]}
+  - lua_event: {world_common: true, source: "KoreEngineSharedProbe()"}
+  - assert: {qbit_set: [121062]}

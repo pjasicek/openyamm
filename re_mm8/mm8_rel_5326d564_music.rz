@@ -1,0 +1,14 @@
+# Original MM8-Rel.exe; SHA-256 5326d56459ca74126447bcfd07a8cc85a419663e2281500f0f043f13ffe77a0b.
+# Verify the full hash before loading. Research labels, not recovered original symbols.
+# Evidence and reproduction: MUSIC.md. This script does not patch the executable.
+f+ ref.mm8rel.AudioPlayMusicTrack @ 0x4aa701
+f+ ref.mm8rel.PlayCurrentMapMusic @ 0x4ac503
+f+ ref.mm8rel.MapTransition @ 0x45fecc
+f+ ref.mm8rel.CreditsScreen @ 0x49618b
+f+ ref.mm8rel.MainMenuStart @ 0x4bf885
+CC "Plays one CD track from its start to its end (AIL_redbook_play); nothing restarts it." @ 0x4aa77c
+CC "Track length in 1/128 s ticks stored at +0x2d8; no reader found." @ 0x4aa79a
+CC "Map stats lookup by the current map file name; track byte at entry +0x40." @ 0x4ac519
+CC "Map loader starts the map's music once." @ 0x45fe51
+CC "Map transition ends by starting the new map's music." @ 0x45ff20
+CC "Credits screen plays track 15." @ 0x496212

@@ -1,0 +1,1222 @@
+# Kore face textures (lane T): the prompt data of each face, read by art/tools/kr_tex.py (xtex.py on this folder).
+# A face's size and kind come from faces.yml (the frozen names); this file adds what Codex is told: the set's
+# family words, refs, tone and the surface-material rules. Refs: pic/<name> = pics/<name>.png (crops of the tile
+# boards art/raw/t0*.png and of the intended views), kr/<key> = a finished Kore master.
+# tone: one linear grey gain to the luma of the refs (`like`, times `factor`) or to a sRGB `luma`: Codex returns
+# art too bright (the x4 playbook's tone rule).
+# mat: kr_tex.py mat's class rules (classes of tools/cook/surface_materials.yml): base = class of every texel; rules
+# in order, later winning: [class, test], test cyan (machine light), warm (amber light, honey, gold), green (moss,
+# leaves), dark (luma below the value), light (luma above it).
+
+# Every brief starts from art/STYLE.md: a named medium, restrained natural colour, the eerie quiet, and the list of
+# what the image must not be (the first Web of Worlds style sheet, "bright, luminous, high-key", gave candy posters).
+style: |-
+  Asset: {asset} for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+  high-resolution hand-painted art.
+  The reference images show this set's material as the art direction painted it: {family}.
+  Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+  clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+  the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+  orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+  or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+  glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+  {body}
+
+dungeons:
+  rime_alloy:
+    family_words: >-
+      Rime Alloy, the inside of an Ancient nursery ship frozen for a thousand years: smooth bone-white and cream
+      ceramic-metal panels with rounded corners and thin inlaid lines, aged with hairline cracks, faint stains and
+      moss in the seams, hoar frost and short icicles in the cold rooms, small cyan signal lights used sparingly,
+      fittings of verdigris bronze
+  glasshouse:
+    family_words: >-
+      the Glasshouse, an Ancient propagation glasshouse overgrown for a thousand years: white-painted cast iron ribs
+      and glazing bars, white enamel wall tiles with a green glazed dado, raised planting beds spilling ferns, tiled
+      water channels, wet irregular flagstones with moss in the joints, soft daylight
+
+  heartwood:
+    family_words: >-
+      Heartwood, the inside of a colossal living tree that the Ancients grew into halls, stairs and cellars a thousand
+      years ago: deep ridged brown bark with pale grey-green lichen and moss, pale sapwood with long growth lines where
+      the wood is cut, lattices of roots, windows of glowing amber sap with bubbles, shelf fungus, floors grown in one
+      piece with swirling grain (never planks or boards), warm amber light and soft green moss
+  comb:
+    family_words: >-
+      the Comb, a giant wild bee hive grown over an Ancient machine for a thousand years: golden beeswax in hexagonal
+      cells, capped cells glowing amber from within with dim curled shapes inside, dark red-brown propolis built up
+      like rough arch stone with threads of honey running down it, worn smooth wax floors, a few bone-white
+      ceramic-metal frame bars showing through the wax with a single small cyan light; warm deep amber and honey
+      gold, rich but natural colour, never neon
+  granary:
+    family_words: >-
+      the Granary, the Ancient ship's threshing and storage halls, left running for a thousand years: tall fluted
+      cream ceramic walls and pillars, brass bands gone green with verdigris, ochre threshing tiles strewn with chaff
+      and straw, drifts of golden seed, bronze-link belts, slatted vents letting in amber daylight with autumn leaves
+      caught in them, iron grates; warm late-afternoon gold light and dust
+  rot:
+    family_words: >-
+      the Rot, the Ancient ship's compost works left to the fungus for a thousand years: dark brown loam bound with
+      fine white mycelium threads, pale lace-like fungus veils, walls of softly glowing pale green-white caps, wet
+      grey stone with moss, compost floors with small bones and rotting leaves, walls of translucent cream spore sacs,
+      ceilings of matted roots; dim brown rooms lit only by the caps' soft pale glow, damp and quiet, never black,
+      never neon
+  sunworks:
+    family_words: >-
+      the Sunworks, the Ancient ship's lamp works out in the hull's black space, kept polished by machines for a
+      thousand years: warm cream alloy panels inlaid with thin polished gold lines, brass orrery rings and gear teeth,
+      mirror plates in brass frames, heat-blued iron grilles, perforated gantry plates, the dark honeycomb backs of the
+      sky panels with warm light leaking through; a little green moss and verdigris in the joints; gold reads as
+      polished metal, never as yellow paint; warm gold light against black space
+  decks:
+    family_words: >-
+      the ground of Kore's two decks, a garden under a built sky planted by machines and left feral for a thousand
+      years: flower meadow and clover lawn, orchard grass, loam rows, river gravel, old alloy flagstones, golden
+      stubble fields and autumn leaf litter, in natural restrained colours under soft daylight
+  rind:
+    family_words: >-
+      the outer hull of an Ancient nursery ship frozen in the dark for a thousand years, under black space and a green
+      aurora: blue glacier ice, wind-carved snow crust, and bare bone-white ceramic-metal hull plates on a wide grid,
+      weathered, pitted, ice packed in their seams; cold, quiet, seen at night in cool starlight
+
+textures:
+  # ------------------------------------------------------------------------------------------------ Rime Alloy
+  kr_rawall:
+    dungeon: rime_alloy
+    refs: [pic/ra_panel, pic/ra_frost]
+    tone: {luma: 150}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 70}], [foliage, {green: true}]]}
+    what: >-
+      bone-white and cream ceramic-metal wall panels: exactly a 2 by 2 grid of four equal square panels with
+      softly rounded corners, parted by thin straight inlaid grooves that run the full width and full height of the
+      canvas through its middle and along its edges, so the grid repeats when tiled; each panel slightly domed with
+      a fine inset border line; hairline cracks, faint rust-brown and grey stains, a little green moss in the grooves
+      here and there, small scuffs. Even colour from panel to panel, nothing centred, no lights, no frost.
+  kr_racalm:
+    dungeon: rime_alloy
+    refs: [kr/kr_rawall, pic/ra_panel]
+    tone: {luma: 145}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 70}]]}
+    what: >-
+      calm bone-white and cream ceramic-metal wall: one single large square panel filling the whole canvas, its
+      softly rounded border groove running exactly along all four canvas edges so the panels repeat when tiled, a
+      fine inset line a little inside the border; the panel face smooth with only the faintest mottling, a few
+      hairline scratches and one or two very faint stains. Much quieter than a busy wall: no cracks across it, no
+      moss, no lights.
+  kr_rafrost:
+    dungeon: rime_alloy
+    refs: [kr/kr_rawall, pic/ra_frost]
+    tone: {luma: 158}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 70}], [plaster, {light: 196}]]}
+    what: >-
+      the same bone-white ceramic-metal wall panels as Reference 1, exactly a 2 by 2 grid of four equal square
+      panels with rounded corners parted by thin straight inlaid grooves through the middle and along the edges,
+      now under hoar frost: white feathery frost crystals along the grooves and panel rims, short icicles hanging
+      from the horizontal grooves, a thin pale blue-white frost veil over the panel faces with the alloy showing
+      through. Cold, pale, no lights, no moss.
+  kr_ramoss:
+    dungeon: rime_alloy
+    refs: [kr/kr_rawall, pic/ra_panel]
+    tone: {luma: 122}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 60}], [foliage, {green: true}]]}
+    what: >-
+      the same bone-white ceramic-metal wall panels as Reference 1, exactly a 2 by 2 grid of four equal square
+      panels with rounded corners parted by thin straight inlaid grooves through the middle and along the edges,
+      overgrown and warm: soft green moss and grey-green lichen filling the grooves and spreading in patches over
+      about a third of each panel, thin pale roots creeping along the grooves, damp stains; the alloy still reads
+      between the growth. Natural muted greens, no flowers, no lights, no frost.
+  kr_raice:
+    dungeon: rime_alloy
+    # Two returns from the board's ice swatch (pic/ra_ice) read as pool water: that swatch is caustic-like itself.
+    # Rethought (2026-12-05): the intended views' walls of ice are the references, and the brief names their look.
+    refs: [pic/ice_d14, pic/ice_d03]
+    tone: {luma: 150, saturation: 0.8}
+    mat: {base: glass, rules: [[plaster, {light: 210}]]}
+    what: >-
+      a wall of old frozen ice seen straight on, as in the references: pale grey-blue and white, translucent and
+      cloudy, made of tall vertical crystalline facets and streaks running top to bottom, faint darker blue depths
+      between them, fine fracture lines, a frosted matte surface with white rime in the cracks. Muted, cold and solid,
+      the colour of the references' ice walls. No water, no waves, no caustic light patterns, no shapes inside.
+  kr_rafloor:
+    dungeon: rime_alloy
+    refs: [kr/kr_rawall, pic/ra_hatch_view]
+    tone: {luma: 120}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 55}], [plaster, {light: 190}]]}
+    what: >-
+      an alloy deck floor seen straight from above: exactly a 2 by 2 grid of four equal square grey-cream deck
+      plates with slightly rounded corners, parted by straight recessed seams through the middle and along the
+      edges, worn smooth by a thousand years, a faint scuffed walking sheen, thin white frost in the seams, small
+      pits and a few grey stains. Slightly darker and greyer than the walls. No lights, no text.
+  kr_ragrate:
+    dungeon: rime_alloy
+    refs: [pic/ra_grate, pic/ra_grate_view]
+    tone: {luma: 88}
+    mat: {base: patina, rules: [[iron, {dark: 40}], [glowing, {cyan: 120}]]}
+    what: >-
+      a floor grating seen straight from above: exactly a 2 by 2 grid of square verdigris-bronze frames, each frame
+      holding parallel bronze bars, with soft cyan light glowing up between the bars from below; the frames' borders
+      run through the middle and along the edges of the canvas so the grid repeats. Dark green-bronze metal with
+      worn bright edges, the light a calm cyan, no white glare.
+  kr_radrawr:
+    dungeon: rime_alloy
+    # v2 (2026-12-05, G1 sheet of D02 r2): v1's four large frosted panes full of frost ferns drew as busy blue tiles;
+    # the views (d02_v1, d02_v4) paint many small pale drawers with handles.
+    # v3 (2026-12-05, G1 sheet of D02 r5): v2's 4 x 8 drawers a tile (64 x 32 units) drew two to three times smaller
+    # than the views' (d02_v4's stacks show about eight rows a storey, d02_v3's lower wall six): 2 x 4 a tile, each
+    # drawer 128 x 64.
+    refs: [pic/ra_drawer_v4, pic/ra_drawer_view, kr/kr_radrawr]
+    tone: {luma: 140, saturation: 0.6}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 60}], [glowing, {cyan: 170}]]}
+    what: >-
+      a wall of specimen drawers seen straight on, as in Reference 1 and in the same style and colours as Reference 3
+      but with far fewer, larger drawers: exactly two columns and four rows of equal drawer fronts, each twice as wide
+      as tall, pale cream and bone-grey ceramic-metal with a softly rounded rim and a dark pull handle in its middle;
+      a thicker frame divider along all four edges of the canvas and a thin one between the drawers, so the grid
+      repeats; thin white frost and a few tiny icicles along each drawer's top edge, faint grey stains; one tiny cyan
+      index light beside the handle of the top-left drawer only. Pale, cold, orderly and quiet: no glass, no frost
+      patterns on the fronts, no blue tint.
+  kr_ragird:
+    dungeon: rime_alloy
+    # 2026-12-05 (lane D's request after the G1 sheet of D01 r4): the rail beam of d01_v2 and the D02 rail.
+    refs: [pic/ra_girder_d01]
+    tone: {luma: 105, saturation: 0.9}
+    mat: {base: patina, rules: [[mortar, {dark: 45}]]}
+    what: >-
+      the side of a riveted bronze box girder seen straight on, as in the reference: plain dull green-bronze plate gone
+      to soft verdigris, a straight row of round rivet heads along the top edge and another along the bottom edge of
+      the canvas, one thin horizontal weld seam through the middle, faint vertical streaks of patina and a few darker
+      stains, so the plate repeats in every direction. Calm, no frost, no lights, no holes, no moss.
+  kr_radrred:
+    dungeon: rime_alloy
+    # v3 (2026-12-05): kr_radrawr v3's larger drawers in oxblood (the same layout, so the two banks match).
+    refs: [kr/kr_radrawr, pic/ra_drawer]
+    tone: {luma: 70}
+    mat: {base: painted, rules: [[mortar, {dark: 30}]]}
+    what: >-
+      exactly the same wall of drawers as Reference 1, the same two columns and four rows of drawer fronts each twice
+      as wide as tall, the same frame dividers along the edges and between the drawers, the same handles, but every
+      drawer front enamelled a deep dull oxblood red, sealed shut with dark seams, no lights, a little frost on the
+      frame. Ominous and quiet.
+  kr_racool:
+    dungeon: rime_alloy
+    refs: [pic/ra_cool, pic/ra_grate_view]
+    tone: {luma: 110}
+    mat: {base: bright_metal, rules: [[patina, {dark: 70}], [glowing, {cyan: 130}]]}
+    what: >-
+      coolant pipes behind glass seen straight on: two thick horizontal glass pipes full of glowing cyan coolant run
+      the whole width of the canvas, one in the upper half and one in the lower half, held by bone-white alloy
+      brackets and verdigris bronze collars, with a thin alloy frame band along the very top and bottom edges;
+      the pipes continue off both side edges so they repeat left to right. Cyan light only inside the pipes.
+  kr_raslab:
+    dungeon: rime_alloy
+    refs: [kr/kr_rawall, pic/ra_panel]
+    tone: {luma: 135}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 65}]]}
+    what: >-
+      ceiling panels seen straight on from below: exactly a 2 by 2 grid of four equal square bone-white ceramic-metal
+      panels, each set in an inset rim with a deeper shadowed recess line, the rims running through the middle and
+      along the edges of the canvas; faint grey stains, a little pale frost in the corners. Quiet, no lights.
+  kr_rahull:
+    dungeon: rime_alloy
+    refs: [kr/kr_racalm, pic/ra_frost]
+    tone: {luma: 145}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 60}], [plaster, {light: 200}]]}
+    what: >-
+      weathered outer hull plate of a frozen starship: one large square bone-white plate filling the canvas, its
+      seam along all four canvas edges so the plates repeat, pitted and sandblasted by a thousand years of wind,
+      fine scratches, faded grey streaks, blue-white ice and packed snow in the seams. No windows, no text.
+  kr_raglass:
+    dungeon: rime_alloy
+    refs: [pic/ra_ice, pic/ra_frost]
+    tone: {luma: 190}
+    mat: {base: glass}
+    what: >-
+      very clear pale glass seen straight on: almost colourless with the faintest cool blue tint, a few very soft
+      white frost veils and delicate faint frost ferns drifting across it, low contrast, spread evenly, nothing
+      centred. No frame, no reflections of a room.
+  kr_radoor:
+    dungeon: rime_alloy
+    kind: picture
+    refs: [pic/ra_hatch_view, kr/kr_rawall]
+    tone: {luma: 135}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 55}], [glowing, {cyan: 170}]]}
+    what: >-
+      a closed hatch door seen exactly straight on, the door leaf filling the whole square: a bone-white
+      ceramic-metal door with heavily rounded corners and a thick raised rim right at the canvas edges, a
+      recessed inner panel, an inset round latch wheel, two short verdigris bronze hinges on one side, and one
+      small cyan pilot light above the latch; a little frost in the rim. Symmetric, solid, no window.
+  kr_rahatch:
+    dungeon: rime_alloy
+    kind: picture
+    art: [384, 320]
+    refs: [pic/ra_hatch_view, kr/kr_rawall]
+    tone: {luma: 128}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 55}], [glowing, {cyan: 170}]]}
+    what: >-
+      a heavy closed double pressure hatch seen exactly straight on, the two leaves filling the whole frame (wider
+      than tall, 6 to 5): bone-white ceramic-metal leaves with horizontal ribs, a vertical seam down the middle with
+      frost in it, a thick rounded rim right at the frame edges, verdigris bronze locking bolts across the seam and
+      one small cyan pilot light on each leaf. Massive and calm, no window, no text.
+  kr_raplate:
+    dungeon: rime_alloy
+    kind: picture
+    refs: [kr/kr_rafloor, pic/ra_grate]
+    tone: {luma: 118}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 50}], [glowing, {cyan: 150}]]}
+    what: >-
+      a square floor hatch plate seen straight from above, filling the whole square: a slightly raised bone-white
+      ceramic-metal plate, unlike the plain deck around it, clean of frost, with four verdigris bronze latches at the
+      corners, a ring-shaped cyan lamp set in a groove round its middle, and a thin dark gap along its four edges.
+  kr_rabulge:
+    dungeon: rime_alloy
+    kind: picture
+    art: [384, 320]
+    refs: [kr/kr_rawall, pic/ra_panel]
+    tone: {luma: 150}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 60}]]}
+    what: >-
+      the same bone-white ceramic-metal wall panels as Reference 1, seen straight on, filling the whole frame (wider
+      than tall, 6 to 5), with the grooves of a regular panel grid, but the middle of the wall is bulged outward
+      from behind and cracked: a ring of radiating cracks, bent panel edges, deep claw scratches from inside, a few
+      chips missing, and none of the frost or moss of the walls around it. Something has been pushing from behind.
+  # ------------------------------------------------------------------------------------------------ Glasshouse
+  kr_ghtile:
+    dungeon: glasshouse
+    refs: [pic/gh_tile, pic/gh_tile_view]
+    tone: {luma: 160, saturation: 0.6}
+    mat: {base: painted, rules: [[mortar, {dark: 95}], [foliage, {green: true}]]}
+    what: >-
+      white enamel wall tiles seen straight on: exactly a 4 by 4 grid of equal square glazed tiles, warm white with a
+      faint cream tone, fine crazing in the glaze, grout lines through the middle, at the quarters and along the
+      edges of the canvas so the grid repeats; a little green moss and grime in some grout lines, two or three
+      chipped tile corners. Soft and clean, no pattern, no text.
+  kr_ghcalm:
+    dungeon: glasshouse
+    refs: [kr/kr_ghtile, pic/gh_tile]
+    tone: {luma: 165}
+    mat: {base: painted, rules: [[mortar, {dark: 100}]]}
+    what: >-
+      the same white enamel wall tiles as Reference 1, exactly a 4 by 4 grid with grout lines through the middle, at
+      the quarters and along the edges, but clean and quiet: even warm white glaze, very fine crazing, no moss, no
+      chips, faint pale grout.
+  kr_ghdado:
+    dungeon: glasshouse
+    # v2 (2026-12-05, G1 sheet of D04 r1): v1's tile-to-tile variation drew as a two-green checkerboard.
+    refs: [kr/kr_ghtile, pic/gh_tile]
+    tone: {luma: 92}
+    mat: {base: painted, rules: [[mortar, {dark: 45}]]}
+    what: >-
+      green glazed wall tiles seen straight on: exactly a 4 by 4 grid of equal square tiles, all sixteen in the same
+      deep bottle-green glaze (the faintest variation inside each tile only, never a lighter or darker tile), fine
+      crazing, darker grout lines through the middle, at the quarters and along the edges so the grid repeats; a
+      little grime low in some joints. No band, no checker, no pattern.
+  kr_ghchan:
+    dungeon: glasshouse
+    refs: [pic/gh_chan, kr/kr_ghtile]
+    tone: {luma: 108}
+    mat: {base: painted, rules: [[mortar, {dark: 55}], [foliage, {green: true}]]}
+    what: >-
+      the tiled bed of a shallow water channel seen straight from above, without the water: exactly a 4 by 4 grid of
+      square glazed tiles in muted green-blue and teal, grout lines through the middle, at the quarters and along the
+      edges, soft green algae film in patches and in the joints, a few small pebbles. Muted, wet-looking, no water
+      surface, no reflections.
+  kr_ghflag:
+    dungeon: glasshouse
+    refs: [pic/gh_flag]
+    tone: {luma: 110}
+    mat: {base: stone, rules: [[mortar, {dark: 55}], [foliage, {green: true}]]}
+    what: >-
+      wet irregular flagstones seen straight from above: large uneven grey-brown and warm grey stone slabs of
+      different sizes and shapes fitted together, narrow joints filled with soft green moss and dark earth, the
+      stone damp and slightly darkened, small chips, spread evenly with nothing centred. Muted natural colour, no
+      puddles, no glare.
+  kr_ghdoor:
+    dungeon: glasshouse
+    kind: picture
+    refs: [pic/gh_glass, pic/gh_tile_view]
+    tone: {luma: 100}
+    mat: {base: painted, rules: [[mortar, {dark: 40}], [patina, {warm: true}]]}
+    what: >-
+      a closed glasshouse door seen exactly straight on, the leaf filling the whole square: a green-painted cast
+      iron door with flaking paint, its upper half four small panes of opaque fogged greenish glass between iron
+      glazing bars, its lower half a plain panel with a moulded edge, a brass handle and plate, a thick iron frame
+      right at the canvas edges. Calm, no light behind it.
+  kr_ghgate:
+    dungeon: glasshouse
+    kind: picture
+    art: [384, 320]
+    refs: [pic/gh_glass, kr/kr_ghdoor]
+    tone: {luma: 95}
+    mat: {base: painted, rules: [[mortar, {dark: 40}], [patina, {warm: true}]]}
+    what: >-
+      a closed double glasshouse gate seen exactly straight on, the two leaves filling the whole frame (wider than
+      tall, 6 to 5): green-painted cast iron leaves with flaking paint, ironwork scrolls in the shape of fern fronds
+      in their upper parts over opaque fogged greenish glass, plain lower panels, a vertical seam down the middle with
+      brass bolts, a thick iron frame right at the frame edges.
+  kr_ghcover:
+    dungeon: glasshouse
+    kind: picture
+    refs: [pic/gh_flag, pic/gh_bed]
+    tone: {luma: 90}
+    mat: {base: iron, rules: [[earth, {dark: 45}], [foliage, {green: true}]]}
+    what: >-
+      a round cast-iron planter cover seen straight from above in a square of stone flags: the cover a heavy iron
+      disc filling most of the square, a radial grille of iron bars with dark soil and a few green shoots showing
+      between them, a rim of worn stone round it, moss in the joints. Slightly raised, unlike the floor around it.
+  kr_ghrib:
+    dungeon: glasshouse
+    stack: 4
+    refs: [pic/gh_glass, pic/gh_tile_view]
+    tone: {luma: 165}
+    mat: {base: painted, rules: [[iron, {dark: 70}]]}
+    what: >-
+      four identical horizontal cast-iron beams stacked one above the other, each beam exactly one quarter of the
+      canvas height and running the whole width, so the picture repeats left to right and top to bottom: each beam a
+      rounded white-painted iron rib with a raised bead along its middle, a row of small round rivet heads near its
+      top and bottom edges, flaking white paint showing dark iron in small patches, a thin dark joint line between
+      one beam and the next. Seen straight on, even light.
+  kr_ghtrim:
+    dungeon: glasshouse
+    stack: 4
+    refs: [kr/kr_ghdoor, pic/gh_tile]
+    tone: {luma: 92}
+    mat: {base: painted, rules: [[iron, {dark: 40}]]}
+    what: >-
+      four identical horizontal trim bands stacked one above the other, each band exactly one quarter of the canvas
+      height and running the whole width, so the picture repeats left to right and top to bottom: each band a
+      green-painted cast iron moulding with a rolled upper edge, a flat face and a small step below, a row of small
+      round rivet heads, worn flaking green paint with dark iron showing at the edges, a thin dark joint line between
+      one band and the next. Seen straight on, even light.
+  kr_ghbed:
+    dungeon: glasshouse
+    strip: true
+    refs: [pic/gh_bed, kr/kr_ghtile]
+    tone: {luma: 108}
+    mat: {base: painted, rules: [[mortar, {dark: 45}], [foliage, {green: true}], [stone, {light: 175}]]}
+    what: >-
+      the outer wall of a raised planting bed seen straight on, repeating left to right: along the top a worn pale
+      stone coping, with lush green ferns and a little ivy spilling over it and hanging down across the upper part;
+      below the coping, white and green glazed tiles in a regular grid down to the bottom edge, a little moss in the
+      joints. The ferns and coping continue off both side edges. Natural muted greens, no flowers, no pots.
+  kr_ghfog:
+    dungeon: glasshouse
+    refs: [pic/gh_fog, pic/gh_glass]
+    tone: {luma: 150}
+    mat: {base: glass}
+    what: >-
+      a fogged greenhouse glass pane seen straight on, with no frame and no glazing bars: milky white-green
+      condensation, soft runs of droplets, faint green algae creeping in patches, the vague green shapes of leaves far
+      behind the glass, spread evenly with nothing centred. Soft, pale, low contrast.
+
+  # ------------------------------------------------------------------------------------------------ Heartwood (wave 2)
+  # Saturation factors (2026-12-05) solved per face so the finished master's mean HSV saturation meets its reference
+  # crop's (the tone gain alone pushed the Comb to 0.93 and the amber to 0.98; a flat 0.8 dropped them to 0.65).
+  kr_hwbark:
+    dungeon: heartwood
+    refs: [pic/hw_bark, pic/hw_view_trunk]
+    tone: {luma: 85, saturation: 0.88}
+    mat: {base: wood, rules: [[earth, {dark: 35}], [foliage, {green: true}]]}
+    what: >-
+      the deep ridged bark of a colossal tree seen straight on: long thick vertical plates of dark warm brown bark
+      parted by deep dark furrows, the plates' raised edges a little paler, small patches of pale grey-green lichen
+      and short tufts of green moss in some furrows, spread evenly with nothing centred; the plates and furrows run
+      off the top and bottom edges so the picture repeats. Muted warm browns, no knot holes, no faces in the bark.
+  kr_hwsap:
+    dungeon: heartwood
+    refs: [pic/hw_sap, kr/kr_hwbark]
+    tone: {luma: 150, saturation: 0.87}
+    mat: {base: wood, rules: [[earth, {dark: 70}]]}
+    what: >-
+      pale sapwood seen straight on where a giant trunk was cut along its length: smooth cream and soft honey wood,
+      broad gentle growth bands running across the whole canvas almost straight, with fine grain lines between
+      them, one or two small dark pin knots far apart, faint fine cracks along the grain. Calm and quiet for large
+      walls: no concentric rings, no centre, no planks, no seams, even colour.
+  kr_hwroot:
+    dungeon: heartwood
+    # Painted on magenta but finished as a tile (rolled, seam pass both ways), then cut by `kr_tex.py key`: a cutout
+    # finish has no seam pass, and the lattice must repeat both ways.
+    refs: [pic/hw_root]
+    key_tone: {luma: 95, saturation: 0.85}
+    mat: {base: wood, rules: [[foliage, {green: true}]]}
+    what: >-
+      a lattice of living roots seen straight on: rounded roots as thick as an arm, barked brown and grey-brown with a
+      little moss and lichen, crossing and twining over one another in a loose open diamond weave, about two roots
+      crossing each half of the canvas, every root running off the edges so the lattice repeats; the open gaps
+      between the roots, about half of the picture, are flat pure magenta.
+  kr_hwambr:
+    dungeon: heartwood
+    refs: [pic/hw_amber]
+    tone: {luma: 150, saturation: 0.94}
+    mat: {base: glowing}
+    what: >-
+      a window of hardened amber sap seen straight on, filling the whole canvas with no frame: deep translucent
+      amber and honey gold glowing as if lit from behind, slow vertical flow lines and streaks, small round
+      bubbles of different sizes, darker amber depths, one small dark seed suspended off centre; spread evenly so it
+      repeats. Warm and luminous but natural, no orange neon, no bark.
+  kr_hwfung:
+    dungeon: heartwood
+    refs: [pic/hw_fung, pic/hw_view_fung]
+    tone: {luma: 140, saturation: 0.89}
+    mat: {base: wood, rules: [[earth, {dark: 60}]]}
+    what: >-
+      the flat tops of two shelf-fungus steps seen straight from above, side by side, each exactly half the canvas
+      width and the full height: concentric growth bands of cream at the outer rim, then tan, ochre and soft brown
+      bands inward, fine velvety texture and tiny pores, the bands running off the top and bottom edges; a thin dark
+      line where one step meets the next at the middle and at both side edges.
+  kr_hwflor:
+    dungeon: heartwood
+    refs: [pic/hw_floor, pic/hw_view_floor]
+    tone: {luma: 105, saturation: 0.87}
+    mat: {base: wood, rules: [[earth, {dark: 45}], [foliage, {green: true}]]}
+    what: >-
+      a floor grown in one piece from living wood seen straight from above: warm mid-brown wood with long swirling
+      flowing grain lines that wander round a few low knots, shallow cracks following the grain, worn paler along
+      a walking line, a little moss in the deepest cracks, spread evenly with nothing centred. NOT planks, no boards,
+      no straight seams or joints anywhere.
+  kr_hwmoss:
+    dungeon: heartwood
+    refs: [kr/kr_hwflor, pic/hw_view_floor]
+    tone: {luma: 95, saturation: 0.83}
+    mat: {base: foliage, rules: [[wood, {warm: true}], [earth, {dark: 40}]]}
+    what: >-
+      the same grown wood floor as Reference 1 seen straight from above, under soft green moss: low cushions and
+      drifts of muted olive and fresh green moss covering about two thirds of it, the swirling brown grain showing
+      between the drifts, a few tiny pale lichen rosettes. Natural muted greens, no flowers, no leaves.
+  kr_hwseam:
+    dungeon: heartwood
+    kind: picture
+    refs: [kr/kr_hwbark, pic/hw_root]
+    tone: {luma: 80, saturation: 0.85}
+    mat: {base: wood, rules: [[earth, {dark: 30}], [iron, {dark: 18}]]}
+    what: >-
+      a loose seam in a ceiling of grown wood seen straight from below: dark ridged bark all round, and across the
+      middle a ragged split where the wood has pulled apart along its grain, a dark gap with three or four old black
+      cables and thin pale roots hanging out of it, fresh pale splinters and sawdust at its edges; the outer edge of
+      the square plain dark bark. It must look loose and about to give way.
+  kr_hwtrim:
+    dungeon: heartwood
+    stack: 4
+    refs: [kr/kr_hwbark, pic/hw_root]
+    tone: {luma: 90, saturation: 0.84}
+    mat: {base: wood, rules: [[earth, {dark: 35}], [foliage, {green: true}]]}
+    what: >-
+      four identical horizontal bands stacked one above the other, each band exactly one quarter of the canvas height
+      and running the whole width, so the picture repeats left to right and top to bottom: each band a thick twisted
+      root lying along its length, two strands twisted round each other like rope, brown bark with a little moss, a
+      thin dark shadow line between one band and the next. Seen straight on, even light.
+  kr_hwdoor:
+    dungeon: heartwood
+    kind: picture
+    refs: [pic/hw_view_hall, kr/kr_hwbark]
+    tone: {luma: 95, saturation: 0.85}
+    mat: {base: wood, rules: [[earth, {dark: 35}]]}
+    what: >-
+      a closed door grown from living wood seen exactly straight on, the leaf filling the whole square: smooth
+      honey-brown wood with swirling grain grown in one piece, a thick raised rim of dark bark round all four canvas
+      edges, two broad roots grown across the leaf as hinges, a ring handle of twisted root, a few small beads of
+      amber sap. No planks, no boards, no metal.
+  kr_hwgate:
+    dungeon: heartwood
+    kind: picture
+    art: [384, 320]
+    refs: [kr/kr_hwdoor, pic/hw_root]
+    tone: {luma: 85, saturation: 0.85}
+    mat: {base: wood, rules: [[earth, {dark: 35}], [foliage, {green: true}]]}
+    what: >-
+      a closed double gate of grown wood seen exactly straight on, the two leaves filling the whole frame (wider than
+      tall, 6 to 5): smooth brown wood with swirling grain, a vertical seam down the middle, thick roots growing
+      across both leaves from the sides and knotting over the seam, a frame of dark ridged bark right at the frame
+      edges, moss in the crevices. No planks, no metal.
+  # ------------------------------------------------------------------------------------------------ Comb (wave 2)
+  kr_cbcell:
+    dungeon: comb
+    refs: [pic/cb_cell, pic/cb_view_cleft]
+    tone: {luma: 135, saturation: 0.98}
+    mat: {base: painted, rules: [[mortar, {dark: 70}]]}
+    what: >-
+      open hexagonal beeswax cells seen straight on: a regular honeycomb of deep six-sided cells in golden wax, about
+      six cells across the canvas, the thin cell walls pale gold and softly glossy, the cell interiors deeper amber and
+      darker toward their backs, a few honey drips at the rims, the honeycomb running off all four edges so it
+      repeats. Warm natural honey colours.
+  kr_cbcap:
+    dungeon: comb
+    refs: [pic/cb_cap, pic/cb_view_hall]
+    tone: {luma: 165, saturation: 0.98}
+    mat: {base: glowing}
+    what: >-
+      capped beeswax cells lit from behind seen straight on: six-sided cells sealed with softly domed translucent wax
+      caps glowing warm amber and gold from within, about four cells across the canvas, the dim curled shapes of
+      sleeping larvae inside some of them, thin paler wax walls between the cells, the comb running off all four
+      edges so it repeats. Luminous but natural, no orange neon.
+  kr_cbprop:
+    dungeon: comb
+    refs: [pic/cb_prop]
+    tone: {luma: 70, saturation: 0.91}
+    mat: {base: stone, rules: [[mortar, {dark: 30}], [polished_stone, {warm: true}]]}
+    what: >-
+      dark propolis built up like rough stone masonry seen straight on: irregular blocks of dark red-brown and umber
+      resin laid in rough courses, pitted and lumpy surfaces, thin threads and drips of golden honey running down a
+      few joints, spread evenly with no arch and no doorway, the courses running off the edges so it repeats.
+  kr_cbflor:
+    dungeon: comb
+    refs: [pic/cb_floor, pic/cb_view_hall]
+    tone: {luma: 120, saturation: 0.92}
+    mat: {base: painted, rules: [[earth, {dark: 70}]]}
+    what: >-
+      a worn wax floor seen straight from above: smooth golden beeswax worn flat, the faint ghost outlines of
+      flattened hexagonal cells showing through in places, soft darker trodden patches and scuffs, fine hairline
+      cracks, spread evenly with nothing centred. Warm honey colours, no puddles, no glare.
+  kr_cbwax:
+    dungeon: comb
+    refs: [kr/kr_cbflor, pic/cb_cell]
+    tone: {luma: 140, saturation: 0.95}
+    mat: {base: painted}
+    what: >-
+      a plain wall of smooth golden beeswax seen straight on: gentle warm mottling, the very faint ghost of six-sided
+      cells beneath the surface, two or three slow drips, even colour. Calm and quiet for large walls and ceilings:
+      no open cells, no cracks across it.
+  kr_cbfram:
+    dungeon: comb
+    stack: 4
+    refs: [pic/cb_frame, pic/cb_floor]
+    tone: {luma: 120, saturation: 0.95}
+    mat: {base: painted, rules: [[bright_metal, {light: 178}], [glowing, {cyan: 120}]]}
+    what: >-
+      four identical horizontal trim bands stacked one above the other, each band exactly one quarter of the canvas
+      height and running the whole width, so the picture repeats left to right and top to bottom: each band a
+      straight bone-white ceramic-metal frame bar with a thin verdigris inlay line along it, golden wax and honey
+      drips creeping over its upper and lower edges, and one small round cyan lamp set in the bar at the centre of
+      the band; a thin dark joint between one band and the next. Seen straight on, even light.
+  kr_cbroyl:
+    dungeon: comb
+    refs: [pic/cb_view_royal, pic/cb_cell]
+    tone: {luma: 115, saturation: 0.95}
+    mat: {base: painted, rules: [[mortar, {dark: 55}]]}
+    what: >-
+      the wall of a royal cell seen straight on: larger, deeper six-sided cells than ordinary comb, about three across
+      the canvas, in rich dark honey and red-gold wax, thick rounded cell rims, slow honey drips, darker umber
+      depths; the cells run off all four edges so it repeats. Richer and deeper than the ordinary comb, still natural.
+  kr_cbdoor:
+    dungeon: comb
+    kind: picture
+    refs: [pic/cb_frame, pic/cb_cell]
+    tone: {luma: 120, saturation: 0.98}
+    mat: {base: painted, rules: [[bright_metal, {light: 178}], [mortar, {dark: 60}]]}
+    what: >-
+      a closed door of wax over a frame seen exactly straight on, the leaf filling the whole square: a leaf of thick
+      golden beeswax in shallow hexagonal relief, a bone-white ceramic-metal frame showing at all four canvas edges and
+      as one cross brace under the wax, honey drips from the top bar. No light, no handle of metal.
+  kr_cbgate:
+    dungeon: comb
+    kind: picture
+    art: [384, 320]
+    refs: [pic/cb_prop, kr/kr_cbdoor]
+    tone: {luma: 100, saturation: 0.93}
+    mat: {base: painted, rules: [[stone, {dark: 70}], [mortar, {dark: 35}]]}
+    what: >-
+      a closed double gate of wax set in dark propolis seen exactly straight on, filling the whole frame (wider than
+      tall, 6 to 5): two leaves of thick golden beeswax in shallow hexagonal relief, a vertical seam down the middle
+      sealed with darker wax, a heavy frame of rough dark red-brown propolis blocks right at the frame edges, honey
+      threads running down from the top.
+
+  # ------------------------------------------------------------------------------------------------ Granary (wave 3)
+  # Saturation factors (2026-12-05) solved per face against its reference crop's mean HSV saturation
+  # (art/tools/kr_satsolve.py; doors and gates against the mean of gn_flut and gn_band); kr_grchaf 0.85 by eye
+  # (its own words: pale gold, never orange neon); kr_grgrat keeps 1 (iron; gn_band is brass); kr_grcalm keeps 1
+  # (solved 1.22, but the calm wall stays calmer than the flutes: LOOK.md's cream #e3d8b8).
+  kr_grflut:
+    dungeon: granary
+    refs: [pic/gn_flut]
+    tone: {luma: 160, saturation: 0.93}
+    mat: {base: painted, rules: [[mortar, {dark: 95}], [foliage, {green: true}]]}
+    what: >-
+      fluted cream ceramic wall seen straight on: exactly eight equal upright flutes across the canvas, each a
+      shallow rounded channel with a narrow flat fillet between, running the full height so they repeat up and down;
+      warm cream and ivory glaze, fine hairline crazing, a few thin cracks, faint dust in the channels, a little
+      green moss creeping from the bottom edge in one or two places. Even colour, nothing centred.
+  kr_grband:
+    dungeon: granary
+    stack: 4
+    refs: [pic/gn_band]
+    tone: {luma: 110, saturation: 0.93}
+    mat: {base: patina, rules: [[iron, {dark: 45}]]}
+    what: >-
+      four identical horizontal trim bands stacked one above the other, each band exactly one quarter of the canvas
+      height and running the whole width, so the picture repeats left to right and top to bottom: each band a flat
+      brass strap gone partly green with verdigris, a raised rolled edge along its top and bottom, a row of round
+      domed rivets along its middle, worn bright where touched, a thin dark joint between one band and the next.
+  kr_grtile:
+    dungeon: granary
+    refs: [pic/gn_tile]
+    tone: {luma: 125, saturation: 0.85}
+    mat: {base: painted, rules: [[mortar, {dark: 70}], [earth, {warm: true}]]}
+    what: >-
+      threshing floor tiles seen straight from above: exactly a 4 by 4 grid of equal square ochre and pale sandstone
+      ceramic tiles, worn smooth and slightly uneven, narrow joints through the middle, at the quarters and along the
+      edges so the grid repeats, scattered wisps of golden straw and chaff lying across a few tiles and caught in the
+      joints, faint dust. Warm restrained colour.
+  kr_grseed:
+    dungeon: granary
+    refs: [pic/gn_seed]
+    tone: {luma: 150, saturation: 0.97}
+    mat: {base: earth}
+    what: >-
+      a drift of grain seen straight from above: countless plump golden-brown seeds like barley lying loose and
+      overlapping in soft heaps and hollows, a few husks and bits of chaff, spread evenly with nothing centred. Warm
+      honey gold, restrained, not shiny.
+  kr_grbelt:
+    dungeon: granary
+    stack: 4
+    refs: [pic/gn_belt]
+    tone: {luma: 100, saturation: 0.93}
+    mat: {base: patina, rules: [[iron, {dark: 40}]]}
+    what: >-
+      four identical horizontal conveyor belts stacked one above the other, each exactly one quarter of the canvas
+      height and running the whole width, so the picture repeats left to right and top to bottom: each belt a chain
+      of curved bronze links, exactly four links across the canvas, each link a rounded plate hinged to the next on
+      pins, worn bright on top, dark oil and grain dust in the hinges, a thin dark gap between one belt and the next.
+  kr_grvent:
+    dungeon: granary
+    refs: [pic/gn_vent]
+    tone: {luma: 150, saturation: 0.84}
+    # The lit gaps only: the cream frames are warm too ({warm} lit 68 % of the face).
+    mat: {base: painted, rules: [[mortar, {dark: 55}], [glowing, {dark: 135, sat: 0.6}]]}
+    what: >-
+      a cream ceramic wall vent seen straight on: exactly a 2 by 2 grid of slatted vents, each a square frame with
+      five horizontal slats, warm amber daylight glowing through the gaps between the slats, a few dry autumn leaves
+      in russet and gold caught on them, a little moss on the frames; the frames meet along the middle and the
+      edges of the canvas so the grid repeats.
+  kr_grgrat:
+    dungeon: granary
+    # Painted on magenta, finished as a tile (seam pass both ways), then cut by `kr_tex.py key` (as kr_hwroot).
+    refs: [pic/gn_band]
+    key_tone: {luma: 70}
+    mat: {base: iron, rules: [[patina, {warm: true}]]}
+    what: >-
+      a cast-iron floor grate seen straight from above: a square grid of thick dark iron bars, exactly eight bars
+      across and eight down, evenly spaced and running off all four edges so the grid repeats, rust in patches and
+      worn bright edges where feet pass, a few grains and husks lodged on the bars; the square holes between the
+      bars, about two thirds of the picture, are flat pure magenta.
+  kr_grchaf:
+    dungeon: granary
+    refs: [pic/gn_seed]
+    tone: {luma: 150, saturation: 0.85}
+    mat: {base: glowing}
+    what: >-
+      a heap of chaff and straw seen straight from above: fine pale gold husks, broken straw and dust piled loosely,
+      glowing softly from within with a dim warm gold light as if lit by low sun through haze, darker hollows between
+      the tufts, spread evenly with nothing centred. Soft, warm, never orange neon.
+
+  kr_grcalm:
+    dungeon: granary
+    refs: [pic/gn_flut, pic/gn_tile]
+    tone: {luma: 165}
+    mat: {base: painted, rules: [[mortar, {dark: 100}]]}
+    what: >-
+      plain cream ceramic wall seen straight on: one single large smooth panel filling the whole canvas, a fine
+      shallow joint line running exactly along all four canvas edges so the panels repeat when tiled, warm ivory
+      glaze with the faintest crazing and one or two faint dust streaks. Calm and quiet for large walls: no flutes,
+      no cracks across it, no moss.
+  kr_grpier:
+    dungeon: granary
+    refs: [pic/gn_flut, pic/gn_band]
+    tone: {luma: 150, saturation: 0.97}
+    # Brass is darker and more saturated than the cream ({warm} called 65 % of the shaft brass).
+    mat: {base: painted, rules: [[mortar, {dark: 90}], [patina, {dark: 125, sat: 0.62}]]}
+    what: >-
+      the shaft of a round fluted pillar seen straight on, filling a canvas twice as tall as it is wide: six upright
+      cream ceramic flutes across the shaft, shaded softly to show its roundness, the flutes running off the top
+      and bottom edges so it repeats upward, and one band of verdigris brass collar with a row of rivets across
+      the shaft at its middle height. No capital, no base, no background beside the shaft.
+  kr_grroof:
+    dungeon: granary
+    refs: [pic/gn_flut, pic/gn_band]
+    tone: {luma: 140, saturation: 0.96}
+    mat: {base: painted, rules: [[mortar, {dark: 80}], [patina, {dark: 125, sat: 0.62}]]}
+    what: >-
+      ceiling roof panels seen straight from below: exactly a 2 by 2 grid of square cream ceramic panels, each with
+      a raised rim and a faint diagonal cross rib, joined by thin brass strips along the middle and the canvas edges so
+      the grid repeats, dust and a few dry leaves lodged at the rims, faint water stains. Warm restrained colour.
+  kr_grdoor:
+    dungeon: granary
+    kind: picture
+    refs: [pic/gn_flut, pic/gn_band]
+    tone: {luma: 120, saturation: 0.88}
+    mat: {base: painted, rules: [[mortar, {dark: 60}], [patina, {dark: 110, sat: 0.6}]]}
+    what: >-
+      a closed door seen exactly straight on, the leaf filling the whole square: a leaf of fluted cream ceramic
+      with three horizontal verdigris brass bands across it riveted at the edges, a round brass handle plate, a thick
+      brass frame right at the canvas edges, dust in the flutes. No window, no light.
+  kr_grgate:
+    dungeon: granary
+    kind: picture
+    art: [384, 320]
+    # Codex returned a square; a 6:5 crop cut the frame's top and bottom (2026-12-05), so the whole return is resized.
+    squeeze: true
+    refs: [pic/gn_band, pic/gn_flut]
+    tone: {luma: 110, saturation: 0.84}
+    # The leaves are cream ceramic (two thirds of the face); brass by {dark, sat} as the door.
+    mat: {base: painted, rules: [[patina, {dark: 110, sat: 0.6}], [iron, {dark: 45}]]}
+    what: >-
+      a closed double silo gate seen exactly straight on, the two leaves filling the whole frame (wider than tall, 6
+      to 5): each leaf fluted cream ceramic crossed by broad verdigris brass straps with rows of rivets, a heavy
+      vertical seam down the middle with a brass locking bar, a thick brass frame right at the frame edges, chaff and
+      dust caught along the bottom.
+
+  # ------------------------------------------------------------------------------------------------ Rot (wave 3)
+  # Tones from LOOK.md section 5 (stone 90, loam 70, compost 60); the rooms are dim but never black (58 to 110).
+  # Saturation factors solved against the board's crops (tools/kr_satsolve.py; trims, roots, door and gate against
+  # loam and compost: the Rot's rooms are 0.21 to 0.37).
+  kr_rtloam:
+    dungeon: rot
+    refs: [pic/rt_loam, pic/rt_view_rise]
+    tone: {luma: 70, saturation: 0.95}
+    mat: {base: earth, rules: [[plaster, {light: 120}]]}
+    what: >-
+      a wall of dark brown loam seen straight on: fine crumbly earth packed firm, bound by a loose net of thin white
+      mycelium threads spreading in soft branching webs across it, a few tiny roots and pebbles, faint damp sheen in
+      the hollows, spread evenly with nothing centred so the picture repeats. Calm and quiet for large walls: no
+      big clumps, no holes, no mushrooms, even colour.
+  kr_rtveil:
+    dungeon: rot
+    # Painted on magenta and keyed with a floor alpha (`key kr_rtveil --floor 40`): lane D lays it translucent at 0.6
+    # (faces.yml), so the threads draw at 0.6 and the gaps as a faint haze, never a hard cut-out. The lace came back
+    # pink from the magenta: after any re-key run `tools/kr_veil_tint.py` (one channel gain to the board's cream).
+    refs: [pic/rt_veil, pic/rt_view_veils]
+    key_tone: {luma: 175}
+    mat: {base: cloth}
+    what: >-
+      a hanging veil of fungus lace seen straight on: pale cream and ivory mycelium threads woven into a loose
+      irregular net of soft drooping strands and thin membranes, like old cobweb lace, denser in soft drifts and open
+      in others, every strand running off the edges so the net repeats; the open holes between the strands, about
+      half of the picture, are flat pure magenta.
+  kr_rtcaps:
+    dungeon: rot
+    refs: [pic/rt_caps, pic/rt_view_hall]
+    tone: {luma: 95}
+    mat: {base: earth, rules: [[foliage, {green: true}], [glowing, {light: 130}]]}
+    what: >-
+      a dark earthen wall covered with clusters of small glowing mushrooms seen straight on: dozens of pale caps the
+      size of a palm on slender stems growing out of dark loam and moss, their undersides and gills glowing a soft
+      pale green-white as if lit from within, the dark earth between them, spread evenly in clusters with nothing
+      centred so the picture repeats. Soft glow, never neon, no bright cyan.
+  kr_rtstone:
+    dungeon: rot
+    refs: [pic/rt_stone]
+    tone: {luma: 90, saturation: 0.95}
+    mat: {base: stone, rules: [[mortar, {dark: 35}], [foliage, {green: true}]]}
+    what: >-
+      an old wall of wet grey stone seen straight on: rough layered slabs of dark grey stone, damp with a faint wet
+      sheen, thin trickles of water down the faces, cushions of green moss along the ledges, spread evenly with
+      nothing centred so the picture repeats. Muted cool greys and greens, no bricks, no carving.
+  kr_rtcomp:
+    dungeon: rot
+    refs: [pic/rt_comp, kr/kr_compost]
+    tone: {luma: 60, saturation: 0.78}
+    mat: {base: earth, rules: [[plaster, {light: 120}], [foliage, {green: true}]]}
+    what: >-
+      a compost floor seen straight from above: crumbly dark brown humus and rotting russet leaves, bits of straw,
+      a few small pale bones, a tiny skull and vertebrae half sunk in the soil, a few white mould threads, damp darker
+      patches, spread evenly with nothing centred so the picture repeats. Deep restrained earth colours.
+  kr_rtsacs:
+    dungeon: rot
+    refs: [pic/rt_sacs, pic/rt_view_hall]
+    tone: {luma: 110, saturation: 0.83}
+    mat: {base: polished_stone, rules: [[cloth, {dark: 70}]]}
+    what: >-
+      a wall of fungal spore sacs seen straight on: rounded translucent pale cream and yellowish membranes the size
+      of a head, packed against each other, clusters of small round spores seen softly through their skins, thin
+      white mycelium threads and webbing in the gaps between them, spread evenly with nothing centred so the picture
+      repeats. Soft muted cream and dull yellow, no veins of red, no eyes.
+  kr_rtroot:
+    dungeon: rot
+    refs: [pic/rt_view_rise, kr/kr_hwroot]
+    tone: {luma: 60, saturation: 0.61}
+    mat: {base: earth, rules: [[wood, {light: 70}], [plaster, {light: 130}]]}
+    what: >-
+      an earthen ceiling seen straight from below: dark brown packed loam with a dense mat of tangled roots crossing
+      it, thin and thick, brown and grey-brown, a few pale mycelium threads and small hanging root tips, spread evenly
+      with nothing centred so the picture repeats. Dim restrained browns.
+  kr_rttrim:
+    dungeon: rot
+    stack: 4
+    refs: [pic/rt_view_rise, kr/kr_hwtrim]
+    tone: {luma: 70, saturation: 0.67}
+    mat: {base: wood, rules: [[earth, {dark: 35}], [plaster, {light: 130}]]}
+    what: >-
+      four identical horizontal bands stacked one above the other, each band exactly one quarter of the canvas height
+      and running the whole width, so the picture repeats left to right and top to bottom: each band a thick matted
+      bundle of brown roots lying along its length, bound by a few white mycelium threads, a thin dark shadow line
+      between one band and the next. Seen straight on, even light.
+  kr_rtdoor:
+    dungeon: rot
+    kind: picture
+    refs: [pic/rt_view_hall, kr/kr_hwdoor]
+    tone: {luma: 75, saturation: 0.62}
+    mat: {base: wood, rules: [[earth, {dark: 35}], [plaster, {light: 130}]]}
+    what: >-
+      a closed door seen exactly straight on, the leaf filling the whole square: a leaf of thick brown roots woven
+      tightly together like wickerwork, pale mycelium threads in the weave, a few small pale caps growing at one
+      edge, a heavy frame of gnarled roots right at the canvas edges. No metal, no window, no light.
+  kr_rtgate:
+    dungeon: rot
+    kind: picture
+    art: [384, 320]
+    # Codex returns a square: resized whole to 6:5, as kr_grgate (a crop cuts the frame).
+    squeeze: true
+    refs: [kr/kr_rtdoor, pic/rt_view_hall]
+    tone: {luma: 70, saturation: 0.62}
+    mat: {base: wood, rules: [[earth, {dark: 35}], [plaster, {light: 130}]]}
+    what: >-
+      a closed double gate seen exactly straight on, the two leaves filling the whole frame (wider than tall, 6 to
+      5): each leaf of thick brown roots woven tightly like wickerwork, a vertical seam down the middle where the
+      roots knot together, shelf fungus and pale mycelium webbing across both leaves, a heavy frame of gnarled roots
+      right at the frame edges. No metal, no light.
+
+  # ------------------------------------------------------------------------------------------------ the flooded Glasshouse (wave 3)
+  kr_ghalga:
+    dungeon: glasshouse
+    refs: [kr/kr_ghtile, pic/gh_alga_view, pic/gh_alga_cistern]
+    tone: {luma: 110, saturation: 0.93}
+    mat: {base: painted, rules: [[mortar, {dark: 60}], [foliage, {green: true}]]}
+    what: >-
+      the same enamel wall tiles as the first reference, long under water: exactly a 4 by 4 grid of equal square
+      glazed tiles, grout lines through the middle, at the quarters and along the edges of the canvas so the grid
+      repeats, the glaze dulled by a soft film of green algae and grey-brown silt, thicker in drifts and along the
+      grout, a few tiles showing their pale glaze through. Muted natural greens, even diffuse light, no water, no
+      ripples, no light patterns, no caustics.
+
+  # ------------------------------------------------------------------------------------------------ lane P's structures
+  kr_hullpn:
+    dungeon: rime_alloy
+    # v2 (2026-12-05, G1 sheet of Firstleaf r1): v1's 2 x 2 rounded panels with broad bevelled frames drew as a grey
+    # grid of tiles on every deck wall; the views (first_v2, first_v3, first_v12) paint big smooth warm-cream slabs
+    # with thin staggered seams and moss in the seams.
+    refs: [pic/st_cream_v2, pic/st_cream_v3]
+    tone: {luma: 170, saturation: 1.0}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 90}], [foliage, {green: true}]]}
+    what: >-
+      the inner face of a colossal ship's hull wall seen straight on, as the references paint it: big smooth slabs of
+      pale warm-cream ceramic-metal laid like ashlar, exactly two courses of slabs, each course half the canvas tall,
+      with thin straight joints: one horizontal joint through the middle and one along the top and bottom edges, the
+      upper course's vertical joints at the left and right edges and the middle, the lower course's at the quarters,
+      so the slabs are staggered and the canvas repeats. Very faint soft vertical weathering streaks, a little pale
+      olive moss in a few joints, small chips. Flat and calm: no bevels, no rounded panel frames, no grid of squares,
+      no windows, no lights, no text.
+  kr_hullms:
+    dungeon: rime_alloy
+    # v2 (2026-12-05, G1 sheet of Firstleaf r1): v1's star-shaped ivy rosettes in every panel drew as a repeating
+    # wallpaper band along the walls' lower third; the views paint moss in soft drifts and damp streaks.
+    refs: [pic/st_moss_v2, pic/st_moss_v12, pic/st_cream_v2]
+    tone: {luma: 140, saturation: 1.0}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 80}], [foliage, {green: true}]]}
+    what: >-
+      the same pale warm-cream ashlar hull slabs as Reference 3, exactly two staggered courses with thin joints (one
+      horizontal joint through the middle and along the top and bottom edges, the upper course's vertical joints at
+      the edges and the middle, the lower course's at the quarters), weathered low on a garden wall: soft olive and
+      green moss in uneven drifts and damp darker streaks running down, thickest in the joints, covering about a third
+      of the canvas spread evenly over it, the cream showing everywhere between. Fine textures only: no ivy leaves,
+      no rosettes, no large clumps, no single eye-catching patch, so the canvas repeats without a visible pattern.
+  kr_hullrb:
+    dungeon: rime_alloy
+    refs: [pic/st_wall2, kr/kr_rahull]
+    tone: {luma: 155, saturation: 0.8}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 70}]]}
+    what: >-
+      a colossal hull rib seen straight on, repeating from top to bottom: a smooth rounded bone-white ceramic-metal
+      strut filling the whole canvas width, a recessed seam running down its middle, faint horizontal joint lines
+      at the quarters, soft vertical weathering streaks, a little lichen. No background, the strut is the whole
+      picture.
+  kr_hedgewl:
+    dungeon: decks
+    kind: cutout
+    strip: true
+    refs: [pic/st_hedge]
+    key_tone: {luma: 78, saturation: 0.85}
+    mat: {base: foliage, rules: [[earth, {dark: 35}]]}
+    what: >-
+      the side of a tall clipped garden hedge seen exactly straight on, repeating left to right: dense small dark
+      and mid green leaves clipped into a flat wall, filling the canvas from the bottom edge up to seven eighths of its
+      height, its top edge a soft irregular fringe of leaf sprigs; the leaves continue off both side edges. Above the
+      fringe the background is flat pure magenta.
+  kr_hedgebr:
+    dungeon: decks
+    kind: cutout
+    strip: true
+    refs: [pic/st_hedgebr, pic/st_hedge]
+    key_tone: {luma: 80, saturation: 0.85}
+    mat: {base: foliage, rules: [[wood, {dark: 70}]]}
+    what: >-
+      the side of a thin, half-dead clipped hedge seen exactly straight on, repeating left to right: sparse brown and
+      russet leaves on a lattice of grey-brown twigs, many small gaps right through it, filling the canvas from the
+      bottom edge up to seven eighths of its height with a ragged twiggy top edge; the twigs continue off both side
+      edges. The gaps and everything above the top edge are flat pure magenta.
+  kr_hedgetp:
+    dungeon: decks
+    refs: [pic/st_hedge]
+    tone: {luma: 80, saturation: 0.85}
+    mat: {base: foliage, rules: [[earth, {dark: 30}]]}
+    what: >-
+      the clipped flat top of a box hedge seen straight from above: dense small dark and mid green leaves, a few
+      sprigs sticking up, uneven clipping, a little shadow between sprigs, spread evenly with nothing centred.
+  kr_skybrk:
+    dungeon: rime_alloy
+    refs: [pic/st_wall2, kr/kr_ragrate]
+    tone: {luma: 60}
+    mat: {base: bright_metal, rules: [[iron, {dark: 35}]]}
+    what: >-
+      the torn back of an enormous sky panel seen straight on: a dark grey-brown ceramic honeycomb core of hexagonal
+      cells, some cells broken open showing black depth, frayed pale skin edges, frost in a few cells. Dark,
+      structural, no light, spread evenly with nothing centred.
+
+# Kore's own terrain layers (T0-8): painted here as organic 256 tiles, packed by art/tools/kr_terrain.py derive into
+# assets_source/engine/terrain_materials/<key>/ (the terrain cook's sources), rows in art/terrain/library_kore.yml.
+  # ------------------------------------------------------------------------------------------------ Sunworks (wave 4)
+  # Tones from LOOK.md section 5 (wall 150, calm 155, deck 115); refs cropped from board t07 (pics/sw_gold, sw_pane,
+  # sw_comb, sw_gril, sw_deck, sw_ring) and views d14_v2 (sw_hall, sw_door), d14_v3 (sw_frost), d13_v2 (sw_shut).
+  # kr_swpane (glass floor, laid at the map's 0.35) and kr_swseam (the glowing gold seam) are drawn (kr_tex.py panes,
+  # trims) from the finished kr_swgold. Saturation factors solved against the refs (art/tools/kr_satsolve.py); kr_swgold
+  # keeps 1 (solved 1.06: gold reads as metal, not yellow paint), kr_swgril 1, kr_swcalm 1 (solved 1.44 against the
+  # gold-lit hall; the calm wall stays calmer), kr_swfrst 1.3 (solved 1.6; the frost stays pale, its gold lines show).
+  kr_swgold:
+    dungeon: sunworks
+    refs: [pic/sw_gold, pic/sw_hall]
+    tone: {luma: 150}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 70}], [foliage, {green: true}]]}
+    what: >-
+      warm cream alloy wall panels seen straight on: exactly a 2 by 2 grid of four equal square panels, parted by thin
+      polished gold inlay lines that run the full width and the full height of the canvas through its middle and along
+      its edges, so the grid repeats when tiled; inside each panel one thinner gold line turning round a rounded
+      corner, as in Reference 1; hairline cracks, faint stains, a little green moss along a few of the gold lines.
+      The gold reads as polished metal. Even colour from panel to panel, nothing centred, no lights.
+  kr_swmirr:
+    dungeon: sunworks
+    refs: [pic/sw_pane, pic/sw_gold]
+    tone: {luma: 130, saturation: 0.91}
+    mat: {base: bright_metal, rules: [[patina, {warm: true}]]}
+    what: >-
+      a mirror wall seen straight on: exactly a 2 by 2 grid of square mirror plates with softly rounded corners, each
+      set in a polished brass frame with a small domed rivet at each corner, the frames meeting along the middle and
+      the canvas edges so the grid repeats; the mirror faces dull polished silver-grey metal with soft vertical
+      streaks of reflected warm and cool light, a little clouded and tarnished toward their frames. Nothing is
+      reflected in them: no scene, no trees, no sky, no figure.
+  kr_swcomb:
+    dungeon: sunworks
+    refs: [pic/sw_comb]
+    tone: {luma: 60, saturation: 0.85}
+    mat: {base: iron, rules: [[glowing, {light: 165}]]}
+    what: >-
+      the dark back of a sky panel seen straight on: a honeycomb of hexagonal cells framed by dark bronze and iron
+      struts with small round bolts where they meet, exactly four cells across, the struts running off all four edges
+      so the honeycomb repeats; the cells' backing dark smoky brown metal; along about one strut edge in four a thin
+      sharp slit of warm golden light leaks through from behind.
+  kr_swgril:
+    dungeon: sunworks
+    refs: [pic/sw_gril]
+    tone: {luma: 85}
+    mat: {base: iron, rules: [[mortar, {dark: 30}]]}
+    what: >-
+      a heat-blued steel grille plate seen straight on: exactly eight long horizontal slots with rounded ends stacked
+      evenly from top to bottom, one every eighth of the canvas height, each crossing the whole width but broken by
+      thin vertical bars at every quarter of the width; deep dark slots; the steel tempered in heat colours, blue,
+      violet and straw bronze mottled across it; the pattern meets the canvas edges so it repeats. No frame, no
+      rivets at the corners.
+  kr_swdeck:
+    dungeon: sunworks
+    refs: [pic/sw_deck]
+    tone: {luma: 115, saturation: 0.74}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 50}], [foliage, {green: true}]]}
+    what: >-
+      a perforated gantry floor plate seen straight from above: pale warm grey-cream alloy punched with round holes in
+      an exact square grid, exactly eight holes across and eight down, evenly spaced so the grid repeats, dark below
+      the holes, fine scuffs and foot-worn patches, a little green moss in two or three holes. No frame, no seams.
+  kr_swring:
+    dungeon: sunworks
+    stack: 4
+    refs: [pic/sw_ring]
+    tone: {luma: 120, saturation: 0.93}
+    mat: {base: patina, rules: [[iron, {dark: 45}]]}
+    what: >-
+      four identical horizontal trim bands stacked one above the other, each band exactly one quarter of the canvas
+      height and running the whole width, so the picture repeats left to right and top to bottom: each band a
+      polished brass orrery ring seen as a flat strap, a row of square gear teeth along its top edge, an engraved
+      scale of fine tick marks along its middle, a thin rolled lip along its bottom, worn bright, a little green
+      verdigris in the engraving, a thin dark gap between one band and the next.
+  kr_swshut:
+    dungeon: sunworks
+    refs: [pic/sw_shut, pic/sw_gold]
+    tone: {luma: 120, saturation: 0.93}
+    mat: {base: bright_metal, rules: [[patina, {warm: true}], [mortar, {dark: 45}]]}
+    what: >-
+      a closed shutter seen straight on: horizontal alloy slats stacked from top to bottom, exactly eight equal
+      slats, each a gently curved louvre with a lit upper edge and a shadowed lower lip, every slat running the whole
+      width so the picture repeats sideways and upward; warm grey-cream alloy with thin verdigris brass edges, faint
+      streaks. No frame, no posts.
+  kr_swdoor:
+    dungeon: sunworks
+    kind: picture
+    refs: [pic/sw_door, pic/sw_gold]
+    tone: {luma: 130, saturation: 0.86}
+    mat: {base: bright_metal, rules: [[patina, {dark: 140, sat: 0.45}], [mortar, {dark: 50}]]}
+    what: >-
+      a closed door seen exactly straight on, the leaf filling the whole square: a leaf of warm cream alloy with
+      polished gold inlay lines tracing a tall pointed arch and two curving branches inside it, as in Reference 1, a
+      round gold boss at its middle, a thick frame lined with gold right at the canvas edges. No window, no light,
+      no sky.
+  kr_swgate:
+    dungeon: sunworks
+    kind: picture
+    art: [384, 320]
+    squeeze: true
+    refs: [pic/sw_door, pic/sw_ring]
+    tone: {luma: 120, saturation: 0.79}
+    mat: {base: bright_metal, rules: [[patina, {dark: 140, sat: 0.45}], [mortar, {dark: 50}]]}
+    what: >-
+      a closed double gate seen exactly straight on, the two leaves filling the whole frame (wider than tall, 6 to
+      5): two leaves of warm cream alloy with polished gold inlay lines, a large round sun disc of polished gold with
+      short straight rays across the middle where the leaves meet, split by the seam down its centre, a heavy brass
+      frame with gear teeth along its top right at the frame edges. No window, no light, no sky.
+  kr_swcalm:
+    dungeon: sunworks
+    refs: [kr/kr_swgold, pic/sw_hall]
+    tone: {luma: 155}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 80}]]}
+    what: >-
+      plain warm cream alloy wall: one single large smooth panel filling the whole canvas, one fine polished gold
+      border line running exactly along all four canvas edges so the panels repeat when tiled, the faintest mottling
+      and one or two faint stains. Much quieter than Reference 1: no curves, no cracks across it, no moss.
+  kr_swfrst:
+    dungeon: sunworks
+    refs: [kr/kr_swgold, pic/sw_frost]
+    tone: {luma: 165, saturation: 1.3}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 70}], [plaster, {light: 180}]]}
+    what: >-
+      the same warm cream alloy wall panels with gold inlay lines as Reference 1, exactly a 2 by 2 grid of four equal
+      square panels parted by gold lines through the middle and along the edges, now under hoar frost: white feathery
+      frost crystals along the gold lines and panel rims, short icicles hanging from the horizontal lines, a thin pale
+      blue-white frost veil over the panel faces with the alloy and the gold showing through. Cold and pale, no
+      lights, no moss.
+
+grounds:
+  kr_clover:
+    dungeon: decks
+    refs: [pic/gr_lawn]
+    tone: {luma: 92, saturation: 0.75}
+    mat: {base: foliage, rules: [[earth, {dark: 40}]]}
+    what: >-
+      a clover lawn seen straight from above, as ground for a game terrain: dense small three-leaved clover in
+      muted natural greens with a few slightly bluer and yellower patches, short grass blades between, tiny dark
+      gaps of soil, a very few small white clover heads, spread evenly with nothing centred. Natural, restrained,
+      not saturated, no flowers in rows, no stones.
+  kr_flagstone:
+    dungeon: decks
+    refs: [pic/gr_parterre, kr/kr_rafloor]
+    tone: {luma: 128}
+    mat: {base: stone, rules: [[earth, {dark: 55}], [foliage, {green: true}]]}
+    what: >-
+      old pale flagstones seen straight from above, as ground for a game terrain: large squarish slabs of
+      bone-grey and cream stone, slightly uneven, laid in a loose grid with narrow joints holding moss, grass and
+      dark soil, worn smooth, some cracked corners, lichen spots. Soft natural colour, no puddles, no glare.
+  kr_stubble:
+    dungeon: decks
+    refs: [pic/gr_gold]
+    tone: {luma: 122, saturation: 0.75}
+    mat: {base: earth, rules: [[foliage, {green: true}]]}
+    what: >-
+      a harvested grain field's ground seen straight from above, as ground for a game terrain: short cut golden
+      stubble stalks in faint parallel rows over dry ochre earth, scattered fallen straw and chaff, a few dry weeds,
+      spread evenly with nothing centred. Warm restrained golds and ochres, not saturated.
+  kr_leaflitter:
+    dungeon: decks
+    refs: [pic/gr_ride]
+    tone: {luma: 88, saturation: 0.78}
+    mat: {base: earth, rules: [[foliage, {green: true}]]}
+    what: >-
+      a forest floor of fallen autumn leaves seen straight from above, as ground for a game terrain: maple leaves
+      in russet, rust-red, ochre and brown lying flat and overlapping, a few dark wet ones, small twigs and patches of
+      dark earth between, spread evenly with nothing centred. Restrained autumn colour, not neon.
+  # Wave 1 (2026-12-05): Firstleaf's west third (moss, frost), the orchards' petal carpet, the Rind's three grounds.
+  kr_moss:
+    dungeon: decks
+    refs: [pic/gr_moss]
+    tone: {luma: 78, saturation: 0.8}
+    mat: {base: foliage, rules: [[earth, {dark: 36}]]}
+    what: >-
+      a mossy ground seen straight from above, as ground for a game terrain: deep green cushion moss in soft
+      rounded mounds over dark soil, a few thin pale root threads and fallen twigs half sunk in it, small patches of
+      bare dark earth and a little short grass between, spread evenly with nothing centred. Cool natural greens, not
+      saturated, no flowers, no stones.
+  kr_frost:
+    dungeon: decks
+    refs: [pic/gr_frost]
+    tone: {luma: 190, saturation: 0.6}
+    mat: {base: earth, rules: [[foliage, {green: true}]]}
+    what: >-
+      frost-covered grass seen straight from above, as ground for a game terrain: short flattened grass blades and
+      clover stiff with thick white hoar frost, a thin crust of old snow in the hollows, a few blades showing pale
+      green and straw through the rime, spread evenly with nothing centred. Cold whites and pale blue-greys, soft,
+      no ice sheet, no glitter.
+  kr_petalfall:
+    dungeon: decks
+    refs: [pic/gr_petals]
+    tone: {luma: 112, saturation: 0.78}
+    mat: {base: foliage, rules: [[earth, {dark: 40}]]}
+    what: >-
+      orchard grass under fallen blossom seen straight from above, as ground for a game terrain: short soft grass in
+      muted greens strewn with fallen pale pink and white cherry petals, single petals and loose drifts, a few
+      browning ones, spread evenly with nothing centred. Restrained colour: the petals pale and dusty, never candy
+      pink; the grass shows through everywhere.
+  kr_rindice:
+    dungeon: rind
+    refs: [pic/ra_ice, pic/ice_d03, kr/kr_raice]
+    tone: {luma: 150, saturation: 0.7}
+    mat: {base: glass, rules: [[stone, {light: 205}]]}
+    what: >-
+      a SOLID frozen sheet of old glacier ice seen straight from above, as ground for a game terrain (round 2: the
+      first return painted open water with waves): matte pale blue-white ice, its top dulled by frost and wind, with
+      deep blue showing only in long branching cracks and a few dark blue patches where the surface is polished
+      clear; trapped white bubbles, a little dry snow in shallow scoops, spread evenly with nothing centred. It is
+      hard and flat like the attached ice walls laid down: NOT water, no waves, no ripples, no foam, no caustics, no
+      sparkle, no reflections.
+  kr_crust:
+    dungeon: rind
+    refs: [pic/rn_crust]
+    tone: {luma: 192, saturation: 0.55}
+    mat: {base: earth, rules: [[glass, {light: 225}]]}
+    what: >-
+      wind-carved snow crust seen straight from above, as ground for a game terrain: hard old snow scoured into low
+      ripples and small sastrugi ridges, all lying the same way, with thin glazed ice on their windward faces and
+      shallow blue-grey shadows in the scoops, spread evenly with nothing centred. Cool whites and pale blue-greys,
+      soft, no glitter.
+  kr_hullplate:
+    dungeon: rind
+    refs: [pic/rn_plate, pic/rn_track, kr/kr_rahull]
+    tone: {luma: 150}
+    mat: {base: bright_metal, rules: [[mortar, {dark: 70}], [glass, {light: 215}]]}
+    what: >-
+      bare outer hull plating of an ancient ship seen straight from above, as ground for a game terrain: large
+      squarish bone-white ceramic-metal plates on a wide regular grid (four plates a tile), their seams packed with
+      old ice, the surface weathered and pitted, faint scuffs and pale frost stains, a few small round bolt caps at
+      the plate corners. Cream and bone-grey, restrained; it is laid in two shades (pale plate, darker heated track).
+  # Wave 2 (2026-12-05): Lastleaf's two Kore-only grounds, ready before wave 3 (inventory B).
+  kr_furrow:
+    dungeon: decks
+    refs: [pic/gr_furrow, kr/kr_stubble]
+    tone: {luma: 80, saturation: 0.8}
+    mat: {base: earth, rules: [[foliage, {green: true}]]}
+    what: >-
+      ploughed earth seen straight from above, as ground for a game terrain: exactly four straight parallel ridges
+      and furrows running left to right across the canvas, evenly spaced so they repeat top to bottom, the ridges
+      of turned dark brown loam with soft clods and crumbs, the furrows a little darker and damper, scattered short
+      golden straw and stubble pressed into the soil, a few small stones, spread evenly with nothing centred. Warm
+      restrained browns, not saturated, no puddles, no plants growing.
+  kr_compost:
+    dungeon: decks
+    refs: [pic/gr_compost, kr/kr_leaflitter]
+    tone: {luma: 62, saturation: 0.8}
+    mat: {base: earth, rules: [[foliage, {green: true}]]}
+    what: >-
+      rich dark compost ground seen straight from above, as ground for a game terrain: crumbly near-black and umber
+      humus mixed with rotting leaves in russet and brown, bits of straw, small twigs and husks, a few pale threads of
+      mould, damp darker patches, spread evenly with nothing centred. Deep restrained earth colours, no steam, no
+      puddles, no mushrooms, no bones.

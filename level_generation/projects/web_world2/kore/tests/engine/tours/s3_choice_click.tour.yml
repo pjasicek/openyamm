@@ -1,0 +1,45 @@
+# S-3 proof (anything drawn, and clicks): a menu input tour on New Sorpigal at 1600 by 900, run with the "before" and
+# the "after" binary. Console Lua opens a box of five rows (event 64991) and one of eight (64990: the seven Cradle
+# seeds and a way out); the test mount's kore_engine_probe.lua registers both events, so a clicked row's step puts its
+# number in the status line (run with -- --extra-mount output/kore/E/engine_mount, which needs S-5). Captures: the
+# five-row box (must not change), the eight-row box, the pointer over row seven, the status line after clicks on rows
+# six, seven and eight, and a house screen (the Temple, event 3: must not change).
+#   menu_tour.sh <label> <binary> mm6 oute3.odm s3_choice_click ROW6Y=<y> ROW7Y=<y> ROW8Y=<y> ROWX=<x>
+output_dir: "@OUT@"
+exit: true
+steps:
+  - wait: 2.0
+  - console: render hud on
+  - wait: 0.5
+  - console: "lua evt.AskChoiceWithAnswerSteps(64991, 9, 'Which way?', {{Answer='North', Step=1}, {Answer='South', Step=2}, {Answer='East', Step=3}, {Answer='West', Step=4}, {Answer='Stay', Step=5}})"
+  - wait: 1.0
+  - pointer_move: [800, 300]
+  - wait: 0.3
+  - capture: choice5
+  - key: Escape
+  - wait: 0.8
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'A Cradle. Plant a seed and a tree grows here for good. Which seed?', {{Answer='Ironwood nut: +5 Might', Step=1}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=3}, {Answer='Skyseed: +5 Intellect', Step=4}, {Answer='Hearthroot: +5 Endurance', Step=5}, {Answer='Glimmerbean: +5 Personality', Step=6}, {Answer='Steadfern: +5 Accuracy', Step=7}, {Answer='Leave it', Step=8}})"
+  - wait: 1.0
+  - capture: choice8
+  - pointer_move: [@ROWX@, @ROW7Y@]
+  - wait: 0.5
+  - capture: hover7
+  - click: [@ROWX@, @ROW7Y@]
+  - wait: 0.8
+  - capture: clicked7
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'A Cradle. Plant a seed and a tree grows here for good. Which seed?', {{Answer='Ironwood nut: +5 Might', Step=1}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=3}, {Answer='Skyseed: +5 Intellect', Step=4}, {Answer='Hearthroot: +5 Endurance', Step=5}, {Answer='Glimmerbean: +5 Personality', Step=6}, {Answer='Steadfern: +5 Accuracy', Step=7}, {Answer='Leave it', Step=8}})"
+  - wait: 1.0
+  - click: [@ROWX@, @ROW6Y@]
+  - wait: 0.8
+  - capture: clicked6
+  - console: "lua evt.AskChoiceWithAnswerSteps(64990, 9, 'A Cradle. Plant a seed and a tree grows here for good. Which seed?', {{Answer='Ironwood nut: +5 Might', Step=1}, {Answer='Quickpod: +5 Speed', Step=2}, {Answer='Clover seed: +5 Luck', Step=3}, {Answer='Skyseed: +5 Intellect', Step=4}, {Answer='Hearthroot: +5 Endurance', Step=5}, {Answer='Glimmerbean: +5 Personality', Step=6}, {Answer='Steadfern: +5 Accuracy', Step=7}, {Answer='Leave it', Step=8}})"
+  - wait: 1.0
+  - click: [@ROWX@, @ROW8Y@]
+  - wait: 0.8
+  - capture: clicked8
+  - pointer_move: [800, 300]
+  - console: "event 3"
+  - wait: 2.5
+  - capture: house
+  - key: Escape
+  - wait: 1.0

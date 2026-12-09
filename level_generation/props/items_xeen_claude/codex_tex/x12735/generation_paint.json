@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit image 1 (paint_mask_guide.png) in place. Lock its alpha pixel for pixel, including holes, positions, proportions and empty cells. 1536x2048 transparent atlas, three equal columns, four equal rows. Do not rearrange or redraw geometry. Rows 1-2 are the five painted orthographic model views FRONT BACK LEFT / RIGHT TOP empty. Paint only the grey surfaces: Ashen Mantle, charcoal-brown folded cloth with scorched ragged edges, bronze embroidery, a clasp with fiery orange gemstone and dark tassels. Use image 2 design_reference.png for facets engravings scrollwork inner swirls and fine material texture; image 3 icon_x8.png for colours only (ignore magenta). Follow the actual clasp and accessory locations on the model. Unlit albedo, no lighting, cast shadows, ambient occlusion, hot highlights, reflections, halos or sparkles. Rows 3-4 are the exact corresponding material ID segmentation for the five views above, same pixel coordinates offset by 1024 down. Fill every cloth, cord, tassel thread or hair pure blue #0000FF, metal including bronze embroidery clasp rim and tassel ferrules pure red #FF0000, gemstone pure black #000000, any actual leather or fur pure green #00FF00. All opaque interior pixels in mask region are one of those four exact RGB colours: flat solid areas, no shading, texture, outlines or antialiased colour blends. Preserve every opening as transparency. Leave column 3 in rows 2 and 4 transparent. No text, grid, outlines, ground or background. Correction: the lower half needs clean isolated cutouts on entirely clear alpha like the upper half. Absolutely no blue speckling or coloured background between the cutouts. Use solid uniform blue across adjoining cloth folds, no black crease lines; black belongs only to gem centres. Make the mask cord blue.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "963707f9f87ae97216f07195cd7e5198a8b34ed07a7b3515fedb8ec8e2a94feb"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "ed2964f13c55df1cd22f30529ba93deefc5b0ce82e90091d11b871f720ad2937"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "1539781079090aee7d1e6de09345b5d73bcfd97008f5ca0abb78912078d6b079"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2579e-d7d1-7e43-b45e-d1fd5836d174/exec-f9740c20-1c38-431c-b8bd-698eadeee556.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

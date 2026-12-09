@@ -1,0 +1,5 @@
+assets_source: the sources for 3.6
+
+The submodule commit "Sources for 3.6: MM6-MM8 decoration GLBs, the ice ground layer, MM7 hkm3elw surface maps".
+
+Changelog: none

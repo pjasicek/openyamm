@@ -1,0 +1,23 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as an alpha-locked texture sheet. The guide is the exact geometry and canvas. Use design_reference.png for the approved detail and icon_x8.png for colours only. Maintain original 1536x2048 transparent canvas, 3 columns x 4 rows of 512px square cells. Preserve each pixel silhouette, position, size, holes and orthographic view. Each pair of rows has front, back, left / right, overhead, empty. Top half: paint only the grey surfaces with unlit base colour of Amberbark Helmet, brown bark and leather, orange and gold autumn leaves, twisted bark antlers, golden amber brow jewel and leafy cheek guards. Match facets, engravings, scrollwork and swirls to reference. No lighting, cast shadows, AO, hot highlights, reflections, glow halo, sparkles, aura, ground, outlines or text. Bottom half: same five objects in exact guide locations, rendered as material segmentation IDs only. Every metal/gold/bronze detail solid pure #FF0000. Every leather strap, hide, padding or fur pure #00FF00. All cloth, lining cords and hair pure #0000FF. Gemstone, glass or enamel pure opaque #000000. All wood, bark, antlers, leaves and other matte nonmetal solids pure #FFFF00. Exact RGB only, no shading, texture, outlines, blended interior pixels. Transparent outside silhouettes; third cell rows 2 and 4 fully empty. Copy guide layout precisely; never redraw, enlarge, move or redesign.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "f107b971da807f6a16a32676ae3031427551ada81a55924bf250246196411170"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "134e8d7e082be50e2a33593dc82d75822d59d913ca013065f578c23e1fa3da75"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "73fccff5c043b2fb64be3c7df4553d541a0da111f1164a465f5150596c0ddddc"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a25796-c158-7792-b3e9-6c3e1e9d6de8/exec-4c59ddc7-0ef3-47a4-bf0d-2b1039b61943.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

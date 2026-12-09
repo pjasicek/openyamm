@@ -1,0 +1,18 @@
+format: 1
+start:
+  room: room:hall
+  at: [256, 800]
+  facing: s
+lights:
+  - {id: light:hall, room: room:hall, at: [768, 512], height: 420, radius: 1800, color: [255, 210, 160]}
+movers:
+  - {id: mover:gauge, room: room:hall, at: [1440, 928], size: [64, 64], bottom: 0, height: 64, travel: [0, 0, 200], speed: 400}
+  - id: mover:sweep
+    room: room:hall
+    at: [1000, 512]
+    size: [400, 32]
+    bottom: 0
+    height: 96
+    turn: {pivot: [1000, 512, 0], axis: z, spin: {degrees_per_second: 90, spin_up_seconds: 0, spin_down_seconds: 0, start_on: true}, bodies: push}
+water:
+  - {id: water:pool, outline: [[0, 0], [512, 0], [512, 512], [0, 512]], bottom: 0, top: 48, follows: mover:gauge}

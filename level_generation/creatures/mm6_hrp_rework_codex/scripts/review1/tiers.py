@@ -51,6 +51,14 @@ for path in map(Path,sys.argv[1:]):
                 g.set_image(index,png((255*rgb).round().clip(0,255).astype('u1')),mat['name']+'_ramp_preview')
                 doc['textures'].append({**tex,'source':index})
                 ref['index']=len(doc['textures'])-1
-        src=folder/f'{path.stem}-{tier+556}.glb'
-        g.save(src)
-        subprocess.run([sys.executable,Path(__file__).with_name('lod_split.py'),folder,src],check=True)
+        loc=folder/f'{path.stem}-{tier+556}'
+        loc.mkdir(exist_ok=True)
+        for lod in (2,3):
+            doc=g.doc
+            node=next(n for n in doc['nodes'] if 'mesh' in n and 'skin' in n)
+            node['mesh']=doc['meshes'][0]['extras']['openyamm_lods'][lod-1]
+            g.save(loc/f'lod{lod}.glb')
+        for lod in (0,1):
+            for original in (folder/f'signed-{tier+556}').glob(f'lod{lod}_*.png'):
+                dest=loc/original.name
+                if not dest.exists():dest.symlink_to(original)

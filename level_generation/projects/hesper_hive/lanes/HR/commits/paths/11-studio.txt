@@ -1,0 +1,12 @@
+openyamm-studio/core/IndoorBuild.cpp	hesper-hunks
+openyamm-studio/core/IndoorLowering.cpp	hesper-hunks
+openyamm-studio/core/IndoorLowering.h	hesper-hunks
+openyamm-studio/core/OutdoorBuild.cpp	hesper-hunks
+openyamm-studio/core/OutdoorBuildings.cpp	hesper-hunks
+openyamm-studio/core/OutdoorThings.cpp	hesper-hunks
+openyamm-studio/core/OutdoorThings.h	whole
+openyamm-studio/core/Project.cpp	whole
+openyamm-studio/core/Project.h	whole
+openyamm-studio/core/Service.cpp	whole
+openyamm-studio/schema/objects.schema.json	whole
+openyamm-studio/schema/rpc/contract/expected/tool_methods.json	whole

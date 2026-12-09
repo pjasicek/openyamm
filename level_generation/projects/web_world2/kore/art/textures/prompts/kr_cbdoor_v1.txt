@@ -1,0 +1,11 @@
+Asset: a flat single-picture surface texture for Kore, a world of a first-person fantasy RPG in the lineage of Might and Magic VI-VIII, in its
+high-resolution hand-painted art.
+The reference images show this set's material as the art direction painted it: the Comb, a giant wild bee hive grown over an Ancient machine for a thousand years: golden beeswax in hexagonal cells, capped cells glowing amber from within with dim curled shapes inside, dark red-brown propolis built up like rough arch stone with threads of honey running down it, worn smooth wax floors, a few bone-white ceramic-metal frame bars showing through the wax with a single small cyan light; warm deep amber and honey gold, rich but natural colour, never neon.
+Paint it as the same artists would for the game: matte gouache and oil, a hand-painted animation background's
+clean values and soft confident brushwork, slightly stylised realism, the same palette, saturation and contrast as
+the references, one texel about one centimetre. Restrained natural colour, at most one small accent. Flat
+orthographic front view, even diffuse light, no perspective, no vignette, no baked highlights, glare, reflections
+or cast shadows. NOT a photograph, NOT a glossy 3D render, NOT anime, no candy or pastel colour, no neon, no
+glitter or sparkles, no text, no lettering, no numbers, no logos, no watermark or signature.
+Composition: full bleed, the subject fills the whole 1024x1024 (square) canvas edge to edge. a closed door of wax over a frame seen exactly straight on, the leaf filling the whole square: a leaf of thick golden beeswax in shallow hexagonal relief, a bone-white ceramic-metal frame showing at all four canvas edges and as one cross brace under the wax, honey drips from the top bar. No light, no handle of metal.
+Every edge row and column is the material itself: no dark outline, frame line or vignette along the canvas edges.

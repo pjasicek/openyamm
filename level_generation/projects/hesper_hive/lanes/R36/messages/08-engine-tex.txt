@@ -1,0 +1,12 @@
+Engine model textures: the current cooks of five keys the MM6-MM8 decorations share with Xeen's mermaid and Hesper's fire props
+
+A texture key depends on the source image and how a model samples it, so identical images are stored once per folder,
+and a key used by models with different decisions takes the larger size and the higher-quality codec in every folder
+(tools/cook_models.py: "32 shared textures had differing decisions"). Xeen's mermaid statue (D-201, made from dec94's
+recipe) and Hesper's fire props share five keys with engine decorations, and the model cooks of 2026-11-27 (desktop)
+and of lane HR (Android) wrote them again: mm7_deco_dec94 (22eeacdb, f71d4d41, f92796dc), mm6_deco_candle, sconce1/2
+and their _free variants, chndlir0 and mm8_deco_lantern (15dc3fe2, with Hesper's crucible chimney), mm6_deco_logfire
+(ad1b4baf, with Hesper's fumarole, geyser vent, crashed pod and crucible chimney). cook_models.py --verify: 3198
+models and 12036 textures per profile, 0 problems.
+
+Changelog: none

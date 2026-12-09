@@ -1,0 +1,42 @@
+# Kore intended views for D06 Heartwood: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d06
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d06_v1_root_cellar
+  position:
+  - 1024
+  - -4096
+  - 0
+  yaw: 2.1817
+  pitch: 0.0698
+- name: d06_v2_hollow
+  position:
+  - 0
+  - -1280
+  - 1536
+  yaw: 1.5708
+  pitch: 0.7854
+- name: d06_v3_sap_cistern
+  position:
+  - -4096
+  - 0
+  - 3328
+  yaw: 3.1416
+  pitch: -0.1047
+- name: d06_v4_bough_hall
+  position:
+  - 2048
+  - 0
+  - 5632
+  yaw: 0.0000
+  pitch: 0.2443
+- name: d06_v5_crown
+  position:
+  - 8192
+  - 0
+  - 6144
+  yaw: 0.0000
+  pitch: 0.0000

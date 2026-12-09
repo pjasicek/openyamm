@@ -1,0 +1,3 @@
+core/compile/IndoorSourceGeometryCompiler.cpp	whole
+game/outdoor/OutdoorWorldRuntime.cpp	hesper-hunks
+game/outdoor/OutdoorWorldRuntime.h	hesper-hunks

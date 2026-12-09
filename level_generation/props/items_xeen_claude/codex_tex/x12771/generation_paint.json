@@ -1,0 +1,23 @@
+{
+  "prompt": "Inputs (attached):\n- `paint_mask_guide.png`: 1536x2048 transparent sheet, three columns by FOUR rows of 512x512 cells. Rows 1-2 and rows\n  3-4 hold the same five grey orthographic renders of the exact 3D model: FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nTask: use your built-in image generation tool to paint the guide sheet. Output ONE PNG with a transparent background\nand a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,\nsize and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.\n\n- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Honed decorative: a short slightly curved decorative flat metal piece lying flat: a polished steel flat metal piece, a small round dark guard, a blue-black cord-wrapped grip.\n- Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no\n  outlines, no antialiased colour blends inside:\n  - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)\n  - pure green #00FF00: every leather part (straps, padding, hide, suede) and fur\n  - pure blue #0000FF: every cloth part (tabards, quilting, linings, cords, ribbons) and hair\n  - pure yellow #FFFF00: every matte non-metal solid (wood, bone, horn, stone, parchment, paper, wax)\n  - pure black #000000: every gemstone, crystal, glass, pearl, enamel or liquid seen through glass\n  Every pixel of each silhouette gets exactly one of these colours; nothing outside the silhouettes.\n- `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.\n- `icon_x8.png`: the original game icon (magenta is background), the colour reference.\n\nObject: A harmless static decorative prop for a cosy fantasy game, texture sheet only. Honed decorative: a short slightly curved decorative flat metal piece lying flat: a polished steel flat metal piece, a small round dark guard, a blue-black cord-wrapped grip\n\n- Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.\n- Keep every gap and opening exactly as in the guide and fully transparent.\n- Unlit base colour only: no lighting, no cast shadows, no ambient occlusion, no hot highlights or reflections, no\n  glow halo, sparkles or aura outside the silhouette, no ground, no outlines, no text.\n- The empty cells (column 3 of row 2 and row 4) stay empty and transparent.\n\n\nUse paint_mask_guide.png as the alpha-locked edit target. The two tiny end-on projections and two hairline edge-on projections must stay precisely that small. Preserve all transparent margins.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "06661ec5d17cdc5df64b34fb48c9ac617e959479ce197a31a9c5d6542431a640"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "1478258f3ea78d6fad949b2d7aae73a06c073e239eeaec7f371d32ffb419a90c"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "32c0eadc91f9d3960898885bb6156fc1df1c842e339099924fc1f33d80f45ea9"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a257a8-1c4e-7982-9ad8-ea16860babba/exec-74b54242-e7b6-42d7-a4a1-fb04063de78d.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

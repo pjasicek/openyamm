@@ -1,0 +1,1050 @@
+format: 0
+grid: 512
+notes: "Written by testfield/gen.py (lane P). Cells [x, y], x east, y south."
+heights:
+  bands:
+    - band: band:behind
+      polygon: [[0, 0], [11, 0], [11, 96], [0, 96]]
+    - band: band:terrace
+      polygon: [[11, 24], [19, 24], [19, 40], [11, 40]]
+    - band: band:field
+      polygon: [[0, 0], [96, 0], [96, 96], [0, 96]]
+points:
+  - {id: entrance:start, at: [16, 32], facing: e}
+structures:
+  - id: thing:hull_w1
+    kind: model
+    at: [12.133, 17]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_ns.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_w2
+    kind: model
+    at: [12.133, 23]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_ns.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_w3
+    kind: model
+    at: [12.133, 29]
+    turn: -90
+    raise: -2304
+    from: {glb: ../out/kr_hull_wall_ns.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_w4
+    kind: model
+    at: [12.133, 35]
+    turn: -90
+    raise: -2304
+    from: {glb: ../out/kr_hull_wall_ns.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_w5
+    kind: model
+    at: [12.133, 41]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_ns.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_w6
+    kind: model
+    at: [12.133, 47]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_ns.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hedge_1
+    kind: model
+    at: [28.5, 14]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_2
+    kind: model
+    at: [29.5, 14]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_3
+    kind: model
+    at: [30.5, 14]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_4
+    kind: model
+    at: [31.5, 14]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_5
+    kind: model
+    at: [28, 16.5]
+    turn: 90
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall_ns.glb}
+    title: A hedge
+  - id: thing:hedge_6
+    kind: model
+    at: [28, 17.5]
+    turn: 90
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall_ns.glb}
+    title: A hedge
+  - id: thing:hedge_7
+    kind: model
+    at: [32.5, 16]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_8
+    kind: model
+    at: [33.5, 16]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_9
+    kind: model
+    at: [34, 16.5]
+    turn: 90
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall_ns.glb}
+    title: A hedge
+  - id: thing:hedge_10
+    kind: model
+    at: [34, 17.5]
+    turn: 90
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall_ns.glb}
+    title: A hedge
+  - id: thing:hedge_11
+    kind: model
+    at: [30.5, 20]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_12
+    kind: model
+    at: [31.5, 20]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall.glb}
+    title: A hedge
+  - id: thing:hedge_thin_1
+    kind: model
+    at: [32.5, 20]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall_thin.glb}
+    title: A thin hedge
+    destructible: {hp: 120, material: wood, thin: true}
+  - id: thing:hedge_thin_2
+    kind: model
+    at: [33.5, 20]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_hedge_wall_thin.glb}
+    title: A thin hedge
+    destructible: {hp: 120, material: wood, thin: true}
+  - id: thing:lm_fall_panel
+    kind: model
+    at: [44, 44]
+    turn: 0
+    raise: 6569
+    from: {glb: ../out/kr_fall_panel.glb}
+    title: The broken sky
+  - id: thing:lm_glasshouse_l
+    kind: model
+    at: [20, 6.555]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_glasshouse_l.glb}
+    title: The Glasshouse
+  - id: thing:lm_glasshouse_l_glass
+    kind: model
+    at: [20, 6.5]
+    turn: 0
+    raise: 256
+    from: {glb: ../out/kr_glasshouse_l_glass.glb}
+    title: The Glasshouse
+    translucent: true
+  - id: thing:lm_glasshouse_s
+    kind: model
+    at: [33, 6.555]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_glasshouse_s.glb}
+    title: A glasshouse
+  - id: thing:lm_glasshouse_s_glass
+    kind: model
+    at: [33, 6.5]
+    turn: 0
+    raise: 256
+    from: {glb: ../out/kr_glasshouse_s_glass.glb}
+    title: A glasshouse
+    translucent: true
+  - id: thing:lm_glasshouse_s_pane1
+    kind: model
+    at: [34.494, 9]
+    turn: -90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane2
+    kind: model
+    at: [34.494, 8]
+    turn: -90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane3
+    kind: model
+    at: [34.494, 7]
+    turn: -90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane4
+    kind: model
+    at: [34.494, 6]
+    turn: -90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane5
+    kind: model
+    at: [34.494, 5]
+    turn: -90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane6
+    kind: model
+    at: [34.494, 4]
+    turn: -90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane7
+    kind: model
+    at: [31.506, 8]
+    turn: 90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane8
+    kind: model
+    at: [31.506, 6]
+    turn: 90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_glasshouse_s_pane9
+    kind: model
+    at: [31.506, 4]
+    turn: 90
+    raise: 276
+    from: {glb: ../out/kr_glasshouse_pane.glb}
+    title: A glasshouse pane
+    translucent: true
+    destructible: {hp: 30, material: glass, thin: true}
+  - id: thing:lm_halt
+    kind: model
+    at: [40.5, 6.781]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_halt.glb}
+    title: A monorail halt
+  - id: thing:lm_ice_block
+    kind: model
+    at: [44.011, 6.49]
+    turn: 0
+    raise: -32
+    from: {glb: ../out/kr_ice_block.glb}
+    title: An ice block
+    translucent: true
+    destructible: {hp: 150, material: glass, thin: false}
+  - id: thing:lm_lift_door_frame
+    kind: model
+    at: [47.5, 6.781]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_lift_door_frame.glb}
+    title: The lift door
+  - id: thing:lm_first_tree
+    kind: model
+    at: [77.896, 15.443]
+    turn: 0
+    raise: -437
+    from: {glb: ../out/kr_first_tree_trunk.glb}
+    textures: {kr_ftbark: kr_hwbark}
+    title: The First Tree
+  - id: thing:lm_first_tree_crown
+    kind: model
+    at: [78.343, 16.271]
+    turn: 0
+    raise: 3200
+    from: {glb: ../out/kr_first_tree_crown.glb}
+    textures: {kr_ftbark: kr_hwbark, kr_ftleaf: kr_hedgetp}
+    title: The First Tree
+    ethereal: true
+  - id: thing:lm_apiary_spire_1
+    kind: model
+    at: [70, 40]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_apiary_spire.glb}
+    textures: {kr_cbspir: kr_cbcell}
+    title: A comb spire
+  - id: thing:lm_apiary_spire_1_cap1
+    kind: model
+    at: [70.619, 41.073]
+    turn: -30
+    raise: 200
+    from: {glb: ../out/kr_wax_cap.glb}
+    title: A wax cap
+    destructible: {hp: 80, material: wood, thin: false}
+  - id: thing:lm_apiary_spire_1_cap2
+    kind: model
+    at: [69.381, 41.073]
+    turn: 30
+    raise: 200
+    from: {glb: ../out/kr_wax_cap.glb}
+    title: A wax cap
+    destructible: {hp: 80, material: wood, thin: false}
+  - id: thing:lm_apiary_spire_2
+    kind: model
+    at: [73.5, 41.658]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_apiary_spire_door.glb}
+    textures: {kr_cbspir: kr_cbcell}
+    title: The Apiary
+  - id: thing:lm_apiary_spire_2_cap1
+    kind: model
+    at: [74.27, 42.834]
+    turn: -30
+    raise: 200
+    from: {glb: ../out/kr_wax_cap.glb}
+    title: A wax cap
+    destructible: {hp: 80, material: wood, thin: false}
+  - id: thing:lm_apiary_spire_2_cap2
+    kind: model
+    at: [72.73, 42.834]
+    turn: 30
+    raise: 200
+    from: {glb: ../out/kr_wax_cap.glb}
+    title: A wax cap
+    destructible: {hp: 80, material: wood, thin: false}
+  - id: thing:lm_apiary_spire_3
+    kind: model
+    at: [77, 40]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_apiary_spire.glb}
+    textures: {kr_cbspir: kr_cbcell}
+    title: A comb spire
+  - id: thing:lm_apiary_spire_3_cap1
+    kind: model
+    at: [77.619, 41.073]
+    turn: -30
+    raise: 200
+    from: {glb: ../out/kr_wax_cap.glb}
+    title: A wax cap
+    destructible: {hp: 80, material: wood, thin: false}
+  - id: thing:lm_apiary_spire_3_cap2
+    kind: model
+    at: [76.381, 41.073]
+    turn: 30
+    raise: 200
+    from: {glb: ../out/kr_wax_cap.glb}
+    title: A wax cap
+    destructible: {hp: 80, material: wood, thin: false}
+  - id: thing:lm_aviary_dome
+    kind: model
+    at: [88, 42.1]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_aviary_dome.glb}
+    title: The Aviary
+  - id: thing:lm_aviary_dome_glass
+    kind: model
+    at: [88, 42]
+    turn: 0
+    raise: 384
+    from: {glb: ../out/kr_aviary_dome_glass.glb}
+    title: The Aviary
+    translucent: true
+  - id: thing:hull_n1
+    kind: model
+    at: [67, 57.367]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_n2
+    kind: model
+    at: [73, 57.367]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_aqueduct.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:lm_aqueduct
+    kind: model
+    at: [71, 56.18]
+    turn: 180
+    raise: -384
+    from: {glb: ../out/kr_aqueduct.glb}
+    title: The aqueduct
+  - id: thing:lm_aqueduct_pier
+    kind: model
+    at: [68.125, 56.109]
+    turn: 180
+    raise: -384
+    from: {glb: ../out/kr_aqueduct_pier.glb}
+    title: A cracked aqueduct pier
+    destructible: {hp: 400, material: stone, thin: false}
+  - id: thing:lm_aqueduct_fallen
+    kind: model
+    at: [68.039, 53.582]
+    turn: 180
+    raise: -384
+    from: {glb: ../out/kr_aqueduct_fallen.glb}
+    title: The fallen arch
+    hidden: true
+  - id: thing:hull_n3
+    kind: model
+    at: [79, 57.367]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_n4
+    kind: model
+    at: [85, 57.367]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:lock_wall_n_e1
+    kind: model
+    at: [94.242, 60.5]
+    turn: 90
+    raise: -512
+    from: {glb: ../out/kr_lock_wall.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The Season Lock wall
+  - id: thing:lock_wall_n_e2
+    kind: model
+    at: [94.242, 66.25]
+    turn: 90
+    raise: -512
+    from: {glb: ../out/kr_lock_wall_c5h.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The Season Lock wall
+  - id: thing:lock_wall_s_e1
+    kind: model
+    at: [94.242, 78]
+    turn: 90
+    raise: -512
+    from: {glb: ../out/kr_lock_wall.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The Season Lock wall
+  - id: thing:lock_wall_s_e2
+    kind: model
+    at: [94.242, 84]
+    turn: 90
+    raise: -512
+    from: {glb: ../out/kr_lock_wall.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The Season Lock wall
+  - id: thing:lock_wall_s_e3
+    kind: model
+    at: [94.242, 90]
+    turn: 90
+    raise: -512
+    from: {glb: ../out/kr_lock_wall.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The Season Lock wall
+  - id: thing:lock_wall_s_e4
+    kind: model
+    at: [94.242, 93.5]
+    turn: 90
+    raise: -512
+    from: {glb: ../out/kr_lock_wall_c1.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The Season Lock wall
+  - id: thing:lm_lock_gate
+    kind: model
+    at: [93.891, 72]
+    turn: 90
+    raise: -512
+    from: {glb: ../out/kr_lock_gate.glb}
+    textures: {kr_ragate: kr_rahatch}
+    title: The Season Lock
+  - id: thing:lm_lock_gate_door
+    kind: model
+    at: [93.812, 72]
+    turn: 90
+    raise: -32
+    from: {glb: ../out/kr_lock_gate_door.glb}
+    textures: {kr_lockgt: kr_ghgate}
+    title: The Season Lock
+    effects:
+      - text: The Season Lock is shut.
+  - id: thing:terrace_rail_1
+    kind: model
+    at: [19, 25.438]
+    turn: 90
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l1536_ns.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_2
+    kind: model
+    at: [19, 28.438]
+    turn: 90
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l1536_ns.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_3
+    kind: model
+    at: [19, 31.438]
+    turn: 90
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l1536_ns.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_4
+    kind: model
+    at: [19, 34.438]
+    turn: 90
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l1536_ns.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_5
+    kind: model
+    at: [19, 37.438]
+    turn: 90
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l1536_ns.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_6
+    kind: model
+    at: [19, 39.438]
+    turn: 90
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l512_ns.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_post1
+    kind: model
+    at: [19, 40]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_post.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_n_1
+    kind: model
+    at: [14.641, 24.062]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l1536.glb}
+    title: The Arrival Terrace
+  - id: thing:terrace_rail_n_2
+    kind: model
+    at: [17.516, 24.062]
+    turn: 0
+    raise: -64
+    from: {glb: ../out/kr_terrace_rail_l1408.glb}
+    title: The Arrival Terrace
+  - id: thing:hull_w_rib1
+    kind: model
+    at: [12.746, 18]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_rib.glb}
+    title: The hull wall
+  - id: thing:hull_w_rib2
+    kind: model
+    at: [12.746, 26]
+    turn: -90
+    raise: -2304
+    from: {glb: ../out/kr_hull_wall_rib.glb}
+    title: The hull wall
+  - id: thing:hull_w_rib3
+    kind: model
+    at: [12.746, 34]
+    turn: -90
+    raise: -2304
+    from: {glb: ../out/kr_hull_wall_rib.glb}
+    title: The hull wall
+  - id: thing:hull_w_rib4
+    kind: model
+    at: [12.746, 42]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_rib.glb}
+    title: The hull wall
+  - id: thing:hull_s_rib1
+    kind: model
+    at: [68, 56.754]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_rib.glb}
+    title: The hull wall
+  - id: thing:hull_s_rib2
+    kind: model
+    at: [76, 56.754]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_rib.glb}
+    title: The hull wall
+  - id: thing:hull_s_rib3
+    kind: model
+    at: [84, 56.754]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_rib.glb}
+    title: The hull wall
+  - id: thing:hull_w_end_a
+    kind: model
+    at: [12.133, 14.016]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_end_r.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_w_end_b
+    kind: model
+    at: [12.133, 49.984]
+    turn: -90
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_end_l.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_s_end_a
+    kind: model
+    at: [64.016, 57.367]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_end_r.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: thing:hull_s_end_b
+    kind: model
+    at: [87.984, 57.367]
+    turn: 180
+    raise: -512
+    from: {glb: ../out/kr_hull_wall_end_l.glb}
+    textures: {kr_pivot: {invisible: true, texture: kr_hulltr, untouchable: true}}
+    title: The hull wall
+  - id: deco:cradle_1
+    kind: decoration
+    at: [24, 30]
+    decoration: kr_cradle_empty
+  - id: deco:cradle_2
+    kind: decoration
+    at: [27, 30]
+    decoration: kr_cradle_sapling
+  - id: deco:cradle_3
+    kind: decoration
+    at: [30, 30]
+    decoration: kr_cradle_young
+  - id: deco:cradle_4
+    kind: decoration
+    at: [33, 30]
+    decoration: kr_cradle_ripe_ironwood
+  - id: deco:cradle_5
+    kind: decoration
+    at: [36, 30]
+    decoration: kr_cradle_bare
+  - id: deco:cradle_6
+    kind: decoration
+    at: [39, 30]
+    decoration: kr_typebed_ripe
+  - id: deco:cradle_7
+    kind: decoration
+    at: [42, 30]
+    decoration: kr_typebed_empty
+  - id: deco:ripe_skyseed
+    kind: decoration
+    at: [24, 34]
+    decoration: kr_cradle_ripe_skyseed
+  - id: deco:ripe_pearl
+    kind: decoration
+    at: [27, 34]
+    decoration: kr_cradle_ripe_pearl
+  - id: deco:ripe_stonefruit
+    kind: decoration
+    at: [30, 34]
+    decoration: kr_cradle_ripe_stonefruit
+  - id: deco:ripe_aimgrain
+    kind: decoration
+    at: [33, 34]
+    decoration: kr_cradle_ripe_aimgrain
+  - id: deco:ripe_quickpod
+    kind: decoration
+    at: [36, 34]
+    decoration: kr_cradle_ripe_quickpod
+  - id: deco:ripe_clover
+    kind: decoration
+    at: [39, 34]
+    decoration: kr_cradle_ripe_clover
+  - id: deco:tag_wall
+    kind: decoration
+    at: [12.03, 34]
+    turn: -90
+    raise: 96
+    decoration: kr_fault_tag
+  - id: deco:tag_hedge
+    kind: decoration
+    at: [33, 21]
+    decoration: kr_fault_tag_stake160
+  - id: deco:tag_15
+    kind: decoration
+    at: [24.5, 25.26]
+    raise: 40
+    decoration: kr_fault_tag_15
+  - id: deco:tag_20
+    kind: decoration
+    at: [25.5, 25.26]
+    raise: 40
+    decoration: kr_fault_tag_20
+  - id: deco:tag_stake128
+    kind: decoration
+    at: [27, 25.5]
+    decoration: kr_fault_tag_stake128
+  - id: deco:cypress_1
+    kind: decoration
+    at: [29, 24]
+    decoration: kr_tree_cypress
+  - id: deco:broadleaf_1
+    kind: decoration
+    at: [40, 22]
+    decoration: kr_tree_broadleaf
+  - id: deco:cypress_2
+    kind: decoration
+    at: [30.5, 24]
+    decoration: kr_tree_cypress
+  - id: deco:broadleaf_2
+    kind: decoration
+    at: [43, 24]
+    decoration: kr_tree_broadleaf
+  - id: deco:cypress_3
+    kind: decoration
+    at: [32, 24]
+    decoration: kr_tree_cypress
+  - id: deco:broadleaf_3
+    kind: decoration
+    at: [46, 22]
+    decoration: kr_tree_broadleaf
+  - id: deco:cypress_4
+    kind: decoration
+    at: [33.5, 24]
+    decoration: kr_tree_cypress
+  - id: deco:broadleaf_4
+    kind: decoration
+    at: [49, 24]
+    decoration: kr_tree_broadleaf
+  - id: deco:cypress_5
+    kind: decoration
+    at: [35, 24]
+    decoration: kr_tree_cypress
+  - id: deco:broadleaf_5
+    kind: decoration
+    at: [52, 22]
+    decoration: kr_tree_broadleaf
+  - id: deco:snow_column
+    kind: decoration
+    at: [44, 44]
+    decoration: kr_snow_column
+  - id: deco:pylon_1
+    kind: decoration
+    at: [22, 46]
+    decoration: kr_rail_pylon
+  - id: deco:pylon_2
+    kind: decoration
+    at: [24, 46]
+    decoration: kr_rail_pylon
+  - id: deco:pylon_3
+    kind: decoration
+    at: [26, 46]
+    decoration: kr_rail_pylon
+  - id: deco:pylon_4
+    kind: decoration
+    at: [28, 46]
+    decoration: kr_rail_pylon
+  - id: deco:beam_1
+    kind: decoration
+    at: [23, 46]
+    raise: 768
+    decoration: kr_rail_beam
+  - id: deco:beam_2
+    kind: decoration
+    at: [25, 46]
+    raise: 768
+    decoration: kr_rail_beam
+  - id: deco:beam_3
+    kind: decoration
+    at: [27, 46]
+    raise: 768
+    decoration: kr_rail_beam
+  - id: deco:blister
+    kind: decoration
+    at: [22, 50.5]
+    decoration: kr_ice_blister
+  - id: deco:ice_case
+    kind: decoration
+    at: [25, 50.5]
+    decoration: kr_ice_case
+  - id: deco:ice_shelf
+    kind: decoration
+    at: [28, 50.5]
+    raise: 320
+    decoration: kr_ice_shelf
+  - id: deco:icicle_1
+    kind: decoration
+    at: [30, 50.5]
+    raise: 420
+    decoration: kr_icicle
+  - id: deco:icicle_2
+    kind: decoration
+    at: [30.6, 50.7]
+    raise: 470
+    decoration: kr_icicle
+  - id: deco:sapling_1
+    kind: decoration
+    at: [32, 46]
+    decoration: kr_tree_sapling
+  - id: deco:sapling_2
+    kind: decoration
+    at: [33.2, 47.2]
+    decoration: kr_tree_sapling
+  - id: deco:sapling_3
+    kind: decoration
+    at: [34.4, 46]
+    decoration: kr_tree_sapling
+  - id: deco:handcar
+    kind: decoration
+    at: [32.5, 51]
+    decoration: kr_handcar
+  - id: deco:beacon
+    kind: decoration
+    at: [35, 51]
+    decoration: kr_beacon_lamp
+  - id: deco:dew_basin
+    kind: decoration
+    at: [36.5, 52.5]
+    decoration: kr_dew_basin
+  - id: deco:fin
+    kind: decoration
+    at: [16, 52]
+    decoration: kr_radiator_fin
+  - id: deco:mast_1
+    kind: decoration
+    at: [20, 54]
+    decoration: kr_antenna_mast
+  - id: deco:mast_2
+    kind: decoration
+    at: [21.5, 55]
+    decoration: kr_antenna_mast_m
+  - id: deco:mast_3
+    kind: decoration
+    at: [23, 54.5]
+    decoration: kr_antenna_mast_s
+  - id: deco:typebed_plate
+    kind: decoration
+    at: [26, 54]
+    decoration: kr_typebed_plate
+  - id: deco:w1_kr_antenna_dish
+    kind: decoration
+    at: [57.5, 27.5]
+    decoration: kr_antenna_dish
+  - id: deco:w1_kr_gate_ring
+    kind: decoration
+    at: [54.5, 45]
+    decoration: kr_gate_ring
+  - id: deco:w1_kr_spill_arch
+    kind: decoration
+    at: [59.5, 45]
+    decoration: kr_spill_arch
+  - id: deco:w1_kr_radiator_fin_door
+    kind: decoration
+    at: [58, 57.5]
+    decoration: kr_radiator_fin_door
+  - id: deco:w1_kr_canister
+    kind: decoration
+    at: [12.5, 59]
+    decoration: kr_canister
+  - id: deco:w1_kr_canister_stock
+    kind: decoration
+    at: [14.1, 59]
+    decoration: kr_canister_stock
+  - id: deco:w1_kr_seed_canister
+    kind: decoration
+    at: [15.7, 59]
+    decoration: kr_seed_canister
+  - id: deco:w1_kr_scan_emitter
+    kind: decoration
+    at: [17.3, 59]
+    raise: 160
+    decoration: kr_scan_emitter
+  - id: deco:w1_kr_specimen_tube
+    kind: decoration
+    at: [18.9, 59]
+    decoration: kr_specimen_tube
+  - id: deco:w1_kr_specimen_tube_broken
+    kind: decoration
+    at: [20.5, 59]
+    decoration: kr_specimen_tube_broken
+  - id: deco:w1_kr_index_lamp
+    kind: decoration
+    at: [22.1, 59]
+    raise: 160
+    decoration: kr_index_lamp
+  - id: deco:w1_kr_index_console
+    kind: decoration
+    at: [23.7, 59]
+    decoration: kr_index_console
+  - id: deco:w1_kr_orchid_bank
+    kind: decoration
+    at: [25.3, 59]
+    decoration: kr_orchid_bank
+  - id: deco:w1_kr_planter_urn
+    kind: decoration
+    at: [26.9, 59]
+    decoration: kr_planter_urn
+  - id: deco:w1_kr_planter_urn_broken
+    kind: decoration
+    at: [28.5, 59]
+    decoration: kr_planter_urn_broken
+  - id: deco:w1_kr_hanging_basket
+    kind: decoration
+    at: [30.1, 59]
+    raise: 420
+    decoration: kr_hanging_basket
+  - id: deco:w1_kr_spray_valve
+    kind: decoration
+    at: [31.7, 59]
+    raise: 160
+    decoration: kr_spray_valve
+  - id: deco:w1_kr_signal_lamp
+    kind: decoration
+    at: [33.3, 59]
+    decoration: kr_signal_lamp
+  - id: deco:w1_kr_beacon_lamp_lit
+    kind: decoration
+    at: [34.9, 59]
+    decoration: kr_beacon_lamp_lit
+  - id: deco:w1_kr_door_lamp
+    kind: decoration
+    at: [36.5, 59]
+    raise: 300
+    decoration: kr_door_lamp
+  - id: deco:w1_kr_hung_hive
+    kind: decoration
+    at: [38.1, 59]
+    raise: 420
+    decoration: kr_hung_hive
+  - id: deco:w1_kr_hung_hive_fallen
+    kind: decoration
+    at: [39.7, 59]
+    decoration: kr_hung_hive_fallen
+  - id: deco:w2_kr_honey_tap
+    kind: decoration
+    at: [64.5, 90]
+    decoration: kr_honey_tap
+  - id: deco:w2_kr_sap_tap
+    kind: decoration
+    at: [66.9, 90]
+    decoration: kr_sap_tap
+  - id: deco:w2_kr_smoker
+    kind: decoration
+    at: [69.3, 90]
+    decoration: kr_smoker
+  - id: deco:w2_kr_wax_vat
+    kind: decoration
+    at: [71.7, 90]
+    decoration: kr_wax_vat
+  - id: deco:w2_kr_comb_chest
+    kind: decoration
+    at: [74.1, 90]
+    decoration: kr_comb_chest
+  - id: deco:w2_kr_coolant_coupling
+    kind: decoration
+    at: [76.5, 90]
+    decoration: kr_coolant_coupling
+  - id: deco:w2_kr_valve_cover
+    kind: decoration
+    at: [78.9, 90]
+    raise: 160
+    decoration: kr_valve_cover
+  - id: deco:w2_kr_cable_anchor
+    kind: decoration
+    at: [81.3, 90]
+    decoration: kr_cable_anchor
+  - id: deco:w2_kr_fungus_cap
+    kind: decoration
+    at: [83.7, 90]
+    raise: 200
+    decoration: kr_fungus_cap
+  - id: deco:w2_kr_impeller
+    kind: decoration
+    at: [86.1, 90]
+    decoration: kr_impeller
+  - id: deco:w2_petal_storm
+    kind: decoration
+    at: [70, 80]
+    decoration: kr_petal_storm
+  - id: deco:w2_blossom_1
+    kind: decoration
+    at: [65, 26]
+    decoration: kr_tree_blossom
+  - id: deco:w2_blossom_2
+    kind: decoration
+    at: [67.5, 28.5]
+    decoration: kr_tree_blossom
+  - id: deco:w2_blossom_3
+    kind: decoration
+    at: [65, 31]
+    decoration: kr_tree_blossom
+  - id: deco:w2_willow_1
+    kind: decoration
+    at: [71, 27]
+    decoration: kr_tree_willow
+  - id: deco:w2_willow_2
+    kind: decoration
+    at: [74, 31]
+    decoration: kr_tree_willow

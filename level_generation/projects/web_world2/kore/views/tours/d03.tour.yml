@@ -1,0 +1,35 @@
+# Kore intended views for D03 The Rimeworks: written by views/make_views.py, do not edit.
+# Copy these shots into the map's tour unchanged; they are the gate sheet's cameras (K-34).
+# position is the party's feet: the eye is 176 higher, at the view's camera height.
+output_dir: /home/pjasicek/github/OpenYAMM/output/kore/views/d03
+settle_seconds: 2.0
+exit: true
+shots:
+- name: d03_v1_fin_root
+  position:
+  - 1344
+  - 0
+  - 0
+  yaw: 0.0000
+  pitch: 0.0000
+- name: d03_v2_pump_hall
+  position:
+  - 6912
+  - 0
+  - 0
+  yaw: 0.2618
+  pitch: 0.1047
+- name: d03_v3_vane_stair
+  position:
+  - 7936
+  - 1920
+  - 0
+  yaw: 1.2566
+  pitch: 0.6981
+- name: d03_v4_fin_crown
+  position:
+  - 9984
+  - 3200
+  - 3072
+  yaw: 0.0000
+  pitch: 0.1047

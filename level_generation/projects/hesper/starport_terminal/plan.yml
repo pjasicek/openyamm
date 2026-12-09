@@ -1,0 +1,70 @@
+format: 0
+level: L2
+pitch: "Two terminal wings converge on the landing-gun feed. The baggage conveyors screen the long approach; the drone bay is a short exposed crossing."
+spaces:
+  - id: room:apron
+    name: Apron airlock
+    kind: room
+    floor: 0
+    clear_height: 384
+  - id: room:baggage
+    name: Baggage belt
+    kind: room
+    floor: 0
+    clear_height: 448
+  - id: room:concourse
+    name: Broken concourse
+    kind: room
+    floor: 0
+    clear_height: 768
+  - id: room:drone
+    name: Drone bay
+    kind: room
+    floor: 0
+    clear_height: 608
+  - id: room:feed
+    name: Capacitor well
+    kind: room
+    floor: 0
+    clear_height: 576
+  - id: room:gallery
+    name: Gun gallery
+    kind: room
+    floor: 0
+    clear_height: 800
+links:
+  - id: link:apron_concourse
+    from: room:apron
+    to: room:concourse
+    kind: door
+  - id: link:baggage_gallery
+    from: room:baggage
+    to: room:gallery
+    kind: open
+  - id: link:concourse_baggage
+    from: room:concourse
+    to: room:baggage
+    kind: open
+  - id: link:concourse_drone
+    from: room:concourse
+    to: room:drone
+    kind: open
+  - id: link:drone_gallery
+    from: room:drone
+    to: room:gallery
+    kind: open
+  - id: link:gallery_feed
+    from: room:gallery
+    to: room:feed
+    kind: open
+entrances:
+  - id: entrance:apron
+    space: room:apron
+    kind: both
+    neighbour: exit:hex_reach
+    facing: e
+goals:
+  - id: goal:gun_feed
+    space: room:feed
+    kind: use
+    what: Break the glowing capacitor bank to silence the two guns outside.
