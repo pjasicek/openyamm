@@ -1,0 +1,48 @@
+{
+  "count": 3,
+  "expected": 3,
+  "records": [
+    {
+      "target": "worlds-mm7--icons--7out02.bmp",
+      "world": "mm7",
+      "map": "7out02.odm",
+      "directory": "maps/mm7/7out02",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "outputs": {
+        "x2.png": "c0fb26d3ce9bf18e30f386ea2c83399c4d7b784ef4c684a5fee74fcb12c2c111",
+        "master.png": "c0fb26d3ce9bf18e30f386ea2c83399c4d7b784ef4c684a5fee74fcb12c2c111"
+      }
+    },
+    {
+      "target": "worlds-mm7--icons--7out06.bmp",
+      "world": "mm7",
+      "map": "7out06.odm",
+      "directory": "maps/mm7/7out06",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "outputs": {
+        "x2.png": "3d477b9aa28bac140b74983afe298add0d8fe85f960dead1feb458cfeb48fc89",
+        "master.png": "3d477b9aa28bac140b74983afe298add0d8fe85f960dead1feb458cfeb48fc89"
+      }
+    },
+    {
+      "target": "worlds-mm8--icons--out02.bmp",
+      "world": "mm8",
+      "map": "out02.odm",
+      "directory": "maps/mm8/out02",
+      "x2_size": [
+        1024,
+        1020
+      ],
+      "outputs": {
+        "x2.png": "1f18de8a23dbf1e13549fb5ce7635b6142f0efa1f1ee355c24e52f04cf94f832",
+        "master.png": "1f18de8a23dbf1e13549fb5ce7635b6142f0efa1f1ee355c24e52f04cf94f832"
+      }
+    }
+  ]
+}

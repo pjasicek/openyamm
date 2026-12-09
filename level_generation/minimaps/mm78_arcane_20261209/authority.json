@@ -1,0 +1,44 @@
+{
+  "schema": "openyamm-minimap-approach-approval-v1",
+  "instruction": "OK can you regenerate the minimaps for new sorpigal and free haven, with the 2 new guilds. then I need some way to integrate also them in mm7/mm8 - these ones we did not regenerate with our minimap workflow, we need to somehow fit them in without regeneration.",
+  "scope": {
+    "mm6": 0,
+    "mm7": 2,
+    "mm8": 1,
+    "total": 3
+  },
+  "approval": "The user asked for the new Arcane guilds on the MM7/MM8 minimaps without regenerating them (2026-12-09). The accepted full-strength anime-video v3 images stay; only the guild and its shadow are drawn over them.",
+  "review": "The overlay style was calibrated by drawing each town's own BModels over the native painting; the assistant checked every site at x2 pixels. No individual user review is claimed.",
+  "noise": null,
+  "recipe": {
+    "description": "Building overlay on the accepted native x2 minimap: per-map tone from the painted buildings of the guild kit, face-slope shading from the north-west, a capped cast shadow to the south-east on the ground only; 8x supersampled, box-reduced to x2, 0.6 px softening at the edits.",
+    "style": {
+      "light": [
+        -1.0,
+        1.0,
+        1.6
+      ],
+      "ambient": 0.55,
+      "diffuse": 0.75,
+      "shadow_reach": 2400,
+      "shadow_strength": 0.75,
+      "shadow_blur": 0.8,
+      "soften": 0.6,
+      "plinth_below_ground": {
+        "mm7": 0,
+        "mm8": 0
+      },
+      "reference_models": 12,
+      "building_contrast": 30,
+      "kit_textures": 3,
+      "calibration_models": 6,
+      "shadow_height_cap": 450
+    },
+    "script": "overlay.py"
+  },
+  "evidence": {
+    "level_generation/minimaps/mm78_arcane_20261209/exports.json": "eae8bacfcd8e4db3a1f1ec0fb75497dc4daaf9827e5a8fca6420341dc1199a95",
+    "level_generation/minimaps/mm78_arcane_20261209/validation.json": "459881a484c9355d5f7d9d11f974a6cd5e620856b90ca61e5d3f62fe71897f9e",
+    "level_generation/minimaps/mm78_arcane_20261209/visual_review.json": "876945a0733a44388ba5667e80b98ea89ffab8f7b53d7377e5ec96b7ba24a52f"
+  }
+}

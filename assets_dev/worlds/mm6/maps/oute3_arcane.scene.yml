@@ -1,0 +1,9 @@
+# Arcane guild overlay (level_generation/projects/arcane_guilds): New Sorpigal's Initiate Guild of the Arcane stands at
+# (-6330, -1007) with its door south. Tree 80 (6tree01) grew on the slope straight before that door and hid it from the
+# path below (user, 2026-12-09); it goes, its entity index stays (a nameless entry). The map bakes no decoration
+# shadows, so the lighting is unchanged.
+format_version: 1
+kind: outdoor_scene_overlay
+removals:
+  entities:
+    - {name: 6tree01, position: [-6584, -2088, 534]}

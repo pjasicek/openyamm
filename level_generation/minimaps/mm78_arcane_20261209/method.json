@@ -1,0 +1,7 @@
+{
+  "method": "accepted_native_esrgan_x2_plus_drawn_bmodel_overlay",
+  "acceptance": "user_requested_arcane_guild_overlay",
+  "acceptance_method": "user_requested_minimap_bmodel_overlay",
+  "approval": "The user asked for the new Arcane guilds on the MM7/MM8 minimaps without regenerating them (2026-12-09). The accepted full-strength anime-video v3 images stay; only the guild and its shadow are drawn over them.",
+  "review": "The overlay style was calibrated by drawing each town's own BModels over the native painting; the assistant checked every site at x2 pixels. No individual user review is claimed."
+}

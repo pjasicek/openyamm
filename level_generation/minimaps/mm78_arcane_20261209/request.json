@@ -1,0 +1,10 @@
+{
+  "instruction": "OK can you regenerate the minimaps for new sorpigal and free haven, with the 2 new guilds. then I need some way to integrate also them in mm7/mm8 - these ones we did not regenerate with our minimap workflow, we need to somehow fit them in without regeneration.",
+  "date": "2026-12-09",
+  "scope": {
+    "mm7": ["7out02 Harmondale", "7out06 the Bracada Desert"],
+    "mm8": ["out02 Ravenshore"]
+  },
+  "technique": "Draw the installed guild BModels top-down in the native painting's building style over the accepted x2 image (overlay.py, style.json)",
+  "runtime_installation": "The five minimap files only, as deploy_icons.py installs them (the global deployer refuses on unrelated runtime icon drift)"
+}

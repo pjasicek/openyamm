@@ -1,0 +1,591 @@
+{
+  "count": 15,
+  "expected": 15,
+  "records": [
+    {
+      "world": "mm6",
+      "map": "outa1.odm",
+      "name": "Sweet Water",
+      "target": "worlds-mm6--icons--outa1.bmp",
+      "directory": "maps/mm6/outa1",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "efce2a067465c243f2c61ac3097881d25f7d92bc7875cc0a2732aa7fb9278be3",
+        "master.png": "fa9fe597777749b8c785d7a1b634c0a2b7f5261e9b113ba336ff1b3db2c8d4d1",
+        "terrain_processed.png": "76160992eaa0d4bb33085467494ecb1cde8d28390a226e384b565642e919c35b",
+        "objects_processed.png": "fd78d2f4411e6af95d1452cf96c443c3373e29b22198d9f72bdf801ec8a54ae0",
+        "layers.ora": "8a841dd7bdd9e283db64d3dc721482d8bf3af1ca9d44a4e5bddc14e412eacf12",
+        "geometry.png": "00d6510810cc3f8c780986d6eb2c2b18fdd06f93d5e8cb7b6b79efdc5dc39406"
+      },
+      "sources_sha256": "4db73548cd2857b351a52927ebae8ece68a51419733f9859046f4f80404de3cd",
+      "capture_sha256": "93b75bc925fb1d8a36923c74b4de2b35a862015cf6108762ecaa04a46b486946",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 1488,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.9905303120613098,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outa2.odm",
+      "name": "Paradise Valley",
+      "target": "worlds-mm6--icons--outa2.bmp",
+      "directory": "maps/mm6/outa2",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "4ef0ab11ad3398fcfa302baa02b198193c9ba7171d9afdb87664dbcb59e0e60e",
+        "master.png": "75df0003e08bc07db1df5ae5ec8be5fe9cea0787a2c7ce53b5e74cca4836d436",
+        "terrain_processed.png": "b440538d096d20195c85089ce587858a94a2d538e7579789d8936a83389f9980",
+        "objects_processed.png": "2363b139d740ec20a36ca71175a3c4345f18946c8a1b4cee8ad293277a22e6f5",
+        "layers.ora": "06dbbebc5de08174e1d5a2ee731b6f6795f27924547c76a8e067bf4e5eeb48ec",
+        "geometry.png": "25296a54c774eb0faecd39a09f2e9759d85514bd856ae2dd129d317c57559cc8"
+      },
+      "sources_sha256": "2cb2054b4b96e3b0ecd0ee9f610f9646d070585db989f1c874444a89a2700630",
+      "capture_sha256": "2b10059126dc4e0b0743213ad840b6bc9b1c4f34f8b23fed3c923cb7b0ae9004",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 1738,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.9277359247207642,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outa3.odm",
+      "name": "Hermit's Isle",
+      "target": "worlds-mm6--icons--outa3.bmp",
+      "directory": "maps/mm6/outa3",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "89a342c440df6adb4aedb39fa11a45ac3a38d89e8a7eb2580ed8341ebe159652",
+        "master.png": "25ca50ecead1ae65ac419cabdf44e2cf8ba9e372a16662a22a8228c88c7cdcfc",
+        "terrain_processed.png": "933beab89895d85b8b0cb1aa00b7cc01d31a5e7e77ad50156bfef73a4b095e4e",
+        "objects_processed.png": "a5d71db3335d2457b9c51e4327cb20c2509c09438bd8eae4d9912bf9805af652",
+        "layers.ora": "bd4fce54aa683bf1bbc68e370f9c3c01ac21e3a9dba7d71c94c5cbecf92318f7",
+        "geometry.png": "cb17bbd37502dc6fd0bc915bc2e2d47b855aafae1a47c25c80d416a525ee97cb"
+      },
+      "sources_sha256": "3b46c221d8428875237597e046b0ffd25902ed4354157ef1bbec75ddbb073b78",
+      "capture_sha256": "fb9c0201983f0b7e672a9f39d80f76be87385b73879c6f4d65a8d785e6eff228",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 397,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.5995641946792603,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outb1.odm",
+      "name": "Kriegspire",
+      "target": "worlds-mm6--icons--outb1.bmp",
+      "directory": "maps/mm6/outb1",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "28ead99820cdf5c9d0b4491e968e04b9965d851115f4d184379cc5c36e7e59b9",
+        "master.png": "3e6b473c897dba9389816b82d2e6d5336f6f6965b45b3e250f9d21ade1e69445",
+        "terrain_processed.png": "268b05a2280a451fc7aa7a93c32158763c4a823ffbc73dd488a95b2abb83be2c",
+        "objects_processed.png": "cd92d74e3df84ea507b38ed59ffeeab5c93eaa9b9e2e7d11876e8334246cb0c2",
+        "layers.ora": "59b4571f9676cc9a48453e7ef694c5c00730ef398bfa765f53219641de961ac8",
+        "geometry.png": "6c7d1a26be343fd6693a8edf235f11a09b734809a5ab8c68b6b0190204fe1040"
+      },
+      "sources_sha256": "6bfd5efde93b33688f4d9aedfbdb45f62c0947c7a04166fb8527ef818f683461",
+      "capture_sha256": "cc328f8b6f0c250900f6b4e742bbb3da90608c4e74079dd7eed3a65d7478c6fc",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 2944,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.9990285634994507,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outb2.odm",
+      "name": "Blackshire",
+      "target": "worlds-mm6--icons--outb2.bmp",
+      "directory": "maps/mm6/outb2",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "30f585f7e2005adabd4fa0c3889b1e488bbbd03f01ef2991f4850df8593fac01",
+        "master.png": "3952785abbb6b98ff6febdcf52c587b3ee4c6b93806b1b920b304924b0822165",
+        "terrain_processed.png": "b3ffc8f5f98adf732b714b0af0376de1ef895f887c83e07048425dc0167c2726",
+        "objects_processed.png": "3f769f15962edc9511b7c2f56d90f1fd2accf4ec2f626756fd4a145f2f43f0f9",
+        "layers.ora": "bb982dd16ef4e02fcb570ea760831b53d2a76c246079d84f4a37304ca215695e",
+        "geometry.png": "631afeeacd6fb7492dabecba1fe420ae6a036368fe4a955b04580e860470e694"
+      },
+      "sources_sha256": "92cfcbd33ec3536406f1fa0e5643d8355574fb2cbdc0447dbd2f13ed20ca6d48",
+      "capture_sha256": "f075c58e0c7510527fbbaa6230936a46fdb4563e68181e2b492d2c52707a8403",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 3924,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.9859753847122192,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outb3.odm",
+      "name": "Dragonsand",
+      "target": "worlds-mm6--icons--outb3.bmp",
+      "directory": "maps/mm6/outb3",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "56a801a14d06019d7afb10979a3b259675e6079be311cf4f2fb952b40251a157",
+        "master.png": "525d2a1feb8206f1611bbbc870e9dd128ad047ef4190cfc2a78697d9ea0f52e8",
+        "terrain_processed.png": "f2093648047356c1b8e1e8edbc7f6e5bbd89d2b2135bf2f9b8f60846839842e6",
+        "objects_processed.png": "d90c077e21c63a071ceea24b26d22a198b438614dc327d9acbd9c0dd6d426428",
+        "layers.ora": "1eb5a3b3ef3d45cf7d40b7631d7b4350ac747800a8f9fce6100b5deac762f043",
+        "geometry.png": "738a52815ca97e168e59f6bd66b027ccc2d8decc438790e0cc37ae22b0aab09b"
+      },
+      "sources_sha256": "80f08ea5cfbe265edaf5c4e966470b245f700f92c1bde4a162331548c04a9406",
+      "capture_sha256": "5aac75e4391921d10ae97129168e895b6c92f4314f2b738dde7c5e89322899d1",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 1247,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.6858740448951721,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outc1.odm",
+      "name": "Frozen Highlands",
+      "target": "worlds-mm6--icons--outc1.bmp",
+      "directory": "maps/mm6/outc1",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "142a5fccda736fa469804c1405dbdf2ee54d9dfdb904fd751f56520b737fbc64",
+        "master.png": "37e7d9f9770c51da1ddd09289e257c83e136608ec81accb42d4381d9a6054b39",
+        "terrain_processed.png": "73ee1429ae71485cb2292f0f91557c69b981c481d143f00273a3e1ae10557821",
+        "objects_processed.png": "f9205bad9c5ece00869fd4b165e0d135443092cdb0213b927d7975189f5e034d",
+        "layers.ora": "a8f8129e4a99e356f36a2c5b86989b123656200752f258cd9ff1f342d75ae95c",
+        "geometry.png": "bda5649ccb0d23e78ffef15113680aab3b190c66951ff8530cb20289e12b518b"
+      },
+      "sources_sha256": "cc5df4c6bd306ea52de4e96fa768257de49d86d021a7dcfe6fb7203412ffc9b8",
+      "capture_sha256": "285898534f475886ecc17ac70ab4eb40331366cc7938717c854aee49f5dfdcd7",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 6190,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.9429243803024292,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outc2.odm",
+      "name": "Free Haven",
+      "target": "worlds-mm6--icons--outc2.bmp",
+      "directory": "maps/mm6/outc2",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "6fb8e57e1d15b0e305093ce7ecd35c84dd1fd72b32dc65f493c6c44229133346",
+        "master.png": "0da09bb0d63a9f05ddd7c5c492b97b41a2d5dc9e358f9dfb91e98f08f3b63a89",
+        "terrain_processed.png": "05ab8f545919766c7ced8e6a84faf397e00c1f5127a4da6ebd3262e7a1a1ab9c",
+        "objects_processed.png": "7bb266d846322527297fa60d059a3f340745e9e7fe4f087f7b982df09d4880d1",
+        "layers.ora": "1ea1d2f149bc0cb525e917932d09939cedd20e08fc94a422c172e272e0a94159",
+        "geometry.png": "ea94313e66dc7f3dc122cc5e8c15073151930c438fa12707a604c3a1451a4822"
+      },
+      "sources_sha256": "238057a3dedde385b25af11e526457b641de0a9dc5134223ab90a51aa7229da7",
+      "capture_sha256": "165fc9d85382233231b6749087110421a2cffb4bd0d327bbb81583c632b9d68e",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 9168,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.8617748618125916,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outc3.odm",
+      "name": "Mire of the Damned",
+      "target": "worlds-mm6--icons--outc3.bmp",
+      "directory": "maps/mm6/outc3",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "1dc7d2e66b7f372a29b8a636828b5354d091971543ddbf6c6367da7b5b1d76a9",
+        "master.png": "df4646bd68f84cd05cc53be09a84a9dd7f23f6467fbd3617c0821211acc8fd98",
+        "terrain_processed.png": "2964c80bc2f53a84bbf52322340aa83432235f9f12ebe481a6ce668abb8dc606",
+        "objects_processed.png": "4e4af6df88bba29a40ab1733ca029feaf4a93a441fe9973eae5ad7302f14ec5f",
+        "layers.ora": "c2d70188bee0ea45f9e6d3c11c5edfed372d09311a5dd4216a614a06f12cc27b",
+        "geometry.png": "dcfaccbe3d26dad83352f8ceb74b800135d78dac4c1ee10b324933f31a649dd7"
+      },
+      "sources_sha256": "6f23916cc7e5aec419bd18f1c059ccfac97dbc6a0f303a8b46ec6f8d2a2cfc58",
+      "capture_sha256": "0ad2e6aa77bd3fb07f0df8ced95b23b6a469b9b814da43cd62edd1454bebf72d",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 4285,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.5687502026557922,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outd1.odm",
+      "name": "Silver Cove",
+      "target": "worlds-mm6--icons--outd1.bmp",
+      "directory": "maps/mm6/outd1",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "be2997916eadd7ee5a85739579557097bce7b24333575d011b1d57f421fc22a7",
+        "master.png": "6bfc7e28121a4e2f1d4408fda8a8991d440e9c6b430d103341bcbe24e23fbbf9",
+        "terrain_processed.png": "1b29fe9e8352260b52651d3bd269944656d92f9b1211a8e17c1bcbc5f70a131b",
+        "objects_processed.png": "f9fafbeb2d58e193100ab0686604c040f38f0f10791a00bc809ea1cd707d9ec5",
+        "layers.ora": "60424473a4f51292c53db7fbb09f5abf46a1262e9ed65069137c2f8c8191fe8a",
+        "geometry.png": "4c89a16755d0eb379a8884093803aff0bcdbde7445965519fd5a24744ad4281b"
+      },
+      "sources_sha256": "b1621c86bca8db0ea994200daa2db3dab4341477feb444b0641e64a887e2b174",
+      "capture_sha256": "159e3d4008ebc26876e5187768fb543e2cc233aac91f48a3950b7a37171f1bdb",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 6816,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.5049013495445251,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outd2.odm",
+      "name": "Bootleg Bay",
+      "target": "worlds-mm6--icons--outd2.bmp",
+      "directory": "maps/mm6/outd2",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "5a83a8e3aa31f60c0340d0486384c03a98fbd0f06e149034533dec322ac3cc32",
+        "master.png": "e79c0945d6281658a3f5ca40ad0e65a9ea4c226b91639627c55d8e1e4090833d",
+        "terrain_processed.png": "d36be919f8cd59d24f9a1bbba0d930e968e40ee9996b9febd6f1be498bef9d20",
+        "objects_processed.png": "82d24ac1cf1ec9540d3c796500e5b0d9eec0668a8af423451e8ea67f8f07a138",
+        "layers.ora": "f2e6ec4540654ff8c2f5343d5499f61d108a9da46b4d9b55b112d90616e9bda2",
+        "geometry.png": "cefb7291bea94ded1bf7a0e5a74436d39eab8952565d656d66b7ae5944630157"
+      },
+      "sources_sha256": "67eb192fb67ebbd398c51f8a550147eafa288ab94f84ba545ee2ebe3cbe635a4",
+      "capture_sha256": "37e0429cfb8730062f31c8ba7143924c90b1a7267048328bb0f6f6cf9ca918b8",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 4123,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.40920865535736084,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "outd3.odm",
+      "name": "Castle Ironfist",
+      "target": "worlds-mm6--icons--outd3.bmp",
+      "directory": "maps/mm6/outd3",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "dba184b3d74f653585c8fcf304029ad514ae6d467dcdb67fd40dfc12b76440da",
+        "master.png": "ab277fe4fa77e4b33d2f72cf9cafcea9ad739eb00f25293d7f04a11c0318b235",
+        "terrain_processed.png": "2380000147b6cc7a20759ac314de3c0b5cd5052763d431fd6f2cf782d7620156",
+        "objects_processed.png": "df63e9b60fff50770cc14f4a7fddee171d340cb2c37eba39f3c1c7ff0ee382e9",
+        "layers.ora": "88a5100dac2145bb8531de9a5c8d1d2f63eaae62c6c52ab49595f6c9a9c3c806",
+        "geometry.png": "cc588cd3990bec4b87bc0243cf0c4225fe41a8be4d05c64b1b8f84eb7960fa44"
+      },
+      "sources_sha256": "01160de2391b6af5e03e1bc24f170af2934492d2fdfbee8be37e56013eeff324",
+      "capture_sha256": "90c921c6d7bf8a1702d1ea25a32ee7ea9dd5591b2a591f3b266ace756610dcd6",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 5536,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.5907909274101257,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "oute1.odm",
+      "name": "Eel Infested Waters",
+      "target": "worlds-mm6--icons--oute1.bmp",
+      "directory": "maps/mm6/oute1",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "a730d62f61e041ce17b07e731fe4dd58c850dfa8ee2b7685eca448b835c3299e",
+        "master.png": "8337f76d8ccffef2063368e2ecb75d835126a8cf1f3c9d1435d49e4d8c1353c4",
+        "terrain_processed.png": "bc910f5d30fe4e73b34d941de5d94e592070280c6ad8da174d99d5c9a4311649",
+        "objects_processed.png": "f8aab2a845e0226f3e0e6bcc3172125947071ad818181a3867dbd093b4ee8ffe",
+        "layers.ora": "e699d8a322d9df7f7cf0cf6e78d2d6269aeb3e8ae7e1e527847eed934c764b77",
+        "geometry.png": "3e35d3f2ee6ed21d7c907653798584b15ed7496530b6754343eb94c71766b4d5"
+      },
+      "sources_sha256": "67159ce54ef530851d630dd7969641032ed9661fa7ad098b90f544f8e4e879b8",
+      "capture_sha256": "85d3407752016638c9cc2d1e144eb70ffcd870282c7e0b88e1b258757fe0eb62",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 2419,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.19270703196525574,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "oute2.odm",
+      "name": "Misty Islands",
+      "target": "worlds-mm6--icons--oute2.bmp",
+      "directory": "maps/mm6/oute2",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "66f9e304285f70f8d5c201116124f513bd630e5d9c8dc5239802f78df90b7c46",
+        "master.png": "6926687eb663804270d8a88e42db059a6374f8cc711a21d1b20d3cd6d335af7a",
+        "terrain_processed.png": "7401c33dcd108855b0e53b2f720ff8ef7bc94047808816a3beab8adbac0c6422",
+        "objects_processed.png": "e279fc90a06b067b8126a274be21c7a6b25866cf26a577d146b6fa1f150aa1b5",
+        "layers.ora": "d6d02e63534e7f03be3db697b6fbd5abe4577009ae4da3d93f92fa36ba5c9f63",
+        "geometry.png": "e0c39b28b78fbbff7ad25b7afa20a72840bfb3b055deca90bab7e974d472a1dc"
+      },
+      "sources_sha256": "195e0e3eda6c6e4c23c8d5efe61083b6093ed64d21b85b49ddfd07289aad5648",
+      "capture_sha256": "507dffe19ca095c25d982bcbc259ff69f38bcff0997bddb8b582f84260801003",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 3878,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.2138114869594574,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    },
+    {
+      "world": "mm6",
+      "map": "oute3.odm",
+      "name": "New Sorpigal",
+      "target": "worlds-mm6--icons--oute3.bmp",
+      "directory": "maps/mm6/oute3",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "status": "ready_for_authorized_acceptance",
+      "master_size": [
+        2048,
+        2048
+      ],
+      "outputs": {
+        "x2.png": "7f6ad6f0ca29365e2cc3290662fd307432d267b7c358a6eabf0fa23bdd6b2d5d",
+        "master.png": "63f9afddb730bfdc47dc7c1788a1da43a4875b4d846bb5c44a8b39028c7f78ac",
+        "terrain_processed.png": "e351184ce4dd12fe1d52965f3cd9fee080ceaf49c2db3ecfee7c3a70955f77cb",
+        "objects_processed.png": "b7d72e668ce692f854978975416d58f92113e7846ddb7699fda778326a066cca",
+        "layers.ora": "857672239d08f9e5cf3e2f28f711d24b1ee039e33d77d187dd13011ed20b664c",
+        "geometry.png": "8626385d8e5443fd767415c3e78459b50978f70790316bb05038ce77ec21f661"
+      },
+      "sources_sha256": "6aad17eca2f9f83187f378e590695f0a399938d5d2ffe8a26f47159378687a38",
+      "capture_sha256": "3b761e3557e230ac0059ef394f85a007c0f5de706a1421c2bb76ecfbaed0cb3d",
+      "recipe_sha256": "601c455c03e195cb6b67119b3f500be315a1a50ce0fa891a0eb2e5510d9c52ef",
+      "noise_sha256": "934108ff47b5f8aa64a146f065e2a6ab8015e3b576523b7603ed38a3d8010ee0",
+      "vertex_controls": 5009,
+      "max_projection_error_x2_pixels": 0.0,
+      "processed_object_alpha_exactly_preserved": true,
+      "open_water_unchanged_by_noise": true,
+      "geometry_moved": false,
+      "land_fraction": 0.3451460301876068,
+      "recipe": "Gentler vinevi capture plus approved light land-only noise",
+      "limitations": [
+        "Static terrain and BModels; no sprite vegetation, actors or event-driven changes.",
+        "Native tile lookup and original world bounds; repeated water texture retained."
+      ]
+    }
+  ]
+}

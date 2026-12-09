@@ -1,0 +1,14 @@
+{
+  "instruction": "OK can you regenerate the minimaps for new sorpigal and free haven, with the 2 new guilds. then I need some way to integrate also them in mm7/mm8 - these ones we did not regenerate with our minimap workflow, we need to somehow fit them in without regeneration.",
+  "date": "2026-12-09",
+  "scope": {
+    "world": "mm6",
+    "outdoor_maps": 15
+  },
+  "technique": "Previously approved Blender lighting and light terrain noise (byte-identical recipe and noise files)",
+  "geometry_change": {
+    "oute3": "Initiate Guild of the Arcane and its sign (level_generation/projects/arcane_guilds), beside the Elemental guild",
+    "outc2": "Adept Guild of the Arcane and its sign"
+  },
+  "runtime_installation": "Use the existing authorized icons_x2 publication/deployment workflow"
+}

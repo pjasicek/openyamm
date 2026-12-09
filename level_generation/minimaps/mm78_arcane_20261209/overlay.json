@@ -1,0 +1,257 @@
+{
+  "style": {
+    "light": [
+      -1.0,
+      1.0,
+      1.6
+    ],
+    "ambient": 0.55,
+    "diffuse": 0.75,
+    "shadow_reach": 2400,
+    "shadow_strength": 0.75,
+    "shadow_blur": 0.8,
+    "soften": 0.6,
+    "plinth_below_ground": {
+      "mm7": 0,
+      "mm8": 0
+    },
+    "reference_models": 12,
+    "building_contrast": 30,
+    "kit_textures": 3,
+    "calibration_models": 6,
+    "shadow_height_cap": 450
+  },
+  "records": [
+    {
+      "world": "mm7",
+      "map": "7out02.odm",
+      "town": "Harmondale",
+      "target": "worlds-mm7--icons--7out02.bmp",
+      "directory": "maps/mm7/7out02",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "box": [
+        229,
+        361,
+        277,
+        408
+      ],
+      "reference_colour": [
+        192.0,
+        154.0,
+        127.0
+      ],
+      "reference_bmodels": [
+        70,
+        1,
+        4,
+        112,
+        2,
+        74,
+        39,
+        32,
+        14,
+        16,
+        37,
+        36
+      ],
+      "changed_pixels": 308,
+      "changed_bounds": [
+        244,
+        377,
+        267,
+        397
+      ],
+      "guild_bmodels": [
+        114,
+        115
+      ],
+      "odm_sha256": "3e4e06232c97dd9316967d2a63df4a2bbd748c939a6272ee9a10bdbf81173728",
+      "previous": {
+        "target": "worlds-mm7--icons--7out02.bmp",
+        "artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/accepted/worlds/mm7/icons_x2/7out02.bmp",
+        "sha256": "8bcf2bc5828d7865f18af2dccce5ca316f700240416cb514b2393614c264d65c",
+        "source": "assets_dev/worlds/mm7/icons/7out02.bmp",
+        "source_sha256": "149f3d416e22df048789ada3866999cc6123ca36db96c77a8dd240f67082a40b",
+        "native_source_artifact": "assets_legacy/icons_20260926/worlds/mm7/icons/7out02.bmp",
+        "x2_size": [
+          1024,
+          1024
+        ],
+        "runtime_output_path": "assets_dev/worlds/mm7/icons_x2/7out02.bmp",
+        "previous_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/accepted/worlds/mm7/icons_x2/7out02.bmp",
+        "previous_sha256": "0f0c0d7a60b39af4c26f92f03dce73e7c8e8d503fef8665385633b50085c4a12",
+        "master_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/maps/mm7/7out02/video2_master.png",
+        "master_sha256": "8bcf2bc5828d7865f18af2dccce5ca316f700240416cb514b2393614c264d65c",
+        "reviewed_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/maps/mm7/7out02/video2.png",
+        "authority": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/authority.json",
+        "recipe": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/approved_recipe.json",
+        "acceptance": "explicit_user_selected_direct_2x_animevideo_batch",
+        "placement_changes": false,
+        "world_bounds": [
+          -32768,
+          32768,
+          -32768,
+          32768
+        ],
+        "method": "native_realesr_animevideov3_direct_2x"
+      },
+      "outputs": {
+        "x2.png": "c0fb26d3ce9bf18e30f386ea2c83399c4d7b784ef4c684a5fee74fcb12c2c111"
+      }
+    },
+    {
+      "world": "mm7",
+      "map": "7out06.odm",
+      "town": "the Bracada Desert",
+      "target": "worlds-mm7--icons--7out06.bmp",
+      "directory": "maps/mm7/7out06",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "box": [
+        153,
+        466,
+        200,
+        515
+      ],
+      "reference_colour": [
+        135.0,
+        88.0,
+        52.0
+      ],
+      "reference_bmodels": [
+        56,
+        8,
+        5
+      ],
+      "changed_pixels": 378,
+      "changed_bounds": [
+        168,
+        481,
+        189,
+        504
+      ],
+      "guild_bmodels": [
+        94,
+        95
+      ],
+      "odm_sha256": "200f71b28c5018d4d800b0175b1f9caec887c57a870e41ea07c1d97c2552f11e",
+      "previous": {
+        "target": "worlds-mm7--icons--7out06.bmp",
+        "artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/accepted/worlds/mm7/icons_x2/7out06.bmp",
+        "sha256": "0df821a13a477b3f6b387a7f319dbb6f6aa49deeead55e263c3a54b6be029b79",
+        "source": "assets_dev/worlds/mm7/icons/7out06.bmp",
+        "source_sha256": "42c44f5994ebbc2b5937284c01ba504c1e939295eb0ab58331093eec5b27096d",
+        "native_source_artifact": "assets_legacy/icons_20260926/worlds/mm7/icons/7out06.bmp",
+        "x2_size": [
+          1024,
+          1024
+        ],
+        "runtime_output_path": "assets_dev/worlds/mm7/icons_x2/7out06.bmp",
+        "previous_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/accepted/worlds/mm7/icons_x2/7out06.bmp",
+        "previous_sha256": "4e122e9ad90c5b388c9cb9e890eeea06679a9f2b5dde535ab344799f708ffc64",
+        "master_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/maps/mm7/7out06/video2_master.png",
+        "master_sha256": "0df821a13a477b3f6b387a7f319dbb6f6aa49deeead55e263c3a54b6be029b79",
+        "reviewed_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/maps/mm7/7out06/video2.png",
+        "authority": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/authority.json",
+        "recipe": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/approved_recipe.json",
+        "acceptance": "explicit_user_selected_direct_2x_animevideo_batch",
+        "placement_changes": false,
+        "world_bounds": [
+          -32768,
+          32768,
+          -32768,
+          32768
+        ],
+        "method": "native_realesr_animevideov3_direct_2x"
+      },
+      "outputs": {
+        "x2.png": "3d477b9aa28bac140b74983afe298add0d8fe85f960dead1feb458cfeb48fc89"
+      }
+    },
+    {
+      "world": "mm8",
+      "map": "out02.odm",
+      "town": "Ravenshore",
+      "target": "worlds-mm8--icons--out02.bmp",
+      "directory": "maps/mm8/out02",
+      "x2_size": [
+        1024,
+        1020
+      ],
+      "box": [
+        668,
+        583,
+        716,
+        627
+      ],
+      "reference_colour": [
+        121.5,
+        80.0,
+        34.0
+      ],
+      "reference_bmodels": [
+        44,
+        33,
+        55,
+        57,
+        43,
+        62,
+        45,
+        80,
+        78,
+        61,
+        89,
+        72
+      ],
+      "changed_pixels": 381,
+      "changed_bounds": [
+        683,
+        598,
+        706,
+        618
+      ],
+      "guild_bmodels": [
+        121,
+        122
+      ],
+      "odm_sha256": "525d0c1ee8689c172c61d15708253f90cc8528ea92df14997c2d77035e8f9ee0",
+      "previous": {
+        "target": "worlds-mm8--icons--out02.bmp",
+        "artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/accepted/worlds/mm8/icons_x2/out02.png",
+        "sha256": "32459af91eab3dc80a2682902e6b3a18cddee9eb33914705f31c5da5ce6d6778",
+        "source": "assets_dev/worlds/mm8/icons/out02.bmp",
+        "source_sha256": "fca98af7ad34827d1e96be5c213263c70cad7e3f9ea242d486375e6edabed107",
+        "native_source_artifact": "assets_legacy/icons_20260926/worlds/mm8/icons/out02.bmp",
+        "x2_size": [
+          1024,
+          1020
+        ],
+        "runtime_output_path": "assets_dev/worlds/mm8/icons_x2/out02.png",
+        "previous_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/accepted/worlds/mm8/icons_x2/out02.png",
+        "previous_sha256": "e174fb67c157729483186f7b8eefaf8df86ea8b33dce3d6bc773d1eecd8fff50",
+        "master_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/maps/mm8/out02/video2_master.png",
+        "master_sha256": "32459af91eab3dc80a2682902e6b3a18cddee9eb33914705f31c5da5ce6d6778",
+        "reviewed_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/maps/mm8/out02/video2.png",
+        "authority": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/authority.json",
+        "recipe": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/approved_recipe.json",
+        "acceptance": "explicit_user_selected_direct_2x_animevideo_batch",
+        "placement_changes": false,
+        "world_bounds": [
+          -32768,
+          32768,
+          -32768,
+          32768
+        ],
+        "method": "native_realesr_animevideov3_direct_2x"
+      },
+      "outputs": {
+        "x2.png": "1f18de8a23dbf1e13549fb5ce7635b6142f0efa1f1ee355c24e52f04cf94f832"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "count": 15,
+  "reviewer": "assistant",
+  "reviewed_at": "2026-12-09T19:36:37.667954+00:00",
+  "exports_sha256": "4d8ba3361fed06de52e55978cf2e9334c02d56f9f54ab2b4390192468e486b53",
+  "reviewed_targets": [
+    "worlds-mm6--icons--outa1.bmp",
+    "worlds-mm6--icons--outa2.bmp",
+    "worlds-mm6--icons--outa3.bmp",
+    "worlds-mm6--icons--outb1.bmp",
+    "worlds-mm6--icons--outb2.bmp",
+    "worlds-mm6--icons--outb3.bmp",
+    "worlds-mm6--icons--outc1.bmp",
+    "worlds-mm6--icons--outc2.bmp",
+    "worlds-mm6--icons--outc3.bmp",
+    "worlds-mm6--icons--outd1.bmp",
+    "worlds-mm6--icons--outd2.bmp",
+    "worlds-mm6--icons--outd3.bmp",
+    "worlds-mm6--icons--oute1.bmp",
+    "worlds-mm6--icons--oute2.bmp",
+    "worlds-mm6--icons--oute3.bmp"
+  ],
+  "method": "Every export compared with the accepted image: 13 byte-identical, New Sorpigal and Free Haven checked at x2 pixels around the guild sites (before/after crops).",
+  "observations": [
+    "Only oute3 and outc2 changed; the changed pixels lie at the guild sites (oute3 407-418 x 522-535, outc2 501-514 x 309-336).",
+    "New Sorpigal: the guild with its violet spire west of the Elemental guild, porch south onto the dirt.",
+    "Free Haven: the guild on its stone platform with the cobble spur to the east-west road.",
+    "Same approved recipe and noise files as the ships revision; zero projection error."
+  ],
+  "known_limitations": [
+    "Sprite trees and actors are not part of the capture, as before."
+  ]
+}

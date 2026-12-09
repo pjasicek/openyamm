@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "count": 3,
+  "exports_sha256": "eae8bacfcd8e4db3a1f1ec0fb75497dc4daaf9827e5a8fca6420341dc1199a95",
+  "checks": [
+    {
+      "target": "worlds-mm7--icons--7out02.bmp",
+      "png": true,
+      "size": true,
+      "previous_is_accepted": true,
+      "runtime_is_accepted": true,
+      "unchanged_outside_box": true,
+      "changed_pixels": 308,
+      "odm_current": true
+    },
+    {
+      "target": "worlds-mm7--icons--7out06.bmp",
+      "png": true,
+      "size": true,
+      "previous_is_accepted": true,
+      "runtime_is_accepted": true,
+      "unchanged_outside_box": true,
+      "changed_pixels": 378,
+      "odm_current": true
+    },
+    {
+      "target": "worlds-mm8--icons--out02.bmp",
+      "png": true,
+      "size": true,
+      "previous_is_accepted": true,
+      "runtime_is_accepted": true,
+      "unchanged_outside_box": true,
+      "changed_pixels": 381,
+      "odm_current": true
+    }
+  ]
+}

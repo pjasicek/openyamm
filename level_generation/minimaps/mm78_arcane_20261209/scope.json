@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "world": "mm7",
+      "map": "7out02.odm",
+      "name": "Harmondale",
+      "target": "worlds-mm7--icons--7out02.bmp",
+      "directory": "maps/mm7/7out02",
+      "x2_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "world": "mm7",
+      "map": "7out06.odm",
+      "name": "the Bracada Desert",
+      "target": "worlds-mm7--icons--7out06.bmp",
+      "directory": "maps/mm7/7out06",
+      "x2_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "world": "mm8",
+      "map": "out02.odm",
+      "name": "Ravenshore",
+      "target": "worlds-mm8--icons--out02.bmp",
+      "directory": "maps/mm8/out02",
+      "x2_size": [
+        1024,
+        1020
+      ]
+    }
+  ],
+  "count": 3,
+  "worlds": {
+    "mm6": 0,
+    "mm7": 2,
+    "mm8": 1
+  },
+  "exclusions": "Only the three MM7/MM8 maps with an Arcane guild; every other minimap is unchanged."
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Building overlay on the accepted native x2 minimap: per-map tone from the painted buildings of the guild kit, face-slope shading from the north-west, a capped cast shadow to the south-east on the ground only; 8x supersampled, box-reduced to x2, 0.6 px softening at the edits.",
+  "style": {
+    "light": [
+      -1.0,
+      1.0,
+      1.6
+    ],
+    "ambient": 0.55,
+    "diffuse": 0.75,
+    "shadow_reach": 2400,
+    "shadow_strength": 0.75,
+    "shadow_blur": 0.8,
+    "soften": 0.6,
+    "plinth_below_ground": {
+      "mm7": 0,
+      "mm8": 0
+    },
+    "reference_models": 12,
+    "building_contrast": 30,
+    "kit_textures": 3,
+    "calibration_models": 6,
+    "shadow_height_cap": 450
+  },
+  "script": "overlay.py"
+}

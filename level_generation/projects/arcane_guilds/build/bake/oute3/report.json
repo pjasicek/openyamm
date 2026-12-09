@@ -21,7 +21,7 @@
     "units_per_texel": 32,
     "world": "mm6"
   },
-  "blender": "5.3.0",
+  "blender": "5.3.1",
   "device": "CPU",
   "sun_direction": [
     0.5,
@@ -32,86 +32,86 @@
     {
       "object": "terrain",
       "term": "sun",
-      "seconds": 5.360294176032767,
+      "seconds": 8.221459352062084,
       "max": 0.9062750339508057
     },
     {
       "object": "terrain",
       "term": "sky",
-      "seconds": 3.110413103015162,
+      "seconds": 4.566723767085932,
       "max": 0.3564938008785248
     },
     {
       "object": "terrain",
       "term": "sun_direct",
-      "seconds": 4.946652827085927,
+      "seconds": 6.355218215030618,
       "max": 0.8272045254707336
     },
     {
       "object": "buildings_0",
       "term": "sun",
-      "seconds": 2.733477441011928,
+      "seconds": 3.2412842609919608,
       "max": 0.8500637412071228
     },
     {
       "object": "buildings_0",
       "term": "sky",
-      "seconds": 2.094975049025379,
+      "seconds": 2.2561928430804983,
       "max": 0.3500003516674042
     },
     {
       "object": "buildings_0",
       "term": "sun_direct",
-      "seconds": 2.3251032270491123,
+      "seconds": 2.601124644977972,
       "max": 0.8269900679588318
     },
     {
       "object": "buildings_1",
       "term": "sun",
-      "seconds": 1.516827390063554,
+      "seconds": 1.6265207269461825,
       "max": 0.824225127696991
     },
     {
       "object": "buildings_1",
       "term": "sky",
-      "seconds": 0.9582085190340877,
+      "seconds": 1.0538395029725507,
       "max": 0.35033881664276123
     },
     {
       "object": "buildings_1",
       "term": "sun_direct",
-      "seconds": 1.0707038270775229,
+      "seconds": 1.1980258410330862,
       "max": 0.7819333076477051
     },
     {
       "object": "probes",
       "term": "sun",
-      "seconds": 3.1565242540091276,
-      "max": 0.7209671139717102
+      "seconds": 3.581594270071946,
+      "max": 0.7243804931640625
     },
     {
       "object": "probes",
       "term": "sky",
-      "seconds": 1.9843089641071856,
+      "seconds": 2.3027026649797335,
       "max": 0.3499999940395355
     },
     {
       "object": "probes",
       "term": "sun_direct",
-      "seconds": 3.000282934983261,
+      "seconds": 3.5194684689631686,
       "max": 0.5852763652801514
     },
     {
       "object": "probes",
       "term": "sun_indirect",
-      "seconds": 1.9650295990286395,
-      "max": 0.1357611119747162
+      "seconds": 2.1795028559863567,
+      "max": 0.13915663957595825
     }
   ],
   "dependencies": {
-    "worlds/mm6/maps/oute3.odm": 11124431727297744873,
-    "worlds/mm6/maps/oute3.scene.yml": 5015087911217023720,
-    "worlds/mm6/maps/oute3.bake.json": 5823542499250342965,
+    "worlds/mm6/maps/oute3.odm": 9599883536334383372,
+    "worlds/mm6/maps/oute3.scene.yml": 8768715862492747623,
+    "worlds/mm6/maps/oute3.bake.json": 14385329724109019212,
     "worlds/mm6/textures/rblbw.bmp": 16811344718427804071,
     "worlds/mm6/textures/tews.bmp": 5760985863024759162,
     "worlds/mm6/textures/crdflr4.bmp": 10921060407708728419,
@@ -314,7 +314,7 @@
     "worlds/mm6/textures/6drsrn_w.bmp": 13983008881973360588,
     "worlds/mm6/textures/6drsrew_s.bmp": 8761003612410462649
   },
-  "probe_count": 62667,
+  "probe_count": 62640,
   "atlas_pages": 6,
   "atlas_bytes": 19283968,
   "terrain_triangles_on_floors": [],
@@ -334,7 +334,7 @@
   ],
   "retained_surface_and_sprite_lighting": false,
   "direct_sun_pages": 3,
-  "direct_sun_compressed_bytes": 3626476,
-  "output_bytes": 17318729,
-  "output_sha256": "18a027fdf952796d5db861fa3f7fd01b1eb40c66533900e781813fdc39d06b33"
+  "direct_sun_compressed_bytes": 3627508,
+  "output_bytes": 17319138,
+  "output_sha256": "41bbacf4ac8bd0f7d2d784d5cf9f3386ef49e1268f9a408b90eed56897784962"
 }

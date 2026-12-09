@@ -66,7 +66,7 @@ The guilds stand on all five town maps in an isolated playtest root; `assets_dev
 
 | Town | Placed at (x, y, z, yaw) | Terrain and scene changes |
 |---|---|---|
-| New Sorpigal | (-6516, -4588, 176), door north | the dirt plaza reaches the porch (cell 51,71 dirt, three edge tiles); tree 82 moved from before the porch to (-5650, -3750) |
+| New Sorpigal | (-6330, -1007, 656), door south: beside the Elemental guild (the user's site, 2026-12-09) | none; tree 104 moved out of the hall to (-6650, -300); tree 80 (6tree01, before the door) removed by the overlay `assets_dev/worlds/mm6/maps/oute3_arcane.scene.yml` (user, 2026-12-09; no decoration shadows in the bake). The first install stood at NS-A (-6516, -4588, 176), door north, with dirt cell 51,71 and tree 82 moved; the rebuild from the pinned original dropped both |
 | Free Haven | (-256, 11616, 256), door north; `mm6_guild` variant `freehaven` (2026-12-08, the town's own style) | a cobble spur from the east-west road to the porch (63,38 T, 63,39 straight, 63,40 end cap), like the Spirit guild's beside it; peasant 56 moved out to (-1100, 12500); the tour's front-left camera is placed by hand (the automatic one stands inside the house east of the site) |
 | Harmondale | (-16620, 8150, 640), yaw 160: door to the north-north-east (the user's site, 2026-12-08) | none (open dirt plain west of the town) |
 | the Bracada Desert | (-21477, 1306, 672), yaw 190: door to the north (the user's site, 2026-12-08) | none (flat mesa top); a ground item (sprite object 11) moved from under the plinth corner to (-22020, 1536) |

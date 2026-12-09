@@ -1,0 +1,22 @@
+{
+  "light": [
+    -1.0,
+    1.0,
+    1.6
+  ],
+  "ambient": 0.55,
+  "diffuse": 0.75,
+  "shadow_reach": 2400,
+  "shadow_strength": 0.75,
+  "shadow_blur": 0.8,
+  "soften": 0.6,
+  "plinth_below_ground": {
+    "mm7": 0,
+    "mm8": 0
+  },
+  "reference_models": 12,
+  "building_contrast": 30,
+  "kit_textures": 3,
+  "calibration_models": 6,
+  "shadow_height_cap": 450
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "openyamm-minimap-targeted-install-v1",
+  "accepted_index_sha256": "f0572df37e5b3e138c8d51c66e01c0b847027952b8a2e6fb2130385744dae5ac",
+  "records": [
+    {
+      "target": "worlds-mm6--icons--oute3.bmp",
+      "path": "assets_dev/worlds/mm6/icons_x2/oute3.bmp",
+      "sha256": "7f6ad6f0ca29365e2cc3290662fd307432d267b7c358a6eabf0fa23bdd6b2d5d",
+      "previous_sha256": "05012fa8cf53b2f4a2a6c090c02b5ae243ade89bb16f0447987725b4de563b0e"
+    },
+    {
+      "target": "worlds-mm6--icons--outc2.bmp",
+      "path": "assets_dev/worlds/mm6/icons_x2/outc2.bmp",
+      "sha256": "6fb8e57e1d15b0e305093ce7ecd35c84dd1fd72b32dc65f493c6c44229133346",
+      "previous_sha256": "0505ab34592b40507320fa02c7ca5817abc24369c335964cb109e089c2a2abe8"
+    },
+    {
+      "target": "worlds-mm7--icons--7out02.bmp",
+      "path": "assets_dev/worlds/mm7/icons_x2/7out02.bmp",
+      "sha256": "c0fb26d3ce9bf18e30f386ea2c83399c4d7b784ef4c684a5fee74fcb12c2c111",
+      "previous_sha256": "8bcf2bc5828d7865f18af2dccce5ca316f700240416cb514b2393614c264d65c"
+    },
+    {
+      "target": "worlds-mm7--icons--7out06.bmp",
+      "path": "assets_dev/worlds/mm7/icons_x2/7out06.bmp",
+      "sha256": "3d477b9aa28bac140b74983afe298add0d8fe85f960dead1feb458cfeb48fc89",
+      "previous_sha256": "0df821a13a477b3f6b387a7f319dbb6f6aa49deeead55e263c3a54b6be029b79"
+    },
+    {
+      "target": "worlds-mm8--icons--out02.bmp",
+      "path": "assets_dev/worlds/mm8/icons_x2/out02.png",
+      "sha256": "1f18de8a23dbf1e13549fb5ce7635b6142f0efa1f1ee355c24e52f04cf94f832",
+      "previous_sha256": "32459af91eab3dc80a2682902e6b3a18cddee9eb33914705f31c5da5ce6d6778"
+    }
+  ]
+}

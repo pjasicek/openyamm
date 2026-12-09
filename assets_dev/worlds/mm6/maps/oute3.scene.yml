@@ -20609,9 +20609,9 @@ entities:
     decoration_list_id: 428
     ai_attributes: 0
     position:
-      x: -5650
-      y: -3750
-      z: 235
+      x: -6304
+      y: -3928
+      z: 213
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -20939,9 +20939,9 @@ entities:
     decoration_list_id: 440
     ai_attributes: 0
     position:
-      x: -6392
-      y: -840
-      z: 672
+      x: -6650
+      y: -300
+      z: 646
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0

@@ -53,6 +53,9 @@ def main():
     parser.add_argument('--workspace',type=Path,default=DEFAULT_HERE,help='Reviewed revision directory')
     args=parser.parse_args()
     HERE=args.workspace.resolve()
+    # A revision made another way than the Blender recipe (an overlay on the accepted art) labels itself here.
+    label=read(HERE/'method.json') if (HERE/'method.json').exists() else {}
+    noise_path=HERE/'approved_noise.json'
     with (HUD/'checkpoint/state.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         # Publication uses frozen acceptance evidence, as deploy_icons.py does.
@@ -99,9 +102,9 @@ def main():
         authority=dict(schema='openyamm-minimap-approach-approval-v1',
             instruction=request['instruction'],
             scope=dict(**scope['worlds'],total=count),
-            approval='User selected the light-noise New Sorpigal approach and authorized batch regeneration, acceptance and deployment.',
-            review='User selected the recipe; this revision was checked by the assistant under the regeneration request.',
-            noise=read(HERE/'approved_noise.json'),recipe=read(HERE/'approved_recipe.json'),
+            approval=label.get('approval','User selected the light-noise New Sorpigal approach and authorized batch regeneration, acceptance and deployment.'),
+            review=label.get('review','User selected the recipe; this revision was checked by the assistant under the regeneration request.'),
+            noise=read(noise_path) if noise_path.exists() else None,recipe=read(HERE/'approved_recipe.json'),
             evidence={str(p.relative_to(ROOT)):sha(p) for p in [HERE/'exports.json',HERE/'validation.json',HERE/'visual_review.json']})
         immutable(HERE/'authority.json',authority)
         records={};cells={}
@@ -121,9 +124,9 @@ def main():
                 runtime_output_path=prior['runtime_output_path'],previous_artifact=prior['artifact'],previous_sha256=prior['sha256'],
                 master_artifact=str(out/'master.png'),master_sha256=export['outputs']['master.png'],
                 layered_artifact=str(out/'layers.ora'),capture=str(out/'capture.json'),
-                authority=str(HERE/'authority.json'),acceptance='explicit_user_approved_light_noise_batch',
-                reviewed_artifact=str(out/'x2.png'),recipe=str(HERE/'approved_recipe.json'),noise_recipe=str(HERE/'approved_noise.json'),
-                placement_changes=False,world_bounds=[-32768,32768,-32768,32768],method='registered_cycles_layers_light_terrain_noise')
+                authority=str(HERE/'authority.json'),acceptance=label.get('acceptance','explicit_user_approved_light_noise_batch'),
+                reviewed_artifact=str(out/'x2.png'),recipe=str(HERE/'approved_recipe.json'),noise_recipe=str(noise_path) if noise_path.exists() else None,
+                placement_changes=False,world_bounds=[-32768,32768,-32768,32768],method=label.get('method','registered_cycles_layers_light_terrain_noise'))
             receipt=HERE/'receipts'/(target+'.json');immutable(receipt,record)
             records[target]=record;cells[cell]=dict(record=record,receipt=receipt)
         if not args.apply:
@@ -136,7 +139,7 @@ def main():
             record,receipt=new['record'],new['receipt']
             evidence={str(receipt):sha(receipt),str(HERE/'authority.json'):sha(HERE/'authority.json')}
             state['cells'][cell]=dict(status='accepted',artifact=record['artifact'],sha256=record['sha256'],
-                acceptance_method='user_approved_minimap_light_noise_batch',layout_sha256=layout_hash(cell),
+                acceptance_method=label.get('acceptance_method','user_approved_minimap_light_noise_batch'),layout_sha256=layout_hash(cell),
                 dependency_cells={},evidence_hashes=evidence,
                 review=dict(authority=str(HERE/'authority.json'),decision=str(receipt)))
             target=record['target'];contract=targets[target];cell_hashes={cell:record['sha256']}

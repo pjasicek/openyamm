@@ -1,0 +1,104 @@
+{
+  "schema": "openyamm-minimap-accepted-replacement-v1",
+  "count": 3,
+  "records": {
+    "worlds-mm7--icons--7out02.bmp": {
+      "target": "worlds-mm7--icons--7out02.bmp",
+      "artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/accepted/worlds/mm7/icons_x2/7out02.bmp",
+      "sha256": "c0fb26d3ce9bf18e30f386ea2c83399c4d7b784ef4c684a5fee74fcb12c2c111",
+      "source": "assets_dev/worlds/mm7/icons/7out02.bmp",
+      "source_sha256": "149f3d416e22df048789ada3866999cc6123ca36db96c77a8dd240f67082a40b",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "runtime_output_path": "assets_dev/worlds/mm7/icons_x2/7out02.bmp",
+      "previous_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/accepted/worlds/mm7/icons_x2/7out02.bmp",
+      "previous_sha256": "8bcf2bc5828d7865f18af2dccce5ca316f700240416cb514b2393614c264d65c",
+      "master_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out02/master.png",
+      "master_sha256": "c0fb26d3ce9bf18e30f386ea2c83399c4d7b784ef4c684a5fee74fcb12c2c111",
+      "layered_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out02/layers.ora",
+      "capture": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out02/capture.json",
+      "authority": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/authority.json",
+      "acceptance": "user_requested_arcane_guild_overlay",
+      "reviewed_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out02/x2.png",
+      "recipe": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/approved_recipe.json",
+      "noise_recipe": null,
+      "placement_changes": false,
+      "world_bounds": [
+        -32768,
+        32768,
+        -32768,
+        32768
+      ],
+      "method": "accepted_native_esrgan_x2_plus_drawn_bmodel_overlay"
+    },
+    "worlds-mm7--icons--7out06.bmp": {
+      "target": "worlds-mm7--icons--7out06.bmp",
+      "artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/accepted/worlds/mm7/icons_x2/7out06.bmp",
+      "sha256": "3d477b9aa28bac140b74983afe298add0d8fe85f960dead1feb458cfeb48fc89",
+      "source": "assets_dev/worlds/mm7/icons/7out06.bmp",
+      "source_sha256": "42c44f5994ebbc2b5937284c01ba504c1e939295eb0ab58331093eec5b27096d",
+      "x2_size": [
+        1024,
+        1024
+      ],
+      "runtime_output_path": "assets_dev/worlds/mm7/icons_x2/7out06.bmp",
+      "previous_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/accepted/worlds/mm7/icons_x2/7out06.bmp",
+      "previous_sha256": "0df821a13a477b3f6b387a7f319dbb6f6aa49deeead55e263c3a54b6be029b79",
+      "master_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out06/master.png",
+      "master_sha256": "3d477b9aa28bac140b74983afe298add0d8fe85f960dead1feb458cfeb48fc89",
+      "layered_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out06/layers.ora",
+      "capture": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out06/capture.json",
+      "authority": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/authority.json",
+      "acceptance": "user_requested_arcane_guild_overlay",
+      "reviewed_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm7/7out06/x2.png",
+      "recipe": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/approved_recipe.json",
+      "noise_recipe": null,
+      "placement_changes": false,
+      "world_bounds": [
+        -32768,
+        32768,
+        -32768,
+        32768
+      ],
+      "method": "accepted_native_esrgan_x2_plus_drawn_bmodel_overlay"
+    },
+    "worlds-mm8--icons--out02.bmp": {
+      "target": "worlds-mm8--icons--out02.bmp",
+      "artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/accepted/worlds/mm8/icons_x2/out02.png",
+      "sha256": "1f18de8a23dbf1e13549fb5ce7635b6142f0efa1f1ee355c24e52f04cf94f832",
+      "source": "assets_dev/worlds/mm8/icons/out02.bmp",
+      "source_sha256": "fca98af7ad34827d1e96be5c213263c70cad7e3f9ea242d486375e6edabed107",
+      "x2_size": [
+        1024,
+        1020
+      ],
+      "runtime_output_path": "assets_dev/worlds/mm8/icons_x2/out02.png",
+      "previous_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/esrgan_study_20260928/accepted/worlds/mm8/icons_x2/out02.png",
+      "previous_sha256": "32459af91eab3dc80a2682902e6b3a18cddee9eb33914705f31c5da5ce6d6778",
+      "master_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm8/out02/master.png",
+      "master_sha256": "1f18de8a23dbf1e13549fb5ce7635b6142f0efa1f1ee355c24e52f04cf94f832",
+      "layered_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm8/out02/layers.ora",
+      "capture": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm8/out02/capture.json",
+      "authority": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/authority.json",
+      "acceptance": "user_requested_arcane_guild_overlay",
+      "reviewed_artifact": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/maps/mm8/out02/x2.png",
+      "recipe": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/approved_recipe.json",
+      "noise_recipe": null,
+      "placement_changes": false,
+      "world_bounds": [
+        -32768,
+        32768,
+        -32768,
+        32768
+      ],
+      "method": "accepted_native_esrgan_x2_plus_drawn_bmodel_overlay"
+    }
+  },
+  "authority": "/home/pjasicek/github/OpenYAMM/level_generation/minimaps/mm78_arcane_20261209/authority.json",
+  "canonical_index_sha256": "f0572df37e5b3e138c8d51c66e01c0b847027952b8a2e6fb2130385744dae5ac",
+  "ledger_sha256": "53ced9627cfd37a497820c04563dbbf1cf4e2768ef1bddc01440264d77a86f58",
+  "published_at": "2026-12-09T19:36:48.614062+00:00",
+  "frozen_reference_cells": []
+}

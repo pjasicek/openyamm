@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "count": 3,
+  "reviewer": "assistant",
+  "reviewed_at": "2026-12-09T19:36:37.668366+00:00",
+  "exports_sha256": "eae8bacfcd8e4db3a1f1ec0fb75497dc4daaf9827e5a8fca6420341dc1199a95",
+  "reviewed_targets": [
+    "worlds-mm7--icons--7out02.bmp",
+    "worlds-mm7--icons--7out06.bmp",
+    "worlds-mm8--icons--out02.bmp"
+  ],
+  "method": "Style calibrated by drawing each town's own BModels over the native painting (maps/*/calibration.png); each site checked at x2 pixels (maps/*/before_after.png, before_after_all.png).",
+  "observations": [
+    "Pixels change only inside each guild's box; every other pixel equals the accepted image.",
+    "Harmondale: the pale pink-beige of the town's houses; Bracada: the tan of its towers and houses; Ravenshore: the golden tan of its buildings, in the empty lot on the main street.",
+    "Shadows are capped like the painting's short south-east shadows and kept off neighbouring roofs."
+  ],
+  "known_limitations": [
+    "The guild is drawn in the painting's style, not by the native renderer; at 10-16 px it reads as a town building, without its violet roof colour.",
+    "The ESRGAN softness is imitated with a 0.6 px blur at the edited pixels."
+  ]
+}
