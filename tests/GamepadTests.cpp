@@ -538,6 +538,15 @@ TEST_CASE("gamepad sliders take the D-pad's left and right")
     CHECK(targets.adjustableAt(50, 50));
 }
 
+TEST_CASE("gamepad right stick inspects and Pass moves to Back with it")
+{
+    const GamepadBindings bindings = createDefaultGamepadBindings();
+
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::Inspect)] == GamepadBinding{GamepadButton::RightStick, false});
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::Pass)] == GamepadBinding{GamepadButton::RightStick, true});
+    CHECK_FALSE(bindings[keyboardActionIndex(KeyboardAction::CenterView)].bound());
+}
+
 TEST_CASE("gamepad quick spells are on Back with the face buttons")
 {
     const GamepadBindings bindings = createDefaultGamepadBindings();

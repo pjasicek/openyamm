@@ -109,7 +109,8 @@ GamepadBindings createDefaultGamepadBindings()
     bind(KeyboardAction::Combat, GamepadButton::LeftShoulder);
     bind(KeyboardAction::CharCycle, GamepadButton::RightShoulder);
     bind(KeyboardAction::Rest, GamepadButton::LeftStick);
-    bind(KeyboardAction::Pass, GamepadButton::RightStick);
+    // Inspect is a held right mouse button: the monster's level and stats, a ground item's identification.
+    bind(KeyboardAction::Inspect, GamepadButton::RightStick);
     bind(KeyboardAction::QuickItem1, GamepadButton::DpadUp);
     bind(KeyboardAction::QuickItemWheel, GamepadButton::DpadDown);
     bind(KeyboardAction::ScrollPopup, GamepadButton::DpadLeft);
@@ -132,7 +133,7 @@ GamepadBindings createDefaultGamepadBindings()
     bind(KeyboardAction::Land, GamepadButton::DpadLeft, true);
     bind(KeyboardAction::AlwaysRun, GamepadButton::DpadRight, true);
     bind(KeyboardAction::GatherLoot, GamepadButton::LeftStick, true);
-    bind(KeyboardAction::CenterView, GamepadButton::RightStick, true);
+    bind(KeyboardAction::Pass, GamepadButton::RightStick, true);
     bind(KeyboardAction::Statistics, GamepadButton::Start, true);
     return bindings;
 }

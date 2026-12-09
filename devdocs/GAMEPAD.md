@@ -39,6 +39,9 @@ so the pad sets actions directly, as the mobile touch controls do, instead of fa
 - Back held for any time and released alone is a tap, as in PR #87 (no time limit).
 - The four quick spells (MMMerge's F5-F8) are Back with A, B, X and Y. Quick reference, History, Yell and Auto walk have no
   pad button by default (rebind them on the Keyboard tab); Gather loot is Back with the left stick.
+- Inspect (a held right mouse button: a monster's level and stats, a ground item's identification) is the right stick press.
+  Pass turn moved to Back with it; Centre view has no pad button by default (rebind on the Keyboard tab). Inspect has no
+  row on the Keyboard tab yet: change it with `inspect = ` under `[gamepad_input]` in settings.ini.
 - The D-pad held on a screen steps again after 0.4 s, every 0.14 s, and every 0.06 s once held for 1.2 s
   (`GamepadMapper::NavigationRepeat*`).
 - Rumble: the pad shakes when the party's total health drops (`GameApplication::updateGamepadRumble`), harder the bigger
