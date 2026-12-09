@@ -137,11 +137,11 @@ void main()
     {
         float radius = u_timeStop[4].y;
         vec2 turn = u_timeStop[4].zw;
-        float line = timeStopSigil(screen, centre, radius, turn)
+        float sigilLine = timeStopSigil(screen, centre, radius, turn)
             + 0.4 * timeStopSigil(screen, centre, radius * 1.045, turn)
             + 0.2 * timeStopSigil(screen, centre, radius * 1.1, turn)
             + 0.6 * timeStopSigil(screen, centre, radius * 0.56, vec2(turn.x, -turn.y));
-        float light = clamp(line, 0.0, 1.6) * u_timeStop[4].x;
+        float light = clamp(sigilLine, 0.0, 1.6) * u_timeStop[4].x;
         color += vec3(0.62, 0.44, 1.0) * light;
         color = mix(color, vec3(1.0, 0.97, 1.0), clamp(light, 0.0, 1.0) * 0.25);
     }
