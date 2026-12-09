@@ -514,6 +514,16 @@ private:
     GameplayUiOverlayFramePerformanceDiagnostics m_lastOverlayFramePerformanceDiagnostics = {};
     const GameDataRepository *m_pDataRepository = nullptr;
     GameplayAssetLoadCache m_assetLoadCache;
+    // The decoded art a hit test reads (isOpaqueHudPixelAtPoint): a gamepad asks it for every item drawn, every frame,
+    // so it is decoded once a texture and kept. found is false for art with no image of its own.
+    struct HudHitPixels
+    {
+        bool found = false;
+        int width = 0;
+        int height = 0;
+        std::vector<uint8_t> pixels;
+    };
+    std::unordered_map<std::string, HudHitPixels> m_hudHitPixelsByKey;
     UiLayoutManager m_layoutManager;
     GameplayHudLayoutCache m_gameplayHudLayoutCache;
     mutable std::unordered_map<std::string, const UiLayoutManager::LayoutElement *> m_hudLayoutElementLookupCache;

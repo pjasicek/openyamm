@@ -343,6 +343,7 @@ void GameplayUiRuntime::clear()
     m_movementIconAnimationStates.clear();
     m_actorInspectClock = {};
     m_assetLoadCache = {};
+    m_hudHitPixelsByKey.clear();
     m_performanceFrameEnabled = false;
     m_performanceAssetLoadEvents.clear();
     m_performanceAssetLoadEventOverflowCount = 0;
@@ -1804,34 +1805,54 @@ bool GameplayUiRuntime::isOpaqueHudPixelAtPoint(const GameplayRenderedInspectabl
         return false;
     }
 
-    int textureWidth = 0;
-    int textureHeight = 0;
-    const std::optional<std::vector<uint8_t>> decodedPixels =
-        GameplayHudCommon::loadHudBitmapPixelsBgraCached(
-            m_pAssetFileSystem,
-            m_assetLoadCache,
-            item.textureName,
-            textureWidth,
-            textureHeight,
-            item.textureUsesItemIconTransparency
-                ? GameplayHudBitmapTransparencyMode::ItemIcon
-                : GameplayHudBitmapTransparencyMode::HudColorKey);
+    std::string cacheKey = item.textureName;
+    cacheKey += item.textureUsesItemIconTransparency ? "|icon" : "|hud";
+    auto cached = m_hudHitPixelsByKey.find(cacheKey);
 
-    const std::vector<uint8_t> *pPixels = decodedPixels ? &*decodedPixels : nullptr;
-
-    // Cooked-only art (Obsidian, cook_ui_textures.py) has no image to decode: use the loaded texture's pixels.
-    if (pPixels == nullptr && !item.textureUsesItemIconTransparency && ensureHudTextureLoaded(item.textureName))
+    if (cached == m_hudHitPixelsByKey.end())
     {
-        const GameplayHudTextureData *pTexture =
-            GameplayHudCommon::findHudTexture(m_hudTextureHandles, m_hudTextureIndexByName, item.textureName);
+        HudHitPixels entry;
+        int decodedWidth = 0;
+        int decodedHeight = 0;
+        std::optional<std::vector<uint8_t>> decodedPixels =
+            GameplayHudCommon::loadHudBitmapPixelsBgraCached(
+                m_pAssetFileSystem,
+                m_assetLoadCache,
+                item.textureName,
+                decodedWidth,
+                decodedHeight,
+                item.textureUsesItemIconTransparency
+                    ? GameplayHudBitmapTransparencyMode::ItemIcon
+                    : GameplayHudBitmapTransparencyMode::HudColorKey);
 
-        if (pTexture != nullptr && (pTexture->cookedSource != nullptr || pTexture->pCookedAssetFileSystem != nullptr))
+        if (decodedPixels)
         {
-            pPixels = &GameplayHudCommon::hudTexturePixels(*pTexture);
-            textureWidth = pTexture->physicalWidth;
-            textureHeight = pTexture->physicalHeight;
+            entry.found = true;
+            entry.width = decodedWidth;
+            entry.height = decodedHeight;
+            entry.pixels = std::move(*decodedPixels);
         }
+        // Cooked-only art (Obsidian, cook_ui_textures.py) has no image to decode: use the loaded texture's pixels.
+        else if (!item.textureUsesItemIconTransparency && ensureHudTextureLoaded(item.textureName))
+        {
+            const GameplayHudTextureData *pTexture =
+                GameplayHudCommon::findHudTexture(m_hudTextureHandles, m_hudTextureIndexByName, item.textureName);
+
+            if (pTexture != nullptr && (pTexture->cookedSource != nullptr || pTexture->pCookedAssetFileSystem != nullptr))
+            {
+                entry.found = true;
+                entry.width = pTexture->physicalWidth;
+                entry.height = pTexture->physicalHeight;
+                entry.pixels = GameplayHudCommon::hudTexturePixels(*pTexture);
+            }
+        }
+
+        cached = m_hudHitPixelsByKey.emplace(std::move(cacheKey), std::move(entry)).first;
     }
+
+    const int textureWidth = cached->second.width;
+    const int textureHeight = cached->second.height;
+    const std::vector<uint8_t> *pPixels = cached->second.found ? &cached->second.pixels : nullptr;
 
     if (pPixels == nullptr || textureWidth <= 0 || textureHeight <= 0)
     {
