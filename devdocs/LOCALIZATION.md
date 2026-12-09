@@ -695,6 +695,16 @@ Done (2026-11-07 and 08):
   --replace`: "Aislen's House" (de and pl had Maylander's; ru now takes her feminine name) and "Path of Light" (de and
   pl had "The barrel is empty"). Names chosen with no earlier translation, for review: each language's Arcane school,
   spells and teacher names (ru: Тайная магия, after the existing MM6 quest line).
+- PR #101 rebased onto 3.12 (2026-12-09, jimmyownd-hash, zh-cn): the monster names made one (食人妖 → 食人魔,
+  崔顿 → 特里同, 哥魔 → 歌革) across topics, items and news, the map music texts, about 140 Xeen item names and
+  descriptions, three NPC lines, and the Xeen mirror's answers through `tr()` (`xeen_common.lua`, hand-written). Its
+  zh-cn files were taken whole (ours were unchanged since its base); its templates were not (extracted from an older
+  tree: wrong line references, a retired Hesper text), `update zh-cn` gave the files our references. The charset gained
+  卉捏碧绯蝴蝶褶. The old 食人妖 stood for both Ogre and MM8's Troll, and the PR's replacement made the Troll Tomb and
+  the Ancient Troll Home ogres too: those 16 entries (engine, mm8) are 巨魔 again. Left for the translators (older than
+  the PR): "Ogre Key", "Ogre Ear" and "Ogre Fighting Stick" as 巨魔; Gog also as 戈格 and 垢鬼; Triton as 泰坦 in
+  MAW's Trident of Rulership and as 三叉戟人. The gamepad Rumble row (PR #116) added two engine texts, drafted in zh-cn
+  only; `update` gave every language the entries and the settings catalog's moved line references.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

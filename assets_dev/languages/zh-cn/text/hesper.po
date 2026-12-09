@@ -1129,7 +1129,7 @@ msgstr "熔渣小鬼"
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:104
 msgid "Brimstone Magog"
-msgstr "硫磺马哥魔"
+msgstr "硫磺玛各"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:105
@@ -1285,12 +1285,12 @@ msgstr "熔炉之母"
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:20
 msgid "Pyre-Gog"
-msgstr "火刑哥魔"
+msgstr "火刑歌革"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:21
 msgid "Pyre-Magog"
-msgstr "火刑马哥魔"
+msgstr "火刑玛各"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:22

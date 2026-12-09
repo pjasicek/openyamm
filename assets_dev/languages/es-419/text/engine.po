@@ -99638,12 +99638,12 @@ msgid "Value: {item_value}"
 msgstr "Valor: {item_value}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/journal.yml:542 assets_dev/engine/ui/menu/settings_catalog.yml:986
+#: assets_dev/engine/ui/gameplay/journal.yml:542 assets_dev/engine/ui/menu/settings_catalog.yml:994
 msgid "Zoom in"
 msgstr "Acercar"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/journal.yml:583 assets_dev/engine/ui/menu/settings_catalog.yml:989
+#: assets_dev/engine/ui/gameplay/journal.yml:583 assets_dev/engine/ui/menu/settings_catalog.yml:997
 msgid "Zoom out"
 msgstr "Alejar"
 
@@ -99891,14 +99891,17 @@ msgid "Spoken character reactions and dialogue. Zero mutes."
 msgstr ""
 "Reacciones y diálogos hablados de los personajes. En cero, se silencia."
 
+# machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_audio.yml:665 assets_dev/engine/ui/menu/settings_catalog.yml:693
 msgid "Map music"
-msgstr ""
+msgstr "Música del mapa"
 
+# machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_audio.yml:682 assets_dev/engine/ui/menu/settings_catalog.yml:699
 msgid ""
 "Original plays a map's song once on entering it (MM6-MM8) or repeats it (MM9). From the next song."
 msgstr ""
+"Original toca la canción de un mapa una vez al entrar (MM6-MM8) o la repite (MM9). Desde la siguiente canción."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_audio.yml:718 assets_dev/engine/ui/menu/settings_catalog.yml:703
@@ -99972,6 +99975,18 @@ msgid ""
 "Trades the A and B buttons, for a pad that prints them the other way round. The button names follow."
 msgstr ""
 "Intercambia los botones A y B, para un control que los tiene rotulados al revés. Los nombres de los botones también cambian."
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1257 assets_dev/engine/ui/menu/settings_catalog.yml:850
+msgid "Rumble"
+msgstr "Vibración"
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1274 assets_dev/engine/ui/menu/settings_catalog.yml:853
+msgid ""
+"The pad shakes when the party takes a blow, harder the bigger the blow."
+msgstr ""
+"El control vibra cuando el grupo recibe un golpe, con más fuerza cuanto mayor es el golpe."
 
 # Latin American Spanish interface rewrite (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_controls.yml:460 assets_dev/engine/ui/menu/settings_catalog.yml:731 assets_dev/engine/ui/menu/settings_catalog.yml:738
@@ -100083,41 +100098,41 @@ msgid "Look speed"
 msgstr "Velocidad de la vista"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:852
+#: assets_dev/engine/ui/gameplay/settings_game.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:860
 msgid ""
 "Chosen at the start of the adventure. The rules of each part follow below."
 msgstr ""
 "Se elige al empezar la aventura. Las reglas de cada parte se detallan abajo."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:538 assets_dev/engine/ui/menu/settings_catalog.yml:865
+#: assets_dev/engine/ui/gameplay/settings_game.yml:538 assets_dev/engine/ui/menu/settings_catalog.yml:873
 msgid ""
 "Monster health and damage, how many come, loot and bosses. Nightmare can never be lowered again."
 msgstr ""
 "Salud y daño de los monstruos, cuántos aparecen, botín y jefes. Pesadilla no se puede volver a bajar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:591 assets_dev/engine/ui/menu/settings_catalog.yml:874
+#: assets_dev/engine/ui/gameplay/settings_game.yml:591 assets_dev/engine/ui/menu/settings_catalog.yml:882
 msgid ""
 "Free lets monsters grow with the levels you gain elsewhere; Horizontal fixes each map's level."
 msgstr ""
 "Libre: los monstruos suben con los niveles que el grupo gana en otros lugares. Horizontal: cada mapa tiene un nivel fijo."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:644 assets_dev/engine/ui/gameplay/settings_game.yml:697 assets_dev/engine/ui/menu/settings_catalog.yml:886
-#: assets_dev/engine/ui/menu/settings_catalog.yml:892
+#: assets_dev/engine/ui/gameplay/settings_game.yml:644 assets_dev/engine/ui/gameplay/settings_game.yml:697 assets_dev/engine/ui/menu/settings_catalog.yml:894
+#: assets_dev/engine/ui/menu/settings_catalog.yml:900
 msgid "Chosen once at the start; fixed for the whole adventure."
 msgstr "Se elige una sola vez al comienzo y queda fijo para toda la aventura."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:743 assets_dev/engine/ui/menu/settings_catalog.yml:898
+#: assets_dev/engine/ui/gameplay/settings_game.yml:743 assets_dev/engine/ui/menu/settings_catalog.yml:906
 msgid ""
 "One adventurer in first person, with an action bar and talents. A party of one can become a solo run at any time; it stays one for the rest of the adventure."
 msgstr ""
 "Un solo aventurero en primera persona, con barra de acciones y talentos. Un grupo de uno puede pasar a modo solitario en cualquier momento, y queda así el resto de la aventura."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:974 assets_dev/engine/ui/menu/settings_catalog.yml:936
+#: assets_dev/engine/ui/gameplay/settings_game.yml:974 assets_dev/engine/ui/menu/settings_catalog.yml:944
 msgid ""
 "Drops you would rather not carry turn into gold. Opens the filter with its presets."
 msgstr ""
@@ -100594,78 +100609,78 @@ msgid "Describe each attack in the status bar."
 msgstr "Describe cada ataque en la barra de estado."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1032 assets_dev/engine/ui/menu/settings_catalog.yml:998
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1032 assets_dev/engine/ui/menu/settings_catalog.yml:1006
 msgid "Cast quick spell"
 msgstr "Lanzar hechizo rápido"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1138 assets_dev/engine/ui/menu/settings_catalog.yml:1025
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1138 assets_dev/engine/ui/menu/settings_catalog.yml:1033
 msgid "Open spellbook"
 msgstr "Abrir libro de hechizos"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1191 assets_dev/engine/ui/menu/settings_catalog.yml:1040
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1191 assets_dev/engine/ui/menu/settings_catalog.yml:1048
 msgid "Interact ahead"
 msgstr "Interactuar al frente"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1208 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1261 assets_dev/engine/ui/menu/settings_catalog.yml:1035
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1038 assets_dev/engine/ui/menu/settings_catalog.yml:1041 assets_dev/engine/ui/menu/settings_catalog.yml:1044
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1208 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1261 assets_dev/engine/ui/menu/settings_catalog.yml:1043
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1046 assets_dev/engine/ui/menu/settings_catalog.yml:1049 assets_dev/engine/ui/menu/settings_catalog.yml:1052
 msgid "Interaction"
 msgstr "Interacción"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1244 assets_dev/engine/ui/menu/settings_catalog.yml:1034
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1244 assets_dev/engine/ui/menu/settings_catalog.yml:1042
 msgid "Use / interact"
 msgstr "Usar / interactuar"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1297 assets_dev/engine/ui/menu/settings_catalog.yml:1046
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1297 assets_dev/engine/ui/menu/settings_catalog.yml:1054
 msgid "Next character"
 msgstr "Siguiente personaje"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1314 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1367 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1420
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1473 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1526 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1579
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1047 assets_dev/engine/ui/menu/settings_catalog.yml:1050 assets_dev/engine/ui/menu/settings_catalog.yml:1053
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1057 assets_dev/engine/ui/menu/settings_catalog.yml:1061 assets_dev/engine/ui/menu/settings_catalog.yml:1065
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1068 assets_dev/engine/ui/menu/settings_catalog.yml:1071 assets_dev/engine/ui/menu/settings_catalog.yml:1074
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1077 assets_dev/engine/ui/menu/settings_catalog.yml:1080 assets_dev/engine/ui/menu/settings_catalog.yml:1083
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1086 assets_dev/engine/ui/menu/settings_catalog.yml:1089 assets_dev/engine/ui/menu/settings_catalog.yml:1092
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1095 assets_dev/engine/ui/menu/settings_catalog.yml:1098
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1055 assets_dev/engine/ui/menu/settings_catalog.yml:1058 assets_dev/engine/ui/menu/settings_catalog.yml:1061
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1065 assets_dev/engine/ui/menu/settings_catalog.yml:1069 assets_dev/engine/ui/menu/settings_catalog.yml:1073
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1076 assets_dev/engine/ui/menu/settings_catalog.yml:1079 assets_dev/engine/ui/menu/settings_catalog.yml:1082
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1085 assets_dev/engine/ui/menu/settings_catalog.yml:1088 assets_dev/engine/ui/menu/settings_catalog.yml:1091
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1094 assets_dev/engine/ui/menu/settings_catalog.yml:1097 assets_dev/engine/ui/menu/settings_catalog.yml:1100
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1103 assets_dev/engine/ui/menu/settings_catalog.yml:1106
 msgid "Party & books"
 msgstr "Grupo y libros"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1350 assets_dev/engine/ui/menu/settings_catalog.yml:1064
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1350 assets_dev/engine/ui/menu/settings_catalog.yml:1072
 msgid "Quest book"
 msgstr "Libro de misiones"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1403 assets_dev/engine/ui/menu/settings_catalog.yml:1073
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1403 assets_dev/engine/ui/menu/settings_catalog.yml:1081
 msgid "Quick reference"
 msgstr "Referencia rápida"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1562 assets_dev/engine/ui/menu/settings_catalog.yml:1067
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1562 assets_dev/engine/ui/menu/settings_catalog.yml:1075
 msgid "Map book"
 msgstr "Mapa"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1632 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1685 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1738
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1791 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1844 assets_dev/engine/ui/menu/settings_catalog.yml:978
-#: assets_dev/engine/ui/menu/settings_catalog.yml:981 assets_dev/engine/ui/menu/settings_catalog.yml:984 assets_dev/engine/ui/menu/settings_catalog.yml:987
-#: assets_dev/engine/ui/menu/settings_catalog.yml:990 assets_dev/engine/ui/menu/settings_catalog.yml:993
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1791 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1844 assets_dev/engine/ui/menu/settings_catalog.yml:1001
+#: assets_dev/engine/ui/menu/settings_catalog.yml:986 assets_dev/engine/ui/menu/settings_catalog.yml:989 assets_dev/engine/ui/menu/settings_catalog.yml:992
+#: assets_dev/engine/ui/menu/settings_catalog.yml:995 assets_dev/engine/ui/menu/settings_catalog.yml:998
 msgid "Camera"
 msgstr "Cámara"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1721 assets_dev/engine/ui/menu/settings_catalog.yml:983
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1721 assets_dev/engine/ui/menu/settings_catalog.yml:991
 msgid "Centre view"
 msgstr "Centrar vista"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1880 assets_dev/engine/ui/menu/settings_catalog.yml:1106
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1880 assets_dev/engine/ui/menu/settings_catalog.yml:1114
 msgid "Toggle fast mode"
 msgstr "Modo rápido sí/no"
 
@@ -100696,17 +100711,17 @@ msgid "Assigned key"
 msgstr "Tecla asignada"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:661 assets_dev/engine/ui/menu/settings_catalog.yml:953
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:661 assets_dev/engine/ui/menu/settings_catalog.yml:961
 msgid "Move / turn left"
 msgstr "Mover / girar a la izquierda"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:714 assets_dev/engine/ui/menu/settings_catalog.yml:956
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:714 assets_dev/engine/ui/menu/settings_catalog.yml:964
 msgid "Move / turn right"
 msgstr "Mover / girar a la derecha"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:820 assets_dev/engine/ui/menu/settings_catalog.yml:962
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:820 assets_dev/engine/ui/menu/settings_catalog.yml:970
 msgid "Toggle always run"
 msgstr "Correr siempre sí/no"
 
@@ -101257,142 +101272,132 @@ msgstr "Créditos"
 msgid "Continue"
 msgstr "Continuar"
 
+# Latin American Spanish interface rewrite (Claude), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1000
+msgid "Free cursor on/off (modern controls; the world keeps running)"
+msgstr "Cursor libre sí/no (controles modernos; el mundo no se detiene)"
+
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1001
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1009
 msgid "Cast quick spell 1"
 msgstr "Lanzar hechizo rápido 1"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1004
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1012
 msgid "Cast quick spell 2"
 msgstr "Lanzar hechizo rápido 2"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1007
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1015
 msgid "Cast quick spell 3"
 msgstr "Lanzar hechizo rápido 3"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1010
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1018
 msgid "Cast quick spell 4"
 msgstr "Lanzar hechizo rápido 4"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1013
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1021
 msgid "Battle orders"
 msgstr "Órdenes de batalla"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1016
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1024
 msgid "Cast upkeep spells"
 msgstr "Lanzar hechizos de mantenimiento"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1019
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1027
 msgid "Next weapon, melee or bow (solo run)"
 msgstr "Arma siguiente: cuerpo a cuerpo o arco (en solitario)"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1022
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1030
 msgid "Previous weapon, melee or bow (solo run)"
 msgstr "Arma anterior: cuerpo a cuerpo o arco (en solitario)"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1028
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1036
 msgid "Turn-based combat on/off"
 msgstr "Combate por turnos sí/no"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1031
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1039
 msgid "Pass turn (turn-based)"
 msgstr "Pasar turno (por turnos)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1037
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1045
 msgid "Yell (villagers flee)"
 msgstr "Gritar (los aldeanos huyen)"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1043
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1051
 msgid "Inspect (hold; for a right mouse button bound to another action)"
 msgstr "Examinar (mantener; si el botón derecho del mouse tiene otra acción)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1052
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1060
 msgid "Show unidentified items (hold, inventory)"
 msgstr "Mostrar objetos no identificados (mantener, inventario)"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1056
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1064
 msgid ""
 "Held item to the loot pouch (inventory; potions and quest items to their own)"
 msgstr ""
 "Objeto en la mano a la bolsa de botín (inventario; pociones y objetos de misión, a la suya)"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1060
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1068
 msgid "Loot pouch or the bags (inventory)"
 msgstr "Bolsa de botín o bolsas (inventario)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1082
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1090
 msgid "Follower panel"
 msgstr "Panel de seguidores"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1085
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1093
 msgid "Speak with follower 1"
 msgstr "Hablar con el seguidor 1"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1088
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1096
 msgid "Speak with follower 2"
 msgstr "Hablar con el seguidor 2"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1091
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1099
 msgid "Speak with follower 3"
 msgstr "Hablar con el seguidor 3"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1094
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1102
 msgid "Speak with follower 4"
 msgstr "Hablar con el seguidor 4"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1097
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1105
 msgid "Party formation (MM9)"
 msgstr "Formación del grupo (MM9)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1100
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1108
 msgid "Chat (co-op)"
 msgstr "Chat (cooperativo)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1103
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1111
 msgid "Point at a place (co-op)"
 msgstr "Señalar un lugar (cooperativo)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1109
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1117
 msgid "Cycle game speed"
 msgstr "Cambiar velocidad del juego"
-
-# machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1112
-msgid "Quick save"
-msgstr "Guardado rápido"
-
-# machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1115
-msgid "Quick load"
-msgstr "Carga rápida"
-
-# Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1119
-msgid "Action bar slot 1"
-msgstr "Barra de acciones 1"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:112
@@ -101400,170 +101405,185 @@ msgid "Standard games only; this game's ruleset always keeps its pouches."
 msgstr ""
 "Solo en partidas Estándar; el reglamento de esta partida siempre usa sus bolsas."
 
-# Latin American Spanish interface rewrite (Claude), review
+# machine translation (Claude), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1120
+msgid "Quick save"
+msgstr "Guardado rápido"
+
+# machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1123
+msgid "Quick load"
+msgstr "Carga rápida"
+
+# Latin American Spanish interface rewrite (Claude), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1127
+msgid "Action bar slot 1"
+msgstr "Barra de acciones 1"
+
+# Latin American Spanish interface rewrite (Claude), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1131
 msgid "Action bar slot 2"
 msgstr "Barra de acciones 2"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1127
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1135
 msgid "Action bar slot 3"
 msgstr "Barra de acciones 3"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1131
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1139
 msgid "Action bar slot 4"
 msgstr "Barra de acciones 4"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1135
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1143
 msgid "Action bar slot 5"
 msgstr "Barra de acciones 5"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1139
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1147
 msgid "Action bar slot 6"
 msgstr "Barra de acciones 6"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1143
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1151
 msgid "Action bar slot 7"
 msgstr "Barra de acciones 7"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1147
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1155
 msgid "Action bar slot 8"
 msgstr "Barra de acciones 8"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1151
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1159
 msgid "Action bar slot 9"
 msgstr "Barra de acciones 9"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1155
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1163
 msgid "Action bar slot 10"
 msgstr "Barra de acciones 10"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1161
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1169
 msgid "Get unstuck"
 msgstr "Desatascar"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1169
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1177
 msgid "Gather corpses and crafting items"
 msgstr "Recoger cadáveres y objetos de artesanía"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1173
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1181
 msgid "Switch Cover"
 msgstr "Cobertura sí/no"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1178
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1186
 msgid "Switch Mana Shield"
 msgstr "Escudo de maná sí/no"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1183
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1191
 msgid "Switch Elementalist rotation"
 msgstr "Rotación de Elementalista sí/no"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1188
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1196
 msgid "Hold back Spellstrike masteries"
 msgstr "Retener maestrías del Golpe de hechizo"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1193
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1201
 msgid "Knight Charge (a lone Knight)"
 msgstr "Carga de Caballero (Caballero solitario)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1197
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1205
 msgid "Show item rarity (hold)"
 msgstr "Mostrar rareza de objetos (mantener)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1202
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1210
 msgid "Show craftable stats (hold)"
 msgstr "Mostrar estadísticas de artesanía (mantener)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1207
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1215
 msgid "Open bag 1 (with Shift as Controls' Number keys say)"
 msgstr "Abrir bolsa 1 (con Shift según Teclas numéricas en Controles)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1212
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1220
 msgid "Open bag 2 (with Shift as Controls' Number keys say)"
 msgstr "Abrir bolsa 2 (con Shift según Teclas numéricas en Controles)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1217
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1225
 msgid "Open bag 3 (with Shift as Controls' Number keys say)"
 msgstr "Abrir bolsa 3 (con Shift según Teclas numéricas en Controles)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1222
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1230
 msgid "Open bag 4 (with Shift as Controls' Number keys say)"
 msgstr "Abrir bolsa 4 (con Shift según Teclas numéricas en Controles)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1227
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1235
 msgid "Crafting bag (with Shift; tags or untags the open bag)"
 msgstr "Bolsa de artesanía (con Shift; marca o desmarca la bolsa abierta)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1232
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1240
 msgid "Open the Journal's Progress tab"
 msgstr "Abrir la pestaña Progreso del diario"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1236
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1244
 msgid "Open the aura panel"
 msgstr "Abrir el panel de auras"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1240
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1248
 msgid ""
 "Potions (the potion list; the active member's ring with the quick item rings on)"
 msgstr ""
 "Pociones (la lista; o la rueda del personaje activo si las ruedas de objetos rápidos están activadas)"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1243
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1251
 msgid "Scrolls (the scroll list)"
 msgstr "Pergaminos (lista de pergaminos)"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1246
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1254
 msgid "Quick potion (the active member's slot 1)"
 msgstr "Poción rápida (ranura 1 del personaje activo)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1249
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1257
 msgid "Use potion slot 2"
 msgstr "Usar ranura de poción 2"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1252
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1260
 msgid "Use potion slot 3"
 msgstr "Usar ranura de poción 3"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1255
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1263
 msgid "Use potion slot 4"
 msgstr "Usar ranura de poción 4"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1258
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1266
 msgid "Use potion slot 5"
 msgstr "Usar ranura de poción 5"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1261
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1269
 msgid "Use potion slot 6"
 msgstr "Usar ranura de poción 6"
 
@@ -101711,17 +101731,20 @@ msgstr "Muy bajo"
 msgid "Very high"
 msgstr "Muy alto"
 
+# machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:696
 msgid "Original"
-msgstr ""
+msgstr "Original"
 
+# machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:697
 msgid "Play once"
-msgstr ""
+msgstr "Tocar una vez"
 
+# machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:698
 msgid "Repeat"
-msgstr ""
+msgstr "Repetir"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:713
@@ -101794,34 +101817,29 @@ msgid "Nintendo Switch"
 msgstr "Nintendo Switch"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:965
+#: assets_dev/engine/ui/menu/settings_catalog.yml:973
 msgid "Auto-walk on/off (Forward or Backward stops it)"
 msgstr "Autocaminar sí/no (Adelante o Atrás lo detiene)"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:968
+#: assets_dev/engine/ui/menu/settings_catalog.yml:976
 msgid "Fly up"
 msgstr "Ascender"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:971
+#: assets_dev/engine/ui/menu/settings_catalog.yml:979
 msgid "Fly down"
 msgstr "Descender"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:977
+#: assets_dev/engine/ui/menu/settings_catalog.yml:985
 msgid "Look up"
 msgstr "Mirar arriba"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:980
+#: assets_dev/engine/ui/menu/settings_catalog.yml:988
 msgid "Look down"
 msgstr "Mirar abajo"
-
-# Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:992
-msgid "Free cursor on/off (modern controls; the world keeps running)"
-msgstr "Cursor libre sí/no (controles modernos; el mundo no se detiene)"
 
 # Latin American Spanish, by hand
 #: assets_dev/worlds/xeen/data_tables/new_game_continents.yml:9
@@ -101957,371 +101975,371 @@ msgid "OpenYAMM {version} is ready. Restart to play it."
 msgstr "OpenYAMM {version} está listo. Reinicien para jugar."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:10328
+#: game/app/GameApplication.cpp:10666
 msgid "test party"
 msgstr "grupo de prueba"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:10818
+#: game/app/GameApplication.cpp:11156
 msgid "Say: {text}"
 msgstr "Decir: {text}"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:11022
+#: game/app/GameApplication.cpp:11360
 msgid "Answer: {answer}_"
 msgstr "Respuesta: {answer}_"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:12911
+#: game/app/GameApplication.cpp:13256
 msgid "immortal"
 msgstr "inmortal"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:12912
+#: game/app/GameApplication.cpp:13257
 msgid "unlimited mana"
 msgstr "maná ilimitado"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:12913
+#: game/app/GameApplication.cpp:13258
 msgid "start flying"
 msgstr "empezar volando"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:12914
+#: game/app/GameApplication.cpp:13259
 msgid "turbo movement"
 msgstr "movimiento turbo"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:12915
+#: game/app/GameApplication.cpp:13260
 msgid "movement speed"
 msgstr "velocidad de movimiento"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:12916
+#: game/app/GameApplication.cpp:13261
 msgid "time scale"
 msgstr "escala de tiempo"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14218
+#: game/app/GameApplication.cpp:14601
 msgid "Fast mode is not available in a co-op game."
 msgstr "El modo rápido no está disponible en una partida cooperativa."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14246
+#: game/app/GameApplication.cpp:14629
 msgid "Fast mode ({speed}x)"
 msgstr "Modo rápido ({speed}x)"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14247
+#: game/app/GameApplication.cpp:14630
 msgid "Normal mode (1x)"
 msgstr "Modo normal (1x)"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14486
+#: game/app/GameApplication.cpp:14869
 msgid "{name}: here"
 msgstr "{name}: aquí"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14520 game/app/GameApplication.cpp:16032
+#: game/app/GameApplication.cpp:14903 game/app/GameApplication.cpp:16415
 msgid "away"
 msgstr "ausente"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14652
+#: game/app/GameApplication.cpp:15035
 msgid "Travel to {place}?"
 msgstr "¿Viajar a {place}?"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14653
+#: game/app/GameApplication.cpp:15036
 msgid ""
 "With the party: the other players are asked, and everyone goes when all agree."
 msgstr ""
 "Con el grupo: se pregunta a los demás jugadores y todos viajan si están de acuerdo."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14655
+#: game/app/GameApplication.cpp:15038
 msgid ""
 "Alone: you leave their game for now and travel in your own. The Multiplayer menu brings you back."
 msgstr ""
 "Por separado: dejan la partida de los demás por ahora y viajan en la propia. Pueden volver desde el menú Multijugador."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14658
+#: game/app/GameApplication.cpp:15041
 msgid "Travel with the Party"
 msgstr "Viajar con el grupo"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14659 game/app/GameApplication.cpp:14722
+#: game/app/GameApplication.cpp:15042 game/app/GameApplication.cpp:15105
 msgid "Go Alone"
 msgstr "Ir por separado"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14660 game/app/GameApplication.cpp:14732
+#: game/app/GameApplication.cpp:15043 game/app/GameApplication.cpp:15115
 msgid "Cancel the Trip"
 msgstr "Cancelar el viaje"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14664
+#: game/app/GameApplication.cpp:15047
 msgid "Everyone agreed to travel to {place}."
 msgstr "Todos aceptaron viajar a {place}."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14665
+#: game/app/GameApplication.cpp:15048
 msgid "Waiting for the host to arrive there ..."
 msgstr "Esperando a que el anfitrión llegue..."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:14666 game/events/EventDialogContent.cpp:1386
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:15049 game/events/EventDialogContent.cpp:1386
 #: game/ui/screens/LoadGameScreen.cpp:837 game/ui/screens/MainMenuScreen.cpp:583 game/ui/screens/MainMenuScreen.cpp:821
 #: game/ui/screens/MainMenuScreen.cpp:843
 msgid "OK"
 msgstr "Aceptar"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14672
+#: game/app/GameApplication.cpp:15055
 msgid "You want to travel to {place}."
 msgstr "Quieren viajar a {place}."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14673
+#: game/app/GameApplication.cpp:15056
 msgid "{name} wants to travel to {place}."
 msgstr "{name} quiere viajar a {place}."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14679
+#: game/app/GameApplication.cpp:15062
 msgid "The trip takes {days} day and costs each player {gold} gold."
 msgid_plural "The trip takes {days} days and costs each player {gold} gold."
 msgstr[0] "El viaje dura {days} día y cuesta a cada jugador {gold} de oro."
 msgstr[1] "El viaje dura {days} días y cuesta a cada jugador {gold} de oro."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14682
+#: game/app/GameApplication.cpp:15065
 msgid "The trip takes {days} day and {food} food from each player."
 msgid_plural "The trip takes {days} days and {food} food from each player."
 msgstr[0] "El viaje dura {days} día y cuesta a cada jugador {food} de comida."
 msgstr[1] "El viaje dura {days} días y cuesta a cada jugador {food} de comida."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14707
+#: game/app/GameApplication.cpp:15090
 msgid "{name}: proposed it"
 msgstr "{name}: lo propuso"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14708
+#: game/app/GameApplication.cpp:15091
 msgid "{name}: agreed"
 msgstr "{name}: de acuerdo"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14709
+#: game/app/GameApplication.cpp:15092
 msgid "{name}: has not answered"
 msgstr "{name}: sin responder"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14712
+#: game/app/GameApplication.cpp:15095
 msgid "The world waits while the players decide."
 msgstr "El mundo espera mientras los jugadores deciden."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14716 game/events/EventDialogContent.cpp:1309 game/gameplay/GameplayDialogController.cpp:2035
+#: game/app/GameApplication.cpp:15099 game/events/EventDialogContent.cpp:1309 game/gameplay/GameplayDialogController.cpp:2035
 #: game/gameplay/GameplayInteractionController.cpp:347 game/ui/GameplayStatisticsScreen.cpp:1173 game/ui/GameplayWebOfWorlds.cpp:864
 #: game/ui/GameplayWebOfWorlds.cpp:998
 msgid "Travel"
 msgstr "Viajar"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14717
+#: game/app/GameApplication.cpp:15100
 msgid "Stay Here"
 msgstr "Quedarse aquí"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14727
+#: game/app/GameApplication.cpp:15110
 msgid "Travel Anyway"
 msgstr "Viajar de todos modos"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14737
+#: game/app/GameApplication.cpp:15120
 msgid "Stay Here After All"
 msgstr "Mejor quedarse"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14743
+#: game/app/GameApplication.cpp:15126
 msgid "Drop Out"
 msgstr "Retirarse"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14773
+#: game/app/GameApplication.cpp:15156
 msgid "Another player wants to rest. Press the Rest key to agree."
 msgstr ""
 "Otro jugador quiere descansar. Presionar la tecla Descansar para aceptar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14774
+#: game/app/GameApplication.cpp:15157
 msgid "Another player wants to wait. Press the Rest key to agree."
 msgstr ""
 "Otro jugador quiere esperar. Presionar la tecla Descansar para aceptar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14802
+#: game/app/GameApplication.cpp:15185
 msgid ""
 "You are down. Another player can heal or raise you. In {seconds} s {key} returns you to where you arrived."
 msgstr ""
 "Están caídos. Otro jugador puede curarlos o resucitarlos. En {seconds} s, {key} los lleva al punto de llegada."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:14805
+#: game/app/GameApplication.cpp:15188
 msgid ""
 "You are down. Another player can heal or raise you, or press {key} to return to where you arrived."
 msgstr ""
 "Están caídos. Otro jugador puede curarlos o resucitarlos, o presionen {key} para volver al punto de llegada."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:15266
+#: game/app/GameApplication.cpp:15649
 msgid "{warning} Press again to load."
 msgstr "{warning} Presionar otra vez para cargar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:15280
+#: game/app/GameApplication.cpp:15663
 msgid "You can't save here!"
 msgstr "¡No pueden guardar aquí!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:15327
+#: game/app/GameApplication.cpp:15710
 msgid "Asked the host to save the game"
 msgstr "Se pidió al anfitrión que guarde la partida"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15328
+#: game/app/GameApplication.cpp:15711
 msgid "Only the host can save a co-op game"
 msgstr "Solo el anfitrión puede guardar una partida cooperativa"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:15366
+#: game/app/GameApplication.cpp:15749
 msgid "Not enough food: saving here costs {food}"
 msgstr "No tienen comida suficiente: guardar aquí cuesta {food} de comida"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:1542
-msgid "{map} has changed since this save: it starts afresh"
-msgstr "{map} cambió desde que se guardó esta partida: empieza de cero"
-
-# Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:15420
+#: game/app/GameApplication.cpp:15803
 msgid "Quick save failed!"
 msgstr "¡Falló el guardado rápido!"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15450
+#: game/app/GameApplication.cpp:15833
 msgid "Game Saved! {food} food ({left} left)"
 msgstr "¡Partida Guardada! {food} de comida (quedan {left})"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15452
+#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15835
 msgid "Game Saved!"
 msgstr "¡Partida Guardada!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:15584
+#: game/app/GameApplication.cpp:15967
 msgid ""
 "this save was made on {map}, a map that is not installed (a mod that brought it may be off)"
 msgstr ""
 "esta partida se guardó en {map}, un mapa que no está instalado (quizá esté desactivado el mod que lo agregaba)"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15835
+#: game/app/GameApplication.cpp:16218
 msgid "The {ruleset} ruleset does not allow that change."
 msgstr "El reglamento {ruleset} no permite ese cambio."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:15848
+#: game/app/GameApplication.cpp:16231
 msgid "Only a party of one adventurer can become a solo run."
 msgstr ""
 "Solo un grupo de un único aventurero puede pasar a ser partida en solitario."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15914
+#: game/app/GameApplication.cpp:16297
 msgid "{world} - Day {day}"
 msgstr "{world} - Día {day}"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16018
+#: game/app/GameApplication.cpp:16401
 msgid "you"
 msgstr "tú"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:16031
+#: game/app/GameApplication.cpp:16414
 msgid "the host"
 msgstr "el anfitrión"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16033
+#: game/app/GameApplication.cpp:16416
 msgid "loading the map"
 msgstr "cargando el mapa"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:16115
+#: game/app/GameApplication.cpp:16498
 msgid "That is no name for a file"
 msgstr "Ese nombre de archivo no es válido"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16491
+#: game/app/GameApplication.cpp:16874
 msgid "debug start"
 msgstr "inicio de depuración"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:16649
+#: game/app/GameApplication.cpp:17032
 msgid "god lich party"
 msgstr "grupo de liches divinos"
+
+# Latin American Spanish interface rewrite (Claude), review
+#: game/app/GameApplication.cpp:1880
+msgid "{map} has changed since this save: it starts afresh"
+msgstr "{map} cambió desde que se guardó esta partida: empieza de cero"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:519 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:285
 #: assets_dev/engine/ui/menu/settings_catalog.yml:291 assets_dev/engine/ui/menu/settings_catalog.yml:297 assets_dev/engine/ui/menu/settings_catalog.yml:303
-#: game/app/GameApplication.cpp:18591 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1506
+#: game/app/GameApplication.cpp:18983 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1506
 #: game/ui/screens/NewGameScreenPartySheet.cpp:2367
 msgid "Party"
 msgstr "Grupo"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:18881
+#: game/app/GameApplication.cpp:19273
 msgid "Dimension Door destinations unavailable"
 msgstr "Destinos de Puerta Dimensional no disponibles"
 
 # Latin American Spanish, LocSP reviewed (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:18892
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:19284
 msgid "You feel high magic presence here."
 msgstr "Aquí se siente una gran presencia mágica."
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:19020
+#: game/app/GameApplication.cpp:19412
 msgid "Certificate saved in the certificates folder"
 msgstr "Certificado guardado en la carpeta certificates"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/app/GameApplication.cpp:19504 game/ui/screens/ArcomageScreen.cpp:1646
+#: game/app/GameApplication.cpp:19896 game/ui/screens/ArcomageScreen.cpp:1600
 msgid "You have won {gold} gold!"
 msgstr "¡Ganaron {gold} monedas!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19505
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19897
 msgid "You won!"
 msgstr "¡Ganaron!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19510
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19902
 msgid "You lost!"
 msgstr "¡Perdieron!"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19544
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19936
 msgid "A tie!"
 msgstr "¡Un empate!"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:3135
+#: game/app/GameApplication.cpp:3473
 msgid "debug console"
 msgstr "consola de depuración"
 
 # machine translation (Claude), review
-#: game/app/GameSession.cpp:2272 game/gameplay/GameplayScreenRuntime.cpp:3223
+#: game/app/GameSession.cpp:2273 game/gameplay/GameplayScreenRuntime.cpp:3225
 msgid "Realtime mode"
 msgstr "Modo en tiempo real"
 
@@ -102332,11 +102350,6 @@ msgid ""
 msgstr ""
 "Las actualizaciones están desactivadas mientras settings.ini tenga keep_modified_packs=on: una actualización reemplazaría los paquetes de contenido modificados."
 
-# machine translation (Claude), review
-#: game/app/GamepadBindings.cpp:238
-msgid "D-pad Up"
-msgstr "Cruceta arriba"
-
 # machine translation (Claude, Latin American Spanish), review
 #: game/app/GamepadBindings.cpp:24
 msgctxt "gamepad button"
@@ -102344,17 +102357,22 @@ msgid "Cross"
 msgstr "Equis"
 
 # machine translation (Claude), review
-#: game/app/GamepadBindings.cpp:240
+#: game/app/GamepadBindings.cpp:241
+msgid "D-pad Up"
+msgstr "Cruceta arriba"
+
+# machine translation (Claude), review
+#: game/app/GamepadBindings.cpp:243
 msgid "D-pad Down"
 msgstr "Cruceta abajo"
 
 # machine translation (Claude), review
-#: game/app/GamepadBindings.cpp:242
+#: game/app/GamepadBindings.cpp:245
 msgid "D-pad Left"
 msgstr "Cruceta izquierda"
 
 # machine translation (Claude), review
-#: game/app/GamepadBindings.cpp:244
+#: game/app/GamepadBindings.cpp:247
 msgid "D-pad Right"
 msgstr "Cruceta derecha"
 
@@ -102365,7 +102383,7 @@ msgid "Circle"
 msgstr "Círculo"
 
 # machine translation (Claude), review
-#: game/app/GamepadBindings.cpp:253 game/app/GamepadBindings.cpp:267 game/app/KeyboardBindings.cpp:592
+#: game/app/GamepadBindings.cpp:256 game/app/GamepadBindings.cpp:270 game/app/KeyboardBindings.cpp:592
 #: game/app/KeyboardBindings.cpp:618 game/ui/screens/MainMenuScreen.cpp:1835
 msgid "Unbound"
 msgstr "Sin asignar"
@@ -102407,7 +102425,7 @@ msgid "Start"
 msgstr "Start"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1165 game/app/KeyboardBindings.cpp:101
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1173 game/app/KeyboardBindings.cpp:101
 msgid "Open Workbench"
 msgstr "Abrir banco de trabajo"
 
@@ -102538,10 +102556,10 @@ msgstr "Abrir Auras"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_news.txt:492 assets_dev/engine/data_tables/npc_news.txt:848 assets_dev/engine/ui/gameplay/alchemy_bench.yml:402
-#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:758 assets_dev/engine/ui/menu/settings_catalog.yml:1241
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1244 assets_dev/engine/ui/menu/settings_catalog.yml:1247 assets_dev/engine/ui/menu/settings_catalog.yml:1250
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1253 assets_dev/engine/ui/menu/settings_catalog.yml:1256 assets_dev/engine/ui/menu/settings_catalog.yml:1259
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1262 game/app/KeyboardBindings.cpp:158 game/rules/LootFilter.cpp:50
+#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:758 assets_dev/engine/ui/menu/settings_catalog.yml:1249
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1252 assets_dev/engine/ui/menu/settings_catalog.yml:1255 assets_dev/engine/ui/menu/settings_catalog.yml:1258
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1261 assets_dev/engine/ui/menu/settings_catalog.yml:1264 assets_dev/engine/ui/menu/settings_catalog.yml:1267
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1270 game/app/KeyboardBindings.cpp:158 game/rules/LootFilter.cpp:50
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayAlchemyBenchRenderer.cpp:667 game/ui/GameplayBattleOrders.cpp:111
 #: game/ui/GameplayCraftingBenchRenderer.cpp:540 game/ui/GameplayQuickItems.cpp:1293 game/ui/GameplaySoloBarSelector.cpp:97
 msgid "Potions"
@@ -102599,7 +102617,7 @@ msgid "Party Formation"
 msgstr "Formación del grupo"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1076 game/app/KeyboardBindings.cpp:181 game/ui/GameplayStatisticsScreen.cpp:391
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1084 game/app/KeyboardBindings.cpp:181 game/ui/GameplayStatisticsScreen.cpp:391
 msgid "Statistics"
 msgstr "Estadísticas"
 
@@ -102696,7 +102714,7 @@ msgid "Chat"
 msgstr "Chat"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:555 assets_dev/engine/ui/menu/settings_catalog.yml:947 game/app/KeyboardBindings.cpp:22
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:555 assets_dev/engine/ui/menu/settings_catalog.yml:955 game/app/KeyboardBindings.cpp:22
 msgid "Forward"
 msgstr "Adelante"
 
@@ -102726,7 +102744,7 @@ msgid "Inspect"
 msgstr "Examinar"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:608 assets_dev/engine/ui/menu/settings_catalog.yml:950 game/app/KeyboardBindings.cpp:25
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:608 assets_dev/engine/ui/menu/settings_catalog.yml:958 game/app/KeyboardBindings.cpp:25
 msgid "Backward"
 msgstr "Atrás"
 
@@ -102748,20 +102766,20 @@ msgstr "Gritar"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:19 assets_dev/engine/data_tables/items.txt:1120 assets_dev/engine/data_tables/items.txt:1220
 #: assets_dev/engine/data_tables/items.txt:1924 assets_dev/engine/data_tables/items.txt:318 assets_dev/engine/data_tables/items.txt:418
-#: assets_dev/engine/data_tables/spells.txt:18 assets_dev/engine/ui/gameplay/settings_keyboard.yml:767 assets_dev/engine/ui/menu/settings_catalog.yml:959
+#: assets_dev/engine/data_tables/spells.txt:18 assets_dev/engine/ui/gameplay/settings_keyboard.yml:767 assets_dev/engine/ui/menu/settings_catalog.yml:967
 #: game/app/KeyboardBindings.cpp:35 game/rules/maw/MawClassSpells.cpp:44
 msgid "Jump"
 msgstr "Salto"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:451 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1049 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1102
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1155 assets_dev/engine/ui/menu/settings_catalog.yml:1002 assets_dev/engine/ui/menu/settings_catalog.yml:1005
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1008 assets_dev/engine/ui/menu/settings_catalog.yml:1011 assets_dev/engine/ui/menu/settings_catalog.yml:1014
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1017 assets_dev/engine/ui/menu/settings_catalog.yml:1020 assets_dev/engine/ui/menu/settings_catalog.yml:1023
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1026 assets_dev/engine/ui/menu/settings_catalog.yml:1029 assets_dev/engine/ui/menu/settings_catalog.yml:1032
-#: assets_dev/engine/ui/menu/settings_catalog.yml:227 assets_dev/engine/ui/menu/settings_catalog.yml:43 assets_dev/engine/ui/menu/settings_catalog.yml:49
-#: assets_dev/engine/ui/menu/settings_catalog.yml:55 assets_dev/engine/ui/menu/settings_catalog.yml:61 assets_dev/engine/ui/menu/settings_catalog.yml:996
-#: assets_dev/engine/ui/menu/settings_catalog.yml:999 game/app/KeyboardBindings.cpp:37 game/rules/maw/MawClassSpells.cpp:168
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1155 assets_dev/engine/ui/menu/settings_catalog.yml:1004 assets_dev/engine/ui/menu/settings_catalog.yml:1007
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1010 assets_dev/engine/ui/menu/settings_catalog.yml:1013 assets_dev/engine/ui/menu/settings_catalog.yml:1016
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1019 assets_dev/engine/ui/menu/settings_catalog.yml:1022 assets_dev/engine/ui/menu/settings_catalog.yml:1025
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1028 assets_dev/engine/ui/menu/settings_catalog.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1034
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1037 assets_dev/engine/ui/menu/settings_catalog.yml:1040 assets_dev/engine/ui/menu/settings_catalog.yml:227
+#: assets_dev/engine/ui/menu/settings_catalog.yml:43 assets_dev/engine/ui/menu/settings_catalog.yml:49 assets_dev/engine/ui/menu/settings_catalog.yml:55
+#: assets_dev/engine/ui/menu/settings_catalog.yml:61 game/app/KeyboardBindings.cpp:37 game/rules/maw/MawClassSpells.cpp:168
 #: game/ui/GameplayStatisticsScreen.cpp:250
 msgid "Combat"
 msgstr "Combate"
@@ -102773,7 +102791,7 @@ msgstr "Lanzar"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:21 assets_dev/engine/ui/gameplay/actor_inspect.yml:113 assets_dev/engine/ui/gameplay/character.yml:858
-#: assets_dev/engine/ui/gameplay/quick_reference.yml:130 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1085 assets_dev/engine/ui/menu/settings_catalog.yml:995
+#: assets_dev/engine/ui/gameplay/quick_reference.yml:130 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1085 assets_dev/engine/ui/menu/settings_catalog.yml:1003
 #: game/app/KeyboardBindings.cpp:43 game/ui/GameplaySoloBarSelector.cpp:183 game/ui/GameplayUiRenderer.cpp:1908
 msgid "Attack"
 msgstr "Ataque"
@@ -102800,7 +102818,7 @@ msgstr "Personajes"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:123 assets_dev/engine/ui/gameplay/character.yml:188 assets_dev/engine/ui/gameplay/chest.yml:458
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:494 assets_dev/engine/ui/gameplay/settings_gameplay.yml:519 assets_dev/engine/ui/menu/settings_catalog.yml:1049
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:494 assets_dev/engine/ui/gameplay/settings_gameplay.yml:519 assets_dev/engine/ui/menu/settings_catalog.yml:1057
 #: assets_dev/engine/ui/menu/settings_catalog.yml:108 assets_dev/engine/ui/menu/settings_catalog.yml:115 assets_dev/engine/ui/menu/settings_catalog.yml:769
 #: game/app/KeyboardBindings.cpp:56
 msgid "Inventory"
@@ -102842,13 +102860,13 @@ msgid "Mouse {button}"
 msgstr "Mouse {button}"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:185 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1456 assets_dev/engine/ui/menu/settings_catalog.yml:1079
+#: assets_dev/engine/data_tables/english/Global.txt:185 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1456 assets_dev/engine/ui/menu/settings_catalog.yml:1087
 #: game/app/KeyboardBindings.cpp:62
 msgid "Rest"
 msgstr "Descansar"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:605 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1509 assets_dev/engine/ui/menu/settings_catalog.yml:1070
+#: assets_dev/engine/data_tables/english/Global.txt:605 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1509 assets_dev/engine/ui/menu/settings_catalog.yml:1078
 #: game/app/KeyboardBindings.cpp:64
 msgid "History"
 msgstr "Historia"
@@ -102904,7 +102922,7 @@ msgid "Fly Down"
 msgstr "Descender"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:979 assets_dev/engine/ui/menu/settings_catalog.yml:974 game/app/KeyboardBindings.cpp:94
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:979 assets_dev/engine/ui/menu/settings_catalog.yml:982 game/app/KeyboardBindings.cpp:94
 msgid "Land"
 msgstr "Aterrizar"
 
@@ -102919,7 +102937,7 @@ msgid "Unstuck"
 msgstr "Desatascar"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:680 assets_dev/engine/ui/menu/settings_catalog.yml:890 game/content/CompletionCertificates.cpp:232
+#: assets_dev/engine/ui/gameplay/settings_game.yml:680 assets_dev/engine/ui/menu/settings_catalog.yml:898 game/content/CompletionCertificates.cpp:232
 #: game/content/RulesetOptions.cpp:319 game/ui/screens/NewGameScreen.cpp:2043 game/ui/screens/NewGameScreen.cpp:2449
 msgid "Randomizer"
 msgstr "Aleatorizador"
@@ -103002,60 +103020,60 @@ msgid "Standard MMMerge"
 msgstr "MMMerge estándar"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:859 game/content/RulesetOptions.cpp:20
+#: assets_dev/engine/ui/menu/settings_catalog.yml:867 game/content/RulesetOptions.cpp:20
 msgid "Easy"
 msgstr "Fácil"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:434 assets_dev/engine/ui/menu/settings_catalog.yml:860 game/content/RulesetOptions.cpp:21
+#: assets_dev/engine/data_tables/english/Global.txt:434 assets_dev/engine/ui/menu/settings_catalog.yml:868 game/content/RulesetOptions.cpp:21
 #: game/party/SkillData.cpp:431 game/ui/GameplayAlchemyBenchView.cpp:396 game/ui/GameplayHudOverlaySupport.cpp:1810
 #: game/ui/GameplayJournalAuras.cpp:101 game/ui/screens/NewGameScreenPartySheet.cpp:100 game/ui/screens/PartyCreationSheet.cpp:18
 msgid "Normal"
 msgstr "Normal"
 
 # machine translation (Claude), review
-#: assets_dev/engine/rulesets/maw/ruleset.yml:5 assets_dev/engine/ui/menu/settings_catalog.yml:1162 assets_dev/engine/ui/menu/settings_catalog.yml:1166
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1170 assets_dev/engine/ui/menu/settings_catalog.yml:1174 assets_dev/engine/ui/menu/settings_catalog.yml:1179
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1184 assets_dev/engine/ui/menu/settings_catalog.yml:1189 assets_dev/engine/ui/menu/settings_catalog.yml:1194
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1198 assets_dev/engine/ui/menu/settings_catalog.yml:1203 assets_dev/engine/ui/menu/settings_catalog.yml:1208
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1213 assets_dev/engine/ui/menu/settings_catalog.yml:1218 assets_dev/engine/ui/menu/settings_catalog.yml:1223
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1228 assets_dev/engine/ui/menu/settings_catalog.yml:1233 assets_dev/engine/ui/menu/settings_catalog.yml:1237
-#: assets_dev/engine/ui/menu/settings_catalog.yml:861 game/content/RulesetOptions.cpp:22
+#: assets_dev/engine/rulesets/maw/ruleset.yml:5 assets_dev/engine/ui/menu/settings_catalog.yml:1170 assets_dev/engine/ui/menu/settings_catalog.yml:1174
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1178 assets_dev/engine/ui/menu/settings_catalog.yml:1182 assets_dev/engine/ui/menu/settings_catalog.yml:1187
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1192 assets_dev/engine/ui/menu/settings_catalog.yml:1197 assets_dev/engine/ui/menu/settings_catalog.yml:1202
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1206 assets_dev/engine/ui/menu/settings_catalog.yml:1211 assets_dev/engine/ui/menu/settings_catalog.yml:1216
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1221 assets_dev/engine/ui/menu/settings_catalog.yml:1226 assets_dev/engine/ui/menu/settings_catalog.yml:1231
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1236 assets_dev/engine/ui/menu/settings_catalog.yml:1241 assets_dev/engine/ui/menu/settings_catalog.yml:1245
+#: assets_dev/engine/ui/menu/settings_catalog.yml:869 game/content/RulesetOptions.cpp:22
 msgid "MAW"
 msgstr "MAW"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:862 game/content/RulesetOptions.cpp:23
+#: assets_dev/engine/ui/menu/settings_catalog.yml:870 game/content/RulesetOptions.cpp:23
 msgid "Hard"
 msgstr "Difícil"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:863 game/content/RulesetOptions.cpp:24 game/rules/maw/MawItemRules.cpp:2793
+#: assets_dev/engine/ui/menu/settings_catalog.yml:871 game/content/RulesetOptions.cpp:24 game/rules/maw/MawItemRules.cpp:2793
 msgid "Hell"
 msgstr "Infierno"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/monster_data.txt:157 assets_dev/engine/ui/menu/settings_catalog.yml:864 game/content/RulesetOptions.cpp:25
+#: assets_dev/engine/data_tables/monster_data.txt:157 assets_dev/engine/ui/menu/settings_catalog.yml:872 game/content/RulesetOptions.cpp:25
 #: game/ui/screens/MainMenuScreen.cpp:1125
 msgid "Nightmare"
 msgstr "Pesadilla"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:872 game/content/RulesetOptions.cpp:29 game/ui/screens/ArcomageScreen.cpp:102
+#: assets_dev/engine/ui/menu/settings_catalog.yml:880 game/content/RulesetOptions.cpp:29 game/ui/screens/ArcomageScreen.cpp:102
 msgid "Free"
 msgstr "Libre"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:726 assets_dev/engine/ui/menu/settings_catalog.yml:1120 assets_dev/engine/ui/menu/settings_catalog.yml:1124
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1128 assets_dev/engine/ui/menu/settings_catalog.yml:1132 assets_dev/engine/ui/menu/settings_catalog.yml:1136
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1140 assets_dev/engine/ui/menu/settings_catalog.yml:1144 assets_dev/engine/ui/menu/settings_catalog.yml:1148
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1152 assets_dev/engine/ui/menu/settings_catalog.yml:1156 assets_dev/engine/ui/menu/settings_catalog.yml:896
+#: assets_dev/engine/ui/gameplay/settings_game.yml:726 assets_dev/engine/ui/menu/settings_catalog.yml:1128 assets_dev/engine/ui/menu/settings_catalog.yml:1132
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1136 assets_dev/engine/ui/menu/settings_catalog.yml:1140 assets_dev/engine/ui/menu/settings_catalog.yml:1144
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1148 assets_dev/engine/ui/menu/settings_catalog.yml:1152 assets_dev/engine/ui/menu/settings_catalog.yml:1156
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1160 assets_dev/engine/ui/menu/settings_catalog.yml:1164 assets_dev/engine/ui/menu/settings_catalog.yml:904
 #: game/content/RulesetOptions.cpp:297 game/content/RulesetOptions.cpp:325 game/ui/screens/NewGameScreenPartySheet.cpp:578
 msgid "Solo run"
 msgstr "Modo solitario"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:873 game/content/RulesetOptions.cpp:30
+#: assets_dev/engine/ui/menu/settings_catalog.yml:881 game/content/RulesetOptions.cpp:30
 msgid "Horizontal"
 msgstr "Horizontal"
 
@@ -103071,30 +103089,30 @@ msgstr "Progresión: {progression}"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:156 assets_dev/engine/data_tables/english/potion.txt:22 assets_dev/engine/data_tables/english/potnotes.txt:22
-#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:881
-#: game/content/RulesetOptions.cpp:34 game/gameplay/GameMechanics.cpp:2692 game/party/SkillData.cpp:439
+#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:889
+#: game/content/RulesetOptions.cpp:34 game/gameplay/GameMechanics.cpp:2772 game/party/SkillData.cpp:439
 #: game/ui/GameplayPartyOverlayRenderer.cpp:11656 game/ui/GameplayPartyOverlayRenderer.cpp:12351 game/ui/GameplayPartyOverlayRenderer.cpp:12389
 #: game/ui/GameplayPartyOverlayRenderer.cpp:1840 game/ui/GameplayPartyOverlayRenderer.cpp:9239
 msgid "None"
 msgstr "Nada"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:882 game/content/RulesetOptions.cpp:35
+#: assets_dev/engine/ui/menu/settings_catalog.yml:890 game/content/RulesetOptions.cpp:35
 msgid "Doom"
 msgstr "Perdición"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:883 game/content/RulesetOptions.cpp:36
+#: assets_dev/engine/ui/menu/settings_catalog.yml:891 game/content/RulesetOptions.cpp:36
 msgid "Road to Insanity"
 msgstr "Camino a la locura"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:884 game/content/RulesetOptions.cpp:37
+#: assets_dev/engine/ui/menu/settings_catalog.yml:892 game/content/RulesetOptions.cpp:37
 msgid "Beyond Madness"
 msgstr "Más allá de la locura"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:885 game/content/RulesetOptions.cpp:38
+#: assets_dev/engine/ui/menu/settings_catalog.yml:893 game/content/RulesetOptions.cpp:38
 msgid "Austerity"
 msgstr "Austeridad"
 
@@ -103102,33 +103120,33 @@ msgstr "Austeridad"
 #: assets_dev/engine/ui/menu/settings_catalog.yml:209 assets_dev/engine/ui/menu/settings_catalog.yml:225 assets_dev/engine/ui/menu/settings_catalog.yml:236
 #: assets_dev/engine/ui/menu/settings_catalog.yml:313 assets_dev/engine/ui/menu/settings_catalog.yml:324 assets_dev/engine/ui/menu/settings_catalog.yml:397
 #: assets_dev/engine/ui/menu/settings_catalog.yml:431 assets_dev/engine/ui/menu/settings_catalog.yml:444 assets_dev/engine/ui/menu/settings_catalog.yml:505
-#: assets_dev/engine/ui/menu/settings_catalog.yml:712 assets_dev/engine/ui/menu/settings_catalog.yml:930 game/content/RulesetOptions.cpp:42
+#: assets_dev/engine/ui/menu/settings_catalog.yml:712 assets_dev/engine/ui/menu/settings_catalog.yml:938 game/content/RulesetOptions.cpp:42
 #: game/ui/GameplayJournalAuras.cpp:1060 game/ui/screens/MainMenuScreen.cpp:1364 game/ui/screens/NewGameScreen.cpp:2197
 msgid "Off"
 msgstr "No"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:931 game/content/RulesetOptions.cpp:43
+#: assets_dev/engine/ui/menu/settings_catalog.yml:939 game/content/RulesetOptions.cpp:43
 msgid "Soft"
 msgstr "Suave"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:932 game/content/RulesetOptions.cpp:44
+#: assets_dev/engine/ui/menu/settings_catalog.yml:940 game/content/RulesetOptions.cpp:44
 msgid "Regular"
 msgstr "Normal"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:933 game/content/RulesetOptions.cpp:45
+#: assets_dev/engine/ui/menu/settings_catalog.yml:941 game/content/RulesetOptions.cpp:45
 msgid "Strict"
 msgstr "Estricto"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:934 game/content/RulesetOptions.cpp:46
+#: assets_dev/engine/ui/menu/settings_catalog.yml:942 game/content/RulesetOptions.cpp:46
 msgid "Very strict"
 msgstr "Muy estricto"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/settings_catalog.yml:935 game/content/RulesetOptions.cpp:47 game/ui/GameplayBattleOrders.cpp:1990
+#: assets_dev/engine/ui/menu/settings_catalog.yml:943 game/content/RulesetOptions.cpp:47 game/ui/GameplayBattleOrders.cpp:1990
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -103449,7 +103467,7 @@ msgstr "Reiniciar"
 #: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1413
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2337 game/ui/GameplayCraftingBenchRenderer.cpp:522
 #: game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403 game/ui/GameplayQuickItems.cpp:1336
-#: game/ui/GameplayQuickItems.cpp:510 game/ui/GameplaySoloBarSelector.cpp:890 game/ui/GameplayTransportSchedule.cpp:810
+#: game/ui/GameplayQuickItems.cpp:510 game/ui/GameplaySoloBarSelector.cpp:907 game/ui/GameplayTransportSchedule.cpp:810
 #: game/ui/GameplayWebOfWorlds.cpp:865 game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/NewGameScreenPartySheet.cpp:1581
 msgid "Close"
 msgstr "Cerrar"
@@ -103748,18 +103766,18 @@ msgid "{affix} {monster}"
 msgstr "{monster} ({affix})"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:431 game/gameplay/ArcaneWorldEffects.cpp:116 game/gameplay/ArmageddonSpell.cpp:43
-#: game/gameplay/ArmageddonSpell.cpp:57 game/gameplay/GameplayScreenRuntime.cpp:3934 game/party/PartySpellSystem.cpp:48
+#: assets_dev/engine/data_tables/english/Global.txt:431 game/gameplay/ArcaneWorldEffects.cpp:132 game/gameplay/ArmageddonSpell.cpp:43
+#: game/gameplay/ArmageddonSpell.cpp:57 game/gameplay/GameplayScreenRuntime.cpp:3936 game/party/PartySpellSystem.cpp:48
 msgid "Spell failed"
 msgstr "El hechizo falló"
 
 # machine translation (Claude), review
-#: game/gameplay/ArcaneWorldEffects.cpp:122 game/indoor/IndoorWorldRuntime.cpp:19507 game/outdoor/OutdoorWorldRuntime.cpp:25759
+#: game/gameplay/ArcaneWorldEffects.cpp:138 game/indoor/IndoorWorldRuntime.cpp:19508 game/outdoor/OutdoorWorldRuntime.cpp:25762
 msgid "Time already stands still"
 msgstr "El tiempo ya está detenido"
 
 # machine translation (Claude), review
-#: game/gameplay/ArcaneWorldEffects.cpp:130
+#: game/gameplay/ArcaneWorldEffects.cpp:146
 msgid "No Time Stop casts left today"
 msgstr "No quedan usos de Detener el Tiempo por hoy"
 
@@ -103823,7 +103841,7 @@ msgstr "Hoy no quedan lanzamientos de Apocalipsis"
 
 # machine translation (Claude), review
 #: game/gameplay/BountyHuntRuntime.cpp:443 game/gameplay/BountyHuntRuntime.cpp:451 game/gameplay/BountyHuntRuntime.cpp:554
-#: game/gameplay/GameplayDialogController.cpp:1513 game/gameplay/GameplayDialogController.cpp:2562 game/gameplay/HouseInteraction.cpp:2563
+#: game/gameplay/GameplayDialogController.cpp:1513 game/gameplay/GameplayDialogController.cpp:2562 game/gameplay/HouseInteraction.cpp:2564
 msgid "The bounty office is unavailable right now."
 msgstr "La oficina de recompensas no está disponible en este momento."
 
@@ -103854,15 +103872,15 @@ msgstr "Ya cobraron esta recompensa."
 
 # machine translation (Claude), review
 #: game/gameplay/CorpseLootRuntime.cpp:159 game/gameplay/CorpseLootRuntime.cpp:175 game/gameplay/GameplayInteractionController.cpp:567
-#: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17751 game/indoor/IndoorWorldRuntime.cpp:20880
+#: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17752 game/indoor/IndoorWorldRuntime.cpp:20881
 #: game/indoor/IndoorWorldRuntime.cpp:848 game/items/ItemRuntime.cpp:358 game/outdoor/OutdoorInteractionController.cpp:183
-#: game/outdoor/OutdoorInteractionController.cpp:5059 game/outdoor/OutdoorWorldRuntime.cpp:19130 game/ui/GameplayCraftingBenchRenderer.cpp:294
+#: game/outdoor/OutdoorInteractionController.cpp:5102 game/outdoor/OutdoorWorldRuntime.cpp:19131 game/ui/GameplayCraftingBenchRenderer.cpp:294
 msgid "item"
 msgstr "objeto"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:568 game/indoor/IndoorWorldRuntime.cpp:17752
-#: game/indoor/IndoorWorldRuntime.cpp:849 game/outdoor/OutdoorInteractionController.cpp:191 game/outdoor/OutdoorWorldRuntime.cpp:19131
+#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:568 game/indoor/IndoorWorldRuntime.cpp:17753
+#: game/indoor/IndoorWorldRuntime.cpp:849 game/outdoor/OutdoorInteractionController.cpp:191 game/outdoor/OutdoorWorldRuntime.cpp:19132
 msgid "You found an item ({item})!"
 msgstr "¡Encuentran un objeto ({item})!"
 
@@ -103892,97 +103910,103 @@ msgstr "({item}) y {gold} monedas"
 #: assets_dev/engine/data_tables/english/Global.txt:566 game/gameplay/CorpseLootRuntime.cpp:659 game/gameplay/GameplayHeldItemController.cpp:307
 #: game/gameplay/GameplayInteractionController.cpp:808 game/gameplay/GameplayPartyOverlayInputController.cpp:2065 game/gameplay/GameplayPartyOverlayInputController.cpp:2339
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:4543 game/gameplay/GameplayPartyOverlayInputController.cpp:4649 game/gameplay/GameplayPartyOverlayInputController.cpp:4683
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4764 game/gameplay/GameplayScreenRuntime.cpp:1928 game/gameplay/GameplayScreenRuntime.cpp:3049
-#: game/gameplay/GameplayScreenRuntime.cpp:3083 game/indoor/IndoorWorldRuntime.cpp:17738 game/outdoor/OutdoorWorldRuntime.cpp:19117
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4764 game/gameplay/GameplayScreenRuntime.cpp:1930 game/gameplay/GameplayScreenRuntime.cpp:3051
+#: game/gameplay/GameplayScreenRuntime.cpp:3085 game/indoor/IndoorWorldRuntime.cpp:17739 game/outdoor/OutdoorWorldRuntime.cpp:19118
 msgid "Pack is Full!"
 msgstr "¡La mochila está llena!"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:79 game/gameplay/GameMechanics.cpp:1726
+#: assets_dev/engine/data_tables/english/Global.txt:79 game/gameplay/GameMechanics.cpp:1777
 msgid "Eradicated"
 msgstr "Erradicado"
 
 # machine translation (Claude), review
-#: game/gameplay/GameMechanics.cpp:1731
+#: game/gameplay/GameMechanics.cpp:1782
 msgid "Petrified"
 msgstr "Petrificado"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1736 game/ui/GameplayPartyOverlayRenderer.cpp:12277
+#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1787 game/ui/GameplayPartyOverlayRenderer.cpp:12277
 msgid "Dead"
 msgstr "Muerto"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:234 assets_dev/engine/data_tables/npc_news.txt:392 game/gameplay/GameMechanics.cpp:1741
+#: assets_dev/engine/data_tables/english/Global.txt:234 assets_dev/engine/data_tables/npc_news.txt:392 game/gameplay/GameMechanics.cpp:1792
 #: game/rules/maw/MawMonsterInspect.cpp:38
 msgid "Unconscious"
 msgstr "Inconsciente"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1746 game/ui/GameplayPartyOverlayRenderer.cpp:12283
+#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1797 game/ui/GameplayPartyOverlayRenderer.cpp:12283
 msgid "Paralyzed"
 msgstr "Paralizado"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:17 game/gameplay/GameMechanics.cpp:1751
+#: assets_dev/engine/data_tables/english/Global.txt:17 game/gameplay/GameMechanics.cpp:1802
 msgid "Asleep"
 msgstr "Dormido"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:120 game/gameplay/GameMechanics.cpp:1756
+#: assets_dev/engine/data_tables/english/Global.txt:120 game/gameplay/GameMechanics.cpp:1807
 msgid "Insane"
 msgstr "Loco"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1761 game/ui/GameplayPartyOverlayRenderer.cpp:12287
+#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1812 game/ui/GameplayPartyOverlayRenderer.cpp:12287
 msgid "Afraid"
 msgstr "Asustado"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:68 game/gameplay/GameMechanics.cpp:1768
+#: assets_dev/engine/data_tables/english/Global.txt:68 game/gameplay/GameMechanics.cpp:1819
 msgid "Diseased"
 msgstr "Enfermo"
 
 # machine translation (Claude), review
-#: game/gameplay/GameMechanics.cpp:1775
+#: game/gameplay/GameMechanics.cpp:1826
 msgid "Poisoned"
 msgstr "Envenenado"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:244 game/gameplay/GameMechanics.cpp:1780
+#: assets_dev/engine/data_tables/english/Global.txt:244 game/gameplay/GameMechanics.cpp:1831
 msgid "Weak"
 msgstr "Débil"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:55 game/gameplay/GameMechanics.cpp:1785
+#: assets_dev/engine/data_tables/english/Global.txt:55 game/gameplay/GameMechanics.cpp:1836
 msgid "Cursed"
 msgstr "Maldito"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:72 game/gameplay/GameMechanics.cpp:1790
+#: assets_dev/engine/data_tables/english/Global.txt:72 game/gameplay/GameMechanics.cpp:1841
 msgid "Drunk"
 msgstr "Borracho"
 
+# machine translation (Claude), review
+#: assets_dev/engine/data_tables/english/Global.txt:604 assets_dev/engine/data_tables/monster_data.txt:433 game/gameplay/GameMechanics.cpp:1846
+#: game/ui/GameplayBuffHud.cpp:58
+msgid "Zombie"
+msgstr "Zombi"
+
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:101 game/gameplay/GameMechanics.cpp:1793
+#: assets_dev/engine/data_tables/english/Global.txt:101 game/gameplay/GameMechanics.cpp:1849
 msgid "Good"
 msgstr "Bien"
 
 # Latin American Spanish, by hand
-#: game/gameplay/GameMechanics.cpp:2362
+#: game/gameplay/GameMechanics.cpp:2439
 msgid "{name} needs {experience} more experience to train to level {level}."
 msgstr ""
 "A {name} le faltan {experience} puntos de experiencia para el nivel {level}."
 
 # Latin American Spanish, by hand
-#: game/gameplay/GameMechanics.cpp:2371
+#: game/gameplay/GameMechanics.cpp:2448
 msgid ""
 "{name} is eligible to train up to level {level}. {name} needs {experience} more experience for level {next}."
 msgstr ""
 "{name} puede entrenar hasta el nivel {level}. A {name} le faltan {experience} puntos de experiencia para el nivel {next}."
 
 # machine translation (Claude), review
-#: game/gameplay/GameMechanics.cpp:2686 game/gameplay/GameMechanics.cpp:2821 game/ui/GameplayPartyOverlayRenderer.cpp:3608
+#: game/gameplay/GameMechanics.cpp:2766 game/gameplay/GameMechanics.cpp:2901 game/ui/GameplayPartyOverlayRenderer.cpp:3608
 #: game/ui/GameplayPartyOverlayRenderer.cpp:9780
 msgid "N/A"
 msgstr "N/D"
@@ -104013,22 +104037,22 @@ msgstr "N/D"
 #: assets_dev/engine/data_tables/items.txt:955 assets_dev/engine/data_tables/items.txt:956 assets_dev/engine/data_tables/items.txt:957
 #: assets_dev/engine/data_tables/items.txt:958 assets_dev/engine/data_tables/items.txt:959 assets_dev/engine/data_tables/items.txt:960
 #: assets_dev/engine/data_tables/items.txt:961 assets_dev/engine/data_tables/items.txt:962 assets_dev/engine/data_tables/items.txt:963
-#: assets_dev/engine/data_tables/items.txt:964 game/gameplay/GameMechanics.cpp:2732 game/gameplay/GameMechanics.cpp:2817
+#: assets_dev/engine/data_tables/items.txt:964 game/gameplay/GameMechanics.cpp:2812 game/gameplay/GameMechanics.cpp:2897
 msgid "Wand"
 msgstr "Varita"
 
 # machine translation (Claude), review
-#: game/gameplay/GameMechanics.cpp:4155
+#: game/gameplay/GameMechanics.cpp:4291
 msgid "Requires the {skill} skill"
 msgstr "Requiere la habilidad {skill}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameMechanics.cpp:4171
+#: game/gameplay/GameMechanics.cpp:4307
 msgid "Requires {value} Might"
 msgstr "Requiere {value} de Fuerza"
 
 # machine translation (Claude), review
-#: game/gameplay/GameMechanics.cpp:4176
+#: game/gameplay/GameMechanics.cpp:4312
 msgid "Requires {value} Accuracy"
 msgstr "Requiere {value} de Precisión"
 
@@ -104386,7 +104410,7 @@ msgstr "Recompensa"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/gameplay/GameplayDialogController.cpp:2278 game/gameplay/GameplayDialogController.cpp:2680 game/gameplay/GameplayDialogController.cpp:4670
-#: game/gameplay/HouseInteraction.cpp:2100 game/gameplay/HouseInteraction.cpp:2775 game/ui/GameplayTransportSchedule.cpp:374
+#: game/gameplay/HouseInteraction.cpp:2100 game/gameplay/HouseInteraction.cpp:2776 game/ui/GameplayTransportSchedule.cpp:374
 msgid "You don't have enough gold."
 msgstr "No tienen suficiente oro."
 
@@ -104641,7 +104665,7 @@ msgid "You found something ({item})!"
 msgstr "¡Encuentran algo ({item})!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:376 game/gameplay/GameplayScreenRuntime.cpp:1577
+#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:376 game/gameplay/GameplayScreenRuntime.cpp:1579
 msgid "You can't rest in turn-based mode!"
 msgstr "¡No pueden descansar por turnos!"
 
@@ -104886,8 +104910,8 @@ msgid "Crafted {count} times"
 msgstr "Fabricado {count} veces"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayItemService.cpp:130 game/party/Party.cpp:2030 game/party/Party.cpp:2066
-#: game/party/Party.cpp:7634 game/party/Party.cpp:7958
+#: game/gameplay/GameplayItemService.cpp:130 game/party/Party.cpp:2031 game/party/Party.cpp:2067
+#: game/party/Party.cpp:7645 game/party/Party.cpp:7969
 msgid "Nothing to repair."
 msgstr "No hay nada que reparar."
 
@@ -104912,8 +104936,8 @@ msgid "Combined"
 msgstr "Combinado"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayItemService.cpp:142 game/party/Party.cpp:2036 game/party/Party.cpp:2081
-#: game/rules/maw/MawItemRules.cpp:3622
+#: game/gameplay/GameplayItemService.cpp:142 game/party/Party.cpp:2037 game/party/Party.cpp:2082
+#: game/rules/maw/MawItemRules.cpp:3623
 msgid "Repaired {item}."
 msgstr "Reparado: {item}."
 
@@ -105016,13 +105040,13 @@ msgstr "Pociones de mantenimiento: reserva completa"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:449 game/gameplay/GameplayItemService.cpp:41 game/gameplay/HouseServiceRuntime.cpp:2531
-#: game/party/Party.cpp:7552 game/party/Party.cpp:7876 game/rules/maw/MawItemRules.cpp:3689
+#: game/party/Party.cpp:7563 game/party/Party.cpp:7887 game/rules/maw/MawItemRules.cpp:3690
 msgid "Identify Failed"
 msgstr "Fallo al Identificar"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:451 game/gameplay/GameplayItemService.cpp:42 game/gameplay/GameplayScreenController.cpp:844
-#: game/gameplay/HouseServiceRuntime.cpp:2650 game/party/Party.cpp:7648 game/party/Party.cpp:7972
+#: game/gameplay/HouseServiceRuntime.cpp:2650 game/party/Party.cpp:7659 game/party/Party.cpp:7983
 msgid "Repair Failed"
 msgstr "Fallo al Reparar"
 
@@ -105037,15 +105061,15 @@ msgid "Unknown scroll spell"
 msgstr "Hechizo de pergamino desconocido"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayItemService.cpp:75 game/party/Party.cpp:7524 game/party/Party.cpp:7620
-#: game/party/Party.cpp:7714 game/party/Party.cpp:7779 game/party/Party.cpp:7848
-#: game/party/Party.cpp:7944 game/party/Party.cpp:8035 game/party/Party.cpp:8097
+#: game/gameplay/GameplayItemService.cpp:75 game/party/Party.cpp:7535 game/party/Party.cpp:7631
+#: game/party/Party.cpp:7725 game/party/Party.cpp:7790 game/party/Party.cpp:7859
+#: game/party/Party.cpp:7955 game/party/Party.cpp:8046 game/party/Party.cpp:8108
 msgid "Unavailable."
 msgstr "No disponible."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayItemService.cpp:84 game/gameplay/GameplayItemService.cpp:96 game/party/Party.cpp:2017
-#: game/party/Party.cpp:2044 game/party/Party.cpp:7538 game/party/Party.cpp:7862
+#: game/gameplay/GameplayItemService.cpp:84 game/gameplay/GameplayItemService.cpp:96 game/party/Party.cpp:2018
+#: game/party/Party.cpp:2045 game/party/Party.cpp:7549 game/party/Party.cpp:7873
 msgid "Already identified."
 msgstr "Ya está identificado."
 
@@ -105065,8 +105089,8 @@ msgid "Put down the held item first"
 msgstr "Primero hay que soltar el objeto"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayItemService.cpp:122 game/gameplay/GameplayItemService.cpp:89 game/party/Party.cpp:2022
-#: game/party/Party.cpp:2058 game/rules/maw/MawItemRules.cpp:3650 game/rules/maw/MawItemRules.cpp:3715
+#: game/gameplay/GameplayItemService.cpp:122 game/gameplay/GameplayItemService.cpp:89 game/party/Party.cpp:2023
+#: game/party/Party.cpp:2059 game/rules/maw/MawItemRules.cpp:3651 game/rules/maw/MawItemRules.cpp:3716
 msgid "Identified {item}."
 msgstr "Identificado: {item}."
 
@@ -105183,17 +105207,17 @@ msgid "New loot"
 msgstr "Objetos recogidos"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2345 game/party/Party.cpp:7008
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2345 game/party/Party.cpp:7019
 msgid "Stored with the crafting materials"
 msgstr "Guardado con los materiales de artesanía"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2346 game/party/Party.cpp:7007
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2346 game/party/Party.cpp:7018
 msgid "Stored with the potions and reagents"
 msgstr "Guardado con las pociones y reactivos"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2347 game/party/Party.cpp:7009 game/party/Party.cpp:7037
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2347 game/party/Party.cpp:7020 game/party/Party.cpp:7048
 msgid "Stored with the quest items"
 msgstr "Guardado con los objetos de misión"
 
@@ -105580,17 +105604,17 @@ msgid "You can't rest here!"
 msgstr "¡No pueden descansar aquí!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1569
+#: game/gameplay/GameplayScreenRuntime.cpp:1571
 msgid "You agreed to rest."
 msgstr "Aceptaron descansar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1623
+#: game/gameplay/GameplayScreenRuntime.cpp:1625
 msgid "You are already resting."
 msgstr "Ya están descansando."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1647 game/gameplay/PlayerCommands.cpp:852
+#: game/gameplay/GameplayScreenRuntime.cpp:1649 game/gameplay/PlayerCommands.cpp:880
 msgid "You don't have enough food to rest."
 msgstr "No tienen comida suficiente para descansar."
 
@@ -105600,68 +105624,68 @@ msgid "There are hostile enemies near!"
 msgstr "¡Hay enemigos cerca!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1728
+#: game/gameplay/GameplayScreenRuntime.cpp:1730
 msgid "You asked the others to rest."
 msgstr "Pidieron a los demás que descansen."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1752
+#: game/gameplay/GameplayScreenRuntime.cpp:1754
 msgid "The rest is off: {reason}"
 msgstr "No se puede descansar: {reason}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1778
+#: game/gameplay/GameplayScreenRuntime.cpp:1780
 msgid "The party rests."
 msgstr "El grupo descansa."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1778
+#: game/gameplay/GameplayScreenRuntime.cpp:1780
 msgid "The party waits."
 msgstr "El grupo espera."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1810
+#: game/gameplay/GameplayScreenRuntime.cpp:1812
 msgid "You are rested."
 msgstr "Ya descansaron."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1945
+#: game/gameplay/GameplayScreenRuntime.cpp:1947
 msgid "Choose an answer: the other players are waiting"
 msgstr "Elegir una respuesta: los demás jugadores están esperando"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:2293
+#: game/gameplay/GameplayScreenRuntime.cpp:2295
 msgid "Your rest is interrupted."
 msgstr "Su descanso se interrumpe."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3191
+#: game/gameplay/GameplayScreenRuntime.cpp:3193
 msgid "Turn-based mode is not available in a co-op game."
 msgstr "El modo por turnos no está disponible en una partida cooperativa."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3198
+#: game/gameplay/GameplayScreenRuntime.cpp:3200
 msgid "Not while time stands still"
 msgstr "No mientras el tiempo esté detenido"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3218
+#: game/gameplay/GameplayScreenRuntime.cpp:3220
 msgid "Cannot leave turn-based mode now."
 msgstr "Ahora no se puede salir del modo por turnos."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3223
+#: game/gameplay/GameplayScreenRuntime.cpp:3225
 msgid "Turn-based mode"
 msgstr "Modo por turnos"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3900
+#: game/gameplay/GameplayScreenRuntime.cpp:3902
 msgid "That character is not active"
 msgstr "Ese personaje no está activo"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:618 assets_dev/engine/ui/gameplay/menu.yml:109 assets_dev/engine/ui/gameplay/save_game.yml:94
-#: game/gameplay/GameplayScreenRuntime.cpp:4040
+#: game/gameplay/GameplayScreenRuntime.cpp:4042
 msgid "Save Game"
 msgstr "Guardar Partida"
 
@@ -105864,7 +105888,7 @@ msgstr[0] "Reponer comida para {days} día por {price} monedas"
 msgstr[1] "Reponer comida para {days} días por {price} monedas"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:1579 game/gameplay/HouseInteraction.cpp:2416
+#: game/gameplay/HouseInteraction.cpp:1579 game/gameplay/HouseInteraction.cpp:2417
 msgid "Your packs are already full enough."
 msgstr "Ya tienen comida suficiente."
 
@@ -105874,7 +105898,7 @@ msgid "Play Arcomage"
 msgstr "Jugar al Arcomage"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:1629 game/gameplay/HouseInteraction.cpp:2636
+#: game/gameplay/HouseInteraction.cpp:1629 game/gameplay/HouseInteraction.cpp:2637
 msgid ""
 "With your skills, you should be working here as a teacher\n"
 "\n"
@@ -105885,7 +105909,7 @@ msgstr ""
 "Lo siento, no podemos entrenarlos."
 
 # Latin American Spanish, by hand
-#: game/gameplay/HouseInteraction.cpp:1636 game/gameplay/HouseInteraction.cpp:2645
+#: game/gameplay/HouseInteraction.cpp:1636 game/gameplay/HouseInteraction.cpp:2646
 msgid "You need {experience} more experience to train to level {level}"
 msgstr "Faltan {experience} de experiencia para el nivel {level}"
 
@@ -105991,7 +106015,7 @@ msgid "Pay Fine"
 msgstr "Pagar Multa"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:1846 game/gameplay/HouseInteraction.cpp:2540 game/gameplay/HouseInteraction.cpp:2578
+#: game/gameplay/HouseInteraction.cpp:1846 game/gameplay/HouseInteraction.cpp:2541 game/gameplay/HouseInteraction.cpp:2579
 msgid "You do not owe a fine."
 msgstr "No deben ninguna multa."
 
@@ -106048,7 +106072,7 @@ msgid "Healing is not offered here."
 msgstr "Aquí no se ofrecen curaciones."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2275 game/gameplay/HouseInteraction.cpp:2748
+#: game/gameplay/HouseInteraction.cpp:2275 game/gameplay/HouseInteraction.cpp:2749
 msgid "No character is selected."
 msgstr "No hay ningún personaje seleccionado."
 
@@ -106068,37 +106092,37 @@ msgid "You need {price} gold for healing."
 msgstr "Necesitan {price} monedas para sanar."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2319
+#: game/gameplay/HouseInteraction.cpp:2320
 msgid "The temple restores {name} for {price} gold."
 msgstr "El templo restablece a {name} por {price} monedas."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2329
+#: game/gameplay/HouseInteraction.cpp:2330
 msgid "Donations are not accepted here."
 msgstr "Aquí no se aceptan donaciones."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2337
+#: game/gameplay/HouseInteraction.cpp:2338
 msgid "You need {price} gold to donate here."
 msgstr "Necesitan {price} monedas para donar aquí."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2383 game/gameplay/HouseInteraction.cpp:2485
+#: game/gameplay/HouseInteraction.cpp:2384 game/gameplay/HouseInteraction.cpp:2486
 msgid "Thank You"
 msgstr "Gracias"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2397
+#: game/gameplay/HouseInteraction.cpp:2398
 msgid "You need {price} gold to rent a room."
 msgstr "Necesitan {price} monedas para alquilar una habitación."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2428
+#: game/gameplay/HouseInteraction.cpp:2429
 msgid "You need {price} gold for provisions."
 msgstr "Necesitan {price} monedas para las provisiones."
 
 # Latin American Spanish, by hand
-#: game/gameplay/HouseInteraction.cpp:2437
+#: game/gameplay/HouseInteraction.cpp:2438
 msgid "The innkeeper fills your packs to {days} days."
 msgid_plural "The innkeeper fills your packs to {days} days."
 msgstr[0] "El posadero repone su comida para {days} día."
@@ -106110,22 +106134,22 @@ msgid "{name} is in no condition to do anything"
 msgstr "{name} no está en condiciones de hacer nada"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2451
+#: game/gameplay/HouseInteraction.cpp:2452
 msgid "You need {price} gold for a drink."
 msgstr "Necesitan {price} monedas para un trago."
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/rulesets/maw/events/maps/outb1_maw.lua:44 game/gameplay/HouseInteraction.cpp:2458
+#: assets_dev/engine/rulesets/maw/events/maps/outb1_maw.lua:44 game/gameplay/HouseInteraction.cpp:2459
 msgid "Refreshing!"
 msgstr "¡Refrescante!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2478
+#: game/gameplay/HouseInteraction.cpp:2479
 msgid "You need {price} gold for a tip."
 msgstr "Necesitan {price} monedas para una propina."
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/npc_topic_text.txt:5043 game/gameplay/HouseInteraction.cpp:2504
+#: assets_dev/engine/data_tables/npc_topic_text.txt:5043 game/gameplay/HouseInteraction.cpp:2505
 msgid ""
 "Well, If Loretta's got a new scheme, count me in!\n"
 "But you better get all the other companies to sign up!"
@@ -106133,111 +106157,111 @@ msgstr ""
 "Bueno, si Loretta tiene un plan nuevo, ¡cuenten conmigo! Pero más vale que logren que todas las demás empresas se sumen."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2530
+#: game/gameplay/HouseInteraction.cpp:2531
 msgid "Your current fine is {fine} gold."
 msgstr "Su multa actual es de {fine} monedas."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2546
+#: game/gameplay/HouseInteraction.cpp:2547
 msgid "You need {fine} gold to pay your fine."
 msgstr "Necesitan {fine} monedas para pagar la multa."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2554
+#: game/gameplay/HouseInteraction.cpp:2555
 msgid "Your fine has been paid."
 msgstr "Pagaron la multa."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2595
+#: game/gameplay/HouseInteraction.cpp:2596
 msgid "You have served one year in prison."
 msgstr "Cumplieron un año de prisión."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2608
+#: game/gameplay/HouseInteraction.cpp:2609
 msgid "{name} forgets every talent; the points are free again."
 msgstr "{name} olvida todos sus talentos; los puntos vuelven a estar libres."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2621
+#: game/gameplay/HouseInteraction.cpp:2622
 msgid "No character is selected for training."
 msgstr "No hay ningún personaje seleccionado para entrenar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2665
+#: game/gameplay/HouseInteraction.cpp:2666
 msgid "You need {price} gold for training."
 msgstr "Necesitan {price} monedas para el entrenamiento."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2686
+#: game/gameplay/HouseInteraction.cpp:2687
 msgid "Training is not available right now."
 msgstr "El entrenamiento no está disponible en este momento."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2729
+#: game/gameplay/HouseInteraction.cpp:2730
 msgid "{name} is now level {level} and has earned {points} skill points!"
 msgstr "¡{name} sube al nivel {level} y gana {points} puntos de habilidad!"
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2740 game/gameplay/HouseInteraction.cpp:2783
+#: game/gameplay/HouseInteraction.cpp:2741 game/gameplay/HouseInteraction.cpp:2784
 msgid "That lesson is not available."
 msgstr "Esa lección no está disponible."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2761
+#: game/gameplay/HouseInteraction.cpp:2762
 msgid "{name} cannot learn {skill} here."
 msgstr "{name} no puede aprender {skill} aquí."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2789
+#: game/gameplay/HouseInteraction.cpp:2790
 msgid "{name} learns {skill} for {price} gold."
 msgstr "{name} aprende {skill} por {price} monedas."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2805
+#: game/gameplay/HouseInteraction.cpp:2806
 msgid "This service is not implemented yet."
 msgstr "Este servicio aún no está implementado."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2822
+#: game/gameplay/HouseInteraction.cpp:2823
 msgid "The ledger is not sold here."
 msgstr "Aquí no se vende el registro de maestros."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2844
+#: game/gameplay/HouseInteraction.cpp:2845
 msgid ""
 "Arcomage uses the house deck. Build your tower, destroy theirs, or win on resources."
 msgstr ""
 "El Arcomage se juega con la baraja de la casa. Construyan su torre, destruyan la del rival o ganen por recursos."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2851
+#: game/gameplay/HouseInteraction.cpp:2852
 msgid ""
 "Arcomage victory conditions depend on the inn. This tavern flow is not implemented yet."
 msgstr ""
 "Las condiciones de victoria del Arcomage dependen de la posada. Esta partida de taberna aún no está implementada."
 
 # machine translation (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2857
+#: game/gameplay/HouseInteraction.cpp:2858
 msgid "Arcomage play is not implemented yet."
 msgstr "El juego del Arcomage aún no está implementado."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2877
+#: game/gameplay/HouseInteraction.cpp:2878
 msgid "You are not carrying any gold."
 msgstr "No llevan oro."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2881
+#: game/gameplay/HouseInteraction.cpp:2882
 msgid "Deposited {gold} gold."
 msgstr "Se depositaron {gold} monedas."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2892
+#: game/gameplay/HouseInteraction.cpp:2893
 msgid "You do not have any gold in the bank."
 msgstr "No tienen oro en el banco."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/HouseInteraction.cpp:2896
+#: game/gameplay/HouseInteraction.cpp:2897
 msgid "Withdrew {gold} gold."
 msgstr "Se retiraron {gold} monedas."
 
@@ -106399,7 +106423,7 @@ msgstr "Ese objeto no está disponible."
 
 # Latin American Spanish interface rewrite (Claude), review
 #: engine/Localization.h:58 game/gameplay/HouseServiceRuntime.cpp:1916 game/gameplay/HouseServiceRuntime.cpp:1974
-#: game/gameplay/HouseServiceRuntime.cpp:2517 game/gameplay/HouseServiceRuntime.cpp:2636 game/party/Party.cpp:5411
+#: game/gameplay/HouseServiceRuntime.cpp:2517 game/gameplay/HouseServiceRuntime.cpp:2636 game/party/Party.cpp:5422
 msgid "Not enough gold."
 msgstr "No tienen suficiente oro."
 
@@ -106442,9 +106466,9 @@ msgstr[1] "Venden {count} objetos por {gold} monedas."
 
 # machine translation (Claude), review
 #: game/gameplay/HouseServiceRuntime.cpp:2348 game/gameplay/HouseServiceRuntime.cpp:2464 game/gameplay/HouseServiceRuntime.cpp:2583
-#: game/party/Party.cpp:7508 game/party/Party.cpp:7604 game/party/Party.cpp:7698
-#: game/party/Party.cpp:7763 game/party/Party.cpp:7831 game/party/Party.cpp:7927
-#: game/party/Party.cpp:8018 game/party/Party.cpp:8080
+#: game/party/Party.cpp:7519 game/party/Party.cpp:7615 game/party/Party.cpp:7709
+#: game/party/Party.cpp:7774 game/party/Party.cpp:7842 game/party/Party.cpp:7938
+#: game/party/Party.cpp:8029 game/party/Party.cpp:8091
 msgid "No item there."
 msgstr "Ahí no hay ningún objeto."
 
@@ -106558,7 +106582,7 @@ msgid "You found {gold} gold (followers take {share})!"
 msgstr "¡Encuentran {gold} monedas ({share} para los seguidores)!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/gameplay/NpcFollowerRuntime.cpp:424 game/indoor/IndoorWorldRuntime.cpp:17706 game/outdoor/OutdoorWorldRuntime.cpp:19085
+#: game/gameplay/NpcFollowerRuntime.cpp:424 game/indoor/IndoorWorldRuntime.cpp:17707 game/outdoor/OutdoorWorldRuntime.cpp:19086
 msgid "You found {gold} gold!"
 msgstr "¡Encuentran {gold} monedas!"
 
@@ -106579,33 +106603,33 @@ msgid "You are burning!"
 msgstr "¡Se están quemando!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/indoor/IndoorWorldRuntime.cpp:17666 game/outdoor/OutdoorWorldRuntime.cpp:19045
+#: game/indoor/IndoorWorldRuntime.cpp:17667 game/outdoor/OutdoorWorldRuntime.cpp:19046
 msgid "You need Stealing skill."
 msgstr "Necesitan la habilidad Robo."
 
 # machine translation (Claude), review
-#: game/indoor/IndoorWorldRuntime.cpp:17677 game/outdoor/OutdoorWorldRuntime.cpp:19056
+#: game/indoor/IndoorWorldRuntime.cpp:17678 game/outdoor/OutdoorWorldRuntime.cpp:19057
 msgid "Too far away."
 msgstr "Demasiado lejos."
 
 # machine translation (Claude), review
-#: game/indoor/IndoorWorldRuntime.cpp:17679 game/outdoor/OutdoorWorldRuntime.cpp:19058
+#: game/indoor/IndoorWorldRuntime.cpp:17680 game/outdoor/OutdoorWorldRuntime.cpp:19059
 msgid "Nothing to steal."
 msgstr "No hay nada que robar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/indoor/IndoorWorldRuntime.cpp:17681 game/outdoor/OutdoorWorldRuntime.cpp:19060
+#: game/indoor/IndoorWorldRuntime.cpp:17682 game/outdoor/OutdoorWorldRuntime.cpp:19061
 msgid "Caught stealing!"
 msgstr "¡Los atrapan robando!"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/indoor/IndoorWorldRuntime.cpp:17682 game/outdoor/OutdoorWorldRuntime.cpp:19061
+#: game/indoor/IndoorWorldRuntime.cpp:17683 game/outdoor/OutdoorWorldRuntime.cpp:19062
 msgid "Failed to steal."
 msgstr "No logran robar."
 
 # machine translation (Claude), review
-#: game/indoor/IndoorWorldRuntime.cpp:24425 game/indoor/IndoorWorldRuntime.cpp:25204 game/outdoor/OutdoorWorldRuntime.cpp:18209
-#: game/outdoor/OutdoorWorldRuntime.cpp:23347
+#: game/indoor/IndoorWorldRuntime.cpp:24428 game/indoor/IndoorWorldRuntime.cpp:25207 game/outdoor/OutdoorWorldRuntime.cpp:18210
+#: game/outdoor/OutdoorWorldRuntime.cpp:23350
 msgid "Another player is using this"
 msgstr "Otro jugador está usando esto"
 
@@ -106651,7 +106675,7 @@ msgid "You can not do that while you are underwater!"
 msgstr "¡No pueden hacer eso bajo el agua!"
 
 # machine translation (Claude), review
-#: game/items/InventoryItemUseRuntime.cpp:1053 game/party/PartySpellSystem.h:216
+#: game/items/InventoryItemUseRuntime.cpp:1053 game/party/PartySpellSystem.h:235
 msgid "Spells do not work here"
 msgstr "Los hechizos no funcionan aquí"
 
@@ -107278,279 +107302,279 @@ msgid "{minutes}m"
 msgstr "{minutes}m"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:2208
+#: game/party/Party.cpp:2209
 msgid "{name}'s {implant} evolves to {stage}"
 msgstr "{implant} de {name} evoluciona a {stage}"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3454
+#: game/party/Party.cpp:3455
 msgid "water damage"
 msgstr "daño por agua"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3481
+#: game/party/Party.cpp:3482
 msgid "burning damage"
 msgstr "daño por quemaduras"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3506
+#: game/party/Party.cpp:3507
 msgid "fall damage"
 msgstr "daño por caída"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3512
+#: game/party/Party.cpp:3513
 msgid "splash"
 msgstr "chapuzón"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3519
+#: game/party/Party.cpp:3520
 msgid "landing"
 msgstr "aterrizaje"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3525
+#: game/party/Party.cpp:3526
 msgid "hard landing"
 msgstr "aterrizaje brusco"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3551 game/party/Party.cpp:3572 game/party/Party.cpp:6807
+#: game/party/Party.cpp:3552 game/party/Party.cpp:3573 game/party/Party.cpp:6818
 msgid "item granted"
 msgstr "objeto recibido"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3579 game/party/Party.cpp:6853
+#: game/party/Party.cpp:3580 game/party/Party.cpp:6864
 msgid "item removed"
 msgstr "objeto quitado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3586
+#: game/party/Party.cpp:3587
 msgid "award granted"
 msgstr "recompensa otorgada"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:3592
+#: game/party/Party.cpp:3593
 msgid "award removed"
 msgstr "recompensa quitada"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:4362 game/party/Party.cpp:4375 game/party/Party.cpp:4404
-#: game/party/Party.cpp:4440 game/party/Party.cpp:4526 game/party/Party.cpp:4788
-#: game/party/Party.cpp:4807 game/party/Party.cpp:4835 game/party/Party.cpp:6895
-#: game/party/Party.cpp:7002 game/party/Party.cpp:7032 game/party/Party.cpp:7192
+#: game/party/Party.cpp:4370 game/party/Party.cpp:4383 game/party/Party.cpp:4412
+#: game/party/Party.cpp:4448 game/party/Party.cpp:4534 game/party/Party.cpp:4796
+#: game/party/Party.cpp:4815 game/party/Party.cpp:4843 game/party/Party.cpp:6906
+#: game/party/Party.cpp:7013 game/party/Party.cpp:7043 game/party/Party.cpp:7203
 msgid "inventory full"
 msgstr "inventario lleno"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/Party.cpp:5405 game/party/Party.cpp:5417
+#: game/party/Party.cpp:5416 game/party/Party.cpp:5428
 msgid "No skills can be reset."
 msgstr "No hay habilidades que reiniciar."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/Party.cpp:5424
+#: game/party/Party.cpp:5435
 msgid "{name}'s skills were reset: {points} skill points."
 msgstr ""
 "Se reiniciaron las habilidades de {name}: {points} Puntos de Habilidad."
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:5491 game/party/Party.cpp:5519
+#: game/party/Party.cpp:5502 game/party/Party.cpp:5530
 msgid "party member recruited"
 msgstr "miembro reclutado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:5562
+#: game/party/Party.cpp:5573
 msgid "adventurer moved to inn"
 msgstr "aventurero enviado a la posada"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:5578
+#: game/party/Party.cpp:5589
 msgid "adventurer hired from inn"
 msgstr "aventurero contratado en la posada"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:5668
+#: game/party/Party.cpp:5679
 msgid "party member dismissed"
 msgstr "miembro despedido"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:5692
+#: game/party/Party.cpp:5703
 msgid "party member replaced from roster"
 msgstr "miembro reemplazado desde la lista"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:6878
+#: game/party/Party.cpp:6889
 msgid "item picked up"
 msgstr "objeto recogido"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:6900 game/party/Party.cpp:7047
+#: game/party/Party.cpp:6911 game/party/Party.cpp:7058
 msgid "item moved"
 msgstr "objeto movido"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:6968
+#: game/party/Party.cpp:6979
 msgid "not enough room to sort"
 msgstr "no hay espacio para ordenar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:6973
+#: game/party/Party.cpp:6984
 msgid "inventory sorted"
 msgstr "inventario ordenado"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7018
+#: game/party/Party.cpp:7029
 msgid "Only potions, bottles and reagents go here"
 msgstr "Aquí solo van pociones, botellas y reactivos"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7019
+#: game/party/Party.cpp:7030
 msgid "Only crafting materials go here"
 msgstr "Aquí solo van materiales de artesanía"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7020
+#: game/party/Party.cpp:7031
 msgid "Only quest items go here"
 msgstr "Aquí solo van objetos de misión"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:7047 game/party/Party.cpp:7234
+#: game/party/Party.cpp:7058 game/party/Party.cpp:7245
 msgid "item swapped"
 msgstr "objetos intercambiados"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:7072
+#: game/party/Party.cpp:7083
 msgid "item unequipped"
 msgstr "objeto desequipado"
 
 # machine translation (Claude), review
-#: game/party/Party.cpp:7136 game/party/Party.cpp:7137 game/party/Party.cpp:7174
+#: game/party/Party.cpp:7147 game/party/Party.cpp:7148 game/party/Party.cpp:7185
 msgid "cannot equip"
 msgstr "no se puede equipar"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/Party.cpp:7151
+#: game/party/Party.cpp:7162
 msgid "Level {level} required"
 msgstr "Requiere nivel {level}"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:7238
+#: game/party/Party.cpp:7249
 msgid "item equipped"
 msgstr "objeto equipado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:7568 game/party/Party.cpp:7730 game/party/Party.cpp:7892
-#: game/party/Party.cpp:8051
+#: game/party/Party.cpp:7579 game/party/Party.cpp:7741 game/party/Party.cpp:7903
+#: game/party/Party.cpp:8062
 msgid "item identified"
 msgstr "objeto identificado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:7665 game/party/Party.cpp:7796 game/party/Party.cpp:7989
-#: game/party/Party.cpp:8114
+#: game/party/Party.cpp:7676 game/party/Party.cpp:7807 game/party/Party.cpp:8000
+#: game/party/Party.cpp:8125
 msgid "item repaired"
 msgstr "objeto reparado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:8149
+#: game/party/Party.cpp:8160
 msgid "class changed"
 msgstr "clase cambiada"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/party/Party.cpp:8297
+#: game/party/Party.cpp:8308
 msgid "lich transformation applied"
 msgstr "transformación en liche aplicada"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/Party.cpp:8543
+#: game/party/Party.cpp:8554
 msgid "An equipped relic exacts its weekly price"
 msgstr "Una reliquia equipada cobra su precio semanal"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/PartySpellSystem.cpp:1498
+#: game/party/PartySpellSystem.cpp:1520
 msgid "Divine Intervention is blocked by equipped gear"
 msgstr "El equipo puesto bloquea Intervención Divina"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/PartySpellSystem.cpp:1521
+#: game/party/PartySpellSystem.cpp:1543
 msgid "Your magic scatters in the null field"
 msgstr "La magia se dispersa en el campo nulo"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/PartySpellSystem.cpp:1597 game/party/PartySpellSystem.cpp:1624
+#: game/party/PartySpellSystem.cpp:1619 game/party/PartySpellSystem.cpp:1646
 msgid "Not skilled enough"
 msgstr "Habilidad insuficiente"
 
 # machine translation (Claude), review
-#: game/party/PartySpellSystem.cpp:1663
+#: game/party/PartySpellSystem.cpp:1685
 msgid "Already channelling"
 msgstr "Ya está canalizando"
 
 # machine translation (Claude), review
-#: game/party/PartySpellSystem.cpp:1773
+#: game/party/PartySpellSystem.cpp:1795
 msgid "Not enough mana to hold {spell}"
 msgstr "No hay maná suficiente para mantener {spell}"
 
 # machine translation (Claude), review
-#: game/party/PartySpellSystem.cpp:1781
+#: game/party/PartySpellSystem.cpp:1803
 msgid "{spell} held by {name}"
 msgstr "{name} mantiene {spell}"
 
 # machine translation (Claude), review
-#: game/party/PartySpellSystem.cpp:1784 game/ui/GameplayJournalAuras.cpp:679
+#: game/party/PartySpellSystem.cpp:1806 game/ui/GameplayJournalAuras.cpp:679
 msgid "{spell} released"
 msgstr "Liberado: {spell}"
 
 # machine translation (Claude), review
-#: game/party/PartySpellSystem.cpp:1811
+#: game/party/PartySpellSystem.cpp:1833
 msgid "{spell} is ready again in {seconds} s"
 msgstr "{spell} estará listo de nuevo en {seconds} s"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:589 game/party/PartySpellSystem.cpp:1837
+#: assets_dev/engine/data_tables/english/Global.txt:589 game/party/PartySpellSystem.cpp:1859
 msgid "Not enough spell points"
 msgstr "No tiene suficientes puntos de hechizo"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/PartySpellSystem.cpp:1917 game/party/PartySpellSystem.cpp:2367
+#: game/party/PartySpellSystem.cpp:1939 game/party/PartySpellSystem.cpp:2389
 msgid "Need character target"
 msgstr "Requiere un personaje"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/PartySpellSystem.cpp:1985
+#: game/party/PartySpellSystem.cpp:2007
 msgid "Select item target"
 msgstr "Elegir un objeto como objetivo"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/PartySpellSystem.cpp:2070 game/party/PartySpellSystem.cpp:2080 game/party/PartySpellSystem.cpp:2089
-#: game/party/PartySpellSystem.cpp:2766
+#: game/party/PartySpellSystem.cpp:2092 game/party/PartySpellSystem.cpp:2102 game/party/PartySpellSystem.cpp:2111
+#: game/party/PartySpellSystem.cpp:2788
 msgid "Need spell UI"
 msgstr "Requiere la interfaz"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:494 game/party/PartySpellSystem.cpp:308
+#: assets_dev/engine/data_tables/english/Global.txt:494 game/party/PartySpellSystem.cpp:330
 msgid "Can't cast Meteor Shower indoors!"
 msgstr "¡No pueden lanzar Lluvia de Meteoros en interiores!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:498 game/party/PartySpellSystem.cpp:310
+#: assets_dev/engine/data_tables/english/Global.txt:498 game/party/PartySpellSystem.cpp:332
 msgid "Can't cast Starburst indoors!"
 msgstr "¡No pueden lanzar Explosión Estelar en interiores!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:497 game/party/PartySpellSystem.cpp:312
+#: assets_dev/engine/data_tables/english/Global.txt:497 game/party/PartySpellSystem.cpp:334
 msgid "Can not cast Fly indoors!"
 msgstr "¡No pueden lanzar Vuelo en interiores!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:502 game/party/PartySpellSystem.cpp:314
+#: assets_dev/engine/data_tables/english/Global.txt:502 game/party/PartySpellSystem.cpp:336
 msgid "Can't cast Armageddon indoors!"
 msgstr "¡No pueden lanzar Apocalipsis en interiores!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:495 game/party/PartySpellSystem.cpp:323
+#: assets_dev/engine/data_tables/english/Global.txt:495 game/party/PartySpellSystem.cpp:345
 msgid "Can't cast Inferno outdoors!"
 msgstr "¡No pueden lanzar Infierno en exteriores!"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:500 game/party/PartySpellSystem.cpp:325
+#: assets_dev/engine/data_tables/english/Global.txt:500 game/party/PartySpellSystem.cpp:347
 msgid "Can't cast Prismatic Light outdoors!"
 msgstr "¡No pueden lanzar Luz Prismática en exteriores!"
 
@@ -107570,7 +107594,7 @@ msgid "Item is not of high enough quality"
 msgstr "El objeto no tiene calidad suficiente"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/party/PartySpellSystem.h:215
+#: game/party/PartySpellSystem.h:234
 msgid "You can't do that while underwater"
 msgstr "No pueden hacer eso bajo el agua"
 
@@ -107852,7 +107876,7 @@ msgstr "Implantes"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:436 game/party/SkillData.cpp:433 game/rules/SoloTalents.cpp:489
-#: game/rules/maw/MawItemRules.cpp:3937 game/ui/GameplayAlchemyBenchView.cpp:398 game/ui/GameplayHudOverlaySupport.cpp:1811
+#: game/rules/maw/MawItemRules.cpp:3938 game/ui/GameplayAlchemyBenchView.cpp:398 game/ui/GameplayHudOverlaySupport.cpp:1811
 #: game/ui/GameplayJournalAuras.cpp:101 game/ui/GameplayJournalTrainers.cpp:63 game/ui/screens/NewGameScreenPartySheet.cpp:100
 #: game/ui/screens/PartyCreationSheet.cpp:18
 msgid "Expert"
@@ -107861,14 +107885,14 @@ msgstr "Experto"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:435 assets_dev/engine/data_tables/english/class.txt:26 assets_dev/engine/data_tables/monster_data.txt:310
 #: assets_dev/engine/data_tables/npc_topic.txt:815 assets_dev/engine/data_tables/npc_topic.txt:816 game/party/SkillData.cpp:435
-#: game/rules/SoloTalents.cpp:489 game/rules/maw/MawItemRules.cpp:3937 game/ui/GameplayAlchemyBenchView.cpp:400
+#: game/rules/SoloTalents.cpp:489 game/rules/maw/MawItemRules.cpp:3938 game/ui/GameplayAlchemyBenchView.cpp:400
 #: game/ui/GameplayHudOverlaySupport.cpp:1812 game/ui/GameplayJournalAuras.cpp:102 game/ui/GameplayJournalTrainers.cpp:63
 #: game/ui/screens/NewGameScreenPartySheet.cpp:101 game/ui/screens/PartyCreationSheet.cpp:19
 msgid "Master"
 msgstr "Maestro"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:228 game/party/SkillData.cpp:437 game/rules/maw/MawItemRules.cpp:3937
+#: assets_dev/engine/data_tables/english/Global.txt:228 game/party/SkillData.cpp:437 game/rules/maw/MawItemRules.cpp:3938
 #: game/ui/GameplayAlchemyBenchView.cpp:402 game/ui/GameplayJournalAuras.cpp:102 game/ui/screens/NewGameScreenPartySheet.cpp:101
 #: game/ui/screens/PartyCreationSheet.cpp:19
 msgid "Grandmaster"
@@ -108051,7 +108075,7 @@ msgstr "Lanza"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:279 assets_dev/engine/data_tables/items.txt:59 assets_dev/engine/data_tables/items.txt:60
 #: assets_dev/engine/data_tables/items.txt:61 assets_dev/engine/data_tables/items.txt:62 assets_dev/engine/data_tables/items.txt:63
-#: assets_dev/engine/ui/gameplay/settings_game.yml:911 assets_dev/engine/ui/menu/settings_catalog.yml:921 game/rules/LootFilter.cpp:58
+#: assets_dev/engine/ui/gameplay/settings_game.yml:911 assets_dev/engine/ui/menu/settings_catalog.yml:929 game/rules/LootFilter.cpp:58
 #: game/rules/SoloTalents.cpp:491 game/ui/screens/NewGameScreen.cpp:2474
 msgid "Bow"
 msgstr "Arco"
@@ -108266,70 +108290,80 @@ msgid "Chance to resist poison and death: {chance}"
 msgstr "Probabilidad de resistir el veneno y la muerte: {chance}"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:289
+#: game/rules/SkillRules.cpp:309
+msgid "Active conditions: {conditions}"
+msgstr "Condiciones activas: {conditions}"
+
+# machine translation (Claude), review
+#: game/rules/SkillRules.cpp:321
+msgid "Primary stats changed by: {condition}"
+msgstr "Atributos principales alterados por: {condition}"
+
+# machine translation (Claude), review
+#: game/rules/SkillRules.cpp:341
 msgid "Melee damage: {bonus}"
 msgstr "Daño cuerpo a cuerpo: {bonus}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/SkillRules.cpp:295
+#: game/rules/SkillRules.cpp:347
 msgid "Spell points: {bonus}"
 msgstr "Puntos de Hechizo: {bonus}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/SkillRules.cpp:296
+#: game/rules/SkillRules.cpp:348
 msgid "No effect on this class's spell points"
 msgstr "Sin efecto en los Puntos de Hechizo de esta clase"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:300
+#: game/rules/SkillRules.cpp:352
 msgid "Chance to resist curses: {chance}"
 msgstr "Probabilidad de resistir maldiciones: {chance}"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:303
+#: game/rules/SkillRules.cpp:355
 msgid "Chance to resist mana drain: {chance}"
 msgstr "Probabilidad de resistir el drenaje de maná: {chance}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/SkillRules.cpp:308
+#: game/rules/SkillRules.cpp:360
 msgid "Hit points: {bonus}"
 msgstr "Puntos de Vida: {bonus}"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:310
+#: game/rules/SkillRules.cpp:362
 msgid "Chance to resist disease, sleep, weakness and aging: {chance}"
 msgstr ""
 "Probabilidad de resistir enfermedad, sueño, debilidad y envejecimiento: {chance}"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:314
+#: game/rules/SkillRules.cpp:366
 msgid "Attack and Shoot: {bonus}"
 msgstr "Ataque y Disparo: {bonus}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/SkillRules.cpp:318
+#: game/rules/SkillRules.cpp:370
 msgid "Armor class: {bonus}"
 msgstr "Clase de Armadura: {bonus}"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:319
+#: game/rules/SkillRules.cpp:371
 msgid "Recovery time: {bonus}"
 msgstr "Tiempo de recuperación: {bonus}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/SkillRules.cpp:325
+#: game/rules/SkillRules.cpp:377
 msgid "Physical damage taken: {share} less on average"
 msgstr "Daño físico recibido: {share} menos en promedio"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:328
+#: game/rules/SkillRules.cpp:380
 msgid ""
 "Also improves every resistance and every chance to resist curses, poison, disease and other monster effects"
 msgstr ""
 "También mejora todas las resistencias y todas las probabilidades de resistir maldiciones, veneno, enfermedad y otros efectos de los monstruos"
 
 # machine translation (Claude), review
-#: game/rules/SkillRules.cpp:334
+#: game/rules/SkillRules.cpp:386
 msgid "Next bonus threshold: {value}"
 msgstr "Siguiente umbral de bonificación: {value}"
 
@@ -109313,7 +109347,7 @@ msgid "Works on weapons, armour and jewellery only"
 msgstr "Solo funciona en armas, armaduras y joyas"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/maw/MawCraftingRules.cpp:520 game/rules/maw/MawItemRules.cpp:3428
+#: game/rules/maw/MawCraftingRules.cpp:520 game/rules/maw/MawItemRules.cpp:3429
 msgid "Identify the item first"
 msgstr "Primero hay que identificar el objeto"
 
@@ -109813,47 +109847,47 @@ msgstr ""
 "La grieta de {map} sigue abierta. Despéjenla o pidan a quien les dio el mapa que la cierre."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/maw/MawItemRules.cpp:3422
+#: game/rules/maw/MawItemRules.cpp:3423
 msgid "Not enough disarm skill"
 msgstr "Desarmar Trampas insuficiente"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/rules/maw/MawItemRules.cpp:3626
+#: game/rules/maw/MawItemRules.cpp:3627
 msgid "{item} can't be repaired by your party: take it to a shop"
 msgstr "No pueden reparar {item}: llévenlo a una tienda"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/rules/maw/MawItemRules.cpp:3654
+#: game/rules/maw/MawItemRules.cpp:3655
 msgid "{item} can't be identified by your party: take it to a shop"
 msgstr "No pueden identificar {item}: llévenlo a una tienda"
 
 # machine translation (Claude, Latin American Spanish), review
-#: game/rules/maw/MawItemRules.cpp:3728
+#: game/rules/maw/MawItemRules.cpp:3729
 msgid "Couldn't identify {item}: take it or leave it"
 msgstr "No pudieron identificar {item}: llévenlo o déjenlo"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawItemRules.cpp:3917
+#: game/rules/maw/MawItemRules.cpp:3918
 msgid "{name}: {change}%"
 msgstr "{name}: {change}%"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:452 game/rules/maw/MawItemRules.cpp:3920
+#: assets_dev/engine/data_tables/english/Global.txt:452 game/rules/maw/MawItemRules.cpp:3921
 msgid "Power"
 msgstr "Poder"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawItemRules.cpp:3921 game/rules/maw/MawSkillRules.cpp:1073 game/rules/maw/MawSkillRules.cpp:2090
+#: game/rules/maw/MawItemRules.cpp:3922 game/rules/maw/MawSkillRules.cpp:1073 game/rules/maw/MawSkillRules.cpp:2090
 msgid "Vitality"
 msgstr "Vitalidad"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawItemRules.cpp:3936
+#: game/rules/maw/MawItemRules.cpp:3937
 msgid "Novice"
 msgstr "Normal"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/rules/maw/MawItemRules.cpp:3940
+#: game/rules/maw/MawItemRules.cpp:3941
 msgid "You need at least {mastery} skill in {school} Magic to open the book"
 msgstr ""
 "Necesitan al menos nivel {mastery} en Magia de {school} para abrir el libro"
@@ -110839,7 +110873,7 @@ msgid "Held by {name}"
 msgstr "Mantenido por {name}"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawSpellRules.cpp:2105
+#: game/rules/maw/MawSpellRules.cpp:2107
 msgid "All buffs have been removed"
 msgstr "Se han eliminado todas las mejoras"
 
@@ -112520,11 +112554,6 @@ msgstr "Embriaguez"
 #: game/ui/GameplayBuffHud.cpp:57
 msgid "Unconsciousness"
 msgstr "Inconsciencia"
-
-# machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:604 assets_dev/engine/data_tables/monster_data.txt:433 game/ui/GameplayBuffHud.cpp:58
-msgid "Zombie"
-msgstr "Zombi"
 
 # machine translation (Claude), review
 #: game/ui/GameplayBuffHud.cpp:94
@@ -115305,13 +115334,33 @@ msgstr "Vaciar ranura"
 msgid "{hours} h {minutes} min"
 msgstr "{hours} h {minutes} min"
 
+# machine translation (Claude), review
+#: game/ui/GameplaySoloBarSelector.cpp:1011
+msgid "Empty this key"
+msgstr "Vaciar esta tecla"
+
 # Latin American Spanish interface rewrite (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:1024
+#: game/ui/GameplaySoloBarSelector.cpp:1013
+msgid "Click to put it on key {key}"
+msgstr "Clic para ponerlo en la tecla {key}"
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloBarSelector.cpp:1046
+msgid "Hold: choose what goes on this key"
+msgstr "Mantener presionado: elegir qué va en esta tecla"
+
+# machine translation (Claude), review
+#: game/ui/GameplaySoloBarSelector.cpp:1049
+msgid "{name} (tap: use, hold: change this key)"
+msgstr "{name} (tocar: usar, mantener: cambiar esta tecla)"
+
+# Latin American Spanish interface rewrite (Claude), review
+#: game/ui/GameplaySoloBarSelector.cpp:1053
 msgid "Ctrl+click: choose what goes on this key"
 msgstr "Ctrl+clic: elegir qué va en esta tecla"
 
 # machine translation (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:1028
+#: game/ui/GameplaySoloBarSelector.cpp:1056
 msgid "{name} (click: use, Ctrl+click: change this key)"
 msgstr "{name} (clic: usar, Ctrl+clic: cambiar esta tecla)"
 
@@ -115361,17 +115410,17 @@ msgid "{name} is on key {key}"
 msgstr "{name} está en la tecla {key}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:590
+#: game/ui/GameplaySoloBarSelector.cpp:607
 msgid "Click a key to choose what goes on it"
 msgstr "Clic en una tecla para elegir qué va en ella"
 
 # machine translation (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:885
+#: game/ui/GameplaySoloBarSelector.cpp:902
 msgid "Key {key}"
 msgstr "Tecla {key}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:899
+#: game/ui/GameplaySoloBarSelector.cpp:916
 msgid "Type to search"
 msgstr "Escribir para buscar"
 
@@ -115388,12 +115437,12 @@ msgid "Talents"
 msgstr "Talentos"
 
 # machine translation (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:970
+#: game/ui/GameplaySoloBarSelector.cpp:987
 msgid "Nothing matches the search"
 msgstr "Nada coincide con la búsqueda"
 
 # machine translation (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:970
+#: game/ui/GameplaySoloBarSelector.cpp:987
 msgid "Nothing to put here"
 msgstr "Nada que poner aquí"
 
@@ -115401,16 +115450,6 @@ msgstr "Nada que poner aquí"
 #: game/ui/GameplaySoloBarSelector.cpp:99
 msgid "Actions"
 msgstr "Acciones"
-
-# machine translation (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:994
-msgid "Empty this key"
-msgstr "Vaciar esta tecla"
-
-# Latin American Spanish interface rewrite (Claude), review
-#: game/ui/GameplaySoloBarSelector.cpp:996
-msgid "Click to put it on key {key}"
-msgstr "Clic para ponerlo en la tecla {key}"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/ui/GameplaySoloHud.cpp:774
@@ -116299,10 +116338,10 @@ msgstr "esperar: {food} de comida por día"
 #: assets_dev/engine/ui/gameplay/settings_controls.yml:477 assets_dev/engine/ui/gameplay/settings_keyboard.yml:572 assets_dev/engine/ui/gameplay/settings_keyboard.yml:625
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:678 assets_dev/engine/ui/gameplay/settings_keyboard.yml:731 assets_dev/engine/ui/gameplay/settings_keyboard.yml:784
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:837 assets_dev/engine/ui/gameplay/settings_keyboard.yml:890 assets_dev/engine/ui/gameplay/settings_keyboard.yml:943
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:996 assets_dev/engine/ui/menu/settings_catalog.yml:763 assets_dev/engine/ui/menu/settings_catalog.yml:948
-#: assets_dev/engine/ui/menu/settings_catalog.yml:951 assets_dev/engine/ui/menu/settings_catalog.yml:954 assets_dev/engine/ui/menu/settings_catalog.yml:957
-#: assets_dev/engine/ui/menu/settings_catalog.yml:960 assets_dev/engine/ui/menu/settings_catalog.yml:963 assets_dev/engine/ui/menu/settings_catalog.yml:966
-#: assets_dev/engine/ui/menu/settings_catalog.yml:969 assets_dev/engine/ui/menu/settings_catalog.yml:972 assets_dev/engine/ui/menu/settings_catalog.yml:975
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:996 assets_dev/engine/ui/menu/settings_catalog.yml:763 assets_dev/engine/ui/menu/settings_catalog.yml:956
+#: assets_dev/engine/ui/menu/settings_catalog.yml:959 assets_dev/engine/ui/menu/settings_catalog.yml:962 assets_dev/engine/ui/menu/settings_catalog.yml:965
+#: assets_dev/engine/ui/menu/settings_catalog.yml:968 assets_dev/engine/ui/menu/settings_catalog.yml:971 assets_dev/engine/ui/menu/settings_catalog.yml:974
+#: assets_dev/engine/ui/menu/settings_catalog.yml:977 assets_dev/engine/ui/menu/settings_catalog.yml:980 assets_dev/engine/ui/menu/settings_catalog.yml:983
 #: game/ui/GameplayUiRenderer.cpp:1908
 msgid "Movement"
 msgstr "Movimiento"
@@ -116338,7 +116377,7 @@ msgid "Breath"
 msgstr "Aliento"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/town_portal.yml:199 game/ui/GameplayUiRuntime.cpp:704 game/ui/GameplayWebOfWorlds.cpp:1013
+#: assets_dev/engine/ui/gameplay/town_portal.yml:199 game/ui/GameplayUiRuntime.cpp:705 game/ui/GameplayWebOfWorlds.cpp:1013
 #: game/ui/GameplayWebOfWorlds.cpp:1126
 msgid "Web of Worlds"
 msgstr "Red de Mundos"
@@ -116520,17 +116559,17 @@ msgid "bag {bag}"
 msgstr "bolsa {bag}"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/ui/screens/ArcomageScreen.cpp:1641
+#: game/ui/screens/ArcomageScreen.cpp:1595
 msgid "Arcomage ended in a draw."
 msgstr "La partida de Arcomage terminó en empate."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: game/ui/screens/ArcomageScreen.cpp:1649
+#: game/ui/screens/ArcomageScreen.cpp:1603
 msgid "You lost the Arcomage match."
 msgstr "Perdieron la partida de Arcomage."
 
 # machine translation (Claude), review
-#: game/ui/screens/ArcomageScreen.cpp:1696
+#: game/ui/screens/ArcomageScreen.cpp:1650
 msgid "{card}  {cost} {resource}"
 msgstr "{card}  {cost} {resource}"
 
@@ -117014,7 +117053,7 @@ msgstr "Nombre de la partida"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_game.yml:521 assets_dev/engine/ui/gameplay/settings_gameplay.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:36
-#: assets_dev/engine/ui/menu/settings_catalog.yml:856 game/ui/screens/LoadGameScreen.cpp:1284 game/ui/screens/NewGameScreen.cpp:2277
+#: assets_dev/engine/ui/menu/settings_catalog.yml:864 game/ui/screens/LoadGameScreen.cpp:1284 game/ui/screens/NewGameScreen.cpp:2277
 msgid "Difficulty"
 msgstr "Dificultad"
 
@@ -117279,7 +117318,7 @@ msgid "{levels}+ levels below"
 msgstr "{levels}+ niveles por debajo"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:957 assets_dev/engine/ui/menu/settings_catalog.yml:927 game/ui/screens/MainMenuLootFilter.cpp:157
+#: assets_dev/engine/ui/gameplay/settings_game.yml:957 assets_dev/engine/ui/menu/settings_catalog.yml:935 game/ui/screens/MainMenuLootFilter.cpp:157
 #: game/ui/screens/NewGameScreen.cpp:2482
 msgid "Loot filter"
 msgstr "Filtro de botín"
@@ -117620,7 +117659,8 @@ msgstr "Esquema del control"
 #: assets_dev/engine/ui/gameplay/settings_controls.yml:511 assets_dev/engine/ui/gameplay/settings_controls.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:780
 #: assets_dev/engine/ui/menu/settings_catalog.yml:781 assets_dev/engine/ui/menu/settings_catalog.yml:787 assets_dev/engine/ui/menu/settings_catalog.yml:800
 #: assets_dev/engine/ui/menu/settings_catalog.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:822 assets_dev/engine/ui/menu/settings_catalog.yml:830
-#: assets_dev/engine/ui/menu/settings_catalog.yml:841 game/ui/screens/MainMenuScreen.cpp:1570 game/ui/screens/MainMenuScreen.cpp:1575
+#: assets_dev/engine/ui/menu/settings_catalog.yml:841 assets_dev/engine/ui/menu/settings_catalog.yml:849 game/ui/screens/MainMenuScreen.cpp:1570
+#: game/ui/screens/MainMenuScreen.cpp:1575
 msgid "Gamepad"
 msgstr "Control de juego"
 
@@ -117670,9 +117710,9 @@ msgid "Action Group"
 msgstr "Grupo de acciones"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1897 assets_dev/engine/ui/menu/settings_catalog.yml:1101 assets_dev/engine/ui/menu/settings_catalog.yml:1104
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1107 assets_dev/engine/ui/menu/settings_catalog.yml:1110 assets_dev/engine/ui/menu/settings_catalog.yml:1113
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1116 game/ui/screens/MainMenuScreen.cpp:1648
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1897 assets_dev/engine/ui/menu/settings_catalog.yml:1109 assets_dev/engine/ui/menu/settings_catalog.yml:1112
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1115 assets_dev/engine/ui/menu/settings_catalog.yml:1118 assets_dev/engine/ui/menu/settings_catalog.yml:1121
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1124 game/ui/screens/MainMenuScreen.cpp:1648
 msgid "System"
 msgstr "Sistema"
 
@@ -118134,9 +118174,9 @@ msgid "{difficulty} difficulty · {progression} progression"
 msgstr "Dificultad {difficulty} · progresión {progression}"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:434 assets_dev/engine/ui/gameplay/settings_game.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:849
-#: assets_dev/engine/ui/menu/settings_catalog.yml:850 assets_dev/engine/ui/menu/settings_catalog.yml:855 assets_dev/engine/ui/menu/settings_catalog.yml:868
-#: assets_dev/engine/ui/menu/settings_catalog.yml:877 assets_dev/engine/ui/menu/settings_catalog.yml:889 assets_dev/engine/ui/menu/settings_catalog.yml:895
+#: assets_dev/engine/ui/gameplay/settings_game.yml:434 assets_dev/engine/ui/gameplay/settings_game.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:857
+#: assets_dev/engine/ui/menu/settings_catalog.yml:858 assets_dev/engine/ui/menu/settings_catalog.yml:863 assets_dev/engine/ui/menu/settings_catalog.yml:876
+#: assets_dev/engine/ui/menu/settings_catalog.yml:885 assets_dev/engine/ui/menu/settings_catalog.yml:897 assets_dev/engine/ui/menu/settings_catalog.yml:903
 #: game/ui/screens/NewGameScreen.cpp:2118
 msgid "Ruleset"
 msgstr "Reglamento"
@@ -118192,7 +118232,7 @@ msgid "Credits: {credits}"
 msgstr "Créditos: {credits}"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:574 assets_dev/engine/ui/menu/settings_catalog.yml:869 game/ui/screens/NewGameScreen.cpp:2378
+#: assets_dev/engine/ui/gameplay/settings_game.yml:574 assets_dev/engine/ui/menu/settings_catalog.yml:877 game/ui/screens/NewGameScreen.cpp:2378
 msgid "Progression"
 msgstr "Progresión"
 
@@ -118218,7 +118258,7 @@ msgid "Coming in a later update"
 msgstr "Llegará en una próxima actualización"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:627 assets_dev/engine/ui/menu/settings_catalog.yml:878 game/ui/screens/NewGameScreen.cpp:2410
+#: assets_dev/engine/ui/gameplay/settings_game.yml:627 assets_dev/engine/ui/menu/settings_catalog.yml:886 game/ui/screens/NewGameScreen.cpp:2410
 msgid "Challenge mode"
 msgstr "Modo desafío"
 
@@ -118238,46 +118278,46 @@ msgid "Change any time"
 msgstr "Siempre modificables"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:902 assets_dev/engine/ui/menu/settings_catalog.yml:908
-#: assets_dev/engine/ui/menu/settings_catalog.yml:914 assets_dev/engine/ui/menu/settings_catalog.yml:920 assets_dev/engine/ui/menu/settings_catalog.yml:926
-#: assets_dev/engine/ui/menu/settings_catalog.yml:941 game/ui/screens/NewGameScreen.cpp:2461
+#: assets_dev/engine/ui/gameplay/settings_game.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:910 assets_dev/engine/ui/menu/settings_catalog.yml:916
+#: assets_dev/engine/ui/menu/settings_catalog.yml:922 assets_dev/engine/ui/menu/settings_catalog.yml:928 assets_dev/engine/ui/menu/settings_catalog.yml:934
+#: assets_dev/engine/ui/menu/settings_catalog.yml:949 game/ui/screens/NewGameScreen.cpp:2461
 msgid "Preferences"
 msgstr "Preferencias"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:773 assets_dev/engine/ui/menu/settings_catalog.yml:903 game/ui/screens/NewGameScreen.cpp:2462
+#: assets_dev/engine/ui/gameplay/settings_game.yml:773 assets_dev/engine/ui/menu/settings_catalog.yml:911 game/ui/screens/NewGameScreen.cpp:2462
 msgid "Homing projectiles"
 msgstr "Proyectiles teledirigidos"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:790 assets_dev/engine/ui/menu/settings_catalog.yml:905 game/ui/screens/NewGameScreen.cpp:2463
+#: assets_dev/engine/ui/gameplay/settings_game.yml:790 assets_dev/engine/ui/menu/settings_catalog.yml:913 game/ui/screens/NewGameScreen.cpp:2463
 msgid "Your missiles follow their target."
 msgstr "Los proyectiles del grupo siguen a su objetivo."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:819 assets_dev/engine/ui/menu/settings_catalog.yml:909 game/ui/screens/NewGameScreen.cpp:2466
+#: assets_dev/engine/ui/gameplay/settings_game.yml:819 assets_dev/engine/ui/menu/settings_catalog.yml:917 game/ui/screens/NewGameScreen.cpp:2466
 msgid "Friendly fire"
 msgstr "Fuego amigo"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:836 assets_dev/engine/ui/menu/settings_catalog.yml:911 game/ui/screens/NewGameScreen.cpp:2467
+#: assets_dev/engine/ui/gameplay/settings_game.yml:836 assets_dev/engine/ui/menu/settings_catalog.yml:919 game/ui/screens/NewGameScreen.cpp:2467
 msgid "Your attacks and spells can hurt peaceful townsfolk and guards."
 msgstr ""
 "Los ataques y hechizos del grupo pueden herir a aldeanos pacíficos y a guardias."
 
 # Latin American Spanish, quality review in context (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:865 assets_dev/engine/ui/menu/settings_catalog.yml:915 game/ui/screens/NewGameScreen.cpp:2470
+#: assets_dev/engine/ui/gameplay/settings_game.yml:865 assets_dev/engine/ui/menu/settings_catalog.yml:923 game/ui/screens/NewGameScreen.cpp:2470
 msgid "Trainer hints"
 msgstr "Pistas de entrenadores"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:882 assets_dev/engine/ui/menu/settings_catalog.yml:917 game/ui/screens/NewGameScreen.cpp:2471
+#: assets_dev/engine/ui/gameplay/settings_game.yml:882 assets_dev/engine/ui/menu/settings_catalog.yml:925 game/ui/screens/NewGameScreen.cpp:2471
 msgid "Skill popups name the nearest teacher of the next mastery."
 msgstr ""
 "La ventana de cada habilidad indica el profesor más cercano para la siguiente maestría."
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:928 assets_dev/engine/ui/menu/settings_catalog.yml:923 game/ui/screens/NewGameScreen.cpp:2475
+#: assets_dev/engine/ui/gameplay/settings_game.yml:928 assets_dev/engine/ui/menu/settings_catalog.yml:931 game/ui/screens/NewGameScreen.cpp:2475
 msgid ""
 "Off: bows, crossbows and dragon breath do not shoot. A melee-only challenge."
 msgstr ""
@@ -118303,12 +118343,12 @@ msgstr ""
 "El botín que no se quiere llevar se convierte en oro (40 % de su valor)."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1010 assets_dev/engine/ui/menu/settings_catalog.yml:942 game/ui/screens/NewGameScreen.cpp:2509
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1010 assets_dev/engine/ui/menu/settings_catalog.yml:950 game/ui/screens/NewGameScreen.cpp:2509
 msgid "Disintegration"
 msgstr "Desintegración"
 
 # Latin American Spanish interface rewrite (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1027 assets_dev/engine/ui/menu/settings_catalog.yml:944 game/ui/screens/NewGameScreen.cpp:2510
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1027 assets_dev/engine/ui/menu/settings_catalog.yml:952 game/ui/screens/NewGameScreen.cpp:2510
 msgid ""
 "A companion slain far past death leaves the party for the Adventurer's Inn."
 msgstr ""

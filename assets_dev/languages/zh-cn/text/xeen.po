@@ -19,7 +19,7 @@ msgstr "暗面"
 msgid ""
 "Energy disks (Ellinger needs 20): the Gremlin Court (3), Sharla's sprites and the Temple of Bark (2 and 2), Graalg's ogres (2), the Southern, Western and Eastern Towers (2 each), the Chalice of Protection (2), Gurodel's giants (2), Castle Kalindra's own safes."
 msgstr ""
-"能量盘（埃林格需要 20 个）：地精王庭（3）、莎拉的小精灵和树皮神殿（各 2）、格拉尔格的食人妖（2）、南塔、西塔和东塔（各 2）、守护圣杯（2）、古罗德尔的巨人（2），以及卡琳德拉城堡自己的保险箱。"
+"能量盘（埃林格需要 20 个）：地精王庭（3）、莎拉的小精灵和树皮神殿（各 2）、格拉尔格的食人魔（2）、南塔、西塔和东塔（各 2）、守护圣杯（2）、古罗德尔的巨人（2），以及卡琳德拉城堡自己的保险箱。"
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:11
 msgid ""
@@ -225,7 +225,7 @@ msgstr "希瓦娜自由了，正在回莎拉树屋的路上。"
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:48
 msgid ""
 "Ogre Pass, in Sprite Forest: Graalg's Ogres and their two forts. Kramer pays to be rid of them, a bounty if both forts burn."
-msgstr "小精灵森林里的食人妖山口：格拉尔格的食人妖和他们的两座要塞。克拉默出钱要除掉他们，两座要塞都烧掉还有赏金。"
+msgstr "小精灵森林里的食人魔山口：格拉尔格的食人魔和他们的两座要塞。克拉默出钱要除掉他们，两座要塞都烧掉还有赏金。"
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:49
 msgid ""
@@ -603,7 +603,7 @@ msgstr "兽人把精灵的姐妹希瓦娜公主绑架到了树皮神殿里。莎
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:106
 msgid ""
 "Graalg's Ogres rob Kramer's caravans in Ogre Pass. Kramer pays to be rid of them; Graalg might be talked round."
-msgstr "格拉尔格的食人妖在食人妖隘口抢劫克拉默的商队。克拉默出钱要除掉他们；格拉尔格或许可以说服。"
+msgstr "格拉尔格的食人魔在食人魔隘口抢劫克拉默的商队。克拉默出钱要除掉他们；格拉尔格或许可以说服。"
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:107
 msgid ""
@@ -773,7 +773,7 @@ msgstr "女王的巫师埃林格说：龙法老金字塔的钥匙在卡琳德拉
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:27
 msgid ""
 "Energy disks: the gremlins, the sprites, the ogres, the four towers, the Temple of Bark and Kalindra's own safes hold them. Ellinger takes them five at a time."
-msgstr "能量盘：地精、精灵、食人妖、四座塔、树皮神殿以及卡琳德拉自己的保险柜里都有。埃林格每次收取五个。"
+msgstr "能量盘：地精、精灵、食人魔、四座塔、树皮神殿以及卡琳德拉自己的保险柜里都有。埃林格每次收取五个。"
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:28
 msgid ""
@@ -1139,7 +1139,7 @@ msgstr "游侠德里克的新娘西莉亚被僵尸掳进了行尸森林。"
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:93
 msgid ""
 "Ogres throw boulders at the boats around Rivercity. Captain Nystor wants them gone."
-msgstr "食人妖向河城周围的船只投掷巨石。尼斯托船长希望除掉它们。"
+msgstr "食人魔向河城周围的船只投掷巨石。尼斯托船长希望除掉它们。"
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:94
 msgid ""
@@ -1265,7 +1265,7 @@ msgstr "通往石像鬼巢穴的路。崖壁上的雕像，全都面朝着你。
 #: assets_dev/worlds/xeen/data_tables/english/trans.txt:29
 msgid ""
 "A cave with a boulder rolled aside for a door. Ogres expect no visitors they cannot eat."
-msgstr "一个洞穴，用一块滚到一边的巨石当门。食人妖不指望来访者，除非是吃不到的那种。"
+msgstr "一个洞穴，用一块滚到一边的巨石当门。食人魔不指望来访者，除非是吃不到的那种。"
 
 #: assets_dev/worlds/xeen/data_tables/english/trans.txt:3
 msgid ""
@@ -1540,7 +1540,7 @@ msgstr "食品室钥匙"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:16
 msgid "The Ogre Chieftain's key to his larder."
-msgstr "食人妖酋长的食品室钥匙。"
+msgstr "食人魔酋长的食品室钥匙。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:17
 msgid "Elixir of Restoration"
@@ -1767,47 +1767,54 @@ msgstr "蛇龙之牙"
 msgid ""
 "Dragon Pharaoh's Medallion. Bearing the ancient symbol of the Dragon Pharaoh, this magnificent medallion represents the harmony of Xeen's two worlds. Its golden surface is adorned with intricate inscriptions whose origins predate the kingdoms of both sides. The radiant enchantment contained within strengthens the forces of light and protects its bearer against disease and corruption. Some scholars believe its power originates from something far older than magic itself. (Effects: +20 Personality, +30 spell points, Light Magic x1.5, +30 Body resistance, immunity to disease)"
 msgstr ""
+"龙法老的徽章。这枚华美的徽章刻着龙法老的古老印记，象征辛恩两个世界的和谐。金色的表面布满繁复的铭文，其来历比两侧的王国都要古老。其中蕴含的光辉附魔能增强光明的力量，保护佩戴者免受疾病与腐化。有学者认为，它的力量来自比魔法本身更古老的东西。（效果：+20 个性，+30 魔法值，光明魔法 x1.5，+30 肢体抗性，免疫疾病）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:214
 msgid "Solaris"
-msgstr ""
+msgstr "日轮"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:215
 msgid ""
 "Crafted in honor of the eternal cycle of Xeen's four seasons, this remarkable belt bears four gemstones, each representing a different season of the year. The intricate golden buckle symbolizes the delicate balance between growth, warmth, decay, and renewal. Its enchantments strengthen the wearer's vitality and provide protection against the destructive forces of nature. Unfortunately, even the combined power of all four seasons cannot make the weather any more agreeable. (Effects: +20 Endurance, +25 hit points, +20 Fire, Air, Water and Earth resistance)"
 msgstr ""
+"这条非凡的腰带为纪念辛恩四季永恒的轮转而制，镶着四颗宝石，各代表一个季节。繁复的金色腰扣象征生长、温暖、衰败与新生之间的微妙平衡。附魔能增强佩戴者的体魄，抵御自然的破坏之力。可惜，就算集齐四季的力量，也没法让天气变得更让人满意。（效果：+20 耐力，+25 生命值，+20 火、空气、水、土系抗性）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:215
 msgid "Equinox"
-msgstr ""
+msgstr "昼夜平分"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:216
 msgid ""
-"Danulf's Faerie Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faerie prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
+"Danulf's Faery Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faery prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
 msgstr ""
+"达努夫的仙灵斗篷。这件非凡的斗篷是辛恩的仙灵用几乎不可能存在的颜色织成的，作为礼物由达努夫赠出。纤细的纹样随光线变幻，仿佛蝴蝶的翅膀与林间的花朵。穿上它的人常常出奇地走运，也不会被本该令人束手无策的附魔所困。这好运究竟是祝福，还是仙灵精心策划的恶作剧，至今争论不休。（效果：+30 运气，+30 心智抗性，+5 洞察术，免疫麻痹）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
 msgid "Hexweave"
-msgstr ""
+msgstr "咒织"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
 msgid ""
 "Morgana's Enchanted Cloak. Once worn by Morgana of Sandcaster, this sinister cloak was woven with enchantments designed to influence the minds of others. Its intricate silver patterns seem to rearrange themselves whenever the wearer is distracted. Although the garment greatly enhances mental powers and magical reserves, its enchantments gradually weaken the physical constitution of its bearer. Morgana apparently considered the ability to manipulate others far more useful than the ability to survive their objections. (Effects: +30 Intellect, +35 spell points, Mind Magic x1.5, -25 Endurance, -30 Body resistance)"
 msgstr ""
+"摩根娜的附魔斗篷。这件阴森的斗篷曾属于沙堡镇的摩根娜，织入的附魔专为影响他人的心智而设。繁复的银色纹样会在穿戴者分神时悄悄重排。它大幅增强心智之力与魔力储备，却会渐渐侵蚀佩戴者的体质。摩根娜显然认为，操纵别人的本事，远比承受对方的抗议更有用。（效果：+30 智力，+35 魔法值，心智魔法 x1.5，-25 耐力，-30 肢体抗性）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:218
 msgid ""
 "Kai Wu's Gauntlets. Once belonging to Kai Wu, these magnificent gauntlets embody the ancient martial traditions of his monastery. Their carefully balanced construction allows the wearer to deliver powerful strikes without sacrificing speed or agility. Generations of martial artists have sought to master the techniques for which these gauntlets were originally fashioned. A closed fist and an open mind are recommended, preferably not the other way around. (Effects: +20 Accuracy, +8 Unarmed, +5 Dodging)"
 msgstr ""
+"凯吴的护手。这副华美的护手曾属于凯吴，承载着他修道院古老的武学传统。精心平衡的构造让佩戴者出拳有力而不失速度与灵巧。世代武者都想练成它们原本为之打造的招式。握紧拳头，敞开心胸，建议别搞反。（效果：+20 准确，+8 空手搏斗术，+5 闪躲术）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:218
 msgid "Kensei"
-msgstr ""
+msgstr "拳圣"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:219
 msgid ""
 "Gauntlets of the Earth Sleeper. Infused with the primordial strength of the Elemental Plane of Earth, these enormous gauntlets are believed to contain fragments of the Earth Sleeper's essence. Their stone plates grant the wearer tremendous physical strength and an almost unnatural resistance to earthly forces. However, the immense weight of the enchanted stone greatly diminishes both speed and precision. Crushing solid rock is remarkably easy, but picking up a single gold coin requires considerably more effort. (Effects: +40 Might, +20 Endurance, +40 Earth resistance, -25 Speed, -15 Accuracy)"
 msgstr ""
+"土之沉睡者的护手。这副巨大的护手灌注了元素之土位面的原始力量，据信含有土之沉睡者的本质碎片。石板赋予佩戴者惊人的体力，以及近乎反常的抗土能力。可惜，附魔岩石的沉重大大拖慢了速度，也毁了精度。捏碎一块巨石轻而易举，捡起一枚金币却要费上好大力气。（效果：+40 力量，+20 耐力，+40 土系抗性，-25 速度，-15 准确）"
 
 # imported from terms.mm6.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:219
@@ -1826,65 +1833,73 @@ msgstr "保险库钥匙"
 msgid ""
 "Newcastle's Last Shield. One of the few surviving treasures of old Newcastle, this magnificent shield once belonged to a warrior sworn to defend its inhabitants. Its battered surface bears the scars of countless battles, yet the enchantments woven into its metal remain remarkably powerful. Those who carry it are granted extraordinary resilience and courage in the face of overwhelming odds. Its former bearer may have fallen, but the shield itself has never surrendered. (Effects: +30 Endurance, +5 Shield, +20 Body resistance, immunity to fear)"
 msgstr ""
+"纽卡斯尔的最后之盾。这是旧纽卡斯尔少数幸存的珍宝，曾属于一位誓死保卫居民的战士。盾面伤痕累累，记着无数场战斗，嵌在金属里的附魔却依然强大。持盾者在绝对劣势面前会获得非凡的坚韧与勇气。它的上一任主人也许倒下了，这面盾却从未投降。（效果：+30 耐力，+5 盾牌，+20 肢体抗性，免疫恐惧）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:220
 msgid "Sentinel"
-msgstr ""
+msgstr "哨兵"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:221
 msgid "Overlord"
-msgstr ""
+msgstr "霸主"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:221
 msgid ""
 "Sheltem's Guardian Shield. Constructed from materials unknown to even the finest smiths of Xeen, this mysterious device is believed to have once belonged to the Guardian Sheltem. Its intricate mechanisms generate a powerful defensive field capable of deflecting projectiles and absorbing vast quantities of elemental energy. Unfortunately, prolonged exposure to its energies leaves the wearer increasingly vulnerable to mental and spiritual influences. Its creator apparently considered emotions a design flaw. (Effects: +50 Fire and Air resistance, +30 Earth resistance, half damage from missiles, -40 Mind and Spirit resistance, -25 Personality)"
 msgstr ""
+"谢尔特姆的守护之盾。这件神秘装置的用料，连辛恩最好的铁匠都不认识，据信曾属于守护者谢尔特姆。精密的机关会生成强大的防御力场，能偏转投射物，吸收大量元素能量。可惜，长期暴露在这些能量之下，佩戴者会越来越容易受到心智与灵魂的影响。它的制造者显然把情感当成了设计缺陷。（效果：+50 火、空气抗性，+30 土系抗性，受到投射物伤害减半，-40 心智、灵魂抗性，-25 个性）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:222
 msgid ""
 "Crafted by the martial arts masters of Kai Wu's monastery, these magnificent nunchakas embody the perfect balance between strength and discipline. Their opalescent handles are encased in intricately engraved gold, bearing ancient symbols of harmony and celestial order. Despite their elaborate construction, the weapons are remarkably light and exquisitely balanced, allowing a skilled warrior to strike with extraordinary speed and precision. Achieving inner peace is entirely optional, though maintaining a safe distance from their wielder is strongly recommended. (Effects: +20 Speed, +20 Accuracy)"
 msgstr ""
+"这对华美的双节棍出自凯吴修道院的武学大师之手，体现了力量与自律的完美平衡。乳白色的握柄裹着精雕的黄金，刻着象征和谐与天道的古老符号。构造虽然繁复，武器却异常轻盈，平衡极佳，让熟练的战士能以惊人的速度与精度出手。内心平静完全不是必需的，不过强烈建议离持有者远一点。（效果：+20 速度，+20 准确）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:222
 msgid "Harmony"
-msgstr ""
+msgstr "和谐"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:223
 msgid ""
 "Once carried by a forgotten master of the Ninja Clan, this remarkable blade was forged to strike without warning. Its dark surface absorbs nearly every trace of light, while its unnatural balance allows the wielder to attack with extraordinary speed. However, the enchantment gradually exhausts the body and encourages an increasingly solitary existence. Its victims rarely heard it coming, and its owners rarely slept peacefully. (Effects: +50 Speed, +30 Accuracy, swift strikes, -30 Endurance, -20 Personality)"
 msgstr ""
+"这柄非凡的利刃曾由忍者一族一位被遗忘的大师携带，铸来就是为了无声出击。暗色的刃面几乎吸尽所有光线，反常的平衡让持刃者出手快得惊人。然而，附魔会一点点耗尽身体，使人越来越孤僻。死在它下的人很少听见它来，用过它的人很少睡得安稳。（效果：+50 速度，+30 准确，迅捷打击，-30 耐力，-20 个性）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:224
 msgid ""
 "Darzog fashioned this sinister blade as an instrument for his experiments in forbidden magic. Strange crystals embedded within its metal amplify the destructive energies of darkness, while feeding upon the vitality of its bearer. Prolonged possession of the weapon is said to diminish both physical resilience and one's capacity for pleasant conversation. Considering its former master, neither effect should come as much of a surprise. (Effects: +12 Body damage, +35 spell points, Dark Magic x1.5, -30 Personality, -30 Body resistance)"
 msgstr ""
+"达佐格把这柄阴险的刀刃当作禁忌魔法实验的工具。嵌在金属里的奇异水晶放大黑暗的破坏能量，同时吞噬持有者的生命力。据说长期持有它，会同时削弱体质与好好说话的能力。考虑到它的前任主人，这两样都不让人意外。（效果：+12 肢体伤害，+35 魔法值，暗黑魔法 x1.5，-30 个性，-30 肢体抗性）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:225
 msgid "Aether"
-msgstr ""
+msgstr "以太"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:225
 msgid ""
 "Ellinger's Arcane Ring. One of Ellinger's many experiments in the manipulation of magical energy, this ring was fashioned during his studies of the mysterious Energy Disks. Its carefully arranged metallic bands channel magical energy through a brilliant violet crystal. The resulting enchantment strengthens the wearer's magical reserves and mastery of water. Unlike several of Ellinger's earlier creations, this one remains in the same dimension as its wearer. (Effects: +20 Intellect, +30 spell points, Water Magic x1.5, +5 Meditation)"
 msgstr ""
+"埃林格的奥术戒指。这是埃林格操纵魔法能量的众多实验之一，在他研究神秘的能量盘时打造而成。精心排布的金属环带把魔法能量导入一颗灿烂的紫色水晶。由此得到的附魔能增强佩戴者的魔力储备与对水的掌控。和埃林格早先的几件作品不同，这一件会和佩戴者待在同一个维度里。（效果：+20 智力，+30 魔法值，水系魔法 x1.5，+5 冥想术）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:226
 msgid "Panacea"
-msgstr ""
+msgstr "万灵药"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:226
 msgid ""
 "Zelda's Herbalist Ring. Fashioned by Zelda, the renowned herbalist of Castleview, this ring embodies generations of knowledge concerning the medicinal properties of Xeen's flora. Its golden vines surround an emerald of remarkable purity, enchanted to enhance the restorative arts. Even the most inexperienced alchemist will find that ordinary herbs yield surprisingly effective remedies while wearing it. Unfortunately, the ring does nothing to improve the taste of the resulting potions. (Effects: +15 Personality, +10 Alchemy, Body Magic x1.5, immunity to poison)"
 msgstr ""
+"泽尔达的草药师戒指。堡景镇著名的草药师泽尔达打造了这枚戒指，凝聚着世代相传的辛恩植物药性知识。金色的藤蔓环绕着一颗极为纯净的祖母绿，附魔增强了治疗的技艺。再没经验的炼金师戴上它，也会发现寻常药草竟能炼出出奇有效的药剂。可惜，戒指对改善药剂的味道毫无帮助。（效果：+15 个性，+10 炼金术，肢体魔法 x1.5，免疫中毒）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:227
 msgid "Marrow"
-msgstr ""
+msgstr "骨髓"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:227
 msgid ""
 "Sandro's Necromantic Ring. Sandro wore this ring during his studies of the curious relationship between life and death. The bone from which it was carved seems to warm as the wearer's magical reserves are restored. The source of that energy is the vitality of the wearer, which the ring consumes without hesitation. Its former master had long since stopped considering this a disadvantage. (Effects: +40 Intellect, +50 spell points, Dark Magic x1.5, regenerates spell points, -30 Endurance, drains hit points)"
 msgstr ""
+"桑德罗的死灵戒指。桑德罗在研究生与死的奇妙关系时戴着这枚戒指。雕成戒指的骨头，会在佩戴者魔力恢复时变暖。这份能量的来源就是佩戴者自己的生命力，戒指毫不犹豫地榨取。它的前任主人早就不觉得这算什么缺点了。（效果：+40 智力，+50 魔法值，暗黑魔法 x1.5，恢复魔法值，-30 耐力，持续损耗生命值）"
 
 # imported from xeen_zz-v3.7.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:228
@@ -2270,21 +2285,22 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:258
 msgid "Nightwatch Chainmail"
-msgstr ""
+msgstr "夜巡锁甲"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:258
 msgid ""
 "This battered silver chainmail once belonged to a band of crusaders who swore to rid Nightshadow of its vampire infestation. Though their crusade ended in failure, their silver-plated armor remains a grim reminder of their courage, and their unfortunate lack of wooden stakes."
 msgstr ""
+"这件破旧的银锁甲曾属于一队发誓要为夜影镇清除吸血鬼的十字军。他们的远征以失败告终，镀银的盔甲却留了下来，无声地见证着他们的勇气，以及他们不幸忘带木桩的事实。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:259
 msgid "Nightwatch Hat"
-msgstr ""
+msgstr "夜巡帽"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:259
 msgid ""
 "Worn by the vampire hunters of Nightshadow, this broad-brimmed hat was designed to conceal its wearer's identity during dangerous nighttime patrols. Unfortunately, the hunters soon discovered that vampires rarely had trouble identifying their enemies, especially those wearing matching uniforms."
-msgstr ""
+msgstr "夜影镇的吸血鬼猎人戴着这顶宽边帽，好在危险的夜巡中隐藏身份。可惜猎人们很快发现，吸血鬼辨认敌人从来不费力，尤其是那些穿着统一制服的。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:26 assets_dev/worlds/xeen/data_tables/readable_items.txt:16
 msgid "Deed to Newcastle"
@@ -2296,93 +2312,99 @@ msgstr "纽卡斯尔废墟的地契。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:260
 msgid "Nightwatch Boots"
-msgstr ""
+msgstr "夜巡靴"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:260
 msgid ""
 "These sturdy, silver-reinforced boots once carried the crusaders of Nightshadow through countless midnight hunts and desperate battles against the undead. Their worn soles and bloodstained bindings suggest that their owners did a great deal of running, not all of it toward the enemy."
 msgstr ""
+"这双结实的银饰加固长靴，曾载着夜影镇的十字军走过无数个午夜的追猎，和与亡灵的绝望搏斗。磨损的靴底与染血的绑带说明，主人们跑了很多路，而且不全是朝着敌人跑的。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:261
 msgid "Amberbark Leather Armor"
-msgstr ""
+msgstr "琥珀树皮皮甲"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:261
 msgid ""
 "Crafted from the hides of forest beasts and reinforced with ancient amber, this armor was once worn by the wardens of the Aging Forest. Some pieces still contain insects trapped thousands of years ago. Remarkably, the insects are in better condition than most of the wardens."
 msgstr ""
+"这件皮甲用林中野兽的皮制成，并以古老的琥珀加固，曾为衰老森林的守林人所穿。有些部位还封着几千年前被困住的虫子。说来神奇，这些虫子的状态比大多数守林人要好。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:262
 msgid ""
 "Adorned with twisted branches and golden amber, this helmet was traditionally worn by the wardens who patrolled the ancient paths of the Aging Forest. Its imposing antlers were meant to frighten away intruders, though they proved considerably more effective at getting tangled in low-hanging branches."
-msgstr ""
+msgstr "这顶头盔饰以扭曲的树枝和金色的琥珀，传统上由巡视衰老森林古道的守林人佩戴。威风的鹿角本是为了吓退入侵者，结果它们更擅长挂在低垂的树枝上。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:262
 msgid "Amberbark Helmet"
-msgstr ""
+msgstr "琥珀树皮头盔"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:263
 msgid "Amberbark Boots"
-msgstr ""
+msgstr "琥珀树皮靴"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:263
 msgid ""
 "These sturdy leather boots are reinforced with ancient amber and entwined with vines gathered from the Aging Forest. The wardens believed the forest itself would guide their footsteps, although this did little to explain why so many of them were eventually found wandering in circles."
 msgstr ""
+"这双结实的皮靴以古老的琥珀加固，缠着采自衰老森林的藤蔓。守林人相信森林本身会指引他们的脚步，可这无法解释，为什么那么多人最后被发现在原地转圈。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:264
 msgid "Darkstone Sentinel Chainmail"
-msgstr ""
+msgstr "暗石哨兵锁甲"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:264
 msgid ""
 "Forged from refined ebony and reinforced with dark crystalline plates, this formidable chainmail was once worn by the sentinels guarding Darkstone Tower. Its glowing runes were said to ward off intruders, although the guards eventually discovered that a locked door was considerably cheaper."
 msgstr ""
+"这件威严的锁甲用精炼的乌木锻成，以暗色水晶板加固，曾为守卫暗石塔的哨兵所穿。据说发光的符文能吓退入侵者，不过守卫们最终发现，一把锁便宜多了。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:265
 msgid "Darkstone Sentinel Helmet"
-msgstr ""
+msgstr "暗石哨兵头盔"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:265
 msgid ""
 "This imposing helmet once concealed the faces of the silent guardians stationed within Darkstone Tower. Its enchanted visor glows with an eerie violet light, making it particularly useful for intimidating trespassers and particularly useless for remaining unseen."
-msgstr ""
+msgstr "这顶威严的头盔曾遮住驻守暗石塔内的沉默守卫的面容。附魔的面甲泛着诡异的紫光，吓唬闯入者特别管用，想要不被发现就特别没用。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:266
 msgid "Darkstone Sentinel Boots"
-msgstr ""
+msgstr "暗石哨兵靴"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:266
 msgid ""
 "Reinforced with ebony plates and engraved with ancient runes, these heavy boots were designed for the endless patrols of Darkstone Tower's guardians. Legend claims their enchantments allowed the sentinels to march tirelessly for days, though no one has explained why the tower needed quite so many stairs."
 msgstr ""
+"这双沉重的长靴以乌木板加固，刻着古老的符文，为暗石塔守卫无休止的巡逻而造。传说附魔能让哨兵连走几天不知疲倦，只是没人解释，这座塔为什么要有这么多台阶。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:267
 msgid ""
 "Forged from thick steel plates and reinforced with chainmail, this battle-worn armor was once issued to seasoned soldiers in the service of Castle Burlock. The numerous dents in its steel plates are a testament to its former owner's military experience, or perhaps his inability to use a shield."
 msgstr ""
+"这件久经沙场的铠甲以厚钢板锻成，辅以锁甲加固，曾配发给效力于伯洛克城堡的老兵。钢板上的无数凹痕，是前任主人军旅经验的见证，也可能是他不会用盾牌的见证。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:267
 msgid "Veteran's Plate"
-msgstr ""
+msgstr "老兵板甲"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:268
 msgid ""
 "This heavy steel helmet offers excellent protection against sword blows and flying arrows, making it a reliable choice among veteran soldiers. Its numerous breathing holes allow just enough air to keep its wearer conscious, though seeing where the enemy is remains something of a luxury."
-msgstr ""
+msgstr "这顶厚重的钢盔能很好地抵挡刀剑和飞箭，是老兵们信赖的选择。众多透气孔刚好够让佩戴者保持清醒，至于看清敌人在哪儿，则是一种奢侈。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:268
 msgid "Veteran's Helmet"
-msgstr ""
+msgstr "老兵头盔"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:269
 msgid ""
 "These sturdy steel-plated boots have endured years of military campaigns, muddy roads, and countless hours of marching. Veteran soldiers insist that they become more comfortable with age, though it remains unclear whether they are referring to the boots or their increasingly numb feet."
-msgstr ""
+msgstr "这双结实的钢板靴历经多年征战、泥泞道路和无数小时的行军。老兵们坚称它们越穿越舒服，不过也说不准，他们说的究竟是靴子，还是越来越麻木的双脚。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:269
 msgid "Veteran's Boots"
-msgstr ""
+msgstr "老兵靴"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:27
 msgid "Stone of a Thousand Terrors"
@@ -2396,91 +2418,98 @@ msgstr "能打开千重恐怖之墓的石头。"
 msgid ""
 "Crafted by the master enchanters of the Tower of High Magic, this magnificent chainmail is reinforced with carefully faceted quartz plates that scatter light into a thousand colors. Its construction requires considerable knowledge of both magic and metallurgy, as well as a complete disregard for the cost of materials."
 msgstr ""
+"这件华美的锁甲出自高等魔法之塔的附魔大师之手，嵌着精心切割的石英板，把光线散成千万种颜色。制作它既要精通魔法与冶金，也要彻底无视材料的成本。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:270
 msgid "Prismatic Quartzmail"
-msgstr ""
+msgstr "棱彩石英甲"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:271
 msgid ""
 "Adorned with crimson and ivory plumes, this elaborate helmet combines enchanted quartz with intricate gilded metalwork. Its crystalline surfaces are said to represent the mastery of light and magic, although the magnificent feathers seem to serve no purpose beyond making its wearer look important."
 msgstr ""
+"这顶精致的头盔饰以绯红与象牙色的羽翎，把附魔石英与繁复的镀金工艺结合在一起。晶体表面据说象征对光与魔法的精通，而华丽的羽毛似乎只有一个用处：让戴它的人看起来很重要。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:271
 msgid "Prismatic Helmet"
-msgstr ""
+msgstr "棱彩头盔"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:272
 msgid "Prismatic Boots"
-msgstr ""
+msgstr "棱彩靴"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:272
 msgid ""
 "These finely crafted boots are reinforced with polished prismatic quartz, shaped and hardened through the arcane arts practiced at the Tower of High Magic. They offer exceptional protection for their weight, though their dazzling appearance makes stepping unnoticed into a room an achievement worthy of a master illusionist."
 msgstr ""
+"这双做工精细的靴子以抛光的棱彩石英加固，由高等魔法之塔的奥术技艺塑形淬炼。它们以这点重量提供了出色的防护，只是太过耀眼，想悄悄走进房间，堪称幻术大师才有的成就。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:273
 msgid "Leatherbound Gloves"
-msgstr ""
+msgstr "皮革手套"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:273
 msgid ""
 "Made from thick brown leather and reinforced with additional padding around the knuckles, these humble gloves are commonly worn by travelers and novice adventurers. They offer modest protection against rough surfaces, splinters, and the occasional unfortunate handshake."
-msgstr ""
+msgstr "这双朴素的手套用厚实的棕色皮革制成，指节处加了衬垫，旅行者和新手冒险者常戴。它能抵挡粗糙的表面、木刺，以及偶尔不幸的握手。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:274
 msgid "Bronze Gauntlets"
-msgstr ""
+msgstr "青铜护手"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:274
 msgid ""
 "Constructed from overlapping bronze plates and fitted with articulated fingers, these sturdy gauntlets provide dependable protection without greatly restricting movement. Their former owners probably found them more useful in battle than when attempting to pick up a single gold coin."
-msgstr ""
+msgstr "这副结实的护手由层叠的青铜板和可活动的指节构成，防护可靠，又不太妨碍行动。它们的前任主人多半发现，打仗时比捡起一枚金币时好用得多。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:275
 msgid "Coralweave Gauntlets"
-msgstr ""
+msgstr "珊瑚织护手"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:275
 msgid ""
 "Fashioned from tough leather and reinforced with branching coral formations, these unusual gauntlets are decorated with braided cords and polished pearls. Their distinctive construction offers surprisingly good protection, although their tendency to catch on clothing makes getting dressed something of an adventure."
 msgstr ""
+"这副奇特的护手用坚韧的皮革制成，以分叉的珊瑚加固，饰有编织的绳带和抛光的珍珠。独特的构造出乎意料地防护有效，不过它们总爱勾住衣服，让穿衣变成一场冒险。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:276
 msgid ""
 "Crafted from finely worked metal and adorned with glowing violet runes, these elaborate gauntlets reflect the skill of Xeen's accomplished enchanters. Scholars have devoted considerable effort to deciphering their inscriptions, while most warriors are content simply knowing which hand goes into which gauntlet."
 msgstr ""
+"这副精美的护手由细致加工的金属制成，饰有发光的紫色符文，体现了辛恩杰出附魔师的技艺。学者们花了大量精力破译上面的铭文，而大多数战士只要弄清哪只手戴哪只就心满意足了。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:276
 msgid "Runic Gauntlets"
-msgstr ""
+msgstr "符文护手"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:277
 msgid ""
 "Fashioned from dark volcanic glass, these formidable gauntlets feature glowing fissures and fiery gemstones that resemble embers from the depths of Mount Firestone. Despite their unsettling appearance, they remain remarkably comfortable to wear, though innkeepers tend to discourage their owners from handling wooden furniture."
 msgstr ""
+"这副威武的护手由黑色火山玻璃制成，布满发光的裂隙和炽热的宝石，像是火石山深处的余烬。外表虽然骇人，戴起来却出奇地舒服，不过旅店老板往往不让主人去碰木头家具。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:277
 msgid "Obsidian Gauntlets"
-msgstr ""
+msgstr "黑曜石护手"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:278
 msgid ""
 "Made from sturdy wood and reinforced with a simple iron rim, this lightweight shield is a common possession among inexperienced adventurers and wandering merchants. It offers modest protection against common dangers, provided its owner remembers which arm to raise."
-msgstr ""
+msgstr "这面轻盾由结实的木头和简单的铁边制成，是新手冒险者和流浪商人的常见物品。它能抵挡常见的危险，前提是主人记得该抬哪只胳膊。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:278
 msgid "Traveler's Buckler"
-msgstr ""
+msgstr "旅人小圆盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:279
 msgid ""
 "Crafted by the inhabitants of the desert surrounding the Great Sphinx, this compact shield combines hardened leather with metal reinforcements and sun-inspired decorations. Its lightweight construction makes it ideal for long journeys across the dunes, where carrying anything heavier than necessary is generally considered a form of madness."
 msgstr ""
+"这面小盾出自大狮身人面像周边的沙漠居民之手，把硬化皮革、金属加固与太阳纹饰结合在一起。轻便的结构很适合跨越沙丘的长途旅行，在那里多带一点不必要的重量，通常被视为一种疯狂。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:279
 msgid "Sandstrider Shield"
-msgstr ""
+msgstr "沙行者之盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:28
 msgid "Golem Stone of Admittance"
@@ -2494,91 +2523,99 @@ msgstr "能打开魔像地牢的石头。"
 msgid ""
 "Carved from the resilient wood of the Fairy Forest, this elegant shield is decorated with intricate woodland patterns and delicate natural ornaments. The fairies are said to bless those who carry such shields, although their idea of a blessing occasionally differs from that of the recipient."
 msgstr ""
+"这面优雅的盾牌用仙灵森林坚韧的木材雕成，饰有精美的林地花纹和细腻的自然装饰。据说仙灵会祝福携带这种盾牌的人，只是她们对祝福的理解，有时和受祝福者不太一样。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:280
 msgid "Fairywood Guard"
-msgstr ""
+msgstr "仙木护盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:281
 msgid ""
 "Designed for hunters and warriors who venture into the cloud realms above Xeen, this lightweight buckler offers excellent protection without restricting movement. Its compact design is particularly useful when fighting flying creatures, though it offers little consolation to those who forget to cast Levitate."
 msgstr ""
+"这面轻便的小圆盾为深入辛恩之上云端的猎人与战士设计，防护出色，又不妨碍行动。小巧的外形对付飞行生物特别有用，不过忘了施放飘浮术的人，它可安慰不了。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:281
 msgid "Skyhunter Buckler"
-msgstr ""
+msgstr "猎天者小圆盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:282
 msgid "Obsidian Disc"
-msgstr ""
+msgstr "黑曜石圆盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:282
 msgid ""
 "Shaped from polished volcanic glass and reinforced with a sturdy metal framework, this dark circular shield is prized for its remarkable hardness and distinctive appearance. Its reflective surface is particularly popular among vain warriors, who can admire themselves while waiting for their enemies to strike."
 msgstr ""
+"这面深色的圆盾由抛光的火山玻璃制成，以结实的金属框架加固，因其惊人的硬度和独特的外观而受人珍视。光亮的盾面尤其受爱臭美的战士欢迎，他们可以一边欣赏自己，一边等待敌人出手。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:283
 msgid ""
 "Constructed from sturdy wooden planks and reinforced with a broad iron rim and central boss, this shield is standard equipment among town guards throughout Xeen. Its simple design has remained largely unchanged over the years, much like the wages of those who carry it."
-msgstr ""
+msgstr "这面盾牌由结实的木板制成，配有宽铁边和中央盾凸，是辛恩各地城镇守卫的标准装备。它的设计多年来几乎没有变化，就像持盾者的工资一样。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:283
 msgid "Watchman's Shield"
-msgstr ""
+msgstr "守卫之盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:284
 msgid ""
 "Decorated with flowing blue waters and golden reeds, this finely crafted wooden shield is traditionally carried by the guards of Rivercity. Its protective metal framework makes it a reliable companion in battle, while its wooden construction has occasionally proven useful when a guard finds himself unexpectedly in the river."
 msgstr ""
+"这面做工精细的木盾饰有流动的碧水与金色的芦苇，传统上由河城的守卫携带。金属框架让它在战斗中十分可靠，而木质结构也偶尔派上用场，当守卫意外掉进河里的时候。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:284
 msgid "River Ward Shield"
-msgstr ""
+msgstr "河卫之盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:285
 msgid "Dwarven Bastion"
-msgstr ""
+msgstr "矮人堡垒盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:285
 msgid ""
 "Fashioned from thick metal plates and reinforced with an elaborate bronze framework, this massive shield bears the traditional dwarven symbols of mountains, hammers, and an anvil. Dwarven smiths insist that a shield should be as immovable as a mountain, a philosophy that becomes painfully apparent when attempting to carry one."
 msgstr ""
+"这面巨盾由厚金属板锻成，以精巧的青铜框架加固，刻着矮人传统的山、锤与铁砧图案。矮人铁匠坚持认为，盾牌就该像山一样纹丝不动，这个理念在你试着扛起它时会变得格外刻骨铭心。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:286
 msgid ""
 "Bearing a magnificent golden sun upon a field of crimson and blue, this imposing tower shield was commissioned for the royal guards of Queen Kalindra. Its elaborate decorations reflect the dignity of the royal court, while its considerable size allows less courageous soldiers to preserve their dignity by hiding behind it."
 msgstr ""
+"这面威严的塔盾在绯红与蓝色的底色上绘着一轮壮丽的金色太阳，是为卡琳德拉女王的皇家卫队订制的。繁复的装饰彰显宫廷的尊严，而庞大的体积，则让不够勇敢的士兵可以躲在后面保住自己的尊严。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:286
 msgid "Kalindran Tower Shield"
-msgstr ""
+msgstr "卡琳德拉塔盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:287
 msgid ""
 "Crafted from dark metal and overlapping crimson dragon scales, this extraordinary shield is adorned with the fearsome likeness of a dragon whose eyes glow like burning embers. Collecting the materials required to construct such a shield is considered considerably more dangerous than most of the battles in which it will subsequently be used."
 msgstr ""
+"这面非凡的盾牌用暗色金属与层叠的绯红龙鳞制成，饰有一条凶猛的巨龙，双眼像燃烧的余烬般发光。搜集制造它所需的材料，被认为比它日后将参与的大多数战斗都要危险得多。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:287
 msgid "Dragonguard Aegis"
-msgstr ""
+msgstr "龙卫神盾"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:288
 msgid ""
 "Made from coarse brown cloth and fastened with a simple metal clasp, this weathered cape is a common possession among wandering adventurers. Its crude patches suggest that its previous owner was either particularly fond of it or unable to afford a replacement."
 msgstr ""
+"这件饱经风霜的斗篷用粗糙的棕色布料制成，系着简单的金属搭扣，是流浪冒险者常有的物品。粗糙的补丁说明，前任主人要么特别喜欢它，要么买不起新的。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:288
 msgid "Wayfarer's Cape"
-msgstr ""
+msgstr "旅者斗篷"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:289
 msgid ""
 "Decorated with traditional desert patterns and fastened with a bronze sun-shaped clasp, this lightweight wrap is commonly worn by travelers crossing the Desert of the Sphinx. Its loose folds provide welcome shelter from the scorching sun, though they seem remarkably efficient at collecting sand."
-msgstr ""
+msgstr "这件轻便的披裹饰有传统的沙漠花纹，扣着青铜太阳形搭扣，穿越斯芬克斯沙漠的旅行者常常穿着。宽松的褶皱能遮挡灼热的阳光，也出奇高效地收集沙子。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:289
 msgid "Sandstrider's Wrap"
-msgstr ""
+msgstr "沙行者披裹"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:29
 msgid "Enchanted Key"
@@ -2590,93 +2627,99 @@ msgstr "高等魔法之塔的钥匙。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:290
 msgid "Ferryman's Cape"
-msgstr ""
+msgstr "渡夫斗篷"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:290
 msgid ""
 "This deep green cape is made from water-resistant fabric and decorated with wave patterns and a bronze clasp depicting a small ferry. Popular among the riverfolk of Rivercity, it keeps its wearer reasonably dry, provided they remain on the correct side of the boat."
 msgstr ""
+"这件深绿色斗篷由防水布料制成，饰有波浪纹和一枚刻着小渡船的青铜搭扣。它在河城的河边居民中很受欢迎，能让佩戴者保持相当干爽，前提是他们待在船的正确一侧。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:291
 msgid "Fairywood Veil"
-msgstr ""
+msgstr "仙木披纱"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:291
 msgid ""
 "Woven from fine violet fabric and adorned with delicate floral embroidery and shimmering crystals, this elegant cloak reflects the enchanting beauty of the Fairy Forest. Some believe its intricate patterns were inspired by the fairies themselves, though no fairy has ever offered a particularly consistent account of its creation."
 msgstr ""
+"这件优雅的披风用上好的紫色织物织成，饰有细致的花卉刺绣和闪烁的水晶，体现了仙灵森林迷人的美。有人相信它繁复的花纹来自仙灵本人的灵感，不过没有哪个仙灵对它的制作过程给过前后一致的说法。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:292
 msgid ""
 "Crafted from thick blue fabric and embellished with silver embroidery depicting a leaping stag, this magnificent mantle is a fine example of Winterkill's textile craftsmanship. Its distinctive sapphire-blue clasp and elegant decorations make it equally suitable for a winter expedition or an evening spent explaining why one would rather remain at the tavern."
 msgstr ""
+"这件华美的披风用厚实的蓝色织物制成，绣着银色的跃鹿，是冬杀镇纺织工艺的杰作。独特的蓝宝石色搭扣和雅致的装饰，既适合冬季远征，也适合在酒馆里坐一晚，向别人解释自己为什么宁愿留在那里。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:292
 msgid "Frostbound Mantle"
-msgstr ""
+msgstr "霜缚披风"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:293
 msgid "Ashen Mantle"
-msgstr ""
+msgstr "灰烬披风"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:293
 msgid ""
 "This charcoal-colored mantle features intricate bronze embroidery and a clasp set with a fiery orange gemstone. Its scorched edges bear witness to the dangers of the Red River Basin, although the fact that the cloak survived does not necessarily mean its previous owner did."
 msgstr ""
+"这件炭灰色的披风绣着繁复的青铜花纹，搭扣上嵌着一颗火橙色的宝石。烧焦的边缘说明了红河盆地的凶险，不过披风幸存，并不一定意味着它的前任主人也幸存了。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:294
 msgid ""
 "Fashioned from sturdy leather and fitted with a simple iron buckle, this belt is a common accessory among travelers throughout Xeen. It performs its intended function admirably, a quality not always found in more expensive adventuring equipment."
-msgstr ""
+msgstr "这条腰带用结实的皮革制成，配着简单的铁扣，是辛恩各地旅行者的常见配饰。它能出色地完成本职工作，这一点在许多更贵的冒险装备身上并不常见。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:294
 msgid "Wanderer's Belt"
-msgstr ""
+msgstr "漫游者腰带"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:295
 msgid ""
 "Decorated with engraved star motifs and equipped with a small leather pouch, this belt is favored by scouts and wilderness explorers. The pouch is particularly useful for carrying maps, spare coins, and directions that its owner will inevitably ignore."
-msgstr ""
+msgstr "这条腰带刻有星辰图案，配着一个小皮袋，深受斥候和荒野探险家喜爱。皮袋特别适合装地图、备用硬币，以及主人注定不会理会的指路建议。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:295
 msgid "Scout's Belt"
-msgstr ""
+msgstr "斥候腰带"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:296
 msgid "Ironbound Girdle"
-msgstr ""
+msgstr "铁箍腰带"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:296
 msgid ""
 "Reinforced with riveted iron plates and adorned with a stern, bearded face upon its buckle, this heavy belt reflects the practical craftsmanship of dwarven smiths. Its imposing decoration is said to intimidate enemies, although it appears to spend most of its time staring disapprovingly at the ground."
 msgstr ""
+"这条沉重的腰带以铆接的铁板加固，扣上有一张严肃的长须面孔，体现了矮人铁匠务实的手艺。据说威严的装饰能吓退敌人，不过它大部分时间似乎都在不以为然地盯着地面。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:297
 msgid "Runekeeper's Sash"
-msgstr ""
+msgstr "符文守护者饰带"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:297
 msgid ""
 "Woven from fine purple fabric and adorned with intricate silverwork, polished gemstones, and arcane inscriptions, this elaborate sash is favored by scholars of magic. The precise meaning of its runes remains a subject of debate, particularly among sorcerers unwilling to admit that they cannot read them."
 msgstr ""
+"这条精美的饰带用上好的紫色织物织成，缀有繁复的银饰、抛光的宝石和奥术铭文，受魔法学者青睐。上面符文的确切含义仍有争议，尤其是在那些不肯承认自己读不懂的术士之间。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:298
 msgid ""
 "A plain metal band of little craftsmanship, commonly worn by ordinary citizens throughout Xeen. It may not impress a nobleman, but at least no thief would consider it worth stealing."
-msgstr ""
+msgstr "一枚工艺平平的金属环，辛恩各地的普通市民常戴。它也许打动不了贵族，但至少没有小偷会觉得它值得偷。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:298
 msgid "Vertigo Copper Band"
-msgstr ""
+msgstr "弗蒂戈铜环"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:299
 msgid ""
 "Decorated with intricate engravings, this finely crafted ring is a considerable improvement over ordinary jewelry. Its elaborate design suggests that its former owner had either excellent taste or too much gold."
-msgstr ""
+msgstr "这枚做工精良的戒指刻着繁复的花纹，比普通首饰强了不少。精致的设计说明，它的前任主人要么品味极佳，要么金子太多。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:299
 msgid "Rivercity Pearl Ring"
-msgstr ""
+msgstr "河城珍珠戒指"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:3
 msgid "Joe's key, found under the rain barrel in his yard."
@@ -2696,93 +2739,96 @@ msgstr "挖掘许可证"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:300
 msgid "Sandcaster Jeweled Ring"
-msgstr ""
+msgstr "沙堡镇宝石戒指"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:300
 msgid ""
 "Set with carefully polished gemstones, this valuable ring demonstrates the remarkable skill of Xeen's jewelers. Experienced adventurers know that even the smallest piece of jewelry can be worth more than an entire suit of armor."
-msgstr ""
+msgstr "这枚贵重的戒指嵌着精心抛光的宝石，展现了辛恩珠宝匠的高超技艺。有经验的冒险者都知道，哪怕最小的一件首饰，也可能比整套盔甲更值钱。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:301
 msgid ""
 "Fashioned from precious metals and adorned with gemstones of exceptional quality, this magnificent ring would not look out of place upon the finger of a king. Fortunately, royal ancestry is not a requirement for wearing it."
-msgstr ""
+msgstr "这枚华美的戒指以贵金属打造，镶着品质极佳的宝石，戴在国王的手指上也毫不逊色。幸运的是，戴它并不要求有王室血统。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:301
 msgid "Kalindran Royal Signet"
-msgstr ""
+msgstr "卡琳德拉王室印戒"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:302
 msgid "Shangri-La Charm"
-msgstr ""
+msgstr "香格里拉护符"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:302
 msgid ""
 "This modest charm is traditionally carried by pilgrims and seekers of wisdom visiting Shangri-La. It is said to remind its wearer that true enlightenment cannot be purchased, although the merchants of Shangri-La seem to have found a way to sell reminders of it."
 msgstr ""
+"这枚朴素的护符传统上由前往香格里拉的朝圣者和求道者携带。据说它会提醒佩戴者，真正的顿悟无法用钱买到，不过香格里拉的商人似乎找到了出售顿悟纪念品的办法。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:303
 msgid ""
 "Carved from the enchanted wood of the Fairy Forest and decorated with delicate natural ornaments, this pendant is a fine example of woodland craftsmanship. According to local folklore, wearing one earns the favor of the fairies, which is not necessarily the same thing as being left alone by them."
-msgstr ""
+msgstr "这枚吊坠用仙灵森林的附魔木材雕成，饰有精致的自然装饰，是林地工艺的佳作。按当地传说，戴上它能赢得仙灵的青睐，这和被她们放过并不是一回事。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:303
 msgid "Fairywood Pendant"
-msgstr ""
+msgstr "仙木吊坠"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:304
 msgid ""
 "Fashioned from polished black onyx and engraved with ancient funerary symbols, this mysterious amulet originates from the gloomy city of Necropolis. Such ornaments were traditionally buried with the dead, although in Necropolis their owners have an unfortunate habit of returning to reclaim them."
 msgstr ""
+"这枚神秘的护身符用抛光的黑玛瑙制成，刻着古老的丧葬符号，来自阴郁的亡灵之城。这类饰物传统上是随死者一起埋葬的，只是在亡灵之城，它们的主人有个不幸的习惯：回来取。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:304
 msgid "Necropolis Onyx Amulet"
-msgstr ""
+msgstr "亡灵之城黑玛瑙护身符"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:305
 msgid ""
 "Adorned with an elaborate golden sun motif, this magnificent medallion bears symbols associated with the Great Pyramid of Darkside. Scholars believe such medallions once held great ceremonial significance, while treasure hunters generally prefer to measure their significance in gold pieces."
 msgstr ""
+"这枚华美的徽章饰有繁复的金色太阳图案，刻着与暗面大金字塔有关的符号。学者相信这类徽章曾有重大的仪式意义，而寻宝者通常更愿意用金币来衡量它们的意义。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:305
 msgid "Pyramid Sun Medallion"
-msgstr ""
+msgstr "金字塔太阳徽章"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:306
 msgid ""
 "A short, curved blade commonly used by the martial artists of Xeen. Its modest size makes it an excellent companion for travelers who prefer discretion over intimidation."
-msgstr ""
+msgstr "一柄短而弯的刀，辛恩的武者常用。小巧的体型使它成为偏爱低调而非恐吓的旅行者的绝佳伙伴。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:306
 msgid "Wakazashi"
-msgstr ""
+msgstr "胁差"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:307
 msgid ""
 "Carefully tempered and sharpened by skilled weaponsmiths, this wakazashi is considerably more reliable than its common counterpart. Its edge is particularly unforgiving of careless handling."
-msgstr ""
+msgstr "经熟练的兵器匠人精心淬火、开刃，这柄胁差比寻常的可靠得多。它的刃口尤其不原谅粗心大意的人。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:307
 msgid "Honed Wakazashi"
-msgstr ""
+msgstr "磨利的胁差"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:308
 msgid ""
 "Favored by the seasoned warriors of Xeen's Ninja Clan, this blade combines excellent balance with exceptional durability. Its craftsmanship reflects the experience of those who have survived more battles than they care to remember."
-msgstr ""
+msgstr "辛恩忍者一族的老练战士所偏爱，这柄刀兼具出色的平衡与非凡的耐用。它的工艺反映出持有者的经验：他们经历过的战斗，多得他们自己都不想回忆。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:308
 msgid "Veteran Wakazashi"
-msgstr ""
+msgstr "老兵胁差"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:309
 msgid ""
 "Crafted according to the ancient traditions preserved at Kai Wu's monastery, this exquisite wakazashi represents the pinnacle of conventional swordsmithing. A true master requires neither enchantments nor elaborate tricks to appreciate its remarkable quality."
-msgstr ""
+msgstr "依凯吴修道院所保存的古老传统锻造，这柄精美的胁差代表了常规锻剑术的巅峰。真正的大师不需要附魔，也不需要花哨的把戏，就能欣赏它的卓越。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:309
 msgid "Master Wakazashi"
-msgstr ""
+msgstr "大师胁差"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:31
 msgid "Orothin's Bone Whistle"
@@ -2794,39 +2840,39 @@ msgstr "隐士奥罗辛的哨子，掉在了干草叉溪里。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid "Nunchakas"
-msgstr ""
+msgstr "双节棍"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid ""
 "Two wooden sticks connected by a short length of rope. In the hands of an inexperienced adventurer, they are nearly as dangerous to their owner as to the enemy."
-msgstr ""
+msgstr "两根木棍，中间连着一小段绳子。在没经验的冒险者手里，它们对自己人几乎和对敌人一样危险。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
 msgid "Reinforced Nunchakas"
-msgstr ""
+msgstr "加固双节棍"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
 msgid ""
 "Reinforced with iron bands and connected by a sturdy chain, these weapons are popular among students of the martial arts."
-msgstr ""
+msgstr "以铁箍加固，用结实的链条相连，这种武器在武术学徒中很受欢迎。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
 msgid ""
 "Designed for actual combat rather than training, these heavy weapons bear the craftsmanship of Xeen's eastern fighting traditions."
-msgstr ""
+msgstr "这种沉重的武器为实战而非训练而造，体现了辛恩东方格斗传统的工艺。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
 msgid "War Nunchakas"
-msgstr ""
+msgstr "战斗双节棍"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:313
 msgid ""
 "Crafted in the tradition of the martial artists of Kai Wu's monastery, these exquisitely balanced weapons are usually entrusted only to experienced fighters."
-msgstr ""
+msgstr "依凯吴修道院武者的传统打造，平衡精妙，通常只托付给经验丰富的战士。"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:313
 msgid "Master Nunchakas"
-msgstr ""
+msgstr "大师双节棍"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:32
 msgid "A root from Toad Meadow. Myra the Herbalist pays for these."
@@ -3354,7 +3400,7 @@ msgstr "堡景谷"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:15
 msgid "Sprite Forest and Ogre Pass"
-msgstr "小精灵森林与食人妖山口"
+msgstr "小精灵森林与食人魔山口"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:16
 msgid "Sandcaster and the Aging Forest"
@@ -3479,7 +3525,7 @@ msgstr "失魂地牢"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:70
 msgid "Ogre Forts"
-msgstr "食人妖要塞"
+msgstr "食人魔要塞"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:72
 msgid "Great Pyramid"
@@ -4285,7 +4331,7 @@ msgstr "没有元音的骑士"
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:34 assets_dev/worlds/xeen/data_tables/monster_data.txt:38
 msgid "Ogre Brute"
-msgstr "食人妖莽汉"
+msgstr "食人魔莽汉"
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:341 assets_dev/worlds/xeen/data_tables/npc.txt:238
 msgid "Sablewing"
@@ -4312,7 +4358,7 @@ msgstr "长着地精耳朵的女孩"
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:35 assets_dev/worlds/xeen/data_tables/monster_data.txt:39 assets_dev/worlds/xeen/data_tables/npc.txt:318
 msgid "Ogre Chief"
-msgstr "食人妖酋长"
+msgstr "食人魔酋长"
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:36
 msgid "Graalg's Brute"
@@ -8088,7 +8134,7 @@ msgstr "准备好骑行了吗？"
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:252
 msgid "The ogres burned two of my wagons. I pay well for two of their forts."
-msgstr "食人妖烧了我两辆马车。我愿出高价买下他们的两座堡垒。"
+msgstr "食人魔烧了我两辆马车。我愿出高价买下他们的两座堡垒。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:253
 msgid ""
@@ -9897,7 +9943,7 @@ msgstr "你要是有兴趣，我可以用船把你送到东岸去。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:67
 msgid "Those Ogres are ruining me!"
-msgstr "那些食人妖要把我毁了！"
+msgstr "那些食人魔要把我毁了！"
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:68
 msgid "A mace settles arguments. I'll show you how."
@@ -10044,7 +10090,7 @@ msgstr "没有鱼咬钩。"
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:83
 msgid "Nystor's boats used to run upriver. Then the ogres came."
-msgstr "尼斯托的船以前逆流而上。后来食人妖来了。"
+msgstr "尼斯托的船以前逆流而上。后来食人魔来了。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:84
 msgid "Get lost. Can't you see I'm drinkin'?"
@@ -10797,14 +10843,12 @@ msgstr "桑德罗在等待。没有他的心脏，除了再打一仗，没有什
 msgid "You don't have enough Megacredits."
 msgstr "你们的巨额币不够。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1140 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10140
-#, fuzzy
-#| msgid ""
-#| "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
 msgid ""
-"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key and my ring. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
+"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room, and to my ring, and to this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
 msgstr ""
-"桑德罗：谢谢你们归还我的心脏。我摆脱了这种生命。欢迎你们拿走这个房间里的宝藏，还有这把钥匙。它能打开通往世界另一端我旧居的道路，那地方现在叫死亡地牢。再见，勇敢的凡人们，祝你们好运。记住：阿拉玛是可以被击败的。"
+"桑德罗：谢谢你们归还我的心脏。我摆脱了这种生命。欢迎你们拿走这个房间里的宝藏，还有我的戒指和这把钥匙。它能打开通往世界另一端我旧居的道路，那地方现在叫死亡地牢。再见，勇敢的凡人们，祝你们好运。记住：阿拉玛是可以被击败的。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1143 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10147
 msgid "Sandro: I have taught you all of it. Now the heart."
@@ -11064,13 +11108,12 @@ msgstr "排水口"
 msgid "You find a piece of a note that reads: BL"
 msgstr "你找到半张字条，上面写着：BL"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:112 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1055
-#, fuzzy
-#| msgid ""
-#| "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that."
 msgid ""
 "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that. And take this ring for your trouble. I made it for myself, but you look like people who get poisoned."
-msgstr "上个月有东西从天上掉下来，在河边砸出个坑。坑中央就是这颗宝珠。它发光，嗡嗡响，还看着我。我不想要它。带给乌拉夫人吧；她能解读这类东西。"
+msgstr ""
+"上个月有东西从天上掉下来，在河边砸出个坑。坑中央就是这颗宝珠。它发光，嗡嗡响，还看着我。我不想要它。带给乌拉夫人吧；她能解读这类东西。这枚戒指也拿去，算是辛苦费。我本来是给自己做的，不过你们看起来像是会中毒的人。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1215 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1216 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10564
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:10567
@@ -11278,7 +11321,7 @@ msgstr "三个蒙加瓜，熟透了。有很多腿的东西表示反对。"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:117 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1092
 msgid ""
 "I see little round things that hum. Twenty of them. Gremlins, sprites, ogres, the towers. Ellinger counts them."
-msgstr "我看见嗡嗡响的小圆东西。二十个。地精、精灵、食人妖、各座塔。埃林格在数它们。"
+msgstr "我看见嗡嗡响的小圆东西。二十个。地精、精灵、食人魔、各座塔。埃林格在数它们。"
 
 # imported from xeen_zz-v3.7.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1261 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10922
@@ -12077,14 +12120,12 @@ msgstr "飞往布莱克方"
 msgid "Hold on to something that isn't the griffin."
 msgstr "抓紧点什么，别抓狮鹫。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:211 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1385
-#, fuzzy
-#| msgid ""
-#| "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Go with my blessing."
 msgid ""
 "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Take this ring: one of my experiments with the disks' energy. Unlike some of the others, it stays in this dimension. Go with my blessing."
 msgstr ""
-"恭喜！我们做到了！城堡自由了！我感激不尽。你们现在必须在城堡里找到金字塔的钥匙，把宝珠还给法老。从现在到预言完成，我必须处理一些魔法职责。带着我的祝福去吧。"
+"恭喜！我们做到了！城堡自由了！我感激不尽。你们现在必须在城堡里找到金字塔的钥匙，把宝珠还给法老。从现在到预言完成，我必须处理一些魔法职责。拿着这枚戒指：这是我用圆盘能量做的实验之一。和其他一些不同，它会留在这个维度。带着我的祝福去吧。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:212 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1398
 msgid ""
@@ -12175,14 +12216,12 @@ msgid ""
 "Olympus. Soul Storage. One box. Do not open the others' doors; the gods are touchy about their storage."
 msgstr "奥林匹斯。灵魂存放处。一个盒子。别打开其他的门；众神对自己的仓库很敏感。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:275 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1504
-#, fuzzy
-#| msgid ""
-#| "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it."
 msgid ""
 "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it. And wear my medallion: it was made when the two halves of this world were one."
 msgstr ""
-"柯拉克醒了。那么预言毕竟不只是一首诗。你们就是天选之人：我这么说，奥林匹斯的众神会凭我的话放你们进去。这是我的通行证。卢西奥的船从堡景镇和沙堡镇的码头出发，也从湖畔镇的码头出发。奥林匹斯有辛恩上仅存的灵魂盒。柯拉克需要它。"
+"柯拉克醒了。那么预言毕竟不只是一首诗。你们就是天选之人：我这么说，奥林匹斯的众神会凭我的话放你们进去。这是我的通行证。卢西奥的船从堡景镇和沙堡镇的码头出发，也从湖畔镇的码头出发。奥林匹斯有辛恩上仅存的灵魂盒。柯拉克需要它。再戴上我的徽章：它是在这个世界的两半还是一体时打造的。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:59 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1518
 msgid "The boats"
@@ -12394,7 +12433,7 @@ msgstr "我是冬之德鲁伊。把秋之最后一片落叶带给我，否则冬
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:509 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1728
 msgid ""
 "The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you. Take this belt as well: it holds all four seasons, and it will not ask for them back."
-msgstr ""
+msgstr "冬天的最后一片雪花。这是春天的最后一滴雨，还有你的奖赏。我让一年更新，也让你焕然一新。把这条腰带也拿去吧：它装着四季，而且不会要你归还。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:510 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1738
 msgid ""
@@ -12466,14 +12505,12 @@ msgstr "头冠"
 msgid "It is always exhilarating to see adventurers such as yourselves."
 msgstr "见到你们这样的冒险者，总是令人振奋。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:525 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1833
-#, fuzzy
-#| msgid ""
-#| "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates."
 msgid ""
 "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates. And take my old gauntlets. My hands are too old for them now; yours are not."
 msgstr ""
-"你们消灭了把我从神圣家园赶走的忍者一族。我永远感激。作为报酬，请让我把食物装满你们的背包。还有你们当中走僧人之路的：你们走得足够远，可以称为修士了。"
+"你们消灭了把我从神圣家园赶走的忍者一族。我永远感激。作为报酬，请让我把食物装满你们的背包。还有你们当中走僧人之路的：你们走得足够远，可以称为修士了。再拿上我的旧护手。我的手如今已经太老，戴不了它们了；你们的还不老。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:526 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1846
 msgid ""
@@ -12774,13 +12811,12 @@ msgstr "独眼巨人"
 msgid "Friends, you are always welcome here."
 msgstr "朋友们，这里永远欢迎你们。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:656 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2249
-#, fuzzy
-#| msgid ""
-#| "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward. And any of you with elven blood in the dark: kneel. The wand remembers its own."
 msgid ""
 "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward, and this cloak the faeries wove for me. And any of you with elven blood in the dark: kneel. The wand remembers its own."
-msgstr "你们归还了我的精灵魔法杖！现在森林可以恢复和平了。请接受这些金币作为奖励。还有你们当中在黑暗中有精灵血统的人：跪下。魔杖认得它自己的人。"
+msgstr ""
+"你们归还了我的精灵魔法杖！现在森林可以恢复和平了。请接受这些金币作为奖励，还有这件仙灵为我织的斗篷。还有你们当中在黑暗中有精灵血统的人：跪下。魔杖认得它自己的人。"
 
 # imported from 24-v3.4-supplement_text_xeen_zz-v3.4.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:657 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2261
@@ -12951,25 +12987,25 @@ msgstr "德里克在下山的路上发现了这个。我对他说，这把剑对
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:698 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2472
 msgid ""
 "Thank you for getting rid of the Ogres. Here is your reward. The upriver run opens tomorrow."
-msgstr "谢谢你们除掉了食人妖。这是你们的奖励。逆流航线明天开通。"
+msgstr "谢谢你们除掉了食人魔。这是你们的奖励。逆流航线明天开通。"
 
 # imported from 28-v3.6-supplement_text_xeen_zz-v3.6.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:699 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2481
 msgid ""
 "The Ogres aren't gone yet. Their lair is in the hills to the Northwest of here, up the north river. Their Chieftain directs the throwing from a ledge above the gorge. Kill him and the band breaks."
-msgstr "食人妖还没走光。它们的巢穴在这里西北方的山丘里，沿北边那条河往上走。它们的首领站在峡谷上方的石架上指挥投掷。杀了他，这帮家伙就散了。"
+msgstr "食人魔还没走光。它们的巢穴在这里西北方的山丘里，沿北边那条河往上走。它们的首领站在峡谷上方的石架上指挥投掷。杀了他，这帮家伙就散了。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:700 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2484
 msgid ""
 "Those Ogres are ruining me! For months they have been throwing boulders at the boats that ply the waters around here. Three of my ships have gone to the bottom in as many months because the Ogres like the sound of crunching wood and screaming men. I want those Ogres gone and I am willing to pay well for the service."
 msgstr ""
-"那些食人妖要毁了我！几个月来它们一直向这一带水域航行的船只投掷巨石。三个月里我的三艘船沉了底，因为食人妖喜欢木头碎裂和男人尖叫的声音。我要那些食人妖消失，我愿意为此付出高价。"
+"那些食人魔要毁了我！几个月来它们一直向这一带水域航行的船只投掷巨石。三个月里我的三艘船沉了底，因为食人魔喜欢木头碎裂和男人尖叫的声音。我要那些食人魔消失，我愿意为此付出高价。"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:127 assets_dev/worlds/xeen/data_tables/npc_topic.txt:177 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2491
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:3266
 msgid "Ogres"
-msgstr "食人妖"
+msgstr "食人魔"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:697 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2493
 msgid ""
@@ -13609,21 +13645,21 @@ msgstr "兽人萨满说谎，他的茶有毒。当心点。"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:927 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3247
 msgid ""
 "Thank you so much for getting rid of the Ogres! My caravans can now get through the pass safely. Here, take this gold as a reward."
-msgstr "非常感谢你们除掉了食人妖！我的商队现在可以安全通过隘口了。这里，拿着这些金币作为奖励。"
+msgstr "非常感谢你们除掉了食人魔！我的商队现在可以安全通过隘口了。这里，拿着这些金币作为奖励。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:928 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3255
 msgid "There are still Ogres attacking my caravans. Please do something!"
-msgstr "还是有食人妖在袭击我的商队。请做点什么！"
+msgstr "还是有食人魔在袭击我的商队。请做点什么！"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:929 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3258
 msgid ""
 "These blasted Ogres are killing my business. Every time I try to get a caravan through Ogre Pass they attack it, stealing everything. Get rid of them for me. There is a reward, and a bounty if both their forts burn."
 msgstr ""
-"这些该死的食人妖正在毁掉我的生意。每次我想带商队通过食人妖隘口，它们都会攻击，抢走一切。替我除掉它们。有奖励，如果两座堡垒都被烧毁，还有赏金。"
+"这些该死的食人魔正在毁掉我的生意。每次我想带商队通过食人魔隘口，它们都会攻击，抢走一切。替我除掉它们。有奖励，如果两座堡垒都被烧毁，还有赏金。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:926 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3268
 msgid "The caravans run through Ogre Pass on time. Nearly on time. On a day."
-msgstr "商队按时通过食人妖山口了。差不多按时。在某一天。"
+msgstr "商队按时通过食人魔山口了。差不多按时。在某一天。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:930 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3277
 msgid ""
@@ -13672,7 +13708,7 @@ msgstr "我们没有更多的能量盘了。"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:936 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3324
 msgid ""
 "We are Ogres! We take what we want. Yesterday, we took the Sardaj's Energy disks! (grunt) Here are two energy disks. Caravans? Fine. We let caravans pass. Boring, but fine."
-msgstr "我们是食人妖！我们想拿什么就拿什么。昨天，我们拿了萨尔达的能量盘！（咕噜）这里有两个能量盘。商队？行。我们放商队过。无聊，但行。"
+msgstr "我们是食人魔！我们想拿什么就拿什么。昨天，我们拿了萨尔达的能量盘！（咕噜）这里有两个能量盘。商队？行。我们放商队过。无聊，但行。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:183 assets_dev/worlds/xeen/data_tables/npc_topic.txt:257 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3334
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:4200
@@ -13705,7 +13741,7 @@ msgstr "那你们别想活着离开这片土地！"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:948 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3371
 msgid ""
 "We would gladly give energy disks to you if we had them, but the Ogres stole the only ones we owned."
-msgstr "如果我们有能量盘，我们会很乐意给你们，但食人妖偷走了我们仅有的几个。"
+msgstr "如果我们有能量盘，我们会很乐意给你们，但食人魔偷走了我们仅有的几个。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:188 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3377
 msgid "Help against Alamar"
@@ -14014,7 +14050,7 @@ msgstr "大南塔在精灵森林里，传闻是盗贼的藏身处。盗贼会记
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1074 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3700
 msgid ""
 "A thief bragged of it in his haste to escape: the Great Southern Tower, in the woods south of Ogre Pass. It is the only help I can offer. Whoever took the Jewel of Ages went there first."
-msgstr "一个盗贼在匆忙逃跑时吹嘘过：大南塔，在食人妖隘口以南的树林里。这是我所能提供的唯一帮助。偷走时代之宝的人先去了那里。"
+msgstr "一个盗贼在匆忙逃跑时吹嘘过：大南塔，在食人魔隘口以南的树林里。这是我所能提供的唯一帮助。偷走时代之宝的人先去了那里。"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:59 assets_dev/worlds/xeen/data_tables/npc_topic.txt:212 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3707
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:349
@@ -14275,6 +14311,7 @@ msgstr "我父亲的杀手。想坐就坐吧。这里没人会再试第二次。
 msgid ""
 "My father kept a blade he never let anyone see: Whisper. A forgotten master of the clan forged it to strike before it is heard. It made him quick, and it made him sleep badly. Take it. I would rather sleep."
 msgstr ""
+"我父亲藏着一柄从不让人看的刀：低语。一位被遗忘的族中大师锻了它，要在被听见之前出手。它让他变得迅捷，也让他睡不好觉。拿去吧。我宁愿睡个好觉。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1317 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4025
 msgid ""
@@ -15046,7 +15083,7 @@ msgstr "隘口"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1645 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4511
 msgid "The ogres in the pass charge a toll. In teeth. Mostly yours."
-msgstr "隘口里的食人妖收过路费。收的是牙。主要是你们的。"
+msgstr "隘口里的食人魔收过路费。收的是牙。主要是你们的。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:326 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4514
 msgid "Genies"
@@ -16552,7 +16589,7 @@ msgstr "升降机纹丝不动。埃林格不接待没有挣得爬楼梯资格的
 msgid ""
 "A list in Ellinger's hand: \"Discs. Gremlins (3, if they can be made to talk). Sprites. Ogres. The towers, two each. The Temple of Bark. The castle itself, once it is back. The giants, if anyone is that brave.\""
 msgstr ""
-"埃林格笔迹的清单：“能量盘。地精（3个，如果能让他们开口）。精灵。食人妖。四座塔，每座两个。树皮神殿。城堡本身，等它回来之后。巨人，如果有人有这么勇敢。”"
+"埃林格笔迹的清单：“能量盘。地精（3个，如果能让他们开口）。精灵。食人魔。四座塔，每座两个。树皮神殿。城堡本身，等它回来之后。巨人，如果有人有这么勇敢。”"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:151 assets_dev/worlds/xeen/events/common/xeen_quests.lua:5895
 msgid ""
@@ -16625,13 +16662,12 @@ msgid ""
 msgstr ""
 "监督者克罗多，又瘦又灰，从凳子上站起来。“谢谢你们把我从达佐格的魔掌中救出来。我不知道还有别人收到了我的信息。听着。国王身边的那个人不是罗兰德王子。我用舞动之刃打了他，看清了他的真身：辛恩领主，一个为更伟大的主人效力的不死将军。辛恩的藏身处就在我们上方的云端。你们需要冒险者们在纽卡斯尔地牢里研究的那把剑，才能击败辛恩领主。去向阿尔忒弥斯请求挖掘许可。密室的口令是‘laboratory’（实验室）。你们必须抓紧。辛恩计划从暗面召唤一支军队来征服我们的世界。”达佐格的禁制仍然束缚着他，但正在减弱。他还有力量施展一道小法术，他用它回了家。他碰了碰你的手，说了一个词，然后消失了。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:158 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6017
-#, fuzzy
-#| msgid ""
-#| "Baron Darzog falls. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
 msgid ""
 "Baron Darzog falls, and his crystal-studded blade, Malice, clatters to the stones. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
-msgstr "达佐格男爵倒下了。在水井中，一道黑色格栅从他的能量盘降落处升起。他施加在你们法术上的禁制仍在：它在石头里。"
+msgstr ""
+"达佐格男爵倒下了，他那把镶满水晶的剑“恶意”哐当一声落在石头上。在水井中，一道黑色格栅从他的能量盘降落处升起。他施加在你们法术上的禁制仍在：它在石头里。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:175 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6036
 msgid ""
@@ -18394,7 +18430,7 @@ msgstr "西莉亚手上沾着面粉打开了门。“是你们！德里克，看
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:701 assets_dev/worlds/xeen/events/common/xeen_quests.lua:8414
 msgid ""
 "The ogres' lair, in the river bluff. Boulders stacked by the cliff edge, and a smell of cooking you would rather not ask about."
-msgstr "食人妖的巢穴，在河岸悬崖上。巨石堆在崖边，还有一股你最好别问是什么在煮的味道。"
+msgstr "食人魔的巢穴，在河岸悬崖上。巨石堆在崖边，还有一股你最好别问是什么在煮的味道。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:703 assets_dev/worlds/xeen/events/common/xeen_quests.lua:8426
 msgid "Nothing is left to break."
@@ -18415,7 +18451,7 @@ msgstr "一个空架子。"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:704 assets_dev/worlds/xeen/events/common/xeen_quests.lua:8439
 msgid ""
 "You knock the cross-beam out of the rack, and the whole heap of boulders goes thundering over the cliff into the river. That is the end of the ogres' ammunition."
-msgstr "你把横梁从架子上撞掉，整堆巨石轰隆隆地滚下悬崖落入河中。这就是食人妖弹药的终结。"
+msgstr "你把横梁从架子上撞掉，整堆巨石轰隆隆地滚下悬崖落入河中。这就是食人魔弹药的终结。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:718 assets_dev/worlds/xeen/events/common/xeen_quests.lua:8446
 msgid "A hole two paces north of the cairn. Yours."
@@ -19058,7 +19094,7 @@ msgstr "一个声音吼道：“喂养树根，树木才会结果！喂养树枝
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:940 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:942 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9271
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:9294
 msgid "Ash, and a smell of burned ogre laundry."
-msgstr "灰烬，还有一股烧焦的食人妖衣物的气味。"
+msgstr "灰烬，还有一股烧焦的食人魔衣物的气味。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:939 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:941 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9275
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:9298
@@ -19146,7 +19182,7 @@ msgstr "你们这辈子喝的巨魔汁已经够多了。"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:984 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9396
 msgid ""
 "Morgana is dead. Her robes keep glowing for a while, out of habit. Her cloak, Hexweave, still glows when you take it."
-msgstr ""
+msgstr "摩根娜死了。她的长袍还在发光，那是习惯使然。她的斗篷“咒织”，你拿起时依然会发光。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:67 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:87 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1001
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:940
@@ -20830,7 +20866,7 @@ msgstr "莫斯贝尔的凉亭"
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:331 assets_dev/worlds/xeen/events/maps/xeen_d2.lua:346 assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:233
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:235 assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:238 assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:240
 msgid "Ogre Pass"
-msgstr "食人妖山口"
+msgstr "食人魔山口"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:334 assets_dev/worlds/xeen/events/maps/xeen_d2.lua:352
 msgid "Bark Glade"
@@ -20881,7 +20917,7 @@ msgstr "一块里程碑"
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:432
 msgid ""
 "SANDCASTER. Under it, newer: OGRES IN THE PASS. PAY OR GO ROUND. There is no round."
-msgstr "沙堡镇。下面是更新的字：山口有食人妖。付钱或绕道。没有路可绕。"
+msgstr "沙堡镇。下面是更新的字：山口有食人魔。付钱或绕道。没有路可绕。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:436 assets_dev/worlds/xeen/events/maps/xeen_d2.lua:438
 msgid "The Whispering Stone"
@@ -20919,7 +20955,7 @@ msgstr "空地上的小屋"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:70 assets_dev/worlds/xeen/events/maps/xeen_d2.lua:76
 msgid "Ogre blockhouse"
-msgstr "食人妖碉堡"
+msgstr "食人魔碉堡"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:73 assets_dev/worlds/xeen/events/maps/xeen_d2.lua:79
 msgid "A burned blockhouse"
@@ -24887,7 +24923,7 @@ msgstr "破碎的盘盒"
 msgid ""
 "A disk case of Sardaj beadwork, smashed open and empty. Scratched into its lid in a big ogre hand: \"We are Ogres! We take what we want. Yesterday, we took the Sardaj's Energy disks!\""
 msgstr ""
-"一只萨尔达珠串工艺的盘盒，被砸开了，空空如也。盖子上用大大的食人妖笔迹划着：“我们是食人妖！我们想拿什么就拿什么。昨天，我们拿走了萨尔达的能量盘！”"
+"一只萨尔达珠串工艺的盘盒，被砸开了，空空如也。盖子上用大大的食人魔笔迹划着：“我们是食人魔！我们想拿什么就拿什么。昨天，我们拿走了萨尔达的能量盘！”"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:248
 msgid "Graalg's hall: a bigger fire, a seat of antlers. Nobody is home."
@@ -24900,7 +24936,7 @@ msgstr "一座围着火坑的木厅，墙上挂着兽皮，一张长桌摆满偷
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:266
 msgid "The ogres' kennel. Sabertooths lift their heads from the gnawed logs."
-msgstr "食人妖的犬舍。剑齿虎从啃过的原木上抬起头。"
+msgstr "食人魔的犬舍。剑齿虎从啃过的原木上抬起头。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:270 assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:305 assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:308
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:351 assets_dev/worlds/xeen/events/maps/xeen_xd23.lua:56 assets_dev/worlds/xeen/events/maps/xeen_xd23.lua:98
@@ -24913,7 +24949,7 @@ msgstr "你们暂且没动堡垒。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:303 assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:349
 msgid "You've found an Ogre fort, but the Ogres are out hunting. Burn?"
-msgstr "你们发现了一座食人妖堡垒，但食人妖们出去打猎了。要烧吗？"
+msgstr "你们发现了一座食人魔堡垒，但食人魔们出去打猎了。要烧吗？"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:304 assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:350
 msgid "Burn (Yes/No)?"
@@ -24931,13 +24967,13 @@ msgstr "格拉尔格的座位"
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:364
 msgid ""
 "Graalg's seat, a heap of antlers and bones. Above it a fat purse of Alamar's gold hangs on a hook, nailed there for every ogre to see."
-msgstr "格拉尔格的座位，一堆鹿角和骨头。上方的挂钩上挂着一只鼓鼓的阿拉玛金币钱袋，钉在那里让每个食人妖都能看见。"
+msgstr "格拉尔格的座位，一堆鹿角和骨头。上方的挂钩上挂着一只鼓鼓的阿拉玛金币钱袋，钉在那里让每个食人魔都能看见。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd13.lua:594
 msgid ""
 "Ogre Pass: a fort of the ogres on its knoll, timber and hides inside a log palisade, and another across the road joined to it under the pass. Kramer pays for burned forts; Graalg keeps what he takes in his own quarters in the east fort."
 msgstr ""
-"食人妖山口：山丘上有一座食人妖的堡垒，原木栅栏里是木头和兽皮，路对面还有一座，在山口下与它相连。克拉默出钱烧堡垒；格拉尔格把抢来的东西放在东堡自己的住处。"
+"食人魔山口：山丘上有一座食人魔的堡垒，原木栅栏里是木头和兽皮，路对面还有一座，在山口下与它相连。克拉默出钱烧堡垒；格拉尔格把抢来的东西放在东堡自己的住处。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd14.lua:10
 msgid ""
@@ -26161,7 +26197,7 @@ msgstr ""
 msgid ""
 "Unprompted, the skull begins to speak: To make a Potion of Personality, gather together the ground horn of a Unicorn, the tanned hide of an Ogre, and the blood of a monkeydog sacrificed 'neath the blackness of a new moon. Slowly pour a half part of the blood into a twenty gallon cauldron and mix in the horn powder. Heat to a low simmer and let sit for three days. At the stroke of midnight on the third night, drop the Ogre hide into the stew and stir rapidly. If the hide dissolves any sooner or later than three minutes, the brew is sour and will turn its drinkers to stone. Makes one serving."
 msgstr ""
-"头骨没人问就开口了：要做个性药水，需集齐独角兽的角粉、食人妖的鞣制兽皮，还有在新月的黑暗下献祭的猴犬之血。把半份血慢慢倒进二十加仑的大锅，混入角粉。以小火慢炖，放置三天。第三夜午夜钟响时，把食人妖兽皮丢进炖汤，快速搅拌。如果兽皮溶解得比三分钟早或晚，药汤就是酸的，会把饮用者变成石头。可制一份。"
+"头骨没人问就开口了：要做个性药水，需集齐独角兽的角粉、食人魔的鞣制兽皮，还有在新月的黑暗下献祭的猴犬之血。把半份血慢慢倒进二十加仑的大锅，混入角粉。以小火慢炖，放置三天。第三夜午夜钟响时，把食人魔兽皮丢进炖汤，快速搅拌。如果兽皮溶解得比三分钟早或晚，药汤就是酸的，会把饮用者变成石头。可制一份。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd20.lua:359
 msgid ""
@@ -28572,7 +28608,7 @@ msgstr "尼斯托的告示"
 msgid ""
 "Captain Nystor: \"Those Ogres are ruining me! For months they have been throwing boulders at the boats that ply the waters around here. I want those Ogres gone and I am willing to pay well for the service.\" Their lair is in the hills north-west, up the north river."
 msgstr ""
-"尼斯托船长：“那些食人妖要毁了我！几个月来他们一直向在这一带水域航行的船扔巨石。我要那些食人妖消失，愿意出高价。”他们的巢穴在西北方的山丘里，沿北河上去。"
+"尼斯托船长：“那些食人魔要毁了我！几个月来他们一直向在这一带水域航行的船扔巨石。我要那些食人魔消失，愿意出高价。”他们的巢穴在西北方的山丘里，沿北河上去。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:380
 msgid ""
@@ -28648,7 +28684,7 @@ msgstr "一位酒馆客人：“这才叫狂野的镇子。”"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:464 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:466
 msgid "Enter the Ogre Lair"
-msgstr "进入食人妖巢穴"
+msgstr "进入食人魔巢穴"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:469 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:471 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:474
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:476 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:479 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:481
@@ -28657,7 +28693,7 @@ msgstr "巨石"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:470 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:475 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:480
 msgid "Boulders thrown into the river by the ogres: no boat gets past."
-msgstr "食人妖扔进河里的巨石：没有船能通过。"
+msgstr "食人魔扔进河里的巨石：没有船能通过。"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:221 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:48 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:50
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:53
@@ -28727,16 +28763,16 @@ msgstr "游侠的帐篷"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:630
 msgid "The boulder does not budge. An ogre could move it (Might 30)."
-msgstr "巨石纹丝不动。食人妖也许能挪动它（力量 30）。"
+msgstr "巨石纹丝不动。食人魔也许能挪动它（力量 30）。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:635
 msgid ""
 "You heave the boulder aside: an ogre's stash of coins lies under it. +400 gold"
-msgstr "你们把巨石掀到一边：下面有食人妖藏的一堆钱币。+400 金币"
+msgstr "你们把巨石掀到一边：下面有食人魔藏的一堆钱币。+400 金币"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:639
 msgid "The ogres' bridge"
-msgstr "食人妖的桥"
+msgstr "食人魔的桥"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:212 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:64 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:66
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:69
@@ -28745,7 +28781,7 @@ msgstr "银行"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:53 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:642 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:669
 msgid "Ogre Lair"
-msgstr "食人妖巢穴"
+msgstr "食人魔巢穴"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:35 assets_dev/worlds/xeen/data_tables/town_portal_switch.txt:6 assets_dev/worlds/xeen/events/maps/xeen_x2.lua:654
 #: assets_dev/worlds/xeen/events/maps/xeen_x3.lua:608 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:1056 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:1058
@@ -29582,7 +29618,7 @@ msgstr "你们冲向刺靶，躲开摆过来的沙袋。（休息之前 +5 准�
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:689 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:697
 msgid "The ogres' fire"
-msgstr "食人妖的火堆"
+msgstr "食人魔的火堆"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:691
 msgid "Ashes and gnawed bones."
@@ -29591,11 +29627,11 @@ msgstr "灰烬和啃过的骨头。"
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:696
 msgid ""
 "You scatter the ogres' fire into their bedding and the camp burns. (+1,500 experience)"
-msgstr "你们把食人妖的火堆踢进他们的铺盖里，营地烧了起来。（+1,500 经验）"
+msgstr "你们把食人魔的火堆踢进他们的铺盖里，营地烧了起来。（+1,500 经验）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:700 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:702
 msgid "The ogres' loot"
-msgstr "食人妖的战利品"
+msgstr "食人魔的战利品"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:705 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:707
 msgid "Boundary stone"
@@ -29667,7 +29703,7 @@ msgstr "尼斯托船长的码头"
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:769
 msgid ""
 "A mooring post with Captain Nystor's mark. \"Closed until the ogres stop throwing boulders.\""
-msgstr "一根系着尼斯托船长标记的系船柱。“食人妖不再扔巨石之前，停业。”"
+msgstr "一根系着尼斯托船长标记的系船柱。“食人魔不再扔巨石之前，停业。”"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:776 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:778
 msgid "A fallen charger's saddlebags"
@@ -30012,7 +30048,7 @@ msgstr "蒸汽和暖意：+100 生命值"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:459 assets_dev/worlds/xeen/events/maps/xeen_x5.lua:467
 msgid "The ogres' camp"
-msgstr "食人妖的营地"
+msgstr "食人魔的营地"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:461 assets_dev/worlds/xeen/events/maps/xeen_x5.lua:484
 msgid "Ash and a few charred bones."
@@ -34880,11 +34916,11 @@ msgstr "闩横在大门的叉形柱子里。先把闩抬起来。"
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:110
 msgid ""
 "The log gate does not move: it is barred on the inside. A reek of old bones and rotten meat blows from a crack in the west wall of the mouth: the ogres throw their scraps down there, and what they throw down, you can climb up."
-msgstr "原木门纹丝不动：它从里面闩住了。西壁洞口的一道裂缝里吹来陈年骨头和腐肉的臭味：食人妖把残渣扔到那里，而他们扔下去的东西，你们能爬上来。"
+msgstr "原木门纹丝不动：它从里面闩住了。西壁洞口的一道裂缝里吹来陈年骨头和腐肉的臭味：食人魔把残渣扔到那里，而他们扔下去的东西，你们能爬上来。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:117 assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:131
 msgid "Ogre lair"
-msgstr "食人妖巢穴"
+msgstr "食人魔巢穴"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:119
 msgid ""
@@ -34894,17 +34930,17 @@ msgstr "酋长的巨石座椅，挂满了尼斯托船只的战利品。现在打
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:136
 msgid ""
 "A heavy plank door with an iron lock. The Ogre Chieftain keeps its key on his belt; he directs the boulder throwing on the ledge beyond the quarry."
-msgstr "一道带铁锁的厚木板门。食人妖酋长把钥匙挂在腰带上；他在采石场之外的岩架上指挥扔巨石。"
+msgstr "一道带铁锁的厚木板门。食人魔酋长把钥匙挂在腰带上；他在采石场之外的岩架上指挥扔巨石。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:148
 msgid ""
 "Daylight and the roar of the river! The ledge hangs over the gorge. At its south end a heap of boulders waits on a timber rack, and the Ogre Chieftain bellows at his throwers."
-msgstr "日光和河水的轰鸣！岩架悬在峡谷上。南端，一堆巨石放在木架上，食人妖酋长对他的投掷手们咆哮。"
+msgstr "日光和河水的轰鸣！岩架悬在峡谷上。南端，一堆巨石放在木架上，食人魔酋长对他的投掷手们咆哮。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:157
 msgid ""
 "Bones and refuse slither under your feet: the ogres throw their scraps down this crack. Something growls above."
-msgstr "骨头和垃圾在你们脚下滑动：食人妖把残渣从这条裂缝扔下来。上方有什么东西在低吼。"
+msgstr "骨头和垃圾在你们脚下滑动：食人魔把残渣从这条裂缝扔下来。上方有什么东西在低吼。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:161 assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:172
 msgid "Boulder rack"
@@ -34919,7 +34955,7 @@ msgstr "你们翻过护墙，掉进下面的河里。水流把你们冲下峡谷
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:52
 msgid ""
 "The Ogre Chieftain crashes down, and his band is broken: Captain Nystor will pay for this. A heavy iron key hangs from his belt."
-msgstr "食人妖首领轰然倒下，他的团伙也垮了：尼斯托船长会为此付赏钱。他腰带上挂着一把沉重的铁钥匙。"
+msgstr "食人魔首领轰然倒下，他的团伙也垮了：尼斯托船长会为此付赏钱。他腰带上挂着一把沉重的铁钥匙。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:63
 msgid "A boulder comes bounding down the chute behind you!"
@@ -34927,12 +34963,12 @@ msgstr "一块巨石沿着滑槽在你们身后蹦着滚下来！"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:67 assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:69
 msgid "Leave the Ogre Lair"
-msgstr "离开食人妖巢穴"
+msgstr "离开食人魔巢穴"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:84
 msgid ""
 "Below, a great cauldron bubbles over the fire in the cooking pit: the ogres' supper. Best not to look in."
-msgstr "下面，一口大锅在烹饪坑的火上冒泡：食人妖的晚饭。最好别往里看。"
+msgstr "下面，一口大锅在烹饪坑的火上冒泡：食人魔的晚饭。最好别往里看。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd27.lua:90
 msgid "The bar is up; the gate opens on the mouth."
@@ -35022,6 +35058,17 @@ msgstr "储藏室"
 msgctxt "world:xeen"
 msgid "Taxes"
 msgstr "税"
+
+#~ msgid ""
+#~ "Danulf's Faerie Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faerie prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
+#~ msgstr ""
+#~ "达努夫的仙灵斗篷。这件非凡的斗篷是辛恩的仙灵用几乎不可能存在的颜色织成的，作为礼物由达努夫赠出。纤细的纹样随光线变幻，仿佛蝴蝶的翅膀与林间的花朵。穿上它的人常常出奇地走运，也不会被本该令人束手无策的附魔所困。这好运究竟是祝福，还是仙灵精心策划的恶作剧，至今争论不休。（效果：+30 运气，+30 心智抗性，+5 洞察术，免疫麻痹）"
+
+#, fuzzy
+#~ msgid ""
+#~ "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key and my ring. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
+#~ msgstr ""
+#~ "桑德罗：谢谢你们归还我的心脏。我摆脱了这种生命。欢迎你们拿走这个房间里的宝藏，还有这把钥匙。它能打开通往世界另一端我旧居的道路，那地方现在叫死亡地牢。再见，勇敢的凡人们，祝你们好运。记住：阿拉玛是可以被击败的。"
 
 #~ msgid ""
 #~ "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
@@ -35460,3 +35507,14 @@ msgstr "税"
 
 #~ msgid "Make me king"
 #~ msgstr "让我当国王"
+
+#~ msgid ""
+#~ "The Ogres aren't gone yet. I think their base of operation is in the hills to the Northwest of here, up the north river."
+#~ msgstr "食人魔还没走。我想它们的据点在这里西北方的山丘里，沿着北河上去。"
+
+#~ msgid ""
+#~ "The Ogre Chieftain crashes down. A heavy iron key hangs from his belt."
+#~ msgstr "食人魔酋长轰然倒下。一把沉重的铁钥匙挂在他腰带上。"
+
+#~ msgid "You have found an Ogre lair.  Destroy?"
+#~ msgstr "你们发现了一座食人魔巢穴。要摧毁吗？"

@@ -1764,7 +1764,7 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:216
 msgid ""
-"Danulf's Faerie Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faerie prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
+"Danulf's Faery Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faery prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
 msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
@@ -10627,7 +10627,7 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1140 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10140
 msgid ""
-"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key and my ring. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
+"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room, and to my ring, and to this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
 msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1143 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10147

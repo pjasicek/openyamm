@@ -164,7 +164,7 @@ msgstr "离开黄蜂巢"
 # imported from terms.mm8.po
 #: assets_dev/worlds/mm8/events/maps/d12.lua:146
 msgid "You have Killed all of the Ogres"
-msgstr "你杀死了所有的食人妖"
+msgstr "你杀死了所有的食人魔"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm8/events/maps/d12.lua:490 assets_dev/worlds/mm8/events/maps/d12.lua:492
@@ -174,7 +174,7 @@ msgstr "离开食人魔劫掠要塞"
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm8/events/maps/d13.lua:1045 assets_dev/worlds/mm8/events/maps/d13.lua:1047
 msgid "Leave the Troll Tomb"
-msgstr "离开食人妖墓穴"
+msgstr "离开巨魔墓穴"
 
 # imported from terms.mm8.po
 #: assets_dev/worlds/mm8/events/maps/d13.lua:604
@@ -828,7 +828,7 @@ msgstr "你的头脑恢复清明，并回复了一些法力"
 # imported from terms.mm8.po
 #: assets_dev/worlds/mm8/events/maps/out03.lua:490
 msgid "You have killed all of the Ogres"
-msgstr "你杀死了所有的食人妖"
+msgstr "你杀死了所有的食人魔"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm8/events/maps/out03.lua:495
@@ -885,7 +885,7 @@ msgstr "仙人掌"
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm8/events/maps/out04.lua:397 assets_dev/worlds/mm8/events/maps/out04.lua:399
 msgid "Enter the Troll Tomb"
-msgstr "进入食人妖墓穴"
+msgstr "进入巨魔墓穴"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm8/events/maps/out04.lua:401 assets_dev/worlds/mm8/events/maps/out04.lua:403

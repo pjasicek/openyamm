@@ -2391,7 +2391,7 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:216
 msgid ""
-"Danulf's Faerie Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faerie prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
+"Danulf's Faery Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faery prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
 msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
@@ -13520,14 +13520,12 @@ msgstr ""
 msgid "You don't have enough Megacredits."
 msgstr "У вас недостаточно мегакредитов."
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1140 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10140
-#, fuzzy
-#| msgid ""
-#| "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
 msgid ""
-"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key and my ring. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
+"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room, and to my ring, and to this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
 msgstr ""
-"Сандро: Благодарю вас за возвращение моего сердца. Я освободился от этой нежизни. Забирайте сокровища в этой комнате, а также этот ключ. Он открывает путь к моему старому жилищу на другом конце мира — месту, которое теперь называют Подземельем смерти. Прощайте, храбрые смертные, и удачи вам. Помните: Аламара МОЖНО победить."
+"Сандро: Благодарю вас за возвращение моего сердца. Я освободился от этой нежизни. Забирайте сокровища в этой комнате, и моё кольцо, и этот ключ. Он открывает путь к моему старому жилищу на другом конце мира — месту, которое теперь называют Подземельем смерти. Прощайте, храбрые смертные, и удачи вам. Помните: Аламара МОЖНО победить."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1143 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10147
@@ -13869,14 +13867,12 @@ msgstr "Сток"
 msgid "You find a piece of a note that reads: BL"
 msgstr "Вы находите обрывок записки с буквами: BL"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:112 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1055
-#, fuzzy
-#| msgid ""
-#| "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that."
 msgid ""
 "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that. And take this ring for your trouble. I made it for myself, but you look like people who get poisoned."
 msgstr ""
-"В прошлом месяце с неба упало нечто и оставило кратер у реки. В центре лежала эта сфера. Она светится, гудит и словно смотрит на меня. Мне она не нужна. Отнесите её мадам Урле — она умеет читать такие вещи."
+"В прошлом месяце с неба упало нечто и оставило кратер у реки. В центре лежала эта сфера. Она светится, гудит и словно смотрит на меня. Мне она не нужна. Отнесите её мадам Урле — она умеет читать такие вещи. И возьмите это кольцо за труды. Я сделал его для себя, но вы похожи на тех, кого травят ядом."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1215 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1216 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10564
@@ -15197,14 +15193,12 @@ msgstr "Полёт в Блэкфэнг"
 msgid "Hold on to something that isn't the griffin."
 msgstr "Держитесь за что-нибудь. Только не за грифона."
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:211 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1385
-#, fuzzy
-#| msgid ""
-#| "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Go with my blessing."
 msgid ""
 "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Take this ring: one of my experiments with the disks' energy. Unlike some of the others, it stays in this dimension. Go with my blessing."
 msgstr ""
-"Поздравляю! Мы справились! Замок свободен! Не знаю, как вас благодарить. Теперь нужно найти в замке ключ от пирамиды и вернуть сферу Фараону. Мне предстоит заняться магическими делами до исполнения пророчества. Да пребудет с вами моё благословение."
+"Поздравляю! Мы справились! Замок свободен! Не знаю, как вас благодарить. Теперь нужно найти в замке ключ от пирамиды и вернуть сферу Фараону. Мне предстоит заняться магическими делами до исполнения пророчества. Возьмите это кольцо — один из моих опытов с энергией дисков. В отличие от некоторых других, оно остаётся в этом измерении. Да пребудет с вами моё благословение."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:212 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1398
@@ -15324,14 +15318,12 @@ msgid ""
 msgstr ""
 "Олимп. Хранилище душ. Одна шкатулка. Не открывайте остальные двери — боги щепетильны в вопросах хранения своих вещей."
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:275 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1504
-#, fuzzy
-#| msgid ""
-#| "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it."
 msgid ""
 "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it. And wear my medallion: it was made when the two halves of this world were one."
 msgstr ""
-"Корак очнулся. Значит, пророчество было не просто стихами. Вы — Избранные, и я это подтверждаю. Боги Олимпа пропустят вас по моему слову. Вот мой пропуск. Лодки Лучио отправляются от пристаней Каслвью и Сэндкастера, а также от причала Лэйксайда. На Олимпе осталась единственная Коробка душ во всём Ксине. Она нужна Кораку."
+"Корак очнулся. Значит, пророчество было не просто стихами. Вы — Избранные, и я это подтверждаю. Боги Олимпа пропустят вас по моему слову. Вот мой пропуск. Лодки Лучио отправляются от пристаней Каслвью и Сэндкастера, а также от причала Лэйксайда. На Олимпе осталась единственная Коробка душ во всём Ксине. Она нужна Кораку. И носите мой медальон: он был сделан, когда две половины этого мира были одним целым."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:59 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1518
@@ -15694,14 +15686,12 @@ msgid "It is always exhilarating to see adventurers such as yourselves."
 msgstr ""
 "Всегда приятно встречать таких отважных искателей приключений, как вы."
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:525 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1833
-#, fuzzy
-#| msgid ""
-#| "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates."
 msgid ""
 "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates. And take my old gauntlets. My hands are too old for them now; yours are not."
 msgstr ""
-"Вы сокрушили клан ниндзя, изгнавший меня из моего священного дома! Я бесконечно благодарен вам. Позвольте в награду наполнить ваши рюкзаки едой. А те из вас, кто идёт путём монаха, достигли уровня, достойного звания Посвящённых."
+"Вы сокрушили клан ниндзя, изгнавший меня из моего священного дома! Я бесконечно благодарен вам. Позвольте в награду наполнить ваши рюкзаки едой. А те из вас, кто идёт путём монаха, достигли уровня, достойного звания Посвящённых. И возьмите мои старые латные перчатки. Мои руки для них уже стары, а ваши — нет."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:526 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1846
@@ -16095,14 +16085,12 @@ msgstr "Циклопы"
 msgid "Friends, you are always welcome here."
 msgstr "Друзья, вам здесь всегда рады."
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:656 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2249
-#, fuzzy
-#| msgid ""
-#| "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward. And any of you with elven blood in the dark: kneel. The wand remembers its own."
 msgid ""
 "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward, and this cloak the faeries wove for me. And any of you with elven blood in the dark: kneel. The wand remembers its own."
 msgstr ""
-"Вы вернули мой Жезл волшебных фей! Теперь в лесу снова воцарится мир. Примите эту награду. А те из вас, в ком течёт эльфийская кровь, — преклоните колени. Жезл узнаёт своих."
+"Вы вернули мой Жезл волшебных фей! Теперь в лесу снова воцарится мир. Примите это золото в награду и этот плащ, сотканный для меня феями. А те из вас, в ком течёт эльфийская кровь, — преклоните колени. Жезл узнаёт своих."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:657 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2261
@@ -21148,14 +21136,12 @@ msgid ""
 msgstr ""
 "Кродо-надзиратель, худой и поседевший, поднимается со своего табурета. «Спасибо, что спасли меня из лап Дарзога. Я и не знал, что моё послание получил кто-то ещё. Послушайте. Человек рядом с королём — вовсе не принц Роланд. Я не могу доказать это, но слишком долго наблюдал за ним. Королю нельзя доверять: он не услышит меня, а тот, кто стоит рядом, не позволит ему услышать. Вам нужно быть осторожными»."
 
+# machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:158 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6017
-#, fuzzy
-#| msgid ""
-#| "Baron Darzog falls. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
 msgid ""
 "Baron Darzog falls, and his crystal-studded blade, Malice, clatters to the stones. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
 msgstr ""
-"Барон Дарзог повержен. В Колодце поднимается чёрная решётка — там, куда упал его диск. Защита, наложенная им на ваши заклинания, всё ещё действует: её источник скрыт в камнях."
+"Барон Дарзог повержен, и его усыпанный кристаллами клинок, Злоба, со звоном падает на камни. В Колодце поднимается чёрная решётка — там, куда упал его диск. Защита, наложенная им на ваши заклинания, всё ещё действует: её источник скрыт в камнях."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:175 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6036
@@ -44025,6 +44011,12 @@ msgstr ""
 #: assets_dev/worlds/xeen/world.yml:7
 msgid "World of Xeen"
 msgstr "Мир Ксина"
+
+#, fuzzy
+#~ msgid ""
+#~ "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key and my ring. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
+#~ msgstr ""
+#~ "Сандро: Благодарю вас за возвращение моего сердца. Я освободился от этой нежизни. Забирайте сокровища в этой комнате, а также этот ключ. Он открывает путь к моему старому жилищу на другом конце мира — месту, которое теперь называют Подземельем смерти. Прощайте, храбрые смертные, и удачи вам. Помните: Аламара МОЖНО победить."
 
 # imported from xeen-ru-0.10.po
 #~ msgid ""

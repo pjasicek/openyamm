@@ -652,7 +652,7 @@ function Xeen.useMirror(id, eventId, continueStep)
     end
     local answers = {}
     for index, otherId in ipairs(choices) do
-        table.insert(answers, {Answer = Xeen.Mirrors[otherId].town, Step = index})
+        table.insert(answers, {Answer = tr(Xeen.Mirrors[otherId].town), Step = index})
     end
     AskChoiceWithAnswerSteps(eventId, #choices + 1, prompt, answers)
     return false
