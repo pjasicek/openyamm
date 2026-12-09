@@ -55380,7 +55380,7 @@ msgstr "珠宝说不定很值钱，所以你不要轻易卖掉它。"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_news.txt:524
 msgid "Why didn't the skeleton cross the road? He didn't have the guts!"
-msgstr ""
+msgstr "骷髅为什么不敢过马路？因为它压根没长胆！"
 "为什么骷髅不会自己过马路？\n"
 "因为它没有勇气。"
 
@@ -56836,7 +56836,7 @@ msgstr "恩洛斯的铺路石都采自克里格斯附近的小山。它们是由
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_news.txt:678
 msgid "What do you call a jittery sorceress? A twitch!"
-msgstr ""
+msgstr "一直发抖的女巫叫什么？巫抖抖！"
 "你把一个神情紧张的女巫叫做什么？\n"
 "张巫！"
 
@@ -58308,7 +58308,7 @@ msgstr "星湖的雕像"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_news.txt:832
 msgid "What is big and red and eats rocks? A big red rock eater!"
-msgstr ""
+msgstr "又大又红、专啃石头的是什么？一只又大又红的啃石头怪！"
 "身躯庞大，全身红色，爱吃岩石的是个什么东西？\n"
 "身体又大又红爱吃岩石的东西！"
 

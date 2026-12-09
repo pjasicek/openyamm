@@ -456,7 +456,7 @@ msgstr "“我能射穿苹果，也能为你指路；我能搭在弓上，也能
 
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:436
 msgid "an arrow"
-msgstr ""
+msgstr "一支箭"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:436
