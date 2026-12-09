@@ -880,6 +880,66 @@ TEST_CASE("a third kind of land and a kind the world lacks are refused, with wha
     CHECK(tileAt(snowy, 20, 20) >= 162);
 }
 
+TEST_CASE("a ground zone's tile lays one named tile of the plain ground on its dirt cells, and nowhere else (K-35)")
+{
+    const std::string whole = "polygon: [[0, 0], [128, 0], [128, 128], [0, 128]]}\n";
+    // Grass everywhere, a frost circle of dirt2 (Kore's Firstleaf, ruling K-35) drawn as a square, and plain dirt.
+    const LoweredOutdoorMap lowered = loweredOf(std::string(LevelLand) + "ground:\n  - {material: grass, " + whole
+        + "  - {tile: dirt2, polygon: [[40, 40], [50, 40], [50, 50], [40, 50]]}\n"
+        "  - {material: soil, polygon: [[80, 80], [100, 80], [100, 100], [80, 100]]}\n");
+    CHECK(lowered.groundKinds == std::vector<std::string>{"grass"});
+    // Inside: every cell is dirt2 (row 4 of MM8's table); the cells round it lead over from the grass as dirt.
+    for (int y = 42; y <= 47; ++y)
+    {
+        for (int x = 42; x <= 47; ++x)
+        {
+            CAPTURE(x);
+            CAPTURE(y);
+            CHECK(tileAt(lowered, x, y) == 4);
+        }
+    }
+
+    CHECK(tileAt(lowered, 39, 45) == 90 + 16);
+    CHECK(tileAt(lowered, 35, 45) < 102);
+    // dirt2 nowhere else: the plain dirt square has the other variants but never it.
+    size_t named = 0;
+
+    for (int y = 0; y < 127; ++y)
+    {
+        for (int x = 0; x < 127; ++x)
+        {
+            const bool inCircle = x >= 40 && x < 50 && y >= 40 && y < 50;
+            named += !inCircle && tileAt(lowered, x, y) == 4 ? 1 : 0;
+        }
+    }
+
+    CHECK(named == 0);
+    CHECK(tileAt(lowered, 90, 90) >= 1);
+    CHECK(tileAt(lowered, 90, 90) <= 12);
+    // The same sketch without the zone lays dirt2 among the square's variants (about one cell in twenty).
+    const LoweredOutdoorMap plain = loweredOf(std::string(LevelLand) + "ground:\n  - {material: grass, " + whole
+        + "  - {material: soil, polygon: [[80, 80], [100, 80], [100, 100], [80, 100]]}\n");
+    size_t plainNamed = 0;
+
+    for (int y = 81; y < 99; ++y)
+    {
+        for (int x = 81; x < 99; ++x)
+        {
+            plainNamed += tileAt(plain, x, y) == 4 ? 1 : 0;
+        }
+    }
+
+    CHECK(plainNamed > 0);
+    // By row, and refusals: a tile the plain ground lacks, and a zone with both words or neither.
+    const LoweredOutdoorMap byRow = loweredOf(std::string(LevelLand) + "ground:\n  - {material: grass, " + whole
+        + "  - {tile: \"2\", polygon: [[40, 40], [50, 40], [50, 50], [40, 50]]}\n");
+    CHECK(tileAt(byRow, 45, 45) == 2);
+    CHECK(anyIssue(refusedWith(std::string(LevelLand) + "ground:\n  - {tile: grastyl, " + whole),
+        "a ground zone's `tile` is a tile of the mm8 plain ground by name (dirttyl, dirt1, dirt2)"));
+    CHECK(anyIssue(refusedWith(std::string(LevelLand) + "ground:\n  - {tile: dirt2, material: grass, " + whole),
+        "a ground zone has a `material` (a kind of ground) or a `tile`"));
+}
+
 TEST_CASE("a ground zone with steeper_than lies on the steep ground of its outline only")
 {
     // Low ground in the north, high in the south, a cliff of 1920 along y = 64.
@@ -4537,7 +4597,8 @@ TEST_CASE("the event words of this batch are in the sketch schema, described")
     CHECK(structure["into"]["properties"]["screen"]["description"].IsDefined());
     const YAML::Node events = root["properties"]["events"]["items"]["properties"];
     CHECK(events["hour"]["description"].IsDefined());
-    CHECK(events["trigger"]["enum"].size() == 5);
+    // load, leave, timer, daily, weekly, and Kore W-9's called.
+    CHECK(events["trigger"]["enum"].size() == 6);
 }
 
 // ---- The measure: centres from corners, upright faces' tops where they stand, markers, empty events ----
@@ -5014,7 +5075,10 @@ TEST_CASE("the ground line's words are in the sketch schema, described")
     const YAML::Node ground = inlinedSketchSchema()["properties"]["ground"]["items"];
     CHECK(ground["properties"]["line"]["description"].IsDefined());
     CHECK(ground["properties"]["width"]["description"].IsDefined());
-    CHECK(ground["required"].size() == 1);
+    // A zone names a `material` or (K-35) a `tile`, one of the two; neither the polygon nor the line is required.
+    CHECK_FALSE(ground["required"].IsDefined());
+    CHECK(ground["oneOf"].size() == 2);
+    CHECK(ground["properties"]["tile"]["description"].IsDefined());
 }
 
 TEST_CASE("scatter with an id: events change all its decorations at once, as the shipped maps' seasonal forests")
@@ -6146,6 +6210,37 @@ TEST_CASE("atmosphere mist and sky theme: the scene's mist block; a mist the gam
     BuildResult refused;
     CHECK_FALSE(buildOutdoorProject(good, options, refused));
     CHECK(anyIssue(refused.issues, "the game refuses this mist"));
+    std::error_code error;
+    std::filesystem::remove_all(good.root, error);
+}
+
+TEST_CASE("atmosphere view_distance takes up to 6 (Kore's decks hold 4, K-36) and is the scene's scale")
+{
+    const auto issuesOf = [](const char *pText)
+    {
+        return SchemaSet::builtIn().validate(YAML::Load(pText), "atmosphere.schema.json");
+    };
+    CHECK(issuesOf("format: 0\nview_distance: 4\n").empty());
+    CHECK(issuesOf("format: 0\nview_distance: 6\n").empty());
+    REQUIRE(issuesOf("format: 0\nview_distance: 6.5\n").size() == 1);
+    CHECK(issuesOf("format: 0\nview_distance: 6.5\n")[0].message == "must be at most 6");
+    CHECK(issuesOf("format: 0\nview_distance: 0.4\n").size() == 1);
+
+    Project good = buildingProject("      - {building: building:home, at: [40, 40], facing: s, house: 904}\n",
+        "points:\n  - {id: entrance:north, at: [64, 20], facing: s}\n");
+    ProjectFile air;
+    air.name = "atmosphere.yml";
+    air.text = "format: 0\nview_distance: 4\n";
+    air.document = YAML::Load(air.text);
+    good.files[air.name] = air;
+    good.root = std::filesystem::temp_directory_path() / "oymap_outdoor_view_distance";
+    BuildOptions options;
+    options.outputDirectory = good.root / "build";
+    BuildResult result;
+    REQUIRE(buildOutdoorProject(good, options, result));
+    std::ifstream stream(good.root / "build" / "groundtest.scene.yml");
+    const std::string scene((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
+    CHECK(scene.find("view_distance_scale: 4") != std::string::npos);
     std::error_code error;
     std::filesystem::remove_all(good.root, error);
 }
@@ -12304,4 +12399,240 @@ TEST_CASE("Xeen round 10: a named arrival inside a model's shell is warned of at
     };
     CHECK(warned("[100, 50]", "oymap_round10_arrival_out") == 0);
     CHECK(warned("[41, 41]", "oymap_round10_arrival_in") == 1);
+}
+
+TEST_CASE("W-10 (Kore): outdoor actors rest (`dormant`), stand `height` over the ground and walk a `patrol`")
+{
+    const std::filesystem::path root = std::filesystem::temp_directory_path() / "oymap_outdoor_actor_words";
+    std::filesystem::create_directories(root / "engine" / "data_tables");
+    std::vector<std::string> monster(20, "0");
+    monster[0] = "7";
+    monster[1] = "Robber";
+    monster[4] = "30";
+    monster[13] = "200";
+    std::string monsterLine;
+
+    for (const std::string &cell : monster)
+    {
+        monsterLine += (monsterLine.empty() ? "" : "\t") + cell;
+    }
+
+    std::ofstream(root / "engine" / "data_tables" / "monster_data.txt") << "#\tName\n" << monsterLine << "\n";
+    std::ofstream(root / "engine" / "data_tables" / "monster_descriptors.txt") << "#\tName\n7\tRobber\t160\t40\n";
+
+    const auto raised = [&](const std::string &actor, std::vector<ProjectIssue> &issues, LoweredOutdoorMap &lowered)
+    {
+        const Project project = buildingProject("      - {building: building:home, at: [40, 40], facing: s}\n",
+            "actors:\n" + actor);
+        std::vector<ProjectIssue> lowering;
+        REQUIRE(lowerOutdoorProject(project, lowered, lowering));
+        OutdoorThings things;
+        std::vector<std::string> warnings;
+        IdsLock ids;
+        OutdoorEventWords words(project, {}, ids, issues);
+        raiseOutdoorThings(project, lowered, root, ids, words, things, issues, warnings);
+        return things;
+    };
+
+    std::vector<ProjectIssue> issues;
+    LoweredOutdoorMap lowered;
+    const OutdoorThings things = raised("  - {monster: Robber, at: [50, 50], group: 4, dormant: true}\n"
+        "  - {monster: Robber, at: [60, 50], height: 300}\n"
+        "  - {monster: Robber, at: [70, 50], height: 100, patrol: [[70, 50], [80, 50], [80, 60]]}\n",
+        issues, lowered);
+    INFO(issues.size());
+    REQUIRE_EQ(things.actors.size(), 3u);
+    CHECK(things.actors[0].dormant);
+    CHECK(things.actors[0].patrol.empty());
+    CHECK_FALSE(things.actors[1].dormant);
+    CHECK_EQ(things.actors[1].z, static_cast<int>(std::lround(lowered.groundHeightAt(60.0, 50.0) + 300.0)));
+    REQUIRE_EQ(things.actors[2].patrol.size(), 3u);
+    CHECK_EQ(things.actors[2].patrol[1][2], static_cast<int>(std::lround(lowered.groundHeightAt(80.0, 50.0) + 100.0)));
+    CHECK_EQ(things.actors[2].patrol[0][0], things.actors[2].x);
+
+    // The scene holds them as the game reads them: dormant, patrol waypoints [x, y, z], the raised z.
+    const YAML::Node resting = outdoorSceneActorNode(things.actors[0], 0);
+    const YAML::Node walking = outdoorSceneActorNode(things.actors[2], 2);
+    CHECK(resting["dormant"].as<bool>(false));
+    CHECK_FALSE(resting["patrol"].IsDefined());
+    CHECK_EQ(resting["group"].as<int>(), 4);
+    CHECK_FALSE(walking["dormant"].IsDefined());
+    REQUIRE_EQ(walking["patrol"].size(), 3u);
+    CHECK_EQ(walking["patrol"][1][2].as<int>(), things.actors[2].patrol[1][2]);
+    CHECK_EQ(walking["position"]["z"].as<int>(), things.actors[2].z);
+    // What the game's scene reader takes: the waypoints as it parses `patrol`.
+    std::vector<std::array<int32_t, 3>> parsed;
+    for (const YAML::Node &point : walking["patrol"])
+    {
+        parsed.push_back({point[0].as<int32_t>(), point[1].as<int32_t>(), point[2].as<int32_t>()});
+    }
+    CHECK_EQ(parsed.size(), 3u);
+
+    // Refused: resting without a group, resting and hidden, one waypoint, a waypoint off the map, a height below 0.
+    for (const char *pBad : {"  - {monster: Robber, at: [50, 50], dormant: true}\n",
+             "  - {monster: Robber, at: [50, 50], group: 4, dormant: true, hidden: true}\n",
+             "  - {monster: Robber, at: [50, 50], patrol: [[50, 50]]}\n",
+             "  - {monster: Robber, at: [50, 50], patrol: [[50, 50], [500, 50]]}\n",
+             "  - {monster: Robber, at: [50, 50], height: -5}\n"})
+    {
+        CAPTURE(pBad);
+        issues.clear();
+        LoweredOutdoorMap other;
+        CHECK(raised(pBad, issues, other).actors.empty());
+        CHECK_FALSE(issues.empty());
+    }
+
+    std::error_code error;
+    std::filesystem::remove_all(root, error);
+}
+
+TEST_CASE("W-9 (Kore): a structure's `destructible`, `trigger: called` events and trigger volumes reach the scene")
+{
+    const std::string more =
+        "points:\n  - {id: entrance:north, at: [64, 20], facing: s}\n"
+        "structures:\n"
+        "  - {id: thing:pane_1, kind: platform, at: [46, 46], size: [256, 64], height: 256, title: A glasshouse pane, "
+        "destructible: {hp: 40, material: glass, thin: true, on_destroyed: evt:pane_broken, on_damaged: evt:pane_hit}}\n"
+        "  - {id: thing:ice, kind: obelisk, at: [52, 52], height: 512, width: 128, destructible: {hp: 150, "
+        "damage: false, title: An ice block, description: Something is frozen inside., on_destroyed: evt:thing:hook}}\n"
+        "  - {id: thing:hook, kind: platform, at: [56, 56], size: [64, 64], title: hook, lua: \"evt.StatusText('hook')\"}\n"
+        "events:\n"
+        "  - {id: evt:pane_broken, trigger: called, effects: [{text: The pane breaks}]}\n"
+        "  - {id: evt:pane_hit, trigger: called, effects: [{text: Crack}]}\n"
+        "  - {id: evt:road, trigger: called, condition: {destroyed: thing:pane_1}, effects: [{destroy: thing:ice}]}\n"
+        "trigger_volumes:\n"
+        "  - {id: volume:road, at: [44, 50], size: [1024, 512, 400], bottom: 16, event: evt:road}\n";
+    Project good = buildingProject("      - {building: building:home, at: [40, 40], facing: s, house: 904}\n", more);
+    good.root = std::filesystem::temp_directory_path() / "oymap_outdoor_destructible";
+    std::error_code error;
+    std::filesystem::remove_all(good.root, error);
+    BuildOptions options;
+    options.outputDirectory = good.root / "build";
+    BuildResult result;
+    const bool built = buildOutdoorProject(good, options, result);
+
+    for (const ProjectIssue &issue : result.issues)
+    {
+        MESSAGE(issue.path << ": " << issue.message);
+    }
+
+    REQUIRE(built);
+    const auto fileText = [&good](const std::filesystem::path &path)
+    {
+        std::ifstream stream(path);
+        return std::string((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
+    };
+    const std::string sceneText = fileText(good.root / "build" / "groundtest.scene.yml");
+    std::string errorMessage;
+    const std::optional<Game::OutdoorSceneData> scene =
+        Game::OutdoorSceneYmlLoader().loadFromText(sceneText, errorMessage);
+    INFO(errorMessage);
+    REQUIRE(scene);
+    const YAML::Node lock = YAML::Load(fileText(good.root / "ids.lock.yml"));
+    const int paneNumber = lock["destructibles"]["destructible:thing:pane_1"].as<int>(0);
+    const int iceNumber = lock["destructibles"]["destructible:thing:ice"].as<int>(0);
+    CHECK_EQ(paneNumber, 1);
+    CHECK_EQ(iceNumber, 2);
+    const int broken = lock["events"]["evt:pane_broken"].as<int>(0);
+    const int hit = lock["events"]["evt:pane_hit"].as<int>(0);
+    const int hook = lock["events"]["evt:thing:hook"].as<int>(0);
+    const int road = lock["events"]["evt:road"].as<int>(0);
+    const int paneCog = lock["cogs"]["cog:thing:pane_1"].as<int>(0);
+    const int iceCog = lock["cogs"]["cog:thing:ice"].as<int>(0);
+    CHECK(broken != 0);
+    CHECK(hook != 0);
+    CHECK(paneCog != 0);
+    CHECK(iceCog != 0);
+    CHECK(paneCog != iceCog);
+
+    REQUIRE_EQ(scene->destructibles.size(), 2u);
+    const Game::OutdoorDestructible &pane = scene->destructibles[0];
+    CHECK_EQ(pane.sourceObjectIndex, 1u);
+    CHECK_EQ(pane.sourceName, "thing:pane_1");
+    CHECK_EQ(pane.initialHp, 40);
+    CHECK(pane.initiallyDamageEnabled);
+    CHECK_FALSE(pane.triggerDestroyOnly);
+    CHECK(pane.thin);
+    CHECK_EQ(pane.effect, "openyamm:fx/destructible/glass");
+    CHECK_EQ(pane.destructionSound, "Events/glass_smash.wav");
+    // The structure's title, when the destructible names none.
+    CHECK_EQ(pane.title, "A glasshouse pane");
+    CHECK_EQ(pane.destroyedEvent, broken);
+    CHECK_EQ(pane.damagedEvent, hit);
+    const Game::OutdoorDestructible &ice = scene->destructibles[1];
+    CHECK_EQ(ice.sourceObjectIndex, 2u);
+    CHECK_FALSE(ice.initiallyDamageEnabled);
+    CHECK_FALSE(ice.thin);
+    CHECK_EQ(ice.title, "An ice block");
+    CHECK_EQ(ice.description, "Something is frozen inside.");
+    CHECK_EQ(ice.effect, "openyamm:fx/destructible/stone");
+    CHECK_EQ(ice.destroyedEvent, hook);
+    CHECK_EQ(ice.damagedEvent, 0);
+    CHECK(pane.bmodelIndex != ice.bmodelIndex);
+    CHECK_EQ(pane.bmodelName, "thing:pane_1");
+
+    // Every face of a destructible's model carries its own number (what the bake groups by), and no other face does.
+    std::map<size_t, std::set<int>> cogsOfModel;
+    std::map<int, std::set<size_t>> modelsOfCog;
+
+    for (const YAML::Node &face : YAML::Load(sceneText)["bmodel_faces"]["interactive_faces"])
+    {
+        cogsOfModel[face["bmodel_index"].as<size_t>()].insert(face["cog_number"].as<int>());
+        modelsOfCog[face["cog_number"].as<int>()].insert(face["bmodel_index"].as<size_t>());
+    }
+
+    CHECK(cogsOfModel[pane.bmodelIndex] == std::set<int>{paneCog});
+    CHECK(cogsOfModel[ice.bmodelIndex] == std::set<int>{iceCog});
+    CHECK(modelsOfCog[paneCog] == std::set<size_t>{pane.bmodelIndex});
+
+    // The box: its middle bottom + half its height over the land, half its sizes, the event it runs.
+    REQUIRE_EQ(scene->triggerVolumes.size(), 1u);
+    const Game::OutdoorTriggerVolume &volume = scene->triggerVolumes[0];
+    LoweredOutdoorMap lowered;
+    std::vector<ProjectIssue> lowering;
+    REQUIRE(lowerOutdoorProject(good, lowered, lowering));
+    CHECK_EQ(volume.sourceObjectIndex, 1u);
+    CHECK_EQ(volume.sourceName, "volume:road");
+    CHECK_EQ(volume.halfExtentX, 512);
+    CHECK_EQ(volume.halfExtentY, 256);
+    CHECK_EQ(volume.halfExtentZ, 200);
+    CHECK_EQ(volume.z, static_cast<int>(std::lround(lowered.groundHeightAt(44.0, 50.0) + 16.0 + 200.0)));
+    CHECK(volume.startOn);
+    REQUIRE_EQ(volume.outputs.size(), 1u);
+    CHECK(volume.outputs[0].action == Game::OutdoorTriggerAction::Event);
+    CHECK_EQ(volume.outputs[0].eventId, road);
+
+    // The called events have handlers and are run by nothing else; the words test and break by the scene's number.
+    const std::string lua = fileText(good.root / "build" / "groundtest.lua");
+    CHECK(lua.find("RegisterEvent(" + std::to_string(broken) + ",") != std::string::npos);
+    CHECK(lua.find("evt.IsDestructibleDestroyed(" + std::to_string(paneNumber) + ")") != std::string::npos);
+    CHECK(lua.find("evt.DestroyDestructible(" + std::to_string(iceNumber) + ")") != std::string::npos);
+    const size_t onLoad = lua.find("onLoad = {");
+    REQUIRE(onLoad != std::string::npos);
+    const std::string loadList = lua.substr(onLoad, lua.find('}', onLoad) - onLoad);
+    CHECK(loadList.find(std::to_string(broken)) == std::string::npos);
+    CHECK(loadList.find(std::to_string(road)) == std::string::npos);
+    std::filesystem::remove_all(good.root, error);
+
+    // Refused: a decoration that breaks, a hidden one, an event that is not there, a volume without its event.
+    for (const std::string &bad : {
+             std::string("structures:\n  - {id: thing:tree, kind: decoration, at: [46, 46], decoration: tree37, "
+                 "destructible: {hp: 4}}\n"),
+             std::string("structures:\n  - {id: thing:pane, kind: platform, at: [46, 46], size: [64, 64], "
+                 "hidden: true, destructible: {hp: 4}}\n"),
+             std::string("structures:\n  - {id: thing:pane, kind: platform, at: [46, 46], size: [64, 64], "
+                 "destructible: {hp: 4, on_destroyed: evt:nowhere}}\n"),
+             std::string("trigger_volumes:\n  - {id: volume:a, at: [44, 50], size: [64, 64, 64], event: evt:none}\n")})
+    {
+        CAPTURE(bad);
+        Project project = buildingProject("      - {building: building:home, at: [40, 40], facing: s, house: 904}\n",
+            "points:\n  - {id: entrance:north, at: [64, 20], facing: s}\n" + bad);
+        project.root = std::filesystem::temp_directory_path() / "oymap_outdoor_destructible_bad";
+        BuildOptions badOptions;
+        badOptions.outputDirectory = project.root / "build";
+        BuildResult refused;
+        CHECK_FALSE(buildOutdoorProject(project, badOptions, refused));
+        CHECK_FALSE(refused.issues.empty());
+        std::filesystem::remove_all(project.root, error);
+    }
 }

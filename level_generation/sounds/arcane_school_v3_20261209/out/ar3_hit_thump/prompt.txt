@@ -1,0 +1,9 @@
+A small magic energy dart striking a body: a tight muffled thump, a bright electric fizz and crackle, a brief shimmering sparkle burst. Very short, no ringing. No music, no voice.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

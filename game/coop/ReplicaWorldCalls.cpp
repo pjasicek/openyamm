@@ -514,7 +514,7 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             request.damage = reader.i32();
             request.attackBonus = reader.i32();
             request.useActorHitChance = reader.boolean();
-            readEnum(reader, CombatDamageType::Irresistible, request.damageType);
+            readEnum(reader, CombatDamageType::Arcane, request.damageType);
             readEnum(reader, ShieldAttackTier::Spell, request.shieldTier);
             request.shieldModifiers = readShieldModifiers(reader);
             request.weakerOfPhysicalAndFire = reader.boolean();
@@ -572,7 +572,7 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             request.skillLevel = reader.u32();
             readEnum(reader, SkillMastery::Grandmaster, request.skillMastery);
             request.damage = reader.i32();
-            readEnum(reader, CombatDamageType::Irresistible, request.damageType);
+            readEnum(reader, CombatDamageType::Arcane, request.damageType);
             const GameplayWorldPoint source = readPoint(reader);
             const GameplayWorldPoint target = readPoint(reader);
             request.sourceX = source.x;
@@ -647,7 +647,7 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             const uint32_t actorId = reader.u32();
             const int damage = reader.i32();
             CombatDamageType damageType = CombatDamageType::Physical;
-            readEnum(reader, CombatDamageType::Irresistible, damageType);
+            readEnum(reader, CombatDamageType::Arcane, damageType);
             const uint32_t memberIndex = reader.u32();
             return reader.ok() && saneDamage(damage)
                 && worldRuntime.applyReflectedDamageToActor(actorId, damage, damageType, memberIndex);

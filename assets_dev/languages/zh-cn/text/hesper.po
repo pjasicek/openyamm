@@ -1882,6 +1882,18 @@ msgstr "赫斯珀：已净化。"
 msgid "Hesper: infested."
 msgstr "赫斯珀：已被侵染。"
 
+# imported from pr101_hesper.po
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:412
+msgid ""
+"The second signal is clear now: a frozen moon, further out on the web."
+msgstr "第二道信号现在清楚了：一颗冰封的卫星，在网上更远的地方。"
+
+# imported from pr101_hesper.po
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:414
+msgid ""
+"A second signal answers on the web. It is too faint to follow while this hive lives."
+msgstr "网上有第二道信号回应。只要这座蜂巢还活着，信号就太微弱，追不上。"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:618
 msgid "A Bile Bloat bursts"
@@ -2560,15 +2572,17 @@ msgid ""
 "Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did."
 msgstr "远古移植体。蜂巢把它们收集起来，就像它收集一切那样。戴得比它好些吧。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:690
 msgid ""
 "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell."
-msgstr ""
+msgstr "这座信标与大门相通。碰一下，它就免费送你回家。要回来，就得靠你自己的法术了。"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:694
 msgid ""
 "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."
-msgstr ""
+msgstr "门环通向你们自己的世界，而且分文不取。我一直在找其中的蹊跷。"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:701

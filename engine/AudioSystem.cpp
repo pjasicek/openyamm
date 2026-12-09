@@ -407,6 +407,15 @@ std::shared_ptr<AudioSystem::AudioClip> AudioSystem::loadClip(const std::string 
         return nullptr;
     }
 
+    if (pClipData == nullptr || clipDataLength == 0)
+    {
+        // An empty clip is a data error: warn once and remember it, so each later play stays silent.
+        std::cerr << "AudioSystem: " << virtualPath << " decodes to no samples (broken or truncated WAV); skipped\n";
+        SDL_free(pClipData);
+        m_clipCache[virtualPath] = nullptr;
+        return nullptr;
+    }
+
     SDL_AudioStream *pConversionStream = SDL_CreateAudioStream(&clipSpec, &m_outputSpec);
 
     if (pConversionStream == nullptr)

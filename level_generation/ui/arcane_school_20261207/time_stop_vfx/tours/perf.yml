@@ -1,0 +1,9 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/time_stop_vfx/captures/perf
+exit: true
+steps:
+  - wait: 3.0
+  - console: time set 12:00
+  - console: render hud off
+  - wait: 10.0
+  - console: projectile cast 143 nearest 35 4
+  - wait: 12.0

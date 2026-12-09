@@ -3704,6 +3704,7 @@ CombatDamageType GameMechanics::parseCombatDamageType(const std::string &value)
     if (normalized == "body") return CombatDamageType::Body;
     if (normalized == "light") return CombatDamageType::Light;
     if (normalized == "dark") return CombatDamageType::Dark;
+    if (normalized == "arcane") return CombatDamageType::Arcane;
     if (normalized == "ener" || normalized == "energy") return CombatDamageType::Energy;
     if (normalized == "irresistible") return CombatDamageType::Irresistible;
     return CombatDamageType::Physical;
@@ -3868,6 +3869,20 @@ int GameMechanics::resolveMonsterIncomingDamage(
     return std::max(0, resolvedDamage);
 }
 
+int arcaneResistanceFromMagicResistances(const MonsterDamageResistances &resistances)
+{
+    const std::array<int, 9> magic = {resistances.fire, resistances.air, resistances.water, resistances.earth,
+        resistances.spirit, resistances.mind, resistances.body, resistances.light, resistances.dark};
+    int sum = 0;
+
+    for (const int resistance : magic)
+    {
+        sum += std::clamp(resistance, 0, 200);
+    }
+
+    return sum / int(magic.size());
+}
+
 int GameMechanics::resolveMonsterIncomingWeaponDamage(
     int damage,
     CombatDamageType damageType,
@@ -3889,6 +3904,7 @@ int GameMechanics::resolveMonsterIncomingWeaponDamage(
             case CombatDamageType::Body: return resistances.body;
             case CombatDamageType::Light: return resistances.light;
             case CombatDamageType::Dark: return resistances.dark;
+            case CombatDamageType::Arcane: return arcaneResistanceFromMagicResistances(resistances);
             case CombatDamageType::Energy:
             case CombatDamageType::Irresistible:
                 return 0;

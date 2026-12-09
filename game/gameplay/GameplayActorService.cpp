@@ -2,6 +2,7 @@
 
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/tables/MonsterTable.h"
 #include "game/tables/SpellTable.h"
 
@@ -276,6 +277,20 @@ GameplayActorService::DirectSpellImpactResult GameplayActorService::resolveDirec
         return result;
     }
 
+    // Arcane Magic's damage spells without a missile: Force Wave and Mana Storm in their cones, Spell Reaver's burst
+    // (their looks are the area's), Power Draw on its target.
+    if (resolvedSpellId == SpellId::ArcaneForceWave
+        || resolvedSpellId == SpellId::ArcaneManaStorm
+        || resolvedSpellId == SpellId::ArcaneSpellReaver
+        || resolvedSpellId == SpellId::ArcanePowerDraw)
+    {
+        result.disposition = DirectSpellImpactDisposition::ApplyDamage;
+        result.visualKind = resolvedSpellId == SpellId::ArcanePowerDraw ? DirectSpellImpactVisualKind::ActorUpperBody
+                                                                       : DirectSpellImpactVisualKind::None;
+        result.damage = std::max(1, baseDamage);
+        return result;
+    }
+
     if (resolvedSpellId == SpellId::Inferno)
     {
         result.disposition = DirectSpellImpactDisposition::ApplyDamage;
@@ -411,6 +426,38 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
     if (!rulesetSeconds && damageType != CombatDamageType::Irresistible && spellResistance >= 200)
     {
         result.disposition = SharedSpellDisposition::Rejected;
+        return result;
+    }
+
+    // Arcane Silence, Mark and Cage (ArcaneSpellRules.h). Silence and Cage come with the rules' diminished hold.
+    if (isSpellId(spellId, SpellId::ArcaneSilence))
+    {
+        state.arcane.silenceRemainingSeconds = std::max(state.arcane.silenceRemainingSeconds,
+            rulesetSeconds.value_or(ArcaneSpell::silenceSeconds(skillMastery, skillLevel)));
+        result.disposition = SharedSpellDisposition::Applied;
+        return result;
+    }
+
+    if (isSpellId(spellId, SpellId::ArcaneMark))
+    {
+        // One mark per monster: a new one replaces the old, keeping the longer time.
+        state.arcane.markRemainingSeconds =
+            std::max(state.arcane.markRemainingSeconds, ArcaneSpell::markSeconds(skillLevel));
+        state.arcane.markDamagePercent = ArcaneSpell::markDamagePercent(skillMastery);
+        state.arcane.markJumps = skillMastery >= SkillMastery::Grandmaster;
+        result.disposition = SharedSpellDisposition::Applied;
+        return result;
+    }
+
+    if (isSpellId(spellId, SpellId::ArcaneCage))
+    {
+        // At most CageMaximumSeconds under every ruleset (MAW's row doubles for a party of one).
+        const float seconds = std::min(ArcaneSpell::CageMaximumSeconds,
+            rulesetSeconds.value_or(ArcaneSpell::cageSeconds(skillMastery, skillLevel)));
+        state.paralyzeRemainingSeconds = std::max(state.paralyzeRemainingSeconds, seconds);
+        state.arcane.cageRemainingSeconds = std::max(state.arcane.cageRemainingSeconds, seconds);
+        result.disposition = SharedSpellDisposition::Applied;
+        result.effectKind = SharedSpellEffectKind::Paralyze;
         return result;
     }
 
@@ -670,7 +717,81 @@ bool GameplayActorService::hasRunningSpellEffectTimer(const GameplayActorSpellEf
         || state.stoneskinRemainingSeconds > 0.0f
         || state.blessRemainingSeconds > 0.0f
         || state.fateRemainingSeconds > 0.0f
-        || state.heroismRemainingSeconds > 0.0f;
+        || state.heroismRemainingSeconds > 0.0f
+        || hasRunningArcaneTimer(state.arcane);
+}
+
+bool GameplayActorService::hasRunningArcaneTimer(const GameplayActorArcaneState &state)
+{
+    return state.silenceRemainingSeconds > 0.0f
+        || state.markRemainingSeconds > 0.0f
+        || state.reaverRemainingSeconds > 0.0f
+        || state.cageRemainingSeconds > 0.0f
+        || state.rootRemainingSeconds > 0.0f;
+}
+
+ArcaneHitModifiers GameplayActorService::arcaneHitModifiers(const GameplayActorArcaneState &state)
+{
+    ArcaneHitModifiers modifiers = {};
+    modifiers.spellDamageTakenPercent = state.markRemainingSeconds > 0.0f ? state.markDamagePercent : 0;
+    modifiers.magicResistancesHalved = state.reaverRemainingSeconds > 0.0f;
+    return modifiers;
+}
+
+bool GameplayActorService::applyArcaneEffect(
+    GameplayActorSpellEffectState &state,
+    const GameplayActorArcaneEffect &effect)
+{
+    GameplayActorArcaneState &arcane = state.arcane;
+
+    switch (effect.kind)
+    {
+        case GameplayActorArcaneEffectKind::Mark:
+            arcane.markRemainingSeconds = std::max(arcane.markRemainingSeconds, effect.seconds);
+            arcane.markDamagePercent = effect.percent;
+            arcane.markJumps = effect.jumps;
+            return arcane.markRemainingSeconds > 0.0f;
+        case GameplayActorArcaneEffectKind::Reaver:
+            if (effect.stripBuffs)
+            {
+                clearSpellBuffs(state);
+            }
+
+            arcane.reaverRemainingSeconds = std::max(arcane.reaverRemainingSeconds, effect.seconds);
+            return arcane.reaverRemainingSeconds > 0.0f;
+        case GameplayActorArcaneEffectKind::PowerDrawn:
+            arcane.powerDrawn = true;
+            return true;
+        case GameplayActorArcaneEffectKind::Root:
+            arcane.rootRemainingSeconds = std::max(arcane.rootRemainingSeconds, effect.seconds);
+            return arcane.rootRemainingSeconds > 0.0f;
+        case GameplayActorArcaneEffectKind::TimeStop:
+            arcane.timeStopRemainingSeconds = std::max(arcane.timeStopRemainingSeconds, effect.seconds);
+            return arcane.timeStopRemainingSeconds > 0.0f;
+    }
+
+    return false;
+}
+
+void GameplayActorService::clearSpellBuffs(GameplayActorSpellEffectState &state)
+{
+    state.dayOfProtectionRemainingSeconds = 0.0f;
+    state.dayOfProtectionPower = 0;
+    state.hourOfPowerRemainingSeconds = 0.0f;
+    state.hourOfPowerPower = 0;
+    state.painReflectionRemainingSeconds = 0.0f;
+    state.hammerhandsRemainingSeconds = 0.0f;
+    state.hammerhandsPower = 0;
+    state.hasteRemainingSeconds = 0.0f;
+    state.shieldRemainingSeconds = 0.0f;
+    state.stoneskinRemainingSeconds = 0.0f;
+    state.stoneskinPower = 0;
+    state.blessRemainingSeconds = 0.0f;
+    state.blessPower = 0;
+    state.fateRemainingSeconds = 0.0f;
+    state.fatePower = 0;
+    state.heroismRemainingSeconds = 0.0f;
+    state.heroismPower = 0;
 }
 
 void GameplayActorService::updateSpellEffectTimers(
@@ -706,6 +827,24 @@ void GameplayActorService::updateSpellEffectTimers(
     state.blessRemainingSeconds = std::max(0.0f, state.blessRemainingSeconds - deltaSeconds);
     state.fateRemainingSeconds = std::max(0.0f, state.fateRemainingSeconds - deltaSeconds);
     state.heroismRemainingSeconds = std::max(0.0f, state.heroismRemainingSeconds - deltaSeconds);
+    GameplayActorArcaneState &arcane = state.arcane;
+    arcane.silenceRemainingSeconds = std::max(0.0f, arcane.silenceRemainingSeconds - deltaSeconds);
+    arcane.markRemainingSeconds = std::max(0.0f, arcane.markRemainingSeconds - deltaSeconds);
+    arcane.reaverRemainingSeconds = std::max(0.0f, arcane.reaverRemainingSeconds - deltaSeconds);
+    arcane.cageRemainingSeconds = std::max(0.0f, arcane.cageRemainingSeconds - deltaSeconds);
+    arcane.rootRemainingSeconds = std::max(0.0f, arcane.rootRemainingSeconds - deltaSeconds);
+
+    if (arcane.markRemainingSeconds <= 0.0f)
+    {
+        arcane.markDamagePercent = 0;
+        arcane.markJumps = false;
+    }
+
+    // The cage ends with the hold it marks (Dispel Magic, Cure Paralysis, a paralysis that ran out).
+    if (state.paralyzeRemainingSeconds <= 0.0f)
+    {
+        arcane.cageRemainingSeconds = 0.0f;
+    }
 
     if (state.slowRemainingSeconds <= 0.0f)
     {
@@ -1193,11 +1332,19 @@ bool GameplayActorService::clearSpellEffects(
         || state.blessRemainingSeconds > 0.0f
         || state.fateRemainingSeconds > 0.0f
         || state.heroismRemainingSeconds > 0.0f
+        || hasRunningArcaneTimer(state.arcane)
         || state.slowMoveMultiplier != 1.0f
         || state.slowRecoveryMultiplier != 1.0f
         || state.shrinkDamageMultiplier != 1.0f
         || state.shrinkArmorClassMultiplier != 1.0f;
 
+    // Every Arcane debuff ends with the others; Power Draw's refund stays spent and a Time Stop keeps its hold (the
+    // world ends it).
+    const bool powerDrawn = state.arcane.powerDrawn;
+    const float timeStopSeconds = state.arcane.timeStopRemainingSeconds;
+    state.arcane = {};
+    state.arcane.powerDrawn = powerDrawn;
+    state.arcane.timeStopRemainingSeconds = timeStopSeconds;
     state.slowRemainingSeconds = 0.0f;
     state.slowMoveMultiplier = 1.0f;
     state.slowRecoveryMultiplier = 1.0f;

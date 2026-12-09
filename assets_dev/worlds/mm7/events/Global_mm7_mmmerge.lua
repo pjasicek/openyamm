@@ -33,13 +33,17 @@ RegisterGlobalHouseTopicClickHook(65071, "MMMerge Antagarich Arcomage deck requi
     evt.SetHookBlocked(true, "You must have your own card deck to play here.")
 end)
 
+-- The hatchling's own topic. MMMerge's Quest_DragonHatchling.lua only borrows topic 789's title ("Dragon"); event
+-- 789 stays Mia Lucille's talk about the Dragon of Emerald Island (issue #47).
+local DragonHatchlingTopic = 10003
+
 RegisterGlobalNpcEnterHook(65073, "MMMerge Dragon Hatchling topics", function(context)
     if context == nil or context.npcId ~= 396 then
         return
     end
 
     local npcId = 396
-    evt.SetNPCTopic(npcId, 0, 789) -- Dragon
+    evt.SetNPCTopic(npcId, 0, DragonHatchlingTopic)
     evt.SetNPCTopic(npcId, 1, 0)
     evt.SetNPCTopic(npcId, 2, 0)
     evt.SetNPCTopic(npcId, 3, 0)
@@ -68,7 +72,7 @@ RegisterGlobalNpcEnterHook(65074, "MMMerge William Lasker topics", function(cont
     end
 end)
 
-ReplaceGlobalEvent(789, "MMMerge Dragon Hatchling", function()
+RegisterGlobalEvent(DragonHatchlingTopic, "MMMerge Dragon Hatchling", function()
     if MM7.GetCrossVar("DragonJoined", 0) ~= 0 then
         -- A dragon dismissed from the followers joins again.
         if HasFollowerNpc(396) then

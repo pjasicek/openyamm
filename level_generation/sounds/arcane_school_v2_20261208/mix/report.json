@@ -1,0 +1,284 @@
+{
+ "time_stop_cast": {
+  "boost_db": 9.0,
+  "clip_db": 5.0,
+  "knee_share": 0.0465,
+  "limited_db": 4.0,
+  "lufs_max_m": -7.1,
+  "impact_s": 1.1,
+  "takes": [
+   "ts_riser/v2.wav",
+   "ts_bell/v2.wav",
+   "ts_impact/v2.wav",
+   "fam_deep_impact/v3.wav",
+   "ts_cast_whole/v2.wav",
+   "fam_crystal_chord/v1.wav",
+   "ts_drain/v2.wav"
+  ],
+  "seconds": 3.0,
+  "recipe": "ts_cast"
+ },
+ "time_stop_end": {
+  "boost_db": 3.3,
+  "clip_db": 3.3,
+  "knee_share": 0.042,
+  "limited_db": 0.0,
+  "lufs_max_m": -7.0,
+  "shatter_s": 0.55,
+  "takes": [
+   "ts_shatter/v2.wav",
+   "fam_glass_burst/v2.wav",
+   "fam_deep_impact/v3.wav",
+   "ts_end_whole/v1.wav",
+   "ts_rushback/v3.wav"
+  ],
+  "seconds": 2.4,
+  "recipe": "ts_end"
+ },
+ "_moments": {
+  "time_stop_cast_impact_s": 1.1,
+  "time_stop_end_shatter_s": 0.55
+ },
+ "arcane_force_wave": {
+  "boost_db": 5.2,
+  "clip_db": 5.0,
+  "knee_share": 0.0488,
+  "limited_db": 0.2,
+  "lufs_max_m": -7.5,
+  "takes": [
+   "fw_body/v1.wav",
+   "fam_deep_impact/v3.wav"
+  ],
+  "seconds": 2.029,
+  "recipe": "force_wave"
+ },
+ "arcane_silence": {
+  "boost_db": 3.2,
+  "clip_db": 3.2,
+  "knee_share": 0.0336,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "si_body/v3.wav"
+  ],
+  "seconds": 1.663,
+  "recipe": "silence"
+ },
+ "arcane_mark": {
+  "boost_db": 3.3,
+  "clip_db": 3.3,
+  "knee_share": 0.0319,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "mk_body/v3.wav",
+   "fam_crystal_chord/v1.wav"
+  ],
+  "seconds": 1.84,
+  "recipe": "mark"
+ },
+ "arcane_reaver_cast": {
+  "boost_db": 3.0,
+  "clip_db": 3.0,
+  "knee_share": 0.0293,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "rv_cast/v3.wav"
+  ],
+  "seconds": 1.534,
+  "recipe": "reaver_cast"
+ },
+ "arcane_reaver_impact": {
+  "boost_db": 4.0,
+  "clip_db": 4.0,
+  "knee_share": 0.0456,
+  "limited_db": 0.0,
+  "lufs_max_m": -7.5,
+  "takes": [
+   "rv_impact/v2.wav",
+   "fam_glass_burst/v2.wav",
+   "fam_deep_impact/v3.wav"
+  ],
+  "seconds": 1.848,
+  "recipe": "reaver_impact"
+ },
+ "arcane_missiles_charge": {
+  "boost_db": -1.7,
+  "clip_db": 0.0,
+  "knee_share": 0.0,
+  "limited_db": 0.0,
+  "lufs_max_m": -9.5,
+  "takes": [
+   "am_charge/v3.wav",
+   "fam_bowed_swell/v1.wav"
+  ],
+  "seconds": 1.25,
+  "recipe": "missiles_charge"
+ },
+ "arcane_missile_launch": {
+  "boost_db": 7.0,
+  "clip_db": 7.0,
+  "knee_share": 0.0994,
+  "limited_db": 0.0,
+  "lufs_max_m": -10.0,
+  "takes": [
+   "am_launch/v2.wav"
+  ],
+  "seconds": 0.45,
+  "recipe": "missile_launch"
+ },
+ "arcane_missile_impact": {
+  "boost_db": 12.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0563,
+  "limited_db": 4.0,
+  "lufs_max_m": -10.4,
+  "takes": [
+   "am_impact/v1.wav"
+  ],
+  "seconds": 0.522,
+  "recipe": "missile_impact"
+ },
+ "arcane_rune_place": {
+  "boost_db": 0.8,
+  "clip_db": 0.8,
+  "knee_share": 0.0093,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.5,
+  "takes": [
+   "wr_place/v1.wav"
+  ],
+  "seconds": 1.9,
+  "recipe": "rune_place"
+ },
+ "arcane_rune_detonate": {
+  "boost_db": 4.1,
+  "clip_db": 4.1,
+  "knee_share": 0.078,
+  "limited_db": 0.0,
+  "lufs_max_m": -7.5,
+  "takes": [
+   "wr_detonate/v1.wav",
+   "fam_deep_impact/v3.wav",
+   "fam_glass_burst/v2.wav"
+  ],
+  "seconds": 2.181,
+  "recipe": "rune_detonate"
+ },
+ "arcane_power_draw": {
+  "boost_db": -0.7,
+  "clip_db": 0.0,
+  "knee_share": 0.0,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "pd_body/v1.wav"
+  ],
+  "seconds": 2.1,
+  "recipe": "power_draw"
+ },
+ "arcane_cage_cast": {
+  "boost_db": 3.4,
+  "clip_db": 3.4,
+  "knee_share": 0.0609,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "cg_cast/v3.wav",
+   "fam_crystal_chord/v1.wav"
+  ],
+  "seconds": 2.474,
+  "recipe": "cage_cast"
+ },
+ "arcane_cage_break": {
+  "boost_db": 2.3,
+  "clip_db": 2.3,
+  "knee_share": 0.0272,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "cg_break/v1.wav",
+   "fam_glass_burst/v2.wav",
+   "fam_deep_impact/v3.wav"
+  ],
+  "seconds": 1.802,
+  "recipe": "cage_break"
+ },
+ "arcane_mana_storm": {
+  "boost_db": 4.3,
+  "clip_db": 4.3,
+  "knee_share": 0.1577,
+  "limited_db": 0.0,
+  "lufs_max_m": -6.5,
+  "takes": [
+   "ms2_attack/v3.wav",
+   "ms2_torrent/v2.wav",
+   "ms2_torrent/v4.wav",
+   "ms2_growl/v3.wav",
+   "ms2_tear/v3.wav",
+   "ms2_tear/v1.wav"
+  ],
+  "seconds": 2.412,
+  "recipe": "mana_storm"
+ },
+ "time_stop_loop": {
+  "loop_s": 5.75,
+  "seam_jump": 0.0049,
+  "takes": [
+   "ts_loop/v2.wav"
+  ],
+  "seconds": 5.75,
+  "recipe": "ts_loop"
+ },
+ "time_stop_tick": {
+  "boost_db": 4.7,
+  "clip_db": 4.7,
+  "knee_share": 0.0341,
+  "limited_db": 0.0,
+  "lufs_max_m": -11.0,
+  "takes": [
+   "ts_tick/v3.wav",
+   "ts_tick/v1.wav"
+  ],
+  "seconds": 0.75,
+  "recipe": "ts_tick"
+ },
+ "time_stop_tick_final": {
+  "boost_db": 6.1,
+  "clip_db": 5.0,
+  "knee_share": 0.0385,
+  "limited_db": 1.0,
+  "lufs_max_m": -9.5,
+  "takes": [
+   "ts_tick_final/v1.wav",
+   "ts_tick/v3.wav"
+  ],
+  "seconds": 1.0,
+  "recipe": "ts_tick_final"
+ },
+ "arcane_arrow_cast": {
+  "boost_db": 2.6,
+  "clip_db": 2.6,
+  "knee_share": 0.0716,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.5,
+  "takes": [
+   "ar_cast/v3.wav"
+  ],
+  "seconds": 0.753,
+  "recipe": "arrow_cast"
+ },
+ "arcane_arrow_impact": {
+  "boost_db": 12.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0943,
+  "limited_db": 4.0,
+  "lufs_max_m": -8.9,
+  "takes": [
+   "ar_impact/v3.wav"
+  ],
+  "seconds": 0.534,
+  "recipe": "arrow_impact"
+ }
+}

@@ -77,6 +77,10 @@ struct MapLootContainerSource
     bool aiDrop = false;
     int trapLevel = 0;
     bool shouldRepopulate = false;
+    // `refill: false` (Kore's seed canisters): the chest keeps what the party left in it through a map refill (its
+    // record, its opened flag and the items it holds once opened). Default true: a refill fills it again, as before.
+    // (`should_repopulate` is MM9's flag, which the game does not read.)
+    bool refill = true;
     std::vector<MapFixedContainerItem> fixedItems;
     std::vector<uint32_t> randomItemPool;
     uint32_t randomItemCount = 0;
@@ -85,6 +89,30 @@ struct MapLootContainerSource
     uint32_t randomRecords = 1;
     bool removeWhenEmpty = false;
 };
+
+// A chest that says `refill: false` keeps its entry through a map refill: saved[id] over fresh[id] for each of ids
+// (fresh grows where it must). Used for the chest records, the opened flags and the opened chests' items.
+template <typename Entry>
+void keepChestEntriesThroughRefill(
+    const std::vector<uint32_t> &ids,
+    const std::vector<Entry> &saved,
+    std::vector<Entry> &fresh)
+{
+    for (const uint32_t id : ids)
+    {
+        if (id >= saved.size())
+        {
+            continue;
+        }
+
+        if (id >= fresh.size())
+        {
+            fresh.resize(size_t(id) + 1);
+        }
+
+        fresh[id] = saved[id];
+    }
+}
 
 struct MapSearchableLootPropSource
 {
@@ -158,6 +186,22 @@ struct MapItemSourceData
 {
     std::vector<MapWorldItemSource> worldItems;
     std::vector<MapLootContainerSource> lootContainers;
+
+    // The container ids of the chests that say `refill: false`.
+    std::vector<uint32_t> containersKeptThroughRefill() const
+    {
+        std::vector<uint32_t> ids;
+
+        for (const MapLootContainerSource &container : lootContainers)
+        {
+            if (!container.refill)
+            {
+                ids.push_back(container.containerId);
+            }
+        }
+
+        return ids;
+    }
     std::vector<MapSearchableLootPropSource> searchableLootProps;
     std::vector<MapActorLootOverride> actorLootOverrides;
     std::vector<MapSpawnedLootContainerSource> spawnedLootContainers;

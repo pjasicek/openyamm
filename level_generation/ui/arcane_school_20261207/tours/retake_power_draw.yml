@@ -1,0 +1,14 @@
+output_dir: ../captures/review
+exit: true
+steps:
+  - wait: 2.5
+  - console: render hud off
+  - console: actor spawn 271 1 -9728 -10899 165 friendly
+  - console: actor immobile last on
+  - wait: 1.5
+  - console: effect spawn openyamm:fx/aura/arcane_power_draw -9728 -10899 245
+  - console: effect spawn openyamm:fx/projectile/arcane_power_thread -9728 -11069 255
+  - wait: 1.0
+  - capture: 13_power_draw_015
+  - wait: 1.67
+  - capture: 13_power_draw_040

@@ -1,0 +1,9 @@
+A thin piercing energy whip-crack that zips away fast, synthetic and clean, with a short electrical sizzle. Sci-fi magic dart launch, tight. No music, no voice.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

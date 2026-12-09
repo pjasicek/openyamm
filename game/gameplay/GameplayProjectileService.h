@@ -77,6 +77,9 @@ public:
         // many radians a second, tested again each step: a faster sidestep leaves it flying straight on until its
         // line crosses the target again (0: no lock). MAW's monster missiles (FSPS-2-10), frame-rate independent.
         float lockRadiansPerSecond = 0.0f;
+        // Turns on the nearest other hostile monster in sight once its target is gone (Arcane Missiles). Not saved: a
+        // missile in flight across a load flies straight on when its target dies.
+        bool retarget = false;
     };
 
     struct ProjectileState
@@ -181,6 +184,8 @@ public:
         int16_t sectorId = -1;
         bool isSettled = false;
         bool isExpired = false;
+        // It has brought its missile_spawn monster already (its first bounce or strike); not saved.
+        bool missileSpawned = false;
     };
 
     struct ProjectileImpactState
@@ -701,10 +706,14 @@ public:
         bool blockedFromTrap = false;
     };
 
+    // The party's floor traps: Fire Spike's spikes and Warding Rune's runes (each spell its own limit, reach and
+    // blast).
     struct FireSpikeActiveTrapFacts
     {
         ProjectileState::SourceKind sourceKind = ProjectileState::SourceKind::Party;
         uint32_t sourcePartyMemberIndex = 0;
+        PlayerId sourcePlayer = LocalPlayer;
+        uint32_t spellId = 0;
         // Ids grow with each spike laid: the smallest is the oldest.
         uint32_t trapId = 0;
         bool expired = false;
@@ -714,8 +723,11 @@ public:
     {
         ProjectileState::SourceKind sourceKind = ProjectileState::SourceKind::Party;
         uint32_t sourcePartyMemberIndex = 0;
+        PlayerId sourcePlayer = LocalPlayer;
+        uint32_t spellId = 0;
         uint32_t skillMastery = 0;
         // At the limit, take the caster's oldest spikes away instead of refusing (SpellRules::fireSpikeReplacesOldest).
+        // A Warding Rune always replaces the caster's oldest.
         bool replaceOldest = false;
         std::vector<FireSpikeActiveTrapFacts> traps;
     };
@@ -733,6 +745,7 @@ public:
     struct FireSpikeTrapTriggerInput
     {
         ProjectileState::SourceKind sourceKind = ProjectileState::SourceKind::Party;
+        uint32_t spellId = 0;
         uint32_t trapId = 0;
         uint16_t trapRadius = 0;
         uint32_t skillLevel = 0;
@@ -746,6 +759,18 @@ public:
     // Whether the creature is near enough to set the spike off (buildFireSpikeTrapTrigger's reach), before the
     // other tests: the indoor world tests the line of sight only for these.
     static bool fireSpikeTrapReaches(const FireSpikeTrapTriggerInput &input, const FireSpikeTrapActorFacts &actor);
+    // Whether the creature is caught when the trap goes off: a Warding Rune's blast reaches further than its trigger
+    // (ArcaneSpell::RuneBlastRadius); a spike strikes only the creature that set it off.
+    static bool fireSpikeTrapBlastReaches(
+        const FireSpikeTrapTriggerInput &input,
+        const FireSpikeTrapActorFacts &actor);
+
+    struct FireSpikeTrapHit
+    {
+        size_t actorIndex = 0;
+        uint32_t actorId = 0;
+        int damage = 0;
+    };
 
     struct FireSpikeTrapTriggerResult
     {
@@ -756,6 +781,8 @@ public:
         size_t actorIndex = 0;
         uint32_t actorId = 0;
         int damage = 0;
+        // Every creature the trap strikes, each with its own roll: the one that set it off first.
+        std::vector<FireSpikeTrapHit> hits;
     };
 
     struct FireSpikeTrapImpactProjectileInput

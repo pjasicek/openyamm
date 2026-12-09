@@ -419,9 +419,10 @@ private:
 };
 }
 
-MusicStream::MusicStream(std::shared_ptr<const std::vector<uint8_t>> pEncodedTrack, float loopGapSeconds)
+MusicStream::MusicStream(std::shared_ptr<const std::vector<uint8_t>> pEncodedTrack, MusicPlayback playback)
     : m_pEncodedTrack(std::move(pEncodedTrack))
-    , m_loopGapFrames(uint32_t(std::clamp(loopGapSeconds, 0.0f, 600.0f) * float(OutputSampleRate)))
+    , m_repeat(playback.repeat)
+    , m_loopGapFrames(uint32_t(std::clamp(playback.repeatGapSeconds, 0.0f, 600.0f) * float(OutputSampleRate)))
     , m_buffer(size_t(BufferFrames) * OutputChannels)
 {
     m_worker = std::thread([this]()
@@ -468,7 +469,7 @@ uint32_t MusicStream::read(float *pSamples, uint32_t frameCount)
 bool MusicStream::finished() const
 {
     const std::lock_guard<std::mutex> lock(m_mutex);
-    return m_failed && m_framesWritten == m_framesRead;
+    return (m_failed || m_ended) && m_framesWritten == m_framesRead;
 }
 
 void MusicStream::decodeTrack()
@@ -501,6 +502,13 @@ void MusicStream::decodeTrack()
             std::cerr << "MusicStream: failed to decode the music track\n";
             const std::lock_guard<std::mutex> lock(m_mutex);
             m_failed = true;
+            return;
+        }
+
+        if (!m_repeat)
+        {
+            const std::lock_guard<std::mutex> lock(m_mutex);
+            m_ended = true;
             return;
         }
 

@@ -185,7 +185,8 @@ MawAscension mawAscension(const MawRules &rules, const Character &caster, MawAsc
 // the focused curves for damage, heals and mana, from mawAscension(caster, ...) as before.
 bool mawAscensionFocusAllowed(const MawRules &rules, const Character &caster);
 bool mawAscensionFocused(const MawRules &rules, const Character &caster);
-// The spells focus changes: 1 to 99 but Mass Distortion (44) and Resurrection (55) (isFocusSpell).
+// The spells focus changes: 1 to 99 and the Arcane school (133-143) but Mass Distortion (44) and Resurrection (55)
+// (isFocusSpell).
 bool mawFocusSpell(uint32_t spellId);
 // Both: a focused caster casting a focus spell.
 bool mawFocusedCast(const MawRules &rules, const Character &caster, uint32_t spellId);

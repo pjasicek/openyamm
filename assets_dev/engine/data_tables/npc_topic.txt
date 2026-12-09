@@ -1796,7 +1796,22 @@ its own."		End deliver Fire Resistance Scrolls quest	654. James		James
 1792	Come with me				Runaway Chaos	1092
 1793	Friend!				Breach find friends topic
 1794	Runaway Chaos				Runaway Chaos	1092
-1795
+1795	Arcane Magic Expertise		Expert arcane magic training			
+1796	Master of the Arcane		Master arcane magic training			
+1797	Grand Master of the Arcane		Grand Master arcane magic training			
+1798	Ezra Hallowmere		Location of Arcane Master Teacher	2718		teacher hint
+1799	Expert Arcane Magic		Expert arcane magic training (Antagarich)			
+1800	Master Arcane Magic		Master arcane magic training (Antagarich)			
+1801	Grand Master Arcane Magic		Grand Master arcane magic training (Antagarich)			
+1802	Maelis Veilmont		Master Arcane Magic hint	2722		teacher hint
+1803	Alaric Thornquill		Grand Master Arcane Magic hint	2723		teacher hint
+1804	Expert Arcane Magic		Expert arcane magic training (Jadame)			
+1805	Master Arcane Magic		Master arcane magic training (Jadame)			
+1806	Grand Master Arcane Magic		Grand Master arcane magic training (Jadame)			
+1807	Thalric Runebinder		Expert Arcane Magic hint	2727		teacher hint
+1808	Velka Hexwright		Master Arcane Magic hint	2728		teacher hint
+1809	Ithilar Starweave		Grand Master Arcane Magic hint	2729		teacher hint
 10000	Dimensional travel				Verdant	803
 10001	Path of Light				Enroth dark arts	
 10002	Path of Dark				Enroth dark arts	
+10003	Dragon				Baby Dragon	396

@@ -1,0 +1,31 @@
+# Magic Arrow (133, ArcaneSpellRules.h): a homing dart of Arcane damage at a Mercenary Captain 1000 east of
+# the party. It flies as a homing missile and strikes.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_magic_arrow.yml --scenario-no-color
+id: arcane.standard_magic_arrow
+title: "Arcane Standard: Magic Arrow homes in on its target and hurts it"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 195, x: -8728, y: -11319, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 133, skill: 10, mastery: 4, actor_index: last}
+  - assert: {projectiles: {source: party, homing: true, min_count: 1}}
+  - advance_runtime: {seconds: 2.0}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1, max: 1}}

@@ -6,6 +6,7 @@
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/tables/SpellTable.h"
 
 namespace OpenYAMM::Game
@@ -73,7 +74,18 @@ bool GameplaySpellActionController::prepareViewModelCast(
     const SkillMastery mastery = pSkill != nullptr && pSkill->mastery != SkillMastery::None
         ? pSkill->mastery : SkillMastery::Normal;
     constexpr float RealtimeSecondsPerTick = 2.133333333333333f / 128.0f;
-    link.swingRecoverySeconds = float(spellNumbersAtMastery(*pSpell, mastery).recoveryTicks) * RealtimeSecondsPerTick;
+    // A solo hero's real recovery where the solo rules have their own: the recovery after an Arcane Missiles channel
+    // (the channel itself has none).
+    const Party *pParty = runtime.party();
+    const bool solo = pParty != nullptr && pParty->soloRun();
+    int recoveryTicks = spellNumbersAtMastery(*pSpell, mastery).recoveryTicks;
+
+    if (solo && spellIdFromValue(uint32_t(pSpell->id)) == SpellId::ArcaneMissiles)
+    {
+        recoveryTicks = ArcaneSpell::MissilesChannelRecoveryTicks;
+    }
+
+    link.swingRecoverySeconds = float(recoveryTicks) * RealtimeSecondsPerTick;
     return true;
 }
 

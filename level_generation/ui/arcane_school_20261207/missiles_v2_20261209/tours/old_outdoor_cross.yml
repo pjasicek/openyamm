@@ -1,0 +1,32 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_cross
+exit: true
+steps:
+- wait: 4.0
+- console: time set 12:00
+- console: render hud off
+- console: actor kill 60000
+- wait: 1.5
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_cross/cross_close.mp4
+    60
+- console: projectile spell 138 -10628 -10869 271 -8828 -10869 271 1 4
+- wait: 1.2
+- console: video stop
+- wait: 0.5
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_cross/cross_mid.mp4
+    60
+- console: projectile spell 138 -11228 -10319 381 -8228 -10319 421 1 4
+- wait: 1.2
+- console: video stop
+- wait: 0.5
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_cross/cross_far.mp4
+    60
+- console: projectile spell 138 -12328 -9119 861 -7128 -9119 861 1 4
+- wait: 1.2
+- console: video stop
+- wait: 0.5
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_cross/cross_dive.mp4
+    60
+- console: projectile spell 138 -11028 -10419 861 -8528 -10219 161 1 4
+- wait: 1.2
+- console: video stop
+- wait: 0.5

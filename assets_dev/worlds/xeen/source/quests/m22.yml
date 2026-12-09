@@ -19,6 +19,8 @@ qbits:
   started: {id: 111440, journal: "Artemus granted an Excavation Permit for Newcastle's dungeon. Emerson digs for five more Megacredits.",
             until: [dungeon]}
   dungeon: {id: 111441}
+  dig_waits: {id: 111442, journal: "Newcastle's dungeon needs an Excavation Permit. Artemus signs those, but not while Crodo is missing.",
+              until: [m21.crodo_freed, started, dungeon], note: "Emerson's Dungeon topic before Crodo is freed (Discord: players stuck after the keep)"}
 
 autonotes:
   permit: {id: 4122, text: "Artemus's Excavation Permit: Emerson, at Castle Burlock, digs out Newcastle's dungeon for the permit and 5 King's Megacredits.", category: Misc}
@@ -42,7 +44,7 @@ npcs:
     topics:
       - n: 2
         role: quest
-        show: {any: [{qbit: started}, {qbit: dungeon}]}
+        show: {any: [{qbit: m11.keep}, {qbit: started}, {qbit: dungeon}]}
         states:
           - when: {qbit: dungeon}
             text: "Dug, shored and swept. There's a door at the bottom my men won't touch. It hums. I put a chalk mark on it: NOT MY DEPARTMENT."
@@ -51,7 +53,10 @@ npcs:
             do: [{take: excavation_permit}, {take: megacredit, count: 5}, {set: dungeon}, {set: m23.started}, {xp: 2000}]
           - when: {item: excavation_permit}
             text: "The permit's fine. The Megacredits aren't here. Five, please. Digging is the expensive kind of building."
-          - text: "No digging without a permit. I don't make the rules. Artemus does, and he's very fond of them."
+          - when: {qbit: m21.crodo_freed}
+            text: "No digging without a permit. I don't make the rules. Artemus does, and he's very fond of them."
+          - text: "The dungeon? Caved in when the bolt took the castle, and digging under a royal castle takes an Excavation Permit. Artemus signs those, and he won't sign anything while Crodo is missing. Hold on to your Megacredits: it's five more when the day comes."
+            do: [{set: dig_waits}]
 
 rewards: {xp: 3000, gold: 0}
 playthrough: "XD-07: Artemus (Lord Xeen): the Excavation Permit. Emerson (Dungeon) with the permit and 5 Megacredits: Newcastle stage 3."

@@ -6,11 +6,13 @@
 #include "game/ui/GameplayUiSkin.h"
 #include "game/ui/GameplayClock.h"
 #include "game/ui/GameplayPortraitGems.h"
+#include "game/ui/MinimapClusterLayout.h"
 #include "game/ui/RestHourglassAnimation.h"
 #include "game/ui/SoloHudLayout.h"
 #include "game/ui/UiLayoutManager.h"
 
 #include <array>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <limits>
@@ -36,7 +38,7 @@ GameplayResolvedHudLayoutElement resolveLayout(const UiLayoutManager &layouts, c
 {
     const std::unordered_map<std::string, float> none;
     const std::optional<GameplayResolvedHudLayoutElement> rect =
-        GameplayHudCommon::resolveHudLayoutElement(layouts, none, none, id, width, height, 0, 0);
+        GameplayHudCommon::resolveHudLayoutElement(layouts, none, none, {}, id, width, height, 0, 0);
     REQUIRE(rect);
     return *rect;
 }
@@ -591,4 +593,108 @@ TEST_CASE("Portrait counter gems hug the HP arc and stay on their own side of th
         }
         CHECK_GT(places.front().y, places.back().y);
     }
+}
+
+TEST_CASE("HUD size groups scale their elements and children from the same corner and leave the screens alone")
+{
+    UiLayoutManager layouts;
+    REQUIRE(layouts.loadLayoutText("gameplay.yml", loadGameplayLayout("gameplay.yml")));
+    const std::unordered_map<std::string, float> none;
+    HudScaleFactors factors;
+    factors.factors[size_t(HudScaleGroup::Hud)] = 0.5f;
+    factors.factors[size_t(HudScaleGroup::Minimap)] = 1.5f;
+    factors.factors[size_t(HudScaleGroup::PartyBar)] = 0.75f;
+    const auto resolve = [&](const HudScaleFactors &with, const std::string &id)
+    {
+        const std::optional<GameplayResolvedHudLayoutElement> rect =
+            GameplayHudCommon::resolveHudLayoutElement(layouts, none, none, with, id, 1600, 900, 0, 0);
+        REQUIRE(rect);
+        return *rect;
+    };
+
+    // The minimap and the minimap inside it grow by half, still right-anchored at the same distance in their units.
+    const GameplayResolvedHudLayoutElement frame = resolve({}, "OutdoorMinimapFrame");
+    const GameplayResolvedHudLayoutElement bigFrame = resolve(factors, "OutdoorMinimapFrame");
+    CHECK(bigFrame.scale == doctest::Approx(frame.scale * 1.5f));
+    CHECK(bigFrame.width == doctest::Approx(frame.width * 1.5f));
+    CHECK(1600 - (bigFrame.x + bigFrame.width) == doctest::Approx((1600 - (frame.x + frame.width)) * 1.5f));
+    CHECK(resolve(factors, "OutdoorMinimap").width == doctest::Approx(resolve({}, "OutdoorMinimap").width * 1.5f));
+
+    // The party bar keeps its bottom edge; the top bar follows nothing but its own group (1 here).
+    const GameplayResolvedHudLayoutElement basebar = resolve(factors, "OutdoorGameplayBasebar");
+    CHECK(basebar.scale == doctest::Approx(resolve({}, "OutdoorGameplayBasebar").scale * 0.75f));
+    CHECK(basebar.y + basebar.height == doctest::Approx(900.0f));
+    CHECK(resolve(factors, "OutdoorTopBar").width == doctest::Approx(resolve({}, "OutdoorTopBar").width));
+    CHECK(resolve(factors, "CombatLogPanel").scale == doctest::Approx(resolve({}, "CombatLogPanel").scale * 0.5f));
+
+    // A child with its own scale limits (the status line over the party bar) keeps its group's size.
+    CHECK(resolve(factors, "OutdoorGameplayStatusBar").scale
+          == doctest::Approx(resolve({}, "OutdoorGameplayStatusBar").scale * 0.75f));
+
+    // The fullscreen screens' basebar is in no group.
+    CHECK(resolve(factors, "OutdoorBasebar").width == doctest::Approx(resolve({}, "OutdoorBasebar").width));
+}
+
+TEST_CASE("The minimap cluster's plate, studs, medallions and tags keep clear of each other and the zoom buttons")
+{
+    using MinimapCluster::Rect;
+    const auto overlaps = [](const Rect &a, const Rect &b)
+    {
+        return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    };
+    const auto circlesApart = [](const Rect &a, const Rect &b)
+    {
+        return std::hypot(a.centerX() - b.centerX(), a.centerY() - b.centerY()) >= (a.width + b.width) * 0.5f;
+    };
+    const Rect plate = MinimapCluster::ledger();
+    const float plateBottom = plate.y + plate.height;
+    // The zoom buttons (OutdoorMinimapZoomOut, OutdoorMinimapZoomIn in gameplay.yml) and their plates.
+    const Rect zoomOut = {9.336364f - 1.07f, 86 - 1.07f, 14.93f, 14.93f};
+    const Rect zoomIn = {103.836364f - 1.07f, 86 - 1.07f, 14.93f, 14.93f};
+
+    // The time sits centred over the map, the diamonds clear of it, gold and food clear of the diamonds.
+    const Rect time = MinimapCluster::timeSegment();
+    CHECK(time.centerX() == doctest::Approx(MinimapCluster::CenterX));
+    const float divider = MinimapCluster::LedgerDividerOffset - MinimapCluster::LedgerDividerSize * 0.5f;
+    CHECK(MinimapCluster::goldSegment().x + MinimapCluster::goldSegment().width
+        <= MinimapCluster::CenterX - divider - MinimapCluster::LedgerDividerSize);
+    CHECK(MinimapCluster::foodSegment().x >= MinimapCluster::CenterX + divider + MinimapCluster::LedgerDividerSize);
+    CHECK(MinimapCluster::goldSegment().x >= plate.x);
+    CHECK(MinimapCluster::foodSegment().x + MinimapCluster::foodSegment().width <= plate.x + plate.width);
+
+    for (size_t i = 0; i < MinimapCluster::CommandCount; ++i)
+    {
+        const Rect stud = MinimapCluster::commandStud(i);
+        CAPTURE(i);
+        CHECK(stud.y >= plateBottom);
+        CHECK(circlesApart(stud, zoomIn));
+        // Outside the map circle, clear of the next stud.
+        CHECK(std::hypot(stud.centerX() - MinimapCluster::CenterX, stud.centerY() - MinimapCluster::CenterY)
+            - stud.width * 0.5f >= MinimapCluster::MapRadius);
+        if (i + 1 < MinimapCluster::CommandCount)
+        {
+            CHECK(circlesApart(stud, MinimapCluster::commandStud(i + 1)));
+        }
+        const Rect icon = MinimapCluster::commandIcon(i);
+        CHECK(icon.centerX() == doctest::Approx(stud.centerX()));
+        CHECK(icon.centerY() == doctest::Approx(stud.centerY()));
+    }
+
+    const Rect skull = MinimapCluster::skullMedallion();
+    const Rect hero = MinimapCluster::heroMedallion();
+    // The skull's top 2.5 units under the plate (the user asked for the medallions high up), the doll under it.
+    CHECK(skull.y - plateBottom == doctest::Approx(2.5f).epsilon(0.05));
+    CHECK(circlesApart(skull, hero));
+    CHECK(circlesApart(hero, zoomOut));
+    CHECK_FALSE(overlaps(MinimapCluster::medallionTag(skull), hero));
+    CHECK_FALSE(overlaps(MinimapCluster::medallionTag(hero), zoomOut));
+    CHECK(MinimapCluster::medallionTag(skull).y + MinimapCluster::medallionTag(skull).height <= hero.y);
+
+    // The movement indicators line up leftward from the plate, centred on it, without touching it.
+    const Rect first = MinimapCluster::movementIndicator(0);
+    const Rect second = MinimapCluster::movementIndicator(1);
+    CHECK(first.x + first.width <= plate.x);
+    CHECK(first.centerY() == doctest::Approx(plate.centerY()));
+    CHECK(second.x + second.width <= first.x);
+    CHECK_FALSE(overlaps(first, skull));
 }

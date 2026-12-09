@@ -170,6 +170,34 @@ projectiles:
         light: {rgb: [170, 100, 255], radius: 170}
   # Ordinary arrows keep only a faint streak.
   arrow: {flight: openyamm:fx/projectile/arrow}
+  # Arcane Magic (level_generation/ui/arcane_school_20261207/): its missiles fly their own looks; Warding Rune lies as
+  # its rune and goes off as its blast; the areas play their impact where the spell strikes (a cone along the view).
+  arcane_magic_arrow:
+    flight: openyamm:fx/projectile/arcane_magic_arrow
+    sprite: hidden
+    impact: openyamm:fx/impact/arcane_magic_arrow_hit
+    light: {rgb: [170, 100, 255], radius: 140}
+  arcane_missiles:
+    flight: openyamm:fx/projectile/arcane_missile
+    sprite: hidden
+    impact: openyamm:fx/impact/arcane_missile_hit
+    light: {rgb: [170, 100, 255], radius: 150}
+  arcane_warding_rune:
+    settled: openyamm:fx/projectile/arcane_rune_armed
+    sprite: hidden
+    impact: openyamm:fx/impact/arcane_rune_detonate
+  arcane_power_draw:
+    flight: openyamm:fx/projectile/arcane_reaver_shard
+    sprite: hidden
+    impact: openyamm:fx/aura/arcane_power_draw
+    impact_follows_target: true
+    return_flight: openyamm:fx/projectile/arcane_power_thread
+  arcane_force_wave: {impact: openyamm:fx/impact/arcane_force_wave}
+  arcane_spell_reaver: {impact: openyamm:fx/impact/arcane_reaver_burst}
+  # Arcane Cage's area look is its bars breaking, shown where a cage ends (the held cage is not bound yet).
+  arcane_cage: {impact: openyamm:fx/impact/arcane_cage_break}
+  arcane_mana_storm: {impact: openyamm:fx/impact/arcane_mana_storm}
+  arcane_time_stop: {impact: openyamm:fx/impact/arcane_time_stop_cast}
   # Debuffs applied at once fly only when a map event casts them: no sprite then.
   charm: {sprite: hidden}
   blind: {sprite: hidden}

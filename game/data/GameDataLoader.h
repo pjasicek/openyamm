@@ -78,6 +78,9 @@ struct LoadedTableSummary
 class GameDataLoader
 {
 public:
+    // Unbinds its solo talent table (soloTalentTable()) when that is the one bound, so nothing reads it freed.
+    ~GameDataLoader();
+
     void setActiveWorldId(const std::string &worldId);
     // (Re)loads the tables only one world has (MM9's RUDE dialogue, hirelings, trainers, routes, ...) for the active
     // world, as the full load does; a world switch calls it after setActiveWorldId and rebinds GameDataRepository.
@@ -133,6 +136,8 @@ public:
     uint64_t selectedMapRulesVariant() const;
     size_t lastReleasedMapRenderSourcePixelBytes() const;
     const MapStats &getMapStats() const;
+    // The manifests the last load read (every load reads them for its map edges); null before a load.
+    const std::vector<WorldManifest> *loadedWorldManifests() const;
     const MonsterTable &getMonsterTable() const;
     const MonsterProjectileTable &getMonsterProjectileTable() const;
     const ObjectTable &getObjectTable() const;
@@ -217,6 +222,10 @@ public:
     const MapEntranceTable &getMapEntranceTable() const;
     const MergedTransportIndexTable &getMergedTransportIndexTable() const;
     const MergedTransportLocationTable &getMergedTransportLocationTable() const;
+    // The map's weather.yml entry when some stage of its until_qbit chain holds an hour (hold_time, Kore W-1), for an
+    // indoor map's world runtime; null for every other map.
+    std::shared_ptr<const WeatherMapChances> heldClockEntry(
+        const Engine::AssetFileSystem &assetFileSystem, const std::string &mapFileName);
 
 private:
     bool loadInternal(const Engine::AssetFileSystem &assetFileSystem, MapLoadPurpose mapLoadPurpose, bool loadInitialMap);

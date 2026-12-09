@@ -42,6 +42,10 @@ constexpr size_t gamepadButtonIndex(GamepadButton button)
     return static_cast<size_t>(button);
 }
 
+// The A/B swap setting ([gamepad] swap_ab): the pad's south and east buttons trade places, for a pad whose A and B are
+// where the other layout has them. The input and the button names both follow it.
+GamepadButton swapFaceButtons(GamepadButton button, bool swapped);
+
 // The pad's family, for the names of its buttons.
 enum class GamepadStyle : uint8_t
 {
@@ -88,7 +92,8 @@ std::optional<GamepadButton> parseGamepadButtonName(std::string_view name);
 std::optional<GamepadStyle> gamepadPromptStyle(std::string_view value);
 bool validGamepadPromptsValue(std::string_view value);
 
-// The names players see, as the pad of that family prints them ("RB", "R1", "R").
-std::string gamepadButtonDisplayName(GamepadButton button, GamepadStyle style);
-std::string gamepadBindingDisplayName(GamepadBinding binding, GamepadStyle style);
+// The names players see, as the pad of that family prints them ("RB", "R1", "R"). With swapAb, A and B show each
+// other's name: the button that does A's job is the one printed with B's name.
+std::string gamepadButtonDisplayName(GamepadButton button, GamepadStyle style, bool swapAb = false);
+std::string gamepadBindingDisplayName(GamepadBinding binding, GamepadStyle style, bool swapAb = false);
 } // namespace OpenYAMM::Game

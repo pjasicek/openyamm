@@ -49,9 +49,13 @@ ADDED_SKILLS = {
     "DisarmTrap": "Stealing",
     "BodyBuilding": "Regeneration",
     "IdentifyItem": "Alchemy",
+    # The tenth school (devdocs/plans/ARCANE_IMPLEMENTATION.md phase 5, study section 9): MM9's elemental magic
+    # trainers teach Arcane Magic too, Expert and Master (Peterk Olin, Bryan Hrutssen) and Grandmaster (Gudlaug
+    # Eitrissen).
+    "Elemental": "ArcaneMagic",
 }
 # Every MM6-MM8 skill MMerge's teachers train to Expert, Master and Grandmaster (assets_dev/engine/data_tables/
-# teacher_topics.txt skill ids 0-38) plus Throwing. The MM9 world trains each of them at each mastery, except the
+# teacher_topics.txt skill ids 0-38) plus Throwing and ArcaneMagic. The MM9 world trains each of them at each mastery, except the
 # reviewed exceptions below, which need new MM9 trainer NPCs (devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Skills And
 # Mastery").
 TRAINABLE_SKILLS = (
@@ -61,7 +65,7 @@ TRAINABLE_SKILLS = (
     "LightMagic", "DarkMagic", "DarkElfAbility", "VampireAbility", "DragonAbility",
     "IdentifyItem", "Merchant", "RepairItem", "Bodybuilding", "Meditation", "Perception", "Regeneration",
     "DisarmTraps", "Dodging", "Unarmed", "IdentifyMonster", "Armsmaster", "Stealing", "Alchemy", "Learning",
-    "Throwing",
+    "Throwing", "ArcaneMagic",
 )
 UNTAUGHT_SKILLS = {
     "Blaster": "no MM9 skill or teacher is close; proposed new trainer NPC",
@@ -98,7 +102,8 @@ TABLE_COLUMNS = [
     "Provenance",
 ]
 NPC_FILE = re.compile(r"NPC(\d+)\.rude", re.IGNORECASE)
-STATIC_RUDE_ID = re.compile(r"^\s+mm9_rude_id:\s+(\d+)\s*$", re.MULTILINE)
+# Scene files write the key plain or quoted (`mm9_rude_id: 115`, `"mm9_rude_id": 115,`).
+STATIC_RUDE_ID = re.compile(r'^\s+"?mm9_rude_id"?:\s+(\d+),?\s*$', re.MULTILINE)
 SCHEDULE_RUDE_ID = re.compile(r"ArrayPut\s+aGroup\d+,\d+,(\d+)", re.IGNORECASE)
 SCHEDULE_MARKER_KINDS = ("Work", "Home", "Misc")
 

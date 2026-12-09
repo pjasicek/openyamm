@@ -222,6 +222,52 @@ const std::vector<DirtSet> &dirtSetsOf(const std::string &world)
     return world == "mm8" ? Mm8 : (world == "mm7" ? Mm7 : (world == "mm6" ? Mm6 : None));
 }
 
+// The plain ground's own tiles that a ground zone may lay by name (`tile`): the named variants among the direct tiles
+// 1 to 12 of each world's table (the others repeat the plain tile's name). MM6's twelve are all 6dirttyl.
+struct DirectTile
+{
+    const char *pName;
+    uint8_t row;
+};
+
+const std::vector<DirectTile> &directTilesOf(const std::string &world)
+{
+    static const std::vector<DirectTile> Mm8 = {{"dirttyl", 1}, {"dirt1", 2}, {"dirt2", 4}};
+    static const std::vector<DirectTile> Mm7 = {{"7dirttyl", 1}, {"7dirt1", 2}, {"7dirt2", 4}};
+    static const std::vector<DirectTile> Mm6 = {{"6dirttyl", 1}};
+    static const std::vector<DirectTile> None;
+    return world == "mm8" ? Mm8 : (world == "mm7" ? Mm7 : (world == "mm6" ? Mm6 : None));
+}
+
+// A ground zone's `tile`: a named tile of the world's plain ground, or its row, 1 to 12 (the plain tile and its eleven
+// variants). 0 when it is neither.
+uint8_t directTileRowOf(const std::string &world, std::string text)
+{
+    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char character)
+    {
+        return static_cast<char>(std::tolower(character));
+    });
+
+    for (const DirectTile &tile : directTilesOf(world))
+    {
+        if (text == tile.pName)
+        {
+            return tile.row;
+        }
+    }
+
+    if (!text.empty() && text.size() <= 2 && std::all_of(text.begin(), text.end(), [](unsigned char character)
+        {
+            return std::isdigit(character) != 0;
+        }))
+    {
+        const int row = std::stoi(text);
+        return row >= 1 && row <= 12 ? static_cast<uint8_t>(row) : 0;
+    }
+
+    return 0;
+}
+
 const WorldGround *worldGroundOf(const std::string &world)
 {
     for (const WorldGround &ground : worldGrounds())
@@ -886,6 +932,11 @@ bool layOutdoorGround(const Project &project, LoweredOutdoorMap &lowered, std::v
         }
     }
 
+    // Ground zones that lay a named tile of the plain ground (`tile`, ruling K-35's frost circle on Kore's Firstleaf):
+    // per corner the tile's row, 0 where none; a later zone of any kind over a corner takes it back.
+    std::vector<uint8_t> namedTiles(groundNodeTotal(), 0);
+    std::vector<uint8_t> namedRows;
+
     // A sketch without ground zones is all of the world's first kind: a map of bare dirt is not what is meant.
     const bool anyZone = zones.IsDefined() && zones.IsSequence() && zones.size() != 0;
 
@@ -944,7 +995,44 @@ bool layOutdoorGround(const Project &project, LoweredOutdoorMap &lowered, std::v
 
         uint8_t label = 0;
         uint16_t setRow = 0;
-        const std::string kind = groundSetOf(material, false, setRow);
+        // A zone lays a kind of ground (`material`) or one named tile of the plain ground (`tile`): its corners are
+        // dirt, and its cells whose four corners are dirt carry the tile.
+        const std::string tileName = textOf(zone, "tile");
+        uint8_t namedRow = 0;
+
+        if (tileName.empty() == material.empty())
+        {
+            issues.push_back({SketchFile, path, "a ground zone has a `material` (a kind of ground) or a `tile` (one "
+                "named tile of the plain ground), one of the two", "ground"});
+            continue;
+        }
+
+        if (!tileName.empty())
+        {
+            namedRow = directTileRowOf(lowered.styleWorld, tileName);
+
+            if (namedRow == 0)
+            {
+                std::string names;
+
+                for (const DirectTile &tile : directTilesOf(lowered.styleWorld))
+                {
+                    names += (names.empty() ? "" : ", ") + std::string(tile.pName);
+                }
+
+                issues.push_back({SketchFile, path + ".tile", "a ground zone's `tile` is a tile of the "
+                    + lowered.styleWorld + " plain ground by name (" + names + ") or by its row in the tile table, 1 "
+                    "to 12; `" + tileName + "` is none", "ground"});
+                continue;
+            }
+
+            if (std::find(namedRows.begin(), namedRows.end(), namedRow) == namedRows.end())
+            {
+                namedRows.push_back(namedRow);
+            }
+        }
+
+        const std::string kind = namedRow != 0 ? std::string("dirt") : groundSetOf(material, false, setRow);
 
         if (kind.empty())
         {
@@ -1003,6 +1091,7 @@ bool layOutdoorGround(const Project &project, LoweredOutdoorMap &lowered, std::v
                 if (inZone && (steeperThan < 0.0 || steepest[nodeAt(x, y)] > steeperThan))
                 {
                     drawn[nodeAt(x, y)] = label;
+                    namedTiles[nodeAt(x, y)] = namedRow;
                 }
             }
         }
@@ -1363,7 +1452,15 @@ bool layOutdoorGround(const Project &project, LoweredOutdoorMap &lowered, std::v
 
             if (offset < 0)
             {
-                lowered.tiles[cell] = static_cast<uint8_t>(OutdoorDirtTile + variantOffset(x, y, 0x51ed270bu));
+                // A cell of a `tile` zone, all four corners its dirt, carries the zone's tile; a tile a zone names is
+                // laid nowhere else (where the dirt's variants would pick it, the plain tile is laid).
+                const uint8_t named = namedTiles[nodeAt(x, y)];
+                const bool namedCell = kind < 0 && named != 0 && namedTiles[nodeAt(x + 1, y)] == named
+                    && namedTiles[nodeAt(x, y + 1)] == named && namedTiles[nodeAt(x + 1, y + 1)] == named;
+                const int variant = OutdoorDirtTile + variantOffset(x, y, 0x51ed270bu);
+                lowered.tiles[cell] = namedCell ? named
+                    : static_cast<uint8_t>(std::find(namedRows.begin(), namedRows.end(), variant) != namedRows.end()
+                        ? OutdoorDirtTile : variant);
                 continue;
             }
 

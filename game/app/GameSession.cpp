@@ -1,6 +1,8 @@
 #include "game/app/GameSession.h"
 #include "game/StringUtils.h"
 
+#include "engine/Localization.h"
+#include "game/audio/SoundIds.h"
 #include "game/debug/GameplayDebugTrace.h"
 #include "game/events/EvtEnums.h"
 #include "game/events/ISceneEventContext.h"
@@ -232,6 +234,7 @@ void GameSession::bindDataRepository(const GameDataRepository *pDataRepository)
 {
     m_pDataRepository = pDataRepository;
     m_mm9QuestMarkerCache.clear();
+    m_questHandInMarkerCache.clear();
     ++m_mm9QuestMarkerMapRevision;
     m_gameplayUiRuntime.bindDataRepository(pDataRepository);
     GameMechanics::bindClassMultiplierTable(
@@ -260,6 +263,7 @@ const GameDataRepository &GameSession::data() const
 
 void GameSession::clear()
 {
+    m_playerCommands.dropMissileVolleys();
     m_partyState.reset();
     m_currentSceneKind = SceneKind::Outdoor;
     m_currentMapFileName.clear();
@@ -280,6 +284,7 @@ void GameSession::clear()
     m_mapCinematics.reset();
     m_pActiveWorldRuntime = nullptr;
     m_mm9QuestMarkerCache.clear();
+    m_questHandInMarkerCache.clear();
     ++m_mm9QuestMarkerMapRevision;
     m_pCurrentGameplayInputFrame = nullptr;
     m_sharedInputFrameResult = {};
@@ -1185,6 +1190,8 @@ void GameSession::setCurrentMapFileName(const std::string &mapFileName)
     m_currentMapFileName = mapFileName;
     m_mm9QuestMarkerCache.clear();
     ++m_mm9QuestMarkerMapRevision;
+    // A map change or a loaded game: what is left of an Arcane Missiles volley stays behind (not saved).
+    m_playerCommands.dropMissileVolleys();
 }
 
 void GameSession::setCurrentMapFileName(std::string &&mapFileName)
@@ -1192,6 +1199,8 @@ void GameSession::setCurrentMapFileName(std::string &&mapFileName)
     m_currentMapFileName = std::move(mapFileName);
     m_mm9QuestMarkerCache.clear();
     ++m_mm9QuestMarkerMapRevision;
+    // A map change or a loaded game: what is left of an Arcane Missiles volley stays behind (not saved).
+    m_playerCommands.dropMissileVolleys();
 }
 
 const std::string &GameSession::mapInstanceId() const
@@ -1673,9 +1682,20 @@ void GameSession::bindActiveWorldRuntime(IGameplayWorldRuntime *pWorldRuntime)
 
 Mm9QuestMarkerState GameSession::questMarkerForActor(size_t actorIndex) const
 {
-    return actorIndex <= static_cast<size_t>(std::numeric_limits<uint32_t>::max())
-        ? m_mm9QuestMarkerCache.markerForActor(static_cast<uint32_t>(actorIndex))
-        : Mm9QuestMarkerState::None;
+    if (actorIndex > static_cast<size_t>(std::numeric_limits<uint32_t>::max()))
+    {
+        return Mm9QuestMarkerState::None;
+    }
+
+    const Mm9QuestMarkerState mm9Marker = m_mm9QuestMarkerCache.markerForActor(static_cast<uint32_t>(actorIndex));
+    return mm9Marker != Mm9QuestMarkerState::None
+        ? mm9Marker
+        : m_questHandInMarkerCache.markerForActor(static_cast<uint32_t>(actorIndex));
+}
+
+const std::vector<QuestMarkerDoor> &GameSession::questMarkerDoors() const
+{
+    return m_questHandInMarkerCache.doorMarkers();
 }
 
 const GameplayInputFrame *GameSession::currentGameplayInputFrame() const
@@ -2175,6 +2195,7 @@ void GameSession::updateGameplay(
 
             const uint64_t actorAiBeginTickCount = collectPerformanceDiagnostics ? SDL_GetTicksNS() : 0;
             pWorldRuntime->updateActorAi(deltaSeconds);
+            m_playerCommands.updateMissileVolleys(deltaSeconds);
             // A ruleset's timers (MAW's poison, monster regeneration and auras, solo talents) follow the game clock,
             // which turn-based combat moves once per completed turn (GameplayController); actor AI time is not it.
             const bool turnBased = m_turnBasedCombatRuntime.active();
@@ -2242,6 +2263,15 @@ void GameSession::updateGameplay(
             pWorldRuntime,
             m_turnBasedPendingWorldActions);
 
+        // A Time Stop ends turn-based combat: time stands still for the party to act in real time, not turn by turn
+        // (user, 2026-12-08). The members' turn recovery carries over as when the mode is turned off.
+        if (!gameplayWorldPaused && m_turnBasedCombatRuntime.active() && pWorldRuntime->timeStopSeconds().first > 0.0f)
+        {
+            m_turnBasedCombatRuntime.end(pWorldRuntime->party(), pWorldRuntime);
+            m_gameplayScreenRuntime.playCommonUiSound(SoundId::EndTurnBasedMode);
+            m_gameplayScreenRuntime.setStatusBarEvent(Engine::tr("Realtime mode"));
+        }
+
         if (!gameplayWorldPaused)
         {
             m_turnBasedCombatRuntime.update(pWorldRuntime->party(), pWorldRuntime, deltaSeconds);
@@ -2301,6 +2331,7 @@ void GameSession::updateGameplay(
     }
 
     updateMm9QuestMarkerCache();
+    updateQuestHandInMarkerCache();
 
     if (deltaSeconds > 0.0f && (m_coopSession || !input.rightMouseButton.held))
     {
@@ -2888,6 +2919,86 @@ void GameSession::updateMm9QuestMarkerCache()
         data().mm9RudeDialogueTable(),
         data().mm9QuestInteractionTable(),
         &trainerTables);
+}
+
+void GameSession::updateQuestHandInMarkerCache()
+{
+    Party *pParty = m_pActiveWorldRuntime != nullptr ? m_pActiveWorldRuntime->party() : nullptr;
+    const std::optional<ScriptedEventProgram> *pGlobalProgram =
+        m_pActiveWorldRuntime != nullptr ? m_pActiveWorldRuntime->globalEventProgram() : nullptr;
+    const EventRuntimeState *pEventRuntimeState =
+        m_pActiveWorldRuntime != nullptr ? std::as_const(*m_pActiveWorldRuntime).eventRuntimeState() : nullptr;
+
+    if (m_pDataRepository == nullptr
+        || !m_pDataRepository->isBound()
+        || pParty == nullptr
+        || pGlobalProgram == nullptr
+        || !*pGlobalProgram
+        || pEventRuntimeState == nullptr
+        || !m_gameplayScreenRuntime.settingsSnapshot().questMarkers)
+    {
+        if (m_questHandInMarkerCache.active())
+        {
+            m_questHandInMarkerCache.clear();
+        }
+        return;
+    }
+
+    if (m_questMarkerHouseDoorsMapRevision != m_mm9QuestMarkerMapRevision)
+    {
+        m_questMarkerHouseDoors = m_pActiveWorldRuntime->houseDoors();
+        m_questMarkerHouseDoorsMapRevision = m_mm9QuestMarkerMapRevision;
+    }
+
+    // The placed NPCs the party can talk to; who they are and whether they can talk is part of the stamp.
+    std::vector<QuestMarkerNpcActor> actors;
+    uint64_t stamp = 1469598103934665603ULL;
+    const auto addStampValue = [&stamp](uint64_t value)
+    {
+        stamp ^= value;
+        stamp *= 1099511628211ULL;
+    };
+    addStampValue(pParty->dialogueEligibilityRevision());
+    addStampValue(m_mm9QuestMarkerMapRevision);
+
+    // Placed NPCs are the map's own actors (MapDeltaData::actors, which the runtime's first actors are); only they
+    // get the full actor state.
+    const MapDeltaData *pMapDeltaData = std::as_const(*m_pActiveWorldRuntime).mapDeltaData();
+    const size_t placedActorCount = pMapDeltaData != nullptr
+        ? std::min(pMapDeltaData->actors.size(), m_pActiveWorldRuntime->mapActorCount())
+        : 0;
+
+    for (size_t actorIndex = 0; actorIndex < placedActorCount; ++actorIndex)
+    {
+        GameplayRuntimeActorState state = {};
+
+        if (pMapDeltaData->actors[actorIndex].npcId <= 0
+            || !m_pActiveWorldRuntime->actorRuntimeState(actorIndex, state)
+            || state.npcId <= 0)
+        {
+            continue;
+        }
+
+        const bool interactable = !state.isDead && !state.isInvisible && !state.hostileToParty;
+        addStampValue(actorIndex);
+        addStampValue(interactable ? uint64_t(state.npcId) : 0);
+
+        if (interactable)
+        {
+            actors.push_back({static_cast<uint32_t>(actorIndex), static_cast<uint32_t>(state.npcId)});
+        }
+    }
+
+    const QuestHandInMarkerSources sources = {
+        .pParty = pParty,
+        .pJournalQuestTable = &data().journalQuestTable(),
+        .pNpcDialogTable = &data().npcDialogTable(),
+        .pHouseTable = &data().houseTable(),
+        .pEventRuntimeState = pEventRuntimeState,
+        .pGlobalProgram = pGlobalProgram,
+        .pSceneEventContext = m_pActiveWorldRuntime->sceneEventContext(),
+    };
+    m_questHandInMarkerCache.update(stamp, m_questMarkerHouseDoors, actors, sources);
 }
 
 void GameSession::clearSharedInputFrameResult(bool blockWorldInput)

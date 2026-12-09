@@ -172,6 +172,9 @@ public:
 
     // The cast's own report (Telepathy's reveal), or "Cast <spell>"; empty for Telekinesis.
     static std::string successStatusText(const std::string &spellName, const PartySpellCastResult &result);
+    // Spells laid on a chosen point of the ground (Meteor Shower, Starburst, Arcane Cage, Warding Rune): never quick
+    // cast at a monster, always aimed with the ground marker (on a touch screen dragged, then confirmed).
+    static bool usesGroundTargetMarker(uint32_t spellId);
 
     void applySuccessFeedback(
         GameplayScreenRuntime &runtime,

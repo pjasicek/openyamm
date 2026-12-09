@@ -4,6 +4,7 @@
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayQuickItems.h"
+#include "game/gameplay/GameplayHudInputController.h"
 
 #include "game/gameplay/GameplayHeldItemController.h"
 #include "game/audio/GameAudioSystem.h"
@@ -180,8 +181,7 @@ void updateWorldItemHoverLabel(
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
 bool usesMobileGroundTargetConfirm(uint32_t spellId)
 {
-    return isSpellId(spellId, SpellId::MeteorShower)
-        || isSpellId(spellId, SpellId::Starburst);
+    return GameplaySpellService::usesGroundTargetMarker(spellId);
 }
 #endif
 
@@ -2348,16 +2348,19 @@ GameplayInteractionController::updateWorldInteractionFrame(
     const bool inspectModeActive = pWorldRuntime != nullptr && pWorldRuntime->worldInspectModeActive();
     const bool pendingSpellCancelPressed = input.isScancodeHeld(SDL_SCANCODE_ESCAPE);
     // A click on the quick item ring is its own: Attack on the left button must not attack as well.
-    // So is the solo bar selector's (the Ctrl click that opened it, the click that closed it).
-    const bool keyboardUsePressed = input.action(KeyboardAction::Trigger).held
-        && !GameplayQuickItems::takesPointerAction(runtime, KeyboardAction::Trigger)
-        && !GameplaySoloBarSelector::takesPointerAction(runtime, KeyboardAction::Trigger);
-    const bool usePressed = input.action(KeyboardAction::Use).held
-        && !GameplayQuickItems::takesPointerAction(runtime, KeyboardAction::Use)
-        && !GameplaySoloBarSelector::takesPointerAction(runtime, KeyboardAction::Use);
-    const bool attackPressed = input.action(KeyboardAction::Attack).held
-        && !GameplayQuickItems::takesPointerAction(runtime, KeyboardAction::Attack)
-        && !GameplaySoloBarSelector::takesPointerAction(runtime, KeyboardAction::Attack);
+    // So is the solo bar selector's (the Ctrl click that opened it, the click that closed it), and a portrait's
+    // (the Classic scheme's Use on the left button would talk to the NPC behind the basebar, issue #97).
+    const auto pointerTakesAction = [&runtime](KeyboardAction action)
+    {
+        return GameplayQuickItems::takesPointerAction(runtime, action)
+            || GameplaySoloBarSelector::takesPointerAction(runtime, action)
+            || GameplayHudInputController::portraitTakesPointerAction(runtime, action);
+    };
+    const bool keyboardUsePressed =
+        input.action(KeyboardAction::Trigger).held && !pointerTakesAction(KeyboardAction::Trigger);
+    const bool usePressed = input.action(KeyboardAction::Use).held && !pointerTakesAction(KeyboardAction::Use);
+    const bool attackPressed =
+        input.action(KeyboardAction::Attack).held && !pointerTakesAction(KeyboardAction::Attack);
     const bool leftMousePressed = input.leftMouseButton.held && !GameplayQuickItems::takesPointer(runtime)
         && !GameplaySoloBarSelector::takesPointer(runtime);
     const bool rightMousePressed = input.rightMouseButton.held;
@@ -2659,8 +2662,7 @@ GameplayInteractionController::updateWorldInteractionFrame(
         runtime.clearContextActionState();
 #endif
         // Use puts the held item (such as one taken from a loot bag) into the packs instead of dropping it.
-        if (input.action(KeyboardAction::Use).pressed
-            && !GameplayQuickItems::takesPointerAction(runtime, KeyboardAction::Use))
+        if (input.action(KeyboardAction::Use).pressed && !pointerTakesAction(KeyboardAction::Use))
         {
             runtime.tryStowHeldInventoryItemInParty();
             worldInteractionInputState.heldInventoryDropLatch = false;

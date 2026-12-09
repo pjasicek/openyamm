@@ -2,16 +2,19 @@
 #include "engine/AssetScaleTier.h"
 #include "game/content/ContentManifest.h"
 #include "game/content/ContentTableComposer.h"
+#include "game/data/MapScriptSources.h"
 #include "game/gameplay/GameplayActorService.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MergedBaseTables.h"
 
 #include <doctest/doctest.h>
 
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <optional>
 #include <string>
 #include <vector>
@@ -229,9 +232,37 @@ TEST_CASE("only MM9's friendly actors block the party: MM6-MM8 parties walk thro
     CHECK_FALSE(actorService.actorBlocksPartyMovement(false, GameplayActorControlMode::Reanimated));
 }
 
-TEST_CASE("worlds without music or ambient sound rules keep the MM6-MM8 defaults")
+TEST_CASE("MM6-MM8 play a map's music once on entering the map; MM9 and Xeen repeat theirs")
+{
+    // The originals played a map's CD track once per map entry (re_mm8/MUSIC.md, GitHub issue 110).
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+
+    for (const char *pWorldId : {"mm6", "mm7", "mm8", "mm9", "xeen"})
+    {
+        if (!std::filesystem::exists(sourceRoot / "assets_dev" / "worlds" / pWorldId / "world.yml"))
+        {
+            continue;
+        }
+
+        OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+        REQUIRE(assetFileSystem.initialize(
+            sourceRoot,
+            sourceRoot / "assets_dev",
+            OpenYAMM::Engine::AssetScaleTier::X1,
+            pWorldId));
+        std::string error;
+        const OpenYAMM::Game::WorldManifest world =
+            OpenYAMM::Game::loadActiveWorldManifestOrDefault(assetFileSystem, pWorldId, error);
+        CAPTURE(pWorldId);
+        CHECK(error.empty());
+        CHECK_EQ(world.music.repeat, std::string(pWorldId) == "mm9" || std::string(pWorldId) == "xeen");
+    }
+}
+
+TEST_CASE("worlds without music or ambient sound rules loop the map's track seamlessly, with the default hours")
 {
     const OpenYAMM::Game::WorldManifest world = {};
+    CHECK(world.music.repeat);
     CHECK_EQ(world.music.repeatGapSeconds, 0.0f);
     CHECK_EQ(world.music.battleTrack, 0);
     CHECK_EQ(world.ambientSounds.dayStartHour, 6.0f);
@@ -781,4 +812,174 @@ TEST_CASE("world.yml music areas: the first area that holds the party and whose 
     asked.clear();
     CHECK(OpenYAMM::Game::musicAreaTrack(areas, 93002, 5000.0f, 50.0f, hasQuestBit) == 93002);
     CHECK(asked.empty());
+}
+
+TEST_CASE("a world may add reagents, keyed by its own item ids (Kore S-8)")
+{
+    // GameDataLoader composes reagent_settings.txt with the worlds' `reagent_settings` rows, keyed by column 1 (the
+    // reagent's item id) in each world's items range, as bolster_maps.txt with its rows.
+    const std::vector<std::vector<std::string>> engineRows = {{"Reagent Id", "Item Id", "Result item id", "Notes"},
+        {"1", "200", "222", "Widowsweep Berries"}, {"2", "201", "222", "Wolf's Eye"}};
+    OpenYAMM::Game::KeyedTableContributionRows kore;
+    kore.packageId = "kore";
+    kore.idRange = {"items", 13000, 13999};
+    kore.idColumn = 1;
+    kore.rows = {{"Reagent Id", "Item Id", "Result item id", "Notes"}, {"101", "13040", "222", "Frost fern"}};
+    std::vector<std::vector<std::string>> rows;
+    std::string error;
+    REQUIRE_MESSAGE(OpenYAMM::Game::composeKeyedAppendTableRows(engineRows, {kore}, rows, error, 1), error);
+    OpenYAMM::Game::MergedReagentSettingTable table;
+    REQUIRE(table.loadFromRows(rows));
+    CHECK(table.resultItemIdForReagent(13040) == std::optional<uint32_t>(222));
+    CHECK(table.resultItemIdForReagent(200) == std::optional<uint32_t>(222));
+
+    // A row outside the world's item range is refused; without contributions the table is the engine's.
+    OpenYAMM::Game::KeyedTableContributionRows stray = kore;
+    stray.rows = {{"Reagent Id", "Item Id", "Result item id", "Notes"}, {"101", "201", "223", "Wrong"}};
+    std::vector<std::vector<std::string>> refused;
+    CHECK_FALSE(OpenYAMM::Game::composeKeyedAppendTableRows(engineRows, {stray}, refused, error, 1));
+    std::vector<std::vector<std::string>> unchanged;
+    REQUIRE(OpenYAMM::Game::composeKeyedAppendTableRows(engineRows, {}, unchanged, error, 1));
+    OpenYAMM::Game::MergedReagentSettingTable plain;
+    REQUIRE(plain.loadFromRows(unchanged));
+    CHECK(plain.entries().size() == 2);
+}
+
+TEST_CASE("a world gives a death area its own death point (Kore S-10)")
+{
+    const std::filesystem::path temporaryRoot = makeTemporaryRoot();
+    const std::filesystem::path assetRoot = temporaryRoot / "assets_dev";
+    writeTextFile(assetRoot / "worlds" / "kore" / "world.yml",
+        "id: kore\ndeathPoints:\n"
+        "  - {area: 9303, map: kr_lastleaf.odm, position: [-29952, -1280, 1024], yaw: 512}\n"
+        "  - {area: 9301, map: kr_rind.blv, position: [0, -13312, -352]}\n");
+    writeTextFile(assetRoot / "worlds" / "plain" / "world.yml", "id: plain\n");
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    REQUIRE(assetFileSystem.initialize(temporaryRoot, assetRoot, OpenYAMM::Engine::AssetScaleTier::X1, "kore"));
+    std::string error;
+    std::vector<OpenYAMM::Game::WorldManifest> worlds;
+    REQUIRE_MESSAGE(OpenYAMM::Game::loadMountedWorldManifests(assetFileSystem, worlds, error), error);
+
+    const OpenYAMM::Game::WorldManifest::DeathPoint *pLastleaf =
+        OpenYAMM::Game::findWorldDeathPoint(worlds, "kore", 9303);
+    REQUIRE(pLastleaf != nullptr);
+    CHECK_EQ(pLastleaf->mapFileName, "kr_lastleaf.odm");
+    CHECK(pLastleaf->position == std::array<int, 3>{-29952, -1280, 1024});
+    CHECK_EQ(pLastleaf->directionYawUnits, 512);
+    REQUIRE(OpenYAMM::Game::findWorldDeathPoint(worlds, "kore", 9301) != nullptr);
+    CHECK_EQ(OpenYAMM::Game::findWorldDeathPoint(worlds, "kore", 9301)->directionYawUnits, 0);
+    // Another area, another world, or no area: the continent's death maps, as before.
+    CHECK(OpenYAMM::Game::findWorldDeathPoint(worlds, "kore", 9302) == nullptr);
+    CHECK(OpenYAMM::Game::findWorldDeathPoint(worlds, "plain", 9303) == nullptr);
+    CHECK(OpenYAMM::Game::findWorldDeathPoint(worlds, "kore", 0) == nullptr);
+
+    for (const char *pBad : {"deathPoints: {area: 1}", "deathPoints:\n  - {area: 5, map: a.odm}",
+             "deathPoints:\n  - {area: 0, map: a.odm, position: [0, 0, 0]}",
+             "deathPoints:\n  - {area: 5, map: a.odm, position: [0, 0, 0]}\n"
+             "  - {area: 5, map: b.odm, position: [1, 1, 1]}"})
+    {
+        writeTextFile(assetRoot / "worlds" / "plain" / "world.yml", std::string("id: plain\n") + pBad + "\n");
+        CAPTURE(pBad);
+        CHECK_FALSE(
+            OpenYAMM::Game::loadWorldManifest(assetFileSystem, "worlds/plain/world.yml", "plain", error).has_value());
+        CHECK(error.find("deathPoints") != std::string::npos);
+    }
+}
+
+TEST_CASE("the shipped worlds give no death area a death point of its own (Kore S-10)")
+{
+    const std::filesystem::path assetRoot = std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev";
+
+    for (const char *pWorld : {"mm6", "mm7", "mm8", "mm9", "xeen", "hesper"})
+    {
+        const std::filesystem::path manifest = assetRoot / "worlds" / pWorld / "world.yml";
+
+        if (!std::filesystem::exists(manifest))
+        {
+            continue;
+        }
+
+        std::ifstream stream(manifest);
+        const std::string text((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
+        CAPTURE(pWorld);
+        CHECK(text.find("deathPoints") == std::string::npos);
+    }
+}
+
+TEST_CASE("a world may name shared common scripts that load before its own (Kore S-5)")
+{
+    const std::filesystem::path temporaryRoot = makeTemporaryRoot();
+    const std::filesystem::path assetRoot = temporaryRoot / "assets_dev";
+    writeTextFile(assetRoot / "engine" / "scripts" / "shared" / "web_guide.lua", "-- the guide\n");
+    writeTextFile(assetRoot / "worlds" / "kore" / "world.yml",
+        "id: kore\nsharedScripts: [web_guide.lua, kore/extra.lua]\n");
+    writeTextFile(assetRoot / "worlds" / "kore" / "events" / "common" / "kore_common.lua", "-- own\n");
+    writeTextFile(assetRoot / "worlds" / "plain" / "world.yml", "id: plain\n");
+    for (const char *pBad : {"[\"../escape.lua\"]", "[guide.txt]", "[\"/abs.lua\"]", "guide.lua", "[[a.lua]]"})
+    {
+        writeTextFile(assetRoot / "worlds" / "bad" / "world.yml", std::string("id: bad\nsharedScripts: ") + pBad + "\n");
+        OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+        REQUIRE(assetFileSystem.initialize(temporaryRoot, assetRoot, OpenYAMM::Engine::AssetScaleTier::X1, "mm8"));
+        std::string error;
+        CAPTURE(pBad);
+        CHECK_FALSE(
+            OpenYAMM::Game::loadWorldManifest(assetFileSystem, "worlds/bad/world.yml", "bad", error).has_value());
+        CHECK(error.find("sharedScripts") != std::string::npos);
+    }
+
+    {
+        OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+        REQUIRE(assetFileSystem.initialize(temporaryRoot, assetRoot, OpenYAMM::Engine::AssetScaleTier::X1, "kore"));
+        std::string error;
+        const std::optional<OpenYAMM::Game::WorldManifest> kore =
+            OpenYAMM::Game::loadWorldManifest(assetFileSystem, "worlds/kore/world.yml", "kore", error);
+        REQUIRE_MESSAGE(kore.has_value(), error);
+        CHECK_EQ(kore->sharedScripts, std::vector<std::string>{"web_guide.lua", "kore/extra.lua"});
+        const std::vector<std::string> shared = OpenYAMM::Game::worldSharedScriptPaths(assetFileSystem, "kore");
+        CHECK_EQ(shared, std::vector<std::string>{"scripts/shared/web_guide.lua", "scripts/shared/kore/extra.lua"});
+
+        // The shared scripts first, then the world's own; the common text holds the guide before the world's script.
+        const std::vector<std::string> candidates =
+            OpenYAMM::Game::buildLuaWorldCommonPathCandidates(assetFileSystem, "kore", shared);
+        REQUIRE(candidates.size() >= 5);
+        CHECK_EQ(candidates[0], "scripts/shared/web_guide.lua");
+        CHECK_EQ(candidates[1], "scripts/shared/kore/extra.lua");
+        CHECK_EQ(candidates[2], "worlds/kore/events/common/world_common.lua");
+        std::string resolved;
+        const std::optional<std::string> text =
+            OpenYAMM::Game::readExistingTexts(assetFileSystem, candidates, resolved);
+        REQUIRE(text.has_value());
+        CHECK(text->find("-- the guide") < text->find("-- own"));
+
+        // A world without the key names none.
+        CHECK(OpenYAMM::Game::worldSharedScriptPaths(assetFileSystem, "plain").empty());
+        CHECK(OpenYAMM::Game::worldSharedScriptPaths(assetFileSystem, "missing").empty());
+    }
+
+    std::filesystem::remove_all(temporaryRoot);
+}
+
+TEST_CASE("the shipped worlds name no shared scripts: their common script lists are unchanged (Kore S-5)")
+{
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+
+    for (const char *pWorldId : {"mm6", "mm7", "mm8", "mm9", "xeen", "hesper"})
+    {
+        if (!std::filesystem::exists(sourceRoot / "assets_dev" / "worlds" / pWorldId / "world.yml"))
+        {
+            continue;
+        }
+
+        OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+        REQUIRE(assetFileSystem.initialize(
+            sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, pWorldId));
+        CAPTURE(pWorldId);
+        const std::vector<std::string> shared = OpenYAMM::Game::worldSharedScriptPaths(assetFileSystem, pWorldId);
+        CHECK(shared.empty());
+        const std::vector<std::string> candidates =
+            OpenYAMM::Game::buildLuaWorldCommonPathCandidates(assetFileSystem, pWorldId, shared);
+        CHECK_EQ(candidates, OpenYAMM::Game::buildLuaWorldCommonPathCandidates(assetFileSystem, pWorldId));
+        REQUIRE_FALSE(candidates.empty());
+        CHECK_EQ(candidates.front(), "worlds/" + std::string(pWorldId) + "/events/common/world_common.lua");
+    }
 }

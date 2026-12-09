@@ -38,8 +38,9 @@ WORLDS = REPO / 'assets_dev' / 'worlds'
 MAW_EXTRA_HOUSES = REPO / 'assets_dev' / 'engine' / 'rulesets' / 'maw' / 'data' / 'npc_extra_houses.yml'
 OUTPUT = TABLES / 'trainer_places.txt'
 WORLD_IDS = ('mm6', 'mm7', 'mm8')
-# The canonical skills by MM8 skill id (resolveMasteryTeacherTopic's fallback range covers ids 0-38).
-SKILL_COUNT = 40
+# Skill ids a teacher topic may name: MM8's 0-38 (resolveMasteryTeacherTopic's fallback range covers them), the later
+# skills up to ArcaneMagic (49, SkillData.cpp CanonicalSkillNames).
+SKILL_COUNT = 50
 
 EVENT_START = re.compile(r'^(RegisterEvent|ReplaceMapEvent)\((\d+),', re.M)
 ACTION_LINE = re.compile(r'^\s*\[(\d+)\] = \{ kind = "([a-z_]+)"(.*)\},?$', re.M)
@@ -102,7 +103,16 @@ def teacher_houses(topics, scripted):
 
 def map_stem_of_script(path):
     stem = re.sub(r'_mmmerge$', '', path.stem)
-    return re.sub(r'_\d+$', '', stem)
+    stem = re.sub(r'_\d+$', '', stem)
+    # An overlay script (<stem>_<name>.lua, such as outd1_arcane.lua) belongs to its base map.
+    base = stem.rsplit('_', 1)[0]
+    if '_' in stem and not map_exists(stem) and map_exists(base):
+        return base
+    return stem
+
+
+def map_exists(stem):
+    return any(find_map_file(stem + suffix) is not None for suffix in ('.odm', '.blv'))
 
 
 def load_script_events():
@@ -164,6 +174,14 @@ def outdoor_event_points(map_file):
             face_events = {(f['bmodel_index'], f['face_index']): f.get('cog_triggered_number') or 0
                            for f in interactive}
             entities = scene.get('entities') or []
+        # The world's scene overlays (<stem>_<name>.scene.yml) replace faces by index, as the game applies them.
+        for overlay_path in sorted(path.parent.glob(f'{path.stem}_*.scene.yml')):
+            overlay = yaml.load(overlay_path.read_text(), Loader=yaml.CSafeLoader) or {}
+            if overlay.get('kind') != 'outdoor_scene_overlay':
+                continue
+            for face in ((overlay.get('bmodel_faces') or {}).get('interactive_faces')) or []:
+                if 'bmodel_index' in face and 'cog_triggered_number' in face:
+                    face_events[(face['bmodel_index'], face['face_index'])] = face['cog_triggered_number'] or 0
         for model in payload['bmodels']:
             vertices = model['vertices']
             for face in model['faces']:
@@ -296,7 +314,10 @@ def main():
         print(f'{OUTPUT.relative_to(REPO)} is up to date')
         return 0
 
-    OUTPUT.write_text(text)
+    # A new file renamed over the old one: assets_dev tables are often hard links into review copies.
+    temporary = OUTPUT.with_name(OUTPUT.name + '.tmp')
+    temporary.write_text(text)
+    temporary.replace(OUTPUT)
     kinds = defaultdict(int)
     for row in rows:
         kinds[row[2]] += 1

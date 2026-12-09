@@ -709,7 +709,7 @@ classes:
 # {table} stands for the table's own line. Placeholders as for spells, plus:
 #   regen_now, regen_next     Regeneration's HP per second now and with one more point (out of combat it is faster)
 #   med_now, med_next         Meditation's SP per second now and with one more point
-#   asc_damage_base, asc_damage_scaling, asc_heal_base, asc_heal_scaling, asc_mana, asc_cc_mana, asc_cast   Ascension's
+#   asc_damage_base, asc_damage_scaling, asc_heal_base, asc_heal_scaling, asc_mana, asc_cc_mana   Ascension's
 #                             percents; asc_mana_change and asc_cc_mana_change the mana ones signed and coloured
 #   cover_chance              the chance to cover an ally now
 #   mana_efficiency           damage one spell point absorbs
@@ -876,7 +876,6 @@ skills:
       Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill
       Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill
       Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}
-      Cast time: <bad>+{asc_cast} %</>
   Perception:
     normal: "{table}; traps and lava hurt 10 % less"
     expert: "{table}; traps and lava hurt 30 % less"
@@ -985,14 +984,13 @@ class_skills:
         and Wing Buffet at Expert, Master and Grandmaster.
 
         Breath damage is 20 + 2 per level (up to level {dragon_level_cap}), raised by 3, 4, 5 or 6 % per point of
-        Dragon Ability at Novice, Expert, Master or Grandmaster. Each point also makes the breath 1.5 % slower and
-        1.5 % stronger. While Dragon Ability is at least as high as Fangs, bites throw monsters back.
+        Dragon Ability at Novice, Expert, Master or Grandmaster. While Dragon Ability is at least as high as Fangs,
+        bites throw monsters back.
     Unarmed:
       description: >-
         Dragons use their fangs to deal atrocious damage to enemies. Damage is 30 + 2 per level (up to level
-        {dragon_level_cap}); the Fangs skill raises it by a percentage of mastery and skill level. Each point also
-        makes the bite 1.5 % slower and 1.5 % stronger, so fewer, heavier bites deal the same damage over time. While
-        Dragon Ability is at least as high as Fangs, each bite also throws the monster back.
+        {dragon_level_cap}); the Fangs skill raises it by a percentage of mastery and skill level. While Dragon Ability
+        is at least as high as Fangs, each bite also throws the monster back.
       normal: "Attack +2, damage +4 % per point"
       expert: "Attack +3, damage +6 % per point"
       master: "Attack +4, damage +8 % per point"
@@ -1533,12 +1531,11 @@ variants:
           +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\nHealing:
           +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\nMana cost grows
           with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell
-          <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>\nCast time: <bad>+{asc_cast} %</>"
+          <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>"
   ascension_unfocused:
     skills:
       Learning:
         append: "Current bonuses:\nSpell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> %
           per point of skill\nHealing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of
-          skill\nMana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\nCast time: <bad>+{asc_cast}
-          %</>\n\nFocused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much
+          skill\nMana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n\nFocused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much
           stronger, much costlier spells."

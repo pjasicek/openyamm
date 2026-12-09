@@ -111,8 +111,10 @@ private:
     // Draws the terrain's visible chunks into viewId; openWater also draws water cells without a seabed. A water
     // reflection draws every triangle with one material and no anti-tiling: blends and detail are lost in its ripples.
     // The main view's dynamic lights come from the light grid, a reflection's from the shared uniform list.
+    // pReflectionPlane: the reflection's clip plane (nullptr for the main view); a chunk's seabed wholly under an
+    // upward-facing plane is clipped there, so it is not drawn.
     static void submitTerrainMaterials(OutdoorGameView &view, uint16_t viewId, const ViewFrustum &frustum,
-        const bx::Vec3 &cameraPosition, bool openWater, bool sunShadows, bool reflection);
+        const bx::Vec3 &cameraPosition, bool openWater, bool sunShadows, const ReflectionPlane *pReflectionPlane);
     // Light (baked probes, as decoration models) and distance fade of the low bushes placed with the grass.
     static void updateTerrainBushes(OutdoorGameView &view, const OutdoorLightingData *pBakedLighting,
         const OutdoorWorldRuntime::AtmosphereState *pAtmosphereState, const std::array<float, 3> &camera);

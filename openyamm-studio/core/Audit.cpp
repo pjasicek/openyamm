@@ -244,6 +244,32 @@ std::vector<AuditFinding> auditWiring(const LoadedMap &map)
         }
     }
 
+    // Outdoors too (Kore W-9), and a trigger volume runs its event outputs when the party walks in.
+    if (map.outdoorScene)
+    {
+        for (const Game::OutdoorDestructible &destructible : map.outdoorScene->destructibles)
+        {
+            for (const uint16_t eventId : {destructible.destroyedEvent, destructible.damagedEvent})
+            {
+                if (eventId != 0)
+                {
+                    runByEngine.insert(eventId);
+                }
+            }
+        }
+
+        for (const Game::OutdoorTriggerVolume &volume : map.outdoorScene->triggerVolumes)
+        {
+            for (const Game::OutdoorTriggerOutput &output : volume.outputs)
+            {
+                if (output.action == Game::OutdoorTriggerAction::Event && output.eventId != 0)
+                {
+                    runByEngine.insert(output.eventId);
+                }
+            }
+        }
+    }
+
     // A cinematic's `event` cues run map events as it plays (or at once when it is skipped).
     if (map.cinematicsText)
     {

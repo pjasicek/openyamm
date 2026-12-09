@@ -50,6 +50,18 @@ enum class WeatherQuality
 bool parseWeatherQualityValue(const std::string &value, WeatherQuality &result);
 std::string weatherQualityValue(WeatherQuality quality);
 
+// Whether a map's music repeats: World as the world's world.yml music says (MM6-MM8 once, as the originals; MM9 again
+// after 10 s), Once plays it once on entering the map, Repeat plays it again and again (after the world's gap).
+enum class MapMusicMode
+{
+    World,
+    Once,
+    Repeat
+};
+
+bool parseMapMusicModeValue(const std::string &value, MapMusicMode &result);
+std::string mapMusicModeValue(MapMusicMode mode);
+
 // Size of the clustered light grid (engine/render/LightGrid.h): High 16x9x24 cells of up to 32 lights, Low 8x5x16 of
 // up to 16 (the Android default).
 enum class LightGridQuality
@@ -211,6 +223,8 @@ struct GameSettings
         int lookSpeed = 50;
         int pointerSpeed = 50;
         bool invertLookY = false;
+        // The south and east buttons trade places (A and B), for a pad that prints them the other way round.
+        bool swapAb = false;
         // Of the sticks' travel, 5..50 %.
         int deadZone = 20;
         // Whose button names the menus show: "auto" (the connected pad's), "xbox", "playstation", "nintendo".
@@ -234,6 +248,7 @@ struct GameSettings
     int soundVolume = 3;
     int musicVolume = 2;
     int voiceVolume = 3;
+    MapMusicMode mapMusic = MapMusicMode::World;
 
     TurnRateMode turnRate = TurnRateMode::Smooth;
     bool walksound = true;
@@ -253,6 +268,9 @@ struct GameSettings
     bool smartClick = false;
     ControlScheme controlScheme = ControlScheme::Modern;
     bool bloodSplats = true;
+    // Slain creatures keep their bodies until looted instead of sinking away and leaving a loot satchel (each body is
+    // a creature model or sprite to draw).
+    bool keepCorpses = false;
     bool coloredLights = true;
     // Torch Light glows firelight orange instead of the original neutral grey.
     bool warmTorchLight = false;
@@ -486,6 +504,13 @@ struct GameSettings
     bool lootPouch = true;
     // Obsidian basebar frame behind the gameplay party portraits; fullscreen overlays always draw their own strip.
     bool partyFrame = true;
+    // The HUD's size in percent of its window fit (Interface, HUD size), and the party bar's, the top bar's and the
+    // minimap's own sizes: a group without its own follows hudSize, one with it ignores hudSize. 50 to 150 each
+    // (GameplayUiRuntime::setHudScaleFactors, the layouts' scale_group).
+    int hudSize = 100;
+    std::optional<int> partyBarSize;
+    std::optional<int> topBarSize;
+    std::optional<int> minimapSize;
     // The quick item rings: the round button at each gameplay portrait opening its ring of six quick slots, and the
     // Potion Wheel key opening the active member's ring. Off by default (user, 2026-11-02): the basebar's potion and
     // scroll buttons replace them, and the Potions key opens the potion popup instead.
@@ -554,6 +579,9 @@ struct GameSettings
 
     static GameSettings createDefault();
 };
+
+inline constexpr int MinHudSize = 50;
+inline constexpr int MaxHudSize = 150;
 
 // The settings profile version the current code writes. Desktop (up to 2) and Android (up to 4) had separate
 // sequences; from 5 on, both share one.

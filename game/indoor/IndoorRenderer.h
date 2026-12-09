@@ -38,6 +38,7 @@
 #include "game/fx/EffectRenderer.h"
 #include "game/fx/MistWisps.h"
 #include "game/render/ShieldDomeRenderer.h"
+#include "game/render/SpellAreaMarkerRenderer.h"
 #include "game/tables/MapStats.h"
 #include "game/tables/MonsterTable.h"
 #include "game/events/EventRuntime.h"
@@ -664,6 +665,9 @@ private:
         uint16_t viewId,
         const GameplayContextActionState *pContextActionState);
     void renderFxSegmentProjectiles(uint16_t viewId, const float *pViewMatrix);
+    // The ground marker of a spell waiting for its point (Arcane Cage, Warding Rune), flat on the floor under the
+    // cursor or the point chosen on a touch screen.
+    void renderPendingSpellAreaMarker(GameSession &gameSession, uint16_t viewId);
     // Smoke from the decorations whose row emits it (decoration_data Flags EmitSmoke, the engine's `smoke`, sprite
     // 0) in the visible sectors, as outdoors (D-51: XD-16's trap tell). No MM6-MM9 BLV places one.
     void emitDecorationSmoke(const std::vector<uint8_t> &visibleSectorMask);
@@ -1170,6 +1174,7 @@ private:
     WorldFxRenderResources m_worldFxRenderResources;
     EffectRenderer m_effectRenderer;
     ShieldDomeRenderer m_shieldDomeRenderer;
+    SpellAreaMarkerRenderer m_spellAreaMarkerRenderer;
     Engine::ModelRenderer m_modelRenderer;
     Engine::ModelRenderLighting m_eyeModelLighting;
     bool m_hasEyeModelLighting = false;

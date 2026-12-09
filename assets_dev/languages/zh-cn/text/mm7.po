@@ -8,12 +8,17 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 # imported from terms.mm7.po
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:110
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:114
 msgid "The hatchling eats the food."
 msgstr "幼龙吃掉了食物。"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:75
+msgid "MMMerge Dragon Hatchling"
+msgstr "整合版幼龙"
+
 # imported from terms.mm7.po
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:92
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:96
 msgid "The hatchling is hungry, but you need five food to feed it."
 msgstr "幼龙饿了，但你需要五份食物才能喂它。"
 
@@ -1510,13 +1515,13 @@ msgid "Enter the Pit"
 msgstr "进入深渊"
 
 # imported from packs (base v1.21)
-#: assets_dev/worlds/mm7/world.yml:17
+#: assets_dev/worlds/mm7/world.yml:21
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr "取回振荡超载器后，远古之门已经敞开。围绕远古遗产的战争就此结束，哈蒙代尔在诸王国中昂首挺立，恩塔格瑞迎来了更光明的时代。"
 
 # imported from packs (base v1.21)
-#: assets_dev/worlds/mm7/world.yml:22
+#: assets_dev/worlds/mm7/world.yml:26
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""

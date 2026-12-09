@@ -17,6 +17,7 @@
 #include <iterator>
 #include <optional>
 #include <sstream>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -96,6 +97,9 @@ presets:
     moon_phase_offset: 0.5
   hot:
     inherits: day
+  lamp:
+    inherits: day
+    moon_phase: 0.5
   deep:
     inherits: day
     draw_sky: false
@@ -392,6 +396,36 @@ TEST_CASE("sky state cross-fades weather changes and snaps on clock jumps")
     inputs.weatherSkyName = "stormclds";
     model.snap();
     CHECK(model.update(inputs, 0.016f).moonTexture == "broken_moon");
+}
+
+TEST_CASE("a preset's moon_phase holds the moon's phase whatever the calendar says (Kore)")
+{
+    const SkyPresetLibrary library = loadTestLibrary();
+    SkyStateModel model;
+    model.setLibrary(&library);
+    SkyInputs inputs = {};
+    inputs.forcedPreset = "lamp";
+    std::set<int> calendarPhases;
+
+    for (const float day : {0.0f, 3.0f, 7.0f, 11.0f, 19.0f})
+    {
+        inputs.gameMinutes = day * 24.0f * 60.0f + 22.0f * 60.0f;
+        model.snap();
+        CHECK(model.update(inputs, 0.016f).moonPhase == doctest::Approx(0.5f));
+        calendarPhases.insert(int(skyMoonPhase(inputs.gameMinutes) * 100.0f));
+    }
+
+    // The calendar's own phase moves over those nights; a preset without the key follows it.
+    CHECK(calendarPhases.size() > 2);
+    inputs.forcedPreset = "day";
+    inputs.gameMinutes = 3.0f * 24.0f * 60.0f;
+    model.snap();
+    CHECK(model.update(inputs, 0.016f).moonPhase == doctest::Approx(skyMoonPhase(inputs.gameMinutes)));
+    SkyPresetLibrary bad;
+    std::string error;
+    CHECK_FALSE(bad.loadFromYaml(std::string(TestLibraryYaml).replace(
+        std::string(TestLibraryYaml).find("moon_phase: 0.5"), 15, "moon_phase: 2.0"), error));
+    CHECK(error.find("moon_phase") != std::string::npos);
 }
 
 TEST_CASE("sky state hazes toward fog and keeps authored fog colours")

@@ -1,0 +1,53 @@
+# The phase 2B spells through the indoor world (IndoorWorldRuntime) in 6d01.blv, the party at its entrance facing
+# south: an Expert volley of Arcane Missiles strikes a held Minotaur Battleleader 700 ahead three times; a Warding Rune
+# goes off under a Battleleader set down beside it, rooting it for 2 s; a Grandmaster Time Stop of skill 10 freezes a
+# third Battleleader for 5 s where it stands.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_indoor_2b.yml --scenario-no-color
+id: arcane.standard_indoor_2b
+title: "Arcane Standard: Arcane Missiles, Warding Rune and Time Stop work indoors"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - load_map: {map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: 672, y: 6912, z: 192, yaw_degrees: -90, pitch: 0}
+  - spawn_actor: {monster_id: 66, x: 672, y: 6212, z: 192}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 2, actor_index: last}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {homing_ends: {hit: actor, min_count: 3, max_count: 3}}
+  - assert: {actor_count: {name: Minotaur Battleleader, hurt: true, min: 1, max: 1}}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  # The rune 300 ahead; a Battleleader set down beside it.
+  - cast_spell: {member_index: 0, spell_id: 139, skill: 4, mastery: 2, target_point: [672, 6612, 192]}
+  - advance_runtime: {seconds: 1.5}
+  - spawn_actor: {monster_id: 66, x: 672, y: 6552, z: 192}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_count: {name: Minotaur Battleleader, hurt: true, min: 1, max: 1}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_root, effect_min: 1.7, effect_max: 2.0}}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  # A Battleleader 1000 ahead stands where it was set down (within 160 of the point) while time does.
+  - spawn_actor: {monster_id: 66, x: 672, y: 5912, z: 192}
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 10, mastery: 4, expect_status: succeeded}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_min: 4.95, effect_max: 5.0}}
+  - assert: {actor_count: {name: Minotaur Battleleader, near: [672, 5912, 160], min: 1, max: 1}}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {actor_count: {name: Minotaur Battleleader, near: [672, 5912, 160], min: 1, max: 1}}
+  - advance_runtime: {seconds: 2.2}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_max: 0.0}}

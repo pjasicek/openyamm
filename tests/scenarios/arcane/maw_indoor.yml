@@ -1,0 +1,44 @@
+# The phase 2A spells through the indoor world (IndoorWorldRuntime) in 6d01.blv, the party at its entrance
+# facing south: Force Wave throws back a Minotaur Battleleader 300 ahead, Arcane Mark and Silence brand it,
+# Arcane Cage takes one 1000 ahead at its target point, Spell Reaver bursts on it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_indoor.yml --scenario-no-color
+id: arcane.maw_indoor
+title: "Arcane MAW: the area, mark and cage spells work indoors"
+world: mm6
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - load_map: {map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: 672, y: 6912, z: 192, yaw_degrees: -90, pitch: 0}
+  # last-1 near, last far.
+  - spawn_actor: {monster_id: 66, x: 672, y: 6612, z: 192}
+  - spawn_actor: {monster_id: 66, x: 672, y: 5912, z: 192}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 134, skill: 10, mastery: 4}
+  - assert: {actor_count: {name: Minotaur Battleleader, hurt: true, min: 1, max: 1}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: stun, effect_min: 0.3, effect_max: 0.5}}
+  - cast_spell: {member_index: 0, spell_id: 136, skill: 10, mastery: 4, actor_index: last-1}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_mark_percent, effect_min: 25.0, effect_max: 25.0}}
+  - cast_spell: {member_index: 0, spell_id: 135, skill: 4, mastery: 2, actor_index: last-1}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_silence, effect_min: 1.0}}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [672, 5912, 192]}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_cage, effect_min: 5.95, effect_max: 6.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: paralyze, effect_min: 2.95, effect_max: 6.0}}
+  - cast_spell: {member_index: 0, spell_id: 137, skill: 10, mastery: 3, actor_index: last}
+  - assert: {turn_based: {actor_index: last, actor_effect: spell_reaver, effect_min: 595.0, effect_max: 600.0}}
+  - assert: {actor_count: {name: Minotaur Battleleader, hurt: true, min: 2, max: 2}}

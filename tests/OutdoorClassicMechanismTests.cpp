@@ -188,7 +188,7 @@ void runMechanism(OutdoorWorldRuntime &world, float seconds)
 }
 }
 
-TEST_CASE("classic outdoor scenes accept typed mechanisms but keep destructibles and triggers BModel-world only")
+TEST_CASE("classic outdoor scenes accept typed mechanisms, destructibles and trigger volumes (Kore W-9)")
 {
     std::string sceneText = readSourceText("assets_dev/worlds/mm8/maps/out01.scene.yml");
     const size_t entitiesOffset = sceneText.find("entities:\n");
@@ -248,10 +248,135 @@ TEST_CASE("classic outdoor scenes accept typed mechanisms but keep destructibles
     CHECK_EQ(mapData.mechanisms.front().mechanismId, 900042u);
     CHECK_EQ(mapData.mechanisms.front().interactionEventId, 30042u);
 
-    OutdoorSceneData triggerScene = *scene;
-    triggerScene.triggerVolumes.push_back({});
-    CHECK_FALSE(buildOutdoorMapStateFromScene(triggerScene, mapData, mapDeltaData, sceneError));
-    CHECK(sceneError.find("scene_profile bmodel_world") != std::string::npos);
+    // Kore W-9: an ordinary (classic) outdoor map may carry destructibles and trigger volumes, with the indoor
+    // contract's title, events and effect, and a trigger output that runs an event.
+    std::string koreText = sceneText;
+    koreText.insert(koreText.find("entities:\n"),
+        "destructibles:\n"
+        "  - source_object_index: 7\n"
+        "    runtime_object_id: 0\n"
+        "    source_name: thing:pane\n"
+        "    initial_hp: 20\n"
+        "    initially_damage_enabled: true\n"
+        "    destruction_sound: Events/shatterglass.wav\n"
+        "    effect: openyamm:fx/destructible/glass\n"
+        "    effect_scale: 0.5\n"
+        "    destroyed_event: 64994\n"
+        "    damaged_event: 64995\n"
+        "    title: Glass pane\n"
+        "    description: A pane of the nursery's glass.\n"
+        "    thin: true\n"
+        "    binding: {target_kind: odm_bmodel, bmodel_index: 0, bmodel_name: HutDoor}\n"
+        "trigger_volumes:\n"
+        "  - source_object_index: 8\n"
+        "    source_name: thing:gate\n"
+        "    position: {x: 0, y: 0, z: 64}\n"
+        "    half_extents: {x: 256, y: 256, z: 256}\n"
+        "    outputs:\n"
+        "      - {action: event, event: 64996}\n"
+        "      - {action: destroy, target_source_object_index: 7}\n");
+    const std::optional<OutdoorSceneData> koreScene = sceneLoader.loadFromText(koreText, sceneError);
+    REQUIRE_MESSAGE(koreScene.has_value(), sceneError.c_str());
+    REQUIRE_EQ(koreScene->destructibles.size(), 1u);
+    const OutdoorDestructible &pane = koreScene->destructibles.front();
+    CHECK(pane.title == "Glass pane");
+    CHECK(pane.description == "A pane of the nursery's glass.");
+    CHECK(pane.effect == "openyamm:fx/destructible/glass");
+    CHECK(pane.effectScale == doctest::Approx(0.5f));
+    CHECK(pane.destroyedEvent == 64994);
+    CHECK(pane.damagedEvent == 64995);
+    CHECK(pane.thin);
+    REQUIRE_EQ(koreScene->triggerVolumes.size(), 1u);
+    REQUIRE_EQ(koreScene->triggerVolumes.front().outputs.size(), 2u);
+    CHECK(koreScene->triggerVolumes.front().outputs[0].action == OutdoorTriggerAction::Event);
+    CHECK(koreScene->triggerVolumes.front().outputs[0].eventId == 64996);
+    CHECK(koreScene->triggerVolumes.front().outputs[1].action == OutdoorTriggerAction::Destroy);
+    REQUIRE_MESSAGE(buildOutdoorMapStateFromScene(*koreScene, mapData, mapDeltaData, sceneError), sceneError.c_str());
+    CHECK(mapData.sceneProfile == OutdoorSceneProfile::ClassicOdm);
+    CHECK_EQ(mapData.destructibles.size(), 1u);
+    CHECK_EQ(mapData.triggerVolumes.size(), 1u);
+
+    // An event output names its event and no target.
+    std::string badText = koreText;
+    const std::string eventOutput = "      - {action: event, event: 64996}\n";
+    badText.replace(badText.find(eventOutput), eventOutput.size(), "      - {action: event}\n");
+    CHECK_FALSE(sceneLoader.loadFromText(badText, sceneError).has_value());
+    CHECK(sceneError.find("action: event") != std::string::npos);
+}
+
+TEST_CASE("a classic outdoor map's destructible breaks with its effect, title and saved state (Kore W-9)")
+{
+    ClassicDoorFixture fixture;
+    // The door leaf as a pane of 20 hit points (its mechanism left out).
+    fixture.mapData->mechanisms.clear();
+    OutdoorDestructible pane = {};
+    pane.sourceObjectIndex = 7;
+    pane.sourceName = "thing:pane";
+    pane.bmodelIndex = 0;
+    pane.bmodelName = "TestDoor";
+    pane.initialHp = 20;
+    pane.initiallyDamageEnabled = true;
+    pane.destructionSound = "Events/shatterglass.wav";
+    pane.effect = "openyamm:fx/destructible/glass";
+    pane.effectScale = 0.5f;
+    pane.destroyedEvent = 64994;
+    pane.damagedEvent = 64995;
+    pane.title = "Glass pane";
+    pane.description = "A pane of the nursery's glass.";
+    fixture.mapData->destructibles.push_back(pane);
+    OutdoorWorldRuntime world;
+    fixture.initialize(world);
+    EventRuntimeState *pState = world.eventRuntimeState();
+    REQUIRE(pState != nullptr);
+
+    // Standing: it blocks sight and answers a right-click with its title and hit points.
+    CHECK_FALSE(world.hasClearOutdoorLineOfSight({900.0f, 0.0f, 96.0f}, {1120.0f, 0.0f, 96.0f}));
+    GameplayWorldHit hit = {};
+    hit.hasHit = true;
+    hit.kind = GameplayWorldHitKind::EventTarget;
+    GameplayEventTargetHit target = {};
+    target.targetKind = GameplayWorldEventTargetKind::Surface;
+    target.targetIndex = 0;
+    target.secondaryIndex = 1;
+    hit.eventTarget = target;
+    GameplayWorldObjectInspectState inspect = {};
+    REQUIRE(world.worldObjectInspectState(hit, inspect));
+    CHECK(inspect.title == "Glass pane");
+    CHECK(inspect.description == "A pane of the nursery's glass.");
+    CHECK(inspect.currentHp == 20);
+    CHECK(inspect.maxHp == 20);
+
+    // A blow takes hit points; a second breaks it: hidden and passable, its sound and debris at its centre.
+    CHECK(world.isPartyAttackMeleeBModelTarget(0));
+    CHECK(world.applyPartyAttackMeleeBModelDamage(0, 8));
+    REQUIRE(world.worldObjectInspectState(hit, inspect));
+    CHECK(inspect.currentHp == 12);
+    pState->pendingSounds.clear();
+    pState->worldEffectRequests.clear();
+    CHECK(world.applyPartyAttackMeleeBModelDamage(0, 50));
+    REQUIRE(world.outdoorDestructibleState(7) != nullptr);
+    CHECK(world.outdoorDestructibleState(7)->destroyed);
+    CHECK_FALSE(world.isPartyAttackMeleeBModelTarget(0));
+    CHECK_FALSE(world.worldObjectInspectState(hit, inspect));
+    CHECK(world.hasClearOutdoorLineOfSight({900.0f, 0.0f, 96.0f}, {1120.0f, 0.0f, 96.0f}));
+    REQUIRE_EQ(pState->worldEffectRequests.size(), 1u);
+    CHECK(pState->worldEffectRequests.front().id == "openyamm:fx/destructible/glass");
+    CHECK(pState->worldEffectRequests.front().position[0] == doctest::Approx(1008.0f));
+    CHECK(pState->worldEffectRequests.front().scale == doctest::Approx(0.5f));
+    REQUIRE_EQ(pState->pendingSounds.size(), 1u);
+    CHECK(pState->pendingSounds.front().soundName == "Events/shatterglass.wav");
+    CHECK_FALSE(world.destroyDestructible(7));
+
+    // A save restores it broken into a freshly loaded map.
+    const OutdoorWorldRuntime::Snapshot snapshot = world.snapshot();
+    OutdoorWorldRuntime restored;
+    fixture.initialize(restored);
+    CHECK_FALSE(restored.hasClearOutdoorLineOfSight({900.0f, 0.0f, 96.0f}, {1120.0f, 0.0f, 96.0f}));
+    restored.restoreSnapshot(snapshot);
+    REQUIRE(restored.outdoorDestructibleState(7) != nullptr);
+    CHECK(restored.outdoorDestructibleState(7)->destroyed);
+    CHECK(restored.hasClearOutdoorLineOfSight({900.0f, 0.0f, 96.0f}, {1120.0f, 0.0f, 96.0f}));
+    CHECK_FALSE(restored.isPartyAttackMeleeBModelTarget(0));
 }
 
 TEST_CASE("classic outdoor rotating door moves collision and path geometry and survives a snapshot")

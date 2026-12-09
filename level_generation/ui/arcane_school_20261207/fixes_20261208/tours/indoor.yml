@@ -1,0 +1,14 @@
+# Lane E items 3 and 4 indoors (6d01.blv, at its entrance looking south): the Arcane Cage selector, then a caged
+# Minotaur Battleleader 400 ahead. HUD off.
+output_dir: ..
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - pointer_move: [800, 720]
+  - console: projectile aim 141 10 3
+  - wait: 1.2
+  - capture: 12_cage_selector_indoor
+  - console: projectile aim 139 10 4
+  - wait: 1.2
+  - capture: 13_rune_selector_indoor

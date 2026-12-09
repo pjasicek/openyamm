@@ -27,6 +27,7 @@ awards:
 
 items:
   olympus_pass: "the Pharaoh gives it (A2's readable pass)"
+  solaris: "Solaris, the Dragon Pharaoh's medallion (D-247): he gives it with the pass."
 
 npcs:
   5453:              # The Dragon Pharaoh (DD-15 L4)
@@ -38,8 +39,8 @@ npcs:
         states:
           - when: {qbit: done}
             text: "Olympus. Soul Storage. One box. Do not open the others' doors; the gods are touchy about their storage."
-          - text: "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it."
-            do: [{give: olympus_pass}, {set: done}, {award: chosen}, {autonote: olympus}, {xp: 10000}]
+          - text: "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it. And wear my medallion: it was made when the two halves of this world were one."
+            do: [{give: olympus_pass}, {give: solaris}, {set: done}, {award: chosen}, {autonote: olympus}, {xp: 10000}]
   5607:              # Lucio, the celestial boatman
     topics:
       - n: 1

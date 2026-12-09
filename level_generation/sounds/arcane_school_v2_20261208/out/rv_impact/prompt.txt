@@ -1,0 +1,10 @@
+A magical shield of crystal energy exploding apart: a deep heavy boom, a violent crack of shattering enchanted glass, a cascade of ringing crystal shards, a resonant magical hum fading. One isolated close game sound, no music, no voice, no fire.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

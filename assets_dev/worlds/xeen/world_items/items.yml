@@ -76,3 +76,73 @@ items:
   - {icon: xeen_item_12627, model: worlds/xeen/world_items/models/item_xeen_12627.glb, length: 120.5, bounds: [-46.2, -60.2, 0, 46.2, 60.2, 11.1]}   # Frostbound Chainmail
   - {icon: xeen_item_12628, model: worlds/xeen/world_items/models/item_xeen_12628.glb, length: 48.6, bounds: [-22.7, -24.3, 0, 22.7, 24.3, 46.2]}   # Frostbound Helmet
   - {icon: xeen_item_12629, model: worlds/xeen/world_items/models/item_xeen_12629.glb, length: 57.1, bounds: [-28.6, -22.2, 0, 28.6, 22.2, 59.1]}   # Frostbound Boots
+  - {icon: xeen_item_12630, model: worlds/xeen/world_items/models/item_xeen_12630.glb, length: 120.5, bounds: [-44, -60.2, 0, 44, 60.2, 9.5]}   # Nightwatch Chainmail
+  - {icon: xeen_item_12631, model: worlds/xeen/world_items/models/item_xeen_12631.glb, length: 64.8, bounds: [-26.6, -32.4, 0, 26.6, 32.4, 37.3]}   # Nightwatch Hat
+  - {icon: xeen_item_12632, model: worlds/xeen/world_items/models/item_xeen_12632.glb, length: 56.7, bounds: [-28.4, -24.2, 0, 28.4, 24.2, 60.3]}   # Nightwatch Boots
+  - {icon: xeen_item_12633, model: worlds/xeen/world_items/models/item_xeen_12633.glb, length: 120.5, bounds: [-53.9, -60.2, 0, 53.9, 60.2, 12]}   # Amberbark Leather Armor
+  - {icon: xeen_item_12634, model: worlds/xeen/world_items/models/item_xeen_12634.glb, length: 64.8, bounds: [-32.4, -26.4, 0, 32.4, 26.4, 61]}   # Amberbark Helmet
+  - {icon: xeen_item_12635, model: worlds/xeen/world_items/models/item_xeen_12635.glb, length: 60.3, bounds: [-30.2, -29.5, 0, 30.2, 29.5, 60.3]}   # Amberbark Boots
+  - {icon: xeen_item_12636, model: worlds/xeen/world_items/models/item_xeen_12636.glb, length: 120.5, bounds: [-46, -60.2, 0, 46, 60.2, 10.5]}   # Darkstone Sentinel Chainmail
+  - {icon: xeen_item_12637, model: worlds/xeen/world_items/models/item_xeen_12637.glb, length: 42.8, bounds: [-21.4, -19.2, 0, 21.4, 19.2, 47]}   # Darkstone Sentinel Helmet
+  - {icon: xeen_item_12638, model: worlds/xeen/world_items/models/item_xeen_12638.glb, length: 62.6, bounds: [-30.4, -31.3, 0, 30.4, 31.3, 55.3]}   # Darkstone Sentinel Boots
+  - {icon: xeen_item_12639, model: worlds/xeen/world_items/models/item_xeen_12639.glb, length: 120.5, bounds: [-36.4, -60.2, 0, 36.4, 60.2, 9.3]}   # Veteran's Plate
+  - {icon: xeen_item_12640, model: worlds/xeen/world_items/models/item_xeen_12640.glb, length: 35.6, bounds: [-15.7, -17.8, 0, 15.7, 17.8, 40.3]}   # Veteran's Helmet
+  - {icon: xeen_item_12641, model: worlds/xeen/world_items/models/item_xeen_12641.glb, length: 62.1, bounds: [-31.1, -24.1, 0, 31.1, 24.1, 62.1]}   # Veteran's Boots
+  - {icon: xeen_item_12642, model: worlds/xeen/world_items/models/item_xeen_12642.glb, length: 120.5, bounds: [-52.4, -60.2, 0, 52.4, 60.2, 11.8]}   # Prismatic Quartzmail
+  - {icon: xeen_item_12643, model: worlds/xeen/world_items/models/item_xeen_12643.glb, length: 49.1, bounds: [-18.8, -24.6, 0, 18.8, 24.6, 54.5]}   # Prismatic Helmet
+  - {icon: xeen_item_12644, model: worlds/xeen/world_items/models/item_xeen_12644.glb, length: 54.5, bounds: [-27.2, -23.9, 0, 27.2, 23.9, 60.4]}   # Prismatic Boots
+  - {icon: xeen_item_12700, model: worlds/xeen/world_items/models/item_xeen_12700.glb, length: 65.7, bounds: [-17.1, -32.8, 0, 17.1, 32.8, 23.3]}   # Leatherbound Gloves
+  - {icon: xeen_item_12701, model: worlds/xeen/world_items/models/item_xeen_12701.glb, length: 63.5, bounds: [-14.5, -31.8, 0, 14.5, 31.8, 22.2]}   # Bronze Gauntlets
+  - {icon: xeen_item_12702, model: worlds/xeen/world_items/models/item_xeen_12702.glb, length: 61.6, bounds: [-19.3, -30.8, 0, 19.3, 30.8, 20.9]}   # Coralweave Gauntlets
+  - {icon: xeen_item_12703, model: worlds/xeen/world_items/models/item_xeen_12703.glb, length: 59.9, bounds: [-15.2, -30, 0, 15.2, 30, 20.9]}   # Runic Gauntlets
+  - {icon: xeen_item_12704, model: worlds/xeen/world_items/models/item_xeen_12704.glb, length: 62.1, bounds: [-18.6, -31, 0, 18.6, 31, 21.4]}   # Obsidian Gauntlets
+  - {icon: xeen_item_12710, model: worlds/xeen/world_items/models/item_xeen_12710.glb, length: 67.5, bounds: [-32.9, -33.8, 0, 32.9, 33.8, 9.9]}   # Traveler's Buckler
+  - {icon: xeen_item_12711, model: worlds/xeen/world_items/models/item_xeen_12711.glb, length: 67.5, bounds: [-17.8, -33.8, 0, 17.8, 33.8, 5.6]}   # Sandstrider Shield
+  - {icon: xeen_item_12712, model: worlds/xeen/world_items/models/item_xeen_12712.glb, length: 67.5, bounds: [-24.1, -33.8, 0, 24.1, 33.8, 6.9]}   # Fairywood Guard
+  - {icon: xeen_item_12713, model: worlds/xeen/world_items/models/item_xeen_12713.glb, length: 67.5, bounds: [-23.5, -33.8, 0, 23.5, 33.8, 7]}   # Skyhunter Buckler
+  - {icon: xeen_item_12714, model: worlds/xeen/world_items/models/item_xeen_12714.glb, length: 67.5, bounds: [-28.8, -33.8, 0, 28.8, 33.8, 8.7]}   # Obsidian Disc
+  - {icon: xeen_item_12720, model: worlds/xeen/world_items/models/item_xeen_12720.glb, length: 124.2, bounds: [-39.1, -62.1, 0, 39.1, 62.1, 11.6]}   # Watchman's Shield
+  - {icon: xeen_item_12721, model: worlds/xeen/world_items/models/item_xeen_12721.glb, length: 124.2, bounds: [-46.1, -62.1, 0, 46.1, 62.1, 13.2]}   # River Ward Shield
+  - {icon: xeen_item_12722, model: worlds/xeen/world_items/models/item_xeen_12722.glb, length: 124.2, bounds: [-39.1, -62.1, 0, 39.1, 62.1, 11.4]}   # Dwarven Bastion
+  - {icon: xeen_item_12723, model: worlds/xeen/world_items/models/item_xeen_12723.glb, length: 124.2, bounds: [-29.4, -62.1, 0, 29.4, 62.1, 8.7]}   # Kalindran Tower Shield
+  - {icon: xeen_item_12724, model: worlds/xeen/world_items/models/item_xeen_12724.glb, length: 124.2, bounds: [-41.1, -62.1, 0, 41.1, 62.1, 10.9]}   # Dragonguard Aegis
+  - {icon: xeen_item_12730, model: worlds/xeen/world_items/models/item_xeen_12730.glb, length: 79.2, bounds: [-39.6, -30.8, 0, 39.6, 30.8, 39.3]}   # Wayfarer's Cape
+  - {icon: xeen_item_12731, model: worlds/xeen/world_items/models/item_xeen_12731.glb, length: 79.2, bounds: [-39.6, -27.9, 0, 39.6, 27.9, 37.6]}   # Sandstrider's Wrap
+  - {icon: xeen_item_12732, model: worlds/xeen/world_items/models/item_xeen_12732.glb, length: 62.6, bounds: [-31.3, -22.3, 0, 31.3, 22.3, 34.4]}   # Ferryman's Cape
+  - {icon: xeen_item_12733, model: worlds/xeen/world_items/models/item_xeen_12733.glb, length: 79.2, bounds: [-39.6, -22.3, 0, 39.6, 22.3, 38.5]}   # Fairywood Veil
+  - {icon: xeen_item_12734, model: worlds/xeen/world_items/models/item_xeen_12734.glb, length: 78.8, bounds: [-39.4, -17.1, 0, 39.4, 17.1, 39.8]}   # Frostbound Mantle
+  - {icon: xeen_item_12735, model: worlds/xeen/world_items/models/item_xeen_12735.glb, length: 78.8, bounds: [-39.4, -39.4, 0, 39.4, 39.4, 43.7]}   # Ashen Mantle
+  - {icon: xeen_item_12740, model: worlds/xeen/world_items/models/item_xeen_12740.glb, length: 66.2, bounds: [-33.1, -30.6, 0, 33.1, 30.6, 28.7]}   # Wanderer's Belt
+  - {icon: xeen_item_12741, model: worlds/xeen/world_items/models/item_xeen_12741.glb, length: 67.5, bounds: [-33, -33.8, 0, 33, 33.8, 28.7]}   # Scout's Belt
+  - {icon: xeen_item_12742, model: worlds/xeen/world_items/models/item_xeen_12742.glb, length: 56.7, bounds: [-26.6, -28.4, 0, 26.6, 28.4, 26.2]}   # Ironbound Girdle
+  - {icon: xeen_item_12743, model: worlds/xeen/world_items/models/item_xeen_12743.glb, length: 49.1, bounds: [-24.6, -21.5, 0, 24.6, 21.5, 31.8]}   # Runekeeper's Sash
+  - {icon: xeen_item_12750, model: worlds/xeen/world_items/models/item_xeen_12750.glb, length: 28.8, bounds: [-14.4, -14.4, 0, 14.4, 14.4, 7.7]}   # Vertigo Copper Band
+  - {icon: xeen_item_12751, model: worlds/xeen/world_items/models/item_xeen_12751.glb, length: 28.8, bounds: [-12, -14.4, 0, 12, 14.4, 20.2]}   # Rivercity Pearl Ring
+  - {icon: xeen_item_12752, model: worlds/xeen/world_items/models/item_xeen_12752.glb, length: 28.8, bounds: [-13.5, -14.4, 0, 13.5, 14.4, 20.8]}   # Sandcaster Jeweled Ring
+  - {icon: xeen_item_12753, model: worlds/xeen/world_items/models/item_xeen_12753.glb, length: 28.8, bounds: [-13.1, -14.4, 0, 13.1, 14.4, 22.3]}   # Kalindran Royal Signet
+  - {icon: xeen_item_12760, model: worlds/xeen/world_items/models/item_xeen_12760.glb, length: 39.6, bounds: [-15.2, -19.8, 0, 15.2, 19.8, 3.7]}   # Shangri-La Charm
+  - {icon: xeen_item_12761, model: worlds/xeen/world_items/models/item_xeen_12761.glb, length: 39.6, bounds: [-13.3, -19.8, 0, 13.3, 19.8, 2.8]}   # Fairywood Pendant
+  - {icon: xeen_item_12762, model: worlds/xeen/world_items/models/item_xeen_12762.glb, length: 39.6, bounds: [-14, -19.8, 0, 14, 19.8, 3]}   # Necropolis Onyx Amulet
+  - {icon: xeen_item_12763, model: worlds/xeen/world_items/models/item_xeen_12763.glb, length: 39.6, bounds: [-16.5, -19.8, 0, 16.5, 19.8, 3.3]}   # Pyramid Sun Medallion
+  - {icon: xeen_item_12770, model: worlds/xeen/world_items/models/item_xeen_12770.glb, length: 116.1, bounds: [-8.3, -58, 0, 8.3, 58, 8.6]}   # Wakazashi
+  - {icon: xeen_item_12771, model: worlds/xeen/world_items/models/item_xeen_12771.glb, length: 116.1, bounds: [-8.8, -58, 0, 8.8, 58, 8.6]}   # Honed Wakazashi
+  - {icon: xeen_item_12772, model: worlds/xeen/world_items/models/item_xeen_12772.glb, length: 116.1, bounds: [-11.5, -58, 0, 11.5, 58, 10.3]}   # Veteran Wakazashi
+  - {icon: xeen_item_12773, model: worlds/xeen/world_items/models/item_xeen_12773.glb, length: 116.1, bounds: [-9.7, -58, 0, 9.7, 58, 9.4]}   # Master Wakazashi
+  - {icon: xeen_item_12780, model: worlds/xeen/world_items/models/item_xeen_12780.glb, length: 89.5, bounds: [-24.5, -44.8, 0, 24.5, 44.8, 12]}   # Nunchakas
+  - {icon: xeen_item_12781, model: worlds/xeen/world_items/models/item_xeen_12781.glb, length: 112.5, bounds: [-28.6, -56.2, 0, 28.6, 56.2, 16.1]}   # Reinforced Nunchakas
+  - {icon: xeen_item_12782, model: worlds/xeen/world_items/models/item_xeen_12782.glb, length: 108.0, bounds: [-27.6, -54, 0, 27.6, 54, 15.6]}   # War Nunchakas
+  - {icon: xeen_item_12783, model: worlds/xeen/world_items/models/item_xeen_12783.glb, length: 93.6, bounds: [-22.5, -46.8, 0, 22.5, 46.8, 12.9]}   # Master Nunchakas
+  - {icon: xeen_item_12800, model: worlds/xeen/world_items/models/item_xeen_12800.glb, length: 39.6, bounds: [-18.7, -19.8, 0, 18.7, 19.8, 3.5]}   # Solaris
+  - {icon: xeen_item_12801, model: worlds/xeen/world_items/models/item_xeen_12801.glb, length: 67.5, bounds: [-33.7, -33.8, 0, 33.7, 33.8, 31.4]}   # Equinox
+  - {icon: xeen_item_12802, model: worlds/xeen/world_items/models/item_xeen_12802.glb, length: 79.2, bounds: [-39.6, -37.6, 0, 39.6, 37.6, 42.9]}   # Glamour
+  - {icon: xeen_item_12803, model: worlds/xeen/world_items/models/item_xeen_12803.glb, length: 79.2, bounds: [-23.1, -39.6, 0, 23.1, 39.6, 31.6]}   # Hexweave
+  - {icon: xeen_item_12804, model: worlds/xeen/world_items/models/item_xeen_12804.glb, length: 67.0, bounds: [-20.3, -33.5, 0, 20.3, 33.5, 22.5]}   # Kensei
+  - {icon: xeen_item_12805, model: worlds/xeen/world_items/models/item_xeen_12805.glb, length: 56.7, bounds: [-14.6, -28.4, 0, 14.6, 28.4, 19.9]}   # Monolith
+  - {icon: xeen_item_12806, model: worlds/xeen/world_items/models/item_xeen_12806.glb, length: 124.2, bounds: [-45.3, -62.1, 0, 45.3, 62.1, 12.8]}   # Sentinel
+  - {icon: xeen_item_12807, model: worlds/xeen/world_items/models/item_xeen_12807.glb, length: 113.0, bounds: [-46.1, -56.5, 0, 46.1, 56.5, 12]}   # Overlord
+  - {icon: xeen_item_12808, model: worlds/xeen/world_items/models/item_xeen_12808.glb, length: 58.1, bounds: [-19.3, -29, 0, 19.3, 29, 8.1]}   # Harmony
+  - {icon: xeen_item_12809, model: worlds/xeen/world_items/models/item_xeen_12809.glb, length: 116.1, bounds: [-13.5, -58, 0, 13.5, 58, 10.7]}   # Whisper
+  - {icon: xeen_item_12810, model: worlds/xeen/world_items/models/item_xeen_12810.glb, length: 116.1, bounds: [-11, -58, 0, 11, 58, 9.4]}   # Malice
+  - {icon: xeen_item_12811, model: worlds/xeen/world_items/models/item_xeen_12811.glb, length: 28.8, bounds: [-12.2, -14.4, 0, 12.2, 14.4, 17.6]}   # Aether
+  - {icon: xeen_item_12812, model: worlds/xeen/world_items/models/item_xeen_12812.glb, length: 28.8, bounds: [-13.8, -14.4, 0, 13.8, 14.4, 16.9]}   # Panacea
+  - {icon: xeen_item_12813, model: worlds/xeen/world_items/models/item_xeen_12813.glb, length: 28.4, bounds: [-11.4, -14.2, 0, 11.4, 14.2, 15.7]}   # Marrow

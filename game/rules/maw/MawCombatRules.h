@@ -316,6 +316,11 @@ std::optional<std::string> mawStrongestSchoolSpell(
 // Elementalist's stacks), or nothing for a spell MAW leaves to the engine.
 std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Character &caster, const SpellEntry &spell);
 
+// The share of MAW's damage, healing and mana a cast gives and costs, which MAW would slow with Ascension instead
+// (mawAscensionCastShare): damage and heal spells, not the Death Knight's or Assassin's weapon casts, Flame Blast,
+// Austerity's Mass Distortion (it slows by level) or an aura (Immolation burns per tick). 1 for every other spell.
+double mawCasterAscensionShare(const MawRules &rules, const Character &caster, uint32_t spellId);
+
 // A party member's weapon delay under MAW (COMBAT_SPEC §4.1-4.2) from the weapons held, the weapon, Armsmaster and
 // Unarmed skills, Speed, the class terms (an Assassin's Subtlety stacks too), swiftness, Haste and armour impairment.
 MawAttackDelay mawCharacterAttackDelay(

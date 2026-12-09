@@ -167,7 +167,7 @@ const std::vector<JournalQuestEntry> &JournalQuestTable::entries() const
     return m_entries;
 }
 
-bool JournalQuestTable::hasQuestText(uint32_t qbitId) const
+const JournalQuestEntry *JournalQuestTable::find(uint32_t qbitId) const
 {
     const std::vector<JournalQuestEntry>::const_iterator iterator = std::lower_bound(
         m_entries.begin(),
@@ -178,7 +178,13 @@ bool JournalQuestTable::hasQuestText(uint32_t qbitId) const
             return entry.qbitId < value;
         });
 
-    return iterator != m_entries.end() && iterator->qbitId == qbitId && !iterator->text.empty();
+    return iterator != m_entries.end() && iterator->qbitId == qbitId ? &*iterator : nullptr;
+}
+
+bool JournalQuestTable::hasQuestText(uint32_t qbitId) const
+{
+    const JournalQuestEntry *pEntry = find(qbitId);
+    return pEntry != nullptr && !pEntry->text.empty();
 }
 
 bool JournalQuestTable::isVisible(const JournalQuestEntry &entry, const Party &party) const

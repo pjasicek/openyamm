@@ -398,46 +398,61 @@ std::string resolveGenericNpcName(const std::string &actorName, uint32_t actorGr
     }
 }
 
-std::optional<uint32_t> firstMapAreaNewsId(
-    const MapStatsEntry *pCurrentMap,
-    const MergedNewsTopicTable *pNewsAreaTopicTable)
+// One of the owner's news rows, chosen by the actor so that each actor keeps its line and actors differ, as MMerge's
+// NPCNewsTopics.lua picks a random row for each NPC (issue #98: every actor said the first row, Sweet Water).
+std::optional<uint32_t> actorNewsIdForOwner(
+    const MergedNewsTopicTable *pNewsTopicTable,
+    uint32_t ownerId,
+    const std::string &actorKey)
 {
-    if (pCurrentMap == nullptr || pNewsAreaTopicTable == nullptr)
+    if (pNewsTopicTable == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    std::vector<uint32_t> newsIds;
+
+    for (const MergedNewsTopicEntry &entry : pNewsTopicTable->entries())
+    {
+        if (entry.ownerId == ownerId && entry.newsTextId != 0)
+        {
+            newsIds.push_back(entry.newsTextId);
+        }
+    }
+
+    if (newsIds.empty())
+    {
+        return std::nullopt;
+    }
+
+    return newsIds[fnv1a64(actorKey + "#news") % newsIds.size()];
+}
+
+std::optional<uint32_t> mapAreaNewsId(
+    const MapStatsEntry *pCurrentMap,
+    const MergedNewsTopicTable *pNewsAreaTopicTable,
+    const std::string &actorKey)
+{
+    if (pCurrentMap == nullptr)
     {
         return std::nullopt;
     }
 
     const uint32_t mapId = static_cast<uint32_t>(std::max(pCurrentMap->id, 0));
-
-    for (const MergedNewsTopicEntry &entry : pNewsAreaTopicTable->entries())
-    {
-        if (entry.ownerId == mapId && entry.newsTextId != 0)
-        {
-            return entry.newsTextId;
-        }
-    }
-
-    return std::nullopt;
+    return actorNewsIdForOwner(pNewsAreaTopicTable, mapId, actorKey);
 }
 
-std::optional<uint32_t> firstContinentNewsId(
+std::optional<uint32_t> continentNewsId(
     const MapStatsEntry *pCurrentMap,
-    const MergedNewsTopicTable *pNewsContinentTopicTable)
+    const MergedNewsTopicTable *pNewsContinentTopicTable,
+    const std::string &actorKey)
 {
-    if (pCurrentMap == nullptr || pNewsContinentTopicTable == nullptr || pCurrentMap->mergedContinentId == 0)
+    if (pCurrentMap == nullptr || pCurrentMap->mergedContinentId == 0)
     {
         return std::nullopt;
     }
 
-    for (const MergedNewsTopicEntry &entry : pNewsContinentTopicTable->entries())
-    {
-        if (entry.ownerId == pCurrentMap->mergedContinentId && entry.newsTextId != 0)
-        {
-            return entry.newsTextId;
-        }
-    }
-
-    return std::nullopt;
+    return actorNewsIdForOwner(pNewsContinentTopicTable, pCurrentMap->mergedContinentId, actorKey);
 }
 }
 
@@ -543,14 +558,16 @@ std::optional<GenericActorDialogResolution> resolveGenericActorDialog(
         newsId = 0;
     }
 
+    const std::string actorKey = generatedActorKey(mapFileName, actorGroup, actorName, actorIndex);
+
     if (newsId == 0)
     {
-        newsId = firstMapAreaNewsId(pCurrentMap, pNewsAreaTopicTable).value_or(0);
+        newsId = mapAreaNewsId(pCurrentMap, pNewsAreaTopicTable, actorKey).value_or(0);
     }
 
     if (newsId == 0)
     {
-        newsId = firstContinentNewsId(pCurrentMap, pNewsContinentTopicTable).value_or(0);
+        newsId = continentNewsId(pCurrentMap, pNewsContinentTopicTable, actorKey).value_or(0);
     }
 
     if (newsId == 0 || !npcDialogTable.getNewsDialogText(newsId))
@@ -561,11 +578,7 @@ std::optional<GenericActorDialogResolution> resolveGenericActorDialog(
     GenericActorDialogResolution resolution = {};
     resolution.npcId = genericNpcId;
     resolution.newsId = newsId;
-    resolution.portraitPictureId = resolveActorPortraitId(
-        pMonsterPortraitTable,
-        actorName,
-        generatedActorKey(mapFileName, actorGroup, actorName, actorIndex),
-        actorMonsterId);
+    resolution.portraitPictureId = resolveActorPortraitId(pMonsterPortraitTable, actorName, actorKey, actorMonsterId);
     return resolution;
 }
 

@@ -1,6 +1,8 @@
 #include "game/events/EventDialogContent.h"
 #include "game/fx/TalkPortraitFrame.h"
 #include "game/gameplay/Mm9DialogueSpeaker.h"
+#include "game/party/Party.h"
+#include "game/tables/MergedBaseTables.h"
 
 #include <doctest/doctest.h>
 
@@ -91,4 +93,27 @@ TEST_CASE("mm9 dialogue speaker: the talking prop whose click opened the talk")
     CHECK_FALSE(findMm9DialogueSpeakerDecoration(standard, state));
     dialog.isActive = false;
     CHECK_FALSE(findMm9DialogueSpeakerDecoration(dialog, state));
+}
+
+TEST_CASE("npc greetings address the active character by sex: %09 his or her, %10 Lord or Lady")
+{
+    Character member = {};
+    member.name = "Zoltan";
+    member.className = "Knight";
+    PartySeed seed;
+    seed.members.push_back(member);
+    Party party = {};
+    party.seed(seed);
+
+    NpcEntry npc;
+    npc.name = "Corwin";
+    const MergedNpcProfessionEntry profession;
+    const std::string text = "My %10, %02 has lost %09 way. %10 %02!";
+
+    CHECK(formatNpcProfessionText(text, npc, profession, &party, 0, std::nullopt, 0.0f)
+        == "My Lord, Zoltan has lost his way. Lord Zoltan!");
+
+    party.member(0)->sexId = 1;
+    CHECK(formatNpcProfessionText(text, npc, profession, &party, 0, std::nullopt, 0.0f)
+        == "My Lady, Zoltan has lost her way. Lady Zoltan!");
 }

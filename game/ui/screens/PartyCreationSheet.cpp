@@ -109,7 +109,7 @@ const std::vector<CreationSkillGroup> &creationSkillGroups()
          {"Shield", "LeatherArmor", "ChainArmor", "PlateArmor", "Dodging", "Cover", "Retaliation", "ManaShield"}},
         {std::string(Engine::trNoop("Magic")),
          {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic",
-          "DarkMagic"}},
+          "DarkMagic", "ArcaneMagic"}},
         {std::string(Engine::trNoop("Racial")), {"DarkElfAbility", "VampireAbility", "DragonAbility"}},
         {std::string(Engine::trNoop("Misc")),
          {"IdentifyItem", "Merchant", "RepairItem", "Bodybuilding", "Meditation", "Perception", "Regeneration",

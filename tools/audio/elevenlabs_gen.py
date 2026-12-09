@@ -71,6 +71,7 @@ class Workspace:
             raise SystemExit('jobs file schema must be openyamm.elevenlabs.jobs.v1')
         self.budget = int(data['budget'])
         self.allow_music = bool(data.get('music', False))
+        self.title = str(data.get('title', 'Hesper audio'))       # the review page's heading
         self.kind_budgets = {kind: int(value) for kind, value in (data.get('kind_budgets') or {}).items()}
         self.defaults = data.get('defaults', {})
         self.formats = list(self.defaults.get('formats', ['wav_48000', 'mp3_44100_192', 'mp3_44100_128']))
@@ -1275,8 +1276,8 @@ def cmd_review(ws):
                         + '</section>')
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>Hesper Audio Review</title><style>{REVIEW_STYLE}</style></head><body><main>'
-            '<h1>Hesper audio, batch review</h1>'
+            f'<title>{html.escape(ws.title)}: review</title><style>{REVIEW_STYLE}</style></head><body><main>'
+            f'<h1>{html.escape(ws.title)}, batch review</h1>'
             f'<p class="lede">Generated with ElevenLabs sound effects, music and speech. The outlined variant is the '
             f'one installed (the automatic pick by an objective score: clipping, silence, length, loop evenness; for '
             f'the heavy shots also loudness and low end; the voice lines are picked by hand, the reason under each). '

@@ -64,7 +64,9 @@ public:
         Dark,
         DarkElf,
         Vampire,
-        Dragon
+        Dragon,
+        // Appended: a save stores the open page as this enum's index (Character::spellbookSchool).
+        Arcane
     };
 
     enum class ItemInspectSourceType
@@ -806,9 +808,9 @@ public:
         bool lloydRecallMode = false;
         // The Town Portal map shown (a `town_portal_switch.txt` group); empty: the current map's continent.
         std::string townPortalContinent;
-        // The Web of Worlds chart's selection: a planet (web_of_worlds table index) or one of its signals, and the
-        // beacon Travel goes to (none: the planet's first lit one).
-        size_t webPlanet = 0;
+        // The Web of Worlds chart's selection: a planet (web_of_worlds table index; none: the party's planet, else
+        // the last chosen) or one of its signals, and the beacon Travel goes to (none: the planet's first lit one).
+        std::optional<size_t> webPlanet;
         WebOfWorldsProgressReading webProgress;
         std::optional<size_t> webSignal;
         std::optional<size_t> webBeacon;

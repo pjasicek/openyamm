@@ -2,8 +2,10 @@
 
 #include "engine/AssetFileSystem.h"
 #include "game/data/GameDataLoader.h"
+#include "game/gameplay/ActorBehaviorCatalog.h"
 #include "game/gameplay/GameplayActorService.h"
 #include "game/gameplay/GameplayCombatController.h"
+#include "game/gameplay/GameplayMonsterSpawn.h"
 #include "game/gameplay/GameplayProjectileService.h"
 #include "game/indoor/IndoorGeometryUtils.h"
 #include "game/outdoor/OutdoorGeometryUtils.h"
@@ -11,9 +13,12 @@
 #include "game/party/SpellIds.h"
 #include "game/scene/IndoorSceneRuntime.h"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <limits>
 #include <optional>
 #include <set>
@@ -581,6 +586,48 @@ TEST_CASE("an indoor charge dashes along the floor onto the party and hits it")
     CHECK(events[0].damage >= 1);
 }
 
+TEST_CASE("a charger's script hears its hit and its miss: onChargeEnd runs at the next step (Kore E-3)")
+{
+    IndoorChargeFixture fixture;
+    REQUIRE(fixture.start(712.0f, 6700.0f));
+    ActorBehaviorCatalog catalog;
+    catalog.setLibrary("engine/behaviors/behavior.lua", [] {
+        std::ifstream stream(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/behaviors/behavior.lua");
+        return std::string((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
+    }());
+    catalog.addBehavior("test/charger", "test/charger.lua", R"(
+        return Behavior.define{
+            onChargeEnd = function(self, s, hit)
+                local x, y = self:position()
+                self:say((hit and "hit" or "miss") .. " at " .. math.floor(y))
+            end,
+        }
+    )");
+    catalog.setMonsterDefault(fixture.monsterId, "test/charger");
+    IndoorWorldRuntime &world = fixture.scene->worldRuntime();
+    world.bindActorBehaviorCatalog(&catalog);
+    fixture.run(0.1f);
+    const float startY = world.mapActorAiState(0)->preciseY;
+    REQUIRE(world.chargeActor(0));
+    fixture.run(1.7f);
+    REQUIRE(world.chargeCounts());
+    CHECK(world.chargeCounts()->hits == 1);
+    const std::vector<std::string> &messages = fixture.scene->eventRuntimeState()->statusMessages;
+    const auto said = [&messages](const std::string &prefix)
+    {
+        return std::count_if(messages.begin(), messages.end(),
+            [&prefix](const std::string &message) { return message.rfind(prefix, 0) == 0; });
+    };
+    // Once, where it stopped against the party (300 and more along its dash from where it stood).
+    REQUIRE(said("hit at ") == 1);
+    CHECK(said("miss") == 0);
+    const auto line = std::find_if(messages.begin(), messages.end(),
+        [](const std::string &message) { return message.rfind("hit at ", 0) == 0; });
+    const float stoppedY = std::stof(line->substr(7));
+    CHECK(stoppedY < startY - 300.0f);
+    CHECK(stoppedY > 6700.0f);
+}
+
 TEST_CASE("a monster's melee blow lands on a party that steps back during the swing")
 {
     // An aggressive walker with only a melee blow (no missiles, no spells), the party 200 south of it.
@@ -867,4 +914,236 @@ TEST_CASE("scripted and MAW pushes leave an anchored actor fixed indoors and out
             checkPush(world, actorIndex, anchored);
         }
     }
+}
+
+TEST_CASE("missile_spawn brings a monster where an attack's missile strikes, up to max_alive, outdoors (Kore E-1)")
+{
+    OutdoorFixture fixture;
+    REQUIRE(fixture.load("mm6", "oute3.odm"));
+    const int16_t monsterId = rangedMonsterId(fixture.monsters, false);
+    REQUIRE(monsterId != 0);
+    MonsterModifierSet sower = {};
+    sower.monsterId = monsterId;
+    sower.missileSpawn = MissileSpawnModifier{monsterId, 0, 2};
+    fixture.monsters.modifiers().set(sower);
+    fixture.start();
+    OutdoorWorldRuntime &world = *fixture.world;
+
+    // A sower on open ground beside the party's spot, its target 600 to the east.
+    const float x = -9728.0f;
+    const float y = -11319.0f;
+    GameplayMonsterSpawnRequest place = {};
+    place.monsterId = monsterId;
+    place.x = x;
+    place.y = y;
+    place.z = fixture.ground(x, y);
+    place.radius = 0.0f;
+    place.hostile = false;
+    const std::vector<size_t> placed = world.spawnMonsters(place);
+    REQUIRE(placed.size() == 1);
+    const size_t sowerIndex = placed.front();
+    const size_t before = world.mapActorCount();
+    const GameplayWorldPoint target = {x + 600.0f, y, fixture.ground(x + 600.0f, y)};
+
+    const auto shoot = [&]()
+    {
+        REQUIRE(world.debugFireActorProjectile(sowerIndex, GameplayActorAttackAbility::Attack1, target));
+
+        const auto flying = [&fixture]()
+        {
+            return std::any_of(fixture.projectiles.projectiles().begin(), fixture.projectiles.projectiles().end(),
+                [](const GameplayProjectileService::ProjectileState &projectile) { return !projectile.isExpired; });
+        };
+
+        for (int step = 0; step < 4 * 128 && flying(); ++step)
+        {
+            world.updateMapActors(Step, x, y - 2000.0f, fixture.ground(x, y - 2000.0f));
+        }
+    };
+
+    shoot();
+    REQUIRE(world.mapActorCount() == before + 1);
+    const OutdoorWorldRuntime::MapActorState &sprout = *world.mapActorState(before);
+    CHECK(sprout.monsterId == monsterId);
+    CHECK(sprout.mm9World.podOwnerActorIndex == sowerIndex);
+    // Where the missile came down, short of the sower.
+    CHECK(std::hypot(sprout.preciseX - x, sprout.preciseY - y) > 100.0f);
+    CHECK(world.launchedActorsAlive(sowerIndex) == 1);
+
+    // max_alive 2: the second shot brings one more, the third none.
+    shoot();
+    CHECK(world.mapActorCount() == before + 2);
+    shoot();
+    CHECK(world.mapActorCount() == before + 2);
+}
+
+TEST_CASE("missile_spawn brings a monster where an attack's missile strikes, indoors (Kore E-1)")
+{
+    OpenYAMM::Engine::AssetFileSystem assets;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, "mm6"));
+    GameDataLoader data;
+    REQUIRE(data.loadForHeadlessGameplay(assets));
+    REQUIRE(data.loadMapByFileNameForHeadlessGameplay(assets, "hive.blv"));
+    const MapAssetInfo &loaded = *data.getSelectedMap();
+    REQUIRE(loaded.indoorMapData);
+    IndoorMapData map = *loaded.indoorMapData;
+    map.spawns.clear();
+    std::optional<MapDeltaData> delta = loaded.indoorMapDeltaData;
+    REQUIRE(delta);
+    delta->actors.clear();
+
+    MonsterTable monsters = data.getMonsterTable();
+    const int16_t monsterId = rangedMonsterId(monsters, false);
+    REQUIRE(monsterId != 0);
+    MonsterModifierSet sower = {};
+    sower.monsterId = monsterId;
+    sower.missileSpawn = MissileSpawnModifier{monsterId, 0, 1};
+    monsters.modifiers().set(sower);
+    const MonsterTable::MonsterStatsEntry *pStats = monsters.findStatsById(monsterId);
+    REQUIRE(pStats != nullptr);
+
+    // On the floor of the Hive where the blink test stands its walker; not hostile, so it waits.
+    MapDeltaActor walker = {};
+    walker.monsterId = walker.monsterInfoId = monsterId;
+    walker.hp = int16_t(std::min(pStats->hitPoints, 30000));
+    walker.x = 712;
+    walker.y = 7147;
+    walker.z = 0;
+    walker.radius = 40;
+    walker.height = 160;
+    walker.hostilityType = 0;
+    delta->actors.push_back(walker);
+
+    Party party;
+    party.setItemTable(&data.getItemTable());
+    GameplayActorService actorService;
+    actorService.bindTables(&monsters, &data.getSpellTable());
+    GameplayProjectileService projectiles;
+    IndoorSceneRuntime scene(loaded.map.fileName, loaded.map, map, monsters, data.getMonsterProjectileTable(),
+        data.getObjectTable(), data.getSpellTable(), data.getItemTable(), data.getChestTable(), party, delta,
+        loaded.eventRuntimeState, loaded.localEventProgram, std::nullopt, &actorService, &projectiles);
+    scene.partyRuntime().teleportPartyPosition(712.0f, 5200.0f, 0);
+    scene.advanceSimulation(1000.0f / 128);
+    IndoorWorldRuntime &world = scene.worldRuntime();
+    REQUIRE(world.mapActorCount() == 1);
+
+    const auto shoot = [&]()
+    {
+        REQUIRE(world.debugFireActorProjectile(0, GameplayActorAttackAbility::Attack1, {712.0f, 6500.0f, 40.0f}));
+
+        // Missiles move in the world's update, as the game loop runs it (advanceSimulation runs doors and timers).
+        for (int step = 0; step < 4 * 128; ++step)
+        {
+            scene.advanceSimulation(1000.0f / 128);
+            world.updateWorld(1.0f / 128);
+        }
+    };
+
+    shoot();
+    REQUIRE(world.mapActorCount() == 2);
+    const MapDeltaActor &sprout = scene.mapDeltaData()->actors[1];
+    CHECK(world.mapActorAiState(1)->monsterId == monsterId);
+    CHECK(world.mapActorAiState(1)->mm9World.podOwnerActorIndex == 0);
+    CHECK(world.launchedActorsAlive(0) == 1);
+    // Where the missile came down on the floor between the sower and its target, short of the sower.
+    CHECK(sprout.y < 7147 - 100);
+    CHECK(sprout.y > 5200);
+    // max_alive 1: the next shot brings none.
+    shoot();
+    CHECK(world.mapActorCount() == 2);
+}
+
+TEST_CASE("outdoors evt.KillMapActor kills a living actor, and a peaceful summon does not attack on sight")
+{
+    OutdoorFixture fixture;
+    REQUIRE(fixture.load("mm6", "oute3.odm"));
+    fixture.start();
+    OutdoorWorldRuntime &world = *fixture.world;
+    const int16_t monsterId = rangedMonsterId(fixture.monsters, false);
+    REQUIRE(monsterId != 0);
+    const float x = -9728.0f;
+    const float y = -11319.0f;
+
+    // evt.KillMapActor (lane C: outdoors it returned false and the actor lived).
+    GameplayMonsterSpawnRequest place = {};
+    place.monsterId = monsterId;
+    place.x = x;
+    place.y = y;
+    place.z = fixture.ground(x, y);
+    place.radius = 0.0f;
+    place.hostile = false;
+    const std::vector<size_t> victim = world.spawnMonsters(place);
+    REQUIRE(victim.size() == 1);
+    CHECK(world.killMapActor(victim.front()));
+    for (int step = 0; step < 3 * 128; ++step)
+    {
+        world.updateMapActors(Step, x, y - 3000.0f, fixture.ground(x, y - 3000.0f));
+    }
+    CHECK(world.mapActorState(victim.front())->isDead);
+    CHECK_FALSE(world.mapActorState(victim.front())->killedByParty);
+    CHECK_FALSE(world.killMapActor(victim.front()));
+    CHECK_FALSE(world.killMapActor(world.mapActorCount() + 5));
+
+    // peaceful: an aggressive row next to the party stays friendly for seconds (lane C: a Frost Weaver summoned with
+    // hostile = false paralysed the party).
+    GameplayMonsterSpawnRequest calm = place;
+    calm.x = x + 400.0f;
+    calm.z = fixture.ground(calm.x, y);
+    calm.peaceful = true;
+    const std::vector<size_t> peaceful = world.spawnMonsters(calm);
+    REQUIRE(peaceful.size() == 1);
+    for (int step = 0; step < 5 * 128; ++step)
+    {
+        world.updateMapActors(Step, x, y, fixture.ground(x, y));
+    }
+    CHECK_FALSE(world.mapActorState(peaceful.front())->hostileToParty);
+    CHECK(world.mapActorState(peaceful.front())->hostilityType == 0);
+}
+
+TEST_CASE("outdoors evt.SetMapActorHp sets a living actor's hit points within 1 and its maximum (Kore's Misters)")
+{
+    OutdoorFixture fixture;
+    REQUIRE(fixture.load("mm6", "oute3.odm"));
+    fixture.start();
+    OutdoorWorldRuntime &world = *fixture.world;
+    const int16_t monsterId = rangedMonsterId(fixture.monsters, false);
+    REQUIRE(monsterId != 0);
+    const float x = -9728.0f;
+    const float y = -11319.0f;
+    GameplayMonsterSpawnRequest place = {};
+    place.monsterId = monsterId;
+    place.x = x;
+    place.y = y;
+    place.z = fixture.ground(x, y);
+    place.radius = 0.0f;
+    place.hostile = false;
+    const std::vector<size_t> placed = world.spawnMonsters(place);
+    REQUIRE(placed.size() == 1);
+    const size_t actorIndex = placed.front();
+    const OutdoorWorldRuntime::MapActorState &actor = *world.mapActorState(actorIndex);
+    const int maxHp = actor.maxHp;
+    REQUIRE(maxHp > 2);
+
+    // Lowered, then mended (the call is the mend: a Mister raises a wounded Gardener), never past its maximum or to 0.
+    CHECK(world.setMapActorHp(actorIndex, 1));
+    CHECK(actor.currentHp == 1);
+    CHECK(world.setMapActorHp(actorIndex, maxHp - 1));
+    CHECK(actor.currentHp == maxHp - 1);
+    CHECK(world.setMapActorHp(actorIndex, maxHp + 500));
+    CHECK(actor.currentHp == maxHp);
+    CHECK(world.setMapActorHp(actorIndex, 0));
+    CHECK(actor.currentHp == 1);
+    CHECK_FALSE(world.setMapActorHp(world.mapActorCount() + 3, 10));
+
+    // Through the event context, as evt.SetMapActorHp calls it; a dead actor is refused.
+    ISceneEventContext &context = world;
+    CHECK(context.setMapActorHp(actorIndex, 2));
+    CHECK(actor.currentHp == 2);
+    REQUIRE(world.killMapActor(actorIndex));
+    for (int step = 0; step < 3 * 128; ++step)
+    {
+        world.updateMapActors(Step, x, y - 3000.0f, fixture.ground(x, y - 3000.0f));
+    }
+    CHECK_FALSE(world.setMapActorHp(actorIndex, 10));
 }

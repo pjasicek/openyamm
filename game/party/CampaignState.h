@@ -99,8 +99,8 @@ public:
 
     bool hasQuestBit(uint32_t questBitId) const;
     void setQuestBit(uint32_t questBitId, bool value);
-    // Counts up with every quest bit that changes and every restore or reset; dialogue eligibility caches read it
-    // through Party::dialogueEligibilityRevision.
+    // Counts up with every quest bit that changes, every NPC topic, house or availability change and every restore or
+    // reset; dialogue eligibility caches (the quest markers) read it through Party::dialogueEligibilityRevision.
     uint64_t questRevision() const;
     bool hasAutonote(uint32_t autonoteId) const;
     void setAutonote(uint32_t autonoteId, bool value);

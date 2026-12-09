@@ -1,0 +1,9 @@
+Time freezing instantly: a tiny sharp suck of air, then a huge deep boom with a heavy clock strike, then every sound in the world slowing down like a stopping tape into a muffled frozen ringing silence. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

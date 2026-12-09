@@ -6,6 +6,7 @@
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
+#include <cctype>
 #include <exception>
 
 namespace OpenYAMM::Game
@@ -36,6 +37,29 @@ bool readQBits(const YAML::Node &node, std::vector<uint32_t> &qbits, std::string
         qbits.push_back(item.as<uint32_t>());
     }
 
+    return true;
+}
+
+// A colour as six hex digits (`5fe0e6`, quoted or not); absent: none.
+bool readColour(const YAML::Node &node, std::optional<uint32_t> &colour, std::string &errorMessage,
+    const std::string &owner)
+{
+    if (!node)
+    {
+        return true;
+    }
+
+    const std::string value = node.IsScalar() ? node.as<std::string>() : std::string();
+    const bool hex = value.size() == 6
+        && std::all_of(value.begin(), value.end(), [](unsigned char c) { return std::isxdigit(c) != 0; });
+
+    if (!hex)
+    {
+        errorMessage = owner + ": a colour is six hex digits (rrggbb)";
+        return false;
+    }
+
+    colour = uint32_t(std::stoul(value, nullptr, 16));
     return true;
 }
 
@@ -76,13 +100,18 @@ bool WebOfWorldsTable::appendFromYaml(const std::string &yamlText, std::string &
 
         if (const YAML::Node greeting = root["first_open"])
         {
-            if (m_firstOpen.qbit != 0 || !greeting.IsMap() || greeting["qbit"].as<uint32_t>(0) == 0
-                || text(greeting, "message").empty())
+            if (!greeting.IsMap() || greeting["qbit"].as<uint32_t>(0) == 0 || text(greeting, "message").empty())
             {
-                errorMessage = "first_open needs a unique greeting with a qbit and message";
+                errorMessage = "first_open needs a greeting with a qbit and message";
                 return false;
             }
-            m_firstOpen = {greeting["qbit"].as<uint32_t>(), text(greeting, "message"), text(greeting, "sound")};
+
+            // Several worlds may carry the Web's first greeting (Hesper and Kore, whichever is mounted): the first in
+            // load order wins, as known_worlds below (Kore S-11).
+            if (m_firstOpen.qbit == 0)
+            {
+                m_firstOpen = {greeting["qbit"].as<uint32_t>(), text(greeting, "message"), text(greeting, "sound")};
+            }
         }
 
         for (const YAML::Node &node : root["known_worlds"])
@@ -142,6 +171,33 @@ bool WebOfWorldsTable::appendFromYaml(const std::string &yamlText, std::string &
             planet.threadFrom = text(node, "thread_from");
             planet.threat = node["threat"] ? node["threat"].as<uint32_t>() : 0;
             planet.clearedQBit = node["cleared_qbit"] ? node["cleared_qbit"].as<uint32_t>() : 0;
+            planet.namedQBit = node["named_qbit"] ? node["named_qbit"].as<uint32_t>() : 0;
+
+            if (const YAML::Node unnamed = node["unnamed"])
+            {
+                planet.unnamed.name = text(unnamed, "name");
+                planet.unnamed.epithet = text(unnamed, "epithet");
+                planet.unnamed.status = text(unnamed, "status");
+                planet.unnamed.icon = toLowerCopy(text(unnamed, "icon"));
+                planet.unnamed.message = text(unnamed, "message");
+            }
+
+            if (planet.namedQBit != 0 && planet.unnamed.name.empty())
+            {
+                errorMessage = "planet " + planet.key + ": named_qbit needs unnamed: {name: ...}";
+                return false;
+            }
+
+            planet.message = text(node, "message");
+            planet.clearedMessage = text(node, "cleared_message");
+            planet.courseTo = text(node, "course_to");
+            planet.progressLabel = text(node, "progress_label");
+
+            if (!readColour(node["colour"], planet.colour, errorMessage, "planet " + planet.key)
+                || !readColour(node["cleared_colour"], planet.clearedColour, errorMessage, "planet " + planet.key))
+            {
+                return false;
+            }
 
             if (!readQBits(node["purge_qbits"], planet.purgeQBits, errorMessage))
             {
@@ -309,6 +365,7 @@ WebOfWorldsPlanetProgress webOfWorldsPlanetProgress(
 {
     WebOfWorldsPlanetProgress progress;
     progress.cleared = planet.clearedQBit != 0 && hasQBit(planet.clearedQBit);
+    progress.named = progress.cleared || planet.namedQBit == 0 || hasQBit(planet.namedQBit);
     const auto count = [&hasQBit](const std::vector<uint32_t> &qbits)
     {
         WebOfWorldsCount result;
@@ -348,14 +405,25 @@ const WebOfWorldsPlanetProgress &WebOfWorldsProgressReading::get(
     const WebOfWorldsPlanet &planet, const CampaignState *pCampaign)
 {
     const uint64_t revision = pCampaign ? pCampaign->questRevision() : 0;
-    if (m_pPlanet != &planet || m_pCampaign != pCampaign || m_questRevision != revision)
+    if (!m_valid || m_pCampaign != pCampaign || m_questRevision != revision)
     {
-        m_progress = webOfWorldsPlanetProgress(planet,
-            [pCampaign](uint32_t qbit) { return pCampaign && pCampaign->hasQuestBit(qbit); });
-        m_pPlanet = &planet;
+        m_entries.clear();
         m_pCampaign = pCampaign;
         m_questRevision = revision;
+        m_valid = true;
     }
-    return m_progress;
+
+    for (const Entry &entry : m_entries)
+    {
+        if (entry.pPlanet == &planet)
+        {
+            return entry.progress;
+        }
+    }
+
+    // A deque keeps the references already handed out when it grows.
+    m_entries.push_back({&planet, webOfWorldsPlanetProgress(planet,
+        [pCampaign](uint32_t qbit) { return pCampaign && pCampaign->hasQuestBit(qbit); })});
+    return m_entries.back().progress;
 }
 }

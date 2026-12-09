@@ -1275,7 +1275,7 @@ void GameplayPartyOverlayInputController::handleUtilitySpellOverlayInput(
                     if (beacon.has_value())
                     {
                         const std::string locationName =
-                            beacon->locationName.empty() ? beacon->mapName : beacon->locationName;
+                            beacon->locationName.empty() ? beacon->mapName : Engine::localize(beacon->locationName);
                         context.setStatusBarHoverText(Engine::tr("Recall to {location}", {{"location", locationName}}));
                     }
                 }
@@ -1283,14 +1283,14 @@ void GameplayPartyOverlayInputController::handleUtilitySpellOverlayInput(
                 {
                     const std::string currentLocationName =
                         context.worldRuntime() != nullptr
-                            ? context.resolveMapLocationName(context.worldRuntime()->mapName())
+                            ? Engine::localize(context.resolveMapLocationName(context.worldRuntime()->mapName()))
                             : Engine::tr("current location");
                     const std::optional<LloydBeacon> &beacon = pCaster->lloydsBeacons[hoveredTarget.index];
 
                     if (beacon.has_value())
                     {
                         const std::string locationName =
-                            beacon->locationName.empty() ? beacon->mapName : beacon->locationName;
+                            beacon->locationName.empty() ? beacon->mapName : Engine::localize(beacon->locationName);
                         context.setStatusBarHoverText(
                             Engine::tr("Set {location} over {previous}",
                                 {{"location", currentLocationName}, {"previous", locationName}}));
@@ -1580,7 +1580,7 @@ void GameplayPartyOverlayInputController::handleSpellbookOverlayInput(
 
         if (input.scancodePressCount(SDL_SCANCODE_TAB) > 0 && spells.tabCyclesSpellbookSchools())
         {
-            const std::array<SpellbookSchoolUiDefinition, 12> &definitions = spellbookSchoolUiDefinitions();
+            const std::array<SpellbookSchoolUiDefinition, 13> &definitions = spellbookSchoolUiDefinitions();
             const auto current = std::find_if(definitions.begin(), definitions.end(),
                 [&context](const SpellbookSchoolUiDefinition &definition)
                 {
@@ -1623,58 +1623,35 @@ void GameplayPartyOverlayInputController::handleSpellbookOverlayInput(
             const SpellbookSkin *pSkin = activeSpellbookSkin(context.party());
             const SpellbookSkinPage *pSkinPage = activeSpellbookSkinPage(context.party(), context.spellbook().school);
             const GameplayScreenRuntime::HudLayoutElement *pRootLayout =
-                pSkin != nullptr ? context.findHudLayoutElement(SpellbookRootLayoutId) : nullptr;
-            const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> skinRoot = pRootLayout != nullptr
+                context.findHudLayoutElement(SpellbookRootLayoutId);
+            const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> bookRoot = pRootLayout != nullptr
                 ? context.resolveHudLayoutElement(
                     SpellbookRootLayoutId, screenWidth, screenHeight, pRootLayout->width, pRootLayout->height)
                 : std::nullopt;
-            const std::vector<SpellbookSkinTab> skinTabs = skinRoot
-                ? spellbookSkinTabs(*pSkin, [&context](SpellbookSchool school)
-                    {
-                        return context.activeMemberHasSpellbookSchool(school);
-                    })
-                : std::vector<SpellbookSkinTab>();
-
-            for (const SpellbookSkinTab &tab : skinTabs)
+            const auto memberHasSchool = [&context](SpellbookSchool school)
             {
+                return context.activeMemberHasSpellbookSchool(school);
+            };
+            // The tabs as drawn (the class book's, or the standard book's: schools fixed, racial pages stacked);
+            // a later tab is drawn over an earlier one where a full column closes up, so it is asked first.
+            const std::vector<SpellbookSkinTab> tabs = !bookRoot ? std::vector<SpellbookSkinTab>()
+                : pSkin != nullptr                              ? spellbookSkinTabs(*pSkin, memberHasSchool)
+                                                                : spellbookStandardTabs(memberHasSchool);
+
+            for (auto tab = tabs.rbegin(); tab != tabs.rend(); ++tab)
+            {
+                // The standard book's Fire tab of a member with no school is drawn but leads nowhere.
+                if (pSkin == nullptr && !memberHasSchool(tab->school))
+                {
+                    continue;
+                }
+
                 if (context.isPointerInsideResolvedElement(
-                        spellbookSkinScreenRect(*skinRoot, tab.rect), pointerX, pointerY))
+                        spellbookSkinScreenRect(*bookRoot, tab->rect), pointerX, pointerY))
                 {
                     GameplaySpellbookPointerTarget target = {};
                     target.type = GameplaySpellbookPointerTargetType::SchoolButton;
-                    target.school = tab.school;
-                    return target;
-                }
-            }
-
-            for (const SpellbookSchoolUiDefinition &definition : spellbookSchoolUiDefinitions())
-            {
-                if (!skinTabs.empty() || !context.activeMemberHasSpellbookSchool(definition.school))
-                {
-                    continue;
-                }
-
-                const GameplayScreenRuntime::HudLayoutElement *pLayout =
-                    context.findHudLayoutElement(definition.pButtonLayoutId);
-
-                if (pLayout == nullptr)
-                {
-                    continue;
-                }
-
-                const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> resolved =
-                    context.resolveHudLayoutElement(
-                        definition.pButtonLayoutId,
-                        screenWidth,
-                        screenHeight,
-                        pLayout->width,
-                        pLayout->height);
-
-                if (resolved && context.isPointerInsideResolvedElement(*resolved, pointerX, pointerY))
-                {
-                    GameplaySpellbookPointerTarget target = {};
-                    target.type = GameplaySpellbookPointerTargetType::SchoolButton;
-                    target.school = definition.school;
+                    target.school = tab->school;
                     return target;
                 }
             }
@@ -1749,13 +1726,13 @@ void GameplayPartyOverlayInputController::handleSpellbookOverlayInput(
                 return {};
             }
 
-            if (pSkinPage != nullptr && skinRoot)
+            if (pSkinPage != nullptr && bookRoot)
             {
                 for (const SpellbookSkinSpell &spell : pSkinPage->spells)
                 {
                     if (context.activeMemberKnowsSpell(spell.spellId)
                         && context.isPointerInsideResolvedElement(
-                            spellbookSkinScreenRect(*skinRoot, spell.rect), pointerX, pointerY))
+                            spellbookSkinScreenRect(*bookRoot, spell.rect), pointerX, pointerY))
                     {
                         GameplaySpellbookPointerTarget target = {};
                         target.type = GameplaySpellbookPointerTargetType::SpellButton;

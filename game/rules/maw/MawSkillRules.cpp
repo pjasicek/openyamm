@@ -679,23 +679,25 @@ SkillTooltipText MawSkillRules::skillTooltip(
     const double ascension = mawAscension(m_rules, character, MawAscensionUse::Damage).skill;
     const double healAscension = mawAscension(character, MawAscensionUse::Heal).skill;
     const MawAscension costAscension = mawAscension(character, MawAscensionUse::Cost);
-    const double castAscension = mawAscension(character, MawAscensionUse::CastTime).skill;
+    // Ascension no longer slows a cast; each one gives and costs this share of MAW's (mawAscensionCastShare), which
+    // the damage, healing and mana numbers include.
+    const double share = mawAscensionCastShare(mawAscension(character, MawAscensionUse::CastTime).skill);
     // MAW's tooltip shows the Ascension growth alone, without the cut of every damage spell.
     // Austerity's Ascension spell formula shows its own Ascension part (spellAddAscension, spellDiceAscension).
     const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
     values["asc_damage_scaling"] = std::round(
-        100 * ((austerity ? MawAusteritySpell.diceAscension(ascension) : mawSpellDiceScale(ascension)) - 1));
+        100 * ((austerity ? MawAusteritySpell.diceAscension(ascension) : mawSpellDiceScale(ascension)) * share - 1));
     values["asc_damage_base"] = std::round(
-        100 * ((austerity ? MawAusteritySpell.addAscension(ascension) : mawSpellAddScale(ascension)) - 1));
-    values["asc_heal_scaling"] = 100 * ((1 + 0.02 * healAscension) * std::pow(1.015, healAscension) - 1);
+        100 * ((austerity ? MawAusteritySpell.addAscension(ascension) : mawSpellAddScale(ascension)) * share - 1));
+    values["asc_heal_scaling"] = 100 * ((1 + 0.02 * healAscension) * std::pow(1.015, healAscension) * share - 1);
     values["asc_heal_base"] =
-        100 * ((1 + 0.01 * healAscension * healAscension) * std::pow(1.015, healAscension) - 1);
+        100 * ((1 + 0.01 * healAscension * healAscension) * std::pow(1.015, healAscension) * share - 1);
     values["asc_mana"] =
-        mawSpellManaCost(MawSpellCategory::Damage, 1000, costAscension.skill, costAscension.mastery, 1) / 10.0 - 100;
+        mawSpellManaCost(MawSpellCategory::Damage, 1000, costAscension.skill, costAscension.mastery, 1) * share / 10.0
+        - 100;
     values["asc_cc_mana"] =
         mawSpellManaCost(MawSpellCategory::CrowdControl, 1000, costAscension.skill, costAscension.mastery, 1) / 10.0
         - 100;
-    values["asc_cast"] = 100 * (std::pow(1.015, castAscension) - 1);
     // Focused Ascension (Austerity): the trained Ascension and Meditation it compares, the focus curves at the
     // Ascension with items, and what spells of 2, 10 and 30 mana cost focused, before Personality
     // (SkillTooltip.lua:227-247).
@@ -707,15 +709,15 @@ SkillTooltipText MawSkillRules::skillTooltip(
     values["asc_trained"] = trained("Learning");
     values["med_trained"] = trained("Meditation");
     values["asc_skill"] = costAscension.skill;
-    values["focus_damage_base"] = std::round(100 * (mawFocusBaseScale(ascension) - 1));
-    values["focus_damage_scaling"] = std::round(100 * (mawFocusDiceScale(ascension) - 1));
-    values["focus_heal_base"] = std::round(100 * (mawFocusHealBaseScale(healAscension) - 1));
-    values["focus_heal_scaling"] = std::round(100 * (mawFocusHealDiceScale(healAscension) - 1));
+    values["focus_damage_base"] = std::round(100 * (mawFocusBaseScale(ascension) * share - 1));
+    values["focus_damage_scaling"] = std::round(100 * (mawFocusDiceScale(ascension) * share - 1));
+    values["focus_heal_base"] = std::round(100 * (mawFocusHealBaseScale(healAscension) * share - 1));
+    values["focus_heal_scaling"] = std::round(100 * (mawFocusHealDiceScale(healAscension) * share - 1));
 
     for (const int cost : {2, 10, 30})
     {
         values["focus_mana_" + std::to_string(cost)] =
-            std::ceil(mawFocusMana(cost, costAscension.skill, costAscension.mastery));
+            std::ceil(mawFocusMana(cost, costAscension.skill, costAscension.mastery) * share);
     }
 
     values["cover_chance"] = 100 * mawCoverChance(level, false);
@@ -1601,10 +1603,10 @@ std::pair<double, double> MawSkillRules::regenerationPerSecond(const Party &part
 
 void MawSkillRules::applyProgressionMasteries(Party &party) const
 {
-    static constexpr std::array<const char *, 24> SwitchedSkills = {
+    static constexpr std::array<const char *, 25> SwitchedSkills = {
         "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster", "Shield", "LeatherArmor", "ChainArmor",
         "PlateArmor", "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic",
-        "LightMagic", "DarkMagic", "DarkElfAbility", "VampireAbility", "DragonAbility",
+        "LightMagic", "DarkMagic", "ArcaneMagic", "DarkElfAbility", "VampireAbility", "DragonAbility",
     };
     const bool horizontal = skillMode() != MawSkillMode::Normal;
     const bool switched = m_horizontalApplied && *m_horizontalApplied != horizontal;

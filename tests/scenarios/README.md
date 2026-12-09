@@ -39,7 +39,10 @@ charge modifier `charge_actor: {actor_index}` and `assert: {charges: {started, h
 min_misses}}`, `right_click_portrait: {item_id, carrier_index, member_index, inventory, release, expect}` (right-clicks
 a portrait with a pack item under the cursor through the live input path; a scroll's text must close on release, or with
 `release: true`, the Modern gesture of pressing on the crosshair and releasing on the portrait, stay until a left click;
-`mm8_right_click_portrait_item.yml`), and for rulesets `assert: {ruleset: {..., rolled_items_min, report_items}}` (how
+`mm8_right_click_portrait_item.yml`), `left_click_portrait: {member_index, actor_index, left_action, double_click}`
+(under the Classic scheme, binds a key binding, `use` by default, to the left button, stands the party so the actor is
+behind the portrait and clicks it: no dialogue may open, and a double click must open the inventory;
+`portrait_click_not_through_to_world.yml`), and for rulesets `assert: {ruleset: {..., rolled_items_min, report_items}}` (how
 many pack items the ruleset rolled, a loot rarity on the item; `report_items: true` prints every pack item with its
 ruleset fields).
 
@@ -74,7 +77,8 @@ the actors' (`maw_bow_disabled.yml`).
 screen's Solo run row starts it); `"standard"` alone is the default. Scenarios play with the Gameplay setting Party
 pouches off whatever settings.ini says; `new_game_flow: {party_pouches: true}` turns it on for that game (Standard's
 alchemy and quest pouches: `rulesets/quest_pouch_lich_promotion.yml`).
-A `new_game_flow` party member may carry `battle_orders: {fallback: weapon|hold, orders: [...]}`
+A `new_game_flow` party member may carry `quick_spell: <table name>`, the spell its quick-cast key (`cast_ready`)
+casts (`arcane/standard_missiles_solo_held_quick_cast.yml`), and `battle_orders: {fallback: weapon|hold, orders: [...]}`
 (devdocs/BATTLE_ORDERS.md): each order is `{spell: <table name>}`, `{melee: true}`, `{shoot: true}` or, for a MAW
 solo run, `{talent: <talents.yml id>}` with optional
 `distance: [min, max]`, `ally_hp_below` and `keep_sp` (percent), `place: anywhere|indoors|outdoors` and `enabled`; an
@@ -83,7 +87,8 @@ optional `upkeep: [...]` beside `orders` is the member's upkeep list, spell orde
 are saved with the party.
 
 For spells and auras: `cast_spell: {member_index, spell_id, skill, mastery: 1-4, actor_index, target_member,
-target_point, scroll, expect}` casts through the party's spell system with full mana and no recovery (skill and mastery
+target_point, scroll, keep_recovery, expect}` casts through the party's spell system with full mana and no recovery
+afterwards unless `keep_recovery: true` leaves the cast's own (`arcane/standard_missiles.yml`) (skill and mastery
 set the spell's school first; `scroll: true` reads it from a scroll at that power instead; `target_point: [x, y, z]` is
 the ground point of a spell cast at the ground, Meteor Shower or Starburst: `mm9/open_air_spells.yml`;
 `telekinesis_chest: <index>` is the chest Telekinesis is aimed at: `coop/net_guest_telekinesis.yml`), and projectiles fly on with
@@ -214,6 +219,8 @@ out), the drowning ticks taken on this map and its feet's height; the swim keys 
 water with no deck under it, as the water rule tests it (`xeen/x1_bridge_walkers.yml`).
 `assert: {actor_visible: {actor_index, room_matches_place: bool}}` checks indoors whether the room a monster is drawn
 by is the room its place lies in (`coop/net_replica_monsters_indoor.yml`).
+`assert: {actor_visible: {actor_index, got_hit: bool, dying: bool}}` checks whether a monster plays its hit reaction
+or its dying clip (`arcane/standard_time_stop_held_death.yml`).
 
 For monster AI (AI arenas, [mm9/ai/README.md](mm9/ai/README.md)): `ai_arena: {path, log}` sets an arena up (the map's
 actors hidden, the arena's monsters spawned, the party placed, the decision trace on), `assert: {ai_trace:
@@ -228,7 +235,9 @@ each 1/30 s frame as fast mode and the turn-based speed settings do), and `asser
 {active, stage, front_member, actor_index, actor_queued, actor_effect, effect_min, effect_max, report}}` checks the turn
 engine (`front_member` is the member the queue waits for, or `none`; `actor_effect: slow | stun | paralyze | fear |
 control` with `effect_min`/`effect_max` checks the remaining seconds of a monster's effect, control being its charm,
-berserk or enslavement, and `actor_index` may be `last`; `report` prints the queue).
+berserk or enslavement; the Arcane effects are `arcane_silence | arcane_mark | spell_reaver | arcane_cage |
+arcane_root | time_stop` (and `arcane_mark_percent`, `power_drawn`); `actor_index` may be `last`; `report` prints the
+queue).
 `assert: {recovery_progress: {member_index, min, max}}` checks how far a member's recovery has run as the solo HUD's
 marks beside the cross show it (0 just begun, 1 ready, and 1 too while the recovery's length is unknown:
 `coop/net_solo_guest_recovery_marks.yml`).

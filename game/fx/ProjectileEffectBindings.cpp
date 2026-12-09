@@ -219,6 +219,11 @@ void ProjectileEffectBindings::setObject(const std::string &objectName, Projecti
     m_objects[normalizeMonsterPicture(objectName)] = std::move(binding);
 }
 
+bool ProjectileEffectBindings::containsObject(const std::string &objectName) const
+{
+    return m_objects.contains(normalizeMonsterPicture(objectName));
+}
+
 void ProjectileEffectBindings::setVariant(
     FxRecipes::ProjectileRecipe recipe,
     const std::string &monsterPicture,
@@ -259,6 +264,78 @@ bool loadProjectileEffectBindings(
         return false;
     }
     return parseProjectileEffectBindings(*text, path, library, bindings, error);
+}
+
+bool loadWorldProjectileObjectBindings(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::string &path,
+    const EffectLibrary &library,
+    ProjectileEffectBindings &bindings,
+    std::string &error)
+{
+    if (!assetFileSystem.exists(path))
+    {
+        return true;
+    }
+    const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+    if (!text)
+    {
+        error = path + ": unreadable";
+        return false;
+    }
+    return parseWorldProjectileObjectBindings(*text, path, library, bindings, error);
+}
+
+bool parseWorldProjectileObjectBindings(
+    const std::string &text,
+    const std::string &path,
+    const EffectLibrary &library,
+    ProjectileEffectBindings &bindings,
+    std::string &error)
+{
+    try
+    {
+        const YAML::Node root = YAML::Load(text);
+        if (!root["schema"] || root["schema"].as<std::string>() != "openyamm.projectileEffects.v1"
+            || !root["objects"] || !root["objects"].IsMap())
+        {
+            error = path + ": expected schema openyamm.projectileEffects.v1 with an objects map";
+            return false;
+        }
+        if (root["projectiles"] || root["water_splash"])
+        {
+            error = path + ": a world binds its own objects only; projectiles and water_splash are the engine's";
+            return false;
+        }
+        for (const auto &entry : root["objects"])
+        {
+            const std::string objectName = entry.first.as<std::string>();
+            const std::string context = path + ": object " + objectName;
+            ProjectileEffectBinding binding;
+            if (!entry.second.IsMap() || !readBinding(entry.second, library, context, false, binding, error, true))
+            {
+                error = error.empty() ? context + ": expected a binding map" : error;
+                return false;
+            }
+            if (binding.flight.empty() || binding.impact.empty())
+            {
+                error = context + ": an object binding names a flight and an impact effect";
+                return false;
+            }
+            if (bindings.containsObject(objectName))
+            {
+                error = context + ": another file binds this object already";
+                return false;
+            }
+            bindings.setObject(objectName, std::move(binding));
+        }
+    }
+    catch (const std::exception &exception)
+    {
+        error = path + ": " + exception.what();
+        return false;
+    }
+    return true;
 }
 
 bool parseProjectileEffectBindings(

@@ -16,6 +16,7 @@
 #include "game/party/PlaythroughStatisticsTypes.h"
 #include "game/party/QuickItemSlot.h"
 #include "game/party/SoloTalentState.h"
+#include "game/party/SpellCooldowns.h"
 #include "game/party/SpeechIds.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/MonsterShields.h"
@@ -124,7 +125,13 @@ struct Character
     int health = 100;
     int maxSpellPoints = 0;
     int spellPoints = 0;
+    // The daily spells' casts on dailySpellDay (ArcaneSpell::dailySpellDay, from 03:00): Armageddon's and Time Stop's
+    // limits count them; a cast on a later day starts them again (refreshDailySpellCasts). Saved.
     uint8_t armageddonCastsToday = 0;
+    uint8_t timeStopCastsToday = 0;
+    int32_t dailySpellDay = 0;
+    // The spells this character cannot cast again yet (game/party/SpellCooldowns.h). Saved.
+    std::vector<SpellCooldown> spellCooldowns;
     std::string quickSpellName;
     // MMMerge's four extra quick spells (ExtraQuickSpells.lua), set in the spellbook, cast by Quick Spell 1-4.
     std::array<std::string, ExtraQuickSpellSlotCount> extraQuickSpellNames;
@@ -169,6 +176,9 @@ struct Character
     // The length of the recovery that recoverySecondsRemaining counts down (the longest applied since the member was
     // last ready), for the solo HUD's crosshair brackets. Not saved: after a load the brackets start full.
     float recoveryTotalSeconds = 0.0f;
+    // The spell the member channels now (a solo hero's Arcane Missiles, PlayerCommands' volley), 0 for none: the
+    // same spell is not cast again meanwhile. Not saved.
+    uint32_t channelledSpellId = 0;
     int armorClassModifier = 0;
     int levelModifier = 0;
     // Levels that worn items add while equipped ("of Power", +5), rebuilt with the magical bonuses (OY-199).
@@ -333,6 +343,10 @@ struct SpellEntry;
 
 // SpellTable::findByName's choice among spells that share a name (two Charms): the one the character knows (OY-337).
 std::function<bool(const SpellEntry &)> spellKnownBy(const Character &character);
+
+// Starts the caster's daily spell counts again when the day changed since its last daily spell (dawn at 03:00, indoors
+// and outdoors alike).
+void refreshDailySpellCasts(Character &caster, float gameMinutes);
 
 struct AdventurersInnMember
 {

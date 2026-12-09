@@ -1,0 +1,21 @@
+# Lane E item 3: the arcane-violet ground selectors of Arcane Cage and Warding Rune outdoors (oute3, south of New
+# Sorpigal, looking east), beside Meteor Shower's for comparison. HUD off. `projectile aim` readies the spell as the
+# spellbook does; the marker lies on the ground under the pointer.
+output_dir: ..
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - pointer_move: [800, 560]
+  - console: projectile aim 141 10 3
+  - wait: 1.2
+  - capture: 01_cage_selector_outdoor_master
+  - console: projectile aim 141 10 4
+  - wait: 1.2
+  - capture: 02_cage_selector_outdoor_grandmaster
+  - console: projectile aim 139 10 4
+  - wait: 1.2
+  - capture: 03_rune_selector_outdoor
+  - console: projectile aim 9 10 4
+  - wait: 1.2
+  - capture: 04_meteor_shower_selector_outdoor_for_comparison

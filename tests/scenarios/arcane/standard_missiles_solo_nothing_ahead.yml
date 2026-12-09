@@ -1,0 +1,44 @@
+# Arcane Missiles cast by quick cast with no monster in front, one behind the hero (user, 2026-12-09): the missiles
+# turned on the monster behind and flew back through the hero. Now a volley's next missile turns only on a monster in
+# front of where the hero looks (ArcaneSpell::MissilesRetargetHalfAngleDegrees); the missiles fly at the point the
+# hero aimed at and none reaches the monster behind.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_missiles_solo_nothing_ahead.yml \
+#       --scenario-no-color
+id: arcane.standard_missiles_solo_nothing_ahead
+title: "Arcane Standard solo: missiles cast with nothing ahead never turn on a monster behind the hero"
+world: mm6
+mode: faithful
+tags: [arcane, spells, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Lich
+            level: 60
+            skills:
+              - {name: ArcaneMagic, level: 10, mastery: 4}
+            spells: [138]
+            quick_spell: Arcane Missiles
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # 6 m behind the hero (west), well within the 20 m a missile looks for another monster.
+  - spawn_actor: {monster_id: 66, x: -10358, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 500}
+  - advance_runtime: {seconds: 0.1}
+  # At a point 10 m ahead, as the player casts at the ground under the crosshair with no monster there.
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 10, mastery: 4, target_point: [-8678, -11319, 160],
+                 quick_cast: true, keep_recovery: true, expect_status: succeeded}
+  # The channel goes on, its missiles flying at the point.
+  - advance_runtime: {seconds: 1.0}
+  - assert: {projectiles: {source: party, min_count: 1}}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {homing_ends: {hit: actor, max_count: 0}}
+  - assert: {actor_count: {monster_id: 66, hurt: true, max: 0}}

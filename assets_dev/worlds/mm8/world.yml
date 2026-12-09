@@ -7,6 +7,10 @@ start:
 # through any doorway its centre fitted, and its dungeons have 128-wide passages (devdocs/ACTOR_PURSUIT_AND_REACH.md).
 actorMovement:
   levelRadiusLimit: 60
+# A map's music plays once on entering the map, as the original game played its CD track (re_mm8/MUSIC.md); the
+# Audio setting Map music can repeat it instead.
+music:
+  repeat: false
 # The certificate the party receives the first time it finishes the story (WinGameScreen, CompletionCertificates.h):
 # the original game's certificate background with the OpenYAMM mark; layout in its 640 x 480 units.
 completion:

@@ -27,7 +27,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 208;
+constexpr uint32_t SaveVersion = 213;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -381,6 +381,22 @@ constexpr uint32_t SaveVersionMawRepairIdentify = 208;
 // MAW 37601b87 sync, wave 3: whether Austerity's auto-mastery holds back a character's Spellstrike divisor masteries
 // (CharacterRulesetState::holdDivisorMasteries), at the state's end; older saves hold none back.
 constexpr uint32_t SaveVersionMawHoldBackMasteries = 208;
+// An event box's title and picture (EventRuntimeState::PendingDialogueContext::headingTitle, headingPicture; Kore S-4).
+// 209, not 207: release 3.11 shipped version 208 saves without these two fields.
+constexpr uint32_t SaveVersionEventBoxHeading = 209;
+// Arcane Magic's monster debuffs (GameplayActorArcaneState: Silence, Mark, Spell Reaver, Cage, the Power Draw flag;
+// ARCANE_IMPLEMENTATION.md phase 2), after an actor's other spell effects (indoor) or at the end of its record
+// (outdoor); older saves have none.
+constexpr uint32_t SaveVersionArcaneActorState = 210;
+// Arcane phase 2B: a monster's Warding Rune root and Time Stop freeze (GameplayActorArcaneState), a map's Time Stop
+// (TimeStopState, after its Armageddon) and a character's daily spell casts (Armageddon's, Time Stop's and their day).
+constexpr uint32_t SaveVersionArcaneTimeStop = 211;
+// A character's spell cooldowns (game/party/SpellCooldowns.h: Arcane Cage's), after its daily spell casts; older
+// saves have none, so their characters start with every spell ready.
+constexpr uint32_t SaveVersionSpellCooldowns = 212;
+// A map's Time Stop runs in real time only (it ends turn-based combat): its record drops the turn-based flag that
+// 211 and 212 wrote.
+constexpr uint32_t SaveVersionTimeStopRealTimeOnly = 213;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -524,6 +540,8 @@ void writeValue(BinaryWriter &writer, const WorldCompletionRecord &value);
 bool readValue(BinaryReader &reader, WorldCompletionRecord &value);
 void writeValue(BinaryWriter &writer, const ArmageddonState &value);
 bool readValue(BinaryReader &reader, ArmageddonState &value);
+void writeValue(BinaryWriter &writer, const TimeStopState &value);
+bool readValue(BinaryReader &reader, TimeStopState &value);
 void writeValue(BinaryWriter &writer, const MawDimensionRun &value);
 bool readValue(BinaryReader &reader, MawDimensionRun &value);
 void writeValue(BinaryWriter &writer, const MawMapVisit &value);
@@ -1692,6 +1710,18 @@ bool readValue(BinaryReader &reader, CharacterEquipmentRuntimeState &value)
         && readValue(reader, value.ring6);
 }
 
+void writeValue(BinaryWriter &writer, const SpellCooldown &value)
+{
+    writeValue(writer, value.spellId);
+    writeValue(writer, value.remainingSeconds);
+}
+
+bool readValue(BinaryReader &reader, SpellCooldown &value)
+{
+    return readValue(reader, value.spellId)
+        && readValue(reader, value.remainingSeconds);
+}
+
 void writeValue(BinaryWriter &writer, const TimedPrimaryStatBonus &value)
 {
     writeValue(writer, value.power);
@@ -1838,6 +1868,10 @@ void writeValue(BinaryWriter &writer, const Character &value)
     writeValue(writer, value.upkeepOrders);
     writeValue(writer, value.talentRanks);
     writeValue(writer, value.talentState);
+    writeValue(writer, value.armageddonCastsToday);
+    writeValue(writer, value.timeStopCastsToday);
+    writeValue(writer, value.dailySpellDay);
+    writeValue(writer, value.spellCooldowns);
 }
 
 // Saves before SaveVersionWideExperience hold a character's experience in 32 bits.
@@ -2106,7 +2140,11 @@ bool readValue(BinaryReader &reader, Character &value)
         && (reader.version() < SaveVersionSoloTalents
             || (reader.version() < SaveVersionWideTalentRanks ? readNarrowTalentRanks(reader, value.talentRanks)
                                                                : readValue(reader, value.talentRanks)))
-        && (reader.version() < SaveVersionSoloTalentState || readValue(reader, value.talentState));
+        && (reader.version() < SaveVersionSoloTalentState || readValue(reader, value.talentState))
+        && (reader.version() < SaveVersionArcaneTimeStop
+            || (readValue(reader, value.armageddonCastsToday) && readValue(reader, value.timeStopCastsToday)
+                && readValue(reader, value.dailySpellDay)))
+        && (reader.version() < SaveVersionSpellCooldowns || readValue(reader, value.spellCooldowns));
 
     if (read && reader.version() < SaveVersionBattleOrders)
     {
@@ -2617,6 +2655,32 @@ bool readValue(BinaryReader &reader, IndoorPartyRuntime::Snapshot &value)
     return true;
 }
 
+void writeValue(BinaryWriter &writer, const GameplayActorArcaneState &value)
+{
+    writeValue(writer, value.silenceRemainingSeconds);
+    writeValue(writer, value.markRemainingSeconds);
+    writeValue(writer, value.markDamagePercent);
+    writeValue(writer, value.markJumps);
+    writeValue(writer, value.reaverRemainingSeconds);
+    writeValue(writer, value.cageRemainingSeconds);
+    writeValue(writer, value.powerDrawn);
+    writeValue(writer, value.rootRemainingSeconds);
+    writeValue(writer, value.timeStopRemainingSeconds);
+}
+
+bool readValue(BinaryReader &reader, GameplayActorArcaneState &value)
+{
+    return readValue(reader, value.silenceRemainingSeconds)
+        && readValue(reader, value.markRemainingSeconds)
+        && readValue(reader, value.markDamagePercent)
+        && readValue(reader, value.markJumps)
+        && readValue(reader, value.reaverRemainingSeconds)
+        && readValue(reader, value.cageRemainingSeconds)
+        && readValue(reader, value.powerDrawn)
+        && (reader.version() < SaveVersionArcaneTimeStop
+            || (readValue(reader, value.rootRemainingSeconds) && readValue(reader, value.timeStopRemainingSeconds)));
+}
+
 void writeValue(BinaryWriter &writer, const GameplayActorSpellEffectState &value)
 {
     writeValue(writer, value.slowRemainingSeconds);
@@ -2656,6 +2720,7 @@ void writeValue(BinaryWriter &writer, const GameplayActorSpellEffectState &value
     writeValue(writer, value.fatePower);
     writeValue(writer, value.heroismRemainingSeconds);
     writeValue(writer, value.heroismPower);
+    writeValue(writer, value.arcane);
 }
 
 bool readValue(BinaryReader &reader, GameplayActorSpellEffectState &value)
@@ -2699,7 +2764,8 @@ bool readValue(BinaryReader &reader, GameplayActorSpellEffectState &value)
                 && readValue(reader, value.fateRemainingSeconds)
                 && readValue(reader, value.fatePower)
                 && readValue(reader, value.heroismRemainingSeconds)
-                && readValue(reader, value.heroismPower)));
+                && readValue(reader, value.heroismPower)))
+        && (reader.version() < SaveVersionArcaneActorState || readValue(reader, value.arcane));
 }
 
 // Older saves carry each splat's triangles: a count, then x, y, z, u and v floats per vertex.
@@ -3076,6 +3142,7 @@ void writeValue(BinaryWriter &writer, const IndoorWorldRuntime::Snapshot &value)
     writeValue(writer, value.mapActorRevealedLoot);
     writeValue(writer, value.armageddon);
     writeValue(writer, value.monsterHealthPlayerCount);
+    writeValue(writer, value.timeStop);
 }
 
 bool readValue(BinaryReader &reader, IndoorWorldRuntime::Snapshot &value)
@@ -3102,7 +3169,8 @@ bool readValue(BinaryReader &reader, IndoorWorldRuntime::Snapshot &value)
         && (reader.version() < SaveVersionActorRevealedLoot || readValue(reader, value.mapActorRevealedLoot))
         && (reader.version() < SaveVersionIndoorArmageddon || readValue(reader, value.armageddon))
         && (reader.version() < SaveVersionMonsterHealthPlayers
-            || readValue(reader, value.monsterHealthPlayerCount));
+            || readValue(reader, value.monsterHealthPlayerCount))
+        && (reader.version() < SaveVersionArcaneTimeStop || readValue(reader, value.timeStop));
 }
 
 void writeValue(BinaryWriter &writer, const OutdoorPartyRuntime::Snapshot &value)
@@ -3222,6 +3290,8 @@ void writeValue(BinaryWriter &writer, const EventRuntimeState::PendingDialogueCo
     writeValue(writer, value.transitionTextId);
     writeValue(writer, value.transitionImageId);
     writeValue(writer, value.boundaryTravel);
+    writeValue(writer, value.headingTitle);
+    writeValue(writer, value.headingPicture);
 }
 
 bool readValue(BinaryReader &reader, EventRuntimeState::PendingDialogueContext &value)
@@ -3237,7 +3307,9 @@ bool readValue(BinaryReader &reader, EventRuntimeState::PendingDialogueContext &
         && (reader.version() < SaveVersionDungeonTransitionDialogue || readValue(reader, value.transitionMapMove))
         && (reader.version() < SaveVersionDungeonTransitionDialogue || readValue(reader, value.transitionTextId))
         && (reader.version() < SaveVersionDungeonTransitionDialogue || readValue(reader, value.transitionImageId))
-        && (reader.version() < SaveVersionBoundaryTravelDialogue || readValue(reader, value.boundaryTravel));
+        && (reader.version() < SaveVersionBoundaryTravelDialogue || readValue(reader, value.boundaryTravel))
+        && (reader.version() < SaveVersionEventBoxHeading || readValue(reader, value.headingTitle))
+        && (reader.version() < SaveVersionEventBoxHeading || readValue(reader, value.headingPicture));
 }
 
 void writeValue(BinaryWriter &writer, const EventRuntimeState::PendingMovie &value)
@@ -4755,6 +4827,7 @@ void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::MapActorState &
     {
         writeValue(writer, value.spawnYawRadians);
     }
+    writeValue(writer, value.arcane);
 }
 
 // Versions 133-168 saved the reach of a far hit after provokedByParty; it is read and dropped.
@@ -4935,13 +5008,23 @@ bool readValue(BinaryReader &reader, OutdoorWorldRuntime::MapActorState &value)
         && (reader.version() < SaveVersionOutdoorSpawnPatrol || readValue(reader, value.patrolPoints))
         && (reader.version() < SaveVersionActorHeldItems || readValue(reader, value.heldItems))
         && (reader.version() < SaveVersionOutdoorAggressor || readValue(reader, value.aggressor));
-    if (!readActor || !value.spawnedAtRuntime)
+    if (!readActor)
     {
-        return readActor;
+        return false;
     }
-    // Older saves stored only the live yaw. Keep the facing the player saw when the game was saved.
-    value.spawnYawRadians = value.yawRadians;
-    return reader.version() < SaveVersionOutdoorSpawnYaw || readValue(reader, value.spawnYawRadians);
+
+    if (value.spawnedAtRuntime)
+    {
+        // Older saves stored only the live yaw. Keep the facing the player saw when the game was saved.
+        value.spawnYawRadians = value.yawRadians;
+
+        if (reader.version() >= SaveVersionOutdoorSpawnYaw && !readValue(reader, value.spawnYawRadians))
+        {
+            return false;
+        }
+    }
+
+    return reader.version() < SaveVersionArcaneActorState || readValue(reader, value.arcane);
 }
 
 void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::ChestItemState &value)
@@ -5093,6 +5176,24 @@ void writeValue(BinaryWriter &writer, const ArmageddonState &value)
     writeValue(writer, value.shakeSequence);
     writeValue(writer, value.cameraShakeYawRadians);
     writeValue(writer, value.cameraShakePitchRadians);
+}
+
+void writeValue(BinaryWriter &writer, const TimeStopState &value)
+{
+    writeValue(writer, value.remainingSeconds);
+    writeValue(writer, value.totalSeconds);
+    writeValue(writer, value.casterMemberIndex);
+}
+
+bool readValue(BinaryReader &reader, TimeStopState &value)
+{
+    // Saves 211 and 212 wrote whether the stop counted turns; a stop is real time only since 213 (it ends
+    // turn-based combat).
+    bool turnBasedBefore213 = false;
+    return readValue(reader, value.remainingSeconds)
+        && readValue(reader, value.totalSeconds)
+        && readValue(reader, value.casterMemberIndex)
+        && (reader.version() >= SaveVersionTimeStopRealTimeOnly || readValue(reader, turnBasedBefore213));
 }
 
 bool readValue(BinaryReader &reader, ArmageddonState &value)
@@ -5539,6 +5640,7 @@ void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::Snapshot &value
     writeValue(writer, value.mapActorRevealedLoot);
     writeValue(writer, value.mapLayoutIdentity);
     writeValue(writer, value.monsterHealthPlayerCount);
+    writeValue(writer, value.timeStop);
 }
 
 bool readValue(BinaryReader &reader, OutdoorWorldRuntime::Snapshot &value)
@@ -5588,7 +5690,8 @@ bool readValue(BinaryReader &reader, OutdoorWorldRuntime::Snapshot &value)
         && (reader.version() < SaveVersionActorRevealedLoot || readValue(reader, value.mapActorRevealedLoot))
         && (reader.version() < SaveVersionMapLayoutIdentity || readValue(reader, value.mapLayoutIdentity))
         && (reader.version() < SaveVersionMonsterHealthPlayers
-            || readValue(reader, value.monsterHealthPlayerCount));
+            || readValue(reader, value.monsterHealthPlayerCount))
+        && (reader.version() < SaveVersionArcaneTimeStop || readValue(reader, value.timeStop));
 
     if (loaded && reader.version() >= SaveVersionOutdoorRuntimeSaveParity)
     {

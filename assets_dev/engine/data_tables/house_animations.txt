@@ -1606,3 +1606,9 @@
 1605	484	Tent	1166	circus2				0	Circus
 1606	484	Tent	1004	circus2				0	Circus
 1607	106	The Adventurer's Inn		inn			36700	1082	The Adventurer's Inn
+1608	488	Initiate Guild of the Arcane		arc6int				0079	Arcane Guild
+1609	488	Adept Guild of the Arcane		arc6int				0079	Arcane Guild
+1610	489	Initiate Guild of the Arcane		arc7int				0762	Arcane Guild
+1611	489	Master Guild of the Arcane		arc7int				0762	Arcane Guild
+1612	490	The Arcane Guild		arc8int				2175	Arcane Guild
+1613	443	House		roomrch1				0	House

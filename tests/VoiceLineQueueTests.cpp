@@ -124,3 +124,108 @@ TEST_CASE("evt.PlayVoiceLine queues a spoken line with its text, clip, length an
     // A voice line is no sound of its own until the queue starts it (then a speech sound).
     CHECK(runtimeState.pendingSounds.empty());
 }
+
+TEST_CASE("a passing remark is dropped while another line plays or waits, and plays when the queue is free (Kore)")
+{
+    VoiceLineQueue queue;
+    VoiceLineQueue::Line remark;
+    remark.text = "Not the gardener's fault.";
+    remark.seconds = 2.0f;
+    remark.dropWhenBusy = true;
+
+    // Free: it plays.
+    queue.push(remark);
+    CHECK_EQ(queue.queuedCount(), 1u);
+    std::vector<Started> started = run(queue, 0.1f);
+    REQUIRE_EQ(started.size(), 1u);
+
+    // While it plays a second remark is dropped; an ordinary line still queues behind it.
+    VoiceLineQueue::Line other = remark;
+    other.text = "Petals again.";
+    queue.push(other);
+    CHECK_EQ(queue.queuedCount(), 0u);
+    VoiceLineQueue::Line spoken;
+    spoken.text = "The lamp turns.";
+    spoken.seconds = 1.0f;
+    queue.push(spoken);
+    CHECK_EQ(queue.queuedCount(), 1u);
+
+    // While a line waits, a remark is dropped too.
+    queue.push(other);
+    CHECK_EQ(queue.queuedCount(), 1u);
+
+    started = run(queue, 4.0f);
+    REQUIRE_EQ(started.size(), 1u);
+    CHECK_EQ(started[0].text, "The lamp turns.");
+
+    // Quiet again: the remark plays.
+    queue.push(other);
+    started = run(queue, 0.5f);
+    REQUIRE_EQ(started.size(), 1u);
+    CHECK_EQ(started[0].text, "Petals again.");
+}
+
+TEST_CASE("evt.PlayVoiceLine's sixth argument marks a passing remark (Kore)")
+{
+    std::ifstream stream(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/scripts/common/event_support.lua");
+    REQUIRE(stream.good());
+    const std::string support(std::istreambuf_iterator<char>(stream), {});
+    std::string error;
+    const std::optional<ScriptedEventProgram> map = ScriptedEventProgram::loadFromLuaText(
+        support + "\nRegisterEvent(4, nil, function()\n"
+            "    evt.PlayVoiceLine(\"Petals again.\", \"kr_lantern_petals\", 2, 0, false, true)\n"
+            "    evt.PlayVoiceLine(\"The lamp turns.\", \"kr_lantern_lamp\", 2)\nend)\n",
+        "@voice_remark.lua", ScriptedEventScope::Map, error);
+    REQUIRE_MESSAGE(map.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+    REQUIRE(eventRuntime.executeEventById(map, std::nullopt, 4, runtimeState, nullptr));
+    REQUIRE_EQ(runtimeState.pendingVoiceLines.size(), 2u);
+    CHECK(runtimeState.pendingVoiceLines[0].dropWhenBusy);
+    CHECK_FALSE(runtimeState.pendingVoiceLines[0].follows);
+    CHECK_FALSE(runtimeState.pendingVoiceLines[1].dropWhenBusy);
+}
+
+TEST_CASE("evt.VoiceQueueBusy says whether a line plays or waits, or was asked for this frame (Kore)")
+{
+    VoiceLineQueue queue;
+    CHECK_FALSE(queue.busy());
+    VoiceLineQueue::Line line;
+    line.text = "The lamp turns.";
+    line.seconds = 1.0f;
+    queue.push(line);
+    CHECK(queue.busy());
+    run(queue, 0.1f);
+    CHECK(queue.busy());
+    run(queue, 3.0f);
+    CHECK_FALSE(queue.busy());
+
+    std::ifstream stream(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/scripts/common/event_support.lua");
+    REQUIRE(stream.good());
+    const std::string support(std::istreambuf_iterator<char>(stream), {});
+    std::string error;
+    const std::optional<ScriptedEventProgram> map = ScriptedEventProgram::loadFromLuaText(
+        support + "\nRegisterEvent(5, nil, function()\n"
+            "    evt.PlayVoiceLine(evt.VoiceQueueBusy() and \"before busy\" or \"before free\", \"\", 1)\n"
+            "    evt.PlayVoiceLine(evt.VoiceQueueBusy() and \"after busy\" or \"after free\", \"\", 1)\n"
+            "end)\n",
+        "@voice_busy.lua", ScriptedEventScope::Map, error);
+    REQUIRE_MESSAGE(map.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+
+    // Free: false before its own line, true after it (the line waits for the queue to take it).
+    EventRuntimeState runtimeState = {};
+    REQUIRE(eventRuntime.executeEventById(map, std::nullopt, 5, runtimeState, nullptr));
+    REQUIRE_EQ(runtimeState.pendingVoiceLines.size(), 2u);
+    CHECK(runtimeState.pendingVoiceLines[0].text == "before free");
+    CHECK(runtimeState.pendingVoiceLines[1].text == "after busy");
+
+    // The screen runtime's mirror: a line plays.
+    EventRuntimeState busyState = {};
+    busyState.voiceQueueBusy = true;
+    REQUIRE(eventRuntime.executeEventById(map, std::nullopt, 5, busyState, nullptr));
+    REQUIRE_EQ(busyState.pendingVoiceLines.size(), 2u);
+    CHECK(busyState.pendingVoiceLines[0].text == "before busy");
+}

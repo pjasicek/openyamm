@@ -190,12 +190,25 @@ tables:
     keyColumn: "row"
     headerRow: 2
   # The cost the name-keyed patch cannot reach, by spell id: Mind Charm 5 (both Charms share a name; MAW's
-  # Spells2.txt). The damage spells' costs come from spellPowers in the generated patch.
+  # Spells2.txt). The damage spells' costs come from spellPowers in the generated patch. The Arcane school's costs,
+  # delays and damage (133-143; SPELLBOOK_EXPANSION_STUDY.md "MAW numbers"; Time Stop keeps the base 500 delay).
   - table: spells.txt
     mode: override
     path: content/spells_patch.txt
     keyColumn: 0
     headerRow: 0
+  # Arcane Magic in MAW's own class lines (the base row covers the Standard classes; the appended columns are empty).
+  - table: class_skills.txt
+    mode: override
+    path: content/class_skills_arcane_patch.txt
+    keyColumn: 0
+    headerRow: 0
+  # The Arcane books in MAW's treasure pool: the weights MAW gives their Dark counterparts.
+  - table: random_items.txt
+    mode: override
+    path: content/random_items_arcane_patch.txt
+    keyColumn: 0
+    headerRow: 2
   - table: npc.txt
     mode: override
     path: content/npc_respec_patch.txt

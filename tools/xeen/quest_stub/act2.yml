@@ -44,12 +44,12 @@ steps:
   - expect: {class: [3, Rogue], xp: 10000}
   # M8: the deed
   - talk: [4201, Newcastle]
-  - talk: [4201, m8]
+  - talk: [4201, "Buy the deed (12,000 gold)"]
   - expect: {not_qbit: m8.deed}
   - gold: 12000
-  - talk: [4201, m8]
+  - talk: [4201, "Buy the deed (12,000 gold)"]
   - expect: {qbit: m8.deed, item: deed_to_newcastle, gold: 0}
-  - hidden: [4201, m8]
+  - hidden: [4201, "Buy the deed (12,000 gold)"]
   # M9 offered; Q-C12 and the Temple of Yak (M10's first six coins)
   - talk: [4403, m9]
   - expect: {qbit: m9.started, not_qbit: m9.walls}
@@ -89,6 +89,11 @@ steps:
   - hook: m10.golem_vault
   - give: [megacredit, 5]
   - expect: {qbit: m10.golem_credits, award: m10.golems, count: [megacredit, 6], xp: 26000}
+  # M22 waits for Act IV: Ebenezer and Emerson name the permit, and Emerson keeps the coins (Discord report)
+  - talk: [4201, m9]
+  - expect: {last: "Excavation Permit from Artemus"}
+  - talk: [4403, m22]
+  - expect: {last: "won't sign anything while Crodo is missing", qbit: m22.dig_waits, count: [megacredit, 6]}
   # M12: the skull, for gems
   - hook: [m12.skull, false]
   - give: ["engine:177", 12]

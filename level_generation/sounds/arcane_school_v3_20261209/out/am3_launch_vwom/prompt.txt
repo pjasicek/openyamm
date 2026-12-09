@@ -1,0 +1,9 @@
+A glowing orb of magical energy launched: a round punchy vwom pulse with a phasey synthetic whoosh flying away and a soft crackle. Very short and tight, no reverb. No music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

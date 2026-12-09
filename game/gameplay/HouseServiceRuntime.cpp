@@ -13,6 +13,7 @@
 #include "game/party/Party.h"
 #include "game/items/PriceCalculator.h"
 #include "game/party/SkillData.h"
+#include "game/party/SpellSchool.h"
 #include "game/rules/GameRules.h"
 #include <algorithm>
 #include <array>
@@ -350,9 +351,23 @@ bool itemMatchesHouseRuleTypes(const ItemDefinition &itemDefinition, const std::
 }
 
 constexpr uint32_t SpellsPerSchool = 11;
-constexpr uint32_t MagicSchoolCount = 9;
+constexpr uint32_t MagicSchoolCount = 10;
 
-// Schools are numbered in spell id order: Fire, Air, Water, Earth, Spirit, Mind, Body, Light, Dark.
+// The school skill of each guild school number; a school's spells are its skill's spell id range.
+constexpr std::array<const char *, MagicSchoolCount> GuildSchoolSkillNames = {
+    "FireMagic",
+    "AirMagic",
+    "WaterMagic",
+    "EarthMagic",
+    "SpiritMagic",
+    "MindMagic",
+    "BodyMagic",
+    "LightMagic",
+    "DarkMagic",
+    "ArcaneMagic",
+};
+
+// Schools are numbered in skill order: Fire, Air, Water, Earth, Spirit, Mind, Body, Light, Dark, Arcane.
 std::vector<uint32_t> guildMagicSchools(const HouseEntry &houseEntry)
 {
     constexpr std::array<const char *, MagicSchoolCount> SingleSchoolGuildTypes = {
@@ -365,6 +380,7 @@ std::vector<uint32_t> guildMagicSchools(const HouseEntry &houseEntry)
         "Body Guild",
         "Light Guild",
         "Dark Guild",
+        "Arcane Guild",
     };
 
     for (uint32_t school = 0; school < MagicSchoolCount; ++school)
@@ -387,7 +403,7 @@ std::vector<uint32_t> guildMagicSchools(const HouseEntry &houseEntry)
 
     if (isHouseType(houseEntry, "Spell Shop"))
     {
-        return {0, 1, 2, 3, 4, 5, 6, 7, 8};
+        return {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     }
 
     return {};
@@ -940,11 +956,15 @@ std::vector<InventoryItem> generateGuildSpellbookStock(
     for (size_t shelf = 0; shelf < schools.size(); ++shelf)
     {
         std::vector<uint32_t> candidates;
+        const std::optional<std::pair<uint32_t, uint32_t>> spellRange =
+            spellIdRangeForMagicSkill(GuildSchoolSkillNames[schools[shelf]]);
 
-        for (uint32_t spellInSchool = 0; spellInSchool < maxSpellInSchool; ++spellInSchool)
+        for (uint32_t spellInSchool = 0; spellRange && spellInSchool < maxSpellInSchool
+             && spellRange->first + spellInSchool <= spellRange->second;
+             ++spellInSchool)
         {
             const std::optional<uint32_t> itemId = itemTable.spellbookItemIdForSpell(
-                schools[shelf] * SpellsPerSchool + spellInSchool + 1,
+                spellRange->first + spellInSchool,
                 houseEntry.worldId);
 
             if (itemId)

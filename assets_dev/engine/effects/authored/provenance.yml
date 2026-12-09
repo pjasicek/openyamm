@@ -211,3 +211,21 @@ conversions:
 - sprite: openyamm:effect-sprite/melee_mist
   source: openyamm
   conversion: tools/fx/generate_melee_effects.py; procedural melee contact artwork
+- sprite: openyamm:effect-sprite/arcane_rune_circle
+  source: openyamm
+  conversion: Codex image generation (level_generation/ui/arcane_school_20261207/masters/fx_rune_circle.png), white lines on black; alpha = line brightness plus a soft halo, 512 px
+- sprite: openyamm:effect-sprite/arcane_clock_ring
+  source: openyamm
+  conversion: Codex image generation (level_generation/ui/arcane_school_20261207/masters/fx_clock_ring.png), white lines on black; alpha = line brightness plus a soft halo, 512 px
+- sprite: openyamm:effect-sprite/arcane_mark_sigil
+  source: openyamm
+  conversion: Codex image generation (level_generation/ui/arcane_school_20261207/masters/fx_mark_sigil.png), white lines on black; alpha = line brightness plus a soft halo, 256 px
+- sprite: openyamm:effect-sprite/arcane_silence_sigil
+  source: openyamm
+  conversion: Codex image generation (level_generation/ui/arcane_school_20261207/masters/fx_silence_sigil.png), white lines on black; alpha = line brightness plus a soft halo, 256 px
+- sprite: openyamm:effect-sprite/arcane_shard
+  source: openyamm
+  conversion: level_generation/ui/arcane_school_20261207/scripts/install_fx.py; procedural faceted shard
+- sprite: openyamm:effect-sprite/arcane_comet_trail
+  source: openyamm
+  conversion: level_generation/ui/arcane_school_20261207/scripts/install_fx.py; procedural silky comet-tail strands, tileable along U

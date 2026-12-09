@@ -1,0 +1,53 @@
+# Arcane Missiles (138, ArcaneSpellRules.h): an Expert volley of skill 4 sends 3 homing missiles, one every 0.4 s, at
+# a Mercenary Captain held in place 1000 east of the party; all three strike it. The party pays the volley at the cast
+# and recovers its flight (3 x 0.4 s) plus the table's 60 ticks (1 s): still recovering after 2 s, ready after 2.6 s.
+# Then a volley at a second Captain that dies at once: the missiles turn on the Minotaur Battleleader beside it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_missiles.yml --scenario-no-color
+id: arcane.standard_missiles
+title: "Arcane Standard: Arcane Missiles fire a volley that homes in, turns on another monster and costs its recovery"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 195, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 2, actor_index: last, keep_recovery: true}
+  - assert: {projectiles: {source: party, homing: true, min_count: 1, max_count: 1}}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 2.0}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {recovering_members: 0}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {homing_ends: {hit: actor, min_count: 3, max_count: 3}}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1, max: 1}}
+  # The second volley's Captain (last-1) dies as the first missile leaves; the Battleleader (last), the only monster
+  # left, takes them all.
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - spawn_actor: {monster_id: 195, x: -8728, y: -11019, z: 160}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 66, x: -8628, y: -11019, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 2, actor_index: last-1}
+  - damage_actor: {actor_index: last-1, amount: 1000000}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {homing_ends: {hit: actor, min_count: 6, max_count: 6}}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 1, max: 1}}

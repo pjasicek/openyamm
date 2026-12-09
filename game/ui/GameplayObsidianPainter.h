@@ -3,6 +3,8 @@
 #include "engine/Utf8Text.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/party/Party.h"
+#include "game/party/SpellCooldowns.h"
+#include "game/tables/SpellTable.h"
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplayUiRuntime.h"
 #include "game/ui/SpellbookUiLayout.h"
@@ -359,6 +361,32 @@ public:
         const float iconHeight = handle->height * fit;
         texture(name, {box.x + (box.width - iconWidth) / 2, box.y + (box.height - iconHeight) / 2, iconWidth,
             iconHeight}, dim ? 0xff707070u : 0xffffffffu);
+    }
+
+    // The member's cooldown on a spell (SpellCooldowns.h) over its icon's box: the box darkens from the top by the
+    // share still to run, with the seconds left in its middle, shadowed, at 45 % of the box's height: the small digits
+    // on the orders' icons, Fondamento on the spellbook's pictures (user, 2026-12-08). Nothing while the spell is ready.
+    void spellCooldown(const Character &member, uint32_t spellId, const Rect &box) const
+    {
+        const float left = spellCooldownRemaining(member, spellId);
+        const SpellEntry *pSpell = left > 0.0f && m_context.spellTable() != nullptr
+            ? m_context.spellTable()->findById(int(spellId)) : nullptr;
+
+        if (pSpell == nullptr || box.width <= 0 || box.height <= 0)
+        {
+            return;
+        }
+
+        const float share = std::clamp(left / std::max(left, pSpell->cooldownSeconds), 0.0f, 1.0f);
+        fill({box.x, box.y, box.width, box.height * share}, GameplayObsidianColors::abgr(0x040608, 0xbc));
+        const float height = std::clamp(box.height / m_page.scale * 0.45f, 6.0f, 40.0f);
+        const char *pFont = height > 14.0f ? "Fondamento" : "SMALLNUM";
+        const std::string seconds = std::to_string(int(std::ceil(left)));
+        const float x = (box.x + box.width / 2 - m_page.x) / m_page.scale;
+        const float y = (box.y + box.height / 2 - m_page.y) / m_page.scale - height / 2;
+        const float shadow = std::max(1.0f, height / 16.0f);
+        text(pFont, height, GameplayObsidianColors::abgr(0x000000, 0xd0), seconds, x + shadow, y + shadow, 1);
+        text(pFont, height, GameplayObsidianColors::Ivory, seconds, x, y, 1);
     }
 
     // A member's face in an oval with a brass rim, greyed while they are down.

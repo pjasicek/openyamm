@@ -117,7 +117,7 @@ TABLES = [
 
 # MAW tables this tool does not generate, and where OpenYAMM has them instead; listed in the report.
 NOT_MAPPED = {
-    "tables:House rules.txt": "rows repeat their keys by section; the 2 spellbook-shop cells are "
+    "tables:House rules.txt": "rows repeat their keys by section; the 4 spellbook-shop cells are "
                               "content/house_rules_patch.txt",
     "tables:ObjList.txt": "not ported: MAW's 44 objects are projectile and item sprites; OpenYAMM draws projectiles "
                           "from its own effects",

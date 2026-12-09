@@ -1,0 +1,14 @@
+A magical shockwave pushed from an open hand: a deep soft concussive whump of air, a rippling glassy shimmer sweeping outward, a gust of wind with a few small stones skittering away, quick fade. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 30
+low_shelf:
+  hz: 110
+  db: 3
+loudness_db: -8
+score_bias: power

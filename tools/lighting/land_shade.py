@@ -79,6 +79,44 @@ def hide_groups(runs, standing_cogs):
     return sorted(tuple(sorted(cogs)) for cogs in groups.values())
 
 
+def destructible_runs(bmodels, destructibles):
+    """Kore W-9, an outdoor scene's `destructibles` for the bake: (runs, thin faces). A destructible that is not `thin`
+    hides every face of its models when it breaks, so the cogs of its standing faces are a run of their own (as a
+    script's run: hide_groups then makes them a land-shade state that leaves with it). A thin one (a pane, a hedge
+    panel) casts no shadow: its faces are returned as (model, face) pairs, lit but left out of what occludes. A
+    breakable whose standing faces lack a cog, or share one with a face of another model, is refused: the game applies a
+    state when all the faces of its cogs are hidden, which a break must do alone."""
+    models_of_cog = defaultdict(set)
+    for index, model in enumerate(bmodels):
+        for face in model['faces']:
+            if face['cog_number']:
+                models_of_cog[face['cog_number']].add(index)
+    runs, thin = [], set()
+    for entry in destructibles:
+        binding = entry.get('binding') or {}
+        name = entry.get('source_name') or 'destructible %s' % entry.get('source_object_index')
+        models = [binding.get('bmodel_index')] + list(binding.get('auxiliary_bmodel_indices') or [])
+        if any(not isinstance(index, int) or not 0 <= index < len(bmodels) for index in models):
+            raise ValueError('Destructible %s is bound to a model the map does not have: %s' % (name, models))
+        if entry.get('thin'):
+            thin.update((index, face) for index in models for face in range(len(bmodels[index]['faces'])))
+            continue
+        cogs = {face['cog_number'] for index in models for face in bmodels[index]['faces']
+                if not face['attributes'] & 0x2000}
+        if not cogs:
+            continue
+        if 0 in cogs:
+            raise ValueError('Destructible %s has standing faces without a cog: its land-shade state needs a number on '
+                             'every face (Map Studio gives a structure\'s `destructible` its own), or mark it `thin`'
+                             % name)
+        shared = sorted(cog for cog in cogs if models_of_cog[cog] - set(models))
+        if shared:
+            raise ValueError('Destructible %s shares cogs %s with other models: its faces need cogs of their own'
+                             % (name, shared))
+        runs.append(frozenset(cogs))
+    return runs, thin
+
+
 class TerrainGrid:
     """World coordinates of the terrain page's texels: row 0 is the north edge, as the page's rows are stored."""
 

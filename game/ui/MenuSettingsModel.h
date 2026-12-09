@@ -10,6 +10,9 @@ namespace OpenYAMM::Game
 // The menu edits only its player-facing fields; debug, startup and content settings retain their owner.
 std::string menuSettingValue(const GameSettings &settings, std::string_view id);
 bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std::string &value);
+// A HUD size group (party_bar_size, top_bar_size, minimap_size) without a size of its own, following hud_size; its
+// value reads as the HUD size, and setting it "global" makes it follow again.
+bool menuSettingFollowsGlobal(const GameSettings &settings, std::string_view id);
 // Graphics quality presets: "low", "medium" or "high" when every detail option they own matches, else "custom".
 std::string graphicsQualityPreset(const GameSettings &settings);
 bool applyGraphicsQualityPreset(GameSettings &settings, std::string_view preset);

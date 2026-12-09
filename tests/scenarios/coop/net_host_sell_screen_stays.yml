@@ -1,0 +1,59 @@
+id: coop.net_host_sell_screen_stays
+title: "Co-op - the host's Sell screen stays open while the world runs under the shop"
+world: mm8
+mode: faithful
+tags: [coop, regression, shops]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-12-04: the host selling in co-op was put back to the Sell, Identify and Repair choice every few
+        seconds. With other players the world runs under the host's shop, and each map timer (or a monster another
+        player kills) presented the shop's dialogue again, which closes its Sell screen. A dialogue on screen now
+        stays as it is, as indoors.
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - grant_item: {item_id: 1, member_index: 0}
+  - grant_item: {item_id: 1, member_index: 0}
+  - note:
+      text: The host walks into True Mettle (house 1) and opens Sell under Display Equipment.
+  - lua_event: {source: "evt.EnterHouse(1)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Display Equipment"}
+  - advance_runtime: {seconds: 1}
+  - select_topic: {match_label: "Sell"}
+  - advance_runtime: {seconds: 1}
+  - note:
+      text: >-
+        A sale is a click on the party's inventory (its grid starts at 7, 32 of the 640 by 480 screen, 32 pixels a
+        cell): the first sword sells, and after twenty seconds of the world running so does the second.
+  - play_lua:
+      source: |
+        local function sell(when)
+          local before = gold()
+          for y = 0, 8 do
+            for x = 0, 13 do
+              if gold() == before then hud_click(23 + x * 32, 48 + y * 32) end
+            end
+          end
+          if gold() == before then error('nothing sold ' .. when .. ': the Sell screen closed') end
+        end
+        sell('at first')
+        wait(20)
+        sell('after twenty seconds')

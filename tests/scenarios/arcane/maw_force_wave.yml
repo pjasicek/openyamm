@@ -1,0 +1,39 @@
+# Force Wave (134, ArcaneSpellRules.h): a 90 degree cone 4 m (420 units) deep along the party's view. Two
+# Minotaur Battleleaders about 280 in front are hurt, staggered for half a second and thrown back 5 m (525
+# units) at Grandmaster; the one 250 behind the party is untouched.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_force_wave.yml --scenario-no-color
+id: arcane.maw_force_wave
+title: "Arcane MAW: Force Wave throws back the monsters in front of the party"
+world: mm6
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # Two in front, one behind (last-2, last-1, last).
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11439, z: 160}
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11199, z: 160}
+  - spawn_actor: {monster_id: 66, x: -9978, y: -11319, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 134, skill: 10, mastery: 4}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 2, max: 2}}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: stun, effect_min: 0.3, effect_max: 0.5}}
+  - assert: {turn_based: {actor_index: last, actor_effect: stun, effect_max: 0.0}}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {actor_visible: {actor_index: last-2, far: {x: -9728, y: -11319, min_distance: 550}}}
+  - assert: {actor_visible: {actor_index: last-1, far: {x: -9728, y: -11319, min_distance: 550}}}

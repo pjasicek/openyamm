@@ -1,0 +1,10 @@
+A large crystal singing bowl and several tuned glass chimes struck together at once, one rich shimmering magical chord, warm low resonance under bright glassy overtones, slowly beating and ringing out. Clean, close, no music, no voice.
+
+kind: sfx
+duration: 3.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

@@ -2,6 +2,7 @@
 
 #include "game/gameplay/GameMechanics.h"
 #include "game/rules/ActorRulesetFacts.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/DamagePipeline.h"
 #include "game/rules/PartyBlastFacts.h"
 
@@ -68,6 +69,9 @@ struct MonsterDamageHit
     float targetEdgeDistance = -1.0f;
     // Rules pipeline scratch: the share of the hit a spell's weapon added (MAW's Spellstrike), for its status text.
     double weaponShare = 0;
+    // Arcane Mark on the struck monster: the percent more a party spell deals (missileSpellId set), after the
+    // resistance (Standard: its own stage; MAW: with the damage-taken stacks).
+    int spellDamageTakenPercent = 0;
     std::mt19937 *pRng = nullptr;
     bool stop = false;
 };
@@ -100,6 +104,9 @@ struct PartyMissileSource
     const Party *pParty = nullptr;
     size_t attackerMemberIndex = 0;
     float targetEdgeDistance = -1.0f;
+    // The struck monster's Arcane Mark and Spell Reaver (GameplayActorService::arcaneHitModifiers): a reaved monster's
+    // nine magic resistances count half against the hit, a mark adds to a spell.
+    ArcaneHitModifiers arcane;
 };
 
 // A monster's attack reaching a party member, before it lands.
@@ -226,6 +233,9 @@ struct CharacterSpellCast
     int monstersNearTarget = 0;
     // Read from a scroll: the scroll's skill and mastery, not the reader's.
     bool fromScroll = false;
+    // The weapons' enchantments and Fire Aura stay out of the damage (MAW): an Arcane Missiles volley's missiles
+    // after the first, which add them once a volley.
+    bool withoutWeaponEnchantments = false;
 };
 
 // What one hit of a party damage spell deals before its target's resistances (the spell inspect window): the least, the

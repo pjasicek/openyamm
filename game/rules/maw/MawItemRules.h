@@ -81,7 +81,7 @@ public:
         std::mt19937 &rng) const;
     // A reagent's item level is a third of the lower of its drop level and the party's total level, an eighth in
     // Austerity (IT:1110-1123); the level raises its power in the mix. A spellbook found outside a shop is sealed: it
-    // becomes its school's Magic Book (971-979) and keeps the book's id in craftState (SP:3708-3726).
+    // becomes its school's Magic Book (971-979; Arcane 980) and keeps the book's id in craftState (SP:3708-3726).
     void rollPlainItem(
         InventoryItem &item,
         const ItemDefinition &itemDefinition,

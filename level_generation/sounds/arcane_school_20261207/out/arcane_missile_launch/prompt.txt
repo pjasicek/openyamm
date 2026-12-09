@@ -1,0 +1,10 @@
+A single small magic missile fired: a tight punchy pop with a short bright zip and a tiny crystalline whistle. Very short. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 80
+loudness_db: -10

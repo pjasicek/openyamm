@@ -1,0 +1,17 @@
+# Lane E items 3 and 4: a Warding Rune aimed with the ground selector and set down by a click, then waiting armed
+# where it was put. oute3, looking east; HUD off.
+output_dir: ..
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - console: actor kill 4000
+  - pointer_move: [800, 600]
+  - console: projectile aim 139 10 4
+  - wait: 0.8
+  - capture: 11_rune_selector_before_click
+  - pointer_down: [800, 600]
+  - wait: 0.3
+  - pointer_up: [800, 600]
+  - wait: 2.5
+  - capture: 11_rune_armed_outdoor

@@ -855,7 +855,18 @@ uint64_t GameAudioSystem::playResolvedSound(
         m_activeGroupInstanceIds[group] = instanceId;
     }
 
+    if (soundId != 0)
+    {
+        ++m_playedSoundCounts[soundId];
+    }
+
     return instanceId;
+}
+
+uint32_t GameAudioSystem::playedSoundCount(uint32_t soundId) const
+{
+    const std::unordered_map<uint32_t, uint32_t>::const_iterator it = m_playedSoundCounts.find(soundId);
+    return it != m_playedSoundCounts.end() ? it->second : 0;
 }
 
 float GameAudioSystem::targetMusicVolume() const
@@ -1174,10 +1185,10 @@ std::optional<uint32_t> GameAudioSystem::resolveCharacterVoiceId(const Character
     return std::nullopt;
 }
 
-void GameAudioSystem::setBackgroundMusicTrack(int redbookTrack, float repeatGapSeconds)
+void GameAudioSystem::setBackgroundMusicTrack(int redbookTrack, MusicPlayback playback)
 {
     const int normalizedTrack = std::max(redbookTrack, 0);
-    m_musicRepeatGapSeconds = std::max(repeatGapSeconds, 0.0f);
+    m_musicPlayback = {playback.repeat, std::max(playback.repeatGapSeconds, 0.0f)};
 
     if (audioTraceEnabled())
     {
@@ -1413,7 +1424,7 @@ bool GameAudioSystem::startBackgroundMusicTrack(int redbookTrack)
     Engine::AudioSystem::PlaybackOptions options = {};
     options.volume = 0.0f;
     const uint64_t instanceId =
-        m_audioSystem.playStream(std::make_shared<MusicStream>(pTrack, m_musicRepeatGapSeconds), options);
+        m_audioSystem.playStream(std::make_shared<MusicStream>(pTrack, m_musicPlayback), options);
 
     if (instanceId == 0)
     {

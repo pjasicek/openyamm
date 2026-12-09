@@ -20,7 +20,8 @@ namespace OpenYAMM::Game
 namespace
 {
 constexpr std::array<const char *, StatDamageSchoolCount> DamageSchoolNames = {
-    "physical", "fire", "air", "water", "earth", "spirit", "mind", "body", "light", "dark", "energy", "irresistible"};
+    "physical", "fire", "air", "water", "earth", "spirit", "mind", "body", "light", "dark", "energy", "irresistible",
+    "arcane"};
 constexpr std::array<const char *, size_t(GoldReason::Count)> GoldReasonNames = {
     "other", "loot_corpse", "loot_chest", "loot_ground", "event", "sold", "shop", "training", "temple", "guild",
     "travel", "tavern", "bank", "defeat"};

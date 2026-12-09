@@ -912,7 +912,16 @@ std::string formatNpcProfessionText(
     const uint32_t hour = static_cast<uint32_t>(std::max(0.0f, currentGameMinutes) / 60.0f) % 24u;
     const std::string timeOfDay =
         hour <= 8u ? Engine::tr("morning") : (hour <= 16u ? Engine::tr("afternoon") : Engine::tr("evening"));
-    const std::array<std::pair<std::string, std::string>, 14> replacements = {{
+    // %09 ("lost %09 way") and %10 ("my %10", "%10 %02") follow the active character's sex.
+    constexpr uint32_t CharacterSexFemale = 1;
+    const bool memberIsFemale = pActiveMember != nullptr && pActiveMember->sexId == CharacterSexFemale;
+    const std::string memberPossessive = memberIsFemale
+        ? Engine::trc("possessive of the active character", "her")
+        : Engine::trc("possessive of the active character", "his");
+    const std::string memberAddress = memberIsFemale
+        ? Engine::trc("NPC addressing the active character", "Lady")
+        : Engine::trc("NPC addressing the active character", "Lord");
+    const std::array<std::pair<std::string, std::string>, 16> replacements = {{
         {"%01", Engine::localize(npc.name)},
         {"%02", memberName},
         {"%04", std::to_string(profession.weeklyCost)},
@@ -920,6 +929,8 @@ std::string formatNpcProfessionText(
         {"%06", className},
         {"%07", className},
         {"%08", reputationLabel(effectiveReputation)},
+        {"%09", memberPossessive},
+        {"%10", memberAddress},
         {"%11", reputationLabel(effectiveReputation)},
         {"%12", reputationLabel(requiredReputation.value_or(effectiveReputation))},
         {"%13", memberName},
@@ -1165,6 +1176,15 @@ EventDialogContent buildEventDialogContent(
         if (context.titleOverride.has_value())
         {
             dialog.title = Engine::localizeKnown(*context.titleOverride);
+        }
+
+        // An event box's own heading (Kore S-4): the title over the panel, the picture in the portrait's frame.
+        dialog.houseTitle = context.headingTitle;
+
+        if (!context.headingPicture.empty())
+        {
+            dialog.participantVisual = EventDialogParticipantVisual::Picture;
+            dialog.participantTextureName = context.headingPicture;
         }
 
         // An event's choice box: one button per answer. The game's own question (a co-op travel vote) is one too,
@@ -2166,6 +2186,19 @@ EventDialogContent buildEventDialogContent(
     }
 
     return dialog;
+}
+
+size_t eventDialogVisibleActionCount(const EventDialogContent &dialog)
+{
+    constexpr size_t StandardDialogVisibleActions = 5;
+    constexpr size_t EventChoiceVisibleActions = 8;
+    const bool eventChoiceBox = !dialog.actions.empty()
+        && std::all_of(dialog.actions.begin(), dialog.actions.end(),
+            [](const EventDialogAction &action)
+            {
+                return action.kind == EventDialogActionKind::EventChoice;
+            });
+    return std::min(dialog.actions.size(), eventChoiceBox ? EventChoiceVisibleActions : StandardDialogVisibleActions);
 }
 
 bool transitionResetPopupOpen(const EventDialogContent &dialog)

@@ -3,6 +3,7 @@
 #include "engine/AudioSystem.h"
 #include "game/tables/CharacterDollTable.h"
 #include "game/party/Party.h"
+#include "game/audio/MusicPlayback.h"
 #include "game/audio/SoundCatalog.h"
 #include "game/audio/SoundIds.h"
 #include "game/tables/SpellTable.h"
@@ -73,8 +74,9 @@ public:
     std::optional<std::string> soundVirtualPathByName(SoundScope scope, const std::string &soundName) const;
     // True while the speaker's latest speech line is this speech and has not finished.
     bool isSpeechPlaying(uint32_t speakerKey, SpeechId speechId) const;
-    // repeatGapSeconds: the silence between two plays of the track (world.yml music; 0 loops it seamlessly).
-    void setBackgroundMusicTrack(int redbookTrack, float repeatGapSeconds = 0.0f);
+    // playback: whether the track plays once or repeats, and the silence between two plays (world.yml music and the
+    // map_music setting). A track that played once and ended starts again when set again.
+    void setBackgroundMusicTrack(int redbookTrack, MusicPlayback playback = {});
     // Battle music (world.yml music battleTrack; MM9): while active, the track plays in place of the map's, which waits
     // paused; once inactive it fades out over fadeSeconds and the map's track resumes where it stopped, fading in as
     // fast. Called every frame; track 0 or inactive with no battle music playing does nothing.
@@ -174,6 +176,8 @@ public:
     void setSoundInstancePosition(uint64_t instanceId, const WorldPosition &position);
     void stopGroup(PlaybackGroup group);
     void stopAllPlayback();
+    // How often a sound id has started playing since the system started (scenario checks: a spell's sound was heard).
+    uint32_t playedSoundCount(uint32_t soundId) const;
 
 private:
     bool m_playbackHeld = false;
@@ -231,7 +235,7 @@ private:
     std::unordered_map<int, std::shared_ptr<const std::vector<uint8_t>>> m_loadedMusicTracks;
     int m_activeMusicTrack = 0;
     int m_pendingMusicTrack = 0;
-    float m_musicRepeatGapSeconds = 0.0f;   // of the latest setBackgroundMusicTrack: tracks start with it
+    MusicPlayback m_musicPlayback;   // of the latest setBackgroundMusicTrack: tracks start with it
     // Battle music over the map's track (setBattleMusic): the map's instance stays paused under it (suspended).
     int m_battleMusicTrack = 0;
     uint64_t m_battleMusicInstanceId = 0;
@@ -248,5 +252,6 @@ private:
     float m_soundVolume = 1.0f;
     float m_musicVolume = 1.0f;
     float m_voiceVolume = 1.0f;
+    std::unordered_map<uint32_t, uint32_t> m_playedSoundCounts;
 };
 }

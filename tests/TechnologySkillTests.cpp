@@ -164,7 +164,7 @@ TEST_CASE("technology skills are appended after the classic skill ids")
         "IdentifyMonster", "Armsmaster", "Stealing", "Alchemy", "Learning", "Throwing"};
     const std::vector<std::string> allSkills = allCanonicalSkillNames();
 
-    REQUIRE_EQ(allSkills.size(), 49u);
+    REQUIRE_EQ(allSkills.size(), 50u);
     CHECK(std::equal(classicSkills.begin(), classicSkills.end(), allSkills.begin()));
     CHECK_EQ(FirstTechnologySkillId, 40u);
     CHECK_EQ(skillNameForSkillId(40).value_or(""), "EnergyGuns");
@@ -175,7 +175,17 @@ TEST_CASE("technology skills are appended after the classic skill ids")
     CHECK_EQ(skillNameForSkillId(47).value_or(""), "Retaliation");
     // Implants (once the technology skill Cybernetics) came after MAW's skills.
     CHECK_EQ(skillNameForSkillId(ImplantsSkillId).value_or(""), "Implants");
-    CHECK_FALSE(skillNameForSkillId(49).has_value());
+    // Arcane Magic, the tenth magic school, came after Implants.
+    CHECK_EQ(skillNameForSkillId(ArcaneMagicSkillId).value_or(""), "ArcaneMagic");
+    CHECK_EQ(ArcaneMagicSkillId, 49u);
+    CHECK_FALSE(skillNameForSkillId(50).has_value());
+    CHECK_EQ(canonicalSkillName("Arcane"), "ArcaneMagic");
+    CHECK_EQ(canonicalSkillName("arcane"), "ArcaneMagic");
+    CHECK_EQ(canonicalSkillName("Arcane Magic"), "ArcaneMagic");
+    CHECK_EQ(displaySkillName("ArcaneMagic"), "Arcane Magic");
+    CHECK_FALSE(isTechnologySkill("ArcaneMagic"));
+    CHECK_FALSE(isRulesetSkill("ArcaneMagic"));
+    CHECK_FALSE(isTaughtOnlySkill("ArcaneMagic"));
     CHECK_FALSE(isTechnologySkill("Implants"));
     CHECK_FALSE(isRulesetSkill("Implants"));
     CHECK(isTaughtOnlySkill("Implants"));
@@ -227,7 +237,7 @@ TEST_CASE("the sheet's skill groups are unchanged and Technology shows only with
         std::vector<std::string>{"LeatherArmor", "ChainArmor", "PlateArmor", "Shield", "Dodging", "Cover", "Retaliation",
             "ManaShield"});
     CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Misc).size(), implantsAvailable() ? 13u : 12u);
-    CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Magic).size(), 12u);
+    CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Magic).size(), 13u);
     CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Technology),
         std::vector<std::string>{"EnergyGuns", "EnergyBlades", "ShieldTech", "Hacking"});
 
@@ -746,6 +756,41 @@ TEST_CASE("an item of Power adds five worn levels (OY-199)")
     member.level = 10;
     ItemEnchantRuntime::applySpecialEnchantBonus(member, SpecialItemEnchantKind::Power);
     CHECK_EQ(member.equippedLevelBonus, 5);
+}
+
+TEST_CASE("an item's HalfLearnedSkill<School> flag adds half the learned school skill (Xeen's Solaris, D-247)")
+{
+    CHECK_EQ(itemHalfLearnedSkillFlagSkill("HalfLearnedSkillDarkMagic"), "DarkMagic");
+    CHECK(itemHalfLearnedSkillFlagSkill("HalfLearnedSkillSword").empty());
+    CHECK_EQ(itemHalfLearnedSkillFlagSkill("HalfLearnedSkillWaterMagic"), "WaterMagic");
+    CHECK(itemHalfLearnedSkillFlagSkill("HalfMissileDamage").empty());
+
+    Character member = {};
+    member.skills["LightMagic"] = {"LightMagic", 10, SkillMastery::Expert};
+    ItemContentEffect effect = {};
+    effect.flags = {"HalfLearnedSkillLightMagic", "HalfLearnedSkillMindMagic"};
+    ItemEnchantRuntime::applyContentEffect(effect, member, WeaponDamageScope::AllAttacks);
+    CHECK_EQ(member.itemSkillBonuses["LightMagic"], 5);
+    // No Mind Magic learned: nothing to raise.
+    CHECK_EQ(member.itemSkillBonuses.count("MindMagic"), 0u);
+}
+
+TEST_CASE("a worn item's hit-point drain spares a Lich, as Ethric's Staff does (Xeen's Marrow, D-247)")
+{
+    ItemContentEffect effect = {};
+    effect.healthRegenPerSecond = -1.0f;
+    effect.spellRegenPerSecond = 1.0f;
+
+    Character living = {};
+    living.className = "Sorcerer";
+    ItemEnchantRuntime::applyContentEffect(effect, living, WeaponDamageScope::AllAttacks);
+    CHECK_EQ(living.healthRegenPerSecond, doctest::Approx(-1.0f));
+
+    Character lich = {};
+    lich.className = "Lich";
+    ItemEnchantRuntime::applyContentEffect(effect, lich, WeaponDamageScope::AllAttacks);
+    CHECK_EQ(lich.healthRegenPerSecond, doctest::Approx(0.0f));
+    CHECK_EQ(lich.spellRegenPerSecond, doctest::Approx(1.0f));
 }
 
 TEST_CASE("characters age with the calendar and with magical ageing (OY-349)")

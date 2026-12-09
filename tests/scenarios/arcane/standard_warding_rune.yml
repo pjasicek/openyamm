@@ -1,0 +1,54 @@
+# Warding Rune (139, ArcaneSpellRules.h): an Expert caster keeps one rune, so a second rune replaces the first. A
+# Mercenary Captain set down on the first rune's spot sets nothing off; one set down beside the second (within 2 m)
+# sets it off: it is hurt (1-6 a point of skill 4) and rooted for 2 s. Then a third rune in the path of a Minotaur
+# Battleleader walking up to the party: it steps on it and is hurt.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_warding_rune.yml --scenario-no-color
+id: arcane.standard_warding_rune
+title: "Arcane Standard: Warding Rune goes off under a monster, roots it and keeps one rune at Expert"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - cast_spell: {member_index: 0, spell_id: 139, skill: 4, mastery: 2, target_point: [-9228, -11319, 160]}
+  - advance_runtime: {seconds: 1.5}
+  - cast_spell: {member_index: 0, spell_id: 139, skill: 4, mastery: 2, target_point: [-9228, -10719, 160]}
+  - advance_runtime: {seconds: 1.5}
+  # The first rune is gone: nothing goes off under this Captain.
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 0, max: 0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_root, effect_max: 0.0}}
+  # The second rune goes off under this one.
+  - spawn_actor: {monster_id: 195, x: -9168, y: -10719, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1, max: 1}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_root, effect_min: 1.7, effect_max: 2.0}}
+  # A monster's spell effects stand still while it reels from a blow (about 0.6 s), so the 2 s root ends by 2.8 s.
+  - advance_runtime: {seconds: 2.8}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_root, effect_max: 0.0}}
+  # A rune in the way of a monster walking up to the party (the Captains gone first).
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 0.5}
+  - cast_spell: {member_index: 0, spell_id: 139, skill: 4, mastery: 2, target_point: [-9428, -11319, 160]}
+  - advance_runtime: {seconds: 1.5}
+  - spawn_actor: {monster_id: 66, x: -8428, y: -11319, z: 160}
+  - advance_runtime: {seconds: 8.0}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 1, max: 1}}

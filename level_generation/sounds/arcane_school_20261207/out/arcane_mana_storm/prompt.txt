@@ -1,0 +1,14 @@
+A violent magical storm unleashed forward: a roaring rush of wind and swirling energy, sharp crackling electric arcs and glassy sparkles inside it, a deep rumble under it, building fast and blowing away. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 30
+low_shelf:
+  hz: 110
+  db: 3
+loudness_db: -7
+score_bias: power

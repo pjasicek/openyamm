@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 
 namespace OpenYAMM::Game
 {
@@ -45,6 +46,8 @@ struct LegacyLuaExportLookups
     std::unordered_map<uint32_t, std::string> mapEncounterNames;
     std::unordered_map<uint32_t, std::string> spellNames;
     std::unordered_map<uint32_t, std::string> questNotes;
+    // The QBits of quests.txt rows with a quest text: the journal's quests, whose hand-ins the global metadata lists.
+    std::unordered_set<uint32_t> journalQuestQBits;
     std::unordered_map<uint32_t, std::string> autonoteTexts;
     std::unordered_map<uint32_t, std::string> awardTexts;
     std::unordered_map<uint32_t, uint32_t> qbitRemaps;

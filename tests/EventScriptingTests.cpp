@@ -1,4 +1,5 @@
 #include "doctest/doctest.h"
+#include "game/events/EventDialogContent.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/ISceneEventContext.h"
 #include "game/events/ScriptedEventProgram.h"
@@ -8,10 +9,14 @@
 #include "game/gameplay/ScriptedActorMoves.h"
 #include "game/indoor/IndoorLightingRuntime.h"
 #include "game/indoor/IndoorMapData.h"
+#include "game/maps/SaveGame.h"
 #include "game/party/Party.h"
+#include "game/party/PartySpellSystem.h"
+#include "game/rules/maw/MawRules.h"
 #include "game/ui/GameplayUiController.h"
 #include "tests/PartySpellTestHarness.h"
 
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -1270,4 +1275,250 @@ TEST_CASE("an event that gives experience and shows no text of its own says how 
     REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9031, runtimeState, &party));
     REQUIRE_EQ(runtimeState.statusMessages.size(), 1u);
     CHECK_EQ(runtimeState.statusMessages.front(), "+500 Experience.");
+}
+
+TEST_CASE("evt.TownPortalRefusal says why a Town Portal would be refused here and now, as the cast does (Kore S-13)")
+{
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9045, \"Way home\", function()\n"
+        "    evt.StatusText(evt.TownPortalRefusal() or \"free\")\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@town_portal_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+    TurnBasedScene scene;
+    Party party = {};
+    PartySeed seed = {};
+    seed.members.resize(1);
+    party.seed(seed);
+    const auto ask = [&]()
+    {
+        REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9045, runtimeState, &party, &scene));
+        return PartySpellSystem::townPortalRefusal(party, scene);
+    };
+
+    // Free: a map that allows it, nobody near.
+    CHECK_FALSE(ask().has_value());
+
+    // A hostile that has seen the party, beside it: Standard still allows it here (its skill rule is the caster's).
+    GameplayRuntimeActorState hostile = {};
+    hostile.hostileToParty = true;
+    hostile.hasDetectedParty = true;
+    hostile.preciseX = 300.0f;
+    hostile.radius = 40;
+    scene.addActor(hostile);
+    CHECK_FALSE(ask().has_value());
+
+    // Under MAW's Beyond Madness the ruleset refuses it with enemies near, in its own words.
+    RulesetOptions options;
+    options.challengeMode = RulesetChallengeMode::BeyondMadness;
+    const std::unique_ptr<MawRules> madness = std::make_unique<MawRules>(options, MawMapLevels{});
+    party.setRules(&madness->gameRules());
+    REQUIRE(ask().has_value());
+    CHECK_EQ(*PartySpellSystem::townPortalRefusal(party, scene), "Madness is not a place for cowards");
+
+    // A map that forbids Town Portal refuses before anything else.
+    scene.setNoTeleportMap(true);
+    REQUIRE(ask().has_value());
+    CHECK_EQ(*PartySpellSystem::townPortalRefusal(party, scene), "Spell failed");
+
+    CHECK_EQ(runtimeState.statusMessages,
+        std::vector<std::string>{"free", "free", "Madness is not a place for cowards", "Spell failed"});
+
+    // Without a party or a world (a script run outside a map) the call answers nil.
+    runtimeState.statusMessages.clear();
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9045, runtimeState, &party));
+    CHECK_EQ(runtimeState.statusMessages, std::vector<std::string>{"free"});
+    party.setRules(nullptr);
+}
+
+namespace
+{
+// Records the actor placements an event asks for, in both forms (Kore W-12).
+class PlacementScene : public MissileScene
+{
+public:
+    bool setMapActorPosition(size_t actorIndex, float, float, float z) override
+    {
+        calls.push_back("ground " + std::to_string(actorIndex) + " " + std::to_string(static_cast<int>(z)));
+        return true;
+    }
+
+    bool setMapActorPositionInAir(size_t actorIndex, float, float, float z) override
+    {
+        calls.push_back("air " + std::to_string(actorIndex) + " " + std::to_string(static_cast<int>(z)));
+        return true;
+    }
+
+    std::vector<std::string> calls;
+};
+}
+
+TEST_CASE("evt.SetMapActorPosition with a fifth argument true asks the world to put the walker in the air (Kore W-12)")
+{
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9046, \"Drop\", function()\n"
+        "    evt.SetMapActorPosition(2, 10, 20, 448)\n"
+        "    evt.SetMapActorPosition(3, 10, 20, 448, true)\n"
+        "    evt.SetMapActorPosition(4, 10, 20, 448, false)\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@actor_position_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+    PlacementScene scene;
+
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9046, runtimeState, nullptr, &scene));
+    CHECK_EQ(scene.calls, std::vector<std::string>{"ground 2 448", "air 3 448", "ground 4 448"});
+}
+
+TEST_CASE("evt.GetPartyMemberName names a member; evt.SetMapNote and evt.RemoveMapNote pin the map (Kore S-1, S-2)")
+{
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9047, \"Names\", function()\n"
+        "    evt.StatusText(evt.GetPartyMemberName(1) .. \"/\" .. tostring(evt.GetPartyMemberName(2))\n"
+        "        .. \"/\" .. tostring(evt.GetPartyMemberName(-1)))\n"
+        "    evt.StatusText(tostring(evt.SetMapNote(121101, 100.4, -200, \"A ripe Cradle\")))\n"
+        "    evt.StatusText(tostring(evt.SetMapNote(121102, 5, 6, \"Elsewhere\", \"KR_LASTLEAF.odm\")))\n"
+        "    evt.StatusText(tostring(evt.SetMapNote(1000000, 0, 0, \"The player's own range\")))\n"
+        "end)\n"
+        "RegisterGlobalEvent(9048, \"Unpin\", function()\n"
+        "    evt.StatusText(tostring(evt.RemoveMapNote(121101)) .. \"/\" .. tostring(evt.RemoveMapNote(121101)))\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@map_note_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+    runtimeState.mapFileName = "kr_firstleaf.odm";
+    Party party = {};
+    PartySeed seed = {};
+    Character member = {};
+    member.name = "Ada";
+    seed.members.push_back(member);
+    member.name = "Brom";
+    seed.members.push_back(member);
+    party.seed(seed);
+
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9047, runtimeState, &party));
+    CHECK_EQ(runtimeState.statusMessages, std::vector<std::string>{"Brom/nil/nil", "true", "true", "false"});
+    const JournalMapNote *pNote = party.campaign().findJournalMapNote("kr_firstleaf.odm", 121101);
+    REQUIRE(pNote != nullptr);
+    CHECK_EQ(pNote->x, 100);
+    CHECK_EQ(pNote->y, -200);
+    CHECK_EQ(pNote->text, "A ripe Cradle");
+    CHECK_FALSE(pNote->personal);
+    CHECK(party.campaign().findJournalMapNote("kr_lastleaf.odm", 121102) != nullptr);
+    CHECK(party.campaign().findJournalMapNote("kr_firstleaf.odm", 1000000) == nullptr);
+
+    runtimeState.statusMessages.clear();
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9048, runtimeState, &party));
+    CHECK_EQ(runtimeState.statusMessages, std::vector<std::string>{"true/false"});
+    CHECK(party.campaign().findJournalMapNote("kr_firstleaf.odm", 121101) == nullptr);
+}
+
+TEST_CASE("evt.PlayActorClip's fourth argument plays the clip over the actor's motion (Kore, lane C's held clip)")
+{
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9049, \"Clips\", function()\n"
+        "    evt.PlayActorClip(3, \"Sleep\", \"hold\", true)\n"
+        "    evt.PlayActorClip(4, \"Dock\", \"hold\")\n"
+        "    evt.PlayActorClip(5, \"Wake\", false, true)\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@held_clip_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+    Party party = {};
+
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9049, runtimeState, &party));
+    REQUIRE(runtimeState.actorPresentations.contains(3));
+    CHECK(runtimeState.actorPresentations[3].hold);
+    CHECK(runtimeState.actorPresentations[3].overMotion);
+    CHECK(runtimeState.actorPresentations[4].hold);
+    CHECK_FALSE(runtimeState.actorPresentations[4].overMotion);
+    CHECK_FALSE(runtimeState.actorPresentations[5].hold);
+    CHECK_FALSE(runtimeState.actorPresentations[5].loop);
+    CHECK(runtimeState.actorPresentations[5].overMotion);
+}
+
+TEST_CASE("evt.AskChoiceWithAnswerSteps' fifth argument heads an event's box with a title and a picture (Kore S-4)")
+{
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9050, \"Cradle\", function()\n"
+        "    evt.AskChoiceWithAnswerSteps(9050, 2, \"A Cradle.\", {{Answer = \"Ironwood nut\", Step = 1}},\n"
+        "        {Title = \"Cradle\", Picture = \"kr_box_cradle\"})\n"
+        "end)\n"
+        "RegisterGlobalEvent(9051, \"No seed\", function()\n"
+        "    evt.AskChoiceWithAnswerSteps(9051, 2, \"A Cradle. You carry no seed.\", {},\n"
+        "        {Title = \"Cradle\", Picture = \"kr_box_cradle\"})\n"
+        "end)\n"
+        "RegisterGlobalEvent(9052, \"Plain\", function()\n"
+        "    evt.AskChoiceWithAnswerSteps(9052, 2, \"Which way?\", {{Answer = \"North\", Step = 1}})\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@box_heading_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    Party party = {};
+    const auto build =
+        [](EventRuntimeState &state)
+        {
+            return buildEventDialogContent(
+                state, 0, true, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f);
+        };
+
+    EventRuntimeState boxState = {};
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9050, boxState, &party));
+    REQUIRE(boxState.pendingDialogueContext.has_value());
+    CHECK_EQ(boxState.pendingDialogueContext->headingTitle, "Cradle");
+    CHECK_EQ(boxState.pendingDialogueContext->headingPicture, "kr_box_cradle");
+    const EventDialogContent box = build(boxState);
+    CHECK_EQ(box.houseTitle, "Cradle");
+    CHECK(box.participantVisual == EventDialogParticipantVisual::Picture);
+    CHECK_EQ(box.participantTextureName, "kr_box_cradle");
+    REQUIRE_EQ(box.actions.size(), 1u);
+    CHECK_EQ(box.actions[0].label, "Ironwood nut");
+
+    // An open box keeps its heading over a save and a load (save version 209).
+    GameSaveData save = {};
+    save.hasOutdoorRuntimeState = true;
+    save.outdoorWorld.eventRuntimeState = boxState;
+    const uint64_t ticks = uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
+    const std::filesystem::path path =
+        std::filesystem::temp_directory_path() / ("openyamm_box_heading_" + std::to_string(ticks) + ".oysav");
+    REQUIRE_MESSAGE(saveGameDataToPath(path, save, error), error.c_str());
+    const std::optional<GameSaveData> loaded = loadGameDataFromPath(path, error);
+    std::filesystem::remove(path);
+    REQUIRE_MESSAGE(loaded.has_value(), error.c_str());
+    REQUIRE(loaded->outdoorWorld.eventRuntimeState.has_value());
+    REQUIRE(loaded->outdoorWorld.eventRuntimeState->pendingDialogueContext.has_value());
+    CHECK_EQ(loaded->outdoorWorld.eventRuntimeState->pendingDialogueContext->headingTitle, "Cradle");
+    CHECK_EQ(loaded->outdoorWorld.eventRuntimeState->pendingDialogueContext->headingPicture, "kr_box_cradle");
+
+    // No answers: the message alone, under the same title and picture.
+    EventRuntimeState messageState = {};
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9051, messageState, &party));
+    const EventDialogContent message = build(messageState);
+    CHECK_EQ(message.houseTitle, "Cradle");
+    CHECK(message.participantVisual == EventDialogParticipantVisual::Picture);
+    CHECK(message.actions.empty());
+    REQUIRE_FALSE(message.lines.empty());
+
+    // Without the fifth argument the box is as before.
+    EventRuntimeState plainState = {};
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9052, plainState, &party));
+    const EventDialogContent plain = build(plainState);
+    CHECK(plain.houseTitle.empty());
+    CHECK(plain.participantVisual == EventDialogParticipantVisual::Portrait);
+    CHECK(plain.participantTextureName.empty());
 }

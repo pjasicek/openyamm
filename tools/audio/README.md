@@ -31,6 +31,7 @@ The key can list voices (`GET /v1/voices`, `/v1/shared-voices`) and add a librar
 
 ```yaml
 schema: openyamm.elevenlabs.jobs.v1
+title: Hesper audio               # optional: the review page's heading (default "Hesper audio")
 budget: 50000                    # cap for the workspace's ledger, checked before every request
 kind_budgets: {music: 25000}     # optional caps per kind
 music: true                      # music jobs run only with this (the user's decision, below)

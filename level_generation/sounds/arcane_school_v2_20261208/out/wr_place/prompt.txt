@@ -1,0 +1,9 @@
+A glowing magical rune circle forming on a stone floor: a soft heavy thump on stone, a shimmering scraping sound tracing a circle, rising crystal tones, then a deep steady magical hum settling into place. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 1.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

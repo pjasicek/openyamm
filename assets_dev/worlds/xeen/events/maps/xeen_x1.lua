@@ -389,7 +389,7 @@ end, "The Spring Druid's stone")
 RegisterEvent(83, "Orc campfire", function()
     if IsAtLeast(MapVar(8), 1) then return end
     SetValue(MapVar(8), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Orc campfire")
 
 -- evt:thing:outpost_crate_1
@@ -401,7 +401,7 @@ end, "Orc supplies")
 RegisterEvent(85, "Orc campfire", function()
     if IsAtLeast(MapVar(9), 1) then return end
     SetValue(MapVar(9), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Orc campfire")
 
 -- evt:thing:outpost_crate_2
@@ -413,7 +413,7 @@ end, "Orc supplies")
 RegisterEvent(87, "Orc campfire", function()
     if IsAtLeast(MapVar(10), 1) then return end
     SetValue(MapVar(10), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Orc campfire")
 
 -- evt:thing:outpost_crate_3
@@ -425,7 +425,7 @@ end, "Orc supplies")
 RegisterEvent(89, "Derek's campfire", function()
     if IsAtLeast(MapVar(14), 1) then return end
     SetValue(MapVar(14), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Derek's campfire")
 
 -- evt:thing:derek_chest
@@ -694,21 +694,21 @@ RegisterEvent(205, "Joe's Warehouse", nil, "Joe's Warehouse")
 RegisterEvent(207, "Campfire", function()
     if IsAtLeast(MapVar(11), 1) then return end
     SetValue(MapVar(11), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Campfire")
 
 -- evt:thing:west_road_fire
 RegisterEvent(209, "Orc campfire", function()
     if IsAtLeast(MapVar(12), 1) then return end
     SetValue(MapVar(12), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Orc campfire")
 
 -- evt:thing:north_road_fire
 RegisterEvent(211, "Orc campfire", function()
     if IsAtLeast(MapVar(13), 1) then return end
     SetValue(MapVar(13), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Orc campfire")
 
 -- evt:studio_relations
@@ -796,7 +796,7 @@ end, "Shepherd's spring")
 RegisterEvent(233, "Travellers' campfire", function()
     if IsAtLeast(MapVar(15), 1) then return end
     SetValue(MapVar(15), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Travellers' campfire")
 
 -- evt:thing:travellers_tent
@@ -806,7 +806,7 @@ RegisterEvent(234, "Travellers' tent", nil, "Travellers' tent")
 RegisterEvent(235, "Woodcutters' campfire", function()
     if IsAtLeast(MapVar(16), 1) then return end
     SetValue(MapVar(16), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Woodcutters' campfire")
 
 -- evt:thing:great_boulder
@@ -979,7 +979,7 @@ end)
 RegisterEvent(277, "Campfire", function()
     if IsAtLeast(MapVar(7), 1) then return end
     SetValue(MapVar(7), 1)
-    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
+    local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText(tr("Food by the fire (+{food}), and a ring in the ashes.", {food = food})) else evt.StatusText(tr("You find food by the fire (+{food}).", {food = food})) end
 end, "Campfire")
 
 -- evt:thing:shrine_poison_altar

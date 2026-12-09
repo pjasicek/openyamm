@@ -26,19 +26,13 @@ bool canHold(
 
 namespace
 {
-// The party's alchemy and crafting pouches, those it has: every member's as much as any other's.
+// The party's pouches, those it has (the loot pouch too, as partyItemKinds lists them): every member's as much as any
+// other's.
 std::vector<uint8_t> pouchBags(const Party &party)
 {
-    std::vector<uint8_t> bags;
-
-    for (const ItemPouch pouch : {ItemPouch::Alchemy, ItemPouch::Crafting})
-    {
-        if (party.hasPouch(pouch))
-        {
-            bags.push_back(InventoryBags::pouchBag(pouch));
-        }
-    }
-
+    std::vector<uint8_t> bags = InventoryBags::carriedBags(party, 1, true);
+    bags.erase(std::remove_if(bags.begin(), bags.end(), [](uint8_t bag) { return !InventoryBags::isPouchBag(bag); }),
+        bags.end());
     return bags;
 }
 

@@ -4,6 +4,7 @@
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/Mm9ActorRules.h"
 #include "game/party/SkillData.h"
+#include "game/rules/ArcaneSpellRules.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -150,6 +151,15 @@ public:
         bool defaultHostileToParty) const;
     // Whether any of the actor's spell effects still counts down.
     static bool hasRunningSpellEffectTimer(const GameplayActorSpellEffectState &state);
+    static bool hasRunningArcaneTimer(const GameplayActorArcaneState &state);
+    // What the actor's Arcane Mark and Spell Reaver add to a party spell or missile that strikes it.
+    static ArcaneHitModifiers arcaneHitModifiers(const GameplayActorArcaneState &state);
+    // Lays an Arcane effect (IGameplayWorldRuntime::applyActorArcaneEffect) on the actor's state: a mark replaces the
+    // old one's percent and keeps the longer time, a reaver's time is never shortened (at Master it also ends the
+    // actor's buffs). True when the effect holds.
+    static bool applyArcaneEffect(GameplayActorSpellEffectState &state, const GameplayActorArcaneEffect &effect);
+    // Ends the actor's own buffs (Day of Protection to Heroism), leaving its debuffs.
+    static void clearSpellBuffs(GameplayActorSpellEffectState &state);
 
     bool isPartyControlledActor(GameplayActorControlMode controlMode) const;
     // pRelationOverrides: the map's evt.SetMonsterRelation rows, which replace the faction relation (as for targets).

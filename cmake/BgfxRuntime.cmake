@@ -120,6 +120,7 @@ function(openyamm_compile_bgfx_shader_for_target sourcePath shaderType outputNam
             "${CMAKE_SOURCE_DIR}/game/shaders/weather_wetness.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/shield_common.sh"
             "${CMAKE_SOURCE_DIR}/game/shaders/surface_material.sh"
+            "${CMAKE_SOURCE_DIR}/game/shaders/time_stop.sh"
             "${OPENYAMM_BGFX_SOURCE_DIR}/examples/common/shaderlib.sh"
             openyamm_shaderc
         VERBATIM
@@ -781,6 +782,14 @@ function(openyamm_configure_runtime_shaders)
         "${CMAKE_SOURCE_DIR}/game/shaders/vs_cinematic_grading.sc" "vertex" "vs_cinematic_grading.bin")
     openyamm_compile_bgfx_shader(
         "${CMAKE_SOURCE_DIR}/game/shaders/fs_cinematic_grading.sc" "fragment" "fs_cinematic_grading.bin")
+    # Time Stop's screen (the grading pass's variant while a stop shows) and its shatter's shards and cracks.
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/fs_cinematic_grading.sc" "fragment" "fs_cinematic_grading_time_stop.bin"
+        "TIME_STOP=1")
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/vs_time_stop_shard.sc" "vertex" "vs_time_stop_shard.bin")
+    openyamm_compile_bgfx_shader(
+        "${CMAKE_SOURCE_DIR}/game/shaders/fs_time_stop_shard.sc" "fragment" "fs_time_stop_shard.bin")
 
     openyamm_compile_bgfx_shader("${CMAKE_SOURCE_DIR}/game/shaders/vs_sky.sc" "vertex" "vs_sky.bin")
     openyamm_compile_bgfx_shader("${CMAKE_SOURCE_DIR}/game/shaders/fs_sky.sc" "fragment" "fs_sky.bin")
@@ -812,6 +821,8 @@ function(openyamm_configure_runtime_shaders)
         fs_reflection_history_position_msaa.bin
         vs_cinematic_grading.bin
         fs_cinematic_grading.bin
+        fs_cinematic_grading_time_stop.bin
+        vs_time_stop_shard.bin fs_time_stop_shard.bin
         vs_sky.bin
         fs_sky.bin
         fs_sky_upscale.bin

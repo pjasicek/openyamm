@@ -1,0 +1,9 @@
+A powerful inward suction of energy: a reversed rushing whoosh accelerating toward the listener and stopping abruptly. No music, no voice.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

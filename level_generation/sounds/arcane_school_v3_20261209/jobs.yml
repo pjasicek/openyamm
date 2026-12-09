@@ -1,0 +1,267 @@
+# Arcane sounds v3 (BRIEF.md): the offensive missiles redone as energy, not glass. These are layers that mix.py combines
+# with its own synthesis (pitch-swept zaps through a flanger, sub thumps, crackle, a faint tint on the family's D)
+# into the six installed sounds and the optional channel loop. Each job is one prompt; several prompts per sound
+# (prompt variety beats many variants of one prompt), two takes each.
+# Prompts describe sounds only: no games, films, characters or artists by name, no voices.
+# Estimate (docs rate, 40 credits per requested second): see `plan` and README.md. Budget 5 000 (the brief's aim;
+# 10 000 approved, stop and report before 8 000).
+schema: openyamm.elevenlabs.jobs.v1
+title: Arcane sounds v3, the offensive missiles (ElevenLabs layers)
+budget: 5000
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.55
+  variants: 2
+  highpass_hz: 20
+  formats:
+  - pcm_48000
+  - mp3_44100_192
+jobs:
+# --- Magic Arrow: a sharper, lighter single dart ------------------------------------------------------------------
+- id: ar3_cast_zwip
+  group: Magic Arrow cast
+  use: arcane_arrow_cast body
+  prompt: 'A sharp, light dart of magical energy fired from a hand: a quick bright zwip with a phasey synthetic
+    shimmer, then a crisp electric crackle trailing away. Very short, dry, close. No music, no voice.'
+  duration: 0.6
+- id: ar3_cast_snap
+  group: Magic Arrow cast
+  use: arcane_arrow_cast body
+  prompt: 'A small bolt of violet plasma snapping out: a fast high energy zap with a flanged whoosh and a fizzing
+    sparkle tail. Short and punchy, no echo. No music, no voice.'
+  duration: 0.6
+- id: ar3_cast_whip
+  group: Magic Arrow cast
+  use: arcane_arrow_cast body
+  prompt: 'A thin piercing energy whip-crack that zips away fast, synthetic and clean, with a short electrical
+    sizzle. Sci-fi magic dart launch, tight. No music, no voice.'
+  duration: 0.6
+- id: ar3_cast_fwip
+  group: Magic Arrow cast
+  use: arcane_arrow_cast body
+  prompt: 'A swift magic projectile cast: an airy fwip whoosh and a bright pulsing energy tone gliding upward,
+    ending in a tiny crackle of static. Very short. No music, no voice.'
+  duration: 0.6
+- id: ar3_hit_thump
+  group: Magic Arrow impact
+  use: arcane_arrow_impact body
+  prompt: 'A small magic energy dart striking a body: a tight muffled thump, a bright electric fizz and crackle,
+    a brief shimmering sparkle burst. Very short, no ringing. No music, no voice.'
+  duration: 0.6
+- id: ar3_hit_pop
+  group: Magic Arrow impact
+  use: arcane_arrow_impact body
+  prompt: 'A plasma bolt impact: a punchy soft pop of energy with a crackling electrical sizzle that dies away
+    quickly. Short and dry. No music, no voice.'
+  duration: 0.6
+- id: ar3_hit_whump
+  group: Magic Arrow impact
+  use: arcane_arrow_impact body
+  prompt: 'A magical energy hit: a deep muffled whump with a sparkling static crackle burst and a quick phasey
+    shimmer cut short. No music, no voice.'
+  duration: 0.6
+# --- Arcane Missiles: a rounder pulsing orb, up to seven in two seconds --------------------------------------------
+- id: am3_launch_vwom
+  group: Arcane Missiles launch
+  use: arcane_missile_launch body
+  prompt: 'A glowing orb of magical energy launched: a round punchy vwom pulse with a phasey synthetic whoosh
+    flying away and a soft crackle. Very short and tight, no reverb. No music, no voice.'
+  duration: 0.5
+- id: am3_launch_throb
+  group: Arcane Missiles launch
+  use: arcane_missile_launch body
+  prompt: 'A magic missile fired: a warm pulsing energy throb that swooshes off quickly, flanged and electric,
+    with a tiny sparkle at the end. Very short. No music, no voice.'
+  duration: 0.5
+- id: am3_launch_bend
+  group: Arcane Missiles launch
+  use: arcane_missile_launch body
+  prompt: 'A short synthetic energy zap: a deep wobbling hum that bends down in pitch as it shoots away, with a
+    fizzing electrical edge. Tight and dry. No music, no voice.'
+  duration: 0.5
+- id: am3_launch_zhoom
+  group: Arcane Missiles launch
+  use: arcane_missile_launch body
+  prompt: 'A ball of humming purple plasma thrown: a quick whooshing zhoom of buzzing energy, a gentle crackle,
+    cut short. No music, no voice.'
+  duration: 0.5
+- id: am3_launch_phaser
+  group: Arcane Missiles launch
+  use: arcane_missile_launch body
+  prompt: 'A swirling energy bolt leaving a hand: a breathy phaser sweep over a soft low thump, sparkling static
+    at the very end. Very short. No music, no voice.'
+  duration: 0.5
+- id: am3_hit_burst
+  group: Arcane Missiles impact
+  use: arcane_missile_impact body
+  prompt: 'A small orb of magical energy bursting on a target: a soft punchy muffled thump, a bright fizzing
+    crackle and a quick shimmering sparkle burst. Very short, no ringing. No music, no voice.'
+  duration: 0.5
+- id: am3_hit_sizzle
+  group: Arcane Missiles impact
+  use: arcane_missile_impact body
+  prompt: 'A plasma ball hitting: a dull energy pop with an electric sizzle and short sparkly static fading fast.
+    Very short. No music, no voice.'
+  duration: 0.5
+- id: am3_hit_discharge
+  group: Arcane Missiles impact
+  use: arcane_missile_impact body
+  prompt: 'An energy bolt impact: a compact low whump, a crackling electrical discharge and a phasey shimmer cut
+    short. Tight and dry. No music, no voice.'
+  duration: 0.5
+# --- Arcane Missiles charge: a quick rising resonant whine ---------------------------------------------------------
+- id: am3_charge_whine
+  group: Arcane Missiles charge
+  use: arcane_missiles_charge body
+  prompt: 'Magical energy gathering in a hand: a quick rising resonant whine climbing in pitch, a pulsing hum
+    speeding up and crackling static building to a peak. No music, no voice.'
+  duration: 1.0
+- id: am3_charge_swell
+  group: Arcane Missiles charge
+  use: arcane_missiles_charge body
+  prompt: 'Energy charging up fast: a swelling electric hum with a phaser sweep rising quickly, glittering
+    crackles growing stronger, stopping at the top. No music, no voice.'
+  duration: 1.0
+- id: am3_charge_warble
+  group: Arcane Missiles charge
+  use: arcane_missiles_charge body
+  prompt: 'A synthetic power-up: an accelerating warbling tone rising in pitch, buzzing and sizzling, ending
+    sharply at its peak. No music, no voice.'
+  duration: 1.0
+# --- Power Draw: a sucking, draining pull, a crackling tether, a deep absorbing whump -------------------------------
+- id: pd3_drain
+  group: Power Draw
+  use: arcane_power_draw body
+  prompt: 'Magic torn out of a creature: a strong sucking pull, a reversed whoosh rushing inward, a deep wavering
+    hum ripped away, a crackling electric tether, ending in a deep absorbing whump. Dark and powerful. No music, no
+    voice.'
+  duration: 2.0
+  channels: 2
+- id: pd3_siphon
+  group: Power Draw
+  use: arcane_power_draw body
+  prompt: 'An energy drain: a reversed swelling suction pulling in, a warbling hum stretched and torn, crackling
+    static along a beam, then a heavy low thump as the power is absorbed. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: pd3_vacuum
+  group: Power Draw
+  use: arcane_power_draw body
+  prompt: 'A vacuum-like magical siphon: air and energy sucked inward in reverse, a buzzing tether humming and
+    crackling, finishing with a muffled deep impact. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: pd3_tether
+  group: Power Draw
+  use: arcane_power_draw, the crackling tether
+  prompt: 'A crackling buzzing energy beam between two points: sizzling electric arcs and a warbling hum, steady
+    and close. No music, no voice.'
+  duration: 1.5
+  channels: 2
+- id: pd3_absorb
+  group: Power Draw
+  use: arcane_power_draw, the absorbing whump at the end
+  prompt: 'A deep soft absorbing whump of energy, like a sudden pressure drop: a muffled low boom with a brief
+    sparkle on top. Very short. No music, no voice.'
+  duration: 0.8
+- id: pd3_suck
+  group: Power Draw
+  use: arcane_power_draw, the sucking pull
+  prompt: 'A powerful inward suction of energy: a reversed rushing whoosh accelerating toward the listener and
+    stopping abruptly. No music, no voice.'
+  duration: 1.2
+  channels: 2
+# --- Optional: the held channel of a solo hero's Arcane Missiles (47022, a seamless loop) ---------------------------
+- id: am3_channel_hum
+  group: Arcane Missiles channel
+  use: arcane_missiles_channel bed (loop)
+  prompt: 'A steady humming channel of magical energy held in the hands: a pulsing warbling electric drone with a
+    phasey shimmer and soft crackles, continuous and even. No music, no voice.'
+  duration: 4.0
+  loop: true
+  crossfade: 0.5
+  channels: 2
+- id: am3_channel_buzz
+  group: Arcane Missiles channel
+  use: arcane_missiles_channel bed (loop)
+  prompt: 'A continuous throbbing energy field: a low buzzing hum with a slow swirling flanger and faint fizzing
+    static, constant level. No music, no voice.'
+  duration: 4.0
+  loop: true
+  crossfade: 0.5
+  channels: 2
+# --- Time Stop, the instant freeze (BRIEF_TIME_STOP.md): the impact at 0.12 s of the installed cast -----------------
+- id: ts3_freeze_hit
+  group: Time Stop cast
+  use: time_stop_cast, the impact body
+  prompt: 'A single colossal impact that freezes everything: an enormous deep sub boom with a heavy iron clock strike
+    clanging inside it, and a rush of air stopping dead. Abrupt, heavy and final. No music, no voice.'
+  duration: 2.0
+  channels: 2
+  score_bias: power
+- id: ts3_slam
+  group: Time Stop cast
+  use: time_stop_cast, the impact body
+  prompt: 'A gigantic deep slam like a huge iron vault door shutting on the whole world: a massive punchy low boom,
+    a dark metallic clang ringing inside it, then sudden dead silence with a low hum. No music, no voice.'
+  duration: 2.0
+  channels: 2
+  score_bias: power
+- id: ts3_halt
+  group: Time Stop cast
+  use: time_stop_cast, the impact body
+  prompt: 'Time halting in an instant: one huge heavy downbeat impact with deep sub bass and a resonant gong-like
+    metal strike, the air sucked out of the room, everything cut off. No music, no voice.'
+  duration: 2.0
+  channels: 2
+  score_bias: power
+- id: ts3_clang
+  group: Time Stop cast
+  use: time_stop_cast, the clock strike inside the impact
+  prompt: 'One single strike of a giant iron clock hammer on a huge deep bell: a heavy hard clang with a dark low
+    resonance, close and powerful. One strike only. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: ts3_clang_gong
+  group: Time Stop cast
+  use: time_stop_cast, the clock strike inside the impact
+  prompt: 'A massive deep metal gong struck once very hard with a mallet: a punchy dark clang and a heavy low
+    humming bloom. One strike only. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: ts3_tapestop
+  group: Time Stop cast
+  use: time_stop_cast, the world stretching and dying after the impact
+  prompt: 'A busy room of sound grinding to a halt like a tape machine stopping: wind, rumble and noise sliding
+    down in pitch, slower and slower, dragged to a dead stop. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: ts3_powerdown
+  group: Time Stop cast
+  use: time_stop_cast, the world stretching and dying after the impact
+  prompt: 'A huge machine powering down: a deep whirring drone and rushing air slowing and sinking in pitch, a
+    long falling slowdown into silence. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: ts3_suck
+  group: Time Stop cast
+  use: time_stop_cast, the very short sucked-in lead (under 0.12 s)
+  prompt: 'A very short reversed swell of air sucked inward, cutting off abruptly at its loudest point. Tiny and
+    sharp. No music, no voice.'
+  duration: 0.5
+- id: ts3_frozen_shimmer
+  group: Time Stop cast
+  use: time_stop_cast, the frozen ringing shimmer left hanging
+  prompt: 'A frozen ringing shimmer hanging in the air: a thin high metallic tone sustained and still, with a faint
+    glassy hiss, motionless and eerie. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: ts3_whole
+  group: Time Stop cast
+  use: time_stop_cast, a whole take (reference and layer)
+  prompt: 'Time freezing instantly: a tiny sharp suck of air, then a huge deep boom with a heavy clock strike, then
+    every sound in the world slowing down like a stopping tape into a muffled frozen ringing silence. No music, no
+    voice.'
+  duration: 2.0
+  channels: 2

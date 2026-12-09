@@ -1,0 +1,218 @@
+# MM7 (Antagarich) Arcane guild survey, 2026-12-07. Read with SURVEY.md.
+# Coordinates are world units of the shipped maps (assets_dev/worlds/mm7/maps). Yaw in radians, 0 = +x (east),
+# pi/2 = +y (north). door_yaw = the direction the door faces (outward normal); party_yaw = the direction the party
+# looks when standing at the door (door_yaw + pi), the same convention as `oymap things` "yaw".
+# terrain_z = terrain height range under the footprint; terrain_z_margin = over the footprint plus 256 on every side.
+
+guild_sites:
+  - id: H1
+    rank: 1
+    map: 7out02.odm
+    map_id: 63
+    town: Harmondale
+    name: Guild terrace between the Spirit and Fire guilds
+    centre: [-9700, 15950]
+    ground_z: 384
+    footprint: [800, 800]          # gaps of 388 to the Spirit guild (west) and the Fire guild (east); 700 x 700 gives 438
+    door_yaw: -1.5708              # south, onto the z 384 forecourt shared with the Spirit and Fire guild doors
+    party_yaw: 1.5708
+    door: [-9700, 15550, 384]
+    stand: [-9700, 15300, 384]
+    terrain_z: [384, 384]
+    terrain_z_margin: [371, 419]
+    tiles: grass/dirt path transitions (7grdrt*), 7dirttyl
+    nearby: "bm10 Spirit guild 388 W, bm9 Fire guild 388 E, Fire guild door 564, bm7 Water guild 722 NW, Spirit door 740,
+      Mind guild 1050 NE; no decorations, spawns or chests within 600"
+    why: "In the guild quarter itself, on the flattened guild terrace (the same z 384 pad as Spirit and Fire); door on
+      their shared forecourt, which the stepped path climbs to from the main road. The only flat free spot inside the
+      quarter."
+    risks: "Sits on the footpath from the forecourt north to the Water guild: walkers go round it through the 388 gaps."
+    capture: pictures/site_H1_guild_terrace.jpg
+  - id: H2
+    rank: 2
+    map: 7out02.odm
+    map_id: 63
+    town: Harmondale
+    name: South terrace, facing the Hillsmen and Stillwater doors
+    centre: [-12300, 8600]
+    ground_z: 640
+    footprint: [800, 800]
+    door_yaw: 0.0                  # east, across a 1000-wide yard to the west-facing Hillsmen/Stillwater doors
+    party_yaw: 3.1416
+    door: [-11900, 8600, 640]
+    stand: [-11650, 8600, 640]
+    terrain_z: [640, 640]
+    terrain_z_margin: [630, 654]
+    tiles: 7dirttyl
+    nearby: "tree 7tree18 at -12896,7904 (355 from the footprint), bm95 WelNin Cathedral 888 N (below the terrace edge),
+      bm33 Hillsmen/Stillwater 1006 E, Stillwater door 1299; no spawns"
+    why: "Large flat residential terrace (z 640) south of the cathedral; residences of two existing magic teachers
+      (Straton Hillsman, Body E; Bertram Stillwater, Spirit E) face the yard. Away from the guild quarter."
+    risks: "Reached by the ramp at about -15900,10300 or round the terrace; not on the main road."
+    capture: pictures/site_H2_south_terrace.jpg
+  - id: H3
+    rank: 3
+    map: 7out02.odm
+    map_id: 63
+    town: Harmondale
+    name: South terrace, west end next to Mark Manor
+    centre: [-16000, 9100]
+    ground_z: 640
+    footprint: [800, 800]
+    door_yaw: 1.5708               # north, towards the top of the ramp from the west road
+    party_yaw: -1.5708
+    door: [-16000, 9500, 640]
+    stand: [-16000, 9750, 640]
+    terrain_z: [640, 640]
+    terrain_z_margin: [640, 640]
+    tiles: 7dirttyl
+    nearby: "bm34 Mark Manor 517 E, Mark Manor door 932; no decorations, spawns"
+    why: "Perfectly flat and free, first building at the top of the west ramp; close to Party Start and the castle road."
+    risks: "Edge of town, nothing magical nearby."
+
+  - id: B1
+    rank: 1
+    map: 7out06.odm
+    map_id: 67
+    town: Bracada Desert
+    name: Main Square (teleport pad hub), south side
+    centre: [-5500, 13150]
+    ground_z: 0
+    footprint: [768, 768]          # Bracada guilds are towers: 768 x 768 x 2528 (Water), 512 x 512 x 2560 (Light)
+    door_yaw: 1.5708               # north, into the square between pads 46 and 77
+    party_yaw: -1.5708
+    door: [-5500, 13534, 0]
+    stand: [-5500, 13790, 0]
+    terrain_z: [0, 0]
+    terrain_z_margin: [0, 0]
+    tiles: 7dirttyl
+    nearby: "bush10 at -4832,13312 (284), monster spawns (Golem, type 3 index 1) at -5136,12016 (718) and -6816,12176
+      (1071), pads bm46 733 and bm77 844, Smiling Jack's tower bm78 about 2900 W"
+    why: "The settled core of Bracada: every teleport pad (event 469 'To Main Square' and the rest) arrives here;
+      a tower here is seen from every pad."
+    risks: "Golem spawns south of the square; the 3D monsters walk over the site today."
+    capture: pictures/site_B1_main_square.jpg
+  - id: B2
+    rank: 2
+    map: 7out06.odm
+    map_id: 67
+    town: Bracada Desert
+    name: School of Sorcery forecourt, west of the school
+    centre: [-400, -16900]
+    ground_z: 1376
+    footprint: [768, 768]
+    door_yaw: 1.5708               # north, onto the mesa top in front of the school's U-shaped court
+    party_yaw: -1.5708
+    door: [-400, -16516, 1376]
+    stand: [-400, -16260, 1376]
+    terrain_z: [1376, 1376]
+    terrain_z_margin: [1371, 1376]
+    tiles: 7wastetile (paved waste) and its edges
+    nearby: "bm83/84 School of Sorcery 496 E, school door (event 501, house 398) 1616; no decorations or spawns within
+      2000 (four monster spawns sit around pad bm48 about 6000 SE)"
+    why: "Lore anchor: on the School of Sorcery mesa (z 1376), next to the dungeon entrance; flat and empty."
+    risks: "Not the settled part: the mesa is reached by pad bm48 ('To Main Square') and has monster spawns at that pad."
+    capture: pictures/site_B2_sorcery_forecourt.jpg
+  - id: B3
+    rank: 3
+    map: 7out06.odm
+    map_id: 67
+    town: Bracada Desert
+    name: Valley floor below the Guild of Illumination
+    centre: [-16200, 15000]
+    ground_z: 0
+    footprint: [768, 768]
+    door_yaw: 0.0                  # east, along the valley towards the tavern and the square
+    party_yaw: 3.1416
+    door: [-15816, 15000, 0]
+    stand: [-15560, 15000, 0]
+    terrain_z: [0, 37]
+    terrain_z_margin: [0, 437]     # the Light guild's ridge rises at the west and south edges
+    tiles: 7dirttyl, waste edges
+    nearby: "Guild of Illumination door 1491 (on the z 800 ridge), Familiar Place tavern about 4000 NE"
+    why: "Pairs the two magic towers of the west; free valley floor."
+    risks: "Foot of a ridge; not on a pad route."
+
+teacher_houses:
+  - role: Expert (Harmondale)
+    map: 7out02.odm
+    map_id: 63
+    house: 1105
+    name: Bowes Residence
+    house_type: House
+    door_event: 255
+    door: [-5640, 16408, 128]
+    stand: [-5640, 16152, 0]
+    occupants: ["Matric Bowes (588, Fire Guild membership)", "Carla Tarent (591, Air Guild membership)"]
+    note: "Guild-membership sellers' house at the east edge of the guild quarter (about 4100 from H1); a third resident
+      as in Farswell Residence (1127: Water and Earth membership plus a trader)."
+  - role: Expert (Bracada)
+    map: 7out06.odm
+    map_id: 67
+    house: 1119
+    name: Benson Residence
+    house_type: House
+    door_event: 160
+    door: [-1280, 9504, 928]
+    stand: [-1280, 9760, 750]
+    occupants: ["Samuel Benson (504, Master Identify Item)"]
+    note: "Nearest one-resident house to the Main Square site B1 (about 5600); teacher pairs are the MM7 norm."
+  - role: Master
+    map: 7out03.odm
+    map_id: 64
+    town: Erathia (Steadwick)
+    house: 932
+    name: Eversmyle Residence
+    house_type: House
+    door_event: 77
+    door: [-16600, 10808, 416]
+    stand: [-16344, 10808, 288]
+    occupants: ["Wilbur Eversmyle (603, Spirit Guild membership)"]
+    note: "Mid-game hub town with the Spirit, Mind and Body guilds; one resident."
+  - role: Grandmaster
+    map: 7d14.blv
+    map_id: 88
+    town: The School of Sorcery (Bracada Desert dungeon)
+    house: null                    # new house row on map 88 and a new door face, or a teacher actor (see SURVEY.md)
+    name: (new) e.g. "<Teacher>'s Study"
+    house_type: House
+    door_event: null               # new; Thomas Grey's door in the same room is event 416
+    door: [912, -64, -32]          # Thomas Grey's door face (2021, sector 14), the model for a second door
+    stand: [736, -64, -160]
+    occupants: []
+    note: "Entrance hall and reading room (sectors 13-14) stay friendly: the Archmage group turns hostile only at
+      event 452 further in. Needs a 7d14 face/geometry edit (no spare door face) or an actor like the receptionist
+      Eric Swarrel (NPC 620)."
+spare_houses:
+  - role: Expert (Harmondale) alternative
+    map: 7out02.odm
+    map_id: 63
+    house: 1109
+    name: House 473
+    house_type: House
+    door_event: null               # no face calls EnterHouse(1109); a door would be new (an annex of the new guild)
+    door: null
+    stand: null
+    occupants: []
+    note: "The only Harmondale house row with no resident; costs one new door face on the new geometry."
+  - role: Expert (Bracada) alternative, nearer site B2
+    map: 7out06.odm
+    map_id: 67
+    house: 1112
+    name: Applebee Manor
+    house_type: House
+    door_event: 153
+    door: [-2576, -8896, 928]
+    stand: [-2576, -9152, 800]
+    occupants: ["Issac Applebee (587, Expert Learning)"]
+  - role: Grandmaster fallback (outdoor)
+    map: 7out06.odm
+    map_id: 67
+    house: 1116
+    name: Brigham's Home
+    house_type: House
+    door_event: 157
+    door: [10393, 15872, 1952]
+    stand: [10137, 15872, 639]
+    occupants: ["Brigham the Frugal (508, Grand Master Merchant)"]
+    note: "East tower complex (bm8) shared with Gayle's (Gayle, Air GM)."

@@ -181,6 +181,9 @@ def main():
     native['tile_set_lookup_indices'] = metadata['environment']['tile_set_lookup_indices']
     for override in metadata.get('bmodel_faces', {}).get('interactive_faces', []):
         native['bmodels'][override['bmodel_index']]['faces'][override['face_index']]['attributes'] = override['legacy_attributes']
+    # Kore W-9: the scene's outdoor destructibles. One that is not thin is a run of its own for the land-shade groups
+    # below (its shade leaves with it); a thin one's faces are lit but cast no shadow (thin_faces).
+    destructible_runs, thin_faces = land_shade.destructible_runs(native['bmodels'], metadata.get('destructibles') or [])
     for key in ['building_page_size', 'terrain_size']:
         if not 64 <= profile[key] <= 4096 or profile[key] & (profile[key]-1):
             raise ValueError(key+' must be a power of two between 64 and 4096')
@@ -212,7 +215,7 @@ def main():
     standing_cogs = {face['cog_number'] for model in native['bmodels'] for face in model['faces']
                      if face['cog_number'] and not face['attributes'] & 0x2000}
     hide_groups = [] if retained_path else land_shade.hide_groups(
-        land_shade.script_hide_runs(assets, world, map_name), standing_cogs)
+        land_shade.script_hide_runs(assets, world, map_name) + destructible_runs, standing_cogs)
     if hide_groups:
         recipe_data['land_shade_groups'] = [list(cogs) for cogs in hide_groups]
     if retained is not None:
@@ -298,6 +301,8 @@ def main():
     records = []
     charts = []
     groups = {}
+    # Kore W-9: the entries of thin destructibles' faces, by page; they bake into the page but cast nothing.
+    thin_groups = {}
     page_cogs = {}
     # A face that exactly repeats another (the same texture on the same corners, as Harmondale's two coincident bell
     # towers, OY-231) is charted once: both copies would shade each other black. The copy shares the chart.
@@ -335,7 +340,8 @@ def main():
             tex_uv = [((u+face['texture_delta_u'])/tw, 1-(v+face['texture_delta_v'])/th)
                       for u,v in zip(face['texture_us'],face['texture_vs'])]
             charts.append({'record': record, 'points': points, 'coords': coords, 'lo': lo, 'span': span,
-                           'size': (w, h), 'material_uvs': tex_uv, 'material': mat, 'cog': face['cog_number']})
+                           'size': (w, h), 'material_uvs': tex_uv, 'material': mat, 'cog': face['cog_number'],
+                           'thin': (bi, fi) in thin_faces})
 
     placements, building_dimensions = pack_lightmap_charts(
         [chart['size'] for chart in charts], page_size)
@@ -345,8 +351,11 @@ def main():
                      (y+.5+(v-chart['lo'][1])/chart['span'][1]*(h-1))/page_height)
                     for u,v in chart['coords']]
         chart['record'].update(page=2+pi*2, uvs=light_uv)
-        groups.setdefault(pi, []).append(
-            (chart['points'], chart['material_uvs'], light_uv, chart['material']))
+        entry = (chart['points'], chart['material_uvs'], light_uv, chart['material'])
+        if chart['thin']:
+            thin_groups.setdefault(pi, []).append(entry)
+            continue
+        groups.setdefault(pi, []).append(entry)
         page_cogs.setdefault(pi, []).append(chart['cog'])
     for record, corners, (charted, charted_corners) in duplicate_faces:
         # The charted face's lightmap coordinates at each of the copy's corners, whatever order it lists them in.
@@ -429,8 +438,29 @@ def main():
         floor_terrain.visible_transmission = False
         companions['terrain'].append(floor_terrain)
     print('TERRAIN TRIANGLES ON FLOORS', len(floor_entries), flush=True)
-    page_objects = [make_mesh('buildings_'+str(pi), groups[pi], building_dimensions[pi])
-                    for pi in range(len(building_dimensions))]
+    def cast_nothing(obj):
+        # Seen by no other surface's rays: it neither shades nor bounces light, but still bakes its own light.
+        obj.visible_shadow = False
+        obj.visible_diffuse = False
+        obj.visible_glossy = False
+        obj.visible_transmission = False
+
+    page_objects = []
+    for pi in range(len(building_dimensions)):
+        if pi not in thin_groups:
+            page_objects.append(make_mesh('buildings_'+str(pi), groups[pi], building_dimensions[pi]))
+            continue
+        # A page with thin destructibles' faces (Kore W-9): they bake with it, from an object that casts nothing.
+        if pi not in groups:
+            page_objects.append(make_mesh('buildings_'+str(pi), thin_groups[pi], building_dimensions[pi]))
+            cast_nothing(page_objects[-1][0])
+            continue
+        page_objects.append(make_mesh('buildings_'+str(pi), groups[pi], building_dimensions[pi]))
+        thin_object, _ = make_mesh('buildings_'+str(pi)+'_thin', thin_groups[pi], building_dimensions[pi])
+        cast_nothing(thin_object)
+        companions[page_objects[-1][0].name] = [thin_object]
+    if thin_groups:
+        print('THIN DESTRUCTIBLE FACES', sum(len(entries) for entries in thin_groups.values()), flush=True)
     objects.extend(page_objects)
     decoration_objects = []
     model_casters = []

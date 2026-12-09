@@ -1,0 +1,37 @@
+# Spell Reaver (137, ArcaneSpellRules.h): aimed at a monster like Implosion, a Master burst of skill 10
+# centred on it, radius 4 m (420 units), hurts the Mercenary Captain targeted and the one beside it and reaves
+# them for 10 game minutes (600 s); the one 800 away is untouched.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_spell_reaver.yml --scenario-no-color
+id: arcane.maw_spell_reaver
+title: "Arcane MAW: Spell Reaver halves the resistances of every monster in it"
+world: mm6
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # The target (last-2) and one beside it (last-1), one 800 beyond (last).
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11219, z: 160}
+  - spawn_actor: {monster_id: 195, x: -8228, y: -11319, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 137, skill: 10, mastery: 3, actor_index: last-2}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 2, max: 2}}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: spell_reaver, effect_min: 595.0, effect_max: 600.0}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: spell_reaver, effect_min: 595.0, effect_max: 600.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: spell_reaver, effect_max: 0.0}}

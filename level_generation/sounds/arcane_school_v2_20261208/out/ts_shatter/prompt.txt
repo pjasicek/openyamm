@@ -1,0 +1,10 @@
+An enormous wall of crystal glass shattering all at once: a violent explosive crack, a massive burst of breaking glass, thousands of shards flying and raining down, ringing and tinkling. Huge and close, no music, no voice.
+
+kind: sfx
+duration: 2.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

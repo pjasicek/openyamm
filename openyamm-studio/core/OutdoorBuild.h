@@ -39,6 +39,12 @@ bool validateOutdoorProject(const Project &project, const BuildOptions &options,
 // the game would read it. True when the map was built (and, unless dryRun, written) without issues.
 bool buildOutdoorProject(const Project &project, const BuildOptions &options, BuildResult &result);
 
+struct OutdoorActorPlan;
+
+// A sketch actor as the scene's starting state holds it (initial_state.actors): what the game reads, with its
+// `dormant`, `patrol` and raised z (Kore W-10). The sprites are left to the game.
+YAML::Node outdoorSceneActorNode(const OutdoorActorPlan &actor, int actorIndex);
+
 struct LoweredOutdoorMap;
 
 // F28 (tools/xeen/town_fit_check.py `gates.road_off`): the build's warnings for a way through a wall (each `gates`

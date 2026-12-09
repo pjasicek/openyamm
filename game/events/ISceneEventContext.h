@@ -204,6 +204,17 @@ public:
         (void)z;
         return false;
     }
+    // evt.SetMapActorPosition(actor, x, y, z, true) (Kore W-12, indoors): the walker is put at the point however high
+    // over the floor, ungrounded, so its next step drops it (a ceiling drop's hidden monsters moved under the slab).
+    // False where the world has no such form (outdoors) or the point lies in no room.
+    virtual bool setMapActorPositionInAir(size_t actorIndex, float x, float y, float z)
+    {
+        (void)actorIndex;
+        (void)x;
+        (void)y;
+        (void)z;
+        return false;
+    }
 
     // evt.KillMapActor: the living actor dies as any death (its dying clip, corpse and loot; no experience to the
     // party and no hostility: MM9's script `Die`). False for an actor already dead or none.

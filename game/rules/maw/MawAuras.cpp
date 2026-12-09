@@ -1,6 +1,7 @@
 #include "game/rules/maw/MawAuras.h"
 
 #include "game/rules/maw/MawCombatFormulas.h"
+#include "game/party/SpellSchool.h"
 
 #include <algorithm>
 #include <array>
@@ -33,11 +34,9 @@ const MawAura *mawAura(uint32_t spellId)
 
 std::string mawSpellSchoolSkill(uint32_t spellId)
 {
-    static constexpr std::array<const char *, 9> Schools = {
-        "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic",
-        "DarkMagic",
-    };
-    return spellId >= 1 && spellId <= 99 ? Schools[(spellId - 1) / 11] : std::string();
+    // The ten magic schools ("FireMagic" .. "DarkMagic", "ArcaneMagic"); the racial abilities name no school.
+    const std::optional<std::string> skill = resolveMagicSkillName(spellId);
+    return skill && skill->ends_with("Magic") ? *skill : std::string();
 }
 
 double mawAuraReservedPercent(double cost, double classSpellFactor, int enlightenmentMastery)

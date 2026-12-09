@@ -9,6 +9,7 @@
 
 #include "game/outdoor/OutdoorMapData.h"
 
+#include <array>
 #include <cstdint>
 #include <map>
 #include <set>
@@ -78,6 +79,10 @@ struct OutdoorActorPlan
     bool hidden = false;
     // Its home radius (`leash`, the scene's leash_radius), 0 for none.
     int leash = 0;
+    // Rests in view until hurt or woken (`dormant`, the scene's dormant; evt.WakeGroup wakes its group).
+    bool dormant = false;
+    // The waypoints it walks in turn (`patrol`, the scene's patrol), [x, y, z] in game units; empty for none.
+    std::vector<std::array<int, 3>> patrol;
     // The item it carries (`carries: <item number>`, the scene's carried_item_id): left in its corpse or dropped where
     // it dies, as a quest item a monster holds (F15); 0 for none.
     int carriedItem = 0;
@@ -88,6 +93,42 @@ struct OutdoorActorPlan
     int moveSpeed = 0;
     // The monster flies (monster_data.txt Fly): the game collides a flyer at its own radius, a walker at 40.
     bool flies = false;
+};
+
+// A structure with `destructible` (Kore W-9): the scene's outdoor destructible. The build binds it to the models
+// named after the structure (the first its `bmodel_index`, the others its auxiliary models).
+struct OutdoorDestructiblePlan
+{
+    // The structure's id, and where the sketch says it, for messages.
+    std::string id;
+    std::string path;
+    // ids.lock.yml `destructibles` (outdoorDestructibleKey): the scene's source_object_index.
+    int number = 0;
+    int hp = 1;
+    // Blows and missiles hurt it from the start (`damage`, default true); only a script breaks it (`trigger_only`).
+    bool damage = true;
+    bool triggerOnly = false;
+    // Its effect is openyamm:fx/destructible/<material>; its sound the material's unless the sketch names one.
+    std::string material = "stone";
+    std::string sound;
+    double effectScale = 1.0;
+    std::string title;
+    std::string description;
+    // The bake lights it but lets it cast no shadow.
+    bool thin = false;
+    uint16_t destroyedEvent = 0;
+    uint16_t damagedEvent = 0;
+};
+
+// sketch.yml `trigger_volumes` (Kore W-9): a box that runs an event each time the party walks in.
+struct OutdoorTriggerVolumePlan
+{
+    std::string id;
+    // The box's middle and half sizes, game units.
+    std::array<int, 3> centre = {0, 0, 0};
+    std::array<int, 3> halfExtents = {0, 0, 0};
+    bool on = true;
+    uint16_t event = 0;
 };
 
 struct OutdoorThings
@@ -133,6 +174,9 @@ struct OutdoorThings
     std::vector<MonsterRelationRow> relations;
     // sketch.yml `sounds` (E9): the scene's placed ambient sounds, as objects.yml's indoors.
     std::vector<LoweredAmbientSound> sounds;
+    // Structures with `destructible` and the sketch's `trigger_volumes` (Kore W-9), in sketch order.
+    std::vector<OutdoorDestructiblePlan> destructibles;
+    std::vector<OutdoorTriggerVolumePlan> triggerVolumes;
 };
 
 // Reads the sketch's `structures`, `actors` and `events` and raises what they describe. Event, chest and

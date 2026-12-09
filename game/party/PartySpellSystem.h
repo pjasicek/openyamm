@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -138,6 +139,52 @@ struct PartySpellCastRequest
     std::vector<uint8_t> utilityPreviewPixelsBgra;
 };
 
+// Arcane Missiles' missiles still to leave after the first (ArcaneSpellRules.h): PlayerCommands sends them one every
+// intervalSeconds from where the caster's party stands then, at the target or, once it is dead, the nearest monster in
+// sight. In a party they are paid for at the cast; a solo hero's channel pays each as it leaves and ends when the hero
+// moves or does anything else. Not saved: a save or a map change drops the missiles not yet sent.
+struct PartyMissileVolley
+{
+    struct Shot
+    {
+        int damage = 0;
+        bool critical = false;
+    };
+
+    // The first missile's request: the others take its spell, skill, target and look.
+    GameplayPartySpellProjectileRequest missile;
+    // Where the missiles leave from, from the caster's party's feet.
+    float sourceOffsetX = 0.0f;
+    float sourceOffsetY = 0.0f;
+    float sourceOffsetZ = 0.0f;
+    std::vector<Shot> shots;
+    float intervalSeconds = 0.0f;
+    bool channel = false;
+    // A channel's: each missile's spell points, where the hero stood, and the recovery once it ends.
+    int manaPerMissile = 0;
+    float channelX = 0.0f;
+    float channelY = 0.0f;
+    float channelRecoverySeconds = 0.0f;
+    // Cast at a point, not a monster: with no monster in front the missiles keep flying at it (missile.targetX/Y/Z).
+    bool aimedAtPoint = false;
+    // The cast's view (hasView): later missiles turn only on monsters in front of it. A solo hero's missiles leave the
+    // casting hand (PartySpellCastRequest::handScreenPoint): the hand on screen (the arms hold the cast there while
+    // the channel lasts), the eye from the feet, and the view.
+    bool hasView = false;
+    std::optional<std::array<float, 2>> handScreenPoint;
+    float viewOffsetX = 0.0f;
+    float viewOffsetY = 0.0f;
+    float viewOffsetZ = 0.0f;
+    float viewYawRadians = 0.0f;
+    float viewPitchRadians = 0.0f;
+    float viewAspectRatio = 1.0f;
+};
+
+// Where a volley's next missile leaves, from the caster's party's position and feet: the casting hand under the view's
+// yaw and pitch (the cast's when none is given), else the cast's offset from the feet.
+std::array<float, 3> partyMissileVolleySource(const PartyMissileVolley &volley, float partyX, float partyY,
+    float footZ, std::optional<std::pair<float, float>> viewYawPitch);
+
 struct PartySpellCastResult
 {
     PartySpellCastStatus status = PartySpellCastStatus::Failed;
@@ -161,6 +208,8 @@ struct PartySpellCastResult
         float peakAlpha = 0.0f;
     };
     std::optional<ScreenOverlayRequest> screenOverlayRequest;
+    // Arcane Missiles: the volley's missiles after the first, for PlayerCommands to send.
+    std::optional<PartyMissileVolley> missileVolley;
 
     bool succeeded() const
     {
@@ -199,6 +248,11 @@ public:
     // Whether the place and the hour let the spell be cast: the outdoor-only spells indoors (Sunray where the rules
     // allow it), the indoor-only ones outdoors and Sunray outdoors at night fail with recovery (castSpell).
     static bool worldAllowsSpell(const Party &party, const IGameplayWorldRuntime &worldRuntime, uint32_t spellId);
+    // Why a Town Portal is refused here and now, or nothing when one would open: the map forbids it (world.yml
+    // noTeleportMaps, the scene) or the ruleset refuses it with enemies near (MAW's Beyond Madness). The cast and
+    // evt.TownPortalRefusal() (Kore's and Hesper's way home, K-22) ask the same, so they cannot drift. The cast's own
+    // skill rule (below Grandmaster with enemies near) is the caster's, not the place's, and is not part of it.
+    static std::optional<std::string> townPortalRefusal(const Party &party, const IGameplayWorldRuntime &worldRuntime);
     // Whether a quick or attack cast of this spell on a member picks its own target (quickCastCharacterTarget): the
     // heals, cures and revivals. A buff on one member asks for its target.
     static bool hasQuickCastCharacterTarget(uint32_t spellId);

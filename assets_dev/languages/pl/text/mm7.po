@@ -8,12 +8,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:110
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:114
 msgid "The hatchling eats the food."
 msgstr "Smocze pisklę zjada jedzenie."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:92
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:75
+msgid "MMMerge Dragon Hatchling"
+msgstr "Smocze pisklę (MMMerge)"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:96
 msgid "The hatchling is hungry, but you need five food to feed it."
 msgstr ""
 "Smocze pisklę jest głodne, ale do nakarmienia go potrzebujecie pięciu porcji jedzenia."
@@ -1516,14 +1521,14 @@ msgid "Enter the Pit"
 msgstr "Wejdź do Czeluści"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:17
+#: assets_dev/worlds/mm7/world.yml:21
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Po odzyskaniu przetwornika oscylacyjnego Wrota do Starożytnych stoją otworem. Wojna o dziedzictwo Starożytnych dobiegła końca, Harmondale dumnie stoi pośród królestw, a Antagarich spogląda ku jaśniejszej epoce."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:22
+#: assets_dev/worlds/mm7/world.yml:26
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""

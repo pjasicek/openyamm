@@ -483,11 +483,11 @@ TEST_CASE("MAW Dragon Fear lasts by its Dragon Ability mastery, without Ascensio
     const MawCrowdControlSpell *pFear = mawCrowdControlSpell(122);
     REQUIRE(pFear != nullptr);
     // Real seconds: 4 x {0.5, 0.65, 0.8, 1} x 2.
-    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Normal, 0, 0, false) == doctest::Approx(4));
-    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Expert, 0, 0, false) == doctest::Approx(5.2));
-    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Master, 50, 100, false) == doctest::Approx(6.4));
-    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Grandmaster, 50, 100, false) == doctest::Approx(8));
-    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Grandmaster, 0, 0, true) == doctest::Approx(16));
+    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Normal, 0, 0, 0, false) == doctest::Approx(4));
+    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Expert, 0, 0, 0, false) == doctest::Approx(5.2));
+    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Master, 50, 50, 100, false) == doctest::Approx(6.4));
+    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Grandmaster, 50, 50, 100, false) == doctest::Approx(8));
+    CHECK(2 * mawCrowdControlMinutes(*pFear, SkillMastery::Grandmaster, 0, 0, 0, true) == doctest::Approx(16));
 
     // Through the rules: the cast's mastery is its Dragon Ability's; diminishing returns still apply.
     MawRules rules(RulesetOptions{}, MawMapLevels{});

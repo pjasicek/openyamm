@@ -118,6 +118,9 @@ public:
         bool swingIsCast = false;
         bool castSelf = false;
         std::array<float, 3> castColor = {0.85f, 0.8f, 1.0f};
+        // The member holds a channel (a solo hero's Arcane Missiles): a cast clip past its release stays there, the
+        // palms glowing, until the channel ends; then it plays out.
+        bool channelling = false;
         // The weapon trail ([gameplay] weapon_trails) and its colour (the weapon's element, else steel).
         bool trailEnabled = true;
         std::array<float, 3> trailColor = {0.82f, 0.88f, 1.0f};

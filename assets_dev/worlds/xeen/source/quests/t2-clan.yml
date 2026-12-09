@@ -20,6 +20,10 @@ qbits:
   waiting: {id: 114541, note: "Shinobu told an Initiate to come back once the Queen's castle is rising",
             journal: "Shinobu, in the Ninja Pagoda's cellar, will make your Initiates Ninja once Queen Kalindra's walls are rising.",
             until: [done]}
+  whisper: {id: 114542, note: "Shinobu gave her father's blade Whisper (D-247: once, after q-c4.done and m20.started, any party)"}
+
+items:
+  whisper: "Whisper, the clan master's blade (D-247): Shinobu gives it once the Queen's castle is rising, to any party."
 
 npcs:
   4530:              # Shinobu
@@ -40,6 +44,11 @@ npcs:
             text: "Strong, yes. Ready, no. Come back when Queen Kalindra's walls are rising, and I will teach you what my father knew."
             do: [{set: waiting}]
           - text: "My father's killers. Sit, if you like. Nobody here will try it twice."
+      - n: 2
+        label: Whisper
+        show: {all: [{qbit: q-c4.done}, {qbit: m20.started}, {not: {qbit: whisper}}]}
+        text: "My father kept a blade he never let anyone see: Whisper. A forgotten master of the clan forged it to strike before it is heard. It made him quick, and it made him sleep badly. Take it. I would rather sleep."
+        do: [{give: whisper}, {set: whisper}]
 
 rewards: {xp: 3000, gold: 0, promotion: "Initiate -> Ninja (Dark)"}
 playthrough: "XD-22 cellar: Shinobu (The clan): Initiates become Ninja (after q-c4.done and m20.started)."

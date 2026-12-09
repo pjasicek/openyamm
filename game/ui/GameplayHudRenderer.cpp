@@ -543,20 +543,6 @@ void GameplayHudRenderer::renderGameplayHud(GameplayScreenRuntime &context, int 
             }
         }
     }
-    if (!fullscreen)
-    {
-        for (bool gold : {true, false})
-        {
-            const std::string id = gold ? "OutdoorGoldLabel" : "OutdoorFoodLabel";
-            const UiLayoutManager::LayoutElement *pLayout = context.findHudLayoutElement(id);
-            const std::optional<GameplayResolvedHudLayoutElement> rect =
-                context.resolveHudLayoutElement(id, width, height, 0, 0);
-            if (pLayout != nullptr && rect)
-            {
-                context.renderLayoutLabel(*pLayout, *rect, std::to_string(gold ? pParty->gold() : pParty->food()));
-            }
-        }
-    }
     if (state == GameplayHudScreenState::Gameplay)
     {
         renderWorldItemHoverLabel(context, width, height);

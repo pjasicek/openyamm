@@ -1,0 +1,10 @@
+One single strike of an enormous ancient bronze clock tower bell, very deep and heavy, with a long rich humming resonance slowly decaying in a vast stone hall. One strike only, no music, no voice.
+
+kind: sfx
+duration: 4.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

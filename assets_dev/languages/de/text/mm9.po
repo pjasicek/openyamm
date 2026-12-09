@@ -2580,9 +2580,10 @@ msgstr ""
 msgid "Arrow"
 msgstr "Pfeil"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:3
 msgid "Broderick"
-msgstr ""
+msgstr "Broderick"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:10
@@ -40581,11 +40582,6 @@ msgid "Prisoner arrives"
 msgstr "Gefangener trifft ein"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:817
-msgid "Chadwick"
-msgstr "Chadwick"
-
-# machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:420 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:819
 msgid "Chadwick Boorsley"
 msgstr "Chadwick Boorsley"
@@ -42381,11 +42377,6 @@ msgstr "Angriff"
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:360
 msgid "Defense"
 msgstr "Verteidigung"
-
-# machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:361
-msgid "Intelligence"
-msgstr "Aufklärung"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:362

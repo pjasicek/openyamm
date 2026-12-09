@@ -1,0 +1,9 @@
+A synthetic power-up: an accelerating warbling tone rising in pitch, buzzing and sizzling, ending sharply at its peak. No music, no voice.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

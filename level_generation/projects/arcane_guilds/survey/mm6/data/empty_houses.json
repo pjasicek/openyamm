@@ -1,0 +1,10262 @@
+[
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1228,
+  "house_map_column": 151,
+  "picture": "435",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   -12528,
+   -5664,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 34,
+  "bmodel_name": "HseP2aS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    866,
+    "Isao Magistrus",
+    "fire expert, west 5 poor houses (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1243,
+  "house_map_column": 151,
+  "picture": "436",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   -13528,
+   -5664,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 35,
+  "bmodel_name": "HseP2aS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1001,
+    "Taro",
+    "earth expert, west 5 poor houses (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1258,
+  "house_map_column": 151,
+  "picture": "437",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   -13424,
+   -8136,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "HseP2aN_4",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    868,
+    "Enoch Highridge",
+    "spirit expert, west 5 poor houses (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1273,
+  "house_map_column": 151,
+  "picture": "438",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   -12552,
+   -8136,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 37,
+  "bmodel_name": "HseP2aN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    853,
+    "Virgil Holiday",
+    "mind expert, west 5 poor houses (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1288,
+  "house_map_column": 151,
+  "picture": "435",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   -11696,
+   -8136,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "HseP2aN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1010,
+    "Abdulai Mahgreb",
+    "body expert, west 5 poor houses (E3)"
+   ],
+   [
+    1072,
+    "Dini Mahgreb",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1383,
+  "house_map_column": 151,
+  "picture": "435",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   19408,
+   -6128,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 74,
+  "bmodel_name": "HseP2aW_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    879,
+    "Douglas Hill",
+    "water expert, on luck island (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1394,
+  "house_map_column": 151,
+  "picture": "436",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   11056,
+   3488,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 77,
+  "bmodel_name": "HseP2S_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    970,
+    "Igor",
+    "blaster expert, behind goblin camp (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1413,
+  "house_map_column": 151,
+  "picture": "437",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   -2304,
+   -19904,
+   128
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 81,
+  "bmodel_name": "HseP2aW_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    825,
+    "Dorf",
+    "staff expert, Bottom middle building (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1422,
+  "house_map_column": 151,
+  "picture": "439",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   -5441,
+   -6192,
+   288
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 45,
+  "bmodel_name": "HseR3W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    857,
+    "Victor Hosen",
+    "meditation expert, 2 big houses east (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1430,
+  "house_map_column": 151,
+  "picture": "440",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   -5441,
+   -7480,
+   288
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 44,
+  "bmodel_name": "HseR3W_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    847,
+    "Erik Salzburg",
+    "bodybuilding expert, 2 big houses east (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1439,
+  "house_map_column": 151,
+  "picture": "441",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   -8704,
+   -8370,
+   580
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 80,
+  "bmodel_name": "TavFrntW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    958,
+    "Sheila Loompus",
+    "identify expert, above tavern (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1448,
+  "house_map_column": 151,
+  "picture": "442",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   -8704,
+   -9010,
+   580
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 80,
+  "bmodel_name": "TavFrntW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    910,
+    "Tara D'Cathay",
+    "perception expert, above tavern (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1456,
+  "house_map_column": 151,
+  "picture": "439",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   -11072,
+   -7480,
+   580
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 56,
+  "bmodel_name": "BankE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    998,
+    "Cheryl Duncan",
+    "air expert, above bank (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1463,
+  "house_map_column": 151,
+  "picture": "443",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   -18304,
+   -15616,
+   2112
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 70,
+  "bmodel_name": "EvilKC",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1081,
+    "Urok",
+    "Goblin guard in Goblinwatch"
+   ]
+  ],
+  "moved_in": [
+   [
+    828,
+    "Global.lua"
+   ]
+  ],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1469,
+  "house_map_column": 151,
+  "picture": "444",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   -13632,
+   -584,
+   960
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 83,
+  "bmodel_name": "SmKeepFrnt",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    933,
+    "Donald Retzer",
+    "learning expert, upstairs self guild (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1303,
+  "house_map_column": 151,
+  "picture": "436",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   -7014,
+   -5648,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 33,
+  "bmodel_name": "HseP2aS_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    992,
+    "Buford T. Allman",
+    "(Elemental Guild and kill Spider Queen)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1316,
+  "house_map_column": 151,
+  "picture": "437",
+  "event": 66,
+  "event_name": "House",
+  "door": [
+   -6112,
+   -5648,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 32,
+  "bmodel_name": "HseP2aS_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    939,
+    "Violet Dawson",
+    "(Self Guild Membership and Rescue Angela)"
+   ]
+  ],
+  "moved_in": [
+   [
+    980,
+    "Global.lua"
+   ]
+  ],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1328,
+  "house_map_column": 151,
+  "picture": "438",
+  "event": 67,
+  "event_name": "House",
+  "door": [
+   -6696,
+   -8168,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 31,
+  "bmodel_name": "HseP2aN_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1073,
+    "Hejaz Mawsil",
+    "(Thief Guild Membership and Cobra Eggs)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1339,
+  "house_map_column": 151,
+  "picture": "435",
+  "event": 68,
+  "event_name": "House",
+  "door": [
+   -5976,
+   -8168,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 30,
+  "bmodel_name": "HseP2aN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    818,
+    "Harold Hess",
+    "Merc Guild Membership (E3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1351,
+  "house_map_column": 151,
+  "picture": "436",
+  "event": 69,
+  "event_name": "House",
+  "door": [
+   11648,
+   -15480,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 76,
+  "bmodel_name": "HseP2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    839,
+    "Falagar",
+    "Mage from the intro"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1361,
+  "house_map_column": 151,
+  "picture": "437",
+  "event": 70,
+  "event_name": "House",
+  "door": [
+   12648,
+   18464,
+   213
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 65,
+  "bmodel_name": "HseP2aW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    873,
+    "Naomi Highland",
+    "healer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "oute3",
+  "map_id": 151,
+  "house": 1372,
+  "house_map_column": 151,
+  "picture": "438",
+  "event": 71,
+  "event_name": "House",
+  "door": [
+   10840,
+   18776,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 64,
+  "bmodel_name": "HseP2aE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    843,
+    "Orville Corvair",
+    "scholar"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute3.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1221,
+  "house_map_column": 144,
+  "picture": "439",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   11504,
+   15800,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 24,
+  "bmodel_name": "theif guildS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    962,
+    "Ivan Magyar",
+    "disarm expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1236,
+  "house_map_column": 144,
+  "picture": "435",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   -9216,
+   19008,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 99,
+  "bmodel_name": "1 poor HouseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    914,
+    "Rebecca Traveler",
+    "child"
+   ],
+   [
+    972,
+    "Jason Traveler",
+    "bodybuilding master (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1251,
+  "house_map_column": 144,
+  "picture": "436",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   13184,
+   8480,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 91,
+  "bmodel_name": "Mid 3 HouseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    870,
+    "Hans Gifford",
+    "identify master (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1266,
+  "house_map_column": 144,
+  "picture": "437",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   10672,
+   16632,
+   288
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 24,
+  "bmodel_name": "theif guildS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    849,
+    "Sergio Carrington",
+    "Thief Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1281,
+  "house_map_column": 144,
+  "picture": "438",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   9592,
+   13336,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 66,
+  "bmodel_name": "1 poor HouseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    860,
+    "Winston Historian",
+    "Merc Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1296,
+  "house_map_column": 144,
+  "picture": "435",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   8512,
+   8440,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 12,
+  "bmodel_name": "2 rich houseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    906,
+    "Corey Rozburg",
+    "Fire Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1309,
+  "house_map_column": 144,
+  "picture": "436",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   8480,
+   7832,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 124,
+  "bmodel_name": "Mid 3 HouseE_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    886,
+    "Jessica Carson",
+    "Air Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1321,
+  "house_map_column": 144,
+  "picture": "437",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   9560,
+   8144,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 62,
+  "bmodel_name": "2 rich houseW_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    917,
+    "Dominique Juarez",
+    "Water Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1332,
+  "house_map_column": 144,
+  "picture": "438",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   9680,
+   9008,
+   400
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 114,
+  "bmodel_name": "HseR1N_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    905,
+    "Ike Pargrew",
+    "Earth Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1344,
+  "house_map_column": 144,
+  "picture": "435",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   176,
+   1336,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 10,
+  "bmodel_name": "Mid 3 HouseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    961,
+    "Wilma Rothwing",
+    "Spirit Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1356,
+  "house_map_column": 144,
+  "picture": "436",
+  "event": 66,
+  "event_name": "House",
+  "door": [
+   488,
+   2256,
+   288
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 52,
+  "bmodel_name": "Med 1 HouseE_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    941,
+    "Elsie Freedman",
+    "Mind Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1368,
+  "house_map_column": 144,
+  "picture": "437",
+  "event": 67,
+  "event_name": "House",
+  "door": [
+   -640,
+   1960,
+   288
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 81,
+  "bmodel_name": "Mid 3 HouseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    929,
+    "Peggy Woods",
+    "Body Guild Membership (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1379,
+  "house_map_column": 144,
+  "picture": "438",
+  "event": 68,
+  "event_name": "House",
+  "door": [
+   -1776,
+   14800,
+   464
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 74,
+  "bmodel_name": "HseR1W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    956,
+    "Gabriel Cartman",
+    "Alchemist who gives retrieve Ethric's skull quest"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1390,
+  "house_map_column": 144,
+  "picture": "435",
+  "event": 69,
+  "event_name": "House",
+  "door": [
+   7344,
+   9024,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 89,
+  "bmodel_name": "3 house richN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    861,
+    "Zoltan Phelps",
+    "Gives quest to retrieve lost artifact"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1400,
+  "house_map_column": 144,
+  "picture": "436",
+  "event": 70,
+  "event_name": "House",
+  "door": [
+   10304,
+   13360,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 54,
+  "bmodel_name": "2 Poor houseN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    985,
+    "Carlo Tormini",
+    "Gives the t3 rescue the prisoner quest"
+   ]
+  ],
+  "moved_in": [
+   [
+    940,
+    "Global.lua"
+   ]
+  ],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1409,
+  "house_map_column": 144,
+  "picture": "439",
+  "event": 71,
+  "event_name": "House",
+  "door": [
+   2528,
+   15616,
+   400
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 11,
+  "bmodel_name": "HseR1N_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    999,
+    "Woodrow Albright",
+    "plate expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1418,
+  "house_map_column": 144,
+  "picture": "440",
+  "event": 72,
+  "event_name": "House",
+  "door": [
+   16896,
+   -12032,
+   1280
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 34,
+  "bmodel_name": "C2TopS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    808,
+    "Forrest Suthers",
+    "Plate Master (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1426,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 73,
+  "event_name": "House",
+  "door": [
+   -3920,
+   13092,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 122,
+  "bmodel_name": "3 house richN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    993,
+    "Jack Van Imp",
+    "fire expert (C2)"
+   ],
+   [
+    994,
+    "Rexella Van Imp",
+    "acolyte"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1435,
+  "house_map_column": 144,
+  "picture": "442",
+  "event": 74,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    823,
+    "Kent Williams",
+    "Person who sells house in Free Haven"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1444,
+  "house_map_column": 144,
+  "picture": "439",
+  "event": 75,
+  "event_name": "House",
+  "door": [
+   -13840,
+   19168,
+   288
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 112,
+  "bmodel_name": "Med 1 HouseE_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1050,
+    "Miriam Boyer",
+    "weapons master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1453,
+  "house_map_column": 144,
+  "picture": "440",
+  "event": 76,
+  "event_name": "House",
+  "door": [
+   6952,
+   9936,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 84,
+  "bmodel_name": "Med 1 HouseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    867,
+    "Livia Farrel",
+    "merchant expert (C2)"
+   ],
+   [
+    1062,
+    "Lysander Farrel",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1460,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 77,
+  "event_name": "House",
+  "door": [
+   8184,
+   10240,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 86,
+  "bmodel_name": "Med 1 HouseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    856,
+    "Sylvester Moor",
+    "diplomacy expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1466,
+  "house_map_column": 144,
+  "picture": "442",
+  "event": 78,
+  "event_name": "House",
+  "door": [
+   -2736,
+   14072,
+   448
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 26,
+  "bmodel_name": "Mid 3 HouseE_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1069,
+    "George Almond",
+    "stonecutter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1471,
+  "house_map_column": 144,
+  "picture": "439",
+  "event": 79,
+  "event_name": "House",
+  "door": [
+   1328,
+   15392,
+   400
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 109,
+  "bmodel_name": "HseR1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1049,
+    "Rosemarie Reyjavik",
+    "merchant"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1476,
+  "house_map_column": 144,
+  "picture": "440",
+  "event": 80,
+  "event_name": "House",
+  "door": [
+   10960,
+   13360,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 72,
+  "bmodel_name": "1 poor HouseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1035,
+    "Wilma Cook",
+    "gate master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1481,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 81,
+  "event_name": "House",
+  "door": [
+   1264,
+   12432,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 120,
+  "bmodel_name": "3 house richE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1110,
+    "Hans Schultz",
+    "Mystic"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1486,
+  "house_map_column": 144,
+  "picture": "442",
+  "event": 82,
+  "event_name": "House",
+  "door": [
+   1512,
+   11072,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 19,
+  "bmodel_name": "2 Poor houseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1059,
+    "Ral",
+    "carpenter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1491,
+  "house_map_column": 144,
+  "picture": "439",
+  "event": 83,
+  "event_name": "House",
+  "door": [
+   2384,
+   16656,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 35,
+  "bmodel_name": "2 Poor houseW_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1060,
+    "Nikobi",
+    "scout"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1496,
+  "house_map_column": 144,
+  "picture": "440",
+  "event": 84,
+  "event_name": "House",
+  "door": [
+   2120,
+   14640,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "2 Poor houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1061,
+    "Beauregard Wolf",
+    "duper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1501,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 85,
+  "event_name": "House",
+  "door": [
+   2544,
+   12696,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 15,
+  "bmodel_name": "4 rich houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1024,
+    "Lori Tao",
+    "follower of baa"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1505,
+  "house_map_column": 144,
+  "picture": "442",
+  "event": 86,
+  "event_name": "House",
+  "door": [
+   2544,
+   12056,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 15,
+  "bmodel_name": "4 rich houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1003,
+    "Fabian Sun",
+    "quarter master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1509,
+  "house_map_column": 144,
+  "picture": "439",
+  "event": 87,
+  "event_name": "House",
+  "door": [
+   2248,
+   11240,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 6,
+  "bmodel_name": "3 house richW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1111,
+    "Donald Dorfus",
+    "Spell Master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1513,
+  "house_map_column": 144,
+  "picture": "440",
+  "event": 88,
+  "event_name": "House",
+  "door": [
+   4536,
+   9416,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 117,
+  "bmodel_name": "Mid 3 HouseS_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1011,
+    "Chitania Retiani",
+    "potter"
+   ],
+   [
+    1025,
+    "Sri Retiani",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1516,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 89,
+  "event_name": "House",
+  "door": [
+   3856,
+   7552,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 21,
+  "bmodel_name": "2 rich houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1112,
+    "Richard Harp",
+    "Trader"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1519,
+  "house_map_column": 144,
+  "picture": "442",
+  "event": 90,
+  "event_name": "House",
+  "door": [
+   5160,
+   9224,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 101,
+  "bmodel_name": "1 poor HouseS_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1113,
+    "Stephen Iago",
+    "Merchant"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1522,
+  "house_map_column": 144,
+  "picture": "443",
+  "event": 91,
+  "event_name": "House",
+  "door": [
+   1576,
+   1016,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 94,
+  "bmodel_name": "4 rich houseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    954,
+    "Michele Blackshire",
+    "spirit expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1524,
+  "house_map_column": 144,
+  "picture": "444",
+  "event": 92,
+  "event_name": "House",
+  "door": [
+   936,
+   1016,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 94,
+  "bmodel_name": "4 rich houseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    820,
+    "Tim O'Hoolihan",
+    "body expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1526,
+  "house_map_column": 144,
+  "picture": "445",
+  "event": 93,
+  "event_name": "House",
+  "door": [
+   1488,
+   2088,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 41,
+  "bmodel_name": "Mid 2 HouseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    951,
+    "Mynasia",
+    "mind expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1528,
+  "house_map_column": 144,
+  "picture": "446",
+  "event": 94,
+  "event_name": "House",
+  "door": [
+   4960,
+   8216,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 110,
+  "bmodel_name": "4 rich houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    833,
+    "Michael Ogilvy",
+    "Sword expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1530,
+  "house_map_column": 144,
+  "picture": "443",
+  "event": 95,
+  "event_name": "House",
+  "door": [
+   4320,
+   8216,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 110,
+  "bmodel_name": "4 rich houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    988,
+    "Logan Dasher",
+    "dagger expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1532,
+  "house_map_column": 144,
+  "picture": "444",
+  "event": 96,
+  "event_name": "House",
+  "door": [
+   5304,
+   16656,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 104,
+  "bmodel_name": "2 rich houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    877,
+    "Takao",
+    "shield expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1534,
+  "house_map_column": 144,
+  "picture": "445",
+  "event": 97,
+  "event_name": "House",
+  "door": [
+   -3776,
+   13856,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 116,
+  "bmodel_name": "Mid 2 HouseS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1005,
+    "Thari Mirumoto",
+    "child"
+   ],
+   [
+    1008,
+    "Hitomi Mirumoto",
+    "water expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1536,
+  "house_map_column": 144,
+  "picture": "446",
+  "event": 98,
+  "event_name": "House",
+  "door": [
+   -2432,
+   12840,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 83,
+  "bmodel_name": "4 rich houseN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1021,
+    "Li Tizare",
+    "earth expert (C2)"
+   ],
+   [
+    1044,
+    "Isao Tizare",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1538,
+  "house_map_column": 144,
+  "picture": "443",
+  "event": 99,
+  "event_name": "House",
+  "door": [
+   -3072,
+   12840,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 83,
+  "bmodel_name": "4 rich houseN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1023,
+    "Zodahn Delphi",
+    "air expert (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1540,
+  "house_map_column": 144,
+  "picture": "444",
+  "event": 100,
+  "event_name": "House",
+  "door": [
+   5544,
+   8528,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 0,
+  "bmodel_name": "Mid 3 HouseN_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1114,
+    "Lawrence Aleman",
+    "Temple Gong buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1542,
+  "house_map_column": 144,
+  "picture": "445",
+  "event": 101,
+  "event_name": "House",
+  "door": [
+   8944,
+   9896,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 28,
+  "bmodel_name": "Mid 3 HouseS_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    971,
+    "Iris Poppyfield",
+    "bard"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1544,
+  "house_map_column": 144,
+  "picture": "446",
+  "event": 102,
+  "event_name": "House",
+  "door": [
+   9784,
+   9896,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 121,
+  "bmodel_name": "Mid 3 HouseS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    969,
+    "Heidi Strumper",
+    "noble"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1546,
+  "house_map_column": 144,
+  "picture": "443",
+  "event": 103,
+  "event_name": "House",
+  "door": [
+   11248,
+   8448,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 85,
+  "bmodel_name": "Med 1 HouseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    955,
+    "Carly Rotterdam",
+    "child"
+   ],
+   [
+    964,
+    "Bonnie Rotterdam",
+    "Harpy Feather Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1548,
+  "house_map_column": 144,
+  "picture": "444",
+  "event": 104,
+  "event_name": "House",
+  "door": [
+   12272,
+   8648,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 123,
+  "bmodel_name": "Mid 2 HouseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    952,
+    "Amber Praetor",
+    "bard"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1549,
+  "house_map_column": 144,
+  "picture": "445",
+  "event": 105,
+  "event_name": "House",
+  "door": [
+   9456,
+   12232,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 113,
+  "bmodel_name": "2 Poor houseS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    892,
+    "Doreen Espana",
+    "chef"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1550,
+  "house_map_column": 144,
+  "picture": "446",
+  "event": 106,
+  "event_name": "House",
+  "door": [
+   10280,
+   12356,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 77,
+  "bmodel_name": "Mid 3 HouseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    938,
+    "Sandra Trudoor",
+    "follower of Baa"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1551,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 107,
+  "event_name": "House",
+  "door": [
+   -1334,
+   2208,
+   314
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 27,
+  "bmodel_name": "tavern2W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1148,
+    "Dean Frimple",
+    "Farmer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1552,
+  "house_map_column": 144,
+  "picture": "442",
+  "event": 108,
+  "event_name": "House",
+  "door": [
+   -17648,
+   15014,
+   314
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 76,
+  "bmodel_name": "tavern2N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1149,
+    "Lisa Janway",
+    "Cooper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1553,
+  "house_map_column": 144,
+  "picture": "439",
+  "event": 109,
+  "event_name": "House",
+  "door": [
+   10760,
+   9368,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 51,
+  "bmodel_name": "tavernN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1150,
+    "Tor Brock",
+    "Potter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1554,
+  "house_map_column": 144,
+  "picture": "440",
+  "event": 110,
+  "event_name": "House",
+  "door": [
+   -1040,
+   2990,
+   288
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 100,
+  "bmodel_name": "Stable2part1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1151,
+    "Cheryl Ahmanson",
+    "Weaver"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1555,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 111,
+  "event_name": "House",
+  "door": [
+   4624,
+   13800,
+   288
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 42,
+  "bmodel_name": "stable part _1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1152,
+    "Lyle Roma",
+    "noble"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1556,
+  "house_map_column": 144,
+  "picture": "435",
+  "event": 112,
+  "event_name": "House",
+  "door": [
+   -12768,
+   20016,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 119,
+  "bmodel_name": "2 Poor houseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1153,
+    "Renee Blackburn",
+    "Golden Pyramid Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1557,
+  "house_map_column": 144,
+  "picture": "436",
+  "event": 113,
+  "event_name": "House",
+  "door": [
+   -11632,
+   18032,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "2 Poor houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1154,
+    "Lon Miller",
+    "Bone Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1558,
+  "house_map_column": 144,
+  "picture": "437",
+  "event": 114,
+  "event_name": "House",
+  "door": [
+   -10016,
+   17696,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 44,
+  "bmodel_name": "2 Poor houseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1155,
+    "Davis Carp",
+    "Lodestone Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1559,
+  "house_map_column": 144,
+  "picture": "437",
+  "event": 115,
+  "event_name": "House",
+  "door": [
+   10888,
+   12280,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 2,
+  "bmodel_name": "1 poor HouseS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1156,
+    "Nick Fenster",
+    "Keg of Wine Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1560,
+  "house_map_column": 144,
+  "picture": "438",
+  "event": 116,
+  "event_name": "House",
+  "door": [
+   12264,
+   11704,
+   128
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 48,
+  "bmodel_name": "1 poor HouseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1157,
+    "Sy Roth",
+    "Tooth Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1561,
+  "house_map_column": 144,
+  "picture": "441",
+  "event": 117,
+  "event_name": "House",
+  "door": [
+   17216,
+   17648,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 29,
+  "bmodel_name": "lighthouse",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1158,
+    "Mort Arnosti",
+    "Trapper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1562,
+  "house_map_column": 144,
+  "picture": "435",
+  "event": 118,
+  "event_name": "House",
+  "door": [
+   -712,
+   6248,
+   352
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 56,
+  "bmodel_name": "Mid 3 HouseE_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1159,
+    "Geoff Southy",
+    "Four Leaf Clover Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outc2",
+  "map_id": 144,
+  "house": 1563,
+  "house_map_column": 144,
+  "picture": "442",
+  "event": 119,
+  "event_name": "House",
+  "door": [
+   544,
+   6256,
+   368
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 37,
+  "bmodel_name": "HseR1N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1160,
+    "Dillan Robinson",
+    "Amber Buyer (C2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc2.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1244,
+  "house_map_column": 148,
+  "picture": "486",
+  "event": 42,
+  "event_name": "King's Library",
+  "door": [
+   17160,
+   16776,
+   2912
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 58,
+  "bmodel_name": "IrTop",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    797,
+    "Archibald Ironfist",
+    "Need picture from heroes 2"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [
+   "if IsQBitSet(QBit(1201)) then -- Freed Archibald",
+   "return",
+   "end",
+   "if HasItem(2081) then",
+   "evt.ShowMovie(\"archie\", false)",
+   "return",
+   "end"
+  ],
+  "script": "outd3_mmmerge.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1244,
+  "house_map_column": 148,
+  "picture": "486",
+  "event": 42,
+  "event_name": "King's Library",
+  "door": [
+   17160,
+   16776,
+   2912
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 58,
+  "bmodel_name": "IrTop",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    797,
+    "Archibald Ironfist",
+    "Need picture from heroes 2"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [
+   "if IsQBitSet(QBit(1201)) then -- Freed Archibald",
+   "return",
+   "end",
+   "if HasItem(2081) then",
+   "evt.ShowMovie(\"archie\", false)",
+   "return",
+   "end"
+  ],
+  "script": "outd3_mmmerge.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1215,
+  "house_map_column": 148,
+  "picture": "485",
+  "event": 42,
+  "event_name": "King's Library",
+  "door": [
+   17160,
+   16776,
+   2912
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 58,
+  "bmodel_name": "IrTop",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [
+   "if IsQBitSet(QBit(1201)) then -- Freed Archibald",
+   "return",
+   "end",
+   "if HasItem(2081) then",
+   "evt.ShowMovie(\"archie\", false)",
+   "return",
+   "end"
+  ],
+  "script": "outd3_mmmerge.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1225,
+  "house_map_column": 148,
+  "picture": "443",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   15688,
+   16456,
+   2784
+  ],
+  "door_normal": [
+   0.71,
+   0.71,
+   0.0
+  ],
+  "bmodel": 63,
+  "bmodel_name": "IrTwrLt",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    880,
+    "Elton Astrogate",
+    "learning expert, upstairs Ironfist (D3)"
+   ],
+   [
+    1064,
+    "Kim Astrogate",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1240,
+  "house_map_column": 148,
+  "picture": "444",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   18632,
+   16456,
+   2784
+  ],
+  "door_normal": [
+   -0.71,
+   0.71,
+   0.0
+  ],
+  "bmodel": 64,
+  "bmodel_name": "IrTwrRt",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    852,
+    "Walter Hargreaves",
+    "diplomacy expert, upstairs Ironfist (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1255,
+  "house_map_column": 148,
+  "picture": "439",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   15168,
+   19408,
+   2208
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 28,
+  "bmodel_name": "HouseR2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    923,
+    "Bishop Iquisitorio",
+    "spirit master, behind Ironfist (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1285,
+  "house_map_column": 148,
+  "picture": "440",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   18624,
+   13214,
+   2208
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 20,
+  "bmodel_name": "BlacksmithRN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    805,
+    "Aaron Strongmun",
+    "Sword Expert, door next to weaponshop (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1300,
+  "house_map_column": 148,
+  "picture": "435",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   15648,
+   12256,
+   2208
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 26,
+  "bmodel_name": "HseP130aE_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    841,
+    "Leon Lazaru",
+    "identify expert, 2 houses by gate (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1313,
+  "house_map_column": 148,
+  "picture": "436",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   15648,
+   12960,
+   2208
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 25,
+  "bmodel_name": "HseP130aE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    855,
+    "Tyler Tailor",
+    "disarm expert, 2 houses by gate (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1325,
+  "house_map_column": 148,
+  "picture": "437",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   17152,
+   7584,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 12,
+  "bmodel_name": "TavernS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    827,
+    "Terrance Smith",
+    "dagger expert, behind tavern below Ironfist  (D3)"
+   ],
+   [
+    1068,
+    "Christopher Smith",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1359,
+  "house_map_column": 148,
+  "picture": "435",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   15520,
+   -944,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 15,
+  "bmodel_name": "HseP128fS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    869,
+    "Edgar Carpenter",
+    "shield expert, 4 buildings south of Ironfist (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1371,
+  "house_map_column": 148,
+  "picture": "436",
+  "event": 66,
+  "event_name": "House",
+  "door": [
+   14976,
+   -1600,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 13,
+  "bmodel_name": "HseP128fE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    882,
+    "Newt Headrow",
+    "leather expert, 4 buildings south of Ironfist (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1382,
+  "house_map_column": 148,
+  "picture": "437",
+  "event": 67,
+  "event_name": "House",
+  "door": [
+   15664,
+   -2032,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 16,
+  "bmodel_name": "HseP128fN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    812,
+    "Rich Hamburg",
+    "chain expert, 4 buildings south of Ironfist (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1393,
+  "house_map_column": 148,
+  "picture": "438",
+  "event": 68,
+  "event_name": "House",
+  "door": [
+   16256,
+   -1472,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 14,
+  "bmodel_name": "HseP128fW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    807,
+    "Benito Tellman",
+    "Plate expert, 4 buildings south of Ironfist (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1412,
+  "house_map_column": 148,
+  "picture": "442",
+  "event": 69,
+  "event_name": "House",
+  "door": [
+   16796,
+   12958,
+   2208
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 29,
+  "bmodel_name": "TrainingW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    927,
+    "Stephen Biggs",
+    "axe expert, 2nd door in training (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1421,
+  "house_map_column": 148,
+  "picture": "436",
+  "event": 70,
+  "event_name": "House",
+  "door": [
+   17504,
+   19392,
+   2208
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 19,
+  "bmodel_name": "HseP228fS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    864,
+    "Olaf Berring",
+    "bodybuilding expert (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1270,
+  "house_map_column": 148,
+  "picture": "445",
+  "event": 71,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    1033,
+    "Roxina Smolenska",
+    "tinker"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1348,
+  "house_map_column": 148,
+  "picture": "441",
+  "event": 72,
+  "event_name": "House",
+  "door": [
+   14064,
+   5120,
+   240
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 17,
+  "bmodel_name": "HseR130aS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    862,
+    "Andrew Besper",
+    "Gives quest to retrieve harp"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1403,
+  "house_map_column": 148,
+  "picture": "435",
+  "event": 73,
+  "event_name": "House",
+  "door": [
+   16800,
+   5888,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "HseP128fE_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    884,
+    "Helen Teal",
+    "bow expert (D3)"
+   ],
+   [
+    935,
+    "Tracy Flauta",
+    "Mind Guild Membership (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1429,
+  "house_map_column": 148,
+  "picture": "437",
+  "event": 74,
+  "event_name": "House",
+  "door": [
+   14900,
+   3067,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 27,
+  "bmodel_name": "Stables1N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    824,
+    "Gordon Styles",
+    "armorer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1438,
+  "house_map_column": 148,
+  "picture": "446",
+  "event": 75,
+  "event_name": "House",
+  "door": [
+   14952,
+   17728,
+   2208
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 67,
+  "bmodel_name": "ThievesE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    922,
+    "Bernice Weaver",
+    "Body Guild Membership (D3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd3",
+  "map_id": 148,
+  "house": 1387,
+  "house_map_column": 141,
+  "picture": "438",
+  "event": 83,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd3.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1223,
+  "house_map_column": 146,
+  "picture": "439",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   13264,
+   17344,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 22,
+  "bmodel_name": "tavernS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1043,
+    "Jasper Rice",
+    "staff master (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1238,
+  "house_map_column": 146,
+  "picture": "438",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   16104,
+   -8288,
+   160
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 40,
+  "bmodel_name": "Poor 2S_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1031,
+    "Virginia Standridge",
+    "Light Guild Membership (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1253,
+  "house_map_column": 146,
+  "picture": "435",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   15800,
+   -9808,
+   160
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 73,
+  "bmodel_name": "poor1 houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    904,
+    "Holly Struthers",
+    "Earth Guild Membership (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1268,
+  "house_map_column": 146,
+  "picture": "436",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   16184,
+   -10144,
+   160
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 41,
+  "bmodel_name": "Poor 2S_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    871,
+    "Isaac Streetman",
+    "Self Guild Membership (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1283,
+  "house_map_column": 146,
+  "picture": "437",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   13840,
+   -7048,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 39,
+  "bmodel_name": "Poor 2E_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    838,
+    "Horace Rose",
+    "Merc Guild Membership (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1298,
+  "house_map_column": 146,
+  "picture": "435",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   8768,
+   -13624,
+   288
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 58,
+  "bmodel_name": "1 mid houseE_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    844,
+    "Lucky Oster",
+    "Thief Guild Membership (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1311,
+  "house_map_column": 146,
+  "picture": "440",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   10128,
+   -3624,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 12,
+  "bmodel_name": "2 rich houseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1029,
+    "Melody Stone",
+    "cartographer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1323,
+  "house_map_column": 146,
+  "picture": "443",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   11216,
+   -4024,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "Poor 2E_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1041,
+    "Nigan",
+    "arms master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1334,
+  "house_map_column": 146,
+  "picture": "436",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   12024,
+   -4144,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 49,
+  "bmodel_name": "poor1 houseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1038,
+    "Anawah",
+    "porter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1346,
+  "house_map_column": 146,
+  "picture": "437",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   10768,
+   -3624,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 12,
+  "bmodel_name": "2 rich houseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1117,
+    "Castor Lithgow",
+    "Tinker"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1358,
+  "house_map_column": 146,
+  "picture": "444",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   9352,
+   -4712,
+   288
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 35,
+  "bmodel_name": "Poor 2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1002,
+    "Madeleine Towers",
+    "merchant"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1370,
+  "house_map_column": 146,
+  "picture": "438",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   10440,
+   -4816,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 14,
+  "bmodel_name": "mid 1N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1006,
+    "Kai Lian",
+    "weaver"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1381,
+  "house_map_column": 146,
+  "picture": "439",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   11168,
+   -4640,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 72,
+  "bmodel_name": "Poor 2W_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    990,
+    "Dolores Fischer",
+    "tracker"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1392,
+  "house_map_column": 146,
+  "picture": "435",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   12088,
+   -4568,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 54,
+  "bmodel_name": "1 mid houseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    975,
+    "Harriet Waters",
+    "cooper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1402,
+  "house_map_column": 146,
+  "picture": "440",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   12760,
+   -4764,
+   288
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 55,
+  "bmodel_name": "1 mid houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    959,
+    "Judith Shoemaker",
+    "cobbler"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1411,
+  "house_map_column": 146,
+  "picture": "441",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   11056,
+   -5896,
+   304
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 61,
+  "bmodel_name": "1 rich houseS_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    953,
+    "Cassandra Timmon",
+    "acolyte"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1420,
+  "house_map_column": 146,
+  "picture": "445",
+  "event": 66,
+  "event_name": "House",
+  "door": [
+   11856,
+   -6072,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 37,
+  "bmodel_name": "Poor 2E_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1118,
+    "Egor Ivanovich",
+    "Locksmith"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1428,
+  "house_map_column": 146,
+  "picture": "446",
+  "event": 67,
+  "event_name": "House",
+  "door": [
+   10782,
+   -6904,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "Poor 2W_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1119,
+    "Jacques Roscomon",
+    "Fool"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1437,
+  "house_map_column": 146,
+  "picture": "436",
+  "event": 68,
+  "event_name": "House",
+  "door": [
+   7864,
+   -8588,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 79,
+  "bmodel_name": "trainingW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    918,
+    "Gretchen Fallzen",
+    "tailor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1446,
+  "house_map_column": 146,
+  "picture": "440",
+  "event": 69,
+  "event_name": "House",
+  "door": [
+   15488,
+   -11296,
+   192
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 42,
+  "bmodel_name": "Poor 2W_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1052,
+    "Eleanor Vanderbilt",
+    "Gives the deface the altar quest"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1455,
+  "house_map_column": 146,
+  "picture": "437",
+  "event": 70,
+  "event_name": "House",
+  "door": [
+   14176,
+   -11208,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 53,
+  "bmodel_name": "poor1 houseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    913,
+    "Olivia Trumpet",
+    "potter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1462,
+  "house_map_column": 146,
+  "picture": "438",
+  "event": 71,
+  "event_name": "House",
+  "door": [
+   -11296,
+   -13768,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 43,
+  "bmodel_name": "Poor 2W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    912,
+    "Emma Terrance",
+    "weaver"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1468,
+  "house_map_column": 146,
+  "picture": "435",
+  "event": 72,
+  "event_name": "House",
+  "door": [
+   8232,
+   -11200,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 45,
+  "bmodel_name": "Poor 2E_6",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    911,
+    "Vera Grasslin",
+    "bard"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1473,
+  "house_map_column": 146,
+  "picture": "436",
+  "event": 73,
+  "event_name": "House",
+  "door": [
+   16160,
+   -8976,
+   160
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 17,
+  "bmodel_name": "mid 1W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    908,
+    "Tina Sheltan",
+    "light expert (D1)"
+   ],
+   [
+    909,
+    "Roxanne Sheltan",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1478,
+  "house_map_column": 146,
+  "picture": "439",
+  "event": 74,
+  "event_name": "House",
+  "door": [
+   8720,
+   -10408,
+   288
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 57,
+  "bmodel_name": "1 mid houseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1012,
+    "Sigriv",
+    "spear expert (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1483,
+  "house_map_column": 146,
+  "picture": "441",
+  "event": 75,
+  "event_name": "House",
+  "door": [
+   11416,
+   -6744,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 56,
+  "bmodel_name": "1 mid houseN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    932,
+    "Cyrus Montebleu",
+    "repair expert (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1488,
+  "house_map_column": 146,
+  "picture": "442",
+  "event": 76,
+  "event_name": "House",
+  "door": [
+   7424,
+   -4978,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 8,
+  "bmodel_name": "tavernS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    931,
+    "Alice Ofenhauser",
+    "barrister"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1493,
+  "house_map_column": 146,
+  "picture": "442",
+  "event": 77,
+  "event_name": "House",
+  "door": [
+   6520,
+   -12340,
+   128
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 50,
+  "bmodel_name": "poor1 houseN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    899,
+    "Hugger Brother",
+    "locksmith"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1498,
+  "house_map_column": 146,
+  "picture": "437",
+  "event": 78,
+  "event_name": "House",
+  "door": [
+   7968,
+   -14690,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 51,
+  "bmodel_name": "poor1 houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    936,
+    "Carol Rossini",
+    "clerk"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1503,
+  "house_map_column": 146,
+  "picture": "438",
+  "event": 79,
+  "event_name": "House",
+  "door": [
+   8536,
+   -11752,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 52,
+  "bmodel_name": "poor1 houseN_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    920,
+    "Julie Cooper",
+    "farmer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1507,
+  "house_map_column": 146,
+  "picture": "435",
+  "event": 80,
+  "event_name": "House",
+  "door": [
+   9208,
+   -12776,
+   288
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 59,
+  "bmodel_name": "1 mid houseW_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    863,
+    "Ellen Rockway",
+    "gypsy"
+   ],
+   [
+    894,
+    "Revee Botania",
+    "earth master (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1511,
+  "house_map_column": 146,
+  "picture": "441",
+  "event": 81,
+  "event_name": "House",
+  "door": [
+   11344,
+   -14296,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 74,
+  "bmodel_name": "1 mid houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    814,
+    "Will Ottoman",
+    "merchant master (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1514,
+  "house_map_column": 146,
+  "picture": "442",
+  "event": 82,
+  "event_name": "House",
+  "door": [
+   7680,
+   -7168,
+   352
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 67,
+  "bmodel_name": "Stable 1 D3N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    888,
+    "Ginger Astor",
+    "teacher"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1517,
+  "house_map_column": 146,
+  "picture": "439",
+  "event": 83,
+  "event_name": "House",
+  "door": [
+   8488,
+   -12664,
+   304
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 66,
+  "bmodel_name": "1 rich houseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1037,
+    "Miro Shinek",
+    "horseman"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1520,
+  "house_map_column": 146,
+  "picture": "446",
+  "event": 84,
+  "event_name": "House",
+  "door": [
+   9416,
+   -13696,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 46,
+  "bmodel_name": "Poor 2E_5",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    883,
+    "Jasmine Spicer",
+    "expert healer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1523,
+  "house_map_column": 146,
+  "picture": "436",
+  "event": 85,
+  "event_name": "House",
+  "door": [
+   14584,
+   -6712,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 13,
+  "bmodel_name": "2 rich houseS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    858,
+    "Thane Roper",
+    "mind master (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1525,
+  "house_map_column": 146,
+  "picture": "444",
+  "event": 86,
+  "event_name": "House",
+  "door": [
+   15224,
+   -6712,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 13,
+  "bmodel_name": "2 rich houseS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    840,
+    "Gilbert Hammer",
+    "body master (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1527,
+  "house_map_column": 146,
+  "picture": "445",
+  "event": 87,
+  "event_name": "House",
+  "door": [
+   10832,
+   -14392,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 48,
+  "bmodel_name": "Poor 2W_4",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1120,
+    "Shiela Wind",
+    "Chimney Sweep"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1529,
+  "house_map_column": 146,
+  "picture": "437",
+  "event": 88,
+  "event_name": "House",
+  "door": [
+   11200,
+   -13640,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 16,
+  "bmodel_name": "mid 1S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1121,
+    "Bronwyn Blue",
+    "Porter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1531,
+  "house_map_column": 146,
+  "picture": "444",
+  "event": 89,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    834,
+    "Bernice Hatter",
+    "alchemist"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1533,
+  "house_map_column": 146,
+  "picture": "438",
+  "event": 90,
+  "event_name": "House",
+  "door": [
+   12752,
+   -9208,
+   128
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 33,
+  "bmodel_name": "poor 3E",
+  "faces_with_event": 2,
+  "occupants": [
+   [
+    897,
+    "Hugger Brother",
+    "chimney sweep"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1535,
+  "house_map_column": 146,
+  "picture": "435",
+  "event": 91,
+  "event_name": "House",
+  "door": [
+   13000,
+   -5776,
+   304
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 62,
+  "bmodel_name": "1 rich houseW_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    809,
+    "John Tuck",
+    "Learning master (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1537,
+  "house_map_column": 146,
+  "picture": "443",
+  "event": 92,
+  "event_name": "House",
+  "door": [
+   10464,
+   -13600,
+   304
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 65,
+  "bmodel_name": "1 rich houseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    949,
+    "Clyde Dagget",
+    "meditation expert (D1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1539,
+  "house_map_column": 146,
+  "picture": "443",
+  "event": 93,
+  "event_name": "House",
+  "door": [
+   12560,
+   -9936,
+   128
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 34,
+  "bmodel_name": "mid 1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    900,
+    "Graham Dancey",
+    "barrister"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1541,
+  "house_map_column": 146,
+  "picture": "445",
+  "event": 94,
+  "event_name": "House",
+  "door": [
+   -8400,
+   -16144,
+   576
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 0,
+  "bmodel_name": "lighthouse2'",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1122,
+    "Daniel Forosmini",
+    "Quarter Master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "outd1",
+  "map_id": 146,
+  "house": 1543,
+  "house_map_column": 146,
+  "picture": "440",
+  "event": 95,
+  "event_name": "House",
+  "door": [
+   9360,
+   -4024,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 32,
+  "bmodel_name": "poor 3S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1016,
+    "Leah Lu",
+    "child"
+   ],
+   [
+    1022,
+    "Soon Lu",
+    "water master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd1.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1227,
+  "house_map_column": 150,
+  "picture": "439",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   4688,
+   -17768,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 37,
+  "bmodel_name": "E2MdHouseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    890,
+    "Jezebel",
+    "fire master (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1242,
+  "house_map_column": 150,
+  "picture": "443",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   2592,
+   -17152,
+   320
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 2,
+  "bmodel_name": "HouseP1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1014,
+    "Norio Ariganaka",
+    "meditation master (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1257,
+  "house_map_column": 150,
+  "picture": "435",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   616,
+   -10848,
+   192
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 15,
+  "bmodel_name": "ThiefGuildS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    981,
+    "Arthur O'Leery",
+    "leather expert (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1272,
+  "house_map_column": 150,
+  "picture": "440",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   3864,
+   -17776,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "E2MdHouseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    965,
+    "Caao Salem",
+    "air master (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1287,
+  "house_map_column": 150,
+  "picture": "441",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   3056,
+   -17768,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 35,
+  "bmodel_name": "E2MdHouseN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    829,
+    "Harper Collins",
+    "water master (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1302,
+  "house_map_column": 150,
+  "picture": "435",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   480,
+   -13480,
+   176
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 41,
+  "bmodel_name": "E2PrHouseE_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    816,
+    "Calvin Black",
+    "staff expert (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1315,
+  "house_map_column": 150,
+  "picture": "436",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   968,
+   -12520,
+   176
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "E2PrHouseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    845,
+    "Gonzalo Ramirez",
+    "spear expert (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1327,
+  "house_map_column": 150,
+  "picture": "437",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   -320,
+   -11840,
+   240
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 39,
+  "bmodel_name": "E2PrHouseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    806,
+    "Bernard Jacobs",
+    "Repair expert (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1338,
+  "house_map_column": 150,
+  "picture": "438",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   1992,
+   -13696,
+   128
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 6,
+  "bmodel_name": "TavernS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    898,
+    "Hugger Brother",
+    "sailor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1350,
+  "house_map_column": 150,
+  "picture": "438",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   -192,
+   -14272,
+   176
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 40,
+  "bmodel_name": "E2PrHouseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1013,
+    "Myyra Hian",
+    "psychic"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1362,
+  "house_map_column": 150,
+  "picture": "435",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   -7912,
+   -12592,
+   768
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 22,
+  "bmodel_name": "E2LiteHouseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    960,
+    "Selena Stipe",
+    "pirate"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1373,
+  "house_map_column": 150,
+  "picture": "436",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   -4936,
+   -18208,
+   704
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 23,
+  "bmodel_name": "E2LiteHouseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    950,
+    "Kathleen Mester",
+    "mystic - allows the use of the teleporter (E2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [
+   "if IsQBitSet(QBit(1325)) then return end -- NPC",
+   "SetQBit(QBit(1325)) -- NPC"
+  ],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "oute2",
+  "map_id": 150,
+  "house": 1384,
+  "house_map_column": 150,
+  "picture": "437",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   -216,
+   -10016,
+   192
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 15,
+  "bmodel_name": "ThiefGuildS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1036,
+    "Lesiah Marduk",
+    "burglar"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1264,
+  "house_map_column": 141,
+  "picture": "444",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   -15952,
+   9584,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 21,
+  "bmodel_name": "HouseM1E_1",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1279,
+  "house_map_column": 141,
+  "picture": "445",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   -15936,
+   8576,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 17,
+  "bmodel_name": "HouseM1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    966,
+    "Bronwyn Meck",
+    "Shield Master (B2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1294,
+  "house_map_column": 141,
+  "picture": "446",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   -12416,
+   15264,
+   272
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 27,
+  "bmodel_name": "prhouseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    795,
+    "Marton Ferris",
+    "Divine Intervention quest"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1307,
+  "house_map_column": 141,
+  "picture": "440",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   -14304,
+   8784,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 15,
+  "bmodel_name": "HouseM1W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    837,
+    "Guy Hampton",
+    "sword master (B2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1319,
+  "house_map_column": 141,
+  "picture": "436",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   -14440,
+   10360,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 42,
+  "bmodel_name": "houseP1W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    997,
+    "Maria Trepan",
+    "Gives the free Blackshire from the curse quest"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1330,
+  "house_map_column": 141,
+  "picture": "441",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   -12856,
+   8744,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 16,
+  "bmodel_name": "HouseM1N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    874,
+    "Errol Ostermann",
+    "mace master (B2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1342,
+  "house_map_column": 141,
+  "picture": "443",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   -10216,
+   13560,
+   448
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 31,
+  "bmodel_name": "HouseR3W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    872,
+    "Twillen",
+    "Statuette Quest"
+   ]
+  ],
+  "moved_in": [
+   [
+    826,
+    "outc3.lua"
+   ],
+   [
+    826,
+    "outc3.lua"
+   ],
+   [
+    826,
+    "outb1.lua"
+   ],
+   [
+    826,
+    "outb3.lua"
+   ],
+   [
+    826,
+    "outb3.lua"
+   ],
+   [
+    826,
+    "outa1.lua"
+   ],
+   [
+    826,
+    "outd2.lua"
+   ]
+  ],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1354,
+  "house_map_column": 141,
+  "picture": "437",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   -14400,
+   6976,
+   240
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 3,
+  "bmodel_name": "HouseR2W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    903,
+    "Joanne Cravitz",
+    "Wife for the t8 find the husband quest"
+   ]
+  ],
+  "moved_in": [
+   [
+    893,
+    "Global.lua"
+   ]
+  ],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1365,
+  "house_map_column": 141,
+  "picture": "436",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   -11616,
+   15264,
+   272
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 28,
+  "bmodel_name": "prhouseS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1030,
+    "Rebecca Calaway",
+    "Dark Guild Membership (B2)"
+   ],
+   [
+    1071,
+    "Carrie Calaway",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1376,
+  "house_map_column": 141,
+  "picture": "437",
+  "event": 59,
+  "event_name": null,
+  "door": [
+   -12768,
+   14665,
+   272
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 26,
+  "bmodel_name": "prhouseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    982,
+    "Ambrose Brusse",
+    "dark expert (B2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1387,
+  "house_map_column": 141,
+  "picture": "438",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   -13376,
+   11984,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 40,
+  "bmodel_name": "houseP1N",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1397,
+  "house_map_column": 141,
+  "picture": "435",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   -12600,
+   11976,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 41,
+  "bmodel_name": "houseP1N_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    835,
+    "Tess Tucker",
+    "Thief Guild Membership (B2)"
+   ],
+   [
+    1065,
+    "William Tucker",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1407,
+  "house_map_column": 141,
+  "picture": "436",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   -17112,
+   11992,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "houseP1N_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1107,
+    "Stile Bloke",
+    "Arms Master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1431,
+  "house_map_column": 141,
+  "picture": "437",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   -16224,
+   12000,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 39,
+  "bmodel_name": "houseP1N_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1123,
+    "Bejamin Sotherland",
+    "Factor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1440,
+  "house_map_column": 141,
+  "picture": "444",
+  "event": 64,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    1124,
+    "Harold Amwen",
+    "Banker"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1449,
+  "house_map_column": 141,
+  "picture": "445",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   -16872,
+   6176,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "smkeepE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1125,
+    "Leo Grant",
+    "Cook"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1457,
+  "house_map_column": 141,
+  "picture": "446",
+  "event": 66,
+  "event_name": "House",
+  "door": [
+   -15104,
+   6160,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 1,
+  "bmodel_name": "HouseR1N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1126,
+    "Lorn Hammer",
+    "Chef"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outb2",
+  "map_id": 141,
+  "house": 1464,
+  "house_map_column": 141,
+  "picture": "439",
+  "event": 67,
+  "event_name": "House",
+  "door": [
+   -16256,
+   5328,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 1,
+  "bmodel_name": "HouseR1N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1127,
+    "David Pike",
+    "Horseman"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb2.lua"
+ },
+ {
+  "map": "outa1",
+  "map_id": 137,
+  "house": 1216,
+  "house_map_column": 137,
+  "picture": "435",
+  "event": 204,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    1093,
+    "Slovang Arcanos",
+    "Smith"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa1.lua"
+ },
+ {
+  "map": "outa1",
+  "map_id": 137,
+  "house": 1231,
+  "house_map_column": 137,
+  "picture": "436",
+  "event": 205,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    1094,
+    "Brian Telemere",
+    "Armorer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa1.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1217,
+  "house_map_column": 138,
+  "picture": "435",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   -5270,
+   3552,
+   378
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 2,
+  "bmodel_name": "tavernE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1095,
+    "Ken Chomais",
+    "Alchemist"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1232,
+  "house_map_column": 138,
+  "picture": "436",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   -3900,
+   2736,
+   352
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 20,
+  "bmodel_name": "mid 1 houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1096,
+    "Christian Vela",
+    "Scholar"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1247,
+  "house_map_column": 138,
+  "picture": "437",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   -7168,
+   3216,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 13,
+  "bmodel_name": "mid2 houseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1097,
+    "Michael Tuck",
+    "Guide"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1261,
+  "house_map_column": 138,
+  "picture": "438",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   -5280,
+   2376,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 14,
+  "bmodel_name": "mid2 houseN_5",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1276,
+  "house_map_column": 138,
+  "picture": "435",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   -7114,
+   2392,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 15,
+  "bmodel_name": "mid2 houseN_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1098,
+    "Anthony Hargraine",
+    "Tracker"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1291,
+  "house_map_column": 138,
+  "picture": "439",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   -9984,
+   -524,
+   352
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 7,
+  "bmodel_name": "rich 1 houseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1040,
+    "Su Lang Manchu",
+    "dark master (A2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1305,
+  "house_map_column": 138,
+  "picture": "436",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   -8040,
+   2384,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 8,
+  "bmodel_name": "mid2 houseN_6",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1099,
+    "Miles Loman",
+    "Pathfinder"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1317,
+  "house_map_column": 138,
+  "picture": "437",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   -8832,
+   1760,
+   352
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 11,
+  "bmodel_name": "mid2 houseE_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    942,
+    "Beverly Sweetwater",
+    "scholar"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1329,
+  "house_map_column": 138,
+  "picture": "438",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   -4920,
+   688,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 22,
+  "bmodel_name": "mid 1 houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1100,
+    "Zeke Magellan",
+    "Sailor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1341,
+  "house_map_column": 138,
+  "picture": "435",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   -5564,
+   808,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 17,
+  "bmodel_name": "mid2 houseN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    943,
+    "Florimel Evylen",
+    "noble"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1353,
+  "house_map_column": 138,
+  "picture": "436",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   -6496,
+   816,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 9,
+  "bmodel_name": "mid2 houseN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1101,
+    "Tyger Helms",
+    "Navigator"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1364,
+  "house_map_column": 138,
+  "picture": "437",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   -7114,
+   824,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 16,
+  "bmodel_name": "mid2 houseN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1102,
+    "Wolf Armstrong",
+    "Healer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1375,
+  "house_map_column": 138,
+  "picture": "440",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   -4448,
+   1304,
+   352
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 21,
+  "bmodel_name": "rich 1 houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    915,
+    "Rexella",
+    "master blaster (A2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1386,
+  "house_map_column": 138,
+  "picture": "438",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   -8876,
+   784,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 6,
+  "bmodel_name": "rich 1 houseN",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1396,
+  "house_map_column": 138,
+  "picture": "441",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   -9008,
+   -464,
+   352
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "mid2 houseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1019,
+    "Ta Li No Gharma",
+    "miller"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outa2",
+  "map_id": 138,
+  "house": 1406,
+  "house_map_column": 138,
+  "picture": "435",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   -8056,
+   808,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 10,
+  "bmodel_name": "mid2 houseN_4",
+  "faces_with_event": 2,
+  "occupants": [
+   [
+    889,
+    "Yvonne D'arcy",
+    "cook"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outa2.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1451,
+  "house_map_column": 140,
+  "picture": "435",
+  "event": 14,
+  "event_name": "Hermit's Hut",
+  "door": [
+   3880,
+   952,
+   3008
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 40,
+  "bmodel_name": "HermitS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    804,
+    "The Hermit on the Mountain",
+    "winter quest for Stromgard"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1248,
+  "house_map_column": 140,
+  "picture": "443",
+  "event": 40,
+  "event_name": "House",
+  "door": [
+   11344,
+   -18816,
+   464
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 9,
+  "bmodel_name": "volc_HseR2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1009,
+    "Sila Daewon",
+    "instructor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1262,
+  "house_map_column": 140,
+  "picture": "442",
+  "event": 41,
+  "event_name": "House",
+  "door": [
+   8784,
+   -19320,
+   448
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 26,
+  "bmodel_name": "volc_HseMW_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1007,
+    "Eunbo Kim",
+    "counselor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1277,
+  "house_map_column": 140,
+  "picture": "439",
+  "event": 42,
+  "event_name": "House",
+  "door": [
+   8784,
+   -18600,
+   448
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 25,
+  "bmodel_name": "volc_HseMW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1103,
+    "Rockwell Humdring",
+    "Expert Healer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1292,
+  "house_map_column": 140,
+  "picture": "440",
+  "event": 43,
+  "event_name": "House",
+  "door": [
+   8944,
+   -17488,
+   464
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 10,
+  "bmodel_name": "volc_HseR2W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    848,
+    "Ahmed A'sanzi",
+    "guide"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1219,
+  "house_map_column": 140,
+  "picture": "439",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   11088,
+   -19728,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 6,
+  "bmodel_name": "volc_HsePN_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    963,
+    "Nicholas Roth",
+    "light expert (B1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1234,
+  "house_map_column": 140,
+  "picture": "435",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   10472,
+   -14832,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 27,
+  "bmodel_name": "volc_HseMS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1045,
+    "Heather Mitchell",
+    "negotiator"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1249,
+  "house_map_column": 140,
+  "picture": "443",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   -11514,
+   -8064,
+   2504
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "c5back",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    973,
+    "Desmond Weller",
+    "bow master (B1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1263,
+  "house_map_column": 140,
+  "picture": "440",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   9568,
+   -14816,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 28,
+  "bmodel_name": "volc_HseMS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1104,
+    "Carl Moramir",
+    "Master Healer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1278,
+  "house_map_column": 140,
+  "picture": "435",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   10816,
+   -15616,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 8,
+  "bmodel_name": "volc_HsePN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1000,
+    "Droppa MaPantz",
+    "fool"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1293,
+  "house_map_column": 140,
+  "picture": "436",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   11840,
+   -15616,
+   448
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 7,
+  "bmodel_name": "volc_HsePN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1017,
+    "Rodinia Sidara",
+    "piper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1306,
+  "house_map_column": 140,
+  "picture": "437",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   12664,
+   -16734,
+   448
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 24,
+  "bmodel_name": "volc_HseP2E_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    986,
+    "Emil Lime",
+    "Jewelled Egg Quest"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1318,
+  "house_map_column": 140,
+  "picture": "438",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   12256,
+   -17872,
+   448
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 12,
+  "bmodel_name": "volc_HseP2E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1105,
+    "Vance Cornelius",
+    "Teacher"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1340,
+  "house_map_column": 140,
+  "picture": "443",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   -12538,
+   -9216,
+   1979
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 20,
+  "bmodel_name": "c5ltwr",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1167,
+    "Tracy Neather",
+    "Noble"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1352,
+  "house_map_column": 140,
+  "picture": "444",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   -12026,
+   -9216,
+   1979
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 20,
+  "bmodel_name": "c5ltwr",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1168,
+    "Ty Cognac",
+    "Gambler"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1363,
+  "house_map_column": 140,
+  "picture": "445",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   -10490,
+   -9216,
+   1979
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 21,
+  "bmodel_name": "c5rtwr",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1169,
+    "Joy Brown",
+    "Smith"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1374,
+  "house_map_column": 140,
+  "picture": "446",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   -11002,
+   -9216,
+   1979
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 21,
+  "bmodel_name": "c5rtwr",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1170,
+    "Larry Dorfmann",
+    "Armorer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1385,
+  "house_map_column": 140,
+  "picture": "443",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   -11514,
+   -8448,
+   2240
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 22,
+  "bmodel_name": "c5backTwr",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1171,
+    "Nero Claudius",
+    "Alchemist"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1395,
+  "house_map_column": 140,
+  "picture": "444",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   -12538,
+   -9152,
+   2504
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "c5back",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1172,
+    "Drusis Tiberio",
+    "Scholar"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1405,
+  "house_map_column": 140,
+  "picture": "445",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   -10490,
+   -9152,
+   2504
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "c5back",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1173,
+    "Iris Amble",
+    "Guide"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb1",
+  "map_id": 140,
+  "house": 1415,
+  "house_map_column": 140,
+  "picture": "446",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   -11514,
+   -8384,
+   2504
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "c5back",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1174,
+    "Candice Streep",
+    "Tracker"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb1.lua"
+ },
+ {
+  "map": "outb3",
+  "map_id": 142,
+  "house": 1366,
+  "house_map_column": 142,
+  "picture": "439",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   -11112,
+   -11496,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 4,
+  "bmodel_name": "desert_h2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    815,
+    "Noah White",
+    "instructor"
+   ],
+   [
+    887,
+    "Faith Kellenmoor",
+    "merchant"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb3.lua"
+ },
+ {
+  "map": "outb3",
+  "map_id": 142,
+  "house": 1377,
+  "house_map_column": 142,
+  "picture": "435",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   -9664,
+   -11224,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 7,
+  "bmodel_name": "desert_h1S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    979,
+    "Jo Handlebaum",
+    "spell master"
+   ],
+   [
+    1051,
+    "Naomi Wind",
+    "gate master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb3.lua"
+ },
+ {
+  "map": "outb3",
+  "map_id": 142,
+  "house": 1388,
+  "house_map_column": 142,
+  "picture": "436",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   -8128,
+   -11240,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 8,
+  "bmodel_name": "desert_h1S_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1053,
+    "Gertrude Whaler",
+    "wind master"
+   ],
+   [
+    1056,
+    "Deliah Bwana",
+    "water master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb3.lua"
+ },
+ {
+  "map": "outb3",
+  "map_id": 142,
+  "house": 1398,
+  "house_map_column": 142,
+  "picture": "440",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   -9304,
+   -14448,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 3,
+  "bmodel_name": "desert_h2N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1074,
+    "Barrad Unter",
+    "banker"
+   ],
+   [
+    1106,
+    "Norris Horton",
+    "barrister"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb3.lua"
+ },
+ {
+  "map": "outb3",
+  "map_id": 142,
+  "house": 1408,
+  "house_map_column": 142,
+  "picture": "437",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   -10728,
+   -14024,
+   320
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 6,
+  "bmodel_name": "desert_h1E_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1161,
+    "Ian Trom",
+    "locksmith"
+   ],
+   [
+    1162,
+    "Darth Cartwright",
+    "weapons master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb3.lua"
+ },
+ {
+  "map": "outb3",
+  "map_id": 142,
+  "house": 1417,
+  "house_map_column": 142,
+  "picture": "438",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   -10736,
+   -13336,
+   320
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 5,
+  "bmodel_name": "desert_h1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1163,
+    "Jason Duster",
+    "enchanter"
+   ],
+   [
+    1164,
+    "Paul Hapsburg",
+    "master healer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outb3.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1220,
+  "house_map_column": 143,
+  "picture": "435",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   16992,
+   -3528,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 44,
+  "bmodel_name": "C1HouseP2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    810,
+    "Kyle Lutvig",
+    "child"
+   ],
+   [
+    846,
+    "Marcellus Lutvig",
+    "Thief Guild Membership (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1235,
+  "house_map_column": 143,
+  "picture": "441",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   11520,
+   18304,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 63,
+  "bmodel_name": "C1CaptainS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    878,
+    "Jed Morrison",
+    "bow expert (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1250,
+  "house_map_column": 143,
+  "picture": "442",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   12032,
+   18304,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 63,
+  "bmodel_name": "C1CaptainS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    876,
+    "Dickson Parks",
+    "mace expert (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1265,
+  "house_map_column": 143,
+  "picture": "444",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   11152,
+   -3856,
+   480
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 2,
+  "bmodel_name": "tStair_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    995,
+    "Jules Miles",
+    "dagger master (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1280,
+  "house_map_column": 143,
+  "picture": "445",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   11152,
+   -2320,
+   480
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 3,
+  "bmodel_name": "tStair",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    830,
+    "Arlen Sailor",
+    "leather master (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1295,
+  "house_map_column": 143,
+  "picture": "436",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   -12120,
+   13224,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 96,
+  "bmodel_name": "C1HouseP1SnowN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    881,
+    "Morton Holovin",
+    "dark expert (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1308,
+  "house_map_column": 143,
+  "picture": "435",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   -6928,
+   12608,
+   272
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 48,
+  "bmodel_name": "C1HouseP2SnowS_2",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    821,
+    "Fredrick Piles",
+    "Merc Guild Membership (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1320,
+  "house_map_column": 143,
+  "picture": "443",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   12904,
+   -3064,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 21,
+  "bmodel_name": "C1ThievesW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    875,
+    "Gabe Lester",
+    "disarm master (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1331,
+  "house_map_column": 143,
+  "picture": "446",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   14208,
+   16384,
+   800
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 6,
+  "bmodel_name": "CastleBack",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    819,
+    "Jacques Kohl",
+    "diplomacy master (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1343,
+  "house_map_column": 143,
+  "picture": "436",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   18184,
+   -3048,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 43,
+  "bmodel_name": "C1HouseP2S_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    996,
+    "Ryan Treacle",
+    "repair master (C1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1355,
+  "house_map_column": 143,
+  "picture": "437",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   -12224,
+   18240,
+   272
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 31,
+  "bmodel_name": "C1HouseP2SnowS_3",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    854,
+    "Warren Holmes",
+    "Elemental Guild Membership (C1)"
+   ],
+   [
+    1063,
+    "Becky Holmes",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1367,
+  "house_map_column": 143,
+  "picture": "438",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   -11200,
+   18240,
+   272
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 32,
+  "bmodel_name": "C1HouseP2SnowS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1048,
+    "Rachel Herzl",
+    "Dark Guild Membership (C1)"
+   ],
+   [
+    1067,
+    "Jennifer Herzl",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1378,
+  "house_map_column": 143,
+  "picture": "439",
+  "event": 62,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    1054,
+    "Amanda Van De Camp",
+    "gambler"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1389,
+  "house_map_column": 143,
+  "picture": "446",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   15680,
+   -1512,
+   352
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 40,
+  "bmodel_name": "C1HouseS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1058,
+    "Rosita Alexander",
+    "noble"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1399,
+  "house_map_column": 143,
+  "picture": "443",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   13504,
+   -576,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 41,
+  "bmodel_name": "C1HouseW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1055,
+    "Sharla Quinn",
+    "master healer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1414,
+  "house_map_column": 143,
+  "picture": "440",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   12352,
+   -960,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "C1HouseM1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1128,
+    "Barry Shepherd",
+    "Bard"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1423,
+  "house_map_column": 143,
+  "picture": "441",
+  "event": 66,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    1129,
+    "Robin Lang",
+    "Enchanter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1432,
+  "house_map_column": 143,
+  "picture": "442",
+  "event": 67,
+  "event_name": "House",
+  "door": [
+   14912,
+   960,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 35,
+  "bmodel_name": "C1HouseM1S_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1130,
+    "Dom Malikto",
+    "Cartographer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1441,
+  "house_map_column": 143,
+  "picture": "439",
+  "event": 68,
+  "event_name": "House",
+  "door": [
+   15680,
+   896,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "C1HouseM2S_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1131,
+    "Josef Logger",
+    "Wind Master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1450,
+  "house_map_column": 143,
+  "picture": "440",
+  "event": 69,
+  "event_name": "House",
+  "door": [
+   16704,
+   896,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 37,
+  "bmodel_name": "C1HouseM2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1132,
+    "Jult Bandito",
+    "Water Master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1458,
+  "house_map_column": 143,
+  "picture": "444",
+  "event": 70,
+  "event_name": "House",
+  "door": [
+   -4112,
+   14336,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "snow_stablN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1133,
+    "Piter Harkonnen",
+    "Gate Master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1465,
+  "house_map_column": 143,
+  "picture": "441",
+  "event": 71,
+  "event_name": "House",
+  "door": [
+   12216,
+   14944,
+   314
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 62,
+  "bmodel_name": "C1Barracks",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1134,
+    "Saul Fogg",
+    "Acolyte"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1470,
+  "house_map_column": 143,
+  "picture": "439",
+  "event": 72,
+  "event_name": "House",
+  "door": [
+   12216,
+   14240,
+   288
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 62,
+  "bmodel_name": "C1Barracks",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1135,
+    "Arther Jelnic",
+    "Piper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1475,
+  "house_map_column": 143,
+  "picture": "437",
+  "event": 73,
+  "event_name": "House",
+  "door": [
+   -6144,
+   18288,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 33,
+  "bmodel_name": "C1HouseR1SnowN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1136,
+    "Abe Markoviac",
+    "Explorer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1480,
+  "house_map_column": 143,
+  "picture": "438",
+  "event": 74,
+  "event_name": "House",
+  "door": [
+   -8576,
+   13824,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 39,
+  "bmodel_name": "C1HouseR1SnowW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1137,
+    "Shel Stineway",
+    "Pirate"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1485,
+  "house_map_column": 143,
+  "picture": "436",
+  "event": 75,
+  "event_name": "House",
+  "door": [
+   -5888,
+   12864,
+   224
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 52,
+  "bmodel_name": "C1HouseP1SnowE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1138,
+    "Les Parker",
+    "Squire"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1490,
+  "house_map_column": 143,
+  "picture": "437",
+  "event": 76,
+  "event_name": "House",
+  "door": [
+   -4864,
+   12224,
+   224
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 53,
+  "bmodel_name": "C1HouseP1SnowW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1139,
+    "Ray Boswell",
+    "Psychic"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1495,
+  "house_map_column": 143,
+  "picture": "438",
+  "event": 77,
+  "event_name": "House",
+  "door": [
+   -9360,
+   12752,
+   272
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 45,
+  "bmodel_name": "C1HouseP2SnowE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1140,
+    "Sly Silverstone",
+    "Gypsy"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1500,
+  "house_map_column": 143,
+  "picture": "435",
+  "event": 78,
+  "event_name": null,
+  "door": [
+   -10216,
+   13856,
+   272
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 47,
+  "bmodel_name": "C1HouseP2SnowS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1141,
+    "Marc Teagan",
+    "Negotiator"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1504,
+  "house_map_column": 143,
+  "picture": "436",
+  "event": 79,
+  "event_name": "House",
+  "door": [
+   -10464,
+   13032,
+   272
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 46,
+  "bmodel_name": "C1HouseP2SnowN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1142,
+    "Harper Nike",
+    "Duper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1508,
+  "house_map_column": 143,
+  "picture": "437",
+  "event": 80,
+  "event_name": "House",
+  "door": [
+   -11272,
+   13208,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 97,
+  "bmodel_name": "C1HouseP1SnowN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1143,
+    "Trevor Jones",
+    "Burglar"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1512,
+  "house_map_column": 143,
+  "picture": "438",
+  "event": 81,
+  "event_name": "House",
+  "door": [
+   -11080,
+   13760,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 95,
+  "bmodel_name": "C1HouseP1SnowS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1144,
+    "Gerrold Dane",
+    "Peasant"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1515,
+  "house_map_column": 143,
+  "picture": "435",
+  "event": 82,
+  "event_name": "House",
+  "door": [
+   -11952,
+   13768,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 94,
+  "bmodel_name": "C1HouseP1SnowS_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1145,
+    "Peace Stringer",
+    "Serf"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1518,
+  "house_map_column": 143,
+  "picture": "445",
+  "event": 83,
+  "event_name": "House",
+  "door": [
+   14016,
+   17408,
+   800
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 11,
+  "bmodel_name": "C4LtW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1146,
+    "Trent Jameson",
+    "Tailor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc1",
+  "map_id": 143,
+  "house": 1521,
+  "house_map_column": 143,
+  "picture": "443",
+  "event": 84,
+  "event_name": "House",
+  "door": [
+   14016,
+   15360,
+   800
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 24,
+  "bmodel_name": "C4RTwrW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1147,
+    "Yves Meeks",
+    "Laborer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc1.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1222,
+  "house_map_column": 145,
+  "picture": "435",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   -19144,
+   8064,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 26,
+  "bmodel_name": "StoreE",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1237,
+  "house_map_column": 145,
+  "picture": "436",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   -18376,
+   9216,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 24,
+  "bmodel_name": "TunnelE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    811,
+    "David Feather",
+    "chain master (C3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1252,
+  "house_map_column": 145,
+  "picture": "437",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   -17672,
+   10560,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 28,
+  "bmodel_name": "HseUndertempE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    842,
+    "Macro Caligula",
+    "perception master (C3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1267,
+  "house_map_column": 145,
+  "picture": "438",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   -18312,
+   11456,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 28,
+  "bmodel_name": "HseUndertempE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    974,
+    "Jack Crow",
+    "mace expert (C3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1282,
+  "house_map_column": 145,
+  "picture": "435",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   -18504,
+   11776,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 31,
+  "bmodel_name": "ArmoryE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    957,
+    "Casey Ludwig",
+    "merchant expert (C3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1297,
+  "house_map_column": 145,
+  "picture": "436",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   -18632,
+   13056,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 31,
+  "bmodel_name": "ArmoryE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    991,
+    "Burton Rutherford",
+    "spear master (C3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1310,
+  "house_map_column": 145,
+  "picture": "437",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   -19208,
+   12032,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "TrainingE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    946,
+    "Connie Lettering",
+    "axe expert (C3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1322,
+  "house_map_column": 145,
+  "picture": "438",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   -19400,
+   11392,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "TrainingE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    989,
+    "Flossie Setering",
+    "potter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1333,
+  "house_map_column": 145,
+  "picture": "435",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   -19592,
+   11136,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "TrainingE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    987,
+    "Kern Carnegie",
+    "arms master"
+   ],
+   [
+    1070,
+    "Daniel Carnegie",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1345,
+  "house_map_column": 145,
+  "picture": "436",
+  "event": 59,
+  "event_name": "House",
+  "door": [
+   -19400,
+   10624,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 30,
+  "bmodel_name": "Magicprt2E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    976,
+    "Avilia Asheed",
+    "scout"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1357,
+  "house_map_column": 145,
+  "picture": "437",
+  "event": 60,
+  "event_name": "House",
+  "door": [
+   -19592,
+   10048,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 33,
+  "bmodel_name": "TheivePrt2E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    926,
+    "Daphne Calloway",
+    "counselor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1369,
+  "house_map_column": 145,
+  "picture": "438",
+  "event": 61,
+  "event_name": "House",
+  "door": [
+   -19720,
+   8832,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "Tavern2E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    928,
+    "Lilly June",
+    "spell master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1380,
+  "house_map_column": 145,
+  "picture": "435",
+  "event": 62,
+  "event_name": "House",
+  "door": [
+   -20104,
+   9728,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 34,
+  "bmodel_name": "CatwalkE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    947,
+    "Chandra Stripling",
+    "peasant"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1391,
+  "house_map_column": 145,
+  "picture": "436",
+  "event": 63,
+  "event_name": "House",
+  "door": [
+   -20040,
+   10112,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 32,
+  "bmodel_name": "TheivePrt1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    945,
+    "Belinda Pikeman",
+    "cook"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1401,
+  "house_map_column": 145,
+  "picture": "439",
+  "event": 64,
+  "event_name": "House",
+  "door": [
+   -20488,
+   9920,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 34,
+  "bmodel_name": "CatwalkE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    944,
+    "Stacy Flanders",
+    "follower of baa"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1410,
+  "house_map_column": 145,
+  "picture": "440",
+  "event": 65,
+  "event_name": "House",
+  "door": [
+   -19848,
+   12224,
+   384
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 36,
+  "bmodel_name": "TrainingE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    921,
+    "Ethel Armstrong",
+    "scribe"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1419,
+  "house_map_column": 145,
+  "picture": "441",
+  "event": 66,
+  "event_name": "House",
+  "door": [
+   -20296,
+   12032,
+   384
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 37,
+  "bmodel_name": "Tavern1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    924,
+    "Eva Semple",
+    "instructor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1427,
+  "house_map_column": 145,
+  "picture": "442",
+  "event": 67,
+  "event_name": "House",
+  "door": [
+   -20104,
+   12736,
+   384
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 37,
+  "bmodel_name": "Tavern1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    896,
+    "Hugger Brother",
+    "trader"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1436,
+  "house_map_column": 145,
+  "picture": "443",
+  "event": 68,
+  "event_name": "House",
+  "door": [
+   -17608,
+   11520,
+   640
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 28,
+  "bmodel_name": "HseUndertempE",
+  "faces_with_event": 2,
+  "occupants": [
+   [
+    1115,
+    "Terry Ros",
+    "Lich Book Quest (C3)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1454,
+  "house_map_column": 145,
+  "picture": "439",
+  "event": 70,
+  "event_name": "House",
+  "door": [
+   -18568,
+   11584,
+   640
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 29,
+  "bmodel_name": "MagicPrt1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    901,
+    "Wendy Featherhill",
+    "psychic"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1461,
+  "house_map_column": 145,
+  "picture": "440",
+  "event": 71,
+  "event_name": "House",
+  "door": [
+   -19400,
+   10112,
+   640
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 33,
+  "bmodel_name": "TheivePrt2E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    902,
+    "Dolores Craft",
+    "cook"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1467,
+  "house_map_column": 145,
+  "picture": "441",
+  "event": 72,
+  "event_name": "House",
+  "door": [
+   -20040,
+   9216,
+   640
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 38,
+  "bmodel_name": "Tavern2E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1018,
+    "Indihir Vilandi",
+    "porter"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1472,
+  "house_map_column": 145,
+  "picture": "442",
+  "event": 73,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [
+   [
+    1020,
+    "Ackbar",
+    "quarter master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1477,
+  "house_map_column": 145,
+  "picture": "439",
+  "event": 74,
+  "event_name": "House",
+  "door": [
+   -20040,
+   10368,
+   640
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 32,
+  "bmodel_name": "TheivePrt1E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1039,
+    "Mihi Mihi Nanook",
+    "laborer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1482,
+  "house_map_column": 145,
+  "picture": "440",
+  "event": 75,
+  "event_name": "House",
+  "door": [
+   -20232,
+   9536,
+   640
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 35,
+  "bmodel_name": "HouseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1027,
+    "Gohei Matsu",
+    "piper"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outc3",
+  "map_id": 145,
+  "house": 1487,
+  "house_map_column": 145,
+  "picture": "441",
+  "event": 76,
+  "event_name": "House",
+  "door": [
+   -20680,
+   9984,
+   640
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 35,
+  "bmodel_name": "HouseE",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1034,
+    "Beth Thompson",
+    "water master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outc3.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1224,
+  "house_map_column": 147,
+  "picture": "439",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   -8096,
+   -10888,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 46,
+  "bmodel_name": "D2_HouseP2S",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    907,
+    "Preston Harper",
+    "chain expert (D2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1239,
+  "house_map_column": 147,
+  "picture": "440",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   -7360,
+   -10880,
+   288
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 45,
+  "bmodel_name": "D2_HouseP2S_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1015,
+    "Shoshi Pertoniki",
+    "perception expert (D2)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1254,
+  "house_map_column": 147,
+  "picture": "438",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   -12792,
+   -11240,
+   448
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 10,
+  "bmodel_name": "D2_TempleS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1075,
+    "Winston Schezar",
+    "Gives destroy wicked crystal quest"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1269,
+  "house_map_column": 147,
+  "picture": "435",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   -12288,
+   -14560,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 11,
+  "bmodel_name": "D2_HousePN_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    937,
+    "Stephanie Pavlov",
+    "missionary"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1284,
+  "house_map_column": 147,
+  "picture": "436",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   -11264,
+   -14560,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 12,
+  "bmodel_name": "D2_HousePN",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    948,
+    "Jean Acton",
+    "factor"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1299,
+  "house_map_column": 147,
+  "picture": "437",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   7536,
+   14896,
+   256
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "D2_HousePW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    934,
+    "Cody Ripper",
+    "squire"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1312,
+  "house_map_column": 147,
+  "picture": "441",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   6000,
+   16256,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 17,
+  "bmodel_name": "D2_HouseP2W_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1042,
+    "Kachiko Toranaga",
+    "bard"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1324,
+  "house_map_column": 147,
+  "picture": "442",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   5216,
+   16272,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 16,
+  "bmodel_name": "D2_HouseP2W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1046,
+    "Linda Nichols",
+    "apprentice"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1335,
+  "house_map_column": 147,
+  "picture": "435",
+  "event": 58,
+  "event_name": "House",
+  "door": [
+   -13304,
+   -11240,
+   448
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 10,
+  "bmodel_name": "D2_TempleS",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1047,
+    "Svetlanta Irktusk",
+    "spell master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "outd2",
+  "map_id": 147,
+  "house": 1347,
+  "house_map_column": 147,
+  "picture": "369",
+  "event": 59,
+  "event_name": "House",
+  "door": null,
+  "door_normal": null,
+  "bmodel": null,
+  "bmodel_name": null,
+  "faces_with_event": 0,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "outd2.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1226,
+  "house_map_column": 149,
+  "picture": "435",
+  "event": 50,
+  "event_name": "House",
+  "door": [
+   912,
+   -10608,
+   256
+  ],
+  "door_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "bmodel": 9,
+  "bmodel_name": "tavernW",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1057,
+    "Ki Lo Nee",
+    "Light Master (E1)"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1241,
+  "house_map_column": 149,
+  "picture": "436",
+  "event": 51,
+  "event_name": "House",
+  "door": [
+   9568,
+   10288,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 7,
+  "bmodel_name": "tavernE",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1256,
+  "house_map_column": 149,
+  "picture": "437",
+  "event": 52,
+  "event_name": "House",
+  "door": [
+   9728,
+   8624,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 17,
+  "bmodel_name": "poor 1W_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    919,
+    "Edna Harmenov",
+    "laborer"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1271,
+  "house_map_column": 149,
+  "picture": "438",
+  "event": 53,
+  "event_name": "House",
+  "door": [
+   10152,
+   8712,
+   224
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 14,
+  "bmodel_name": "poor 2N_1",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    925,
+    "Gail Ashtengard",
+    "serf"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1286,
+  "house_map_column": 149,
+  "picture": "439",
+  "event": 54,
+  "event_name": "House",
+  "door": [
+   10144,
+   11136,
+   368
+  ],
+  "door_normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 11,
+  "bmodel_name": "poor 3E",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    891,
+    "Pat Skylark",
+    "blaster expert (E1)"
+   ],
+   [
+    984,
+    "Elijah Skylark",
+    "child"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1301,
+  "house_map_column": 149,
+  "picture": "440",
+  "event": 55,
+  "event_name": "House",
+  "door": [
+   12216,
+   10752,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 12,
+  "bmodel_name": "poor 2N",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    967,
+    "Randall Norris",
+    "navigator"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1314,
+  "house_map_column": 149,
+  "picture": "438",
+  "event": 56,
+  "event_name": "House",
+  "door": [
+   11776,
+   10672,
+   320
+  ],
+  "door_normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bmodel": 18,
+  "bmodel_name": "poor 1W",
+  "faces_with_event": 1,
+  "occupants": [
+   [
+    1028,
+    "Shileka Toreena",
+    "wind master"
+   ]
+  ],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ },
+ {
+  "map": "oute1",
+  "map_id": 149,
+  "house": 1326,
+  "house_map_column": 149,
+  "picture": "440",
+  "event": 57,
+  "event_name": "House",
+  "door": [
+   13944,
+   10952,
+   432
+  ],
+  "door_normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bmodel": 13,
+  "bmodel_name": "poor 3W",
+  "faces_with_event": 1,
+  "occupants": [],
+  "moved_in": [],
+  "maw_extra": [],
+  "handler_extra": [],
+  "script": "oute1.lua"
+ }
+]

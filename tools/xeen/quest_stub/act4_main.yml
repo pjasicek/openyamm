@@ -12,11 +12,14 @@ steps:
   - hook: m21.arrival
   - expect: {last: "comes out at half its strength"}
   - lua: "Stub.solo = false"
-  # M22
-  - set: m21.crodo_freed
+  # M22: after the keep, Emerson's Dungeon topic names the permit; before Crodo, Artemus has none to give
   - set: m11.keep
   - give: [megacredit, 5]
-  - hidden: [4403, m22]
+  - talk: [4403, m22]
+  - expect: {last: "won't sign anything while Crodo is missing", qbit: m22.dig_waits, count: [megacredit, 5]}
+  - set: m21.crodo_freed
+  - talk: [4403, m22]
+  - expect: {last: "No digging without a permit", count: [megacredit, 5]}
   - talk: [4402, m22]
   - expect: {qbit: m22.started, item: excavation_permit, xp: 1000}
   - talk: [4403, m22]

@@ -8,12 +8,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:110
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:114
 msgid "The hatchling eats the food."
 msgstr "Le dragonnet mange la nourriture."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:92
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:75
+msgid "MMMerge Dragon Hatchling"
+msgstr "Dragonneau MMMerge"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:96
 msgid "The hatchling is hungry, but you need five food to feed it."
 msgstr ""
 "Le dragonnet a faim, mais il vous faut cinq rations de nourriture pour le nourrir."
@@ -1516,14 +1521,14 @@ msgid "Enter the Pit"
 msgstr "Entrer dans la Fosse"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:17
+#: assets_dev/worlds/mm7/world.yml:21
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Le Surchargeur d’Oscillation récupéré, la Porte des Anciens est ouverte. La guerre pour l’héritage des Anciens est terminée, Harmondale se dresse fièrement parmi les royaumes, et Antagarich se tourne vers des jours meilleurs."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:22
+#: assets_dev/worlds/mm7/world.yml:26
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""

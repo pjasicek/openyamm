@@ -1,0 +1,9 @@
+A glowing magical sigil burning into place: a bright resonant crystal chime struck firmly, a crackling shimmering sizzle tracing a glyph, a deep warm resonant hum swelling under it and fading. One isolated close game sound, no music, no voice, no fire.
+
+kind: sfx
+duration: 1.3
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

@@ -11,6 +11,7 @@
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
+#include "game/rules/maw/MawAuras.h"
 #include "game/rules/maw/MawCharacterSheet.h"
 #include "game/rules/maw/MawClassRules.h"
 #include "game/rules/maw/MawClassSpells.h"
@@ -51,6 +52,12 @@ struct MawDraws
 
 namespace
 {
+// The Arcane school (133-143) counts as spells where MAW's ids up to 131 do.
+bool arcaneSchoolSpell(uint32_t spellId)
+{
+    return spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop);
+}
+
 MawDraws rolledDraws(std::mt19937 &rng)
 {
     MawDraws draws;
@@ -177,6 +184,9 @@ int monsterResistanceFor(const MonsterDamageResistances &resistances, CombatDama
             return resistances.light;
         case CombatDamageType::Dark:
             return resistances.dark;
+        case CombatDamageType::Arcane:
+            // The nine level-scaled magic resistances averaged, each counted at most at MAW's cap of 200.
+            return arcaneResistanceFromMagicResistances(resistances);
         case CombatDamageType::Energy:
         case CombatDamageType::Irresistible:
             break;
@@ -303,11 +313,11 @@ constexpr int SparksSpell = 15;
 constexpr double PartyBlastReach = 512.0;
 
 // MAW's area spells (aoespells, SP:2147; Fire Spike left it in MAW 4d23c690). MAW's 201 is its Soul Drinker leech
-// id; ours is Soul Drinker's own, 99.
+// id; ours is Soul Drinker's own, 99. The Arcane school adds Force Wave, Spell Reaver, Warding Rune and Mana Storm.
 bool isAreaSpell(uint32_t spellId)
 {
-    static constexpr std::array<uint32_t, 16> AreaSpells = {
-        6, 8, 9, 10, 15, 22, 24, 32, 41, 43, 84, 93, 97, 98, 99, 123,
+    static constexpr std::array<uint32_t, 20> AreaSpells = {
+        6, 8, 9, 10, 15, 22, 24, 32, 41, 43, 84, 93, 97, 98, 99, 123, 134, 137, 139, 142,
     };
     return std::find(AreaSpells.begin(), AreaSpells.end(), spellId) != AreaSpells.end();
 }
@@ -908,11 +918,13 @@ std::optional<MawEnchantRange> artifactHitRange(const MawRules &rules, const Cha
     return range;
 }
 
-// The spells MAW rolls itself (spellPowers in zzMaw-Spells.lua, dice in the ruleset's spells.txt). Mass Distortion
-// takes a share of the target's HP instead and keeps the engine's handling.
-constexpr std::array<uint32_t, 36> MawDamageSpells = {
+// The spells MAW rolls itself (spellPowers in zzMaw-Spells.lua, dice in the ruleset's spells.txt), and the Arcane
+// school's damaging spells (devdocs/plans/ARCANE_IMPLEMENTATION.md). Mass Distortion takes a share of the target's HP
+// instead and keeps the engine's handling.
+constexpr std::array<uint32_t, 43> MawDamageSpells = {
     2, 6, 7, 8, 9, 10, 11, 15, 18, 20, 22, 24, 26, 29, 32, 37, 39, 41,
     43, 52, 59, 65, 70, 76, 78, 79, 84, 87, 90, 93, 97, 98, 99, 103, 111, 123,
+    133, 134, 137, 138, 139, 140, 142,
 };
 
 size_t masteryIndex(SkillMastery mastery)
@@ -1111,7 +1123,8 @@ MawCombatRules::MawCombatRules(MawRules &rules)
                 }
                 else
                 {
-                    extra *= std::pow(1.015, skillLevel(*pAttacker, "Learning"));
+                    extra *= std::pow(1.015, skillLevel(*pAttacker, "Learning"))
+                        * mawCasterAscensionShare(m_rules, *pAttacker, hit.missileSpellId);
                 }
 
                 hit.amount += int(mawRound(extra));
@@ -1202,6 +1215,12 @@ MawCombatRules::MawCombatRules(MawRules &rules)
                               && hit.type == CombatDamageType::Irresistible,
                           hit.carnageArrow)
                     : 0);
+
+            // Arcane Mark joins the stacks for a party spell (SPELLBOOK_EXPANSION_STUDY.md section 4, MAW numbers).
+            if (hit.missileSpellId != 0)
+            {
+                taken += hit.spellDamageTakenPercent;
+            }
 
             if (hit.type == CombatDamageType::Physical)
             {
@@ -1763,18 +1782,8 @@ MawAttackDelay mawCharacterAttackDelay(
     MawAttackDelay delay = mawAttackDelay(inputs);
     delay.delay = int(mawRound(delay.delay * mawArtifactAttackDelayMultiplier(rules, character)));
 
-    // A dragon's bite slows with Fangs, any ranged delay (its breath; the Shoot readouts ask for a bow's) with Dragon
-    // Ability: x (1 + 0.015 s) (CL:805-818).
-    if (mode == CharacterAttackMode::Melee && mawIsDragon(character))
-    {
-        delay.delay = int(mawRound(delay.delay * (1 + 0.015 * skillLevel(character, "Unarmed"))));
-    }
-    else if ((mode == CharacterAttackMode::DragonBreath || mode == CharacterAttackMode::Bow
-                 || mode == CharacterAttackMode::Wand)
-        && mawIsDragon(character))
-    {
-        delay.delay = int(mawRound(delay.delay * (1 + 0.015 * skillLevel(character, "DragonAbility"))));
-    }
+    // MAW slows a dragon's bite with Fangs and its breath with Dragon Ability, x (1 + 0.015 s) (CL:805-818); here they
+    // keep their pace and hit for mawDragonSkillDamage instead (user, 2026-12-08).
 
     delay.delay = mawMapAffixAttackDelay(rules, delay.delay);
     return delay;
@@ -1890,7 +1899,7 @@ double mawLegendaryDamageTakenStack(const MawRules &rules, const Character &atta
     }
     else
     {
-        speed = std::pow(1.015, skillLevel(attacker, "Learning"));
+        speed = std::pow(1.015, skillLevel(attacker, "Learning")) * mawCasterAscensionShare(rules, attacker, spellId);
     }
 
     return speed * (carnageArrow ? 0.25 : arrow ? 0.5 : 1);
@@ -2367,8 +2376,9 @@ MawPowerReport mawPowerReport(
             }
         }
 
-        // x 1.015^Ascension as the hit itself (calcPowerVitality, MAW 2ef24120; 1.02 before).
+        // x 1.015^Ascension as the hit itself (calcPowerVitality, MAW 2ef24120; 1.02 before), and the cast's share.
         extra *= std::pow(1.015, mawAscension(rules, character, MawAscensionUse::Damage).skill)
+            * mawCasterAscensionShare(rules, character, uint32_t(pSpell->id))
             / (isAreaSpell(uint32_t(pSpell->id)) ? 2.5 : 1);
         CharacterSpellCast cast;
         cast.pCaster = &character;
@@ -2409,7 +2419,8 @@ MawPowerReport mawPowerReport(
             }
         }
 
-        extra *= std::pow(1.015, mawAscension(rules, character, MawAscensionUse::Damage).skill);
+        const double share = mawCasterAscensionShare(rules, character, uint32_t(pSpell->id));
+        extra *= std::pow(1.015, mawAscension(rules, character, MawAscensionUse::Damage).skill) * share;
         CharacterSpellCast cast;
         cast.pCaster = &character;
         cast.pItemTable = &itemTable;
@@ -2421,7 +2432,7 @@ MawPowerReport mawPowerReport(
         cast.partyCount = partyCount;
         const int recovery =
             rules.gameRules().spells.recoveryTicks(cast, spellNumbersAtMastery(*pSpell, mastery).recoveryTicks);
-        report.spell = mawRound((healing + extra) / (std::max(1, recovery) / 100.0));
+        report.spell = mawRound((healing * share + extra) / (std::max(1, recovery) / 100.0));
     }
 
     return report;
@@ -2479,11 +2490,20 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
     const MawSpellDice tableDice = {spell.damageDiceMin, spell.damageDiceSides, spell.damageBase};
     const double ascension = mawAscension(rules, caster, MawAscensionUse::Damage).skill;
 
+    // Each cast rolls its share of MAW's damage, as it no longer slows with Ascension (mawCasterAscensionShare).
+    const double share = mawCasterAscensionShare(rules, caster, uint32_t(spell.id));
+    const auto shared = [share](MawSpellDice dice)
+    {
+        dice.diceMax = int(mawRound(dice.diceMax * share));
+        dice.add = int(mawRound(dice.add * share));
+        return dice;
+    };
+
     // Austerity's Focused Ascension takes its own curves and returns before the normal formula (SP:2321-2331). The
     // casters who may focus have no Elementalist stacks.
     if (mawFocusedCast(rules, caster, uint32_t(spell.id)))
     {
-        return mawFocusedSpellDice(tableDice, ascension, empowerMultiplier);
+        return shared(mawFocusedSpellDice(tableDice, ascension, empowerMultiplier));
     }
 
     // Austerity's Ascension spell formula adds the trained level of the spell's own school, items not counted (an
@@ -2502,6 +2522,8 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
         dice = mawAscendedSpellDice(tableDice, ascension, empowerMultiplier);
     }
 
+    dice = shared(dice);
+
     // An Elementalist's stacks grow the dice and the flat damage by a tenth each (SP:1970-1973).
     if (mawClassLine(caster.className) == "elementalist")
     {
@@ -2511,6 +2533,24 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
     }
 
     return dice;
+}
+
+double mawCasterAscensionShare(const MawRules &rules, const Character &caster, uint32_t spellId)
+{
+    constexpr uint32_t MassDistortion = 44;
+    constexpr uint32_t FlameBlast = 123;
+    const MawSpellCategory category = mawSpellCategory(spellId);
+    const std::string line = mawClassLine(caster.className);
+    const bool austerity = rules.options().challengeMode == RulesetChallengeMode::Austerity;
+
+    if ((category != MawSpellCategory::Damage && category != MawSpellCategory::Heal) || line == "death_knight"
+        || line == "assassin" || spellId == FlameBlast || mawAura(spellId) != nullptr
+        || (spellId == MassDistortion && austerity))
+    {
+        return 1;
+    }
+
+    return mawAscensionCastShare(mawAscension(rules, caster, MawAscensionUse::CastTime).skill);
 }
 
 int MawCombatRules::reflectedDamage(const Party &party, size_t memberIndex, int damage, CombatDamageType type) const
@@ -2655,7 +2695,8 @@ std::optional<int> MawCombatRules::spellDamageOnTarget(const CharacterSpellCast 
     const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
     const double currentHp = std::max(0, target.currentHp);
     double damage = currentHp * mawMassDistortionShare(austerity, cast.skillLevel)
-        * massDistortionScale(m_rules.options(), target.pFacts);
+        * massDistortionScale(m_rules.options(), target.pFacts)
+        * mawCasterAscensionShare(m_rules, *cast.pCaster, uint32_t(MassDistortion));
 
     // Austerity never takes more than 90 % of what the monster has left (DM:418-425).
     if (austerity)
@@ -2831,11 +2872,12 @@ std::optional<double> MawCombatRules::drawSpellDamage(
     };
 
     // Every weapon slot's damage enchantment and Fire Aura join the spell, grown by Ascension and at 40 % on area
-    // spells; the spell's element resists them (SP:2021-2036).
-    if (cast.pItemTable != nullptr)
+    // spells; the spell's element resists them (SP:2021-2036). An Arcane Missiles volley adds them once.
+    if (cast.pItemTable != nullptr && !cast.withoutWeaponEnchantments)
     {
         const bool area = isAreaSpell(uint32_t(spell.id));
-        const double ascension = std::pow(1.015, mawAscension(m_rules, caster, MawAscensionUse::Damage).skill);
+        const double ascension = std::pow(1.015, mawAscension(m_rules, caster, MawAscensionUse::Damage).skill)
+            * mawCasterAscensionShare(m_rules, caster, uint32_t(spell.id));
 
         for (const HeldWeapon &weapon : heldWeapons(caster, *cast.pItemTable, true, true))
         {
@@ -4101,7 +4143,7 @@ double MawCombatRules::spellstrikeWeaponDamage(const MonsterDamageHit &hit) cons
     constexpr uint32_t MassDistortion = 44;
     const uint32_t spellId = hit.missileSpellId;
 
-    if (spellId <= 1 || spellId >= 132
+    if (spellId <= 1 || (spellId >= 132 && !arcaneSchoolSpell(spellId))
         || (spellId != MassDistortion
             && std::find(MawDamageSpells.begin(), MawDamageSpells.end(), spellId) == MawDamageSpells.end()))
     {
@@ -4298,7 +4340,7 @@ void MawCombatRules::applyLeech(Party &party, const PartyHitOnMonster &hit) cons
 {
     Character &member = *party.member(hit.memberIndex);
     const MawLeech leech = mawLeech(m_rules, member, party.itemTable());
-    const bool spell = hit.spellId > 0 && hit.spellId < 132;
+    const bool spell = hit.spellId > 0 && (hit.spellId < 132 || arcaneSchoolSpell(hit.spellId));
     double share = hit.melee ? leech.melee : spell ? leech.spell : leech.ranged;
     // The vampires' Lifedrain and Souldrinker (objects 200 and 201) heal a tenth of the bar share on top; a Dark mage's
     // Souldrinker has only the spell leech (DM:1262-1270, CMB-22).
@@ -4954,7 +4996,8 @@ std::pair<double, double> mawRetaliationCoefficients(
 
 std::optional<std::string> MawCombatRules::partyHitStatusText(const PartyHitStatus &status) const
 {
-    const SpellEntry *pSpell = status.spellId > 1 && status.spellId < 133 && m_rules.spellTable() != nullptr
+    const bool fromSpell = status.spellId > 1 && (status.spellId < 133 || arcaneSchoolSpell(status.spellId));
+    const SpellEntry *pSpell = fromSpell && m_rules.spellTable() != nullptr
         ? m_rules.spellTable()->findById(int(status.spellId))
         : nullptr;
     const bool spell = pSpell != nullptr;

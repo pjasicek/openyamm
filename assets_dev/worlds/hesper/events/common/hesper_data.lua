@@ -685,6 +685,14 @@ HesperData = {
                 sound = "hh_lantern_lectern",
                 lantern = "Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did.",
             },
+            beacon_home = {
+                sound = "",
+                lantern = "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell.",
+            },
+            gate_home = {
+                sound = "",
+                lantern = "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch.",
+            },
         },
         enter = {
             {
@@ -784,6 +792,39 @@ HesperData = {
                 lantern = "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
                 sound = "hh_lantern_enter_d14",
                 after = 5.5,
+            },
+        },
+        home = {
+            text = "The gate is open the way you came. Leave Hesper? The hive will keep.",
+            refused = "The gate will not open while something is hunting you.",
+            answers = {
+                {
+                    button = "New Sorpigal",
+                    qbit = 784,
+                    map = "oute3.odm",
+                    x = -9705,
+                    y = -6858,
+                    z = 161,
+                    direction = 1536,
+                },
+                {
+                    button = "Harmondale",
+                    qbit = 783,
+                    map = "7d29.blv",
+                    x = -5121,
+                    y = 2107,
+                    z = 1,
+                    direction = 1536,
+                },
+                {
+                    button = "Ravenshore",
+                    qbit = 228,
+                    map = "out02.odm",
+                    x = 10296,
+                    y = -12283,
+                    z = 1,
+                    direction = 0,
+                },
             },
         },
     },

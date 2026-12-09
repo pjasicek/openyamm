@@ -1,0 +1,16 @@
+# The School of Sorcery's Grand Master of Arcane Magic, Alaric Thornquill (npc.txt 1231, topic 1801), a friendly
+# actor in the entrance hall (sector 13) like the receptionist Eric Swarrel (NPC 620) in the room behind it: Arcane
+# implementation phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md). 7d14.scene.yml is the converted original, so the
+# teacher is added here. Group 0, not the Archmages' 56, so trespassing further in (event 452) leaves him friendly;
+# immobile, so he waits where the party meets him. Adding an actor changes the map's layout identity: a save's state
+# of 7d14 resets once (devdocs/SAVED_MAP_STATE_IDENTITY.md).
+format_version: 1
+kind: indoor_scene_overlay
+source:
+  geometry_file: "7d14.blv"
+authored_content:
+  actors:
+    - {name: "", npc_id: 1231, attributes: 0, hp: 400, hostility_type: 0, monster_info_id: 294, monster_id: 0,
+       radius: 66, height: 182, move_speed: 240, position: {x: -448, y: -896, z: -160},
+       sprite_ids: [1960, 1961, 1962, 0], sector_id: 13, current_action_animation: 0, carried_item_id: 0,
+       group: 0, ally: 0, unique_name_index: 0, initial_yaw_units: 0, immobile: true}

@@ -815,7 +815,9 @@ TEST_CASE("MAW Elementalists learn the elements by casting them")
 TEST_CASE("MAW dragons fight with fangs, breath and scales")
 {
     // The worked example's formula (CLASSES_SPELLS_SPEC.md §5.10, level 20 with the party, Fangs 10 Expert, attack
-    // +40; breath at Dragon Ability 10 Expert). It leaves out Might's flat effect, which Might 13 does not have.
+    // +40; breath at Dragon Ability 10 Expert). It leaves out Might's flat effect, which Might 13 does not have. MAW's
+    // x 1.15 for the 10 points (98-163, breath 73-122) is 1.15 / 1.16 here, as the bite and breath keep their pace
+    // (mawDragonSkillDamage; user, 2026-12-08).
     MawRules rules(RulesetOptions{}, MawMapLevels{});
     MawGameState state;
     state.continentLevels[0] = 19;
@@ -825,16 +827,16 @@ TEST_CASE("MAW dragons fight with fangs, breath and scales")
     dragon.skills["DragonAbility"] = {"DragonAbility", 10, SkillMastery::Expert};
     ItemTable items;
     const CharacterCombatRows rows = mawCombatRows(rules, dragon, items, {13, 0, 0});
-    CHECK_EQ(rows.meleeMinimumDamage, 98);
-    CHECK_EQ(rows.meleeMaximumDamage, 163);
+    CHECK_EQ(rows.meleeMinimumDamage, 84);
+    CHECK_EQ(rows.meleeMaximumDamage, 141);
     CHECK_EQ(rows.meleeAttack, mawStatEffect(0) + 40);
-    CHECK_EQ(rows.rangedMinimumDamage, 73);
-    CHECK_EQ(rows.rangedMaximumDamage, 122);
+    CHECK_EQ(rows.rangedMinimumDamage, 63);
+    CHECK_EQ(rows.rangedMaximumDamage, 105);
 
     // Far above the party, a dragon fights at half its level or the party's plus one, whichever is lower.
     Character elder = dragon;
     elder.level = 60;
-    CHECK_EQ(mawCombatRows(rules, elder, items, {13, 0, 0}).meleeMinimumDamage, 98);
+    CHECK_EQ(mawCombatRows(rules, elder, items, {13, 0, 0}).meleeMinimumDamage, 84);
 }
 
 TEST_CASE("low stats of a fresh MAW character lower its HP and SP but never wrap them to zero")

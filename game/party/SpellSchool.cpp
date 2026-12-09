@@ -52,6 +52,11 @@ std::optional<std::string> resolveMagicSkillName(uint32_t spellId)
         return "DarkMagic";
     }
 
+    if (spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop))
+    {
+        return "ArcaneMagic";
+    }
+
     if (spellIdInRange(spellId, SpellId::Glamour, SpellId::DarkfireBolt))
     {
         return "DarkElfAbility";
@@ -117,6 +122,11 @@ std::optional<std::pair<uint32_t, uint32_t>> spellIdRangeForMagicSkill(const std
     if (canonicalSkillNameValue == "DarkMagic")
     {
         return {{spellIdValue(SpellId::Reanimate), spellIdValue(SpellId::SoulDrinker)}};
+    }
+
+    if (canonicalSkillNameValue == "ArcaneMagic")
+    {
+        return {{spellIdValue(SpellId::ArcaneMagicArrow), spellIdValue(SpellId::ArcaneTimeStop)}};
     }
 
     if (canonicalSkillNameValue == "DarkElfAbility")

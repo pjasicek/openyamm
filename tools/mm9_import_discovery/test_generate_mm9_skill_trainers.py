@@ -53,7 +53,7 @@ class GenerateMm9SkillTrainersTests(unittest.TestCase):
         )
         self.assertEqual(
             topic_definition(2038, 1),
-            ("Elemental", "FireMagic|AirMagic|WaterMagic|EarthMagic", "Grandmaster", 10),
+            ("Elemental", "FireMagic|AirMagic|WaterMagic|EarthMagic|ArcaneMagic", "Grandmaster", 10),
         )
 
     def test_mm9_trainers_also_teach_the_closest_missing_mm6_mm8_skills(self) -> None:

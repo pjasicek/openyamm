@@ -18,6 +18,9 @@ qbits:
   stage4: {id: 111522, journal: "Twenty disks: Castle Kalindra is whole again, and the Darkside's mirrors wake.",
             until: [m27.done]}
 
+items:
+  aether: "Aether, Ellinger's arcane ring (D-247): he gives it with the last five disks."
+
 npcs:
   4954:              # Ellinger
     topics:
@@ -30,8 +33,8 @@ npcs:
             afterword: true
             text: "It is good to see you again, my friends, but I cannot spend much time talking. I must see to my magical duties, and you must see to yours. The world is depending on us."
           - when: {all: [{qbit: stage3}, {items: [energy_disk, 5]}]}
-            text: "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Go with my blessing."
-            do: [{take: energy_disk, count: 5}, {set: stage4}, {xp: 6000}]
+            text: "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Take this ring: one of my experiments with the disks' energy. Unlike some of the others, it stays in this dimension. Go with my blessing."
+            do: [{take: energy_disk, count: 5}, {give: aether}, {set: stage4}, {xp: 6000}]
           - when: {items: [energy_disk, 5]}
             text: "This is fantastic! Your speedy delivery has kept us on track. The dungeon returns now. Just five more discs will bring back the last of the castle."
             do: [{take: energy_disk, count: 5}, {set: stage3}, {xp: 4000}]

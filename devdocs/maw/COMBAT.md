@@ -311,6 +311,8 @@ delay = round(base/(1 + floor(Speed/20)/100) × 1.015^ascension / hasteDiv / (1.
 
 - Elementalists ×1.5 and /(1+0.05·stacks).
 - Control spells use their own curve: base × 1.015^(ascension − school skill).
+- OpenYAMM drops the Ascension slowdown and gives each damage or heal cast `1 / 1.016^ascension` of MAW's output and
+  mana instead; a control spell is never slower than its table delay (DEVIATIONS.md 216).
 - No school mastery means delay 150.
 - Map affix 27 slows casting.
 - `events.PlayerCastSpell` writes the result into `Game.Spells[..].Delay*` before each cast

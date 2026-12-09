@@ -495,3 +495,49 @@ TEST_CASE("turn based pass spends the ready member's action and ends movement")
     CHECK_FALSE(runtime.canPassTurn(party));
 }
 } // namespace OpenYAMM::Tests
+
+namespace OpenYAMM::Tests
+{
+TEST_CASE("a hidden or resting hostile stays out of the turn queue until shown or woken (Kore K-24)")
+{
+    OpenYAMM::Game::Party party = makeTurnBasedParty(1);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world = {};
+    world.bindParty(&party);
+    world.setPartyPosition(0.0f, 0.0f, 0.0f);
+    OpenYAMM::Game::GameplayRuntimeActorState hidden = makeNearbyHostileActor();
+    hidden.isInvisible = true;
+    OpenYAMM::Game::GameplayRuntimeActorState resting = makeNearbyHostileActor();
+    resting.dormant = true;
+    resting.preciseY = 64.0f;
+    const size_t hiddenIndex = world.addActor(hidden);
+    const size_t restingIndex = world.addActor(resting);
+    world.addActor(makeNearbyHostileActor());
+
+    OpenYAMM::Game::TurnBasedCombatRuntime runtime = {};
+    REQUIRE(runtime.begin(party, &world));
+    runtime.update(&party, &world, 0.6f);
+    const auto queued = [&runtime](size_t actorIndex)
+    {
+        for (const OpenYAMM::Game::TurnBasedCombatRuntime::QueueEntry &entry : runtime.queue())
+        {
+            if (entry.kind == OpenYAMM::Game::TurnBasedCombatRuntime::QueueEntry::Kind::Actor && entry.id == actorIndex)
+            {
+                return true;
+            }
+        }
+        return false;
+    };
+    CHECK(queued(2));
+    CHECK_FALSE(queued(hiddenIndex));
+    CHECK_FALSE(queued(restingIndex));
+
+    // Shown and woken (an event's show_actors, evt.WakeGroup): a combat begun now takes them in.
+    world.actor(hiddenIndex).isInvisible = false;
+    world.actor(restingIndex).dormant = false;
+    runtime = {};
+    REQUIRE(runtime.begin(party, &world));
+    runtime.update(&party, &world, 0.6f);
+    CHECK(queued(hiddenIndex));
+    CHECK(queued(restingIndex));
+}
+} // namespace OpenYAMM::Tests

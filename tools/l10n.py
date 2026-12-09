@@ -834,6 +834,18 @@ def extract_news_topics(template):
                 template.add("engine", value, f"{relative(news_path)}:{line}")
 
 
+def extract_voice_names(template):
+    """The named voice sets (MM9's personalities: "Assertive") by character_voices.txt's Name row, which the party
+    creation shows in the context "voice" (NewGameScreen::voiceLabel)."""
+    path = ENGINE / "data_tables" / "character_voices.txt"
+    if not path.is_file():
+        return
+    for line, row in parse_table(read_text(path)):
+        if row and row[0].strip() == "Name":
+            for name in dict.fromkeys(cell.strip() for cell in row[1:] if cell.strip()):
+                template.add("engine", name, f"{relative(path)}:{line}", context="voice")
+
+
 def extract_tables(template):
     extract_world_tables(template)
     for name, (skip, columns) in TABLE_TEXT_COLUMNS.items():
@@ -841,6 +853,7 @@ def extract_tables(template):
         if path.is_file():
             extract_table(template, path, skip, columns)
     extract_news_topics(template)
+    extract_voice_names(template)
     for ruleset in sorted((ENGINE / "rulesets").iterdir()):
         if not ruleset.is_dir():
             continue
@@ -942,7 +955,8 @@ def extract_yaml_values(template, path, domain, shown):
 
 
 WEB_OF_WORLDS_TEXT_KEYS = {"name", "subtitle", "epithet", "cleared_epithet", "status", "cleared_status", "label",
-                           "travel", "cleared_name", "message", "locked_hint", "open_hint", "text"}
+                           "travel", "cleared_name", "message", "cleared_message", "progress_label", "locked_hint",
+                           "open_hint", "text"}
 
 
 def item_set_display_name(set_id):

@@ -49,3 +49,87 @@ sets:
      armor: {icon: item725.png, doll: itemlapisarmor},
      helm: {icon: item726.png, doll: itemlapiscap},
      boots: {icon: item727.png, doll: itemlapisboots}}
+  # Sets 11-15 (delivered 2026-12-08, U-21). Set numbers follow the contributor's sheet (Steel 14 before Quartz 15);
+  # the contributor's picture numbers put Quartz (item740-742) before Steel (item743-745).
+  - {n: 11, folder: 11_silver,
+     armor: {icon: item731.png, doll: xeensilverarmor},
+     helm: {icon: item732.png, doll: xeensilverhat},
+     boots: {icon: item733.png, doll: xeensilverboots}}
+  - {n: 12, folder: 12_amber,
+     armor: {icon: item734.png, doll: xeenamberarmor},
+     helm: {icon: item735.png, doll: xeenamberhelmet},
+     boots: {icon: item736.png, doll: xeenamberboots}}
+  - {n: 13, folder: 13_ebony,
+     armor: {icon: item737.png, doll: xeenebonyarmor},
+     helm: {icon: item738.png, doll: xeenebonyhelmet},
+     boots: {icon: item739.png, doll: xeenebonyboots}}
+  - {n: 14, folder: 14_steel,
+     armor: {icon: item743.png, doll: xeensteelplate},
+     helm: {icon: item744.png, doll: xeensteelhelmet},
+     boots: {icon: item745.png, doll: xeensteelboots}}
+  - {n: 15, folder: 15_quartz,
+     armor: {icon: item740.png, doll: xeenquartmail},
+     helm: {icon: item741.png, doll: xeenquartzhelmet},
+     boots: {icon: item742.png, doll: xeenquartzboots}}
+# The second delivery (DECISIONS U-21; boxes and cloak placement D-247): one inventory icon per item, fitted into its
+# kind's box (armour_art.py ICON_BOX); cloaks and belts also their doll layers v1-v5 (`doll`: the file prefix). Ids:
+# gauntlets 12700, small shields 12710, large shields 12720, cloaks 12730, belts 12740, rings 12750, amulets 12760,
+# Wakazashi 12770, Nunchakas 12780 (D-246), artifacts and relics 12800-12813 (D-247).
+accessories_root: assets_source/worlds/xeen/accessories_contrib
+accessories:
+  - {id: 12700, kind: gauntlets, folder: gauntlets, icon: xeenleatherboundgloves.png}
+  - {id: 12701, kind: gauntlets, folder: gauntlets, icon: xeenbronzegauntlets.png}
+  - {id: 12702, kind: gauntlets, folder: gauntlets, icon: xeencoralweavegauntlets.png}
+  - {id: 12703, kind: gauntlets, folder: gauntlets, icon: xeenrunicgauntlets.png}
+  - {id: 12704, kind: gauntlets, folder: gauntlets, icon: xeenobisidiangauntlets.png}
+  - {id: 12710, kind: small_shield, folder: small_shields, icon: xeentravelersbuckler.png}
+  - {id: 12711, kind: small_shield, folder: small_shields, icon: xeensandstridershield.png}
+  - {id: 12712, kind: small_shield, folder: small_shields, icon: xeenfairywoodguard.png}
+  - {id: 12713, kind: small_shield, folder: small_shields, icon: xeenskyhunterbuckler.png}
+  - {id: 12714, kind: small_shield, folder: small_shields, icon: xeenobsidiandisc.png}
+  - {id: 12720, kind: large_shield, folder: large_shields, icon: xeenwatchmansshield.png}
+  - {id: 12721, kind: large_shield, folder: large_shields, icon: xeenriverwardshield.png}
+  - {id: 12722, kind: large_shield, folder: large_shields, icon: xeendwarverbastion.png}
+  - {id: 12723, kind: large_shield, folder: large_shields, icon: xeenkalindrantowershield.png}
+  - {id: 12724, kind: large_shield, folder: large_shields, icon: xeendragonguardaegis.png}
+  - {id: 12730, kind: cloak, folder: cloaks, icon: xeenwayfarerscape.png, doll: xeenwayfarerscape}
+  - {id: 12731, kind: cloak, folder: cloaks, icon: xeensandstriderswrap.png, doll: xeensandstriderswrap}
+  - {id: 12732, kind: cloak, folder: cloaks, icon: xeenferrymanscape.png, doll: xeenferrymanscape}
+  - {id: 12733, kind: cloak, folder: cloaks, icon: xeenfairywoodveil.png, doll: xeenfairywoodveil}
+  - {id: 12734, kind: cloak, folder: cloaks, icon: xeenfrostboundmantle.png, doll: xeenfrostboundmantle}
+  - {id: 12735, kind: cloak, folder: cloaks, icon: xeenashenmantle.png, doll: xeenashenmantle}
+  - {id: 12740, kind: belt, folder: belts, icon: xeenwanderersbelt.png, doll: xeenwanderersbelt}
+  - {id: 12741, kind: belt, folder: belts, icon: xeenscoutsbelt.png, doll: xeenscoutsbelt}
+  - {id: 12742, kind: belt, folder: belts, icon: xeenironboundgirdle.png, doll: xeenironboundgirdle}
+  - {id: 12743, kind: belt, folder: belts, icon: xeenrunekeeperssash.png, doll: xeenrunekeeperssash}
+  # Rings: the table's names in order match the pictures simple, ornate, jeweled, royal (D-247 Q6).
+  - {id: 12750, kind: ring, folder: rings, icon: xeensimplering.png}
+  - {id: 12751, kind: ring, folder: rings, icon: xeenornatering.png}
+  - {id: 12752, kind: ring, folder: rings, icon: xeenjeweledring.png}
+  - {id: 12753, kind: ring, folder: rings, icon: xeenroyalring.png}
+  - {id: 12760, kind: amulet, folder: amulets, icon: xeenshangrilacharm.png}
+  - {id: 12761, kind: amulet, folder: amulets, icon: xeenfairywoodpendant.png}
+  - {id: 12762, kind: amulet, folder: amulets, icon: xeennecropolisonyxamulet.png}
+  - {id: 12763, kind: amulet, folder: amulets, icon: xeenpyramidsunmedallion.png}
+  - {id: 12770, kind: wakazashi, folder: wakazashi, icon: xeenwakazashi.png}
+  - {id: 12771, kind: wakazashi, folder: wakazashi, icon: xeenhonedwakazashi.png}
+  - {id: 12772, kind: wakazashi, folder: wakazashi, icon: xeenveteranwakazashi.png}
+  - {id: 12773, kind: wakazashi, folder: wakazashi, icon: xeemasterwakazashi.png}
+  - {id: 12780, kind: nunchakas, folder: nunchakas, icon: xeennunchakas.png}
+  - {id: 12781, kind: nunchakas, folder: nunchakas, icon: xeenreinforcednunchakas.png}
+  - {id: 12782, kind: nunchakas, folder: nunchakas, icon: xeenwarnunchakas.png}
+  - {id: 12783, kind: nunchakas, folder: nunchakas, icon: xeenmasternunchakas.png}
+  - {id: 12800, kind: amulet, folder: amulets, icon: xeenartifact_solaris.png}
+  - {id: 12801, kind: belt, folder: belts, icon: xeenartifact_equinox.png, doll: xeenartifact_equinox}
+  - {id: 12802, kind: cloak, folder: cloaks, icon: xeenartifact_glamour.png, doll: xeenartifact_glamour}
+  - {id: 12803, kind: cloak, folder: cloaks, icon: xeenrelic_hexweave.png, doll: xeenrelic_hexweave}
+  - {id: 12804, kind: gauntlets, folder: gauntlets, icon: xeenartifact_kensei.png}
+  - {id: 12805, kind: gauntlets, folder: gauntlets, icon: xeenrelic_monolith.png}
+  - {id: 12806, kind: large_shield, folder: large_shields, icon: xeenartifact_sentinel.png}
+  - {id: 12807, kind: large_shield, folder: large_shields, icon: xeenrelic_overlord.png}
+  - {id: 12808, kind: nunchakas, folder: nunchakas, icon: xeenartifact_harmony.png}
+  - {id: 12809, kind: wakazashi, folder: wakazashi, icon: xeenrelic_whisper.png}
+  - {id: 12810, kind: wakazashi, folder: wakazashi, icon: xeenrelic_malice.png}
+  - {id: 12811, kind: ring, folder: rings, icon: xeenartifact_aether.png}
+  - {id: 12812, kind: ring, folder: rings, icon: xeenartifact_panacea.png}
+  - {id: 12813, kind: ring, folder: rings, icon: xeenrelic_marrow.png}

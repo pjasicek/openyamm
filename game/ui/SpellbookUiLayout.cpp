@@ -6,16 +6,18 @@
 #include "game/rules/GameRules.h"
 #include "game/rules/SpellRules.h"
 
+#include <algorithm>
 #include <array>
 #include <iomanip>
 #include <sstream>
 #include <string>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr std::array<SpellbookSchoolUiDefinition, 12> SpellbookSchoolUiDefinitions = {{
+constexpr std::array<SpellbookSchoolUiDefinition, 13> SpellbookSchoolUiDefinitions = {{
     {SpellbookSchool::Fire, "SpellbookPageFire", "SpellbookSchoolButtonFire", spellIdValue(SpellId::TorchLight), 11},
     {SpellbookSchool::Air, "SpellbookPageAir", "SpellbookSchoolButtonAir", spellIdValue(SpellId::WizardEye), 11},
     {SpellbookSchool::Water, "SpellbookPageWater", "SpellbookSchoolButtonWater", spellIdValue(SpellId::Awaken), 11},
@@ -31,6 +33,13 @@ constexpr std::array<SpellbookSchoolUiDefinition, 12> SpellbookSchoolUiDefinitio
     {SpellbookSchool::Body, "SpellbookPageBody", "SpellbookSchoolButtonBody", spellIdValue(SpellId::CureWeakness), 11},
     {SpellbookSchool::Light, "SpellbookPageLight", "SpellbookSchoolButtonLight", spellIdValue(SpellId::LightBolt), 11},
     {SpellbookSchool::Dark, "SpellbookPageDark", "SpellbookSchoolButtonDark", spellIdValue(SpellId::Reanimate), 11},
+    {
+        SpellbookSchool::Arcane,
+        "SpellbookPageArcane",
+        "SpellbookSchoolButtonArcane",
+        spellIdValue(SpellId::ArcaneMagicArrow),
+        11
+    },
     {
         SpellbookSchool::DarkElf,
         "SpellbookPageDarkElf",
@@ -49,7 +58,7 @@ constexpr std::array<SpellbookSchoolUiDefinition, 12> SpellbookSchoolUiDefinitio
 }};
 }
 
-const std::array<SpellbookSchoolUiDefinition, 12> &spellbookSchoolUiDefinitions()
+const std::array<SpellbookSchoolUiDefinition, 13> &spellbookSchoolUiDefinitions()
 {
     return SpellbookSchoolUiDefinitions;
 }
@@ -103,6 +112,8 @@ const char *spellbookSchoolDisplayName(SpellbookSchool school)
             return Engine::trNoop("Light Magic").data();
         case SpellbookSchool::Dark:
             return Engine::trNoop("Dark Magic").data();
+        case SpellbookSchool::Arcane:
+            return Engine::trNoop("Arcane Magic").data();
         case SpellbookSchool::DarkElf:
             return Engine::trNoop("Dark Elf Ability").data();
         case SpellbookSchool::Vampire:
@@ -305,6 +316,25 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
         return spellLayoutIdForSuffixes(suffixes);
     }
 
+    if (school == SpellbookSchool::Arcane)
+    {
+        static constexpr std::array<const char *, 11> suffixes = {{
+            "Magicarrow",
+            "Forcewave",
+            "Silence",
+            "Arcanemark",
+            "Spellreaver",
+            "Arcanemissiles",
+            "Wardingrune",
+            "Powerdraw",
+            "Arcanecage",
+            "Manastorm",
+            "Timestop",
+        }};
+
+        return spellLayoutIdForSuffixes(suffixes);
+    }
+
     if (school == SpellbookSchool::DarkElf)
     {
         static constexpr std::array<const char *, 4> suffixes = {{
@@ -359,19 +389,75 @@ const SpellbookSkinPage *activeSpellbookSkinPage(const Party *pParty, SpellbookS
     return pSkin != nullptr && pDefinition != nullptr ? pSkin->page(pDefinition->firstSpellId) : nullptr;
 }
 
+namespace
+{
+// The standard tabs: 48 x 39 at the book's right edge, the first 2 from the top, one every 39 (spellbook.yml); twelve
+// fit the 480 book.
+constexpr float TabWidth = 48;
+constexpr float TabHeight = 39;
+constexpr float TabTop = 2;
+constexpr float TabBottomLimit = 478;
+
+// Tabs at places 0, 1, 2... (a place is a tab's height); places past the book's bottom close the column up evenly.
+std::vector<SpellbookSkinTab> placedTabs(
+    const std::vector<std::pair<SpellbookSkinTab, size_t>> &tabsAtPlaces)
+{
+    size_t lastPlace = 0;
+
+    for (const auto &[tab, place] : tabsAtPlaces)
+    {
+        lastPlace = std::max(lastPlace, place);
+    }
+
+    const float fullPitchBottom = TabTop + TabHeight * float(lastPlace + 1);
+    const float pitch = fullPitchBottom <= TabBottomLimit || lastPlace == 0
+        ? TabHeight
+        : (TabBottomLimit - TabTop - TabHeight) / float(lastPlace);
+    std::vector<SpellbookSkinTab> tabs;
+    tabs.reserve(tabsAtPlaces.size());
+
+    for (const auto &[tab, place] : tabsAtPlaces)
+    {
+        SpellbookSkinTab placed = tab;
+        placed.rect = {640 - TabWidth, TabTop + pitch * float(place), TabWidth, TabHeight};
+        tabs.push_back(placed);
+    }
+
+    return tabs;
+}
+}
+
+std::vector<SpellbookSkinTab> spellbookStandardTabs(const std::function<bool(SpellbookSchool)> &memberHasSchool)
+{
+    std::vector<std::pair<SpellbookSkinTab, size_t>> tabs;
+    size_t nextStackedPlace = SpellbookFixedTabCount;
+
+    for (size_t index = 0; index < SpellbookSchoolUiDefinitions.size(); ++index)
+    {
+        const SpellbookSchool school = SpellbookSchoolUiDefinitions[index].school;
+
+        if (memberHasSchool(school))
+        {
+            tabs.push_back({{school, nullptr, {}}, index < SpellbookFixedTabCount ? index : nextStackedPlace++});
+        }
+    }
+
+    if (tabs.empty())
+    {
+        tabs.push_back({{SpellbookSchool::Fire, nullptr, {}}, 0});
+    }
+
+    return placedTabs(tabs);
+}
+
 std::vector<SpellbookSkinTab> spellbookSkinTabs(
     const SpellbookSkin &skin,
     const std::function<bool(SpellbookSchool)> &memberHasSchool)
 {
-    // The standard tabs: 48 x 39 at the book's right edge, the first 2 from the top, one every 39 (spellbook.yml).
-    static constexpr float TabWidth = 48;
-    static constexpr float TabHeight = 39;
-    static constexpr float TabTop = 2;
-    std::vector<SpellbookSkinTab> tabs;
+    std::vector<std::pair<SpellbookSkinTab, size_t>> tabs;
     const auto add = [&tabs](SpellbookSchool school, const SpellbookSkinPage *pPage)
     {
-        const float top = TabTop + TabHeight * float(tabs.size());
-        tabs.push_back({school, pPage, {640 - TabWidth, top, TabWidth, TabHeight}});
+        tabs.push_back({{school, pPage, {}}, tabs.size()});
     };
 
     for (const SpellbookSkinPage &page : skin.pages)
@@ -392,7 +478,7 @@ std::vector<SpellbookSkinTab> spellbookSkinTabs(
         }
     }
 
-    return tabs;
+    return placedTabs(tabs);
 }
 
 GameplayResolvedHudLayoutElement spellbookSkinScreenRect(

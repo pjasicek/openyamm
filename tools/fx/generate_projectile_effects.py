@@ -8,6 +8,7 @@ Bindings from projectile recipes to these effects live in assets_dev/engine/effe
 Requires PyYAML.
 """
 import argparse
+import math
 from pathlib import Path
 
 import yaml
@@ -85,7 +86,8 @@ def shed(texture, scale_keys, color_keys, lifetime, distance=None, interval=None
 
 
 def ribbon(texture, width, max_length, lifetime, color_keys, width_keys=None, blend="additive", sample=14,
-           texture_length=128, scroll=2.0, fill=0.3, erosion=0.5, core=0.0, jitter=0.0, jitter_rate=0.0):
+           texture_length=128, scroll=2.0, fill=0.3, erosion=0.5, core=0.0, jitter=0.0, jitter_rate=0.0, start=0.0):
+    """start delays the trail (seconds): a missile launched beside the eye then draws no tail across the view."""
     component = {"type": "ribbon", "sprite_resource": SPRITE + texture, "blend": blend,
                  "lifetime_seconds": lifetime, "max_length": max_length, "width": width, "sample_distance": sample,
                  "texture_length": texture_length, "scroll_speed": scroll, "fill": fill, "erosion": erosion}
@@ -96,6 +98,8 @@ def ribbon(texture, width, max_length, lifetime, color_keys, width_keys=None, bl
         component["jitter_rate"] = jitter_rate
     component["width_keys"] = width_keys or scales(1.0, 0.3)
     component["color_keys"] = color_keys
+    if start:
+        component["start_seconds"] = start
     return component
 
 
@@ -1487,6 +1491,516 @@ def spell_auras():
     ]
 
 
+ARCANE_VIOLET = (170, 100, 255)
+ARCANE_LILAC = (222, 196, 255)
+ARCANE_CYAN = (150, 235, 255)
+ARCANE_DEEP = (90, 50, 220)
+ARCANE_TRAIL = [key(0, (242, 232, 255), 10), key(0.5, ARCANE_VIOLET, 110), key(1, ARCANE_DEEP, 255)]
+ARCANE_ARC = [key(0, (235, 250, 255), 0), key(0.5, ARCANE_CYAN, 60), key(1, (120, 80, 255), 255)]
+# Arcane Missiles' own colours: a magenta-pink orb with a white-hot core, the tail cooling to violet.
+MISSILE_PINK = (255, 105, 220)
+MISSILE_WHITE = (255, 236, 252)
+MISSILE_VIOLET = (165, 70, 250)
+
+
+def arcane_school_effects():
+    """The Arcane school (devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4): violet and lilac with pale cyan and a
+    white core, in crisp geometry (rune circles, sigils, faceted shards, bars of light). Effects whose direction
+    matters (Force Wave, Mana Storm) point along their local +X; spawn them with the party's yaw. Not bound to any
+    spell yet: the spells are a study."""
+
+    def plane(component, right=(1, 0, 0), up=(0, 1, 0)):
+        component.update({"alignment": "world_plane", "plane_right": list(right), "plane_up": list(up)})
+        return component
+
+    def floor_disc(texture, start, end, size, colors, spin=0.0, lift=18):
+        """A flat sprite on the floor for [start, end] that turns slowly (one particle, so it can spin)."""
+        disc = burst(texture, 1, round(end - start, 3), 0, scales(*size), colors, start=start, radius=0, spin=spin,
+                     lift=lift)
+        return plane(disc)
+
+    def bars(count, radius, height, start, end, rgb, drop=420, stagger=0.03, width=0.34):
+        """Bars of light around a circle: each falls from above into place, then hums until end."""
+        components = []
+        for index in range(count):
+            angle = 2 * math.pi * index / count
+            place = [round(math.cos(angle) * radius, 1), round(math.sin(angle) * radius, 1), round(height / 2, 1)]
+            fall_start = round(start + index * stagger, 3)
+            fall_end = round(fall_start + 0.2, 3)
+            for scale, colour, transparency in ((width, rgb, 50), (width * 0.3, (250, 245, 255), 0)):
+                # The glow's bright part spans about half its quad: stretch so that part covers the bar's height.
+                stretch = round(height / (scale * 128) * 1.6, 2)
+                components.append({"type": "sprite", "start_seconds": fall_start, "end_seconds": fall_end,
+                                   "sprite_resource": SPRITE + "glow", "blend": "additive", "offset": list(place),
+                                   "stretch_v": stretch, "scale_keys": scales(scale),
+                                   "color_keys": [key(0, colour, 200), key(1, colour, transparency)],
+                                   "motion_keys": [{"time": 0, "value": [0, 0, drop]},
+                                                   {"time": 1, "value": [0, 0, 0]}]})
+                components.append({"type": "sprite", "start_seconds": fall_end, "end_seconds": end,
+                                   "sprite_resource": SPRITE + "glow", "blend": "additive", "offset": list(place),
+                                   "stretch_v": stretch,
+                                   "scale_keys": scales((0, scale * 1.4), (0.02, scale), (1, scale)),
+                                   "color_keys": [key(0, (255, 255, 255), 0), key(0.02, colour, transparency),
+                                                  key(1, colour, transparency)],
+                                   "motion_keys": []})
+        return components
+
+    def held(rgb, transparency, fade_in, span):
+        """Colour keys that fade in over fade_in seconds and then hold, for a component lasting span seconds."""
+        return [key(0, rgb, 255), key(round(fade_in / span, 4), rgb, transparency), key(1, rgb, transparency)]
+
+    def stroke(start_point, end_point, width, start, end, colors):
+        """A soft line of light between two points: two crossed glow quads, so it reads from every side."""
+        delta = [b - a for a, b in zip(start_point, end_point)]
+        length = math.sqrt(sum(value * value for value in delta))
+        up = [value / length for value in delta]
+        horizontal = math.hypot(up[0], up[1])
+        side = [-up[1] / horizontal, up[0] / horizontal, 0] if horizontal > 1e-6 else [1, 0, 0]
+        normal = [up[1] * side[2] - up[2] * side[1], up[2] * side[0] - up[0] * side[2],
+                  up[0] * side[1] - up[1] * side[0]]
+        middle = [round((a + b) / 2, 1) for a, b in zip(start_point, end_point)]
+        return [{"type": "sprite", "start_seconds": start, "end_seconds": end, "sprite_resource": SPRITE + "glow",
+                 "blend": "additive", "offset": middle, "alignment": "world_plane",
+                 "plane_right": [round(value, 4) for value in right], "plane_up": [round(value, 4) for value in up],
+                 "stretch_v": round(length / (width * 128) * 1.6, 2), "scale_keys": scales(width),
+                 "color_keys": colors, "motion_keys": []} for right in (side, normal)]
+
+    def dome(count, radius, base, rise, start, end, rgb, segments=2, width=0.14):
+        """Meridians of light from the bar tops to the apex, and two latitude rings: the cage's roof."""
+        components = []
+        span = end - start
+        points = [(radius * math.cos(angle), base + rise * math.sin(angle))
+                  for angle in (math.pi / 2 * step / segments for step in range(segments + 1))]
+        for index in range(count):
+            angle = 2 * math.pi * index / count
+            c, s = math.cos(angle), math.sin(angle)
+            for (r0, z0), (r1, z1) in zip(points, points[1:]):
+                components += stroke((r0 * c, r0 * s, z0), (r1 * c, r1 * s, z1), width, start, end,
+                                     held(rgb, 70, 0.25, span))
+        for latitude, transparency in ((0.0, 40), (0.9, 90)):
+            ring_radius = radius * math.cos(latitude)
+            components.append(plane(flash("ring", start, end, scales(round(ring_radius / 45, 2)),
+                                          held(rgb, transparency, 0.25, span),
+                                          lift=round(base + rise * math.sin(latitude), 1))))
+        return components
+
+    # The glow sprite's bright part spans about 55 % of its quad; sizes below are of that visible part, in units.
+    visible = 0.55
+
+    def segment(centre, along, across, length, thickness, start, end, colors, travel=None, grow=1.0):
+        """A soft bar of light: length along `along`, thickness along `across` (both unit vectors; the quad lies in
+        their plane). travel moves it by that vector over its span while it grows by grow, so a ring of segments
+        expanding outward stays closed. Many small sprites instead of one big one: the renderer drops a sprite
+        whose centre is behind the camera, so only pieces draw a ring the camera stands inside."""
+        quad = thickness / visible
+        component = {"type": "sprite", "start_seconds": start, "end_seconds": end, "sprite_resource": SPRITE + "glow",
+                     "blend": "additive", "offset": [round(value, 1) for value in centre], "alignment": "world_plane",
+                     "plane_right": [round(value, 4) for value in along],
+                     "plane_up": [round(value, 4) for value in across],
+                     "stretch_u": round(length / thickness, 2),
+                     "scale_keys": scales(round(quad / 128, 3), round(quad * grow / 128, 3)),
+                     "color_keys": colors, "motion_keys": []}
+        if travel:
+            component["motion_keys"] = [{"time": 0, "value": [0, 0, 0]},
+                                        {"time": 1, "value": [round(value, 1) for value in travel]}]
+        return component
+
+    def ground_ring(radius, count, thickness, start, end, colors, lift=20, to_radius=None, arc=(0, 2 * math.pi)):
+        """A ring (or an arc) on the floor made of count segments; with to_radius it expands to that radius."""
+        components = []
+        first, last = arc
+        step = (last - first) / count
+        for index in range(count):
+            angle = first + step * (index + 0.5)
+            radial = (math.cos(angle), math.sin(angle), 0)
+            tangent = (-math.sin(angle), math.cos(angle), 0)
+            length = radius * step * 1.25
+            travel = None
+            grow = 1.0
+            if to_radius:
+                travel = [value * (to_radius - radius) for value in radial]
+                grow = to_radius / radius
+            components.append(segment([value * radius for value in radial[:2]] + [lift], tangent, radial, length,
+                                      thickness, start, end, colors, travel, grow))
+        return components
+
+    def ground_ticks(radius, count, length, thickness, start, end, colors, lift=22):
+        """Radial ticks on the floor around a circle: the hours of a clock face."""
+        components = []
+        for index in range(count):
+            angle = 2 * math.pi * index / count
+            radial = (math.cos(angle), math.sin(angle), 0)
+            tangent = (-math.sin(angle), math.cos(angle), 0)
+            components.append(segment([value * radius for value in radial[:2]] + [lift], radial, tangent, length,
+                                      thickness, start, end, colors))
+        return components
+
+    def wave_front(count, spread, from_radius, to_radius, height, start, end, colors, lift):
+        """An arc of upright sheets across spread radians around +X, rushing out from from_radius to to_radius and
+        growing with the distance, so the front stays closed: a wall of force."""
+        components = []
+        step = spread / count
+        for index in range(count):
+            angle = -spread / 2 + step * (index + 0.5)
+            radial = (math.cos(angle), math.sin(angle), 0)
+            tangent = (-math.sin(angle), math.cos(angle), 0)
+            grow = to_radius / from_radius
+            length = to_radius * step * 1.3
+            components.append(segment([value * from_radius for value in radial[:2]] + [lift], tangent, (0, 0, 1),
+                                      length / grow * 1.0, height / grow, start, end, colors,
+                                      [value * (to_radius - from_radius) for value in radial], grow))
+        return components
+
+    def clock_face(start, end, ring_colors, tick_colors, collapse_to=None):
+        """Time Stop's clock face drawn in pieces (the textured clock ring underneath is one sprite, which the
+        party standing in its centre does not see): an outer and an inner ring and twelve bold hour ticks.
+        collapse_to shrinks the rings to that radius over the span."""
+        outer = ground_ring(1100, 36, 30, start, end, ring_colors, lift=22, to_radius=collapse_to)
+        inner = ground_ring(690, 24, 22, start, end, ring_colors, lift=22,
+                            to_radius=collapse_to * 690 / 1100 if collapse_to else None)
+        ticks = [] if collapse_to else ground_ticks(1000, 12, 170, 26, start, end, tick_colors)
+        return outer + inner + ticks
+
+    def cone(component, direction=(1, 0, 0), spread=55, ahead=0, lift=0):
+        """Emits a sprite system's sprites in a cone around direction (spread: the cone's width, about 100 per
+        45 degrees), starting ahead of the effect's origin."""
+        component.update({"emission_shape": "cone", "radius": spread, "plane_direction": list(direction)})
+        component["offset"] = [ahead, 0, lift]
+        return component
+
+    def forward(amount):
+        return ((1, 0, 0), amount)
+
+    def lowered(components, drop):
+        """The components moved down by drop: a floor-based design placed under a creature aura's centre."""
+        for component in components:
+            offset = component.setdefault("offset", [0, 0, 0])
+            offset[2] = round(offset[2] - drop, 1)
+        return components
+
+    def local(component):
+        """A particle that moves with the effect: a held aura follows its creature."""
+        component["particle_space"] = "local"
+        return component
+
+    arcane_sparks = fade((245, 235, 255), 0, ARCANE_CYAN)
+    shard_colours = fade((240, 225, 255), 0, (130, 80, 255))
+    return [
+        # --- Flights ------------------------------------------------------------------------------------------
+        effect("arcane_magic_arrow", "Magic Arrow (projectile)",
+               "Magic Arrow: a slender dart of violet light, a white-hot tip in a cyan halo, a thin bright trail.",
+               [sprite("glow", 0.5, ARCANE_VIOLET, 190),
+                sprite("streak", 0.3, ARCANE_LILAC, 20, stretch=3.2, velocity_aligned=True),
+                sprite("glow", 0.12, (255, 255, 255)),
+                sprite("flare_cross", 0.14, ARCANE_CYAN, 40, pulse=(0.08, 0.8, 1.2)),
+                ribbon("trail_noise", 6, 220, 0.22, ARCANE_TRAIL, width_keys=scales(1.0, 0.2), sample=10,
+                       fill=0.7, erosion=0.3, core=0.9, scroll=3),
+                shed("glint", scales(0.05, 0.01), arcane_sparks, 0.3, distance=40, radius=4, velocity=20)]),
+        effect("arcane_missile", "Arcane missile (projectile)",
+               "One missile of Arcane Missiles: a pulsing magenta-pink orb, white-hot core, and a long smooth comet "
+               "tail (violet veil round a white-pink strand, sampled densely so it holds a curve) shedding sparkles.",
+               [sprite("glow", 1.25, (190, 60, 235), 165),
+                sprite("glow", 0.52, MISSILE_PINK, 25, pulse=(0.16, 0.86, 1.12)),
+                sprite("glow", 0.28, (255, 195, 245), 0),
+                sprite("glow", 0.13, (255, 255, 255)),
+                ribbon("arcane_comet_trail", 30, 560, 0.3,
+                       [key(0, (255, 120, 225), 80), key(0.3, (200, 70, 240), 150), key(0.65, (120, 45, 225), 215),
+                        key(1, (90, 35, 210), 255)],
+                       width_keys=scales((0, 0.9), (0.15, 0.75), (1, 0.05)), sample=6, texture_length=220,
+                       scroll=1.2, fill=0.55, erosion=0.35, start=0.035),
+                ribbon("arcane_comet_trail", 9, 420, 0.22,
+                       [key(0, MISSILE_WHITE, 0), key(0.15, (255, 140, 230), 30), key(0.45, MISSILE_VIOLET, 120),
+                        key(0.8, (120, 50, 230), 255), key(1, (120, 50, 230), 255)],
+                       width_keys=scales((0, 1.0), (0.5, 0.35), (1, 0.02)), sample=6, texture_length=160, scroll=2.0,
+                       fill=0.8, erosion=0.2, core=1.0, start=0.035),
+                shed("soft_star", scales(0.055, 0.012), fade(MISSILE_WHITE, 0, MISSILE_VIOLET), 0.55, distance=38,
+                     radius=8, velocity=16, roll=True, spin=4)]),
+        effect("arcane_reaver_shard", "Spell Reaver shard (projectile)",
+               "Spell Reaver: a long faceted shard of violet crystal, a bright streak and tumbling splinters.",
+               [sprite("glow", 0.6, ARCANE_VIOLET, 185),
+                sprite("arcane_shard", 0.32, ARCANE_LILAC, 0, stretch=2.0, velocity_aligned=True),
+                sprite("streak", 0.34, (240, 230, 255), 40, stretch=3.5, velocity_aligned=True),
+                ribbon("trail_noise", 9, 240, 0.25, ARCANE_TRAIL, width_keys=scales(1.0, 0.2), sample=12,
+                       fill=0.5, erosion=0.5, core=0.9, scroll=2),
+                shed("arcane_shard", scales(0.08, 0.02), shard_colours, 0.45, distance=36, radius=6, velocity=60,
+                     roll=True, spin=6)]),
+        effect("arcane_power_thread", "Power Draw thread (return flight)",
+               "Power Draw: twisting threads of violet and cyan energy drawn from the target back to the party.",
+               [sprite("glow", 0.4, ARCANE_CYAN, 170),
+                sprite("glow", 0.12, (255, 255, 255)),
+                ribbon("trail_electric", 16, 420, 0.4, ARCANE_ARC, width_keys=scales(1.0, 0.6), sample=16,
+                       texture_length=90, scroll=-6, fill=0, erosion=0.3, jitter=10, jitter_rate=14),
+                ribbon("trail_noise", 10, 380, 0.4, ARCANE_TRAIL, width_keys=scales(0.8, 0.3), sample=14,
+                       fill=0.5, erosion=0.4, core=0.7, scroll=-3),
+                shed("soft_star", scales(0.06, 0.01), arcane_sparks, 0.35, distance=22, radius=12, velocity=25)]),
+        effect("arcane_rune_armed", "Warding Rune, armed (settled)",
+               "An armed Warding Rune on the floor: a rune circle turning slowly with a pulsing violet glow and "
+               "motes rising from its lines, so the player sees where it waits.",
+               [plane(sprite("glow", 1.6, ARCANE_VIOLET, 200, pulse=(1.4, 0.85, 1.05))),
+                floor_disc("arcane_rune_circle", 0, DURATION, (1.5, 1.5), [key(0, ARCANE_LILAC, 60)], spin=0.35),
+                floor_disc("arcane_rune_circle", 0, DURATION, (1.0, 1.0), [key(0, ARCANE_CYAN, 150)], spin=-0.6),
+                shed("spark", scales(0.04, 0.01), arcane_sparks, 1.0, interval=0.09, radius=80, velocity=5,
+                     wind=rising(70), shape="circle")]),
+        # --- Impacts ------------------------------------------------------------------------------------------
+        impact("arcane_magic_arrow_hit", "Magic Arrow hit",
+               "Magic Arrow striking: a small white-violet snap, a cyan cross flare and a few sparks.",
+               0.6,
+               [flash("glow", 0, 0.22, scales(0.35, 0.9), fade(ARCANE_LILAC)),
+                flash("flare_cross", 0, 0.18, scales(0.3, 0.6), fade(ARCANE_CYAN)),
+                burst("spark", 8, 0.35, 180, scales(0.04, 0.01), arcane_sparks, velocity_aligned=True, stretch=2.5)]),
+        impact("arcane_missile_hit", "Arcane missile hit",
+               "One Arcane missile striking: a compact pink-white flash with a white-hot centre in a brief magenta "
+               "bloom, a small expanding pink ring, a spray of sparks and a few sparkles. Short (0.5 s), since up "
+               "to seven land in two seconds.",
+               0.5,
+               [flash("glow", 0, 0.28, scales((0, 0.6), (0.3, 1.3), (1, 1.1)), fade((215, 70, 235), 110)),
+                flash("glow", 0, 0.16, scales((0, 0.35), (0.25, 0.85), (1, 0.6)), fade((255, 200, 245), 0,
+                                                                                       MISSILE_PINK)),
+                flash("glow", 0, 0.09, scales(0.3, 0.42), fade((255, 255, 255))),
+                flash("ring", 0, 0.26, scales(0.15, 1.2), fade((255, 150, 235), 0, MISSILE_VIOLET)),
+                burst("spark", 12, 0.28, 300, scales(0.045, 0.008), fade(MISSILE_WHITE, 0, MISSILE_PINK),
+                      velocity_aligned=True, stretch=2.6),
+                burst("soft_star", 5, 0.4, 110, scales(0.06, 0.01), fade(MISSILE_WHITE, 0, MISSILE_VIOLET),
+                      roll=True, spin=5)]),
+        impact("arcane_reaver_burst", "Spell Reaver burst",
+               "Spell Reaver bursting in its area (up to 5 m): a violet flash, the rune circle flaring on the floor, "
+               "a shockwave and a storm of hexagonal shards that halves the resistances of what it touches.",
+               1.4,
+               [flash("glow", 0, 0.35, scales(1.2, 3.2), fade((225, 195, 255))),
+                flash("rays", 0, 0.3, scales(1.0, 2.6), fade(ARCANE_LILAC)),
+                plane(flash("arcane_rune_circle", 0, 0.7, scales(1.5, 6.5), fade(ARCANE_LILAC, 0, ARCANE_VIOLET),
+                            lift=16)),
+                plane(flash("ripple", 0, 0.6, scales(1.0, 7.5), fade(ARCANE_CYAN, 30, ARCANE_VIOLET), lift=22)),
+                burst("arcane_shard", 34, 0.8, 520, scales(0.3, 0.06), shard_colours, radius=20, roll=True, spin=9,
+                      wind=falling(220)),
+                burst("spark", 24, 0.5, 600, scales(0.06, 0.01), arcane_sparks, velocity_aligned=True, stretch=3),
+                burst("wisp_smoke", 3, 1.1, 60, scales(0.7, 1.3), fade((90, 60, 150), 170, peak=0.4), start=0.1,
+                      blend="alpha", radius=120, wind=rising(30), roll=True, spin=0.4, lift=40)]),
+        impact("arcane_force_wave", "Force Wave",
+               "Force Wave (a 90 degree cone, 4 m): a translucent violet wall of force rushing forward along +X with "
+               "a bright edge, a shock ring and dust and pebbles blown ahead of it.",
+               0.9,
+               [flash("glow", 0, 0.15, scales(0.5, 1.2), fade(ARCANE_LILAC), lift=60),
+                *wave_front(7, math.pi / 2, 70, 440, 190, 0, 0.42, fade((190, 150, 255), 40, ARCANE_DEEP), 90),
+                *wave_front(7, math.pi / 2, 70, 450, 70, 0.02, 0.42, fade((250, 245, 255), 0, ARCANE_CYAN), 70),
+                *ground_ring(70, 7, 8, 0, 0.42, fade(ARCANE_CYAN, 20, ARCANE_VIOLET), to_radius=430,
+                             arc=(-math.pi / 4, math.pi / 4)),
+                burst("dust_cloud", 5, 0.9, 120, scales(0.4, 0.9), fade((150, 130, 120), 150, peak=0.3),
+                      blend="alpha", radius=60, wind=forward(520), roll=True, spin=0.5, lift=10),
+                burst("debris", 8, 0.7, 160, scales(0.06, 0.03), fade((120, 100, 85), 0), radius=60,
+                      wind=forward(600), roll=True, spin=6, lift=10)]),
+        impact("arcane_rune_detonate", "Warding Rune detonating",
+               "A Warding Rune going off (a 3 m blast that roots): the rune circle flares and is gone, a column of "
+               "violet light, a shockwave, shards and sparks.",
+               1.3,
+               [plane(flash("arcane_rune_circle", 0, 0.45, scales(1.5, 4.5), fade((250, 240, 255), 0, ARCANE_VIOLET),
+                            lift=16)),
+                flash("glow", 0, 0.3, scales(1.0, 2.6), fade(ARCANE_LILAC), lift=50),
+                {"type": "sprite", "start_seconds": 0, "end_seconds": 0.45, "sprite_resource": SPRITE + "glow",
+                 "blend": "additive", "offset": [0, 0, 160], "stretch_v": 4.5, "scale_keys": scales(0.6, 0.9),
+                 "color_keys": fade((235, 215, 255)), "motion_keys": []},
+                plane(flash("ring", 0, 0.5, scales(0.8, 5.0), fade(ARCANE_CYAN, 20, ARCANE_VIOLET), lift=22)),
+                burst("arcane_shard", 20, 0.7, 420, scales(0.24, 0.05), shard_colours, radius=20, roll=True, spin=8,
+                      wind=rising(200)),
+                burst("spark", 20, 0.5, 500, scales(0.05, 0.01), arcane_sparks, velocity_aligned=True, stretch=3),
+                burst("wisp_smoke", 3, 1.0, 40, scales(0.6, 1.1), fade((90, 60, 150), 170, peak=0.4), start=0.1,
+                      blend="alpha", radius=90, wind=rising(40), roll=True, spin=0.4, lift=30)]),
+        impact("arcane_cage", "Arcane Cage",
+               "Arcane Cage (radius 3-4 m, held 2-6 s): a rune ring flares on the floor and twelve bars of light "
+               "slam down around it one after another, then a domed roof of light closes over them and the cage "
+               "hums until the effect is stopped (arcane_cage_break plays then).",
+               DURATION,
+               [floor_disc("arcane_rune_circle", 0, DURATION, ((0, 0.5), (0.012, 5.2), (1, 5.2)),
+                           [key(0, (250, 240, 255), 0), key(0.012, ARCANE_LILAC, 30), key(1, ARCANE_LILAC, 30)],
+                           spin=0.25),
+                plane(flash("glow", 0, DURATION, scales((0, 3.0), (0.01, 6.0), (1, 6.0)),
+                            [key(0, ARCANE_VIOLET, 120), key(1, ARCANE_VIOLET, 170)], lift=14)),
+                *bars(12, 300, 260, 0.0, DURATION, ARCANE_VIOLET),
+                *dome(12, 300, 260, 160, 0.45, DURATION, ARCANE_LILAC),
+                flash("flare_star", 0.45, 0.85, scales(0.6, 1.6), fade((250, 245, 255)), lift=420),
+                shed("spark", scales(0.04, 0.01), arcane_sparks, 1.2, interval=0.05, radius=300, velocity=4,
+                     wind=rising(90), shape="circle"),
+                burst("spark", 30, 0.5, 300, scales(0.05, 0.01), arcane_sparks, start=0.35, radius=300,
+                      velocity_aligned=True, stretch=2.5)]),
+        impact("arcane_cage_break", "Arcane Cage breaking",
+               "The Arcane Cage ending on one creature (played at its feet as arcane_cage_hold stops): a white-violet "
+               "flash, its bars shattering outward into falling splinters, a ring rushing out over the floor and "
+               "the rune circle flaring as it fades.",
+               1.0,
+               [plane(flash("arcane_rune_circle", 0, 0.6, scales(1.5, 2.4), fade((250, 240, 255), 30, ARCANE_VIOLET),
+                            lift=16)),
+                plane(flash("ring", 0, 0.5, scales(0.6, 2.8), fade(ARCANE_CYAN, 20, ARCANE_VIOLET), lift=20)),
+                flash("glow", 0, 0.3, scales(1.2, 2.6), fade(ARCANE_LILAC), lift=110),
+                flash("flare_star", 0, 0.25, scales(0.6, 1.4), fade((250, 245, 255)), lift=130),
+                burst("arcane_shard", 40, 0.8, 260, scales(0.2, 0.05), shard_colours, radius=80, roll=True, spin=8,
+                      wind=falling(420), lift=110),
+                burst("spark", 30, 0.5, 300, scales(0.05, 0.01), arcane_sparks, radius=80, lift=110,
+                      velocity_aligned=True, stretch=2.5)]),
+        impact("arcane_mana_storm", "Mana Storm",
+               "Mana Storm (a 60 degree cone, 7 m; 90 degrees, 9 m at Grandmaster): a roaring cone of violet storm "
+               "along +X, swirling eddies, jittering cyan arcs, glittering motes and dark violet vapour, thickest "
+               "near the caster.",
+               1.4,
+               [flash("glow", 0, 0.25, scales(0.8, 2.2), fade(ARCANE_LILAC), lift=80),
+                flash("rays", 0, 0.2, scales(0.6, 1.6), fade((245, 235, 255)), lift=80),
+                cone(burst("swirl", 4, 0.95, 800, scales(0.7, 3.4), fade((200, 160, 255), 70, ARCANE_DEEP),
+                           window=0.6, interval=0.03, roll=True, spin=6), spread=50, ahead=120, lift=80),
+                cone(burst("glow", 3, 0.9, 860, scales(0.8, 3.0), fade((150, 90, 255), 120, ARCANE_DEEP),
+                           window=0.6, interval=0.03), spread=45, ahead=120, lift=80),
+                cone(burst("electric", 2, 0.3, 1500, scales(0.8, 2.2), fade((235, 250, 255), 0, ARCANE_CYAN),
+                           window=0.65, interval=0.035, roll=True), spread=50, ahead=160, lift=80),
+                cone(burst("soft_star", 8, 0.9, 800, scales(0.12, 0.03), fade(ARCANE_LILAC, 20, ARCANE_CYAN),
+                           window=0.65, interval=0.025), spread=60, ahead=140, lift=80),
+                cone(burst("spark", 6, 0.6, 1120, scales(0.07, 0.01), arcane_sparks, window=0.65, interval=0.025,
+                           velocity_aligned=True, stretch=4), spread=55, ahead=140, lift=80),
+                cone(burst("wisp_smoke", 2, 1.3, 620, scales(0.8, 3.4), fade((80, 50, 140), 150, peak=0.3),
+                           blend="alpha", window=0.6, interval=0.05, roll=True, spin=0.6), spread=50, ahead=120,
+                     lift=80)]),
+        # --- Auras --------------------------------------------------------------------------------------------
+        aura("arcane_silence", "Silence",
+             "Silence landing: a violet seal glyph flashes over the head and settles, a ring closes at mouth "
+             "height and wisps are drawn in.",
+             1.8,
+             [flash("arcane_silence_sigil", 0, 1.6, scales((0, 0.9), (0.15, 0.55), (1, 0.5)),
+                    fade((250, 240, 255), 0, ARCANE_VIOLET, peak=0.7), lift=95),
+              plane(flash("ring", 0, 1.0, scales(0.9, 0.35), fade(ARCANE_CYAN, 30, ARCANE_VIOLET), lift=55)),
+              burst("wisp", 2, 0.5, -110, scales(0.16, 0.05), fade(ARCANE_LILAC, 30, ARCANE_DEEP), radius=80,
+                    window=0.7, interval=0.05, roll=True, spin=3, lift=55, local=True)]),
+        aura("arcane_mark", "Arcane Mark",
+             "Arcane Mark landing: the sigil brands in with a flash and a ring, then arcane_mark_hold keeps it "
+             "turning over the head.",
+             1.2,
+             [flash("arcane_mark_sigil", 0, 1.2, scales((0, 1.3), (0.2, 0.6), (1, 0.6)),
+                    fade((255, 255, 255), 0, ARCANE_LILAC, peak=0.6), lift=190),
+              flash("flare_star", 0, 0.3, scales(0.5, 1.1), fade((250, 245, 255)), lift=190),
+              flash("ring", 0, 0.4, scales(0.3, 1.2), fade(ARCANE_CYAN, 20), lift=190)]),
+        aura("arcane_mark_hold", "Arcane Mark, held",
+             "The Arcane Mark while it lasts: the sigil hovering over the head (high enough to clear a 3D creature's), "
+             "turning slowly over a faint glow.",
+             DURATION,
+             [burst("arcane_mark_sigil", 1, DURATION, 0, scales(0.75),
+                    [key(0, ARCANE_LILAC, 40), key(1, ARCANE_LILAC, 40)],
+                    radius=0, spin=0.5, lift=190, local=True),
+              flash("glow", 0, DURATION, scales(0.7), [key(0, ARCANE_VIOLET, 150), key(1, ARCANE_VIOLET, 150)],
+                    lift=190)]),
+        aura("arcane_rooted", "Rooted by a Warding Rune",
+             "A monster rooted by a Warding Rune (2-4 s, spell_auras.yml creature_hold): a small rune circle locked "
+             "under its feet and violet motes rising round its legs, held until the world stops it.",
+             DURATION,
+             [local(floor_disc("arcane_rune_circle", 0, DURATION, ((0, 0.5), (0.01, 0.9), (1, 0.9)),
+                               [key(0, (250, 240, 255), 0), key(0.01, ARCANE_LILAC, 60), key(1, ARCANE_LILAC, 60)],
+                               spin=0.8, lift=-72)),
+              burst("spark", 2, 0.8, 8, scales(0.04, 0.01), arcane_sparks, radius=50, wind=rising(80),
+                    window=DURATION, interval=0.06, lift=-60, local=True)]),
+        aura("arcane_cage_hold", "Arcane Cage, held on a creature",
+             "A creature in an Arcane Cage (2-6 s, spell_auras.yml creature_hold): a rune ring, ten bars of light "
+             "slamming down round it and a domed roof, humming until stopped (arcane_cage_break then).",
+             DURATION,
+             [local(floor_disc("arcane_rune_circle", 0, DURATION, ((0, 0.4), (0.012, 1.5), (1, 1.5)),
+                               [key(0, (250, 240, 255), 0), key(0.012, ARCANE_LILAC, 40), key(1, ARCANE_LILAC, 40)],
+                               spin=0.3, lift=-72)),
+              plane(flash("glow", 0, DURATION, scales((0, 0.8), (0.01, 1.7), (1, 1.7)),
+                          [key(0, ARCANE_VIOLET, 120), key(1, ARCANE_VIOLET, 170)], lift=-74)),
+              *lowered(bars(10, 75, 185, 0.0, DURATION, ARCANE_VIOLET, drop=200, stagger=0.025, width=0.2), 75),
+              *lowered(dome(10, 75, 185, 45, 0.3, DURATION, ARCANE_LILAC, width=0.09), 75),
+              flash("flare_star", 0.3, 0.7, scales(0.3, 0.8), fade((250, 245, 255)), lift=158),
+              *lowered([local(shed("spark", scales(0.03, 0.008), arcane_sparks, 1.0, interval=0.07, radius=75,
+                                   velocity=4, wind=rising(60), shape="circle"))], 70),
+              burst("spark", 14, 0.45, 160, scales(0.04, 0.01), arcane_sparks, start=0.3, radius=75,
+                    velocity_aligned=True, stretch=2.5, lift=-60)]),
+        aura("arcane_power_draw", "Power Draw, the target",
+             "Power Draw on its target: violet wisps torn out of the creature and an unwinding swirl; the threads "
+             "fly back to the party as arcane_power_thread.",
+             1.2,
+             [burst("swirl", 1, 1.0, 0, scales(2.2, 0.6), fade((205, 160, 255), 30, ARCANE_DEEP), radius=0, spin=-8),
+              burst("swirl", 1, 0.8, 0, scales(1.2, 0.3), fade((235, 250, 255), 40, ARCANE_CYAN), start=0.1,
+                    radius=0, spin=10),
+              burst("wisp", 4, 0.6, 160, scales(0.25, 0.4), fade(ARCANE_CYAN, 20, ARCANE_VIOLET), radius=40,
+                    window=0.7, interval=0.05, roll=True, spin=3, local=True),
+              burst("soft_star", 6, 0.5, -260, scales(0.08, 0.02), fade((245, 240, 255), 0, ARCANE_CYAN),
+                    radius=150, window=0.7, interval=0.04),
+              flash("glow", 0, 0.8, scales(1.6, 2.2), fade(ARCANE_VIOLET, 40))]),
+        aura("arcane_power_gain", "Power Draw, spell points gained",
+             "The party gaining spell points from Power Draw: cyan and violet motes rising in the lower view.",
+             1.0,
+             [burst("soft_star", 2, 0.8, 30, scales(0.08, 0.02), fade(ARCANE_CYAN, 0, ARCANE_VIOLET), radius=70,
+                    wind=rising(90), window=0.6, interval=0.04, local=True),
+              flash("glow", 0, 0.6, scales(0.8, 1.3), fade((150, 180, 255), 120))]),
+        # --- Time Stop: the ultimate ----------------------------------------------------------------------------
+        impact("arcane_time_stop_cast", "Time Stop, cast",
+               "Time Stop starting around the party: light is sucked in, a blinding white-violet pulse, a pillar of "
+               "light, the clock ring sweeping out across the ground to about 12 m and a shockwave racing past it; "
+               "arcane_time_stop_hold takes over.",
+               2.4,
+               [burst("soft_star", 40, 0.45, -900, scales(0.12, 0.03), fade(ARCANE_LILAC, 30, (255, 255, 255)),
+                      radius=420, lift=100),
+                flash("glow", 0.35, 0.9, scales(1.5, 9.0), fade((255, 255, 255), 0, ARCANE_VIOLET), lift=100),
+                flash("rays", 0.35, 0.8, scales(2.0, 7.0), fade(ARCANE_LILAC), lift=100),
+                {"type": "sprite", "start_seconds": 0.35, "end_seconds": 1.6, "sprite_resource": SPRITE + "glow",
+                 "blend": "additive", "offset": [0, 0, 500], "stretch_v": 9.0, "scale_keys": scales(1.2, 0.4),
+                 "color_keys": fade((240, 225, 255), 0, ARCANE_VIOLET), "motion_keys": []},
+                floor_disc("arcane_clock_ring", 0.35, 2.4, (1.0, 19.0),
+                           fade((255, 250, 255), 0, ARCANE_LILAC, peak=0.6),
+                           spin=0.6, lift=18),
+                floor_disc("arcane_rune_circle", 0.35, 2.4, (0.8, 10.0), fade(ARCANE_CYAN, 40, ARCANE_VIOLET, peak=0.6),
+                           spin=-0.9, lift=20),
+                plane(flash("ripple", 0.35, 1.3, scales(1.0, 26.0), fade((235, 230, 255), 0, ARCANE_VIOLET), lift=24)),
+                plane(flash("ring", 0.45, 1.5, scales(1.0, 22.0), fade(ARCANE_CYAN, 30, ARCANE_VIOLET), lift=26)),
+                *ground_ring(120, 36, 8, 0.35, 1.25, fade((250, 245, 255), 0, ARCANE_VIOLET), lift=26,
+                             to_radius=1300),
+                *clock_face(0.9, 2.4, held(ARCANE_LILAC, 50, 0.5, 1.5), held((250, 240, 255), 20, 0.3, 1.5)),
+                burst("arcane_shard", 40, 1.2, 900, scales(0.3, 0.08), shard_colours, start=0.35, radius=60,
+                      roll=True, spin=4, lift=60),
+                burst("spark", 50, 0.9, 1400, scales(0.08, 0.02), arcane_sparks, start=0.35, radius=40,
+                      velocity_aligned=True, stretch=4, lift=60)]),
+        impact("arcane_time_stop_hold", "Time Stop, held",
+               "Frozen time around the party (until stopped): the great clock ring turning very slowly on the ground, "
+               "a counter-turning rune circle, a faint violet dome and motes hanging motionless in the air.",
+               DURATION,
+               [floor_disc("arcane_clock_ring", 0, DURATION, (19.0, 19.0), [key(0, ARCANE_LILAC, 90),
+                                                                           key(1, ARCANE_LILAC, 90)],
+                           spin=0.06, lift=18),
+                floor_disc("arcane_rune_circle", 0, DURATION, (10.0, 10.0), [key(0, ARCANE_CYAN, 160),
+                                                                            key(1, ARCANE_CYAN, 160)], spin=-0.1,
+                           lift=20),
+                plane(flash("glow", 0, DURATION, scales(24.0), [key(0, ARCANE_VIOLET, 215),
+                                                                key(1, ARCANE_VIOLET, 215)], lift=24)),
+                *clock_face(0, DURATION, [key(0, ARCANE_LILAC, 50), key(1, ARCANE_LILAC, 50)],
+                            [key(0, (250, 240, 255), 20), key(1, (250, 240, 255), 20)]),
+                shed("soft_star", scales((0, 0.0), (0.2, 0.07), (0.8, 0.07), (1, 0.0)),
+                     [key(0, ARCANE_LILAC, 40), key(1, ARCANE_CYAN, 40)], 3.0, interval=0.03, radius=1100,
+                     velocity=0, shape="sphere"),
+                shed("glint", scales((0, 0.0), (0.3, 0.05), (0.7, 0.05), (1, 0.0)),
+                     [key(0, (255, 255, 255), 30), key(1, ARCANE_LILAC, 30)], 1.6, interval=0.05, radius=900,
+                     velocity=0, shape="sphere")]),
+        impact("arcane_time_stop_end", "Time Stop, ending",
+               "Time Stop ending: the ring collapses inward, then a flash and a shockwave as time rushes back, the "
+               "hanging motes scattering.",
+               1.6,
+               [floor_disc("arcane_clock_ring", 0, 0.45, (19.0, 0.5), fade(ARCANE_LILAC, 60, (255, 255, 255)),
+                           spin=-3.0, lift=18),
+                *clock_face(0, 0.45, fade(ARCANE_LILAC, 50, (255, 255, 255)), [], collapse_to=60),
+                *ground_ring(80, 36, 5, 0.45, 1.2, fade((240, 250, 255), 0, ARCANE_VIOLET), lift=26,
+                             to_radius=1300),
+                flash("glow", 0.4, 0.9, scales(1.0, 6.0), fade((255, 255, 255), 0, ARCANE_CYAN), lift=100),
+                plane(flash("ripple", 0.45, 1.3, scales(1.0, 24.0), fade((240, 250, 255), 20, ARCANE_VIOLET),
+                            lift=24)),
+                burst("soft_star", 50, 0.9, 1100, scales(0.08, 0.02), arcane_sparks, start=0.45, radius=200,
+                      lift=100),
+                burst("arcane_shard", 30, 0.9, 700, scales(0.26, 0.06), shard_colours, start=0.45, radius=80,
+                      roll=True, spin=8, lift=80)]),
+        aura("arcane_time_frozen", "Time Stop, a frozen monster",
+             "A monster frozen by Time Stop (until stopped): cold violet rime over it, glints catching the light, a "
+             "small clock ring locked under its feet.",
+             DURATION,
+             [flash("glow", 0, DURATION, scales(1.2), [key(0, (140, 120, 255), 175), key(1, (140, 120, 255), 175)]),
+              floor_disc("arcane_clock_ring", 0, DURATION, (1.6, 1.6), [key(0, ARCANE_LILAC, 80),
+                                                                       key(1, ARCANE_LILAC, 80)], spin=0.05, lift=-72),
+              burst("glint", 1, 0.8, 0, scales((0, 0.0), (0.5, 0.07), (1, 0.0)), [key(0, (255, 255, 255), 20)],
+                    radius=60, window=DURATION, interval=0.12, local=True)]),
+    ]
+
+
 PLASMA_ARC = [key(0, (235, 250, 255), 0), key(0.4, (120, 215, 255), 40), key(1, (90, 70, 240), 255)]
 
 
@@ -1555,7 +2069,7 @@ def build():
     effects = (fire_effects() + air_effects() + water_effects() + earth_effects() + body_effects() +
                mind_effects() + spirit_effects() + light_effects() + dark_effects() + tech_effects() +
                variant_effects() + spell_flights() + fire_impacts() + energy_impacts() + water_earth_impacts() +
-               spirit_impacts() + spell_impacts() + spell_auras() + world_effects())
+               spirit_impacts() + spell_impacts() + spell_auras() + arcane_school_effects() + world_effects())
     return effects
 
 

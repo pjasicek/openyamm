@@ -1,0 +1,29 @@
+# The Arcane monster debuffs in turn-based play (ArcaneSpellRules.h): they run down by each turn's game time, as every
+# other monster spell effect (turn_based/monster_effects_per_turn.yml). An Expert Silence of skill 4 (360 s) and a
+# Grandmaster Arcane Mark of skill 10 (600 s) on Lizardman Peasant 11, then ten turns: each loses 10 x 213 / 128 s.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_turn_based.yml --scenario-no-color
+id: arcane.standard_turn_based
+title: "Arcane Standard: Silence and Arcane Mark run down by each turn's game time in turn-based play"
+world: mm8
+mode: faithful
+tags: [arcane, spells, turn_based]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+  - set_pose: {map: out01.odm, x: 12296, y: 8216, z: 736, yaw_degrees: -78}
+  - damage_actor: {actor_index: 11, amount: 1}
+  - assert: {actor_visible: {actor_index: 11, hostile_to_party: true}}
+  - press_action: combat
+  # Room for a nearby monster that rolled initiative 1 to finish its action (3 s at most).
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, front_member: "0"}}
+  # The scenario casts spend no turn; the wait and the monsters' actions spend no game time.
+  - cast_spell: {member_index: 0, spell_id: 135, skill: 4, mastery: 2, actor_index: 11}
+  - cast_spell: {member_index: 0, spell_id: 136, skill: 10, mastery: 4, actor_index: 11}
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {actor_index: 11, actor_effect: arcane_silence, effect_min: 359.9, effect_max: 360.0}}
+  - assert: {turn_based: {actor_index: 11, actor_effect: arcane_mark, effect_min: 599.9, effect_max: 600.0}}
+  - turn_based_turns: {count: 10}
+  # 360 - 10 x 213 / 128 s and 600 - 10 x 213 / 128 s.
+  - assert: {turn_based: {actor_index: 11, actor_effect: arcane_silence, effect_min: 343.2, effect_max: 343.5}}
+  - assert: {turn_based: {actor_index: 11, actor_effect: arcane_mark, effect_min: 583.2, effect_max: 583.5}}

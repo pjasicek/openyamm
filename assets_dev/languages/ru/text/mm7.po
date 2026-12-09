@@ -8,12 +8,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:110
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:114
 msgid "The hatchling eats the food."
 msgstr "Птенец дракона съедает еду."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:75
+msgid "MMMerge Dragon Hatchling"
+msgstr "Дракончик (MMMerge)"
+
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:92
+#: assets_dev/worlds/mm7/events/Global_mm7_mmmerge.lua:96
 msgid "The hatchling is hungry, but you need five food to feed it."
 msgstr ""
 "Птенец дракона голоден, но, чтобы накормить его, нужно пять единиц еды."
@@ -1515,14 +1520,14 @@ msgid "Enter the Pit"
 msgstr "Войти в Бездну"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:17
+#: assets_dev/worlds/mm7/world.yml:21
 msgid ""
 "With the Oscillation Overthruster recovered, the Gate to the Ancients stands open. The war over the ancients' legacy is over, Harmondale stands proud among the kingdoms, and Antagarich looks to a brighter age."
 msgstr ""
 "Волновой Разрушитель возвращен, и Врата Древних открыты. Война за наследие Древних окончена, Хармондейл гордо стоит среди королевств, а Антагрич смотрит навстречу светлому веку."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm7/world.yml:22
+#: assets_dev/worlds/mm7/world.yml:26
 msgid ""
 "With the Oscillation Overthruster recovered, the Heavenly Forge burns again in the depths of the Pit, and its ancient weapons answer to the Dark and to the lords of Harmondale who served it. Antagarich will not forget the new power rising in its midst."
 msgstr ""

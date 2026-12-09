@@ -6,6 +6,7 @@
 #include "game/ui/GameplayHudCommon.h"
 
 #include "game/app/GameSession.h"
+#include "game/ui/MinimapClusterLayout.h"
 #include "game/ui/SoloHudLayout.h"
 #include "game/audio/SoundIds.h"
 #include "game/debug/GameplayDebugTrace.h"
@@ -48,9 +49,6 @@ namespace OpenYAMM::Game
 namespace
 {
 constexpr uint32_t MinimapFactRefreshMilliseconds = 100;
-// A solo HUD's top bar sits in the top-right corner: what stood under the top right (the minimap and its clock, its
-// tabs, the follower panel, MM9's hireling rail) moves this many layout units down, the minimap's rim just under the bar.
-constexpr float SoloTopRightDrop = 16.0f;
 constexpr int GameplayMinimapMinZoomStep = 0;
 constexpr int GameplayMinimapDefaultZoomStep = 1;
 constexpr int GameplayMinimapMaxZoomStep = 2;
@@ -791,8 +789,10 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
         // A tap outside an open buff popup dismisses it, rather than beginning camera or movement input.
         controls.push_back({GameplayTouchRole::Hud, 0, 0, static_cast<float>(width), static_cast<float>(height)});
     }
+    // (Off a solo run the top bar's commands are studs round the minimap, partly outside its frame.)
     for (const char *pId : {"OutdoorTopBar", "ObsidianHeroBuffPanel", "ObsidianSkullBuffPanel",
-        "OutdoorMinimapFrame", "OutdoorFollowerToggle", "OutdoorGameplayBasebar",
+        "OutdoorButtonBooks", "OutdoorButtonQuickReference", "OutdoorButtonStatistics", "OutdoorButtonRest",
+        "OutdoorButtonOptions", "OutdoorMinimapFrame", "OutdoorFollowerToggle", "OutdoorGameplayBasebar",
         "OutdoorMobileSystemPanel", "OutdoorMobileActionPanel", "OutdoorMobileButtonQuickCast"})
     {
         append(pId);
@@ -3192,6 +3192,13 @@ bool GameplayScreenRuntime::toggleTurnBasedMode()
         return false;
     }
 
+    // Nor while a Time Stop holds: the stop ended turn-based combat and keeps it off (ArcaneSpellRules.h).
+    if (!wasTurnBasedActive && worldRuntime() != nullptr && worldRuntime()->timeStopSeconds().first > 0.0f)
+    {
+        setStatusBarEvent(Engine::tr("Not while time stands still"));
+        return false;
+    }
+
     std::vector<float> attackRecoverySeconds;
 
     if (!wasTurnBasedActive)
@@ -3817,6 +3824,7 @@ void GameplayScreenRuntime::updateVoiceLines(float deltaSeconds, bool hold)
             line.seconds = pending.seconds > 0.0f ? pending.seconds : statusTextReadingSeconds(line.text);
             line.delaySeconds = pending.delaySeconds;
             line.follows = pending.follows;
+            line.dropWhenBusy = pending.dropWhenBusy;
             line.mapName = pending.delaySeconds > 0.0f ? pEvents->mapFileName : std::string();
             m_voiceLines.push(line);
         }
@@ -3857,6 +3865,12 @@ void GameplayScreenRuntime::updateVoiceLines(float deltaSeconds, bool hold)
 
             pEvents->startedVoiceLines.push_back(std::move(started));
         });
+
+    // evt.VoiceQueueBusy reads the queue's state from here (the queue takes an event's lines after it ends).
+    if (pEvents != nullptr)
+    {
+        pEvents->voiceQueueBusy = m_voiceLines.busy();
+    }
 }
 
 bool GameplayScreenRuntime::tryCastSpellFromMember(
@@ -4404,8 +4418,8 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
     const size_t count = pParty != nullptr ? std::clamp(pParty->members().size(), size_t{1}, size_t{5}) : 5;
     const bool solo = soloHud();
     // A solo run (the user's left-bar layout, devdocs/solo_action/HUD.md): the unit frame in the top-left corner, the
-    // action bar a column under it, the top bar in the top-right corner with the minimap under it, MAW's channel in
-    // the unit frame's bottom band. The party frame is not drawn; its rect stays a one-member frame at the bottom
+    // action bar a column under it, the minimap cluster top right as in a party game, MAW's channel in the unit
+    // frame's bottom band. The party frame is not drawn; its rect stays a one-member frame at the bottom
     // centre for what still measures from it (the potion popups' scale, the breath meter, an MM9 talk).
     if (solo && layoutId == "MapProgressChannel")
     {
@@ -4447,27 +4461,6 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
         }
         return rect;
     }
-    // The minimap's clock: a small plate on the circle's lower rim between the zoom buttons, as WoW shows its time.
-    if (solo && (layoutId == "ObsidianMinimapClockPlate" || layoutId == "ObsidianMinimapClock"))
-    {
-        if (const std::optional<ResolvedHudLayoutElement> frame =
-                resolveHudLayoutElement("OutdoorMinimapFrame", screenWidth, screenHeight, 0, 0))
-        {
-            // The plate draws with the label (GameplayUiRenderer), over the minimap; its own layout pass gets nothing.
-            const float clockScale = layoutId == "ObsidianMinimapClock" ? 0.62f : 0.0f;
-            rect->width = 40 * frame->scale;
-            rect->height = 11 * frame->scale;
-            rect->x = frame->x + (62.72f - 20) * frame->scale;
-            rect->y = frame->y + 105.5f * frame->scale;
-            rect->scale = frame->scale * clockScale;
-            if (clockScale == 0.0f)
-            {
-                rect->width = 0;
-                rect->height = 0;
-            }
-            return rect;
-        }
-    }
     // The map progress channel spans the frame as the frame does.
     if ((!solo && (layoutId.starts_with("ObsidianPc") || layoutId == "MapProgressChannel"))
         || layoutId == "OutdoorGameplayBasebar")
@@ -4484,87 +4477,37 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
             }
         }
     }
-    if (layoutId == "ObsidianHeroBuffPanel" || layoutId == "ObsidianSkullBuffPanel")
+    // The top bar and the clock plate round the minimap; off a solo run the buff panels and movement indicators too.
+    if (const std::optional<ResolvedHudLayoutElement> placed = minimapClusterRect(layoutId, screenWidth, screenHeight))
     {
-        const std::optional<ResolvedHudLayoutElement> bar =
-            uiRuntime().resolveHudLayoutElement("OutdoorTopBar", screenWidth, screenHeight, 0, 0);
-        if (bar)
-        {
-            rect->x = bar->x + 3 * bar->scale;
-            rect->y = bar->y + bar->height + 6 * bar->scale;
-            if (layoutId == "ObsidianSkullBuffPanel")
-            {
-                rect->x += rect->width + 7 * rect->scale;
-            }
-        }
+        return placed;
     }
-    if (layoutId == "OutdoorFlyBuffIcon" || layoutId == "OutdoorLevitateBuffIcon"
+    // A solo run's movement indicators line up right of the unit frame's box, without gaps.
+    if (solo && (layoutId == "OutdoorFlyBuffIcon" || layoutId == "OutdoorLevitateBuffIcon"
         || layoutId == "OutdoorWaterWalkBuffIcon" || layoutId == "OutdoorFleetFootBuffIcon"
-        || layoutId == "OutdoorLavaWalkBuffIcon")
+        || layoutId == "OutdoorLavaWalkBuffIcon"))
     {
-        std::optional<ResolvedHudLayoutElement> skull =
-            resolveHudLayoutElement("ObsidianSkullBuffPanel", screenWidth, screenHeight, 0, 0);
-        // A solo run has no skull panel: the indicators line up right of the unit frame's box.
-        if (solo)
+        const std::optional<ResolvedHudLayoutElement> frame =
+            resolveHudLayoutElement("SoloUnitFrame", screenWidth, screenHeight, 0, 0);
+        const Party *pParty = partyReadOnly();
+        if (frame && pParty != nullptr)
         {
-            if (const std::optional<ResolvedHudLayoutElement> frame =
-                    resolveHudLayoutElement("SoloUnitFrame", screenWidth, screenHeight, 0, 0))
+            const SoloUnitFrameLayout layout = soloUnitFrameLayout();
+            rect->x = frame->x + (layout.box.x + layout.box.width + 7) * frame->scale;
+            rect->y = frame->y + layout.box.y * frame->scale + (layout.box.height * frame->scale - rect->height) * 0.5f;
+            size_t slot = 0;
+            for (const GameplayMovementIndicator &indicator : gameplayMovementIndicators(*pParty))
             {
-                const SoloUnitFrameLayout layout = soloUnitFrameLayout();
-                skull = ResolvedHudLayoutElement{frame->x + (layout.box.x + layout.box.width) * frame->scale,
-                    frame->y + layout.box.y * frame->scale, 0, layout.box.height * frame->scale, frame->scale};
-            }
-        }
-        if (skull)
-        {
-            rect->x = skull->x + skull->width + 7 * skull->scale;
-            rect->y = skull->y + (skull->height - rect->height) * 0.5f;
-
-            // The shown indicators line up beside the skull without gaps (gameplayMovementIndicators).
-            if (const Party *pParty = partyReadOnly())
-            {
-                size_t slot = 0;
-
-                for (const GameplayMovementIndicator &indicator : gameplayMovementIndicators(*pParty))
+                if (layoutId == indicator.pLayoutId)
                 {
-                    if (layoutId == indicator.pLayoutId)
-                    {
-                        break;
-                    }
-
-                    ++slot;
+                    break;
                 }
-
-                rect->x += float(slot) * (rect->width + 4 * rect->scale);
+                ++slot;
             }
+            rect->x += float(slot) * (rect->width + 4 * rect->scale);
         }
     }
     const HudLayoutElement *pElement = findHudLayoutElement(layoutId);
-    if (solo)
-    {
-        // The solo HUD moves the top bar (and what is in it) to the top-right corner, and everything under the top
-        // right (the minimap, its tabs, the follower panel, MM9's hireling rail) down below it.
-        for (const HudLayoutElement *pOwner = pElement; pOwner != nullptr;
-             pOwner = pOwner->parentId.empty() ? nullptr : findHudLayoutElement(pOwner->parentId))
-        {
-            if (pOwner->id == "OutdoorTopBar")
-            {
-                if (const std::optional<ResolvedHudLayoutElement> bar =
-                        uiRuntime().resolveHudLayoutElement("OutdoorTopBar", screenWidth, screenHeight, 0, 0))
-                {
-                    rect->x += float(screenWidth) - bar->width - 2 * bar->x;
-                }
-                break;
-            }
-            if (pOwner->id == "OutdoorMinimapFrame" || pOwner->id == "OutdoorFollowerToggle"
-                || pOwner->id == "Mm9FormationButton" || pOwner->id == "CombatLogToggle"
-                || pOwner->id == "OutdoorFollowerPanel" || pOwner->id == "Mm9HirelingRail")
-            {
-                rect->y += SoloTopRightDrop * rect->scale;
-                break;
-            }
-        }
-    }
     while (pElement != nullptr)
     {
         // The tabs under the minimap and their icons line up from the right edge without gaps.
@@ -4632,6 +4575,94 @@ std::optional<float> GameplayScreenRuntime::minimapTabShift(
     const float pitch = edge->width + 2 * edge->scale;
     const float x = edge->x - float(slot) * pitch + (edge->width - own->width) * 0.5f;
     return x - own->x;
+}
+
+std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRuntime::minimapClusterRect(
+    const std::string &layoutId,
+    int screenWidth,
+    int screenHeight) const
+{
+    // The five commands' buttons and icons, in their studs' order.
+    static constexpr std::array<std::pair<std::string_view, std::string_view>, MinimapCluster::CommandCount> Commands =
+        {{{"OutdoorButtonBooks", "ObsidianCommandIconBooks"},
+            {"OutdoorButtonQuickReference", "ObsidianCommandIconQuickReference"},
+            {"OutdoorButtonStatistics", "ObsidianCommandIconStatistics"},
+            {"OutdoorButtonRest", "ObsidianCommandIconRest"},
+            {"OutdoorButtonOptions", "ObsidianCommandIconOptions"}}};
+    std::optional<MinimapCluster::Rect> placed;
+    for (size_t i = 0; i < Commands.size() && !placed; ++i)
+    {
+        if (layoutId == Commands[i].first)
+        {
+            placed = MinimapCluster::commandStud(i);
+        }
+        else if (layoutId == Commands[i].second)
+        {
+            placed = MinimapCluster::commandIcon(i);
+        }
+    }
+    const bool movementIndicator = layoutId == "OutdoorFlyBuffIcon" || layoutId == "OutdoorLevitateBuffIcon"
+        || layoutId == "OutdoorWaterWalkBuffIcon" || layoutId == "OutdoorFleetFootBuffIcon"
+        || layoutId == "OutdoorLavaWalkBuffIcon";
+    // A solo run shows party buffs in its unit frame's rows and its movement indicators beside the frame.
+    const bool solo = soloHud();
+    if (!placed && !solo && layoutId == "ObsidianSkullBuffPanel")
+    {
+        placed = MinimapCluster::skullMedallion();
+    }
+    if (!placed && !solo && layoutId == "ObsidianHeroBuffPanel")
+    {
+        placed = MinimapCluster::heroMedallion();
+    }
+    if (!placed && layoutId == "ObsidianMinimapClockPlate")
+    {
+        placed = MinimapCluster::ledger();
+    }
+    const bool clock = layoutId == "ObsidianMinimapClock";
+    if (!placed && clock)
+    {
+        placed = MinimapCluster::timeSegment();
+    }
+    if (!placed && !solo && movementIndicator)
+    {
+        // The shown indicators line up leftward from the plate without gaps (gameplayMovementIndicators).
+        size_t slot = 0;
+        if (const Party *pParty = partyReadOnly())
+        {
+            for (const GameplayMovementIndicator &indicator : gameplayMovementIndicators(*pParty))
+            {
+                if (layoutId == indicator.pLayoutId)
+                {
+                    break;
+                }
+                ++slot;
+            }
+        }
+        placed = MinimapCluster::movementIndicator(slot);
+    }
+    // The rest of the top bar (its plate, gold and food) is the plate's: the cluster draws gold and food on it.
+    for (const HudLayoutElement *pOwner = placed ? nullptr : findHudLayoutElement(layoutId); pOwner != nullptr;
+         pOwner = pOwner->parentId.empty() ? nullptr : findHudLayoutElement(pOwner->parentId))
+    {
+        if (pOwner->id == "OutdoorTopBar")
+        {
+            placed = MinimapCluster::ledger();
+            break;
+        }
+    }
+    if (!placed)
+    {
+        return std::nullopt;
+    }
+    const std::optional<ResolvedHudLayoutElement> frame =
+        resolveHudLayoutElement("OutdoorMinimapFrame", screenWidth, screenHeight, 0, 0);
+    if (!frame)
+    {
+        return std::nullopt;
+    }
+    return ResolvedHudLayoutElement{frame->x + placed->x * frame->scale, frame->y + placed->y * frame->scale,
+        placed->width * frame->scale, placed->height * frame->scale,
+        frame->scale * (clock ? MinimapCluster::LedgerTimeTextScale : 1.0f)};
 }
 
 std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRuntime::resolvePartyPortraitRect(
@@ -5166,6 +5197,11 @@ std::vector<GameplayKnownMapEntrance> GameplayScreenRuntime::knownMapEntrances()
 
     return gameplayKnownMapEntrances(m_session.data().mapEntranceTable(), currentMapFileName(), minimapState,
         pWorldRuntime->journalMapFullyRevealedCells());
+}
+
+const std::vector<QuestMarkerDoor> &GameplayScreenRuntime::questMarkerDoors() const
+{
+    return m_session.questMarkerDoors();
 }
 
 bool GameplayScreenRuntime::tryGetGameplayMinimapState(GameplayMinimapState &state) const

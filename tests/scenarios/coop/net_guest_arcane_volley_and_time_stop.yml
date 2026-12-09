@@ -1,0 +1,59 @@
+id: coop.net_guest_arcane_volley_and_time_stop
+title: "Co-op - a guest's Arcane Missiles fly from the host's game; a guest's Time Stop freezes the monsters in both games"
+world: mm8
+mode: faithful
+tags: [coop, arcane, spells]
+steps:
+  - note:
+      text: >-
+        Arcane phase 2B (devdocs/plans/ARCANE_IMPLEMENTATION.md). A guest's volley is fired by the host's game,
+        missile by missile, under the guest's player id (PlayerCommands::queueMissileVolley): the guest Lich's
+        Grandmaster volley of skill 4 at Regnan Pirate Warrior (189 HP) strikes it seven times. (The host casts with
+        the guest's character as it knows it, so the skill is the party's own, not set by the step.) The Lich's Time
+        Stop (3 + 4 x 0.2 = 3.8 s) freezes the monster in the host's game and, replicated per actor, in the guest's
+        copy; a second stop is refused in either game while it lasts (the guest's own try already reads its copy).
+  - new_game_flow:
+      start_map: out01.odm
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Lich, level: 30, skills: [{name: ArcaneMagic, level: 4, mastery: 4}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "actor spawn 11 1 3656 7950 545"}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 4, actor_index: last, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 4}
+  - assert: {homing_ends: {hit: actor, min_count: 7, max_count: 7}}
+  - assert: {actor_count: {monster_id: 11, hurt: true, min: 1, max: 1}}
+  - assert: {actor_count: {monster_id: 11, hurt: true, min: 1, max: 1}}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 4, mastery: 4, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_min: 3.0, effect_max: 3.8}}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_min: 2.5, effect_max: 3.8}}
+    game: guest
+  - cast_spell:
+      {member_index: 0, spell_id: 143, skill: 4, mastery: 4, expect: refused, expect_status: failed,
+       expect_status_text: "Time already stands still"}
+  - cast_spell:
+      {member_index: 0, spell_id: 143, skill: 4, mastery: 4, expect: refused, expect_status: failed,
+       expect_status_text: "Time already stands still"}
+    game: guest
+  - advance_runtime: {seconds: 5.5}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_max: 0.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_max: 0.0}}
+    game: guest
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest

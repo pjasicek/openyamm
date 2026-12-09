@@ -1,0 +1,9 @@
+A steady humming channel of magical energy held in the hands: a pulsing warbling electric drone with a phasey shimmer and soft crackles, continuous and even. No music, no voice.
+
+kind: sfx
+duration: 4.0
+loop: true
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

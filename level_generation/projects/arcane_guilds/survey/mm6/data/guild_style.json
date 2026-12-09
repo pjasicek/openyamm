@@ -1,0 +1,733 @@
+{
+ "oute3": {
+  "guilds": [
+   {
+    "map": "oute3",
+    "event": 21,
+    "house": 1214,
+    "house_name": "Initiate Guild of the Elements",
+    "house_type": "Elemental Guild",
+    "bmodel": 48,
+    "bmodel_name": "MagicGS",
+    "bounds_min": {
+     "x": -5768,
+     "y": -1432,
+     "z": 672
+    },
+    "bounds_max": {
+     "x": -5000,
+     "y": -664,
+     "z": 1312
+    },
+    "footprint": [
+     768,
+     768
+    ],
+    "height": 640,
+    "ground_z_at_centre": 672,
+    "face_count": 58,
+    "vertex_count": 80,
+    "door_faces": [
+     0
+    ],
+    "door_centres": [
+     [
+      -5384,
+      -1176,
+      800
+     ]
+    ],
+    "door_normals": [
+     [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "door": {
+      "THLgDr": 1
+     },
+     "wall": {
+      "THle": 11,
+      "Thre": 11,
+      "mystryA": 4,
+      "THctr": 3,
+      "Pxshings": 2,
+      "THUniq2": 2,
+      "THctrW2": 2
+     },
+     "roof": {
+      "Pxshings": 14,
+      "mystryA": 4
+     },
+     "underside": {
+      "mystryA": 4
+     }
+    }
+   },
+   {
+    "map": "oute3",
+    "event": 25,
+    "house": 189,
+    "house_name": "Initiate Guild of the Self",
+    "house_type": "Self Guild",
+    "bmodel": 83,
+    "bmodel_name": "SmKeepFrnt",
+    "bounds_min": {
+     "x": -14752,
+     "y": -1384,
+     "z": 576
+    },
+    "bounds_max": {
+     "x": -13152,
+     "y": -584,
+     "z": 1088
+    },
+    "footprint": [
+     1600,
+     800
+    ],
+    "height": 512,
+    "ground_z_at_centre": 576,
+    "face_count": 54,
+    "vertex_count": 93,
+    "door_faces": [
+     31
+    ],
+    "door_centres": [
+     [
+      -13952,
+      -584,
+      702
+     ]
+    ],
+    "door_normals": [
+     [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "wall": {
+      "RHCTR": 23,
+      "RHCTRW": 8,
+      "Cedsqrdk": 8,
+      "RHLE": 4,
+      "RHDR1": 1
+     },
+     "roof": {
+      "Cedsqrdk": 3,
+      "BemHwal1": 1
+     },
+     "underside": {
+      "Cedsqrdk": 4,
+      "t1c2": 1
+     },
+     "door": {
+      "RHDR2": 1
+     }
+    }
+   }
+  ],
+  "map_textures_top": {
+   "RblBW": 410,
+   "TewS": 376,
+   "Cbeam5": 143,
+   "Pxshings": 107,
+   "ns8s06": 107,
+   "PXSTRRE": 76,
+   "PXSTRLE": 75,
+   "CR64": 70,
+   "TAV128WL": 67,
+   "PbTrM": 60,
+   "Tewd": 57,
+   "CedVWal1": 57,
+   "PxstrwB": 54,
+   "PXSTRST": 49,
+   "RHCTR": 49,
+   "TRIM": 42,
+   "BemHwal": 41,
+   "mystryA": 41,
+   "BemHwal1": 39,
+   "BemTilA": 39,
+   "ns8s11": 33,
+   "ns8s01": 32,
+   "plruf01": 30,
+   "T1wl5LEa": 29,
+   "CbRdbrck": 29,
+   "BemStrT1": 29,
+   "T1wl5REa": 28,
+   "RHCTRW": 28,
+   "THctr": 27,
+   "TAVRF": 27,
+   "cbMxbrck": 25,
+   "THle": 25,
+   "Thre": 25,
+   "WOOD012": 25,
+   "TewlS": 24,
+   "BemOB2b": 24,
+   "ns8s09": 24,
+   "TAVWCTR": 23,
+   "ns8s10": 23,
+   "TAVLE": 22,
+   "TewRS": 21,
+   "TAVRE": 21,
+   "BemV32a": 20,
+   "ns8s03": 19,
+   "RblMt": 18,
+   "BemSV32a": 18,
+   "ns8s02": 18,
+   "t1c2": 17,
+   "BemV": 16,
+   "PXSTRDR": 16,
+   "CrDFlr3": 16,
+   "ns8s04": 16,
+   "CRSIDE": 15,
+   "Cedsqrdk": 15,
+   "TewSW": 13,
+   "T1wl5LEc": 12,
+   "T1wl4W": 12,
+   "THctrW2": 12,
+   "BdkSV16a": 12,
+   "BemVwal1": 12
+  },
+  "bmodel_count": null
+ },
+ "outc2": {
+  "guilds": [
+   {
+    "map": "outc2",
+    "event": 30,
+    "house": 133,
+    "house_name": "Adept Guild of Fire",
+    "house_type": "Fire Guild",
+    "bmodel": 3,
+    "bmodel_name": "guild_fireW",
+    "bounds_min": {
+     "x": 536,
+     "y": 4144,
+     "z": 160
+    },
+    "bounds_max": {
+     "x": 1432,
+     "y": 5040,
+     "z": 640
+    },
+    "footprint": [
+     896,
+     896
+    ],
+    "height": 480,
+    "ground_z_at_centre": 160,
+    "face_count": 61,
+    "vertex_count": 69,
+    "door_faces": [
+     28
+    ],
+    "door_centres": [
+     [
+      792,
+      4592,
+      320
+     ]
+    ],
+    "door_normals": [
+     [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "wall": {
+      "TRIM": 14,
+      "gset05": 8,
+      "STRLE": 4,
+      "STRRE": 4,
+      "STRWIN1": 3,
+      "ELEMFIRE": 2
+     },
+     "roof": {
+      "Roof": 12,
+      "STRCTR": 4
+     },
+     "door": {
+      "STRDR2": 1
+     },
+     "floor/step": {
+      "gset07": 8,
+      "TRIM": 1
+     }
+    }
+   },
+   {
+    "map": "outc2",
+    "event": 32,
+    "house": 139,
+    "house_name": "Adept Guild of Air",
+    "house_type": "Air Guild",
+    "bmodel": 14,
+    "bmodel_name": "guild_airE",
+    "bounds_min": {
+     "x": -1328,
+     "y": 4720,
+     "z": 224
+    },
+    "bounds_max": {
+     "x": -560,
+     "y": 5744,
+     "z": 640
+    },
+    "footprint": [
+     768,
+     1024
+    ],
+    "height": 416,
+    "ground_z_at_centre": 224,
+    "face_count": 63,
+    "vertex_count": 86,
+    "door_faces": [
+     8
+    ],
+    "door_centres": [
+     [
+      -944,
+      5232,
+      384
+     ]
+    ],
+    "door_normals": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "wall": {
+      "BemStarA": 9,
+      "BemOb1": 8,
+      "GBEND": 4,
+      "GBRTW": 3,
+      "GBCNT": 3,
+      "GBLFTW": 3,
+      "BdkSH32b": 3,
+      "ELEMAIR": 2,
+      "BdkSV16b": 1
+     },
+     "roof": {
+      "BemOb1": 8,
+      "Roof": 4
+     },
+     "floor/step": {
+      "glass11": 10,
+      "CedHWal": 2,
+      "BdkSV16b": 1
+     },
+     "door": {
+      "GBDOR": 1
+     },
+     "underside": {
+      "CedHWal": 1
+     }
+    }
+   },
+   {
+    "map": "outc2",
+    "event": 34,
+    "house": 145,
+    "house_name": "Adept Guild of Water",
+    "house_type": "Water Guild",
+    "bmodel": 4,
+    "bmodel_name": "guildwaterW",
+    "bounds_min": {
+     "x": 2768,
+     "y": 1152,
+     "z": 0
+    },
+    "bounds_max": {
+     "x": 3920,
+     "y": 2432,
+     "z": 448
+    },
+    "footprint": [
+     1152,
+     1280
+    ],
+    "height": 448,
+    "ground_z_at_centre": 0,
+    "face_count": 62,
+    "vertex_count": 88,
+    "door_faces": [
+     6
+    ],
+    "door_centres": [
+     [
+      3280,
+      1792,
+      128
+     ]
+    ],
+    "door_normals": [
+     [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "floor/step": {
+      "STRCTR": 10,
+      "6wtrtyl": 4
+     },
+     "wall": {
+      "STRCTR": 20,
+      "GBCNT": 7,
+      "GBRT": 4,
+      "GBLFT": 4,
+      "GBLFTW": 1,
+      "GBRTW": 1
+     },
+     "roof": {
+      "ROOF1": 8
+     },
+     "door": {
+      "GBDOR": 1
+     },
+     "underside": {
+      "STRCTR": 2
+     }
+    }
+   },
+   {
+    "map": "outc2",
+    "event": 36,
+    "house": 151,
+    "house_name": "Adept Guild of Earth",
+    "house_type": "Earth Guild",
+    "bmodel": 23,
+    "bmodel_name": "Guild_earthS",
+    "bounds_min": {
+     "x": 2128,
+     "y": 7520,
+     "z": 256
+    },
+    "bounds_max": {
+     "x": 3088,
+     "y": 8288,
+     "z": 736
+    },
+    "footprint": [
+     960,
+     768
+    ],
+    "height": 480,
+    "ground_z_at_centre": 256,
+    "face_count": 53,
+    "vertex_count": 73,
+    "door_faces": [
+     6
+    ],
+    "door_centres": [
+     [
+      2896,
+      7904,
+      416
+     ]
+    ],
+    "door_normals": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "wall": {
+      "BemVwal1": 14,
+      "TAV128WL": 7,
+      "BemStarA": 5,
+      "gset05": 4,
+      "BdkSV16a": 2,
+      "ELEMERTH": 2
+     },
+     "roof": {
+      "ROOF1": 8,
+      "BCSRF": 4
+     },
+     "door": {
+      "TAVLGDR": 1
+     },
+     "floor/step": {
+      "BemBlLg": 4,
+      "BdkSV16a": 1,
+      "TAV128WL": 1
+     }
+    }
+   },
+   {
+    "map": "outc2",
+    "event": 38,
+    "house": 157,
+    "house_name": "Adept Guild of Spirit",
+    "house_type": "Spirit Guild",
+    "bmodel": 20,
+    "bmodel_name": "clericcomboN",
+    "bounds_min": {
+     "x": -2424,
+     "y": 10680,
+     "z": 320
+    },
+    "bounds_max": {
+     "x": -1144,
+     "y": 11704,
+     "z": 832
+    },
+    "footprint": [
+     1280,
+     1024
+    ],
+    "height": 512,
+    "ground_z_at_centre": 320,
+    "face_count": 49,
+    "vertex_count": 77,
+    "door_faces": [
+     22
+    ],
+    "door_centres": [
+     [
+      -1784,
+      11448,
+      448
+     ]
+    ],
+    "door_normals": [
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "roof": {
+      "ROOF1": 12
+     },
+     "wall": {
+      "STRRE": 11,
+      "STRLE": 11,
+      "STRWIN1": 4,
+      "STRCTR": 3,
+      "STRLEW": 2,
+      "STRCTCLM": 2,
+      "STRREW": 2
+     },
+     "door": {
+      "STRDR2": 1
+     },
+     "underside": {
+      "ROOF1": 1
+     }
+    }
+   },
+   {
+    "map": "outc2",
+    "event": 40,
+    "house": 163,
+    "house_name": "Adept Guild of Mind",
+    "house_type": "Mind Guild",
+    "bmodel": 73,
+    "bmodel_name": "Element",
+    "bounds_min": {
+     "x": 3520,
+     "y": 16120,
+     "z": 256
+    },
+    "bounds_max": {
+     "x": 4288,
+     "y": 16888,
+     "z": 704
+    },
+    "footprint": [
+     768,
+     768
+    ],
+    "height": 448,
+    "ground_z_at_centre": 256,
+    "face_count": 57,
+    "vertex_count": 78,
+    "door_faces": [
+     39
+    ],
+    "door_centres": [
+     [
+      3648,
+      16504,
+      416
+     ]
+    ],
+    "door_normals": [
+     [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "underside": {
+      "CedVWal2": 1
+     },
+     "wall": {
+      "GBRT": 8,
+      "BemStarA": 8,
+      "GBLFT": 8,
+      "GBWIN": 4,
+      "Cedsqrdk": 3,
+      "TRIM": 3,
+      "ELEMERTH": 1,
+      "GBCNT": 1
+     },
+     "roof": {
+      "Roof": 12,
+      "Cedsqrdk": 1
+     },
+     "floor/step": {
+      "CedVWal1": 6
+     },
+     "door": {
+      "GBSMDR": 1
+     }
+    }
+   },
+   {
+    "map": "outc2",
+    "event": 42,
+    "house": 169,
+    "house_name": "Adept Guild of Body",
+    "house_type": "Body Guild",
+    "bmodel": 43,
+    "bmodel_name": "Guild_bodyN",
+    "bounds_min": {
+     "x": 2232,
+     "y": 5368,
+     "z": 256
+    },
+    "bounds_max": {
+     "x": 3512,
+     "y": 6648,
+     "z": 656
+    },
+    "footprint": [
+     1280,
+     1280
+    ],
+    "height": 400,
+    "ground_z_at_centre": 256,
+    "face_count": 62,
+    "vertex_count": 87,
+    "door_faces": [
+     42
+    ],
+    "door_centres": [
+     [
+      2872,
+      6264,
+      400
+     ]
+    ],
+    "door_normals": [
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "textures_by_role": {
+     "roof": {
+      "Roof": 12,
+      "BCSRF": 2
+     },
+     "wall": {
+      "BemStarA": 12,
+      "GBRT": 8,
+      "GBCNT": 8,
+      "GBLFTW": 7,
+      "GBLFT": 3,
+      "GBRTW": 2,
+      "GBEND": 2
+     },
+     "floor/step": {
+      "BemBlLg": 5
+     },
+     "door": {
+      "GBDOR": 1
+     }
+    }
+   }
+  ],
+  "map_textures_top": {
+   "BemV": 325,
+   "pbRoof": 292,
+   "BemTilA": 226,
+   "ns8s06": 214,
+   "Pbrle": 207,
+   "TAV128WL": 193,
+   "Gset04": 189,
+   "GBCNT": 183,
+   "Pbrre": 179,
+   "Pbrst": 162,
+   "Gset02": 137,
+   "GBRT": 133,
+   "GBLFT": 133,
+   "cbMxbrck": 123,
+   "STRCTR": 123,
+   "Pbrwn": 115,
+   "ROOF1": 115,
+   "BdkSV32c": 107,
+   "STRROOF1": 87,
+   "WOOD013": 84,
+   "Pxshings": 83,
+   "TAVWCTR": 81,
+   "CsBr128": 79,
+   "PbrreW": 71,
+   "Roof": 68,
+   "ns8s11": 66,
+   "ns8s01": 64,
+   "STRLE": 63,
+   "STRRE": 63,
+   "TAVRE": 59,
+   "TAVLE": 57,
+   "BemStarA": 55,
+   "STRWIN1": 54,
+   "PBwal": 49,
+   "GBWIN": 49,
+   "t1lava": 48,
+   "ns8s09": 48,
+   "CbRdbrck": 47,
+   "ns8s10": 46,
+   "BCSRF": 41,
+   "BemV32a": 40,
+   "ns8s03": 38,
+   "CedHWal": 37,
+   "BemSV16c": 36,
+   "sign11": 36,
+   "ns8s02": 36,
+   "TRIM": 34,
+   "GBEND": 32,
+   "PbTrM": 32,
+   "BemVwal1": 32,
+   "ns8s04": 32,
+   "BemOB2b": 31,
+   "PbrleW": 30,
+   "CedVWal1": 30,
+   "D2ceil1": 30,
+   "BemStrT1": 29,
+   "CedVWal2": 28,
+   "6voltyl": 28,
+   "BemHwal": 25,
+   "TAVRF": 25
+  },
+  "bmodel_count": null
+ }
+}

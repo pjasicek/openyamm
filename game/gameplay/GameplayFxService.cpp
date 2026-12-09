@@ -4,6 +4,8 @@
 #include "game/audio/GameAudioSystem.h"
 #include "game/fx/WorldFxSystem.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
+#include "game/party/Party.h"
+#include "game/ui/GameplayUiSkin.h"
 
 #include "engine/AssetFileSystem.h"
 #include "engine/models/ModelAnimation.h"
@@ -11,6 +13,8 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <string>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
@@ -18,6 +22,19 @@ namespace
 {
 constexpr float Pi = 3.14159265358979323846f;
 constexpr float NormalEpsilonSquared = 1.0e-8f;
+// Time Stop's sounds (assets_dev/engine/data_tables/sounds.txt, the Arcane school's rows).
+constexpr uint32_t TimeStopLoopSoundId = 47016;
+constexpr uint32_t TimeStopTickSoundId = 47017;
+constexpr uint32_t TimeStopFinalTickSoundId = 47018;
+constexpr uint32_t TimeStopEndSoundId = 47019;
+constexpr uint32_t ArcaneMissilesChannelSoundId = 47022;
+// The last seconds that tick with the final tick.
+constexpr int TimeStopFinalTickSeconds = 3;
+// Its pictures (assets_dev/engine/icons_x2): the dial and its hand on the HUD, the great clock sigil of the creation
+// (drawn by the world's screen pass).
+constexpr char TimeStopDialTexture[] = "hud_time_stop_dial";
+constexpr char TimeStopHandTexture[] = "hud_time_stop_hand";
+constexpr char TimeStopSigilTexture[] = "time_stop_sigil";
 
 uint32_t withAlpha(uint32_t colorAbgr, uint8_t alpha)
 {
@@ -66,6 +83,17 @@ GameplayFxService::GameplayFxService(GameSession &session)
 
 void GameplayFxService::clear()
 {
+    if (m_timeStopLoopInstance != 0)
+    {
+        if (GameAudioSystem *pAudioSystem = m_session.gameplayScreenRuntime().audioSystem())
+        {
+            pAudioSystem->stopSoundInstance(m_timeStopLoopInstance);
+        }
+    }
+
+    m_timeStopScreen.clear();
+    m_timeStopLoopInstance = 0;
+    m_timeStopTickedSecond = 0;
     m_gameplayScreenOverlayState = {};
     m_activeProjectilePresentationStates.clear();
     m_activeProjectileImpactPresentationStates.clear();
@@ -200,6 +228,9 @@ void GameplayFxService::triggerGameplayScreenOverlay(
 
 void GameplayFxService::advanceGameplayScreenOverlay(float deltaSeconds)
 {
+    updateTimeStopPresentation(deltaSeconds);
+    updateChannelSound();
+
     if (m_gameplayScreenOverlayState.remainingSeconds <= 0.0f)
     {
         return;
@@ -209,11 +240,179 @@ void GameplayFxService::advanceGameplayScreenOverlay(float deltaSeconds)
         std::max(0.0f, m_gameplayScreenOverlayState.remainingSeconds - std::max(deltaSeconds, 0.0f));
 }
 
+void GameplayFxService::updateChannelSound()
+{
+    const Party *pParty = m_session.gameplayScreenRuntime().partyReadOnly();
+    const Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
+    const bool channelling = pMember != nullptr && pMember->channelledSpellId != 0;
+    GameAudioSystem *pAudioSystem = m_session.gameplayScreenRuntime().audioSystem();
+
+    if (pAudioSystem == nullptr)
+    {
+        return;
+    }
+
+    if (channelling && m_channelLoopInstance == 0)
+    {
+        m_channelLoopInstance = pAudioSystem->playSoundInstance(
+            ArcaneMissilesChannelSoundId, GameAudioSystem::PlaybackGroup::Ui, std::nullopt, true);
+    }
+    else if (!channelling && m_channelLoopInstance != 0)
+    {
+        pAudioSystem->stopSoundInstance(m_channelLoopInstance);
+        m_channelLoopInstance = 0;
+    }
+}
+
+void GameplayFxService::updateTimeStopPresentation(float deltaSeconds)
+{
+    const IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+    const std::pair<float, float> seconds =
+        pWorldRuntime != nullptr ? pWorldRuntime->timeStopSeconds() : std::pair<float, float>{0.0f, 0.0f};
+    const bool active = seconds.first > 0.0f && seconds.second > 0.0f;
+    GameAudioSystem *pAudioSystem = m_session.gameplayScreenRuntime().audioSystem();
+    const TimeStopScreenTimeline::Events events =
+        m_timeStopScreen.update(seconds.first, seconds.second, deltaSeconds);
+
+    if (events.started)
+    {
+        // The sigil is decoded now, on the cast's frame, rather than on the impact's flash 1.1 s later (about 40 ms
+        // for the 1024 px picture the first time in a session).
+        m_session.gameplayUiRuntime().ensureHudTextureLoaded(TimeStopSigilTexture);
+        m_timeStopTickedSecond = int(std::ceil(seconds.first));
+        if (m_timeStopLoopInstance == 0 && pAudioSystem != nullptr)
+        {
+            m_timeStopLoopInstance = pAudioSystem->playSoundInstance(
+                TimeStopLoopSoundId, GameAudioSystem::PlaybackGroup::Ui, std::nullopt, true);
+        }
+    }
+    else if (active && m_timeStopScreen.holding())
+    {
+        // A tick for each whole second that runs out; the last ones with the final tick.
+        const int second = int(std::ceil(seconds.first));
+
+        if (second < m_timeStopTickedSecond)
+        {
+            m_timeStopTickedSecond = second;
+
+            if (pAudioSystem != nullptr && second >= 1)
+            {
+                pAudioSystem->playSound(second <= TimeStopFinalTickSeconds ? TimeStopFinalTickSoundId
+                                                                          : TimeStopTickSoundId,
+                    GameAudioSystem::PlaybackGroup::Ui);
+            }
+        }
+    }
+
+    if (events.shatterStarted)
+    {
+        // The shatter: its sound starts now so that its break lands as the world's stop runs out
+        // (TimeStopEndShatterSeconds); the world's screen pass cracks and breaks the picture on the same clock.
+        if (pAudioSystem != nullptr)
+        {
+            if (m_timeStopLoopInstance != 0)
+            {
+                pAudioSystem->stopSoundInstance(m_timeStopLoopInstance);
+            }
+
+            pAudioSystem->playSound(TimeStopEndSoundId, GameAudioSystem::PlaybackGroup::Ui);
+        }
+
+        m_timeStopLoopInstance = 0;
+    }
+}
+
+TimeStopScreenState GameplayFxService::timeStopScreen(int width, int height) const
+{
+    if (!m_timeStopScreen.shown() || width <= 0 || height <= 0)
+    {
+        return {};
+    }
+
+    TimeStopScreenState state = m_timeStopScreen.state(float(width) / float(height));
+
+    if (state.sigilAlpha > 0.0f)
+    {
+        if (const std::optional<GameplayScreenRuntime::HudTextureHandle> sigil =
+                m_session.gameplayUiRuntime().ensureHudTextureLoaded(TimeStopSigilTexture))
+        {
+            state.sigilTexture = sigil->textureHandle.idx;
+        }
+    }
+
+    return state;
+}
+
+void GameplayFxService::renderTimeStopOverlay(GameplayScreenRuntime &runtime, int width, int height) const
+{
+    const float dialAlpha = m_timeStopScreen.dialAlpha();
+
+    if (dialAlpha <= 0.0f || width <= 0 || height <= 0)
+    {
+        return;
+    }
+
+    const IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+    const std::pair<float, float> seconds =
+        pWorldRuntime != nullptr ? pWorldRuntime->timeStopSeconds() : std::pair<float, float>{0.0f, 0.0f};
+    const float remaining = std::max(seconds.first, 0.0f);
+    const float total = std::max(seconds.first, seconds.second);
+    GameplayUiRuntime &ui = runtime.gameplayUiRuntime();
+    runtime.prepareHudView(width, height);
+    const float screenWidth = float(width);
+    const float screenHeight = float(height);
+
+    // The dial top centre, set down from larger as the creation's wave passes; its hand sweeping once round over the
+    // stop and the seconds left under it.
+    const float dialSize = std::round(screenHeight * 0.15f);
+    const float shownSize = dialSize * (1.0f + 0.5f * (1.0f - dialAlpha) * (1.0f - dialAlpha));
+    const float dialX = std::round((screenWidth - shownSize) * 0.5f);
+    const float dialY = std::round(screenHeight * 0.03f + (dialSize - shownSize) * 0.5f);
+    const uint32_t alphaBits = uint32_t(std::lround(dialAlpha * 255.0f)) << 24;
+    const std::optional<GameplayScreenRuntime::HudTextureHandle> dial = ui.ensureHudTextureLoaded(TimeStopDialTexture);
+    const std::optional<GameplayScreenRuntime::HudTextureHandle> hand = ui.ensureHudTextureLoaded(TimeStopHandTexture);
+
+    if (dial)
+    {
+        GameplayHudBatchQuad quad = {};
+        quad.textureHandle = dial->textureHandle;
+        quad.x = dialX;
+        quad.y = dialY;
+        quad.width = shownSize;
+        quad.height = shownSize;
+        quad.tintAbgr = alphaBits | 0x00ffffffu;
+        ui.submitHudQuadBatch(std::span<const GameplayHudBatchQuad>(&quad, 1), TextureFilterProfile::Ui);
+    }
+
+    // The hand and the seconds once the dial has settled (the hand's rotated draw takes no opacity).
+    if (dialAlpha < 0.6f || remaining <= 0.0f || total <= 0.0f)
+    {
+        return;
+    }
+
+    if (hand)
+    {
+        const float sweep = std::clamp(1.0f - remaining / total, 0.0f, 1.0f) * 2.0f * Pi;
+        ui.submitHudTexturedQuad(hand->textureHandle, dialX, dialY, shownSize, shownSize, 0.0f, 0.0f, 1.0f, 1.0f,
+            TextureFilterProfile::Ui, sweep);
+    }
+
+    const std::string secondsText = std::to_string(int(std::ceil(remaining)));
+    const float fontScale = std::max(1.0f, dialSize / 96.0f);
+    const float textWidth = runtime.measureHudTextWidth(GameplayUiSkin::CombatFontName, secondsText) * fontScale;
+    const float textHeight = float(runtime.hudFontHeight(GameplayUiSkin::CombatFontName)) * fontScale;
+    runtime.renderHudTextLine(GameplayUiSkin::CombatFontName, alphaBits | 0x00fff0f4u, secondsText,
+        std::round(dialX + (shownSize - textWidth) * 0.5f), std::round(dialY + shownSize + textHeight * 0.1f),
+        fontScale);
+}
+
 void GameplayFxService::renderGameplayScreenOverlay(
     GameplayScreenRuntime &runtime,
     int width,
     int height) const
 {
+    renderTimeStopOverlay(runtime, width, height);
+
     if (width <= 0
         || height <= 0
         || m_gameplayScreenOverlayState.remainingSeconds <= 0.0f

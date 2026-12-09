@@ -53,6 +53,15 @@ recovery, which counts from the press, so the rate of attacks is unchanged. Rule
   strike in `applyArmageddonToParty` (D-193); the spellbook's damage preview shows the dealt numbers and a line "Spells
   deal 50 % of their damage here." (D-194); the AI's frame facts (`monsterSpellcastingAllowed`) carry the monsters'
   ward. Map Lua reads a solo run as `evt.RulesetInfo().soloRun` (D-191: XD-12's arrival window).
+- **An Arcane spell casts differently solo (user, 2026-12-08; [ARCANE_IMPLEMENTATION.md](../plans/ARCANE_IMPLEMENTATION.md)).**
+  The deliberate exception to "presentation, not rules", in the spell's own rules (`ArcaneSpellRules.h`). (Time
+  Stop's solo recovery was the other until 2026-12-08; it now recovers 0.5 s with a 30 s cooldown everywhere.)
+  - *Arcane Missiles* is a channel, not a volley: one missile leaves per interval while the hero holds still, each paid
+    as it leaves (`PlayerCommands::updateMissileVolleys`). A step, a blow, another cast (any recovery), turn-based
+    combat or a lack of spell points ends it; the hero then recovers 30 ticks instead of 60, and missiles never fired
+    are never paid. The party's volley pays everything at the cast and costs its flight in recovery; a lone hero has
+    no one to act during that time, and paying per missile makes stopping early fair. A channel or volley in flight
+    is not saved (a game loaded from a save made during one has none), and a map change ends it.
 - **The Oblivion art ships (user, 2026-11-14).** The converted Oblivion arms, clips and weapons in
   `assets_dev/engine/view_model/` are committed and packaged with the solo run from release 2.4, by the user's decision
   after the licence risk was raised (Bethesda still sells Oblivion). Our own arms, rig, clips and held weapons remain

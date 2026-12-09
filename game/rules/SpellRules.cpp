@@ -2,6 +2,7 @@
 
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/CrowdControlDiminishing.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/SpellTable.h"
@@ -214,7 +215,22 @@ std::optional<float> SpellRules::crowdControlSeconds(const CrowdControlCast &cas
         return bossCrowdControlSeconds(cast, rng);
     }
 
+    // The Arcane spells' Standard holds, through diminishing returns where the world keeps a history.
+    if (const std::optional<ArcaneSpell::CrowdControl> arcane =
+            ArcaneSpell::standardCrowdControl(cast.spellId, cast.mastery, cast.skillLevel))
+    {
+        return cast.pHistory != nullptr
+            ? float(cast.pHistory->apply(cast.targetKey, arcane->group, cast.nowSeconds, arcane->seconds, cast.boss))
+            : arcane->seconds;
+    }
+
     return std::nullopt;
+}
+
+int SpellRules::powerDrawRefundCap(int manaCost) const
+{
+    (void)manaCost;
+    return ArcaneSpell::PowerDrawStandardRefundCap;
 }
 
 const SpellRules &standardSpellRules()
@@ -236,7 +252,8 @@ std::optional<float> partyCrowdControlSeconds(
     const std::string &mapName,
     size_t actorIndex,
     double gameMinutes,
-    CrowdControlDiminishingReturns *pBossHistory)
+    CrowdControlDiminishingReturns *pBossHistory,
+    CrowdControlDiminishingReturns *pHistory)
 {
     if (!targetUndead && (spellId == spellIdValue(SpellId::TurnUndead) || spellId == spellIdValue(SpellId::ControlUndead)))
     {
@@ -258,6 +275,7 @@ std::optional<float> partyCrowdControlSeconds(
     // A game minute is two real seconds.
     cast.nowSeconds = gameMinutes * 2.0;
     cast.pBossHistory = pBossHistory;
+    cast.pHistory = pHistory;
     return gameRulesFor(pParty).spells.crowdControlSeconds(cast);
 }
 }

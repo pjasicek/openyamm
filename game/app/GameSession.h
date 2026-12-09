@@ -22,6 +22,7 @@
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/maps/SaveGame.h"
 #include "game/party/PlaythroughStatistics.h"
+#include "game/gameplay/QuestHandInMarkers.h"
 #include "game/mm9/Mm9QuestMarkers.h"
 #include "game/rules/LentAura.h"
 #include "game/rules/maw/MawRules.h"
@@ -484,7 +485,10 @@ public:
 
     IGameplayWorldRuntime *activeWorldRuntime() const;
     void bindActiveWorldRuntime(IGameplayWorldRuntime *pWorldRuntime);
+    // The marker over an actor: MM9's (Mm9QuestMarkers.h), else a placed NPC's quest hand-in (QuestHandInMarkers.h).
     Mm9QuestMarkerState questMarkerForActor(size_t actorIndex) const;
+    // The loaded map's house doors with a quest hand-in marker (QuestHandInMarkers.h); empty with the setting off.
+    const std::vector<QuestMarkerDoor> &questMarkerDoors() const;
     const GameplayInputFrame *currentGameplayInputFrame() const;
     void bindCurrentGameplayInputFrame(const GameplayInputFrame *pInputFrame);
     // Fast mode's factor on the gameplay delta (1 in scenarios): overheard talk runs its timeline at real pace,
@@ -678,6 +682,7 @@ private:
         float movementDeltaSeconds,
         float frameDeltaSeconds);
     void updateMm9QuestMarkerCache();
+    void updateQuestHandInMarkerCache();
     // Takes the events' cinematic and shake requests, the skip keys and advances the cinematic; true while one plays
     // (the frame's input is then m_cinematicInputFrame: nothing held).
     bool updateCinematics(const GameplayInputFrame &input, float deltaSeconds);
@@ -759,6 +764,10 @@ private:
     IGameplayWorldRuntime *m_pActiveWorldRuntime = nullptr;
     Mm9LoadedLocationQuestMarkerCache m_mm9QuestMarkerCache;
     uint64_t m_mm9QuestMarkerMapRevision = 1;
+    QuestHandInMarkerCache m_questHandInMarkerCache;
+    // The loaded map's house doors, worked out once for each m_mm9QuestMarkerMapRevision.
+    std::vector<GameplayHouseDoor> m_questMarkerHouseDoors;
+    uint64_t m_questMarkerHouseDoorsMapRevision = 0;
     const GameplayInputFrame *m_pCurrentGameplayInputFrame = nullptr;
     GameplaySharedInputFrameResult m_sharedInputFrameResult = {};
     bool m_sharedWorldInteractionBlockedThisFrame = false;

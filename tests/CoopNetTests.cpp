@@ -694,6 +694,27 @@ TEST_CASE("co-op net: a character's vitals travel alone and go back into the sam
     CHECK_FALSE(applyCharacterVitals(two, vitals));
 }
 
+TEST_CASE("co-op net: a spell's cooldown seconds are vitals; the host's cooldowns are the character's")
+{
+    Party::Snapshot party = oneCharacter(60, 500);
+    startSpellCooldown(party.members[0], 141, 12.5f);
+    const CharacterVitals vitals = takeCharacterVitals(party);
+    REQUIRE(vitals.spellCooldownSeconds.size() == 1);
+    CHECK(vitals.spellCooldownSeconds[0] == doctest::Approx(12.5f));
+
+    // The seconds alone do not change the character; the cooldown's being there does.
+    Party::Snapshot later = party;
+    later.members[0].spellCooldowns[0].remainingSeconds = 3.0f;
+    CHECK(SaveSections::encodeCharacters(withoutCharacterVitals(party))
+        == SaveSections::encodeCharacters(withoutCharacterVitals(later)));
+    CHECK(applyCharacterVitals(later, vitals));
+    CHECK(later.members[0].spellCooldowns[0].remainingSeconds == doctest::Approx(12.5f));
+
+    // Seconds for cooldowns the character has not got are refused.
+    Party::Snapshot ready = oneCharacter(60, 500);
+    CHECK_FALSE(applyCharacterVitals(ready, vitals));
+}
+
 TEST_CASE("co-op net: a guest tells its host only of the quest items its pouch holds beyond the host's")
 {
     const auto at = [](uint32_t objectDescriptionId, uint8_t gridX, uint8_t gridY)

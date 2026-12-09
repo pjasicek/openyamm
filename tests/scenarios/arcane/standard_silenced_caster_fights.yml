@@ -1,0 +1,46 @@
+# A silenced spellcaster keeps fighting (GameplayActorAiSystem.cpp silencedMagicalShotsBecomeBlows): a Sorcerer, whose
+# attacks are a magical bolt and Lightning Bolt, stood frozen under Silence with nothing it might use; now its bolt
+# becomes a blow of the same dice, so it closes in and strikes the party. An Apprentice Mage (a staff blow and Fire
+# Bolt) still walks up and swings.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_silenced_caster_fights.yml --scenario-no-color
+id: arcane.standard_silenced_caster_fights
+title: "Arcane Standard: a silenced spellcaster approaches and strikes the party"
+world: mm6
+mode: faithful
+tags: [arcane, spells, actors, ai]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - console: {line: "arena trace on"}
+  # The Sorcerer, 1000 east (last-1), and the Apprentice Mage, 1000 west (last).
+  - spawn_actor: {monster_id: 631, x: -8728, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 904, x: -10728, y: -11319, z: 160}
+  - advance_runtime: {seconds: 0.2}
+  - cast_spell: {member_index: 0, spell_id: 135, skill: 10, mastery: 2, actor_index: last-1}
+  - cast_spell: {member_index: 0, spell_id: 135, skill: 10, mastery: 2, actor_index: last}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_silence, effect_min: 600.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_silence, effect_min: 600.0}}
+  - advance_runtime: {seconds: 10}
+  - ai_trace_dump: {actor_index: last-1, decisions_only: true}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: -9728, y: -11319, max_distance: 450}}}
+  - assert:
+      ai_trace: {actor_index: last-1, decision: attack_melee, min_count: 2}
+  - assert:
+      ai_trace: {actor_index: last-1, decision: attack_ranged, max_count: 0}
+  - assert: {actor_visible: {actor_index: last, near: {x: -9728, y: -11319, max_distance: 450}}}
+  - assert:
+      ai_trace: {actor_index: last, decision: attack_melee, min_count: 2}

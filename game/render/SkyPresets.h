@@ -141,6 +141,9 @@ struct SkyPreset
     std::string moonTexture = "moon";
     // Added to the calendar's moon phase (0 = new, 0.5 = full): where in its cycle a world's moon starts.
     float moonPhaseOffset = 0.0f;
+    // A phase held whatever the calendar says (`moon_phase`, 0 to 1: 0.5 a full moon every night; Kore's lamp); unset:
+    // the calendar's phase plus moonPhaseOffset.
+    std::optional<float> moonPhase;
     SkyBelowHorizon belowHorizon = SkyBelowHorizon::Fog;
     // Sky share of world fog colour when the map authors a fog colour or tint.
     float fogTintSkyMix = 0.25f;

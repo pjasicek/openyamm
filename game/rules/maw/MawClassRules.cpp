@@ -8,6 +8,7 @@
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
+#include "game/party/SpellIds.h"
 #include "game/rules/CombatRules.h"
 #include "game/rules/maw/MawClassSpells.h"
 #include "game/rules/maw/MawCombatFormulas.h"
@@ -793,8 +794,8 @@ MawSpellstrikeDivisor mawSpellstrikeDivisor(
 {
     static constexpr std::array<const char *, 9> WeaponSkills = {
         "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster", "Unarmed"};
-    static constexpr std::array<const char *, 9> MagicSchools = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
-        "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic"};
+    static constexpr std::array<const char *, 10> MagicSchools = {"FireMagic", "AirMagic", "WaterMagic",
+        "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic"};
     // masteryOf: the trained mastery, or the asked one for the asked skill.
     const auto masteryOf = [&](const char *pSkill)
     {
@@ -1114,7 +1115,9 @@ bool mawFocusSpell(uint32_t spellId)
 {
     constexpr uint32_t MassDistortion = 44;
     constexpr uint32_t Resurrection = 55;
-    return spellId >= 1 && spellId <= 99 && spellId != MassDistortion && spellId != Resurrection;
+    const bool schoolSpell = (spellId >= 1 && spellId <= 99)
+        || spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop);
+    return schoolSpell && spellId != MassDistortion && spellId != Resurrection;
 }
 
 bool mawFocusedCast(const MawRules &rules, const Character &caster, uint32_t spellId)

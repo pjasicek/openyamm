@@ -21,6 +21,7 @@
 #include "game/tables/RosterTable.h"
 #include "game/tables/SpellTable.h"
 #include "game/party/SpellSchool.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/GameRules.h"
 #include "game/party/SpellIds.h"
 #include "game/party/WorldSpells.h"
@@ -489,9 +490,9 @@ void grantSeedSkill(Character &character, const std::string &skillName, uint32_t
     character.skills[skill.name] = skill;
 }
 
-const std::array<const char *, 12> &seedSpellSkillNames()
+const std::array<const char *, 13> &seedSpellSkillNames()
 {
-    static const std::array<const char *, 12> skillNames = {
+    static const std::array<const char *, 13> skillNames = {
         "FireMagic",
         "AirMagic",
         "WaterMagic",
@@ -501,6 +502,7 @@ const std::array<const char *, 12> &seedSpellSkillNames()
         "BodyMagic",
         "LightMagic",
         "DarkMagic",
+        "ArcaneMagic",
         "DarkElfAbility",
         "VampireAbility",
         "DragonAbility"
@@ -2672,6 +2674,18 @@ const std::string &Party::lastOutdoorMapFileName() const
 void Party::setLastOutdoorMapFileName(const std::string &mapFileName)
 {
     m_lastOutdoorMapFileName = mapFileName;
+}
+
+void refreshDailySpellCasts(Character &caster, float gameMinutes)
+{
+    const int32_t today = ArcaneSpell::dailySpellDay(gameMinutes);
+
+    if (caster.dailySpellDay != today)
+    {
+        caster.dailySpellDay = today;
+        caster.armageddonCastsToday = 0;
+        caster.timeStopCastsToday = 0;
+    }
 }
 
 std::function<bool(const SpellEntry &)> spellKnownBy(const Character &character)
@@ -8545,6 +8559,14 @@ void Party::advanceTimedStates(float deltaSeconds)
 
     bool buffsChanged = false;
     bool itemsChanged = false;
+
+    // The members' spell cooldowns run in the world's time (SpellCooldowns.h): a rest and a turn-based turn run
+    // them too.
+    for (Character &member : m_members)
+    {
+        advanceSpellCooldowns(member, deltaSeconds / GameSecondsPerCooldownSecond);
+    }
+
     constexpr float GameSecondsPerWeek = 7.0f * 24.0f * 60.0f * 60.0f;
     const float previousRegenerationTick =
         std::floor(m_periodicEffectElapsedGameSeconds / OeFiveGameMinuteTickGameSeconds);

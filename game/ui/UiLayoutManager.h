@@ -2,6 +2,7 @@
 
 #include "engine/AssetFileSystem.h"
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -10,6 +11,30 @@
 
 namespace OpenYAMM::Game
 {
+// The HUD size groups of the Interface settings (a layout element's `scale_group`, inherited by its children). Hud
+// follows the global HUD size only; the three others follow it unless the player gave the group its own size.
+enum class HudScaleGroup : uint8_t
+{
+    None,
+    Hud,
+    PartyBar,
+    TopBar,
+    Minimap
+};
+
+// The player's size of each group, a multiplier on the window fit of every element in it (1 for None).
+struct HudScaleFactors
+{
+    std::array<float, 5> factors = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+
+    float of(HudScaleGroup group) const
+    {
+        return factors[size_t(group)];
+    }
+
+    bool operator==(const HudScaleFactors &) const = default;
+};
+
 class UiLayoutManager
 {
 public:
@@ -97,6 +122,7 @@ public:
         float scaleReferenceWidth = 0.0f;
         float scaleReferenceHeight = 0.0f;
         bool hasExplicitScale = false;
+        HudScaleGroup scaleGroup = HudScaleGroup::None;
         int zIndex = 0;
         bool visible = true;
         bool interactive = false;

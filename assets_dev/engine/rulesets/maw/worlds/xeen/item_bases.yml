@@ -35,3 +35,59 @@ bases:
   12627: [3.5, 0, 0, 26, 44]  # Frostbound Chainmail; MAW base of 1675 Noble Chain Mail
   12628: [2.25, 0, 0, 5, 15]  # Frostbound Helmet; MAW base of 1692 Steel Helm
   12629: [2.25, 0, 0, 5, 15]  # Frostbound Boots; MAW base of 918 Steel Plated Boots
+  12630: [3.5, 0, 0, 26, 44]  # Nightwatch Chainmail; MAW base of 1675 Noble Chain Mail
+  12631: [2.25, 0, 0, 5, 15]  # Nightwatch Hat; MAW base of 1692 Steel Helm
+  12632: [2.25, 0, 0, 5, 15]  # Nightwatch Boots; MAW base of 918 Steel Plated Boots
+  12633: [6, 0, 0, 30, 30]  # Amberbark Leather Armor; MAW base of 872 Royal Leather
+  12634: [2.25, 0, 0, 6, 14]  # Amberbark Helmet; MAW base of 110 Lizardman Helm
+  12635: [2.25, 0, 0, 6, 13]  # Amberbark Boots; MAW base of 1718 Steel Boots
+  12636: [4.75, 0, 0, 40, 48]  # Darkstone Sentinel Chainmail; MAW base of 92 Siertal Chainmail
+  12637: [3.5, 0, 0, 7, 13]  # Darkstone Sentinel Helmet; MAW base of 893 Elven Helm
+  12638: [3.5, 0, 0, 7, 15]  # Darkstone Sentinel Boots; MAW base of 919 Ranger Boots
+  12639: [3.5, 0, 0, 34, 54]  # Veteran's Plate; MAW base of 1679 Steel Plate Mail
+  12640: [3.5, 0, 0, 7, 13]  # Veteran's Helmet; MAW base of 893 Elven Helm
+  12641: [3.5, 0, 0, 7, 15]  # Veteran's Boots; MAW base of 919 Ranger Boots
+  12642: [6, 0, 0, 48, 48]  # Prismatic Quartzmail; MAW base of 93 Erudine Chainmail
+  12643: [3.5, 0, 0, 8, 14]  # Prismatic Helmet; MAW base of 111 Full Helm
+  12644: [3.5, 0, 0, 8, 14]  # Prismatic Boots; MAW base of 134 Regnan Boots
+  12700: [1, 0, 0, 3, 15]  # Leatherbound Gloves; MAW base of 1712 Gauntlets
+  12701: [2.25, 0, 0, 6, 15]  # Bronze Gauntlets; MAW base of 1713 Knight Gauntlets
+  12702: [3.5, 0, 0, 8, 14]  # Coralweave Gauntlets; MAW base of 129 Steel Gauntlets
+  12703: [4.75, 0, 0, 10, 13]  # Runic Gauntlets; MAW base of 915 Dragon Hide Gauntlets
+  12704: [4.75, 0, 0, 12, 15]  # Obsidian Gauntlets; MAW base of 1715 Cavalier Gauntlets
+  12710: [1, 0, 0, 6, 36]  # Traveler's Buckler; MAW base of 886 Crude Buckler
+  12711: [2.25, 0, 0, 10, 32]  # Sandstrider Shield; MAW base of 1687 Rusty Bronze Shield
+  12712: [2.25, 0, 0, 12, 36]  # Fairywood Guard; MAW base of 887 Bronze Shield
+  12713: [3.5, 0, 0, 16, 32]  # Skyhunter Buckler; MAW base of 1688 Steel Shield
+  12714: [3.5, 0, 0, 20, 34]  # Obsidian Disc; MAW base of 106 Calvary Shield
+  12720: [1, 0, 0, 12, 36]  # Watchman's Shield; MAW base of 1681 Kite Shield
+  12721: [2.25, 0, 0, 16, 44]  # River Ward Shield; MAW base of 100 Thornbark Shield
+  12722: [3.5, 0, 0, 20, 36]  # Dwarven Bastion; MAW base of 1683 Castle Shield
+  12723: [3.5, 0, 0, 24, 44]  # Kalindran Tower Shield; MAW base of 101 Regnan Tournament Shield
+  12724: [4.75, 0, 0, 28, 36]  # Dragonguard Aegis; MAW base of 1684 Celestial Shield
+  12730: [1, 0, 0, 1, 10]  # Wayfarer's Cape; MAW base of 122 Traveler's Cloak
+  12731: [2.25, 0, 0, 3, 10]  # Sandstrider's Wrap; MAW base of 123 Moon Temple Cloak
+  12732: [3.5, 0, 0, 5, 10]  # Ferryman's Cape; MAW base of 124 Alvar Cloak
+  12733: [4.75, 0, 0, 7, 9]  # Fairywood Veil; MAW base of 1710 Cardinal Cloak
+  12734: [4.75, 0, 0, 8, 11]  # Frostbound Mantle; MAW base of 910 Elegant Cloak
+  12735: [6, 0, 0, 9, 9]  # Ashen Mantle; MAW base of 1711 Doom's Day Cloak
+  12740: [1, 0, 0, 1, 12]  # Wanderer's Belt; MAW base of 117 Studded Leather Belt
+  12741: [2.25, 0, 0, 3, 12]  # Scout's Belt; MAW base of 1703 Mercenary Belt
+  12742: [3.5, 0, 0, 6, 12]  # Ironbound Girdle; MAW base of 1704 Vanguard Belt
+  12743: [6, 0, 0, 12, 12]  # Runekeeper's Sash; MAW base of 1706 Sovereign Belt
+  12750: [1, 0, 0, 0, 0]  # Vertigo Copper Band; MAW base of 137 Bronze Ring
+  12751: [1.55556, 0, 0, 0, 0]  # Rivercity Pearl Ring; MAW base of 923 Pearl Ring
+  12752: [2.11111, 0, 0, 0, 0]  # Sandcaster Jeweled Ring; MAW base of 924 Platinum Ring
+  12753: [3.22222, 0, 0, 0, 0]  # Kalindran Royal Signet; MAW base of 1726 Blessed Ring
+  12760: [1, 0, 0, 0, 0]  # Shangri-La Charm; MAW base of 932 Eyeball Amulet
+  12761: [1, 0, 0, 0, 0]  # Fairywood Pendant; MAW base of 1732 Turquoise Amulet
+  12762: [3.5, 0, 0, 0, 0]  # Necropolis Onyx Amulet; MAW base of 1734 Claw Amulet
+  12763: [6, 0, 0, 0, 0]  # Pyramid Sun Medallion; MAW base of 151 Locus Amulet
+  12770: [1, 2, 0, 0, 0]  # Wakazashi; MAW base of 814 Cutlass
+  12771: [3.5, 2, 0, 0, 0]  # Honed Wakazashi; MAW base of 815 Goblin Cutlass
+  12772: [3.5, 2, 0, 0, 0]  # Veteran Wakazashi; MAW base of 1615 Pirate Cutlass
+  12773: [4.75, 2, 0, 0, 0]  # Master Wakazashi; MAW base of 19 Regnan Falchion
+  12780: [1, 2, 0, 0, 0]  # Nunchakas; MAW base of 852 Crude Mace
+  12781: [2.25, 2, 0, 0, 0]  # Reinforced Nunchakas; MAW base of 853 Spiked Mace
+  12782: [3.5, 2, 0, 0, 0]  # War Nunchakas; MAW base of 1654 Thunder Mace
+  12783: [4.75, 2, 0, 0, 0]  # Master Nunchakas; MAW base of 69 Reverend Sceptre

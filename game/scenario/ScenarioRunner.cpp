@@ -2763,6 +2763,11 @@ bool readScenarioPartySeed(
             failure = "party fixture member " + member.name + ": " + failure;
             return false;
         }
+        // The spell the quick-cast key casts, by its table name.
+        if (memberNode["quick_spell"])
+        {
+            member.quickSpellName = memberNode["quick_spell"].as<std::string>();
+        }
         seed.members.push_back(std::move(member));
     }
 
@@ -5528,6 +5533,70 @@ bool runRightClickPortrait(
     return checkExpectedOutcome(step, "right_click_portrait", used, failures);
 }
 
+// left_click_portrait: {member_index, actor_index, left_action, double_click}: issue #97. The left button bound to
+// left_action (a key binding's settings name, `use` by default: the Classic scheme), the party stood so that the actor
+// is behind the member's portrait, and a click on it (two with double_click). The click must not reach the actor (no
+// dialogue opens), and a double click opens the member's inventory.
+bool runLeftClickPortrait(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    if (!payloadIsMap(step, failures) || !ensureRuntimeDriver(context, failures))
+    {
+        return false;
+    }
+
+    const std::string actionName = step.payload["left_action"].as<std::string>("use");
+    const auto binding = std::find_if(keyboardBindingDefinitions().begin(), keyboardBindingDefinitions().end(),
+        [&actionName](const KeyboardBindingDefinition &definition)
+        {
+            return definition.iniKey == actionName;
+        });
+
+    if (binding == keyboardBindingDefinitions().end())
+    {
+        failures.push_back(stepLocation(step) + ": left_click_portrait: unknown key binding " + actionName);
+        return false;
+    }
+
+    seedRuntimeDriverFromContext(context);
+    const bool doubleClick = step.payload["double_click"].as<bool>(false);
+    bool dialogOpened = false;
+    bool inventoryOpened = false;
+    std::string failure;
+
+    if (!context.runtimeDriver->leftClickPortraitOverActor(
+            step.payload["member_index"].as<size_t>(0),
+            scenarioActorIndex(context, step.payload["actor_index"]),
+            binding->action,
+            doubleClick,
+            dialogOpened,
+            inventoryOpened,
+            failure))
+    {
+        failures.push_back(stepLocation(step) + ": " + failure);
+        return false;
+    }
+
+    syncContextFromRuntime(context);
+
+    if (dialogOpened)
+    {
+        failures.push_back(stepLocation(step) + ": left_click_portrait: the click reached the actor behind the "
+            "portrait (a dialogue opened)");
+        return false;
+    }
+
+    if (doubleClick && !inventoryOpened)
+    {
+        failures.push_back(stepLocation(step) + ": left_click_portrait: the double click did not open the inventory");
+        return false;
+    }
+
+    return true;
+}
+
 // party_charge: {actor_index, status, advance_seconds, min_moved}: the Knight Charge action at the actor; status is the
 // line the rules must give ("none" for no charge), then the run advances advance_seconds and the party must have moved
 // at least min_moved units.
@@ -5578,8 +5647,12 @@ bool runPartyCharge(
 }
 
 // cast_spell: {member_index, spell_id, skill, mastery (1-4), actor_index, target_member, telekinesis_chest, scroll,
-// expect, expect_status}: the member casts the spell with full mana through the party's spell system; skill and mastery set
-// the spell's school first (with `scroll`: the scroll's power instead). Projectiles fly on with advance_runtime.
+// keep_recovery, keep_cooldown, ui, quick_cast, expect, expect_status}: the member casts the spell with full mana
+// through the party's spell system; skill and mastery set the spell's school first (with `scroll`: the scroll's power
+// instead). Projectiles fly on with advance_runtime. The member is left without recovery unless `keep_recovery` keeps
+// the cast's, and casts with no spell cooldown unless `keep_cooldown` keeps the earlier casts' ones. `ui: true` casts
+// as the player does (the view's aim, a target selection, the cast's sound: assert sound_played); `quick_cast:
+// true` as a quick spell (a missile spell with no monster flies at target_point).
 // expect_status names the outcome when "refused" is not precise enough: succeeded, failed (the spell failed) or
 // needs_window (Town Portal and Lloyd's Beacon before their window is used); expect_status_text a text the cast's
 // status line holds (a no-spell map's "Spells do not work here").
@@ -5600,6 +5673,10 @@ bool runCastSpell(
     request.skill = step.payload["skill"].as<uint32_t>(0);
     request.mastery = SkillMastery(std::clamp(step.payload["mastery"].as<int>(1), 1, 4));
     request.scroll = step.payload["scroll"].as<bool>(false);
+    request.keepRecovery = step.payload["keep_recovery"].as<bool>(false);
+    request.keepCooldown = step.payload["keep_cooldown"].as<bool>(false);
+    request.ui = step.payload["ui"].as<bool>(false);
+    request.quickCast = step.payload["quick_cast"].as<bool>(false);
 
     if (step.payload["actor_index"])
     {
@@ -6868,6 +6945,45 @@ bool assertPartyFood(
     return true;
 }
 
+// assert sound_played: {sound_id, min, max}: the sound id started playing min..max times (min 1, no max by default)
+// since the run began (GameAudioSystem::playedSoundCount).
+bool assertSoundPlayed(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["sound_played"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsMap() || !node["sound_id"] || !context.runtimeDriver)
+    {
+        failures.push_back(stepLocation(step) + ": sound_played assertion requires {sound_id} and a running game");
+        return false;
+    }
+
+    const uint32_t soundId = node["sound_id"].as<uint32_t>();
+    const uint32_t minimum = node["min"].as<uint32_t>(1);
+    const uint32_t maximum = node["max"].as<uint32_t>(std::numeric_limits<uint32_t>::max());
+    const uint32_t actual = context.runtimeDriver->playedSoundCount(soundId);
+    const bool passed = actual >= minimum && actual <= maximum;
+    scenarioLogAssert(context, step, "sound_played", std::to_string(soundId) + " x" + std::to_string(minimum),
+        std::to_string(actual), passed);
+
+    if (!passed)
+    {
+        failures.push_back(stepLocation(step) + ": sound " + std::to_string(soundId) + " played "
+            + std::to_string(actual) + " times, expected " + std::to_string(minimum)
+            + (maximum != std::numeric_limits<uint32_t>::max() ? ".." + std::to_string(maximum) : "+"));
+        return false;
+    }
+
+    return true;
+}
+
 // assert music_track: N: the map plays track N for the party where it stands (world.yml musicAreas, else the map's
 // own track; battle music aside). Read from the same rule the game's frame applies, when asked.
 bool assertMusicTrack(
@@ -6931,6 +7047,44 @@ bool assertGameHour(
     if (actual != expected)
     {
         failures.push_back(stepLocation(step) + ": game hour " + std::to_string(actual) + ", expected "
+            + std::to_string(expected));
+        return false;
+    }
+
+    return true;
+}
+
+// assert shown_hour: N: the map shows hour N (0-23): the world's currentHour(), which a held hour (weather.yml
+// hold_time) keeps while game_hour runs on.
+bool assertShownHour(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["shown_hour"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    const IGameplayWorldRuntime *pWorld =
+        context.runtimeDriver ? std::as_const(*context.runtimeDriver).worldRuntime() : nullptr;
+
+    if (!node.IsScalar() || pWorld == nullptr)
+    {
+        failures.push_back(stepLocation(step) + ": shown_hour assertion requires a scalar hour and a loaded map");
+        return false;
+    }
+
+    const int expected = node.as<int>();
+    const int actual = pWorld->currentHour();
+    scenarioLogAssert(
+        context, step, "shown_hour", std::to_string(expected), std::to_string(actual), actual == expected);
+
+    if (actual != expected)
+    {
+        failures.push_back(stepLocation(step) + ": shown hour " + std::to_string(actual) + ", expected "
             + std::to_string(expected));
         return false;
     }
@@ -7501,13 +7655,24 @@ bool assertTurnBased(
                 : effect == "demoralize" ? std::optional<float>(inspectState.demoralizeRemainingSeconds)
                 : effect == "exposed" && hasRuntimeState
                     ? std::optional<float>(runtimeState.rulesetFacts.exposedPercent)
-                    : std::nullopt;
+                // Arcane Magic (GameplayActorArcaneState): `arcane_mark_percent` is the mark's percent and
+                // `power_drawn` 1 once Power Draw has refunded from the monster.
+                : effect == "arcane_silence"      ? std::optional<float>(inspectState.arcane.silenceRemainingSeconds)
+                : effect == "arcane_mark"         ? std::optional<float>(inspectState.arcane.markRemainingSeconds)
+                : effect == "arcane_mark_percent" ? std::optional<float>(float(inspectState.arcane.markDamagePercent))
+                : effect == "spell_reaver"        ? std::optional<float>(inspectState.arcane.reaverRemainingSeconds)
+                : effect == "arcane_cage"         ? std::optional<float>(inspectState.arcane.cageRemainingSeconds)
+                : effect == "power_drawn"         ? std::optional<float>(inspectState.arcane.powerDrawn ? 1.0f : 0.0f)
+                : effect == "arcane_root"         ? std::optional<float>(inspectState.arcane.rootRemainingSeconds)
+                : effect == "time_stop"           ? std::optional<float>(inspectState.arcane.timeStopRemainingSeconds)
+                                                  : std::nullopt;
         }
 
         if (!remaining)
         {
             failures.push_back(stepLocation(step) + ": turn_based actor_effect needs an actor and slow, stun, "
-                "paralyze, fear, control, silence, move_slow, demoralize or exposed");
+                "paralyze, fear, control, silence, move_slow, demoralize, exposed, arcane_silence, arcane_mark, "
+                "arcane_mark_percent, spell_reaver, arcane_cage, power_drawn, arcane_root or time_stop");
             return false;
         }
 
@@ -11502,6 +11667,15 @@ bool assertActorVisible(
             && success;
     }
 
+    // The monster is (true) or is not (false) playing its dying clip.
+    if (actorNode["dying"])
+    {
+        success = hasRuntimeState
+            && checkRuntimeField(
+                "dying", boolText(runtimeState.animationState == ActorAiAnimationState::Dying))
+            && success;
+    }
+
     // The walker's centre stands (true) or does not stand (false) over deep water with no deck under it, as the
     // outdoor water rule tests it (a bridge or a dock is land).
     if (actorNode["over_water"])
@@ -12940,7 +13114,9 @@ bool runAssert(
     success = assertPartyFood(context, step, failures) && success;
     success = assertWater(context, step, failures) && success;
     success = assertGameHour(context, step, failures) && success;
+    success = assertShownHour(context, step, failures) && success;
     success = assertMusicTrack(context, step, failures) && success;
+    success = assertSoundPlayed(context, step, failures) && success;
     success = assertJournalMapNote(context, step, failures) && success;
     success = assertAutonote(context, step, failures) && success;
     success = assertTeacherLedger(context, step, failures) && success;
@@ -13417,6 +13593,7 @@ ScenarioRunResult ScenarioRunner::run(
     // are on (GameApplication::loadGameData).
     Engine::InstalledContentOptions scenarioContent;
     scenarioContent.extraMountRoots = scenarioConfig.installedContent.extraMountRoots;
+    scenarioContent.requestedWorlds = scenarioConfig.installedContent.requestedWorlds;
     std::filesystem::path scenarioModsCopy;
 
     if (document.mods && document.mods->userData)
@@ -13630,6 +13807,9 @@ ScenarioRunResult ScenarioRunner::run(
             break;
         case ScenarioStepKind::RightClickPortrait:
             stepSuccess = runRightClickPortrait(context, step, result.failures);
+            break;
+        case ScenarioStepKind::LeftClickPortrait:
+            stepSuccess = runLeftClickPortrait(context, step, result.failures);
             break;
         case ScenarioStepKind::CastSpell:
             stepSuccess = runCastSpell(context, step, result.failures);

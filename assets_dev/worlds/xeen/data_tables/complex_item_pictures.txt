@@ -8,6 +8,9 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 21	12520	Roxanne's Tiara	x	78	12	67	29	74	44	62	22	62	47														
 25	12521	Queen Kalindra's Crown	x	78	9	69	28	74	44	62	22	61	47														
 52	12529	Dead Paladin's Armour		23	73	37	93	31	104	0	88	35	113														
+12801	12801	Equinox		66	155	70	154	62	203	59	189	64	187	0	0												
+12802	12802	Glamour		51	87	49	97	42	113	35	95	40	109	0	0												
+12803	12803	Hexweave		26	90	25	110	17	112	15	95	17	108	0	0												
 12600	12600	Wooden Armor		56	78	55	88	40	109	34	94	40	109	0	0												
 12601	12601	Wooden Helmet		82	23	68	38	0	0	66	34	67	61	0	0												
 12602	12602	Wooden Boots		39	251	63	256	0	0	43	290	51	284	0	0												
@@ -38,3 +41,28 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 12627	12627	Frostbound Chainmail		40	69	43	91	31	115	20	89	32	111	0	0												
 12628	12628	Frostbound Helmet		79	13	65	32	0	0	55	28	65	52	0	0												
 12629	12629	Frostbound Boots		36	254	64	253	0	0	45	283	51	275	0	0												
+12630	12630	Nightwatch Chainmail		41	78	56	91	31	114	20	90	31	104	0	0												
+12631	12631	Nightwatch Hat		66	14	55	29	0	0	53	35	53	56	0	0												
+12632	12632	Nightwatch Boots		38	250	65	255	0	0	41	278	49	266	0	0												
+12633	12633	Amberbark Leather Armor		28	75	37	92	25	111	19	94	31	115	0	0												
+12634	12634	Amberbark Helmet		69	13	57	29	0	0	47	26	55	54	0	0												
+12635	12635	Amberbark Boots		36	251	68	258	0	0	44	291	54	281	0	0												
+12636	12636	Darkstone Sentinel Chainmail		27	80	36	96	31	112	20	94	28	110	0	0												
+12637	12637	Darkstone Sentinel Helmet		75	22	67	39	0	0	54	37	57	61	0	0												
+12638	12638	Darkstone Sentinel Boots		38	251	62	255	0	0	44	282	49	272	0	0												
+12639	12639	Veteran's Plate		28	79	36	92	27	108	19	91	30	106	0	0												
+12640	12640	Veteran's Helmet		80	21	66	41	0	0	64	32	59	54	0	0												
+12641	12641	Veteran's Boots		38	253	71	257	0	0	45	288	52	268	0	0												
+12642	12642	Prismatic Quartzmail		24	71	39	91	26	110	18	83	28	108	0	0												
+12643	12643	Prismatic Helmet		84	3	75	30	0	0	65	9	72	42	0	0												
+12644	12644	Prismatic Boots		38	251	68	256	0	0	43	285	53	275	0	0												
+12730	12730	Wayfarer's Cape		42	85	39	98	30	114	26	95	34	111	0	0												
+12731	12731	Sandstrider's Wrap		47	81	51	91	34	109	32	92	40	110	0	0												
+12732	12732	Ferryman's Cape		47	86	48	96	36	115	34	94	43	114	0	0												
+12733	12733	Fairywood Veil		51	86	49	96	42	115	39	95	40	108	0	0												
+12734	12734	Frostbound Mantle		48	85	46	95	36	111	32	97	40	103	0	0												
+12735	12735	Ashen Mantle		51	87	49	97	43	115	38	95	40	110	0	0												
+12740	12740	Wanderer's Belt		66	159	70	155	60	204	59	190	63	193	0	0												
+12741	12741	Scout's Belt		65	162	70	157	61	206	60	187	64	191	0	0												
+12742	12742	Ironbound Girdle		67	161	69	153	61	203	59	186	64	189	0	0												
+12743	12743	Runekeeper's Sash		63	159	70	153	56	203	56	189	60	197	0	0												

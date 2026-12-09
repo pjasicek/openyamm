@@ -29,6 +29,7 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace
@@ -1164,9 +1165,11 @@ bool isMeaningfulQuestField(const std::string &value)
     return !trimmed.empty() && trimmed != "0";
 }
 
+// quests.txt comments by QBit; journalQBits gets the QBits whose row has a quest text (the journal's quests).
 std::unordered_map<uint32_t, std::string> loadQuestNotes(
     const AssetFileSystem &assetFileSystem,
     const std::string &virtualPath,
+    std::unordered_set<uint32_t> &journalQBits,
     std::string &errorMessage)
 {
     std::unordered_map<uint32_t, std::string> notes;
@@ -1217,6 +1220,7 @@ std::unordered_map<uint32_t, std::string> loadQuestNotes(
         if (isMeaningfulQuestField(questText))
         {
             comment = questText;
+            journalQBits.insert(*parsedId);
         }
 
         if (isMeaningfulQuestField(noteText))
@@ -2293,7 +2297,7 @@ int main(int argc, char **argv)
     lookups.placedMonsterNames = loadPlacedMonsterNames(assetFileSystem, tablePaths.placeMon);
     lookups.spellNames = loadSpellNames(assetFileSystem, tablePaths.spells);
     std::string questNotesError;
-    lookups.questNotes = loadQuestNotes(assetFileSystem, tablePaths.quests, questNotesError);
+    lookups.questNotes = loadQuestNotes(assetFileSystem, tablePaths.quests, lookups.journalQuestQBits, questNotesError);
 
     if (!questNotesError.empty())
     {

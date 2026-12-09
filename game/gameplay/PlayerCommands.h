@@ -13,6 +13,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <vector>
 
 namespace OpenYAMM::Game
 {
@@ -156,7 +157,29 @@ public:
     // How many commands of the kind the session has taken, for the console's `commands` and for tests.
     uint64_t count(PlayerCommandKind kind) const;
 
+    // Arcane Missiles after the first, which leave one by one (PartyMissileVolley): fired here, in the game that runs
+    // the world, for the player who cast them. A volley lives only on its map and is not saved: a save, a load or a
+    // map change drops what is left of it (dropMissileVolleys). A party paid it whole at the cast; a solo channel's
+    // missiles not fired are not paid.
+    void updateMissileVolleys(float deltaSeconds);
+    void dropMissileVolleys();
+    size_t missileVolleyCount() const;
+
 private:
+    struct PendingMissileVolley
+    {
+        PlayerId player = LocalPlayer;
+        const IGameplayWorldRuntime *pWorldRuntime = nullptr;
+        PartyMissileVolley volley;
+        size_t nextShotIndex = 0;
+        float secondsToNextShot = 0.0f;
+    };
+
+    void queueMissileVolley(PlayerId player, const PartySpellCastRequest &request, PartySpellCastResult &result);
+    // Fires what is due; false once the volley is over (all fired, the channel broken, no target left).
+    bool advanceMissileVolley(IGameplayWorldRuntime &worldRuntime, PendingMissileVolley &pending, bool turnBased);
+    void endMissileVolley(const PendingMissileVolley &pending);
+
     void note(PlayerCommandKind kind);
     void noteMapMoveAskedBy(PlayerId player);
     PartySpellCastRequest requestForTarget(
@@ -174,5 +197,6 @@ private:
     GameSession &m_session;
     IPlayerCommandRemote *m_pRemote = nullptr;
     std::array<uint64_t, size_t(PlayerCommandKind::Count)> m_counts = {};
+    std::vector<PendingMissileVolley> m_missileVolleys;
 };
 }

@@ -695,3 +695,11 @@ Note bit	Autonote Text	Category	Owner
 694	Protection from Magic = Remove Curse + Water Breathing	potion	Shared
 695	Protection from Magic = Cure Insanity + Bless	potion	Shared
 696	0	Misc	Shared
+697	Rowena Starwright, Expert teacher of Arcane Magic, lives in the Bowes Residence in Harmondale.	teacher	Antagarich
+698	Corvin Spellwick, Expert teacher of Arcane Magic, lives in the Benson Residence in the Bracada Desert.	teacher	Antagarich
+699	The Master of Arcane Magic, Maelis Veilmont, can be found in the Eversmyle Residence in Steadwick.	teacher	Antagarich
+700	The Grand Master of Arcane Magic, Alaric Thornquill, teaches in the entrance hall of the School of Sorcery.	teacher	Antagarich
+701	Thalric Runebinder, Expert instructor of Arcane Magic, keeps rooms at the Hostel in Ravenshore.	teacher	Jadame
+702	Bazil Sigilmark, Expert instructor of Arcane Magic, lives in Aislen's House on Dagger Wound Island.	teacher	Jadame
+703	Velka Hexwright, Master of Arcane Magic, lives in the House of Benefice in Shadowspire.	teacher	Jadame
+704	Ithilar Starweave, Grand Master of the Arcane, lives in the Greydawn Residence in Alvar.	teacher	Jadame

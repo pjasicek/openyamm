@@ -1,0 +1,9 @@
+A frozen ringing shimmer hanging in the air: a thin high metallic tone sustained and still, with a faint glassy hiss, motionless and eerie. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

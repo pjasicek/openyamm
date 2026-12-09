@@ -9558,6 +9558,10 @@ private:
         Vec3 pivot;
         int turnAxis = 0;
         double degrees = 0.0;
+        // `turn.spin` (Kore W-6): it keeps turning about the line (`degrees` may then be left out).
+        std::optional<LoweredSpin> spin;
+        // `turn.bodies`: what its moving faces do to a body in their way; empty: the engine's default (ignore).
+        std::string bodies;
         LoweredSurface surface;
         LoweredSurface topSurface;
         std::optional<LoweredSurface> endSurface;
@@ -13024,10 +13028,43 @@ private:
                 const YAML::Node pivot = turn.IsMap() ? turn["pivot"] : YAML::Node();
                 const std::string axis = turn.IsMap() ? textOr(turn, "axis", "") : std::string();
                 const double degrees = turn.IsMap() ? numberOr(turn, "degrees", 0.0) : 0.0;
+                const YAML::Node spin = turn.IsMap() ? turn["spin"] : YAML::Node();
+                const std::string bodies = turn.IsMap() ? textOr(turn, "bodies", "") : std::string();
+
+                // Kore W-6: a spinner (`spin`) keeps turning, switched by evt.SpinMover; it needs no `degrees`.
+                if (spin)
+                {
+                    LoweredSpin read;
+                    read.degreesPerSecond = numberOr(spin, "degrees_per_second", 0.0);
+                    read.spinUpSeconds = numberOr(spin, "spin_up_seconds", 1.0);
+                    read.spinDownSeconds = numberOr(spin, "spin_down_seconds", 1.0);
+                    read.startOn = textOr(spin, "start_on", "false") == "true";
+
+                    if (!spin.IsMap() || read.degreesPerSecond == 0.0 || read.spinUpSeconds < 0.0
+                        || read.spinDownSeconds < 0.0)
+                    {
+                        issue("objects.yml", path + ".turn.spin", "a spinner needs `spin: {degrees_per_second: d}` "
+                            "(not 0; negative turns the other way), with `spin_up_seconds` and `spin_down_seconds` "
+                            "(0 or more, 1 when left out) and `start_on` (false when left out)", "schema");
+                        continue;
+                    }
+
+                    mover.spin = read;
+                }
+
+                if (!bodies.empty() && bodies != "ignore" && bodies != "hold" && bodies != "reverse"
+                    && bodies != "push")
+                {
+                    issue("objects.yml", path + ".turn.bodies", "bodies is ignore, hold, reverse or push", "schema");
+                    continue;
+                }
+
+                mover.bodies = bodies;
 
                 if (!pivot || !pivot.IsSequence() || pivot.size() != 3
-                    || (axis != "x" && axis != "y" && axis != "z") || std::abs(degrees) < 1.0
-                    || std::abs(degrees) > 360.0)
+                    || (axis != "x" && axis != "y" && axis != "z")
+                    || (spin ? degrees != 0.0 && (std::abs(degrees) < 1.0 || std::abs(degrees) > 360.0)
+                             : std::abs(degrees) < 1.0 || std::abs(degrees) > 360.0))
                 {
                     issue("objects.yml", path + ".turn", "a turning mover needs `turn: {pivot: [x, y, height], axis: "
                         "x|y|z, degrees: d}`: a point of the line it turns about (its height measured as `bottom` "
@@ -13393,11 +13430,13 @@ private:
                                                        : Vec3{p.x * c - p.y * s, p.x * s + p.y * c, p.z};
                     return direction ? r : Vec3{r.x + mover.pivot.x, r.y + mover.pivot.y, r.z + mover.pivot.z};
                 };
-                const int steps = std::max(2, static_cast<int>(std::ceil(std::abs(mover.degrees) / 15.0)));
+                // A spinner goes all the way round.
+                const double range = mover.spin ? 360.0 : mover.degrees;
+                const int steps = std::max(2, static_cast<int>(std::ceil(std::abs(range) / 15.0)));
 
                 for (int step = 1; step <= steps && !refused; ++step)
                 {
-                    const double angle = mover.degrees * step / steps;
+                    const double angle = range * step / steps;
 
                     for (size_t blockIndex = 0; blockIndex < blocks.size() && !refused; ++blockIndex)
                     {
@@ -13415,7 +13454,7 @@ private:
 
                                 issue("objects.yml", path + (blockIndex == 0 ? std::string(".turn")
                                     : ".parts[" + std::to_string(blockIndex - 1) + "]"), "turned "
-                                    + formatNumber(std::round(angle)) + " of its " + formatNumber(mover.degrees)
+                                    + formatNumber(std::round(angle)) + " of its " + formatNumber(range)
                                     + " degrees, the mover's corner comes to [" + formatNumber(std::round(at.x)) + ", "
                                     + formatNumber(std::round(at.y)) + ", " + formatNumber(std::round(at.z)) + "], "
                                     + (inside ? "above the ceiling of " + room.id : "outside " + room.id) + ": a "
@@ -13427,7 +13466,8 @@ private:
                     }
                 }
 
-                for (size_t blockIndex = 0; blockIndex < blocks.size() && !refused; ++blockIndex)
+                for (size_t blockIndex = 0; blockIndex < blocks.size() && !refused && mover.degrees != 0.0;
+                     ++blockIndex)
                 {
                     for (const bool lid : {true, false})
                     {
@@ -13492,6 +13532,8 @@ private:
                     mover.turnAxis == 2 ? 1.0 : 0.0};
                 lowered.degrees = mover.degrees;
                 lowered.turnSpeed = mover.speed;
+                lowered.spin = mover.spin;
+                lowered.bodies = mover.bodies;
             }
 
             mover.lift = m_lowered.lifts.size();
@@ -14469,6 +14511,13 @@ private:
                 }
                 chest.gold = static_cast<int>(numberOr(node, "gold", 0.0));
                 chest.trapLevel = static_cast<int>(numberOr(node, "trap_level", 0.0));
+                chest.refill = textOr(node, "refill", "true") != "false";
+
+                if (!chest.refill && node["random_levels"])
+                {
+                    issue("objects.yml", path + ".refill", "a chest with random_levels is the game's own chest "
+                        "record, which always refills: refill: false needs a chest without random_levels", "value");
+                }
 
                 if (const YAML::Node items = node["items"])
                 {
@@ -17069,6 +17118,31 @@ private:
                 }
             }
 
+            // `follows` (Kore W-7): the surface rides a door's or a mover's travel.
+            if (const std::string follows = textOr(node, "follows", ""); !follows.empty())
+            {
+                const auto door = std::find_if(m_lowered.doors.begin(), m_lowered.doors.end(),
+                    [&follows](const LoweredDoor &candidate) { return candidate.id == follows; });
+                const auto mover = std::find_if(m_lowered.lifts.begin(), m_lowered.lifts.end(),
+                    [&follows](const LoweredLift &candidate) { return candidate.id == follows; });
+
+                if (door != m_lowered.doors.end())
+                {
+                    water.moverDoorId = door->doorId;
+                }
+                else if (mover != m_lowered.lifts.end())
+                {
+                    water.moverDoorId = mover->doorId;
+                }
+
+                if (!water.moverDoorId)
+                {
+                    issue("objects.yml", path + ".follows", follows + " is no door or mover of objects.yml: the surface "
+                        "follows a door's or a mover's travel (door:sluice, mover:cistern_lid)", "reference");
+                    continue;
+                }
+            }
+
             m_lowered.water.push_back(water);
         }
     }
@@ -18717,6 +18791,27 @@ private:
 
             monster.attributes |= 0x00010000u;
             m_hiddenMonsterGroups.insert(monster.group);
+        }
+
+        // Standing in view but resting until hurt or woken by its group (evt.WakeGroup from a `lua` effect).
+        if (textOr(node, "dormant", "false") == "true")
+        {
+            if (monster.group <= 0)
+            {
+                issue("objects.yml", path + ".dormant", "a resting monster is woken by its group "
+                    "(a `lua` effect calling evt.WakeGroup(<group>)): give it `group: <number>`", "schema");
+                return false;
+            }
+
+            if ((monster.attributes & 0x00010000u) != 0)
+            {
+                issue("objects.yml", path + ".dormant", "`dormant` and `hidden` both hold the monster back: a "
+                    "hidden one waits unseen until {show_actors}, a dormant one stands in view until woken. Keep one",
+                    "schema");
+                return false;
+            }
+
+            monster.dormant = true;
         }
 
         return true;

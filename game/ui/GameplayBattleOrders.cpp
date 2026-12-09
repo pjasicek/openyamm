@@ -1522,6 +1522,7 @@ void drawOrderIcon(GameplayScreenRuntime &context, const GameplayObsidianPainter
     if (const SpellEntry *pSpell = orderSpell(context, member, order))
     {
         painter.spellIcon(uint32_t(pSpell->id), inner, dim);
+        painter.spellCooldown(member, uint32_t(pSpell->id), inner);
     }
 }
 
@@ -2189,8 +2190,9 @@ void renderQuickKeys(GameplayScreenRuntime &context, const GameplayObsidianPaint
         if (pSpell != nullptr)
         {
             const float inset = std::max(1.0f, painter.scale());
-            painter.spellIcon(uint32_t(pSpell->id),
-                {icon.x + inset, icon.y + inset, icon.width - 2 * inset, icon.height - 2 * inset}, false);
+            const Rect inner = {icon.x + inset, icon.y + inset, icon.width - 2 * inset, icon.height - 2 * inset};
+            painter.spellIcon(uint32_t(pSpell->id), inner, false);
+            painter.spellCooldown(member, uint32_t(pSpell->id), inner);
         }
         else
         {

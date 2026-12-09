@@ -12,6 +12,7 @@
 #include <bx/math.h>
 
 #include <array>
+#include <limits>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -33,12 +34,16 @@ public:
     {
         bgfx::VertexBufferHandle vertices = BGFX_INVALID_HANDLE;
         bgfx::IndexBufferHandle indices = BGFX_INVALID_HANDLE;
-        // Land, shore and lava cells first, then cells of open water (drawn only without the water renderer; with a
-        // shore, only those whose seabed lies entirely below the opaque water). The land starts with the triangles
+        // Land, shore and lava cells first, then the drawn seabed of open water lying wholly under it (with a shore;
+        // the main views only: it casts no sun shadow, and a water reflection whose plane lies above seabedTop clips
+        // all of it), then the cells of open water drawn only without the water renderer (with a shore, those whose
+        // seabed is hidden by opaque water at any view down to about 5 degrees). The land starts with the triangles
         // whose pixels read one material only, drawn with the single-material program.
         uint32_t singleIndexCount = 0;
         uint32_t landIndexCount = 0;
+        uint32_t seabedIndexCount = 0;
         uint32_t waterIndexCount = 0;
+        float seabedTop = -std::numeric_limits<float>::max();
         bx::Vec3 boundsMin = {0.0f, 0.0f, 0.0f};
         bx::Vec3 boundsMax = {0.0f, 0.0f, 0.0f};
     };

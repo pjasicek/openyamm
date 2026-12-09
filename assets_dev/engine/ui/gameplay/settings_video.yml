@@ -560,7 +560,7 @@ elements:
     - id: SettingsVideoGroup8
       anchor: top_left
       offset_x: 0.0
-      offset_y: 1570.5102
+      offset_y: 1620.9523
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -2331,10 +2331,57 @@ elements:
       asset:
         default: hud_x2/menus/omenu_toggle_off.png
         selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsVideoKeepCorpsesLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1566.2435
+      width: 435.7333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Keep bodies
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsVideoKeepCorpsesDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1582.452
+      width: 435.7333
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Slain creatures stay where they fell until looted, instead of leaving a loot satchel. Costs more rendering
+          on busy maps.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsVideoKeepCorpsesControl
+      anchor: top_left
+      offset_x: 453.3333
+      offset_y: 1569.7856
+      width: 70.4
+      height: 32.158
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_toggle_off.png
+        selected: hud_x2/menus/omenu_toggle_on.png
     - id: SettingsVideoSurfaceMaterialsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1596.1102
+      offset_y: 1646.5523
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2351,7 +2398,7 @@ elements:
     - id: SettingsVideoSurfaceMaterialsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1612.3187
+      offset_y: 1662.7608
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -2368,7 +2415,7 @@ elements:
     - id: SettingsVideoSurfaceMaterialsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1599.6523
+      offset_y: 1650.0944
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2380,7 +2427,7 @@ elements:
     - id: SettingsVideoSurfaceParallaxLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1646.5523
+      offset_y: 1696.9944
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2397,7 +2444,7 @@ elements:
     - id: SettingsVideoSurfaceParallaxDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1662.7608
+      offset_y: 1713.2029
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2414,7 +2461,7 @@ elements:
     - id: SettingsVideoSurfaceParallaxControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1644.336
+      offset_y: 1694.7781
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2426,7 +2473,7 @@ elements:
     - id: SettingsVideoSurfaceReflectionsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1685.4776
+      offset_y: 1735.9197
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2443,7 +2490,7 @@ elements:
     - id: SettingsVideoSurfaceReflectionsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1701.6861
+      offset_y: 1752.1282
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2460,7 +2507,7 @@ elements:
     - id: SettingsVideoSurfaceReflectionsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1683.2613
+      offset_y: 1733.7034
       width: 70.4
       height: 32.158
       z_index: 10

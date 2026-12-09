@@ -1,6 +1,7 @@
 #include <doctest/doctest.h>
 
 #include "game/events/EventRuntime.h"
+#include "game/gameplay/ActorModelPresentation.h"
 #include "game/gameplay/CinematicRuntime.h"
 
 #include <algorithm>
@@ -444,6 +445,32 @@ TEST_CASE("Actor presentations turn and play over the actor's own state")
     CHECK(events.decorationAims[9].offset[2] == doctest::Approx(-50.0f));
     advanceDecorationAims(events, 5.0f);
     CHECK(events.decorationAims[9].offset[2] == doctest::Approx(-100.0f));
+}
+
+TEST_CASE("A script's clip played over the motion shows instead of the gait (Kore, lane C's held clip)")
+{
+    EventRuntimeState events;
+    events.actorPresentations[1].clip = "Sleep";
+    events.actorPresentations[1].hold = true;
+    events.actorPresentations[1].overMotion = true;
+    events.actorPresentations[2].clip = "Dock";
+    events.actorPresentations[2].hold = true;
+    GameplayRuntimeActorState over = {};
+    applyActorPresentation(&events, 1, over);
+    CHECK(over.scriptedClip == "Sleep");
+    CHECK(over.scriptedClipOverMotion);
+    GameplayRuntimeActorState plain = {};
+    applyActorPresentation(&events, 2, plain);
+    CHECK_FALSE(plain.scriptedClipOverMotion);
+
+    // A walking body with a gait plays it, unless a clip plays over the motion; a body without a gait never does.
+    CHECK(actorModelLocomotes(true, true, false, false, false));
+    CHECK_FALSE(actorModelLocomotes(true, true, false, false, true));
+    CHECK_FALSE(actorModelLocomotes(true, false, true, false, true));
+    CHECK(actorModelLocomotes(true, false, true, false, false));
+    CHECK(actorModelLocomotes(true, false, false, true, false));
+    CHECK_FALSE(actorModelLocomotes(false, true, true, true, false));
+    CHECK_FALSE(actorModelLocomotes(true, false, false, false, false));
 }
 
 TEST_CASE("Ambient cinematics keep the view, and a key may sit at its shot's end")

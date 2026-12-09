@@ -1,0 +1,10 @@
+Time halting in an instant: one huge heavy downbeat impact with deep sub bass and a resonant gong-like metal strike, the air sucked out of the room, everything cut off. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20
+score_bias: power

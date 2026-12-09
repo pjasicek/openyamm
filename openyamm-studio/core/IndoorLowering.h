@@ -321,6 +321,17 @@ struct LoweredDoor
     std::array<double, 3> axis = {0.0, 0.0, 1.0};
 };
 
+// `movers[].turn.spin` (Kore W-6): a mover that keeps turning about its line (the scene mover's `spin`), started,
+// stopped and reversed by `evt.SpinMover(door, "on" | "off" | "toggle" | "reverse")`.
+struct LoweredSpin
+{
+    // Signed: negative turns the other way about the axis.
+    double degreesPerSecond = 0.0;
+    double spinUpSeconds = 1.0;
+    double spinDownSeconds = 1.0;
+    bool startOn = false;
+};
+
 // A lift: a block of floor that an event raises and lowers. To the engine it is a door whose faces are walked on.
 struct LoweredLift
 {
@@ -342,6 +353,10 @@ struct LoweredLift
     std::array<double, 3> axis = {};
     double degrees = 0.0;
     double turnSpeed = 90.0;
+    // `turn.spin`: it keeps turning (with `degrees` 0 it has no swing of its own); `turn.bodies`: the scene mover's
+    // `bodies` (ignore, hold, reverse, push), empty for the engine's default.
+    std::optional<LoweredSpin> spin;
+    std::string bodies;
 };
 
 struct LoweredChest
@@ -355,6 +370,8 @@ struct LoweredChest
     int randomItems = 3;
     int gold = 0;
     int trapLevel = 0;
+    // `refill: false`: the chest keeps its contents through a map refill (the item source's `refill: false`).
+    bool refill = true;
     std::vector<int> items;
     // One more roll for each of these treasure levels (`random_levels`). A chest that has any is written as the
     // game's own chest record (the scene's `initial_state.chests`) instead of a loot container.
@@ -387,6 +404,8 @@ struct LoweredMonster
     int sector = 0;
     // Keeps its place (the scene's `immobile`): it neither wanders nor walks after anyone.
     bool immobile = false;
+    // Rests until hurt or woken (`dormant`, the scene's dormant; evt.WakeGroup wakes its group).
+    bool dormant = false;
     // Its home radius (`leash`, the scene's leash_radius): it holds its place and fights within this distance of it;
     // 0 for none.
     int leash = 0;
@@ -526,6 +545,9 @@ struct LoweredWater
     // The view's fog while the eye is inside: the scene's `fog` block of a water volume, as given (checked by the
     // game's parser); undefined for the map's own fog.
     YAML::Node fog;
+    // `follows` (Kore W-7): the door number of the door or mover whose travel moves the surface (the scene's
+    // `mover_door_id`); none: the surface stands.
+    std::optional<int> moverDoorId;
 };
 
 // A thing the build places as a marker (a decoration, a light, a spawn point), by its project id: where it stands,

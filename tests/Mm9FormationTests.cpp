@@ -197,13 +197,21 @@ TEST_CASE("MM9 formation builder keeps the accepted design's geometry")
     CHECK(accept.x == doctest::Approx(panel.x + panel.width / 2 + 8));
     CHECK(cancel.y == doctest::Approx(panel.y + panel.height - 40));
 
-    // The button in the followers' place under the minimap.
+    // The button under the minimap, a tab like the followers' head and the combat log's sword: their size and frame.
     UiLayoutManager hud;
     REQUIRE(hud.loadLayoutText("gameplay.yml", loadSource("assets_dev/engine/ui/gameplay/gameplay.yml")));
     const UiLayoutManager::LayoutElement *pButton = hud.findElement("Mm9FormationButton");
     REQUIRE(pButton != nullptr);
     CHECK(pButton->anchor == UiLayoutManager::LayoutAnchor::TopRight);
-    CHECK(pButton->offsetX == doctest::Approx(-4));
-    CHECK(pButton->offsetY == doctest::Approx(148));
-    CHECK(pButton->width == doctest::Approx(24));
+
+    for (const char *pTabId : {"OutdoorFollowerToggle", "CombatLogToggle"})
+    {
+        const UiLayoutManager::LayoutElement *pTab = hud.findElement(pTabId);
+        REQUIRE(pTab != nullptr);
+        CHECK(pButton->offsetY == doctest::Approx(pTab->offsetY));
+        CHECK(pButton->width == doctest::Approx(pTab->width));
+        CHECK(pButton->height == doctest::Approx(pTab->height));
+        CHECK(pButton->primaryAsset == pTab->primaryAsset);
+        CHECK(pButton->selectedAsset == pTab->selectedAsset);
+    }
 }

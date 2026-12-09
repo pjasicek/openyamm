@@ -174,6 +174,10 @@ std::array<int, 7> implantConverterChanges(const std::array<int, 7> &totals, flo
 uint32_t itemSlayingKindFlag(const std::string &flag);
 // The kinds an effect's Slaying flags name.
 uint32_t itemSlayingKindFlags(const ItemContentEffect &effect);
+// An effect flag HalfLearnedSkill<School> (HalfLearnedSkillLightMagic, ... for the nine magic schools): the wearer's
+// skill in that school rises by half its learned level, as the "of <School> Magic" enchantment (Xeen's Solaris, D-247).
+// The school's skill name, or empty for any other flag.
+std::string itemHalfLearnedSkillFlagSkill(const std::string &flag);
 
 struct ItemSetBonusDefinition
 {

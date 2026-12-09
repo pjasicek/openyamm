@@ -105,6 +105,7 @@ public:
     size_t extraPermanentWisps(SkillMastery mastery) const override;
     bool protectionFromMagicRaisesResistances() const override;
     bool fireSpikeReplacesOldest() const override;
+    int powerDrawRefundCap(int manaCost) const override;
     // The auras a party has in effect now, by spell id: those of its conscious holders and its fixed ones with time
     // left. Changes nothing (updateAuras ends the auras that are over).
     // With the auras lent to the party in play by other players' parties near it, where those are the stronger.

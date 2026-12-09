@@ -1,0 +1,9 @@
+A ball of humming purple plasma thrown: a quick whooshing zhoom of buzzing energy, a gentle crackle, cut short. No music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

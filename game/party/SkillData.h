@@ -45,6 +45,8 @@ constexpr uint32_t FirstRulesetSkillId = 44;
 // MAW's skills had their ids. An ordinary skill raised with skill points; every class can reach Grandmaster, but only a
 // script teaches it (the Archive of the Eaten), so no class card or mercenary lists it (isTaughtOnlySkill).
 constexpr uint32_t ImplantsSkillId = 48;
+// Arcane Magic, the tenth magic school (spells 133-143), came after Implants. An ordinary class skill.
+constexpr uint32_t ArcaneMagicSkillId = 49;
 
 struct CharacterSkill
 {

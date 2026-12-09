@@ -1,0 +1,84 @@
+# Time Stop (143, ArcaneSpellRules.h): a Grandmaster stop of skill 10 freezes every monster for 3 + 10 x 0.2 = 5 s.
+# A Mercenary Captain walking up from 1200 east stays where it stood, and an Air Elemental's bolt fired the moment
+# before hangs in the air. The caster recovers the table's 30 ticks (0.5 s), and another stop within the 30 s
+# cooldown is refused, naming the seconds left. A second cast during the stop is refused. Skill 10 casts it twice a
+# day: the second cast after the stop works, a third is refused. A solo hero recovers the same 0.5 s.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_time_stop.yml --scenario-no-color
+id: arcane.maw_time_stop
+title: "Arcane MAW: Time Stop freezes the monsters and their missiles, twice a day at skill 10"
+world: mm6
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # The Elemental (last-1) is held and fires once; the Captain (last) walks.
+  - spawn_actor: {monster_id: 525, x: -9728, y: -9819, z: 300}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "projectile actor last attack1 at_party", expect_contains: "Projectile fired"}
+  - spawn_actor: {monster_id: 195, x: -8528, y: -11319, z: 160}
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 10, mastery: 4, keep_recovery: true, expect_status: succeeded}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: time_stop, effect_min: 4.95, effect_max: 5.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_min: 4.95, effect_max: 5.0}}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {recovering_members: 0}
+  # The cooldown: 29.4 s are left, shown as 30.
+  - cast_spell:
+      {member_index: 0, spell_id: 143, skill: 10, mastery: 4, keep_recovery: true, keep_cooldown: true,
+       expect: refused, expect_status: failed, expect_status_text: "ready again in 30 s"}
+  - advance_runtime: {seconds: 2.4}
+  - assert: {actor_count: {monster_id: 195, near: [-8528, -11319, 30], min: 1, max: 1}}
+  - assert: {projectiles: {source_monster_id: 525, min_count: 1}}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_min: 1.9, effect_max: 2.05}}
+  - advance_runtime: {seconds: 2.2}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_max: 0.0}}
+  - advance_runtime: {seconds: 3.5}
+  - assert: {actor_count: {monster_id: 195, near: [-8528, -11319, 30], min: 0, max: 0}}
+  # The day's second stop; another while it lasts is refused, and none is left once it ends. (A scenario cast clears
+  # the member's recovery and cooldowns, so these come after the recovery and cooldown checks.)
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 10, mastery: 4, expect_status: succeeded}
+  - cast_spell:
+      {member_index: 0, spell_id: 143, skill: 10, mastery: 4, expect: refused, expect_status: failed,
+       expect_status_text: "Time already stands still"}
+  - advance_runtime: {seconds: 5.5}
+  - cast_spell:
+      {member_index: 0, spell_id: 143, skill: 10, mastery: 4, expect: refused, expect_status: failed,
+       expect_status_text: "No Time Stop casts left today"}
+  # A solo hero's stop costs the same 30 ticks of recovery.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 10, mastery: 4, keep_recovery: true, expect_status: succeeded}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 0.4}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {recovering_members: 0}

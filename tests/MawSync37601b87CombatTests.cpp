@@ -172,8 +172,9 @@ TEST_CASE("MAW sync 37601b87 B2: legendary 29's stack is the hit's speed, less f
     CHECK(mawLegendaryDamageTakenStack(rules, member, items, false, 0, true, false) == doctest::Approx(melee));
     CHECK(mawLegendaryDamageTakenStack(rules, member, items, false, 0, false, false) == doctest::Approx(bow * 0.5));
     CHECK(mawLegendaryDamageTakenStack(rules, member, items, false, 0, false, true) == doctest::Approx(bow * 0.25));
+    // A spell: MAW's 1.015^Learning, at the cast's share of 1 / 1.016^Learning (user, 2026-12-08).
     CHECK(mawLegendaryDamageTakenStack(rules, member, items, false, 11, false, false)
-        == doctest::Approx(std::pow(1.015, 10)));
+        == doctest::Approx(std::pow(1.015, 10) / std::pow(1.016, 10)));
 
     // A Death Knight's spell counts the melee speed.
     member.className = "DeathKnight";

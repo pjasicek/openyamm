@@ -1,0 +1,35 @@
+# Lane E item 4: Arcane Cage held on each caged monster (spell_auras.yml creature_hold), its break, and a Warding
+# Rune's root while it holds. oute3, looking east; HUD off. Two Minotaur Battleleaders held in place (actor immobile)
+# 500 ahead, 360 apart. Each step but a wait takes 0.35 s: the cage (Grandmaster skill 10: 3.5 s) is captured about
+# 0.95 and 2.3 s after the cast; the minimized game runs slower than the wall clock, so its break falls in one of the
+# frames a-f (f in the run kept; the others were deleted).
+output_dir: ..
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - console: actor kill 4000
+  - console: actor spawn 66 1 -9228 -11499 161
+  - console: actor immobile last on
+  - console: actor spawn 66 1 -9228 -11139 161
+  - console: actor immobile last on
+  - wait: 0.5
+  - console: projectile cast 141 nearest 10 4
+  - wait: 0.6
+  - capture: 05_cage_held_outdoor_start
+  - wait: 1.0
+  - capture: 06_cage_held_outdoor
+  - wait: 0.95
+  - capture: 07_cage_break_outdoor_a
+  - capture: 07_cage_break_outdoor_b
+  - capture: 07_cage_break_outdoor_c
+  - capture: 07_cage_break_outdoor_d
+  - capture: 07_cage_break_outdoor_e
+  - capture: 07_cage_break_outdoor_f
+  - wait: 1.0
+  - capture: 08_cage_after_outdoor
+  - console: projectile cast 139 nearest 10 4
+  - wait: 0.9
+  - capture: 09_root_held_outdoor
+  - wait: 1.6
+  - capture: 10_root_held_outdoor_later

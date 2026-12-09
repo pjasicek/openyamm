@@ -213,15 +213,25 @@ TEST_CASE("MAW crowd control lasts as the duration table shows")
         {
             CAPTURE(row.spellId);
             CAPTURE(column);
-            // Dragon Fear follows its mastery only, without Ascension or resistance.
+            // Dragon Fear follows its mastery only, without Ascension or resistance. MAW's table: the school at the
+            // Ascension.
             const double seconds = 2
-                * mawCrowdControlMinutes(*pSpell, masteries[column], ascension[column], resistances[column], false);
+                * mawCrowdControlMinutes(
+                    *pSpell, masteries[column], ascension[column], ascension[column], resistances[column], false);
             CHECK(seconds == doctest::Approx(row.seconds[column]).epsilon(0.005));
         }
     }
 
     // A party of one holds monsters twice as long.
-    CHECK(mawCrowdControlMinutes(*mawCrowdControlSpell(35), SkillMastery::Normal, 0, 0, true) == doctest::Approx(6));
+    CHECK(mawCrowdControlMinutes(*mawCrowdControlSpell(35), SkillMastery::Normal, 0, 0, 0, true) == doctest::Approx(6));
+
+    // Ascension above the school no longer slows the cast, so it counts only up to the school here (user,
+    // 2026-12-08): Grandmaster Slow at Ascension 50 and school 20 holds as long as at Ascension 20.
+    const MawCrowdControlSpell &slow = *mawCrowdControlSpell(60);
+    CHECK(mawCrowdControlMinutes(slow, SkillMastery::Grandmaster, 50, 20, 0, false)
+        == doctest::Approx(mawCrowdControlMinutes(slow, SkillMastery::Grandmaster, 20, 20, 0, false)));
+    CHECK(mawCrowdControlDelay(100, 50, 20) == 100);
+    CHECK(mawCrowdControlDelay(100, 20, 50) == int(std::floor(100 * std::pow(1.015, -30) + 0.5)));
 }
 
 TEST_CASE("MAW diminishing returns shorten recasts and then make monsters immune")

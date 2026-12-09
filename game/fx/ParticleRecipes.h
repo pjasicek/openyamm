@@ -78,6 +78,17 @@ enum class ProjectileRecipe
     ColdTrap,
     PoisonTrap,
     Armageddon,
+    // Arcane Magic (devdocs/plans/ARCANE_IMPLEMENTATION.md), bound by spell: the missiles' flights, Warding Rune's
+    // rune and blast, and the areas' looks (WorldFxSystem::spawnSpellImpactEffect).
+    ArcaneMagicArrow,
+    ArcaneForceWave,
+    ArcaneSpellReaver,
+    ArcaneMissiles,
+    ArcaneWardingRune,
+    ArcanePowerDraw,
+    ArcaneCage,
+    ArcaneManaStorm,
+    ArcaneTimeStop,
     GenericParticleTrail,
     GenericFireTrail,
     GenericLineTrail,

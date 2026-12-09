@@ -1,7 +1,7 @@
 # Written by oymap install: the Map Studio project this map was built from. The game's `pin` copies it into
 # every pin made on the map; `oymap pins import` files the pin into that project.
 project: "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/maps/d09"
-revision: "409a9d98eae5aeecd4a1cb0f4a576369"
+revision: "776fe621e18fea587366f1c036da94c4"
 lock_hash: "a58f2d59b49db75f7895116793f162bb"
 # Where a party arrives (`into: {map, arrival}` and a neighbour's `arrival: <name>` of other maps).
 arrivals:

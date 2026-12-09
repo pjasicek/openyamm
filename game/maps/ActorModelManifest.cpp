@@ -42,7 +42,6 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
                 error = "actor model manifest attack_timing must be sprite or clip: " + path;
                 return false;
             }
-            const bool clipsTimeAttacks = attackTiming == "clip";
             const bool fidgetVariants = document["fidget_variants"].as<bool>(false);
             const std::string gait = document["gait"].as<std::string>("speed");
             if (gait != "speed" && gait != "intent")
@@ -61,8 +60,14 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
                     error = path + ": unknown or duplicate actor model descriptor: " + descriptor;
                     return false;
                 }
+                const std::optional<bool> entryClipsTimeAttacks = actorEntryClipsTimeAttacks(entry, attackTiming);
+                if (!entryClipsTimeAttacks)
+                {
+                    error = path + ": " + descriptor + ": attack_timing must be sprite or clip";
+                    return false;
+                }
                 const auto [iterator, inserted] = m_entries.try_emplace(pMonster->internalName,
-                    Entry{entry, path, clipsTimeAttacks, fidgetVariants, gaitFollowsIntent});
+                    Entry{entry, path, *entryClipsTimeAttacks, fidgetVariants, gaitFollowsIntent});
                 if (!inserted)
                 {
                     if (!active)
@@ -71,7 +76,7 @@ bool ActorModelManifest::load(const Engine::AssetFileSystem &assets, const std::
                             + ": " + descriptor;
                         return false;
                     }
-                    iterator->second = Entry{entry, path, clipsTimeAttacks, fidgetVariants, gaitFollowsIntent};
+                    iterator->second = Entry{entry, path, *entryClipsTimeAttacks, fidgetVariants, gaitFollowsIntent};
                 }
             }
         }
@@ -327,6 +332,16 @@ const ActorModelManifest::Entry *ActorModelManifest::find(const std::string &des
 {
     const auto iterator = m_entries.find(descriptor);
     return iterator != m_entries.end() ? &iterator->second : nullptr;
+}
+
+std::optional<bool> actorEntryClipsTimeAttacks(const YAML::Node &entry, const std::string &fileTiming)
+{
+    const std::string timing = entry["attack_timing"] ? entry["attack_timing"].as<std::string>() : fileTiming;
+    if (timing != "sprite" && timing != "clip")
+    {
+        return std::nullopt;
+    }
+    return timing == "clip";
 }
 
 ActorAttackTiming actorAttackTiming(const ActorModelManifest *pModels, int16_t monsterId,

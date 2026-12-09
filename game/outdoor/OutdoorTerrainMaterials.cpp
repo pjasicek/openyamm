@@ -687,9 +687,15 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
         return std::popcount(layers) == 1;
     };
     // With a shore, an open-water cell's seabed is drawn where any of its vertices lies shallower than the depth at
-    // which the water turns opaque. The water's opacity follows the same rendered heights, so it is already opaque
-    // wherever the seabed ends.
-    const auto seabedVisible = [&](int cellX, int cellY)
+    // which the water turns opaque, and in the open-water cells up to marginCells beyond: the water's opacity follows
+    // the depth straight down, so a slanting view enters the see-through shallows and meets the seabed under deeper
+    // water further out, at most seabed_depth / tan(angle) away (issue #93: the sky showed through the shallows at
+    // Castle Ironfist's beach). The margin covers views down to MinimumSeabedViewSlope (about 5.5 degrees, two cells
+    // at seabed_depth 96); flatter views are mostly the surface's reflection.
+    constexpr float MinimumSeabedViewSlope = 0.096f;
+    const int marginCells = shore ? std::clamp(int(std::ceil(shore->seabedDepth / MinimumSeabedViewSlope
+        / float(OutdoorMapData::TerrainTileSize))), 1, 8) : 0;
+    const auto seabedShallow = [&](int cellX, int cellY)
     {
         for (int subY = 0; subY <= steps; ++subY)
         {
@@ -704,6 +710,42 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
             }
         }
         return false;
+    };
+    std::vector<uint8_t> seabedDrawn;
+    if (shore)
+    {
+        std::vector<uint8_t> shallow(size_t(gridCells()) * gridCells(), 0);
+        for (int cellY = 0; cellY < gridCells(); ++cellY)
+        {
+            for (int cellX = 0; cellX < gridCells(); ++cellX)
+            {
+                shallow[size_t(cellY) * gridCells() + cellX] = seabedShallow(cellX, cellY) ? 1 : 0;
+            }
+        }
+        seabedDrawn.assign(shallow.size(), 0);
+        for (int cellY = 0; cellY < gridCells(); ++cellY)
+        {
+            for (int cellX = 0; cellX < gridCells(); ++cellX)
+            {
+                for (int dy = -marginCells; dy <= marginCells; ++dy)
+                {
+                    for (int dx = -marginCells; dx <= marginCells; ++dx)
+                    {
+                        const int x = cellX + dx;
+                        const int y = cellY + dy;
+                        if (x >= 0 && y >= 0 && x < gridCells() && y < gridCells()
+                            && shallow[size_t(y) * gridCells() + x] != 0)
+                        {
+                            seabedDrawn[size_t(cellY) * gridCells() + cellX] = 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    const auto seabedVisible = [&](int cellX, int cellY)
+    {
+        return seabedDrawn[size_t(cellY) * gridCells() + cellX] != 0;
     };
     double deviationSum = 0.0;
     size_t deviationCount = 0;
@@ -752,6 +794,7 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
             }
             std::vector<uint16_t> single;
             std::vector<uint16_t> land;
+            std::vector<uint16_t> seabed;
             std::vector<uint16_t> water;
             for (int cellY = cellY0; cellY < cellY0 + cellsY; ++cellY)
             {
@@ -765,9 +808,28 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                     }
                     // Open liquid cells (water, tar, lava) are drawn by the liquid renderer, not the land.
                     const bool openWater = tile.water && tile.waterSurface && !tile.transitionOverlay;
-                    std::vector<uint16_t> &cellTarget =
-                        openWater && (tile.liquid != LiquidKind::Water || !shore || !seabedVisible(cellX, cellY))
-                            ? water : land;
+                    const bool waterOnly =
+                        openWater && (tile.liquid != LiquidKind::Water || !shore || !seabedVisible(cellX, cellY));
+                    // A drawn seabed cell lying wholly under its water is the seabed range: the shadow and
+                    // reflection passes leave it out.
+                    bool submergedSeabed = openWater && !waterOnly;
+                    float cellTop = -std::numeric_limits<float>::max();
+                    for (int subY = 0; subY <= steps && submergedSeabed; ++subY)
+                    {
+                        for (int subX = 0; subX <= steps && submergedSeabed; ++subX)
+                        {
+                            const float level =
+                                cellLevel(cellX, cellY, float(subX) / float(steps), float(subY) / float(steps));
+                            const float vertexHeight = height(cellX * steps + subX, cellY * steps + subY);
+                            submergedSeabed = !std::isnan(level) && vertexHeight < level;
+                            cellTop = std::max(cellTop, vertexHeight);
+                        }
+                    }
+                    if (submergedSeabed)
+                    {
+                        chunk.seabedTop = std::max(chunk.seabedTop, cellTop);
+                    }
+                    std::vector<uint16_t> &cellTarget = waterOnly ? water : submergedSeabed ? seabed : land;
                     for (int subY = 0; subY < steps; ++subY)
                     {
                         for (int subX = 0; subX < steps; ++subX)
@@ -797,14 +859,16 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                     }
                 }
             }
-            if (single.empty() && land.empty() && water.empty())
+            if (single.empty() && land.empty() && seabed.empty() && water.empty())
             {
                 continue;
             }
             chunk.singleIndexCount = uint32_t(single.size());
             chunk.landIndexCount = uint32_t(single.size() + land.size());
+            chunk.seabedIndexCount = uint32_t(seabed.size());
             chunk.waterIndexCount = uint32_t(water.size());
             land.insert(land.begin(), single.begin(), single.end());
+            land.insert(land.end(), seabed.begin(), seabed.end());
             land.insert(land.end(), water.begin(), water.end());
             chunk.vertices = bgfx::createVertexBuffer(bgfx::copy(vertices.data(), uint32_t(vertices.size())), layout);
             chunk.indices = bgfx::createIndexBuffer(bgfx::copy(land.data(), uint32_t(land.size() * sizeof(uint16_t))));

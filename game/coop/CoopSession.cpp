@@ -244,6 +244,13 @@ void writeVitals(Engine::ByteWriter &writer, const CharacterVitals &vitals)
         writer.f32(seconds);
     }
 
+    writer.u16(uint16_t(vitals.spellCooldownSeconds.size()));
+
+    for (float seconds : vitals.spellCooldownSeconds)
+    {
+        writer.f32(seconds);
+    }
+
     writer.f32(vitals.itemEffectElapsedGameSeconds);
 }
 
@@ -271,6 +278,13 @@ CharacterVitals readVitals(Engine::ByteReader &reader)
     for (size_t buff = 0; buff < characterBuffCount && reader.ok(); ++buff)
     {
         vitals.characterBuffSeconds.push_back(reader.f32());
+    }
+
+    const size_t spellCooldownCount = reader.u16();
+
+    for (size_t cooldown = 0; cooldown < spellCooldownCount && reader.ok(); ++cooldown)
+    {
+        vitals.spellCooldownSeconds.push_back(reader.f32());
     }
 
     vitals.itemEffectElapsedGameSeconds = reader.f32();

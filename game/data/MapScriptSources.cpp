@@ -259,7 +259,8 @@ std::vector<std::string> buildLuaSupportPathCandidates()
 
 std::vector<std::string> buildLuaWorldCommonPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
-    const std::string &worldId)
+    const std::string &worldId,
+    const std::vector<std::string> &sharedScriptPaths)
 {
     const std::string normalizedWorldId = normalizeWorldId(worldId);
 
@@ -271,11 +272,10 @@ std::vector<std::string> buildLuaWorldCommonPathCandidates(
     const std::string directory = "worlds/" + normalizedWorldId + "/events/common/";
     const std::string ownPrefix = normalizedWorldId + "_";
     const std::string ownCommon = ownPrefix + "common.lua";
-    std::vector<std::string> candidates = {
-        directory + "world_common.lua",
-        directory + "common.lua",
-        directory + ownCommon,
-    };
+    std::vector<std::string> candidates = sharedScriptPaths;
+    candidates.push_back(directory + "world_common.lua");
+    candidates.push_back(directory + "common.lua");
+    candidates.push_back(directory + ownCommon);
     std::vector<std::string> ownScripts;
 
     for (const std::string &entry : assetFileSystem.enumerate(directory.substr(0, directory.size() - 1)))

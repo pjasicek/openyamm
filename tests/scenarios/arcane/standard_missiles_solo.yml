@@ -1,0 +1,53 @@
+# Arcane Missiles in a solo run (ArcaneSpellRules.h, devdocs/solo_action/README.md): the hero channels the volley,
+# paying each missile's 5 spell points as it leaves, with no recovery while it lasts. A Grandmaster volley of skill 10
+# (7 missiles, one every 0.3 s) at a Minotaur Battleleader held 1000 east: with 12 spell points left after the first
+# (paid at the cast), two more leave (12 - 5 - 5 = 2) and the channel ends for want of points, recovering 30 ticks
+# (0.5 s).
+# Then a second channel broken by a step forward after two missiles: the rest never leave, and the hero recovers.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_missiles_solo.yml --scenario-no-color
+id: arcane.standard_missiles_solo
+title: "Arcane Standard solo: Arcane Missiles channel, paid missile by missile and ended by a step"
+world: mm6
+mode: faithful
+tags: [arcane, spells, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 66, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 10, mastery: 4, actor_index: last, keep_recovery: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 12}
+  - assert: {recovering_members: 0}
+  # The second missile at 0.3 s, the third at 0.6 s; at 0.9 s the fourth finds 2 points and the channel ends.
+  - advance_runtime: {seconds: 0.5}
+  - assert: {recovering_members: 0}
+  - assert: {member_points: {member_index: 0, spell_points_min: 7, spell_points_max: 7}}
+  - advance_runtime: {seconds: 0.45}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {recovering_members: 0}
+  - assert: {member_points: {member_index: 0, spell_points_min: 2, spell_points_max: 2}}
+  - assert: {homing_ends: {hit: actor, min_count: 3, max_count: 3}}
+  # A step ends the channel: the missiles at 0 and 0.3 s leave, the step at 0.4 s stops the rest.
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 10, mastery: 4, actor_index: last, keep_recovery: true}
+  - advance_runtime: {seconds: 0.4}
+  - press_action: {action: forward, seconds: 0.2}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {homing_ends: {hit: actor, min_count: 5, max_count: 5}}

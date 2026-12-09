@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/gameplay/GameplayWorldPoint.h"
+#include "game/gameplay/HouseDoors.h"
 #include "game/mm9/Mm9QuestMarkers.h"
 
 #include <algorithm>
@@ -9,6 +11,9 @@
 
 namespace OpenYAMM::Game
 {
+// The ? the journal map draws over a house door with a quest hand-in (engine/icons_x2), tinted by questMarkerColorAbgr.
+inline constexpr const char *QuestMarkerHudTextureName = "quest-marker";
+
 inline std::string_view questMarkerTextureName(Mm9QuestMarkerState state)
 {
     if (state == Mm9QuestMarkerState::Available)
@@ -78,5 +83,18 @@ inline float questMarkerOriginOffset(float scale)
 {
     // Both glyphs extend about 0.55 scale units below their origin. Keep that bottom edge just above the sprite.
     return scale * 0.55f + 6.0f;
+}
+
+// Where a house door's quest marker floats (QuestHandInMarkers.h): a little out from the door, the way it faces, and
+// its bottom edge above the door's top.
+inline GameplayWorldPoint questMarkerDoorPoint(const GameplayHouseDoor &door, float scale)
+{
+    constexpr float OutFromDoor = 40.0f;
+    constexpr float AboveDoor = 16.0f;
+    return {
+        door.x + door.normalX * OutFromDoor,
+        door.y + door.normalY * OutFromDoor,
+        door.z + AboveDoor + questMarkerOriginOffset(scale),
+    };
 }
 } // namespace OpenYAMM::Game

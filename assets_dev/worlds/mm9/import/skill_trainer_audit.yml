@@ -394,6 +394,15 @@ coverage:
     - Thorhalla the Short (394, Drangheim)
     Grandmaster:
     - Thorfinn Quickeye (384, Thjorgard)
+  ArcaneMagic:
+    Expert:
+    - Peterk Olin (170, Guberland)
+    - Bryan Hrutssen (273, Thronheim)
+    Master:
+    - Peterk Olin (170, Guberland)
+    - Bryan Hrutssen (273, Thronheim)
+    Grandmaster:
+    - Gudlaug Eitrissen (404, Lindisfarne)
 records:
 - canonical_id: mm9:trainer/114/1
   rude_id: 114
@@ -620,7 +629,8 @@ records:
   - AirMagic
   - WaterMagic
   - EarthMagic
-  added_skills: []
+  added_skills:
+  - ArcaneMagic
   mastery: Expert
   expected_region: Guberland
   source_display_names:
@@ -645,7 +655,8 @@ records:
   - AirMagic
   - WaterMagic
   - EarthMagic
-  added_skills: []
+  added_skills:
+  - ArcaneMagic
   mastery: Master
   expected_region: Guberland
   source_display_names:
@@ -1055,7 +1066,8 @@ records:
   - AirMagic
   - WaterMagic
   - EarthMagic
-  added_skills: []
+  added_skills:
+  - ArcaneMagic
   mastery: Expert
   expected_region: Thronheim
   source_display_names:
@@ -1080,7 +1092,8 @@ records:
   - AirMagic
   - WaterMagic
   - EarthMagic
-  added_skills: []
+  added_skills:
+  - ArcaneMagic
   mastery: Master
   expected_region: Thronheim
   source_display_names:
@@ -1498,16 +1511,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id049
   - Marker_Work_323
   - Marker_Home_323
   - Marker_Misc_323
-  missing_schedule_destination_markers:
-  - Marker_Work_323
-  - Marker_Home_323
-  - Marker_Misc_323
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id049
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/327/1
   rude_id: 327
@@ -1529,16 +1539,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id050
   - Marker_Work_327
   - Marker_Home_327
   - Marker_Misc_327
-  missing_schedule_destination_markers:
-  - Marker_Work_327
-  - Marker_Home_327
-  - Marker_Misc_327
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id050
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/329/1
   rude_id: 329
@@ -1560,16 +1567,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id051
   - Marker_Work_329
   - Marker_Home_329
   - Marker_Misc_329
-  missing_schedule_destination_markers:
-  - Marker_Work_329
-  - Marker_Home_329
-  - Marker_Misc_329
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id051
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/333/1
   rude_id: 333
@@ -1592,16 +1596,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id052
   - Marker_Work_333
   - Marker_Home_333
   - Marker_Misc_333
-  missing_schedule_destination_markers:
-  - Marker_Work_333
-  - Marker_Home_333
-  - Marker_Misc_333
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id052
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/347/1
   rude_id: 347
@@ -1708,9 +1709,9 @@ records:
   source_display_names:
   - Toman Yatol
   actor_ownership: static
-  actor_sources: &id049
+  actor_sources: &id053
   - assets_dev/worlds/mm9/maps/thjorgardcity.scene.yml
-  schedule_sources: &id050
+  schedule_sources: &id054
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_THJORGARDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -1731,8 +1732,8 @@ records:
   source_display_names:
   - Toman Yatol
   actor_ownership: static
-  actor_sources: *id049
-  schedule_sources: *id050
+  actor_sources: *id053
+  schedule_sources: *id054
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -1863,9 +1864,9 @@ records:
   source_display_names:
   - Eskil Tryygvassen
   actor_ownership: static
-  actor_sources: &id051
+  actor_sources: &id055
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id052
+  schedule_sources: &id056
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -1885,8 +1886,8 @@ records:
   source_display_names:
   - Eskil Tryygvassen
   actor_ownership: static
-  actor_sources: *id051
-  schedule_sources: *id052
+  actor_sources: *id055
+  schedule_sources: *id056
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -1928,9 +1929,9 @@ records:
   source_display_names:
   - Adotette Haji
   actor_ownership: static
-  actor_sources: &id053
+  actor_sources: &id057
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id054
+  schedule_sources: &id058
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -1950,8 +1951,8 @@ records:
   source_display_names:
   - Adotette Haji
   actor_ownership: static
-  actor_sources: *id053
-  schedule_sources: *id054
+  actor_sources: *id057
+  schedule_sources: *id058
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -1970,9 +1971,9 @@ records:
   source_display_names:
   - Hildr Fjalldotir
   actor_ownership: static
-  actor_sources: &id055
+  actor_sources: &id059
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id056
+  schedule_sources: &id060
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -1992,8 +1993,8 @@ records:
   source_display_names:
   - Hildr Fjalldotir
   actor_ownership: static
-  actor_sources: *id055
-  schedule_sources: *id056
+  actor_sources: *id059
+  schedule_sources: *id060
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2014,9 +2015,9 @@ records:
   source_display_names:
   - Devlin A'Norta a'meich
   actor_ownership: static
-  actor_sources: &id057
+  actor_sources: &id061
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id058
+  schedule_sources: &id062
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2038,8 +2039,8 @@ records:
   source_display_names:
   - Devlin A'Norta a'meich
   actor_ownership: static
-  actor_sources: *id057
-  schedule_sources: *id058
+  actor_sources: *id061
+  schedule_sources: *id062
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2058,9 +2059,9 @@ records:
   source_display_names:
   - Olrun Fjalldotir
   actor_ownership: static
-  actor_sources: &id059
+  actor_sources: &id063
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id060
+  schedule_sources: &id064
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2080,8 +2081,8 @@ records:
   source_display_names:
   - Olrun Fjalldotir
   actor_ownership: static
-  actor_sources: *id059
-  schedule_sources: *id060
+  actor_sources: *id063
+  schedule_sources: *id064
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2100,9 +2101,9 @@ records:
   source_display_names:
   - Thorhalla the Short
   actor_ownership: static
-  actor_sources: &id061
+  actor_sources: &id065
   - assets_dev/worlds/mm9/maps/drangheimcity.scene.yml
-  schedule_sources: &id062
+  schedule_sources: &id066
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_DRANGHEIMCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2122,8 +2123,8 @@ records:
   source_display_names:
   - Thorhalla the Short
   actor_ownership: static
-  actor_sources: *id061
-  schedule_sources: *id062
+  actor_sources: *id065
+  schedule_sources: *id066
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2144,9 +2145,9 @@ records:
   source_display_names:
   - Fasolt Hreidmarssen
   actor_ownership: static
-  actor_sources: &id063
+  actor_sources: &id067
   - assets_dev/worlds/mm9/maps/drangheimcity.scene.yml
-  schedule_sources: &id064
+  schedule_sources: &id068
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_DRANGHEIMCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2168,8 +2169,8 @@ records:
   source_display_names:
   - Fasolt Hreidmarssen
   actor_ownership: static
-  actor_sources: *id063
-  schedule_sources: *id064
+  actor_sources: *id067
+  schedule_sources: *id068
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2188,9 +2189,9 @@ records:
   source_display_names:
   - Rannveig Hafgrimdotir
   actor_ownership: static
-  actor_sources: &id065
+  actor_sources: &id069
   - assets_dev/worlds/mm9/maps/drangheimcity.scene.yml
-  schedule_sources: &id066
+  schedule_sources: &id070
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_DRANGHEIMCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2210,8 +2211,8 @@ records:
   source_display_names:
   - Rannveig Hafgrimdotir
   actor_ownership: static
-  actor_sources: *id065
-  schedule_sources: *id066
+  actor_sources: *id069
+  schedule_sources: *id070
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2230,9 +2231,9 @@ records:
   source_display_names:
   - Cassidy A'Dorad
   actor_ownership: static
-  actor_sources: &id067
+  actor_sources: &id071
   - assets_dev/worlds/mm9/maps/drangheimcity.scene.yml
-  schedule_sources: &id068
+  schedule_sources: &id072
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_DRANGHEIMCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2252,8 +2253,8 @@ records:
   source_display_names:
   - Cassidy A'Dorad
   actor_ownership: static
-  actor_sources: *id067
-  schedule_sources: *id068
+  actor_sources: *id071
+  schedule_sources: *id072
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2272,9 +2273,9 @@ records:
   source_display_names:
   - Hervor Etzeldotir
   actor_ownership: static
-  actor_sources: &id069
+  actor_sources: &id073
   - assets_dev/worlds/mm9/maps/frosgardcity.scene.yml
-  schedule_sources: &id070
+  schedule_sources: &id074
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_FROSGARDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2294,8 +2295,8 @@ records:
   source_display_names:
   - Hervor Etzeldotir
   actor_ownership: static
-  actor_sources: *id069
-  schedule_sources: *id070
+  actor_sources: *id073
+  schedule_sources: *id074
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2315,9 +2316,9 @@ records:
   source_display_names:
   - Frode Herjolfssen
   actor_ownership: static
-  actor_sources: &id071
+  actor_sources: &id075
   - assets_dev/worlds/mm9/maps/frosgardcity.scene.yml
-  schedule_sources: &id072
+  schedule_sources: &id076
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_FROSGARDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2338,8 +2339,8 @@ records:
   source_display_names:
   - Frode Herjolfssen
   actor_ownership: static
-  actor_sources: *id071
-  schedule_sources: *id072
+  actor_sources: *id075
+  schedule_sources: *id076
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2358,9 +2359,9 @@ records:
   source_display_names:
   - Bysen A'Klindor
   actor_ownership: static
-  actor_sources: &id073
+  actor_sources: &id077
   - assets_dev/worlds/mm9/maps/thjorgardcity.scene.yml
-  schedule_sources: &id074
+  schedule_sources: &id078
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_THJORGARDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2380,8 +2381,8 @@ records:
   source_display_names:
   - Bysen A'Klindor
   actor_ownership: static
-  actor_sources: *id073
-  schedule_sources: *id074
+  actor_sources: *id077
+  schedule_sources: *id078
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2400,9 +2401,9 @@ records:
   source_display_names:
   - Hagen Hrrappssen
   actor_ownership: static
-  actor_sources: &id075
+  actor_sources: &id079
   - assets_dev/worlds/mm9/maps/frosgardcity.scene.yml
-  schedule_sources: &id076
+  schedule_sources: &id080
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_FROSGARDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2422,8 +2423,8 @@ records:
   source_display_names:
   - Hagen Hrrappssen
   actor_ownership: static
-  actor_sources: *id075
-  schedule_sources: *id076
+  actor_sources: *id079
+  schedule_sources: *id080
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2442,9 +2443,9 @@ records:
   source_display_names:
   - Dymphna A'Klindor
   actor_ownership: static
-  actor_sources: &id077
+  actor_sources: &id081
   - assets_dev/worlds/mm9/maps/frosgardcity.scene.yml
-  schedule_sources: &id078
+  schedule_sources: &id082
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_FROSGARDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2464,8 +2465,8 @@ records:
   source_display_names:
   - Dymphna A'Klindor
   actor_ownership: static
-  actor_sources: *id077
-  schedule_sources: *id078
+  actor_sources: *id081
+  schedule_sources: *id082
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2481,7 +2482,8 @@ records:
   - AirMagic
   - WaterMagic
   - EarthMagic
-  added_skills: []
+  added_skills:
+  - ArcaneMagic
   mastery: Grandmaster
   expected_region: Lindisfarne
   source_display_names:
@@ -2492,16 +2494,13 @@ records:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id083
   - Marker_Work_404
   - Marker_Home_404
   - Marker_Misc_404
-  missing_schedule_destination_markers:
-  - Marker_Work_404
-  - Marker_Home_404
-  - Marker_Misc_404
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id083
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/lindisfarne.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/405/2
   rude_id: 405
@@ -2521,16 +2520,13 @@ records:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id084
   - Marker_Work_405
   - Marker_Home_405
   - Marker_Misc_405
-  missing_schedule_destination_markers:
-  - Marker_Work_405
-  - Marker_Home_405
-  - Marker_Misc_405
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id084
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/lindisfarne.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/406/1
   rude_id: 406
@@ -2550,16 +2546,13 @@ records:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id085
   - Marker_Work_406
   - Marker_Home_406
   - Marker_Misc_406
-  missing_schedule_destination_markers:
-  - Marker_Work_406
-  - Marker_Home_406
-  - Marker_Misc_406
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id085
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/lindisfarne.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/407/2
   rude_id: 407
@@ -2581,16 +2574,13 @@ records:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id086
   - Marker_Work_407
   - Marker_Home_407
   - Marker_Misc_407
-  missing_schedule_destination_markers:
-  - Marker_Work_407
-  - Marker_Home_407
-  - Marker_Misc_407
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id086
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/lindisfarne.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/408/2
   rude_id: 408
@@ -2610,16 +2600,13 @@ records:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_LINDISFARNE.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id087
   - Marker_Work_408
   - Marker_Home_408
   - Marker_Misc_408
-  missing_schedule_destination_markers:
-  - Marker_Work_408
-  - Marker_Home_408
-  - Marker_Misc_408
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id087
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/lindisfarne.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/409/2
   rude_id: 409
@@ -2642,16 +2629,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id088
   - Marker_Work_409
   - Marker_Home_409
   - Marker_Misc_409
-  missing_schedule_destination_markers:
-  - Marker_Work_409
-  - Marker_Home_409
-  - Marker_Misc_409
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id088
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/41/10
   rude_id: 41
@@ -2666,9 +2650,9 @@ records:
   source_display_names:
   - Comhghan A'Dorad
   actor_ownership: static
-  actor_sources: &id079
+  actor_sources: &id089
   - assets_dev/worlds/mm9/maps/drangheimcity.scene.yml
-  schedule_sources: &id080
+  schedule_sources: &id090
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_THJORGARDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2688,8 +2672,8 @@ records:
   source_display_names:
   - Comhghan A'Dorad
   actor_ownership: static
-  actor_sources: *id079
-  schedule_sources: *id080
+  actor_sources: *id089
+  schedule_sources: *id090
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2715,16 +2699,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id091
   - Marker_Work_410
   - Marker_Home_410
   - Marker_Misc_410
-  missing_schedule_destination_markers:
-  - Marker_Work_410
-  - Marker_Home_410
-  - Marker_Misc_410
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id091
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/411/2
   rude_id: 411
@@ -2746,16 +2727,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id092
   - Marker_Work_411
   - Marker_Home_411
   - Marker_Misc_411
-  missing_schedule_destination_markers:
-  - Marker_Work_411
-  - Marker_Home_411
-  - Marker_Misc_411
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id092
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/412/2
   rude_id: 412
@@ -2778,16 +2756,13 @@ records:
   schedule_sources:
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_JYRKAVIK.scr
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_YORWICK.scr
-  schedule_destination_status: unresolved_missing_destination_markers
-  schedule_destination_markers:
+  schedule_destination_status: unresolved_missing_raw_object_inventory
+  schedule_destination_markers: &id093
   - Marker_Work_412
   - Marker_Home_412
   - Marker_Misc_412
-  missing_schedule_destination_markers:
-  - Marker_Work_412
-  - Marker_Home_412
-  - Marker_Misc_412
-  schedule_destination_reason: mundane SCR names schedule destinations that are absent from the source DAT raw-object inventory
+  missing_schedule_destination_markers: *id093
+  schedule_destination_reason: assets_dev/worlds/mm9/maps/yorwick.raw_objects.yml is missing
   errors: []
 - canonical_id: mm9:trainer/77/1
   rude_id: 77
@@ -2802,9 +2777,9 @@ records:
   source_display_names:
   - Mirjam Thjordotir
   actor_ownership: static
-  actor_sources: &id081
+  actor_sources: &id094
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id082
+  schedule_sources: &id095
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2824,8 +2799,8 @@ records:
   source_display_names:
   - Mirjam Thjordotir
   actor_ownership: static
-  actor_sources: *id081
-  schedule_sources: *id082
+  actor_sources: *id094
+  schedule_sources: *id095
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2845,9 +2820,9 @@ records:
   source_display_names:
   - Hafgrim Shorthands
   actor_ownership: static
-  actor_sources: &id083
+  actor_sources: &id096
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id084
+  schedule_sources: &id097
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2868,8 +2843,8 @@ records:
   source_display_names:
   - Hafgrim Shorthands
   actor_ownership: static
-  actor_sources: *id083
-  schedule_sources: *id084
+  actor_sources: *id096
+  schedule_sources: *id097
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2888,9 +2863,9 @@ records:
   source_display_names:
   - Leppa the Shy
   actor_ownership: static
-  actor_sources: &id085
+  actor_sources: &id098
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id086
+  schedule_sources: &id099
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2910,8 +2885,8 @@ records:
   source_display_names:
   - Leppa the Shy
   actor_ownership: static
-  actor_sources: *id085
-  schedule_sources: *id086
+  actor_sources: *id098
+  schedule_sources: *id099
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2932,9 +2907,9 @@ records:
   source_display_names:
   - Katrina Vianni
   actor_ownership: static
-  actor_sources: &id087
+  actor_sources: &id100
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id088
+  schedule_sources: &id101
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2956,8 +2931,8 @@ records:
   source_display_names:
   - Katrina Vianni
   actor_ownership: static
-  actor_sources: *id087
-  schedule_sources: *id088
+  actor_sources: *id100
+  schedule_sources: *id101
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []
@@ -2976,9 +2951,9 @@ records:
   source_display_names:
   - Lili A'Ghrie
   actor_ownership: static
-  actor_sources: &id089
+  actor_sources: &id102
   - assets_dev/worlds/mm9/maps/sturmfordcity.scene.yml
-  schedule_sources: &id090
+  schedule_sources: &id103
   - mm9/extracted/SCRIPTS/SCRIPTS/MM_STURMFORDCITY.scr
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
@@ -2998,8 +2973,8 @@ records:
   source_display_names:
   - Lili A'Ghrie
   actor_ownership: static
-  actor_sources: *id089
-  schedule_sources: *id090
+  actor_sources: *id102
+  schedule_sources: *id103
   schedule_destination_status: not_schedule_owned
   schedule_destination_markers: []
   missing_schedule_destination_markers: []

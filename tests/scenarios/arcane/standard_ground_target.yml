@@ -1,0 +1,55 @@
+# Arcane Cage (141) and Warding Rune (139) are aimed on the ground like Starburst and Meteor Shower
+# (GameplaySpellService::usesGroundTargetMarker): cast as the spellbook casts them (ui: true) at a point 600 to the
+# party's left, they land there and not on what stands ahead. A Grandmaster cage of skill 10 (radius 4 m, 3.5 s)
+# holds the Mercenary Captain at the point and leaves the one 500 ahead free; the rune set down at the point goes off
+# under the Captain set down beside it and not under the one set down ahead.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_ground_target.yml --scenario-no-color
+id: arcane.standard_ground_target
+title: "Arcane Standard: Arcane Cage and Warding Rune land on the chosen ground point"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # One ahead (last-1), one at the chosen point (last).
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -10719, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 4, ui: true, target_point: [-9228, -10719, 160]}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_cage, effect_min: 1.0, effect_max: 3.5}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_cage, effect_max: 0.0}}
+  # The Captains gone, a rune at the same point.
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 0.5}
+  - cast_spell: {member_index: 0, spell_id: 139, skill: 10, mastery: 4, ui: true, target_point: [-9228, -10719, 160]}
+  - advance_runtime: {seconds: 1.5}
+  # Nothing goes off under the Captain ahead, where an unaimed rune would have fallen.
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 0, max: 0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_root, effect_max: 0.0}}
+  # The rune goes off under the one set down beside the point.
+  - spawn_actor: {monster_id: 195, x: -9168, y: -10719, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1, max: 1}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_root, effect_min: 0.1}}

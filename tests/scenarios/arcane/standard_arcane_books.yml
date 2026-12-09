@@ -1,0 +1,41 @@
+# The Arcane school's foundation (devdocs/plans/arcane_implementation/PHASE1_FOUNDATION.md) under Standard rules: a
+# Sorcerer with Arcane Magic learns Magic Arrow from the MM8 book, cannot learn it twice nor an Expert spell at Novice,
+# and an Arcane cast it cannot make (Arcane Missiles with no target, Time Stop without the spell points) is refused
+# cleanly.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_arcane_books.yml --scenario-no-color
+id: arcane.standard_arcane_books
+title: "Arcane school: Standard rules learn an Arcane book and refuse an Arcane cast without crashing"
+world: mm8
+mode: faithful
+tags: [arcane, spells, rulesets]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 10
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  # Magic Arrow (133), the MM8 book 2202: learned once.
+  - grant_item: {item_id: 2202, member_index: 0}
+  - use_item: {item_id: 2202, member_index: 0}
+  - grant_item: {item_id: 2202, member_index: 0}
+  - use_item: {item_id: 2202, member_index: 0, expect: refused}
+  # Spell Reaver (137, book 2206) needs Expert.
+  - grant_item: {item_id: 2206, member_index: 0}
+  - use_item: {item_id: 2206, member_index: 0, expect: refused}
+  # Arcane Missiles with no monster about and Time Stop beyond a level 10 caster's spell points fail with a status
+  # line; nothing breaks.
+  - cast_spell:
+      {member_index: 0, spell_id: 138, skill: 4, mastery: 2, expect: refused,
+       expect_status_text: "No valid target exists!"}
+  - cast_spell:
+      {member_index: 0, spell_id: 143, skill: 10, mastery: 4, expect: refused,
+       expect_status_text: "Not enough spell points"}
+  - advance_runtime: {seconds: 1.0}

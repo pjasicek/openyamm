@@ -150,7 +150,8 @@ struct MawSpellDelayInputs
     // The spell table's recovery at the caster's mastery.
     int tableDelay = 0;
     double speed = 0;
-    // Ascension (Learning) skill for damage, healing and crowd-control spells, 0 for the rest.
+    // A slowdown counted as Ascension points: Austerity's Mass Distortion slows by the caster's level this way. A
+    // cast no longer slows with Ascension itself (mawAscensionCastShare).
     double ascensionSkill = 0;
     double armorImpairmentPercent = 0;
     std::optional<double> hasteSkill;
@@ -161,6 +162,17 @@ struct MawSpellDelayInputs
 
 // getSpellDelay (§4.3) for an ordinary spell.
 int mawSpellDelay(const MawSpellDelayInputs &inputs);
+
+// MAW slows every damage and heal cast by 1.015^Ascension and makes it that much stronger. OpenYAMM keeps the cast's
+// time and gives each cast this share of what MAW's would do and cost instead: 1 / 1.016^Ascension, so damage and
+// healing per second stay about 1 % per 10 points under MAW's and the mana per damage stays MAW's (user, 2026-12-08;
+// DEVIATIONS.md).
+double mawAscensionCastShare(double castAscension);
+
+// The same for a dragon's bite and breath: MAW slows them and makes them stronger by 1.5 % per point of Fangs or
+// Dragon Ability (CL:805-818); here they keep their pace and grow by (1 + 0.015 s) / (1 + 0.016 s) of what MAW's
+// unslowed bite or breath would do, a little under MAW's damage per second.
+double mawDragonSkillDamage(double skillLevel);
 
 struct MawSpellDice
 {

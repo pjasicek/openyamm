@@ -1631,7 +1631,9 @@ TEST_CASE("spell table stays within authoritative merged spell ids")
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
 
     CHECK(gameData.spellTable.findById(132) != nullptr);
-    CHECK(gameData.spellTable.findById(136) == nullptr);
+    // 133-143: the Arcane school (OpenYAMM's own, ARCANE_IMPLEMENTATION.md); nothing past it.
+    CHECK(gameData.spellTable.findById(143) != nullptr);
+    CHECK(gameData.spellTable.findById(144) == nullptr);
     CHECK(gameData.spellTable.findByName("Cannonball") == nullptr);
     CHECK(gameData.spellTable.findByName("Mass Curse") == nullptr);
     CHECK(gameData.spellTable.findByName("Finger of Death") == nullptr);

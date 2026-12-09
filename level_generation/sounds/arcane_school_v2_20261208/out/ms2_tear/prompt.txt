@@ -1,0 +1,9 @@
+The air itself being violently ripped apart by raw energy: a harsh ripping tearing sound, gritty crackling distorted static bursts, sudden and aggressive. No bells, no chimes, no music, no voice.
+
+kind: sfx
+duration: 1.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

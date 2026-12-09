@@ -111,6 +111,30 @@ TEST_CASE("the basebar popups list each potion and scroll kind the party carries
     CHECK_FALSE(QuickItemSlots::findPartyItemOfPower(party, 0, 222, 20, 1).has_value());
 }
 
+TEST_CASE("the scroll popup finds a scroll it lists from the loot pouch (issue #91)")
+{
+    // The popup listed the loot pouch's scrolls, but a click looked in the alchemy and crafting pouches only and did
+    // nothing.
+    const OpenYAMM::Tests::RegressionGameData &gameData = OpenYAMM::Tests::regressionGameData();
+    OpenYAMM::Game::Party party;
+    OpenYAMM::Game::Party::Snapshot snapshot = party.snapshot();
+    snapshot.members.assign(2, Character{});
+    party.restoreSnapshot(snapshot);
+    REQUIRE(party.addToPouch(OpenYAMM::Game::ItemPouch::Loot, bottle(301, 0, 0)));
+    REQUIRE(party.hasPouch(OpenYAMM::Game::ItemPouch::Loot));
+
+    const std::vector<QuickItemSlots::PartyItemKind> kinds = QuickItemSlots::partyItemKinds(
+        party, gameData.itemTable, &gameData.mergedPotionSettingTable, nullptr, 1);
+    REQUIRE_EQ(kinds.size(), 1u);
+    CHECK(kinds[0].scroll);
+
+    const std::optional<QuickItemSlots::PartyLocation> found =
+        QuickItemSlots::findPartyItemOfPower(party, 1, 301, 0, 1);
+    REQUIRE(found.has_value());
+    CHECK_EQ(found->memberIndex, 1u);
+    CHECK_EQ(found->location.bag, OpenYAMM::Game::InventoryBags::LootPouchBag);
+}
+
 TEST_CASE("a potion preview says what a drink would restore and cure without drinking it")
 {
     using OpenYAMM::Game::CharacterCondition;

@@ -194,6 +194,14 @@ inline void advanceActorModelAttackLegs(ActorModelAttackLegs &legs, bool attackS
 // otherwise blend out and back in. MM9's monsters update every 0.1 s, so no stop of theirs is shorter than this.
 inline constexpr float ActorModelStandGraceSeconds = 0.15f;
 
+// Whether a body with a gait (a stride length) plays it this frame: while its AI walks it, an attack moves its legs or
+// a short stop holds the gait. A script's clip played over the motion (evt.PlayActorClip's fourth argument) shows
+// instead.
+inline bool actorModelLocomotes(bool hasGait, bool walking, bool attackMoving, bool holdGait, bool scriptedOverMotion)
+{
+    return hasGait && !scriptedOverMotion && (walking || attackMoving || holdGait);
+}
+
 // The gait follows what the AI does (MM9 picks walk or run by WalkTo or RunTo, not by the speed of each step): an
 // actor whose speed hovers near the boundary between two clips would otherwise switch between them several times a
 // second. A new gait takes over once actorModelGait has chosen it for this long.

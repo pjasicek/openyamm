@@ -61,6 +61,7 @@
 #include <string>
 #include <unordered_map>
 #include <utility>
+#include <span>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -5074,6 +5075,7 @@ void IndoorRenderer::render(
     }
     m_shieldDomeRenderer.render(translucentView, m_worldFxSystem.shieldDomes(), eye,
         m_worldFxSystem.shieldDomeTimeSeconds());
+    renderPendingSpellAreaMarker(gameSession, translucentView);
     if (weatherShown)
     {
         // No splashes yet: the indoor floor query is not wired to the weather (WeatherGroundQuery left empty).
@@ -7216,7 +7218,7 @@ void IndoorRenderer::renderOpenSky(uint16_t viewId, const float *pViewMatrix, co
     SkyInputs inputs = {};
     if (m_pSceneRuntime != nullptr)
     {
-        inputs.gameMinutes = m_pSceneRuntime->worldRuntime().gameMinutes();
+        inputs.gameMinutes = m_pSceneRuntime->worldRuntime().shownGameMinutes();
         inputs.pCampaign = &m_pSceneRuntime->partyRuntime().party().campaign();
     }
     inputs.weatherSkyName = m_openSky.skyTexture;
@@ -7259,6 +7261,7 @@ void IndoorRenderer::shutdown()
     m_worldClipPlaneUniform = BGFX_INVALID_HANDLE;
     m_effectRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
     m_shieldDomeRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
+    m_spellAreaMarkerRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
     m_modelRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
     if (Engine::BgfxContext::isBgfxInitialized())
     {
@@ -9578,18 +9581,32 @@ void IndoorRenderer::renderActorPreviewBillboards(
         {Mm9QuestMarkerState::Trainer},
     }};
 
+    // House doors with a quest hand-in (QuestHandInMarkers.h), not in the water's reflection.
+    const std::span<const QuestMarkerDoor> doorMarkers = pGameSession != nullptr && pReflection == nullptr
+        ? std::span<const QuestMarkerDoor>(pGameSession->questMarkerDoors())
+        : std::span<const QuestMarkerDoor>();
+    const auto doorMarkerDistance = [&cameraPosition](const QuestMarkerDoor &marker)
+    {
+        return std::hypot(marker.door.x - cameraPosition.x, marker.door.y - cameraPosition.y,
+            marker.door.z - cameraPosition.z);
+    };
     const bool hasVisibleQuestMarker =
         pGameSession != nullptr
         && pSettings != nullptr
         && pSettings->questMarkers
-        && std::any_of(
-            drawItems.begin(),
-            drawItems.end(),
-            [pGameSession](const BillboardDrawItem &drawItem)
-            {
-                return questMarkerAlpha(std::sqrt(drawItem.distanceSquared)) > 0
-                    && !questMarkerTextureName(pGameSession->questMarkerForActor(drawItem.actorIndex)).empty();
-            });
+        && (std::any_of(
+                drawItems.begin(),
+                drawItems.end(),
+                [pGameSession](const BillboardDrawItem &drawItem)
+                {
+                    return questMarkerAlpha(std::sqrt(drawItem.distanceSquared)) > 0
+                        && !questMarkerTextureName(pGameSession->questMarkerForActor(drawItem.actorIndex)).empty();
+                })
+            || std::any_of(doorMarkers.begin(), doorMarkers.end(),
+                [&doorMarkerDistance](const QuestMarkerDoor &marker)
+                {
+                    return questMarkerAlpha(doorMarkerDistance(marker)) > 0;
+                }));
 
     if (hasVisibleQuestMarker)
     {
@@ -9602,10 +9619,39 @@ void IndoorRenderer::renderActorPreviewBillboards(
             batch.pTexture = findBillboardTexture(std::string(questMarkerTextureName(batch.state)), 0);
         }
 
+        // Each marker as (world point at its origin, state, distance): the actors', then the doors'.
+        struct QuestMarkerPlacement
+        {
+            bx::Vec3 origin;
+            Mm9QuestMarkerState state = Mm9QuestMarkerState::None;
+            float distance = 0.0f;
+        };
+
+        std::vector<QuestMarkerPlacement> placements;
+
         for (const BillboardDrawItem &drawItem : drawItems)
         {
-            const Mm9QuestMarkerState markerState = pGameSession->questMarkerForActor(drawItem.actorIndex);
             const float distance = std::sqrt(drawItem.distanceSquared);
+            const float scale = questMarkerWorldScale(distance);
+            placements.push_back({
+                {static_cast<float>(drawItem.x), static_cast<float>(drawItem.y),
+                    drawItem.questMarkerZ + questMarkerOriginOffset(scale)},
+                pGameSession->questMarkerForActor(drawItem.actorIndex),
+                distance,
+            });
+        }
+
+        for (const QuestMarkerDoor &marker : doorMarkers)
+        {
+            const float distance = doorMarkerDistance(marker);
+            const GameplayWorldPoint point = questMarkerDoorPoint(marker.door, questMarkerWorldScale(distance));
+            placements.push_back({{point.x, point.y, point.z}, marker.state, distance});
+        }
+
+        for (const QuestMarkerPlacement &placement : placements)
+        {
+            const Mm9QuestMarkerState markerState = placement.state;
+            const float distance = placement.distance;
             const uint8_t alpha = questMarkerAlpha(distance);
             const auto batchIterator = std::find_if(
                 questMarkerBatches.begin(),
@@ -9623,14 +9669,8 @@ void IndoorRenderer::renderActorPreviewBillboards(
                 continue;
             }
 
-            const float scale = questMarkerWorldScale(distance);
-            const float halfExtent = questMarkerHalfExtent(scale);
-            const bx::Vec3 origin = {
-                static_cast<float>(drawItem.x),
-                static_cast<float>(drawItem.y),
-                drawItem.questMarkerZ + questMarkerOriginOffset(scale),
-            };
-            const bx::Vec3 center = transformIndoorPoint(origin, pViewMatrix);
+            const float halfExtent = questMarkerHalfExtent(questMarkerWorldScale(distance));
+            const bx::Vec3 center = transformIndoorPoint(placement.origin, pViewMatrix);
             const bx::Vec3 right = {halfExtent, 0.0f, 0.0f};
             const bx::Vec3 up = {0.0f, halfExtent, 0.0f};
             std::vector<LitBillboardVertex> &vertices = batchIterator->vertices;
@@ -9698,6 +9738,38 @@ void IndoorRenderer::renderActorPreviewBillboards(
         bgfx::setUniform(m_billboardFogDistancesUniformHandle, fogDistances);
         bgfx::setState(IndoorBillboardOverlayDrawState);
         bgfx::submit(viewId, m_billboardProgramHandle);
+    }
+}
+
+void IndoorRenderer::renderPendingSpellAreaMarker(GameSession &gameSession, uint16_t viewId)
+{
+    const GameplayScreenState::PendingSpellTargetState &pendingSpellCast =
+        gameSession.gameplayScreenState().pendingSpellTarget();
+    const GameplayInputFrame *pInputFrame = gameSession.currentGameplayInputFrame();
+
+    if (!pendingSpellCast.active || pInputFrame == nullptr)
+    {
+        return;
+    }
+
+    const std::optional<GameplaySpellTargetingOverlayRenderer::AreaMarkerVisualPolicy> markerPolicy =
+        GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(
+            pendingSpellCast, gameSession.gameplayScreenRuntime().partyReadOnly());
+
+    if (!markerPolicy)
+    {
+        return;
+    }
+
+    const std::optional<bx::Vec3> targetPoint = pendingSpellCast.hasSelectedGroundTargetPoint
+        ? std::optional<bx::Vec3>(bx::Vec3{pendingSpellCast.selectedGroundTargetX,
+            pendingSpellCast.selectedGroundTargetY, pendingSpellCast.selectedGroundTargetZ})
+        : gameplayGroundTargetPoint(pInputFrame->pointerX, pInputFrame->pointerY);
+
+    if (targetPoint)
+    {
+        // BLV floors are flat where a spell lands: the disc lies at the picked point's height.
+        m_spellAreaMarkerRenderer.render(viewId, *markerPolicy, *targetPoint, m_elapsedTime, {}, true);
     }
 }
 
@@ -11727,7 +11799,9 @@ void IndoorRenderer::applyScriptedFog()
 
 void IndoorRenderer::updateFrameDaylightAndFog()
 {
-    const float gameMinutes = m_pSceneRuntime != nullptr ? m_pSceneRuntime->worldRuntime().gameMinutes() : 9.0f * 60.0f;
+    // The shown clock (weather.yml hold_time, W-1): a held hour keeps the open sky's light and fog.
+    const float gameMinutes =
+        m_pSceneRuntime != nullptr ? float(m_pSceneRuntime->worldRuntime().shownGameMinutes()) : 9.0f * 60.0f;
     if (!m_mistSetting)
     {
         m_frameSurroundings.mist = {};

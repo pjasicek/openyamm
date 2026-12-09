@@ -24,6 +24,13 @@ namespace OpenYAMM::Studio
 // path leads nowhere. Plans keep such paths, not nodes: a yaml-cpp node copied by assignment rewrites its tree.
 YAML::Node sketchNodeAt(const YAML::Node &root, const std::string &path);
 
+// The key of a structure with `destructible` in ids.lock.yml `destructibles` (Kore W-9): its number is the scene
+// destructible's `source_object_index`, the number evt.DestroyDestructible takes.
+inline std::string outdoorDestructibleKey(const std::string &structureId)
+{
+    return "destructible:" + structureId;
+}
+
 // A thing of the sketch that events change, by its id.
 struct OutdoorEventTarget
 {
@@ -40,6 +47,9 @@ struct OutdoorEventTarget
     bool toggled = false;
     // Model: the textures events change, lower case; the faces of each carry a number of their own.
     std::set<std::string> swapped;
+    // A structure with `destructible` (Kore W-9): its faces carry a number of their own (the land-shade state the
+    // bake keeps for it, the number `HideThing` uses), and effects and conditions name it by its id.
+    bool destructible = false;
     // Where the sketch draws it, for messages.
     std::string path;
     // A scatter entry's `group`: the number its decorations carry and events change them by (the shipped maps'
@@ -100,6 +110,8 @@ private:
     void add(const std::string &path, const std::string &message, const char *pCode = "event");
     void collectSwaps(const YAML::Node &node);
     int namedNumber(const YAML::Node &value, const char *pTable, const std::string &path);
+    // The scene number of a structure with `destructible` (ids.lock.yml `destructibles`), 0 and an issue otherwise.
+    int destructibleNumber(const YAML::Node &value, const std::string &path);
     int mapVariable(const YAML::Node &value, const std::string &path);
     std::string selector(const YAML::Node &node, const std::string &path);
     OutdoorEventTarget *target(const YAML::Node &value, const std::string &path, const std::string &effect);

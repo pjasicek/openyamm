@@ -1,0 +1,9 @@
+Bowed metal and a singing wine glass rim rising together in a slow eerie crescendo, a pure ringing harmonic tone with shimmering overtones, mysterious and magical, building to full strength. No music, no voice.
+
+kind: sfx
+duration: 3.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

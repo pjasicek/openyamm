@@ -153,6 +153,45 @@ settings:
   - [en, English]
   - [qps, Pseudo-language (testing)]
   desc: The language of menus, messages and the games' text. Takes effect at the next start.
+- id: hud_size
+  section: interface
+  group: HUD size
+  name: HUD size
+  type: range
+  min: 50
+  max: 150
+  unit: '%'
+  desc: The size of the HUD during play. The parts below follow it until you size them yourself.
+- id: party_bar_size
+  section: interface
+  group: HUD size
+  name: Party bar
+  type: range
+  min: 50
+  max: 150
+  unit: '%'
+  follows: hud_size
+  desc: The portraits, their frame and the status line. Reset follows the HUD size again.
+- id: top_bar_size
+  section: interface
+  group: HUD size
+  name: Top bar
+  type: range
+  min: 50
+  max: 150
+  unit: '%'
+  follows: hud_size
+  desc: The menu, gold and food bar and the party's buffs under it. Reset follows the HUD size again.
+- id: minimap_size
+  section: interface
+  group: HUD size
+  name: Minimap
+  type: range
+  min: 50
+  max: 150
+  unit: '%'
+  follows: hud_size
+  desc: The minimap, its clock and the buttons beside it. Reset follows the HUD size again.
 - id: combat_text
   section: interface
   group: Combat messages
@@ -596,6 +635,12 @@ settings:
   name: Blood splats
   type: toggle
   desc: Leave a pool of blood beneath slain creatures.
+- id: keep_corpses
+  section: video
+  group: Combat effects
+  name: Keep bodies
+  type: toggle
+  desc: Slain creatures stay where they fell until looted, instead of leaving a loot satchel. Costs more rendering on busy maps.
 - id: surface_materials
   section: video
   group: Experimental
@@ -641,6 +686,17 @@ settings:
   max: 9
   unit: / 9
   desc: Spoken character reactions and dialogue. Zero mutes.
+# [audio] map_music: whether a map's song repeats (MapMusicMode; world.yml music repeat, re_mm8/MUSIC.md).
+- id: map_music
+  section: audio
+  group: Music
+  name: Map music
+  type: select
+  options:
+  - [world, Original]
+  - [once, Play once]
+  - [repeat, Repeat]
+  desc: Original plays a map's song once on entering it (MM6-MM8) or repeats it (MM9). From the next song.
 - id: walksound
   section: audio
   group: Sounds
@@ -779,6 +835,14 @@ settings:
   unit: '%'
   depends: gamepad
   desc: How far a stick moves before it counts. Raise it for a worn stick that drifts.
+  desktop_only: true
+- id: gamepad_swap_ab
+  section: controls
+  group: Gamepad
+  name: Swap A and B
+  type: toggle
+  depends: gamepad
+  desc: Trades the A and B buttons, for a pad that prints them the other way round. The button names follow.
   desktop_only: true
 - id: ruleset_name
   section: game

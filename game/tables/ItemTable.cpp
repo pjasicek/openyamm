@@ -44,6 +44,30 @@ uint32_t itemSlayingKindFlag(const std::string &flag)
     return 0;
 }
 
+std::string itemHalfLearnedSkillFlagSkill(const std::string &flag)
+{
+    static const std::string Prefix = "HalfLearnedSkill";
+    static const std::array<const char *, 9> Schools = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
+        "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic"};
+
+    if (flag.rfind(Prefix, 0) != 0)
+    {
+        return {};
+    }
+
+    const std::string school = flag.substr(Prefix.size());
+
+    for (const char *pSchool : Schools)
+    {
+        if (school == pSchool)
+        {
+            return school;
+        }
+    }
+
+    return {};
+}
+
 uint32_t itemSlayingKindFlags(const ItemContentEffect &effect)
 {
     uint32_t kinds = 0;
@@ -409,7 +433,7 @@ bool isSupportedContentEffectFlag(const std::string &flag)
         return true;
     }
     // x2 damage against a kind of monster (Xeen's Slayer Sword: SlayingDemon; D-2.3).
-    if (itemSlayingKindFlag(flag) != 0)
+    if (itemSlayingKindFlag(flag) != 0 || !itemHalfLearnedSkillFlagSkill(flag).empty())
     {
         return true;
     }

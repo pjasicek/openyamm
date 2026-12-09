@@ -21,7 +21,7 @@ class MonsterTable;
 class Party;
 
 // Damage schools in CombatDamageType order (game/gameplay/GameMechanics.h).
-constexpr size_t StatDamageSchoolCount = 12;
+constexpr size_t StatDamageSchoolCount = 13;
 const char *statDamageSchoolName(size_t school);
 const char *goldReasonName(GoldReason reason);
 

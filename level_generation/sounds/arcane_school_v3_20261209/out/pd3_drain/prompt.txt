@@ -1,0 +1,9 @@
+Magic torn out of a creature: a strong sucking pull, a reversed whoosh rushing inward, a deep wavering hum ripped away, a crackling electric tether, ending in a deep absorbing whump. Dark and powerful. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

@@ -1,0 +1,211 @@
+# Arcane school (devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4): cast, impact and Time Stop sounds.
+# Magic Arrow keeps MM6's own 35magicarrow01/03. Prompts describe sounds only (no games, films or artists).
+# Estimate: about 27 s of audio x 3 takes x 40 credits per second = about 3,300 credits; budget 4,000.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 4000
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.45
+  variants: 3
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: arcane_force_wave
+  group: Arcane spells
+  use: Force Wave, a cone of force that shoves monsters back
+  prompt: 'A magical shockwave pushed from an open hand: a deep soft concussive whump of air, a rippling glassy shimmer
+    sweeping outward, a gust of wind with a few small stones skittering away, quick fade. One isolated close game sound,
+    dry, no music, no voice.'
+  duration: 1.2
+  highpass_hz: 30
+  low_shelf: {hz: 110, db: 3}
+  loudness_db: -8
+  max_boost_db: 8
+  score_bias: power
+- id: arcane_silence
+  group: Arcane spells
+  use: Silence landing on a monster (it cannot cast)
+  prompt: 'A magical silencing seal: a short airy breath being sucked inward and cut off, a muffled soft glassy thud
+    like a seal pressed shut, a faint high crystalline ring that fades into total silence. One isolated close game
+    sound, dry, no music, no voice.'
+  duration: 1.2
+  highpass_hz: 60
+  loudness_db: -10
+  max_boost_db: 8
+- id: arcane_mark
+  group: Arcane spells
+  use: Arcane Mark branding a monster (takes more spell damage)
+  prompt: 'A magical brand appearing in the air: a bright crystalline chime struck once, a short shimmering metallic
+    sizzle like a glyph burning into place, a low resonant hum under it that fades. One isolated close game sound,
+    dry, no music, no voice.'
+  duration: 1.0
+  highpass_hz: 60
+  loudness_db: -10
+  max_boost_db: 8
+- id: arcane_reaver_cast
+  group: Arcane spells
+  use: Spell Reaver leaving the hand (a crystal shard)
+  prompt: 'A magical crystal shard launched from a hand: a sharp rising glassy whistle, a thin shimmering crystalline
+    swish, a quick bright sparkle. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.8
+  highpass_hz: 80
+  loudness_db: -9
+  max_boost_db: 8
+- id: arcane_reaver_impact
+  group: Arcane spells
+  use: Spell Reaver bursting in an area (resistances shattered)
+  prompt: 'A magical ward shattering: a bright crack of breaking enchanted glass, a cascade of many tinkling crystal
+    fragments scattering outward, a short low magical whoosh underneath, glittering tail. One isolated close game
+    sound, dry, no music, no voice.'
+  duration: 1.4
+  highpass_hz: 50
+  loudness_db: -8
+  max_boost_db: 8
+  score_bias: power
+- id: arcane_missiles_charge
+  group: Arcane spells
+  use: Arcane Missiles, the hand gathering power before the volley
+  prompt: 'A short magical charge-up: a quickly rising shimmering hum with soft crackles of energy and a glassy sparkle,
+    building fast and ending abruptly. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.8
+  highpass_hz: 60
+  loudness_db: -10
+  max_boost_db: 8
+- id: arcane_missile_launch
+  group: Arcane spells
+  use: one missile of the volley leaving the hand (plays up to seven times in a row)
+  prompt: 'A single small magic missile fired: a tight punchy pop with a short bright zip and a tiny crystalline
+    whistle. Very short. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.5
+  highpass_hz: 80
+  loudness_db: -10
+  max_boost_db: 8
+- id: arcane_missile_impact
+  group: Arcane spells
+  use: one missile striking a monster
+  prompt: 'A small magic missile hitting a target: a crisp bright energy snap, a soft thud, a short sparkling crackle
+    that fades quickly. One isolated close game sound, dry, no music, no voice.'
+  duration: 0.6
+  highpass_hz: 60
+  loudness_db: -9
+  max_boost_db: 8
+- id: arcane_rune_place
+  group: Arcane spells
+  use: Warding Rune drawn on the floor
+  prompt: 'A glowing magic rune etched onto a stone floor: a soft scraping shimmer tracing a circle, a gentle crystalline
+    tone rising, ending in a low steady magical hum settling into place. One isolated close game sound, dry, no music,
+    no voice.'
+  duration: 1.2
+  highpass_hz: 50
+  loudness_db: -11
+  max_boost_db: 8
+- id: arcane_rune_detonate
+  group: Arcane spells
+  use: Warding Rune detonating under a monster (blast and root)
+  prompt: 'A magical floor trap detonating: a sharp rising whine for a split second, then a heavy bright arcane
+    explosion with a deep thump, crackling energy and a ringing glassy tail. One isolated close game sound, dry, no
+    music, no voice, no fire.'
+  duration: 1.6
+  highpass_hz: 30
+  low_shelf: {hz: 120, db: 3}
+  loudness_db: -7
+  max_boost_db: 8
+  score_bias: power
+- id: arcane_power_draw
+  group: Arcane spells
+  use: Power Draw pulling energy from a monster to the party
+  prompt: 'A magical draining spell: a deep reverse whoosh pulling energy inward, a wavering shimmering drone with
+    a few glassy chimes rising in pitch as the power is drawn in, ending in a soft bright swell. One isolated close
+    game sound, dry, no music, no voice.'
+  duration: 1.6
+  highpass_hz: 40
+  loudness_db: -9
+  max_boost_db: 8
+- id: arcane_cage_cast
+  group: Arcane spells
+  use: Arcane Cage, bars of light slamming down around the monsters
+  prompt: 'A magical cage of light slamming shut: several bright crystalline bars striking down one after another in a
+    quick ringing sequence, metallic glassy clangs with a resonant humming shimmer holding afterwards. One isolated
+    close game sound, dry, no music, no voice.'
+  duration: 1.6
+  highpass_hz: 40
+  loudness_db: -8
+  max_boost_db: 8
+  score_bias: power
+- id: arcane_cage_break
+  group: Arcane spells
+  use: Arcane Cage ending, its bars shattering
+  prompt: 'A cage of magical light breaking apart: a brittle crack, bright glassy bars shattering into tinkling
+    fragments, a soft fading shimmer. One isolated close game sound, dry, no music, no voice.'
+  duration: 1.0
+  highpass_hz: 60
+  loudness_db: -10
+  max_boost_db: 8
+- id: arcane_mana_storm
+  group: Arcane spells
+  use: Mana Storm, a cone of arcane storm blasting forward
+  prompt: 'A violent magical storm unleashed forward: a roaring rush of wind and swirling energy, sharp crackling
+    electric arcs and glassy sparkles inside it, a deep rumble under it, building fast and blowing away. One isolated
+    close game sound, dry, no music, no voice.'
+  duration: 2.0
+  highpass_hz: 30
+  low_shelf: {hz: 110, db: 3}
+  loudness_db: -7
+  max_boost_db: 8
+  score_bias: power
+- id: time_stop_cast
+  group: Time Stop
+  use: Time Stop starting (the ultimate), the world freezes
+  prompt: 'A huge magical moment when time freezes: a deep heavy clock bell strikes once, a massive low reversed whoosh
+    that sucks all sound inward, a cold crystalline shimmer spreading out, then everything drops into a hollow muffled
+    hum as if the world stopped. Epic, cinematic, one isolated game sound, no music, no voice.'
+  duration: 3.0
+  channels: 2
+  highpass_hz: 25
+  low_shelf: {hz: 90, db: 4}
+  loudness_db: -6
+  max_boost_db: 10
+  score_bias: power
+- id: time_stop_loop
+  group: Time Stop
+  use: the frozen-time bed while Time Stop lasts (loops under the countdown)
+  prompt: 'Frozen time ambience: a deep slow muffled drone with a faint cold crystalline shimmer and a very soft
+    wavering resonance, still and eerie, no rhythm, no melody. Seamless loop, no music, no voice.'
+  duration: 4.0
+  loop: true
+  channels: 2
+  highpass_hz: 25
+  loudness_db: -16
+  max_boost_db: 10
+- id: time_stop_tick
+  group: Time Stop
+  use: the countdown tick, once per second while Time Stop lasts
+  prompt: 'One single heavy clock tick, deep and wooden-metallic, slightly reverberant, like a giant antique clock
+    mechanism heard in an empty hall. One tick only. One isolated game sound, no music.'
+  duration: 0.6
+  highpass_hz: 40
+  loudness_db: -10
+  max_boost_db: 8
+- id: time_stop_tick_final
+  group: Time Stop
+  use: the last three ticks before time resumes (a warning)
+  prompt: 'One single sharp clock tick with a bright high ringing chime on top, tense and urgent, like a final warning
+    from a giant antique clock. One tick only. One isolated game sound, no music.'
+  duration: 0.7
+  highpass_hz: 60
+  loudness_db: -9
+  max_boost_db: 8
+- id: time_stop_end
+  group: Time Stop
+  use: Time Stop ending, time rushes back in
+  prompt: 'Time resuming after being frozen: a rising reversed swell that bursts into a rushing whoosh of sound
+    returning, a bright crystalline shatter, the world snapping back to normal. Cinematic, one isolated game sound,
+    no music, no voice.'
+  duration: 2.0
+  channels: 2
+  highpass_hz: 25
+  loudness_db: -7
+  max_boost_db: 10
+  score_bias: power

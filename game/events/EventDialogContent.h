@@ -88,6 +88,8 @@ enum class EventDialogParticipantVisual
 {
     Portrait,
     MapIcon,
+    // A picture by texture name (participantTextureName) in the portrait's frame: an event box's (Kore S-4).
+    Picture,
 };
 
 enum class EventDialogPresentation
@@ -154,6 +156,7 @@ struct EventDialogContent
     std::string participantTextureName;
     std::string videoName;
     std::string videoDirectory;
+    // The panel's heading: a house's name, or an event box's title (evt.AskChoiceWithAnswerSteps' Title, Kore S-4).
     std::string houseTitle;
     std::string title;
     std::vector<std::string> lines;
@@ -166,6 +169,9 @@ struct EventDialogContent
 };
 
 bool transitionResetPopupOpen(const EventDialogContent &dialog);
+// The buttons a dialog's panel shows: up to eight for an event's choice box (every action an EventChoice; Kore S-3),
+// up to five for every other dialog.
+size_t eventDialogVisibleActionCount(const EventDialogContent &dialog);
 // Cancel of the reset popup: the dialog goes on as an ordinary transition without the reset.
 void dismissTransitionResetPopup(EventDialogContent &dialog);
 

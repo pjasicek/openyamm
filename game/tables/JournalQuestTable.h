@@ -24,6 +24,8 @@ class JournalQuestTable
 public:
     bool loadFromRows(const std::vector<std::vector<std::string>> &rows);
     const std::vector<JournalQuestEntry> &entries() const;
+    // The entry of this QBit; null when quests.txt has none.
+    const JournalQuestEntry *find(uint32_t qbitId) const;
     bool hasQuestText(uint32_t qbitId) const;
     bool isVisible(const JournalQuestEntry &entry, const Party &party) const;
     bool qbitChangeRevealsQuest(uint32_t qbitId, bool wasSet, bool isSet, const Party &party) const;

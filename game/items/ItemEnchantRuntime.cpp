@@ -273,7 +273,8 @@ bool isSpellSchoolSkill(const std::string &skillName)
         || skillName == "LightMagic"
         || skillName == "MindMagic"
         || skillName == "SpiritMagic"
-        || skillName == "WaterMagic";
+        || skillName == "WaterMagic"
+        || skillName == "ArcaneMagic";
 }
 
 void addSkillBonus(Character &member, const std::string &skillName, int amount)
@@ -1972,7 +1973,12 @@ void ItemEnchantRuntime::applyContentEffect(
     member.meleeWeaponDamageBonus += weaponDamageScope != WeaponDamageScope::Ranged ? effect.weaponDamage : 0;
     member.rangedWeaponDamageBonus += weaponDamageScope != WeaponDamageScope::Melee ? effect.weaponDamage : 0;
     member.attackRecoveryReductionTicks += effect.recoveryReductionTicks;
-    member.healthRegenPerSecond += effect.healthRegenPerSecond;
+    // A worn item's hit-point drain spares a Lich, as Ethric's Staff's does (Xeen's Marrow, Sandro's ring, D-247).
+    if (effect.healthRegenPerSecond >= 0.0f || !isLich(member))
+    {
+        member.healthRegenPerSecond += effect.healthRegenPerSecond;
+    }
+
     member.spellRegenPerSecond += effect.spellRegenPerSecond;
 
     for (const auto &[skillName, amount] : effect.skillBonuses)
@@ -1983,8 +1989,13 @@ void ItemEnchantRuntime::applyContentEffect(
     for (const std::string &flag : effect.flags)
     {
         member.equippedItemEffectFlags.insert(flag);
+        const std::string halfLearnedSkill = itemHalfLearnedSkillFlagSkill(flag);
 
-        if (flag == "HalfMissileDamage")
+        if (!halfLearnedSkill.empty())
+        {
+            addHalfLearnedSkillBonus(member, halfLearnedSkill);
+        }
+        else if (flag == "HalfMissileDamage")
         {
             member.halfMissileDamage = true;
         }

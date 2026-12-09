@@ -42,6 +42,34 @@ constexpr std::array<int, 3> GraphicsQualityTerrainSubdivisions = {2, 4, 4};
 // Anti-tiling costs about 0.1 ms of GPU time at ground level (Harmondale, 1600x900), so only High keeps it.
 constexpr std::array<bool, 3> GraphicsQualityTerrainAntiTiling = {false, false, true};
 constexpr std::array<float, 3> GraphicsQualitySkyResolutionScales = {0.5f, 1.0f, 1.0f};
+
+// A HUD group's own size, or nullptr for an id that is not a HUD group.
+template <typename Settings>
+auto hudGroupSize(Settings &settings, std::string_view id)
+{
+    return id == "party_bar_size" ? &settings.partyBarSize
+        : id == "top_bar_size"    ? &settings.topBarSize
+        : id == "minimap_size"    ? &settings.minimapSize
+                                  : nullptr;
+}
+
+std::optional<int> parseHudSize(const std::string &value)
+{
+    int number = 0;
+    const auto result = std::from_chars(value.data(), value.data() + value.size(), number);
+    if (result.ec != std::errc{} || result.ptr != value.data() + value.size() || number < MinHudSize
+        || number > MaxHudSize)
+    {
+        return std::nullopt;
+    }
+    return number;
+}
+}
+
+bool menuSettingFollowsGlobal(const GameSettings &settings, std::string_view id)
+{
+    const std::optional<int> *pSize = hudGroupSize(settings, id);
+    return pSize != nullptr && !pSize->has_value();
 }
 
 std::string menuSettingValue(const GameSettings &settings, std::string_view id)
@@ -69,6 +97,14 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     if (id == "party_frame")
     {
         return settings.partyFrame ? "true" : "false";
+    }
+    if (id == "hud_size")
+    {
+        return std::to_string(settings.hudSize);
+    }
+    if (const std::optional<int> *pSize = hudGroupSize(settings, id))
+    {
+        return std::to_string(pSize->value_or(settings.hudSize));
     }
     if (id == "quick_item_rings")
     {
@@ -286,6 +322,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.bloodSplats ? "true" : "false";
     }
+    if (id == "keep_corpses")
+    {
+        return settings.keepCorpses ? "true" : "false";
+    }
     if (id == "melee_hit_blood_effects")
     {
         return settings.meleeHitBloodEffects ? "true" : "false";
@@ -350,6 +390,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return std::to_string(settings.voiceVolume);
     }
+    if (id == "map_music")
+    {
+        return mapMusicModeValue(settings.mapMusic);
+    }
     if (id == "walksound")
     {
         return settings.walksound ? "true" : "false";
@@ -381,6 +425,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     if (id == "gamepad_invert_look_y")
     {
         return settings.gamepad.invertLookY ? "true" : "false";
+    }
+    if (id == "gamepad_swap_ab")
+    {
+        return settings.gamepad.swapAb ? "true" : "false";
     }
     if (id == "gamepad_dead_zone")
     {
@@ -504,6 +552,32 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         settings.partyFrame = value == "true";
+        return true;
+    }
+    if (id == "hud_size")
+    {
+        const std::optional<int> size = parseHudSize(value);
+        if (!size)
+        {
+            return false;
+        }
+        settings.hudSize = *size;
+        return true;
+    }
+    if (std::optional<int> *pSize = hudGroupSize(settings, id))
+    {
+        // "global" makes the group follow the HUD size again; a number is the group's own size.
+        if (value == "global")
+        {
+            pSize->reset();
+            return true;
+        }
+        const std::optional<int> size = parseHudSize(value);
+        if (!size)
+        {
+            return false;
+        }
+        *pSize = *size;
         return true;
     }
     if (id == "quick_item_rings" || id == "item_buttons")
@@ -915,6 +989,15 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.bloodSplats = value == "true";
         return true;
     }
+    if (id == "keep_corpses")
+    {
+        if (value != "true" && value != "false")
+        {
+            return false;
+        }
+        settings.keepCorpses = value == "true";
+        return true;
+    }
     if (id == "melee_hit_blood_effects")
     {
         if (value != "true" && value != "false")
@@ -1067,6 +1150,10 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.voiceVolume = number;
         return true;
     }
+    if (id == "map_music")
+    {
+        return parseMapMusicModeValue(value, settings.mapMusic);
+    }
     if (id == "walksound")
     {
         if (value != "true" && value != "false")
@@ -1109,13 +1196,15 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.gamepad.prompts = value;
         return true;
     }
-    if (id == "gamepad" || id == "gamepad_invert_look_y")
+    if (id == "gamepad" || id == "gamepad_invert_look_y" || id == "gamepad_swap_ab")
     {
         if (value != "true" && value != "false")
         {
             return false;
         }
-        (id == "gamepad" ? settings.gamepad.enabled : settings.gamepad.invertLookY) = value == "true";
+        (id == "gamepad"                   ? settings.gamepad.enabled
+                : id == "gamepad_swap_ab" ? settings.gamepad.swapAb
+                                           : settings.gamepad.invertLookY) = value == "true";
         return true;
     }
     if (id == "gamepad_look_speed" || id == "gamepad_pointer_speed" || id == "gamepad_dead_zone")

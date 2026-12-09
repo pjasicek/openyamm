@@ -47,6 +47,7 @@ std::string_view mm9HirelingDamageTypeName(CombatDamageType damageType)
         case CombatDamageType::Dark: return Engine::trNoop("Dark");
         case CombatDamageType::Energy: return Engine::trNoop("Energy");
         case CombatDamageType::Irresistible: return Engine::trNoop("Irresistible");
+        case CombatDamageType::Arcane: return Engine::trNoop("Arcane");
     }
 
     return Engine::trNoop("Physical");

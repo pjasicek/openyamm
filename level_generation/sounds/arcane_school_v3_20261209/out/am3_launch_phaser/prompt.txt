@@ -1,0 +1,9 @@
+A swirling energy bolt leaving a hand: a breathy phaser sweep over a soft low thump, sparkling static at the very end. Very short. No music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

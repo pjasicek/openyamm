@@ -1,0 +1,184 @@
+# MM6 (Enroth) Arcane guild survey: guild sites and teacher houses. See SURVEY.md for the reasoning.
+# Coordinates are world units of the map; z is terrain height. Yaw: 0 = +X (east), 90 = +Y (north), 180 = west,
+# 270 = south; door_yaw_deg is the direction the door faces (its outward normal), i.e. where the street is.
+# Footprints are x by y extents of the building, centred on (x, y). terrain_z is the terrain vertex range under the
+# footprint, terrain_z_with_margin over the footprint plus the margin ring (also kept clear of BModels, decorations,
+# spawn points and water).
+
+guild_sites:
+  oute3:  # New Sorpigal; existing guilds: Elements 768x768 (h 640), Self 1600x1312 (h 768, two BModels)
+    - id: NS-A
+      rank: 1
+      centre: [-6516, -4588]
+      ground_z: 161
+      footprint: [768, 768]
+      margin: 128
+      terrain_z: [160, 192]
+      terrain_z_with_margin: [160, 256]
+      door_yaw_deg: 90
+      faces_onto: the dirt plaza north of town (trail fan from the north gate to the Temple and the two guilds)
+      nearby:
+        - houses 1303 (Buford T. Allman) and 1316 (Violet Dawson), backs 164 south; their doors face the ring road
+        - tree 6tree01 at (-6304, -3928), 276 north of the footprint, slightly east of the door line
+        - tree 6tree01 at (-7272, -4440), 372 west
+        - Blades' End (Merc Guild) 1140 south, Initiate Guild of the Elements about 3500 north-east up the trail
+        - no spawn point within 2000; peasant actors 890 away
+      why: >-
+        Grass between the town's north row and the plaza that leads up to the Temple and both guilds, so the guild joins
+        the magic buildings around the plaza without standing on a trail or a street. Flat at the town level (160).
+      notes: the south edge needs a plinth/foundation down to 160; the north margin rises to 256.
+    - id: NS-B
+      rank: 2
+      centre: [-12532, -4588]
+      ground_z: 161
+      footprint: [768, 768]
+      margin: 128
+      terrain_z: [160, 192]
+      terrain_z_with_margin: [160, 256]
+      door_yaw_deg: 90
+      faces_onto: the west arm of the plaza / the trail up to the Initiate Guild of the Self
+      nearby:
+        - houses 1228 (Isao Magistrus, Fire Expert) and 1243 (Taro, Earth Expert), backs 180 and 343 south
+        - tree at (-11896, -4544) 252 east, tree at (-13320, -4096) 418 west
+        - fountain 739 east, Buccaneers' Lair 1124 south, Self guild about 4000 north-west up the trail
+      why: >-
+        Mirror of NS-A on the west side of the plaza, behind the row where New Sorpigal's magic Expert teachers live
+        (the "west 5 poor houses"). Same flat ground at 160.
+    - id: NS-C
+      rank: 3
+      centre: [-4724, -8556]
+      ground_z: 160
+      footprint: [768, 768]
+      margin: 128
+      terrain_z: [160, 160]
+      terrain_z_with_margin: [160, 160]
+      door_yaw_deg: 180
+      faces_onto: the east end of the ring road between houses 1430 and 1339 (road about 650 west)
+      nearby:
+        - house 1430 (Erik Salzburg) 244 north, house 1339 676 west, invisible anti-fly column 684 south-west
+        - palisade fence along the south road 912 south, tree at (-5384, -8816) 276 west
+        - a peasant actor starts inside the footprint (-4568, -8936); another 300 south
+      why: >-
+        The only perfectly flat free square in town, east of the shops, but outside the ring road and away from the
+        guild/temple plateau; the door faces the backs of houses rather than a street.
+
+  outc2:  # Free Haven; existing Adept guilds 768x768 .. 1280x1280 (median about 960x1024), h 400-512
+    - id: FH-A
+      rank: 1
+      centre: [-256, 11616]
+      ground_z: 256
+      footprint: [1024, 1024]
+      margin: 192
+      terrain_z: [256, 320]
+      terrain_z_with_margin: [256, 320]
+      door_yaw_deg: 90
+      faces_onto: open ground north to the Adventurer's Inn street (road about 700 north)
+      nearby:
+        - Adept Guild of Spirit 376 west (its door faces north too)
+        - house 1481 (Hans Schultz) 208 east, house 1486 744 south-east
+        - The Adventurer's Inn 1168 north; the pond about 1000 south
+        - peasant actor 56 starts at the centre (-208, 11616); move it
+      why: >-
+        Inside the western guild quarter beside the Spirit guild, on flat open dirt that no street crosses; a door to the
+        north puts the guild on the way from the inn street to the Spirit guild.
+    - id: FH-B
+      rank: 2
+      centre: [7232, 7232]
+      ground_z: 256
+      footprint: [1024, 1024]
+      margin: 192
+      terrain_z: [160, 256]
+      terrain_z_with_margin: [160, 256]
+      door_yaw_deg: 0
+      faces_onto: the east north-south street (about 1000 east, past the south side of house 1309)
+      nearby:
+        - house 1309 (Jessica Carson) 352 north-east, house 1390 (Zoltan Phelps) 480 north, house 1296 565 north-east
+        - tree at (6400, 8000) 410 north-west; peasant actor at (6672, 7808) 176 north-west
+        - Adept Guilds of Earth and Body about 4300 west across the open commons
+      why: >-
+        The largest free area of the town centre (the commons between the guild quarter and the east street); room for a
+        building bigger than 1024 if wanted. Slopes 96 from north (256) to south (160).
+    - id: FH-C
+      rank: 3
+      centre: [8940, 5028]
+      ground_z: 136
+      footprint: [1024, 1024]
+      margin: 192
+      terrain_z: [96, 224]
+      terrain_z_with_margin: [96, 224]
+      door_yaw_deg: 0
+      faces_onto: the street where it bends east (about 320 away)
+      nearby:
+        - nothing built within 1500; tree 6tree18 at (7984, 4768) 444 west; the lake shore to the south
+      why: Free grass by a street on the south-east edge; peripheral (about 6000 from the guild quarter), most slope.
+
+teacher_houses:
+  # Selected
+  - role: expert_free_haven
+    map: outc2.odm
+    town: Free Haven
+    house: null            # no house record yet: needs a new House row (+ house_animations row)
+    door_event: null       # no event on the face today: needs a new map event entering the house
+    bmodel: 22             # "magic richW_1", no event on any of its faces
+    face: 56               # GBDOR
+    door: [544, 3520, 296]
+    door_yaw_deg: 180      # faces west, at the back of a recessed porch
+    state: dead door (door texture, no event, no house record)
+    why: In the Free Haven guild quarter, 600 south of the Adept Guild of Fire; MM6 puts one Expert of each elemental and self school in Free Haven.
+    cost: map edit (face event + clickable flag) in outc2, which the guild build changes anyway
+  - role: expert_new_sorpigal_side
+    map: oute1.odm
+    town: Eel Infested Waters
+    house: 1241
+    door_event: 51
+    bmodel: 7              # "tavernE"
+    door: [9568, 10288, 224]
+    door_yaw_deg: 90
+    picture: 436
+    state: House record with a working door, nobody lives there
+    why: New Sorpigal has no empty or dead door; this is the nearest empty house on the eastern side (a port reached by ship).
+    cost: data only
+  - role: master_and_grandmaster
+    map: outa2.odm
+    town: Paradise Valley
+    house: 1386
+    door_event: 63
+    bmodel: 6              # "rich 1 houseN"
+    door: [-8876, 784, 352]
+    door_yaw_deg: 90
+    picture: 438           # a poor room; suggest a rich room picture (444)
+    state: House record with a working door, nobody lives there
+    why: End of the western road (Free Haven > Blackshire > Paradise Valley), a late village that already holds the Dark Grandmaster (Su Lang Manchu, 1291) and the Master of Blaster.
+    cost: data only
+  # Spares
+  - role: spare (master_and_grandmaster or expert_free_haven)
+    map: outb2.odm
+    town: Blackshire
+    house: 1264
+    door_event: 50
+    bmodel: 21             # "HouseM1E_1"
+    door: [-15952, 9584, 224]
+    door_yaw_deg: 0
+    picture: 444           # rich room
+    state: House record with a working door, nobody lives there
+    cost: data only
+  - role: spare (expert_free_haven without a map edit)
+    map: outb2.odm
+    town: Blackshire
+    house: 1387
+    door_event: 60
+    bmodel: 40             # "houseP1N"
+    door: [-13376, 11984, 224]
+    door_yaw_deg: 90
+    picture: 438
+    state: House record with a working door, nobody lives there (outd3 event 83 also enters 1387 but no face carries it)
+    cost: data only
+  # Further empty doors found (not proposed)
+  - {role: other, map: oute1.odm, house: 1326, door_event: 57, bmodel: 13, door: [13944, 10952, 432], door_yaw_deg: 180, picture: 440, state: empty House record}
+  - {role: other, map: outa2.odm, house: 1261, door_event: 53, bmodel: 14, door: [-5280, 2376, 352], door_yaw_deg: 90, picture: 438, state: empty House record}
+  - {role: other, map: outc3.odm, house: 1222, door_event: 50, bmodel: 26, door: [-19144, 8064, 384], door_yaw_deg: 90, picture: 435, state: empty House record}
+  - {role: other, map: outc2.odm, house: null, door_event: null, bmodel: 125, face: 9, door: [6408, 9048, 384], door_yaw_deg: 90, state: dead door ("Mid 3 HouseN_2")}
+  - {role: other, map: outd1.odm, house: null, door_event: null, bmodel: 15, face: 31, door: [9536, -8936, 288], door_yaw_deg: 180, state: dead door ("mid 1W_1")}
+  - {role: other, map: outd1.odm, house: null, door_event: null, bmodel: 44, face: 12, door: [11152, -11184, 288], door_yaw_deg: 270, state: dead door ("Poor 2E_4")}
+  - {role: other, map: outd1.odm, house: null, door_event: null, bmodel: 63, face: 5, door: [9600, -8120, 304], door_yaw_deg: 180, state: dead door ("1 rich houseW")}
+  - {role: other, map: outd1.odm, house: null, door_event: null, bmodel: 64, face: 5, door: [10476, -10920, 304], door_yaw_deg: 270, state: dead door ("1 rich houseS_1")}

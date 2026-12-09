@@ -281,6 +281,15 @@ std::vector<MonsterModifierInfo> buildCatalogue()
                 number("attack1", 0.0f, 0.0f, 4096.0f, "burst radius of its first attack's missile (our units)"),
                 number("attack2", 0.0f, 0.0f, 4096.0f, "burst radius of its second attack's missile (our units)"),
             }},
+        {"missile_spawn",
+            "An OpenYAMM addition (Kore's Sowers): where its first or second attack's missile strikes (an actor, the "
+            "party, a wall, the floor) a monster of that id comes into the world, of the shooter's hostility and "
+            "group, while fewer than max_alive of those it brought stand.",
+            {
+                number("attack1", 0.0f, 0.0f, 32767.0f, "the monster id its first attack's missile brings (0: none)"),
+                number("attack2", 0.0f, 0.0f, 32767.0f, "the monster id its second attack's missile brings (0: none)"),
+                number("max_alive", 4.0f, 1.0f, 32.0f, "the most of those it brought standing at once"),
+            }},
         {"reposition",
             "An OpenYAMM addition for a monster that holds its place to shoot or cast (an MM9 ranged holder): with its "
             "target unseen it walks to a nearby spot within its leash from which it sees the target (else back to "
@@ -846,6 +855,19 @@ bool applyModifier(const ParsedModifier &parsed, const std::string &line, Monste
             return false;
         }
         set.missileBlast = blast;
+    }
+    else if (name == "missile_spawn")
+    {
+        MissileSpawnModifier spawn;
+        spawn.attack1MonsterId = int16_t(parsed.numberOf("attack1"));
+        spawn.attack2MonsterId = int16_t(parsed.numberOf("attack2"));
+        spawn.maxAlive = int(parsed.numberOf("max_alive"));
+        if (spawn.attack1MonsterId <= 0 && spawn.attack2MonsterId <= 0)
+        {
+            error = line + ": missile_spawn needs a monster id for attack1 or attack2";
+            return false;
+        }
+        set.missileSpawn = spawn;
     }
     else if (name == "reposition")
     {

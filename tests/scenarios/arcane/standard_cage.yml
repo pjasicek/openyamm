@@ -1,0 +1,42 @@
+# Arcane Cage (141, ArcaneSpellRules.h): a Master cage of skill 10, radius 3 m (315 units), holds both
+# Mercenary Captains at the point as a paralysis, the one 800 beyond is free: for 2 + 10 x 0.1 = 3 s.
+# A second cage the moment the first ends holds for less: diminishing returns, the paralysis group
+# (three quarters after 3 s of the last 20).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_cage.yml --scenario-no-color
+id: arcane.standard_cage
+title: "Arcane Standard: Arcane Cage holds the monsters around a point, less when repeated"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # Two at the point (last-2, last-1), one 800 beyond (last).
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11219, z: 160}
+  - spawn_actor: {monster_id: 195, x: -8228, y: -11319, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [-9028, -11269, 160]}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 0, max: 0}}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: arcane_cage, effect_min: 2.95, effect_max: 3.0}}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: paralyze, effect_min: 2.95, effect_max: 3.0}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_cage, effect_min: 2.95, effect_max: 3.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_cage, effect_max: 0.0}}
+  - advance_runtime: {seconds: 3.05}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: arcane_cage, effect_max: 0.0}}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [-9028, -11269, 160]}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: arcane_cage, effect_min: 2.2, effect_max: 2.3}}

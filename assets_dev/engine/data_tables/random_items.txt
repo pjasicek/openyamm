@@ -2202,6 +2202,50 @@ Item #	Pic File	1	2	3	4	5	6
 2198	keys6	0	0	0	0	0	0	Sewer Key
 2199	amulet5	0	0	0	0	0	0	Fire Amulet
 2200	scroll4	0	0	0	0	0	0	Dark Containment
+2202	item207	0	0	0	3	0	0	Magic Arrow
+2203	item207	0	0	0	3	0	0	Force Wave
+2204	item207	0	0	0	0	4	0	Silence
+2205	item207	0	0	0	0	4	0	Arcane Mark
+2206	item208	0	0	0	0	3	0	Spell Reaver
+2207	item208	0	0	0	0	3	0	Arcane Missiles
+2208	item208	0	0	0	0	0	3	Warding Rune
+2209	item210	0	0	0	0	0	3	Power Draw
+2210	item210	0	0	0	0	0	3	Arcane Cage
+2211	item210	0	0	0	0	0	3	Mana Storm
+2212	item209	0	0	0	0	0	1	Time Stop
+2213	7item190	0	0	0	3	0	0	Magic Arrow
+2214	7item190	0	0	0	3	0	0	Force Wave
+2215	7item190	0	0	0	0	4	0	Silence
+2216	7item190	0	0	0	0	4	0	Arcane Mark
+2217	7item191	0	0	0	0	3	0	Spell Reaver
+2218	7item191	0	0	0	0	3	0	Arcane Missiles
+2219	7item191	0	0	0	0	0	3	Warding Rune
+2220	7item192	0	0	0	0	0	3	Power Draw
+2221	7item192	0	0	0	0	0	3	Arcane Cage
+2222	7item192	0	0	0	0	0	3	Mana Storm
+2223	7item193	0	0	0	0	0	1	Time Stop
+2224	book1	0	0	0	3	0	0	Magic Arrow
+2225	book1	0	0	0	3	0	0	Force Wave
+2226	6book2	0	0	0	0	4	0	Silence
+2227	6book2	0	0	0	0	4	0	Arcane Mark
+2228	book3	0	0	0	0	3	0	Spell Reaver
+2229	book3	0	0	0	0	3	0	Arcane Missiles
+2230	book4	0	0	0	0	0	3	Warding Rune
+2231	book4	0	0	0	0	0	3	Power Draw
+2232	book5	0	0	0	0	0	3	Arcane Cage
+2233	book5	0	0	0	0	0	3	Mana Storm
+2234	book5	0	0	0	0	0	1	Time Stop
+2235	item199	0	0	1	2	0	0	Magic Arrow
+2236	item199	0	0	1	2	0	0	Force Wave
+2237	item199	0	0	1	2	0	0	Silence
+2238	item199	0	0	1	2	0	0	Arcane Mark
+2239	item200	0	0	0	2	1	0	Spell Reaver
+2240	item200	0	0	0	2	1	0	Arcane Missiles
+2241	item200	0	0	0	2	1	0	Warding Rune
+2242	item202	0	0	0	0	2	1	Power Draw
+2243	item202	0	0	0	0	2	1	Arcane Cage
+2244	item202	0	0	0	0	2	1	Mana Storm
+2245	item201	0	0	0	0	0	2	Time Stop
 								
 								
 								

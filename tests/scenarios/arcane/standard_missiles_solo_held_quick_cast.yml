@@ -1,0 +1,49 @@
+# Arcane Missiles as a solo hero's quick spell, the quick-cast key held while standing still (user, 2026-12-08): the
+# first press starts the channel; the key's repeats while it lasts do nothing (they failed with "Already channelling"
+# and the failure sound), and once the channel's recovery has passed the held key starts the next one.
+# A Grandmaster volley of skill 10 is 7 missiles, one every 0.3 s, then 30 ticks (0.5 s) of recovery.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_missiles_solo_held_quick_cast.yml \
+#       --scenario-no-color
+id: arcane.standard_missiles_solo_held_quick_cast
+title: "Arcane Standard solo: holding quick cast on Arcane Missiles channels again without failing"
+world: mm6
+mode: faithful
+tags: [arcane, spells, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Lich
+            level: 60
+            skills:
+              - {name: ArcaneMagic, level: 10, mastery: 4}
+            spells: [138]
+            quick_spell: Arcane Missiles
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 66, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 500}
+  - advance_runtime: {seconds: 0.1}
+  - play_lua:
+      max_seconds: 10
+      source: |
+        status()
+        action("cast_ready", 6.0)
+        local lines = status()
+        log("status while held: " .. lines)
+        if lines:find("channel") then
+          error("the held key failed against the channel: " .. lines)
+        end
+  # Two channels at least in 6 s (2.1 s of missiles and 0.5 s of recovery each): more than 7 missiles left.
+  - advance_runtime: {seconds: 3.0}
+  - assert: {homing_ends: {hit: actor, min_count: 8, max_count: 40}}
+  # The channel hums while it lasts (47022 arcane_missiles_channel), once per channel.
+  - assert: {sound_played: {sound_id: 47022, min: 2}}

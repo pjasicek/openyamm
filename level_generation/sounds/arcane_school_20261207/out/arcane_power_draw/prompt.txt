@@ -1,0 +1,10 @@
+A magical draining spell: a deep reverse whoosh pulling energy inward, a wavering shimmering drone with a few glassy chimes rising in pitch as the power is drawn in, ending in a soft bright swell. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -9

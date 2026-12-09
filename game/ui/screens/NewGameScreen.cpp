@@ -42,6 +42,7 @@ constexpr uint32_t DefaultCreationCharacterDataId = 1;
 constexpr const char *DefaultCreationClassName = "Knight";
 constexpr uint32_t DebugGodLichCharacterDataId = 27;
 constexpr int DebugGodLichStatValue = 100;
+constexpr uint32_t DebugGodLichLearningLevel = 20;
 constexpr uint32_t CharacterCreationVoicePreviewSpeakerKey = 0x43525650u;
 constexpr int32_t UndeadRaceId = 6;
 constexpr int StartingBonusPool = 15;
@@ -98,7 +99,7 @@ constexpr std::array<DebugEquipmentItem, 11> DebugGodLichEquipment = {{
     {&CharacterEquipment::ring2, &CharacterEquipmentRuntimeState::ring2, 535},         // Ring of Fusion
 }};
 
-constexpr std::array<const char *, 40> OrderedSkillNames = {{
+constexpr std::array<const char *, 41> OrderedSkillNames = {{
     "Staff",
     "Sword",
     "Dagger",
@@ -121,6 +122,7 @@ constexpr std::array<const char *, 40> OrderedSkillNames = {{
     "BodyMagic",
     "LightMagic",
     "DarkMagic",
+    "ArcaneMagic",
     "DarkElfAbility",
     "VampireAbility",
     "DragonAbility",
@@ -421,7 +423,10 @@ void applyDebugGodLichCharacter(
         // Implants.
         if (!isTaughtOnlySkill(skillName) && !isRulesetSkill(skillName))
         {
-            character.skills[skillName] = {skillName, 200, SkillMastery::Grandmaster};
+            // Learning stays at 20: it is MAW's Ascension, which at 200 raised every spell's cost to the cap (and, before
+            // its cast share, made every cast about 20 times as long) (user, 2026-12-08).
+            const uint32_t level = skillName == "Learning" ? DebugGodLichLearningLevel : 200;
+            character.skills[skillName] = {skillName, level, SkillMastery::Grandmaster};
         }
     }
 

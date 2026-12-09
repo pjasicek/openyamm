@@ -1,0 +1,7 @@
+schema: openyamm.effectSprite.v2
+id: openyamm:effect-sprite/arcane_comet_trail
+framesPerSecond: 1
+logicalWidth: 256
+logicalHeight: 64
+frames:
+- openyamm:texture/fx/arcane_comet_trail_00

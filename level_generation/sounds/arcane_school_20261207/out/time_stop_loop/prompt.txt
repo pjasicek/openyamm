@@ -1,0 +1,10 @@
+Frozen time ambience: a deep slow muffled drone with a faint cold crystalline shimmer and a very soft wavering resonance, still and eerie, no rhythm, no melody. Seamless loop, no music, no voice.
+
+kind: sfx
+duration: 4.0
+loop: true
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 25
+loudness_db: -16

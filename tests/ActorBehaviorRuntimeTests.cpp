@@ -153,6 +153,38 @@ TEST_CASE("actor behaviour attaches by monster id and runs onStart once")
     CHECK(second.statusMessages.empty());
 }
 
+TEST_CASE("actor behaviour hears how its charge ended: onChargeEnd(self, s, hit) (Kore E-3)")
+{
+    const ActorBehaviorCatalog catalog = makeCatalog(R"(
+        return Behavior.define{
+            onChargeEnd = function(self, s, hit)
+                s.ends = (s.ends or 0) + 1
+                self:say("charge " .. s.ends .. " " .. (hit and "hit" or "miss"))
+            end,
+        }
+    )");
+    ActorBehaviorRuntime runtime;
+    runtime.bind(&catalog, nullptr);
+    // Before its first step it has no script to tell.
+    CHECK_FALSE(runtime.chargeEnded(0, true));
+    runtime.update(makeFrame(makeActor(100)));
+    REQUIRE(runtime.chargeEnded(0, true));
+    const ActorBehaviorFrameResult first = runtime.update(makeFrame(makeActor(100)));
+    CHECK(hasMessage(first, "charge 1 hit"));
+    REQUIRE(runtime.chargeEnded(0, false));
+    const ActorBehaviorFrameResult second = runtime.update(makeFrame(makeActor(100)));
+    CHECK(hasMessage(second, "charge 2 miss"));
+    // Once per end: the next step says nothing.
+    CHECK(runtime.update(makeFrame(makeActor(100))).statusMessages.empty());
+    // A script without the handler ignores it; a misspelt handler is refused as before.
+    const ActorBehaviorCatalog plain = makeCatalog("return Behavior.define{}");
+    ActorBehaviorRuntime quiet;
+    quiet.bind(&plain, nullptr);
+    quiet.update(makeFrame(makeActor(100)));
+    CHECK(quiet.chargeEnded(0, true));
+    CHECK(quiet.update(makeFrame(makeActor(100))).statusMessages.empty());
+}
+
 TEST_CASE("actor behaviour ignores monsters without a default behaviour")
 {
     const ActorBehaviorCatalog catalog = makeCatalog("return Behavior.define{}", 308);

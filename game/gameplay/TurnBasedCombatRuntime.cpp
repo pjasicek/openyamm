@@ -45,9 +45,11 @@ bool memberCanStayInTurnQueue(const Character &member)
     return GameMechanics::canSelectInGameplay(member);
 }
 
+// A hidden or resting monster waits outside the queue, so a surprise stays one in turn-based mode too (K-24): its
+// group joins when an event shows or wakes it, or a blow wakes it.
 bool actorCanEnterTurnQueue(const GameplayRuntimeActorState &actor)
 {
-    return !actor.isDead && actor.hostileToParty;
+    return !actor.isDead && actor.hostileToParty && !actor.isInvisible && !actor.dormant;
 }
 
 bool actorIsNearParty(

@@ -206,6 +206,7 @@ public:
         const UiLayoutManager &layoutManager,
         const std::unordered_map<std::string, float> &runtimeWidthOverrides,
         const std::unordered_map<std::string, float> &runtimeHeightOverrides,
+        const HudScaleFactors &scaleFactors,
         const std::string &layoutId,
         int screenWidth,
         int screenHeight,

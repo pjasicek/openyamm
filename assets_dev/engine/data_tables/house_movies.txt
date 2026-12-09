@@ -487,3 +487,6 @@
 485	statue	0	House	0
 486	archloop	0	House	0
 487	noarchie	0	House	0
+488	arc6int	0079	Arcane Guild	0
+489	arc7int	0762	Arcane Guild	0
+490	arc8int	2175	Arcane Guild	0

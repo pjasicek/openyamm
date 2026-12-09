@@ -131,6 +131,73 @@ TEST_CASE("energy shield table loads grades, sounds and monsters within the worl
         "schema: openyamm.shields.v1\nmonsters: {10010: {shield: 5, grade: Heavy}}\n", "hesper", 10000, 10999, error));
 }
 
+TEST_CASE("a second world may declare the shield rules, sounds and grades again, equal to the first (plan 10.18)")
+{
+    // Kore's file: Hesper's rules and Light grade word for word, its own sound and grade, its own monsters.
+    const std::string koreYaml = std::string(R"(schema: openyamm.shields.v1
+rules:
+  exposed_energy_multiplier: 1.5
+  party: {regen_delay_seconds: 5, regen_seconds: 4, hardened_exposed_multiplier: 1.25, hit_sound: party_shield_hit}
+sounds:
+  shield_hit_light: {fallback: 15sparks01}
+  shield_break: {fallback: 32iceblast03}
+  shield_regen: {}
+  party_shield_hit: {}
+  kore_tag_hit: {fallback: 15sparks01}
+grades:
+  Light:
+    rates: {physical: 0.5, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 0.0}
+    color: [1.0, 0.4, 0.7]
+    intensity: 0.7
+    rest_intensity: 0.12
+    regen_seconds: 2.0
+    hit_sound: shield_hit_light
+    break_sound: shield_break
+    regen_sound: shield_regen
+  KoreTag:
+    rates: {physical: 1.0, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 1.0}
+    hit_sound: kore_tag_hit
+monsters:
+  12560: {shield: 1, grade: KoreTag}
+  12100: {shield: 500, grade: Light}
+)");
+
+    // With Hesper (loaded first, by id): one Light grade, Kore's own beside it, both worlds' monsters.
+    MonsterShieldTable both;
+    std::string error;
+    REQUIRE_MESSAGE(both.loadWorldYaml(ShieldsYaml, "hesper", 10000, 10999, error), error);
+    REQUIRE_MESSAGE(both.loadWorldYaml(koreYaml, "kore", 12000, 12999, error), error);
+    REQUIRE(both.find(12100) != nullptr);
+    REQUIRE(both.find(10010) != nullptr);
+    CHECK(both.grade(*both.find(12100)) == both.grade(*both.find(10010)));
+    CHECK(both.grade(*both.find(12560))->name == "KoreTag");
+    CHECK(both.findSound("kore_tag_hit") != nullptr);
+    CHECK(both.partyRules().regenDelaySeconds == doctest::Approx(5.0f));
+
+    // Kore alone: its own rules hold.
+    MonsterShieldTable alone;
+    REQUIRE_MESSAGE(alone.loadWorldYaml(koreYaml, "kore", 12000, 12999, error), error);
+    CHECK(alone.grade(*alone.find(12100))->name == "Light");
+    CHECK(alone.partyRules().hitSound == "party_shield_hit");
+    CHECK(alone.exposedEnergyMultiplier() == doctest::Approx(1.5f));
+
+    // What differs is refused: a rule, a grade, a sound.
+    const auto refused = [&error](std::string text, const std::string &from, const std::string &to)
+    {
+        text.replace(text.find(from), from.size(), to);
+        MonsterShieldTable table;
+        REQUIRE_MESSAGE(table.loadWorldYaml(ShieldsYaml, "hesper", 10000, 10999, error), error);
+        CHECK_FALSE(table.loadWorldYaml(text, "kore", 12000, 12999, error));
+        return error;
+    };
+    CHECK(refused(koreYaml, "exposed_energy_multiplier: 1.5", "exposed_energy_multiplier: 2.0")
+        .find("other shield rules") != std::string::npos);
+    CHECK(refused(koreYaml, "intensity: 0.7", "intensity: 0.9").find("grade 'Light' is declared otherwise")
+        != std::string::npos);
+    CHECK(refused(koreYaml, "shield_break: {fallback: 32iceblast03}", "shield_break: {fallback: x}")
+        .find("sound 'shield_break' is declared otherwise") != std::string::npos);
+}
+
 TEST_CASE("energy shield hits follow the grade rate table, carry overflow to the body and expose it to energy")
 {
     const MonsterShieldTable table = loadShields();

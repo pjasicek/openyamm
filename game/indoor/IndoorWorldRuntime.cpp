@@ -6,6 +6,7 @@
 
 #include "game/gameplay/MonsterTargetChoice.h"
 #include "game/gameplay/CinematicRuntime.h"
+#include "game/gameplay/ArcaneWorldEffects.h"
 #include "game/party/PlaythroughStatistics.h"
 
 #include "game/mm9/Mm9HirelingServices.h"
@@ -32,6 +33,7 @@
 #include "game/gameplay/BountyHuntRuntime.h"
 #include "game/gameplay/GameplayMonsterSpawn.h"
 #include "game/gameplay/ChestRuntime.h"
+#include "game/outdoor/WeatherModel.h"
 #include "game/gameplay/CorpseLootRuntime.h"
 #include "game/gameplay/GameplayBolsterRuntime.h"
 #include "game/gameplay/GameplayActorAiSystem.h"
@@ -63,6 +65,7 @@
 #include "game/mm9/Mm9BarrelRuntime.h"
 #include "game/party/EventSpellBuffs.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/ObjectTable.h"
 #include "game/tables/SpriteTables.h"
@@ -757,6 +760,10 @@ int monsterResistanceForDamageType(
         case CombatDamageType::Dark: return stats.darkResistance;
         case CombatDamageType::Energy: return 0;
         case CombatDamageType::Irresistible: return 0;
+        case CombatDamageType::Arcane:
+            return arcaneResistanceFromMagicResistances({stats.fireResistance, stats.airResistance,
+                stats.waterResistance, stats.earthResistance, stats.spiritResistance, stats.mindResistance,
+                stats.bodyResistance, stats.lightResistance, stats.darkResistance, stats.physicalResistance});
         case CombatDamageType::Physical:
         default:
             return stats.physicalResistance;
@@ -1919,6 +1926,7 @@ bool hasActiveActorSpellEffectOverride(const GameplayActorSpellEffectState &stat
         || state.blessRemainingSeconds > 0.0f
         || state.fateRemainingSeconds > 0.0f
         || state.heroismRemainingSeconds > 0.0f
+        || GameplayActorService::hasRunningArcaneTimer(state.arcane)
         || state.slowMoveMultiplier != 1.0f
         || state.slowRecoveryMultiplier != 1.0f
         || state.shrinkDamageMultiplier != 1.0f
@@ -4204,6 +4212,8 @@ void IndoorWorldRuntime::initialize(
     m_bloodSplats.clear();
     m_fireSpikeTraps.clear();
     m_armageddonState = {};
+    m_timeStopState = {};
+    m_arcaneHeldActors.clear();
     m_immolationTickAccumulatorGameMinutes = 0.0f;
     m_immolationTickSequence = 0;
     ++m_bloodSplatRevision;
@@ -4356,6 +4366,8 @@ void IndoorWorldRuntime::initialize(
     m_bloodSplats.clear();
     m_fireSpikeTraps.clear();
     m_armageddonState = {};
+    m_timeStopState = {};
+    m_arcaneHeldActors.clear();
     ++m_bloodSplatRevision;
     m_actorUpdateAccumulatorSeconds = 0.0f;
     m_actorHitFeedback.clear();
@@ -6368,7 +6380,8 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
             ++pDiagnostics->actorFactCandidates;
         }
 
-        if (pAiState == nullptr)
+        // A monster Time Stop holds does not think, move or act.
+        if (pAiState == nullptr || actorTimeStopped(actorIndex))
         {
             continue;
         }
@@ -7802,6 +7815,68 @@ void IndoorWorldRuntime::applyActorSpawnRequests(const std::vector<ActorSpawnReq
     }
 }
 
+void IndoorWorldRuntime::spawnAtMissileImpact(
+    GameplayProjectileService::ProjectileState &projectile,
+    const GameplayProjectileService::ProjectileFrameResult &frameResult)
+{
+    // Only a frame that ends a monster's missile or bounces it asks the shooter's modifiers.
+    if ((!frameResult.expireProjectile && !frameResult.bounce) || projectile.missileSpawned
+        || projectile.sourceKind != GameplayProjectileService::ProjectileState::SourceKind::Actor)
+    {
+        return;
+    }
+
+    const MonsterModifierSet *pModifiers =
+        m_pMonsterTable != nullptr ? m_pMonsterTable->findModifiers(projectile.sourceMonsterId) : nullptr;
+    const std::optional<MissileImpactSpawn> spawn = missileImpactSpawn(pModifiers, projectile, frameResult);
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (!spawn || pMapDeltaData == nullptr)
+    {
+        return;
+    }
+
+    const size_t sourceIndex = actorIndexForActorId(projectile.sourceId);
+    GameplayRuntimeActorState source = {};
+
+    if (sourceIndex >= pMapDeltaData->actors.size() || !actorRuntimeState(sourceIndex, source) || source.isDead
+        || launchedActorsAlive(sourceIndex) >= size_t(spawn->maxAlive))
+    {
+        return;
+    }
+
+    projectile.missileSpawned = true;
+    ActorSpawnRequest request = {};
+    request.sourceActorIndex = sourceIndex;
+    request.monsterId = spawn->monsterId;
+    request.position = spawn->point;
+    request.yawRadians = source.yawRadians;
+    request.hostile = source.hostileToParty;
+    request.group = pMapDeltaData->actors[sourceIndex].group;
+    applyActorSpawnRequests({request});
+}
+
+size_t IndoorWorldRuntime::launchedActorsAlive(size_t sourceActorIndex) const
+{
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+    const GameplayActorService *pActorService = m_pGameplayActorService;
+    size_t alive = 0;
+
+    for (size_t index = 0; pMapDeltaData != nullptr && pActorService != nullptr && index < m_mapActorAiStates.size()
+        && index < pMapDeltaData->actors.size(); ++index)
+    {
+        const MapActorAiState &state = m_mapActorAiStates[index];
+
+        if (state.mm9World.podOwnerActorIndex == sourceActorIndex
+            && !indoorActorUnavailableForCombat(pMapDeltaData->actors[index], state, *pActorService))
+        {
+            ++alive;
+        }
+    }
+
+    return alive;
+}
+
 bool IndoorWorldRuntime::debugFireActorProjectile(
     size_t actorIndex,
     GameplayActorAttackAbility ability,
@@ -8386,10 +8461,12 @@ void IndoorWorldRuntime::pushIndoorProjectileAudioEvent(
 
 void IndoorWorldRuntime::pushIndoorMonsterSound(size_t actorIndex, uint32_t soundId)
 {
+    // A monster a Time Stop holds makes no sound (a death cry waits for the thaw).
     if (soundId == 0
         || m_pEventRuntimeState == nullptr
         || !*m_pEventRuntimeState
-        || actorIndex >= m_mapActorAiStates.size())
+        || actorIndex >= m_mapActorAiStates.size()
+        || actorTimeStopped(actorIndex))
     {
         return;
     }
@@ -9334,6 +9411,10 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                 missileSource.carnageTargets = GameplayProjectileService::impactMonsterCount(frameResult);
                 missileSource.targetEdgeDistance =
                     partyEdgeDistance(partyX(), partyY(), pMapDeltaData->actors[impact.actorIndex]);
+                missileSource.arcane = impact.actorIndex < m_mapActorAiStates.size()
+                    ? GameplayActorService::arcaneHitModifiers(
+                          m_mapActorAiStates[impact.actorIndex].spellEffects.arcane)
+                    : ArcaneHitModifiers{};
                 GameplayProjectileService::addPartyArrowElements(
                     missileSource, projectile, m_pParty, m_pItemTable, rng);
                 appliedDamage = resolveDamageToMonster(
@@ -9665,6 +9746,10 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                             blastSource.blastMonsters = int(areaImpact.impact.actorHits.size());
                             blastSource.carnageTargets = GameplayProjectileService::impactMonsterCount(frameResult);
                             blastSource.targetEdgeDistance = partyEdgeDistance(partyX(), partyY(), targetActor);
+                            blastSource.arcane = actorHit.actorIndex < m_mapActorAiStates.size()
+                                ? GameplayActorService::arcaneHitModifiers(
+                                      m_mapActorAiStates[actorHit.actorIndex].spellEffects.arcane)
+                                : ArcaneHitModifiers{};
                             appliedDamage = resolveDamageToMonster(
                                 gameRulesFor(m_pParty).combat,
                                 blastDamage,
@@ -9865,6 +9950,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
         m_pGameplayProjectileService->expireProjectile(projectile, frameResult.endPoint);
     }
 
+    spawnAtMissileImpact(projectile, frameResult);
+
     if (frameResult.chainArrow && frameResult.directActorImpact
         && m_pGameplayProjectileService->chainArrow(
             projectile,
@@ -10063,6 +10150,16 @@ void IndoorWorldRuntime::updateIndoorProjectiles(float deltaSeconds)
                 continue;
             }
 
+            // A Time Stop holds the monsters' missiles where they are; the party's fly on.
+            const bool monsterMissile =
+                projectile.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Actor
+                && !projectile.fromSummonedMonster;
+
+            if (m_timeStopState.active() && monsterMissile)
+            {
+                continue;
+            }
+
             if (projectile.homing && steerIndoorHomingProjectile(projectile, ProjectileUpdateStepSeconds, partyAtStep))
             {
                 m_pGameplayProjectileService->expireProjectile(projectile);
@@ -10187,6 +10284,7 @@ void IndoorWorldRuntime::updateFireSpikeTraps(float deltaSeconds)
 
         GameplayProjectileService::FireSpikeTrapTriggerInput triggerInput = {};
         triggerInput.sourceKind = trap.sourceKind;
+        triggerInput.spellId = uint32_t(std::max(0, trap.spellId));
         triggerInput.trapId = trap.trapId;
         triggerInput.trapRadius = trap.radius;
         triggerInput.skillLevel = trap.skillLevel;
@@ -10236,7 +10334,7 @@ void IndoorWorldRuntime::updateFireSpikeTraps(float deltaSeconds)
             // A creature behind a wall or closed door cannot set the spike off (OY-490); only those in reach are
             // traced.
             if (!actorFacts.unavailableForCombat
-                && GameplayProjectileService::fireSpikeTrapReaches(triggerInput, actorFacts))
+                && GameplayProjectileService::fireSpikeTrapBlastReaches(triggerInput, actorFacts))
             {
                 const GameplayWorldPoint spikePoint = {trap.x, trap.y, trap.z + 24.0f};
                 const GameplayWorldPoint actorPoint = {
@@ -10267,6 +10365,130 @@ void IndoorWorldRuntime::updateFireSpikeTraps(float deltaSeconds)
         });
 }
 
+void IndoorWorldRuntime::applyFireSpikeTrapHit(
+    FireSpikeTrapState &trap,
+    const GameplayProjectileService::FireSpikeTrapHit &hit)
+{
+    MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (pMapDeltaData == nullptr || hit.actorIndex >= pMapDeltaData->actors.size())
+    {
+        return;
+    }
+
+    const size_t triggeredActorIndex = hit.actorIndex;
+    const int beforeHp = pMapDeltaData->actors[triggeredActorIndex].hp;
+    const int rolledDamage =
+        trap.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party
+        ? GameplayProjectileService::partyWorldSpellDamage(playerParty(trap.sourcePlayer), m_pSpellTable,
+              trap.sourcePartyMemberIndex, trap.spellId, trap.skillLevel, trap.skillMastery, hit.damage,
+              spellDamagePercent())
+        : hit.damage;
+    int appliedDamage = rolledDamage;
+
+    if (trap.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party)
+    {
+        const MonsterTable::MonsterStatsEntry *pStats =
+            m_pMonsterTable != nullptr
+                ? m_pMonsterTable->findStatsById(
+                    resolveIndoorActorStatsId(pMapDeltaData->actors[triggeredActorIndex]))
+                : nullptr;
+        const CombatDamageType damageType = GameMechanics::spellCombatDamageType(trap.spellId, m_pSpellTable);
+
+        if (pStats != nullptr)
+        {
+            std::mt19937 rng(
+                trap.trapId
+                ^ static_cast<uint32_t>((triggeredActorIndex + 1) * 2654435761u)
+                ^ static_cast<uint32_t>(std::max(0, rolledDamage)));
+            appliedDamage = resolveDamageToMonster(
+                gameRulesFor(m_pParty).combat,
+                rolledDamage,
+                damageType,
+                monsterResistanceForDamageType(*pStats, damageType),
+                monsterHourOfPowerResistanceBonus(m_mapActorAiStates, triggeredActorIndex),
+                rng,
+                actorRulesetFacts(triggeredActorIndex));
+        }
+
+        applyPartyAttackMeleeDamage(
+            triggeredActorIndex,
+            appliedDamage,
+            damageType,
+            {trap.x, trap.y, trap.z},
+            ShieldAttackTier::Spell);
+
+        if (m_pGameplayCombatController != nullptr)
+        {
+            const uint32_t actorId =
+                triggeredActorIndex < m_mapActorAiStates.size()
+                    ? m_mapActorAiStates[triggeredActorIndex].actorId
+                    : static_cast<uint32_t>(triggeredActorIndex);
+            m_pGameplayCombatController->setRecordingPlayer(trap.sourcePlayer);
+            m_pGameplayCombatController->recordPartyProjectileActorImpact(
+                trap.sourceId,
+                trap.sourcePartyMemberIndex,
+                actorId,
+                appliedDamage,
+                damageType,
+                trap.spellId,
+                true,
+                beforeHp > 0 && pMapDeltaData->actors[triggeredActorIndex].hp <= 0);
+            m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
+        }
+    }
+    else
+    {
+        const int16_t resolvedMonsterId = resolveIndoorActorStatsId(pMapDeltaData->actors[triggeredActorIndex]);
+        appliedDamage = applyActorShieldHit(
+            triggeredActorIndex,
+            applyMonsterDamageEventHooks(
+                triggeredActorIndex,
+                resolvedMonsterId,
+                appliedDamage,
+                CombatDamageType::Physical,
+                false),
+            ShieldAttackTier::Spell,
+            {trap.x, trap.y, trap.z}).bodyDamage;
+        MapDeltaActor &targetActor = pMapDeltaData->actors[triggeredActorIndex];
+        targetActor.hp = std::max(0, targetActor.hp - appliedDamage);
+
+        if (beforeHp > 0 && targetActor.hp <= 0)
+        {
+            beginMapActorDyingState(triggeredActorIndex, targetActor);
+        }
+        else if (beforeHp > 0 && targetActor.hp < beforeHp)
+        {
+            const GameplayWorldPoint sourcePoint = {trap.x, trap.y, trap.z};
+            beginMapActorHitReaction(triggeredActorIndex, targetActor, &sourcePoint);
+        }
+    }
+
+    // Warding Rune: whoever its blast leaves standing is rooted (it can still act), through diminishing returns.
+    if (spellIdFromValue(trap.spellId) == SpellId::ArcaneWardingRune
+        && trap.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party
+        && pMapDeltaData->actors[triggeredActorIndex].hp > 0)
+    {
+        const int16_t statsId = resolveIndoorActorStatsId(pMapDeltaData->actors[triggeredActorIndex]);
+        const MonsterTable::MonsterStatsEntry *pStats =
+            m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(statsId) : nullptr;
+        const int resistance = pStats != nullptr
+            ? monsterResistanceForDamageType(*pStats, GameMechanics::spellCombatDamageType(trap.spellId, m_pSpellTable))
+            : 0;
+        const std::optional<float> rootSeconds = partyCrowdControlSeconds(playerParty(trap.sourcePlayer),
+            trap.sourcePartyMemberIndex, trap.spellId, trap.skillLevel, static_cast<SkillMastery>(trap.skillMastery),
+            resistance, actorRulesetFacts(triggeredActorIndex), pStats != nullptr ? pStats->level : 0, false,
+            mapName(), triggeredActorIndex, m_gameMinutes, m_actorModifiers.bossCrowdControl(statsId),
+            &m_actorModifiers.crowdControlHistory());
+
+        if (rootSeconds && *rootSeconds > 0.0f)
+        {
+            applyActorArcaneEffect(
+                triggeredActorIndex, {.kind = GameplayActorArcaneEffectKind::Root, .seconds = *rootSeconds});
+        }
+    }
+}
+
 void IndoorWorldRuntime::applyFireSpikeTrapTriggerResult(
     FireSpikeTrapState &trap,
     const GameplayProjectileService::FireSpikeTrapTriggerResult &result)
@@ -10282,92 +10504,9 @@ void IndoorWorldRuntime::applyFireSpikeTrapTriggerResult(
 
     if (result.applyActorImpact)
     {
-        const size_t triggeredActorIndex = result.actorIndex;
-        const int beforeHp = pMapDeltaData->actors[triggeredActorIndex].hp;
-        const int rolledDamage =
-            trap.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party
-            ? GameplayProjectileService::partyWorldSpellDamage(playerParty(trap.sourcePlayer), m_pSpellTable,
-                  trap.sourcePartyMemberIndex, trap.spellId, trap.skillLevel, trap.skillMastery, result.damage,
-                  spellDamagePercent())
-            : result.damage;
-        int appliedDamage = rolledDamage;
-
-        if (trap.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party)
+        for (const GameplayProjectileService::FireSpikeTrapHit &hit : result.hits)
         {
-            const MonsterTable::MonsterStatsEntry *pStats =
-                m_pMonsterTable != nullptr
-                    ? m_pMonsterTable->findStatsById(
-                        resolveIndoorActorStatsId(pMapDeltaData->actors[triggeredActorIndex]))
-                    : nullptr;
-            const CombatDamageType damageType = GameMechanics::spellCombatDamageType(trap.spellId, m_pSpellTable);
-
-            if (pStats != nullptr)
-            {
-                std::mt19937 rng(
-                    trap.trapId
-                    ^ static_cast<uint32_t>((triggeredActorIndex + 1) * 2654435761u)
-                    ^ static_cast<uint32_t>(std::max(0, rolledDamage)));
-                appliedDamage = resolveDamageToMonster(
-                    gameRulesFor(m_pParty).combat,
-                    rolledDamage,
-                    damageType,
-                    monsterResistanceForDamageType(*pStats, damageType),
-                    monsterHourOfPowerResistanceBonus(m_mapActorAiStates, triggeredActorIndex),
-                    rng,
-                    actorRulesetFacts(triggeredActorIndex));
-            }
-
-            applyPartyAttackMeleeDamage(
-                triggeredActorIndex,
-                appliedDamage,
-                damageType,
-                {trap.x, trap.y, trap.z},
-                ShieldAttackTier::Spell);
-
-            if (m_pGameplayCombatController != nullptr)
-            {
-                const uint32_t actorId =
-                    triggeredActorIndex < m_mapActorAiStates.size()
-                        ? m_mapActorAiStates[triggeredActorIndex].actorId
-                        : static_cast<uint32_t>(triggeredActorIndex);
-                m_pGameplayCombatController->setRecordingPlayer(trap.sourcePlayer);
-                m_pGameplayCombatController->recordPartyProjectileActorImpact(
-                    trap.sourceId,
-                    trap.sourcePartyMemberIndex,
-                    actorId,
-                    appliedDamage,
-                    damageType,
-                    trap.spellId,
-                    true,
-                    beforeHp > 0 && pMapDeltaData->actors[triggeredActorIndex].hp <= 0);
-                m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
-            }
-        }
-        else
-        {
-            const int16_t resolvedMonsterId = resolveIndoorActorStatsId(pMapDeltaData->actors[triggeredActorIndex]);
-            appliedDamage = applyActorShieldHit(
-                triggeredActorIndex,
-                applyMonsterDamageEventHooks(
-                    triggeredActorIndex,
-                    resolvedMonsterId,
-                    appliedDamage,
-                    CombatDamageType::Physical,
-                    false),
-                ShieldAttackTier::Spell,
-                {trap.x, trap.y, trap.z}).bodyDamage;
-            MapDeltaActor &targetActor = pMapDeltaData->actors[triggeredActorIndex];
-            targetActor.hp = std::max(0, targetActor.hp - appliedDamage);
-
-            if (beforeHp > 0 && targetActor.hp <= 0)
-            {
-                beginMapActorDyingState(triggeredActorIndex, targetActor);
-            }
-            else if (beforeHp > 0 && targetActor.hp < beforeHp)
-            {
-                const GameplayWorldPoint sourcePoint = {trap.x, trap.y, trap.z};
-                beginMapActorHitReaction(triggeredActorIndex, targetActor, &sourcePoint);
-            }
+            applyFireSpikeTrapHit(trap, hit);
         }
     }
 
@@ -12542,6 +12681,9 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
     facts.stats.attackConstraints.blindActive = aiState.spellEffects.blindRemainingSeconds > 0.0f;
     facts.stats.attackConstraints.darkGraspActive = aiState.spellEffects.darkGraspRemainingSeconds > 0.0f;
     facts.stats.attackConstraints.silenced = aiState.spellEffects.silenceRemainingSeconds > 0.0f;
+    facts.stats.attackConstraints.spellSilenced = aiState.spellEffects.arcane.silenceRemainingSeconds > 0.0f;
+    facts.stats.attackConstraints.attack1IsMagical = aiState.attack1DamageType != CombatDamageType::Physical;
+    facts.stats.attackConstraints.attack2IsMagical = aiState.attack2DamageType != CombatDamageType::Physical;
     facts.stats.attackConstraints.rangedCommitAllowed = true;
 
     facts.runtime.motionState = aiState.motionState;
@@ -12957,7 +13099,8 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
     facts.movement.movementAllowed =
         !aiState.anchored && (pStats->movementType != MonsterTable::MonsterMovementType::Stationary || mm9CivilianWalks)
         && (!bolster.immobile || mm9CivilianWalks)
-        && (!actor.immobile || (mm9Civilian && aiState.mm9.fleeMode != Mm9FleeMode::None));
+        && (!actor.immobile || (mm9Civilian && aiState.mm9.fleeMode != Mm9FleeMode::None))
+        && aiState.spellEffects.arcane.rootRemainingSeconds <= 0.0f;
     facts.movement.movementBlocked = false;
     // The placement (posts and their facing) for tactics.
     facts.movement.placedImmobile = actor.immobile;
@@ -13141,9 +13284,36 @@ float IndoorWorldRuntime::gameMinutes() const
     return m_gameMinutes;
 }
 
+double IndoorWorldRuntime::shownGameMinutes() const
+{
+    return heldGameMinutes(m_gameMinutes, m_heldMinuteOfDay);
+}
+
+void IndoorWorldRuntime::setHeldClock(std::shared_ptr<const WeatherMapChances> entry)
+{
+    m_heldClockEntry = std::move(entry);
+    m_heldMinuteOfDay.reset();
+    refreshHeldClock();
+}
+
+void IndoorWorldRuntime::refreshHeldClock()
+{
+    if (!m_heldClockEntry)
+    {
+        return;
+    }
+
+    const Party *pParty = m_pParty;
+    m_heldMinuteOfDay = weatherEntryHoldMinute(*m_heldClockEntry,
+        [pParty](uint32_t questBitId)
+        {
+            return pParty != nullptr && pParty->campaign().hasQuestBit(questBitId);
+        });
+}
+
 int IndoorWorldRuntime::currentHour() const
 {
-    const int totalMinutes = std::max(0, static_cast<int>(std::floor(m_gameMinutes)));
+    const int totalMinutes = std::max(0, static_cast<int>(std::floor(shownGameMinutes())));
     return (totalMinutes / 60) % 24;
 }
 
@@ -13609,7 +13779,7 @@ void IndoorWorldRuntime::updateActorAi(float deltaSeconds)
 
             if (!hasActiveActorSpellEffectOverride(effectState)
                 || (actorIndex < spellEffectsAppliedMask.size() && spellEffectsAppliedMask[actorIndex])
-                || m_turnBasedActorFacts.mode != ActorTurnBasedMode::RealTime)
+                || m_turnBasedActorFacts.mode != ActorTurnBasedMode::RealTime || actorTimeStopped(actorIndex))
             {
                 continue;
             }
@@ -13658,8 +13828,9 @@ void IndoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSeconds
     {
         MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
         MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+        // Held by a Time Stop: nothing of it runs, a death it took included.
         if ((actor.attributes & static_cast<uint32_t>(EvtActorAttribute::Invisible)) != 0
-            || aiState.spellEffects.paralyzeRemainingSeconds > 0.0f)
+            || aiState.spellEffects.paralyzeRemainingSeconds > 0.0f || actorTimeStopped(actorIndex))
         {
             continue;
         }
@@ -13731,7 +13902,8 @@ void IndoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSeconds
             aiState.moveDirectionY = 0.0f;
             aiState.velocityX = 0.0f;
             aiState.velocityY = 0.0f;
-            aiState.velocityZ = 0.0f;
+            // A body in the air keeps its fall (K-24, the physics step below): only one standing stops.
+            aiState.velocityZ = aiState.grounded ? 0.0f : aiState.velocityZ;
             aiState.attackImpactTriggered = false;
 
             const bool wasBored = aiState.animationState == ActorAiAnimationState::Bored;
@@ -13863,10 +14035,41 @@ void IndoorWorldRuntime::updateTurnBasedPausedActorAnimations(float deltaSeconds
         }
     }
 
-    if (!m_actorCorpsePhysicsActorIndices.empty() && m_pIndoorMapData != nullptr)
+    // A falling body falls whoever's turn it is (K-24), at the real-time pace: a living walker in the air (dropped from
+    // a broken slab, put there by evt.SetMapActorPosition's in-air form) and a corpse come down while the turns of
+    // others run, in as many fixed physics steps as real time takes for the frame's time (lane D: one step a frame
+    // made a drop last 4.5 s against under one).
+    m_turnBasedFallAccumulatorSeconds = std::min(m_turnBasedFallAccumulatorSeconds + deltaSeconds,
+        MaxAccumulatedActorUpdateSeconds * m_gameSpeed);
+
+    while (m_pIndoorMapData != nullptr && m_turnBasedFallAccumulatorSeconds >= ActorUpdateStepSeconds)
     {
-        const std::vector<uint8_t> actorPhysicsApplied;
-        applyIndoorActorCorpsePhysicsSteps(actorMovementController(), actorPhysicsApplied, nullptr);
+        m_turnBasedFallAccumulatorSeconds -= ActorUpdateStepSeconds;
+
+        for (size_t actorIndex = 0; actorIndex < pMapDeltaData->actors.size() && actorIndex < m_mapActorAiStates.size();
+             ++actorIndex)
+        {
+            const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+            const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+            const MonsterTable::MonsterStatsEntry *pStats =
+                m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(aiState.monsterId) : nullptr;
+
+            if (aiState.grounded || aiState.anchored || indoorActorIsTerminalCorpse(actor, aiState)
+                || aiState.motionState == ActorAiMotionState::Dead || aiState.motionState == ActorAiMotionState::Dying
+                || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::Invisible)) != 0
+                || indoorActorCanUseFlyingPhysics(pStats, actor, aiState))
+            {
+                continue;
+            }
+
+            applyIndoorActorPhysicsStep(actorMovementController(), actorIndex);
+        }
+
+        if (!m_actorCorpsePhysicsActorIndices.empty())
+        {
+            const std::vector<uint8_t> actorPhysicsApplied;
+            applyIndoorActorCorpsePhysicsSteps(actorMovementController(), actorPhysicsApplied, nullptr);
+        }
     }
 }
 
@@ -13960,7 +14163,8 @@ bool IndoorWorldRuntime::turnBasedActorActionInProgress() const
         [](const MapActorAiState &aiState)
         {
             if (aiState.motionState == ActorAiMotionState::Dead
-                || aiState.motionState == ActorAiMotionState::Dying)
+                || aiState.motionState == ActorAiMotionState::Dying
+                || aiState.spellEffects.arcane.timeStopRemainingSeconds > 0.0f)
             {
                 return false;
             }
@@ -13997,12 +14201,20 @@ void IndoorWorldRuntime::advanceTurnBasedWorldTime(float seconds)
         return;
     }
 
-    for (MapActorAiState &aiState : m_mapActorAiStates)
+    for (size_t actorIndex = 0; actorIndex < m_mapActorAiStates.size(); ++actorIndex)
     {
-        if (hasActiveActorSpellEffectOverride(aiState.spellEffects))
+        MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+
+        if (hasActiveActorSpellEffectOverride(aiState.spellEffects) && !actorTimeStopped(actorIndex))
         {
             m_pGameplayActorService->updateSpellEffectTimers(aiState.spellEffects, seconds, aiState.hostileToParty);
         }
+    }
+
+    // A Time Stop counts the turns: its free rounds end with them.
+    if (!m_replica)
+    {
+        updateTimeStop(seconds);
     }
 
     hideExpiredSummons();
@@ -14071,7 +14283,8 @@ void IndoorWorldRuntime::setTurnBasedActorMode(ActorTurnBasedMode mode)
 
 void IndoorWorldRuntime::grantTurnBasedActorAction(size_t actorIndex)
 {
-    if (actorIndex < m_mapActorAiStates.size())
+    // A monster Time Stop holds loses its turns while the stop lasts.
+    if (actorIndex < m_mapActorAiStates.size() && !actorTimeStopped(actorIndex))
     {
         m_turnBasedActorFacts.actionGrantActorIndices.push_back(actorIndex);
     }
@@ -14111,6 +14324,7 @@ void IndoorWorldRuntime::updateWorld(float deltaSeconds)
     }
 
     m_firstFillOpen = false;
+    showArcaneHolds();
 
     // A replica's host burns, drops, shoots and scripts; here the map only shows.
     if (m_replica)
@@ -14124,6 +14338,8 @@ void IndoorWorldRuntime::updateWorld(float deltaSeconds)
     if (m_turnBasedActorFacts.mode == ActorTurnBasedMode::RealTime)
     {
         updateImmolation(deltaSeconds);
+        // Turn-based combat runs a Time Stop down by its turns (advanceTurnBasedWorldTime).
+        updateTimeStop(deltaSeconds);
     }
     updateWorldItems(deltaSeconds);
     updateIndoorProjectiles(deltaSeconds);
@@ -14660,6 +14876,25 @@ bool IndoorWorldRuntime::steerIndoorHomingProjectile(
         }
     }
 
+    // An Arcane missile whose monster is gone turns on the nearest other one in sight ahead of where it flies.
+    if (!target && homing.targetKind == TargetKind::Actor && homing.retarget && !homing.lost)
+    {
+        const std::optional<size_t> next = nearestVisibleHostileActor(*this, projectile.x, projectile.y,
+            projectile.z, ArcaneSpell::MissilesRetargetRange, std::nullopt,
+            std::array<float, 2>{projectile.velocityX, projectile.velocityY});
+
+        if (next && *next < m_mapActorAiStates.size())
+        {
+            const MapActorAiState &aiState = m_mapActorAiStates[*next];
+            projectile.homing->targetActorIndex = *next;
+            projectile.homing->targetActorId = aiState.actorId;
+            projectile.homing->targetAimHeight = 0.0f;
+            const float aimHeight =
+                std::max(24.0f, static_cast<float>(aiState.collisionHeight) * ActorDirectionHeightFactor);
+            target = GameplayWorldPoint{aiState.preciseX, aiState.preciseY, aiState.preciseZ + aimHeight};
+        }
+    }
+
     return GameplayProjectileService::steerHomingProjectile(
         projectile, target ? &*target : nullptr, deltaSeconds);
 }
@@ -15017,6 +15252,9 @@ void IndoorWorldRuntime::handleChargeEvent(const GameplayActorModifiers::ChargeE
         return;
     }
 
+    // Its script hears how the charge ended (Kore E-3: onChargeEnd).
+    m_actorBehaviors.chargeEnded(event.actorIndex, event.kind == GameplayActorModifiers::ChargeEventKind::Hit);
+
     if (event.kind != GameplayActorModifiers::ChargeEventKind::Hit)
     {
         return;
@@ -15301,7 +15539,8 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
     return IndoorActorSpot{footZ, *sectorId};
 }
 
-bool IndoorWorldRuntime::placeMapActorAt(size_t actorIndex, float x, float y, float footZ, int16_t sectorId)
+bool IndoorWorldRuntime::placeMapActorAt(
+    size_t actorIndex, float x, float y, float footZ, int16_t sectorId, bool inAir)
 {
     MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -15318,22 +15557,24 @@ bool IndoorWorldRuntime::placeMapActorAt(size_t actorIndex, float x, float y, fl
     IndoorMovementController &movementController = actorMovementController();
     const IndoorBodyDimensions body{radius, height};
     IndoorMoveState state = movementController.initializeStateFromEyePosition(x, y, footZ + height, body);
+    // A flyer, or a walker put in the air on purpose, keeps the height it is given and stands on nothing.
+    const bool floating = aiState.canFly || inAir;
 
-    if (!aiState.canFly && (state.sectorId < 0 || std::abs(state.footZ - footZ) > 16.0f))
+    if (!floating && (state.sectorId < 0 || std::abs(state.footZ - footZ) > 16.0f))
     {
         return false;
     }
 
     aiState.preciseX = x;
     aiState.preciseY = y;
-    aiState.preciseZ = aiState.canFly ? footZ : state.footZ;
+    aiState.preciseZ = floating ? footZ : state.footZ;
     aiState.velocityX = 0.0f;
     aiState.velocityY = 0.0f;
     aiState.velocityZ = 0.0f;
-    aiState.sectorId = aiState.canFly ? sectorId : state.sectorId;
+    aiState.sectorId = floating ? sectorId : state.sectorId;
     aiState.eyeSectorId = state.eyeSectorId >= 0 ? state.eyeSectorId : aiState.sectorId;
-    aiState.supportFaceIndex = aiState.canFly ? static_cast<size_t>(-1) : state.supportFaceIndex;
-    aiState.grounded = !aiState.canFly && state.grounded;
+    aiState.supportFaceIndex = floating ? static_cast<size_t>(-1) : state.supportFaceIndex;
+    aiState.grounded = !floating && state.grounded;
     resetIndoorActorCrowdSteeringState(aiState);
     m_actorPathRuntime.resetActor(actorIndex);
     movementController.updateActorColliderPosition(
@@ -15351,6 +15592,16 @@ bool IndoorWorldRuntime::placeMapActorAt(size_t actorIndex, float x, float y, fl
 
 bool IndoorWorldRuntime::setMapActorPosition(size_t actorIndex, float x, float y, float z)
 {
+    return setMapActorPositionAt(actorIndex, x, y, z, false);
+}
+
+bool IndoorWorldRuntime::setMapActorPositionInAir(size_t actorIndex, float x, float y, float z)
+{
+    return setMapActorPositionAt(actorIndex, x, y, z, true);
+}
+
+bool IndoorWorldRuntime::setMapActorPositionAt(size_t actorIndex, float x, float y, float z, bool inAir)
+{
     if (m_pIndoorMapData == nullptr || actorIndex >= m_mapActorAiStates.size())
     {
         return false;
@@ -15360,7 +15611,7 @@ bool IndoorWorldRuntime::setMapActorPosition(size_t actorIndex, float x, float y
     const std::optional<int16_t> sectorId = findIndoorSectorForPoint(
         *m_pIndoorMapData, geometry.vertices, {x, y, z + 1.0f}, &geometry.geometryCache);
 
-    if (!sectorId || !placeMapActorAt(actorIndex, x, y, z, *sectorId))
+    if (!sectorId || !placeMapActorAt(actorIndex, x, y, z, *sectorId, inAir))
     {
         return false;
     }
@@ -16371,6 +16622,59 @@ const std::optional<ScriptedEventProgram> *IndoorWorldRuntime::localEventProgram
     return m_pLocalEventProgram;
 }
 
+std::vector<GameplayHouseDoor> IndoorWorldRuntime::houseDoors() const
+{
+    GameplayHouseDoorCollector collector(m_pLocalEventProgram);
+
+    if (m_pIndoorMapData == nullptr)
+    {
+        return {};
+    }
+
+    for (const IndoorFace &face : m_pIndoorMapData->faces)
+    {
+        if (!collector.entersHouse(face.cogTriggered) || face.vertexIndices.empty())
+        {
+            continue;
+        }
+
+        float x = 0.0f;
+        float y = 0.0f;
+        float topZ = -1.0e9f;
+        size_t vertexCount = 0;
+
+        for (const uint16_t vertexIndex : face.vertexIndices)
+        {
+            if (vertexIndex < m_pIndoorMapData->vertices.size())
+            {
+                const IndoorVertex &vertex = m_pIndoorMapData->vertices[vertexIndex];
+                x += float(vertex.x);
+                y += float(vertex.y);
+                topZ = std::max(topZ, float(vertex.z));
+                ++vertexCount;
+            }
+        }
+
+        if (vertexCount > 0)
+        {
+            collector.add(face.cogTriggered, x / float(vertexCount), y / float(vertexCount), topZ,
+                face.planeNormal ? float((*face.planeNormal)[0]) : 0.0f,
+                face.planeNormal ? float((*face.planeNormal)[1]) : 0.0f);
+        }
+    }
+
+    for (const IndoorEntity &entity : m_pIndoorMapData->entities)
+    {
+        // A decoration's door: its top is not known here, so the marker floats a little above its foot.
+        for (const uint16_t eventId : {entity.eventIdPrimary, entity.eventIdSecondary})
+        {
+            collector.add(eventId, float(entity.x), float(entity.y), float(entity.z) + 160.0f);
+        }
+    }
+
+    return collector.doors();
+}
+
 bool IndoorWorldRuntime::mapActorPosition(size_t actorIndex, float &x, float &y, float &z) const
 {
     GameplayRuntimeActorState state = {};
@@ -16983,6 +17287,7 @@ bool IndoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAct
         ? std::clamp(pEffectState->shrinkDamageMultiplier, 0.25f, 1.0f) : 1.0f)
         * gameRulesFor(m_pParty).monsters.actorDrawScale(actor.rulesetFacts, true);
     state.monsterId = resolvedMonsterId;
+    state.npcId = actor.npcId;
     state.mm9RudeId = actor.mm9RudeId;
     state.mm9SourceObjectIndex = actor.mm9SourceObjectIndex;
     state.preciseX = pAiState != nullptr ? pAiState->preciseX : static_cast<float>(actor.x);
@@ -17003,6 +17308,7 @@ bool IndoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAct
         ? pAiState->motionState == ActorAiMotionState::Dead
         : actor.hp <= 0;
     state.isInvisible = isInvisible;
+    state.dormant = actor.dormant;
     if (pAiState != nullptr)
     {
         // A live actor's AI state (or an active spell effect's override) holds its attitude.
@@ -17024,6 +17330,7 @@ bool IndoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAct
     state.maxHp = pAiState != nullptr && pAiState->bolster ? pAiState->bolster->maxHp : state.currentHp;
     state.rulesetFacts = actor.rulesetFacts;
     state.summonerMemberIndex = actor.summonerMemberIndex;
+    state.arcane = pEffectState != nullptr ? pEffectState->arcane : GameplayActorArcaneState{};
     m_actorBehaviors.applyPresentation(actorIndex, state);
 
     // MM9's head look: only toward the target its AI holds (GameplayRuntimeActorState::looksAtHeldTarget).
@@ -17566,6 +17873,7 @@ bool IndoorWorldRuntime::actorInspectState(
         state.blessRemainingSeconds = pEffectState->blessRemainingSeconds;
         state.fateRemainingSeconds = pEffectState->fateRemainingSeconds;
         state.heroismRemainingSeconds = pEffectState->heroismRemainingSeconds;
+        state.arcane = pEffectState->arcane;
         state.controlMode = pEffectState->controlMode;
 
         if (pAiState != nullptr && pAiState->motionState == ActorAiMotionState::Attacking)
@@ -17955,8 +18263,8 @@ bool IndoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProjec
             false);
     }
 
-    attachPartyMissileHoming(
-        spawnResult.projectile.projectileId, request.casterMemberIndex, request.targetActorIndex, request.targetZ);
+    attachPartyMissileHoming(spawnResult.projectile.projectileId, request.casterMemberIndex, request.targetActorIndex,
+        request.targetZ, request.homing, request.retargetHoming);
     return true;
 }
 
@@ -18117,6 +18425,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                 spellSource.pParty = m_pParty;
                 spellSource.attackerMemberIndex = sourcePartyMemberIndex;
                 spellSource.targetEdgeDistance = partyEdgeDistance(partyX, partyY, actor);
+                spellSource.arcane = GameplayActorService::arcaneHitModifiers(aiState.spellEffects.arcane);
                 appliedDamage = resolveDamageToMonster(
                     gameRulesFor(m_pParty).combat,
                     directImpact.damage,
@@ -18152,13 +18461,22 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
             const Character *pCaster = m_pParty != nullptr ? m_pParty->member(sourcePartyMemberIndex) : nullptr;
             const int beforeHp = actor.hp;
             const uint32_t actorId = aiState.actorId;
+            ShieldHitModifiers shieldModifiers =
+                pCaster != nullptr ? GameMechanics::spellShieldModifiers(*pCaster) : ShieldHitModifiers{};
+
+            // Spell Reaver breaks energy shields (ArcaneSpellRules.h).
+            if (isSpellId(spellId, SpellId::ArcaneSpellReaver))
+            {
+                shieldModifiers.shieldDamageMultiplier *= ArcaneSpell::ReaverShieldDamageMultiplier;
+            }
+
             const bool applied = applyPartyAttackMeleeDamage(
                 actorIndex,
                 appliedDamage,
                 damageType,
                 {partyX, partyY, partyZ},
                 ShieldAttackTier::Spell,
-                pCaster != nullptr ? GameMechanics::spellShieldModifiers(*pCaster) : ShieldHitModifiers{},
+                shieldModifiers,
                 critical);
 
             // The hit's status line and combat log entry, as outdoors.
@@ -18207,7 +18525,8 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                     mapName(),
                     actorIndex,
                     m_gameMinutes,
-                    m_actorModifiers.bossCrowdControl(resolvedMonsterId)));
+                    m_actorModifiers.bossCrowdControl(resolvedMonsterId),
+                    &m_actorModifiers.crowdControlHistory()));
 
         if (effectResult.disposition == GameplayActorService::SharedSpellDisposition::Rejected)
         {
@@ -18653,7 +18972,8 @@ bool IndoorWorldRuntime::spawnPartyFireSpikeTrap(
 
     const SpellEntry *pSpellEntry = m_pSpellTable->findById(static_cast<int>(spellId));
 
-    if (pSpellEntry == nullptr || spellIdFromValue(spellId) != SpellId::FireSpike)
+    if (pSpellEntry == nullptr
+        || (spellIdFromValue(spellId) != SpellId::FireSpike && spellIdFromValue(spellId) != SpellId::ArcaneWardingRune))
     {
         return false;
     }
@@ -18668,6 +18988,8 @@ bool IndoorWorldRuntime::spawnPartyFireSpikeTrap(
     GameplayProjectileService::FireSpikeTrapSpawnLimitInput spawnLimitInput = {};
     spawnLimitInput.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Party;
     spawnLimitInput.sourcePartyMemberIndex = casterMemberIndex;
+    spawnLimitInput.sourcePlayer = actingPlayer();
+    spawnLimitInput.spellId = spellId;
     spawnLimitInput.skillMastery = skillMastery;
     spawnLimitInput.replaceOldest = m_pParty->rules().spells.fireSpikeReplacesOldest();
     spawnLimitInput.traps.reserve(m_fireSpikeTraps.size());
@@ -18677,6 +18999,8 @@ bool IndoorWorldRuntime::spawnPartyFireSpikeTrap(
         GameplayProjectileService::FireSpikeActiveTrapFacts trapFacts = {};
         trapFacts.sourceKind = trap.sourceKind;
         trapFacts.sourcePartyMemberIndex = trap.sourcePartyMemberIndex;
+        trapFacts.sourcePlayer = trap.sourcePlayer;
+        trapFacts.spellId = uint32_t(std::max(0, trap.spellId));
         trapFacts.trapId = trap.trapId;
         trapFacts.expired = trap.isExpired;
         spawnLimitInput.traps.push_back(trapFacts);
@@ -18967,7 +19291,7 @@ std::vector<size_t> IndoorWorldRuntime::spawnMonsters(const GameplayMonsterSpawn
         actor.name = pStats->name;
         actor.attributes = defaultActorAttributes(request.hostile);
         actor.hp = std::max(0, pStats->hitPoints);
-        actor.hostilityType = request.hostile ? 4 : uint8_t(pStats->hostility);
+        actor.hostilityType = request.hostile ? 4 : request.peaceful ? 0 : uint8_t(pStats->hostility);
         actor.monsterInfoId = int16_t(pStats->id);
         actor.monsterId = int16_t(pStats->id);
         actor.radius = pMonsterEntry->radius;
@@ -19157,7 +19481,8 @@ bool IndoorWorldRuntime::tryStartArmageddon(
     // About the outdoor quake's two degrees, as the shared smooth tremor (CameraShake), over the spell's time.
     constexpr float ArmageddonShakeIntensity = 1.5f;
 
-    if (!startArmageddon(m_armageddonState, m_pParty, casterMemberIndex, skillLevel, skillMastery, failureText))
+    if (!startArmageddon(
+        m_armageddonState, m_pParty, casterMemberIndex, skillLevel, skillMastery, gameMinutes(), failureText))
     {
         return false;
     }
@@ -19173,6 +19498,137 @@ bool IndoorWorldRuntime::tryStartArmageddon(
     }
 
     return true;
+}
+
+bool IndoorWorldRuntime::tryStartTimeStop(size_t casterMemberIndex, uint32_t skillLevel, std::string &failureText)
+{
+    // A guest's trial: refused while its replica shows a stop; the host decides the rest.
+    if (m_replicaDryRun)
+    {
+        failureText = m_timeStopState.active() ? Engine::tr("Time already stands still") : std::string();
+        return !m_timeStopState.active();
+    }
+
+    if (m_replica || !startTimeStop(*this, m_timeStopState, m_pParty, casterMemberIndex, skillLevel, failureText))
+    {
+        return false;
+    }
+
+    m_timeStopState.sourcePlayer = actingPlayer();
+    return true;
+}
+
+void IndoorWorldRuntime::spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians)
+{
+    if (m_pRenderer != nullptr)
+    {
+        m_pRenderer->worldFxSystem().spawnSpellImpactEffect(spellId, x, y, z, spellId * 2654435761u, yawRadians);
+    }
+
+    // Spell Reaver's burst is heard where it strikes (the cast's own sound is the caster's); a cage's bars where they
+    // break.
+    const SpellId areaSpell = spellIdFromValue(spellId);
+
+    if (areaSpell == SpellId::ArcaneSpellReaver || areaSpell == SpellId::ArcaneCage)
+    {
+        GameplayProjectileService::ProjectileAudioRequest request = {};
+        request.soundId =
+            areaSpell == SpellId::ArcaneCage ? ArcaneSpell::CageBreakSoundId : ArcaneSpell::ReaverImpactSoundId;
+        request.reason = "arcane_area_impact";
+        request.x = x;
+        request.y = y;
+        request.z = z;
+        pushIndoorProjectileAudioEvent(request);
+    }
+}
+
+std::pair<float, float> IndoorWorldRuntime::timeStopSeconds() const
+{
+    return {m_timeStopState.remainingSeconds, m_timeStopState.totalSeconds};
+}
+
+bool IndoorWorldRuntime::actorTimeStopped(size_t actorIndex) const
+{
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (actorIndex >= m_mapActorAiStates.size() || pMapDeltaData == nullptr
+        || actorIndex >= pMapDeltaData->actors.size())
+    {
+        return false;
+    }
+
+    const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+    return aiState.spellEffects.arcane.timeStopRemainingSeconds > 0.0f
+        && aiState.motionState != ActorAiMotionState::Dead && aiState.motionState != ActorAiMotionState::Dying;
+}
+
+void IndoorWorldRuntime::showArcaneHolds()
+{
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+    const size_t actorCount = pMapDeltaData != nullptr
+        ? std::min(pMapDeltaData->actors.size(), m_mapActorAiStates.size()) : 0;
+    m_arcaneHeldActors.resize(actorCount, 0);
+
+    for (size_t actorIndex = 0; actorIndex < actorCount; ++actorIndex)
+    {
+        const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+        const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+        const bool alive = actor.hp > 0 && aiState.motionState != ActorAiMotionState::Dead
+            && aiState.motionState != ActorAiMotionState::Dying;
+        const GameplayActorArcaneState &arcane = aiState.spellEffects.arcane;
+        const uint8_t held = (alive && arcane.cageRemainingSeconds > 0.0f ? ArcaneSpell::HoldCage : 0)
+            | (alive && arcane.rootRemainingSeconds > 0.0f ? ArcaneSpell::HoldRoot : 0)
+            | (alive && arcane.markRemainingSeconds > 0.0f ? ArcaneSpell::HoldMark : 0);
+        const uint8_t was = std::exchange(m_arcaneHeldActors[actorIndex], held);
+
+        if ((held | was) == 0)
+        {
+            continue;
+        }
+
+        if ((was & ArcaneSpell::HoldCage) != 0 && (held & ArcaneSpell::HoldCage) == 0 && alive)
+        {
+            spawnSpellAreaVisual(spellIdValue(SpellId::ArcaneCage), aiState.preciseX, aiState.preciseY,
+                aiState.preciseZ, 0.0f);
+        }
+
+        if (m_pRenderer != nullptr)
+        {
+            for (const ArcaneSpell::HoldLook &look : ArcaneSpell::HoldLooks)
+            {
+                if (((held | was) & look.hold) != 0)
+                {
+                    m_pRenderer->worldFxSystem().setActorHoldFx(look.spellId, actorIndex, (held & look.hold) != 0,
+                        aiState.preciseX, aiState.preciseY, aiState.preciseZ, float(actor.height));
+                }
+            }
+        }
+    }
+}
+
+void IndoorWorldRuntime::updateTimeStop(float deltaSeconds)
+{
+    if (!m_timeStopState.active() || deltaSeconds <= 0.0f)
+    {
+        return;
+    }
+
+    const bool ended = advanceTimeStop(m_timeStopState, deltaSeconds);
+    MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    for (size_t actorIndex = 0; actorIndex < m_mapActorAiStates.size(); ++actorIndex)
+    {
+        const bool held = actorTimeStopped(actorIndex);
+        float &freeze = m_mapActorAiStates[actorIndex].spellEffects.arcane.timeStopRemainingSeconds;
+        freeze = ended ? 0.0f : std::max(0.0f, freeze - deltaSeconds);
+
+        // Killed while held: it dies now, as it thaws.
+        if (held && !actorTimeStopped(actorIndex) && pMapDeltaData != nullptr
+            && pMapDeltaData->actors[actorIndex].hp <= 0)
+        {
+            beginMapActorDyingState(actorIndex, pMapDeltaData->actors[actorIndex]);
+        }
+    }
 }
 
 void IndoorWorldRuntime::updateArmageddon(float deltaSeconds)
@@ -19326,14 +19782,21 @@ void IndoorWorldRuntime::beginMapActorDyingState(size_t actorIndex, MapDeltaActo
         return;
     }
 
-    MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
-
-    if (aiState.motionState == ActorAiMotionState::Dying
-        || aiState.motionState == ActorAiMotionState::Dead)
+    if (m_mapActorAiStates[actorIndex].motionState == ActorAiMotionState::Dying
+        || m_mapActorAiStates[actorIndex].motionState == ActorAiMotionState::Dead)
     {
         return;
     }
 
+    // A Time Stop holds the death: the monster stays standing as it froze until it thaws (updateTimeStop).
+    if (actorTimeStopped(actorIndex))
+    {
+        actor.hp = 0;
+        return;
+    }
+
+    jumpArcaneMarkOnDeath(*this, actorIndex);
+    MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
     aiState.motionState = ActorAiMotionState::Dying;
     aiState.animationState = ActorAiAnimationState::Dying;
     aiState.actionSeconds = aiState.dyingAnimationSeconds;
@@ -19882,6 +20345,12 @@ void IndoorWorldRuntime::beginMapActorHitReaction(
     syncMapActorAiStates();
 
     if (actorIndex >= m_mapActorAiStates.size())
+    {
+        return;
+    }
+
+    // A monster a Time Stop holds takes its hits without flinching, turning or a sound.
+    if (actorTimeStopped(actorIndex))
     {
         return;
     }
@@ -20870,6 +21339,11 @@ uint64_t IndoorWorldRuntime::replicaActorSignature(size_t actorIndex) const
         | (effects.stoneskinRemainingSeconds > 0.0f ? 131072 : 0)
         | (effects.blessRemainingSeconds > 0.0f ? 262144 : 0) | (effects.fateRemainingSeconds > 0.0f ? 524288 : 0)
         | (effects.heroismRemainingSeconds > 0.0f ? 1048576 : 0)));
+    mix(uint64_t((effects.arcane.silenceRemainingSeconds > 0.0f ? 1 : 0)
+        | (effects.arcane.markRemainingSeconds > 0.0f ? 2 : 0) | (effects.arcane.reaverRemainingSeconds > 0.0f ? 4 : 0)
+        | (effects.arcane.cageRemainingSeconds > 0.0f ? 8 : 0) | (effects.arcane.powerDrawn ? 16 : 0)
+        | (effects.arcane.rootRemainingSeconds > 0.0f ? 32 : 0)
+        | (effects.arcane.timeStopRemainingSeconds > 0.0f ? 64 : 0)));
     return signature;
 }
 
@@ -21090,6 +21564,7 @@ void IndoorWorldRuntime::updateReplicaActors(float deltaSeconds)
     }
 
     const size_t actorCount = std::min(pMapDeltaData->actors.size(), m_mapActorAiStates.size());
+    float longestFreezeSeconds = 0.0f;
 
     for (size_t actorIndex = 0; actorIndex < actorCount; ++actorIndex)
     {
@@ -21098,6 +21573,15 @@ void IndoorWorldRuntime::updateReplicaActors(float deltaSeconds)
 
         if ((actor.attributes & uint32_t(EvtActorAttribute::Invisible)) != 0)
         {
+            continue;
+        }
+
+        // A monster the host's Time Stop holds stands still here too until its record thaws it.
+        if (actorTimeStopped(actorIndex))
+        {
+            float &freeze = aiState.spellEffects.arcane.timeStopRemainingSeconds;
+            freeze = std::max(0.0f, freeze - deltaSeconds);
+            longestFreezeSeconds = std::max(longestFreezeSeconds, freeze);
             continue;
         }
 
@@ -21121,6 +21605,8 @@ void IndoorWorldRuntime::updateReplicaActors(float deltaSeconds)
         actor.y = int(std::lround(aiState.preciseY));
         actor.z = int(std::lround(aiState.preciseZ));
     }
+
+    followReplicaTimeStop(m_timeStopState, longestFreezeSeconds);
 }
 
 std::vector<uint8_t> IndoorWorldRuntime::encodeReplicaWorldItems() const
@@ -21436,10 +21922,13 @@ void IndoorWorldRuntime::attachPartyMissileHoming(
     uint32_t sourcePartyMemberIndex,
     std::optional<size_t> targetActorIndex,
     float aimZ,
-    bool weaponHoming)
+    bool weaponHoming,
+    bool retarget)
 {
     const float rulesTurnRate = gameRulesFor(m_pParty).combat.partyMissileHomingTurnRate();
-    const float turnRate = std::max(rulesTurnRate, weaponHoming ? WeaponHomingRadiansPerSecond : 0.0f);
+    // An Arcane missile turns at its own rate, so its volley curves in (ArcaneSpell::missileWeaveAim).
+    const float turnRate = retarget ? ArcaneSpell::MissilesTurnRadiansPerSecond
+                                    : std::max(rulesTurnRate, weaponHoming ? WeaponHomingRadiansPerSecond : 0.0f);
 
     if (m_pGameplayProjectileService == nullptr || !targetActorIndex || turnRate <= 0.0f
         || *targetActorIndex >= m_mapActorAiStates.size())
@@ -21457,6 +21946,9 @@ void IndoorWorldRuntime::attachPartyMissileHoming(
     homing.turnRadiansPerSecond = turnRate;
     // A weapon's homing lets go after a while; the ruleset's lasts the whole flight.
     homing.maxSeconds = rulesTurnRate > 0.0f ? 0.0f : WeaponHomingSeconds;
+    // A missile that turns on another monster when its own is gone (Arcane Missiles) homes its whole flight.
+    homing.maxSeconds = rulesTurnRate > 0.0f || retarget ? 0.0f : WeaponHomingSeconds;
+    homing.retarget = retarget;
     m_pGameplayProjectileService->attachPartyHoming(firstProjectileId, sourcePartyMemberIndex, homing);
 }
 
@@ -22101,6 +22593,11 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
         if (suppressLowHealthFlee)
         {
             aiState.suppressLowHealthFlee = true;
+        }
+
+        // A monster a Time Stop holds keeps the pose it froze in.
+        if (suppressLowHealthFlee && !actorTimeStopped(actorIndex))
+        {
             aiState.motionState = ActorAiMotionState::Standing;
             aiState.animationState = ActorAiAnimationState::Standing;
             aiState.actionSeconds = 0.0f;
@@ -22287,6 +22784,34 @@ bool IndoorWorldRuntime::stunActor(size_t actorIndex, float seconds)
     GameplayActorSpellEffectState &spellEffects = m_mapActorAiStates[actorIndex].spellEffects;
     spellEffects.stunRemainingSeconds = std::max(spellEffects.stunRemainingSeconds, seconds);
     return true;
+}
+
+bool IndoorWorldRuntime::applyActorArcaneEffect(size_t actorIndex, const GameplayActorArcaneEffect &effect)
+{
+    // A guest's trial cast changes nothing; a guest never lays one itself: the host's actor record brings it.
+    if (m_replicaDryRun)
+    {
+        return true;
+    }
+
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (m_replica || pMapDeltaData == nullptr || actorIndex >= pMapDeltaData->actors.size()
+        || actorIndex >= m_mapActorAiStates.size())
+    {
+        return false;
+    }
+
+    MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+
+    if (pMapDeltaData->actors[actorIndex].hp <= 0
+        || aiState.motionState == ActorAiMotionState::Dying
+        || aiState.motionState == ActorAiMotionState::Dead)
+    {
+        return false;
+    }
+
+    return GameplayActorService::applyArcaneEffect(aiState.spellEffects, effect);
 }
 
 bool IndoorWorldRuntime::debuffActor(size_t actorIndex, GameplayActorHitDebuff debuff, float seconds, float power)
@@ -24372,6 +24897,7 @@ void IndoorWorldRuntime::applyEventRuntimeState(bool syncPersistentHostilityMask
     }
 
     runMapHookRequests();
+    refreshHeldClock();
 
     // Door commands: a door set moving is followed frame by frame (refreshMechanismRuntimeGeometryCache moves its
     // faces and refreshes the monsters' path map when it stops), so it needs nothing here. Only a door the command
@@ -26379,6 +26905,7 @@ IndoorWorldRuntime::Snapshot IndoorWorldRuntime::snapshot() const
     snapshot.actorBehaviors = m_actorBehaviors.snapshot();
     snapshot.armageddon = m_armageddonState;
     snapshot.monsterHealthPlayerCount = uint8_t(m_monsterHealthPlayerCount);
+    snapshot.timeStop = m_timeStopState;
     return snapshot;
 }
 
@@ -26419,6 +26946,8 @@ void IndoorWorldRuntime::restoreSnapshot(const Snapshot &snapshot)
     m_activatedIndoorSectorMask = snapshot.activatedIndoorSectorMask;
     m_fireSpikeTraps = snapshot.fireSpikeTraps;
     m_armageddonState = snapshot.armageddon;
+    m_timeStopState = snapshot.timeStop;
+    m_arcaneHeldActors.clear();
     m_searchableLootPropState.searchedSourceIds = {
         snapshot.searchedLootPropSourceIds.begin(),
         snapshot.searchedLootPropSourceIds.end()};
@@ -26622,6 +27151,8 @@ void IndoorWorldRuntime::applyMapReentryReset()
     }
     m_fireSpikeTraps.clear();
     m_armageddonState = {};
+    m_timeStopState = {};
+    m_arcaneHeldActors.clear();
 
     m_runtimeGeometryCache.sectorFaceGridValid = false;
     // another map or state: no previous path map to keep using
@@ -26949,15 +27480,12 @@ bool IndoorWorldRuntime::spawnIndoorProjectileImpactVisual(
         return false;
     }
 
-    if (projectile.impactSoundIdOverride != 0)
+    // Heard as outdoors (OutdoorWorldRuntime::spawnProjectileImpact): the spell's impact sound (its sound id + 1) or
+    // the projectile's own; none when it has neither.
+    if (const std::optional<GameplayProjectileService::ProjectileAudioRequest> audioRequest =
+            m_pGameplayProjectileService->buildProjectileImpactAudioRequest(projectile, point.x, point.y, point.z))
     {
-        const std::optional<GameplayProjectileService::ProjectileAudioRequest> audioRequest =
-            m_pGameplayProjectileService->buildProjectileImpactAudioRequest(projectile, point.x, point.y, point.z);
-
-        if (audioRequest)
-        {
-            pushIndoorProjectileAudioEvent(*audioRequest);
-        }
+        pushIndoorProjectileAudioEvent(*audioRequest);
     }
 
     std::optional<GameplayProjectileService::ProjectileImpactVisualDefinition> impactDefinition;

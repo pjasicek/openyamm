@@ -1,0 +1,9 @@
+A glowing arrow of magic energy fired: a sharp taut twang of energy, a quick deep thrum, a bright singing crystalline zip streaking away. Short. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

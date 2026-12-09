@@ -144,6 +144,7 @@ elements:
   asset:
     default: obsidian_action_magnifier
 - id: OutdoorFollowerPanel
+  scale_group: minimap
   anchor_space: screen
   anchor: top_right
   offset_x: -156
@@ -246,6 +247,7 @@ elements:
     notes: Live follower portrait or stateful scroll control; render with shared popup/button
       treatment.
 - id: ObsidianTurnDock
+  scale_group: hud
   anchor: top_left
   offset_x: 12
   offset_y: 112
@@ -302,6 +304,7 @@ elements:
     max: 8.0
   z_index: 200
 - id: SoloActionBar
+  scale_group: party_bar
   anchor: bottom_center
   anchor_space: screen
   offset_x: 0

@@ -70,6 +70,49 @@ float missileBlastRadius(const MonsterModifierSet *pModifiers, GameplayProjectil
                                                                               : 0.0f;
 }
 
+std::optional<MissileImpactSpawn> missileImpactSpawn(
+    const MonsterModifierSet *pModifiers,
+    const GameplayProjectileService::ProjectileState &projectile,
+    const GameplayProjectileService::ProjectileFrameResult &result)
+{
+    constexpr float PullBack = 64.0f;
+
+    const bool struck = result.expireProjectile && !result.logLifetimeExpiry && !result.wardBlock;
+
+    if (pModifiers == nullptr || !pModifiers->missileSpawn || (!struck && !result.bounce) || projectile.missileSpawned
+        || projectile.sourceKind != GameplayProjectileService::ProjectileState::SourceKind::Actor)
+    {
+        return std::nullopt;
+    }
+
+    const int16_t monsterId =
+        projectile.ability == GameplayProjectileService::MonsterAttackAbility::Attack1
+            ? pModifiers->missileSpawn->attack1MonsterId
+        : projectile.ability == GameplayProjectileService::MonsterAttackAbility::Attack2
+            ? pModifiers->missileSpawn->attack2MonsterId
+            : int16_t(0);
+
+    if (monsterId <= 0)
+    {
+        return std::nullopt;
+    }
+
+    MissileImpactSpawn spawn;
+    spawn.monsterId = monsterId;
+    spawn.maxAlive = pModifiers->missileSpawn->maxAlive;
+    spawn.point = struck ? result.endPoint.value_or(GameplayWorldPoint{projectile.x, projectile.y, projectile.z})
+        : result.bounce->point;
+    const float flight = std::hypot(projectile.velocityX, projectile.velocityY);
+
+    if (flight > 0.001f)
+    {
+        spawn.point.x -= projectile.velocityX / flight * PullBack;
+        spawn.point.y -= projectile.velocityY / flight * PullBack;
+    }
+
+    return spawn;
+}
+
 std::optional<GameplayProjectileService::ProjectileHoming> trueAimProjectileHoming(
     const MonsterModifierSet *pModifiers,
     GameplayProjectileService::ProjectileHoming::TargetKind targetKind,
@@ -102,6 +145,7 @@ void GameplayActorModifiers::bind(const MonsterModifierTable *pTable)
     m_frenzies.clear();
     m_detonations.clear();
     m_bossCrowdControl.clear();
+    m_crowdControlHistory.clear();
 }
 
 void GameplayActorModifiers::clear()
@@ -112,6 +156,7 @@ void GameplayActorModifiers::clear()
     m_frenzies.clear();
     m_detonations.clear();
     m_bossCrowdControl.clear();
+    m_crowdControlHistory.clear();
 }
 
 GameplayActorModifiers::Entry *GameplayActorModifiers::ensure(size_t actorIndex, int16_t monsterId, uint32_t actorId)

@@ -1,0 +1,23 @@
+# Lane E item 12: a Grandmaster Arcane Mark's sigil on the marked monster (spell_auras.yml 136 creature_hold),
+# the mark jumping to the next monster when the first dies (Spell Reaver's burst on its target: the scenarios).
+# oute3, looking east and level; HUD off. Minotaur Battleleaders held in place: one 800 ahead (the nearest, marked), one
+# 1000 ahead and 300 to the left.
+output_dir: ..
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - console: actor kill 4000
+  - console: actor spawn 66 1 -8928 -11319 161
+  - console: actor immobile last on
+  - console: actor spawn 66 1 -8728 -11019 161
+  - console: actor immobile last on
+  - wait: 0.5
+  - console: projectile cast 136 nearest 10 4
+  - wait: 1.0
+  - capture: 17_mark_held_outdoor
+  - wait: 2.0
+  - capture: 17_mark_held_outdoor_later
+  - console: actor damage last-1 1000000
+  - wait: 1.5
+  - capture: 18_mark_jumped_outdoor

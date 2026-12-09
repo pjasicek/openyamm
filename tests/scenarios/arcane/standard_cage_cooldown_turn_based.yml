@@ -1,0 +1,33 @@
+# Arcane Cage's cooldown in turn-based play (game/party/SpellCooldowns.h): it runs by each completed turn's game time,
+# 213 ticks (213 / 128 = 1.66 s a turn), as the party's other timed states do, so 15 s are about nine turns: after
+# nine the cage is still refused (0.02 s left), after ten it casts. Waiting and the monsters' actions spend no time.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_cage_cooldown_turn_based.yml --scenario-no-color
+id: arcane.standard_cage_cooldown_turn_based
+title: "Arcane Standard: Arcane Cage's cooldown runs by the turns in turn-based play"
+world: mm8
+mode: faithful
+tags: [arcane, spells, turn_based]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+  - set_pose: {map: out01.odm, x: 12296, y: 8216, z: 736, yaw_degrees: -78}
+  - damage_actor: {actor_index: 11, amount: 1}
+  - assert: {actor_visible: {actor_index: 11, hostile_to_party: true}}
+  - press_action: combat
+  # Room for a nearby monster that rolled initiative 1 to finish its action (3 s at most).
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, front_member: "0"}}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3,
+      target_point: [12296, 7900, 736], expect_status: succeeded}
+  - advance_runtime: {seconds: 20}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3,
+      target_point: [12296, 7900, 736], keep_cooldown: true,
+      expect: refused, expect_status: failed, expect_status_text: "ready again in 15 s"}
+  - turn_based_turns: {count: 9}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3,
+      target_point: [12296, 7900, 736], keep_cooldown: true,
+      expect: refused, expect_status: failed, expect_status_text: "ready again in 1 s"}
+  - turn_based_turns: {count: 1}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3,
+      target_point: [12296, 7900, 736], keep_cooldown: true,
+      expect_status: succeeded}

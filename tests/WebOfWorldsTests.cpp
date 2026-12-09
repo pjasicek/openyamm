@@ -162,7 +162,16 @@ TEST_CASE("web of worlds: contributions append, a planet twice is an error, bad 
     REQUIRE(greeting.appendFromYaml("first_open: {qbit: 60088, message: Wake, sound: seeker}", error));
     CHECK(greeting.firstOpen().qbit == 60088);
     CHECK(greeting.firstOpen().sound == "seeker");
-    CHECK_FALSE(greeting.appendFromYaml("first_open: {qbit: 60089, message: Again}", error));
+    // A second world's greeting (Kore beside Hesper, S-11): the first in load order stays.
+    REQUIRE(greeting.appendFromYaml("first_open: {qbit: 60089, message: Again}", error));
+    CHECK(greeting.firstOpen().qbit == 60088);
+    CHECK(greeting.firstOpen().message == "Wake");
+    // Alone, the second world's greeting is the greeting.
+    WebOfWorldsTable alone;
+    REQUIRE(alone.appendFromYaml("first_open: {qbit: 60089, message: Again}", error));
+    CHECK(alone.firstOpen().qbit == 60089);
+    CHECK_FALSE(alone.appendFromYaml("first_open: {qbit: 60090}", error));
+    CHECK_FALSE(alone.appendFromYaml("first_open: {message: Lost}", error));
 
     WebOfWorldsTable other;
     CHECK_FALSE(other.appendFromYaml("planets:\n  - {key: x, world: x, name: X, position: [1, 2]}\n", error));
@@ -179,4 +188,92 @@ TEST_CASE("web of worlds: contributions append, a planet twice is an error, bad 
         "qbits: [1, 2, 3]}], beacons: [{name: B, map: m.odm}]}\n",
         error));
     CHECK(webOfWorldsPlanetProgress(second.planets()[0], partyWith({1, 2, 5})).purgePercent == 50);
+}
+
+TEST_CASE("web of worlds: a second planet's unnamed state, line, course, colours and bar label (Kore M-2)")
+{
+    const char *const KoreFixture = R"(
+planets:
+  - key: kore
+    world: kore
+    name: Kore
+    epithet: A nursery adrift
+    cleared_epithet: Lying fallow
+    status: TENDING
+    cleared_status: FALLOW
+    icon: KR_Web_Kore
+    position: [335, 325]
+    radius: 16
+    thread_from: Enroth
+    cleared_qbit: 121060
+    named_qbit: 121050
+    unnamed: {name: Signal II, epithet: A frozen moon, status: UNKNOWN, icon: KR_Web_Signal, message: A faint answer.}
+    message: Course set for Enroth.
+    cleared_message: Course cancelled.
+    course_to: Enroth
+    colour: 5fe0e6
+    cleared_colour: 'd9c27a'
+    progress_label: Year turned
+    purge_qbits: [121051, 121060]
+    beacons:
+      - {name: The Dock, map: kr_rind.blv}
+)";
+    WebOfWorldsTable table = loaded(HesperFixture);
+    std::string error;
+    REQUIRE_MESSAGE(table.appendFromYaml(KoreFixture, error), error);
+    REQUIRE(table.planets().size() == 2);
+    const WebOfWorldsPlanet &hesper = table.planets()[0];
+    const WebOfWorldsPlanet &kore = table.planets()[1];
+
+    // Without the keys a planet is named from the start, with today's colours and bar label.
+    CHECK(hesper.namedQBit == 0);
+    CHECK_FALSE(hesper.colour.has_value());
+    CHECK_FALSE(hesper.clearedColour.has_value());
+    CHECK(hesper.message.empty());
+    CHECK(hesper.progressLabel.empty());
+    CHECK(webOfWorldsPlanetProgress(hesper, partyWith({})).named);
+
+    CHECK(kore.namedQBit == 121050);
+    CHECK(kore.unnamed.name == "Signal II");
+    CHECK(kore.unnamed.status == "UNKNOWN");
+    CHECK(kore.unnamed.icon == "kr_web_signal");
+    CHECK(kore.unnamed.message == "A faint answer.");
+    CHECK(kore.message == "Course set for Enroth.");
+    CHECK(kore.clearedMessage == "Course cancelled.");
+    CHECK(kore.courseTo == "Enroth");
+    CHECK(kore.colour == 0x5fe0e6u);
+    CHECK(kore.clearedColour == 0xd9c27au);
+    CHECK(kore.progressLabel == "Year turned");
+
+    // Three states: unnamed until named_qbit, named, cleared (cleared counts as named).
+    CHECK_FALSE(webOfWorldsPlanetProgress(kore, partyWith({})).named);
+    CHECK(webOfWorldsPlanetProgress(kore, partyWith({121050})).named);
+    const WebOfWorldsPlanetProgress fallow = webOfWorldsPlanetProgress(kore, partyWith({121060}));
+    CHECK(fallow.named);
+    CHECK(fallow.cleared);
+
+    // The open chart reads both planets' progress at once, and each reading stays valid while the other is read.
+    CampaignState party;
+    party.setQuestBit(121050, true);
+    WebOfWorldsProgressReading reading;
+    const WebOfWorldsPlanetProgress &hesperProgress = reading.get(hesper, &party);
+    const WebOfWorldsPlanetProgress &koreProgress = reading.get(kore, &party);
+    CHECK(&reading.get(hesper, &party) == &hesperProgress);
+    CHECK(&reading.get(kore, &party) == &koreProgress);
+    CHECK(koreProgress.named);
+    CHECK_FALSE(hesperProgress.cleared);
+    party.setQuestBit(121060, true);
+    CHECK(reading.get(kore, &party).cleared);
+    CHECK_FALSE(reading.get(hesper, &party).cleared);
+
+    // A colour is six hex digits; named_qbit needs the unnamed name.
+    WebOfWorldsTable bad;
+    CHECK_FALSE(bad.appendFromYaml(
+        "planets:\n  - {key: x, world: x, name: X, position: [1, 2], colour: red, beacons: [{name: B, map: m.odm}]}\n",
+        error));
+    CHECK(error.find("hex") != std::string::npos);
+    CHECK_FALSE(bad.appendFromYaml(
+        "planets:\n  - {key: x, world: x, name: X, position: [1, 2], named_qbit: 5, beacons: [{name: B, map: m.odm}]}\n",
+        error));
+    CHECK(error.find("unnamed") != std::string::npos);
 }

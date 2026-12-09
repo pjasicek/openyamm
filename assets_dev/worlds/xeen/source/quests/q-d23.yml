@@ -48,6 +48,7 @@ autonotes:
 items:
   sandros_heart: "the sewer's jar (heart hook); Sandro takes it"
   death_dungeon_key: "Sandro's (release hooks); opens FD-04's lower half (Q-F2)"
+  marrow: "Marrow, Sandro's necromantic ring (D-247): he gives it with the key at his release."
 
 npcs:
   5506:              # Master Morbius, the Necromancers' House (D6)
@@ -90,11 +91,11 @@ hooks:
     where: "Sandro's crypt, with the heart: the risen Sandro's prompt 'Give Sandro his heart?' (Yes calls this hook; the map then plays the dust effect, hides him and opens the reliquary grille)"
     requires: {item: sandros_heart}
     takes: [sandros_heart]
-    gives: [death_dungeon_key]
+    gives: [death_dungeon_key, marrow]
     sets: [released]
     once: true
     do: [{xp: 12000}]
-    text: "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
+    text: "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room, and to my ring, and to this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
     fail_text: "Sandro waits. Without his heart there is nothing to give him but another fight."
   ritual:
     map: DD-21

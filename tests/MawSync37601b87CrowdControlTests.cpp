@@ -361,10 +361,11 @@ TEST_CASE("Austerity's CC texts: flat time and chance, and the Ascension popup's
     // Stun: 30 / 67.5 x 1.1 = 49 %, paralysis 2 + 10 x 4 / 128 at Grandmaster.
     const SpellTooltipText stun = spellText(austerity, 34);
     CHECK(withoutColor(stun.masteryLines[3]).find("Paralyses for 2.3 seconds, 49 % chance") != std::string::npos);
-    // Other modes keep the rework's durations: Ascension 20 lengthens Grandmaster's 12 s to 16.2.
+    // Other modes keep the rework's durations: Ascension lengthens Grandmaster's 12 s up to Earth's 10 points, to
+    // 13.9 (MAW's 16.2 at Ascension 20 slowed the cast; user, 2026-12-08).
     const SpellTooltipText rework = spellText(maw, 35);
     CHECK(withoutColor(rework.masteryLines[0]).find("chance") == std::string::npos);
-    CHECK(withoutColor(rework.masteryLines[3]).find("Lasts 16.2 seconds") != std::string::npos);
+    CHECK(withoutColor(rework.masteryLines[3]).find("Lasts 13.9 seconds") != std::string::npos);
 
     const SkillTooltipText table = {"Table description.", {"N", "E", "M", "G"}};
     const auto learning = [&](const MawRules &rules)

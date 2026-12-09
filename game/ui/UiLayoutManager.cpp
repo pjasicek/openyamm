@@ -197,6 +197,33 @@ std::optional<UiLayoutManager::LayoutAnchorSpace> parseAnchorSpace(const std::st
     return std::nullopt;
 }
 
+std::optional<HudScaleGroup> parseHudScaleGroup(const std::string &value)
+{
+    const std::string normalizedValue = normalizeLayoutToken(value);
+
+    if (normalizedValue == "hud")
+    {
+        return HudScaleGroup::Hud;
+    }
+
+    if (normalizedValue == "partybar")
+    {
+        return HudScaleGroup::PartyBar;
+    }
+
+    if (normalizedValue == "topbar")
+    {
+        return HudScaleGroup::TopBar;
+    }
+
+    if (normalizedValue == "minimap")
+    {
+        return HudScaleGroup::Minimap;
+    }
+
+    return std::nullopt;
+}
+
 std::optional<UiLayoutManager::TextAlignX> parseTextAlignX(const std::string &value)
 {
     const std::string normalizedValue = normalizeLayoutToken(value);
@@ -357,6 +384,7 @@ bool UiLayoutManager::loadLayoutText(const std::string &sourceName, const std::s
                     {
                         element.zIndex = pParent->zIndex;
                         element.anchorSpace = pParent->anchorSpace;
+                        element.scaleGroup = pParent->scaleGroup;
                     }
 
                     const std::optional<LayoutAttachMode> attachTo = parseChildAnchor(anchorNode.as<std::string>());
@@ -415,6 +443,20 @@ bool UiLayoutManager::loadLayoutText(const std::string &sourceName, const std::s
                     element.maxScale = yamlFloatOrDefault(scaleNode, "max", element.minScale);
                     element.scaleReferenceWidth = yamlFloatOrDefault(scaleNode, "reference_width", 0.0f);
                     element.scaleReferenceHeight = yamlFloatOrDefault(scaleNode, "reference_height", 0.0f);
+                }
+
+                const std::string scaleGroup = yamlStringOrEmpty(node, "scale_group");
+
+                if (!scaleGroup.empty())
+                {
+                    const std::optional<HudScaleGroup> group = parseHudScaleGroup(scaleGroup);
+
+                    if (!group)
+                    {
+                        return false;
+                    }
+
+                    element.scaleGroup = *group;
                 }
 
                 const YAML::Node assetNode = node["asset"];

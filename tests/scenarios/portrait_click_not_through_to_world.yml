@@ -1,0 +1,21 @@
+id: portrait_click_not_through_to_world
+title: A click on a party portrait stays the portrait's, also with Use or Attack on the left button
+world: mm8
+mode: faithful
+tags: [ui, input, regression]
+steps:
+  - note:
+      text: >-
+        GitHub issue #97: with an NPC standing behind the basebar, a double click on a member's portrait (for the
+        inventory) talked to the NPC. The Classic scheme binds Use to the left button, and Use acted on the world under
+        the pointer on the press, before the portrait took the click on the release. A press that begins on a portrait
+        now holds back every action bound to the left button until it is let go.
+  - new_game_flow:
+      start_map: out01.odm
+  - advance_runtime: {seconds: 1}
+  # Actor 1 is a peasant who talks (mm8/dagger_wound_peasant_group_news.yml).
+  # The step closes the inventory it opened.
+  - left_click_portrait: {member_index: 0, actor_index: 1, left_action: use, double_click: true}
+  - left_click_portrait: {member_index: 0, actor_index: 1, left_action: attack}
+  - assert:
+      dialog: {active: false}

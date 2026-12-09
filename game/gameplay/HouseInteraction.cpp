@@ -384,7 +384,7 @@ std::optional<uint32_t> skillGuildMembershipType(const HouseEntry &houseEntry)
 
 // MMerge StdQuestsFunctions.lua (DrawLearnTopics, DrawShopTopics): magic guild house types 5-15 need membership on
 // Enroth and Antagarich, except Antagarich's Light and Dark guilds, which its light/dark path gates instead. Jadame's
-// guilds are always open.
+// guilds and every world's Arcane Guild (no membership exists for the tenth school) are always open.
 std::optional<uint32_t> magicGuildMembershipType(const HouseEntry &houseEntry)
 {
     struct Mapping
@@ -1106,6 +1106,7 @@ HouseServiceType resolveHouseServiceType(const HouseEntry &houseEntry)
         || isHouseType(houseEntry, "Spirit Guild")
         || isHouseType(houseEntry, "Mind Guild")
         || isHouseType(houseEntry, "Body Guild")
+        || isHouseType(houseEntry, "Arcane Guild")
         || isHouseType(houseEntry, "Spell Shop")
         || isHouseType(houseEntry, "Thieves guild")
         || isHouseType(houseEntry, "Merc Guild"))
@@ -1769,12 +1770,12 @@ std::vector<HouseActionOption> buildHouseActionOptions(
         if (!isSkillGuildHouse(houseEntry))
         {
             // A guild of several schools sells each from a shelf of its own, as MM8 does: "Buy Fire Spells" and so on.
-            static constexpr std::array<std::string_view, 9> ShelfLabels = {
+            static constexpr std::array<std::string_view, 10> ShelfLabels = {
                 Engine::trNoop("Buy Fire Spells"), Engine::trNoop("Buy Air Spells"),
                 Engine::trNoop("Buy Water Spells"), Engine::trNoop("Buy Earth Spells"),
                 Engine::trNoop("Buy Spirit Spells"), Engine::trNoop("Buy Mind Spells"),
                 Engine::trNoop("Buy Body Spells"), Engine::trNoop("Buy Light Spells"),
-                Engine::trNoop("Buy Dark Spells"),
+                Engine::trNoop("Buy Dark Spells"), Engine::trNoop("Buy Arcane Spells"),
             };
             const std::vector<uint32_t> schools = HouseServiceRuntime::spellbookShelfSchools(houseEntry);
 

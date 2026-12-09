@@ -1,0 +1,10 @@
+Frozen time shattering: a short reversed suck-in, then a gigantic crystal glass shatter with a deep boom, and all the sound of the world rushing back in with a great whoosh. Epic and cinematic. No music, no voice.
+
+kind: sfx
+duration: 2.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

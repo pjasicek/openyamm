@@ -1,0 +1,38 @@
+# Silence (135, ArcaneSpellRules.h): an Expert Silence of skill 4 on a Cleric of the Sun lasts
+# what MAW's crowd-control row gives (mawCrowdControlSpell).
+# A Grandmaster Silence on a second cleric also silences a third 250 from it, not the first 1000 away.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_silence.yml --scenario-no-color
+id: arcane.maw_silence
+title: "Arcane MAW: Silence holds a monster's spells; at Grandmaster its neighbours"
+world: mm6
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # Clerics of the Sun (last-2, last-1, last).
+  - spawn_actor: {monster_id: 47, x: -9228, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 47, x: -9228, y: -12319, z: 160}
+  - spawn_actor: {monster_id: 47, x: -9228, y: -12569, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 135, skill: 4, mastery: 2, actor_index: last-2}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: arcane_silence, effect_min: 1.0, effect_max: 30.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_silence, effect_max: 0.0}}
+  - cast_spell: {member_index: 0, spell_id: 135, skill: 4, mastery: 4, actor_index: last-1}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_silence, effect_min: 1.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_silence, effect_min: 1.0}}

@@ -128,9 +128,6 @@ constexpr float OutdoorUnderwaterTintOpacity = 0.28f;
 constexpr uint8_t UnderwaterFogRed = 33;
 constexpr uint8_t UnderwaterFogGreen = 142;
 constexpr uint8_t UnderwaterFogBlue = 90;
-constexpr size_t SpellAreaPreviewGridResolution = 24;
-constexpr float SpellAreaPreviewRefreshIntervalSeconds = 1.0f / 30.0f;
-constexpr float SpellAreaPreviewRetargetDistance = 72.0f;
 constexpr float OutdoorWorldFogNearOpacity = 0.04f;
 constexpr float OutdoorWorldFogStrongOpacity = 176.0f / 255.0f;
 constexpr float OutdoorSkyFogNearOpacity = 0.02f;
@@ -246,37 +243,6 @@ uint32_t makeTintedFogColor(
 bool outdoorFaceHasInvisibleAttribute(uint32_t attributes)
 {
     return hasFaceAttribute(attributes, FaceAttribute::Invisible);
-}
-
-uint32_t withAlpha(uint32_t abgr, uint8_t alpha)
-{
-    return (abgr & 0x00ffffffu) | (static_cast<uint32_t>(alpha) << 24);
-}
-
-float smoothstep(float edge0, float edge1, float value)
-{
-    if (edge0 == edge1)
-    {
-        return value < edge0 ? 0.0f : 1.0f;
-    }
-
-    const float t = std::clamp((value - edge0) / (edge1 - edge0), 0.0f, 1.0f);
-    return t * t * (3.0f - 2.0f * t);
-}
-
-float redChannel(uint32_t colorAbgr)
-{
-    return static_cast<float>(colorAbgr & 0xffu) / 255.0f;
-}
-
-float greenChannel(uint32_t colorAbgr)
-{
-    return static_cast<float>((colorAbgr >> 8) & 0xffu) / 255.0f;
-}
-
-float blueChannel(uint32_t colorAbgr)
-{
-    return static_cast<float>((colorAbgr >> 16) & 0xffu) / 255.0f;
 }
 
 template <typename TexturedVertex>
@@ -436,7 +402,7 @@ void applySelectedOutdoorFxLightUniforms(
 
 uint32_t computeOutdoorSkyTintAbgr(const OutdoorWorldRuntime &worldRuntime)
 {
-    const uint8_t brightness = outdoorClearDistanceFogBrightness(worldRuntime.gameMinutes());
+    const uint8_t brightness = outdoorClearDistanceFogBrightness(worldRuntime.shownGameMinutes());
     return makeAbgr(brightness, brightness, brightness);
 }
 
@@ -1391,7 +1357,7 @@ void OutdoorRenderer::renderWeather(OutdoorGameView &view, uint16_t viewId,
     {
         const WeatherRules &rules = view.m_pOutdoorWorldRuntime->weatherRules();
         const WeatherMapSettings settings = view.m_pOutdoorWorldRuntime->weatherMapSettings();
-        frame.snowLook = rules.snowFlakes;
+        frame.snowLook = settings.snowLook.value_or(rules.snowFlakes);
         frame.ashLook = settings.ashLook.value_or(rules.ashFlakes);
         frame.emberLook = settings.emberLook;
         frame.rainColor = settings.rainColor;
@@ -1447,7 +1413,7 @@ void OutdoorRenderer::updateEnhancedSky(
 
     const OutdoorWorldRuntime::AtmosphereState &atmosphere = *pAtmosphereState;
     SkyInputs inputs = {};
-    inputs.gameMinutes = view.m_pOutdoorWorldRuntime->gameMinutes();
+    inputs.gameMinutes = view.m_pOutdoorWorldRuntime->shownGameMinutes();
     inputs.weatherSkyName = atmosphere.weatherSkyTextureName;
     inputs.mergedWeatherState = atmosphere.mergedWeatherState;
     inputs.mergedWeatherStateCount = atmosphere.mergedWeatherStateCount;
@@ -1527,7 +1493,7 @@ void OutdoorRenderer::applyOutdoorSurfaceUniforms(OutdoorGameView &view)
         const std::array<float, 4> surfaceSun = {sun[0], sun[1], sun[2], 0.0f};
         bgfx::setUniform(view.m_surfaceSunUniformHandle, surfaceSun.data());
         // Windows light up from inside as the sun sets: none while it is up, all once it is well below the horizon.
-        const float sunHeight = skySunDirection(std::fmod(view.m_pOutdoorWorldRuntime->gameMinutes(), 1440.0f))[2];
+        const float sunHeight = skySunDirection(std::fmod(view.m_pOutdoorWorldRuntime->shownGameMinutes(), 1440.0))[2];
         view.m_surfaceNightGlow = std::clamp((0.05f - sunHeight) / 0.2f, 0.0f, 1.0f);
     }
     if (bgfx::isValid(view.m_bakedLightingUniformHandle))
@@ -3836,7 +3802,6 @@ bool OutdoorRenderer::initializeWorldRenderResources(
     view.m_texturedTerrainProgramHandle = loadProgramHandle("vs_shadowmaps_texture", "fs_shadowmaps_texture");
     view.m_hudTintedProgramHandle = loadProgramHandle("vs_shadowmaps_texture", "fs_menu_tint");
     view.m_hudDrawListProgramHandle = loadProgramHandle("vs_hud", "fs_hud");
-    view.m_spellAreaPreviewProgramHandle = loadProgramHandle("vs_spell_area_preview", "fs_spell_area_preview");
     view.m_outdoorLitBillboardProgramHandle =
         loadProgramHandle("vs_outdoor_billboard_lit", "fs_outdoor_billboard_lit");
     if (!view.m_spriteAtlasCache.hasProgram())
@@ -4769,8 +4734,20 @@ Engine::ModelRenderLighting OutdoorRenderer::eyeModelLighting(OutdoorGameView &v
 }
 
 void OutdoorRenderer::submitTerrainMaterials(OutdoorGameView &view, uint16_t viewId, const ViewFrustum &frustum,
-    const bx::Vec3 &cameraPosition, bool openWater, bool sunShadows, bool reflection)
+    const bx::Vec3 &cameraPosition, bool openWater, bool sunShadows, const ReflectionPlane *pReflectionPlane)
 {
+    const bool reflection = pReflectionPlane != nullptr;
+    // The chunk's index range for this view: land, then the seabed, then the open water cells. A reflection under
+    // which the whole seabed lies (looking down on the water) clips it, so it ends at the land.
+    const auto drawnIndexCount = [&](const OutdoorTerrainMaterials::Chunk &chunk) -> uint32_t
+    {
+        if (reflection && !openWater && (*pReflectionPlane)[2] > 0.0f && (*pReflectionPlane)[0] == 0.0f
+            && (*pReflectionPlane)[1] == 0.0f && chunk.seabedTop < -(*pReflectionPlane)[3] / (*pReflectionPlane)[2])
+        {
+            return chunk.landIndexCount;
+        }
+        return chunk.landIndexCount + chunk.seabedIndexCount + (openWater ? chunk.waterIndexCount : 0);
+    };
     const std::optional<OutdoorLightingData> &lighting = view.m_pOutdoorMapData->lightingData;
     const bool baked = view.m_gameSettings.lightmaps && lighting && lighting->hasBakedSources();
     const bgfx::ProgramHandle singleProgram = view.m_terrainMaterials.program(sunShadows, true);
@@ -4784,7 +4761,7 @@ void OutdoorRenderer::submitTerrainMaterials(OutdoorGameView &view, uint16_t vie
     {
         for (const OutdoorTerrainMaterials::Chunk &chunk : view.m_terrainMaterials.chunks())
         {
-            const uint32_t indexCount = chunk.landIndexCount + (openWater ? chunk.waterIndexCount : 0);
+            const uint32_t indexCount = drawnIndexCount(chunk);
             if (indexCount == 0 || !frustum.intersectsBounds(chunk.boundsMin, chunk.boundsMax))
             {
                 continue;
@@ -4806,7 +4783,7 @@ void OutdoorRenderer::submitTerrainMaterials(OutdoorGameView &view, uint16_t vie
     for (const OutdoorTerrainMaterials::Chunk &chunk : view.m_terrainMaterials.chunks())
     {
         // Open water draws through the water renderer when it is active.
-        const uint32_t indexCount = chunk.landIndexCount + (openWater ? chunk.waterIndexCount : 0);
+        const uint32_t indexCount = drawnIndexCount(chunk);
         if (indexCount == 0 || !frustum.intersectsBounds(chunk.boundsMin, chunk.boundsMax))
         {
             continue;
@@ -4929,7 +4906,8 @@ void OutdoorRenderer::renderWaterReflections(OutdoorGameView &view, const float 
             // The reflection mirrors the terrain the main view draws, without the mesh sun shadows: like the blends
             // and detail it leaves out, they are lost in the ripples.
             const ViewFrustum frustum(reflection.view.data(), pProjection, bgfx::getCaps()->homogeneousDepth);
-            submitTerrainMaterials(view, reflection.worldView, frustum, cameraPosition, false, false, true);
+            submitTerrainMaterials(view, reflection.worldView, frustum, cameraPosition, false, false,
+                &reflection.plane);
         }
         if (view.m_showBModels)
         {
@@ -5298,7 +5276,7 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
         {
             materialsTerrainPending = false;
             ensureWorldSurfaceUniforms(MainViewId);
-            submitTerrainMaterials(view, MainViewId, frustum, cameraPosition, !advancedWater, meshShadows, false);
+            submitTerrainMaterials(view, MainViewId, frustum, cameraPosition, !advancedWater, meshShadows, nullptr);
         }
         if (skyPending)
         {
@@ -6153,27 +6131,18 @@ void OutdoorRenderer::renderPendingSpellAreaPreview(
 {
     const GameplayScreenState::PendingSpellTargetState &pendingSpellCast =
         view.m_gameSession.gameplayScreenState().pendingSpellTarget();
+    const GameplayInputFrame *pInputFrame = view.m_gameSession.currentGameplayInputFrame();
 
-    if (view.m_pOutdoorWorldRuntime == nullptr
-        || !pendingSpellCast.active)
+    if (view.m_pOutdoorWorldRuntime == nullptr || !pendingSpellCast.active || pInputFrame == nullptr)
     {
         return;
     }
 
     const std::optional<GameplaySpellTargetingOverlayRenderer::AreaMarkerVisualPolicy> markerPolicy =
-        GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(pendingSpellCast);
+        GameplaySpellTargetingOverlayRenderer::resolveAreaMarkerVisualPolicy(
+            pendingSpellCast, view.m_gameSession.gameplayScreenRuntime().partyReadOnly());
 
     if (!markerPolicy)
-    {
-        return;
-    }
-
-    const float previewRadius = markerPolicy->radius;
-    const uint32_t previewColor = markerPolicy->ringColorAbgr;
-
-    const GameplayInputFrame *pInputFrame = view.m_gameSession.currentGameplayInputFrame();
-
-    if (pInputFrame == nullptr)
     {
         return;
     }
@@ -6184,9 +6153,7 @@ void OutdoorRenderer::renderPendingSpellAreaPreview(
                 pendingSpellCast.selectedGroundTargetX,
                 pendingSpellCast.selectedGroundTargetY,
                 pendingSpellCast.selectedGroundTargetZ})
-            : view.m_pOutdoorWorldRuntime->spellActionGroundTargetPoint(
-                pInputFrame->pointerX,
-                pInputFrame->pointerY);
+            : view.m_pOutdoorWorldRuntime->spellActionGroundTargetPoint(pInputFrame->pointerX, pInputFrame->pointerY);
 
     if (!targetPoint)
     {
@@ -6197,400 +6164,29 @@ void OutdoorRenderer::renderPendingSpellAreaPreview(
     targetPoint = PartySpellSystem::resolveFallingSpellTargetPoint(
         *view.m_pOutdoorWorldRuntime, pendingSpellCast.spellId, *targetPoint);
 
-    constexpr size_t RingSegments = 64;
-    constexpr float PreviewHeightOffset = 6.0f;
-    const float pulse = 0.5f + 0.5f * std::sin(view.m_elapsedTime * 5.0f);
-    const float slowPulse = 0.5f + 0.5f * std::sin(view.m_elapsedTime * 2.4f);
-    const float innerRingRadius = previewRadius * (0.70f + pulse * 0.05f);
-    const float tickLength = std::max(18.0f, previewRadius * 0.08f);
-    const float glowBandHalfWidth = std::max(18.0f, previewRadius * 0.03f);
-    const float mainBandHalfWidth = std::max(6.0f, previewRadius * 0.010f);
-    const float innerBandHalfWidth = std::max(8.0f, previewRadius * 0.015f);
-    const float animatedArcHalfWidth = std::max(8.0f, previewRadius * 0.012f);
-    const uint32_t glowInnerColor = withAlpha(previewColor, static_cast<uint8_t>(86 + std::lround(24.0f * slowPulse)));
-    const uint32_t glowOuterColor = withAlpha(previewColor, 0);
-    const uint32_t mainInnerColor = withAlpha(previewColor, static_cast<uint8_t>(230 + std::lround(20.0f * pulse)));
-    const uint32_t mainOuterColor = withAlpha(previewColor, static_cast<uint8_t>(92 + std::lround(24.0f * pulse)));
-    const uint32_t innerColor = withAlpha(previewColor, static_cast<uint8_t>(168 + std::lround(52.0f * pulse)));
-    const uint32_t innerFadeColor = withAlpha(previewColor, static_cast<uint8_t>(18 + std::lround(10.0f * pulse)));
-    const uint32_t tickColor = withAlpha(previewColor, 240);
-    const uint32_t arcColor = withAlpha(previewColor, static_cast<uint8_t>(176 + std::lround(48.0f * slowPulse)));
+    const OutdoorWorldRuntime::AtmosphereState *pAtmosphereState = &view.m_pOutdoorWorldRuntime->atmosphereState();
+    const OutdoorFogParameters fogParameters = buildOutdoorWorldFogParameters(
+        view.m_pOutdoorWorldRuntime, pAtmosphereState, pAtmosphereState->visibilityDistance);
+    applyOutdoorFogUniforms(
+        view.m_outdoorFogColorUniformHandle,
+        view.m_outdoorFogDensitiesUniformHandle,
+        view.m_outdoorFogDistancesUniformHandle,
+        view.m_outdoorCameraPositionUniformHandle,
+        cameraPosition,
+        fogParameters);
+    applySkyFogUniform(view);
 
-    if (bgfx::isValid(view.m_spellAreaPreviewProgramHandle)
-        && bgfx::isValid(view.m_spellAreaPreviewParams0UniformHandle)
-        && bgfx::isValid(view.m_spellAreaPreviewParams1UniformHandle)
-        && bgfx::isValid(view.m_spellAreaPreviewColorAUniformHandle)
-        && bgfx::isValid(view.m_spellAreaPreviewColorBUniformHandle))
-    {
-        const auto buildSpellAreaPreviewVertices =
-            [&view, &targetPoint, previewRadius, PreviewHeightOffset]() -> std::vector<OutdoorGameView::TexturedTerrainVertex>
-            {
-                std::vector<OutdoorGameView::TexturedTerrainVertex> texturedVertices;
-                texturedVertices.reserve(SpellAreaPreviewGridResolution * SpellAreaPreviewGridResolution * 12);
-                const float fullDiameter = previewRadius * 2.0f;
-                const float cellSize = fullDiameter / static_cast<float>(SpellAreaPreviewGridResolution);
-                const float cellHalfSize = cellSize * 0.5f;
-
-                const auto samplePreviewWorldPoint =
-                    [&view, &targetPoint, PreviewHeightOffset](float x, float y) -> bx::Vec3
-                    {
-                        const float terrainZ =
-                            view.m_pOutdoorMapData != nullptr
-                                ? sampleOutdoorRenderedTerrainHeight(*view.m_pOutdoorMapData, x, y)
-                                : targetPoint->z;
-                        const float supportZ = view.m_pOutdoorWorldRuntime->sampleSupportFloorHeight(
-                            x,
-                            y,
-                            targetPoint->z + 1024.0f,
-                            2048.0f,
-                            24.0f);
-                        const float z = std::max(terrainZ, supportZ);
-                        return {x, y, z + PreviewHeightOffset + 1.0f};
-                    };
-
-                const auto appendVertex =
-                    [&texturedVertices](const bx::Vec3 &position, float u, float v)
-                    {
-                        OutdoorGameView::TexturedTerrainVertex vertex = {};
-                        vertex.x = position.x;
-                        vertex.y = position.y;
-                        vertex.z = position.z;
-                        vertex.u = u;
-                        vertex.v = v;
-                        texturedVertices.push_back(vertex);
-                    };
-
-                for (size_t yIndex = 0; yIndex < SpellAreaPreviewGridResolution; ++yIndex)
-                {
-                    const float v0 = static_cast<float>(yIndex) / static_cast<float>(SpellAreaPreviewGridResolution);
-                    const float v1 = static_cast<float>(yIndex + 1) / static_cast<float>(SpellAreaPreviewGridResolution);
-                    const float localY0 = (v0 - 0.5f) * previewRadius * 2.0f;
-                    const float localY1 = (v1 - 0.5f) * previewRadius * 2.0f;
-
-                    for (size_t xIndex = 0; xIndex < SpellAreaPreviewGridResolution; ++xIndex)
-                    {
-                        const float u0 = static_cast<float>(xIndex) / static_cast<float>(SpellAreaPreviewGridResolution);
-                        const float u1 = static_cast<float>(xIndex + 1) / static_cast<float>(SpellAreaPreviewGridResolution);
-                        const float localX0 = (u0 - 0.5f) * previewRadius * 2.0f;
-                        const float localX1 = (u1 - 0.5f) * previewRadius * 2.0f;
-                        const float localCenterX = (localX0 + localX1) * 0.5f;
-                        const float localCenterY = (localY0 + localY1) * 0.5f;
-                        const float nearestX = std::max(std::abs(localCenterX) - cellHalfSize, 0.0f);
-                        const float nearestY = std::max(std::abs(localCenterY) - cellHalfSize, 0.0f);
-
-                        if (nearestX * nearestX + nearestY * nearestY > previewRadius * previewRadius)
-                        {
-                            continue;
-                        }
-
-                        const bx::Vec3 topLeft =
-                            samplePreviewWorldPoint(targetPoint->x + localX0, targetPoint->y + localY0);
-                        const bx::Vec3 topRight =
-                            samplePreviewWorldPoint(targetPoint->x + localX1, targetPoint->y + localY0);
-                        const bx::Vec3 bottomLeft =
-                            samplePreviewWorldPoint(targetPoint->x + localX0, targetPoint->y + localY1);
-                        const bx::Vec3 bottomRight =
-                            samplePreviewWorldPoint(targetPoint->x + localX1, targetPoint->y + localY1);
-                        const float centerU = (u0 + u1) * 0.5f;
-                        const float centerV = (v0 + v1) * 0.5f;
-                        const bx::Vec3 center =
-                            samplePreviewWorldPoint(targetPoint->x + localCenterX, targetPoint->y + localCenterY);
-
-                        appendVertex(topLeft, u0, v0);
-                        appendVertex(topRight, u1, v0);
-                        appendVertex(center, centerU, centerV);
-
-                        appendVertex(topRight, u1, v0);
-                        appendVertex(bottomRight, u1, v1);
-                        appendVertex(center, centerU, centerV);
-
-                        appendVertex(bottomRight, u1, v1);
-                        appendVertex(bottomLeft, u0, v1);
-                        appendVertex(center, centerU, centerV);
-
-                        appendVertex(bottomLeft, u0, v1);
-                        appendVertex(topLeft, u0, v0);
-                        appendVertex(center, centerU, centerV);
-                    }
-                }
-
-                return texturedVertices;
-            };
-        const float deltaX = targetPoint->x - view.m_spellAreaPreviewCache.targetX;
-        const float deltaY = targetPoint->y - view.m_spellAreaPreviewCache.targetY;
-        const float deltaZ = targetPoint->z - view.m_spellAreaPreviewCache.targetZ;
-        const float retargetDistanceSquared = deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ;
-        const bool needsRefresh =
-            !view.m_spellAreaPreviewCache.valid
-            || view.m_spellAreaPreviewCache.spellId != markerPolicy->spellId
-            || std::abs(view.m_spellAreaPreviewCache.radius - previewRadius) > 0.01f
-            || retargetDistanceSquared >= SpellAreaPreviewRetargetDistance * SpellAreaPreviewRetargetDistance;
-        const bool refreshAllowed =
-            !view.m_spellAreaPreviewCache.valid
-            || view.m_elapsedTime - view.m_spellAreaPreviewCache.lastRefreshElapsedTime
-                >= SpellAreaPreviewRefreshIntervalSeconds;
-
-        if (needsRefresh && refreshAllowed)
+    // On the terrain, or on a building's roof or a bridge where one is higher.
+    const float searchZ = targetPoint->z;
+    view.m_spellAreaMarkerRenderer.render(viewId, *markerPolicy, *targetPoint, view.m_elapsedTime,
+        [&view, searchZ](float x, float y)
         {
-            view.m_spellAreaPreviewCache.vertices = buildSpellAreaPreviewVertices();
-            view.m_spellAreaPreviewCache.valid = !view.m_spellAreaPreviewCache.vertices.empty();
-            view.m_spellAreaPreviewCache.spellId = markerPolicy->spellId;
-            view.m_spellAreaPreviewCache.targetX = targetPoint->x;
-            view.m_spellAreaPreviewCache.targetY = targetPoint->y;
-            view.m_spellAreaPreviewCache.targetZ = targetPoint->z;
-            view.m_spellAreaPreviewCache.radius = previewRadius;
-            view.m_spellAreaPreviewCache.lastRefreshElapsedTime = view.m_elapsedTime;
-        }
-
-        const std::vector<OutdoorGameView::TexturedTerrainVertex> &texturedVertices =
-            view.m_spellAreaPreviewCache.vertices;
-
-        if (!texturedVertices.empty()
-            && bgfx::getAvailTransientVertexBuffer(
-                static_cast<uint32_t>(texturedVertices.size()),
-                OutdoorGameView::TexturedTerrainVertex::ms_layout) >= texturedVertices.size())
-        {
-            bgfx::TransientVertexBuffer transientVertexBuffer = {};
-            bgfx::allocTransientVertexBuffer(
-                &transientVertexBuffer,
-                static_cast<uint32_t>(texturedVertices.size()),
-                OutdoorGameView::TexturedTerrainVertex::ms_layout);
-            std::memcpy(
-                transientVertexBuffer.data,
-                texturedVertices.data(),
-                static_cast<size_t>(
-                    texturedVertices.size() * sizeof(OutdoorGameView::TexturedTerrainVertex)));
-
-            const uint32_t baseColorAbgr = markerPolicy->baseColorAbgr;
-            const uint32_t accentColorAbgr = markerPolicy->accentColorAbgr;
-            const std::array<float, 4> params0 = {
-                view.m_elapsedTime,
-                markerPolicy->shaderSpeed,
-                0.86f,
-                0.0f
-            };
-            const std::array<float, 4> params1 = {
-                markerPolicy->shaderFrequency,
-                markerPolicy->shaderPrimaryBandWidth,
-                markerPolicy->shaderSecondaryBandWidth,
-                0.0f
-            };
-            const std::array<float, 4> colorA = {
-                redChannel(baseColorAbgr),
-                greenChannel(baseColorAbgr),
-                blueChannel(baseColorAbgr),
-                1.0f
-            };
-            const std::array<float, 4> colorB = {
-                redChannel(accentColorAbgr),
-                greenChannel(accentColorAbgr),
-                blueChannel(accentColorAbgr),
-                1.0f
-            };
-
-            float modelMatrix[16] = {};
-            bx::mtxIdentity(modelMatrix);
-            bgfx::setTransform(modelMatrix);
-            bgfx::setVertexBuffer(0, &transientVertexBuffer, 0, static_cast<uint32_t>(texturedVertices.size()));
-            const OutdoorWorldRuntime::AtmosphereState *pAtmosphereState =
-                view.m_pOutdoorWorldRuntime != nullptr ? &view.m_pOutdoorWorldRuntime->atmosphereState() : nullptr;
-            const float fogDistance =
-                pAtmosphereState != nullptr ? pAtmosphereState->visibilityDistance : 200000.0f;
-            const OutdoorFogParameters fogParameters =
-                buildOutdoorWorldFogParameters(view.m_pOutdoorWorldRuntime, pAtmosphereState, fogDistance);
-            applyOutdoorFogUniforms(
-                view.m_outdoorFogColorUniformHandle,
-                view.m_outdoorFogDensitiesUniformHandle,
-                view.m_outdoorFogDistancesUniformHandle,
-                view.m_outdoorCameraPositionUniformHandle,
-                cameraPosition,
-                fogParameters);
-            applySkyFogUniform(view);
-            bgfx::setUniform(view.m_spellAreaPreviewParams0UniformHandle, params0.data());
-            bgfx::setUniform(view.m_spellAreaPreviewParams1UniformHandle, params1.data());
-            bgfx::setUniform(view.m_spellAreaPreviewColorAUniformHandle, colorA.data());
-            bgfx::setUniform(view.m_spellAreaPreviewColorBUniformHandle, colorB.data());
-            bgfx::setState(
-                BGFX_STATE_WRITE_RGB
-                | BGFX_STATE_WRITE_A
-                | BGFX_STATE_DEPTH_TEST_LEQUAL
-                | BGFX_STATE_BLEND_ALPHA | BGFX_STATE_MSAA);
-            bgfx::submit(viewId, view.m_spellAreaPreviewProgramHandle);
-            return;
-        }
-    }
-
-    std::vector<OutdoorGameView::TerrainVertex> vertices;
-    vertices.reserve(RingSegments * 36);
-
-    const auto samplePreviewPoint =
-        [&](float angleRadians, float radius) -> bx::Vec3
-        {
-            const float x = targetPoint->x + std::cos(angleRadians) * radius;
-            const float y = targetPoint->y + std::sin(angleRadians) * radius;
-            const float z = view.m_pOutdoorWorldRuntime->sampleSupportFloorHeight(
-                x,
-                y,
-                targetPoint->z + 1024.0f,
-                2048.0f,
-                24.0f);
-            return {x, y, z + PreviewHeightOffset};
-        };
-
-    const auto appendBandSegment =
-        [&vertices](
-            const bx::Vec3 &inner0,
-            const bx::Vec3 &outer0,
-            const bx::Vec3 &inner1,
-            const bx::Vec3 &outer1,
-            uint32_t innerColor0,
-            uint32_t outerColor0,
-            uint32_t innerColor1,
-            uint32_t outerColor1)
-        {
-            vertices.push_back({inner0.x, inner0.y, inner0.z, innerColor0});
-            vertices.push_back({outer0.x, outer0.y, outer0.z, outerColor0});
-            vertices.push_back({inner1.x, inner1.y, inner1.z, innerColor1});
-
-            vertices.push_back({inner1.x, inner1.y, inner1.z, innerColor1});
-            vertices.push_back({outer0.x, outer0.y, outer0.z, outerColor0});
-            vertices.push_back({outer1.x, outer1.y, outer1.z, outerColor1});
-        };
-
-    const auto appendRingBand =
-        [&](float radiusInner, float radiusOuter, uint32_t innerColorBand, uint32_t outerColorBand, size_t step)
-        {
-            for (size_t segmentIndex = 0; segmentIndex < RingSegments; segmentIndex += step)
-            {
-                const float angle0 = 2.0f * Pi * static_cast<float>(segmentIndex) / static_cast<float>(RingSegments);
-                const float angle1 = 2.0f * Pi * static_cast<float>(segmentIndex + step) / static_cast<float>(RingSegments);
-                appendBandSegment(
-                    samplePreviewPoint(angle0, radiusInner),
-                    samplePreviewPoint(angle0, radiusOuter),
-                    samplePreviewPoint(angle1, radiusInner),
-                    samplePreviewPoint(angle1, radiusOuter),
-                    innerColorBand,
-                    outerColorBand,
-                    innerColorBand,
-                    outerColorBand);
-            }
-        };
-
-    appendRingBand(
-        previewRadius - glowBandHalfWidth,
-        previewRadius + glowBandHalfWidth * 1.35f,
-        glowInnerColor,
-        glowOuterColor,
-        1);
-
-    appendRingBand(
-        previewRadius - mainBandHalfWidth,
-        previewRadius + mainBandHalfWidth,
-        mainInnerColor,
-        mainOuterColor,
-        1);
-
-    for (size_t segmentIndex = 0; segmentIndex < RingSegments; segmentIndex += 2)
-    {
-        const float angle0 = 2.0f * Pi * static_cast<float>(segmentIndex) / static_cast<float>(RingSegments);
-        const float angle1 = 2.0f * Pi * static_cast<float>(segmentIndex + 1) / static_cast<float>(RingSegments);
-        appendBandSegment(
-            samplePreviewPoint(angle0, innerRingRadius - innerBandHalfWidth),
-            samplePreviewPoint(angle0, innerRingRadius + innerBandHalfWidth),
-            samplePreviewPoint(angle1, innerRingRadius - innerBandHalfWidth),
-            samplePreviewPoint(angle1, innerRingRadius + innerBandHalfWidth),
-            innerColor,
-            innerFadeColor,
-            innerColor,
-            innerFadeColor);
-    }
-
-    constexpr size_t TickCount = 8;
-
-    for (size_t tickIndex = 0; tickIndex < TickCount; ++tickIndex)
-    {
-        const float angle = 2.0f * Pi * static_cast<float>(tickIndex) / static_cast<float>(TickCount);
-        const float angleWidth = Pi / 192.0f;
-        appendBandSegment(
-            samplePreviewPoint(angle - angleWidth, previewRadius - tickLength),
-            samplePreviewPoint(angle + angleWidth, previewRadius),
-            samplePreviewPoint(angle + angleWidth, previewRadius - tickLength),
-            samplePreviewPoint(angle + angleWidth * 2.0f, previewRadius),
-            tickColor,
-            withAlpha(tickColor, 0),
-            tickColor,
-            withAlpha(tickColor, 0));
-    }
-
-    constexpr size_t AnimatedArcCount = 3;
-    constexpr size_t AnimatedArcSpanSegments = 7;
-    const float animatedPhase = view.m_elapsedTime * 0.65f;
-
-    for (size_t arcIndex = 0; arcIndex < AnimatedArcCount; ++arcIndex)
-    {
-        const float arcCenterAngle = animatedPhase + 2.0f * Pi * static_cast<float>(arcIndex) / static_cast<float>(AnimatedArcCount);
-        const int centerSegment = static_cast<int>(std::floor(
-            arcCenterAngle / (2.0f * Pi) * static_cast<float>(RingSegments)));
-
-        for (size_t localSegment = 0; localSegment < AnimatedArcSpanSegments; ++localSegment)
-        {
-            const int segmentIndex = (centerSegment + static_cast<int>(localSegment)) % static_cast<int>(RingSegments);
-            const int nextSegmentIndex = (segmentIndex + 1) % static_cast<int>(RingSegments);
-            const float age = static_cast<float>(localSegment) / static_cast<float>(AnimatedArcSpanSegments);
-            const float fade = 1.0f - smoothstep(0.0f, 1.0f, age);
-            const uint8_t alpha = static_cast<uint8_t>(std::lround(220.0f * fade));
-            const uint32_t arcInnerColor = withAlpha(arcColor, alpha);
-            const uint32_t arcOuterColor = withAlpha(arcColor, static_cast<uint8_t>(std::lround(64.0f * fade)));
-            const float angle0 = 2.0f * Pi * static_cast<float>(segmentIndex) / static_cast<float>(RingSegments);
-            const float angle1 = 2.0f * Pi * static_cast<float>(nextSegmentIndex) / static_cast<float>(RingSegments);
-
-            appendBandSegment(
-                samplePreviewPoint(angle0, previewRadius - animatedArcHalfWidth),
-                samplePreviewPoint(angle0, previewRadius + animatedArcHalfWidth),
-                samplePreviewPoint(angle1, previewRadius - animatedArcHalfWidth),
-                samplePreviewPoint(angle1, previewRadius + animatedArcHalfWidth),
-                arcInnerColor,
-                arcOuterColor,
-                arcInnerColor,
-                arcOuterColor);
-        }
-    }
-
-    if (vertices.empty())
-    {
-        return;
-    }
-
-    if (bgfx::getAvailTransientVertexBuffer(
-            static_cast<uint32_t>(vertices.size()),
-            OutdoorGameView::TerrainVertex::ms_layout) < vertices.size())
-    {
-        return;
-    }
-
-    bgfx::TransientVertexBuffer transientVertexBuffer = {};
-    bgfx::allocTransientVertexBuffer(
-        &transientVertexBuffer,
-        static_cast<uint32_t>(vertices.size()),
-        OutdoorGameView::TerrainVertex::ms_layout
-    );
-    std::memcpy(
-        transientVertexBuffer.data,
-        vertices.data(),
-        static_cast<size_t>(vertices.size() * sizeof(OutdoorGameView::TerrainVertex))
-    );
-
-    float modelMatrix[16] = {};
-    bx::mtxIdentity(modelMatrix);
-    bgfx::setTransform(modelMatrix);
-    bgfx::setVertexBuffer(0, &transientVertexBuffer, 0, static_cast<uint32_t>(vertices.size()));
-    bgfx::setState(
-        BGFX_STATE_WRITE_RGB
-        | BGFX_STATE_WRITE_A
-        | BGFX_STATE_DEPTH_TEST_LEQUAL
-        | BGFX_STATE_BLEND_ALPHA | BGFX_STATE_MSAA
-    );
-    bgfx::submit(viewId, view.m_programHandle);
+            const float terrainZ = view.m_pOutdoorMapData != nullptr
+                ? sampleOutdoorRenderedTerrainHeight(*view.m_pOutdoorMapData, x, y) : searchZ;
+            return std::max(terrainZ,
+                view.m_pOutdoorWorldRuntime->sampleSupportFloorHeight(x, y, searchZ + 1024.0f, 2048.0f, 24.0f));
+        },
+        false);
 }
 
 void OutdoorRenderer::renderOutdoorGameplayOverlay(

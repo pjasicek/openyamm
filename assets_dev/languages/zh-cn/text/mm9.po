@@ -38585,11 +38585,6 @@ msgstr ""
 msgid "Prisoner arrives"
 msgstr ""
 
-# imported from packs (base v1.21)
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:817
-msgid "Chadwick"
-msgstr "查德威克"
-
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:420 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:819
 msgid "Chadwick Boorsley"
@@ -40316,11 +40311,6 @@ msgstr "进攻"
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:360
 msgid "Defense"
 msgstr "防御"
-
-# imported from packs (base v1.21)
-#: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:361
-msgid "Intelligence"
-msgstr "智力"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:362

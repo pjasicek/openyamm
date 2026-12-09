@@ -44,13 +44,14 @@ struct ArmageddonState
 };
 
 // Starts the spell for the caster. False with the failure text when one is active, there is no such caster or the
-// caster has no casts left today; a start counts one of them.
+// caster has no casts left today (the world's gameMinutes: refreshDailySpellCasts); a start counts one of them.
 bool startArmageddon(
     ArmageddonState &state,
     Party *pParty,
     size_t casterMemberIndex,
     uint32_t skillLevel,
     SkillMastery skillMastery,
+    float gameMinutes,
     std::string &failureText);
 
 struct ArmageddonStep

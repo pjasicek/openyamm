@@ -41,12 +41,13 @@ const KeyList AssertKeys = {
     "map_transition_canceled",
     "chest_opened", "actor_dialog_started", "pressure_plate_triggered", "dialogue_canceled", "dialog",
     "input_prompt", "new_game_party_member", "new_game_party_skill", "qbit_set", "qbit_clear", "ruleset",
-    "mechanism", "gold", "food", "game_hour", "music_track", "charges", "dimension_door", "combat_log", "journal_map_note",
+    "mechanism", "gold", "food", "game_hour", "shown_hour", "music_track", "charges", "dimension_door", "combat_log",
+    "journal_map_note",
     "quick_item_ring", "quick_item_popup", "implants_shown", "water", "ai_trace", "autonote", "teacher_ledger", "sprite_hidden",
     "sprite_shown",
     "chest_view", "decoration_clip", "party_position", "turn_based", "member_points", "light", "scripted_fog",
     "land_shade",
-    "recovering_members", "recovery_progress",
+    "recovering_members", "recovery_progress", "sound_played",
     // recorded:
     "scene_kind", "new_game_starting", "new_game_started", "state_dump_party", "state_dump_party_member",
     "state_dump_party_skill", "follower_hired", "follower_left", "gold_received", "starting_items"};
@@ -69,6 +70,7 @@ const std::vector<NestedKeys> AssertBlockKeys = {
     {"turn_based", {"active", "stage", "front_member", "actor_index", "actor_queued", "actor_effect", "effect_min",
         "effect_max", "report"}},
     {"member_points", {"member_index", "spell_points_min", "spell_points_max", "health_min", "health_max"}},
+    {"sound_played", {"sound_id", "min", "max"}},
     {"recovery_progress", {"member_index", "min", "max"}},
     {"condition", {"name", "present", "member_index"}},
     {"charges", {"started", "hits", "misses", "frenzies", "min_started", "min_hits", "min_misses", "min_frenzies",
@@ -90,8 +92,8 @@ const std::vector<NestedKeys> AssertBlockKeys = {
         "foot_z_min", "foot_z_max"}},
     {"actor_visible", {"actor_index", "map", "name", "monster_id", "current_hp", "max_hp", "dead", "hidden",
         "hostile_to_party", "report_state", "near", "far", "faces", "has_aim_target", "has_detected_party",
-        "combat_targeting_party", "shield_raised", "shield_fraction", "hp", "hp_below", "got_hit", "over_water",
-        "room_matches_place",
+        "combat_targeting_party", "shield_raised", "shield_fraction", "hp", "hp_below", "got_hit", "dying",
+        "over_water", "room_matches_place",
         // recorded:
         "world", "party", "yaw", "pitch", "actor_pos"}},
     {"ai_trace", {"actor_index", "arena_monster", "decision", "event", "target", "detail", "min_count", "max_count",
@@ -205,9 +207,10 @@ const std::vector<StepKeys> &stepKeyTable()
         {ScenarioStepKind::TurnBasedTurns, {"count", "max_seconds", "game_speed"}},
         {ScenarioStepKind::RightClickPortrait, {"item_id", "carrier_index", "member_index", "inventory", "release",
             "expect"}},
+        {ScenarioStepKind::LeftClickPortrait, {"member_index", "actor_index", "left_action", "double_click"}},
         {ScenarioStepKind::CastSpell, {"member_index", "spell_id", "skill", "mastery", "actor_index", "target_member",
             "target_point", "scroll", "expect", "expect_status", "expect_status_text", "player", "target_player",
-            "telekinesis_chest"}},
+            "telekinesis_chest", "keep_recovery", "keep_cooldown", "ui", "quick_cast"}},
         {ScenarioStepKind::PartyCharge, {"actor_index", "status", "advance_seconds", "min_moved"}},
         {ScenarioStepKind::Craft, {"member_index", "target_item_id", "worn_slot", "material_item_id", "all",
             "choice", "expect"}},
@@ -675,6 +678,12 @@ bool ScenarioYamlLoader::parseStepKind(const std::string &value, ScenarioStepKin
     if (value == "right_click_portrait")
     {
         kind = ScenarioStepKind::RightClickPortrait;
+        return true;
+    }
+
+    if (value == "left_click_portrait")
+    {
+        kind = ScenarioStepKind::LeftClickPortrait;
         return true;
     }
 

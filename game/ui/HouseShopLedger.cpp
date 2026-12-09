@@ -1,5 +1,6 @@
 #include "game/ui/HouseShopLedger.h"
 
+#include "game/party/SpellSchool.h"
 #include "game/tables/ItemTable.h"
 
 #include "engine/Localization.h"
@@ -8,6 +9,7 @@
 #include <array>
 #include <cctype>
 #include <cmath>
+#include <string_view>
 #include <tuple>
 #include <utility>
 
@@ -18,7 +20,35 @@ namespace
 using Rect = GameplayResolvedHudLayoutElement;
 
 constexpr int SpellsPerSchool = 11;
-constexpr int SchoolCount = 9;
+
+// The ten magic schools' tabs by school skill; a spellbook belongs to its spell's school (SpellSchool).
+constexpr std::array<std::pair<std::string_view, HouseShopLedgerCategory>, 10> SchoolCategories = {{
+    {"FireMagic", HouseShopLedgerCategory::FireBooks},
+    {"AirMagic", HouseShopLedgerCategory::AirBooks},
+    {"WaterMagic", HouseShopLedgerCategory::WaterBooks},
+    {"EarthMagic", HouseShopLedgerCategory::EarthBooks},
+    {"SpiritMagic", HouseShopLedgerCategory::SpiritBooks},
+    {"MindMagic", HouseShopLedgerCategory::MindBooks},
+    {"BodyMagic", HouseShopLedgerCategory::BodyBooks},
+    {"LightMagic", HouseShopLedgerCategory::LightBooks},
+    {"DarkMagic", HouseShopLedgerCategory::DarkBooks},
+    {"ArcaneMagic", HouseShopLedgerCategory::ArcaneBooks},
+}};
+
+std::optional<HouseShopLedgerCategory> schoolCategoryOfSpell(int spellId)
+{
+    const std::optional<std::string> skill = spellId > 0 ? resolveMagicSkillName(uint32_t(spellId)) : std::nullopt;
+
+    for (const auto &[skillName, category] : SchoolCategories)
+    {
+        if (skill && *skill == skillName)
+        {
+            return category;
+        }
+    }
+
+    return std::nullopt;
+}
 
 bool contains(const Rect &rect, float x, float y)
 {
@@ -75,6 +105,8 @@ const char *houseShopLedgerCategoryLabel(HouseShopLedgerCategory category)
             return Engine::trNoop("Light").data();
         case HouseShopLedgerCategory::DarkBooks:
             return Engine::trNoop("Dark").data();
+        case HouseShopLedgerCategory::ArcaneBooks:
+            return Engine::trNoop("Arcane").data();
         case HouseShopLedgerCategory::Swords:
             return Engine::trNoop("Swords").data();
         case HouseShopLedgerCategory::Daggers:
@@ -125,19 +157,13 @@ std::optional<int> houseShopLedgerSpellNumber(const ItemDefinition &definition)
         number = number * 10 + (definition.mod1[index] - '0');
     }
 
-    return number >= 1 && number <= SpellsPerSchool * SchoolCount ? std::optional<int>(number) : std::nullopt;
+    return schoolCategoryOfSpell(number) ? std::optional<int>(number) : std::nullopt;
 }
 
 std::optional<HouseShopLedgerCategory> houseShopLedgerSpellSchoolOf(const ItemDefinition &definition)
 {
     const std::optional<int> spell = houseShopLedgerSpellNumber(definition);
-
-    if (!spell)
-    {
-        return std::nullopt;
-    }
-
-    return HouseShopLedgerCategory(int(HouseShopLedgerCategory::FireBooks) + (*spell - 1) / SpellsPerSchool);
+    return spell ? schoolCategoryOfSpell(*spell) : std::nullopt;
 }
 
 std::string houseShopLedgerSpellbookLine(const ItemDefinition &definition)
@@ -149,7 +175,8 @@ std::string houseShopLedgerSpellbookLine(const ItemDefinition &definition)
         return {};
     }
 
-    // MM6-MM8 spells by their place in the school: 1-4 Normal, 5-7 Expert, 8-10 Master, 11 Grandmaster.
+    // MM6-MM8 spells by their place in the school: 1-4 Normal, 5-7 Expert, 8-10 Master, 11 Grandmaster. Every school
+    // range starts one after a multiple of eleven (Arcane at 133), so the place is the id modulo eleven.
     const int place = (*spell - 1) % SpellsPerSchool + 1;
     const char *pMastery = place <= 4 ? "Normal" : place <= 7 ? "Expert" : place <= 10 ? "Master" : "Grandmaster";
     const std::string skill = std::string(houseShopLedgerCategoryLabel(*houseShopLedgerSpellSchoolOf(definition)))
@@ -337,7 +364,7 @@ HouseShopLedgerModel buildHouseShopLedgerModel(
             });
         categoryChips.clear();
 
-        for (int school = int(HouseShopLedgerCategory::FireBooks); school <= int(HouseShopLedgerCategory::DarkBooks);
+        for (int school = int(HouseShopLedgerCategory::FireBooks); school <= int(HouseShopLedgerCategory::ArcaneBooks);
              ++school)
         {
             const HouseShopLedgerCategory category = HouseShopLedgerCategory(school);

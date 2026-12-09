@@ -55,6 +55,8 @@ class MainMenuScreen : public MenuDesignScreen
     struct Setting
     {
         std::string id, section, group, name, description, type, unit, depends;
+        // A range that follows another until it is moved, with a Reset button to follow it again (the HUD groups).
+        std::string follows;
         int minimum = 0, maximum = 100;
         std::vector<std::pair<std::string, std::string>> options;
     };

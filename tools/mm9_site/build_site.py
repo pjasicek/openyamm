@@ -1298,6 +1298,8 @@ def build_teachers(trainers, services, vendors, rude_locations, names) -> list[d
 
 # MM6-MM8 spell schools by spell number (eleven each), and the spellbooks' masteries (mm9_spellbooks.py).
 SCHOOLS = ("Fire", "Air", "Water", "Earth", "Spirit", "Mind", "Body", "Light", "Dark")
+# OpenYAMM's Arcane school (spells 133-143), sold in MM9's Elemental and every-school shops (mm9_spellbooks.py).
+ARCANE_SPELLS = range(133, 144)
 BOOK_MASTERIES = ("Normal", "Expert", "Master", "Grandmaster")
 # The racial lessons' skill rank by mastery, as the MM9 trainers' (skill_trainers.txt RequiredSkillRank).
 MASTERY_RANK = {"Expert": 4, "Master": 7, "Grandmaster": 10}
@@ -1357,7 +1359,7 @@ def build_spellbooks(stock: dict[int, dict]) -> list[dict]:
             "id": to_int(row["Item #"]),
             "name": row["Name"],
             "spell": spell,
-            "school": SCHOOLS[(spell - 1) // 11],
+            "school": "Arcane" if spell in ARCANE_SPELLS else SCHOOLS[(spell - 1) // 11],
             "mastery": mastery if mastery in BOOK_MASTERIES else "",
             "value": to_int(row["Value"]),
             "shops": [],

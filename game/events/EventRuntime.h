@@ -228,6 +228,10 @@ struct EventRuntimeState
         uint32_t transitionTextId = 0;
         uint32_t transitionImageId = 0;
         std::optional<MapNoteSourcePoint> mapNoteSourcePoint;
+        // An event box's heading (evt.AskChoiceWithAnswerSteps' fifth argument, Kore S-4): a title over the panel and
+        // a picture (a texture by name, drawn in the portrait's frame); either may be empty.
+        std::string headingTitle;
+        std::string headingPicture;
     };
 
     struct PendingMovie
@@ -325,6 +329,8 @@ struct EventRuntimeState
         float delaySeconds = 0.0f;
         // Starts right after the line queued just before it (VoiceLineQueue::Line::follows).
         bool follows = false;
+        // Dropped while another line plays or waits (VoiceLineQueue::Line::dropWhenBusy; Kore's reactions).
+        bool dropWhenBusy = false;
     };
 
     // A voice line the queue started (evt.VoiceLinesStarted, for scenarios), at startSeconds on the queue's clock.
@@ -525,6 +531,9 @@ struct EventRuntimeState
         bool loop = false;
         // Past its end the last clip holds its last frame (evt.PlayActorClip(..., "hold")) instead of releasing.
         bool hold = false;
+        // The clip shows while the actor's AI moves it too (evt.PlayActorClip's fourth argument): a moving body
+        // otherwise shows its gait (its walk, run or flight) over a script's clip.
+        bool overMotion = false;
         float clipSeconds = 0.0f;
         std::optional<float> yawRadians;
         float yawFromRadians = 0.0f;
@@ -891,6 +900,9 @@ struct EventRuntimeState
     std::vector<PendingSound> pendingSounds;
     std::vector<PendingVoiceLine> pendingVoiceLines;
     std::vector<StartedVoiceLine> startedVoiceLines;
+    // Whether the voice queue plays or holds a line (evt.VoiceQueueBusy): the screen runtime mirrors it each frame.
+    // Runtime only, never saved.
+    bool voiceQueueBusy = false;
     std::vector<uint32_t> lastAffectedMechanismIds;
     std::optional<std::string> lastActivationResult;
     size_t localOnLoadEventsExecuted = 0;

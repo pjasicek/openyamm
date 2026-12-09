@@ -20,6 +20,7 @@
 #include "game/StringUtils.h"
 #include "game/tables/ItemTable.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
+#include "game/ui/GameplayDialogueRenderer.h"
 #include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/GameplayJournalAuras.h"
 #include "game/ui/GameplayJournalProgress.h"
@@ -4751,35 +4752,12 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                     const float nameOffsetY = resolvedNpcNameTemplate && resolvedPortraitTemplate
                         ? (resolvedNpcNameTemplate->y - resolvedPortraitTemplate->y)
                         : portraitAreaHeight + 2.0f * panelScale;
-                    const std::optional<GameplayScreenRuntime::HudFontHandle> topicFont =
-                        view.findHudFont(pTopicRowLayout->fontName);
-                    const float topicFontScale =
-                        (resolvedTopicRowTemplate ? resolvedTopicRowTemplate->scale : panelScale)
-                        * pTopicRowLayout->textScale;
-                    const float topicLineHeight = topicFont
-                        ? static_cast<float>(topicFont->fontHeight) * topicFontScale
-                        : 20.0f * panelScale;
-                    const float topicWrapWidth = 140.0f
-                        * (resolvedTopicRowTemplate ? resolvedTopicRowTemplate->scale : panelScale);
-                    const float topicTextWidthScaled = std::max(
-                        0.0f,
-                        std::min(
-                            resolvedTopicRowTemplate ? resolvedTopicRowTemplate->width : panelInnerWidth,
-                            topicWrapWidth)
-                            - std::abs(pTopicRowLayout->textPadX * topicFontScale) * 2.0f
-                            - 4.0f * topicFontScale);
-                    const float topicTextWidth =
-                        std::max(0.0f, topicTextWidthScaled / std::max(0.01f, topicFontScale));
-                    const float rowGap = 4.0f * panelScale;
-                    const size_t visibleActionCount = std::min<size_t>(view.activeEventDialog().actions.size(), 5);
+                    const size_t visibleActionCount = eventDialogVisibleActionCount(view.activeEventDialog());
                     float contentY = panelInnerY;
-                    std::vector<float> actionRowHeights;
-                    std::vector<float> actionPressHeights;
 
-                    actionRowHeights.reserve(visibleActionCount);
-                    actionPressHeights.reserve(visibleActionCount);
-
-                    if ((pHostHouseEntry != nullptr || isTransitionDialog) && pEffectiveHouseTitleLayout != nullptr)
+                    if ((pHostHouseEntry != nullptr || isTransitionDialog
+                            || !view.activeEventDialog().houseTitle.empty())
+                        && pEffectiveHouseTitleLayout != nullptr)
                     {
                         const float houseTitleHeight = resolvedHouseTitleTemplate
                             ? resolvedHouseTitleTemplate->height
@@ -4803,37 +4781,18 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                     const float availableHeight =
                         resolvedEventDialog->y + resolvedEventDialog->height - panelPaddingY - contentY;
 
+                    std::vector<std::string> actionLabels;
+                    actionLabels.reserve(visibleActionCount);
+
                     for (size_t actionIndex = 0; actionIndex < visibleActionCount; ++actionIndex)
                     {
-                        const std::string &label = view.activeEventDialog().actions[actionIndex].label;
-                        std::vector<std::string> wrappedLines = topicFont
-                            ? view.wrapHudTextToWidth(*topicFont, label, topicTextWidth)
-                            : std::vector<std::string>{label};
-
-                        if (wrappedLines.empty())
-                        {
-                            wrappedLines.push_back(label);
-                        }
-
-                        const float minimumRowHeight = resolvedTopicRowTemplate
-                            ? resolvedTopicRowTemplate->height
-                            : pTopicRowLayout->height * panelScale;
-                        const float wrappedRowHeight = static_cast<float>(wrappedLines.size()) * topicLineHeight;
-                        actionRowHeights.push_back(std::max(minimumRowHeight, wrappedRowHeight));
-                        actionPressHeights.push_back(std::max(topicLineHeight, wrappedRowHeight));
+                        actionLabels.push_back(view.activeEventDialog().actions[actionIndex].label);
                     }
 
-                    float totalHeight = 0.0f;
-
-                    for (size_t actionIndex = 0; actionIndex < actionRowHeights.size(); ++actionIndex)
-                    {
-                        totalHeight += actionRowHeights[actionIndex];
-
-                        if (actionIndex + 1 < actionRowHeights.size())
-                        {
-                            totalHeight += rowGap;
-                        }
-                    }
+                    const GameplayDialogueRenderer::EventTopicRows topicRows =
+                        GameplayDialogueRenderer::layoutEventTopicRows(
+                            view, screenWidth, screenHeight, panelScale, panelInnerWidth, actionLabels, availableHeight);
+                    const float totalHeight = topicRows.totalHeight;
 
                     const float topicListCenterOffsetY = 8.0f * panelScale;
                     float rowY = contentY + std::max(0.0f, (availableHeight - totalHeight) * 0.5f)
@@ -4845,11 +4804,11 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                         const float rowWidth = resolvedTopicRowTemplate
                             ? resolvedTopicRowTemplate->width
                             : panelInnerWidth;
-                        const float rowHeight = actionRowHeights[actionIndex];
+                        const float rowHeight = topicRows.rowHeights[actionIndex];
                         const float pressAreaInsetY = 2.0f * panelScale;
                         const float pressAreaHeight = std::min(
                             rowHeight,
-                            actionPressHeights[actionIndex] + pressAreaInsetY * 2.0f);
+                            std::max(topicRows.lineHeight, topicRows.textHeights[actionIndex]) + pressAreaInsetY * 2.0f);
                         const float pressAreaY = rowY + (rowHeight - pressAreaHeight) * 0.5f;
 
                         if (listGamepadTargets)
@@ -4865,7 +4824,7 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                             return {GameplayDialoguePointerTargetType::Action, actionIndex};
                         }
 
-                        rowY += rowHeight + rowGap;
+                        rowY += rowHeight + topicRows.rowGap;
                     }
                 }
             }

@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstring>
 #include <iostream>
 
@@ -51,6 +52,35 @@ bool CinematicGrading::initialize()
     return bgfx::isValid(m_program) && bgfx::isValid(m_sceneSampler) && bgfx::isValid(m_params)
         && bgfx::isValid(m_gradeBloomSampler)
         && bgfx::isValid(m_gradeBloom) && bgfx::isValid(m_noBloom);
+}
+
+bool CinematicGrading::initializeTimeStop()
+{
+    if (bgfx::isValid(m_timeStopProgram))
+    {
+        return true;
+    }
+    if (m_timeStopFailed)
+    {
+        return false;
+    }
+    m_timeStopProgram = loadRuntimeProgram("vs_cinematic_grading", "fs_cinematic_grading_time_stop");
+    m_timeStopShardProgram = loadRuntimeProgram("vs_time_stop_shard", "fs_time_stop_shard");
+    m_timeStopUniform = bgfx::createUniform("u_timeStop", bgfx::UniformType::Vec4, 6);
+    m_timeStopSigilSampler = bgfx::createUniform("s_timeStopSigil", bgfx::UniformType::Sampler);
+    m_timeStopShatterLayout.begin()
+        .add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
+        .add(bgfx::Attrib::TexCoord1, 4, bgfx::AttribType::Float)
+        .add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Uint8, true)
+        .end();
+    if (!bgfx::isValid(m_timeStopProgram) || !bgfx::isValid(m_timeStopShardProgram)
+        || !bgfx::isValid(m_timeStopUniform) || !bgfx::isValid(m_timeStopSigilSampler))
+    {
+        std::cerr << "Time Stop's screen is unavailable: its shaders could not be loaded.\n";
+        m_timeStopFailed = true;
+        return false;
+    }
+    return true;
 }
 
 bool CinematicGrading::initializeAmbientOcclusion()
@@ -316,6 +346,9 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
     int sharpening, int antialiasing, bool bloom, int bloomStrength, bool reflections)
 {
     const bool grading = enabled && strength > 0;
+    // Time Stop's screen needs the world in a target it can read, whatever the settings.
+    const bool timeStop = m_timeStop.active && bgfx::getRendererType() != bgfx::RendererType::Noop
+        && initializeTimeStop();
     const bool sharpen = sharpening > 0;
     bool ao = ambientOcclusion && aoStrength > 0;
     bool reflect = reflections;
@@ -333,10 +366,11 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
     m_glowDrawn = false;
     m_reflectionActive = false;
     m_reflectionPrepared = false;
-    if ((!grading && !sharpen && !ao && !glow && !reflect && samples == 0) || width <= 0 || height <= 0 || m_failed
+    const bool nothing = !grading && !sharpen && !ao && !glow && !reflect && samples == 0 && !timeStop;
+    if (nothing || width <= 0 || height <= 0 || m_failed
         || bgfx::getRendererType() == bgfx::RendererType::Noop)
     {
-        if (!grading && !sharpen && !ao && !glow && !reflect && samples == 0 && bgfx::isValid(m_frameBuffer))
+        if (nothing && bgfx::isValid(m_frameBuffer))
         {
             destroyTargets();
         }
@@ -392,7 +426,7 @@ bool CinematicGrading::begin(int width, int height, bool enabled, int strength, 
             m_msaaUnsupportedLogged = true;
         }
     }
-    if (!ao && !grading && !sharpen && !glow && !reflect && samples == 0)
+    if (!ao && !grading && !sharpen && !glow && !reflect && samples == 0 && !timeStop)
     {
         destroyTargets();
         return false;
@@ -645,10 +679,31 @@ void CinematicGrading::submit(bgfx::FrameBufferHandle target)
         submitBloom();
     }
     const bool filtered = m_strength > 0.0f || m_sharpening > 0.0f || bloom;
-    bgfx::setViewName(GradingView, filtered ? "Cinematic grading" : "World presentation");
+    const bool timeStop = m_timeStop.active && bgfx::isValid(m_timeStopProgram);
+    bgfx::setViewName(GradingView,
+        timeStop ? "Time Stop screen" : filtered ? "Cinematic grading" : "World presentation");
     bgfx::setViewFrameBuffer(GradingView, target);
     bgfx::setViewRect(GradingView, 0, 0, m_width, m_height);
     bgfx::setViewClear(GradingView, BGFX_CLEAR_NONE);
+    // The shatter's shards and cracks draw over the screen pass, in order.
+    bgfx::setViewMode(GradingView, bgfx::ViewMode::Sequential);
+    if (timeStop)
+    {
+        const TimeStopScreenState &stop = m_timeStop;
+        const float values[24] = {
+            stop.waveCentre[0], stop.waveCentre[1], stop.aspect, bgfx::getCaps()->originBottomLeft ? 1.0f : 0.0f,
+            stop.waveRadius, 0.14f, stop.waveStrength, stop.drain,
+            stop.impact[0], stop.impact[1], stop.returnRadius, stop.returnStrength,
+            stop.pull, stop.chroma, stop.flash, stop.vignette,
+            stop.sigilAlpha, stop.sigilRadius, std::cos(stop.sigilAngle), std::sin(stop.sigilAngle),
+            stop.glow, 0.0f, 0.0f, 0.0f,
+        };
+        std::copy(std::begin(values), std::end(values), m_timeStopValues);
+        bgfx::setUniform(m_timeStopUniform, m_timeStopValues, 6);
+        const bgfx::TextureHandle sigil = {stop.sigilTexture};
+        bgfx::setTexture(3, m_timeStopSigilSampler, bgfx::isValid(sigil) ? sigil : m_noBloom,
+            BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP);
+    }
     const float params[4] = {m_strength, 0.0f, 0.0f, m_sharpening};
     bgfx::setUniform(m_params, params);
     bgfx::setTexture(0, m_sceneSampler, bgfx::getTexture(m_frameBuffer));
@@ -657,11 +712,47 @@ void CinematicGrading::submit(bgfx::FrameBufferHandle target)
     bgfx::setTexture(2, m_gradeBloomSampler, bloom ? bgfx::getTexture(m_bloomFrameBuffers[0]) : m_noBloom);
     bgfx::setVertexBuffer(0, &m_vertices);
     bgfx::setState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A);
-    bgfx::submit(GradingView, m_program);
+    bgfx::submit(GradingView, timeStop ? m_timeStopProgram : m_program);
+    if (timeStop && m_timeStop.shattering)
+    {
+        submitTimeStopShatter();
+    }
     if (m_reflectionActive && m_reflectionPrepared)
     {
         submitReflectionHistory();
     }
+}
+
+void CinematicGrading::submitTimeStopShatter()
+{
+    static_assert(sizeof(TimeStopShatterVertex) == 32, "TimeStopShatterVertex must match its vertex layout");
+    if (m_timeStopFracture.seed != m_timeStop.fractureSeed || m_timeStopFracture.aspect != m_timeStop.aspect
+        || m_timeStopFracture.shards.empty())
+    {
+        m_timeStopFracture = buildTimeStopFracture(m_timeStop.fractureSeed, m_timeStop.aspect);
+    }
+    m_timeStopShards.clear();
+    m_timeStopCracks.clear();
+    appendTimeStopShatterVertices(m_timeStopFracture, m_timeStop.crackProgress, m_timeStop.breakSeconds,
+        bgfx::getCaps()->originBottomLeft, m_timeStopShards, m_timeStopCracks);
+    const auto draw = [this](const std::vector<TimeStopShatterVertex> &vertices, uint64_t blend)
+    {
+        const uint32_t count = uint32_t(vertices.size());
+        if (count == 0 || bgfx::getAvailTransientVertexBuffer(count, m_timeStopShatterLayout) < count)
+        {
+            return;
+        }
+        bgfx::TransientVertexBuffer buffer = {};
+        bgfx::allocTransientVertexBuffer(&buffer, count, m_timeStopShatterLayout);
+        std::memcpy(buffer.data, vertices.data(), size_t(count) * sizeof(TimeStopShatterVertex));
+        bgfx::setTexture(0, m_sceneSampler, bgfx::getTexture(m_frameBuffer));
+        bgfx::setUniform(m_timeStopUniform, m_timeStopValues, 6);
+        bgfx::setVertexBuffer(0, &buffer);
+        bgfx::setState(BGFX_STATE_WRITE_RGB | blend);
+        bgfx::submit(GradingView, m_timeStopShardProgram);
+    };
+    draw(m_timeStopShards, BGFX_STATE_BLEND_ALPHA);
+    draw(m_timeStopCracks, BGFX_STATE_BLEND_ADD);
 }
 
 void CinematicGrading::setOutputFrameBuffer(bgfx::FrameBufferHandle target)
@@ -681,6 +772,24 @@ void CinematicGrading::shutdown()
 {
     resetViews();
     destroyTargets();
+    for (bgfx::ProgramHandle *pHandle : {&m_timeStopProgram, &m_timeStopShardProgram})
+    {
+        if (bgfx::isValid(*pHandle))
+        {
+            bgfx::destroy(*pHandle);
+        }
+        *pHandle = BGFX_INVALID_HANDLE;
+    }
+    for (bgfx::UniformHandle *pHandle : {&m_timeStopUniform, &m_timeStopSigilSampler})
+    {
+        if (bgfx::isValid(*pHandle))
+        {
+            bgfx::destroy(*pHandle);
+        }
+        *pHandle = BGFX_INVALID_HANDLE;
+    }
+    m_timeStopFracture = {};
+    m_timeStopFailed = false;
     for (bgfx::ProgramHandle handle : {m_aoDepthProgram, m_aoProgram, m_aoBlurProgram, m_aoCompositeProgram,
              m_aoDepthMsaaProgram, m_aoCompositeMsaaProgram, m_bloomDownsampleProgram, m_bloomBlurProgram,
              m_reflectionColorProgram, m_reflectionPositionProgram, m_reflectionPositionMsaaProgram})

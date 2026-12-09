@@ -24,6 +24,11 @@ void VoiceLineQueue::push(const Line &line)
         return;
     }
 
+    if (line.dropWhenBusy && busy())
+    {
+        return;
+    }
+
     for (const Entry &entry : m_queue)
     {
         if (sameLine(entry.line, line))
@@ -86,6 +91,11 @@ void VoiceLineQueue::update(float deltaSeconds, bool hold, const std::string &ma
 bool VoiceLineQueue::playing() const
 {
     return m_clock < m_busyUntil;
+}
+
+bool VoiceLineQueue::busy() const
+{
+    return playing() || !m_queue.empty();
 }
 
 size_t VoiceLineQueue::queuedCount() const

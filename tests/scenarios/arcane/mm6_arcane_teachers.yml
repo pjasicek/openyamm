@@ -1,0 +1,73 @@
+# Arcane phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md): Enroth's Arcane teachers. Mirela Hastwind, the second
+# resident of the New Sorpigal house of the Expert Fire teacher (house 1228, door event 50 of oute3), teaches Expert
+# Arcane Magic and names the Master; Ezra Hallowmere in Silver Cove (house 1613, outd1 event 700 of the overlay
+# outd1_arcane) teaches Master and Grand Master. An Archmage with rank 10 goes through all three.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/arcane/mm6_arcane_teachers.yml --scenario-no-color
+id: arcane.mm6_arcane_teachers
+title: "Arcane teachers, Enroth: Expert in New Sorpigal, Master and Grand Master in Silver Cove"
+world: mm6
+mode: faithful
+tags: [arcane, teachers, houses]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 20000
+        food: 10
+        members:
+          - name: Odo
+            class: ArchMage
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 10, mastery: 1}
+            spells: []
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  # House 1228's door (event 50): two residents, Isao Magistrus and Mirela Hastwind.
+  - execute_event: {id: 50}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, action_label_present: "Mirela Hastwind"}}
+  - select_topic: {match_label: "Mirela Hastwind"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, action_label_present: "Arcane Magic Expertise"}}
+  # The hint names the Master teacher.
+  - select_topic: {match_label: "Ezra Hallowmere"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, text_contains: "seek out Ezra Hallowmere in Silver Cove"}}
+  - select_topic: {match_label: "Arcane Magic Expertise"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, text_contains: "the force beneath every element"}}
+  - select_topic: {match_label: "Become Expert in Arcane Magic for 2000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 10 Expert"}
+  - assert: {gold: 18000}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  # Silver Cove, house 1613's door (event 700 of outd1_arcane): Ezra alone, the Master and the Grand Master topic.
+  # The door is used as a player does: from the street south of it, looking north at it (it had no event before).
+  - load_map: {map: outd1.odm}
+  - advance_runtime: {seconds: 0.5}
+  - set_pose: {map: outd1.odm, x: 10476, y: -11100, z: 178, yaw: 1.5708, pitch_degrees: -5}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "assert(hover() == 'House', 'Ezra\\'s door: [' .. hover() .. ']')"}
+  - press_action: {action: use}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, action_label_present: "Master of the Arcane"}}
+  - assert: {dialog: {active: true, action_label_present: "Grand Master of the Arcane"}}
+  - select_topic: {match_label: "Master of the Arcane"}
+  - advance_runtime: {seconds: 0.3}
+  - select_topic: {match_label: "Become Master in Arcane Magic for 5000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 10 Master"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - select_topic: {match_label: "Grand Master of the Arcane"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, text_contains: "reached the root of arcane magic"}}
+  - advance_runtime: {seconds: 0.3}
+  - select_topic: {match_label: "Become Grandmaster in Arcane Magic for 8000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 10 Grandmaster"}
+  - assert: {gold: 5000}

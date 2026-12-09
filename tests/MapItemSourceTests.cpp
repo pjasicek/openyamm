@@ -435,3 +435,35 @@ TEST_CASE("MM9 loot-container presentation resolves through the shared chest tab
     CHECK(std::filesystem::exists(iconRoot / "mm9_chest.png"));
     CHECK(std::filesystem::exists(iconRoot / "mm9_treasure_bag.png"));
 }
+
+TEST_CASE("a chest that says refill: false keeps its record, flag and opened items through a refill (Kore)")
+{
+    const YAML::Node sourceNode = YAML::Load(R"(
+loot_containers:
+  - {source_id: kore:test:canister, source_object_index: 3, source_name: Canister, position: {x: 0, y: 0, z: 0},
+     container_id: 3, kind: chest, presentation: wooden chest, random_treasure_level: 1, treasure_type: 0, gold: 0,
+     gold_only: false, random: false, ai_drop: false, trap_level: 0, should_repopulate: true, fixed_items: [],
+     remove_when_empty: false, refill: false}
+  - {source_id: kore:test:chest, source_object_index: 1, source_name: Chest, position: {x: 0, y: 0, z: 0},
+     container_id: 1, kind: chest, presentation: wooden chest, random_treasure_level: 1, treasure_type: 0, gold: 0,
+     gold_only: false, random: true, ai_drop: false, trap_level: 0, should_repopulate: true, fixed_items: [],
+     remove_when_empty: false}
+)");
+    OpenYAMM::Game::MapItemSourceData data;
+    std::string error;
+    REQUIRE_MESSAGE(OpenYAMM::Game::parseMapItemSourceData(sourceNode, data, error), error);
+    REQUIRE(data.lootContainers.size() == 2);
+    CHECK_FALSE(data.lootContainers[0].refill);
+    CHECK(data.lootContainers[1].refill);
+    const std::vector<uint32_t> kept = data.containersKeptThroughRefill();
+    REQUIRE(kept == std::vector<uint32_t>{3});
+
+    // The saved map's chests (3 emptied, 1 opened) over the refilled ones: only 3 keeps its state.
+    std::vector<int> saved = {10, 11, 12, 13};
+    std::vector<int> refilled = {20, 21};
+    OpenYAMM::Game::keepChestEntriesThroughRefill(kept, saved, refilled);
+    CHECK(refilled == std::vector<int>{20, 21, 0, 13});
+    std::vector<int> none = {20, 21, 22, 23};
+    OpenYAMM::Game::keepChestEntriesThroughRefill({}, saved, none);
+    CHECK(none == std::vector<int>{20, 21, 22, 23});
+}

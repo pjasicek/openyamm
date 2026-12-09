@@ -130,3 +130,59 @@ Random Item Generation By Treasure Level 1 - 6
 12627	xeen_item_12627	0	0	5	11	5	0	Frostbound Chainmail
 12628	xeen_item_12628	0	2	3	2	0	0	Frostbound Helmet
 12629	xeen_item_12629	0	2	3	2	1	0	Frostbound Boots
+12630	xeen_item_12630	0	0	5	11	5	0	Nightwatch Chainmail
+12631	xeen_item_12631	0	2	3	2	0	0	Nightwatch Hat
+12632	xeen_item_12632	0	2	3	2	1	0	Nightwatch Boots
+12633	xeen_item_12633	0	0	0	0	9	13	Amberbark Leather Armor
+12634	xeen_item_12634	0	2	3	2	0	0	Amberbark Helmet
+12635	xeen_item_12635	0	2	3	2	1	0	Amberbark Boots
+12636	xeen_item_12636	0	0	0	5	11	5	Darkstone Sentinel Chainmail
+12637	xeen_item_12637	0	2	3	2	0	0	Darkstone Sentinel Helmet
+12638	xeen_item_12638	0	0	1	2	3	0	Darkstone Sentinel Boots
+12639	xeen_item_12639	0	0	1	4	13	6	Veteran's Plate
+12640	xeen_item_12640	0	2	3	2	0	0	Veteran's Helmet
+12641	xeen_item_12641	0	0	1	2	3	0	Veteran's Boots
+12642	xeen_item_12642	0	0	0	0	4	12	Prismatic Quartzmail
+12643	xeen_item_12643	0	0	2	3	2	0	Prismatic Helmet
+12644	xeen_item_12644	0	0	1	2	3	0	Prismatic Boots
+12700	xeen_item_12700	2	6	6	4	2	0	Leatherbound Gloves
+12701	xeen_item_12701	2	6	6	4	2	0	Bronze Gauntlets
+12702	xeen_item_12702	0	3	5	7	5	0	Coralweave Gauntlets
+12703	xeen_item_12703	0	0	2	4	6	7	Runic Gauntlets
+12704	xeen_item_12704	0	0	2	4	6	7	Obsidian Gauntlets
+12710	xeen_item_12710	6	6	3	0	0	0	Traveler's Buckler
+12711	xeen_item_12711	6	6	3	0	0	0	Sandstrider Shield
+12712	xeen_item_12712	6	6	3	0	0	0	Fairywood Guard
+12713	xeen_item_12713	0	1	4	2	0	0	Skyhunter Buckler
+12714	xeen_item_12714	0	1	4	2	0	0	Obsidian Disc
+12720	xeen_item_12720	4	5	3	0	0	0	Watchman's Shield
+12721	xeen_item_12721	4	5	3	0	0	0	River Ward Shield
+12722	xeen_item_12722	0	0	4	2	0	0	Dwarven Bastion
+12723	xeen_item_12723	0	0	4	2	0	0	Kalindran Tower Shield
+12724	xeen_item_12724	0	0	4	4	4	1	Dragonguard Aegis
+12730	xeen_item_12730	2	5	8	5	3	0	Wayfarer's Cape
+12731	xeen_item_12731	2	5	8	5	3	0	Sandstrider's Wrap
+12732	xeen_item_12732	0	2	5	10	5	0	Ferryman's Cape
+12733	xeen_item_12733	0	0	2	4	6	7	Fairywood Veil
+12734	xeen_item_12734	0	0	2	4	6	7	Frostbound Mantle
+12735	xeen_item_12735	0	0	2	4	6	7	Ashen Mantle
+12740	xeen_item_12740	0	4	4	3	2	0	Wanderer's Belt
+12741	xeen_item_12741	0	4	4	3	2	0	Scout's Belt
+12742	xeen_item_12742	0	0	3	4	3	0	Ironbound Girdle
+12743	xeen_item_12743	0	0	2	3	5	6	Runekeeper's Sash
+12750	xeen_item_12750	7	10	6	4	0	0	Vertigo Copper Band
+12751	xeen_item_12751	7	10	6	4	0	0	Rivercity Pearl Ring
+12752	xeen_item_12752	0	0	5	8	8	0	Sandcaster Jeweled Ring
+12753	xeen_item_12753	0	0	5	8	8	0	Kalindran Royal Signet
+12760	xeen_item_12760	0	5	5	4	2	0	Shangri-La Charm
+12761	xeen_item_12761	0	5	5	4	2	0	Fairywood Pendant
+12762	xeen_item_12762	0	1	4	4	4	0	Necropolis Onyx Amulet
+12763	xeen_item_12763	0	0	0	0	0	3	Pyramid Sun Medallion
+12770	xeen_item_12770	3	6	3	0	0	0	Wakazashi
+12771	xeen_item_12771	0	7	6	3	0	0	Honed Wakazashi
+12772	xeen_item_12772	0	0	5	7	3	0	Veteran Wakazashi
+12773	xeen_item_12773	0	0	5	7	3	0	Master Wakazashi
+12780	xeen_item_12780	8	2	0	0	0	0	Nunchakas
+12781	xeen_item_12781	0	6	6	3	0	0	Reinforced Nunchakas
+12782	xeen_item_12782	0	0	5	7	4	0	War Nunchakas
+12783	xeen_item_12783	0	0	5	7	4	0	Master Nunchakas

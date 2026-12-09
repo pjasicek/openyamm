@@ -1,0 +1,14 @@
+output_dir: ../captures/calibrate_d05
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - console: loc
+  - capture: empty
+  - console: effect spawn openyamm:fx/impact/arcane_cage 1064 -1920 0
+  - wait: 1.5
+  - capture: cage
+  - console: effect clear
+  - console: effect spawn openyamm:fx/projectile/arcane_rune_armed 1264 -1920 0
+  - wait: 1.0
+  - capture: rune

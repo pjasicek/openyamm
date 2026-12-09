@@ -1,0 +1,10 @@
+A short magical charge-up: a quickly rising shimmering hum with soft crackles of energy and a glassy sparkle, building fast and ending abruptly. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 60
+loudness_db: -10

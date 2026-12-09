@@ -241,6 +241,16 @@ struct MissileBlastModifier
     float attack2Radius = 0.0f;
 };
 
+// missile_spawn (an OpenYAMM addition for Kore's Sowers): where its first or second attack's missile strikes (an
+// actor, the party, a wall, the floor) a monster of that id comes into the world, of the shooter's hostility and
+// group, while fewer than maxAlive of those it brought stand.
+struct MissileSpawnModifier
+{
+    int16_t attack1MonsterId = 0;
+    int16_t attack2MonsterId = 0;
+    int maxAlive = 4;
+};
+
 // reposition (an OpenYAMM addition, devdocs/MONSTER_MODIFIERS.md): a monster that holds its place to shoot or cast
 // (today an MM9 ranged holder) moves to see its target again and steps back from a rush. With its target unseen for
 // lostSightSeconds it asks the world for a spot within leashRadius of its post, from which it sees the target: up to
@@ -285,6 +295,7 @@ struct MonsterModifierSet
     std::optional<SkirmisherModifier> skirmisher;
     std::optional<SpellConditionsModifier> spellConditions;
     std::optional<MissileBlastModifier> missileBlast;
+    std::optional<MissileSpawnModifier> missileSpawn;
     std::optional<RepositionModifier> reposition;
     // wander: how far from its place it wanders, over its row's movement type.
     std::optional<float> wanderRadius;

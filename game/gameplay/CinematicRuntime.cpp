@@ -134,6 +134,7 @@ void applyActorPresentation(const EventRuntimeState *pEvents, size_t actorIndex,
         state.scriptedClipEnd = presentation.hold ? GameplayRuntimeActorState::ScriptedClipEnd::Hold
             : presentation.loop ? GameplayRuntimeActorState::ScriptedClipEnd::Loop
             : GameplayRuntimeActorState::ScriptedClipEnd::Release;
+        state.scriptedClipOverMotion = presentation.overMotion;
     }
 
     if (presentation.yawRadians)

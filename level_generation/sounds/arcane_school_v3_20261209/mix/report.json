@@ -1,0 +1,314 @@
+{
+ "arcane_arrow_cast": {
+  "boost_db": 4.0,
+  "clip_db": 4.0,
+  "knee_share": 0.0866,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.5,
+  "takes": [
+   "ar3_cast_whip/v2.wav",
+   "ar3_cast_zwip/v1.wav"
+  ],
+  "seconds": 0.42,
+  "recipe": "arrow_cast"
+ },
+ "arcane_arrow_cast__snap": {
+  "boost_db": 4.1,
+  "clip_db": 4.1,
+  "knee_share": 0.0529,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.5,
+  "takes": [
+   "ar3_cast_snap/v2.wav",
+   "ar3_cast_zwip/v1.wav"
+  ],
+  "seconds": 0.55,
+  "recipe": "arrow_cast"
+ },
+ "arcane_arrow_cast__zwip": {
+  "boost_db": 4.7,
+  "clip_db": 4.7,
+  "knee_share": 0.0678,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.5,
+  "takes": [
+   "ar3_cast_zwip/v1.wav",
+   "ar3_cast_fwip/v1.wav"
+  ],
+  "seconds": 0.524,
+  "recipe": "arrow_cast"
+ },
+ "arcane_arrow_impact": {
+  "boost_db": 12.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0748,
+  "limited_db": 4.0,
+  "lufs_max_m": -8.8,
+  "takes": [
+   "ar3_hit_thump/v2.wav",
+   "ar3_hit_thump/v1.wav"
+  ],
+  "seconds": 0.45,
+  "recipe": "arrow_impact"
+ },
+ "arcane_arrow_impact__pop": {
+  "boost_db": 12.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0552,
+  "limited_db": 4.0,
+  "lufs_max_m": -9.5,
+  "takes": [
+   "ar3_hit_pop/v1.wav",
+   "am3_hit_sizzle/v2.wav"
+  ],
+  "seconds": 0.45,
+  "recipe": "arrow_impact"
+ },
+ "arcane_arrow_impact__whump": {
+  "boost_db": 12.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0715,
+  "limited_db": 4.0,
+  "lufs_max_m": -9.0,
+  "takes": [
+   "ar3_hit_whump/v1.wav",
+   "ar3_hit_thump/v1.wav"
+  ],
+  "seconds": 0.45,
+  "recipe": "arrow_impact"
+ },
+ "arcane_missiles_charge": {
+  "boost_db": 0.7,
+  "clip_db": 0.7,
+  "knee_share": 0.0115,
+  "limited_db": 0.0,
+  "lufs_max_m": -9.5,
+  "takes": [
+   "am3_charge_whine/v1.wav"
+  ],
+  "seconds": 0.95,
+  "recipe": "missiles_charge"
+ },
+ "arcane_missiles_charge__swell": {
+  "boost_db": 1.7,
+  "clip_db": 1.7,
+  "knee_share": 0.0139,
+  "limited_db": 0.0,
+  "lufs_max_m": -9.5,
+  "takes": [
+   "am3_charge_swell/v2.wav"
+  ],
+  "seconds": 0.95,
+  "recipe": "missiles_charge"
+ },
+ "arcane_missiles_charge__warble": {
+  "boost_db": 2.2,
+  "clip_db": 2.2,
+  "knee_share": 0.0234,
+  "limited_db": 0.0,
+  "lufs_max_m": -9.5,
+  "takes": [
+   "am3_charge_warble/v1.wav"
+  ],
+  "seconds": 0.95,
+  "recipe": "missiles_charge"
+ },
+ "arcane_missile_launch": {
+  "boost_db": 6.8,
+  "clip_db": 6.8,
+  "knee_share": 0.1109,
+  "limited_db": 0.0,
+  "lufs_max_m": -10.0,
+  "takes": [
+   "am3_launch_vwom/v1.wav",
+   "am3_launch_bend/v2.wav"
+  ],
+  "seconds": 0.32,
+  "recipe": "missile_launch"
+ },
+ "arcane_missile_launch__throb": {
+  "boost_db": 5.1,
+  "clip_db": 5.1,
+  "knee_share": 0.0609,
+  "limited_db": 0.0,
+  "lufs_max_m": -10.0,
+  "takes": [
+   "am3_launch_throb/v1.wav",
+   "am3_launch_bend/v2.wav"
+  ],
+  "seconds": 0.32,
+  "recipe": "missile_launch"
+ },
+ "arcane_missile_launch__zhoom": {
+  "boost_db": 6.7,
+  "clip_db": 6.7,
+  "knee_share": 0.0979,
+  "limited_db": 0.0,
+  "lufs_max_m": -10.0,
+  "takes": [
+   "am3_launch_zhoom/v1.wav",
+   "am3_launch_bend/v1.wav"
+  ],
+  "seconds": 0.32,
+  "recipe": "missile_launch"
+ },
+ "arcane_missile_impact": {
+  "boost_db": 7.4,
+  "clip_db": 7.4,
+  "knee_share": 0.0882,
+  "limited_db": 0.0,
+  "lufs_max_m": -10.0,
+  "takes": [
+   "am3_hit_discharge/v2.wav",
+   "am3_hit_sizzle/v2.wav"
+  ],
+  "seconds": 0.348,
+  "recipe": "missile_impact"
+ },
+ "arcane_missile_impact__burst": {
+  "boost_db": 12.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0994,
+  "limited_db": 4.0,
+  "lufs_max_m": -10.2,
+  "takes": [
+   "am3_hit_burst/v1.wav",
+   "am3_hit_burst/v2.wav"
+  ],
+  "seconds": 0.323,
+  "recipe": "missile_impact"
+ },
+ "arcane_missile_impact__sizzle": {
+  "boost_db": 5.0,
+  "clip_db": 5.0,
+  "knee_share": 0.052,
+  "limited_db": 0.0,
+  "lufs_max_m": -10.0,
+  "takes": [
+   "am3_hit_sizzle/v2.wav",
+   "am3_hit_discharge/v1.wav"
+  ],
+  "seconds": 0.36,
+  "recipe": "missile_impact"
+ },
+ "arcane_power_draw": {
+  "boost_db": 4.0,
+  "clip_db": 4.0,
+  "knee_share": 0.0741,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "pd3_suck/v1.wav",
+   "pd3_vacuum/v1.wav",
+   "pd3_tether/v1.wav",
+   "pd3_absorb/v1.wav"
+  ],
+  "seconds": 1.85,
+  "recipe": "power_draw"
+ },
+ "arcane_power_draw__siphon": {
+  "boost_db": 4.1,
+  "clip_db": 4.1,
+  "knee_share": 0.0795,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "pd3_siphon/v2.wav",
+   "pd3_vacuum/v1.wav",
+   "pd3_tether/v2.wav",
+   "pd3_absorb/v2.wav"
+  ],
+  "seconds": 1.85,
+  "recipe": "power_draw"
+ },
+ "arcane_power_draw__drain": {
+  "boost_db": 4.0,
+  "clip_db": 4.0,
+  "knee_share": 0.0794,
+  "limited_db": 0.0,
+  "lufs_max_m": -8.0,
+  "takes": [
+   "pd3_drain/v1.wav",
+   "pd3_vacuum/v1.wav",
+   "pd3_tether/v1.wav",
+   "pd3_absorb/v1.wav"
+  ],
+  "seconds": 1.85,
+  "recipe": "power_draw"
+ },
+ "arcane_missiles_channel": {
+  "loop_s": 3.5,
+  "rms_db": -23.0,
+  "seam_jump": 0.0092,
+  "largest_inner_step": 0.2325,
+  "inner_step_p99": 0.0487,
+  "takes": [
+   "am3_channel_buzz/v1.wav"
+  ],
+  "seconds": 3.5,
+  "recipe": "channel_loop"
+ },
+ "time_stop_cast": {
+  "boost_db": 14.0,
+  "clip_db": 8.0,
+  "knee_share": 0.029,
+  "limited_db": 6.0,
+  "lufs_max_m": -8.9,
+  "impact_s": 0.12,
+  "clang_peak_hz": 85.0,
+  "clang_shift_st": -2.54,
+  "takes": [
+   "ts3_suck/v2.wav",
+   "ts3_freeze_hit/v2.wav",
+   "ts3_halt/v2.wav",
+   "ts3_clang_gong/v1.wav",
+   "ts3_clang/v1.wav",
+   "ts3_tapestop/v2.wav",
+   "ts3_frozen_shimmer/v2.wav"
+  ],
+  "seconds": 2.0,
+  "recipe": "time_stop_cast"
+ },
+ "time_stop_cast__slam": {
+  "boost_db": 14.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0523,
+  "limited_db": 6.0,
+  "lufs_max_m": -7.4,
+  "impact_s": 0.12,
+  "clang_peak_hz": 85.0,
+  "clang_shift_st": -2.54,
+  "takes": [
+   "ts3_suck/v2.wav",
+   "ts3_slam/v1.wav",
+   "ts3_halt/v2.wav",
+   "ts3_clang_gong/v1.wav",
+   "ts3_clang_gong/v2.wav",
+   "ts3_tapestop/v2.wav",
+   "ts3_frozen_shimmer/v2.wav"
+  ],
+  "seconds": 2.0,
+  "recipe": "time_stop_cast"
+ },
+ "time_stop_cast__machine": {
+  "boost_db": 14.0,
+  "clip_db": 8.0,
+  "knee_share": 0.0348,
+  "limited_db": 6.0,
+  "lufs_max_m": -8.2,
+  "impact_s": 0.12,
+  "clang_peak_hz": 85.0,
+  "clang_shift_st": -2.54,
+  "takes": [
+   "ts3_suck/v2.wav",
+   "ts3_freeze_hit/v2.wav",
+   "ts3_halt/v2.wav",
+   "ts3_clang_gong/v1.wav",
+   "ts3_clang/v2.wav",
+   "ts3_powerdown/v2.wav",
+   "ts3_frozen_shimmer/v2.wav"
+  ],
+  "seconds": 2.0,
+  "recipe": "time_stop_cast"
+ }
+}

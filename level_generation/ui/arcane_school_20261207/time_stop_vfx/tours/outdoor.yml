@@ -1,0 +1,18 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/time_stop_vfx/captures/outdoor
+exit: true
+steps:
+- wait: 4.0
+- console: time set 12:00
+- console: render hud off
+- wait: 2.5
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/time_stop_vfx/captures/outdoor/outdoor.mp4
+    60
+- console: projectile cast 143 nearest 10 4
+- wait: 24.0
+- console: video stop
+- wait: 3.0
+- console: render hud on
+- console: projectile cast 143 nearest 10 4
+- wait: 3.0
+- capture: dial_hud
+- wait: 5.0

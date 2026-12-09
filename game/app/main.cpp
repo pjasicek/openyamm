@@ -67,6 +67,8 @@ void printUsage(std::ostream &stream, const char *pProgram)
            << "  --asset-root <directory>         Content root\n"
            << "  --extra-mount <directory>        Development: read this folder's engine/ and worlds/<id>/ map files\n"
            << "                                   in front of a development content root (repeatable)\n"
+           << "  --mount-world <world-id>         Development: mount a world whose world.yml says\n"
+           << "                                   `mount: on_request` (repeatable)\n"
            << "  --asset-scale <1|2|4|x1|x2|x4>   Asset scale tier\n"
            << "  --user-data <directory>          Folder of settings.ini, saves and the log\n"
            << "  --load-unique-actor <index>      Load only this actor of the map\n"
@@ -184,6 +186,21 @@ bool parseCommonArguments(
             std::error_code absoluteError;
             config.installedContent.extraMountRoots.push_back(
                 std::filesystem::absolute(argv[argumentIndex + 1], absoluteError));
+            ++argumentIndex;
+            continue;
+        }
+
+        if (argument == "--mount-world")
+        {
+            if (argumentIndex + 1 >= argc)
+            {
+                std::cerr << "Usage: --mount-world <world-id>\n";
+                return false;
+            }
+
+            // A world whose world.yml says `mount: on_request` (one being built, as Kore) mounts only when named here
+            // or started with --world. Several may be given.
+            config.installedContent.requestedWorlds.push_back(argv[argumentIndex + 1]);
             ++argumentIndex;
             continue;
         }

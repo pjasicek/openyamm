@@ -152,7 +152,8 @@ radius, whose pool would blur.
 The terrain page and the probes baked again with the faces of one or more hide groups left out (D-241;
 `tools/lighting/land_shade.py`, written by `bake_outdoor.py` with its bake). The game lays a state over the bake's
 terrain sun, sky and direct-sun pages and probes while all faces of its groups are hidden; a map without the file
-keeps the base. The README's "Faces an event hides" says how the groups and patches are found.
+keeps the base. The README's "Faces an event hides" says how the groups and patches are found (a script's hides and
+an outdoor destructible's break alike).
 
 | Offset | Type | Meaning |
 | --- | --- | --- |

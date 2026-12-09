@@ -19,6 +19,7 @@ qbits:
   done: {id: 112341}
 
 items:
+  glamour: "Glamour, the faerie cloak (D-247): Danulf gives it at the hand-in."
   wand_of_faery_magic: "the Wand of Faery Magic; the sprites' nest in the hollow at the heart of X2's south woods; Danulf takes it."
 
 npcs:
@@ -32,8 +33,9 @@ npcs:
             afterword: true
             text: "The forest is quiet again. The sprites are merely rude now, which for sprites is peace."
           - when: {item: wand_of_faery_magic}
-            text: "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward. And any of you with elven blood in the dark: kneel. The wand remembers its own."
-            do: [{take: wand_of_faery_magic}, {set: done}, {clear: started}, {xp: 4000}, {gold: 1500}, {promote: elf}]
+            text: "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward, and this cloak the faeries wove for me. And any of you with elven blood in the dark: kneel. The wand remembers its own."
+            do: [{take: wand_of_faery_magic}, {give: glamour}, {set: done}, {clear: started}, {xp: 4000}, {gold: 1500},
+                 {promote: elf}]
           - when: {qbit: started}
             text: "The Sprites still possess my Wand. Try harder. Their nest lies in the hollow at the heart of the woods, west of my ring of stones."
           - text: "A terrible thing has happened. My Wand of Faery Magic has been stolen by the Sprites. Without the Wand in my possession, my powers of magic are reduced. Now that the Sprites possess my Wand they are crazed with power, attacking anyone in the forest. Their nest lies in the hollow at the heart of the woods, west of my ring of stones. If you return my Wand I will reward you handsomely."

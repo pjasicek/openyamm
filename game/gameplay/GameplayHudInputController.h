@@ -7,6 +7,7 @@
 namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
+enum class KeyboardAction : uint8_t;
 
 struct GameplayPartyPortraitInputConfig
 {
@@ -57,6 +58,10 @@ public:
     static void handlePartyPortraitInput(
         GameplayScreenRuntime &context,
         const GameplayPartyPortraitInputConfig &config);
+    // A left click begun on a member's portrait or a hireling's face is the portrait's until the button is let go:
+    // an action bound to the left button (the Classic scheme's Use, the Modern Attack) must not act meanwhile on
+    // what stands behind the basebar (issue #97).
+    static bool portraitTakesPointerAction(const GameplayScreenRuntime &context, KeyboardAction action);
 
     static void handleGameplayHudButtonInput(
         GameplayScreenRuntime &context,

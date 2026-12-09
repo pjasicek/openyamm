@@ -3,6 +3,8 @@
 #include "game/app/GameSession.h"
 #include "game/audio/GameAudioSystem.h"
 #include "game/coop/ReplicaWorldCalls.h"
+#include "game/gameplay/ArcaneWorldEffects.h"
+#include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayHeldItemController.h"
 #include "game/events/EventDialogContent.h"
 #include "game/gameplay/GameplayItemService.h"
@@ -10,6 +12,9 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/GameplaySpellService.h"
 #include "game/gameplay/HouseServiceRuntime.h"
+#include "game/rules/ArcaneSpellRules.h"
+
+#include <cmath>
 
 namespace OpenYAMM::Game
 {
@@ -278,8 +283,13 @@ PartySpellCastResult PlayerCommands::castSpell(
     // The target's party is looked up before the acting party is swapped in: the world answers for the local
     // player's party with the acting one while the scope lasts.
     const PartySpellCastRequest targeted = requestForTarget(player, request, targetPlayer);
-    const ActingPartyScope acting(m_session, player, pParty);
-    return m_session.gameplaySpellService().castSpell(runtime, targeted);
+    PartySpellCastResult result;
+    {
+        const ActingPartyScope acting(m_session, player, pParty);
+        result = m_session.gameplaySpellService().castSpell(runtime, targeted);
+    }
+    queueMissileVolley(player, targeted, result);
+    return result;
 }
 
 PartySpellCastResult PlayerCommands::castSpellAsGuest(
@@ -391,10 +401,239 @@ PartySpellCastResult PlayerCommands::castSpellDirect(
     }
 
     const PartySpellCastRequest targeted = requestForTarget(player, request, targetPlayer);
-    const ActingPartyScope acting(m_session, player, pParty);
-    const PartySpellCastResult result = PartySpellSystem::castSpell(*pParty, *pWorldRuntime, spellTable, targeted);
-    pWorldRuntime->applyPendingSpellCastWorldEffects(result);
+    PartySpellCastResult result;
+    {
+        const ActingPartyScope acting(m_session, player, pParty);
+        result = PartySpellSystem::castSpell(*pParty, *pWorldRuntime, spellTable, targeted);
+        pWorldRuntime->applyPendingSpellCastWorldEffects(result);
+    }
+    queueMissileVolley(player, targeted, result);
     return result;
+}
+
+void PlayerCommands::queueMissileVolley(
+    PlayerId player,
+    const PartySpellCastRequest &request,
+    PartySpellCastResult &result)
+{
+    IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+
+    // A guest's game only tries its casts; the host fires its missiles.
+    if (!result.succeeded() || !result.missileVolley || m_pRemote != nullptr || pWorldRuntime == nullptr)
+    {
+        return;
+    }
+
+    PendingMissileVolley pending = {};
+    pending.player = player;
+    pending.pWorldRuntime = pWorldRuntime;
+    pending.volley = std::move(*result.missileVolley);
+    pending.secondsToNextShot = pending.volley.intervalSeconds;
+    result.missileVolley.reset();
+
+    if (pending.volley.channel)
+    {
+        Party *pParty = party(player);
+        Character *pCaster = pParty != nullptr ? pParty->member(request.casterMemberIndex) : nullptr;
+
+        if (pCaster == nullptr)
+        {
+            return;
+        }
+
+        pCaster->channelledSpellId = request.spellId;
+    }
+
+    m_missileVolleys.push_back(std::move(pending));
+}
+
+void PlayerCommands::updateMissileVolleys(float deltaSeconds)
+{
+    if (m_missileVolleys.empty())
+    {
+        return;
+    }
+
+    IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+
+    if (pWorldRuntime == nullptr || m_pRemote != nullptr)
+    {
+        dropMissileVolleys();
+        return;
+    }
+
+    // Turn-based combat that begins during a volley sends the rest at once, as its one action would have.
+    const bool turnBased = pWorldRuntime->turnBasedActorMode() != ActorTurnBasedMode::RealTime;
+
+    for (size_t index = 0; index < m_missileVolleys.size();)
+    {
+        PendingMissileVolley &pending = m_missileVolleys[index];
+        pending.secondsToNextShot -= deltaSeconds;
+
+        if (pending.pWorldRuntime == pWorldRuntime && advanceMissileVolley(*pWorldRuntime, pending, turnBased))
+        {
+            ++index;
+            continue;
+        }
+
+        const PendingMissileVolley ended = std::move(pending);
+        m_missileVolleys.erase(m_missileVolleys.begin() + std::ptrdiff_t(index));
+        endMissileVolley(ended);
+    }
+}
+
+bool PlayerCommands::advanceMissileVolley(
+    IGameplayWorldRuntime &worldRuntime,
+    PendingMissileVolley &pending,
+    bool turnBased)
+{
+    PartyMissileVolley &volley = pending.volley;
+    Party *pParty = party(pending.player);
+    Character *pCaster = pParty != nullptr ? pParty->member(volley.missile.casterMemberIndex) : nullptr;
+
+    if (pCaster == nullptr || !GameMechanics::canAct(*pCaster))
+    {
+        return false;
+    }
+
+    const ActingPartyScope acting(m_session, pending.player, pParty);
+    // How far the hero may drift (a shove, a slope) before the channel counts as broken by a step.
+    constexpr float ChannelMoveTolerance = 16.0f;
+
+    if (volley.channel)
+    {
+        const float moved =
+            std::hypot(worldRuntime.partyX() - volley.channelX, worldRuntime.partyY() - volley.channelY);
+
+        // Moving, attacking or casting (any recovery) ends the channel; so does turn-based combat.
+        if (turnBased || moved > ChannelMoveTolerance || pCaster->recoverySecondsRemaining > 0.0f)
+        {
+            return false;
+        }
+    }
+
+    while (pending.nextShotIndex < volley.shots.size() && (turnBased || pending.secondsToNextShot <= 0.0f))
+    {
+        if (volley.channel && pCaster->spellPoints < volley.manaPerMissile)
+        {
+            return false;
+        }
+
+        // A missile whose monster died (or a volley's cast at a point) turns on the nearest other one in sight in
+        // front of the caster: of this game's view now, another player's view at the cast, or towards where a cast
+        // without a view aimed. With none, a volley cast at a point flies on at it; one cast at a monster is over.
+        GameplayRuntimeActorState target = {};
+        std::optional<size_t> targetIndex = volley.missile.targetActorIndex;
+        const bool targetAlive = targetIndex && worldRuntime.actorRuntimeState(*targetIndex, target)
+            && !target.isDead && target.currentHp > 0 && !target.isInvisible;
+
+        if (!targetAlive)
+        {
+            const float lookYaw =
+                pending.player == LocalPlayer ? worldRuntime.gameplayCameraYawRadians() : volley.viewYawRadians;
+            const std::array<float, 2> ahead = volley.hasView ? std::array{std::cos(lookYaw), std::sin(lookYaw)}
+                : std::array{volley.missile.targetX - worldRuntime.partyX(),
+                      volley.missile.targetY - worldRuntime.partyY()};
+            targetIndex = nearestVisibleHostileActor(worldRuntime, worldRuntime.partyX(), worldRuntime.partyY(),
+                worldRuntime.partyEyeZ(), ArcaneSpell::MissilesRetargetRange, std::nullopt, ahead);
+
+            if (!targetIndex || !worldRuntime.actorRuntimeState(*targetIndex, target))
+            {
+                if (!volley.aimedAtPoint)
+                {
+                    return false;
+                }
+
+                targetIndex.reset();
+            }
+        }
+
+        const PartyMissileVolley::Shot &shot = volley.shots[pending.nextShotIndex];
+        GameplayPartySpellProjectileRequest missile = volley.missile;
+        missile.damage = shot.damage;
+        missile.critical = shot.critical;
+        // The casting hand under this game's view now; another player's under the view they cast with.
+        const std::array<float, 3> source = partyMissileVolleySource(volley, worldRuntime.partyX(),
+            worldRuntime.partyY(), worldRuntime.partyFootZ(),
+            pending.player == LocalPlayer
+                ? std::optional<std::pair<float, float>>(std::pair{
+                      worldRuntime.gameplayCameraYawRadians(), worldRuntime.gameplayCameraPitchRadians()})
+                : std::nullopt);
+        missile.sourceX = source[0];
+        missile.sourceY = source[1];
+        missile.sourceZ = source[2];
+        missile.targetActorIndex = targetIndex;
+
+        if (targetIndex)
+        {
+            // It curves in from the side opposite the last one's (ArcaneSpell::missileWeaveAim).
+            const std::array<float, 3> aim = ArcaneSpell::missileWeaveAim({missile.sourceX, missile.sourceY,
+                missile.sourceZ}, {target.preciseX, target.preciseY, target.preciseZ + float(target.height) * 0.5f},
+                pending.nextShotIndex + 1);
+            missile.targetX = aim[0];
+            missile.targetY = aim[1];
+            missile.targetZ = aim[2];
+        }
+
+        volley.missile.targetActorIndex = targetIndex;
+
+        if (!worldRuntime.castPartySpellProjectile(missile))
+        {
+            return false;
+        }
+
+        if (volley.channel)
+        {
+            pCaster->spellPoints -= volley.manaPerMissile;
+        }
+
+        ++pending.nextShotIndex;
+        pending.secondsToNextShot += volley.intervalSeconds;
+    }
+
+    return pending.nextShotIndex < volley.shots.size();
+}
+
+void PlayerCommands::endMissileVolley(const PendingMissileVolley &pending)
+{
+    if (!pending.volley.channel)
+    {
+        return;
+    }
+
+    Party *pParty = party(pending.player);
+    const size_t casterIndex = pending.volley.missile.casterMemberIndex;
+    Character *pCaster = pParty != nullptr ? pParty->member(casterIndex) : nullptr;
+
+    if (pCaster == nullptr)
+    {
+        return;
+    }
+
+    pCaster->channelledSpellId = 0;
+    pParty->applyRecoveryToMember(casterIndex, pending.volley.channelRecoverySeconds);
+}
+
+void PlayerCommands::dropMissileVolleys()
+{
+    std::vector<PendingMissileVolley> dropped = std::move(m_missileVolleys);
+    m_missileVolleys.clear();
+
+    // A channel the drop breaks frees its hero; no recovery follows into the new map or the loaded game.
+    for (const PendingMissileVolley &pending : dropped)
+    {
+        Party *pParty = pending.volley.channel ? party(pending.player) : nullptr;
+
+        if (Character *pCaster = pParty != nullptr ? pParty->member(pending.volley.missile.casterMemberIndex) : nullptr)
+        {
+            pCaster->channelledSpellId = 0;
+        }
+    }
+}
+
+size_t PlayerCommands::missileVolleyCount() const
+{
+    return m_missileVolleys.size();
 }
 
 PartySpellCastRequest PlayerCommands::requestForTarget(

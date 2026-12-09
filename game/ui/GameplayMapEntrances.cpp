@@ -1,5 +1,6 @@
 #include "game/ui/GameplayMapEntrances.h"
 
+#include "engine/Localization.h"
 #include "game/party/CampaignState.h"
 #include "game/tables/MapEntranceTable.h"
 #include "game/ui/GameplayJournalMapUi.h"
@@ -63,6 +64,24 @@ std::vector<GameplayKnownMapEntrance> gameplayKnownMapEntrances(
     return known;
 }
 
+std::string gameplayJournalMapNoteDisplayText(const std::string &text)
+{
+    // A note is one text (a script's evt.SetMapNote, a teacher's name), looked up whole first. A trainer's note is
+    // saved in English as "{skill} - {mastery}" (GameplayDialogController) and has no entry of its own: its parts
+    // are shown in the language's words, as the trainer ledger and the shop ledger show them.
+    const std::string whole = Engine::localizeKnown(text);
+    const size_t separator = text.find(" - ");
+
+    if (whole != text || separator == std::string::npos)
+    {
+        return whole;
+    }
+
+    return Engine::tr("{skill} - {mastery}",
+        {{"skill", Engine::localize(text.substr(0, separator), "skill")},
+            {"mastery", Engine::localize(text.substr(separator + 3), "mastery")}});
+}
+
 std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
     const CampaignState *pCampaign,
     const std::string &normalizedMapFileName,
@@ -77,7 +96,8 @@ std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
             if (!note.mapFileName.empty()
                 && gameplayJournalNormalizeMapFileName(note.mapFileName) == normalizedMapFileName)
             {
-                pins.push_back({note.id, note.x, note.y, note.text, note.personal, false});
+                pins.push_back({note.id, note.x, note.y,
+                    note.personal ? note.text : gameplayJournalMapNoteDisplayText(note.text), note.personal, false});
             }
         }
 

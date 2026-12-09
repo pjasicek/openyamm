@@ -1397,8 +1397,8 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
             break;
         }
         const std::optional<GameplayResolvedHudLayoutElement> rect =
-            context.resolveHudLayoutElement(gameplayBuffPanelLayoutId(panel), width, height, 0, 0);
-        if (!rect || !GameplayHudCommon::isPointerInsideResolvedElement(*rect, pInput->pointerX, pInput->pointerY))
+            gameplayBuffMedallionAt(context, *pParty, panel, width, height, pInput->pointerX, pInput->pointerY);
+        if (!rect)
         {
             continue;
         }
@@ -1415,10 +1415,6 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
                     {"duration",
                         formatBuffDuration(*pParty, buff.spellId, buff.remainingSeconds, formatRemainingDuration)}}));
             }
-        }
-        if (overlay.body.empty())
-        {
-            overlay.body = Engine::tr("No active buffs");
         }
         if (journalHasAuraPanel(context))
         {

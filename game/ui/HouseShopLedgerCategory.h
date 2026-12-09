@@ -5,7 +5,7 @@
 namespace OpenYAMM::Game
 {
 // MM9's merchant tabs (MERCHANT-COORDS.txt) as filters of a Ledger shop's list (HouseShopLedger), plus Books for
-// spellbooks and skill books, the nine magic schools for a shop that sells spellbooks of several, and the kinds of
+// spellbooks and skill books, the ten magic schools for a shop that sells spellbooks of several, and the kinds of
 // weapon and armour for a shop that sells only weapons or only armour.
 enum class HouseShopLedgerCategory : uint8_t
 {
@@ -25,6 +25,7 @@ enum class HouseShopLedgerCategory : uint8_t
     BodyBooks,
     LightBooks,
     DarkBooks,
+    ArcaneBooks,
     Swords,
     Daggers,
     Axes,

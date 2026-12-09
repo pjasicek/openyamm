@@ -14,6 +14,7 @@
 #include "game/rules/GameRules.h"
 #include "game/StringUtils.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/tables/ObjectTable.h"
 #include "game/tables/SpellTable.h"
 #include "game/tables/SpriteTables.h"
@@ -416,9 +417,12 @@ int fireSpikeDamageDiceSidesForMastery(uint32_t skillMastery)
     }
 }
 
-int rollFireSpikeDamage(uint32_t skillLevel, uint32_t skillMastery, uint32_t seed)
+// A floor trap's damage: skill dice, d6 to d10 with the mastery for Fire Spike, d6 for Warding Rune.
+int rollFireSpikeDamage(uint32_t spellId, uint32_t skillLevel, uint32_t skillMastery, uint32_t seed)
 {
-    const int diceSides = fireSpikeDamageDiceSidesForMastery(skillMastery);
+    const int diceSides = spellIdFromValue(spellId) == SpellId::ArcaneWardingRune
+        ? ArcaneSpell::RuneDamageDiceSides
+        : fireSpikeDamageDiceSidesForMastery(skillMastery);
     const uint32_t diceCount = std::max<uint32_t>(1, skillLevel);
     std::mt19937 rng(seed);
     std::uniform_int_distribution<int> distribution(1, diceSides);
@@ -2721,14 +2725,21 @@ GameplayProjectileService::FireSpikeTrapSpawnResult GameplayProjectileService::b
     const FireSpikeTrapSpawnLimitInput &input)
 {
     FireSpikeTrapSpawnResult result = {};
-    result.activeLimit = fireSpikeLimitForMastery(input.skillMastery);
+    const bool rune = spellIdFromValue(input.spellId) == SpellId::ArcaneWardingRune;
+    result.activeLimit = rune
+        ? ArcaneSpell::runeLimit(static_cast<SkillMastery>(input.skillMastery))
+        : fireSpikeLimitForMastery(input.skillMastery);
+    const bool replaceOldest = input.replaceOldest || rune;
     std::vector<uint32_t> casterTrapIds;
 
+    // The caster's own traps of this spell: a co-op player's member counts apart from another player's.
     for (const FireSpikeActiveTrapFacts &trap : input.traps)
     {
         if (trap.expired
             || trap.sourceKind != input.sourceKind
-            || trap.sourcePartyMemberIndex != input.sourcePartyMemberIndex)
+            || trap.sourcePartyMemberIndex != input.sourcePartyMemberIndex
+            || trap.sourcePlayer != input.sourcePlayer
+            || trap.spellId != input.spellId)
         {
             continue;
         }
@@ -2738,7 +2749,7 @@ GameplayProjectileService::FireSpikeTrapSpawnResult GameplayProjectileService::b
     }
 
     // Making room: the oldest spikes go, enough to leave space for one more, also past the limit.
-    if (input.replaceOldest && result.activeCount >= result.activeLimit)
+    if (replaceOldest && result.activeCount >= result.activeLimit)
     {
         std::sort(casterTrapIds.begin(), casterTrapIds.end());
         casterTrapIds.resize(result.activeCount - result.activeLimit + 1);
@@ -2769,12 +2780,35 @@ bool GameplayProjectileService::fireSpikeTrapReaches(
 {
     const float deltaX = actor.x - input.x;
     const float deltaY = actor.y - input.y;
-    const float triggerRadius =
-        static_cast<float>(std::max<uint16_t>(actor.radius, 24))
-        + static_cast<float>(std::max<uint16_t>(input.trapRadius, 24))
-        + 48.0f;
+    const float triggerRadius = spellIdFromValue(input.spellId) == SpellId::ArcaneWardingRune
+        ? ArcaneSpell::RuneTriggerRange + static_cast<float>(actor.radius)
+        : static_cast<float>(std::max<uint16_t>(actor.radius, 24))
+            + static_cast<float>(std::max<uint16_t>(input.trapRadius, 24))
+            + 48.0f;
 
     if (deltaX * deltaX + deltaY * deltaY > triggerRadius * triggerRadius)
+    {
+        return false;
+    }
+
+    const float actorCenterZ = actor.z + static_cast<float>(actor.height) * 0.5f;
+    return std::abs(actorCenterZ - input.z) <= static_cast<float>(std::max<uint16_t>(actor.height, 128));
+}
+
+bool GameplayProjectileService::fireSpikeTrapBlastReaches(
+    const FireSpikeTrapTriggerInput &input,
+    const FireSpikeTrapActorFacts &actor)
+{
+    if (spellIdFromValue(input.spellId) != SpellId::ArcaneWardingRune)
+    {
+        return fireSpikeTrapReaches(input, actor);
+    }
+
+    const float deltaX = actor.x - input.x;
+    const float deltaY = actor.y - input.y;
+    const float blastRadius = ArcaneSpell::RuneBlastRadius + static_cast<float>(actor.radius);
+
+    if (deltaX * deltaX + deltaY * deltaY > blastRadius * blastRadius)
     {
         return false;
     }
@@ -2789,27 +2823,20 @@ GameplayProjectileService::buildFireSpikeTrapTrigger(
 {
     FireSpikeTrapTriggerResult result = {};
     float bestDistanceSquared = std::numeric_limits<float>::max();
-
-    for (const FireSpikeTrapActorFacts &actor : input.actors)
+    const auto canStrike = [&input](const FireSpikeTrapActorFacts &actor)
     {
         if (actor.unavailableForCombat || actor.blockedFromTrap)
         {
-            continue;
+            return false;
         }
 
-        if (input.sourceKind == ProjectileState::SourceKind::Party)
-        {
-            if (!actor.hostileToParty)
-            {
-                continue;
-            }
-        }
-        else if (actor.friendlyToTrapSource)
-        {
-            continue;
-        }
+        return input.sourceKind == ProjectileState::SourceKind::Party ? actor.hostileToParty
+                                                                      : !actor.friendlyToTrapSource;
+    };
 
-        if (!fireSpikeTrapReaches(input, actor))
+    for (const FireSpikeTrapActorFacts &actor : input.actors)
+    {
+        if (!canStrike(actor) || !fireSpikeTrapReaches(input, actor))
         {
             continue;
         }
@@ -2829,10 +2856,27 @@ GameplayProjectileService::buildFireSpikeTrapTrigger(
 
     if (result.triggered)
     {
-        result.damage = rollFireSpikeDamage(
-            input.skillLevel,
-            input.skillMastery,
-            input.trapId ^ static_cast<uint32_t>(result.actorId * 2654435761u));
+        const auto roll = [&input](uint32_t actorId)
+        {
+            return rollFireSpikeDamage(
+                input.spellId,
+                input.skillLevel,
+                input.skillMastery,
+                input.trapId ^ static_cast<uint32_t>(actorId * 2654435761u));
+        };
+        result.damage = roll(result.actorId);
+        result.hits.push_back({result.actorIndex, result.actorId, result.damage});
+
+        // A Warding Rune's blast strikes every creature in its reach besides the one that set it off.
+        for (const FireSpikeTrapActorFacts &actor : input.actors)
+        {
+            if (spellIdFromValue(input.spellId) == SpellId::ArcaneWardingRune && actor.actorIndex != result.actorIndex
+                && canStrike(actor) && fireSpikeTrapBlastReaches(input, actor))
+            {
+                result.hits.push_back({actor.actorIndex, actor.actorId, roll(actor.actorId)});
+            }
+        }
+
         result.applyActorImpact = true;
         result.spawnImpactVisual = true;
         result.expireTrap = true;

@@ -1,0 +1,10 @@
+One single heavy tick of a giant clockwork mechanism: a deep solid wooden and iron clunk with a short metallic ring, heavy gears engaging, in a large stone hall. One tick only, no music.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

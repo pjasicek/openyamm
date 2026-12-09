@@ -13,11 +13,12 @@ enum class MawSpellCategory : uint8_t
 {
     // Costs and cast times follow the table.
     Other,
-    // The 37 spells MAW rolls itself (spellPowers): Ascension raises their cost and cast time.
+    // The 37 spells MAW rolls itself (spellPowers) and the Arcane school's seven damaging spells: Ascension raises
+    // their cost (and in MAW their cast time; here their share, mawAscensionCastShare).
     Damage,
     // Heal, Remove Curse, Shared Life, Resurrection, Greater Heal (was Cure Disease) and Power Cure.
     Heal,
-    // The 13 crowd-control spells.
+    // The 13 crowd-control spells, and the Arcane school's Silence and Arcane Cage.
     CrowdControl,
 };
 
@@ -38,7 +39,8 @@ int mawSpellManaCost(
     SkillMastery ascensionMastery,
     double personalityFactor);
 
-// A crowd-control spell's cast time: round(table x 1.015^(Ascension - school skill)) (§1.3).
+// A crowd-control spell's cast time: round(table x 1.015^(Ascension - school skill)) (§1.3), never above the table's
+// here (DEVIATIONS 216).
 int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill);
 
 // A crowd-control spell (CCMAP, CLASSES_SPELLS_SPEC.md §4.1): its duration in game minutes at Grandmaster, its
@@ -68,11 +70,13 @@ const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId);
 const MawCrowdControlSpell *mawOldCrowdControlSpell(uint32_t spellId);
 
 // A cast's duration in game minutes before diminishing returns: base x {0.5, 0.65, 0.8, 1}[mastery] x 1.015^Ascension
-// / (1 + resistance / 100), twice as long for a party of one (SP:1406-1427).
+// / (1 + resistance / 100), twice as long for a party of one (SP:1406-1427). Ascension above the spell's school counts
+// only up to the school, as it no longer slows the cast (mawCrowdControlDelay).
 double mawCrowdControlMinutes(
     const MawCrowdControlSpell &spell,
     SkillMastery mastery,
     double ascensionSkill,
+    double schoolSkill,
     int resistance,
     bool soloParty);
 

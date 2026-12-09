@@ -1,0 +1,323 @@
+# Arcane school v2 (devdocs/plans/arcane_implementation/FEEDBACK_20261208.md, lane S): the ElevenLabs takes that
+# mix.py layers with its own synthesis (sub drops, the family's glass chord, bowed swells, reversed tails, a shared
+# hall) into the installed sounds. These are layers, not the installed files: each job is one ingredient, named by the
+# sound it serves (fw_ = Force Wave ...) or `fam_` for the family layers several sounds share.
+# Prompts describe sounds only: no games, films, characters or artists by name, no voices.
+# Estimate (docs rate, 40 credits per requested second): see `plan`; budget 12 000 (the user's cap for this lane).
+schema: openyamm.elevenlabs.jobs.v1
+title: Arcane school sounds v2, the ElevenLabs takes (layers)
+budget: 12000
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.5
+  variants: 3
+  highpass_hz: 20
+  formats:
+  - pcm_48000
+  - mp3_44100_192
+jobs:
+# --- Family layers (shared by several sounds) ---------------------------------------------------------------------
+- id: fam_crystal_chord
+  group: Family layers
+  title: crystal chord strike
+  use: the family's struck tonal core (mark, cage, rune, impacts)
+  prompt: 'A large crystal singing bowl and several tuned glass chimes struck together at once, one rich shimmering
+    magical chord, warm low resonance under bright glassy overtones, slowly beating and ringing out. Clean, close,
+    no music, no voice.'
+  duration: 3.0
+  channels: 2
+  score_bias: power
+- id: fam_bowed_swell
+  group: Family layers
+  title: bowed glass swell
+  use: the family's rising tonal swell (casts, power draw, charge)
+  prompt: 'Bowed metal and a singing wine glass rim rising together in a slow eerie crescendo, a pure ringing
+    harmonic tone with shimmering overtones, mysterious and magical, building to full strength. No music, no voice.'
+  duration: 3.0
+  channels: 2
+- id: fam_deep_impact
+  group: Family layers
+  title: deep arcane impact
+  use: the family's body under the heavy hits (force wave, detonation, reaver, storm)
+  prompt: 'A deep heavy magical impact: a powerful low boom with a thick sub bass thump, a resonant metallic body
+    ringing like a huge struck gong, a short airy shockwave. Clean, close, no music, no voice.'
+  duration: 2.0
+  score_bias: power
+- id: fam_glass_burst
+  group: Family layers
+  title: crystal shatter
+  use: shattering wards and cages (reaver impact, cage break)
+  prompt: 'A thick pane of enchanted crystal shattering: a sharp heavy crack, a bright burst of breaking glass,
+    hundreds of glittering crystal shards scattering and tinkling down. Clean, close, no music, no voice.'
+  duration: 1.8
+  channels: 2
+# --- Force Wave, Silence, Mark ------------------------------------------------------------------------------------
+- id: fw_body
+  group: Force Wave
+  use: Force Wave, a cone of force that shoves monsters back
+  prompt: 'A powerful magical force blast pushed from open hands: a deep thunderous whump of compressed air, a
+    rippling wall of glassy shimmering energy sweeping outward, a heavy rushing gust, a resonant ringing hum after.
+    One isolated close game sound, no music, no voice, no fire.'
+  duration: 1.6
+  channels: 2
+  score_bias: power
+- id: si_body
+  group: Silence
+  use: Silence landing on a monster (it cannot cast)
+  prompt: 'A magical seal of silence: a breath of air sucked sharply inward, a heavy muffled glassy thud like a
+    great crystal lid pressed shut, a low resonant ring that is suddenly smothered into deep hush. One isolated close
+    game sound, no music, no voice.'
+  duration: 1.4
+- id: mk_body
+  group: Arcane Mark
+  use: Arcane Mark branding a monster
+  prompt: 'A glowing magical sigil burning into place: a bright resonant crystal chime struck firmly, a crackling
+    shimmering sizzle tracing a glyph, a deep warm resonant hum swelling under it and fading. One isolated close game
+    sound, no music, no voice, no fire.'
+  duration: 1.3
+# --- Spell Reaver -------------------------------------------------------------------------------------------------
+- id: rv_cast
+  group: Spell Reaver
+  use: Spell Reaver leaving the hand, a spinning crystal shard
+  prompt: 'A heavy enchanted crystal shard hurled through the air: a deep whooshing throw, a rising singing glassy
+    whistle spinning away, a bright crystalline shimmer trailing behind. One isolated close game sound, no music, no
+    voice.'
+  duration: 1.0
+- id: rv_impact
+  group: Spell Reaver
+  use: Spell Reaver bursting, magical wards shattered
+  prompt: 'A magical shield of crystal energy exploding apart: a deep heavy boom, a violent crack of shattering
+    enchanted glass, a cascade of ringing crystal shards, a resonant magical hum fading. One isolated close game
+    sound, no music, no voice, no fire.'
+  duration: 1.6
+  channels: 2
+  score_bias: power
+# --- Arcane Missiles ----------------------------------------------------------------------------------------------
+- id: am_charge
+  group: Arcane Missiles
+  use: the hand gathering power before the volley
+  prompt: 'A magical charge-up gathering in a hand: a deep humming tone rising in pitch, shimmering glassy energy
+    crackling and swirling faster, building quickly to a bright peak and stopping. One isolated close game sound, no
+    music, no voice.'
+  duration: 1.0
+- id: am_launch
+  group: Arcane Missiles
+  use: one missile of the volley leaving the hand (up to seven in a row)
+  prompt: 'A single bolt of magic energy fired: a punchy deep pulse thump with a bright crystalline zip flying away.
+    Very short and tight. One isolated close game sound, no music, no voice.'
+  duration: 0.5
+  score_bias: power
+- id: am_impact
+  group: Arcane Missiles
+  use: one missile striking a monster
+  prompt: 'A bolt of magic energy hitting a target: a solid punchy impact thump, a bright crisp crystalline snap, a
+    short ringing glassy sparkle fading fast. One isolated close game sound, no music, no voice.'
+  duration: 0.7
+  score_bias: power
+# --- Warding Rune -------------------------------------------------------------------------------------------------
+- id: wr_place
+  group: Warding Rune
+  use: Warding Rune drawn on the ground
+  prompt: 'A glowing magical rune circle forming on a stone floor: a soft heavy thump on stone, a shimmering
+    scraping sound tracing a circle, rising crystal tones, then a deep steady magical hum settling into place. One
+    isolated close game sound, no music, no voice.'
+  duration: 1.5
+- id: wr_detonate
+  group: Warding Rune
+  use: Warding Rune detonating under a monster (blast and root)
+  prompt: 'A magical rune trap exploding: a split-second rising whine, then a heavy powerful arcane blast with a
+    deep booming thump, crackling energy, shattering glassy ring and a rumbling tail. One isolated close game sound,
+    no music, no voice, no fire.'
+  duration: 2.0
+  channels: 2
+  score_bias: power
+# --- Power Draw ---------------------------------------------------------------------------------------------------
+- id: pd_body
+  group: Power Draw
+  use: Power Draw pulling energy from a monster to the party
+  prompt: 'A magical spell draining life energy: a deep reversed whoosh pulling inward, a wavering resonant drone
+    with glassy chimes rising in pitch as power flows in, ending in a warm bright swell. One isolated close game
+    sound, no music, no voice.'
+  duration: 1.8
+  channels: 2
+# --- Arcane Cage --------------------------------------------------------------------------------------------------
+- id: cg_cast
+  group: Arcane Cage
+  use: bars of magical light slamming down around monsters
+  prompt: 'A magical cage of light bars slamming down: several heavy crystalline bars striking the ground one after
+    another, deep metallic glassy clangs with a booming low thud, then a resonant humming shimmer holding. One
+    isolated close game sound, no music, no voice.'
+  duration: 1.8
+  channels: 2
+  score_bias: power
+- id: cg_break
+  group: Arcane Cage
+  use: the cage breaking apart when it ends
+  prompt: 'A cage of magical crystal bars breaking apart: a deep brittle crack, heavy glassy bars shattering into
+    ringing fragments, a fading shimmering hum. One isolated close game sound, no music, no voice.'
+  duration: 1.2
+  score_bias: power
+# --- Mana Storm ---------------------------------------------------------------------------------------------------
+- id: ms_body
+  group: Mana Storm
+  use: Mana Storm, a cone of raw arcane storm blasting forward
+  prompt: 'A violent storm of raw magic unleashed: a roaring blast of swirling wind and energy, crackling shimmering
+    arcs and glassy ringing tones whirling inside it, a deep thundering rumble underneath, surging forward and
+    blowing away. One isolated close game sound, no music, no voice, no fire.'
+  duration: 2.5
+  channels: 2
+  score_bias: power
+# --- Magic Arrow (new: arcane_arrow_cast / arcane_arrow_impact) ----------------------------------------------------
+- id: ar_cast
+  group: Magic Arrow
+  use: Magic Arrow leaving the hand
+  prompt: 'A glowing arrow of magic energy fired: a sharp taut twang of energy, a quick deep thrum, a bright singing
+    crystalline zip streaking away. Short. One isolated close game sound, no music, no voice.'
+  duration: 0.8
+- id: ar_impact
+  group: Magic Arrow
+  use: Magic Arrow striking a monster
+  prompt: 'A magic energy arrow striking a target: a solid punchy thud, a bright crisp glassy crack, a short ringing
+    crystal shimmer. Short. One isolated close game sound, no music, no voice.'
+  duration: 0.7
+  score_bias: power
+# --- Time Stop ----------------------------------------------------------------------------------------------------
+- id: ts_riser
+  group: Time Stop
+  title: creation, the rising swell
+  use: time_stop_cast, the suck-in before the impact
+  prompt: 'A huge reversed cinematic swell rising and sucking all the air inward, a whooshing rush accelerating with
+    a shimmering tone climbing in pitch, ending abruptly at its loudest point. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: ts_impact
+  group: Time Stop
+  title: creation, the colossal impact
+  use: time_stop_cast, the hit
+  prompt: 'A colossal epic cinematic impact: an enormous deep boom with massive sub bass, a huge metallic resonant
+    slam like a giant iron door, a long dark rumbling decay in a vast hall. No music, no voice.'
+  duration: 2.5
+  channels: 2
+  score_bias: power
+- id: ts_bell
+  group: Time Stop
+  title: creation, the great bell
+  use: time_stop_cast, the clock strike
+  prompt: 'One single strike of an enormous ancient bronze clock tower bell, very deep and heavy, with a long
+    rich humming resonance slowly decaying in a vast stone hall. One strike only, no music, no voice.'
+  duration: 4.0
+  channels: 2
+  score_bias: power
+- id: ts_drain
+  group: Time Stop
+  title: creation, the world draining
+  use: time_stop_cast, all sound slowing to a halt
+  prompt: 'The whole world slowing to a stop: rushing wind and distant ambience slowing down like a tape stopping,
+    pitch sinking lower and lower and dissolving into a hollow deep frozen hum. No music, no voice.'
+  duration: 2.5
+  channels: 2
+- id: ts_cast_whole
+  group: Time Stop
+  title: creation, as one take
+  use: time_stop_cast, a whole take for the middle layer
+  prompt: 'A dark sorcerer freezing time itself: a rising reversed swell, then a colossal deep boom and the toll of a
+    gigantic clock bell, then every sound in the world drains away into an eerie frozen hum. Epic and cinematic. No
+    music, no voice.'
+  duration: 3.0
+  channels: 2
+  score_bias: power
+- id: ts_loop
+  group: Time Stop
+  title: frozen stillness bed
+  use: time_stop_loop, under the countdown
+  prompt: 'Frozen time ambience: a deep still held drone in a vast empty space, a faint suspended crystalline
+    shimmer hanging in the air, a very soft slow muffled low pulse, eerie and motionless, no rhythm, no melody.
+    Seamless loop, no music, no voice.'
+  duration: 6.0
+  loop: true
+  channels: 2
+  variants: 2
+- id: ts_tick
+  group: Time Stop
+  title: clockwork tick
+  use: time_stop_tick, once a second
+  prompt: 'One single heavy tick of a giant clockwork mechanism: a deep solid wooden and iron clunk with a short
+    metallic ring, heavy gears engaging, in a large stone hall. One tick only, no music.'
+  duration: 0.8
+  score_bias: power
+- id: ts_tick_final
+  group: Time Stop
+  title: ominous final tick
+  use: time_stop_tick_final, the last three seconds
+  prompt: 'One single ominous heavy tick of a giant clock mechanism: a deep iron clunk with a low dark bell toll
+    ringing under it, tense and foreboding, in a vast hall. One tick only, no music.'
+  duration: 1.0
+  score_bias: power
+- id: ts_shatter
+  group: Time Stop
+  title: shatter, the huge glass break
+  use: time_stop_end, the shatter
+  prompt: 'An enormous wall of crystal glass shattering all at once: a violent explosive crack, a massive burst of
+    breaking glass, thousands of shards flying and raining down, ringing and tinkling. Huge and close, no music, no
+    voice.'
+  duration: 2.5
+  channels: 2
+  score_bias: power
+- id: ts_rushback
+  group: Time Stop
+  title: shatter, the world rushing back
+  use: time_stop_end, sound returning
+  prompt: 'The world rushing back to life after a frozen moment: a huge whoosh of air and wind sweeping back in,
+    muffled sound opening up and brightening, a deep rumble rising then settling. No music, no voice.'
+  duration: 2.0
+  channels: 2
+- id: ts_end_whole
+  group: Time Stop
+  title: shatter, as one take
+  use: time_stop_end, a whole take for the middle layer
+  prompt: 'Frozen time shattering: a short reversed suck-in, then a gigantic crystal glass shatter with a deep boom,
+    and all the sound of the world rushing back in with a great whoosh. Epic and cinematic. No music, no voice.'
+  duration: 2.5
+  channels: 2
+  score_bias: power
+# --- Mana Storm, redone after the user's listen (2026-12-08: the v2 mix's bells and chimes did not fit) ----------
+# Aggressive, not tonal: a violent tearing torrent of raw force with a hard attack, a harsh low growl, crackling
+# distorted discharge and a ripping texture. The ms_body takes above are no longer used.
+- id: ms2_torrent
+  group: Mana Storm
+  title: torrent of raw force
+  use: Mana Storm v3, the main body
+  prompt: 'A violent torrent of raw magical force blasting forward: a hard explosive attack, then a roaring rushing
+    wall of energy tearing through the air, harsh crackling distorted discharge, a deep aggressive growling rumble
+    underneath. Brutal and powerful, no bells, no chimes, no music, no voice.'
+  duration: 2.5
+  variants: 4
+  channels: 2
+  score_bias: power
+- id: ms2_tear
+  group: Mana Storm
+  title: ripping tear
+  use: Mana Storm v3, the tearing texture
+  prompt: 'The air itself being violently ripped apart by raw energy: a harsh ripping tearing sound, gritty crackling
+    distorted static bursts, sudden and aggressive. No bells, no chimes, no music, no voice.'
+  duration: 1.5
+  channels: 2
+- id: ms2_growl
+  group: Mana Storm
+  title: harsh low growl
+  use: Mana Storm v3, the low growl
+  prompt: 'A deep harsh distorted bass growl of a monstrous energy surge, a gritty snarling low roar rising fast and
+    rumbling, aggressive and menacing. No bells, no chimes, no music, no voice.'
+  duration: 2.0
+  channels: 2
+  score_bias: power
+- id: ms2_attack
+  group: Mana Storm
+  title: hard attack
+  use: Mana Storm v3, the first hit
+  prompt: 'One hard violent blast of force: a sharp explosive crack with a punchy deep thump and a short torn whoosh
+    of air. Very sudden attack. No bells, no chimes, no music, no voice.'
+  duration: 1.0
+  channels: 2
+  score_bias: power

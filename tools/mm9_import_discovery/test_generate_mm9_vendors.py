@@ -378,9 +378,9 @@ class GenerateMm9VendorsTests(unittest.TestCase):
                         for row in rows
                     ))
                 if vendor["source_type"] == "Magic":
-                    # MM9's own spellbooks (mm9_spellbooks.py), never another world's.
+                    # MM9's own spellbooks (mm9_spellbooks.py, Arcane's from 10889), never another world's.
                     self.assertTrue(all(
-                        10901 <= int(row["item_id"]) <= 10999
+                        10889 <= int(row["item_id"]) <= 10999
                         and mm9_items[int(row["item_id"])].equip_stat == "Book"
                         and "World:mm9" in mm9_items[int(row["item_id"])].content_flags
                         for row in rows
@@ -390,7 +390,7 @@ class GenerateMm9VendorsTests(unittest.TestCase):
                         generate_mm9_vendors.spell_school(mm9_items[int(row["item_id"])]) == school
                         or school == "All"
                         or (school == "Elemental" and generate_mm9_vendors.spell_school(
-                            mm9_items[int(row["item_id"])]) in {"Fire", "Air", "Water", "Earth"})
+                            mm9_items[int(row["item_id"])]) in {"Fire", "Air", "Water", "Earth", "Arcane"})
                         # MM9's Spirit school merges MM6-MM8 Spirit, Mind and Body.
                         or (school == "Spirit" and generate_mm9_vendors.spell_school(
                             mm9_items[int(row["item_id"])]) in {"Mind", "Body"})

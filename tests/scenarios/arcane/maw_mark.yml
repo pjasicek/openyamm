@@ -1,0 +1,40 @@
+# Arcane Mark (136, ArcaneSpellRules.h): a Grandmaster mark of skill 10 lasts 10 game minutes (600 s) and adds
+# 25 % spell damage taken. When its bearer dies the mark jumps to the nearest monster, a Mercenary Captain
+# 300 away.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_mark.yml --scenario-no-color
+id: arcane.maw_mark
+title: "Arcane MAW: Arcane Mark brands a monster and jumps on its death at Grandmaster"
+world: mm6
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # The bearer (last-1) and its neighbour (last).
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11019, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 136, skill: 10, mastery: 4, actor_index: last-1}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_mark, effect_min: 595.0, effect_max: 600.0}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_mark_percent, effect_min: 25.0, effect_max: 25.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_mark, effect_max: 0.0}}
+  - damage_actor: {actor_index: last-1, amount: 100000}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_visible: {actor_index: last-1, hp_below: 1}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_mark, effect_min: 590.0, effect_max: 600.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_mark_percent, effect_min: 25.0, effect_max: 25.0}}

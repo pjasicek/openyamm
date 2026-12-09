@@ -413,6 +413,9 @@ def bake_passes(scene, charts, dimensions, profile, texture_paths, out, lights, 
         if no_shadow:
             key += '#noshadow'
         if key not in materials:
+            if texture.lower() not in texture_paths and texture.lower() not in LIQUID_ALBEDO:
+                raise SystemExit(f'bake_indoor: texture {texture!r} has neither a bitmap nor a liquid albedo '
+                                 '(LIQUID_ALBEDO)')
             albedo = (LIQUID_ALBEDO[texture.lower()] if texture.lower() not in texture_paths
                       else texture_albedo(texture_paths[texture.lower()])[0])
             mat = bpy.data.materials.new(key)
@@ -426,7 +429,10 @@ def bake_passes(scene, charts, dimensions, profile, texture_paths, out, lights, 
                 # colour scatters alpha of the light (alpha = opacity x the texture's mean alpha) and the rest passes
                 # straight through, so a pane between two rooms lets light (and shadow rays) through. The diffuse
                 # bake divides by the diffuse weight, so the pane's own lightmap is the light arriving at it.
-                alpha = min(max(translucency['opacity'] * texture_alpha(texture_paths[texture.lower()]), 0.0), 1.0)
+                # A liquid drawn without a bitmap (its albedo from LIQUID_ALBEDO) is opaque by its texture: alpha 1.
+                texture_mean_alpha = (texture_alpha(texture_paths[texture.lower()]) if texture.lower() in texture_paths
+                                      else 1.0)
+                alpha = min(max(translucency['opacity'] * texture_mean_alpha, 0.0), 1.0)
                 bsdf.inputs['Base Color'].default_value = tuple(
                     a * t for a, t in zip(albedo, translucency['tint'])) + (1,)
                 nodes, links = mat.node_tree.nodes, mat.node_tree.links

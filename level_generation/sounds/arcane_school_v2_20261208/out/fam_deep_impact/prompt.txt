@@ -1,0 +1,10 @@
+A deep heavy magical impact: a powerful low boom with a thick sub bass thump, a resonant metallic body ringing like a huge struck gong, a short airy shockwave. Clean, close, no music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

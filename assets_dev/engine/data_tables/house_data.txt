@@ -169,12 +169,12 @@
 167	4	Body Guild	73	237	Paramount Guild of Body	Aramis	Guildmaster	1496	0	0	0	5	2.5		28			6	18	0	0	0	0
 168	5	Body Guild	148	433	Initiate Guild of Body	Karla	Guildmaster	1034	0	0	0	2	1	Skill = Meditation	2			6	18	0	0	0	
 169	7	Body Guild	144	433	Adept Guild of Body	Veronica	Guildmaster	1034	0	0	0	3	1	Skill = Meditation	2			6	18	0	0	0	
-170	3	Light Guild	7	156	Guild of Light	Sheivi	Scribe	1115	0	0	0	5	2.5		28	"4,7,10,11"		6	18	0	0	0	0
+170	4	Light Guild	7	156	Guild of Light	Sheivi	Scribe	1115	0	0	0	5	2.5		28	"4,7,10,11"		6	18	0	0	0	0
 171	2	Light Guild	67	241	Guild of Illumination	Lews	Guildmaster	0516	0	0	0	4	2		14			6	18	0	0	0	0
 172	4	Light Guild	99	241	Guild of Enlightenment	Therin	Guildmaster	0516	0	0	0	5	2.5		14			6	18	0	0	0	0
 173	1	Light Guild	146	428	Initiate Guild of Light	Anson 	Guildmaster	0121	0	0	0	3	1	-	2			10	14	0	0	0	
 174	3	Light Guild	141	428	Adept Guild of Light	Charm 	Guildmaster	0121	0	0	0	4	1	-	2			10	14	0	0	0	
-175	3	Dark Guild	6	165	Guild of Dark	Raziah	Scribe	1095	0	0	0	2	1		14	"4,7,10,11"		6	18	0	0	0	0
+175	4	Dark Guild	6	165	Guild of Dark	Raziah	Scribe	1095	0	0	0	2	1		14	"4,7,10,11"		6	18	0	0	0	0
 176	2	Dark Guild	66	238	Guild of Twilight	Porthos	Guildmaster	0520	0	0	0	4	2		14			18	6	0	0	0	0
 177	2	Dark Guild	62	238	Placeholder	Placeholder	Guildmaster	0520	0	0	0	1.5	1		14			6	18	0	0	0	0
 178	4	Dark Guild	100	238	Guild of Night	Anguish	Guildmaster	0520	0	0	0	5	2.5		14			18	6	0	0	0	0
@@ -182,12 +182,12 @@
 180	1	Dark Guild	143	429	Initiate Guild of Dark	Jermaine 	Guildmaster	0362	0	0	0	3	1	-	2			22	2	0	0	0	
 181	3	Dark Guild	141	429	Adept Guild of Dark	Sable 	Guildmaster	0362	0	0	0	4	1	-	2			22	2	0	0	0	
 182	1	Elemental Guild	1	150	Cures and Curses	Yeshin	Scribe	1125	0	0	0	2	1		14	4		6	18	0	0	0	0
-183	3	Elemental Guild	3	154	Elemental Guild	Yiadia	Scribe	1115	0	0	0	2	1		14	11		6	18	0	0	0	0
+183	4	Elemental Guild	3	154	Elemental Guild	Yiadia	Scribe	1115	0	0	0	2	1		14	11		6	18	0	0	0	0
 184	2	Elemental Guild	2	154	Vexation's Hexes	Vexation	Scribe	1115	0	0	0	3	1.5		14	7		6	18	0	0	0	0
-185	4	Elemental Guild	13	166	Protective Magic	Quian	Scribe	1074	0	0	0	5	2.5		28	10		6	18	0	0	0	0
-186	1	Self Guild	2	159	Self Guild	Kojo	Scribe	1081	0	0	0	3	1.5		14	"10,11"		6	18	0	0	0	0
-187	3	Self Guild	3	159	Self Study	Larin	Scribe	1081	0	0	0	4	2		28	4		6	18	0	0	0	0
-188	4	Self Guild	35	159	Guild of Mind	Didos	Scribe	1081	0	0	0	4	2		28	7		6	18	0	0	0	0
+185	8	Elemental Guild	13	166	Protective Magic	Quian	Scribe	1074	0	0	0	5	2.5		28	10		6	18	0	0	0	0
+186	4	Self Guild	2	159	Self Guild	Kojo	Scribe	1081	0	0	0	3	1.5		14	"10,11"		6	18	0	0	0	0
+187	1	Self Guild	3	159	Self Study	Larin	Scribe	1081	0	0	0	4	2		28	4		6	18	0	0	0	0
+188	2	Self Guild	35	159	Guild of Mind	Didos	Scribe	1081	0	0	0	4	2		28	7		6	18	0	0	0	0
 189	5	Self Guild	151	434	Initiate Guild of the Self	Teliana 	Guildmaster	0197	0	0	0	1.5	1	-	2			6	18	0	0	0	
 190	7	Self Guild	146	434	Adept Guild of the Self	Amarie 	Guildmaster	0197	0	0	0	2.5	1	-	2			6	18	0	0	0	
 191	1	Thieves guild	151	419	Buccaneers' Lair	Hermit	Guildmaster	0022	0	0	0	1.5	1					18	6	0	0	0	
@@ -1607,3 +1607,9 @@
 1605	11	Circus	142	484	Tent				0	0	0	0	1							0	0		
 1606	12	Circus	142	484	Tent				0	0	0	0	1							0	0		
 1607	1	The Adventurer's Inn	2	106	The Adventurer's Inn	Placeholder		1082	0	0	0	1.5				1		  	  	0	0	0	0
+1608	9	Arcane Guild	151	488	Initiate Guild of the Arcane	Severin	Guildmaster	0079	0	0	0	1.5	1	-	2			6	18	0	0	0	
+1609	10	Arcane Guild	144	488	Adept Guild of the Arcane	Merrick	Guildmaster	0079	0	0	0	3	1	-	2			6	18	0	0	0	
+1610	9	Arcane Guild	63	489	Initiate Guild of the Arcane	Ormund	Guildmaster	0762	0	0	0	2	1		14			6	18	0	0	0	0
+1611	10	Arcane Guild	67	489	Master Guild of the Arcane	Caedmon	Guildmaster	0762	0	0	0	4	2		28			6	18	0	0	0	0
+1612	10	Arcane Guild	2	490	The Arcane Guild	Cassius	Guildmaster	2175	0	0	0	3	1.5		14			6	18	0	0	0	0
+1613	0	House	146	443	House				0	0	0	0	1							0	0		

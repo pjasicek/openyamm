@@ -6,6 +6,7 @@
 #include "game/gameplay/GameplayActorShields.h"
 #include "game/gameplay/GameplayWorldInteraction.h"
 #include "game/gameplay/GameplayWorldPoint.h"
+#include "game/gameplay/HouseDoors.h"
 #include "game/items/WorldItemShape.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
@@ -22,6 +23,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -187,6 +189,31 @@ struct GameplayActorRulesView
     ActorRulesetFacts rulesetFacts;
 };
 
+// The Arcane school's marks on a monster (devdocs/plans/ARCANE_IMPLEMENTATION.md phase 2; numbers in
+// game/rules/ArcaneSpellRules.h). Saved and replicated with the actor's other effects, run down by the same timers;
+// Dispel Magic clears every timer, not the Power Draw flag. Arcane Cage's hold itself is the paralysis
+// (paralyzeRemainingSeconds); cageRemainingSeconds only marks that the cage holds it, for its look and the checks.
+struct GameplayActorArcaneState
+{
+    // Silence: no spells and no magical missiles (its other blows and physical missiles still work); unlike a solo
+    // run's Challenge (silenceRemainingSeconds), which stops every shot.
+    float silenceRemainingSeconds = 0.0f;
+    // Arcane Mark: the monster takes markDamagePercent more from party spells; a Grandmaster's mark jumps on death.
+    float markRemainingSeconds = 0.0f;
+    int markDamagePercent = 0;
+    bool markJumps = false;
+    // Spell Reaver: the monster's nine magic resistances count half.
+    float reaverRemainingSeconds = 0.0f;
+    float cageRemainingSeconds = 0.0f;
+    // Power Draw has refunded spell points from this monster once.
+    bool powerDrawn = false;
+    // Warding Rune: the monster cannot move (it still attacks and casts where it stands).
+    float rootRemainingSeconds = 0.0f;
+    // Time Stop: the monster is frozen, its AI, movement, animation and other timers with it. Real seconds the world
+    // runs down itself (IGameplayWorldRuntime::timeStop), not the actor's spell timers, and only while it lives.
+    float timeStopRemainingSeconds = 0.0f;
+};
+
 struct GameplayRuntimeActorState
 {
     uint32_t actorId = 0;
@@ -217,6 +244,8 @@ struct GameplayRuntimeActorState
     float attackImpactLeadSeconds = 0.0f;
     float visualScale = 1.0f;
     int16_t monsterId = 0;
+    // Its npc.txt row when it is a placed NPC (talking opens that NPC's topics), else 0.
+    int16_t npcId = 0;
     int32_t mm9RudeId = 0;
     uint32_t mm9SourceObjectIndex = 0;
     float preciseX = 0.0f;
@@ -238,6 +267,8 @@ struct GameplayRuntimeActorState
     bool heldItemsHidden = false;
     bool isDead = false;
     bool isInvisible = false;
+    // Resting until hurt or woken (the scene's dormant; evt.WakeGroup).
+    bool dormant = false;
     bool hostileToParty = false;
     bool hasDetectedParty = false;
     bool combatTargetingParty = false;
@@ -247,6 +278,8 @@ struct GameplayRuntimeActorState
     int maxHp = 0;
     // What the ruleset resolved for the actor (empty under Standard).
     ActorRulesetFacts rulesetFacts;
+    // Its Arcane marks (a Time Stop's freeze holds its model still; the held looks follow them).
+    GameplayActorArcaneState arcane;
     // A behaviour script's clip role (actors.yml `script_clips`; `fidget` the binding's own fidget) and its playback
     // time; empty when none plays. Past its end it holds its last frame, loops, or releases the actor's own animation.
     std::string scriptedClip;
@@ -260,6 +293,8 @@ struct GameplayRuntimeActorState
         Release,
     };
     ScriptedClipEnd scriptedClipEnd = ScriptedClipEnd::Hold;
+    // The scripted clip shows while the body moves too (EventRuntimeState::ActorPresentation::overMotion).
+    bool scriptedClipOverMotion = false;
     // Hit flash mixed over the sprite or model (GameplayActorHitFeedback), 0 when none.
     float hitFlash = 0.0f;
     // Multiplier of the model's emission (a frenzy's glow, GameplayActorModifiers), 1 when none.
@@ -350,6 +385,29 @@ enum class GameplayActorAttackAbility : uint8_t
     Spell2 = 3,
 };
 
+// An Arcane effect a party spell lays on a monster through IGameplayWorldRuntime::applyActorArcaneEffect.
+enum class GameplayActorArcaneEffectKind : uint8_t
+{
+    Mark,
+    Reaver,
+    PowerDrawn,
+    // Warding Rune's root for `seconds` (already through diminishing returns).
+    Root,
+    // Time Stop's freeze for `seconds`.
+    TimeStop,
+};
+
+struct GameplayActorArcaneEffect
+{
+    GameplayActorArcaneEffectKind kind = GameplayActorArcaneEffectKind::Mark;
+    float seconds = 0.0f;
+    // Mark: its percent and whether it jumps on death.
+    int percent = 0;
+    bool jumps = false;
+    // Reaver at Master: the monster's own buffs end too.
+    bool stripBuffs = false;
+};
+
 struct GameplayActorInspectState
 {
     std::string displayName;
@@ -399,6 +457,7 @@ struct GameplayActorInspectState
     GameplayActorControlMode controlMode = GameplayActorControlMode::None;
     // What the ruleset resolved for the actor (MAW: its level and boss affix); empty under Standard.
     ActorRulesetFacts rulesetFacts;
+    GameplayActorArcaneState arcane;
 };
 
 // A map object a right-click inspects (a destructible with a title: a Ward Heart): what it is and how much is left.
@@ -452,6 +511,7 @@ struct GameplayActorSpellEffectState
     int heroismPower = 0;
     bool hostileToParty = false;
     bool hasDetectedParty = false;
+    GameplayActorArcaneState arcane;
 };
 
 struct GameplayActorTargetPolicyState
@@ -489,6 +549,11 @@ struct GameplayActorAttackConstraintState
     bool darkGraspActive = false;
     // A solo run's Challenge talent: the actor may not shoot or cast.
     bool silenced = false;
+    // Arcane Silence: the actor may not cast or fire a magical missile (an attack's missile of any damage type but
+    // physical); the attackNIsMagical flags say which of its attacks are such.
+    bool spellSilenced = false;
+    bool attack1IsMagical = false;
+    bool attack2IsMagical = false;
     bool rangedCommitAllowed = true;
 };
 
@@ -513,6 +578,11 @@ struct GameplayPartySpellProjectileRequest
     std::optional<size_t> targetActorIndex;
     // Its damage was a critical hit (the status line and combat log say so where it lands).
     bool critical = false;
+    // It homes on targetActorIndex as a weapon's homing missile does (Magic Arrow, which always hits).
+    bool homing = false;
+    // An Arcane missile: it homes for its whole flight and, when its target dies, turns on the nearest living hostile
+    // monster it can see (ArcaneSpell::MissilesRetargetRange).
+    bool retargetHoming = false;
     // A solo run's Arc talent: the missile leaps on from the monster it strikes to this many more, each within
     // chainRadius of the one before and struck at chainShare of its damage (ProjectileState::chainLeft).
     uint8_t chainCount = 0;
@@ -1381,6 +1451,12 @@ public:
     {
         return nullptr;
     }
+    // The loaded map's house doors (HouseDoors.h), for the quest markers: the faces and decorations whose event enters
+    // a house. Worked out from the map on each call.
+    virtual std::vector<GameplayHouseDoor> houseDoors() const
+    {
+        return {};
+    }
     virtual const MapDeltaData *mapDeltaData() const
     {
         return nullptr;
@@ -1658,6 +1734,15 @@ public:
         (void)radius;
         return 0;
     }
+    // Lays an Arcane effect on a living actor (GameplayActorService::applyArcaneEffect: a timer is never shortened);
+    // false for a dead actor, on a co-op guest (the host lays it and the actor record brings it) or where the world
+    // has no actors. A guest's trial cast changes nothing and is told true.
+    virtual bool applyActorArcaneEffect(size_t actorIndex, const GameplayActorArcaneEffect &effect)
+    {
+        (void)actorIndex;
+        (void)effect;
+        return false;
+    }
     // Pushes a living actor about `distance` units along the unit direction, staggering it whatever it was doing
     // (MAW's dragon bites); false for a dead actor or where the world cannot.
     virtual bool pushActor(size_t actorIndex, float directionX, float directionY, float distance)
@@ -1829,6 +1914,33 @@ public:
         uint32_t skillLevel,
         SkillMastery skillMastery,
         std::string &failureText) = 0;
+    // Time Stop for the acting party's caster (startTimeStop, game/gameplay/ArcaneWorldEffects.h); a world without
+    // monsters refuses it.
+    virtual bool tryStartTimeStop(size_t casterMemberIndex, uint32_t skillLevel, std::string &failureText)
+    {
+        (void)casterMemberIndex;
+        (void)skillLevel;
+        failureText.clear();
+        return false;
+    }
+    // A spell's area look at a point: the impact effect its recipe binds (engine/effects/projectiles.yml), turned by
+    // yawRadians about +Z (a cone's effect points along its +X), and its sound where one belongs there (Spell
+    // Reaver's burst; Arcane Cage's look and sound are its bars breaking, played where a cage ends). Presentation
+    // only; nothing in worlds without effects.
+    virtual void spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians)
+    {
+        (void)spellId;
+        (void)x;
+        (void)y;
+        (void)z;
+        (void)yawRadians;
+    }
+    // The Time Stop on the map as the screen shows it (its dial, tint and sounds): seconds left and its whole length,
+    // both 0 when none runs. A co-op guest's replica reads it from its monsters.
+    virtual std::pair<float, float> timeStopSeconds() const
+    {
+        return {0.0f, 0.0f};
+    }
     virtual bool canActivateWorldHit(
         const GameplayWorldHit &hit,
         GameplayInteractionMethod interactionMethod) const = 0;

@@ -921,6 +921,8 @@ double MawBalanceModel::spellPower(double level)
     const double enchant = enchantBase
         * (0.5 * std::min(level / 100, 1.0) + gradualMasteryValue(FireAuraDamage, estimatedSkill, estimatedMastery))
         * std::pow(1.015, estimatedSkill);
+    // MAW's slower, stronger casts: the estimate per second stays MAW's, so monsters scale as in MAW though casts here
+    // keep their pace for a little less damage per second (mawAscensionCastShare).
     const double delay = baseDelay / (1 + std::floor(expectedStat / 20) / 100) * std::pow(1.015, estimatedSkill)
         / (1 + buffMult(SpellHaste, estimatedSkill, estimatedMastery));
     return (power + enchant) / (delay / 100) * std::max(critChance, 1.0);

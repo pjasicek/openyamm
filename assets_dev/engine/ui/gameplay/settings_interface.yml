@@ -448,7 +448,7 @@ elements:
       visible: true
       interactive: false
       text:
-        value: Combat messages
+        value: HUD size
         font: fondamento
         color: '#e0c990'
         align_x: left
@@ -458,7 +458,24 @@ elements:
     - id: SettingsInterfaceGroup2
       anchor: top_left
       offset_x: 0.0
-      offset_y: 238.4682
+      offset_y: 311.9439
+      width: 525.3333
+      height: 18.1333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Combat messages
+        font: fondamento
+        color: '#e0c990'
+        align_x: left
+        align_y: middle
+        scale: 0.4
+        pad_x: 0.0
+    - id: SettingsInterfaceGroup3
+      anchor: top_left
+      offset_x: 0.0
+      offset_y: 470.1033
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -472,10 +489,10 @@ elements:
         align_y: middle
         scale: 0.4
         pad_x: 0.0
-    - id: SettingsInterfaceGroup3
+    - id: SettingsInterfaceGroup4
       anchor: top_left
       offset_x: 0.0
-      offset_y: 424.0361
+      offset_y: 655.6712
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -489,10 +506,10 @@ elements:
         align_y: middle
         scale: 0.4
         pad_x: 0.0
-    - id: SettingsInterfaceGroup4
+    - id: SettingsInterfaceGroup5
       anchor: top_left
       offset_x: 0.0
-      offset_y: 632.6376
+      offset_y: 864.2727
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -506,10 +523,10 @@ elements:
         align_y: middle
         scale: 0.4
         pad_x: 0.0
-    - id: SettingsInterfaceGroup5
+    - id: SettingsInterfaceGroup6
       anchor: top_left
       offset_x: 0.0
-      offset_y: 841.2391
+      offset_y: 1072.8742
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -576,10 +593,277 @@ elements:
         align_y: middle
         scale: 0.71529
         pad_x: 6.9333
-    - id: SettingsInterfaceCombatTextLabel
+    - id: SettingsInterfaceHudSizeLabel
       anchor: top_left
       offset_x: 1.6
       offset_y: 105.9088
+      width: 382.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: HUD size
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfaceHudSizeDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 122.1173
+      width: 382.9333
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: The size of the HUD during play. The parts below follow it until you size them yourself.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfaceHudSizeControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 117.5299
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfaceHudSizeValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 119.6632
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{hud_size}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
+    - id: SettingsInterfacePartyBarSizeLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 156.3509
+      width: 308.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Party bar
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfacePartyBarSizeDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 172.5594
+      width: 308.9333
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: The portraits, their frame and the status line. Reset follows the HUD size again.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfacePartyBarSizeControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 167.972
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfacePartyBarSizeValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 170.1053
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{party_bar_size}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
+    - id: SettingsInterfacePartyBarSizeReset
+      anchor: top_left
+      offset_x: 338.5333
+      offset_y: 165.8386
+      width: 54.0
+      height: 20.2667
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfaceTopBarSizeLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 206.793
+      width: 308.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Top bar
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfaceTopBarSizeDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 223.0015
+      width: 308.9333
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: The menu, gold and food bar and the party's buffs under it. Reset follows the HUD size again.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfaceTopBarSizeControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 218.4141
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfaceTopBarSizeValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 220.5474
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{top_bar_size}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
+    - id: SettingsInterfaceTopBarSizeReset
+      anchor: top_left
+      offset_x: 338.5333
+      offset_y: 216.2807
+      width: 54.0
+      height: 20.2667
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfaceMinimapSizeLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 257.2351
+      width: 308.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Minimap
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfaceMinimapSizeDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 273.4436
+      width: 308.9333
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: The minimap, its clock and the buttons beside it. Reset follows the HUD size again.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfaceMinimapSizeControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 268.8562
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfaceMinimapSizeValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 270.9895
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{minimap_size}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
+    - id: SettingsInterfaceMinimapSizeReset
+      anchor: top_left
+      offset_x: 338.5333
+      offset_y: 266.7228
+      width: 54.0
+      height: 20.2667
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfaceCombatTextLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 337.5439
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -596,7 +880,7 @@ elements:
     - id: SettingsInterfaceCombatTextDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 122.1173
+      offset_y: 353.7524
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -613,7 +897,7 @@ elements:
     - id: SettingsInterfaceCombatTextControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 103.6925
+      offset_y: 335.3275
       width: 70.4
       height: 32.158
       z_index: 10
@@ -625,7 +909,7 @@ elements:
     - id: SettingsInterfaceCombatLogLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 144.8341
+      offset_y: 376.4692
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -642,7 +926,7 @@ elements:
     - id: SettingsInterfaceCombatLogDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 161.0426
+      offset_y: 392.6777
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -660,7 +944,7 @@ elements:
     - id: SettingsInterfaceCombatLogControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 152.7218
+      offset_y: 384.3569
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -679,7 +963,7 @@ elements:
     - id: SettingsInterfaceShowHitsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 195.2762
+      offset_y: 426.9113
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -696,7 +980,7 @@ elements:
     - id: SettingsInterfaceShowHitsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 211.4847
+      offset_y: 443.1198
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -713,7 +997,7 @@ elements:
     - id: SettingsInterfaceShowHitsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 193.0599
+      offset_y: 424.6949
       width: 70.4
       height: 32.158
       z_index: 10
@@ -725,7 +1009,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 264.0682
+      offset_y: 495.7033
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -742,7 +1026,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 280.2767
+      offset_y: 511.9118
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -759,7 +1043,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarsControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 266.1975
+      offset_y: 497.8326
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -778,7 +1062,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarValuesLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 302.9935
+      offset_y: 534.6286
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -795,7 +1079,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarValuesDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 319.202
+      offset_y: 550.8371
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -812,7 +1096,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarValuesControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 305.1228
+      offset_y: 536.7579
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -831,7 +1115,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarDamageTrailLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 341.9188
+      offset_y: 573.5539
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -848,7 +1132,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarDamageTrailDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 358.1273
+      offset_y: 589.7624
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -865,7 +1149,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarDamageTrailControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 339.7024
+      offset_y: 571.3376
       width: 70.4
       height: 32.158
       z_index: 10
@@ -877,7 +1161,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarEffectsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 380.8441
+      offset_y: 612.4792
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -894,7 +1178,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarEffectsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 397.0526
+      offset_y: 628.6877
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -911,7 +1195,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarEffectsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 378.6277
+      offset_y: 610.2629
       width: 70.4
       height: 32.158
       z_index: 10
@@ -923,7 +1207,7 @@ elements:
     - id: SettingsInterfaceQuestMarkersLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 449.6361
+      offset_y: 681.2712
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -940,7 +1224,7 @@ elements:
     - id: SettingsInterfaceQuestMarkersDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 465.8446
+      offset_y: 697.4797
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -957,7 +1241,7 @@ elements:
     - id: SettingsInterfaceQuestMarkersControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 447.4198
+      offset_y: 679.0549
       width: 70.4
       height: 32.158
       z_index: 10
@@ -969,7 +1253,7 @@ elements:
     - id: SettingsInterfaceMapStyleLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 488.5614
+      offset_y: 720.1965
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -986,7 +1270,7 @@ elements:
     - id: SettingsInterfaceMapStyleDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 504.7699
+      offset_y: 736.405
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -1004,7 +1288,7 @@ elements:
     - id: SettingsInterfaceMapStyleControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 496.4491
+      offset_y: 728.0842
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1023,7 +1307,7 @@ elements:
     - id: SettingsInterfaceIndoorMinimapArrowLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 539.0035
+      offset_y: 770.6386
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1040,7 +1324,7 @@ elements:
     - id: SettingsInterfaceIndoorMinimapArrowDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 555.212
+      offset_y: 786.8471
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -1057,7 +1341,7 @@ elements:
     - id: SettingsInterfaceIndoorMinimapArrowControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 546.8912
+      offset_y: 778.5263
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1076,7 +1360,7 @@ elements:
     - id: SettingsInterfaceContextActionPopupLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 589.4456
+      offset_y: 821.0807
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1093,7 +1377,7 @@ elements:
     - id: SettingsInterfaceContextActionPopupDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 605.6541
+      offset_y: 837.2892
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1110,7 +1394,7 @@ elements:
     - id: SettingsInterfaceContextActionPopupControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 587.2293
+      offset_y: 818.8644
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1122,7 +1406,7 @@ elements:
     - id: SettingsInterfacePartyFrameLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 658.2376
+      offset_y: 889.8727
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1139,7 +1423,7 @@ elements:
     - id: SettingsInterfacePartyFrameDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 674.4461
+      offset_y: 906.0812
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1156,7 +1440,7 @@ elements:
     - id: SettingsInterfacePartyFrameControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 656.0213
+      offset_y: 887.6564
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1168,7 +1452,7 @@ elements:
     - id: SettingsInterfaceItemButtonsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 697.1629
+      offset_y: 928.798
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1185,7 +1469,7 @@ elements:
     - id: SettingsInterfaceItemButtonsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 713.3714
+      offset_y: 945.0065
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1202,7 +1486,7 @@ elements:
     - id: SettingsInterfaceItemButtonsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 700.705
+      offset_y: 932.3401
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1214,7 +1498,7 @@ elements:
     - id: SettingsInterfaceQuickItemRingsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 747.605
+      offset_y: 979.2401
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1231,7 +1515,7 @@ elements:
     - id: SettingsInterfaceQuickItemRingsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 763.8135
+      offset_y: 995.4486
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1248,7 +1532,7 @@ elements:
     - id: SettingsInterfaceQuickItemRingsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 751.1471
+      offset_y: 982.7822
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1260,7 +1544,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 798.0471
+      offset_y: 1029.6822
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1277,7 +1561,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 814.2556
+      offset_y: 1045.8907
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1294,7 +1578,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 795.8308
+      offset_y: 1027.4659
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1306,7 +1590,7 @@ elements:
     - id: SettingsInterfaceRarityGlowLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 866.8391
+      offset_y: 1098.4742
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1323,7 +1607,7 @@ elements:
     - id: SettingsInterfaceRarityGlowDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 883.0476
+      offset_y: 1114.6827
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1340,7 +1624,7 @@ elements:
     - id: SettingsInterfaceRarityGlowControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 868.9684
+      offset_y: 1100.6035
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1359,7 +1643,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 905.7644
+      offset_y: 1137.3995
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1376,7 +1660,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 921.9729
+      offset_y: 1153.608
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -1394,7 +1678,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 913.6521
+      offset_y: 1145.2872
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1413,7 +1697,7 @@ elements:
     - id: SettingsInterfaceLootSparkleLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 956.2065
+      offset_y: 1187.8416
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1430,7 +1714,7 @@ elements:
     - id: SettingsInterfaceLootSparkleDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 972.415
+      offset_y: 1204.0501
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1448,7 +1732,7 @@ elements:
     - id: SettingsInterfaceLootSparkleControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 959.7486
+      offset_y: 1191.3836
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1460,7 +1744,7 @@ elements:
     - id: SettingsInterfaceShopListViewLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1006.6486
+      offset_y: 1238.2837
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1477,7 +1761,7 @@ elements:
     - id: SettingsInterfaceShopListViewDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1022.8571
+      offset_y: 1254.4922
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1495,7 +1779,7 @@ elements:
     - id: SettingsInterfaceShopListViewControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1010.1907
+      offset_y: 1241.8257
       width: 70.4
       height: 32.158
       z_index: 10

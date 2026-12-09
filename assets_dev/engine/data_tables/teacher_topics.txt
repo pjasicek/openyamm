@@ -177,3 +177,12 @@ TopicId	Notes	SkillId	Mastery	TextId	Req. Gold	Req. Skill
 1570	Master Disarm Trap	31	2	1949		
 1571	Expert Learning	38	1	1950		
 1572	Master Learning	38	2	1951		
+1795	Expert Arcane Magic	49	1	2715		
+1796	Master Arcane Magic	49	2	2716		
+1797	Grand Master Arcane Magic	49	3	2717		
+1799	Expert Arcane Magic	49	1	2719		
+1800	Master Arcane Magic	49	2	2720		
+1801	Grand Master Arcane Magic	49	3	2721		
+1804	Expert Arcane Magic	49	1	2724		
+1805	Master Arcane Magic	49	2	2725		
+1806	Grand Master Arcane Magic	49	3	2726		

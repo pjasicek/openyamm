@@ -126,6 +126,15 @@ void mergeMember(const Character &base, const Character &host, Character &merged
     merged.playerBits = hostChangeFirst(base.playerBits, host.playerBits, merged.playerBits);
     merged.eventVariables = hostChangeFirst(base.eventVariables, host.eventVariables, merged.eventVariables);
     merged.ageModifier = hostChangeFirst(base.ageModifier, host.ageModifier, merged.ageModifier);
+    // Spells cast once a day are counted where they are cast, in the host's game; so is an Arcane Missiles channel.
+    merged.armageddonCastsToday =
+        hostChangeFirst(base.armageddonCastsToday, host.armageddonCastsToday, merged.armageddonCastsToday);
+    merged.timeStopCastsToday =
+        hostChangeFirst(base.timeStopCastsToday, host.timeStopCastsToday, merged.timeStopCastsToday);
+    merged.dailySpellDay = hostChangeFirst(base.dailySpellDay, host.dailySpellDay, merged.dailySpellDay);
+    // A spell's cooldown starts with the host's cast and runs on the host's clock.
+    merged.spellCooldowns = host.spellCooldowns;
+    merged.channelledSpellId = host.channelledSpellId;
 
     // A skill the host taught or raised; the guest's own raises of the others stay.
     for (const auto &[name, skill] : host.skills)
@@ -452,6 +461,14 @@ CharacterVitals takeCharacterVitals(const Party::Snapshot &party)
         }
     }
 
+    for (const Character &member : party.members)
+    {
+        for (const SpellCooldown &cooldown : member.spellCooldowns)
+        {
+            vitals.spellCooldownSeconds.push_back(cooldown.remainingSeconds);
+        }
+    }
+
     vitals.itemEffectElapsedGameSeconds = party.itemEffectElapsedGameSeconds;
     return vitals;
 }
@@ -477,6 +494,12 @@ Party::Snapshot withoutCharacterVitals(Party::Snapshot party)
         for (TimedPotionEffect &effect : member.rulesetState.potionEffects)
         {
             effect.remainingSeconds = effect.remainingSeconds > 0.0f ? 1.0f : 0.0f;
+        }
+
+        // A spell's cooldown that is there keeps a mark of it; its seconds are vitals.
+        for (SpellCooldown &cooldown : member.spellCooldowns)
+        {
+            cooldown.remainingSeconds = 1.0f;
         }
     }
 
@@ -558,7 +581,15 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
         characterBuffCount += party.characterBuffs[member].size();
     }
 
-    if (vitals.members.size() != party.members.size() || vitals.characterBuffSeconds.size() != characterBuffCount * 2)
+    size_t spellCooldownCount = 0;
+
+    for (const Character &member : party.members)
+    {
+        spellCooldownCount += member.spellCooldowns.size();
+    }
+
+    if (vitals.members.size() != party.members.size() || vitals.characterBuffSeconds.size() != characterBuffCount * 2
+        || vitals.spellCooldownSeconds.size() != spellCooldownCount)
     {
         return false;
     }
@@ -583,6 +614,16 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
         {
             buff.remainingSeconds = vitals.characterBuffSeconds[next++];
             buff.periodicAccumulatorSeconds = vitals.characterBuffSeconds[next++];
+        }
+    }
+
+    next = 0;
+
+    for (Character &member : party.members)
+    {
+        for (SpellCooldown &cooldown : member.spellCooldowns)
+        {
+            cooldown.remainingSeconds = vitals.spellCooldownSeconds[next++];
         }
     }
 

@@ -1,0 +1,9 @@
+A very short reversed swell of air sucked inward, cutting off abruptly at its loudest point. Tiny and sharp. No music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

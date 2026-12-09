@@ -681,6 +681,20 @@ Done (2026-11-07 and 08):
   es-419 got no drafts. No new zh-cn characters, so the charset is unchanged. Names chosen with no earlier
   translation, for review: spellstrike (Kouzelný úder, Zauberschlag, Golpe de hechizo, Frappe de sort, Uderzenie
   zaklęciem, Удар заклинанием, 法术打击), focused casting, auto-mastery and Austerity's reference skill.
+- Gap fill of 2026-12-08 (after the Arcane school): `extract`, `update`, then Claude drafts (`import machine`) for
+  every missing text of `engine`, `mm6`–`mm9` in all eight languages (cs, de, fr, pl 542; es 535; ru 466 plus 7 Xeen
+  texts; es-419 150; zh-cn 148), one agent per language. The drafts cover:
+  - the Arcane school: the skill, eleven spells, books, guilds, teachers, topics and autonotes;
+  - the news topic titles (`npc_news.txt`, about 300; es-419 and zh-cn had them);
+  - the texts the last fill left: the Adventurer's Inn biographies, Party's status texts, the ward and hit-point
+    hover lines, the MAW lines;
+  - character voices, HUD size and the updater messages.
+  `Web of Worlds` in `GameplayUiRuntime.cpp` is marked with `trNoop`. Left English on purpose: Xeen in cs, de, fr
+  and pl; Hesper outside zh-cn; ru's Xeen typed answers and game titles; zh-cn's deliberate blanks (241). The zh-cn
+  charset needed no new characters. Two mistranslations from the MMMerge imports were fixed with `import po
+  --replace`: "Aislen's House" (de and pl had Maylander's; ru now takes her feminine name) and "Path of Light" (de and
+  pl had "The barrel is empty"). Names chosen with no earlier translation, for review: each language's Arcane school,
+  spells and teacher names (ru: Тайная магия, after the existing MM6 quest line).
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

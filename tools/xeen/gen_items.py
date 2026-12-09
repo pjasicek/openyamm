@@ -6,9 +6,10 @@ and changes name, value, description, numbers and flags. Quest items carry Quest
 of their own); artifacts and relics Unique|NoRandom|NoShop|World:xeen (they come only from fixed places); books
 NoRandom|World:xeen (sold in shops); spellbooks World:xeen copies of MM8's (`spellbooks`, below). Artifacts, relics and the gemsmith gear wear an MM6-MM8 item's skin (the user,
 2026-11-20, DECISIONS U-1): picture, paper-doll art and ground model are the like-item's, never an icon of their own.
-The armour ladder (`armour`, DECISIONS U-20, 2026-12-01) is the one exception to "no new equipment": contributed sets
-with art of their own (tools/xeen/armour_art.py installs icons_x2/xeen_item_<id>*.png and source/item_dolls.yml), each
-row World:xeen with its own random_items weights; every other new item still wears an engine item's look.
+The armour ladder (`armour`, DECISIONS U-20, 2026-12-01) and the second delivery (`accessories` and artifacts
+12800-12899, U-21, D-246, D-247) are the exceptions to "no new equipment": contributed items with art of their own
+(tools/xeen/armour_art.py installs icons_x2/xeen_item_<id>*.png and source/item_dolls.yml), each normal row World:xeen
+with its own random_items weights; every other new item still wears an engine item's look.
 random_items.txt holds the spellbooks' weights (MM8's) and the armour ladder's.
 Spellbooks: every world has its own book of each spell (devdocs/LOOT_POOL.md; a book is World:-flagged, and a guild sells
 and random loot drops only its own world's, ItemTable::spellbookItemIdForSpell). Xeen had none, so every Xeen guild's
@@ -21,6 +22,8 @@ modules.
 """
 
 from __future__ import annotations
+
+import struct
 
 import xeenlib
 from xeenlib import BuildError
@@ -123,6 +126,8 @@ class Items:
             row[6] = str(spec['damage'])
         if 'bonus' in spec:
             row[7] = str(spec['bonus'])
+        if spec.get('grip'):
+            row[14], row[15] = (str(value) for value in spec['grip'])
         if rarity:
             row[8] = rarity
             row[9] = '20'
@@ -217,41 +222,89 @@ def add_spellbooks(items, spec):
 
 ARMOUR_SLOTS = ('Armor', 'Helm', 'Boots', 'Cloak', 'Belt')
 ARMOUR_ID_RANGE = range(12600, 12700)
+# The second delivery (DECISIONS U-21, D-246): gauntlets, shields, cloaks, belts, rings, amulets, Wakazashi (Sword)
+# and Nunchakas (Mace) with art of their own; its artifacts and relics (D-247) at 12800-12899 wear their own art too.
+ACCESSORY_SLOTS = ('Gauntlets', 'Shield', 'Cloak', 'Belt', 'Ring', 'Amulet', 'Weapon')
+ACCESSORY_ID_RANGE = range(12700, 12800)
+OWN_ART_ARTIFACT_RANGE = range(12800, 12900)
+ENGINE_ICONS = xeenlib.ASSETS / 'engine' / 'icons_x2'
 
 
-def add_armour(items, armour):
-    """The contributed armour ladder (DECISIONS U-20): new bases with icons and paper-doll art of their own, rolled and
-    sold only in Xeen (World:xeen). `like` gives the engine columns the row does not set (equip slot, skill, material,
-    unidentified name); damage/bonus are the armour value (Mod1 base, Mod2 bonus); `weights` the random_items weights
-    for treasure levels 1-6; `tier` the normalized tier; `shop: false` adds NoShop."""
-    if not armour:
-        return
-    dolls = xeenlib.load_yaml(xeenlib.SOURCE / 'item_dolls.yml')
-    doll_points = (dolls or {}).get('items') or {}
-    for key, spec in armour.items():
-        where = f'{SOURCE} armour {key}'
-        item_id = spec.get('id')
-        if item_id not in ARMOUR_ID_RANGE:
-            raise BuildError(f'{where}: armour ids are {ARMOUR_ID_RANGE.start}-{ARMOUR_ID_RANGE.stop - 1}')
-        icon = f'xeen_item_{item_id}'
-        if spec.get('icon', icon) != icon:
-            raise BuildError(f'{where}: the icon is {icon} (tools/xeen/armour_art.py installs it)')
-        if not (xeenlib.WORLD / 'icons_x2' / f'{icon}.png').exists():
-            raise BuildError(f'{where}: icons_x2/{icon}.png is missing: run tools/xeen/armour_art.py')
+def png_size(path):
+    with open(path, 'rb') as stream:
+        head = stream.read(24)
+    return struct.unpack('>II', head[16:24])
+
+
+def scaled_grip(like_row, icon, where):
+    """A held item's grip (Equip X/Y, logical icon pixels): the like-item's grip at the same place relative to the
+    picture, so a shield's strap or a weapon's handle sits in the doll's hand as the like-item's does."""
+    grip = xeenlib.parse_int(like_row[14]), xeenlib.parse_int(like_row[15])
+    if not any(grip):
+        return None
+    like_icon = ENGINE_ICONS / f'{like_row[1].lower()}.png'
+    if not like_icon.exists():
+        raise BuildError(f'{where}: the like-item\'s icon {like_icon.name} is not in engine/icons_x2: give `grip`')
+    like_size = png_size(like_icon)
+    own_size = png_size(xeenlib.WORLD / 'icons_x2' / f'{icon}.png')
+    return [round(grip[axis] * own_size[axis] / like_size[axis]) for axis in (0, 1)]
+
+
+def own_art(items, spec, where, doll_points):
+    """The icon (and, for a worn item, the doll offsets) tools/xeen/armour_art.py installed for an item of the
+    contributed sets; a held item's grip scaled from its like-item's unless the row gives one."""
+    item_id = spec['id']
+    icon = f'xeen_item_{item_id}'
+    if spec.get('icon', icon) != icon:
+        raise BuildError(f'{where}: the icon is {icon} (tools/xeen/armour_art.py installs it)')
+    if not (xeenlib.WORLD / 'icons_x2' / f'{icon}.png').exists():
+        raise BuildError(f'{where}: icons_x2/{icon}.png is missing: run tools/xeen/armour_art.py')
+    like_row = items.like_row(spec.get('like'), where)
+    slot = xeenlib.cell(like_row, 4)
+    points = None
+    if slot in WORN_SLOTS:
         if item_id not in doll_points:
             raise BuildError(f'{where}: no paper-doll offsets in source/item_dolls.yml: run tools/xeen/armour_art.py')
+        points = doll_points[item_id]
+    spec = dict(spec, icon=icon)
+    if slot in ('Shield', 'Weapon') and not spec.get('grip'):
+        grip = scaled_grip(like_row, icon, where)
+        if grip:
+            spec['grip'] = grip
+    return spec, slot, points
+
+
+def load_doll_points():
+    dolls = xeenlib.load_yaml(xeenlib.SOURCE / 'item_dolls.yml')
+    return (dolls or {}).get('items') or {}
+
+
+def add_armour(items, armour, section='armour', id_range=ARMOUR_ID_RANGE, slots=ARMOUR_SLOTS):
+    """The contributed armour ladder (DECISIONS U-20) and accessories (U-21): new bases with icons and paper-doll art
+    of their own, rolled and sold only in Xeen (World:xeen). `like` gives the engine columns the row does not set
+    (equip slot, skill, material, unidentified name); damage/bonus are the armour value (Mod1 base, Mod2 bonus) or the
+    weapon's dice and bonus; `weights` the random_items weights for treasure levels 1-6; `tier` the normalized tier;
+    `shop: false` adds NoShop; `grip` overrides a held item's scaled Equip X/Y."""
+    if not armour:
+        return
+    doll_points = load_doll_points()
+    for key, spec in armour.items():
+        where = f'{SOURCE} {section} {key}'
+        item_id = spec.get('id')
+        if item_id not in id_range:
+            raise BuildError(f'{where}: {section} ids are {id_range.start}-{id_range.stop - 1}')
         weights = spec.get('weights')
         if not (isinstance(weights, list) and len(weights) == 6 and all(isinstance(w, int) and w >= 0 for w in weights)):
             raise BuildError(f'{where}: weights are six whole numbers (treasure levels 1-6)')
         tier = spec.get('tier')
         if tier not in range(1, 7):
             raise BuildError(f'{where}: tier is 1-6')
-        slot = xeenlib.cell(items.like_row(spec.get('like'), where), 4)
-        if slot not in ARMOUR_SLOTS:
-            raise BuildError(f"{where}: like {spec.get('like')} is a {slot}, not a worn armour slot")
+        spec, slot, points = own_art(items, spec, where, doll_points)
+        if slot not in slots:
+            raise BuildError(f"{where}: like {spec.get('like')} is a {slot}, not one of {slots}")
         flags = [f'World:{xeenlib.WORLD_ID}'] + ([] if spec.get('shop', True) else ['NoShop'])
-        items.add(key, dict(spec, icon=icon), flags, where, tier=tier, doll_points=doll_points[item_id])
-        items.random.add([str(item_id), icon] + [str(w) for w in weights] + [spec['name']], origin=key)
+        items.add(key, spec, flags, where, tier=tier, doll_points=points)
+        items.random.add([str(item_id), spec['icon']] + [str(w) for w in weights] + [spec['name']], origin=key)
 
 
 def build(ctx):
@@ -284,6 +337,7 @@ def build(ctx):
     add_spellbooks(items, source.get('spellbooks'))
 
     sets = source.get('sets') or {}
+    doll_points = load_doll_points()
     for key, spec in (source.get('artifacts') or {}).items():
         where = f'{SOURCE} artifacts {key}'
         rarity = spec.get('rarity', 'Artifact')
@@ -306,9 +360,15 @@ def build(ctx):
         # engine's EquipWithoutSkill); the skill still adds its bonus for those who have it.
         if spec.get('any_class'):
             flags = flags + ['EquipWithoutSkill']
+        # The second delivery's artifacts (D-247, 12800-12899) wear the contributor's art; every other one an engine
+        # item's skin (U-1).
+        own = spec.get('id') in OWN_ART_ARTIFACT_RANGE
+        points = None
+        if own:
+            spec, _, points = own_art(items, spec, where, doll_points)
         items.add(key, spec, flags, where, rarity=rarity, tier=6,
                   set_id=f'{xeenlib.WORLD_ID}:set/{set_key}' if set_key else '', effect_profile=profile,
-                  borrowed_skin=True)
+                  borrowed_skin=not own, doll_points=points)
         if profile:
             items.effects.add([spec['id'], profile] + items.effect_cells(spec['effects'], where), origin=key)
 
@@ -322,9 +382,11 @@ def build(ctx):
                        + items.effect_cells(spec.get('effects') or {}, where), origin=key)
 
     add_armour(items, source.get('armour') or {})
+    add_armour(items, source.get('accessories') or {}, 'accessories', ACCESSORY_ID_RANGE, ACCESSORY_SLOTS)
 
     if any(source.get(field) for field in ('bases', 'ladders', 'material_names', 'prices')):
-        raise BuildError(f'{SOURCE}: the world adds no equipment bases beyond `armour` (DECISIONS U-1, U-20)')
+        raise BuildError(f'{SOURCE}: the world adds no equipment bases beyond `armour` and `accessories` '
+                         '(DECISIONS U-1, U-20, U-21)')
 
     ctx.shared['items'] = dict(items.ids)
     ctx.shared['icons_needed'] = list(items.icons_needed)

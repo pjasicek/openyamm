@@ -11,9 +11,11 @@
 #include "game/items/ItemRuntime.h"
 #include "game/maps/MapRuntimeRestrictions.h"
 #include "game/party/LloydsBeaconRuntime.h"
+#include "game/party/SpellCooldowns.h"
 #include "game/party/SpellSchool.h"
 #include "game/party/SpellIds.h"
 #include "game/party/WorldSpells.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SoloTalents.h"
 #include "game/tables/MonsterTable.h"
@@ -101,6 +103,28 @@ SpellSourcePoint handProjectileSource(const PartySpellCastRequest &request, cons
     };
 }
 
+}
+
+std::array<float, 3> partyMissileVolleySource(const PartyMissileVolley &volley, float partyX, float partyY,
+    float footZ, std::optional<std::pair<float, float>> viewYawPitch)
+{
+    const SpellSourcePoint fallback = {
+        .x = partyX + volley.sourceOffsetX, .y = partyY + volley.sourceOffsetY, .z = footZ + volley.sourceOffsetZ};
+    PartySpellCastRequest view;
+    view.handScreenPoint = volley.handScreenPoint;
+    view.hasViewTransform = volley.handScreenPoint.has_value();
+    view.viewX = partyX + volley.viewOffsetX;
+    view.viewY = partyY + volley.viewOffsetY;
+    view.viewZ = footZ + volley.viewOffsetZ;
+    view.viewYawRadians = viewYawPitch ? viewYawPitch->first : volley.viewYawRadians;
+    view.viewPitchRadians = viewYawPitch ? viewYawPitch->second : volley.viewPitchRadians;
+    view.viewAspectRatio = volley.viewAspectRatio;
+    const SpellSourcePoint source = handProjectileSource(view, fallback);
+    return {source.x, source.y, source.z};
+}
+
+namespace
+{
 SpellSourcePoint offsetPartyProjectileSourceForMember(
     const PartySpellCastRequest &request,
     const SpellSourcePoint &source,
@@ -328,6 +352,29 @@ std::string spellWorldUnavailableText(SpellId spellId, bool indoorMap)
 
 // Whether the map's spells follow the indoor rules: every map but one open to the sky (an outdoor map, or a BLV its
 // world declares open: IGameplayWorldRuntime::isOpenAirMap).
+// What refuses a Town Portal at this place and moment (PartySpellSystem::townPortalRefusal).
+enum class TownPortalBlock
+{
+    None,
+    Map,
+    Enemies
+};
+
+TownPortalBlock townPortalBlock(const Party &party, const IGameplayWorldRuntime &worldRuntime)
+{
+    if (!worldRuntime.allowsTownPortal())
+    {
+        return TownPortalBlock::Map;
+    }
+
+    if (party.rules().monsters.teleportBlockedNearEnemies() && partyHasYellowAlert(worldRuntime))
+    {
+        return TownPortalBlock::Enemies;
+    }
+
+    return TownPortalBlock::None;
+}
+
 bool spellsIndoors(const IGameplayWorldRuntime &worldRuntime)
 {
     return !worldRuntime.isOpenAirMap();
@@ -451,6 +498,34 @@ void appendAffectedCharacterIndex(std::vector<size_t> &indices, size_t memberInd
     if (std::find(indices.begin(), indices.end(), memberIndex) == indices.end())
     {
         indices.push_back(memberIndex);
+    }
+}
+
+// Power Draw's refund: the points go one at a time to the members who can act and are below their full spell points,
+// in turn, until none is left or every one is full.
+void sharePowerDrawRefund(Party &party, int points, std::vector<size_t> &affectedIndices)
+{
+    bool gave = true;
+
+    while (points > 0 && gave)
+    {
+        gave = false;
+
+        for (size_t memberIndex = 0; memberIndex < party.members().size() && points > 0; ++memberIndex)
+        {
+            Character *pMember = party.member(memberIndex);
+
+            if (pMember == nullptr || !GameMechanics::canAct(*pMember)
+                || pMember->spellPoints >= party.reachableMaximumSpellPoints(memberIndex))
+            {
+                continue;
+            }
+
+            ++pMember->spellPoints;
+            --points;
+            gave = true;
+            appendAffectedCharacterIndex(affectedIndices, memberIndex);
+        }
     }
 }
 
@@ -899,6 +974,26 @@ std::optional<BackendSpellRule> resolveBackendSpellRule(const Party *pParty, uin
                 pParty != nullptr && castsFleetFoot(*pParty, spellId) ? PartyBuffId::FleetFoot : PartyBuffId::Fly);
         case SpellId::WingBuffet:
             return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::AreaEffect);
+        // Arcane Magic (ArcaneSpellRules.h).
+        case SpellId::ArcaneMagicArrow:
+        case SpellId::ArcaneMissiles:
+            return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::Projectile);
+        case SpellId::ArcaneWardingRune:
+            return makeBackendSpellRule(PartySpellCastTargetKind::GroundPoint, PartySpellCastEffectKind::AreaEffect);
+        case SpellId::ArcaneTimeStop:
+            return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::AreaEffect);
+        case SpellId::ArcaneForceWave:
+        case SpellId::ArcaneManaStorm:
+            return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::AreaEffect);
+        case SpellId::ArcaneSilence:
+        case SpellId::ArcaneMark:
+        case SpellId::ArcanePowerDraw:
+            return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::ActorEffect);
+        // Spell Reaver is aimed at a monster and bursts round it.
+        case SpellId::ArcaneSpellReaver:
+            return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::AreaEffect);
+        case SpellId::ArcaneCage:
+            return makeBackendSpellRule(PartySpellCastTargetKind::GroundPoint, PartySpellCastEffectKind::AreaEffect);
         default:
             return std::nullopt;
     }
@@ -1564,13 +1659,40 @@ PartySpellCastResult PartySpellSystem::castSpell(
     const SpellRules &spellRules = party.rules().spells;
     const SpellMasteryNumbers spellNumbers = spellNumbersAtMastery(*pSpellEntry, skillMastery);
     result.manaCost = static_cast<uint32_t>(spellRules.manaCost(spellCast, spellNumbers.manaCost));
-    const int baseSpellRecoveryTicks = spellRules.recoveryTicks(spellCast, spellNumbers.recoveryTicks);
+    const int tableRecoveryTicks = spellNumbers.recoveryTicks;
+    const int baseSpellRecoveryTicks = spellRules.recoveryTicks(spellCast, tableRecoveryTicks);
+    // Arcane Missiles: the table's cost is a missile's. A party pays the volley at the cast; a solo hero channels it
+    // in real time, paying each missile as it leaves (PartyMissileVolley). One action fires every missile in
+    // turn-based combat.
+    const bool arcaneMissiles = spellIdFromValue(request.spellId) == SpellId::ArcaneMissiles;
+    const bool turnBasedWorld = worldRuntime.turnBasedActorMode() != ActorTurnBasedMode::RealTime;
+    const bool missileChannel = arcaneMissiles && party.soloRun() && !turnBasedWorld;
+    const uint32_t missileCount = std::max<uint32_t>(1, spellNumbers.projectileCount);
+    const uint32_t manaPerMissile = result.manaCost;
+
+    if (arcaneMissiles && !missileChannel)
+    {
+        result.manaCost *= missileCount;
+    }
+
+    if (missileChannel && pCaster->channelledSpellId == request.spellId)
+    {
+        return makeFailure(
+            request.spellId,
+            PartySpellCastStatus::Failed,
+            PartySpellCastTargetKind::Actor,
+            PartySpellCastEffectKind::Projectile,
+            Engine::tr("Already channelling"));
+    }
+
     // A ruleset's heal for this spell (MAW's heal table), else Standard's.
     const std::optional<int> rulesetHeal = spellRules.healAmount(spellCast);
     int spellRecoveryTicks = baseSpellRecoveryTicks;
     // What the cast healed and how much of it went past full HP, for rules that reward overhealing (MAW).
     int healedTotal = 0;
     int overhealed = 0;
+    // Power Draw's refund, shared out once the cast is paid for, so the caster's own cost can come back.
+    int powerDrawRefundPoints = 0;
     const auto healTrackedIn = [&healedTotal, &overhealed](Party &healedParty, size_t memberIndex, int amount)
     {
         const Character *pMember = healedParty.member(memberIndex);
@@ -1697,6 +1819,20 @@ PartySpellCastResult PartySpellSystem::castSpell(
 
             return result;
         }
+    }
+
+    // A spell the caster cast too lately (its spells.txt cooldown, SpellCooldowns.h): refused, at no cost.
+    if (const float cooldownLeft = spellCooldownRemaining(*pCaster, request.spellId);
+        request.spendMana && cooldownLeft > 0.0f)
+    {
+        return makeFailure(
+            request.spellId,
+            PartySpellCastStatus::Failed,
+            rule->targetKind,
+            rule->effectKind,
+            Engine::tr("{spell} is ready again in {seconds} s",
+                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")},
+                    {"seconds", int(std::ceil(cooldownLeft))}}));
     }
 
     if (request.spendMana)
@@ -1894,8 +2030,11 @@ PartySpellCastResult PartySpellSystem::castSpell(
     }
     else if (rule->targetKind == PartySpellCastTargetKind::UtilityUi)
     {
+        const TownPortalBlock townPortalBlocked =
+            spellId == SpellId::TownPortal ? townPortalBlock(party, worldRuntime) : TownPortalBlock::None;
+
         // A map that forbids them (world.yml noTeleportMaps, the scene's allow_lloyds_beacon): no window opens.
-        if ((spellId == SpellId::TownPortal && !worldRuntime.allowsTownPortal())
+        if (townPortalBlocked == TownPortalBlock::Map
             || (spellId == SpellId::LloydsBeacon && !worldRuntime.allowsLloydsBeacon()))
         {
             return makeFailureWithRecovery(
@@ -1918,9 +2057,9 @@ PartySpellCastResult PartySpellSystem::castSpell(
             }
         }
 
-        if ((spellId == SpellId::TownPortal || spellId == SpellId::LloydsBeacon)
-            && party.rules().monsters.teleportBlockedNearEnemies()
-            && partyHasYellowAlert(worldRuntime))
+        if (townPortalBlocked == TownPortalBlock::Enemies
+            || (spellId == SpellId::LloydsBeacon && party.rules().monsters.teleportBlockedNearEnemies()
+                && partyHasYellowAlert(worldRuntime)))
         {
             return makeFailure(
                 request.spellId,
@@ -2799,6 +2938,10 @@ PartySpellCastResult PartySpellSystem::castSpell(
         worldRequest.targetY = targetPoint.y;
         worldRequest.targetZ = targetPoint.z;
         worldRequest.targetActorIndex = request.targetActorIndex;
+        // Magic Arrow always hits: it homes on its target. Arcane Missiles home for their whole flight and turn on
+        // another monster when theirs dies.
+        worldRequest.homing = spellId == SpellId::ArcaneMagicArrow || arcaneMissiles;
+        worldRequest.retargetHoming = arcaneMissiles;
 
         // A solo run's Arc talent: a single-target spell's missile leaps on from the monster it strikes, as an arrow
         // with Chaining Arrows does. A spell with a blast never chains (the projectile ends at its blast), and a spell
@@ -2816,7 +2959,101 @@ PartySpellCastResult PartySpellSystem::castSpell(
             }
         }
 
-        castSucceeded = worldRuntime.castPartySpellProjectile(worldRequest);
+        if (!arcaneMissiles)
+        {
+            castSucceeded = worldRuntime.castPartySpellProjectile(worldRequest);
+        }
+        else
+        {
+            // Each missile rolls its own damage and critical hit; a weapon's enchantment joins the first only (MAW).
+            std::vector<PartyMissileVolley::Shot> shots;
+
+            for (uint32_t shotIndex = 0; shotIndex < missileCount; ++shotIndex)
+            {
+                CharacterSpellCast missileCast = castAtLevel(*pSpellEntry, skillMastery, skillLevel);
+                missileCast.withoutWeaponEnchantments = shotIndex > 0;
+                PartyMissileVolley::Shot shot = {};
+                const int rolled = party.rules().combat.rollSpellDamage(missileCast, &shot.critical);
+                shot.damage = casterSpellDamage(party, *pCaster, rolled, mapSpellDamagePercent);
+                shots.push_back(shot);
+            }
+
+            // Missiles aimed at a monster curve in from alternating sides.
+            const auto weave = [&worldRequest](GameplayPartySpellProjectileRequest &missile, size_t shotIndex)
+            {
+                if (missile.targetActorIndex)
+                {
+                    const std::array<float, 3> aim = ArcaneSpell::missileWeaveAim(
+                        {missile.sourceX, missile.sourceY, missile.sourceZ},
+                        {worldRequest.targetX, worldRequest.targetY, worldRequest.targetZ}, shotIndex);
+                    missile.targetX = aim[0];
+                    missile.targetY = aim[1];
+                    missile.targetZ = aim[2];
+                }
+            };
+            GameplayPartySpellProjectileRequest first = worldRequest;
+            first.damage = shots.front().damage;
+            first.critical = shots.front().critical;
+            weave(first, 0);
+            castSucceeded = worldRuntime.castPartySpellProjectile(first);
+
+            // Turn-based: the one action sends every missile now.
+            for (size_t shotIndex = 1; castSucceeded && turnBasedWorld && shotIndex < shots.size(); ++shotIndex)
+            {
+                GameplayPartySpellProjectileRequest missile = worldRequest;
+                missile.damage = shots[shotIndex].damage;
+                missile.critical = shots[shotIndex].critical;
+                weave(missile, shotIndex);
+                worldRuntime.castPartySpellProjectile(missile);
+            }
+
+            if (castSucceeded && !turnBasedWorld && shots.size() > 1)
+            {
+                // The interval runs faster with whatever speeds the caster's recovery: the rules' (haste auras, a
+                // solo run's Onslaught), an implant's, and haste on the member.
+                const float rulesShare = float(baseSpellRecoveryTicks) / float(std::max(1, tableRecoveryTicks));
+                const float progress = std::max(0.05f, pCaster->recoveryProgressMultiplier);
+                PartyMissileVolley volley = {};
+                volley.missile = worldRequest;
+                volley.sourceOffsetX = worldRequest.sourceX - sourceX;
+                volley.sourceOffsetY = worldRequest.sourceY - sourceY;
+                volley.sourceOffsetZ = worldRequest.sourceZ - footZ;
+
+                volley.aimedAtPoint = !worldRequest.targetActorIndex.has_value();
+
+                if (request.hasViewTransform)
+                {
+                    volley.hasView = true;
+                    volley.handScreenPoint = request.handScreenPoint;
+                    volley.viewOffsetX = request.viewX - sourceX;
+                    volley.viewOffsetY = request.viewY - sourceY;
+                    volley.viewOffsetZ = request.viewZ - footZ;
+                    volley.viewYawRadians = request.viewYawRadians;
+                    volley.viewPitchRadians = request.viewPitchRadians;
+                    volley.viewAspectRatio = request.viewAspectRatio;
+                }
+                volley.shots.assign(shots.begin() + 1, shots.end());
+                volley.intervalSeconds = ArcaneSpell::missileIntervalSeconds(skillMastery) * rulesShare
+                    * pCaster->implantRecoveryFactor / progress;
+                volley.channel = missileChannel;
+                volley.manaPerMissile = request.spendMana ? int(manaPerMissile) : 0;
+                volley.channelX = sourceX;
+                volley.channelY = sourceY;
+                volley.channelRecoverySeconds = ticksToRecoverySeconds(ArcaneSpell::MissilesChannelRecoveryTicks);
+                result.missileVolley = std::move(volley);
+            }
+
+            // A party recovers the volley's flight and the table's recovery; a channel recovers once it ends.
+            if (missileChannel)
+            {
+                result.recoverySeconds = 0.0f;
+            }
+            else if (!turnBasedWorld)
+            {
+                result.recoverySeconds += float(missileCount) * ArcaneSpell::missileIntervalSeconds(skillMastery)
+                    * float(baseSpellRecoveryTicks) / float(std::max(1, tableRecoveryTicks));
+            }
+        }
     }
     else if (rule->effectKind == PartySpellCastEffectKind::MultiProjectile)
     {
@@ -2893,6 +3130,9 @@ PartySpellCastResult PartySpellSystem::castSpell(
             const bool hasTarget = worldRuntime.actorInspectState(*request.targetActorIndex, 0, targetBefore);
             const bool hasDrainTarget =
                 spellId == SpellId::Lifedrain && hasTarget && party.rules().combat.lifedrainHealsCasterThird();
+            // Power Draw's first hit on a spellcasting monster returns spell points (ArcaneSpellRules.h).
+            const bool powerDrawRefunds = spellId == SpellId::ArcanePowerDraw && hasTarget
+                && (targetBefore.hasSpell1 || targetBefore.hasSpell2) && !targetBefore.arcane.powerDrawn;
             bool critical = false;
             int damage = rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, critical);
 
@@ -2935,6 +3175,68 @@ PartySpellCastResult PartySpellSystem::castSpell(
                         && party.healMember(request.casterMemberIndex, std::max(1, drainedHealth / 3)))
                     {
                         appendAffectedCharacterIndex(result.affectedCharacterIndices, request.casterMemberIndex);
+                    }
+                }
+            }
+
+            if (castSucceeded && powerDrawRefunds)
+            {
+                GameplayActorInspectState targetAfter = {};
+
+                if (worldRuntime.actorInspectState(*request.targetActorIndex, 0, targetAfter))
+                {
+                    const int dealt = targetBefore.currentHp - std::max(0, targetAfter.currentHp);
+
+                    if (dealt > 0)
+                    {
+                        powerDrawRefundPoints =
+                            ArcaneSpell::powerDrawRefund(dealt, spellRules.powerDrawRefundCap(int(result.manaCost)));
+                        GameplayActorArcaneEffect drawn = {};
+                        drawn.kind = GameplayActorArcaneEffectKind::PowerDrawn;
+                        worldRuntime.applyActorArcaneEffect(*request.targetActorIndex, drawn);
+                    }
+                }
+            }
+
+            // Silence at Master breaks a cast in progress; at Grandmaster it also silences every monster within
+            // 5 m of the target, each under its own diminishing returns.
+            if (castSucceeded && spellId == SpellId::ArcaneSilence && skillMastery >= SkillMastery::Master)
+            {
+                const auto breakCast = [&worldRuntime](size_t actorIndex)
+                {
+                    GameplayRuntimeActorState silenced = {};
+
+                    // Only a cast in progress: castingSpell names the monster's last chosen attack, kept after it.
+                    if (worldRuntime.actorRuntimeState(actorIndex, silenced) && silenced.castingSpell
+                        && !silenced.attackImpactTriggered
+                        && (silenced.animationState == ActorAiAnimationState::AttackRanged
+                            || silenced.animationState == ActorAiAnimationState::AttackMelee))
+                    {
+                        worldRuntime.stunActor(actorIndex, ArcaneSpell::SilenceBreakCastSeconds);
+                    }
+                };
+                breakCast(*request.targetActorIndex);
+
+                if (skillMastery >= SkillMastery::Grandmaster)
+                {
+                    for (const size_t nearbyActorIndex : worldRuntime.collectMapActorIndicesWithinRadius(
+                             targetPoint.x, targetPoint.y, targetPoint.z, ArcaneSpell::SilenceGrandmasterRadius, false,
+                             sourceX, sourceY, sourceZ))
+                    {
+                        GameplayRuntimeActorState nearby = {};
+
+                        if (nearbyActorIndex == *request.targetActorIndex
+                            || !worldRuntime.actorRuntimeState(nearbyActorIndex, nearby) || !nearby.hostileToParty)
+                        {
+                            continue;
+                        }
+
+                        if (worldRuntime.applyPartySpellToActor(nearbyActorIndex, request.spellId, skillLevel,
+                                skillMastery, 0, sourceX, sourceY, footZ,
+                                static_cast<uint32_t>(request.casterMemberIndex), false))
+                        {
+                            breakCast(nearbyActorIndex);
+                        }
                     }
                 }
             }
@@ -3040,7 +3342,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
         const float effectCenterY = request.hasTargetPoint ? targetPoint.y : sourceY;
         const float effectCenterZ = request.hasTargetPoint ? targetPoint.z : (footZ + 64.0f);
 
-        if (spellId == SpellId::FireSpike)
+        if (spellId == SpellId::FireSpike || spellId == SpellId::ArcaneWardingRune)
         {
             castSucceeded = worldRuntime.spawnPartyFireSpikeTrap(
                 static_cast<uint32_t>(request.casterMemberIndex),
@@ -3050,6 +3352,88 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 effectCenterX,
                 effectCenterY,
                 effectCenterZ);
+        }
+        else if (spellId == SpellId::ArcaneForceWave || spellId == SpellId::ArcaneManaStorm
+            || spellId == SpellId::ArcaneSpellReaver || spellId == SpellId::ArcaneCage)
+        {
+            // Arcane Magic's areas (ArcaneSpellRules.h): Force Wave and Mana Storm fill a cone from the party along its
+            // view, Spell Reaver a circle around its monster and Arcane Cage one around the target point. They take
+            // hostile monsters only and are cast (and paid) with none in reach.
+            const bool cone = spellId == SpellId::ArcaneForceWave || spellId == SpellId::ArcaneManaStorm;
+            const float coneYaw =
+                request.hasViewTransform ? request.viewYawRadians : worldRuntime.gameplayCameraYawRadians();
+            const float coneHalfAngle = spellId == SpellId::ArcaneForceWave
+                ? ArcaneSpell::ForceWaveHalfAngleDegrees
+                : ArcaneSpell::manaStormHalfAngleDegrees(skillMastery);
+            const float reach = spellId == SpellId::ArcaneForceWave ? ArcaneSpell::ForceWaveRange
+                : spellId == SpellId::ArcaneManaStorm               ? ArcaneSpell::manaStormRange(skillMastery)
+                : spellId == SpellId::ArcaneSpellReaver             ? ArcaneSpell::reaverRadius(skillMastery)
+                                                                    : ArcaneSpell::cageRadius(skillMastery);
+            const bx::Vec3 center = cone ? bx::Vec3{sourceX, sourceY, footZ + 64.0f} : targetPoint;
+            GameplayActorArcaneEffect reaver = {};
+            reaver.kind = GameplayActorArcaneEffectKind::Reaver;
+            reaver.seconds = ArcaneSpell::reaverSeconds(skillLevel);
+            reaver.stripBuffs = skillMastery >= SkillMastery::Master;
+
+            for (const size_t actorIndex : worldRuntime.collectMapActorIndicesWithinRadius(
+                     center.x, center.y, center.z, reach, cone, sourceX, sourceY, sourceZ))
+            {
+                GameplayRuntimeActorState actor = {};
+
+                if (!worldRuntime.actorRuntimeState(actorIndex, actor) || actor.isDead || !actor.hostileToParty
+                    || (cone
+                        && !ArcaneSpell::insideCone(sourceX, sourceY, coneYaw, coneHalfAngle, reach, actor.preciseX,
+                            actor.preciseY, float(actor.radius))))
+                {
+                    continue;
+                }
+
+                bool critical = false;
+                const int spellDamage = spellId == SpellId::ArcaneCage
+                    ? 0
+                    : rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, critical);
+
+                if (!worldRuntime.applyPartySpellToActor(actorIndex, request.spellId, skillLevel, skillMastery,
+                        spellDamage, sourceX, sourceY, footZ, static_cast<uint32_t>(request.casterMemberIndex),
+                        critical))
+                {
+                    continue;
+                }
+
+                if (spellId == SpellId::ArcaneForceWave)
+                {
+                    const float deltaX = actor.preciseX - sourceX;
+                    const float deltaY = actor.preciseY - sourceY;
+                    const float length = std::sqrt(deltaX * deltaX + deltaY * deltaY);
+                    const float directionX = length > 0.01f ? deltaX / length : std::cos(coneYaw);
+                    const float directionY = length > 0.01f ? deltaY / length : std::sin(coneYaw);
+                    worldRuntime.pushActor(
+                        actorIndex, directionX, directionY, ArcaneSpell::forceWavePushDistance(skillMastery));
+                    worldRuntime.stunActor(actorIndex, ArcaneSpell::ForceWaveStaggerSeconds);
+                }
+                else if (spellId == SpellId::ArcaneSpellReaver)
+                {
+                    worldRuntime.applyActorArcaneEffect(actorIndex, reaver);
+                }
+            }
+
+            // The cone's wave or storm from the party's feet along its view; the burst on the floor, under the
+            // Reaver's monster. A cage's look is its break, where it ends (the world's showArcaneHolds).
+            float burstFloorZ = targetPoint.z;
+            GameplayRuntimeActorState reaverTarget = {};
+
+            if (spellId == SpellId::ArcaneSpellReaver && request.targetActorIndex
+                && worldRuntime.actorRuntimeState(*request.targetActorIndex, reaverTarget))
+            {
+                burstFloorZ = reaverTarget.preciseZ;
+            }
+
+            if (spellId != SpellId::ArcaneCage)
+            {
+                worldRuntime.spawnSpellAreaVisual(request.spellId, cone ? sourceX : targetPoint.x,
+                    cone ? sourceY : targetPoint.y, cone ? footZ : burstFloorZ, cone ? coneYaw : 0.0f);
+            }
+            castSucceeded = true;
         }
         else
         {
@@ -3094,6 +3478,26 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     Engine::tr(SpellFailedText));
             }
 
+            if (spellId == SpellId::ArcaneTimeStop)
+            {
+                std::string failureText;
+
+                if (!worldRuntime.tryStartTimeStop(request.casterMemberIndex, skillLevel, failureText))
+                {
+                    return makeFailure(
+                        request.spellId,
+                        PartySpellCastStatus::Failed,
+                        rule->targetKind,
+                        rule->effectKind,
+                        failureText.empty() ? Engine::tr(SpellFailedText) : failureText);
+                }
+
+                castSucceeded = true;
+                // The screen's creation follows the world's stop (GameplayFxService::updateTimeStopPresentation), so
+                // every co-op player sees it; no cast pulse here.
+                worldRuntime.spawnSpellAreaVisual(request.spellId, sourceX, sourceY, footZ, 0.0f);
+            }
+
             if (spellId == SpellId::Armageddon)
             {
                 std::string failureText;
@@ -3129,7 +3533,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     ? 8192.0f
                     : 4096.0f;
             std::vector<size_t> actorIndices;
-            if (effectRadius > 0.0f && spellId != SpellId::Armageddon)
+            if (effectRadius > 0.0f && spellId != SpellId::Armageddon && spellId != SpellId::ArcaneTimeStop)
             {
                 if (areaSpellAffectsVisibleCreatures(spellId))
                 {
@@ -3319,6 +3723,11 @@ PartySpellCastResult PartySpellSystem::castSpell(
             !request.quickCast);
     }
 
+    if (powerDrawRefundPoints > 0)
+    {
+        sharePowerDrawRefund(party, powerDrawRefundPoints, result.affectedCharacterIndices);
+    }
+
     if (healedTotal > 0)
     {
         spellRules.afterHeal(party, request.casterMemberIndex, healedTotal, overhealed, int(result.manaCost),
@@ -3328,6 +3737,12 @@ PartySpellCastResult PartySpellSystem::castSpell(
     if (request.applyRecovery && result.recoverySeconds > 0.0f)
     {
         party.applyRecoveryToMember(request.casterMemberIndex, result.recoverySeconds);
+    }
+
+    // The spell's cooldown on a caster who paid for the cast (a scroll's, a hireling's and a debug cast have none).
+    if (request.spendMana)
+    {
+        startSpellCooldown(*pCaster, request.spellId, pSpellEntry->cooldownSeconds);
     }
 
     // The playthrough statistics count the members' casts (MM9 hirelings' casts are their own).
@@ -4042,6 +4457,22 @@ std::optional<PartySpellDescriptor> PartySpellSystem::describeSpell(uint32_t spe
     }
 
     return descriptor;
+}
+
+std::optional<std::string> PartySpellSystem::townPortalRefusal(
+    const Party &party, const IGameplayWorldRuntime &worldRuntime)
+{
+    switch (townPortalBlock(party, worldRuntime))
+    {
+        case TownPortalBlock::Map:
+            return Engine::tr(SpellFailedText);
+        case TownPortalBlock::Enemies:
+            return party.rules().monsters.teleportBlockedText(true);
+        case TownPortalBlock::None:
+            break;
+    }
+
+    return std::nullopt;
 }
 
 bool PartySpellSystem::worldAllowsSpell(const Party &party, const IGameplayWorldRuntime &worldRuntime, uint32_t spellId)

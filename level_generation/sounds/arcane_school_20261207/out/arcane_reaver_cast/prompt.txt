@@ -1,0 +1,10 @@
+A magical crystal shard launched from a hand: a sharp rising glassy whistle, a thin shimmering crystalline swish, a quick bright sparkle. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 80
+loudness_db: -9

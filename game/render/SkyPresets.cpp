@@ -366,7 +366,7 @@ public:
     bool applyPreset(const YAML::Node &node, SkyPreset &preset, const std::string &where)
     {
         if (!checkKeys(node, {"inherits", "keys", "sun_disc_degrees", "moon_disc_degrees", "moon_texture",
-                "moon_phase_offset", "below_horizon", "fog_tint_sky_mix", "horizon_ring", "stars", "orbit_ring",
+                "moon_phase_offset", "moon_phase", "below_horizon", "fog_tint_sky_mix", "horizon_ring", "stars", "orbit_ring",
                 "clouds", "storm", "draw_sky", "void", "eclipse", "sun_direction"}, where)
             || !applyVoidLook(node["void"], preset.voidLook, where + ".void"))
         {
@@ -385,6 +385,18 @@ public:
             || !readOptionalFloat(node, "moon_phase_offset", preset.moonPhaseOffset, 0.0f, 1.0f, where))
         {
             return false;
+        }
+
+        if (node["moon_phase"])
+        {
+            float phase = 0.0f;
+
+            if (!readOptionalFloat(node, "moon_phase", phase, 0.0f, 1.0f, where))
+            {
+                return false;
+            }
+
+            preset.moonPhase = phase;
         }
 
         if (const YAML::Node sun = node["sun_direction"]; sun)

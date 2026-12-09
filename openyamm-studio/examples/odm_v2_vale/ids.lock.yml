@@ -1,0 +1,6 @@
+format: 0
+events:
+  "evt:door:building:home#1": 1
+  "evt:name:building:home#1": 2
+  evt:thing:far_tower: 3
+  evt:thing:near_tower: 4

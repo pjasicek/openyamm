@@ -237,7 +237,11 @@ void OutdoorGameplayInputController::updateCameraFromInput(
                         view.setStatusBarEvent(view.m_pOutdoorPartyRuntime->movementStatusText());
                     }
 
-                    if (frameAdvanceResult.shouldOpenEventDialog)
+                    // A dialogue already on screen stays as it is, as indoors (ensurePendingEventDialogPresented): in
+                    // co-op the world runs under the host's shop, and presenting it again for a map timer or a
+                    // monster another player killed closed its Sell screen every few seconds (Discord, 2026-12-04).
+                    if (frameAdvanceResult.shouldOpenEventDialog
+                        && !view.m_gameSession.gameplayScreenRuntime().activeEventDialog().isActive)
                     {
                         if (view.m_pOutdoorWorldRuntime != nullptr)
                         {

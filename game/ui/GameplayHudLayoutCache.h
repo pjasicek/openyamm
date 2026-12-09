@@ -23,6 +23,8 @@ struct GameplayHudLayoutEntry
     bool standard = false;
     bool widescreen = false;
     bool followerPanel = false;
+    // OutdoorTopBar or inside it: a solo run's top bar; off a solo run the minimap cluster draws its parts.
+    bool topBar = false;
 
     bool visibleIn(GameplayHudLayoutMode layout, bool followerPanelOpen) const
     {
@@ -71,6 +73,7 @@ public:
             entry.overlay = descendantOfAny(manager, *pLayout, {"outdoorbasebar"});
             entry.standard = descendantOfAny(manager, *pLayout, {"outdoorstandardbasebar", "outdoorstandardtopbar"});
             entry.followerPanel = descendantOfAny(manager, *pLayout, {"outdoorfollowerpanel"});
+            entry.topBar = descendantOfAny(manager, *pLayout, {"outdoortopbar"});
             entry.widescreen = entry.followerPanel || descendantOfAny(manager, *pLayout, {
                 "outdoorfollowertoggle", "outdoorgameplaybasebar", "outdoortopbar", "outdooroptionsbar", "outdoorgoldbar",
                 "outdoorfoodrestbar", "outdoorflybufficon", "outdoorlevitatebufficon",
@@ -126,6 +129,8 @@ private:
             || normalizedLayoutId == "outdoorgameplaybasebar_ornleft2"
             || normalizedLayoutId == "outdoorgameplaybasebar_ornright1"
             || normalizedLayoutId == "outdoorgameplaybasebar_ornright2"
+            // The clock's plate: a solo run's on the minimap's lower rim, else the minimap cluster's ledger.
+            || normalizedLayoutId == "obsidianminimapclockplate"
             || normalizedLayoutId == "outdoormobileinspectbutton"
             || normalizedLayoutId == "outdoormobileoverlayinspectbutton"
             || normalizedLayoutId == "outdoormobileinspectbuttonicon"

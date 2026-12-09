@@ -1,0 +1,9 @@
+A busy room of sound grinding to a halt like a tape machine stopping: wind, rumble and noise sliding down in pitch, slower and slower, dragged to a dead stop. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

@@ -8,12 +8,16 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr std::array<uint32_t, 37> DamageSpells = {
+// The Arcane school's damaging spells (Magic Arrow, Force Wave, Spell Reaver, Arcane Missiles, Warding Rune, Power
+// Draw, Mana Storm: 133, 134, 137-140, 142) follow MAW's own; Silence (135) and Arcane Cage (141) are crowd control.
+constexpr std::array<uint32_t, 44> DamageSpells = {
     2, 6, 7, 8, 9, 10, 11, 15, 18, 20, 22, 24, 26, 29, 32, 37, 39, 41, 43,
     44, 52, 59, 65, 70, 76, 78, 79, 84, 87, 90, 93, 97, 98, 99, 103, 111, 123,
+    133, 134, 137, 138, 139, 140, 142,
 };
 constexpr std::array<uint32_t, 6> HealSpells = {49, 54, 55, 68, 74, 77};
-constexpr std::array<uint32_t, 13> CrowdControlSpells = {34, 35, 48, 60, 62, 63, 66, 81, 92, 94, 96, 113, 122};
+constexpr std::array<uint32_t, 15> CrowdControlSpells = {
+    34, 35, 48, 60, 62, 63, 66, 81, 92, 94, 96, 113, 122, 135, 141};
 
 template <size_t Size>
 bool contains(const std::array<uint32_t, Size> &list, uint32_t spellId)
@@ -76,7 +80,9 @@ int mawSpellManaCost(
 
 int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill)
 {
-    return int(std::floor(tableDelay * std::pow(1.015, ascensionSkill - schoolSkill) + 0.5));
+    // Ascension above the school no longer slows the cast; mawCrowdControlMinutes takes the time it held back off the
+    // duration instead (user, 2026-12-08).
+    return int(std::floor(tableDelay * std::pow(1.015, std::min(ascensionSkill - schoolSkill, 0.0)) + 0.5));
 }
 
 const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
@@ -85,8 +91,11 @@ const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
     // monster for hours at MAW's skill levels (issue #60): here it is a control spell like Enslave (DEVIATIONS.md),
     // in Austerity with the old Enslave's chance and time (its mana stays the table's, as MAW's for a spell outside
     // CCMAP).
+    // Arcane Silence (135, control group) and Arcane Cage (141, paralysis) are OpenYAMM's own rows
+    // (ARCANE_IMPLEMENTATION.md phase 2): Silence 6 minutes at Grandmaster (12 seconds, as Slow), Cage 3 (6 seconds,
+    // the study's cap, as Paralyze); their Austerity columns copy Mass Fear's and Paralyze's.
     // Columns: id, minutes, group, flat, no Ascension; then the old chance per point, minutes, base and scaling cost.
-    static constexpr std::array<MawCrowdControlSpell, 13> Spells = {{
+    static constexpr std::array<MawCrowdControlSpell, 15> Spells = {{
         {35, 6, 1, false, false, 0.03, 6, 1, 3},
         {60, 10, 2, false, false, 0.05, 7, 5, 4},
         {113, 10, 2, false, false, 0.05, 12, 1, 4},
@@ -100,6 +109,8 @@ const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
         {48, 5, 2, false, false, 0.005, 5, 1, 0.5},
         {94, 10, 2, false, false, 0.07, 4, 1, 1.5},
         {102, 5, 2, false, false, 0.07, 4, 1, 1},
+        {135, 6, 2, false, false, 0.1, 5, 1, 0.5},
+        {141, 3, 3, false, false, 0.04, 4, 1, 3},
     }};
 
     for (const MawCrowdControlSpell &spell : Spells)
@@ -124,6 +135,7 @@ double mawCrowdControlMinutes(
     const MawCrowdControlSpell &spell,
     SkillMastery mastery,
     double ascensionSkill,
+    double schoolSkill,
     int resistance,
     bool soloParty)
 {
@@ -133,7 +145,10 @@ double mawCrowdControlMinutes(
 
     if (!spell.ignoresAscension)
     {
-        minutes *= std::pow(1.015, std::max(ascensionSkill, 0.0)) / (1 + std::max(resistance, 0) / 100.0);
+        // MAW's 1.015^Ascension, less the slowdown mawCrowdControlDelay no longer makes for Ascension above the
+        // school: 1.015^min(Ascension, school).
+        const double grown = std::min(std::max(ascensionSkill, 0.0), std::max(schoolSkill, 0.0));
+        minutes *= std::pow(1.015, grown) / (1 + std::max(resistance, 0) / 100.0);
     }
 
     return minutes * (soloParty ? 2 : 1);

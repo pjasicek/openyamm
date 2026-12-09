@@ -14,6 +14,7 @@
 #include "game/fx/EffectRenderer.h"
 #include "game/fx/MistWisps.h"
 #include "game/render/ShieldDomeRenderer.h"
+#include "game/render/SpellAreaMarkerRenderer.h"
 #include "game/outdoor/OutdoorCollisionData.h"
 #include "game/outdoor/OutdoorDistantSea.h"
 #include "game/outdoor/OutdoorLightingRuntime.h"
@@ -554,18 +555,6 @@ public:
 
     using HeldInventoryItemState = GameplayUiController::HeldInventoryItemState;
 
-    struct SpellAreaPreviewCacheState
-    {
-        bool valid = false;
-        uint32_t spellId = 0;
-        float targetX = 0.0f;
-        float targetY = 0.0f;
-        float targetZ = 0.0f;
-        float radius = 0.0f;
-        float lastRefreshElapsedTime = -1000.0f;
-        std::vector<TexturedTerrainVertex> vertices;
-    };
-
     using SpellbookPointerTarget = GameplaySpellbookPointerTarget;
 
     using SpellbookState = GameplayUiController::SpellbookState;
@@ -756,7 +745,6 @@ private:
     bgfx::ProgramHandle m_hudTintedProgramHandle = BGFX_INVALID_HANDLE;
     // The HUD draw list's program: the texture times the vertex colour.
     bgfx::ProgramHandle m_hudDrawListProgramHandle = BGFX_INVALID_HANDLE;
-    bgfx::ProgramHandle m_spellAreaPreviewProgramHandle;
     bgfx::ProgramHandle m_outdoorLitBillboardProgramHandle;
     bgfx::ProgramHandle m_outdoorTexturedFogProgramHandle;
     bgfx::ProgramHandle m_outdoorTexturedFogShadowProgramHandle = BGFX_INVALID_HANDLE;
@@ -864,10 +852,6 @@ private:
     bgfx::UniformHandle m_outdoorFogDistancesUniformHandle;
     bgfx::UniformHandle m_outdoorCameraPositionUniformHandle;
     bgfx::UniformHandle m_secretPulseParamsUniformHandle;
-    bgfx::UniformHandle m_spellAreaPreviewParams0UniformHandle;
-    bgfx::UniformHandle m_spellAreaPreviewParams1UniformHandle;
-    bgfx::UniformHandle m_spellAreaPreviewColorAUniformHandle;
-    bgfx::UniformHandle m_spellAreaPreviewColorBUniformHandle;
     float m_elapsedTime;
     float m_framesPerSecond;
     float m_lastOutdoorFxLightUniformUpdateElapsedTime = -1.0f;
@@ -898,6 +882,7 @@ private:
     WorldFxRenderResources m_worldFxRenderResources;
     EffectRenderer m_effectRenderer;
     ShieldDomeRenderer m_shieldDomeRenderer;
+    SpellAreaMarkerRenderer m_spellAreaMarkerRenderer;
     Engine::ModelRenderer m_modelRenderer;
     Engine::ModelRenderLighting m_eyeModelLighting;
     bool m_hasEyeModelLighting = false;
@@ -1034,7 +1019,6 @@ private:
     std::optional<size_t> m_lastAdventurersInnPortraitClickedIndex;
     uint64_t m_lastMeteorShowerImpactSoundTicks = 0;
     uint64_t m_lastStarburstImpactSoundTicks = 0;
-    SpellAreaPreviewCacheState m_spellAreaPreviewCache;
     bool m_cachedHoverInspectHitValid;
     uint64_t m_lastHoverInspectUpdateNanoseconds;
     InspectHit m_cachedHoverInspectHit;

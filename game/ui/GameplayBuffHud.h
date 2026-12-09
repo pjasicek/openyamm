@@ -6,6 +6,8 @@
 #include "game/ui/GameplayOverlayTypes.h"
 #include <algorithm>
 #include <array>
+#include <optional>
+#include <string>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -292,6 +294,17 @@ std::vector<GameplayAuraLine> gameplayUnslottedAuraLines(
     const SpellTable *pSpellTable);
 std::optional<GameplayBuffHudEntry> gameplayMovementBuffAtPoint(GameplayScreenRuntime &context,
     int width, int height, float x, float y);
+// A buff's time as a short tag: "2h", "8m", "45s" (rounded up).
+std::string gameplayBuffShortTime(float remainingSeconds);
+// The skull and armour-doll panels are medallions on the minimap's left rim (MinimapClusterLayout.h), each shown
+// while a buff of its own is active.
+bool gameplayBuffMedallionShown(const Party &party, GameplayBuffPresentation presentation);
+// The medallion's buff that ends soonest within GameplayBuffExpiryWarningSeconds (a held aura never ends), if any:
+// its rim turns amber and a tag under it shows that buff's time.
+std::optional<PartyBuffId> gameplayBuffMedallionExpiring(const Party &party, GameplayBuffPresentation presentation);
+// The shown medallion's rect when the point is inside its circle.
+std::optional<GameplayResolvedHudLayoutElement> gameplayBuffMedallionAt(GameplayScreenRuntime &context,
+    const Party &party, GameplayBuffPresentation presentation, int width, int height, float x, float y);
 void renderGameplayBuffHud(GameplayScreenRuntime &context, int width, int height);
 GameplayHudPointerTarget gameplayBuffHudTarget(GameplayScreenRuntime &context,
     int width, int height, float x, float y);

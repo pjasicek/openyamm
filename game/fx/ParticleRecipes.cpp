@@ -54,7 +54,7 @@ constexpr uint32_t ProjectileFxBloodRed = 0xff0000f0u;
 constexpr uint32_t ProjectileFxRed = 0xff0000ffu;
 constexpr uint32_t ProjectileFxWhite = 0xffffffffu;
 
-constexpr std::array<std::string_view, 64> ProjectileRecipeNames = {
+constexpr std::array<std::string_view, 73> ProjectileRecipeNames = {
     "none",
     "fire_bolt",
     "fireball",
@@ -116,6 +116,15 @@ constexpr std::array<std::string_view, 64> ProjectileRecipeNames = {
     "cold_trap",
     "poison_trap",
     "armageddon",
+    "arcane_magic_arrow",
+    "arcane_force_wave",
+    "arcane_spell_reaver",
+    "arcane_missiles",
+    "arcane_warding_rune",
+    "arcane_power_draw",
+    "arcane_cage",
+    "arcane_mana_storm",
+    "arcane_time_stop",
     "generic_particle_trail",
     "generic_fire_trail",
     "generic_line_trail",
@@ -689,6 +698,31 @@ ProjectileRecipe classifyProjectileRecipe(
     const std::string &spriteName,
     uint16_t objectFlags)
 {
+    // The Arcane spells borrow Mind Blast's and Psychic Shock's objects: their spell decides before the names.
+    switch (spellIdFromValue(uint32_t(std::max(0, spellId))))
+    {
+        case SpellId::ArcaneMagicArrow:
+            return ProjectileRecipe::ArcaneMagicArrow;
+        case SpellId::ArcaneForceWave:
+            return ProjectileRecipe::ArcaneForceWave;
+        case SpellId::ArcaneSpellReaver:
+            return ProjectileRecipe::ArcaneSpellReaver;
+        case SpellId::ArcaneMissiles:
+            return ProjectileRecipe::ArcaneMissiles;
+        case SpellId::ArcaneWardingRune:
+            return ProjectileRecipe::ArcaneWardingRune;
+        case SpellId::ArcanePowerDraw:
+            return ProjectileRecipe::ArcanePowerDraw;
+        case SpellId::ArcaneCage:
+            return ProjectileRecipe::ArcaneCage;
+        case SpellId::ArcaneManaStorm:
+            return ProjectileRecipe::ArcaneManaStorm;
+        case SpellId::ArcaneTimeStop:
+            return ProjectileRecipe::ArcaneTimeStop;
+        default:
+            break;
+    }
+
     if (spellId <= 0)
     {
         // Chest traps share the monster missiles' sprites, so their names decide first.
@@ -1691,7 +1725,7 @@ float projectileRecipeBackOffset(ProjectileRecipe recipe, uint16_t radius)
 
 bool projectileRecipeIsBindingOnly(ProjectileRecipe recipe)
 {
-    return recipe >= ProjectileRecipe::Arrow && recipe <= ProjectileRecipe::Armageddon;
+    return recipe >= ProjectileRecipe::Arrow && recipe <= ProjectileRecipe::ArcaneTimeStop;
 }
 
 bool projectileRecipeUsesDedicatedImpactFx(ProjectileRecipe recipe)

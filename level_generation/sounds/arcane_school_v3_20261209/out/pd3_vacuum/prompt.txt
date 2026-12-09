@@ -1,0 +1,9 @@
+A vacuum-like magical siphon: air and energy sucked inward in reverse, a buzzing tether humming and crackling, finishing with a muffled deep impact. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

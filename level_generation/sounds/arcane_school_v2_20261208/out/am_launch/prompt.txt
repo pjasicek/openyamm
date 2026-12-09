@@ -1,0 +1,10 @@
+A single bolt of magic energy fired: a punchy deep pulse thump with a bright crystalline zip flying away. Very short and tight. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

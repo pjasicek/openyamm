@@ -48,6 +48,8 @@ struct ShieldGradeDefinition
     std::string hitSound;
     std::string breakSound;
     std::string regenSound;
+
+    bool operator==(const ShieldGradeDefinition &) const = default;
 };
 
 // A placeholder sound: the game plays `name` (a file of that name in a world's or the engine's audio folder, found
@@ -56,6 +58,8 @@ struct ShieldSoundDefinition
 {
     std::string name;
     std::string fallback;
+
+    bool operator==(const ShieldSoundDefinition &) const = default;
 };
 
 struct MonsterShieldProfile
@@ -95,6 +99,8 @@ struct ShieldOverloadRules
 {
     float chance = 0.1f;
     float remainingFraction = 0.5f;
+
+    bool operator==(const ShieldOverloadRules &) const = default;
 };
 
 // The EMP grenade (use action throwEmpGrenade): every hostile shield within radius of the party keeps
@@ -104,6 +110,8 @@ struct EmpGrenadeRules
     float radius = 600.0f;
     float remainingFraction = 0.5f;
     float machineStunSeconds = 2.0f;
+
+    bool operator==(const EmpGrenadeRules &) const = default;
 };
 
 // The party's personal shields (fed by items' personal_shield and the Shield Tech skill).
@@ -124,6 +132,8 @@ struct PartyShieldRules
     int shieldCellPoints = 200;
     float shieldCellSeconds = 60.0f;
     float shieldBurstFraction = 0.5f;
+
+    bool operator==(const PartyShieldRules &) const = default;
 };
 
 // What a party weapon's tech skill adds to its hit against a shielded monster (Energy Guns and Energy Blades

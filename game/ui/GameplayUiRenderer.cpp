@@ -10,6 +10,7 @@
 #include "game/ui/GameplayQuickItems.h"
 #include "game/ui/GameplayUiRenderer.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/MinimapClusterLayout.h"
 
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/gameplay/GameMechanics.h"
@@ -26,11 +27,13 @@
 #include "game/tables/NpcDialogTable.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdio>
 #include <initializer_list>
 #include <limits>
 #include <string_view>
+#include <utility>
 #include <unordered_map>
 #include <vector>
 
@@ -462,26 +465,139 @@ void renderPortraitReadiness(
     context.submitHudQuadBatch(ring);
 }
 
-// A solo HUD's alert (GameplaySoloHud::soloAlert) as a glow round the minimap circle, as round the portrait.
-void renderSoloAlertGlow(GameplayScreenRuntime &context, const Party &party, int width, int height,
+// The alert (GameplaySoloHud::soloAlert) as a glow round the minimap circle: a solo run's member's (as round its
+// portrait); off a solo run the active member's, or the first who can act (unlit while nobody can).
+void renderMinimapAlertGlow(GameplayScreenRuntime &context, const Party &party, int width, int height,
     float nearestHostile, float engagementRange)
 {
     const std::optional<GameplayResolvedHudLayoutElement> frame =
         context.resolveHudLayoutElement("OutdoorMinimapFrame", width, height, 0, 0);
     const Character *pMember = party.activeMember();
+    if (!context.soloHud() && (pMember == nullptr || !GameMechanics::canAct(*pMember)))
+    {
+        for (const Character &member : party.members())
+        {
+            if (GameMechanics::canAct(member))
+            {
+                pMember = &member;
+                break;
+            }
+        }
+    }
     if (!frame || pMember == nullptr)
     {
         return;
     }
     // The minimap circle (OutdoorMinimap) is centred at (62.72, 56) in the frame with a radius of 56.
-    constexpr float CenterX = 62.72f;
-    constexpr float CenterY = 56.0f;
-    constexpr float Radius = 56.0f;
-    const GameplayResolvedHudLayoutElement circle{frame->x + (CenterX - Radius) * frame->scale,
-        frame->y + (CenterY - Radius) * frame->scale, 2 * Radius * frame->scale, 2 * Radius * frame->scale,
-        frame->scale};
+    constexpr float Radius = MinimapCluster::MapRadius;
+    const GameplayResolvedHudLayoutElement circle{frame->x + (MinimapCluster::CenterX - Radius) * frame->scale,
+        frame->y + (MinimapCluster::CenterY - Radius) * frame->scale, 2 * Radius * frame->scale,
+        2 * Radius * frame->scale, frame->scale};
     GameplaySoloHud::renderAlertGlow(context, circle, 9.0f * frame->scale,
         GameplaySoloHud::soloAlert(context, *pMember, nearestHostile, engagementRange));
+}
+
+// An amount shortened for the plate, rounded down: 12.5k, 125k, 1.25M, 12.5M, 125M.
+std::string compactLedgerAmount(int64_t amount)
+{
+    const bool millions = amount >= 1000000;
+    const double value = double(amount) / (millions ? 1000000.0 : 1000.0);
+    const int decimals = value >= 100 ? 0 : value >= 10 ? 1 : 2;
+    const double factor = std::pow(10.0, decimals);
+    char buffer[32] = {};
+    std::snprintf(buffer, sizeof(buffer), "%.*f", decimals, std::floor(value * factor) / factor);
+    return millions ? Engine::tr("{amount}M", {{"amount", std::string(buffer)}})
+                    : Engine::tr("{amount}k", {{"amount", std::string(buffer)}});
+}
+
+// The status cluster round the minimap (MinimapClusterLayout.h), in every play mode: the gold · time · food plate over
+// the map and the five command studs on its right rim. The time is the clock's label; the buff medallions (off a solo
+// run) are GameplayBuffHud's.
+void renderMinimapCluster(GameplayScreenRuntime &context, const Party &party, int width, int height,
+    float pointerX, float pointerY)
+{
+    const std::optional<GameplayResolvedHudLayoutElement> frame =
+        context.resolveHudLayoutElement("OutdoorMinimapFrame", width, height, 0, 0);
+    if (!frame)
+    {
+        return;
+    }
+    const float scale = frame->scale;
+    const auto place = [&](const MinimapCluster::Rect &rect)
+    {
+        return GameplayResolvedHudLayoutElement{frame->x + rect.x * scale, frame->y + rect.y * scale,
+            rect.width * scale, rect.height * scale, scale};
+    };
+    // The plate (its art keeps a shadow in a margin round it) and a diamond either side of the time.
+    const MinimapCluster::Rect plate = MinimapCluster::ledger();
+    constexpr float Margin = MinimapCluster::LedgerArtMargin;
+    GameplayUiSkin::renderTexture(context, "obsidian_hud_ledger_plate",
+        place({plate.x - Margin, plate.y - Margin, plate.width + 2 * Margin, plate.height + 2 * Margin}));
+    for (const float side : {-1.0f, 1.0f})
+    {
+        constexpr float Size = MinimapCluster::LedgerDividerSize;
+        GameplayUiSkin::renderTexture(context, "obsidian_hud_selection_diamond",
+            place({MinimapCluster::CenterX + side * MinimapCluster::LedgerDividerOffset - Size * 0.5f,
+                plate.centerY() - Size * 0.5f, Size, Size}));
+    }
+    // Gold and food: the icon and the number centred together in their part of the plate.
+    for (const bool gold : {true, false})
+    {
+        const UiLayoutManager::LayoutElement *pLabel =
+            context.findHudLayoutElement(gold ? "OutdoorGoldLabel" : "OutdoorFoodLabel");
+        if (pLabel == nullptr)
+        {
+            continue;
+        }
+        // A number too wide for its part shrinks to three quarters of its size, then shortens ("1.20M") to fit.
+        const MinimapCluster::Rect segment = gold ? MinimapCluster::goldSegment() : MinimapCluster::foodSegment();
+        const float available = segment.width - MinimapCluster::LedgerIconWidth - MinimapCluster::LedgerIconGap - 2;
+        const int64_t amount = int64_t(gold ? party.gold() : party.food());
+        UiLayoutManager::LayoutElement label = *pLabel;
+        std::string text = std::to_string(amount);
+        float textWidth = context.measureHudTextWidth(label.fontName, text) * label.textScale;
+        if (textWidth * 0.75f > available)
+        {
+            text = compactLedgerAmount(amount);
+            textWidth = context.measureHudTextWidth(label.fontName, text) * label.textScale;
+        }
+        if (textWidth > available)
+        {
+            label.textScale *= available / textWidth;
+            textWidth = available;
+        }
+        const float left = segment.centerX()
+            - (MinimapCluster::LedgerIconWidth + MinimapCluster::LedgerIconGap + textWidth) * 0.5f;
+        GameplayUiSkin::renderTexture(context, gold ? "scorebg_gold" : "scorebg_food",
+            place({left, plate.centerY() - MinimapCluster::LedgerIconHeight * 0.5f, MinimapCluster::LedgerIconWidth,
+                MinimapCluster::LedgerIconHeight}));
+        const float textLeft = left + MinimapCluster::LedgerIconWidth + MinimapCluster::LedgerIconGap;
+        context.renderLayoutLabel(label, place({textLeft - 1, plate.y, textWidth + 2, plate.height}), text);
+    }
+    // The commands' studs (the buttons keep their ids, input and tooltips; the resolver puts them on the rim).
+    static constexpr std::array<std::pair<const char *, const char *>, MinimapCluster::CommandCount> Commands = {{
+        {"OutdoorButtonBooks", "ObsidianCommandIconBooks"},
+        {"OutdoorButtonQuickReference", "ObsidianCommandIconQuickReference"},
+        {"OutdoorButtonStatistics", "ObsidianCommandIconStatistics"},
+        {"OutdoorButtonRest", "ObsidianCommandIconRest"},
+        {"OutdoorButtonOptions", "ObsidianCommandIconOptions"}}};
+    for (const auto &[pButton, pIcon] : Commands)
+    {
+        const std::optional<GameplayResolvedHudLayoutElement> stud =
+            context.resolveHudLayoutElement(pButton, width, height, 0, 0);
+        const std::optional<GameplayResolvedHudLayoutElement> icon =
+            context.resolveHudLayoutElement(pIcon, width, height, 0, 0);
+        const UiLayoutManager::LayoutElement *pIconLayout = context.findHudLayoutElement(pIcon);
+        if (!stud || !icon || pIconLayout == nullptr)
+        {
+            continue;
+        }
+        const bool hovered = context.isPointerInsideResolvedElement(*stud, pointerX, pointerY);
+        const float side = stud->width * MinimapCluster::StudArtCanvas;
+        GameplayUiSkin::renderTexture(context, hovered ? "obsidian_hud_stud_hover" : "obsidian_hud_stud",
+            {stud->x - (side - stud->width) * 0.5f, stud->y - (side - stud->height) * 0.5f, side, side, scale});
+        GameplayUiSkin::renderTexture(context, pIconLayout->primaryAsset, *icon);
+    }
 }
 
 // The HP arc's short damage trail: where the arc stood before the latest loss, fading over 96 ticks.
@@ -936,7 +1052,7 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
             : std::nullopt;
         if (basebar)
         {
-            renderBreathMeter(context, *basebar, std::clamp(*breath, 0.0f, 1.0f), uiScale);
+            renderBreathMeter(context, *basebar, std::clamp(*breath, 0.0f, 1.0f), basebar->scale);
         }
     }
     // An acting MM9 hireling has the selection on the plain HUD; the screens over it keep the last active member.
@@ -1200,6 +1316,18 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
     GameplayMinimapState minimapState = {};
     bool hasMinimapState = false;
     GameplayResolvedHudLayoutElement minimapOverlay = {};
+    // The alert's glow round the minimap: over the map and its rim, under the zoom buttons (drawn as the layout pass
+    // reaches them) and the cluster's studs and medallions; once a frame, on plain play.
+    bool alertGlowDrawn = isLimitedOverlayHud || context.worldRuntime() == nullptr;
+    const auto drawAlertGlow = [&]()
+    {
+        if (!alertGlowDrawn)
+        {
+            alertGlowDrawn = true;
+            flushQueuedHudQuads();
+            renderMinimapAlertGlow(context, party, width, height, nearestHostile, engagementRange);
+        }
+    };
 
     for (const GameplayHudLayoutEntry &entry : context.gameplayUiRuntime().gameplayHudLayoutEntries())
     {
@@ -1208,6 +1336,15 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
         const std::string &normalizedLayoutId = pLayout->normalizedId;
         const std::string &normalizedRoleId = entry.normalizedRoleId;
         if (!pLayout->visible || !entry.visibleIn(gameplayHudLayout, followerPanelOpen))
+        {
+            continue;
+        }
+        if (normalizedRoleId.starts_with("outdoorminimapzoom") || normalizedRoleId.starts_with("obsidianmapzoom"))
+        {
+            drawAlertGlow();
+        }
+        // The top bar is the minimap cluster's (renderMinimapCluster).
+        if (entry.topBar)
         {
             continue;
         }
@@ -1778,20 +1915,12 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
     flushQueuedHudQuads();
     if (!isLimitedOverlayHud)
     {
+        // The status cluster round the minimap (over the alert's glow); off a solo run its medallions next.
+        drawAlertGlow();
+        renderMinimapCluster(context, party, width, height, characterMouseX, characterMouseY);
         renderGameplayBuffHud(context, width, height);
         if (context.worldRuntime() != nullptr)
         {
-            // A solo HUD's clock is a small plate on the minimap's lower rim: drawn here, over the minimap.
-            if (context.soloHud())
-            {
-                if (const std::optional<GameplayResolvedHudLayoutElement> clock =
-                        context.resolveHudLayoutElement("ObsidianMinimapClock", width, height, 0, 0))
-                {
-                    flushQueuedHudQuads();
-                    GameplayUiSkin::renderTexture(context, "obsidian_hud_clock_plate", *clock);
-                }
-                renderSoloAlertGlow(context, party, width, height, nearestHostile, engagementRange);
-            }
             label("ObsidianMinimapClock", formatGameplayClock(context.worldRuntime()->gameMinutes()));
 
             // The map progress bar in the party frame's top band, while the rules give a progress (MAW).

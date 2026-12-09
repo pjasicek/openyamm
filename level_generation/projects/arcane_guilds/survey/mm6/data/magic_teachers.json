@@ -1,0 +1,812 @@
+[
+ {
+  "npc": 998,
+  "name": "Cheryl Duncan",
+  "profession": 13,
+  "house": 1456,
+  "house_type": "House",
+  "house_picture": "439",
+  "map": "oute3.odm",
+  "topic_slots": [
+   1539,
+   1586,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1539,
+    "skill": "Air",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "air expert, above bank (E3)"
+ },
+ {
+  "npc": 1023,
+  "name": "Zodahn Delphi",
+  "profession": 13,
+  "house": 1538,
+  "house_type": "House",
+  "house_picture": "443",
+  "map": "outc2.odm",
+  "topic_slots": [
+   1539,
+   1586,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1539,
+    "skill": "Air",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "air expert (C2)"
+ },
+ {
+  "npc": 965,
+  "name": "Caao Salem",
+  "profession": 14,
+  "house": 1272,
+  "house_type": "House",
+  "house_picture": "440",
+  "map": "oute2.odm",
+  "topic_slots": [
+   1540,
+   0,
+   1702,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1540,
+    "skill": "Air",
+    "mastery": 2
+   },
+   {
+    "slot": 4,
+    "topic": 341,
+    "skill": "Air",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "air master (E2)"
+ },
+ {
+  "npc": 820,
+  "name": "Tim O'Hoolihan",
+  "profession": 13,
+  "house": 1524,
+  "house_type": "House",
+  "house_picture": "444",
+  "map": "outc2.odm",
+  "topic_slots": [
+   1549,
+   1591,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1549,
+    "skill": "Body",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "body expert (C2)"
+ },
+ {
+  "npc": 1010,
+  "name": "Abdulai Mahgreb",
+  "profession": 13,
+  "house": 1288,
+  "house_type": "House",
+  "house_picture": "435",
+  "map": "oute3.odm",
+  "topic_slots": [
+   1549,
+   1591,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1549,
+    "skill": "Body",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "body expert, west 5 poor houses (E3)"
+ },
+ {
+  "npc": 840,
+  "name": "Gilbert Hammer",
+  "profession": 14,
+  "house": 1525,
+  "house_type": "House",
+  "house_picture": "444",
+  "map": "outd1.odm",
+  "topic_slots": [
+   1550,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1550,
+    "skill": "Body",
+    "mastery": 2
+   },
+   {
+    "slot": 4,
+    "topic": 356,
+    "skill": "Body",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "body master (D1)"
+ },
+ {
+  "npc": 881,
+  "name": "Morton Holovin",
+  "profession": 13,
+  "house": 1295,
+  "house_type": "House",
+  "house_picture": "436",
+  "map": "outc1.odm",
+  "topic_slots": [
+   1553,
+   1593,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1553,
+    "skill": "Dark",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "dark expert (C1)"
+ },
+ {
+  "npc": 982,
+  "name": "Ambrose Brusse",
+  "profession": 13,
+  "house": 1376,
+  "house_type": "House",
+  "house_picture": "437",
+  "map": "outb2.odm",
+  "topic_slots": [
+   1553,
+   1593,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1553,
+    "skill": "Dark",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "dark expert (B2)"
+ },
+ {
+  "npc": 1040,
+  "name": "Su Lang Manchu",
+  "profession": 14,
+  "house": 1291,
+  "house_type": "House",
+  "house_picture": "439",
+  "map": "outa2.odm",
+  "topic_slots": [
+   1554,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1554,
+    "skill": "Dark",
+    "mastery": 2
+   },
+   {
+    "slot": 3,
+    "topic": 362,
+    "skill": "Dark",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "dark master (A2)"
+ },
+ {
+  "npc": 1001,
+  "name": "Taro",
+  "profession": 13,
+  "house": 1243,
+  "house_type": "House",
+  "house_picture": "436",
+  "map": "oute3.odm",
+  "topic_slots": [
+   1543,
+   1588,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1543,
+    "skill": "Earth",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "earth expert, west 5 poor houses (E3)"
+ },
+ {
+  "npc": 1021,
+  "name": "Li Tizare",
+  "profession": 13,
+  "house": 1536,
+  "house_type": "House",
+  "house_picture": "446",
+  "map": "outc2.odm",
+  "topic_slots": [
+   1543,
+   1588,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1543,
+    "skill": "Earth",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "earth expert (C2)"
+ },
+ {
+  "npc": 894,
+  "name": "Revee Botania",
+  "profession": 14,
+  "house": 1507,
+  "house_type": "House",
+  "house_picture": "435",
+  "map": "outd1.odm",
+  "topic_slots": [
+   1544,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1544,
+    "skill": "Earth",
+    "mastery": 2
+   },
+   {
+    "slot": 3,
+    "topic": 347,
+    "skill": "Earth",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "earth master (D1)"
+ },
+ {
+  "npc": 866,
+  "name": "Isao Magistrus",
+  "profession": 13,
+  "house": 1228,
+  "house_type": "House",
+  "house_picture": "435",
+  "map": "oute3.odm",
+  "topic_slots": [
+   1537,
+   1585,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1537,
+    "skill": "Fire",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "fire expert, west 5 poor houses (E3)"
+ },
+ {
+  "npc": 993,
+  "name": "Jack Van Imp",
+  "profession": 13,
+  "house": 1426,
+  "house_type": "House",
+  "house_picture": "441",
+  "map": "outc2.odm",
+  "topic_slots": [
+   1537,
+   1585,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1537,
+    "skill": "Fire",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "fire expert (C2)"
+ },
+ {
+  "npc": 890,
+  "name": "Jezebel",
+  "profession": 14,
+  "house": 1227,
+  "house_type": "House",
+  "house_picture": "439",
+  "map": "oute2.odm",
+  "topic_slots": [
+   1538,
+   0,
+   1704,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1538,
+    "skill": "Fire",
+    "mastery": 2
+   },
+   {
+    "slot": 4,
+    "topic": 338,
+    "skill": "Fire",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "fire master (E2)"
+ },
+ {
+  "npc": 908,
+  "name": "Tina Sheltan",
+  "profession": 13,
+  "house": 1473,
+  "house_type": "House",
+  "house_picture": "436",
+  "map": "outd1.odm",
+  "topic_slots": [
+   1551,
+   1592,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1551,
+    "skill": "Light",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "light expert (D1)"
+ },
+ {
+  "npc": 963,
+  "name": "Nicholas Roth",
+  "profession": 13,
+  "house": 1219,
+  "house_type": "House",
+  "house_picture": "439",
+  "map": "outb1.odm",
+  "topic_slots": [
+   1551,
+   1592,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1551,
+    "skill": "Light",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "light expert (B1)"
+ },
+ {
+  "npc": 1057,
+  "name": "Ki Lo Nee",
+  "profession": 14,
+  "house": 1226,
+  "house_type": "House",
+  "house_picture": "435",
+  "map": "oute1.odm",
+  "topic_slots": [
+   1552,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1552,
+    "skill": "Light",
+    "mastery": 2
+   },
+   {
+    "slot": 3,
+    "topic": 359,
+    "skill": "Light",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "Light Master (E1)"
+ },
+ {
+  "npc": 853,
+  "name": "Virgil Holiday",
+  "profession": 13,
+  "house": 1273,
+  "house_type": "House",
+  "house_picture": "438",
+  "map": "oute3.odm",
+  "topic_slots": [
+   1547,
+   1590,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1547,
+    "skill": "Mind",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "mind expert, west 5 poor houses (E3)"
+ },
+ {
+  "npc": 951,
+  "name": "Mynasia",
+  "profession": 13,
+  "house": 1526,
+  "house_type": "House",
+  "house_picture": "445",
+  "map": "outc2.odm",
+  "topic_slots": [
+   1547,
+   1590,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1547,
+    "skill": "Mind",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "mind expert (C2)"
+ },
+ {
+  "npc": 858,
+  "name": "Thane Roper",
+  "profession": 14,
+  "house": 1523,
+  "house_type": "House",
+  "house_picture": "436",
+  "map": "outd1.odm",
+  "topic_slots": [
+   1548,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1548,
+    "skill": "Mind",
+    "mastery": 2
+   },
+   {
+    "slot": 3,
+    "topic": 353,
+    "skill": "Mind",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "mind master (D1)"
+ },
+ {
+  "npc": 868,
+  "name": "Enoch Highridge",
+  "profession": 13,
+  "house": 1258,
+  "house_type": "House",
+  "house_picture": "437",
+  "map": "oute3.odm",
+  "topic_slots": [
+   1545,
+   1589,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1545,
+    "skill": "Spirit",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "spirit expert, west 5 poor houses (E3)"
+ },
+ {
+  "npc": 954,
+  "name": "Michele Blackshire",
+  "profession": 13,
+  "house": 1522,
+  "house_type": "House",
+  "house_picture": "443",
+  "map": "outc2.odm",
+  "topic_slots": [
+   1545,
+   1589,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1545,
+    "skill": "Spirit",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "spirit expert (C2)"
+ },
+ {
+  "npc": 923,
+  "name": "Bishop Iquisitorio",
+  "profession": 14,
+  "house": 1255,
+  "house_type": "House",
+  "house_picture": "439",
+  "map": "outd3.odm",
+  "topic_slots": [
+   1546,
+   0,
+   1708,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1546,
+    "skill": "Spirit",
+    "mastery": 2
+   },
+   {
+    "slot": 4,
+    "topic": 350,
+    "skill": "Spirit",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "spirit master, behind Ironfist (D3)"
+ },
+ {
+  "npc": 879,
+  "name": "Douglas Hill",
+  "profession": 13,
+  "house": 1383,
+  "house_type": "House",
+  "house_picture": "435",
+  "map": "oute3.odm",
+  "topic_slots": [
+   1541,
+   1587,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1541,
+    "skill": "Water",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "water expert, on luck island (E3)"
+ },
+ {
+  "npc": 1008,
+  "name": "Hitomi Mirumoto",
+  "profession": 13,
+  "house": 1534,
+  "house_type": "House",
+  "house_picture": "445",
+  "map": "outc2.odm",
+  "topic_slots": [
+   1541,
+   1587,
+   0,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1541,
+    "skill": "Water",
+    "mastery": 1
+   }
+  ],
+  "gm_by_script": false,
+  "in_house_animations": true,
+  "notes": "water expert (C2)"
+ },
+ {
+  "npc": 829,
+  "name": "Harper Collins",
+  "profession": 14,
+  "house": 1287,
+  "house_type": "House",
+  "house_picture": "441",
+  "map": "oute2.odm",
+  "topic_slots": [
+   1542,
+   0,
+   1705,
+   0,
+   0,
+   0
+  ],
+  "teaches": [
+   {
+    "slot": 1,
+    "topic": 1542,
+    "skill": "Water",
+    "mastery": 2
+   },
+   {
+    "slot": 4,
+    "topic": 344,
+    "skill": "Water",
+    "mastery": 3
+   }
+  ],
+  "gm_by_script": true,
+  "in_house_animations": true,
+  "notes": "water master (E2)"
+ }
+]

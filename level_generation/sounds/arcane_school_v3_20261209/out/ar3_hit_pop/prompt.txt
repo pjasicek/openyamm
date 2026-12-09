@@ -1,0 +1,9 @@
+A plasma bolt impact: a punchy soft pop of energy with a crackling electrical sizzle that dies away quickly. Short and dry. No music, no voice.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

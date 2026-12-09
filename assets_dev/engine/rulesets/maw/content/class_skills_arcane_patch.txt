@@ -1,0 +1,13 @@
+key	column	value
+Arcane	Death Knight	-
+Arcane	Death Lord	-
+Arcane	Lich King	-
+Arcane	Seraphim	-
+Arcane	Angel	-
+Arcane	Archangel	-
+Arcane	Shaman	B
+Arcane	Sekhem	E
+Arcane	Marabou	E
+Arcane	Elementalist	-
+Arcane	Elemental Adept	-
+Arcane	Master of Elements	-

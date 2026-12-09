@@ -25,6 +25,7 @@ autonotes:
 
 items:
   pharaoh_orb: "the Dragon Pharaoh's Orb; Zelda gives it; the Pharaoh takes it (M28, Act V)."
+  panacea: "Panacea, Zelda's herbalist ring (D-247): she gives it with the orb."
 
 npcs:
   4904:              # Zelda the Herbalist
@@ -34,8 +35,8 @@ npcs:
         states:
           - when: {qbit: orb}
             text: "Still have it? Good. Keep it away from my herbs. The mint went purple."
-          - text: "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that."
-            do: [{give: pharaoh_orb}, {set: orb}]
+          - text: "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that. And take this ring for your trouble. I made it for myself, but you look like people who get poisoned."
+            do: [{give: pharaoh_orb}, {give: panacea}, {set: orb}]
   4921:              # Madame Oorla
     topics:
       - n: 2

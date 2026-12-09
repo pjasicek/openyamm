@@ -1,0 +1,9 @@
+A short synthetic energy zap: a deep wobbling hum that bends down in pitch as it shoots away, with a fizzing electrical edge. Tight and dry. No music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

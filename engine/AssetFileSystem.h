@@ -204,6 +204,8 @@ private:
     bool loadIconPackagePolicy();
     std::string resolveVirtualPath(const std::string &virtualPath) const;
     std::vector<std::string> resolveVirtualPathCandidates(const std::string &virtualPath) const;
+    // Removes worlds/<id>/... paths of the worlds in m_unmountedWorldIds (nothing when there are none).
+    void dropUnmountedWorldPaths(std::vector<std::string> &paths) const;
     static std::string normalizeVirtualPath(const std::string &virtualPath);
     static std::string normalizePackageId(const std::string &packageId, const std::string &defaultPackageId);
     static std::vector<std::string> expandPackageAliasCandidates(const std::string &virtualPath);
@@ -221,6 +223,10 @@ private:
     AssetScaleTier m_assetScaleTier;
     AssetScaleProfile m_assetScaleProfile;
     InstalledContentOptions m_installedContentOptions;
+    // The development root's (and extra mounts') worlds whose world.yml says `mount: on_request` and which are neither
+    // requested (InstalledContentOptions::requestedWorlds) nor active: no merged folder, no listing of worlds/ holds
+    // them, so no manifest, table, map or icon of theirs is seen. Empty for every other root.
+    std::vector<std::string> m_unmountedWorldIds;
     // Package-owned icon roots override user scale preferences after a content migration.
     std::vector<std::pair<std::string, AssetScaleTier>> m_iconPackages;
     std::vector<SearchMount> m_searchMounts;

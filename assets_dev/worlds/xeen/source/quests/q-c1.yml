@@ -27,6 +27,7 @@ items:
   last_flower_of_summer: "the Last Flower of Summer; the Summer Druid (X6) gives it; the Autumn Druid takes it."
   leaf_of_autumn: "the Leaf of Autumn; the Autumn Druid (X4); the Winter Druid takes it."
   snowflake_of_winter: "the Snowflake of Winter; the Winter Druid (X5); the Spring Druid takes it."
+  equinox: "Equinox, the belt of the four seasons (D-247): the Spring Druid gives it with the renewal."
   raindrop_of_spring: "the Raindrop of Spring; the Spring Druid (X1) gives it with the renewal; the party keeps it (A2: an artifact of the seasons set), or the Summer Druid takes it to start the year again."
 
 npcs:
@@ -73,8 +74,8 @@ npcs:
             afterword: true
             text: "Spring comes to those who wait. You did not wait; you walked. That works too."
           - when: {item: snowflake_of_winter}
-            text: "The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you."
-            do: [{take: snowflake_of_winter}, {give: raindrop_of_spring}, {set: done}, {lua: "Xeen.renewAges()"},
+            text: "The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you. Take this belt as well: it holds all four seasons, and it will not ask for them back."
+            do: [{take: snowflake_of_winter}, {give: raindrop_of_spring}, {give: equinox}, {set: done}, {lua: "Xeen.renewAges()"},
                  {xp: 8000}]
           - text: "I require the last snowflake of Winter before I can give you the Last Raindrop of Spring and your reward. The Summer Druid begins the year, in the west."
 

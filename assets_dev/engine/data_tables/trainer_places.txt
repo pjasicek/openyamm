@@ -33,6 +33,7 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 524	out03.odm	door	out03.odm	4384	21352	
 527	out03.odm	door	out03.odm	10800	20064	
 530	out03.odm	door	out03.odm	3992	16168	
+533	out03.odm	door	out03.odm	2632	13616	
 538	out05.odm	door	out05.odm	8480	-8976	
 539	out05.odm	door	out05.odm	8656	-7432	
 540	out05.odm	door	out05.odm	9640	-7184	
@@ -64,6 +65,7 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 585	out06.odm	door	out06.odm	-4872	-15880	
 587	out06.odm	door	out06.odm	-4636	-12752	
 593	out06.odm	door	out06.odm	-152	-15904	
+594	out06.odm	door	out06.odm	-160	-14808	
 595	out06.odm	door	out06.odm	-760	-12976	
 599	out06.odm	door	out06.odm	3184	-12380	
 610	out07.odm	door	out07.odm	32	-13160	
@@ -107,6 +109,7 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 871	out02.odm	door	out02.odm	13825	-4948	
 874	out02.odm	door	out02.odm	15236	-4880	
 876	out01.odm	door	out01.odm	10848	12912	
+879	out01.odm	door	out01.odm	8184	11816	
 882	out01.odm	door	out01.odm	2784	13976	
 883	out02.odm	door	out02.odm	18688	688	
 885	out01.odm	door	out01.odm	14368	2728	
@@ -115,6 +118,7 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 892	out02.odm	door	out02.odm	21144	-12448	
 896	out02.odm	door	out02.odm	19184	-14808	
 898	out02.odm	door	out02.odm	15904	-11852	
+900	out02.odm	door	out02.odm	9792	-7352	
 903	out02.odm	door	out02.odm	14208	-13300	
 904	out02.odm	door	out02.odm	3760	-1472	
 905	out02.odm	door	out02.odm	4632	288	
@@ -124,6 +128,7 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 926	7out03.odm	door	7out03.odm	15888	-10272	
 927	7out03.odm	door	7out03.odm	16800	-11024	
 931	7out03.odm	door	7out03.odm	-13736	10304	
+932	7out03.odm	door	7out03.odm	-16600	10808	
 936	7out03.odm	door	7out03.odm	-13888	9336	
 945	7out03.odm	door	7out03.odm	-11936	11768	
 946	7out04.odm	door	7out04.odm	-9152	-10816	
@@ -199,6 +204,7 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 1102	7out02.odm	door	7out02.odm	-10606	9719	
 1103	7out02.odm	door	7out02.odm	-10606	8081	
 1104	7out02.odm	door	7out02.odm	-14760	8296	
+1105	7out02.odm	door	7out02.odm	-5640	16408	
 1106	7out02.odm	door	7out02.odm	-7360	8896	
 1107	7out02.odm	door	7out02.odm	-7952	9736	
 1108	7out02.odm	door	7out02.odm	-8016	10800	
@@ -248,6 +254,7 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 1237	outc3.odm	door	outc3.odm	-18376	9216	
 1239	outd2.odm	door	outd2.odm	-7360	-10880	
 1240	outd3.odm	door	outd3.odm	18632	16456	
+1241	oute1.odm	door	oute1.odm	9568	10288	
 1242	oute2.odm	door	oute2.odm	2592	-17152	
 1243	oute3.odm	door	oute3.odm	-13528	-5664	
 1249	outb1.odm	door	outb1.odm	-11514	-8064	
@@ -328,3 +335,4 @@ House	Map	Kind	Marker map	X	Y	Entrance chain
 1540	outc2.odm	door	outc2.odm	5544	8528	
 1576	out10.odm	door	out10.odm	1736	-13320	
 1586	outa2.odm	door	outa2.odm	-4000	3888	
+1613	outd1.odm	door	outd1.odm	10476	-10920	

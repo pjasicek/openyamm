@@ -24,6 +24,8 @@ public:
         float delaySeconds = 0.0f;
         // Starts right after the line queued just before it (an implant's name after the boss line).
         bool follows = false;
+        // A passing remark (Kore's reactions, plan 10.6): dropped, not queued, while another line plays or waits.
+        bool dropWhenBusy = false;
         // A delayed line belongs to the map that queued it (a dungeon's first line): it is dropped if the party
         // leaves before it starts. Empty: it plays wherever the party is (a goodbye said on the way out).
         std::string mapName;
@@ -33,13 +35,15 @@ public:
     static constexpr float GapSeconds = 0.35f;
 
     // A line equal to one waiting or playing (the same text and sound) is dropped: a hook that runs in two scripts
-    // asks twice.
+    // asks twice. A line marked dropWhenBusy is dropped while any line plays or waits.
     void push(const Line &line);
     // Advances the clock and starts the next line when it is due and none plays; start gets the line and the clock.
     // Lines of another map than mapName are dropped.
     void update(float deltaSeconds, bool hold, const std::string &mapName,
         const std::function<void(const Line &, float)> &start);
     bool playing() const;
+    // A line plays or waits: a passing remark pushed now would be dropped.
+    bool busy() const;
     size_t queuedCount() const;
     float clock() const;
 

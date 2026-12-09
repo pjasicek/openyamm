@@ -89,6 +89,8 @@ struct CharacterVitals
     std::vector<Member> members;
     std::array<float, PartyBuffCount> partyBuffSeconds = {};
     std::vector<float> characterBuffSeconds;
+    // Each member's spell cooldowns in turn, as the whole character lists them (SpellCooldowns.h).
+    std::vector<float> spellCooldownSeconds;
     float itemEffectElapsedGameSeconds = 0.0f;
 
     bool operator==(const CharacterVitals &) const = default;

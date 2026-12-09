@@ -1,0 +1,9 @@
+A small bolt of violet plasma snapping out: a fast high energy zap with a flanged whoosh and a fizzing sparkle tail. Short and punchy, no echo. No music, no voice.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

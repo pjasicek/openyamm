@@ -231,3 +231,14 @@ Item #	Pic File	1	2	3	4	5	6	Name
 10997	mm9_spellbook_master	0	0	0	0	0	3	Dragon Breath
 10998	mm9_spellbook_master	0	0	0	0	0	3	Armageddon
 10999	mm9_spellbook_grandmaster	0	0	0	0	0	1	Souldrinker
+10889	mm9_spellbook_normal	0	0	0	3	0	0	Magic Arrow
+10890	mm9_spellbook_normal	0	0	0	3	0	0	Force Wave
+10891	mm9_spellbook_normal	0	0	0	0	4	0	Silence
+10892	mm9_spellbook_normal	0	0	0	0	4	0	Arcane Mark
+10893	mm9_spellbook_expert	0	0	0	0	3	0	Spell Reaver
+10894	mm9_spellbook_expert	0	0	0	0	3	0	Arcane Missiles
+10895	mm9_spellbook_expert	0	0	0	0	0	3	Warding Rune
+10896	mm9_spellbook_master	0	0	0	0	0	3	Power Draw
+10897	mm9_spellbook_master	0	0	0	0	0	3	Arcane Cage
+10898	mm9_spellbook_master	0	0	0	0	0	3	Mana Storm
+10899	mm9_spellbook_grandmaster	0	0	0	0	0	1	Time Stop

@@ -467,6 +467,57 @@ TEST_CASE("weather presentation fades ash without overlapping snow")
     CHECK_FALSE(presentation.storm());
 }
 
+TEST_CASE("a flake look's clouds share: petals from a clear sky keep the sun, ash keeps its clouds (Kore)")
+{
+    WeatherRules rules;
+    std::string errorMessage;
+    REQUIRE_MESSAGE(rules.loadFromYaml("version: 1\n"
+        "flakes:\n  petals: {color: [1.2, 1.1, 1.15], haze: none, clouds: 0}\n  thin: {clouds: 0.5}\n"
+        "maps:\n  meadow.odm: {always: ash, ash_look: petals, peak: 0.35}\n"
+        "  dusk.odm: {always: ash, ash_look: thin, peak: 0.35}\n  grey.odm: {always: ash, peak: 0.35}\n",
+        errorMessage), errorMessage);
+    CHECK(rules.ashFlakes.clouds == doctest::Approx(1.0f));
+    CHECK(rules.namedFlakes.at("petals").clouds == doctest::Approx(0.0f));
+
+    const WeatherMapSettings meadow = resolveWeatherMapSettings(rules, 2, "meadow.odm", false, false);
+    const WeatherMapSettings dusk = resolveWeatherMapSettings(rules, 3, "dusk.odm", false, false);
+    const WeatherMapSettings grey = resolveWeatherMapSettings(rules, 4, "grey.odm", false, false);
+
+    for (const double minute : {600.0, 2000.0, 7000.0})
+    {
+        const WeatherSample petals = sampleRolledWeather(rules, meadow, minute);
+        const WeatherSample half = sampleRolledWeather(rules, dusk, minute);
+        const WeatherSample ash = sampleRolledWeather(rules, grey, minute);
+        // The flakes fall all the same (each map's own variation of the peak); only the clouds differ.
+        CHECK(petals.precipitation == PrecipitationKind::Ash);
+        CHECK(petals.intensity > 0.0f);
+        CHECK(petals.cloudCover == doctest::Approx(0.0f));
+        CHECK(ash.cloudCover == doctest::Approx(0.6f + 0.4f * 0.35f));
+        CHECK(half.cloudCover == doctest::Approx(0.5f * ash.cloudCover));
+    }
+
+    WeatherRules bad;
+    CHECK_FALSE(bad.loadFromYaml("version: 1\nflakes:\n  petals: {clouds: 1.5}\n", errorMessage));
+
+    // A map's own snow look (`snow_look`, a named look): Lastleaf's after-ending snow from a clear sky; every other
+    // map's snow keeps the engine's look and its clouds.
+    WeatherRules snowy;
+    REQUIRE_MESSAGE(snowy.loadFromYaml("version: 1\n"
+        "flakes:\n  clear_snow: {color: [1.2, 1.22, 1.26], fall_speed: 150, clouds: 0}\n"
+        "maps:\n  after.odm: {always: snow, snow_look: clear_snow, peak: 0.4}\n  plain.odm: {always: snow, peak: 0.4}\n",
+        errorMessage), errorMessage);
+    const WeatherMapSettings after = resolveWeatherMapSettings(snowy, 5, "after.odm", false, true);
+    const WeatherMapSettings plain = resolveWeatherMapSettings(snowy, 6, "plain.odm", false, true);
+    REQUIRE(after.snowLook.has_value());
+    CHECK(weatherFlakeLook(snowy, PrecipitationKind::Snow, &after) == &*after.snowLook);
+    CHECK(weatherFlakeLook(snowy, PrecipitationKind::Snow, &plain) == &snowy.snowFlakes);
+    CHECK(sampleRolledWeather(snowy, after, 2000.0).precipitation == PrecipitationKind::Snow);
+    CHECK(sampleRolledWeather(snowy, after, 2000.0).cloudCover == doctest::Approx(0.0f));
+    CHECK(sampleRolledWeather(snowy, plain, 2000.0).cloudCover == doctest::Approx(0.6f + 0.4f * 0.4f));
+    CHECK_FALSE(bad.loadFromYaml("version: 1\nmaps:\n  after.odm: {always: snow, snow_look: sleet}\n", errorMessage));
+    CHECK(errorMessage.find("snow_look names no flakes entry") != std::string::npos);
+}
+
 TEST_CASE("a map's weather entry gives dry lightning days, its own ash look and its rain colour")
 {
     WeatherRules rules;
@@ -854,4 +905,77 @@ TEST_CASE("weather roof map: rain stops at the highest surface seen from the sky
     large.reset(-32000.0f, -32000.0f, 32000.0f, 32000.0f, 16.0f, 512);
     CHECK(large.width() <= 512);
     CHECK(large.cellSize() >= 125.0f);
+}
+
+TEST_CASE("a map's weather entry holds an hour per stage of its until_qbit chain (Kore W-1)")
+{
+    WeatherRules rules;
+    std::string errorMessage;
+    REQUIRE_MESSAGE(rules.loadFromYaml("version: 1\n"
+        "maps:\n"
+        "  rind.blv: {hold_time: \"00:00\"}\n"
+        "  deck.odm: {hold_time: \"08:30\", always: ash, peak: 0.35, until_qbit: 121060, then: {rain: 25}}\n"
+        "  glass.blv: {hold_time: 08:30, until_qbit: 121060, then: {}}\n"
+        "  plain.odm: {ash: 30}\n", errorMessage), errorMessage);
+
+    std::unordered_set<uint32_t> bits;
+    const auto isSet = [&bits](uint32_t bit) { return bits.contains(bit); };
+
+    // An entry with no weather of its own holds; its weather is the defaults'.
+    const WeatherMapSettings rind = resolveWeatherMapSettings(rules, 1, "rind.blv", false, false, 0.0f, isSet);
+    REQUIRE(rind.holdMinuteOfDay.has_value());
+    CHECK(*rind.holdMinuteOfDay == doctest::Approx(0.0f));
+    CHECK(rind.always == PrecipitationKind::None);
+
+    // The deck holds 08:30 with its ash until the year turns; then rain and the clock's own time.
+    const WeatherMapSettings deck = resolveWeatherMapSettings(rules, 2, "deck.odm", true, false, 0.0f, isSet);
+    REQUIRE(deck.holdMinuteOfDay.has_value());
+    CHECK(*deck.holdMinuteOfDay == doctest::Approx(510.0f));
+    CHECK(deck.always == PrecipitationKind::Ash);
+    bits.insert(121060);
+    const std::optional<WeatherMapSettings> turned = reresolveWeatherMapSettings(rules, deck, isSet);
+    REQUIRE(turned.has_value());
+    CHECK_FALSE(turned->holdMinuteOfDay.has_value());
+    CHECK(turned->rainChancePercent == doctest::Approx(25.0f));
+    CHECK(turned->always == PrecipitationKind::None);
+
+    // An empty `then` releases the hold and adds no weather; an unquoted HH:MM reads the same.
+    const WeatherMapChances *pGlass = findWeatherMapEntry(rules, "GLASS.blv");
+    REQUIRE(pGlass != nullptr);
+    CHECK(weatherEntryHoldsClock(*pGlass));
+    CHECK_FALSE(weatherEntryHoldMinute(*pGlass, isSet).has_value());
+    bits.clear();
+    REQUIRE(weatherEntryHoldMinute(*pGlass, isSet).has_value());
+    CHECK(*weatherEntryHoldMinute(*pGlass, isSet) == doctest::Approx(510.0f));
+    CHECK(*weatherEntryHoldMinute(*pGlass, {}) == doctest::Approx(510.0f));
+
+    // A map without the key holds nothing and shows the clock.
+    const WeatherMapChances *pPlain = findWeatherMapEntry(rules, "plain.odm");
+    REQUIRE(pPlain != nullptr);
+    CHECK_FALSE(weatherEntryHoldsClock(*pPlain));
+    CHECK_FALSE(resolveWeatherMapSettings(rules, 3, "plain.odm", false, false, 0.0f, isSet).holdMinuteOfDay);
+    CHECK(findWeatherMapEntry(rules, "absent.odm") == nullptr);
+
+    // The shown clock: the day of the clock at the held minute; without a hold, the clock itself.
+    const double twoAmDayThree = 2.0 * MinutesPerDay + 120.0;
+    CHECK(heldGameMinutes(twoAmDayThree, 510.0f) == doctest::Approx(2.0 * MinutesPerDay + 510.0));
+    CHECK(heldGameMinutes(twoAmDayThree + 1439.0 - 120.0, 510.0f) == doctest::Approx(2.0 * MinutesPerDay + 510.0));
+    CHECK(heldGameMinutes(twoAmDayThree, std::nullopt) == doctest::Approx(twoAmDayThree));
+
+    // Parity: no map of the repository's engine file holds an hour.
+    const WeatherRules repository = loadRepositoryRules();
+    for (const auto &[mapName, chances] : repository.maps)
+    {
+        CHECK_FALSE(weatherEntryHoldsClock(chances));
+        CHECK_FALSE(resolveWeatherMapSettings(repository, 7, mapName, true, true, 10.0f).holdMinuteOfDay);
+    }
+
+    for (const char *pBad : {"\"24:00\"", "\"08:60\"", "\"830\"", "\"8h30\"", "\"-1:30\"", "\"08:3\""})
+    {
+        WeatherRules bad;
+        CAPTURE(pBad);
+        CHECK_FALSE(bad.loadFromYaml(std::string("version: 1\nmaps:\n  deck.odm: {hold_time: ") + pBad + "}\n",
+            errorMessage));
+        CHECK(errorMessage.find("hold_time must be") != std::string::npos);
+    }
 }

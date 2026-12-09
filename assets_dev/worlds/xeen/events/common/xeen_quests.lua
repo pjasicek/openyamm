@@ -108,6 +108,7 @@ XeenQuests.qbits = {
     ["m20.started"] = 111400,
     ["m22.started"] = 111440,
     ["m22.dungeon"] = 111441,
+    ["m22.dig_waits"] = 111442,
     ["m23.started"] = 111460,
     ["m23.vault_opened"] = 111461,
     ["m23.done"] = 111462,
@@ -450,6 +451,7 @@ XeenQuests.qbits = {
     ["t2-a.done"] = 114522,
     ["t2-clan.done"] = 114540,
     ["t2-clan.waiting"] = 114541,
+    ["t2-clan.whisper"] = 114542,
     ["t2-leafpoint.done"] = 114560,
     ["x1-tam.started"] = 115000,
     ["x8-sky.explorer"] = 115020,
@@ -970,7 +972,11 @@ RegisterGlobalEvent(40452, "Quest", function()
         SetQBit(QBit(111182))
         return
     end
-    evt.SetMessage(NPCText(40457, "If you have enough Megacredits you should think about building up your castle. The King's engineers should be able to help you."))
+    if (IsQBitSet(QBit(111221)) and not (IsQBitSet(QBit(111441)))) then
+        evt.SetMessage(NPCText(40457, "Walls and a keep. Most lords would stop there. The old dungeon is still caved in, and digging under a royal castle takes an Excavation Permit from Artemus. Emerson won't lift a shovel without one."))
+        return
+    end
+    evt.SetMessage(NPCText(40458, "If you have enough Megacredits you should think about building up your castle. The King's engineers should be able to help you."))
 end)
 RegisterCanShowTopic(40452, function()
     return IsQBitSet(QBit(111181))
@@ -981,7 +987,7 @@ RegisterGlobalEvent(40501, "Quest", function()
         evt.SetMessage(NPCText(40500, "Three places. The Temple of Yak in Rivercity's south woods. The Tomb of a Thousand Terrors in the lagoon. The Golem Dungeon in the tundra, by the lagoon. Evil people hoard Megacredits. Don't ask me why."))
         return
     end
-    evt.SetMessage(NPCText(40501, "King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each."))
+    evt.SetMessage(NPCText(40501, "King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each. The dungeon wants a permit as well, but that's a long way off."))
     SetQBit(QBit(111200))
     SetAutonote(4012)
 end)
@@ -1046,8 +1052,9 @@ RegisterGlobalEvent(40751, "Quest", function()
         evt.SetMessage(NPCText(40750, "Still have it? Good. Keep it away from my herbs. The mint went purple."))
         return
     end
-    evt.SetMessage(NPCText(40751, "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that."))
+    evt.SetMessage(NPCText(40751, "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that. And take this ring for your trouble. I made it for myself, but you look like people who get poisoned."))
     AddValue(InventoryItem(12331), 12331)
+    AddValue(InventoryItem(12812), 12812)
     SetQBit(QBit(111300))
 end)
 
@@ -1257,10 +1264,15 @@ RegisterGlobalEvent(41102, "Quest", function()
         evt.SetMessage(NPCText(41104, "The permit's fine. The Megacredits aren't here. Five, please. Digging is the expensive kind of building."))
         return
     end
-    evt.SetMessage(NPCText(41105, "No digging without a permit. I don't make the rules. Artemus does, and he's very fond of them."))
+    if IsQBitSet(QBit(110501)) then
+        evt.SetMessage(NPCText(41105, "No digging without a permit. I don't make the rules. Artemus does, and he's very fond of them."))
+        return
+    end
+    evt.SetMessage(NPCText(41106, "The dungeon? Caved in when the bolt took the castle, and digging under a royal castle takes an Excavation Permit. Artemus signs those, and he won't sign anything while Crodo is missing. Hold on to your Megacredits: it's five more when the day comes."))
+    SetQBit(QBit(111442))
 end)
 RegisterCanShowTopic(41102, function()
-    return (IsQBitSet(QBit(111440)) or IsQBitSet(QBit(111441)))
+    return (IsQBitSet(QBit(111221)) or IsQBitSet(QBit(111440)) or IsQBitSet(QBit(111441)))
 end)
 
 RegisterGlobalEvent(41201, "Quest", function()
@@ -1370,12 +1382,13 @@ end)
 
 RegisterGlobalEvent(41301, "Quest", function()
     if (IsQBitSet(QBit(111521)) and Xeen.itemCount(12334) >= 5) then
-        evt.SetMessage(NPCText(41301, "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Go with my blessing."))
+        evt.SetMessage(NPCText(41301, "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Take this ring: one of my experiments with the disks' energy. Unlike some of the others, it stays in this dimension. Go with my blessing."))
         RemoveItem(12334)
         RemoveItem(12334)
         RemoveItem(12334)
         RemoveItem(12334)
         RemoveItem(12334)
+        AddValue(InventoryItem(12811), 12811)
         SetQBit(QBit(111522))
         evt.ForPlayer(Players.All)
         AddValue(Experience, 6000)
@@ -1488,8 +1501,9 @@ RegisterGlobalEvent(41502, "Quest", function()
         evt.SetMessage(NPCText(41500, "Olympus. Soul Storage. One box. Do not open the others' doors; the gods are touchy about their storage."))
         return
     end
-    evt.SetMessage(NPCText(41501, "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it."))
+    evt.SetMessage(NPCText(41501, "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it. And wear my medallion: it was made when the two halves of this world were one."))
     AddValue(InventoryItem(12337), 12337)
+    AddValue(InventoryItem(12800), 12800)
     SetQBit(QBit(111600))
     evt.ForPlayer(Players.All)
     SetAward(Award(409))
@@ -1711,9 +1725,10 @@ end)
 
 RegisterGlobalEvent(42554, "Quest", function()
     if HasItem(12512) then
-        evt.SetMessage(NPCText(42559, "The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you."))
+        evt.SetMessage(NPCText(42559, "The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you. Take this belt as well: it holds all four seasons, and it will not ask for them back."))
         RemoveItem(12512)
         AddValue(InventoryItem(12513), 12513)
+        AddValue(InventoryItem(12801), 12801)
         SetQBit(QBit(112024))
         Xeen.renewAges()
         evt.ForPlayer(Players.All)
@@ -1815,10 +1830,11 @@ end)
 
 RegisterGlobalEvent(42701, "Quest", function()
     if IsQBitSet(QBit(112081)) then
-        evt.SetMessage(NPCText(42701, "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates."))
+        evt.SetMessage(NPCText(42701, "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates. And take my old gauntlets. My hands are too old for them now; yours are not."))
         SetQBit(QBit(112082))
         ClearQBit(QBit(112080))
         AddValue(Food, 20)
+        AddValue(InventoryItem(12804), 12804)
         evt.ForPlayer(Players.All)
         AddValue(Experience, 8000)
         Xeen.promote("pagoda")
@@ -2230,8 +2246,9 @@ end)
 
 RegisterGlobalEvent(43351, "Quest", function()
     if HasItem(12310) then
-        evt.SetMessage(NPCText(43351, "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward. And any of you with elven blood in the dark: kneel. The wand remembers its own."))
+        evt.SetMessage(NPCText(43351, "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward, and this cloak the faeries wove for me. And any of you with elven blood in the dark: kneel. The wand remembers its own."))
         RemoveItem(12310)
+        AddValue(InventoryItem(12802), 12802)
         SetQBit(QBit(112341))
         ClearQBit(QBit(112340))
         evt.ForPlayer(Players.All)
@@ -3993,6 +4010,15 @@ RegisterGlobalEvent(46051, "Quest", function()
 end)
 RegisterCanShowTopic(46051, function()
     return IsQBitSet(QBit(112082))
+end)
+
+RegisterGlobalEvent(46052, "Whisper", function()
+    evt.SetMessage(NPCText(46055, "My father kept a blade he never let anyone see: Whisper. A forgotten master of the clan forged it to strike before it is heard. It made him quick, and it made him sleep badly. Take it. I would rather sleep."))
+    AddValue(InventoryItem(12809), 12809)
+    SetQBit(QBit(114542))
+end)
+RegisterCanShowTopic(46052, function()
+    return (IsQBitSet(QBit(112082)) and IsQBitSet(QBit(111400)) and not (IsQBitSet(QBit(114542))))
 end)
 
 RegisterGlobalEvent(46151, "Promotion", function()
@@ -5982,9 +6008,13 @@ XeenQuests.hooks["m21.crodo"] = {
 }
 
 XeenQuests.hooks["m21.darzog"] = {
+    once = 110500,
+    failStatus = true,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(110500))
-        evt.StatusText(NPCText(41052, "Baron Darzog falls. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."), 6)
+        AddValue(InventoryItem(12810), 12810)
+        evt.StatusText(NPCText(41052, "Baron Darzog falls, and his crystal-studded blade, Malice, clatters to the stones. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."), 6)
     end,
 }
 
@@ -9358,9 +9388,12 @@ XeenQuests.hooks["q-d14.blastem"] = {
 
 XeenQuests.hooks["q-d14.morgana"] = {
     once = 113284,
+    failStatus = true,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(113284))
-        evt.StatusText(NPCText(44710, "Morgana is dead. Her robes keep glowing for a while, out of habit."), 6)
+        AddValue(InventoryItem(12803), 12803)
+        evt.StatusText(NPCText(44710, "Morgana is dead. Her robes keep glowing for a while, out of habit. Her cloak, Hexweave, still glows when you take it."), 6)
     end,
 }
 
@@ -10100,10 +10133,11 @@ XeenQuests.hooks["q-d23.release"] = {
     run = function()
         SetQBit(QBit(113462))
         AddValue(InventoryItem(12354), 12354)
+        AddValue(InventoryItem(12813), 12813)
         RemoveItem(12353)
         evt.ForPlayer(Players.All)
         AddValue(Experience, 12000)
-        evt.SimpleMessage(NPCText(45158, "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."))
+        evt.SimpleMessage(NPCText(45158, "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room, and to my ring, and to this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."))
     end,
 }
 

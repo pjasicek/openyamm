@@ -1,0 +1,167 @@
+output_dir: ../captures/review
+exit: true
+steps:
+- wait: 2.5
+- console: render hud off
+- console: loc
+- console: effect spawn openyamm:fx/projectile/arcane_magic_arrow -9968 -10999 260
+- console: effect spawn openyamm:fx/projectile/arcane_missile -9808 -10999 260
+- console: effect spawn openyamm:fx/projectile/arcane_reaver_shard -9648 -10999 260
+- console: effect spawn openyamm:fx/projectile/arcane_power_thread -9488 -10999 260
+- wait: 4.0
+- capture: 01_flights_060
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_magic_arrow_hit -9848 -10999 260
+- console: effect spawn openyamm:fx/impact/arcane_missile_hit -9608 -10999 260
+- wait: 0.4
+- capture: 02_hits_006
+- wait: 0.8
+- capture: 02_hits_018
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_reaver_burst -9728 -10719 165
+- wait: 0.53
+- capture: 03_reaver_008
+- wait: 1.47
+- capture: 03_reaver_030
+- wait: 2.67
+- capture: 03_reaver_070
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_force_wave -10108 -10719 165 1 0
+- wait: 0.53
+- capture: 04_force_side_008
+- wait: 0.93
+- capture: 04_force_side_022
+- wait: 1.2
+- capture: 04_force_side_040
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_force_wave -9728 -11199 165 1 1.5708
+- wait: 0.67
+- capture: 04_force_caster_010
+- wait: 1.0
+- capture: 04_force_caster_025
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/projectile/arcane_rune_armed -9728 -10869 165
+- wait: 8.0
+- capture: 05_rune_armed_120
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_rune_detonate -9728 -10869 165
+- wait: 0.4
+- capture: 06_rune_detonate_006
+- wait: 0.93
+- capture: 06_rune_detonate_020
+- wait: 2.0
+- capture: 06_rune_detonate_050
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_cage -9728 -10669 165
+- wait: 0.8
+- capture: 07_cage_012
+- wait: 1.2
+- capture: 07_cage_030
+- wait: 2.67
+- capture: 07_cage_070
+- wait: 8.67
+- capture: 07_cage_200
+- console: effect stop all
+- console: effect spawn openyamm:fx/impact/arcane_cage_break -9728 -10669 165
+- wait: 0.67
+- capture: 08_cage_break_010
+- wait: 1.67
+- capture: 08_cage_break_035
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_mana_storm -10378 -10569 165 1 0
+- wait: 1.67
+- capture: 09_storm_side_025
+- wait: 2.0
+- capture: 09_storm_side_055
+- wait: 2.33
+- capture: 09_storm_side_090
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_mana_storm -9728 -11259 165 1 1.5708
+- wait: 1.33
+- capture: 09_storm_caster_020
+- wait: 1.67
+- capture: 09_storm_caster_045
+- wait: 2.33
+- capture: 09_storm_caster_080
+- console: effect stop all
+- wait: 0.8
+- console: actor spawn 271 1 -9728 -10899 165 friendly
+- console: actor immobile last on
+- wait: 1.5
+- console: effect spawn openyamm:fx/aura/arcane_silence -9728 -10899 245
+- wait: 1.0
+- capture: 10_silence_015
+- wait: 5.0
+- capture: 10_silence_090
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/aura/arcane_mark -9728 -10899 245
+- wait: 0.8
+- capture: 11_mark_012
+- console: effect spawn openyamm:fx/aura/arcane_mark_hold -9728 -10899 245
+- wait: 8.67
+- capture: 11_mark_hold_130
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/aura/arcane_rooted -9728 -10899 245
+- wait: 4.0
+- capture: 12_rooted_060
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/aura/arcane_power_draw -9728 -10899 245
+- console: effect spawn openyamm:fx/projectile/arcane_power_thread -9728 -11069 255
+- wait: 1.67
+- capture: 13_power_draw_025
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/aura/arcane_power_gain -9728 -11209 205
+- wait: 2.0
+- capture: 14_power_gain_030
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_time_stop_cast -9728 -11319 165
+- wait: 1.0
+- capture: 15_time_stop_cast_015
+- wait: 1.67
+- capture: 15_time_stop_cast_040
+- wait: 1.0
+- capture: 15_time_stop_cast_055
+- wait: 2.33
+- capture: 15_time_stop_cast_090
+- wait: 4.0
+- capture: 15_time_stop_cast_150
+- wait: 4.67
+- capture: 15_time_stop_cast_220
+- console: effect spawn openyamm:fx/impact/arcane_time_stop_hold -9728 -11319 165
+- console: effect spawn openyamm:fx/aura/arcane_time_frozen -9728 -10899 245
+- wait: 10.0
+- capture: 16_time_stop_hold_150
+- console: effect stop all
+- console: effect spawn openyamm:fx/impact/arcane_time_stop_end -9728 -11319 165
+- wait: 1.33
+- capture: 17_time_stop_end_020
+- wait: 2.0
+- capture: 17_time_stop_end_050
+- wait: 2.67
+- capture: 17_time_stop_end_090
+- console: effect stop all
+- wait: 0.8
+- console: effect spawn openyamm:fx/impact/arcane_time_stop_cast -9728 -9819 165
+- wait: 3.33
+- capture: 18_time_stop_far_050
+- wait: 3.33
+- capture: 18_time_stop_far_100
+- console: effect spawn openyamm:fx/impact/arcane_time_stop_hold -9728 -9819 165
+- wait: 8.0
+- capture: 18_time_stop_far_hold_120
+- console: effect stop all
+- wait: 0.8

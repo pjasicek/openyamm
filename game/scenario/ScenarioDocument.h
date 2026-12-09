@@ -74,6 +74,7 @@ enum class ScenarioStepKind
     FitImplant,
     TurnBasedTurns,
     RightClickPortrait,
+    LeftClickPortrait,
     CastSpell,
     PartyCharge,
     Craft,

@@ -1,0 +1,9 @@
+The world rushing back to life after a frozen moment: a huge whoosh of air and wind sweeping back in, muffled sound opening up and brightening, a deep rumble rising then settling. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

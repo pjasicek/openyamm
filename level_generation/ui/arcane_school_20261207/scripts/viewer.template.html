@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcane school review</title>
+<meta name="claude:search" content="A review page for a new Arcane spell school in a fantasy role-playing game: an interactive spellbook page, in-game captures of each spell's visual effects, sound variants to audition, and a playable Time Stop mock-up with a clock-dial countdown. Dark indigo night styling around a parchment spellbook, like a grimoire or a game asset review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a wizard's working notes, calm and exact; everything here is for judging by eye and ear.
+   IDEA: an open grimoire on a night desk; each spell gets its own leaf of evidence.
+   PICTURE: the live spellbook page first, then the Time Stop played out on a game frame.
+   COLOUR and TYPE: deep indigo night, parchment only where the book is, pale cyan accent; Cinzel + Alegreya Sans.
+   LAYOUT: book with a detail panel, Time Stop stage, spell leaves in one column, the art masters, notes. */
+:root{color-scheme:dark;--bg:#120f24;--panel:#1c1836;--line:#342d5c;--ink:#ece8ff;--soft:#b3abd8;--cyan:#9ee8ff;--violet:#a874ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}h3{font-size:20px}
+p{margin:.4em 0}.soft{color:var(--soft)}.small{font-size:14px}
+a{color:var(--cyan)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--cyan)}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+.book{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px #0009}
+.book>img.pg{position:absolute;inset:0;width:100%;height:100%}
+.book .sp{position:absolute;cursor:pointer;background:none;border:0;padding:0}
+.book .sp img{width:100%;height:100%;display:block}
+.book .sp .a{position:absolute;inset:0;opacity:0;transition:opacity .12s}
+.book .sp:hover .a,.book .sp:focus-visible .a,.book .sp.on .a{opacity:1}
+.book .sp:focus-visible{outline:2px solid var(--cyan)}
+.book .tab{position:absolute;right:0;width:7.5%}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.detail .lv{color:var(--cyan);font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:12px 0}.kv b{color:var(--soft);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font:500 15px "Alegreya Sans",sans-serif;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);
+  background:#241f45;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--violet)}.chip.pick{border-color:var(--cyan)}.chip.playing{background:var(--violet);color:#120f24}
+.chip:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 20px 60px #000a}
+.stage img.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s}
+.stage.frozen img.frame{filter:saturate(.22) brightness(.86) contrast(1.08)}
+.tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(ellipse at center,#6a4cff10 30%,#3a1f8a88 100%),linear-gradient(#5b3dd833,#5b3dd833);mix-blend-mode:screen}
+.stage.frozen .tint{opacity:1}
+.vig{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at center,transparent 55%,#0a0620d0 100%)}
+.stage.frozen .vig{opacity:1}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 60%,#fff 0,#e8dcff 25%,#9b6bff88 60%,transparent 85%)}
+.dial{position:absolute;left:50%;top:3%;width:17%;aspect-ratio:1;transform:translateX(-50%) scale(.6);opacity:0;transition:opacity .35s,transform .35s}
+.stage.frozen .dial{opacity:1;transform:translateX(-50%) scale(1)}
+.dial img{position:absolute;inset:0;width:100%;height:100%}
+.dial .num{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(18px,3.6vw,46px) Cinzel,serif;color:#f4eeff;
+  text-shadow:0 0 12px #a874ff,0 0 3px #000}
+.dial.last .num{color:#bff3ff}
+.controls{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin:16px 0}
+.controls label{display:flex;gap:10px;align-items:center}
+input[type=range]{width:200px;accent-color:var(--violet)}
+.btn{font:700 16px Cinzel,serif;min-height:46px;padding:8px 22px;border-radius:24px;border:0;background:var(--violet);color:#120f24;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+.leaf{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.leaf .pic{background:#e9dcc0;border-radius:6px;padding:10px}.leaf .pic img{width:100%;display:block}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots figure{flex:0 0 min(360px,80%);scroll-snap-align:start;margin:0}
+.shots img{width:100%;border-radius:4px;display:block;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--soft);margin-top:3px}
+.snd{margin:10px 0}.snd .q{font-size:14px;color:var(--soft)}
+details{margin:8px 0}summary{cursor:pointer;color:var(--soft)}
+.fx p{font-size:14px;margin:.3em 0}
+.art{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.art figure{margin:0;background:#07050f;border:1px solid var(--line);border-radius:6px;padding:10px}
+.art img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+dialog{border:0;padding:0;background:#000;max-width:96vw}dialog img{display:block;max-width:96vw;max-height:88vh}
+dialog::backdrop{background:#000c}
+.close{position:absolute;top:8px;right:8px}
+ul.notes li{margin:.35em 0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.leaf{grid-template-columns:1fr}.leaf .pic{max-width:260px}}
+</style>
+</head>
+<body>
+<nav class="scroll"><a href="#book">Spellbook</a><a href="#time-stop">Time Stop</a><a href="#spells">Spells</a><a href="#art">Art</a><a href="#notes">Notes</a></nav>
+<main>
+<section class="band" id="book"><div class="wrap">
+  <h1>The Arcane school, art, effects and sounds</h1>
+  <p class="soft">Eleven spells on their own spellbook page. Hover a picture for its lit state; click it for the spell.
+  Effects were captured in the game on New Sorpigal's road, sounds come in three variants each (the outlined chip is the
+  automatic pick).</p>
+  <div class="hero">
+    <div class="book" id="bookPage"></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band" id="time-stop" style="background:#0c0a1a"><div class="wrap">
+  <h2>Time Stop, the ultimate</h2>
+  <p class="soft">How the caster sees it: the cast sound and pulse, the world drained to a cold violet, a dial at the top of
+  the screen whose hand sweeps once while the number counts down, a tick each second and sharper ticks for the last
+  three, then time snapping back. The world frames are game captures; the tint, dial and timing are the proposal for the
+  engine.</p>
+  <div class="controls">
+    <label for="skill">Arcane skill <input type="range" id="skill" min="1" max="60" value="20"> <b id="skillVal">20</b></label>
+    <span id="rule" class="soft"></span>
+    <button class="btn" id="cast">Cast Time Stop</button>
+  </div>
+  <div class="stage" id="stage">
+    <img class="frame" id="frame" alt="Game frame of the Time Stop">
+    <div class="tint"></div><div class="vig"></div><div class="flash" id="flash"></div>
+    <div class="dial" id="dial"><img id="dialImg" alt=""><img id="hand" alt=""><div class="num" id="num"></div></div>
+  </div>
+  <p class="small soft">Sound plays on Cast. The frames are from one viewpoint at the party; how Time Stop looks to others
+  is in its spell leaf below.</p>
+</div></section>
+
+<section class="band" id="spells"><div class="wrap">
+  <h2>The spells</h2>
+  <p class="soft">Captured with the game slowed to 0.15 speed, so the times under the pictures are game seconds after the
+  effect started. Click a capture to enlarge it.</p>
+  <div id="leaves"></div>
+</div></section>
+
+<section class="band" id="art" style="background:#0c0a1a"><div class="wrap">
+  <h2>Art masters</h2>
+  <p class="soft">Codex image generation from the original spellbook pages as references. The four masks become the effect
+  sprites; the dial and hand are for the Time Stop countdown.</p>
+  <div class="art" id="artGrid"></div>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+  <h2>Where things are, and what is still to do</h2>
+  <ul class="notes">
+    <li>Installed: the 24 Arcane effects in <code>engine/effects/authored/projectile_library.yml</code> (from
+      <code>tools/fx/generate_projectile_effects.py</code>) and their five sprites. No spell uses them yet.</li>
+    <li>Ready for <code>icons_x2</code>: page <code>sbar000</code>, pictures <code>sbar01a/b</code> to
+      <code>sbar11a/b</code>, tab <code>stard/staru</code> (study folder <code>runtime_x2/</code>).</li>
+    <li>Sounds: the picks are in the sound study's <code>out/</code>; a different variant is chosen by writing
+      <code>choice: vN.wav</code> in its <code>picks.yml</code>.</li>
+    <li>Engine work still needed: the spells themselves, the Time Stop screen tint, dial and ticks (a HUD draw),
+      and the Arcane tab in the spellbook column.</li>
+    <li>The Time Stop party-view ring is built from many small pieces, because the renderer drops a sprite whose centre
+      is behind the camera; seen from outside, the textured clock ring shows as well.</li>
+  </ul>
+</div></section>
+</main>
+<dialog id="box"><img id="boxImg" alt=""><button class="chip close" id="boxClose">Close</button></dialog>
+<script>
+{
+const DATA = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const page = DATA.page, spells = DATA.spells;
+let player = null, playingChip = null;
+function play(file, chip, loop) {
+  if (player) { player.pause(); }
+  if (playingChip) { playingChip.classList.remove('playing'); }
+  player = new Audio(file); player.loop = !!loop;
+  playingChip = chip || null;
+  if (chip) { chip.classList.add('playing'); player.addEventListener('ended', () => chip.classList.remove('playing')); }
+  player.play().catch(() => {});
+  return player;
+}
+const chipsHtml = (s, short) => `<div class="snd"><div><b>${esc(s.job.replaceAll('_', ' '))}</b></div>
+  ${short ? '' : `<div class="q">${esc(s.prompt)}</div>`}<div class="chips">${s.variants.map(v =>
+  `<button class="chip${v.name === s.auto ? ' pick' : ''}" data-src="${esc(v.file)}" title="${esc(v.note || '')}">
+  ${esc(v.name)}${v.name === s.auto ? ' (pick)' : ''}${v.seconds ? ' · ' + v.seconds.toFixed(1) + ' s' : ''}</button>`).join('')}</div></div>`;
+
+const book = document.getElementById('bookPage');
+book.innerHTML = `<img class="pg" src="book/${esc(page.page)}" alt="Arcane spellbook page">` +
+  page.tabs.map(t => `<img class="tab" src="book/${esc(t.d)}" alt="" style="top:${(t.y / 480 * 100).toFixed(2)}%">`).join('') +
+  `<img class="tab" src="book/${esc(page.tab_u)}" alt="Arcane tab" style="top:${(page.tab_y / 480 * 100).toFixed(2)}%">` +
+  spells.map(s => `<button class="sp" data-id="${s.id}" aria-label="${esc(s.name)}" style="left:${((s.x - s.w / 2) / 640 * 100).toFixed(2)}%;
+    top:${((s.y - s.h / 2) / 480 * 100).toFixed(2)}%;width:${(s.w / 640 * 100).toFixed(2)}%;height:${(s.h / 480 * 100).toFixed(2)}%">
+    <img src="book/${esc(s.b)}" alt=""><img class="a" src="book/${esc(s.a)}" alt=""></button>`).join('');
+const tabImgs = book.querySelectorAll('img.tab');
+const fitTabs = () => { const w = book.clientWidth; tabImgs.forEach(i => { i.style.width = (w * 48 / 640) + 'px'; }); };
+new ResizeObserver(fitTabs).observe(book);
+
+const detail = document.getElementById('detail');
+function showSpell(id) {
+  const s = spells.find(x => x.id === id);
+  book.querySelectorAll('.sp').forEach(b => b.classList.toggle('on', +b.dataset.id === id));
+  detail.innerHTML = `<div class="lv">Level ${s.id} · ${esc(s.mastery)}</div><h2>${esc(s.name)}</h2><p>${esc(s.note)}</p>
+    <div class="kv"><b>SP, Standard</b><span>${esc(s.sp)}</span><b>SP, MAW</b><span>${esc(s.sp_maw)}</span>
+    <b>Effects</b><span>${s.effects.length}</span><b>Captures</b><span>${s.shots.length}</span></div>
+    ${s.sounds.map(x => chipsHtml(x, true)).join('')}<p><a href="#spell-${s.id}">Effects and captures</a></p>`;
+}
+book.addEventListener('click', e => { const b = e.target.closest('.sp'); if (b) showSpell(+b.dataset.id); });
+showSpell(11);
+
+document.getElementById('leaves').innerHTML = spells.map(s => `<article class="leaf" id="spell-${s.id}">
+  <div><div class="pic"><img src="book/${esc(s.a)}" alt="${esc(s.name)} picture" loading="lazy"></div>
+    <p class="small soft">Level ${s.id} · ${esc(s.mastery)} · ${esc(s.sp)} SP (MAW ${esc(s.sp_maw)})</p></div>
+  <div><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p>
+    <div class="shots">${s.shots.map(sh => `<figure><img src="${esc(sh.file)}" alt="${esc(s.name)}, ${esc(sh.group)}"
+      loading="lazy" data-big="${esc(sh.file)}"><figcaption>${esc(sh.group)} · ${sh.t.toFixed(2)} s</figcaption></figure>`).join('')}</div>
+    ${s.sounds.map(x => chipsHtml(x, false)).join('')}
+    <details class="fx"><summary>${s.effects.length} effect${s.effects.length > 1 ? 's' : ''} in the library</summary>
+      ${s.effects.map(f => `<p><b>${esc(f.name || f.id)}</b> <code>${esc(f.id)}</code><br>${esc(f.description)}</p>`).join('')}</details>
+  </div></article>`).join('');
+
+document.getElementById('artGrid').innerHTML = DATA.art.map(a =>
+  `<figure><img src="${esc(a.file)}" alt="${esc(a.caption)}" loading="lazy"><figcaption>${esc(a.caption)}</figcaption></figure>`).join('');
+
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip[data-src]');
+  if (chip) { play(chip.dataset.src, chip); return; }
+  const big = e.target.closest('img[data-big]');
+  if (big) { document.getElementById('boxImg').src = big.dataset.big; document.getElementById('box').showModal(); }
+});
+document.getElementById('boxClose').addEventListener('click', () => document.getElementById('box').close());
+
+// Time Stop stage.
+const ts = spells.find(s => s.id === 11);
+const shot = (group, t) => (ts.shots.find(x => x.file.includes(group) && Math.abs(x.t - t) < 0.001) || ts.shots[0]).file;
+const pickOf = job => { const s = ts.sounds.find(x => x.job === job); return s.variants.find(v => v.name === s.auto).file; };
+const stage = document.getElementById('stage'), frame = document.getElementById('frame'), flash = document.getElementById('flash');
+const dial = document.getElementById('dial'), hand = document.getElementById('hand'), num = document.getElementById('num');
+document.getElementById('dialImg').src = DATA.art.find(a => a.file.includes('dial')).file;
+hand.src = DATA.art.find(a => a.file.includes('hand')).file;
+frame.src = shot('15_time_stop_cast', 0.15);
+const skill = document.getElementById('skill'), rule = document.getElementById('rule');
+const duration = () => Math.min(10, 3 + 0.2 * +skill.value);
+const showRule = () => { document.getElementById('skillVal').textContent = skill.value;
+  rule.textContent = `${duration().toFixed(1)} s frozen, ${Math.min(3, 1 + Math.floor(+skill.value / 10))} casts a day`; };
+skill.addEventListener('input', showRule); showRule();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const pulse = (ms) => flash.animate([{opacity: 0}, {opacity: .95, offset: .25}, {opacity: 0}], {duration: ms, easing: 'ease-out'});
+let running = false;
+document.getElementById('cast').addEventListener('click', async () => {
+  if (running) return; running = true; const btn = document.getElementById('cast'); btn.disabled = true;
+  const total = duration();
+  play(pickOf('time_stop_cast'));
+  frame.src = shot('15_time_stop_cast', 0.15); await wait(380);
+  pulse(900); frame.src = shot('15_time_stop_cast', 0.4); await wait(380);
+  frame.src = shot('15_time_stop_cast', 0.55); await wait(600);
+  frame.src = shot('16_time_stop_hold', 1.5); stage.classList.add('frozen');
+  const loop = new Audio(pickOf('time_stop_loop')); loop.loop = true; loop.volume = .7; loop.play().catch(() => {});
+  const start = performance.now(); let lastWhole = Math.ceil(total);
+  num.textContent = lastWhole; hand.style.transform = 'rotate(0deg)';
+  await new Promise(done => {
+    const step = now => {
+      const left = Math.max(0, total - (now - start) / 1000);
+      hand.style.transform = `rotate(${(1 - left / total) * 360}deg)`;
+      const whole = Math.ceil(left);
+      if (whole !== lastWhole && left > 0) { lastWhole = whole; num.textContent = whole;
+        dial.classList.toggle('last', whole <= 3);
+        new Audio(pickOf(whole <= 3 ? 'time_stop_tick_final' : 'time_stop_tick')).play().catch(() => {}); }
+      if (left > 0) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+  loop.pause(); num.textContent = '0'; play(pickOf('time_stop_end'));
+  frame.src = shot('17_time_stop_end', 0.2); pulse(700); stage.classList.remove('frozen'); dial.classList.remove('last');
+  await wait(350); frame.src = shot('17_time_stop_end', 0.5); await wait(700); frame.src = shot('17_time_stop_end', 0.9);
+  running = false; btn.disabled = false;
+});
+}
+</script>
+</body>
+</html>

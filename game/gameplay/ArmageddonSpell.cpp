@@ -33,6 +33,7 @@ bool startArmageddon(
     size_t casterMemberIndex,
     uint32_t skillLevel,
     SkillMastery skillMastery,
+    float gameMinutes,
     std::string &failureText)
 {
     failureText.clear();
@@ -57,6 +58,7 @@ bool startArmageddon(
         return false;
     }
 
+    refreshDailySpellCasts(*pCaster, gameMinutes);
     const uint8_t castLimit = skillMastery == SkillMastery::Grandmaster ? 4 : 3;
 
     if (pCaster->armageddonCastsToday >= castLimit)

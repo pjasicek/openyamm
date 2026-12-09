@@ -1,0 +1,10 @@
+A small magic missile hitting a target: a crisp bright energy snap, a soft thud, a short sparkling crackle that fades quickly. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 60
+loudness_db: -9

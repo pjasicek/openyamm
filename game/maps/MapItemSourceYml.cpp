@@ -256,7 +256,8 @@ bool readLootContainer(
         && readScalar(node, "should_repopulate", source.shouldRepopulate, errorMessage)
         && readFixedItems(node, source.fixedItems, errorMessage)
         && readScalar(node, "remove_when_empty", source.removeWhenEmpty, errorMessage)
-        && readScalar(node, "random_records", source.randomRecords, errorMessage, false);
+        && readScalar(node, "random_records", source.randomRecords, errorMessage, false)
+        && readScalar(node, "refill", source.refill, errorMessage, false);
     if (!parsed)
     {
         return false;

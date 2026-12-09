@@ -118,61 +118,73 @@ bool MonsterShieldTable::loadWorldYaml(const std::string &text, const std::strin
             return false;
         }
 
+        // The rules, the sounds and the grades are shared by every world. A second world may declare them again
+        // (Kore beside Hesper, each playable alone: plan 10.18): what equals the first declaration is taken as the
+        // same, anything that differs is refused.
         if (const YAML::Node rules = root["rules"])
         {
-            if (m_rulesDeclared)
-            {
-                error = where + "another world already declares the shield rules";
-                return false;
-            }
-            m_rulesDeclared = true;
-            m_exposedEnergyMultiplier = rules["exposed_energy_multiplier"].as<float>(1.5f);
+            float exposedEnergyMultiplier = rules["exposed_energy_multiplier"].as<float>(1.5f);
+            PartyShieldRules partyRules;
+            ShieldOverloadRules overloadRules;
+            EmpGrenadeRules empGrenadeRules;
             if (const YAML::Node party = rules["party"])
             {
-                m_partyRules.regenDelaySeconds = party["regen_delay_seconds"].as<float>(5.0f);
-                m_partyRules.regenSeconds = party["regen_seconds"].as<float>(4.0f);
-                m_partyRules.shieldTechExpertDelayReduction =
+                partyRules.regenDelaySeconds = party["regen_delay_seconds"].as<float>(5.0f);
+                partyRules.regenSeconds = party["regen_seconds"].as<float>(4.0f);
+                partyRules.shieldTechExpertDelayReduction =
                     party["shield_tech_expert_delay_reduction"].as<float>(1.0f);
-                m_partyRules.emitterBonusPerRank = party["emitter_bonus_per_rank"].as<float>(0.1f);
-                m_partyRules.hardenedExposedMultiplier = party["hardened_exposed_multiplier"].as<float>(1.25f);
-                m_partyRules.hitSound = party["hit_sound"].as<std::string>("");
-                m_partyRules.breakSound = party["break_sound"].as<std::string>("");
+                partyRules.emitterBonusPerRank = party["emitter_bonus_per_rank"].as<float>(0.1f);
+                partyRules.hardenedExposedMultiplier = party["hardened_exposed_multiplier"].as<float>(1.25f);
+                partyRules.hitSound = party["hit_sound"].as<std::string>("");
+                partyRules.breakSound = party["break_sound"].as<std::string>("");
                 if (const YAML::Node cell = party["shield_cell"])
                 {
-                    m_partyRules.shieldCellPoints = cell["points"].as<int>(200);
-                    m_partyRules.shieldCellSeconds = cell["seconds"].as<float>(60.0f);
+                    partyRules.shieldCellPoints = cell["points"].as<int>(200);
+                    partyRules.shieldCellSeconds = cell["seconds"].as<float>(60.0f);
                 }
                 if (const YAML::Node burst = party["shield_burst"])
                 {
-                    m_partyRules.shieldBurstFraction = burst["refill_fraction"].as<float>(0.5f);
+                    partyRules.shieldBurstFraction = burst["refill_fraction"].as<float>(0.5f);
                 }
             }
             if (const YAML::Node overload = rules["overload"])
             {
-                m_overloadRules.chance = overload["chance"].as<float>(0.1f);
-                m_overloadRules.remainingFraction = overload["remaining_fraction"].as<float>(0.5f);
+                overloadRules.chance = overload["chance"].as<float>(0.1f);
+                overloadRules.remainingFraction = overload["remaining_fraction"].as<float>(0.5f);
             }
             if (const YAML::Node emp = rules["emp_grenade"])
             {
-                m_empGrenadeRules.radius = emp["radius"].as<float>(600.0f);
-                m_empGrenadeRules.remainingFraction = emp["remaining_fraction"].as<float>(0.5f);
-                m_empGrenadeRules.machineStunSeconds = emp["machine_stun_seconds"].as<float>(2.0f);
+                empGrenadeRules.radius = emp["radius"].as<float>(600.0f);
+                empGrenadeRules.remainingFraction = emp["remaining_fraction"].as<float>(0.5f);
+                empGrenadeRules.machineStunSeconds = emp["machine_stun_seconds"].as<float>(2.0f);
             }
-            if (!finiteIn(m_exposedEnergyMultiplier, 0.0f, 10.0f)
-                || !finiteIn(m_partyRules.regenDelaySeconds, 0.0f, 600.0f)
-                || !finiteIn(m_partyRules.regenSeconds, 0.05f, 600.0f)
-                || m_partyRules.shieldCellPoints < 0 || m_partyRules.shieldCellPoints > 1000000
-                || !finiteIn(m_partyRules.shieldCellSeconds, 0.0f, 3600.0f)
-                || !finiteIn(m_partyRules.shieldBurstFraction, 0.0f, 1.0f)
-                || !finiteIn(m_overloadRules.chance, 0.0f, 1.0f)
-                || !finiteIn(m_overloadRules.remainingFraction, 0.0f, 1.0f)
-                || !finiteIn(m_empGrenadeRules.radius, 0.0f, 20000.0f)
-                || !finiteIn(m_empGrenadeRules.remainingFraction, 0.0f, 1.0f)
-                || !finiteIn(m_empGrenadeRules.machineStunSeconds, 0.0f, 60.0f))
+            if (!finiteIn(exposedEnergyMultiplier, 0.0f, 10.0f)
+                || !finiteIn(partyRules.regenDelaySeconds, 0.0f, 600.0f)
+                || !finiteIn(partyRules.regenSeconds, 0.05f, 600.0f)
+                || partyRules.shieldCellPoints < 0 || partyRules.shieldCellPoints > 1000000
+                || !finiteIn(partyRules.shieldCellSeconds, 0.0f, 3600.0f)
+                || !finiteIn(partyRules.shieldBurstFraction, 0.0f, 1.0f)
+                || !finiteIn(overloadRules.chance, 0.0f, 1.0f)
+                || !finiteIn(overloadRules.remainingFraction, 0.0f, 1.0f)
+                || !finiteIn(empGrenadeRules.radius, 0.0f, 20000.0f)
+                || !finiteIn(empGrenadeRules.remainingFraction, 0.0f, 1.0f)
+                || !finiteIn(empGrenadeRules.machineStunSeconds, 0.0f, 60.0f))
             {
                 error = where + "rules out of range";
                 return false;
             }
+            if (m_rulesDeclared
+                && (exposedEnergyMultiplier != m_exposedEnergyMultiplier || !(partyRules == m_partyRules)
+                    || !(overloadRules == m_overloadRules) || !(empGrenadeRules == m_empGrenadeRules)))
+            {
+                error = where + "another world declares other shield rules (a second world's rules must equal them)";
+                return false;
+            }
+            m_rulesDeclared = true;
+            m_exposedEnergyMultiplier = exposedEnergyMultiplier;
+            m_partyRules = partyRules;
+            m_overloadRules = overloadRules;
+            m_empGrenadeRules = empGrenadeRules;
         }
 
         for (const auto &entry : root["sounds"])
@@ -180,10 +192,14 @@ bool MonsterShieldTable::loadWorldYaml(const std::string &text, const std::strin
             ShieldSoundDefinition sound;
             sound.name = entry.first.as<std::string>();
             sound.fallback = entry.second.IsMap() ? entry.second["fallback"].as<std::string>("") : "";
-            if (findSound(sound.name) != nullptr)
+            if (const ShieldSoundDefinition *pDeclared = findSound(sound.name))
             {
-                error = where + "sound '" + sound.name + "' is declared twice";
-                return false;
+                if (!(*pDeclared == sound))
+                {
+                    error = where + "sound '" + sound.name + "' is declared otherwise by another world or twice";
+                    return false;
+                }
+                continue;
             }
             m_sounds.push_back(sound);
         }
@@ -196,11 +212,16 @@ bool MonsterShieldTable::loadWorldYaml(const std::string &text, const std::strin
                 error = where + error;
                 return false;
             }
-            if (std::any_of(m_grades.begin(), m_grades.end(),
-                    [&](const ShieldGradeDefinition &other) { return other.name == grade.name; }))
+            const auto declared = std::find_if(m_grades.begin(), m_grades.end(),
+                [&](const ShieldGradeDefinition &other) { return other.name == grade.name; });
+            if (declared != m_grades.end())
             {
-                error = where + "grade '" + grade.name + "' is declared twice";
-                return false;
+                if (!(*declared == grade))
+                {
+                    error = where + "grade '" + grade.name + "' is declared otherwise by another world or twice";
+                    return false;
+                }
+                continue;
             }
             m_grades.push_back(std::move(grade));
         }

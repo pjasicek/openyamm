@@ -22,6 +22,22 @@ struct GameplayCombatActorInfo;
 // The burst radius of a monster's attack missile (MonsterModifierSet::missileBlast); 0 for none and for spells.
 float missileBlastRadius(const MonsterModifierSet *pModifiers, GameplayProjectileService::MonsterAttackAbility ability);
 
+// What a struck missile brings where it lands (MonsterModifierSet::missileSpawn, Kore's Sowers): the monster, the most
+// of them its shooter keeps standing, and the point (the strike pulled back 64 along the flight, out of a wall).
+struct MissileImpactSpawn
+{
+    int16_t monsterId = 0;
+    int maxAlive = 0;
+    GameplayWorldPoint point = {};
+};
+
+// At the missile's first landing: a bounce (a pod that would roll on) or a strike. None for a shot that is no actor's
+// attack with the modifier, that ran out of flight, that a ward stopped, or that brought its monster already.
+std::optional<MissileImpactSpawn> missileImpactSpawn(
+    const MonsterModifierSet *pModifiers,
+    const GameplayProjectileService::ProjectileState &projectile,
+    const GameplayProjectileService::ProjectileFrameResult &result);
+
 // The homing a true_aim monster gives the projectiles it fires at a target (MonsterModifierSet::trueAim); empty for a
 // monster without it or a shot with no target (actor index invalid for TargetKind::Actor).
 std::optional<GameplayProjectileService::ProjectileHoming> trueAimProjectileHoming(
@@ -326,6 +342,12 @@ public:
     // The diminishing-returns history Standard's rules hold a boss-modifier monster by (MonsterModifierSet::boss); null
     // for every other monster. Cleared with the map.
     CrowdControlDiminishingReturns *bossCrowdControl(int16_t monsterId);
+    // The diminishing-returns history Standard's rules hold every monster by for the Arcane spells' crowd control
+    // (CrowdControlCast::pHistory). Cleared with the map.
+    CrowdControlDiminishingReturns &crowdControlHistory()
+    {
+        return m_crowdControlHistory;
+    }
     // The seconds a blow's fear and berserk hold a boss-modifier monster (applyBossBlowCrowdControl); unset: the
     // world's own duration (the skill level in minutes).
     struct BossBlowControl
@@ -461,6 +483,7 @@ private:
     bool detonationHolds(size_t actorIndex, uint32_t actorId) const;
 
     CrowdControlDiminishingReturns m_bossCrowdControl;
+    CrowdControlDiminishingReturns m_crowdControlHistory;
     std::vector<DetonateEntry> m_detonations;
     uint32_t m_detonationCount = 0;
     uint32_t m_detonationBlastCount = 0;

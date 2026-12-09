@@ -1,0 +1,86 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_party
+exit: true
+steps:
+- wait: 4.0
+- console: time set 12:00
+- console: render hud off
+- wait: 1.5
+- console: actor kill 60000
+- wait: 0.6
+- console: actor spawn 279 1 -8778 -10219 161
+- console: actor immobile last on
+- wait: 1.2
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_party/side.mp4
+    60
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 1.4
+- console: video stop
+- wait: 0.5
+- console: actor kill 60000
+- wait: 0.6
+- console: actor spawn 279 1 -9878 -9619 161
+- console: actor immobile last on
+- wait: 1.2
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_party/far.mp4
+    60
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 1.4
+- console: video stop
+- wait: 0.5
+- console: actor kill 60000
+- wait: 0.6
+- console: actor spawn 282 1 -10428 -10019 861
+- console: actor immobile last on
+- wait: 1.2
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_party/sky.mp4
+    60
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 1.4
+- console: video stop
+- wait: 0.5
+- console: actor kill 60000
+- wait: 0.6
+- console: actor spawn 271 1 -9978 -10819 161
+- console: actor immobile last on
+- console: actor spawn 279 1 -9028 -10019 161
+- console: actor immobile last on
+- wait: 1.2
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_party/curve.mp4
+    60
+- console: projectile cast 138 nearest 10 4
+- wait: 0.3
+- console: projectile cast 138 nearest 10 4
+- wait: 0.3
+- console: projectile cast 138 nearest 10 4
+- wait: 1.4
+- console: video stop
+- wait: 0.5
+- console: time set 23:00
+- wait: 1.0
+- console: actor kill 60000
+- wait: 0.6
+- console: actor spawn 279 1 -8928 -10319 161
+- console: actor immobile last on
+- wait: 1.2
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/outdoor_party/night.mp4
+    60
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 1.4
+- console: video stop
+- wait: 0.5

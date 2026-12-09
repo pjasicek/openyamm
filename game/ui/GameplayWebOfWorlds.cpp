@@ -87,10 +87,128 @@ std::optional<size_t> knownWorldPage(const GameplayScreenRuntime &context, const
     return first;
 }
 
+bool inside(const GameplayObsidianRect &area, float x, float y)
+{
+    return area.contains(x, y);
+}
+
+bool nearPoint(float x, float y, float cx, float cy, float radius)
+{
+    return (x - cx) * (x - cx) + (y - cy) * (y - cy) <= radius * radius;
+}
+
+const WebOfWorldsPlanetProgress &progressOf(const GameplayScreenRuntime &context, const WebOfWorldsPlanet &planet)
+{
+    const Party *pParty = context.partyReadOnly();
+    return context.utilitySpellOverlay().webProgress.get(planet, pParty ? &pParty->campaign() : nullptr);
+}
+
+// A planet's state on the chart: before it is named (Kore's "Signal II"), named, cleared.
+enum class PlanetState
+{
+    Unnamed,
+    Named,
+    Cleared,
+};
+
+// The chart's look of one planet in its state (M-2): texts, art and colours. Without the M-2 keys a planet has
+// two states and today's red and gold.
+struct PlanetLook
+{
+    PlanetState state = PlanetState::Named;
+    const std::string *pName = nullptr;
+    const std::string *pEpithet = nullptr;
+    const std::string *pStatus = nullptr;
+    const std::string *pIcon = nullptr;
+    const std::string *pMessage = nullptr;
+    uint32_t halo = 0;
+    uint32_t badge = 0;
+    uint32_t thread = 0;
+    uint32_t barFrom = 0;
+    uint32_t barTo = 0;
+};
+
+constexpr uint32_t SignalGrey = 0x4d4548;
+
+uint32_t dimmed(uint32_t rgb)
+{
+    const auto channel = [rgb](int shift) { return uint32_t(float((rgb >> shift) & 0xff) * 0.4f) << shift; };
+    return channel(16) | channel(8) | channel(0);
+}
+
+const std::string &orElse(const std::string &value, const std::string &fallback)
+{
+    return value.empty() ? fallback : value;
+}
+
+PlanetLook planetLook(const WebOfWorldsPlanet &planet, const WebOfWorldsPlanetProgress &progress)
+{
+    PlanetLook look;
+    look.state = progress.cleared ? PlanetState::Cleared : progress.named ? PlanetState::Named : PlanetState::Unnamed;
+
+    switch (look.state)
+    {
+        case PlanetState::Unnamed:
+            look.pName = &planet.unnamed.name;
+            look.pEpithet = &planet.unnamed.epithet;
+            look.pStatus = &orElse(planet.unnamed.status, planet.status);
+            look.pIcon = &orElse(planet.unnamed.icon, planet.icon);
+            look.pMessage = &planet.unnamed.message;
+            look.halo = SignalGrey;
+            look.badge = 0x8a8078;
+            look.thread = 0x6b5a48;
+            look.barFrom = 0x2a2628;
+            look.barTo = 0x6b625c;
+            break;
+
+        case PlanetState::Named:
+            look.pName = &planet.name;
+            look.pEpithet = &planet.epithet;
+            look.pStatus = &planet.status;
+            look.pIcon = &planet.icon;
+            look.pMessage = &planet.message;
+            look.halo = planet.colour.value_or(0xff5a2a);
+            look.badge = planet.colour.value_or(0xff6a3a);
+            look.thread = planet.colour.value_or(0xff8a3a);
+            look.barFrom = planet.colour ? dimmed(*planet.colour) : 0x7a1c18;
+            look.barTo = planet.colour.value_or(0xff6a24);
+            break;
+
+        case PlanetState::Cleared:
+            look.pName = &planet.name;
+            look.pEpithet = &orElse(planet.clearedEpithet, planet.epithet);
+            look.pStatus = &planet.clearedStatus;
+            look.pIcon = &orElse(planet.clearedIcon, planet.icon);
+            look.pMessage = &planet.clearedMessage;
+            look.halo = planet.clearedColour.value_or(0xd9c27a);
+            look.badge = look.halo;
+            look.thread = look.halo;
+            look.barFrom = planet.clearedColour ? dimmed(*planet.clearedColour) : 0x5d6f3c;
+            look.barTo = planet.clearedColour.value_or(0xc9d77a);
+            break;
+    }
+
+    return look;
+}
+
+// The status badge's words: the state's own, else today's.
+std::string statusText(const PlanetLook &look)
+{
+    if (!look.pStatus->empty())
+    {
+        return Engine::localize(*look.pStatus);
+    }
+
+    return Engine::localize(
+        look.state == PlanetState::Cleared ? Engine::trNoop("CLEANSED") : Engine::trNoop("INFESTED"));
+}
+
 // What the chart shows this frame.
 struct Model
 {
     const WebOfWorldsTable *pTable = nullptr;
+    // The planets on the chart (table indexes, those the ruleset offers) and the chosen one.
+    std::vector<size_t> planets;
     const WebOfWorldsPlanet *pPlanet = nullptr;
     size_t planetIndex = 0;
     std::optional<size_t> signal;
@@ -98,23 +216,81 @@ struct Model
     std::optional<size_t> beacon;
 };
 
+// A signal that lies inside another planet's disc is that planet's: the planet stands in its place (Hesper's Signal
+// II where Kore is drawn).
+bool signalCovered(const Model &state, size_t owner, const WebOfWorldsSignal &signal)
+{
+    for (const size_t index : state.planets)
+    {
+        const WebOfWorldsPlanet &planet = state.pTable->planets()[index];
+
+        if (index != owner && nearPoint(signal.x, signal.y, planet.x, planet.y, planet.radius))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// The planet the chart opens on: the one the party stands on, else the last chosen, else the first.
+size_t openingPlanet(const GameplayScreenRuntime &context, const Model &state)
+{
+    const MapStatsEntry *pMap = context.mapStats().findByFileName(context.currentMapFileName());
+    const std::string world = pMap != nullptr ? toLowerCopy(pMap->worldId) : std::string();
+    const std::string &last = context.gameplayUiRuntime().webOfWorldsLastPlanetKey();
+
+    for (const size_t index : state.planets)
+    {
+        if (!world.empty() && state.pTable->planets()[index].worldId == world)
+        {
+            return index;
+        }
+    }
+
+    for (const size_t index : state.planets)
+    {
+        if (!last.empty() && state.pTable->planets()[index].key == last)
+        {
+            return index;
+        }
+    }
+
+    return state.planets.front();
+}
+
 Model model(const GameplayScreenRuntime &context)
 {
     Model result;
     result.pTable = table(context);
 
-    if (result.pTable == nullptr || result.pTable->planets().empty())
+    if (result.pTable == nullptr)
+    {
+        return result;
+    }
+
+    for (size_t index = 0; index < result.pTable->planets().size(); ++index)
+    {
+        if (context.gameplayUiRuntime().webOfWorldsPlanetOffered(result.pTable->planets()[index]))
+        {
+            result.planets.push_back(index);
+        }
+    }
+
+    if (result.planets.empty())
     {
         return result;
     }
 
     GameplayUiController::UtilitySpellOverlayState &overlay = context.utilitySpellOverlay();
-    result.planetIndex = std::min(overlay.webPlanet, result.pTable->planets().size() - 1);
+    const bool chosenShown = overlay.webPlanet
+        && std::find(result.planets.begin(), result.planets.end(), *overlay.webPlanet) != result.planets.end();
+    result.planetIndex = chosenShown ? *overlay.webPlanet : openingPlanet(context, result);
     result.pPlanet = &result.pTable->planets()[result.planetIndex];
-    const Party *pParty = context.partyReadOnly();
-    result.pProgress = &overlay.webProgress.get(*result.pPlanet, pParty ? &pParty->campaign() : nullptr);
+    result.pProgress = &progressOf(context, *result.pPlanet);
 
-    if (overlay.webSignal && *overlay.webSignal < result.pPlanet->signals.size())
+    if (overlay.webSignal && *overlay.webSignal < result.pPlanet->signals.size()
+        && !signalCovered(result, result.planetIndex, result.pPlanet->signals[*overlay.webSignal]))
     {
         result.signal = overlay.webSignal;
     }
@@ -133,6 +309,12 @@ Model model(const GameplayScreenRuntime &context)
     return result;
 }
 
+// A signal as a chart target: its planet and its index there.
+size_t signalTargetIndex(size_t planet, size_t signal)
+{
+    return planet << 8 | (signal & 0xff);
+}
+
 float beaconStep(const WebOfWorldsPlanet &planet)
 {
     return std::min(15.0f, (BeaconBottom - BeaconTop) / float(std::max<size_t>(1, planet.beacons.size())));
@@ -142,16 +324,6 @@ GameplayObsidianRect beaconRow(const WebOfWorldsPlanet &planet, size_t index)
 {
     const float step = beaconStep(planet);
     return {Panel.x + PanelInner, BeaconTop + step * float(index), Panel.width - PanelInner * 2, step};
-}
-
-bool inside(const GameplayObsidianRect &area, float x, float y)
-{
-    return area.contains(x, y);
-}
-
-bool nearPoint(float x, float y, float cx, float cy, float radius)
-{
-    return (x - cx) * (x - cx) + (y - cy) * (y - cy) <= radius * radius;
 }
 
 std::string beaconTravelText(const WebOfWorldsBeacon &beacon)
@@ -335,12 +507,107 @@ void renderFrame(const ChartPainter &painter)
     painter.submit(quads);
 }
 
+// The known world a planet's thread starts from: the one its thread_from names, else the first shown.
+const WebOfWorldsKnownWorld *threadHome(
+    const std::vector<const WebOfWorldsKnownWorld *> &known, const WebOfWorldsPlanet &planet)
+{
+    const WebOfWorldsKnownWorld *pFrom = known.empty() ? nullptr : known.front();
+
+    for (const WebOfWorldsKnownWorld *pWorld : known)
+    {
+        pFrom = pWorld->name == planet.threadFrom ? pWorld : pFrom;
+    }
+
+    return pFrom;
+}
+
+void renderLegend(const ChartPainter &painter, const Model &state)
+{
+    // The known worlds, every planet's status words in their colours (a planet without colours: today's Infested
+    // and Cleansed), and the signals.
+    struct Entry
+    {
+        uint32_t rgb = 0;
+        std::string text;
+    };
+    std::vector<Entry> entries = {{0xece6da, Engine::localize(Engine::trNoop("Known worlds (Town Portal)"))}};
+    const auto add = [&entries](uint32_t rgb, const std::string &text)
+    {
+        const bool known = std::any_of(entries.begin(), entries.end(),
+            [rgb, &text](const Entry &entry) { return entry.rgb == rgb && entry.text == text; });
+
+        if (!known && !text.empty())
+        {
+            entries.push_back({rgb, text});
+        }
+    };
+
+    for (const size_t index : state.planets)
+    {
+        const WebOfWorldsPlanet &planet = state.pTable->planets()[index];
+
+        if (!planet.colour && !planet.clearedColour)
+        {
+            add(0xff5a2a, Engine::localize(Engine::trNoop("Infested")));
+            add(0xd9c27a, Engine::localize(Engine::trNoop("Cleansed")));
+            continue;
+        }
+
+        if (!planet.status.empty())
+        {
+            add(planet.colour.value_or(0xff5a2a), Engine::localize(planet.status));
+        }
+
+        if (!planet.clearedStatus.empty())
+        {
+            add(planet.clearedColour.value_or(0xd9c27a), Engine::localize(planet.clearedStatus));
+        }
+    }
+
+    add(SignalGrey, Engine::localize(Engine::trNoop("Signal")));
+
+    // In rows along the chart's foot; a row that would pass the chart's edge starts a row above.
+    constexpr float Left = 25;
+    const float right = ChartArea.x + ChartArea.width - 4;
+    std::vector<std::vector<size_t>> rows(1);
+    float x = Left;
+
+    for (size_t index = 0; index < entries.size(); ++index)
+    {
+        const float width = painter.width("Lucida", 7.5f, entries[index].text);
+
+        if (!rows.back().empty() && x + 8 + width > right)
+        {
+            rows.emplace_back();
+            x = Left;
+        }
+
+        rows.back().push_back(index);
+        x += 18 + width;
+    }
+
+    std::vector<ChartPainter::Label> labels;
+
+    for (size_t row = 0; row < rows.size(); ++row)
+    {
+        const float lift = 11.0f * float(rows.size() - 1 - row);
+        x = Left;
+
+        for (const size_t index : rows[row])
+        {
+            painter.disc(x + 2.5f, 433 - lift, 2.5f, abgr(entries[index].rgb));
+            labels.push_back({entries[index].text, x + 8, 429 - lift});
+            x += 18 + painter.width("Lucida", 7.5f, labels.back().value);
+        }
+    }
+
+    painter.texts("Lucida", 7.5f, abgr(0xa8987f), labels);
+}
+
 void renderChartNodes(GameplayScreenRuntime &context, const ChartPainter &painter, const Model &state,
     const Target &hovered)
 {
     const WebOfWorldsTable &web = *state.pTable;
-    const WebOfWorldsPlanet &planet = *state.pPlanet;
-    const bool cleared = state.pProgress->cleared;
     const float seconds = float(SDL_GetTicks() % 1000000u) / 1000.0f;
     std::vector<const WebOfWorldsKnownWorld *> known;
 
@@ -352,15 +619,8 @@ void renderChartNodes(GameplayScreenRuntime &context, const ChartPainter &painte
         }
     }
 
-    const WebOfWorldsKnownWorld *pFrom = known.empty() ? nullptr : known.front();
-
-    for (const WebOfWorldsKnownWorld *pWorld : known)
-    {
-        pFrom = pWorld->name == planet.threadFrom ? pWorld : pFrom;
-    }
-
-    // The gate web's rings around the home of the threads.
-    if (pFrom != nullptr)
+    // The gate web's rings around the home of the chosen planet's thread.
+    if (const WebOfWorldsKnownWorld *pFrom = threadHome(known, *state.pPlanet))
     {
         for (const float radius : {100.0f, 190.0f, 280.0f})
         {
@@ -381,20 +641,65 @@ void renderChartNodes(GameplayScreenRuntime &context, const ChartPainter &painte
 
     painter.lines(threads, abgr(0x8a6a3c, 180), 0.75f);
 
-    // The live thread to the planet, flowing outwards; the signals' faint ones.
-    if (pFrom != nullptr)
+    // Each planet's thread: live and flowing outwards while it is named, still once cleared, faint before it is
+    // named. A named planet with a course: its dashes run from it to the world it heads for, instead of that thread.
+    for (const size_t index : state.planets)
     {
-        painter.dashed(pFrom->x, pFrom->y, planet.x, planet.y, 2, 8, cleared ? 0 : seconds * 12.5f,
-            abgr(cleared ? 0xd9c27a : 0xff8a3a), 1.25f);
+        const WebOfWorldsPlanet &planet = web.planets()[index];
+        const PlanetLook look = planetLook(planet, progressOf(context, planet));
+        const WebOfWorldsKnownWorld *pFrom = threadHome(known, planet);
+        const WebOfWorldsKnownWorld *pCourse = nullptr;
+
+        for (const WebOfWorldsKnownWorld *pWorld : known)
+        {
+            if (look.state == PlanetState::Named && !planet.courseTo.empty() && pWorld->name == planet.courseTo)
+            {
+                pCourse = pWorld;
+            }
+        }
+
+        if (pCourse != nullptr)
+        {
+            painter.dashed(planet.x, planet.y, pCourse->x, pCourse->y, 2, 8, seconds * 12.5f, abgr(look.thread),
+                1.25f);
+        }
+
+        if (pFrom == nullptr || pFrom == pCourse)
+        {
+            continue;
+        }
+
+        if (look.state == PlanetState::Unnamed)
+        {
+            painter.dashed(pFrom->x, pFrom->y, planet.x, planet.y, 1, 4, 0, abgr(look.thread, 200), 0.6f);
+        }
+        else
+        {
+            const bool cleared = look.state == PlanetState::Cleared;
+            painter.dashed(pFrom->x, pFrom->y, planet.x, planet.y, 2, 8, cleared ? 0 : seconds * 12.5f,
+                abgr(look.thread), 1.25f);
+        }
     }
 
-    std::vector<ChartPainter::Label> namedSignals, unknownSignals;
-    for (size_t index = 0; index < planet.signals.size(); ++index)
+    // The signals' faint threads (the first one strong once its planet is cleansed).
+    for (const size_t owner : state.planets)
     {
-        const WebOfWorldsSignal &signal = planet.signals[index];
-        const bool strong = cleared && index == 0;
-        painter.dashed(planet.x, planet.y, signal.x, signal.y, strong ? 3 : 1, strong ? 3 : 4, 0,
-            abgr(strong ? 0xc9a46a : 0x6b5a48, strong ? 255 : 200), strong ? 1.0f : 0.6f);
+        const WebOfWorldsPlanet &planet = web.planets()[owner];
+        const bool cleared = progressOf(context, planet).cleared;
+
+        for (size_t index = 0; index < planet.signals.size(); ++index)
+        {
+            const WebOfWorldsSignal &signal = planet.signals[index];
+
+            if (signalCovered(state, owner, signal))
+            {
+                continue;
+            }
+
+            const bool strong = cleared && index == 0;
+            painter.dashed(planet.x, planet.y, signal.x, signal.y, strong ? 3 : 1, strong ? 3 : 4, 0,
+                abgr(strong ? 0xc9a46a : 0x6b5a48, strong ? 255 : 200), strong ? 1.0f : 0.6f);
+        }
     }
 
     // The known worlds: pale discs with their names.
@@ -420,87 +725,95 @@ void renderChartNodes(GameplayScreenRuntime &context, const ChartPainter &painte
     painter.texts("Fondamento", 11, abgr(0xe8d6ae), names);
     painter.texts("Lucida", 7.5f, abgr(0x9c8b72), subtitles);
 
-    // The planet: a pulsing halo while infested, its art in a disc, the selection cross.
-    const uint32_t haloRgb = cleared ? 0xd9c27a : 0xff5a2a;
-    const float pulse = cleared ? 0.55f : 0.42f + 0.18f * std::sin(seconds * Tau / 2.4f);
-    painter.glow(planet.x, planet.y, planet.radius + 17, haloRgb, pulse);
-
-    if (!painter.iconDisc(planet.x, planet.y, planet.radius,
-            cleared && !planet.clearedIcon.empty() ? planet.clearedIcon : planet.icon))
+    // The planets: a halo (pulsing while named and not cleared), the art in a disc, the selection cross on the
+    // chosen one while no signal is.
+    for (const size_t index : state.planets)
     {
-        painter.disc(planet.x, planet.y, planet.radius, abgr(0x6a1e14));
-    }
+        const WebOfWorldsPlanet &planet = web.planets()[index];
+        const PlanetLook look = planetLook(planet, progressOf(context, planet));
+        const bool cleared = look.state == PlanetState::Cleared;
+        const bool unnamed = look.state == PlanetState::Unnamed;
+        const float pulse = cleared ? 0.55f : unnamed ? 0.3f : 0.42f + 0.18f * std::sin(seconds * Tau / 2.4f);
+        painter.glow(planet.x, planet.y, planet.radius + 17, look.halo, pulse);
 
-    if (cleared && planet.clearedIcon.empty())
-    {
-        painter.disc(planet.x, planet.y, planet.radius, abgr(0xc9a86a, 110));
-    }
-
-    const float r = planet.radius;
-
-    if (!state.signal)
-    {
-        const uint32_t gold = abgr(0xffd28a);
-        painter.ring(planet.x, planet.y, r + 4, gold, 1.0f);
-        painter.lines({{planet.x - r - 9, planet.y, planet.x - r - 16, planet.y},
-                          {planet.x + r + 9, planet.y, planet.x + r + 16, planet.y},
-                          {planet.x, planet.y - r - 9, planet.x, planet.y - r - 16},
-                          {planet.x, planet.y + r + 9, planet.x, planet.y + r + 16}},
-            gold, 1.0f);
-    }
-    else if (hovered.type == TargetType::Planet)
-    {
-        painter.ring(planet.x, planet.y, r + 4, abgr(0xffd28a, 140), 0.7f);
-    }
-
-    painter.text("Fondamento", 14, abgr(0xffd9a8), Engine::localize(planet.name), planet.x, planet.y + r + 17, 1);
-
-    // The signals: dark "?" discs; the first one gets its name when the planet is cleansed.
-    for (size_t index = 0; index < planet.signals.size(); ++index)
-    {
-        const WebOfWorldsSignal &signal = planet.signals[index];
-        const bool named = cleared && index == 0;
-        const uint32_t rim = named ? 0xc9a46a : 0x4d4548;
-        if (!painter.iconDisc(signal.x, signal.y, signal.radius, signal.icon))
+        if (!painter.iconDisc(planet.x, planet.y, planet.radius, *look.pIcon))
         {
-            painter.disc(signal.x, signal.y, signal.radius, abgr(0x1c1719));
-        }
-        painter.ring(signal.x, signal.y, signal.radius, abgr(rim), 1.0f);
-        painter.text("Fondamento", signal.radius, abgr(named ? 0xc9a46a : 0x5d5458), "?", signal.x,
-            signal.y - signal.radius * 0.5f, 1);
-
-        if ((state.signal && *state.signal == index)
-            || (hovered.type == TargetType::Signal && hovered.index == index))
-        {
-            painter.ring(signal.x, signal.y, signal.radius + 4,
-                abgr(0xffd28a, state.signal && *state.signal == index ? 255 : 140), 1.0f);
+            painter.disc(planet.x, planet.y, planet.radius, abgr(unnamed ? 0x1c1719 : 0x6a1e14));
         }
 
-        const std::string label = Engine::localize(named && !signal.clearedName.empty() ? signal.clearedName
-                                                                                        : signal.name);
-        (named ? namedSignals : unknownSignals).push_back({label, signal.x, signal.y + signal.radius + 5, 1});
+        if (cleared && planet.clearedIcon.empty())
+        {
+            painter.disc(planet.x, planet.y, planet.radius, abgr(0xc9a86a, 110));
+        }
+
+        if (unnamed)
+        {
+            painter.ring(planet.x, planet.y, planet.radius, abgr(SignalGrey), 1.0f);
+        }
+
+        const float r = planet.radius;
+
+        if (index == state.planetIndex && !state.signal)
+        {
+            const uint32_t gold = abgr(0xffd28a);
+            painter.ring(planet.x, planet.y, r + 4, gold, 1.0f);
+            painter.lines({{planet.x - r - 9, planet.y, planet.x - r - 16, planet.y},
+                              {planet.x + r + 9, planet.y, planet.x + r + 16, planet.y},
+                              {planet.x, planet.y - r - 9, planet.x, planet.y - r - 16},
+                              {planet.x, planet.y + r + 9, planet.x, planet.y + r + 16}},
+                gold, 1.0f);
+        }
+        else if (hovered.type == TargetType::Planet && hovered.index == index)
+        {
+            painter.ring(planet.x, planet.y, r + 4, abgr(0xffd28a, 140), 0.7f);
+        }
+
+        painter.text("Fondamento", 14, abgr(unnamed ? 0xc9b79a : 0xffd9a8), Engine::localize(*look.pName), planet.x,
+            planet.y + r + 17, 1);
+    }
+
+    // The signals: dark "?" discs; the first one gets its name when its planet is cleansed.
+    std::vector<ChartPainter::Label> namedSignals, unknownSignals;
+
+    for (const size_t owner : state.planets)
+    {
+        const WebOfWorldsPlanet &planet = web.planets()[owner];
+        const bool cleared = progressOf(context, planet).cleared;
+
+        for (size_t index = 0; index < planet.signals.size(); ++index)
+        {
+            const WebOfWorldsSignal &signal = planet.signals[index];
+
+            if (signalCovered(state, owner, signal))
+            {
+                continue;
+            }
+
+            const bool named = cleared && index == 0;
+            const bool chosen = owner == state.planetIndex && state.signal && *state.signal == index;
+            const uint32_t rim = named ? 0xc9a46a : SignalGrey;
+            if (!painter.iconDisc(signal.x, signal.y, signal.radius, signal.icon))
+            {
+                painter.disc(signal.x, signal.y, signal.radius, abgr(0x1c1719));
+            }
+            painter.ring(signal.x, signal.y, signal.radius, abgr(rim), 1.0f);
+            painter.text("Fondamento", signal.radius, abgr(named ? 0xc9a46a : 0x5d5458), "?", signal.x,
+                signal.y - signal.radius * 0.5f, 1);
+
+            if (chosen || (hovered.type == TargetType::Signal && hovered.index == signalTargetIndex(owner, index)))
+            {
+                painter.ring(signal.x, signal.y, signal.radius + 4, abgr(0xffd28a, chosen ? 255 : 140), 1.0f);
+            }
+
+            const std::string label = Engine::localize(named && !signal.clearedName.empty() ? signal.clearedName
+                                                                                            : signal.name);
+            (named ? namedSignals : unknownSignals).push_back({label, signal.x, signal.y + signal.radius + 5, 1});
+        }
     }
     painter.texts("Lucida", 8.5f, abgr(0xc9a46a), namedSignals);
     painter.texts("Lucida", 8.5f, abgr(0x6b625c), unknownSignals);
 
-    // The legend.
-    static constexpr struct
-    {
-        uint32_t rgb;
-        std::string_view text;
-    } legend[] = {{0xece6da, Engine::trNoop("Known worlds (Town Portal)")},
-        {0xff5a2a, Engine::trNoop("Infested")}, {0xd9c27a, Engine::trNoop("Cleansed")},
-        {0x4d4548, Engine::trNoop("Signal")}};
-    float x = 25;
-    std::vector<ChartPainter::Label> legendLabels;
-
-    for (const auto &entry : legend)
-    {
-        painter.disc(x + 2.5f, 433, 2.5f, abgr(entry.rgb));
-        legendLabels.push_back({Engine::localize(entry.text), x + 8, 429});
-        x += 18 + painter.width("Lucida", 7.5f, legendLabels.back().value);
-    }
-    painter.texts("Lucida", 7.5f, abgr(0xa8987f), legendLabels);
+    renderLegend(painter, state);
 }
 
 void renderPanel(GameplayScreenRuntime &context, const ChartPainter &painter, const Model &state,
@@ -553,45 +866,74 @@ void renderPanel(GameplayScreenRuntime &context, const ChartPainter &painter, co
         return;
     }
 
-    // The planet's art, its name and epithet.
-    painter.iconDisc(cx, 115.5f, 57.5f, cleared && !planet.clearedIcon.empty() ? planet.clearedIcon : planet.icon);
+    // The planet's art, its name and epithet, as its state shows them. A state with a line under its status draws
+    // the art smaller and the texts higher, to leave the line room above the bar.
+    const PlanetLook look = planetLook(planet, *state.pProgress);
+    const bool hasLine = !look.pMessage->empty();
+    const float artY = hasLine ? 104 : 115.5f;
+    const float artRadius = hasLine ? 46 : 57.5f;
+    const float nameY = hasLine ? 155 : 176;
+    const float epithetY = hasLine ? 178 : 199;
+    const float badgeY = hasLine ? 199 : 223;
+    painter.iconDisc(cx, artY, artRadius, *look.pIcon);
 
     if (cleared && planet.clearedIcon.empty())
     {
-        painter.disc(cx, 115.5f, 57.5f, abgr(0xc9a86a, 110));
+        painter.disc(cx, artY, artRadius, abgr(0xc9a86a, 110));
     }
 
-    painter.text("Fondamento", 20, abgr(0xf2dcae), Engine::localize(planet.name), cx, 176, 1);
-    painter.text("Lucida", 9, abgr(0xbba98f),
-        Engine::localize(cleared && !planet.clearedEpithet.empty() ? planet.clearedEpithet : planet.epithet), cx, 199,
-        1);
+    painter.text("Fondamento", 20, abgr(0xf2dcae), Engine::localize(*look.pName), cx, nameY, 1);
+    painter.text("Lucida", 9, abgr(0xbba98f), Engine::localize(*look.pEpithet), cx, epithetY, 1);
 
-    // Badges: the status and the threat.
-    const std::string &statusKey = cleared ? planet.clearedStatus : planet.status;
-    const std::string status = Engine::localize(statusKey.empty()
-        ? (cleared ? Engine::trNoop("CLEANSED") : Engine::trNoop("INFESTED")) : std::string_view(statusKey));
-    const uint32_t statusColour = abgr(cleared ? 0xd9c27a : 0xff6a3a);
+    // Badges: the status and the threat (not before the planet is named).
+    const std::string status = statusText(look);
+    const uint32_t statusColour = abgr(look.badge);
     const std::string threat = Engine::tr("THREAT");
+    const uint32_t threatStars = look.state == PlanetState::Unnamed ? 0 : planet.threat;
     const float statusWidth = painter.width("Lucida", 7, status) + 9;
-    const float threatWidth = planet.threat == 0 ? 0 : painter.width("Lucida", 7, threat) + 12 + 5.5f * planet.threat;
+    const float threatWidth = threatStars == 0 ? 0 : painter.width("Lucida", 7, threat) + 12 + 5.5f * threatStars;
     float badgeX = cx - (statusWidth + (threatWidth > 0 ? threatWidth + 4 : 0)) / 2;
-    painter.frame(painter.rect(badgeX, 223, statusWidth, 13), statusColour);
-    painter.text("Lucida", 7, statusColour, status, badgeX + 4.5f, 226);
+    painter.frame(painter.rect(badgeX, badgeY, statusWidth, 13), statusColour);
+    painter.text("Lucida", 7, statusColour, status, badgeX + 4.5f, badgeY + 3);
     badgeX += statusWidth + 4;
 
     if (threatWidth > 0)
     {
-        painter.frame(painter.rect(badgeX, 223, threatWidth, 13), abgr(0x5b452a));
-        const float textEnd = badgeX + 4.5f + painter.text("Lucida", 7, abgr(0xd8b884), threat, badgeX + 4.5f, 226);
+        painter.frame(painter.rect(badgeX, badgeY, threatWidth, 13), abgr(0x5b452a));
+        const float textEnd =
+            badgeX + 4.5f + painter.text("Lucida", 7, abgr(0xd8b884), threat, badgeX + 4.5f, badgeY + 3);
 
-        for (uint32_t index = 0; index < planet.threat; ++index)
+        for (uint32_t index = 0; index < threatStars; ++index)
         {
-            painter.star(textEnd + 6 + 5.5f * float(index), 229.5f, 2.0f, abgr(0xd8b884));
+            painter.star(textEnd + 6 + 5.5f * float(index), badgeY + 6.5f, 2.0f, abgr(0xd8b884));
         }
     }
 
-    // The purge meter.
-    painter.text("Lucida", 8.5f, abgr(0xc8b9a0), Engine::tr("Purged"), left, 244);
+    // The state's line, two lines at most.
+    if (hasLine)
+    {
+        std::vector<ChartPainter::Label> message;
+        float y = badgeY + 17;
+
+        for (const std::string &line :
+            painter.wrapped("Lucida", 8.5f, Engine::localize(*look.pMessage), right - left))
+        {
+            if (message.size() == 2)
+            {
+                break;
+            }
+
+            message.push_back({line, cx, y, 1});
+            y += 11;
+        }
+
+        painter.texts("Lucida", 8.5f, abgr(0xc9b79a), message);
+    }
+
+    // The progress bar.
+    const std::string progressLabel = planet.progressLabel.empty() ? Engine::tr("Purged")
+                                                                   : Engine::localize(planet.progressLabel);
+    painter.text("Lucida", 8.5f, abgr(0xc8b9a0), progressLabel, left, 244);
     painter.text("Lucida", 8.5f, abgr(0xf2dcae), std::to_string(state.pProgress->purgePercent) + "%", right, 244, 2);
     GameplayObsidianPainter::Quads bar;
     const float barWidth = right - left;
@@ -607,9 +949,8 @@ void renderPanel(GameplayScreenRuntime &context, const ChartPainter &painter, co
         {
             return uint32_t(float((a >> shift) & 0xff) * (1 - t) + float((b >> shift) & 0xff) * t) << shift;
         };
-        const uint32_t from = cleared ? 0x5d6f3c : 0x7a1c18;
-        const uint32_t to = cleared ? 0xc9d77a : 0xff6a24;
-        const uint32_t rgb = mix(from, to, 16) | mix(from, to, 8) | mix(from, to, 0);
+        const uint32_t rgb = mix(look.barFrom, look.barTo, 16) | mix(look.barFrom, look.barTo, 8)
+            | mix(look.barFrom, look.barTo, 0);
         painter.addFill(bar, painter.rect(left + 0.5f + filled * float(slice) / Slices, 256.5f,
                                  filled / Slices + 0.05f, 5), abgr(rgb));
     }
@@ -878,12 +1219,13 @@ void renderChart(GameplayScreenRuntime &context, const GameplayResolvedHudLayout
     else if (state.beacon)
     {
         rail = Engine::tr("Travel to {planet}: {beacon}",
-            {{"planet", Engine::localize(state.pPlanet->name)},
+            {{"planet", Engine::localize(*planetLook(*state.pPlanet, *state.pProgress).pName)},
                 {"beacon", beaconTravelText(state.pPlanet->beacons[*state.beacon])}});
     }
     else
     {
-        rail = Engine::tr("No beacon is lit on {planet}", {{"planet", Engine::localize(state.pPlanet->name)}});
+        rail = Engine::tr("No beacon is lit on {planet}",
+            {{"planet", Engine::localize(*planetLook(*state.pPlanet, *state.pProgress).pName)}});
     }
 
     if (hovered.type == TargetType::KnownWorld && state.pTable != nullptr)
@@ -938,18 +1280,28 @@ Target targetAt(const GameplayScreenRuntime &context, const GameplayResolvedHudL
         }
     }
 
-    if (nearPoint(px, py, planet.x, planet.y, planet.radius + 8))
+    for (const size_t index : state.planets)
     {
-        return {TargetType::Planet, state.planetIndex};
+        const WebOfWorldsPlanet &other = state.pTable->planets()[index];
+
+        if (nearPoint(px, py, other.x, other.y, other.radius + 8))
+        {
+            return {TargetType::Planet, index};
+        }
     }
 
-    for (size_t index = 0; index < planet.signals.size(); ++index)
+    for (const size_t owner : state.planets)
     {
-        const WebOfWorldsSignal &signal = planet.signals[index];
+        const std::vector<WebOfWorldsSignal> &signals = state.pTable->planets()[owner].signals;
 
-        if (nearPoint(px, py, signal.x, signal.y, signal.radius + 6))
+        for (size_t index = 0; index < signals.size(); ++index)
         {
-            return {TargetType::Signal, index};
+            const WebOfWorldsSignal &signal = signals[index];
+
+            if (!signalCovered(state, owner, signal) && nearPoint(px, py, signal.x, signal.y, signal.radius + 6))
+            {
+                return {TargetType::Signal, signalTargetIndex(owner, index)};
+            }
         }
     }
 
@@ -980,13 +1332,40 @@ bool activate(GameplayScreenRuntime &context, const Target &target, PartySpellCa
     switch (target.type)
     {
         case TargetType::Planet:
+            if (target.index >= state.pTable->planets().size())
+            {
+                return false;
+            }
+
+            // Another planet: its own first lit beacon.
+            if (target.index != state.planetIndex)
+            {
+                overlay.webBeacon.reset();
+            }
+
             overlay.webPlanet = target.index;
             overlay.webSignal.reset();
+            context.gameplayUiRuntime().setWebOfWorldsLastPlanetKey(state.pTable->planets()[target.index].key);
             return false;
 
         case TargetType::Signal:
-            overlay.webSignal = target.index;
+        {
+            const size_t owner = target.index >> 8;
+
+            if (owner >= state.pTable->planets().size())
+            {
+                return false;
+            }
+
+            if (owner != state.planetIndex)
+            {
+                overlay.webBeacon.reset();
+            }
+
+            overlay.webPlanet = owner;
+            overlay.webSignal = target.index & 0xff;
             return false;
+        }
 
         case TargetType::Beacon:
         {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/events/EventRuntime.h"
+#include "game/fx/TimeStopScreenEffect.h"
 #include "game/gameplay/GameplayProjectileService.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/party/PartySpellSystem.h"
@@ -69,6 +70,9 @@ public:
     void triggerGameplayScreenOverlay(const PartySpellCastResult::ScreenOverlayRequest &request);
     void advanceGameplayScreenOverlay(float deltaSeconds);
     void renderGameplayScreenOverlay(GameplayScreenRuntime &runtime, int width, int height) const;
+    // Time Stop's creation, held look and shatter for the world's screen pass (CinematicGrading::setTimeStopScreen),
+    // as of the last frame's update.
+    TimeStopScreenState timeStopScreen(int width, int height) const;
     // Spawns a named effect on a surface point with its local +Z along the outward normal (melee contact blood,
     // sparks, chips).
     void queueSurfaceEffect(
@@ -107,6 +111,14 @@ private:
     void consumePendingSpellFxRequest(
         GameplayScreenRuntime &runtime,
         const EventRuntimeState::SpellFxRequest &request) const;
+    // Time Stop (ARCANE_IMPLEMENTATION.md phases 2B and 4), read from the active world each frame: its loop, the
+    // ticks of its seconds and the shatter's sound, timed by m_timeStopScreen (the world's screen pass draws the
+    // creation, the drained world and the shatter); and on the HUD the dial top centre.
+    void updateTimeStopPresentation(float deltaSeconds);
+    void renderTimeStopOverlay(GameplayScreenRuntime &runtime, int width, int height) const;
+    // A solo hero's Arcane Missiles channel (Character::channelledSpellId on the active member) hums in a loop while
+    // it lasts.
+    void updateChannelSound();
 
     GameSession &m_session;
     GameplayScreenOverlayState m_gameplayScreenOverlayState;
@@ -115,5 +127,10 @@ private:
     std::vector<GameplayProjectileEndPresentationState> m_endedProjectilePresentationStates;
     std::vector<PendingWorldEffect> m_pendingWorldEffects;
     uint32_t m_nextWorldEffectSeed = 1;
+    TimeStopScreenTimeline m_timeStopScreen;
+    uint64_t m_timeStopLoopInstance = 0;
+    // The whole seconds left the last tick sounded for.
+    int m_timeStopTickedSecond = 0;
+    uint64_t m_channelLoopInstance = 0;
 };
 }

@@ -159,6 +159,15 @@ struct ScenarioSpellCastRequest
     // Telekinesis: the map's chest it is aimed at.
     std::optional<size_t> telekinesisChest;
     bool scroll = false;
+    // Leaves the cast's recovery on the member (an Arcane Missiles volley's, Time Stop's) instead of clearing it.
+    bool keepRecovery = false;
+    // Keeps the member's spell cooldowns (SpellCooldowns.h) instead of clearing them before the cast.
+    bool keepCooldown = false;
+    // Casts as the player does (GameplayScreenRuntime::tryCastSpellRequest: the view's aim, the target selection,
+    // the cast's sound and status line) instead of straight through the party's commands. Local player only.
+    bool ui = false;
+    // Cast as a quick spell: a missile spell takes target_point when no monster is given (the crosshair's ground).
+    bool quickCast = false;
 };
 
 struct ScenarioPartyAttackResult
@@ -488,6 +497,18 @@ public:
         bool releaseOverPortrait,
         bool &used,
         std::string &failure);
+    // Issue #97: under the Classic scheme (the cursor free over play), binds `action` to the left button, stands the
+    // party so that the actor is what a click on the member's portrait would pick in the world behind the basebar,
+    // and clicks the portrait through the live input path, twice in a row when `doubleClick`. `dialogOpened` and
+    // `inventoryOpened` tell what the clicks did; the scheme and bindings are restored afterwards.
+    bool leftClickPortraitOverActor(
+        size_t memberIndex,
+        size_t actorIndex,
+        KeyboardAction action,
+        bool doubleClick,
+        bool &dialogOpened,
+        bool &inventoryOpened,
+        std::string &failure);
     // Casts the spell through the party's spell system with full mana and no recovery left (the rules' auras, heals
     // and splashes, the world's projectiles); `status` is the cast's outcome.
     // `statusText`: the cast's own status line (a refusal's reason: "Spells do not work here").
@@ -536,6 +557,9 @@ public:
     const OutdoorLightingData *outdoorLightingData();
     // The music track the map plays for the party where it stands: its world.yml music area's or the map's own.
     int musicTrack() const;
+    // How often the sound id has started playing in this run (GameAudioSystem::playedSoundCount), plus the world's
+    // sounds of it still queued for the view, which plays them when it draws (a headless run never does).
+    uint32_t playedSoundCount(uint32_t soundId);
     // The status lines shown since the last call (" | " between them), over steps, map moves and walks: the lines the
     // events asked for and not yet shown are shown first, as the game's next frame shows them.
     std::string takeStatusLines();

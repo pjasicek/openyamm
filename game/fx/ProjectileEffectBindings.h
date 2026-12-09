@@ -78,6 +78,7 @@ public:
     void setVariant(FxRecipes::ProjectileRecipe recipe, const std::string &monsterPicture,
         ProjectileEffectBinding binding);
     void setObject(const std::string &objectName, ProjectileEffectBinding binding);
+    bool containsObject(const std::string &objectName) const;
 
     static std::string normalizeMonsterPicture(const std::string &monsterPicture);
 
@@ -99,6 +100,21 @@ private:
 // A missing file binds nothing; an unknown recipe, key or effect id fails the load.
 bool loadProjectileEffectBindings(
     const Engine::AssetFileSystem &assetFileSystem,
+    const std::string &path,
+    const EffectLibrary &library,
+    ProjectileEffectBindings &bindings,
+    std::string &error);
+// A world's own bindings (worlds/<id>/effects/projectiles.yml, Kore E-5): the same schema holding only an `objects`
+// map, the world's own missiles by object name, read after the engine's. An object another file binds already, a
+// `projectiles` recipe or a `water_splash` (the engine's alone) fails the load. A missing file binds nothing.
+bool loadWorldProjectileObjectBindings(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::string &path,
+    const EffectLibrary &library,
+    ProjectileEffectBindings &bindings,
+    std::string &error);
+bool parseWorldProjectileObjectBindings(
+    const std::string &text,
     const std::string &path,
     const EffectLibrary &library,
     ProjectileEffectBindings &bindings,

@@ -44,10 +44,6 @@ constexpr uint32_t MarkEdge = abgr(0x3a3020);
 constexpr uint32_t TipFill = abgr(0x0a0e0c, 0xeb);
 constexpr uint32_t TipBorder = abgr(0x8a7546);
 constexpr uint32_t GhostShadow = abgr(0x000000, 0x70);
-constexpr uint32_t SlabTop = abgr(0x26302a);
-constexpr uint32_t SlabBottom = abgr(0x141916);
-constexpr uint32_t SlabBorder = abgr(0x8f7b4b);
-constexpr uint32_t SlabShadow = abgr(0x000000, 0x80);
 constexpr uint32_t RearDiamond = abgr(0xa8956a);
 constexpr uint32_t FaceBacking = abgr(0x0b1110);
 constexpr uint32_t GreyedPortrait = 0xff888888u;
@@ -346,40 +342,19 @@ void GameplayFormationBuilder::renderButton(GameplayScreenRuntime &context, int 
         return;
     }
 
-    const float s = rect->scale;
-    const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
-    const bool hovered = pInput != nullptr
-        && GameplayHudCommon::isPointerInsideResolvedElement(*rect, pInput->pointerX, pInput->pointerY);
+    // The same tab frame as its neighbours, the followers' head and the combat log's sword (gameplay.yml).
+    GameplayUiSkin::renderButton(context, "Mm9FormationButton", width, height, isOpen(context));
 
-    // The carved slab: a dark green-black gradient in a brass border, a soft shadow round it.
-    frame(context, {rect->x - s, rect->y - s, rect->width + 2 * s, rect->height + 2 * s}, s, SlabShadow);
-    constexpr int Bands = 8;
+    // A 3 x 3 grid of brass diamonds in the frame's middle, six units apart, the front rank larger and gold.
+    const float unit = rect->scale;
+    const float centreX = rect->x + rect->width * 0.5f;
+    const float centreY = rect->y + rect->height * 0.5f;
 
-    for (int band = 0; band < Bands; ++band)
-    {
-        const float t = float(band) / (Bands - 1);
-        const auto channel = [t](uint32_t top, uint32_t bottom, int shift)
-        {
-            const float from = float(top >> shift & 0xffu);
-            const float to = float(bottom >> shift & 0xffu);
-            return uint32_t(std::lround(from + (to - from) * t)) << shift;
-        };
-        const uint32_t colour = 0xff000000u | channel(SlabTop, SlabBottom, 0) | channel(SlabTop, SlabBottom, 8)
-            | channel(SlabTop, SlabBottom, 16);
-        fill(context, rect->x, rect->y + rect->height * float(band) / Bands, rect->width, rect->height / Bands + 0.5f,
-            colour);
-    }
-
-    frame(context, {rect->x, rect->y, rect->width, rect->height}, std::max(1.0f, 0.9f * s),
-        hovered || isOpen(context) ? Gold : SlabBorder);
-
-    // A 3 x 3 grid of brass diamonds, the front rank larger and gold.
     for (int rank = 0; rank < Mm9FormationRankSize; ++rank)
     {
         for (int column = 0; column < Mm9FormationRankSize; ++column)
         {
-            const float unit = rect->width / 24.0f;
-            diamond(context, rect->x + (6 + 6 * column) * unit, rect->y + (6 + 6 * rank) * unit,
+            diamond(context, centreX + float(6 * (column - 1)) * unit, centreY + float(6 * (rank - 1)) * unit,
                 (rank == 0 ? 2.4f : 1.8f) * unit, rank == 0 ? Gold : RearDiamond);
         }
     }

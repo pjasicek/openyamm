@@ -1,0 +1,9 @@
+A crackling buzzing energy beam between two points: sizzling electric arcs and a warbling hum, steady and close. No music, no voice.
+
+kind: sfx
+duration: 1.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

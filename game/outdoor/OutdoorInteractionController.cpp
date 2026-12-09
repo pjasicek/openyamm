@@ -1288,7 +1288,8 @@ std::optional<std::string> OutdoorInteractionController::resolveInteractiveDecor
         return std::nullopt;
     }
 
-    return topic->topic;
+    // npc_topic.txt's names are English, as the talks' topics are (EventDialogContent localizes them there too).
+    return Engine::localize(topic->topic);
 }
 
 GameplayDialogController::Context OutdoorInteractionController::createGameplayDialogContext(

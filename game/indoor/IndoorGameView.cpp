@@ -198,6 +198,7 @@ constexpr const char *MagicSkillNames[] = {
     "BodyMagic",
     "LightMagic",
     "DarkMagic",
+    "ArcaneMagic",
 };
 
 constexpr const char *ArmorSkillNames[] = {

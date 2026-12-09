@@ -8,6 +8,11 @@ MM9 and the other worlds' books never there. A book copies the same spell's MM8 
 object), takes its random-treasure weights, and the shop tier of the spell's MM6 book (the tiers MM9's spellbook shops
 admitted before, generate_mm9_vendors.py). Ids are 10900 + spell id (10901-10999, the top of MM9's item range).
 
+The Arcane school's books (spells 133-143, devdocs/plans/ARCANE_IMPLEMENTATION.md phase 5) take the eleven ids
+below them, 10889-10899, and copy the engine's MM8 (2202-2212) and MM6 (2224-2234) Arcane books the same way.
+Since 2026-12-08 those carry the weights of their Dark counterparts, so MM9's Arcane books drop as its Dark
+books do.
+
 The art (level_generation/ui/mm9_spellbooks_20261108/, git-ignored) is listed with its hashes in mm9_spellbook_art.yml;
 import_mm9_items.py installs the icons as icons_x2/mm9_spellbook_<mastery>.png.
 """
@@ -23,9 +28,12 @@ from PIL import Image
 
 SPELLBOOK_ID_BASE = 10900
 SPELL_COUNT = 99
+ARCANE_SPELLS = range(133, 144)
+ARCANE_SPELLBOOK_ID_BASE = 10889 - ARCANE_SPELLS.start
+BOOK_SPELLS = (*range(1, SPELL_COUNT + 1), *ARCANE_SPELLS)
 MASTERIES = {"B": "normal", "E": "expert", "M": "master", "G": "grandmaster"}
-MM8_BOOK_IDS = range(400, 800)
-MM6_BOOK_IDS = range(1600, 2200)
+MM8_BOOK_IDS = frozenset((*range(400, 800), *range(2202, 2213)))
+MM6_BOOK_IDS = frozenset((*range(1600, 2200), *range(2224, 2235)))
 ART_MANIFEST = Path(__file__).resolve().with_name("mm9_spellbook_art.yml")
 # A book's source id is its item id - 10000, except where it stands for an MM9 spellbook that scripts name by its MM9
 # id: Eye of the Storm (raw 347) is the Implosion book (import_mm9_items.ENGINE_ITEM_MAPPINGS), and a package's alias
@@ -42,19 +50,19 @@ def spellbook_icon(mastery: str) -> str:
 
 
 def spell_masteries(spell_rows: list[list[str]]) -> dict[int, str]:
-    """Spell id 1-99 -> mastery name, from spells.txt's required mastery column (24; empty is Normal)."""
+    """Spell id (1-99, 133-143) -> mastery name, from spells.txt's required mastery column (24; empty is Normal)."""
     out = {}
     for row in spell_rows:
-        if row and row[0].strip().isdigit() and 1 <= int(row[0]) <= SPELL_COUNT:
+        if row and row[0].strip().isdigit() and int(row[0]) in BOOK_SPELLS:
             token = row[24].strip().upper() if len(row) > 24 else ""
             out[int(row[0])] = MASTERIES.get(token[:1], "normal")
-    missing = sorted(set(range(1, SPELL_COUNT + 1)) - set(out))
+    missing = sorted(set(BOOK_SPELLS) - set(out))
     if missing:
         raise ValueError(f"spells.txt lacks spells {missing}")
     return out
 
 
-def books_by_spell(item_rows: list[list[str]], ids: range) -> dict[int, list[str]]:
+def books_by_spell(item_rows: list[list[str]], ids: frozenset[int]) -> dict[int, list[str]]:
     """The first engine book row of each spell (Mod1 "S<id>") among the item ids."""
     out: dict[int, list[str]] = {}
     for row in item_rows:
@@ -112,11 +120,11 @@ def spellbook_rows(
     mm6_books = books_by_spell(engine_item_rows, MM6_BOOK_IDS)
     weights = {int(row[0]): row[2:8] for row in engine_random_rows if len(row) >= 8 and row[0].strip().isdigit()}
     item_rows, random_rows = [], []
-    for spell in range(1, SPELL_COUNT + 1):
+    for spell in BOOK_SPELLS:
         template, shop_template = mm8_books.get(spell), mm6_books.get(spell)
         if template is None or shop_template is None:
             raise ValueError(f"spell {spell} has no MM8 or MM6 book to copy")
-        item_id = SPELLBOOK_ID_BASE + spell
+        item_id = spellbook_item_id(spell)
         mastery = masteries[spell]
         icon = spellbook_icon(mastery)
         width, height = icon_sizes[mastery]
@@ -149,4 +157,4 @@ def spellbook_rows(
 
 
 def spellbook_item_id(spell: int) -> int:
-    return SPELLBOOK_ID_BASE + spell
+    return (ARCANE_SPELLBOOK_ID_BASE if spell in ARCANE_SPELLS else SPELLBOOK_ID_BASE) + spell

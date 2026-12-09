@@ -911,6 +911,11 @@ void renderSlot(GameplayScreenRuntime &context, const SoloPainter &painter, cons
             cost = PartySpellSystem::manaCost(party, member, *context.spellTable(), slot.id);
             noMana = cost && int(*cost) > member.spellPoints;
             painter.spellIcon(slot.id, icon, noMana);
+            // A spell's cooldown (SpellCooldowns.h) shows as a talent's does.
+            cooldownLeft = spellCooldownRemaining(member, slot.id);
+            const SpellEntry *pSpell = context.spellTable()->findById(int(slot.id));
+            cooldownShare = cooldownLeft > 0.0f && pSpell != nullptr
+                ? std::clamp(cooldownLeft / std::max(cooldownLeft, pSpell->cooldownSeconds), 0.0f, 1.0f) : 0.0f;
         }
         else if (slot.kind == ActionBarSlotKind::Talent && slot.id < soloTalentTable().talents().size())
         {

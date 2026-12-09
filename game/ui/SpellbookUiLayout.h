@@ -23,7 +23,8 @@ struct SpellbookSchoolUiDefinition
     uint32_t spellCount = 0;
 };
 
-const std::array<SpellbookSchoolUiDefinition, 12> &spellbookSchoolUiDefinitions();
+// In tab order (Arcane after Dark, then the racial pages).
+const std::array<SpellbookSchoolUiDefinition, 13> &spellbookSchoolUiDefinitions();
 
 const SpellbookSchoolUiDefinition *findSpellbookSchoolUiDefinition(SpellbookSchool school);
 
@@ -51,6 +52,15 @@ struct SpellbookSkinTab
 std::vector<SpellbookSkinTab> spellbookSkinTabs(
     const SpellbookSkin &skin,
     const std::function<bool(SpellbookSchool)> &memberHasSchool);
+
+// The first schools in tab order (Fire to Dark, then Arcane) keep a fixed place on the standard book, so a school's
+// tab is where it always is; the pages after them (the racial pages and any later school) stack below in that order,
+// only those the member has. With no school at all the member sees the Fire tab.
+inline constexpr size_t SpellbookFixedTabCount = 10;
+
+// The standard book's school tabs of a member (pPage null, the art is the school's button layout's). Tabs that would
+// run past the book's bottom (only a member with every page, a debug character) close up to fit, each still shown.
+std::vector<SpellbookSkinTab> spellbookStandardTabs(const std::function<bool(SpellbookSchool)> &memberHasSchool);
 
 // The layout element of the whole book; class spellbook rectangles are placed in it.
 inline constexpr const char *SpellbookRootLayoutId = "SpellbookRoot";

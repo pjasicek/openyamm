@@ -1,0 +1,46 @@
+# Arcane Cage's cooldown (spells.txt Cooldown Seconds 15, game/party/SpellCooldowns.h): after a cage the caster cannot
+# cage again for 15 s of the world's time, whatever the recovery (120 ticks, 2 s); the refusal costs nothing and says
+# so. Another spell is castable meanwhile; after the 15 s the cage casts again.
+# MAW reads the same spells.txt column (its patches leave it).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_cage_cooldown.yml --scenario-no-color
+id: arcane.maw_cage_cooldown
+title: "Arcane MAW: Arcane Cage waits 15 s before it casts again"
+world: mm6
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11319, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [-9028, -11319, 160],
+      expect_status: succeeded}
+  # At once, and 10 s on (the recovery long over): refused by the cooldown, with the seconds left.
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [-9028, -11319, 160],
+      keep_cooldown: true, expect: refused, expect_status: failed, expect_status_text: "ready again in 15 s"}
+  - advance_runtime: {seconds: 10}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [-9028, -11319, 160],
+      keep_cooldown: true, expect: refused, expect_status: failed, expect_status_text: "ready again in"}
+  # Arcane Mark has no cooldown: it casts meanwhile and leaves the cage's as it was.
+  - cast_spell: {member_index: 0, spell_id: 136, skill: 10, mastery: 3, actor_index: last, keep_cooldown: true,
+      expect_status: succeeded}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [-9028, -11319, 160],
+      keep_cooldown: true, expect: refused, expect_status: failed, expect_status_text: "ready again in"}
+  - advance_runtime: {seconds: 5.2}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 3, target_point: [-9028, -11319, 160],
+      keep_cooldown: true, expect_status: succeeded}

@@ -1,0 +1,9 @@
+Frozen time ambience: a deep still held drone in a vast empty space, a faint suspended crystalline shimmer hanging in the air, a very soft slow muffled low pulse, eerie and motionless, no rhythm, no melody. Seamless loop, no music, no voice.
+
+kind: sfx
+duration: 6.0
+loop: true
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

@@ -1,0 +1,9 @@
+A sharp, light dart of magical energy fired from a hand: a quick bright zwip with a phasey synthetic shimmer, then a crisp electric crackle trailing away. Very short, dry, close. No music, no voice.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

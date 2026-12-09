@@ -1523,6 +1523,16 @@ msgstr ""
 msgid "Hesper: infested."
 msgstr ""
 
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:412
+msgid ""
+"The second signal is clear now: a frozen moon, further out on the web."
+msgstr ""
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:414
+msgid ""
+"A second signal answers on the web. It is too faint to follow while this hive lives."
+msgstr ""
+
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:618
 msgid "A Bile Bloat bursts"
 msgstr ""

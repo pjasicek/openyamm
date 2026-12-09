@@ -1,8 +1,11 @@
 #pragma once
 
+#include "game/fx/TimeStopScreenEffect.h"
 #include "game/render/WaterMath.h"
 
 #include <bgfx/bgfx.h>
+
+#include <vector>
 
 namespace OpenYAMM::Game
 {
@@ -44,6 +47,9 @@ public:
         return m_active ? m_frameBuffer : bgfx::FrameBufferHandle(BGFX_INVALID_HANDLE);
     }
     void submit(bgfx::FrameBufferHandle target = BGFX_INVALID_HANDLE);
+    // Time Stop's screen for the next frames (GameplayFxService::timeStopScreen): while it is active the world draws
+    // into the post-processing target even with every effect off, and the screen pass is its variant.
+    void setTimeStopScreen(const TimeStopScreenState &state) { m_timeStop = state; }
     void setOutputFrameBuffer(bgfx::FrameBufferHandle target);
     void resetViews();
     void shutdown();
@@ -60,6 +66,8 @@ private:
     void destroyTargets();
     void submitAmbientOcclusion();
     void submitBloom();
+    bool initializeTimeStop();
+    void submitTimeStopShatter();
 
     bgfx::FrameBufferHandle m_frameBuffer = BGFX_INVALID_HANDLE;
     bgfx::ProgramHandle m_program = BGFX_INVALID_HANDLE;
@@ -120,6 +128,20 @@ private:
     bool m_bloomActive = false;
     bool m_glowDrawn = false;
     bool m_bloomUnsupportedLogged = false;
+    // Time Stop: the screen pass's variant, the shatter's program, its uniforms and the fracture it breaks along (made
+    // again for a new stop or another screen shape).
+    TimeStopScreenState m_timeStop;
+    bgfx::ProgramHandle m_timeStopProgram = BGFX_INVALID_HANDLE;
+    bgfx::ProgramHandle m_timeStopShardProgram = BGFX_INVALID_HANDLE;
+    bgfx::UniformHandle m_timeStopUniform = BGFX_INVALID_HANDLE;
+    bgfx::UniformHandle m_timeStopSigilSampler = BGFX_INVALID_HANDLE;
+    // This frame's u_timeStop, for the screen pass and the shatter's draws.
+    float m_timeStopValues[24] = {};
+    bgfx::VertexLayout m_timeStopShatterLayout;
+    TimeStopFracture m_timeStopFracture;
+    std::vector<TimeStopShatterVertex> m_timeStopShards;
+    std::vector<TimeStopShatterVertex> m_timeStopCracks;
+    bool m_timeStopFailed = false;
     float m_ray[4] = {};
     float m_inverseProjection[16] = {};
     bgfx::VertexLayout m_vertexLayout;

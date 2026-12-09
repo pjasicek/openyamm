@@ -1,0 +1,39 @@
+# Arcane phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md): the Initiate Guild of the Arcane in New Sorpigal (house
+# 1608) opens with its proprietor and sells Arcane spellbooks. The door event on oute3 belongs to the map work, so the
+# scenario enters the house directly.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/arcane/mm6_arcane_guild_shop.yml --scenario-no-color
+id: arcane.mm6_arcane_guild_shop
+title: "Arcane guild, New Sorpigal: the proprietor and the spellbook stock"
+world: mm6
+mode: faithful
+tags: [arcane, houses, shops]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 20000
+        food: 10
+        members:
+          - name: Odo
+            class: Sorcerer
+            level: 10
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "evt.EnterHouse(1608)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 1608}}
+  - select_topic: {match_label: "Buy Spellbooks"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop shop", expect_contains: "stock of Initiate Guild of the Arcane: 12 things"}
+  - console: {line: "coop shop buy 0", expect_contains: "the party has 18500 gold"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {gold: 18500}
+  # The first slot holds an Arcane book (items 2202-2245), bought for its 1000 gold times the guild's 1.5.
+  - play_lua:
+      source: |
+        local count = 0
+        for id = 2202, 2245 do count = count + item_count(id) end
+        if count ~= 1 then error("expected one Arcane book, have " .. count) end

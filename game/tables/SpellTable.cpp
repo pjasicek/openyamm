@@ -173,6 +173,8 @@ bool SpellTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)
             entry.damagePercents[index] = intCell(row, 30 + index, 100);
         }
 
+        entry.cooldownSeconds = float(std::max(0, intCell(row, 34, 0)));
+
         m_entryIndexById[entry.id] = m_entries.size();
 
         for (const std::string &key : {entry.normalizedName, compactName(entry.name)})

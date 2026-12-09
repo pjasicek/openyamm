@@ -1,0 +1,9 @@
+Magical energy gathering in a hand: a quick rising resonant whine climbing in pitch, a pulsing hum speeding up and crackling static building to a peak. No music, no voice.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

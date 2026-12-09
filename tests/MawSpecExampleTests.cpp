@@ -220,8 +220,10 @@ TEST_CASE("MAW spec: a dragon's fang and breath rows and its delays (COMBAT_SPEC
         int fangMinimum, fangMaximum, breathMinimum, breathMaximum, delay;
     };
 
-    for (const Expected &expected : {Expected{50, 89, 17, 378, 619, 266, 443, 117},
-             Expected{150, 279, 40, 2606, 4306, 1754, 2924, 126}})
+    // The spec's rows and delays (378-619, 266-443, 117; 2606-4306, 1754-2924, 126) slow and grow by 1.5 % per point;
+    // here the bite and breath keep their pace and grow by mawDragonSkillDamage (user, 2026-12-08).
+    for (const Expected &expected : {Expected{50, 89, 17, 301, 490, 209, 348, 93},
+             Expected{150, 279, 40, 1610, 2647, 1070, 1783, 79}})
     {
         CAPTURE(expected.level);
         MawRules rules(RulesetOptions{}, MawMapLevels{});
@@ -241,7 +243,7 @@ TEST_CASE("MAW spec: a dragon's fang and breath rows and its delays (COMBAT_SPEC
         CHECK_EQ(rows.meleeMaximumDamage, expected.fangMaximum);
         CHECK_EQ(rows.rangedMinimumDamage, expected.breathMinimum);
         CHECK_EQ(rows.rangedMaximumDamage, expected.breathMaximum);
-        // The spec's 116.715 and 126.4 before the engine's whole ticks; bite and breath share it.
+        // The spec's 116.715 and 126.4 without the slowdown, in the engine's whole ticks; bite and breath share it.
         CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::Melee, stat).delay, expected.delay);
         CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::DragonBreath, stat).delay,
             expected.delay);

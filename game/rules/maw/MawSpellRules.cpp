@@ -6,6 +6,7 @@
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
+#include "game/rules/ArcaneSpellRules.h"
 #include "game/rules/maw/MawAuras.h"
 #include "game/rules/maw/MawCharacterSheet.h"
 #include "game/rules/maw/MawClassRules.h"
@@ -67,18 +68,19 @@ std::pair<MawHealSpell, double> casterHeal(
 
     if (mawFocusedCast(rules, caster, spellId))
     {
-        return {mawFocusedHealSpell(heal, ascension), 0.0};
+        MawHealSpell focused = mawFocusedHealSpell(heal, ascension);
+        const double share = mawCasterAscensionShare(rules, caster, spellId);
+        focused.base *= share;
+        focused.perPoint *= share;
+        return {focused, 0.0};
     }
 
     MawHealSpell scaled = heal;
-
-    if (spellId != 77)
-    {
-        const double shaman = 1 + mawShamanSchoolSum(caster) / 400;
-        scaled.base *= shaman;
-        scaled.perPoint *= shaman;
-    }
-
+    const double shaman = spellId != 77 ? 1 + mawShamanSchoolSum(caster) / 400 : 1;
+    // Each cast heals its share of MAW's, as it no longer slows with Ascension (mawCasterAscensionShare).
+    const double share = mawCasterAscensionShare(rules, caster, spellId);
+    scaled.base *= shaman * share;
+    scaled.perPoint *= shaman * share;
     return {scaled, ascension};
 }
 
@@ -495,7 +497,8 @@ SpellTooltipText MawSpellRules::spellTooltip(const Party &party, const Character
         else if (const MawCrowdControlSpell *pControl = mawCrowdControlSpell(spellId))
         {
             values["cc_seconds"] = 2 * mawCrowdControlMinutes(*pControl, mastery,
-                mawAscension(caster, MawAscensionUse::CrowdControl).skill, 0, party.members().size() <= 1);
+                mawAscension(caster, MawAscensionUse::CrowdControl).skill, schoolLevel, 0,
+                party.members().size() <= 1);
         }
 
         if (pAura != nullptr)
@@ -734,11 +737,15 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
     // Focused Ascension (Austerity) prices every focus spell by its own cost at the cast's mastery, crowd control and
     // the table-priced ones too (ascendFocusCosts runs last, SP:2930-2948); heals keep their Insanity premium
     // (ascendHealingSpells, SP:2720-2730, 2735-2740).
+    // A damage or heal cast costs its share of MAW's mana, as it no longer slows with Ascension; it joins Personality's
+    // factor, before MAW's cap (mawCasterAscensionShare).
+    const double share = mawCasterAscensionShare(m_rules, *cast.pCaster, spellId);
+
     if (mawFocusedCast(m_rules, *cast.pCaster, spellId) && tableCost > 0)
     {
         const MawAscension ascension = mawAscension(*cast.pCaster, MawAscensionUse::Cost);
         const double personality =
-            mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel());
+            mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel()) * share;
 
         if (category == MawSpellCategory::Heal)
         {
@@ -777,7 +784,8 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
     }
 
     const Character &caster = *cast.pCaster;
-    const double personality = mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel());
+    const double personality =
+        mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel()) * share;
 
     // Austerity's old crowd control: the caster's level and the difficulty set the cost, the same at every mastery,
     // with no Ascension (ascendCCSpellCosts, SP:2481-2493; MAW da0d7bc0). Dragon Fear keeps its own above.
@@ -904,11 +912,10 @@ int MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTi
             tableTicks, mawAscension(caster, MawAscensionUse::CrowdControlCastTime).skill, cast.skillLevel);
     }
 
+    // Ascension no longer slows a cast: the cast gives and costs its share of MAW's instead (mawCasterAscensionShare).
     MawSpellDelayInputs inputs;
     inputs.tableDelay = tableTicks;
     inputs.speed = sheetOf(cast).speed.actual;
-    inputs.ascensionSkill =
-        category == MawSpellCategory::Other ? 0 : mawAscension(caster, MawAscensionUse::CastTime).skill;
 
     // Austerity slows Mass Distortion by the character's level instead, about an average character's Ascension at
     // that level (ST:188-192).
@@ -1992,7 +1999,18 @@ std::optional<float> MawSpellRules::crowdControlSeconds(const CrowdControlCast &
 
         if (pOld == nullptr)
         {
-            return std::nullopt;
+            // An Arcane hold MAW never had (Warding Rune's root): Standard's flat time, which an Unstoppable boss
+            // shrugs off.
+            const std::optional<ArcaneSpell::CrowdControl> arcane =
+                ArcaneSpell::standardCrowdControl(cast.spellId, cast.mastery, cast.skillLevel);
+
+            if (!arcane)
+            {
+                return std::nullopt;
+            }
+
+            const bool unstoppable = cast.pTargetFacts != nullptr && mawIgnoresCrowdControl(*cast.pTargetFacts);
+            return unstoppable || resisted() ? 0.0f : arcane->seconds;
         }
 
         if (resisted())
@@ -2037,7 +2055,28 @@ std::optional<float> MawSpellRules::crowdControlSeconds(const CrowdControlCast &
 
     const MawCrowdControlSpell *pSpell = mawCrowdControlSpell(cast.spellId);
 
-    if (pSpell == nullptr || cast.pCaster == nullptr)
+    // An Arcane hold without a MAW row (Warding Rune's root): Standard's time, through MAW's diminishing returns; an
+    // Unstoppable boss shrugs it off as it does the others.
+    if (pSpell == nullptr)
+    {
+        const std::optional<ArcaneSpell::CrowdControl> arcane =
+            ArcaneSpell::standardCrowdControl(cast.spellId, cast.mastery, cast.skillLevel);
+
+        if (!arcane)
+        {
+            return std::nullopt;
+        }
+
+        if ((cast.pTargetFacts != nullptr && mawIgnoresCrowdControl(*cast.pTargetFacts)) || resisted())
+        {
+            return 0.0f;
+        }
+
+        return float(m_rules.diminishedCrowdControlSeconds(
+            cast.targetKey, arcane->group, cast.nowSeconds, arcane->seconds, cast.boss));
+    }
+
+    if (cast.pCaster == nullptr)
     {
         return std::nullopt;
     }
@@ -2051,6 +2090,7 @@ std::optional<float> MawSpellRules::crowdControlSeconds(const CrowdControlCast &
         *pSpell,
         cast.mastery,
         mawAscension(*cast.pCaster, MawAscensionUse::CrowdControl).skill,
+        double(cast.skillLevel),
         cast.resistance,
         cast.partySize <= 1);
     return float(m_rules.diminishedCrowdControlSeconds(
@@ -2083,6 +2123,12 @@ bool MawSpellRules::protectionFromMagicRaisesResistances() const
 bool MawSpellRules::fireSpikeReplacesOldest() const
 {
     return true;
+}
+
+int MawSpellRules::powerDrawRefundCap(int manaCost) const
+{
+    // At most twice the cast's cost (SPELLBOOK_EXPANSION_STUDY.md section 4, MAW numbers).
+    return ArcaneSpell::PowerDrawMawRefundCostMultiple * std::max(0, manaCost);
 }
 
 size_t MawSpellRules::extraPermanentWisps(SkillMastery mastery) const

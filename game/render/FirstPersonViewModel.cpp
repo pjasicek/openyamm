@@ -1354,7 +1354,9 @@ FirstPersonViewModel::Output FirstPersonViewModel::update(const Input &input)
     if (m_action)
     {
         const float previous = m_actionSeconds;
-        m_actionSeconds += delta * m_actionRate;
+        const bool channelHeld = input.channelling && m_actionIsCast && m_action->hitSeconds > 0.0f
+            && m_actionSeconds >= m_action->hitSeconds;
+        m_actionSeconds += channelHeld ? 0.0f : delta * m_actionRate;
         if (m_actionIsCast && m_action->hitSeconds > 0.0f)
         {
             const std::vector<std::array<float, 3>> palms = castPalms(m_actionCastHands);
@@ -1373,6 +1375,10 @@ FirstPersonViewModel::Output FirstPersonViewModel::update(const Input &input)
             {
                 m_fx.setCastGlow(castPalms(m_actionCastHands), m_actionCastColor,
                     m_actionSeconds / m_action->hitSeconds);
+            }
+            else if (channelHeld)
+            {
+                m_fx.setCastGlow(castPalms(m_actionCastHands), m_actionCastColor, 1.0f);
             }
         }
         if (m_actionWaitsForBlow && m_action->hitSeconds >= 0.0f && previous < m_action->hitSeconds

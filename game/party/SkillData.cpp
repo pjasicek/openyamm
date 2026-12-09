@@ -119,7 +119,7 @@ const std::array<std::string, 65> CanonicalClassNames = {
 // Skill ids are positions in this list. The 40 classic skills keep their MMerge ids (teacher topics name skills by
 // id); the technology skills are appended from FirstTechnologySkillId and never renumber the classic ones, and the
 // ruleset skills follow from FirstRulesetSkillId.
-const std::array<std::string, 49> CanonicalSkillNames = {
+const std::array<std::string, 50> CanonicalSkillNames = {
     "Staff",
     "Sword",
     "Dagger",
@@ -169,6 +169,7 @@ const std::array<std::string, 49> CanonicalSkillNames = {
     "Enlightenment",
     "Retaliation",
     "Implants",
+    "ArcaneMagic",
 };
 
 const std::vector<std::string> WeaponSheetSkillNames = {
@@ -178,7 +179,7 @@ const std::vector<std::string> WeaponSheetSkillNames = {
 // The racial abilities are cast like spells and follow the schools, as in MM8.
 const std::vector<std::string> MagicSheetSkillNames = {
     "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic",
-    "DarkMagic", "DarkElfAbility", "VampireAbility", "DragonAbility",
+    "DarkMagic", "ArcaneMagic", "DarkElfAbility", "VampireAbility", "DragonAbility",
 };
 
 // A ruleset's Cover, Retaliation and Mana Shield follow the armour skills, as in MAW (zzMAW-Skills.lua:2185-2214).
@@ -250,6 +251,7 @@ const std::unordered_map<std::string, std::string> SkillAliases = {
     {"identifymonster", "IdentifyMonster"},
     {"lightmagic", "LightMagic"},
     {"darkmagic", "DarkMagic"},
+    {"arcane", "ArcaneMagic"},
     {"cybernetics", "Implants"},
 };
 
@@ -292,6 +294,7 @@ const std::unordered_map<std::string, std::string_view> DisplaySkillNames = {
     {"BodyMagic", Engine::trNoop("Body Magic")},
     {"LightMagic", Engine::trNoop("Light Magic")},
     {"DarkMagic", Engine::trNoop("Dark Magic")},
+    {"ArcaneMagic", Engine::trNoop("Arcane Magic")},
     {"DarkElfAbility", Engine::trNoop("Dark Elf Ability")},
     {"VampireAbility", Engine::trNoop("Vampire Ability")},
     {"DragonAbility", Engine::trNoop("Dragon Ability")},

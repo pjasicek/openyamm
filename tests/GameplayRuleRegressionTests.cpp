@@ -9242,6 +9242,47 @@ TEST_CASE("event runtime distinguishes permanent and temporary stat reward feedb
     }
 }
 
+TEST_CASE("event runtime base stat changes refresh max health and spell points")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    Party party = {};
+    party.setClassMultiplierTable(&gameData.classMultiplierTable);
+    party.seed(createRegressionPartySeed());
+    EventRuntimeState state = {};
+    const EventRuntime::VariableRef endurance =
+        EventRuntime::decodeVariable(static_cast<uint32_t>(EvtVariable::BaseEndurance));
+    const EventRuntime::VariableRef intellect =
+        EventRuntime::decodeVariable(static_cast<uint32_t>(EvtVariable::BaseIntellect));
+    const auto maxHealth =
+        [&party, &gameData]()
+        {
+            return GameMechanics::calculateEffectiveCharacterMaxHealth(
+                *party.member(0), &gameData.classMultiplierTable);
+        };
+    const auto maxSpellPoints =
+        [&party, &gameData]()
+        {
+            return GameMechanics::calculateEffectiveCharacterMaxSpellPoints(
+                *party.member(3), &gameData.classMultiplierTable);
+        };
+
+    // 12 to 13 crosses a stat bonus threshold, as a barrel's +2 can.
+    EventRuntime::setVariableValue(state, endurance, 12, &party, {0});
+    party.member(0)->health = maxHealth();
+    const int healthAt12 = maxHealth();
+    EventRuntime::addVariableValue(state, endurance, 1, &party, {0});
+    CHECK_GT(maxHealth(), healthAt12);
+    CHECK_EQ(party.member(0)->health, maxHealth());
+    EventRuntime::subtractVariableValue(state, endurance, 1, &party, {0});
+    CHECK_EQ(maxHealth(), healthAt12);
+
+    EventRuntime::setVariableValue(state, intellect, 12, &party, {3});
+    const int spellPointsAt12 = maxSpellPoints();
+    EventRuntime::setVariableValue(state, intellect, 13, &party, {3});
+    CHECK_GT(maxSpellPoints(), spellPointsAt12);
+}
+
 TEST_CASE("event runtime queues one quest sound for stat and autonote portrait fx")
 {
     OpenYAMM::Game::Party party = {};

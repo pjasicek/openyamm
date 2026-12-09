@@ -1,0 +1,20 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/scout/6d05_tour
+exit: true
+settle_seconds: 1.5
+shots:
+  - name: back
+    position: [1664, -1920, 0]
+    yaw: 3.1416
+    pitch: 0.0
+  - name: left
+    position: [1664, -1920, 0]
+    yaw: 1.5708
+    pitch: 0.0
+  - name: right
+    position: [1664, -1920, 0]
+    yaw: -1.5708
+    pitch: 0.0
+  - name: back_far
+    position: [1100, -1920, 0]
+    yaw: 3.1416
+    pitch: 0.0

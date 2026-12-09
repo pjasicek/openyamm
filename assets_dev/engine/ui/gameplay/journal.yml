@@ -493,6 +493,22 @@ elements:
       align_y: middle
       color: '#e5dcc7'
     notes: Keep live coordinates / selected or hovered note; no fixture text enters runtime.
+  - id: JournalMapQuestPopupText
+    anchor: top_left
+    offset_x: 0
+    offset_y: 0
+    width: 160
+    height: 12
+    z_index: 30
+    text:
+      value: '{quest_popup}'
+      font: Lucida
+      color: '#e5dcc7'
+      align_x: left
+      align_y: top
+      scale: 0.7
+    notes: 'Style of the popup over a hovered quest marker on the Map view (devdocs/QUEST_MARKERS.md): font, scale and
+      width; the code places it beside the marker.'
   - id: JournalMapZoomInButton
     anchor: top_left
     offset_x: 489.066667

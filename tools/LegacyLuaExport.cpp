@@ -12520,6 +12520,440 @@ bool isAuditedMm6PressureTrap(uint16_t eventId, const LegacyLuaExportLookups &lo
     return false;
 }
 
+// The checks on a way through a topic event that the quest markers evaluate (QuestHandInMarkers.h): QBits and carried
+// items.
+// An item range check (evt.CheckItemsCount): {first item, last item, how many of them}.
+using QuestHandInItemCount = std::array<uint32_t, 3>;
+
+struct QuestHandInChecks
+{
+    std::vector<uint32_t> setQBits;
+    std::vector<uint32_t> unsetQBits;
+    std::vector<uint32_t> heldItems;
+    std::vector<uint32_t> missingItems;
+    // At least that many of the range; fewer than that many.
+    std::vector<QuestHandInItemCount> itemCounts;
+    std::vector<QuestHandInItemCount> missingItemCounts;
+
+    bool operator==(const QuestHandInChecks &) const = default;
+};
+
+// The journal quests a topic event clears under one set of checks. A check the markers cannot evaluate (a class, a
+// skill, a random jump) does not matter when each of its outcomes clears the quest; when some outcome
+// does not, the hand-in is unknown: it still says where the quest is handed in, never that it can be handed in now.
+struct QuestHandInPath
+{
+    QuestHandInChecks checks;
+    std::vector<uint32_t> clearedQBits;
+    bool unknown = false;
+};
+
+// Adds value to values unless the opposite list has it (the way tests both ways and cannot be taken); false then.
+template <typename TValue>
+bool addQuestHandInCheck(std::vector<TValue> &values, const std::vector<TValue> &opposite, const TValue &value)
+{
+    if (std::find(opposite.begin(), opposite.end(), value) != opposite.end())
+    {
+        return false;
+    }
+
+    if (std::find(values.begin(), values.end(), value) == values.end())
+    {
+        values.push_back(value);
+        std::sort(values.begin(), values.end());
+    }
+
+    return true;
+}
+
+// The paths of a topic event that clear journal quest QBits (lookups.journalQuestQBits), one or two (certain and
+// unknown) per set of checks. Empty for an event that clears none.
+std::vector<QuestHandInPath> collectQuestHandInPaths(const LegacyLuaEvent &event, const LegacyLuaExportLookups &lookups)
+{
+    constexpr size_t MaxWalks = 512;
+    const std::vector<uint8_t> steps = collectNormalEventSteps(event);
+
+    if (steps.empty() || lookups.journalQuestQBits.empty())
+    {
+        return {};
+    }
+
+    struct Walk
+    {
+        uint8_t step = 0;
+        QuestHandInChecks checks;
+        std::vector<uint32_t> clearedQBits;
+        // The unevaluable checks passed, as (step, the step taken next).
+        std::vector<std::pair<uint8_t, uint8_t>> decisions;
+        std::vector<uint8_t> visited;
+    };
+
+    std::vector<Walk> pending = {{steps.front(), {}, {}, {}, {}}};
+    std::vector<Walk> finished;
+    std::map<uint8_t, std::vector<uint8_t>> unevaluableOutcomes;
+    size_t walkCount = 0;
+
+    while (!pending.empty() && walkCount < MaxWalks)
+    {
+        Walk walk = std::move(pending.back());
+        pending.pop_back();
+        ++walkCount;
+        bool branched = false;
+
+        while (true)
+        {
+            NormalStepInfo stepInfo;
+
+            if (std::find(walk.visited.begin(), walk.visited.end(), walk.step) != walk.visited.end()
+                || !decomposeNormalStep(event, walk.step, stepInfo))
+            {
+                break;
+            }
+
+            walk.visited.push_back(walk.step);
+
+            for (const LegacyLuaInstruction *pAction : stepInfo.actions)
+            {
+                if (pAction->operation != LegacyLuaOperation::Subtract || pAction->arguments.size() < 2)
+                {
+                    continue;
+                }
+
+                const FormattedSelector selector = formatSelector(pAction->arguments[0], lookups.qbitRemaps);
+
+                if (selector.semantic == SelectorSemantic::QBit && selectorValueMatches(selector, pAction->arguments[1])
+                    && lookups.journalQuestQBits.contains(selector.index))
+                {
+                    addQuestHandInCheck<uint32_t>(walk.clearedQBits, {}, selector.index);
+                }
+            }
+
+            const std::optional<uint8_t> nextStep = nextStepAfter(steps, walk.step);
+            const LegacyLuaInstruction *pTerminal = stepInfo.terminalInstruction;
+            std::vector<uint8_t> successors;
+
+            if (pTerminal == nullptr || pTerminal->operation == LegacyLuaOperation::InputString
+                || pTerminal->operation == LegacyLuaOperation::PressAnyKey
+                || pTerminal->operation == LegacyLuaOperation::AcknowledgeMessage)
+            {
+                if (nextStep)
+                {
+                    successors.push_back(*nextStep);
+                }
+            }
+            else if (pTerminal->operation == LegacyLuaOperation::Jump)
+            {
+                if (pTerminal->jumpTargetStep)
+                {
+                    successors.push_back(*pTerminal->jumpTargetStep);
+                }
+            }
+            else if (pTerminal->operation == LegacyLuaOperation::RandomJump)
+            {
+                for (const uint32_t argument : pTerminal->arguments)
+                {
+                    successors.push_back(static_cast<uint8_t>(argument));
+                }
+            }
+            else if (pTerminal->operation != LegacyLuaOperation::Exit)
+            {
+                // A check: the jump when it holds, the next step when it does not.
+                if (pTerminal->jumpTargetStep)
+                {
+                    successors.push_back(*pTerminal->jumpTargetStep);
+                }
+
+                if (nextStep)
+                {
+                    successors.push_back(*nextStep);
+                }
+            }
+
+            std::sort(successors.begin(), successors.end());
+            successors.erase(std::unique(successors.begin(), successors.end()), successors.end());
+
+            if (successors.size() <= 1)
+            {
+                if (successors.empty())
+                {
+                    break;
+                }
+
+                walk.step = successors.front();
+                continue;
+            }
+
+            std::optional<FormattedSelector> selector;
+
+            if (pTerminal->operation == LegacyLuaOperation::Compare && pTerminal->arguments.size() >= 2)
+            {
+                selector = formatSelector(pTerminal->arguments[0], lookups.qbitRemaps);
+
+                if ((selector->semantic != SelectorSemantic::QBit
+                        && selector->semantic != SelectorSemantic::InventoryItem)
+                    || !selectorValueMatches(*selector, pTerminal->arguments[1]))
+                {
+                    selector.reset();
+                }
+            }
+
+            std::optional<QuestHandInItemCount> itemCount;
+
+            if (pTerminal->operation == LegacyLuaOperation::CheckItemsCount && pTerminal->arguments.size() >= 2)
+            {
+                itemCount = QuestHandInItemCount{packedItemRangeMin(pTerminal->arguments[0]),
+                    packedItemRangeMax(pTerminal->arguments[0]), pTerminal->arguments[1]};
+            }
+
+            if (!selector && !itemCount)
+            {
+                unevaluableOutcomes[walk.step] = successors;
+            }
+
+            for (const uint8_t successor : successors)
+            {
+                Walk branch = walk;
+                branch.step = successor;
+                bool feasible = true;
+
+                const bool holds = pTerminal->jumpTargetStep && successor == *pTerminal->jumpTargetStep;
+                QuestHandInChecks &checks = branch.checks;
+
+                if (itemCount)
+                {
+                    feasible = holds ? addQuestHandInCheck(checks.itemCounts, checks.missingItemCounts, *itemCount)
+                                     : addQuestHandInCheck(checks.missingItemCounts, checks.itemCounts, *itemCount);
+                }
+                else if (!selector)
+                {
+                    branch.decisions.emplace_back(walk.step, successor);
+                }
+                else
+                {
+                    if (selector->semantic == SelectorSemantic::QBit)
+                    {
+                        feasible = holds ? addQuestHandInCheck(checks.setQBits, checks.unsetQBits, selector->index)
+                                         : addQuestHandInCheck(checks.unsetQBits, checks.setQBits, selector->index);
+                    }
+                    else
+                    {
+                        feasible = holds ? addQuestHandInCheck(checks.heldItems, checks.missingItems, selector->index)
+                                         : addQuestHandInCheck(checks.missingItems, checks.heldItems, selector->index);
+                    }
+                }
+
+                if (feasible)
+                {
+                    pending.push_back(std::move(branch));
+                }
+            }
+
+            branched = true;
+            break;
+        }
+
+        if (!branched)
+        {
+            finished.push_back(std::move(walk));
+        }
+    }
+
+    // A set of checks clears a quest for certain when every walk with those checks clears it and the walks cover each
+    // outcome of every unevaluable check they pass (with the same decisions before it).
+    const bool truncated = !pending.empty();
+    std::vector<QuestHandInPath> paths;
+    std::vector<bool> grouped(finished.size(), false);
+
+    for (size_t first = 0; first < finished.size(); ++first)
+    {
+        if (grouped[first])
+        {
+            continue;
+        }
+
+        std::vector<const Walk *> group;
+
+        for (size_t index = first; index < finished.size(); ++index)
+        {
+            if (!grouped[index] && finished[index].checks == finished[first].checks)
+            {
+                grouped[index] = true;
+                group.push_back(&finished[index]);
+            }
+        }
+
+        bool complete = !truncated;
+
+        for (const Walk *pWalk : group)
+        {
+            for (size_t decision = 0; complete && decision < pWalk->decisions.size(); ++decision)
+            {
+                const uint8_t step = pWalk->decisions[decision].first;
+
+                for (const uint8_t outcome : unevaluableOutcomes[step])
+                {
+                    const bool covered = std::any_of(group.begin(), group.end(),
+                        [pWalk, decision, step, outcome](const Walk *pOther)
+                        {
+                            return pOther->decisions.size() > decision
+                                && std::equal(pWalk->decisions.begin(), pWalk->decisions.begin() + decision,
+                                    pOther->decisions.begin())
+                                && pOther->decisions[decision] == std::pair<uint8_t, uint8_t>(step, outcome);
+                        });
+
+                    if (!covered)
+                    {
+                        complete = false;
+                        break;
+                    }
+                }
+            }
+        }
+
+        std::vector<uint32_t> certain;
+        std::vector<uint32_t> unknown;
+
+        for (const Walk *pWalk : group)
+        {
+            for (const uint32_t qbit : pWalk->clearedQBits)
+            {
+                const bool everyWalk = std::all_of(group.begin(), group.end(),
+                    [qbit](const Walk *pOther)
+                    {
+                        return std::find(pOther->clearedQBits.begin(), pOther->clearedQBits.end(), qbit)
+                            != pOther->clearedQBits.end();
+                    });
+                addQuestHandInCheck<uint32_t>(complete && everyWalk ? certain : unknown, {}, qbit);
+            }
+        }
+
+        if (!certain.empty())
+        {
+            paths.push_back({finished[first].checks, std::move(certain), false});
+        }
+
+        if (!unknown.empty())
+        {
+            paths.push_back({finished[first].checks, std::move(unknown), true});
+        }
+    }
+
+    // A chain of independent checks (a turn-in of several items, each with its own quest) multiplies the ways; past a
+    // few, the event is one unknown hand-in of every quest it clears.
+    constexpr size_t MaxPaths = 8;
+
+    if (truncated || paths.size() > MaxPaths)
+    {
+        QuestHandInPath any;
+        any.unknown = true;
+
+        for (const Walk &walk : finished)
+        {
+            for (const uint32_t qbit : walk.clearedQBits)
+            {
+                addQuestHandInCheck<uint32_t>(any.clearedQBits, {}, qbit);
+            }
+        }
+
+        paths.clear();
+
+        if (!any.clearedQBits.empty())
+        {
+            paths.push_back(std::move(any));
+        }
+    }
+
+    return paths;
+}
+
+void emitQuestHandIns(std::ostringstream &stream, const std::vector<LegacyLuaEvent> &decodedEvents,
+    const LegacyLuaExportLookups &lookups)
+{
+    std::map<uint16_t, std::vector<QuestHandInPath>> handIns;
+
+    for (const LegacyLuaEvent &event : decodedEvents)
+    {
+        std::vector<QuestHandInPath> paths = collectQuestHandInPaths(event, lookups);
+
+        if (!paths.empty())
+        {
+            handIns[event.eventId] = std::move(paths);
+        }
+    }
+
+    const auto emitList = [&stream](const char *pName, const std::vector<uint32_t> &values)
+    {
+        if (values.empty())
+        {
+            return;
+        }
+
+        stream << ", " << pName << " = {";
+
+        for (size_t index = 0; index < values.size(); ++index)
+        {
+            stream << (index > 0 ? ", " : "") << values[index];
+        }
+
+        stream << "}";
+    };
+
+    const auto emitCounts = [&stream](const char *pName, const std::vector<QuestHandInItemCount> &counts)
+    {
+        if (counts.empty())
+        {
+            return;
+        }
+
+        stream << ", " << pName << " = {";
+
+        for (size_t index = 0; index < counts.size(); ++index)
+        {
+            stream << (index > 0 ? ", {" : "{") << counts[index][0] << ", " << counts[index][1] << ", "
+                   << counts[index][2] << "}";
+        }
+
+        stream << "}";
+    };
+
+    // Topic event -> the paths that clear journal quest QBits: the quest markers' hand-ins (QuestHandInMarkers.h).
+    stream << "    questHandIns = {\n";
+
+    for (const auto &[eventId, paths] : handIns)
+    {
+        stream << "    [" << eventId << "] = {";
+
+        for (const QuestHandInPath &path : paths)
+        {
+            stream << " { clears = {";
+
+            for (size_t index = 0; index < path.clearedQBits.size(); ++index)
+            {
+                stream << (index > 0 ? ", " : "") << path.clearedQBits[index];
+            }
+
+            stream << "}";
+            emitList("qbits", path.checks.setQBits);
+            emitList("notQBits", path.checks.unsetQBits);
+            emitList("items", path.checks.heldItems);
+            emitList("notItems", path.checks.missingItems);
+            emitCounts("itemCounts", path.checks.itemCounts);
+            emitCounts("notItemCounts", path.checks.missingItemCounts);
+
+            if (path.unknown)
+            {
+                stream << ", unknown = true";
+            }
+
+            stream << " },";
+        }
+
+        stream << " },\n";
+    }
+
+    stream << "    },\n";
+}
+
 void emitMetadata(
     std::ostringstream &stream,
     const EvtProgram &evtProgram,
@@ -12732,6 +13166,12 @@ void emitMetadata(
     }
 
     stream << "},\n";
+
+    if (scope == LegacyLuaExportScope::Global)
+    {
+        emitQuestHandIns(stream, decodedEvents, lookups);
+    }
+
     stream << "    timers = {\n";
 
     for (const EvtEvent &event : evtProgram.getEvents())

@@ -139,6 +139,18 @@ enum class SpellId : uint32_t
     Unused130 = 130,
     Unused131 = 131,
     Unused132 = 132,
+    // Arcane Magic, the tenth school (devdocs/plans/ARCANE_IMPLEMENTATION.md).
+    ArcaneMagicArrow = 133,
+    ArcaneForceWave = 134,
+    ArcaneSilence = 135,
+    ArcaneMark = 136,
+    ArcaneSpellReaver = 137,
+    ArcaneMissiles = 138,
+    ArcaneWardingRune = 139,
+    ArcanePowerDraw = 140,
+    ArcaneCage = 141,
+    ArcaneManaStorm = 142,
+    ArcaneTimeStop = 143,
 };
 
 constexpr uint32_t spellIdValue(SpellId spellId)

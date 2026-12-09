@@ -904,6 +904,7 @@ constexpr const char *MagicSkillNames[] = {
     "BodyMagic",
     "LightMagic",
     "DarkMagic",
+    "ArcaneMagic",
 };
 
 constexpr const char *ArmorSkillNames[] = {
@@ -2320,7 +2321,6 @@ OutdoorGameView::OutdoorGameView(GameSession &gameSession, SpriteAtlasCache &spr
     , m_programHandle(BGFX_INVALID_HANDLE)
     , m_screenTintProgramHandle(BGFX_INVALID_HANDLE)
     , m_texturedTerrainProgramHandle(BGFX_INVALID_HANDLE)
-    , m_spellAreaPreviewProgramHandle(BGFX_INVALID_HANDLE)
     , m_outdoorLitBillboardProgramHandle(BGFX_INVALID_HANDLE)
     , m_outdoorTexturedFogProgramHandle(BGFX_INVALID_HANDLE)
     , m_outdoorBModelLightmapProgramHandle(BGFX_INVALID_HANDLE)
@@ -2340,10 +2340,6 @@ OutdoorGameView::OutdoorGameView(GameSession &gameSession, SpriteAtlasCache &spr
     , m_outdoorFogDistancesUniformHandle(BGFX_INVALID_HANDLE)
     , m_outdoorCameraPositionUniformHandle(BGFX_INVALID_HANDLE)
     , m_secretPulseParamsUniformHandle(BGFX_INVALID_HANDLE)
-    , m_spellAreaPreviewParams0UniformHandle(BGFX_INVALID_HANDLE)
-    , m_spellAreaPreviewParams1UniformHandle(BGFX_INVALID_HANDLE)
-    , m_spellAreaPreviewColorAUniformHandle(BGFX_INVALID_HANDLE)
-    , m_spellAreaPreviewColorBUniformHandle(BGFX_INVALID_HANDLE)
     , m_elapsedTime(0.0f)
     , m_framesPerSecond(0.0f)
     , m_bmodelLineVertexCount(0)
@@ -2379,7 +2375,6 @@ OutdoorGameView::OutdoorGameView(GameSession &gameSession, SpriteAtlasCache &spr
     , m_gameSession(gameSession)
     , m_lastAdventurersInnPortraitClickTicks(0)
     , m_lastAdventurersInnPortraitClickedIndex(std::nullopt)
-    , m_spellAreaPreviewCache({})
     , m_cachedHoverInspectHitValid(false)
     , m_lastHoverInspectUpdateNanoseconds(0)
     , m_cachedHoverInspectHit({})
@@ -2661,10 +2656,6 @@ bool OutdoorGameView::initialize(
     m_outdoorCameraPositionUniformHandle = bgfx::createUniform("u_cameraPosition", bgfx::UniformType::Vec4);
     m_secretPulseParamsUniformHandle = bgfx::createUniform("u_secretPulseParams", bgfx::UniformType::Vec4);
     m_bmodelTextureLayerUniformHandle = bgfx::createUniform("u_bmodelTextureLayer", bgfx::UniformType::Vec4);
-    m_spellAreaPreviewParams0UniformHandle = bgfx::createUniform("u_spellAreaParams0", bgfx::UniformType::Vec4);
-    m_spellAreaPreviewParams1UniformHandle = bgfx::createUniform("u_spellAreaParams1", bgfx::UniformType::Vec4);
-    m_spellAreaPreviewColorAUniformHandle = bgfx::createUniform("u_spellAreaColorA", bgfx::UniformType::Vec4);
-    m_spellAreaPreviewColorBUniformHandle = bgfx::createUniform("u_spellAreaColorB", bgfx::UniformType::Vec4);
     timingLogger.stage("outdoor uniforms created");
 
     constexpr bool requireTerrainResources = true;
@@ -3247,6 +3238,7 @@ void OutdoorGameView::shutdown()
 {
     m_effectRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
     m_shieldDomeRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
+    m_spellAreaMarkerRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
     m_modelRenderer.shutdown(Engine::BgfxContext::isBgfxInitialized());
     if (Engine::BgfxContext::isBgfxInitialized())
     {
@@ -3333,7 +3325,6 @@ void OutdoorGameView::shutdown()
         m_texturedTerrainProgramHandle = BGFX_INVALID_HANDLE;
         m_hudTintedProgramHandle = BGFX_INVALID_HANDLE;
         m_hudDrawListProgramHandle = BGFX_INVALID_HANDLE;
-        m_spellAreaPreviewProgramHandle = BGFX_INVALID_HANDLE;
         m_outdoorLitBillboardProgramHandle = BGFX_INVALID_HANDLE;
         m_worldFxRenderResources.reset();
         m_outdoorTexturedFogProgramHandle = BGFX_INVALID_HANDLE;
@@ -3388,10 +3379,6 @@ void OutdoorGameView::shutdown()
         m_outdoorFogDistancesUniformHandle = BGFX_INVALID_HANDLE;
         m_outdoorCameraPositionUniformHandle = BGFX_INVALID_HANDLE;
         m_secretPulseParamsUniformHandle = BGFX_INVALID_HANDLE;
-        m_spellAreaPreviewParams0UniformHandle = BGFX_INVALID_HANDLE;
-        m_spellAreaPreviewParams1UniformHandle = BGFX_INVALID_HANDLE;
-        m_spellAreaPreviewColorAUniformHandle = BGFX_INVALID_HANDLE;
-        m_spellAreaPreviewColorBUniformHandle = BGFX_INVALID_HANDLE;
         m_indexBufferHandle = BGFX_INVALID_HANDLE;
         m_filledTerrainVertexBufferHandle = BGFX_INVALID_HANDLE;
         m_skyVertexBufferHandle = BGFX_INVALID_HANDLE;
@@ -3458,12 +3445,6 @@ void OutdoorGameView::shutdown()
     {
         bgfx::destroy(m_hudDrawListProgramHandle);
         m_hudDrawListProgramHandle = BGFX_INVALID_HANDLE;
-    }
-
-    if (bgfx::isValid(m_spellAreaPreviewProgramHandle))
-    {
-        bgfx::destroy(m_spellAreaPreviewProgramHandle);
-        m_spellAreaPreviewProgramHandle = BGFX_INVALID_HANDLE;
     }
 
     if (bgfx::isValid(m_outdoorLitBillboardProgramHandle))
@@ -3641,30 +3622,6 @@ void OutdoorGameView::shutdown()
     {
         bgfx::destroy(m_secretPulseParamsUniformHandle);
         m_secretPulseParamsUniformHandle = BGFX_INVALID_HANDLE;
-    }
-
-    if (bgfx::isValid(m_spellAreaPreviewParams0UniformHandle))
-    {
-        bgfx::destroy(m_spellAreaPreviewParams0UniformHandle);
-        m_spellAreaPreviewParams0UniformHandle = BGFX_INVALID_HANDLE;
-    }
-
-    if (bgfx::isValid(m_spellAreaPreviewParams1UniformHandle))
-    {
-        bgfx::destroy(m_spellAreaPreviewParams1UniformHandle);
-        m_spellAreaPreviewParams1UniformHandle = BGFX_INVALID_HANDLE;
-    }
-
-    if (bgfx::isValid(m_spellAreaPreviewColorAUniformHandle))
-    {
-        bgfx::destroy(m_spellAreaPreviewColorAUniformHandle);
-        m_spellAreaPreviewColorAUniformHandle = BGFX_INVALID_HANDLE;
-    }
-
-    if (bgfx::isValid(m_spellAreaPreviewColorBUniformHandle))
-    {
-        bgfx::destroy(m_spellAreaPreviewColorBUniformHandle);
-        m_spellAreaPreviewColorBUniformHandle = BGFX_INVALID_HANDLE;
     }
 
     if (bgfx::isValid(m_indexBufferHandle))
@@ -3853,7 +3810,6 @@ void OutdoorGameView::shutdown()
     utilitySpellOverlay() = {};
     pendingSpellCast = {};
     quickSpellState.clear();
-    m_spellAreaPreviewCache = {};
     worldInteractionInputState.heldInventoryDropLatch = false;
     worldInteractionInputState.pressedWorldHit = {};
     m_cachedHoverInspectHitValid = false;
@@ -4882,6 +4838,23 @@ void OutdoorGameView::updateActorInspectOverlayState(int width, int height, cons
 
     if (worldHit.kind != GameplayWorldHitKind::Actor || !worldHit.actor)
     {
+        // No actor: a destructible with an inspect title under the cursor (devdocs/INDOOR_DESTRUCTIBLES.md, as indoors).
+        GameplayWorldObjectInspectState objectState = {};
+
+        if (m_pOutdoorWorldRuntime->worldObjectInspectState(worldHit, objectState))
+        {
+            actorInspectOverlay.active = true;
+            actorInspectOverlay.worldObject = true;
+            actorInspectOverlay.objectTitle = objectState.title;
+            actorInspectOverlay.objectDescription = objectState.description;
+            actorInspectOverlay.objectHp = objectState.currentHp;
+            actorInspectOverlay.objectMaxHp = objectState.maxHp;
+            actorInspectOverlay.sourceX = input.pointerX;
+            actorInspectOverlay.sourceY = input.pointerY;
+            actorInspectOverlay.sourceWidth = 1.0f;
+            actorInspectOverlay.sourceHeight = 1.0f;
+        }
+
         return;
     }
 
@@ -4900,19 +4873,6 @@ void OutdoorGameView::updateActorInspectOverlayState(int width, int height, cons
     }
 
     const GameplayActorTargetHit &actorHit = *worldHit.actor;
-    OutdoorGameView::InspectHit inspectHit = {};
-    inspectHit.hasHit = true;
-    inspectHit.kind = "actor";
-    inspectHit.name = actorHit.displayName;
-    inspectHit.isFriendly = actorHit.isFriendly;
-    inspectHit.npcId = actorHit.npcId;
-    inspectHit.actorGroup = actorHit.actorGroup;
-    inspectHit.distance = actorHit.distance;
-    inspectHit.runtimeActorIndex = runtimeActorIndex;
-    inspectHit.bModelIndex = runtimeActorIndex;
-    inspectHit.hitX = actorHit.hitPoint.x;
-    inspectHit.hitY = actorHit.hitPoint.y;
-    inspectHit.hitZ = actorHit.hitPoint.z;
 
     if (input.rightMouseButton.pressed)
     {
@@ -5044,8 +5004,9 @@ void OutdoorGameView::updateActorInspectOverlayState(int width, int height, cons
     actorInspectOverlay.runtimeActorIndex = runtimeActorIndex;
     actorInspectOverlay.rawNumbers = input.altHeld();
     // Only a generated street NPC's name and title replaces the actor's name, which the panel localizes, as indoors.
-    const std::string resolvedName = OutdoorInteractionController::resolveActorInspectDisplayName(*this, inspectHit);
-    actorInspectOverlay.displayNameOverride = resolvedName != inspectHit.name ? resolvedName : std::string();
+    // The pick already resolved it (translateInspectHitToGameplayWorldHit), so compare with the actor's own name.
+    actorInspectOverlay.displayNameOverride =
+        actorHit.displayName != pActorState->displayName ? actorHit.displayName : std::string();
     actorInspectOverlay.sourceX = rectMinX;
     actorInspectOverlay.sourceY = rectMinY;
     actorInspectOverlay.sourceWidth = std::max(1.0f, rectMaxX - rectMinX);

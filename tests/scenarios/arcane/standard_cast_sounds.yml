@@ -1,0 +1,108 @@
+# Every Arcane spell, cast as the spellbook casts it (cast_spell ui: true: GameplayScreenRuntime::
+# tryCastSpellRequest, then GameplaySpellService::applySuccessFeedback), plays its spells.txt cast sound
+# (47001-47015; Magic Arrow 47020). Missiles and Spell Reaver are also heard where they strike (sound + 1;
+# Reaver ArcaneSpell::ReaverImpactSoundId). sound_played counts what the audio system played and the world's
+# queued sounds, which a headless run never drains.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_cast_sounds.yml --scenario-no-color
+id: arcane.standard_cast_sounds
+title: "Arcane Standard: every spell plays its cast sound"
+world: mm6
+mode: faithful
+tags: [arcane, spells, audio]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # Magic Arrow: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 133, skill: 10, mastery: 4, ui: true, actor_index: last}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47020}}
+  - assert: {sound_played: {sound_id: 47021}}
+  # Force Wave: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 134, skill: 10, mastery: 4, ui: true}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47001}}
+  # Silence: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 135, skill: 10, mastery: 4, ui: true, actor_index: last}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47002}}
+  # Arcane Mark: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 136, skill: 10, mastery: 4, ui: true, actor_index: last}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47003}}
+  # Spell Reaver: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 137, skill: 10, mastery: 4, ui: true, actor_index: last}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47004}}
+  - assert: {sound_played: {sound_id: 47005}}
+  # Arcane Missiles: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 10, mastery: 4, ui: true, actor_index: last}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47007}}
+  - assert: {sound_played: {sound_id: 47008}}
+  # Warding Rune: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 139, skill: 10, mastery: 4, ui: true, target_point: [-9478, -11319, 160]}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47009}}
+  # Power Draw: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 140, skill: 10, mastery: 4, ui: true, actor_index: last}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47011}}
+  # Arcane Cage: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 10, mastery: 4, ui: true, target_point: [-9478, -11319, 160]}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47012}}
+  # Mana Storm: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 142, skill: 10, mastery: 4, ui: true}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47014}}
+  # Time Stop: a fresh monster held in place, then the cast as the spellbook makes it.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 10, mastery: 4, ui: true}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 47015}}

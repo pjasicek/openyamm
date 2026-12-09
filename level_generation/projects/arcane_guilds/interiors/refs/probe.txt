@@ -1,0 +1,24 @@
+stream|codec_name=theora|codec_type=video|width=460|height=344|r_frame_rate=10/1
+stream|codec_name=vorbis|codec_type=audio|r_frame_rate=0/0
+format|duration=2.100000
+^ mm6 elemall
+stream|codec_name=theora|codec_type=video|width=460|height=344|r_frame_rate=10/1
+stream|codec_name=vorbis|codec_type=audio|r_frame_rate=0/0
+format|duration=1.900000
+^ mm6 elemfire
+stream|codec_name=theora|codec_type=video|width=460|height=344|r_frame_rate=100000/8333
+stream|codec_name=vorbis|codec_type=audio|r_frame_rate=0/0
+format|duration=2.583230
+^ mm7 water guild
+stream|codec_name=theora|codec_type=video|width=460|height=344|r_frame_rate=100000/8333
+stream|codec_name=vorbis|codec_type=audio|r_frame_rate=0/0
+format|duration=5.416450
+^ mm7 fire guild
+stream|codec_name=theora|codec_type=video|width=460|height=344|r_frame_rate=100000/8333
+stream|codec_name=vorbis|codec_type=audio|r_frame_rate=0/0
+format|duration=13.416145
+^ mm7 light guild
+stream|codec_name=theora|codec_type=video|width=460|height=344|r_frame_rate=50000/3333
+stream|codec_name=vorbis|codec_type=audio|r_frame_rate=0/0
+format|duration=4.732880
+^ mm8 rsplshp

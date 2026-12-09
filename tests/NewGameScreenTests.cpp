@@ -225,6 +225,30 @@ TEST_CASE("party creation sheet adds, removes and edits adventurers")
     NewGameScreenTestAccess::checkPartySheet(screen);
 }
 
+// MMerge put MM7's four elf faces and its humans 3 and 6 into MM8's portrait numbering (pc31-pc36); the portrait
+// picker's world filter must still show them under Antagarich (GitHub issue 90).
+TEST_CASE("MM7's elf portraits and its humans added by MMerge belong to Antagarich")
+{
+    using namespace OpenYAMM::Game;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    OpenYAMM::Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, "mm6"));
+    GameDataLoader loader;
+    REQUIRE(loader.loadForHeadlessGameplay(assets));
+    GameDataRepository data;
+    data.bind(loader);
+    constexpr int32_t ElfRaceId = 7;
+
+    // Portraits 32-35 are the elves, 36 and 37 the humans.
+    for (uint32_t characterId = 32; characterId <= 37; ++characterId)
+    {
+        const CharacterDollEntry *pEntry = data.characterDollTable().getCharacter(characterId);
+        REQUIRE(pEntry != nullptr);
+        CHECK_MESSAGE(pEntry->worldId == "mm7", "portrait ", characterId);
+        CHECK_EQ(pEntry->raceId == ElfRaceId, characterId <= 35);
+    }
+}
+
 // A mounted world's continent with a card (devdocs/xeen/lanes/TABLES.md, new-game continents): on the screen and
 // chosen. Runs where the git-ignored Xeen world is installed in assets_dev.
 TEST_CASE("the new-game screen offers a mounted world's own continent card")

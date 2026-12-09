@@ -91,9 +91,10 @@ struct WorldHumDefinition
 };
 
 // world.yml music (devdocs/mm9_rework/MM9_AMBIENT_AUDIO_RE.md section 2): how the world's music plays. Undeclared: the
-// map's track loops seamlessly and there is no battle music (MM6-MM8).
+// map's track loops seamlessly and there is no battle music. The map_music setting can override repeat.
 struct WorldMusicDefinition
 {
+    bool repeat = true;                 // false: a map's track plays once per map entry (MM6-MM8, re_mm8/MUSIC.md)
     float repeatGapSeconds = 0.0f;      // silence between two plays of a map's track (MM9: 10)
     int battleTrack = 0;                // played while hostile monsters that saw the party are near (MM9: Song03)
     float battleFadeSeconds = 2.5f;     // the battle track's fade out, and the map track's fade back in
@@ -214,6 +215,18 @@ struct WorldManifest
     std::string sourceGame = "mm8";
     WorldStartDefinition start;
     WorldPartyDeathDefinition partyDeath;
+    // world.yml deathPoints: [{area, map, position: [x, y, z], yaw}]: a defeat on a map of this world whose death area
+    // (map_stats column 32 as GameApplication reads it: effectiveRespawnAreaIdForMap) is listed wakes the party at that
+    // point, before its continent's two death maps (Kore S-10: Lastleaf's Lock halt). A world started in itself keeps
+    // partyDeath first.
+    struct DeathPoint
+    {
+        int area = 0;
+        std::string mapFileName;
+        std::array<int, 3> position = {};
+        int directionYawUnits = 0;
+    };
+    std::vector<DeathPoint> deathPoints;
     // world.yml autosave: `departure` (default, MM8): the autosave is written on the map being left, before its exit
     // runs; `arrival` (MM9, cshell.dll 0x100a6bb0): after the new map has loaded, and after a defeat's wake.
     bool autosaveOnArrival = false;
@@ -307,6 +320,10 @@ struct WorldManifest
     // MapStatsEntry::noTeleport). MM9: the maps its MAPSTATS.txt gives TownPortal -1 (object.lto 0x1008c7ce,
     // 0x1008df77); default none.
     std::vector<std::string> noTeleportMaps;
+    // world.yml sharedScripts (Kore S-5): common scripts under engine/scripts/shared/ (paths below that folder) that
+    // this world's maps load before its own events/common scripts: the Web of Worlds' guide that Hesper and Kore
+    // share. Default none.
+    std::vector<std::string> sharedScripts;
     uint32_t contentSchemaVersion = 1;
     std::vector<std::string> dependencies;
     std::vector<ContentIdRangeDefinition> idRanges;
@@ -337,6 +354,16 @@ std::optional<WorldManifest> loadWorldManifest(
 // Whether the world package is installed: its world.yml resolves. A release may leave a world out (1.22 ships no MM9),
 // so content that points into another world (its continent card, portal, portraits) is offered only when this holds.
 bool isWorldPackageMounted(const Engine::AssetFileSystem &assetFileSystem, const std::string &worldId);
+// The virtual paths of a world's shared common scripts (world.yml sharedScripts: scripts/shared/<path>), in order;
+// none when the world names none or has no readable manifest.
+std::vector<std::string> worldSharedScriptPaths(
+    const Engine::AssetFileSystem &assetFileSystem, const std::string &worldId);
+
+// The death point (world.yml deathPoints) of world `worldId` for a map of death area `area`; null when it lists none.
+const WorldManifest::DeathPoint *findWorldDeathPoint(
+    const std::vector<WorldManifest> &manifests,
+    const std::string &worldId,
+    int area);
 
 // The manifests of every mounted world package, sorted by id; false when one fails to load, repeats an id or misses a
 // dependency.

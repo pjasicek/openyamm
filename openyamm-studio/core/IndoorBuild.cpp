@@ -941,15 +941,45 @@ std::string writeSceneText(
                 node["z_offsets"] = sequenceOf(closedPose(door.zOffsets, door.directionZ));
                 node["direction"] = sequenceOf(std::vector<int>{0, 0, 0});
                 node["move_length"] = static_cast<int>(std::lround(std::abs(mover.degrees) * 10.0));
-                node["open_speed"] = static_cast<int>(std::lround(mover.turnSpeed * 10.0));
-                node["close_speed"] = static_cast<int>(std::lround(mover.turnSpeed * 10.0));
-                YAML::Node rotation(YAML::NodeType::Map);
-                rotation["pivot"] = sequenceOf(std::vector<double>(mover.pivot.begin(), mover.pivot.end()));
-                rotation["axis"] = sequenceOf(std::vector<double>(mover.axis.begin(), mover.axis.end()));
-                rotation["open_degrees"] = mover.degrees;
-                rotation["open_away"] = false;
-                node["mover"]["rotation"] = rotation;
-                node["mover"]["easing"] = "sine";
+                node["open_speed"] = std::max(1, static_cast<int>(std::lround(mover.turnSpeed * 10.0)));
+                node["close_speed"] = std::max(1, static_cast<int>(std::lround(mover.turnSpeed * 10.0)));
+
+                if (mover.degrees != 0.0)
+                {
+                    YAML::Node rotation(YAML::NodeType::Map);
+                    rotation["pivot"] = sequenceOf(std::vector<double>(mover.pivot.begin(), mover.pivot.end()));
+                    rotation["axis"] = sequenceOf(std::vector<double>(mover.axis.begin(), mover.axis.end()));
+                    rotation["open_degrees"] = mover.degrees;
+                    rotation["open_away"] = false;
+                    node["mover"]["rotation"] = rotation;
+                    node["mover"]["easing"] = "sine";
+                }
+
+                // Kore W-6: a spinner keeps turning about the same line (a spinner of no swing has no travel).
+                if (mover.spin)
+                {
+                    const double sense = mover.spin->degreesPerSecond < 0.0 ? -1.0 : 1.0;
+                    YAML::Node spin(YAML::NodeType::Map);
+                    spin["pivot"] = sequenceOf(std::vector<double>(mover.pivot.begin(), mover.pivot.end()));
+                    std::vector<double> axis(mover.axis.begin(), mover.axis.end());
+
+                    for (double &component : axis)
+                    {
+                        component = component == 0.0 ? 0.0 : component * sense;
+                    }
+
+                    spin["axis"] = sequenceOf(axis);
+                    spin["degrees_per_second"] = std::abs(mover.spin->degreesPerSecond);
+                    spin["spin_up_seconds"] = mover.spin->spinUpSeconds;
+                    spin["spin_down_seconds"] = mover.spin->spinDownSeconds;
+                    spin["start_on"] = mover.spin->startOn;
+                    node["mover"]["spin"] = spin;
+                }
+
+                if (!mover.bodies.empty())
+                {
+                    node["mover"]["bodies"] = mover.bodies;
+                }
             }
 
             // The game carries what stands on a part that moves up or down. One that slides level carries only
@@ -1007,6 +1037,13 @@ std::string writeSceneText(
         node["ai_drop"] = false;
         node["trap_level"] = chest.trapLevel;
         node["should_repopulate"] = true;
+
+        // Kore's seed canisters: the game keeps such a chest's contents through a map refill.
+        if (!chest.refill)
+        {
+            node["refill"] = false;
+        }
+
         YAML::Node fixedItems(YAML::NodeType::Sequence);
         int slot = 1;
 
@@ -1212,6 +1249,11 @@ std::string writeSceneText(
         if (water.fog.IsDefined() && water.fog.IsMap())
         {
             node["fog"] = YAML::Clone(water.fog);
+        }
+
+        if (water.moverDoorId)
+        {
+            node["mover_door_id"] = *water.moverDoorId;
         }
 
         scene["water_volumes"].push_back(node);
@@ -3298,6 +3340,11 @@ YAML::Node sceneActorNode(const LoweredMonster &monster, int actorIndex)
     if (monster.leash > 0)
     {
         node["leash_radius"] = monster.leash;
+    }
+
+    if (monster.dormant)
+    {
+        node["dormant"] = true;
     }
 
     node["sprite_ids"] = sequenceOf(std::vector<int>{0, 0, 0, 0});

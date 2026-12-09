@@ -55,6 +55,9 @@ struct CrowdControlCast
     // A monster with the boss modifier: its world's diminishing-returns history, which Standard's rules hold it by
     // (MAW's durations, bossCrowdControlSeconds); null for every other monster. MAW keeps its own.
     CrowdControlDiminishingReturns *pBossHistory = nullptr;
+    // The world's diminishing-returns history for every monster, which Standard's rules hold the Arcane spells by
+    // (Silence, Cage: ArcaneSpell::standardCrowdControl); null where the caller keeps none.
+    CrowdControlDiminishingReturns *pHistory = nullptr;
 };
 
 // Further monsters a single-target spell takes near the one it struck.
@@ -197,6 +200,9 @@ public:
     // Whether Protection from Magic's charges also add to every resistance. Standard: yes; MAW: no, its charges are
     // only a count (SPL-3).
     virtual bool protectionFromMagicRaisesResistances() const;
+    // The most spell points the first Power Draw on a spellcasting monster returns, for a cast of this cost.
+    // Standard: 30; MAW: twice the cost (ArcaneSpellRules.h).
+    virtual int powerDrawRefundCap(int manaCost) const;
     // Whether a Fire Spike cast with the caster's limit of spikes out removes their oldest spike to make room.
     // Standard: no, the cast is refused (MM8-Rel 0x426668); MAW: yes, in every mode (zzzzzzMaw_SpellTweaks.lua, MAW
     // b5ddffc0).
@@ -208,7 +214,8 @@ const SpellRules &standardSpellRules();
 // The crowd-control duration the party's rules give a party member's spell on a map actor (SpellRules::
 // crowdControlSeconds), from what the worlds know of the actor; nothing for Standard's, and nothing (no diminishing
 // returns recorded) for Turn Undead or Control Undead on a living monster (SPL-10). pBossHistory: the world's history
-// for a monster with the boss modifier (null for the others).
+// for a monster with the boss modifier (null for the others); pHistory: the world's history for every monster
+// (CrowdControlCast::pHistory).
 std::optional<float> partyCrowdControlSeconds(
     const Party *pParty,
     uint32_t casterIndex,
@@ -222,5 +229,6 @@ std::optional<float> partyCrowdControlSeconds(
     const std::string &mapName,
     size_t actorIndex,
     double gameMinutes,
-    CrowdControlDiminishingReturns *pBossHistory = nullptr);
+    CrowdControlDiminishingReturns *pBossHistory = nullptr,
+    CrowdControlDiminishingReturns *pHistory = nullptr);
 }

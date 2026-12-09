@@ -1,0 +1,61 @@
+# Arcane phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md): MM9's Elemental school takes the Arcane school. Peterk Olin,
+# Guberland's Elemental trainer (RUDE 170), teaches Expert Arcane Magic beside Fire, Air, Water and Earth
+# (generate_mm9_skill_trainers.py), and Hallvard's Tomes in Yorwick (RUDE 500) stocks the Master and Grandmaster Arcane
+# books with every other school's (generate_mm9_vendors.py, mm9_spellbooks.py: 10896-10899 beside 36 others).
+#   build/game/openyamm --headless-run-scenario tests/scenarios/arcane/mm9_arcane_trainer_and_books.yml \
+#       --scenario-no-color
+id: arcane.mm9_arcane_trainer_and_books
+title: "MM9: the Elemental trainer teaches Arcane Magic, Hallvard's Tomes sells the Arcane books"
+world: mm9
+mode: faithful
+tags: [arcane, mm9, trainers, vendor]
+steps:
+  - new_game_flow:
+      start_map: guberlandcity.blv
+      party:
+        gold: 20000
+        food: 3
+        members:
+          - name: Odo
+            class: ArchMage
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - advance_runtime: {seconds: 1}
+  - interact_actor: {actor_index: 26}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 170}}
+  - select_topic: {match_label: "We'd like to become Experts in Elemental Magic."}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "Expert Arcane Magic"}}
+  - select_topic: {match_label: "Expert Arcane Magic"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Odo: Become Expert in Arcane Magic for 2000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 4 Expert"}
+  - assert: {gold: 18000}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  # Hallvard's Tomes: 36 Master and Grandmaster books of the nine schools, now 40 with Arcane's four.
+  - load_map: {map: yorwick.blv}
+  - advance_runtime: {seconds: 1}
+  - interact_actor: {actor_index: 76}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Show us your books."}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Buy"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop shop", expect_contains: "stock of Hallvard's Tomes: 40 things"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  # Its Learn Skills, as every Elemental and every-school spellbook shop's, has Arcane Magic for a member without it.
+  - console: {line: "skill set ArcaneMagic 0", expect_contains: "Odo forgot Arcane Magic"}
+  - select_topic: {match_label: "Learn Skills"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "Learn Arcane Magic for 2000 gold"}}
+  - select_topic: {match_label: "Learn Arcane Magic for 2000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 1 Normal"}
+  - assert: {gold: 16000}

@@ -29,6 +29,10 @@ struct GameplayMonsterSpawnRequest
     // A place_mon.txt name (0: the monster's own).
     int32_t uniqueNameIndex = 0;
     bool hostile = true;
+    // Not hostile at all until provoked, whatever its row's hostility (evt.SummonMonstersById's peaceful; Kore's
+    // lineups). Without it a monster not made hostile keeps its row's hostility, as a placed one (an aggressive row
+    // attacks on sight).
+    bool peaceful = false;
     // The rules' numbers: health times this and the level raised by this (MAW); a boss rolls its affix.
     float healthMultiplier = 1.0f;
     int levelBonus = 0;

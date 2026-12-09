@@ -1,0 +1,9 @@
+A magical charge-up gathering in a hand: a deep humming tone rising in pitch, shimmering glassy energy crackling and swirling faster, building quickly to a bright peak and stopping. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

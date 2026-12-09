@@ -1,0 +1,38 @@
+# Mana Storm (142, ArcaneSpellRules.h): a cone of 60 degrees and 7 m (735) at Master, 90 degrees and 9 m
+# (945) at Grandmaster, along the party's view (east). Minotaur Battleleaders (radius 80) 520 ahead and 22
+# degrees off are hurt by the Master storm; one 40 degrees off and one 905 away (825 to its edge) only by
+# the Grandmaster storm; one behind the party by neither.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_mana_storm.yml --scenario-no-color
+id: arcane.standard_mana_storm
+title: "Arcane Standard: Mana Storm hurts the monsters in its cone, wider at Grandmaster"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # Ahead (last-4), 22 degrees off (last-3), 40 degrees off (last-2), far (last-1), behind (last).
+  - spawn_actor: {monster_id: 66, x: -9208, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 66, x: -9208, y: -11109, z: 160}
+  - spawn_actor: {monster_id: 66, x: -9208, y: -10883, z: 160}
+  - spawn_actor: {monster_id: 66, x: -8828, y: -11419, z: 160}
+  - spawn_actor: {monster_id: 66, x: -10248, y: -11319, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 142, skill: 10, mastery: 3}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 2, max: 2}}
+  - cast_spell: {member_index: 0, spell_id: 142, skill: 10, mastery: 4}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 4, max: 4}}

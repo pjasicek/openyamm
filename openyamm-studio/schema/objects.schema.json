@@ -773,12 +773,11 @@
             "x-unit": "map"
           },
           "turn": {
-            "description": "Instead of `travel`: the mover turns about a line from its start (as drawn) to its end, as the engine's rotating mover (a lever's arm thrown from up to down, a flap, a valve), its parts with it. `pivot` is a point of the line, [x, y] on the plan and a height measured as `bottom` is (from the floor at the mover's middle); `axis` the line's direction (x and y level, z upright); `degrees` the signed angle from start to end, 1 to 360 (positive turns +y toward +z about x, +z toward +x about y, +x toward +y about z). `speed` is then in degrees per second (default 90); it eases in and out. Every corner stays inside the room and under its ceiling all the way round, and nothing rides it (no `rides`, no switch `block` on it). Example, a lever arm 176 tall on a pivot 248 up, thrown over toward the south (and down): {id: mover:lever_arm, room: room:levers, at: [-2874, 2496], size: [32, 32], bottom: 248, height: 176, turn: {pivot: [-2874, 2496, 248], axis: x, degrees: 180}, speed: 180}.",
+            "description": "Instead of `travel`: the mover turns about a line from its start (as drawn) to its end, as the engine's rotating mover (a lever's arm thrown from up to down, a flap, a valve), its parts with it. `pivot` is a point of the line, [x, y] on the plan and a height measured as `bottom` is (from the floor at the mover's middle); `axis` the line's direction (x and y level, z upright); `degrees` the signed angle from start to end, 1 to 360 (positive turns +y toward +z about x, +z toward +x about y, +x toward +y about z). `speed` is then in degrees per second (default 90); it eases in and out. Every corner stays inside the room and under its ceiling all the way round, and nothing rides it (no `rides`, no switch `block` on it). Example, a lever arm 176 tall on a pivot 248 up, thrown over toward the south (and down): {id: mover:lever_arm, room: room:levers, at: [-2874, 2496], size: [32, 32], bottom: 248, height: 176, turn: {pivot: [-2874, 2496, 248], axis: x, degrees: 180}, speed: 180}. Kore W-6: with `spin` it keeps turning (an impeller, a drum, a sweep arm), all the way round, and needs no `degrees`; `bodies` says what its moving faces do to a body in their way.",
             "type": "object",
             "required": [
               "pivot",
-              "axis",
-              "degrees"
+              "axis"
             ],
             "properties": {
               "pivot": {
@@ -803,6 +802,45 @@
                 "minimum": -360,
                 "maximum": 360,
                 "x-unit": "deg"
+              },
+              "spin": {
+                "description": "Kore W-6: it keeps turning about the line (the scene mover's `spin`): `degrees_per_second` (not 0; negative turns the other way), `spin_up_seconds` and `spin_down_seconds` from stopped to full speed and back (1 when left out), `start_on` (false when left out). Scripts switch it with evt.SpinMover(<the mover's door number>, \"on\" | \"off\" | \"toggle\" | \"reverse\") (ids.lock.yml `doors`). Without `degrees` it has no swing of its own. Its corners must stay in the room and under the ceiling all the way round.",
+                "type": "object",
+                "x-flow": true,
+                "required": [
+                  "degrees_per_second"
+                ],
+                "properties": {
+                  "degrees_per_second": {
+                    "type": "number",
+                    "minimum": -7200,
+                    "maximum": 7200,
+                    "x-unit": "none"
+                  },
+                  "spin_up_seconds": {
+                    "type": "number",
+                    "minimum": 0,
+                    "x-unit": "seconds"
+                  },
+                  "spin_down_seconds": {
+                    "type": "number",
+                    "minimum": 0,
+                    "x-unit": "seconds"
+                  },
+                  "start_on": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "bodies": {
+                "description": "Kore W-6: what its moving faces do to a body (the party, a monster) in their way (the scene mover's `bodies`): ignore (the default: they pass through it), hold (it stops while a body is in the way), reverse (it turns back), push (it shoves the body along; D08's sweep, D12's drum). Movers deal no damage: a script does.",
+                "enum": [
+                  "ignore",
+                  "hold",
+                  "reverse",
+                  "push"
+                ]
               }
             },
             "additionalProperties": false
@@ -1962,6 +2000,10 @@
             "minimum": 0,
             "x-unit": "none"
           },
+          "refill": {
+            "description": "false: the chest keeps what the party left in it when the map refills (a seed canister that does not fill again; written as the item source's `refill: false`). Default true: a refill fills it again. Not with `random_levels` (such a chest is the game's own chest record, which always refills).",
+            "type": "boolean"
+          },
           "notes": {
             "$ref": "common.schema.json#/$defs/notes"
           }
@@ -2007,7 +2049,8 @@
               "random_levels",
               "gold",
               "items",
-              "trap_level"
+              "trap_level",
+              "refill"
             ]
           ]
         ]
@@ -2273,6 +2316,10 @@
             "description": "true: the monster starts invisible (the actor record's Invisible bit, as the Lincoln's droids): it is neither drawn nor acts until a wiring effect shows its group ({show_actors: <group>}; {hide_actors: <group>} hides it again). Needs `group`; the build warns when no event shows the group. Default false.",
             "type": "boolean"
           },
+          "dormant": {
+            "description": "true: the monster stands in view but rests (the scene's `dormant`): it neither moves nor fights until it is hurt or an event wakes its group (a `lua` effect calling evt.WakeGroup(<group>); evt.WakeActor for one), as the occupants of cells and stalls that come alive on a lever. Needs `group`. Not with `hidden` (a hidden monster waits unseen already). Default false.",
+            "type": "boolean"
+          },
           "npc": {
             "description": "An NPC of the world's npc table the monster is (the scene actor's npc_id): clicked while it is not hostile, it talks as that NPC, with the NPC's name, portrait and topics (XD-17's Lacey and Stumpy, Felix, Corak). Keep it peaceful and out of the count; `immobile` keeps a standing figure in its place. Default 0: no NPC.",
             "type": "integer",
@@ -2334,7 +2381,8 @@
               "group",
               "immobile",
               "leash",
-              "hidden"
+              "hidden",
+              "dormant"
             ]
           ],
           [
@@ -2940,6 +2988,14 @@
             "x-flow": true,
             "x-unit": "none",
             "x-geom": false
+          },
+          "follows": {
+            "description": "Kore W-7: a door or mover of this file whose travel lifts and lowers the surface (the scene's `mover_door_id`, as MM9's DrainWater volumes): the surface (`top`) moves up and down with the door's or mover's first vertex, so a swimmer's water rises and falls with it (a cistern filled and drained by a lever, `evt.SetDoorState`). Give the water's `top` where the surface stands with the door at rest. Only height follows; the outline stays.",
+            "$ref": "common.schema.json#/$defs/id",
+            "x-id-kinds": [
+              "door",
+              "mover"
+            ]
           },
           "fog": {
             "description": "The view's fog while the eye is under this water (the scene's water-volume `fog`, devdocs/INDOOR_FOG.md: a colour and near and far distances, `sky`), checked by the game's parser. Without it the map's own fog.",

@@ -674,18 +674,15 @@ TEST_CASE("MAW dragon rules follow the portrait's race (A6.1, A6.3)")
     CHECK(mawCombatRows(rules, humanDragon, items, {13, 0, 0}).meleeMinimumDamage
         != dragonRows.meleeMinimumDamage);
 
-    // A dragon's bite has no Unarmed speed bonus and slows by 1.5 % per point of Fangs; its breath starts from 100
-    // and slows by Dragon Ability the same way.
+    // A dragon's bite has no Unarmed speed bonus and its breath starts from 100; neither slows with Fangs or Dragon
+    // Ability (MAW's 1.5 % per point; user, 2026-12-08).
     Character bareKnight = member("Daria", "Knight", 20);
     const int bare = mawCharacterAttackDelay(rules, bareKnight, items, CharacterAttackMode::Melee, 0).delay;
-    CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::Melee, 0).delay,
-        int(std::round(bare * 1.3)));
+    CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::Melee, 0).delay, bare);
     CHECK(mawCharacterAttackDelay(rules, humanDragon, items, CharacterAttackMode::Melee, 0).delay < bare);
-    CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::DragonBreath, 0).delay,
-        int(std::round(bare * 1.3)));
+    CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::DragonBreath, 0).delay, bare);
     // The Shoot tooltip and Ranged Power ask for a bow's delay; a dragon's ranged delay is its breath's.
-    CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::Bow, 0).delay,
-        int(std::round(bare * 1.3)));
+    CHECK_EQ(mawCharacterAttackDelay(rules, dragon, items, CharacterAttackMode::Bow, 0).delay, bare);
 
     // Scales never dodge, Grandmaster Dodging or not.
     std::mt19937 rng(5);

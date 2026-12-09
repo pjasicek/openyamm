@@ -11,6 +11,7 @@
 #include "game/ui/GameplayMapEntrances.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/GameplayTouchControl.h"
+#include "game/gameplay/QuestHandInMarkers.h"
 #include "game/gameplay/VoiceLineQueue.h"
 #include "game/ui/GameplayOverlayAdapters.h"
 #include "game/ui/GameplayOverlayTypes.h"
@@ -455,6 +456,10 @@ public:
     // How far a tab under the minimap moves from its layout place (OutdoorFollowerToggle, Mm9FormationButton,
     // CombatLogToggle): the shown ones line up from the right edge without gaps; none for any other element.
     std::optional<float> minimapTabShift(const std::string &layoutId, int screenWidth, int screenHeight) const;
+    // Where the status cluster round the minimap (game/ui/MinimapClusterLayout.h) puts a top bar element or the clock
+    // plate, and off a solo run a buff panel or a movement indicator; none for any other element.
+    std::optional<ResolvedHudLayoutElement> minimapClusterRect(const std::string &layoutId, int screenWidth,
+        int screenHeight) const;
     std::optional<size_t> resolvePartyPortraitIndexAtPoint(int width, int height, float x, float y) const;
     // The MM9 hireling rail's slot (Mm9Hireling1-3 in gameplay.yml) of the hireling at its index in
     // Party::hirelings(); none past the hirelings or on the screens over the HUD (inventory, dialogues...).
@@ -538,6 +543,8 @@ public:
     // The map entrances the party knows on the current outdoor map (gameplayKnownMapEntrances); none indoors or where
     // the world marks none.
     std::vector<GameplayKnownMapEntrance> knownMapEntrances() const;
+    // The current map's house doors with a quest hand-in marker (GameSession::questMarkerDoors).
+    const std::vector<QuestMarkerDoor> &questMarkerDoors() const;
     bool ensureTownPortalDestinationsLoaded();
     bool ensureDimensionDoorDestinationsLoaded();
     const std::string &townPortalBackgroundTextureName() const;

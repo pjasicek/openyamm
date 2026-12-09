@@ -6,10 +6,11 @@
 # ctx.shared['items']); ids never move once used. The built maps' provisional ids 12001-12299 stay where they are.
 #
 # Ranges: 12000-12299 the maps' own items (in each built map's block), 12300-12499 story and side-quest items,
-# 12500-12599 artifacts and relics (12540-12549 the gemsmith gear), 12600-12699 the armour ladder, 12901-12999 the
-# spellbooks. The world adds no equipment bases (the user, 2026-11-20, DECISIONS U-1) except the contributed armour
-# ladder (`armour`, U-20, 2026-12-01): Xeen-only armour, helms and boots with art of their own, rolled and sold in
-# Xeen beside the MM6-MM8 engine items.
+# 12500-12599 artifacts and relics (12540-12549 the gemsmith gear), 12600-12699 the armour ladder, 12700-12799 the
+# accessories, 12800-12899 the second delivery's artifacts and relics, 12901-12999 the spellbooks. The world adds no
+# equipment bases (the user, 2026-11-20, DECISIONS U-1) except the contributed armour ladder (`armour`, U-20,
+# 2026-12-01) and the second delivery (`accessories` and artifacts 12800-12813, U-21): Xeen-only items with art of
+# their own, rolled and sold in Xeen beside the MM6-MM8 engine items.
 #
 # Fields: id, key (the map), name, like, icon (quest items and books only: the icon file; default the like-item's),
 # value, notes (the description), readable (`a3`: a readable letter, note or book whose text A3 writes, gen_quests
@@ -22,7 +23,10 @@
 # that has doll files; gen_items copies that picture's doll offsets.
 # `armour` rows: id, name, like (engine item of the same slot, skill and AC), damage / bonus (Mod1 / Mod2), value,
 # tier (normalized tier), weights (random_items, treasure levels 1-6), notes; flags World:xeen (`shop: false` adds
-# NoShop). Icon xeen_item_<id> and doll offsets come from tools/xeen/armour_art.py.
+# NoShop). Icon xeen_item_<id> and doll offsets come from tools/xeen/armour_art.py. `accessories` rows (U-21, D-246):
+# the same fields for gauntlets, shields, cloaks, belts, rings, amulets, Wakazashi (Sword) and Nunchakas (Mace); a held
+# item's Equip X/Y is its like-item's grip scaled to the new picture unless the row gives `grip: [x, y]`. Artifacts
+# 12800-12899 (D-247) wear the contributor's art the same way instead of an engine item's skin.
 # `books` are readable items sold in shops (A4 stocks them): Readable|NoRandom|World:xeen. `crafted` are named items an
 # NPC makes on demand (the Q-D7 gemsmiths): NoRandom|NoShop|World:xeen, `tier` their normalized tier.
 schema: xeen.items.v1
@@ -320,6 +324,64 @@ artifacts:
   megadragon_hoard_blade: {id: 12530, name: Wyrmfang, like: 1333, rarity: Artifact, damage: 4d8, bonus: 12, value: 40000,
                            effects: {might: 25, fire_resistance: 20},
                            notes: "A wavy two-handed sword, the finest piece of the Megadragon's hoard. Its red stone is warm to the touch. (Effects: +25 Might, +20 Fire resistance)"}
+  # The second delivery's artifacts and relics (DECISIONS U-21, D-247): the contributor's art and numbers;
+  # where each comes from: D247_DECISION.md Q5.
+  solaris:
+    {id: 12800, name: Solaris, like: 151, rarity: Artifact, value: 20000,
+     effects: {personality: 20, max_sp: 30, body_resistance: 30, effect_flags: "HalfLearnedSkillLightMagic|DiseaseImmunity"},
+     notes: "Dragon Pharaoh's Medallion. Bearing the ancient symbol of the Dragon Pharaoh, this magnificent medallion represents the harmony of Xeen's two worlds. Its golden surface is adorned with intricate inscriptions whose origins predate the kingdoms of both sides. The radiant enchantment contained within strengthens the forces of light and protects its bearer against disease and corruption. Some scholars believe its power originates from something far older than magic itself. (Effects: +20 Personality, +30 spell points, Light Magic x1.5, +30 Body resistance, immunity to disease)"}
+  equinox:
+    {id: 12801, name: Equinox, like: 1706, rarity: Artifact, value: 20000,
+     effects: {endurance: 20, max_health: 25, fire_resistance: 20, air_resistance: 20, water_resistance: 20, earth_resistance: 20},
+     notes: "Crafted in honor of the eternal cycle of Xeen's four seasons, this remarkable belt bears four gemstones, each representing a different season of the year. The intricate golden buckle symbolizes the delicate balance between growth, warmth, decay, and renewal. Its enchantments strengthen the wearer's vitality and provide protection against the destructive forces of nature. Unfortunately, even the combined power of all four seasons cannot make the weather any more agreeable. (Effects: +20 Endurance, +25 hit points, +20 Fire, Air, Water and Earth resistance)"}
+  glamour:
+    {id: 12802, name: Glamour, like: 1711, rarity: Artifact, damage: 1, bonus: 11, value: 20000,
+     effects: {luck: 30, mind_resistance: 30, skill_bonuses: "Perception:5", effect_flags: "ParalysisImmunity"},
+     notes: "Danulf's Faery Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faery prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"}
+  hexweave:
+    {id: 12803, name: Hexweave, like: 1711, rarity: Relic, damage: 1, bonus: 14, value: 30000,
+     effects: {intellect: 30, max_sp: 35, endurance: -25, body_resistance: -30, effect_flags: "HalfLearnedSkillMindMagic"},
+     notes: "Morgana's Enchanted Cloak. Once worn by Morgana of Sandcaster, this sinister cloak was woven with enchantments designed to influence the minds of others. Its intricate silver patterns seem to rearrange themselves whenever the wearer is distracted. Although the garment greatly enhances mental powers and magical reserves, its enchantments gradually weaken the physical constitution of its bearer. Morgana apparently considered the ability to manipulate others far more useful than the ability to survive their objections. (Effects: +30 Intellect, +35 spell points, Mind Magic x1.5, -25 Endurance, -30 Body resistance)"}
+  kensei:
+    {id: 12804, name: Kensei, like: 1715, rarity: Artifact, damage: 1, bonus: 11, value: 20000,
+     effects: {accuracy: 20, skill_bonuses: "Unarmed:8|Dodging:5"},
+     notes: "Kai Wu's Gauntlets. Once belonging to Kai Wu, these magnificent gauntlets embody the ancient martial traditions of his monastery. Their carefully balanced construction allows the wearer to deliver powerful strikes without sacrificing speed or agility. Generations of martial artists have sought to master the techniques for which these gauntlets were originally fashioned. A closed fist and an open mind are recommended, preferably not the other way around. (Effects: +20 Accuracy, +8 Unarmed, +5 Dodging)"}
+  monolith:
+    {id: 12805, name: Monolith, like: 1715, rarity: Relic, damage: 1, bonus: 17, value: 30000,
+     effects: {might: 40, endurance: 20, speed: -25, accuracy: -15, earth_resistance: 40},
+     notes: "Gauntlets of the Earth Sleeper. Infused with the primordial strength of the Elemental Plane of Earth, these enormous gauntlets are believed to contain fragments of the Earth Sleeper's essence. Their stone plates grant the wearer tremendous physical strength and an almost unnatural resistance to earthly forces. However, the immense weight of the enchanted stone greatly diminishes both speed and precision. Crushing solid rock is remarkably easy, but picking up a single gold coin requires considerably more effort. (Effects: +40 Might, +20 Endurance, +40 Earth resistance, -25 Speed, -15 Accuracy)"}
+  sentinel:
+    {id: 12806, name: Sentinel, like: 1684, grip: [55, 58], rarity: Artifact, damage: 4, bonus: 20, value: 20000,
+     effects: {endurance: 30, body_resistance: 20, skill_bonuses: "Shield:5", effect_flags: "FearImmunity"},
+     notes: "Newcastle's Last Shield. One of the few surviving treasures of old Newcastle, this magnificent shield once belonged to a warrior sworn to defend its inhabitants. Its battered surface bears the scars of countless battles, yet the enchantments woven into its metal remain remarkably powerful. Those who carry it are granted extraordinary resilience and courage in the face of overwhelming odds. Its former bearer may have fallen, but the shield itself has never surrendered. (Effects: +30 Endurance, +5 Shield, +20 Body resistance, immunity to fear)"}
+  overlord:
+    {id: 12807, name: Overlord, like: 1684, grip: [57, 55], rarity: Relic, damage: 4, bonus: 26, value: 30000,
+     effects: {personality: -25, fire_resistance: 50, air_resistance: 50, earth_resistance: 30, mind_resistance: -40, spirit_resistance: -40, effect_flags: "HalfMissileDamage"},
+     notes: "Sheltem's Guardian Shield. Constructed from materials unknown to even the finest smiths of Xeen, this mysterious device is believed to have once belonged to the Guardian Sheltem. Its intricate mechanisms generate a powerful defensive field capable of deflecting projectiles and absorbing vast quantities of elemental energy. Unfortunately, prolonged exposure to its energies leaves the wearer increasingly vulnerable to mental and spiritual influences. Its creator apparently considered emotions a design flaw. (Effects: +50 Fire and Air resistance, +30 Earth resistance, half damage from missiles, -40 Mind and Spirit resistance, -25 Personality)"}
+  harmony:
+    {id: 12808, name: Harmony, like: 69, grip: [10, 44], rarity: Artifact, damage: "2d3", bonus: 16, value: 20000,
+     effects: {speed: 20, accuracy: 20},
+     notes: "Crafted by the martial arts masters of Kai Wu's monastery, these magnificent nunchakas embody the perfect balance between strength and discipline. Their opalescent handles are encased in intricately engraved gold, bearing ancient symbols of harmony and celestial order. Despite their elaborate construction, the weapons are remarkably light and exquisitely balanced, allowing a skilled warrior to strike with extraordinary speed and precision. Achieving inner peace is entirely optional, though maintaining a safe distance from their wielder is strongly recommended. (Effects: +20 Speed, +20 Accuracy)"}
+  whisper:
+    {id: 12809, name: Whisper, like: 19, grip: [15, 104], rarity: Relic, damage: "2d4", bonus: 16, value: 30000,
+     effects: {speed: 50, accuracy: 30, endurance: -30, personality: -20, recovery_reduction_ticks: 20},
+     notes: "Once carried by a forgotten master of the Ninja Clan, this remarkable blade was forged to strike without warning. Its dark surface absorbs nearly every trace of light, while its unnatural balance allows the wielder to attack with extraordinary speed. However, the enchantment gradually exhausts the body and encourages an increasingly solitary existence. Its victims rarely heard it coming, and its owners rarely slept peacefully. (Effects: +50 Speed, +30 Accuracy, swift strikes, -30 Endurance, -20 Personality)"}
+  malice:
+    {id: 12810, name: Malice, like: 19, grip: [11, 104], rarity: Relic, damage: "2d4", bonus: 12, value: 30000,
+     effects: {personality: -30, max_sp: 35, body_resistance: -30, weapon_damage: 12, effect_flags: "HalfLearnedSkillDarkMagic|PoisonWeaponDamage"},
+     notes: "Darzog fashioned this sinister blade as an instrument for his experiments in forbidden magic. Strange crystals embedded within its metal amplify the destructive energies of darkness, while feeding upon the vitality of its bearer. Prolonged possession of the weapon is said to diminish both physical resilience and one's capacity for pleasant conversation. Considering its former master, neither effect should come as much of a surprise. (Effects: +12 Body damage, +35 spell points, Dark Magic x1.5, -30 Personality, -30 Body resistance)"}
+  aether:
+    {id: 12811, name: Aether, like: 1726, rarity: Artifact, value: 20000,
+     effects: {intellect: 20, max_sp: 30, skill_bonuses: "Meditation:5", effect_flags: "HalfLearnedSkillWaterMagic"},
+     notes: "Ellinger's Arcane Ring. One of Ellinger's many experiments in the manipulation of magical energy, this ring was fashioned during his studies of the mysterious Energy Disks. Its carefully arranged metallic bands channel magical energy through a brilliant violet crystal. The resulting enchantment strengthens the wearer's magical reserves and mastery of water. Unlike several of Ellinger's earlier creations, this one remains in the same dimension as its wearer. (Effects: +20 Intellect, +30 spell points, Water Magic x1.5, +5 Meditation)"}
+  panacea:
+    {id: 12812, name: Panacea, like: 1726, rarity: Artifact, value: 20000,
+     effects: {personality: 15, skill_bonuses: "Alchemy:10", effect_flags: "HalfLearnedSkillBodyMagic|PoisonImmunity"},
+     notes: "Zelda's Herbalist Ring. Fashioned by Zelda, the renowned herbalist of Castleview, this ring embodies generations of knowledge concerning the medicinal properties of Xeen's flora. Its golden vines surround an emerald of remarkable purity, enchanted to enhance the restorative arts. Even the most inexperienced alchemist will find that ordinary herbs yield surprisingly effective remedies while wearing it. Unfortunately, the ring does nothing to improve the taste of the resulting potions. (Effects: +15 Personality, +10 Alchemy, Body Magic x1.5, immunity to poison)"}
+  marrow:
+    {id: 12813, name: Marrow, like: 1726, rarity: Relic, value: 30000,
+     effects: {intellect: 40, endurance: -30, max_sp: 50, health_regen_per_second: -1.0, spell_regen_per_second: 1.0, effect_flags: "HalfLearnedSkillDarkMagic"},
+     notes: "Sandro's Necromantic Ring. Sandro wore this ring during his studies of the curious relationship between life and death. The bone from which it was carved seems to warm as the wearer's magical reserves are restored. The source of that energy is the vitality of the wearer, which the ring consumes without hesitation. Its former master had long since stopped considering this a disadvantage. (Effects: +40 Intellect, +50 spell points, Dark Magic x1.5, regenerates spell points, -30 Endurance, drains hit points)"}
 
 sets:
   elder: {name: Elder weapons, pieces: 6, effects: {all_resistances: 10}}
@@ -429,3 +491,189 @@ armour:
   frostbound_boots:
     {id: 12629, name: "Frostbound Boots", like: 918, damage: 1, bonus: 4, value: 175, tier: 3, weights: [0, 2, 3, 2, 1, 0],
      notes: "These heavy boots combine iron chainmail, reinforced leather, and thick animal fur to protect against the frozen wilderness surrounding Winterkill. Their sturdy soles provide excellent footing on snow and ice, though they do little to help an adventurer outrun whatever made those enormous footprints."}
+  # Set 11
+  nightwatch_chainmail:
+    {id: 12630, name: "Nightwatch Chainmail", like: 1675, damage: 6, bonus: 14, value: 1000, tier: 4, weights: [0, 0, 5, 11, 5, 0],
+     notes: "This battered silver chainmail once belonged to a band of crusaders who swore to rid Nightshadow of its vampire infestation. Though their crusade ended in failure, their silver-plated armor remains a grim reminder of their courage, and their unfortunate lack of wooden stakes."}
+  nightwatch_hat:
+    {id: 12631, name: "Nightwatch Hat", like: 1692, damage: 1, bonus: 4, value: 210, tier: 3, weights: [0, 2, 3, 2, 0, 0],
+     notes: "Worn by the vampire hunters of Nightshadow, this broad-brimmed hat was designed to conceal its wearer's identity during dangerous nighttime patrols. Unfortunately, the hunters soon discovered that vampires rarely had trouble identifying their enemies, especially those wearing matching uniforms."}
+  nightwatch_boots:
+    {id: 12632, name: "Nightwatch Boots", like: 918, damage: 1, bonus: 4, value: 175, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "These sturdy, silver-reinforced boots once carried the crusaders of Nightshadow through countless midnight hunts and desperate battles against the undead. Their worn soles and bloodstained bindings suggest that their owners did a great deal of running, not all of it toward the enemy."}
+  # Set 12
+  amberbark_leather_armor:
+    {id: 12633, name: "Amberbark Leather Armor", like: 872, damage: 3, bonus: 21, value: 1150, tier: 6, weights: [0, 0, 0, 0, 9, 13],
+     notes: "Crafted from the hides of forest beasts and reinforced with ancient amber, this armor was once worn by the wardens of the Aging Forest. Some pieces still contain insects trapped thousands of years ago. Remarkably, the insects are in better condition than most of the wardens."}
+  amberbark_helmet:
+    {id: 12634, name: "Amberbark Helmet", like: 110, damage: 1, bonus: 5, value: 260, tier: 3, weights: [0, 2, 3, 2, 0, 0],
+     notes: "Adorned with twisted branches and golden amber, this helmet was traditionally worn by the wardens who patrolled the ancient paths of the Aging Forest. Its imposing antlers were meant to frighten away intruders, though they proved considerably more effective at getting tangled in low-hanging branches."}
+  amberbark_boots:
+    {id: 12635, name: "Amberbark Boots", like: 1718, damage: 1, bonus: 5, value: 250, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "These sturdy leather boots are reinforced with ancient amber and entwined with vines gathered from the Aging Forest. The wardens believed the forest itself would guide their footsteps, although this did little to explain why so many of them were eventually found wandering in circles."}
+  # Set 13
+  darkstone_sentinel_chainmail:
+    {id: 12636, name: "Darkstone Sentinel Chainmail", like: 92, damage: 6, bonus: 24, value: 1500, tier: 5, weights: [0, 0, 0, 5, 11, 5],
+     notes: "Forged from refined ebony and reinforced with dark crystalline plates, this formidable chainmail was once worn by the sentinels guarding Darkstone Tower. Its glowing runes were said to ward off intruders, although the guards eventually discovered that a locked door was considerably cheaper."}
+  darkstone_sentinel_helmet:
+    {id: 12637, name: "Darkstone Sentinel Helmet", like: 893, damage: 1, bonus: 6, value: 460, tier: 3, weights: [0, 2, 3, 2, 0, 0],
+     notes: "This imposing helmet once concealed the faces of the silent guardians stationed within Darkstone Tower. Its enchanted visor glows with an eerie violet light, making it particularly useful for intimidating trespassers and particularly useless for remaining unseen."}
+  darkstone_sentinel_boots:
+    {id: 12638, name: "Darkstone Sentinel Boots", like: 919, damage: 1, bonus: 6, value: 400, tier: 4, weights: [0, 0, 1, 2, 3, 0],
+     notes: "Reinforced with ebony plates and engraved with ancient runes, these heavy boots were designed for the endless patrols of Darkstone Tower's guardians. Legend claims their enchantments allowed the sentinels to march tirelessly for days, though no one has explained why the tower needed quite so many stairs."}
+  # Set 14
+  veterans_plate:
+    {id: 12639, name: "Veteran's Plate", like: 1679, damage: 18, bonus: 16, value: 1800, tier: 5, weights: [0, 0, 1, 4, 13, 6],
+     notes: "Forged from thick steel plates and reinforced with chainmail, this battle-worn armor was once issued to seasoned soldiers in the service of Castle Burlock. The numerous dents in its steel plates are a testament to its former owner's military experience, or perhaps his inability to use a shield."}
+  veterans_helmet:
+    {id: 12640, name: "Veteran's Helmet", like: 893, damage: 1, bonus: 6, value: 460, tier: 3, weights: [0, 2, 3, 2, 0, 0],
+     notes: "This heavy steel helmet offers excellent protection against sword blows and flying arrows, making it a reliable choice among veteran soldiers. Its numerous breathing holes allow just enough air to keep its wearer conscious, though seeing where the enemy is remains something of a luxury."}
+  veterans_boots:
+    {id: 12641, name: "Veteran's Boots", like: 919, damage: 1, bonus: 6, value: 400, tier: 4, weights: [0, 0, 1, 2, 3, 0],
+     notes: "These sturdy steel-plated boots have endured years of military campaigns, muddy roads, and countless hours of marching. Veteran soldiers insist that they become more comfortable with age, though it remains unclear whether they are referring to the boots or their increasingly numb feet."}
+  # Set 15
+  prismatic_quartzmail:
+    {id: 12642, name: "Prismatic Quartzmail", like: 93, damage: 6, bonus: 32, value: 1900, tier: 6, weights: [0, 0, 0, 0, 4, 12],
+     notes: "Crafted by the master enchanters of the Tower of High Magic, this magnificent chainmail is reinforced with carefully faceted quartz plates that scatter light into a thousand colors. Its construction requires considerable knowledge of both magic and metallurgy, as well as a complete disregard for the cost of materials."}
+  prismatic_helmet:
+    {id: 12643, name: "Prismatic Helmet", like: 111, damage: 1, bonus: 7, value: 510, tier: 4, weights: [0, 0, 2, 3, 2, 0],
+     notes: "Adorned with crimson and ivory plumes, this elaborate helmet combines enchanted quartz with intricate gilded metalwork. Its crystalline surfaces are said to represent the mastery of light and magic, although the magnificent feathers seem to serve no purpose beyond making its wearer look important."}
+  prismatic_boots:
+    {id: 12644, name: "Prismatic Boots", like: 134, damage: 1, bonus: 7, value: 450, tier: 4, weights: [0, 0, 1, 2, 3, 0],
+     notes: "These finely crafted boots are reinforced with polished prismatic quartz, shaped and hardened through the arcane arts practiced at the Tower of High Magic. They offer exceptional protection for their weight, though their dazzling appearance makes stepping unnoticed into a room an achievement worthy of a master illusionist."}
+
+accessories:
+  # The second delivery (DECISIONS U-21; prices, like-items, tiers, weights D-246). Art: tools/xeen/armour_art.py.
+  # Armour pieces: AC = damage (Mod1, the slot's engine base) + bonus (Mod2); weapons: dice + bonus.
+  # Gauntlets
+  leatherbound_gloves:
+    {id: 12700, name: "Leatherbound Gloves", like: 1712, damage: 1, bonus: 2, value: 100, tier: 3, weights: [2, 6, 6, 4, 2, 0],
+     notes: "Made from thick brown leather and reinforced with additional padding around the knuckles, these humble gloves are commonly worn by travelers and novice adventurers. They offer modest protection against rough surfaces, splinters, and the occasional unfortunate handshake."}
+  bronze_gauntlets:
+    {id: 12701, name: "Bronze Gauntlets", like: 1713, damage: 1, bonus: 5, value: 250, tier: 3, weights: [2, 6, 6, 4, 2, 0],
+     notes: "Constructed from overlapping bronze plates and fitted with articulated fingers, these sturdy gauntlets provide dependable protection without greatly restricting movement. Their former owners probably found them more useful in battle than when attempting to pick up a single gold coin."}
+  coralweave_gauntlets:
+    {id: 12702, name: "Coralweave Gauntlets", like: 129, damage: 1, bonus: 7, value: 450, tier: 4, weights: [0, 3, 5, 7, 5, 0],
+     notes: "Fashioned from tough leather and reinforced with branching coral formations, these unusual gauntlets are decorated with braided cords and polished pearls. Their distinctive construction offers surprisingly good protection, although their tendency to catch on clothing makes getting dressed something of an adventure."}
+  runic_gauntlets:
+    {id: 12703, name: "Runic Gauntlets", like: 915, damage: 1, bonus: 9, value: 650, tier: 5, weights: [0, 0, 2, 4, 6, 7],
+     notes: "Crafted from finely worked metal and adorned with glowing violet runes, these elaborate gauntlets reflect the skill of Xeen's accomplished enchanters. Scholars have devoted considerable effort to deciphering their inscriptions, while most warriors are content simply knowing which hand goes into which gauntlet."}
+  obsidian_gauntlets:
+    {id: 12704, name: "Obsidian Gauntlets", like: 1715, damage: 1, bonus: 11, value: 750, tier: 5, weights: [0, 0, 2, 4, 6, 7],
+     notes: "Fashioned from dark volcanic glass, these formidable gauntlets feature glowing fissures and fiery gemstones that resemble embers from the depths of Mount Firestone. Despite their unsettling appearance, they remain remarkably comfortable to wear, though innkeepers tend to discourage their owners from handling wooden furniture."}
+  # Small shields
+  travelers_buckler:
+    {id: 12710, name: "Traveler's Buckler", like: 886, damage: 2, bonus: 1, value: 50, tier: 2, weights: [6, 6, 3, 0, 0, 0],
+     notes: "Made from sturdy wood and reinforced with a simple iron rim, this lightweight shield is a common possession among inexperienced adventurers and wandering merchants. It offers modest protection against common dangers, provided its owner remembers which arm to raise."}
+  sandstrider_shield:
+    {id: 12711, name: "Sandstrider Shield", like: 1687, damage: 2, bonus: 3, value: 150, tier: 2, weights: [6, 6, 3, 0, 0, 0],
+     notes: "Crafted by the inhabitants of the desert surrounding the Great Sphinx, this compact shield combines hardened leather with metal reinforcements and sun-inspired decorations. Its lightweight construction makes it ideal for long journeys across the dunes, where carrying anything heavier than necessary is generally considered a form of madness."}
+  fairywood_guard:
+    {id: 12712, name: "Fairywood Guard", like: 887, damage: 2, bonus: 4, value: 200, tier: 2, weights: [6, 6, 3, 0, 0, 0],
+     notes: "Carved from the resilient wood of the Fairy Forest, this elegant shield is decorated with intricate woodland patterns and delicate natural ornaments. The fairies are said to bless those who carry such shields, although their idea of a blessing occasionally differs from that of the recipient."}
+  skyhunter_buckler:
+    {id: 12713, name: "Skyhunter Buckler", like: 1688, grip: [26, 30], damage: 2, bonus: 6, value: 300, tier: 3, weights: [0, 1, 4, 2, 0, 0],
+     notes: "Designed for hunters and warriors who venture into the cloud realms above Xeen, this lightweight buckler offers excellent protection without restricting movement. Its compact design is particularly useful when fighting flying creatures, though it offers little consolation to those who forget to cast Levitate."}
+  obsidian_disc:
+    {id: 12714, name: "Obsidian Disc", like: 106, damage: 2, bonus: 8, value: 400, tier: 3, weights: [0, 1, 4, 2, 0, 0],
+     notes: "Shaped from polished volcanic glass and reinforced with a sturdy metal framework, this dark circular shield is prized for its remarkable hardness and distinctive appearance. Its reflective surface is particularly popular among vain warriors, who can admire themselves while waiting for their enemies to strike."}
+  # Large shields
+  watchmans_shield:
+    {id: 12720, name: "Watchman's Shield", like: 1681, damage: 4, bonus: 2, value: 200, tier: 2, weights: [4, 5, 3, 0, 0, 0],
+     notes: "Constructed from sturdy wooden planks and reinforced with a broad iron rim and central boss, this shield is standard equipment among town guards throughout Xeen. Its simple design has remained largely unchanged over the years, much like the wages of those who carry it."}
+  river_ward_shield:
+    {id: 12721, name: "River Ward Shield", like: 100, grip: [57, 58], damage: 4, bonus: 4, value: 300, tier: 2, weights: [4, 5, 3, 0, 0, 0],
+     notes: "Decorated with flowing blue waters and golden reeds, this finely crafted wooden shield is traditionally carried by the guards of Rivercity. Its protective metal framework makes it a reliable companion in battle, while its wooden construction has occasionally proven useful when a guard finds himself unexpectedly in the river."}
+  dwarven_bastion:
+    {id: 12722, name: "Dwarven Bastion", like: 1683, grip: [43, 66], damage: 4, bonus: 6, value: 400, tier: 3, weights: [0, 0, 4, 2, 0, 0],
+     notes: "Fashioned from thick metal plates and reinforced with an elaborate bronze framework, this massive shield bears the traditional dwarven symbols of mountains, hammers, and an anvil. Dwarven smiths insist that a shield should be as immovable as a mountain, a philosophy that becomes painfully apparent when attempting to carry one."}
+  kalindran_tower_shield:
+    {id: 12723, name: "Kalindran Tower Shield", like: 101, damage: 4, bonus: 8, value: 500, tier: 3, weights: [0, 0, 4, 2, 0, 0],
+     notes: "Bearing a magnificent golden sun upon a field of crimson and blue, this imposing tower shield was commissioned for the royal guards of Queen Kalindra. Its elaborate decorations reflect the dignity of the royal court, while its considerable size allows less courageous soldiers to preserve their dignity by hiding behind it."}
+  dragonguard_aegis:
+    {id: 12724, name: "Dragonguard Aegis", like: 1684, grip: [47, 52], damage: 4, bonus: 10, value: 550, tier: 4, weights: [0, 0, 4, 4, 4, 1],
+     notes: "Crafted from dark metal and overlapping crimson dragon scales, this extraordinary shield is adorned with the fearsome likeness of a dragon whose eyes glow like burning embers. Collecting the materials required to construct such a shield is considered considerably more dangerous than most of the battles in which it will subsequently be used."}
+  # Cloaks
+  wayfarers_cape:
+    {id: 12730, name: "Wayfarer's Cape", like: 122, damage: 1, bonus: 0, value: 50, tier: 3, weights: [2, 5, 8, 5, 3, 0],
+     notes: "Made from coarse brown cloth and fastened with a simple metal clasp, this weathered cape is a common possession among wandering adventurers. Its crude patches suggest that its previous owner was either particularly fond of it or unable to afford a replacement."}
+  sandstriders_wrap:
+    {id: 12731, name: "Sandstrider's Wrap", like: 123, damage: 1, bonus: 2, value: 150, tier: 3, weights: [2, 5, 8, 5, 3, 0],
+     notes: "Decorated with traditional desert patterns and fastened with a bronze sun-shaped clasp, this lightweight wrap is commonly worn by travelers crossing the Desert of the Sphinx. Its loose folds provide welcome shelter from the scorching sun, though they seem remarkably efficient at collecting sand."}
+  ferrymans_cape:
+    {id: 12732, name: "Ferryman's Cape", like: 124, damage: 1, bonus: 4, value: 350, tier: 4, weights: [0, 2, 5, 10, 5, 0],
+     notes: "This deep green cape is made from water-resistant fabric and decorated with wave patterns and a bronze clasp depicting a small ferry. Popular among the riverfolk of Rivercity, it keeps its wearer reasonably dry, provided they remain on the correct side of the boat."}
+  fairywood_veil:
+    {id: 12733, name: "Fairywood Veil", like: 1710, damage: 1, bonus: 6, value: 500, tier: 5, weights: [0, 0, 2, 4, 6, 7],
+     notes: "Woven from fine violet fabric and adorned with delicate floral embroidery and shimmering crystals, this elegant cloak reflects the enchanting beauty of the Fairy Forest. Some believe its intricate patterns were inspired by the fairies themselves, though no fairy has ever offered a particularly consistent account of its creation."}
+  frostbound_mantle:
+    {id: 12734, name: "Frostbound Mantle", like: 910, damage: 1, bonus: 7, value: 600, tier: 5, weights: [0, 0, 2, 4, 6, 7],
+     notes: "Crafted from thick blue fabric and embellished with silver embroidery depicting a leaping stag, this magnificent mantle is a fine example of Winterkill's textile craftsmanship. Its distinctive sapphire-blue clasp and elegant decorations make it equally suitable for a winter expedition or an evening spent explaining why one would rather remain at the tavern."}
+  ashen_mantle:
+    {id: 12735, name: "Ashen Mantle", like: 1711, damage: 1, bonus: 8, value: 750, tier: 5, weights: [0, 0, 2, 4, 6, 7],
+     notes: "This charcoal-colored mantle features intricate bronze embroidery and a clasp set with a fiery orange gemstone. Its scorched edges bear witness to the dangers of the Red River Basin, although the fact that the cloak survived does not necessarily mean its previous owner did."}
+  # Belts
+  wanderers_belt:
+    {id: 12740, name: "Wanderer's Belt", like: 117, value: 40, tier: 3, weights: [0, 4, 4, 3, 2, 0],
+     notes: "Fashioned from sturdy leather and fitted with a simple iron buckle, this belt is a common accessory among travelers throughout Xeen. It performs its intended function admirably, a quality not always found in more expensive adventuring equipment."}
+  scouts_belt:
+    {id: 12741, name: "Scout's Belt", like: 1703, value: 100, tier: 3, weights: [0, 4, 4, 3, 2, 0],
+     notes: "Decorated with engraved star motifs and equipped with a small leather pouch, this belt is favored by scouts and wilderness explorers. The pouch is particularly useful for carrying maps, spare coins, and directions that its owner will inevitably ignore."}
+  ironbound_girdle:
+    {id: 12742, name: "Ironbound Girdle", like: 1704, value: 250, tier: 4, weights: [0, 0, 3, 4, 3, 0],
+     notes: "Reinforced with riveted iron plates and adorned with a stern, bearded face upon its buckle, this heavy belt reflects the practical craftsmanship of dwarven smiths. Its imposing decoration is said to intimidate enemies, although it appears to spend most of its time staring disapprovingly at the ground."}
+  runekeepers_sash:
+    {id: 12743, name: "Runekeeper's Sash", like: 1706, value: 600, tier: 5, weights: [0, 0, 2, 3, 5, 6],
+     notes: "Woven from fine purple fabric and adorned with intricate silverwork, polished gemstones, and arcane inscriptions, this elaborate sash is favored by scholars of magic. The precise meaning of its runes remains a subject of debate, particularly among sorcerers unwilling to admit that they cannot read them."}
+  # Rings
+  vertigo_copper_band:
+    {id: 12750, name: "Vertigo Copper Band", like: 137, value: 100, tier: 2, weights: [7, 10, 6, 4, 0, 0],
+     notes: "A plain metal band of little craftsmanship, commonly worn by ordinary citizens throughout Xeen. It may not impress a nobleman, but at least no thief would consider it worth stealing."}
+  rivercity_pearl_ring:
+    {id: 12751, name: "Rivercity Pearl Ring", like: 923, value: 300, tier: 2, weights: [7, 10, 6, 4, 0, 0],
+     notes: "Decorated with intricate engravings, this finely crafted ring is a considerable improvement over ordinary jewelry. Its elaborate design suggests that its former owner had either excellent taste or too much gold."}
+  sandcaster_jeweled_ring:
+    {id: 12752, name: "Sandcaster Jeweled Ring", like: 924, value: 500, tier: 4, weights: [0, 0, 5, 8, 8, 0],
+     notes: "Set with carefully polished gemstones, this valuable ring demonstrates the remarkable skill of Xeen's jewelers. Experienced adventurers know that even the smallest piece of jewelry can be worth more than an entire suit of armor."}
+  kalindran_royal_signet:
+    {id: 12753, name: "Kalindran Royal Signet", like: 1726, value: 1000, tier: 4, weights: [0, 0, 5, 8, 8, 0],
+     notes: "Fashioned from precious metals and adorned with gemstones of exceptional quality, this magnificent ring would not look out of place upon the finger of a king. Fortunately, royal ancestry is not a requirement for wearing it."}
+  # Amulets
+  shangri_la_charm:
+    {id: 12760, name: "Shangri-La Charm", like: 932, value: 300, tier: 3, weights: [0, 5, 5, 4, 2, 0],
+     notes: "This modest charm is traditionally carried by pilgrims and seekers of wisdom visiting Shangri-La. It is said to remind its wearer that true enlightenment cannot be purchased, although the merchants of Shangri-La seem to have found a way to sell reminders of it."}
+  fairywood_pendant:
+    {id: 12761, name: "Fairywood Pendant", like: 1732, value: 500, tier: 3, weights: [0, 5, 5, 4, 2, 0],
+     notes: "Carved from the enchanted wood of the Fairy Forest and decorated with delicate natural ornaments, this pendant is a fine example of woodland craftsmanship. According to local folklore, wearing one earns the favor of the fairies, which is not necessarily the same thing as being left alone by them."}
+  necropolis_onyx_amulet:
+    {id: 12762, name: "Necropolis Onyx Amulet", like: 1734, value: 1000, tier: 4, weights: [0, 1, 4, 4, 4, 0],
+     notes: "Fashioned from polished black onyx and engraved with ancient funerary symbols, this mysterious amulet originates from the gloomy city of Necropolis. Such ornaments were traditionally buried with the dead, although in Necropolis their owners have an unfortunate habit of returning to reclaim them."}
+  pyramid_sun_medallion:
+    {id: 12763, name: "Pyramid Sun Medallion", like: 151, value: 1750, tier: 6, weights: [0, 0, 0, 0, 0, 3],
+     notes: "Adorned with an elaborate golden sun motif, this magnificent medallion bears symbols associated with the Great Pyramid of Darkside. Scholars believe such medallions once held great ceremonial significance, while treasure hunters generally prefer to measure their significance in gold pieces."}
+  # Wakazashi
+  wakazashi:
+    {id: 12770, name: "Wakazashi", like: 814, grip: [9, 108], damage: "2d4", bonus: 0, value: 40, tier: 2, weights: [3, 6, 3, 0, 0, 0],
+     notes: "A short, curved blade commonly used by the martial artists of Xeen. Its modest size makes it an excellent companion for travelers who prefer discretion over intimidation."}
+  honed_wakazashi:
+    {id: 12771, name: "Honed Wakazashi", like: 815, grip: [10, 107], damage: "2d4", bonus: 3, value: 340, tier: 3, weights: [0, 7, 6, 3, 0, 0],
+     notes: "Carefully tempered and sharpened by skilled weaponsmiths, this wakazashi is considerably more reliable than its common counterpart. Its edge is particularly unforgiving of careless handling."}
+  veteran_wakazashi:
+    {id: 12772, name: "Veteran Wakazashi", like: 1615, grip: [14, 106], damage: "2d4", bonus: 6, value: 490, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Favored by the seasoned warriors of Xeen's Ninja Clan, this blade combines excellent balance with exceptional durability. Its craftsmanship reflects the experience of those who have survived more battles than they care to remember."}
+  master_wakazashi:
+    {id: 12773, name: "Master Wakazashi", like: 19, grip: [11, 104], damage: "2d4", bonus: 9, value: 820, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Crafted according to the ancient traditions preserved at Kai Wu's monastery, this exquisite wakazashi represents the pinnacle of conventional swordsmithing. A true master requires neither enchantments nor elaborate tricks to appreciate its remarkable quality."}
+  # Nunchakas
+  nunchakas:
+    {id: 12780, name: "Nunchakas", like: 852, grip: [12, 66], damage: "2d3", bonus: 0, value: 25, tier: 1, weights: [8, 2, 0, 0, 0, 0],
+     notes: "Two wooden sticks connected by a short length of rope. In the hands of an inexperienced adventurer, they are nearly as dangerous to their owner as to the enemy."}
+  reinforced_nunchakas:
+    {id: 12781, name: "Reinforced Nunchakas", like: 853, grip: [9, 90], damage: "2d3", bonus: 3, value: 160, tier: 3, weights: [0, 6, 6, 3, 0, 0],
+     notes: "Reinforced with iron bands and connected by a sturdy chain, these weapons are popular among students of the martial arts."}
+  war_nunchakas:
+    {id: 12782, name: "War Nunchakas", like: 1654, grip: [10, 87], damage: "2d3", bonus: 6, value: 300, tier: 4, weights: [0, 0, 5, 7, 4, 0],
+     notes: "Designed for actual combat rather than training, these heavy weapons bear the craftsmanship of Xeen's eastern fighting traditions."}
+  master_nunchakas:
+    {id: 12783, name: "Master Nunchakas", like: 69, grip: [11, 73], damage: "2d3", bonus: 9, value: 450, tier: 4, weights: [0, 0, 5, 7, 4, 0],
+     notes: "Crafted in the tradition of the martial artists of Kai Wu's monastery, these exquisitely balanced weapons are usually entrusted only to experienced fighters."}

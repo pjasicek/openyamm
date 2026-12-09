@@ -288,6 +288,13 @@ public:
                 IdsLock::number(m_ids.events, "evt:" + id, 1);
             }
 
+            // A breakable structure's scene number (Kore W-9), in sketch order as its event's.
+            if (childOf(node, "destructible").IsDefined() && textOf(node, "kind") != "building"
+                && textOf(node, "kind") != "decoration")
+            {
+                IdsLock::number(m_ids.destructibles, outdoorDestructibleKey(id), 1);
+            }
+
             // Below zero the thing stands in the land: right for a chest in a pit under a hole, buried otherwise.
             const double lift = numberOr(node, "raise", 0.0);
 
@@ -491,6 +498,8 @@ public:
         raiseItems(childOf(sketch, "items"));
         raiseSounds(childOf(sketch, "sounds"));
         raiseEvents(childOf(sketch, "events"));
+        raiseDestructibles(structures);
+        raiseTriggerVolumes(childOf(sketch, "trigger_volumes"));
 
         if (unbuilt != 0)
         {
@@ -1143,10 +1152,11 @@ private:
             }
 
             if (trigger != "load" && trigger != "leave" && trigger != "timer" && trigger != "daily"
-                && trigger != "weekly")
+                && trigger != "weekly" && trigger != "called")
             {
                 add(m_path + ".trigger", "an entry of `events` runs on entering the map (trigger: load), on leaving "
-                    "it (trigger: leave), by the clock (trigger: timer, with `every`) or by the calendar (trigger: daily or weekly); a click or a "
+                    "it (trigger: leave), by the clock (trigger: timer, with `every`) or by the calendar (trigger: daily or weekly), or when a "
+                    "destructible or a trigger volume names it (trigger: called); a click or a "
                     "step belongs to the thing that is clicked or stepped on (a plot's door, a structure with "
                     "`effects`, a structure with `trigger: step`)");
                 continue;
@@ -1226,9 +1236,180 @@ private:
             {
                 m_things.onLeave.push_back(event.number);
             }
-            else
+            else if (trigger == "load")
             {
                 m_things.onLoad.push_back(event.number);
+            }
+
+            // trigger: called (Kore W-9): a handler only; a destructible or a trigger volume runs it by its number.
+        }
+    }
+
+    // The number of an event a destructible or a trigger volume runs: an entry of `events` (evt:<id>) or a
+    // structure's own (evt:thing:<id>); 0 and an issue when there is none.
+    uint16_t calledEvent(const YAML::Node &node, const std::string &path)
+    {
+        const std::string id = node.IsScalar() ? node.Scalar() : std::string();
+        const std::vector<OutdoorEventPlan>::const_iterator found = std::find_if(m_things.events.begin(),
+            m_things.events.end(), [&id](const OutdoorEventPlan &event) { return event.id == id; });
+
+        if (id.empty() || found == m_things.events.end() || found->body.empty())
+        {
+            add(path, "`" + id + "` is no event of this map with a handler: name an entry of `events` (evt:<id>; "
+                "`trigger: called` for one nothing else runs) or a structure that carries an event (evt:thing:<id>)");
+            return 0;
+        }
+
+        return found->number;
+    }
+
+    // The structures with `destructible` (Kore W-9): what the scene's outdoor destructibles say. The build binds each
+    // to its models.
+    void raiseDestructibles(const YAML::Node &structures)
+    {
+        for (size_t index = 0; structures.IsDefined() && structures.IsSequence() && index < structures.size();
+             ++index)
+        {
+            const YAML::Node node = structures[index];
+            const YAML::Node breakable = childOf(node, "destructible");
+            const std::string path = "structures[" + std::to_string(index) + "].destructible";
+
+            if (!breakable.IsDefined())
+            {
+                continue;
+            }
+
+            const std::string kind = textOf(node, "kind");
+
+            if (kind == "building" || kind == "decoration" || !breakable.IsMap())
+            {
+                add(path, kind == "building" || kind == "decoration"
+                    ? "a " + kind + " does not break: `destructible` is for a structure built of faces (a model, a "
+                      "platform, a wall ...), whose faces all vanish when it breaks"
+                    : "destructible is {hp: <hit points>, material, thin, title, description, on_destroyed, ...}");
+                continue;
+            }
+
+            if (flagOf(node, "hidden"))
+            {
+                add(path, "a destructible stands at load: leave out `hidden` (a script breaks it with {destroy: "
+                    + textOf(node, "id") + "})");
+                continue;
+            }
+
+            OutdoorDestructiblePlan plan;
+            plan.id = textOf(node, "id");
+            plan.path = path;
+            plan.number = IdsLock::number(m_ids.destructibles, outdoorDestructibleKey(plan.id), 1);
+            const double hp = numberOr(breakable, "hp", 0.0);
+
+            if (hp < 1.0 || hp != std::floor(hp))
+            {
+                add(path + ".hp", "hp is the hit points that break it, a whole number from 1");
+                continue;
+            }
+
+            plan.hp = static_cast<int>(hp);
+            plan.damage = textOf(breakable, "damage", "true") != "false";
+            plan.triggerOnly = flagOf(breakable, "trigger_only");
+            plan.material = textOf(breakable, "material", "stone");
+
+            if (plan.material != "stone" && plan.material != "wood" && plan.material != "glass"
+                && plan.material != "metal")
+            {
+                add(path + ".material", "material is stone, wood, glass or metal");
+                continue;
+            }
+
+            plan.sound = textOf(breakable, "sound", plan.material == "wood" ? "Events/shatterwood02.wav"
+                : plan.material == "glass" ? "Events/glass_smash.wav"
+                : plan.material == "metal" ? "Events/metalbreak03.wav" : "Events/stonecrumble.wav");
+            plan.effectScale = numberOr(breakable, "effect_scale", 1.0);
+
+            if (plan.effectScale <= 0.0 || plan.effectScale > 8.0)
+            {
+                add(path + ".effect_scale", "effect_scale is the effect's size against a piece about 200 across, "
+                    "above 0 and at most 8");
+                continue;
+            }
+
+            plan.title = textOf(breakable, "title", textOf(node, "title"));
+            plan.description = textOf(breakable, "description");
+            plan.thin = flagOf(breakable, "thin");
+
+            if (const YAML::Node destroyed = childOf(breakable, "on_destroyed"); destroyed.IsDefined())
+            {
+                plan.destroyedEvent = calledEvent(destroyed, path + ".on_destroyed");
+            }
+
+            if (const YAML::Node damaged = childOf(breakable, "on_damaged"); damaged.IsDefined())
+            {
+                plan.damagedEvent = calledEvent(damaged, path + ".on_damaged");
+            }
+
+            m_things.destructibles.push_back(plan);
+        }
+    }
+
+    // sketch.yml `trigger_volumes` (Kore W-9): boxes that run an event each time the party walks in.
+    void raiseTriggerVolumes(const YAML::Node &volumes)
+    {
+        std::set<std::string> seen;
+
+        for (size_t index = 0; volumes.IsDefined() && volumes.IsSequence() && index < volumes.size(); ++index)
+        {
+            const YAML::Node node = volumes[index];
+            const std::string path = "trigger_volumes[" + std::to_string(index) + "]";
+            OutdoorTriggerVolumePlan volume;
+            volume.id = textOf(node, "id");
+
+            if (volume.id.empty() || !seen.insert(volume.id).second)
+            {
+                add(path + ".id", volume.id.empty() ? "a trigger volume needs an `id` of its own (volume:fall_ring)"
+                    : "two trigger volumes have the id " + volume.id + "; give each its own");
+                continue;
+            }
+
+            Point2 cell = {0.0, 0.0};
+
+            if (!pointOf(childOf(node, "at"), cell) || cell[0] < 0.0 || cell[1] < 0.0
+                || cell[0] > outdoorNodeCount() - 1 || cell[1] > outdoorNodeCount() - 1)
+            {
+                add(path + ".at", "`at` is the box's middle, [x, y] in cells (fractions allowed), inside the map");
+                continue;
+            }
+
+            const YAML::Node size = childOf(node, "size");
+            std::array<double, 3> extent = {0.0, 0.0, 0.0};
+            bool sized = size.IsDefined() && size.IsSequence() && size.size() == 3;
+
+            for (size_t axis = 0; sized && axis < 3; ++axis)
+            {
+                sized = numberOfNode(size[axis], extent[axis]) && extent[axis] > 0.0;
+            }
+
+            if (!sized)
+            {
+                add(path + ".size", "size is [width, depth, height] in map units, each above 0");
+                continue;
+            }
+
+            const Point2 world = toWorld(cell);
+            const double bottom = m_lowered.groundHeightAt(cell[0], cell[1]) + numberOr(node, "bottom", 0.0);
+            volume.centre = {static_cast<int>(std::lround(world[0])), static_cast<int>(std::lround(world[1])),
+                static_cast<int>(std::lround(bottom + extent[2] / 2.0))};
+
+            for (size_t axis = 0; axis < 3; ++axis)
+            {
+                volume.halfExtents[axis] = std::max(1, static_cast<int>(std::lround(extent[axis] / 2.0)));
+            }
+
+            volume.on = textOf(node, "on", "true") != "false";
+            volume.event = calledEvent(childOf(node, "event"), path + ".event");
+
+            if (volume.event != 0)
+            {
+                m_things.triggerVolumes.push_back(volume);
             }
         }
     }
@@ -7090,6 +7271,55 @@ private:
                 continue;
             }
 
+            // Kore W-10 (plan 10.6): a resting entry stands until hurt or woken by its group; `height` raises it over
+            // the ground (a hung row); `patrol` gives the waypoints it walks, in cells, each at `height` over the
+            // ground there.
+            const double raised = numberOr(node, "height", 0.0);
+
+            if (raised < 0.0 || raised > 8192.0)
+            {
+                add(m_path + ".height", "`height` raises the actors over the ground there, 0 to 8192 game units");
+                continue;
+            }
+
+            if (flagOf(node, "dormant") && (numberOr(node, "group", 0.0) <= 0.0 || flagOf(node, "hidden")))
+            {
+                add(m_path + ".dormant", "a resting entry (`dormant`) is woken by its group (a `lua` effect calling "
+                    "evt.WakeGroup(<group>)): give it a `group`, and leave out `hidden` (a hidden one waits unseen "
+                    "already)");
+                continue;
+            }
+
+            std::vector<std::array<int, 3>> patrol;
+            bool patrolValid = true;
+
+            if (const YAML::Node patrolNode = childOf(node, "patrol"); patrolNode.IsDefined())
+            {
+                patrolValid = patrolNode.IsSequence() && patrolNode.size() >= 2 && patrolNode.size() <= 16;
+
+                for (size_t index = 0; patrolValid && index < patrolNode.size(); ++index)
+                {
+                    Point2 waypoint = {0.0, 0.0};
+                    patrolValid = pointOf(patrolNode[index], waypoint) && waypoint[0] >= 0.0 && waypoint[1] >= 0.0
+                        && waypoint[0] <= outdoorNodeCount() - 1 && waypoint[1] <= outdoorNodeCount() - 1;
+
+                    if (patrolValid)
+                    {
+                        const Point2 world = toWorld(waypoint);
+                        const double ground = m_lowered.groundHeightAt(waypoint[0], waypoint[1]);
+                        patrol.push_back({static_cast<int>(std::lround(world[0])),
+                            static_cast<int>(std::lround(world[1])), static_cast<int>(std::lround(ground + raised))});
+                    }
+                }
+            }
+
+            if (!patrolValid)
+            {
+                add(m_path + ".patrol", "`patrol` is 2 to 16 waypoints the actors walk in turn, [x, y] in cells inside "
+                    "the map");
+                continue;
+            }
+
             if (textOf(node, "hostile") == "false")
             {
                 const int group = static_cast<int>(numberOr(node, "group", 0.0));
@@ -7115,12 +7345,14 @@ private:
                 OutdoorActorPlan placed = actor;
                 placed.x = static_cast<int>(std::lround(world[0]));
                 placed.y = static_cast<int>(std::lround(world[1]));
-                placed.z = static_cast<int>(std::lround(m_lowered.groundHeightAt(at[0], at[1])));
+                placed.z = static_cast<int>(std::lround(m_lowered.groundHeightAt(at[0], at[1]) + raised));
                 placed.npc = static_cast<int>(numberOr(node, "npc", 0.0));
                 placed.group = static_cast<int>(numberOr(node, "group", 0.0));
                 placed.hostile = flagOf(node, "hostile");
                 placed.hidden = flagOf(node, "hidden");
                 placed.leash = static_cast<int>(std::lround(numberOr(node, "leash", 0.0)));
+                placed.dormant = flagOf(node, "dormant");
+                placed.patrol = patrol;
                 placed.hitPoints = hitPoints;
                 placed.height = height;
                 placed.radius = radius;

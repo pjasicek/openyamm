@@ -75,11 +75,9 @@ RegisterEvent(24, "The Gap fort", function()
 end, "The Gap fort")
 
 -- evt:thing:creep_beacon
-RegisterEvent(25, "Ancient beacon", function()
-    if not (not (IsQBitSet(QBit(120052)))) then
-        return
-    end
-    if evt.CheckMonstersKilled(ActorKillCheck.Group, 44, 0, false) then SetQBit(QBit(120052)); Hesper.lantern("creep_beacon") else Hesper.say("Living creep chokes the pylon. Burn it away first.") end
+RegisterEvent(25, "Ancient beacon", function(continueStep)
+    local eventId = 25
+    if IsQBitSet(QBit(120052)) then Hesper.beacon(eventId, continueStep) elseif evt.CheckMonstersKilled(ActorKillCheck.Group, 44, 0, false) then SetQBit(QBit(120052)); Hesper.lantern("creep_beacon") else Hesper.say("Living creep chokes the pylon. Burn it away first.") end
 end, "Ancient beacon")
 
 -- evt:thing:ancient_pylon
@@ -106,7 +104,10 @@ RegisterEvent(26, "Ancient relay", function()
 end, "Ancient relay")
 
 -- evt:thing:gate_ring_model
-RegisterEvent(27, "The Ancient Gate", nil, "The Ancient Gate")
+RegisterEvent(27, "The Ancient Gate", function(continueStep)
+    local eventId = 27
+    Hesper.gateRing(eventId, continueStep)
+end, "The Ancient Gate")
 
 -- evt:thing:fallen_pod
 RegisterEvent(28, "The Fallen Pod", nil, "The Fallen Pod")

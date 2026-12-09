@@ -1,0 +1,9 @@
+# Lane E item 13: the spellbook's Arcane page just after a cage (the save of build/tmp_arcane/laneE/cooldown_ui_save.yml):
+# Arcane Cage darkened with its seconds left. HUD on (the spellbook is HUD).
+output_dir: ..
+exit: true
+steps:
+  - wait: 1
+  - action: cast
+  - wait: 0.6
+  - capture: 16_cage_cooldown_spellbook

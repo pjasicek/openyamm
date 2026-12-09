@@ -1,0 +1,44 @@
+id: coop.net_guest_arcane_cage_cooldown
+title: "Co-op - a guest's Arcane Cage cooldown is the host's, and the guest's game shows it"
+world: mm8
+mode: faithful
+tags: [coop, arcane, spells]
+steps:
+  - note:
+      text: >-
+        Arcane Cage's 15 s cooldown (game/party/SpellCooldowns.h, devdocs/plans/ARCANE_IMPLEMENTATION.md). The
+        host's game casts the guest's cage and starts the cooldown on the guest's character as it knows it; the
+        character's state brings the cooldown to the guest's game and the vitals its seconds (ProtocolVersion 27).
+        The guest's next cage is refused by its own copy while they run; once the host's clock has run them out,
+        the guest's copy is empty too and the cage casts again.
+  - new_game_flow:
+      start_map: out01.odm
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Lich, level: 30, skills: [{name: ArcaneMagic, level: 4, mastery: 4}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "actor spawn 11 1 3656 7950 545"}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - cast_spell: {member_index: 0, spell_id: 141, skill: 4, mastery: 4, target_point: [3656, 7950, 545], expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - cast_spell:
+      {member_index: 0, spell_id: 141, skill: 4, mastery: 4, target_point: [3656, 7950, 545], keep_cooldown: true,
+       expect: refused, expect_status: failed, expect_status_text: "ready again in"}
+    game: guest
+  - advance_runtime: {seconds: 15}
+  - cast_spell:
+      {member_index: 0, spell_id: 141, skill: 4, mastery: 4, target_point: [3656, 7950, 545], keep_cooldown: true,
+       expect: applied}
+    game: guest

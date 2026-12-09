@@ -5,6 +5,7 @@
 #include "game/ui/GameplayJournalAuras.h"
 #include "game/gameplay/GameplayHudInputController.h"
 
+#include "game/app/KeyboardBindings.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayItemService.h"
@@ -406,6 +407,16 @@ void GameplayHudInputController::handlePartyPortraitInput(
 
             GameplayHudInputController::activatePartyPortrait(context, *memberIndex, config);
         });
+}
+
+bool GameplayHudInputController::portraitTakesPointerAction(
+    const GameplayScreenRuntime &context,
+    KeyboardAction action)
+{
+    const InputBinding binding = context.settingsSnapshot().keyboard.binding(action);
+    return context.interactionState().partyPortraitPressedIndex.has_value()
+        && binding.kind == InputBindingKind::MouseButton
+        && binding.mouseButton == SDL_BUTTON_LEFT;
 }
 
 void GameplayHudInputController::handleGameplayHudButtonInput(

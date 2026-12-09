@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcane school review</title>
+<meta name="claude:search" content="A review page for a new Arcane spell school in a fantasy role-playing game: an interactive spellbook page, in-game captures of each spell's visual effects, sound variants to audition, and a playable Time Stop mock-up with a clock-dial countdown. Dark indigo night styling around a parchment spellbook, like a grimoire or a game asset review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a wizard's working notes, calm and exact; everything here is for judging by eye and ear.
+   IDEA: an open grimoire on a night desk; each spell gets its own leaf of evidence.
+   PICTURE: the live spellbook page first, then the Time Stop played out on a game frame.
+   COLOUR and TYPE: deep indigo night, parchment only where the book is, pale cyan accent; Cinzel + Alegreya Sans.
+   LAYOUT: book with a detail panel, Time Stop stage, spell leaves in one column, the art masters, notes. */
+:root{color-scheme:dark;--bg:#120f24;--panel:#1c1836;--line:#342d5c;--ink:#ece8ff;--soft:#b3abd8;--cyan:#9ee8ff;--violet:#a874ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}h3{font-size:20px}
+p{margin:.4em 0}.soft{color:var(--soft)}.small{font-size:14px}
+a{color:var(--cyan)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--cyan)}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+.book{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px #0009}
+.book>img.pg{position:absolute;inset:0;width:100%;height:100%}
+.book .sp{position:absolute;cursor:pointer;background:none;border:0;padding:0}
+.book .sp img{width:100%;height:100%;display:block}
+.book .sp .a{position:absolute;inset:0;opacity:0;transition:opacity .12s}
+.book .sp:hover .a,.book .sp:focus-visible .a,.book .sp.on .a{opacity:1}
+.book .sp:focus-visible{outline:2px solid var(--cyan)}
+.book .tab{position:absolute;right:0;width:7.5%}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.detail .lv{color:var(--cyan);font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:12px 0}.kv b{color:var(--soft);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font:500 15px "Alegreya Sans",sans-serif;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);
+  background:#241f45;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--violet)}.chip.pick{border-color:var(--cyan)}.chip.playing{background:var(--violet);color:#120f24}
+.chip:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 20px 60px #000a}
+.stage img.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s}
+.stage.frozen img.frame{filter:saturate(.22) brightness(.86) contrast(1.08)}
+.tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(ellipse at center,#6a4cff10 30%,#3a1f8a88 100%),linear-gradient(#5b3dd833,#5b3dd833);mix-blend-mode:screen}
+.stage.frozen .tint{opacity:1}
+.vig{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at center,transparent 55%,#0a0620d0 100%)}
+.stage.frozen .vig{opacity:1}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 60%,#fff 0,#e8dcff 25%,#9b6bff88 60%,transparent 85%)}
+.dial{position:absolute;left:50%;top:3%;width:17%;aspect-ratio:1;transform:translateX(-50%) scale(.6);opacity:0;transition:opacity .35s,transform .35s}
+.stage.frozen .dial{opacity:1;transform:translateX(-50%) scale(1)}
+.dial img{position:absolute;inset:0;width:100%;height:100%}
+.dial .num{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(18px,3.6vw,46px) Cinzel,serif;color:#f4eeff;
+  text-shadow:0 0 12px #a874ff,0 0 3px #000}
+.dial.last .num{color:#bff3ff}
+.controls{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin:16px 0}
+.controls label{display:flex;gap:10px;align-items:center}
+input[type=range]{width:200px;accent-color:var(--violet)}
+.btn{font:700 16px Cinzel,serif;min-height:46px;padding:8px 22px;border-radius:24px;border:0;background:var(--violet);color:#120f24;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+.leaf{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.leaf .pic{background:#e9dcc0;border-radius:6px;padding:10px}.leaf .pic img{width:100%;display:block}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots figure{flex:0 0 min(360px,80%);scroll-snap-align:start;margin:0}
+.shots img{width:100%;border-radius:4px;display:block;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--soft);margin-top:3px}
+.snd{margin:10px 0}.snd .q{font-size:14px;color:var(--soft)}
+details{margin:8px 0}summary{cursor:pointer;color:var(--soft)}
+.fx p{font-size:14px;margin:.3em 0}
+.art{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.art figure{margin:0;background:#07050f;border:1px solid var(--line);border-radius:6px;padding:10px}
+.art img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+dialog{border:0;padding:0;background:#000;max-width:96vw}dialog img{display:block;max-width:96vw;max-height:88vh}
+dialog::backdrop{background:#000c}
+.close{position:absolute;top:8px;right:8px}
+ul.notes li{margin:.35em 0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){.leaf{grid-template-columns:1fr}.leaf .pic{max-width:260px}}
+</style>
+</head>
+<body>
+<nav class="scroll"><a href="#book">Spellbook</a><a href="#time-stop">Time Stop</a><a href="#spells">Spells</a><a href="#art">Art</a><a href="#notes">Notes</a></nav>
+<main>
+<section class="band" id="book"><div class="wrap">
+  <h1>The Arcane school, art, effects and sounds</h1>
+  <p class="soft">Eleven spells on their own spellbook page. Hover a picture for its lit state; click it for the spell.
+  Effects were captured in the game on New Sorpigal's road, sounds come in three variants each (the outlined chip is the
+  automatic pick).</p>
+  <div class="hero">
+    <div class="book" id="bookPage"></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band" id="time-stop" style="background:#0c0a1a"><div class="wrap">
+  <h2>Time Stop, the ultimate</h2>
+  <p class="soft">How the caster sees it: the cast sound and pulse, the world drained to a cold violet, a dial at the top of
+  the screen whose hand sweeps once while the number counts down, a tick each second and sharper ticks for the last
+  three, then time snapping back. The world frames are game captures; the tint, dial and timing are the proposal for the
+  engine.</p>
+  <div class="controls">
+    <label for="skill">Arcane skill <input type="range" id="skill" min="1" max="60" value="20"> <b id="skillVal">20</b></label>
+    <span id="rule" class="soft"></span>
+    <button class="btn" id="cast">Cast Time Stop</button>
+  </div>
+  <div class="stage" id="stage">
+    <img class="frame" id="frame" alt="Game frame of the Time Stop">
+    <div class="tint"></div><div class="vig"></div><div class="flash" id="flash"></div>
+    <div class="dial" id="dial"><img id="dialImg" alt=""><img id="hand" alt=""><div class="num" id="num"></div></div>
+  </div>
+  <p class="small soft">Sound plays on Cast. The frames are from one viewpoint at the party; how Time Stop looks to others
+  is in its spell leaf below.</p>
+</div></section>
+
+<section class="band" id="spells"><div class="wrap">
+  <h2>The spells</h2>
+  <p class="soft">Captured with the game slowed to 0.15 speed, so the times under the pictures are game seconds after the
+  effect started. Click a capture to enlarge it.</p>
+  <div id="leaves"></div>
+</div></section>
+
+<section class="band" id="art" style="background:#0c0a1a"><div class="wrap">
+  <h2>Art masters</h2>
+  <p class="soft">Codex image generation from the original spellbook pages as references. The four masks become the effect
+  sprites; the dial and hand are for the Time Stop countdown.</p>
+  <div class="art" id="artGrid"></div>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+  <h2>Where things are, and what is still to do</h2>
+  <ul class="notes">
+    <li>Installed: the 24 Arcane effects in <code>engine/effects/authored/projectile_library.yml</code> (from
+      <code>tools/fx/generate_projectile_effects.py</code>) and their five sprites. No spell uses them yet.</li>
+    <li>Ready for <code>icons_x2</code>: page <code>sbar000</code>, pictures <code>sbar01a/b</code> to
+      <code>sbar11a/b</code>, tab <code>stard/staru</code> (study folder <code>runtime_x2/</code>).</li>
+    <li>Sounds: the picks are in the sound study's <code>out/</code>; a different variant is chosen by writing
+      <code>choice: vN.wav</code> in its <code>picks.yml</code>.</li>
+    <li>Engine work still needed: the spells themselves, the Time Stop screen tint, dial and ticks (a HUD draw),
+      and the Arcane tab in the spellbook column.</li>
+    <li>The Time Stop party-view ring is built from many small pieces, because the renderer drops a sprite whose centre
+      is behind the camera; seen from outside, the textured clock ring shows as well.</li>
+  </ul>
+</div></section>
+</main>
+<dialog id="box"><img id="boxImg" alt=""><button class="chip close" id="boxClose">Close</button></dialog>
+<script>
+{
+const DATA = {"page":{"page":"page_arcane.webp","tab_d":"tab_arcane_d.png","tab_u":"tab_arcane_u.png","tab_y":353,"tabs":[{"school":"Fire","y":2,"d":"tab_fire_d.png","u":"tab_fire_u.png"},{"school":"Air","y":41,"d":"tab_air_d.png","u":"tab_air_u.png"},{"school":"Water","y":80,"d":"tab_water_d.png","u":"tab_water_u.png"},{"school":"Earth","y":119,"d":"tab_earth_d.png","u":"tab_earth_u.png"},{"school":"Spirit","y":158,"d":"tab_spirit_d.png","u":"tab_spirit_u.png"},{"school":"Mind","y":197,"d":"tab_mind_d.png","u":"tab_mind_u.png"},{"school":"Body","y":236,"d":"tab_body_d.png","u":"tab_body_u.png"},{"school":"Light","y":275,"d":"tab_light_d.png","u":"tab_light_u.png"},{"school":"Dark","y":314,"d":"tab_dark_d.png","u":"tab_dark_u.png"}],"spells":[{"id":1,"name":"Magic Arrow","mastery":"Novice","sp":"2/2/1/0","sp_maw":"2/2/1/0","note":"A quick bolt of pure force: 2 + 1-2 damage per skill point.","x":223.0,"y":123.1,"w":148.5,"h":120.5,"b":"spell_1_b.webp","a":"spell_1_a.webp"},{"id":2,"name":"Force Wave","mastery":"Novice","sp":"3","sp_maw":"4","note":"A 90 degree cone 4 m deep pushes monsters back 2-5 m and staggers them for half a second.","x":113.0,"y":238.2,"w":133.5,"h":108.0,"b":"spell_2_b.webp","a":"spell_2_a.webp"},{"id":3,"name":"Silence","mastery":"Novice","sp":"3","sp_maw":"5","note":"The target cannot cast spells or shoot elemental missiles; arrows and thrown weapons still fly.","x":235.1,"y":254.0,"w":132.5,"h":108.0,"b":"spell_3_b.webp","a":"spell_3_a.webp"},{"id":4,"name":"Arcane Mark","mastery":"Novice","sp":"4","sp_maw":"6","note":"The target takes 10/15/20/25 % more damage from spells.","x":111.6,"y":364.7,"w":127.5,"h":103.0,"b":"spell_4_b.webp","a":"spell_4_a.webp"},{"id":5,"name":"Spell Reaver","mastery":"Expert","sp":"10","sp_maw":"15","note":"Shards burst over a 3/4/5 m area: 2 + 1-2 per point, and the struck lose half their resistances.","x":234.2,"y":384.4,"w":127.0,"h":102.0,"b":"spell_5_b.webp","a":"spell_5_a.webp"},{"id":6,"name":"Arcane Missiles","mastery":"Expert","sp":"5 per missile","sp_maw":"7 per missile","note":"A volley of 3/5/7 homing missiles, 2 + 1-4 damage per point each.","x":398.7,"y":93.1,"w":129.5,"h":104.5,"b":"spell_6_b.webp","a":"spell_6_a.webp"},{"id":7,"name":"Warding Rune","mastery":"Expert","sp":"10","sp_maw":"15","note":"A rune on the ground bursts when a monster steps on it.","x":514.3,"y":127.2,"w":128.5,"h":104.0,"b":"spell_7_b.webp","a":"spell_7_a.webp"},{"id":8,"name":"Power Draw","mastery":"Master","sp":"15","sp_maw":"22","note":"10 + 1-6 per point; the first draw from each monster gives spell points back (at most 30).","x":404.2,"y":221.8,"w":133.0,"h":107.0,"b":"spell_8_b.webp","a":"spell_8_a.webp"},{"id":9,"name":"Arcane Cage","mastery":"Master","sp":"20","sp_maw":"30","note":"Bars of force cage every monster in the area; holds wear off sooner when repeated.","x":518.1,"y":262.3,"w":129.0,"h":105.0,"b":"spell_9_b.webp","a":"spell_9_a.webp"},{"id":10,"name":"Mana Storm","mastery":"Grandmaster","sp":"30","sp_maw":"50","note":"A storm cone ahead of the caster: 10 + 1-5 per point to everything in it.","x":408.0,"y":357.5,"w":114.5,"h":105.0,"b":"spell_10_b.webp","a":"spell_10_a.webp"},{"id":11,"name":"Time Stop","mastery":"Grandmaster","sp":"50","sp_maw":"60","note":"Time halts for all but the party: 3 s + 0.2 s per point (at most 10 s), 1 + skill/10 casts a day (at most 3).","x":516.3,"y":389.7,"w":114.0,"h":109.0,"b":"spell_11_b.webp","a":"spell_11_a.webp"}]},"spells":[{"id":1,"name":"Magic Arrow","mastery":"Novice","sp":"2/2/1/0","sp_maw":"2/2/1/0","note":"A quick bolt of pure force: 2 + 1-2 damage per skill point.","x":223.0,"y":123.1,"w":148.5,"h":120.5,"b":"spell_1_b.webp","a":"spell_1_a.webp","effects":[{"id":"projectile/arcane_magic_arrow","description":"Magic Arrow: a slender dart of violet light, a white-hot tip in a cyan halo, a thin bright trail.","name":"Magic Arrow (projectile)"},{"id":"impact/arcane_magic_arrow_hit","description":"Magic Arrow striking: a small white-violet snap, a cyan cross flare and a few sparks.","name":"Magic Arrow hit"}],"shots":[{"file":"shots/01_flights_060.jpg","t":0.6,"group":"flights"},{"file":"shots/02_hits_006.jpg","t":0.06,"group":"hits"},{"file":"shots/02_hits_018.jpg","t":0.18,"group":"hits"}],"sounds":[{"job":"35magicarrow01","prompt":"MM6's own Magic Arrow sound (kept)","auto":"v1","variants":[{"name":"v1","file":"audio/35magicarrow01.mp3","note":"engine sound"}]},{"job":"35magicarrow03","prompt":"MM6's own Magic Arrow sound (kept)","auto":"v1","variants":[{"name":"v1","file":"audio/35magicarrow03.mp3","note":"engine sound"}]}]},{"id":2,"name":"Force Wave","mastery":"Novice","sp":"3","sp_maw":"4","note":"A 90 degree cone 4 m deep pushes monsters back 2-5 m and staggers them for half a second.","x":113.0,"y":238.2,"w":133.5,"h":108.0,"b":"spell_2_b.webp","a":"spell_2_a.webp","effects":[{"id":"impact/arcane_force_wave","description":"Force Wave (a 90 degree cone, 4 m): a translucent violet wall of force rushing forward along +X with a bright edge, a shock ring and dust and pebbles blown ahead of it.","name":"Force Wave"}],"shots":[{"file":"shots/04_force_side_008.jpg","t":0.08,"group":"force side"},{"file":"shots/04_force_side_022.jpg","t":0.22,"group":"force side"},{"file":"shots/04_force_side_040.jpg","t":0.4,"group":"force side"},{"file":"shots/04_force_caster_010.jpg","t":0.1,"group":"force caster"},{"file":"shots/04_force_caster_025.jpg","t":0.25,"group":"force caster"}],"sounds":[{"job":"arcane_force_wave","prompt":"A magical shockwave pushed from an open hand: a deep soft concussive whump of air, a rippling glassy shimmer sweeping outward, a gust of wind with a few small stones skittering away, quick fade. One isolated close game sound, dry, no music, no voice.","auto":"v3","variants":[{"name":"v1","file":"audio/arcane_force_wave_v1.mp3","note":"0.928 s after trim, punch -10.1 dBFS (+8.0 dB, limited 8.0 dB), 70 % below 200 Hz, 1 hit, bright","seconds":0.928},{"name":"v2","file":"audio/arcane_force_wave_v2.mp3","note":"1.2 s after trim, punch -8.1 dBFS (+3.8 dB, limited 3.8 dB), 92 % below 200 Hz, 1 hit, mid","seconds":1.2},{"name":"v3","file":"audio/arcane_force_wave_v3.mp3","note":"1.2 s after trim, punch -8.1 dBFS (+0.8 dB, limited 0.8 dB), 99 % below 200 Hz, 3 hits, dark","seconds":1.2}]}]},{"id":3,"name":"Silence","mastery":"Novice","sp":"3","sp_maw":"5","note":"The target cannot cast spells or shoot elemental missiles; arrows and thrown weapons still fly.","x":235.1,"y":254.0,"w":132.5,"h":108.0,"b":"spell_3_b.webp","a":"spell_3_a.webp","effects":[{"id":"aura/arcane_silence","description":"Silence landing: a violet seal glyph flashes over the head and settles, a ring closes at mouth height and wisps are drawn in.","name":"Silence"}],"shots":[{"file":"shots/10_silence_015.jpg","t":0.15,"group":"silence"},{"file":"shots/10_silence_090.jpg","t":0.9,"group":"silence"}],"sounds":[{"job":"arcane_silence","prompt":"A magical silencing seal: a short airy breath being sucked inward and cut off, a muffled soft glassy thud like a seal pressed shut, a faint high crystalline ring that fades into total silence. One isolated close game sound, dry, no music, no voice.","auto":"v1","variants":[{"name":"v1","file":"audio/arcane_silence_v1.mp3","note":"1.044 s after trim, punch -11.5 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.044},{"name":"v2","file":"audio/arcane_silence_v2.mp3","note":"1.2 s after trim, punch -11.0 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.2},{"name":"v3","file":"audio/arcane_silence_v3.mp3","note":"1.2 s after trim, punch -10.6 dBFS (+5.3 dB, limited 5.3 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.2}]}]},{"id":4,"name":"Arcane Mark","mastery":"Novice","sp":"4","sp_maw":"6","note":"The target takes 10/15/20/25 % more damage from spells.","x":111.6,"y":364.7,"w":127.5,"h":103.0,"b":"spell_4_b.webp","a":"spell_4_a.webp","effects":[{"id":"aura/arcane_mark","description":"Arcane Mark landing: the sigil brands in with a flash and a ring, then arcane_mark_hold keeps it turning over the head.","name":"Arcane Mark"},{"id":"aura/arcane_mark_hold","description":"The Arcane Mark while it lasts: the sigil hovering over the head, breathing slowly, a faint glow.","name":"Arcane Mark, held"}],"shots":[{"file":"shots/11_mark_012.jpg","t":0.12,"group":"mark"},{"file":"shots/11_mark_hold_130.jpg","t":1.3,"group":"mark hold"}],"sounds":[{"job":"arcane_mark","prompt":"A magical brand appearing in the air: a bright crystalline chime struck once, a short shimmering metallic sizzle like a glyph burning into place, a low resonant hum under it that fades. One isolated close game sound, dry, no music, no voice.","auto":"v1","variants":[{"name":"v1","file":"audio/arcane_mark_v1.mp3","note":"1 clipped samples in the download (declipped), 1.0 s after trim, punch -11.2 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.0},{"name":"v2","file":"audio/arcane_mark_v2.mp3","note":"1.0 s after trim, punch -12.1 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.0},{"name":"v3","file":"audio/arcane_mark_v3.mp3","note":"1.0 s after trim, punch -12.3 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.0}]}]},{"id":5,"name":"Spell Reaver","mastery":"Expert","sp":"10","sp_maw":"15","note":"Shards burst over a 3/4/5 m area: 2 + 1-2 per point, and the struck lose half their resistances.","x":234.2,"y":384.4,"w":127.0,"h":102.0,"b":"spell_5_b.webp","a":"spell_5_a.webp","effects":[{"id":"projectile/arcane_reaver_shard","description":"Spell Reaver: a long faceted shard of violet crystal, a bright streak and tumbling splinters.","name":"Spell Reaver shard (projectile)"},{"id":"impact/arcane_reaver_burst","description":"Spell Reaver bursting in its area (up to 5 m): a violet flash, the rune circle flaring on the floor, a shockwave and a storm of hexagonal shards that halves the resistances of what it touches.","name":"Spell Reaver burst"}],"shots":[{"file":"shots/03_reaver_008.jpg","t":0.08,"group":"reaver"},{"file":"shots/03_reaver_030.jpg","t":0.3,"group":"reaver"},{"file":"shots/03_reaver_070.jpg","t":0.7,"group":"reaver"}],"sounds":[{"job":"arcane_reaver_cast","prompt":"A magical crystal shard launched from a hand: a sharp rising glassy whistle, a thin shimmering crystalline swish, a quick bright sparkle. One isolated close game sound, dry, no music, no voice.","auto":"v2","variants":[{"name":"v1","file":"audio/arcane_reaver_cast_v1.mp3","note":"0.8 s after trim, punch -11.3 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.8},{"name":"v2","file":"audio/arcane_reaver_cast_v2.mp3","note":"0.8 s after trim, punch -10.7 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.8},{"name":"v3","file":"audio/arcane_reaver_cast_v3.mp3","note":"0.8 s after trim, punch -10.7 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.8}]},{"job":"arcane_reaver_impact","prompt":"A magical ward shattering: a bright crack of breaking enchanted glass, a cascade of many tinkling crystal fragments scattering outward, a short low magical whoosh underneath, glittering tail. One isolated close game sound, dry, no music, no voice.","auto":"v2","variants":[{"name":"v1","file":"audio/arcane_reaver_impact_v1.mp3","note":"1.36 s after trim, punch -14.1 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.36},{"name":"v2","file":"audio/arcane_reaver_impact_v2.mp3","note":"0.949 s after trim, punch -12.9 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.949},{"name":"v3","file":"audio/arcane_reaver_impact_v3.mp3","note":"36 % near-silent, 1.36 s after trim, punch -11.1 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.36}]}]},{"id":6,"name":"Arcane Missiles","mastery":"Expert","sp":"5 per missile","sp_maw":"7 per missile","note":"A volley of 3/5/7 homing missiles, 2 + 1-4 damage per point each.","x":398.7,"y":93.1,"w":129.5,"h":104.5,"b":"spell_6_b.webp","a":"spell_6_a.webp","effects":[{"id":"projectile/arcane_missile","description":"One missile of Arcane Missiles: a small homing knot of violet light with a white core, a curling lilac trail and cyan motes.","name":"Arcane missile (projectile)"},{"id":"impact/arcane_missile_hit","description":"One Arcane missile striking: a violet flash, a small ring, splinters and sparks.","name":"Arcane missile hit"}],"shots":[{"file":"shots/01_flights_060.jpg","t":0.6,"group":"flights"},{"file":"shots/02_hits_006.jpg","t":0.06,"group":"hits"},{"file":"shots/02_hits_018.jpg","t":0.18,"group":"hits"}],"sounds":[{"job":"arcane_missiles_charge","prompt":"A short magical charge-up: a quickly rising shimmering hum with soft crackles of energy and a glassy sparkle, building fast and ending abruptly. One isolated close game sound, dry, no music, no voice.","auto":"v3","variants":[{"name":"v1","file":"audio/arcane_missiles_charge_v1.mp3","note":"0.8 s after trim, punch -11.4 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.8},{"name":"v2","file":"audio/arcane_missiles_charge_v2.mp3","note":"0.8 s after trim, punch -10.1 dBFS (+1.4 dB, limited 1.4 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.8},{"name":"v3","file":"audio/arcane_missiles_charge_v3.mp3","note":"1 clipped samples in the download (declipped), 0.8 s after trim, punch -9.5 dBFS (+0.0 dB, limited 0.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.8}]},{"job":"arcane_missile_launch","prompt":"A single small magic missile fired: a tight punchy pop with a short bright zip and a tiny crystalline whistle. Very short. One isolated close game sound, dry, no music, no voice.","auto":"v3","variants":[{"name":"v1","file":"audio/arcane_missile_launch_v1.mp3","note":"52 % near-silent, 0.48 s after trim, punch -9.2 dBFS (+0.0 dB, limited 0.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.48},{"name":"v2","file":"audio/arcane_missile_launch_v2.mp3","note":"50 % near-silent, 0.48 s after trim, punch -10.3 dBFS (+6.4 dB, limited 6.4 dB), 2 % below 200 Hz, 1 hit, bright","seconds":0.48},{"name":"v3","file":"audio/arcane_missile_launch_v3.mp3","note":"0.48 s after trim, punch -11.9 dBFS (+8.0 dB, limited 8.0 dB), 16 % below 200 Hz, 1 hit, bright","seconds":0.48}]},{"job":"arcane_missile_impact","prompt":"A small magic missile hitting a target: a crisp bright energy snap, a soft thud, a short sparkling crackle that fades quickly. One isolated close game sound, dry, no music, no voice.","auto":"v2","variants":[{"name":"v1","file":"audio/arcane_missile_impact_v1.mp3","note":"2 clipped samples in the download (declipped), 0.6 s after trim, punch -10.1 dBFS (+8.0 dB, limited 8.0 dB), 14 % below 200 Hz, 1 hit, bright","seconds":0.6},{"name":"v2","file":"audio/arcane_missile_impact_v2.mp3","note":"1 clipped samples in the download (declipped), 0.6 s after trim, punch -11.3 dBFS (+8.0 dB, limited 8.0 dB), 10 % below 200 Hz, 1 hit, bright","seconds":0.6},{"name":"v3","file":"audio/arcane_missile_impact_v3.mp3","note":"2 clipped samples in the download (declipped), 33 % near-silent, 0.6 s after trim, punch -12.1 dBFS (+8.0 dB, limited 8.0 dB), 15 % below 200 Hz, 1 hit, bright","seconds":0.6}]}]},{"id":7,"name":"Warding Rune","mastery":"Expert","sp":"10","sp_maw":"15","note":"A rune on the ground bursts when a monster steps on it.","x":514.3,"y":127.2,"w":128.5,"h":104.0,"b":"spell_7_b.webp","a":"spell_7_a.webp","effects":[{"id":"projectile/arcane_rune_armed","description":"An armed Warding Rune on the floor: a rune circle turning slowly with a pulsing violet glow and motes rising from its lines, so the player sees where it waits.","name":"Warding Rune, armed (settled)"},{"id":"impact/arcane_rune_detonate","description":"A Warding Rune going off (a 3 m blast that roots): the rune circle flares and is gone, a column of violet light, a shockwave, shards and sparks.","name":"Warding Rune detonating"},{"id":"aura/arcane_rooted","description":"A monster rooted by a Warding Rune (2-4 s): a small rune circle locked under its feet and violet motes rising round its legs.","name":"Rooted by a Warding Rune"}],"shots":[{"file":"shots/05_rune_armed_120.jpg","t":1.2,"group":"rune armed"},{"file":"shots/06_rune_detonate_006.jpg","t":0.06,"group":"rune detonate"},{"file":"shots/06_rune_detonate_020.jpg","t":0.2,"group":"rune detonate"},{"file":"shots/06_rune_detonate_050.jpg","t":0.5,"group":"rune detonate"},{"file":"shots/12_rooted_060.jpg","t":0.6,"group":"rooted"}],"sounds":[{"job":"arcane_rune_place","prompt":"A glowing magic rune etched onto a stone floor: a soft scraping shimmer tracing a circle, a gentle crystalline tone rising, ending in a low steady magical hum settling into place. One isolated close game sound, dry, no music, no voice.","auto":"v3","variants":[{"name":"v1","file":"audio/arcane_rune_place_v1.mp3","note":"1.17 s after trim, punch -11.1 dBFS (+2.2 dB, limited 2.2 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.17},{"name":"v2","file":"audio/arcane_rune_place_v2.mp3","note":"1.091 s after trim, punch -11.1 dBFS (+2.0 dB, limited 2.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.091},{"name":"v3","file":"audio/arcane_rune_place_v3.mp3","note":"1.146 s after trim, punch -11.4 dBFS (+4.8 dB, limited 4.8 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.146}]},{"job":"arcane_rune_detonate","prompt":"A magical floor trap detonating: a sharp rising whine for a split second, then a heavy bright arcane explosion with a deep thump, crackling energy and a ringing glassy tail. One isolated close game sound, dry, no music, no voice, no fire.","auto":"v1","variants":[{"name":"v1","file":"audio/arcane_rune_detonate_v1.mp3","note":"27 clipped samples in the download (declipped), 1.6 s after trim, punch -7.4 dBFS (+6.1 dB, limited 6.1 dB), 69 % below 200 Hz, 2 hits, bright","seconds":1.6},{"name":"v2","file":"audio/arcane_rune_detonate_v2.mp3","note":"1.6 s after trim, punch -7.9 dBFS (+8.0 dB, limited 8.0 dB), 65 % below 200 Hz, 2 hits, bright","seconds":1.6},{"name":"v3","file":"audio/arcane_rune_detonate_v3.mp3","note":"30 clipped samples in the download (declipped), 49 % near-silent, 1.6 s after trim, punch -7.1 dBFS (+1.3 dB, limited 1.3 dB), 53 % below 200 Hz, 1 hit, bright","seconds":1.6}]}]},{"id":8,"name":"Power Draw","mastery":"Master","sp":"15","sp_maw":"22","note":"10 + 1-6 per point; the first draw from each monster gives spell points back (at most 30).","x":404.2,"y":221.8,"w":133.0,"h":107.0,"b":"spell_8_b.webp","a":"spell_8_a.webp","effects":[{"id":"aura/arcane_power_draw","description":"Power Draw on its target: violet wisps torn out of the creature and an unwinding swirl; the threads fly back to the party as arcane_power_thread.","name":"Power Draw, the target"},{"id":"projectile/arcane_power_thread","description":"Power Draw: twisting threads of violet and cyan energy drawn from the target back to the party.","name":"Power Draw thread (return flight)"},{"id":"aura/arcane_power_gain","description":"The party gaining spell points from Power Draw: cyan and violet motes rising in the lower view.","name":"Power Draw, spell points gained"}],"shots":[{"file":"shots/13_power_draw_015.jpg","t":0.15,"group":"power draw"},{"file":"shots/13_power_draw_040.jpg","t":0.4,"group":"power draw"}],"sounds":[{"job":"arcane_power_draw","prompt":"A magical draining spell: a deep reverse whoosh pulling energy inward, a wavering shimmering drone with a few glassy chimes rising in pitch as the power is drawn in, ending in a soft bright swell. One isolated close game sound, dry, no music, no voice.","auto":"v3","variants":[{"name":"v1","file":"audio/arcane_power_draw_v1.mp3","note":"1.6 s after trim, punch -9.8 dBFS (+6.4 dB, limited 6.4 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.6},{"name":"v2","file":"audio/arcane_power_draw_v2.mp3","note":"1.6 s after trim, punch -10.6 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.6},{"name":"v3","file":"audio/arcane_power_draw_v3.mp3","note":"1.6 s after trim, punch -10.9 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.6}]}]},{"id":9,"name":"Arcane Cage","mastery":"Master","sp":"20","sp_maw":"30","note":"Bars of force cage every monster in the area; holds wear off sooner when repeated.","x":518.1,"y":262.3,"w":129.0,"h":105.0,"b":"spell_9_b.webp","a":"spell_9_a.webp","effects":[{"id":"impact/arcane_cage","description":"Arcane Cage (radius 3-4 m, held 2-6 s): a rune ring flares on the floor and twelve bars of light slam down around it one after another, then a domed roof of light closes over them and the cage hums until the effect is stopped (arcane_cage_break plays then).","name":"Arcane Cage"},{"id":"impact/arcane_cage_break","description":"The Arcane Cage ending: its bars shatter into falling splinters and the ring fades.","name":"Arcane Cage breaking"}],"shots":[{"file":"shots/07_cage_012.jpg","t":0.12,"group":"cage"},{"file":"shots/07_cage_030.jpg","t":0.3,"group":"cage"},{"file":"shots/07_cage_070.jpg","t":0.7,"group":"cage"},{"file":"shots/07_cage_200.jpg","t":2.0,"group":"cage"},{"file":"shots/08_cage_break_010.jpg","t":0.1,"group":"cage break"},{"file":"shots/08_cage_break_035.jpg","t":0.35,"group":"cage break"}],"sounds":[{"job":"arcane_cage_cast","prompt":"A magical cage of light slamming shut: several bright crystalline bars striking down one after another in a quick ringing sequence, metallic glassy clangs with a resonant humming shimmer holding afterwards. One isolated close game sound, dry, no music, no voice.","auto":"v3","variants":[{"name":"v1","file":"audio/arcane_cage_cast_v1.mp3","note":"55 % near-silent, 1.6 s after trim, punch -11.6 dBFS (+8.0 dB, limited 8.0 dB), 17 % below 200 Hz, 1 hit, bright","seconds":1.6},{"name":"v2","file":"audio/arcane_cage_cast_v2.mp3","note":"55 % near-silent, 1.6 s after trim, punch -11.9 dBFS (+8.0 dB, limited 8.0 dB), 36 % below 200 Hz, 1 hit, bright","seconds":1.6},{"name":"v3","file":"audio/arcane_cage_cast_v3.mp3","note":"33 % near-silent, 1.6 s after trim, punch -8.1 dBFS (+7.1 dB, limited 7.1 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.6}]},{"job":"arcane_cage_break","prompt":"A cage of magical light breaking apart: a brittle crack, bright glassy bars shattering into tinkling fragments, a soft fading shimmer. One isolated close game sound, dry, no music, no voice.","auto":"v3","variants":[{"name":"v1","file":"audio/arcane_cage_break_v1.mp3","note":"1.0 s after trim, punch -11.6 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 3 hits, bright","seconds":1.0},{"name":"v2","file":"audio/arcane_cage_break_v2.mp3","note":"1.0 s after trim, punch -12.4 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 3 hits, bright","seconds":1.0},{"name":"v3","file":"audio/arcane_cage_break_v3.mp3","note":"1.0 s after trim, punch -12.3 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 3 hits, bright","seconds":1.0}]}]},{"id":10,"name":"Mana Storm","mastery":"Grandmaster","sp":"30","sp_maw":"50","note":"A storm cone ahead of the caster: 10 + 1-5 per point to everything in it.","x":408.0,"y":357.5,"w":114.5,"h":105.0,"b":"spell_10_b.webp","a":"spell_10_a.webp","effects":[{"id":"impact/arcane_mana_storm","description":"Mana Storm (a 60 degree cone, 15 m): a roaring cone of violet storm along +X, swirling eddies, jittering cyan arcs, glittering motes and dark violet vapour, thickest near the caster.","name":"Mana Storm"}],"shots":[{"file":"shots/09_storm_side_025.jpg","t":0.25,"group":"storm side"},{"file":"shots/09_storm_side_055.jpg","t":0.55,"group":"storm side"},{"file":"shots/09_storm_side_090.jpg","t":0.9,"group":"storm side"},{"file":"shots/09_storm_caster_020.jpg","t":0.2,"group":"storm caster"},{"file":"shots/09_storm_caster_045.jpg","t":0.45,"group":"storm caster"},{"file":"shots/09_storm_caster_080.jpg","t":0.8,"group":"storm caster"}],"sounds":[{"job":"arcane_mana_storm","prompt":"A violent magical storm unleashed forward: a roaring rush of wind and swirling energy, sharp crackling electric arcs and glassy sparkles inside it, a deep rumble under it, building fast and blowing away. One isolated close game sound, dry, no music, no voice.","auto":"v2","variants":[{"name":"v1","file":"audio/arcane_mana_storm_v1.mp3","note":"5 clipped samples in the download (declipped), 2.0 s after trim, punch -9.0 dBFS (+8.0 dB, limited 8.0 dB), 57 % below 200 Hz, 1 hit, bright","seconds":2.0},{"name":"v2","file":"audio/arcane_mana_storm_v2.mp3","note":"4 clipped samples in the download (declipped), 2.0 s after trim, punch -9.4 dBFS (+8.0 dB, limited 8.0 dB), 44 % below 200 Hz, 1 hit, bright","seconds":2.0},{"name":"v3","file":"audio/arcane_mana_storm_v3.mp3","note":"2.0 s after trim, punch -9.7 dBFS (+8.0 dB, limited 8.0 dB), 56 % below 200 Hz, 1 hit, bright","seconds":2.0}]}]},{"id":11,"name":"Time Stop","mastery":"Grandmaster","sp":"50","sp_maw":"60","note":"Time halts for all but the party: 3 s + 0.2 s per point (at most 10 s), 1 + skill/10 casts a day (at most 3).","x":516.3,"y":389.7,"w":114.0,"h":109.0,"b":"spell_11_b.webp","a":"spell_11_a.webp","effects":[{"id":"impact/arcane_time_stop_cast","description":"Time Stop starting around the party: light is sucked in, a blinding white-violet pulse, a pillar of light, the clock ring sweeping out across the ground to about 12 m and a shockwave racing past it; arcane_time_stop_hold takes over.","name":"Time Stop, cast"},{"id":"impact/arcane_time_stop_hold","description":"Frozen time around the party (until stopped): the great clock ring turning very slowly on the ground, a counter-turning rune circle, a faint violet dome and motes hanging motionless in the air.","name":"Time Stop, held"},{"id":"impact/arcane_time_stop_end","description":"Time Stop ending: the ring collapses inward, then a flash and a shockwave as time rushes back, the hanging motes scattering.","name":"Time Stop, ending"},{"id":"aura/arcane_time_frozen","description":"A monster frozen by Time Stop (until stopped): cold violet rime over it, glints catching the light, a small clock ring locked under its feet.","name":"Time Stop, a frozen monster"}],"shots":[{"file":"shots/15_time_stop_cast_015.jpg","t":0.15,"group":"time stop cast"},{"file":"shots/15_time_stop_cast_040.jpg","t":0.4,"group":"time stop cast"},{"file":"shots/15_time_stop_cast_055.jpg","t":0.55,"group":"time stop cast"},{"file":"shots/15_time_stop_cast_090.jpg","t":0.9,"group":"time stop cast"},{"file":"shots/15_time_stop_cast_150.jpg","t":1.5,"group":"time stop cast"},{"file":"shots/15_time_stop_cast_220.jpg","t":2.2,"group":"time stop cast"},{"file":"shots/16_time_stop_hold_150.jpg","t":1.5,"group":"time stop hold"},{"file":"shots/17_time_stop_end_020.jpg","t":0.2,"group":"time stop end"},{"file":"shots/17_time_stop_end_050.jpg","t":0.5,"group":"time stop end"},{"file":"shots/17_time_stop_end_090.jpg","t":0.9,"group":"time stop end"},{"file":"shots/18_time_stop_far_050.jpg","t":0.5,"group":"time stop far"},{"file":"shots/18_time_stop_far_100.jpg","t":1.0,"group":"time stop far"},{"file":"shots/18_time_stop_far_hold_120.jpg","t":1.2,"group":"time stop far hold"}],"sounds":[{"job":"time_stop_cast","prompt":"A huge magical moment when time freezes: a deep heavy clock bell strikes once, a massive low reversed whoosh that sucks all sound inward, a cold crystalline shimmer spreading out, then everything drops into a hollow muffled hum as if the world stopped. Epic, cinematic, one isolated game sound, no music, no voice.","auto":"v1","variants":[{"name":"v1","file":"audio/time_stop_cast_v1.mp3","note":"3.0 s after trim, punch -6.5 dBFS (+4.2 dB, limited 4.2 dB), 100 % below 200 Hz, 1 hit, dark","seconds":3.0},{"name":"v2","file":"audio/time_stop_cast_v2.mp3","note":"2.855 s after trim, punch -6.1 dBFS (+0.3 dB, limited 0.3 dB), 99 % below 200 Hz, 1 hit, dark","seconds":2.855},{"name":"v3","file":"audio/time_stop_cast_v3.mp3","note":"41 % near-silent, 3.0 s after trim, punch -6.1 dBFS (+2.2 dB, limited 2.2 dB), 99 % below 200 Hz, 2 hits, dark","seconds":3.0}]},{"job":"time_stop_loop","prompt":"Frozen time ambience: a deep slow muffled drone with a faint cold crystalline shimmer and a very soft wavering resonance, still and eerie, no rhythm, no melody. Seamless loop, no music, no voice.","auto":"v1","variants":[{"name":"v1","file":"audio/time_stop_loop_v1.mp3","note":"level spread 0.7 dB over the loop, dark","seconds":3.75},{"name":"v2","file":"audio/time_stop_loop_v2.mp3","note":"level spread 2.5 dB over the loop, dark","seconds":3.75},{"name":"v3","file":"audio/time_stop_loop_v3.mp3","note":"level spread 1.4 dB over the loop, dark","seconds":3.75}]},{"job":"time_stop_tick","prompt":"One single heavy clock tick, deep and wooden-metallic, slightly reverberant, like a giant antique clock mechanism heard in an empty hall. One tick only. One isolated game sound, no music.","auto":"v2","variants":[{"name":"v1","file":"audio/time_stop_tick_v1.mp3","note":"0.511 s after trim, punch -17.3 dBFS (+8.0 dB, limited 8.0 dB), 1 % below 200 Hz, 1 hit, bright","seconds":0.511},{"name":"v2","file":"audio/time_stop_tick_v2.mp3","note":"0.146 s after trim, punch -18.7 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.146},{"name":"v3","file":"audio/time_stop_tick_v3.mp3","note":"1 clipped samples in the download (declipped), 65 % near-silent, 0.6 s after trim, punch -16.9 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.6}]},{"job":"time_stop_tick_final","prompt":"One single sharp clock tick with a bright high ringing chime on top, tense and urgent, like a final warning from a giant antique clock. One tick only. One isolated game sound, no music.","auto":"v2","variants":[{"name":"v1","file":"audio/time_stop_tick_final_v1.mp3","note":"0.154 s after trim, punch -14.9 dBFS (+8.0 dB, limited 8.0 dB), 0 % below 200 Hz, 1 hit, bright","seconds":0.154},{"name":"v2","file":"audio/time_stop_tick_final_v2.mp3","note":"0.41 s after trim, punch -17.9 dBFS (+8.0 dB, limited 8.0 dB), 2 % below 200 Hz, 1 hit, bright","seconds":0.41},{"name":"v3","file":"audio/time_stop_tick_final_v3.mp3","note":"0.169 s after trim, punch -11.1 dBFS (+8.0 dB, limited 8.0 dB), 27 % below 200 Hz, 1 hit, bright","seconds":0.169}]},{"job":"time_stop_end","prompt":"Time resuming after being frozen: a rising reversed swell that bursts into a rushing whoosh of sound returning, a bright crystalline shatter, the world snapping back to normal. Cinematic, one isolated game sound, no music, no voice.","auto":"v1","variants":[{"name":"v1","file":"audio/time_stop_end_v1.mp3","note":"43 clipped samples in the download (declipped), 1.357 s after trim, punch -7.1 dBFS (+3.4 dB, limited 3.4 dB), 98 % below 200 Hz, 1 hit, mid","seconds":1.357},{"name":"v2","file":"audio/time_stop_end_v2.mp3","note":"34 clipped samples in the download (declipped), 1.315 s after trim, punch -7.2 dBFS (+1.7 dB, limited 1.7 dB), 0 % below 200 Hz, 1 hit, bright","seconds":1.315},{"name":"v3","file":"audio/time_stop_end_v3.mp3","note":"70 clipped samples in the download (declipped), 1.903 s after trim, punch -8.4 dBFS (+10.0 dB, limited 10.0 dB), 78 % below 200 Hz, 1 hit, dark","seconds":1.903}]}]}],"art":[{"file":"art/med_arcane.png","caption":"School medallion (the page's disc)"},{"file":"art/tab_arcane_u.png","caption":"Tab emblem, selected"},{"file":"art/fx_rune_circle.png","caption":"Rune circle mask (Warding Rune, Cage, Reaver, Time Stop)"},{"file":"art/fx_clock_ring.png","caption":"Clock ring mask (Time Stop floor)"},{"file":"art/fx_mark_sigil.png","caption":"Arcane Mark sigil"},{"file":"art/fx_silence_sigil.png","caption":"Silence seal"},{"file":"art/hud_time_stop_dial.png","caption":"Time Stop countdown dial"},{"file":"art/hud_time_stop_hand.png","caption":"Dial hand (turns about the centre)"}]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const page = DATA.page, spells = DATA.spells;
+let player = null, playingChip = null;
+function play(file, chip, loop) {
+  if (player) { player.pause(); }
+  if (playingChip) { playingChip.classList.remove('playing'); }
+  player = new Audio(file); player.loop = !!loop;
+  playingChip = chip || null;
+  if (chip) { chip.classList.add('playing'); player.addEventListener('ended', () => chip.classList.remove('playing')); }
+  player.play().catch(() => {});
+  return player;
+}
+const chipsHtml = (s, short) => `<div class="snd"><div><b>${esc(s.job.replaceAll('_', ' '))}</b></div>
+  ${short ? '' : `<div class="q">${esc(s.prompt)}</div>`}<div class="chips">${s.variants.map(v =>
+  `<button class="chip${v.name === s.auto ? ' pick' : ''}" data-src="${esc(v.file)}" title="${esc(v.note || '')}">
+  ${esc(v.name)}${v.name === s.auto ? ' (pick)' : ''}${v.seconds ? ' · ' + v.seconds.toFixed(1) + ' s' : ''}</button>`).join('')}</div></div>`;
+
+const book = document.getElementById('bookPage');
+book.innerHTML = `<img class="pg" src="book/${esc(page.page)}" alt="Arcane spellbook page">` +
+  page.tabs.map(t => `<img class="tab" src="book/${esc(t.d)}" alt="" style="top:${(t.y / 480 * 100).toFixed(2)}%">`).join('') +
+  `<img class="tab" src="book/${esc(page.tab_u)}" alt="Arcane tab" style="top:${(page.tab_y / 480 * 100).toFixed(2)}%">` +
+  spells.map(s => `<button class="sp" data-id="${s.id}" aria-label="${esc(s.name)}" style="left:${((s.x - s.w / 2) / 640 * 100).toFixed(2)}%;
+    top:${((s.y - s.h / 2) / 480 * 100).toFixed(2)}%;width:${(s.w / 640 * 100).toFixed(2)}%;height:${(s.h / 480 * 100).toFixed(2)}%">
+    <img src="book/${esc(s.b)}" alt=""><img class="a" src="book/${esc(s.a)}" alt=""></button>`).join('');
+const tabImgs = book.querySelectorAll('img.tab');
+const fitTabs = () => { const w = book.clientWidth; tabImgs.forEach(i => { i.style.width = (w * 48 / 640) + 'px'; }); };
+new ResizeObserver(fitTabs).observe(book);
+
+const detail = document.getElementById('detail');
+function showSpell(id) {
+  const s = spells.find(x => x.id === id);
+  book.querySelectorAll('.sp').forEach(b => b.classList.toggle('on', +b.dataset.id === id));
+  detail.innerHTML = `<div class="lv">Level ${s.id} · ${esc(s.mastery)}</div><h2>${esc(s.name)}</h2><p>${esc(s.note)}</p>
+    <div class="kv"><b>SP, Standard</b><span>${esc(s.sp)}</span><b>SP, MAW</b><span>${esc(s.sp_maw)}</span>
+    <b>Effects</b><span>${s.effects.length}</span><b>Captures</b><span>${s.shots.length}</span></div>
+    ${s.sounds.map(x => chipsHtml(x, true)).join('')}<p><a href="#spell-${s.id}">Effects and captures</a></p>`;
+}
+book.addEventListener('click', e => { const b = e.target.closest('.sp'); if (b) showSpell(+b.dataset.id); });
+showSpell(11);
+
+document.getElementById('leaves').innerHTML = spells.map(s => `<article class="leaf" id="spell-${s.id}">
+  <div><div class="pic"><img src="book/${esc(s.a)}" alt="${esc(s.name)} picture" loading="lazy"></div>
+    <p class="small soft">Level ${s.id} · ${esc(s.mastery)} · ${esc(s.sp)} SP (MAW ${esc(s.sp_maw)})</p></div>
+  <div><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p>
+    <div class="shots">${s.shots.map(sh => `<figure><img src="${esc(sh.file)}" alt="${esc(s.name)}, ${esc(sh.group)}"
+      loading="lazy" data-big="${esc(sh.file)}"><figcaption>${esc(sh.group)} · ${sh.t.toFixed(2)} s</figcaption></figure>`).join('')}</div>
+    ${s.sounds.map(x => chipsHtml(x, false)).join('')}
+    <details class="fx"><summary>${s.effects.length} effect${s.effects.length > 1 ? 's' : ''} in the library</summary>
+      ${s.effects.map(f => `<p><b>${esc(f.name || f.id)}</b> <code>${esc(f.id)}</code><br>${esc(f.description)}</p>`).join('')}</details>
+  </div></article>`).join('');
+
+document.getElementById('artGrid').innerHTML = DATA.art.map(a =>
+  `<figure><img src="${esc(a.file)}" alt="${esc(a.caption)}" loading="lazy"><figcaption>${esc(a.caption)}</figcaption></figure>`).join('');
+
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip[data-src]');
+  if (chip) { play(chip.dataset.src, chip); return; }
+  const big = e.target.closest('img[data-big]');
+  if (big) { document.getElementById('boxImg').src = big.dataset.big; document.getElementById('box').showModal(); }
+});
+document.getElementById('boxClose').addEventListener('click', () => document.getElementById('box').close());
+
+// Time Stop stage.
+const ts = spells.find(s => s.id === 11);
+const shot = (group, t) => (ts.shots.find(x => x.file.includes(group) && Math.abs(x.t - t) < 0.001) || ts.shots[0]).file;
+const pickOf = job => { const s = ts.sounds.find(x => x.job === job); return s.variants.find(v => v.name === s.auto).file; };
+const stage = document.getElementById('stage'), frame = document.getElementById('frame'), flash = document.getElementById('flash');
+const dial = document.getElementById('dial'), hand = document.getElementById('hand'), num = document.getElementById('num');
+document.getElementById('dialImg').src = DATA.art.find(a => a.file.includes('dial')).file;
+hand.src = DATA.art.find(a => a.file.includes('hand')).file;
+frame.src = shot('15_time_stop_cast', 0.15);
+const skill = document.getElementById('skill'), rule = document.getElementById('rule');
+const duration = () => Math.min(10, 3 + 0.2 * +skill.value);
+const showRule = () => { document.getElementById('skillVal').textContent = skill.value;
+  rule.textContent = `${duration().toFixed(1)} s frozen, ${Math.min(3, 1 + Math.floor(+skill.value / 10))} casts a day`; };
+skill.addEventListener('input', showRule); showRule();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const pulse = (ms) => flash.animate([{opacity: 0}, {opacity: .95, offset: .25}, {opacity: 0}], {duration: ms, easing: 'ease-out'});
+let running = false;
+document.getElementById('cast').addEventListener('click', async () => {
+  if (running) return; running = true; const btn = document.getElementById('cast'); btn.disabled = true;
+  const total = duration();
+  play(pickOf('time_stop_cast'));
+  frame.src = shot('15_time_stop_cast', 0.15); await wait(380);
+  pulse(900); frame.src = shot('15_time_stop_cast', 0.4); await wait(380);
+  frame.src = shot('15_time_stop_cast', 0.55); await wait(600);
+  frame.src = shot('16_time_stop_hold', 1.5); stage.classList.add('frozen');
+  const loop = new Audio(pickOf('time_stop_loop')); loop.loop = true; loop.volume = .7; loop.play().catch(() => {});
+  const start = performance.now(); let lastWhole = Math.ceil(total);
+  num.textContent = lastWhole; hand.style.transform = 'rotate(0deg)';
+  await new Promise(done => {
+    const step = now => {
+      const left = Math.max(0, total - (now - start) / 1000);
+      hand.style.transform = `rotate(${(1 - left / total) * 360}deg)`;
+      const whole = Math.ceil(left);
+      if (whole !== lastWhole && left > 0) { lastWhole = whole; num.textContent = whole;
+        dial.classList.toggle('last', whole <= 3);
+        new Audio(pickOf(whole <= 3 ? 'time_stop_tick_final' : 'time_stop_tick')).play().catch(() => {}); }
+      if (left > 0) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+  loop.pause(); num.textContent = '0'; play(pickOf('time_stop_end'));
+  frame.src = shot('17_time_stop_end', 0.2); pulse(700); stage.classList.remove('frozen'); dial.classList.remove('last');
+  await wait(350); frame.src = shot('17_time_stop_end', 0.5); await wait(700); frame.src = shot('17_time_stop_end', 0.9);
+  running = false; btn.disabled = false;
+});
+}
+</script>
+</body>
+</html>

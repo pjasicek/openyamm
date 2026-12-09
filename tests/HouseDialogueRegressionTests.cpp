@@ -1073,6 +1073,47 @@ TEST_CASE("generic actor news falls back to merged continent topics after area t
     CHECK(newsText->find("Sweet Water") != std::string::npos);
 }
 
+TEST_CASE("generic actors falling back to continent news do not all say the first row")
+{
+    // Issue #98: every NWC developer (group 85, placeholder news 51, no area news) talked about Sweet Water.
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Game::MergedNewsTopicTable continentNewsTable;
+    REQUIRE(continentNewsTable.loadFromRows({
+        {"Continent", "Topic Name", "Text"},
+        {"3", "361", "361"},
+        {"3", "362", "362"},
+        {"3", "363", "363"},
+        {"2", "800", "800"},
+    }));
+
+    OpenYAMM::Game::MapStatsEntry nwc = {};
+    nwc.id = 203;
+    nwc.fileName = "znwc.blv";
+    nwc.mergedContinentId = 3;
+
+    const auto newsIdFor = [&](size_t actorIndex)
+    {
+        const std::optional<OpenYAMM::Game::GenericActorDialogResolution> resolution =
+            OpenYAMM::Game::resolveGenericActorDialog(
+                "znwc.blv", "Peasant", 85, OpenYAMM::Game::EventRuntimeState{}, gameData.npcDialogTable, nullptr,
+                &nwc, nullptr, &continentNewsTable, nullptr, nullptr, nullptr, nullptr, 0, actorIndex);
+        REQUIRE(resolution.has_value());
+        return resolution->newsId;
+    };
+
+    std::set<uint32_t> newsIds;
+
+    for (size_t actorIndex = 0; actorIndex < 20; ++actorIndex)
+    {
+        const uint32_t newsId = newsIdFor(actorIndex);
+        CHECK_EQ(newsIdFor(actorIndex), newsId);
+        CHECK((newsId == 361 || newsId == 362 || newsId == 363));
+        newsIds.insert(newsId);
+    }
+
+    CHECK_EQ(newsIds.size(), 3u);
+}
+
 TEST_CASE("generated generic actors use merged NPC names, professions, and rarity caps")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
@@ -3565,6 +3606,56 @@ TEST_CASE("house service guild spellbook stock offers its world's books up to th
     }
 }
 
+TEST_CASE("MM8 guilds sell as many spells per school as in the original MM8")
+{
+    // MM8-Rel.exe keeps one cap per guild house (0x5031d8, house 139-148); MMerge's ranks had capped the Guilds of
+    // Light and Dark at 9, so Armageddon and Souldrinker were never sold in MM8 (GitHub issue 89).
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    const std::vector<std::pair<uint32_t, int>> expectedCaps = {
+        {182, 4},  // Cures and Curses, Dagger Wound
+        {184, 7},  // Vexation's Hexes, Ravenshore
+        {183, 11}, // Elemental Guild, Alvar
+        {185, 10}, // Protective Magic, Regna
+        {170, 11}, // Guild of Light, Murmurwoods
+        {175, 11}, // Guild of Dark, Shadowspire
+        {186, 11}, // Self Guild, Ravenshore
+        {187, 4},  // Self Study, Alvar
+        {188, 7},  // Guild of Mind, Balthazar Lair
+    };
+
+    for (const auto &[houseId, cap] : expectedCaps)
+    {
+        const OpenYAMM::Game::HouseEntry *pGuild = gameData.houseTable.get(houseId);
+        REQUIRE(pGuild != nullptr);
+        CHECK_EQ(pGuild->worldId, "mm8");
+        CHECK_MESSAGE(pGuild->spellbookStockRule.quality == cap, "house ", houseId);
+    }
+
+    constexpr uint32_t ShadowspireDarkGuildHouseId = 175;
+    constexpr uint32_t ArmageddonBookId = 497;
+    constexpr uint32_t SouldrinkerBookId = 498;
+    OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+    const OpenYAMM::Game::HouseEntry *pDarkGuild = gameData.houseTable.get(ShadowspireDarkGuildHouseId);
+    REQUIRE(pDarkGuild != nullptr);
+    const std::vector<OpenYAMM::Game::InventoryItem> &stock = OpenYAMM::Game::HouseServiceRuntime::ensureStock(
+        harness.party(),
+        gameData.itemTable,
+        gameData.standardItemEnchantTable,
+        gameData.specialItemEnchantTable,
+        *pDarkGuild,
+        harness.worldRuntime().gameMinutes(),
+        OpenYAMM::Game::HouseStockMode::GuildSpellbooks);
+    std::set<uint32_t> books;
+
+    for (const OpenYAMM::Game::InventoryItem &item : stock)
+    {
+        books.insert(item.objectDescriptionId);
+    }
+
+    CHECK(books.contains(ArmageddonBookId));
+    CHECK(books.contains(SouldrinkerBookId));
+}
+
 TEST_CASE("spellbooks are gated to their own world's design")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
@@ -3771,6 +3862,7 @@ TEST_CASE("every legacy basic skill house type exposes its OE and MMerge assignm
         {"Body Guild", {"BodyMagic", "Meditation"}},
         {"Light Guild", {"LightMagic"}},
         {"Dark Guild", {"DarkMagic"}},
+        {"Arcane Guild", {"ArcaneMagic", "Learning"}},
         {"Thieves guild", {"Dagger", "Merchant", "IdentifyItem", "Perception", "DisarmTraps"}},
         {"Merc Guild", {"Unarmed", "Dodging", "Armsmaster", "DisarmTraps"}},
         {"Temple", {"Unarmed", "Dodging", "Regeneration", "Merchant"}},
@@ -3819,7 +3911,7 @@ TEST_CASE("every legacy basic skill house type exposes its OE and MMerge assignm
     offeredSkills.erase(std::unique(offeredSkills.begin(), offeredSkills.end()), offeredSkills.end());
 
     std::vector<std::string> expectedLegacyHouseSkills = {
-        "AirMagic", "Alchemy", "Armsmaster", "Axe", "BodyMagic", "Bodybuilding", "Bow", "ChainArmor",
+        "AirMagic", "Alchemy", "ArcaneMagic", "Armsmaster", "Axe", "BodyMagic", "Bodybuilding", "Bow", "ChainArmor",
         "Dagger", "DarkMagic", "DisarmTraps", "Dodging", "EarthMagic", "FireMagic", "IdentifyItem",
         "IdentifyMonster", "Learning", "LeatherArmor", "LightMagic", "Mace", "Meditation", "Merchant",
         "MindMagic", "Perception", "PlateArmor", "Regeneration", "RepairItem", "Shield", "Spear",
@@ -9409,4 +9501,39 @@ TEST_CASE("an actor with an NPC id is named as its NPC's talk title names it, af
     CHECK_EQ(OpenYAMM::Game::resolveMapDeltaActorName(monsters, actor, names), "Peasant");
     actor.npcId = 4046;
     CHECK_EQ(OpenYAMM::Game::resolveMapDeltaActorName(monsters, actor, {}), "Peasant");
+}
+
+TEST_CASE("an event's choice box shows up to eight buttons, every other dialog five (Kore S-3)")
+{
+    using OpenYAMM::Game::EventDialogAction;
+    using OpenYAMM::Game::EventDialogActionKind;
+    using OpenYAMM::Game::EventDialogContent;
+    const auto dialogWith =
+        [](size_t count, EventDialogActionKind kind)
+        {
+            EventDialogContent dialog = {};
+
+            for (size_t index = 0; index < count; ++index)
+            {
+                EventDialogAction action = {};
+                action.kind = kind;
+                action.id = uint32_t(index);
+                action.label = "Row " + std::to_string(index + 1);
+                dialog.actions.push_back(action);
+            }
+
+            return dialog;
+        };
+
+    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(EventDialogContent{}), 0);
+    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(3, EventDialogActionKind::EventChoice)), 3);
+    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(8, EventDialogActionKind::EventChoice)), 8);
+    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(11, EventDialogActionKind::EventChoice)), 8);
+    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(7, EventDialogActionKind::NpcTopic)), 5);
+    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(dialogWith(7, EventDialogActionKind::HouseService)), 5);
+
+    // A box that mixes a choice with anything else stays at five.
+    EventDialogContent mixed = dialogWith(7, EventDialogActionKind::EventChoice);
+    mixed.actions.back().kind = EventDialogActionKind::NpcTopic;
+    CHECK_EQ(OpenYAMM::Game::eventDialogVisibleActionCount(mixed), 5);
 }

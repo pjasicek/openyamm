@@ -1,0 +1,10 @@
+A powerful magical force blast pushed from open hands: a deep thunderous whump of compressed air, a rippling wall of glassy shimmering energy sweeping outward, a heavy rushing gust, a resonant ringing hum after. One isolated close game sound, no music, no voice, no fire.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

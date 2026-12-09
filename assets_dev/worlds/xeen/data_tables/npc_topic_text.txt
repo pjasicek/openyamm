@@ -70,9 +70,10 @@
 40454	"I'm sorry, but I cannot do any work on land that you do not own! Buy some land and we'll talk."	m9 npc 4403 Quest	Xeen
 40455	"While building the rest of your castle, a worker came back from the tundra white as a sheet. The Golem Dungeon, by the lagoon, is stuffed with Megacredits, he says. And golems. Mostly golems."	m9 npc 4201 Quest	Xeen
 40456	"The workers have finished cleaning out the rubble and patching up the stone work. You should go inside and have a look around. Oh, one more thing. One of the workers swears the Tomb of a Thousand Terrors, out in the lagoon, is full of Megacredits. He won't go back for them. I thought you might."	m9 npc 4201 Quest	Xeen
-40457	If you have enough Megacredits you should think about building up your castle. The King's engineers should be able to help you.	m9 npc 4201 Quest	Xeen
+40457	"Walls and a keep. Most lords would stop there. The old dungeon is still caved in, and digging under a royal castle takes an Excavation Permit from Artemus. Emerson won't lift a shovel without one."	m9 npc 4201 Quest	Xeen
+40458	If you have enough Megacredits you should think about building up your castle. The King's engineers should be able to help you.	m9 npc 4201 Quest	Xeen
 40500	"Three places. The Temple of Yak in Rivercity's south woods. The Tomb of a Thousand Terrors in the lagoon. The Golem Dungeon in the tundra, by the lagoon. Evil people hoard Megacredits. Don't ask me why."	m10 npc 4403 Quest	Xeen
-40501	"King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each."	m10 npc 4403 Quest	Xeen
+40501	"King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each. The dungeon wants a permit as well, but that's a long way off."	m10 npc 4403 Quest	Xeen
 40502	"The Temple of Yak. Mirabeth's Elixir of Restoration is kept somewhere inside, and the King's Megacredits too, they say. Incense, old stone, and something underneath that the incense is there to hide."	m10.yak_arrival text	Xeen
 40503	King's Megacredits!	m10.yak_treasury text	Xeen
 40504	The strongbox is empty.	m10.yak_treasury else_text	Xeen
@@ -108,7 +109,7 @@
 40705	"The gate stays shut. A guard calls down: ""No strangers! Every city needs a pass since Alamar took over. Get one, or do the Mayor a favour and deal with the gremlins' court."""	m14.gate fail_text	Xeen
 40706	The guard unbars the gate and waves you out. 'Out is free. In takes a pass.'	m14.let_out text	Xeen
 40750	Still have it? Good. Keep it away from my herbs. The mint went purple.	m15 npc 4904 Quest	Xeen
-40751	"Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that."	m15 npc 4904 Quest	Xeen
+40751	"Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that. And take this ring for your trouble. I made it for myself, but you look like people who get poisoned."	m15 npc 4904 Quest	Xeen
 40752	"The Pharaoh's orb wants to go home, but first it must see Ellinger. I don't make the rules. The orb does."	m15 npc 4921 Quest	Xeen
 40753	"Let me see... This orb belongs to the Dragon Pharaoh, in his pyramid in the desert. But first it must see Ellinger, the Queen's wizard. He locked himself in his tower with traps, so you will need his key, and at the top his tower will ask whom you seek: say his name, 'Ellinger'."	m15 npc 4921 Quest	Xeen
 40754	"I see a bird in a cage on an island, and a sad man in a castle. Free the one and the other will smile."	m15 npc 4921 Fortune	Xeen
@@ -154,7 +155,7 @@
 41002	The Queen is gone. What is a captain without a queen? A man in a chair. Leave me be.	m20 npc 5004 The Queen	Xeen
 41050	"Darzog's Tower. The Skeleton Key turns, and the door that has been sealed since Crodo vanished swings in on cold air. Artemus was right about the Baron: somewhere above, Crodo still lives. And the air itself is wrong. Every spell you shape comes out at half its strength, and so does every spell cast at you. The ward was laid against a company; one alone slips half through it. The stairs climb the west and east halls in turn; the Baron keeps the top floor."	m21.arrival state 0	Xeen
 41051	"Darzog's Tower. The Skeleton Key turns, and the door that has been sealed since Crodo vanished swings in on cold air. Artemus was right about the Baron: somewhere above, Crodo still lives. And the air itself is wrong. Every spell you reach for dies before it is shaped. Here you fight with steel. The stairs climb the west and east halls in turn; the Baron keeps the top floor."	m21.arrival state 1	Xeen
-41052	"Baron Darzog falls. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."	m21.darzog text	Xeen
+41052	"Baron Darzog falls, and his crystal-studded blade, Malice, clatters to the stones. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."	m21.darzog text	Xeen
 41053	"Crodo the Overseer, thin and grey, gets up from his stool. ""Thank you for rescuing me from Darzog's clutches. I didn't know that someone else had received my message. Listen. The man at the King's side is not Prince Roland. I struck him with Dancing Blades and saw what he is: Lord Xeen, an undead general who serves a greater master. Xeen's hideout is just above us in the clouds. You will need the sword the adventurers were working on in the dungeon of Newcastle to defeat Lord Xeen. Ask Artemus for leave to dig it out. The vault's word is 'laboratory'. You must make haste. Xeen plans to summon an army from the Darkside to conquer our world."" Darzog's ward still holds him, but it is fading. He has strength for one small spell, and he spends it on going home. He touches your hand, says a word, and is gone."	m21.crodo text	Xeen
 41054	"Crodo's stool, and the marks of his chain on the wall."	m21.crodo else_text	Xeen
 41100	"Dig, and say nothing at table. He smiles at me now. He never used to smile."	m22 npc 4402 Quest	Xeen
@@ -163,6 +164,7 @@
 41103	"A permit, signed and sealed, and five Megacredits. Lovely. The old dungeon was caved in by the bolt that took the castle. My men will have it open by the time you get there."	m22 npc 4403 Quest	Xeen
 41104	"The permit's fine. The Megacredits aren't here. Five, please. Digging is the expensive kind of building."	m22 npc 4403 Quest	Xeen
 41105	"No digging without a permit. I don't make the rules. Artemus does, and he's very fond of them."	m22 npc 4403 Quest	Xeen
+41106	"The dungeon? Caved in when the bolt took the castle, and digging under a royal castle takes an Excavation Permit. Artemus signs those, and he won't sign anything while Crodo is missing. Hold on to your Megacredits: it's five more when the day comes."	m22 npc 4403 Quest	Xeen
 41150	"Scratched into the stone, in a hurried hand: 1: la"	m23.syllable_la text	Xeen
 41151	Scratched into the stone: 2: bo	m23.syllable_bo text	Xeen
 41152	Scratched into the stone: 3: ra	m23.syllable_ra text	Xeen
@@ -206,7 +208,7 @@
 41260	The griffin lifts you over the walls and sets you down on the battlements.	m25.gate_flight text	Xeen
 41261	Bats boil out of the towers and beat you out of the sky.	m25.bat_storm text	Xeen
 41300	"It is good to see you again, my friends, but I cannot spend much time talking. I must see to my magical duties, and you must see to yours. The world is depending on us."	m26 npc 4954 Quest	Xeen
-41301	Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Go with my blessing.	m26 npc 4954 Quest	Xeen
+41301	"Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Take this ring: one of my experiments with the disks' energy. Unlike some of the others, it stays in this dimension. Go with my blessing."	m26 npc 4954 Quest	Xeen
 41302	This is fantastic! Your speedy delivery has kept us on track. The dungeon returns now. Just five more discs will bring back the last of the castle.	m26 npc 4954 Quest	Xeen
 41303	So close! Just five discs will finish the castle. The key must be in that section!	m26 npc 4954 Quest	Xeen
 41304	"Thanks for the discs, but I still need five to restore the dungeon. I would like to restore the third level first, but the mathematics forbid it. Carry on."	m26 npc 4954 Quest	Xeen
@@ -270,7 +272,7 @@
 41465	The strange alien device seems to be dormant.	m29.alien_device state 0	Xeen
 41466	"Strange energy device. It hums, and holds you a moment too long. Your statistics have all been raised by one, but your age has also increased by five years."	m29.alien_device state 1	Xeen
 41500	Olympus. Soul Storage. One box. Do not open the others' doors; the gods are touchy about their storage.	m30 npc 5453 Quest	Xeen
-41501	"Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it."	m30 npc 5453 Quest	Xeen
+41501	"Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it. And wear my medallion: it was made when the two halves of this world were one."	m30 npc 5453 Quest	Xeen
 41502	"Chosen Ones may ride, the Pharaoh says. He doesn't pay the fare, mind: that's yours. Up we go: Castleview's jetty, Sandcaster's, or Lakeside's dock, twice a week, and the clouds do the rest."	m30 npc 5607 The boats	Xeen
 41503	"My boats sail the sky, friends, and only for those the Dragon Pharaoh has chosen. Come back with his word and I'll take you up to Olympus."	m30 npc 5607 The boats	Xeen
 41504	"The rope hangs straight and still in the tree's crown. This time, it seems, it will take you all the way up."	m30.grove_rope text	Xeen
@@ -504,7 +506,7 @@
 42556	"The last leaf. Then winter may begin. Here is the last Snowflake of Winter; carry it to the Spring Druid, by Pitchfork Creek in Vertigo's meadows."	q-c1 npc 4529 Winter	Xeen
 42557	"I am the Winter Druid. Bring me the last fallen Leaf of Autumn, or winter waits, and so does everything after it."	q-c1 npc 4529 Winter	Xeen
 42558	Spring comes to those who wait. You did not wait; you walked. That works too.	q-c1 npc 4048 Quest	Xeen
-42559	"The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you."	q-c1 npc 4048 Quest	Xeen
+42559	"The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you. Take this belt as well: it holds all four seasons, and it will not ask for them back."	q-c1 npc 4048 Quest	Xeen
 42560	"I require the last snowflake of Winter before I can give you the Last Raindrop of Spring and your reward. The Summer Druid begins the year, in the west."	q-c1 npc 4048 Quest	Xeen
 42600	The fountain runs again and the tavern charges for water again. Rivercity is back to normal. I'm not sure that's a compliment.	q-c2 npc 4151 Quest	Xeen
 42601	Thank you for returning my pendant. Please accept the Enchant Item spell as your reward. I will also return the drinking fountain to normal. And the spellcasters among you have earned a better title than 'that lot with the pendant'.	q-c2 npc 4151 Quest	Xeen
@@ -520,7 +522,7 @@
 42655	The Robber Boss falls. A ring of heavy keys hangs at his belt.	q-c3.boss text	Xeen
 42656	"The chest is locked with a little silver lock. The Princess's, and she hasn't said you may."	q-c3.bedroom_chest fail_text	Xeen
 42700	"The pagoda is quiet again. I sweep it every morning. The ninjas never swept. Someone lives in the cellar, though. I leave rice by the shrine."	q-c4 npc 4521 Quest	Xeen
-42701	"You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates."	q-c4 npc 4521 Quest	Xeen
+42701	"You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates. And take my old gauntlets. My hands are too old for them now; yours are not."	q-c4 npc 4521 Quest	Xeen
 42702	There are still Ninja in my Pagoda. I cannot go home until they are gone.	q-c4 npc 4521 Quest	Xeen
 42703	"I am a peace loving old monk driven from my sacred home. I used to live in the Pagoda due south from here until the Evil Ninja clan drove me out. I am too old to fight, but perhaps you, being so strong and well-armed, could rid my home of these evil clansmen. I could reward you."	q-c4 npc 4521 Quest	Xeen
 42704	"A monk who has not been initiated? Sit. Breathe. Stand up. That's all it is, really. The rest you already did."	q-c4 npc 4521 Promotion	Xeen
@@ -651,7 +653,7 @@
 43303	"Oh mighty heroes, your fame precedes you. Recently, a group of cyclops established an outpost near our lands, in the Land of the Giants to the south-west. They are cruel monsters that eat anyone they can catch. Please destroy them for us. We will give you what we can in return for your help."	q-c16 npc 4524 Quest	Xeen
 43304	You destroy the outpost. Glom will be pleased.	q-c16.outpost text	Xeen
 43350	"The forest is quiet again. The sprites are merely rude now, which for sprites is peace."	q-c17 npc 4154 Quest	Xeen
-43351	You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward. And any of you with elven blood in the dark: kneel. The wand remembers its own.	q-c17 npc 4154 Quest	Xeen
+43351	"You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward, and this cloak the faeries wove for me. And any of you with elven blood in the dark: kneel. The wand remembers its own."	q-c17 npc 4154 Quest	Xeen
 43352	"The Sprites still possess my Wand. Try harder. Their nest lies in the hollow at the heart of the woods, west of my ring of stones."	q-c17 npc 4154 Quest	Xeen
 43353	"A terrible thing has happened. My Wand of Faery Magic has been stolen by the Sprites. Without the Wand in my possession, my powers of magic are reduced. Now that the Sprites possess my Wand they are crazed with power, attacking anyone in the forest. Their nest lies in the hollow at the heart of the woods, west of my ring of stones. If you return my Wand I will reward you handsomely."	q-c17 npc 4154 Quest	Xeen
 43354	"Elven blood in the dark, and the wand remembers it. Rise, Patriarch."	q-c17 npc 4154 Promotion	Xeen
@@ -979,7 +981,7 @@
 44707	"""I think we're ready for that lesson right now."" Blastem smiles. It is not a nice smile."	q-d14 npc 5248 The lesson	Xeen
 44708	It's always a pleasure to be able to converse with other beings as intelligent as I. Xenoc keeps his door where nobody looks for it. Wizards like that never stop admiring themselves: try his mirror.	q-d14 npc 5248 Boots licked	Xeen
 44709	"Xenoc falls, still in the middle of a sentence about his betters."	q-d14.xenoc text	Xeen
-44710	"Morgana is dead. Her robes keep glowing for a while, out of habit."	q-d14.morgana text	Xeen
+44710	"Morgana is dead. Her robes keep glowing for a while, out of habit. Her cloak, Hexweave, still glows when you take it."	q-d14.morgana text	Xeen
 44711	You have had your fill.	q-d14.orange_potion state 0	Xeen
 44712	"Orange Potion. It tastes of marmalade and arithmetic. (+2 Intellect, permanent)"	q-d14.orange_potion state 1	Xeen
 44713	You have had your fill.	q-d14.purple_potion state 0	Xeen
@@ -1135,7 +1137,7 @@
 45155	"Sandro rises from the floor as if nothing happened. ""I am Sandro, the most accomplished sorcerer to ever live in Xeen. Many years ago I separated my heart from my body to cheat death. It worked, but I am not wholly alive: I am a wretched and evil monster who must kill mortals to remain alive. Retrieve my heart from the sewers below here and I will finally be released, and you may have the treasure in this room."""	q-d23.sandro state 2	Xeen
 45156	"In a jar of green glass, in a fluid that should not still be warm: a heart, beating slowly."	q-d23.heart text	Xeen
 45157	An empty jar.	q-d23.heart else_text	Xeen
-45158	"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room as well as this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."	q-d23.release text	Xeen
+45158	"Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room, and to my ring, and to this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."	q-d23.release text	Xeen
 45159	Sandro waits. Without his heart there is nothing to give him but another fight.	q-d23.release fail_text	Xeen
 45160	"Sandro laughs, a dry sound. ""Asked nicely. Very well."" He shows your casters how the heart is parted from the body, and what it costs. The Priests among you rise as Priests of Dark, the Wizards and Necromancers as Liches."	q-d23.ritual text	Xeen
 45161	Sandro: I have taught you all of it. Now the heart.	q-d23.ritual else_text	Xeen
@@ -1311,6 +1313,7 @@
 46052	"You killed my father. He would say that was the point of him. The clan follows strength, and you are strong. Kneel, Initiates, and rise in the shadows."	t2-clan npc 4530 Quest	Xeen
 46053	"Strong, yes. Ready, no. Come back when Queen Kalindra's walls are rising, and I will teach you what my father knew."	t2-clan npc 4530 Quest	Xeen
 46054	"My father's killers. Sit, if you like. Nobody here will try it twice."	t2-clan npc 4530 Quest	Xeen
+46055	"My father kept a blade he never let anyone see: Whisper. A forgotten master of the clan forged it to strike before it is heard. It made him quick, and it made him sleep badly. Take it. I would rather sleep."	t2-clan npc 4530 Whisper	Xeen
 46150	"Another servant of the light who has not knelt to Mok? Kneel. Crusaders rise as Heroes, Priests as Priests of Light. Mind the candles."	t2-later npc 4905 Promotion	Xeen
 46151	Another hunter the forest has not met? It has now. Walk it as its lord.	t2-later npc 5101 Promotion	Xeen
 46152	"The altar still hums. Bow and spell together? Stand in its light. Rise, Master Archer."	t2-later npc 4952 Promotion	Xeen

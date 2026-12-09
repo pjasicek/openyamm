@@ -1,6 +1,7 @@
 #include "engine/AssetFileSystem.h"
 
 #include <physfs.h>
+#include <yaml-cpp/yaml.h>
 #if defined(__ANDROID__)
 #include <SDL3/SDL_system.h>
 #endif
@@ -253,9 +254,74 @@ std::string canonicalPathKey(const std::filesystem::path &path)
     return (canonicalError ? path.lexically_normal() : canonicalPath).generic_string();
 }
 
+// world.yml `mount: on_request`: the world mounts only when asked for (InstalledContentOptions::requestedWorlds) or
+// active. Any other value, or none, mounts it as every world.
+bool worldMountsOnRequest(const std::filesystem::path &worldRoot)
+{
+    std::error_code error;
+    const std::filesystem::path manifestPath = worldRoot / "world.yml";
+
+    if (!std::filesystem::is_regular_file(manifestPath, error))
+    {
+        return false;
+    }
+
+    try
+    {
+        const YAML::Node mount = YAML::LoadFile(manifestPath.string())["mount"];
+        return mount && mount.IsScalar() && mount.as<std::string>() == "on_request";
+    }
+    catch (const std::exception &)
+    {
+        return false;
+    }
+}
+
+// The world folders of these roots that mount only on request and are neither requested nor the active world.
+std::vector<std::string> collectUnmountedWorldIds(
+    const std::vector<std::filesystem::path> &assetRoots,
+    const std::vector<std::string> &requestedWorlds,
+    const std::string &activeWorldId)
+{
+    std::vector<std::string> worldIds;
+
+    for (const std::filesystem::path &assetRoot : assetRoots)
+    {
+        std::error_code error;
+
+        for (std::filesystem::directory_iterator entry(assetRoot / WorldsDevelopmentRootName, error), end;
+             !error && entry != end; entry.increment(error))
+        {
+            std::error_code typeError;
+            const std::string worldId = toLowerAscii(entry->path().filename().string());
+
+            if (!entry->is_directory(typeError) || worldId == activeWorldId
+                || std::find(requestedWorlds.begin(), requestedWorlds.end(), worldId) != requestedWorlds.end()
+                || std::find(worldIds.begin(), worldIds.end(), worldId) != worldIds.end()
+                || !worldMountsOnRequest(entry->path()))
+            {
+                continue;
+            }
+
+            worldIds.push_back(worldId);
+        }
+    }
+
+    std::sort(worldIds.begin(), worldIds.end());
+    return worldIds;
+}
+
+bool isUnmountedWorld(const std::vector<std::string> &unmountedWorldIds, const std::filesystem::path &worldRoot)
+{
+    return !unmountedWorldIds.empty()
+        && std::binary_search(unmountedWorldIds.begin(), unmountedWorldIds.end(),
+            toLowerAscii(worldRoot.filename().string()));
+}
+
 std::vector<std::filesystem::path> collectExistingWorldPackageRoots(
     const std::filesystem::path &assetRoot,
-    const char *pPackageDirectoryName)
+    const char *pPackageDirectoryName,
+    const std::vector<std::string> &unmountedWorldIds)
 {
     std::vector<std::filesystem::path> packageRoots;
     const std::filesystem::path worldsRoot = assetRoot / WorldsDevelopmentRootName;
@@ -267,7 +333,7 @@ std::vector<std::filesystem::path> collectExistingWorldPackageRoots(
 
     for (const std::filesystem::directory_entry &entry : std::filesystem::directory_iterator(worldsRoot))
     {
-        if (!entry.is_directory())
+        if (!entry.is_directory() || isUnmountedWorld(unmountedWorldIds, entry.path()))
         {
             continue;
         }
@@ -291,7 +357,10 @@ std::vector<std::filesystem::path> collectExistingWorldPackageRoots(
     return packageRoots;
 }
 
-bool anyWorldPackageRootExists(const std::filesystem::path &assetRoot, const std::string &packageDirectoryName)
+bool anyWorldPackageRootExists(
+    const std::filesystem::path &assetRoot,
+    const std::string &packageDirectoryName,
+    const std::vector<std::string> &unmountedWorldIds)
 {
     const std::filesystem::path worldsRoot = assetRoot / WorldsDevelopmentRootName;
 
@@ -302,7 +371,8 @@ bool anyWorldPackageRootExists(const std::filesystem::path &assetRoot, const std
 
     for (const std::filesystem::directory_entry &entry : std::filesystem::directory_iterator(worldsRoot))
     {
-        if (entry.is_directory() && std::filesystem::is_directory(entry.path() / packageDirectoryName))
+        if (entry.is_directory() && !isUnmountedWorld(unmountedWorldIds, entry.path())
+            && std::filesystem::is_directory(entry.path() / packageDirectoryName))
         {
             return true;
         }
@@ -314,7 +384,8 @@ bool anyWorldPackageRootExists(const std::filesystem::path &assetRoot, const std
 bool packageDirectoryExistsForTier(
     const std::filesystem::path &assetRoot,
     const std::string &packageDirectoryName,
-    AssetScaleTier assetScaleTier)
+    AssetScaleTier assetScaleTier,
+    const std::vector<std::string> &unmountedWorldIds)
 {
     if (assetScaleTier == AssetScaleTier::X1)
     {
@@ -325,7 +396,7 @@ bool packageDirectoryExistsForTier(
 
     return std::filesystem::is_directory(assetRoot / scaledDirectoryName)
         || std::filesystem::is_directory(assetRoot / EngineDevelopmentRootName / scaledDirectoryName)
-        || anyWorldPackageRootExists(assetRoot, scaledDirectoryName);
+        || anyWorldPackageRootExists(assetRoot, scaledDirectoryName, unmountedWorldIds);
 }
 
 bool isZipArchivePath(const std::filesystem::path &path)
@@ -550,6 +621,23 @@ bool AssetFileSystem::initialize(
 
     const bool androidApkAssetRoot = isAndroidApkAssetRoot(assetRoot);
     const bool packagedAssetRoot = androidApkAssetRoot || isPackagedAssetRoot(assetRoot);
+    m_unmountedWorldIds.clear();
+
+    // Worlds mounted only on request (world.yml `mount: on_request`) live in development roots; a release ships none.
+    if (!packagedAssetRoot)
+    {
+        std::vector<std::filesystem::path> developmentRoots = {assetRoot};
+        developmentRoots.insert(developmentRoots.end(), m_installedContentOptions.extraMountRoots.begin(),
+            m_installedContentOptions.extraMountRoots.end());
+        std::vector<std::string> requestedWorlds;
+
+        for (const std::string &worldId : m_installedContentOptions.requestedWorlds)
+        {
+            requestedWorlds.push_back(normalizePackageId(worldId, worldId));
+        }
+
+        m_unmountedWorldIds = collectUnmountedWorldIds(developmentRoots, requestedWorlds, m_activeWorldId);
+    }
 
     if (!packagedAssetRoot && !validateTierDirectories(assetRoot))
     {
@@ -837,7 +925,8 @@ bool AssetFileSystem::mountDevelopmentOverlayRoot(const std::filesystem::path &e
     {
         std::error_code typeError;
 
-        if (entry->is_directory(typeError) && entry->path() != activeWorldRoot)
+        if (entry->is_directory(typeError) && entry->path() != activeWorldRoot
+            && !isUnmountedWorld(m_unmountedWorldIds, entry->path()))
         {
             worldRoots.push_back(entry->path());
         }
@@ -1556,7 +1645,7 @@ bool AssetFileSystem::validateMergedPackageRoots(
     }
 
     const std::vector<std::filesystem::path> worldPackageRoots =
-        collectExistingWorldPackageRoots(assetRoot, pPackageDirectoryName);
+        collectExistingWorldPackageRoots(assetRoot, pPackageDirectoryName, m_unmountedWorldIds);
     packageRoots.insert(packageRoots.end(), worldPackageRoots.begin(), worldPackageRoots.end());
 
     for (const std::filesystem::path &packageRoot : packageRoots)
@@ -1636,7 +1725,7 @@ bool AssetFileSystem::mountMergedWorldPackageRoots(
     }
 
     const std::vector<std::filesystem::path> worldPackageRoots =
-        collectExistingWorldPackageRoots(assetRoot, pPackageDirectoryName);
+        collectExistingWorldPackageRoots(assetRoot, pPackageDirectoryName, m_unmountedWorldIds);
 
     for (const std::filesystem::path &worldPackageRoot : worldPackageRoots)
     {
@@ -1834,6 +1923,23 @@ std::vector<std::string> AssetFileSystem::enumerate(const std::string &virtualPa
                 entries.emplace_back(*pEntry);
             }
         }
+    }
+
+    // A world mounted only on request is not among the worlds (world.yml `mount: on_request`, not requested).
+    std::string listedPath = m_unmountedWorldIds.empty() ? std::string() : normalizeVirtualPath(virtualPath);
+
+    while (!listedPath.empty() && listedPath.back() == '/')
+    {
+        listedPath.pop_back();
+    }
+
+    if (listedPath == WorldsDevelopmentRootName)
+    {
+        std::erase_if(entries,
+            [this](const std::string &entry)
+            {
+                return std::binary_search(m_unmountedWorldIds.begin(), m_unmountedWorldIds.end(), toLowerAscii(entry));
+            });
     }
 
     std::sort(entries.begin(), entries.end());
@@ -2111,7 +2217,8 @@ bool AssetFileSystem::validateTierDirectories(const std::filesystem::path &asset
         const bool packageDirectoryExists = packageDirectoryExistsForTier(
             assetRoot,
             requiredDirectory.pPackageDirectoryName,
-            assetScaleTier);
+            assetScaleTier,
+            m_unmountedWorldIds);
         const bool legacyDirectoryExists = requiredDirectory.pLegacyDirectoryName[0] != '\0'
             && legacyDirectoryExistsForTier(assetRoot, requiredDirectory.pLegacyDirectoryName, assetScaleTier);
         if (!packageDirectoryExists && !legacyDirectoryExists)
@@ -2273,6 +2380,7 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
                 resolvedPaths.push_back(root + "/icons" + assetScaleTierDirectorySuffix(tier) + suffix);
             }
             // No native or other-package fallback for a qualified icon request.
+            dropUnmountedWorldPaths(resolvedPaths);
             return resolvedPaths;
         }
     }
@@ -2327,7 +2435,31 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
         appendPathWithTierFallbacks(normalizedPath);
     }
 
+    dropUnmountedWorldPaths(resolvedPaths);
     return resolvedPaths;
+}
+
+void AssetFileSystem::dropUnmountedWorldPaths(std::vector<std::string> &paths) const
+{
+    if (m_unmountedWorldIds.empty())
+    {
+        return;
+    }
+
+    // The development root is mounted whole, so worlds/<id>/... of a world mounted only on request would still be read.
+    std::erase_if(paths,
+        [this](const std::string &path)
+        {
+            if (path.size() <= 7 || toLowerAscii(path.substr(0, 7)) != "worlds/")
+            {
+                return false;
+            }
+
+            const size_t separator = path.find('/', 7);
+            const std::string worldId = toLowerAscii(path.substr(7, separator == std::string::npos ? std::string::npos
+                                                                                                  : separator - 7));
+            return std::binary_search(m_unmountedWorldIds.begin(), m_unmountedWorldIds.end(), worldId);
+        });
 }
 
 std::string AssetFileSystem::normalizeVirtualPath(const std::string &virtualPath)

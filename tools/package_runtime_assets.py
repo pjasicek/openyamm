@@ -248,6 +248,18 @@ def read_world_manifest(source):
     return yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
 
 
+def released_worlds(worlds_root, names):
+    """The world packages a release ships, in order. A world mounted only on request (world.yml `mount: on_request`:
+    one being built, as Kore) is refused: it ships once the key is gone and the world is named in packs.yml."""
+    for name in names:
+        if not name or Path(name).name != name or name in (".", ".."):
+            raise ValueError(f"Invalid world package: {name}")
+        if read_world_manifest(worlds_root / name).get("mount") == "on_request":
+            raise ValueError(f"World package {name} is mounted only on request (world.yml mount: on_request); "
+                             "a release does not ship it")
+    return list(names)
+
+
 def table_contribution_files(source):
     """The files a world's manifest names as table contributions (world.yml tableContributions paths)."""
     return {entry["path"] for entry in read_world_manifest(source).get("tableContributions") or []
@@ -497,9 +509,7 @@ def main():
                           if not (name.startswith("rulesets/") and name.endswith(".md"))}
     if not args.engine_only:
         worlds = args.assets_root / "worlds"
-        for name in args.world or config.worlds:
-            if not name or Path(name).name != name or name in (".", ".."):
-                raise ValueError(f"Invalid world package: {name}")
+        for name in released_worlds(worlds, args.world or config.worlds):
             packages[name] = collect_entries(
                 worlds / name, model_textures=profile_root / "worlds" / name if profile_root else None,
                 surface_profile=args.profile,

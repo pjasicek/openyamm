@@ -49,6 +49,9 @@ CONTROLS = {
 }
 RANGE_VALUE_WIDTH = 26.6667
 RANGE_VALUE_HEIGHT = 11.7333
+# The Reset button left of a range that follows another (the HUD size groups).
+RESET_WIDTH = 54.0
+RESET_HEIGHT = 20.2667
 
 
 def capitalized(value):
@@ -102,7 +105,7 @@ def setting_rows(prefix, settings, measure):
             y += GROUP_TO_ROW
         id = prefix + capitalized(setting["id"])
         kind = setting["type"]
-        x = LABEL_X + (INDENT if setting.get("depends") else 0.0)
+        x = LABEL_X + (INDENT if setting.get("depends") or setting.get("follows") else 0.0)
         description = setting.get("desc", "")
         if kind == "steps":
             # A full-width slider under its label, with the chosen step named in the centre of the label line.
@@ -122,7 +125,8 @@ def setting_rows(prefix, settings, measure):
             control_x = CONTROL_RIGHT - RANGE_VALUE_WIDTH - 8.0 - width
         else:
             control_x = CONTROL_RIGHT - width
-        text_width = control_x - 16.0 - x
+        text_right = control_x - RESET_WIDTH - 8.0 if setting.get("follows") else control_x
+        text_width = text_right - 16.0 - x
         lines = measure.lines(description, text_width)
         block = LABEL_TO_DESCRIPTION + DESCRIPTION_LINE * lines if lines else LABEL_HEIGHT
         centre = y + block / 2
@@ -144,6 +148,9 @@ def setting_rows(prefix, settings, measure):
                                 RANGE_VALUE_WIDTH, RANGE_VALUE_HEIGHT,
                                 text=text("{" + setting["id"] + "}" + setting.get("unit", ""), "menu_lucida",
                                           "#eadfc6", 0.67765)))
+        if setting.get("follows"):
+            rows.append(element(id + "Reset", control_x - 8.0 - RESET_WIDTH, centre - RESET_HEIGHT / 2, RESET_WIDTH,
+                                RESET_HEIGHT, True))
         y += block + ROW_GAP
         if index + 1 == len(settings):
             y += GROUP_GAP - ROW_GAP

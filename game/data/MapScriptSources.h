@@ -59,11 +59,13 @@ std::string appendLuaGlobalScriptOverlays(
 
 std::vector<std::string> buildLuaSupportPathCandidates();
 
-// The common scripts of a map's world, all of its own folder (worlds/<world>/events/common/): world_common.lua and
-// common.lua, then <world>_common.lua, then its other <world>_*.lua by name (Xeen's generated xeen_quests.lua).
+// The common scripts of a map's world: first the shared scripts its world.yml names (sharedScripts, as
+// worldSharedScriptPaths gives them; Kore S-5), then its own folder (worlds/<world>/events/common/): world_common.lua
+// and common.lua, then <world>_common.lua, then its other <world>_*.lua by name (Xeen's generated xeen_quests.lua).
 std::vector<std::string> buildLuaWorldCommonPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
-    const std::string &worldId);
+    const std::string &worldId,
+    const std::vector<std::string> &sharedScriptPaths = {});
 
 std::string prependLuaSupport(
     const std::optional<std::string> &supportSource,

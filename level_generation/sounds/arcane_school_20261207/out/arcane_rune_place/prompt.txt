@@ -1,0 +1,10 @@
+A glowing magic rune etched onto a stone floor: a soft scraping shimmer tracing a circle, a gentle crystalline tone rising, ending in a low steady magical hum settling into place. One isolated close game sound, dry, no music, no voice.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 50
+loudness_db: -11

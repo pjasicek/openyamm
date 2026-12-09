@@ -62,14 +62,19 @@ def test_mm9_item_import_emits_stable_rows_and_readable_text(tmp_path: Path) -> 
     output_root = run_import(tmp_path)
     with (output_root / "data_tables" / "items.txt").open(encoding="utf-8", newline="") as source_file:
         rows = list(csv.reader(source_file, delimiter="\t"))
-    assert len(rows) == 392 + 99    # MASTERITEMLIST's imported items and MM9's own spellbooks
+    assert len(rows) == 392 + 99 + 11    # MASTERITEMLIST's imported items and MM9's own spellbooks, Arcane's too
     by_id = {int(row[0]): row for row in rows[1:]}
     # MM9's spellbooks (mm9_spellbooks.py): one per spell, drawn by mastery, World:mm9.
     assert by_id[10901][1:3] == ["mm9_spellbook_normal", "Torch Light"]
     assert by_id[10911][1:3] == ["mm9_spellbook_grandmaster", "Incinerate"]
     assert by_id[10921][1:3] == ["mm9_spellbook_master", "Fleet Foot"]    # Fly's slot is MM9's Fleet Foot
     assert by_id[10921][18] == "mm9:item/spellbook_fly"
-    assert {row[20] for item_id, row in by_id.items() if item_id >= 10901} == {"World:mm9"}
+    assert {row[20] for item_id, row in by_id.items() if item_id >= 10889} == {"World:mm9"}
+    # The Arcane books (spells 133-143) take the eleven ids below the others.
+    assert by_id[10889][1:3] == ["mm9_spellbook_normal", "Magic Arrow"]
+    assert by_id[10889][6] == "S133"
+    assert by_id[10899][1:3] == ["mm9_spellbook_grandmaster", "Time Stop"]
+    assert by_id[10899][18] == "mm9:item/spellbook_time_stop"
     assert by_id[10002][18] == "mm9:item/poor_sword"
     assert by_id[10002][3] == "40"   # the MM6-MM8 price of its 5.0 average damage
     assert by_id[10002][14:16] == ["14", "136"]

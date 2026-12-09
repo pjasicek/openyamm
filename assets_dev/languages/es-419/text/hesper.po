@@ -1969,6 +1969,19 @@ msgstr "Hesper: purificado."
 msgid "Hesper: infested."
 msgstr "Hesper: infestado."
 
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:412
+msgid ""
+"The second signal is clear now: a frozen moon, further out on the web."
+msgstr "La segunda señal ya es clara: una luna helada, más lejos en la Red."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:414
+msgid ""
+"A second signal answers on the web. It is too faint to follow while this hive lives."
+msgstr ""
+"Una segunda señal responde en la Red. Es demasiado débil para seguirla mientras esta colmena siga viva."
+
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:618
 msgid "A Bile Bloat bursts"

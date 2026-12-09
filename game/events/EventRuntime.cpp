@@ -12,7 +12,9 @@
 #include "game/gameplay/ReputationRuntime.h"
 #include "game/items/ItemGenerator.h"
 #include "game/party/PlaythroughStatistics.h"
+#include "game/StringUtils.h"
 #include "game/party/Party.h"
+#include "game/party/PartySpellSystem.h"
 #include "game/party/SkillData.h"
 #include "game/events/MechanismAudio.h"
 #include "game/events/MechanismDistance.h"
@@ -3268,6 +3270,12 @@ void EventRuntime::setVariableValue(
             }
 
             writeCharacterVariableValue(*pMember, variable.rawId, value);
+
+            if (variable.kind == VariableKind::BaseStat)
+            {
+                // Endurance, Intellect and Personality feed max HP and SP through their stat bonus thresholds.
+                GameMechanics::refreshCharacterBaseResources(*pMember, false, pParty->classMultiplierTable());
+            }
         }
 
         if (variable.kind == VariableKind::ActualStat
@@ -4077,6 +4085,12 @@ void EventRuntime::addVariableValue(
 
             const int32_t currentValue = readCharacterVariableValue(*pMember, variable.rawId);
             writeCharacterVariableValue(*pMember, variable.rawId, currentValue + value);
+
+            if (variable.kind == VariableKind::BaseStat)
+            {
+                // Endurance, Intellect and Personality feed max HP and SP through their stat bonus thresholds.
+                GameMechanics::refreshCharacterBaseResources(*pMember, false, pParty->classMultiplierTable());
+            }
         }
 
         if (variable.kind == VariableKind::ActualStat
@@ -4585,6 +4599,12 @@ void EventRuntime::subtractVariableValue(
 
             const int32_t currentValue = readCharacterVariableValue(*pMember, variable.rawId);
             writeCharacterVariableValue(*pMember, variable.rawId, currentValue - value);
+
+            if (variable.kind == VariableKind::BaseStat)
+            {
+                // Endurance, Intellect and Personality feed max HP and SP through their stat bonus thresholds.
+                GameMechanics::refreshCharacterBaseResources(*pMember, false, pParty->classMultiplierTable());
+            }
         }
 
         if (variable.kind == VariableKind::ActualStat
@@ -5337,6 +5357,30 @@ int luaFloorHeight(lua_State *pLuaState)
     return 1;
 }
 
+// evt.TownPortalRefusal(): why a Town Portal would be refused here and now (the map forbids it; the ruleset refuses it
+// with enemies near), or nil when one would open (PartySpellSystem::townPortalRefusal; Kore's and Hesper's way home).
+int luaTownPortalRefusal(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
+    const ISceneEventContext *pSceneEventContext = readonlySceneEventContext(pExecutionContext);
+    const IGameplayWorldRuntime *pWorldRuntime = dynamic_cast<const IGameplayWorldRuntime *>(pSceneEventContext);
+    const std::optional<std::string> refusal = pParty != nullptr && pWorldRuntime != nullptr
+        ? PartySpellSystem::townPortalRefusal(*pParty, *pWorldRuntime)
+        : std::nullopt;
+
+    if (refusal)
+    {
+        lua_pushstring(pLuaState, refusal->c_str());
+    }
+    else
+    {
+        lua_pushnil(pLuaState);
+    }
+
+    return 1;
+}
+
 int luaGetEnemyDetectorState(lua_State *pLuaState)
 {
     const LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
@@ -5385,9 +5429,13 @@ int luaSetMapActorPosition(lua_State *pLuaState)
     const float x = static_cast<float>(luaL_checknumber(pLuaState, 2));
     const float y = static_cast<float>(luaL_checknumber(pLuaState, 3));
     const float z = static_cast<float>(luaL_checknumber(pLuaState, 4));
+    // A fifth argument true (Kore W-12, indoors): a walker put in the air, ungrounded, falls from there.
+    const bool inAir = lua_gettop(pLuaState) >= 5 && luaEventBoolean(pLuaState, 5);
     lua_pushboolean(
         pLuaState,
-        pSceneEventContext != nullptr && pSceneEventContext->setMapActorPosition(actorIndex, x, y, z));
+        pSceneEventContext != nullptr
+            && (inAir ? pSceneEventContext->setMapActorPositionInAir(actorIndex, x, y, z)
+                      : pSceneEventContext->setMapActorPosition(actorIndex, x, y, z)));
     return 1;
 }
 
@@ -6375,6 +6423,72 @@ int luaGetPartyMemberPortraitId(lua_State *pLuaState)
     return 1;
 }
 
+// evt.GetPartyMemberName(index): the name of the party member at that index (from 0), or nil when there is none
+// (Kore S-1: the eating box names who eats).
+int luaGetPartyMemberName(lua_State *pLuaState)
+{
+    const Party *pParty = readableParty(pLuaState);
+    const lua_Integer memberIndex = luaL_checkinteger(pLuaState, 1);
+    const Character *pMember =
+        pParty != nullptr && memberIndex >= 0 ? pParty->member(static_cast<size_t>(memberIndex)) : nullptr;
+
+    if (pMember != nullptr)
+    {
+        lua_pushstring(pLuaState, pMember->name.c_str());
+    }
+    else
+    {
+        lua_pushnil(pLuaState);
+    }
+
+    return 1;
+}
+
+// evt.SetMapNote(id, x, y, text[, mapFile]) / evt.RemoveMapNote(id[, mapFile]): a pin of the event's own on the journal
+// map of the current map (or of mapFile), at (x, y) with its text; set again it moves. Ids are the script's, below the
+// player's own notes (PersonalJournalMapNoteIdBase): Kore's ripe Cradles use 121100 + N (S-2). Returns whether it was
+// set or removed.
+int luaSetMapNote(lua_State *pLuaState)
+{
+    Party *pParty = writableParty(pLuaState);
+    const EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
+    const lua_Integer noteId = luaL_checkinteger(pLuaState, 1);
+    JournalMapNote note;
+    note.x = static_cast<int32_t>(std::lround(luaL_checknumber(pLuaState, 2)));
+    note.y = static_cast<int32_t>(std::lround(luaL_checknumber(pLuaState, 3)));
+    note.text = luaL_checkstring(pLuaState, 4);
+    note.mapFileName = toLowerCopy(lua_gettop(pLuaState) >= 5 && lua_isstring(pLuaState, 5)
+            ? std::string(lua_tostring(pLuaState, 5))
+            : pRuntimeState != nullptr ? pRuntimeState->mapFileName : std::string());
+
+    if (pParty == nullptr || noteId <= 0 || noteId >= static_cast<lua_Integer>(PersonalJournalMapNoteIdBase)
+        || note.mapFileName.empty())
+    {
+        lua_pushboolean(pLuaState, 0);
+        return 1;
+    }
+
+    note.id = static_cast<uint32_t>(noteId);
+    pParty->campaign().setJournalMapNote(note);
+    lua_pushboolean(pLuaState, 1);
+    return 1;
+}
+
+int luaRemoveMapNote(lua_State *pLuaState)
+{
+    Party *pParty = writableParty(pLuaState);
+    const EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
+    const lua_Integer noteId = luaL_checkinteger(pLuaState, 1);
+    const std::string mapFileName = toLowerCopy(lua_gettop(pLuaState) >= 2 && lua_isstring(pLuaState, 2)
+            ? std::string(lua_tostring(pLuaState, 2))
+            : pRuntimeState != nullptr ? pRuntimeState->mapFileName : std::string());
+    const bool removed = pParty != nullptr && noteId > 0
+        && noteId < static_cast<lua_Integer>(PersonalJournalMapNoteIdBase)
+        && pParty->campaign().removeJournalMapNote(mapFileName, static_cast<uint32_t>(noteId));
+    lua_pushboolean(pLuaState, removed ? 1 : 0);
+    return 1;
+}
+
 int luaSetPartyMemberPortraitId(lua_State *pLuaState)
 {
     Party *pParty = writableParty(pLuaState);
@@ -6881,8 +6995,21 @@ int luaPlayVoiceLine(lua_State *pLuaState)
     line.seconds = static_cast<float>(luaL_optnumber(pLuaState, 3, 0.0));
     line.delaySeconds = static_cast<float>(luaL_optnumber(pLuaState, 4, 0.0));
     line.follows = lua_toboolean(pLuaState, 5) != 0;
+    // A sixth argument true: a passing remark, dropped while another line plays or waits (Kore, plan 10.6).
+    line.dropWhenBusy = lua_toboolean(pLuaState, 6) != 0;
     pRuntimeState->pendingVoiceLines.push_back(std::move(line));
     return 0;
+}
+
+// evt.VoiceQueueBusy(): whether a spoken line plays or waits now, or one was asked for since the queue last took the
+// lines (earlier in this event or this frame). A script that would say a passing remark asks first (Kore's
+// reactions); evt.PlayVoiceLine's sixth argument drops such a remark in the queue itself.
+int luaVoiceQueueBusy(lua_State *pLuaState)
+{
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    lua_pushboolean(pLuaState,
+        pRuntimeState != nullptr && (pRuntimeState->voiceQueueBusy || !pRuntimeState->pendingVoiceLines.empty()));
+    return 1;
 }
 
 // evt.VoiceLinesStarted(): the voice lines started on this map so far, in order: {text, sound, start, seconds,
@@ -7420,7 +7547,9 @@ int luaMoveDecoration(lua_State *pLuaState)
 // model's own clip name) once and returns to its own animation, or loops; an empty clip stops it. A list of clips
 // ({"ercc01a", "ercc01b", "ercc02"}) plays them one after another and `loop` applies to the last one: a scripted
 // moment that ends in a held pose (MM9's PlayAnim chains ending in a LoopAnim). `loop` "hold": the last clip plays once
-// and holds its last frame (MM9's PlayAnim that ends in DoNothing: Ercc passed out).
+// and holds its last frame (MM9's PlayAnim that ends in DoNothing: Ercc passed out). `overMotion` true (the fourth
+// argument, Kore): the clip shows while the actor's AI moves it too, until it ends (once) or is released (an empty clip,
+// evt.ClearActorPresentation); without it a moving body shows its gait (a flier's wings, a walk) over the clip.
 // evt.FaceActorTo(actor, x, y[, seconds]): the actor's model turns to face the point over the seconds (0: at once).
 // evt.ClearActorPresentation(actor): both end. Presentation only, runtime only.
 int luaPlayActorClip(lua_State *pLuaState)
@@ -7456,6 +7585,7 @@ int luaPlayActorClip(lua_State *pLuaState)
         const bool hold = lua_type(pLuaState, 3) == LUA_TSTRING && std::string(lua_tostring(pLuaState, 3)) == "hold";
         presentation.hold = hold;
         presentation.loop = !hold && lua_toboolean(pLuaState, 3) != 0;
+        presentation.overMotion = lua_toboolean(pLuaState, 4) != 0;
         presentation.clipSeconds = 0.0f;
     }
 
@@ -9199,6 +9329,23 @@ int pushAnswerStepsPrompt(lua_State *pLuaState, EventRuntimeState::PendingInputP
         lua_pop(pLuaState, 1);
     }
 
+    // The fifth argument {Title = "...", Picture = "<texture>"} heads an event's own box (Kore S-4); a box that is a
+    // conversation's or a house's keeps its own heading.
+    if (lua_type(pLuaState, 5) == LUA_TTABLE && pRuntimeState->pendingDialogueContext
+        && pRuntimeState->pendingDialogueContext->kind == DialogueContextKind::MapEvent)
+    {
+        lua_getfield(pLuaState, 5, "Title");
+        const char *pTitle = lua_tostring(pLuaState, -1);
+        pRuntimeState->pendingDialogueContext->headingTitle =
+            pTitle != nullptr ? localizedEventText(pLuaState, pTitle) : std::string();
+        lua_pop(pLuaState, 1);
+        lua_getfield(pLuaState, 5, "Picture");
+        const char *pPicture = lua_tostring(pLuaState, -1);
+        pRuntimeState->pendingDialogueContext->headingPicture =
+            pPicture != nullptr ? sanitizeEventString(pPicture) : std::string();
+        lua_pop(pLuaState, 1);
+    }
+
     if (!appendPendingMessageText(pLuaState, *pRuntimeState)
         && !currentLuaHandlerHasAddedMessage(pLuaState, *pRuntimeState)
         && prompt.text
@@ -9597,8 +9744,9 @@ bool luaValueToYaml(lua_State *pLuaState, int index, int depth, YAML::Node &node
 }
 
 // evt.SummonMonstersById{monster, x, y, z, count = n | {min, max}, tiers = {A, B, C}, radius, group, name,
-// hpScale, levelBonus, boss, speed, item, hostile, loot, seed, yawDegrees, patrol = {{x, y, z}, ...}, mm9 = {...},
-// effect, effectScale}: MAW's pseudoSpawnpoint. patrol and mm9 are a scene actor's patrol and mm9_ai (the MM9
+// hpScale, levelBonus, boss, speed, item, hostile, peaceful, loot, seed, yawDegrees, patrol = {{x, y, z}, ...},
+// mm9 = {...}, effect, effectScale}: MAW's pseudoSpawnpoint. hostile = false keeps the row's hostility, as a placed
+// monster's (an aggressive row attacks on sight); peaceful = true: no hostility at all until provoked. patrol and mm9 are a scene actor's patrol and mm9_ai (the MM9
 // placement: its wander path, script and ScriptParams, such as script_params = "1" for a Greater Demon's spawn-in),
 // given to every monster. effect is a world effect played where each monster stands as it appears (MM9's
 // DoClientFX on a spawned creature: an Imp gate's blue fire). Returns the count placed and their actor indices.
@@ -9626,6 +9774,9 @@ int luaSummonMonstersById(lua_State *pLuaState)
     request.levelBonus = luaIntegerField(pLuaState, 1, "levelBonus", 0);
     request.boss = luaBooleanField(pLuaState, 1, "boss", false);
     request.hostile = luaBooleanField(pLuaState, 1, "hostile", true);
+    // peaceful: no hostility until provoked, whatever the row's (hostile = false keeps the row's, as a placed monster).
+    request.peaceful = luaBooleanField(pLuaState, 1, "peaceful", false);
+    request.hostile = request.hostile && !request.peaceful;
     request.dropsLoot = luaBooleanField(pLuaState, 1, "loot", true);
     request.carriedItemId = luaUnsignedField(pLuaState, 1, "item", 0);
     request.seed = uint64_t(luaIntegerField(pLuaState, 1, "seed", 0));
@@ -10905,6 +11056,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "IsTurnBased", luaIsTurnBased);
     registerLuaFunction(pLuaState, "FloorHeight", luaFloorHeight);
     registerLuaFunction(pLuaState, "GetEnemyDetectorState", luaGetEnemyDetectorState);
+    registerLuaFunction(pLuaState, "TownPortalRefusal", luaTownPortalRefusal);
     registerLuaFunction(pLuaState, "SetMapActorPosition", luaSetMapActorPosition);
     registerLuaFunction(pLuaState, "KillMapActor", luaKillMapActor);
     registerLuaFunction(pLuaState, "AddMonsterLoot", luaAddMonsterLoot);
@@ -10912,6 +11064,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "GetMapActorHp", luaGetMapActorHp);
     registerLuaFunction(pLuaState, "CallMapHook", luaCallMapHook);
     registerLuaFunction(pLuaState, "SetMapActorHp", luaSetMapActorHp);
+    registerLuaFunction(pLuaState, "VoiceQueueBusy", luaVoiceQueueBusy);
     registerLuaFunction(pLuaState, "MoveActorTo", luaMoveActorTo);
     registerLuaFunction(pLuaState, "StopActorMove", luaStopActorMove);
     registerLuaFunction(pLuaState, "SetRestAlarm", luaSetRestAlarm);
@@ -10954,6 +11107,9 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "GetPartyMemberCount", luaGetPartyMemberCount);
     registerLuaFunction(pLuaState, "GetCurrentPlayerIndex", luaGetCurrentPlayerIndex);
     registerLuaFunction(pLuaState, "GetPartyMemberPortraitId", luaGetPartyMemberPortraitId);
+    registerLuaFunction(pLuaState, "GetPartyMemberName", luaGetPartyMemberName);
+    registerLuaFunction(pLuaState, "SetMapNote", luaSetMapNote);
+    registerLuaFunction(pLuaState, "RemoveMapNote", luaRemoveMapNote);
     registerLuaFunction(pLuaState, "SetPartyMemberPortraitId", luaSetPartyMemberPortraitId);
     registerLuaFunction(pLuaState, "PartyMemberHasItem", luaPartyMemberHasItem);
     registerLuaFunction(pLuaState, "PartyMemberItemCount", luaPartyMemberItemCount);

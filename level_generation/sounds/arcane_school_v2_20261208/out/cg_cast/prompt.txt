@@ -1,0 +1,10 @@
+A magical cage of light bars slamming down: several heavy crystalline bars striking the ground one after another, deep metallic glassy clangs with a booming low thud, then a resonant humming shimmer holding. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

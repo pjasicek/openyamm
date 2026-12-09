@@ -970,9 +970,22 @@ bool parseOutdoorDestructible(
         || !readScalarNode(
             node, "death_target_source_object_index", destructible.deathTargetSourceObjectIndex,
             errorMessage, false)
-        || !readScalarNode(node, "death_message", destructible.deathMessage, errorMessage, false))
+        || !readScalarNode(node, "death_message", destructible.deathMessage, errorMessage, false)
+        || !readScalarNode(node, "effect", destructible.effect, errorMessage, false)
+        || !readScalarNode(node, "effect_scale", destructible.effectScale, errorMessage, false)
+        || !readScalarNode(node, "destroyed_event", destructible.destroyedEvent, errorMessage, false)
+        || !readScalarNode(node, "damaged_event", destructible.damagedEvent, errorMessage, false)
+        || !readScalarNode(node, "title", destructible.title, errorMessage, false)
+        || !readScalarNode(node, "description", destructible.description, errorMessage, false)
+        || !readScalarNode(node, "thin", destructible.thin, errorMessage, false))
     {
         errorMessage = errorMessage.empty() ? "destructible entry must be a map" : errorMessage;
+        return false;
+    }
+
+    if (destructible.effectScale <= 0.0f)
+    {
+        errorMessage = "destructible.effect_scale must be positive";
         return false;
     }
 
@@ -1071,6 +1084,10 @@ std::optional<OutdoorTriggerAction> outdoorTriggerActionFromText(const std::stri
     {
         return OutdoorTriggerAction::Remove;
     }
+    if (normalized == "event")
+    {
+        return OutdoorTriggerAction::Event;
+    }
     return std::nullopt;
 }
 
@@ -1103,10 +1120,9 @@ bool parseOutdoorTriggerVolume(
         OutdoorTriggerOutput output = {};
         std::string action;
         if (!outputNode.IsMap()
-            || !readScalarNode(
-                outputNode, "target_source_object_index", output.targetSourceObjectIndex, errorMessage)
             || !readScalarNode(outputNode, "action", action, errorMessage)
-            || !readScalarNode(outputNode, "damage", output.damage, errorMessage, false))
+            || !readScalarNode(outputNode, "damage", output.damage, errorMessage, false)
+            || !readScalarNode(outputNode, "event", output.eventId, errorMessage, false))
         {
             errorMessage = errorMessage.empty() ? "trigger output entry must be a map" : errorMessage;
             return false;
@@ -1119,10 +1135,94 @@ bool parseOutdoorTriggerVolume(
             return false;
         }
 
+        // An event output names its event and no target; the others a destructible.
+        if (*parsedAction == OutdoorTriggerAction::Event)
+        {
+            if (output.eventId == 0 || outputNode["target_source_object_index"])
+            {
+                errorMessage = "a trigger output `action: event` needs `event` and no target";
+                return false;
+            }
+        }
+        else if (!readScalarNode(
+                     outputNode, "target_source_object_index", output.targetSourceObjectIndex, errorMessage))
+        {
+            return false;
+        }
+
         output.action = *parsedAction;
         trigger.outputs.push_back(output);
     }
 
+    return true;
+}
+
+// `destructibles`: the list (each source_object_index once). An overlay's list replaces the base scene's.
+bool parseOutdoorDestructiblesNode(
+    const YAML::Node &node,
+    std::vector<OutdoorDestructible> &destructibles,
+    std::string &errorMessage)
+{
+    if (!node.IsSequence())
+    {
+        errorMessage = "destructibles must be a sequence";
+        return false;
+    }
+
+    std::vector<OutdoorDestructible> parsed;
+
+    for (const YAML::Node &destructibleNode : node)
+    {
+        OutdoorDestructible destructible = {};
+        if (!parseOutdoorDestructible(destructibleNode, destructible, errorMessage))
+        {
+            return false;
+        }
+
+        const bool duplicate = std::any_of(parsed.begin(), parsed.end(),
+            [&destructible](const OutdoorDestructible &existing)
+            {
+                return existing.sourceObjectIndex == destructible.sourceObjectIndex;
+            });
+        if (duplicate)
+        {
+            errorMessage = "destructible source_object_index must be unique";
+            return false;
+        }
+
+        parsed.push_back(std::move(destructible));
+    }
+
+    destructibles = std::move(parsed);
+    return true;
+}
+
+// `trigger_volumes`: the list. An overlay's list replaces the base scene's.
+bool parseOutdoorTriggerVolumesNode(
+    const YAML::Node &node,
+    std::vector<OutdoorTriggerVolume> &triggerVolumes,
+    std::string &errorMessage)
+{
+    if (!node.IsSequence())
+    {
+        errorMessage = "trigger_volumes must be a sequence";
+        return false;
+    }
+
+    std::vector<OutdoorTriggerVolume> parsed;
+
+    for (const YAML::Node &triggerNode : node)
+    {
+        OutdoorTriggerVolume trigger = {};
+        if (!parseOutdoorTriggerVolume(triggerNode, trigger, errorMessage))
+        {
+            return false;
+        }
+
+        parsed.push_back(std::move(trigger));
+    }
+
+    triggerVolumes = std::move(parsed);
     return true;
 }
 
@@ -2390,39 +2490,10 @@ std::optional<OutdoorSceneData> OutdoorSceneYmlLoader::loadFromText(
         }
     }
 
-    const YAML::Node destructiblesNode = rootNode["destructibles"];
-
-    if (destructiblesNode)
+    if (const YAML::Node destructiblesNode = rootNode["destructibles"];
+        destructiblesNode && !parseOutdoorDestructiblesNode(destructiblesNode, sceneData.destructibles, errorMessage))
     {
-        if (!destructiblesNode.IsSequence())
-        {
-            errorMessage = "destructibles must be a sequence";
-            return std::nullopt;
-        }
-
-        for (const YAML::Node &destructibleNode : destructiblesNode)
-        {
-            OutdoorDestructible destructible = {};
-            if (!parseOutdoorDestructible(destructibleNode, destructible, errorMessage))
-            {
-                return std::nullopt;
-            }
-
-            const auto duplicate = std::find_if(
-                sceneData.destructibles.begin(),
-                sceneData.destructibles.end(),
-                [&destructible](const OutdoorDestructible &existing)
-                {
-                    return existing.sourceObjectIndex == destructible.sourceObjectIndex;
-                });
-            if (duplicate != sceneData.destructibles.end())
-            {
-                errorMessage = "destructible source_object_index must be unique";
-                return std::nullopt;
-            }
-
-            sceneData.destructibles.push_back(std::move(destructible));
-        }
+        return std::nullopt;
     }
 
     const YAML::Node triggerVolumesNode = rootNode["trigger_volumes"];
@@ -2462,24 +2533,9 @@ std::optional<OutdoorSceneData> OutdoorSceneYmlLoader::loadFromText(
         }
     }
 
-    if (triggerVolumesNode)
+    if (triggerVolumesNode && !parseOutdoorTriggerVolumesNode(triggerVolumesNode, sceneData.triggerVolumes, errorMessage))
     {
-        if (!triggerVolumesNode.IsSequence())
-        {
-            errorMessage = "trigger_volumes must be a sequence";
-            return std::nullopt;
-        }
-
-        for (const YAML::Node &triggerNode : triggerVolumesNode)
-        {
-            OutdoorTriggerVolume trigger = {};
-            if (!parseOutdoorTriggerVolume(triggerNode, trigger, errorMessage))
-            {
-                return std::nullopt;
-            }
-
-            sceneData.triggerVolumes.push_back(std::move(trigger));
-        }
+        return std::nullopt;
     }
 
     const YAML::Node mm9NpcGreetingsNode = rootNode["mm9_npc_greetings"];
@@ -2773,6 +2829,20 @@ bool OutdoorSceneYmlLoader::applyOverlayFromText(
     // An overlay's mist replaces the base scene's, as its ambient sounds do.
     if (const YAML::Node mistNode = rootNode["mist"];
         mistNode && !parseSceneMistNode(mistNode, sceneData.mist, errorMessage))
+    {
+        return false;
+    }
+
+    // Its destructibles and trigger volumes replace the base scene's (as an indoor overlay's destructibles do).
+    if (const YAML::Node destructiblesNode = rootNode["destructibles"];
+        destructiblesNode && !parseOutdoorDestructiblesNode(destructiblesNode, sceneData.destructibles, errorMessage))
+    {
+        return false;
+    }
+
+    if (const YAML::Node triggerVolumesNode = rootNode["trigger_volumes"];
+        triggerVolumesNode
+        && !parseOutdoorTriggerVolumesNode(triggerVolumesNode, sceneData.triggerVolumes, errorMessage))
     {
         return false;
     }
@@ -3440,17 +3510,8 @@ bool buildOutdoorMapStateFromScene(
     outdoorMapData.triggerVolumes.clear();
     outdoorMapData.mm9NpcGreetings = sceneData.mm9NpcGreetings;
 
-    // Typed BModel mechanisms (doors, lifts, switches) work on both profiles. Destructibles and trigger volumes
-    // remain BModel-world content.
-    if (sceneData.sceneProfile == OutdoorSceneProfile::ClassicOdm
-        && (!sceneData.destructibles.empty()
-            || !sceneData.destructibleReceivers.empty()
-            || !sceneData.triggerVolumes.empty()))
-    {
-        errorMessage = "outdoor destructibles and trigger volumes require scene_profile bmodel_world";
-        return false;
-    }
-
+    // Typed BModel mechanisms (doors, lifts, switches), destructibles and trigger volumes work on both profiles (Kore
+    // W-9 lifted the classic maps' refusal of the last two).
     for (const OutdoorBModelMechanism &mechanism : sceneData.mechanisms)
     {
         if (mechanism.hasBModelBinding && mechanism.bmodelIndex >= outdoorMapData.bmodels.size())

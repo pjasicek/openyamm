@@ -55,6 +55,8 @@ local answers = {
     GetCurrentPlayerIndex = zero, CurrentGameMinutes = zero, GetHookContext = function() return {} end,
     GetHeldItemId = zero, GetPlayerSkill = zero, GetClassSkillCap = zero, SkillResetCost = zero, GetClassId = zero,
     GetPlayerClass = zero, GetPartyMemberPortraitId = zero, GetActiveEventSpellId = zero,
+    GetPartyMemberName = function(args) return "Member " .. ((tonumber(args[1]) or 0) + 1) end,
+    VoiceQueueBusy = function(args) return false end,
     GetPartyPosition = origin,
 }
 evt = setmetatable({global = {}, map = {}, CanShowTopic = {}, meta = {global = {}, map = {}}}, {

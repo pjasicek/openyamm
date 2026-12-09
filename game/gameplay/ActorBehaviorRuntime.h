@@ -116,7 +116,8 @@ struct ActorBehaviorMm9Script
 {
     struct Event
     {
-        // onTargetChanged (the loop's held target), onAttackDone, onHit (the attacker), onTrigger (text: the message).
+        // onTargetChanged (the loop's held target), onAttackDone, onHit (the attacker), onTrigger (text: the message),
+        // onChargeEnd (text: "hit" or "miss"; Kore E-3).
         std::string handler;
         ActorAiTargetKind targetKind = ActorAiTargetKind::None;
         size_t targetActorIndex = static_cast<size_t>(-1);
@@ -332,6 +333,9 @@ public:
     // An MM9 map trigger sent to a scripted actor (MM9's Trigger <object>, <message>; an arena's `trigger` event): its
     // script's onTrigger runs at the next step. False without a script.
     bool trigger(size_t actorIndex, const std::string &message);
+    // A charge of the actor (the `charge` modifier) ended, in a hit on the party or a miss (Kore E-3): its script's
+    // onChargeEnd(self, s, hit) runs at the next step. False without a script.
+    bool chargeEnded(size_t actorIndex, bool hit);
     // The actors of the last AI step (an MM9 boss script's self:targets); empty without scripted actors.
     const std::vector<ActorBehaviorAiActorView> &aiActors() const;
     // The party's centre (its feet plus half its height) and radius at the last AI step.

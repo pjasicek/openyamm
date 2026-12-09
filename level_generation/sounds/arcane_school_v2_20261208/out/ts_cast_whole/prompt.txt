@@ -1,0 +1,10 @@
+A dark sorcerer freezing time itself: a rising reversed swell, then a colossal deep boom and the toll of a gigantic clock bell, then every sound in the world drains away into an eerie frozen hum. Epic and cinematic. No music, no voice.
+
+kind: sfx
+duration: 3.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

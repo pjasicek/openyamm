@@ -3,7 +3,8 @@
 (assets_source/engine/rendering/sky; tools/cook_sky_textures.py cooks them for the runtime).
 
   horizon_ring.png  4096x512 RGBA: grey = cloud lighting (0 shadow .. 1 lit), alpha = coverage; wraps horizontally
-  night_sky.png     4096x2048 RGB equirect Milky Way on black, poles faded to black
+  night_sky.png     4096x2048 RGB equirect Milky Way glow on black, poles faded to black, painted stars removed
+                    (fs_sky.sc draws sharp point stars over it; painted ones magnify into blurred blobs, issue #79)
   moon.png          512x512 RGBA neutral disc, alpha = disc mask
 
   prepare_sky_art.py [--source DIR] [--output DIR]
@@ -16,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 SKY = ROOT / 'assets_source/engine/rendering/sky'
@@ -61,8 +63,25 @@ def night_sky(source):
     rows = np.linspace(0.0, 1.0, rgb.shape[0])[:, None, None]
     pole_fade = np.clip(np.minimum(rows, 1.0 - rows) / 0.12, 0.0, 1.0)
     rgb = wrap_blend(rgb * pole_fade, 128)
-    return np.asarray(Image.fromarray(rgb.astype(np.uint8), 'RGB').resize((4096, 2048), Image.LANCZOS),
-                      dtype=np.float32)
+    rgb = np.asarray(Image.fromarray(rgb.astype(np.uint8), 'RGB').resize((4096, 2048), Image.LANCZOS),
+                     dtype=np.float32)
+    return remove_stars(rgb)
+
+
+def remove_stars(rgb):
+    """Keep the Milky Way's glow, drop the painted point stars. One texel spans about 0.09 degrees of sky, four to five
+    pixels on a 4K screen, so a painted star draws as a soft blob next to the shader's sharp ones."""
+    # Padded so the filters wrap round the panorama's seam and stop at the poles.
+    pad = 8
+    padded = np.pad(rgb, ((pad, pad), (0, 0), (0, 0)), mode='edge')
+    padded = np.pad(padded, ((0, 0), (pad, pad), (0, 0)), mode='wrap')
+    # The glow under each texel: the median of a neighbourhood wider than any painted star.
+    background = ndimage.median_filter(padded, size=(11, 11, 1))
+    # A star is anything brighter than that glow; its dark sharpening halo is replaced along with it.
+    stars = ndimage.binary_dilation((padded - background).max(axis=2) > 3.0, iterations=2)
+    weight = np.clip(ndimage.gaussian_filter(stars.astype(np.float32), 1.0) * 1.5, 0.0, 1.0)[:, :, None]
+    result = padded * (1.0 - weight) + background * weight
+    return result[pad:-pad, pad:-pad]
 
 
 def moon(source):

@@ -30,6 +30,21 @@ using namespace OpenYAMM::Game;
 
 namespace
 {
+// The share of MAW's output and mana a caster's damage or heal cast gives and costs, as it no longer slows with
+// Ascension (user, 2026-12-08).
+double castShare(const MawRules &rules, const Character &caster)
+{
+    return mawAscensionCastShare(mawAscension(rules, caster, MawAscensionUse::CastTime).skill);
+}
+
+MawSpellDice shared(const MawRules &rules, const Character &caster, MawSpellDice dice)
+{
+    const double share = castShare(rules, caster);
+    dice.diceMax = int(mawRound(dice.diceMax * share));
+    dice.add = int(mawRound(dice.add * share));
+    return dice;
+}
+
 RulesetOptions austerityOptions()
 {
     RulesetOptions options;
@@ -160,26 +175,27 @@ TEST_CASE("MAW sync 37601b87 A1, A2: the caster's dice take Austerity's formula;
     Character sorcerer = caster("Sorcerer", 20, 20);
     sorcerer.skills["FireMagic"] = {"FireMagic", 20, SkillMastery::Grandmaster};
     sorcerer.itemSkillBonuses["FireMagic"] = 30;
+    // MAW's 4 and 69, at the cast's share of 1 / 1.016^20.
     const MawSpellDice dice = mawCasterSpellDice(austerity, sorcerer, spell).value();
     CHECK_EQ(dice.diceMin, 1);
-    CHECK_EQ(dice.diceMax, 4);
-    CHECK_EQ(dice.add, 69);
+    CHECK_EQ(dice.diceMax, 3);
+    CHECK_EQ(dice.add, 50);
 
     // Ascension's item bonus counts.
     Character withItems = sorcerer;
     withItems.itemSkillBonuses["Learning"] = 10;
-    const MawSpellDice itemDice = MawAusteritySpell.dice({1, 2, 8}, 30, 20, 2);
+    const MawSpellDice itemDice = shared(austerity, withItems, MawAusteritySpell.dice({1, 2, 8}, 30, 20, 2));
     CHECK_EQ(mawCasterSpellDice(austerity, withItems, spell)->add, itemDice.add);
 
     // Every other mode keeps MAW's formula (c63f2610).
-    const MawSpellDice normal = mawAscendedSpellDice({1, 2, 8}, 20);
+    const MawSpellDice normal = shared(maw, sorcerer, mawAscendedSpellDice({1, 2, 8}, 20));
     CHECK_EQ(mawCasterSpellDice(maw, sorcerer, spell)->diceMax, normal.diceMax);
     CHECK_EQ(mawCasterSpellDice(maw, sorcerer, spell)->add, normal.add);
 
     // A focused caster keeps the focused curves: MAW checks focus first (zzMaw-Spells.lua:2321-2331).
     Character focused = sorcerer;
     focused.skills.erase("Meditation");
-    const MawSpellDice focusedDice = mawFocusedSpellDice({1, 2, 8}, 20);
+    const MawSpellDice focusedDice = shared(austerity, focused, mawFocusedSpellDice({1, 2, 8}, 20));
     CHECK_EQ(mawCasterSpellDice(austerity, focused, spell)->diceMax, focusedDice.diceMax);
     CHECK_EQ(mawCasterSpellDice(austerity, focused, spell)->add, focusedDice.add);
 
@@ -187,7 +203,7 @@ TEST_CASE("MAW sync 37601b87 A1, A2: the caster's dice take Austerity's formula;
     Character elementalist = caster("Elementalist", 0, 0);
     elementalist.skills["FireMagic"] = {"FireMagic", 20, SkillMastery::Grandmaster};
     elementalist.skills["AirMagic"] = {"AirMagic", 12, SkillMastery::Grandmaster};
-    const MawSpellDice elementDice = MawAusteritySpell.dice({1, 2, 8}, 8, 20, 2);
+    const MawSpellDice elementDice = shared(austerity, elementalist, MawAusteritySpell.dice({1, 2, 8}, 8, 20, 2));
     CHECK_EQ(mawCasterSpellDice(austerity, elementalist, spell)->add, elementDice.add);
 }
 
@@ -211,9 +227,9 @@ TEST_CASE("MAW sync 37601b87 A4: the Ascension popup shows Austerity's Ascension
             rules.gameRules().skills.skillTooltip(party, party.members()[0], "Learning", table).description);
     };
     // Austerity: (1 + 0.015 x 400) x 1.015^20 = +843 %, 1.4 x 1.015^20 = +89 %; MAW: 5 x 1.02^20 = +643 %, 1.4 x
-    // 1.02^20 = +108 %.
-    CHECK(learning(austerity).find("Spell damage: +843 % base, +89 % per point of skill") != std::string::npos);
-    CHECK(learning(maw).find("Spell damage: +643 % base, +108 % per point of skill") != std::string::npos);
+    // 1.02^20 = +108 %; each over the cast's 1.016^20.
+    CHECK(learning(austerity).find("Spell damage: +586 % base, +37 % per point of skill") != std::string::npos);
+    CHECK(learning(maw).find("Spell damage: +441 % base, +51 % per point of skill") != std::string::npos);
 }
 
 TEST_CASE("MAW sync 37601b87 C7: an Austerity Shaman's damage spells get no Ascension and cost by the schools")
@@ -229,26 +245,31 @@ TEST_CASE("MAW sync 37601b87 C7: an Austerity Shaman's damage spells get no Asce
     CHECK_EQ(mawAscension(austerity, member, MawAscensionUse::Damage).skill, doctest::Approx(5));
     CHECK_EQ(mawAscension(maw, member, MawAscensionUse::Damage).skill, doctest::Approx(15));
     CHECK_EQ(mawAscension(austerity, member, MawAscensionUse::Heal).skill, doctest::Approx(10));
-    const MawSpellDice dice = MawAusteritySpell.dice({1, 2, 8}, 5, 10, 2);
+    const MawSpellDice dice = shared(austerity, member, MawAusteritySpell.dice({1, 2, 8}, 5, 10, 2));
     CHECK_EQ(mawCasterSpellDice(austerity, member, spell)->add, dice.add);
     CHECK_EQ(mawCasterSpellDice(austerity, member, spell)->diceMax, dice.diceMax);
-    CHECK_EQ(mawCasterSpellDice(maw, member, spell)->add, mawAscendedSpellDice({1, 2, 8}, 15).add);
+    CHECK_EQ(mawCasterSpellDice(maw, member, spell)->add, shared(maw, member, mawAscendedSpellDice({1, 2, 8}, 15)).add);
 
-    // Damage: the table's x (1 + 70 / 200)^2 = 20 x 1.8225 = 36.45, up to 37. Elsewhere Ascension's growth.
+    // Damage: the table's x (1 + 70 / 200)^2 = 20 x 1.8225 = 36.45, up to 37, before the cast's share. Elsewhere
+    // Ascension's growth.
     const SpellRules &austeritySpells = austerity.gameRules().spells;
     const SpellRules &mawSpells = maw.gameRules().spells;
-    CHECK_EQ(austeritySpells.manaCost(castOf(member, spell, SkillMastery::Grandmaster), 20), 37);
+    CHECK_EQ(austeritySpells.manaCost(castOf(member, spell, SkillMastery::Grandmaster), 20),
+        int(std::ceil(20 * 1.8225 * castShare(austerity, member))));
     CHECK_EQ(mawSpells.manaCost(castOf(member, spell, SkillMastery::Grandmaster), 20),
-        mawSpellManaCost(MawSpellCategory::Damage, 20, 10, SkillMastery::Grandmaster, 1));
+        mawSpellManaCost(MawSpellCategory::Damage, 20, 10, SkillMastery::Grandmaster, castShare(maw, member)));
 
     // Heals keep Ascension's growth and cost x (1 + 70 / 400) more; Power Cure does not.
     SpellEntry heal = spell;
     heal.id = 68;
-    const int healCost = mawSpellManaCost(MawSpellCategory::Heal,
-        mawHealSpell(68, SkillMastery::Grandmaster, false)->cost, 10, SkillMastery::Grandmaster, 1);
-    CHECK_EQ(mawSpells.manaCost(castOf(member, heal, SkillMastery::Grandmaster), 8), healCost);
+    const auto healCost = [&](const MawRules &rules)
+    {
+        return mawSpellManaCost(MawSpellCategory::Heal, mawHealSpell(68, SkillMastery::Grandmaster, false)->cost, 10,
+            SkillMastery::Grandmaster, castShare(rules, member));
+    };
+    CHECK_EQ(mawSpells.manaCost(castOf(member, heal, SkillMastery::Grandmaster), 8), healCost(maw));
     CHECK_EQ(austeritySpells.manaCost(castOf(member, heal, SkillMastery::Grandmaster), 8),
-        int(std::floor(healCost * 1.175 + 0.5)));
+        int(std::floor(healCost(austerity) * 1.175 + 0.5)));
     SpellEntry powerCure = spell;
     powerCure.id = 77;
     CHECK_EQ(austeritySpells.manaCost(castOf(member, powerCure, SkillMastery::Grandmaster), 30),

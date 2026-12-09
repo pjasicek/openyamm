@@ -484,6 +484,104 @@ std::unordered_map<uint16_t, ScriptedEventProgram::ContextActionMetadata> readCo
     return values;
 }
 
+// itemCounts = {{first, last, count}, ...}
+std::vector<std::array<uint32_t, 3>> readItemCounts(lua_State *pLuaState, int tableIndex, const char *pFieldName)
+{
+    std::vector<std::array<uint32_t, 3>> counts;
+    lua_getfield(pLuaState, tableIndex, pFieldName);
+
+    if (lua_istable(pLuaState, -1))
+    {
+        const size_t entryCount = lua_rawlen(pLuaState, -1);
+
+        for (size_t index = 1; index <= entryCount; ++index)
+        {
+            lua_geti(pLuaState, -1, static_cast<lua_Integer>(index));
+
+            if (lua_istable(pLuaState, -1) && lua_rawlen(pLuaState, -1) == 3)
+            {
+                std::array<uint32_t, 3> count = {};
+
+                for (size_t part = 0; part < count.size(); ++part)
+                {
+                    lua_geti(pLuaState, -1, static_cast<lua_Integer>(part + 1));
+                    count[part] = static_cast<uint32_t>(std::max<lua_Integer>(0, lua_tointeger(pLuaState, -1)));
+                    lua_pop(pLuaState, 1);
+                }
+
+                counts.push_back(count);
+            }
+
+            lua_pop(pLuaState, 1);
+        }
+    }
+
+    lua_pop(pLuaState, 1);
+    return counts;
+}
+
+// questHandIns = {[eventId] = {{clears = {...}, qbits = {...}, notQBits = {...}, items = {...}, notItems = {...},
+// itemCounts = {...}, notItemCounts = {...}, unknown = true}, ...}, ...}
+std::unordered_map<uint16_t, std::vector<ScriptedEventProgram::QuestHandIn>> readQuestHandIns(
+    lua_State *pLuaState,
+    int tableIndex)
+{
+    std::unordered_map<uint16_t, std::vector<ScriptedEventProgram::QuestHandIn>> values;
+    lua_getfield(pLuaState, tableIndex, "questHandIns");
+
+    if (lua_istable(pLuaState, -1))
+    {
+        lua_pushnil(pLuaState);
+
+        while (lua_next(pLuaState, -2) != 0)
+        {
+            if (lua_isinteger(pLuaState, -2) && lua_istable(pLuaState, -1))
+            {
+                std::vector<ScriptedEventProgram::QuestHandIn> handIns;
+                const size_t entryCount = lua_rawlen(pLuaState, -1);
+
+                for (size_t index = 1; index <= entryCount; ++index)
+                {
+                    lua_geti(pLuaState, -1, static_cast<lua_Integer>(index));
+
+                    if (lua_istable(pLuaState, -1))
+                    {
+                        const int entryIndex = lua_absindex(pLuaState, -1);
+                        ScriptedEventProgram::QuestHandIn handIn;
+                        handIn.clearedQBits = readIntegerArrayFromField<uint32_t>(pLuaState, entryIndex, "clears");
+                        handIn.setQBits = readIntegerArrayFromField<uint32_t>(pLuaState, entryIndex, "qbits");
+                        handIn.unsetQBits = readIntegerArrayFromField<uint32_t>(pLuaState, entryIndex, "notQBits");
+                        handIn.heldItems = readIntegerArrayFromField<uint32_t>(pLuaState, entryIndex, "items");
+                        handIn.missingItems = readIntegerArrayFromField<uint32_t>(pLuaState, entryIndex, "notItems");
+                        handIn.itemCounts = readItemCounts(pLuaState, entryIndex, "itemCounts");
+                        handIn.missingItemCounts = readItemCounts(pLuaState, entryIndex, "notItemCounts");
+                        lua_getfield(pLuaState, entryIndex, "unknown");
+                        handIn.unknown = lua_toboolean(pLuaState, -1) != 0;
+                        lua_pop(pLuaState, 1);
+
+                        if (!handIn.clearedQBits.empty())
+                        {
+                            handIns.push_back(std::move(handIn));
+                        }
+                    }
+
+                    lua_pop(pLuaState, 1);
+                }
+
+                if (!handIns.empty())
+                {
+                    values[static_cast<uint16_t>(lua_tointeger(pLuaState, -2))] = std::move(handIns);
+                }
+            }
+
+            lua_pop(pLuaState, 1);
+        }
+    }
+
+    lua_pop(pLuaState, 1);
+    return values;
+}
+
 ScriptedEventTimerScheduleKind timerScheduleKindFromString(const std::string &value)
 {
     if (value == "interval")
@@ -664,6 +762,7 @@ bool ScriptedEventProgram::populateMetadataFromLua(
 
     program.m_openedChestIdsByEventId = readOpenedChestIds(pLuaState, -1);
     program.m_contextActionsByEventId = readContextActionMetadataByEventId(pLuaState, -1);
+    program.m_questHandInsByEventId = readQuestHandIns(pLuaState, -1);
     program.m_textureNames = readStringArrayFromField(pLuaState, -1, "textureNames");
     program.m_spriteNames = readStringArrayFromField(pLuaState, -1, "spriteNames");
     program.m_castSpellIds = readIntegerArrayFromField<uint32_t>(pLuaState, -1, "castSpellIds");
@@ -861,6 +960,12 @@ std::vector<uint32_t> ScriptedEventProgram::getOpenedChestIds(uint16_t eventId) 
 {
     const auto iterator = m_openedChestIdsByEventId.find(eventId);
     return iterator != m_openedChestIdsByEventId.end() ? iterator->second : std::vector<uint32_t>{};
+}
+
+const std::vector<ScriptedEventProgram::QuestHandIn> *ScriptedEventProgram::questHandIns(uint16_t eventId) const
+{
+    const auto iterator = m_questHandInsByEventId.find(eventId);
+    return iterator != m_questHandInsByEventId.end() ? &iterator->second : nullptr;
 }
 
 std::optional<ScriptedEventProgram::ContextActionMetadata> ScriptedEventProgram::getContextActionMetadata(

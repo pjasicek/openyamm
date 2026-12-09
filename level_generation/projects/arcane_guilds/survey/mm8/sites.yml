@@ -1,0 +1,157 @@
+# MM8 (Jadame) survey for the Arcane guild and teachers, 2026-12-07. See SURVEY.md for the reasoning.
+# Coordinates are world units of the named map. Yaw is the direction the door faces (its outward normal), in MM units
+# (0 = +X east, 512 = +Y north, 1024 = -X west, 1536 = -Y south) and in radians.
+
+guild_buildings_ravenshore:
+  - house: 184
+    name: Vexation's Hexes
+    type: Elemental Guild
+    map: out02.odm
+    bmodel: 51            # 02nw_corner_, one piece of the north-west shops block (BModels 50-54)
+    door: {event: 179, face: 16, texture: t14c03, centre: [13637, -5980, 405], facing: south, note: upper storey reached by outside stairs}
+    bmodel_size: [448, 832, 576]
+    bmodel_faces: 64
+    guild_part: {faces: 33, size: [448, 544, 576], hint_event: 180}
+  - house: 186
+    name: Self Guild
+    type: Self Guild
+    map: out02.odm
+    bmodel: 78            # 02se_corner_, shared with The Polished Shield and Steele's Vault (block 78-80)
+    door: {event: 201, face: 42, texture: t14d03, centre: [18816, -11341, 141], facing: east}
+    bmodel_size: [1888, 896, 384]
+    bmodel_faces: 63
+    guild_part: {faces: 31, size: [576, 896, 384], hint_event: 202}
+
+guild_site_footprint: [1024, 768]   # building envelope; margin 256 free all round, plus a 384 apron before the door
+
+guild_sites:
+  - rank: 1
+    name: North-west shop street lot
+    centre: [11664, -6036]
+    ground_z: {street_edge: 64, back_edge: 0, centre: 14}
+    footprint: {x: [11152, 12176], y: [-6420, -5652]}
+    door: {position: [11664, -5652], yaw_mm: 512, yaw_radians: 1.571, facing: north onto the main east-west street}
+    road_distance_from_door: 32
+    terrain_range: {footprint: 59, footprint_with_margin: 92, note: falls from 64 at the street to 0 at the back}
+    nearby:
+      - Caori's Curios round tower (BModel 54) 250 units behind the margin; its door faces away (south)
+      - Deerhunter's House (BModel 34, house 867) across the street, door facing the site
+      - Vexation's Hexes (house 184) door 2.0 km east along the street; Needful Things, Keen Edge in the same block
+      - plants (plant27, plant26) and a rock 840-1060 from the centre; tree61a 1300; ambient peasants walk the street
+    why: >-
+      Only free lot near the town core and on a main street; joins the existing magic-shop cluster (Vexation's Hexes,
+      Caori's Curios, Needful Things). Needs a floor at street height (64) on a stone plinth at the back.
+    pictures: [pictures/site1_from_street_north.png, pictures/site1_from_street_east.png]
+  - rank: 2
+    name: North-east pocket under the cliff
+    centre: [19152, -4244]
+    ground_z: 0
+    footprint: {x: [18640, 19664], y: [-4628, -3860]}
+    door: {position: [19152, -4628], yaw_mm: 1536, yaw_radians: -1.571, facing: south towards the Hillsman Cottage road}
+    road_distance_from_door: 512
+    alternative: {centre: [19280, -4628], footprint: [640, 896], door_yaw_mm: 1024, note: west door onto the north road 32 units away}
+    terrain_range: {footprint: 0, footprint_with_margin: 5}
+    nearby:
+      - rock cliff rising 544-1500 units right behind (north and east)
+      - fenced pen (BModels 103-105, SWEndCor/Vot) 800-1100 east
+      - Hillsman Cottage (BModel 60, house 888) 870 south-west
+    why: >-
+      Dead flat and empty, at the junction of the north road and the north-east lane; but a corner at the town edge
+      against the cliff, 7 km from the crystal square, and the door needs a 500-unit path to the road.
+    pictures: [pictures/site2_from_west_road.png, pictures/site2_from_south_road.png]
+  - rank: 3
+    name: North quarter waterfront
+    centre: [17040, 1836]
+    ground_z: 64
+    footprint: {x: [16656, 17424], y: [1324, 2348]}
+    door: {position: [17424, 1836], yaw_mm: 0, yaw_radians: 0.0, facing: east onto the north road}
+    road_distance_from_door: 0
+    terrain_range: {footprint: 0, footprint_with_margin: 0}
+    nearby:
+      - Bluesawn Home (BModel 45) 880 south; Quicktongue Estate (15) 1260; Laraselle Estate (40) 1450
+      - harbour water just west of the margin
+    why: >-
+      Flat, empty, on a road, among Ravenshore's rich houses; but 12 km from the core across the harbour inlet.
+    pictures: [pictures/site3_from_road_east.png]
+
+teacher_houses:
+  - role: Expert (Ravenshore)
+    map: out02.odm
+    house: 900
+    house_name: Hostel
+    door: {event: 77, bmodel: 19, bmodel_name: 02delf_med1W, face: 6, texture: t14c03, centre: [9792, -7352, 256], facing: west}
+    occupants: []
+    note: empty all game; locked like every Ravenshore door while QBit 57 (pirate invasion) is set. 2.3 km from site 1.
+  - role: Expert (Dagger Wound Island, start)
+    map: out01.odm
+    house: 879
+    house_name: Aislen's House
+    door: {event: 45, bmodel: 10, bmodel_name: 01hut_2N, face: 35, texture: T03A03A, centre: [8184, 11816, 1088], facing: north}
+    occupants: [{npc: 65, name: Aislen, role: starts the Jungle Fever quest}]
+    note: the island's Air (Reshie) and Earth (Grivic) Expert teachers live 4-6 km away; Dagger Wound has no empty house with a door
+  - role: Master (mid-game)
+    map: out06.odm
+    house: 594
+    house_name: House of Benefice
+    door: {event: 47, bmodel: 32, bmodel_name: 06n_med2E_1, face: 41, texture: t19b03b, centre: [-160, -14808, 224], facing: east}
+    occupants: [{npc: 94, name: Benefice, role: Puzzle Box quest}]
+    note: Shadowspire, the necromancers' town; Dark Master Carla Umberpool 1.9 km away
+  - role: Grandmaster
+    map: out03.odm
+    house: 533
+    house_name: Greydawn Residence
+    door: {event: 59, bmodel: 63, bmodel_name: 03delf_med3N, face: 14, texture: t05a03, centre: [2632, 13616, 478], facing: north}
+    occupants: [{npc: 245, name: Myles Greydawn, role: hint NPC}]
+    note: Alvar, the Dark Elf city; Self Study guild 4.4 km, Arcane Items shop, Fire and Earth Masters nearby; Alvar already hosts GM Bow and GM Dark Elf
+  - role: spare (Expert, Ravenshore)
+    map: out02.odm
+    house: 867
+    house_name: Deerhunter's House
+    door: {event: 39, bmodel: 34, bmodel_name: 02hcleric_med1S, face: 0, texture: t14c03, centre: [10680, -4976, 192], facing: south}
+    occupants: [{npc: 229, name: Poundlin Deerhunter, role: hint NPC (Vault of Time)}]
+    note: across the street from guild site 1
+  - role: spare (Grandmaster, late game)
+    map: out13.odm
+    house: 652
+    house_name: Jawblower Manor
+    door: {event: 25, bmodel: 34, bmodel_name: 13rp_med1E_1, face: 27, texture: T08a03, centre: [-12688, 1752, 128], facing: east}
+    occupants: [{npc: 316, name: Erik Jarblower, role: hint NPC}]
+    note: Regna, where the Light and Dark Grandmasters live (11-16 km from them)
+
+mm9_teacher_wiring: >-
+  worlds/mm9/data_tables/skill_trainers.txt rows (RUDE -4 rows), generated by
+  tools/mm9_import_discovery/generate_mm9_skill_trainers.py (SKILL_GROUPS / ADDED_SKILLS); the NPCs are placed
+  actors in walk-in town BLVs, no houses; no map Lua involved.
+
+mm9_teachers:
+  - npc: Peterk Olin
+    rude_id: 170
+    raw_trainer_id: 2036
+    map: guberlandcity.blv
+    position: [983, -4833, 1]
+    actor: guberlandcity.scene.yml actor 26, static
+    masteries: [Expert, Master]
+    rows: ["mm9:trainer/170/1", "mm9:trainer/170/3"]
+  - npc: Bryan Hrutssen
+    rude_id: 273
+    raw_trainer_id: 2037
+    map: thronheimcity.blv
+    position: [-1311, 6144, 3093]
+    actor: thronheimcity.scene.yml, static
+    masteries: [Expert, Master]
+    rows: ["mm9:trainer/273/1", "mm9:trainer/273/3"]
+  - npc: Gudlaug Eitrissen
+    rude_id: 404
+    raw_trainer_id: 2038
+    map: lindisfarne.blv
+    position: [-19203, 141, 419]
+    actor: lindisfarne.scene.yml, scheduled (MM_LINDISFARNE.scr)
+    masteries: [Grandmaster]
+    rows: ["mm9:trainer/404/2"]
+
+mm9_spellbook_shops:   # vendors.txt profile Spellbook, magic_school column
+    All: [Sea of Magic (Thjorgard), Magical Touches (Sturmford), The Mage's Hand (Drangheim), Rober's Magic (Lindisfarne), "Hallvard's Tomes (Yorwick, added, Master/GM books)"]
+    Elemental: [Fre's Rain (Guberland), Hanndl's Anger (Arslegard)]
+    Spirit: [Frigg's Sprit (Guberland), The Free Spirit (Frosgard), The Fires of Penance (Arslegard)]
+    Light: [Thorkell's Light (Guberland), Fre's Light (Thronheim), Wyrde's Light (Arslegard)]
+    Dark: [The Dark Hand (Guberland), Darkened Towers (Frosgard), Krohn's Fist (Arslegard)]

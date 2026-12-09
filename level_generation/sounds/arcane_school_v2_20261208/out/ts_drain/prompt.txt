@@ -1,0 +1,9 @@
+The whole world slowing to a stop: rushing wind and distant ambience slowing down like a tape stopping, pitch sinking lower and lower and dissolving into a hollow deep frozen hum. No music, no voice.
+
+kind: sfx
+duration: 2.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

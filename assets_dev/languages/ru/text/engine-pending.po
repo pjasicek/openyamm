@@ -6393,10 +6393,6 @@ msgid "Kearia"
 msgstr "Кеария"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Keep bodies"
-msgstr "Оставлять"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Keep distant ground textures sharper. Uses anisotropic terrain filtering."
 msgstr ""

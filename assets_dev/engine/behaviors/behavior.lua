@@ -19,6 +19,8 @@
 --   onAttackDone(self, s)            an attack ended
 --   onHit(self, s, attacker)         it was hit (attacker as a target)
 --   onTrigger(self, s, message)      a map trigger (MM9's Trigger <object>, <message>; an arena's trigger event)
+--   onChargeEnd(self, s, hit)        a charge (the `charge` modifier) ended: hit true when it struck the party, false
+--                                    when it missed (a wall, a ledge, its length); self:position() is where it stopped
 --
 -- Commands and queries on self:
 --   hp() maxHp() hpFraction() position() distanceToParty() isHostile() monsterId() age() random([a [, b]])
@@ -58,6 +60,7 @@ local knownFields = {
     onAttackDone = true,
     onHit = true,
     onTrigger = true,
+    onChargeEnd = true,
 }
 
 -- Rejects misspelt handler names, which would otherwise never run. Fields starting with "_" are free for helpers.

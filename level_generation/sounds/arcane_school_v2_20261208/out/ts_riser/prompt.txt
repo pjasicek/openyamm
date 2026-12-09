@@ -1,0 +1,9 @@
+A huge reversed cinematic swell rising and sucking all the air inward, a whooshing rush accelerating with a shimmering tone climbing in pitch, ending abruptly at its loudest point. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

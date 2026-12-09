@@ -1,0 +1,1850 @@
+[
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 15,
+  "texture": "TDOORB",
+  "centre": [
+   -21456,
+   -136,
+   320
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 102,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 16,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21200,
+   -221,
+   464
+  ],
+  "height": 32,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 17,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21264,
+   -392,
+   464
+  ],
+  "height": 32,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 18,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21328,
+   -264,
+   464
+  ],
+  "height": 32,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 19,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21584,
+   -264,
+   464
+  ],
+  "height": 32,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 20,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21648,
+   -392,
+   464
+  ],
+  "height": 32,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 21,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21712,
+   -221,
+   464
+  ],
+  "height": 32,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 23,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21200,
+   -213,
+   179
+  ],
+  "height": 32,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 24,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21277,
+   -392,
+   176
+  ],
+  "height": 32,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 25,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21635,
+   -392,
+   176
+  ],
+  "height": 32,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 26,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21712,
+   -213,
+   179
+  ],
+  "height": 32,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute3",
+  "bmodel": 11,
+  "bmodel_name": "DEnterS",
+  "face": 37,
+  "texture": "TDORTRIM",
+  "centre": [
+   -21456,
+   -136,
+   464
+  ],
+  "height": 32,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "oute3",
+  "bmodel": 70,
+  "bmodel_name": "EvilKC",
+  "face": 29,
+  "texture": "D2LgDor",
+  "centre": [
+   -18432,
+   -15200,
+   1728
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 101,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "oute3",
+  "bmodel": 75,
+  "bmodel_name": "D18N",
+  "face": 17,
+  "texture": "BemDorB",
+  "centre": [
+   15576,
+   10920,
+   208
+  ],
+  "height": 160,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 103,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outc2",
+  "bmodel": 9,
+  "bmodel_name": "C2TopS_1",
+  "face": 13,
+  "texture": "TAVLGDR",
+  "centre": [
+   17408,
+   -11840,
+   1280
+  ],
+  "height": 256,
+  "normal": [
+   -0.83,
+   -0.55,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 9,
+  "bmodel_name": "C2TopS_1",
+  "face": 22,
+  "texture": "TAVLGDR",
+  "centre": [
+   17408,
+   -12736,
+   1280
+  ],
+  "height": 256,
+  "normal": [
+   -0.83,
+   0.55,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 22,
+  "bmodel_name": "magic richW_1",
+  "face": 56,
+  "texture": "GBDOR",
+  "centre": [
+   544,
+   3520,
+   296
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 34,
+  "bmodel_name": "C2TopS",
+  "face": 5,
+  "texture": "TAVLGDR",
+  "centre": [
+   16384,
+   -11840,
+   1280
+  ],
+  "height": 256,
+  "normal": [
+   0.83,
+   -0.55,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 34,
+  "bmodel_name": "C2TopS",
+  "face": 49,
+  "texture": "TAVLGDR",
+  "centre": [
+   16384,
+   -12736,
+   1280
+  ],
+  "height": 256,
+  "normal": [
+   0.83,
+   0.55,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 34,
+  "bmodel_name": "C2TopS",
+  "face": 55,
+  "texture": "TAVLGDR",
+  "centre": [
+   16896,
+   -12544,
+   1280
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc2",
+  "bmodel": 36,
+  "bmodel_name": "templeN",
+  "face": 31,
+  "texture": "GBDOR",
+  "centre": [
+   -2308,
+   15848,
+   448
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 19,
+  "event_name": "Free Haven Temple",
+  "attributes": 33554944
+ },
+ {
+  "map": "outc2",
+  "bmodel": 46,
+  "bmodel_name": "d14bottom",
+  "face": 13,
+  "texture": "TAVSMDR",
+  "centre": [
+   -19968,
+   -1280,
+   368
+  ],
+  "height": 224,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 151,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outc2",
+  "bmodel": 61,
+  "bmodel_name": "t05ent_1",
+  "face": 39,
+  "texture": "TdoorD",
+  "centre": [
+   -18200,
+   19528,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 152,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outc2",
+  "bmodel": 64,
+  "bmodel_name": "blacksmithRE",
+  "face": 45,
+  "texture": "ROKDR",
+  "centre": [
+   -2672,
+   2272,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 67,
+  "bmodel_name": "stable2part2",
+  "face": 9,
+  "texture": "BemDorD",
+  "centre": [
+   -800,
+   2587,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 68,
+  "bmodel_name": "wealthyhsekeepE",
+  "face": 7,
+  "texture": "TAVLGDR",
+  "centre": [
+   12488,
+   5368,
+   448
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 49,
+  "event_name": "High Council",
+  "attributes": 33555456
+ },
+ {
+  "map": "outc2",
+  "bmodel": 78,
+  "bmodel_name": "stable part",
+  "face": 55,
+  "texture": "BemDorD",
+  "centre": [
+   4384,
+   14203,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 80,
+  "bmodel_name": "d10back",
+  "face": 59,
+  "texture": "TAVSMDR",
+  "centre": [
+   -4360,
+   -18048,
+   368
+  ],
+  "height": 224,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 150,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outc2",
+  "bmodel": 97,
+  "bmodel_name": "blacksmithRE_1",
+  "face": 0,
+  "texture": "ROKDR",
+  "centre": [
+   6536,
+   16200,
+   384
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc2",
+  "bmodel": 125,
+  "bmodel_name": "Mid 3 HouseN_2",
+  "face": 9,
+  "texture": "Pbrdr1",
+  "centre": [
+   6408,
+   9048,
+   384
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outd3",
+  "bmodel": 8,
+  "bmodel_name": "TempleS",
+  "face": 2,
+  "texture": "HCLGDR",
+  "centre": [
+   4888,
+   -7616,
+   198
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 94,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outd3",
+  "bmodel": 21,
+  "bmodel_name": "Stables2N",
+  "face": 1,
+  "texture": "BemDorD",
+  "centre": [
+   15303,
+   3307,
+   224
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outd3",
+  "bmodel": 31,
+  "bmodel_name": "TavernW",
+  "face": 11,
+  "texture": "STRDR",
+  "centre": [
+   -13824,
+   16576,
+   224
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outd3",
+  "bmodel": 39,
+  "bmodel_name": "D11prtE_1",
+  "face": 45,
+  "texture": "SMALLDR",
+  "centre": [
+   -19968,
+   -17408,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 93,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outd3",
+  "bmodel": 40,
+  "bmodel_name": "D05W",
+  "face": 54,
+  "texture": "TdoorD",
+  "centre": [
+   -19456,
+   20032,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 91,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outd3",
+  "bmodel": 47,
+  "bmodel_name": "BlckSmth2S",
+  "face": 25,
+  "texture": "STRDR",
+  "centre": [
+   16576,
+   5024,
+   224
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outd3",
+  "bmodel": 57,
+  "bmodel_name": "IrHall",
+  "face": 42,
+  "texture": "HCLGDR",
+  "centre": [
+   17160,
+   17032,
+   2368
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 43,
+  "event_name": "Throne Room",
+  "attributes": 33554944
+ },
+ {
+  "map": "outd1",
+  "bmodel": 15,
+  "bmodel_name": "mid 1W_1",
+  "face": 31,
+  "texture": "GBSMDR",
+  "centre": [
+   9536,
+   -8936,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outd1",
+  "bmodel": 24,
+  "bmodel_name": "d12left",
+  "face": 0,
+  "texture": "TAVLGDR",
+  "centre": [
+   -512,
+   -2624,
+   1088
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 150,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outd1",
+  "bmodel": 27,
+  "bmodel_name": "D13S",
+  "face": 24,
+  "texture": "GBDOR",
+  "centre": [
+   -17552,
+   -12368,
+   368
+  ],
+  "height": 224,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 151,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outd1",
+  "bmodel": 28,
+  "bmodel_name": "D16 center",
+  "face": 0,
+  "texture": "TAVLGDR",
+  "centre": [
+   -18624,
+   10016,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 152,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outd1",
+  "bmodel": 44,
+  "bmodel_name": "Poor 2E_4",
+  "face": 12,
+  "texture": "RHDR1",
+  "centre": [
+   11152,
+   -11184,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outd1",
+  "bmodel": 63,
+  "bmodel_name": "1 rich houseW",
+  "face": 5,
+  "texture": "STRDR",
+  "centre": [
+   9600,
+   -8120,
+   304
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outd1",
+  "bmodel": 64,
+  "bmodel_name": "1 rich houseS_1",
+  "face": 5,
+  "texture": "STRDR",
+  "centre": [
+   10476,
+   -10920,
+   304
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outd1",
+  "bmodel": 68,
+  "bmodel_name": "stable 2 D3N",
+  "face": 1,
+  "texture": "RHDR1",
+  "centre": [
+   7920,
+   -7571,
+   352
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute2",
+  "bmodel": 13,
+  "bmodel_name": "D07W",
+  "face": 41,
+  "texture": "CsDoor",
+  "centre": [
+   8432,
+   -16632,
+   608
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "oute2",
+  "bmodel": 42,
+  "bmodel_name": "Guild_AirW",
+  "face": 28,
+  "texture": "MSDor2",
+  "centre": [
+   568,
+   -16680,
+   160
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "oute2",
+  "bmodel": 42,
+  "bmodel_name": "Guild_AirW",
+  "face": 30,
+  "texture": "MSDor2",
+  "centre": [
+   568,
+   -16936,
+   160
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outb2",
+  "bmodel": 8,
+  "bmodel_name": "stables1W",
+  "face": 0,
+  "texture": "BemDorB",
+  "centre": [
+   -13768,
+   14160,
+   208
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outb2",
+  "bmodel": 8,
+  "bmodel_name": "stables1W",
+  "face": 1,
+  "texture": "BemDorB",
+  "centre": [
+   -14280,
+   14160,
+   208
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outb2",
+  "bmodel": 32,
+  "bmodel_name": "t08N",
+  "face": 12,
+  "texture": "TAVLGDR",
+  "centre": [
+   9216,
+   6912,
+   192
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outd2",
+  "bmodel": 37,
+  "bmodel_name": "D04FrontN",
+  "face": 29,
+  "texture": "TAVSMDR",
+  "centre": [
+   16384,
+   -20096,
+   416
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outd2",
+  "bmodel": 41,
+  "bmodel_name": "T2DoorS",
+  "face": 0,
+  "texture": "TAVLGDR",
+  "centre": [
+   -20992,
+   -4512,
+   347
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 91,
+  "event_name": "Temple of the Fist",
+  "attributes": 33554944
+ },
+ {
+  "map": "outd2",
+  "bmodel": 55,
+  "bmodel_name": "T4DrBottom_E",
+  "face": 59,
+  "texture": "BemDorD",
+  "centre": [
+   -7808,
+   4008,
+   270
+  ],
+  "height": 60,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outd2",
+  "bmodel": 55,
+  "bmodel_name": "T4DrBottom_E",
+  "face": 60,
+  "texture": "BemDorD",
+  "centre": [
+   -7808,
+   4056,
+   270
+  ],
+  "height": 60,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outd2",
+  "bmodel": 55,
+  "bmodel_name": "T4DrBottom_E",
+  "face": 61,
+  "texture": "BemDorD",
+  "centre": [
+   -7808,
+   4002,
+   181
+  ],
+  "height": 160,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 92,
+  "event_name": "Temple of the Sun",
+  "attributes": 33555456
+ },
+ {
+  "map": "outd2",
+  "bmodel": 55,
+  "bmodel_name": "T4DrBottom_E",
+  "face": 62,
+  "texture": "BemDorD",
+  "centre": [
+   -7808,
+   4062,
+   181
+  ],
+  "height": 160,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 92,
+  "event_name": "Temple of the Sun",
+  "attributes": 33555456
+ },
+ {
+  "map": "outd2",
+  "bmodel": 58,
+  "bmodel_name": "T3_W",
+  "face": 22,
+  "texture": "STRDR",
+  "centre": [
+   7648,
+   17536,
+   320
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 93,
+  "event_name": "Temple of Tsantsa",
+  "attributes": 33555456
+ },
+ {
+  "map": "oute1",
+  "bmodel": 3,
+  "bmodel_name": "C7Entr",
+  "face": 24,
+  "texture": "MSDorD",
+  "centre": [
+   13824,
+   7584,
+   800
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "oute1",
+  "bmodel": 15,
+  "bmodel_name": "templeS",
+  "face": 4,
+  "texture": "MSDor2",
+  "centre": [
+   12256,
+   12392,
+   448
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "oute1",
+  "bmodel": 15,
+  "bmodel_name": "templeS",
+  "face": 8,
+  "texture": "MSDor2",
+  "centre": [
+   12768,
+   12392,
+   448
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outa2",
+  "bmodel": 19,
+  "bmodel_name": "blacksmithS",
+  "face": 4,
+  "texture": "DesDr2",
+  "centre": [
+   -6536,
+   3248,
+   352
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc3",
+  "bmodel": 1,
+  "bmodel_name": "Tavern1S",
+  "face": 11,
+  "texture": "Swpdr1",
+  "centre": [
+   13296,
+   13816,
+   352
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc3",
+  "bmodel": 10,
+  "bmodel_name": "C6BackTwrE",
+  "face": 2,
+  "texture": "BRXDR",
+  "centre": [
+   -17856,
+   17024,
+   2720
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc3",
+  "bmodel": 10,
+  "bmodel_name": "C6BackTwrE",
+  "face": 5,
+  "texture": "BRXDR",
+  "centre": [
+   -17856,
+   17920,
+   2720
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc3",
+  "bmodel": 10,
+  "bmodel_name": "C6BackTwrE",
+  "face": 54,
+  "texture": "BRXDR",
+  "centre": [
+   -17792,
+   17472,
+   2720
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 91,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outc3",
+  "bmodel": 10,
+  "bmodel_name": "C6BackTwrE",
+  "face": 60,
+  "texture": "BMSsmdr",
+  "centre": [
+   -17408,
+   17472,
+   2208
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 91,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outc3",
+  "bmodel": 27,
+  "bmodel_name": "TempleE",
+  "face": 36,
+  "texture": "BMSlgdr",
+  "centre": [
+   -17800,
+   10624,
+   384
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc3",
+  "bmodel": 33,
+  "bmodel_name": "TheivePrt2E",
+  "face": 11,
+  "texture": "WHDOR",
+  "centre": [
+   -19272,
+   9600,
+   384
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc1",
+  "bmodel": 1,
+  "bmodel_name": "Balcony",
+  "face": 53,
+  "texture": "TDOORB",
+  "centre": [
+   11280,
+   -3088,
+   576
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc1",
+  "bmodel": 5,
+  "bmodel_name": "CastleBase",
+  "face": 40,
+  "texture": "TDORTRM2",
+  "centre": [
+   13824,
+   16384,
+   461
+  ],
+  "height": 96,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc1",
+  "bmodel": 13,
+  "bmodel_name": "D08E",
+  "face": 14,
+  "texture": "TDOORB",
+  "centre": [
+   15056,
+   -14864,
+   352
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outc1",
+  "bmodel": 19,
+  "bmodel_name": "snow_stablN_1",
+  "face": 1,
+  "texture": "BemDorD",
+  "centre": [
+   -3872,
+   13933,
+   224
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outc1",
+  "bmodel": 22,
+  "bmodel_name": "D15Base",
+  "face": 1,
+  "texture": "CsDoor",
+  "centre": [
+   -18723,
+   -5115,
+   192
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 91,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outc1",
+  "bmodel": 23,
+  "bmodel_name": "D15Top",
+  "face": 20,
+  "texture": "SMALLDR",
+  "centre": [
+   -19043,
+   -5371,
+   576
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc1",
+  "bmodel": 23,
+  "bmodel_name": "D15Top",
+  "face": 26,
+  "texture": "SMALLDR",
+  "centre": [
+   -19043,
+   -4859,
+   576
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outc1",
+  "bmodel": 62,
+  "bmodel_name": "C1Barracks",
+  "face": 23,
+  "texture": "SDkwdr",
+  "centre": [
+   11704,
+   14368,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outb1",
+  "bmodel": 17,
+  "bmodel_name": "stables1N",
+  "face": 0,
+  "texture": "BemDorB",
+  "centre": [
+   5312,
+   -19328,
+   368
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outb1",
+  "bmodel": 17,
+  "bmodel_name": "stables1N",
+  "face": 1,
+  "texture": "BemDorB",
+  "centre": [
+   5312,
+   -18816,
+   368
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 512
+ },
+ {
+  "map": "outb1",
+  "bmodel": 19,
+  "bmodel_name": "c5front",
+  "face": 51,
+  "texture": "TDOORB",
+  "centre": [
+   -11514,
+   -9344,
+   1728
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 93,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outb1",
+  "bmodel": 29,
+  "bmodel_name": "T07BackW",
+  "face": 0,
+  "texture": "TDOORB",
+  "centre": [
+   17216,
+   -6656,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outb1",
+  "bmodel": 32,
+  "bmodel_name": "D20N",
+  "face": 48,
+  "texture": "TDOORB",
+  "centre": [
+   -13568,
+   4584,
+   288
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "event": 92,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outb1",
+  "bmodel": 33,
+  "bmodel_name": "D19S",
+  "face": 0,
+  "texture": "TDOORB",
+  "centre": [
+   7784,
+   16344,
+   576
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 91,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outb1",
+  "bmodel": 38,
+  "bmodel_name": "B1_antiflytwr",
+  "face": 40,
+  "texture": "TdoorE",
+  "centre": [
+   10688,
+   -17792,
+   2496
+  ],
+  "height": 256,
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "event": 0,
+  "event_name": null,
+  "attributes": 1024
+ },
+ {
+  "map": "outb3",
+  "bmodel": 2,
+  "bmodel_name": "pyramidtop",
+  "face": 56,
+  "texture": "egydrlgL",
+  "centre": [
+   -6784,
+   13056,
+   1888
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outb3",
+  "bmodel": 2,
+  "bmodel_name": "pyramidtop",
+  "face": 57,
+  "texture": "egydrlgL",
+  "centre": [
+   -6528,
+   13056,
+   1888
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 90,
+  "event_name": null,
+  "attributes": 33554944
+ },
+ {
+  "map": "outa1",
+  "bmodel": 2,
+  "bmodel_name": "hsemid1W",
+  "face": 31,
+  "texture": "Pgstrdr",
+  "centre": [
+   5984,
+   12592,
+   448
+  ],
+  "height": 256,
+  "normal": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "event": 50,
+  "event_name": null,
+  "attributes": 33555456
+ },
+ {
+  "map": "outa1",
+  "bmodel": 3,
+  "bmodel_name": "hsepor1S",
+  "face": 6,
+  "texture": "Pgstrdr",
+  "centre": [
+   6928,
+   12480,
+   448
+  ],
+  "height": 256,
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "event": 51,
+  "event_name": null,
+  "attributes": 33554944
+ }
+]

@@ -1,0 +1,10 @@
+One hard violent blast of force: a sharp explosive crack with a punchy deep thump and a short torn whoosh of air. Very sudden attack. No bells, no chimes, no music, no voice.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

@@ -1,0 +1,39 @@
+# Arcane Missiles and Time Stop in turn-based play (ArcaneSpellRules.h): one action sends the whole volley (an Expert
+# volley of skill 4: three missiles in the air at once). Time Stop ends turn-based mode (user, 2026-12-08): a stop of
+# skill 15 freezes Regnan Pirate 11 for 3 + 15 * 0.2 = 6 s of real time, and turn-based mode will not start again
+# until the stop ends.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_turn_based_volley_and_stop.yml \
+#       --scenario-no-color
+id: arcane.standard_turn_based_volley_and_stop
+title: "Arcane Standard: in turn-based play a volley leaves at once and Time Stop ends turn-based mode"
+world: mm8
+mode: faithful
+tags: [arcane, spells, turn_based]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: out01.odm, x: 12296, y: 8216, z: 736, yaw_degrees: -78}
+  - damage_actor: {actor_index: 11, amount: 1}
+  - assert: {actor_visible: {actor_index: 11, hostile_to_party: true}}
+  - press_action: combat
+  # Room for a nearby monster that rolled initiative 1 to finish its action (3 s at most).
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack, front_member: "0"}}
+  - cast_spell: {member_index: 0, spell_id: 138, skill: 4, mastery: 2, actor_index: 11}
+  - assert: {projectiles: {source: party, homing: true, min_count: 3, max_count: 3}}
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 15, mastery: 4, expect_status: succeeded}
+  - assert: {turn_based: {actor_index: 11, actor_effect: time_stop, effect_min: 5.99, effect_max: 6.01}}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {active: false}}
+  # The stop runs in real time, and the combat key cannot bring turn-based mode back while it holds.
+  - press_action: combat
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {active: false}}
+  - advance_runtime: {seconds: 2.8}
+  - assert: {turn_based: {actor_index: 11, actor_effect: time_stop, effect_min: 2.9, effect_max: 3.1}}
+  - advance_runtime: {seconds: 3.2}
+  - assert: {turn_based: {actor_index: 11, actor_effect: time_stop, effect_max: 0.0}}
+  - press_action: combat
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {active: true}}

@@ -229,6 +229,7 @@
 45951	Promotion	0	T1-E	45950	Princess Roxanne	4404
 46003	Quest	0	T2-A	46000	Dimitri	5004
 46051	Quest	0	T2-CLAN	46050	Shinobu	4530
+46052	Whisper	0	T2-CLAN	46055	Shinobu	4530
 46151	Promotion	0	T2-LATER	46150	Dreyfus	4905
 46152	Promotion	0	T2-LATER	46151	Sharla	5101
 46153	Promotion	0	T2-LATER	46152	Luna	4952

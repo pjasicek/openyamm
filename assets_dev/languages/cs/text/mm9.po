@@ -2580,9 +2580,10 @@ msgstr ""
 msgid "Arrow"
 msgstr "Šíp"
 
+# machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:3
 msgid "Broderick"
-msgstr ""
+msgstr "Broderick"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:10
@@ -41738,11 +41739,6 @@ msgid "Prisoner arrives"
 msgstr "Přichází vězeň"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:817
-msgid "Chadwick"
-msgstr "Chadwick"
-
-# machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:420 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:819
 msgid "Chadwick Boorsley"
 msgstr "Chadwick Boorsley"
@@ -43536,11 +43532,6 @@ msgstr "Útok"
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:360
 msgid "Defense"
 msgstr "Obrana"
-
-# imported from the Czech MM9 (CD Projekt, 2002)
-#: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:361
-msgid "Intelligence"
-msgstr "Rozvědka"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:362

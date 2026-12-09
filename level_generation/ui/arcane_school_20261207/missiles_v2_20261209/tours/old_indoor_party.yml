@@ -1,0 +1,36 @@
+output_dir: /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/indoor_party
+exit: true
+steps:
+- wait: 4.0
+- console: render hud off
+- wait: 1.5
+- console: actor kill 60000
+- wait: 0.6
+- console: actor spawn 279 1 1014 -1850 0
+- console: actor immobile last on
+- wait: 1.2
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/indoor_party/side.mp4
+    60
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 1.4
+- console: video stop
+- wait: 0.5
+- console: actor kill 60000
+- wait: 0.6
+- console: actor spawn 279 1 764 -1960 0
+- console: actor immobile last on
+- wait: 1.2
+- console: video start /home/pjasicek/github/OpenYAMM/level_generation/ui/arcane_school_20261207/missiles_v2_20261209/captures/old/indoor_party/far.mp4
+    60
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 0.3
+- console: projectile cast 138 nearest 1 4
+- wait: 1.4
+- console: video stop
+- wait: 0.5

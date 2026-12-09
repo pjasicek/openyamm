@@ -84,5 +84,9 @@ struct InstalledContentOptions
     // events, textures) and engine files are read in front of a development asset root's: a map build is played
     // without copying it into the root. The first given is found first. Empty: none.
     std::vector<std::filesystem::path> extraMountRoots;
+    // --mount-world: worlds whose world.yml says `mount: on_request` (a world being built, kept out of everyone else's
+    // games: Kore, its PLAN rule 9) mounted for this run; such a world also mounts when it is the active world. Empty:
+    // only the active one.
+    std::vector<std::string> requestedWorlds;
 };
 }

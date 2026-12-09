@@ -518,6 +518,7 @@ elements:
       default: obsidian_empty_slot_04
     notes: Empty party slot only; never cover an occupied portrait. Approved banner colour treatment applies.
 - id: OutdoorGameplayBasebar
+  scale_group: party_bar
   anchor: bottom_center
   anchor_space: screen
   offset_x: 0.0
@@ -1004,6 +1005,7 @@ elements:
       max: 8.0
     z_index: 200
 - id: OutdoorTopBar
+  scale_group: top_bar
   anchor_space: screen
   anchor: top_left
   offset_x: 0
@@ -1175,8 +1177,12 @@ elements:
         asset:
           default: obsidian_options
       interactive: true
-  notes: One shared resource/command strip. Command actions are icon-only; fullscreen bars retain their own layout.
+  notes: 'A solo run''s resource/command strip (top right). In every other play mode its parts keep their ids, input
+    and tooltips but the minimap cluster draws them (issue #94, game/ui/MinimapClusterLayout.h): gold and food on the
+    clock''s plate widened into a ledger over the minimap, the five commands as studs on the minimap''s right rim
+    (GameplayScreenRuntime::minimapClusterRect, GameplayUiRenderer renderMinimapCluster), at the minimap''s HUD size.'
 - id: ObsidianHeroBuffPanel
+  scale_group: minimap
   anchor_space: screen
   anchor: top_left
   offset_x: 0
@@ -1191,9 +1197,12 @@ elements:
   asset:
     default: obsidian_buff_hero
   interactive: true
-  notes: Manually rendered layered buff panel, anchored below OutdoorTopBar by the shared resolver; compact Android
-    size +7%.
+  notes: 'Today''s layered armour-doll panel inside a 33-unit brass medallion on the minimap''s left rim, shown while
+    one of its buffs is active (issue #94, level_generation/ui/compact_status_20261207/final_3_minimap): placed by
+    GameplayScreenRuntime::minimapClusterRect from game/ui/MinimapClusterLayout.h at the minimap''s HUD size; this
+    element''s own geometry is unused. A solo run shows these buffs in its unit frame''s rows instead.'
 - id: ObsidianSkullBuffPanel
+  scale_group: minimap
   anchor_space: screen
   anchor: top_left
   offset_x: 0
@@ -1208,9 +1217,10 @@ elements:
   asset:
     default: obsidian_buff_skull
   interactive: true
-  notes: Manually rendered layered buff panel, anchored below OutdoorTopBar by the shared resolver; compact Android
-    size +7%.
+  notes: 'Today''s layered skull panel inside a 33-unit brass medallion high on the minimap''s left rim, under the
+    plate''s left end, shown while one of its buffs is active (issue #94; see ObsidianHeroBuffPanel).'
 - id: SoloUnitFrame
+  scale_group: party_bar
   anchor_space: screen
   anchor: top_left
   offset_x: 7.47
@@ -1223,6 +1233,7 @@ elements:
     its parts (medallion, box, bars, coin, weapon socket, the scroll and potion sockets, buff rows) are laid out in code
     (game/ui/SoloHudLayout.h) and drawn by GameplaySoloHud. Shown only in a solo run.'
 - id: SoloActionBar
+  scale_group: party_bar
   anchor: top_left
   anchor_space: screen
   offset_x: 7.47
@@ -1258,6 +1269,7 @@ elements:
     height: 34.13
     notes: The first slot of the next row; the row gap likewise.
 - id: OutdoorFlyBuffIcon
+  scale_group: top_bar
   anchor_space: screen
   anchor: top_left
   width: 48
@@ -1269,8 +1281,10 @@ elements:
   z_index: 200
   asset:
     default: sp21a10
-  notes: Fly indicator (spell21), animated while flying; the movement indicators line up beside the skull.
+  notes: Fly indicator (spell21), animated while flying. The movement indicators line up without gaps, 20 units each
+    leftward from the minimap cluster's plate (a solo run's beside its unit frame's box, at this size).
 - id: OutdoorLevitateBuffIcon
+  scale_group: top_bar
   anchor_space: screen
   anchor: top_left
   width: 48
@@ -1284,6 +1298,7 @@ elements:
     default: sp109-01
   notes: Levitate indicator, MM8's own sp109 animation; it stands for the Water Walk Levitate applies.
 - id: OutdoorFleetFootBuffIcon
+  scale_group: top_bar
   anchor_space: screen
   anchor: top_left
   width: 48
@@ -1297,6 +1312,7 @@ elements:
     default: fleetfoot01
   notes: MM9's Fleet Foot indicator (its winged boot, worlds/mm9/icons_x2), animated while the buff lasts.
 - id: OutdoorWaterWalkBuffIcon
+  scale_group: top_bar
   anchor_space: screen
   anchor: top_left
   width: 48
@@ -1310,6 +1326,7 @@ elements:
     default: sp27a10
   notes: Water Walk indicator (spell27), animated while on water; not shown for the Water Walk Levitate applies.
 - id: OutdoorLavaWalkBuffIcon
+  scale_group: top_bar
   anchor_space: screen
   anchor: top_left
   width: 48
@@ -1323,6 +1340,7 @@ elements:
     default: lavawalk01
   notes: Hesper's Lava Walk indicator (Ember Skin; engine/icons_x2 lavawalk01-08), animated while the buff lasts.
 - id: ObsidianPartyBuffStrip
+  scale_group: top_bar
   anchor: top_left
   offset_x: 14.933333
   offset_y: 122
@@ -1603,6 +1621,7 @@ elements:
   z_index: 200
   visible: false
 - id: OutdoorMinimapFrame
+  scale_group: minimap
   anchor: top_right
   offset_x: -14
   offset_y: 24
@@ -1617,6 +1636,8 @@ elements:
     height: 14
     asset:
       default: obsidian_hud_clock_plate
+    notes: Drawn by code, never by the layout pass. Off a solo run it is the cluster's ledger (150 x 14, gold, time,
+      food; obsidian_hud_ledger_plate); a solo run puts a small clock plate on the minimap's lower rim.
   - id: ObsidianMinimapClock
     anchor: top_left
     offset_x: 33.72
@@ -1735,6 +1756,7 @@ elements:
     max: 8.0
   z_index: 200
 - id: Mm9HirelingRail
+  scale_group: minimap
   anchor: top_right
   anchor_space: screen
   offset_x: 0
@@ -1923,6 +1945,7 @@ elements:
       asset:
         default: obsidian_personal_buffs
 - id: CombatLogToggle
+  scale_group: minimap
   anchor: top_right
   offset_x: -28
   offset_y: 146
@@ -1951,6 +1974,7 @@ elements:
   notes: Opens and closes the docked combat log (GAPS H.3); shown while the combat_log setting is on. Drawn by
     GameplayUiRenderer, not the layout pass.
 - id: CombatLogPanel
+  scale_group: hud
   anchor: bottom_left
   offset_x: 4
   offset_y: -4
@@ -2019,8 +2043,9 @@ elements:
       align_y: top
       scale: 0.58
 - id: OutdoorFollowerToggle
+  scale_group: minimap
   anchor: top_right
-  offset_x: 0
+  offset_x: -2
   offset_y: 146
   width: 26
   height: 26
@@ -2044,13 +2069,21 @@ elements:
     min: 0.5
     max: 8.0
   z_index: 220
-  notes: Right-edge head tab toggles the original three-slot followers panel. No separate followers text button.
+  notes: The head button (rightmost under the minimap, 2 units off the edge) toggles the original three-slot followers
+    panel. No separate followers text button. Its art is a whole button since 2026-12-07 (it was an edge tab, open on
+    the right, and the formation and combat-log buttons that share it looked cut off).
 - id: Mm9FormationButton
+  scale_group: minimap
   anchor: top_right
-  offset_x: -4
-  offset_y: 148
-  width: 24
-  height: 24
+  offset_x: -28
+  offset_y: 146
+  width: 26
+  height: 26
+  asset:
+    default: obsidian_follower_toggle_normal
+    hover: obsidian_follower_toggle_hover
+    pressed: obsidian_follower_toggle_pressed
+    selected: obsidian_follower_toggle_selected
   interactive: true
   anchor_space: screen
   scale:
@@ -2058,9 +2091,11 @@ elements:
     max: 8.0
   z_index: 220
   notes: 'The MM9 world''s formation button (level_generation/ui/mm9_formation_20261106), in the followers'' place
-    (hidden in MM9): a carved slab with a 3 x 3 grid of brass diamonds, the front rank gold. Opens the formation
-    builder (mm9_formation.yml); shown with world.yml formations. Drawn by GameplayFormationBuilder.'
+    (hidden in MM9): the followers'' tab frame, as the combat log''s sword, with a 3 x 3 grid of brass diamonds, the
+    front rank gold (Discord: the three tabs matched in size and frame). Opens the formation builder
+    (mm9_formation.yml); shown with world.yml formations. Drawn by GameplayFormationBuilder.'
 - id: OutdoorFollowerPanel
+  scale_group: minimap
   anchor_space: screen
   anchor: top_right
   offset_x: 0
@@ -2157,6 +2192,7 @@ elements:
       disabled: obsidian_follower_scroll_down_disabled
     notes: Live follower portrait or stateful scroll control; render with shared popup/button treatment.
 - id: ObsidianTurnDock
+  scale_group: hud
   anchor: bottom_left
   offset_x: 14.933333
   offset_y: -15.466667
@@ -2213,6 +2249,7 @@ elements:
     max: 8.0
   z_index: 200
 - id: ObsidianPartyBuffPopup
+  scale_group: top_bar
   anchor: top_left
   offset_x: 14.933333
   offset_y: 86.4
@@ -2226,6 +2263,7 @@ elements:
     max: 8.0
   z_index: 200
 - id: ObsidianPersonalBuffPopup
+  scale_group: party_bar
   anchor: bottom_center
   offset_x: 0.0
   offset_y: -130.133333

@@ -448,6 +448,23 @@ elements:
       visible: true
       interactive: false
       text:
+        value: Music
+        font: fondamento
+        color: '#e0c990'
+        align_x: left
+        align_y: middle
+        scale: 0.4
+        pad_x: 0.0
+    - id: SettingsAudioGroup2
+      anchor: top_left
+      offset_x: 0.0
+      offset_y: 226.9514
+      width: 525.3333
+      height: 18.1333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
         value: Sounds
         font: fondamento
         color: '#e0c990'
@@ -635,10 +652,63 @@ elements:
         align_y: middle
         scale: 0.67765
         pad_x: 0.0
-    - id: SettingsAudioWalksoundLabel
+    - id: SettingsAudioMapMusicLabel
       anchor: top_left
       offset_x: 1.6
       offset_y: 172.2426
+      width: 395.2
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Map music
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsAudioMapMusicDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 188.4511
+      width: 395.2
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Original plays a map's song once on entering it (MM6-MM8) or repeats it (MM9). From the next song.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsAudioMapMusicControl
+      anchor: top_left
+      offset_x: 412.8
+      offset_y: 180.1303
+      width: 110.9333
+      height: 23.4667
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_text_field.png
+      text:
+        value: '{map_music}'
+        font: menu_lucida
+        color: '#e9dcc0'
+        align_x: left
+        align_y: middle
+        scale: 0.71529
+        pad_x: 6.9333
+    - id: SettingsAudioWalksoundLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 252.5514
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -655,7 +725,7 @@ elements:
     - id: SettingsAudioWalksoundDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 188.4511
+      offset_y: 268.7599
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -672,7 +742,7 @@ elements:
     - id: SettingsAudioWalksoundControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 170.0263
+      offset_y: 250.3351
       width: 70.4
       height: 32.158
       z_index: 10
@@ -684,7 +754,7 @@ elements:
     - id: SettingsAudioRepeatedVoiceLinesLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 211.1679
+      offset_y: 291.4767
       width: 216.7083
       height: 18.1333
       z_index: 10
@@ -701,7 +771,7 @@ elements:
     - id: SettingsAudioRepeatedVoiceLinesValue
       anchor: top_left
       offset_x: 1.6
-      offset_y: 211.1679
+      offset_y: 291.4767
       width: 522.1333
       height: 18.1333
       z_index: 10
@@ -718,7 +788,7 @@ elements:
     - id: SettingsAudioRepeatedVoiceLinesControl
       anchor: top_left
       offset_x: 5.6
-      offset_y: 231.6679
+      offset_y: 311.9767
       width: 514.1333
       height: 16.0
       z_index: 10
@@ -727,7 +797,7 @@ elements:
     - id: SettingsAudioRepeatedVoiceLinesDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 251.1679
+      offset_y: 331.4767
       width: 522.1333
       height: 11.5168
       z_index: 10

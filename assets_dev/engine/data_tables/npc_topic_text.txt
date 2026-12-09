@@ -7084,3 +7084,28 @@ I will not be bribed.
 2712	Chan Os Wy	See Scripts/Global/Quest_CrossContinents.lua	
 2713	R.C. Wosch	See Scripts/Global/Quest_CrossContinents.lua	
 2714	Placeholder	Last entry in NPCText.txt is a placeholder and must not be used	
+2715	"Arcane magic is the force beneath every element, older than fire or water.
+If you have practiced it a little (Rank 4), I can bring your skill to expert level."	Expert Arcane Magic (MM6)	
+2716	"Few have the patience to master arcane magic, for it bends to no element and forgives no carelessness.
+I will train experts of high skill (Rank 7) to master level."	Master Arcane Magic (MM6)	
+2717	"Only a handful in all of Enroth have reached the root of arcane magic.
+If you are a master of the art and your skill is great (Rank 10), I will show you the rest."	Grand Master Arcane Magic (MM6)	
+2718	"If you wish to master arcane magic, seek out Ezra Hallowmere in Silver Cove.
+He teaches grand masters too, if you prove worthy."	Location of Arcane Master Teacher	
+2719	"With Expert Arcane Magic you can learn all of the Expert spells of the arcane school.
+Bring me a little practice in the art and I will see to the rest."	Expert Arcane Magic (MM7)	
+2720	With Master Arcane Magic you can learn all of the Master spells of the arcane school, the force that lies beneath the elements themselves.	Master Arcane Magic (MM7)	
+2721	"With Grand Master Arcane Magic you can learn all of the Grand Master spells of the arcane school.
+The School of Sorcery has trained few who came this far."	Grand Master Arcane Magic (MM7)	
+2722	The Master of Arcane Magic, Maelis Veilmont, can be found in the Eversmyle Residence in Steadwick.	Master Arcane Magic hint	
+2723	The Grand Master of Arcane Magic, Alaric Thornquill, receives students in the entrance hall of the School of Sorcery in the Bracada Desert.	Grand Master Arcane Magic hint	
+2724	"Arcane magic answers to no element and to no god, only to the will of the caster.
+With Expert Arcane Magic you can learn all of the Expert spells of the school."	Expert Arcane Magic (MM8)	
+2725	"With Master Arcane Magic you can learn all of the Master spells of the school.
+Few in Jadame have the discipline for it."	Master Arcane Magic (MM8)	
+2726	"With Grand Master Arcane Magic you can learn all of the Grand Master spells of the school.
+Since the Cataclysm I have waited for a student worth the teaching."	Grand Master Arcane Magic (MM8)	
+2727	Thalric Runebinder, Expert instructor of Arcane Magic, keeps rooms at the Hostel in Ravenshore.	Expert Arcane Magic hint	
+2728	"Velka Hexwright, Master of Arcane Magic, lives in the House of Benefice in Shadowspire.
+She can make a master of you, if the necromancers do not mind your visit."	Master Arcane Magic hint	
+2729	Ithilar Starweave, Grand Master of the Arcane, studies in the Greydawn Residence in Alvar.	Grand Master Arcane Magic hint	

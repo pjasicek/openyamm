@@ -1,0 +1,11 @@
+Time resuming after being frozen: a rising reversed swell that bursts into a rushing whoosh of sound returning, a bright crystalline shatter, the world snapping back to normal. Cinematic, one isolated game sound, no music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 25
+loudness_db: -7
+score_bias: power

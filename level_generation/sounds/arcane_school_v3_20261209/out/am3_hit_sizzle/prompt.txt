@@ -1,0 +1,9 @@
+A plasma ball hitting: a dull energy pop with an electric sizzle and short sparkly static fading fast. Very short. No music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

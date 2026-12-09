@@ -201,6 +201,9 @@ OutdoorEventWords::OutdoorEventWords(
         target.hidden = textOf(node, "hidden") == "true";
         target.follows = textOf(node, "switch");
         target.path = "structures[" + std::to_string(index) + "]";
+        // A breakable model's faces carry its number from the start (Kore W-9), as a model an event shows or hides.
+        target.destructible = !target.decoration && childOf(node, "destructible").IsDefined();
+        target.toggled = target.destructible;
         m_targets.emplace(id, target);
     }
 
@@ -653,6 +656,14 @@ std::string OutdoorEventWords::condition(const YAML::Node &condition, const std:
 
             terms.push_back("IsPlayerBitSet(PlayerBit(" + wholeText(bit) + "))");
         }
+        else if (key == "destroyed")
+        {
+            // A structure with `destructible` is broken (Kore W-9).
+            if (const int number = destructibleNumber(value, path + ".destroyed"); number != 0)
+            {
+                terms.push_back("evt.IsDestructibleDestroyed(" + std::to_string(number) + ")");
+            }
+        }
         else if (key == "lua")
         {
             const std::string expression = value.IsScalar() ? value.Scalar() : std::string();
@@ -772,6 +783,20 @@ bool OutdoorEventWords::knownDecoration(const std::string &name)
     }
 
     return m_decorationNames.empty() || m_decorationNames.contains(lowerCase(name));
+}
+
+int OutdoorEventWords::destructibleNumber(const YAML::Node &value, const std::string &path)
+{
+    const std::string id = value.IsScalar() ? value.Scalar() : std::string();
+    const std::map<std::string, OutdoorEventTarget>::const_iterator found = m_targets.find(id);
+
+    if (found == m_targets.end() || !found->second.destructible)
+    {
+        add(path, "`" + id + "` is no structure with `destructible`: name one by its id (thing:pane_1)", "reference");
+        return 0;
+    }
+
+    return IdsLock::number(m_ids.destructibles, outdoorDestructibleKey(id), 1);
 }
 
 // show and hide: a decoration by its picture, a model by its faces' bits.
@@ -1013,6 +1038,16 @@ void OutdoorEventWords::effects(const YAML::Node &effects, const std::string &pa
         else if (key == "show" || key == "hide")
         {
             visibility(value, at + "." + key, key, key == "show", indent, body);
+        }
+        else if (key == "destroy" || key == "breakable" || key == "unbreakable")
+        {
+            // A structure with `destructible` (Kore W-9): break it now, or let blows hurt it or not.
+            if (const int destructible = destructibleNumber(value, at + "." + key); destructible != 0)
+            {
+                body.push_back(indent + (key == "destroy" ? "evt.DestroyDestructible(" + std::to_string(destructible)
+                    + ")" : "evt.SetDestructibleDamage(" + std::to_string(destructible) + ", "
+                    + (key == "breakable" ? "true" : "false") + ")"));
+            }
         }
         else if (key == "set_sprite")
         {

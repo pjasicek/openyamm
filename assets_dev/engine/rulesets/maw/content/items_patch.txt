@@ -823,6 +823,39 @@ key	column	value
 2016	Value	8000
 2017	Value	10000
 2018	Value	100000
+2202	Value	200
+2203	Value	400
+2204	Value	600
+2205	Value	1000
+2206	Value	2000
+2207	Value	4000
+2208	Value	8000
+2209	Value	12000
+2210	Value	16000
+2211	Value	20000
+2212	Value	100000
+2213	Value	100
+2214	Value	200
+2215	Value	300
+2216	Value	500
+2217	Value	1000
+2218	Value	2000
+2219	Value	4000
+2220	Value	6000
+2221	Value	8000
+2222	Value	10000
+2223	Value	100000
+2224	Value	100
+2225	Value	200
+2226	Value	300
+2227	Value	500
+2228	Value	1000
+2229	Value	2000
+2230	Value	4000
+2231	Value	6000
+2232	Value	8000
+2233	Value	10000
+2234	Value	100000
 516	Value	20000
 539	Value	20000
 540	Value	20000
@@ -939,6 +972,18 @@ key	column	value
 979	Not identified name	Book
 979	Sprite Index	78
 979	Notes	Ink like pooled night that drinks the torchglow; a shadow-ward devours the lines, revealing them only to readers skilled in Dark.
+980	Pic File	item207
+980	Name	Arcane Magic Book
+980	Value	100
+980	Equip Stat	Misc
+980	Skill Group	Misc
+980	Mod1	0
+980	Mod2	0
+980	material	0
+980	ID/Rep/St	0
+980	Not identified name	Book
+980	Sprite Index	78
+980	Notes	Violet sigils drift across the cover like slow stars; an arcane lock folds every line back into the page, unfolding only for one schooled in Arcane.
 67	Not identified name	Mace
 804	Not identified name	Longsword
 355	Name	Meditation

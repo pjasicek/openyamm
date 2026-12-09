@@ -1,0 +1,10 @@
+A violent torrent of raw magical force blasting forward: a hard explosive attack, then a roaring rushing wall of energy tearing through the air, harsh crackling distorted discharge, a deep aggressive growling rumble underneath. Brutal and powerful, no bells, no chimes, no music, no voice.
+
+kind: sfx
+duration: 2.5
+loop: false
+variants: 4
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20
+score_bias: power

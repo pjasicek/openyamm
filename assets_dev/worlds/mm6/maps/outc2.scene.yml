@@ -36227,6 +36227,384 @@ bmodel_faces:
       cog_number: 0
       cog_triggered_number: 0
       cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 0
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 1
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 2
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 3
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 4
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 5
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 6
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 7
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 8
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 9
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 10
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 11
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 12
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 13
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 14
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 15
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 16
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 17
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 18
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 19
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 20
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 21
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 22
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 23
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 24
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 25
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 700
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 26
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 27
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 28
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 29
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 30
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 31
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 32
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 33
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 34
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 35
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 36
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 37
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 38
+      legacy_attributes: 256
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 39
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 40
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 41
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 42
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 43
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 44
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 45
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 46
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 47
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 48
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 49
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 50
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 51
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 52
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 53
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 54
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 55
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 137
+      face_index: 56
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 138
+      face_index: 0
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 138
+      face_index: 1
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 138
+      face_index: 2
+      legacy_attributes: 512
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 138
+      face_index: 3
+      legacy_attributes: 1024
+      cog_number: 0
+      cog_triggered_number: 0
+      cog_trigger: 0
+    - bmodel_index: 138
+      face_index: 4
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 701
+      cog_trigger: 0
+    - bmodel_index: 138
+      face_index: 5
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 701
+      cog_trigger: 0
 entities:
   - entity_index: 0
     name: "Party Start"
@@ -44876,9 +45254,9 @@ initial_state:
       height: 151
       move_speed: 140
       position:
-        x: -208
-        y: 11616
-        z: 256
+        x: -1100
+        y: 12500
+        z: 320
       sprite_ids: [2930, 2931, 2932, 0]
       sector_id: 0
       current_action_animation: 0

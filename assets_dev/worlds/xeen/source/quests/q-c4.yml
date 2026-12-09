@@ -20,6 +20,9 @@ qbits:
   clan_master_slain: {id: 112081, note: "the clan master's death sets it"}
   done: {id: 112082}
 
+items:
+  kensei: "Kensei, Kai Wu's gauntlets (D-247); Kai Wu gives them at the hand-in."
+
 npcs:
   4521:              # Kai Wu
     topics:
@@ -31,8 +34,9 @@ npcs:
             afterword: true
             text: "The pagoda is quiet again. I sweep it every morning. The ninjas never swept. Someone lives in the cellar, though. I leave rice by the shrine."
           - when: {qbit: clan_master_slain}
-            text: "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates."
-            do: [{set: done}, {clear: started}, {lua: "AddValue(Food, 20)"}, {xp: 8000}, {promote: pagoda}, {xp: 8000}]
+            text: "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates. And take my old gauntlets. My hands are too old for them now; yours are not."
+            do: [{set: done}, {clear: started}, {lua: "AddValue(Food, 20)"}, {give: kensei}, {xp: 8000},
+                 {promote: pagoda}, {xp: 8000}]
           - when: {qbit: started}
             text: "There are still Ninja in my Pagoda. I cannot go home until they are gone."
           - text: "I am a peace loving old monk driven from my sacred home. I used to live in the Pagoda due south from here until the Evil Ninja clan drove me out. I am too old to fight, but perhaps you, being so strong and well-armed, could rid my home of these evil clansmen. I could reward you."

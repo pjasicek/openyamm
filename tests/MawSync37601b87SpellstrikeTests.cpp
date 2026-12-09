@@ -19,6 +19,8 @@
 #include "game/tables/SpellTable.h"
 #include "tests/RegressionGameData.h"
 
+#include <algorithm>
+#include <bit>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -190,6 +192,71 @@ std::vector<uint8_t> savedBytes(const GameSaveData &save, const std::string &nam
     std::vector<uint8_t> bytes = readBytes(path);
     std::filesystem::remove(path);
     return bytes;
+}
+
+// Where the save holds what versions 211 and 212 added (each world's Time Stop, every member's daily spell casts and
+// day, and its spell cooldowns): the bytes that differ from the same save with the first ones set, and each
+// member's empty cooldown list (its count, eight zero bytes) right after its day.
+std::vector<size_t> timeStopOffsets(const GameSaveData &save, const std::vector<uint8_t> &bytes)
+{
+    GameSaveData marked = save;
+    const float timeMarker = std::bit_cast<float>(0x3f3f3f3fu);
+
+    for (TimeStopState *pTimeStop : {&marked.outdoorWorld.timeStop, &marked.indoorScene.worldRuntime.timeStop})
+    {
+        pTimeStop->remainingSeconds = timeMarker;
+        pTimeStop->totalSeconds = timeMarker;
+        pTimeStop->casterMemberIndex = 0x01010101u;
+    }
+
+    for (Character &member : marked.party.members)
+    {
+        member.armageddonCastsToday = 1;
+        member.timeStopCastsToday = 1;
+        member.dailySpellDay = 0x01010101;
+    }
+
+    const std::vector<uint8_t> markedBytes = savedBytes(marked, "211_marked");
+    REQUIRE_EQ(markedBytes.size(), bytes.size());
+    std::vector<size_t> offsets;
+
+    for (size_t index = 0; index < bytes.size(); ++index)
+    {
+        if (bytes[index] != markedBytes[index])
+        {
+            offsets.push_back(index);
+        }
+    }
+
+    REQUIRE_EQ(offsets.size(), 2 * (2 * sizeof(float) + sizeof(uint32_t))
+        + save.party.members.size() * (2 * sizeof(uint8_t) + sizeof(int32_t)));
+    // A member's daily casts and day are a run of six bytes (a world's Time Stop one of twelve).
+    std::vector<size_t> cooldownCounts;
+
+    for (size_t first = 0; first < offsets.size();)
+    {
+        size_t last = first;
+
+        while (last + 1 < offsets.size() && offsets[last + 1] == offsets[last] + 1)
+        {
+            ++last;
+        }
+
+        if (last - first + 1 == 2 * sizeof(uint8_t) + sizeof(int32_t))
+        {
+            for (size_t byte = 1; byte <= sizeof(uint64_t); ++byte)
+            {
+                REQUIRE_EQ(bytes[offsets[last] + byte], 0);
+                cooldownCounts.push_back(offsets[last] + byte);
+            }
+        }
+
+        first = last + 1;
+    }
+
+    REQUIRE_EQ(cooldownCounts.size(), save.party.members.size() * sizeof(uint64_t));
+    offsets.insert(offsets.end(), cooldownCounts.begin(), cooldownCounts.end());
+    return offsets;
 }
 
 std::optional<GameSaveData> loadBytes(const std::vector<uint8_t> &bytes, const std::string &name)
@@ -670,7 +737,7 @@ TEST_CASE("Save version 208 keeps the hold-back switch; a 207 save holds nothing
     uint32_t version = 0;
     REQUIRE_GT(bytes.size(), 12u);
     std::memcpy(&version, bytes.data() + 8, sizeof(version));
-    CHECK_EQ(version, 208u);
+    CHECK_GE(version, 208u);  // the current version; later versions add fields after these
 
     const std::optional<GameSaveData> restored = loadBytes(bytes, "208_load");
     REQUIRE(restored.has_value());
@@ -678,7 +745,8 @@ TEST_CASE("Save version 208 keeps the hold-back switch; a 207 save holds nothing
     CHECK(restored->party.members[0].rulesetState.holdDivisorMasteries);
     CHECK(restored->party.members[0].rulesetState.coverDisabled);
 
-    // A version 207 save is the same save without the switch: the one byte that differs from a save without it.
+    // A version 207 save is the same save without the switch (the one byte that differs from a save without it) and
+    // without what version 211 added.
     const std::vector<uint8_t> without = savedBytes(saveWithHoldBack(false), "208_off");
     REQUIRE_EQ(without.size(), bytes.size());
     std::vector<size_t> differing;
@@ -692,7 +760,15 @@ TEST_CASE("Save version 208 keeps the hold-back switch; a 207 save holds nothing
     }
 
     REQUIRE_EQ(differing.size(), 1u);
-    bytes.erase(bytes.begin() + std::ptrdiff_t(differing[0]));
+    std::vector<size_t> cuts = timeStopOffsets(saveWithHoldBack(true), bytes);
+    cuts.push_back(differing[0]);
+    std::sort(cuts.rbegin(), cuts.rend());
+
+    for (const size_t offset : cuts)
+    {
+        bytes.erase(bytes.begin() + std::ptrdiff_t(offset));
+    }
+
     const uint32_t previousVersion = 207;
     std::memcpy(bytes.data() + 8, &previousVersion, sizeof(previousVersion));
     const std::optional<GameSaveData> old = loadBytes(bytes, "207_load");

@@ -2581,12 +2581,25 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "material"
+        "oneOf": [
+          {
+            "required": [
+              "material"
+            ]
+          },
+          {
+            "required": [
+              "tile"
+            ]
+          }
         ],
         "properties": {
           "key": {
             "$ref": "common.schema.json#/$defs/key"
+          },
+          "tile": {
+            "description": "In place of `material`: one named tile of the map's plain ground, laid on the zone's cells (ruling K-35 of Kore: Firstleaf's frost circle in `dirt2`). The zone's corners are dirt, as a `material: dirt` zone's; each of its cells whose four corners are its dirt carries the tile, so the cells at its edge lead over from the land round it as dirt does, and roads and water keep theirs. A tile a zone names is laid nowhere else on the map: where the dirt's variants would pick it, the plain dirt tile is laid. By name (mm8: dirttyl, dirt1, dirt2; mm7: 7dirttyl, 7dirt1, 7dirt2; mm6: 6dirttyl) or by its row in the world's tile table, 1 to 12 (the plain tile and its variants). The names are those of the world's own plain ground; under `tile_sets.dirt` plntyl or gdtyl (MM8) the game shifts the row into that set.",
+            "type": "string"
           },
           "material": {
             "description": "The kind of ground: a classic kind of the map's world (dirt everywhere; mm8: grass, rock, volcanic, swamp, redrock, desert; mm7: grass, snow, sand, swamp, wasteland; mm6: grass, snow, sand, swamp, volcanic, cracked, tropical, cobble) or a material id of the terrain library that is drawn for one (soil is dirt, grass_meadow grass, rock_layered rock, sand_ripples sand, gravel_volcanic volcanic). A kind the world does not have is refused. Also any ground or liquid tile set of the world's tile table (engine/data_tables/terrain_tile_data*.txt), by the name of its first tile or by its row: mm8 gstyl (Shadowspire's grey stone), gdtyl, plntyl, plsatyl, rdtyl, rctyl, rktyl; mm7 7wastetile, 7sand (162 or 234); mm6 crktyl, cstyl, troptyl. A name of two sets is the first of them; its row names the other. The name of the map's plain ground (`tile_sets.dirt`) is dirt.",
@@ -3986,6 +3999,104 @@
             "type": "boolean",
             "x-kinds": "all"
           },
+          "destructible": {
+            "description": "It breaks (Kore W-9; the scene's outdoor destructibles, devdocs/INDOOR_DESTRUCTIBLES.md \"Outdoor maps\"): blows, missiles and blasts take its `hp`, and at 0 every face of its models vanishes and stops blocking, with a sound and an effect of its material; `on_destroyed` runs once, and it stays broken over a save and a refill. A right-click shows its `title`, `description` and hit points as a bar. Its faces carry a number of their own (ids.lock.yml `cogs`, `cog:<id>`, the number `HideThing` uses), and it gets a number in ids.lock.yml `destructibles` (`destructible:<id>`: the number evt.DestroyDestructible, evt.DamageDestructible and evt.IsDestructibleDestroyed take). Effects {destroy: <id>}; condition {destroyed: <id>}. The outdoor bake keeps the shade it casts on the land as a state of its own that leaves with it (at most four breakables whose shade overlaps, PLAN 10.21), unless it is `thin`. Not for a decoration or a building, and not with `hidden`. Example: {hp: 40, material: glass, thin: true, on_destroyed: evt:pane_1_broken}.",
+            "type": "object",
+            "required": [
+              "hp"
+            ],
+            "x-flow": true,
+            "properties": {
+              "hp": {
+                "description": "Hit points; a blow, a missile or a blast takes them off, 0 breaks it.",
+                "type": "integer",
+                "minimum": 1,
+                "x-unit": "count"
+              },
+              "damage": {
+                "description": "false: blows and missiles do not hurt it until a script allows them (`evt.SetDestructibleDamage`). Default true.",
+                "type": "boolean"
+              },
+              "trigger_only": {
+                "description": "Only a script breaks it (`evt.DestroyDestructible`, the effect {destroy: <id>}). Default false.",
+                "type": "boolean"
+              },
+              "material": {
+                "description": "What it is made of: the effect of its breaking and, without `sound`, its sound (stone: dust and rubble, wood: splinters, glass: shards, metal: sparks). Default stone.",
+                "enum": [
+                  "stone",
+                  "wood",
+                  "glass",
+                  "metal"
+                ]
+              },
+              "sound": {
+                "description": "The sound it breaks with, a sound of the world's audio folder by its path (`Events/shatterwood02.wav`). Default by `material` (Events/stonecrumble.wav, shatterwood02.wav, glass_smash.wav, metalbreak03.wav).",
+                "type": "string",
+                "minLength": 1
+              },
+              "effect_scale": {
+                "description": "The breaking effect's size against a piece about 200 across. Default 1.",
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 8,
+                "x-unit": "ratio"
+              },
+              "title": {
+                "description": "Its name in the right-click popup (which also shows `description` and its hit points). Default: the structure's `title`; without either there is no popup.",
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "description": "The popup's line of text.",
+                "type": "string",
+                "minLength": 1
+              },
+              "thin": {
+                "description": "A thin panel (a pane, a hedge panel, a lattice): the outdoor bake lights it but it casts no shadow there, on the land or on other faces, so it needs no land-shade state of its own. Default false: its shade is a state of the bake that leaves with it.",
+                "type": "boolean"
+              },
+              "on_destroyed": {
+                "type": "string",
+                "pattern": "^evt:[a-z0-9_:]+$",
+                "description": "The event run once when it breaks, at the next world update: an entry of the sketch's `events` (evt:<id>; `trigger: called` for one nothing else runs) or a structure's own event (evt:thing:<id>, a structure that carries an event)."
+              },
+              "on_damaged": {
+                "type": "string",
+                "pattern": "^evt:[a-z0-9_:]+$",
+                "description": "The event run after every hit that hurts it (the same kinds of event as `on_destroyed`)."
+              }
+            },
+            "additionalProperties": false,
+            "x-kinds": [
+              "wall",
+              "fence",
+              "barrier",
+              "waterfall",
+              "bridge",
+              "well",
+              "fountain",
+              "obelisk",
+              "chest",
+              "crate",
+              "sign",
+              "platform",
+              "stairs",
+              "doorway",
+              "cave_mouth",
+              "hatch",
+              "culvert",
+              "portal",
+              "arch",
+              "stone_ring",
+              "trilithon",
+              "walkway",
+              "deck",
+              "tent",
+              "arcade",
+              "model"
+            ]
+          },
           "invisible": {
             "description": "platform: only its top face, not drawn (attribute Invisible), `height` over the land (0 to 4096; 0 lies on it). With `trigger: step` and `effects` a pressure plate nobody sees; without, an unseen lid or floor one stands on.",
             "type": "boolean",
@@ -5304,7 +5415,8 @@
               "hint_shared",
               "blank",
               "hidden",
-              "switch"
+              "switch",
+              "destructible"
             ]
           ],
           [
@@ -5381,6 +5493,26 @@
             "maximum": 32768,
             "x-unit": "map"
           },
+          "dormant": {
+            "description": "true: they stand in view but rest (the scene's `dormant`): they neither move nor fight until hurt or an event wakes their group (a `lua` effect calling evt.WakeGroup(<group>)), as a deck's ambush that comes alive on a trigger. Needs a `group`; not with `hidden`. Default false.",
+            "type": "boolean"
+          },
+          "height": {
+            "description": "How far over the ground they are placed, in game units (a row hung from a branch or a frame). Whether a walker stays up there is the monster's: a flyer or a monster that never moves keeps its place. 0 or left out: on the ground.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8192,
+            "x-unit": "map"
+          },
+          "patrol": {
+            "description": "Waypoints they walk in turn (the scene's patrol), 2 to 16 points [x, y] in cells, each at `height` over the ground there. Example: patrol: [[60, 60], [70, 60], [70, 70]].",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 16,
+            "items": {
+              "$ref": "#/$defs/point"
+            }
+          },
           "carries": {
             "description": "The number of an item the monster carries (a row of items.txt): the game leaves it in its corpse, or drops it where it dies (a quest item a monster holds, F15). Every member of a `count` carries one.",
             "type": "integer",
@@ -5401,7 +5533,8 @@
               "npc",
               "group",
               "hostile",
-              "hidden"
+              "hidden",
+              "dormant"
             ]
           ],
           [
@@ -5410,7 +5543,9 @@
               "at",
               "count",
               "spread",
-              "leash"
+              "leash",
+              "height",
+              "patrol"
             ]
           ],
           [
@@ -5612,6 +5747,65 @@
     "relations": {
       "$ref": "common.schema.json#/$defs/relations"
     },
+    "trigger_volumes": {
+      "description": "Boxes the party walks into (Kore W-9; the scene's outdoor trigger volumes): each time the party enters one, its `event` runs (once per entry; it runs again only after the party has left the box). `at` is the box's middle in cells, `size` its width (east-west), depth (north-south) and height in map units, `bottom` how far over the land at `at` it begins. The party is inside when its middle (feet plus half its height) is inside the box. Example: {id: volume:fall_ring, at: [42.5, 133], size: [2048, 2048, 512], event: evt:fall_ring}.",
+      "type": "array",
+      "x-sort": "id",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "size",
+          "event"
+        ],
+        "x-flow": true,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id",
+            "x-id-kinds": [
+              "volume"
+            ]
+          },
+          "at": {
+            "description": "The box's middle, [x, y] in cells; fractions allowed.",
+            "$ref": "#/$defs/point"
+          },
+          "size": {
+            "description": "[width, depth, height] in map units.",
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "x-flow": true,
+            "x-unit": "map",
+            "x-geom": false
+          },
+          "bottom": {
+            "description": "Where the box begins over the land at `at`, map units (below 0 into the land). Default 0.",
+            "type": "number",
+            "x-unit": "map"
+          },
+          "event": {
+            "type": "string",
+            "pattern": "^evt:[a-z0-9_:]+$",
+            "description": "The event run when the party walks in: an entry of the sketch's `events` (evt:<id>; `trigger: called` for one nothing else runs) or a structure's own event (evt:thing:<id>)."
+          },
+          "on": {
+            "description": "false: the box does nothing (kept for a later switch). Default true.",
+            "type": "boolean"
+          },
+          "notes": {
+            "$ref": "common.schema.json#/$defs/notes"
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-key": "id"
+    },
     "events": {
       "description": "Events nobody clicks: what happens on entering the map and by the clock, with the words of a click (`condition`, `else_effects`, `effects`, `once`, `lua`). An event that is to run when a group of actors is dead is a timer with {kills: {group: n}} and `once`. What the party steps on is a structure with `trigger: step`; what it clicks says so itself (a plot's door, a structure).",
       "type": "array",
@@ -5631,13 +5825,14 @@
             "x-id-own": true
           },
           "trigger": {
-            "description": "load: the event runs when the party enters the map. leave: when it leaves the map (the script's onLeave list: the planes' Heart rewards, a griffin kill check). timer: it runs by the clock, every `every` seconds of play, while the party is in the map. daily, weekly: a calendar timer as the originals' refills have them (Harmondale's wells: gold weekly, Might daily): it runs on the party's first visit and then whenever a day or a week of game time has passed since, also when the party comes back after longer. daily with `hour`: it runs at that hour of every day the party spends in the map instead.",
+            "description": "load: the event runs when the party enters the map. leave: when it leaves the map (the script's onLeave list: the planes' Heart rewards, a griffin kill check). timer: it runs by the clock, every `every` seconds of play, while the party is in the map. daily, weekly: a calendar timer as the originals' refills have them (Harmondale's wells: gold weekly, Might daily): it runs on the party's first visit and then whenever a day or a week of game time has passed since, also when the party comes back after longer. daily with `hour`: it runs at that hour of every day the party spends in the map instead. called: nothing runs it by itself; a structure's `destructible` (`on_destroyed`, `on_damaged`), or a `trigger_volumes` box names it.",
             "enum": [
               "load",
               "leave",
               "timer",
               "daily",
-              "weekly"
+              "weekly",
+              "called"
             ]
           },
           "when_flying": {
@@ -8427,6 +8622,7 @@
         "actors",
         "items",
         "relations",
+        "trigger_volumes",
         "events"
       ]
     ],

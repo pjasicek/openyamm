@@ -156,7 +156,7 @@ TEST_CASE("the catalogue lists every modifier with its parameters and defaults")
     CHECK(findMonsterModifierInfo("anchored") != nullptr);
     CHECK(findMonsterModifierInfo("boss") != nullptr);
     CHECK(findMonsterModifierInfo("detonate") != nullptr);
-    CHECK(monsterModifierCatalogue().size() == 19);
+    CHECK(monsterModifierCatalogue().size() == 20);
 }
 
 TEST_CASE("homing steering turns at most the turn rate, keeps the speed and settles on the target")
@@ -493,6 +493,77 @@ TEST_CASE("missile_blast parses each attack's burst radius and needs one")
     CHECK_FALSE(errors.loadWorldYaml("schema: openyamm.monsterModifiers.v1\nmonsters:\n  9212: [missile_blast]\n",
         "mm9", 9000, 9999, error));
     CHECK(error.find("needs a radius") != std::string::npos);
+}
+
+TEST_CASE("missile_spawn parses the monster each attack's missile brings, and where it lands (Kore E-1)")
+{
+    using OpenYAMM::Game::GameplayProjectileService;
+    MonsterModifierTable table;
+    std::string error;
+    REQUIRE_MESSAGE(table.loadWorldYaml("schema: openyamm.monsterModifiers.v1\nmonsters:\n"
+        "  12100: [{missile_spawn: {attack1: 12110, max_alive: 3}}]\n"
+        "  12101: [{missile_spawn: {attack2: 12111}}]\n", "kore", 12000, 12999, error),
+        error);
+    REQUIRE(table.find(12100)->missileSpawn);
+    CHECK(table.find(12100)->missileSpawn->attack1MonsterId == 12110);
+    CHECK(table.find(12100)->missileSpawn->attack2MonsterId == 0);
+    CHECK(table.find(12100)->missileSpawn->maxAlive == 3);
+    CHECK(table.find(12101)->missileSpawn->maxAlive == 4);
+    CHECK(findMonsterModifierInfo("missile_spawn") != nullptr);
+
+    // A missile of its first attack that struck the floor brings a 12110, 64 back along its flight.
+    GameplayProjectileService::ProjectileState projectile = {};
+    projectile.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Actor;
+    projectile.ability = GameplayProjectileService::MonsterAttackAbility::Attack1;
+    projectile.velocityX = 300.0f;
+    GameplayProjectileService::ProjectileFrameResult struck = {};
+    struck.expireProjectile = true;
+    struck.endPoint = OpenYAMM::Game::GameplayWorldPoint{1000.0f, 50.0f, 0.0f};
+    const std::optional<OpenYAMM::Game::MissileImpactSpawn> spawn =
+        OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, struck);
+    REQUIRE(spawn.has_value());
+    CHECK(spawn->monsterId == 12110);
+    CHECK(spawn->maxAlive == 3);
+    CHECK(spawn->point.x == doctest::Approx(936.0f));
+    CHECK(spawn->point.y == doctest::Approx(50.0f));
+
+    // Nothing for the other attack, a spell, a shot that ran out of flight, one a ward stopped, one still flying, a
+    // party's shot, or a monster without the modifier.
+    projectile.ability = GameplayProjectileService::MonsterAttackAbility::Attack2;
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, struck).has_value());
+    projectile.ability = GameplayProjectileService::MonsterAttackAbility::Spell1;
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, struck).has_value());
+    projectile.ability = GameplayProjectileService::MonsterAttackAbility::Attack1;
+    GameplayProjectileService::ProjectileFrameResult expired = struck;
+    expired.logLifetimeExpiry = true;
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, expired).has_value());
+    GameplayProjectileService::ProjectileFrameResult warded = struck;
+    warded.wardBlock = GameplayProjectileService::ProjectileWardBlock{};
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, warded).has_value());
+    GameplayProjectileService::ProjectileFrameResult flying = struck;
+    flying.expireProjectile = false;
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, flying).has_value());
+    GameplayProjectileService::ProjectileState partyShot = projectile;
+    partyShot.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Party;
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), partyShot, struck).has_value());
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(nullptr, projectile, struck).has_value());
+
+    // A pod that bounces brings its monster at its first bounce, and only once.
+    GameplayProjectileService::ProjectileFrameResult bounced = {};
+    bounced.bounce = GameplayProjectileService::ProjectileFrameBounceResult{};
+    bounced.bounce->point = OpenYAMM::Game::GameplayWorldPoint{500.0f, 0.0f, 10.0f};
+    const std::optional<OpenYAMM::Game::MissileImpactSpawn> landed =
+        OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, bounced);
+    REQUIRE(landed.has_value());
+    CHECK(landed->point.x == doctest::Approx(436.0f));
+    projectile.missileSpawned = true;
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, bounced).has_value());
+    CHECK_FALSE(OpenYAMM::Game::missileImpactSpawn(table.find(12100), projectile, struck).has_value());
+
+    MonsterModifierTable errors;
+    CHECK_FALSE(errors.loadWorldYaml("schema: openyamm.monsterModifiers.v1\nmonsters:\n"
+        "  12100: [{missile_spawn: {max_alive: 2}}]\n", "kore", 12000, 12999, error));
+    CHECK(error.find("needs a monster id") != std::string::npos);
 }
 
 TEST_CASE("spell_conditions parse with their defaults and errors")

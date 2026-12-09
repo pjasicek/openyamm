@@ -4,6 +4,7 @@
 #include "engine/Localization.h"
 #include "game/ui/GameplaySoloHud.h"
 #include "game/ui/GameplayUiSkin.h"
+#include "game/ui/MinimapClusterLayout.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/party/SkillData.h"
 #include "game/rules/GameRules.h"
@@ -120,30 +121,145 @@ std::vector<GameplayPotionEffectLine> gameplayPotionEffectLines(const Character 
     return lines;
 }
 
+std::string gameplayBuffShortTime(float remainingSeconds)
+{
+    const int seconds = static_cast<int>(std::ceil(remainingSeconds));
+    return seconds >= 3600 ? std::to_string((seconds + 3599) / 3600) + "h"
+        : seconds >= 60 ? std::to_string((seconds + 59) / 60) + "m" : std::to_string(seconds) + "s";
+}
+
+bool gameplayBuffMedallionShown(const Party &party, GameplayBuffPresentation presentation)
+{
+    for (size_t i = 0; i < PartyBuffCount; ++i)
+    {
+        if (GameplayBuffHudDefinitions[i].presentation == presentation
+            && party.hasPartyBuff(static_cast<PartyBuffId>(i)))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+std::optional<PartyBuffId> gameplayBuffMedallionExpiring(const Party &party, GameplayBuffPresentation presentation)
+{
+    std::optional<PartyBuffId> soonest;
+    for (size_t i = 0; i < PartyBuffCount; ++i)
+    {
+        const PartyBuffId id = static_cast<PartyBuffId>(i);
+        const PartyBuffState *pBuff = party.partyBuff(id);
+        // A held aura (MAW) lasts while it is held: it never warns.
+        if (GameplayBuffHudDefinitions[i].presentation != presentation || pBuff == nullptr
+            || pBuff->remainingSeconds > GameplayBuffExpiryWarningSeconds
+            || gameRulesFor(&party).spells.heldBuffText(party, pBuff->spellId))
+        {
+            continue;
+        }
+        if (!soonest || pBuff->remainingSeconds < party.partyBuff(*soonest)->remainingSeconds)
+        {
+            soonest = id;
+        }
+    }
+    return soonest;
+}
+
 namespace
 {
-void renderBuffLayer(GameplayScreenRuntime &context, const GameplayBuffHudLayer &layer,
-    const GameplayResolvedHudLayoutElement &panel)
+// A medallion's well: the circle its panel layers are clipped to (half the ring further out, under the rim), and the
+// panel's 128-unit box over it.
+struct MedallionWell
 {
-    const std::optional<GameplayHudTextureHandle> texture =
-        context.gameplayUiRuntime().ensureHudTextureLoaded(layer.pAsset);
-    if (!texture)
+    GameplayUiViewportRect clip;
+    GameplayResolvedHudLayoutElement panel;
+};
+
+MedallionWell medallionWell(const GameplayResolvedHudLayoutElement &medallion)
+{
+    const float diameter = medallion.width;
+    const float ring = diameter * MinimapCluster::MedallionRing;
+    const float inner = diameter - 2 * ring;
+    const float clip = inner + ring;
+    const float box = inner * MinimapCluster::MedallionPanelOverscan;
+    const float centerX = medallion.x + diameter * 0.5f;
+    const float centerY = medallion.y + medallion.height * 0.5f;
+    return {{centerX - clip * 0.5f, centerY - clip * 0.5f, clip, clip},
+        {centerX - box * 0.5f, centerY - box * 0.5f, box, box, medallion.scale}};
+}
+
+GameplayResolvedHudLayoutElement medallionArt(const GameplayResolvedHudLayoutElement &medallion)
+{
+    const float side = medallion.width * MinimapCluster::MedallionArtCanvas;
+    return {medallion.x - (side - medallion.width) * 0.5f, medallion.y - (side - medallion.height) * 0.5f, side, side,
+        medallion.scale};
+}
+
+// One atlas cell at its place in the panel's 128-unit box, clipped to the well's circle.
+void renderBuffLayer(GameplayScreenRuntime &context, const char *pAsset, const GameplayBuffHudRegion &uv,
+    const GameplayBuffHudRegion &placement, const MedallionWell &well)
+{
+    const std::optional<GameplayHudTextureHandle> texture = context.gameplayUiRuntime().ensureHudTextureLoaded(pAsset);
+    if (!texture || placement.width <= 0 || placement.height <= 0)
     {
         return;
     }
-    const float scaleX = panel.width / 128;
-    const float scaleY = panel.height / 128;
-    context.gameplayUiRuntime().submitHudTexturedQuad(texture->textureHandle,
-        panel.x + layer.placement.x * scaleX, panel.y + layer.placement.y * scaleY,
-        layer.placement.width * scaleX, layer.placement.height * scaleY,
-        layer.uv.x, layer.uv.y, layer.uv.x + layer.uv.width, layer.uv.y + layer.uv.height);
+    const float unit = well.panel.width / 128;
+    const float layerX = well.panel.x + placement.x * unit;
+    const float layerY = well.panel.y + placement.y * unit;
+    const float uPerPixel = uv.width / (placement.width * unit);
+    const float vPerPixel = uv.height / (placement.height * unit);
+    const GameplayUiViewportRect &clip = well.clip;
+    context.gameplayUiRuntime().submitHudTexturedEllipseCropped(texture->textureHandle, clip,
+        uv.x + (clip.x - layerX) * uPerPixel, uv.y + (clip.y - layerY) * vPerPixel,
+        uv.x + (clip.x + clip.width - layerX) * uPerPixel, uv.y + (clip.y + clip.height - layerY) * vPerPixel,
+        uv.x, uv.y, uv.x + uv.width, uv.y + uv.height);
 }
 
-void renderBuffPanel(GameplayScreenRuntime &context, const Party &party, GameplayBuffPresentation presentation,
+void renderBuffLayer(GameplayScreenRuntime &context, const GameplayBuffHudLayer &layer, const MedallionWell &well)
+{
+    renderBuffLayer(context, layer.pAsset, layer.uv, layer.placement, well);
+}
+
+// The expiry tag under a medallion: its soonest buff's icon and time on a small ember plate.
+void renderMedallionTag(GameplayScreenRuntime &context, const Party &party,
+    const GameplayResolvedHudLayoutElement &medallion, PartyBuffId id)
+{
+    const float scale = medallion.scale;
+    const MinimapCluster::Rect unitRect = MinimapCluster::medallionTag(
+        {0, 0, MinimapCluster::MedallionDiameter, MinimapCluster::MedallionDiameter});
+    const GameplayResolvedHudLayoutElement tag = {medallion.x + unitRect.x * scale, medallion.y + unitRect.y * scale,
+        unitRect.width * scale, unitRect.height * scale, scale};
+    const std::optional<GameplayHudPaletteColor> fill = context.gameplayUiRuntime().ensureHudPaletteColor(0xe6061228u);
+    const std::optional<GameplayHudPaletteColor> edge = context.gameplayUiRuntime().ensureHudPaletteColor(0xff2a78c7u);
+    if (fill && edge)
+    {
+        const float stroke = std::max(1.0f, scale * 0.35f);
+        context.submitHudQuadBatch({gameplayHudPaletteQuad(*fill, tag.x, tag.y, tag.width, tag.height),
+            gameplayHudPaletteQuad(*edge, tag.x, tag.y, tag.width, stroke),
+            gameplayHudPaletteQuad(*edge, tag.x, tag.y + tag.height - stroke, tag.width, stroke),
+            gameplayHudPaletteQuad(*edge, tag.x, tag.y, stroke, tag.height),
+            gameplayHudPaletteQuad(*edge, tag.x + tag.width - stroke, tag.y, stroke, tag.height)});
+    }
+    const float icon = 5.6f * scale;
+    GameplayUiSkin::renderTexture(context, GameplayBuffHudDefinitions[size_t(id)].pIcon,
+        {tag.x + 1.2f * scale, tag.y + (tag.height - icon) * 0.5f, icon, icon, scale});
+    UiLayoutManager::LayoutElement label;
+    label.fontName = "Lucida";
+    label.textColorAbgr = 0xffa8d9ffu;
+    label.textScale = 0.5f;
+    label.textAlignX = UiLayoutManager::TextAlignX::Center;
+    label.textAlignY = UiLayoutManager::TextAlignY::Middle;
+    const float textX = tag.x + 1.2f * scale + icon;
+    context.renderLayoutLabel(label, {textX, tag.y, tag.x + tag.width - textX, tag.height, scale},
+        gameplayBuffShortTime(party.partyBuff(id)->remainingSeconds));
+}
+
+// Today's skull or armour-doll panel inside a brass medallion on the minimap's left rim (MinimapClusterLayout.h),
+// while a buff of its own is active: the same layers in the same order, clipped to the round well.
+void renderBuffMedallion(GameplayScreenRuntime &context, const Party &party, GameplayBuffPresentation presentation,
     int width, int height)
 {
     const char *pId = gameplayBuffPanelLayoutId(presentation);
-    if (pId == nullptr)
+    if (pId == nullptr || !gameplayBuffMedallionShown(party, presentation))
     {
         return;
     }
@@ -154,7 +270,8 @@ void renderBuffPanel(GameplayScreenRuntime &context, const Party &party, Gamepla
     {
         return;
     }
-    GameplayUiSkin::renderSurface(context, *rect);
+    const MedallionWell well = medallionWell(*rect);
+    GameplayUiSkin::renderTexture(context, "obsidian_hud_medallion", medallionArt(*rect));
     const GameplayBuffHudLayer *pBase = nullptr;
     // Light and clouds sit behind the skull; Stoneskin replaces the base without covering those effects.
     for (size_t i = 0; i < PartyBuffCount; ++i)
@@ -170,7 +287,7 @@ void renderBuffPanel(GameplayScreenRuntime &context, const Party &party, Gamepla
         {
             if (definition.pLayer->pass == GameplayBuffHudLayerPass::Underlay)
             {
-                renderBuffLayer(context, *definition.pLayer, *rect);
+                renderBuffLayer(context, *definition.pLayer, well);
             }
             else if (definition.pLayer->pass == GameplayBuffHudLayerPass::Base)
             {
@@ -180,11 +297,11 @@ void renderBuffPanel(GameplayScreenRuntime &context, const Party &party, Gamepla
     }
     if (pBase != nullptr)
     {
-        renderBuffLayer(context, *pBase, *rect);
+        renderBuffLayer(context, *pBase, well);
     }
     else
     {
-        GameplayUiSkin::renderTexture(context, pLayout->primaryAsset, *rect);
+        renderBuffLayer(context, pLayout->primaryAsset.c_str(), {0, 0, 1, 1}, {0, 0, 128, 128}, well);
     }
     for (size_t i = 0; i < PartyBuffCount; ++i)
     {
@@ -194,32 +311,37 @@ void renderBuffPanel(GameplayScreenRuntime &context, const Party &party, Gamepla
             && party.hasPartyBuff(static_cast<PartyBuffId>(i))
             && gameplayBuffIndicatorLit(party, static_cast<PartyBuffId>(i)))
         {
-            renderBuffLayer(context, *definition.pLayer, *rect);
+            renderBuffLayer(context, *definition.pLayer, well);
         }
     }
-    // Corner badges remain readable over the larger registered effect layers.
+    // Badges (Glamour) keep the panel's direction from its centre, pulled in to lie whole inside the well.
     for (size_t i = 0; i < PartyBuffCount; ++i)
     {
         const GameplayBuffHudDefinition &definition = GameplayBuffHudDefinitions[i];
         if (definition.presentation == presentation && definition.pLayer == nullptr && definition.cornerBadge
             && party.hasPartyBuff(static_cast<PartyBuffId>(i)))
         {
-            const GameplayResolvedHudLayoutElement badge = {rect->x + definition.badgeX * rect->scale,
-                rect->y + definition.badgeY * rect->scale, 12 * rect->scale, 12 * rect->scale, rect->scale};
+            // The panel element is 60 units with a 12-unit badge: 25.6 of the 128-unit box.
+            const float size = well.panel.width * 0.2f;
+            const float directionX = definition.badgeX + 6 - 30;
+            const float directionY = definition.badgeY + 6 - 30;
+            const float length = std::max(1.0f, std::hypot(directionX, directionY));
+            const float reach = well.clip.width * 0.5f - size * 0.8f;
+            const float centerX = well.clip.x + well.clip.width * 0.5f + directionX / length * reach;
+            const float centerY = well.clip.y + well.clip.height * 0.5f + directionY / length * reach;
+            const GameplayResolvedHudLayoutElement badge = {centerX - size * 0.5f, centerY - size * 0.5f, size, size,
+                rect->scale};
             GameplayUiSkin::renderTexture(context, "obsidian_hud_buff_normal", badge);
             GameplayUiSkin::renderTexture(context, definition.pIcon, badge);
         }
     }
-    const std::optional<GameplayHudPaletteColor> edge = context.gameplayUiRuntime().ensureHudPaletteColor(0xc46a7e88u);
-    if (edge)
+    // The rim over the layers; amber while one of its buffs ends within ten minutes, with the soonest one's tag.
+    const std::optional<PartyBuffId> expiring = gameplayBuffMedallionExpiring(party, presentation);
+    GameplayUiSkin::renderTexture(context, expiring ? "obsidian_hud_medallion_rim_warn" : "obsidian_hud_medallion_rim",
+        medallionArt(*rect));
+    if (expiring)
     {
-        const float stroke = std::max(1.0f, rect->scale * 0.65f);
-        const std::vector<GameplayHudBatchQuad> edges = {
-            gameplayHudPaletteQuad(*edge, rect->x, rect->y, rect->width, stroke),
-            gameplayHudPaletteQuad(*edge, rect->x, rect->y + rect->height - stroke, rect->width, stroke),
-            gameplayHudPaletteQuad(*edge, rect->x, rect->y, stroke, rect->height),
-            gameplayHudPaletteQuad(*edge, rect->x + rect->width - stroke, rect->y, stroke, rect->height)};
-        context.submitHudQuadBatch(edges);
+        renderMedallionTag(context, party, *rect, *expiring);
     }
 }
 }
@@ -270,8 +392,8 @@ void renderGameplayBuffHud(GameplayScreenRuntime &context, int width, int height
     {
         return;
     }
-    renderBuffPanel(context, *pParty, GameplayBuffPresentation::Hero, width, height);
-    renderBuffPanel(context, *pParty, GameplayBuffPresentation::Skull, width, height);
+    renderBuffMedallion(context, *pParty, GameplayBuffPresentation::Skull, width, height);
+    renderBuffMedallion(context, *pParty, GameplayBuffPresentation::Hero, width, height);
     const std::vector<PartyBuffId> ids = sortedGameplaySpecialBuffs(*pParty);
     const std::vector<GameplayBuffHudEntry> entries = gameplayBuffHudEntries(context, width, height);
     if (entries.empty())
@@ -294,8 +416,7 @@ void renderGameplayBuffHud(GameplayScreenRuntime &context, int width, int height
             {rect.x + 3.2f * rect.scale, rect.y + 1.6f * rect.scale, 19.2f * rect.scale,
                 19.2f * rect.scale, rect.scale});
         const int seconds = static_cast<int>(std::ceil(pBuff->remainingSeconds));
-        const std::string duration = seconds >= 3600 ? std::to_string((seconds + 3599) / 3600) + "h"
-            : seconds >= 60 ? std::to_string((seconds + 59) / 60) + "m" : std::to_string(seconds) + "s";
+        const std::string duration = gameplayBuffShortTime(pBuff->remainingSeconds);
         UiLayoutManager::LayoutElement timer;
         timer.fontName = "SMALLNUM";
         timer.textColorAbgr = seconds < 30 ? GameplayUiSkin::Low : GameplayUiSkin::Ivory;
@@ -316,6 +437,20 @@ void renderGameplayBuffHud(GameplayScreenRuntime &context, int width, int height
             context.renderLayoutLabel(*pLayout, *rect, "+" + std::to_string(ids.size() - 4));
         }
     }
+}
+
+std::optional<GameplayResolvedHudLayoutElement> gameplayBuffMedallionAt(GameplayScreenRuntime &context,
+    const Party &party, GameplayBuffPresentation presentation, int width, int height, float x, float y)
+{
+    const char *pId = gameplayBuffPanelLayoutId(presentation);
+    const std::optional<GameplayResolvedHudLayoutElement> rect = pId != nullptr
+        && gameplayBuffMedallionShown(party, presentation)
+        ? context.resolveHudLayoutElement(pId, width, height, 0, 0) : std::nullopt;
+    if (!rect || std::hypot(x - rect->x - rect->width * 0.5f, y - rect->y - rect->height * 0.5f) > rect->width * 0.5f)
+    {
+        return std::nullopt;
+    }
+    return rect;
 }
 
 std::optional<GameplayBuffHudEntry> gameplayMovementBuffAtPoint(GameplayScreenRuntime &context,
@@ -383,9 +518,7 @@ GameplayHudPointerTarget gameplayBuffHudTarget(GameplayScreenRuntime &context,
         }
         for (GameplayBuffPresentation panel : {GameplayBuffPresentation::Hero, GameplayBuffPresentation::Skull})
         {
-            const std::optional<GameplayResolvedHudLayoutElement> rect =
-                context.resolveHudLayoutElement(gameplayBuffPanelLayoutId(panel), width, height, 0, 0);
-            if (rect && GameplayHudCommon::isPointerInsideResolvedElement(*rect, x, y))
+            if (gameplayBuffMedallionAt(context, *pParty, panel, width, height, x, y))
             {
                 return {GameplayHudPointerTargetType::PartyBuffPanel, size_t(panel)};
             }

@@ -69,9 +69,12 @@ enum class CombatDamageType
     Dark,
     Energy,
     Irresistible,
+    // The Arcane school's damage (spells 133-143): resisted by the average of the nine magic resistances, an immunity
+    // counting as 200 (monsterArcaneResistance). Appended after Irresistible: saves and co-op messages store the value.
+    Arcane,
 };
 
-constexpr size_t CombatDamageTypeCount = size_t(CombatDamageType::Irresistible) + 1;
+constexpr size_t CombatDamageTypeCount = size_t(CombatDamageType::Arcane) + 1;
 
 // The original engine's stun: the hit reaction and a few ticks of recovery, with a knockback (rulesets whose crowd
 // control comes from paralysis use it for the stun itself).
@@ -123,6 +126,11 @@ struct MonsterDamageResistances
     int dark = 0;
     int physical = 0;
 };
+
+// The Arcane school's resistance (SPELLBOOK_EXPANSION_STUDY.md section 4): the nine magic resistances (not physical)
+// averaged, each counted at most 200, so an immunity (Imm, 200) weighs 200 and no monster is immune to Arcane. The
+// ruleset's resistance step then applies as for any school.
+int arcaneResistanceFromMagicResistances(const MonsterDamageResistances &resistances);
 
 struct CharacterAttackProfile
 {

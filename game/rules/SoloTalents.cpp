@@ -22,8 +22,8 @@ const SoloTalentTable *g_pSoloTalentTable = nullptr;
 constexpr std::array<const char *, 8> MeleeSkills = {
     "Sword", "Axe", "Mace", "Dagger", "Spear", "Staff", "Unarmed", "Armsmaster"};
 constexpr std::array<const char *, 1> RangedSkills = {"Bow"};
-constexpr std::array<const char *, 9> CasterSkills = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
-    "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic"};
+constexpr std::array<const char *, 10> CasterSkills = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
+    "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic"};
 
 template <size_t N>
 int bestMastery(const Character &character, const std::array<const char *, N> &skills)

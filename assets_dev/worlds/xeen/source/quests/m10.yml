@@ -17,7 +17,7 @@ source: "QUESTS M10; xeen/aaze0079:26, aaze0080:0, :26, aaze0081:0-1, :11"
 qbits:
   arrived_once: {id: 110403, map: XD-06, note: "the map's own: first arrival, shows yak_arrival once (A8)"}
   started: {id: 111200, journal: "Megacredits lie in three evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon.",
-            until: [m22.dungeon]}
+            until: [golem_credits, m22.dungeon]}
   yak_master_slain: {id: 110401, map: XD-06}
   treasury_opened: {id: 110402, map: XD-06}
   tomb_credits: {id: 111201}
@@ -54,7 +54,7 @@ npcs:
         states:
           - when: {qbit: started}
             text: "Three places. The Temple of Yak in Rivercity's south woods. The Tomb of a Thousand Terrors in the lagoon. The Golem Dungeon in the tundra, by the lagoon. Evil people hoard Megacredits. Don't ask me why."
-          - text: "King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each."
+          - text: "King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each. The dungeon wants a permit as well, but that's a long way off."
             do: [{set: started}, {autonote: credits}]
 
 hooks:

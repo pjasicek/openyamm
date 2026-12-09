@@ -68,6 +68,13 @@ faces are hidden.
 - A hide group is the cogs one straight run of the script's statements hides together (`land_shade.hide_groups`:
   cogs hidden in exactly the same runs, only those whose faces stand at load). Faces hidden at load are not charted
   and never cast.
+- Outdoor destructibles (the scene's `destructibles`, Kore W-9, devdocs/INDOOR_DESTRUCTIBLES.md "Outdoor maps") count
+  as runs too: a breakable that is not `thin` hides every face of its models when it breaks, so the cogs of its
+  standing faces are one run (`land_shade.destructible_runs`) and its shade leaves with it. Every such face needs a
+  cog, and none of its cogs may lie on another model's faces (Map Studio's `destructible` gives each structure its
+  own); else the bake stops and names it. A `thin` one (a pane, a hedge panel) is charted and lit but casts nothing:
+  its faces bake from an object of their own that no other surface's rays see. At most four breakables may overlap
+  in one cluster (below; Kore's plan 10.21). A map without destructibles bakes as before.
 - A state's patch is the rectangle of terrain texels whose sun, sky or direct-sun light moves by more than 0.01 on
   average over 3 x 3 texels, within 8,192 units of the group's faces, and the probes over it that change
   (`land_shade.py`). Groups whose patches overlap bake every combination of their states (at most four groups in one

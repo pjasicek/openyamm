@@ -835,9 +835,7 @@ std::string GameplaySpellService::pendingTargetSelectionPromptText(bool includeC
     if (includeControls)
     {
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
-        const bool mobileGroundTargetConfirmSpell =
-            isSpellId(pendingTargetState.spellId, SpellId::MeteorShower)
-            || isSpellId(pendingTargetState.spellId, SpellId::Starburst);
+        const bool mobileGroundTargetConfirmSpell = usesGroundTargetMarker(pendingTargetState.spellId);
 
         if (mobileGroundTargetConfirmSpell)
         {
@@ -1031,8 +1029,8 @@ PartySpellCastResult GameplaySpellService::castSpell(
 
 bool GameplaySpellService::isQuickCastable(const PartySpellDescriptor &descriptor)
 {
-    if (spellIdFromValue(descriptor.spellId) == SpellId::MeteorShower
-        || spellIdFromValue(descriptor.spellId) == SpellId::Starburst)
+    // The spells laid on a chosen point of the ground always ask for it with the ground marker.
+    if (usesGroundTargetMarker(descriptor.spellId))
     {
         return false;
     }
@@ -1047,10 +1045,12 @@ bool GameplaySpellService::isQuickCastable(const PartySpellDescriptor &descripto
         return PartySpellSystem::hasQuickCastCharacterTarget(descriptor.spellId);
     }
 
+    // Spell Reaver's burst round its monster (an area aimed at an actor) is quick cast as Implosion is.
     if (descriptor.targetKind == PartySpellCastTargetKind::Actor)
     {
         return descriptor.effectKind == PartySpellCastEffectKind::Projectile
-            || descriptor.effectKind == PartySpellCastEffectKind::ActorEffect;
+            || descriptor.effectKind == PartySpellCastEffectKind::ActorEffect
+            || descriptor.effectKind == PartySpellCastEffectKind::AreaEffect;
     }
 
     if (descriptor.targetKind == PartySpellCastTargetKind::GroundPoint)
@@ -1061,6 +1061,14 @@ bool GameplaySpellService::isQuickCastable(const PartySpellDescriptor &descripto
     }
 
     return false;
+}
+
+bool GameplaySpellService::usesGroundTargetMarker(uint32_t spellId)
+{
+    return isSpellId(spellId, SpellId::MeteorShower)
+        || isSpellId(spellId, SpellId::Starburst)
+        || isSpellId(spellId, SpellId::ArcaneCage)
+        || isSpellId(spellId, SpellId::ArcaneWardingRune);
 }
 
 bool GameplaySpellService::requiresTargetSelection(const PartySpellCastResult &result)

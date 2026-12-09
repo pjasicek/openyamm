@@ -374,7 +374,8 @@ const SkyFrameState &SkyStateModel::update(const SkyInputs &inputs, float realDe
 
     frame.sunDirection = dominant.sunDirection ? *dominant.sunDirection : skySunDirection(inputs.gameMinutes);
     frame.moonDirection = skyMoonDirection(inputs.gameMinutes);
-    frame.moonPhase = std::fmod(skyMoonPhase(inputs.gameMinutes) + dominant.moonPhaseOffset, 1.0f);
+    frame.moonPhase = dominant.moonPhase ? *dominant.moonPhase
+                                         : std::fmod(skyMoonPhase(inputs.gameMinutes) + dominant.moonPhaseOffset, 1.0f);
     frame.starRotationRadians = 2.0f * Pi * minute / static_cast<float>(SkyMinutesPerDay);
 
     // At night clouds are lit only by the moon: dark shapes over the stars on moonless nights, grey under a bright

@@ -1,0 +1,10 @@
+One single heavy clock tick, deep and wooden-metallic, slightly reverberant, like a giant antique clock mechanism heard in an empty hall. One tick only. One isolated game sound, no music.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -10

@@ -91,8 +91,9 @@ hooks:
     status: true   # D-90: experience, a find's answer or a death on the status line
     where: "Morgana's death in the Sorceresses' hall (A2/A8)"
     sets: [morgana_slain]
+    gives: [hexweave]
     once: true
-    text: "Morgana is dead. Her robes keep glowing for a while, out of habit."
+    text: "Morgana is dead. Her robes keep glowing for a while, out of habit. Her cloak, Hexweave, still glows when you take it."
 
   orange_potion:
     status: true   # F13: a touch effect answers on the status line

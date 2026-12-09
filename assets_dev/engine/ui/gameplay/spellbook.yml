@@ -119,6 +119,15 @@ elements:
         z_index: 10
         asset:
           default: sbd000
+      - id: SpellbookPageArcane
+        anchor: top_left
+        offset_x: 0
+        offset_y: 0
+        width: 640
+        height: 480
+        z_index: 10
+        asset:
+          default: sbar000
       - id: SpellbookSelectLabel
         anchor: top_left
         offset_x: 55
@@ -145,6 +154,10 @@ elements:
           color: "#28180c"
           align_x: right
           align_y: middle
+      # The school buttons give the tabs' art and size; their places are computed (spellbookStandardTabs in
+      # game/ui/SpellbookUiLayout.cpp): Fire to Dark and Arcane at fixed places, the racial pages (Dark Elf,
+      # Vampire, Dragon) and later schools stacked below them, only those the member has. The offsets below are
+      # the places with every school.
       - id: SpellbookSchoolButtonFire
         anchor: top_right
         offset_x: 0
@@ -256,7 +269,7 @@ elements:
       - id: SpellbookSchoolButtonDarkElf
         anchor: top_right
         offset_x: 0
-        offset_y: 353
+        offset_y: 392
         width: 48
         height: 39
         z_index: 60
@@ -289,6 +302,18 @@ elements:
           default: STDRd
           highlighted: STDRd
           pressed: STDRu
+      - id: SpellbookSchoolButtonArcane
+        anchor: top_right
+        offset_x: 0
+        offset_y: 353
+        width: 48
+        height: 39
+        z_index: 60
+        interactive: true
+        asset:
+          default: stard
+          highlighted: stard
+          pressed: staru
       - id: SpellbookCloseButton
         anchor: bottom_left
         offset_x: 0
@@ -1674,3 +1699,135 @@ elements:
           default: sbd04b
           highlighted: sbd04a
           pressed: sbd04a
+      - id: SpellbookPageArcaneSpellMagicarrow
+        anchor: center
+        offset_x: -97
+        offset_y: -117
+        width: 148
+        height: 120
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar01b
+          highlighted: sbar01a
+          pressed: sbar01a
+      - id: SpellbookPageArcaneSpellForcewave
+        anchor: center
+        offset_x: -207
+        offset_y: -2
+        width: 134
+        height: 108
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar02b
+          highlighted: sbar02a
+          pressed: sbar02a
+      - id: SpellbookPageArcaneSpellSilence
+        anchor: center
+        offset_x: -85
+        offset_y: 14
+        width: 132
+        height: 108
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar03b
+          highlighted: sbar03a
+          pressed: sbar03a
+      - id: SpellbookPageArcaneSpellArcanemark
+        anchor: center
+        offset_x: -208
+        offset_y: 125
+        width: 128
+        height: 103
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar04b
+          highlighted: sbar04a
+          pressed: sbar04a
+      - id: SpellbookPageArcaneSpellSpellreaver
+        anchor: center
+        offset_x: -86
+        offset_y: 144
+        width: 127
+        height: 102
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar05b
+          highlighted: sbar05a
+          pressed: sbar05a
+      - id: SpellbookPageArcaneSpellArcanemissiles
+        anchor: center
+        offset_x: 79
+        offset_y: -147
+        width: 130
+        height: 104
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar06b
+          highlighted: sbar06a
+          pressed: sbar06a
+      - id: SpellbookPageArcaneSpellWardingrune
+        anchor: center
+        offset_x: 194
+        offset_y: -113
+        width: 128
+        height: 104
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar07b
+          highlighted: sbar07a
+          pressed: sbar07a
+      - id: SpellbookPageArcaneSpellPowerdraw
+        anchor: center
+        offset_x: 84
+        offset_y: -18
+        width: 133
+        height: 107
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar08b
+          highlighted: sbar08a
+          pressed: sbar08a
+      - id: SpellbookPageArcaneSpellArcanecage
+        anchor: center
+        offset_x: 198
+        offset_y: 22
+        width: 129
+        height: 105
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar09b
+          highlighted: sbar09a
+          pressed: sbar09a
+      - id: SpellbookPageArcaneSpellManastorm
+        anchor: center
+        offset_x: 88
+        offset_y: 118
+        width: 114
+        height: 105
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar10b
+          highlighted: sbar10a
+          pressed: sbar10a
+      - id: SpellbookPageArcaneSpellTimestop
+        anchor: center
+        offset_x: 196
+        offset_y: 150
+        width: 114
+        height: 109
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbar11b
+          highlighted: sbar11a
+          pressed: sbar11a

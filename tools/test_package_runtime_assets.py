@@ -7,7 +7,7 @@ import struct
 import tempfile
 import zipfile
 
-from package_runtime_assets import check_model_references, package, share_model_textures
+from package_runtime_assets import check_model_references, package, released_worlds, share_model_textures
 
 
 def check_model_selection():
@@ -130,7 +130,25 @@ def check_profile_textures():
                 raise AssertionError("An incomplete runtime texture profile was accepted")
 
 
+def check_on_request_worlds():
+    """A world mounted only on request (world.yml mount: on_request, Kore while it is built) is never packaged."""
+    with tempfile.TemporaryDirectory() as directory:
+        worlds = Path(directory)
+        for name, manifest in (("mm6", "id: mm6\n"), ("kore", "id: kore\nmount: on_request\n"),
+                               ("plain", "id: plain\nmount: always\n")):
+            (worlds / name).mkdir()
+            (worlds / name / "world.yml").write_text(manifest, encoding="utf-8")
+        assert released_worlds(worlds, ["mm6", "plain"]) == ["mm6", "plain"]
+        try:
+            released_worlds(worlds, ["mm6", "kore"])
+        except ValueError as error:
+            assert "kore is mounted only on request" in str(error), error
+        else:
+            raise AssertionError("A world mounted only on request was packaged")
+
+
 if __name__ == "__main__":
+    check_on_request_worlds()
     check_model_selection()
     check_profile_textures()
     check_shared_model_textures()

@@ -82,6 +82,28 @@ public:
         bool renderAboveHud,
         const std::vector<std::string> &dialogueBodyLines);
 
+    // The buttons of the event panel, laid out once for the panel that draws them and the input that hit-tests them.
+    // Up to five rows keep the topic row template's size; more (an event's choice box, Kore S-3) are drawn smaller,
+    // in steps, until they fit the height the panel leaves them.
+    struct EventTopicRows
+    {
+        float scale = 1.0f;
+        float lineHeight = 0.0f;
+        float rowGap = 0.0f;
+        std::vector<std::vector<std::string>> lines;
+        std::vector<float> rowHeights;
+        std::vector<float> textHeights;
+        float totalHeight = 0.0f;
+    };
+    static EventTopicRows layoutEventTopicRows(
+        GameplayScreenRuntime &context,
+        int width,
+        int height,
+        float panelScale,
+        float panelInnerWidth,
+        const std::vector<std::string> &labels,
+        float availableHeight);
+
 private:
     // The popup over the scene that offers to reset a cleared dungeon on the way in (transitionResetPopupOpen).
     static void renderTransitionResetPopup(GameplayScreenRuntime &view, int width, int height, bool renderAboveHud);

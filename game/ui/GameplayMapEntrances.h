@@ -64,7 +64,11 @@ struct GameplayJournalMapPin
 // (event and quest pins, and personal ones from PersonalJournalMapNoteIdBase).
 constexpr uint32_t MapEntranceJournalPinIdBase = 0x80000000u;
 
-// The campaign's notes on the map (lowercase file name) in id order, then the known entrances.
+// A journal map note the game wrote (not one the player typed), in the language's words.
+std::string gameplayJournalMapNoteDisplayText(const std::string &text);
+
+// The campaign's notes on the map (lowercase file name) in id order, then the known entrances. A note the game wrote
+// is in the language's words; one the player typed is as typed.
 std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
     const CampaignState *pCampaign,
     const std::string &normalizedMapFileName,

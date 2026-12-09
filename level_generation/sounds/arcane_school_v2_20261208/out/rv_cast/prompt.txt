@@ -1,0 +1,9 @@
+A heavy enchanted crystal shard hurled through the air: a deep whooshing throw, a rising singing glassy whistle spinning away, a bright crystalline shimmer trailing behind. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

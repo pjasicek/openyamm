@@ -116,3 +116,14 @@ Topic Id	Notes	NPC Id	Autonote Id	NPC	A	NPC	A
 414	Expert Learning	587	307	548	307	190	203
 415	Master Learning	549	385	191	204
 416	Grand Master Learning 	550	386	192	205
+1799	Expert Arcane Magic	1228	697	1229	698
+1800	Master Arcane Magic	1230	699
+1801	Grand Master Arcane Magic	1231	700
+1802	Master Arcane Magic hint	1228	699	1229	699
+1803	Grand Master Arcane Magic hint	1230	700
+1804	Expert Arcane Magic	1232	701	1233	702
+1805	Master Arcane Magic	1234	703
+1806	Grand Master Arcane Magic	1235	704
+1807	Expert Arcane Magic hint	1234	701	1235	701
+1808	Master Arcane Magic hint	1232	703	1233	703	1235	703
+1809	Grand Master Arcane Magic hint	1232	704	1233	704	1234	704

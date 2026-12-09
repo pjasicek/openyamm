@@ -157,9 +157,12 @@ void setRulesetSettingValue(RulesetOptions &options, const std::string &id, cons
         }
     }
 }
-std::string fixedGamepadControlsText(GamepadStyle style)
+std::string fixedGamepadControlsText(GamepadStyle style, bool swapAb)
 {
-    const auto name = [style](GamepadButton button) { return gamepadButtonDisplayName(button, style); };
+    const auto name = [style, swapAb](GamepadButton button)
+    {
+        return gamepadButtonDisplayName(button, style, swapAb);
+    };
     return Engine::tr("The left stick walks, the right stick looks around, {start} opens and closes "
                       "the menu.\nOn screens the right stick or the D-pad moves the pointer: {a} clicks, "
                       "{x} right-clicks, {b} closes.",
@@ -249,6 +252,7 @@ void MainMenuScreen::loadCatalog()
         setting.type = item["type"].as<std::string>();
         setting.unit = Engine::localize(item["unit"].as<std::string>(""));
         setting.depends = item["depends"].as<std::string>("");
+        setting.follows = item["follows"].as<std::string>("");
         setting.minimum = item["min"].as<int>(0);
         setting.maximum = item["max"].as<int>(100);
         if (item["options"])
@@ -847,7 +851,10 @@ size_t MainMenuScreen::dirtyCount() const
     size_t count = 0;
     for (const Setting &setting : m_settings)
     {
-        if (settingValue(setting) != settingValue(setting, true))
+        // A HUD group that starts or stops following the HUD size may keep its number.
+        if (settingValue(setting) != settingValue(setting, true)
+            || (!setting.follows.empty()
+                && menuSettingFollowsGlobal(m_draft, setting.id) != menuSettingFollowsGlobal(m_committed, setting.id)))
         {
             ++count;
         }
@@ -1475,6 +1482,17 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
                 }
             }
             label(id + "Value", value + setting.unit, 0, -m_scroll);
+            if (!setting.follows.empty())
+            {
+                // Moving the slider gives the group its own size; Reset makes it follow the HUD size again.
+                Rect reset = designRect(id + "Reset");
+                reset.y -= m_scroll * designScale();
+                const bool own = !menuSettingFollowsGlobal(m_draft, setting.id);
+                if (button(id + "Reset", reset, Engine::tr("Reset"), "button_small", enabled && own))
+                {
+                    editSetting(setting, "global");
+                }
+            }
         }
     }
     if (m_section == "updates" && m_pUpdater != nullptr)
@@ -1579,10 +1597,12 @@ void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewpor
         label(prefix + "Column2", Engine::tr("Action"));
         label(prefix + "Column3", Engine::tr("Assigned button"), 0, 0, -28);
     }
+    // The names shown follow the draft's A/B swap, so a change is seen before it is applied.
     const auto bindingText = [this, gamepadStyle](KeyboardAction action)
     {
-        return m_gamepadBindings ? gamepadBindingDisplayName(m_draft.gamepad.binding(action), gamepadStyle)
-                                 : inputBindingDisplayName(m_draft.keyboard.binding(action));
+        return m_gamepadBindings
+                   ? gamepadBindingDisplayName(m_draft.gamepad.binding(action), gamepadStyle, m_draft.gamepad.swapAb)
+                   : inputBindingDisplayName(m_draft.keyboard.binding(action));
     };
     label(prefix + "Search",
           m_search.empty() ? Engine::tr("Search actions or keys...") : m_search + (m_searchEditing ? "_" : ""));
@@ -1668,7 +1688,7 @@ void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewpor
             textInRect({viewport.x + 5 * scale, y, viewport.width, 24 * scale}, Engine::tr("Fixed controls"),
                        "fondamento", 14);
             textInRect({viewport.x + 5 * scale, y + 25 * scale, viewport.width, 50 * scale},
-                       fixedGamepadControlsText(gamepadStyle), "menu_lucida", 11);
+                       fixedGamepadControlsText(gamepadStyle, m_draft.gamepad.swapAb), "menu_lucida", 11);
         }
         else
         {
@@ -1776,7 +1796,7 @@ void MainMenuScreen::drawGamepadLayout(const Rect &viewport, GamepadStyle style)
         const float y = 26 + float(row) * 21;
         const Rect keyRect = at(left ? 0 : 474, y, 52, 19);
         const Rect textRect = at(left ? 56 : 350, y - 1, 120, 21);
-        const GamepadBinding binding{padButton, m_gamepadLayoutLayer};
+        const GamepadBinding binding{swapFaceButtons(padButton, m_draft.gamepad.swapAb), m_gamepadLayoutLayer};
         std::string text;
         const Binding *pFirst = nullptr;
         bool fixed = false;
@@ -1848,7 +1868,7 @@ void MainMenuScreen::drawGamepadLayout(const Rect &viewport, GamepadStyle style)
         }
     }
 
-    textInRect(at(5, 196, 516, 30), fixedGamepadControlsText(style), "menu_lucida", 10);
+    textInRect(at(5, 196, 516, 30), fixedGamepadControlsText(style, m_draft.gamepad.swapAb), "menu_lucida", 10);
     setDesignClip(std::nullopt);
 }
 
@@ -1935,10 +1955,18 @@ void MainMenuScreen::handleGamepadCaptureEvent(const SDL_Event &event)
     if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN)
     {
         pressed = gamepadButtonFromSdl(event.gbutton.button);
+        if (pressed)
+        {
+            pressed = swapFaceButtons(*pressed, m_draft.gamepad.swapAb);
+        }
     }
     else if (event.type == SDL_EVENT_GAMEPAD_BUTTON_UP)
     {
         released = gamepadButtonFromSdl(event.gbutton.button);
+        if (released)
+        {
+            released = swapFaceButtons(*released, m_draft.gamepad.swapAb);
+        }
     }
     else if (event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION
              && (event.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER
@@ -2014,9 +2042,11 @@ void MainMenuScreen::acceptGamepadBinding(GamepadBinding binding)
     closeConfirmation();
     if (conflict)
     {
+        const std::string buttonName =
+            gamepadBindingDisplayName(binding, m_captureGamepadStyle, m_draft.gamepad.swapAb);
         confirm(Engine::tr("Button Already Assigned"),
                 Engine::tr("{button} is assigned to {action}. Swap the two actions?",
-                           {{"button", gamepadBindingDisplayName(binding, m_captureGamepadStyle)},
+                           {{"button", buttonName},
                             {"action", Engine::tr(keyboardBindingDefinition(*conflict).label)}}),
                 {Engine::tr("Cancel"), Engine::tr("Swap")},
                 [this, target, binding, conflict](int choice)

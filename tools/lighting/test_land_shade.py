@@ -41,6 +41,29 @@ class LandShadeTests(unittest.TestCase):
             self.assertEqual(land_shade.script_hide_runs(root, 'mm8', 'out02.odm'), [{10}, {30}])
             self.assertEqual(land_shade.script_hide_runs(root, 'mm8', 'out09.odm'), [])
 
+    def test_destructibles_are_runs_of_their_cogs_and_thin_ones_their_faces(self):
+        face = lambda cog, attributes=0: {'cog_number': cog, 'attributes': attributes}  # noqa: E731
+        bmodels = [{'faces': [face(0), face(0)]}, {'faces': [face(5), face(5), face(9, 0x2000)]},
+                   {'faces': [face(6)]}, {'faces': [face(7), face(7)]}, {'faces': [face(0), face(8)]}]
+        binding = lambda first, *more: {'bmodel_index': first, 'auxiliary_bmodel_indices': list(more)}  # noqa: E731
+        runs, thin = land_shade.destructible_runs(bmodels, [
+            {'source_name': 'thing:ice', 'binding': binding(1, 2)},
+            {'source_name': 'thing:pane', 'binding': binding(3), 'thin': True}])
+        # The ice block's standing faces (9 starts hidden) are one run; the pane's faces cast nothing.
+        self.assertEqual(runs, [frozenset({5, 6})])
+        self.assertEqual(thin, {(3, 0), (3, 1)})
+        # A map without destructibles: nothing changes.
+        self.assertEqual(land_shade.destructible_runs(bmodels, []), ([], set()))
+        # With the script's runs: one group of both cogs, whichever hides them.
+        self.assertEqual(land_shade.hide_groups([frozenset({7})] + runs, {5, 6, 7}), [(5, 6), (7,)])
+        with self.assertRaisesRegex(ValueError, 'without a cog'):
+            land_shade.destructible_runs(bmodels, [{'source_name': 'thing:x', 'binding': binding(4)}])
+        with self.assertRaisesRegex(ValueError, 'shares cogs'):
+            land_shade.destructible_runs(bmodels + [{'faces': [face(6)]}],
+                                         [{'source_name': 'thing:x', 'binding': binding(2)}])
+        with self.assertRaisesRegex(ValueError, 'does not have'):
+            land_shade.destructible_runs(bmodels, [{'source_name': 'thing:x', 'binding': binding(7)}])
+
     def test_grid_maps_rows_north_to_south(self):
         grid = land_shade.TerrainGrid(128, 1024)
         self.assertEqual(grid.world(0, 0), (-32768, 32768))

@@ -1,0 +1,53 @@
+# Arcane phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md): Jadame's Arcane teachers. Thalric Runebinder lives in a
+# Ravenshore house (house 900, door event 77 of out02) and teaches Expert Arcane Magic; his hints name the Master
+# (Velka Hexwright) and the Grand Master (Ithilar Starweave) and write their autonotes. The Arcane Guild (house 1612)
+# then opens with its spellbook stock.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/arcane/mm8_arcane_teachers.yml --scenario-no-color
+id: arcane.mm8_arcane_teachers
+title: "Arcane teachers, Jadame: Expert in Ravenshore with hints to the Master and the Grand Master"
+world: mm8
+mode: faithful
+tags: [arcane, teachers, houses]
+steps:
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 20000
+        food: 10
+        members:
+          - name: Odo
+            class: ArchMage
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 10, mastery: 1}
+            spells: []
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 77}
+  - advance_runtime: {seconds: 0.3}
+  # The hostel has one resident, so the door opens his dialogue directly.
+  - assert: {dialog: {active: true, source_id: 1232, action_label_present: "Expert Arcane Magic"}}
+  - select_topic: {match_label: "Velka Hexwright"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {autonote: {id: 703, present: true}}
+  - select_topic: {match_label: "Ithilar Starweave"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {autonote: {id: 704, present: true}}
+  - select_topic: {match_label: "Expert Arcane Magic"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {autonote: {id: 701, present: true}}
+  - select_topic: {match_label: "Become Expert in Arcane Magic for 2000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 10 Expert"}
+  - assert: {gold: 18000}
+  # The guild house (its door event belongs to the map work) opens with the spellbook stock.
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event: {source: "evt.EnterHouse(1612)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 1612, action_label_present: "Buy Spellbooks"}}
+  - select_topic: {match_label: "Buy Spellbooks"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop shop", expect_contains: "stock of The Arcane Guild"}

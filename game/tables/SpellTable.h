@@ -44,6 +44,9 @@ struct SpellEntry
     std::array<uint32_t, 4> projectileCounts = {1, 1, 1, 1};
     // Scales the base damage and the dice of a cast at each mastery, in percent.
     std::array<int, 4> damagePercents = {100, 100, 100, 100};
+    // Seconds before a character may cast it again, beside the recovery (column Cooldown Seconds; 0: none).
+    // game/party/SpellCooldowns.h.
+    float cooldownSeconds = 0.0f;
 };
 
 // A spell's numbers when the party casts it at one mastery.

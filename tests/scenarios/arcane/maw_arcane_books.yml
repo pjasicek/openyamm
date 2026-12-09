@@ -1,0 +1,45 @@
+# The Arcane school's foundation under MAW (devdocs/plans/arcane_implementation/PHASE1_FOUNDATION.md): MAW's tables
+# load with the Arcane rows (spells_patch, class_skills_arcane_patch), a Sorcerer and a Shaman learn Magic
+# Arrow from the MM8 book, and an Arcane cast they cannot make (Arcane Missiles with no target, Time Stop without the
+# spell points) is refused cleanly.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/maw_arcane_books.yml --scenario-no-color
+id: arcane.maw_arcane_books
+title: "Arcane school: MAW learns an Arcane book and refuses an Arcane cast without crashing"
+world: mm8
+mode: faithful
+tags: [arcane, spells, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 10
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+          - name: Oren
+            class: Shaman
+            level: 10
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - grant_item: {item_id: 2202, member_index: 0}
+  - use_item: {item_id: 2202, member_index: 0}
+  - grant_item: {item_id: 2202, member_index: 1}
+  - use_item: {item_id: 2202, member_index: 1}
+  - grant_item: {item_id: 2202, member_index: 1}
+  - use_item: {item_id: 2202, member_index: 1, expect: refused}
+  - cast_spell:
+      {member_index: 0, spell_id: 138, skill: 4, mastery: 2, expect: refused,
+       expect_status_text: "No valid target exists!"}
+  - cast_spell:
+      {member_index: 1, spell_id: 143, skill: 10, mastery: 4, expect: refused,
+       expect_status_text: "Not enough spell points"}
+  - advance_runtime: {seconds: 1.0}

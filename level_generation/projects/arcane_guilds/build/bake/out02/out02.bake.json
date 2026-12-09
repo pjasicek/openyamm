@@ -1,0 +1,36 @@
+{
+  "asset_helper_sha256": "e389cdf1a28f6df02011b5971425e4c8e6964b32b109b65fc9ffb8d0fc0e3262",
+  "backend": "5.3.0",
+  "geometry_helper_sha256": "f687907eff16452afa4f1ef03fbb8768535e96a2203ac3f78ffb5a9be5f025b2",
+  "land_shade_groups": [
+    [
+      10
+    ],
+    [
+      30
+    ]
+  ],
+  "producer_sha256": "646cb7679d3d63c70083ff92fd404f1352724e53d4b7c7e44b7cf9993acf4d2e",
+  "profile": {
+    "azimuth": 315,
+    "building_page_size": 1024,
+    "elevation": 45,
+    "map": "out02.odm",
+    "preview_position": [
+      14500,
+      -11500,
+      2200
+    ],
+    "preview_target": [
+      19000,
+      -17000,
+      500
+    ],
+    "samples": 64,
+    "sky_energy": 0.35,
+    "sun_energy": 2.6,
+    "terrain_size": 1024,
+    "units_per_texel": 32,
+    "world": "mm8"
+  }
+}

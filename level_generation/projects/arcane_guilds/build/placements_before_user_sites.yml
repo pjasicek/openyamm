@@ -1,0 +1,64 @@
+# The Arcane guilds on their town maps (build_maps.py). Coordinates are world units; `at` is x, y, z (the model's
+# ground: the MM6 plinth top and the MM7/MM8 floor stand above it, see the models) and yaw in degrees (the models are
+# authored with the door facing south, -y: yaw 0 = door south, 90 = east, 180 = north, 270 = west).
+#
+# roads: a path of cells (column, row) from an existing road cell of `family` outward; each cell's road tile is chosen
+#   by its connections (straight, corner, T, crossing, end cap). The last cell holds the end cap.
+# dirt: cells made dirt within a grass-dirt transition `family`; their neighbours get the matching edge tiles.
+# move_actors / move_entities: actor or decoration index -> new x, y (z follows the terrain).
+maps:
+  - world: mm6
+    map: oute3
+    town: New Sorpigal
+    name: Initiate Guild of the Arcane
+    guild: {module: mm6_guild}
+    at: [-6516, -4588, 176, 180]
+    door_event: 700
+    sign_event: 701
+    dirt: {family: 6grdrt, dirt: 6dirttyl, grass: 6grastyl, cells: [[51, 71]]}
+    move_entities: {82: [-5650, -3750]}  # a tree stood right before the porch
+
+  - world: mm6
+    map: outc2
+    town: Free Haven
+    name: Adept Guild of the Arcane
+    guild: {module: mm6_guild}
+    at: [-256, 11616, 256, 180]
+    door_event: 700
+    sign_event: 701
+    roads: [{family: 6drsr, path: [[63, 38], [63, 39], [63, 40]]}]
+    move_actors: {56: [-1100, 12500]}
+
+  - world: mm7
+    map: 7out02
+    town: Harmondale
+    name: Initiate Guild of the Arcane
+    guild: {module: mm7_guild, variant: harmondale}
+    at: [-9700, 15950, 384, 0]
+    door_event: 700
+    sign_event: 701
+    dirt: {family: 7grdrt, dirt: 7dirttyl, grass: 7grastyl, cells: [[45, 33], [45, 34]]}
+    move_actors: {30: [-9000, 15300]}  # a peasant starts inside the guild
+
+  - world: mm7
+    map: 7out06
+    town: the Bracada Desert
+    name: Master Guild of the Arcane
+    guild: {module: mm7_guild, variant: bracada}
+    at: [-5500, 13150, 0, 180]
+    door_event: 700
+    sign_event: 701
+    move_actors: {27: [-5500, 12300]}  # a monster starts inside the tower
+
+  - world: mm8
+    map: out02
+    town: Ravenshore
+    name: The Arcane Guild
+    guild: {module: mm8_guild}
+    at: [11520, -6036, 64, 180]
+    door_event: 700
+    sign_event: 701
+    roads: [{family: drsr, path: [[86, 74], [86, 75]]}]
+    # The door opens onto the narrow main street with a long house across it: the street ends and over its roof.
+    tour: {front: {at: [11520, -3700], lift: 900}, front_left: {at: [12992, -5248], lift: 0},
+           front_right: {at: [9952, -5328], lift: 0}}

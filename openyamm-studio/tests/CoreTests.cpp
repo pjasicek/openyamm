@@ -6539,6 +6539,42 @@ TEST_CASE("P4: a flyer, or a swimmer in water, starts `above_floor` over its flo
     refused("above_floor: 120", "above_floor: 0");
 }
 
+TEST_CASE("W-7 (Kore): water `follows` a mover: the scene's water volume names its door, and the game takes it")
+{
+    const std::vector<std::pair<std::string, std::string>> tables = {
+        {"monster_data.txt", MonsterTableText}, {"monster_descriptors.txt", MonsterDescriptorText},
+        {"items.txt", ItemTableText}, {"object_list.txt", ObjectTableText}};
+    const std::string objects =
+        "format: 0\nstart: {room: room:a, at: [100, 100]}\n"
+        "movers:\n"
+        "  - {id: mover:float, room: room:a, at: [256, 256], size: [128, 128], bottom: 40, height: 8,\n"
+        "     travel: [0, 0, 200]}\n"
+        "water:\n"
+        "  - {id: water:cistern, outline: [[0, 0], [512, 0], [512, 512], [0, 512]], bottom: 0, top: 48,\n"
+        "     follows: mover:float}\n"
+        "  - {id: water:still, outline: [[600, 0], [700, 0], [700, 100], [600, 100]], bottom: 0, top: 48}\n";
+    const BuiltPlaced built = buildPlaced(PlacedRooms, objects, tables);
+    INFO(issueText(built));
+    REQUIRE(built.built);
+    REQUIRE(built.scene->waterVolumes.size() == 2);
+    // The mover's door number in ids.lock.yml `doors`; the game's scene reader takes it (it resolves the door's
+    // vertices when it applies the scene, as for MM9's DrainWater volumes).
+    REQUIRE(built.scene->waterVolumes[0].moverDoorId.has_value());
+    CHECK(*built.scene->waterVolumes[0].moverDoorId != 0);
+    CHECK(std::any_of(built.scene->initialState.doors.begin(), built.scene->initialState.doors.end(),
+        [&built](const OpenYAMM::Game::IndoorSceneDoor &door)
+        {
+            return door.door.doorId == *built.scene->waterVolumes[0].moverDoorId && !door.door.vertexIds.empty();
+        }));
+    CHECK_FALSE(built.scene->waterVolumes[1].moverDoorId.has_value());
+
+    std::string unknown = objects;
+    unknown.replace(unknown.find("follows: mover:float"), 20, "follows: mover:none");
+    const BuiltPlaced refused = buildPlaced(PlacedRooms, unknown, tables);
+    CHECK_FALSE(refused.built);
+    CHECK(issueText(refused).find("is no door or mover") != std::string::npos);
+}
+
 TEST_CASE("a click whose condition calls a world's quest hook says something when it fails (DD-06's trapdoor)")
 {
     std::string rooms = PlacedRooms;
@@ -10571,6 +10607,60 @@ TEST_CASE("FD-01: a mover with `turn` is the scene's rotating mover, its parts w
     CHECK(lever("turn: {pivot: [496, 496, 248], axis: z, degrees: -90}").rooms.built);
 }
 
+TEST_CASE("W-6 (Kore): a turning mover's `spin` keeps it turning, `bodies` says what it does to a body in its way")
+{
+    const std::string rooms =
+        "rooms:\n  - {id: room:a, outline: [[0, 0], [1024, 0], [1024, 1024], [0, 1024]], floor: 0, ceiling: 512}\n";
+    const std::string wiring =
+        "format: 0\nevents:\n  - {id: evt:wheel, preset: script, source: mover:wheel, lua: \"evt.SpinMover(1, 'toggle')\"}\n";
+    const auto wheel = [&rooms, &wiring](const std::string &fields)
+    {
+        return buildMoving(rooms, "format: 0\nstart: {room: room:a, at: [128, 128]}\nmovers:\n  - {id: mover:wheel, "
+            "room: room:a, at: [512, 512], size: [256, 32], bottom: 16, height: 32, " + fields + "}\n", wiring);
+    };
+    // A sweep arm turning about an upright line through its middle, pushing what it meets; no swing of its own.
+    const BuiltMoving sweep = wheel("turn: {pivot: [512, 512, 0], axis: z, spin: {degrees_per_second: -90, "
+        "spin_up_seconds: 0.5, start_on: true}, bodies: push}");
+    INFO(issueText(sweep.rooms));
+    REQUIRE(sweep.rooms.built);
+    REQUIRE(sweep.doors.size() == 1);
+    const YAML::Node door = sweep.door(1);
+    CHECK_FALSE(door["mover"]["rotation"].IsDefined());
+    CHECK(door["move_length"].as<int>() == 0);
+    const YAML::Node spin = door["mover"]["spin"];
+    REQUIRE(spin.IsMap());
+    CHECK(spin["pivot"][2].as<double>() == doctest::Approx(0.0));
+    // Turning the other way: the axis flips, the speed stays positive.
+    CHECK(spin["axis"][2].as<double>() == doctest::Approx(-1.0));
+    CHECK(spin["degrees_per_second"].as<double>() == doctest::Approx(90.0));
+    CHECK(spin["spin_up_seconds"].as<double>() == doctest::Approx(0.5));
+    CHECK(spin["spin_down_seconds"].as<double>() == doctest::Approx(1.0));
+    CHECK(spin["start_on"].as<bool>());
+    CHECK(door["mover"]["bodies"].as<std::string>() == "push");
+    // The game's scene parser takes it (a rigid spinner, a unit axis).
+    REQUIRE(sweep.loaded.indoorScene.has_value());
+
+    // A swing and a spin together: both blocks; without `spin` and without `bodies` the record is as before.
+    const BuiltMoving both = wheel("turn: {pivot: [512, 512, 0], axis: z, degrees: 90, spin: {degrees_per_second: 30},"
+        " bodies: hold}");
+    REQUIRE(both.rooms.built);
+    CHECK(both.door(1)["mover"]["rotation"]["open_degrees"].as<double>() == doctest::Approx(90.0));
+    CHECK(both.door(1)["mover"]["spin"].IsMap());
+    const BuiltMoving plain = wheel("turn: {pivot: [512, 512, 0], axis: z, degrees: 90}");
+    REQUIRE(plain.rooms.built);
+    CHECK_FALSE(plain.door(1)["mover"]["spin"].IsDefined());
+    CHECK_FALSE(plain.door(1)["mover"]["bodies"].IsDefined());
+
+    // Refused: a spin that would leave the room on its way round (a long arm near the wall), a spin of 0, an unknown
+    // body rule, a turn with neither degrees nor spin.
+    CHECK(issueText(wheel("turn: {pivot: [900, 512, 0], axis: z, spin: {degrees_per_second: 60}}").rooms)
+              .find("outside room:a") != std::string::npos);
+    CHECK_FALSE(wheel("turn: {pivot: [512, 512, 0], axis: z, spin: {degrees_per_second: 0}}").rooms.built);
+    CHECK_FALSE(wheel("turn: {pivot: [512, 512, 0], axis: z, spin: {degrees_per_second: 60}, bodies: crush}")
+                    .rooms.built);
+    CHECK_FALSE(wheel("turn: {pivot: [512, 512, 0], axis: z}").rooms.built);
+}
+
 TEST_CASE("DD-16: a ladder through a hole in a floor stands at least 10 inside the hole's edge")
 {
     // The hole x 160-352, y 256-512 in the floor of room:a (256) over room:b (ceiling 224).
@@ -12342,4 +12432,72 @@ TEST_CASE("D-91 in the audit: a cave mouth that leads nowhere and is no shelter 
     CHECK(findings[0].code == "caves.blind_mouth");
     CHECK(findings[0].severity == "error");
     CHECK(studioFileDressingFacts(YAML::Load("blind_mouths: [\"thing:den\"]")).blindMouths == facts.blindMouths);
+}
+
+TEST_CASE("W-10 (Kore): a dungeon monster's `dormant` stands it in view, resting until its group is woken")
+{
+    const std::string objects =
+        "format: 0\nstart: {room: room:a, at: [100, 100]}\n"
+        "monsters:\n"
+        "  - {id: monster:sleeper, room: room:a, monster: 1, at: [256, 256], group: 7, dormant: true}\n"
+        "  - {id: monster:awake, room: room:a, monster: 1, at: [512, 384]}\n";
+    const BuiltPlaced built = buildPlaced(PlacedRooms, objects, PlacedTables);
+    INFO(issueText(built));
+    REQUIRE(built.built);
+    const std::vector<OpenYAMM::Game::MapDeltaActor> &actors = built.scene->initialState.actors;
+    REQUIRE(actors.size() == 2);
+    CHECK(actors[0].dormant);
+    CHECK_EQ(actors[0].group, 7u);
+    CHECK_EQ(actors[0].attributes & 0x00010000u, 0u);
+    CHECK_FALSE(actors[1].dormant);
+
+    // A resting monster is woken by its group: it needs one. Hidden and resting both hold it back: refused.
+    const BuiltPlaced noGroup = buildPlaced(PlacedRooms,
+        "format: 0\nstart: {room: room:a, at: [100, 100]}\nmonsters:\n"
+        "  - {id: monster:sleeper, room: room:a, monster: 1, at: [256, 256], dormant: true}\n",
+        PlacedTables);
+    CHECK_FALSE(noGroup.built);
+    CHECK(issueText(noGroup).find("a resting monster is woken by its group") != std::string::npos);
+    const BuiltPlaced both = buildPlaced(PlacedRooms,
+        "format: 0\nstart: {room: room:a, at: [100, 100]}\nmonsters:\n"
+        "  - {id: monster:sleeper, room: room:a, monster: 1, at: [256, 256], group: 7, dormant: true, "
+        "hidden: true}\n",
+        PlacedTables);
+    CHECK_FALSE(both.built);
+    CHECK(issueText(both).find("`dormant` and `hidden` both hold the monster back") != std::string::npos);
+}
+
+TEST_CASE("a chest with `refill: false` keeps its contents through a map refill: its loot container says so (Kore)")
+{
+    const std::string rooms =
+        "rooms:\n"
+        "  - {id: room:a, outline: [[0, 0], [1024, 0], [1024, 1024], [0, 1024]], floor: 0, ceiling: 384}\n";
+    const std::string start = "format: 0\nstart: {room: room:a, at: [128, 128]}\n";
+    const BuiltPlaced built = buildPlaced(rooms, start
+        + "chests:\n"
+          "  - {id: chest:canister, room: room:a, at: [512, 512], items: [2053], random_items: 0, refill: false}\n"
+          "  - {id: chest:plain, room: room:a, at: [700, 512], treasure_level: 3, random_items: 2}\n",
+        {});
+    INFO(issueText(built));
+    REQUIRE(built.built);
+    const std::vector<OpenYAMM::Game::MapLootContainerSource> &containers = built.scene->itemSources.lootContainers;
+    REQUIRE(containers.size() == 2);
+    size_t kept = 0;
+
+    for (const OpenYAMM::Game::MapLootContainerSource &container : containers)
+    {
+        CAPTURE(container.sourceName);
+        CHECK(container.refill == (container.sourceName.find("canister") == std::string::npos));
+        kept += container.refill ? 0 : 1;
+    }
+
+    CHECK(kept == 1);
+    CHECK(built.scene->itemSources.containersKeptThroughRefill().size() == 1);
+
+    // A chest of random levels is the game's own chest record, which always refills.
+    const BuiltPlaced refused = buildPlaced(rooms, start
+        + "chests:\n  - {id: chest:x, room: room:a, at: [300, 300], random_levels: [3], refill: false}\n",
+        {});
+    CHECK_FALSE(refused.built);
+    CHECK(issueText(refused).find("refill: false needs a chest without random_levels") != std::string::npos);
 }

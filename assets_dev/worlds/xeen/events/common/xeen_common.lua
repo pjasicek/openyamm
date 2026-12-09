@@ -589,7 +589,7 @@ function Xeen.mirrorTowns(face, exceptId, untouchedOnly)
     local towns = {}
     for otherId, other in pairs(Xeen.Mirrors) do
         if other.face == face and otherId ~= exceptId and not (untouchedOnly and IsQBitSet(QBit(other.qbit))) then
-            table.insert(towns, other.town)
+            table.insert(towns, tr(other.town))
         end
     end
     table.sort(towns)

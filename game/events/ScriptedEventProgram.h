@@ -2,6 +2,7 @@
 
 #include "game/events/ScriptedEventTimer.h"
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -26,6 +27,23 @@ public:
         std::optional<std::string> targetName;
         std::vector<uint32_t> chestIds;
         bool hidden = false;
+    };
+
+    // A way through a topic event to clearing journal quest QBits (the global metadata's questHandIns, which the Lua
+    // exporter derives from the legacy event's steps): the quests it clears and the checks on the way. unknown: a check
+    // on the way that the metadata cannot state, so the hand-in is never known to be ready (QuestHandInMarkers.h).
+    struct QuestHandIn
+    {
+        std::vector<uint32_t> clearedQBits;
+        std::vector<uint32_t> setQBits;
+        std::vector<uint32_t> unsetQBits;
+        std::vector<uint32_t> heldItems;
+        std::vector<uint32_t> missingItems;
+        // Item range checks (evt.CheckItemsCount) as {first item, last item, count}: at least that many of the range,
+        // fewer than that many.
+        std::vector<std::array<uint32_t, 3>> itemCounts;
+        std::vector<std::array<uint32_t, 3>> missingItemCounts;
+        bool unknown = false;
     };
 
     // An effect the event's hover name shows once the party has the autonote that records it.
@@ -76,6 +94,8 @@ public:
     std::optional<LearnedEffect> learnedEffect(uint16_t eventId) const;
     std::vector<uint32_t> getOpenedChestIds(uint16_t eventId) const;
     std::optional<ContextActionMetadata> getContextActionMetadata(uint16_t eventId) const;
+    // The topic event's quest hand-ins; null when it clears no journal quest.
+    const std::vector<QuestHandIn> *questHandIns(uint16_t eventId) const;
 
 private:
     // A title, hint or target name in the interface language (devdocs/LOCALIZATION.md).
@@ -101,6 +121,7 @@ private:
     std::unordered_map<uint16_t, LearnedEffect> m_learnedEffects;
     std::unordered_map<uint16_t, std::vector<uint32_t>> m_openedChestIdsByEventId;
     std::unordered_map<uint16_t, ContextActionMetadata> m_contextActionsByEventId;
+    std::unordered_map<uint16_t, std::vector<QuestHandIn>> m_questHandInsByEventId;
     std::vector<std::string> m_textureNames;
     std::vector<std::string> m_spriteNames;
     std::vector<uint32_t> m_castSpellIds;

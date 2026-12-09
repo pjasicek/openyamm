@@ -1,0 +1,15 @@
+output_dir: ../captures/calibrate
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - console: loc
+  - console: effect spawn openyamm:fx/impact/arcane_cage -9728 -11919 161
+  - console: effect spawn openyamm:fx/projectile/arcane_rune_armed -9428 -11919 161
+  - console: effect spawn openyamm:fx/aura/arcane_mark -10028 -11919 261
+  - wait: 0.4
+  - capture: t04
+  - wait: 1.2
+  - capture: t16
+  - wait: 1.5
+  - capture: t31

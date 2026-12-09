@@ -1,0 +1,18 @@
+# Lane E item 4 indoors (6d01.blv, at its entrance looking south): a caged Minotaur Battleleader 400 ahead, then its
+# cage breaking (Grandmaster skill 10: 3.5 s). Each step but a wait takes 0.35 s; the break captures fall about 3.6,
+# 3.95 and 4.3 s after the cast. HUD off.
+output_dir: ..
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - console: actor spawn 66 1 672 6512 192
+  - console: actor immobile last on
+  - wait: 0.5
+  - console: projectile cast 141 nearest 10 4
+  - wait: 1.0
+  - capture: 14_cage_held_indoor
+  - wait: 1.9
+  - capture: 15_cage_break_indoor_a
+  - capture: 15_cage_break_indoor_b
+  - capture: 15_cage_break_indoor_c

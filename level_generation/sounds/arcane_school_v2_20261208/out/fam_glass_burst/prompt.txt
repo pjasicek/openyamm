@@ -1,0 +1,9 @@
+A thick pane of enchanted crystal shattering: a sharp heavy crack, a bright burst of breaking glass, hundreds of glittering crystal shards scattering and tinkling down. Clean, close, no music, no voice.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

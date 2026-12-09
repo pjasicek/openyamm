@@ -1,0 +1,9 @@
+A deep soft absorbing whump of energy, like a sudden pressure drop: a muffled low boom with a brief sparkle on top. Very short. No music, no voice.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

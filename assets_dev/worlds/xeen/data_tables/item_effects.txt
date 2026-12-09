@@ -25,3 +25,17 @@ item_id	effect_profile	might	intellect	personality	endurance	speed	accuracy	luck
 12528	xeen:item_effect/vespars_staff		10															20											
 12529	xeen:item_effect/paladins_armour				15																								
 12530	xeen:item_effect/megadragon_hoard_blade	25															20												
+12800	xeen:item_effect/solaris			20						30												30							HalfLearnedSkillLightMagic|DiseaseImmunity
+12801	xeen:item_effect/equinox				20				25								20	20	20	20									
+12802	xeen:item_effect/glamour							30													30			Perception:5					ParalysisImmunity
+12803	xeen:item_effect/hexweave		30		-25					35												-30							HalfLearnedSkillMindMagic
+12804	xeen:item_effect/kensei						20																	Unarmed:8|Dodging:5					
+12805	xeen:item_effect/monolith	40			20	-25	-15													40									
+12806	xeen:item_effect/sentinel				30																	20		Shield:5					FearImmunity
+12807	xeen:item_effect/overlord			-25													50	50		30	-40		-40						HalfMissileDamage
+12808	xeen:item_effect/harmony					20	20																						
+12809	xeen:item_effect/whisper			-20	-30	50	30																			20			
+12810	xeen:item_effect/malice			-30						35												-30			12				HalfLearnedSkillDarkMagic|PoisonWeaponDamage
+12811	xeen:item_effect/aether		20							30														Meditation:5					HalfLearnedSkillWaterMagic
+12812	xeen:item_effect/panacea			15																				Alchemy:10					HalfLearnedSkillBodyMagic|PoisonImmunity
+12813	xeen:item_effect/marrow		40		-30					50																	-1	1	HalfLearnedSkillDarkMagic

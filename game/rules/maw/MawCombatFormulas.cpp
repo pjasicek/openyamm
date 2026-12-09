@@ -104,6 +104,7 @@ std::vector<size_t> resistancesAgainst(CombatDamageType type)
         case CombatDamageType::Dark:
             return {FireResistance, AirResistance, WaterResistance, EarthResistance};
         case CombatDamageType::Energy:
+        case CombatDamageType::Arcane:
             return {FireResistance, AirResistance, WaterResistance, EarthResistance, MindResistance, BodyResistance};
         case CombatDamageType::Physical:
         case CombatDamageType::Irresistible:
@@ -308,6 +309,17 @@ MawAttackDelay mawAttackDelay(const MawAttackDelayInputs &inputs)
     delay.delay = int(mawRound(baseRecovery * scale));
     delay.damageMultiplier = before > 0 ? delay.delay / before : 1;
     return delay;
+}
+
+double mawAscensionCastShare(double castAscension)
+{
+    return 1 / std::pow(1.016, std::max(castAscension, 0.0));
+}
+
+double mawDragonSkillDamage(double skillLevel)
+{
+    const double s = std::max(skillLevel, 0.0);
+    return (1 + 0.015 * s) / (1 + 0.016 * s);
 }
 
 double mawSpeedRecoveryBonus(double speed)

@@ -3,3 +3,108 @@ key	column	value
 60	Expert Mana	5
 60	Master Mana	5
 60	Grandmaster Mana	5
+133	Normal Mana	2
+133	Expert Mana	2
+133	Master Mana	2
+133	Grandmaster Mana	1
+133	Normal Recovery	100
+133	Expert Recovery	90
+133	Master Recovery	80
+133	Grandmaster Recovery	70
+133	DamageBase	6
+133	DamageDiceMin	1
+133	DamageDiceSides	3
+134	Normal Mana	4
+134	Expert Mana	4
+134	Master Mana	4
+134	Grandmaster Mana	4
+134	Normal Recovery	100
+134	Expert Recovery	100
+134	Master Recovery	100
+134	Grandmaster Recovery	100
+134	DamageBase	2
+134	DamageDiceMin	1
+134	DamageDiceSides	2
+135	Normal Mana	6
+135	Expert Mana	6
+135	Master Mana	6
+135	Grandmaster Mana	6
+135	Normal Recovery	120
+135	Expert Recovery	120
+135	Master Recovery	120
+135	Grandmaster Recovery	120
+136	Normal Mana	6
+136	Expert Mana	6
+136	Master Mana	6
+136	Grandmaster Mana	6
+136	Normal Recovery	90
+136	Expert Recovery	90
+136	Master Recovery	90
+136	Grandmaster Recovery	90
+137	Normal Mana	15
+137	Expert Mana	15
+137	Master Mana	15
+137	Grandmaster Mana	15
+137	Normal Recovery	100
+137	Expert Recovery	100
+137	Master Recovery	90
+137	Grandmaster Recovery	80
+137	DamageBase	5
+137	DamageDiceMin	1
+137	DamageDiceSides	3
+138	Normal Mana	7
+138	Expert Mana	7
+138	Master Mana	7
+138	Grandmaster Mana	7
+138	Normal Recovery	60
+138	Expert Recovery	60
+138	Master Recovery	60
+138	Grandmaster Recovery	60
+138	DamageBase	5
+138	DamageDiceMin	1
+138	DamageDiceSides	6
+139	Normal Mana	15
+139	Expert Mana	15
+139	Master Mana	15
+139	Grandmaster Mana	15
+139	Normal Recovery	100
+139	Expert Recovery	100
+139	Master Recovery	100
+139	Grandmaster Recovery	100
+139	DamageBase	8
+139	DamageDiceMin	1
+139	DamageDiceSides	8
+140	Normal Mana	20
+140	Expert Mana	20
+140	Master Mana	20
+140	Grandmaster Mana	20
+140	Normal Recovery	100
+140	Expert Recovery	100
+140	Master Recovery	100
+140	Grandmaster Recovery	100
+140	DamageBase	15
+140	DamageDiceMin	1
+140	DamageDiceSides	10
+141	Normal Mana	30
+141	Expert Mana	30
+141	Master Mana	30
+141	Grandmaster Mana	30
+141	Normal Recovery	120
+141	Expert Recovery	120
+141	Master Recovery	120
+141	Grandmaster Recovery	120
+142	Normal Mana	50
+142	Expert Mana	50
+142	Master Mana	50
+142	Grandmaster Mana	50
+142	Normal Recovery	110
+142	Expert Recovery	110
+142	Master Recovery	110
+142	Grandmaster Recovery	110
+142	DamageBase	10
+142	DamageDiceMin	1
+142	DamageDiceSides	11
+143	Normal Mana	60
+143	Expert Mana	60
+143	Master Mana	60
+143	Grandmaster Mana	60

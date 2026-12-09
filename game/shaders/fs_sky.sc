@@ -62,9 +62,18 @@ vec2 cloudUv(vec4 shape, vec4 motion, vec3 direction)
     return direction.xy / (max(direction.z, 0.0) + motion.z) * shape.x + motion.xy;
 }
 
+// At night a cloud hides the stars and the milky way behind it but stays close to the sky's own colour, as the moon's
+// unlit side does: under a new moon it reads as a dull patch over the stars, not as a black hole in the sky. shade (0
+// lit, 1 thick core) keeps the cores a little darker. The stars weight is 0 by day, so day and storm clouds are as lit.
+vec3 nightCloudFloor(vec3 cloudColor, vec3 gradient, float shade)
+{
+    return max(cloudColor, gradient * mix(0.9, 0.75, shade) * u_skyParams[2].z);
+}
+
 // Composites one density layer. Coverage turns the same density field into scattered, broken or overcast cloud;
 // thin edges catch the light, thick cores fall into shadow, and rims toward the sun glow.
-vec3 applyCloud(vec3 color, vec4 shape, vec4 motion, vec4 texel, vec3 direction, float cloudFade, float sunScatter)
+vec3 applyCloud(vec3 color, vec3 gradient, vec4 shape, vec4 motion, vec4 texel, vec3 direction, float cloudFade,
+    float sunScatter)
 {
     if (motion.w > 0.5)
     {
@@ -74,6 +83,7 @@ vec3 applyCloud(vec3 color, vec4 shape, vec4 motion, vec4 texel, vec3 direction,
         painted = mix(painted, u_skyFog[1].rgb, (1.0 - smoothstep(0.0, 0.3, direction.z)) * 0.55);
         // Fog weather washes the painting toward the hazed horizon, as the original fogged sky did.
         painted = mix(painted, u_skyFog[1].rgb, u_skyParams[6].w * 0.8);
+        painted = nightCloudFloor(painted, gradient, 0.5);
         return mix(color, painted, texel.a * shape.w * cloudFade);
     }
 
@@ -85,6 +95,7 @@ vec3 applyCloud(vec3 color, vec4 shape, vec4 motion, vec4 texel, vec3 direction,
     cloudColor += vec3(0.6, 0.65, 0.8) * u_skyFog[3].w * 1.2 * u_skyFog[SKY_LIGHTNING].rgb;
     // Far clouds take on the haze of the horizon.
     cloudColor = mix(cloudColor, u_skyFog[1].rgb, (1.0 - smoothstep(0.0, 0.35, direction.z)) * 0.55);
+    cloudColor = nightCloudFloor(cloudColor, gradient, 1.0 - lightAmount);
     return mix(color, cloudColor, cover * cloudFade);
 }
 
@@ -396,6 +407,7 @@ void main()
         vec3 ringColor = mix(u_skyParams[4].rgb, u_skyParams[3].rgb, ring.r);
         // The lowest banks sit in the horizon haze.
         ringColor = mix(ringColor, u_skyFog[1].rgb, 0.2 + 0.6 * ringV * ringV * ringV);
+        ringColor = nightCloudFloor(ringColor, gradient, 1.0 - ring.r);
         // The glow behind them lights the banks, so its base is not cut off from its part below the horizon.
         ringColor += rim;
         color = mix(color, ringColor, ring.a * u_skyParams[5].x);
@@ -413,25 +425,29 @@ void main()
         if (u_skyClouds[0].w > 0.001)
         {
             vec4 texel = texture2D(s_skyCloud0, cloudUv(u_skyClouds[0], u_skyClouds[1], skyDirection));
-            color = applyCloud(color, u_skyClouds[0], u_skyClouds[1], texel, skyDirection, cloudFade, sunScatter);
+            color = applyCloud(color, gradient, u_skyClouds[0], u_skyClouds[1], texel, skyDirection, cloudFade,
+                sunScatter);
         }
 
         if (u_skyClouds[2].w > 0.001)
         {
             vec4 texel = texture2D(s_skyCloud1, cloudUv(u_skyClouds[2], u_skyClouds[3], skyDirection));
-            color = applyCloud(color, u_skyClouds[2], u_skyClouds[3], texel, skyDirection, cloudFade, sunScatter);
+            color = applyCloud(color, gradient, u_skyClouds[2], u_skyClouds[3], texel, skyDirection, cloudFade,
+                sunScatter);
         }
 
         if (u_skyClouds[4].w > 0.001)
         {
             vec4 texel = texture2D(s_skyCloud2, cloudUv(u_skyClouds[4], u_skyClouds[5], skyDirection));
-            color = applyCloud(color, u_skyClouds[4], u_skyClouds[5], texel, skyDirection, cloudFade, sunScatter);
+            color = applyCloud(color, gradient, u_skyClouds[4], u_skyClouds[5], texel, skyDirection, cloudFade,
+                sunScatter);
         }
 
         if (u_skyClouds[6].w > 0.001)
         {
             vec4 texel = texture2D(s_skyCloud3, cloudUv(u_skyClouds[6], u_skyClouds[7], skyDirection));
-            color = applyCloud(color, u_skyClouds[6], u_skyClouds[7], texel, skyDirection, cloudFade, sunScatter);
+            color = applyCloud(color, gradient, u_skyClouds[6], u_skyClouds[7], texel, skyDirection, cloudFade,
+                sunScatter);
         }
     }
 

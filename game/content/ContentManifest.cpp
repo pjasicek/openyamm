@@ -7,6 +7,7 @@
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
+#include <iostream>
 #include <cctype>
 #include <cmath>
 #include <exception>
@@ -183,6 +184,48 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
             }
 
             manifest.partyDeath.otherwiseMovie = scalarStringOrDefault(otherwiseNode, "movie", {});
+        }
+    }
+
+    if (const YAML::Node pointsNode = root["deathPoints"])
+    {
+        if (!pointsNode.IsSequence())
+        {
+            errorMessage = "world.yml deathPoints must be a list of {area, map, position: [x, y, z], yaw}";
+            return false;
+        }
+
+        for (const YAML::Node &pointNode : pointsNode)
+        {
+            const YAML::Node positionNode = pointNode["position"];
+
+            if (!pointNode.IsMap() || !pointNode["area"] || !pointNode["map"] || !positionNode
+                || !positionNode.IsSequence() || positionNode.size() != 3)
+            {
+                errorMessage = "world.yml deathPoints entries declare area, map and position [x, y, z]";
+                return false;
+            }
+
+            WorldManifest::DeathPoint point;
+            point.area = pointNode["area"].as<int>();
+            point.mapFileName = scalarStringOrDefault(pointNode, "map", {});
+            point.directionYawUnits = pointNode["yaw"] ? pointNode["yaw"].as<int>() : 0;
+
+            for (size_t axis = 0; axis < 3; ++axis)
+            {
+                point.position[axis] = positionNode[axis].as<int>();
+            }
+
+            const bool repeated = std::any_of(manifest.deathPoints.begin(), manifest.deathPoints.end(),
+                [&point](const WorldManifest::DeathPoint &other) { return other.area == point.area; });
+
+            if (point.area <= 0 || point.mapFileName.empty() || repeated)
+            {
+                errorMessage = "world.yml deathPoints: each area (a map_stats area id above 0) once, with a map";
+                return false;
+            }
+
+            manifest.deathPoints.push_back(std::move(point));
         }
     }
 
@@ -630,10 +673,12 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
     {
         if (!musicNode.IsMap())
         {
-            errorMessage = "world.yml music must be a map of repeatGapSeconds, battleTrack and battleFadeSeconds";
+            errorMessage =
+                "world.yml music must be a map of repeat, repeatGapSeconds, battleTrack and battleFadeSeconds";
             return false;
         }
 
+        manifest.music.repeat = musicNode["repeat"].as<bool>(true);
         manifest.music.repeatGapSeconds = musicNode["repeatGapSeconds"].as<float>(0.0f);
         manifest.music.battleTrack = musicNode["battleTrack"].as<int>(0);
         manifest.music.battleFadeSeconds = musicNode["battleFadeSeconds"].as<float>(2.5f);
@@ -833,6 +878,32 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
         }
     }
 
+    if (const YAML::Node sharedNode = root["sharedScripts"])
+    {
+        const std::string sharedError =
+            "world.yml sharedScripts must be a list of .lua paths under engine/scripts/shared/";
+
+        if (!sharedNode.IsSequence())
+        {
+            errorMessage = sharedError;
+            return false;
+        }
+
+        for (const YAML::Node &scriptNode : sharedNode)
+        {
+            const std::string path = scriptNode.IsScalar() ? scriptNode.as<std::string>() : std::string();
+
+            if (path.empty() || !toLowerCopy(path).ends_with(".lua") || path.find("..") != std::string::npos
+                || path.front() == '/' || path.find('\\') != std::string::npos)
+            {
+                errorMessage = sharedError;
+                return false;
+            }
+
+            manifest.sharedScripts.push_back(path);
+        }
+    }
+
     const YAML::Node dependenciesNode = root["dependencies"];
     if (dependenciesNode)
     {
@@ -990,6 +1061,30 @@ std::optional<WorldManifest> loadWorldManifest(
     return manifest;
 }
 
+std::vector<std::string> worldSharedScriptPaths(
+    const Engine::AssetFileSystem &assetFileSystem, const std::string &worldId)
+{
+    const std::string normalizedWorldId = normalizeWorldId(worldId);
+    std::vector<std::string> paths;
+    std::string manifestError;
+    const std::optional<WorldManifest> manifest = normalizedWorldId.empty()
+        ? std::nullopt
+        : loadWorldManifest(assetFileSystem, "worlds/" + normalizedWorldId + "/world.yml", normalizedWorldId,
+            manifestError);
+
+    for (size_t index = 0; manifest && index < manifest->sharedScripts.size(); ++index)
+    {
+        paths.push_back("scripts/shared/" + manifest->sharedScripts[index]);
+
+        if (!assetFileSystem.exists(paths.back()))
+        {
+            std::cerr << "worlds/" << normalizedWorldId << "/world.yml sharedScripts: no " << paths.back() << '\n';
+        }
+    }
+
+    return paths;
+}
+
 bool isWorldPackageMounted(const Engine::AssetFileSystem &assetFileSystem, const std::string &worldId)
 {
     const std::string normalizedWorldId = normalizeWorldId(worldId);
@@ -1016,6 +1111,32 @@ std::vector<std::string> surfaceGlowListWorlds(
         }
     }
     return worlds;
+}
+
+const WorldManifest::DeathPoint *findWorldDeathPoint(
+    const std::vector<WorldManifest> &manifests,
+    const std::string &worldId,
+    int area)
+{
+    const std::string id = normalizeWorldId(worldId);
+
+    for (const WorldManifest &manifest : manifests)
+    {
+        if (manifest.id != id)
+        {
+            continue;
+        }
+
+        for (const WorldManifest::DeathPoint &point : manifest.deathPoints)
+        {
+            if (area != 0 && point.area == area)
+            {
+                return &point;
+            }
+        }
+    }
+
+    return nullptr;
 }
 
 bool loadMountedWorldManifests(

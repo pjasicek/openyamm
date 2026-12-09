@@ -1,0 +1,9 @@
+An energy bolt impact: a compact low whump, a crackling electrical discharge and a phasey shimmer cut short. Tight and dry. No music, no voice.
+
+kind: sfx
+duration: 0.5
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

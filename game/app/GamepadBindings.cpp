@@ -81,6 +81,16 @@ std::string lowerTrimmed(std::string_view text)
 }
 } // namespace
 
+GamepadButton swapFaceButtons(GamepadButton button, bool swapped)
+{
+    if (!swapped)
+    {
+        return button;
+    }
+
+    return button == GamepadButton::A ? GamepadButton::B : button == GamepadButton::B ? GamepadButton::A : button;
+}
+
 GamepadBindings createDefaultGamepadBindings()
 {
     GamepadBindings bindings = {};
@@ -217,8 +227,11 @@ std::optional<GamepadButton> parseGamepadButtonName(std::string_view name)
     return buttonFromSettingsName(lowerTrimmed(name));
 }
 
-std::string gamepadButtonDisplayName(GamepadButton button, GamepadStyle style)
+std::string gamepadButtonDisplayName(GamepadButton button, GamepadStyle style, bool swapAb)
 {
+    // A button that sits where the other face button is printed shows that button's name.
+    button = swapFaceButtons(button, swapAb);
+
     switch (button)
     {
     case GamepadButton::DpadUp:
@@ -247,14 +260,14 @@ std::string gamepadButtonDisplayName(GamepadButton button, GamepadStyle style)
     return name.size() > 3 ? Engine::trc("gamepad button", name) : std::string(name);
 }
 
-std::string gamepadBindingDisplayName(GamepadBinding binding, GamepadStyle style)
+std::string gamepadBindingDisplayName(GamepadBinding binding, GamepadStyle style, bool swapAb)
 {
     if (!binding.bound())
     {
         return Engine::tr("Unbound");
     }
 
-    const std::string button = gamepadButtonDisplayName(binding.button, style);
+    const std::string button = gamepadButtonDisplayName(binding.button, style, swapAb);
     return binding.layer ? gamepadButtonDisplayName(GamepadLayerButton, style) + " + " + button : button;
 }
 } // namespace OpenYAMM::Game

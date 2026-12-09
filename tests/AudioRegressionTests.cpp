@@ -68,6 +68,11 @@ std::vector<float> readMusicStream(OpenYAMM::Game::MusicStream &stream, uint32_t
 
         if (read == 0)
         {
+            if (stream.finished())
+            {
+                break;
+            }
+
             ++idleReads;
             std::this_thread::sleep_for(std::chrono::microseconds(100));
             continue;
@@ -278,7 +283,7 @@ TEST_CASE("a music stream with a repeat gap plays the track, the silence, then t
     const std::shared_ptr<const std::vector<uint8_t>> pTrack = std::make_shared<const std::vector<uint8_t>>(
         std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
     constexpr uint32_t GapFrames = 48000;
-    OpenYAMM::Game::MusicStream stream(pTrack, 1.0f);
+    OpenYAMM::Game::MusicStream stream(pTrack, {.repeatGapSeconds = 1.0f});
     const std::vector<float> samples = readMusicStream(stream, 3 * 48000);
     REQUIRE_EQ(samples.size(), size_t(3 * 48000 * 2));
     const size_t frames = samples.size() / 2;
@@ -331,7 +336,7 @@ TEST_CASE("battle music suspends the map track and resumes it after its fade")
         initializeRegressionAudioSystem(gameData, assetFileSystem, audioSystem, failure),
         failure.c_str());
 
-    audioSystem.setBackgroundMusicTrack(38, 10.0f);
+    audioSystem.setBackgroundMusicTrack(38, {.repeatGapSeconds = 10.0f});
     for (int attempt = 0; attempt < 10000 && audioSystem.currentBackgroundMusicTrack() != 38; ++attempt)
     {
         audioSystem.update(0.0f, 0.0f, 0.0f, 0.001f);
@@ -350,7 +355,7 @@ TEST_CASE("battle music suspends the map track and resumes it after its fade")
     CHECK_EQ(audioSystem.currentBackgroundMusicTrack(), 38);
 
     // a map track asked for under it stays the same track (suspended), and the battle music fades out
-    audioSystem.setBackgroundMusicTrack(38, 10.0f);
+    audioSystem.setBackgroundMusicTrack(38, {.repeatGapSeconds = 10.0f});
     audioSystem.setBattleMusic(14, false, 0.2f);
     for (int step = 0; step < 3; ++step)
     {
@@ -389,6 +394,28 @@ TEST_CASE("a music stream that cannot be decoded finishes")
     }
 
     CHECK(stream.finished());
+}
+
+TEST_CASE("a music stream that does not repeat plays the track once and finishes")
+{
+    // MM6-MM8 played a map's CD track once on entering the map (re_mm8/MUSIC.md; world.yml music repeat: false).
+    std::ifstream file(std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/audio/01Female_Wince.wav",
+        std::ios::binary);
+    REQUIRE(file);
+    const std::shared_ptr<const std::vector<uint8_t>> pTrack = std::make_shared<const std::vector<uint8_t>>(
+        std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+    OpenYAMM::Game::MusicStream once(pTrack, {.repeat = false});
+    OpenYAMM::Game::MusicStream looping(pTrack);
+
+    // more than the short sound asks for: the stream gives one pass and then nothing
+    const std::vector<float> onceSamples = readMusicStream(once, 3 * 48000);
+    REQUIRE_GT(onceSamples.size(), size_t(0));
+    REQUIRE_LT(onceSamples.size(), size_t(3 * 48000 * 2));
+    CHECK(once.finished());
+
+    const std::vector<float> loopingSamples = readMusicStream(looping, uint32_t(onceSamples.size() / 2));
+    CHECK(onceSamples == loopingSamples);
+    CHECK_FALSE(looping.finished());
 }
 
 TEST_CASE("streams play until stopped like clips")
@@ -450,6 +477,27 @@ TEST_CASE("spell and Arcomage sounds load on demand from an empty cache")
     const OpenYAMM::Engine::AudioSystem::CacheStats arcomageCacheStats = audioSystem.cacheStats();
     CHECK_EQ(arcomageCacheStats.clipCount, 2);
     CHECK(arcomageCacheStats.sampleBytes > spellCacheStats.sampleBytes);
+    audioSystem.shutdown();
+}
+
+TEST_CASE("the short legacy UI clicks decode to samples")
+{
+    // The legacy files held one short IMA ADPCM block, which SDL decodes to nothing; they are PCM now.
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    OpenYAMM::Game::GameAudioSystem audioSystem;
+    std::string failure;
+
+    REQUIRE_MESSAGE(
+        initializeRegressionAudioSystem(gameData, assetFileSystem, audioSystem, failure),
+        failure.c_str());
+
+    for (const uint32_t soundId : {24u, 21u, 75u, 76u, 42173u, 42605u})
+    {
+        CAPTURE(soundId);
+        CHECK(audioSystem.preloadSound(OpenYAMM::Game::engineSound(soundId)));
+    }
+
     audioSystem.shutdown();
 }
 

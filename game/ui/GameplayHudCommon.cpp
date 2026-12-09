@@ -447,6 +447,7 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayHudCommon::resolveHudLay
     const UiLayoutManager &layoutManager,
     const std::unordered_map<std::string, float> &runtimeWidthOverrides,
     const std::unordered_map<std::string, float> &runtimeHeightOverrides,
+    const HudScaleFactors &scaleFactors,
     const std::string &layoutId,
     int screenWidth,
     int screenHeight,
@@ -498,6 +499,8 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayHudCommon::resolveHudLay
             const float baseScale = std::min(
                 scaleAvailableWidth / scaleReferenceWidth,
                 scaleAvailableHeight / scaleReferenceHeight);
+            // The player's HUD size for the element's group, after the window fit and its limits.
+            const float playerScale = scaleFactors.of(element.scaleGroup);
             const auto runtimeHeightOverrideIterator = runtimeHeightOverrides.find(normalizedLayoutId);
             const auto runtimeWidthOverrideIterator = runtimeWidthOverrides.find(normalizedLayoutId);
             const float effectiveWidth = runtimeWidthOverrideIterator != runtimeWidthOverrides.end()
@@ -529,7 +532,7 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayHudCommon::resolveHudLay
                 }
 
                 resolved.scale = element.hasExplicitScale
-                    ? std::clamp(baseScale, element.minScale, element.maxScale)
+                    ? std::clamp(baseScale, element.minScale, element.maxScale) * playerScale
                     : parent->scale;
                 resolved.width = effectiveWidth * resolved.scale;
                 resolved.height = effectiveHeight * resolved.scale;
@@ -563,7 +566,7 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayHudCommon::resolveHudLay
                 return resolved;
             }
 
-            resolved.scale = std::clamp(baseScale, element.minScale, element.maxScale);
+            resolved.scale = std::clamp(baseScale, element.minScale, element.maxScale) * playerScale;
             resolved.width = effectiveWidth * resolved.scale;
             resolved.height = effectiveHeight * resolved.scale;
 

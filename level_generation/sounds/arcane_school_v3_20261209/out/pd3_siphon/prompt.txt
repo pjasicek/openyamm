@@ -1,0 +1,9 @@
+An energy drain: a reversed swelling suction pulling in, a warbling hum stretched and torn, crackling static along a beam, then a heavy low thump as the power is absorbed. No music, no voice.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.55
+highpass_hz: 20

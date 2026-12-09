@@ -1106,10 +1106,22 @@ namespace
 {
 constexpr uint32_t FirstSealedBookId = 971;
 // The school's skill without "Magic"; the words are translated where a book's text names them (mawSpecialText).
-constexpr std::array<const char *, 9> SealedBookSchools = {
-    "Fire", "Air", "Water", "Earth", "Spirit", "Mind", "Body", "Light", "Dark"};
+// Arcane (the tenth school, spells 133-143) is sealed into 980, after MAW's nine.
+constexpr std::array<const char *, 10> SealedBookSchools = {
+    "Fire", "Air", "Water", "Earth", "Spirit", "Mind", "Body", "Light", "Dark", "Arcane"};
+constexpr int ArcaneBookSchool = 10;
+constexpr int FirstArcaneSpell = 133;
+constexpr int LastArcaneSpell = 143;
+// The engine's Arcane books: the MM8 (2202-2212), MM7 (2213-2223) and MM6 (2224-2234) copies, in spell order.
+constexpr uint32_t FirstArcaneBookId = 2202;
+constexpr uint32_t LastArcaneBookId = 2234;
 
-// The spell (1-99) a world's spellbook teaches (MM9's 10901+: mod1 "S<spell>"); 0 for any other item.
+bool isArcaneSpell(int spell)
+{
+    return spell >= FirstArcaneSpell && spell <= LastArcaneSpell;
+}
+
+// The spell (1-99, Arcane 133-143) a world's spellbook teaches (MM9's 10889+: mod1 "S<spell>"); 0 for any other item.
 int worldBookSpell(const ItemDefinition &book)
 {
     if (book.itemId < MawWorldItemRows || book.equipStat != "Book" || book.mod1.size() < 2 || book.mod1[0] != 'S')
@@ -1118,7 +1130,7 @@ int worldBookSpell(const ItemDefinition &book)
     }
 
     const int spell = std::atoi(book.mod1.c_str() + 1);
-    return spell >= 1 && spell <= 99 ? spell : 0;
+    return (spell >= 1 && spell <= 99) || isArcaneSpell(spell) ? spell : 0;
 }
 
 // The book whose price a spellbook takes: a world's book costs what MAW asks for its own (MM8) book of the same spell,
@@ -1127,20 +1139,27 @@ int worldBookSpell(const ItemDefinition &book)
 const ItemDefinition &pricedBook(const ItemDefinition &book, const ItemTable *pItemTable)
 {
     const int spell = worldBookSpell(book);
-    const ItemDefinition *pMawBook =
-        spell > 0 && pItemTable != nullptr ? pItemTable->get(uint32_t(399 + spell)) : nullptr;
+    const uint32_t mawBookId =
+        isArcaneSpell(spell) ? FirstArcaneBookId + uint32_t(spell - FirstArcaneSpell) : uint32_t(399 + spell);
+    const ItemDefinition *pMawBook = spell > 0 && pItemTable != nullptr ? pItemTable->get(mawBookId) : nullptr;
     return pMawBook != nullptr && pMawBook->equipStat == "Book" && pMawBook->mod1 == book.mod1 ? *pMawBook : book;
 }
 
-// The school (1-9) of a spellbook that is sealed when found: the MM8 (400-498), MM7 (1202-1300) and MM6 (1902-2018)
-// books, 11 a school (13 for MM6), and a world's books by their spell; 0 for any other item.
+// The school (1-10) of a spellbook that is sealed when found: the MM8 (400-498), MM7 (1202-1300) and MM6 (1902-2018)
+// books, 11 a school (13 for MM6), the Arcane books (2202-2234), and a world's books by their spell; 0 for any other
+// item.
 int sealableBookSchool(const ItemDefinition &book)
 {
     const uint32_t itemId = book.itemId;
 
     if (const int spell = worldBookSpell(book); spell > 0)
     {
-        return (spell - 1) / 11 + 1;
+        return isArcaneSpell(spell) ? ArcaneBookSchool : (spell - 1) / 11 + 1;
+    }
+
+    if (itemId >= FirstArcaneBookId && itemId <= LastArcaneBookId)
+    {
+        return ArcaneBookSchool;
     }
 
     if (itemId >= 400 && itemId <= 498)
@@ -1178,7 +1197,12 @@ int spellbookTier(const ItemDefinition &book)
 
     if (const int spell = worldBookSpell(book); spell > 0)
     {
-        return (spell - 1) % 11 + 1;
+        return isArcaneSpell(spell) ? spell - FirstArcaneSpell + 1 : (spell - 1) % 11 + 1;
+    }
+
+    if (itemId >= FirstArcaneBookId && itemId <= LastArcaneBookId)
+    {
+        return int(itemId - FirstArcaneBookId) % 11 + 1;
     }
 
     if (itemId >= 400 && itemId <= 498)

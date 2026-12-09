@@ -44,6 +44,8 @@ struct WeatherMapChances
     std::optional<float> ashPercent;
     // The flake look its ash falls with (a flakes key, e.g. ember); unset: flakes.ash.
     std::optional<std::string> ashLook;
+    // The map's own snow look (weather.yml snow_look: a named flakes entry, Kore's Lastleaf); unset: the engine's snow.
+    std::optional<std::string> snowLook;
     // The daily chance of dry lightning: strikes without rain all that day.
     std::optional<float> dryLightningPercent;
     // Its rain's colour before the light (acid rain); unset: DefaultRainColor.
@@ -64,6 +66,9 @@ struct WeatherMapChances
     // ending with Ward III). 0: unconditional.
     uint32_t untilQBit = 0;
     std::shared_ptr<const WeatherMapChances> then;
+    // weather.yml `hold_time: "HH:MM"` (Kore, W-1): while this stage of the until_qbit chain stands, the map shows this
+    // minute of the day (sky, light, night rules); the clock itself runs on. Unset: the map shows the clock's time.
+    std::optional<float> holdMinuteOfDay;
 };
 
 // The fog levels a daily fog roll picks (weather.yml `open_sky_fog`).
@@ -107,6 +112,10 @@ struct WeatherFlakeLook
     // Another named look drawn with this one at the same strength (glowing embers rising through falling ash: a
     // negative fall_speed rises); empty: none.
     std::string embers;
+    // The share of a spell's cloud cover (0.6 + 0.4 x its peak) these flakes bring (weather.yml `clouds`, 0 to 1): 0
+    // falls from a clear sky (Kore's petals and leaves), keeping the sun, the baked light and the sky ladder as on a
+    // clear day. 1, the default, as before.
+    float clouds = 1.0f;
 };
 
 // One weather sound: asset paths (one-shots pick one at random) and a volume that levels it with the others.
@@ -184,6 +193,8 @@ struct WeatherMapSettings
     float ashChancePercent = 0.0f;
     // The map's own ash look (weather.yml ash_look); unset: the rules' ash flakes.
     std::optional<WeatherFlakeLook> ashLook;
+    // The map's own snow look (weather.yml snow_look); unset: the rules' snow flakes.
+    std::optional<WeatherFlakeLook> snowLook;
     // The look drawn with the ash (its `embers`), if any.
     std::optional<WeatherFlakeLook> emberLook;
     float dryLightningPercent = 0.0f;
@@ -198,6 +209,8 @@ struct WeatherMapSettings
     // them the resolution passed; with the inputs below a world runtime re-resolves when an event sets one.
     std::vector<uint32_t> conditionQBits;
     size_t conditionStage = 0;
+    // The minute of the day the map shows (weather.yml hold_time at the stage reached); unset: the clock's time.
+    std::optional<float> holdMinuteOfDay;
     std::string mapFileName;
     bool requestedRain = false;
     bool requestedSnow = false;
@@ -214,6 +227,19 @@ WeatherMapSettings resolveWeatherMapSettings(const WeatherRules &rules, uint32_t
 // the map's until_qbit chain since `settings` were resolved (nothing to do: no per-frame cost).
 std::optional<WeatherMapSettings> reresolveWeatherMapSettings(const WeatherRules &rules,
     const WeatherMapSettings &settings, const std::function<bool(uint32_t)> &isQBitSet);
+
+// The clock as a map shows it (weather.yml hold_time, W-1): the day of `gameMinutes` at the held minute while a hold
+// stands, else `gameMinutes` itself. Rest, buffs, timers and the calendar keep the clock; the sky and its rules (night,
+// light, Sunray) take this.
+double heldGameMinutes(double gameMinutes, const std::optional<float> &holdMinuteOfDay);
+
+// A map's weather.yml entry (the head of its until_qbit chain), or null.
+const WeatherMapChances *findWeatherMapEntry(const WeatherRules &rules, const std::string &mapFileName);
+// Whether any stage of the entry's chain holds the hour (maps without one never look at it again).
+bool weatherEntryHoldsClock(const WeatherMapChances &entry);
+// The held minute of the day at the stage of the entry's chain that the party's QBits reach; nullopt: the clock's.
+std::optional<float> weatherEntryHoldMinute(const WeatherMapChances &entry,
+    const std::function<bool(uint32_t)> &isQBitSet);
 
 // One day's rolled weather: an optional rain, snow or ash spell starting that day, plus the day's calm wind.
 struct WeatherDayPlan

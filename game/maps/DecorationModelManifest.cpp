@@ -2,6 +2,7 @@
 
 #include "engine/AssetFileSystem.h"
 #include "game/StringUtils.h"
+#include "game/content/ContentManifest.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -181,6 +182,9 @@ std::unordered_set<std::string> mapEventSpriteNames(const Engine::AssetFileSyste
             scripts.push_back(directory + "/" + entry);
         }
     }
+    // The shared common scripts its world.yml names (sharedScripts) run on every map of the world too.
+    const std::vector<std::string> sharedScripts = worldSharedScriptPaths(assets, worldId);
+    scripts.insert(scripts.end(), sharedScripts.begin(), sharedScripts.end());
     const std::string commonDirectory = "worlds/" + worldId + "/events/common";
     for (const std::string &entry : assets.enumerate(commonDirectory))
     {

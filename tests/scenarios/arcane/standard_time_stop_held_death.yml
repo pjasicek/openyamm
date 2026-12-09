@@ -1,0 +1,64 @@
+# Time Stop holds hits and deaths (ArcaneSpellRules.h): during a Grandmaster stop of skill 10 (5 s) a Mercenary Captain
+# hit for 100 loses the hit points but neither flinches nor winces (1632), and one killed stays standing where it froze:
+# no dying clip, no death cry (1631), no second hit, and the living count leaves it out. A save and a load keep the
+# held death. When the freeze ends it dies (dying clip, death cry, then a corpse), and the wounded one flinches again.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_time_stop_held_death.yml \
+#       --scenario-no-color
+id: arcane.standard_time_stop_held_death
+title: "Arcane Standard: a monster Time Stop holds takes damage without a hit reaction and dies when it thaws"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # last-1 is wounded, last is killed.
+  - spawn_actor: {monster_id: 195, x: -8528, y: -11019, z: 160}
+  - spawn_actor: {monster_id: 195, x: -8528, y: -11619, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 143, skill: 10, mastery: 4, expect_status: succeeded}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_min: 4.95, effect_max: 5.0}}
+  - damage_actor: {actor_index: last-1, amount: 100}
+  - assert: {actor_visible: {actor_index: last-1, hp_below: 100, got_hit: false, dying: false, report_state: true}}
+  - damage_actor: {actor_index: last, amount: 5000}
+  - assert: {actor_visible: {actor_index: last, hp: 0, got_hit: false, dying: false, dead: false, report_state: true}}
+  # Dead to the checks: not counted among the living, and not hit again.
+  - assert: {actor_count: {monster_id: 195, near: [-8528, -11319, 900], min: 1, max: 1}}
+  - damage_actor: {actor_index: last, amount: 10, expect: refused}
+  - assert: {sound_played: {sound_id: 1632, min: 0, max: 0}}
+  - assert: {sound_played: {sound_id: 1631, min: 0, max: 0}}
+  # A save and a load in the middle of the stop keep the freeze and the held death.
+  - save_game: {name: time_stop_held_death}
+  - load_game: {name: time_stop_held_death}
+  - assert: {actor_visible: {actor_index: last, hp: 0, dying: false, dead: false}}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_min: 4.9, effect_max: 5.0}}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      actor_visible:
+        {actor_index: last, hp: 0, dying: false, dead: false, near: {x: -8567.8, y: -11579.2, max_distance: 1}}
+  - assert: {actor_visible: {actor_index: last-1, got_hit: false}}
+  - assert: {sound_played: {sound_id: 1631, min: 0, max: 0}}
+  # The thaw: it starts dying with its death cry, and lies dead a moment later.
+  - advance_runtime: {seconds: 3.1}
+  - assert: {turn_based: {actor_index: last, actor_effect: time_stop, effect_max: 0.0}}
+  - assert: {actor_visible: {actor_index: last, dying: true, dead: false}}
+  - assert: {sound_played: {sound_id: 1631, min: 1, max: 1}}
+  # Thawed, a hit makes the wounded one flinch again.
+  - damage_actor: {actor_index: last-1, amount: 10}
+  - assert: {actor_visible: {actor_index: last-1, got_hit: true}}
+  - advance_runtime: {seconds: 3.0}
+  - assert: {actor_visible: {actor_index: last, dead: true}}

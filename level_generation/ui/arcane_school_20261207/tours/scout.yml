@@ -1,0 +1,7 @@
+output_dir: ../captures/scout
+exit: true
+steps:
+  - wait: 2
+  - console: render hud off
+  - console: loc
+  - capture: start

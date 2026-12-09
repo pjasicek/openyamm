@@ -57,11 +57,11 @@ constexpr float SmallScale = 13.0f / 14.0f;
 
 constexpr std::array<uint32_t, StatDamageSchoolCount> SchoolColors = {
     0xff8ab5c9u, 0xff4f81d8u, 0xffd8c49fu, 0xffc08f5eu, 0xff5c8a9bu, 0xffa0c0c8u,
-    0xffa08ab8u, 0xffa08ab8u, 0xffa8e2efu, 0xffa87a8fu, 0xffc0d08fu, 0xffbbbbbbu};
+    0xffa08ab8u, 0xffa08ab8u, 0xffa8e2efu, 0xffa87a8fu, 0xffc0d08fu, 0xffbbbbbbu, 0xffff64aau};
 constexpr std::array<std::string_view, StatDamageSchoolCount> SchoolNames = {Engine::trNoop("Physical"),
     Engine::trNoop("Fire"), Engine::trNoop("Air"), Engine::trNoop("Water"), Engine::trNoop("Earth"),
     Engine::trNoop("Spirit"), Engine::trNoop("Mind"), Engine::trNoop("Body"), Engine::trNoop("Light"),
-    Engine::trNoop("Dark"), Engine::trNoop("Energy"), Engine::trNoop("Irresistible")};
+    Engine::trNoop("Dark"), Engine::trNoop("Energy"), Engine::trNoop("Irresistible"), Engine::trNoop("Arcane")};
 
 using Rect = GameplayResolvedHudLayoutElement;
 

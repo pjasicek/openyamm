@@ -124,10 +124,10 @@
       "x-unit": "percent"
     },
     "view_distance": {
-      "description": "Outdoor: the map's view distance scaled, far clip and draw distances alike (the scene's rendering.view_distance_scale): 1.6 sees 1.6 times as far, for a landmark across a lake that must read from afar. Every scale above 1 costs frame time: measure the map. Left out: 1.",
+      "description": "Outdoor: the map's view distance scaled, far clip and draw distances alike (the scene's rendering.view_distance_scale): 1.6 sees 1.6 times as far, for a landmark across a lake that must read from afar. Every scale above 1 costs frame time: measure the map (Kore's decks hold 4, K-36). Left out: 1.",
       "type": "number",
       "minimum": 0.5,
-      "maximum": 3,
+      "maximum": 6,
       "x-unit": "ratio"
     },
     "precipitation": {

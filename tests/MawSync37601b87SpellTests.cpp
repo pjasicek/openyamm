@@ -148,14 +148,22 @@ TEST_CASE("A focused caster's damage dice take the focus curves, with no school 
     fireBolt.damageBase = 10;
     MawRules austerity(austerityOptions(), MawMapLevels{});
     MawRules maw(RulesetOptions{}, MawMapLevels{});
+    // A cast rolls its share of them, 1 / 1.016^20, as it no longer slows with Ascension (user, 2026-12-08).
     const MawSpellDice dice = mawCasterSpellDice(austerity, caster("Sorcerer", 20, 0), fireBolt).value();
-    CHECK_EQ(dice.diceMax, 34);
-    CHECK_EQ(dice.add, 122);
+    CHECK_EQ(dice.diceMax, 25);
+    CHECK_EQ(dice.add, 89);
 
     // Unfocused, Austerity's Ascension formula (no Fire Magic trained, no Grandmaster cost: no boost); outside
     // Austerity the normal one (A2, MAW c63f2610).
-    const MawSpellDice normal = mawAscendedSpellDice({1, 10, 10}, 20);
-    const MawSpellDice unfocused = MawAusteritySpell.dice({1, 10, 10}, 20, 0, 0);
+    const auto shared = [](MawSpellDice dice)
+    {
+        const double share = mawAscensionCastShare(20);
+        dice.diceMax = int(mawRound(dice.diceMax * share));
+        dice.add = int(mawRound(dice.add * share));
+        return dice;
+    };
+    const MawSpellDice normal = shared(mawAscendedSpellDice({1, 10, 10}, 20));
+    const MawSpellDice unfocused = shared(MawAusteritySpell.dice({1, 10, 10}, 20, 0, 0));
     CHECK_EQ(mawCasterSpellDice(austerity, caster("Sorcerer", 20, 20), fireBolt)->diceMax, unfocused.diceMax);
     CHECK_EQ(mawCasterSpellDice(austerity, caster("Sorcerer", 20, 20), fireBolt)->add, unfocused.add);
     CHECK_EQ(mawCasterSpellDice(maw, caster("Sorcerer", 20, 0), fireBolt)->add, normal.add);
@@ -174,18 +182,19 @@ TEST_CASE("A focused caster's mana grows with the spell's own cost, heals keep t
     CHECK_EQ(mawFocusMana(2, 20, SkillMastery::Master), doctest::Approx(23.6474).epsilon(0.0001));
     CHECK_EQ(mawFocusMana(0, 20, SkillMastery::Master), doctest::Approx(0));
 
-    // Damage, a table-priced spell (Town Portal) and crowd control (Slow): ceil.
+    // Damage, a table-priced spell (Town Portal) and crowd control (Slow): ceil. A damage or heal cast costs its
+    // share, 1 / 1.016^20 (user, 2026-12-08): Fire Bolt's 23.65 x 0.728 is 18.
     const SpellEntry fireBolt = spellWithId(2);
     const SpellEntry townPortal = spellWithId(31);
     const SpellEntry slow = spellWithId(35);
-    CHECK_EQ(spells.manaCost(castOf(focused, fireBolt, SkillMastery::Normal, 10), 2), 24);
+    CHECK_EQ(spells.manaCost(castOf(focused, fireBolt, SkillMastery::Normal, 10), 2), 18);
     CHECK_EQ(spells.manaCost(castOf(focused, townPortal, SkillMastery::Master, 10), 20), 497);
     CHECK_EQ(spells.manaCost(castOf(focused, slow, SkillMastery::Master, 10), 10), 184);
     CHECK_EQ(spells.manaCost(castOf(unfocused, townPortal, SkillMastery::Master, 10), 20), 20);
 
-    // Heal at Grandmaster: focusMana(8) x 8 / 8, rounded.
+    // Heal at Grandmaster: focusMana(8) x 8 / 8 x the share, rounded (MAW's 136).
     const SpellEntry heal = spellWithId(68);
-    CHECK_EQ(spells.manaCost(castOf(focused, heal, SkillMastery::Grandmaster, 10), 8), 136);
+    CHECK_EQ(spells.manaCost(castOf(focused, heal, SkillMastery::Grandmaster, 10), 8), 99);
 
     // Mass Distortion and Resurrection are no focus spells; an aura still reserves instead.
     const SpellEntry massDistortion = spellWithId(44);
@@ -207,7 +216,8 @@ TEST_CASE("A focused caster heals by the focus curves (F3)")
     MawRules austerity(austerityOptions(), MawMapLevels{});
     const SpellRules &spells = austerity.gameRules().spells;
     const SpellEntry heal = spellWithId(68);
-    CHECK_EQ(spells.healAmount(castOf(caster("Sorcerer", 20, 0), heal, SkillMastery::Grandmaster, 10)).value(), 445);
+    // 285 + 16 x 10 = 445 at the cast's share of 1 / 1.016^20.
+    CHECK_EQ(spells.healAmount(castOf(caster("Sorcerer", 20, 0), heal, SkillMastery::Grandmaster, 10)).value(), 327);
     // Unfocused, the normal Ascension growth.
     MawRules maw(RulesetOptions{}, MawMapLevels{});
     CHECK_EQ(spells.healAmount(castOf(caster("Sorcerer", 20, 20), heal, SkillMastery::Grandmaster, 10)).value(),
@@ -235,10 +245,11 @@ TEST_CASE("Austerity's Shared Life gives twice the per point for every point of 
     CHECK_EQ(austerity.gameRules().spells.healAmount(cast).value(), 180);
     CHECK_EQ(maw.gameRules().spells.healAmount(cast).value(), 5);
 
-    // A focused caster's Shared Life is a focus spell: round(18 x 2.6262) = 47 per point.
+    // A focused caster's Shared Life is a focus spell: round(18 x 2.6262) = 47 per point, 470 at the cast's share of
+    // 1 / 1.016^20.
     CHECK_EQ(austerity.gameRules().spells.healAmount(castOf(caster("Cleric", 20, 0), sharedLife,
                  SkillMastery::Grandmaster, 10)).value(),
-        470);
+        340);
 }
 
 TEST_CASE("Mass Distortion reads the monster's real level past 255 (C2)")
@@ -306,17 +317,19 @@ TEST_CASE("Austerity's Grandmaster Mass Distortion costs by trained Earth, recov
     CHECK_EQ(maw.gameRules().spells.manaCost(castOf(earth, massDistortion, SkillMastery::Grandmaster, 50), 30),
         int(std::ceil(std::pow(50.0, 1.4) / 12.5)));
 
-    // Recovery: level 70 / 7 + 4 = Ascension 14, whatever the caster's Ascension.
+    // Recovery: as if by Ascension 70 / 7 + 4 = 14, 100 x 1.015^14, whatever the caster's Ascension. Elsewhere
+    // Ascension no longer slows it (user, 2026-12-08).
     Character austere = caster("Sorcerer", 30, 0);
     austere.level = 70;
     Character reference = caster("Sorcerer", 14, 0);
     reference.level = 70;
     const int austerityTicks =
         austerity.gameRules().spells.recoveryTicks(castOf(austere, massDistortion, SkillMastery::Master, 10), 100);
-    CHECK_EQ(austerityTicks,
-        maw.gameRules().spells.recoveryTicks(castOf(reference, massDistortion, SkillMastery::Master, 10), 100));
-    CHECK(austerityTicks
-        < maw.gameRules().spells.recoveryTicks(castOf(austere, massDistortion, SkillMastery::Master, 10), 100));
+    CHECK_EQ(austerityTicks, 123);
+    CHECK_EQ(maw.gameRules().spells.recoveryTicks(castOf(reference, massDistortion, SkillMastery::Master, 10), 100),
+        100);
+    CHECK_EQ(maw.gameRules().spells.recoveryTicks(castOf(austere, massDistortion, SkillMastery::Master, 10), 100),
+        100);
 }
 
 TEST_CASE("A focused caster cannot take up Immolation it could not cast, and burns without dice (F5, DEVIATIONS 143)")
@@ -411,7 +424,7 @@ TEST_CASE("Austerity's texts: the focused and unfocused Ascension popups, Mass D
     };
     const std::string on = learning(austerity, 0);
     CHECK(on.find("Focused casting: ON (trained Ascension 20 is above Meditation 0)") != std::string::npos);
-    CHECK(on.find("a 2 mana spell costs 24") != std::string::npos);
+    CHECK(on.find("a 2 mana spell costs 18") != std::string::npos);
     const std::string off = learning(austerity, 1);
     CHECK(off.find("Focused casting: OFF") != std::string::npos);
     CHECK(off.find("(now 20 vs 30)") != std::string::npos);

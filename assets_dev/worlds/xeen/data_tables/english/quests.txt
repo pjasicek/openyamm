@@ -12,7 +12,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 111180	Emerson will build Newcastle's walls for 5 King's Megacredits.	M9 started	Xeen	111180	111181	A3
 111181	"Newcastle has walls. Ebenezer, at the site, has something the workers found."	M9 walls	Xeen	111181	111182	A3
 111182	Ebenezer's workers say the Tomb of a Thousand Terrors in the lagoon is full of Megacredits.	M9 stone_given	Xeen	111182	111201	A3
-111200	"Megacredits lie in three evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon."	M10 started	Xeen	111200	111441	A3
+111200	"Megacredits lie in three evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon."	M10 started	Xeen	111200	111202,111441	A3
 111220	Emerson will build Newcastle's keep for 5 more Megacredits.	M11 started	Xeen	111220	111221	A3
 111221	Newcastle has a keep. Ebenezer has news from his workers.	M11 keep	Xeen	111221	111222	A3
 111222	"Ebenezer's workers say the Golem Dungeon in the tundra, by the lagoon, is full of Megacredits."	M11 stone_given	Xeen	111222	111202	A3
@@ -30,6 +30,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 111400	"Megan's father Dimitri, captain of the Queen's guard, has lost all hope. The Songbird of Serenity, caged in the Dungeon of Lost Souls on the lake isle, could lift it."	M20 started	Xeen	111400	111481	A3
 110501	"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."	M21 crodo_freed	Xeen	110501	111441	A3
 111440	Artemus granted an Excavation Permit for Newcastle's dungeon. Emerson digs for five more Megacredits.	M22 started	Xeen	111440	111441	A3
+111442	"Newcastle's dungeon needs an Excavation Permit. Artemus signs those, but not while Crodo is missing."	M22 dig_waits	Xeen	111442	110501,111440,111441	A3
 111460	The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word.	M23 started	Xeen	111460	111462	A3
 111462	You have the Xeen Slayer Sword. Lord Xeen's hideout is in the clouds above Darzog's tower.	M23 done	Xeen	111462	111700	A3
 111481	"Dimitri is himself again. The Queen is Count Blackfang's prisoner and a vampire; only her crown can cure her. Ambrose, the Queen's Knight, has a way into Castle Blackfang."	M24 done	Xeen	111481	111500	A3

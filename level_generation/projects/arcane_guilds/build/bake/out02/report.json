@@ -1,0 +1,426 @@
+{
+  "profile": {
+    "azimuth": 315,
+    "building_page_size": 1024,
+    "elevation": 45,
+    "map": "out02.odm",
+    "preview_position": [
+      14500,
+      -11500,
+      2200
+    ],
+    "preview_target": [
+      19000,
+      -17000,
+      500
+    ],
+    "samples": 64,
+    "sky_energy": 0.35,
+    "sun_energy": 2.6,
+    "terrain_size": 1024,
+    "units_per_texel": 32,
+    "world": "mm8"
+  },
+  "blender": "5.3.0",
+  "device": "CPU",
+  "sun_direction": [
+    0.5,
+    -0.5,
+    0.7071067690849304
+  ],
+  "bakes": [
+    {
+      "object": "terrain",
+      "term": "sun",
+      "seconds": 7.081454160041176,
+      "max": 0.8380640149116516
+    },
+    {
+      "object": "terrain",
+      "term": "sky",
+      "seconds": 4.384031557012349,
+      "max": 0.3741900622844696
+    },
+    {
+      "object": "terrain",
+      "term": "sun_direct",
+      "seconds": 6.918548658955842,
+      "max": 0.8267196416854858
+    },
+    {
+      "object": "buildings_0",
+      "term": "sun",
+      "seconds": 3.2241040860535577,
+      "max": 0.8336182236671448
+    },
+    {
+      "object": "buildings_0",
+      "term": "sky",
+      "seconds": 2.178563935915008,
+      "max": 0.3510070741176605
+    },
+    {
+      "object": "buildings_0",
+      "term": "sun_direct",
+      "seconds": 2.549560175044462,
+      "max": 0.8272978067398071
+    },
+    {
+      "object": "buildings_1",
+      "term": "sun",
+      "seconds": 5.851457325974479,
+      "max": 0.967602550983429
+    },
+    {
+      "object": "buildings_1",
+      "term": "sky",
+      "seconds": 3.9195691510103643,
+      "max": 0.3543863296508789
+    },
+    {
+      "object": "buildings_1",
+      "term": "sun_direct",
+      "seconds": 4.155335386982188,
+      "max": 0.8275508880615234
+    },
+    {
+      "object": "buildings_2",
+      "term": "sun",
+      "seconds": 1.3480545980855823,
+      "max": 0.8630130887031555
+    },
+    {
+      "object": "buildings_2",
+      "term": "sky",
+      "seconds": 0.8713698429055512,
+      "max": 0.3500003218650818
+    },
+    {
+      "object": "buildings_2",
+      "term": "sun_direct",
+      "seconds": 0.9504409440560266,
+      "max": 0.8275272250175476
+    },
+    {
+      "object": "probes",
+      "term": "sun",
+      "seconds": 4.420712123042904,
+      "max": 0.8036604523658752
+    },
+    {
+      "object": "probes",
+      "term": "sky",
+      "seconds": 2.731548736919649,
+      "max": 0.3499999940395355
+    },
+    {
+      "object": "probes",
+      "term": "sun_direct",
+      "seconds": 3.9895934319356456,
+      "max": 0.5852766633033752
+    },
+    {
+      "object": "probes",
+      "term": "sun_indirect",
+      "seconds": 2.8761859660735354,
+      "max": 0.21846473217010498
+    }
+  ],
+  "dependencies": {
+    "worlds/mm8/maps/out02.odm": 14671908086279858003,
+    "worlds/mm8/maps/out02.scene.yml": 9075974059993305020,
+    "worlds/mm8/maps/out02.bake.json": 6553507824992314156,
+    "worlds/mm8/textures/gt002g.bmp": 5243496635182533765,
+    "worlds/mm8/textures/gt002c.bmp": 11240032329367218765,
+    "worlds/mm8/textures/gt002a.bmp": 2214566348348223481,
+    "worlds/mm8/textures/gt002b.bmp": 2800595308135861041,
+    "worlds/mm8/textures/gt002e.bmp": 6349475136462225467,
+    "worlds/mm8/textures/gt003b.bmp": 16769092955796073709,
+    "worlds/mm8/textures/gt003a.bmp": 4106577108150245721,
+    "worlds/mm8/textures/t06b01.bmp": 3115344735298011810,
+    "worlds/mm8/textures/WtrTyl.bmp": 4942180795319413935,
+    "worlds/mm8/textures/t06a02.bmp": 2469318929699751790,
+    "worlds/mm8/textures/t06a10.bmp": 11865693857578845231,
+    "worlds/mm8/textures/T1cabs.bmp": 16558681970392770285,
+    "worlds/mm8/textures/t06c11.bmp": 18186948902963405841,
+    "worlds/mm8/textures/solid01.bmp": 1286948143687273337,
+    "worlds/mm8/textures/DIRTtyl.bmp": 14369673892177523399,
+    "worlds/mm8/textures/t06d04.bmp": 15967694630589040367,
+    "worlds/mm8/textures/t06b07.bmp": 3659474436196840083,
+    "worlds/mm8/textures/t06b06.bmp": 8407072568048855408,
+    "worlds/mm8/textures/t06a01.bmp": 5192339497004280820,
+    "worlds/mm8/textures/t06a03.bmp": 10238367995265576449,
+    "worlds/mm8/textures/t06b03.bmp": 2089670748470561875,
+    "worlds/mm8/textures/t06a09.bmp": 5000786811325149966,
+    "worlds/mm8/textures/t06a08.bmp": 8605607962657712799,
+    "worlds/mm8/textures/t06a05.bmp": 4193400421710270449,
+    "worlds/mm8/textures/t06a11.bmp": 2125331112939328564,
+    "worlds/mm8/textures/t14b05.bmp": 4465237263501791250,
+    "worlds/mm8/textures/t14a05.bmp": 7575539876376989374,
+    "worlds/mm8/textures/Trim9_32.bmp": 15950223094583562612,
+    "worlds/mm8/textures/TRIM1_16a.bmp": 4718235110548601492,
+    "worlds/mm8/textures/trimDa.bmp": 4053804874574369984,
+    "worlds/mm8/textures/t14b01.bmp": 2932403617701870783,
+    "worlds/mm8/textures/t14b06.bmp": 11765034519195562494,
+    "worlds/mm8/textures/t14b04b.bmp": 7549908742653245555,
+    "worlds/mm8/textures/t14b07.bmp": 11731546746369322699,
+    "worlds/mm8/textures/t14b03.bmp": 17545983570319393765,
+    "worlds/mm8/textures/t14d01.bmp": 4180526854001322842,
+    "worlds/mm8/textures/t14a05b.bmp": 2778691141754383025,
+    "worlds/mm8/textures/t14a03.bmp": 9435586978009820325,
+    "worlds/mm8/textures/t14a06.bmp": 7455495067100192589,
+    "worlds/mm8/textures/t14a07.bmp": 3726589748259006437,
+    "worlds/mm8/textures/t14a04a.bmp": 12964698438601443759,
+    "worlds/mm8/textures/t14a01.bmp": 561529344125939990,
+    "worlds/mm8/textures/t14abcd11.bmp": 15859968984967716179,
+    "worlds/mm8/textures/t14abcd10.bmp": 10940787186220105888,
+    "worlds/mm8/textures/t06a06.bmp": 2827103942044745666,
+    "worlds/mm8/textures/t06a07.bmp": 3043615339641921566,
+    "worlds/mm8/textures/t06c04.bmp": 1684837202555358341,
+    "worlds/mm8/textures/T1books1.bmp": 3555238385265458824,
+    "worlds/mm8/textures/T1beds.bmp": 15235591584000755177,
+    "worlds/mm8/textures/t06b05.bmp": 8330800679441024231,
+    "worlds/mm8/textures/t06a12.bmp": 13785194211283778945,
+    "worlds/mm8/textures/t06c03.bmp": 15946185168612523330,
+    "worlds/mm8/textures/t06d03.bmp": 13965234157640615807,
+    "worlds/mm8/textures/T1butts.bmp": 77055099120211475,
+    "worlds/mm8/textures/t06b08.bmp": 1408391731418275288,
+    "worlds/mm8/textures/t06b09.bmp": 17258499471353699023,
+    "worlds/mm8/textures/t06e04.bmp": 2655619582524530145,
+    "worlds/mm8/textures/t06b02.bmp": 10162465185928814069,
+    "worlds/mm8/textures/t06b11.bmp": 10807006542327962035,
+    "worlds/mm8/textures/TRIM1_16.bmp": 16254202303040506764,
+    "worlds/mm8/textures/t14abcd02.bmp": 4123133420377983070,
+    "worlds/mm8/textures/t14c07.bmp": 568713331612319707,
+    "worlds/mm8/textures/t14c04a.bmp": 18263636866087642237,
+    "worlds/mm8/textures/t14c03.bmp": 865881841621202809,
+    "worlds/mm8/textures/t14c06.bmp": 6338295886483197021,
+    "worlds/mm8/textures/Trim9_32a.bmp": 941420135971092790,
+    "worlds/mm8/textures/t14b04a.bmp": 13926381585352456675,
+    "worlds/mm8/textures/t14b12c.bmp": 18012449838494693805,
+    "worlds/mm8/textures/t14c01.bmp": 13504688222829125030,
+    "worlds/mm8/textures/t14c04b.bmp": 9248169710287531230,
+    "worlds/mm8/textures/t14c01b.bmp": 13849115232315716167,
+    "worlds/mm8/textures/t14c12c.bmp": 3839622617056758421,
+    "worlds/mm8/textures/t14a04c.bmp": 18277049083933993463,
+    "worlds/mm8/textures/sgTRAIN.bmp": 11733076486245773190,
+    "worlds/mm8/textures/t14c12a.bmp": 9509932919828113551,
+    "worlds/mm8/textures/sgTvrn.bmp": 2367504560258870411,
+    "worlds/mm8/textures/t14b04c.bmp": 2907469055212842155,
+    "worlds/mm8/textures/sgALCH.bmp": 1869976425910015177,
+    "worlds/mm8/textures/t14d07.bmp": 10549310975525489807,
+    "worlds/mm8/textures/t14d06.bmp": 13962509952893766687,
+    "worlds/mm8/textures/t14d03.bmp": 14027018900381178980,
+    "worlds/mm8/textures/t14d04c.bmp": 674785004987493878,
+    "worlds/mm8/textures/t14d04b.bmp": 8119216356882141605,
+    "worlds/mm8/textures/sgWeap.bmp": 7906761393093173466,
+    "worlds/mm8/textures/trimD.bmp": 11332225071706992478,
+    "worlds/mm8/textures/sgSPELL.bmp": 6961167237129394079,
+    "worlds/mm8/textures/t14d04a.bmp": 2990155693559319206,
+    "worlds/mm8/textures/t14d12ba.bmp": 12376801076680677610,
+    "worlds/mm8/textures/sgMAGIC.bmp": 5920605143180367054,
+    "worlds/mm8/textures/t14a04b.bmp": 16144584549874305337,
+    "worlds/mm8/textures/t14d05.bmp": 2978207486379310078,
+    "worlds/mm8/textures/t14c04c.bmp": 7893762087853630328,
+    "worlds/mm8/textures/T01A01A.bmp": 10911596947805351812,
+    "worlds/mm8/textures/T03A05C.bmp": 14446296379324766025,
+    "worlds/mm8/textures/T1beds1.bmp": 4862808756362302462,
+    "worlds/mm8/textures/t14c12ba.bmp": 16737245730896202356,
+    "worlds/mm8/textures/GcryOut2.bmp": 15514009255278398805,
+    "worlds/mm8/textures/GcryOut4.bmp": 809764569598230250,
+    "worlds/mm8/textures/GcryOut1.bmp": 11711651288836615829,
+    "worlds/mm8/textures/GcryOut3.bmp": 11479690519613963175,
+    "worlds/mm8/textures/GcryOWal.bmp": 9269282275228962052,
+    "worlds/mm8/textures/Gcrydoor.bmp": 1276401440835541438,
+    "worlds/mm8/textures/sgArm.bmp": 14721883103253647301,
+    "worlds/mm8/textures/sgBANK.bmp": 9967909844878540959,
+    "worlds/mm8/textures/SGstabl.bmp": 9008134227238115980,
+    "worlds/mm8/textures/SGinn.bmp": 3832740183414157000,
+    "worlds/mm8/textures/Gcst2-bs.bmp": 17398962636219718464,
+    "worlds/mm8/textures/GStn1BOT.bmp": 4370616654892703586,
+    "worlds/mm8/textures/GStn1CL.bmp": 379092070363832091,
+    "worlds/mm8/textures/GSton1WL.bmp": 496806795324933895,
+    "worlds/mm8/textures/t65b02.bmp": 4810422684020626748,
+    "worlds/mm8/textures/HHR1P.bmp": 14304655928114777116,
+    "worlds/mm8/textures/btrima2.bmp": 4364688298724848228,
+    "worlds/mm8/textures/btrima1.bmp": 13561454539873400366,
+    "worlds/mm8/textures/T05a10.bmp": 5881057302297552283,
+    "worlds/mm8/textures/bwoodb1.bmp": 4846463888969718586,
+    "worlds/mm8/textures/bwooda1.bmp": 5169377427050471715,
+    "worlds/mm8/textures/cr_W128b.bmp": 3466598728100751150,
+    "worlds/mm8/textures/cr_W128a.bmp": 12845749568362492680,
+    "worlds/mm8/textures/gn_mtl03.bmp": 3982046634255595371,
+    "worlds/mm8/textures/gn_mtl02.bmp": 9069856378677028664,
+    "worlds/mm8/textures/gn_mtl01.bmp": 7520375011583435315,
+    "worlds/mm8/textures/GStnLock.bmp": 2065775079906785748,
+    "worlds/mm8/textures/btrimb1.bmp": 1456706695863503550,
+    "worlds/mm8/textures/T05a11.bmp": 6601798976427817171,
+    "worlds/mm8/textures/t66a12d.bmp": 1304369831916699417,
+    "worlds/mm8/textures/bwoodb4.bmp": 17102593148085744221,
+    "worlds/mm8/textures/btrimb2.bmp": 9406962462611245000,
+    "worlds/mm8/textures/bwoodb3.bmp": 4032851665362937550,
+    "worlds/mm8/textures/bdoorb.bmp": 4018015357220969441,
+    "worlds/mm8/textures/bwooda2.bmp": 16309893490410988911,
+    "worlds/mm8/textures/arc8win.bmp": 3566683937345876451,
+    "worlds/mm8/textures/arc8door.bmp": 7285984612974192278,
+    "worlds/mm8/textures/arc8roof.bmp": 10295656981060137798,
+    "worlds/mm8/textures/arc8sign.bmp": 12892198265521245252,
+    "engine/data_tables/terrain_tile_data.txt": 4205129882213329058,
+    "worlds/mm8/textures/Grastyl.bmp": 8409697527396211792,
+    "worlds/mm8/textures/GrdrtE.bmp": 18340343366498725740,
+    "worlds/mm8/textures/RkW.bmp": 11760773798212212679,
+    "worlds/mm8/textures/RkTyl.bmp": 13166203101629508998,
+    "worlds/mm8/textures/RkE.bmp": 8787846946799289211,
+    "worlds/mm8/textures/GrdrtW.bmp": 13076179564512024092,
+    "worlds/mm8/textures/wtrdrSW.bmp": 12168045588875310055,
+    "worlds/mm8/textures/wtrdrXSW.bmp": 303640788192693245,
+    "worlds/mm8/textures/wtrdrXSE.bmp": 6224107596771360446,
+    "worlds/mm8/textures/wtrdrSE.bmp": 3414381417610437026,
+    "worlds/mm8/textures/DRSRNCAP.bmp": 6150046034513626723,
+    "worlds/mm8/textures/Grastyl2.bmp": 16154272352136368510,
+    "worlds/mm8/textures/GrdrtXSE.bmp": 10369257021384465579,
+    "worlds/mm8/textures/GrdrtSE.bmp": 15099025844395940561,
+    "worlds/mm8/textures/GrdrtNE.bmp": 6824637733173993647,
+    "worlds/mm8/textures/wtrdrW.bmp": 7482783389577982433,
+    "worlds/mm8/textures/wtrdrE.bmp": 3151382370597931735,
+    "worlds/mm8/textures/GrdrtNW.bmp": 13950205189625663350,
+    "worlds/mm8/textures/GrdrtXNW.bmp": 1493312833295312914,
+    "worlds/mm8/textures/DRSRNS.bmp": 5795536777421090264,
+    "worlds/mm8/textures/RkNW.bmp": 7242375783064523558,
+    "worlds/mm8/textures/RkXNW.bmp": 2656638258965698230,
+    "worlds/mm8/textures/RkXSE.bmp": 6929916305538776611,
+    "worlds/mm8/textures/RkSE.bmp": 780041007301680379,
+    "worlds/mm8/textures/wtrdrNW.bmp": 16917839085374092256,
+    "worlds/mm8/textures/wtrdrXNW.bmp": 4984491769801703380,
+    "worlds/mm8/textures/GrdrtSW.bmp": 6240654365465437229,
+    "worlds/mm8/textures/GrdrtXSW.bmp": 4226611441144657307,
+    "worlds/mm8/textures/GrdrtS.bmp": 9646479502444785836,
+    "worlds/mm8/textures/RkSW.bmp": 15910299823043824852,
+    "worlds/mm8/textures/RkXSW.bmp": 17780938313664831374,
+    "worlds/mm8/textures/RkXNE.bmp": 11503740841958508871,
+    "worlds/mm8/textures/RkNE.bmp": 7948059684435997185,
+    "worlds/mm8/textures/RkN.bmp": 17806366108871799322,
+    "worlds/mm8/textures/GrdrtXNE.bmp": 15725299713214822467,
+    "worlds/mm8/textures/RkTylx.bmp": 678147485707086503,
+    "worlds/mm8/textures/wtrdrN.bmp": 181428841747445013,
+    "worlds/mm8/textures/wtrdrNE.bmp": 15777413747502849423,
+    "worlds/mm8/textures/wtrdrXNE.bmp": 2504901332652116716,
+    "worlds/mm8/textures/DRSRNW1.bmp": 13340635430607170478,
+    "worlds/mm8/textures/DRSRNW2.bmp": 5465873882155546433,
+    "worlds/mm8/textures/RkS.bmp": 2540825070678222867,
+    "worlds/mm8/textures/GrdrtN.bmp": 7878865159261394870,
+    "worlds/mm8/textures/wtrdrS.bmp": 10979949171969615519,
+    "worlds/mm8/textures/DRSREW.bmp": 13807777006277913153,
+    "worlds/mm8/textures/DRSRNE1.bmp": 5071694519322954085,
+    "worlds/mm8/textures/DRSRNE2.bmp": 7911398322489202296,
+    "worlds/mm8/textures/DRSRN_E.bmp": 15367969967410748062,
+    "worlds/mm8/textures/DRSRN_W.bmp": 4335076847260637487,
+    "worlds/mm8/textures/DRSRS_W.bmp": 13145637318282583395,
+    "worlds/mm8/textures/DRSREW_S.bmp": 12120512316697715097,
+    "worlds/mm8/textures/DIRT2.bmp": 15392105922597640652,
+    "worlds/mm8/textures/DRSRSCAP.bmp": 17845517117821424093,
+    "worlds/mm8/textures/DRSRECAP.bmp": 13764082983360471780,
+    "worlds/mm8/textures/DRSRWCAP.bmp": 3430334584207543661,
+    "worlds/mm8/textures/DIRT1.bmp": 16032825175168944504,
+    "worlds/mm8/textures/DRSRS_E.bmp": 8875848933288354746,
+    "worlds/mm8/textures/DRSRNS_E.bmp": 2621023233938624726,
+    "worlds/mm8/textures/DRSREW_N.bmp": 2511445227000397966,
+    "worlds/mm8/textures/DRSRNS_W.bmp": 8916554523743170880
+  },
+  "probe_count": 83583,
+  "atlas_pages": 8,
+  "atlas_bytes": 27394048,
+  "terrain_triangles_on_floors": [
+    [
+      24,
+      32,
+      0
+    ],
+    [
+      92,
+      84,
+      1
+    ],
+    [
+      94,
+      81,
+      0
+    ]
+  ],
+  "land_shade": {
+    "threshold": 0.01,
+    "reach": 8192,
+    "groups": [
+      {
+        "cogs": [
+          10
+        ],
+        "faces": 276,
+        "rect": [
+          616,
+          704,
+          73,
+          61
+        ]
+      },
+      {
+        "cogs": [
+          30
+        ],
+        "faces": 240,
+        "rect": [
+          715,
+          620,
+          80,
+          87
+        ]
+      }
+    ],
+    "states": [
+      {
+        "groups": [
+          0
+        ],
+        "rect": [
+          616,
+          704,
+          73,
+          61
+        ],
+        "probes": 842
+      },
+      {
+        "groups": [
+          1
+        ],
+        "rect": [
+          715,
+          620,
+          80,
+          87
+        ],
+        "probes": 1935
+      }
+    ],
+    "bytes": 214279
+  },
+  "floors_on_terrain": {
+    "checked": 8,
+    "over_5_percent_black": []
+  },
+  "model_sun_direction": [
+    0.5,
+    -0.5,
+    0.7071067690849304
+  ],
+  "model_direct_response": 0.8276057040778558,
+  "model_visibility_range": [
+    0.0,
+    1.0
+  ],
+  "retained_surface_and_sprite_lighting": false,
+  "direct_sun_pages": 4,
+  "direct_sun_compressed_bytes": 3049639,
+  "output_bytes": 23898901,
+  "output_sha256": "b6a62ab3988c0f1c4ce342f9ec9f7b69203cf04ad3937a9d5819ca22b64f2c80"
+}

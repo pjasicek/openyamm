@@ -200,6 +200,17 @@ struct OutdoorDestructible
     std::string destructionSound;
     uint32_t deathTargetSourceObjectIndex = 0;
     std::string deathMessage;
+    // The indoor contract's additions (Kore W-9, devdocs/INDOOR_DESTRUCTIBLES.md "Outdoor maps"): the effect spawned at
+    // its centre when it breaks (an effect library id; empty: none), the map events run at the next world update after
+    // it breaks (once) and after each hit that damages it (0: none), its right-click inspect title and line (empty
+    // title: none), and `thin` for the outdoor bake (a pane or a panel: no baked shadow).
+    std::string effect;
+    float effectScale = 1.0f;
+    uint16_t destroyedEvent = 0;
+    uint16_t damagedEvent = 0;
+    std::string title;
+    std::string description;
+    bool thin = false;
 };
 
 struct OutdoorDestructibleReceiver
@@ -218,6 +229,8 @@ enum class OutdoorTriggerAction
     Damage,
     Destroy,
     Remove,
+    // Runs the map event `eventId` (Kore W-9); no target.
+    Event,
 };
 
 struct OutdoorTriggerOutput
@@ -225,6 +238,7 @@ struct OutdoorTriggerOutput
     uint32_t targetSourceObjectIndex = 0;
     OutdoorTriggerAction action = OutdoorTriggerAction::Destroy;
     int damage = 1;
+    uint16_t eventId = 0;
 };
 
 struct OutdoorTriggerVolume

@@ -315,9 +315,9 @@ returns 0) and old Learning points were refunded once (S:1537-1560). Its mastery
 | Heal base | `(1 + 0.01s²) · 1.015^s` | SP:2063-2067 |
 | Mana (damage, heal) | `(1 + 0.125s) · 1.04^s · (1 − 0.125m_a)` | SP:2268, 2362 |
 | Mana (CC) | `(1 + 0.2s) · 1.03^s · (1 − 0.125m_a)` | SP:2185 |
-| Cast time (damage, heal) | `1.015^s` | ST:227 |
-| Cast time (CC) | `1.015^(s − schoolSkill)` | ST:211-217 |
-| CC duration | `1.015^s` (not Dragon Fear) | SP:1409-1412 |
+| Cast time (damage, heal) | `1.015^s`; OpenYAMM: none, output and mana × `1 / 1.016^s` (DEVIATIONS 216) | ST:227 |
+| Cast time (CC) | `1.015^(s − schoolSkill)`; OpenYAMM: never above 1 (DEVIATIONS 216) | ST:211-217 |
+| CC duration | `1.015^s` (not Dragon Fear); OpenYAMM: `1.015^min(s, schoolSkill)` (DEVIATIONS 216) | SP:1409-1412 |
 | Weapon enchant and Fire Aura damage added to spells | `1.015^s` | SP:2028 |
 
 Touches: the 37 damage spells, the 6 healing spells and the 13 CC spells of §1.1. Not touched: auras, utility,

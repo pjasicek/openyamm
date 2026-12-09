@@ -1015,10 +1015,123 @@ std::string hexOf(const std::vector<uint8_t> &bytes)
     return text;
 }
 
+// The scene's `destructibles` and `trigger_volumes` (Kore W-9) of the sketch's breakable structures and boxes: each
+// destructible bound to the models named after its structure (the first its bmodel_index). A map without them gets an
+// empty map node, and its scene stays as before.
+YAML::Node outdoorBreakableNodes(const OutdoorThings &things, const std::vector<Game::OutdoorBModel> &models,
+    size_t drawnModelCount, std::vector<ProjectIssue> &issues)
+{
+    YAML::Node nodes(YAML::NodeType::Map);
+
+    for (const OutdoorDestructiblePlan &plan : things.destructibles)
+    {
+        std::vector<size_t> bound;
+
+        for (size_t model = 0; model < drawnModelCount && model < models.size(); ++model)
+        {
+            if (models[model].name == plan.id)
+            {
+                bound.push_back(model);
+            }
+        }
+
+        if (bound.empty())
+        {
+            issues.push_back({"sketch.yml", plan.path, plan.id + " built no model of its own, so nothing breaks",
+                "structure"});
+            continue;
+        }
+
+        YAML::Node node(YAML::NodeType::Map);
+        node["source_object_index"] = plan.number;
+        node["runtime_object_id"] = 0;
+        node["source_name"] = textNode(plan.id);
+        YAML::Node binding(YAML::NodeType::Map);
+        binding["target_kind"] = "odm_bmodel";
+        binding["bmodel_index"] = static_cast<int>(bound.front());
+        binding["bmodel_name"] = textNode(models[bound.front()].name);
+
+        if (bound.size() > 1)
+        {
+            YAML::Node auxiliary(YAML::NodeType::Sequence);
+            auxiliary.SetStyle(YAML::EmitterStyle::Flow);
+
+            for (size_t index = 1; index < bound.size(); ++index)
+            {
+                auxiliary.push_back(static_cast<int>(bound[index]));
+            }
+
+            binding["auxiliary_bmodel_indices"] = auxiliary;
+        }
+
+        node["binding"] = binding;
+        node["initial_hp"] = plan.hp;
+        node["initially_damage_enabled"] = plan.damage;
+        node["trigger_destroy_only"] = plan.triggerOnly;
+        node["destruction_sound"] = textNode(plan.sound);
+        node["effect"] = textNode("openyamm:fx/destructible/" + plan.material);
+        node["effect_scale"] = plan.effectScale;
+
+        if (plan.destroyedEvent != 0)
+        {
+            node["destroyed_event"] = static_cast<int>(plan.destroyedEvent);
+        }
+
+        if (plan.damagedEvent != 0)
+        {
+            node["damaged_event"] = static_cast<int>(plan.damagedEvent);
+        }
+
+        if (!plan.title.empty())
+        {
+            node["title"] = textNode(plan.title);
+        }
+
+        if (!plan.description.empty())
+        {
+            node["description"] = textNode(plan.description);
+        }
+
+        if (plan.thin)
+        {
+            node["thin"] = true;
+        }
+
+        nodes["destructibles"].push_back(node);
+    }
+
+    for (size_t index = 0; index < things.triggerVolumes.size(); ++index)
+    {
+        const OutdoorTriggerVolumePlan &volume = things.triggerVolumes[index];
+        YAML::Node node(YAML::NodeType::Map);
+        // The game keeps whether the party was inside by this number: unique within the list.
+        node["source_object_index"] = static_cast<int>(index + 1);
+        node["source_name"] = textNode(volume.id);
+        const char *const pAxes[3] = {"x", "y", "z"};
+
+        for (size_t axis = 0; axis < 3; ++axis)
+        {
+            node["position"][pAxes[axis]] = volume.centre[axis];
+            node["half_extents"][pAxes[axis]] = volume.halfExtents[axis];
+        }
+
+        node["start_on"] = volume.on;
+        YAML::Node output(YAML::NodeType::Map);
+        output.SetStyle(YAML::EmitterStyle::Flow);
+        output["action"] = "event";
+        output["event"] = static_cast<int>(volume.event);
+        node["outputs"].push_back(output);
+        nodes["trigger_volumes"].push_back(node);
+    }
+
+    return nodes;
+}
+
 std::string writeSceneText(
     const LoweredOutdoorMap &lowered,
     const std::vector<DoorFace> &doors,
     const std::vector<std::pair<size_t, size_t>> &translucentFaces,
+    const YAML::Node &breakables,
     const OutdoorPlaces &places,
     const OutdoorThings &things,
     const std::vector<ArrivalPoint> &arrivals,
@@ -1282,6 +1395,15 @@ std::string writeSceneText(
         scene["bmodel_faces"]["translucent_faces"] = translucent;
     }
 
+    // Kore W-9: what breaks and the boxes that run events (outdoorBreakableNodes).
+    for (const char *pKey : {"destructibles", "trigger_volumes"})
+    {
+        if (const YAML::Node list = childOf(breakables, pKey); list.IsDefined())
+        {
+            scene[pKey] = list;
+        }
+    }
+
     YAML::Node start(YAML::NodeType::Map);
     start["entity_index"] = 0;
     start["name"] = textNode(PartyStartName);
@@ -1400,34 +1522,7 @@ std::string writeSceneText(
 
     for (const OutdoorActorPlan &actor : things.actors)
     {
-        YAML::Node node(YAML::NodeType::Map);
-        node["actor_index"] = static_cast<int>(actors.size());
-        node["name"] = textNode("");
-        node["npc_id"] = actor.npc;
-        // The game's Aggressor bit: hostile whatever the monster table says of its kind.
-        node["attributes"] = (actor.hostile ? ActorAggressor : 0) | (actor.hidden ? ActorInvisible : 0);
-        node["hp"] = actor.hitPoints;
-        node["hostility_type"] = 0;
-        node["monster_info_id"] = actor.monsterId;
-        node["monster_id"] = actor.monsterId;
-        node["radius"] = actor.radius;
-        node["height"] = actor.height;
-        node["move_speed"] = actor.moveSpeed;
-        node["position"]["x"] = actor.x;
-        node["position"]["y"] = actor.y;
-        node["position"]["z"] = actor.z;
-        node["sprite_ids"] = zeros(4);
-        node["sector_id"] = 0;
-        node["current_action_animation"] = 0;
-        node["carried_item_id"] = actor.carriedItem;
-        node["group"] = actor.group;
-        node["ally"] = 0;
-        node["unique_name_index"] = 0;
-        if (actor.leash > 0)
-        {
-            node["leash_radius"] = actor.leash;
-        }
-        actors.push_back(node);
+        actors.push_back(outdoorSceneActorNode(actor, static_cast<int>(actors.size())));
     }
 
     state["actors"] = actors;
@@ -2695,6 +2790,58 @@ std::vector<std::string> outdoorRoadOffWarnings(const Project &project, const Lo
     return warnings;
 }
 
+YAML::Node outdoorSceneActorNode(const OutdoorActorPlan &actor, int actorIndex)
+{
+    YAML::Node node(YAML::NodeType::Map);
+    node["actor_index"] = actorIndex;
+    node["name"] = textNode("");
+    node["npc_id"] = actor.npc;
+    // The game's Aggressor bit: hostile whatever the monster table says of its kind.
+    node["attributes"] = (actor.hostile ? ActorAggressor : 0) | (actor.hidden ? ActorInvisible : 0);
+    node["hp"] = actor.hitPoints;
+    node["hostility_type"] = 0;
+    node["monster_info_id"] = actor.monsterId;
+    node["monster_id"] = actor.monsterId;
+    node["radius"] = actor.radius;
+    node["height"] = actor.height;
+    node["move_speed"] = actor.moveSpeed;
+    node["position"]["x"] = actor.x;
+    node["position"]["y"] = actor.y;
+    node["position"]["z"] = actor.z;
+    node["sprite_ids"] = zeros(4);
+    node["sector_id"] = 0;
+    node["current_action_animation"] = 0;
+    node["carried_item_id"] = actor.carriedItem;
+    node["group"] = actor.group;
+    node["ally"] = 0;
+    node["unique_name_index"] = 0;
+    if (actor.leash > 0)
+    {
+        node["leash_radius"] = actor.leash;
+    }
+    if (actor.dormant)
+    {
+        node["dormant"] = true;
+    }
+    if (!actor.patrol.empty())
+    {
+        YAML::Node patrol(YAML::NodeType::Sequence);
+
+        for (const std::array<int, 3> &waypoint : actor.patrol)
+        {
+            YAML::Node point(YAML::NodeType::Sequence);
+            point.SetStyle(YAML::EmitterStyle::Flow);
+            point.push_back(waypoint[0]);
+            point.push_back(waypoint[1]);
+            point.push_back(waypoint[2]);
+            patrol.push_back(point);
+        }
+
+        node["patrol"] = patrol;
+    }
+    return node;
+}
+
 bool buildOutdoorProject(const Project &project, const BuildOptions &options, BuildResult &result)
 {
     const OutdoorGridScope gridScope(project);
@@ -3351,6 +3498,13 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
         }
     }
 
+    const YAML::Node breakables = outdoorBreakableNodes(things, models, drawnModelCount, result.issues);
+
+    if (hasErrors(result.issues))
+    {
+        return false;
+    }
+
     std::sort(events.begin(), events.end(), [](const OutdoorEventPlan &left, const OutdoorEventPlan &right)
     {
         return left.number < right.number;
@@ -3408,7 +3562,8 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
         return true;
     }
 
-    const std::string sceneText = writeSceneText(lowered, doors, translucentFaces, places, things, arrivals,
+    const std::string sceneText = writeSceneText(lowered, doors, translucentFaces, breakables, places, things,
+        arrivals,
         project.has("atmosphere.yml") ? project.document("atmosphere.yml") : YAML::Node(YAML::NodeType::Undefined),
         childOf(project.document("project.yml"), "rules"), sceneNode);
     const std::optional<Game::OutdoorSceneData> scene =

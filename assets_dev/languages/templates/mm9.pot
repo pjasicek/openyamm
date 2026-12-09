@@ -30873,10 +30873,6 @@ msgstr ""
 msgid "Prisoner arrives"
 msgstr ""
 
-#: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:817
-msgid "Chadwick"
-msgstr ""
-
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:420 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:819
 msgid "Chadwick Boorsley"
 msgstr ""
@@ -32207,10 +32203,6 @@ msgstr ""
 
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:360
 msgid "Defense"
-msgstr ""
-
-#: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:361
-msgid "Intelligence"
 msgstr ""
 
 #: assets_dev/worlds/mm9/events/maps/tasaracademy.lua:362

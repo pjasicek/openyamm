@@ -1,0 +1,39 @@
+# Power Draw (140, ArcaneSpellRules.h): 10 + 1-6 per skill point. Its first hit on a Master Necromancer
+# (a spellcaster) returns half the damage as spell points to the caster, who just paid for it, and marks the
+# necromancer drained; a second cast on it returns nothing, nor does one on a Mercenary Captain (no spells).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_power_draw.yml --scenario-no-color
+id: arcane.standard_power_draw
+title: "Arcane Standard: Power Draw refunds spell points once per spellcasting monster"
+world: mm6
+mode: faithful
+tags: [arcane, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 4, mastery: 1}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # A Master Necromancer (last-1) and a Mercenary Captain (last).
+  - spawn_actor: {monster_id: 57, x: -9228, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -10919, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 140, skill: 10, mastery: 3, actor_index: last-1}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: power_drawn, effect_min: 1.0, effect_max: 1.0}}
+  # Something of the 15 paid comes back (the hit's resistance decides how much).
+  - assert: {member_points: {member_index: 0, spell_points_min: 94}}
+  - cast_spell: {member_index: 0, spell_id: 140, skill: 10, mastery: 3, actor_index: last-1}
+  - assert: {member_points: {member_index: 0, spell_points_max: 93}}
+  - cast_spell: {member_index: 0, spell_id: 140, skill: 10, mastery: 3, actor_index: last}
+  - assert: {turn_based: {actor_index: last, actor_effect: power_drawn, effect_max: 0.0}}
+  - assert: {member_points: {member_index: 0, spell_points_max: 93}}

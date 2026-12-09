@@ -701,7 +701,7 @@ bool GameplayUiRuntime::ensureTownPortalDestinationsLoaded(
     {
         GameplayTownPortalContinent page = {};
         page.groupName = WebOfWorldsTownPortalGroupName;
-        page.label = "Web of Worlds";
+        page.label = Engine::trNoop("Web of Worlds");
         page.webOfWorlds = true;
 
         if (!homeFound && web.findPlanetByWorld(pCurrentMap->worldId) != nullptr)
@@ -863,6 +863,22 @@ const WebOfWorldsTable *GameplayUiRuntime::webOfWorldsTable() const
                                                                         : nullptr;
 }
 
+bool GameplayUiRuntime::webOfWorldsPlanetOffered(const WebOfWorldsPlanet &planet) const
+{
+    return m_pDataRepository != nullptr && m_pDataRepository->isBound()
+        && m_pDataRepository->rulesetSupportsWorld(planet.worldId);
+}
+
+const std::string &GameplayUiRuntime::webOfWorldsLastPlanetKey() const
+{
+    return m_webOfWorldsLastPlanetKey;
+}
+
+void GameplayUiRuntime::setWebOfWorldsLastPlanetKey(const std::string &key)
+{
+    m_webOfWorldsLastPlanetKey = key;
+}
+
 bool GameplayUiRuntime::loadHudTexture(const std::string &textureName)
 {
     if (!canUseBgfxResources())
@@ -1020,6 +1036,15 @@ void GameplayUiRuntime::clearHudLayoutRuntimeHeightOverrides()
     m_hudLayoutResolutionCache.clear();
 }
 
+void GameplayUiRuntime::setHudScaleFactors(const HudScaleFactors &factors)
+{
+    if (factors != m_hudScaleFactors)
+    {
+        m_hudScaleFactors = factors;
+        m_hudLayoutResolutionCache.clear();
+    }
+}
+
 void GameplayUiRuntime::setHudLayoutRuntimeWidthOverride(const std::string &layoutId, float width)
 {
     m_hudLayoutRuntimeWidthOverrides[toLowerCopy(layoutId)] = width;
@@ -1092,6 +1117,7 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayUiRuntime::resolveHudLay
             m_layoutManager,
             m_hudLayoutRuntimeWidthOverrides,
             m_hudLayoutRuntimeHeightOverrides,
+            m_hudScaleFactors,
             layoutId,
             screenWidth,
             screenHeight,
@@ -2348,12 +2374,27 @@ void GameplayUiRuntime::submitHudTexturedEllipse(
 void GameplayUiRuntime::submitHudTexturedEllipses(bgfx::TextureHandle textureHandle,
     std::span<const GameplayUiViewportRect> rects, float u0, float v0, float u1, float v1) const
 {
+    submitHudEllipseFans(textureHandle, rects, u0, v0, u1, v1, 0, 0, 1, 1);
+}
+
+void GameplayUiRuntime::submitHudTexturedEllipseCropped(bgfx::TextureHandle textureHandle,
+    const GameplayUiViewportRect &rect, float u0, float v0, float u1, float v1, float cropU0, float cropV0,
+    float cropU1, float cropV1) const
+{
+    submitHudEllipseFans(textureHandle, std::span(&rect, 1), u0, v0, u1, v1, cropU0, cropV0, cropU1, cropV1);
+}
+
+void GameplayUiRuntime::submitHudEllipseFans(bgfx::TextureHandle textureHandle,
+    std::span<const GameplayUiViewportRect> rects, float u0, float v0, float u1, float v1, float cropU0,
+    float cropV0, float cropU1, float cropV1) const
+{
     if (!hasHudRenderResources() || !bgfx::isValid(textureHandle) || rects.empty())
     {
         return;
     }
-    // The ellipse is clipped to the part whose UVs lie inside the image, so a view that reaches past the image's
-    // edge (the minimap centred on a party near the map border) draws nothing there instead of smeared edge texels.
+    // The ellipse is clipped to the part whose UVs lie inside the crop (the whole image unless asked), so a view that
+    // reaches past the image's edge (the minimap centred on a party near the map border) draws nothing there instead
+    // of smeared edge texels.
     struct EllipsePoint
     {
         float x;
@@ -2403,10 +2444,10 @@ void GameplayUiRuntime::submitHudTexturedEllipses(bgfx::TextureHandle textureHan
         points = clipped;
         pointCount = clippedCount;
     };
-    if (std::min(u0, u1) < 0) clipAgainst([](const EllipsePoint &p) { return p.u; });
-    if (std::max(u0, u1) > 1) clipAgainst([](const EllipsePoint &p) { return 1.0f - p.u; });
-    if (std::min(v0, v1) < 0) clipAgainst([](const EllipsePoint &p) { return p.v; });
-    if (std::max(v0, v1) > 1) clipAgainst([](const EllipsePoint &p) { return 1.0f - p.v; });
+    if (std::min(u0, u1) < cropU0) clipAgainst([cropU0](const EllipsePoint &p) { return p.u - cropU0; });
+    if (std::max(u0, u1) > cropU1) clipAgainst([cropU1](const EllipsePoint &p) { return cropU1 - p.u; });
+    if (std::min(v0, v1) < cropV0) clipAgainst([cropV0](const EllipsePoint &p) { return p.v - cropV0; });
+    if (std::max(v0, v1) > cropV1) clipAgainst([cropV1](const EllipsePoint &p) { return cropV1 - p.v; });
     if (pointCount < 3)
     {
         return;

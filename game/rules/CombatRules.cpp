@@ -73,6 +73,16 @@ CombatRules::CombatRules()
                       hit.hourOfPowerResistanceBonus,
                       *hit.pRng);
         });
+    // Arcane Mark: a party spell deals the mark's percent more after the resistance.
+    m_damageToMonster.add(
+        "arcane-mark",
+        [](MonsterDamageHit &hit)
+        {
+            if (hit.spellDamageTakenPercent > 0 && hit.missileSpellId != 0 && hit.amount > 0)
+            {
+                hit.amount = int(std::lround(double(hit.amount) * (1.0 + hit.spellDamageTakenPercent / 100.0)));
+            }
+        });
 
     // A character with half missile damage (a Shield effect) takes half of a physical missile.
     m_damageToCharacter.add(
@@ -472,6 +482,24 @@ int resolveDamageToMonster(
         hit.pParty = missileSource.pParty;
         hit.attackerMemberIndex = missileSource.attackerMemberIndex;
         hit.targetEdgeDistance = missileSource.targetEdgeDistance;
+        hit.spellDamageTakenPercent = missileSource.spellId != 0 ? missileSource.arcane.spellDamageTakenPercent : 0;
+    }
+
+    // Spell Reaver: the nine magic resistances count half, whoever's hit it is (Arcane's average of them too).
+    if (missileSource.arcane.magicResistancesHalved)
+    {
+        if (type != CombatDamageType::Physical && type != CombatDamageType::Energy
+            && type != CombatDamageType::Irresistible)
+        {
+            resistance = ArcaneSpell::reavedResistance(resistance);
+        }
+
+        for (int *pResistance : {&hit.resistances.fire, &hit.resistances.air, &hit.resistances.water,
+                 &hit.resistances.earth, &hit.resistances.spirit, &hit.resistances.mind, &hit.resistances.body,
+                 &hit.resistances.light, &hit.resistances.dark})
+        {
+            *pResistance = ArcaneSpell::reavedResistance(*pResistance);
+        }
     }
 
     hit.amount = damage + missileSource.addedElementalDamage;

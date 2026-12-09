@@ -1,0 +1,71 @@
+# Arcane phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md): Antagarich's Arcane teachers. Rowena Starwright lives in
+# Harmondale (house 1105, door event 255 of 7out02) and teaches Expert Arcane Magic; her hint names the Master. The
+# Grand Master, Alaric Thornquill, stands in the entrance hall of the School of Sorcery in Bracada (7d14,
+# overlay 7d14_arcane.scene.yml, actor 4). An Archmage with rank 10 learns Expert from Rowena and Grand Master from
+# Alaric after the Master rank is set by console. The Master Guild of the Arcane (house 1611) then opens with its stock.
+#   build/game/openyamm --headless-run-scenario tests/scenarios/arcane/mm7_arcane_teachers.yml --scenario-no-color
+id: arcane.mm7_arcane_teachers
+title: "Arcane teachers, Antagarich: Expert in Harmondale, Grand Master in 7d14"
+world: mm7
+mode: faithful
+tags: [arcane, teachers, houses]
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+      party:
+        gold: 20000
+        food: 10
+        members:
+          - name: Odo
+            class: ArchMage
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 10, mastery: 1}
+            spells: []
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 255}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, action_label_present: "Rowena Starwright"}}
+  - select_topic: {match_label: "Rowena Starwright"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, action_label_present: "Expert Arcane Magic"}}
+  - select_topic: {match_label: "Maelis Veilmont"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {autonote: {id: 699, present: true}}
+  - select_topic: {match_label: "Expert Arcane Magic"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {autonote: {id: 697, present: true}}
+  - select_topic: {match_label: "Become Expert in Arcane Magic for 2000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 10 Expert"}
+  - assert: {gold: 18000}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  # The Master rank comes from Maelis in Erathia (house 932); the console stands in for that trip.
+  - console: {line: "skill set ArcaneMagic 10 M", expect_contains: "Odo Arcane Magic 10 Master"}
+  - load_map: {map: 7d14.blv}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 4}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, action_label_present: "Grand Master Arcane Magic"}}
+  - select_topic: {match_label: "Grand Master Arcane Magic"}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {autonote: {id: 700, present: true}}
+  - select_topic: {match_label: "Become Grandmaster in Arcane Magic for 8000 gold"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill get ArcaneMagic", expect_contains: "Odo Arcane Magic 10 Grandmaster"}
+  - assert: {gold: 10000}
+  # The guild house (its door event belongs to the map work) opens with the spellbook stock.
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event: {source: "evt.EnterHouse(1611)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 1611, action_label_present: "Buy Spellbooks"}}
+  - select_topic: {match_label: "Buy Spellbooks"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop shop", expect_contains: "stock of Master Guild of the Arcane"}

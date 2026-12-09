@@ -22,7 +22,7 @@ namespace GameplaySoloHud
 {
 // The danger round the active member, as the party portraits' aggro diamonds tell it: blue in turn-based combat, red
 // with a hostile in melee range, yellow within the yellow alert range, else green; unlit while the member cannot act.
-// A glow round the portrait and the minimap shows it.
+// A glow round the portrait and the minimap shows it; off a solo run the party HUD's minimap glows the same.
 enum class SoloAlert
 {
     Unlit,

@@ -9,6 +9,7 @@ namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
 class GameplaySpellService;
+class Party;
 
 class GameplaySpellTargetingOverlayRenderer
 {
@@ -35,7 +36,10 @@ public:
         float cursorX,
         float cursorY);
 
+    // The ground marker of a spell waiting for its point: Meteor Shower, Starburst, Arcane Cage and Warding Rune
+    // (their reach at the caster's mastery, from the party); none for the others.
     static std::optional<AreaMarkerVisualPolicy> resolveAreaMarkerVisualPolicy(
-        const GameplayScreenState::PendingSpellTargetState &pendingSpellCast);
+        const GameplayScreenState::PendingSpellTargetState &pendingSpellCast,
+        const Party *pParty);
 };
 } // namespace OpenYAMM::Game

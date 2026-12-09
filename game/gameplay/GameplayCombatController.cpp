@@ -125,6 +125,7 @@ const char *combatDamageTypeName(CombatDamageType damageType)
         case CombatDamageType::Dark: return "dark";
         case CombatDamageType::Energy: return "energy";
         case CombatDamageType::Irresistible: return "irresistible";
+        case CombatDamageType::Arcane: return "arcane";
     }
 
     return "unknown";

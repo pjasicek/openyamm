@@ -30,6 +30,10 @@ std::optional<SpellAuraKind> auraKindFromName(const std::string &name)
     {
         return SpellAuraKind::Heal;
     }
+    if (name == "creature_hold")
+    {
+        return SpellAuraKind::CreatureHold;
+    }
     return std::nullopt;
 }
 
@@ -73,6 +77,14 @@ const std::string &SpellAuraEffectBindings::find(SpellAuraKind kind, uint32_t sp
     const size_t index = static_cast<size_t>(kind);
     const auto it = m_spells[index].find(spellId);
     return it != m_spells[index].end() ? it->second : m_defaults[index];
+}
+
+const std::string &SpellAuraEffectBindings::findOwn(SpellAuraKind kind, uint32_t spellId) const
+{
+    static const std::string none;
+    const size_t index = static_cast<size_t>(kind);
+    const auto it = m_spells[index].find(spellId);
+    return it != m_spells[index].end() ? it->second : none;
 }
 
 bool SpellAuraEffectBindings::empty() const

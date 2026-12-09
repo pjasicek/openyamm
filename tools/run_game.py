@@ -54,6 +54,9 @@ def parse_args():
     parser.add_argument('--extra-mount', type=Path,
                         help='A development folder read in front of the asset root (the game\'s --extra-mount), such as '
                              'the Map Studio\'s mount of builds')
+    parser.add_argument('--mount-world', action='append', default=[], metavar='WORLD',
+                        help='Mount a world whose world.yml says `mount: on_request` '
+                             '(the game\'s --mount-world); repeatable')
     parser.add_argument('--set', action='append', default=[], metavar='SECTION.KEY=VALUE', help='Repeatable override')
     parser.add_argument('--seconds', type=finite_number, default=15, help='Run after warmup; 0 waits until closed')
     parser.add_argument('--warmup', type=finite_number, default=3, help='Seconds after startup save is loaded')
@@ -79,7 +82,10 @@ def parse_args():
 
 
 def extra_mount_arguments(args):
-    return ['--extra-mount', str(args.extra_mount.resolve(strict=True))] if args.extra_mount else []
+    mounts = ['--extra-mount', str(args.extra_mount.resolve(strict=True))] if args.extra_mount else []
+    for world in args.mount_world:
+        mounts += ['--mount-world', world]
+    return mounts
 
 
 def write_settings(path, settings):

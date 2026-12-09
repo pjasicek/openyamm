@@ -978,3 +978,49 @@ TEST_CASE("legacy lua exporter keeps mm6 indoor light ids zero based")
     INFO(lua);
     CHECK(lua.find("evt.SetLight(0, 1)") != std::string::npos);
 }
+
+TEST_CASE("legacy lua exporter lists the journal quests each global topic hands in and the checks on the way")
+{
+    using namespace OpenYAMM::Game;
+    const std::vector<uint8_t> evtBytes = readBinaryFixture(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/worlds/mm8/_legacy/events/Global.EVT");
+    EvtProgram evtProgram;
+    REQUIRE(evtProgram.loadFromBytes(evtBytes));
+    LegacyLuaExportLookups lookups;
+    lookups.journalQuestQBits = {3, 76, 85, 113, 221};
+    const std::string lua = generateLegacyEventLuaChunk(
+        evtProgram, StrTable{}, lookups, LegacyLuaExportScope::Global, LegacyEventVersion::Mm8);
+    INFO(lua.substr(0, 2000));
+
+    // Fellmoon takes Dadeross' letter (quest 3) from a party that carries it.
+    CHECK(lua.find("    [28] = { { clears = {3, 221}, items = {741} }, },\n") != std::string::npos);
+    // Dadeross ends "Find Dadeross" (85) while he has not given his letter yet.
+    CHECK(lua.find("    [20] = { { clears = {85}, notQBits = {3} }, },\n") != std::string::npos);
+    // The minotaur promotion: the class checks after the two item checks clear quest 76 either way.
+    CHECK(lua.find("    [71] = { { clears = {76}, items = {541, 732} }, },\n") != std::string::npos);
+    // Thistle's ingredients: three item range counts.
+    CHECK(lua.find("    [181] = { { clears = {113}, itemCounts = {{200, 204, 4}, {205, 209, 2}, {210, 214, 1}} }, },\n")
+        != std::string::npos);
+    // A map's events list none.
+    CHECK(generateLegacyEventLuaChunk(evtProgram, StrTable{}, lookups, LegacyLuaExportScope::Map,
+              LegacyEventVersion::Mm8)
+              .find("questHandIns") == std::string::npos);
+
+    const std::vector<uint8_t> supportBytes = readBinaryFixture(
+        std::filesystem::path(OPENYAMM_SOURCE_DIR) / "assets_dev/engine/scripts/common/event_support.lua");
+    std::string error;
+    const std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
+        std::string(supportBytes.begin(), supportBytes.end()) + "\n" + lua, "quest-hand-in-test",
+        ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error);
+    const std::vector<ScriptedEventProgram::QuestHandIn> *pLetter = program->questHandIns(28);
+    REQUIRE(pLetter != nullptr);
+    REQUIRE(pLetter->size() == 1);
+    CHECK(pLetter->front().clearedQBits == std::vector<uint32_t>{3, 221});
+    CHECK(pLetter->front().heldItems == std::vector<uint32_t>{741});
+    CHECK_FALSE(pLetter->front().unknown);
+    const std::vector<ScriptedEventProgram::QuestHandIn> *pIngredients = program->questHandIns(181);
+    REQUIRE(pIngredients != nullptr);
+    CHECK(pIngredients->front().itemCounts.size() == 3);
+    CHECK(program->questHandIns(1) == nullptr);
+}

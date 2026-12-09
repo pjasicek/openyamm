@@ -1,0 +1,9 @@
+A magical seal of silence: a breath of air sucked sharply inward, a heavy muffled glassy thud like a great crystal lid pressed shut, a low resonant ring that is suddenly smothered into deep hush. One isolated close game sound, no music, no voice.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.5
+highpass_hz: 20

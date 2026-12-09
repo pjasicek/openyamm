@@ -263,9 +263,10 @@ public:
 
         const std::string where = std::string("flakes.") + pKey;
 
-        if (!checkKeys(node, {"color", "fall_speed", "size", "alpha", "sway", "sway_rate", "haze", "density", "embers"},
-                where)
+        if (!checkKeys(node,
+                {"color", "fall_speed", "size", "alpha", "sway", "sway_rate", "haze", "density", "embers", "clouds"}, where)
             || !readOptionalFloats(node, "color", look.color, 0.0f, 4.0f, where)
+            || !readOptionalFloat(node, "clouds", look.clouds, 0.0f, 1.0f, where)
             || !readOptionalFloat(node, "fall_speed", look.fallSpeed, -2000.0f, 2000.0f, where)
             || !readOptionalFloat(node, "density", look.density, 0.0f, 1.0f, where)
             || !readOptionalFloats(node, "size", look.size, 0.1f, 100.0f, where)
@@ -358,8 +359,8 @@ bool WeatherRules::loadFromYaml(const std::string &yamlText, std::string &errorM
                 float value = 0.0f;
 
                 if (!parser.checkKeys(node,
-                        {"rain", "snow", "ash", "ash_look", "dry_lightning", "rain_color", "lightning_color",
-                            "lightning_mix", "always", "peak", "fog", "until_qbit", "then"},
+                        {"rain", "snow", "ash", "ash_look", "snow_look", "dry_lightning", "rain_color", "lightning_color",
+                            "lightning_mix", "always", "peak", "fog", "until_qbit", "then", "hold_time"},
                         where))
                 {
                     return false;
@@ -392,6 +393,11 @@ bool WeatherRules::loadFromYaml(const std::string &yamlText, std::string &errorM
                 if (node["ash_look"])
                 {
                     chances.ashLook = node["ash_look"].as<std::string>();
+                }
+
+                if (node["snow_look"])
+                {
+                    chances.snowLook = node["snow_look"].as<std::string>();
                 }
 
                 if (node["dry_lightning"])
@@ -490,6 +496,30 @@ bool WeatherRules::loadFromYaml(const std::string &yamlText, std::string &errorM
                     }
 
                     chances.fogPercent = fog;
+                }
+
+                // Kore W-1: the hour the map shows while this stage stands, "HH:MM".
+                if (node["hold_time"])
+                {
+                    const std::string text = node["hold_time"].as<std::string>();
+                    const size_t colon = text.find(':');
+                    int hours = -1;
+                    int minutes = -1;
+
+                    if (colon != std::string::npos && colon > 0 && colon + 3 == text.size()
+                        && std::all_of(text.begin(), text.end(),
+                            [](char character) { return character == ':' || (character >= '0' && character <= '9'); }))
+                    {
+                        hours = std::stoi(text.substr(0, colon));
+                        minutes = std::stoi(text.substr(colon + 1));
+                    }
+
+                    if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59)
+                    {
+                        return parser.fail(where + ".hold_time must be \"HH:MM\" (00:00 to 23:59)");
+                    }
+
+                    chances.holdMinuteOfDay = static_cast<float>(hours * 60 + minutes);
                 }
 
                 // Lane V-W (Hesper, DECISIONS H-84): the entry holds until the QBit is set; then `then` (the same keys,
@@ -708,6 +738,11 @@ bool WeatherRules::loadFromYaml(const std::string &yamlText, std::string &errorM
             {
                 return parser.fail("maps." + mapName + ".ash_look names no flakes entry: " + *pEntry->ashLook);
             }
+
+            if (pEntry->snowLook && !rules.namedFlakes.contains(toLowerCopy(*pEntry->snowLook)))
+            {
+                return parser.fail("maps." + mapName + ".snow_look names no flakes entry: " + *pEntry->snowLook);
+            }
         }
     }
 
@@ -825,6 +860,7 @@ WeatherMapSettings resolveWeatherMapSettings(const WeatherRules &rules, uint32_t
         }
 
         const WeatherMapChances &entry = *pEntry;
+        settings.holdMinuteOfDay = entry.holdMinuteOfDay;
         settings.rainChancePercent = entry.rainPercent.value_or(settings.rainChancePercent);
         settings.snowChancePercent = entry.snowPercent.value_or(settings.snowChancePercent);
         settings.ashChancePercent = entry.ashPercent.value_or(settings.ashChancePercent);
@@ -843,6 +879,14 @@ WeatherMapSettings resolveWeatherMapSettings(const WeatherRules &rules, uint32_t
             settings.always = entry.always;
             settings.alwaysPeak = entry.alwaysPeak;
             settings.ashEnabled = settings.ashEnabled || entry.always == PrecipitationKind::Ash;
+        }
+
+        if (entry.snowLook)
+        {
+            if (const auto look = rules.namedFlakes.find(toLowerCopy(*entry.snowLook)); look != rules.namedFlakes.end())
+            {
+                settings.snowLook = look->second;
+            }
         }
 
         if (entry.ashLook)
@@ -884,6 +928,49 @@ std::optional<WeatherMapSettings> reresolveWeatherMapSettings(const WeatherRules
 
     return resolveWeatherMapSettings(rules, settings.mapId, settings.mapFileName, settings.requestedRain,
         settings.requestedSnow, settings.sceneAshPercent, isQBitSet);
+}
+
+double heldGameMinutes(double gameMinutes, const std::optional<float> &holdMinuteOfDay)
+{
+    if (!holdMinuteOfDay)
+    {
+        return gameMinutes;
+    }
+
+    return std::floor(std::max(gameMinutes, 0.0) / MinutesPerDay) * MinutesPerDay + *holdMinuteOfDay;
+}
+
+const WeatherMapChances *findWeatherMapEntry(const WeatherRules &rules, const std::string &mapFileName)
+{
+    const auto found = rules.maps.find(toLowerCopy(mapFileName));
+    return found != rules.maps.end() ? &found->second : nullptr;
+}
+
+bool weatherEntryHoldsClock(const WeatherMapChances &entry)
+{
+    for (const WeatherMapChances *pLink = &entry; pLink != nullptr; pLink = pLink->then.get())
+    {
+        if (pLink->holdMinuteOfDay)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+std::optional<float> weatherEntryHoldMinute(const WeatherMapChances &entry,
+    const std::function<bool(uint32_t)> &isQBitSet)
+{
+    const WeatherMapChances *pEntry = &entry;
+
+    // The chain as resolveWeatherMapSettings walks it; past an entry without `then`, no hold.
+    while (pEntry != nullptr && pEntry->untilQBit != 0 && isQBitSet && isQBitSet(pEntry->untilQBit))
+    {
+        pEntry = pEntry->then.get();
+    }
+
+    return pEntry != nullptr ? pEntry->holdMinuteOfDay : std::nullopt;
 }
 
 int weatherDayIndex(double gameMinutes)
@@ -1026,8 +1113,11 @@ WeatherSample sampleRolledWeather(const WeatherRules &rules, const WeatherMapSet
             sample.precipitation = plan.kind;
         }
 
+        // The flakes' look may bring less of the spell's clouds (`clouds`; Kore's petals none).
+        const WeatherFlakeLook *pLook = weatherFlakeLook(rules, plan.kind, &settings);
         sample.cloudCover = std::max(sample.cloudCover,
-            spellCloudCover(plan, minute, rules.cloudLeadMinutes, rules.cloudLingerMinutes));
+            spellCloudCover(plan, minute, rules.cloudLeadMinutes, rules.cloudLingerMinutes)
+                * (pLook != nullptr ? pLook->clouds : 1.0f));
 
         if (offset == -1)
         {
@@ -1261,7 +1351,7 @@ const WeatherFlakeLook *weatherFlakeLook(
     switch (kind)
     {
         case PrecipitationKind::Snow:
-            return &rules.snowFlakes;
+            return pSettings != nullptr && pSettings->snowLook ? &*pSettings->snowLook : &rules.snowFlakes;
         case PrecipitationKind::Ash:
             return pSettings != nullptr && pSettings->ashLook ? &*pSettings->ashLook : &rules.ashFlakes;
         case PrecipitationKind::None:

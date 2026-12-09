@@ -406,7 +406,8 @@ end)
 -- The Dragon Hatchling (Quest_DragonHatchling.lua): feeding says how much the hatchling has eaten and how many days it
 -- still needs, and the party can release the dragon for good. A dismissed dragon joins again, except in Beyond Madness
 -- (Quest_DragonHatchling.lua:74).
-ReplaceGlobalEvent(789, "MMMerge Dragon Hatchling", function()
+-- 10003 is DragonHatchlingTopic in worlds/mm7/events/Global_mm7_mmmerge.lua, not topic 789 (issue #47).
+ReplaceGlobalEvent(10003, "MMMerge Dragon Hatchling", function()
     -- A released dragon is gone for good (Quest_DragonHatchling.lua:28-30).
     if MM7.GetCrossVar("DragonReleased", 0) ~= 0 then
         evt.SimpleMessage("The dragon has flown away for good.")

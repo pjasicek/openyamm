@@ -57,7 +57,9 @@ hooks:
     status: true   # D-90: experience, a find's answer or a death on the status line
     where: "Darzog's death (built: evt:darzog_dead, after its shake): the disc's grille opens; replaces the map's qbit and message"
     sets: [darzog_slain]
-    text: "Baron Darzog falls. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
+    gives: [malice]
+    once: true
+    text: "Baron Darzog falls, and his crystal-studded blade, Malice, clatters to the stones. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
   crodo:
     map: XD-12
     window: "a long story text to read (Crodo freed, 814 characters)"

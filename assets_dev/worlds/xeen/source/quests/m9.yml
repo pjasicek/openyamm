@@ -55,6 +55,8 @@ npcs:
           - when: {not: {qbit: stone_given}}
             text: "The workers have finished cleaning out the rubble and patching up the stone work. You should go inside and have a look around. Oh, one more thing. One of the workers swears the Tomb of a Thousand Terrors, out in the lagoon, is full of Megacredits. He won't go back for them. I thought you might."
             do: [{set: stone_given}]
+          - when: {all: [{qbit: m11.keep}, {not: {qbit: m22.dungeon}}]}
+            text: "Walls and a keep. Most lords would stop there. The old dungeon is still caved in, and digging under a royal castle takes an Excavation Permit from Artemus. Emerson won't lift a shovel without one."
           - text: "If you have enough Megacredits you should think about building up your castle. The King's engineers should be able to help you."
 
 hooks:

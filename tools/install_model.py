@@ -62,6 +62,9 @@ def main():
                         help="the engine's first-person view model (engine/view_model: arms, weapon templates)")
     parser.add_argument("--name", help="installed file name (default: the model's file name)")
     parser.add_argument("--root", type=Path, help="asset root for the runtime copy (default assets_dev)")
+    parser.add_argument("--cooker", type=Path,
+                        help="the model texture cooker to cook with (tools/cook_models.py --cooker; default its own, "
+                             "build/game/openyamm_model_texture_cook); Kore's lanes pass output/kore/bin's")
     args = parser.parse_args()
     if args.engine and (args.world or args.world_items):
         raise SystemExit("--engine excludes --world and --world-items")
@@ -98,14 +101,15 @@ def main():
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return install(model, source, runtime, relative, output_root)
+        return install(model, source, runtime, relative, output_root, args.cooker)
 
 
-def install(model, source, runtime, relative, output_root=None):
+def install(model, source, runtime, relative, output_root=None, cooker=None):
     copy_atomically(model, source)
     print(f"source: {source.relative_to(ROOT)}")
     if any(fnmatch.fnmatch(relative.as_posix(), pattern) for pattern in COOKED_MODELS):
         output = ["--output", str(output_root)] if output_root else []
+        output += ["--cooker", str(cooker.resolve(strict=True))] if cooker else []
         subprocess.run([sys.executable, str(ROOT / "tools/cook_models.py"), "--profile", "desktop", *output, "--only",
                         relative.as_posix()], check=True)
         return 0

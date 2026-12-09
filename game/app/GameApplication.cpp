@@ -20,6 +20,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayHeldItemController.h"
 #include "game/gameplay/GameplayOverlayInputController.h"
+#include "game/gameplay/GameplaySpellService.h"
 #include "game/gameplay/HouseServiceRuntime.h"
 #include "game/gameplay/InteractiveDecorationRules.h"
 #include "game/gameplay/ReputationRuntime.h"
@@ -2648,7 +2649,8 @@ bool isStarterMagicSkill(const std::string &skillName)
         || canonicalName == "MindMagic"
         || canonicalName == "BodyMagic"
         || canonicalName == "LightMagic"
-        || canonicalName == "DarkMagic";
+        || canonicalName == "DarkMagic"
+        || canonicalName == "ArcaneMagic";
 }
 
 void addStarterInventoryItem(Character &character, InventoryItem item)
@@ -2882,6 +2884,18 @@ void seedDebugWandsIntoParty(Party &party, const ItemTable &itemTable)
 float normalizedVolumeLevel(int level)
 {
     return std::clamp(static_cast<float>(level) / 9.0f, 0.0f, 1.0f);
+}
+
+// The HUD size settings as the layouts' group factors: a group without its own size follows the HUD size.
+HudScaleFactors hudScaleFactorsFromSettings(const GameSettings &settings)
+{
+    const auto factor = [](int percent) { return float(std::clamp(percent, MinHudSize, MaxHudSize)) / 100.0f; };
+    HudScaleFactors factors;
+    factors.factors[size_t(HudScaleGroup::Hud)] = factor(settings.hudSize);
+    factors.factors[size_t(HudScaleGroup::PartyBar)] = factor(settings.partyBarSize.value_or(settings.hudSize));
+    factors.factors[size_t(HudScaleGroup::TopBar)] = factor(settings.topBarSize.value_or(settings.hudSize));
+    factors.factors[size_t(HudScaleGroup::Minimap)] = factor(settings.minimapSize.value_or(settings.hudSize));
+    return factors;
 }
 
 Engine::WindowMode engineWindowModeForSettings(WindowMode mode)
@@ -5096,6 +5110,7 @@ void GameApplication::registerDebugConsoleCommands()
         .usage = "projectile spell <spell-id> <from> <to> [skill] [mastery 1-4]"
             " | projectile actor <index|last> <attack1|attack2|spell1|spell2> <to|at_party>"
             " | projectile cast <spell-id> [actor-index|nearest] [skill] [mastery 1-4]"
+            " | projectile aim <spell-id> [skill] [mastery 1-4]"
             " (points: <x y z> | party | ahead <distance>)",
         .callback = [this, activeGameplayWorld, activeParty, commandResult](const DebugConsole::CommandContext &context)
         {
@@ -5313,11 +5328,40 @@ void GameApplication::registerDebugConsoleCommands()
                 pWorld->applyPendingSpellCastWorldEffects(result);
                 return commandResult(true, "Spell cast.");
             }
+            if (mode == "aim" && context.args.size() >= 2 && context.args.size() <= 4)
+            {
+                // The first member readies a spell laid on the ground as the spellbook does (Meteor Shower, Starburst,
+                // Arcane Cage, Warding Rune) with a wand's power: its marker waits on the floor under the pointer.
+                const std::optional<int32_t> spellId = parseInt32Argument(context.args[1]);
+                const std::optional<int32_t> skill = context.args.size() > 2
+                    ? parseInt32Argument(context.args[2]) : std::optional<int32_t>(10);
+                const std::optional<int32_t> mastery = context.args.size() > 3
+                    ? parseInt32Argument(context.args[3]) : std::optional<int32_t>(4);
+                const SpellEntry *pSpell = spellId && *spellId > 0
+                    ? m_gameDataLoader.getSpellTable().findById(*spellId) : nullptr;
+                if (pSpell == nullptr || !GameplaySpellService::usesGroundTargetMarker(uint32_t(*spellId)) || !skill
+                    || *skill < 1 || !mastery || *mastery < 1 || *mastery > 4)
+                {
+                    return commandResult(false, "Not a ground-aimed spell, or an invalid skill or mastery.");
+                }
+                PartySpellCastRequest request = {};
+                request.casterMemberIndex = 0;
+                request.spellId = uint32_t(*spellId);
+                request.skillLevelOverride = uint32_t(*skill);
+                request.skillMasteryOverride = static_cast<SkillMastery>(*mastery);
+                request.bypassRequiredMastery = true;
+                request.spendMana = false;
+                request.applyRecovery = false;
+                m_gameSession.gameplaySpellService().armPendingTargetSelection(m_gameSession.gameplayScreenRuntime(),
+                    request, PartySpellCastTargetKind::GroundPoint, pSpell->name);
+                return commandResult(true, "Aiming " + pSpell->name + ".");
+            }
             return commandResult(
                 false,
                 "Usage: projectile spell <spell-id> <from> <to> [skill] [mastery 1-4]"
                 " | projectile actor <index|last> <attack1|attack2|spell1|spell2> <to>"
                 " | projectile cast <spell-id> [actor-index|nearest] [skill] [mastery 1-4]"
+                " | projectile aim <spell-id> [skill] [mastery 1-4]"
                 " (points: <x y z> | party | ahead <distance>)");
         },
     });
@@ -11363,6 +11407,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         .swingIsCast = link.waitIsCast,
         .castSelf = link.castSelf,
         .castColor = FirstPersonViewModel::schoolColor(link.castSchool),
+        .channelling = pMember != nullptr && pMember->channelledSpellId != 0,
         .trailEnabled = m_settings.weaponTrails,
         .trailColor = FirstPersonViewModel::elementColor(link.weaponElement),
         .trailIntensity = link.weaponElement != 0 ? 0.7f : 0.5f,
@@ -11450,6 +11495,7 @@ void GameApplication::applyCurrentSettingsToActiveRuntime()
     m_gameSession.gameplayUiRuntime().bindSpriteAtlasCache(m_spriteAtlasCache);
     m_gameSession.gameplayUiRuntime().bindActorModelPreview(m_actorModelPreview);
     m_gameSession.gameplayUiRuntime().bindActorTalkPortrait(m_actorTalkPortrait);
+    m_gameSession.gameplayUiRuntime().setHudScaleFactors(hudScaleFactorsFromSettings(m_settings));
     configureGameplayDebugTrace(m_settings.gameplayTrace, m_settings.gameplayTraceFile, m_settings.gameplayTraceAppend);
     configureGameplayCombatTrace(m_settings.combatTrace, m_settings.combatTraceFile, m_settings.combatTraceAppend);
     setTextureFilteringConfig(textureFilteringConfigFromSettings(m_settings));
@@ -12320,6 +12366,24 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             {
                 outdoorTimeSnapshot.eventRuntimeState->processedMapRespawnCount =
                     previousOutdoorProcessedRespawnCount;
+
+                // An outdoor destructible stays as the party left it (Kore W-9): a broken panel stays broken.
+                if (pSavedOutdoorState->eventRuntimeState)
+                {
+                    outdoorTimeSnapshot.eventRuntimeState->destructibles =
+                        pSavedOutdoorState->eventRuntimeState->destructibles;
+                }
+            }
+
+            // A chest that says `refill: false` keeps what the party left in it.
+            if (selectedMap->itemSourceData)
+            {
+                const std::vector<uint32_t> kept = selectedMap->itemSourceData->containersKeptThroughRefill();
+                keepChestEntriesThroughRefill(kept, pSavedOutdoorState->chests, outdoorTimeSnapshot.chests);
+                keepChestEntriesThroughRefill(
+                    kept, pSavedOutdoorState->openedChestFlags, outdoorTimeSnapshot.openedChestFlags);
+                keepChestEntriesThroughRefill(
+                    kept, pSavedOutdoorState->materializedChestViews, outdoorTimeSnapshot.materializedChestViews);
             }
         }
         m_pOutdoorWorldRuntime->restoreSnapshot(outdoorTimeSnapshot);
@@ -12405,7 +12469,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         timingLogger.stage("outdoor app mode set");
 
         m_gameAudioSystem.setBackgroundMusicTrack(
-            selectedMap->map.redbookTrack, m_activeWorldManifest.music.repeatGapSeconds);
+            selectedMap->map.redbookTrack, mapMusicPlayback());
         startMapAmbienceAndMusic(selectedMap->map.fileName, selectedMap->map.redbookTrack);
         timingLogger.stage("outdoor background music set");
         applyCurrentSettingsToActiveRuntime();
@@ -12464,7 +12528,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         m_gameSession.setCurrentMapFileName(selectedMap->map.fileName);
         m_screenManager.setCurrentMode(AppMode::GameplayIndoor);
         m_gameAudioSystem.setBackgroundMusicTrack(
-            selectedMap->map.redbookTrack, m_activeWorldManifest.music.repeatGapSeconds);
+            selectedMap->map.redbookTrack, mapMusicPlayback());
         startMapAmbienceAndMusic(selectedMap->map.fileName, selectedMap->map.redbookTrack);
         applyCurrentSettingsToActiveRuntime();
         Party &party = ensureSessionPartyState();
@@ -12620,6 +12684,16 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
                 indoorTimeSnapshot.eventRuntimeState->processedMapRespawnCount =
                     previousIndoorProcessedRespawnCount;
             }
+
+            // A chest that says `refill: false` keeps what the party left in it (the Rind's seed canisters).
+            if (selectedMap->itemSourceData && indoorTimeSnapshot.mapDeltaData)
+            {
+                const std::vector<uint32_t> kept = selectedMap->itemSourceData->containersKeptThroughRefill();
+                keepChestEntriesThroughRefill(
+                    kept, pSavedIndoorState->mapDeltaData->chests, indoorTimeSnapshot.mapDeltaData->chests);
+                keepChestEntriesThroughRefill(kept, pSavedIndoorState->worldRuntime.materializedChestViews,
+                    indoorTimeSnapshot.worldRuntime.materializedChestViews);
+            }
         }
         pIndoorSceneRuntime->restoreSnapshot(indoorTimeSnapshot);
         if (!m_loadingSavedGameRuntime)
@@ -12718,6 +12792,14 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         }
         // MM9's outdoor regions as BLVs: the weather over the open sky (none for every other indoor map).
         m_indoorRenderer.setOpenSkyWeather(selectedMap->outdoorWeatherProfile, &m_gameAudioSystem);
+
+        // A held hour (weather.yml hold_time, W-1): kept only by a map whose entry holds one.
+        if (m_pAssetFileSystem != nullptr)
+        {
+            pIndoorSceneRuntime->worldRuntime().setHeldClock(
+                m_gameDataLoader.heldClockEntry(*m_pAssetFileSystem, selectedMap->map.fileName));
+        }
+
         timingLogger.stage("indoor renderer initialized");
 
         if (initializeView)
@@ -13255,6 +13337,18 @@ int GameApplication::musicTrackAt(float partyX, float partyY) const
     });
 }
 
+MusicPlayback GameApplication::mapMusicPlayback() const
+{
+    MusicPlayback playback = {m_activeWorldManifest.music.repeat, m_activeWorldManifest.music.repeatGapSeconds};
+
+    if (m_settings.mapMusic != MapMusicMode::World)
+    {
+        playback.repeat = m_settings.mapMusic == MapMusicMode::Repeat;
+    }
+
+    return playback;
+}
+
 void GameApplication::updateMusicArea(float partyX, float partyY)
 {
     if (m_mapMusicAreas == nullptr)
@@ -13267,7 +13361,7 @@ void GameApplication::updateMusicArea(float partyX, float partyY)
     if (track != m_areaMusicTrack)
     {
         m_areaMusicTrack = track;
-        m_gameAudioSystem.setBackgroundMusicTrack(track, m_activeWorldManifest.music.repeatGapSeconds);
+        m_gameAudioSystem.setBackgroundMusicTrack(track, mapMusicPlayback());
     }
 }
 
@@ -13901,6 +13995,7 @@ void GameApplication::prepareGameplayRendering()
     for (int pass = 0; pass < 2; ++pass)
     {
         m_cinematicGrading.resetViews();
+        m_cinematicGrading.setTimeStopScreen({});
         const bool grading = m_cinematicGrading.begin(
             width, height, m_settings.cinematicGrading, m_settings.cinematicStrength,
             m_settings.ambientOcclusion, m_settings.ambientOcclusionStrength, m_settings.sharpening,
@@ -14171,6 +14266,7 @@ bool GameApplication::presentWorldFrame(
         requestApplicationQuit();
         return false;
     }
+    worldFx.setCorpseSatchels(!m_settings.keepCorpses);
     // Before the models: a corpse whose body is gone has no actor model to update.
     worldFx.syncCorpseSatchels(worldRuntime, worldDeltaSeconds);
     worldFx.syncShieldDomes(worldRuntime, worldDeltaSeconds);
@@ -17029,6 +17125,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
                 {
                     return;
                 }
+                m_cinematicGrading.setTimeStopScreen(m_gameSession.gameplayFxService().timeStopScreen(width, height));
                 m_cinematicGrading.begin(width, height, m_settings.cinematicGrading, m_settings.cinematicStrength,
                     m_settings.ambientOcclusion, m_settings.ambientOcclusionStrength, m_settings.sharpening,
                     m_settings.antialiasing, m_settings.bloom, m_settings.bloomStrength,
@@ -17255,6 +17352,8 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
         recordFrameDiagnostics(m_framePerformanceDiagnostics.postWorldNanoseconds, postWorldBeginTickCount);
         const uint64_t renderWorldBeginTickCount = collectFrameDiagnostics ? SDL_GetTicksNS() : 0;
         const float worldRenderDeltaSeconds = gameplayWorldPaused ? deltaSeconds : scaledGameplayDeltaSeconds;
+        // Time Stop's creation, drained world and shatter, as GameplayFxService last advanced them.
+        m_cinematicGrading.setTimeStopScreen(m_gameSession.gameplayFxService().timeStopScreen(width, height));
         m_cinematicGrading.begin(width, height, m_settings.cinematicGrading, m_settings.cinematicStrength,
             m_settings.ambientOcclusion, m_settings.ambientOcclusionStrength, m_settings.sharpening,
             m_settings.antialiasing, m_settings.bloom, m_settings.bloomStrength,
@@ -19077,6 +19176,29 @@ GameApplication::MapStartDestination GameApplication::resolvePartyDefeatRespawnD
                 .directionYawUnits = worldDeath.directionYawUnits,
             },
         };
+    }
+
+    // The death point the current map's world gives its death area (world.yml deathPoints, Kore S-10).
+    if (const MapStatsEntry *pCurrentMap = m_gameDataLoader.getMapStats().findByFileName(currentMapFileName))
+    {
+        const std::vector<WorldManifest> *pWorlds = m_gameDataLoader.loadedWorldManifests();
+        const WorldManifest::DeathPoint *pPoint = pWorlds != nullptr
+            ? findWorldDeathPoint(*pWorlds, pCurrentMap->worldId,
+                effectiveRespawnAreaIdForMap(*pCurrentMap, currentMapFileName))
+            : nullptr;
+
+        if (pPoint != nullptr)
+        {
+            return MapStartDestination{
+                .mapFileName = toLowerCopy(pPoint->mapFileName),
+                .start = DebugMapJumpStart{
+                    .x = pPoint->position[0],
+                    .y = pPoint->position[1],
+                    .z = pPoint->position[2],
+                    .directionYawUnits = pPoint->directionYawUnits,
+                },
+            };
+        }
     }
 
     // The continent's death maps: in an Arena, those of the continent the party came from.

@@ -4092,8 +4092,11 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
             "potion_settings.txt",
             m_mergedPotionSettingTable,
             "Potion settings.txt")
-        && loadBaseTable(
+        // A world adds its own reagents (Kore S-8): rows keyed by the reagent's item id, in the world's item range.
+        && loadComposedKeyedTable(
             "reagent_settings.txt",
+            "reagent_settings",
+            1,
             m_mergedReagentSettingTable,
             "Reagent settings.txt")
         && loadBaseTable(
@@ -4376,6 +4379,14 @@ bool GameDataLoader::loadSoloTalents(const Engine::AssetFileSystem &assetFileSys
     m_soloTalentTable = std::move(table);
     bindSoloTalentTable(&m_soloTalentTable);
     return true;
+}
+
+GameDataLoader::~GameDataLoader()
+{
+    if (&soloTalentTable() == &m_soloTalentTable)
+    {
+        bindSoloTalentTable(nullptr);
+    }
 }
 
 bool GameDataLoader::loadPotionEffects(const Engine::AssetFileSystem &assetFileSystem)
@@ -5248,6 +5259,11 @@ const std::vector<WorldManifest> *GameDataLoader::mountedWorldManifests(
     return &*m_mountedWorldManifests;
 }
 
+const std::vector<WorldManifest> *GameDataLoader::loadedWorldManifests() const
+{
+    return m_mountedWorldManifests ? &*m_mountedWorldManifests : nullptr;
+}
+
 bool GameDataLoader::appendWorldTableRows(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &tableName,
@@ -5754,7 +5770,8 @@ bool GameDataLoader::loadSelectedMap(
     std::string resolvedWorldCommonLuaPath;
     const std::optional<std::string> worldCommonLuaSource = readExistingTexts(
         assetFileSystem,
-        buildLuaWorldCommonPathCandidates(assetFileSystem, selectedMap->worldId),
+        buildLuaWorldCommonPathCandidates(assetFileSystem, selectedMap->worldId,
+            worldSharedScriptPaths(assetFileSystem, selectedMap->worldId)),
         resolvedWorldCommonLuaPath);
     const std::vector<std::filesystem::path> localLuaSidecarCandidates =
         buildLuaScriptSidecarPathCandidates(
@@ -6159,6 +6176,14 @@ const WeatherRules &GameDataLoader::weatherRules(const Engine::AssetFileSystem &
     }
 
     return *m_weatherRules;
+}
+
+std::shared_ptr<const WeatherMapChances> GameDataLoader::heldClockEntry(
+    const Engine::AssetFileSystem &assetFileSystem, const std::string &mapFileName)
+{
+    const WeatherMapChances *pEntry = findWeatherMapEntry(weatherRules(assetFileSystem), mapFileName);
+    return pEntry != nullptr && weatherEntryHoldsClock(*pEntry) ? std::make_shared<const WeatherMapChances>(*pEntry)
+                                                                : nullptr;
 }
 
 void GameDataLoader::applyOpenSkyWeatherToSelectedMap(const Engine::AssetFileSystem &assetFileSystem)

@@ -781,6 +781,38 @@ std::string weatherQualityValue(WeatherQuality quality)
     }
 }
 
+bool parseMapMusicModeValue(const std::string &value, MapMusicMode &result)
+{
+    static const std::array<std::pair<const char *, MapMusicMode>, 3> Values = {{
+        {"world", MapMusicMode::World}, {"once", MapMusicMode::Once}, {"repeat", MapMusicMode::Repeat}}};
+    const std::string lowered = toLowerCopy(trimCopy(value));
+
+    for (const auto &[pName, mode] : Values)
+    {
+        if (lowered == pName)
+        {
+            result = mode;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+std::string mapMusicModeValue(MapMusicMode mode)
+{
+    switch (mode)
+    {
+        case MapMusicMode::Once:
+            return "once";
+        case MapMusicMode::Repeat:
+            return "repeat";
+        case MapMusicMode::World:
+        default:
+            return "world";
+    }
+}
+
 bool parseLightGridQualityValue(const std::string &value, LightGridQuality &result)
 {
     const std::string lowered = toLowerCopy(trimCopy(value));
@@ -997,6 +1029,11 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         {
             settings.voiceVolume = std::clamp(parsed, 0, 9);
         }
+    }
+
+    if (const std::optional<std::string> value = getIniValue(document, "audio", "map_music"))
+    {
+        parseMapMusicModeValue(*value, settings.mapMusic);
     }
 
     if (const std::optional<std::string> value = getIniValue(document, "audio", "repeated_voice_line_interval_ms"))
@@ -1332,6 +1369,34 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         parseBoolValue(*value, settings.partyFrame);
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "hud_size"))
+    {
+        int parsed = settings.hudSize;
+
+        if (parseIntValue(*value, parsed))
+        {
+            settings.hudSize = std::clamp(parsed, MinHudSize, MaxHudSize);
+        }
+    }
+
+    for (const auto &[key, pSize] : {std::pair{"party_bar_size", &settings.partyBarSize},
+             std::pair{"top_bar_size", &settings.topBarSize}, std::pair{"minimap_size", &settings.minimapSize}})
+    {
+        if (const std::optional<std::string> value = getIniValue(document, "gameplay", key))
+        {
+            int parsed = 0;
+
+            if (trimCopy(*value) == "global")
+            {
+                pSize->reset();
+            }
+            else if (parseIntValue(*value, parsed))
+            {
+                *pSize = std::clamp(parsed, MinHudSize, MaxHudSize);
+            }
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "quick_item_rings"))
     {
         parseBoolValue(*value, settings.quickItemRings);
@@ -1464,6 +1529,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         if (parseBoolValue(*value, parsed))
         {
             settings.bloodSplats = parsed;
+        }
+    }
+
+    if (const std::optional<std::string> value = getIniValue(document, "video", "keep_corpses"))
+    {
+        bool parsed = settings.keepCorpses;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.keepCorpses = parsed;
         }
     }
 
@@ -2061,6 +2136,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         if (parseFloatValue(*value, parsed))
         {
             settings.hitchThresholdMilliseconds = std::clamp(parsed, 0.1f, 1000.0f);
+        }
+    }
+
+    if (const std::optional<std::string> value = getIniValue(document, "gamepad", "swap_ab"))
+    {
+        bool parsed = settings.gamepad.swapAb;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.gamepad.swapAb = parsed;
         }
     }
 
@@ -2784,6 +2869,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("sound_volume", std::clamp(settings.soundVolume, 0, 9));
     serializer.add("music_volume", std::clamp(settings.musicVolume, 0, 9));
     serializer.add("voice_volume", std::clamp(settings.voiceVolume, 0, 9));
+    serializer.add("map_music", mapMusicModeValue(settings.mapMusic));
     serializer.add(
         "repeated_voice_line_interval_ms",
         repeatedVoiceLineIntervalValue(settings.repeatedVoiceLineIntervalMs));
@@ -2823,6 +2909,13 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("party_pouches", boolValue(settings.partyPouches));
     serializer.add("loot_pouch", boolValue(settings.lootPouch));
     serializer.add("party_frame", boolValue(settings.partyFrame));
+    serializer.add("hud_size", std::clamp(settings.hudSize, MinHudSize, MaxHudSize));
+    for (const auto &[key, pSize] : {std::pair{"party_bar_size", &settings.partyBarSize},
+             std::pair{"top_bar_size", &settings.topBarSize}, std::pair{"minimap_size", &settings.minimapSize}})
+    {
+        serializer.add(key, pSize->has_value() ? std::to_string(std::clamp(**pSize, MinHudSize, MaxHudSize))
+                                               : std::string("global"));
+    }
     serializer.add("quick_item_rings", boolValue(settings.quickItemRings));
     serializer.add("item_buttons", boolValue(settings.basebarItemButtons));
     serializer.add("melee_hit_blood_effects", boolValue(settings.meleeHitBloodEffects));
@@ -2884,6 +2977,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("look_speed", std::clamp(settings.gamepad.lookSpeed, 0, 100));
     serializer.add("pointer_speed", std::clamp(settings.gamepad.pointerSpeed, 5, 100));
     serializer.add("invert_look_y", boolValue(settings.gamepad.invertLookY));
+    serializer.add("swap_ab", boolValue(settings.gamepad.swapAb));
     serializer.add("dead_zone", std::clamp(settings.gamepad.deadZone, 5, 50));
     serializer.add("prompts", validGamepadPromptsValue(settings.gamepad.prompts) ? settings.gamepad.prompts : "auto");
     serializer.section("gamepad_input");
@@ -2895,6 +2989,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
 
     serializer.section("video");
     serializer.add("blood_splats", boolValue(settings.bloodSplats));
+    serializer.add("keep_corpses", boolValue(settings.keepCorpses));
     serializer.add("colored_lights", boolValue(settings.coloredLights));
     serializer.add("warm_torch_light", boolValue(settings.warmTorchLight));
     serializer.add("tinting", boolValue(settings.tinting));

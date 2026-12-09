@@ -305,6 +305,7 @@ bool isSpellbookHouseType(const std::string &houseType)
         || houseType == "Spirit Guild"
         || houseType == "Mind Guild"
         || houseType == "Body Guild"
+        || houseType == "Arcane Guild"
         || houseType == "Spell Shop";
 }
 
@@ -706,6 +707,11 @@ std::vector<std::string> deriveOfferedSkillsForHouseType(const std::string &hous
     if (houseType == "Dark Guild")
     {
         return {"DarkMagic"};
+    }
+
+    if (houseType == "Arcane Guild")
+    {
+        return {"ArcaneMagic", "Learning"};
     }
 
     if (houseType == "Temple")

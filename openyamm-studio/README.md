@@ -130,7 +130,8 @@ there). `oymap build` makes a classic ODM with its scene and script:
   they stand; cliffs stay breaks; water lies on the corners of cells with a level shore round it; roads lie level
   across (`bed`: the bed's height at each point of the line); the ground under a building's plot is made level.
 - **Ground** (`core/OutdoorGround`): `ground` zones by kind (dirt and two more kinds of land per map; a zone may lie
-  on steep ground only, `steeper_than`), the tiles chosen as the shipped maps choose them (a line of dirt between
+  on steep ground only, `steeper_than`; `tile: dirt2` in place of the kind lays one named tile of the plain ground
+  on the zone's dirt cells and nowhere else), the tiles chosen as the shipped maps choose them (a line of dirt between
   two kinds, the twelve tiles toward dirt, shore tiles, variants); `roads` as road tiles one cell wide in a dirt
   bed with the classic bends, T pieces, ends and diagonal steps.
 - **Buildings** (`core/OutdoorBuildings`; the forms are measured on Ravenshore, Harmondale, New Sorpigal and Dagger
@@ -151,11 +152,23 @@ there). `oymap build` makes a classic ODM with its scene and script:
   and `decoration` (one decoration of the game's table by name). What a click does is said with the structure:
   `title`, `house`, `into`, `chest` (level, random_items, items), `effects` (text, gold, add, subtract, set,
   autonote, qbit, clear_qbit, give_item, teleport, lua), `once`, `lua`. `actors` place townsfolk and guards by
-  their monster row (`monster`, `at`, `count`, `spread`, `group`, `hostile`). Any structure may say
+  their monster row (`monster`, `at`, `count`, `spread`, `group`, `hostile`; Kore W-10: `dormant` rests them in view
+  until hurt or `evt.WakeGroup(<group>)`, `height` raises them over the ground, `patrol` gives 2 to 16 waypoints
+  [x, y] in cells, each at `height` over the ground, written as the scene's `patrol`). Any structure may say
   `translucent: true` (Xeen merge point 23, D5's Barrier curtain): its faces draw see-through, blended by their
   texture's own alpha and sorted back to front, and stay solid; the build lists them in the scene's
   `bmodel_faces.translucent_faces` (devdocs/INDOOR_TRANSLUCENT_FACES.md, "Outdoor BModel faces"). No opacity number
-  outdoors: give the texture a graded alpha.
+  outdoors: give the texture a graded alpha. Kore W-9: a structure built of faces (not a decoration or a building)
+  may say `destructible: {hp, material (stone, wood, glass, metal), sound, effect_scale, damage, trigger_only, title
+  (default: the structure's), description, thin, on_destroyed, on_damaged}`: the scene's outdoor destructible
+  (devdocs/INDOOR_DESTRUCTIBLES.md, "Outdoor maps"), bound to every model named after the structure, its faces
+  carrying a number of their own (`cog:<id>`), its own number in ids.lock.yml `destructibles`
+  (`destructible:<id>`); effects `{destroy: id}`, `{breakable: id}`, `{unbreakable: id}`, condition `{destroyed:
+  id}`. `thin` (a pane, a hedge panel) casts no baked shadow; otherwise the outdoor bake keeps its shade on the land
+  as a state that leaves with it. The sketch's `trigger_volumes` (`id`, `at` in cells, `size` [width, depth, height]
+  in map units, `bottom` over the land, `event`, `on`) run their event each time the party walks in. An event that
+  only a destructible or a box runs has `trigger: called`; both may also name a structure's own event
+  (`evt:thing:<id>`).
 - **What things do** (`core/OutdoorEvents`; measured with `oymap flow` on both towns, told at the file's top): a
   plot's door, a door of `doors`, a part of a building and a structure say what a click does with the indoor
   wiring's words: `condition` (qbit, item, map_var, award, gold, stat, season, kills, lua, not, any, all; names from
@@ -289,6 +302,9 @@ there). `oymap build` makes a classic ODM with its scene and script:
   `floor` said under the water that reaches a plot stands there (a fall's pool built as a building at a cliff's
   foot); the build says so.
 - **Item spawn points**: an area of `kind: items` with a `level`; a chest's `random_levels: [7, 3, 3, 3]`.
+- **Chests that do not refill** (Kore, 2026-12-05): a chest of objects.yml with `refill: false` is written with the item
+  source's `refill: false`, and the game keeps what the party left in it when the map refills (the Rind's seed
+  canisters). Not with `random_levels` (that chest is the game's own record, which always refills).
 - **The rim** (`core/OutdoorRim`, the shipped maps' rims measured at its top): the land beyond the square the party
   walks (nodes 19 to 109), half the map, seen and never walked. `frame.rim` entries give a side or a stretch of it
   (`span`) a `form`: `level` (a sea, flat ground, or a shelf between two heights with `roughness`) or `ridge` (a
@@ -435,7 +451,8 @@ in `examples/shapes_gallery`):
   that ends in a doorway (`to` on a wall, `to_height` the sill); a ridge (`top_scale: [1, 0]`) over chamfered
   corners; a tunnel section with a single highest point.
 - **Objects** (`oymap schema objects`): `monsters` (placed, with `group`, `hostile`, `immobile` or `leash` (a home
-  radius, the scene's `leash_radius`), `above_floor` (a flyer, or a swimmer in a `water` volume, starts that high over
+  radius, the scene's `leash_radius`), `dormant` (Kore W-10: stands in view, resting until hurt or woken by its group
+  with `evt.WakeGroup`; needs `group`, not with `hidden`), `above_floor` (a flyer, or a swimmer in a `water` volume, starts that high over
   its floor), and for a boss `hp` and `name`) and `items`; `decorations` of the engine's table
   and of the project's world's (its `decorations` contribution, with the world's `models/indoor_decorations.yml`);
   `movers` (with `parts`, `block`, riders via `rides`); `plates`, `floors` (lava, water); `ladders`; `sounds`;
@@ -902,12 +919,17 @@ studio writes what they read since S8a, below).
   `tint`, `current`, `fog`): the party swims there; the surface the player sees is a platform with `solid: false`.
   `tint` multiplies the view by mix(1, tint, 0.6) while the eye is under; `fog` (`color_rgb` 0-255, `near_distance`,
   `far_distance`, optional `sky`) replaces the map's fog there; with `sky` above 0 the outdoor view's haze and sky colour
-  give way to it too (`sky: 1` for a sea seen from inside).
+  give way to it too (`sky: 1` for a sea seen from inside). Kore W-7: `follows: <door or mover id>` writes the scene's
+  `mover_door_id`, so the surface rises and falls with that door's or mover's travel (its first vertex), as MM9's
+  DrainWater volumes; the visible surface is a mover of its own that the same event moves.
 - **Turning movers** (merge point 30, A8's levers): a mover with `turn: {pivot: [x, y, height], axis: x|y|z, degrees}`
   in place of `travel` turns about that line from its start to its end (the scene's rotating mover, `mover.rotation`,
   eased; `speed` in degrees per second, default 90), its parts with it: a lever's arm and grip as one mover (FD-01's
   two linear movers per lever). The pivot's height is measured as `bottom` is; every corner stays in the room and
-  under its ceiling all the way round; nothing rides it.
+  under its ceiling all the way round; nothing rides it. Kore W-6: `turn.spin: {degrees_per_second, spin_up_seconds,
+  spin_down_seconds, start_on}` keeps it turning (the scene mover's `spin`; `degrees` may be left out: no swing of its
+  own), switched by `evt.SpinMover(<door number>, "on" | "off" | "toggle" | "reverse")`; `turn.bodies: ignore | hold |
+  reverse | push` is what its moving faces do to a body in their way.
 - **Two warnings** (merge point 30, A7): a ladder that climbs through a hole in a floor and stands less than 10 inside
   the hole's edge (its rails pass through the rim; edges on the ladder room's walls do not count); a wall panel over
   part of a doorway in its wall, or a `fit` panel over a whole one (the doorway cuts its picture).
