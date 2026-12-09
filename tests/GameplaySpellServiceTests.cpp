@@ -3,11 +3,15 @@
 #include "game/data/GameDataLoader.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayActionController.h"
+#include "game/gameplay/GameplayInputController.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SpellRules.h"
 #include "game/ui/GameplayOverlayAdapters.h"
+#include "game/ui/GameplaySoloBarSelector.h"
+#include "game/ui/GameplaySoloHud.h"
+#include "game/ui/GameplayUiRuntime.h"
 #include "tests/PartySpellTestHarness.h"
 
 #include <doctest/doctest.h>
@@ -15,6 +19,8 @@
 #include <algorithm>
 #include <algorithm>
 #include <filesystem>
+#include <fstream>
+#include <sstream>
 
 TEST_CASE("quick Heal goes to the member most in danger, else to the one it helps most (GAPS A7.2)")
 {
@@ -1196,4 +1202,111 @@ TEST_CASE("a bow shot with no actor under the crosshair flies at a standing dest
         CHECK_EQ(result.attack.mode, Game::CharacterAttackMode::Melee);
         CHECK(world.shots.empty());
     }
+}
+
+TEST_CASE("solo run on a touch screen: a tap on an action bar key casts under mouse look, a long press opens its "
+          "selector (issue #115)")
+{
+    using namespace OpenYAMM;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", Engine::AssetScaleTier::X1));
+    Game::GameDataLoader loader;
+    REQUIRE(loader.loadForHeadlessGameplay(assets));
+    Game::GameDataRepository data;
+    data.bind(loader);
+    Game::Party party;
+    party.seed(Tests::createSpellRegressionPartySeed());
+    Game::Character *pCaster = party.member(0);
+    REQUIRE(pCaster != nullptr);
+    pCaster->skills["BodyMagic"] = {"BodyMagic", 5, Game::SkillMastery::Normal};
+    pCaster->learnSpell(Game::spellIdValue(Game::SpellId::Heal));
+    pCaster->quickSpellName.clear();
+    pCaster->actionBar[2] = {Game::ActionBarSlotKind::Spell, uint32_t(Game::spellIdValue(Game::SpellId::Heal)), {}};
+    party.member(1)->health = 1;
+    Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Game::GameSession session;
+    session.bindDataRepository(&data);
+    session.bindActiveWorldRuntime(&world);
+    Game::GameplayScreenRuntime &runtime = session.gameplayScreenRuntime();
+    CastingSceneAdapter scene(party, world, loader.getSpellTable());
+    runtime.bindSceneAdapter(&scene);
+    // Modern controls, Android's default: play looks with the mouse, so a mouse's clicks need the free cursor.
+    Game::GameSettings settings;
+    settings.soloHudPreview = true;
+    REQUIRE(settings.controlScheme == Game::ControlScheme::Modern);
+    runtime.bindSettings(&settings);
+    std::ifstream layoutFile(sourceRoot / "assets_dev/engine/ui/gameplay/gameplay.yml");
+    std::ostringstream layoutText;
+    layoutText << layoutFile.rdbuf();
+    REQUIRE(session.gameplayUiRuntime().layoutManager().loadLayoutText("gameplay.yml", layoutText.str()));
+    REQUIRE(runtime.soloHud());
+    constexpr int Width = 1600;
+    constexpr int Height = 900;
+    const std::optional<Game::SoloHudRect> key = Game::GameplaySoloHud::barSlotRect(runtime, Width, Height, 2);
+    REQUIRE(key.has_value());
+
+    Game::GameplayInputFrame input = {};
+    input.screenWidth = Width;
+    input.screenHeight = Height;
+    input.pointerX = key->x + key->width / 2;
+    input.pointerY = key->y + key->height / 2;
+    const auto frame = [&]()
+    {
+        Game::GameplayInputController::updateSharedGameplayInputFrame(
+            session.gameplayScreenState(),
+            runtime,
+            session.gameplaySpellService(),
+            Game::GameplaySharedInputFrameConfig{
+                .pKeyboardState = input.keyboardState(),
+                .pInputFrame = &input,
+                .screenWidth = Width,
+                .screenHeight = Height,
+                .pointerX = input.pointerX,
+                .pointerY = input.pointerY,
+                .leftButtonPressed = input.leftMouseButton.held,
+                .rightButtonPressed = input.rightMouseButton.held,
+                .hasReadyMember = true,
+                .canBeginQuickCast = true,
+            });
+    };
+    const int spellPoints = pCaster->spellPoints;
+
+    // A mouse click under mouse look is not the bar's (the cursor is not free): as before.
+    input.leftMouseButton = {.held = true, .pressed = true};
+    frame();
+    CHECK_EQ(scene.casts, 0);
+    CHECK_EQ(pCaster->spellPoints, spellPoints);
+    input.leftMouseButton = {.released = true};
+    frame();
+
+    // The finger's tap on the key, one held frame and its release, casts the key's spell.
+    input.mobileHudTouch = true;
+    input.leftMouseButton = {.held = true, .pressed = true};
+    frame();
+    CHECK_EQ(scene.casts, 1);
+    CHECK_LT(pCaster->spellPoints, spellPoints);
+    CHECK_GT(party.member(1)->health, 1);
+    input.mobileHudTouch = false;
+    input.leftMouseButton = {.released = true};
+    frame();
+    CHECK_FALSE(Game::GameplaySoloBarSelector::isOpen(runtime));
+
+    // The Inspect button's right press over the key inspects it; it opens nothing.
+    input.rightMouseButton = {.held = true, .pressed = true};
+    frame();
+    CHECK_FALSE(Game::GameplaySoloBarSelector::isOpen(runtime));
+    input.rightMouseButton = {.released = true};
+    frame();
+
+    // A long press on the key opens its selector, the touch screen's Ctrl+click.
+    input.mobileLongPress = true;
+    input.rightMouseButton = {.held = true, .pressed = true};
+    frame();
+    CHECK(Game::GameplaySoloBarSelector::isOpen(runtime));
+    CHECK(Game::GameplaySoloBarSelector::takesPointer(runtime));
+    CHECK_EQ(scene.casts, 1);
+    runtime.bindSceneAdapter(nullptr);
+    runtime.bindSettings(nullptr);
 }

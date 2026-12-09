@@ -1960,10 +1960,12 @@ void MawSpellRules::updateAuras(Party &party, float deltaSeconds) const
     for (size_t memberIndex = 0; memberIndex < party.members().size(); ++memberIndex)
     {
         Character &member = *party.member(memberIndex);
-        const int pool = Party::effectiveMaximumSpellPoints(member) - reservedSpellPoints(party, memberIndex);
+        // A condition's lower maximum does not take any away (GameMechanics::characterSpellPointsCeiling).
+        const int pool =
+            GameMechanics::characterSpellPointsCeiling(member) - reservedSpellPoints(party, memberIndex);
         member.spellPoints = std::min(member.spellPoints, std::max(pool, 0));
         // A legendary 32 wearer's auras hold back hit points instead.
-        const int healthPool = Party::effectiveMaximumHealth(member) - reservedHitPoints(party, memberIndex);
+        const int healthPool = GameMechanics::characterHealthCeiling(member) - reservedHitPoints(party, memberIndex);
         member.health = std::min(member.health, std::max(healthPool, 1));
     }
 }

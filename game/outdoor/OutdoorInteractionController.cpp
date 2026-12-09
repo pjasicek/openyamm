@@ -573,6 +573,109 @@ std::optional<float> intersectOutdoorTerrainRay(
     return closestDistance;
 }
 
+// The nearest BModel wall (not a walkable floor) along the ray, up to maxDistance: a target past it is behind a wall.
+float nearestBlockingBModelDistance(
+    const OutdoorWorldRuntime *pWorldRuntime,
+    const OutdoorMapData &outdoorMapData,
+    const bx::Vec3 &rayOrigin,
+    const bx::Vec3 &rayDirection,
+    float maxDistance)
+{
+    float bestDistance = maxDistance;
+
+    const bx::Vec3 inspectEnd = {
+        rayOrigin.x + rayDirection.x * maxDistance,
+        rayOrigin.y + rayDirection.y * maxDistance,
+        rayOrigin.z + rayDirection.z * maxDistance
+    };
+    std::vector<size_t> candidateFaceIndices;
+
+    if (pWorldRuntime != nullptr)
+    {
+        constexpr float FaceCandidatePadding = 16.0f;
+        pWorldRuntime->collectOutdoorFaceCandidates(
+            std::min(rayOrigin.x, inspectEnd.x) - FaceCandidatePadding,
+            std::min(rayOrigin.y, inspectEnd.y) - FaceCandidatePadding,
+            std::max(rayOrigin.x, inspectEnd.x) + FaceCandidatePadding,
+            std::max(rayOrigin.y, inspectEnd.y) + FaceCandidatePadding,
+            candidateFaceIndices);
+    }
+    if (pWorldRuntime != nullptr)
+    {
+        for (size_t candidateFaceIndex : candidateFaceIndices)
+        {
+            const OutdoorFaceGeometryData *pFaceGeometry =
+                pWorldRuntime->outdoorFace(candidateFaceIndex);
+
+            if (pFaceGeometry == nullptr
+                || !pFaceGeometry->hasPlane
+                || pFaceGeometry->isWalkable
+                || outdoorFaceHasInvisibleAttribute(pFaceGeometry->attributes))
+            {
+                continue;
+            }
+
+            if (inspectEnd.x < pFaceGeometry->minX - 16.0f && rayOrigin.x < pFaceGeometry->minX - 16.0f)
+            {
+                continue;
+            }
+
+            if (inspectEnd.x > pFaceGeometry->maxX + 16.0f && rayOrigin.x > pFaceGeometry->maxX + 16.0f)
+            {
+                continue;
+            }
+
+            if (inspectEnd.y < pFaceGeometry->minY - 16.0f && rayOrigin.y < pFaceGeometry->minY - 16.0f)
+            {
+                continue;
+            }
+
+            if (inspectEnd.y > pFaceGeometry->maxY + 16.0f && rayOrigin.y > pFaceGeometry->maxY + 16.0f)
+            {
+                continue;
+            }
+
+            float factor = 0.0f;
+            bx::Vec3 point = {0.0f, 0.0f, 0.0f};
+
+            if (!intersectOutdoorSegmentWithFace(*pFaceGeometry, rayOrigin, inspectEnd, factor, point))
+            {
+                continue;
+            }
+
+            const float distance = maxDistance * factor;
+            bestDistance = std::min(bestDistance, distance);
+        }
+    }
+    else
+    {
+        for (size_t bModelIndex = 0; bModelIndex < outdoorMapData.bmodels.size(); ++bModelIndex)
+        {
+            const OutdoorBModel &bModel = outdoorMapData.bmodels[bModelIndex];
+
+            for (size_t faceIndex = 0; faceIndex < bModel.faces.size(); ++faceIndex)
+            {
+                const OutdoorBModelFace &face = bModel.faces[faceIndex];
+
+                if (outdoorFaceHasInvisibleAttribute(face.attributes) || face.vertexIndices.size() < 3)
+                {
+                    continue;
+                }
+
+                const std::optional<float> faceDistance =
+                    intersectOutdoorFaceRay(bModel, face, rayOrigin, rayDirection);
+
+                if (faceDistance)
+                {
+                    bestDistance = std::min(bestDistance, *faceDistance);
+                }
+            }
+        }
+    }
+
+    return bestDistance;
+}
+
 } // namespace
 
 std::optional<size_t> OutdoorInteractionController::resolveSpellActionHoveredActorIndex(const OutdoorGameView &view)
@@ -3091,10 +3194,16 @@ bool OutdoorInteractionController::hitTestActorBillboard(
     const float halfWidth = worldWidth * 0.5f;
     const bx::Vec3 cameraRight = {pViewMatrix[0], pViewMatrix[4], pViewMatrix[8]};
     const bx::Vec3 cameraUp = {pViewMatrix[1], pViewMatrix[5], pViewMatrix[9]};
+    // The sprite as drawn: standing on the drawn ground (OutdoorGameView::terrainGroundLift).
+    const float groundLift = pRuntimeActor != nullptr && view.m_pOutdoorWorldRuntime != nullptr
+        ? view.terrainGroundLift(size_t(pRuntimeActor - view.m_pOutdoorWorldRuntime->mapActorState(0)),
+            pRuntimeActor->preciseX, pRuntimeActor->preciseY, pRuntimeActor->preciseZ)
+        : view.terrainGroundLift(std::nullopt, static_cast<float>(actorX), static_cast<float>(actorY),
+            static_cast<float>(actorZ));
     const bx::Vec3 center = spriteBillboardCenter(
         static_cast<float>(actorX),
         static_cast<float>(actorY),
-        static_cast<float>(actorZ),
+        static_cast<float>(actorZ) + groundLift,
         cameraRight, cameraUp, *pTextureHandle, spriteScale, resolvedTexture.mirrored);
     const bx::Vec3 right = {
         cameraRight.x * halfWidth,
@@ -4224,6 +4333,31 @@ OutdoorGameView::InspectHit OutdoorInteractionController::inspectBModelFace(
         }
     }
 
+    // The interaction pick skips walls that cannot be used, so a door, event object or item behind a wall would be
+    // reached through it (issue #32): a wall nearer than the target blocks it. The ray is walked only up to the target.
+    // Decorations and actors may stand partly inside a wall and keep the pick they had.
+    if (facePickMode == FacePickMode::InteractionActivatable
+        && bestHit.hasHit
+        && (bestHit.kind == "face"
+            || bestHit.kind == "entity"
+            || bestHit.kind == "world_item"
+            || bestHit.kind == "object"))
+    {
+        constexpr float BlockingDistanceEpsilon = 1.0f;
+        const float blockingDistance = nearestBlockingBModelDistance(
+            view.m_pOutdoorWorldRuntime,
+            outdoorMapData,
+            rayOrigin,
+            rayDirection,
+            bestHit.distance);
+
+        if (blockingDistance + BlockingDistanceEpsilon < bestHit.distance)
+        {
+            bestHit = {};
+            bestHit.distance = std::numeric_limits<float>::max();
+        }
+    }
+
     if (!bestHit.hasHit && terrainBlockDistance < std::numeric_limits<float>::max())
     {
         bestHit.hasHit = true;
@@ -4267,99 +4401,8 @@ OutdoorGameView::InspectHit OutdoorInteractionController::pickKeyboardInteractio
     const auto nearestBModelGeometryDistance =
         [&](const bx::Vec3 &rayOrigin, const bx::Vec3 &rayDirection, float maxDistance) -> float
         {
-            float bestDistance = maxDistance;
-
-            const bx::Vec3 inspectEnd = {
-                rayOrigin.x + rayDirection.x * maxDistance,
-                rayOrigin.y + rayDirection.y * maxDistance,
-                rayOrigin.z + rayDirection.z * maxDistance
-            };
-            std::vector<size_t> candidateFaceIndices;
-
-            if (view.m_pOutdoorWorldRuntime != nullptr)
-            {
-                constexpr float FaceCandidatePadding = 16.0f;
-                view.m_pOutdoorWorldRuntime->collectOutdoorFaceCandidates(
-                    std::min(rayOrigin.x, inspectEnd.x) - FaceCandidatePadding,
-                    std::min(rayOrigin.y, inspectEnd.y) - FaceCandidatePadding,
-                    std::max(rayOrigin.x, inspectEnd.x) + FaceCandidatePadding,
-                    std::max(rayOrigin.y, inspectEnd.y) + FaceCandidatePadding,
-                    candidateFaceIndices);
-            }
-            if (view.m_pOutdoorWorldRuntime != nullptr)
-            {
-                for (size_t candidateFaceIndex : candidateFaceIndices)
-                {
-                    const OutdoorFaceGeometryData *pFaceGeometry =
-                        view.m_pOutdoorWorldRuntime->outdoorFace(candidateFaceIndex);
-
-                    if (pFaceGeometry == nullptr
-                        || !pFaceGeometry->hasPlane
-                        || pFaceGeometry->isWalkable
-                        || outdoorFaceHasInvisibleAttribute(pFaceGeometry->attributes))
-                    {
-                        continue;
-                    }
-
-                    if (inspectEnd.x < pFaceGeometry->minX - 16.0f && rayOrigin.x < pFaceGeometry->minX - 16.0f)
-                    {
-                        continue;
-                    }
-
-                    if (inspectEnd.x > pFaceGeometry->maxX + 16.0f && rayOrigin.x > pFaceGeometry->maxX + 16.0f)
-                    {
-                        continue;
-                    }
-
-                    if (inspectEnd.y < pFaceGeometry->minY - 16.0f && rayOrigin.y < pFaceGeometry->minY - 16.0f)
-                    {
-                        continue;
-                    }
-
-                    if (inspectEnd.y > pFaceGeometry->maxY + 16.0f && rayOrigin.y > pFaceGeometry->maxY + 16.0f)
-                    {
-                        continue;
-                    }
-
-                    float factor = 0.0f;
-                    bx::Vec3 point = {0.0f, 0.0f, 0.0f};
-
-                    if (!intersectOutdoorSegmentWithFace(*pFaceGeometry, rayOrigin, inspectEnd, factor, point))
-                    {
-                        continue;
-                    }
-
-                    const float distance = maxDistance * factor;
-                    bestDistance = std::min(bestDistance, distance);
-                }
-            }
-            else
-            {
-                for (size_t bModelIndex = 0; bModelIndex < outdoorMapData.bmodels.size(); ++bModelIndex)
-                {
-                    const OutdoorBModel &bModel = outdoorMapData.bmodels[bModelIndex];
-
-                    for (size_t faceIndex = 0; faceIndex < bModel.faces.size(); ++faceIndex)
-                    {
-                        const OutdoorBModelFace &face = bModel.faces[faceIndex];
-
-                        if (outdoorFaceHasInvisibleAttribute(face.attributes) || face.vertexIndices.size() < 3)
-                        {
-                            continue;
-                        }
-
-                        const std::optional<float> faceDistance =
-                            intersectOutdoorFaceRay(bModel, face, rayOrigin, rayDirection);
-
-                        if (faceDistance)
-                        {
-                            bestDistance = std::min(bestDistance, *faceDistance);
-                        }
-                    }
-                }
-            }
-
-            return bestDistance;
+            return nearestBlockingBModelDistance(
+                view.m_pOutdoorWorldRuntime, outdoorMapData, rayOrigin, rayDirection, maxDistance);
         };
     // The usable target nearest the crosshair, weighed by how far it is, as indoors: the crosshair hit itself is tried
     // first by GameplayInteractionController::pickKeyboardUseTarget.

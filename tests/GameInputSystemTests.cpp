@@ -471,6 +471,65 @@ TEST_CASE("Android overlay taps click on release and long presses inspect")
     update(carried);
     CHECK_FALSE(carried.frame().leftMouseButton.held);
 }
+
+TEST_CASE("Android solo bar keys in play: a tap clicks on release, also while moving; a long press is the right button")
+{
+    // Issue #115: the bar's keys are a long-press control in play, where other HUD fingers press at once.
+    const int width = 1600;
+    const int height = 900;
+    const std::array<GameplayTouchControl, 1> controls = {{{GameplayTouchRole::HudLongPress, 10, 100, 60, 400}}};
+    const auto event = [&](GameInputSystem &input, uint32_t type, int finger, float x, float y)
+    {
+        SDL_Event touch = {};
+        touch.type = type;
+        touch.tfinger.timestamp = SDL_GetTicksNS();
+        touch.tfinger.fingerID = finger;
+        touch.tfinger.x = x / width;
+        touch.tfinger.y = y / height;
+        input.handleSdlEvent(touch);
+    };
+    // Play: the gameplay touch controls on, long-press inspection off.
+    const auto update = [&](GameInputSystem &input)
+    {
+        input.updateFromEngineInput(width, height, 0, GameSettings{}, false, true, false, false, true, false, controls);
+    };
+
+    GameInputSystem tap;
+    event(tap, SDL_EVENT_FINGER_DOWN, 1, 40, 300);
+    update(tap);
+    CHECK_FALSE(tap.frame().leftMouseButton.held);
+    event(tap, SDL_EVENT_FINGER_UP, 1, 40, 300);
+    update(tap);
+    CHECK(tap.frame().leftMouseButton.pressed);
+    CHECK(tap.frame().mobileHudTouch);
+    update(tap);
+    CHECK(tap.frame().leftMouseButton.released);
+    CHECK_FALSE(tap.frame().mobileHudTouch);
+
+    // A thumb on the movement stick does not swallow the tap.
+    GameInputSystem moving;
+    event(moving, SDL_EVENT_FINGER_DOWN, 2, 200, 700);
+    update(moving);
+    event(moving, SDL_EVENT_FINGER_DOWN, 1, 40, 300);
+    update(moving);
+    event(moving, SDL_EVENT_FINGER_UP, 1, 40, 300);
+    update(moving);
+    CHECK(moving.frame().leftMouseButton.pressed);
+    CHECK(moving.frame().mobileHudTouch);
+
+    GameInputSystem hold;
+    event(hold, SDL_EVENT_FINGER_DOWN, 1, 40, 300);
+    update(hold);
+    SDL_Delay(420);
+    update(hold);
+    CHECK(hold.frame().rightMouseButton.pressed);
+    CHECK(hold.frame().mobileLongPress);
+    CHECK_FALSE(hold.frame().leftMouseButton.held);
+    event(hold, SDL_EVENT_FINGER_UP, 1, 40, 300);
+    update(hold);
+    CHECK(hold.frame().rightMouseButton.released);
+    CHECK_FALSE(hold.frame().leftMouseButton.held);
+}
 #endif
 
 TEST_CASE("default settings disable Ctrl turbo movement without suppressing modifier keys")

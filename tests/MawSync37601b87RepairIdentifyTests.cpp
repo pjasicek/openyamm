@@ -13,6 +13,7 @@
 #include "game/rules/maw/MawRules.h"
 #include "game/tables/ItemTable.h"
 #include "tests/RegressionGameData.h"
+#include "tests/SaveIndoorResetCarryCuts.h"
 
 #include <algorithm>
 #include <bit>
@@ -545,9 +546,11 @@ TEST_CASE("Save version 208 keeps an item's repair and identify failures; a 207 
     REQUIRE_EQ(counts.size(), 4u);
     CHECK_EQ(counts[1], counts[0] + 1);
     CHECK_EQ(counts[3], counts[2] + 1);
-    // Nor what version 211 added.
+    // Nor what versions 211 and 214 added.
     std::vector<size_t> cuts = timeStopOffsets(save, bytes);
     cuts.insert(cuts.end(), counts.begin(), counts.end());
+    const std::vector<size_t> resetCarryBytes = SaveIndoorResetCarryCuts::offsets(save);
+    cuts.insert(cuts.end(), resetCarryBytes.begin(), resetCarryBytes.end());
     std::sort(cuts.rbegin(), cuts.rend());
 
     for (const size_t offset : cuts)

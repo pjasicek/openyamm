@@ -283,6 +283,13 @@ Built as layout A behind a Skills / Talents switch, not as a separate page: see 
   from 4:3 to 21:9 (`GameplayHudGeometryTests`, "solo action bar on touch screens"). Desktop keeps the left column.
 - A long press shows the tooltip. Dragging and assigning happen in the spellbook and special-skills screens, not on
   the bar.
+- **Built 2026-12-09** (issue #115: a tap on a key did nothing). Android plays under the Modern controls' mouse look,
+  where the bar took a click only from the free cursor; a finger on the HUD now counts as a free pointer
+  (`GameplayInputFrame::mobileHudTouch`). The bar's keys are a long-press touch zone (`GameplayTouchRole::HudLongPress`):
+  a tap uses the key on release, as a left click does (no hold-to-repeat on touch), also while the other thumb holds
+  the movement stick; a still finger for 0.4 s opens the key's slot selector, touch's Ctrl+click
+  (`GameplayInputFrame::mobileLongPress`). The open selector takes every touch. The Inspect button and a tap still
+  inspect a key. The hover hint reads "{name} (tap: use, hold: change this key)".
 - The unit frame and buff rows use the desktop layout. A tap on a buff opens its inspect view.
 
 ## Scale, localization, performance

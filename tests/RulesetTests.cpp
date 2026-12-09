@@ -15,6 +15,7 @@
 #include "game/rules/LootFilter.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/SpellTable.h"
+#include "tests/SaveIndoorResetCarryCuts.h"
 
 #include <doctest/doctest.h>
 
@@ -641,7 +642,8 @@ void erasePartyPouches(std::vector<uint8_t> &bytes, const OpenYAMM::Game::GameSa
 }
 
 // Saves before version 205 keep no implant kill count on their items (InventoryItem::implantKills): cuts its four bytes
-// from every item the save holds, found by a probe save whose items carry markers. The first cut, on the save as written.
+// from every item the save holds, found by a probe save whose items carry markers. The first cut after version 214's
+// (SaveIndoorResetCarryCuts, in the map states after the party), on the save as written.
 void eraseItemImplantKills(std::vector<uint8_t> &bytes, const OpenYAMM::Game::GameSaveData &save)
 {
     OpenYAMM::Game::GameSaveData probe = save;
@@ -697,8 +699,9 @@ void eraseItemImplantKills(std::vector<uint8_t> &bytes, const OpenYAMM::Game::Ga
     const std::filesystem::path path = makeTemporaryRoot("implant_kill_probe").replace_extension(".oysav");
     std::string error;
     REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, probe, error), error);
-    const std::vector<uint8_t> probeBytes = readBytes(path);
+    std::vector<uint8_t> probeBytes = readBytes(path);
     std::filesystem::remove(path);
+    SaveIndoorResetCarryCuts::erase(probe, probeBytes);
     REQUIRE_EQ(probeBytes.size(), bytes.size());
     std::vector<size_t> offsets;
 
@@ -1095,6 +1098,7 @@ TEST_CASE("an outdoor spawn keeps its original and combat headings when saved, i
     CHECK(restored->outdoorWorld.mapActors[1].yawRadians == actors[1].yawRadians);
 
     auto bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseItemImplantKills(bytes, save);
     eraseArcaneTimeStop(bytes, save);
     eraseActorArcaneStates(bytes, actors);
@@ -1131,6 +1135,7 @@ TEST_CASE("saves written before rulesets load as the Standard ruleset")
     REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, save, error), error);
 
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     erasePlaythroughStatistics(bytes);
@@ -1202,6 +1207,7 @@ TEST_CASE("the save list reads a save's summary alone, and older saves' summary 
         restored->ruleset, restored->saveName, restored->previewBmp});
 
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     erasePlaythroughStatistics(bytes);
@@ -1241,6 +1247,7 @@ TEST_CASE("saves with the retired per-game loot choice load without it")
     // Versions 172 to 177 wrote the choice as the ruleset's last byte, in the summary block before the name, the
     // preview and the playthrough id and time. Put one back (off) and stamp version 177.
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
     constexpr size_t HeaderSize = 8 + sizeof(uint32_t);
     constexpr size_t PlaythroughSize = sizeof(uint64_t) + sizeof(double);
@@ -1284,6 +1291,7 @@ TEST_CASE("saves before the Bow preference load with the bow on")
     // The summary block holds the map, the time, the ruleset, the name and the preview; the Bow preference (version
     // 154) is the ruleset's last byte, after the trainer hints (152). Cut it and stamp version 153.
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     constexpr size_t HeaderSize = 8 + sizeof(uint32_t);
@@ -1331,6 +1339,7 @@ TEST_CASE("saves before the MM9 hirelings load with none")
 
     // Cut the party's hireling count (version 157) and stamp version 154 (before the last outdoor map, 155).
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     eraseMm9HirelingCount(bytes, completionMarker);
@@ -1375,6 +1384,7 @@ TEST_CASE("saves before the MM9 formation load without member cells and with neu
 
     // Cut the party's formation cell count (version 158) and stamp version 157.
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseSoloRun(bytes, save);
     moveSummaryPlaythroughToLegacyPlace(bytes);
     std::array<uint8_t, sizeof(cellMarker)> markerBytes = {};
@@ -2172,8 +2182,9 @@ TEST_CASE("saves of version 192 load their two pouches, with an empty quest pouc
     save.party.pouches[size_t(ItemPouch::Alchemy)] = {potion, potion};
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(path, save, error));
     std::vector<uint8_t> bytes = readBytes(path);
-    // The three pouch items as written, with their kill counts (205), which are cut first.
+    // The three pouch items as written, with their kill counts (205), which are cut first after version 214's.
     const size_t pouchItemsSize = bytes.size() - emptySize;
+    SaveIndoorResetCarryCuts::erase(save, bytes);
     eraseItemImplantKills(bytes, save);
     // The quest pouch's empty count follows the two pouches' counts and their three items, the waiting given items'
     // (version 199) follows it and the loot pouch's (202) ends the party.
@@ -2218,6 +2229,7 @@ TEST_CASE("saves keep the items an event gave that wait for room")
     const std::filesystem::path path = makeTemporaryRoot("waiting_given").replace_extension(".oysav");
     REQUIRE(OpenYAMM::Game::saveGameDataToPath(path, older, error));
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::erase(older, bytes);
     // The items' kill counts (205) first; none lies before the pouches in this save.
     eraseItemImplantKills(bytes, older);
     // The waiting given items' empty count after the crafting, alchemy and quest pouches', and the loot pouch's (202).
@@ -2251,6 +2263,7 @@ TEST_CASE("saves before the solo run load as party games")
         std::string error;
         REQUIRE(OpenYAMM::Game::saveGameDataToPath(path, save, error));
         std::vector<uint8_t> bytes = readBytes(path);
+        SaveIndoorResetCarryCuts::erase(save, bytes);
         eraseSoloRun(bytes, save);
         // Version 180: the last before the solo run (181) and its talents (182).
         const uint32_t previousVersion = 180;

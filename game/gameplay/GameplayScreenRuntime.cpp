@@ -778,8 +778,9 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
     {
         return controls;
     }
-    // The formation builder takes every touch (drags, Cancel, Accept): nothing moves or turns under it.
-    if (interactionState().formationBuilder.open)
+    // The formation builder and the solo bar's slot selector take every touch (drags, Cancel, Accept, a row, a tab):
+    // nothing moves or turns under them.
+    if (interactionState().formationBuilder.open || interactionState().soloBarSelector.open)
     {
         controls.push_back({GameplayTouchRole::Hud, 0, 0, static_cast<float>(width), static_cast<float>(height)});
         return controls;
@@ -797,10 +798,11 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
     {
         append(pId);
     }
-    // A solo run's action bar: a finger on a key presses it rather than starting the movement stick or the camera.
+    // A solo run's action bar: a finger on a key presses it rather than starting the movement stick or the camera; a
+    // tap uses the key, a long press opens its slot selector (issue #115).
     if (soloHud())
     {
-        append("SoloActionBar");
+        append("SoloActionBar", GameplayTouchRole::HudLongPress);
     }
     if (interactionState().followerPanelOpen)
     {

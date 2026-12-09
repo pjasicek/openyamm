@@ -1,5 +1,6 @@
 #include "game/maps/SaveGame.h"
 
+#include <cstring>
 #include <iostream>
 #include <set>
 
@@ -182,6 +183,38 @@ int main(int argc, char **argv)
         result["outdoor"]["world_item_count"] = save->outdoorWorld.worldItems.size();
         const OutdoorMoveState &movement = save->outdoorParty.movementState;
         result["outdoor"]["party_position"] = std::vector<float>{movement.x, movement.y, movement.footZ};
+    }
+    // The stored states of the other maps the party has visited: their chests.
+    for (const auto &[mapFileName, state] : save->indoorSceneStates)
+    {
+        YAML::Node node = worldNode(state.worldRuntime);
+        node["layout_identity"] = state.mapLayoutIdentity;
+        if (state.mapDeltaData)
+        {
+            // The chests' own records: flags and the first int32 of each item record (its item id; < 0 is random).
+            for (const MapDeltaChest &chest : state.mapDeltaData->chests)
+            {
+                YAML::Node entry;
+                entry["flags"] = chest.flags;
+                entry["raw_item_ids"] = YAML::Node(YAML::NodeType::Sequence);
+                entry["raw_item_ids"].SetStyle(YAML::EmitterStyle::Flow);
+                for (size_t offset = 0; offset + sizeof(int32_t) <= chest.rawItems.size(); offset += 36)
+                {
+                    int32_t itemId = 0;
+                    std::memcpy(&itemId, chest.rawItems.data() + offset, sizeof(itemId));
+                    if (itemId != 0)
+                    {
+                        entry["raw_item_ids"].push_back(itemId);
+                    }
+                }
+                node["delta_chests"].push_back(entry);
+            }
+        }
+        result["indoor_map_states"][mapFileName] = node;
+    }
+    for (const auto &[mapFileName, state] : save->outdoorWorldStates)
+    {
+        result["outdoor_map_states"][mapFileName]["materialized_chests"] = worldNode(state)["materialized_chests"];
     }
     if (save->hasIndoorSceneState)
     {

@@ -424,7 +424,7 @@ elements:
     - id: SettingsControlsKeyboardButton
       anchor: top_left
       offset_x: 0.0
-      offset_y: 695.9128
+      offset_y: 785.2802
       width: 118.6501
       height: 20.2667
       z_index: 10
@@ -1201,7 +1201,7 @@ elements:
     - id: SettingsControlsGamepadSwapAbLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 685.6416
+      offset_y: 685.6461
       width: 423.7333
       height: 14.0752
       z_index: 10
@@ -1218,9 +1218,9 @@ elements:
     - id: SettingsControlsGamepadSwapAbDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 701.8501
+      offset_y: 701.8546
       width: 423.7333
-      height: 11.5168
+      height: 23.0336
       z_index: 10
       visible: true
       interactive: false
@@ -1235,7 +1235,53 @@ elements:
     - id: SettingsControlsGamepadSwapAbControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 683.4212
+      offset_y: 689.1882
+      width: 70.4
+      height: 32.158
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_toggle_off.png
+        selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsControlsGamepadRumbleLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 736.0882
+      width: 423.7333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Rumble
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadRumbleDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 752.2967
+      width: 423.7333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: The pad shakes when the party takes a blow, harder the bigger the blow.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadRumbleControl
+      anchor: top_left
+      offset_x: 453.3333
+      offset_y: 733.8719
       width: 70.4
       height: 32.158
       z_index: 10

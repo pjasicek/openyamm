@@ -273,6 +273,58 @@ std::string SkillRules::statTooltip(
     const auto stat = std::find_if(std::begin(stats), std::end(stats),
         [&statName](const std::pair<const char *, int> &entry) { return statName == entry.first; });
 
+    // The Condition row: every active condition, and the one that changes the primary stats (MM6-MM8 apply only it).
+    if (statName == "Condition")
+    {
+        std::vector<std::string> names;
+
+        for (size_t index = 0; index < CharacterConditionCount; ++index)
+        {
+            if (!character.conditions.test(index))
+            {
+                continue;
+            }
+
+            // The three poisons (and diseases) share one name.
+            const std::string name = Engine::localizeKnown(GameMechanics::conditionName(CharacterCondition(index)));
+
+            if (std::find(names.begin(), names.end(), name) == names.end())
+            {
+                names.push_back(name);
+            }
+        }
+
+        if (names.empty())
+        {
+            return table;
+        }
+
+        std::string list;
+
+        for (const std::string &name : names)
+        {
+            list += (list.empty() ? "" : ", ") + name;
+        }
+
+        text += "\n" + Engine::tr("Active conditions: {conditions}", {{"conditions", list}});
+        const std::optional<CharacterCondition> statCondition = GameMechanics::statDeterminingCondition(character);
+        bool changesStats = false;
+
+        for (uint32_t rawStatId = 0x20; rawStatId <= 0x26; ++rawStatId)
+        {
+            changesStats = changesStats || GameMechanics::conditionStatPercent(character, rawStatId) != 100;
+        }
+
+        if (statCondition && changesStats)
+        {
+            text += "\n"
+                + Engine::tr("Primary stats changed by: {condition}",
+                    {{"condition", Engine::localizeKnown(GameMechanics::conditionName(*statCondition))}});
+        }
+
+        return finish(text);
+    }
+
     if (stat == std::end(stats))
     {
         return table;

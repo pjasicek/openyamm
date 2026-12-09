@@ -36,7 +36,6 @@ float resolveEventPartyBuffDurationSeconds(uint32_t spellId, uint32_t skillLevel
         case SpellId::TorchLight:
         case SpellId::WizardEye:
         case SpellId::Fly:
-        case SpellId::WaterWalk:
         case SpellId::DetectLife:
         case SpellId::ProtectionFromMagic:
         case SpellId::Glamour:
@@ -52,6 +51,7 @@ float resolveEventPartyBuffDurationSeconds(uint32_t spellId, uint32_t skillLevel
                 ? secondsFromHours(static_cast<float>(skillLevel))
                 : secondsFromMinutes(static_cast<float>(10 * skillLevel));
 
+        case SpellId::WaterWalk:
         case SpellId::FeatherFall:
             if (mastery == SkillMastery::Normal)
             {

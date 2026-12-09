@@ -350,8 +350,14 @@ float OutdoorTerrainMaterials::renderedHeight(float x, float y) const
     {
         return m_renderedHeights[size_t(row) * size_t(m_renderedSide) + size_t(column)];
     };
-    return std::lerp(std::lerp(at(u0, v0), at(u0 + 1, v0), u - float(u0)),
-        std::lerp(at(u0, v0 + 1), at(u0 + 1, v0 + 1), u - float(u0)), v - float(v0));
+    // On the mesh's own triangles, split from the north-west to the south-east corner (createMesh): across a steep
+    // quad a bilinear blend of its corners lies far off the drawn faces.
+    const float fu = u - float(u0);
+    const float fv = v - float(v0);
+    const float northWest = at(u0, v0);
+    const float southEast = at(u0 + 1, v0 + 1);
+    return fu >= fv ? northWest + fu * (at(u0 + 1, v0) - northWest) + fv * (southEast - at(u0 + 1, v0))
+                    : northWest + fv * (at(u0, v0 + 1) - northWest) + fu * (southEast - at(u0, v0 + 1));
 }
 
 void OutdoorTerrainMaterials::bind(const OutdoorLightingData *pBakedLighting, bool directSun, bool antiTiling,

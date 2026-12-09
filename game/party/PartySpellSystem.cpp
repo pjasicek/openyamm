@@ -1073,7 +1073,6 @@ float resolvePartyBuffDurationSeconds(uint32_t spellId, uint32_t skillLevel, Ski
         case SpellId::TorchLight:
         case SpellId::WizardEye:
         case SpellId::Fly:
-        case SpellId::WaterWalk:
         case SpellId::DetectLife:
         case SpellId::ProtectionFromMagic:
         case SpellId::Glamour:
@@ -1089,6 +1088,7 @@ float resolvePartyBuffDurationSeconds(uint32_t spellId, uint32_t skillLevel, Ski
         case SpellId::MindResistance:
         case SpellId::BodyResistance:
             return secondsFromHours(static_cast<float>(skillLevel));
+        case SpellId::WaterWalk:
         case SpellId::FeatherFall:
             if (mastery == SkillMastery::Normal)
             {

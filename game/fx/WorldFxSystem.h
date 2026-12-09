@@ -355,6 +355,19 @@ public:
     {
         m_itemGroundSampler = std::move(sampler);
     }
+    // How far a creature's body is drawn above its feet (x, y, footZ) so that it stands on the drawn ground: outdoors
+    // the smoothed terrain departs from the native triangles creatures walk on. Draw-only: the actor's own height and
+    // what gameplay reads from the model stay at its feet. actorIndex: a map actor; empty for a co-op player's body.
+    // No sampler (indoors, headless): 0.
+    using GroundLiftSampler = std::function<float(std::optional<size_t> actorIndex, float x, float y, float footZ)>;
+    void setGroundLiftSampler(GroundLiftSampler sampler)
+    {
+        m_groundLiftSampler = std::move(sampler);
+    }
+    float groundLift(std::optional<size_t> actorIndex, float x, float y, float footZ) const
+    {
+        return m_groundLiftSampler ? m_groundLiftSampler(actorIndex, x, y, footZ) : 0.0f;
+    }
     // Whether a projectile's native sprite draws: not when a model presents it; else its gameplay visual mode unless
     // its binding overrides it.
     bool projectileShowsNativeSprite(const GameplayProjectilePresentationState &projectile) const;
@@ -621,6 +634,8 @@ private:
         bool corpseStandIn = false;
         // The held items its attachments show (syncActorHeldItems): "model\nnode" per item, in order.
         std::vector<std::string> heldItemKeys;
+        // The ground lift the body was last posed with (groundLift); actorLaunchPoint takes it off again.
+        float groundLift = 0.0f;
         // Placement last sampled: a burning model outlives its actor in it (burningRemains).
         Engine::ModelTransform transform;
         bool initialized = false;
@@ -1101,6 +1116,7 @@ private:
     bool m_plainItemSparkle = true;
     const ItemTable *m_pItemTable = nullptr;
     ItemGroundSampler m_itemGroundSampler;
+    GroundLiftSampler m_groundLiftSampler;
     // An item's model, or the placeholder (placeholder set) when its icon has none or its model fails to load.
     const LoadedItemModel &loadedItemModel(const GameplayWorldItemPresentationState &item, bool &placeholder);
     void syncItemModels(GameSession &session, float deltaSeconds);

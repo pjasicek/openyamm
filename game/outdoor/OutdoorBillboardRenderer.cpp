@@ -1419,10 +1419,13 @@ void OutdoorBillboardRenderer::prepareKeyboardInteractionBillboardCache(
                 const float worldWidth = static_cast<float>(pTexture->width) * spriteScale;
                 const float worldHeight = static_cast<float>(pTexture->height) * spriteScale;
                 const float halfWidth = worldWidth * 0.5f;
+                // Where the sprite is drawn: standing on the drawn ground (OutdoorGameView::terrainGroundLift).
+                const float groundLift = view.terrainGroundLift(actorIndex, pActorState->preciseX,
+                    pActorState->preciseY, pActorState->preciseZ);
                 const bx::Vec3 center = spriteBillboardCenter(
                     static_cast<float>(pActorState->x),
                     static_cast<float>(pActorState->y),
-                    static_cast<float>(pActorState->z),
+                    static_cast<float>(pActorState->z) + groundLift,
                     cameraRight, cameraUp, *pTexture, spriteScale, resolvedTexture.mirrored);
                 const bx::Vec3 right = {
                     cameraRight.x * halfWidth,
@@ -2547,6 +2550,15 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
                 return;
             }
 
+            // The body stands on the drawn ground (OutdoorGameView::terrainGroundLift), its health bar and quest
+            // marker with it; the world model's pose takes the same lift.
+            const float groundLift = pRuntimeActor != nullptr
+                ? view.terrainGroundLift(runtimeActorIndex, pRuntimeActor->preciseX, pRuntimeActor->preciseY,
+                    pRuntimeActor->preciseZ)
+                : view.terrainGroundLift(std::nullopt, static_cast<float>(actorX), static_cast<float>(actorY),
+                    static_cast<float>(actorZ));
+            const float drawnDeltaZ = deltaZ + groundLift;
+
             const bool contextHighlighted =
                 runtimeActorIndex.has_value()
                 && contextActionHighlightsActor(pContextActionHit, *runtimeActorIndex);
@@ -2582,7 +2594,8 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
                 view.m_worldFxSystem.setActorModelOutline(drawItem.actorIndex, hoveredOutlineColorAbgr);
                 drawItem.x = static_cast<float>(actorX);
                 drawItem.y = static_cast<float>(actorY);
-                drawItem.z = static_cast<float>(actorZ) - view.m_worldFxSystem.actorCorpseSinkDepth(*runtimeActorIndex);
+                drawItem.z = static_cast<float>(actorZ) + groundLift
+                    - view.m_worldFxSystem.actorCorpseSinkDepth(*runtimeActorIndex);
                 drawItem.distanceSquared = distanceSquared;
                 drawItem.cameraDepth = deltaX * cameraForward.x + deltaY * cameraForward.y + deltaZ * cameraForward.z;
                 const float standingTop = view.m_worldFxSystem.actorModelStandingTop(*runtimeActorIndex)
@@ -2592,7 +2605,7 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
                 if (pRuntimeActor != nullptr)
                 {
                     considerActorHealthBar(drawItem, *pRuntimeActor, *runtimeActorIndex,
-                        {deltaX, deltaY, deltaZ + standingTop * 0.5f}, static_cast<float>(actorRadius),
+                        {deltaX, deltaY, drawnDeltaZ + standingTop * 0.5f}, static_cast<float>(actorRadius),
                         standingTop * 0.5f);
                 }
 
@@ -2691,7 +2704,7 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
             drawItem.x = static_cast<float>(actorX);
             drawItem.y = static_cast<float>(actorY);
             // A slain creature's sprite sinks into the ground before its loot satchel appears.
-            drawItem.z = static_cast<float>(actorZ)
+            drawItem.z = static_cast<float>(actorZ) + groundLift
                 - (runtimeActorIndex ? view.m_worldFxSystem.actorCorpseSinkDepth(*runtimeActorIndex) : 0.0f);
             drawItem.heightScale =
                 pRuntimeActor != nullptr && sourceBillboardHeight > 0
@@ -2728,7 +2741,7 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
             {
                 const float worldWidth = static_cast<float>(pTexture->width) * previewScale;
                 considerActorHealthBar(drawItem, *pRuntimeActor, *runtimeActorIndex,
-                    spriteBillboardCenter(deltaX, deltaY, deltaZ, cameraRight, cameraUp, *pTexture, previewScale,
+                    spriteBillboardCenter(deltaX, deltaY, drawnDeltaZ, cameraRight, cameraUp, *pTexture, previewScale,
                         resolvedTexture.mirrored),
                     worldWidth * 0.5f, worldHeight * 0.5f);
             }

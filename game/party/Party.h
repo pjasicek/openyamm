@@ -662,6 +662,13 @@ public:
     StatMemberRef statsMember(size_t memberIndex) const;
     // What the next applyDamageToMember is from: the combat controller names a monster's hit before it lands.
     void setIncomingDamageSource(StatDamageTakenKind kind, const std::string &cause);
+    // Damage the party felt as blows (every applyDamageToMember but a DamageFeel::Drain), summed since the game began:
+    // the pad shakes when it grows. Regeneration below zero, and what never passes through applyDamageToMember
+    // (poison, hunger, the auras' clamp of the health), do not count.
+    uint64_t feltDamageTotal() const
+    {
+        return m_feltDamageTotal;
+    }
     const ClassSkillTable *classSkillTable() const;
     // Every skill teacher (the journal's trainer finder, the Ledger of Teachers, the trainer hints).
     void setTrainerDirectory(const TrainerDirectory *pTrainerDirectory);
@@ -732,11 +739,18 @@ public:
         return std::exchange(m_selfTextEvents, {});
     }
     void setDebugUnlimitedMana(bool enabled);
+    // A blow shakes the pad (feltDamageTotal); a drain is health seeping away (regeneration below zero).
+    enum class DamageFeel : uint8_t
+    {
+        Blow,
+        Drain,
+    };
     bool applyDamageToMember(
         size_t memberIndex,
         int damage,
         const std::string &status,
-        bool allowUnconscious = false);
+        bool allowUnconscious = false,
+        DamageFeel feel = DamageFeel::Blow);
     bool applyDamageToActiveMember(int damage, const std::string &status);
     bool applyPotionExplosionToMember(size_t memberIndex, uint8_t damageLevel);
     bool applyDamageToAllLivingMembers(int damage, const std::string &status);
@@ -1386,6 +1400,7 @@ private:
     uint32_t m_arcomageWinCount = 0;
     uint32_t m_arcomageLossCount = 0;
     bool m_debugDamageImmune = false;
+    uint64_t m_feltDamageTotal = 0;
     std::vector<SelfTextEvent> m_selfTextEvents;
     float m_rulesMovementMultiplier = 1.0f;
     float m_spellMovementMultiplier = 1.0f;

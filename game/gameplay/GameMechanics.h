@@ -300,6 +300,22 @@ public:
     static int calculateEffectiveCharacterMaxSpellPoints(
         const Character &character,
         const ClassMultiplierTable *pClassMultiplierTable = nullptr);
+    // The most HP (SP) a character may keep: the effective maximum, or the maximum without the stat-determining
+    // condition when that is higher. A condition's lower maximum never takes current HP or SP away (MM6-MM8).
+    static int characterHealthCeiling(
+        const Character &character,
+        const ClassMultiplierTable *pClassMultiplierTable = nullptr);
+    static int characterSpellPointsCeiling(
+        const Character &character,
+        const ClassMultiplierTable *pClassMultiplierTable = nullptr);
+    // The condition that sets the primary stats, as in MM6-MM8: the first active one of Eradicated, Petrified, Dead,
+    // Zombie, Unconscious, Asleep, Paralyzed, Disease and Poison from severe to weak (disease first), Insane, Drunk,
+    // Afraid, Weak and Cursed (MM8-Rel.exe 0x48fd30). Only this one changes them; nothing when none is active.
+    static std::optional<CharacterCondition> statDeterminingCondition(const Character &character);
+    // The per cent of a primary stat's own value (raw stat id 0x20-0x26 or 0x27-0x2D) the stat-determining condition
+    // leaves, from the originals' table: Poison and Disease lower the physical stats, Insane doubles Might, Drunk
+    // doubles Luck. Bonuses from potions, items and spells are added afterwards and are not scaled.
+    static int conditionStatPercent(const Character &character, uint32_t rawStatId);
     static void refreshCharacterBaseResources(
         Character &character,
         bool restoreCurrentToMaximum = false,

@@ -50,6 +50,16 @@ struct GameplayAssetLoadCache
     std::unordered_map<std::string, std::optional<std::array<uint8_t, 256 * 3>>> actPalettesByKey;
 };
 
+// A texture's opaque pixels as a box in logical pixels, measured at an asset tier.
+struct GameplayHudOpaqueBounds
+{
+    Engine::AssetScaleTier assetScaleTier = Engine::AssetScaleTier::X1;
+    int minX = 0;
+    int minY = 0;
+    int maxX = 0;
+    int maxY = 0;
+};
+
 struct GameplayHudTextureData
 {
     std::string textureName;
@@ -60,6 +70,9 @@ struct GameplayHudTextureData
     Engine::AssetScaleTier assetScaleTier = Engine::AssetScaleTier::X1;
     // Read through GameplayHudCommon::hudTexturePixels: cooked art leaves it empty until a CPU use decodes it.
     mutable std::vector<uint8_t> bgraPixels;
+    // Kept by the first GameplayHudCommon::tryGetOpaqueHudTextureBounds: a shop asks for every shelf item's bounds
+    // twice a frame, and scanning the pixels each time cost 3.5 ms of the frame.
+    mutable std::optional<GameplayHudOpaqueBounds> opaqueBounds;
     bgfx::TextureHandle textureHandle = BGFX_INVALID_HANDLE;
     // Cooked art (tools/cook_ui_textures.py) is padded to whole 4x4 blocks: draws scale UVs by these.
     float uScale = 1.0f;

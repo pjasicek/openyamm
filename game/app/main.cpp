@@ -1,6 +1,7 @@
 #include "engine/ApplicationConfig.h"
 #include "engine/AssetFileSystem.h"
 #include "engine/AssetScaleTier.h"
+#include "engine/CrashHandler.h"
 #include "engine/LogFile.h"
 #include "engine/UserDataPaths.h"
 #include "engine/update/AppInstallation.h"
@@ -518,6 +519,11 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
     else if (!logFile.open(LogFileName))
     {
         std::cerr << "Failed to create the log file " << LogFileName << '\n';
+    }
+    else
+    {
+        // Windows: a crash adds its exception, module and call stack to the log and writes a minidump beside it.
+        OpenYAMM::Engine::installCrashHandler(LogFileName);
     }
 
     applySettingsConfigOverridesIfConfigured(

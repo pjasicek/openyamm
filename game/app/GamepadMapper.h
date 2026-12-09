@@ -101,6 +101,12 @@ public:
     static constexpr float WheelStickThreshold = 0.5f;
     static constexpr float WheelRepeatDelaySeconds = 0.35f;
     static constexpr float WheelRepeatSeconds = 0.11f;
+    // The D-pad held on a screen repeats its step: after the delay, at the first interval, and at the faster one once
+    // it has been held for a while.
+    static constexpr float NavigationRepeatDelaySeconds = 0.4f;
+    static constexpr float NavigationRepeatSeconds = 0.14f;
+    static constexpr float NavigationFastAfterSeconds = 1.2f;
+    static constexpr float NavigationFastRepeatSeconds = 0.06f;
 
 private:
     enum class TargetKind : uint8_t
@@ -143,6 +149,9 @@ private:
     bool m_leftTriggerDown = false;
     bool m_rightTriggerDown = false;
     int m_wheelDirection = 0;
+    uint8_t m_navigationHeld = 0;
+    float m_navigationHeldSeconds = 0.0f;
+    float m_navigationRepeatSeconds = 0.0f;
     float m_wheelRepeatSeconds = 0.0f;
     // The pad was the last thing used (not the mouse): on a screen, its pointer shows.
     bool m_padUsed = false;

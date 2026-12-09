@@ -537,3 +537,51 @@ TEST_CASE("gamepad sliders take the D-pad's left and right")
     CHECK_FALSE(targets.adjustableAt(50, 10));
     CHECK(targets.adjustableAt(50, 50));
 }
+
+TEST_CASE("gamepad right stick inspects and Pass moves to Back with it")
+{
+    const GamepadBindings bindings = createDefaultGamepadBindings();
+
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::Inspect)] == GamepadBinding{GamepadButton::RightStick, false});
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::Pass)] == GamepadBinding{GamepadButton::RightStick, true});
+    CHECK_FALSE(bindings[keyboardActionIndex(KeyboardAction::CenterView)].bound());
+}
+
+TEST_CASE("gamepad quick spells are on Back with the face buttons")
+{
+    const GamepadBindings bindings = createDefaultGamepadBindings();
+
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::QuickSpell1)] == GamepadBinding{GamepadButton::A, true});
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::QuickSpell2)] == GamepadBinding{GamepadButton::B, true});
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::QuickSpell3)] == GamepadBinding{GamepadButton::X, true});
+    CHECK(bindings[keyboardActionIndex(KeyboardAction::QuickSpell4)] == GamepadBinding{GamepadButton::Y, true});
+
+    GamepadDriver pad;
+    pad.press(GamepadButton::Back);
+    pad.frame();
+    pad.press(GamepadButton::Y);
+    const GamepadFrameOutput output = pad.frame();
+
+    CHECK(held(output, KeyboardAction::QuickSpell4));
+    CHECK_FALSE(held(output, KeyboardAction::Cast));
+}
+
+TEST_CASE("gamepad D-pad held on a screen steps again after a delay")
+{
+    GamepadDriver pad;
+    pad.press(GamepadButton::DpadDown);
+    CHECK(pad.frame(false).navigation == GamepadNavigateDown);
+
+    // Held just under the delay: no second step.
+    CHECK(pad.frame(false, 0.3f).navigation == 0);
+    // Past it: a step, then quiet until the interval has passed.
+    CHECK(pad.frame(false, 0.15f).navigation == GamepadNavigateDown);
+    CHECK(pad.frame(false, 0.05f).navigation == 0);
+    CHECK(pad.frame(false, 0.2f).navigation == GamepadNavigateDown);
+
+    // Let go and press again: one step at once, as before.
+    pad.release(GamepadButton::DpadDown);
+    pad.frame(false);
+    pad.press(GamepadButton::DpadDown);
+    CHECK(pad.frame(false).navigation == GamepadNavigateDown);
+}

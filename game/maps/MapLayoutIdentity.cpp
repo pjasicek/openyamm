@@ -2,6 +2,7 @@
 
 #include "game/maps/MapIdentity.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <vector>
@@ -176,11 +177,25 @@ uint64_t computeIndoorMapLayoutIdentity(const IndoorMapData &map, const std::opt
 
 uint64_t computeOutdoorMapLayoutIdentity(const OutdoorMapData &map, const std::optional<MapDeltaData> &initialState)
 {
-    LayoutHasher hasher('O' | ('D' << 8) | ('M' << 16));
-    hasher.add(uint64_t(map.bmodels.size()));
+    return computeOutdoorMapLayoutIdentity(map, initialState, map.bmodels.size());
+}
 
-    for (const OutdoorBModel &bmodel : map.bmodels)
+uint64_t computeOutdoorMapLayoutIdentity(
+    const OutdoorMapData &map,
+    const std::optional<MapDeltaData> &initialState,
+    size_t bmodelCount,
+    const std::vector<uint32_t> &faceAttributes)
+{
+    // The BModels come first, led by their count, and nothing after them depends on how many there are: the identity
+    // over the first ones is the one the map had before more were added (outdoorMapOnlyGainedBModels).
+    bmodelCount = std::min(bmodelCount, map.bmodels.size());
+    LayoutHasher hasher('O' | ('D' << 8) | ('M' << 16));
+    hasher.add(uint64_t(bmodelCount));
+    size_t flattenedFaceIndex = 0;
+
+    for (size_t bmodelIndex = 0; bmodelIndex < bmodelCount; ++bmodelIndex)
     {
+        const OutdoorBModel &bmodel = map.bmodels[bmodelIndex];
         hasher.add(uint64_t(bmodel.vertices.size()));
 
         for (const OutdoorBModelVertex &vertex : bmodel.vertices)
@@ -194,7 +209,10 @@ uint64_t computeOutdoorMapLayoutIdentity(const OutdoorMapData &map, const std::o
 
         for (const OutdoorBModelFace &face : bmodel.faces)
         {
-            hasher.add(uint64_t(face.attributes));
+            const uint32_t attributes =
+                flattenedFaceIndex < faceAttributes.size() ? faceAttributes[flattenedFaceIndex] : face.attributes;
+            ++flattenedFaceIndex;
+            hasher.add(uint64_t(attributes));
             hasher.addList(face.vertexIndices);
             hasher.add(uint64_t(face.cogNumber));
             hasher.add(uint64_t(face.cogTriggeredNumber));
@@ -256,5 +274,49 @@ SavedMapStateVerdict judgeSavedMapState(uint64_t savedIdentity, uint64_t current
     }
 
     return savedIdentity == currentIdentity ? SavedMapStateVerdict::Keep : SavedMapStateVerdict::ResetChanged;
+}
+
+bool outdoorMapOnlyGainedBModels(
+    uint64_t savedIdentity,
+    size_t savedFaceCount,
+    const OutdoorMapData &map,
+    const std::optional<MapDeltaData> &initialState,
+    const std::vector<uint32_t> &faceAttributes)
+{
+    if (savedIdentity == 0 || savedFaceCount == 0)
+    {
+        return false;
+    }
+
+    // The state knew at least as many faces as it holds attributes for: the candidates are the BModel counts that
+    // reach that many, newest first, as a release adds a few. A state whose attributes stop short of its map's faces
+    // (an initial state written for fewer) only widens the search.
+    constexpr size_t MaxCandidates = 64;
+    size_t faceCount = 0;
+    size_t firstCandidate = map.bmodels.size();
+
+    for (size_t bmodelIndex = 0; bmodelIndex < map.bmodels.size(); ++bmodelIndex)
+    {
+        faceCount += map.bmodels[bmodelIndex].faces.size();
+
+        if (faceCount >= savedFaceCount)
+        {
+            firstCandidate = bmodelIndex + 1;
+            break;
+        }
+    }
+
+    for (size_t bmodelCount = map.bmodels.size(); bmodelCount > firstCandidate
+        && map.bmodels.size() - bmodelCount < MaxCandidates;)
+    {
+        --bmodelCount;
+
+        if (computeOutdoorMapLayoutIdentity(map, initialState, bmodelCount, faceAttributes) == savedIdentity)
+        {
+            return true;
+        }
+    }
+
+    return false;
 }
 }

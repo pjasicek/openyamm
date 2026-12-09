@@ -27,7 +27,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 213;
+constexpr uint32_t SaveVersion = 214;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -397,6 +397,9 @@ constexpr uint32_t SaveVersionSpellCooldowns = 212;
 // A map's Time Stop runs in real time only (it ends turn-based combat): its record drops the turn-based flag that
 // 211 and 212 wrote.
 constexpr uint32_t SaveVersionTimeStopRealTimeOnly = 213;
+// An indoor map state records its revealed automap lines by their end points and how many of its actors the map placed,
+// which a reset hands to the rebuilt map (devdocs/SAVED_MAP_STATE_IDENTITY.md).
+constexpr uint32_t SaveVersionIndoorResetCarry = 214;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -5711,6 +5714,8 @@ void writeValue(BinaryWriter &writer, const IndoorSceneRuntime::Snapshot &value)
     writeValue(writer, value.lastProcessedPartyMoveStateForFaceTriggers);
     writeValue(writer, value.mechanismAccumulatorMilliseconds);
     writeValue(writer, value.mapLayoutIdentity);
+    writeValue(writer, value.revealedOutlineKeys);
+    writeValue(writer, value.placedActorCount);
 }
 
 bool readValue(BinaryReader &reader, IndoorSceneRuntime::Snapshot &value)
@@ -5723,7 +5728,9 @@ bool readValue(BinaryReader &reader, IndoorSceneRuntime::Snapshot &value)
         && (reader.version() < SaveVersionIndoorSaveLoadParity
             || readValue(reader, value.lastProcessedPartyMoveStateForFaceTriggers))
         && readValue(reader, value.mechanismAccumulatorMilliseconds)
-        && (reader.version() < SaveVersionMapLayoutIdentity || readValue(reader, value.mapLayoutIdentity));
+        && (reader.version() < SaveVersionMapLayoutIdentity || readValue(reader, value.mapLayoutIdentity))
+        && (reader.version() < SaveVersionIndoorResetCarry
+            || (readValue(reader, value.revealedOutlineKeys) && readValue(reader, value.placedActorCount)));
 }
 
 void writeValue(BinaryWriter &writer, const RulesetLootFilterRule &value)

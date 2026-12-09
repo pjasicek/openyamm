@@ -557,9 +557,26 @@ bool GameplaySoloBarSelector::handleBarInput(GameplayScreenRuntime &context, con
     }
 
     const bool ctrl = input.isScancodeHeld(SDL_SCANCODE_LCTRL) || input.isScancodeHeld(SDL_SCANCODE_RCTRL);
+    // A finger on the bar is a pointer of its own: Android plays under mouse look, where the cursor is not free
+    // (issue #115).
+    const bool tapAllowed = pointerAllowed || input.mobileHudTouch;
+
+    // A long press on a key opens its selector, touch's Ctrl+click (issue #115).
+    if (allowed && context.soloHud() && !selector.open && input.mobileLongPress && input.rightMouseButton.pressed)
+    {
+        if (const std::optional<size_t> slot =
+                GameplaySoloHud::barSlotAt(context, width, height, input.pointerX, input.pointerY))
+        {
+            selector.pointerLatch = true;
+            selector.clickedSlot.reset();
+            disarm(context);
+            open(context, *slot);
+            return true;
+        }
+    }
 
     // A plain click on a key uses it; the click stays the bar's, so the world does not attack or interact as well.
-    if (allowed && pointerAllowed && context.soloHud() && !selector.open && !ctrl && input.leftMouseButton.pressed)
+    if (allowed && tapAllowed && context.soloHud() && !selector.open && !ctrl && input.leftMouseButton.pressed)
     {
         if (const std::optional<size_t> slot =
                 GameplaySoloHud::barSlotAt(context, width, height, input.pointerX, input.pointerY))
@@ -1019,13 +1036,25 @@ std::string GameplaySoloBarSelector::barHoverText(GameplayScreenRuntime &context
 
     const ActionBarSlot &held = pMember->actionBar[*slot];
 
+    const std::optional<SoloBarSelectorEntry> entry = held.kind == ActionBarSlotKind::Empty
+        ? std::nullopt
+        : entryFor(context, *pParty, *pMember, held);
+#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
+    // A touch screen has no Ctrl: a long press on a key opens its selector.
+    if (held.kind == ActionBarSlotKind::Empty)
+    {
+        return Engine::tr("Hold: choose what goes on this key");
+    }
+
+    return entry ? Engine::tr("{name} (tap: use, hold: change this key)", {{"name", entry->name}}) : std::string();
+#else
     if (held.kind == ActionBarSlotKind::Empty)
     {
         return Engine::tr("Ctrl+click: choose what goes on this key");
     }
 
-    const std::optional<SoloBarSelectorEntry> entry = entryFor(context, *pParty, *pMember, held);
     return entry ? Engine::tr("{name} (click: use, Ctrl+click: change this key)", {{"name", entry->name}})
                  : std::string();
+#endif
 }
 }

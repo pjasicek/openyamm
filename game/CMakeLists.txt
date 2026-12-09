@@ -216,6 +216,7 @@ add_library(openyamm_game STATIC
     maps/DecorationModelSet.cpp
     maps/MapDecorationTextures.cpp
     maps/MapLayoutIdentity.cpp
+    maps/MapStateCarryOver.cpp
     tables/MapStats.cpp
     gameplay/MasteryTeacherDialog.cpp
     gameplay/TrainerDirectory.cpp

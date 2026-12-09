@@ -225,6 +225,8 @@ struct GameSettings
         bool invertLookY = false;
         // The south and east buttons trade places (A and B), for a pad that prints them the other way round.
         bool swapAb = false;
+        // The pad shakes when the party is hurt.
+        bool rumble = true;
         // Of the sticks' travel, 5..50 %.
         int deadZone = 20;
         // Whose button names the menus show: "auto" (the connected pad's), "xbox", "playstation", "nintendo".

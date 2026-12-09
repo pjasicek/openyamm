@@ -1204,6 +1204,29 @@ TEST_CASE("party damage sets dead below endurance threshold")
     CHECK_FALSE(pMember->conditions.test(static_cast<size_t>(OpenYAMM::Game::CharacterCondition::Unconscious)));
 }
 
+TEST_CASE("party felt damage counts blows of any size, not drains")
+{
+    using DamageFeel = OpenYAMM::Game::Party::DamageFeel;
+    OpenYAMM::Game::Party party = {};
+    party.seed(createRegressionPartySeed());
+
+    OpenYAMM::Game::Character *pMember = party.member(0);
+    REQUIRE(pMember != nullptr);
+    pMember->health = 100;
+    pMember->endurance = 20;
+
+    // A small blow with no source or status (a water tick, a reflected share) still counts: the pad shakes.
+    REQUIRE(party.applyDamageToMember(0, 1, ""));
+    CHECK_EQ(party.feltDamageTotal(), 1u);
+    REQUIRE(party.applyDamageToMember(0, 7, "falling"));
+    CHECK_EQ(party.feltDamageTotal(), 8u);
+
+    // Regeneration below zero takes health without a blow.
+    REQUIRE(party.applyDamageToMember(0, 5, "", false, DamageFeel::Drain));
+    CHECK_EQ(party.feltDamageTotal(), 8u);
+    CHECK_EQ(pMember->health, 87);
+}
+
 TEST_CASE("party damage queues mmmerge dying and last standing reactions")
 {
     OpenYAMM::Game::Party party = {};

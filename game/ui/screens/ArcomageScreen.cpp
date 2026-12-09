@@ -1541,91 +1541,45 @@ void ArcomageScreen::playActionSounds(
 
 void ArcomageScreen::playDeltaSounds(const ArcomageState &previousState, const ArcomageState &currentState) const
 {
-    const ArcomagePlayerState &previousPlayer = previousState.players[0];
-    const ArcomagePlayerState &previousEnemy = previousState.players[1];
-    const ArcomagePlayerState &currentPlayer = currentState.players[0];
-    const ArcomagePlayerState &currentEnemy = currentState.players[1];
+    // Each resource is judged side by side: a card that gives one player what it takes from the other (Thief's bricks
+    // and gems, Solar Flare's towers) nets to zero and would play nothing. A sound plays once however many changes ask
+    // for it (a blow through the wall into the tower is one damage sound).
+    std::vector<SoundId> sounds;
+    const auto judge = [&](int ArcomagePlayerState::*pValue, SoundId rise, SoundId fall)
+    {
+        bool rose = false;
+        bool fell = false;
 
-    const int quarryDelta =
-        (currentPlayer.quarry - previousPlayer.quarry) + (currentEnemy.quarry - previousEnemy.quarry);
-    const int magicDelta =
-        (currentPlayer.magic - previousPlayer.magic) + (currentEnemy.magic - previousEnemy.magic);
-    const int dungeonDelta =
-        (currentPlayer.dungeon - previousPlayer.dungeon) + (currentEnemy.dungeon - previousEnemy.dungeon);
-    const int bricksDelta =
-        (currentPlayer.bricks - previousPlayer.bricks) + (currentEnemy.bricks - previousEnemy.bricks);
-    const int gemsDelta =
-        (currentPlayer.gems - previousPlayer.gems) + (currentEnemy.gems - previousEnemy.gems);
-    const int recruitsDelta =
-        (currentPlayer.recruits - previousPlayer.recruits) + (currentEnemy.recruits - previousEnemy.recruits);
-    const int wallDelta =
-        (currentPlayer.wall - previousPlayer.wall) + (currentEnemy.wall - previousEnemy.wall);
-    const int towerDelta =
-        (currentPlayer.tower - previousPlayer.tower) + (currentEnemy.tower - previousEnemy.tower);
+        for (size_t side = 0; side < previousState.players.size(); ++side)
+        {
+            const int before = previousState.players[side].*pValue;
+            const int after = currentState.players[side].*pValue;
+            rose = rose || after > before;
+            fell = fell || after < before;
+        }
 
-    if (quarryDelta > 0)
+        for (const auto &[changed, soundId] : {std::pair{rose, rise}, std::pair{fell, fall}})
+        {
+            if (changed && std::find(sounds.begin(), sounds.end(), soundId) == sounds.end())
+            {
+                sounds.push_back(soundId);
+            }
+        }
+    };
+
+    // The generators' rise and fall sounds are named the other way round in the sound table.
+    judge(&ArcomagePlayerState::quarry, SoundId::ArcomageQuarryDown, SoundId::ArcomageQuarryUp);
+    judge(&ArcomagePlayerState::magic, SoundId::ArcomageQuarryDown, SoundId::ArcomageQuarryUp);
+    judge(&ArcomagePlayerState::dungeon, SoundId::ArcomageQuarryDown, SoundId::ArcomageQuarryUp);
+    judge(&ArcomagePlayerState::bricks, SoundId::ArcomageBricksUp, SoundId::ArcomageBricksDown);
+    judge(&ArcomagePlayerState::gems, SoundId::ArcomageBricksUp, SoundId::ArcomageBricksDown);
+    judge(&ArcomagePlayerState::recruits, SoundId::ArcomageBricksUp, SoundId::ArcomageBricksDown);
+    judge(&ArcomagePlayerState::wall, SoundId::ArcomageWallUp, SoundId::ArcomageDamage);
+    judge(&ArcomagePlayerState::tower, SoundId::ArcomageTowerUp, SoundId::ArcomageDamage);
+
+    for (const SoundId soundId : sounds)
     {
-        playArcomageSound(SoundId::ArcomageQuarryDown);
-    }
-    if (quarryDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageQuarryUp);
-    }
-    if (magicDelta > 0)
-    {
-        playArcomageSound(SoundId::ArcomageQuarryDown);
-    }
-    if (magicDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageQuarryUp);
-    }
-    if (dungeonDelta > 0)
-    {
-        playArcomageSound(SoundId::ArcomageQuarryDown);
-    }
-    if (dungeonDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageQuarryUp);
-    }
-    if (bricksDelta > 0)
-    {
-        playArcomageSound(SoundId::ArcomageBricksUp);
-    }
-    if (bricksDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageBricksDown);
-    }
-    if (gemsDelta > 0)
-    {
-        playArcomageSound(SoundId::ArcomageBricksUp);
-    }
-    if (gemsDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageBricksDown);
-    }
-    if (recruitsDelta > 0)
-    {
-        playArcomageSound(SoundId::ArcomageBricksUp);
-    }
-    if (recruitsDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageBricksDown);
-    }
-    if (wallDelta > 0)
-    {
-        playArcomageSound(SoundId::ArcomageWallUp);
-    }
-    if (wallDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageDamage);
-    }
-    if (towerDelta > 0)
-    {
-        playArcomageSound(SoundId::ArcomageTowerUp);
-    }
-    if (towerDelta < 0)
-    {
-        playArcomageSound(SoundId::ArcomageDamage);
+        playArcomageSound(soundId);
     }
 }
 

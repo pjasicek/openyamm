@@ -2485,6 +2485,11 @@ bool OutdoorGameView::initialize(
             }
             return ground;
         });
+    m_worldFxSystem.setGroundLiftSampler(
+        [this](std::optional<size_t> actorIndex, float x, float y, float footZ)
+        {
+            return terrainGroundLift(actorIndex, x, y, footZ);
+        });
     m_pOutdoorSceneRuntime = &sceneRuntime;
     m_pOutdoorPartyRuntime = &sceneRuntime.partyRuntime();
     m_pOutdoorWorldRuntime = &sceneRuntime.worldRuntime();
@@ -3207,6 +3212,51 @@ const SpriteFrameTable *OutdoorGameView::actorSpriteFrameTable() const
     return m_outdoorActorPreviewBillboardSet
         ? &m_outdoorActorPreviewBillboardSet->spriteFrameTable
         : nullptr;
+}
+
+float OutdoorGameView::drawnTerrainDeparture(float x, float y) const
+{
+    if (m_pOutdoorMapData == nullptr || m_pOutdoorMapData->noTerrain || !m_terrainMaterials.ready()
+        || isOutdoorTerrainWater(*m_pOutdoorMapData, x, y))
+    {
+        return 0.0f;
+    }
+    return m_terrainMaterials.renderedHeight(x, y) - sampleOutdoorTerrainHeight(*m_pOutdoorMapData, x, y);
+}
+
+float OutdoorGameView::terrainGroundLift(std::optional<size_t> actorIndex, float x, float y, float footZ) const
+{
+    // Past this height above the native ground nothing is lifted. The fade keeps a jump, a fall or a low flight
+    // continuous, and since the departure is far smaller, a lifted creature never dips under the drawn ground.
+    constexpr float FadeHeight = 128.0f;
+    const float departure = drawnTerrainDeparture(x, y);
+    if (std::abs(departure) < 0.25f)
+    {
+        return 0.0f;
+    }
+    const float native = sampleOutdoorTerrainHeight(*m_pOutdoorMapData, x, y);
+    const float aboveNative = footZ - native;
+    if (aboveNative >= FadeHeight)
+    {
+        return 0.0f;
+    }
+    // On a BModel floor (a bridge, a dock, a building) the creature already stands on what is drawn. A walking actor
+    // knows its floor; anything else whose feet are off the native ground is checked against the floors there.
+    const OutdoorWorldRuntime::MapActorState *pActor = actorIndex && m_pOutdoorWorldRuntime != nullptr
+        ? m_pOutdoorWorldRuntime->mapActorState(*actorIndex) : nullptr;
+    if (pActor != nullptr && pActor->movementStateInitialized)
+    {
+        if (pActor->movementState.supportKind == OutdoorSupportKind::BModelFace)
+        {
+            return 0.0f;
+        }
+    }
+    else if (std::abs(aboveNative) > 1.0f && m_pOutdoorWorldRuntime != nullptr
+        && std::abs(m_pOutdoorWorldRuntime->sampleSupportFloorHeight(x, y, footZ, 8.0f, 0.0f) - native) > 0.01f)
+    {
+        return 0.0f;
+    }
+    return departure * (1.0f - std::clamp(aboveNative / FadeHeight, 0.0f, 1.0f));
 }
 
 WorldFxSystem &OutdoorGameView::worldFxSystem()

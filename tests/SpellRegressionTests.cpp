@@ -776,6 +776,42 @@ TEST_CASE("invisibility uses OpenEnroth mastery duration")
     }
 }
 
+TEST_CASE("water walk lasts 10 minutes per point at Expert and an hour per point from Master")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+
+    for (const OpenYAMM::Game::SkillMastery mastery : {
+             OpenYAMM::Game::SkillMastery::Expert,
+             OpenYAMM::Game::SkillMastery::Master,
+             OpenYAMM::Game::SkillMastery::Grandmaster})
+    {
+        OpenYAMM::Game::Party party = OpenYAMM::Tests::makeSpellRegressionParty(gameData);
+        OpenYAMM::Tests::PartySpellTestWorldRuntime worldRuntime = {};
+        worldRuntime.bindParty(&party);
+        OpenYAMM::Game::Character *pCaster = party.member(0);
+        REQUIRE(pCaster != nullptr);
+        pCaster->skills["WaterMagic"] = {"WaterMagic", 4, mastery};
+
+        OpenYAMM::Game::PartySpellCastRequest request = {};
+        request.casterMemberIndex = 0;
+        request.spellId = OpenYAMM::Game::spellIdValue(OpenYAMM::Game::SpellId::WaterWalk);
+
+        const OpenYAMM::Game::PartySpellCastResult result = OpenYAMM::Game::PartySpellSystem::castSpell(
+            party,
+            worldRuntime,
+            gameData.spellTable,
+            request);
+
+        REQUIRE(result.succeeded());
+        const OpenYAMM::Game::PartyBuffState *pBuff = party.partyBuff(OpenYAMM::Game::PartyBuffId::WaterWalk);
+        REQUIRE(pBuff != nullptr);
+        const float expectedDurationSeconds = mastery == OpenYAMM::Game::SkillMastery::Expert
+            ? 40.0f * 60.0f
+            : 4.0f * 60.0f * 60.0f;
+        CHECK(pBuff->remainingSeconds == doctest::Approx(expectedDurationSeconds));
+    }
+}
+
 TEST_CASE("casting a spell breaks invisibility before resolving the cast")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

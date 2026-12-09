@@ -18,6 +18,7 @@
 #include "game/tables/ItemTable.h"
 #include "game/tables/SpellTable.h"
 #include "tests/RegressionGameData.h"
+#include "tests/SaveIndoorResetCarryCuts.h"
 
 #include <algorithm>
 #include <bit>
@@ -762,6 +763,9 @@ TEST_CASE("Save version 208 keeps the hold-back switch; a 207 save holds nothing
     REQUIRE_EQ(differing.size(), 1u);
     std::vector<size_t> cuts = timeStopOffsets(saveWithHoldBack(true), bytes);
     cuts.push_back(differing[0]);
+    // Nor what version 214 added.
+    const std::vector<size_t> resetCarryBytes = SaveIndoorResetCarryCuts::offsets(saveWithHoldBack(true));
+    cuts.insert(cuts.end(), resetCarryBytes.begin(), resetCarryBytes.end());
     std::sort(cuts.rbegin(), cuts.rend());
 
     for (const size_t offset : cuts)

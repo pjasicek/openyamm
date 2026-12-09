@@ -355,6 +355,7 @@ add_executable(openyamm_unit_tests
     ../game/maps/DecorationModelManifest.cpp
     ../game/maps/MapDecorationTextures.cpp
     ../game/maps/MapLayoutIdentity.cpp
+    ../game/maps/MapStateCarryOver.cpp
     ../game/maps/SaveGame.cpp
     ../game/indoor/IndoorTerrainSurface.cpp
     ../game/render/TerrainMaterialConfig.cpp

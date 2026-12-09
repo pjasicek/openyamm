@@ -53,6 +53,12 @@ struct GameplayInputFrame
     bool mobileTouchDragReleased = false;
     float mobileTouchDragStartX = 0.0f;
     float mobileTouchDragStartY = 0.0f;
+    // The left button is a finger on the HUD (held there, or a tap let go): the pointer is that finger even while play
+    // looks with the camera (Modern controls), where a mouse's clicks over the HUD need the free cursor.
+    bool mobileHudTouch = false;
+    // The right button is a finger held still (a long press on the solo bar's keys or on a screen), not the Inspect
+    // button and a tap.
+    bool mobileLongPress = false;
     // Right-stick look from a gamepad in play, in mouse pixels: the camera turns by it under either control preset.
     float gamepadLookX = 0.0f;
     float gamepadLookY = 0.0f;

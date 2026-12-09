@@ -513,7 +513,9 @@ std::array<float, 3> partyStandOffPoint(const std::array<float, 3> &partyEyes, c
     return {partyEyes[0] + delta[0] * reach, partyEyes[1] + delta[1] * reach, partyEyes[2] + delta[2] * reach};
 }
 
-std::optional<std::array<float, 3>> actorCenterPosition(GameSession &session, size_t actorIndex)
+// The middle of an actor's drawn body (with its ground lift), where effects on it play.
+std::optional<std::array<float, 3>> actorCenterPosition(
+    GameSession &session, const WorldFxSystem &fx, size_t actorIndex)
 {
     IGameplayWorldRuntime *pWorldRuntime = session.activeWorldRuntime();
     GameplayRuntimeActorState actorState = {};
@@ -525,7 +527,8 @@ std::optional<std::array<float, 3>> actorCenterPosition(GameSession &session, si
     return std::array<float, 3>{
         actorState.preciseX,
         actorState.preciseY,
-        actorState.preciseZ + static_cast<float>(actorState.height) * 0.5f
+        actorState.preciseZ + fx.groundLift(actorIndex, actorState.preciseX, actorState.preciseY, actorState.preciseZ)
+            + static_cast<float>(actorState.height) * 0.5f
     };
 }
 
@@ -1619,7 +1622,8 @@ std::optional<std::array<float, 3>> WorldFxSystem::scriptedActorEffectPoint(cons
         }
     }
     const float height = float(state.bodyHeight > 0 ? state.bodyHeight : state.height);
-    return std::array<float, 3>{state.preciseX, state.preciseY, state.preciseZ + 0.5f * height};
+    const float lift = groundLift(effect.actorIndex, state.preciseX, state.preciseY, state.preciseZ);
+    return std::array<float, 3>{state.preciseX, state.preciseY, state.preciseZ + lift + 0.5f * height};
 }
 
 void WorldFxSystem::updateScriptedActorEffects(const IGameplayWorldRuntime &world)
@@ -1847,6 +1851,9 @@ void WorldFxSystem::syncActorModels(const IGameplayWorldRuntime &world, float wo
             instance = m_actorModels.emplace(index, ActorModelInstance{handle, state.actorId, state.monsterId}).first;
         }
         instance->second.syncPass = syncPass;
+        // Everything the body shows from here on (pose, shield, sockets, flames) stands on the drawn ground.
+        instance->second.groundLift = groundLift(index, state.preciseX, state.preciseY, state.preciseZ);
+        state.preciseZ += instance->second.groundLift;
         syncActorHeldItems(instance->second, binding, state);
         m_models.setOutlineColor(instance->second.handle, 0);
         m_models.setHitFlash(instance->second.handle, state.hitFlash);
@@ -2928,7 +2935,8 @@ void WorldFxSystem::syncCorpseSatchels(const IGameplayWorldRuntime &world, float
             {
                 const Engine::ModelBounds *pPose =
                     model != m_actorModels.end() ? m_models.cullingBounds(model->second.handle) : nullptr;
-                const float height = pPose != nullptr && pPose->valid ? pPose->max[2] - state.preciseZ
+                const float height = pPose != nullptr && pPose->valid
+                    ? pPose->max[2] - state.preciseZ - model->second.groundLift
                     : float(state.bodyHeight > 0 ? state.bodyHeight : state.height);
                 corpse.sinkDepth = std::max(height, 16.0f) + 8.0f;
                 corpse.restSeconds = 0.0f;
@@ -2956,8 +2964,9 @@ void WorldFxSystem::syncCorpseSatchels(const IGameplayWorldRuntime &world, float
         {
             const CorpseSinkPresentation presentation = corpseSinkPresentation(corpse.restSeconds);
             m_models.setCoverage(corpse.handle, presentation.satchelCoverage);
+            const float lift = groundLift(index, state.preciseX, state.preciseY, state.preciseZ);
             m_models.setTransform(corpse.handle, Engine::gltfModelPlacement(
-                {state.preciseX, state.preciseY, state.preciseZ - 2.0f}, corpse.yaw,
+                {state.preciseX, state.preciseY, state.preciseZ + lift - 2.0f}, corpse.yaw,
                 UnitsPerMetre * presentation.satchelScale));
         }
     }
@@ -3032,14 +3041,16 @@ void WorldFxSystem::syncPlayerBodies(std::span<const PlayerBody> bodies, float d
         const float previousY = model.y;
         const float offsetX = body.x - model.x;
         const float offsetY = body.y - model.y;
-        const float offsetZ = body.z - model.z;
+        // The body stands on the drawn ground; the easing below hides the lift's changes.
+        const float bodyZ = body.z + groundLift(std::nullopt, body.x, body.y, body.z);
+        const float offsetZ = bodyZ - model.z;
         const bool snapped = created
             || offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ > SnapDistance * SnapDistance;
         if (snapped)
         {
             model.x = body.x;
             model.y = body.y;
-            model.z = body.z;
+            model.z = bodyZ;
             model.yaw = body.yawRadians;
             model.speed = 0.0f;
         }
@@ -3788,6 +3799,8 @@ std::optional<std::array<float, 3>> WorldFxSystem::actorLaunchPoint(size_t actor
             point[axis] += (*socketPoint)[axis] / float(sockets.size());
         }
     }
+    // The missile leaves from the actor's own height, not the drawn body's: the ground lift is draw-only.
+    point[2] -= iterator->second.groundLift;
     // A held staff head or bow sits within a few body radii of the actor, between its feet and above its head.
     if (!std::isfinite(point[0]) || !std::isfinite(point[1]) || !std::isfinite(point[2])
         || std::hypot(point[0] - x, point[1] - y) > std::max(128.0f, 3.0f * radius)
@@ -5609,7 +5622,7 @@ void WorldFxSystem::syncProjectileImpacts(GameSession &session)
                     pEffectRebind != nullptr || (pBinding != nullptr && pBinding->impactFollowsTarget);
                 if (followsTarget && impact.targetActorIndex != static_cast<size_t>(-1))
                 {
-                    targetPosition = actorCenterPosition(session, impact.targetActorIndex);
+                    targetPosition = actorCenterPosition(session, *this, impact.targetActorIndex);
                     if (targetPosition)
                     {
                         params.position = *targetPosition;
@@ -5695,7 +5708,7 @@ void WorldFxSystem::updateAttachedImpactEffects(GameSession &session)
                 }
 
                 const std::optional<std::array<float, 3>> position =
-                    actorCenterPosition(session, attached.actorIndex);
+                    actorCenterPosition(session, *this, attached.actorIndex);
                 if (!position)
                 {
                     return true;
@@ -5732,7 +5745,7 @@ void WorldFxSystem::updateSpellVisualFlights(GameSession &session, float deltaSe
         if (flight.targetActorIndex != NoActor)
         {
             if (const std::optional<std::array<float, 3>> position =
-                    actorCenterPosition(session, flight.targetActorIndex))
+                    actorCenterPosition(session, *this, flight.targetActorIndex))
             {
                 flight.target = *position;
             }

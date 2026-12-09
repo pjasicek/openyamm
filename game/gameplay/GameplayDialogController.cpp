@@ -1748,8 +1748,7 @@ NpcProfessionActionExecution executeNpcFollowerProfessionAction(
                 || professionId == NpcProfessionId::ExpertHealer
                 || professionId == NpcProfessionId::MasterHealer)
             {
-                restorePartyHealth(*context.pParty);
-
+                // Cures first: a poison or disease lowers the maximum the health is restored to.
                 if (professionId == NpcProfessionId::ExpertHealer)
                 {
                     for (uint32_t condition = 0; condition < static_cast<uint32_t>(CharacterCondition::Dead);
@@ -1764,6 +1763,7 @@ NpcProfessionActionExecution executeNpcFollowerProfessionAction(
                     restorePartyMana(*context.pParty);
                 }
 
+                restorePartyHealth(*context.pParty);
                 applied = true;
             }
             break;

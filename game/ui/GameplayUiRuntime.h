@@ -514,6 +514,18 @@ private:
     GameplayUiOverlayFramePerformanceDiagnostics m_lastOverlayFramePerformanceDiagnostics = {};
     const GameDataRepository *m_pDataRepository = nullptr;
     GameplayAssetLoadCache m_assetLoadCache;
+    // Which pixels of a HUD texture are opaque, for the hit test (isOpaqueHudPixelAtPoint): a gamepad asks it for every
+    // item drawn, every frame, so each texture is decoded once and only its opacity kept (one byte a pixel). found is
+    // false for art with no image of its own. Cleared with the HUD textures.
+    struct HudHitPixels
+    {
+        bool found = false;
+        int width = 0;
+        int height = 0;
+        std::vector<uint8_t> opaque;
+    };
+    static std::vector<uint8_t> opacityOfBgraPixels(const std::vector<uint8_t> &pixels);
+    std::unordered_map<std::string, HudHitPixels> m_hudHitPixelsByKey;
     UiLayoutManager m_layoutManager;
     GameplayHudLayoutCache m_gameplayHudLayoutCache;
     mutable std::unordered_map<std::string, const UiLayoutManager::LayoutElement *> m_hudLayoutElementLookupCache;

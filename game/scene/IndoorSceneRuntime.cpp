@@ -606,6 +606,10 @@ IndoorSceneRuntime::Snapshot IndoorSceneRuntime::snapshot() const
     snapshot.lastProcessedPartyMoveStateForFaceTriggers = m_lastProcessedPartyMoveStateForFaceTriggers;
     snapshot.lastPartyFloorFaceForPressurePlateTriggers = m_lastPartyFloorFaceForPressurePlateTriggers;
     snapshot.mechanismAccumulatorMilliseconds = m_mechanismAccumulatorMilliseconds;
+    if (m_mapDeltaData && m_pIndoorMapData != nullptr)
+    {
+        snapshot.revealedOutlineKeys = revealedIndoorOutlineKeys(*m_pIndoorMapData, m_mapDeltaData->visibleOutlines);
+    }
     return snapshot;
 }
 

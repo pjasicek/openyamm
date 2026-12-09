@@ -21,6 +21,11 @@ The ledger costs nothing during normal work. Nobody has to look items up or upda
 If you already know that a change fixes or implements an item, write its id in the commit message, e.g.
 `Fix the Stone City inn rest (OY-12)`; the next check closes it. Everything else is caught by the checks.
 
+Windows crash reports (since 3.13): a crash appends a `Crash:` section to `openyamm.log` (exception, faulting module,
+call stack as `module+offset`) and writes `openyamm-crash.dmp` beside it (`engine/CrashHandler.cpp`). Name the frames
+with `tools/resolve_crash_stack.py <openyamm.exe of that release> openyamm.log`; ask for the dump when the stack is not
+enough. A fault inside a driver (`nvoglv64.dll`, `atio6axx.dll`, `ig*icd64.dll`) points at the GPU driver.
+
 ## Items
 
 ```yaml

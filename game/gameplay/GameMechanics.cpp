@@ -339,6 +339,54 @@ bool hasCondition(const Character &character, CharacterCondition condition)
     return character.conditions.test(static_cast<size_t>(condition));
 }
 
+// A primary stat's own value as the stat-determining condition leaves it (raw stat id 0x20-0x26 or 0x27-0x2D).
+int conditionedStat(const Character &character, uint32_t rawStatId, uint32_t value)
+{
+    return int(value) * GameMechanics::conditionStatPercent(character, rawStatId) / 100;
+}
+
+// The character with the stat-determining condition applied to its seven primary stats' own values, for the HP and
+// SP maxima; nothing when the condition leaves Endurance, Intellect and Personality as they are.
+std::optional<Character> conditionedPrimaryStats(const Character &character)
+{
+    if (GameMechanics::conditionStatPercent(character, 0x21) == 100
+        && GameMechanics::conditionStatPercent(character, 0x22) == 100
+        && GameMechanics::conditionStatPercent(character, 0x23) == 100)
+    {
+        return std::nullopt;
+    }
+
+    Character conditioned = character;
+    conditioned.might = uint32_t(conditionedStat(character, 0x20, character.might));
+    conditioned.intellect = uint32_t(conditionedStat(character, 0x21, character.intellect));
+    conditioned.personality = uint32_t(conditionedStat(character, 0x22, character.personality));
+    conditioned.endurance = uint32_t(conditionedStat(character, 0x23, character.endurance));
+    conditioned.speed = uint32_t(conditionedStat(character, 0x24, character.speed));
+    conditioned.accuracy = uint32_t(conditionedStat(character, 0x25, character.accuracy));
+    conditioned.luck = uint32_t(conditionedStat(character, 0x26, character.luck));
+    return conditioned;
+}
+
+// What the stat-determining condition changes the class's HP and SP maxima by, through Endurance, Intellect and
+// Personality (MM6-MM8 build them from the condition-scaled stats). Never stored: the effective maxima add it.
+int conditionMaxHealthChange(const Character &character, const ClassMultiplierTable *pClassMultiplierTable)
+{
+    const std::optional<Character> conditioned = conditionedPrimaryStats(character);
+    return conditioned
+        ? GameMechanics::calculateBaseCharacterMaxHealth(*conditioned, pClassMultiplierTable)
+            - GameMechanics::calculateBaseCharacterMaxHealth(character, pClassMultiplierTable)
+        : 0;
+}
+
+int conditionMaxSpellPointsChange(const Character &character, const ClassMultiplierTable *pClassMultiplierTable)
+{
+    const std::optional<Character> conditioned = conditionedPrimaryStats(character);
+    return conditioned
+        ? GameMechanics::calculateBaseCharacterMaxSpellPoints(*conditioned, pClassMultiplierTable)
+            - GameMechanics::calculateBaseCharacterMaxSpellPoints(character, pClassMultiplierTable)
+        : 0;
+}
+
 bool isDragon(const Character &character)
 {
     return boundGameRules().classes.isDragon(character);
@@ -1419,7 +1467,7 @@ std::optional<int> resolveRangedAttack(const Character &character, const Equippe
         return std::nullopt;
     }
 
-    const int accuracy = static_cast<int>(character.accuracy)
+    const int accuracy = conditionedStat(character, 0x25, character.accuracy)
         + character.permanentBonuses.accuracy
         + character.magicalBonuses.accuracy;
     const int attack = parameterBonus(accuracy)
@@ -1711,10 +1759,13 @@ int resolveCharacterSheetActualPrimaryStatValue(
     uint32_t rawStatId,
     const CharacterStatBonuses &equippedItemBonuses)
 {
+    // Ageing and the stat-determining condition scale the stat's own value only; bonuses are added unscaled (MM6
+    // 0x47da54-0x47da93).
     const int baseValue = resolveCharacterPrimaryStatBaseValue(character, rawStatId);
-    const int agedBaseValue = baseValue * ageingPercent(character, rawStatId) / 100;
+    const int scaledBaseValue = baseValue * ageingPercent(character, rawStatId)
+        * GameMechanics::conditionStatPercent(character, rawStatId) / 10000;
     return resolveCharacterSheetBasePrimaryStatValue(character, rawStatId, equippedItemBonuses)
-        - baseValue + agedBaseValue
+        - baseValue + scaledBaseValue
         + resolveCharacterPrimaryStatMagicalBonusValue(character, rawStatId)
         - resolveCharacterPrimaryStatEquippedItemBonusValue(equippedItemBonuses, rawStatId);
 }
@@ -1788,6 +1839,11 @@ std::string conditionNameText(CharacterCondition condition)
     if (condition == CharacterCondition::Drunk)
     {
         return std::string(Engine::trNoop("Drunk"));
+    }
+
+    if (condition == CharacterCondition::Zombie)
+    {
+        return std::string(Engine::trNoop("Zombie"));
     }
 
     return std::string(Engine::trNoop("Good"));
@@ -1931,7 +1987,7 @@ float resolveAttackRecoverySeconds(
             * armorRecoveryMultiplier(character, armorSkillName)));
     }
 
-    const int actualSpeed = static_cast<int>(character.speed)
+    const int actualSpeed = conditionedStat(character, 0x24, character.speed)
         + character.permanentBonuses.speed
         + character.magicalBonuses.speed;
     const int playerSpeedRecoveryReduction = parameterBonus(actualSpeed);
@@ -2290,6 +2346,7 @@ int GameMechanics::calculateEffectiveCharacterMaxHealth(
             - calculateBaseCharacterMaxHealth(baseCharacter, pClassMultiplierTable);
     }
 
+    maximum += conditionMaxHealthChange(character, pClassMultiplierTable);
     return std::max(1, maximum);
 }
 
@@ -2312,7 +2369,24 @@ int GameMechanics::calculateEffectiveCharacterMaxSpellPoints(
             - calculateBaseCharacterMaxSpellPoints(baseCharacter, pClassMultiplierTable);
     }
 
+    maximum += conditionMaxSpellPointsChange(character, pClassMultiplierTable);
     return std::max(0, maximum);
+}
+
+int GameMechanics::characterHealthCeiling(
+    const Character &character,
+    const ClassMultiplierTable *pClassMultiplierTable)
+{
+    const int maximum = calculateEffectiveCharacterMaxHealth(character, pClassMultiplierTable);
+    return std::max(maximum, maximum - conditionMaxHealthChange(character, pClassMultiplierTable));
+}
+
+int GameMechanics::characterSpellPointsCeiling(
+    const Character &character,
+    const ClassMultiplierTable *pClassMultiplierTable)
+{
+    const int maximum = calculateEffectiveCharacterMaxSpellPoints(character, pClassMultiplierTable);
+    return std::max(maximum, maximum - conditionMaxSpellPointsChange(character, pClassMultiplierTable));
 }
 
 void GameMechanics::refreshCharacterBaseResources(
@@ -2330,23 +2404,26 @@ void GameMechanics::refreshCharacterBaseResources(
 
     const int currentMaxHealth = calculateEffectiveCharacterMaxHealth(character, pClassMultiplierTable);
     const int currentMaxSpellPoints = calculateEffectiveCharacterMaxSpellPoints(character, pClassMultiplierTable);
+    // A condition's lower maximum keeps what the character has above it.
+    const int healthCeiling = characterHealthCeiling(character, pClassMultiplierTable);
+    const int spellPointsCeiling = characterSpellPointsCeiling(character, pClassMultiplierTable);
 
     if (restoreCurrentToMaximum || wasAtMaxHealth)
     {
-        character.health = currentMaxHealth;
+        character.health = std::max(currentMaxHealth, std::min(character.health, healthCeiling));
     }
     else
     {
-        character.health = std::clamp(character.health, 0, currentMaxHealth);
+        character.health = std::clamp(character.health, 0, healthCeiling);
     }
 
     if (restoreCurrentToMaximum || wasAtMaxSpellPoints)
     {
-        character.spellPoints = currentMaxSpellPoints;
+        character.spellPoints = std::max(currentMaxSpellPoints, std::min(character.spellPoints, spellPointsCeiling));
     }
     else
     {
-        character.spellPoints = std::clamp(character.spellPoints, 0, currentMaxSpellPoints);
+        character.spellPoints = std::clamp(character.spellPoints, 0, spellPointsCeiling);
     }
 }
 
@@ -2495,12 +2572,15 @@ int GameMechanics::resolveCharacterDisplayedActualPrimaryStat(
     const StandardItemEnchantTable *pStandardItemEnchantTable,
     const SpecialItemEnchantTable *pSpecialItemEnchantTable)
 {
+    // The stat-determining condition scales the stat's own value; the bonuses stay as they are.
+    const int baseValue = resolveCharacterPrimaryStatBaseValue(character, rawStatId);
     return resolveCharacterDisplayedBasePrimaryStat(
             character,
             rawStatId,
             pItemTable,
             pStandardItemEnchantTable,
             pSpecialItemEnchantTable)
+        - baseValue + baseValue * conditionStatPercent(character, rawStatId) / 100
         + resolveCharacterPrimaryStatMagicalBonusValue(character, rawStatId);
 }
 
@@ -2989,7 +3069,7 @@ CharacterAttackProfile GameMechanics::buildBaseCharacterAttackProfile(
         rangedRecoveryMode,
         attackTuning);
 
-    const int actualMight = static_cast<int>(character.might)
+    const int actualMight = conditionedStat(character, 0x20, character.might)
         + character.permanentBonuses.might
         + character.magicalBonuses.might;
     const int meleeMightBonus = parameterBonus(actualMight);
@@ -3791,7 +3871,7 @@ int GameMechanics::resolveCharacterIncomingDamage(
         resistance = character.energyResistance;
     }
 
-    const int luckBonus = parameterBonus(static_cast<int>(character.luck)
+    const int luckBonus = parameterBonus(conditionedStat(character, 0x26, character.luck)
         + character.permanentBonuses.luck
         + character.magicalBonuses.luck);
 
@@ -3939,6 +4019,62 @@ int GameMechanics::resolveMonsterIncomingWeaponDamage(
 std::string GameMechanics::conditionName(CharacterCondition condition)
 {
     return conditionNameText(condition);
+}
+
+std::optional<CharacterCondition> GameMechanics::statDeterminingCondition(const Character &character)
+{
+    static constexpr std::array<CharacterCondition, 18> Order = {CharacterCondition::Eradicated,
+        CharacterCondition::Petrified, CharacterCondition::Dead, CharacterCondition::Zombie,
+        CharacterCondition::Unconscious, CharacterCondition::Asleep, CharacterCondition::Paralyzed,
+        CharacterCondition::DiseaseSevere, CharacterCondition::PoisonSevere, CharacterCondition::DiseaseMedium,
+        CharacterCondition::PoisonMedium, CharacterCondition::DiseaseWeak, CharacterCondition::PoisonWeak,
+        CharacterCondition::Insane, CharacterCondition::Drunk, CharacterCondition::Fear, CharacterCondition::Weak,
+        CharacterCondition::Cursed};
+
+    for (CharacterCondition condition : Order)
+    {
+        if (hasCondition(character, condition))
+        {
+            return condition;
+        }
+    }
+
+    return std::nullopt;
+}
+
+int GameMechanics::conditionStatPercent(const Character &character, uint32_t rawStatId)
+{
+    const std::optional<CharacterCondition> condition = statDeterminingCondition(character);
+    const uint32_t statIndex = rawStatId >= 0x27 ? rawStatId - 0x27 : rawStatId - 0x20;
+
+    if (!condition || statIndex >= 7)
+    {
+        return 100;
+    }
+
+    // MM6-MM8's per cent of each primary stat's own value, per condition (the same table in all three games).
+    // Columns: Might, Intellect, Personality, Endurance, Speed, Accuracy, Luck (the raw stat ids' order).
+    static constexpr std::array<std::array<int, 7>, CharacterConditionCount> Percents = {{
+        {100, 100, 100, 100, 100, 100, 100}, // Cursed
+        {100, 100, 100, 100, 100, 100, 100}, // Weak
+        {100, 100, 100, 100, 100, 100, 100}, // Asleep
+        {120, 50, 50, 100, 120, 50, 100}, // Afraid
+        {50, 25, 25, 50, 20, 10, 200}, // Drunk
+        {200, 10, 10, 150, 120, 100, 100}, // Insane
+        {75, 100, 100, 75, 75, 75, 100}, // Poison, weak
+        {60, 100, 100, 60, 60, 60, 100}, // Disease, weak
+        {50, 75, 75, 50, 50, 50, 100}, // Poison, medium
+        {30, 60, 60, 30, 30, 30, 100}, // Disease, medium
+        {25, 50, 50, 25, 25, 25, 100}, // Poison, severe
+        {10, 30, 30, 10, 10, 10, 100}, // Disease, severe
+        {100, 100, 100, 100, 100, 100, 100}, // Paralyzed
+        {100, 100, 100, 100, 100, 100, 100}, // Unconscious
+        {100, 100, 100, 100, 100, 100, 100}, // Dead
+        {100, 100, 100, 100, 100, 100, 100}, // Petrified
+        {100, 100, 100, 100, 100, 100, 100}, // Eradicated
+        {100, 1, 1, 100, 50, 50, 100}, // Zombie
+    }};
+    return Percents[size_t(*condition)][statIndex];
 }
 
 std::optional<CharacterCondition> GameMechanics::displayedCondition(const Character &character)

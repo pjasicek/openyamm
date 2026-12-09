@@ -296,6 +296,7 @@ void GameSession::clear()
     m_currentIndoorSceneState.reset();
     m_indoorSceneStates.clear();
     m_currentMapLayoutIdentity = 0;
+    m_currentIndoorPlacedActorCount = 0;
     m_namedGlobalVars.clear();
     m_gameMinutes = 9.0f * 60.0f;
     m_ruleset = {};
@@ -3528,6 +3529,7 @@ void GameSession::captureIndoorRuntimeState(
     IndoorSceneRuntime::Snapshot normalizedSnapshot = snapshot;
     normalizedSnapshot.worldRuntime.gameMinutes = m_gameMinutes;
     normalizedSnapshot.mapLayoutIdentity = m_currentMapLayoutIdentity;
+    normalizedSnapshot.placedActorCount = m_currentIndoorPlacedActorCount;
     if (normalizedSnapshot.eventRuntimeState)
     {
         normalizedSnapshot.eventRuntimeState->coopParties.clear();
@@ -3538,9 +3540,10 @@ void GameSession::captureIndoorRuntimeState(
     m_indoorSceneStates[currentMapStateKey(mapFileName)] = normalizedSnapshot;
 }
 
-void GameSession::setCurrentMapLayoutIdentity(uint64_t identity)
+void GameSession::setCurrentMapLayoutIdentity(uint64_t identity, uint32_t indoorPlacedActorCount)
 {
     m_currentMapLayoutIdentity = identity;
+    m_currentIndoorPlacedActorCount = indoorPlacedActorCount;
 }
 
 void GameSession::discardMapState(const std::string &mapFileName, bool partyInside)

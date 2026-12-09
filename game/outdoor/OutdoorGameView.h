@@ -214,6 +214,13 @@ public:
     bool executeEventHooks(EventRuntimeHookKind kind);
     bool ensureMonsterVisualResources(int16_t monsterId);
     const SpriteFrameTable *actorSpriteFrameTable() const;
+    // The drawn terrain is smoothed and departs, by at most about 32 units, from the native triangles that creatures,
+    // the party and items rest on. drawnTerrainDeparture: drawn minus native height at a point of bare land (0 on
+    // water, without the materials terrain and on maps without terrain). terrainGroundLift: how far a creature with
+    // its feet at footZ is drawn above them so that it stands on the drawn ground: the departure, fading out over the
+    // first 128 units above the native ground, and 0 on a BModel floor. Both are draw-only.
+    float drawnTerrainDeparture(float x, float y) const;
+    float terrainGroundLift(std::optional<size_t> actorIndex, float x, float y, float footZ) const;
 
 private:
     friend struct GameApplicationTestAccess;

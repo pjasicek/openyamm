@@ -3238,8 +3238,9 @@ std::optional<LootFilterFacts> MawItemRules::lootFilterFacts(
     const ItemDefinition &itemDefinition) const
 {
     // Items without a price (the blasters, Wetsuit, quest artifacts) are never filtered; MAW's chest filter sold the
-    // Control Center's blasters for nothing (DEVIATIONS 182).
-    if (itemDefinition.value <= 0)
+    // Control Center's blasters for nothing (DEVIATIONS 182). Nor are quest items MAW prices (Ebonest, the Lich Jar),
+    // flagged QuestItem in items.txt: a weapons filter turned Ebonest into 20,000 gold in its chest.
+    if (itemDefinition.value <= 0 || itemDefinition.hasContentFlag("QuestItem"))
     {
         return std::nullopt;
     }

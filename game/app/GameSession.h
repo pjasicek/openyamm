@@ -603,9 +603,10 @@ public:
         const IndoorSceneRuntime::Snapshot &snapshot
     );
 
-    // The layout identity of the map whose runtime is being built (MapAssetInfo::layoutIdentity): the capture
-    // functions stamp it on that map's state (devdocs/SAVED_MAP_STATE_IDENTITY.md).
-    void setCurrentMapLayoutIdentity(uint64_t identity);
+    // The layout identity of the map whose runtime is being built (MapAssetInfo::layoutIdentity) and, indoors, how
+    // many actors it places itself (its scene's; a fill adds the spawn points' after them): the capture functions
+    // stamp them on that map's state (devdocs/SAVED_MAP_STATE_IDENTITY.md).
+    void setCurrentMapLayoutIdentity(uint64_t identity, uint32_t indoorPlacedActorCount = 0);
     // Drops a map's saved state (doors, mechanisms, actors, chests, items on the ground, map and decoration
     // variables, timers): the map starts from its initial state when it is next built. With partyInside (a save made
     // in that map is being loaded) the party's saved place and camera there go too, so the party starts at the map's
@@ -780,6 +781,7 @@ private:
     std::optional<IndoorSceneRuntime::Snapshot> m_currentIndoorSceneState;
     std::unordered_map<std::string, IndoorSceneRuntime::Snapshot> m_indoorSceneStates;
     uint64_t m_currentMapLayoutIdentity = 0;
+    uint32_t m_currentIndoorPlacedActorCount = 0;
     std::unordered_map<std::string, int32_t> m_namedGlobalVars;
     float m_gameMinutes = 9.0f * 60.0f;
     RulesetSelection m_ruleset;

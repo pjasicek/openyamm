@@ -9,7 +9,8 @@ steps:
         A save records each map state's layout identity (devdocs/SAVED_MAP_STATE_IDENTITY.md). rebuilt_maps rewrites
         the save as if 6d01.blv had been rebuilt after it: loading resets that map's state (its map variables, doors,
         actors) and starts the party at its start point, while the party (gold, QBits) and the unchanged New Sorpigal
-        keep theirs. The same save without the rewrite loads exactly as saved.
+        keep theirs. The same save without the rewrite loads exactly as saved. The monsters the party killed stay dead
+        through the reset, found again on the fresh map by monster and home.
   - new_game_flow:
       start_map: oute3.odm
   - lua_event: {source: "SetValue(MapVar(40), 7)"}
@@ -21,6 +22,10 @@ steps:
   - set_pose: {map: 6d01.blv, x: 576, y: 6400, z: 0, yaw_degrees: 90}
   - advance_runtime: {seconds: 1}
   - lua_event: {source: "SetValue(MapVar(41), 9) SetValue(Gold, 4321)"}
+  - lua_event: {source: "for i = 0, 499 do evt.KillMapActor(i) end"}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_count: {max: 0}
   - setup_shortcut: {kind: set_qbit, id: 10001}
   - assert:
       state_dump_map_var: {index: 41, value: 9}
@@ -43,6 +48,8 @@ steps:
       party_position: {x: 576, y: 6912, radius: 16}
   - assert:
       state_dump_map_var: {index: 41, value: 0}
+  - assert:
+      actor_count: {max: 0}
   - assert: {gold: 4321}
   - assert: {qbit_set: [10001]}
   - load_map:

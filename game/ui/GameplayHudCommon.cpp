@@ -1249,6 +1249,7 @@ std::optional<GameplayHudTextureHandle> GameplayHudCommon::ensureDynamicHudTextu
     }
 
     pTexture->bgraPixels = bgraPixels;
+    pTexture->opaqueBounds.reset();
     bgfx::updateTexture2D(
         pTexture->textureHandle,
         0,
@@ -1777,6 +1778,17 @@ bool GameplayHudCommon::tryGetOpaqueHudTextureBounds(
     int &opaqueMaxX,
     int &opaqueMaxY)
 {
+    if (texture.opaqueBounds && texture.opaqueBounds->assetScaleTier == assetScaleTier)
+    {
+        width = texture.width;
+        height = texture.height;
+        opaqueMinX = texture.opaqueBounds->minX;
+        opaqueMinY = texture.opaqueBounds->minY;
+        opaqueMaxX = texture.opaqueBounds->maxX;
+        opaqueMaxY = texture.opaqueBounds->maxY;
+        return true;
+    }
+
     const std::vector<uint8_t> &pixels = hudTexturePixels(texture);
 
     if (texture.physicalWidth <= 0 || texture.physicalHeight <= 0 || pixels.empty())
@@ -1786,10 +1798,10 @@ bool GameplayHudCommon::tryGetOpaqueHudTextureBounds(
 
     width = texture.width;
     height = texture.height;
-    opaqueMinX = width;
-    opaqueMinY = height;
-    opaqueMaxX = -1;
-    opaqueMaxY = -1;
+    int physicalMinX = texture.physicalWidth;
+    int physicalMinY = texture.physicalHeight;
+    int physicalMaxX = -1;
+    int physicalMaxY = -1;
 
     for (int y = 0; y < texture.physicalHeight; ++y)
     {
@@ -1803,21 +1815,31 @@ bool GameplayHudCommon::tryGetOpaqueHudTextureBounds(
                 continue;
             }
 
-            opaqueMinX = std::min(opaqueMinX, x / Engine::assetScaleTierFactor(assetScaleTier));
-            opaqueMinY = std::min(opaqueMinY, y / Engine::assetScaleTierFactor(assetScaleTier));
-            opaqueMaxX = std::max(opaqueMaxX, x / Engine::assetScaleTierFactor(assetScaleTier));
-            opaqueMaxY = std::max(opaqueMaxY, y / Engine::assetScaleTierFactor(assetScaleTier));
+            physicalMinX = std::min(physicalMinX, x);
+            physicalMinY = std::min(physicalMinY, y);
+            physicalMaxX = std::max(physicalMaxX, x);
+            physicalMaxY = std::max(physicalMaxY, y);
         }
     }
 
-    if (opaqueMaxX < opaqueMinX || opaqueMaxY < opaqueMinY)
+    if (physicalMaxX < physicalMinX || physicalMaxY < physicalMinY)
     {
         opaqueMinX = 0;
         opaqueMinY = 0;
         opaqueMaxX = std::max(0, width - 1);
         opaqueMaxY = std::max(0, height - 1);
     }
+    else
+    {
+        const int factor = Engine::assetScaleTierFactor(assetScaleTier);
+        opaqueMinX = physicalMinX / factor;
+        opaqueMinY = physicalMinY / factor;
+        opaqueMaxX = physicalMaxX / factor;
+        opaqueMaxY = physicalMaxY / factor;
+    }
 
+    texture.opaqueBounds =
+        GameplayHudOpaqueBounds{assetScaleTier, opaqueMinX, opaqueMinY, opaqueMaxX, opaqueMaxY};
     return true;
 }
 

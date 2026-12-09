@@ -522,6 +522,13 @@ TEST_CASE("MAW loot filter facts and shop rerolls")
     book.equipStat = "Book";
     book.value = 100;
     CHECK_FALSE(items.lootFilterFacts(item, book).has_value());
+    // Nor a quest weapon MAW prices (Ebonest at 20,000 gold): items.txt flags it QuestItem. A Custom spear rule turned
+    // it into gold in its chest (bug report 2026-12-09).
+    ItemDefinition questSpear = sword;
+    questSpear.itemId = 539;
+    questSpear.value = 20000;
+    questSpear.contentFlags = {"QuestItem"};
+    CHECK_FALSE(items.lootFilterFacts(item, questSpear).has_value());
     CHECK(standardItemRules().lootFilter() == nullptr);
     CHECK_FALSE(standardItemRules().lootFilterFacts(item, sword).has_value());
 

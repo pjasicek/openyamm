@@ -2,9 +2,11 @@
 
 #include "game/maps/MapDeltaData.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <vector>
 
 namespace OpenYAMM::Game
 {
@@ -16,6 +18,14 @@ namespace OpenYAMM::Game
 // Never 0, which a save without identities reads as.
 uint64_t computeIndoorMapLayoutIdentity(const IndoorMapData &map, const std::optional<MapDeltaData> &initialState);
 uint64_t computeOutdoorMapLayoutIdentity(const OutdoorMapData &map, const std::optional<MapDeltaData> &initialState);
+// The identity over the map's first bmodelCount BModels only: the one the map had before BModels were added after them.
+// faceAttributes, when not empty, stands for the faces' own (flattened over the BModels, MapAssetInfo::
+// outdoorLayoutFaceAttributes: the map's as loaded, which its scripts change since).
+uint64_t computeOutdoorMapLayoutIdentity(
+    const OutdoorMapData &map,
+    const std::optional<MapDeltaData> &initialState,
+    size_t bmodelCount,
+    const std::vector<uint32_t> &faceAttributes = {});
 
 enum class SavedMapStateVerdict
 {
@@ -30,4 +40,15 @@ enum class SavedMapStateVerdict
 // before version 160) is kept for the native MM6-MM8 worlds, whose maps are the original games' and did not change,
 // and reset for every other world (MM9 and newer), whose maps were rebuilt since.
 SavedMapStateVerdict judgeSavedMapState(uint64_t savedIdentity, uint64_t currentIdentity, const std::string &worldId);
+
+// Whether an outdoor map's saved state of another identity was saved before the map only gained BModels after its last
+// one (a new building), everything else unchanged: the identity over the map's first BModels is the saved one. Such a
+// state indexes nothing that moved and is kept; the new BModels' faces take the map's attributes. savedFaceCount is
+// the length of the state's face attributes, which tells how many BModels it knew; faceAttributes as above.
+bool outdoorMapOnlyGainedBModels(
+    uint64_t savedIdentity,
+    size_t savedFaceCount,
+    const OutdoorMapData &map,
+    const std::optional<MapDeltaData> &initialState,
+    const std::vector<uint32_t> &faceAttributes = {});
 }

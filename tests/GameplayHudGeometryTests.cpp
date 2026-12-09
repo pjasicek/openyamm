@@ -698,3 +698,61 @@ TEST_CASE("The minimap cluster's plate, studs, medallions and tags keep clear of
     CHECK(second.x + second.width <= first.x);
     CHECK_FALSE(overlaps(first, skull));
 }
+
+TEST_CASE("a texture's opaque bounds are measured once, in logical pixels, and kept on the texture")
+{
+    // 4 x 4 physical pixels with alpha in columns 1-2 of rows 1-3.
+    GameplayHudTextureData texture = {};
+    texture.physicalWidth = 4;
+    texture.physicalHeight = 4;
+    texture.bgraPixels.assign(4 * 4 * 4, 0);
+    for (int y = 1; y <= 3; ++y)
+    {
+        for (int x = 1; x <= 2; ++x)
+        {
+            texture.bgraPixels[size_t(y * 4 + x) * 4 + 3] = 255;
+        }
+    }
+
+    int width = 0;
+    int height = 0;
+    int minX = 0;
+    int minY = 0;
+    int maxX = 0;
+    int maxY = 0;
+
+    SUBCASE("x1")
+    {
+        texture.width = 4;
+        texture.height = 4;
+        REQUIRE(GameplayHudCommon::tryGetOpaqueHudTextureBounds(
+            texture, OpenYAMM::Engine::AssetScaleTier::X1, width, height, minX, minY, maxX, maxY));
+        CHECK(width == 4);
+        CHECK(height == 4);
+        CHECK(minX == 1);
+        CHECK(minY == 1);
+        CHECK(maxX == 2);
+        CHECK(maxY == 3);
+        REQUIRE(texture.opaqueBounds.has_value());
+
+        // The second call reads the kept bounds: a pixel changed behind them does not move them.
+        texture.bgraPixels[3] = 255;
+        REQUIRE(GameplayHudCommon::tryGetOpaqueHudTextureBounds(
+            texture, OpenYAMM::Engine::AssetScaleTier::X1, width, height, minX, minY, maxX, maxY));
+        CHECK(minX == 1);
+        CHECK(minY == 1);
+    }
+
+    SUBCASE("x2 halves the physical bounds")
+    {
+        texture.width = 2;
+        texture.height = 2;
+        REQUIRE(GameplayHudCommon::tryGetOpaqueHudTextureBounds(
+            texture, OpenYAMM::Engine::AssetScaleTier::X2, width, height, minX, minY, maxX, maxY));
+        CHECK(width == 2);
+        CHECK(minX == 0);
+        CHECK(minY == 0);
+        CHECK(maxX == 1);
+        CHECK(maxY == 1);
+    }
+}

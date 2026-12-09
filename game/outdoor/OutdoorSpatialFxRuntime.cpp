@@ -678,7 +678,11 @@ void OutdoorSpatialFxRuntime::addContactShadow(
     const float shadowRadius =
         std::max(12.0f, radius * (1.0f - clamp01(heightAboveFloor / std::max(64.0f, heightScale + 64.0f))));
     const uint32_t shadowColorAbgr = makeAbgr(0, 0, 0, static_cast<uint8_t>(std::lround(96.0f * alphaScale)));
-    view.m_worldFxSystem.addContactShadow(x, y, floorHeight + 1.0f, shadowRadius, shadowColorAbgr);
+    // On bare terrain the shadow lies on the drawn (smoothed) ground, where the creature over it is drawn standing.
+    const bool onTerrain =
+        std::abs(floorHeight - sampleOutdoorTerrainHeight(*view.m_pOutdoorMapData, x, y)) <= 0.01f;
+    const float drawnFloorHeight = floorHeight + (onTerrain ? view.drawnTerrainDeparture(x, y) : 0.0f);
+    view.m_worldFxSystem.addContactShadow(x, y, drawnFloorHeight + 1.0f, shadowRadius, shadowColorAbgr);
 }
 
 void OutdoorSpatialFxRuntime::addGlowBillboard(

@@ -2310,10 +2310,11 @@ HouseActionResult performHouseAction(
 
             if (Character *pHealedMember = party.activeMember())
             {
-                pHealedMember->health = Party::effectiveMaximumHealth(*pHealedMember);
-                pHealedMember->spellPoints = Party::effectiveMaximumSpellPoints(*pHealedMember);
+                // Cures first: a poison or disease lowers the maxima the member is restored to.
                 pHealedMember->conditions.reset();
                 pHealedMember->conditionStartGameMinutes.fill(0.0f);
+                pHealedMember->health = Party::effectiveMaximumHealth(*pHealedMember);
+                pHealedMember->spellPoints = Party::effectiveMaximumSpellPoints(*pHealedMember);
             }
             result.messages.push_back(
                 Engine::tr("The temple restores {name} for {price} gold.",

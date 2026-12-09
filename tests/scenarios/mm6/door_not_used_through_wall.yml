@@ -1,0 +1,19 @@
+id: mm6.door_not_used_through_wall
+title: "New Sorpigal: Space does not reach a house door through the house's side wall"
+world: mm6
+mode: faithful
+tags: [mm6, interaction]
+steps:
+  # GitHub issue #32: the interaction pick skipped walls that cannot be used, so standing outside a house's side wall
+  # and looking through it at the door on the other side opened the house. The house is HseP2aN_2 (BModel 30, walls
+  # x -6296..-5784, y -8680..-8168); its door, face 6 with event 68 (house 1339), is on the north wall around
+  # (-5976, -8168), about 270 units from the party below, behind the east wall at x -5784.
+  - new_game_flow: {start_map: oute3.odm}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact:
+      pose: {map: oute3.odm, x: -5720, y: -8264, z: 160, yaw_degrees: 160, pitch_degrees: 0}
+      expect: {kind: none}
+  # In front of the door, facing it, Space still enters the house.
+  - press_interact:
+      pose: {map: oute3.odm, x: -5976, y: -7968, z: 160, yaw_degrees: 270, pitch_degrees: 0}
+      expect: {kind: event_target, triggered_event: 68}

@@ -271,6 +271,9 @@ struct MapAssetInfo
     AuthoredCompanionSource authoredCompanionSource = AuthoredCompanionSource::None;
     // What a saved state of this map is laid out against (game/maps/MapLayoutIdentity.h), computed when it loads.
     uint64_t layoutIdentity = 0;
+    // An outdoor map's face attributes as its identity hashed them, before the map's scripts normalize their hint
+    // bits (GameDataLoader): what outdoorMapOnlyGainedBModels hashes the first BModels with.
+    std::vector<uint32_t> outdoorLayoutFaceAttributes;
     std::optional<OutdoorMapData> outdoorMapData;
     std::optional<IndoorMapData> indoorMapData;
     // Per indoor face: the party's speed share while it wades on it (a shallow liquid's wade_speed); empty when the

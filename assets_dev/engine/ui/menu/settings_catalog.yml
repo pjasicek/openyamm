@@ -844,6 +844,14 @@ settings:
   depends: gamepad
   desc: Trades the A and B buttons, for a pad that prints them the other way round. The button names follow.
   desktop_only: true
+- id: gamepad_rumble
+  section: controls
+  group: Gamepad
+  name: Rumble
+  type: toggle
+  depends: gamepad
+  desc: The pad shakes when the party takes a blow, harder the bigger the blow.
+  desktop_only: true
 - id: ruleset_name
   section: game
   group: Ruleset

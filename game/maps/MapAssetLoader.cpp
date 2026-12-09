@@ -5240,6 +5240,14 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
     {
         assetInfo.layoutIdentity =
             computeOutdoorMapLayoutIdentity(*assetInfo.outdoorMapData, assetInfo.outdoorMapDeltaData);
+
+        for (const OutdoorBModel &bmodel : assetInfo.outdoorMapData->bmodels)
+        {
+            for (const OutdoorBModelFace &face : bmodel.faces)
+            {
+                assetInfo.outdoorLayoutFaceAttributes.push_back(face.attributes);
+            }
+        }
     }
 
     logStageComplete("map asset load complete");

@@ -6,6 +6,7 @@
 
 #include <optional>
 #include <random>
+#include <vector>
 
 namespace
 {
@@ -475,4 +476,124 @@ TEST_CASE("resistance and monster effect chances average the MM8 rolls")
     CHECK_EQ(GameMechanics::monsterEffectResistChance(0), doctest::Approx(0.0f));
     CHECK_EQ(GameMechanics::monsterEffectResistChance(10), doctest::Approx(0.25f));
     CHECK_EQ(GameMechanics::monsterEffectResistChance(30), doctest::Approx(0.5f));
+}
+
+TEST_CASE("the stat-determining condition scales the primary stats' own values as in MM6-MM8")
+{
+    using OpenYAMM::Game::CharacterCondition;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+
+    OpenYAMM::Game::Character character = {};
+    character.level = 5;
+    character.might = 40;
+    character.intellect = 40;
+    character.personality = 40;
+    character.endurance = 40;
+    character.accuracy = 40;
+    character.speed = 40;
+    character.luck = 20;
+
+    const auto sheetWith = [&](const std::vector<CharacterCondition> &conditions)
+    {
+        OpenYAMM::Game::Character conditioned = character;
+
+        for (CharacterCondition condition : conditions)
+        {
+            conditioned.conditions.set(size_t(condition));
+        }
+
+        return OpenYAMM::Game::GameMechanics::buildCharacterSheetSummary(conditioned, &gameData.itemTable);
+    };
+
+    // No condition, and the ones the originals leave at 100 %.
+    const std::vector<std::vector<CharacterCondition>> unchanged = {
+        {}, {CharacterCondition::Weak}, {CharacterCondition::Cursed}, {CharacterCondition::Asleep}};
+
+    for (const std::vector<CharacterCondition> &conditions : unchanged)
+    {
+        const OpenYAMM::Game::CharacterSheetSummary sheet = sheetWith(conditions);
+        CHECK_EQ(sheet.might.actual, 40);
+        CHECK_EQ(sheet.accuracy.actual, 40);
+        CHECK_EQ(sheet.luck.actual, 20);
+    }
+
+    // Poison by severity: 75, 50 and 25 % of Might and Accuracy; Intellect only from medium.
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonWeak}).might.actual, 30);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonWeak}).accuracy.actual, 30);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonWeak}).intellect.actual, 40);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonMedium}).might.actual, 20);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonMedium}).accuracy.actual, 20);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonMedium}).intellect.actual, 30);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonSevere}).might.actual, 10);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonSevere}).accuracy.actual, 10);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonSevere}).endurance.actual, 10);
+
+    // Drunk: half Might, a tenth of Accuracy, a fifth of Speed, double Luck.
+    const OpenYAMM::Game::CharacterSheetSummary drunk = sheetWith({CharacterCondition::Drunk});
+    CHECK_EQ(drunk.might.actual, 20);
+    CHECK_EQ(drunk.accuracy.actual, 4);
+    CHECK_EQ(drunk.speed.actual, 8);
+    CHECK_EQ(drunk.luck.actual, 40);
+
+    // Insane doubles Might.
+    CHECK_EQ(sheetWith({CharacterCondition::Insane}).might.actual, 80);
+    CHECK_EQ(sheetWith({CharacterCondition::Insane}).intellect.actual, 4);
+
+    // Only the first active condition in MM8's order counts, never a product of all of them.
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonWeak, CharacterCondition::DiseaseSevere}).might.actual, 4);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonSevere, CharacterCondition::DiseaseWeak}).might.actual, 10);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonMedium, CharacterCondition::DiseaseMedium}).might.actual, 12);
+    CHECK_EQ(sheetWith({CharacterCondition::Insane, CharacterCondition::PoisonWeak}).might.actual, 30);
+    CHECK_EQ(sheetWith({CharacterCondition::Drunk, CharacterCondition::Insane}).might.actual, 80);
+    CHECK_EQ(sheetWith({CharacterCondition::Unconscious, CharacterCondition::PoisonSevere}).might.actual, 40);
+    CHECK_FALSE(OpenYAMM::Game::GameMechanics::statDeterminingCondition(character).has_value());
+
+    // Potion, item and spell bonuses are added after the scaling, unscaled.
+    character.permanentBonuses.might = 10;
+    character.magicalBonuses.might = 6;
+    CHECK_EQ(sheetWith({}).might.actual, 56);
+    CHECK_EQ(sheetWith({CharacterCondition::PoisonMedium}).might.actual, 36);
+
+    // The event scripts' actual Might (raw stat 0x27) follows the condition too.
+    OpenYAMM::Game::Character poisoned = character;
+    poisoned.conditions.set(size_t(CharacterCondition::PoisonSevere));
+    CHECK_EQ(OpenYAMM::Game::GameMechanics::resolveCharacterDisplayedActualPrimaryStat(
+                 poisoned, 0x27, &gameData.itemTable),
+        26);
+}
+
+TEST_CASE("a condition lowers the effective maximum hit points without taking current ones away")
+{
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    const OpenYAMM::Game::ClassMultiplierTable *pTable = &gameData.classMultiplierTable;
+
+    OpenYAMM::Game::Character character = {};
+    character.className = "Cleric";
+    character.role = "Cleric";
+    character.level = 10;
+    character.endurance = 40;
+    character.personality = 40;
+    OpenYAMM::Game::GameMechanics::refreshCharacterBaseResources(character, true, pTable);
+    const int fullHealth = character.health;
+    const int fullSpellPoints = character.spellPoints;
+    REQUIRE_EQ(fullHealth, OpenYAMM::Game::GameMechanics::calculateEffectiveCharacterMaxHealth(character, pTable));
+
+    character.conditions.set(size_t(OpenYAMM::Game::CharacterCondition::DiseaseSevere));
+    const int diseasedHealth = OpenYAMM::Game::GameMechanics::calculateEffectiveCharacterMaxHealth(character, pTable);
+    const int diseasedSpellPoints =
+        OpenYAMM::Game::GameMechanics::calculateEffectiveCharacterMaxSpellPoints(character, pTable);
+    CHECK_LT(diseasedHealth, fullHealth);
+    CHECK_LT(diseasedSpellPoints, fullSpellPoints);
+    CHECK_EQ(OpenYAMM::Game::GameMechanics::characterHealthCeiling(character, pTable), fullHealth);
+    CHECK_EQ(OpenYAMM::Game::GameMechanics::characterSpellPointsCeiling(character, pTable), fullSpellPoints);
+
+    // The stored maximum stays the unconditioned one, and a refresh keeps the HP and SP above the lower maximum.
+    OpenYAMM::Game::GameMechanics::refreshCharacterBaseResources(character, false, pTable);
+    CHECK_EQ(character.health, fullHealth);
+    CHECK_EQ(character.spellPoints, fullSpellPoints);
+    OpenYAMM::Game::GameMechanics::refreshCharacterBaseResources(character, true, pTable);
+    CHECK_EQ(character.health, fullHealth);
+
+    character.conditions.reset();
+    CHECK_EQ(OpenYAMM::Game::GameMechanics::calculateEffectiveCharacterMaxHealth(character, pTable), fullHealth);
 }

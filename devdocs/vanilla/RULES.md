@@ -94,6 +94,15 @@ Source shorthand:
 - **Monster immunity value:** 200 in MM6/MM7, 65000 in MM8 (CAB:237-241).
 - **Conditions:** 17 in MM6 (ending with Eradicated); MM7/MM8 add Zombie (CAB:569-592).
 - **Stats:** the seven primary stats are the same in all three.
+- **Conditions and stats:** one table of per cent per stat and condition, the same in all three (MM6 without the
+  Zombie column). Only the stat-determining condition counts, the first active one of MM8's list (MM8-Rel.exe
+  0x48fd30): Eradicated, Petrified, Dead, Zombie, Unconscious, Asleep, Paralyzed, Disease and Poison from severe to
+  weak, Insane, Drunk, Afraid, Weak, Cursed. It scales the stat's own value after ageing; potion, item and spell
+  bonuses are added unscaled (MM6 0x47da54-0x47da93). OpenEnroth multiplies every active condition instead.
+  OpenYAMM (Standard and MAW, GitHub issue 48): `GameMechanics::conditionStatPercent`, used by the character sheet,
+  the event scripts' actual stats, attack, recovery, melee damage, the Luck roll and the HP and SP maxima. A lower
+  maximum never takes current HP or SP away (`characterHealthCeiling`); the Condition row's popup lists the active
+  conditions and the one that changes the stats.
 
 ## Party, hirelings and recruitment
 
