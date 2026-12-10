@@ -657,12 +657,14 @@ void renderUnitFrame(GameplayScreenRuntime &context, const Party &party, size_t 
     painter.text("Arrus", 8.5f, NameGold, std::to_string(member.level),
         layout.coin.x + layout.coin.width / 2, layout.coin.y + layout.coin.height * 0.26f, 1);
 
-    // The weapon in hand in a small socket at its shoulder.
+    // The weapon in hand in a small socket at its shoulder: the bow while it is drawn (a click or tap swaps them).
     const GameplayObsidianRect socket = painter.at(layout.weapon);
     painter.oval(abgr(0x0d1213), socket);
-    if (const ItemTable *pItemTable = context.itemTable(); pItemTable != nullptr && member.equipment.mainHand != 0)
+    const uint32_t weaponInHand = context.viewModelLink().bowSelected && member.equipment.bow != 0
+        ? member.equipment.bow : member.equipment.mainHand;
+    if (const ItemTable *pItemTable = context.itemTable(); pItemTable != nullptr && weaponInHand != 0)
     {
-        if (const ItemDefinition *pWeapon = pItemTable->get(member.equipment.mainHand))
+        if (const ItemDefinition *pWeapon = pItemTable->get(weaponInHand))
         {
             if (const std::optional<GameplayHudTextureHandle> icon =
                     context.gameplayUiRuntime().ensureItemIconTextureLoaded(pWeapon->iconName);
@@ -1215,6 +1217,25 @@ std::optional<GameplaySoloHud::CounterHit> GameplaySoloHud::counterAt(GameplaySc
         return std::nullopt;
     }
     return CounterHit{std::move(counter), *bounds};
+}
+
+bool GameplaySoloHud::weaponSocketAt(GameplayScreenRuntime &context, int width, int height, float x, float y)
+{
+    const Party *pParty = context.partyReadOnly();
+    const Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
+    const std::optional<GameplayResolvedHudLayoutElement> frame =
+        pMember != nullptr && pMember->equipment.bow != 0 && context.soloRun() && context.soloHud()
+        ? context.resolveHudLayoutElement("SoloUnitFrame", width, height, 0, 0)
+        : std::nullopt;
+    if (!frame || frame->scale <= 0)
+    {
+        return false;
+    }
+    // A finger is wider than the 15-unit socket: its ring and a little round it count.
+    const SoloHudRect socket = soloUnitFrameLayout().weapon;
+    const float margin = 3.0f;
+    return SoloHudRect{socket.x - margin, socket.y - margin, socket.width + 2 * margin, socket.height + 2 * margin}
+        .contains((x - frame->x) / frame->scale, (y - frame->y) / frame->scale);
 }
 
 std::optional<size_t> GameplaySoloHud::heldBarSlot(const GameplayInputFrame &input)

@@ -290,6 +290,11 @@ Built as layout A behind a Skills / Talents switch, not as a separate page: see 
   the movement stick; a still finger for 0.4 s opens the key's slot selector, touch's Ctrl+click
   (`GameplayInputFrame::mobileLongPress`). The open selector takes every touch. The Inspect button and a tap still
   inspect a key. The hover hint reads "{name} (tap: use, hold: change this key)".
+- **2026-12-10** (the user's phone test): the open slot selector brings up the on-screen keyboard only when its search
+  field is tapped ("Tap to search"; `GameplaySoloBarSelector::wantsTextInput`). The whole unit frame is a HUD touch
+  zone, and a tap (or click) on its weapon socket swaps the melee weapon and the bow, the socket showing the weapon in
+  hand. Holding the touch Attack button repeats as the Attack key held does. A solo hero without MM9 hirelings has no
+  formation button (`GameplayFormationBuilder::available`), so the combat log's tab takes its slot.
 - The unit frame and buff rows use the desktop layout. A tap on a buff opens its inspect view.
 
 ## Scale, localization, performance

@@ -3,6 +3,7 @@
 #include "engine/Localization.h"
 #include "game/ui/GameplayBattleOrders.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayLootSummaryRenderer.h"
 
@@ -247,6 +248,7 @@ void GameplayInputController::handleStandardUiHotkeys(
         && !context.readableScrollOverlayReadOnly().active
         && !context.lootSummaryOverlayReadOnly().active
         && !formationBuilderOpen
+        && !GameplayMenuRing::isOpen(context)
         && !GameplaySoloBarSelector::armed(context)
         && !context.utilitySpellOverlayReadOnly().active
         && !houseShopActive
@@ -270,6 +272,14 @@ void GameplayInputController::handleStandardUiHotkeys(
         if (context.lootSummaryOverlayReadOnly().active)
         {
             GameplayLootSummaryRenderer::close(context);
+            context.interactionState().menuToggleLatch = true;
+            return;
+        }
+
+        // Escape closes the touch menu ring.
+        if (GameplayMenuRing::isOpen(context))
+        {
+            GameplayMenuRing::close(context);
             context.interactionState().menuToggleLatch = true;
             return;
         }
@@ -956,7 +966,8 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
                                 || context.characterScreenReadOnly().open
                                 || heldInventoryItem.active
                                 || GameplayFormationBuilder::isOpen(context)
-                                || GameplaySoloBarSelector::isOpen(context),
+                                || GameplaySoloBarSelector::isOpen(context)
+                                || GameplayMenuRing::isOpen(context),
                             .requireGameplayReadyForPortraitSelection = !hasPendingSpellCast,
                             .onPortraitActivated =
                                 [&screenState, &context, &spellService, &config, hasPendingSpellCast](

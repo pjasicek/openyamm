@@ -501,10 +501,11 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
         return 2;
     }
 
-#if !defined(__ANDROID__)
-    // Mounted only over a release's packs (packaging/MODDING.md).
+    // Mounted only over a release's packs (packaging/MODDING.md); on Android in the app's external folder
+    // (Android/data/org.openyamm.android/files/mods), beside its saves and log.
     std::error_code currentPathError;
     config.installedContent.modsRoot = std::filesystem::current_path(currentPathError) / "mods";
+#if !defined(__ANDROID__)
     // The player's own language packs (devdocs/LOCALIZATION.md), on every asset root.
     config.installedContent.userLanguagesRoot = std::filesystem::current_path(currentPathError) / "languages";
 #endif

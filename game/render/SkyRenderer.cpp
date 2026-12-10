@@ -399,6 +399,21 @@ void SkyRenderer::prepareEnvironmentSource(const Engine::AssetFileSystem &assets
 
     m_environmentPixels.assign(size_t(Size) * Size * 4, 0);
     m_environmentSize = Size;
+    // The full image decoded once: a decode call has a fixed cost, about 4 ms for the phones' ASTC blocks, which
+    // 4096 calls for single 4x4 blocks made a 15-second stall on the first outdoor frame there.
+    std::vector<uint8_t> source;
+
+    try
+    {
+        if (image && image->width > 0 && image->height > 0)
+        {
+            source = Engine::decodeCookedTextureLevelBgra(*image, 0);
+        }
+    }
+    catch (const std::exception &exception)
+    {
+        std::cerr << "[AssetLoadWarning] kind=sky_texture path=" << path << ": " << exception.what() << '\n';
+    }
 
     for (uint16_t row = 0; row < Size; ++row)
     {
@@ -406,15 +421,11 @@ void SkyRenderer::prepareEnvironmentSource(const Engine::AssetFileSystem &assets
         {
             float density = 0.5f;
 
-            if (image && image->width > 0 && image->height > 0)
+            if (!source.empty())
             {
-                // Only the 4x4 block holding each sample is decoded.
-                const int sourceX = int(size_t(column) * image->width / Size);
-                const int sourceY = int(size_t(row) * image->height / Size);
-                const int blockX = sourceX / 4 * 4;
-                const int blockY = sourceY / 4 * 4;
-                const std::vector<uint8_t> block = Engine::decodeCookedTextureRegionBgra(*image, blockX, blockY, 4, 4);
-                density = float(block[(size_t(sourceY - blockY) * 4 + size_t(sourceX - blockX)) * 4 + 2]) / 255.0f;
+                const size_t sourceX = size_t(column) * image->width / Size;
+                const size_t sourceY = size_t(row) * image->height / Size;
+                density = float(source[(sourceY * image->width + sourceX) * 4 + 2]) / 255.0f;
             }
 
             const uint8_t grey = uint8_t(std::lround(255.0f * (0.62f + 0.38f * std::clamp((density - 0.55f) * 3.0f,

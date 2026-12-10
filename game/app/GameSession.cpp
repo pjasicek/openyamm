@@ -22,6 +22,7 @@
 #include "game/rules/RandomStreams.h"
 #include "game/rules/maw/MawRulesFactory.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplaySpellTargetingOverlayRenderer.h"
 #include "game/ui/GameplayUiSkin.h"
@@ -1911,7 +1912,34 @@ void GameSession::updateGameplay(
     // While a cinematic plays the party takes no input: the frame runs on an input with nothing held.
     const bool cinematicPlaying = updateCinematics(rawInput, deltaSeconds);
     m_gameplayScreenRuntime.updateVoiceLines(deltaSeconds, cinematicPlaying);
-    const GameplayInputFrame &input = cinematicPlaying ? m_cinematicInputFrame : rawInput;
+    const GameplayInputFrame &unownedInput = cinematicPlaying ? m_cinematicInputFrame : rawInput;
+    // A press belongs to the screen it began on. When another screen opens under a finger or button still down (a tap
+    // on Rest in the touch menu ring opening the rest screen, a dialogue opening under the finger that tapped its
+    // speaker), the new screen sees the left button up until it is let go: otherwise it takes that press, and its
+    // release, for a click on whatever of its own lies under the finger.
+    const GameplayHudScreenState screen = m_gameplayScreenRuntime.currentHudScreenState();
+    if (unownedInput.leftMouseButton.pressed)
+    {
+        m_leftPressScreen = screen;
+        m_leftPressMasked = false;
+    }
+    else if (m_leftPressScreen && *m_leftPressScreen != screen)
+    {
+        m_leftPressMasked = true;
+    }
+    const bool leftPressMasked = m_leftPressMasked
+        && (unownedInput.leftMouseButton.held || unownedInput.leftMouseButton.released);
+    if (!unownedInput.leftMouseButton.held)
+    {
+        m_leftPressScreen.reset();
+        m_leftPressMasked = false;
+    }
+    if (leftPressMasked)
+    {
+        m_screenOwnedInputFrame = unownedInput;
+        m_screenOwnedInputFrame.leftMouseButton = {};
+    }
+    const GameplayInputFrame &input = leftPressMasked ? m_screenOwnedInputFrame : unownedInput;
 
     if (collectPerformanceDiagnostics)
     {
@@ -1995,7 +2023,8 @@ void GameSession::updateGameplay(
             m_gameplayScreenRuntime.readableScrollOverlayReadOnly().active
             || m_gameplayScreenRuntime.lootSummaryOverlayReadOnly().active
             || GameplayFormationBuilder::isOpen(m_gameplayScreenRuntime)
-            || GameplaySoloBarSelector::isOpen(m_gameplayScreenRuntime);
+            || GameplaySoloBarSelector::isOpen(m_gameplayScreenRuntime)
+            || GameplayMenuRing::isOpen(m_gameplayScreenRuntime);
 
         const uint64_t sharedInputBeginTickCount = collectPerformanceDiagnostics ? SDL_GetTicksNS() : 0;
         m_sharedInputFrameResult =
@@ -2042,6 +2071,23 @@ void GameSession::updateGameplay(
             m_overlayInteractionState.gameplayHudAttackRequested = false;
         }
 
+        // The touch screen's Attack button is the Attack key: pressed, it attacks at once; held, it repeats as a held
+        // key does, so a thumb need not tap for every blow. The other thumb keeps moving meanwhile.
+        const bool hudAttackButtonHeld =
+            m_overlayInteractionState.gameplayHudClickLatch
+            && m_overlayInteractionState.gameplayHudPressedTarget.type == GameplayHudPointerTargetType::AttackButton
+            && input.leftMouseButton.held;
+        if (hudAttackButtonHeld)
+        {
+            GameplayButtonInputState &attack = worldInput.actions[keyboardActionIndex(KeyboardAction::Attack)];
+            attack.pressed = attack.pressed || !m_hudAttackButtonHeld;
+            attack.held = true;
+            attack.released = false;
+            // The finger on the button is not a click in the world.
+            worldInput.leftMouseButton = {};
+        }
+        m_hudAttackButtonHeld = hudAttackButtonHeld;
+
         if (m_overlayInteractionState.gameplayHudTriggerRequested)
         {
             pulseGameplayAction(worldInput, KeyboardAction::Trigger);
@@ -2059,7 +2105,8 @@ void GameSession::updateGameplay(
         const bool pendingSpellTargetActive = m_gameplayScreenState.pendingSpellTarget().active;
         const bool gameplayHudPointerBlocksWorldInput =
             gameplayHudPointerActive
-            && (!quickCastHudPointerActive || pendingSpellTargetActive);
+            && (!quickCastHudPointerActive || pendingSpellTargetActive)
+            && !hudAttackButtonHeld;
         const bool rightMouseInspectPauseActive = input.rightMouseButton.held;
         const bool modalWorldInputBlocked =
             m_sharedInputFrameResult.journalInputConsumed

@@ -1327,6 +1327,11 @@ std::optional<float> MawClassRules::unstuckLift(double gameMinutes) const
     return m_rules.takeUnstuck(gameMinutes) ? std::optional<float>(UnstuckLift) : std::nullopt;
 }
 
+bool MawClassRules::hasUnstuck() const
+{
+    return true;
+}
+
 std::optional<FollowerHireRefusal> MawClassRules::followerHireRefusal(uint32_t houseId) const
 {
     constexpr std::array<uint32_t, 2> HiringHouses = {1466, 1486};

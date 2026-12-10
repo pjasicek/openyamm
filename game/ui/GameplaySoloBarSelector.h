@@ -19,6 +19,9 @@ struct GameplayInputFrame;
 namespace GameplaySoloBarSelector
 {
 bool isOpen(const GameplayScreenRuntime &context);
+// Whether it takes text now (the application then starts text input, which shows a touch screen's keyboard): open,
+// and on a touch screen only once its search field has been tapped.
+bool wantsTextInput(const GameplayScreenRuntime &context);
 // Opens it for a slot of keys 1-0 of the active member's bar; nothing outside a solo HUD.
 void open(GameplayScreenRuntime &context, size_t slot);
 void close(GameplayScreenRuntime &context);

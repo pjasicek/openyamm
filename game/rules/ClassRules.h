@@ -83,6 +83,8 @@ public:
     // How high the Unstuck action lifts the party at this game minute (MAW: 100, once per five game minutes), or
     // nothing when it may not. Standard: nothing.
     virtual std::optional<float> unstuckLift(double gameMinutes) const;
+    // Whether the rules have that action at all (MAW), for the screens that offer it. Standard: no.
+    virtual bool hasUnstuck() const;
     // The charge action at the monster under the cursor (MAW's Knight Charge): the rules check it, throw the party at
     // the monster and stun it, and return the status line (empty without a target); nothing when the party has no
     // charge. Standard: nothing.

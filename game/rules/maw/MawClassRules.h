@@ -68,6 +68,7 @@ public:
     bool showsCreationSkillMatrix() const override;
     // MAW's L key lifts the party 100 units, then waits five game minutes (zzMAW-Skills.lua:2501-2510).
     std::optional<float> unstuckLift(double gameMinutes) const override;
+    bool hasUnstuck() const override;
     // A lone Knight, Cavalier, Black Knight or Champion charges a monster 500-3000 units away: the party covers 20/22
     // of the way and the monster is paralysed 3, 4 or 5 seconds by promotion (diminishing returns), once every 25
     // seconds (zzMAW-Skills.lua:950-1037).

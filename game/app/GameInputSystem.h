@@ -38,6 +38,9 @@ public:
     // Whether the next frames are of play itself (no screen over it): there a right button bound to an action is that
     // action's and the Inspect key inspects (issue #85). Screens keep the right button's right clicks.
     void setRightButtonInPlay(bool inPlay);
+    // Holds an action for the next frame only, so it reads as pressed there: an on-screen command for a key (the
+    // touch menu ring's Quick Save, Game Speed, Unstuck).
+    void pulseAction(KeyboardAction action);
     // Starts or stops gamepad support (desktop builds; the gamepad setting). Off, no gamepad subsystem runs.
     void setGamepadEnabled(bool enabled);
     // A screen reads the pad's buttons itself (the settings page assigning one): they press nothing meanwhile.
@@ -125,6 +128,7 @@ private:
     float m_pendingRelativeMouseX = 0.0f;
     float m_pendingRelativeMouseY = 0.0f;
     std::array<bool, KeyboardActionCount> m_previousActionHeld = {};
+    std::array<bool, KeyboardActionCount> m_pulsedActions = {};
     std::array<MobileTouchPoint, 8> m_mobileTouches = {};
     bool m_mobilePendingHudTap = false;
     float m_mobilePendingHudTapStartX = 0.0f;

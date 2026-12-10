@@ -2,6 +2,7 @@
 #include "engine/Localization.h"
 #include "game/ui/GameplayBuffHud.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplayLootSummaryRenderer.h"
 
 #include "game/debug/GameplayDebugTrace.h"
@@ -490,6 +491,7 @@ bool GameplayScreenController::canUpdateStandardWorldInspectOverlayFromMouse(
         || context.lootSummaryOverlayReadOnly().active
         || GameplayFormationBuilder::isOpen(context)
         || GameplaySoloBarSelector::isOpen(context)
+        || GameplayMenuRing::isOpen(context)
         || context.activeEventDialog().isActive
         || context.characterScreenReadOnly().open
         || context.spellbookReadOnly().active
@@ -522,6 +524,7 @@ bool GameplayScreenController::canRunStandardGameplayAction(
         || config.hasPendingSpellCast
         || GameplayFormationBuilder::isOpen(context)
         || GameplaySoloBarSelector::isOpen(context)
+        || GameplayMenuRing::isOpen(context)
         || GameplaySoloBarSelector::armed(context)
         || context.activeEventDialog().isActive
         || context.spellbookReadOnly().active
@@ -566,7 +569,7 @@ bool GameplayScreenController::canEnableGameplayMouseLook(
     // The quick item ring or popup and the loot summary need the cursor.
     if (GameplayQuickItems::needsCursor(context) || context.lootSummaryOverlayReadOnly().active
         || GameplayFormationBuilder::isOpen(context) || GameplaySoloBarSelector::isOpen(context)
-        || GameplaySoloBarSelector::armed(context))
+        || GameplaySoloBarSelector::armed(context) || GameplayMenuRing::isOpen(context))
     {
         return false;
     }
@@ -1070,6 +1073,7 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
         && !loadGameActive && !journalActive && !quickReferenceActive && !houseShopActive && !houseBankInputActive
         && !GameplayFormationBuilder::isOpen(context)
         && !GameplaySoloBarSelector::isOpen(context)
+        && !GameplayMenuRing::isOpen(context)
         && context.currentHudScreenState() == GameplayHudScreenState::Gameplay;
     // A solo run's bar opens its slot selector on Ctrl and a key or a Ctrl click (not over an open potion popup).
     const bool soloBarClick = GameplaySoloBarSelector::handleBarInput(context, input, config.width, config.height,
@@ -1243,6 +1247,7 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
         && !context.lootSummaryOverlayReadOnly().active
         && !GameplayFormationBuilder::isOpen(context)
         && !GameplaySoloBarSelector::isOpen(context)
+        && !GameplayMenuRing::isOpen(context)
         && !context.utilitySpellOverlayReadOnly().active
         && !context.pendingSpellTargetActive();
 
@@ -1335,6 +1340,18 @@ GameplayStandardWorldInputGateResult GameplayScreenController::gateStandardWorld
         if (config.pInputFrame != nullptr)
         {
             GameplayLootSummaryRenderer::handleInput(
+                context, *config.pInputFrame, config.pInputFrame->screenWidth, config.pInputFrame->screenHeight);
+        }
+
+        return {.blocked = true};
+    }
+
+    // The touch menu ring pauses the game and takes the pointer.
+    if (GameplayMenuRing::isOpen(context))
+    {
+        if (config.pInputFrame != nullptr)
+        {
+            GameplayMenuRing::handleInput(
                 context, *config.pInputFrame, config.pInputFrame->screenWidth, config.pInputFrame->screenHeight);
         }
 

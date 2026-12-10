@@ -372,6 +372,7 @@ add_library(openyamm_game STATIC
     ui/GameplayBuffHud.cpp
     ui/GameplaySoloHud.cpp
     ui/GameplaySoloTalentsPage.cpp
+    ui/GameplayMenuRing.cpp
     ui/GameplaySoloBarSelector.cpp
     ui/GameplayCombatLogPanel.cpp
     ui/CalendarText.cpp

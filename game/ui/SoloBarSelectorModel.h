@@ -58,6 +58,9 @@ struct SoloBarSelectorState
     bool open = false;
     size_t slot = 0;
     std::string search;
+    // A touch screen's search field was tapped: only then does it take text, so the on-screen keyboard does not cover
+    // the list as soon as the selector opens. A keyboard's selector always takes typing.
+    bool searchFocused = false;
     SoloBarSelectorTab tab = SoloBarSelectorTab::All;
     std::vector<SoloBarSelectorEntry> entries;
     std::vector<SoloBarSelectorRow> rows;

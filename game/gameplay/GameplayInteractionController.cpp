@@ -2,6 +2,7 @@
 #include "engine/Localization.h"
 
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayQuickItems.h"
 #include "game/gameplay/GameplayHudInputController.h"
@@ -3263,7 +3264,8 @@ GameplayInteractionController::updateWorldInteractionFrame(
     }
 
     // The quick item ring or popup hides the world's hover text: its plate would lie over the ring's lowest slot.
-    if (GameplayQuickItems::needsCursor(runtime) || GameplayFormationBuilder::isOpen(runtime))
+    if (GameplayQuickItems::needsCursor(runtime) || GameplayFormationBuilder::isOpen(runtime)
+        || GameplayMenuRing::isOpen(runtime))
     {
         runtime.clearWorldStatusBarHoverText();
         runtime.setWorldItemHoverLabel({}, 0, 0, 0);

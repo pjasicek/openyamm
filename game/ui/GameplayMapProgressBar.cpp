@@ -166,11 +166,16 @@ std::string lootAllHint(GameplayScreenRuntime &context, const RulesetMapProgress
         return {};
     }
 
+#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
+    // A touch screen has no key for it: the tab itself is the button.
+    return Engine::tr("tap: loot all");
+#else
     const InputBinding &binding =
         context.settingsSnapshot().keyboard.bindings[keyboardActionIndex(KeyboardAction::GatherLoot)];
     return binding.kind == InputBindingKind::None
         ? std::string()
         : Engine::tr("{key}: loot all", {{"key", inputBindingDisplayName(binding)}});
+#endif
 }
 
 std::optional<Layout> resolveLayout(GameplayScreenRuntime &context, int width, int height,
@@ -372,6 +377,23 @@ std::optional<std::array<float, 4>> GameplayMapProgressBar::tabBounds(GameplaySc
     }
 
     return bounds;
+}
+
+bool GameplayMapProgressBar::gathersOnTap(const GameplayScreenRuntime &context)
+{
+    const Party *pParty = context.partyReadOnly();
+    return pParty != nullptr && pParty->rules().items.lootGathering().has_value();
+}
+
+bool GameplayMapProgressBar::gatherTabAt(GameplayScreenRuntime &context, int width, int height, float x, float y)
+{
+    if (!gathersOnTap(context))
+    {
+        return false;
+    }
+
+    const std::optional<std::array<float, 4>> bounds = tabBounds(context, width, height);
+    return bounds && x >= (*bounds)[0] && x < (*bounds)[2] && y >= (*bounds)[1] && y < (*bounds)[3];
 }
 
 void GameplayMapProgressBar::renderHud(GameplayScreenRuntime &context, int width, int height)

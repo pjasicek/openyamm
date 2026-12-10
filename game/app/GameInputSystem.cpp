@@ -1136,6 +1136,7 @@ void GameInputSystem::updateFromEngineInput(
 
     for (size_t actionIndex = 0; actionIndex < actionHeld.size(); ++actionIndex)
     {
+        actionHeld[actionIndex] = actionHeld[actionIndex] || std::exchange(m_pulsedActions[actionIndex], false);
         m_frame.actions[actionIndex] = buildButtonState(actionHeld[actionIndex], m_previousActionHeld[actionIndex]);
         const InputBindingKind kind = settings.keyboard.bindings[actionIndex].kind;
         if (kind == InputBindingKind::MouseWheelUp || kind == InputBindingKind::MouseWheelDown)
@@ -1156,6 +1157,11 @@ void GameInputSystem::updateFromEngineInput(
     m_previousLeftMouseButtonHeld = leftMouseButtonHeld;
     m_previousRightMouseButtonHeld = rightMouseButtonHeld;
     m_previousMiddleMouseButtonHeld = middleMouseButtonHeld;
+}
+
+void GameInputSystem::pulseAction(KeyboardAction action)
+{
+    m_pulsedActions[keyboardActionIndex(action)] = true;
 }
 
 void GameInputSystem::setRightButtonInPlay(bool inPlay)

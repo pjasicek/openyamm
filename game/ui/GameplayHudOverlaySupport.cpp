@@ -1231,8 +1231,8 @@ void GameplayHudOverlaySupport::updateBuffInspectOverlay(
             }
         }
     }
-    // The map progress bar's popup, on hover.
-    if (!overlay.active)
+    // The map progress bar's popup, on hover (not over the loot summary its tab's tap opened).
+    if (!overlay.active && !context.lootSummaryOverlayReadOnly().active)
     {
         if (const std::optional<GameplayMapProgressBar::Popup> popup =
                 GameplayMapProgressBar::popupAt(context, width, height, pInput->pointerX, pInput->pointerY))

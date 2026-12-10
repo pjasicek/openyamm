@@ -55,6 +55,8 @@
 #include "game/tables/MapEntranceTable.h"
 #include "game/tables/NpcDialogTable.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayMapProgressBar.h"
+#include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplayMapEntrances.h"
 #include "game/ui/GameplayQuickItems.h"
 #include "game/ui/GameplayWebOfWorlds.h"
@@ -4826,7 +4828,7 @@ void GameApplication::registerDebugConsoleCommands()
 
             if (modsRoot.empty())
             {
-                return commandResult(false, "This run has no mods folder (Android, or a tool run without one).");
+                return commandResult(false, "This run has no mods folder (a tool run without one).");
             }
 
             if (context.args.size() == 2 && (context.args[0] == "enable" || context.args[0] == "disable"))
@@ -5728,6 +5730,24 @@ void GameApplication::registerDebugConsoleCommands()
 
             panel.toggle();
             return commandResult(true, panel.open() ? "Combat log open." : "Combat log closed.");
+        },
+        .readOnly = true});
+    m_debugConsole.registerCommand({
+        .name = "menuring",
+        .description = "Open or close the touch screen's menu ring (its button shows on touch screens only).",
+        .usage = "menuring [open|close]",
+        .callback = [this, commandResult](const DebugConsole::CommandContext &context)
+        {
+            GameplayScreenRuntime &runtime = m_gameSession.gameplayScreenRuntime();
+
+            if (!context.args.empty() && toLowerCopy(context.args[0]) == "close")
+            {
+                GameplayMenuRing::close(runtime);
+                return commandResult(true, "Menu ring closed.");
+            }
+
+            GameplayMenuRing::open(runtime);
+            return commandResult(true, "Menu ring open.");
         },
         .readOnly = true});
     m_debugConsole.registerCommand({
@@ -11059,7 +11079,7 @@ bool GameApplication::applicationTextInputActive() const
         || GameplayUiController::characterScreenSearchActive(gameplayScreenRuntime.characterScreenReadOnly())
         || GameplayUiController::journalSearchActive(gameplayScreenRuntime.journalScreenStateReadOnly())
         || GameplayUiController::spellbookSearchActive(gameplayScreenRuntime.spellbookReadOnly())
-        || GameplaySoloBarSelector::isOpen(gameplayScreenRuntime);
+        || GameplaySoloBarSelector::wantsTextInput(gameplayScreenRuntime);
 }
 
 bool GameApplication::handleCoopChatSdlEvent(const SDL_Event &event)
@@ -17424,9 +17444,29 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
     if (pActiveScreenForInput == nullptr)
     {
-        touchControls = m_gameSession.gameplayScreenRuntime().mobileTouchControls(width, height);
+        GameplayScreenRuntime &screenRuntime = m_gameSession.gameplayScreenRuntime();
+        touchControls = screenRuntime.mobileTouchControls(width, height);
+        // The map progress tab gathers the loot on a tap (MAW): a finger on it is not the camera's.
+        if (GameplayMapProgressBar::gathersOnTap(screenRuntime))
+        {
+            if (const std::optional<std::array<float, 4>> tab =
+                    GameplayMapProgressBar::tabBounds(screenRuntime, width, height))
+            {
+                touchControls.push_back(
+                    {GameplayTouchRole::Hud, (*tab)[0], (*tab)[1], (*tab)[2] - (*tab)[0], (*tab)[3] - (*tab)[1]});
+            }
+        }
     }
 #endif
+    // An on-screen command for a key (the menu ring's Quick Save, Quick Load, Game Speed and Unstuck, the map progress
+    // tab's Gather Loot) holds its action this frame; the ring's speed entry shows the speed in use.
+    GameplayOverlayInteractionState &interaction = m_gameSession.gameplayScreenRuntime().interactionState();
+    if (interaction.pulsedAction)
+    {
+        m_gameInputSystem.pulseAction(*interaction.pulsedAction);
+        interaction.pulsedAction.reset();
+    }
+    interaction.menuRing.gameSpeed = m_fastMode ? m_settings.fastModeSpeed : 1.0f;
     m_gameInputSystem.setGamepadEnabled(m_settings.gamepad.enabled);
     m_gameInputSystem.setGamepadButtonsCaptured(
         pActiveScreenForInput != nullptr && pActiveScreenForInput->capturesGamepadButtons());
@@ -18934,6 +18974,7 @@ void GameApplication::closeTransientGameplayUiForMapMove(bool keepLootView)
     screenRuntime.closeActiveDialogForMapMove(keepLootView);
     GameplayFormationBuilder::close(screenRuntime);
     GameplaySoloBarSelector::close(screenRuntime);
+    GameplayMenuRing::close(screenRuntime);
 
     if (!lootViewKept)
     {

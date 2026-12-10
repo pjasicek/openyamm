@@ -774,6 +774,8 @@ private:
     bool m_sharedWorldInteractionBlockedThisFrame = false;
     // Auto-walk (KeyboardAction::AutoWalk): the party walks forward as if Forward were held.
     bool m_autoWalkActive = false;
+    // The touch screen's Attack button was held last frame (it holds the Attack action, so the party keeps attacking).
+    bool m_hudAttackButtonHeld = false;
     bool m_relativeMouseMotionResetRequested = false;
     std::optional<OutdoorPartyRuntime::Snapshot> m_outdoorPartyState;
     std::optional<OutdoorWorldRuntime::Snapshot> m_currentOutdoorWorldState;
@@ -807,5 +809,10 @@ private:
     std::function<void(const std::string &id)> m_cinematicStarted;
     float m_gameSpeed = 1.0f;
     GameplayInputFrame m_cinematicInputFrame = {};
+    // The screen the left button's press began on, and whether the screens see it up until it is let go (another
+    // screen opened under it): GameSession::updateGameplay.
+    std::optional<GameplayHudScreenState> m_leftPressScreen;
+    bool m_leftPressMasked = false;
+    GameplayInputFrame m_screenOwnedInputFrame = {};
 };
 }

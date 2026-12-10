@@ -92,7 +92,11 @@ earlier studies. Read it before changing the look or layout of any UI screen.
   [approved captures](../../level_generation/ui/obsidian_remaining_20260929/README.md#latest-approved-android-layout)
   as the current baseline.
   Preserve large thumb controls: Attack/Spell side by side with attached Quick Cast. The lower-left controls are
-  one vertical column, bottom to top Turn Mode, Inventory, Inspect, with 80-unit buttons and eight-unit gaps.
+  one vertical column, bottom to top Turn Mode, Inventory, Inspect, Menu, with 80-unit buttons and eight-unit gaps.
+  Menu (user, 2026-12-10) opens the paused menu ring in the middle of the screen in place of the minimap's five
+  command studs, which touch screens do not show ([Android action gaps](../plans/ANDROID_ACTION_GAPS.md)).
+  The taller column reaches the top left, so on touch screens the turn-based plate and its Pass button stand
+  centred at the top of the screen.
   This column stays beside the party at 4:3. Groups lift above the dynamic party frame only when they overlap it;
   do not restore small controls against the screen edges. The Android context popup belongs immediately above
   the right-hand Attack/Spell pair, clears Quick Cast and follows that group's party-frame displacement.

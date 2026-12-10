@@ -3,6 +3,7 @@
 
 #include "game/party/PartySpellSystem.h"
 #include "game/ui/GameplayBuffHud.h"
+#include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayHudCommon.h"
 
 #include "game/app/GameSession.h"
@@ -780,7 +781,8 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
     }
     // The formation builder and the solo bar's slot selector take every touch (drags, Cancel, Accept, a row, a tab):
     // nothing moves or turns under them.
-    if (interactionState().formationBuilder.open || interactionState().soloBarSelector.open)
+    if (interactionState().formationBuilder.open || interactionState().soloBarSelector.open
+        || interactionState().menuRing.open)
     {
         controls.push_back({GameplayTouchRole::Hud, 0, 0, static_cast<float>(width), static_cast<float>(height)});
         return controls;
@@ -790,10 +792,9 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
         // A tap outside an open buff popup dismisses it, rather than beginning camera or movement input.
         controls.push_back({GameplayTouchRole::Hud, 0, 0, static_cast<float>(width), static_cast<float>(height)});
     }
-    // (Off a solo run the top bar's commands are studs round the minimap, partly outside its frame.)
+    // (A touch screen shows no command studs round the minimap: its menu ring holds them.)
     for (const char *pId : {"OutdoorTopBar", "ObsidianHeroBuffPanel", "ObsidianSkullBuffPanel",
-        "OutdoorButtonBooks", "OutdoorButtonQuickReference", "OutdoorButtonStatistics", "OutdoorButtonRest",
-        "OutdoorButtonOptions", "OutdoorMinimapFrame", "OutdoorFollowerToggle", "OutdoorGameplayBasebar",
+        "OutdoorMinimapFrame", "OutdoorFollowerToggle", "OutdoorGameplayBasebar",
         "OutdoorMobileSystemPanel", "OutdoorMobileActionPanel", "OutdoorMobileButtonQuickCast"})
     {
         append(pId);
@@ -803,13 +804,16 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
     if (soloHud())
     {
         append("SoloActionBar", GameplayTouchRole::HudLongPress);
+        // The unit frame's sockets (scroll, potion, weapon), counter and buffs take a finger as a click, where its
+        // right part would otherwise turn the camera.
+        append("SoloUnitFrame");
     }
     if (interactionState().followerPanelOpen)
     {
         append("OutdoorFollowerPanel");
     }
     // The MM9 world's formation button (world.yml formations).
-    if (const Party *pParty = partyReadOnly(); pParty != nullptr && pParty->formationTargetingActive())
+    if (GameplayFormationBuilder::available(*this))
     {
         append("Mm9FormationButton");
     }
@@ -4518,6 +4522,20 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
             rect->x += *shift;
             break;
         }
+        if (pElement->id == "OutdoorMobileFlightPanel")
+        {
+            // The tabs under the minimap (followers, formation, combat log) grow with the minimap's own size setting:
+            // the fly buttons keep below them.
+            const std::optional<ResolvedHudLayoutElement> panel = uiRuntime().resolveHudLayoutElement(
+                pElement->id, screenWidth, screenHeight, 0, 0);
+            const std::optional<ResolvedHudLayoutElement> tabs = uiRuntime().resolveHudLayoutElement(
+                "OutdoorFollowerToggle", screenWidth, screenHeight, 0, 0);
+            if (panel && tabs)
+            {
+                rect->y += std::max(0.0f, tabs->y + tabs->height + 6 * panel->scale - panel->y);
+            }
+            break;
+        }
         if (pElement->id == "OutdoorMobileActionPanel" || pElement->id == "OutdoorMobileSystemPanel")
         {
             const std::optional<ResolvedHudLayoutElement> panel = uiRuntime().resolveHudLayoutElement(
@@ -4560,7 +4578,7 @@ std::optional<float> GameplayScreenRuntime::minimapTabShift(
 
     const Party *pParty = partyReadOnly();
     const std::array<bool, 3> shown = {pParty != nullptr && pParty->npcFollowersActive(),
-        pParty != nullptr && pParty->formationTargetingActive(), combatLogPanelShown()};
+        GameplayFormationBuilder::available(*this), combatLogPanelShown()};
     const std::optional<ResolvedHudLayoutElement> own =
         uiRuntime().resolveHudLayoutElement(layoutId, screenWidth, screenHeight, 0, 0);
     const std::optional<ResolvedHudLayoutElement> edge =

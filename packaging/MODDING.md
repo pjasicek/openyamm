@@ -14,9 +14,11 @@ There are two ways to change files that last:
 | Updates | keep working; your files stay | off until you switch it off |
 | Undo | delete the file from `mods` | `keep_modified_packs=off`: the game downloads the original packs again |
 
-Both apply to the downloaded releases for Windows, Linux and macOS. Development builds that use `assets_dev/`, and
-Android, ignore them. "The game folder" below is the extracted folder on Windows and Linux, and
-`~/Library/Application Support/OpenYAMM` on macOS, where the app installs itself.
+Both apply to the downloaded releases for Windows, Linux and macOS, and the `mods` folder to Android too. Development
+builds that use `assets_dev/` ignore them. "The game folder" below is the extracted folder on Windows and Linux,
+`~/Library/Application Support/OpenYAMM` on macOS, where the app installs itself, and on Android the app's own folder
+`Android/data/org.openyamm.android/files` (since 2026-12-10; a computer reaches it over USB, `adb push` or a file
+manager that may open `Android/data`).
 
 ## The `mods` folder
 

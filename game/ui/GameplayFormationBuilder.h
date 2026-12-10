@@ -13,7 +13,8 @@ struct GameplayInputFrame;
 // minimap (gameplay.yml Mm9FormationButton) and the Party Formation key, in a world with world.yml formations only.
 namespace GameplayFormationBuilder
 {
-// The world has formations (the same capability as the formation targeting).
+// The world has formations (the same capability as the formation targeting) and the party has more than one to
+// arrange: a solo hero without hirelings has no formation, so neither its button nor its key.
 bool available(const GameplayScreenRuntime &context);
 bool isOpen(const GameplayScreenRuntime &context);
 // Starts editing a copy of the party's formation; nothing outside a formations world.

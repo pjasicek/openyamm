@@ -583,6 +583,11 @@ void renderMinimapCluster(GameplayScreenRuntime &context, const Party &party, in
         {"OutdoorButtonOptions", "ObsidianCommandIconOptions"}}};
     for (const auto &[pButton, pIcon] : Commands)
     {
+        if (!MinimapCluster::CommandStudsShown)
+        {
+            break;
+        }
+
         const std::optional<GameplayResolvedHudLayoutElement> stud =
             context.resolveHudLayoutElement(pButton, width, height, 0, 0);
         const std::optional<GameplayResolvedHudLayoutElement> icon =

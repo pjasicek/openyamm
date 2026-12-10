@@ -7,7 +7,7 @@ elements:
   offset_x: 24
   offset_y: -16
   width: 80
-  height: 256
+  height: 344
   z_index: 240
   scale:
     min: 0.6
@@ -17,7 +17,7 @@ elements:
   - id: OutdoorMobileButtonPause
     anchor: top_left
     offset_x: 0
-    offset_y: 176
+    offset_y: 264
     width: 80
     height: 80
     interactive: true
@@ -26,7 +26,7 @@ elements:
   - id: OutdoorMobileButtonInventory
     anchor: top_left
     offset_x: 0
-    offset_y: 88
+    offset_y: 176
     width: 80
     height: 80
     interactive: true
@@ -35,16 +35,27 @@ elements:
   - id: OutdoorMobileInspectButton
     anchor: top_left
     offset_x: 0
-    offset_y: 0
+    offset_y: 88
     width: 80
     height: 80
     z_index: 240
     interactive: true
     asset:
       default: obsidian_action_magnifier
-  notes: One bottom-left column, bottom to top Turn Mode, Inventory, Inspect. Retain
-    80-unit thumb targets with eight-unit gaps; the narrow group clears the full party
-    frame and end ornament even at 4:3.
+  - id: OutdoorMobileButtonMenu
+    anchor: top_left
+    offset_x: 0
+    offset_y: 0
+    width: 80
+    height: 80
+    interactive: true
+    asset:
+      default: obsidian_options
+    notes: Opens the menu ring (GameplayMenuRing) in place of the minimap's five small command studs, which touch
+      screens do not show.
+  notes: One bottom-left column, bottom to top Turn Mode, Inventory, Inspect, Menu (the menu ring, 2026-12-10). Retain
+    80-unit thumb targets with eight-unit gaps; the narrow group clears the full party frame and end ornament even at
+    4:3.
 - id: OutdoorMobileActionPanel
   anchor_space: screen
   anchor: bottom_right
@@ -248,9 +259,11 @@ elements:
       treatment.
 - id: ObsidianTurnDock
   scale_group: hud
-  anchor: top_left
-  offset_x: 12
-  offset_y: 112
+  anchor: top_center
+  # Centred at the top with its Pass button (the pair is 121.6 wide): the left column (Menu at its top, 2026-12-10)
+  # reaches the top left where it stood under the unit frame.
+  offset_x: -25.8
+  offset_y: 6
   width: 70
   height: 34
   children:

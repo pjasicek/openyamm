@@ -282,7 +282,8 @@ Mm9FormationButton controlAt(const GameplayScreenRuntime &context, int width, in
 bool GameplayFormationBuilder::available(const GameplayScreenRuntime &context)
 {
     const Party *pParty = context.partyReadOnly();
-    return pParty != nullptr && pParty->formationTargetingActive();
+    return pParty != nullptr && pParty->formationTargetingActive()
+        && pParty->members().size() + pParty->hirelings().size() > 1;
 }
 
 bool GameplayFormationBuilder::isOpen(const GameplayScreenRuntime &context)

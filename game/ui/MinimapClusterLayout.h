@@ -47,29 +47,37 @@ inline Rect onRim(float degrees, float radius, float diameter)
 }
 
 // The plate: today's clock plate widened to 150 x 14, 5 units under the screen's top edge (the frame's own top is 24
-// down), the time still centred over the map. Gold left of the time, food right of it, a diamond between each.
+// down), the time centred over the map. Gold left of the time, food right of it, a diamond between each. Its right end
+// reaches past the frame towards the screen's corner, which a phone's rounded display cuts off: there the whole plate
+// sits this much further left, the food clear of the curve.
+#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
+inline constexpr float LedgerShiftX = -12.0f;
+#else
+inline constexpr float LedgerShiftX = 0.0f;
+#endif
+
 inline Rect ledger()
 {
-    return {CenterX - 80, -19, 150, 14};
+    return {CenterX + LedgerShiftX - 80, -19, 150, 14};
 }
 
 inline Rect goldSegment()
 {
-    return {CenterX - 79, -19, 49, 14};
+    return {CenterX + LedgerShiftX - 79, -19, 49, 14};
 }
 
 // The time (the ObsidianMinimapClock label) between the diamonds, its text at this much of the label's own size so
 // "10:45 pm" clears them.
 inline Rect timeSegment()
 {
-    return {CenterX - 25, -19, 50, 14};
+    return {CenterX + LedgerShiftX - 25, -19, 50, 14};
 }
 
 inline constexpr float LedgerTimeTextScale = 0.85f;
 
 inline Rect foodSegment()
 {
-    return {CenterX + 30, -19, 38, 14};
+    return {CenterX + LedgerShiftX + 30, -19, 38, 14};
 }
 
 inline constexpr float LedgerDividerOffset = 27.5f;
@@ -82,8 +90,14 @@ inline constexpr float LedgerIconGap = 2.5f;
 inline constexpr float LedgerArtMargin = 2.0f;
 
 // The five commands (Books, Quick Reference, Statistics, Rest, Options) top to bottom on the right rim, from just
-// under the plate's right end to above the "+" zoom button.
+// under the plate's right end to above the "+" zoom button. Too small for a thumb: a touch screen shows none and opens
+// the commands from its menu ring (GameplayMenuRing) instead.
 inline constexpr size_t CommandCount = 5;
+#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
+inline constexpr bool CommandStudsShown = false;
+#else
+inline constexpr bool CommandStudsShown = true;
+#endif
 inline constexpr float StudDiameter = 16.0f;
 inline constexpr float StudIconSize = 11.8f;
 // The stud art's canvas against the stud (its shadow and hover glow); level_generation/.../native/make_art.py.

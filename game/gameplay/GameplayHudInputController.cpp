@@ -3,6 +3,10 @@
 #include "game/ui/GameplayBuffHud.h"
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayJournalAuras.h"
+#include "game/ui/GameplayMapProgressBar.h"
+#include "game/ui/GameplayMenuRing.h"
+#include "game/ui/MinimapClusterLayout.h"
+#include "game/ui/GameplaySoloHud.h"
 #include "game/gameplay/GameplayHudInputController.h"
 
 #include "game/app/KeyboardBindings.h"
@@ -459,6 +463,15 @@ void GameplayHudInputController::handleGameplayHudButtonInput(
             {
                 return buffTarget;
             }
+            if (GameplaySoloHud::weaponSocketAt(context, config.screenWidth, config.screenHeight, pointerX, pointerY))
+            {
+                return {GameplayHudPointerTargetType::SoloWeaponSocket};
+            }
+            if (GameplayMapProgressBar::gatherTabAt(
+                    context, config.screenWidth, config.screenHeight, pointerX, pointerY))
+            {
+                return {GameplayHudPointerTargetType::MapProgressTab};
+            }
             if (context.interactionState().partyBuffPopupOpen || context.interactionState().personalBuffPopupMember)
             {
                 return {GameplayHudPointerTargetType::DismissBuffs};
@@ -587,6 +600,13 @@ void GameplayHudInputController::handleGameplayHudButtonInput(
                 {
                     activeGameplayButtonLayoutId(
                         context,
+                        "OutdoorMobileButtonMenu",
+                        ""),
+                    GameplayHudPointerTargetType::MenuRingButton
+                },
+                {
+                    activeGameplayButtonLayoutId(
+                        context,
                         "OutdoorButtonRest",
                         "OutdoorStandardButtonRest"),
                     GameplayHudPointerTargetType::RestButton
@@ -656,6 +676,17 @@ void GameplayHudInputController::handleGameplayHudButtonInput(
             for (const auto &[pLayoutId, targetType] : targets)
             {
                 if (pLayoutId == nullptr || *pLayoutId == '\0')
+                {
+                    continue;
+                }
+
+                // A touch screen has no command studs on the minimap: its menu ring holds them.
+                const bool commandStud = targetType == GameplayHudPointerTargetType::MenuButton
+                    || targetType == GameplayHudPointerTargetType::RestButton
+                    || targetType == GameplayHudPointerTargetType::BooksButton
+                    || targetType == GameplayHudPointerTargetType::QuickReferenceButton
+                    || targetType == GameplayHudPointerTargetType::StatisticsButton;
+                if (commandStud && !MinimapCluster::CommandStudsShown)
                 {
                     continue;
                 }
@@ -736,6 +767,17 @@ void GameplayHudInputController::handleGameplayHudButtonInput(
             case GameplayHudPointerTargetType::RestButton:
                 context.openRestOverlay();
                 break;
+            case GameplayHudPointerTargetType::MenuRingButton:
+                // As the Options stud: it first lets go of a spell waiting for its target.
+                if (context.pendingSpellTargetActive())
+                {
+                    context.interactionState().gameplayHudSpellTargetCancelRequested = true;
+                }
+                else
+                {
+                    GameplayMenuRing::open(context);
+                }
+                break;
             case GameplayHudPointerTargetType::BooksButton:
                 context.openJournalOverlay();
                 break;
@@ -751,8 +793,15 @@ void GameplayHudInputController::handleGameplayHudButtonInput(
             case GameplayHudPointerTargetType::QuickCastButton:
                 context.interactionState().gameplayHudQuickCastRequested = true;
                 break;
+            case GameplayHudPointerTargetType::SoloWeaponSocket:
+                context.interactionState().soloWeaponSwapRequested = true;
+                break;
+            case GameplayHudPointerTargetType::MapProgressTab:
+                context.interactionState().pulsedAction = KeyboardAction::GatherLoot;
+                break;
             case GameplayHudPointerTargetType::AttackButton:
-                context.interactionState().gameplayHudAttackRequested = true;
+                // Its press attacked and its hold repeated (GameSession holds the Attack action): the release adds
+                // nothing.
                 break;
             case GameplayHudPointerTargetType::TriggerButton:
                 context.interactionState().gameplayHudTriggerRequested = true;
