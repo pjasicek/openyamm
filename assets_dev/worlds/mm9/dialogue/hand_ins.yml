@@ -1,0 +1,34 @@
+# Hand-ins MM9's dialogue hides (devdocs/mm9/MM9_RUDE_SCR_INTEGRATION.md "Hand-ins of things found first"). Read by
+# the RUDE dialogue table (game/mm9/Mm9RudeDialogue.cpp loadHandInsText).
+#
+# A quest item or deed done before its giver gave the task sets a key of its own (MM9's "found first" key: the
+# pickup or the deed gives one key on the errand, another without it). MM9 offers that key's hand-in only inside the
+# task's offer talk, behind small talk ("We'd like you ask you a few questions."), or not at all. Each row here puts it
+# on the giver's first page, worded and rewarded as the errand's own hand-in, so a party that found the thing first
+# sees it at once (a Discord report, 2026-12-10: Ludwig's manuscript). The audit that found them:
+# tools/mm9_import_discovery/audit_rude_hand_ins.py.
+format_version: 1
+
+# hides: the original row [rude, node, slot] that offers the hand-in out of the way (the loader checks that it exists);
+# row: the added row in MM9's CSV form, appended after the original rows of its RUDE (columns:
+# devdocs/mm9/MM9_RUDE_DIALOGUE.md).
+hand_ins:
+  # Ludwig Van (Sturmford City): the manuscript taken before his errand gives key 110 (beethoven.lua), whose hand-in
+  # ("Does it look like this?") is three pages down his "questions". This row leads to his reward page as the
+  # errand's own (key 16) does; "WE FOUND YOUR MANUSCRIPT!!" gives 19 and his exit pays (sturmfordcity.lua).
+  - hides: [47, 3, 2]
+    row: '47,47,2,"We''ve found your manuscript.","Eh, what''s that?  I don''t hear so well these days.",10,110,0,0,0,0,0,0,0,0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0'
+  # Jokull the Ugly (Arslegard City): Ebora driven off before his errand gives key 350 (bathhouse.lua), and the only
+  # row reading it ("That old place?  We already cleaned it out.") stands behind "Do you have any news?", which 350
+  # hides: the quest could never be handed in. Key 351 here, as there; his exit pays (arslegardcity.lua).
+  - hides: [339, 3, 2]
+    row: '339,339,4,"We cleaned out your bathhouse.","You did?  That''s wonderful!  Here, I''ve got a reward for you.  Thank you!",999,350,0,0,0,0,0,0,0,0,351,0,0,0,0,351,0,0,0,0,0,0,0,0,0'
+  # Fre (Hall of the Gods): the Golden Honk taken before her task gives key 345 (templeofhonk.lua), whose hand-in is
+  # under "Can we ask you some questions?". Key 346 and her three answers, as there; her talk pays (hallofthegods.lua).
+  - hides: [337, 1, 3]
+    row: '337,337,2,"We have retrieved the Golden Honk.","That''s it!  You must have read my mind!  Very well.  I shall answer three questions for you.",10,345,0,0,0,0,0,0,0,0,346,0,0,0,0,346,0,0,0,0,0,0,0,0,0'
+  # Abbot Leffery Caid (Lindisfarne Monastery): the Saint's Relic taken in the Wizard's Lab before his errand gives
+  # key 339 (wizardslab.lua), whose hand-in is five pages into the dragon talk. Once the party is sent to him (484),
+  # keys 341 and 485 here, as there.
+  - hides: [283, 3, 4]
+    row: '283,283,5,"We found a bone fragment in the Wizard''s Lab.","That''s it!  How did you know we were looking for it?  Oh, thank you!  Here, I prepared a reward for whoever returned it!  Was there anything else you needed?",283,339,0,484,0,0,0,0,0,0,341,485,0,0,0,341,0,0,0,0,0,0,0,0,0'

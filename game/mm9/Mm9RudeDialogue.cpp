@@ -233,6 +233,12 @@ bool Mm9RudeDialogueTable::load(const Engine::AssetFileSystem &assetFileSystem, 
         }
     }
 
+    const std::string handInsPath = packageRoot + "dialogue/hand_ins.yml";
+    if (const std::optional<std::string> handIns = assetFileSystem.readTextFile(handInsPath))
+    {
+        loadHandInsText(handInsPath, *handIns);
+    }
+
     const std::string promotionsPath = packageRoot + "dialogue/promotions.yml";
     if (const std::optional<std::string> promotions = assetFileSystem.readTextFile(promotionsPath))
     {
@@ -252,6 +258,72 @@ bool Mm9RudeDialogueTable::load(const Engine::AssetFileSystem &assetFileSystem, 
     }
 
     return !m_rowsByRudeId.empty() && m_errors.empty();
+}
+
+bool Mm9RudeDialogueTable::loadHandInsText(const std::string &sourceName, const std::string &text)
+{
+    YAML::Node root;
+    try
+    {
+        root = YAML::Load(text);
+    }
+    catch (const YAML::Exception &exception)
+    {
+        addError(sourceName, 0, exception.what());
+        return false;
+    }
+
+    if (!root.IsMap() || root["format_version"].as<int>(0) != 1)
+    {
+        addError(sourceName, 0, "expected format_version 1");
+        return false;
+    }
+
+    bool valid = true;
+    const auto fail = [&](const YAML::Node &node, const std::string &message)
+    {
+        addError(sourceName, size_t(node.Mark().line + 1), message);
+        valid = false;
+    };
+
+    // Each: the original row it brings forward (hides: [rude, node, slot], which must still exist: a stale entry is an
+    // error) and the added row in MM9's own CSV form, after the original rows (whose indices stay).
+    for (const YAML::Node &node : root["hand_ins"])
+    {
+        const YAML::Node hides = node["hides"];
+        if (!hides.IsSequence() || hides.size() != 3)
+        {
+            fail(node, "a hand-in needs hides: [rude, node, slot]");
+            continue;
+        }
+
+        const uint32_t rudeId = hides[0].as<uint32_t>(0);
+        const int32_t nodeId = hides[1].as<int32_t>(0);
+        const int32_t choiceSlot = hides[2].as<int32_t>(0);
+        const auto rows = m_rowsByRudeId.find(rudeId);
+        const bool hiddenRowExists = rows != m_rowsByRudeId.end()
+            && std::any_of(
+                rows->second.begin(),
+                rows->second.end(),
+                [nodeId, choiceSlot](const Mm9RudeRow &row)
+                {
+                    return row.nodeId == nodeId && row.choiceSlot == choiceSlot;
+                });
+        if (!hiddenRowExists)
+        {
+            fail(node, "RUDE " + std::to_string(rudeId) + " has no row at node " + std::to_string(nodeId) + " slot "
+                + std::to_string(choiceSlot));
+            continue;
+        }
+
+        const std::string row = node["row"].as<std::string>("");
+        if (row.empty() || !loadDialogueText(sourceName, row + "\n"))
+        {
+            fail(node, "a hand-in's row must be one valid RUDE row");
+        }
+    }
+
+    return valid;
 }
 
 bool Mm9RudeDialogueTable::loadPromotionsText(const std::string &sourceName, const std::string &text)

@@ -128,6 +128,10 @@ public:
     bool loadDialogueText(const std::string &sourceName, const std::string &text);
     bool loadNpcNamesText(const std::string &sourceName, const std::string &text);
     bool loadTopBlurbsText(const std::string &sourceName, const std::string &text);
+    // dialogue/hand_ins.yml, after the dialogue rows: first-page hand-ins of things found before their task, which
+    // MM9's dialogue hides behind small talk or not at all (rows in MM9's CSV form, each naming the row it brings
+    // forward; a name no row has is an error).
+    bool loadHandInsText(const std::string &sourceName, const std::string &text);
     // dialogue/promotions.yml, after the dialogue rows: the promoters' standing topics, rows MM9's dialogue lacks
     // (added_rows) and the required keys waived so that every promotion quest is offered without the one before it.
     bool loadPromotionsText(const std::string &sourceName, const std::string &text);

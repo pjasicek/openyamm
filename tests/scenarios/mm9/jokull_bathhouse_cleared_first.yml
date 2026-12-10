@@ -1,0 +1,41 @@
+# Jokull's bathhouse cleared before his errand (found with tools/mm9_import_discovery/audit_rude_hand_ins.py,
+# 2026-12-10). Ebora driven off without Jokull the Ugly's errand (key 348) gives key 350 (bathhouse.lua), and MM9's only
+# row reading it stands behind "Do you have any news?", which 350 hides: the quest could not be handed in.
+# worlds/mm9/dialogue/hand_ins.yml offers "We cleaned out your bathhouse." on his first page (key 351); his exit pays
+# (key 352, 5 000 gold; arslegardcity.lua). The story state: side_quests/clean_out_the_bathhouse.yml.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/jokull_bathhouse_cleared_first.yml --scenario-no-color
+id: mm9.jokull_bathhouse_cleared_first
+title: "MM9 hand-ins: Jokull's bathhouse cleared before his errand is handed in from his first page"
+world: mm9
+mode: faithful
+tags: [mm9, dialogue, quests]
+steps:
+  # A party of the classes Chedian offers, at the level a party reaches Arslegard with.
+  - new_game_flow:
+      start_map: arslegardcity.blv
+      party:
+        gold: 0
+        food: 40
+        members:
+          - {name: Ragnar, class: Knight, level: 28, skills: [{name: Sword, level: 10, mastery: 2}, {name: Shield, level: 6, mastery: 2}, {name: ChainArmor, level: 6, mastery: 2}], equipment: {main_hand: 1, off_hand: 99}}
+          - {name: Hrothgar, class: Cleric, level: 28, skills: [{name: Mace, level: 8, mastery: 2}, {name: BodyMagic, level: 8, mastery: 2}, {name: SpiritMagic, level: 8, mastery: 2}], equipment: {main_hand: 66}}
+          - {name: Grisha, class: Thief, level: 28, skills: [{name: Dagger, level: 8, mastery: 2}, {name: DisarmTraps, level: 8, mastery: 3}, {name: Perception, level: 8, mastery: 3}, {name: Bow, level: 6, mastery: 2}], equipment: {main_hand: 21, bow: 56}}
+          - {name: Aelwen, class: Sorcerer, level: 28, skills: [{name: Staff, level: 6, mastery: 2}, {name: FireMagic, level: 8, mastery: 2}, {name: AirMagic, level: 8, mastery: 2}], equipment: {main_hand: 79}}
+  - setup_shortcut: {kind: immortal}
+  # Story state: the party is among Arslegard's dead (keys 97, 29: Sven fell, Forad joined) with the gate scenes behind it. Key 98: Hanndl's first refusal
+  # (FateMan.scr; without it gate_fate starts 3 s after the arrival and moves the party to the Dark Passageway). Keys
+  # 100 and 9515: the Writ of Fate shown and the Great Gate opened (WritMan.scr; without 9515 gate_writ would play): in
+  # MM9 the dead are let into Arslegard only with the Writ (a death before it is turned away, LoseMan.scr), which is the
+  # guide's "requires". Set before the arrival scenes' third poll (about 3 s).
+  - lua_event: {source: "evt.SetQuestBit(90097) evt.SetQuestBit(90029) evt.SetQuestBit(90098) evt.SetQuestBit(90100) evt.SetQuestBit(99515)"}
+  - advance_runtime: {seconds: 4}
+  - assert: {map: arslegardcity.blv, qbit_set: [90098, 99515], qbit_clear: [90348, 90349, 90351, 90352]}
+  # Ebora gone without the errand (bathhouse.lua's column of fire, key 350); Jokull behind his counter (actor 0).
+  - lua_event: {source: "evt.SetQuestBit(90350)"}
+  - set_pose: {map: arslegardcity.blv, x: 16000, y: -1504, z: -491, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 0}
+  - select_topic: {match_label: "We cleaned out your bathhouse."}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_set: [90351, 90352], gold: 5000}

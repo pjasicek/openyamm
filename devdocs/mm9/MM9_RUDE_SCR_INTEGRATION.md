@@ -126,6 +126,21 @@ back from Hjordisa the Hag (RUDE 132): `worlds/mm9/dialogue/lost_items.yml` name
 offers "We've lost something." (`Mm9RudeDialogueTable::isLostItemKeeper`). An item a script takes (`MM9.takeItem`) is
 handed in and never given back.
 
+### Hand-ins of things found first
+
+Many MM9 quest pickups and deeds set one key on the errand and another without it (Ludwig's manuscript: 16 or 110;
+the Golden Honk: 344 or 345). MM9's dialogue offers the second key's hand-in only inside the giver's offer talk, often
+behind small talk, and once not at all (Jokull's bathhouse: its row stands behind a row the key hides). A Discord report
+(2026-12-10: "no option to return" Ludwig's manuscript) led to `worlds/mm9/dialogue/hand_ins.yml`: each entry names the
+hidden row (`hides: [rude, node, slot]`, which the loader requires to exist) and adds a first-page row in MM9's CSV form
+with the same keys and effects, so the giver's exit or talk pays as before (`Mm9RudeDialogueTable::loadHandInsText`;
+tests `Mm9RudeDialogueTests.cpp` and `tests/scenarios/mm9/*_first.yml`). It holds Ludwig Van, Jokull the Ugly, Fre
+and Leffery Caid. `tools/mm9_import_discovery/audit_rude_hand_ins.py` walks every row that needs a key its own NPC
+never gives, from the first page with only that key, and lists those it cannot reach there; the rows that may stay
+off the first page (the clan leaders' talks, lore, service pages) are reviewed in the tool. Run it after a RUDE or
+quest-key change. Not changed: Hanndl's Gungnir is a chest item here and gives no key, so a party holding it is
+offered the hand-in after taking his errand (his click then gives key 354).
+
 ## Promotions And Classes
 
 **User decision, 2026-11-05: own line, by tier** (replaces the fixed table below). MM9's tree has two tiers: Fighter ->

@@ -1,0 +1,50 @@
+# Ludwig's manuscript found before his errand (Discord, 2026-12-10). Taken in the Beet Hoven's tunnel before Ludwig Van
+# (actor 49, RUDE 47) gave the task, the manuscript gives key 110, not 16 (beethoven.lua); MM9 hides that key's
+# hand-in three pages down his "questions". worlds/mm9/dialogue/hand_ins.yml puts "We've found your manuscript." on
+# his first page: his reward page gives key 19, and his exit takes the manuscript and pays (key 116, 10 500 experience,
+# 2 000 gold; sturmfordcity.lua). The errand's own route: side_quests/retrieve_ludwig_s_manuscript.yml.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/ludwig_manuscript_found_first.yml --scenario-no-color
+id: mm9.ludwig_manuscript_found_first
+title: "MM9 hand-ins: Ludwig's manuscript found before his errand is handed in from his first page"
+world: mm9
+mode: faithful
+tags: [mm9, dialogue, quests]
+steps:
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        gold: 10000
+        food: 20
+        members:
+          - {name: Ragnar, class: Knight, level: 28, portrait_id: 77, race_id: 0,
+             skills: [{name: Sword, level: 10, mastery: 2}], equipment: {main_hand: 1}}
+          - {name: Hrothgar, class: Cleric, level: 28, portrait_id: 89, race_id: 9,
+             skills: [{name: Mace, level: 10, mastery: 2}], equipment: {main_hand: 66}}
+          - {name: Grisha, class: Thief, level: 28, portrait_id: 86, race_id: 8,
+             skills: [{name: Dagger, level: 10, mastery: 2}], equipment: {main_hand: 21}}
+          - {name: Aelwen, class: Sorcerer, level: 28, portrait_id: 82, race_id: 7,
+             skills: [{name: Staff, level: 10, mastery: 2}], equipment: {main_hand: 79}}
+  - setup_shortcut: {kind: immortal}
+  # The manuscript in the tunnel under the tall room, taken before Ludwig was spoken to.
+  - load_map: {map: beethoven.blv}
+  - set_pose: {map: beethoven.blv, x: -8521, y: -8249, z: -3111, yaw: 4.71, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - pick_up: {item_id: 10248}
+  - assert: {qbit_set: [90110], qbit_clear: [90016]}
+  # Ludwig at his writing desk: the hand-in on his first page.
+  - load_map: {map: sturmfordcity.blv}
+  - set_pose: {map: sturmfordcity.blv, x: 4306, y: 2201, z: 19743, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: 'remember("xp", experience(0)); remember("gold", gold())'}
+  - interact_actor: {actor_index: 49}
+  - select_topic: {match_label: "We've found your manuscript."}
+  - select_topic: {match_label: "WE FOUND YOUR MANUSCRIPT!!"}
+  - select_topic: {match_label: "You're welcome."}
+  - select_topic: {match_label: "Goodbye."}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {qbit_set: [90019, 90116]}
+  - play_lua:
+      source: |
+        local xp, coins = experience(0) - recall("xp"), gold() - recall("gold")
+        if has_item(10248) then error("Ludwig did not take the manuscript") end
+        log("Ludwig took the manuscript: " .. xp .. " experience, " .. coins .. " gold")

@@ -338,6 +338,73 @@ TEST_CASE("MM9 Keith Bloodaxe quest acceptance grants the Yobboe quest key befor
     CHECK(OpenYAMM::Game::selectMm9RudeRow(*pGoodbye).kind == OpenYAMM::Game::Mm9RudeSelectionKind::Close);
 }
 
+TEST_CASE("MM9 hand-ins of things found before their task stand on the giver's first page")
+{
+    // Discord, 2026-12-10: Ludwig's manuscript taken before his errand (key 110) had no hand-in on his first page, and
+    // Jokull's bathhouse cleared before his (350) none anywhere. dialogue/hand_ins.yml adds them; each goes once used.
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    REQUIRE(assetFileSystem.initialize(
+        sourceRoot,
+        sourceRoot / "assets_dev",
+        OpenYAMM::Engine::AssetScaleTier::X1,
+        "mm9"));
+    OpenYAMM::Game::Mm9RudeDialogueTable table;
+    REQUIRE(table.load(assetFileSystem));
+
+    struct HandIn
+    {
+        uint32_t rudeId;
+        std::vector<uint32_t> keys;
+        const char *prompt;
+        uint32_t doneQBit;
+    };
+    const std::vector<HandIn> handIns = {
+        {47, {90110}, "We've found your manuscript.", 90019},
+        {339, {90350}, "We cleaned out your bathhouse.", 90351},
+        {337, {90345}, "We have retrieved the Golden Honk.", 90346},
+        {283, {90339, 90484}, "We found a bone fragment in the Wizard's Lab.", 90341},
+    };
+
+    for (const HandIn &handIn : handIns)
+    {
+        CAPTURE(handIn.prompt);
+        OpenYAMM::Game::Party party;
+        CHECK(findVisibleRow(table, handIn.rudeId, int32_t(handIn.rudeId), party, handIn.prompt) == nullptr);
+        for (uint32_t qbit : handIn.keys)
+        {
+            party.campaign().setQuestBit(qbit, true);
+        }
+
+        const OpenYAMM::Game::Mm9RudeRow *pRow =
+            findVisibleRow(table, handIn.rudeId, int32_t(handIn.rudeId), party, handIn.prompt);
+        REQUIRE(pRow != nullptr);
+        OpenYAMM::Game::applyMm9RudeRowActions(*pRow, party);
+        if (!party.campaign().hasQuestBit(handIn.doneQBit))
+        {
+            // Ludwig hears it on the next page: "WE FOUND YOUR MANUSCRIPT!!" gives the done key.
+            const OpenYAMM::Game::Mm9RudeRow *pNext =
+                findVisibleRow(table, handIn.rudeId, pRow->next, party, "WE FOUND YOUR MANUSCRIPT!!");
+            REQUIRE(pNext != nullptr);
+            OpenYAMM::Game::applyMm9RudeRowActions(*pNext, party);
+        }
+        CHECK(party.campaign().hasQuestBit(handIn.doneQBit));
+        CHECK(findVisibleRow(table, handIn.rudeId, int32_t(handIn.rudeId), party, handIn.prompt) == nullptr);
+    }
+
+    // A hand-in names the row it brings forward; one that names no row is stale data, refused with its row.
+    OpenYAMM::Game::Mm9RudeDialogueTable stale;
+    REQUIRE(stale.loadDialogueText("NPC47.rude", rudeRow(47, 3, 2, "Does it look like this?", "Yes.", 11, 110)));
+    CHECK_FALSE(stale.loadHandInsText(
+        "hand_ins.yml",
+        "format_version: 1\n"
+        "hand_ins:\n"
+        "  - hides: [47, 3, 9]\n"
+        "    row: '47,47,2,\"Found it.\",\"Eh?\",10,110,0,0,0,0,0,0,0,0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0'\n"));
+    CHECK(stale.errors().size() == 1);
+    CHECK(stale.visibleRows(47, 47, OpenYAMM::Game::Party()).empty());
+}
+
 TEST_CASE("MM9 Ealusaid's Black Orb quest row is a choice, and the decline is the talk's way out")
 {
     using OpenYAMM::Game::EventDialogChoiceMark;
