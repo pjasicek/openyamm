@@ -196,7 +196,7 @@ const std::vector<StepKeys> &stepKeyTable()
         {ScenarioStepKind::PlayLua, {"source", "max_seconds"}},
         {ScenarioStepKind::PartyDefeat, {"wait_seconds", "knock_out", "expect_map", "expect_game_over"}},
         {ScenarioStepKind::Reload, {"name", "expect_blocked"}},
-        {ScenarioStepKind::PickUp, {"item_id", "reach", "gained"}},
+        {ScenarioStepKind::PickUp, {"item_id", "reach", "gained", "via"}},
         {ScenarioStepKind::Climb, {"ladder", "down", "timeout_seconds"}},
         {ScenarioStepKind::QuickLoad, {"save", "expect", "expect_status"}},
         {ScenarioStepKind::GrantItem, {"item_id", "count", "member_index", "power", "state", "enchant",

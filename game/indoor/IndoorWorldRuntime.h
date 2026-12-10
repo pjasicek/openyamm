@@ -1388,6 +1388,8 @@ private:
     void updateMm9FoundPlayerEvents(float deltaSeconds);
     // Spots the ground items the party passes (ItemRules::worldItemSpotting, WorldItemSpotter).
     void updateWorldItemSpotting(float deltaSeconds);
+    // A scene's placed item shown but not yet takeable (MapWorldItemSource::pickupQBits).
+    bool placedWorldItemRefused(const MapDeltaSpriteObject &object) const;
     // Whether the gather key may take a placed ground item (worldItemCollectable); true for every other item.
     bool placedWorldItemCollectable(const MapDeltaSpriteObject &object) const;
     void applyMm9BarrelVisual(const MapMm9BarrelSource &source, const MapDeltaMm9BarrelState &state);

@@ -5270,9 +5270,10 @@ bool runClimb(
     return true;
 }
 
-// pick_up: {item_id, reach, gained}: takes an item lying in the map as a player does
+// pick_up: {item_id, reach, gained, via}: takes an item lying in the map as a player does
 // (ScenarioRuntimeDriver::pickUpWorldItem): within reach (default 400) of the party's eye, the camera turned at it,
-// the use key; the item must reach the party, or with `gained: false` must not.
+// the use key, or with `via: touch_button` the touch screens' context action button; the item must reach the party,
+// or with `gained: false` must not.
 bool runPickUp(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -5287,7 +5288,16 @@ bool runPickUp(
     std::string log;
     std::string failure;
 
-    if (!context.runtimeDriver->pickUpWorldItem(itemId, step.payload["reach"].as<float>(400.0f), log, failure))
+    const std::string via = step.payload["via"].as<std::string>("use_key");
+
+    if (via != "use_key" && via != "touch_button")
+    {
+        failures.push_back(stepLocation(step) + ": pick_up: via is use_key or touch_button, not " + via);
+        return false;
+    }
+
+    if (!context.runtimeDriver->pickUpWorldItem(
+            itemId, step.payload["reach"].as<float>(400.0f), via == "touch_button", log, failure))
     {
         failures.push_back(stepLocation(step) + ": pick_up: " + failure);
         return false;

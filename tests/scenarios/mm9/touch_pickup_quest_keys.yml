@@ -1,0 +1,44 @@
+# Quest items taken with the touch screens' pick-up button (Discord, 2026-12-10: on a phone, Ludwig's manuscript and the
+# Yobboes' loot gave no hand-in). That button hands the world hit to the player commands (activateWorldHit), whose
+# indoor world-item branch took the item without recording a scene's placed pickup: no quest bits, no pickup event. It
+# now takes the item as a click does (takeWorldItemInspectState).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/touch_pickup_quest_keys.yml --scenario-no-color
+id: mm9.touch_pickup_quest_keys
+title: "MM9 placed items taken with the touch pick-up button set their quest keys"
+world: mm9
+mode: faithful
+tags: [mm9, items, quests, touch]
+steps:
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        gold: 10000
+        food: 20
+        members:
+          - {name: Ragnar, class: Knight, level: 28, portrait_id: 77, race_id: 0,
+             skills: [{name: Sword, level: 10, mastery: 2}], equipment: {main_hand: 1}}
+          - {name: Hrothgar, class: Cleric, level: 28, portrait_id: 89, race_id: 9,
+             skills: [{name: Mace, level: 10, mastery: 2}], equipment: {main_hand: 66}}
+          - {name: Grisha, class: Thief, level: 28, portrait_id: 86, race_id: 8,
+             skills: [{name: Dagger, level: 10, mastery: 2}], equipment: {main_hand: 21}}
+          - {name: Aelwen, class: Sorcerer, level: 28, portrait_id: 82, race_id: 7,
+             skills: [{name: Staff, level: 10, mastery: 2}], equipment: {main_hand: 79}}
+  - setup_shortcut: {kind: immortal}
+
+  # Ludwig's errand taken (key 14): the manuscript gives key 16 (beethoven.lua, its pickup event).
+  - setup_shortcut: {kind: set_qbit, id: 90014}
+  - load_map: {map: beethoven.blv}
+  - set_pose: {map: beethoven.blv, x: -8521, y: -8249, z: -3111, yaw: 4.71, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - pick_up: {item_id: 10248, via: touch_button}
+  - assert: {qbit_set: [90016], qbit_clear: [90110]}
+
+  # Keith Bloodaxe's task taken (key 128): the plow, the herbs and the dolly set keys 130-132 (their set_qbits).
+  - setup_shortcut: {kind: set_qbit, id: 90128}
+  - load_map: {map: drangheim.blv}
+  - set_pose: {map: drangheim.blv, x: 2440, y: -12050, z: 1434, yaw: 4.71, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - pick_up: {item_id: 10371, via: touch_button}
+  - pick_up: {item_id: 10372, via: touch_button}
+  - pick_up: {item_id: 10370, via: touch_button}
+  - assert: {qbit_set: [90130, 90131, 90132]}

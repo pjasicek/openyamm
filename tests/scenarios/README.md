@@ -196,9 +196,9 @@ run only. `save_game: {name, path}` keeps the save at a path (relative to the wo
 `select_topic: {match_label}` without `action_id` picks the line by its text (exactly, else the one containing it) and,
 when missing, lists the lines offered. `climb: {ladder, down, timeout_seconds}` walks to a scene ladder's foot (down:
 its top exit, which needs `grab_at_top`), faces it and climbs with the movement keys through the game's ladder rules; it
-fails unless the party takes hold within 3 s and lets go at the other end (`CLIMB` lines). `pick_up: {item_id, reach, gained}`
-takes an item lying in the map: within `reach` (default 400) of the party's eye, the camera turned at it, the use key;
-the item must reach the party (`PICKUP` lines).
+fails unless the party takes hold within 3 s and lets go at the other end (`CLIMB` lines). `pick_up: {item_id, reach, gained,
+via}` takes an item lying in the map: within `reach` (default 400) of the party's eye, the camera turned at it, the use
+key (or `via: touch_button`, the touch screens' context action button); the item must reach the party (`PICKUP` lines).
 
 For cinematics (devdocs/mm9_rework/MM9_CUTSCENES.md): `advance_runtime: {seconds, follow_map_move: true}` carries
 out a map move an event of the step asked for (a cinematic's last event, an exit), as the game's frame does; without

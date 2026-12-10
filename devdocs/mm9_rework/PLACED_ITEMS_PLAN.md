@@ -52,7 +52,12 @@ world_items:
    sound, speech and status text. The runtime then records the source as taken, sets `set_qbits` and runs
    `pickup_event`, the map Lua's handler for the prop's side effects (XP, sound, other keys, a triggered event). The
    old policy fields (`grant_items`, `take_items`, `clear_qbits`, `consume_on_success`, a pickup that ran an event
-   instead of the pickup) are removed: a world item is the item it shows.
+   instead of the pickup) are removed: a world item is the item it shows. Every way to take one goes through
+   `takeWorldItemInspectState` indoors (`takeWorldItem` outdoors), which does this: until 2026-12-10 the touch
+   screens' pick-up button and Telekinesis (`IndoorWorldRuntime::activateWorldHit`) took an indoor item without it,
+   so on a phone Ludwig's manuscript and the Yobboes' loot gave no key and their givers no hand-in (Discord;
+   `tests/scenarios/mm9/touch_pickup_quest_keys.yml`, `pick_up: {via: touch_button}`). Items taken that way before the
+   fix carry no key in their saves.
 2. **Taken stays taken.** The map state keeps the source ids of the items taken (`MapDeltaData::takenWorldItems`,
    saved), and loading the map skips them; a refill keeps the list. Without it the item came back on every entry,
    and the skill books and spell scrolls would be unlimited.

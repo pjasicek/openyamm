@@ -1952,7 +1952,12 @@ bool ScenarioRuntimeDriver::climbLadder(
     return false;
 }
 
-bool ScenarioRuntimeDriver::pickUpWorldItem(uint32_t itemId, float reach, std::string &log, std::string &failure)
+bool ScenarioRuntimeDriver::pickUpWorldItem(
+    uint32_t itemId,
+    float reach,
+    bool touchButton,
+    std::string &log,
+    std::string &failure)
 {
     IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
 
@@ -2000,7 +2005,21 @@ bool ScenarioRuntimeDriver::pickUpWorldItem(uint32_t itemId, float reach, std::s
     const float yaw = std::atan2(pNearest->y - eyeY, pNearest->x - eyeX);
     const float pitch = std::atan2(pNearest->z - eyeZ, std::hypot(pNearest->x - eyeX, pNearest->y - eyeY));
     setScenarioCameraAngles(m_application, yaw, pitch);
-    const ScenarioInteractionResult result = pressKeyboardInteract(failure);
+    ScenarioInteractionResult result = {};
+
+    if (touchButton)
+    {
+        // The touch screens' context action button (GameplayHudInputController, ContextActionButton): the centre's
+        // keyboard pick, handed to the player commands.
+        result = pickCenterInteractionTarget(false, failure);
+        result.activated = failure.empty() && result.hit.hasHit
+            && pWorldRuntime->canActivateWorldHit(result.hit, GameplayInteractionMethod::Keyboard)
+            && playerCommands().activateWorldHit(LocalPlayer, result.hit);
+    }
+    else
+    {
+        result = pressKeyboardInteract(failure);
+    }
 
     if (!failure.empty())
     {
@@ -2012,7 +2031,8 @@ bool ScenarioRuntimeDriver::pickUpWorldItem(uint32_t itemId, float reach, std::s
 
     if (result.hit.kind != GameplayWorldHitKind::WorldItem || !result.activated)
     {
-        failure = "the use key did not take item " + std::to_string(itemId) + ": " + log;
+        failure = std::string(touchButton ? "the touch button" : "the use key") + " did not take item "
+            + std::to_string(itemId) + ": " + log;
         return false;
     }
 

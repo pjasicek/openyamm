@@ -308,7 +308,7 @@ public:
         std::string &failure);
     // Picks up an item lying in the map as a player does: the nearest of this id within `reach` of the party's eye,
     // the camera turned at it, the use key pressed (the game's pick). `log` says what happened.
-    bool pickUpWorldItem(uint32_t itemId, float reach, std::string &log, std::string &failure);
+    bool pickUpWorldItem(uint32_t itemId, float reach, bool touchButton, std::string &log, std::string &failure);
     // A bank's amount box (house Deposit or Withdraw) is open.
     bool houseBankInputActive();
     // Types the amount into the bank's box and confirms it with Enter, through the bank's own input handling, as a

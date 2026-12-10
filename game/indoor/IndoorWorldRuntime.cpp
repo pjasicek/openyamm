@@ -15937,6 +15937,24 @@ std::vector<size_t> IndoorWorldRuntime::collectableSpottedWorldItemIndices() con
     return indices;
 }
 
+bool IndoorWorldRuntime::placedWorldItemRefused(const MapDeltaSpriteObject &object) const
+{
+    if (!object.semanticPlacedPickup || m_pParty == nullptr)
+    {
+        return false;
+    }
+
+    // shown but not yet takeable (MapWorldItemSource::pickupQBits): the click does nothing
+    const auto sourceIt = std::find_if(
+        m_itemSourceData.worldItems.begin(),
+        m_itemSourceData.worldItems.end(),
+        [&object](const MapWorldItemSource &source)
+        {
+            return source.sourceId == object.semanticSourceId;
+        });
+    return sourceIt != m_itemSourceData.worldItems.end() && !worldItemPickupAllowed(*sourceIt, *m_pParty);
+}
+
 bool IndoorWorldRuntime::placedWorldItemCollectable(const MapDeltaSpriteObject &object) const
 {
     if (!object.semanticPlacedPickup)
@@ -20836,20 +20854,25 @@ bool IndoorWorldRuntime::activateWorldHit(const GameplayWorldHit &hit)
             return false;
         }
 
-        MapDeltaSpriteObject &spriteObject = pMapDeltaData->spriteObjects[hit.worldItem->worldItemIndex];
+        // Taken as a click takes it (takeWorldItemInspectState): a scene's placed item that is not yet takeable stays,
+        // and one taken sets its quest bits and runs its pickup event (the touch screens' pick-up button and
+        // Telekinesis come here; without it Ludwig's manuscript, taken this way, gave no key: Discord, 2026-12-10).
+        const size_t worldItemIndex = hit.worldItem->worldItemIndex;
+        MapDeltaSpriteObject &spriteObject = pMapDeltaData->spriteObjects[worldItemIndex];
         InventoryItem item = {};
 
-        if (!readIndoorHeldItem(spriteObject, m_pItemTable, item))
+        if (!readIndoorHeldItem(spriteObject, m_pItemTable, item) || placedWorldItemRefused(spriteObject))
         {
             return false;
         }
 
         uint32_t goldAmount = 0;
         readRawItemUInt32(spriteObject.rawContainingItem, 0x0c, goldAmount);
+        GameplayWorldItemInspectState taken = {};
 
         if (goldAmount > 0)
         {
-            if (m_pParty == nullptr)
+            if (m_pParty == nullptr || !takeWorldItemInspectState(worldItemIndex, taken))
             {
                 return false;
             }
@@ -20861,8 +20884,6 @@ bool IndoorWorldRuntime::activateWorldHit(const GameplayWorldHit &hit)
             creditFoundGold(
                 *m_pParty, static_cast<int>(foundGold.partyAmount), GoldReason::LootGround, eventRuntimeState());
             m_pParty->requestSound(SoundId::Gold);
-            pMapDeltaData->spriteObjects.erase(
-                pMapDeltaData->spriteObjects.begin() + std::ptrdiff_t(hit.worldItem->worldItemIndex));
 
             const std::string statusText = foundGoldStatusText(foundGold);
 
@@ -20893,13 +20914,13 @@ bool IndoorWorldRuntime::activateWorldHit(const GameplayWorldHit &hit)
         const std::string itemName =
             pItemDefinition != nullptr ? ItemRuntime::foundItemName(*pItemDefinition) : Engine::tr("item");
 
-        pMapDeltaData->spriteObjects.erase(
-            pMapDeltaData->spriteObjects.begin() + std::ptrdiff_t(hit.worldItem->worldItemIndex));
+        // Stored, so the take cannot be refused now (placedWorldItemRefused above).
+        takeWorldItemInspectState(worldItemIndex, taken);
         m_pParty->requestSound(SoundId::Gold);
         GAMEPLAY_DEBUG_TRACE(
             "item_received destination=inventory source=world_item item_id="
             + std::to_string(item.objectDescriptionId)
-            + " world_item_index=" + std::to_string(hit.worldItem->worldItemIndex)
+            + " world_item_index=" + std::to_string(worldItemIndex)
             + " member_index=" + std::to_string(recipientMemberIndex));
 
         if (m_pGameplayView != nullptr)
@@ -23571,22 +23592,12 @@ bool IndoorWorldRuntime::takeWorldItemInspectState(size_t worldItemIndex, Gamepl
     }
 
     const MapDeltaSpriteObject &object = pMapDeltaData->spriteObjects[worldItemIndex];
-    const std::string placedSourceId = object.semanticPlacedPickup ? object.semanticSourceId : std::string();
-    if (!placedSourceId.empty() && m_pParty != nullptr)
+    if (placedWorldItemRefused(object))
     {
-        // shown but not yet takeable (MapWorldItemSource::pickupQBits): the click does nothing
-        const auto sourceIt = std::find_if(
-            m_itemSourceData.worldItems.begin(),
-            m_itemSourceData.worldItems.end(),
-            [&placedSourceId](const MapWorldItemSource &source)
-            {
-                return source.sourceId == placedSourceId;
-            });
-        if (sourceIt != m_itemSourceData.worldItems.end() && !worldItemPickupAllowed(*sourceIt, *m_pParty))
-        {
-            return false;
-        }
+        return false;
     }
+
+    const std::string placedSourceId = object.semanticPlacedPickup ? object.semanticSourceId : std::string();
     pMapDeltaData->spriteObjects.erase(pMapDeltaData->spriteObjects.begin() + std::ptrdiff_t(worldItemIndex));
     if (!placedSourceId.empty())
     {
