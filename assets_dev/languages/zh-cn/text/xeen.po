@@ -27305,7 +27305,7 @@ msgstr "卡琳德拉女王"
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Queen Kalindra."
-msgstr "Queen 卡琳德拉."
+msgstr "卡琳德拉女王。"
 
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
@@ -27348,12 +27348,12 @@ msgstr "The 卡琳德拉’s."
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Queen Kalindra"
-msgstr "The Queen 卡琳德拉"
+msgstr "卡琳德拉女王"
 
 # imported from xeen_zz-names.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Queen Kalindra."
-msgstr "The Queen 卡琳德拉."
+msgstr "卡琳德拉女王。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:454 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:473
 msgid "76 Down"
@@ -29307,7 +29307,7 @@ msgstr "毒蛇镇土系公会"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:138 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:150
 msgid "The guild is locked. A note in a wobbly hand: Ssssee Sssarah."
-msgstr "公会锁着。一张歪歪扭扭的字条：找 Ssssarah。"
+msgstr "公会锁着。一张字迹歪歪扭扭的字条：去……去找莎……莎拉。"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:296 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:148 assets_dev/worlds/xeen/events/maps/xeen_x4.lua:154
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:157
@@ -29559,7 +29559,7 @@ msgstr "地下室楼梯"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:610
 msgid "Asp. Travellers welcome. (Someone has added: \"Ssstay out.\")"
-msgstr "毒蛇镇。欢迎旅人。（有人加了一句：“Ssstay out。”）"
+msgstr "毒蛇镇。欢迎旅人。（有人添了一句：“滚……滚出去。”）"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:614
 msgid "The Autumn Druid's ring"
@@ -33910,12 +33910,12 @@ msgstr "带雕刻面具的嵌板在你们手下塌了下去，向上滑开。后
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:223
 msgid ""
 "Hieroglyphics. The message reads: You're looking for my name, it's five letters long."
-msgstr "象形文字。信息写着：You're looking for my name, it's five letters long."
+msgstr "象形文字。信息写着：你在寻找我的名字，它有五个字母长。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:228
 msgid ""
 "Hieroglyphics. The message reads: I think you'll like my name. Try not to get it wrong."
-msgstr "象形文字。信息写着：I think you'll like my name. Try not to get it wrong."
+msgstr "象形文字。信息写着：我想你会喜欢我的名字。尽量别猜错。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:245 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:250 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:256
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:266 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:271
@@ -33994,25 +33994,25 @@ msgstr "象形文字"
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:67
 msgid ""
 "Hieroglyphs. The message reads: My first is in giant but not in defiant."
-msgstr "象形文字。信息写着：My first is in giant but not in defiant."
+msgstr "象形文字。信息写着：我的第一个字母在 giant 里，不在 defiant 里。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:72
 msgid "Hieroglyphs. The message reads: My second is in mole but not in mule."
-msgstr "象形文字。信息写着：My second is in mole but not in mule."
+msgstr "象形文字。信息写着：我的第二个字母在 mole 里，不在 mule 里。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:77
 msgid ""
 "Hieroglyphs. The message reads: My third is in lich but not in stitch."
-msgstr "象形文字。信息写着：My third is in lich but not in stitch."
+msgstr "象形文字。信息写着：我的第三个字母在 lich 里，不在 stitch 里。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:82
 msgid ""
 "Hieroglyphs. The message reads: My fourth is in guard but not in Girard."
-msgstr "象形文字。信息写着：My fourth is in guard but not in Girard."
+msgstr "象形文字。信息写着：我的第四个字母在 guard 里，不在 Girard 里。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:87
 msgid "Hieroglyphs. The message reads: My fifth is in XEEN but not in Queen."
-msgstr "象形文字。信息写着：My fifth is in XEEN but not in Queen."
+msgstr "象形文字。信息写着：我的第五个字母在 XEEN 里，不在 Queen 里。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd16.lua:117 assets_dev/worlds/xeen/events/maps/xeen_xd16.lua:125
 msgid "Demon skull"

@@ -705,6 +705,13 @@ Done (2026-11-07 and 08):
   the PR): "Ogre Key", "Ogre Ear" and "Ogre Fighting Stick" as 巨魔; Gog also as 戈格 and 垢鬼; Triton as 泰坦 in
   MAW's Trident of Rulership and as 三叉戟人. The gamepad Rumble row (PR #116) added two engine texts, drafted in zh-cn
   only; `update` gave every language the entries and the settings catalog's moved line references.
+- PR #128 (2026-12-10, jimmyownd-hash, zh-cn, against the 3.13 base): 21 entries cut off or taken from another sentence
+  in the old pack completed (the Moon priest's cloak, Payge Blueswan in Avlee, the Emerald Island docent, Eskaton, the
+  Conflux Key, the Guildhall, Reanimate, the wood buckler, the stolen-item lines), English left in translations removed
+  (Queen Kalindra, the MAW intro, the xd15 hieroglyph riddle with its English letter words kept), Arcomage named 魔幻牌
+  everywhere, `well_known` and the 6d08 answer "an arrow" (一支箭) filled. Its tool rewrote only the first line of the
+  three jokes' two-line translations (skeleton, sorceress, rock-eater), leaving the old lines after the new ones; those
+  six lines were removed. The charset gained 蚋诙.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the
