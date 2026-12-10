@@ -4,6 +4,7 @@
 #include "game/party/PartySpellSystem.h"
 #include "game/ui/GameplayBuffHud.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayModalOverlays.h"
 #include "game/ui/GameplayHudCommon.h"
 
 #include "game/app/GameSession.h"
@@ -779,10 +780,10 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
     {
         return controls;
     }
-    // The formation builder and the solo bar's slot selector take every touch (drags, Cancel, Accept, a row, a tab):
-    // nothing moves or turns under them.
-    if (interactionState().formationBuilder.open || interactionState().soloBarSelector.open
-        || interactionState().menuRing.open)
+    // A window over play takes every touch (drags, Close, Accept, a row, a tab): nothing moves or turns under it. A list
+    // of its own here had missed the loot summary, whose Close a tap then could not reach (a Discord report after 3.14:
+    // "I can't close this screen").
+    if (modalOverlayOpen())
     {
         controls.push_back({GameplayTouchRole::Hud, 0, 0, static_cast<float>(width), static_cast<float>(height)});
         return controls;
@@ -835,6 +836,11 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
         append("OutdoorMobileButtonFlyDown", GameplayTouchRole::FlyDown);
     }
     return controls;
+}
+
+bool GameplayScreenRuntime::modalOverlayOpen() const
+{
+    return readableScrollOverlayReadOnly().active || GameplayModalOverlays::anyOpen(*this);
 }
 
 bool GameplayScreenRuntime::mobileInspectControlAvailable() const

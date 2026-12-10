@@ -2019,12 +2019,7 @@ void GameSession::updateGameplay(
             m_gameplayScreenRuntime.utilitySpellOverlayReadOnly().active
             && m_gameplayScreenRuntime.utilitySpellOverlayReadOnly().mode
                 != GameplayUiController::UtilitySpellOverlayMode::InventoryTarget;
-        const bool isModalOverlayActive =
-            m_gameplayScreenRuntime.readableScrollOverlayReadOnly().active
-            || m_gameplayScreenRuntime.lootSummaryOverlayReadOnly().active
-            || GameplayFormationBuilder::isOpen(m_gameplayScreenRuntime)
-            || GameplaySoloBarSelector::isOpen(m_gameplayScreenRuntime)
-            || GameplayMenuRing::isOpen(m_gameplayScreenRuntime);
+        const bool isModalOverlayActive = m_gameplayScreenRuntime.modalOverlayOpen();
 
         const uint64_t sharedInputBeginTickCount = collectPerformanceDiagnostics ? SDL_GetTicksNS() : 0;
         m_sharedInputFrameResult =

@@ -389,6 +389,7 @@ add_library(openyamm_game STATIC
     ui/GameplayAlchemyBenchRenderer.cpp
     ui/GameplayAlchemyBenchView.cpp
     ui/GameplayLootSummaryRenderer.cpp
+    ui/GameplayModalOverlays.cpp
     ui/GameplayFormationBuilder.cpp
     ui/GameplayWebOfWorlds.cpp
     ui/GameplayBattleOrders.cpp

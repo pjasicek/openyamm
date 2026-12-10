@@ -28,6 +28,7 @@
 #include "game/ui/GameplayDialogueRenderer.h"
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayMenuRing.h"
+#include "game/ui/GameplayModalOverlays.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/GameplayUiSkin.h"
@@ -2293,10 +2294,8 @@ void IndoorGameView::updateItemInspectOverlayState(int width, int height, const 
     IndoorWorldRuntime *pWorldRuntime =
         m_pIndoorSceneRuntime != nullptr ? &m_pIndoorSceneRuntime->worldRuntime() : nullptr;
 
-    // The loot summary and the formation builder cover the world.
-    if (pWorldRuntime == nullptr || screenRuntime.lootSummaryOverlayReadOnly().active
-        || GameplayFormationBuilder::isOpen(screenRuntime) || GameplaySoloBarSelector::isOpen(screenRuntime)
-        || GameplayMenuRing::isOpen(screenRuntime))
+    // A window over play covers the world.
+    if (pWorldRuntime == nullptr || GameplayModalOverlays::anyOpen(screenRuntime))
     {
         return;
     }

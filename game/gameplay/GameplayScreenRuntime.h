@@ -110,6 +110,10 @@ public:
     const Party *partyReadOnly() const;
     bool mobileFlightControlsAvailable() const;
     std::vector<GameplayTouchControl> mobileTouchControls(int width, int height) const;
+    // A window over play that holds the world and takes the pointer (a scroll being read, the loot summary, the
+    // formation builder, the solo bar's slot selector, the menu ring). The one list: shared input stops the world
+    // under it, and on a touch screen it takes every touch.
+    bool modalOverlayOpen() const;
     const char *mobileInspectLayoutId() const;
     bool mobileInspectControlAvailable() const;
     bool contextActionButtonVisible() const;

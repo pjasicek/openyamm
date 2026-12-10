@@ -16,6 +16,7 @@
 #include "game/rules/maw/MawRules.h"
 #include "game/events/EventRuntime.h"
 #include "game/ui/GameplayHudCommon.h"
+#include "game/ui/GameplayModalOverlays.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayTransportSchedule.h"
 #include "game/tables/WebOfWorldsTable.h"
@@ -674,4 +675,57 @@ TEST_CASE("solo run: a Ctrl click off the action bar goes to the world, and the 
     GameplaySoloBarSelector::handleBarInput(screen, input, 1600, 900, true, true);
     CHECK(GameplaySoloBarSelector::armed(screen));
     screen.bindSettings(nullptr);
+}
+
+TEST_CASE("every window over play takes every touch and stops the world, from the one list of them")
+{
+    // A list of the touch controls' own had missed the loot summary: on a phone its Close took no tap (a Discord
+    // report after 3.14). A window added to GameplayModalOverlays needs a row here too.
+    using namespace OpenYAMM::Game;
+    GameSession session;
+    GameplayScreenRuntime &screen = session.gameplayScreenRuntime();
+    const std::array<std::pair<const char *, bool *>, 4> windows = {{
+        {"loot summary", &screen.lootSummaryOverlay().active},
+        {"menu ring", &screen.interactionState().menuRing.open},
+        {"formation builder", &screen.interactionState().formationBuilder.open},
+        {"solo bar slot selector", &screen.interactionState().soloBarSelector.open},
+    }};
+    REQUIRE(windows.size() == GameplayModalOverlays::all().size());
+
+    const auto takesEveryTouch = [&screen]()
+    {
+        const std::vector<GameplayTouchControl> controls = screen.mobileTouchControls(1600, 900);
+        return std::any_of(controls.begin(), controls.end(), [](const GameplayTouchControl &control)
+        {
+            return control.role == GameplayTouchRole::Hud && control.x <= 0 && control.y <= 0
+                && control.width >= 1600 && control.height >= 900;
+        });
+    };
+    const auto blocksWorld = [&screen]()
+    {
+        return GameplayScreenController::gateStandardWorldInput(screen, {.width = 1600, .height = 900}).blocked;
+    };
+
+    REQUIRE(screen.currentHudScreenState() == GameplayHudScreenState::Gameplay);
+    CHECK_FALSE(screen.modalOverlayOpen());
+    CHECK_FALSE(takesEveryTouch());
+
+    for (const auto &[pName, pOpen] : windows)
+    {
+        CAPTURE(pName);
+        *pOpen = true;
+        const GameplayModalOverlays::Overlay *pOverlay = GameplayModalOverlays::open(screen);
+        REQUIRE(pOverlay != nullptr);
+        CHECK(std::string(pOverlay->pName) == pName);
+        CHECK(screen.modalOverlayOpen());
+        CHECK(takesEveryTouch());
+        CHECK(blocksWorld());
+        *pOpen = false;
+        CHECK_FALSE(GameplayModalOverlays::anyOpen(screen));
+    }
+
+    // A scroll being read closes on a tap anywhere.
+    screen.readableScrollOverlay().active = true;
+    CHECK(screen.modalOverlayOpen());
+    CHECK(takesEveryTouch());
 }

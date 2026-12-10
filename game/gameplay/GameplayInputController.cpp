@@ -6,6 +6,7 @@
 #include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayLootSummaryRenderer.h"
+#include "game/ui/GameplayModalOverlays.h"
 
 #include "game/audio/SoundIds.h"
 #include "game/gameplay/GameplayActionController.h"
@@ -246,9 +247,7 @@ void GameplayInputController::handleStandardUiHotkeys(
         && !quickReferenceActive
         && !context.inventoryNestedOverlay().active
         && !context.readableScrollOverlayReadOnly().active
-        && !context.lootSummaryOverlayReadOnly().active
-        && !formationBuilderOpen
-        && !GameplayMenuRing::isOpen(context)
+        && !GameplayModalOverlays::anyOpen(context)
         && !GameplaySoloBarSelector::armed(context)
         && !context.utilitySpellOverlayReadOnly().active
         && !houseShopActive
@@ -338,7 +337,7 @@ void GameplayInputController::handleStandardUiHotkeys(
     const bool canToggleMenu =
         !activeEventDialog
         && !GameplayQuickItems::needsCursor(context)
-        && !formationBuilderOpen
+        && !GameplayModalOverlays::anyOpen(context)
         && !hasActiveLootView
         && !characterScreenOpen
         && !spellbookActive
@@ -434,7 +433,7 @@ void GameplayInputController::handleStandardUiHotkeys(
         && !quickReferenceActive
         && !houseShopActive
         && !houseBankInputActive
-        && !formationBuilderOpen
+        && !GameplayModalOverlays::anyOpen(context)
         && !config.blockSpellbookToggle;
 
     // The Battle Orders key opens the window over the book (the book with it), and closes it again.
@@ -478,7 +477,7 @@ void GameplayInputController::handleStandardUiHotkeys(
         && !loadGameActive
         && !journalActive
         && !quickReferenceActive
-        && !formationBuilderOpen
+        && !GameplayModalOverlays::anyOpen(context)
         && !config.blockInventoryToggle;
 
     if (isActionNewlyPressed(context, KeyboardAction::Inventory, config.pInputFrame, config.pKeyboardState)
@@ -629,8 +628,7 @@ void GameplayInputController::handleStandardUiHotkeys(
         && !journalActive
         && !context.inventoryNestedOverlay().active
         && !context.readableScrollOverlayReadOnly().active
-        && !context.lootSummaryOverlayReadOnly().active
-        && !formationBuilderOpen
+        && !GameplayModalOverlays::anyOpen(context)
         && !context.utilitySpellOverlayReadOnly().active
         && !houseShopActive
         && !houseBankInputActive;
@@ -965,9 +963,7 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
                                 hasPendingSpellCast
                                 || context.characterScreenReadOnly().open
                                 || heldInventoryItem.active
-                                || GameplayFormationBuilder::isOpen(context)
-                                || GameplaySoloBarSelector::isOpen(context)
-                                || GameplayMenuRing::isOpen(context),
+                                || GameplayModalOverlays::anyOpen(context),
                             .requireGameplayReadyForPortraitSelection = !hasPendingSpellCast,
                             .onPortraitActivated =
                                 [&screenState, &context, &spellService, &config, hasPendingSpellCast](
