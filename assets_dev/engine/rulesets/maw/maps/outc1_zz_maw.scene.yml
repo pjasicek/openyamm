@@ -1,0 +1,34 @@
+# MAW deviation 219 (devdocs/maw/DEVIATIONS.md): White Cap's tower guards (group 39, made friendly by
+# outc1_mmmerge.lua) are Fire Archers as in Standard. Their spawns are slot M3 at tier C; MAW's map_stats moves
+# BArcher to M2 and puts Ogre in M3, which made the guards melee Ogre Chieftains (issue 122). The same points now
+# take M2 at tier C (index 11); the map's hostile spawns keep MAW's monsters.
+format_version: 1
+kind: outdoor_scene_overlay
+removals:
+  spawns:
+    - {position: [-13953, 15983, 776], index: 12}
+    - {position: [10264, 15919, 825], index: 12}
+    - {position: [1676, 13643, 1298], index: 12}
+    - {position: [21304, -3934, 904], index: 12}
+    - {position: [10312, 16007, 825], index: 12}
+    - {position: [1596, 13739, 1298], index: 12}
+    - {position: [21224, -3838, 904], index: 12}
+    - {position: [21352, -3966, 904], index: 12}
+    - {position: [-14129, 16127, 776], index: 12}
+    - {position: [1500, 13819, 1298], index: 12}
+    - {position: [-14025, 16039, 776], index: 12}
+    - {position: [10360, 15855, 825], index: 12}
+authored_content:
+  spawns:
+    - {position: {x: -13953, y: 15983, z: 776}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 10264, y: 15919, z: 825}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 1676, y: 13643, z: 1298}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 21304, y: -3934, z: 904}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 10312, y: 16007, z: 825}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 1596, y: 13739, z: 1298}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 21224, y: -3838, z: 904}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 21352, y: -3966, z: 904}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: -14129, y: 16127, z: 776}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 1500, y: 13819, z: 1298}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: -14025, y: 16039, z: 776}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}
+    - {position: {x: 10360, y: 15855, z: 825}, radius: 32, type_id: 3, index: 11, attributes: 0, group: 39}

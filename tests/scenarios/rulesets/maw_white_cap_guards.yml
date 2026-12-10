@@ -1,0 +1,29 @@
+id: rulesets.maw_white_cap_guards
+title: "Ruleset - MAW: White Cap's tower guards in the Frozen Highlands are Fire Archers, as in Standard (deviation 219)"
+world: mm6
+mode: faithful
+tags: [rulesets, maw, regression]
+steps:
+  - note:
+      text: >-
+        The guards on White Cap's four watchtowers come from spawn points fixed to slot M3 at tier C. MAW's
+        map_stats moves BArcher to M2 and puts Ogre in M3, so under MAW the guards were melee Ogre Chieftains
+        (issue 122). outc1_zz_maw.scene.yml points them at M2 tier C: Fire Archers, friendly as before.
+  - new_game_flow:
+      start_map: outc1.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: W, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  # Each tower: its guards are Fire Archers (477), friendly, and no Ogre Chieftain (594) stands there.
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [10300, 15930, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 594, near: [10300, 15930, 800], max: 0}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [-14000, 16050, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 594, near: [-14000, 16050, 800], max: 0}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [1590, 13730, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 594, near: [1590, 13730, 800], max: 0}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [21290, -3910, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 594, near: [21290, -3910, 800], max: 0}}
