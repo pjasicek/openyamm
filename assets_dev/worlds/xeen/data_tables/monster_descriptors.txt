@@ -73,9 +73,9 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11122	Xeen Ninja C	157	44	140	0	0x00e7e7e7	2890	2891	2892	2893	mnk3sta	mnk3waa	mnk3ata0	mnk3ata0	mnk3wia	mnk3dea0	mnk3def0	mnk3fia0	0	30	0	Flesh
 11124	Xeen Ninja D	157	44	140	0	0x00e7e7e7	2890	2891	2892	2893	mnk1sta	mnk1waa	mnk1ata0	mnk1ata0	mnk1wia	mnk1dea0	mnk1def0	mnk1fia0	0	30	0	Flesh
 11123	Xeen Clan Master	157	44	140	0	0x00e7e7e7	2890	2891	2892	2893	mnk3sta	mnk3waa	mnk3ata0	mnk3ata0	mnk3wia	mnk3dea0	mnk3def0	mnk3fia0	0	30	0	Flesh
-11130	Xeen Ranger A	161	40	140	0	0x00e7e7e7	2530	2531	2532	2533	ARC1STA	arc1wkA	arc1atK	arc1atK	arc1wiF	arc1diQ	arc1diV	arc1fia	-40	30	0	ArmorLeather
-11131	Xeen Ranger B	161	40	140	0	0x00e7e7e7	2530	2531	2532	2533	ARC2STA	arc2wkA	arc2atK	arc2atK	arc2wiF	arc2diQ	arc2diV	arc2fia	-40	30	0	ArmorLeather
-11132	Xeen Ranger C	161	40	140	0	0x00e7e7e7	2530	2531	2532	2533	ARC3STA	arc3wkA	arc3atK	arc3atK	arc3wiF	arc3diQ	arc3diV	arc3fia	-40	30	0	ArmorLeather
+11130	Xeen Ranger A	161	40	140	0	0x00e7e7e7	1660	1661	1662	3073	ARC1STA	arc1wkA	arc1atK	arc1atK	arc1wiF	arc1diQ	arc1diV	arc1fia	-40	30	0	ArmorLeather
+11131	Xeen Ranger B	161	40	140	0	0x00e7e7e7	1660	1661	1662	3073	ARC2STA	arc2wkA	arc2atK	arc2atK	arc2wiF	arc2diQ	arc2diV	arc2fia	-40	30	0	ArmorLeather
+11132	Xeen Ranger C	161	40	140	0	0x00e7e7e7	1660	1661	1662	3073	ARC3STA	arc3wkA	arc3atK	arc3atK	arc3wiF	arc3diQ	arc3diV	arc3fia	-40	30	0	ArmorLeather
 11140	Xeen Knight A	152	51	140	0	0x00e7e7e7	2830	2831	2832	2833	knista	kniwalk	Kniatk	Kniatk	kniwin	knidet	knided	knifid	0	30	0	ArmorPlate
 11141	Xeen Knight B	152	51	140	0	0x00e7e7e7	2830	2831	2832	2833	knBsta	knBwalk	KnBatk	KnBatk	knBwin	knBdet	knBded	knBfid	0	30	0	ArmorPlate
 11142	Xeen Knight C	152	51	140	0	0x00e7e7e7	2830	2831	2832	2833	knCsta	knCwalk	KnCatk	KnCatk	knCwin	knCdet	knCded	knCfid	0	30	0	ArmorPlate

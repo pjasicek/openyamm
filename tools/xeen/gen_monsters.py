@@ -83,12 +83,17 @@ class Monsters:
         self.stand_in_descriptors = self._stand_in_descriptors()
         self.known_spells = self._known_spells()
         self.sound_ids = self._world_sounds()
+        self.engine_sound_ids = self._sounds_table(xeenlib.ENGINE_TABLES / 'sounds.txt')
 
     # Engine data the rows borrow --------------------------------------------------------------------------------
 
     def _world_sounds(self):
         """Sound name -> id from the world's audio/sounds.txt (lane AU's table; devdocs/xeen/AUDIO.md)."""
-        path = xeenlib.WORLD / 'audio' / 'sounds.txt'
+        return self._sounds_table(xeenlib.WORLD / 'audio' / 'sounds.txt')
+
+    @staticmethod
+    def _sounds_table(path):
+        """Sound name -> id from a sounds.txt (name and id in the first two columns)."""
         sounds = {}
         if not path.exists():
             return sounds
@@ -294,12 +299,24 @@ class Monsters:
         row[1] = picture
         # A sound set (`sounds: xeen_toad`, AUDIO.md table (a)): <set>_attack, _death, _wince, _fidget into the
         # AttackSoundId, DeathSoundId, WinceSoundId and AwareSoundId columns (Aware plays as the idle fidget).
-        if settings.get('sounds'):
+        # Or a mapping of the four parts to single sounds, the world's or the engine's (engine/data_tables/sounds.txt):
+        # borrowed MM6-MM8 voices that no one descriptor holds together (the male Evil rangers).
+        sounds = settings.get('sounds')
+        if sounds:
+            if isinstance(sounds, dict) and set(sounds) != {'attack', 'death', 'wince', 'fidget'}:
+                raise BuildError(f'{where}: a sounds mapping names exactly attack, death, wince and fidget')
             for column, part in ((7, 'attack'), (8, 'death'), (9, 'wince'), (10, 'fidget')):
-                name = f"{settings['sounds']}_{part}"
-                if name not in self.sound_ids:
-                    raise BuildError(f'{where}: sound {name!r} is not in worlds/xeen/audio/sounds.txt')
-                sound_id = self.sound_ids[name]
+                if isinstance(sounds, dict):
+                    name = str(sounds[part])
+                    sound_id = self.sound_ids.get(name, self.engine_sound_ids.get(name))
+                    if sound_id is None:
+                        raise BuildError(f'{where}: sound {name!r} is in neither worlds/xeen/audio/sounds.txt nor '
+                                         'engine/data_tables/sounds.txt')
+                else:
+                    name = f'{sounds}_{part}'
+                    if name not in self.sound_ids:
+                        raise BuildError(f'{where}: sound {name!r} is not in worlds/xeen/audio/sounds.txt')
+                    sound_id = self.sound_ids[name]
                 if not 0 < sound_id < 65536:
                     raise BuildError(f'{where}: sound {name} has id {sound_id}; the descriptor columns are 16-bit')
                 row[column] = str(sound_id)

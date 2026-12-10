@@ -845,6 +845,7 @@ Reused, no credits:
 | Yak Master 11213 (XD-06's boss), Power Lich 11284 | `xeen_guardian_c`: the Guardian's set two semitones down (derived) | 62054-62057 | floating skulls on the Guardian's body, bigger than the Guardian (level 24) |
 | Sewer Stalker 11401, Stalker Matriarch 11402 | `xeen_toad`, `xeen_toad_c` | 62000-62007 | on the toad's body; the Matriarch on the toads' pitched tier |
 | Bat Queen 11310 | `xeen_harpy_c` | 62124-62127 | on the harpy's body, as the Harpy Queen |
+| Evil rangers 11130-11132 (2026-12-10) | engine sounds by name: MM7's `archer-male_attk`, `_die`, `_wince`, the MM6 thief's `163thiefa_fidget` | 1660-1662, 3073 | missed here: N1 made them a man, but they kept the MM6 female archer's set (2530-2533; Discord) |
 
 The Cyclopes 11080 and 11083 stay on MM8's cyclops body, so they keep the cyclops sounds; Wererat 11400 and Rooka keep
 the ratman's.
