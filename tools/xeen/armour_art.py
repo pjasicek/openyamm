@@ -47,14 +47,18 @@ WEARS = {'armor': (0, 1, 2, 3, 4), 'helm': (0, 1, 3, 4), 'boots': (0, 1, 3, 4), 
 # own armour (about 200x206, 3x3), helms and boots (about 130x140, 2x2). The accessories' boxes are D-247's.
 ICON_BOX = {'armor': (206, 206), 'helm': (144, 144), 'boots': (144, 144),
             'gauntlets': (90, 150), 'small_shield': (150, 150), 'large_shield': (206, 276), 'cloak': (176, 90),
-            'belt': (150, 90), 'ring': (64, 64), 'amulet': (88, 88), 'wakazashi': (64, 258), 'nunchakas': (120, 258)}
+            'belt': (150, 90), 'ring': (64, 64), 'amulet': (88, 88), 'wakazashi': (64, 258), 'nunchakas': (120, 258),
+            # The third delivery's weapons (D-249); the Xeen Slayer Sword keeps Iron Feather's 1x6 footprint.
+            'bardiche': (150, 532), 'flamberge': (120, 464), 'glaive': (134, 576), 'naginata': (134, 576),
+            'katana': (90, 368), 'staff': (154, 576), 'slayer_sword': (90, 378)}
 # The accessories (U-21): their kinds and which of them have paper-doll layers. The engine draws a worn cloak from
 # <icon>v<n>a only, and doll types 2 and 3 (minotaur, troll) from variant 1 (GameplayScreenRuntime
 # usesAlternateCloakEquippedVariant): the contributor's v1, v2, v5 become v1a, v2a, v5a, and types 2 and 3 place the
 # v1 layer top-centre on the box of the contributor's own v3 / v4 drawing (D-247). Belts are v1-v5 as delivered.
 ACCESSORY_KINDS = ('gauntlets', 'small_shield', 'large_shield', 'cloak', 'belt', 'ring', 'amulet', 'wakazashi',
-                   'nunchakas')
+                   'nunchakas', 'bardiche', 'flamberge', 'glaive', 'naginata', 'katana', 'staff', 'slayer_sword')
 DOLL_KINDS = ('cloak', 'belt')
+SLAYER_SWORD = 12500  # the Xeen Slayer Sword's own picture (D-249 Q5)
 CLOAK_DRAWN = (0, 1, 4)   # doll types whose own cloak layer the engine draws
 CLOAK_ON_V1 = (2, 3)      # doll types the engine draws with variant 1
 ICON_OPAQUE = 240         # an icon pixel at or above this alpha is made opaque (Kensei's body is 247)
@@ -187,8 +191,8 @@ def install(check: bool) -> dict:
         where = f'armour_art.yml accessory {identifier}'
         if kind not in ACCESSORY_KINDS:
             raise xeenlib.BuildError(f'{where}: kind {kind!r} is not one of {ACCESSORY_KINDS}')
-        if identifier in offsets or not 12700 <= identifier <= 12899:
-            raise xeenlib.BuildError(f'{where}: accessory ids are 12700-12899, each once')
+        if identifier in offsets or not (12700 <= identifier <= 12899 or identifier == SLAYER_SWORD):
+            raise xeenlib.BuildError(f'{where}: accessory ids are 12700-12899 and {SLAYER_SWORD}, each once')
         folder = accessory_root / spec['folder']
         name = f'xeen_item_{identifier}'
         icon, icon_stats = clean_alpha(Image.open(folder / spec['icon']))

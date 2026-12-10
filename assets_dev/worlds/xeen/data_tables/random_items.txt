@@ -145,6 +145,21 @@ Random Item Generation By Treasure Level 1 - 6
 12642	xeen_item_12642	0	0	0	0	4	12	Prismatic Quartzmail
 12643	xeen_item_12643	0	0	2	3	2	0	Prismatic Helmet
 12644	xeen_item_12644	0	0	1	2	3	0	Prismatic Boots
+12645	xeen_item_12645	0	0	1	4	13	6	Sunforged Plate
+12646	xeen_item_12646	0	0	2	3	2	0	Sunforged Helmet
+12647	xeen_item_12647	0	0	1	2	3	0	Sunforged Boots
+12648	xeen_item_12648	0	0	1	4	13	6	Argent Vanguard Plate
+12649	xeen_item_12649	0	0	2	3	2	0	Argent Vanguard Helmet
+12650	xeen_item_12650	0	0	0	1	2	3	Argent Vanguard Boots
+12651	xeen_item_12651	0	0	1	4	13	6	Crimson Warplate
+12652	xeen_item_12652	0	0	0	2	3	3	Crimson Helmet
+12653	xeen_item_12653	0	0	0	1	2	3	Crimson Boots
+12654	xeen_item_12654	0	0	0	0	5	11	Verdant Sovereign Plate
+12655	xeen_item_12655	0	0	0	2	3	3	Verdant Sovereign Helmet
+12656	xeen_item_12656	0	0	0	1	2	3	Verdant Sovereign Boots
+12657	xeen_item_12657	0	0	0	0	5	11	Celestial Aegis Plate
+12658	xeen_item_12658	0	0	0	2	3	3	Celestial Aegis Helmet
+12659	xeen_item_12659	0	0	0	0	2	3	Celestial Aegis Boots
 12700	xeen_item_12700	2	6	6	4	2	0	Leatherbound Gloves
 12701	xeen_item_12701	2	6	6	4	2	0	Bronze Gauntlets
 12702	xeen_item_12702	0	3	5	7	5	0	Coralweave Gauntlets
@@ -186,3 +201,27 @@ Random Item Generation By Treasure Level 1 - 6
 12781	xeen_item_12781	0	6	6	3	0	0	Reinforced Nunchakas
 12782	xeen_item_12782	0	0	5	7	4	0	War Nunchakas
 12783	xeen_item_12783	0	0	5	7	4	0	Master Nunchakas
+12830	xeen_item_12830	8	2	0	0	0	0	Bardiche
+12831	xeen_item_12831	0	8	6	3	0	0	Steel Bardiche
+12832	xeen_item_12832	0	0	5	7	3	0	Elite Bardiche
+12833	xeen_item_12833	0	0	5	7	3	0	Royal Bardiche
+12840	xeen_item_12840	0	8	6	3	0	0	Flamberge
+12841	xeen_item_12841	0	0	5	7	3	0	Steel Flamberge
+12842	xeen_item_12842	0	0	5	7	3	0	Elite Flamberge
+12850	xeen_item_12850	8	2	0	0	0	0	Glaive
+12851	xeen_item_12851	3	6	3	0	0	0	Steel Glaive
+12852	xeen_item_12852	0	7	6	3	0	0	Riverguard Glaive
+12853	xeen_item_12853	0	0	5	7	3	0	Kalindran Glaive
+12860	xeen_item_12860	3	6	3	0	0	0	Katana
+12861	xeen_item_12861	0	7	6	3	0	0	Tempered Katana
+12862	xeen_item_12862	0	0	5	7	3	0	Warrior's Katana
+12863	xeen_item_12863	0	0	5	7	3	0	Master Katana
+12864	xeen_item_12864	0	0	0	0	4	7	Imperial Katana
+12870	xeen_item_12870	3	6	3	0	0	0	Naginata
+12871	xeen_item_12871	0	7	6	3	0	0	Steel Naginata
+12872	xeen_item_12872	0	0	5	7	3	0	Elite Naginata
+12873	xeen_item_12873	0	0	0	5	7	5	Royal Naginata
+12880	xeen_item_12880	4	6	3	0	0	0	Wanderer's Staff
+12881	xeen_item_12881	0	8	6	3	0	0	Three-Section Staff
+12882	xeen_item_12882	0	0	5	7	3	0	Amberbark Staff
+12883	xeen_item_12883	0	0	0	5	7	5	Astral Conduit Staff

@@ -43,8 +43,9 @@ PROMOTIONS = MAW / "data/promotions.yml"
 QBITS = (110000, 119999)
 # MAW's four new class lines (Seraphim, Death Knight, Shaman, Elementalist: content/character_selection.yml).
 MAW_NEW_CLASSES = [53, 56, 59, 62]
-# Xeen's ordinary gear (U-1: no new equipment but the gem gear, the armour ladder (U-20) and the accessories (U-21),
-# whose pieces take their like-items' bases in item_bases_text); artifacts and relics keep their table values.
+# Xeen's ordinary gear (U-1: no new equipment but the gem gear, the armour ladder (U-20), the accessories (U-21) and
+# the weapons (U-22), whose pieces take their like-items' bases in item_bases_text); artifacts and relics keep their
+# table values.
 # Each piece: its tier (source/items.yml `crafted.*.tier`, Xeen's normalized MM6-MM8 tier) and its strength, MM9's
 # figures for its strongest pieces: 1.10, 1.15 at the top tier (D-84 MX-6).
 GEM_GEAR = {12540: (4, 1.10), 12541: (5, 1.10), 12542: (5, 1.10), 12543: (6, 1.15)}
@@ -399,10 +400,10 @@ def item_bases_text(version):
             what = slot_name
         lines.append(f"  {item_id}: [{', '.join(f'{value:g}' for value in base)}]  # {item['Name']}; tier {tier}, "
                      f"{what}")
-    # The armour ladder (Xeen U-20) and the accessories (U-21, D-246): each piece has the slot, skill and AC (or dice)
-    # of its `like` engine item, so it takes that item's MAW base as it is.
+    # The armour ladder (Xeen U-20), the accessories (U-21, D-246) and the weapons (U-22, D-249): each piece has the
+    # slot, skill and AC (or dice) of its `like` engine item, so it takes that item's MAW base as it is.
     source = yaml.safe_load((WORLD / "source/items.yml").read_text())
-    armour = {**(source.get("armour") or {}), **(source.get("accessories") or {})}
+    armour = {**(source.get("armour") or {}), **(source.get("accessories") or {}), **(source.get("weapons") or {})}
     for key, spec in sorted(armour.items(), key=lambda entry: entry[1]["id"]):
         item_id, like = spec["id"], spec["like"]
         if item_id not in items:

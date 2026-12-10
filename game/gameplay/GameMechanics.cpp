@@ -4010,6 +4010,7 @@ int GameMechanics::resolveMonsterIncomingWeaponDamage(
     resolvedDamage += resolveComponent(additionalDamage.fire, CombatDamageType::Fire);
     resolvedDamage += resolveComponent(additionalDamage.air, CombatDamageType::Air);
     resolvedDamage += resolveComponent(additionalDamage.water, CombatDamageType::Water);
+    resolvedDamage += resolveComponent(additionalDamage.earth, CombatDamageType::Earth);
     resolvedDamage += resolveComponent(additionalDamage.body, CombatDamageType::Body);
     resolvedDamage += resolveComponent(additionalDamage.light, CombatDamageType::Light);
     resolvedDamage += resolveComponent(additionalDamage.dark, CombatDamageType::Dark);

@@ -50,6 +50,21 @@ bases:
   12642: [6, 0, 0, 48, 48]  # Prismatic Quartzmail; MAW base of 93 Erudine Chainmail
   12643: [3.5, 0, 0, 8, 14]  # Prismatic Helmet; MAW base of 111 Full Helm
   12644: [3.5, 0, 0, 8, 14]  # Prismatic Boots; MAW base of 134 Regnan Boots
+  12645: [3.5, 0, 0, 42, 58]  # Sunforged Plate; MAW base of 879 Splendid Plate Armor
+  12646: [3.5, 0, 0, 9, 15]  # Sunforged Helmet; MAW base of 1693 Guardian Helm
+  12647: [3.5, 0, 0, 9, 13]  # Sunforged Boots; MAW base of 1719 Armored Boots
+  12648: [4.75, 0, 0, 50, 64]  # Argent Vanguard Plate; MAW base of 97 Dark Knight Plate
+  12649: [4.75, 0, 0, 10, 13]  # Argent Vanguard Helmet; MAW base of 894 Phynaxian Helm
+  12650: [4.75, 0, 0, 10, 14]  # Argent Vanguard Boots; MAW base of 135 Alvarian Boots
+  12651: [4.75, 0, 0, 50, 64]  # Crimson Warplate; MAW base of 97 Dark Knight Plate
+  12652: [4.75, 0, 0, 11, 15]  # Crimson Helmet; MAW base of 1694 Defender Helm
+  12653: [4.75, 0, 0, 11, 13]  # Crimson Boots; MAW base of 1720 Sterling Boots
+  12654: [6, 0, 0, 54, 54]  # Verdant Sovereign Plate; MAW base of 1680 Golden Plate Mail
+  12655: [4.75, 0, 0, 12, 14]  # Verdant Sovereign Helmet; MAW base of 112 Battle Helm
+  12656: [4.75, 0, 0, 12, 15]  # Verdant Sovereign Boots; MAW base of 920 Knight's Boots
+  12657: [6, 0, 0, 58, 58]  # Celestial Aegis Plate; MAW base of 880 Noble Plate Armor
+  12658: [6, 0, 0, 13, 13]  # Celestial Aegis Helmet; MAW base of 895 Mogred Helm
+  12659: [6, 0, 0, 13, 13]  # Celestial Aegis Boots; MAW base of 1721 Ultimate Boots
   12700: [1, 0, 0, 3, 15]  # Leatherbound Gloves; MAW base of 1712 Gauntlets
   12701: [2.25, 0, 0, 6, 15]  # Bronze Gauntlets; MAW base of 1713 Knight Gauntlets
   12702: [3.5, 0, 0, 8, 14]  # Coralweave Gauntlets; MAW base of 129 Steel Gauntlets
@@ -91,3 +106,27 @@ bases:
   12781: [2.25, 2, 0, 0, 0]  # Reinforced Nunchakas; MAW base of 853 Spiked Mace
   12782: [3.5, 2, 0, 0, 0]  # War Nunchakas; MAW base of 1654 Thunder Mace
   12783: [4.75, 2, 0, 0, 0]  # Master Nunchakas; MAW base of 69 Reverend Sceptre
+  12830: [1, 3, 1, 0, 0]  # Bardiche; MAW base of 36 Two-Handed Axe
+  12831: [2.25, 3, 1, 0, 0]  # Steel Bardiche; MAW base of 37 Footman's Axe
+  12832: [3.5, 3, 1, 0, 0]  # Elite Bardiche; MAW base of 38 Minotaur War Axe
+  12833: [6, 3, 1, 0, 0]  # Royal Bardiche; MAW base of 1632 Grand Poleaxe
+  12840: [3.5, 4, 1, 0, 0]  # Flamberge; MAW base of 809 Great Sword
+  12841: [3.5, 4, 1, 0, 0]  # Steel Flamberge; MAW base of 1609 Barbarian Flamberge
+  12842: [6, 4, 1, 0, 0]  # Elite Flamberge; MAW base of 810 Heroic Sword
+  12850: [1, 3, 1, 0, 0]  # Glaive; MAW base of 46 Improvised Voulge
+  12851: [1, 3, 1, 0, 0]  # Steel Glaive; MAW base of 1638 Common Halberd
+  12852: [3.5, 3, 1, 0, 0]  # Riverguard Glaive; MAW base of 839 Weighted Halberd
+  12853: [6, 3, 1, 0, 0]  # Kalindran Glaive; MAW base of 1640 Elite Halberd
+  12860: [1, 2, 0, 0, 0]  # Katana; MAW base of 1614 Cutlass
+  12861: [2.25, 3, 0, 0, 0]  # Tempered Katana; MAW base of 2 Trollish War Sword
+  12862: [3.5, 3, 0, 0, 0]  # Warrior's Katana; MAW base of 1605 Crusader Sword
+  12863: [4.75, 3, 0, 0, 0]  # Master Katana; MAW base of 806 Graceful Sword
+  12864: [6, 2, 0, 0, 0]  # Imperial Katana; MAW base of 20 Captain's Cutlass
+  12870: [1, 3, 1, 0, 0]  # Naginata; MAW base of 838 Old Halberd
+  12871: [3.5, 3, 1, 0, 0]  # Steel Naginata; MAW base of 1639 Massive Halberd
+  12872: [3.5, 3, 1, 0, 0]  # Elite Naginata; MAW base of 48 Beaked Halberd
+  12873: [4.75, 3, 1, 0, 0]  # Royal Naginata; MAW base of 49 Minotaur Campaign Pole-axe
+  12880: [1, 2, 1, 0, 0]  # Wanderer's Staff; MAW base of 1663 Staff
+  12881: [3.5, 2, 1, 0, 0]  # Three-Section Staff; MAW base of 1664 Emerald Staff
+  12882: [3.5, 2, 1, 0, 0]  # Amberbark Staff; MAW base of 81 Priestly Staff
+  12883: [6, 2, 1, 0, 0]  # Astral Conduit Staff; MAW base of 865 Wizard Staff

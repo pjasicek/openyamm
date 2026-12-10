@@ -1530,9 +1530,10 @@ end)
 RegisterGlobalEvent(41601, "Quest", function()
     if HasItem(12363) then
         evt.PlaySoundName("xeen_vo_corak_soulbox")
-        evt.SetMessage(NPCText(41601, "Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed."))
+        evt.SetMessage(NPCText(41601, "Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed. And take my blade, Axiom: I will have no room for it in the box."))
         RemoveItem(12363)
         AddValue(InventoryItem(12364), 12364)
+        AddValue(InventoryItem(12816), 12816)
         SetQBit(QBit(111640))
         SetAutonote(4133)
         evt.ForPlayer(Players.All)
@@ -2119,13 +2120,13 @@ end)
 
 RegisterGlobalEvent(43151, "Quest", function()
     if IsQBitSet(QBit(110201)) then
-        evt.SetMessage(NPCText(43151, "You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation. And my boat is yours whenever you want the island."))
+        evt.SetMessage(NPCText(43151, "You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation: Tidebreaker. My grandfather netted it out of the lake and never dared fish with it. And my boat is yours whenever you want the island."))
         SetQBit(QBit(112261))
         ClearQBit(QBit(112260))
         evt.ForPlayer(Players.All)
         AddValue(Experience, 6000)
         AddValue(Gold, 2000)
-        evt.GiveItem(3, 0)
+        AddValue(InventoryItem(12818), 12818)
         return
     end
     if IsQBitSet(QBit(112260)) then
@@ -2288,8 +2289,9 @@ end)
 
 RegisterGlobalEvent(43401, "Quest", function()
     if HasItem(12524) then
-        evt.SetMessage(NPCText(43401, "You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward. And ask me about the Spirit: I can teach it to the rank of Master."))
+        evt.SetMessage(NPCText(43401, "You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward, and Silverbough, the Glaive of Elvenkind: the temple has kept it for a hand worthy of it. And ask me about the Spirit: I can teach it to the rank of Master."))
         RemoveItem(12524)
+        AddValue(InventoryItem(12819), 12819)
         SetQBit(QBit(112361))
         ClearQBit(QBit(112360))
         evt.ForPlayer(Players.All)
@@ -3579,12 +3581,13 @@ RegisterGlobalEvent(44851, "Quest", function()
         return
     end
     if HasItem(12525) then
-        evt.SetMessage(NPCText(44852, "Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure."))
+        evt.SetMessage(NPCText(44852, "Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure, and Sundering, the great axe of the Clan Kings. My arms are too old for it, and my heirs too young."))
         RemoveItem(12525)
         SetQBit(QBit(113343))
         ClearQBit(QBit(113340))
         evt.ForPlayer(Players.All)
         SetAward(Award(457))
+        AddValue(InventoryItem(12814), 12814)
         AddValue(InventoryItem(12334), 12334)
         AddValue(InventoryItem(12334), 12334)
         AddValue(Gold, 5000)
@@ -7435,13 +7438,14 @@ XeenQuests.hooks["m39.roland"] = {
     run = function()
         SetQBit(QBit(111781))
         AddValue(InventoryItem(12372), 12372)
+        AddValue(InventoryItem(12820), 12820)
         evt.ForPlayer(Players.All)
         SetAward(Award(416))
         SetAutonote(4138)
         evt.ForPlayer(Players.All)
         AddValue(Experience, 40000)
         evt.MoveNPC(4405, 4201)
-        evt.SimpleMessage(NPCText(41968, "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding.\""))
+        evt.SimpleMessage(NPCText(41968, "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on.\""))
     end,
 }
 
@@ -9423,9 +9427,12 @@ XeenQuests.hooks["q-d14.purple_potion"] = {
 
 XeenQuests.hooks["q-d14.xenoc"] = {
     once = 113283,
+    failStatus = true,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(113283))
-        evt.StatusText(NPCText(44709, "Xenoc falls, still in the middle of a sentence about his betters."), 6)
+        AddValue(InventoryItem(12821), 12821)
+        evt.StatusText(NPCText(44709, "Xenoc falls, still in the middle of a sentence about his betters. His naginata, Scorpion, the Sting of Sandcaster, clatters to the floor beside him."), 6)
     end,
 }
 

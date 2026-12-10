@@ -71,6 +71,27 @@ sets:
      armor: {icon: item740.png, doll: xeenquartmail},
      helm: {icon: item741.png, doll: xeenquartzhelmet},
      boots: {icon: item742.png, doll: xeenquartzboots}}
+  # Sets 16-20 (delivered 2026-12-10, U-22).
+  - {n: 16, folder: 16_gold,
+     armor: {icon: item746.png, doll: xeensunforgedrplate},
+     helm: {icon: item747.png, doll: xeensunforgedrhelmet},
+     boots: {icon: item748.png, doll: xeensunforgedrboots}}
+  - {n: 17, folder: 17_platinum,
+     armor: {icon: item749.png, doll: xeenvanguardarmor},
+     helm: {icon: item750.png, doll: xeenvanguardhelmet},
+     boots: {icon: item751.png, doll: xeenvanguardboots}}
+  - {n: 18, folder: 18_ruby,
+     armor: {icon: item752.png, doll: xeenrubyarmor},
+     helm: {icon: item753.png, doll: xeenrubyhelmet},
+     boots: {icon: item754.png, doll: xeenrubyboots}}
+  - {n: 19, folder: 19_emerald,
+     armor: {icon: item755.png, doll: xeenemeraldarmor},
+     helm: {icon: item756.png, doll: xeenemeraldhelmet},
+     boots: {icon: item757.png, doll: xeenemeraldboots}}
+  - {n: 20, folder: 20_sapphire,
+     armor: {icon: item758.png, doll: xeensapphirearmor},
+     helm: {icon: item759.png, doll: xeensapphirehelmet},
+     boots: {icon: item760.png, doll: xeensapphireboots}}
 # The second delivery (DECISIONS U-21; boxes and cloak placement D-247): one inventory icon per item, fitted into its
 # kind's box (armour_art.py ICON_BOX); cloaks and belts also their doll layers v1-v5 (`doll`: the file prefix). Ids:
 # gauntlets 12700, small shields 12710, large shields 12720, cloaks 12730, belts 12740, rings 12750, amulets 12760,
@@ -133,3 +154,41 @@ accessories:
   - {id: 12811, kind: ring, folder: rings, icon: xeenartifact_aether.png}
   - {id: 12812, kind: ring, folder: rings, icon: xeenartifact_panacea.png}
   - {id: 12813, kind: ring, folder: rings, icon: xeenrelic_marrow.png}
+# The third delivery (DECISIONS U-22, D-249): weapons in blocks of ten (bardiches 12830, flamberges 12840, glaives 12850,
+# katanas 12860, naginatas 12870, staves 12880), artifacts and relics 12814-12823, and the Xeen Slayer Sword's own
+# picture (12500, kept in Iron Feather's 1x6 footprint). The Elite Naginata is the contributor's xeenveterannaginata.
+  - {id: 12830, kind: bardiche, folder: bardiches, icon: xeenbardiche.png}
+  - {id: 12831, kind: bardiche, folder: bardiches, icon: xeensteelbardiche.png}
+  - {id: 12832, kind: bardiche, folder: bardiches, icon: xeenelitebardiche.png}
+  - {id: 12833, kind: bardiche, folder: bardiches, icon: xeenroyalbardiche.png}
+  - {id: 12840, kind: flamberge, folder: flamberges, icon: xeenflamberge.png}
+  - {id: 12841, kind: flamberge, folder: flamberges, icon: xeensteelflamberge.png}
+  - {id: 12842, kind: flamberge, folder: flamberges, icon: xeeneliteflamberge.png}
+  - {id: 12850, kind: glaive, folder: glaives, icon: xeenglaive.png}
+  - {id: 12851, kind: glaive, folder: glaives, icon: xeensteelglaive.png}
+  - {id: 12852, kind: glaive, folder: glaives, icon: xeenriverguardglaive.png}
+  - {id: 12853, kind: glaive, folder: glaives, icon: xeenkalindranglaive.png}
+  - {id: 12860, kind: katana, folder: katanas, icon: xeenkatana.png}
+  - {id: 12861, kind: katana, folder: katanas, icon: xeentemperedkatana.png}
+  - {id: 12862, kind: katana, folder: katanas, icon: xeenwarriorskatana.png}
+  - {id: 12863, kind: katana, folder: katanas, icon: xeenmasterkatana.png}
+  - {id: 12864, kind: katana, folder: katanas, icon: xeenimperialkatana.png}
+  - {id: 12870, kind: naginata, folder: naginatas, icon: xeennaginata.png}
+  - {id: 12871, kind: naginata, folder: naginatas, icon: xeensteelnaginata.png}
+  - {id: 12872, kind: naginata, folder: naginatas, icon: xeenveterannaginata.png}
+  - {id: 12873, kind: naginata, folder: naginatas, icon: xeenroyalnaginata.png}
+  - {id: 12880, kind: staff, folder: staves, icon: xeenwanderesstaff.png}
+  - {id: 12881, kind: staff, folder: staves, icon: xeenthreesectionnunchakas.png}
+  - {id: 12882, kind: staff, folder: staves, icon: xeenamberstaff.png}
+  - {id: 12883, kind: staff, folder: staves, icon: xeensastralconduitstaff.png}
+  - {id: 12814, kind: bardiche, folder: bardiches, icon: xeenrelic_sundering.png}
+  - {id: 12815, kind: bardiche, folder: bardiches, icon: xeenrelic_wyrmfang.png}
+  - {id: 12816, kind: flamberge, folder: flamberges, icon: xeenrelic_axiom.png}
+  - {id: 12817, kind: flamberge, folder: flamberges, icon: xeenrelic_inferno.png}
+  - {id: 12818, kind: glaive, folder: glaives, icon: xeenartifact_tidebreaker.png}
+  - {id: 12819, kind: glaive, folder: glaives, icon: xeenartifact_silverbough.png}
+  - {id: 12820, kind: katana, folder: katanas, icon: xeenartifact_destiny.png}
+  - {id: 12821, kind: naginata, folder: naginatas, icon: xeenrelic_scorpion.png}
+  - {id: 12822, kind: naginata, folder: naginatas, icon: xeenrelic_tranquility.png}
+  - {id: 12823, kind: staff, folder: staves, icon: xeenrelic_cataclysm.png}
+  - {id: 12500, kind: slayer_sword, folder: xeen_slayer_sword, icon: xeenartifact_xeenslayersword.png}

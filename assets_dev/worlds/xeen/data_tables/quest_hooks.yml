@@ -3292,7 +3292,7 @@ m39.roland:
   where: Roland's stasis coffin at the bottom of the depths (clicked)
   sets: {done: 111781}
   reads: {}
-  gives: {southern_sphinx_amulet: 12372}
+  gives: {southern_sphinx_amulet: 12372, destiny: 12820}
   needs: {}
   takes: {}
   call: XeenQuests.hook("m39.roland")
@@ -5809,7 +5809,7 @@ q-d14.xenoc:
   where: Xenoc's death in the Wizards' guild hall (his own monster row, level 60, A2/A8)
   sets: {xenoc_slain: 113283}
   reads: {}
-  gives: {}
+  gives: {scorpion: 12821}
   needs: {}
   takes: {}
   call: XeenQuests.hook("q-d14.xenoc")

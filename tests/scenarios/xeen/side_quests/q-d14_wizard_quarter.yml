@@ -106,7 +106,7 @@ steps:
       source: |
         local s = tostring(status())
         if not string.find(s, [[Xenoc falls, still in the middle of a sentence about his betters.]], 1, true) then error("status line: " .. s) end
-  - play_lua: {source: "close(); wait(0.5); if not qbit(113283) then error('xenoc_slain 113283 not set') end; clear_hostiles(1600)"}
+  - play_lua: {source: "close(); wait(0.5); if not qbit(113283) then error('xenoc_slain 113283 not set') end; if not has_item(12821) then error('Xenoc left no Scorpion (D-249)') end; if held() ~= 0 then stow() end; clear_hostiles(1600)"}
   # The bolt beside the bridge door, and over the covered bridge to the scrying room.
   - walk_to: {x: -1300, y: 1856, z: 640, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "status(); click(5); wait(0.5); local seen = status(); if not string.find(seen, 'You draw the bolt', 1, true) then error('the bolt said: ' .. seen) end; for _ = 1, 20 do if door_state(3) == 'open' then break end; wait(0.5) end; if door_state(3) ~= 'open' then error('the bridge door did not open: ' .. door_state(3)) end"}

@@ -25,6 +25,7 @@ autonotes:
 items:
   soul_box: "M31's; Corak takes it"
   soul_box_corak: "Corak gives it back with himself inside; Castle Alamar (M33) needs it"
+  axiom: "Axiom, Corak's Blade (D-249): Corak gives it with the Soul Box."
 
 npcs:
   5513:              # Corak
@@ -40,8 +41,8 @@ npcs:
             locked: true     # voiced (D-38): the voice reads the first two sentences; the rest is shown only
             voice: {speaker: Corak, line: "Ah! A Soulbox! You have done well."}
             sound: xeen_vo_corak_soulbox
-            text: "Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed."
-            do: [{take: soul_box}, {give: soul_box_corak}, {set: done}, {autonote: box}, {xp: 4000}, {move_npc: [5513, 0]}]
+            text: "Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed. And take my blade, Axiom: I will have no room for it in the box."
+            do: [{take: soul_box}, {give: soul_box_corak}, {give: axiom}, {set: done}, {autonote: box}, {xp: 4000}, {move_npc: [5513, 0]}]
           - text: "I cannot leave the safety of this ship without some means of hiding from Sheltem's defenses. The Ancients made Soul Boxes for such things. The Pharaoh will know where one is left."
       - n: 2
         label: Sheltem

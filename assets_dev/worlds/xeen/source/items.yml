@@ -7,7 +7,8 @@
 #
 # Ranges: 12000-12299 the maps' own items (in each built map's block), 12300-12499 story and side-quest items,
 # 12500-12599 artifacts and relics (12540-12549 the gemsmith gear), 12600-12699 the armour ladder, 12700-12799 the
-# accessories, 12800-12899 the second delivery's artifacts and relics, 12901-12999 the spellbooks. The world adds no
+# accessories, 12800-12829 the second and third deliveries' artifacts and relics, 12830-12899 the third delivery's
+# weapons (`weapons`, D-249; 12890 kept for the slings), 12901-12999 the spellbooks. The world adds no
 # equipment bases (the user, 2026-11-20, DECISIONS U-1) except the contributed armour ladder (`armour`, U-20,
 # 2026-12-01) and the second delivery (`accessories` and artifacts 12800-12813, U-21): Xeen-only items with art of
 # their own, rolled and sold in Xeen beside the MM6-MM8 engine items.
@@ -26,7 +27,9 @@
 # NoShop). Icon xeen_item_<id> and doll offsets come from tools/xeen/armour_art.py. `accessories` rows (U-21, D-246):
 # the same fields for gauntlets, shields, cloaks, belts, rings, amulets, Wakazashi (Sword) and Nunchakas (Mace); a held
 # item's Equip X/Y is its like-item's grip scaled to the new picture unless the row gives `grip: [x, y]`. Artifacts
-# 12800-12899 (D-247) wear the contributor's art the same way instead of an engine item's skin.
+# 12800-12829 (D-247, D-249) and the Xeen Slayer Sword (`own_art: true`) wear the contributor's art the same way
+# instead of an engine item's skin. `weapons` rows (U-22, D-249): the same fields for the bardiches, flamberges,
+# glaives, katanas, naginatas and staves; `effects` may name `elemental_damage` ("Fire:20-40", per hit).
 # `books` are readable items sold in shops (A4 stocks them): Readable|NoRandom|World:xeen. `crafted` are named items an
 # NPC makes on demand (the Q-D7 gemsmiths): NoRandom|NoShop|World:xeen, `tier` their normalized tier.
 schema: xeen.items.v1
@@ -247,7 +250,9 @@ artifacts:
     # carry the Demon kind, monsters.yml `kind`). Lord Xeen 2,200 HP (monsters.yml): 21-30 landed blows.
     id: 12500
     name: Xeen Slayer Sword
-    like: 1303  # MM7 Iron Feather
+    like: 1303  # MM7 Iron Feather: slot and skill; the picture is the contributor's own (D-249 Q5)
+    own_art: true
+    grip: [22, 149]  # hand-set on the hilt (D-249 Q8)
     any_class: true  # U-17: a Sword every character may wield without the Sword skill (EquipWithoutSkill)
     rarity: Relic
     damage: 3d10
@@ -382,6 +387,49 @@ artifacts:
     {id: 12813, name: Marrow, like: 1726, rarity: Relic, value: 30000,
      effects: {intellect: 40, endurance: -30, max_sp: 50, health_regen_per_second: -1.0, spell_regen_per_second: 1.0, effect_flags: "HalfLearnedSkillDarkMagic"},
      notes: "Sandro's Necromantic Ring. Sandro wore this ring during his studies of the curious relationship between life and death. The bone from which it was carved seems to warm as the wearer's magical reserves are restored. The source of that energy is the vitality of the wearer, which the ring consumes without hesitation. Its former master had long since stopped considering this a disadvantage. (Effects: +40 Intellect, +50 spell points, Dark Magic x1.5, regenerates spell points, -30 Endurance, drains hit points)"}
+
+  # The third delivery's artifacts and relics (DECISIONS U-22, D-249): the contributor's art and numbers;
+  # Wyrmcleaver is the contributor's "Wyrmfang" (12530 already has that name); sources D249_DECISION.md Q6.
+  sundering:
+    {id: 12814, name: Sundering, like: 1632, grip: [48, 115], rarity: Relic, damage: "4d4", bonus: 17, value: 30000,
+     effects: {might: 60, speed: -35, accuracy: -20, skill_bonuses: "Axe:5", elemental_damage: "Earth:10-20"},
+     notes: "The Great Axe of the Clan King. Forged in the deepest workshops of the dwarven kingdoms, this enormous weapon is believed to have once belonged to the legendary Clan King. The ancient geometric inscriptions covering its fractured blade channel tremendous elemental forces through a magnificent amber crystal. Although its enchantments grant the wielder almost unimaginable physical strength, the weapon's immense weight makes even the simplest movements considerably more difficult. Dwarven legends claim that Sundering was capable of splitting mountains, though considerably fewer mountains would have needed splitting had its original owner simply learned to walk around them. (Effects: +60 Might, +5 Axe, 10-20 Earth damage, -35 Speed, -20 Accuracy)"}
+  wyrmcleaver:
+    {id: 12815, name: Wyrmcleaver, like: 1632, grip: [42, 115], rarity: Relic, damage: "4d4", bonus: 15, value: 30000,
+     effects: {might: 50, endurance: 25, intellect: -30, fire_resistance: -30, effect_flags: "SlayingDragon"},
+     notes: "Fang of the Ancient Wyrm. Fashioned from the enormous fang of an ancient dragon, this sinister weapon is reinforced with the bones and crimson scales of the very creature from which it was fashioned. The residual essence of the dragon grants its wielder tremendous strength and endurance, while an ancient enchantment makes the weapon particularly devastating against dragonkind. Unfortunately, the savage instincts bound within the weapon gradually diminish the intellectual faculties of its bearer and leave them unusually vulnerable to fire. The irony of a legendary dragonslayer's weapon offering little protection against dragonfire has not escaped the attention of its previous owners. (Effects: +50 Might, +25 Endurance, double damage against dragons, -30 Intellect, -30 Fire resistance)"}
+  axiom:
+    {id: 12816, name: Axiom, like: 810, grip: [24, 187], rarity: Artifact, damage: "4d6", bonus: 13, value: 20000,
+     effects: {intellect: 25, accuracy: 30, mind_resistance: 30, skill_bonuses: "Sword:5|Armsmaster:5", elemental_damage: "Light:10-20"},
+     notes: "Corak's Blade. Believed to have once belonged to the Guardian Corak, this extraordinary greatsword was fashioned from an alloy whose composition remains a mystery to even the most accomplished weaponsmiths of Xeen. The intricate golden channels and brilliant blue crystals embedded within its blade form a complex arrangement of ancient mechanisms, granting the weapon remarkable precision and destructive power. Unlike conventional enchanted weapons, its unusual properties appear to follow a set of perfectly consistent principles rather than the unpredictable workings of magic. Several scholars have attempted to determine exactly how it functions, although none have managed to locate the instruction manual. (Effects: +25 Intellect, +30 Accuracy, +5 Sword, +5 Armsmaster, 10-20 Light (energy) damage, +30 Mind resistance)"}
+  inferno:
+    {id: 12817, name: Inferno, like: 810, grip: [25, 187], rarity: Relic, damage: "4d6", bonus: 17, value: 30000,
+     effects: {might: 40, endurance: -25, fire_resistance: 50, water_resistance: -50, skill_bonuses: "Sword:5", elemental_damage: "Fire:20-40", effect_flags: "FearImmunity"},
+     notes: "Blade of the Fire Sleeper. Forged within the deepest reaches of the Elemental Plane of Fire, this magnificent greatsword is believed to contain a fragment of the Fire Sleeper's primordial essence. Its enormous undulating blade is adorned with golden ornaments resembling twisting flames, while crimson crystals imprison an astonishing quantity of elemental energy. Although Inferno grants its wielder tremendous strength and protection against fire, its relentless enchantments gradually consume the bearer's vitality and leave them dangerously vulnerable to the opposing element of water. Its previous owners rarely complained about cold weather, although most developed a perfectly understandable aversion to swimming. (Effects: +40 Might, +5 Sword, 20-40 Fire damage, +50 Fire resistance, immunity to fear, -50 Water resistance, -25 Endurance)"}
+  tidebreaker:
+    {id: 12818, name: Tidebreaker, like: 1640, grip: [25, 115], rarity: Artifact, damage: "4d3", bonus: 16, value: 20000,
+     effects: {might: 25, water_resistance: 40, skill_bonuses: "Spear:5", elemental_damage: "Water:10-20"},
+     notes: "The Blade of the Water Dragons. Inspired by the ancient power of the Water Dragons, this extraordinary glaive bears a crystalline blade resembling the crest of an enormous ocean wave. The golden dragon coiled around its shaft is said to channel elemental water through the weapon, granting its bearer tremendous strength and devastating offensive power. Those who wield Tidebreaker often describe hearing the distant roar of the ocean, even in the driest regions of Xeen. Whether the weapon is particularly effective against seasickness remains a subject of considerable debate. (Effects: +25 Might, +5 Spear, 10-20 Water damage, +40 Water resistance)"}
+  silverbough:
+    {id: 12819, name: Silverbough, like: 1640, grip: [28, 115], rarity: Artifact, damage: "4d3", bonus: 15, value: 20000,
+     effects: {accuracy: 25, speed: 25, earth_resistance: 30, skill_bonuses: "Spear:5", health_regen_per_second: 1.0},
+     notes: "The Glaive of Elvenkind. Believed to have been fashioned by the ancient elven craftsmen of Xeen, this elegant glaive combines a remarkably light silver blade with a shaft of enchanted whitewood. Living vines embrace its surface, drawing upon the restorative energies of nature to sustain both the weapon and its bearer. Its perfect balance allows experienced warriors to strike with extraordinary speed and precision. Remarkably, the leaves remain green throughout every season, regardless of how thoroughly their owner neglects to water them. (Effects: +25 Accuracy, +25 Speed, +5 Spear, +30 Earth resistance, regeneration)"}
+  destiny:
+    {id: 12820, name: Destiny, like: 20, grip: [26, 154], rarity: Artifact, damage: "2d5", bonus: 15, value: 20000,
+     effects: {accuracy: 25, luck: 30, skill_bonuses: "Sword:5"},
+     notes: "The Blade of Prince Roland. Once belonging to Prince Roland, this magnificent katana is distinguished by its golden crane, ivory-white blade, and bindings of the finest indigo silk. Ancient enchantments woven into its intricate ornaments are said to guide the blade toward its intended destination, granting its bearer extraordinary precision and seemingly impossible fortune. Some believe that the weapon does not merely serve its wielder, but actively guides them toward the destiny for which they were chosen. Whether that destiny involves saving the world or becoming an exceptionally well-equipped corpse remains entirely up to the adventurer. (Effects: +25 Accuracy, +30 Luck, +5 Sword)"}
+  scorpion:
+    {id: 12821, name: Scorpion, like: 49, grip: [28, 115], rarity: Relic, damage: "5d3", bonus: 17, value: 30000,
+     effects: {accuracy: 35, speed: 25, endurance: -25, water_resistance: -40, skill_bonuses: "Spear:5", elemental_damage: "Body:15-25", effect_flags: "PoisonImmunity"},
+     notes: "Sting of Sandcaster. Forged by the ancient weaponsmiths of Sandcaster, this sinister naginata embodies the deadly elegance of the giant scorpions inhabiting the surrounding deserts. Its bronze ornaments, crimson gemstones, and curved blade conceal powerful enchantments that infuse every strike with venom while protecting its bearer from poison. Unfortunately, prolonged exposure to its energies gradually weakens the wearer's constitution and resistance to water. Its original creator apparently believed that anything capable of surviving in the desert had little reason to learn how to swim. (Effects: +35 Accuracy, +25 Speed, +5 Spear, 15-25 Body (poison) damage, immunity to poison, -25 Endurance, -40 Water resistance)"}
+  tranquility:
+    {id: 12822, name: Tranquility, like: 49, grip: [29, 115], rarity: Relic, damage: "5d3", bonus: 15, value: 30000,
+     effects: {accuracy: 40, speed: 30, might: -30, mind_resistance: 40, spirit_resistance: 40, body_resistance: -25, skill_bonuses: "Spear:5|Meditation:5", effect_flags: "InsanityImmunity|FearImmunity"},
+     notes: "The Silent Blade of Shangri-La. Created by a reclusive master of Shangri-La, this extraordinary naginata bears upon its ivory-colored blade a delicate depiction of mountains, ancient temples, and peaceful forests beneath a silent moon. Its enchantments sharpen the senses and protect the mind from fear and madness, allowing the wielder to remain remarkably composed even in the midst of battle. However, the spiritual energies contained within gradually diminish the physical strength and resilience of its bearer, favoring discipline and precision over brute force. Its creator spent a lifetime pursuing inner peace, although the possession of such an exceptionally sharp weapon suggests that he occasionally encountered difficulties along the way. (Effects: +40 Accuracy, +30 Speed, +5 Spear, +5 Meditation, +40 Mind and Spirit resistance, immunity to insanity and fear, -30 Might, -25 Body resistance)"}
+  cataclysm:
+    {id: 12823, name: Cataclysm, like: 865, grip: [36, 104], rarity: Relic, damage: "2d4", bonus: 15, value: 30000,
+     effects: {intellect: 35, max_sp: 50, endurance: -30, luck: -25, body_resistance: -30, spell_regen_per_second: 1.0, effect_flags: "HalfLearnedSkillAirMagic|HalfLearnedSkillEarthMagic"},
+     notes: "Darzog's Staff of Ruin. Once wielded by the sinister wizard Darzog, this formidable staff was created through experiments with the destructive forces of elemental magic. Its fractured crystalline core contains an enormous reserve of unstable magical energy, granting its bearer extraordinary command over storms and the very foundations of the earth. Unfortunately, the enchantments that sustain this power gradually undermine the physical constitution and fortune of their wielder. Darzog himself apparently considered the occasional catastrophe an acceptable part of magical research. (Effects: +35 Intellect, +50 spell points, Air and Earth Magic x1.5, regenerates spell points, -30 Endurance, -25 Luck, -30 Body resistance)"}
 
 sets:
   elder: {name: Elder weapons, pieces: 6, effects: {all_resistances: 10}}
@@ -541,6 +589,57 @@ armour:
   prismatic_boots:
     {id: 12644, name: "Prismatic Boots", like: 134, damage: 1, bonus: 7, value: 450, tier: 4, weights: [0, 0, 1, 2, 3, 0],
      notes: "These finely crafted boots are reinforced with polished prismatic quartz, shaped and hardened through the arcane arts practiced at the Tower of High Magic. They offer exceptional protection for their weight, though their dazzling appearance makes stepping unnoticed into a room an achievement worthy of a master illusionist."}
+  # Sets 16-20 (U-22, 2026-12-10; D-242/D-246 unchanged; Platinum's AC 46 has no engine match: D-242's 2500)
+  # Set 16
+  sunforged_plate:
+    {id: 12645, name: "Sunforged Plate", like: 879, damage: 18, bonus: 24, value: 2200, tier: 5, weights: [0, 0, 1, 4, 13, 6],
+     notes: "Crafted by the armorers of Sandcaster, this golden plate armor is traditionally worn by seasoned warriors and caravan guards crossing the deserts of Darkside. Its sun-shaped breastplate is a symbol of endurance, a quality particularly necessary when wearing this much metal under the desert sun."}
+  sunforged_helmet:
+    {id: 12646, name: "Sunforged Helmet", like: 1693, damage: 1, bonus: 8, value: 560, tier: 4, weights: [0, 0, 2, 3, 2, 0],
+     notes: "This golden helmet features a reinforced faceguard and layers of woven cloth to protect its wearer from the fierce sandstorms surrounding Sandcaster. The narrow eye openings are excellent for keeping out sand, though finding one's way through a crowded marketplace is another matter entirely."}
+  sunforged_boots:
+    {id: 12647, name: "Sunforged Boots", like: 1719, damage: 1, bonus: 8, value: 500, tier: 4, weights: [0, 0, 1, 2, 3, 0],
+     notes: "Reinforced with golden plates and decorated with traditional desert patterns, these sturdy boots were designed for the long marches of Sandcaster's caravan guards. Their construction keeps most of the sand out, a remarkable achievement considering that the desert usually finds its way into everything else."}
+  # Set 17
+  argent_vanguard_plate:
+    {id: 12648, name: "Argent Vanguard Plate", like: 97, damage: 18, bonus: 28, value: 2500, tier: 5, weights: [0, 0, 1, 4, 13, 6],
+     notes: "Forged from finely worked platinum and adorned with gold-trimmed emerald cloth, this magnificent plate armor was commissioned for the professional heavy infantry of Castleview. Its exceptional craftsmanship reflects the wealth of the city, although the cost of equipping an entire regiment nearly convinced the city officials that diplomacy was a better investment."}
+  argent_vanguard_helmet:
+    {id: 12649, name: "Argent Vanguard Helmet", like: 894, damage: 1, bonus: 9, value: 660, tier: 4, weights: [0, 0, 2, 3, 2, 0],
+     notes: "This elegantly crafted platinum helmet bears the distinctive green and gold colors of Castleview's elite infantry. Its reinforced visor offers excellent protection in battle, while conveniently concealing the expression of a soldier who has just been ordered to charge."}
+  argent_vanguard_boots:
+    {id: 12650, name: "Argent Vanguard Boots", like: 135, damage: 1, bonus: 9, value: 650, tier: 5, weights: [0, 0, 0, 1, 2, 3],
+     notes: "Fashioned from overlapping platinum plates and lined with fine green fabric, these boots are designed to withstand the rigors of military service without sacrificing elegance. Castleview's officers insist that their soldiers keep them polished at all times, apparently believing that a sufficiently shiny army is a formidable weapon in itself."}
+  # Set 18
+  crimson_warplate:
+    {id: 12651, name: "Crimson Warplate", like: 97, damage: 18, bonus: 32, value: 2700, tier: 5, weights: [0, 0, 1, 4, 13, 6],
+     notes: "Crafted in the workshop of Linus the Ruby Gemsmith, this formidable plate armor is fashioned from carefully shaped ruby plates held together by a reinforced metal framework. Favored by experienced warriors and wealthy mercenaries, it offers exceptional protection, provided its owner survives the initial shock of its purchase price."}
+  crimson_helmet:
+    {id: 12652, name: "Crimson Helmet", like: 1694, damage: 1, bonus: 10, value: 710, tier: 5, weights: [0, 0, 0, 2, 3, 3],
+     notes: "This imposing helmet bears the distinctive geometric patterns of Linus the Ruby Gemsmith's craftsmanship, with polished rubies set into its reinforced frame. The gemstones are nearly as hard as the skulls of the warriors who insist on testing their durability in battle."}
+  crimson_boots:
+    {id: 12653, name: "Crimson Boots", like: 1720, damage: 1, bonus: 10, value: 700, tier: 5, weights: [0, 0, 0, 1, 2, 3],
+     notes: "Reinforced with carefully fitted ruby plates, these heavy boots demonstrate the remarkable skill of Darkside's master gemsmiths. Their craftsmanship makes them equally suitable for marching into battle or attending a royal banquet, although the latter is considerably less likely to require expensive repairs."}
+  # Set 19
+  verdant_sovereign_plate:
+    {id: 12654, name: "Verdant Sovereign Plate", like: 1680, damage: 18, bonus: 36, value: 3000, tier: 6, weights: [0, 0, 0, 0, 5, 11],
+     notes: "An exquisite creation of Simon the Emerald Gemsmith, this magnificent armor consists of finely sculpted emerald plates adorned with delicate golden foliage. Simon firmly believes that armor should be as beautiful as it is protective, a philosophy more readily appreciated by wealthy nobles than by the monsters they encounter."}
+  verdant_sovereign_helmet:
+    {id: 12655, name: "Verdant Sovereign Helmet", like: 112, damage: 1, bonus: 11, value: 760, tier: 5, weights: [0, 0, 0, 2, 3, 3],
+     notes: "Masterfully fashioned from polished emerald and decorated with intricate golden engravings, this helmet exemplifies Simon's artistic approach to armorcraft. Its elegant contours lend its wearer an air of nobility, regardless of how questionable their ancestry or table manners might be."}
+  verdant_sovereign_boots:
+    {id: 12656, name: "Verdant Sovereign Boots", like: 920, damage: 1, bonus: 11, value: 750, tier: 5, weights: [0, 0, 0, 1, 2, 3],
+     notes: "These remarkable boots feature overlapping emerald plates shaped into graceful, leaf-like patterns and finished with fine golden embellishments. Simon reportedly spent more time perfecting their appearance than most adventurers spend cleaning their boots in an entire lifetime."}
+  # Set 20
+  celestial_aegis_plate:
+    {id: 12657, name: "Celestial Aegis Plate", like: 880, damage: 18, bonus: 40, value: 3300, tier: 6, weights: [0, 0, 0, 0, 5, 11],
+     notes: "Crafted by Toby the Sapphire Gemsmith, this magnificent plate armor combines finely sculpted sapphires with gilded metalwork and intricate celestial motifs. Toby discovered a means of harnessing the gemstones' natural magical properties, though he remains considerably less successful at convincing his customers that the price is reasonable."}
+  celestial_aegis_helmet:
+    {id: 12658, name: "Celestial Aegis Helmet", like: 895, damage: 1, bonus: 12, value: 860, tier: 5, weights: [0, 0, 0, 2, 3, 3],
+     notes: "This majestic helmet is fashioned from enchanted sapphire plates and crowned with elaborate golden ornaments resembling the rays of a distant star. Toby claims that its crystalline structure is capable of channeling celestial energies, although he makes no promises regarding the intelligence of the head contained within."}
+  celestial_aegis_boots:
+    {id: 12659, name: "Celestial Aegis Boots", like: 1721, damage: 1, bonus: 12, value: 850, tier: 6, weights: [0, 0, 0, 0, 2, 3],
+     notes: "Masterfully crafted from magically treated sapphires, these splendid boots reflect light in patterns reminiscent of the night sky. Despite their celestial appearance and remarkable craftsmanship, Toby reminds his customers that walking on clouds requires an entirely different kind of magic."}
 
 accessories:
   # The second delivery (DECISIONS U-21; prices, like-items, tiers, weights D-246). Art: tools/xeen/armour_art.py.
@@ -677,3 +776,85 @@ accessories:
   master_nunchakas:
     {id: 12783, name: "Master Nunchakas", like: 69, grip: [11, 73], damage: "2d3", bonus: 9, value: 450, tier: 4, weights: [0, 0, 5, 7, 4, 0],
      notes: "Crafted in the tradition of the martial artists of Kai Wu's monastery, these exquisitely balanced weapons are usually entrusted only to experienced fighters."}
+
+weapons:
+  # The third delivery (DECISIONS U-22; like-items, prices, tiers, weights D-249). Art: tools/xeen/armour_art.py.
+  # Weapons: dice + bonus (Mod2 adds to attack and damage); Equip, skill and the default grip are the like-item's.
+  # Bardiches
+  bardiche:
+    {id: 12830, name: "Bardiche", like: 36, grip: [48, 111], damage: "4d4", bonus: 0, value: 150, tier: 1, weights: [8, 2, 0, 0, 0, 0],
+     notes: "This heavy polearm consists of a broad, crescent-shaped iron blade mounted upon a reinforced wooden shaft. Its rather crude construction favors brute strength over elegance, making it a popular weapon among mercenaries and wandering barbarians. Despite its considerable weight, the bardiche remains surprisingly effective against armored opponents. It is also quite capable of chopping firewood, although the firewood rarely puts up much of a fight."}
+  steel_bardiche:
+    {id: 12831, name: "Steel Bardiche", like: 37, grip: [50, 113], damage: "4d4", bonus: 4, value: 450, tier: 3, weights: [0, 8, 6, 3, 0, 0],
+     notes: "Forged from carefully tempered steel, this superior bardiche features intricate engravings, reinforced fittings, and a finely crafted leather grip. Its improved balance allows experienced warriors to deliver powerful blows with greater precision. Weapons of this quality are frequently commissioned by veteran soldiers who have grown dissatisfied with ordinary iron weaponry. The decorative engravings are considerably easier to appreciate when the blade is not being swung in one's direction."}
+  elite_bardiche:
+    {id: 12832, name: "Elite Bardiche", like: 38, grip: [50, 93], damage: "4d4", bonus: 8, value: 900, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Crafted by the finest weaponsmiths of Rivercity, this elegant bardiche is distinguished by its turquoise leather bindings, golden ornaments, and intricate wave patterns adorning its polished steel blade. The golden fish depicted upon its surface symbolizes prosperity and the enduring importance of the Red River to the city's inhabitants. Traditionally carried by distinguished warriors of the river settlements, this weapon combines exceptional craftsmanship with remarkable striking power. Despite its impressive aquatic decorations, it is considerably better suited to fighting monsters than catching fish."}
+  royal_bardiche:
+    {id: 12833, name: "Royal Bardiche", like: 1632, grip: [50, 115], damage: "4d4", bonus: 12, value: 1290, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Commissioned for the most distinguished warriors of Xeen's royal households, this magnificent bardiche represents the pinnacle of conventional polearm craftsmanship. Its royal blue enamel, golden heraldic ornaments, and sculpted lion distinguish it from lesser weapons. Despite its ceremonial appearance, the weapon possesses exceptional strength and balance, making it equally suitable for royal processions and desperate battles. Those wishing to borrow one from the royal armory are advised to obtain permission first."}
+  # Flamberges
+  flamberge:
+    {id: 12840, name: "Flamberge", like: 809, grip: [26, 188], damage: "4d6", bonus: 0, value: 600, tier: 3, weights: [0, 8, 6, 3, 0, 0],
+     notes: "Distinguished by its enormous, flame-shaped blade, this heavy two-handed sword is favored by warriors who prefer overwhelming force to subtle swordsmanship. Its simple iron fittings and leather-wrapped handle reflect a practical approach to weaponsmithing. Despite its unusual appearance, the weapon is remarkably effective when wielded by a sufficiently strong adventurer. Contrary to popular belief, its wavy blade is not the result of an unfortunate accident at the forge."}
+  steel_flamberge:
+    {id: 12841, name: "Steel Flamberge", like: 1609, grip: [24, 184], damage: "4d6", bonus: 4, value: 800, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Fashioned from carefully tempered steel, this refined flamberge features intricate silver engravings running along its distinctive undulating blade. Its ornate crossguard and reinforced leather grip provide superior balance without sacrificing the tremendous striking power associated with such weapons. Veteran knights and mercenaries frequently commission blades of this quality. The elaborate decorations are primarily intended to impress those fortunate enough to remain on the correct side of the sword."}
+  elite_flamberge:
+    {id: 12842, name: "Elite Flamberge", like: 810, grip: [26, 187], damage: "4d6", bonus: 8, value: 1000, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Among the finest conventional greatswords produced by the weaponsmiths of Xeen, this magnificent flamberge is adorned with golden filigree, crimson leather bindings, and carefully polished rubies. Its remarkable craftsmanship allows the weapon to retain exceptional strength despite the intricate shape of its blade. Such swords are traditionally carried by distinguished champions and members of wealthy noble households. The considerable expense of its decorations often makes repairing the sword more painful than the injuries it inflicts."}
+  # Glaives
+  glaive:
+    {id: 12850, name: "Glaive", like: 46, grip: [17, 98], damage: "4d3", bonus: 0, value: 100, tier: 1, weights: [8, 2, 0, 0, 0, 0],
+     notes: "Consisting of a broad, curved iron blade mounted upon a sturdy wooden shaft, this inexpensive weapon is commonly carried by guards and mercenaries throughout Xeen. Its simple construction makes it relatively easy to maintain, even during extended journeys. The considerable reach of the weapon allows its wielder to keep troublesome creatures at a comfortable distance. Unfortunately, it also makes entering small taverns considerably more troublesome."}
+  steel_glaive:
+    {id: 12851, name: "Steel Glaive", like: 1638, grip: [20, 115], damage: "4d3", bonus: 4, value: 290, tier: 2, weights: [3, 6, 3, 0, 0, 0],
+     notes: "An improved version of the common glaive, this weapon features a carefully forged steel blade and a reinforced shaft wrapped in durable leather. Its superior balance and sturdy construction make it a popular choice among professional soldiers. The additional expense is generally considered worthwhile by those who regularly encounter heavily armored opponents. A broken weapon is rarely appreciated in the middle of a battle."}
+  riverguard_glaive:
+    {id: 12852, name: "Riverguard Glaive", like: 839, grip: [24, 115], damage: "4d3", bonus: 8, value: 490, tier: 3, weights: [0, 7, 6, 3, 0, 0],
+     notes: "Crafted by the skilled weaponsmiths of Rivercity, this distinctive glaive bears turquoise bindings and golden ornaments resembling the flowing waters of the Red River. Such weapons are traditionally carried by experienced guards responsible for protecting merchants and travelers along the waterways. Its elegant curved blade reflects a remarkable combination of craftsmanship and martial tradition. Despite its aquatic decorations, the weapon is not particularly useful for catching fish."}
+  kalindran_glaive:
+    {id: 12853, name: "Kalindran Glaive", like: 1640, grip: [26, 115], damage: "4d3", bonus: 12, value: 830, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Fashioned for the elite guardians of Castle Kalindra, this magnificent glaive is adorned with royal blue enamel, golden heraldic ornaments, and a finely polished steel blade. Only the most accomplished weaponsmiths are entrusted with producing arms of such exceptional quality. Its imposing appearance serves as a reminder of the authority and dignity of the Kalindran crown. Those carrying one are advised not to confuse possessing royal equipment with possessing royal authority."}
+  # Katanas
+  katana:
+    {id: 12860, name: "Katana", like: 1614, grip: [12, 162], damage: "2d5", bonus: 0, value: 140, tier: 2, weights: [3, 6, 3, 0, 0, 0],
+     notes: "An ordinary sword forged in the eastern tradition, distinguished by its curved blade and leather-wrapped handle. Although its craftsmanship is rather modest, it remains a reliable weapon in the hands of a trained swordsman. Such blades are commonly carried by wandering warriors and students of the martial arts. Owning a katana, however, does not automatically make one a master swordsman."}
+  tempered_katana:
+    {id: 12861, name: "Tempered Katana", like: 2, grip: [11, 158], damage: "2d5", bonus: 3, value: 200, tier: 3, weights: [0, 7, 6, 3, 0, 0],
+     notes: "Carefully tempered by an experienced weaponsmith, this katana possesses a considerably finer edge than its more ordinary counterparts. Its polished blade, dark bindings, and angular guard reflect a preference for practicality over decoration. These swords are often entrusted to warriors who have completed their initial training. Their owners are generally expected to know which end of the weapon to hold."}
+  warriors_katana:
+    {id: 12862, name: "Warrior's Katana", like: 1605, grip: [12, 165], damage: "2d5", bonus: 6, value: 400, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Recognizable by its crimson silk bindings and fearsome tiger-shaped guard, this katana was fashioned for experienced warriors rather than students. Its sturdy blade combines exceptional durability with the precision demanded by eastern swordsmanship. The tiger represents courage and determination in the face of overwhelming odds. Fortunately, the tiger itself requires considerably less feeding than a real one."}
+  master_katana:
+    {id: 12863, name: "Master Katana", like: 806, grip: [14, 163], damage: "2d5", bonus: 9, value: 500, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "The intricate patterns within this finely crafted blade reveal the work of a truly accomplished weaponsmith. Its emerald-green silk bindings and golden dragon ornament symbolize wisdom, strength, and mastery over one's own abilities. Weapons of this quality are highly prized among the practitioners of Kai Wu's ancient martial traditions. The dragon decorating its guard is considerably easier to defeat than the dragons encountered elsewhere in Xeen."}
+  imperial_katana:
+    {id: 12864, name: "Imperial Katana", like: 20, grip: [20, 154], damage: "2d5", bonus: 12, value: 990, tier: 6, weights: [0, 0, 0, 0, 4, 7],
+     notes: "Reserved for warriors of exceptional standing, this magnificent katana represents the highest achievements of conventional eastern weaponsmithing. Its flawless blade is adorned with golden floral patterns, while its ivory-colored silk bindings and elaborate fittings reflect the dignity of its intended bearer. Few weapons can rival its remarkable balance and exquisite craftsmanship. Its price alone is sufficient to discourage most aspiring swordsmen from practicing with it."}
+  # Naginatas
+  naginata:
+    {id: 12870, name: "Naginata", like: 838, grip: [11, 115], damage: "5d3", bonus: 0, value: 170, tier: 2, weights: [3, 6, 3, 0, 0, 0],
+     notes: "This traditional eastern polearm consists of a slender curved blade mounted upon a long wooden shaft. Its simple construction and considerable reach make it a favored weapon among students of the martial arts. Although lacking the craftsmanship of more expensive weapons, it remains remarkably effective in experienced hands. Beginners are advised to practice outdoors, preferably somewhere without expensive furniture."}
+  steel_naginata:
+    {id: 12871, name: "Steel Naginata", like: 1639, grip: [12, 115], damage: "5d3", bonus: 4, value: 430, tier: 3, weights: [0, 7, 6, 3, 0, 0],
+     notes: "Forged from carefully tempered steel, this refined naginata features delicate engravings, reinforced metallic fittings, and a durable leather-wrapped shaft. Its superior balance allows skilled warriors to perform graceful and remarkably precise movements. Weapons of this quality are highly valued by experienced practitioners of eastern martial traditions. Its decorative engravings should not be mistaken for instructions on how to use it."}
+  elite_naginata:
+    {id: 12872, name: "Elite Naginata", like: 48, grip: [27, 112], damage: "5d3", bonus: 8, value: 620, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Combining eastern martial traditions with the exceptional craftsmanship of Rivercity, this elegant naginata is adorned with turquoise bindings, golden fittings, and intricate patterns resembling flowing water. Its carefully balanced blade allows its wielder to deliver swift and precise strikes with remarkable ease. The flowing wave ornaments symbolize adaptability and the importance of remaining composed during battle. The decorative tassels, however, are considerably less composed on windy days."}
+  royal_naginata:
+    {id: 12873, name: "Royal Naginata", like: 49, grip: [28, 115], damage: "5d3", bonus: 12, value: 1050, tier: 5, weights: [0, 0, 0, 5, 7, 5],
+     notes: "Commissioned for warriors of distinguished rank, this magnificent naginata represents the finest achievements of conventional eastern weaponsmithing. Its royal blue enamel, golden heraldic ornaments, and luxurious silk tassels reflect the wealth and prestige of its intended bearer. Beneath its ceremonial appearance lies a weapon of extraordinary balance and precision. Fortunately, the privilege of owning one does not require the adventurer to attend royal ceremonies."}
+  # Staves
+  wanderers_staff:
+    {id: 12880, name: "Wanderer's Staff", like: 1663, grip: [8, 115], damage: "2d4", bonus: 0, value: 40, tier: 2, weights: [4, 6, 3, 0, 0, 0],
+     notes: "Fashioned from sturdy hardwood and reinforced with iron fittings, this simple staff is a common companion among the travelers of Xeen. Its modest construction makes it equally useful for walking along difficult roads and defending oneself against their less welcoming inhabitants. Although it possesses no remarkable qualities, it remains a dependable weapon for those unable to afford anything better. It is also considerably cheaper than hiring a bodyguard."}
+  three_section_staff:
+    {id: 12881, name: "Three-Section Staff", like: 1664, grip: [11, 106], damage: "2d4", bonus: 3, value: 200, tier: 3, weights: [0, 8, 6, 3, 0, 0],
+     notes: "Originating from the martial traditions of Kai Wu's monastery, this unusual weapon consists of three lacquered wooden sections connected by sturdy metal chains. Its flexibility allows skilled martial artists to perform techniques impossible with an ordinary staff. Although particularly favored by ninjas, mastering its movements requires considerable patience and coordination. Beginners are advised to practice well away from their companions."}
+  amberbark_staff:
+    {id: 12882, name: "Amberbark Staff", like: 81, grip: [32, 94], damage: "2d4", bonus: 5, value: 300, tier: 4, weights: [0, 0, 5, 7, 3, 0],
+     notes: "Carved from the ancient trees of the Aging Forest, this remarkable staff is fashioned in the tradition of the woodland druids. Its intertwined branches cradle a magnificent piece of amber containing an insect preserved from a forgotten age. The druids believe that the amber embodies the enduring memory of the forest and its countless generations of life. The insect itself has remained remarkably uncommunicative on the matter."}
+  astral_conduit_staff:
+    {id: 12883, name: "Astral Conduit Staff", like: 865, grip: [38, 102], damage: "2d4", bonus: 7, value: 500, tier: 5, weights: [0, 0, 0, 5, 7, 5],
+     notes: "Developed by the scholars of the Tower of High Magic, this extraordinary staff incorporates concentric metallic rings surrounding a carefully suspended crystalline core. Its unusual construction reflects centuries of experimentation with the mysterious forces governing Xeen's magical energies. Few craftsmen outside the Tower understand how its intricate mechanisms function, and fewer still would dare to dismantle one. Replacement parts are, regrettably, not available at the local blacksmith."}

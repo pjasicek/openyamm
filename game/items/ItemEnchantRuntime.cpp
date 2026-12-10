@@ -2023,6 +2023,10 @@ void ItemEnchantRuntime::applyContentEffect(
         {
             addConditionImmunity(member, CharacterCondition::Fear);
         }
+        else if (flag == "InsanityImmunity")
+        {
+            addConditionImmunity(member, CharacterCondition::Insane);
+        }
         else if (flag == "StoneImmunity")
         {
             addConditionImmunity(member, CharacterCondition::Petrified);
@@ -2146,10 +2150,11 @@ int ItemEnchantRuntime::characterAttackDamageMultiplierAgainstMonster(
 
 namespace
 {
-constexpr std::array<int ElementalDamageBonuses::*, 6> AllElements = {
+constexpr std::array<int ElementalDamageBonuses::*, 7> AllElements = {
     &ElementalDamageBonuses::fire,
     &ElementalDamageBonuses::air,
     &ElementalDamageBonuses::water,
+    &ElementalDamageBonuses::earth,
     &ElementalDamageBonuses::body,
     &ElementalDamageBonuses::light,
     &ElementalDamageBonuses::dark,
@@ -2162,6 +2167,26 @@ struct ElementalDamageSource
     int minimum = 0;
     int maximum = 0;
 };
+
+// The element an item row's elemental_damage names (ItemTable checks the name when it loads).
+int ElementalDamageBonuses::*elementByName(const std::string &name)
+{
+    static const std::array<std::pair<const char *, int ElementalDamageBonuses::*>, 7> Names = {{
+        {"Fire", &ElementalDamageBonuses::fire}, {"Air", &ElementalDamageBonuses::air},
+        {"Water", &ElementalDamageBonuses::water}, {"Earth", &ElementalDamageBonuses::earth},
+        {"Body", &ElementalDamageBonuses::body}, {"Light", &ElementalDamageBonuses::light},
+        {"Dark", &ElementalDamageBonuses::dark}}};
+
+    for (const auto &[pName, pElement] : Names)
+    {
+        if (name == pName)
+        {
+            return pElement;
+        }
+    }
+
+    return nullptr;
+}
 
 // The shipped table's ranges (special_item_enchants.txt), rolled for each hit as MM8 rolls them.
 std::optional<ElementalDamageSource> specialEnchantElementalDamage(SpecialItemEnchantKind kind)
@@ -2226,7 +2251,8 @@ void forEachAttackWeapon(
     }
 }
 
-// Calls visit(source) for each elemental addition of an attack's weapons: damage enchantments and artifacts.
+// Calls visit(source) for each elemental addition of an attack's weapons: damage enchantments, artifacts and an item
+// row's own elemental_damage.
 template <typename Visit>
 void forEachAttackElementalDamage(
     const Character &character,
@@ -2261,6 +2287,14 @@ void forEachAttackElementalDamage(
                 if (rareDamage.*pElement != 0)
                 {
                     visit(ElementalDamageSource{pElement, rareDamage.*pElement, rareDamage.*pElement});
+                }
+            }
+
+            for (const ItemElementalDamage &damage : definition.contentEffect.elementalDamage)
+            {
+                if (int ElementalDamageBonuses::*pElement = elementByName(damage.element))
+                {
+                    visit(ElementalDamageSource{pElement, damage.minimum, damage.maximum});
                 }
             }
         });

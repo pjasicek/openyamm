@@ -793,6 +793,69 @@ TEST_CASE("a worn item's hit-point drain spares a Lich, as Ethric's Staff does (
     CHECK_EQ(lich.spellRegenPerSecond, doctest::Approx(1.0f));
 }
 
+TEST_CASE("an item row's elemental_damage rolls each hit in its element, with Earth (Xeen's relics, D-249)")
+{
+    OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    REQUIRE(assetFileSystem.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1));
+    std::vector<std::vector<std::string>> itemRows =
+        rowsFromText(*assetFileSystem.readTextFile("engine/data_tables/items.txt"));
+    const std::vector<std::vector<std::string>> randomItemRows =
+        rowsFromText(*assetFileSystem.readTextFile("engine/data_tables/random_items.txt"));
+    itemRows.push_back(rowsFromText(
+        "12817\txeen_item_12817\tInferno\t30000\tWeapon2\tSword\t4d6\t17\tRelic\t0\tInferno\t0\t0\t0\t0\t0"
+        "\tA sword.\txeen\txeen:item/inferno\t12817\tUnique\t6\t\t\t\txeen:item_effect/inferno\n").front());
+    std::vector<std::string> row(41);
+    row[0] = "12817";
+    row[1] = "xeen:item_effect/inferno";
+    row[40] = "Fire:20-40|Earth:10-10";
+    const auto loadWithEffect = [&](ItemTable &table, std::string &errorMessage)
+    {
+        REQUIRE(table.load(assetFileSystem, itemRows, randomItemRows));
+        return table.loadContentEffectRows({row}, errorMessage);
+    };
+    ItemTable itemTable = {};
+    std::string errorMessage;
+    REQUIRE_MESSAGE(loadWithEffect(itemTable, errorMessage), errorMessage);
+    REQUIRE_EQ(itemTable.get(12817)->contentEffect.elementalDamage.size(), 2u);
+
+    Character swordsman = {};
+    swordsman.equipment.mainHand = 12817;
+    const ElementalDamageRange range = ItemEnchantRuntime::characterAttackElementalDamageRange(
+        swordsman, CharacterAttackMode::Melee, &itemTable, nullptr);
+    CHECK_EQ(range.minimum.fire, 20);
+    CHECK_EQ(range.maximum.fire, 40);
+    CHECK_EQ(range.minimum.earth, 10);
+    CHECK_EQ(range.maximum.earth, 10);
+    CHECK_EQ(range.maximum.total(), 50);
+
+    std::mt19937 rng(7);
+    for (int hit = 0; hit < 20; ++hit)
+    {
+        const ElementalDamageBonuses rolled = ItemEnchantRuntime::rollCharacterAttackElementalDamage(
+            swordsman, CharacterAttackMode::Melee, &itemTable, nullptr, rng);
+        CHECK((rolled.fire >= 20 && rolled.fire <= 40));
+        CHECK_EQ(rolled.earth, 10);
+    }
+
+    for (const char *pBad : {"Energy:10-20", "Fire:20", "Fire:40-20", "Fire"})
+    {
+        ItemTable other = {};
+        row[40] = pBad;
+        CHECK_FALSE(loadWithEffect(other, errorMessage));
+    }
+}
+
+TEST_CASE("an item's InsanityImmunity flag keeps its wearer sane (Xeen's Tranquility, D-249)")
+{
+    ItemContentEffect effect = {};
+    effect.flags = {"InsanityImmunity", "FearImmunity"};
+    Character member = {};
+    ItemEnchantRuntime::applyContentEffect(effect, member, WeaponDamageScope::AllAttacks);
+    CHECK(member.magicalConditionImmunities.test(static_cast<size_t>(CharacterCondition::Insane)));
+    CHECK(member.magicalConditionImmunities.test(static_cast<size_t>(CharacterCondition::Fear)));
+}
+
 TEST_CASE("characters age with the calendar and with magical ageing (OY-349)")
 {
     Party party = makeParty({makeMember("Ada", "Knight")}, 0);

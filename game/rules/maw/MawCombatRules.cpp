@@ -846,6 +846,9 @@ void addElement(ElementalDamageBonuses &bonuses, CombatDamageType type, int amou
         case CombatDamageType::Water:
             bonuses.water += amount;
             break;
+        case CombatDamageType::Earth:
+            bonuses.earth += amount;
+            break;
         case CombatDamageType::Body:
             bonuses.body += amount;
             break;
@@ -1055,6 +1058,7 @@ MawCombatRules::MawCombatRules(MawRules &rules)
             hit.resistedAdditions = resisted(elements.fire, hit.resistances.fire, bonus)
                 + resisted(elements.air, hit.resistances.air, bonus)
                 + resisted(elements.water, hit.resistances.water, bonus)
+                + resisted(elements.earth, hit.resistances.earth, bonus)
                 + resisted(elements.body, hit.resistances.body, bonus)
                 + resisted(elements.light, hit.resistances.light, bonus)
                 + resisted(elements.dark, hit.resistances.dark, bonus);

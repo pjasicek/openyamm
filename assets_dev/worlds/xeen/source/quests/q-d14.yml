@@ -84,8 +84,9 @@ hooks:
     status: true   # D-90: experience, a find's answer or a death on the status line
     where: "Xenoc's death in the Wizards' guild hall (his own monster row, level 60, A2/A8)"
     sets: [xenoc_slain]
+    gives: [scorpion]
     once: true
-    text: "Xenoc falls, still in the middle of a sentence about his betters."
+    text: "Xenoc falls, still in the middle of a sentence about his betters. His naginata, Scorpion, the Sting of Sandcaster, clatters to the floor beside him."
   morgana:
     map: DD-19
     status: true   # D-90: experience, a find's answer or a death on the status line

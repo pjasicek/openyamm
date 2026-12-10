@@ -288,7 +288,7 @@
 41558	A plaque at the base of the statue reads: Dragon's orb the world shall roam / Yet must again return to home / Pharaoh's magic back in its place / Helps to free the visitor from space / Code's the key to thinking machines / Starman knows the truth about Xeen	m31.statue_3 text	Xeen
 41559	A plaque at the base of the statue reads: Dragon once more will get you by / Owns key to city of the sky / Starman needs to hide in a box / Alamar's defenses outfox / Face to face in Alamar's lair / Out the box springs the land's last prayer	m31.statue_4 text	Xeen
 41600	(The box is quiet. Something inside it is being very patient.)	m32 npc 5513 Quest	Xeen
-41601	"Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed."	m32 npc 5513 Quest	Xeen
+41601	"Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed. And take my blade, Axiom: I will have no room for it in the box."	m32 npc 5513 Quest	Xeen
 41602	I cannot leave the safety of this ship without some means of hiding from Sheltem's defenses. The Ancients made Soul Boxes for such things. The Pharaoh will know where one is left.	m32 npc 5513 Quest	Xeen
 41603	"Much has happened since I crashed on Darkside. Sheltem left his stasis long before I did and has done much evil. My instruments show Xeen drifting out of its orbit: he has full control of it. I have orders to stop him, and I cannot, unless he does not see me coming."	m32 npc 5513 Sheltem	Xeen
 41650	"Ah! You warm my reptilian heart. Sheltem is gone, and the wicked 'Lord Xeen' creation with him. Keep the Cube and the Scepter together. The destiny of Xeen is in sight, and I will need you for it."	m33 npc 5453 Lord Xeen	Xeen
@@ -435,7 +435,7 @@
 41965	You climb down through smoke and rubble to the floor of what was Castle Alamar.	m39.shaft_arrival text	Xeen
 41966	"In the chest, on a velvet cushion: a key of black stone, cold as the bottom of a well. Darkstone Tower's."	m39.darkstone_key text	Xeen
 41967	An empty velvet cushion.	m39.darkstone_key else_text	Xeen
-41968	"The coffin's lid slides back and a man sits up, blinking. ""Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding."""	m39.roland text	Xeen
+41968	"The coffin's lid slides back and a man sits up, blinking. ""Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on."""	m39.roland text	Xeen
 41969	"An empty stasis coffin, still faintly cold."	m39.roland else_text	Xeen
 42000	"Nice to see you again, adventurers! The widget that you brought to me is fascinating! I turn it over every morning. It still does nothing. Marvellous."	m40 npc 5704 Quest	Xeen
 42001	Really? You have one? A widget! Then the Chime of Opening is yours. Make it so!	m40 npc 5704 Quest	Xeen
@@ -633,7 +633,7 @@
 43102	I'm waiting for you to bring me the elixir of restoration from the evil clerics.	q-c12 npc 4202 Quest	Xeen
 43103	"I was once a beautiful mermaid. But one day a sorceress saw me swimming and became jealous of my beauty. She cast a spell that took away my beauty, but worst of all she took away my mermaid tail and gave me legs instead. I search to find an elixir of restoration so I can return to the way I once was. I've heard the clerics of the evil Temple of Yak, in the dark south end of the fairy woods below Rivercity, have one. If you could retrieve this elixir for me I would be eternally grateful. The temple's door is never locked. Its clerics want visitors; they do not let them leave."	q-c12 npc 4202 Quest	Xeen
 43150	"My friends, I am always glad to see you. The fish are back, and so am I. My boat's at the jetty if you want the island."	q-c13 npc 4152 Quest	Xeen
-43151	"You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation. And my boat is yours whenever you want the island."	q-c13 npc 4152 Quest	Xeen
+43151	"You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation: Tidebreaker. My grandfather netted it out of the lake and never dared fish with it. And my boat is yours whenever you want the island."	q-c13 npc 4152 Quest	Xeen
 43152	"The beasts still live. I wish someone would kill them. Three of them, big as barns. I'd not go near them without a great deal of practice."	q-c13 npc 4152 Quest	Xeen
 43153	"The fish supply is low. I am sure some sort of lake beasts are eating all the fish. If you kill the beasts, I will be indebted to you."	q-c13 npc 4152 Quest	Xeen
 43154	Medin rows you across to the island.	q-c13.medin_boat state 0	Xeen
@@ -660,7 +660,7 @@
 43355	"Woven twigs and straw, full of blue speckled sprite eggs, and something glinting among them: a slim wand of white wood, Danulf's Wand of Faery Magic."	q-c17.nest text	Xeen
 43356	Broken eggshells and angry chirping.	q-c17.nest else_text	Xeen
 43400	"The Book is home. Whenever you are ready, I will teach you the Spirit as a Master knows it. I owe you that much."	q-c18 npc 4153 Quest	Xeen
-43401	You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward. And ask me about the Spirit: I can teach it to the rank of Master.	q-c18 npc 4153 Quest	Xeen
+43401	"You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward, and Silverbough, the Glaive of Elvenkind: the temple has kept it for a hand worthy of it. And ask me about the Spirit: I can teach it to the rank of Master."	q-c18 npc 4153 Quest	Xeen
 43402	I see you haven't found the Holy Book of Elvenkind. Please keep looking.	q-c18 npc 4153 Quest	Xeen
 43403	"While travelling through Troll forest recently, I was ambushed. In my haste to escape I dropped the Holy Book of Elvenkind. I can only hope that it has not been found, for if it happens to fall into the wrong hands it could lead to the extinction of my entire race. I will reward you well if you can return it to me. The Troll Forest is far to the south-west, in the snows."	q-c18 npc 4153 Quest	Xeen
 43404	"In the torn pack, under the snow: a book bound in white leather. Tito's Holy Book."	q-c18.book text	Xeen
@@ -980,7 +980,7 @@
 44706	I see. I had thought better of you. Perhaps you will change your minds after you talk to some of the townspeople and learn firsthand the evil these arrogant magicians have wrought.	q-d14 npc 5217 Not our affair	Xeen
 44707	"""I think we're ready for that lesson right now."" Blastem smiles. It is not a nice smile."	q-d14 npc 5248 The lesson	Xeen
 44708	It's always a pleasure to be able to converse with other beings as intelligent as I. Xenoc keeps his door where nobody looks for it. Wizards like that never stop admiring themselves: try his mirror.	q-d14 npc 5248 Boots licked	Xeen
-44709	"Xenoc falls, still in the middle of a sentence about his betters."	q-d14.xenoc text	Xeen
+44709	"Xenoc falls, still in the middle of a sentence about his betters. His naginata, Scorpion, the Sting of Sandcaster, clatters to the floor beside him."	q-d14.xenoc text	Xeen
 44710	"Morgana is dead. Her robes keep glowing for a while, out of habit. Her cloak, Hexweave, still glows when you take it."	q-d14.morgana text	Xeen
 44711	You have had your fill.	q-d14.orange_potion state 0	Xeen
 44712	"Orange Potion. It tastes of marmalade and arithmetic. (+2 Intellect, permanent)"	q-d14.orange_potion state 1	Xeen
@@ -1011,7 +1011,7 @@
 44813	"A standing stone cut with the People's law, in letters a hand deep: ALAMAR'S PLANS WILL DESTROY ALL CREATURES ON DARKSIDE. NO SANE PEOPLE SUPPORT A TYRANT."	q-d16.law_stone text	Xeen
 44850	"I drink from it every morning. Water, mostly. I'm still alive, so it works."	q-d17 npc 5401 Quest	Xeen
 44851	You gave it back to those mumbling knights? I'll die of thirst before I die of poison. Get out.	q-d17 npc 5401 Quest	Xeen
-44852	"Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure."	q-d17 npc 5401 Quest	Xeen
+44852	"Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure, and Sundering, the great axe of the Clan Kings. My arms are too old for it, and my heirs too young."	q-d17 npc 5401 Quest	Xeen
 44853	"Please get the Chalice. I live in fear for my life. And remember: when the voice asks what you seek, answer the knights' way. No vowels. C, H, L, C."	q-d17 npc 5401 Quest	Xeen
 44854	"Recently, my tribal seer told me I will die by drinking a poisoned drink. The royal Chalice of Protection neutralises any poison placed in it. The knights of the Northern Tower have it, and my efforts to steal it have been in vain. Their door stands open; nobody gets past their voice. They leave the vowels out of everything they say; when their voice asks what you seek, answer it their way: Chlc. Bring me the Chalice and I will reward you well."	q-d17 npc 5401 Quest	Xeen
 44855	You have the copy already. Read it slowly; they did not write it slowly.	q-d17 npc 4928 The Voweless Knights' answers	Xeen

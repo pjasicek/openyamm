@@ -38,6 +38,7 @@ awards:
 
 items:
   southern_sphinx_amulet: "Roland's coffin (roland hook); opens FD-02 (m40.sphinx_door)"
+  destiny: "Destiny, the Blade of Prince Roland (D-249): Roland gives it from his coffin."
 
 npcs:
   4401:              # King Burlock (XD-07)
@@ -129,10 +130,10 @@ hooks:
     window: "a long story text to read (Prince Roland's monologue, the source's, 584 characters)"
     where: "Roland's stasis coffin at the bottom of the depths (clicked)"
     sets: [done]
-    gives: [southern_sphinx_amulet]
+    gives: [southern_sphinx_amulet, destiny]
     once: true
     do: [{award: roland}, {autonote: sphinx}, {xp: 40000}, {move_npc: [4405, 4201]}]   # A4: Roland back at court (house 4201)
-    text: "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding.\""
+    text: "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on.\""
     else_text: "An empty stasis coffin, still faintly cold."
 
 rewards: {xp: 40000, gold: 0, items: "Amulet of the Southern Sphinx", award: "Rescued Prince Roland"}

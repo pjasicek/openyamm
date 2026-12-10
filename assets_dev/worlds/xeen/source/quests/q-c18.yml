@@ -19,6 +19,7 @@ qbits:
 
 items:
   holy_book: "the Holy Book of Elvenkind; the Troll Forest (X5, by the troll warren); Tito takes it."
+  silverbough: "Silverbough, the Glaive of Elvenkind (D-249): Tito gives it at the hand-in."
 
 npcs:
   4153:              # Tito
@@ -31,8 +32,8 @@ npcs:
             afterword: true
             text: "The Book is home. Whenever you are ready, I will teach you the Spirit as a Master knows it. I owe you that much."
           - when: {item: holy_book}
-            text: "You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward. And ask me about the Spirit: I can teach it to the rank of Master."
-            do: [{take: holy_book}, {set: done}, {clear: started}, {xp: 5000}, {gold: 1500}]
+            text: "You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward, and Silverbough, the Glaive of Elvenkind: the temple has kept it for a hand worthy of it. And ask me about the Spirit: I can teach it to the rank of Master."
+            do: [{take: holy_book}, {give: silverbough}, {set: done}, {clear: started}, {xp: 5000}, {gold: 1500}]
           - when: {qbit: started}
             text: "I see you haven't found the Holy Book of Elvenkind. Please keep looking."
           - text: "While travelling through Troll forest recently, I was ambushed. In my haste to escape I dropped the Holy Book of Elvenkind. I can only hope that it has not been found, for if it happens to fall into the wrong hands it could lead to the extinction of my entire race. I will reward you well if you can return it to me. The Troll Forest is far to the south-west, in the snows."

@@ -400,6 +400,7 @@ bool isSupportedContentEffectFlag(const std::string &flag)
         "FearImmunity",
         "HalveTargetArmor",
         "HalfMissileDamage",
+        "InsanityImmunity",
         "KillOnHit10",
         "MagicArmor20",
         "MeleeArmor40",
@@ -529,6 +530,28 @@ bool parseContentEffect(
     effect.energyDamageTakenPercent = parseInt(getCell(row, startColumn + 35));
     effect.gunRecoveryReductionTicks = parseInt(getCell(row, startColumn + 36));
     effect.meleeRecoveryReductionTicks = parseInt(getCell(row, startColumn + 37));
+
+    for (const std::string &token : splitPipeSeparated(getCell(row, startColumn + 38)))
+    {
+        static const std::array<const char *, 7> Elements = {"Fire", "Air", "Water", "Earth", "Body", "Light", "Dark"};
+        const size_t separator = token.find(':');
+        const size_t dash = separator == std::string::npos ? std::string::npos : token.find('-', separator + 1);
+        ItemElementalDamage damage;
+        damage.element = separator == std::string::npos ? std::string() : trimCopy(token.substr(0, separator));
+        damage.minimum =
+            dash == std::string::npos ? 0 : parseInt(trimCopy(token.substr(separator + 1, dash - separator - 1)));
+        damage.maximum = dash == std::string::npos ? 0 : parseInt(trimCopy(token.substr(dash + 1)));
+        const bool knownElement = std::find_if(Elements.begin(), Elements.end(),
+            [&damage](const char *pName) { return damage.element == pName; }) != Elements.end();
+
+        if (!knownElement || damage.minimum < 0 || damage.maximum <= 0 || damage.minimum > damage.maximum)
+        {
+            errorMessage = "invalid elemental damage token '" + token + "'";
+            return false;
+        }
+
+        effect.elementalDamage.push_back(damage);
+    }
 
     for (const std::string &flag : effect.flags)
     {

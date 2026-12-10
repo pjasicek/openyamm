@@ -56,6 +56,21 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 12642	12642	Prismatic Quartzmail		24	71	39	91	26	110	18	83	28	108	0	0												
 12643	12643	Prismatic Helmet		84	3	75	30	0	0	65	9	72	42	0	0												
 12644	12644	Prismatic Boots		38	251	68	256	0	0	43	285	53	275	0	0												
+12645	12645	Sunforged Plate		28	72	37	96	29	113	17	92	31	108	0	0												
+12646	12646	Sunforged Helmet		71	22	67	36	0	0	57	25	58	62	0	0												
+12647	12647	Sunforged Boots		41	252	68	255	0	0	45	286	52	273	0	0												
+12648	12648	Argent Vanguard Plate		27	76	38	87	30	113	17	91	27	108	0	0												
+12649	12649	Argent Vanguard Helmet		81	25	70	42	0	0	60	33	69	58	0	0												
+12650	12650	Argent Vanguard Boots		39	253	68	257	0	0	44	290	53	278	0	0												
+12651	12651	Crimson Warplate		27	76	37	96	22	115	20	94	27	108	0	0												
+12652	12652	Crimson Helmet		79	26	70	42	0	0	63	33	68	66	0	0												
+12653	12653	Crimson Boots		33	251	66	257	0	0	44	286	52	273	0	0												
+12654	12654	Verdant Sovereign Plate		24	73	36	90	24	105	19	86	29	103	0	0												
+12655	12655	Verdant Sovereign Helmet		77	20	69	39	0	0	62	31	61	54	0	0												
+12656	12656	Verdant Sovereign Boots		34	250	68	256	0	0	46	290	52	277	0	0												
+12657	12657	Celestial Aegis Plate		27	74	40	89	28	109	19	88	28	106	0	0												
+12658	12658	Celestial Aegis Helmet		78	22	69	36	0	0	63	31	64	57	0	0												
+12659	12659	Celestial Aegis Boots		37	251	66	255	0	0	43	291	50	280	0	0												
 12730	12730	Wayfarer's Cape		42	85	39	98	30	114	26	95	34	111	0	0												
 12731	12731	Sandstrider's Wrap		47	81	51	91	34	109	32	92	40	110	0	0												
 12732	12732	Ferryman's Cape		47	86	48	96	36	115	34	94	43	114	0	0												

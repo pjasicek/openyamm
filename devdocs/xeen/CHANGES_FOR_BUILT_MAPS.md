@@ -86,9 +86,9 @@ which updates its L4 project and NOTES, rebuilds, re-walks and ticks the item he
 
 ## Held artifact chests (D-247, 2026-12-08)
 
-Four artifacts and relics of the second delivery (U-21) are map items, placed at each map's next scheduled rebuild (no
-forced rebuild, D-243). If a map has no rebuild before the next release, its chest goes in with that release's map pass.
-The items exist (`source/items.yml` `artifacts`, ids below); only the chest contents wait. Tick each when its map's pass
+Four artifacts and relics of the second delivery (U-21) and four of the third (U-22, D-249 Q6: ART-5 to ART-8) are
+map items, placed at each map's next scheduled rebuild (no forced rebuild, D-243). If a map has no rebuild before the
+next release, its chest goes in with that release's map pass. The items exist (`source/items.yml` `artifacts`, ids below); only the chest contents wait. Tick each when its map's pass
 puts it in.
 
 | # | Map | Item | Where |
@@ -97,3 +97,7 @@ puts it in.
 | ART-2 | XD-13 | Sentinel (12806, large shield) | the sword vault's chest |
 | ART-3 | DD-22 | Overlord (12807, large shield) | the map's chest (D-247 Q5) |
 | ART-4 | P3 | Monolith (12805, gauntlets) | the Earth test's chest |
+| ART-5 | XD-12 | Cataclysm (12823, staff; D-249) | Darzog's study |
+| ART-6 | XD-17 Shangri-La | Tranquility (12822, naginata; D-249) | the map's chest |
+| ART-7 | P1 | Inferno (12817, flamberge; D-249) | the Fire test's chest |
+| ART-8 | FD-04 | Wyrmcleaver (12815, bardiche; D-249) | the top chest |

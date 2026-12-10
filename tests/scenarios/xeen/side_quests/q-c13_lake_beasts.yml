@@ -66,7 +66,7 @@ steps:
   - advance_runtime: {seconds: 10, present_dialogs: true}
   - assert: {dialog: {active: true, text_contains: "The last of the lake beasts sinks beneath the waves"}}
   - play_lua: {source: "close(); if not qbit(110201) then error('lake_beasts_slain not set') end"}
-  # Medin: Lake beasts (Q-C13 done), 6000 experience each, 2000 gold and an item.
+  # Medin: Lake beasts (Q-C13 done), 6000 experience each, 2000 gold and Tidebreaker (12818, D-249).
   - set_pose: {map: xeen_x2.odm, x: -7552, y: 748, z: 992, yaw: -1.5708, pitch: 0.0}
   - play_lua: {source: "remember('xp', experience(0)); remember('gold', gold()); local n = 0; for c in pack_items():gmatch('x(%d+)') do n = n + tonumber(c) end; remember('items', n)"}
   - advance_runtime: {seconds: 0.5}
@@ -76,6 +76,8 @@ steps:
   - select_topic: {action_id: 43151, match_label: "Quest"}
   - assert:
       dialog: {text_contains: "You have slain the monsters of the lake!"}
+  - assert:
+      dialog: {text_contains: "take this as a token of my appreciation: Tidebreaker."}
   - select_topic: {match_label: Lake beasts}
   - assert:
       dialog: {text_contains: "I am always glad to see you"}
@@ -86,8 +88,8 @@ steps:
         local xp, g = experience(0) - recall('xp'), gold() - recall('gold')
         log("Q-C13 reward: experience +" .. xp .. ", gold +" .. g .. ", items " .. recall('items') .. " -> " .. n)
         if xp ~= 6000 or g ~= 2000 then error("Medin paid " .. xp .. " experience and " .. g .. " gold, not 6000 and 2000") end
-        -- Medin's treasure: one random item of treasure level 3 (evt.GiveItem(3, 0), gen_quests.py's {treasure: 3}).
-        if n ~= recall('items') + 1 then error("Medin gave no item") end
+        -- Medin's gift: the artifact Tidebreaker (D-249 Q6, in place of a random treasure-level-3 item).
+        if not has_item(12818) then error("Medin gave no Tidebreaker") end
   - press_action: {action: cancel_dialog}
   - play_lua: {source: "close()"}
   - assert: {dialog: {active: false}}

@@ -83,6 +83,7 @@ steps:
         log("Q-C18 reward: experience +" .. xp .. ", gold +" .. g)
         if xp ~= 5000 or g ~= 1500 then error("Tito paid " .. xp .. " experience and " .. g .. " gold, not 5000 and 1500") end
         if has_item(12524) then error("Tito did not take the book") end
+        if not has_item(12819) then error("Tito gave no Silverbough (D-249)") end
   # "Ask me about the spirit whenever you like": Tito now teaches Master Spirit Magic (towns/x2.yml `opens:
   # q-c18.done`, the RegisterCanShowTopic gate in xeen_quests.lua).
   # The Quest topic went at the hand-in; its afterword "Holy Book" stays (QUESTS_FORMAT 4.4).

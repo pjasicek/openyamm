@@ -91,6 +91,21 @@ items:
   - {icon: xeen_item_12642, model: worlds/xeen/world_items/models/item_xeen_12642.glb, length: 120.5, bounds: [-52.4, -60.2, 0, 52.4, 60.2, 11.8]}   # Prismatic Quartzmail
   - {icon: xeen_item_12643, model: worlds/xeen/world_items/models/item_xeen_12643.glb, length: 49.1, bounds: [-18.8, -24.6, 0, 18.8, 24.6, 54.5]}   # Prismatic Helmet
   - {icon: xeen_item_12644, model: worlds/xeen/world_items/models/item_xeen_12644.glb, length: 54.5, bounds: [-27.2, -23.9, 0, 27.2, 23.9, 60.4]}   # Prismatic Boots
+  - {icon: xeen_item_12645, model: worlds/xeen/world_items/models/item_xeen_12645.glb, length: 119.9, bounds: [-37.1, -60, 0, 37.1, 60, 9.3]}   # Sunforged Plate
+  - {icon: xeen_item_12646, model: worlds/xeen/world_items/models/item_xeen_12646.glb, length: 37.8, bounds: [-18.9, -17.9, 0, 18.9, 17.9, 54]}   # Sunforged Helmet
+  - {icon: xeen_item_12647, model: worlds/xeen/world_items/models/item_xeen_12647.glb, length: 60.8, bounds: [-30.4, -29.4, 0, 30.4, 29.4, 64.1]}   # Sunforged Boots
+  - {icon: xeen_item_12648, model: worlds/xeen/world_items/models/item_xeen_12648.glb, length: 120.5, bounds: [-38.7, -60.2, 0, 38.7, 60.2, 9]}   # Argent Vanguard Plate
+  - {icon: xeen_item_12649, model: worlds/xeen/world_items/models/item_xeen_12649.glb, length: 37.8, bounds: [-18.9, -18.5, 0, 18.9, 18.5, 42.6]}   # Argent Vanguard Helmet
+  - {icon: xeen_item_12650, model: worlds/xeen/world_items/models/item_xeen_12650.glb, length: 57.6, bounds: [-28.8, -22.9, 0, 28.8, 22.9, 62.1]}   # Argent Vanguard Boots
+  - {icon: xeen_item_12651, model: worlds/xeen/world_items/models/item_xeen_12651.glb, length: 120.5, bounds: [-38.4, -60.2, 0, 38.4, 60.2, 9]}   # Crimson Warplate
+  - {icon: xeen_item_12652, model: worlds/xeen/world_items/models/item_xeen_12652.glb, length: 39.6, bounds: [-19.8, -18.4, 0, 19.8, 18.4, 45.2]}   # Crimson Helmet
+  - {icon: xeen_item_12653, model: worlds/xeen/world_items/models/item_xeen_12653.glb, length: 63.0, bounds: [-31.5, -24.8, 0, 31.5, 24.8, 63.6]}   # Crimson Boots
+  - {icon: xeen_item_12654, model: worlds/xeen/world_items/models/item_xeen_12654.glb, length: 120.5, bounds: [-43.6, -60.2, 0, 43.6, 60.2, 9.4]}   # Verdant Sovereign Plate
+  - {icon: xeen_item_12655, model: worlds/xeen/world_items/models/item_xeen_12655.glb, length: 36.5, bounds: [-15.3, -18.2, 0, 15.3, 18.2, 48.3]}   # Verdant Sovereign Helmet
+  - {icon: xeen_item_12656, model: worlds/xeen/world_items/models/item_xeen_12656.glb, length: 57.1, bounds: [-28.6, -27, 0, 28.6, 27, 60.3]}   # Verdant Sovereign Boots
+  - {icon: xeen_item_12657, model: worlds/xeen/world_items/models/item_xeen_12657.glb, length: 120.5, bounds: [-38.8, -60.2, 0, 38.8, 60.2, 9.2]}   # Celestial Aegis Plate
+  - {icon: xeen_item_12658, model: worlds/xeen/world_items/models/item_xeen_12658.glb, length: 44.6, bounds: [-19.2, -22.3, 0, 19.2, 22.3, 48.6]}   # Celestial Aegis Helmet
+  - {icon: xeen_item_12659, model: worlds/xeen/world_items/models/item_xeen_12659.glb, length: 54.9, bounds: [-27.4, -19.3, 0, 27.4, 19.3, 63.9]}   # Celestial Aegis Boots
   - {icon: xeen_item_12700, model: worlds/xeen/world_items/models/item_xeen_12700.glb, length: 65.7, bounds: [-17.1, -32.8, 0, 17.1, 32.8, 23.3]}   # Leatherbound Gloves
   - {icon: xeen_item_12701, model: worlds/xeen/world_items/models/item_xeen_12701.glb, length: 63.5, bounds: [-14.5, -31.8, 0, 14.5, 31.8, 22.2]}   # Bronze Gauntlets
   - {icon: xeen_item_12702, model: worlds/xeen/world_items/models/item_xeen_12702.glb, length: 61.6, bounds: [-19.3, -30.8, 0, 19.3, 30.8, 20.9]}   # Coralweave Gauntlets

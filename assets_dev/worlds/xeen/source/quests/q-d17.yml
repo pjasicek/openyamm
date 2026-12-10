@@ -55,6 +55,7 @@ awards:
 items:
   chalice_of_protection: "DD-08 L4's chalice room (chalice hook); Bosco takes it, or the knights (oath hook) take it back"
   energy_disk: "two from Bosco or from the knights; Ellinger takes them (m19)"
+  sundering: "Sundering, the Great Axe of the Clan King (D-249): Bosco gives it with the Chalice hand-in."
 
 npcs:
   5401:              # Bosco
@@ -69,8 +70,9 @@ npcs:
           - when: {qbit: oath}
             text: "You gave it back to those mumbling knights? I'll die of thirst before I die of poison. Get out."
           - when: {item: chalice_of_protection}
-            text: "Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure."
-            do: [{take: chalice_of_protection}, {set: done}, {clear: started}, {award: taster}, {give: energy_disk, count: 2},
+            text: "Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure, and Sundering, the great axe of the Clan Kings. My arms are too old for it, and my heirs too young."
+            do: [{take: chalice_of_protection}, {set: done}, {clear: started}, {award: taster}, {give: sundering},
+                 {give: energy_disk, count: 2},
                  {gold: 5000}, {xp: 14000}, {lua: "evt.SetNPCGreeting(5401, 5407)"}]   # A4's later greeting (D-62)
           - when: {qbit: started}
             text: "Please get the Chalice. I live in fear for my life. And remember: when the voice asks what you seek, answer the knights' way. No vowels. C, H, L, C."

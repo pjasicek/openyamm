@@ -37,6 +37,16 @@ enum class ItemRarity : uint8_t
     Special,
 };
 
+// One elemental addition of a weapon row (item_effects elemental_damage, "Fire:20-40"): rolled for each hit and
+// resisted by its element, as the "of Fire" enchants are (DECISIONS D-249). Element is Fire, Air, Water, Earth,
+// Body, Light or Dark.
+struct ItemElementalDamage
+{
+    std::string element;
+    int minimum = 0;
+    int maximum = 0;
+};
+
 struct ItemContentEffect
 {
     int might = 0;
@@ -81,6 +91,7 @@ struct ItemContentEffect
     int energyDamageTakenPercent = 0;
     int gunRecoveryReductionTicks = 0;
     int meleeRecoveryReductionTicks = 0;
+    std::vector<ItemElementalDamage> elementalDamage;
 };
 
 // Hesper's implants (DECISIONS H-91): what one part of an implant does, as a share (per cent) of its wearer's totals.

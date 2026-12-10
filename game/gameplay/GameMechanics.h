@@ -85,13 +85,14 @@ struct ElementalDamageBonuses
     int fire = 0;
     int air = 0;
     int water = 0;
+    int earth = 0;
     int body = 0;
     int light = 0;
     int dark = 0;
 
     int total() const
     {
-        return fire + air + water + body + light + dark;
+        return fire + air + water + earth + body + light + dark;
     }
 
     ElementalDamageBonuses &operator+=(const ElementalDamageBonuses &other)
@@ -99,6 +100,7 @@ struct ElementalDamageBonuses
         fire += other.fire;
         air += other.air;
         water += other.water;
+        earth += other.earth;
         body += other.body;
         light += other.light;
         dark += other.dark;

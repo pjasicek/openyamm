@@ -836,17 +836,18 @@ int resolveMeleeAppliedDamage(
     additionalDamage.fire *= multiplier;
     additionalDamage.air *= multiplier;
     additionalDamage.water *= multiplier;
+    additionalDamage.earth *= multiplier;
     additionalDamage.body *= multiplier;
     additionalDamage.light *= multiplier;
     additionalDamage.dark *= multiplier;
     additionalDamage.fire += attack.rulesElementalDamage.fire;
     additionalDamage.air += attack.rulesElementalDamage.air;
     additionalDamage.water += attack.rulesElementalDamage.water;
+    additionalDamage.earth += attack.rulesElementalDamage.earth;
     additionalDamage.body += attack.rulesElementalDamage.body;
     additionalDamage.light += attack.rulesElementalDamage.light;
     additionalDamage.dark += attack.rulesElementalDamage.dark;
-    elementalDamage = additionalDamage.fire + additionalDamage.air + additionalDamage.water + additionalDamage.body
-        + additionalDamage.light + additionalDamage.dark;
+    elementalDamage = additionalDamage.total();
 
     // A world enchantment's bonus against its monsters (Hesper's Kreegan-bane).
     if (attacker.meleeWeaponEnchant.bonusAgainst(target.monsterId))

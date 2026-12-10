@@ -16,6 +16,9 @@ qbits:
   lake_beasts_slain: {id: 110201, map: X2, note: "set by X2's timer when the dragon group dies"}
   done: {id: 112261}
 
+items:
+  tidebreaker: "Tidebreaker, the Blade of the Water Dragons (D-249): Medin gives it at the hand-in."
+
 npcs:
   4152:              # Medin
     topics:
@@ -27,8 +30,8 @@ npcs:
             afterword: true
             text: "My friends, I am always glad to see you. The fish are back, and so am I. My boat's at the jetty if you want the island."
           - when: {qbit: lake_beasts_slain}
-            text: "You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation. And my boat is yours whenever you want the island."
-            do: [{set: done}, {clear: started}, {xp: 6000}, {gold: 2000}, {treasure: 3}]
+            text: "You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation: Tidebreaker. My grandfather netted it out of the lake and never dared fish with it. And my boat is yours whenever you want the island."
+            do: [{set: done}, {clear: started}, {xp: 6000}, {gold: 2000}, {give: tidebreaker}]
           - when: {qbit: started}
             text: "The beasts still live. I wish someone would kill them. Three of them, big as barns. I'd not go near them without a great deal of practice."
           - text: "The fish supply is low. I am sure some sort of lake beasts are eating all the fish. If you kill the beasts, I will be indebted to you."
