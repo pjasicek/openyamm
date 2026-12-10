@@ -3125,6 +3125,15 @@ msgid ""
 msgstr ""
 "La Ruche des Kreegan est en ruine et les démons qui s’acharnaient sur Enroth sont brisés. Le royaume des Ironfist peut enfin panser ses plaies, et son peuple se souviendra longtemps des héros qui ont pénétré au cœur de la Ruche et en sont revenus."
 
+msgid "Fighting"
+msgstr "Combatre"
+
+msgid ""
+"I am a collector of rare and exotic creatures, and I make a living by selling some of these creatures as pets.\nCurrently, cobras are in great demand, and I don't have many cobras left to sell.\nTherefore, I'm willing to pay handsomely for any cobra eggs you might have.\nRemember, if you find any cobra eggs, I'll give you the best prices."
+msgstr ""
+"Je collectionne les créatures rares et exotiques, et je gagne ma vie en vendant certaines d'entre elles comme animaux de compagnie.\nActuellement, les cobras sont très recherchés, et il ne m'en reste plus beaucoup à vendre.\nC'est pourquoi je suis prêt à payer le prix fort pour tous les œufs de cobra que vous pourriez avoir.\nN'oubliez pas : si vous trouvez des œufs de cobra, je vous proposerai les meilleurs prix."
+
+
 # machine translation (Claude), review
 #~ msgid "Nicolai Kidnap"
 #~ msgstr "Enlèvement de Nicolai"
