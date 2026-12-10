@@ -347,14 +347,10 @@ CharacterCombatRows mawCombatRows(
 
         if (weapon.bow)
         {
+            // MAW takes the skill back from rows 46/47 at Grandmaster to "remove vanilla calculation"
+            // (zzMaw-Items.lua:3168-3171), but its vanilla skill bonuses are already zero, so a Grandmaster arrow hit
+            // for less than a Master one. We keep the skill bonus (DEVIATIONS.md #217, issue 127).
             rangedAttackRow += attack;
-
-            // A Grandmaster bow takes back the unmultiplied skill bonus (zzMaw-Items.lua:3168-3171).
-            if (weaponSkill.mastery >= 4)
-            {
-                rangedMinimumRow -= weaponSkill.level;
-                rangedMaximumRow -= weaponSkill.level;
-            }
         }
         else
         {

@@ -88,8 +88,9 @@ TEST_CASE("MAW spec: the Champion's sheet rows and HP at levels 50 and 150 (COMB
 
     // MAW 88a9d7b4 moved the spec's rows: the Bow skill adds 2 % a point (was 4 %), and Supreme Armsmaster comes at
     // 20 points, so the level-150 Champion's Armsmaster 26 is Supreme (melee 251-424 and bows 36-63, 166-288 before).
-    for (const Expected &expected : {Expected{50, 71, 120, 114, 26, 48, 111, 63, 34, 1059},
-             Expected{150, 281, 454, 279, 106, 189, 274, 136, 110, 4087}})
+    // The Grandmaster bow keeps its skill bonus (DEVIATIONS.md #217): MAW's own rows are lower (26-48, 106-189).
+    for (const Expected &expected : {Expected{50, 71, 120, 114, 44, 66, 111, 63, 34, 1059},
+             Expected{150, 281, 454, 279, 157, 240, 274, 136, 110, 4087}})
     {
         CAPTURE(expected.level);
         MawRules rules(RulesetOptions{}, MawMapLevels{}, specGear());
@@ -125,6 +126,25 @@ TEST_CASE("MAW spec: the Champion's sheet rows and HP at levels 50 and 150 (COMB
         CHECK_EQ(Party::effectiveMaximumHealth(*party.member(0)), expected.health);
         bindGameRules(nullptr);
     }
+}
+
+TEST_CASE("MAW: a Grandmaster bow's arrows hit as hard as a Master's (DEVIATIONS.md #217, issue 127)")
+{
+    REQUIRE_MESSAGE(
+        OpenYAMM::Tests::regressionGameDataLoaded(),
+        OpenYAMM::Tests::regressionGameDataFailure().c_str());
+    const ItemTable &items = OpenYAMM::Tests::regressionGameData().itemTable;
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, specGear());
+    bankLevel(rules, 50);
+    const Character grandmaster = champion(50);
+    Character master = grandmaster;
+    master.skills["Bow"].mastery = SkillMastery::Master;
+    const int stat = int(grandmaster.might);
+    const CharacterCombatRows grandmasterRows = mawCombatRows(rules, grandmaster, items, {stat, stat, stat});
+    const CharacterCombatRows masterRows = mawCombatRows(rules, master, items, {stat, stat, stat});
+    CHECK_EQ(grandmasterRows.rangedMinimumDamage, masterRows.rangedMinimumDamage);
+    CHECK_EQ(grandmasterRows.rangedMaximumDamage, masterRows.rangedMaximumDamage);
+    CHECK_GE(grandmasterRows.rangedAttack, masterRows.rangedAttack);
 }
 
 TEST_CASE("MAW spec: Mass Distortion takes its share of the target's HP, less from Hell up (COMBAT_SPEC §11.2)")

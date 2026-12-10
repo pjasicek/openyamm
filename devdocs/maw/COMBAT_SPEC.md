@@ -399,7 +399,7 @@ hands.
 - Bless (rework, buff 1 active): `+(Base[m] + level/4)·(1 + Scaling[m]·s/100)` to rows 40 and 44 (`:2950-2959`).
 - Per slot 0-3: best non-bow `skillAttack[skill][m]·s` → row 40; bow slot → row 44. GM bow: rows 46/47 −= `sBow`
   ("remove vanilla calculation", `:3168-3171`); with skill bonuses already 0 the net effect is that the `+sBow` of 3.1
-  is taken back unmultiplied at GM.
+  is taken back unmultiplied at GM. OpenYAMM leaves the rows alone ([DEVIATIONS.md](DEVIATIONS.md) #217).
 - Armsmaster (`m > 0` and the main hand holds an item that is not a staff, `MawArmsmasterApplies`,
   `General/zzMAW-Skills.lua:157-160`): row 40 += `s`·1. Unarmed characters get no Armsmaster attack or speed.
 - Unarmed rows apply when `mUnarmed ≥ 1` and both hands are empty, or when the main hand is a staff and Staff `m ≥ 4`:
@@ -1435,8 +1435,9 @@ all seven stats `round(estimateStat(L))`; Sword and Bow `round(1.5·estimateSkil
 Armsmaster, Chain and Bodybuilding `round(estimateSkill(L))` (Bodybuilding capped at Master). Gear without enchants,
 all at item level L (`MaxCharges = L/5`): two-handed sword (3 dice, family of one → ladder tier 3.5), longbow
 (5 dice), chain mail (AC 30, `referenceAC` 30). The sheet below is the output of the real `itemStats`. Since MAW
-`88a9d7b4` the Bow skill adds 2 % a point and Supreme Armsmaster comes at 20, so the bow rows read 26-48 and 106-189 and
-the L150 melee rows 281-454 (`MawSpecExampleTests.cpp`); the worked hits of §11.2 keep the older numbers.
+`88a9d7b4` the Bow skill adds 2 % a point and Supreme Armsmaster comes at 20, so MAW's bow rows read 26-48 and 106-189
+and the L150 melee rows 281-454; OpenYAMM keeps the Grandmaster bow's skill bonus (DEVIATIONS.md #217), so its bow rows
+read 44-66 and 157-240 (`MawSpecExampleTests.cpp`); the worked hits of §11.2 keep the older numbers.
 
 | | L50 | L150 |
 |---|---|---|
