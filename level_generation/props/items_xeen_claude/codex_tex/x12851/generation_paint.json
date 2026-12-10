@@ -1,0 +1,11 @@
+{
+  "prompt": "Use case: precise-object-edit.\nCreate a technical paint-and-material atlas for the supplied fantasy game prop model.\n\nIMAGE 1 is the exact edit target and immutable layout template: a transparent 1536x2048 sheet divided into 3 columns by 4 rows. Keep every existing grey model silhouette in exactly the same position, size, orientation, outline, and shape. Keep every hole and gap transparent. Do not alter the geometry or layout. The third cell in rows 2 and 4 stays fully transparent.\n\nIMAGES 2 and 3 are appearance references only.\n\nUpper half, rows 1 and 2: replace grey only inside the five existing silhouettes with unlit surface color. The crescent-shaped head, collars, bands, and end cap are neutral silver steel. The long central shaft wrapping is deep dark red leather, with a shorter dark brown leather section near the head. Preserve the reference's fine facets, engraved motifs, wrap pattern, and fittings, but use diffuse base color: no scene lighting, shadows, ambient occlusion, reflections, bright glare, glow, aura, or background.\n\nLower half, rows 3 and 4: replace grey only inside the repeated silhouettes with a strict flat technical material map. All steel portions are exactly RGB 255,0,0 (#FF0000). All leather-wrapped portions are exactly RGB 0,255,0 (#00FF00). Use hard uniform fills with no shading, texture, gradients, outlines, mixed colors, or colored pixels outside the silhouettes. Every opaque silhouette pixel must be assigned red or green.\n\nOutput one transparent PNG in 3:4 aspect ratio, preferably 1536x2048. Preserve alpha outside the model silhouettes. No text, labels, frame, ground, or added elements.",
+  "inputs": {
+    "paint_mask_guide.png": "714d80e070d31f84b34bee26235c7b254d0e54577f51788102a68e53902ca015",
+    "design_reference.png": "90a3bb1c0b7a0e01b61670c397241f84bd5633202aac7d8c8d988e14aabd81cf",
+    "icon_x8.png": "21f2907c31a41fc285770e743c3de6de88c3b91c4aeee7ad03324f87837f4962"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621f-74eb-73b1-bbde-4d0cdd7fff4a/exec-f0fbfb5f-78fa-4223-9986-ee376b52ab6b.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12851/paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

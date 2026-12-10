@@ -1,0 +1,28 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective texture-atlas restoration for an ornamental historical game prop\n\nImage 1 is the absolute geometry/layout authority. Image 4 is the first painted result. Correct Image 4 ONLY by snapping every painted and mask object back onto the exact corresponding grey silhouette in Image 1. Pixel placement and silhouette fidelity are the highest priority: same 1536x2048 canvas; same 3 columns x 4 rows; exact original position, length, width, curve, rotation, outline, openings, gaps, and tassel shape for all five views in rows 1-2 and their five copies in rows 3-4. Do not retain any painted pixel where Image 1 is transparent. Do not omit any pixel belonging to a guide silhouette. In particular, move the large vertical view back to the exact guide position and restore every thin horizontal/top/side view to the guide's exact endpoints and thickness. Column 3 of row 2 and column 3 of row 4 must remain fully empty.\n\nRetain the successful appearance treatment from Image 4 inside the corrected upper silhouettes, guided by Images 2 and 3: unlit steel, dark inset with engraved gold floral vines, gold flower guard and fittings, cream-white cord wrap with black diamonds, cream tassel. No lighting, cast shadows, ambient occlusion, reflections, glow, ground, outline, text, or pixels outside silhouettes.\n\nRetain the lower material-mask concept but clip it exactly to Image 1 silhouettes. Every lower silhouette pixel must be a hard flat exact categorical color: #FF0000 metal, #0000FF cloth/cord/tassel, #000000 visible black enamel, #00FF00 genuine leather/fur only, #FFFF00 visibly exposed matte wood/bone/horn only. No shading, texture, gradients, feathering, or intermediate colors inside the lower masks. True alpha outside the silhouettes.\n\nOutput one transparent 3:4 PNG, ideally 1536x2048. Geometry/layout must match Image 1 exactly; ornament references must never change silhouette.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "3be66fe37280c50aa1a86bcb619e48a7b9dcf7b0a691172ba9c80deb7b295257"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "244ace969ddf34f1c769835bd032e30f037f46dcfeafdda9f32c328357efe7e3"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "dbf20d9944ecaf016e2033703e73404158abf642eced092a0dec3df12af4a0dd"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a26223-96df-7fc3-b3cf-328716c4eb43/exec-fe4d9d7d-c1cd-428d-a173-c5a25bc3e3aa.png",
+      "sha256": "fb844a1e213349741156a227fed99b1e750c841db2d368d67041e04183bf8e9e",
+      "role": "first generated result used for the single corrective regeneration"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26223-96df-7fc3-b3cf-328716c4eb43/exec-df28c11a-ec3f-47cc-baf2-32f67c1df963.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12864/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

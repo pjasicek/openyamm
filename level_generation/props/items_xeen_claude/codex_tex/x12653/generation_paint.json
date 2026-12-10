@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-model paint and material-mask orthographic view atlas\nPrimary request: Correct Image 1 only. Image 1 is the first generated atlas. Image 2 is the immutable geometry/layout guide and authoritative alpha/silhouette template. Images 3 and 4 remain appearance references.\n\nCritical correction: remove every stray red, green, yellow, or blue pixel outside the exact lower-half object silhouettes defined by Image 2. Restore full transparency everywhere outside Image 2's objects, including all spaces between views, all gaps and openings, and the empty third cell of row 4. The row 3-4 material-mask silhouettes must match Image 2 pixel-for-pixel in position, size, outer outline, internal holes, and openings. Do not enlarge or feather them.\n\nRows 3-4 must contain flat opaque material masks only: pure #FF0000 for all metal plates, bronze/gold trim, toe caps, rivets, and metal hardware; pure #00FF00 for leather underlayers, straps/padding, and thick leather/rubber-like soles; pure #0000FF only for genuine cloth/lining/cord; pure #FFFF00 only for genuine matte solid wood/bone/horn/stone/paper/wax. Every nontransparent silhouette pixel must be exactly one of those four RGB colors. No shading, texture, outlines, gradients, glow, speckles, partial opacity, or antialiased internal color blends.\n\nPreserve the upper rows' painted Crimson Boots appearance from Image 1, but clip them exactly to the corresponding silhouettes in Image 2. Preserve the 1536x2048 3:4 layout and exact registration. Do not redraw, move, resize, reshape, crop, or add text/watermark. Output genuinely transparent PNG.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "59ebe72e09c298c8a89bc5b03327cf730479d25cd6382a1609bc90461cbac3b5"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "a7a46f431519535f9085b5df3f7033ca9963ff28f33c00eae846f7d6a67c1d74"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "b5f84621836cee0744a4660ae6cecde660b90c97160934d9f2cc7f46a5005121"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261eb-6901-7dd3-aa4d-f14cb3924463/exec-258f8378-1a7e-455d-b895-a70944dc0fdd.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12653/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

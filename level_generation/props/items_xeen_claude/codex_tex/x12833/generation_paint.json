@@ -1,0 +1,23 @@
+{
+  "prompt": "CORRECTIVE REGENERATION — fix the previous generated atlas's canvas and layout only while retaining its successful Royal Bardiche paint and red/black material-mask treatment. Use case: precise-object-edit. Asset type: exact orthographic paint + material-mask atlas. References: paint_mask_guide.png is authoritative for geometry, silhouette, position, scale, and layout; design_reference.png is the appearance/detail reference; icon_x8.png is the color reference; the most recently generated transparent atlas is the prior attempt. Output exactly 1536x2048 or the nearest supported 3:4 transparent RGBA PNG, divided into a 3x4 equal-cell grid. Preserve every occupied guide silhouette at its exact coordinates, dimensions, orientation, outline, gaps, and openings. Keep column 3 of rows 2 and 4 empty. Rows 1-2: unlit Royal Bardiche base color with silver-steel blade, royal-blue enamel and haft, and gold fleurs-de-lis, scrollwork, lion socket, spike, bands, rings, and butt; no red, lighting, shadows, AO, reflections, glow, text, or ground. Rows 3-4: exact same silhouettes using only flat #FF0000 for metal, #000000 for enamel/gems/glass, #FFFF00 for exposed wood, #00FF00 for leather/fur, and #0000FF for cloth/hair; no shading, texture, gradients, highlights, antialiased blends, or other colors. Exact 3:4 canvas, 3x4 layout, guide silhouettes, and alpha outside are highest priority.",
+  "inputs": [
+    {
+      "path": "design_reference.png",
+      "sha256": "5b2f5179af2242aa50853db437ec62b62e862bca1afe5f93c3ac9b4b25b0181b"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "53c57d00558745a7946a007b03b0292aba580ad8a0110f893d8616d0247fd699"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "4ad3e7cab92a0a82e0acfb5ca727b4aadd48aa2d55d7ab7e487848149c73fbd3"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621b-84bc-7c61-beea-5ad2d46e79f4/exec-a4b5038b-bebf-4001-888c-f96452a5e92f.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

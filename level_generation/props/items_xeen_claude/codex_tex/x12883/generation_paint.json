@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game asset paint + material-mask orthographic view atlas\nPrimary request: Paint Image 1, the exact 1536x2048 guide atlas, without changing its layout or geometry. Image 1 is the edit target and exact silhouette/placement authority. Image 2 is the approved detailed material and ornament reference. Image 3 is the original game color reference; its magenta is background only and must not appear.\nCanvas/layout: transparent 3:4 canvas, three columns by four rows of 512x512 cells. Preserve every object in exactly the same position, size, orientation, outline, and silhouette as Image 1. Never redraw, enlarge, move, simplify, or redesign geometry. Keep every existing hole, gap, and opening fully transparent. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\nRows 1-2 — PAINT: Apply unlit base color only to the five grey orthographic renders: FRONT, BACK, LEFT, RIGHT, TOP. Astral Conduit Staff: slender royal-blue shaft wound with silver spiral bands; head is an ornate silver ring with star points surrounding a faceted violet-blue crystal; small violet crystal at butt. Follow Image 2 for facets, engravings, scrollwork, inner orbital swirls, silver/gold ornament, and Image 3 for colors, scaled precisely onto each view. Paint only pixels belonging to the existing grey objects. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, external glow halo, sparkles, aura, ground, outlines, or text.\nRows 3-4 — MATERIAL MASK: On the repeated five silhouettes, replace grey with flat exact pure categorical colors only. #FF0000 for every metal part, including all silver and gold frame, rings, points, bands, spiral wraps, fittings, and ornament. #FFFF00 for every matte non-metal solid, including the royal-blue shaft/core where it is wood or other matte solid. #000000 for every gemstone/crystal, including the head crystal, butt crystal, and inset gems. Use #00FF00 only for leather/fur if any is actually present; use #0000FF only for cloth/hair if any is actually present. Every pixel inside each silhouette must be exactly one of #FF0000, #00FF00, #0000FF, #FFFF00, or #000000. No shading, texture, gradients, outlines, or antialiased color blends inside material masks. Nothing outside silhouettes.\nCritical invariants: Image 1 position, scale, silhouette, geometry, gaps, cell assignment, and transparency are immutable. Paint existing grey objects only. Transparent background. No text or watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "6acfea28ef0b25b933bafea8c441fc320f0077f7965d362c167f544bd085aa87"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "4774698fd3a8d4538cf76cd73f56453953ac859492b03c2bb7ad22d48e0413d2"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "c9bc6372ae6e46aeea3e632856353f6e0d9b357697738bbd626debac096b9959"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26228-20c1-7c91-96cd-08d14731160d/exec-cce776aa-5448-4792-9364-b9b5f5cdac6d.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "7169e860b5aa81c6eda510d1c1e31233fb1940ec81f75ab290544c28ce6b4fdb",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

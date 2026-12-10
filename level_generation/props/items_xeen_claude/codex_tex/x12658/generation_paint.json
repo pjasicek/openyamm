@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game 3D model paint atlas plus material-mask atlas\nPrimary request: Correct the generated atlas in Image 1 using Image 2 as the absolute alpha, geometry, silhouette, position, scale, and layout authority. Preserve the good painted helmet appearance and flat mask assignments, but remove every red, yellow, black, blue, green, gold, white, or other stray pixel outside the exact object silhouettes from the guide. The entire exterior, all guide-transparent gaps/openings, and the two empty cells must be genuinely transparent.\n\nInput images:\n1. generated atlas is the edit target.\n2. paint_mask_guide.png is the authoritative alpha/layout stencil. Do not change any silhouette, position, size, camera view, gap, or opening from this guide.\n3. design_reference.png remains the paint/material reference.\n4. icon_x8.png remains a supporting color reference; its magenta is background and must never appear.\n\nKeep the exact 3-column by 4-row atlas. Rows 1-2: five painted orthographic views and one empty transparent cell. Rows 3-4: the same five views as hard-edged flat material masks and one empty transparent cell.\n\nRows 1-2 paint: unlit ivory-and-gold metal, sapphire-blue crystal, dark eye slit, matching the design reference. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, halos, sparkles, aura, ground, outlines, text, or marks outside silhouettes.\n\nRows 3-4 mask: inside each exact guide silhouette use ONLY #FF0000 for metal and #000000 for sapphire crystal/gem/enamel regions, with #00FF00/#0000FF/#FFFF00 only if an actually visible corresponding material exists. No shading, texture, gradients, outlines, fuzzy color, or incidental speckles. Every guide silhouette pixel receives one pure category color. Every pixel outside silhouettes stays transparent.\n\nCritical correction: there must be absolutely no paint splatter, colored fringe, debris, residue, glow, or noise in transparent regions. Column 3 of row 2 and column 3 of row 4 must be fully transparent. Preserve the guide canvas and object placement exactly.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a261ee-19e6-7611-85a8-4b5558da99b8/exec-d7704b84-7f77-4004-b596-2eeca07e430d.png",
+      "sha256": "98596d7059df97f9ed825f9622053cd5a820f75fcaf30493e10954572052534f"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "e11669ae684d6d9b8ba00bb8e5c7babb5e5f8362266a077d79c274773877165f"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "8180c6b05d67af3f2432987cd809820c133507184cebec4e3b941765f5b2fda2"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "8b0c6334e74de23727dc7317b17d5e3513cdd1c1183ee87297761b7f54f352f3"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261ee-19e6-7611-85a8-4b5558da99b8/exec-ed05ee85-8df3-47ff-a971-05cdf3d2402a.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

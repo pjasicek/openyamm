@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-model paint and material-mask orthographic view atlas\nPrimary request: Correct Image 1 only. Image 2 is the authoritative immutable silhouette/layout/alpha guide. Retain the successful silver-platinum, gold, dark-green, and gold-leaf painted appearance in rows 1-2, using Images 3-4 as appearance references, but restore every object's exact position, scale, shape, openings, and outline to Image 2.\nMANDATORY ALPHA CLEANUP: Delete every red, yellow, blue, green, grey, black, or painted speck, fringe, halo, shadow, line, and artifact outside the five authoritative silhouettes in each half. Everything outside the Image 2 silhouettes must have alpha 0. Every eye slit, breathing slit, gap, opening, undercut, and negative space shown transparent in Image 2 must have alpha 0. The third cell in row 2 and third cell in row 4 must be entirely alpha 0.\nRows 1-2 PAINT: unlit base color only: silver-platinum metal, gold metal trim/rivets/leaf embroidery, dark emerald cloth. No scene lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, halo, aura, ground, outline, or text.\nRows 3-4 MATERIAL MASK: Replace the current masks completely with strict hard-edged categorical fills. Use ONLY these exact RGB values at full opacity inside silhouettes: pure #FF0000 for all metal including silver, gold trim, rivets, and gold embroidery; pure #0000FF for dark-green cloth panels and lining. Use #00FF00 only for genuinely visible leather/padding/fur, #000000 only for gemstone/crystal/glass/pearl/enamel/liquid through glass, and #FFFF00 only for matte wood/bone/horn/stone/parchment/paper/wax. There are no outlines, border strokes, internal contour lines, shading, gradients, highlights, textures, antialias color blends, dark-red edges, pale-red areas, or stray pixels in the mask. Each opaque mask pixel is exactly one allowed flat color. Gold details are red, never yellow. Openings remain transparent, not black.\nConstraints: One transparent PNG on a 3:4 canvas, same 3x4 atlas and five-view duplication as Image 2. Paint only within the guide silhouettes. Do not redraw, enlarge, move, crop, rotate, reshape, redesign, add, or remove geometry. No labels or text.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "1cdb9437def98549e270cb20a2009899e4cb351244d97ef51e90bb412ce2d886"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e41d46a8361a11e78fdc9182e635e29520b034c42bcdd02aacd9ab056afee219"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "23e765ed11b2aa300120c5450c6a264d90de19a46dfdea69ecd9f01eb6abd9fc"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261e8-af91-72c0-8c07-842f61a4128c/exec-02f16bd5-9f56-45bd-acb8-082249af00db.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-ready paint and material-mask orthographic texture atlas\nPrimary request: Edit Image #3 (paint_mask_guide.png) in place. Paint only the existing grey model silhouettes. Preserve the exact 1536x2048 3:4 atlas, the three-column by four-row 512x512 cell layout, and every object's exact position, size, orientation, outline, opening, and transparent gap. Never redraw, enlarge, move, rotate, crop, or redesign any silhouette.\n\nInput images:\n- Image #3 is the edit target and mandatory geometry/layout guide.\n- Image #1 is the approved HD material and ornament design reference.\n- Image #2 is the original icon color reference; its magenta is background and must not appear in the output.\n\nRows 1–2, PAINT: Apply unlit base color to the five existing views (FRONT, BACK, LEFT, RIGHT, TOP) of the exact two-handed Elite Bardiche. Crescent steel blade with teal enamel and gold wave engraving; gold-trimmed socket with gold top spike and teal gem; long teal haft wrapped criss-cross in gold, gold rings and teal gems; gold butt spike. Facets, engravings, scrollwork, fish and inner wave swirls follow Image #1 where visible and are scaled appropriately per orthographic view. Preserve each view's geometry from Image #3. Use flat readable albedo with material detail but absolutely no directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, aura, or external outline.\n\nRows 3–4, MATERIAL MASK: Fill the same five existing silhouettes, pixel-for-pixel, using only hard flat pure colors with no shading, texture, outlines, gradients, or blended interior colors:\n- #FF0000 red for every metal part, including steel and gold\n- #00FF00 green for leather or fur\n- #0000FF blue for cloth or hair\n- #FFFF00 yellow for matte non-metal solids, especially any wood\n- #000000 black for gemstone, crystal, glass, enamel, or liquid through glass\nEvery silhouette pixel must be exactly one listed color. Keep all gaps transparent.\n\nEmpty cells: column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\nBackdrop: genuinely transparent RGBA outside the existing silhouettes.\nConstraints: exact atlas registration is more important than decorative detail. Paint existing grey pixels only. Retain all transparent pixels and openings. No added pixels outside silhouettes. No magenta background. No text or watermark.\nAvoid: silhouette drift, altered proportions, invented geometry, antialias color blends inside material masks, lighting, shadows, highlights, reflections, halo, ground plane.",
+  "inputs": [
+    {
+      "file": "paint_mask_guide.png",
+      "sha256": "0d65b8dc2bd897555418e0d7e6b65079d54193818d7ff55f548834ce2d5071b5"
+    },
+    {
+      "file": "design_reference.png",
+      "sha256": "d0675eccc5ea378682d72202f1a8eb7bebef00ad0e12dc51e9d8999c3b2e5322"
+    },
+    {
+      "file": "icon_x8.png",
+      "sha256": "695330d9985a438bf5740d831b2107ce1e836eb059af3b8de0d8b12af86b6e91"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621b-84a1-7823-9212-d8cbeee9e377/exec-26978097-2836-47da-93aa-a17b349c0079.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12832/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

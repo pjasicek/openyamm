@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D model paint and material-mask orthographic view atlas\nPrimary request: Paint Image 1, the exact 1536x2048 transparent guide sheet, without altering its geometry or layout. Output ONE transparent PNG on the same 3:4 canvas. Image 1 is the edit target. Image 2 is the approved HD material/detail reference. Image 3 is the original icon color reference; its magenta is background and must not appear.\n\nSTRICT LAYOUT INVARIANT: Image 1 is a three-column by four-row grid of 512x512 cells. Rows 1-2 and rows 3-4 contain the same five orthographic renders of one exact Steel Flamberge model: FRONT, BACK, LEFT/RIGHT, TOP, then one empty cell. Keep every object in exactly the same pixel position, size, orientation, outline, and view as Image 1. Paint only pixels inside the existing grey silhouettes. Never redraw, enlarge, shrink, move, rotate, reinterpret, or redesign any silhouette. Preserve every existing opening and gap as fully transparent. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\n\nROWS 1-2 — PAINT: Apply unlit base color to the five existing guide objects. The object is a two-handed Steel Flamberge lying flat: long wavy flame-shaped polished steel blade, ornate steel crossguard with curled quillons, black leather grip with steel fittings, steel pommel. Follow Image 2 for facets, engravings, scrollwork, and inner swirls, scaled appropriately to each exact orthographic view. Follow Image 3 for material colors. Steel should read as neutral silver/grey base color with engraved darker recesses; grip is black leather; fittings are steel. Unlit albedo only: no directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, halo, sparkles, aura, or ground.\n\nROWS 3-4 — MATERIAL MASK: Fill the five repeated silhouettes with FLAT EXACT pure colors only. Use #FF0000 for every metal pixel (blade, guard, fittings, pommel). Use #00FF00 for every leather pixel (the grip). Use #0000FF only for cloth/hair if present; #FFFF00 only for matte non-metal solids if present; #000000 only for gemstone/crystal/glass/pearl/enamel/liquid through glass if present. For this sword, the visible materials are metal red and leather green. Every pixel inside every silhouette must be exactly one allowed mask color. No shading, texture, outlines, gradients, antialias-color blends, labels, or extra marks inside the material-mask views. Nothing outside the silhouettes.\n\nConstraints: genuine transparent background; same 3:4 atlas; exact guide silhouettes and placements; all spaces outside objects transparent; no text; no watermark; no magenta; no extra objects. Do not mix the painted and mask halves.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "c9453600c8ff77bd4aacfb129e749afc3c0e95eeeeb518713ea8104e19d60cdb"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "5c4094aa43438ebaaaa607233a410b11ffb3aa42908b5cbdbe3bd8269cb45834"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "e746e77cf372fd6fcc6b394517615839dda0966e871ed29888b355f6ab51c12a"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621d-81d1-7de0-b665-c816839cad36/exec-6ad889f5-8b99-4526-ba70-4d23a36a3a08.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

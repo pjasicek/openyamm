@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit. Asset type: game asset paint-and-material-mask orthographic atlas. Paint paint_mask_guide.png exactly in place on a genuinely transparent 3:4 canvas, preserving every silhouette, position, size, view, gap, opening, and empty cell. Rows 1-2: unlit albedo for Verdant Sovereign Boots, with emerald-green polished metal/gemstone leaf plates, gold polished-metal edging, soles, heels and vine engravings, and cream-ivory matte panels, following design_reference.png and icon_x8.png. No lighting, shadows, AO, highlights, reflections, glow, sparkles, outlines, text, ground, or redesign. Rows 3-4: exact repeated silhouettes as a flat material mask; #FF0000 for all emerald plates, gold and other metal, #FFFF00 for cream-ivory matte panels, #00FF00 only for clearly leather parts, #0000FF only for clearly cloth parts. Every mask pixel must be one exact class color, with nothing outside silhouettes. Keep both empty cells fully transparent. Output exactly 1536x2048 if possible, otherwise the tool's nearest exact 3:4 size.",
+  "corrective_prompt": "Correct only the transparency and exact guide-footprint failure in the first generated atlas. Retain its paint and red/yellow material segmentation, but clip every visible pixel to the authoritative silhouettes, gaps, openings, positions and empty cells in paint_mask_guide.png. Delete every colored, noisy, speckled or semitransparent pixel outside those silhouettes. Preserve the three-column by four-row 3:4 layout without moving, resizing, redrawing, cropping, rotating, duplicating or redesigning any boot. Keep rows 3-4 flat exact material colors, with emerald and gold red and ivory yellow. Output one genuinely transparent PNG, ideally 1536x2048, with no background, grid, labels, text, shadow, watermark or extras.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "cf18bab7adb36db5f53359113954b21a24c355032b01a5f220cbfde9fa4e1eef"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "6cf90e967bd1b226afe8de4bee26dcca32056b44fe04f5938301eaf6aa67a54d"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "7b762b0a57bd7c9d70318878daad0d36436d665da08abf1faf7165f218ff9aae"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261f9-9adc-72a3-ac2c-c90009e84f6c/exec-686f5018-891d-4c08-80d6-5245b903f08e.png",
+  "output": "paint_mask_raw_v3.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

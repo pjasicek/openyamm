@@ -156,6 +156,52 @@ ARMOUR = {
                  'ribbon'),
         'boots': ('Prismatic Boots', 'a pair of tall boots with lilac-white faceted quartz plates edged in gold, '
                   'gold buckles, a pointed quartz crest at each knee, dark soles')}),
+    # Sets 16-20 (DECISIONS U-22, 2026-12-10); titles as items.txt.
+    16: ('Sunforged', {
+        'armor': ('Sunforged Plate', 'a long-sleeved worn golden plate armour with layered pauldrons, a sun-rayed '
+                  'breastplate with a round boss, a brown cloth collar, a ragged sand-coloured sash with faded red '
+                  'and green stripes across the chest and a layered plate skirt over ragged cloth strips'),
+        'helm': ('Sunforged Helmet', 'a worn golden helmet with a tall crest fin, a T-shaped face guard with narrow '
+                 'eye slits, and a ragged sand-coloured cloth veil with faded red and green stripes hanging from '
+                 'its rim'),
+        'boots': ('Sunforged Boots', 'a pair of tall worn golden-plated boots over brown leather, brown leather '
+                  'straps with iron buckles, riveted toe plates, folded cuffs, dark heels')}),
+    17: ('Argent Vanguard', {
+        'armor': ('Argent Vanguard Plate', 'a polished silver platinum full plate with a fluted breastplate, '
+                  'layered pauldrons and articulated arms and gauntlets, gold trim, a dark green cloth skirt with '
+                  'gold leaf embroidery, a brown leather belt'),
+        'helm': ('Argent Vanguard Helmet', 'a polished silver platinum close helm with a pointed visor and '
+                 'breathing slits, gold trim and rivets, dark green panels with gold leaf embroidery, a wide '
+                 'gorget'),
+        'boots': ('Argent Vanguard Boots', 'a pair of tall polished silver platinum plated boots with gold trim, '
+                  'dark green cloth panels with gold leaf embroidery, small buckled straps, pointed toe plates, '
+                  'dark heels')}),
+    18: ('Crimson', {
+        'armor': ('Crimson Warplate', 'a long-sleeved plate armour of faceted ruby-red plates framed in dark '
+                  'bronze with golden knotwork, layered pauldrons and plated gauntlets, a bronze belt with a square '
+                  'buckle, a dark grey pleated skirt'),
+        'helm': ('Crimson Helmet', 'a closed great helm of faceted ruby-red plates framed in dark bronze, golden '
+                 'knotwork bands, a red ruby on the brow and the cheeks, a barred visor, a bronze aventail'),
+        'boots': ('Crimson Boots', 'a pair of tall boots of faceted ruby-red plates framed in dark bronze, golden '
+                  'knotwork on the shins, bronze toe caps, thick ridged dark soles')}),
+    19: ('Verdant Sovereign', {
+        'armor': ('Verdant Sovereign Plate', 'a long-sleeved armour of glittering emerald-green leaf-shaped plates '
+                  'edged in gold with golden vine engravings, pointed pauldrons, cream-ivory undercloth, a pointed '
+                  'cream skirt with gold leaf embroidery, green plated gauntlets'),
+        'helm': ('Verdant Sovereign Helmet', 'a closed helm of glittering emerald-green leaf-shaped plates edged in '
+                 'gold over a cream-ivory crown, golden vine engravings, a pointed eye slit, a pointed gorget'),
+        'boots': ('Verdant Sovereign Boots', 'a pair of tall boots of glittering emerald-green leaf-shaped plates '
+                  'edged in gold over cream-ivory, golden vine engravings, gold soles and heels')}),
+    20: ('Celestial Aegis', {
+        'armor': ('Celestial Aegis Plate', 'an ornate armour of faceted glowing sapphire-blue crystal plates framed '
+                  'in ivory and gold with gold star emblems, spiked pauldrons, a sapphire star on the breastplate, a '
+                  'pointed layered skirt of ivory and sapphire plates'),
+        'helm': ('Celestial Aegis Helmet', 'an ornate closed helm of ivory and gold plates with faceted glowing '
+                 'sapphire-blue crystal plates, swept horn-like golden crests, a gold star on the brow, a dark eye '
+                 'slit, a layered gorget with a sapphire point'),
+        'boots': ('Celestial Aegis Boots', 'a pair of tall boots of faceted glowing sapphire-blue crystal framed in '
+                  'ivory and gold, sapphire diamond gems at the knee and ankle, gold star emblems, gold soles and '
+                  'heels')}),
 }
 # The second delivery's accessories (armour_art.yml `accessories`, DECISIONS U-21, D-247 Q8): kind -> (family,
 # route, builder). Shields, belts and amulets are the icon relief, gauntlets and cloaks Meshy Smart Topology, rings,
@@ -166,12 +212,23 @@ ACCESSORY_KINDS = {
     'belt': ('belt', 'relief', 'relief'), 'amulet': ('amulet', 'relief', 'relief'),
     'ring': ('ring', 'blender', 'ring_xeen'), 'wakazashi': ('sword', 'blender', 'auto_weapon'),
     'nunchakas': ('nunchakas', 'blender', 'nunchakas'),
+    # The third delivery (U-22, D-249 Q8): weapons and the Xeen Slayer Sword's own picture on auto_weapon.
+    'bardiche': ('axe2h', 'blender', 'auto_weapon'), 'flamberge': ('sword2h', 'blender', 'auto_weapon'),
+    'glaive': ('spear', 'blender', 'auto_weapon'), 'naginata': ('spear', 'blender', 'auto_weapon'),
+    'katana': ('sword', 'blender', 'auto_weapon'), 'staff': ('staff', 'blender', 'auto_weapon'),
+    'slayer_sword': ('sword2h', 'blender', 'auto_weapon'),
 }
+# Single items on another Blender builder than their kind's (D-249 Q8): the Three-Section Staff is three rods in a line
+# on the nunchakas builder.
+ACCESSORY_BUILDERS = {12881: 'nunchakas'}
 # Moved to Meshy (the user's 2026-12-08 ruling: quality first, no credit cap): the three artifact rings, whose
 # settings are sculpted (Aether's orbital cage and star, Panacea's flowers and leaves, Marrow's bone claws), which a
 # band-and-setting builder cannot carry; and the five belts, painted as an oblique view of a closed loop with pouches
 # and charms, which the relief flattened into a picture of a belt lying on the ground.
-MESHY_ACCESSORIES = {12811, 12812, 12813, 12740, 12741, 12742, 12743, 12801}
+MESHY_ACCESSORIES = {12811, 12812, 12813, 12740, 12741, 12742, 12743, 12801,
+                     # D-249 Q8: the sculpted heads (Tidebreaker's wave and sea dragon, Silverbough's leaves and vine,
+                     # Amberbark's branch cage, Astral Conduit's star ring, Cataclysm's horns) as whole Meshy models.
+                     12818, 12819, 12882, 12883, 12823}
 # What each accessory's original shows (the paint brief's object and materials); titles come from items.txt.
 ACCESSORIES = {
     12700: 'a single brown leather glove, padded knuckles, stitched seams, a buckled strap at the wrist, a flared '
@@ -252,6 +309,87 @@ ACCESSORIES = {
            'joined by a short gold chain',
     12808: 'nunchakus lying flat: two ivory-white sticks with gold caps and bands and small blue gems, joined by a '
            'short gold chain',
+    # The third delivery (U-22, D-249): weapons, artifacts and relics, the Xeen Slayer Sword's own picture.
+    12830: 'a two-handed axe lying flat: a large crescent iron blade with a worn edge on a square iron socket with a '
+           'top spike and a small back spike, a long round wooden haft with dark leather grip wraps and iron rings, an '
+           'iron butt spike',
+    12831: 'a two-handed axe lying flat: a crescent polished steel blade engraved with scrollwork on a steel socket '
+           'with a top spike and a back spike, a long dark red-brown wooden haft with steel rings and a leather grip, a '
+           'steel butt spike',
+    12832: 'a two-handed axe lying flat: a crescent steel blade with teal enamel and gold wave engraving, a '
+           'gold-trimmed socket with a gold top spike and a teal gem, a long teal haft wrapped criss-cross in gold '
+           'with gold rings and teal gems, a gold butt spike',
+    12833: 'a two-handed axe lying flat: a crescent steel blade with royal blue enamel and gold fleurs-de-lis, a gold '
+           'lion-head socket with a gold top spike, a long royal blue haft with gold spiral bands, gold rings and a '
+           'gold butt',
+    12840: 'a two-handed sword lying flat: a long wavy flame-shaped steel blade, a simple steel cross guard with '
+           'curled ends, a brown leather grip, a round steel pommel',
+    12841: 'a two-handed sword lying flat: a long wavy flame-shaped polished steel blade, an ornate steel cross guard '
+           'with curled quillons, a black leather grip with steel fittings, a steel pommel',
+    12842: 'a two-handed sword lying flat: a long wavy flame-shaped steel blade with a red-brown etched centre line, '
+           'an ornate steel cross guard with curled quillons and a red gem, a dark red leather grip, a steel pommel',
+    12850: 'a polearm lying flat: a curved single-edged steel blade with a back hook on a long round brown wooden '
+           'shaft with iron rings and a dark grip wrap, an iron butt spike',
+    12851: 'a polearm lying flat: a curved polished steel blade with a back hook, a long dark red shaft with steel '
+           'rings, a steel butt spike',
+    12852: 'a polearm lying flat: a curved steel blade with teal enamel and gold fittings, a long teal shaft wound '
+           'with gold and gold rings, a gold butt spike',
+    12853: 'a polearm lying flat: a curved steel blade with blue enamel and gold, a gold collar, a long royal blue '
+           'shaft wound with gold bands, a gold butt spike',
+    12860: 'a long slightly curved Japanese sword lying flat: a polished steel blade, a small dark iron guard, a long '
+           'brown cord-wrapped grip with a diamond pattern',
+    12861: 'a long slightly curved Japanese sword lying flat: a polished steel blade with a wavy temper line, an '
+           'octagonal dark steel guard, a black cord-wrapped grip with a white diamond pattern',
+    12862: 'a long slightly curved Japanese sword lying flat: a polished steel blade with a wavy temper line, an '
+           'ornate gold tiger-head guard, a red cord-wrapped grip with gold fittings and a red tassel',
+    12863: 'a long slightly curved Japanese sword lying flat: a steel blade with an engraved gold pattern, an ornate '
+           'gold dragon guard, a dark green cord-wrapped grip with gold fittings and a green tassel',
+    12864: 'a long slightly curved Japanese sword lying flat: a steel blade with an engraved gold pattern, a gold '
+           'flower-shaped guard, a cream-white cord-wrapped grip with a black diamond pattern, gold fittings and a '
+           'cream tassel',
+    12870: 'a polearm lying flat: a curved single-edged steel blade on a long thin brown wooden shaft with a dark '
+           'grip wrap and iron fittings, an iron butt cap',
+    12871: 'a polearm lying flat: a curved steel blade with engraved scrollwork, a steel collar, a long dark brown '
+           'shaft wrapped criss-cross with leather, steel rings, a steel butt spike',
+    12872: 'a polearm lying flat: a curved steel blade with teal enamel and gold edging, a gold collar with teal '
+           'tassels, a long teal shaft with a gold criss-cross wrap and gold rings, a gold butt spike',
+    12873: 'a polearm lying flat: a curved steel blade with royal blue enamel and gold fleurs-de-lis, a gold collar '
+           'with blue tassels, a long royal blue shaft with a gold criss-cross wrap, a gold butt spike',
+    12880: 'a long straight wooden walking staff lying flat: light brown wood, a darker leather grip wrap in the '
+           'middle, iron end caps',
+    12881: 'a three-section staff lying flat: three equal straight rods in a line joined end to end by short steel '
+           'chains, red lacquered wood painted with gold dragons, gold bands at each rod end, black wrapped grips at '
+           'the two outer ends',
+    12882: 'a staff lying flat: a twisted golden-brown bark shaft wound with vines, its head a cage of twisted '
+           'branches and orange-gold autumn leaves holding a glowing orange amber orb, a gold butt cap',
+    12883: 'a slender staff lying flat: a royal blue shaft wound with silver spiral bands, its head a silver ring '
+           'with star points round a glowing violet-blue crystal, a small violet crystal at the butt',
+    12814: 'a huge two-handed axe lying flat: a massive crimson axe head glowing with orange cracks like embers and '
+           'gold knotwork, a big glowing red-orange gem in a gold setting at its centre, a back spike, a dark red '
+           'haft with gold criss-cross bands, a gold butt spike',
+    12815: 'a two-handed axe lying flat: a crescent pale steel blade veined with glowing green, a green dragon head '
+           'sculpted at the socket, a dark green haft with gold bands and green gems, a gold butt spike',
+    12816: 'a two-handed sword lying flat: a long wavy flame-shaped steel blade with a gold centre line, an ornate '
+           'gold cross guard with curled quillons and a blue gem, a dark blue grip, a gold pommel with a blue gem',
+    12817: 'a two-handed sword lying flat: a long wavy flame-shaped blade glowing red and orange like fire, an ornate '
+           'red-gold cross guard, a red grip, a red-gold pommel',
+    12818: 'a polearm lying flat: a curved translucent turquoise crystal blade shaped like a breaking wave, a gold sea '
+           'dragon coiling round the collar, a long turquoise shaft with a gold criss-cross wrap and gold rings, a gold '
+           'butt with a turquoise gem',
+    12819: 'a polearm lying flat: a curved silver blade with ornate engraving, green leaves sprouting round the collar '
+           'with a violet gem, a long silver-white shaft wound with a green vine and leaves, a silver butt spike with '
+           'a violet gem',
+    12820: 'a long slightly curved Japanese sword lying flat: a gold-etched steel blade, a gold crane-shaped guard, a '
+           'dark blue cord-wrapped grip with gold fittings and blue tassels, a round gold pommel',
+    12821: 'a polearm lying flat: a curved gold-edged steel blade like a scorpion sting, a gold claw-shaped collar with '
+           'a red gem and a red tassel, a long gold shaft with a criss-cross wrap, a gold butt spike',
+    12822: 'a polearm lying flat: a short curved white-silver blade engraved with clouds, a slim white and gold shaft '
+           'with black bands, small white tassels',
+    12823: 'a staff lying flat: a dark red-brown shaft with gold bands, its head two curved gold horns cradling a '
+           'crimson crystal, a red gem at the butt',
+    12500: 'a long two-handed sword lying flat: a translucent pale blue crystal blade with glowing blue-white veins '
+           'and a gold fuller, an ornate gold cross guard with blue gems and a crescent moon, a dark blue grip wound '
+           'with gold, a gold pommel with a blue gem',
 }
 WEAPON_FAMILIES = {'sword', 'sword2h', 'dagger', 'axe', 'axe2h', 'mace', 'hammer', 'flail', 'spear', 'halberd',
                    'staff', 'bow'}
@@ -339,6 +477,7 @@ def accessory_designs():
         family, route, builder = ACCESSORY_KINDS[accessory['kind']]
         if item in MESHY_ACCESSORIES:
             route, builder = 'meshy', ''
+        builder = ACCESSORY_BUILDERS.get(item, builder)
         if item not in ACCESSORIES:
             raise SystemExit(f'accessory {item}: no description in classify.py ACCESSORIES')
         icon = f'{ARMOUR_ICONS}/xeen_item_{item}.png'
@@ -362,8 +501,11 @@ def main():
     manifest = yaml.safe_load((ICON_PROJECT / 'manifest.yml').read_text())
     rows = [['design', 'icon', 'family', 'name', 'items', 'route', 'builder']]
     classification = {}
+    contributed = {**armour_designs(), **accessory_designs()}
     for target in manifest['targets']:
         design = 'x' + target['file'].removeprefix('xeen_item_')
+        if design in contributed:
+            continue   # the contributor's own picture replaced the icon project's (12500, D-249 Q5)
         items = target.get('ids') or [target['id']]
         route = 'dropped' if design in DROPPED else 'reuse' if design in REUSE else \
             'meshy' if design in MESHY else 'blender'
@@ -379,7 +521,7 @@ def main():
             'description': f"{target['name']}: {' '.join(target['draw'].split())}"}
         rows.append([design, target['file'], classification[design]['family'], target['name'],
                      ' '.join(str(item) for item in items), route, builder])
-    for design, entry in {**armour_designs(), **accessory_designs()}.items():
+    for design, entry in contributed.items():
         classification[design] = entry
         rows.append([design, entry['icon'], entry['family'], entry['name'], str(entry['items'][0]), entry['route'],
                      entry['builder']])

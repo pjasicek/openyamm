@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game asset paint + material-mask orthographic atlas\nPrimary request: Paint Image 1 exactly as specified. Preserve its 1536x2048 3:4 atlas layout, all five orthographic object silhouettes, and every object's exact position, size, orientation, outline, opening, and gap. Never redraw, enlarge, move, rotate, crop, or redesign any object.\nInput images: Image 1 is the exact edit target and geometry/layout authority (paint_mask_guide.png). Image 2 is the approved HD material/detail reference (design_reference.png). Image 3 is the original game color reference; its magenta is background only (icon_x8.png).\nRows 1-2, PAINT: Replace grey only inside the five upper silhouettes with unlit base color for the same glaive: curved single-edged worn steel blade with back hook; long round warm brown wooden shaft; iron socket, collars/rings and butt spike; dark brown leather grip wraps with bronze-brown crossed bindings. Follow Image 2's material separation, facets and detail and Image 3's colors, adapted exactly to each existing orthographic view. No illumination baked into the color: no cast shadows, ambient occlusion, hot highlights, reflections, glow, aura, or outline.\nRows 3-4, MATERIAL MASK: Fill the same five lower silhouettes with flat exact colors only. Every metal pixel is pure #FF0000. Every leather/grip-wrap pixel is pure #00FF00. Every wooden-shaft pixel is pure #FFFF00. Use pure #0000FF only if cloth/hair exists, and pure #000000 only if gemstone/glass/enamel/liquid exists; this glaive has neither. No shading, texture, gradients, outlines, antialiased color blends, or stray pixels inside. Every silhouette pixel gets exactly one allowed color.\nScene/backdrop: genuinely transparent outside the silhouettes and through all original gaps/openings.\nComposition/framing: identical pixel registration to Image 1; three columns by four rows of 512x512 cells. Rows 1-2 and rows 3-4 retain their repeated FRONT, BACK, LEFT/RIGHT, TOP views. Column 3 of row 2 and row 4 remains empty and transparent.\nConstraints: edit Image 1 only inside its grey silhouettes; preserve exact alpha silhouette and atlas registration; output one 3:4 transparent PNG; no ground, text, watermark, shadows, or pixels outside the source silhouettes.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "51213225a7f6d20605e32051db946ad296e0da47c75285da1d6d120a03805be7"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "3baea26256e61aa33b07044ed218b728561ce29fb448411ea3adb43833e42479"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "6ef7e4144cb2a4ac0fe22499a36089ec4733c8e52923a07b4a9bd054c1de3787"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621e-7173-7333-9426-11433900181c/exec-f2a0057a-7296-4bbc-9ac5-741960f35cc7.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

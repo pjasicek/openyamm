@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game texture paint + material-mask atlas\nPrimary request: Correct the prior generated atlas using paint_mask_guide.png as an ABSOLUTE pixel-position, silhouette, geometry, and transparency authority. The prior generated atlas is the edit target for appearance only. Clip/replace its content so that the alpha/occupancy of every object matches the grey guide exactly: no pixels whatsoever outside the guide silhouettes; every guide silhouette pixel filled; preserve every guide opening and gap as transparent. Keep the guide's exact 3-column by 4-row layout, object positions, size, contours, and empty cells. Do not redraw, reshape, move, enlarge, crop, or redesign the model.\n\nInput roles:\n- prior generated PNG: EDIT TARGET whose top-half painting may be retained after exact clipping; its existing colored speckles and all off-silhouette pixels MUST be erased.\n- paint_mask_guide.png: HARD MASK and exact layout source; authoritative over everything.\n- design_reference.png: detail/material reference only.\n- icon_x8.png: color reference only; magenta must never appear.\n\nRows 1-2 PAINT: detailed clean unlit diffuse/base color only: polished silver/platinum plates, thin gold trim and ornaments, dark green cloth panels with gold leaf embroidery, small brown leather straps, gold/metal buckles, pointed toe plates, dark leather heels. Preserve the existing grey model shapes exactly. No lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow, ground, outlines, text, or watermark.\n\nRows 3-4 MATERIAL MASK: rebuild these from the guide silhouettes using ONLY perfectly flat exact colors:\n#FF0000 metal, including silver/gold plates, trim, buckles, rivets;\n#00FF00 leather, including straps/padding/dark leather heel and sole;\n#0000FF cloth, including green panels and lining;\n#FFFF00 matte non-metal solid only if present.\nNo shading, texture, dark contour lines, outlines, gradients, antialias-colored edge fringes, stray dots, noise, or any other RGB values. Each occupied guide pixel is one of those four colors, and every pixel outside is transparent.\n\nThe two empty cells (column 3 row 2 and column 3 row 4) remain completely transparent. Output a genuine transparent-background 3:4 PNG.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "e3ce1b629683ff75ee2b7081a955a7d6fef1482cb2c2aaf7ec9128d2f8f59403"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "374bd4db614f38251f2f71eaa494694ec397e835bfccfdced34c0ca3c9373375"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "9cf914c816721674674ba9f0b69ea5b5378fca03bb6bcc158a30bd51fa4cd76c"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a261e8-af8f-7f32-9394-fc6d7743e6f1/exec-5d54e731-d3f8-4dd5-ac05-137a6bf80a5a.png",
+      "sha256": "f42e8201d19de9b0c268cd4757b926183cdc6efbdcda905bcc84791545551842"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261e8-af8f-7f32-9394-fc6d7743e6f1/exec-67831fe6-e025-415f-99fa-2aaa4ef2d637.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

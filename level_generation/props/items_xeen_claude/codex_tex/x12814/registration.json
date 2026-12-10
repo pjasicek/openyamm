@@ -1,0 +1,53 @@
+{
+  "min_iou": 0.95,
+  "max_displacement_p95": 0.04,
+  "passed": true,
+  "failures": [],
+  "views": {
+    "front": {
+      "skipped": "sliver"
+    },
+    "back": {
+      "skipped": "sliver"
+    },
+    "left": {
+      "skipped": "sliver"
+    },
+    "right": {
+      "skipped": "sliver"
+    },
+    "paint_top": {
+      "bbox_ratio": [
+        1.0474,
+        1.0075
+      ],
+      "iou_affine": 0.9144,
+      "iou_warped": 0.9829,
+      "displacement_p95": 0.0117,
+      "displacement_max": 0.0169,
+      "raw": "paint_mask_raw_v1.png",
+      "passed": true,
+      "raw_sha256": "14068e36ff7e98adbf3745adb80f02530e33241bc7804e59ecdae8efb35ead69",
+      "candidates": [
+        "paint_mask_raw_v1.png: iou 0.9829"
+      ]
+    },
+    "mask_top": {
+      "bbox_ratio": [
+        1.0391,
+        1.0075
+      ],
+      "iou_affine": 0.9333,
+      "iou_warped": 0.9831,
+      "displacement_p95": 0.0086,
+      "displacement_max": 0.0135,
+      "raw": "paint_mask_raw_v1.png",
+      "passed": true,
+      "reclassified_pixels": 0,
+      "raw_sha256": "14068e36ff7e98adbf3745adb80f02530e33241bc7804e59ecdae8efb35ead69",
+      "candidates": [
+        "paint_mask_raw_v1.png: iou 0.9831"
+      ]
+    }
+  }
+}

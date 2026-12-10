@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D game-model paint atlas and material-mask atlas\nPrimary request: Paint the supplied paint_mask_guide.png without changing its geometry or layout. Produce one transparent 3:4 PNG atlas. The canvas is a strict 3 columns by 4 rows grid of 512-square cells. Rows 1-2 are PAINT. Rows 3-4 are MATERIAL MASK. Each half repeats the exact same five orthographic sword renders in these cells: row 1 FRONT, BACK, LEFT/RIGHT; row 2 RIGHT/LEFT, TOP, empty. Preserve each supplied grey object's exact pixel position, size, orientation, outer silhouette, holes, openings, and transparent gaps. Paint only pixels belonging to the grey objects. Do not redraw, enlarge, move, rotate, crop, or redesign anything.\n\nInput images:\n1. paint_mask_guide.png is the strict edit target and immutable layout/silhouette authority.\n2. design_reference.png is the approved material, ornament, and detail reference only.\n3. icon_x8.png is the original palette reference only; its magenta is background and must not appear.\n\nPAINT rows 1-2: unlit base color for Axiom, a two-handed sword lying flat. Long wavy flame-shaped steel blade, gold center line and scaled gold inner scrollwork, ornate gold cross guard with curled quillons, blue gemstone, dark blue grip with gold wrap, gold pommel with blue gemstone. Follow the design reference for facets, engravings, scrollwork, and inner swirls, adapted consistently to each orthographic view. Use clean game-asset albedo/base color only.\n\nMATERIAL MASK rows 3-4: preserve the corresponding five exact guide silhouettes, but fill every pixel inside each silhouette with only hard-edged flat pure category colors. Use #FF0000 for every metal part, including all steel and gold. Use #000000 for every gemstone, crystal, glass, pearl, enamel, or liquid seen through glass. This sword has no visible leather, cloth, wood, bone, horn, stone, paper, wax, or other materials, so do not invent green, blue, or yellow regions. No shading, texture, outlines, gradients, highlights, antialiased color blends, or intermediate colors inside the masks. Every silhouette pixel must be exactly red or black. Nothing outside silhouettes.\n\nScene/backdrop: genuinely transparent RGBA canvas.\nStyle/medium: precise orthographic hand-painted fantasy game texture atlas; upper half unlit albedo; lower half categorical flat mask.\nConstraints: exact guide layout and exact guide silhouettes are mandatory; retain every transparent opening; column 3 of row 2 and column 3 of row 4 remain completely empty and transparent; no content outside original silhouettes; no lighting; no cast shadows; no ambient occlusion; no hot highlights; no reflections; no glow, halo, sparkles, aura, ground, labels, grid, outlines, or text. Do not use black as a background—the background must have alpha transparency.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "f4b3ee9b15cee36cb78695134fdc136ce75d613e05885b8acc3e18cceb0bcca7"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "ef45bfd466814919c873b4feb099f330979e0a396e64b70d662167c96b2a9612"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "92d70975f2ca5d84f474b1af7624f710c0b52a58a9e4856f773b1a0b4793f1fa"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26229-dfa3-78d1-9143-b811ba684023/exec-2b6b72e2-2e0a-4ca3-bbef-3c6a0cd8d963.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass for a game paint/material-mask orthographic atlas\nInput images: Image 1 is the sole authoritative locked 1536x2048 (3:4) geometry, canvas, layout, silhouette, openings, and alpha guide. Image 2 is the rejected first paint attempt and may be used only as paint inspiration. Images 3-4 are design/detail/color references.\nPrimary request: Produce a corrected version by painting ONLY pixels inside Image 1's ten grey silhouettes. Restore Image 1's exact 3:4 canvas, 3-column by 4-row arrangement, object positions, sizes, outlines, openings and fully transparent background. Absolutely no colored, opaque, or semi-transparent pixels may exist outside Image 1's original silhouettes. Do not follow Image 2's altered canvas, shifted geometry, halos, speckles, or leakage.\nRows 1-2 PAINT: unlit sapphire-blue faceted crystal boots with ivory-and-gold metal framing, sapphire diamond gems, gold star emblems, soles and heels, using Images 3-4. No lighting effects or exterior glow.\nRows 3-4 MATERIAL MASK: identical silhouettes from Image 1, every silhouette pixel filled with one flat exact color: #FF0000 for every ivory/gold/other metal component; #FFFF00 for sapphire crystal, gems, and other matte non-metal solid. #00FF00 only if actual leather/fur exists; #0000FF only if actual cloth/hair exists. No gradients, shading, texture, outlines, blended internal colors, or holes beyond Image 1's transparent openings.\nLocked invariants: Image 1 controls every pixel of alpha placement; exact 3:4 portrait canvas; column 3 of rows 2 and 4 fully empty/transparent; preserve all other empty areas as transparent. Never redraw, move, enlarge, reshape, crop, or redesign. No shadows, ambient occlusion, highlights, reflections, glow, sparkles, aura, ground, text, watermark, or stray pixels.",
+  "inputs": [
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12659/paint_mask_guide.png",
+      "sha256": "846685dfb105ec0bc202dd58cd50f9b11c07b82ec146b4775d54c808ffb5d033"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a261ee-2963-7983-9370-9c92c69aab4a/exec-9a56da74-89aa-4f28-a313-4192c56d3e49.png",
+      "sha256": "0842c032d2429fbe63766048b2172bfbd128e16083e7093b2fdf79d7b77b2f94",
+      "role": "rejected first pass used only as corrective paint reference"
+    },
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12659/design_reference.png",
+      "sha256": "9a08bc9bcfe5d1f6228533680d1251daaf1f697bc3f4db021b66675dfbc7cdeb"
+    },
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12659/icon_x8.png",
+      "sha256": "5abf550278498fcde552ae2d4fa78565690024b81601e8e713c4a7bd4791cc9e"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261ee-2963-7983-9370-9c92c69aab4a/exec-f7f7f6b7-7a32-4cab-89df-15a213ac8099.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12659/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

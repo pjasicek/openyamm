@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game 3D model paint-view and material-mask orthographic atlas\nInput images: Image 1 is design_reference.png, the approved HD material/detail reference. Image 2 is icon_x8.png, the original game color reference; its magenta is background only. Image 3 is paint_mask_guide.png, the exact edit target and mandatory layout/silhouette template.\n\nPrimary request: Paint ONLY the grey sword pixels in Image 3 while preserving its transparent 1536x2048 3:4 atlas, exact 3-column by 4-row grid, exact object positions, exact sizes, exact orientations, exact outlines, every gap/opening, and empty cells. Do not redraw, enlarge, move, rotate, reshape, crop, or redesign any object. Output one transparent PNG with the same atlas layout.\n\nRows 1-2 — PAINT: replace the grey objects with unlit base color for the Warrior's Katana shown in Images 1 and 2. It is a long slightly curved Japanese sword lying flat: polished steel blade with a wavy temper line; ornate gold tiger-head guard with design-reference facets, engravings, scrollwork, and inner swirls; red cord-wrapped grip with gold fittings; red tassel. Scale detail appropriately to each orthographic view. Base-color texture only: no lighting, no cast shadows, no ambient occlusion, no hot highlights, no reflections, no glow, no aura, no outside pixels, no ground, no outline, no text.\n\nRows 3-4 — MATERIAL MASK: fill the same five sword silhouettes using only hard-edged FLAT exact pure colors, with no shading, texture, outlines, gradients, or antialiased color blends inside. Every silhouette pixel must receive exactly one material color and nothing may appear outside:\n- #FF0000 pure red for every metal part, including steel blade and all gold fittings/guard.\n- #0000FF pure blue for every cloth part, including red grip cord, tassel, cords, and ribbons.\n- #FFFF00 pure yellow only for any visible matte non-metal solid such as wood.\n- #00FF00 pure green only for leather or fur, if visibly present.\n- #000000 pure black only for gemstone, crystal, glass, pearl, enamel, or liquid through glass, if visibly present.\nPreserve all holes as transparent.\n\nCritical atlas constraints: Rows 1-2 contain the same five views as Image 3: FRONT, BACK, LEFT/RIGHT, TOP, then empty. Rows 3-4 repeat those exact five views as masks, then empty. Column 3 of row 2 and column 3 of row 4 must remain completely empty and transparent. The full canvas outside the existing guide silhouettes must be genuinely transparent. No labels, grid lines, watermark, extra objects, or background.",
+  "inputs": [
+    {
+      "path": "design_reference.png",
+      "sha256": "9d50ab9340ae0f62a5b9038f9ceacc8d38a54199861de5ca60c024b29155d4e0"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "2c6b9bc7a0982daebc5717e2cfd852468864d91a247e770156d5756250fe1b92"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "4d7d9563a04d90231347babefe1ee0beb16b2a90e3c7df4319ebd1dea14a8287"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26222-843a-7640-a2a4-bc07474b8db2/exec-3c02b4d2-cc99-448c-85d6-f7b0b8c07e42.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

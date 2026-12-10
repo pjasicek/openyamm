@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: transparent 3:4 game paint/material-mask atlas.\nImage roles: Image 1 is the generated atlas to correct. Image 2 paint_mask_guide.png is the absolute spatial and silhouette source of truth. Image 3 design_reference.png supplies staff detail/material appearance. Image 4 icon_x8.png supplies color reference; magenta is background only.\n\nCorrect Image 1 so every painted and mask object occupies EXACTLY the corresponding grey silhouette in Image 2, pixel-for-pixel in position, length, width, outline, and orientation. The current lower material masks incorrectly bulge/spill around the middle grip: remove every such spill and constrain all content strictly inside the guide silhouettes. Do not enlarge, move, redraw, or reshape any object. Do not add pixels outside the guide.\n\nKeep rows 1–2 as unlit base color: light-brown wood with natural grain/knots, dark brown leather criss-cross middle grip, weathered iron bands/rivets/end caps, matching Images 3–4. No lighting, shadows, AO, highlights, reflections, glow, outlines, or halo.\n\nKeep rows 3–4 as perfectly flat material IDs: iron only pure #FF0000 red; leather only pure #00FF00 green; wood only pure #FFFF00 yellow. No other colors, shading, texture, gradients, outlines, or blended color fringes inside. Every pixel belonging to a guide silhouette gets exactly one of those colors.\n\nEverything outside Image 2's silhouettes must be genuinely transparent. Preserve all gaps/openings as transparent. Keep column 3 row 2 and column 3 row 4 fully empty and transparent. No text, borders, ground, shadows, or extra objects. Output one transparent PNG at exactly 1536x2048 if supported, otherwise nearest 3:4 size.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "48b4aca173a4fae44efb32c01ef0b6917bbf912cfea2e6212c94d477cb4684dd"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "8b90497bcfa8e11a6f2e0e80bf8c234b6302e8193c3a790a3f66d4660b54e50d"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "6c8c50971c1c96b9a69498190d7a9fe09f5def154b5e89874de2d1eacd74a638"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26226-f887-7b73-acda-0d8978c187f7/exec-a4b2f834-885d-4f16-ba97-8ae716bfe427.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12880/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

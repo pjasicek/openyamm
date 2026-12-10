@@ -1,0 +1,26 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-production paint and material-mask orthographic atlas\n\nEdit the attached paint_mask_guide.png in place. It is the immutable geometry and layout target: a transparent 1536x2048, 3-column by 4-row atlas of 512x512 cells. Rows 1-2 and rows 3-4 contain the same five orthographic grey renders of the exact Cataclysm staff model: FRONT, BACK, LEFT/RIGHT, TOP, then one empty cell. Preserve every object at exactly the guide's pixel position, scale, pose, silhouette, outline, gaps, openings, and view. Do not redraw, reshape, enlarge, move, rotate, crop, or redesign anything. Keep column 3 of row 2 and column 3 of row 4 fully empty and transparent. Keep all pixels outside the five silhouettes fully transparent.\n\nInput roles:\n- paint_mask_guide.png: immutable edit target and exact silhouette/layout/alpha guide.\n- design_reference.png: approved HD appearance, ornament, facets, engravings, scrollwork, crystal and material reference.\n- icon_x8.png: original-game color reference; its magenta is background and must not appear in output.\n\nROWS 1-2 — PAINT: replace only the grey pixels inside all five silhouettes with the unlit base color of Cataclysm, consistently across orthographic views. The staff lies flat. Use a dark red-brown nearly black shaft with subtle red fissure/vein accents; aged antique-gold spiral bands, collars, trim, engravings and head framework; dark steel inset head surfaces; a faceted deep crimson central head crystal with restrained magenta-red inner color; a smaller deep-red gem and crimson crystal point at the butt. Follow the design reference's facets, engravings, scrollwork and inner swirls, adapted exactly to the existing model geometry in each view. Base-color texture only: no directional lighting, no cast shadows, no ambient occlusion, no hot highlights, no reflections, no bloom, no glow, no aura, no sparkles, no ground, no added outline, no text.\n\nROWS 3-4 — MATERIAL MASK: on the duplicated five guide silhouettes, use ONLY hard flat exact colors with no shading, texture, detail, outlines, gradients, or blended/antialiased colors inside. Every silhouette pixel must receive exactly one category color. Fill every metal component—gold bands, gold/metal head framework, collars, trim, steel inset parts—pure red #FF0000. Fill the shaft's matte wood/body pure yellow #FFFF00. Fill every gemstone and crystal, including central crimson crystal, smaller red gems, and butt crystal point, pure black #000000. If any leather or fur is visibly modeled use pure green #00FF00; if any cloth/cord/ribbon is visibly modeled use pure blue #0000FF. Do not invent leather or cloth. Preserve every opening as transparent. Nothing outside silhouettes.\n\nOutput one PNG on a transparent background, 3:4 canvas, same atlas layout. This is a precision paint-over, not a new illustration. Absolute invariants: guide silhouettes/layout/alpha unchanged; five painted views in rows 1-2; same five flat masks in rows 3-4; both empty cells transparent; no magenta background; no extra objects; no text or watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "45466c59218dd5bd673fa92435e7c9eadadcd0e91b59a1164816881817fcb105"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "469fe3352382414a815f58c35a04b3a8cc6cf3fd9b31fbf8d202ee3f9df3c80b"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "09bbcff1ec1d4ea0f470284d2bbe0348cd91ce6cecf695a4c713967767919543"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2622f-2234-7861-8daa-e3533e56ab2d/exec-cd971737-164b-4618-b4b4-749304a49ff5.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "f993fc11b0e068511ae3010fe7c485b980c1b259489fc9e2b71ba08b288e56ab",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  },
+  "transparent_background": true,
+  "tool": "built-in image_gen"
+}

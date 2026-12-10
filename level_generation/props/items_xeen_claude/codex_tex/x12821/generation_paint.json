@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D game-model multi-view paint and material-mask atlas\nPrimary request: Paint Image 1 in place, preserving its exact 1536x2048 three-column by four-row atlas layout and every rendered model silhouette exactly. Image 1 is the immutable geometry, placement, scale, view, outline, gaps, and transparency guide. Paint only its grey object pixels; do not redraw, reshape, enlarge, shrink, move, rotate, or redesign anything. Images 2 and 3 are appearance references only.\nRows 1-2 (PAINT): Apply an unlit base-color texture to the five existing views of the Scorpion polearm. It has a curved steel blade shaped like a scorpion sting with ornate gold edging and gold scrollwork/engraving, a gold claw-shaped collar, a faceted red gemstone, a red cloth tassel and cord, a long warm-gold shaft with criss-cross wrapped grip sections and dark engraved bands, and an ornate gold butt spike. Follow Image 2's approved details and Image 3's colors, adapted to each orthographic view. Preserve each visible hole and gap as transparent.\nRows 3-4 (MATERIAL MASK): Fill the duplicated five exact silhouettes with flat categorical colors only. Every metal pixel, including steel and all gold fittings, is pure #FF0000. Every leather part is pure #00FF00. Every cloth/tassel/cord part is pure #0000FF. Every matte non-metal solid such as wood shaft is pure #FFFF00. Every gemstone/enamel pixel is pure #000000. Each silhouette pixel must receive exactly one of those five colors. No shading, texture, gradients, highlights, outlines, ambient occlusion, or antialiased color blends inside the mask silhouettes.\nComposition: Keep all objects at exactly the same coordinates, sizes, orientations, and outlines as Image 1. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\nConstraints: Transparent 3:4 canvas, ideally 1536x2048. Nothing outside the original silhouettes. Unlit base colors only in rows 1-2. No lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow, halo, sparkles, aura, ground, labels, or text. Do not alter canvas layout. Output exactly one PNG atlas.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "8deb08d18446170672161f38b311611576b35d2fe4ea1b57a807d4a008a23d9d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "f0cfc66daea58458ef8890ba866a06e03f2577c56a37bcbeee93c9243e2829ba"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "64491b9707fc30e4ed8e7fd393aca114b8235c663d667c8470f395712cd4266b"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2622d-6c2e-7603-a77b-b61d118a23f9/exec-ac38ffe3-b7f9-4fd9-959b-953188528cb0.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12821/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

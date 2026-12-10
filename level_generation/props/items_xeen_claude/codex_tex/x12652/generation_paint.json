@@ -1,0 +1,23 @@
+{
+  "prompt": "Correct the first generated atlas while using paint_mask_guide.png as the absolute pixel-boundary and layout authority. Preserve the painted helmet appearance in rows 1-2, but restore every object to exactly the guide positions, sizes, silhouettes, openings, and 3x4 cell layout. In rows 3-4 remove every pixel outside the five guide silhouettes; outside and all model gaps must be transparent. Inside each lower silhouette use only flat exact palette colors with no shading, texture, gradients, highlights, edge darkening, internal linework, outlines, antialias color blends, or extra colors: #FF0000 for every metal surface, #000000 only for gemstone/crystal/enamel, #00FF00 only for exposed leather/padding/fur, #0000FF only for exposed cloth/lining/cord, and #FFFF00 only for matte wood/bone/horn/stone/parchment/wax. The helmet is overwhelmingly metal, so masks should be solid pure-red shapes interrupted only by exact transparent openings and small pure-black gemstone regions. Rows 1-2 use unlit base colors from design_reference.png and icon_x8.png: deep ruby-crimson plates, dark aged bronze, golden-bronze knotwork, red rubies, barred bronze visor, and bronze aventail. Keep the 3:4 transparent canvas, empty cells, and exact guide geometry. Do not redraw, resize, move, rotate, crop, deform, add lighting, shadows, highlights, reflections, glow, ground, labels, or text.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "dba9d82ea573e1d022c6dc57d6d772a024521b63047c202f4d31a3880e6408a7"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "75b80535e1c71dd87311d7aa10fd7fda150542542b2227834d63c3a416d1dd72"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "0130d8d2cbc60382110d3f8fd93695f4aee66e5ba538aa15c1e537f1c7771e6d"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261eb-66ab-7090-a147-8b3a9c494541/exec-52bf4bb8-0e48-4b27-a098-6c423a118f05.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

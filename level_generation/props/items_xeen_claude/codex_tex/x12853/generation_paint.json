@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 1536x2048 game-asset paint and material-mask orthographic atlas\nPrimary request: Paint ONLY the existing grey model silhouettes in Image 1. Preserve Image 1's exact 3-column by 4-row layout, canvas aspect ratio, transparency, object positions, object sizes, outlines, orientations, gaps, openings, and empty cells pixel-for-pixel as closely as possible. Never redraw, reshape, move, rotate, enlarge, crop, duplicate, or redesign any silhouette.\nInput images: Image 1 is the mandatory edit target and geometry/layout mask; Image 2 is the approved HD material/detail reference; Image 3 is the game-icon color reference (ignore its magenta background).\nRows 1-2 (PAINT): apply unlit base color to the five existing views of the exact Kalindran Glaive model. Curved steel blade with royal-blue enamel inset and fine gold edging/scrollwork, gold collar, long royal-blue shaft wound with gold bands, gold butt spike. Facets, engravings, scrollwork, and inner swirls follow Image 2, scaled and projected appropriately for each existing orthographic view. Side/top narrow views show only details actually visible within their fixed silhouettes.\nRows 3-4 (MATERIAL MASK): fill the same five existing silhouettes using ONLY perfectly flat exact palette colors, with hard categorical regions and absolutely no shading, texture, gradients, highlights, outlines, or blended interior colors: #FF0000 for every steel/gold/other metal part; #000000 for every blue enamel or gemstone/crystal part. This object has no leather, cloth, wood, bone, horn, stone, or parchment, so do not introduce green, blue, or yellow unless a genuinely corresponding material exists in the references. Every pixel inside each mask silhouette must be assigned exactly one allowed pure color. Nothing outside silhouettes.\nScene/backdrop: genuine transparent alpha everywhere outside the existing silhouettes; empty cell column 3 row 2 and column 3 row 4 remains fully transparent.\nLighting: unlit base color only.\nConstraints: no lighting, shadows, ambient occlusion, reflections, hot highlights, glow, halo, sparkles, aura, ground, outlines, text, watermark, or background. Preserve all transparent holes and gaps. Output one transparent PNG in the same 3:4 atlas composition.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "598f13aa8f9e55bd3072b39ea92df56fcef2e3f02243edae9b071611907c4d35"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "070b1c2c085a768ed1bce9a4a6336d5e2fcb98207cdfa87f60c5c62429b460bd"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "a323600b2ea3295295196e2e993577a586d9cf3fd82b18b670a220b7293d283b"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621f-ffda-7af3-a4b9-32b2613de594/exec-413c3fc9-45f9-4b9d-a27b-27b9cd415d28.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

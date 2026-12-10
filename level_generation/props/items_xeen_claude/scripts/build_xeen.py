@@ -1186,14 +1186,49 @@ NUNCHAKAS = {
                'knob': 1.9},
     'x12808': {'stick': (30, 2.2, 2.5), 'spread': 6, 'link': 'chain', 'bands': [(0.95, 3.4, 0.5), (0.05, 3.0, 0.5)],
                'knob': 1.6, 'medallion': 2.0},
+    # The Three-Section Staff (D-249 Q8, `line`): three rods lying end to end along +Y, from the butt (the icon's
+    # bottom rod) up, with the icon's proportions (rods 184, 116 and 172 px, gaps 52 px, 27 px thick); per rod its
+    # bands (position, width, extra radius): gold ferrules at both ends, a black grip on each outer end.
+    'x12881': {'line': True, 'radius': 2.4, 'gap': 9.2, 'rods': [32.7, 20.6, 30.6],
+               'bands': [[(0.03, 1.6, 0.35), (0.16, 9.0, 0.15), (0.97, 1.6, 0.35)],
+                         [(0.04, 1.6, 0.35), (0.96, 1.6, 0.35)],
+                         [(0.03, 1.6, 0.35), (0.84, 9.0, 0.15), (0.97, 1.6, 0.35)]]},
 }
+
+
+def three_section(spec):
+    """Three (or more) rods in a line along +Y, joined end to end by short straight chains at the rods' axis height:
+    an eye on each facing end and links between, alternately flat and on edge."""
+    radius, gap = spec['radius'], spec['gap']
+    along = Vector((0, 1, 0))
+    y, ends = 0.0, []
+    for length, bands in zip(spec['rods'], spec['bands']):
+        a, b = Vector((0, y, radius)), Vector((0, y + length, radius))
+        sweep([a, a.lerp(b, 0.5), b], radius, 'wood', sides=14)
+        for position, band, extra in bands:
+            centre = a.lerp(b, position)
+            sweep([centre - along * band / 2, centre + along * band / 2], radius + extra, 'steel', sides=14)
+        ends.append((a, b))
+        y += length + gap
+    link, wire = 2.6, 0.45
+    for (_, upper), (lower, _) in zip(ends, ends[1:]):
+        first, last = upper + along * 1.2, lower - along * 1.2
+        for eye in (first, last):
+            torus(1.0, 0.35, 'steel', eye, (90, 0, 90), segments=10, sides=5)
+        start, stop = first + along * 0.9, last - along * 0.9
+        count = max(2, round((stop - start).length / (link * 0.8)))
+        for n in range(count):
+            p = start.lerp(stop, (n + 0.5) / count)
+            torus(link / 2, wire, 'steel', p, (90 if n % 2 else 0, 0, 90), scale=(1, 0.62, 1), segments=8, sides=4)
 
 
 def nunchakas(design):
     """Two sticks lying on the ground, their near ends together and their far ends a little apart (as dropped), joined
     by a short slack rope or chain lying in an arc between the near ends; metal bands, knobs and the medallion per
-    NUNCHAKAS."""
+    NUNCHAKAS. `line`: the Three-Section Staff's rods end to end (three_section)."""
     spec = NUNCHAKAS[design]
+    if spec.get('line'):
+        return three_section(spec)
     length, near_radius, far_radius = spec['stick']
     radius = max(near_radius, far_radius)
     ends = []

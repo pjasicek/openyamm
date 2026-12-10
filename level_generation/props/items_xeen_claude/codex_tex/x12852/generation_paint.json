@@ -1,0 +1,14 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-ready paint and material-mask view atlas\nPrimary request: Correct the most recently generated Riverguard Glaive atlas. Preserve the top PAINT half exactly as generated and preserve the exact 1536x2048 three-column by four-row layout, object positions, sizes, silhouettes, contours, gaps, openings, orthographic views, and fully transparent background from paint_mask_guide.png.\nInput roles: the most recent generated atlas is the edit target; paint_mask_guide.png remains the absolute silhouette/layout authority; design_reference.png and icon_x8.png remain material/color references.\nCorrection only for rows 3–4 MATERIAL MASK: the prior result incorrectly colored the teal shaft and teal blade inlays green. This glaive has no leather, fur, cloth, hair, wood, bone, horn, stone, paper, wax, or other non-metal solids. Therefore use ONLY TWO flat exact colors inside every repeated lower-half silhouette:\n- pure red #FF0000 for every steel, gold, and all other metal part: blade, edge, fittings, decorative metal scrollwork, windings, rings, end caps, and butt spike.\n- pure black #000000 for every teal enamel area: all teal blade inlays and the teal enamel shaft surface visible between gold metal windings/fittings.\nAbsolutely no green, blue, or yellow pixels in the mask. No shading, texture, outlines, gradients, highlights, or antialiased color blends inside masks. Every silhouette pixel is exactly red or black. Nothing outside silhouettes.\nInvariants: do not change the top paint views; do not redraw, enlarge, move, rotate, reshape, or redesign anything; keep every gap and opening fully transparent; column 3 of row 2 and column 3 of row 4 remain completely empty and transparent; no text, background, ground, shadow, glow, or marks outside silhouettes. Output one transparent PNG at 3:4 aspect ratio, preferably 1536x2048.",
+  "inputs": {
+    "paint_mask_guide.png": "7e14338cc91b917c16c7a08b735b7d084392fd92410f24a2a776842a9ebc08d7",
+    "design_reference.png": "ec9f03c34ed3dbf515d59c2867c751ada6d5e89ea19881f27301370c48f13f74",
+    "icon_x8.png": "ab1102ea522313989e4ac3f6ae8a90e0495760d6c6e003cc1ede67fe0bac23fc"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621f-a603-71a3-9aaa-39aa46b83121/exec-a28f6417-3f54-4e13-a800-607c7d083c9e.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12852/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -49,3 +49,8 @@ x12735: {meshy_job: x12735_st_v2}   # Ashen Mantle
 x12802: {meshy_job: x12802_st_v2}   # Glamour
 x12803: {meshy_job: x12803_st_v2}   # Hexweave
 x12812: {drop_inside: [[0.96, 5.57, 2.29, 4.0]]}   # Panacea: Meshy left one orange stone lying in the finger hole
+# Third delivery (U-22, D-249 Q8): ornate guards the guard search misses, so the grip's lathe took the guard's rows
+# and turned them into a round disc; the guard's icon rows, built as a slab.
+x12500: {guard_span: [258, 277]}   # Xeen Slayer Sword
+x12816: {guard_span: [296, 346]}   # Axiom
+x12820: {guard_span: [212, 251]}   # Destiny: the crane guard

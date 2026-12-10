@@ -52,11 +52,29 @@ def cord_grip_below(split):
     return rule
 
 
+def vine_leaves_gems(split):
+    """Metal everywhere but saturated green (the vine and leaves: matte), saturated violet or teal (the gems) and,
+    below `split` (the blade), the pale shaft (matte: as metal it mirrored the dark surroundings into a dark shaft)
+    (Silverbough, D-249)."""
+    def rule(rgb, rows):
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        saturation = (np.max(rgb, -1) - np.min(rgb, -1)) / np.maximum(np.max(rgb, -1), 1)
+        classes = np.full(rgb.shape[:2], 'metal', dtype=object)
+        classes[(rows[:, None] >= split) & (saturation < 0.25) & (rgb.mean(-1) > 140)] = 'horn'
+        classes[(g > r) & (g > b) & (saturation > 0.3)] = 'horn'
+        classes[((b > g + 25) & (r > g)) & (saturation > 0.35)] = 'gem'
+        return classes
+    return rule
+
+
 # Per-design mask rules (MM9's: d10067 all_metal, d10188 wood_stock_below(0.43)). x12772 Veteran Wakazashi: OpenAI's
 # image filter refused its paint brief twice, the neutral one too ("violence" at the input stage, 2026-12-08); x12773
 # Master Wakazashi: its neutral painting came on an 887x1774 canvas with no usable mask half (both halves paint, the
 # grip in flat mask colours; kept in codex_tex/x12773/superseded/).
-FALLBACK = {'x12772': cord_grip_below(0.66), 'x12773': cord_grip_below(0.62)}
+# x12819 Silverbough (D-249, a Meshy shape laid flat, so its TOP view is the painting): both Codex paintings drew the
+# shaft far thicker than the model's, so the top view did not register and the bake took the vine's green for the
+# shaft (kept in codex_tex/x12819/superseded/).
+FALLBACK = {'x12772': cord_grip_below(0.66), 'x12773': cord_grip_below(0.62), 'x12819': vine_leaves_gems(0.36)}
 
 
 def load(path):

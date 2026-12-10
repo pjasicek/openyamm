@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D game-model paint and material-mask view atlas\nPrimary request: Paint Image 1, the exact 1536x2048 guide atlas, without changing its geometry, silhouettes, positions, scale, cell layout, gaps, or openings. Output one transparent PNG on the same 3:4 canvas.\n\nInput images:\n- Image 1 is the edit target and authoritative geometry/layout guide: a transparent 3-column by 4-row grid of 512x512 cells. Rows 1-2 contain five grey orthographic renders of the exact boot model in FRONT, BACK, LEFT, RIGHT, TOP order with the final cell empty. Rows 3-4 repeat those same five renders, with the final cell empty.\n- Image 2 is the approved material and fine-detail design reference.\n- Image 3 is the original game-icon color reference; its magenta is background only and must not appear.\n\nRows 1-2 — PAINT:\nReplace grey only inside the five exact silhouettes with unlit base color for Sunforged Boots: tall worn golden-plated boots over brown leather, brown leather straps, iron buckles, riveted golden toe plates, folded golden-plated cuffs, and dark brown heels/soles. Follow Image 2 for worn golden metal, brown leather, rivets, buckles, scratches, facets, engravings, scrollwork, and inner swirls, adapted to each exact orthographic view. Use Image 3 only to confirm the warm gold and brown palette.\nUnlit albedo/base color only: even material color with painted wear detail, but absolutely no directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, sparkles, aura, ground, or outline.\n\nRows 3-4 — MATERIAL MASK:\nKeep the same five silhouettes in exactly the same positions and shapes. Fill every pixel of each silhouette with exactly one flat pure material color:\n- #FF0000 red for every metal part, including all gold plates, iron buckles, and rivets.\n- #00FF00 green for every leather part, including straps, padding, hide, folded leather, heels, and soles.\n- #0000FF blue only for any cloth parts, if actually present.\n- #FFFF00 yellow only for any matte non-metal solid, if actually present.\nNo shading, texture, gradients, outlines, antialias-colored blends, or any colors other than those four inside mask silhouettes.\n\nHard invariants:\n- Never redraw, enlarge, shrink, move, rotate, crop, deform, or redesign any guide object.\n- Preserve every silhouette boundary, visible gap, boot opening, and empty space from Image 1 exactly.\n- Paint only pixels belonging to the existing grey objects.\n- All pixels outside the silhouettes are fully transparent.\n- Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\n- No text, labels, grid, background, magenta, watermark, or extra objects.",
+  "inputs": [
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12647/paint_mask_guide.png",
+      "sha256": "96629b1e616ca37ce50dc4a2f1e46ecc51b32a7a3e7ab91ef19aba136ff4c279"
+    },
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12647/design_reference.png",
+      "sha256": "01588b9ab642f6a206343b5fc13cb6644e745ed4e4542ac9d73c120324184821"
+    },
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12647/icon_x8.png",
+      "sha256": "f844893a6c78e1a977935b610b654319eb5122d51c580b0b4f784da1f10dcc6e"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261e8-af92-7cf0-a835-a616c110f82d/exec-90ed2269-309a-470f-b120-460ee3ebaded.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12647/paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

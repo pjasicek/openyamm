@@ -1,0 +1,26 @@
+{
+  "prompt": "Correct ONLY the latest generated atlas. Keep rows 1-2 unchanged and preserve the 1536x2048 3-by-4 guide layout, object positions, scale, orientation, outlines, gaps, and transparency. Fix rows 3-4 only: remove every pixel outside the exact paint_mask_guide.png silhouettes; fill every silhouette pixel with hard flat exact material colors only (#FF0000 metal, #00FF00 leather grip, #000000 gemstone/crystal/glass/enamel); preserve transparent openings; no shading, texture, gradients, highlights, outlines, blended colors, new objects, movement, crop, text, or watermark.",
+  "inputs": [
+    {
+      "path": "design_reference.png",
+      "sha256": "d8ea70c0ea25973907208907fa85cfb5b8d22247e4056538b34ae7cc15fc65db"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "05d49b03f6c0958dce11a23fc32f4a336f43c2a358d7626a1b8846816c220d5f"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "8e0e46ba2abcce20f9f6dced63d038295661c20a2ebc09ceaadec6d16e2e9cda"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2622a-5c02-7212-8947-f7b0590031ab/exec-ac48d986-11ab-4606-96cb-47477fc9147d.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "b8cf7e8e8a518f2f6ef8d640c9c444755e209cda5622a194afaede62bcb7e574",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  },
+  "tool": "built-in image generation",
+  "corrective_regenerations": 1
+}

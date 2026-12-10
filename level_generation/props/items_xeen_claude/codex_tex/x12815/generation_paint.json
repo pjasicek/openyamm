@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: correction of a game texture/material-mask atlas\nPrimary request: Correct the immediately previous generated atlas using paint_mask_guide.png as the absolute silhouette mask. Keep the painted rows' design and atlas layout, but remove every stray pixel and fix the material-mask rows.\n\nInput roles:\n- Immediately previous generated atlas: edit target to correct.\n- paint_mask_guide.png: absolute geometry, silhouette, transparent-gap, and placement authority.\n- design_reference.png and icon_x8.png: surface/color references only.\n\nSingle targeted correction:\n1. Rows 3-4 material-mask objects must occupy EXACTLY the guide silhouettes—no red/yellow flecks, halos, roughness, overspray, extensions, or pixels outside them. Restore all guide openings/gaps to transparency.\n2. Within each mask silhouette use only exact solid pixels of:\n   #FF0000 for all metal (blade, dragon-head metal sculpture, metal socket, gold bands/fittings, butt spike);\n   #FFFF00 for matte wood haft;\n   #000000 for gemstones/enamel/crystal.\n   Use #00FF00 only for actual leather/hide/fur if present; #0000FF only for actual cloth/hair if present.\n   No shading, gradients, texture, outlines, glow, partial transparency, or color mixtures within mask silhouettes. Hard categorical boundaries.\n3. Preserve each object's exact guide outline, position, dimensions, orientation, and transparent openings. Do not redraw or alter geometry.\n4. Keep rows 1-2 paint views in the same exact guide silhouettes and positions. Unlit base colors only.\n5. Keep column 3 row 2 and column 3 row 4 fully empty and transparent.\n6. Entire 3:4 canvas outside the ten silhouettes must be genuinely transparent. No black or colored background. No text or borders.\n\nOutput one corrected transparent PNG atlas, ideally 1536x2048.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "1e524c536c9cc11923cb8fd6c608cf97cbf749391411979982940d6952d278ad"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e066c75f6bfe1e8a27b64f8f88c79e8a3776edae1bb3290ac1d37e6c3fd6ad23"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "9073bb922cbe615c4dcb37f58c60a821e5cb9befd02457b45265a90eadfabaa2"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26229-2382-7772-9807-29e7e014e2d5/exec-94df76b2-dea1-4e6d-bc65-20b13857b142.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -38,7 +38,6 @@ x12369	xeen_item_12369	misc	Endurance Doll	12369	meshy
 x12370	xeen_item_12370	misc	Accuracy Doll	12370	meshy	
 x12371	xeen_item_12371	misc	Lord Xeen Doll	12371	meshy	
 x12373	xeen_item_12373	bottle	Chime of Opening	12373	blender	vessel_upright
-x12500	xeen_item_12500	sword2h	Xeen Slayer Sword	12500	dropped	
 x12501	xeen_item_12501	sword	Elder Long Sword	12501	dropped	
 x12502	xeen_item_12502	dagger	Elder Dagger	12502	dropped	
 x12503	xeen_item_12503	mace	Elder Mace	12503	dropped	
@@ -108,6 +107,21 @@ x12641	xeen_item_12641	boots	Veteran's Boots	12641	meshy
 x12642	xeen_item_12642	armor	Prismatic Quartzmail	12642	relief	relief
 x12643	xeen_item_12643	helm	Prismatic Helmet	12643	meshy	
 x12644	xeen_item_12644	boots	Prismatic Boots	12644	meshy	
+x12645	xeen_item_12645	armor	Sunforged Plate	12645	relief	relief
+x12646	xeen_item_12646	helm	Sunforged Helmet	12646	meshy	
+x12647	xeen_item_12647	boots	Sunforged Boots	12647	meshy	
+x12648	xeen_item_12648	armor	Argent Vanguard Plate	12648	relief	relief
+x12649	xeen_item_12649	helm	Argent Vanguard Helmet	12649	meshy	
+x12650	xeen_item_12650	boots	Argent Vanguard Boots	12650	meshy	
+x12651	xeen_item_12651	armor	Crimson Warplate	12651	relief	relief
+x12652	xeen_item_12652	helm	Crimson Helmet	12652	meshy	
+x12653	xeen_item_12653	boots	Crimson Boots	12653	meshy	
+x12654	xeen_item_12654	armor	Verdant Sovereign Plate	12654	relief	relief
+x12655	xeen_item_12655	helm	Verdant Sovereign Helmet	12655	meshy	
+x12656	xeen_item_12656	boots	Verdant Sovereign Boots	12656	meshy	
+x12657	xeen_item_12657	armor	Celestial Aegis Plate	12657	relief	relief
+x12658	xeen_item_12658	helm	Celestial Aegis Helmet	12658	meshy	
+x12659	xeen_item_12659	boots	Celestial Aegis Boots	12659	meshy	
 x12700	xeen_item_12700	gauntlets	Leatherbound Gloves	12700	meshy	
 x12701	xeen_item_12701	gauntlets	Bronze Gauntlets	12701	meshy	
 x12702	xeen_item_12702	gauntlets	Coralweave Gauntlets	12702	meshy	
@@ -163,3 +177,38 @@ x12810	xeen_item_12810	sword	Malice	12810	blender	auto_weapon
 x12811	xeen_item_12811	ring	Aether	12811	meshy	
 x12812	xeen_item_12812	ring	Panacea	12812	meshy	
 x12813	xeen_item_12813	ring	Marrow	12813	meshy	
+x12830	xeen_item_12830	axe2h	Bardiche	12830	blender	auto_weapon
+x12831	xeen_item_12831	axe2h	Steel Bardiche	12831	blender	auto_weapon
+x12832	xeen_item_12832	axe2h	Elite Bardiche	12832	blender	auto_weapon
+x12833	xeen_item_12833	axe2h	Royal Bardiche	12833	blender	auto_weapon
+x12840	xeen_item_12840	sword2h	Flamberge	12840	blender	auto_weapon
+x12841	xeen_item_12841	sword2h	Steel Flamberge	12841	blender	auto_weapon
+x12842	xeen_item_12842	sword2h	Elite Flamberge	12842	blender	auto_weapon
+x12850	xeen_item_12850	spear	Glaive	12850	blender	auto_weapon
+x12851	xeen_item_12851	spear	Steel Glaive	12851	blender	auto_weapon
+x12852	xeen_item_12852	spear	Riverguard Glaive	12852	blender	auto_weapon
+x12853	xeen_item_12853	spear	Kalindran Glaive	12853	blender	auto_weapon
+x12860	xeen_item_12860	sword	Katana	12860	blender	auto_weapon
+x12861	xeen_item_12861	sword	Tempered Katana	12861	blender	auto_weapon
+x12862	xeen_item_12862	sword	Warrior's Katana	12862	blender	auto_weapon
+x12863	xeen_item_12863	sword	Master Katana	12863	blender	auto_weapon
+x12864	xeen_item_12864	sword	Imperial Katana	12864	blender	auto_weapon
+x12870	xeen_item_12870	spear	Naginata	12870	blender	auto_weapon
+x12871	xeen_item_12871	spear	Steel Naginata	12871	blender	auto_weapon
+x12872	xeen_item_12872	spear	Elite Naginata	12872	blender	auto_weapon
+x12873	xeen_item_12873	spear	Royal Naginata	12873	blender	auto_weapon
+x12880	xeen_item_12880	staff	Wanderer's Staff	12880	blender	auto_weapon
+x12881	xeen_item_12881	staff	Three-Section Staff	12881	blender	nunchakas
+x12882	xeen_item_12882	staff	Amberbark Staff	12882	meshy	
+x12883	xeen_item_12883	staff	Astral Conduit Staff	12883	meshy	
+x12814	xeen_item_12814	axe2h	Sundering	12814	blender	auto_weapon
+x12815	xeen_item_12815	axe2h	Wyrmcleaver	12815	blender	auto_weapon
+x12816	xeen_item_12816	sword2h	Axiom	12816	blender	auto_weapon
+x12817	xeen_item_12817	sword2h	Inferno	12817	blender	auto_weapon
+x12818	xeen_item_12818	spear	Tidebreaker	12818	meshy	
+x12819	xeen_item_12819	spear	Silverbough	12819	meshy	
+x12820	xeen_item_12820	sword	Destiny	12820	blender	auto_weapon
+x12821	xeen_item_12821	spear	Scorpion	12821	blender	auto_weapon
+x12822	xeen_item_12822	spear	Tranquility	12822	blender	auto_weapon
+x12823	xeen_item_12823	staff	Cataclysm	12823	meshy	
+x12500	xeen_item_12500	sword2h	Xeen Slayer Sword	12500	blender	auto_weapon

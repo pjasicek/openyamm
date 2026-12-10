@@ -45,6 +45,7 @@ items:
   - {icon: xeen_item_12371, model: worlds/xeen/world_items/models/item_xeen_12371.glb, length: 34.2, bounds: [-17.1, -11.3, 0, 17.1, 11.3, 49.2]}   # Lord Xeen Doll
   - {icon: xeen_item_12373, model: worlds/xeen/world_items/models/item_xeen_12373.glb, length: 28.8, bounds: [-14.4, -14.4, 0, 14.4, 14.4, 45]}   # Chime of Opening
   - {icon: xeen_item_12400, model: worlds/xeen/world_items/models/item_xeen_12400.glb, length: 52.2, bounds: [-21.5, -26.1, 0, 21.5, 26.1, 10.2]}   # Eerie's Guide to Cloudside
+  - {icon: xeen_item_12500, model: worlds/xeen/world_items/models/item_xeen_12500.glb, length: 160.7, bounds: [-20.3, -80.4, 0, 20.3, 80.4, 8.1]}   # Xeen Slayer Sword
   - {icon: xeen_item_12523, model: worlds/xeen/world_items/models/item_xeen_12523.glb, length: 43.2, bounds: [-7, -21.6, 0, 7, 21.6, 2.1]}   # Barok's Pendant
   - {icon: xeen_item_12600, model: worlds/xeen/world_items/models/item_xeen_12600.glb, length: 120.5, bounds: [-44.1, -60.2, 0, 44.1, 60.2, 10.7]}   # Wooden Armor
   - {icon: xeen_item_12601, model: worlds/xeen/world_items/models/item_xeen_12601.glb, length: 57.1, bounds: [-28.6, -27.8, 0, 28.6, 27.8, 56.9]}   # Wooden Helmet
@@ -161,3 +162,37 @@ items:
   - {icon: xeen_item_12811, model: worlds/xeen/world_items/models/item_xeen_12811.glb, length: 28.8, bounds: [-12.2, -14.4, 0, 12.2, 14.4, 17.6]}   # Aether
   - {icon: xeen_item_12812, model: worlds/xeen/world_items/models/item_xeen_12812.glb, length: 28.8, bounds: [-13.8, -14.4, 0, 13.8, 14.4, 16.9]}   # Panacea
   - {icon: xeen_item_12813, model: worlds/xeen/world_items/models/item_xeen_12813.glb, length: 28.4, bounds: [-11.4, -14.2, 0, 11.4, 14.2, 15.7]}   # Marrow
+  - {icon: xeen_item_12814, model: worlds/xeen/world_items/models/item_xeen_12814.glb, length: 176.8, bounds: [-34, -88.4, 0, 34, 88.4, 14.7]}   # Sundering
+  - {icon: xeen_item_12815, model: worlds/xeen/world_items/models/item_xeen_12815.glb, length: 212.4, bounds: [-33.9, -106.2, 0, 33.9, 106.2, 16.8]}   # Wyrmcleaver
+  - {icon: xeen_item_12816, model: worlds/xeen/world_items/models/item_xeen_12816.glb, length: 208.3, bounds: [-21.4, -104.2, 0, 21.4, 104.2, 15]}   # Axiom
+  - {icon: xeen_item_12817, model: worlds/xeen/world_items/models/item_xeen_12817.glb, length: 208.3, bounds: [-22.3, -104.2, 0, 22.3, 104.2, 14.2]}   # Inferno
+  - {icon: xeen_item_12818, model: worlds/xeen/world_items/models/item_xeen_12818.glb, length: 259.2, bounds: [-29.6, -129.6, 0, 29.6, 129.6, 19.9]}   # Tidebreaker
+  - {icon: xeen_item_12819, model: worlds/xeen/world_items/models/item_xeen_12819.glb, length: 259.2, bounds: [-27.3, -129.6, 0, 27.3, 129.6, 13.1]}   # Silverbough
+  - {icon: xeen_item_12820, model: worlds/xeen/world_items/models/item_xeen_12820.glb, length: 165.6, bounds: [-15.5, -82.8, 0, 15.5, 82.8, 11.1]}   # Destiny
+  - {icon: xeen_item_12821, model: worlds/xeen/world_items/models/item_xeen_12821.glb, length: 258.8, bounds: [-21.5, -129.4, 0, 21.5, 129.4, 12]}   # Scorpion
+  - {icon: xeen_item_12822, model: worlds/xeen/world_items/models/item_xeen_12822.glb, length: 258.8, bounds: [-22.6, -129.4, 0, 22.6, 129.4, 13.8]}   # Tranquility
+  - {icon: xeen_item_12823, model: worlds/xeen/world_items/models/item_xeen_12823.glb, length: 258.8, bounds: [-30.9, -129.4, 0, 30.9, 129.4, 19.3]}   # Cataclysm
+  - {icon: xeen_item_12830, model: worlds/xeen/world_items/models/item_xeen_12830.glb, length: 239.4, bounds: [-31.7, -119.7, 0, 31.7, 119.7, 11.6]}   # Bardiche
+  - {icon: xeen_item_12831, model: worlds/xeen/world_items/models/item_xeen_12831.glb, length: 239.4, bounds: [-33.5, -119.7, 0, 33.5, 119.7, 14.2]}   # Steel Bardiche
+  - {icon: xeen_item_12832, model: worlds/xeen/world_items/models/item_xeen_12832.glb, length: 212.8, bounds: [-33.8, -106.4, 0, 33.8, 106.4, 15.1]}   # Elite Bardiche
+  - {icon: xeen_item_12833, model: worlds/xeen/world_items/models/item_xeen_12833.glb, length: 222.8, bounds: [-34, -111.4, 0, 34, 111.4, 17.2]}   # Royal Bardiche
+  - {icon: xeen_item_12840, model: worlds/xeen/world_items/models/item_xeen_12840.glb, length: 208.8, bounds: [-23, -104.4, 0, 23, 104.4, 10.3]}   # Flamberge
+  - {icon: xeen_item_12841, model: worlds/xeen/world_items/models/item_xeen_12841.glb, length: 208.8, bounds: [-21.2, -104.4, 0, 21.2, 104.4, 11.2]}   # Steel Flamberge
+  - {icon: xeen_item_12842, model: worlds/xeen/world_items/models/item_xeen_12842.glb, length: 208.8, bounds: [-22.5, -104.4, 0, 22.5, 104.4, 12.9]}   # Elite Flamberge
+  - {icon: xeen_item_12850, model: worlds/xeen/world_items/models/item_xeen_12850.glb, length: 258.8, bounds: [-20.8, -129.4, 0, 20.8, 129.4, 14.6]}   # Glaive
+  - {icon: xeen_item_12851, model: worlds/xeen/world_items/models/item_xeen_12851.glb, length: 258.3, bounds: [-22.2, -129.2, 0, 22.2, 129.2, 15.5]}   # Steel Glaive
+  - {icon: xeen_item_12852, model: worlds/xeen/world_items/models/item_xeen_12852.glb, length: 258.8, bounds: [-26.7, -129.4, 0, 26.7, 129.4, 16.3]}   # Riverguard Glaive
+  - {icon: xeen_item_12853, model: worlds/xeen/world_items/models/item_xeen_12853.glb, length: 258.8, bounds: [-28.1, -129.4, 0, 28.1, 129.4, 16.3]}   # Kalindran Glaive
+  - {icon: xeen_item_12860, model: worlds/xeen/world_items/models/item_xeen_12860.glb, length: 165.6, bounds: [-9.9, -82.8, 0, 9.9, 82.8, 9]}   # Katana
+  - {icon: xeen_item_12861, model: worlds/xeen/world_items/models/item_xeen_12861.glb, length: 165.6, bounds: [-9.6, -82.8, 0, 9.6, 82.8, 8.5]}   # Tempered Katana
+  - {icon: xeen_item_12862, model: worlds/xeen/world_items/models/item_xeen_12862.glb, length: 165.6, bounds: [-13.5, -82.8, 0, 13.5, 82.8, 9.4]}   # Warrior's Katana
+  - {icon: xeen_item_12863, model: worlds/xeen/world_items/models/item_xeen_12863.glb, length: 165.6, bounds: [-13.9, -82.8, 0, 13.9, 82.8, 10.3]}   # Master Katana
+  - {icon: xeen_item_12864, model: worlds/xeen/world_items/models/item_xeen_12864.glb, length: 165.6, bounds: [-11.2, -82.8, 0, 11.2, 82.8, 8.1]}   # Imperial Katana
+  - {icon: xeen_item_12870, model: worlds/xeen/world_items/models/item_xeen_12870.glb, length: 258.8, bounds: [-20.9, -129.4, 0, 20.9, 129.4, 11.2]}   # Naginata
+  - {icon: xeen_item_12871, model: worlds/xeen/world_items/models/item_xeen_12871.glb, length: 259.2, bounds: [-21.3, -129.6, 0, 21.3, 129.6, 15.1]}   # Steel Naginata
+  - {icon: xeen_item_12872, model: worlds/xeen/world_items/models/item_xeen_12872.glb, length: 259.2, bounds: [-28.1, -129.6, 0, 28.1, 129.6, 15.5]}   # Elite Naginata
+  - {icon: xeen_item_12873, model: worlds/xeen/world_items/models/item_xeen_12873.glb, length: 253.3, bounds: [-30, -126.6, 0, 30, 126.6, 15]}   # Royal Naginata
+  - {icon: xeen_item_12880, model: worlds/xeen/world_items/models/item_xeen_12880.glb, length: 258.8, bounds: [-6.5, -129.4, 0, 6.5, 129.4, 12.5]}   # Wanderer's Staff
+  - {icon: xeen_item_12881, model: worlds/xeen/world_items/models/item_xeen_12881.glb, length: 259.2, bounds: [-7, -129.6, 0, 7, 129.6, 13.6]}   # Three-Section Staff
+  - {icon: xeen_item_12882, model: worlds/xeen/world_items/models/item_xeen_12882.glb, length: 250.7, bounds: [-33.1, -125.4, 0, 33.1, 125.4, 41.8]}   # Amberbark Staff
+  - {icon: xeen_item_12883, model: worlds/xeen/world_items/models/item_xeen_12883.glb, length: 253.3, bounds: [-31.7, -126.6, 0, 31.7, 126.6, 34.7]}   # Astral Conduit Staff

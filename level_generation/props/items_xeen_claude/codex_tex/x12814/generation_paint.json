@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: texture atlas for a fictional fantasy-game ornamental prop\nPrimary request: Color Image 1 in place. Preserve its 1536x2048 canvas, twelve-cell layout, exact existing silhouettes, positions, sizes, orientations, negative spaces, and transparency. Modify color only; do not alter any geometry.\nInput roles: Image 1 is the mandatory transparent atlas edit target. Image 2 is the approved material and decorative-detail reference. Image 3 is the approved palette reference; its magenta area is background and must not appear.\nLayout: three columns by four rows. The first six cells contain five orthographic prop views and one empty transparent cell. The final six cells repeat the same five views and one empty transparent cell.\nUpper half, painted views: color only the existing gray forms as the fictional artifact Sundering. Use dark crimson metal panels with restrained orange ember-colored fissures, intricate antique-gold knotwork and engraving, a faceted red-orange crystal in an antique-gold central setting, a dark reddish-brown leather-wrapped long handle with antique-gold crossing bands, and an antique-gold terminal. Match Images 2 and 3. Render as clean unlit base color: readable material texture and ornament, but no scene lighting.\nLower half, material-ID views: recolor the repeated silhouettes with absolutely flat exact solid fills. #FF0000 for all metal, including crimson metal and every gold-colored fitting. #00FF00 for every leather-wrapped handle region. #000000 for every crystal, gemstone, glass, or enamel region. Use #0000FF only for cloth or hair and #FFFF00 only for matte non-metal solids if such parts are genuinely visible; otherwise omit those colors. Every interior pixel must be exactly one permitted ID color, with no gradients, shading, texture, blended edges, or outlines.\nHard invariants: color only pixels belonging to Image 1's gray silhouettes. Keep all exterior pixels and every original hole, gap, opening, and empty cell fully transparent. Preserve exact registration between repeated views. No background, floor, shadow, ambient occlusion, reflection, highlight flare, glow outside silhouettes, particles, aura, added outline, text, logo, or watermark. Output one transparent PNG in the same 3:4 atlas composition.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "d593002d7391d047dc8477e531750997e4d38afb483159d14b2840b1d79bdb44"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e102f64bff98df597a8e35b3d39f6eeb6a69874294b7d2d68b09563db6b1bac8"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "81ad4e283666d76de3e6e57e089ff7b8aad57fc41a063050a62fc9a0ffea261b"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26228-cdf8-7892-841e-120ff8d01635/exec-3c4b70d3-3151-4225-b1a0-b971989172ca.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "14068e36ff7e98adbf3745adb80f02530e33241bc7804e59ecdae8efb35ead69",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

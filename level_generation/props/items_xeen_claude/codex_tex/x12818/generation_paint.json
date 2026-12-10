@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3:4 game-model paint and material-mask orthographic view atlas\nPrimary request: Paint Image 1, the 1536x2048 transparent guide sheet, without changing its layout or geometry. Preserve the three-column by four-row 512x512 cell atlas exactly. Every grey model silhouette in Image 1 is an immutable edit mask: paint only pixels belonging to those grey objects; never redraw, enlarge, shrink, move, rotate, reshape, soften, crop, duplicate, or redesign any object. Preserve every gap and opening as transparent. Keep all pixels outside those exact silhouettes fully transparent. Keep the empty cell at column 3 row 2 and column 3 row 4 fully transparent.\nInput images: Image 1 is the exact edit target and immutable layout/silhouette guide; Image 2 is the approved HD material/detail reference; Image 3 is the original icon and color reference, with magenta treated only as background.\nRows 1-2 — PAINT: Apply unlit base color to the five exact orthographic views. Tidebreaker is a polearm lying flat: curved translucent turquoise crystal blade shaped like a breaking wave; ornate gold sea dragon coiling around the collar; long turquoise shaft with gold criss-cross wrap and gold rings; gold butt cap with turquoise gemstone. Match the turquoise/cyan and rich gold palette, facets, engravings, scrollwork, dragon scales, and inner swirls from Images 2 and 3, adapted consistently across FRONT, BACK, LEFT, RIGHT, TOP views. No baked lighting: no cast shadows, ambient occlusion, directional shading, hot highlights, reflections, glow, sparkles, aura, or ground.\nRows 3-4 — MATERIAL MASK: Fill the same five exact silhouettes with flat categorical colors only. Use pure red #FF0000 for every metal part, including all gold; pure black #000000 for every crystal, gemstone, glass, enamel, or translucent crystal, including the turquoise wave blade and turquoise gem; use pure yellow #FFFF00 only for any matte non-metal solid such as wood, bone, horn, or stone if present. Pure green #00FF00 is reserved only for leather/fur; pure blue #0000FF only for cloth/hair. Every pixel inside each material-mask silhouette must be exactly one category color. No shading, texture, gradients, outlines, antialias-color blends inside, or unlisted colors. Nothing outside silhouettes.\nComposition/framing: exact same 1536x2048 3:4 atlas composition and exact object registration as Image 1.\nConstraints: transparent background; same object positions, size, outline, and openings as Image 1; paint grey objects only; no text; no watermark. Rows 3-4 must contain only #FF0000, #00FF00, #0000FF, #FFFF00, #000000 inside silhouettes and alpha 0 outside.\nAvoid: any geometry/layout drift, invented components, external outlines, background color, shadows, lighting, glow, halo, sparkles, aura, ground plane, labels, or marks in empty cells.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "5f32d168af7842b54f5aec36c45642135a3ecacfe1490471b3ea3aa48d277b40"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "f9b21512f0f7016897eb708afe8dc5760038fe2ffb42337478c7d341ab9f3423"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "e29e17051bb5dea24b7af2cf181032cc3a38b3a501733c2dbba5b6cb2714f04c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2622b-75fe-7253-bbe3-37bb64d13d54/exec-fc7f6511-a51d-47d7-87b1-5dbe76f33250.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

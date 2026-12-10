@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: fantasy game prop texture and material-ID orthographic atlas\nPrimary request: Color Image 1 exactly in place. Produce one transparent PNG on the same 3:4 canvas and same 3-column by 4-row grid. Do not redraw, reposition, resize, distort, enlarge, redesign, crop, or change any silhouette from Image 1. Color only pixels belonging to the existing grey model silhouettes. Preserve every empty area, gap, and opening as fully transparent.\n\nImage 1 is the mandatory edit target and exact spatial/silhouette guide: a 1536x2048 sheet with twelve 512x512 cells. Rows 1-2 contain five grey orthographic renders of the same ornate fantasy game prop and one empty cell. Rows 3-4 repeat those exact five renders and one empty cell.\nImage 2 is the approved design reference, used only for materials, colors, engravings, scrollwork, and surface design.\nImage 3 is an additional color reference; its magenta area is background and must not appear.\n\nRows 1-2 — BASE COLOR:\nReplace grey only inside the five exact silhouettes. Match Image 2: curved engraved steel upper piece with scrollwork; steel collar; long dark-brown wooden shaft; criss-cross dark leather wrapping; steel rings, fittings, lattice wire, and pointed lower cap. Scale the approved facets, engravings, inner swirls, and finish appropriately to each orthographic view. Use even unlit albedo color.\n\nRows 3-4 — MATERIAL ID MASK:\nFill the identical five silhouettes using only flat exact colors:\n#FF0000 for every metal area, including curved upper piece, collar, rings, fittings, lattice wire, and lower cap.\n#00FF00 for every leather area, including criss-cross wraps.\n#FFFF00 for every exposed wood area.\n#0000FF only for cloth; none is intended.\n#000000 only for gemstone, glass, enamel, crystal, pearl, or liquid; none is intended.\nEvery silhouette pixel receives exactly one listed pure color. No shading, texture, gradients, highlights, reflections, outlines, antialiased color blends, or intermediate colors inside the lower five silhouettes.\n\nPixel-for-pixel retain Image 1's layout, positions, scale, orientations, outlines, and transparent negative space. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\nConstraints: transparent background; same 3:4 atlas; exactly five objects in the upper half and the identical five silhouettes in the lower half; nothing outside silhouettes; all original openings transparent.\nAvoid: any background color; magenta; cast shadows; ambient occlusion; directional shading; hot highlights; reflections; glow; halo; sparkles; aura; ground; text; labels; grid lines; borders; extra or missing objects; changed geometry; changed silhouette; blur.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "3658eceaf436d451f8e0d804fd6e8f8810180c2121fe54f09696fc5d0e18f022"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "6869fc10cef7fab7f6ee3172c873c2e2ab97a1c3cd43c7843baac8998dcc2c4a"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "3eaa236709f581a8357cb0cce391837e4563be748e1e1e08d1abdc4f07696f74"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26224-7058-7072-bc2e-ff26d96a204c/exec-6857ea7b-b3db-4ba5-ada3-7114b57c25b5.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

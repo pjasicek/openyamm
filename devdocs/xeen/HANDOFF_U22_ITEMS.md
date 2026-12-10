@@ -35,6 +35,7 @@ add/commit/stash/reset; the user commits).
 | Quest gives: Tito (Q-C18) Silverbough, Medin (Q-C13) Tidebreaker (instead of a random item), Xenoc's death (Q-D14) Scorpion, Bosco (Q-D17) Sundering, Corak (M32) Axiom, Roland's coffin (M39) Destiny | `source/quests/*.yml`; side-quest scenarios q-c13, q-c18, q-d14 assert the items | the three scenarios pass |
 | Held chests ART-5..8 (Cataclysm XD-12, Tranquility XD-17, Inferno P1, Wyrmcleaver FD-04) | `CHANGES_FOR_BUILT_MAPS.md` | waits for each map's rebuild |
 | Ground models, sets 16-20 (5 relief, 10 Meshy, 50 credits; 375 of 450) | `level_generation/props/items_xeen_claude/` README "Armour sets 16-20" | installed, in-game drop check |
+| Ground models, the 35 weapons, artifacts and the Slayer Sword (29 Blender `auto_weapon`, the Three-Section Staff on the nunchakas builder's `three_section` variant, 5 Meshy: 25 credits, 400 of 450); cooked for desktop and Android | props README "D-249"; review/final_u22w_*.png | installed, winding 0, in-game drop check (`ingame_check.py --u22w`) |
 
 ## Known and accepted
 
@@ -47,8 +48,5 @@ add/commit/stash/reset; the user commits).
 
 ## Open
 
-- Ground models for the 35 weapons and the Slayer Sword (D-249 Q8: Meshy for Tidebreaker, Silverbough, Amberbark,
-  Astral Conduit and Cataclysm, 25 credits, 400 of 450; the Three-Section Staff on the nunchakas builder; the rest on
-  `auto_weapon`). The ground-model agent was briefed on 2026-12-10; its record is the props README.
 - The least certain rulings (D249_DECISION.md): the katana prices, Inferno's name, the Imperial Katana at tier 6.
 - Slings and Plunder when the user wants them (ids reserved).

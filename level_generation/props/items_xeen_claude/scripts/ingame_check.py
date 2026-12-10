@@ -23,7 +23,16 @@ review/ingame_armour/ instead (drop.yml saves armour.oysav). The item rows are g
 and relics 12800-12813): the same into review/ingame_d247/ (drop.yml saves d247.oysav); deeper grids get a pair of
 close shots every three rows.
 
-    python3 -I scripts/ingame_check.py --d247 [x y z]"""
+    python3 -I scripts/ingame_check.py --d247 [x y z]
+
+`--u22` (armour sets 16-20, U-22: 12645-12659): the same into review/ingame_u22/ (drop.yml saves u22.oysav).
+
+    python3 -I scripts/ingame_check.py --u22 [x y z]
+
+`--u22w` (the third delivery, D-249: weapons 12830-12883, artifacts and relics 12814-12823, the Xeen Slayer Sword
+12500): the same into review/ingame_u22w/ (drop.yml saves u22w.oysav).
+
+    python3 -I scripts/ingame_check.py --u22w [x y z]"""
 import json
 import math
 import os
@@ -41,6 +50,11 @@ ARMOUR = range(12600, 12630)
 D247 = [*range(12630, 12645), *range(12700, 12705), *range(12710, 12715), *range(12720, 12725), *range(12730, 12736),
         *range(12740, 12744), *range(12750, 12754), *range(12760, 12764), *range(12770, 12774), *range(12780, 12784),
         *range(12800, 12814)]
+# Armour sets 16-20 (U-22).
+U22 = range(12645, 12660)
+# The third delivery (U-22, D-249): weapons, artifacts and relics, the Xeen Slayer Sword.
+U22W = [*range(12830, 12834), *range(12840, 12843), *range(12850, 12854), *range(12860, 12865), *range(12870, 12874),
+        *range(12880, 12884), *range(12814, 12824), 12500]
 
 
 def items(ids=None):
@@ -63,10 +77,10 @@ def items(ids=None):
 
 def main():
     global OUT
-    mode = next((m for m in ('--armour', '--d247') if m in sys.argv), None)
+    mode = next((m for m in ('--armour', '--d247', '--u22w', '--u22') if m in sys.argv), None)
     arguments = [a for a in sys.argv[1:] if not a.startswith('--')]
-    ids = {'--armour': ARMOUR, '--d247': D247}.get(mode)
-    name = {'--armour': 'armour', '--d247': 'd247'}.get(mode)
+    ids = {'--armour': ARMOUR, '--d247': D247, '--u22': U22, '--u22w': U22W}.get(mode)
+    name = {'--armour': 'armour', '--d247': 'd247', '--u22': 'u22', '--u22w': 'u22w'}.get(mode)
     if mode:
         OUT = os.path.join(HERE, 'review', f'ingame_{name}')
     base = [float(v) for v in arguments[:3]] if len(arguments) >= 3 else [8192.0, 4096.0, 640.0]

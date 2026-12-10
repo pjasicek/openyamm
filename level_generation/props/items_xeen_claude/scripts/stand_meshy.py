@@ -15,7 +15,8 @@ one closest to facing down becomes the floor, so a tricorn whose ribbon hangs be
 instead of floating on the ribbon's tip. Tilts over 35 degrees (`settle_limit`) are refused (the item stays as worn).
 `lay` (the gauntlets, designs.py): Meshy stands a gauntlet fingers up as painted; it is first laid down with its
 painted side up and its fingers to +Y, then settled; `lay: flat` (the Meshy rings): the thinnest principal axis turned
-up, so the ring lies on its side, then settled (designs.py `settle_limit` 60). `drop_inside` (design_overrides.yml):
+up, so the ring lies on its side, then settled (designs.py `settle_limit` 60); `lay: long` (D-249's Meshy polearms and
+staves): the longest principal axis along +Y, the thinnest up, then settled. `drop_inside` (design_overrides.yml):
 spheres [x, y, z, radius] in the stood item's frame; loose islands wholly inside one are removed after the settle (a
 stone Meshy left lying in a ring's finger hole).
 Usage: blender --background --python stand_meshy.py -- <design> [...]"""
@@ -202,6 +203,21 @@ def stand(design):
             axis.negate()
         bmesh.ops.rotate(bm, verts=bm.verts, cent=Vector(),
                          matrix=axis.rotation_difference(Vector((0, 0, 1))).to_matrix())
+    elif entry.get('lay') == 'long':
+        # A long weapon stands as painted: its longest principal axis laid along +Y (head toward +Y, where Meshy had
+        # it up) and its thinnest turned up, so a blade or a head lies on its flat side; settle then rests it.
+        import numpy
+        points = numpy.array([v.co[:] for v in bm.verts])
+        _, vectors = numpy.linalg.eigh(numpy.cov((points - points.mean(axis=0)).T))
+        long_axis = Vector(vectors[:, 2].tolist())
+        if long_axis.z < 0:
+            long_axis.negate()
+        thin = Vector(vectors[:, 0].tolist())
+        rotation = long_axis.rotation_difference(Vector((0, 1, 0)))
+        thin = rotation @ thin
+        roll = math.atan2(-thin.x, thin.z)   # about +Y: the thinnest axis onto +Z
+        matrix = (Matrix.Rotation(roll, 3, 'Y') @ rotation.to_matrix())
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=Vector(), matrix=matrix)
     elif entry.get('lay'):
         # A gauntlet stands fingers up as painted: laid down with the painted (front, -Y) side up, fingers to +Y.
         bmesh.ops.rotate(bm, verts=bm.verts, cent=Vector(), matrix=Matrix.Rotation(math.radians(-90), 3, 'X'))

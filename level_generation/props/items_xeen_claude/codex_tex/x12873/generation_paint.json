@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-model paint and material-mask orthographic view atlas\nPrimary request: Paint Image 1, the exact 1536x2048 guide atlas. Do not redraw or alter its geometry. Preserve the 3 columns by 4 rows of 512x512 cells and preserve every object at exactly the same position, size, orientation, outline, gap, and opening. Image 1 is the edit target and authoritative geometry/layout. Image 2 is the approved HD material/detail reference. Image 3 is the original icon and color reference; its magenta is background and must not appear.\nRows 1-2 — PAINT: replace grey only inside the five existing silhouettes with unlit base color for the Royal Naginata: curved steel blade; royal-blue enamel inset with gold fleurs-de-lis, fine gold scrollwork and inner swirls; gold collar; blue cloth cords and tassels; long royal-blue shaft; gold criss-cross decorative wrap; gold butt spike. Apply these materials consistently to FRONT, BACK, LEFT, RIGHT, and TOP orthographic views, scaled appropriately to each small or edge-on view. Preserve all transparent gaps.\nRows 3-4 — MATERIAL MASK: fill the corresponding same five silhouettes using only perfectly flat exact colors, with no shading, texture, outlines, gradients, or blended interior pixels. Every metal pixel including steel and gold = pure red #FF0000. Every cloth pixel including tassels and cords = pure blue #0000FF. Every enamel or gemstone pixel = pure black #000000. If any wood exists beneath the shaft finish = pure yellow #FFFF00. Use pure green #00FF00 only for leather/fur, if actually visible. Every pixel inside each silhouette must belong to exactly one category; nothing outside silhouettes.\nComposition: exact atlas from Image 1. Rows 1-2 contain the five painted views in their existing cells: row 1 has three edge/long views; row 2 has long horizontal view in column 1, front upright view in column 2, empty column 3. Rows 3-4 repeat those exact five positions as the material masks; row 4 column 3 remains empty.\nLighting/style: PAINT views are unlit base color only—no directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, sparkles, aura, or outlines. MASK views are completely flat exact category colors.\nConstraints: transparent 3:4 canvas; paint only existing grey pixels/silhouettes of Image 1; never enlarge, move, rotate, crop, redesign, or add objects; never change layout; preserve silhouette alpha and openings exactly; all area outside objects fully transparent; both empty cells fully transparent; no ground; no text; no watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "e3b43dcd03b0c88b34e75213bf9fddfd8e2791d5f6d2a3b510586e2682d41ef2"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "a4bcfd5ad3bbaf5167cf4b9e2dad3203fc42629a1c5c2a35f92370811e7a7212"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "aa96b1626565dbe6e1e5b14e08ebe7e5f689c66be0fd6f56818b2231894d81a1"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26226-6247-77a2-b5e3-fb461efe1411/exec-fe1a53cd-3026-4fb7-8963-0647433729fa.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

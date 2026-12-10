@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass on a game-asset paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 only. Image 2 is the absolute geometry, silhouette-alpha, canvas, and layout authority. Keep the 1536x2048 three-column by four-row atlas and all ten occupied cells exactly aligned to Image 2.\nCritical correction: Remove ALL red/yellow/blue/green/black material-mask color contamination from rows 1-2. The upper PAINT views must contain only Tranquility's unlit natural base colors from Images 3 and 4: white-silver engraved blade, black lacquer, ivory-white wraps, gold fittings, pearl ornament, and white/cream cloth tassels. No pure-red edge fringe, red patches, mask colors, or colored spill in rows 1-2.\nCritical correction: Clip every nontransparent output pixel in all four rows exactly to the corresponding grey silhouette alpha of Image 2. Delete every stray pixel, fringe, halo, outline, horizontal dash, or paint outside those silhouettes. Do not expand any outline. Preserve transparent gaps and holes.\nRows 3-4 MATERIAL MASK: retain only hard flat #FF0000 metal, #00FF00 leather/fur, #0000FF cloth/cord/ribbon/tassel/hair, #FFFF00 wood/bone/horn/stone/parchment/paper/wax, and #000000 gemstone/crystal/glass/pearl/enamel/liquid through glass. For this polearm, blade and all gold/silver fittings are red; wood shaft core is yellow where visible; wrapped or lacquer/enamel shaft sections are black as applicable; tassels and cords are blue; pearl/glass ornament is black. No shading or texture.\nInvariants: Do not redraw, resize, move, rotate, crop, duplicate, omit, or redesign any view. Keep the two empty cells (column 3 of row 2 and column 3 of row 4) fully transparent. Preserve the exact five silhouettes per half and every opening. Genuinely transparent background. No grid, text, labels, magenta, ground, shadows, lighting, reflections, glow, aura, or watermark.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a2622e-4d87-7ea2-b2ac-c0e35fa6d56b/exec-f958e4aa-a1be-4dc4-b4c2-46c5ddd7df4c.png",
+      "sha256": "d9e099cd8fbbb66a1881b6efb544600871cbf3716971e0147b8396aed23f5916"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "2c696848b70260c2a3c35f7ef3f64edb282f1e53d20d1572f482af642edd7e5b"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9a4c1db4b5a3354e0b4366104a656cdddf345b761aaffa228733d9a191383650"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "262427657d4607f9b58c2376a62f5987b88b142e47dd3e679cb212e9292b7c05"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2622e-4d87-7ea2-b2ac-c0e35fa6d56b/exec-8a904d97-3e6b-4a49-901d-db21f26050ac.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12822/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

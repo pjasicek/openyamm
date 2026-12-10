@@ -42,6 +42,9 @@ RELIEF_TEMPLATE = {'armor': 'armour', 'shield': 'shields', 'amulet': 'amulets', 
 WEAPON = (['metal', 'leather', 'cloth', 'horn', 'gem'], 'metal', 2400, None)
 # Route meshy (sculptural, lane S): dolls by default; the statuettes are one material (design_overrides.yml).
 MESHY = (['cloth', 'leather', 'metal', 'horn'], 'cloth', 3000, None)
+# Long weapons on route meshy (D-249's polearms and staves): Meshy stands them up as painted; stand_meshy.py lays them
+# down along +Y, as the engine's weapon models lie.
+LONG_FAMILIES = {'spear', 'staff', 'sword', 'sword2h', 'axe2h'}
 MASK_NOTES = {'horn': 'wood, bone, horn, stone, parchment, paper and other matte non-metal solids'}
 
 
@@ -78,6 +81,8 @@ def main():
                 record['lay'] = True      # stand_meshy.py: laid on its back or palm first, then settled
             elif entry['family'] == 'ring':
                 record.update(lay='flat', settle_limit=60)   # laid on its side (thinnest axis up), then settled
+            elif entry['family'] in LONG_FAMILIES:
+                record.update(lay='long', settle_limit=60)   # laid along +Y, its flat side down, then settled
         else:
             # Built to its own budget in build_xeen.py: prep must not reduce it.
             record['geometry'] = 'procedural'

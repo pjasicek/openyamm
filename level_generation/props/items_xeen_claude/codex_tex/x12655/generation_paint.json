@@ -1,0 +1,28 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D game-item paint and material-mask orthographic view atlas\nPrimary request: Correct Image 1 only where it violates transparency and flat-mask rules. Image 2 is the immutable geometry/layout guide. Keep Image 1's five painted helmet views and five mask views in exactly the guide positions, sizes, silhouettes, and orientations, including both TOP views. Do not redesign, move, enlarge, crop, rotate, or omit anything.\nCritical correction: Remove EVERY stray red, yellow, white, black, green, blue, or painted pixel outside the ten helmet silhouettes. The entire canvas outside those exact Image 2 silhouettes must be alpha 0, including all cell margins and both empty cells at row 2 column 3 and row 4 column 3. Preserve all gaps, eye slits, undercuts, and openings from Image 2 as fully transparent; specifically make the white eye-slit areas currently visible in lower mask views transparent, not white. No colored speckles, halos, fringes, brush noise, or residue outside silhouettes.\nRows 1-2 PAINT: preserve the unlit emerald-green polished plates, warm gold edging/vines, and cream-ivory matte crown on all five views. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, sparkles, aura, ground, outline, text, or watermark.\nRows 3-4 MATERIAL MASK: exactly five silhouettes, using only flat pure #FF0000 for all emerald polished plates plus every gold/metal part and flat pure #FFFF00 for cream-ivory matte crown/solid panels. Transparent gaps are alpha 0. No white. No shading, texture, gradients, outlines, semi-transparent color, or antialiased/blended internal colors. Every nontransparent silhouette pixel is exactly one allowed pure material color.\nInputs: Image 1 correction target; Image 2 exact alpha/silhouette/layout authority; Image 3 design/material reference; Image 4 palette reference.\nCanvas: 3:4 transparent canvas, ideally 1536x2048. Keep all five paint views at row 1 columns 1-3 and row 2 columns 1-2, and all five masks at row 3 columns 1-3 and row 4 columns 1-2. Only row 2 column 3 and row 4 column 3 stay empty.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "c7768998691d69c1c59453f033fd898c02324b69d105070fd4fb4411c444f2dc"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "c9645ba7d749390c0f65f6709154c199591964a5c78a99600b129528aafc11ca"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "2d63499ed8bc0c95dc05aff2b34bb0ca7fccdbf196abc78292e0beef10eef118"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a261f9-9ae2-7d42-afb9-e27d4fcbdbc3/exec-4242c2d9-b80f-4823-a505-9123985ad7eb.png",
+      "sha256": "86b7189d22b40383d5767e7bd2c6a50a51c7fb490711fd7d39f8028cb3ece0b7"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261f9-9ae2-7d42-afb9-e27d4fcbdbc3/exec-bf8a9a52-b8aa-421e-9479-a85300434c6e.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12655/paint_mask_raw_v2.png",
+  "output_sha256": "ad51a240ee8168e8737a7c961d963674f667aa33292f97da51db55529015a1c3",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

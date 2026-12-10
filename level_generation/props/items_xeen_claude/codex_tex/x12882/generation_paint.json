@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game 3D model paint-and-material-mask orthographic atlas\nCorrective regeneration: the previous generated atlas is rejected because it changed the required 3:4 canvas/layout geometry and created stray red/yellow pixels outside the lower silhouettes. Rebuild from the ORIGINAL paint_mask_guide.png spatial stencil, not from the distorted prior output.\n\nImmutable geometry requirement: output must be a transparent 3:4 atlas matching the original 1536x2048 guide composition. Preserve the exact pixel-space placements, sizes, orientations, proportions, outlines, holes, and gaps of all five grey orthographic renders in rows 1-2 and their repeated five renders in rows 3-4. Paint color only where original guide object pixels exist. Absolutely zero marks, specks, fragments, fringe, glow, or color outside those original silhouettes. Do not compress, stretch, crop, rotate, move, enlarge, shrink, redraw, reinterpret, duplicate, or omit objects. Column 3 of row 2 and column 3 of row 4 must be entirely transparent.\n\nUpper half PAINT: unlit base color on the exact grey geometry. Amberbark Staff: twisted golden-brown bark shaft wound with vines, branch-cage head, orange-gold autumn leaves, orange amber orb, aged-gold metal butt cap and fittings. Use design_reference.png as detailed appearance reference and icon_x8.png as secondary palette reference; ignore the icon's magenta background. Respect the actual low-detail side/top geometry. No directional lighting, shadows, AO, highlights, reflections, bloom, halo, aura, sparkles, outlines, text, watermark, or ground.\n\nLower half MATERIAL MASK: recolor the exact repeated guide silhouettes only with hard, flat, pure colors. #FF0000 metal including gold fittings/cap; #FFFF00 matte solid including all wood/bark/vines/leaves; #000000 amber/gem/crystal/glass. #00FF00 only if actual leather/fur geometry exists; #0000FF only if actual cloth/hair geometry exists. Every lower-silhouette pixel exactly one allowed pure color, without shading, texture, gradients, outlines, blended colors, or internal antialias blends. Preserve transparent internal openings exactly.\n\nReference roles: original paint_mask_guide.png = immutable edit target/spatial stencil; design_reference.png = appearance/detail reference; icon_x8.png = palette reference; previous generated image = failure example only (do not copy its altered geometry or stray pixels).",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "324dee24bd004fa817f75d818b4a636b439417360872fc62eb1b30cb01b8f614"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "de189918e1e9a18832d64c4c2fddd0cc043d685ca873742df221b4fa0347c1a0"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "df23576f9a8ca990b0119a49b2325267ab7ef1b2fe9a6e948514ee39ae830618"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26227-cf15-7e61-b656-d3405cd8e8bf/exec-e197fec0-48ff-473c-9964-1d063b48e21d.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12882/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

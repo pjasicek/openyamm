@@ -1,0 +1,28 @@
+{
+  "prompt": "Edit paint_mask_guide.png directly as the fixed geometry, silhouette, placement, and atlas-layout lock. Use design_reference.png for approved material/detail and icon_x8.png for color. Output one transparent 1536x2048 PNG, exactly three columns by four rows of 512x512 cells. Preserve every guide object in exactly the same position, size, orientation, outline, gaps, and openings; paint only inside grey silhouettes. Rows 1-2: unlit base color for the Master Katana, with steel blade and engraved gold pattern, ornate gold dragon guard, dark green cord-wrapped grip, gold fittings, and green tassel; no lighting, shadows, AO, reflections, glow, ground, outlines, or text. Rows 3-4: identical silhouettes as flat material masks using only #FF0000 metal, #00FF00 leather/fur, #0000FF cloth/cord/tassel, #FFFF00 matte solid/wood, and #000000 gems/enamel/glass; no shading, texture, gradients, or antialiased color blends inside. Keep row 2 column 3 and row 4 column 3 fully transparent. Lock the TOP view in row 2 column 2 and its duplicate mask in row 4 column 2. Actual alpha transparency everywhere outside silhouettes.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "da4dcb9575ef207ab7b6e82b6da8395233b595aa5381af355cde459768dde28f"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "213d4bae8a532957dfdfb056aadf04137354392ed43460ee76263e54b4262b63"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "1df5d62718918404dbbbac9abec7b01bc99ad0c8175a3b41042c5c791e5cd769"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26239-0b3e-7ca3-bc0e-b3f91c7c745a/exec-51f7cd2a-c868-4021-9575-e88b6d752174.png",
+  "original_size": {
+    "width": 1086,
+    "height": 1448
+  },
+  "output": "paint_mask_raw_v2.png",
+  "output_sha256": "9f800c5dd20e2d39cafc7b933a33b899776fa6f719915a50b102680c7ba17818",
+  "size": {
+    "width": 1536,
+    "height": 2048
+  }
+}

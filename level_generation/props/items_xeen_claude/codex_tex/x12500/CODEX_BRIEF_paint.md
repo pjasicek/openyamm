@@ -10,7 +10,7 @@ Task: use your built-in image generation tool to paint the guide sheet. Output O
 and a 3:4 canvas (1536x2048 or the tool's nearest 3:4 size), the same layout, each object in exactly the same position,
 size and outline as its grey guide. Paint the grey objects only; never redraw, enlarge, move or redesign them.
 
-- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Xeen Slayer Sword: a long two-handed sword whose blade is clear pale blue crystal edged with thin bright steel along both sides, the crystal visibly see-through and faintly lit from within; a plain steel cross guard and a long leather-wrapped grip.
+- Rows 1-2 (PAINT): the unlit base colour of the item on each view: Xeen Slayer Sword: a long two-handed sword lying flat: a translucent pale blue crystal blade with glowing blue-white veins and a gold fuller, an ornate gold cross guard with blue gems and a crescent moon, a dark blue grip wound with gold, a gold pommel with a blue gem.
 - Rows 3-4 (MATERIAL MASK): the same five silhouettes filled with FLAT pure colours only, no shading, no texture, no
   outlines, no antialiased colour blends inside:
   - pure red #FF0000: every metal part (steel, iron, chain mail, gold, silver, bronze, copper, brass)
@@ -22,7 +22,7 @@ size and outline as its grey guide. Paint the grey objects only; never redraw, e
 - `design_reference.png`: the approved HD painting or master of the item, the material and detail reference.
 - `icon_x8.png`: the original game icon (magenta is background), the colour reference.
 
-Object: Xeen Slayer Sword: a long two-handed sword whose blade is clear pale blue crystal edged with thin bright steel along both sides, the crystal visibly see-through and faintly lit from within; a plain steel cross guard and a long leather-wrapped grip
+Object: Xeen Slayer Sword: a long two-handed sword lying flat: a translucent pale blue crystal blade with glowing blue-white veins and a gold fuller, an ornate gold cross guard with blue gems and a crescent moon, a dark blue grip wound with gold, a gold pommel with a blue gem
 
 - Facets, engravings, scrollwork and inner swirls follow the design reference, scaled to each view.
 - Keep every gap and opening exactly as in the guide and fully transparent.

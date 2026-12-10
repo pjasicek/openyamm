@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-model paint and exact material-ID mask orthographic atlas\nCORRECTIVE REGENERATION: Image 1 is an immutable geometry/layout stencil. Copy its 1536x2048 three-column by four-row transparent atlas exactly. Change ONLY pixels inside its grey silhouettes. Preserve every object's exact position, scale, orientation, outline, gap, and opening. Absolutely no paint may extend outside a guide silhouette. Do not redraw, reshape, thicken, enlarge, move, rotate, crop, duplicate, or omit anything.\nInput images: Image 1 is the exact edit target and mandatory silhouette stencil. Image 2 is the approved Elite Naginata detail/material reference. Image 3 is the color reference; ignore its magenta background.\nROWS 1-2 PAINT: replace grey inside the five upper silhouettes with flat unlit base color. Curved steel blade; teal enamel inset with fine gold edging, engravings and scrollwork; gold collar; teal cloth cords and tassels; long deep-teal leather-covered shaft with gold criss-cross wrap, gold rings and fittings; gold-framed dark teal gemstone/crystal insets; gold butt spike. Adapt Image 2's detail to each exact orthographic view. No lighting, highlights, shadows, AO, reflections, gradients caused by lighting, outlines, effects, or background.\nROWS 3-4 MATERIAL MASK: this half is a machine-readable segmentation mask, NOT artwork. Fill every lower silhouette pixel with ONLY these literal solid RGB values:\nmetal, including all steel and gold = #FF0000;\nleather shaft covering = #00FF00;\ncloth tassels and cords = #0000FF;\nexposed wood or other matte non-metal solid = #FFFF00;\nenamel and gemstones/crystal = #000000.\nUse hard-edged, perfectly uniform region fills. No shading, texture, gradients, noise, highlights, shadows, outlines, feathering, color variation, or colored fringes. No near-red, near-green, near-blue, near-yellow, or near-black: exact hex colors only. Every opaque interior pixel in rows 3-4 must be exactly one of those five colors.\nEverything outside all silhouettes must be fully transparent. Preserve all transparent holes. Column 3 of row 2 and column 3 of row 4 must remain fully empty and transparent. No text, labels, grid, ground, glow, halo, sparkles, or aura.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "2994cfdeb721fe91c51b435ed62ef0e46b2d05cef7ca776683915e91d0052cf3"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "13351d3ab0caacc30b647b63b4f0020e2d0a7e3c95fa58cb729a1e8590837c35"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "708aae554e762b33754e87e9eb5e1160de172466154f945a13108a007623331b"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26225-03cd-7783-95bb-9505970a7b36/exec-dccb4b66-4242-4c67-9ab5-32209744171e.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

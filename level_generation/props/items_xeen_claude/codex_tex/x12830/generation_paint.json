@@ -1,0 +1,28 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game asset paint + material-mask orthographic view atlas\nCorrective pass (the only correction): Image 1 is the immutable geometry/layout/alpha-mask authority. Image 4 is the first painted attempt. Retain the useful bardiche painting/material assignment from Image 4, but correct its visible colored speckles, halos, ragged protrusions, and any silhouette drift by forcing every object's outer boundary, internal gap, position, scale, and orientation to match Image 1 exactly. Do not invent, redraw, enlarge, move, rotate, crop, or redesign any geometry.\nCanvas/layout: ONE transparent 3:4 PNG, nearest supported size to 1536x2048; exact three-column by four-row cell arrangement from Image 1. Five views in rows 1-2 and the same five registered views in rows 3-4. Column 3 of row 2 and column 3 of row 4 fully empty and transparent.\nRows 1-2 PAINT: paint only pixels belonging to the existing grey silhouettes with unlit base color. Bardiche materials: worn iron crescent blade/socket/top spike/back spike/rings/butt spike; warm-brown wooden haft; dark-brown leather grip wraps. Image 2 is the approved construction/detail/material reference. Image 3 is color reference; its magenta is background, not part of the object. Preserve orthographic geometry. No edge colors or pixels outside the exact guide silhouettes.\nRows 3-4 MATERIAL MASK: same silhouettes and exact registration as Image 1. Use ONLY flat exact RGB fills: metal #FF0000, leather #00FF00, wood #FFFF00. No shading, texture, gradients, outlines, semi-transparent colored fringe, or stray pixels. Every silhouette pixel gets one category and every pixel outside remains transparent. Do not use blue or black because this bardiche has no cloth/hair or gemstone/glass.\nHard constraints: fully transparent background and gaps; no colored halos or debris; no antialiased color blends inside masks; no lighting, shadows, ambient occlusion, reflections, highlights, glow, ground, text, borders, or watermark. Output only the atlas image.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "e8b9364d118742b221066a1b3aaa1fea91919bb1a33f98642c3195a2a4d573a3"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "fb2a57b9328c0f8a043ac19eaa1c3e6dbecf504887d16455fa1891efba3141d4"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "b4068cd989a314a8591cd090d9775c962dab9e60fe523a83c59154a62dab3850"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a2621b-84e5-7f42-8fb7-9427739494f9/exec-037ca5f3-3e80-4add-a770-3836955ebc5b.png",
+      "sha256": "b4fedc07761f28c074776e5c021ebfe6927a0e846cfab033250a1a3f49e82354"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2621b-84e5-7f42-8fb7-9427739494f9/exec-0b4ab35c-2188-490f-bb3b-4cf32662ca9d.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "65943d5d65d1c20412687fbcf3cd8aa915d1fa9646ab37e9b1b8c957ccf02201",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

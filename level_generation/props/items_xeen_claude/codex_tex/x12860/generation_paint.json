@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-model paint and material-mask orthographic atlas\nPrimary request: Paint ONLY the grey katana silhouettes in Image 1, preserving its exact 3-column by 4-row atlas layout on a transparent 3:4 canvas. Image 1 is the immutable geometry/layout/alpha guide. Image 2 is the approved material and detail reference. Image 3 is the original color reference; its magenta is background and must not appear.\n\nLOCKED INVARIANTS: Keep every katana object at exactly the same position, size, rotation, outline, silhouette, thickness, gaps, and openings as Image 1. Do not redraw, reshape, enlarge, move, crop, duplicate, or redesign anything. Do not paint any pixel outside the existing grey silhouettes. Keep all background pixels fully transparent. Keep the empty cell at column 3 row 2 and column 3 row 4 fully transparent. Preserve the 1536x2048 canvas and all twelve 512x512 cell boundaries/layout if supported; otherwise use the nearest exact 3:4 canvas without changing relative placement.\n\nROWS 1-2 — PAINT: Replace grey only with unlit base color for the exact katana model in each of the five orthographic views: a long slightly curved polished steel blade; small dark iron guard, collar, and metal pommel; long brown cord-wrapped grip with the reference's diamond pattern and pale under-wrap visible through the diamonds. Follow Image 2's approved worn steel, dark iron, brown cord, facets, and fine details, projected consistently into every view and scaled to each view. Use Image 3 only for color identity. Base color/albedo only: no scene lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, halo, sparkles, aura, ground, outlines, labels, or text.\n\nROWS 3-4 — MATERIAL MASK: Fill the same five existing silhouettes with FLAT exact pure colors, assigned by physical material, with hard color boundaries and no shading, texture, gradients, outlines, or blended colors inside:\n- #FF0000 red: blade, guard, collar, pommel, rivets, and every other metal part.\n- #0000FF blue: brown grip wrapping cord, because cord is cloth.\n- #FFFF00 yellow: any exposed matte solid grip core if visible through the cord diamonds.\nUse #00FF00 only for actual leather/fur if present; use #000000 only for gemstone/crystal/glass/pearl/enamel/liquid if present. Every pixel inside each mask silhouette must be exactly one of #FF0000, #00FF00, #0000FF, #FFFF00, or #000000. Nothing outside silhouettes.\n\nAvoid: any opaque background; magenta; altered silhouettes; changed atlas layout; anti-aliased mixtures inside mask regions; shadows; lighting; reflections; extra ornament; scenery; captions; watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "8a3c5d1d9357a4555dc7c0989dfb80d5284cf6e1c8db0f2bedc6428a09d37804"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "4be06ee4f9237445c0197e80d9b457513b7e1684bdd78f618190570cfa31bf04"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "fbec46be72880c5d5dbdb88fcc77d82d93c2adff6b0d9916311473cc7e16729a"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26221-f134-76b1-a111-60d3389167dd/exec-c910fa91-a356-46ad-8d51-11ae0016270e.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "c5e892b059459ab588870ba7798de3df8d39d5ca31e6269743549380c0f4353b",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

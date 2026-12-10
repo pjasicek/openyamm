@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective final texture atlas for an ornamental fantasy game prop\nPrimary request: Correct the first attached generated atlas using the second attached paint_mask_guide.png as the absolute pixel-position, silhouette, scale, and layout authority. Keep the existing 3-column by 4-row 3:4 atlas. Do not invent or alter geometry.\nCritical correction: In rows 1-2, remove every red or blue mask-color spill, colored fringe, halo, stray pixel, and colored backing shape. The painted views must contain only the unlit finished prop colors inside the exact grey guide silhouettes. The prior painted central upright view has a clearly wrong bright red shape behind and beside its long silver section: remove it completely. Restore transparency anywhere outside the exact guide silhouette and in every original gap/opening.\nRows 1-2 PAINT: five clean orthographic views in exact guide positions and outlines, matching the design reference and icon: long curved silver-and-gold ornamental section with restrained gold etched scrollwork, gold crane ornament, dark navy cord wrap, gold fittings and chain, blue and gold tassels, round gold end cap. Unlit base colors only: no lighting, shadows, AO, highlights, reflections, glow, outlines, or background.\nRows 3-4 MATERIAL MASK: retain five corresponding exact guide silhouettes, but clean all jagged protrusions, speckles, fringes, and pixels outside those guide silhouettes. Fill every interior silhouette pixel with only hard-edged flat pure colors: #FF0000 metal (silver and gold components, fittings, chain, end cap); #0000FF cloth (cord wrap and tassels); #00FF00 leather/fur; #FFFF00 matte non-metal solids; #000000 gems/glass/enamel/liquid. No shading, texture, gradients, antialias blends, or outlines inside.\nHard invariants: use paint_mask_guide.png, not the previous generation, for all object boundaries and placement. Each object remains exactly the same position, size, orientation, thickness, and outline as the guide. Do not redraw, enlarge, move, rotate, crop, redesign, or add components. All guide gaps remain transparent. All pixels outside guide silhouettes remain transparent. The empty cell at column 3 row 2 and column 3 row 4 stays fully transparent. No text, labels, borders, ground, watermark, or extra objects.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "0c47b1e801965594c278b1e1744bea62447c4f33a7b32ed51ec71611e3a6a727"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e627b93703e54025c7012e7b9705ca3f5c0335b075e5e5463929d5987eabadec"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "6cbaa657a7768eb457a6cebced29b16637b967962cf383bb59af4436ee81f91f"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2622c-97c2-7361-95f4-b0e2e66c3b0f/exec-3ab46dde-d746-4eb0-80da-7f34edf7e14a.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "c8bec3ec4cbedb02ff0c28b081a95d59cd5d8dbf8292ead0ce47045744711e1a",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

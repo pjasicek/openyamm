@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-model paint and material-mask orthographic view atlas\n\nPRIMARY REQUEST\nPaint Image 1, the 1536x2048 transparent guide atlas, while preserving it as an exact locked template. Produce one transparent PNG with the same 3:4 canvas, same 3 columns by 4 rows of 512x512 cells, and every rendered sword view in exactly the same position, size, orientation, outline, thickness, and silhouette as Image 1. Paint only the existing gray object pixels. Never redraw, enlarge, shrink, move, rotate, reshape, redesign, crop, or add an object.\n\nINPUT ROLES\nImage 1 paint_mask_guide.png: exact edit target and immutable layout/silhouette/alpha template.\nImage 2 design_reference.png: approved material, finish, engravings, guard, grip, and wavy temper-line detail reference.\nImage 3 icon_x8.png: original game color reference only; its magenta background must not appear.\n\nLAYOUT — DO NOT CHANGE\nRows 1–2 are the PAINT atlas: the same five orthographic sword renders already present in Image 1 (FRONT, BACK, LEFT, RIGHT, TOP) and one empty cell.\nRows 3–4 are the MATERIAL MASK atlas: the repeated same five silhouettes and one empty cell.\nColumn 3 of row 2 and column 3 of row 4 must remain completely empty and transparent.\nAll space outside the exact existing silhouettes must remain fully transparent. Preserve every gap and opening inside the guide as transparent.\n\nROWS 1–2: PAINT\nPaint the exact gray models as an unlit base-color Tempered Katana: long, slightly curved polished neutral steel blade with a visible wavy temper line; octagonal dark steel guard; black cord-wrapped grip with a white diamond pattern. Follow Image 2 for facets, engraving, scrollwork, inner swirls, metal tones, blade construction, and grip pattern, scaled appropriately to each orthographic view. Follow Image 3 for the restrained steel, dark guard, black wrap, and pale diamonds. Use diffuse base color only: absolutely no scene lighting, cast shadows, ambient occlusion, hot highlights, mirror reflections, glow, halo, sparkles, aura, ground, labels, outlines, or text.\n\nROWS 3–4: MATERIAL MASK\nFill every pixel of each repeated sword silhouette with exactly one flat pure categorical color, respecting the Image 1 silhouette and transparent gaps:\n- #FF0000 pure red for every metal part, including the complete steel blade, metal collar, octagonal dark steel guard, and metal pommel/end fittings.\n- #0000FF pure blue for every cord part, including the black grip wrapping.\n- #FFFF00 pure yellow for every matte non-metal solid, including the pale/white grip diamond inlays or exposed underlayer.\nUse no green and no black unless an actual leather/fur or gemstone/glass part exists; this katana does not require either.\nThe mask must contain only exact #FF0000, #0000FF, and #FFFF00 inside silhouettes, plus transparent pixels outside. No shading, gradients, texture, outlines, antialias-color blends, near-colors, labels, or legends. Every silhouette pixel must receive exactly one allowed pure mask color.\n\nHARD INVARIANTS\nChange only the gray object pixels of Image 1. Preserve exact object boundaries and alpha. Keep transparent background. Preserve all five views in both halves. Preserve both empty cells. No additional content. No text. No watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "39bec55befc6173b63d5463b32bf1c69947e0abdd6a5d78fe23962abc333aff0"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "d21680935137552f35184c364c1a2b3814a73345acfb9a3aebaff063496467f3"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "0cee1b409dfa96b98de78a20f121d6a099037a07e5c7608d6952ef475cad4cb0"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26222-19dd-7570-8a8a-48936913fb79/exec-8dea88e4-e7d0-4c8a-b85b-5a58932df667.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "9f2779452353bb884a02d7bc1e3d0ca8af7bb6625f88241bb96a671e26c26544",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

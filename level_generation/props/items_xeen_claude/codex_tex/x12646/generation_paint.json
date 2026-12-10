@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass on a transparent 3:4 game-model paint and material-mask orthographic atlas\nPrimary request: Correct Image 1. Keep its upper PAINT half visually unchanged, but make all atlas object placements and alpha boundaries conform exactly to Image 2, the immutable guide. Fix the lower MATERIAL MASK half so there are absolutely no colored speckles, halos, fragments, strokes, outlines, or pixels outside the five guide silhouettes.\nInput images: Image 1 is the generated atlas to correct; Image 2 is the immutable 1536x2048 layout, position, silhouette, gap and alpha target; Image 3 is the approved helmet detail reference; Image 4 is the original color reference with magenta background.\nCritical geometry invariant: Image 2 alone controls canvas layout, positions, size, outer contours, openings, eye slits, gaps, holes and empty cells. Do not redraw, reshape, move, enlarge, crop, rotate or redesign any object.\nUpper half (rows 1-2): preserve Image 1's unlit worn-gold Sunforged Helmet paint and sand-colored ragged striped cloth appearance; retain transparency outside Image 2 silhouettes and inside all guide openings. Empty row 2 column 3 stays fully transparent.\nLower half (rows 3-4): use only exact flat colors. All helmet metal is #FF0000. All veil/cloth, including faded stripe regions, is #0000FF. Use #00FF00 only if actual leather/fur exists, #000000 only if actual gem/glass/enamel exists, and #FFFF00 only if actual matte wood/bone/horn/stone/paper/wax exists. Every guide-silhouette pixel receives exactly one allowed category color.\nLower-mask cleanup is mandatory: no shading, texture, engraving lines, seam lines, thin dark outlines, gradients, highlights, antialias-color blends, grey, red edge halos, blue edge halos, or isolated pixels. Remove every blue or red speck currently floating in transparent space. Preserve every guide hole and opening as transparent. Empty row 4 column 3 stays entirely transparent.\nWhole sheet: genuinely transparent outside the exact guide silhouettes; no background, ground, shadows, text, labels, glow or aura.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a261e8-af8e-7241-967d-6ace34f3671c/exec-ca7c66f2-5fb5-4521-bf24-0bcb88c6718f.png",
+      "sha256": "222b004df33df7474cabbbc2446549e3e0cfebc322f8360ee3f4b582f23ce6e3"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "69cb3b181da96514cbf3db94b3e5b759e41a0cffcc2a16cfe70c69a2306a9e44"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "aa0f5e902225eac47085a14fca1f0a3cf0913b9db88354e1a2ccca3f9ec20a02"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "d2376db3bf20a9f05565acb8cc9f667f65a15eedcd6ddf629eb5281e679d1213"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a261e8-af8e-7241-967d-6ace34f3671c/exec-c353c46c-b46c-4cee-ac0f-1fe4382c3a36.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12646/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

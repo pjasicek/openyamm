@@ -1,23 +1,24 @@
 {
-  "prompt": "Edit the FIRST image, the transparent grey orthographic atlas, in place, preserving its alpha stencil precisely. Second image is the detail reference, third is the color reference (ignore magenta). Output a transparent 1536x2048 portrait PNG, exactly 3 columns x 4 rows of invisible square cells. Only fill existing grey pixels. First two rows are unlit base colors. Row 1: tiny pommel end-on, tiny blade tip end-on, thin horizontal edge view pointing left. Row 2: thin horizontal edge view pointing right, upright broad blade view, empty. The long two-handed Xeen Slayer Sword has clear pale ice-blue crystal with elongated internal facets and a faint inner light, thin bright steel edges, a plain steel crossguard, brown leather wrapped grip and steel pommel. Match reference details at scale. No cast shadows, highlights, outlines, glow halo, lettering or ground. Rows 3 and 4 exactly duplicate the five projections directly above but as flat opaque material ID masks: all crystal solid PURE BLACK #000000, all steel pure RED #FF0000 (including both thin outer blade edges, guard, grip collars and pommel), all leather pure GREEN #00FF00. No blended colors, shading or texture in masks. No cloth or wood on this item. Keep all blank space, gaps and the last cells of rows 2 and 4 entirely transparent. Do not enlarge or move anything. Center each view exactly where it appears on first input.",
+  "prompt": "Use case: precise-object-edit. Correct the immediately previous generated atlas. Use paint_mask_guide.png as the exact pixel-placement and silhouette authority and design_reference.png plus icon_x8.png only as paint references. Output one transparent 3:4 portrait PNG matching the guide, ideally 1536x2048 or the closest supported 3:4 size. Treat every gray guide object as a locked mask: recolor only within the exact silhouettes and preserve positions, sizes, orientations, outlines, thicknesses, holes, gaps, and empty cells. Upper rows: unlit base color for the Xeen Slayer Sword, with pale translucent-blue crystal blade and internal blue-white veins, gold fuller and ornament, blue gems and crescent moon, dark-blue leather grip with gold winding, and gold pommel. No external glow, fringe, aura, outlines, shadows, AO, reflections, sparkles, text, ground, or background. Lower rows: fill every silhouette pixel with exactly one flat opaque material category: #FF0000 metal including gold; #00FF00 leather/fur including grip wrap; #0000FF cloth/hair; #FFFF00 matte non-metal solid; #000000 gemstone/crystal/glass/enamel including the entire crystal blade and all gems. No other colors, shading, texture, gradients, gray, white, semitransparency, or antialiased blends inside lower silhouettes. Transparent outside. Exact locked silhouettes, exact atlas alignment, true transparency, and 3:4 output are more important than decorative detail.",
   "inputs": [
     {
-      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12500/paint_mask_guide.png",
-      "sha256": "d6e37c0e9b9acd5eb4ddd493f1fcdd9a988b9e2e772acca71dd81eb4e9ceb5c5"
+      "path": "design_reference.png",
+      "sha256": "ed2e96acb75ac0687e6dfed3b124851fa6cb4b7c109dc5710c7afde8fa51b47c"
     },
     {
-      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12500/design_reference.png",
-      "sha256": "95be217eebf1e876a83d016cd1b26c7758b2e59870cdafdf1c6c15ed6ef16bf3"
+      "path": "icon_x8.png",
+      "sha256": "4fa59552ac121ed4af5ea5d5dfa41f9e768bb4e423aee4b089141eb4d69ad817"
     },
     {
-      "path": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12500/icon_x8.png",
-      "sha256": "c78f97889ce1e46e7d7d3f71230a0c69f0af13aa034fb70fd04d0e00a70eee91"
+      "path": "paint_mask_guide.png",
+      "sha256": "6b755c4a4a478157983a4ad1344836c9953d0f39760efe89deb6730b962c04e9"
     }
   ],
-  "original_output_path": "/home/pjasicek/.codex/generated_images/01a1f924-649f-73b1-bd3f-85184c6727c8/exec-716087c9-473d-4259-81ea-d1e26011bf45.png",
-  "output": "/home/pjasicek/github/OpenYAMM/level_generation/props/items_xeen_claude/codex_tex/x12500/paint_mask_raw_v1.png",
-  "size": [
-    1086,
-    1448
-  ]
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a2622f-43c9-7b41-8c9b-48d4cc389e75/exec-ae6bd694-19a2-41a8-9e25-78db268b7d5f.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "b9dc1056d3c60c5b1bf60bab1dcb41237e28bf922008a9f0e83031411e5453b5",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
 }

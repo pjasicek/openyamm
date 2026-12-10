@@ -1,0 +1,21 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-asset paint and material-mask orthographic texture atlas\n\nInput images:\n- paint_mask_guide.png is the EDIT TARGET and exact geometry/layout constraint.\n- design_reference.png is the approved material/detail reference only.\n- icon_x8.png is the original color reference only; its magenta background must not appear.\n\nPrimary request: Paint the existing grey sword silhouettes in paint_mask_guide.png without changing any silhouette pixel placement, outline, size, orientation, view, gap, or cell layout. Return one 3:4 PNG atlas matching the guide.\n\nCanvas/layout invariants:\n- Preserve the exact 1536x2048 three-column by four-row atlas layout, or nearest exact 3:4 size.\n- Preserve each of the ten occupied objects in exactly the guide's position, size, orientation, and outline.\n- Never redraw, enlarge, shrink, move, rotate, redesign, crop, or invent geometry.\n- Keep every opening/gap transparent exactly as in the guide.\n- Row 2 column 3 and row 4 column 3 remain completely empty and transparent.\n- Background outside objects must be genuinely fully transparent (alpha 0), never white, black, magenta, checkerboard, or any other visible fill.\n\nRows 1-2 — PAINT:\nPaint only the five grey orthographic renders as an unlit base-color flamberge: long wavy flame-shaped polished steel blade, simple steel crossguard with curled ends, brown wrapped-leather grip, round steel pommel. Follow the design reference for scaled facets, subtle engravings/scrollwork, bevel structure, darker central fuller line, and painted edge highlights. Polished steel must have readable bevels and tonal structure rather than flat pale grey. Grip must visibly read as brown wrapped leather. Crossguard and pommel are steel.\nNo scene lighting, cast shadows, ambient occlusion, photographic reflections, blown hot highlights, glow, halo, sparkles, aura, ground, added outline, or text.\n\nRows 3-4 — MATERIAL MASK:\nFill the corresponding five guide silhouettes using ONLY perfectly flat exact palette colors, with no shading, texture, outline, or internal antialiased color blends:\n- #FF0000 pure red for every metal pixel: blade, crossguard, metal grip fittings, pommel.\n- #00FF00 pure green for leather: the wrapped grip.\n- #0000FF pure blue only for cloth/hair, if present (none expected).\n- #FFFF00 pure yellow only for matte non-metal solids, if present.\n- #000000 pure black only for gemstone/glass/enamel/liquid, if present.\nEvery pixel inside each mask silhouette must be exactly one palette color; no grey or near-colors. Nothing outside silhouettes.\n\nCritical TOP-view correction:\nThe top view in row 2 column 2 and its matching mask in row 4 column 2 must preserve the exact thin grey guide outline, position, and size; do not substitute a front-facing sword.\n\nConstraints: change pixels only within the guide silhouettes; retain exact atlas registration; transparent RGBA output; no text; no watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "9a18093ca6ef2a77a40c93e1e7ab42bbf0ee4bfda0154ffa91a9efd2815ac6c7"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "b772ebe194c8d828fc7a906f81332547f92a596c90c9c1ce3276861f4400346e"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "e54be670f92c0f09bfdc2b4dad83a50757221491e232018d7f271d53ac13603c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26239-0b43-7070-aaa0-396f8f9bb1b1/exec-1fbea24a-4387-4508-a4d6-2ee44faf5e48.png",
+  "output": "paint_mask_raw_v2.png",
+  "output_sha256": "e65ded01ee266b9826f9928075bf2674e8c7b0aa5c9c0e701ef0d42b1df5a2d5",
+  "size": [1086, 1448]
+}

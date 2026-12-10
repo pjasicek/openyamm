@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game asset texture-paint and material-mask orthographic view atlas\nPrimary request: Paint the attached 1536x2048 guide sheet exactly as specified below. Image 3 (paint_mask_guide.png) is the edit target and absolute geometry/layout authority. Image 1 (design_reference.png) is the approved material/detail reference. Image 2 (icon_x8.png) is the original color reference; its magenta is background only.\n\nCanvas and layout: Preserve the edit target's transparent 3:4 canvas, three columns by four rows of 512x512 cells. Preserve each of its five model views in rows 1-2 and the repeated five views in rows 3-4 at exactly the same position, size, orientation, outline, gaps, openings, and pixel silhouette. Do not redraw, enlarge, move, rotate, reshape, or redesign any object. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\n\nRows 1-2 — PAINT: Replace grey only within the guide silhouettes with unlit base color for a Three-Section Staff: three equal straight rods in a line, joined end-to-end by short steel chains; deep red lacquered wood; painted/sculpted gold dragons following the approved reference; gold ornamental bands at every rod end; black wrapped grips at the two outer ends. Carry the approved facets, engravings, Greek-key borders, lotus-like bands, dragon scrollwork, and inner details into each orthographic view at the scale permitted by that view. Use the reference's rich dark red lacquer, warm antique gold, black wrapping, and dark steel chain accents. Base-color/albedo appearance only.\n\nRows 3-4 — MATERIAL MASK: Fill the same five repeated silhouettes with flat, exact, hard-edged material-ID colors only. Every pixel inside each silhouette must have exactly one category and nothing may appear outside:\n- #FF0000 pure red: every metal part, including all chains and gold/brass bands and gold dragon ornament.\n- #00FF00 pure green: leather and fur, including black wrapped grips only if those wraps are leather.\n- #0000FF pure blue: cloth and hair.\n- #FFFF00 pure yellow: every matte non-metal solid, especially all lacquered wooden rod bodies.\n- #000000 pure black: gemstone, crystal, glass, pearl, enamel, or liquid seen through glass.\nNo shading, texture, gradients, highlights, outlines, antialias-colored blends, or intermediate colors inside the material-mask silhouettes. Preserve transparent holes between chain links and all guide gaps.\n\nConstraints: Transparent background. Paint only pixels belonging to the existing grey objects. Preserve all transparent negative space. No lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow, halo, sparkles, aura, ground, outlines, labels, or text. The top paint views and lower mask views must register exactly to the guide's duplicated silhouettes. Output one PNG at the tool's nearest 3:4 size.",
+  "inputs": [
+    {
+      "path": "design_reference.png",
+      "sha256": "cf26ba425b70fe05cd52d598f68f8758e5b637152485f215b52a65deadcfc1a3"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "ef8588847613a494e7bb189822c4cd1b8e7d2daaab3805d9971ba97c07545b38"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "693d8aec6e529fd9c13181b5452de812d008e39acd435483dd7526f30a775822"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a26226-fcc4-7b83-b8f4-147ccae1106a/exec-2bb83a40-62c3-4756-b12f-53cb7ac1a129.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}
