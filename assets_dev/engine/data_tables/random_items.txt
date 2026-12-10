@@ -1290,7 +1290,7 @@ Item #	Pic File	1	2	3	4	5	6
 1286	7item192	0	0	0	0	0	3	Day of Protection
 1287	7item192	0	0	0	0	0	3	Hour of Power
 1288	7item192	0	0	0	0	0	3	Sunray
-1289	7item193	0	0	0	0	0	2	Divine Intervention
+1289	7item193	0	0	0	0	0	0	Divine Intervention
 1290	7item190	0	0	0	3	0	0	Reanimate
 1291	7item190	0	0	0	3	0	0	Toxic Cloud
 1292	7item190	0	0	0	0	4	0	Vampiric Weapon
@@ -2006,7 +2006,7 @@ Item #	Pic File	1	2	3	4	5	6
 2002	book4	0	0	0	0	0	3	Hour of Power
 2003	book5	0	0	0	0	0	3	Paralyze
 2004	book5	0	0	0	0	0	3	Sun Ray
-2005	book5	0	0	0	0	0	2	Divine Intervention
+2005	book5	0	0	0	0	0	0	Divine Intervention
 2006	book1	0	0	0	3	0	0	Reanimate
 2007	book1	0	0	0	3	0	0	Toxic Cloud
 2008	6book2	0	0	0	0	4	0	Mass Curse

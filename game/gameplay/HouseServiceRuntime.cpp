@@ -939,12 +939,23 @@ std::vector<InventoryItem> generateShopSpecialStock(
         allowDuplicates);
 }
 
+// MM7's Divine Intervention book, which the Archmage promotion takes, and "Got the Divine Intervention": the party
+// found the lost book in MM7's Breeding Zone (7d10, chest event 195).
+constexpr uint32_t Mm7DivineInterventionBookItemId = 1289;
+constexpr uint32_t DivineInterventionFoundQBit = 751;
+
 std::vector<InventoryItem> generateGuildSpellbookStock(
     const ItemTable &itemTable,
     const HouseEntry &houseEntry,
+    const Party &party,
     std::mt19937 &rng,
     size_t shelfSize)
 {
+    // MM7's guilds do not sell Divine Intervention until the party has found the lost book (MMMerge's
+    // GuildRefilled, StdQuestsFunctions.lua:399-409, holds back the book its guilds sell). MM8's Guild of Light sells
+    // its own book from the start, as MM8 does.
+    const bool mm7DivineInterventionSold = party.campaign().hasQuestBit(DivineInterventionFoundQBit);
+
     // Each school the guild teaches has a shelf of its own, the shelves one after another, as in MM8 (MM8-Rel.exe
     // 0x4b6e13: shelf (house - 139) x 12 + school). The guild rule is the highest spell number sold within each school.
     // Each spell is sold as the first book of the guild's world, so every continent keeps its own book design.
@@ -966,6 +977,11 @@ std::vector<InventoryItem> generateGuildSpellbookStock(
             const std::optional<uint32_t> itemId = itemTable.spellbookItemIdForSpell(
                 spellRange->first + spellInSchool,
                 houseEntry.worldId);
+
+            if (itemId && *itemId == Mm7DivineInterventionBookItemId && !mm7DivineInterventionSold)
+            {
+                continue;
+            }
 
             if (itemId)
             {
@@ -1186,6 +1202,7 @@ CampaignState::HouseStockState &ensureHouseStockGenerated(
         generateGuildSpellbookStock(
             itemTable,
             houseEntry,
+            party,
             rng,
             spellbookCount);
     const ItemRules &itemRules = gameRulesFor(&party).items;

@@ -179,6 +179,13 @@ TEST_CASE("MAW prices and drops the arcane books as their Dark counterparts; MM9
     // The sealed Arcane book after MAW's nine.
     REQUIRE(items.get(980) != nullptr);
     CHECK_EQ(items.get(980)->name, "Arcane Magic Book");
+
+    // MM7's and MM6's Divine Intervention books come from the Breeding Zone and the Dragonsand obelisk treasure only
+    // (DEVIATIONS.md #218); MM8's drops as in MAW.
+    const std::array<int, 6> noWeights = {};
+    CHECK(items.get(1289)->randomTreasureWeights == noWeights);
+    CHECK(items.get(2005)->randomTreasureWeights == noWeights);
+    CHECK_GT(items.get(487)->randomTreasureWeights[5], 0);
 }
 
 TEST_CASE("the arcane spellbook page comes after Dark and names its eleven spells")

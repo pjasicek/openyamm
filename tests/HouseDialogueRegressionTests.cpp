@@ -3656,6 +3656,63 @@ TEST_CASE("MM8 guilds sell as many spells per school as in the original MM8")
     CHECK(books.contains(SouldrinkerBookId));
 }
 
+TEST_CASE("MM7's Divine Intervention book is not sold or dropped before the Breeding Zone; MM8's is sold")
+{
+    // The Archmage promotion takes MM7's book (1289), found in the Breeding Zone (QBit 751); MM6's (2005) lies in the
+    // Dragonsand obelisk treasure. Neither drops at random; MM7's guilds sell copies once the book is found (MMMerge's
+    // GuildRefilled), while MM8's Guild of Light sells its own (487) as MM8 does.
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    constexpr uint32_t CelesteLightGuildHouseId = 172;
+    constexpr uint32_t MurmurwoodsLightGuildHouseId = 170;
+    constexpr uint32_t Mm7BookId = 1289;
+    constexpr uint32_t Mm6BookId = 2005;
+    constexpr uint32_t Mm8BookId = 487;
+    constexpr uint32_t BookFoundQBit = 751;
+
+    for (const uint32_t bookId : {Mm7BookId, Mm6BookId})
+    {
+        const OpenYAMM::Game::ItemDefinition *pBook = gameData.itemTable.get(bookId);
+        REQUIRE(pBook != nullptr);
+        const std::array<int, 6> noWeights = {};
+        CHECK_MESSAGE(pBook->randomTreasureWeights == noWeights, "item ", bookId);
+    }
+
+    const auto guildBooks = [&gameData](uint32_t houseId, bool bookFound)
+    {
+        OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+        harness.party().campaign().setQuestBit(BookFoundQBit, bookFound);
+        const OpenYAMM::Game::HouseEntry *pGuild = gameData.houseTable.get(houseId);
+        REQUIRE(pGuild != nullptr);
+        const std::vector<OpenYAMM::Game::InventoryItem> &stock = OpenYAMM::Game::HouseServiceRuntime::ensureStock(
+            harness.party(),
+            gameData.itemTable,
+            gameData.standardItemEnchantTable,
+            gameData.specialItemEnchantTable,
+            *pGuild,
+            harness.worldRuntime().gameMinutes(),
+            OpenYAMM::Game::HouseStockMode::GuildSpellbooks);
+        std::set<uint32_t> books;
+
+        for (const OpenYAMM::Game::InventoryItem &item : stock)
+        {
+            books.insert(item.objectDescriptionId);
+        }
+
+        return books;
+    };
+
+    const OpenYAMM::Game::HouseEntry *pCeleste = gameData.houseTable.get(CelesteLightGuildHouseId);
+    REQUIRE(pCeleste != nullptr);
+    REQUIRE_EQ(pCeleste->worldId, "mm7");
+    REQUIRE_EQ(pCeleste->spellbookStockRule.quality, 11);
+    const std::set<uint32_t> before = guildBooks(CelesteLightGuildHouseId, false);
+    CHECK_FALSE(before.contains(Mm7BookId));
+    // The other ten Light spells fill the shelf.
+    CHECK_EQ(before.size(), 10u);
+    CHECK(guildBooks(CelesteLightGuildHouseId, true).contains(Mm7BookId));
+    CHECK(guildBooks(MurmurwoodsLightGuildHouseId, false).contains(Mm8BookId));
+}
+
 TEST_CASE("spellbooks are gated to their own world's design")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
