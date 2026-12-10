@@ -1133,8 +1133,11 @@ def cmd_update(arguments):
                        if not entry.obsolete and any(entry.msgstr)]
         already_obsolete = [(domain, entry) for domain, (_, entries) in files.items() for entry in entries
                             if entry.obsolete and entry.msgid not in template_texts]
-        by_key, by_text = {}, {}
+        # A file keeps its own translation of a text (Hesper's "Cabinet" is not Xeen's); only a text new to the
+        # file takes another file's.
+        by_domain_key, by_key, by_text = {}, {}, {}
         for domain, entry in old_entries:
+            by_domain_key.setdefault((domain, entry.key), entry)
             by_key.setdefault(entry.key, entry)
             by_text.setdefault(entry.msgid, entry)
         used = set()
@@ -1146,7 +1149,8 @@ def cmd_update(arguments):
                 entry = Entry(template_entry.msgid, template_entry.context, template_entry.plural)
                 entry.references = list(template_entry.references)
                 entry.comments = list(template_entry.comments)
-                old = by_key.get(entry.key) or by_text.get(entry.msgid)
+                old = (by_domain_key.get((domain, entry.key)) or by_key.get(entry.key)
+                       or by_text.get(entry.msgid))
                 if old is not None and (old.plural is None) == (entry.plural is None):
                     entry.msgstr = list(old.msgstr)
                     entry.flags = set(old.flags)

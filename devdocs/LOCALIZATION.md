@@ -722,6 +722,12 @@ Done (2026-11-07 and 08):
   were flat in `engine/audio/`, where `sounds.txt`'s `voices/lizardfolk/` names never find them: they are in
   `es/engine/audio/voices/lizardfolk/`, as IMA ADPCM like the other voices (26 MB of PCM became 7 MB). Credit in
   `languages/es/language.yml`.
+- For 3.14 (2026-12-10): the nine new engine texts (Field of view, own-game loot, the Android menu ring's Options and
+  Game Speed, its touch hints) drafted by Claude in every language and marked for review; the ring's "Options" had
+  been filled from an old pending draft as the English word. `update` used to look a text up across all of a
+  language's files, so the first file's translation replaced a different one in another (Hesper's Armario over the
+  Gabinete of MM6, MM7 and Xeen); it now keeps each file's own translation and lends another file's only to a text
+  new to the file.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

@@ -1330,10 +1330,6 @@ msgstr ""
 msgid "Quick Spell"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:176
-msgid "Quick Reference"
-msgstr ""
-
 #: assets_dev/engine/data_tables/english/Global.txt:178
 msgid "%s inflicts %lu points killing %s"
 msgstr ""
@@ -1379,7 +1375,7 @@ msgstr ""
 msgid "%s shoots %s for %lu points"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:193 assets_dev/engine/ui/gameplay/settings_gameplay.yml:570 assets_dev/engine/ui/menu/settings_catalog.yml:139
+#: assets_dev/engine/data_tables/english/Global.txt:193 assets_dev/engine/ui/gameplay/settings_gameplay.yml:570 assets_dev/engine/ui/menu/settings_catalog.yml:145
 msgid "Saving"
 msgstr ""
 
@@ -13466,7 +13462,7 @@ msgid "Smoke"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:557 assets_dev/engine/data_tables/house_animations.txt:483 assets_dev/engine/data_tables/house_data.txt:484
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1499 assets_dev/engine/ui/menu/settings_catalog.yml:516
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1559 assets_dev/engine/ui/menu/settings_catalog.yml:531
 msgid "Mist"
 msgstr ""
 
@@ -43559,7 +43555,7 @@ msgid ""
 msgstr ""
 
 #: assets_dev/engine/data_tables/npc_news.txt:441 assets_dev/engine/data_tables/npc_news.txt:610 assets_dev/engine/data_tables/npc_news.txt:742
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1400 assets_dev/engine/ui/menu/settings_catalog.yml:499
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1460 assets_dev/engine/ui/menu/settings_catalog.yml:514
 msgid "Weather"
 msgstr ""
 
@@ -46947,7 +46943,7 @@ msgid ""
 msgstr ""
 
 #: assets_dev/engine/data_tables/npc_news.txt:887 assets_dev/engine/ui/gameplay/settings_audio.yml:451 assets_dev/engine/ui/gameplay/settings_audio.yml:545
-#: assets_dev/engine/ui/menu/settings_catalog.yml:674 assets_dev/engine/ui/menu/settings_catalog.yml:692
+#: assets_dev/engine/ui/menu/settings_catalog.yml:689 assets_dev/engine/ui/menu/settings_catalog.yml:707
 msgid "Music"
 msgstr ""
 
@@ -76644,11 +76640,11 @@ msgstr ""
 msgid "Value: {item_value}"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/journal.yml:542 assets_dev/engine/ui/menu/settings_catalog.yml:994
+#: assets_dev/engine/ui/gameplay/journal.yml:542 assets_dev/engine/ui/menu/settings_catalog.yml:1009
 msgid "Zoom in"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/journal.yml:583 assets_dev/engine/ui/menu/settings_catalog.yml:997
+#: assets_dev/engine/ui/gameplay/journal.yml:583 assets_dev/engine/ui/menu/settings_catalog.yml:1012
 msgid "Zoom out"
 msgstr ""
 
@@ -76821,217 +76817,217 @@ msgstr ""
 msgid "Apply Changes"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:664 assets_dev/engine/ui/menu/settings_catalog.yml:673
-#: assets_dev/engine/ui/menu/settings_catalog.yml:682
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:679 assets_dev/engine/ui/menu/settings_catalog.yml:688
+#: assets_dev/engine/ui/menu/settings_catalog.yml:697
 msgid "Volume"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:702 assets_dev/engine/ui/menu/settings_catalog.yml:708
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:717 assets_dev/engine/ui/menu/settings_catalog.yml:723
 msgid "Sounds"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:665
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:680
 msgid "Sound effects"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:670
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:685
 msgid "Weapons, spells, the interface and the world. Zero mutes."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:562 assets_dev/engine/ui/menu/settings_catalog.yml:679
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:562 assets_dev/engine/ui/menu/settings_catalog.yml:694
 msgid "Music in menus, towns and dungeons. Zero mutes."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:605 assets_dev/engine/ui/menu/settings_catalog.yml:683
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:605 assets_dev/engine/ui/menu/settings_catalog.yml:698
 msgid "Voices"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:622 assets_dev/engine/ui/menu/settings_catalog.yml:688
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:622 assets_dev/engine/ui/menu/settings_catalog.yml:703
 msgid "Spoken character reactions and dialogue. Zero mutes."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:665 assets_dev/engine/ui/menu/settings_catalog.yml:693
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:665 assets_dev/engine/ui/menu/settings_catalog.yml:708
 msgid "Map music"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:682 assets_dev/engine/ui/menu/settings_catalog.yml:699
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:682 assets_dev/engine/ui/menu/settings_catalog.yml:714
 msgid ""
 "Original plays a map's song once on entering it (MM6-MM8) or repeats it (MM9). From the next song."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:718 assets_dev/engine/ui/menu/settings_catalog.yml:703
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:718 assets_dev/engine/ui/menu/settings_catalog.yml:718
 msgid "Footsteps"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:735 assets_dev/engine/ui/menu/settings_catalog.yml:705
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:735 assets_dev/engine/ui/menu/settings_catalog.yml:720
 msgid "Play walking and running sounds."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:764 assets_dev/engine/ui/menu/settings_catalog.yml:709
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:764 assets_dev/engine/ui/menu/settings_catalog.yml:724
 msgid "Repeated voice lines"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:807 assets_dev/engine/ui/menu/settings_catalog.yml:719
+#: assets_dev/engine/ui/gameplay/settings_audio.yml:807 assets_dev/engine/ui/menu/settings_catalog.yml:734
 msgid ""
 "A character says the same line at most once in this time, such as a cry when hurt or a remark on an item."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1002 assets_dev/engine/ui/menu/settings_catalog.yml:807
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1002 assets_dev/engine/ui/menu/settings_catalog.yml:822
 msgid "How fast the right stick turns the view."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1045 assets_dev/engine/ui/menu/settings_catalog.yml:812
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1045 assets_dev/engine/ui/menu/settings_catalog.yml:827
 msgid "Pointer speed"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1062 assets_dev/engine/ui/menu/settings_catalog.yml:818
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1062 assets_dev/engine/ui/menu/settings_catalog.yml:833
 msgid "How fast the right stick moves the pointer on screens."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1105 assets_dev/engine/ui/menu/settings_catalog.yml:823
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1105 assets_dev/engine/ui/menu/settings_catalog.yml:838
 msgid "Invert look"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1122 assets_dev/engine/ui/menu/settings_catalog.yml:826
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1122 assets_dev/engine/ui/menu/settings_catalog.yml:841
 msgid "Push the right stick up to look down, and down to look up."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1151 assets_dev/engine/ui/menu/settings_catalog.yml:831
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1151 assets_dev/engine/ui/menu/settings_catalog.yml:846
 msgid "Stick dead zone"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1168 assets_dev/engine/ui/menu/settings_catalog.yml:837
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1168 assets_dev/engine/ui/menu/settings_catalog.yml:852
 msgid ""
 "How far a stick moves before it counts. Raise it for a worn stick that drifts."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1211 assets_dev/engine/ui/menu/settings_catalog.yml:842
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1211 assets_dev/engine/ui/menu/settings_catalog.yml:857
 msgid "Swap A and B"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1228 assets_dev/engine/ui/menu/settings_catalog.yml:845
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1228 assets_dev/engine/ui/menu/settings_catalog.yml:860
 msgid ""
 "Trades the A and B buttons, for a pad that prints them the other way round. The button names follow."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1257 assets_dev/engine/ui/menu/settings_catalog.yml:850
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1257 assets_dev/engine/ui/menu/settings_catalog.yml:865
 msgid "Rumble"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:1274 assets_dev/engine/ui/menu/settings_catalog.yml:853
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:1274 assets_dev/engine/ui/menu/settings_catalog.yml:868
 msgid ""
 "The pad shakes when the party takes a blow, harder the bigger the blow."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:460 assets_dev/engine/ui/menu/settings_catalog.yml:731 assets_dev/engine/ui/menu/settings_catalog.yml:738
-#: assets_dev/engine/ui/menu/settings_catalog.yml:747 assets_dev/engine/ui/menu/settings_catalog.yml:757
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:460 assets_dev/engine/ui/menu/settings_catalog.yml:746 assets_dev/engine/ui/menu/settings_catalog.yml:753
+#: assets_dev/engine/ui/menu/settings_catalog.yml:762 assets_dev/engine/ui/menu/settings_catalog.yml:772
 msgid "Mouse"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:723
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:738
 msgid "Control preset"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:545 assets_dev/engine/ui/menu/settings_catalog.yml:728
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:545 assets_dev/engine/ui/menu/settings_catalog.yml:743
 msgid ""
 "Modern: WASD, left-click attack, E to use. Classic: arrow keys, A to attack, left-click to use."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:581 assets_dev/engine/ui/menu/settings_catalog.yml:732
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:581 assets_dev/engine/ui/menu/settings_catalog.yml:747
 msgid "Smart left click"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:598 assets_dev/engine/ui/menu/settings_catalog.yml:734
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:598 assets_dev/engine/ui/menu/settings_catalog.yml:749
 msgid ""
 "Left-click talks, opens, picks up or uses what is under the cursor, and attacks anywhere else."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:627 assets_dev/engine/ui/menu/settings_catalog.yml:739
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:627 assets_dev/engine/ui/menu/settings_catalog.yml:754
 msgid "Mouse sensitivity"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:644 assets_dev/engine/ui/menu/settings_catalog.yml:744
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:644 assets_dev/engine/ui/menu/settings_catalog.yml:759
 msgid "How fast the view follows the mouse. Zero turns mouse look off."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:687 assets_dev/engine/ui/menu/settings_catalog.yml:748
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:687 assets_dev/engine/ui/menu/settings_catalog.yml:763
 msgid "Turn rate"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:704 assets_dev/engine/ui/menu/settings_catalog.yml:754
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:704 assets_dev/engine/ui/menu/settings_catalog.yml:769
 msgid ""
 "Base turning speed, from the original 16× and 32× to the faster Smooth."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:740 assets_dev/engine/ui/menu/settings_catalog.yml:758
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:740 assets_dev/engine/ui/menu/settings_catalog.yml:773
 msgid "Invert mouse Y"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:757 assets_dev/engine/ui/menu/settings_catalog.yml:760
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:757 assets_dev/engine/ui/menu/settings_catalog.yml:775
 msgid "Move the mouse up to look down, and down to look up."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:786 assets_dev/engine/ui/menu/settings_catalog.yml:764
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:786 assets_dev/engine/ui/menu/settings_catalog.yml:779
 msgid "Always run"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:803 assets_dev/engine/ui/menu/settings_catalog.yml:766
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:803 assets_dev/engine/ui/menu/settings_catalog.yml:781
 msgid "Run by default instead of walking."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:832 assets_dev/engine/ui/menu/settings_catalog.yml:770
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:832 assets_dev/engine/ui/menu/settings_catalog.yml:785
 msgid "Number keys"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:849 assets_dev/engine/ui/menu/settings_catalog.yml:775
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:849 assets_dev/engine/ui/menu/settings_catalog.yml:790
 msgid ""
 "Number keys on the inventory page and in shops and chests; Shift with a number does the other. A party of one opens bags."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:783
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:903 assets_dev/engine/ui/menu/settings_catalog.yml:798
 msgid ""
 "Play with an Xbox, PlayStation or Switch pad. Assign its buttons on the Keyboard tab."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:932 assets_dev/engine/ui/menu/settings_catalog.yml:788
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:932 assets_dev/engine/ui/menu/settings_catalog.yml:803
 msgid "Button names"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:796
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:949 assets_dev/engine/ui/menu/settings_catalog.yml:811
 msgid ""
 "Which pad's button names the menus show: the connected pad's, or a family of your choice."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:985 assets_dev/engine/ui/menu/settings_catalog.yml:801
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:985 assets_dev/engine/ui/menu/settings_catalog.yml:816
 msgid "Look speed"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:860
+#: assets_dev/engine/ui/gameplay/settings_game.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:875
 msgid ""
 "Chosen at the start of the adventure. The rules of each part follow below."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:538 assets_dev/engine/ui/menu/settings_catalog.yml:873
+#: assets_dev/engine/ui/gameplay/settings_game.yml:538 assets_dev/engine/ui/menu/settings_catalog.yml:888
 msgid ""
 "Monster health and damage, how many come, loot and bosses. Nightmare can never be lowered again."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:591 assets_dev/engine/ui/menu/settings_catalog.yml:882
+#: assets_dev/engine/ui/gameplay/settings_game.yml:591 assets_dev/engine/ui/menu/settings_catalog.yml:897
 msgid ""
 "Free lets monsters grow with the levels you gain elsewhere; Horizontal fixes each map's level."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:644 assets_dev/engine/ui/gameplay/settings_game.yml:697 assets_dev/engine/ui/menu/settings_catalog.yml:894
-#: assets_dev/engine/ui/menu/settings_catalog.yml:900
+#: assets_dev/engine/ui/gameplay/settings_game.yml:644 assets_dev/engine/ui/gameplay/settings_game.yml:697 assets_dev/engine/ui/menu/settings_catalog.yml:909
+#: assets_dev/engine/ui/menu/settings_catalog.yml:915
 msgid "Chosen once at the start; fixed for the whole adventure."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:743 assets_dev/engine/ui/menu/settings_catalog.yml:906
+#: assets_dev/engine/ui/gameplay/settings_game.yml:743 assets_dev/engine/ui/menu/settings_catalog.yml:921
 msgid ""
 "One adventurer in first person, with an action bar and talents. A party of one can become a solo run at any time; it stays one for the rest of the adventure."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:974 assets_dev/engine/ui/menu/settings_catalog.yml:944
+#: assets_dev/engine/ui/gameplay/settings_game.yml:974 assets_dev/engine/ui/menu/settings_catalog.yml:959
 msgid ""
 "Drops you would rather not carry turn into gold. Opens the filter with its presets."
 msgstr ""
@@ -77042,54 +77038,63 @@ msgid ""
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1045 assets_dev/engine/ui/menu/settings_catalog.yml:109
-msgid "Party pouches"
+msgid "MM6-MM8 loot from its own game only"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1062 assets_dev/engine/ui/menu/settings_catalog.yml:111
 msgid ""
+"Drops, chests and shops in Enroth, Antagarich and Jadame hold only their own game's weapons, armour and jewellery."
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1092 assets_dev/engine/ui/menu/settings_catalog.yml:115
+msgid "Party pouches"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1109 assets_dev/engine/ui/menu/settings_catalog.yml:117
+msgid ""
 "Potions, bottles, reagents and quest items each go to a tab of their own, shared by the whole party, in place of the members' bags."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1092 assets_dev/engine/ui/menu/settings_catalog.yml:116
-msgid "New loot pouch"
-msgstr ""
-
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1109 assets_dev/engine/ui/menu/settings_catalog.yml:118
-msgid ""
-"What the party picks up or loots goes to the leather pouch tab, unless it has a pouch of its own. Move what you want to keep into a bag; Sell trash in a shop picks the rest."
-msgstr ""
-
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1139 assets_dev/engine/ui/menu/settings_catalog.yml:122
-msgid "Workbench keeps mixed potions"
+msgid "New loot pouch"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1156 assets_dev/engine/ui/menu/settings_catalog.yml:124
 msgid ""
-"The Workbench brews only from reagents and the basic potions. A recipe that needs a mixed potion brews a fresh one, so the ones you carry are kept. Two potions you put in the slots yourself still mix."
+"What the party picks up or loots goes to the leather pouch tab, unless it has a pouch of its own. Move what you want to keep into a bag; Sell trash in a shop picks the rest."
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1186 assets_dev/engine/ui/menu/settings_catalog.yml:128
-msgid "Upkeep brews its potions"
+msgid "Workbench keeps mixed potions"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1203 assets_dev/engine/ui/menu/settings_catalog.yml:130
 msgid ""
+"The Workbench brews only from reagents and the basic potions. A recipe that needs a mixed potion brews a fresh one, so the ones you carry are kept. Two potions you put in the slots yourself still mix."
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1233 assets_dev/engine/ui/menu/settings_catalog.yml:134
+msgid "Upkeep brews its potions"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1250 assets_dev/engine/ui/menu/settings_catalog.yml:136
+msgid ""
 "Before it drinks, the Upkeep key brews the potions the upkeep lists keep in stock, when fewer drinks are left than they keep. It brews from what the party carries, never from the stocked potions themselves. Set the stock of each potion in Battle Orders."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1234 assets_dev/engine/ui/menu/settings_catalog.yml:134
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1281 assets_dev/engine/ui/menu/settings_catalog.yml:140
 msgid "Skip event cutscenes"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1251 assets_dev/engine/ui/menu/settings_catalog.yml:136
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1298 assets_dev/engine/ui/menu/settings_catalog.yml:142
 msgid "Skip event movies. Leave off for a first adventure."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1280 assets_dev/engine/ui/menu/settings_catalog.yml:140
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1327 assets_dev/engine/ui/menu/settings_catalog.yml:146
 msgid "Quicksaves kept"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1297 assets_dev/engine/ui/menu/settings_catalog.yml:144
+#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1344 assets_dev/engine/ui/menu/settings_catalog.yml:150
 msgid ""
 "Each game keeps this many quicksaves. A new one becomes the first and the oldest is removed."
 msgstr ""
@@ -77172,286 +77177,286 @@ msgstr ""
 msgid "MM9 loot in MM6-MM8"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1019 assets_dev/engine/ui/menu/settings_catalog.yml:222
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1019 assets_dev/engine/ui/menu/settings_catalog.yml:228
 msgid "Show health bars"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1036 assets_dev/engine/ui/menu/settings_catalog.yml:229
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1036 assets_dev/engine/ui/menu/settings_catalog.yml:235
 msgid "Over the target, recent combatants, or all nearby visible enemies."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1072 assets_dev/engine/ui/menu/settings_catalog.yml:233
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1072 assets_dev/engine/ui/menu/settings_catalog.yml:239
 msgid "Health values"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1089 assets_dev/engine/ui/menu/settings_catalog.yml:239
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1089 assets_dev/engine/ui/menu/settings_catalog.yml:245
 msgid "Show current and maximum health above the bars."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1125 assets_dev/engine/ui/menu/settings_catalog.yml:243
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1125 assets_dev/engine/ui/menu/settings_catalog.yml:249
 msgid "Damage trail"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1142 assets_dev/engine/ui/menu/settings_catalog.yml:245
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1142 assets_dev/engine/ui/menu/settings_catalog.yml:251
 msgid "Briefly show recently lost health behind the current fill."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1171 assets_dev/engine/ui/menu/settings_catalog.yml:249
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1171 assets_dev/engine/ui/menu/settings_catalog.yml:255
 msgid "Effect icons"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1188 assets_dev/engine/ui/menu/settings_catalog.yml:251
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1188 assets_dev/engine/ui/menu/settings_catalog.yml:257
 msgid ""
 "Show the spells on each enemy under its bar, with the time left swept clockwise."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1217 assets_dev/engine/ui/menu/settings_catalog.yml:255
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1217 assets_dev/engine/ui/menu/settings_catalog.yml:261
 msgid "Quest markers"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1234 assets_dev/engine/ui/menu/settings_catalog.yml:257
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1234 assets_dev/engine/ui/menu/settings_catalog.yml:263
 msgid ""
 "Mark characters with quests to offer or complete, where the world has them."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1263 assets_dev/engine/ui/menu/settings_catalog.yml:261
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1263 assets_dev/engine/ui/menu/settings_catalog.yml:267
 msgid "Map style"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1280 assets_dev/engine/ui/menu/settings_catalog.yml:266
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1280 assets_dev/engine/ui/menu/settings_catalog.yml:272
 msgid ""
 "Where a world has painted maps (MM9), show them, or the line map drawn as you explore where the place has one."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1317 assets_dev/engine/ui/menu/settings_catalog.yml:270
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1317 assets_dev/engine/ui/menu/settings_catalog.yml:276
 msgid "Indoor map arrow"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1334 assets_dev/engine/ui/menu/settings_catalog.yml:276
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1334 assets_dev/engine/ui/menu/settings_catalog.yml:282
 msgid ""
 "The colour of the party's arrow on the minimap indoors, where the walls are drawn in white."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1370 assets_dev/engine/ui/menu/settings_catalog.yml:280
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1370 assets_dev/engine/ui/menu/settings_catalog.yml:286
 msgid "Context action menu"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1387 assets_dev/engine/ui/menu/settings_catalog.yml:282
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1387 assets_dev/engine/ui/menu/settings_catalog.yml:288
 msgid "Offer actions for the object under the pointer."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1416 assets_dev/engine/ui/menu/settings_catalog.yml:286
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1416 assets_dev/engine/ui/menu/settings_catalog.yml:292
 msgid "Portrait frame"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1433 assets_dev/engine/ui/menu/settings_catalog.yml:288
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1433 assets_dev/engine/ui/menu/settings_catalog.yml:294
 msgid ""
 "Draw the frame behind the party portraits during play. Other screens always keep it."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1462 assets_dev/engine/ui/menu/settings_catalog.yml:292
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1462 assets_dev/engine/ui/menu/settings_catalog.yml:298
 msgid "Potion and scroll buttons"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1479 assets_dev/engine/ui/menu/settings_catalog.yml:294
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1479 assets_dev/engine/ui/menu/settings_catalog.yml:300
 msgid ""
 "The buttons on the ends of the party frame. Each opens a paused list of what the party carries."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1508 assets_dev/engine/ui/menu/settings_catalog.yml:298
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1508 assets_dev/engine/ui/menu/settings_catalog.yml:304
 msgid "Quick item rings"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1525 assets_dev/engine/ui/menu/settings_catalog.yml:300
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1525 assets_dev/engine/ui/menu/settings_catalog.yml:306
 msgid ""
 "A button at each portrait opens its ring of six quick slots; the Potions key opens the ring, not the list."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1554 assets_dev/engine/ui/menu/settings_catalog.yml:304
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1554 assets_dev/engine/ui/menu/settings_catalog.yml:310
 msgid "Potion wear-off warnings"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1571 assets_dev/engine/ui/menu/settings_catalog.yml:306
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1571 assets_dev/engine/ui/menu/settings_catalog.yml:312
 msgid ""
 "Name a potion's effect in the status bar ten game minutes before it ends."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1600 assets_dev/engine/ui/menu/settings_catalog.yml:310
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1600 assets_dev/engine/ui/menu/settings_catalog.yml:316
 msgid "Item rarity glow"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1617 assets_dev/engine/ui/menu/settings_catalog.yml:316
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1617 assets_dev/engine/ui/menu/settings_catalog.yml:322
 msgid ""
 "Outline items in their rarity colour (rulesets with rarities, such as MAW)."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1653 assets_dev/engine/ui/menu/settings_catalog.yml:321
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1653 assets_dev/engine/ui/menu/settings_catalog.yml:327
 msgid "Craftable stats"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1670 assets_dev/engine/ui/menu/settings_catalog.yml:327
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1670 assets_dev/engine/ui/menu/settings_catalog.yml:333
 msgid ""
 "An item's description shows in grey what crafting would add to it next, and its bonus power (rulesets with crafting, such as MAW)."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1707 assets_dev/engine/ui/menu/settings_catalog.yml:332
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1707 assets_dev/engine/ui/menu/settings_catalog.yml:338
 msgid "Sparkle on all loot"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1724 assets_dev/engine/ui/menu/settings_catalog.yml:334
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1724 assets_dev/engine/ui/menu/settings_catalog.yml:340
 msgid ""
 "Every item on the ground glints faintly white, so small finds show in tall grass. Valuable items keep their colours."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1754 assets_dev/engine/ui/menu/settings_catalog.yml:338
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1754 assets_dev/engine/ui/menu/settings_catalog.yml:344
 msgid "Shops as lists"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:1771 assets_dev/engine/ui/menu/settings_catalog.yml:340
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1771 assets_dev/engine/ui/menu/settings_catalog.yml:346
 msgid ""
 "The shops of the older games sell from Might and Magic IX's list, one row per kind of item with tabs, instead of the shelves."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:434 assets_dev/engine/ui/gameplay/settings_interface.yml:553 assets_dev/engine/ui/menu/settings_catalog.yml:149
-#: assets_dev/engine/ui/menu/settings_catalog.yml:150
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:434 assets_dev/engine/ui/gameplay/settings_interface.yml:553 assets_dev/engine/ui/menu/settings_catalog.yml:155
+#: assets_dev/engine/ui/menu/settings_catalog.yml:156
 msgid "Language"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:451 assets_dev/engine/ui/gameplay/settings_interface.yml:606 assets_dev/engine/ui/menu/settings_catalog.yml:158
-#: assets_dev/engine/ui/menu/settings_catalog.yml:159 assets_dev/engine/ui/menu/settings_catalog.yml:167 assets_dev/engine/ui/menu/settings_catalog.yml:177
-#: assets_dev/engine/ui/menu/settings_catalog.yml:187
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:451 assets_dev/engine/ui/gameplay/settings_interface.yml:606 assets_dev/engine/ui/menu/settings_catalog.yml:164
+#: assets_dev/engine/ui/menu/settings_catalog.yml:165 assets_dev/engine/ui/menu/settings_catalog.yml:173 assets_dev/engine/ui/menu/settings_catalog.yml:183
+#: assets_dev/engine/ui/menu/settings_catalog.yml:193
 msgid "HUD size"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:197 assets_dev/engine/ui/menu/settings_catalog.yml:203
-#: assets_dev/engine/ui/menu/settings_catalog.yml:215
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:203 assets_dev/engine/ui/menu/settings_catalog.yml:209
+#: assets_dev/engine/ui/menu/settings_catalog.yml:221
 msgid "Combat messages"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:221 assets_dev/engine/ui/menu/settings_catalog.yml:232
-#: assets_dev/engine/ui/menu/settings_catalog.yml:242 assets_dev/engine/ui/menu/settings_catalog.yml:248
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:227 assets_dev/engine/ui/menu/settings_catalog.yml:238
+#: assets_dev/engine/ui/menu/settings_catalog.yml:248 assets_dev/engine/ui/menu/settings_catalog.yml:254
 msgid "Enemy health bars"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:309 assets_dev/engine/ui/menu/settings_catalog.yml:320
-#: assets_dev/engine/ui/menu/settings_catalog.yml:331 assets_dev/engine/ui/menu/settings_catalog.yml:337
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:315 assets_dev/engine/ui/menu/settings_catalog.yml:326
+#: assets_dev/engine/ui/menu/settings_catalog.yml:337 assets_dev/engine/ui/menu/settings_catalog.yml:343
 msgid "Items"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:570 assets_dev/engine/ui/menu/settings_catalog.yml:155
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:570 assets_dev/engine/ui/menu/settings_catalog.yml:161
 msgid ""
 "The language of menus, messages and the games' text. Takes effect at the next start."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:623 assets_dev/engine/ui/menu/settings_catalog.yml:164
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:623 assets_dev/engine/ui/menu/settings_catalog.yml:170
 msgid ""
 "The size of the HUD during play. The parts below follow it until you size them yourself."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:666 assets_dev/engine/ui/menu/settings_catalog.yml:168
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:666 assets_dev/engine/ui/menu/settings_catalog.yml:174
 msgid "Party bar"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:683 assets_dev/engine/ui/menu/settings_catalog.yml:174
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:683 assets_dev/engine/ui/menu/settings_catalog.yml:180
 msgid ""
 "The portraits, their frame and the status line. Reset follows the HUD size again."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:735 assets_dev/engine/ui/menu/settings_catalog.yml:178
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:735 assets_dev/engine/ui/menu/settings_catalog.yml:184
 msgid "Top bar"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:752 assets_dev/engine/ui/menu/settings_catalog.yml:184
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:752 assets_dev/engine/ui/menu/settings_catalog.yml:190
 msgid ""
 "The menu, gold and food bar and the party's buffs under it. Reset follows the HUD size again."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:821 assets_dev/engine/ui/menu/settings_catalog.yml:194
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:821 assets_dev/engine/ui/menu/settings_catalog.yml:200
 msgid ""
 "The minimap, its clock and the buttons beside it. Reset follows the HUD size again."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:873 assets_dev/engine/ui/menu/settings_catalog.yml:198
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:873 assets_dev/engine/ui/menu/settings_catalog.yml:204
 msgid "Floating combat text"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:200
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:206
 msgid "Show damage numbers and combat messages in the world."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:210
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:216
 msgid ""
 "A button under the minimap opens a log of recent hits, each with its damage steps; with MAW games, only in MAW games outside the MM9 world."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:973 assets_dev/engine/ui/menu/settings_catalog.yml:216
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:973 assets_dev/engine/ui/menu/settings_catalog.yml:222
 msgid "Hit messages"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:990 assets_dev/engine/ui/menu/settings_catalog.yml:218
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:990 assets_dev/engine/ui/menu/settings_catalog.yml:224
 msgid "Describe each attack in the status bar."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1032 assets_dev/engine/ui/menu/settings_catalog.yml:1006
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1032 assets_dev/engine/ui/menu/settings_catalog.yml:1021
 msgid "Cast quick spell"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1138 assets_dev/engine/ui/menu/settings_catalog.yml:1033
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1138 assets_dev/engine/ui/menu/settings_catalog.yml:1048
 msgid "Open spellbook"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1191 assets_dev/engine/ui/menu/settings_catalog.yml:1048
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1191 assets_dev/engine/ui/menu/settings_catalog.yml:1063
 msgid "Interact ahead"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1208 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1261 assets_dev/engine/ui/menu/settings_catalog.yml:1043
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1046 assets_dev/engine/ui/menu/settings_catalog.yml:1049 assets_dev/engine/ui/menu/settings_catalog.yml:1052
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1208 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1261 assets_dev/engine/ui/menu/settings_catalog.yml:1058
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1061 assets_dev/engine/ui/menu/settings_catalog.yml:1064 assets_dev/engine/ui/menu/settings_catalog.yml:1067
 msgid "Interaction"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1244 assets_dev/engine/ui/menu/settings_catalog.yml:1042
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1244 assets_dev/engine/ui/menu/settings_catalog.yml:1057
 msgid "Use / interact"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1297 assets_dev/engine/ui/menu/settings_catalog.yml:1054
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1297 assets_dev/engine/ui/menu/settings_catalog.yml:1069
 msgid "Next character"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1314 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1367 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1420
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1473 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1526 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1579
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1055 assets_dev/engine/ui/menu/settings_catalog.yml:1058 assets_dev/engine/ui/menu/settings_catalog.yml:1061
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1065 assets_dev/engine/ui/menu/settings_catalog.yml:1069 assets_dev/engine/ui/menu/settings_catalog.yml:1073
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1076 assets_dev/engine/ui/menu/settings_catalog.yml:1079 assets_dev/engine/ui/menu/settings_catalog.yml:1082
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1085 assets_dev/engine/ui/menu/settings_catalog.yml:1088 assets_dev/engine/ui/menu/settings_catalog.yml:1091
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1094 assets_dev/engine/ui/menu/settings_catalog.yml:1097 assets_dev/engine/ui/menu/settings_catalog.yml:1100
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1103 assets_dev/engine/ui/menu/settings_catalog.yml:1106
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1070 assets_dev/engine/ui/menu/settings_catalog.yml:1073 assets_dev/engine/ui/menu/settings_catalog.yml:1076
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1080 assets_dev/engine/ui/menu/settings_catalog.yml:1084 assets_dev/engine/ui/menu/settings_catalog.yml:1088
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1091 assets_dev/engine/ui/menu/settings_catalog.yml:1094 assets_dev/engine/ui/menu/settings_catalog.yml:1097
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1100 assets_dev/engine/ui/menu/settings_catalog.yml:1103 assets_dev/engine/ui/menu/settings_catalog.yml:1106
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1109 assets_dev/engine/ui/menu/settings_catalog.yml:1112 assets_dev/engine/ui/menu/settings_catalog.yml:1115
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1118 assets_dev/engine/ui/menu/settings_catalog.yml:1121
 msgid "Party & books"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1350 assets_dev/engine/ui/menu/settings_catalog.yml:1072
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1350 assets_dev/engine/ui/menu/settings_catalog.yml:1087
 msgid "Quest book"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1403 assets_dev/engine/ui/menu/settings_catalog.yml:1081
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1403 assets_dev/engine/ui/menu/settings_catalog.yml:1096
 msgid "Quick reference"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1562 assets_dev/engine/ui/menu/settings_catalog.yml:1075
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1562 assets_dev/engine/ui/menu/settings_catalog.yml:1090
 msgid "Map book"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1632 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1685 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1738
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1791 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1844 assets_dev/engine/ui/menu/settings_catalog.yml:1001
-#: assets_dev/engine/ui/menu/settings_catalog.yml:986 assets_dev/engine/ui/menu/settings_catalog.yml:989 assets_dev/engine/ui/menu/settings_catalog.yml:992
-#: assets_dev/engine/ui/menu/settings_catalog.yml:995 assets_dev/engine/ui/menu/settings_catalog.yml:998
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1004 assets_dev/engine/ui/menu/settings_catalog.yml:1007 assets_dev/engine/ui/menu/settings_catalog.yml:1010
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1013 assets_dev/engine/ui/menu/settings_catalog.yml:1016
 msgid "Camera"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1721 assets_dev/engine/ui/menu/settings_catalog.yml:991
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1721 assets_dev/engine/ui/menu/settings_catalog.yml:1006
 msgid "Centre view"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1880 assets_dev/engine/ui/menu/settings_catalog.yml:1114
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1880 assets_dev/engine/ui/menu/settings_catalog.yml:1129
 msgid "Toggle fast mode"
 msgstr ""
 
@@ -77476,368 +77481,377 @@ msgstr ""
 msgid "Assigned key"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:661 assets_dev/engine/ui/menu/settings_catalog.yml:961
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:661 assets_dev/engine/ui/menu/settings_catalog.yml:976
 msgid "Move / turn left"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:714 assets_dev/engine/ui/menu/settings_catalog.yml:964
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:714 assets_dev/engine/ui/menu/settings_catalog.yml:979
 msgid "Move / turn right"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:820 assets_dev/engine/ui/menu/settings_catalog.yml:970
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:820 assets_dev/engine/ui/menu/settings_catalog.yml:985
 msgid "Toggle always run"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_updates.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:343
+#: assets_dev/engine/ui/gameplay/settings_updates.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:349
 msgid "Version"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_updates.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:350
+#: assets_dev/engine/ui/gameplay/settings_updates.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:356
 msgid "Automatic checks"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_updates.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:344
+#: assets_dev/engine/ui/gameplay/settings_updates.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:350
 msgid "Installed version"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_updates.yml:511 assets_dev/engine/ui/menu/settings_catalog.yml:351
+#: assets_dev/engine/ui/gameplay/settings_updates.yml:511 assets_dev/engine/ui/menu/settings_catalog.yml:357
 msgid "Check for updates"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_updates.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:358
+#: assets_dev/engine/ui/gameplay/settings_updates.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:364
 msgid ""
 "Look for a new version on jasicek.net when OpenYAMM starts. Nothing downloads without asking."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1014 assets_dev/engine/ui/menu/settings_catalog.yml:436
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1011 assets_dev/engine/ui/menu/settings_catalog.yml:437
+msgid "Smooth textures"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1028 assets_dev/engine/ui/menu/settings_catalog.yml:439
+msgid "Off keeps the sharp, pixelated texels of the original."
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1057 assets_dev/engine/ui/menu/settings_catalog.yml:443
+msgid "Ground texture clarity"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1074 assets_dev/engine/ui/menu/settings_catalog.yml:451
 msgid "Keep distant ground textures sharp (anisotropic filtering)."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1050 assets_dev/engine/ui/menu/settings_catalog.yml:441
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1110 assets_dev/engine/ui/menu/settings_catalog.yml:456
 msgid "Creature shadows"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1067 assets_dev/engine/ui/menu/settings_catalog.yml:448
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1127 assets_dev/engine/ui/menu/settings_catalog.yml:463
 msgid "Animated shadows of creatures; higher quality adds detail and range."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1103 assets_dev/engine/ui/menu/settings_catalog.yml:452
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1163 assets_dev/engine/ui/menu/settings_catalog.yml:467
 msgid "Light detail"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1120 assets_dev/engine/ui/menu/settings_catalog.yml:457
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1180 assets_dev/engine/ui/menu/settings_catalog.yml:472
 msgid ""
 "How finely torches, spells and other lights are sorted; Low suits phones."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1156 assets_dev/engine/ui/menu/settings_catalog.yml:461
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1216 assets_dev/engine/ui/menu/settings_catalog.yml:476
 msgid "Coloured lighting"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1173 assets_dev/engine/ui/menu/settings_catalog.yml:463
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1233 assets_dev/engine/ui/menu/settings_catalog.yml:478
 msgid "Lights tint their surroundings with their own colour."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1202 assets_dev/engine/ui/menu/settings_catalog.yml:467
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1262 assets_dev/engine/ui/menu/settings_catalog.yml:482
 msgid "Warm torch light"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1219 assets_dev/engine/ui/menu/settings_catalog.yml:469
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1279 assets_dev/engine/ui/menu/settings_catalog.yml:484
 msgid "Torch Light glows firelight orange instead of the original white."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1248 assets_dev/engine/ui/menu/settings_catalog.yml:473
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1308 assets_dev/engine/ui/menu/settings_catalog.yml:488
 msgid "Ambient occlusion"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1265 assets_dev/engine/ui/menu/settings_catalog.yml:475
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1325 assets_dev/engine/ui/menu/settings_catalog.yml:490
 msgid "Add soft shading where solid surfaces meet."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1294 assets_dev/engine/ui/gameplay/settings_video.yml:1934 assets_dev/engine/ui/gameplay/settings_video.yml:2040
-#: assets_dev/engine/ui/menu/settings_catalog.yml:481 assets_dev/engine/ui/menu/settings_catalog.yml:582 assets_dev/engine/ui/menu/settings_catalog.yml:598
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1354 assets_dev/engine/ui/gameplay/settings_video.yml:1994 assets_dev/engine/ui/gameplay/settings_video.yml:2100
+#: assets_dev/engine/ui/menu/settings_catalog.yml:496 assets_dev/engine/ui/menu/settings_catalog.yml:597 assets_dev/engine/ui/menu/settings_catalog.yml:613
 msgid "Intensity"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1354 assets_dev/engine/ui/menu/settings_catalog.yml:493
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1414 assets_dev/engine/ui/menu/settings_catalog.yml:508
 msgid "Terrain details"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1371 assets_dev/engine/ui/menu/settings_catalog.yml:495
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1431 assets_dev/engine/ui/menu/settings_catalog.yml:510
 msgid "Draw extra ground decorations where available."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1417 assets_dev/engine/ui/menu/settings_catalog.yml:506
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1477 assets_dev/engine/ui/menu/settings_catalog.yml:521
 msgid ""
 "Density of falling rain and snow; Off hides them but the weather goes on."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1453 assets_dev/engine/ui/menu/settings_catalog.yml:510
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1513 assets_dev/engine/ui/menu/settings_catalog.yml:525
 msgid "Wet surfaces"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1470 assets_dev/engine/ui/menu/settings_catalog.yml:512
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1530 assets_dev/engine/ui/menu/settings_catalog.yml:527
 msgid "Rain darkens the ground and buildings, which dry slowly afterwards."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1516 assets_dev/engine/ui/menu/settings_catalog.yml:518
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1576 assets_dev/engine/ui/menu/settings_catalog.yml:533
 msgid "Ground mist on the maps that have it."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1545 assets_dev/engine/ui/menu/settings_catalog.yml:522
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1605 assets_dev/engine/ui/menu/settings_catalog.yml:537
 msgid "Density"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1605 assets_dev/engine/ui/menu/settings_catalog.yml:532
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1665 assets_dev/engine/ui/menu/settings_catalog.yml:547
 msgid "Ground highlights"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1622 assets_dev/engine/ui/menu/settings_catalog.yml:534
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1682 assets_dev/engine/ui/menu/settings_catalog.yml:549
 msgid "Smooth rock and wet ground catch the sun and nearby lights."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1651 assets_dev/engine/ui/menu/settings_catalog.yml:538
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1711 assets_dev/engine/ui/menu/settings_catalog.yml:553
 msgid "Reflections"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1668 assets_dev/engine/ui/menu/settings_catalog.yml:540
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1728 assets_dev/engine/ui/menu/settings_catalog.yml:555
 msgid ""
 "Reflect the sky, ground and buildings in water. Costs extra rendering."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1697 assets_dev/engine/ui/menu/settings_catalog.yml:544
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1757 assets_dev/engine/ui/menu/settings_catalog.yml:559
 msgid "Reflection detail"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1714 assets_dev/engine/ui/menu/settings_catalog.yml:553
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1774 assets_dev/engine/ui/menu/settings_catalog.yml:568
 msgid "Higher detail gives sharper reflections at a higher cost."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1750 assets_dev/engine/ui/menu/settings_catalog.yml:557
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1810 assets_dev/engine/ui/menu/settings_catalog.yml:572
 msgid "Reflect nearby objects"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1767 assets_dev/engine/ui/menu/settings_catalog.yml:560
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1827 assets_dev/engine/ui/menu/settings_catalog.yml:575
 msgid "Include nearby creatures, trees and decorations."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1796 assets_dev/engine/ui/menu/settings_catalog.yml:564
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1856 assets_dev/engine/ui/menu/settings_catalog.yml:579
 msgid "Movement ripples"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1813 assets_dev/engine/ui/menu/settings_catalog.yml:566
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1873 assets_dev/engine/ui/menu/settings_catalog.yml:581
 msgid "Small ripples from creatures moving on water."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1842 assets_dev/engine/ui/menu/settings_catalog.yml:570
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1902 assets_dev/engine/ui/menu/settings_catalog.yml:585
 msgid "Rain ripples"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1859 assets_dev/engine/ui/menu/settings_catalog.yml:572
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1919 assets_dev/engine/ui/menu/settings_catalog.yml:587
 msgid "Raindrop rings on still water while it rains."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1888 assets_dev/engine/ui/menu/settings_catalog.yml:576
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1948 assets_dev/engine/ui/menu/settings_catalog.yml:591
 msgid "Glow"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1905 assets_dev/engine/ui/menu/settings_catalog.yml:578
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1965 assets_dev/engine/ui/menu/settings_catalog.yml:593
 msgid ""
 "Flames, glowing crystals and spell light bloom softly into their surroundings."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1994 assets_dev/engine/ui/menu/settings_catalog.yml:592
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2054 assets_dev/engine/ui/menu/settings_catalog.yml:607
 msgid "Cinematic colour"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2011 assets_dev/engine/ui/menu/settings_catalog.yml:594
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2071 assets_dev/engine/ui/menu/settings_catalog.yml:609
 msgid "Bring out shadow detail and soften over-saturated earth tones."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2100 assets_dev/engine/ui/menu/settings_catalog.yml:608
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2160 assets_dev/engine/ui/menu/settings_catalog.yml:623
 msgid "Sharpening"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2117 assets_dev/engine/ui/menu/settings_catalog.yml:613
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2177 assets_dev/engine/ui/menu/settings_catalog.yml:628
 msgid "Sharpen the 3D view; the interface is unaffected. Zero turns it off."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2160 assets_dev/engine/ui/menu/settings_catalog.yml:617
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2220 assets_dev/engine/ui/menu/settings_catalog.yml:632
 msgid "Melee hit effects"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2177 assets_dev/engine/ui/menu/settings_catalog.yml:619
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2237 assets_dev/engine/ui/menu/settings_catalog.yml:634
 msgid "Show a slash, thrust or crush where melee attacks connect."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2206 assets_dev/engine/ui/menu/settings_catalog.yml:623
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2266 assets_dev/engine/ui/menu/settings_catalog.yml:638
 msgid "Melee hit flash"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2223 assets_dev/engine/ui/menu/settings_catalog.yml:625
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2283 assets_dev/engine/ui/menu/settings_catalog.yml:640
 msgid "Briefly brighten a creature struck in melee."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2252 assets_dev/engine/ui/menu/settings_catalog.yml:629
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2312 assets_dev/engine/ui/menu/settings_catalog.yml:644
 msgid "Melee blood"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2269 assets_dev/engine/ui/menu/settings_catalog.yml:631
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2329 assets_dev/engine/ui/menu/settings_catalog.yml:646
 msgid "Add blood effects when melee attacks connect."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2298 assets_dev/engine/ui/menu/settings_catalog.yml:635
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2358 assets_dev/engine/ui/menu/settings_catalog.yml:650
 msgid "Blood splats"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2315 assets_dev/engine/ui/menu/settings_catalog.yml:637
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2375 assets_dev/engine/ui/menu/settings_catalog.yml:652
 msgid "Leave a pool of blood beneath slain creatures."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2344 assets_dev/engine/ui/menu/settings_catalog.yml:641
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2404 assets_dev/engine/ui/menu/settings_catalog.yml:656
 msgid "Keep bodies"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2361 assets_dev/engine/ui/menu/settings_catalog.yml:643
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2421 assets_dev/engine/ui/menu/settings_catalog.yml:658
 msgid ""
 "Slain creatures stay where they fell until looted, instead of leaving a loot satchel. Costs more rendering on busy maps."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2391 assets_dev/engine/ui/menu/settings_catalog.yml:647
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2451 assets_dev/engine/ui/menu/settings_catalog.yml:662
 msgid "Surface materials"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2408 assets_dev/engine/ui/menu/settings_catalog.yml:649
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2468 assets_dev/engine/ui/menu/settings_catalog.yml:664
 msgid ""
 "Walls, floors and doors show their relief, metal, glass and glowing windows. Takes effect on the next map."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2437 assets_dev/engine/ui/menu/settings_catalog.yml:653
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2497 assets_dev/engine/ui/menu/settings_catalog.yml:668
 msgid "Surface depth"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2454 assets_dev/engine/ui/menu/settings_catalog.yml:655
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2514 assets_dev/engine/ui/menu/settings_catalog.yml:670
 msgid ""
 "Nearby bricks, stones and carvings show their depth. Costs a little extra rendering."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2483 assets_dev/engine/ui/menu/settings_catalog.yml:659
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2543 assets_dev/engine/ui/menu/settings_catalog.yml:674
 msgid "Surface reflections"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:2500 assets_dev/engine/ui/menu/settings_catalog.yml:661
+#: assets_dev/engine/ui/gameplay/settings_video.yml:2560 assets_dev/engine/ui/menu/settings_catalog.yml:676
 msgid ""
 "Marble, glass, metal and puddles reflect the buildings around them. Needs surface materials."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:361 assets_dev/engine/ui/menu/settings_catalog.yml:371
-#: assets_dev/engine/ui/menu/settings_catalog.yml:377
+#: assets_dev/engine/ui/gameplay/settings_video.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:367 assets_dev/engine/ui/menu/settings_catalog.yml:377
+#: assets_dev/engine/ui/menu/settings_catalog.yml:383
 msgid "Display"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:383 assets_dev/engine/ui/menu/settings_catalog.yml:393
-#: assets_dev/engine/ui/menu/settings_catalog.yml:405 assets_dev/engine/ui/menu/settings_catalog.yml:415
+#: assets_dev/engine/ui/gameplay/settings_video.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:389 assets_dev/engine/ui/menu/settings_catalog.yml:399
+#: assets_dev/engine/ui/menu/settings_catalog.yml:411 assets_dev/engine/ui/menu/settings_catalog.yml:421 assets_dev/engine/ui/menu/settings_catalog.yml:430
 msgid "Quality"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:421 assets_dev/engine/ui/menu/settings_catalog.yml:427
+#: assets_dev/engine/ui/gameplay/settings_video.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:436 assets_dev/engine/ui/menu/settings_catalog.yml:442
 msgid "Textures"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:440 assets_dev/engine/ui/menu/settings_catalog.yml:451
-#: assets_dev/engine/ui/menu/settings_catalog.yml:460 assets_dev/engine/ui/menu/settings_catalog.yml:466 assets_dev/engine/ui/menu/settings_catalog.yml:472
-#: assets_dev/engine/ui/menu/settings_catalog.yml:480
+#: assets_dev/engine/ui/gameplay/settings_video.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:455 assets_dev/engine/ui/menu/settings_catalog.yml:466
+#: assets_dev/engine/ui/menu/settings_catalog.yml:475 assets_dev/engine/ui/menu/settings_catalog.yml:481 assets_dev/engine/ui/menu/settings_catalog.yml:487
+#: assets_dev/engine/ui/menu/settings_catalog.yml:495
 msgid "Lighting & shadows"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:492 assets_dev/engine/ui/menu/settings_catalog.yml:498
-#: assets_dev/engine/ui/menu/settings_catalog.yml:509 assets_dev/engine/ui/menu/settings_catalog.yml:515 assets_dev/engine/ui/menu/settings_catalog.yml:521
-#: assets_dev/engine/ui/menu/settings_catalog.yml:531
+#: assets_dev/engine/ui/gameplay/settings_video.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:507 assets_dev/engine/ui/menu/settings_catalog.yml:513
+#: assets_dev/engine/ui/menu/settings_catalog.yml:524 assets_dev/engine/ui/menu/settings_catalog.yml:530 assets_dev/engine/ui/menu/settings_catalog.yml:536
+#: assets_dev/engine/ui/menu/settings_catalog.yml:546
 msgid "Environment"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:575 assets_dev/engine/ui/menu/settings_catalog.yml:581
-#: assets_dev/engine/ui/menu/settings_catalog.yml:591 assets_dev/engine/ui/menu/settings_catalog.yml:597 assets_dev/engine/ui/menu/settings_catalog.yml:607
+#: assets_dev/engine/ui/gameplay/settings_video.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:590 assets_dev/engine/ui/menu/settings_catalog.yml:596
+#: assets_dev/engine/ui/menu/settings_catalog.yml:606 assets_dev/engine/ui/menu/settings_catalog.yml:612 assets_dev/engine/ui/menu/settings_catalog.yml:622
 msgid "Post-processing"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:553 assets_dev/engine/ui/menu/settings_catalog.yml:616 assets_dev/engine/ui/menu/settings_catalog.yml:622
-#: assets_dev/engine/ui/menu/settings_catalog.yml:628 assets_dev/engine/ui/menu/settings_catalog.yml:634 assets_dev/engine/ui/menu/settings_catalog.yml:640
+#: assets_dev/engine/ui/gameplay/settings_video.yml:553 assets_dev/engine/ui/menu/settings_catalog.yml:631 assets_dev/engine/ui/menu/settings_catalog.yml:637
+#: assets_dev/engine/ui/menu/settings_catalog.yml:643 assets_dev/engine/ui/menu/settings_catalog.yml:649 assets_dev/engine/ui/menu/settings_catalog.yml:655
 msgid "Combat effects"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:570 assets_dev/engine/ui/menu/settings_catalog.yml:646 assets_dev/engine/ui/menu/settings_catalog.yml:652
-#: assets_dev/engine/ui/menu/settings_catalog.yml:658
+#: assets_dev/engine/ui/gameplay/settings_video.yml:570 assets_dev/engine/ui/menu/settings_catalog.yml:661 assets_dev/engine/ui/menu/settings_catalog.yml:667
+#: assets_dev/engine/ui/menu/settings_catalog.yml:673
 msgid "Experimental"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:587 assets_dev/engine/ui/menu/settings_catalog.yml:362
+#: assets_dev/engine/ui/gameplay/settings_video.yml:587 assets_dev/engine/ui/menu/settings_catalog.yml:368
 msgid "Display mode"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:604 assets_dev/engine/ui/menu/settings_catalog.yml:368
+#: assets_dev/engine/ui/gameplay/settings_video.yml:604 assets_dev/engine/ui/menu/settings_catalog.yml:374
 msgid "Changes must be confirmed within 15 seconds."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:640 assets_dev/engine/ui/menu/settings_catalog.yml:372
+#: assets_dev/engine/ui/gameplay/settings_video.yml:640 assets_dev/engine/ui/menu/settings_catalog.yml:378
 msgid "Resolution"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:657 assets_dev/engine/ui/menu/settings_catalog.yml:374
+#: assets_dev/engine/ui/gameplay/settings_video.yml:657 assets_dev/engine/ui/menu/settings_catalog.yml:380
 msgid "Borderless uses your desktop resolution."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:693 assets_dev/engine/ui/menu/settings_catalog.yml:378
+#: assets_dev/engine/ui/gameplay/settings_video.yml:693 assets_dev/engine/ui/menu/settings_catalog.yml:384
 msgid "Vertical sync"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:710 assets_dev/engine/ui/menu/settings_catalog.yml:380
+#: assets_dev/engine/ui/gameplay/settings_video.yml:710 assets_dev/engine/ui/menu/settings_catalog.yml:386
 msgid "Prevent screen tearing by matching frames to the display."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:739 assets_dev/engine/ui/menu/settings_catalog.yml:384
+#: assets_dev/engine/ui/gameplay/settings_video.yml:739 assets_dev/engine/ui/menu/settings_catalog.yml:390
 msgid "Graphics quality"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:782 assets_dev/engine/ui/menu/settings_catalog.yml:390
+#: assets_dev/engine/ui/gameplay/settings_video.yml:782 assets_dev/engine/ui/menu/settings_catalog.yml:396
 msgid "Sets most options below at once; changing one of them shows Custom."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:799 assets_dev/engine/ui/menu/settings_catalog.yml:394
+#: assets_dev/engine/ui/gameplay/settings_video.yml:799 assets_dev/engine/ui/menu/settings_catalog.yml:400
 msgid "Anti-aliasing"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:816 assets_dev/engine/ui/menu/settings_catalog.yml:400
+#: assets_dev/engine/ui/gameplay/settings_video.yml:816 assets_dev/engine/ui/menu/settings_catalog.yml:406
 msgid "Smooth jagged edges and shimmering foliage."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:852 assets_dev/engine/ui/menu/settings_catalog.yml:406
+#: assets_dev/engine/ui/gameplay/settings_video.yml:852 assets_dev/engine/ui/menu/settings_catalog.yml:412
 msgid "View distance"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:869 assets_dev/engine/ui/menu/settings_catalog.yml:412
+#: assets_dev/engine/ui/gameplay/settings_video.yml:869 assets_dev/engine/ui/menu/settings_catalog.yml:418
 msgid "Longer distances can reduce performance outdoors."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:905 assets_dev/engine/ui/menu/settings_catalog.yml:416
+#: assets_dev/engine/ui/gameplay/settings_video.yml:905 assets_dev/engine/ui/menu/settings_catalog.yml:422
+msgid "Field of view"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_video.yml:922 assets_dev/engine/ui/menu/settings_catalog.yml:427
+msgid ""
+"How tall the view is; the width follows your screen. 60 is the original. Raise it on large screens."
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_video.yml:965 assets_dev/engine/ui/menu/settings_catalog.yml:431
 msgid "Distant creature detail"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_video.yml:922 assets_dev/engine/ui/menu/settings_catalog.yml:418
+#: assets_dev/engine/ui/gameplay/settings_video.yml:982 assets_dev/engine/ui/menu/settings_catalog.yml:433
 msgid ""
 "Draw simpler creature shapes far away; nearby creatures keep full detail."
-msgstr ""
-
-#: assets_dev/engine/ui/gameplay/settings_video.yml:951 assets_dev/engine/ui/menu/settings_catalog.yml:422
-msgid "Smooth textures"
-msgstr ""
-
-#: assets_dev/engine/ui/gameplay/settings_video.yml:968 assets_dev/engine/ui/menu/settings_catalog.yml:424
-msgid "Off keeps the sharp, pixelated texels of the original."
-msgstr ""
-
-#: assets_dev/engine/ui/gameplay/settings_video.yml:997 assets_dev/engine/ui/menu/settings_catalog.yml:428
-msgid "Ground texture clarity"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/statistics.yml:30
@@ -77907,456 +77921,456 @@ msgid "Continue"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1000
-msgid "Free cursor on/off (modern controls; the world keeps running)"
+msgid "Look up"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1009
-msgid "Cast quick spell 1"
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1012
-msgid "Cast quick spell 2"
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1003
+msgid "Look down"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1015
-msgid "Cast quick spell 3"
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1018
-msgid "Cast quick spell 4"
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1021
-msgid "Battle orders"
+msgid "Free cursor on/off (modern controls; the world keeps running)"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1024
-msgid "Cast upkeep spells"
+msgid "Cast quick spell 1"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1027
-msgid "Next weapon, melee or bow (solo run)"
+msgid "Cast quick spell 2"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1030
-msgid "Previous weapon, melee or bow (solo run)"
+msgid "Cast quick spell 3"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1033
+msgid "Cast quick spell 4"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1036
-msgid "Turn-based combat on/off"
+msgid "Battle orders"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1039
-msgid "Pass turn (turn-based)"
+msgid "Cast upkeep spells"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1042
+msgid "Next weapon, melee or bow (solo run)"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1045
-msgid "Yell (villagers flee)"
+msgid "Previous weapon, melee or bow (solo run)"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1051
-msgid "Inspect (hold; for a right mouse button bound to another action)"
+msgid "Turn-based combat on/off"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1054
+msgid "Pass turn (turn-based)"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1060
+msgid "Yell (villagers flee)"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1066
+msgid "Inspect (hold; for a right mouse button bound to another action)"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1075
 msgid "Show unidentified items (hold, inventory)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1064
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1079
 msgid ""
 "Held item to the loot pouch (inventory; potions and quest items to their own)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1068
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1083
 msgid "Loot pouch or the bags (inventory)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1090
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1105
 msgid "Follower panel"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1093
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1108
 msgid "Speak with follower 1"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1096
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1111
 msgid "Speak with follower 2"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1099
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1114
 msgid "Speak with follower 3"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1102
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1117
 msgid "Speak with follower 4"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1105
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1120
 msgid "Party formation (MM9)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1108
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1123
 msgid "Chat (co-op)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1111
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1126
 msgid "Point at a place (co-op)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1117
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1132
 msgid "Cycle game speed"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:112
-msgid "Standard games only; this game's ruleset always keeps its pouches."
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1120
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1135
 msgid "Quick save"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1123
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1138
 msgid "Quick load"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1127
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1142
 msgid "Action bar slot 1"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1131
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1146
 msgid "Action bar slot 2"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1135
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1150
 msgid "Action bar slot 3"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1139
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1154
 msgid "Action bar slot 4"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1143
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1158
 msgid "Action bar slot 5"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1147
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1162
 msgid "Action bar slot 6"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1151
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1166
 msgid "Action bar slot 7"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1155
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1170
 msgid "Action bar slot 8"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1159
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1174
 msgid "Action bar slot 9"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1163
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1178
 msgid "Action bar slot 10"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1169
+#: assets_dev/engine/ui/menu/settings_catalog.yml:118
+msgid "Standard games only; this game's ruleset always keeps its pouches."
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1184
 msgid "Get unstuck"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1177
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1192
 msgid "Gather corpses and crafting items"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1181
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1196
 msgid "Switch Cover"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1186
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1201
 msgid "Switch Mana Shield"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1191
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1206
 msgid "Switch Elementalist rotation"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1196
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1211
 msgid "Hold back Spellstrike masteries"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1201
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1216
 msgid "Knight Charge (a lone Knight)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1205
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1220
 msgid "Show item rarity (hold)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1210
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1225
 msgid "Show craftable stats (hold)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1215
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1230
 msgid "Open bag 1 (with Shift as Controls' Number keys say)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1220
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1235
 msgid "Open bag 2 (with Shift as Controls' Number keys say)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1225
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1240
 msgid "Open bag 3 (with Shift as Controls' Number keys say)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1230
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1245
 msgid "Open bag 4 (with Shift as Controls' Number keys say)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1235
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1250
 msgid "Crafting bag (with Shift; tags or untags the open bag)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1240
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1255
 msgid "Open the Journal's Progress tab"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1244
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1259
 msgid "Open the aura panel"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1248
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1263
 msgid ""
 "Potions (the potion list; the active member's ring with the quick item rings on)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1251
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1266
 msgid "Scrolls (the scroll list)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1254
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1269
 msgid "Quick potion (the active member's slot 1)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1257
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1272
 msgid "Use potion slot 2"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1260
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1275
 msgid "Use potion slot 3"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1263
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1278
 msgid "Use potion slot 4"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1266
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1281
 msgid "Use potion slot 5"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1269
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1284
 msgid "Use potion slot 6"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:153
+#: assets_dev/engine/ui/menu/settings_catalog.yml:159
 msgid "English"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:154
+#: assets_dev/engine/ui/menu/settings_catalog.yml:160
 msgid "Pseudo-language (testing)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:207
+#: assets_dev/engine/ui/menu/settings_catalog.yml:213
 msgid "MAW games"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:208 assets_dev/engine/ui/menu/settings_catalog.yml:315 assets_dev/engine/ui/menu/settings_catalog.yml:326
+#: assets_dev/engine/ui/menu/settings_catalog.yml:214 assets_dev/engine/ui/menu/settings_catalog.yml:321 assets_dev/engine/ui/menu/settings_catalog.yml:332
 msgid "Always"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:226 assets_dev/engine/ui/menu/settings_catalog.yml:237
+#: assets_dev/engine/ui/menu/settings_catalog.yml:232 assets_dev/engine/ui/menu/settings_catalog.yml:243
 msgid "Target only"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:228
+#: assets_dev/engine/ui/menu/settings_catalog.yml:234
 msgid "Nearby"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:238
+#: assets_dev/engine/ui/menu/settings_catalog.yml:244
 msgid "All bars"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:264
+#: assets_dev/engine/ui/menu/settings_catalog.yml:270
 msgid "Painted"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:265
+#: assets_dev/engine/ui/menu/settings_catalog.yml:271
 msgid "Lines"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:273
+#: assets_dev/engine/ui/menu/settings_catalog.yml:279
 msgid "White"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:274
+#: assets_dev/engine/ui/menu/settings_catalog.yml:280
 msgid "Green"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:275
+#: assets_dev/engine/ui/menu/settings_catalog.yml:281
 msgid "Cyan"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:314 assets_dev/engine/ui/menu/settings_catalog.yml:325
+#: assets_dev/engine/ui/menu/settings_catalog.yml:320 assets_dev/engine/ui/menu/settings_catalog.yml:331
 msgid "Hold key"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:357
+#: assets_dev/engine/ui/menu/settings_catalog.yml:363
 msgid "Ask me"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:365
+#: assets_dev/engine/ui/menu/settings_catalog.yml:371
 msgid "Windowed"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:366
+#: assets_dev/engine/ui/menu/settings_catalog.yml:372
 msgid "Borderless"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:367
+#: assets_dev/engine/ui/menu/settings_catalog.yml:373
 msgid "Fullscreen"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:387 assets_dev/engine/ui/menu/settings_catalog.yml:445 assets_dev/engine/ui/menu/settings_catalog.yml:456
-#: assets_dev/engine/ui/menu/settings_catalog.yml:504 assets_dev/engine/ui/menu/settings_catalog.yml:549
+#: assets_dev/engine/ui/menu/settings_catalog.yml:393 assets_dev/engine/ui/menu/settings_catalog.yml:460 assets_dev/engine/ui/menu/settings_catalog.yml:471
+#: assets_dev/engine/ui/menu/settings_catalog.yml:519 assets_dev/engine/ui/menu/settings_catalog.yml:564
 msgid "Low"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:388 assets_dev/engine/ui/menu/settings_catalog.yml:446 assets_dev/engine/ui/menu/settings_catalog.yml:503
-#: assets_dev/engine/ui/menu/settings_catalog.yml:550
+#: assets_dev/engine/ui/menu/settings_catalog.yml:394 assets_dev/engine/ui/menu/settings_catalog.yml:461 assets_dev/engine/ui/menu/settings_catalog.yml:518
+#: assets_dev/engine/ui/menu/settings_catalog.yml:565
 msgid "Medium"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:389 assets_dev/engine/ui/menu/settings_catalog.yml:447 assets_dev/engine/ui/menu/settings_catalog.yml:455
-#: assets_dev/engine/ui/menu/settings_catalog.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:551
+#: assets_dev/engine/ui/menu/settings_catalog.yml:395 assets_dev/engine/ui/menu/settings_catalog.yml:462 assets_dev/engine/ui/menu/settings_catalog.yml:470
+#: assets_dev/engine/ui/menu/settings_catalog.yml:517 assets_dev/engine/ui/menu/settings_catalog.yml:566
 msgid "High"
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:398
-msgid "2x MSAA"
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:399
-msgid "4x MSAA"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/settings_catalog.yml:40
 msgid "Standard games only; this game's ruleset scales its monsters itself."
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:409
+#: assets_dev/engine/ui/menu/settings_catalog.yml:404
+msgid "2x MSAA"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:405
+msgid "4x MSAA"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:415
 msgid "World default"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:410
+#: assets_dev/engine/ui/menu/settings_catalog.yml:416
 msgid "Extended"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:411
+#: assets_dev/engine/ui/menu/settings_catalog.yml:417
 msgid "Unlimited"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:548
+#: assets_dev/engine/ui/menu/settings_catalog.yml:563
 msgid "Very low"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:552
+#: assets_dev/engine/ui/menu/settings_catalog.yml:567
 msgid "Very high"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:696
+#: assets_dev/engine/ui/menu/settings_catalog.yml:711
 msgid "Original"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:697
+#: assets_dev/engine/ui/menu/settings_catalog.yml:712
 msgid "Play once"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:698
+#: assets_dev/engine/ui/menu/settings_catalog.yml:713
 msgid "Repeat"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:713
+#: assets_dev/engine/ui/menu/settings_catalog.yml:728
 msgid "0.5 s"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:714
+#: assets_dev/engine/ui/menu/settings_catalog.yml:729
 msgid "1 s"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:715
+#: assets_dev/engine/ui/menu/settings_catalog.yml:730
 msgid "2 s"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:716
+#: assets_dev/engine/ui/menu/settings_catalog.yml:731
 msgid "3 s"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:717
+#: assets_dev/engine/ui/menu/settings_catalog.yml:732
 msgid "5 s"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:718
+#: assets_dev/engine/ui/menu/settings_catalog.yml:733
 msgid "10 s"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:726
+#: assets_dev/engine/ui/menu/settings_catalog.yml:741
 msgid "Modern"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:727
+#: assets_dev/engine/ui/menu/settings_catalog.yml:742
 msgid "Classic"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:753
+#: assets_dev/engine/ui/menu/settings_catalog.yml:768
 msgid "Smooth"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:773
+#: assets_dev/engine/ui/menu/settings_catalog.yml:788
 msgid "Pick member"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:774
+#: assets_dev/engine/ui/menu/settings_catalog.yml:789
 msgid "Open bag"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:791
+#: assets_dev/engine/ui/menu/settings_catalog.yml:806
 msgid "Connected pad"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:792
+#: assets_dev/engine/ui/menu/settings_catalog.yml:807
 msgid "Xbox"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:794
+#: assets_dev/engine/ui/menu/settings_catalog.yml:809
 msgid "Nintendo Switch"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:973
+#: assets_dev/engine/ui/menu/settings_catalog.yml:988
 msgid "Auto-walk on/off (Forward or Backward stops it)"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:976
+#: assets_dev/engine/ui/menu/settings_catalog.yml:991
 msgid "Fly up"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:979
+#: assets_dev/engine/ui/menu/settings_catalog.yml:994
 msgid "Fly down"
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:985
-msgid "Look up"
-msgstr ""
-
-#: assets_dev/engine/ui/menu/settings_catalog.yml:988
-msgid "Look down"
 msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/new_game_continents.yml:9
@@ -78462,295 +78476,295 @@ msgstr ""
 msgid "OpenYAMM {version} is ready. Restart to play it."
 msgstr ""
 
-#: game/app/GameApplication.cpp:10666
+#: game/app/GameApplication.cpp:10687
 msgid "test party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:11156
+#: game/app/GameApplication.cpp:11177
 msgid "Say: {text}"
 msgstr ""
 
-#: game/app/GameApplication.cpp:11360
+#: game/app/GameApplication.cpp:11381
 msgid "Answer: {answer}_"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13256
+#: game/app/GameApplication.cpp:13280
 msgid "immortal"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13257
+#: game/app/GameApplication.cpp:13281
 msgid "unlimited mana"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13258
+#: game/app/GameApplication.cpp:13282
 msgid "start flying"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13259
+#: game/app/GameApplication.cpp:13283
 msgid "turbo movement"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13260
+#: game/app/GameApplication.cpp:13284
 msgid "movement speed"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13261
+#: game/app/GameApplication.cpp:13285
 msgid "time scale"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14601
+#: game/app/GameApplication.cpp:14625
 msgid "Fast mode is not available in a co-op game."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14629
+#: game/app/GameApplication.cpp:14653
 msgid "Fast mode ({speed}x)"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14630
+#: game/app/GameApplication.cpp:14654
 msgid "Normal mode (1x)"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14869
+#: game/app/GameApplication.cpp:14893
 msgid "{name}: here"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14903 game/app/GameApplication.cpp:16415
+#: game/app/GameApplication.cpp:14927 game/app/GameApplication.cpp:16439
 msgid "away"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15035
+#: game/app/GameApplication.cpp:15059
 msgid "Travel to {place}?"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15036
+#: game/app/GameApplication.cpp:15060
 msgid ""
 "With the party: the other players are asked, and everyone goes when all agree."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15038
+#: game/app/GameApplication.cpp:15062
 msgid ""
 "Alone: you leave their game for now and travel in your own. The Multiplayer menu brings you back."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15041
+#: game/app/GameApplication.cpp:15065
 msgid "Travel with the Party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15042 game/app/GameApplication.cpp:15105
+#: game/app/GameApplication.cpp:15066 game/app/GameApplication.cpp:15129
 msgid "Go Alone"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15043 game/app/GameApplication.cpp:15115
+#: game/app/GameApplication.cpp:15067 game/app/GameApplication.cpp:15139
 msgid "Cancel the Trip"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15047
+#: game/app/GameApplication.cpp:15071
 msgid "Everyone agreed to travel to {place}."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15048
+#: game/app/GameApplication.cpp:15072
 msgid "Waiting for the host to arrive there ..."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:15049 game/events/EventDialogContent.cpp:1386
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:15073 game/events/EventDialogContent.cpp:1386
 #: game/ui/screens/LoadGameScreen.cpp:837 game/ui/screens/MainMenuScreen.cpp:583 game/ui/screens/MainMenuScreen.cpp:821
 #: game/ui/screens/MainMenuScreen.cpp:843
 msgid "OK"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15055
+#: game/app/GameApplication.cpp:15079
 msgid "You want to travel to {place}."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15056
+#: game/app/GameApplication.cpp:15080
 msgid "{name} wants to travel to {place}."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15062
+#: game/app/GameApplication.cpp:15086
 msgid "The trip takes {days} day and costs each player {gold} gold."
 msgid_plural "The trip takes {days} days and costs each player {gold} gold."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/app/GameApplication.cpp:15065
+#: game/app/GameApplication.cpp:15089
 msgid "The trip takes {days} day and {food} food from each player."
 msgid_plural "The trip takes {days} days and {food} food from each player."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/app/GameApplication.cpp:15090
+#: game/app/GameApplication.cpp:15114
 msgid "{name}: proposed it"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15091
+#: game/app/GameApplication.cpp:15115
 msgid "{name}: agreed"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15092
+#: game/app/GameApplication.cpp:15116
 msgid "{name}: has not answered"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15095
+#: game/app/GameApplication.cpp:15119
 msgid "The world waits while the players decide."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15099 game/events/EventDialogContent.cpp:1309 game/gameplay/GameplayDialogController.cpp:2035
-#: game/gameplay/GameplayInteractionController.cpp:347 game/ui/GameplayStatisticsScreen.cpp:1173 game/ui/GameplayWebOfWorlds.cpp:864
+#: game/app/GameApplication.cpp:15123 game/events/EventDialogContent.cpp:1309 game/gameplay/GameplayDialogController.cpp:2035
+#: game/gameplay/GameplayInteractionController.cpp:348 game/ui/GameplayStatisticsScreen.cpp:1173 game/ui/GameplayWebOfWorlds.cpp:864
 #: game/ui/GameplayWebOfWorlds.cpp:998
 msgid "Travel"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15100
+#: game/app/GameApplication.cpp:15124
 msgid "Stay Here"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15110
+#: game/app/GameApplication.cpp:15134
 msgid "Travel Anyway"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15120
+#: game/app/GameApplication.cpp:15144
 msgid "Stay Here After All"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15126
+#: game/app/GameApplication.cpp:15150
 msgid "Drop Out"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15156
+#: game/app/GameApplication.cpp:15180
 msgid "Another player wants to rest. Press the Rest key to agree."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15157
+#: game/app/GameApplication.cpp:15181
 msgid "Another player wants to wait. Press the Rest key to agree."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15185
+#: game/app/GameApplication.cpp:15209
 msgid ""
 "You are down. Another player can heal or raise you. In {seconds} s {key} returns you to where you arrived."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15188
+#: game/app/GameApplication.cpp:15212
 msgid ""
 "You are down. Another player can heal or raise you, or press {key} to return to where you arrived."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15649
+#: game/app/GameApplication.cpp:15673
 msgid "{warning} Press again to load."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15663
+#: game/app/GameApplication.cpp:15687
 msgid "You can't save here!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15710
+#: game/app/GameApplication.cpp:15734
 msgid "Asked the host to save the game"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15711
+#: game/app/GameApplication.cpp:15735
 msgid "Only the host can save a co-op game"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15749
+#: game/app/GameApplication.cpp:15773
 msgid "Not enough food: saving here costs {food}"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15803
+#: game/app/GameApplication.cpp:15827
 msgid "Quick save failed!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15833
+#: game/app/GameApplication.cpp:15857
 msgid "Game Saved! {food} food ({left} left)"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15835
+#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15859
 msgid "Game Saved!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15967
+#: game/app/GameApplication.cpp:15991
 msgid ""
 "this save was made on {map}, a map that is not installed (a mod that brought it may be off)"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16218
+#: game/app/GameApplication.cpp:16242
 msgid "The {ruleset} ruleset does not allow that change."
 msgstr ""
 
-#: game/app/GameApplication.cpp:16231
+#: game/app/GameApplication.cpp:16255
 msgid "Only a party of one adventurer can become a solo run."
 msgstr ""
 
-#: game/app/GameApplication.cpp:16297
+#: game/app/GameApplication.cpp:16321
 msgid "{world} - Day {day}"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16401
+#: game/app/GameApplication.cpp:16425
 msgid "you"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16414
+#: game/app/GameApplication.cpp:16438
 msgid "the host"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16416
+#: game/app/GameApplication.cpp:16440
 msgid "loading the map"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16498
+#: game/app/GameApplication.cpp:16522
 msgid "That is no name for a file"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16874
+#: game/app/GameApplication.cpp:16898
 msgid "debug start"
 msgstr ""
 
-#: game/app/GameApplication.cpp:17032
+#: game/app/GameApplication.cpp:17056
 msgid "god lich party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:1880
+#: game/app/GameApplication.cpp:1882
 msgid "{map} has changed since this save: it starts afresh"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:519 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:285
-#: assets_dev/engine/ui/menu/settings_catalog.yml:291 assets_dev/engine/ui/menu/settings_catalog.yml:297 assets_dev/engine/ui/menu/settings_catalog.yml:303
-#: game/app/GameApplication.cpp:18983 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1506
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:519 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:291
+#: assets_dev/engine/ui/menu/settings_catalog.yml:297 assets_dev/engine/ui/menu/settings_catalog.yml:303 assets_dev/engine/ui/menu/settings_catalog.yml:309
+#: game/app/GameApplication.cpp:19028 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1506
 #: game/ui/screens/NewGameScreenPartySheet.cpp:2367
 msgid "Party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:19273
+#: game/app/GameApplication.cpp:19318
 msgid "Dimension Door destinations unavailable"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:19284
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:19329
 msgid "You feel high magic presence here."
 msgstr ""
 
-#: game/app/GameApplication.cpp:19412
+#: game/app/GameApplication.cpp:19457
 msgid "Certificate saved in the certificates folder"
 msgstr ""
 
-#: game/app/GameApplication.cpp:19896 game/ui/screens/ArcomageScreen.cpp:1600
+#: game/app/GameApplication.cpp:19941 game/ui/screens/ArcomageScreen.cpp:1600
 msgid "You have won {gold} gold!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19897
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19942
 msgid "You won!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19902
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19947
 msgid "You lost!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19936
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19981
 msgid "A tie!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:3473
+#: game/app/GameApplication.cpp:3475
 msgid "debug console"
 msgstr ""
 
-#: game/app/GameSession.cpp:2273 game/gameplay/GameplayScreenRuntime.cpp:3225
+#: game/app/GameSession.cpp:2320 game/gameplay/GameplayScreenRuntime.cpp:3229
 msgid "Realtime mode"
 msgstr ""
 
@@ -78820,7 +78834,7 @@ msgctxt "gamepad button"
 msgid "Start"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1173 game/app/KeyboardBindings.cpp:101
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1188 game/app/KeyboardBindings.cpp:101
 msgid "Open Workbench"
 msgstr ""
 
@@ -78925,10 +78939,10 @@ msgid "Open Auras"
 msgstr ""
 
 #: assets_dev/engine/data_tables/npc_news.txt:492 assets_dev/engine/data_tables/npc_news.txt:848 assets_dev/engine/ui/gameplay/alchemy_bench.yml:402
-#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:758 assets_dev/engine/ui/menu/settings_catalog.yml:1249
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1252 assets_dev/engine/ui/menu/settings_catalog.yml:1255 assets_dev/engine/ui/menu/settings_catalog.yml:1258
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1261 assets_dev/engine/ui/menu/settings_catalog.yml:1264 assets_dev/engine/ui/menu/settings_catalog.yml:1267
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1270 game/app/KeyboardBindings.cpp:158 game/rules/LootFilter.cpp:50
+#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:758 assets_dev/engine/ui/menu/settings_catalog.yml:1264
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1267 assets_dev/engine/ui/menu/settings_catalog.yml:1270 assets_dev/engine/ui/menu/settings_catalog.yml:1273
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1276 assets_dev/engine/ui/menu/settings_catalog.yml:1279 assets_dev/engine/ui/menu/settings_catalog.yml:1282
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1285 game/app/KeyboardBindings.cpp:158 game/rules/LootFilter.cpp:50
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayAlchemyBenchRenderer.cpp:667 game/ui/GameplayBattleOrders.cpp:111
 #: game/ui/GameplayCraftingBenchRenderer.cpp:540 game/ui/GameplayQuickItems.cpp:1293 game/ui/GameplaySoloBarSelector.cpp:97
 msgid "Potions"
@@ -78963,11 +78977,11 @@ msgstr ""
 msgid "Potion Slot 6"
 msgstr ""
 
-#: game/app/KeyboardBindings.cpp:175
+#: game/app/KeyboardBindings.cpp:175 game/ui/GameplayMenuRing.cpp:104
 msgid "Quick Save"
 msgstr ""
 
-#: game/app/KeyboardBindings.cpp:177
+#: game/app/KeyboardBindings.cpp:177 game/ui/GameplayMenuRing.cpp:106
 msgid "Quick Load"
 msgstr ""
 
@@ -78975,7 +78989,8 @@ msgstr ""
 msgid "Party Formation"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1084 game/app/KeyboardBindings.cpp:181 game/ui/GameplayStatisticsScreen.cpp:391
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1099 game/app/KeyboardBindings.cpp:181 game/ui/GameplayMenuRing.cpp:98
+#: game/ui/GameplayStatisticsScreen.cpp:391
 msgid "Statistics"
 msgstr ""
 
@@ -79053,7 +79068,7 @@ msgstr ""
 msgid "Chat"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:555 assets_dev/engine/ui/menu/settings_catalog.yml:955 game/app/KeyboardBindings.cpp:22
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:555 assets_dev/engine/ui/menu/settings_catalog.yml:970 game/app/KeyboardBindings.cpp:22
 msgid "Forward"
 msgstr ""
 
@@ -79077,7 +79092,7 @@ msgstr ""
 msgid "Inspect"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:608 assets_dev/engine/ui/menu/settings_catalog.yml:958 game/app/KeyboardBindings.cpp:25
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:608 assets_dev/engine/ui/menu/settings_catalog.yml:973 game/app/KeyboardBindings.cpp:25
 msgid "Backward"
 msgstr ""
 
@@ -79095,17 +79110,17 @@ msgstr ""
 
 #: assets_dev/engine/data_tables/english/spells.txt:19 assets_dev/engine/data_tables/items.txt:1120 assets_dev/engine/data_tables/items.txt:1220
 #: assets_dev/engine/data_tables/items.txt:1924 assets_dev/engine/data_tables/items.txt:318 assets_dev/engine/data_tables/items.txt:418
-#: assets_dev/engine/data_tables/spells.txt:18 assets_dev/engine/ui/gameplay/settings_keyboard.yml:767 assets_dev/engine/ui/menu/settings_catalog.yml:967
+#: assets_dev/engine/data_tables/spells.txt:18 assets_dev/engine/ui/gameplay/settings_keyboard.yml:767 assets_dev/engine/ui/menu/settings_catalog.yml:982
 #: game/app/KeyboardBindings.cpp:35 game/rules/maw/MawClassSpells.cpp:44
 msgid "Jump"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:451 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1049 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1102
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1155 assets_dev/engine/ui/menu/settings_catalog.yml:1004 assets_dev/engine/ui/menu/settings_catalog.yml:1007
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1010 assets_dev/engine/ui/menu/settings_catalog.yml:1013 assets_dev/engine/ui/menu/settings_catalog.yml:1016
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1019 assets_dev/engine/ui/menu/settings_catalog.yml:1022 assets_dev/engine/ui/menu/settings_catalog.yml:1025
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1028 assets_dev/engine/ui/menu/settings_catalog.yml:1031 assets_dev/engine/ui/menu/settings_catalog.yml:1034
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1037 assets_dev/engine/ui/menu/settings_catalog.yml:1040 assets_dev/engine/ui/menu/settings_catalog.yml:227
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1155 assets_dev/engine/ui/menu/settings_catalog.yml:1019 assets_dev/engine/ui/menu/settings_catalog.yml:1022
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1025 assets_dev/engine/ui/menu/settings_catalog.yml:1028 assets_dev/engine/ui/menu/settings_catalog.yml:1031
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1034 assets_dev/engine/ui/menu/settings_catalog.yml:1037 assets_dev/engine/ui/menu/settings_catalog.yml:1040
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1043 assets_dev/engine/ui/menu/settings_catalog.yml:1046 assets_dev/engine/ui/menu/settings_catalog.yml:1049
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1052 assets_dev/engine/ui/menu/settings_catalog.yml:1055 assets_dev/engine/ui/menu/settings_catalog.yml:233
 #: assets_dev/engine/ui/menu/settings_catalog.yml:43 assets_dev/engine/ui/menu/settings_catalog.yml:49 assets_dev/engine/ui/menu/settings_catalog.yml:55
 #: assets_dev/engine/ui/menu/settings_catalog.yml:61 game/app/KeyboardBindings.cpp:37 game/rules/maw/MawClassSpells.cpp:168
 #: game/ui/GameplayStatisticsScreen.cpp:250
@@ -79117,8 +79132,8 @@ msgid "Cast Ready"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:21 assets_dev/engine/ui/gameplay/actor_inspect.yml:113 assets_dev/engine/ui/gameplay/character.yml:858
-#: assets_dev/engine/ui/gameplay/quick_reference.yml:130 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1085 assets_dev/engine/ui/menu/settings_catalog.yml:1003
-#: game/app/KeyboardBindings.cpp:43 game/ui/GameplaySoloBarSelector.cpp:183 game/ui/GameplayUiRenderer.cpp:1908
+#: assets_dev/engine/ui/gameplay/quick_reference.yml:130 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1085 assets_dev/engine/ui/menu/settings_catalog.yml:1018
+#: game/app/KeyboardBindings.cpp:43 game/ui/GameplaySoloBarSelector.cpp:183 game/ui/GameplayUiRenderer.cpp:1913
 msgid "Attack"
 msgstr ""
 
@@ -79139,8 +79154,8 @@ msgid "Char Cycle"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:123 assets_dev/engine/ui/gameplay/character.yml:188 assets_dev/engine/ui/gameplay/chest.yml:458
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:494 assets_dev/engine/ui/gameplay/settings_gameplay.yml:519 assets_dev/engine/ui/menu/settings_catalog.yml:1057
-#: assets_dev/engine/ui/menu/settings_catalog.yml:108 assets_dev/engine/ui/menu/settings_catalog.yml:115 assets_dev/engine/ui/menu/settings_catalog.yml:769
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:494 assets_dev/engine/ui/gameplay/settings_gameplay.yml:519 assets_dev/engine/ui/menu/settings_catalog.yml:1072
+#: assets_dev/engine/ui/menu/settings_catalog.yml:114 assets_dev/engine/ui/menu/settings_catalog.yml:121 assets_dev/engine/ui/menu/settings_catalog.yml:784
 #: game/app/KeyboardBindings.cpp:56
 msgid "Inventory"
 msgstr ""
@@ -79173,17 +79188,17 @@ msgstr ""
 msgid "Mouse {button}"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:185 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1456 assets_dev/engine/ui/menu/settings_catalog.yml:1087
-#: game/app/KeyboardBindings.cpp:62
+#: assets_dev/engine/data_tables/english/Global.txt:185 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1456 assets_dev/engine/ui/menu/settings_catalog.yml:1102
+#: game/app/KeyboardBindings.cpp:62 game/ui/GameplayMenuRing.cpp:100
 msgid "Rest"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:605 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1509 assets_dev/engine/ui/menu/settings_catalog.yml:1078
+#: assets_dev/engine/data_tables/english/Global.txt:605 assets_dev/engine/ui/gameplay/settings_keyboard.yml:1509 assets_dev/engine/ui/menu/settings_catalog.yml:1093
 #: game/app/KeyboardBindings.cpp:64
 msgid "History"
 msgstr ""
 
-#: game/app/KeyboardBindings.cpp:67 game/gameplay/GameplayInteractionController.cpp:287 game/ui/screens/NewGameScreenPartySheet.cpp:1990
+#: game/app/KeyboardBindings.cpp:67 game/gameplay/GameplayInteractionController.cpp:288 game/ui/screens/NewGameScreenPartySheet.cpp:1990
 msgid "Use"
 msgstr ""
 
@@ -79223,7 +79238,7 @@ msgstr ""
 msgid "Fly Down"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:979 assets_dev/engine/ui/menu/settings_catalog.yml:982 game/app/KeyboardBindings.cpp:94
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:979 assets_dev/engine/ui/menu/settings_catalog.yml:997 game/app/KeyboardBindings.cpp:94
 msgid "Land"
 msgstr ""
 
@@ -79231,11 +79246,11 @@ msgstr ""
 msgid "Fast Mode"
 msgstr ""
 
-#: game/app/KeyboardBindings.cpp:98
+#: game/app/KeyboardBindings.cpp:98 game/ui/GameplayMenuRing.cpp:110
 msgid "Unstuck"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:680 assets_dev/engine/ui/menu/settings_catalog.yml:898 game/content/CompletionCertificates.cpp:232
+#: assets_dev/engine/ui/gameplay/settings_game.yml:680 assets_dev/engine/ui/menu/settings_catalog.yml:913 game/content/CompletionCertificates.cpp:232
 #: game/content/RulesetOptions.cpp:319 game/ui/screens/NewGameScreen.cpp:2043 game/ui/screens/NewGameScreen.cpp:2449
 msgid "Randomizer"
 msgstr ""
@@ -79303,52 +79318,52 @@ msgstr ""
 msgid "Standard MMMerge"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:867 game/content/RulesetOptions.cpp:20
+#: assets_dev/engine/ui/menu/settings_catalog.yml:882 game/content/RulesetOptions.cpp:20
 msgid "Easy"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:434 assets_dev/engine/ui/menu/settings_catalog.yml:868 game/content/RulesetOptions.cpp:21
+#: assets_dev/engine/data_tables/english/Global.txt:434 assets_dev/engine/ui/menu/settings_catalog.yml:883 game/content/RulesetOptions.cpp:21
 #: game/party/SkillData.cpp:431 game/ui/GameplayAlchemyBenchView.cpp:396 game/ui/GameplayHudOverlaySupport.cpp:1810
 #: game/ui/GameplayJournalAuras.cpp:101 game/ui/screens/NewGameScreenPartySheet.cpp:100 game/ui/screens/PartyCreationSheet.cpp:18
 msgid "Normal"
 msgstr ""
 
-#: assets_dev/engine/rulesets/maw/ruleset.yml:5 assets_dev/engine/ui/menu/settings_catalog.yml:1170 assets_dev/engine/ui/menu/settings_catalog.yml:1174
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1178 assets_dev/engine/ui/menu/settings_catalog.yml:1182 assets_dev/engine/ui/menu/settings_catalog.yml:1187
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1192 assets_dev/engine/ui/menu/settings_catalog.yml:1197 assets_dev/engine/ui/menu/settings_catalog.yml:1202
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1206 assets_dev/engine/ui/menu/settings_catalog.yml:1211 assets_dev/engine/ui/menu/settings_catalog.yml:1216
+#: assets_dev/engine/rulesets/maw/ruleset.yml:5 assets_dev/engine/ui/menu/settings_catalog.yml:1185 assets_dev/engine/ui/menu/settings_catalog.yml:1189
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1193 assets_dev/engine/ui/menu/settings_catalog.yml:1197 assets_dev/engine/ui/menu/settings_catalog.yml:1202
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1207 assets_dev/engine/ui/menu/settings_catalog.yml:1212 assets_dev/engine/ui/menu/settings_catalog.yml:1217
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1221 assets_dev/engine/ui/menu/settings_catalog.yml:1226 assets_dev/engine/ui/menu/settings_catalog.yml:1231
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1236 assets_dev/engine/ui/menu/settings_catalog.yml:1241 assets_dev/engine/ui/menu/settings_catalog.yml:1245
-#: assets_dev/engine/ui/menu/settings_catalog.yml:869 game/content/RulesetOptions.cpp:22
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1236 assets_dev/engine/ui/menu/settings_catalog.yml:1241 assets_dev/engine/ui/menu/settings_catalog.yml:1246
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1251 assets_dev/engine/ui/menu/settings_catalog.yml:1256 assets_dev/engine/ui/menu/settings_catalog.yml:1260
+#: assets_dev/engine/ui/menu/settings_catalog.yml:884 game/content/RulesetOptions.cpp:22
 msgid "MAW"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:870 game/content/RulesetOptions.cpp:23
+#: assets_dev/engine/ui/menu/settings_catalog.yml:885 game/content/RulesetOptions.cpp:23
 msgid "Hard"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:871 game/content/RulesetOptions.cpp:24 game/rules/maw/MawItemRules.cpp:2793
+#: assets_dev/engine/ui/menu/settings_catalog.yml:886 game/content/RulesetOptions.cpp:24 game/rules/maw/MawItemRules.cpp:2793
 msgid "Hell"
 msgstr ""
 
-#: assets_dev/engine/data_tables/monster_data.txt:157 assets_dev/engine/ui/menu/settings_catalog.yml:872 game/content/RulesetOptions.cpp:25
+#: assets_dev/engine/data_tables/monster_data.txt:157 assets_dev/engine/ui/menu/settings_catalog.yml:887 game/content/RulesetOptions.cpp:25
 #: game/ui/screens/MainMenuScreen.cpp:1125
 msgid "Nightmare"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:880 game/content/RulesetOptions.cpp:29 game/ui/screens/ArcomageScreen.cpp:102
+#: assets_dev/engine/ui/menu/settings_catalog.yml:895 game/content/RulesetOptions.cpp:29 game/ui/screens/ArcomageScreen.cpp:102
 msgid "Free"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:726 assets_dev/engine/ui/menu/settings_catalog.yml:1128 assets_dev/engine/ui/menu/settings_catalog.yml:1132
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1136 assets_dev/engine/ui/menu/settings_catalog.yml:1140 assets_dev/engine/ui/menu/settings_catalog.yml:1144
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1148 assets_dev/engine/ui/menu/settings_catalog.yml:1152 assets_dev/engine/ui/menu/settings_catalog.yml:1156
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1160 assets_dev/engine/ui/menu/settings_catalog.yml:1164 assets_dev/engine/ui/menu/settings_catalog.yml:904
+#: assets_dev/engine/ui/gameplay/settings_game.yml:726 assets_dev/engine/ui/menu/settings_catalog.yml:1143 assets_dev/engine/ui/menu/settings_catalog.yml:1147
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1151 assets_dev/engine/ui/menu/settings_catalog.yml:1155 assets_dev/engine/ui/menu/settings_catalog.yml:1159
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1163 assets_dev/engine/ui/menu/settings_catalog.yml:1167 assets_dev/engine/ui/menu/settings_catalog.yml:1171
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1175 assets_dev/engine/ui/menu/settings_catalog.yml:1179 assets_dev/engine/ui/menu/settings_catalog.yml:919
 #: game/content/RulesetOptions.cpp:297 game/content/RulesetOptions.cpp:325 game/ui/screens/NewGameScreenPartySheet.cpp:578
 msgid "Solo run"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:881 game/content/RulesetOptions.cpp:30
+#: assets_dev/engine/ui/menu/settings_catalog.yml:896 game/content/RulesetOptions.cpp:30
 msgid "Horizontal"
 msgstr ""
 
@@ -79361,54 +79376,54 @@ msgid "{progression} progression"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:156 assets_dev/engine/data_tables/english/potion.txt:22 assets_dev/engine/data_tables/english/potnotes.txt:22
-#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:889
+#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:904
 #: game/content/RulesetOptions.cpp:34 game/gameplay/GameMechanics.cpp:2772 game/party/SkillData.cpp:439
 #: game/ui/GameplayPartyOverlayRenderer.cpp:11656 game/ui/GameplayPartyOverlayRenderer.cpp:12351 game/ui/GameplayPartyOverlayRenderer.cpp:12389
 #: game/ui/GameplayPartyOverlayRenderer.cpp:1840 game/ui/GameplayPartyOverlayRenderer.cpp:9239
 msgid "None"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:890 game/content/RulesetOptions.cpp:35
+#: assets_dev/engine/ui/menu/settings_catalog.yml:905 game/content/RulesetOptions.cpp:35
 msgid "Doom"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:891 game/content/RulesetOptions.cpp:36
+#: assets_dev/engine/ui/menu/settings_catalog.yml:906 game/content/RulesetOptions.cpp:36
 msgid "Road to Insanity"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:892 game/content/RulesetOptions.cpp:37
+#: assets_dev/engine/ui/menu/settings_catalog.yml:907 game/content/RulesetOptions.cpp:37
 msgid "Beyond Madness"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:893 game/content/RulesetOptions.cpp:38
+#: assets_dev/engine/ui/menu/settings_catalog.yml:908 game/content/RulesetOptions.cpp:38
 msgid "Austerity"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:209 assets_dev/engine/ui/menu/settings_catalog.yml:225 assets_dev/engine/ui/menu/settings_catalog.yml:236
-#: assets_dev/engine/ui/menu/settings_catalog.yml:313 assets_dev/engine/ui/menu/settings_catalog.yml:324 assets_dev/engine/ui/menu/settings_catalog.yml:397
-#: assets_dev/engine/ui/menu/settings_catalog.yml:431 assets_dev/engine/ui/menu/settings_catalog.yml:444 assets_dev/engine/ui/menu/settings_catalog.yml:505
-#: assets_dev/engine/ui/menu/settings_catalog.yml:712 assets_dev/engine/ui/menu/settings_catalog.yml:938 game/content/RulesetOptions.cpp:42
+#: assets_dev/engine/ui/menu/settings_catalog.yml:215 assets_dev/engine/ui/menu/settings_catalog.yml:231 assets_dev/engine/ui/menu/settings_catalog.yml:242
+#: assets_dev/engine/ui/menu/settings_catalog.yml:319 assets_dev/engine/ui/menu/settings_catalog.yml:330 assets_dev/engine/ui/menu/settings_catalog.yml:403
+#: assets_dev/engine/ui/menu/settings_catalog.yml:446 assets_dev/engine/ui/menu/settings_catalog.yml:459 assets_dev/engine/ui/menu/settings_catalog.yml:520
+#: assets_dev/engine/ui/menu/settings_catalog.yml:727 assets_dev/engine/ui/menu/settings_catalog.yml:953 game/content/RulesetOptions.cpp:42
 #: game/ui/GameplayJournalAuras.cpp:1060 game/ui/screens/MainMenuScreen.cpp:1364 game/ui/screens/NewGameScreen.cpp:2197
 msgid "Off"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:939 game/content/RulesetOptions.cpp:43
+#: assets_dev/engine/ui/menu/settings_catalog.yml:954 game/content/RulesetOptions.cpp:43
 msgid "Soft"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:940 game/content/RulesetOptions.cpp:44
+#: assets_dev/engine/ui/menu/settings_catalog.yml:955 game/content/RulesetOptions.cpp:44
 msgid "Regular"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:941 game/content/RulesetOptions.cpp:45
+#: assets_dev/engine/ui/menu/settings_catalog.yml:956 game/content/RulesetOptions.cpp:45
 msgid "Strict"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:942 game/content/RulesetOptions.cpp:46
+#: assets_dev/engine/ui/menu/settings_catalog.yml:957 game/content/RulesetOptions.cpp:46
 msgid "Very strict"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:943 game/content/RulesetOptions.cpp:47 game/ui/GameplayBattleOrders.cpp:1990
+#: assets_dev/engine/ui/menu/settings_catalog.yml:958 game/content/RulesetOptions.cpp:47 game/ui/GameplayBattleOrders.cpp:1990
 msgid "Custom"
 msgstr ""
 
@@ -79658,9 +79673,10 @@ msgstr ""
 #: assets_dev/engine/ui/gameplay/dialogue.yml:343 assets_dev/engine/ui/gameplay/journal.yml:1036 assets_dev/engine/ui/gameplay/lloyds_beacon.yml:165
 #: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1413
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2337 game/ui/GameplayCraftingBenchRenderer.cpp:522
-#: game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403 game/ui/GameplayQuickItems.cpp:1336
-#: game/ui/GameplayQuickItems.cpp:510 game/ui/GameplaySoloBarSelector.cpp:907 game/ui/GameplayTransportSchedule.cpp:810
-#: game/ui/GameplayWebOfWorlds.cpp:865 game/ui/GameplayWebOfWorlds.cpp:999 game/ui/screens/NewGameScreenPartySheet.cpp:1581
+#: game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403 game/ui/GameplayMenuRing.cpp:344
+#: game/ui/GameplayQuickItems.cpp:1336 game/ui/GameplayQuickItems.cpp:510 game/ui/GameplaySoloBarSelector.cpp:919
+#: game/ui/GameplayTransportSchedule.cpp:810 game/ui/GameplayWebOfWorlds.cpp:865 game/ui/GameplayWebOfWorlds.cpp:999
+#: game/ui/screens/NewGameScreenPartySheet.cpp:1581
 msgid "Close"
 msgstr ""
 
@@ -79713,7 +79729,7 @@ msgstr ""
 msgid "NPC interaction UI is not implemented yet."
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:226 game/gameplay/GameplayInteractionController.cpp:264
+#: game/events/EventDialogContent.cpp:226 game/gameplay/GameplayInteractionController.cpp:265
 msgid "Talk"
 msgstr ""
 
@@ -79912,11 +79928,11 @@ msgid "{affix} {monster}"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:431 game/gameplay/ArcaneWorldEffects.cpp:132 game/gameplay/ArmageddonSpell.cpp:43
-#: game/gameplay/ArmageddonSpell.cpp:57 game/gameplay/GameplayScreenRuntime.cpp:3936 game/party/PartySpellSystem.cpp:48
+#: game/gameplay/ArmageddonSpell.cpp:57 game/gameplay/GameplayScreenRuntime.cpp:3940 game/party/PartySpellSystem.cpp:47
 msgid "Spell failed"
 msgstr ""
 
-#: game/gameplay/ArcaneWorldEffects.cpp:138 game/indoor/IndoorWorldRuntime.cpp:19508 game/outdoor/OutdoorWorldRuntime.cpp:25762
+#: game/gameplay/ArcaneWorldEffects.cpp:138 game/indoor/IndoorWorldRuntime.cpp:19521 game/outdoor/OutdoorWorldRuntime.cpp:25775
 msgid "Time already stands still"
 msgstr ""
 
@@ -79996,19 +80012,19 @@ msgstr ""
 msgid "You have already claimed this bounty."
 msgstr ""
 
-#: game/gameplay/CorpseLootRuntime.cpp:159 game/gameplay/CorpseLootRuntime.cpp:175 game/gameplay/GameplayInteractionController.cpp:567
-#: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17752 game/indoor/IndoorWorldRuntime.cpp:20881
-#: game/indoor/IndoorWorldRuntime.cpp:848 game/items/ItemRuntime.cpp:358 game/outdoor/OutdoorInteractionController.cpp:183
-#: game/outdoor/OutdoorInteractionController.cpp:5102 game/outdoor/OutdoorWorldRuntime.cpp:19131 game/ui/GameplayCraftingBenchRenderer.cpp:294
+#: game/gameplay/CorpseLootRuntime.cpp:159 game/gameplay/CorpseLootRuntime.cpp:175 game/gameplay/GameplayInteractionController.cpp:568
+#: game/gameplay/GameplayInteractionController.cpp:647 game/indoor/IndoorWorldRuntime.cpp:17763 game/indoor/IndoorWorldRuntime.cpp:20894
+#: game/indoor/IndoorWorldRuntime.cpp:847 game/items/ItemRuntime.cpp:358 game/outdoor/OutdoorInteractionController.cpp:182
+#: game/outdoor/OutdoorInteractionController.cpp:5101 game/outdoor/OutdoorWorldRuntime.cpp:19135 game/ui/GameplayCraftingBenchRenderer.cpp:294
 msgid "item"
 msgstr ""
 
-#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:568 game/indoor/IndoorWorldRuntime.cpp:17753
-#: game/indoor/IndoorWorldRuntime.cpp:849 game/outdoor/OutdoorInteractionController.cpp:191 game/outdoor/OutdoorWorldRuntime.cpp:19132
+#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:569 game/indoor/IndoorWorldRuntime.cpp:17764
+#: game/indoor/IndoorWorldRuntime.cpp:848 game/outdoor/OutdoorInteractionController.cpp:190 game/outdoor/OutdoorWorldRuntime.cpp:19136
 msgid "You found an item ({item})!"
 msgstr ""
 
-#: game/gameplay/CorpseLootRuntime.cpp:166 game/outdoor/OutdoorInteractionController.cpp:187
+#: game/gameplay/CorpseLootRuntime.cpp:166 game/outdoor/OutdoorInteractionController.cpp:186
 msgid "You found {gold} gold and an item ({item})!"
 msgstr ""
 
@@ -80027,10 +80043,10 @@ msgid "({item}), and {gold} gold"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:566 game/gameplay/CorpseLootRuntime.cpp:659 game/gameplay/GameplayHeldItemController.cpp:307
-#: game/gameplay/GameplayInteractionController.cpp:808 game/gameplay/GameplayPartyOverlayInputController.cpp:2065 game/gameplay/GameplayPartyOverlayInputController.cpp:2339
+#: game/gameplay/GameplayInteractionController.cpp:809 game/gameplay/GameplayPartyOverlayInputController.cpp:2065 game/gameplay/GameplayPartyOverlayInputController.cpp:2339
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:4543 game/gameplay/GameplayPartyOverlayInputController.cpp:4649 game/gameplay/GameplayPartyOverlayInputController.cpp:4683
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4764 game/gameplay/GameplayScreenRuntime.cpp:1930 game/gameplay/GameplayScreenRuntime.cpp:3051
-#: game/gameplay/GameplayScreenRuntime.cpp:3085 game/indoor/IndoorWorldRuntime.cpp:17739 game/outdoor/OutdoorWorldRuntime.cpp:19118
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4764 game/gameplay/GameplayScreenRuntime.cpp:1934 game/gameplay/GameplayScreenRuntime.cpp:3055
+#: game/gameplay/GameplayScreenRuntime.cpp:3089 game/indoor/IndoorWorldRuntime.cpp:17750 game/outdoor/OutdoorWorldRuntime.cpp:19122
 msgid "Pack is Full!"
 msgstr ""
 
@@ -80281,7 +80297,7 @@ msgstr ""
 msgid "a spell"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:1158 game/gameplay/GameplayInputController.cpp:830
+#: game/gameplay/GameplayDialogController.cpp:1158 game/gameplay/GameplayInputController.cpp:840
 msgid "The Adventurer's Inn is empty."
 msgstr ""
 
@@ -80299,12 +80315,12 @@ msgstr ""
 msgid "Your packs are already full!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:641 game/gameplay/GameplayDialogController.cpp:1802 game/party/PartySpellSystem.cpp:50
+#: assets_dev/engine/data_tables/english/Global.txt:641 game/gameplay/GameplayDialogController.cpp:1802 game/party/PartySpellSystem.cpp:49
 msgid "There are hostile creatures nearby!"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:572 assets_dev/engine/data_tables/npc_topic_text.txt:7080 game/gameplay/GameplayDialogController.cpp:1848
-#: game/gameplay/HouseServiceRuntime.cpp:2542
+#: game/gameplay/HouseServiceRuntime.cpp:2562
 msgid "Done!"
 msgstr ""
 
@@ -80655,73 +80671,73 @@ msgstr ""
 msgid "You found something ({item})!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:376 game/gameplay/GameplayScreenRuntime.cpp:1579
+#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:386 game/gameplay/GameplayScreenRuntime.cpp:1583
 msgid "You can't rest in turn-based mode!"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1523
+#: game/gameplay/GameplayInteractionController.cpp:1524
 msgid "{talent} is ready in {seconds} s"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1528
+#: game/gameplay/GameplayInteractionController.cpp:1529
 msgid "{talent} needs a full rage bar"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1619 game/gameplay/GameplayInteractionController.cpp:1684 game/gameplay/GameplayInteractionController.cpp:1784
-#: game/gameplay/GameplayInteractionController.cpp:1830
+#: game/gameplay/GameplayInteractionController.cpp:1620 game/gameplay/GameplayInteractionController.cpp:1685 game/gameplay/GameplayInteractionController.cpp:1785
+#: game/gameplay/GameplayInteractionController.cpp:1831
 msgid "Nothing in reach"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1659 game/gameplay/GameplayInteractionController.cpp:1699
+#: game/gameplay/GameplayInteractionController.cpp:1660 game/gameplay/GameplayInteractionController.cpp:1700
 msgid "{talent} needs the bow drawn"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1692
+#: game/gameplay/GameplayInteractionController.cpp:1693
 msgid "{name}: Binding Circle"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1734
+#: game/gameplay/GameplayInteractionController.cpp:1735
 msgid "Charge needs a target"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1742 game/rules/maw/MawClassRules.cpp:1297
+#: game/gameplay/GameplayInteractionController.cpp:1743 game/rules/maw/MawClassRules.cpp:1297
 msgid "Out of range"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1761
+#: game/gameplay/GameplayInteractionController.cpp:1762
 msgid "Cannot move there"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1830
+#: game/gameplay/GameplayInteractionController.cpp:1831
 msgid "No monster has noticed you"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1844
+#: game/gameplay/GameplayInteractionController.cpp:1845
 msgid "{name}: {talent}"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:1851
+#: game/gameplay/GameplayInteractionController.cpp:1852
 msgid "{name}: Spell Surge"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:2201
+#: game/gameplay/GameplayInteractionController.cpp:2202
 msgid "Get {item}"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:2207
+#: game/gameplay/GameplayInteractionController.cpp:2208
 msgid "{text} [missing 3D model for item {id} - please report]"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:266
+#: game/gameplay/GameplayInteractionController.cpp:267
 msgid "Pick Up"
 msgstr ""
 
 #: assets_dev/engine/rulesets/maw/ruleset.yml:51 assets_dev/engine/ui/gameplay/settings_gameplay.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:102
-#: game/gameplay/GameplayInteractionController.cpp:268
+#: assets_dev/engine/ui/menu/settings_catalog.yml:108 game/gameplay/GameplayInteractionController.cpp:269
 msgid "Loot"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:270
+#: game/gameplay/GameplayInteractionController.cpp:271
 msgid "Open Chest"
 msgstr ""
 
@@ -80741,92 +80757,92 @@ msgstr ""
 #: assets_dev/engine/data_tables/house_data.txt:444 assets_dev/engine/data_tables/house_data.txt:445 assets_dev/engine/data_tables/house_data.txt:446
 #: assets_dev/engine/data_tables/house_data.txt:447 assets_dev/engine/data_tables/house_data.txt:448 assets_dev/engine/data_tables/house_data.txt:449
 #: assets_dev/engine/data_tables/house_data.txt:450 assets_dev/engine/data_tables/house_data.txt:451 assets_dev/engine/data_tables/house_data.txt:453
-#: game/gameplay/GameplayInteractionController.cpp:272
+#: game/gameplay/GameplayInteractionController.cpp:273
 msgid "Enter"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:274
+#: game/gameplay/GameplayInteractionController.cpp:275
 msgid "Open Door"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:276
+#: game/gameplay/GameplayInteractionController.cpp:277
 msgid "Press"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:278
+#: game/gameplay/GameplayInteractionController.cpp:279
 msgid "Use Lever"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:282
+#: game/gameplay/GameplayInteractionController.cpp:283
 msgid "Drop Item"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:82 assets_dev/engine/ui/gameplay/adventurers_inn.yml:96 assets_dev/engine/ui/gameplay/character.yml:230
-#: assets_dev/engine/ui/gameplay/quick_reference.yml:37 assets_dev/engine/ui/gameplay/statistics.yml:70 game/gameplay/GameplayInteractionController.cpp:342
+#: assets_dev/engine/ui/gameplay/quick_reference.yml:37 assets_dev/engine/ui/gameplay/statistics.yml:70 game/gameplay/GameplayInteractionController.cpp:343
 msgid "Exit"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:352
+#: game/gameplay/GameplayInteractionController.cpp:353
 msgid "Passage"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:357
+#: game/gameplay/GameplayInteractionController.cpp:358
 msgid "Teleport"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:362
+#: game/gameplay/GameplayInteractionController.cpp:363
 msgid "Use Switch"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:367
+#: game/gameplay/GameplayInteractionController.cpp:368
 msgid "Use Elevator"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:372
+#: game/gameplay/GameplayInteractionController.cpp:373
 msgid "Use Pedestal"
 msgstr ""
 
-#: assets_dev/engine/data_tables/decoration_data.txt:10 game/gameplay/GameplayInteractionController.cpp:377
+#: assets_dev/engine/data_tables/decoration_data.txt:10 game/gameplay/GameplayInteractionController.cpp:378
 msgid "Fountain"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:382
+#: game/gameplay/GameplayInteractionController.cpp:383
 msgid "Well"
 msgstr ""
 
-#: assets_dev/engine/data_tables/npc_topic.txt:1316 game/gameplay/GameplayInteractionController.cpp:387
+#: assets_dev/engine/data_tables/npc_topic.txt:1316 game/gameplay/GameplayInteractionController.cpp:388
 msgid "Shrine"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:392
+#: game/gameplay/GameplayInteractionController.cpp:393
 msgid "Obelisk"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:397
+#: game/gameplay/GameplayInteractionController.cpp:398
 msgid "Boost"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:402
+#: game/gameplay/GameplayInteractionController.cpp:403
 msgid "Read"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:425
+#: game/gameplay/GameplayInteractionController.cpp:426
 msgid "{action} ({target})"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:489
+#: game/gameplay/GameplayInteractionController.cpp:490
 msgid "Pick"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:585
+#: game/gameplay/GameplayInteractionController.cpp:586
 msgid "Drop {item}"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:617 game/gameplay/GameplayInteractionController.cpp:626
+#: game/gameplay/GameplayInteractionController.cpp:618 game/gameplay/GameplayInteractionController.cpp:627
 msgid "Can't drop {item}"
 msgstr ""
 
-#: game/gameplay/GameplayInteractionController.cpp:630
+#: game/gameplay/GameplayInteractionController.cpp:631
 msgid "Dropped {item}"
 msgstr ""
 
@@ -80856,7 +80872,7 @@ msgid "Crafted {count} times"
 msgstr ""
 
 #: game/gameplay/GameplayItemService.cpp:130 game/party/Party.cpp:2031 game/party/Party.cpp:2067
-#: game/party/Party.cpp:7645 game/party/Party.cpp:7969
+#: game/party/Party.cpp:7655 game/party/Party.cpp:7979
 msgid "Nothing to repair."
 msgstr ""
 
@@ -80959,13 +80975,13 @@ msgstr ""
 msgid "The upkeep potions are in stock"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:449 game/gameplay/GameplayItemService.cpp:41 game/gameplay/HouseServiceRuntime.cpp:2531
-#: game/party/Party.cpp:7563 game/party/Party.cpp:7887 game/rules/maw/MawItemRules.cpp:3690
+#: assets_dev/engine/data_tables/english/Global.txt:449 game/gameplay/GameplayItemService.cpp:41 game/gameplay/HouseServiceRuntime.cpp:2551
+#: game/party/Party.cpp:7573 game/party/Party.cpp:7897 game/rules/maw/MawItemRules.cpp:3690
 msgid "Identify Failed"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:451 game/gameplay/GameplayItemService.cpp:42 game/gameplay/GameplayScreenController.cpp:844
-#: game/gameplay/HouseServiceRuntime.cpp:2650 game/party/Party.cpp:7659 game/party/Party.cpp:7983
+#: assets_dev/engine/data_tables/english/Global.txt:451 game/gameplay/GameplayItemService.cpp:42 game/gameplay/GameplayScreenController.cpp:847
+#: game/gameplay/HouseServiceRuntime.cpp:2670 game/party/Party.cpp:7669 game/party/Party.cpp:7993
 msgid "Repair Failed"
 msgstr ""
 
@@ -80977,14 +80993,14 @@ msgstr ""
 msgid "Unknown scroll spell"
 msgstr ""
 
-#: game/gameplay/GameplayItemService.cpp:75 game/party/Party.cpp:7535 game/party/Party.cpp:7631
-#: game/party/Party.cpp:7725 game/party/Party.cpp:7790 game/party/Party.cpp:7859
-#: game/party/Party.cpp:7955 game/party/Party.cpp:8046 game/party/Party.cpp:8108
+#: game/gameplay/GameplayItemService.cpp:75 game/party/Party.cpp:7545 game/party/Party.cpp:7641
+#: game/party/Party.cpp:7735 game/party/Party.cpp:7800 game/party/Party.cpp:7869
+#: game/party/Party.cpp:7965 game/party/Party.cpp:8056 game/party/Party.cpp:8118
 msgid "Unavailable."
 msgstr ""
 
 #: game/gameplay/GameplayItemService.cpp:84 game/gameplay/GameplayItemService.cpp:96 game/party/Party.cpp:2018
-#: game/party/Party.cpp:2045 game/party/Party.cpp:7549 game/party/Party.cpp:7873
+#: game/party/Party.cpp:2045 game/party/Party.cpp:7559 game/party/Party.cpp:7883
 msgid "Already identified."
 msgstr ""
 
@@ -81013,8 +81029,8 @@ msgstr ""
 msgid "Nothing here counts as trash; click items to add them."
 msgstr ""
 
-#: game/gameplay/GameplayOverlayInputController.cpp:1078 game/gameplay/HouseServiceRuntime.cpp:1930 game/gameplay/HouseServiceRuntime.cpp:2086
-#: game/gameplay/HouseServiceRuntime.cpp:2101
+#: game/gameplay/GameplayOverlayInputController.cpp:1078 game/gameplay/HouseServiceRuntime.cpp:1950 game/gameplay/HouseServiceRuntime.cpp:2106
+#: game/gameplay/HouseServiceRuntime.cpp:2121
 msgid "Inventory full."
 msgstr ""
 
@@ -81095,15 +81111,15 @@ msgstr ""
 msgid "New loot"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2345 game/party/Party.cpp:7019
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2345 game/party/Party.cpp:7029
 msgid "Stored with the crafting materials"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2346 game/party/Party.cpp:7018
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2346 game/party/Party.cpp:7028
 msgid "Stored with the potions and reagents"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2347 game/party/Party.cpp:7020 game/party/Party.cpp:7048
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2347 game/party/Party.cpp:7030 game/party/Party.cpp:7058
 msgid "Stored with the quest items"
 msgstr ""
 
@@ -81400,90 +81416,90 @@ msgstr ""
 msgid "{month} {day}, {year}"
 msgstr ""
 
-#: game/gameplay/GameplayScreenController.cpp:106
+#: game/gameplay/GameplayScreenController.cpp:107
 msgid "{effect} ({name})"
 msgstr ""
 
-#: game/gameplay/GameplayScreenController.cpp:124
+#: game/gameplay/GameplayScreenController.cpp:125
 msgid "Wearing off soon: {effects}"
 msgstr ""
 
-#: game/gameplay/GameplayScreenController.cpp:178
+#: game/gameplay/GameplayScreenController.cpp:179
 msgid "{count} item from the old bags did not fit and lie at your feet"
 msgid_plural "{count} items from the old bags did not fit and lie at your feet"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:482 game/gameplay/GameplayScreenRuntime.cpp:155 game/gameplay/GameplayScreenRuntime.cpp:160
+#: assets_dev/engine/data_tables/english/Global.txt:482 game/gameplay/GameplayScreenRuntime.cpp:156 game/gameplay/GameplayScreenRuntime.cpp:161
 msgid "You can't rest here!"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1571
+#: game/gameplay/GameplayScreenRuntime.cpp:1575
 msgid "You agreed to rest."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1625
+#: game/gameplay/GameplayScreenRuntime.cpp:1629
 msgid "You are already resting."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1649 game/gameplay/PlayerCommands.cpp:880
+#: game/gameplay/GameplayScreenRuntime.cpp:1653 game/gameplay/PlayerCommands.cpp:880
 msgid "You don't have enough food to rest."
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:483 game/gameplay/GameplayScreenRuntime.cpp:165
+#: assets_dev/engine/data_tables/english/Global.txt:483 game/gameplay/GameplayScreenRuntime.cpp:166
 msgid "There are hostile enemies near!"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1730
+#: game/gameplay/GameplayScreenRuntime.cpp:1734
 msgid "You asked the others to rest."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1754
+#: game/gameplay/GameplayScreenRuntime.cpp:1758
 msgid "The rest is off: {reason}"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1780
+#: game/gameplay/GameplayScreenRuntime.cpp:1784
 msgid "The party rests."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1780
+#: game/gameplay/GameplayScreenRuntime.cpp:1784
 msgid "The party waits."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1812
+#: game/gameplay/GameplayScreenRuntime.cpp:1816
 msgid "You are rested."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1947
+#: game/gameplay/GameplayScreenRuntime.cpp:1951
 msgid "Choose an answer: the other players are waiting"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:2295
+#: game/gameplay/GameplayScreenRuntime.cpp:2299
 msgid "Your rest is interrupted."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3193
+#: game/gameplay/GameplayScreenRuntime.cpp:3197
 msgid "Turn-based mode is not available in a co-op game."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3200
+#: game/gameplay/GameplayScreenRuntime.cpp:3204
 msgid "Not while time stands still"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3220
+#: game/gameplay/GameplayScreenRuntime.cpp:3224
 msgid "Cannot leave turn-based mode now."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3225
+#: game/gameplay/GameplayScreenRuntime.cpp:3229
 msgid "Turn-based mode"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3902
+#: game/gameplay/GameplayScreenRuntime.cpp:3906
 msgid "That character is not active"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:618 assets_dev/engine/ui/gameplay/menu.yml:109 assets_dev/engine/ui/gameplay/save_game.yml:94
-#: game/gameplay/GameplayScreenRuntime.cpp:4042
+#: game/gameplay/GameplayScreenRuntime.cpp:4046
 msgid "Save Game"
 msgstr ""
 
@@ -81963,165 +81979,165 @@ msgstr ""
 msgid "This place is open from {open} to {close}"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1265 game/items/ItemEnchantRuntime.cpp:1712 game/items/ItemRuntime.cpp:404
+#: game/gameplay/HouseServiceRuntime.cpp:1285 game/items/ItemEnchantRuntime.cpp:1712 game/items/ItemRuntime.cpp:404
 msgid "Unknown item"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1308
+#: game/gameplay/HouseServiceRuntime.cpp:1328
 msgid "weaponsmith"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1313
+#: game/gameplay/HouseServiceRuntime.cpp:1333
 msgid "armorer"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1318
+#: game/gameplay/HouseServiceRuntime.cpp:1338
 msgid "scholar"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1323
+#: game/gameplay/HouseServiceRuntime.cpp:1343
 msgid "alchemist"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1326
+#: game/gameplay/HouseServiceRuntime.cpp:1346
 msgid "merchant"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1402
+#: game/gameplay/HouseServiceRuntime.cpp:1422
 msgid "Sorry, I'm not interested in that item."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1427
+#: game/gameplay/HouseServiceRuntime.cpp:1447
 msgid ""
 "Hmph. Looks like junk to me. <yawn> I suppose I could give you oh, say, {price} gold pieces for it."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1434
+#: game/gameplay/HouseServiceRuntime.cpp:1454
 msgid ""
 "Normally, I do my best to buy a {item} for {listed} gold. But I can see you know it's worth {price}. Agreed?"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1439
+#: game/gameplay/HouseServiceRuntime.cpp:1459
 msgid ""
 "Usually I try to buy something like this {item} for {listed} gold. I'll give you {price} for it."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1461
+#: game/gameplay/HouseServiceRuntime.cpp:1481
 msgid ""
 "Sorry, I can't identify a {item} because I'm a {profession}. I don't know anything about those."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1469
+#: game/gameplay/HouseServiceRuntime.cpp:1489
 msgid "I'll tell you what it is for {price} gold pieces."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1487 game/gameplay/HouseServiceRuntime.cpp:1833
+#: game/gameplay/HouseServiceRuntime.cpp:1507 game/gameplay/HouseServiceRuntime.cpp:1853
 msgid "Sorry, I have no idea how to fix a {item}."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1510
+#: game/gameplay/HouseServiceRuntime.cpp:1530
 msgid ""
 "This {item} is nearly beyond repair. It will take a superhuman effort to fix it! I'll have to charge {price} gold."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1517
+#: game/gameplay/HouseServiceRuntime.cpp:1537
 msgid ""
 "Hmmm. Nothing a little glue and polish won't fix, I warrant. My policy is to ask for {listed} gold, but I can go as low as {price}."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1522
+#: game/gameplay/HouseServiceRuntime.cpp:1542
 msgid ""
 "This {item} is in bad shape, but it can be fixed. I usually want {listed} gold, but for you I will charge a mere {price}."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1716 game/gameplay/HouseServiceRuntime.cpp:1766 game/gameplay/HouseServiceRuntime.cpp:1793
-#: game/gameplay/HouseServiceRuntime.cpp:1828
+#: game/gameplay/HouseServiceRuntime.cpp:1736 game/gameplay/HouseServiceRuntime.cpp:1786 game/gameplay/HouseServiceRuntime.cpp:1813
+#: game/gameplay/HouseServiceRuntime.cpp:1848
 msgid "Unavailable"
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1736
+#: game/gameplay/HouseServiceRuntime.cpp:1756
 msgid ""
 "An excellent choice! This {item} is of the finest quality. I am willing to virtually give it away for {price} gold."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1743
+#: game/gameplay/HouseServiceRuntime.cpp:1763
 msgid ""
 "I try to sell things like this {item} for {listed} gold. But we both know it's really worth {price}. So that's my price."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1748
+#: game/gameplay/HouseServiceRuntime.cpp:1768
 msgid ""
 "Ordinarily I sell things like this {item} for {listed} gold. But you drive a hard bargain-- I'll sell it to you for {price}."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1798
+#: game/gameplay/HouseServiceRuntime.cpp:1818
 msgid "Sorry, I can't identify a {item} because I'm a {profession}."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1880 game/gameplay/HouseServiceRuntime.cpp:2033
+#: game/gameplay/HouseServiceRuntime.cpp:1900 game/gameplay/HouseServiceRuntime.cpp:2053
 msgid "Nothing is for sale in that slot."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1895 game/gameplay/HouseServiceRuntime.cpp:2049 game/gameplay/HouseServiceRuntime.cpp:2374
-#: game/gameplay/HouseServiceRuntime.cpp:2478 game/gameplay/HouseServiceRuntime.cpp:2597
+#: game/gameplay/HouseServiceRuntime.cpp:1915 game/gameplay/HouseServiceRuntime.cpp:2069 game/gameplay/HouseServiceRuntime.cpp:2394
+#: game/gameplay/HouseServiceRuntime.cpp:2498 game/gameplay/HouseServiceRuntime.cpp:2617
 msgid "That item is unavailable."
 msgstr ""
 
-#: engine/Localization.h:58 game/gameplay/HouseServiceRuntime.cpp:1916 game/gameplay/HouseServiceRuntime.cpp:1974
-#: game/gameplay/HouseServiceRuntime.cpp:2517 game/gameplay/HouseServiceRuntime.cpp:2636 game/party/Party.cpp:5422
+#: engine/Localization.h:58 game/gameplay/HouseServiceRuntime.cpp:1936 game/gameplay/HouseServiceRuntime.cpp:1994
+#: game/gameplay/HouseServiceRuntime.cpp:2537 game/gameplay/HouseServiceRuntime.cpp:2656 game/party/Party.cpp:5422
 msgid "Not enough gold."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1942
+#: game/gameplay/HouseServiceRuntime.cpp:1962
 msgid "Bought {item} for {price} gold."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:1995
+#: game/gameplay/HouseServiceRuntime.cpp:2015
 msgid "New stock for {gold} gold."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2072
+#: game/gameplay/HouseServiceRuntime.cpp:2092
 msgid "You need Stealing skill to steal that."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2112
+#: game/gameplay/HouseServiceRuntime.cpp:2132
 msgid "Stole {item}."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2125
+#: game/gameplay/HouseServiceRuntime.cpp:2145
 msgid "Caught stealing."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2144
+#: game/gameplay/HouseServiceRuntime.cpp:2164
 msgid "You failed to steal it."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2311
+#: game/gameplay/HouseServiceRuntime.cpp:2331
 msgid "Sold {count} item for {gold} gold."
 msgid_plural "Sold {count} items for {gold} gold."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2348 game/gameplay/HouseServiceRuntime.cpp:2464 game/gameplay/HouseServiceRuntime.cpp:2583
-#: game/party/Party.cpp:7519 game/party/Party.cpp:7615 game/party/Party.cpp:7709
-#: game/party/Party.cpp:7774 game/party/Party.cpp:7842 game/party/Party.cpp:7938
-#: game/party/Party.cpp:8029 game/party/Party.cpp:8091
+#: game/gameplay/HouseServiceRuntime.cpp:2368 game/gameplay/HouseServiceRuntime.cpp:2484 game/gameplay/HouseServiceRuntime.cpp:2603
+#: game/party/Party.cpp:7529 game/party/Party.cpp:7625 game/party/Party.cpp:7719
+#: game/party/Party.cpp:7784 game/party/Party.cpp:7852 game/party/Party.cpp:7948
+#: game/party/Party.cpp:8039 game/party/Party.cpp:8101
 msgid "No item there."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2360
+#: game/gameplay/HouseServiceRuntime.cpp:2380
 msgid "That item cannot be sold."
 msgstr ""
 
-#: game/gameplay/HouseServiceRuntime.cpp:2408
+#: game/gameplay/HouseServiceRuntime.cpp:2428
 msgid "Could not take the item."
 msgstr ""
 
-#: engine/Localization.h:59 game/gameplay/HouseServiceRuntime.cpp:2420
+#: engine/Localization.h:59 game/gameplay/HouseServiceRuntime.cpp:2440
 msgid "Sold {item} for {price} gold."
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:573 game/gameplay/HouseServiceRuntime.cpp:2661
+#: assets_dev/engine/data_tables/english/Global.txt:573 game/gameplay/HouseServiceRuntime.cpp:2681
 msgid "Good as New!"
 msgstr ""
 
@@ -82194,7 +82210,7 @@ msgstr ""
 msgid "You found {gold} gold (followers take {share})!"
 msgstr ""
 
-#: game/gameplay/NpcFollowerRuntime.cpp:424 game/indoor/IndoorWorldRuntime.cpp:17707 game/outdoor/OutdoorWorldRuntime.cpp:19086
+#: game/gameplay/NpcFollowerRuntime.cpp:424 game/indoor/IndoorWorldRuntime.cpp:17718 game/outdoor/OutdoorWorldRuntime.cpp:19090
 msgid "You found {gold} gold!"
 msgstr ""
 
@@ -82211,28 +82227,28 @@ msgstr ""
 msgid "You are burning!"
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17667 game/outdoor/OutdoorWorldRuntime.cpp:19046
+#: game/indoor/IndoorWorldRuntime.cpp:17678 game/outdoor/OutdoorWorldRuntime.cpp:19050
 msgid "You need Stealing skill."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17678 game/outdoor/OutdoorWorldRuntime.cpp:19057
+#: game/indoor/IndoorWorldRuntime.cpp:17689 game/outdoor/OutdoorWorldRuntime.cpp:19061
 msgid "Too far away."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17680 game/outdoor/OutdoorWorldRuntime.cpp:19059
+#: game/indoor/IndoorWorldRuntime.cpp:17691 game/outdoor/OutdoorWorldRuntime.cpp:19063
 msgid "Nothing to steal."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17682 game/outdoor/OutdoorWorldRuntime.cpp:19061
+#: game/indoor/IndoorWorldRuntime.cpp:17693 game/outdoor/OutdoorWorldRuntime.cpp:19065
 msgid "Caught stealing!"
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17683 game/outdoor/OutdoorWorldRuntime.cpp:19062
+#: game/indoor/IndoorWorldRuntime.cpp:17694 game/outdoor/OutdoorWorldRuntime.cpp:19066
 msgid "Failed to steal."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:24428 game/indoor/IndoorWorldRuntime.cpp:25207 game/outdoor/OutdoorWorldRuntime.cpp:18210
-#: game/outdoor/OutdoorWorldRuntime.cpp:23350
+#: game/indoor/IndoorWorldRuntime.cpp:24441 game/indoor/IndoorWorldRuntime.cpp:25220 game/outdoor/OutdoorWorldRuntime.cpp:18214
+#: game/outdoor/OutdoorWorldRuntime.cpp:23357
 msgid "Another player is using this"
 msgstr ""
 
@@ -82248,7 +82264,7 @@ msgstr ""
 msgid "Item already hardened!"
 msgstr ""
 
-#: game/items/InventoryItemMixingRuntime.cpp:291 game/party/PartySpellSystem.cpp:52
+#: game/items/InventoryItemMixingRuntime.cpp:291 game/party/PartySpellSystem.cpp:51
 msgid "Wand already charged!"
 msgstr ""
 
@@ -82268,7 +82284,7 @@ msgstr ""
 msgid "You can not do that while you are underwater!"
 msgstr ""
 
-#: game/items/InventoryItemUseRuntime.cpp:1053 game/party/PartySpellSystem.h:235
+#: game/items/InventoryItemUseRuntime.cpp:1053 game/party/PartySpellSystem.h:238
 msgid "Spells do not work here"
 msgstr ""
 
@@ -82633,8 +82649,8 @@ msgstr ""
 #: assets_dev/engine/data_tables/monster_data.txt:630 assets_dev/engine/data_tables/monster_data.txt:631 assets_dev/engine/data_tables/monster_data.txt:75
 #: assets_dev/engine/data_tables/monster_data.txt:80 assets_dev/engine/data_tables/monster_data.txt:81 assets_dev/engine/data_tables/monster_data.txt:82
 #: assets_dev/engine/rulesets/maw/patches/monster_data.txt:15 assets_dev/engine/ui/gameplay/actor_inspect.yml:245 assets_dev/engine/ui/gameplay/character.yml:1026
-#: assets_dev/engine/ui/gameplay/settings_video.yml:519 assets_dev/engine/ui/menu/settings_catalog.yml:537 assets_dev/engine/ui/menu/settings_catalog.yml:543
-#: assets_dev/engine/ui/menu/settings_catalog.yml:556 assets_dev/engine/ui/menu/settings_catalog.yml:563 assets_dev/engine/ui/menu/settings_catalog.yml:569
+#: assets_dev/engine/ui/gameplay/settings_video.yml:519 assets_dev/engine/ui/menu/settings_catalog.yml:552 assets_dev/engine/ui/menu/settings_catalog.yml:558
+#: assets_dev/engine/ui/menu/settings_catalog.yml:571 assets_dev/engine/ui/menu/settings_catalog.yml:578 assets_dev/engine/ui/menu/settings_catalog.yml:584
 #: game/mm9/Mm9HirelingHud.cpp:41 game/rules/maw/MawClassRules.cpp:92 game/rules/maw/MawItemRules.cpp:403
 #: game/ui/GameplayHudOverlaySupport.cpp:379 game/ui/GameplayStatisticsScreen.cpp:62 game/ui/HouseShopLedger.cpp:95
 msgid "Water"
@@ -82720,35 +82736,35 @@ msgstr ""
 msgid "Magic"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:722 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2601
+#: game/outdoor/OutdoorGameView.cpp:720 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2601
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2848 game/ui/GameplayPartyOverlayRenderer.cpp:6823
 msgid "Not identified"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:826 game/outdoor/OutdoorGameView.cpp:841 game/outdoor/OutdoorGameView.cpp:857
-#: game/outdoor/OutdoorGameView.cpp:878 game/outdoor/OutdoorGameView.cpp:881 game/ui/GameplayHudOverlaySupport.cpp:2596
+#: game/outdoor/OutdoorGameView.cpp:824 game/outdoor/OutdoorGameView.cpp:839 game/outdoor/OutdoorGameView.cpp:855
+#: game/outdoor/OutdoorGameView.cpp:876 game/outdoor/OutdoorGameView.cpp:879 game/ui/GameplayHudOverlaySupport.cpp:2596
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2915
 msgid "Broken"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:830
+#: game/outdoor/OutdoorGameView.cpp:828
 msgid "Attack: +{attack}   Damage: {damage}"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:831 game/outdoor/OutdoorGameView.cpp:846 game/outdoor/OutdoorGameView.cpp:854
-#: game/outdoor/OutdoorGameView.cpp:875 game/ui/GameplayPartyOverlayRenderer.cpp:2915
+#: game/outdoor/OutdoorGameView.cpp:829 game/outdoor/OutdoorGameView.cpp:844 game/outdoor/OutdoorGameView.cpp:852
+#: game/outdoor/OutdoorGameView.cpp:873 game/ui/GameplayPartyOverlayRenderer.cpp:2915
 msgid "Broken   {detail}"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:845
+#: game/outdoor/OutdoorGameView.cpp:843
 msgid "Shoot: +{shoot}   Damage: {damage}"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:853
+#: game/outdoor/OutdoorGameView.cpp:851
 msgid "Charges: {charges}"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:874 game/ui/GameplayPartyOverlayRenderer.cpp:2935 game/ui/GameplayPartyOverlayRenderer.cpp:3041
+#: game/outdoor/OutdoorGameView.cpp:872 game/ui/GameplayPartyOverlayRenderer.cpp:2935 game/ui/GameplayPartyOverlayRenderer.cpp:3041
 msgid "Armor: +{armor}"
 msgstr ""
 
@@ -82816,11 +82832,11 @@ msgstr ""
 msgid "hard landing"
 msgstr ""
 
-#: game/party/Party.cpp:3552 game/party/Party.cpp:3573 game/party/Party.cpp:6818
+#: game/party/Party.cpp:3552 game/party/Party.cpp:3573 game/party/Party.cpp:6828
 msgid "item granted"
 msgstr ""
 
-#: game/party/Party.cpp:3580 game/party/Party.cpp:6864
+#: game/party/Party.cpp:3580 game/party/Party.cpp:6874
 msgid "item removed"
 msgstr ""
 
@@ -82834,8 +82850,8 @@ msgstr ""
 
 #: game/party/Party.cpp:4370 game/party/Party.cpp:4383 game/party/Party.cpp:4412
 #: game/party/Party.cpp:4448 game/party/Party.cpp:4534 game/party/Party.cpp:4796
-#: game/party/Party.cpp:4815 game/party/Party.cpp:4843 game/party/Party.cpp:6906
-#: game/party/Party.cpp:7013 game/party/Party.cpp:7043 game/party/Party.cpp:7203
+#: game/party/Party.cpp:4815 game/party/Party.cpp:4843 game/party/Party.cpp:6916
+#: game/party/Party.cpp:7023 game/party/Party.cpp:7053 game/party/Party.cpp:7213
 msgid "inventory full"
 msgstr ""
 
@@ -82867,73 +82883,73 @@ msgstr ""
 msgid "party member replaced from roster"
 msgstr ""
 
-#: game/party/Party.cpp:6889
+#: game/party/Party.cpp:6899
 msgid "item picked up"
 msgstr ""
 
-#: game/party/Party.cpp:6911 game/party/Party.cpp:7058
+#: game/party/Party.cpp:6921 game/party/Party.cpp:7068
 msgid "item moved"
 msgstr ""
 
-#: game/party/Party.cpp:6979
+#: game/party/Party.cpp:6989
 msgid "not enough room to sort"
 msgstr ""
 
-#: game/party/Party.cpp:6984
+#: game/party/Party.cpp:6994
 msgid "inventory sorted"
 msgstr ""
 
-#: game/party/Party.cpp:7029
+#: game/party/Party.cpp:7039
 msgid "Only potions, bottles and reagents go here"
 msgstr ""
 
-#: game/party/Party.cpp:7030
+#: game/party/Party.cpp:7040
 msgid "Only crafting materials go here"
 msgstr ""
 
-#: game/party/Party.cpp:7031
+#: game/party/Party.cpp:7041
 msgid "Only quest items go here"
 msgstr ""
 
-#: game/party/Party.cpp:7058 game/party/Party.cpp:7245
+#: game/party/Party.cpp:7068 game/party/Party.cpp:7255
 msgid "item swapped"
 msgstr ""
 
-#: game/party/Party.cpp:7083
+#: game/party/Party.cpp:7093
 msgid "item unequipped"
 msgstr ""
 
-#: game/party/Party.cpp:7147 game/party/Party.cpp:7148 game/party/Party.cpp:7185
+#: game/party/Party.cpp:7157 game/party/Party.cpp:7158 game/party/Party.cpp:7195
 msgid "cannot equip"
 msgstr ""
 
-#: game/party/Party.cpp:7162
+#: game/party/Party.cpp:7172
 msgid "Level {level} required"
 msgstr ""
 
-#: game/party/Party.cpp:7249
+#: game/party/Party.cpp:7259
 msgid "item equipped"
 msgstr ""
 
-#: game/party/Party.cpp:7579 game/party/Party.cpp:7741 game/party/Party.cpp:7903
-#: game/party/Party.cpp:8062
+#: game/party/Party.cpp:7589 game/party/Party.cpp:7751 game/party/Party.cpp:7913
+#: game/party/Party.cpp:8072
 msgid "item identified"
 msgstr ""
 
-#: game/party/Party.cpp:7676 game/party/Party.cpp:7807 game/party/Party.cpp:8000
-#: game/party/Party.cpp:8125
+#: game/party/Party.cpp:7686 game/party/Party.cpp:7817 game/party/Party.cpp:8010
+#: game/party/Party.cpp:8135
 msgid "item repaired"
 msgstr ""
 
-#: game/party/Party.cpp:8160
+#: game/party/Party.cpp:8170
 msgid "class changed"
 msgstr ""
 
-#: game/party/Party.cpp:8308
+#: game/party/Party.cpp:8318
 msgid "lich transformation applied"
 msgstr ""
 
-#: game/party/Party.cpp:8554
+#: game/party/Party.cpp:8564
 msgid "An equipped relic exacts its weekly price"
 msgstr ""
 
@@ -83010,19 +83026,19 @@ msgstr ""
 msgid "Can't cast Prismatic Light outdoors!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:499 game/party/PartySpellSystem.cpp:49
+#: assets_dev/engine/data_tables/english/Global.txt:499 game/party/PartySpellSystem.cpp:48
 msgid "No valid target exists!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:651 game/party/PartySpellSystem.cpp:51
+#: assets_dev/engine/data_tables/english/Global.txt:651 game/party/PartySpellSystem.cpp:50
 msgid "This character can't summon any more monsters!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:588 game/party/PartySpellSystem.cpp:53
+#: assets_dev/engine/data_tables/english/Global.txt:588 game/party/PartySpellSystem.cpp:52
 msgid "Item is not of high enough quality"
 msgstr ""
 
-#: game/party/PartySpellSystem.h:234
+#: game/party/PartySpellSystem.h:237
 msgid "You can't do that while underwater"
 msgstr ""
 
@@ -83416,7 +83432,7 @@ msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:279 assets_dev/engine/data_tables/items.txt:59 assets_dev/engine/data_tables/items.txt:60
 #: assets_dev/engine/data_tables/items.txt:61 assets_dev/engine/data_tables/items.txt:62 assets_dev/engine/data_tables/items.txt:63
-#: assets_dev/engine/ui/gameplay/settings_game.yml:911 assets_dev/engine/ui/menu/settings_catalog.yml:929 game/rules/LootFilter.cpp:58
+#: assets_dev/engine/ui/gameplay/settings_game.yml:911 assets_dev/engine/ui/menu/settings_catalog.yml:944 game/rules/LootFilter.cpp:58
 #: game/rules/SoloTalents.cpp:491 game/ui/screens/NewGameScreen.cpp:2474
 msgid "Bow"
 msgstr ""
@@ -83795,7 +83811,7 @@ msgstr ""
 msgid "10 + 1-30 per skill point"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:804 assets_dev/engine/ui/menu/settings_catalog.yml:188 game/rules/maw/MawAuraReport.cpp:303
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:804 assets_dev/engine/ui/menu/settings_catalog.yml:194 game/rules/maw/MawAuraReport.cpp:303
 msgid "Minimap"
 msgstr ""
 
@@ -83939,11 +83955,11 @@ msgstr ""
 msgid "{list} and {last}"
 msgstr ""
 
-#: game/rules/maw/MawClassRules.cpp:1340
+#: game/rules/maw/MawClassRules.cpp:1345
 msgid "Following you would be foolish"
 msgstr ""
 
-#: game/rules/maw/MawClassRules.cpp:1341
+#: game/rules/maw/MawClassRules.cpp:1346
 msgid ""
 "I wouldn't join in your reckless adventure, not even for all the wealth in the world."
 msgstr ""
@@ -86008,8 +86024,8 @@ msgid "Workbench"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:98 assets_dev/engine/data_tables/npc_news.txt:878 assets_dev/engine/ui/gameplay/alchemy_bench.yml:445
-#: assets_dev/engine/ui/gameplay/character.yml:124 assets_dev/engine/ui/gameplay/settings_gameplay.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:121
-#: assets_dev/engine/ui/menu/settings_catalog.yml:127 game/ui/GameplayAlchemyBenchRenderer.cpp:224
+#: assets_dev/engine/ui/gameplay/character.yml:124 assets_dev/engine/ui/gameplay/settings_gameplay.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:127
+#: assets_dev/engine/ui/menu/settings_catalog.yml:133 game/ui/GameplayAlchemyBenchRenderer.cpp:224
 msgid "Alchemy"
 msgstr ""
 
@@ -87147,7 +87163,7 @@ msgstr ""
 msgid "Rolled"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/gameplay.yml:2000 assets_dev/engine/ui/gameplay/settings_interface.yml:919 assets_dev/engine/ui/menu/settings_catalog.yml:204
+#: assets_dev/engine/ui/gameplay/gameplay.yml:2000 assets_dev/engine/ui/gameplay/settings_interface.yml:919 assets_dev/engine/ui/menu/settings_catalog.yml:210
 #: game/ui/GameplayCombatLogPanel.cpp:827
 msgid "Combat log"
 msgstr ""
@@ -87255,7 +87271,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/english/Global.txt:37 assets_dev/engine/ui/gameplay/character_creation.yml:386 assets_dev/engine/ui/gameplay/continent_selection.yml:251
 #: assets_dev/engine/ui/gameplay/dialogue.yml:322 assets_dev/engine/ui/gameplay/load_game.yml:443 assets_dev/engine/ui/gameplay/mm9_formation.yml:190
 #: assets_dev/engine/ui/gameplay/save_game.yml:463 game/ui/GameplayCraftingBenchRenderer.cpp:520 game/ui/GameplayDialogueRenderer.cpp:900
-#: game/ui/GameplayDialogueRenderer.cpp:929 game/ui/GameplayFormationBuilder.cpp:453 game/ui/screens/CoopMenuScreen.cpp:461
+#: game/ui/GameplayDialogueRenderer.cpp:929 game/ui/GameplayFormationBuilder.cpp:454 game/ui/screens/CoopMenuScreen.cpp:461
 #: game/ui/screens/CoopMenuScreen.cpp:478 game/ui/screens/LoadGameScreen.cpp:696 game/ui/screens/LoadGameScreen.cpp:761
 #: game/ui/screens/LoadGameScreen.cpp:853 game/ui/screens/LoadGameScreen.cpp:907 game/ui/screens/MainMenuScreen.cpp:1030
 #: game/ui/screens/MainMenuScreen.cpp:1109 game/ui/screens/MainMenuScreen.cpp:1125 game/ui/screens/MainMenuScreen.cpp:1145
@@ -87423,7 +87439,7 @@ msgstr[1] ""
 msgid "for {gold} gold"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/mm9_formation.yml:209 game/ui/GameplayFormationBuilder.cpp:454
+#: assets_dev/engine/ui/gameplay/mm9_formation.yml:209 game/ui/GameplayFormationBuilder.cpp:455
 msgid "Accept"
 msgstr ""
 
@@ -88481,28 +88497,32 @@ msgstr ""
 msgid "{skill} - {mastery}"
 msgstr ""
 
-#: game/ui/GameplayMapProgressBar.cpp:173
+#: game/ui/GameplayMapProgressBar.cpp:171
+msgid "tap: loot all"
+msgstr ""
+
+#: game/ui/GameplayMapProgressBar.cpp:177
 msgid "{key}: loot all"
 msgstr ""
 
-#: game/ui/GameplayMapProgressBar.cpp:203
+#: game/ui/GameplayMapProgressBar.cpp:208
 msgid "Arena L{level}"
 msgstr ""
 
-#: game/ui/GameplayMapProgressBar.cpp:228
+#: game/ui/GameplayMapProgressBar.cpp:233
 msgid "Power {power}"
 msgstr ""
 
-#: game/ui/GameplayMapProgressBar.cpp:230
+#: game/ui/GameplayMapProgressBar.cpp:235
 msgid "Dimension"
 msgstr ""
 
-#: assets_dev/engine/rulesets/maw/content/npc_topic_respec.txt:6 assets_dev/engine/rulesets/maw/events/Global_maw.lua:483 game/ui/GameplayMapProgressBar.cpp:487
+#: assets_dev/engine/rulesets/maw/content/npc_topic_respec.txt:6 assets_dev/engine/rulesets/maw/events/Global_maw.lua:483 game/ui/GameplayMapProgressBar.cpp:509
 #: game/ui/GameplayMapProgressText.cpp:42
 msgid "Endless Arena"
 msgstr ""
 
-#: game/ui/GameplayMapProgressBar.cpp:488
+#: game/ui/GameplayMapProgressBar.cpp:510
 msgid "Map progress"
 msgstr ""
 
@@ -88558,6 +88578,22 @@ msgstr ""
 
 #: game/ui/GameplayMapProgressText.cpp:91
 msgid "Reward: {reward}"
+msgstr ""
+
+#: game/ui/GameplayMenuRing.cpp:102
+msgid "Options"
+msgstr ""
+
+#: game/ui/GameplayMenuRing.cpp:108
+msgid "Game Speed"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:529 game/ui/GameplayMenuRing.cpp:94 game/ui/HouseShopLedger.cpp:89
+msgid "Books"
+msgstr ""
+
+#: assets_dev/engine/data_tables/english/Global.txt:176 game/ui/GameplayMenuRing.cpp:96
+msgid "Quick Reference"
 msgstr ""
 
 #: game/ui/GameplayMm9TalkBar.cpp:910
@@ -88876,7 +88912,7 @@ msgid "Current Quests"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/journal.yml:165 assets_dev/engine/ui/gameplay/journal.yml:327 assets_dev/engine/ui/gameplay/settings_gameplay.yml:553
-#: assets_dev/engine/ui/menu/settings_catalog.yml:133 game/ui/GameplayPartyOverlayRenderer.cpp:5199
+#: assets_dev/engine/ui/menu/settings_catalog.yml:139 game/ui/GameplayPartyOverlayRenderer.cpp:5199
 msgid "Story"
 msgstr ""
 
@@ -89221,27 +89257,39 @@ msgstr ""
 msgid "{hours} h {minutes} min"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:1011
+#: game/ui/GameplaySoloBarSelector.cpp:1005
+msgid "Nothing matches the search"
+msgstr ""
+
+#: game/ui/GameplaySoloBarSelector.cpp:1005
+msgid "Nothing to put here"
+msgstr ""
+
+#: game/ui/GameplaySoloBarSelector.cpp:1029
 msgid "Empty this key"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:1013
+#: game/ui/GameplaySoloBarSelector.cpp:1031
+msgid "Tap to put it on key {key}"
+msgstr ""
+
+#: game/ui/GameplaySoloBarSelector.cpp:1033
 msgid "Click to put it on key {key}"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:1046
+#: game/ui/GameplaySoloBarSelector.cpp:1067
 msgid "Hold: choose what goes on this key"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:1049
+#: game/ui/GameplaySoloBarSelector.cpp:1070
 msgid "{name} (tap: use, hold: change this key)"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:1053
+#: game/ui/GameplaySoloBarSelector.cpp:1074
 msgid "Ctrl+click: choose what goes on this key"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:1056
+#: game/ui/GameplaySoloBarSelector.cpp:1077
 msgid "{name} (click: use, Ctrl+click: change this key)"
 msgstr ""
 
@@ -89281,15 +89329,19 @@ msgstr ""
 msgid "{name} is on key {key}"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:607
+#: game/ui/GameplaySoloBarSelector.cpp:616
 msgid "Click a key to choose what goes on it"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:902
+#: game/ui/GameplaySoloBarSelector.cpp:914
 msgid "Key {key}"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:916
+#: game/ui/GameplaySoloBarSelector.cpp:930
+msgid "Tap to search"
+msgstr ""
+
+#: game/ui/GameplaySoloBarSelector.cpp:932
 msgid "Type to search"
 msgstr ""
 
@@ -89303,19 +89355,11 @@ msgstr ""
 msgid "Talents"
 msgstr ""
 
-#: game/ui/GameplaySoloBarSelector.cpp:987
-msgid "Nothing matches the search"
-msgstr ""
-
-#: game/ui/GameplaySoloBarSelector.cpp:987
-msgid "Nothing to put here"
-msgstr ""
-
 #: game/ui/GameplaySoloBarSelector.cpp:99
 msgid "Actions"
 msgstr ""
 
-#: game/ui/GameplaySoloHud.cpp:774
+#: game/ui/GameplaySoloHud.cpp:776
 msgid "{condition} fades"
 msgstr ""
 
@@ -89722,8 +89766,8 @@ msgstr ""
 msgid "Temple healings"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_interface.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:254 assets_dev/engine/ui/menu/settings_catalog.yml:260
-#: assets_dev/engine/ui/menu/settings_catalog.yml:269 assets_dev/engine/ui/menu/settings_catalog.yml:279 game/ui/GameplayStatisticsScreen.cpp:266
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:502 assets_dev/engine/ui/menu/settings_catalog.yml:260 assets_dev/engine/ui/menu/settings_catalog.yml:266
+#: assets_dev/engine/ui/menu/settings_catalog.yml:275 assets_dev/engine/ui/menu/settings_catalog.yml:285 game/ui/GameplayStatisticsScreen.cpp:266
 msgid "Exploration"
 msgstr ""
 
@@ -90021,23 +90065,23 @@ msgstr ""
 #: assets_dev/engine/ui/gameplay/settings_controls.yml:477 assets_dev/engine/ui/gameplay/settings_keyboard.yml:572 assets_dev/engine/ui/gameplay/settings_keyboard.yml:625
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:678 assets_dev/engine/ui/gameplay/settings_keyboard.yml:731 assets_dev/engine/ui/gameplay/settings_keyboard.yml:784
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:837 assets_dev/engine/ui/gameplay/settings_keyboard.yml:890 assets_dev/engine/ui/gameplay/settings_keyboard.yml:943
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:996 assets_dev/engine/ui/menu/settings_catalog.yml:763 assets_dev/engine/ui/menu/settings_catalog.yml:956
-#: assets_dev/engine/ui/menu/settings_catalog.yml:959 assets_dev/engine/ui/menu/settings_catalog.yml:962 assets_dev/engine/ui/menu/settings_catalog.yml:965
-#: assets_dev/engine/ui/menu/settings_catalog.yml:968 assets_dev/engine/ui/menu/settings_catalog.yml:971 assets_dev/engine/ui/menu/settings_catalog.yml:974
-#: assets_dev/engine/ui/menu/settings_catalog.yml:977 assets_dev/engine/ui/menu/settings_catalog.yml:980 assets_dev/engine/ui/menu/settings_catalog.yml:983
-#: game/ui/GameplayUiRenderer.cpp:1908
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:996 assets_dev/engine/ui/menu/settings_catalog.yml:778 assets_dev/engine/ui/menu/settings_catalog.yml:971
+#: assets_dev/engine/ui/menu/settings_catalog.yml:974 assets_dev/engine/ui/menu/settings_catalog.yml:977 assets_dev/engine/ui/menu/settings_catalog.yml:980
+#: assets_dev/engine/ui/menu/settings_catalog.yml:983 assets_dev/engine/ui/menu/settings_catalog.yml:986 assets_dev/engine/ui/menu/settings_catalog.yml:989
+#: assets_dev/engine/ui/menu/settings_catalog.yml:992 assets_dev/engine/ui/menu/settings_catalog.yml:995 assets_dev/engine/ui/menu/settings_catalog.yml:998
+#: game/ui/GameplayUiRenderer.cpp:1913
 msgid "Movement"
 msgstr ""
 
-#: game/ui/GameplayUiRenderer.cpp:1908
+#: game/ui/GameplayUiRenderer.cpp:1913
 msgid "Waiting"
 msgstr ""
 
-#: game/ui/GameplayUiRenderer.cpp:1911
+#: game/ui/GameplayUiRenderer.cpp:1916
 msgid "{points} AP"
 msgstr ""
 
-#: game/ui/GameplayUiRenderer.cpp:1912
+#: game/ui/GameplayUiRenderer.cpp:1917
 msgid "Turn based"
 msgstr ""
 
@@ -90185,10 +90229,6 @@ msgstr ""
 
 #: game/ui/HouseShopLedger.cpp:87
 msgid "Potions/Misc"
-msgstr ""
-
-#: assets_dev/engine/data_tables/npc_news.txt:529 game/ui/HouseShopLedger.cpp:89
-msgid "Books"
 msgstr ""
 
 #: game/ui/InventoryBagOverview.h:158
@@ -90586,7 +90626,7 @@ msgid "Playthrough name"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_game.yml:521 assets_dev/engine/ui/gameplay/settings_gameplay.yml:434 assets_dev/engine/ui/menu/settings_catalog.yml:36
-#: assets_dev/engine/ui/menu/settings_catalog.yml:864 game/ui/screens/LoadGameScreen.cpp:1284 game/ui/screens/NewGameScreen.cpp:2277
+#: assets_dev/engine/ui/menu/settings_catalog.yml:879 game/ui/screens/LoadGameScreen.cpp:1284 game/ui/screens/NewGameScreen.cpp:2277
 msgid "Difficulty"
 msgstr ""
 
@@ -90793,7 +90833,7 @@ msgstr ""
 msgid "{levels}+ levels below"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:957 assets_dev/engine/ui/menu/settings_catalog.yml:935 game/ui/screens/MainMenuLootFilter.cpp:157
+#: assets_dev/engine/ui/gameplay/settings_game.yml:957 assets_dev/engine/ui/menu/settings_catalog.yml:950 game/ui/screens/MainMenuLootFilter.cpp:157
 #: game/ui/screens/NewGameScreen.cpp:2482
 msgid "Loot filter"
 msgstr ""
@@ -91056,10 +91096,10 @@ msgstr ""
 msgid "Gamepad layout"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:511 assets_dev/engine/ui/gameplay/settings_controls.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:780
-#: assets_dev/engine/ui/menu/settings_catalog.yml:781 assets_dev/engine/ui/menu/settings_catalog.yml:787 assets_dev/engine/ui/menu/settings_catalog.yml:800
-#: assets_dev/engine/ui/menu/settings_catalog.yml:811 assets_dev/engine/ui/menu/settings_catalog.yml:822 assets_dev/engine/ui/menu/settings_catalog.yml:830
-#: assets_dev/engine/ui/menu/settings_catalog.yml:841 assets_dev/engine/ui/menu/settings_catalog.yml:849 game/ui/screens/MainMenuScreen.cpp:1570
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:511 assets_dev/engine/ui/gameplay/settings_controls.yml:886 assets_dev/engine/ui/menu/settings_catalog.yml:795
+#: assets_dev/engine/ui/menu/settings_catalog.yml:796 assets_dev/engine/ui/menu/settings_catalog.yml:802 assets_dev/engine/ui/menu/settings_catalog.yml:815
+#: assets_dev/engine/ui/menu/settings_catalog.yml:826 assets_dev/engine/ui/menu/settings_catalog.yml:837 assets_dev/engine/ui/menu/settings_catalog.yml:845
+#: assets_dev/engine/ui/menu/settings_catalog.yml:856 assets_dev/engine/ui/menu/settings_catalog.yml:864 game/ui/screens/MainMenuScreen.cpp:1570
 #: game/ui/screens/MainMenuScreen.cpp:1575
 msgid "Gamepad"
 msgstr ""
@@ -91101,9 +91141,9 @@ msgstr ""
 msgid "Action Group"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1897 assets_dev/engine/ui/menu/settings_catalog.yml:1109 assets_dev/engine/ui/menu/settings_catalog.yml:1112
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1115 assets_dev/engine/ui/menu/settings_catalog.yml:1118 assets_dev/engine/ui/menu/settings_catalog.yml:1121
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1124 game/ui/screens/MainMenuScreen.cpp:1648
+#: assets_dev/engine/ui/gameplay/settings_keyboard.yml:1897 assets_dev/engine/ui/menu/settings_catalog.yml:1124 assets_dev/engine/ui/menu/settings_catalog.yml:1127
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1130 assets_dev/engine/ui/menu/settings_catalog.yml:1133 assets_dev/engine/ui/menu/settings_catalog.yml:1136
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1139 game/ui/screens/MainMenuScreen.cpp:1648
 msgid "System"
 msgstr ""
 
@@ -91277,7 +91317,7 @@ msgstr ""
 msgid "Update to OpenYAMM {release} ({megabytes} MB)"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_updates.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:347 game/ui/screens/MainMenuScreen.cpp:644
+#: assets_dev/engine/ui/gameplay/settings_updates.yml:485 assets_dev/engine/ui/menu/settings_catalog.yml:353 game/ui/screens/MainMenuScreen.cpp:644
 msgid ""
 "Check Now looks for a new version on jasicek.net. Nothing downloads without asking."
 msgstr ""
@@ -91349,11 +91389,11 @@ msgid ""
 "OpenYAMM can look for a new version on jasicek.net when it starts. Nothing is downloaded without asking."
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:355 game/ui/screens/MainMenuScreen.cpp:717
+#: assets_dev/engine/ui/menu/settings_catalog.yml:361 game/ui/screens/MainMenuScreen.cpp:717
 msgid "At start"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:356 game/ui/screens/MainMenuScreen.cpp:717
+#: assets_dev/engine/ui/menu/settings_catalog.yml:362 game/ui/screens/MainMenuScreen.cpp:717
 msgid "Never"
 msgstr ""
 
@@ -91464,9 +91504,9 @@ msgstr ""
 msgid "{difficulty} difficulty · {progression} progression"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:434 assets_dev/engine/ui/gameplay/settings_game.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:857
-#: assets_dev/engine/ui/menu/settings_catalog.yml:858 assets_dev/engine/ui/menu/settings_catalog.yml:863 assets_dev/engine/ui/menu/settings_catalog.yml:876
-#: assets_dev/engine/ui/menu/settings_catalog.yml:885 assets_dev/engine/ui/menu/settings_catalog.yml:897 assets_dev/engine/ui/menu/settings_catalog.yml:903
+#: assets_dev/engine/ui/gameplay/settings_game.yml:434 assets_dev/engine/ui/gameplay/settings_game.yml:468 assets_dev/engine/ui/menu/settings_catalog.yml:872
+#: assets_dev/engine/ui/menu/settings_catalog.yml:873 assets_dev/engine/ui/menu/settings_catalog.yml:878 assets_dev/engine/ui/menu/settings_catalog.yml:891
+#: assets_dev/engine/ui/menu/settings_catalog.yml:900 assets_dev/engine/ui/menu/settings_catalog.yml:912 assets_dev/engine/ui/menu/settings_catalog.yml:918
 #: game/ui/screens/NewGameScreen.cpp:2118
 msgid "Ruleset"
 msgstr ""
@@ -91509,7 +91549,7 @@ msgstr ""
 msgid "Credits: {credits}"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:574 assets_dev/engine/ui/menu/settings_catalog.yml:877 game/ui/screens/NewGameScreen.cpp:2378
+#: assets_dev/engine/ui/gameplay/settings_game.yml:574 assets_dev/engine/ui/menu/settings_catalog.yml:892 game/ui/screens/NewGameScreen.cpp:2378
 msgid "Progression"
 msgstr ""
 
@@ -91530,7 +91570,7 @@ msgstr ""
 msgid "Coming in a later update"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:627 assets_dev/engine/ui/menu/settings_catalog.yml:886 game/ui/screens/NewGameScreen.cpp:2410
+#: assets_dev/engine/ui/gameplay/settings_game.yml:627 assets_dev/engine/ui/menu/settings_catalog.yml:901 game/ui/screens/NewGameScreen.cpp:2410
 msgid "Challenge mode"
 msgstr ""
 
@@ -91546,37 +91586,37 @@ msgstr ""
 msgid "Change any time"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:910 assets_dev/engine/ui/menu/settings_catalog.yml:916
-#: assets_dev/engine/ui/menu/settings_catalog.yml:922 assets_dev/engine/ui/menu/settings_catalog.yml:928 assets_dev/engine/ui/menu/settings_catalog.yml:934
-#: assets_dev/engine/ui/menu/settings_catalog.yml:949 game/ui/screens/NewGameScreen.cpp:2461
+#: assets_dev/engine/ui/gameplay/settings_game.yml:451 assets_dev/engine/ui/menu/settings_catalog.yml:925 assets_dev/engine/ui/menu/settings_catalog.yml:931
+#: assets_dev/engine/ui/menu/settings_catalog.yml:937 assets_dev/engine/ui/menu/settings_catalog.yml:943 assets_dev/engine/ui/menu/settings_catalog.yml:949
+#: assets_dev/engine/ui/menu/settings_catalog.yml:964 game/ui/screens/NewGameScreen.cpp:2461
 msgid "Preferences"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:773 assets_dev/engine/ui/menu/settings_catalog.yml:911 game/ui/screens/NewGameScreen.cpp:2462
+#: assets_dev/engine/ui/gameplay/settings_game.yml:773 assets_dev/engine/ui/menu/settings_catalog.yml:926 game/ui/screens/NewGameScreen.cpp:2462
 msgid "Homing projectiles"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:790 assets_dev/engine/ui/menu/settings_catalog.yml:913 game/ui/screens/NewGameScreen.cpp:2463
+#: assets_dev/engine/ui/gameplay/settings_game.yml:790 assets_dev/engine/ui/menu/settings_catalog.yml:928 game/ui/screens/NewGameScreen.cpp:2463
 msgid "Your missiles follow their target."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:819 assets_dev/engine/ui/menu/settings_catalog.yml:917 game/ui/screens/NewGameScreen.cpp:2466
+#: assets_dev/engine/ui/gameplay/settings_game.yml:819 assets_dev/engine/ui/menu/settings_catalog.yml:932 game/ui/screens/NewGameScreen.cpp:2466
 msgid "Friendly fire"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:836 assets_dev/engine/ui/menu/settings_catalog.yml:919 game/ui/screens/NewGameScreen.cpp:2467
+#: assets_dev/engine/ui/gameplay/settings_game.yml:836 assets_dev/engine/ui/menu/settings_catalog.yml:934 game/ui/screens/NewGameScreen.cpp:2467
 msgid "Your attacks and spells can hurt peaceful townsfolk and guards."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:865 assets_dev/engine/ui/menu/settings_catalog.yml:923 game/ui/screens/NewGameScreen.cpp:2470
+#: assets_dev/engine/ui/gameplay/settings_game.yml:865 assets_dev/engine/ui/menu/settings_catalog.yml:938 game/ui/screens/NewGameScreen.cpp:2470
 msgid "Trainer hints"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:882 assets_dev/engine/ui/menu/settings_catalog.yml:925 game/ui/screens/NewGameScreen.cpp:2471
+#: assets_dev/engine/ui/gameplay/settings_game.yml:882 assets_dev/engine/ui/menu/settings_catalog.yml:940 game/ui/screens/NewGameScreen.cpp:2471
 msgid "Skill popups name the nearest teacher of the next mastery."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:928 assets_dev/engine/ui/menu/settings_catalog.yml:931 game/ui/screens/NewGameScreen.cpp:2475
+#: assets_dev/engine/ui/gameplay/settings_game.yml:928 assets_dev/engine/ui/menu/settings_catalog.yml:946 game/ui/screens/NewGameScreen.cpp:2475
 msgid ""
 "Off: bows, crossbows and dragon breath do not shoot. A melee-only challenge."
 msgstr ""
@@ -91595,11 +91635,11 @@ msgid ""
 "Drops you would rather not carry turn into gold (40 % of their value)."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1010 assets_dev/engine/ui/menu/settings_catalog.yml:950 game/ui/screens/NewGameScreen.cpp:2509
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1010 assets_dev/engine/ui/menu/settings_catalog.yml:965 game/ui/screens/NewGameScreen.cpp:2509
 msgid "Disintegration"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_game.yml:1027 assets_dev/engine/ui/menu/settings_catalog.yml:952 game/ui/screens/NewGameScreen.cpp:2510
+#: assets_dev/engine/ui/gameplay/settings_game.yml:1027 assets_dev/engine/ui/menu/settings_catalog.yml:967 game/ui/screens/NewGameScreen.cpp:2510
 msgid ""
 "A companion slain far past death leaves the party for the Adventurer's Inn."
 msgstr ""
@@ -91858,7 +91898,7 @@ msgstr ""
 msgid "Human"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/settings_controls.yml:443 assets_dev/engine/ui/menu/settings_catalog.yml:722 game/ui/screens/NewGameScreenPartySheet.cpp:708
+#: assets_dev/engine/ui/gameplay/settings_controls.yml:443 assets_dev/engine/ui/menu/settings_catalog.yml:737 game/ui/screens/NewGameScreenPartySheet.cpp:708
 msgid "Preset"
 msgstr ""
 
