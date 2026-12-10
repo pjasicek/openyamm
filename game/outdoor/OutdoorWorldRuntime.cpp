@@ -843,7 +843,6 @@ void updateOutdoorJournalRevealMask(
     }
 }
 constexpr float Pi = 3.14159265358979323846f;
-constexpr float CameraVerticalFovRadians = Pi / 3.0f;
 constexpr float SpecialJumpAngleUnitsPerTurn = 2048.0f;
 constexpr float LegacyOutdoorSpecialJumpGravity = 800.0f;
 constexpr float OutdoorMovementGravity = 1280.0f;
@@ -22736,6 +22735,7 @@ bool outdoorPointInsideViewCone(
     float viewYawRadians,
     float viewPitchRadians,
     float viewAspectRatio,
+    float viewVerticalFovDegrees,
     float pointX,
     float pointY,
     float pointZ)
@@ -22762,7 +22762,7 @@ bool outdoorPointInsideViewCone(
         return false;
     }
 
-    const float halfVerticalFovTan = std::tan(CameraVerticalFovRadians * 0.5f);
+    const float halfVerticalFovTan = std::tan(viewVerticalFovDegrees * Pi / 360.0f);
     const float halfHorizontalFovTan = halfVerticalFovTan * std::max(0.1f, viewAspectRatio);
     const float lateralDistance = std::abs(deltaX * rightX + deltaY * rightY);
     const float verticalDistance = std::abs(deltaX * upX + deltaY * upY + deltaZ * upZ);
@@ -22784,7 +22784,8 @@ std::vector<size_t> OutdoorWorldRuntime::collectVisibleMapActorIndicesWithinRadi
     float viewZ,
     float viewYawRadians,
     float viewPitchRadians,
-    float viewAspectRatio) const
+    float viewAspectRatio,
+    float viewVerticalFovDegrees) const
 {
     std::vector<size_t> result;
 
@@ -22824,6 +22825,7 @@ std::vector<size_t> OutdoorWorldRuntime::collectVisibleMapActorIndicesWithinRadi
                 viewYawRadians,
                 viewPitchRadians,
                 viewAspectRatio,
+                viewVerticalFovDegrees,
                 actor.preciseX,
                 actor.preciseY,
                 viewTargetZ))
@@ -24869,6 +24871,12 @@ float OutdoorWorldRuntime::gameplayViewAspectRatio() const
 {
     return m_pInteractionView != nullptr ? m_pInteractionView->viewAspectRatio()
         : IGameplayWorldRuntime::gameplayViewAspectRatio();
+}
+
+float OutdoorWorldRuntime::gameplayViewVerticalFovDegrees() const
+{
+    return m_pInteractionView != nullptr ? m_pInteractionView->viewVerticalFovDegrees()
+        : IGameplayWorldRuntime::gameplayViewVerticalFovDegrees();
 }
 
 bool OutdoorWorldRuntime::partyIsAirborneForRest() const

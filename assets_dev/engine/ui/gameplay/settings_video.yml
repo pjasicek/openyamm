@@ -458,7 +458,7 @@ elements:
     - id: SettingsVideoGroup2
       anchor: top_left
       offset_x: 0.0
-      offset_y: 356.002
+      offset_y: 406.4441
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -475,7 +475,7 @@ elements:
     - id: SettingsVideoGroup3
       anchor: top_left
       offset_x: 0.0
-      offset_y: 463.7193
+      offset_y: 514.1614
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -492,7 +492,7 @@ elements:
     - id: SettingsVideoGroup4
       anchor: top_left
       offset_x: 0.0
-      offset_y: 713.4877
+      offset_y: 763.9298
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -509,7 +509,7 @@ elements:
     - id: SettingsVideoGroup5
       anchor: top_left
       offset_x: 0.0
-      offset_y: 963.2561
+      offset_y: 1013.6982
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -526,7 +526,7 @@ elements:
     - id: SettingsVideoGroup6
       anchor: top_left
       offset_x: 0.0
-      offset_y: 1187.7493
+      offset_y: 1238.1914
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -543,7 +543,7 @@ elements:
     - id: SettingsVideoGroup7
       anchor: top_left
       offset_x: 0.0
-      offset_y: 1384.9423
+      offset_y: 1435.3844
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -560,7 +560,7 @@ elements:
     - id: SettingsVideoGroup8
       anchor: top_left
       offset_x: 0.0
-      offset_y: 1620.9523
+      offset_y: 1671.3944
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -892,10 +892,70 @@ elements:
         align_y: middle
         scale: 0.71529
         pad_x: 6.9333
-    - id: SettingsVideoModelLodsLabel
+    - id: SettingsVideoFieldOfViewLabel
       anchor: top_left
       offset_x: 1.6
       offset_y: 312.81
+      width: 382.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Field of view
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsVideoFieldOfViewDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 329.0185
+      width: 382.9333
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: How tall the view is; the width follows your screen. 60 is the original. Raise it on large screens.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsVideoFieldOfViewControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 324.4311
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsVideoFieldOfViewValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 326.5644
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{field_of_view}°'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
+    - id: SettingsVideoModelLodsLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 363.2521
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -912,7 +972,7 @@ elements:
     - id: SettingsVideoModelLodsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 329.0185
+      offset_y: 379.4606
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -929,7 +989,7 @@ elements:
     - id: SettingsVideoModelLodsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 310.5936
+      offset_y: 361.0357
       width: 70.4
       height: 32.158
       z_index: 10
@@ -941,7 +1001,7 @@ elements:
     - id: SettingsVideoTextureFilteringLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 381.602
+      offset_y: 432.0441
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -958,7 +1018,7 @@ elements:
     - id: SettingsVideoTextureFilteringDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 397.8105
+      offset_y: 448.2526
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -975,7 +1035,7 @@ elements:
     - id: SettingsVideoTextureFilteringControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 379.3856
+      offset_y: 429.8277
       width: 70.4
       height: 32.158
       z_index: 10
@@ -987,7 +1047,7 @@ elements:
     - id: SettingsVideoTerrainAnisotropyLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 420.5273
+      offset_y: 470.9694
       width: 383.2
       height: 14.0752
       z_index: 10
@@ -1004,7 +1064,7 @@ elements:
     - id: SettingsVideoTerrainAnisotropyDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 436.7358
+      offset_y: 487.1779
       width: 383.2
       height: 11.5168
       z_index: 10
@@ -1021,7 +1081,7 @@ elements:
     - id: SettingsVideoTerrainAnisotropyControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 422.6566
+      offset_y: 473.0987
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1040,7 +1100,7 @@ elements:
     - id: SettingsVideoModelShadowQualityLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 489.3193
+      offset_y: 539.7614
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1057,7 +1117,7 @@ elements:
     - id: SettingsVideoModelShadowQualityDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 505.5278
+      offset_y: 555.9699
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1074,7 +1134,7 @@ elements:
     - id: SettingsVideoModelShadowQualityControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 491.4486
+      offset_y: 541.8907
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1093,7 +1153,7 @@ elements:
     - id: SettingsVideoLightGridLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 528.2446
+      offset_y: 578.6867
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1110,7 +1170,7 @@ elements:
     - id: SettingsVideoLightGridDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 544.4531
+      offset_y: 594.8952
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1127,7 +1187,7 @@ elements:
     - id: SettingsVideoLightGridControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 530.3739
+      offset_y: 580.816
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1146,7 +1206,7 @@ elements:
     - id: SettingsVideoColoredLightsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 567.1699
+      offset_y: 617.612
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1163,7 +1223,7 @@ elements:
     - id: SettingsVideoColoredLightsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 583.3784
+      offset_y: 633.8205
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1180,7 +1240,7 @@ elements:
     - id: SettingsVideoColoredLightsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 564.9536
+      offset_y: 615.3957
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1192,7 +1252,7 @@ elements:
     - id: SettingsVideoWarmTorchLightLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 606.0952
+      offset_y: 656.5373
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1209,7 +1269,7 @@ elements:
     - id: SettingsVideoWarmTorchLightDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 622.3037
+      offset_y: 672.7458
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1226,7 +1286,7 @@ elements:
     - id: SettingsVideoWarmTorchLightControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 603.8789
+      offset_y: 654.321
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1238,7 +1298,7 @@ elements:
     - id: SettingsVideoAmbientOcclusionLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 645.0205
+      offset_y: 695.4626
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1255,7 +1315,7 @@ elements:
     - id: SettingsVideoAmbientOcclusionDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 661.229
+      offset_y: 711.6711
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1272,7 +1332,7 @@ elements:
     - id: SettingsVideoAmbientOcclusionControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 642.8042
+      offset_y: 693.2463
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1284,7 +1344,7 @@ elements:
     - id: SettingsVideoAmbientOcclusionStrengthLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 683.9458
+      offset_y: 734.3879
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -1301,7 +1361,7 @@ elements:
     - id: SettingsVideoAmbientOcclusionStrengthDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 683.9458
+      offset_y: 734.3879
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -1318,7 +1378,7 @@ elements:
     - id: SettingsVideoAmbientOcclusionStrengthControl
       anchor: top_left
       offset_x: 400.5333
-      offset_y: 682.9834
+      offset_y: 733.4255
       width: 88.5333
       height: 16.0
       z_index: 10
@@ -1327,7 +1387,7 @@ elements:
     - id: SettingsVideoAmbientOcclusionStrengthValue
       anchor: top_left
       offset_x: 497.0666
-      offset_y: 685.1168
+      offset_y: 735.5588
       width: 26.6667
       height: 11.7333
       z_index: 10
@@ -1344,7 +1404,7 @@ elements:
     - id: SettingsVideoTerrainDecorationsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 739.0877
+      offset_y: 789.5298
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1361,7 +1421,7 @@ elements:
     - id: SettingsVideoTerrainDecorationsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 755.2962
+      offset_y: 805.7383
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1378,7 +1438,7 @@ elements:
     - id: SettingsVideoTerrainDecorationsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 736.8714
+      offset_y: 787.3135
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1390,7 +1450,7 @@ elements:
     - id: SettingsVideoWeatherQualityLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 778.013
+      offset_y: 828.4551
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1407,7 +1467,7 @@ elements:
     - id: SettingsVideoWeatherQualityDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 794.2215
+      offset_y: 844.6636
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1424,7 +1484,7 @@ elements:
     - id: SettingsVideoWeatherQualityControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 780.1423
+      offset_y: 830.5844
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1443,7 +1503,7 @@ elements:
     - id: SettingsVideoWetSurfacesLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 816.9383
+      offset_y: 867.3804
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1460,7 +1520,7 @@ elements:
     - id: SettingsVideoWetSurfacesDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 833.1468
+      offset_y: 883.5889
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1477,7 +1537,7 @@ elements:
     - id: SettingsVideoWetSurfacesControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 814.722
+      offset_y: 865.1641
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1489,7 +1549,7 @@ elements:
     - id: SettingsVideoMistLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 855.8636
+      offset_y: 906.3057
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1506,7 +1566,7 @@ elements:
     - id: SettingsVideoMistDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 872.0721
+      offset_y: 922.5142
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1523,7 +1583,7 @@ elements:
     - id: SettingsVideoMistControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 853.6473
+      offset_y: 904.0894
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1535,7 +1595,7 @@ elements:
     - id: SettingsVideoMistStrengthLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 894.7889
+      offset_y: 945.231
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -1552,7 +1612,7 @@ elements:
     - id: SettingsVideoMistStrengthDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 894.7889
+      offset_y: 945.231
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -1569,7 +1629,7 @@ elements:
     - id: SettingsVideoMistStrengthControl
       anchor: top_left
       offset_x: 400.5333
-      offset_y: 893.8265
+      offset_y: 944.2686
       width: 88.5333
       height: 16.0
       z_index: 10
@@ -1578,7 +1638,7 @@ elements:
     - id: SettingsVideoMistStrengthValue
       anchor: top_left
       offset_x: 497.0666
-      offset_y: 895.9599
+      offset_y: 946.4019
       width: 26.6667
       height: 11.7333
       z_index: 10
@@ -1595,7 +1655,7 @@ elements:
     - id: SettingsVideoTerrainSpecularLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 920.0641
+      offset_y: 970.5062
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1612,7 +1672,7 @@ elements:
     - id: SettingsVideoTerrainSpecularDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 936.2726
+      offset_y: 986.7147
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1629,7 +1689,7 @@ elements:
     - id: SettingsVideoTerrainSpecularControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 917.8478
+      offset_y: 968.2899
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1641,7 +1701,7 @@ elements:
     - id: SettingsVideoWaterReflectionsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 988.8561
+      offset_y: 1039.2982
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1658,7 +1718,7 @@ elements:
     - id: SettingsVideoWaterReflectionsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1005.0646
+      offset_y: 1055.5067
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1675,7 +1735,7 @@ elements:
     - id: SettingsVideoWaterReflectionsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 986.6398
+      offset_y: 1037.0819
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1687,7 +1747,7 @@ elements:
     - id: SettingsVideoWaterReflectionSizeLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1027.7814
+      offset_y: 1078.2235
       width: 383.2
       height: 14.0752
       z_index: 10
@@ -1704,7 +1764,7 @@ elements:
     - id: SettingsVideoWaterReflectionSizeDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1043.9899
+      offset_y: 1094.432
       width: 383.2
       height: 11.5168
       z_index: 10
@@ -1721,7 +1781,7 @@ elements:
     - id: SettingsVideoWaterReflectionSizeControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 1029.9107
+      offset_y: 1080.3528
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1740,7 +1800,7 @@ elements:
     - id: SettingsVideoWaterSpriteReflectionsLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1066.7067
+      offset_y: 1117.1488
       width: 423.7333
       height: 14.0752
       z_index: 10
@@ -1757,7 +1817,7 @@ elements:
     - id: SettingsVideoWaterSpriteReflectionsDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1082.9152
+      offset_y: 1133.3573
       width: 423.7333
       height: 11.5168
       z_index: 10
@@ -1774,7 +1834,7 @@ elements:
     - id: SettingsVideoWaterSpriteReflectionsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1064.4904
+      offset_y: 1114.9325
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1786,7 +1846,7 @@ elements:
     - id: SettingsVideoWaterMovementRipplesLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1105.632
+      offset_y: 1156.0741
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1803,7 +1863,7 @@ elements:
     - id: SettingsVideoWaterMovementRipplesDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1121.8405
+      offset_y: 1172.2826
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1820,7 +1880,7 @@ elements:
     - id: SettingsVideoWaterMovementRipplesControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1103.4157
+      offset_y: 1153.8578
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1832,7 +1892,7 @@ elements:
     - id: SettingsVideoRainRipplesLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1144.5573
+      offset_y: 1194.9994
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1849,7 +1909,7 @@ elements:
     - id: SettingsVideoRainRipplesDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1160.7658
+      offset_y: 1211.2079
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1866,7 +1926,7 @@ elements:
     - id: SettingsVideoRainRipplesControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1142.341
+      offset_y: 1192.7831
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1878,7 +1938,7 @@ elements:
     - id: SettingsVideoBloomLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1213.3493
+      offset_y: 1263.7914
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1895,7 +1955,7 @@ elements:
     - id: SettingsVideoBloomDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1229.5578
+      offset_y: 1279.9999
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1912,7 +1972,7 @@ elements:
     - id: SettingsVideoBloomControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1211.133
+      offset_y: 1261.5751
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1924,7 +1984,7 @@ elements:
     - id: SettingsVideoBloomStrengthLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1252.2746
+      offset_y: 1302.7167
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -1941,7 +2001,7 @@ elements:
     - id: SettingsVideoBloomStrengthDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1252.2746
+      offset_y: 1302.7167
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -1958,7 +2018,7 @@ elements:
     - id: SettingsVideoBloomStrengthControl
       anchor: top_left
       offset_x: 400.5333
-      offset_y: 1251.3122
+      offset_y: 1301.7543
       width: 88.5333
       height: 16.0
       z_index: 10
@@ -1967,7 +2027,7 @@ elements:
     - id: SettingsVideoBloomStrengthValue
       anchor: top_left
       offset_x: 497.0666
-      offset_y: 1253.4456
+      offset_y: 1303.8877
       width: 26.6667
       height: 11.7333
       z_index: 10
@@ -1984,7 +2044,7 @@ elements:
     - id: SettingsVideoCinematicGradingLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1277.5498
+      offset_y: 1327.9919
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2001,7 +2061,7 @@ elements:
     - id: SettingsVideoCinematicGradingDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1293.7583
+      offset_y: 1344.2004
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2018,7 +2078,7 @@ elements:
     - id: SettingsVideoCinematicGradingControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1275.3335
+      offset_y: 1325.7756
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2030,7 +2090,7 @@ elements:
     - id: SettingsVideoCinematicStrengthLabel
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1316.4751
+      offset_y: 1366.9172
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -2047,7 +2107,7 @@ elements:
     - id: SettingsVideoCinematicStrengthDescription
       anchor: top_left
       offset_x: 13.6
-      offset_y: 1316.4751
+      offset_y: 1366.9172
       width: 370.9333
       height: 14.0752
       z_index: 10
@@ -2064,7 +2124,7 @@ elements:
     - id: SettingsVideoCinematicStrengthControl
       anchor: top_left
       offset_x: 400.5333
-      offset_y: 1315.5127
+      offset_y: 1365.9548
       width: 88.5333
       height: 16.0
       z_index: 10
@@ -2073,7 +2133,7 @@ elements:
     - id: SettingsVideoCinematicStrengthValue
       anchor: top_left
       offset_x: 497.0666
-      offset_y: 1317.6461
+      offset_y: 1368.0882
       width: 26.6667
       height: 11.7333
       z_index: 10
@@ -2090,7 +2150,7 @@ elements:
     - id: SettingsVideoSharpeningLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1341.7503
+      offset_y: 1392.1924
       width: 382.9333
       height: 14.0752
       z_index: 10
@@ -2107,7 +2167,7 @@ elements:
     - id: SettingsVideoSharpeningDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1357.9588
+      offset_y: 1408.4009
       width: 382.9333
       height: 11.5168
       z_index: 10
@@ -2124,7 +2184,7 @@ elements:
     - id: SettingsVideoSharpeningControl
       anchor: top_left
       offset_x: 400.5333
-      offset_y: 1347.613
+      offset_y: 1398.0551
       width: 88.5333
       height: 16.0
       z_index: 10
@@ -2133,7 +2193,7 @@ elements:
     - id: SettingsVideoSharpeningValue
       anchor: top_left
       offset_x: 497.0666
-      offset_y: 1349.7463
+      offset_y: 1400.1884
       width: 26.6667
       height: 11.7333
       z_index: 10
@@ -2150,7 +2210,7 @@ elements:
     - id: SettingsVideoMeleeHitEffectsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1410.5423
+      offset_y: 1460.9844
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2167,7 +2227,7 @@ elements:
     - id: SettingsVideoMeleeHitEffectsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1426.7508
+      offset_y: 1477.1929
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2184,7 +2244,7 @@ elements:
     - id: SettingsVideoMeleeHitEffectsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1408.326
+      offset_y: 1458.7681
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2196,7 +2256,7 @@ elements:
     - id: SettingsVideoMeleeHitFlashLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1449.4676
+      offset_y: 1499.9097
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2213,7 +2273,7 @@ elements:
     - id: SettingsVideoMeleeHitFlashDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1465.6761
+      offset_y: 1516.1182
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2230,7 +2290,7 @@ elements:
     - id: SettingsVideoMeleeHitFlashControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1447.2513
+      offset_y: 1497.6934
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2242,7 +2302,7 @@ elements:
     - id: SettingsVideoMeleeHitBloodEffectsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1488.3929
+      offset_y: 1538.835
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2259,7 +2319,7 @@ elements:
     - id: SettingsVideoMeleeHitBloodEffectsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1504.6014
+      offset_y: 1555.0435
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2276,7 +2336,7 @@ elements:
     - id: SettingsVideoMeleeHitBloodEffectsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1486.1766
+      offset_y: 1536.6187
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2288,7 +2348,7 @@ elements:
     - id: SettingsVideoBloodSplatsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1527.3182
+      offset_y: 1577.7603
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2305,7 +2365,7 @@ elements:
     - id: SettingsVideoBloodSplatsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1543.5267
+      offset_y: 1593.9688
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2322,7 +2382,7 @@ elements:
     - id: SettingsVideoBloodSplatsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1525.1019
+      offset_y: 1575.544
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2334,7 +2394,7 @@ elements:
     - id: SettingsVideoKeepCorpsesLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1566.2435
+      offset_y: 1616.6856
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2351,7 +2411,7 @@ elements:
     - id: SettingsVideoKeepCorpsesDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1582.452
+      offset_y: 1632.8941
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -2369,7 +2429,7 @@ elements:
     - id: SettingsVideoKeepCorpsesControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1569.7856
+      offset_y: 1620.2277
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2381,7 +2441,7 @@ elements:
     - id: SettingsVideoSurfaceMaterialsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1646.5523
+      offset_y: 1696.9944
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2398,7 +2458,7 @@ elements:
     - id: SettingsVideoSurfaceMaterialsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1662.7608
+      offset_y: 1713.2029
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -2415,7 +2475,7 @@ elements:
     - id: SettingsVideoSurfaceMaterialsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1650.0944
+      offset_y: 1700.5365
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2427,7 +2487,7 @@ elements:
     - id: SettingsVideoSurfaceParallaxLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1696.9944
+      offset_y: 1747.4365
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2444,7 +2504,7 @@ elements:
     - id: SettingsVideoSurfaceParallaxDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1713.2029
+      offset_y: 1763.645
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2461,7 +2521,7 @@ elements:
     - id: SettingsVideoSurfaceParallaxControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1694.7781
+      offset_y: 1745.2202
       width: 70.4
       height: 32.158
       z_index: 10
@@ -2473,7 +2533,7 @@ elements:
     - id: SettingsVideoSurfaceReflectionsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1735.9197
+      offset_y: 1786.3618
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -2490,7 +2550,7 @@ elements:
     - id: SettingsVideoSurfaceReflectionsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1752.1282
+      offset_y: 1802.5703
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -2507,7 +2567,7 @@ elements:
     - id: SettingsVideoSurfaceReflectionsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1733.7034
+      offset_y: 1784.1455
       width: 70.4
       height: 32.158
       z_index: 10

@@ -351,6 +351,36 @@ TEST_CASE("the quicksaves kept setting defaults to three, validates one to twent
     std::filesystem::remove(path);
 }
 
+TEST_CASE("the field of view defaults to the originals' 60 degrees, validates 50 to 90 and persists (issue 130)")
+{
+    GameSettings settings = GameSettings::createDefault();
+    CHECK(settings.fieldOfViewDegrees == 60);
+    REQUIRE(setMenuSettingValue(settings, "field_of_view", "50"));
+    REQUIRE(setMenuSettingValue(settings, "field_of_view", "90"));
+    REQUIRE(setMenuSettingValue(settings, "field_of_view", "75"));
+    for (const std::string value : {"49", "91", "-60", "75deg", ""})
+    {
+        CHECK_FALSE(setMenuSettingValue(settings, "field_of_view", value));
+    }
+    CHECK(menuSettingValue(settings, "field_of_view") == "75");
+    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-field-of-view-settings.ini";
+    std::string error;
+    REQUIRE(saveGameSettings(path, settings, error));
+    std::optional<GameSettings> loaded = loadGameSettings(path, error);
+    REQUIRE(loaded);
+    CHECK(loaded->fieldOfViewDegrees == 75);
+
+    // A hand-edited file out of range loads clamped.
+    {
+        std::ofstream file(path, std::ios::trunc);
+        file << "[video]\nfield_of_view=140\n";
+    }
+    loaded = loadGameSettings(path, error);
+    REQUIRE(loaded);
+    CHECK(loaded->fieldOfViewDegrees == 90);
+    std::filesystem::remove(path);
+}
+
 TEST_CASE("fast mode speed defaults to 2x, validates its steps and persists")
 {
     const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-fast-mode-settings.ini";

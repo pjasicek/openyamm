@@ -416,6 +416,15 @@ settings:
   - ['32768', Extended]
   - [unlimited, Unlimited]
   desc: Longer distances can reduce performance outdoors.
+- id: field_of_view
+  section: video
+  group: Quality
+  name: Field of view
+  type: range
+  min: 50
+  max: 90
+  unit: °
+  desc: How tall the view is; the width follows your screen. 60 is the original. Raise it on large screens.
 - id: model_lods
   section: video
   group: Quality

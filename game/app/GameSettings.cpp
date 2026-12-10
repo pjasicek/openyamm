@@ -1824,6 +1824,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         settings.viewDistance = trimCopy(*value);
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "video", "field_of_view"))
+    {
+        int parsed = settings.fieldOfViewDegrees;
+
+        if (parseIntValue(*value, parsed))
+        {
+            settings.fieldOfViewDegrees = std::clamp(parsed, MinimumFieldOfViewDegrees, MaximumFieldOfViewDegrees);
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "video", "outdoor_billboard_depth_slice"))
     {
         float parsed = settings.outdoorBillboardDepthSlice;
@@ -3056,6 +3066,9 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("text_filtering", settings.textFiltering);
     serializer.add("minimap_filtering", settings.minimapFiltering);
     serializer.add("view_distance", settings.viewDistance);
+    serializer.add(
+        "field_of_view",
+        std::clamp(settings.fieldOfViewDegrees, MinimumFieldOfViewDegrees, MaximumFieldOfViewDegrees));
     serializer.add("outdoor_billboard_depth_slice", std::clamp(settings.outdoorBillboardDepthSlice, 0.0f, 8192.0f));
     serializer.add("skip_event_cutscenes", boolValue(settings.skipEventCutscenes));
     serializer.add("wait_for_level_sprites", boolValue(settings.waitForLevelSprites));

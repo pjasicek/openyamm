@@ -6082,7 +6082,8 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
         }
         ParticleRenderer::renderParticles(
             view.m_worldFxRenderResources, view.m_worldFxSystem.particles(), transparentView,
-            pViewMatrix, cameraPosition, aspectRatio, view.m_worldFxSystem.glowBillboards());
+            pViewMatrix, cameraPosition, aspectRatio, view.m_viewVerticalFovDegrees,
+            view.m_worldFxSystem.glowBillboards());
         if (view.m_gameSettings.performanceTrace)
         {
             // Glows share particle batches; there is no separate glow submission.
@@ -6098,7 +6099,8 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
             *view.m_pAssetFileSystem,
             transparentView,
             pViewMatrix,
-            cameraPosition);
+            cameraPosition,
+            view.m_viewVerticalFovDegrees);
     }
     view.m_shieldDomeRenderer.render(transparentView, view.m_worldFxSystem.shieldDomes(), cameraPosition,
         view.m_worldFxSystem.shieldDomeTimeSeconds());

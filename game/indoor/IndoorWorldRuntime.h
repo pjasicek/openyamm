@@ -444,6 +444,7 @@ public:
     float gameplayCameraYawRadians() const override;
     float gameplayCameraPitchRadians() const override;
     float gameplayViewAspectRatio() const override;
+    float gameplayViewVerticalFovDegrees() const override;
     bool partyNeedsTurnBasedPhysicsUpdate() const override;
     void syncSpellMovementStatesFromPartyBuffs() override;
     void requestPartyJump(float verticalVelocity = 0.0f, float lift = 1.0f) override;
@@ -610,7 +611,8 @@ public:
         float viewZ,
         float viewYawRadians,
         float viewPitchRadians,
-        float viewAspectRatio) const override;
+        float viewAspectRatio,
+        float viewVerticalFovDegrees) const override;
     void collectWorldItemPresentationStates(
         std::vector<GameplayWorldItemPresentationState> &items) const override;
     std::optional<uint32_t> worldItemKey(size_t worldItemIndex) const override;

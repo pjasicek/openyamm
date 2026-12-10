@@ -201,6 +201,8 @@ public:
     float cameraPitchRadians() const;
     // Width over height of the last drawn view; 4:3 before the first frame.
     float viewAspectRatio() const;
+    // The view's vertical field of view in degrees: the player's setting, a cinematic's while one draws.
+    float viewVerticalFovDegrees() const { return m_viewVerticalFovDegrees; }
     void setCameraAngles(float yawRadians, float pitchRadians);
     // Places the party on the map's named start decoration ("north start", ...); false when the map has none.
     bool movePartyToStartPoint(std::string_view startPointName);
@@ -987,7 +989,8 @@ private:
     float m_cameraTargetZ;
     float m_cameraYawRadians;
     float m_cameraPitchRadians;
-    // This frame's view: a playing cinematic's field of view (60 otherwise) and the camera shake, set by render().
+    // This frame's view: a playing cinematic's field of view (the player's video.field_of_view otherwise) and the
+    // camera shake, set by render(). Between frames the view holds the player's.
     float m_viewVerticalFovDegrees = 60.0f;
     float m_viewShakeYawRadians = 0.0f;
     float m_viewShakePitchRadians = 0.0f;

@@ -1312,6 +1312,12 @@ public:
     {
         return 4.0f / 3.0f;
     }
+    // The vertical field of view in degrees of the view the party sees through: the player's setting (a cinematic's
+    // while one draws); the originals' 60 until one is drawn.
+    virtual float gameplayViewVerticalFovDegrees() const
+    {
+        return 60.0f;
+    }
     virtual bool partyIsAirborneForRest() const
     {
         return false;
@@ -1629,7 +1635,8 @@ public:
         float viewZ,
         float viewYawRadians,
         float viewPitchRadians,
-        float viewAspectRatio) const
+        float viewAspectRatio,
+        float viewVerticalFovDegrees) const
     {
         (void)viewX;
         (void)viewY;
@@ -1637,6 +1644,7 @@ public:
         (void)viewYawRadians;
         (void)viewPitchRadians;
         (void)viewAspectRatio;
+        (void)viewVerticalFovDegrees;
         return collectMapActorIndicesWithinRadius(centerX, centerY, centerZ, radius, true, sourceX, sourceY, sourceZ);
     }
     // Whether nothing of the map stands on the straight line between two points (a chaining arrow's way from the

@@ -410,6 +410,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return std::to_string(settings.mouseSensitivity);
     }
+    if (id == "field_of_view")
+    {
+        return std::to_string(settings.fieldOfViewDegrees);
+    }
     if (id == "invert_mouse_y")
     {
         return settings.invertMouseY ? "true" : "false";
@@ -1193,6 +1197,18 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         settings.mouseSensitivity = number;
+        return true;
+    }
+    if (id == "field_of_view")
+    {
+        int number = 0;
+        const auto result = std::from_chars(value.data(), value.data() + value.size(), number);
+        if (result.ec != std::errc{} || result.ptr != value.data() + value.size()
+            || number < MinimumFieldOfViewDegrees || number > MaximumFieldOfViewDegrees)
+        {
+            return false;
+        }
+        settings.fieldOfViewDegrees = number;
         return true;
     }
     if (id == "invert_mouse_y")

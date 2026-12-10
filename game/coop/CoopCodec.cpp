@@ -615,6 +615,7 @@ void writeSpellCastRequest(
     writer.f32(request.viewYawRadians);
     writer.f32(request.viewPitchRadians);
     writer.f32(request.viewAspectRatio);
+    writer.f32(request.viewVerticalFovDegrees);
     writeOptional(writer, request.handScreenPoint, [&](const std::array<float, 2> &point)
     {
         writer.f32(point[0]);
@@ -708,6 +709,7 @@ PartySpellCastRequest readSpellCastRequest(Engine::ByteReader &reader, std::opti
     request.viewYawRadians = readFinite(reader);
     request.viewPitchRadians = readFinite(reader);
     request.viewAspectRatio = readFinite(reader);
+    request.viewVerticalFovDegrees = readFinite(reader);
 
     if (reader.boolean())
     {

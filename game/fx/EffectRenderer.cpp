@@ -238,7 +238,8 @@ void EffectRenderer::render(
     const Engine::AssetFileSystem &assetFileSystem,
     uint16_t viewId,
     const float *pViewMatrix,
-    const bx::Vec3 &cameraPosition)
+    const bx::Vec3 &cameraPosition,
+    float verticalFovDegrees)
 {
     m_diagnostics = {};
     m_diagnostics.sourceParticles = effects.particles().size();
@@ -309,7 +310,7 @@ void EffectRenderer::render(
         }
         const float halfSize = 0.5f * scale
             * std::max(atlas.logicalWidth * std::abs(stretchU), atlas.logicalHeight * std::abs(stretchV));
-        const float viewFade = effectViewFade(depth, halfSize);
+        const float viewFade = effectViewFade(depth, halfSize, verticalFovDegrees);
         if (viewFade <= 0.001f)
         {
             return;

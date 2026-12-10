@@ -1017,7 +1017,8 @@ public:
         float viewZ,
         float viewYawRadians,
         float viewPitchRadians,
-        float viewAspectRatio) const override;
+        float viewAspectRatio,
+        float viewVerticalFovDegrees) const override;
     bool faceMapActorTowardPoint(size_t actorIndex, float targetX, float targetY);
     // The party talks to an actor: it faces the party (faceMapActorTowardPoint) and an MM9 one keeps the facing it
     // turns back to afterwards (ActorMm9State::beginTalk).
@@ -1170,6 +1171,7 @@ public:
     float gameplayCameraYawRadians() const override;
     float gameplayCameraPitchRadians() const override;
     float gameplayViewAspectRatio() const override;
+    float gameplayViewVerticalFovDegrees() const override;
     bool partyIsAirborneForRest() const override;
     bool partyIsFlyingForEventChecks() const override;
     bool partyIsActivelyFlyingForHud() const override;

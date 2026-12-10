@@ -5641,6 +5641,7 @@ void GameApplication::registerDebugConsoleCommands()
                 request.viewYawRadians = pWorld->gameplayCameraYawRadians();
                 request.viewPitchRadians = pWorld->gameplayCameraPitchRadians();
                 request.viewAspectRatio = 16.0f / 9.0f;
+                request.viewVerticalFovDegrees = pWorld->gameplayViewVerticalFovDegrees();
                 // Only ground-targeted spells take a point; with one, area spells would centre on it instead of the
                 // party.
                 const std::optional<PartySpellDescriptor> descriptor = PartySpellSystem::describeSpell(request.spellId);

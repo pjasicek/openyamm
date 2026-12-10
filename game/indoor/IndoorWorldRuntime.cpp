@@ -121,7 +121,6 @@ bool indoorMapActorCorpseWasConsumed(
 
 constexpr float Pi = 3.14159265358979323846f;
 constexpr float GameMinutesPerRealSecond = 0.5f;
-constexpr float CameraVerticalFovRadians = Pi / 3.0f;
 constexpr float SpecialJumpAngleUnitsPerTurn = 2048.0f;
 constexpr uint32_t RawContainingItemSize = 0x24;
 constexpr float IndoorMinimapWorldHalfExtent = 32768.0f;
@@ -2308,6 +2307,7 @@ bool pointInsideViewCone(
     float viewYawRadians,
     float viewPitchRadians,
     float viewAspectRatio,
+    float viewVerticalFovDegrees,
     float pointX,
     float pointY,
     float pointZ)
@@ -2334,7 +2334,7 @@ bool pointInsideViewCone(
         return false;
     }
 
-    const float halfVerticalFovTan = std::tan(CameraVerticalFovRadians * 0.5f);
+    const float halfVerticalFovTan = std::tan(viewVerticalFovDegrees * Pi / 360.0f);
     const float halfHorizontalFovTan = halfVerticalFovTan * std::max(0.1f, viewAspectRatio);
     const float lateralDistance = std::abs(deltaX * rightX + deltaY * rightY);
     const float verticalDistance = std::abs(deltaX * upX + deltaY * upY + deltaZ * upZ);
@@ -13530,6 +13530,12 @@ float IndoorWorldRuntime::gameplayViewAspectRatio() const
     return m_pRenderer != nullptr ? m_pRenderer->viewAspectRatio() : IGameplayWorldRuntime::gameplayViewAspectRatio();
 }
 
+float IndoorWorldRuntime::gameplayViewVerticalFovDegrees() const
+{
+    return m_pRenderer != nullptr ? m_pRenderer->viewVerticalFovDegrees()
+        : IGameplayWorldRuntime::gameplayViewVerticalFovDegrees();
+}
+
 bool IndoorWorldRuntime::partyNeedsTurnBasedPhysicsUpdate() const
 {
     // A special jump (a MAW Puller's hit) launches the party at once in turn-based combat too; without this it
@@ -18779,7 +18785,8 @@ std::vector<size_t> IndoorWorldRuntime::collectVisibleMapActorIndicesWithinRadiu
     float viewZ,
     float viewYawRadians,
     float viewPitchRadians,
-    float viewAspectRatio) const
+    float viewAspectRatio,
+    float viewVerticalFovDegrees) const
 {
     std::vector<size_t> result;
 
@@ -18854,7 +18861,7 @@ std::vector<size_t> IndoorWorldRuntime::collectVisibleMapActorIndicesWithinRadiu
             input.cameraPosition = {viewX, viewY, viewZ};
             input.cameraForward = {cosYaw * cosPitch, sinYaw * cosPitch, sinPitch};
             input.cameraUp = {0.0f, 0.0f, 1.0f};
-            input.verticalFovDegrees = 60.0f;
+            input.verticalFovDegrees = viewVerticalFovDegrees;
             input.aspectRatio = viewAspectRatio;
             input.startSectorId = startSectorId;
             visibleSectorMask = buildIndoorPortalVisibility(input).visibleSectorMask;
@@ -18923,6 +18930,7 @@ std::vector<size_t> IndoorWorldRuntime::collectVisibleMapActorIndicesWithinRadiu
                 viewYawRadians,
                 viewPitchRadians,
                 viewAspectRatio,
+                viewVerticalFovDegrees,
                 actorState.preciseX,
                 actorState.preciseY,
                 viewTargetZ))

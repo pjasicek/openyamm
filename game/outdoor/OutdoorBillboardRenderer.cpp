@@ -2479,8 +2479,8 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
     const float actorViewAspectRatio =
         static_cast<float>(std::max(view.m_lastRenderWidth, 1))
         / static_cast<float>(std::max(view.m_lastRenderHeight, 1));
-    constexpr float ActorViewVerticalTangent = 0.57735026919f;
-    const float actorViewHorizontalTangent = ActorViewVerticalTangent * actorViewAspectRatio;
+    const float actorViewVerticalTangent = std::tan(view.m_viewVerticalFovDegrees * Pi / 360.0f);
+    const float actorViewHorizontalTangent = actorViewVerticalTangent * actorViewAspectRatio;
 
     // Offers a hostile actor whose body is in view (its centre relative to the camera and half extents) a health bar.
     const auto considerActorHealthBar =
@@ -2496,7 +2496,7 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
 
             if (centerDepth <= BillboardNearDepth
                 || std::abs(bx::dot(centerDelta, cameraRight)) > centerDepth * actorViewHorizontalTangent + halfWidth
-                || std::abs(bx::dot(centerDelta, cameraUp)) > centerDepth * ActorViewVerticalTangent + halfHeight)
+                || std::abs(bx::dot(centerDelta, cameraUp)) > centerDepth * actorViewVerticalTangent + halfHeight)
             {
                 return;
             }

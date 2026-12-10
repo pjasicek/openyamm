@@ -186,7 +186,6 @@ constexpr float PartyAuraDrop = 75.0f;
 constexpr float PartyHitReach = 224.0f;
 constexpr float PartyHitBodyDrop = 80.0f;
 constexpr float PartyHitDistance = 160.0f;
-constexpr float PartyHitTanHalfVerticalFov = 0.57735f;
 constexpr float PartyHitDropY = 0.3f;
 constexpr float PartyHitMinY = -0.6f;
 constexpr float PartyHitMaxY = 0.3f;
@@ -227,7 +226,8 @@ std::array<float, 3> partyHitShownPosition(
     const float sourceUp = dot(toSource, up);
 
     // Screen position (fractions of the half-width and half-height from the centre) of where the hit came from.
-    const float tanHalfHorizontalFov = PartyHitTanHalfVerticalFov * std::max(world.gameplayViewAspectRatio(), 0.1f);
+    const float tanHalfVerticalFov = std::tan(world.gameplayViewVerticalFovDegrees() * 3.14159265f / 360.0f);
+    const float tanHalfHorizontalFov = tanHalfVerticalFov * std::max(world.gameplayViewAspectRatio(), 0.1f);
     float screenX = 0.0f;
     float screenY = -PartyHitDropY;
     float edge = 0.0f;
@@ -242,7 +242,7 @@ std::array<float, 3> partyHitShownPosition(
             : side * PartyHitEdgeX;
         edge = std::clamp((std::abs(azimuth) - halfHorizontalFov) / PartyHitEdgeBlend, 0.0f, 1.0f);
         const float frontY = std::clamp(
-            sourceUp / sourceAcross / PartyHitTanHalfVerticalFov - PartyHitDropY, PartyHitMinY, PartyHitMaxY);
+            sourceUp / sourceAcross / tanHalfVerticalFov - PartyHitDropY, PartyHitMinY, PartyHitMaxY);
         screenY = frontY + (PartyHitEdgeY - frontY) * edge;
     }
     scale = PartyHitScale + (PartyHitEdgeScale - PartyHitScale) * edge;
@@ -251,7 +251,7 @@ std::array<float, 3> partyHitShownPosition(
     for (size_t axis = 0; axis < 3; ++axis)
     {
         shown[axis] = forward[axis] + right[axis] * screenX * tanHalfHorizontalFov
-            + up[axis] * screenY * PartyHitTanHalfVerticalFov;
+            + up[axis] * screenY * tanHalfVerticalFov;
     }
     const float length = std::sqrt(dot(shown, shown));
     return {world.partyX() + shown[0] / length * PartyHitDistance,

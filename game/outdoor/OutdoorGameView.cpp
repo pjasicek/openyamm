@@ -330,9 +330,7 @@ constexpr float RuntimeProjectileRenderDistance = 12288.0f;
 constexpr float DecorationBillboardRenderDistance = 18000.0f;
 constexpr float ActorBillboardRenderDistance = 18000.0f;
 constexpr float Pi = 3.14159265358979323846f;
-constexpr float CameraVerticalFovDegrees = 60.0f;
 constexpr float BillboardSpatialCellSize = 2048.0f;
-constexpr float CameraVerticalFovRadians = CameraVerticalFovDegrees * (Pi / 180.0f);
 constexpr int DebugTextCellWidthPixels = 8;
 constexpr int DebugTextCellHeightPixels = 16;
 constexpr float BillboardNearDepth = 0.1f;
@@ -2726,6 +2724,7 @@ void OutdoorGameView::render(int width, int height, const GameplayInputFrame &in
     // A playing cinematic draws the frame from its camera (devdocs/mm9_rework/MM9_CUTSCENES.md): its eye, angles and
     // field of view stand in for the party's for this render and are put back at its end; the party keeps its own.
     const CinematicRuntime &cinematic = m_gameSession.cinematicRuntime();
+    m_viewVerticalFovDegrees = static_cast<float>(m_gameSettings.fieldOfViewDegrees);
     m_viewShakeYawRadians = cinematic.shake().yawRadians();
     m_viewShakePitchRadians = cinematic.shake().pitchRadians();
 
@@ -2749,7 +2748,7 @@ void OutdoorGameView::render(int width, int height, const GameplayInputFrame &in
                 view.m_cameraTargetZ = (*saved)[2];
                 view.m_cameraYawRadians = (*saved)[3];
                 view.m_cameraPitchRadians = (*saved)[4];
-                view.m_viewVerticalFovDegrees = CameraVerticalFovDegrees;
+                view.m_viewVerticalFovDegrees = static_cast<float>(view.m_gameSettings.fieldOfViewDegrees);
             }
         }
     } cinematicViewRestore{*this, std::nullopt};
@@ -2763,7 +2762,8 @@ void OutdoorGameView::render(int width, int height, const GameplayInputFrame &in
         m_cameraTargetZ = cinematicView->eye.z;
         m_cameraYawRadians = cinematicView->yawRadians;
         m_cameraPitchRadians = cinematicView->pitchRadians;
-        m_viewVerticalFovDegrees = cinematicView->verticalFovDegrees.value_or(CameraVerticalFovDegrees);
+        m_viewVerticalFovDegrees =
+            cinematicView->verticalFovDegrees.value_or(static_cast<float>(m_gameSettings.fieldOfViewDegrees));
     }
 
     GameplayScreenState &gameplayScreenState = m_gameSession.gameplayScreenState();
@@ -4398,6 +4398,7 @@ bool OutdoorGameView::tryCastSpellRequest(const PartySpellCastRequest &request, 
     resolvedRequest.viewPitchRadians = effectiveCameraPitchRadians();
     resolvedRequest.viewAspectRatio =
         static_cast<float>(std::max(m_lastRenderWidth, 1)) / static_cast<float>(std::max(m_lastRenderHeight, 1));
+    resolvedRequest.viewVerticalFovDegrees = m_viewVerticalFovDegrees;
 
     GameplayScreenRuntime &screenRuntime = m_gameSession.gameplayScreenRuntime();
     const GameplaySpellService::SpellRequestResolution resolution =
@@ -4628,6 +4629,7 @@ const SkyPresetLibrary *OutdoorGameView::skyPresetLibrary() const
 void OutdoorGameView::setSettingsSnapshot(const GameSettings &settings)
 {
     m_gameSettings = settings;
+    m_viewVerticalFovDegrees = static_cast<float>(settings.fieldOfViewDegrees);
     refreshViewDistanceCache();
 
     if (!m_gameSettings.combatText)

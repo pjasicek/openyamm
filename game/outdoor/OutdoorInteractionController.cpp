@@ -50,7 +50,6 @@ constexpr float InspectRayEpsilon = 0.0001f;
 constexpr float Pi = 3.14159265358979323846f;
 constexpr float PartyAttackProjectileSourceHeight = 192.0f / 3.0f;
 constexpr float OutdoorCameraNearClip = 4.0f;
-constexpr float CameraVerticalFovDegrees = 60.0f;
 constexpr float DefaultOutdoorFarClip = 16192.0f;
 
 bool pendingSpellAllowsDeadActorTarget(const GameSession &gameSession)
@@ -739,7 +738,7 @@ std::vector<size_t> OutdoorInteractionController::resolveVisibleHostileActorIndi
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        CameraVerticalFovDegrees,
+        view.m_viewVerticalFovDegrees,
         aspectRatio,
         OutdoorCameraNearClip,
         200000.0f,
@@ -875,7 +874,7 @@ bool OutdoorInteractionController::buildQuickCastInspectRayForScreenPoint(
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        CameraVerticalFovDegrees,
+        view.m_viewVerticalFovDegrees,
         aspectRatio,
         OutdoorCameraNearClip,
         200000.0f,
@@ -937,7 +936,7 @@ std::optional<bx::Vec3> OutdoorInteractionController::resolveQuickCastCursorTarg
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        CameraVerticalFovDegrees,
+        view.m_viewVerticalFovDegrees,
         aspectRatio,
         OutdoorCameraNearClip,
         200000.0f,
@@ -2224,7 +2223,7 @@ GameplayWorldPickRequest OutdoorInteractionController::buildWorldPickRequest(
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        CameraVerticalFovDegrees,
+        view.m_viewVerticalFovDegrees,
         aspectRatio,
         OutdoorCameraNearClip,
         DefaultOutdoorFarClip,

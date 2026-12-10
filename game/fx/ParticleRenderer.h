@@ -26,6 +26,7 @@ public:
         const float *pViewMatrix,
         const bx::Vec3 &cameraPosition,
         float aspectRatio,
+        float verticalFovDegrees,
         std::span<const WorldFxGlowBillboard> glows);
 };
 }

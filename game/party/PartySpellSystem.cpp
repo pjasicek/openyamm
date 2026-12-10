@@ -33,7 +33,6 @@ namespace
 {
 constexpr float Pi = 3.14159265358979323846f;
 constexpr float SoulDrinkerOutdoorRange = 10240.0f;
-constexpr float CameraVerticalFovRadians = Pi / 3.0f;
 constexpr float PartyMemberProjectileLateralSpacing = 28.0f;
 constexpr float ProjectileRightVectorEpsilon = 0.0001f;
 constexpr float SpellFailureRecoveryScale = 0.5f;
@@ -90,7 +89,7 @@ SpellSourcePoint handProjectileSource(const PartySpellCastRequest &request, cons
     const float sinPitch = std::sin(request.viewPitchRadians);
     const float cosYaw = std::cos(request.viewYawRadians);
     const float sinYaw = std::sin(request.viewYawRadians);
-    const float halfVerticalTan = std::tan(CameraVerticalFovRadians * 0.5f);
+    const float halfVerticalTan = std::tan(request.viewVerticalFovDegrees * Pi / 360.0f);
     const float halfHorizontalTan = halfVerticalTan * std::max(0.1f, request.viewAspectRatio);
     const float distance = HandProjectileSourceDistance;
     const float across = (*request.handScreenPoint)[0] * halfHorizontalTan * distance;
@@ -119,6 +118,7 @@ std::array<float, 3> partyMissileVolleySource(const PartyMissileVolley &volley, 
     view.viewYawRadians = viewYawPitch ? viewYawPitch->first : volley.viewYawRadians;
     view.viewPitchRadians = viewYawPitch ? viewYawPitch->second : volley.viewPitchRadians;
     view.viewAspectRatio = volley.viewAspectRatio;
+    view.viewVerticalFovDegrees = volley.viewVerticalFovDegrees;
     const SpellSourcePoint source = handProjectileSource(view, fallback);
     return {source.x, source.y, source.z};
 }
@@ -433,7 +433,7 @@ bool isActorPointInsideSpellView(
         return false;
     }
 
-    const float halfVerticalFovTan = std::tan(CameraVerticalFovRadians * 0.5f);
+    const float halfVerticalFovTan = std::tan(request.viewVerticalFovDegrees * Pi / 360.0f);
     const float halfHorizontalFovTan = halfVerticalFovTan * std::max(0.1f, request.viewAspectRatio);
     const float lateralDistance = std::abs(deltaX * rightX + deltaY * rightY + deltaZ * rightZ);
     const float verticalDistance = std::abs(deltaX * upX + deltaY * upY + deltaZ * upZ);
@@ -3031,6 +3031,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     volley.viewYawRadians = request.viewYawRadians;
                     volley.viewPitchRadians = request.viewPitchRadians;
                     volley.viewAspectRatio = request.viewAspectRatio;
+                    volley.viewVerticalFovDegrees = request.viewVerticalFovDegrees;
                 }
                 volley.shots.assign(shots.begin() + 1, shots.end());
                 volley.intervalSeconds = ArcaneSpell::missileIntervalSeconds(skillMastery) * rulesShare
@@ -3550,7 +3551,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
                         request.viewZ,
                         request.viewYawRadians,
                         request.viewPitchRadians,
-                        request.viewAspectRatio);
+                        request.viewAspectRatio,
+                        request.viewVerticalFovDegrees);
                 }
                 else
                 {

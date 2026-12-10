@@ -42,7 +42,6 @@ constexpr uint64_t ParticleAdditiveRenderState =
 constexpr size_t ParticleMaterialCount = 6;
 constexpr size_t ParticleBlendModeCount = 2;
 constexpr float Pi = 3.14159265358979323846f;
-constexpr float ParticleVerticalFovRadians = 60.0f * (Pi / 180.0f);
 constexpr float ParticleTrailCullDistance = 12288.0f;
 constexpr float ParticleImpactCullDistance = 12288.0f;
 constexpr float ParticleDecorationCullDistance = 9830.4f;
@@ -263,7 +262,8 @@ bool shouldRenderParticle(
     const bx::Vec3 &cameraForward,
     const bx::Vec3 &cameraRight,
     const bx::Vec3 &cameraUp,
-    float aspectRatio)
+    float aspectRatio,
+    float verticalFovDegrees)
 {
     const bx::Vec3 toParticle = {
         particle.x - cameraPosition.x,
@@ -287,7 +287,7 @@ bool shouldRenderParticle(
         return false;
     }
 
-    const float verticalHalfFovTangent = std::tan(ParticleVerticalFovRadians * 0.5f);
+    const float verticalHalfFovTangent = std::tan(verticalFovDegrees * Pi / 360.0f);
     const float horizontalHalfFovTangent = verticalHalfFovTangent * std::max(aspectRatio, 1.0f);
     const float clampedDepth = std::max(depth, 0.0f);
     const float horizontalDistance = std::abs(bx::dot(toParticle, cameraRight));
@@ -365,6 +365,7 @@ void ParticleRenderer::renderParticles(
     const float *pViewMatrix,
     const bx::Vec3 &cameraPosition,
     float aspectRatio,
+    float verticalFovDegrees,
     std::span<const WorldFxGlowBillboard> glows)
 {
     if (!resources.isReady())
@@ -455,7 +456,8 @@ void ParticleRenderer::renderParticles(
 
     const auto appendVisible = [&](const FxParticleState &particle)
     {
-        if (!shouldRenderParticle(particle, cameraPosition, cameraForward, cameraRight, cameraUp, aspectRatio))
+        if (!shouldRenderParticle(
+                particle, cameraPosition, cameraForward, cameraRight, cameraUp, aspectRatio, verticalFovDegrees))
         {
             return;
         }
@@ -542,7 +544,8 @@ void ParticleRenderer::renderParticles(
         const float halfWidth = currentSize * 0.5f;
         const bx::Vec3 center = {particle.x, particle.y, particle.z};
         const float viewFade = effectViewFade(
-            bx::dot(bx::sub(center, cameraPosition), cameraForward), halfWidth * std::max(1.0f, particle.stretch));
+            bx::dot(bx::sub(center, cameraPosition), cameraForward), halfWidth * std::max(1.0f, particle.stretch),
+            verticalFovDegrees);
         const uint8_t viewFadedAlpha = static_cast<uint8_t>(std::lround(float(fadedAlpha) * viewFade));
         if (viewFadedAlpha == 0)
         {

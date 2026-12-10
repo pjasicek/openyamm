@@ -60,7 +60,8 @@ public:
         const Engine::AssetFileSystem &assetFileSystem,
         uint16_t viewId,
         const float *pViewMatrix,
-        const bx::Vec3 &cameraPosition);
+        const bx::Vec3 &cameraPosition,
+        float verticalFovDegrees);
     void shutdown(bool destroyGpu);
     // Loads the textures of the active effects' sprites and of extraSpriteResources (effects that may start later,
     // such as projectile flights and impacts), so their first use does not stall on image decoding.

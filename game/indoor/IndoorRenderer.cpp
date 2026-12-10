@@ -70,7 +70,6 @@ namespace
 {
 // The weather sound with the camera under cover on an open-sky map (a house, a tunnel): muffled, as through walls.
 constexpr float CoveredWeatherAudibility = 0.3f;
-constexpr float IndoorCameraVerticalFovDegrees = 60.0f;
 
 // u_indoorBakedDaylight[3] (fs_indoor_textured_lit.sc): the ambient level, the ambient's and the sun's scales; [0].w
 // is set per draw (1 when the page has a daylight page).
@@ -849,7 +848,8 @@ std::array<IndoorVisibilityPlane, 4> buildIndoorBillboardFrustumPlanes(
     const bx::Vec3 &cameraPosition,
     float yawRadians,
     float pitchRadians,
-    float aspectRatio)
+    float aspectRatio,
+    float verticalFovDegrees)
 {
     const float cosPitch = std::cos(pitchRadians);
     const float sinPitch = std::sin(pitchRadians);
@@ -865,8 +865,7 @@ std::array<IndoorVisibilityPlane, 4> buildIndoorBillboardFrustumPlanes(
     }
 
     const bx::Vec3 correctedUp = vecNormalize(vecCross(right, forward));
-    constexpr float VerticalFovDegrees = 60.0f;
-    const float halfHeight = std::tan((VerticalFovDegrees * Pi / 180.0f) * 0.5f);
+    const float halfHeight = std::tan((verticalFovDegrees * Pi / 180.0f) * 0.5f);
     const float halfWidth = halfHeight * std::max(aspectRatio, 0.01f);
     const bx::Vec3 center = vecAdd(cameraPosition, forward);
     const bx::Vec3 rightOffset = vecScale(right, halfWidth);
@@ -4156,6 +4155,9 @@ void IndoorRenderer::render(
     // A playing cinematic draws the frame from its camera (devdocs/mm9_rework/MM9_CUTSCENES.md): its eye, angles and
     // field of view stand in for the party's for this render and are put back at its end; the party keeps its own.
     const CinematicRuntime &cinematic = gameSession.cinematicRuntime();
+    m_gameplayVerticalFovDegrees =
+        static_cast<float>(gameSession.gameplayScreenRuntime().settingsSnapshot().fieldOfViewDegrees);
+    m_viewVerticalFovDegrees = m_gameplayVerticalFovDegrees;
     m_viewShakeYawRadians = cinematic.shake().yawRadians();
     m_viewShakePitchRadians = cinematic.shake().pitchRadians();
 
@@ -4181,7 +4183,7 @@ void IndoorRenderer::render(
                 renderer.m_cameraPositionZ = (*saved)[2];
                 renderer.m_cameraYawRadians = (*saved)[3];
                 renderer.m_cameraPitchRadians = (*saved)[4];
-                renderer.m_viewVerticalFovDegrees = IndoorCameraVerticalFovDegrees;
+                renderer.m_viewVerticalFovDegrees = renderer.m_gameplayVerticalFovDegrees;
             }
 
             renderer.m_viewSectorOverride = -1;
@@ -4197,7 +4199,7 @@ void IndoorRenderer::render(
         m_cameraPositionZ = view->eye.z;
         m_cameraYawRadians = view->yawRadians;
         m_cameraPitchRadians = view->pitchRadians;
-        m_viewVerticalFovDegrees = view->verticalFovDegrees.value_or(IndoorCameraVerticalFovDegrees);
+        m_viewVerticalFovDegrees = view->verticalFovDegrees.value_or(m_gameplayVerticalFovDegrees);
 
         // The portal walk starts in the camera's own sector, not the party's (looked up again when the eye moves).
         if (m_pIndoorMapData != nullptr
@@ -5061,6 +5063,7 @@ void IndoorRenderer::render(
         viewMatrix,
         eye,
         static_cast<float>(viewWidth) / static_cast<float>(viewHeight),
+        m_viewVerticalFovDegrees,
         m_worldFxSystem.glowBillboards());
     if (m_pAssetFileSystem != nullptr)
     {
@@ -5071,7 +5074,8 @@ void IndoorRenderer::render(
             *m_pAssetFileSystem,
             translucentView,
             viewMatrix,
-            eye);
+            eye,
+            m_viewVerticalFovDegrees);
     }
     m_shieldDomeRenderer.render(translucentView, m_worldFxSystem.shieldDomes(), eye,
         m_worldFxSystem.shieldDomeTimeSeconds());
@@ -5332,7 +5336,7 @@ IndoorRenderer::gameplayActorPickAtCursor(
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        60.0f,
+        m_viewVerticalFovDegrees,
         aspectRatio,
         IndoorCameraNearClipDistance,
         cameraFarClipDistance(),
@@ -5652,7 +5656,7 @@ GameplayWorldPickRequest IndoorRenderer::buildGameplayWorldPickRequest(
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        60.0f,
+        m_viewVerticalFovDegrees,
         aspectRatio,
         IndoorCameraNearClipDistance,
         cameraFarClipDistance(),
@@ -6605,7 +6609,7 @@ bool IndoorRenderer::projectGameplayWorldPointToScreen(
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        IndoorCameraVerticalFovDegrees,
+        m_viewVerticalFovDegrees,
         aspectRatio,
         IndoorCameraNearClipDistance,
         cameraFarClipDistance(),
@@ -6668,7 +6672,7 @@ std::vector<size_t> IndoorRenderer::gameplayVisibleHostileActorIndices() const
     bx::mtxLookAt(viewMatrix, eye, at, up, bx::Handedness::Right);
     bx::mtxProj(
         projectionMatrix,
-        60.0f,
+        m_viewVerticalFovDegrees,
         aspectRatio,
         IndoorCameraNearClipDistance,
         cameraFarClipDistance(),
@@ -8470,7 +8474,8 @@ void IndoorRenderer::renderDecorationBillboards(
         ? static_cast<float>(std::max(m_lastRenderWidth, 1)) / static_cast<float>(m_lastRenderHeight)
         : 1.0f;
     const std::array<IndoorVisibilityPlane, 4> frustumPlanes =
-        buildIndoorBillboardFrustumPlanes(cameraPosition, m_cameraYawRadians, m_cameraPitchRadians, aspectRatio);
+        buildIndoorBillboardFrustumPlanes(
+            cameraPosition, m_cameraYawRadians, m_cameraPitchRadians, aspectRatio, m_viewVerticalFovDegrees);
     std::optional<ViewFrustum> reflectionFrustum;
     if (pReflection != nullptr)
     {
@@ -8928,7 +8933,8 @@ void IndoorRenderer::renderActorPreviewBillboards(
         ? static_cast<float>(std::max(m_lastRenderWidth, 1)) / static_cast<float>(m_lastRenderHeight)
         : 1.0f;
     const std::array<IndoorVisibilityPlane, 4> frustumPlanes =
-        buildIndoorBillboardFrustumPlanes(cameraPosition, m_cameraYawRadians, m_cameraPitchRadians, aspectRatio);
+        buildIndoorBillboardFrustumPlanes(
+            cameraPosition, m_cameraYawRadians, m_cameraPitchRadians, aspectRatio, m_viewVerticalFovDegrees);
     std::optional<ViewFrustum> reflectionFrustum;
     if (pReflection != nullptr)
     {
@@ -9904,7 +9910,8 @@ void IndoorRenderer::renderSpriteObjectBillboards(
         ? static_cast<float>(std::max(m_lastRenderWidth, 1)) / static_cast<float>(m_lastRenderHeight)
         : 1.0f;
     const std::array<IndoorVisibilityPlane, 4> frustumPlanes =
-        buildIndoorBillboardFrustumPlanes(cameraPosition, m_cameraYawRadians, m_cameraPitchRadians, aspectRatio);
+        buildIndoorBillboardFrustumPlanes(
+            cameraPosition, m_cameraYawRadians, m_cameraPitchRadians, aspectRatio, m_viewVerticalFovDegrees);
     const auto spriteBillboardVisible =
         [&frustumPlanes](float x, float y, float z,
             const SpriteFrameEntry &frame,

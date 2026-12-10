@@ -117,6 +117,12 @@ inline bool validBagNumberKeysValue(std::string_view value)
 bool parseLightGridQualityValue(const std::string &value, LightGridQuality &result);
 std::string lightGridQualityValue(LightGridQuality quality);
 
+// The 3D view's vertical field of view in degrees (video.field_of_view): the originals' 60 by default; the width
+// follows the screen's shape.
+constexpr int DefaultFieldOfViewDegrees = 60;
+constexpr int MinimumFieldOfViewDegrees = 50;
+constexpr int MaximumFieldOfViewDegrees = 90;
+
 // Multisample anti-aliasing of the 3D view: "off", "2x" or "4x" as samples 0, 2 or 4.
 bool parseAntialiasingValue(const std::string &value, int &samples);
 std::string antialiasingValue(int samples);
@@ -336,6 +342,7 @@ struct GameSettings
     std::string textFiltering = "nearest";
     std::string minimapFiltering = "linear";
     std::string viewDistance = "default";
+    int fieldOfViewDegrees = DefaultFieldOfViewDegrees;
     float outdoorBillboardDepthSlice = 256.0f;
     bool skipEventCutscenes = false;
     bool waitForLevelSprites = true;

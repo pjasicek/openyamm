@@ -1763,6 +1763,7 @@ bool IndoorGameView::tryCastSpellRequest(
         resolvedRequest.viewPitchRadians = m_pIndoorRenderer->cameraPitchRadians();
         resolvedRequest.viewAspectRatio =
             static_cast<float>(std::max(m_lastRenderWidth, 1)) / static_cast<float>(std::max(m_lastRenderHeight, 1));
+        resolvedRequest.viewVerticalFovDegrees = m_pIndoorRenderer->viewVerticalFovDegrees();
     }
 
     GameplayScreenRuntime &screenRuntime = m_gameSession.gameplayScreenRuntime();

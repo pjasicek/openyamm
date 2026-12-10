@@ -219,6 +219,9 @@ struct ScenarioGameApplicationAccess
         // Scenarios press actions without the mouse button, which the local Smart Click setting would ignore for
         // an Attack bound to the left button.
         application.m_settings.smartClick = false;
+        // Picking, spells on the creatures in sight and the view cones see the originals' 60 degrees, whatever the
+        // local Field of view.
+        application.m_settings.fieldOfViewDegrees = DefaultFieldOfViewDegrees;
         // Held keys repeat as the originals do (combat/realtime_tap_one_attack.yml), whatever the local setting.
         application.m_settings.fastAttackRepeat = false;
         // Monsters pick their victims as each world does (world.yml formations), whatever the local setting.

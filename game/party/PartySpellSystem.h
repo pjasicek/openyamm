@@ -119,6 +119,8 @@ struct PartySpellCastRequest
     float viewYawRadians = 0.0f;
     float viewPitchRadians = 0.0f;
     float viewAspectRatio = 1.0f;
+    // The view's vertical field of view in degrees (the caster's video.field_of_view).
+    float viewVerticalFovDegrees = 60.0f;
     // A solo run's casting hand on screen (normalized device x right, y up; the view model's): with the view
     // transform, the spell's missiles start there in front of the eye instead of at the party's centre.
     std::optional<std::array<float, 2>> handScreenPoint;
@@ -178,6 +180,7 @@ struct PartyMissileVolley
     float viewYawRadians = 0.0f;
     float viewPitchRadians = 0.0f;
     float viewAspectRatio = 1.0f;
+    float viewVerticalFovDegrees = 60.0f;
 };
 
 // Where a volley's next missile leaves, from the caster's party's position and feet: the casting hand under the view's

@@ -154,7 +154,7 @@ bgfx::TextureHandle ActorModelPreview::draw(Engine::ModelInstanceHandle handle,
             ParticleRenderer::initializeResources(m_effectResources);
         }
         m_effectRenderer.render(m_effectResources, *pEffects, m_pWorldFx->namedEffectResources(), assets,
-            m_viewId, m_view.data(), {m_eye[0], m_eye[1], m_eye[2]});
+            m_viewId, m_view.data(), {m_eye[0], m_eye[1], m_eye[2]}, PortraitFovDegrees);
     }
     return m_colorTexture;
 }
