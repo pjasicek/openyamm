@@ -99,7 +99,10 @@ void applyReputationGuardHostility(IGameplayWorldRuntime &worldRuntime, int host
 {
     EventRuntimeState *pRuntimeState = worldRuntime.eventRuntimeState();
 
-    if (pRuntimeState == nullptr)
+    // As MMMerge's ChangeGuardsState, only where the continent's reputation affects guards (Enroth): MM7's maps give
+    // group 55 to their own hostile groups (Celeste's guards on the Dark Path), and a first kill made all of them
+    // peaceful (Discord, 2026-12-10).
+    if (pRuntimeState == nullptr || !worldRuntime.reputationTurnsGuards())
     {
         return;
     }

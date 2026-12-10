@@ -1,0 +1,26 @@
+id: mm7.celeste_dark_path_guards_stay_hostile
+title: MM7 Celeste on the Dark Path - killing one guard leaves the others hostile
+world: mm7
+mode: faithful
+tags: [mm7, combat, events, regression]
+steps:
+  - note:
+      text: >-
+        Discord report 2026-12-10: in MM7, after choosing a side, killing the first hostile creature on a map made the
+        rest friendly (a Heavenly Guard in Celeste on the Dark Path). Celeste's load event makes its guards (group 55,
+        actors 26-47) hostile once QBit 612 is set. A guard group's kill changes reputation, and reputation turned
+        MMMerge's guard groups 38 and 55 peaceful at 20 or less on every map; MMMerge does that only where the
+        continent's "Rep affects guards" is set (Enroth), so in Antagarich the group stays the map script's.
+  - new_game_flow:
+      start_map: 7out02.odm
+  - setup_shortcut: {kind: set_qbit, id: 612, value: true}
+  - load_map: {map: 7d25.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      actor_visible: {actor_index: 26, hostile_to_party: true}
+      actor_count: {hostile: true, min: 20}
+  - damage_actor: {actor_index: 26, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_visible: {actor_index: 27, hostile_to_party: true}
+      actor_count: {hostile: true, min: 20}

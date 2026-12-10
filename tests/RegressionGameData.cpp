@@ -695,6 +695,8 @@ bool loadRegressionGameData(RegressionGameData &data, std::string &failure)
         return false;
     }
 
+    mapStats.applyMergedContinentSettings(data.mergedContinentSettingTable);
+
     std::vector<std::vector<std::string>> houseRuleRows;
 
     if (!loadTextTableRows(assetFileSystem, engineDataTablePath("house_rules.txt"), houseRuleRows, failure))

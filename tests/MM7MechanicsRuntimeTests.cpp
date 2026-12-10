@@ -521,9 +521,11 @@ TEST_CASE("MMerge town hall fine payment clears party fines")
 
 TEST_CASE("MMerge bad reputation toggles guard hostility requests")
 {
+    // Enroth's continent: its reputation turns the guard groups.
     OpenYAMM::Tests::PartySpellTestWorldRuntime worldRuntime = {};
     EventRuntimeState state = {};
     worldRuntime.bindEventRuntimeState(&state);
+    worldRuntime.setReputationTurnsGuards(true);
     worldRuntime.setCurrentLocationReputation(19);
 
     addStoredCurrentLocationReputation(worldRuntime, 1);
@@ -533,6 +535,37 @@ TEST_CASE("MMerge bad reputation toggles guard hostility requests")
     addStoredCurrentLocationReputation(worldRuntime, -1);
     CHECK_EQ(state.actorGroupHostilityRequests[38], false);
     CHECK_EQ(state.actorGroupHostilityRequests[55], false);
+}
+
+TEST_CASE("only Enroth's maps let reputation turn their guards")
+{
+    REQUIRE_MESSAGE(
+        OpenYAMM::Tests::regressionGameDataLoaded(),
+        OpenYAMM::Tests::regressionGameDataFailure().c_str());
+    const MapStats &mapStats = OpenYAMM::Tests::regressionGameData().mapStats;
+
+    // continent_settings.txt "Rep affects guards": Enroth only, as MMMerge's Reputation.lua reads it.
+    for (const auto &[fileName, turnsGuards] : std::vector<std::pair<std::string, bool>>{
+             {"oute3.odm", true}, {"outc2.odm", true}, {"7d25.blv", false}, {"7out02.odm", false}, {"out02.odm", false}})
+    {
+        const MapStatsEntry *pMap = mapStats.findByFileName(fileName);
+        REQUIRE_MESSAGE(pMap != nullptr, fileName);
+        CHECK_MESSAGE(pMap->reputationTurnsGuards == turnsGuards, fileName);
+    }
+}
+
+TEST_CASE("reputation leaves the guard groups alone on a continent whose reputation does not affect guards")
+{
+    // Antagarich and Jadame (continent_settings.txt): MM7 gives group 55 to Celeste's guards and other hostile groups,
+    // and a kill's reputation change made them all peaceful (Discord, 2026-12-10).
+    OpenYAMM::Tests::PartySpellTestWorldRuntime worldRuntime = {};
+    EventRuntimeState state = {};
+    worldRuntime.bindEventRuntimeState(&state);
+    worldRuntime.setCurrentLocationReputation(0);
+
+    addStoredCurrentLocationReputation(worldRuntime, 2);
+    addStoredCurrentLocationReputation(worldRuntime, 30);
+    CHECK(state.actorGroupHostilityRequests.empty());
 }
 
 TEST_CASE("MMerge terrible reputation and theft bans disable shop service")

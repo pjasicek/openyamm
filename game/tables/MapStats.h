@@ -13,6 +13,7 @@ namespace OpenYAMM::Game
 {
 class MergedOutdoorTravelTable;
 class MergedBolsterMapTable;
+class MergedContinentSettingTable;
 
 enum class MapBoundaryEdge : uint8_t
 {
@@ -110,6 +111,10 @@ struct MapStatsEntry
     bool openAir = false;
     // Town Portal and Lloyd's Beacon fail here (world.yml noTeleportMaps). False for every other map.
     bool noTeleport = false;
+    // The party's reputation turns this map's guard groups 38 and 55 hostile or peaceful: its continent's "Rep affects
+    // guards" (continent_settings.txt; MMMerge's Enroth only). Elsewhere those groups are the map scripts' alone, as
+    // MM7 gives group 55 to Celeste's guards and other hostile groups (IGameplayWorldRuntime::reputationTurnsGuards).
+    bool reputationTurnsGuards = false;
 
     const std::optional<MapEdgeTransition> *edgeTransition(MapBoundaryEdge edge) const;
     std::optional<MapEdgeTransition> *edgeTransition(MapBoundaryEdge edge);
@@ -135,6 +140,9 @@ public:
         const std::string &worldId = "mm8"
     );
     bool applyMergedBolsterMaps(const MergedBolsterMapTable &bolsterMaps);
+    // After applyMergedBolsterMaps: marks the maps of the continents whose reputation turns their guards
+    // (MapStatsEntry::reputationTurnsGuards).
+    void applyMergedContinentSettings(const MergedContinentSettingTable &continentSettings);
     bool applyOutdoorNavigationRows(const std::vector<std::vector<std::string>> &rows);
     bool applyMergedOutdoorTravels(const MergedOutdoorTravelTable &outdoorTravels);
     // A world's edge_spans.yml (`edge_spans:` list of {map, edge, from, to, to_map, side, days, at, facing}): spans of

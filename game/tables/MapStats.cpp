@@ -751,6 +751,15 @@ bool MapStats::applyMergedBolsterMaps(const MergedBolsterMapTable &bolsterMaps)
     return true;
 }
 
+void MapStats::applyMergedContinentSettings(const MergedContinentSettingTable &continentSettings)
+{
+    for (MapStatsEntry &entry : m_entries)
+    {
+        const MergedContinentSettingEntry *pContinent = continentSettings.findById(entry.mergedContinentId);
+        entry.reputationTurnsGuards = pContinent != nullptr && pContinent->reputationAffectsGuards;
+    }
+}
+
 bool MapStats::applyOutdoorNavigationRows(const std::vector<std::vector<std::string>> &rows)
 {
     for (const std::vector<std::string> &row : rows)

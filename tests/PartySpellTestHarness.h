@@ -240,6 +240,12 @@ public:
         m_openAirIndoorMap = openAir;
     }
 
+    // A map whose continent's reputation turns its guard groups (MapStatsEntry::reputationTurnsGuards: Enroth).
+    void setReputationTurnsGuards(bool turnsGuards)
+    {
+        m_reputationTurnsGuards = turnsGuards;
+    }
+
     // A map where Town Portal and Lloyd's Beacon fail (world.yml noTeleportMaps).
     void setNoTeleportMap(bool noTeleport)
     {
@@ -380,6 +386,11 @@ public:
     bool isOpenAirMap() const override
     {
         return !m_indoorMap || m_openAirIndoorMap;
+    }
+
+    bool reputationTurnsGuards() const override
+    {
+        return m_reputationTurnsGuards;
     }
 
     bool allowsLloydsBeacon() const override
@@ -1265,6 +1276,7 @@ private:
     bool m_indoorMap = false;
     float m_partyHitReach = 5120.0f;
     bool m_openAirIndoorMap = false;
+    bool m_reputationTurnsGuards = false;
     bool m_noTeleportMap = false;
     Game::Party *m_pParty = nullptr;
     Game::EventRuntimeState m_eventRuntimeState = {};

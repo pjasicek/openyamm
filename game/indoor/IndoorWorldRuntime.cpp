@@ -13208,6 +13208,11 @@ bool IndoorWorldRuntime::isOpenAirMap() const
     return m_map && m_map->openAir;
 }
 
+bool IndoorWorldRuntime::reputationTurnsGuards() const
+{
+    return m_map && m_map->reputationTurnsGuards;
+}
+
 bool IndoorWorldRuntime::allowsLloydsBeacon() const
 {
     return !m_map || (m_map->runtimeRestrictions.allowLloydsBeacon && !m_map->noTeleport);

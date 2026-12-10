@@ -9622,6 +9622,11 @@ bool OutdoorWorldRuntime::isIndoorMap() const
         && outdoorLocationUsesIndoorGameplay(m_pOutdoorMapData->locationType);
 }
 
+bool OutdoorWorldRuntime::reputationTurnsGuards() const
+{
+    return m_map.reputationTurnsGuards;
+}
+
 bool OutdoorWorldRuntime::isUnderwaterMap() const
 {
     return m_outdoorWeatherProfile.has_value() && m_outdoorWeatherProfile->underwater;

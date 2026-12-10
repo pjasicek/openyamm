@@ -757,6 +757,7 @@ public:
     const MergedBolsterMonsterTable *mergedBolsterMonsterTable() const override;
     GameplayWorldPoint chooseBountyHuntSpawnPoint(uint32_t seed) const override;
     bool isIndoorMap() const override;
+    bool reputationTurnsGuards() const override;
     bool isUnderwaterMap() const override;
     bool allowsLloydsBeacon() const override;
     bool allowsTownPortal() const override;

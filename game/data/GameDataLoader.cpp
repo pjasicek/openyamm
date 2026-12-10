@@ -4451,6 +4451,8 @@ bool GameDataLoader::applyMergedRuntimeTables()
         return false;
     }
 
+    m_mapStats.applyMergedContinentSettings(m_mergedContinentSettingTable);
+
     if (!m_monsterTable.applyKindFlagsFromBolsterMonsterTable(m_mergedBolsterMonsterTable))
     {
         std::cerr << "Failed to apply merged bolster monster kind flags.\n";

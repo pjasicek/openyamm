@@ -1006,6 +1006,12 @@ public:
     {
         return !isIndoorMap();
     }
+    // Whether the party's reputation turns this map's guard groups 38 and 55 (MapStatsEntry::reputationTurnsGuards:
+    // MMMerge's Enroth). Elsewhere a kill, donation or theft leaves those groups to the map's scripts.
+    virtual bool reputationTurnsGuards() const
+    {
+        return false;
+    }
     // The party is on a ladder (the flight arrows then climb it).
     virtual bool partyClimbingLadder() const
     {

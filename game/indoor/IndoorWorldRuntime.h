@@ -365,6 +365,7 @@ public:
     const MergedBolsterMonsterTable *mergedBolsterMonsterTable() const override;
     bool isIndoorMap() const override;
     bool isOpenAirMap() const override;
+    bool reputationTurnsGuards() const override;
     bool partyClimbingLadder() const override;
     bool partySwimming() const override;
     std::optional<float> partyBreathFraction() const override;
