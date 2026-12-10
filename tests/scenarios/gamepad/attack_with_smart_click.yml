@@ -1,0 +1,33 @@
+id: gamepad.attack_with_smart_click
+title: "Gamepad - the pad's Attack strikes while Smart Click holds Attack on the left mouse button (issue 124)"
+world: mm8
+mode: faithful
+tags: [gamepad, input, combat, regression]
+steps:
+  - note:
+      text: >-
+        With Smart Click on and Attack on the left mouse button, the smart click decided every Attack and wanted the
+        mouse button held, so the pad's Attack never struck, in real time or turn-based. The pad's own button for the
+        action now keeps its meaning (GameplayInteractionController, the smart left click).
+  - new_game_flow:
+      start_map: out01.odm
+      smart_click: attack
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: C, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+          - {name: D, class: Knight, level: 10, skills: [{name: Sword, level: 5, mastery: 1}], equipment: {}}
+  - grant_item: {item_id: 1, member_index: 0, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 1, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 2, equip: main_hand}
+  - grant_item: {item_id: 1, member_index: 3, equip: main_hand}
+  # A pad's buttons count once it has been seen at rest (GamepadMapper).
+  - gamepad: {seconds: 0.1}
+  - assert: {recovering_members: 0}
+  # X is Attack in the default pad bindings: a tap swings for one member.
+  - gamepad: {buttons: [x], seconds: 0.2}
+  - gamepad: {seconds: 0.1}
+  - assert: {recovering_members: 1}

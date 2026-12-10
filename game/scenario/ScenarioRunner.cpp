@@ -3373,6 +3373,22 @@ bool runNewGameFlow(
             failures.push_back(stepLocation(step) + ": " + failure);
             return context.mode != ScenarioMode::Faithful;
         }
+
+        // `smart_click: attack | use` plays with Smart Click on and the left mouse button bound to that action
+        // (scenarios start with it off: their presses hold no mouse button).
+        if (const YAML::Node smartClick = step.payload["smart_click"])
+        {
+            const std::string actionName = smartClick.as<std::string>();
+
+            if (actionName != "attack" && actionName != "use")
+            {
+                failures.push_back(stepLocation(step) + ": smart_click must be attack or use");
+                return false;
+            }
+
+            context.runtimeDriver->setSmartClickLeftAction(
+                actionName == "attack" ? KeyboardAction::Attack : KeyboardAction::Use);
+        }
     }
 
     if (step.payload["member_count"] && step.payload["member_count"].IsScalar())

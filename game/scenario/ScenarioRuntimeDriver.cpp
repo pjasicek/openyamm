@@ -843,9 +843,11 @@ bool ScenarioRuntimeDriver::holdGamepad(const GamepadState &state, float seconds
             input.gamepadPointerActive = true;
         }
 
+        // The pad's actions are the frame's actions and, as GameInputSystem keeps them, the pad's own.
         for (size_t index = 0; index < KeyboardActionCount; ++index)
         {
             input.actions[index] = buttonState(output.actionHeld[index], m_gamepadActionHeld[index]);
+            input.gamepadActions[index] = input.actions[index];
             m_gamepadActionHeld[index] = output.actionHeld[index];
         }
 
@@ -2109,6 +2111,16 @@ bool ScenarioRuntimeDriver::setPartyImmortal(bool immortal, std::string &failure
 void ScenarioRuntimeDriver::setPartyPouches(bool enabled)
 {
     ScenarioGameApplicationAccess::settings(m_application).partyPouches = enabled;
+}
+
+void ScenarioRuntimeDriver::setSmartClickLeftAction(KeyboardAction action)
+{
+    // The views keep their own copy of the settings, which the gameplay reads.
+    GameSettings &settings = ScenarioGameApplicationAccess::settings(m_application);
+    settings.smartClick = true;
+    settings.keyboard.setBinding(action, mouseButtonInputBinding(SDL_BUTTON_LEFT));
+    ScenarioGameApplicationAccess::outdoorGameView(m_application).setSettingsSnapshot(settings);
+    ScenarioGameApplicationAccess::indoorGameView(m_application).setSettingsSnapshot(settings);
 }
 
 bool ScenarioRuntimeDriver::walkTo(const ScenarioWalkRequest &request, ScenarioWalkResult &result, std::string &failure)

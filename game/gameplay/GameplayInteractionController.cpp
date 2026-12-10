@@ -2854,7 +2854,8 @@ GameplayInteractionController::updateWorldInteractionFrame(
     bool attackPressedNow = pointerPolicy.attackPressed;
     // The smart left click: the left button's Attack (Modern) or Use (Classic) uses what is under the cursor or
     // crosshair when Use could act on it, and attacks otherwise. The choice is made on the press and kept while the
-    // button is held, so a held attack keeps striking; the other action keeps its own key.
+    // button is held, so a held attack keeps striking; the other action keeps its own key. A gamepad's own button
+    // for the action is not the left button and keeps its meaning (issue 124).
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
     const bool smartClickEnabled = false;
 #else
@@ -2892,8 +2893,11 @@ GameplayInteractionController::updateWorldInteractionFrame(
 
         const bool smartUse = smartClick == SmartClick::Use;
         const bool smartAttack = smartClick == SmartClick::Attack;
-        activationPressed = leftUses ? smartUse : activationPressed || smartUse;
-        attackPressedNow = leftAttacks ? smartAttack : attackPressedNow || smartAttack;
+        const bool padUse = activationPressed && input.gamepadActions[keyboardActionIndex(KeyboardAction::Use)].held;
+        const bool padAttack =
+            attackPressedNow && input.gamepadActions[keyboardActionIndex(KeyboardAction::Attack)].held;
+        activationPressed = leftUses ? smartUse || padUse : activationPressed || smartUse;
+        attackPressedNow = leftAttacks ? smartAttack || padAttack : attackPressedNow || smartAttack;
     }
 
     const bool worldAttackPressed =

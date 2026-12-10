@@ -121,7 +121,8 @@ left_stick: [x, y], right_stick, left_trigger, right_trigger, seconds}` holds a 
 mapping (`game/app/GamepadMapper.cpp`, the default bindings; stick y is down positive, one frame by default), the D-pad
 moving among the buttons the screen listed the frame before, so give a screen one idle `gamepad` frame first
 (`gamepad/walk_look_layers.yml`, `gamepad/dialogue_topic.yml`; the menu and quick save are the application's and stay
-outside it); `movement_segment` stops
+outside it); scenarios run with Smart Click off, and `new_game_flow: {smart_click: attack | use}` turns it on with
+the left mouse button bound to that action (`gamepad/attack_with_smart_click.yml`, issue 124); `movement_segment` stops
 steering the camera toward `expect_stop`'s facing once an event has moved the party (`xeen/dd17_belt_forward_held.yml`);
 and `setup_shortcut: {kind: hire_follower, id}` hires
 an NPC as a follower (`follower_keys.yml`). `assert: {quick_item_ring: {open, member_index}}` checks the potion
