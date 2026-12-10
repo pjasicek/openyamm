@@ -1,0 +1,181 @@
+# Free Haven's town guards (group 55, named Guard, as Enroth's other towns): MM6's Master Swordsmen, for Osric
+# Temper's knight promotions. They keep the central fountain (event 163) and the door of the Oracle, where its exit
+# sets the party down (oracle.lua: 12182, 5379), away from the Shrine of Accuracy (-4864, 8600) and Rockham's well,
+# where the hostile archers spawn, so the two are not mistaken for one another.
+# outc2_guards.lua makes the Noblemen's faction peaceful toward the party and at war with those archers.
+format_version: 1
+kind: "outdoor_scene_overlay"
+source:
+  geometry_file: "outc2.odm"
+authored_content:
+  actors:
+    # The central fountain (7296, 13440).
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 6688
+        y: 13376
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 7808
+        y: 13568
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 7232
+        y: 13024
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 7296
+        y: 13900
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # The Oracle's door.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 12182
+        y: 5029
+        z: 420
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 12182
+        y: 5729
+        z: 420
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 11800
+        y: 5200
+        z: 420
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 129
+      hostility_type: 0
+      monster_info_id: 588
+      monster_id: 588
+      radius: 62
+      height: 154
+      move_speed: 280
+      position:
+        x: 11800
+        y: 5560
+        z: 420
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10

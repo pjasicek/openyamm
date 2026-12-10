@@ -15,6 +15,14 @@ music:
 # 1603-2245). With the Gameplay setting "MM6-MM8 loot from its own game only" on, random loot and shops here take the
 # merged base's weapons, armour and jewellery only from these rows (devdocs/LOOT_POOL.md).
 baseItemIds: [1603, 2245]
+# Monsters of Enroth's own (town guards: the Arch Druid, the guard archers), clear of MM9 (9000s), Hesper (10000s)
+# and Xeen (11000s).
+idRanges:
+  monsters: {begin: 12000, end: 12999}
+tableContributions:
+  - {table: monster_data, idDomain: monsters, mode: append, path: data_tables/monster_data.txt}
+  - {table: monster_descriptors, idDomain: monsters, mode: append, path: data_tables/monster_descriptors.txt}
+  - {table: bolster_monsters, idDomain: monsters, mode: append, path: data_tables/bolster_monsters.txt}
 # The certificate the party receives the first time it finishes the story (WinGameScreen, CompletionCertificates.h):
 # the original game's certificate background with the OpenYAMM mark; layout in its 640 x 480 units.
 completion:
