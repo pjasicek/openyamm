@@ -1088,7 +1088,7 @@ msgid ""
 msgstr ""
 "Artemus concedió un permiso de excavación para el calabozo de Newcastle. Emerson excavará a cambio de cinco Megacréditos más."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:33
 msgid ""
 "Newcastle's dungeon needs an Excavation Permit. Artemus signs those, but not while Crodo is missing."
@@ -2392,51 +2392,67 @@ msgstr ""
 msgid "Wyrmfang"
 msgstr "Colmillo de sierpe"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:214
 msgid ""
 "Dragon Pharaoh's Medallion. Bearing the ancient symbol of the Dragon Pharaoh, this magnificent medallion represents the harmony of Xeen's two worlds. Its golden surface is adorned with intricate inscriptions whose origins predate the kingdoms of both sides. The radiant enchantment contained within strengthens the forces of light and protects its bearer against disease and corruption. Some scholars believe its power originates from something far older than magic itself. (Effects: +20 Personality, +30 spell points, Light Magic x1.5, +30 Body resistance, immunity to disease)"
 msgstr ""
+"Medallón del Faraón Dragón. Este magnífico medallón, que porta el antiguo emblema del Faraón Dragón, representa la armonía entre los dos mundos de Xeen. Su superficie dorada está adornada con intrincadas inscripciones cuyo origen precede a los reinos de ambas caras. El poderoso encantamiento que alberga fortalece las artes de la luz y protege a quien lo lleva contra la enfermedad y la corrupción. Algunos eruditos creen que su poder procede de algo mucho más antiguo que la propia magia. (Efectos: +20 Personalidad, +30 puntos de hechizo, Magia de Luz x1,5, +30 resistencia al Cuerpo, inmunidad a enfermedades)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:214
 msgid "Solaris"
-msgstr ""
+msgstr "Solaris"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:215
 msgid ""
 "Crafted in honor of the eternal cycle of Xeen's four seasons, this remarkable belt bears four gemstones, each representing a different season of the year. The intricate golden buckle symbolizes the delicate balance between growth, warmth, decay, and renewal. Its enchantments strengthen the wearer's vitality and provide protection against the destructive forces of nature. Unfortunately, even the combined power of all four seasons cannot make the weather any more agreeable. (Effects: +20 Endurance, +25 hit points, +20 Fire, Air, Water and Earth resistance)"
 msgstr ""
+"Forjado en honor al eterno ciclo de las cuatro estaciones de Xeen, este extraordinario cinturón luce cuatro gemas, cada una símbolo de una estación del año. Su intrincada hebilla dorada representa el delicado equilibrio entre el crecimiento, el calor, la decadencia y la renovación. Sus encantamientos fortalecen la vitalidad de quien lo lleva y le otorgan protección contra las fuerzas destructoras de la naturaleza. Por desgracia, ni siquiera el poder conjunto de las cuatro estaciones puede mejorar el tiempo. (Efectos: +20 Resistencia, +25 puntos de vida, +20 resistencia al Fuego, Aire, Agua y Tierra)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:215
 msgid "Equinox"
-msgstr ""
+msgstr "Equinoccio"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:216
 msgid ""
 "Danulf's Faery Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faery prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
 msgstr ""
+"Capa Feérica de Danulf. Ofrecida por Danulf como presente, esta extraordinaria capa fue tejida por las hadas de Xeen con hilos de colores imposibles. Sus delicados dibujos mudan con la luz y revelan formas que recuerdan a alas de mariposa y flores del bosque. Quienes la visten suelen gozar de una fortuna excepcional y quedan protegidos contra encantamientos que de otro modo los dejarían indefensos. Si tal fortuna es una bendición o una elaborada jugarreta feérica sigue siendo motivo de acalorado debate."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
 msgid "Hexweave"
-msgstr ""
+msgstr "Hexatejido"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
 msgid ""
 "Morgana's Enchanted Cloak. Once worn by Morgana of Sandcaster, this sinister cloak was woven with enchantments designed to influence the minds of others. Its intricate silver patterns seem to rearrange themselves whenever the wearer is distracted. Although the garment greatly enhances mental powers and magical reserves, its enchantments gradually weaken the physical constitution of its bearer. Morgana apparently considered the ability to manipulate others far more useful than the ability to survive their objections. (Effects: +30 Intellect, +35 spell points, Mind Magic x1.5, -25 Endurance, -30 Body resistance)"
 msgstr ""
+"Capa Encantada de Morgana. Morgana, de Sandcaster, vistió antaño esta siniestra capa, tejida con encantamientos destinados a influir en la mente ajena. Sus intrincados dibujos de plata parecen mudar de lugar cuando quien la lleva aparta la mirada. Aunque la prenda acrecienta enormemente el poder mental y las reservas mágicas, sus sortilegios debilitan poco a poco la constitución física de su portador. Al parecer, Morgana juzgaba mucho más útil manipular a los demás que sobrevivir a sus objeciones. (Efectos: +30 Intelecto, +35 puntos de hechizo, Magia Mental x1,5, -25 Resistencia, -30 resistencia al Cuerpo)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:218
 msgid ""
 "Kai Wu's Gauntlets. Once belonging to Kai Wu, these magnificent gauntlets embody the ancient martial traditions of his monastery. Their carefully balanced construction allows the wearer to deliver powerful strikes without sacrificing speed or agility. Generations of martial artists have sought to master the techniques for which these gauntlets were originally fashioned. A closed fist and an open mind are recommended, preferably not the other way around. (Effects: +20 Accuracy, +8 Unarmed, +5 Dodging)"
 msgstr ""
+"Guanteletes de Kai Wu. Pertenecieron antaño a Kai Wu y encarnan las antiguas tradiciones marciales de su monasterio. Su equilibrada hechura permite asestar golpes poderosos sin sacrificar rapidez ni agilidad. Generaciones de artistas marciales han procurado dominar las técnicas para las que fueron concebidos. Se recomienda cerrar el puño y abrir la mente, y no al contrario. (Efectos: +20 Precisión, +8 combate sin armas, +5 Esquivar)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:218
 msgid "Kensei"
-msgstr ""
+msgstr "Kensei"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:219
 msgid ""
 "Gauntlets of the Earth Sleeper. Infused with the primordial strength of the Elemental Plane of Earth, these enormous gauntlets are believed to contain fragments of the Earth Sleeper's essence. Their stone plates grant the wearer tremendous physical strength and an almost unnatural resistance to earthly forces. However, the immense weight of the enchanted stone greatly diminishes both speed and precision. Crushing solid rock is remarkably easy, but picking up a single gold coin requires considerably more effort. (Effects: +40 Might, +20 Endurance, +40 Earth resistance, -25 Speed, -15 Accuracy)"
 msgstr ""
+"Guanteletes del Durmiente de la Tierra. Imbuidos de la fuerza primigenia del Plano Elemental de la Tierra, se cree que estos enormes guanteletes contienen fragmentos de la esencia del Durmiente de la Tierra. Sus placas pétreas conceden a quien los porta una fuerza física tremenda y una resistencia casi sobrenatural contra las fuerzas terrenales. Sin embargo, el enorme peso de la piedra encantada merma considerablemente tanto la velocidad como la precisión. Aplastar roca maciza resulta facilísimo; recoger una sola moneda de oro, en cambio, exige mucho más esfuerzo. (Efectos: +40 Fuerza, +20 Resistencia, +40 resistencia a la Tierra, -25 Velocidad, -15 Precisión)"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/xeen/data_tables/items.txt:219
@@ -2454,69 +2470,91 @@ msgstr ""
 msgid "Strongroom Key"
 msgstr "Llave de la cámara acorazada"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:220
 msgid ""
 "Newcastle's Last Shield. One of the few surviving treasures of old Newcastle, this magnificent shield once belonged to a warrior sworn to defend its inhabitants. Its battered surface bears the scars of countless battles, yet the enchantments woven into its metal remain remarkably powerful. Those who carry it are granted extraordinary resilience and courage in the face of overwhelming odds. Its former bearer may have fallen, but the shield itself has never surrendered. (Effects: +30 Endurance, +5 Shield, +20 Body resistance, immunity to fear)"
 msgstr ""
+"El Último Escudo de Newcastle. Uno de los pocos tesoros que aún perduran de la antigua Newcastle, este magnífico escudo perteneció a un guerrero juramentado a defender a sus habitantes. Su maltrecha superficie conserva las cicatrices de incontables batallas, mas los encantamientos de su metal siguen siendo extraordinariamente poderosos. Quienes lo empuñan reciben una resistencia y un valor excepcionales ante adversidades abrumadoras. Su antiguo dueño pudo caer, pero el escudo jamás se rindió. (Efectos: +30 Resistencia, +5 Escudo, +20 resistencia al Cuerpo, inmunidad al miedo)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:220
 msgid "Sentinel"
-msgstr ""
+msgstr "Centinela"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:221
 msgid "Overlord"
-msgstr ""
+msgstr "Señor Supremo"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:221
 msgid ""
 "Sheltem's Guardian Shield. Constructed from materials unknown to even the finest smiths of Xeen, this mysterious device is believed to have once belonged to the Guardian Sheltem. Its intricate mechanisms generate a powerful defensive field capable of deflecting projectiles and absorbing vast quantities of elemental energy. Unfortunately, prolonged exposure to its energies leaves the wearer increasingly vulnerable to mental and spiritual influences. Its creator apparently considered emotions a design flaw. (Effects: +50 Fire and Air resistance, +30 Earth resistance, half damage from missiles, -40 Mind and Spirit resistance, -25 Personality)"
 msgstr ""
+"Escudo Guardián de Sheltem. Forjado con materiales desconocidos incluso para los mejores herreros de Xeen, se cree que este misterioso artefacto perteneció al Guardián Sheltem. Sus intrincados mecanismos generan un poderoso campo defensivo, capaz de desviar proyectiles y absorber enormes cantidades de energía elemental. Por desgracia, la exposición prolongada a sus energías vuelve a quien lo lleva cada vez más vulnerable a las influencias mentales y espirituales. Su creador debía de considerar las emociones un defecto de diseño. (Efectos: +50 resistencia al Fuego y al Aire, +30 resistencia a la Tierra, mitad de daño por proyectiles, -40 resistencia Mental y Espiritual, -25 Personalidad)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:222
 msgid ""
 "Crafted by the martial arts masters of Kai Wu's monastery, these magnificent nunchakas embody the perfect balance between strength and discipline. Their opalescent handles are encased in intricately engraved gold, bearing ancient symbols of harmony and celestial order. Despite their elaborate construction, the weapons are remarkably light and exquisitely balanced, allowing a skilled warrior to strike with extraordinary speed and precision. Achieving inner peace is entirely optional, though maintaining a safe distance from their wielder is strongly recommended. (Effects: +20 Speed, +20 Accuracy)"
 msgstr ""
+"Elaborados por los maestros de las artes marciales del monasterio de Kai Wu, estos magníficos nunchakus encarnan el equilibrio perfecto entre fuerza y disciplina. Sus mangos opalinos están revestidos de oro labrado con antiguos símbolos de armonía y orden celestial. Pese a su ornamentada hechura, son armas extraordinariamente ligeras y equilibradas, que permiten a un guerrero diestro golpear con rapidez y precisión asombrosas. Alcanzar la paz interior es opcional; mantener una distancia prudente de quien los empuña, muy recomendable. (Efectos: +20 Velocidad, +20 Precisión)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:222
 msgid "Harmony"
-msgstr ""
+msgstr "Armonía"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:223
 msgid ""
 "Once carried by a forgotten master of the Ninja Clan, this remarkable blade was forged to strike without warning. Its dark surface absorbs nearly every trace of light, while its unnatural balance allows the wielder to attack with extraordinary speed. However, the enchantment gradually exhausts the body and encourages an increasingly solitary existence. Its victims rarely heard it coming, and its owners rarely slept peacefully. (Effects: +50 Speed, +30 Accuracy, swift strikes, -30 Endurance, -20 Personality)"
 msgstr ""
+"Esta extraordinaria hoja, que antaño portara un olvidado maestro del Clan Ninja, fue forjada para atacar sin aviso. Su oscura superficie absorbe casi toda luz, y su equilibrio sobrenatural permite a quien la empuña acometer con velocidad extraordinaria. Sin embargo, el encantamiento agota poco a poco el cuerpo y fomenta una existencia cada vez más solitaria. Sus víctimas rara vez la oían llegar, y sus dueños rara vez dormían en paz. (Efectos: +50 Velocidad, +30 Precisión, golpes veloces, -30 Resistencia, -20 Personalidad)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:224
 msgid ""
 "Darzog fashioned this sinister blade as an instrument for his experiments in forbidden magic. Strange crystals embedded within its metal amplify the destructive energies of darkness, while feeding upon the vitality of its bearer. Prolonged possession of the weapon is said to diminish both physical resilience and one's capacity for pleasant conversation. Considering its former master, neither effect should come as much of a surprise. (Effects: +12 Body damage, +35 spell points, Dark Magic x1.5, -30 Personality, -30 Body resistance)"
 msgstr ""
+"Darzog forjó esta siniestra hoja como instrumento para sus experimentos de magia prohibida. Extraños cristales incrustados en el metal amplifican las energías destructoras de la oscuridad y se alimentan de la vitalidad de quien la empuña. Se dice que poseerla durante largo tiempo merma tanto la resistencia física como la capacidad de mantener una conversación agradable. Considerando quién fue su antiguo dueño, ninguno de ambos efectos debería sorprendernos. (Efectos: +12 daño de Cuerpo, +35 puntos de hechizo, Magia Oscura x1,5, -30 Personalidad, -30 resistencia al Cuerpo)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:225
 msgid "Aether"
-msgstr ""
+msgstr "Éter"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:225
 msgid ""
 "Ellinger's Arcane Ring. One of Ellinger's many experiments in the manipulation of magical energy, this ring was fashioned during his studies of the mysterious Energy Disks. Its carefully arranged metallic bands channel magical energy through a brilliant violet crystal. The resulting enchantment strengthens the wearer's magical reserves and mastery of water. Unlike several of Ellinger's earlier creations, this one remains in the same dimension as its wearer. (Effects: +20 Intellect, +30 spell points, Water Magic x1.5, +5 Meditation)"
 msgstr ""
+"Anillo Arcano de Ellinger. Una de las muchas tentativas de Ellinger por manipular la energía mágica, este anillo fue creado durante sus estudios de los misteriosos Discos de Energía. Sus bandas metálicas, dispuestas con sumo cuidado, canalizan la energía mágica a través de un brillante cristal violeta. El encantamiento resultante acrecienta las reservas mágicas de quien lo lleva y su dominio del agua. A diferencia de varias creaciones anteriores de Ellinger, este anillo permanece en la misma dimensión que su portador. (Efectos: +20 Intelecto, +30 puntos de hechizo, Magia de Agua x1,5, +5 Meditación)"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:226
 msgid "Panacea"
-msgstr ""
+msgstr "Panacea"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:226
 msgid ""
 "Zelda's Herbalist Ring. Fashioned by Zelda, the renowned herbalist of Castleview, this ring embodies generations of knowledge concerning the medicinal properties of Xeen's flora. Its golden vines surround an emerald of remarkable purity, enchanted to enhance the restorative arts. Even the most inexperienced alchemist will find that ordinary herbs yield surprisingly effective remedies while wearing it. Unfortunately, the ring does nothing to improve the taste of the resulting potions. (Effects: +15 Personality, +10 Alchemy, Body Magic x1.5, immunity to poison)"
 msgstr ""
+"Anillo de Herborista de Zelda. Forjado por Zelda, la célebre herborista de Castleview, este anillo atesora generaciones de saber acerca de las propiedades medicinales de la flora de Xeen. Sus zarcillos dorados rodean una esmeralda de pureza extraordinaria, encantada para potenciar las artes curativas. Hasta el alquimista más inexperto descubrirá que las hierbas corrientes producen remedios sorprendentemente eficaces mientras lleve el anillo. Lástima que nada pueda hacer por mejorar el sabor de las pociones resultantes."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:227
 msgid "Marrow"
-msgstr ""
+msgstr "Tuétano"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:227
 msgid ""
 "Sandro's Necromantic Ring. Sandro wore this ring during his studies of the curious relationship between life and death. The bone from which it was carved seems to warm as the wearer's magical reserves are restored. The source of that energy is the vitality of the wearer, which the ring consumes without hesitation. Its former master had long since stopped considering this a disadvantage. (Effects: +40 Intellect, +50 spell points, Dark Magic x1.5, regenerates spell points, -30 Endurance, drains hit points)"
 msgstr ""
+"Anillo Nigromántico de Sandro. Sandro llevó este anillo durante sus estudios sobre la curiosa relación entre la vida y la muerte. El hueso del que fue tallado parece calentarse cuando se restauran las reservas mágicas de quien lo lleva. La fuente de tal energía es la propia vitalidad del portador, que el anillo consume sin vacilar. Su antiguo dueño hacía ya mucho que había dejado de considerar esto un inconveniente. (Efectos: +40 Intelecto, +50 puntos de hechizo, Magia Oscura x1,5, regenera puntos de hechizo, -30 Resistencia, drena puntos de vida)"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:228
@@ -2908,23 +2946,29 @@ msgid ""
 msgstr ""
 "Estas pesadas botas combinan malla de hierro, cuero reforzado y gruesas pieles de animales para proteger del páramo helado que rodea Winterkill. Sus suelas resistentes ofrecen un excelente agarre sobre la nieve y el hielo, aunque no ayudarán mucho a escapar de aquello que dejó esas enormes huellas."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:258
 msgid "Nightwatch Chainmail"
-msgstr ""
+msgstr "Armadura de Malla de la Vigilia Nocturna"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:258
 msgid ""
 "This battered silver chainmail once belonged to a band of crusaders who swore to rid Nightshadow of its vampire infestation. Though their crusade ended in failure, their silver-plated armor remains a grim reminder of their courage, and their unfortunate lack of wooden stakes."
 msgstr ""
+"Esta maltrecha cota de malla plateada perteneció antaño a una compañía de cruzados que juró librar a Nightshadow de su plaga de vampiros. Aunque su cruzada terminó en fracaso, su armadura revestida de plata permanece como sombrío recuerdo de su valor y de su lamentable falta de estacas de madera."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:259
 msgid "Nightwatch Hat"
-msgstr ""
+msgstr "Sombrero de la Vigilia Nocturna"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:259
 msgid ""
 "Worn by the vampire hunters of Nightshadow, this broad-brimmed hat was designed to conceal its wearer's identity during dangerous nighttime patrols. Unfortunately, the hunters soon discovered that vampires rarely had trouble identifying their enemies, especially those wearing matching uniforms."
 msgstr ""
+"Los cazadores de vampiros de Nightshadow vestían este sombrero de ala ancha, concebido para ocultar la identidad de quien lo llevaba durante las peligrosas rondas nocturnas. Por desgracia, pronto descubrieron que a los vampiros rara vez les costaba reconocer a sus enemigos, sobre todo cuando vestían uniformes a juego."
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:26 assets_dev/worlds/xeen/data_tables/readable_items.txt:16
@@ -2936,95 +2980,125 @@ msgstr "Escritura de Newcastle"
 msgid "The deed to the ruins of Newcastle."
 msgstr "La escritura de las ruinas de Newcastle."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:260
 msgid "Nightwatch Boots"
-msgstr ""
+msgstr "Botas de la Vigilia Nocturna"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:260
 msgid ""
 "These sturdy, silver-reinforced boots once carried the crusaders of Nightshadow through countless midnight hunts and desperate battles against the undead. Their worn soles and bloodstained bindings suggest that their owners did a great deal of running, not all of it toward the enemy."
 msgstr ""
+"Estas recias botas, reforzadas con plata, llevaron antaño a los cruzados de Nightshadow a incontables cacerías nocturnas y desesperadas batallas contra los no muertos. Sus suelas gastadas y correas manchadas de sangre sugieren que sus dueños corrieron mucho, aunque no siempre en dirección al enemigo."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:261
 msgid "Amberbark Leather Armor"
-msgstr ""
+msgstr "Armadura de Cuero de Corteza de Ámbar"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:261
 msgid ""
 "Crafted from the hides of forest beasts and reinforced with ancient amber, this armor was once worn by the wardens of the Aging Forest. Some pieces still contain insects trapped thousands of years ago. Remarkably, the insects are in better condition than most of the wardens."
 msgstr ""
+"Confeccionada con las pieles de las bestias del bosque y reforzada con ámbar antiguo, esta armadura fue vestida antaño por los guardianes del Bosque Anciano. Algunas piezas aún contienen insectos atrapados hace miles de años. Asombrosamente, los insectos se conservan mejor que la mayoría de aquellos guardianes."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:262
 msgid ""
 "Adorned with twisted branches and golden amber, this helmet was traditionally worn by the wardens who patrolled the ancient paths of the Aging Forest. Its imposing antlers were meant to frighten away intruders, though they proved considerably more effective at getting tangled in low-hanging branches."
 msgstr ""
+"Adornado con ramas retorcidas y ámbar dorado, este yelmo lo llevaban tradicionalmente los guardianes que patrullaban los antiguos senderos del Bosque Anciano. Sus imponentes astas pretendían ahuyentar a los intrusos, aunque resultaban mucho más eficaces enredándose en las ramas bajas."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:262
 msgid "Amberbark Helmet"
-msgstr ""
+msgstr "Yelmo de Corteza de Ámbar"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:263
 msgid "Amberbark Boots"
-msgstr ""
+msgstr "Botas de Corteza de Ámbar"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:263
 msgid ""
 "These sturdy leather boots are reinforced with ancient amber and entwined with vines gathered from the Aging Forest. The wardens believed the forest itself would guide their footsteps, although this did little to explain why so many of them were eventually found wandering in circles."
 msgstr ""
+"Estas recias botas de cuero están reforzadas con ámbar antiguo y entrelazadas con enredaderas recogidas en el Bosque Anciano. Los guardianes creían que el propio bosque guiaría sus pasos, aunque tal creencia no explica por qué tantos acababan caminando en círculos."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:264
 msgid "Darkstone Sentinel Chainmail"
-msgstr ""
+msgstr "Cota de Malla del Centinela de Piedra Oscura"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:264
 msgid ""
 "Forged from refined ebony and reinforced with dark crystalline plates, this formidable chainmail was once worn by the sentinels guarding Darkstone Tower. Its glowing runes were said to ward off intruders, although the guards eventually discovered that a locked door was considerably cheaper."
 msgstr ""
+"Forjada con ébano refinado y reforzada con placas de cristal oscuro, esta formidable cota de malla fue vestida antaño por los centinelas que custodiaban la Torre de Piedra Oscura. Se decía que sus runas luminosas ahuyentaban a los intrusos, aunque los guardias acabaron descubriendo que cerrar con llave una puerta resultaba bastante más barato."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:265
 msgid "Darkstone Sentinel Helmet"
-msgstr ""
+msgstr "Yelmo del Centinela de Piedra Oscura"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:265
 msgid ""
 "This imposing helmet once concealed the faces of the silent guardians stationed within Darkstone Tower. Its enchanted visor glows with an eerie violet light, making it particularly useful for intimidating trespassers and particularly useless for remaining unseen."
 msgstr ""
+"Este imponente yelmo ocultaba antaño los rostros de los silenciosos guardianes apostados en la Torre de Piedra Oscura. Su visera encantada resplandece con una luz violeta espectral, muy útil para intimidar a los intrusos y muy poco apropiada para pasar inadvertido."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:266
 msgid "Darkstone Sentinel Boots"
-msgstr ""
+msgstr "Botas del Centinela de Piedra Oscura"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:266
 msgid ""
 "Reinforced with ebony plates and engraved with ancient runes, these heavy boots were designed for the endless patrols of Darkstone Tower's guardians. Legend claims their enchantments allowed the sentinels to march tirelessly for days, though no one has explained why the tower needed quite so many stairs."
 msgstr ""
+"Reforzadas con placas de ébano y grabadas con antiguas runas, estas pesadas botas fueron concebidas para las interminables rondas de los guardianes de la Torre de Piedra Oscura. Cuenta la leyenda que sus encantamientos permitían a los centinelas marchar sin descanso durante días, aunque nadie ha explicado por qué la torre necesitaba tantas escaleras."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:267
 msgid ""
 "Forged from thick steel plates and reinforced with chainmail, this battle-worn armor was once issued to seasoned soldiers in the service of Castle Burlock. The numerous dents in its steel plates are a testament to its former owner's military experience, or perhaps his inability to use a shield."
 msgstr ""
+"Forjada con gruesas placas de acero y reforzada con cota de malla, esta armadura curtida en mil batallas se entregaba antaño a los soldados veteranos al servicio del Castillo Burlock. Las numerosas abolladuras de sus placas dan fe de la experiencia militar de su antiguo dueño, o quizá de su incapacidad para usar un escudo."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:267
 msgid "Veteran's Plate"
-msgstr ""
+msgstr "Coraza del Veterano"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:268
 msgid ""
 "This heavy steel helmet offers excellent protection against sword blows and flying arrows, making it a reliable choice among veteran soldiers. Its numerous breathing holes allow just enough air to keep its wearer conscious, though seeing where the enemy is remains something of a luxury."
 msgstr ""
+"Este pesado yelmo de acero brinda excelente protección contra tajos de espada y flechas voladoras, por lo que es una elección fiable entre los soldados veteranos. Sus numerosos orificios permiten que entre el aire justo para mantener consciente a quien lo lleva, aunque ver dónde se encuentra el enemigo sigue siendo un lujo."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:268
 msgid "Veteran's Helmet"
-msgstr ""
+msgstr "Yelmo del Veterano"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:269
 msgid ""
 "These sturdy steel-plated boots have endured years of military campaigns, muddy roads, and countless hours of marching. Veteran soldiers insist that they become more comfortable with age, though it remains unclear whether they are referring to the boots or their increasingly numb feet."
 msgstr ""
+"Estas recias botas revestidas de acero han soportado años de campañas militares, caminos embarrados e incontables horas de marcha. Los soldados veteranos aseguran que se vuelven más cómodas con la edad, aunque no queda claro si se refieren a las botas o a sus pies cada vez más insensibles."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:269
 msgid "Veteran's Boots"
-msgstr ""
+msgstr "Botas del Veterano"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:27
@@ -3036,95 +3110,125 @@ msgstr "Piedra de los Mil Terrores"
 msgid "The stone that opens the Tomb of a Thousand Terrors."
 msgstr "La piedra que abre la Tumba de los Mil Terrores."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:270
 msgid ""
 "Crafted by the master enchanters of the Tower of High Magic, this magnificent chainmail is reinforced with carefully faceted quartz plates that scatter light into a thousand colors. Its construction requires considerable knowledge of both magic and metallurgy, as well as a complete disregard for the cost of materials."
 msgstr ""
+"Creada por los maestros encantadores de la Torre de la Alta Magia, esta magnífica cota de malla está reforzada con placas de cuarzo talladas con esmero, que dispersan la luz en mil colores. Su fabricación exige vastos conocimientos de magia y metalurgia, además de una absoluta indiferencia por el coste de los materiales."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:270
 msgid "Prismatic Quartzmail"
-msgstr ""
+msgstr "Cota de Malla de Cuarzo Prismático"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:271
 msgid ""
 "Adorned with crimson and ivory plumes, this elaborate helmet combines enchanted quartz with intricate gilded metalwork. Its crystalline surfaces are said to represent the mastery of light and magic, although the magnificent feathers seem to serve no purpose beyond making its wearer look important."
 msgstr ""
+"Adornado con penachos carmesíes y marfil, este elaborado yelmo combina cuarzo encantado con intrincados trabajos de metal dorado. Se dice que sus superficies cristalinas representan el dominio de la luz y la magia, aunque las magníficas plumas parecen servir únicamente para dar importancia a quien lo lleva."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:271
 msgid "Prismatic Helmet"
-msgstr ""
+msgstr "Yelmo Prismático"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:272
 msgid "Prismatic Boots"
-msgstr ""
+msgstr "Botas Prismáticas"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:272
 msgid ""
 "These finely crafted boots are reinforced with polished prismatic quartz, shaped and hardened through the arcane arts practiced at the Tower of High Magic. They offer exceptional protection for their weight, though their dazzling appearance makes stepping unnoticed into a room an achievement worthy of a master illusionist."
 msgstr ""
+"Estas botas de exquisita factura están reforzadas con cuarzo prismático pulido, moldeado y endurecido mediante las artes arcanas que se practican en la Torre de la Alta Magia. Ofrecen una protección excepcional para su peso, aunque su deslumbrante aspecto convierte el entrar sin ser visto en una proeza digna de un maestro de la ilusión."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:273
 msgid "Leatherbound Gloves"
-msgstr ""
+msgstr "Guantes Reforzados de Cuero"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:273
 msgid ""
 "Made from thick brown leather and reinforced with additional padding around the knuckles, these humble gloves are commonly worn by travelers and novice adventurers. They offer modest protection against rough surfaces, splinters, and the occasional unfortunate handshake."
 msgstr ""
+"Confeccionados con grueso cuero marrón y reforzados con acolchado adicional en los nudillos, estos modestos guantes son comunes entre viajeros y aventureros noveles. Brindan cierta protección contra superficies ásperas, astillas y algún que otro apretón de manos desafortunado."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:274
 msgid "Bronze Gauntlets"
-msgstr ""
+msgstr "Guanteletes de Bronce"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:274
 msgid ""
 "Constructed from overlapping bronze plates and fitted with articulated fingers, these sturdy gauntlets provide dependable protection without greatly restricting movement. Their former owners probably found them more useful in battle than when attempting to pick up a single gold coin."
 msgstr ""
+"Compuestos por placas de bronce superpuestas y provistos de dedos articulados, estos recios guanteletes ofrecen protección fiable sin restringir demasiado el movimiento. Sus antiguos dueños seguramente los hallaban más útiles en combate que al intentar recoger una sola moneda de oro."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:275
 msgid "Coralweave Gauntlets"
-msgstr ""
+msgstr "Guanteletes de Coral Trenzado"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:275
 msgid ""
 "Fashioned from tough leather and reinforced with branching coral formations, these unusual gauntlets are decorated with braided cords and polished pearls. Their distinctive construction offers surprisingly good protection, although their tendency to catch on clothing makes getting dressed something of an adventure."
 msgstr ""
+"Confeccionados con cuero resistente y reforzados con formaciones de coral ramificado, estos insólitos guanteletes están adornados con cordones trenzados y perlas pulidas. Su singular hechura brinda una protección sorprendentemente buena, aunque su tendencia a engancharse en la ropa convierte el vestirse en toda una aventura."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:276
 msgid ""
 "Crafted from finely worked metal and adorned with glowing violet runes, these elaborate gauntlets reflect the skill of Xeen's accomplished enchanters. Scholars have devoted considerable effort to deciphering their inscriptions, while most warriors are content simply knowing which hand goes into which gauntlet."
 msgstr ""
+"Elaborados con metal finamente trabajado y adornados con runas violetas resplandecientes, estos guanteletes reflejan la destreza de los consumados encantadores de Xeen. Los eruditos han dedicado grandes esfuerzos a descifrar sus inscripciones, mientras que a la mayoría de los guerreros les basta con saber qué mano va en cada guantelete."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:276
 msgid "Runic Gauntlets"
-msgstr ""
+msgstr "Guanteletes Rúnicos"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:277
 msgid ""
 "Fashioned from dark volcanic glass, these formidable gauntlets feature glowing fissures and fiery gemstones that resemble embers from the depths of Mount Firestone. Despite their unsettling appearance, they remain remarkably comfortable to wear, though innkeepers tend to discourage their owners from handling wooden furniture."
 msgstr ""
+"Forjados en vidrio volcánico oscuro, estos formidables guanteletes presentan grietas luminosas y gemas ardientes que recuerdan a las brasas de las profundidades del Monte Firestone. Pese a su aspecto inquietante, son sorprendentemente cómodos, aunque los posaderos suelen desaconsejar a sus dueños que manipulen muebles de madera."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:277
 msgid "Obsidian Gauntlets"
-msgstr ""
+msgstr "Guanteletes de Obsidiana"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:278
 msgid ""
 "Made from sturdy wood and reinforced with a simple iron rim, this lightweight shield is a common possession among inexperienced adventurers and wandering merchants. It offers modest protection against common dangers, provided its owner remembers which arm to raise."
 msgstr ""
+"Fabricado con madera resistente y reforzado con un sencillo reborde de hierro, este escudo ligero es habitual entre aventureros inexpertos y mercaderes errantes. Ofrece una protección modesta contra los peligros corrientes, siempre que su dueño recuerde qué brazo debe alzar."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:278
 msgid "Traveler's Buckler"
-msgstr ""
+msgstr "Broquel del Viajero"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:279
 msgid ""
 "Crafted by the inhabitants of the desert surrounding the Great Sphinx, this compact shield combines hardened leather with metal reinforcements and sun-inspired decorations. Its lightweight construction makes it ideal for long journeys across the dunes, where carrying anything heavier than necessary is generally considered a form of madness."
 msgstr ""
+"Elaborado por los habitantes del desierto que rodea la Gran Esfinge, este escudo compacto combina cuero endurecido con refuerzos metálicos y adornos inspirados en el sol. Su ligereza lo hace ideal para largas travesías por las dunas, donde cargar más peso del necesario suele considerarse una forma de locura."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:279
 msgid "Sandstrider Shield"
-msgstr ""
+msgstr "Escudo del Caminante de las Arenas"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:28
@@ -3136,95 +3240,125 @@ msgstr "Piedra de acceso del Gólem"
 msgid "The stone that opens the Golem Dungeon."
 msgstr "La piedra que abre el Calabozo del Gólem."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:280
 msgid ""
 "Carved from the resilient wood of the Fairy Forest, this elegant shield is decorated with intricate woodland patterns and delicate natural ornaments. The fairies are said to bless those who carry such shields, although their idea of a blessing occasionally differs from that of the recipient."
 msgstr ""
+"Tallado en la resistente madera del Bosque de las Hadas, este elegante escudo está decorado con intrincados motivos del bosque y delicados ornamentos naturales. Se dice que las hadas bendicen a quienes portan tales escudos, aunque su idea de una bendición no siempre coincide con la de quien la recibe."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:280
 msgid "Fairywood Guard"
-msgstr ""
+msgstr "Guardia de Madera Feérica"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:281
 msgid ""
 "Designed for hunters and warriors who venture into the cloud realms above Xeen, this lightweight buckler offers excellent protection without restricting movement. Its compact design is particularly useful when fighting flying creatures, though it offers little consolation to those who forget to cast Levitate."
 msgstr ""
+"Concebido para cazadores y guerreros que se aventuran en los reinos nubosos sobre Xeen, este ligero broquel ofrece excelente protección sin entorpecer el movimiento. Su diseño compacto resulta especialmente útil al luchar contra criaturas voladoras, aunque poco consuela a quienes olvidan lanzar Levitación."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:281
 msgid "Skyhunter Buckler"
-msgstr ""
+msgstr "Broquel del Cazador Celeste"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:282
 msgid "Obsidian Disc"
-msgstr ""
+msgstr "Disco de Obsidiana"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:282
 msgid ""
 "Shaped from polished volcanic glass and reinforced with a sturdy metal framework, this dark circular shield is prized for its remarkable hardness and distinctive appearance. Its reflective surface is particularly popular among vain warriors, who can admire themselves while waiting for their enemies to strike."
 msgstr ""
+"Moldeado en vidrio volcánico pulido y reforzado con una sólida estructura metálica, este escudo circular oscuro es apreciado por su extraordinaria dureza y su aspecto singular. Su superficie reflectante goza de especial favor entre los guerreros vanidosos, que pueden admirarse mientras aguardan a que sus enemigos ataquen."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:283
 msgid ""
 "Constructed from sturdy wooden planks and reinforced with a broad iron rim and central boss, this shield is standard equipment among town guards throughout Xeen. Its simple design has remained largely unchanged over the years, much like the wages of those who carry it."
 msgstr ""
+"Compuesto por sólidas tablas de madera y reforzado con un amplio reborde de hierro y un tachón central, este escudo es equipo reglamentario de los guardias de las ciudades de Xeen. Su sencillo diseño apenas ha cambiado con los años, al igual que el sueldo de quienes lo portan."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:283
 msgid "Watchman's Shield"
-msgstr ""
+msgstr "Escudo del Vigilante"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:284
 msgid ""
 "Decorated with flowing blue waters and golden reeds, this finely crafted wooden shield is traditionally carried by the guards of Rivercity. Its protective metal framework makes it a reliable companion in battle, while its wooden construction has occasionally proven useful when a guard finds himself unexpectedly in the river."
 msgstr ""
+"Decorado con aguas azules ondulantes y juncos dorados, este escudo de madera finamente trabajado lo llevan tradicionalmente los guardias de Rivercity. Su armazón metálico lo convierte en un compañero fiable en batalla, mientras que su hechura de madera ha resultado útil alguna vez cuando un guardia acaba inesperadamente en el río."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:284
 msgid "River Ward Shield"
-msgstr ""
+msgstr "Escudo del Guardián del Río"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:285
 msgid "Dwarven Bastion"
-msgstr ""
+msgstr "Bastión Enano"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:285
 msgid ""
 "Fashioned from thick metal plates and reinforced with an elaborate bronze framework, this massive shield bears the traditional dwarven symbols of mountains, hammers, and an anvil. Dwarven smiths insist that a shield should be as immovable as a mountain, a philosophy that becomes painfully apparent when attempting to carry one."
 msgstr ""
+"Forjado con gruesas placas metálicas y reforzado con una elaborada estructura de bronce, este enorme escudo luce los símbolos tradicionales de los enanos: montañas, martillos y un yunque. Los herreros enanos sostienen que un escudo debe ser tan inamovible como una montaña, filosofía que se comprende dolorosamente al intentar cargar con uno."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:286
 msgid ""
 "Bearing a magnificent golden sun upon a field of crimson and blue, this imposing tower shield was commissioned for the royal guards of Queen Kalindra. Its elaborate decorations reflect the dignity of the royal court, while its considerable size allows less courageous soldiers to preserve their dignity by hiding behind it."
 msgstr ""
+"Este imponente escudo de torre, con un magnífico sol dorado sobre campo carmesí y azul, fue encargado para la guardia real de la reina Kalindra. Sus elaborados adornos reflejan la dignidad de la corte, mientras que su considerable tamaño permite a los soldados menos valerosos conservarla ocultándose tras él."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:286
 msgid "Kalindran Tower Shield"
-msgstr ""
+msgstr "Escudo de Torre de Kalindra"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:287
 msgid ""
 "Crafted from dark metal and overlapping crimson dragon scales, this extraordinary shield is adorned with the fearsome likeness of a dragon whose eyes glow like burning embers. Collecting the materials required to construct such a shield is considered considerably more dangerous than most of the battles in which it will subsequently be used."
 msgstr ""
+"Forjado en metal oscuro y escamas de dragón carmesí superpuestas, este extraordinario escudo está adornado con la temible efigie de un dragón cuyos ojos brillan como brasas. Reunir los materiales necesarios para fabricarlo se considera bastante más peligroso que la mayoría de las batallas en las que después será empleado."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:287
 msgid "Dragonguard Aegis"
-msgstr ""
+msgstr "Égida del Guardadragones"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:288
 msgid ""
 "Made from coarse brown cloth and fastened with a simple metal clasp, this weathered cape is a common possession among wandering adventurers. Its crude patches suggest that its previous owner was either particularly fond of it or unable to afford a replacement."
 msgstr ""
+"Confeccionada con áspera tela marrón y sujeta mediante un sencillo broche metálico, esta gastada capa es común entre los aventureros errantes. Sus toscos remiendos sugieren que su antiguo dueño le tenía especial cariño o que no podía permitirse otra."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:288
 msgid "Wayfarer's Cape"
-msgstr ""
+msgstr "Capa del Caminante"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:289
 msgid ""
 "Decorated with traditional desert patterns and fastened with a bronze sun-shaped clasp, this lightweight wrap is commonly worn by travelers crossing the Desert of the Sphinx. Its loose folds provide welcome shelter from the scorching sun, though they seem remarkably efficient at collecting sand."
 msgstr ""
+"Adornado con motivos tradicionales del desierto y sujeto por un broche de bronce en forma de sol, este ligero manto lo visten habitualmente los viajeros que cruzan el Desierto de la Esfinge. Sus pliegues holgados ofrecen grato refugio contra el sol abrasador, aunque parecen tener una habilidad extraordinaria para recoger arena."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:289
 msgid "Sandstrider's Wrap"
-msgstr ""
+msgstr "Manto del Caminante de las Arenas"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:29
@@ -3236,95 +3370,125 @@ msgstr "Llave encantada"
 msgid "The key to the Tower of High Magic."
 msgstr "La llave de la Torre de Alta Magia."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:290
 msgid "Ferryman's Cape"
-msgstr ""
+msgstr "Capa del Barquero"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:290
 msgid ""
 "This deep green cape is made from water-resistant fabric and decorated with wave patterns and a bronze clasp depicting a small ferry. Popular among the riverfolk of Rivercity, it keeps its wearer reasonably dry, provided they remain on the correct side of the boat."
 msgstr ""
+"Esta capa verde oscura está confeccionada con tela impermeable y decorada con motivos de olas y un broche de bronce que representa una pequeña barca. Muy apreciada entre los habitantes ribereños de Rivercity, mantiene razonablemente seco a quien la viste, siempre que permanezca en el lado correcto de la embarcación."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:291
 msgid "Fairywood Veil"
-msgstr ""
+msgstr "Velo de Madera Feérica"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:291
 msgid ""
 "Woven from fine violet fabric and adorned with delicate floral embroidery and shimmering crystals, this elegant cloak reflects the enchanting beauty of the Fairy Forest. Some believe its intricate patterns were inspired by the fairies themselves, though no fairy has ever offered a particularly consistent account of its creation."
 msgstr ""
+"Tejida con fina tela violeta y adornada con delicados bordados florales y cristales relucientes, esta elegante capa refleja la belleza encantadora del Bosque de las Hadas. Algunos creen que sus intrincados dibujos se inspiraron en las propias hadas, aunque ninguna ha ofrecido jamás una explicación particularmente coherente sobre su origen."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:292
 msgid ""
 "Crafted from thick blue fabric and embellished with silver embroidery depicting a leaping stag, this magnificent mantle is a fine example of Winterkill's textile craftsmanship. Its distinctive sapphire-blue clasp and elegant decorations make it equally suitable for a winter expedition or an evening spent explaining why one would rather remain at the tavern."
 msgstr ""
+"Confeccionado con gruesa tela azul y adornado con bordados de plata que representan un ciervo en pleno salto, este magnífico manto es una muestra soberbia de la artesanía textil de Winterkill. Su distintivo broche azul zafiro y sus elegantes adornos lo hacen apropiado tanto para una expedición invernal como para una velada dedicada a explicar por qué uno prefiere quedarse en la taberna."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:292
 msgid "Frostbound Mantle"
-msgstr ""
+msgstr "Manto Escarchado"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:293
 msgid "Ashen Mantle"
-msgstr ""
+msgstr "Manto Cenizal"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:293
 msgid ""
 "This charcoal-colored mantle features intricate bronze embroidery and a clasp set with a fiery orange gemstone. Its scorched edges bear witness to the dangers of the Red River Basin, although the fact that the cloak survived does not necessarily mean its previous owner did."
 msgstr ""
+"Este manto de color carbón luce intrincados bordados de bronce y un broche engastado con una gema anaranjada y ardiente. Sus bordes chamuscados dan testimonio de los peligros de la Cuenca del Río Rojo, aunque que la capa haya sobrevivido no significa necesariamente que su antiguo dueño corriera la misma suerte."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:294
 msgid ""
 "Fashioned from sturdy leather and fitted with a simple iron buckle, this belt is a common accessory among travelers throughout Xeen. It performs its intended function admirably, a quality not always found in more expensive adventuring equipment."
 msgstr ""
+"Confeccionado con cuero resistente y provisto de una sencilla hebilla de hierro, este cinturón es un complemento habitual entre los viajeros de Xeen. Cumple admirablemente con su cometido, cualidad que no siempre se encuentra en el equipo de aventurero más costoso."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:294
 msgid "Wanderer's Belt"
-msgstr ""
+msgstr "Cinturón del Errante"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:295
 msgid ""
 "Decorated with engraved star motifs and equipped with a small leather pouch, this belt is favored by scouts and wilderness explorers. The pouch is particularly useful for carrying maps, spare coins, and directions that its owner will inevitably ignore."
 msgstr ""
+"Adornado con estrellas grabadas y provisto de una pequeña bolsa de cuero, este cinturón es el preferido de exploradores y batidores. La bolsa resulta muy útil para guardar mapas, monedas sueltas e indicaciones que su dueño acabará por desoír."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:295
 msgid "Scout's Belt"
-msgstr ""
+msgstr "Cinturón del Explorador"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:296
 msgid "Ironbound Girdle"
-msgstr ""
+msgstr "Faja Reforzada de Hierro"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:296
 msgid ""
 "Reinforced with riveted iron plates and adorned with a stern, bearded face upon its buckle, this heavy belt reflects the practical craftsmanship of dwarven smiths. Its imposing decoration is said to intimidate enemies, although it appears to spend most of its time staring disapprovingly at the ground."
 msgstr ""
+"Reforzado con placas de hierro remachadas y adornado con un severo rostro barbudo en la hebilla, este pesado cinturón refleja la práctica artesanía de los herreros enanos. Se dice que su imponente adorno intimida a los enemigos, aunque parece pasar la mayor parte del tiempo mirando al suelo con desaprobación."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:297
 msgid "Runekeeper's Sash"
-msgstr ""
+msgstr "Faja del Guardarrunas"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:297
 msgid ""
 "Woven from fine purple fabric and adorned with intricate silverwork, polished gemstones, and arcane inscriptions, this elaborate sash is favored by scholars of magic. The precise meaning of its runes remains a subject of debate, particularly among sorcerers unwilling to admit that they cannot read them."
 msgstr ""
+"Tejida con fina tela púrpura y adornada con intrincados trabajos de plata, gemas pulidas e inscripciones arcanas, esta elaborada faja es apreciada por los estudiosos de la magia. El significado exacto de sus runas sigue siendo motivo de debate, sobre todo entre los hechiceros poco dispuestos a admitir que no saben leerlas."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:298
 msgid ""
 "A plain metal band of little craftsmanship, commonly worn by ordinary citizens throughout Xeen. It may not impress a nobleman, but at least no thief would consider it worth stealing."
 msgstr ""
+"Una sencilla banda de metal, de escasa factura, que suelen llevar los ciudadanos comunes de Xeen. Quizá no impresione a ningún noble, pero al menos ningún ladrón la consideraría digna de ser robada."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:298
 msgid "Vertigo Copper Band"
-msgstr ""
+msgstr "Anillo de Cobre de Vertigo"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:299
 msgid ""
 "Decorated with intricate engravings, this finely crafted ring is a considerable improvement over ordinary jewelry. Its elaborate design suggests that its former owner had either excellent taste or too much gold."
 msgstr ""
+"Adornado con intrincados grabados, este anillo de fina factura supone una notable mejora respecto de las joyas corrientes. Su elaborado diseño sugiere que su antiguo dueño poseía un gusto exquisito o demasiado oro."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:299
 msgid "Rivercity Pearl Ring"
-msgstr ""
+msgstr "Anillo de Perlas de Rivercity"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:3
@@ -3347,95 +3511,125 @@ msgstr "El permiso de Artemus para excavar bajo Newcastle."
 msgid "Excavation Permit"
 msgstr "Permiso de excavación"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:300
 msgid "Sandcaster Jeweled Ring"
-msgstr ""
+msgstr "Anillo Enjoyado de Sandcaster"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:300
 msgid ""
 "Set with carefully polished gemstones, this valuable ring demonstrates the remarkable skill of Xeen's jewelers. Experienced adventurers know that even the smallest piece of jewelry can be worth more than an entire suit of armor."
 msgstr ""
+"Engastado con gemas cuidadosamente pulidas, este valioso anillo demuestra la extraordinaria destreza de los joyeros de Xeen. Los aventureros experimentados saben que hasta la pieza de joyería más pequeña puede valer más que una armadura completa."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:301
 msgid ""
 "Fashioned from precious metals and adorned with gemstones of exceptional quality, this magnificent ring would not look out of place upon the finger of a king. Fortunately, royal ancestry is not a requirement for wearing it."
 msgstr ""
+"Forjado con metales preciosos y adornado con gemas de calidad excepcional, este magnífico anillo no desentonaría en el dedo de un rey. Por fortuna, no hace falta tener sangre real para llevarlo."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:301
 msgid "Kalindran Royal Signet"
-msgstr ""
+msgstr "Anillo de Sello Real de Kalindra"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:302
 msgid "Shangri-La Charm"
-msgstr ""
+msgstr "Amuleto de Shangri-La"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:302
 msgid ""
 "This modest charm is traditionally carried by pilgrims and seekers of wisdom visiting Shangri-La. It is said to remind its wearer that true enlightenment cannot be purchased, although the merchants of Shangri-La seem to have found a way to sell reminders of it."
 msgstr ""
+"Los peregrinos y buscadores de sabiduría que visitan Shangri-La suelen llevar este modesto amuleto. Se dice que recuerda a su portador que la verdadera iluminación no puede comprarse, aunque los mercaderes de Shangri-La parecen haber encontrado la manera de vender recordatorios de ella."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:303
 msgid ""
 "Carved from the enchanted wood of the Fairy Forest and decorated with delicate natural ornaments, this pendant is a fine example of woodland craftsmanship. According to local folklore, wearing one earns the favor of the fairies, which is not necessarily the same thing as being left alone by them."
 msgstr ""
+"Este colgante, tallado en la madera encantada del Bosque de las Hadas y decorado con delicados ornamentos naturales, es una muestra excelente de la artesanía del bosque. Según la tradición local, llevar uno atrae el favor de las hadas, lo cual no equivale necesariamente a que estas os dejen en paz."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:303
 msgid "Fairywood Pendant"
-msgstr ""
+msgstr "Colgante de Madera Feérica"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:304
 msgid ""
 "Fashioned from polished black onyx and engraved with ancient funerary symbols, this mysterious amulet originates from the gloomy city of Necropolis. Such ornaments were traditionally buried with the dead, although in Necropolis their owners have an unfortunate habit of returning to reclaim them."
 msgstr ""
+"Confeccionado en ónice negro pulido y grabado con antiguos símbolos funerarios, este misterioso amuleto procede de la lúgubre ciudad de Necropolis. Tales adornos se enterraban tradicionalmente con los difuntos, aunque en Necropolis sus dueños tienen la desafortunada costumbre de regresar para reclamarlos."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:304
 msgid "Necropolis Onyx Amulet"
-msgstr ""
+msgstr "Amuleto de Ónice de Necropolis"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:305
 msgid ""
 "Adorned with an elaborate golden sun motif, this magnificent medallion bears symbols associated with the Great Pyramid of Darkside. Scholars believe such medallions once held great ceremonial significance, while treasure hunters generally prefer to measure their significance in gold pieces."
 msgstr ""
+"Adornado con un elaborado motivo de sol dorado, este magnífico medallón luce símbolos asociados a la Gran Pirámide del Lado Oscuro. Los eruditos creen que antaño tales medallones tuvieron gran importancia ceremonial, mientras que los buscadores de tesoros prefieren medir su importancia en piezas de oro."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:305
 msgid "Pyramid Sun Medallion"
-msgstr ""
+msgstr "Medallón Solar de la Pirámide"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:306
 msgid ""
 "A short, curved blade commonly used by the martial artists of Xeen. Its modest size makes it an excellent companion for travelers who prefer discretion over intimidation."
 msgstr ""
+"Hoja corta y curva que suelen emplear los artistas marciales de Xeen. Su tamaño modesto la convierte en excelente compañera para los viajeros que prefieren la discreción a la intimidación."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:306
 msgid "Wakazashi"
-msgstr ""
+msgstr "Wakizashi"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:307
 msgid ""
 "Carefully tempered and sharpened by skilled weaponsmiths, this wakazashi is considerably more reliable than its common counterpart. Its edge is particularly unforgiving of careless handling."
 msgstr ""
+"Templado y afilado con esmero por hábiles armeros, este wakizashi es mucho más fiable que su homólogo corriente. Su filo no perdona en absoluto a quien lo maneja con descuido."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:307
 msgid "Honed Wakazashi"
-msgstr ""
+msgstr "Wakizashi Afilado"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:308
 msgid ""
 "Favored by the seasoned warriors of Xeen's Ninja Clan, this blade combines excellent balance with exceptional durability. Its craftsmanship reflects the experience of those who have survived more battles than they care to remember."
 msgstr ""
+"Preferida por los guerreros veteranos del Clan Ninja de Xeen, esta hoja combina un equilibrio excelente con una durabilidad excepcional. Su hechura refleja la experiencia de quienes han sobrevivido a más batallas de las que desean recordar."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:308
 msgid "Veteran Wakazashi"
-msgstr ""
+msgstr "Wakizashi del Veterano"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:309
 msgid ""
 "Crafted according to the ancient traditions preserved at Kai Wu's monastery, this exquisite wakazashi represents the pinnacle of conventional swordsmithing. A true master requires neither enchantments nor elaborate tricks to appreciate its remarkable quality."
 msgstr ""
+"Forjado según las antiguas tradiciones preservadas en el monasterio de Kai Wu, este exquisito wakizashi representa la cumbre de la armería convencional. Un verdadero maestro no precisa encantamientos ni artificios para apreciar su extraordinaria calidad."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:309
 msgid "Master Wakazashi"
-msgstr ""
+msgstr "Wakizashi del Maestro"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:31
@@ -3447,41 +3641,53 @@ msgstr "Silbato de hueso de Orothin"
 msgid "The hermit Orothin's whistle, lost in Pitchfork Creek."
 msgstr "El silbato del ermitaño Orothin, perdido en el arroyo Pitchfork."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid "Nunchakas"
-msgstr ""
+msgstr "Nunchakus"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid ""
 "Two wooden sticks connected by a short length of rope. In the hands of an inexperienced adventurer, they are nearly as dangerous to their owner as to the enemy."
 msgstr ""
+"Dos varas de madera unidas por un corto tramo de cuerda. En manos de un aventurero inexperto, resultan casi tan peligrosas para quien las empuña como para el enemigo."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
 msgid "Reinforced Nunchakas"
-msgstr ""
+msgstr "Nunchakus Reforzados"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
 msgid ""
 "Reinforced with iron bands and connected by a sturdy chain, these weapons are popular among students of the martial arts."
 msgstr ""
+"Reforzadas con bandas de hierro y unidas por una resistente cadena, estas armas son muy apreciadas entre los discípulos de las artes marciales."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
 msgid ""
 "Designed for actual combat rather than training, these heavy weapons bear the craftsmanship of Xeen's eastern fighting traditions."
 msgstr ""
+"Concebidas para el combate verdadero y no para el entrenamiento, estas pesadas armas muestran la maestría artesanal de las tradiciones guerreras orientales de Xeen."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
 msgid "War Nunchakas"
-msgstr ""
+msgstr "Nunchakus de Guerra"
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:313
 msgid ""
 "Crafted in the tradition of the martial artists of Kai Wu's monastery, these exquisitely balanced weapons are usually entrusted only to experienced fighters."
 msgstr ""
+"Elaboradas según la tradición de los artistas marciales del monasterio de Kai Wu, estas armas de equilibrio exquisito suelen confiarse únicamente a luchadores experimentados."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:313
 msgid "Master Nunchakas"
-msgstr ""
+msgstr "Nunchakus del Maestro"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:32
@@ -13623,7 +13829,7 @@ msgstr ""
 msgid "You don't have enough Megacredits."
 msgstr "No tenéis suficientes megacréditos."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1140 assets_dev/worlds/xeen/events/common/xeen_quests.lua:10140
 msgid ""
 "Sandro: Thank you for returning my heart. I am free of this life. You are welcome to the treasures in this room, and to my ring, and to this key. It opens the way to my old home on the other side of the world, a place now called the Dungeon of Death. Goodbye, brave mortals, and good luck. Remember: Alamar CAN be defeated."
@@ -13978,7 +14184,7 @@ msgstr "Desagüe"
 msgid "You find a piece of a note that reads: BL"
 msgstr "Encuentras un trozo de una nota que dice: BL"
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:112 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1055
 msgid ""
 "Something fell out of the sky last month and made a crater by the river. In the middle was this orb. It glows, it hums, and it looks at me. I don't want it. Take it to Madame Oorla; she reads things like that. And take this ring for your trouble. I made it for myself, but you look like people who get poisoned."
@@ -15207,7 +15413,7 @@ msgid ""
 msgstr ""
 "No se excava sin permiso. Yo no pongo las reglas. Las pone Artemus, y le encantan."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:167 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1271
 msgid ""
 "The dungeon? Caved in when the bolt took the castle, and digging under a royal castle takes an Excavation Permit. Artemus signs those, and he won't sign anything while Crodo is missing. Hold on to your Megacredits: it's five more when the day comes."
@@ -15316,7 +15522,7 @@ msgstr "Volar a Colmillo Negro"
 msgid "Hold on to something that isn't the griffin."
 msgstr "Agárrate a algo que no sea el grifo."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:211 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1385
 msgid ""
 "Congratulations! We've done it! The castle is free! I can't thank you enough. You must now find the key to the pyramid in the castle and return the orb to the Pharaoh. I must attend to certain magical duties from now till the completion of the prophecy. Take this ring: one of my experiments with the disks' energy. Unlike some of the others, it stays in this dimension. Go with my blessing."
@@ -15442,7 +15648,7 @@ msgid ""
 msgstr ""
 "Olimpo. Depósito de almas. Una caja. No abras las puertas de las demás: los dioses son muy quisquillosos con sus pertenencias."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:275 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1504
 msgid ""
 "Corak is awake. Then the prophecy is not a poem after all. You are the Chosen Ones: I say so, and the gods of Olympus will let you in on my word. Here is my pass. Lucio's boats sail from the jetties at Castleview and Sandcaster, and from Lakeside's dock. In Olympus is the only Soul Box left on Xeen. Corak needs it. And wear my medallion: it was made when the two halves of this world were one."
@@ -15715,10 +15921,12 @@ msgid ""
 msgstr ""
 "Soy el Druida del Invierno. Tráiganme la última Hoja Caída del Otoño; de lo contrario, el invierno tendrá que esperar, y todo lo que viene después también."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:509 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1728
 msgid ""
 "The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you. Take this belt as well: it holds all four seasons, and it will not ask for them back."
 msgstr ""
+"El último copo del invierno. He aquí la Última Gota de Lluvia de la Primavera y vuestra recompensa. Así como renuevo el año, también os renovaré a vosotros. Tomad también este cinturón: guarda las cuatro estaciones y no os las reclamará jamás."
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:510 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1738
@@ -15813,7 +16021,7 @@ msgid "It is always exhilarating to see adventurers such as yourselves."
 msgstr ""
 "Siempre es emocionante recibir la visita de aventureros como vosotros."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:525 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1833
 msgid ""
 "You have destroyed the Ninja Clan that drove me from my sacred home. I am eternally grateful. As payment for your services, please let me fill your packs with food. And those of you who walk the monk's road: you have walked it far enough to be called Initiates. And take my old gauntlets. My hands are too old for them now; yours are not."
@@ -16214,7 +16422,7 @@ msgstr "Cíclopes"
 msgid "Friends, you are always welcome here."
 msgstr "Amigos, siempre serán bienvenidos aquí."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:656 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2249
 msgid ""
 "You have returned my Wand of Faery Magic! Now peace can be restored to the forest. Please accept this gold as a reward, and this cloak the faeries wove for me. And any of you with elven blood in the dark: kneel. The wand remembers its own."
@@ -18177,10 +18385,12 @@ msgid "My father's killers. Sit, if you like. Nobody here will try it twice."
 msgstr ""
 "Los asesinos de mi padre. Si quieren, siéntense. Nadie aquí intentará hacerlo dos veces."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1316 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4016
 msgid ""
 "My father kept a blade he never let anyone see: Whisper. A forgotten master of the clan forged it to strike before it is heard. It made him quick, and it made him sleep badly. Take it. I would rather sleep."
 msgstr ""
+"Mi padre guardaba una hoja que jamás permitía ver a nadie: Susurro. Un maestro olvidado del clan la forjó para golpear antes de ser oída. A él le otorgó rapidez, pero también le arrebató el sueño. Tomadla. Yo prefiero dormir."
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1317 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4025
@@ -21276,7 +21486,7 @@ msgid ""
 msgstr ""
 "Crodo el Capataz, delgado y canoso, se levanta de su taburete. «Os agradezco que me hayáis rescatado de las garras de Darzog. No sabía que alguien más hubiese recibido mi mensaje. Escuchadme. El hombre que está junto al Rey no es el príncipe Roland. Lo golpeé con Cuchillas Danzantes y descubrí lo que es en realidad: Lord Xeen, un general no muerto que sirve a un amo aún más poderoso. Su guarida se encuentra justo encima de nosotros, entre las nubes. Para derrotarlo necesitaréis la espada en la que trabajaban los aventureros en la mazmorra de Newcastle. Pedid permiso a Artemus para desenterrarla. La palabra de la cámara acorazada es «laboratorio». Daos prisa. Xeen planea convocar un ejército desde el Lado Oscuro para conquistar nuestro mundo». La protección de Darzog aún lo retiene, pero se desvanece. Solo le queda fuerza para un pequeño hechizo, y la emplea para regresar a casa. Os toca la mano, pronuncia una palabra y desaparece."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:158 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6017
 msgid ""
 "Baron Darzog falls, and his crystal-studded blade, Malice, clatters to the stones. In the Well, a black grille rises from his disc's landing. His ward on your spells stays: it is in the stones."
@@ -24595,10 +24805,12 @@ msgstr "Jugo de troll. Es venenoso, pero la experiencia os fortalece."
 msgid "You have had enough Troll Juice for one lifetime."
 msgstr "Ya habéis bebido suficiente Jugo de troll para toda una vida."
 
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:984 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9396
 msgid ""
 "Morgana is dead. Her robes keep glowing for a while, out of habit. Her cloak, Hexweave, still glows when you take it."
 msgstr ""
+"Morgana ha muerto. Sus túnicas siguen brillando durante un rato, por pura costumbre. Su capa, Hexatejido, aún resplandece cuando os la lleváis."
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:67 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:87 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1001
@@ -24985,7 +25197,7 @@ msgstr ""
 msgid "Loose wires where the disks were."
 msgstr "Solo quedan cables sueltos donde estaban los discos."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:73 assets_dev/worlds/xeen/events/common/xeen_quests.lua:976
 msgid ""
 "Walls and a keep. Most lords would stop there. The old dungeon is still caved in, and digging under a royal castle takes an Excavation Permit from Artemus. Emerson won't lift a shovel without one."
@@ -25118,7 +25330,7 @@ msgid ""
 msgstr ""
 "Arrancáis los barrotes del mortero viejo. Jasper se escabulle por la abertura, os da las gracias con voz apagada y corre hacia la casa de su hermano."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:76 assets_dev/worlds/xeen/events/common/xeen_quests.lua:990
 #| msgid ""
 #| "King's Megacredits. The King mints them for his engineers, and somehow they all end up in evil places: the Temple of Yak, the Tomb of a Thousand Terrors and the Golem Dungeon. Fetch them; I build. Walls, keep and dungeon, five each."
@@ -25781,7 +25993,7 @@ msgstr "El letrero de Joe"
 msgid "Justine's lean-to"
 msgstr "El refugio de Justine"
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:646 assets_dev/worlds/xeen/events/maps/xeen_d1.lua:683 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:356
 #: assets_dev/worlds/xeen/events/maps/xeen_d5.lua:71 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:292 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:342
 #: assets_dev/worlds/xeen/events/maps/xeen_dd04.lua:200 assets_dev/worlds/xeen/events/maps/xeen_dd05.lua:481 assets_dev/worlds/xeen/events/maps/xeen_dd09.lua:619
@@ -25803,7 +26015,7 @@ msgstr "El refugio de Justine"
 msgid "Food by the fire (+{food}), and a ring in the ashes."
 msgstr "Comida junto al fuego (+{food}) y un anillo entre las cenizas."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/events/maps/xeen_d1.lua:646 assets_dev/worlds/xeen/events/maps/xeen_d1.lua:683 assets_dev/worlds/xeen/events/maps/xeen_d4.lua:356
 #: assets_dev/worlds/xeen/events/maps/xeen_d5.lua:71 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:292 assets_dev/worlds/xeen/events/maps/xeen_d6.lua:342
 #: assets_dev/worlds/xeen/events/maps/xeen_dd04.lua:200 assets_dev/worlds/xeen/events/maps/xeen_dd05.lua:481 assets_dev/worlds/xeen/events/maps/xeen_dd09.lua:619
@@ -41949,7 +42161,7 @@ msgstr ""
 msgid "You have drunk the Cold Brew already. It does nothing more for you."
 msgstr "Ya habéis bebido el Brebaje frío. No os hará ningún efecto adicional."
 
-# machine translation (Claude), review
+# imported from xeen.po
 #: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:378 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:392
 msgid ""
 "The bolt shoots back and the brass gate rises. The way out of the lift core is open."

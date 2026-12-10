@@ -712,6 +712,16 @@ Done (2026-11-07 and 08):
   everywhere, `well_known` and the 6d08 answer "an arrow" (一支箭) filled. Its tool rewrote only the first line of the
   three jokes' two-line translations (skeleton, sorceress, rock-eater), leaving the old lines after the new ones; those
   six lines were removed. The charset gained 蚋诙.
+- PR #126 (2026-12-10, Wyvern99t, es; only its last commit `91828afa2b`: the rest of its branch is PR #49 again, the
+  MM9 voices and cutscenes under the retail's uppercase paths that we hold lowercase since). Hesper in Spanish
+  (`hesper.po`, 822 texts) and 153 more Xeen texts (`xeen.po`), each with `import po` without `--replace`; the three
+  Xeen texts it kept are the decimals that keep the point. Hesper's own "Cabinet" (Armario) and "Hide flap" (Trampilla
+  de pellejo) are set in `hesper.po` alone, so MM6, MM7 and Xeen keep Gabinete and Solapa de piel. Its "Open
+  Directives" had come over in Chinese; it is "Directrices pendientes" (Claude). The Spanish voices of the four
+  lizardfolk portraits (323 of their 336 lines; `_5028`, `_5029`, `_5043` and `vlzm2_5042` stay English)
+  were flat in `engine/audio/`, where `sounds.txt`'s `voices/lizardfolk/` names never find them: they are in
+  `es/engine/audio/voices/lizardfolk/`, as IMA ADPCM like the other voices (26 MB of PCM became 7 MB). Credit in
+  `languages/es/language.yml`.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the
