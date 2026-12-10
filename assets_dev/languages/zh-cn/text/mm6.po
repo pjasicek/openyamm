@@ -2302,7 +2302,7 @@ msgstr ""
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/oute3_1.lua:3
 msgid "New Sorpigal guard hostility fixup"
-msgstr "新索匹格 guard hostility fixup"
+msgstr "新索匹格卫兵敌对状态修正"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43

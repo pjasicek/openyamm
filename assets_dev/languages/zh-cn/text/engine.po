@@ -2864,7 +2864,7 @@ msgstr "领取奖励"
 
 #: assets_dev/engine/data_tables/english/Global.txt:662
 msgid "x: %d  y: %d"
-msgstr ""
+msgstr "x：%d  y：%d"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/Global.txt:665
@@ -4471,7 +4471,7 @@ msgstr "攻击加速药剂（红橙相间）= 红色药剂 + 橙色药剂"
 #: assets_dev/engine/data_tables/english/autonote.txt:361
 msgid ""
 "The Grandmaster of the Identify Item skill, Payge Blueswan, can be found in the elven territory of Avlee.  His home is just northwest of the elven city of Spaward."
-msgstr "物品鉴定术宗师佩吉·布鲁斯文住在图拉利昂森林。"
+msgstr "物品鉴定术宗师佩吉·布鲁斯文住在埃里的精灵领地，他的家就在精灵城市斯帕沃德的西北面不远处。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/autonote.txt:366
@@ -6379,7 +6379,7 @@ msgstr "哈洛·佛斯太克在绞刑峡谷中的猎龙人营地教导专家级�
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:33
 msgid "Won Arcomage at Two Palms Tavern on Emerald Island."
-msgstr "在翡翠岛的双棕榈酒馆赢得了亚克曼纸牌对局。"
+msgstr "在翡翠岛的双棕榈酒馆赢得了魔幻牌对局。"
 
 # imported from engine_zz-placenames.po
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:34
@@ -6389,37 +6389,37 @@ msgstr "在哈蒙代尔的本店请客酒馆赢得了魔幻牌对局。"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:35
 msgid "Won Arcomage at Griffin's Rest in Erathia."
-msgstr "在伊拉西亚的狮鹫休憩处赢得了亚克曼纸牌对局。"
+msgstr "在伊拉西亚的狮鹫休憩处赢得了魔幻牌对局。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:36
 msgid "Won Arcomage at Emerald Inn in the Tularean Forest."
-msgstr "在土拉立安森林的翡翠旅馆赢得了亚克曼纸牌对局。"
+msgstr "在土拉立安森林的翡翠旅馆赢得了魔幻牌对局。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:37
 msgid "Won Arcomage at The Snobbish Goblin in Deyja."
-msgstr "在德雅的傲慢大耳怪赢得了亚克曼纸牌对局。"
+msgstr "在德雅的傲慢大耳怪赢得了魔幻牌对局。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:38
 msgid "Won Arcomage at Familiar Place in the Bracada Desert."
-msgstr "在布拉卡达沙漠的熟悉之地赢得了亚克曼纸牌对局。"
+msgstr "在布拉卡达沙漠的熟悉之地赢得了魔幻牌对局。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:40
 msgid "Won Arcomage at The Vampyre Lounge in the Pit."
-msgstr "在深渊的吸血鬼酒廊赢得了亚克曼纸牌对局。"
+msgstr "在深渊的吸血鬼酒廊赢得了魔幻牌对局。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:41
 msgid "Won Arcomage at The Laughing Monk on Evenmorn Island."
-msgstr "在永暮岛的笑面僧侣赢得了亚克曼纸牌对局。"
+msgstr "在永暮岛的笑面僧侣赢得了魔幻牌对局。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/award_display_aliases.txt:43
 msgid "Won Arcomage at Miner's Only in the Barrow Downs."
-msgstr "在丘陵地的矿工专营店赢得了亚克曼纸牌对局。"
+msgstr "在丘陵地的矿工专营店赢得了魔幻牌对局。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/awards.txt:10
@@ -7897,13 +7897,13 @@ msgstr "我可不收购赃物，那是违法的。"
 #: assets_dev/engine/data_tables/english/merchant.txt:8
 msgid ""
 "I don't identify stolen items.  Why don't you try kidnapping someone to identify it?"
-msgstr "我可不鉴定赃物。"
+msgstr "我可不鉴定赃物。你怎么不去绑架个人来替你鉴定？"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/merchant.txt:8
 msgid ""
 "I don't repair stolen items.  Why don't you try kidnapping someone to repair it?"
-msgstr "我可不修理赃物。"
+msgstr "我可不修理赃物。你怎么不去绑架个人来替你修理？"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/mm7_history.txt:104
@@ -12788,7 +12788,7 @@ msgstr "移除施法者视野内所有生物身上的所有法术，无论有益
 #: assets_dev/engine/data_tables/english/spells.txt:99
 msgid ""
 "Reanimate allows you to raise a lifeless creature from the dead (sort of).  The zombie will fight against monsters hostile to the caster until it is killed (again) or until the party leaves the map.  The zombie will have 10 hit points per point of skill in dark magic, up to its normal maximum."
-msgstr "把死尸化为僵尸。僵尸会为你作战，直到战死或你离开地图。"
+msgstr "起死回生能让你唤起一具失去生命的生物（算是吧）。僵尸会与对施法者怀有敌意的怪物作战，直到被杀死（再死一次）或队伍离开该地图。僵尸的生命值为每点暗黑魔法技能 10 点，不超过其正常上限。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/stats.txt:10
@@ -22669,7 +22669,7 @@ msgstr "嗜血"
 #: assets_dev/engine/data_tables/items.txt:1313
 msgid ""
 "(Undead slaying, Dragon slaying, Demon slaying) A humorless weapon, to say the least, Gibbet was forged by Mekorig the Blind to help end the Age of Monsters, and promote the Age of Man.  A noble idea, but one that hasn't worked out very well.  Gibbet often goes missing for years, only to be rediscovered in some dragon's hoard by ambitious adventurers.  The power of the weapon often inspires such adventurers to move the weapon to another dragon hoard, where it once again goes missing for years."
-msgstr "（屠亡灵、屠龙和屠恶魔类属性）基尔比特之矛是由麦克林打造的，"
+msgstr "（屠亡灵、屠龙、屠恶魔）至少可以说这是一件毫无诙谐可言的凶器——基尔比特之矛由盲眼铁匠麦克林锻造，旨在终结怪兽时代、开创人类时代。理想固然崇高，收效却不尽如人意。基尔比特常常失踪多年，直到野心勃勃的冒险者在某头巨龙的宝库中再度发现它；而这把武器的力量又往往鼓动那些冒险者将它送进另一头巨龙的宝库，再度失踪多年。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/items.txt:1313
@@ -23241,7 +23241,7 @@ msgstr "月光披风"
 #: assets_dev/engine/data_tables/items.txt:1353
 msgid ""
 "This cloak signifies the highest rank attainable by a Priest of the Moon.  No more than nine of these cloaks were ever made--one for each member of the High Council of the Moon."
-msgstr "这是太阳教高级议会的成员们穿过的披风，一共只制作了九件，俱为精品。"
+msgstr "这件披风象征着月亮教祭司所能达到的最高地位。这种披风总共只制作过九件——月亮教最高议会的每位成员各有一件。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/items.txt:1354
@@ -24119,7 +24119,7 @@ msgstr "神仙钥匙"
 #: assets_dev/engine/data_tables/items.txt:1468
 msgid ""
 "Been looking for this?  No wonder it wasn't in the sewers… it was hiding out in Erathia the whole time."
-msgstr "一把小钥匙。"
+msgstr "一直在找这个吧？难怪下水道里找不到……原来它一直藏在伊拉西亚。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/scroll.txt:289 assets_dev/engine/data_tables/items.txt:1468 assets_dev/engine/data_tables/items.txt:2201
@@ -34501,7 +34501,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/items.txt:889
 msgid ""
 "A small wood buckler designed to protect against arrows without encumbering its wielder.  The quality is amaturish, but it's in good condition and will serve its purpose."
-msgstr "这种木质小型盾牌对防御弓箭很有效。"
+msgstr "这面小木盾专为抵御箭矢而造，不会拖累持盾之人。做工略显粗糙，但保养得当，足以派上用场。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/items.txt:889
@@ -44604,7 +44604,7 @@ msgstr "你们有箭簇吗？我收购整箱的箭簇，并以本地最优惠的
 #: assets_dev/engine/data_tables/npc_greet.txt:1119
 msgid ""
 "Perhaps we can do some business together? I buy crates of Arrowheads and I sell crates of Griffin Feathers at the best prices around."
-msgstr "或许我们可以合作一下。"
+msgstr "或许我们可以做笔生意？我收购整箱的箭簇，并以本地最优惠的价格出售整箱的格里芬羽毛。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:112 assets_dev/engine/data_tables/npc_greet.txt:115
@@ -45645,7 +45645,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/npc_greet.txt:31
 msgid ""
 "Okay…you've beaten my guards. Truce.I'm Arion Hunter. I suppose you could call this all my operation. What do you want?"
-msgstr "\"好吧……你们已经打败了我的守卫。先别动手。"
+msgstr "好吧……你们已经打败了我的守卫。休战吧。我是艾瑞安·韩特，这里的一切算是我在主事。你们想要什么？"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:31
@@ -45768,8 +45768,7 @@ msgstr "日安。"
 #: assets_dev/engine/data_tables/npc_greet.txt:34
 msgid ""
 "We have identified those we believe would join an alliance to stand against the crisis. These are: the Minotaurs of Ravage Roaming, the Clerics of the Temple of the Sun in Murmurwoods, the Dragons of Garrote Gorge, the Necromancers' Guild in Shadowspire, and Charles Quixote's Dragon hunting camp in Garrote Gorge.Now none of us believe that you can get all of them to work together, but with us and the Trolls already with the alliance, it should suffice if three of the five join us.Perhaps you should begin by speaking with Sahil Ittalle who lives at the north end of the town. He is our guild's historian and the best person to brief you on our potential allies' various dispositions."
-msgstr ""
-"\"我们已经调查出了在这场危机中有可能加入我们同盟，对抗末日的势力。他们是：残破镇的牛头人、低语之森太阳神殿中的牧师、绞刑峡谷的龙、影旋山脉地区的死灵法师公会，绞刑峡谷的查尔斯·吉柯德的猎龙人营地。"
+msgstr "我们已经确定了在这场危机中有可能加入同盟、共同抵御浩劫的势力。他们是：荒野漫游地的牛头人、低语之森太阳神殿的牧师、绞刑峡谷的巨龙、影旋山脉的死灵法师公会，以及绞刑峡谷中查尔斯·科切特的猎龙人营地。我们没人指望你能让他们全都携手合作，但既然我们和巨魔已经加入同盟，这五方势力中只要有三方肯加入就足够了。或许你可以先去城北拜访萨希尔·伊塔尔，他是我们公会的历史学家，也是向你介绍各潜在盟友性情立场的最合适人选。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:340
@@ -46082,7 +46081,7 @@ msgstr "有什么可以帮你们的？"
 #: assets_dev/engine/data_tables/npc_greet.txt:40
 msgid ""
 "Sir Charles Quixote at your service. Welcome to my camp headquarters. From here I oversee this hunting expedition.Are you here to trade? Most of what my goods are committed to orders already. I do, however, have some baby dragons for sale. And I suppose I could part with some of the lower grade adult hides."
-msgstr "\"查尔斯·吉柯德爵士听候您的差遣。欢迎来到我们营地的总部。我一向都在这里管理此次狩猎远征的任务。"
+msgstr "查尔斯·科切特爵士听候差遣。欢迎来到我的营地总部，我在此统筹这次狩猎远征。你们是来做交易的吗？我手头的大部分货物都已有买主预订了；不过我倒是有几头幼龙可供出售，另外一些成色稍次的成年龙皮也可以割爱。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:402
@@ -46664,7 +46663,7 @@ msgstr "这天气可真不错，不是吗？我们有幸生活在这样的气候
 #: assets_dev/engine/data_tables/npc_greet.txt:55
 msgid ""
 "Hah! So both Sandro and Oskar Tyre seek to use me against the other. I have thought of the possibility of this occurring. I believe that if I were to strike against one, it would become impossible for me to strike the other.So I guess we have a choice--help the guild or the temple. Which? I don't know, as my hatred for both is equal. I suppose I'll have to do with a half measure of revenge."
-msgstr "\"哈！原来桑德罗和奥斯卡·提尔都要求你来找我对抗另外一方。我以前就思考过这样的可能性。我认为如果要打击其中一方，就不可能打击另外一方。"
+msgstr "哈！原来桑德罗和奥斯卡·提尔都想利用我去对付另一方。我早就料到会有这种可能。我想，一旦我对其中一方下手，就再也不可能对另一方出手了。看来我们必须做个抉择——帮公会，还是帮神殿。选哪边？我也不知道，因为我对双方的憎恨不分伯仲。看来我只能满足于报一半的仇了。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:55
@@ -46772,7 +46771,7 @@ msgstr "致敬，贾丹姆的英雄们！"
 #: assets_dev/engine/data_tables/npc_greet.txt:57
 msgid ""
 "Hail, heroes of Jadame! I'm glad you’ve returned. I want to make it clear that the merchant guild has made this guildhouse permanently open to you. Now that the crisis is over, the other council members have returned home. Though they are gone, good will prevails between us. The beginning of a new era of peace? We will see. Certainly it is a time of prosperity! Our caravans are already back in operation."
-msgstr "\"嗨，贾丹姆大陆的英雄！很高兴你们回来了。我必须再度对你说明，公会之家是永远欢迎你前来的。"
+msgstr "向你们致敬，贾丹姆的英雄！很高兴你们归来。我要再次申明，商人公会已将这座公会大厅永久向你们开放。如今危机已经平息，其他议会成员都已各自返乡；虽已离去，但我们之间的善意长存。这会是一个和平新时代的开端吗？拭目以待吧。但可以肯定，这必将是一个繁荣的时代！我们的商队已经重新启程了。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:575
@@ -47160,8 +47159,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/npc_greet.txt:65
 msgid ""
 "There. It is built. Take this Conflux Key. As I have explained, it will allow you to use the crystal in the town square as a gateway--much as you've used the elemental gateways to reach the elemental planes. The crystal gateway will take you to the place between the planes.On this \"Plane Between Planes\" you must find the source of the cataclysm. What it is, I don't know, but whatever it is, it is there. Go now! The fate of the land, I'm afraid, lies on your shoulders. Be worthy of the task!"
-msgstr ""
-"\"来看吧，这已经打造好了。请收下这个汇流之钥。如同我之前所解释过的一样，这样你就可以将城镇广场上的那座水晶作为传送通道，就像你利用元素界传送门进入元素界一样。这个水晶传送门将会让你进入界间之地。"
+msgstr "好了，已经打造完成。收下这把汇流之钥吧。正如我此前解释过的，它能让你把城镇广场上的水晶当作传送门使用——就像你们借元素传送门前往各大元素位面一样。水晶传送门会把你们送往位面之间的夹缝。在那片“界间之界”中，你们必须找出这场浩劫的源头。源头究竟是什么我不得而知，但无论是什么，它就在那里。快去吧！恐怕整片大陆的命运都压在你们肩上了，切莫辜负重托！"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:65
@@ -47190,7 +47188,7 @@ msgstr "啊，小蚊人回来了。我得想想为什么我还容许他们继续
 #: assets_dev/engine/data_tables/npc_greet.txt:67
 msgid ""
 "I sense some small presence in this chamber. Greater than gnats, but so much less than myself. Where is it….Ah, there it is. What have we here? Some of the beings of Jadame? Yes. Destroy them? Surely within my rights…but, no. It has been a slow millennia. Perhaps they will provide some diversion.Speak then, lower ones! What would you have of Escaton the Destroyer of Worlds?"
-msgstr "\"我感应到这个房间里面出现了别的存在，比跳蚤要大，但却比我要小得多了。他们在哪里呢……"
+msgstr "我察觉到这间殿堂里出现了一些渺小的存在——比蚊蚋稍大，却又远逊于我。在哪里呢……啊，在那儿。来看看这是什么？几个来自贾丹姆的生灵？不错。毁掉他们？那固然在我的职权之内……不过，算了。这几千年实在太过沉闷，或许他们能带来些许消遣。开口吧，低等生灵！你们找世界毁灭者埃斯卡顿有何贵干？"
 
 # imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:671
@@ -74973,8 +74971,7 @@ msgstr "每个魔法等级可以给予僵尸50点生命值"
 #: assets_dev/engine/data_tables/spells.txt:98
 msgid ""
 "Reanimate allows you to raise a lifeless creature from the dead (sort of).  The zombie will fight against monsters hostile to the caster until it is killed (again) or until the party leaves the map.  The zombie will have 10 hit points per point of skill in dark magic, up to its normal maximum. This spell cannot be cast on party members."
-msgstr ""
-"利用一个死亡的生物创造出一具僵尸来。施法者的每等级暗黑魔法的技能够让僵尸拥有10点的生命值，但最大不会超过它本来的生命值最大值。这具僵尸将会继续的和队伍的敌人作战，直到它被再度打死或是队伍离开地图为止。"
+msgstr "起死回生能让你唤起一具失去生命的生物（算是吧）。僵尸会与对施法者怀有敌意的怪物作战，直到被杀死（再死一次）或队伍离开该地图。僵尸的生命值为每点暗黑魔法技能 10 点，不超过其正常上限。此法术不能对队伍成员施放。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/spells.txt:100 assets_dev/engine/data_tables/spells.txt:99
@@ -76832,7 +76829,9 @@ msgstr "物品鉴定术大师萨缪尔·拜森住在布拉卡达沙漠中部。"
 msgid ""
 "The Grandmaster of the Identify Item skill, Payge Blueswan, can be found in the elven territory of Avlee.\n"
 "His home is just northwest of the elven city of Spaward."
-msgstr "物品鉴定术宗师佩吉·布鲁斯文住在图拉利昂森林。"
+msgstr ""
+"物品鉴定术宗师佩吉·布鲁斯文住在埃里的精灵领地。\n"
+"他的家就在精灵城市斯帕沃德的西北面不远处。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/autonote.txt:362 assets_dev/engine/data_tables/npc_topic_text.txt:3873 assets_dev/engine/events/Global.lua:11242
@@ -84878,7 +84877,9 @@ msgstr "麦友·追龙者"
 msgid ""
 "Miyon Dragontracker, Grand Master of the Sword, has joined the knight, Charles Quixote in his quest to exterminate the Dragons of Garrote Gorge.\n"
 "You can find Miyon at the Dragon Hunter's Fort."
-msgstr "长剑技能的宗师级导师是麦友·追龙者，他现在在雷格那岛上教授这项技能。"
+msgstr ""
+"长剑宗师麦友·追龙者已经加入查尔斯·科切特爵士的队伍，一同清剿绞刑峡谷的龙族。\n"
+"你可以在猎龙人堡垒找到麦友。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc.txt:126 assets_dev/engine/data_tables/npc_topic.txt:427 assets_dev/engine/events/Global.lua:4682
@@ -86825,7 +86826,7 @@ msgstr "你目前是赏金猎人生手，没有足够的赏金点数被晋升为
 #: assets_dev/engine/data_tables/npc_topic.txt:584 assets_dev/engine/data_tables/npc_topic.txt:601 assets_dev/engine/events/Global.lua:6089
 #: assets_dev/engine/events/Global.lua:6278
 msgid "Arcomage Tournament"
-msgstr "阿卡米亚牌冠军赛"
+msgstr "魔幻牌冠军赛"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1294 assets_dev/engine/events/Global.lua:6090 assets_dev/engine/events/Global.lua:6292
@@ -88741,7 +88742,11 @@ msgid ""
 "I'll be your docent for your stay on the island.\n"
 "It is my duty to see that you understand the rules of both the island and the contest.\n"
 "For the duration of your stay on Emerald Island please refrain from gross violations of civilized behavior."
-msgstr "我敬佩你们的决心和勇气。只要比赛还没有决出优胜者，你们就还有机会去赢得胜利。"
+msgstr ""
+"欢迎来到翡翠岛！\n"
+"在你们留岛期间，我将担任你们的向导。\n"
+"我的职责是确保你们了解岛上的规矩以及这场竞赛的规则。\n"
+"在翡翠岛停留期间，请勿做出严重违背文明礼仪的举动。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:2013 assets_dev/engine/events/Global.lua:7412
@@ -97071,7 +97076,7 @@ msgstr "魔法门重平衡"
 # imported from terms.engine.po
 #: assets_dev/engine/rulesets/maw/ruleset.yml:50
 msgid "MAW rebalances monsters, items, skills and spells."
-msgstr "MAW（Monster Arts and Wonders，重置）重置版重新平衡了怪物、物品、技能与法术。"
+msgstr "MAW 重置版重新平衡了怪物、物品、技能与法术。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/ruleset.yml:51
@@ -98778,7 +98783,7 @@ msgstr "抗锯齿"
 # imported from terms.engine.po
 #: assets_dev/engine/ui/gameplay/settings_video.yml:816 assets_dev/engine/ui/menu/settings_catalog.yml:400
 msgid "Smooth jagged edges and shimmering foliage."
-msgstr "平滑锯齿边缘与闪烁的 foliage。"
+msgstr "平滑锯齿边缘与闪烁的植被。"
 
 # imported from terms.engine.po
 #: assets_dev/engine/ui/gameplay/settings_video.yml:852 assets_dev/engine/ui/menu/settings_catalog.yml:406
@@ -102084,7 +102089,7 @@ msgstr "一名熟练的"
 
 #: game/gameplay/GameplayDialogController.cpp:363
 msgid "well_known"
-msgstr ""
+msgstr "一名小有名气的"
 
 # imported from terms.engine.po
 #: game/gameplay/GameplayDialogController.cpp:364
@@ -103329,7 +103334,7 @@ msgstr "此角色在此没有可学的技能。"
 # imported from packs (base v1.21)
 #: game/gameplay/HouseInteraction.cpp:1212
 msgid "Choose an Arcomage option."
-msgstr "选择一个骨牌选项。"
+msgstr "选择一个魔幻牌选项。"
 
 # imported from zh-cn-todo.po
 #: game/gameplay/HouseInteraction.cpp:1373
@@ -103421,7 +103426,7 @@ msgstr "背包已经够满了。"
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/Global.txt:614 game/gameplay/HouseInteraction.cpp:1595
 msgid "Play Arcomage"
-msgstr "玩阿卡玛奇"
+msgstr "玩魔幻牌"
 
 # imported from packs (base v1.21)
 #: game/gameplay/HouseInteraction.cpp:1629 game/gameplay/HouseInteraction.cpp:2637
@@ -103752,18 +103757,18 @@ msgstr "这里不出售名册。"
 #: game/gameplay/HouseInteraction.cpp:2845
 msgid ""
 "Arcomage uses the house deck. Build your tower, destroy theirs, or win on resources."
-msgstr "骨牌使用本店的牌组：建造你的塔楼、摧毁对手的，或以资源取胜。"
+msgstr "魔幻牌使用本店的牌组：建造你的塔楼、摧毁对手的，或以资源取胜。"
 
 # imported from packs (base v1.21)
 #: game/gameplay/HouseInteraction.cpp:2852
 msgid ""
 "Arcomage victory conditions depend on the inn. This tavern flow is not implemented yet."
-msgstr "骨牌的胜负条件取决于旅店。该酒馆流程尚未实现。"
+msgstr "魔幻牌的胜负条件取决于旅店。该酒馆流程尚未实现。"
 
 # imported from packs (base v1.21)
 #: game/gameplay/HouseInteraction.cpp:2858
 msgid "Arcomage play is not implemented yet."
-msgstr "骨牌游戏尚未实现。"
+msgstr "魔幻牌功能尚未实现。"
 
 # imported from packs (base v1.21)
 #: game/gameplay/HouseInteraction.cpp:2878
@@ -113881,12 +113886,12 @@ msgstr "第 {bag} 个背包"
 # imported from packs (base v1.21)
 #: game/ui/screens/ArcomageScreen.cpp:1595
 msgid "Arcomage ended in a draw."
-msgstr "圣龙争霸以平局结束。"
+msgstr "魔幻牌对局以平局结束。"
 
 # imported from packs (base v1.21)
 #: game/ui/screens/ArcomageScreen.cpp:1603
 msgid "You lost the Arcomage match."
-msgstr "你输掉了骨牌比赛。"
+msgstr "你输掉了魔幻牌对局。"
 
 # imported from zh-cn-todo-2.po
 #: game/ui/screens/ArcomageScreen.cpp:1650
