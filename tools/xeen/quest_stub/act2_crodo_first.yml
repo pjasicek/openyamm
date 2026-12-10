@@ -1,0 +1,16 @@
+# Act II out of order (tools/xeen/quest_stub.py): the party sees the King, never asks Artemus about Crodo, buys the
+# skull's key and frees Crodo (M12-M13, M21 need no word from Artemus), and only then visits him. M6 sets no
+# crodo_quest after Crodo is free, so the Pyramid Sigil (M7) must still be offered: after Castle Xeen it is the only
+# way to the Darkside (a Discord report, 2026-12-10: "Artemus never gave me the quest"). Owner: A3.
+name: Act II, Crodo freed before Artemus is asked
+party: [Thief, Cleric, Knight, Sorcerer]
+steps:
+  - set: m4.done
+  - talk: [4401, m5]
+  - expect: {qbit: m5.audience}
+  # Darzog's tower done without Artemus (the map events are not played here)
+  - set: m21.crodo_freed
+  - talk: [4402, m6]
+  - expect: {not_qbit: m6.crodo_quest}
+  - talk: [4402, m7]
+  - expect: {qbit: m7.sigil, item: pyramid_sigil}

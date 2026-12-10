@@ -906,7 +906,7 @@ RegisterGlobalEvent(40351, "Quest", function()
     AddValue(Experience, 1000)
 end)
 RegisterCanShowTopic(40351, function()
-    return IsQBitSet(QBit(111120))
+    return (IsQBitSet(QBit(111120)) or IsQBitSet(QBit(110501)))
 end)
 
 RegisterGlobalEvent(40401, "Newcastle", function()

@@ -9,7 +9,7 @@ giver: 4402          # Artemus
 maps: [XD-07, X1, D1]
 level: 14
 block: 7
-after: [m6.crodo_quest]
+after: [m6.crodo_quest]   # or m21.crodo_freed (the topic shows on either)
 source: "QUESTS M7; xeen/aaze0049:18, :25 (\"The moons are not aligned. You are unable to pass.\")"
 
 qbits:
@@ -24,7 +24,9 @@ npcs:
     topics:
       - n: 1
         role: quest
-        show: {qbit: m6.crodo_quest}
+        # Also once Crodo is free: a party can buy the skull's key and free Crodo without ever asking Artemus about
+        # him (M6 then never sets crodo_quest), and after Castle Xeen this sigil is the only way to the Darkside.
+        show: {any: [{qbit: m6.crodo_quest}, {qbit: m21.crodo_freed}]}
         states:
           - when: {qbit: sigil}
             text: "The pyramid on the knoll east of Vertigo. Show it the sigil. Where it takes you, the King prefers not to know, so I don't tell him."
