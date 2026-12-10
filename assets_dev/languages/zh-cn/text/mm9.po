@@ -11907,7 +11907,7 @@ msgstr "我们……"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC127.rude:15 assets_dev/worlds/mm9/dialogue/rude/NPC142.rude:2 assets_dev/worlds/mm9/dialogue/rude/NPC257.rude:8
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:28 assets_dev/worlds/mm9/dialogue/rude/NPC49.rude:17 assets_dev/worlds/mm9/dialogue/rude/NPC61.rude:30
 msgid "Thanks."
-msgstr "谢谢，"
+msgstr "谢谢。"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC127.rude:15
@@ -37298,7 +37298,7 @@ msgstr "你好？你是谁？想干什么？"
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:52
 msgid "Hmmm?"
-msgstr "唔？什么？走开，"
+msgstr "唔？"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:53
@@ -37387,7 +37387,7 @@ msgstr "我不能和陌生人说话。"
 #: assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:390 assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:395 assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:405
 #: assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:410 assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:71 assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:84
 msgid "Hi."
-msgstr "嗨，"
+msgstr "嗨。"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:73
