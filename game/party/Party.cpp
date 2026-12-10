@@ -6259,6 +6259,16 @@ bool Party::mm9LootInOlderWorlds() const
     return m_mm9LootInOlderWorlds;
 }
 
+void Party::setOwnGameLoot(bool active)
+{
+    m_ownGameLoot = active;
+}
+
+bool Party::ownGameLoot() const
+{
+    return m_ownGameLoot;
+}
+
 int32_t Party::formationCell(size_t combatantIndex) const
 {
     if (combatantIndex < m_members.size())

@@ -11885,6 +11885,7 @@ void GameApplication::applyCurrentSettingsToActiveRuntime()
     if (m_gameSession.partyState())
     {
         m_gameSession.partyState()->setMm9LootInOlderWorlds(m_settings.mm9LootInOlderWorlds);
+        m_gameSession.partyState()->setOwnGameLoot(m_settings.ownGameLoot);
     }
 
     // After a load and on entering a map too: a save from another setting gets the pouches of this one.
@@ -11894,6 +11895,7 @@ void GameApplication::applyCurrentSettingsToActiveRuntime()
     if (m_pMapSceneRuntime != nullptr)
     {
         m_pMapSceneRuntime->party().setMm9LootInOlderWorlds(m_settings.mm9LootInOlderWorlds);
+        m_pMapSceneRuntime->party().setOwnGameLoot(m_settings.ownGameLoot);
         m_pMapSceneRuntime->party().setLootPouch(m_settings.lootPouch);
         m_pMapSceneRuntime->party().setDebugDamageImmune(m_settings.immortal);
         m_pMapSceneRuntime->party().setDebugUnlimitedMana(m_settings.unlimitedMana);
@@ -13211,6 +13213,7 @@ void GameApplication::bindPartyDependencies(Party &party)
     party.setRules(m_gameSession.rulesetGameRules());
     party.setSoloRun(m_gameSession.ruleset().options.soloRun);
     party.setMm9LootInOlderWorlds(m_settings.mm9LootInOlderWorlds);
+    party.setOwnGameLoot(m_settings.ownGameLoot);
     party.setPartyPouches(m_settings.partyPouches);
     party.setLootPouch(m_settings.lootPouch);
     party.setItemTable(&data.itemTable());

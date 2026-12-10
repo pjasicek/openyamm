@@ -11,6 +11,7 @@
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -362,6 +363,10 @@ public:
     // Worlds whose random artifacts come only from level-7 chest slots (world.yml chestArtifactsOnly).
     void setChestArtifactsOnlyWorlds(std::unordered_set<std::string> worldIds);
     bool chestArtifactsOnly(const std::string &worldId) const;
+    // Each world's own rows of the merged MM6-MM8 base (world.yml baseItemIds), by world id; first and last item id.
+    void setBaseItemRanges(std::unordered_map<std::string, std::pair<uint32_t, uint32_t>> rangesByWorld);
+    // The world's own rows of the merged base, or null for a world without (MM9, Xeen) or an empty world id.
+    const std::pair<uint32_t, uint32_t> *baseItemRange(const std::string &worldId) const;
     // Worlds whose treasure markers roll gold by their item tier (world.yml groundGoldByItemTier).
     void setGroundGoldByItemTierWorlds(std::unordered_set<std::string> worldIds);
     bool groundGoldByItemTier(const std::string &worldId) const;
@@ -401,6 +406,8 @@ private:
     std::unordered_set<std::string> m_groundGoldByItemTierWorlds;
     // Lower-case world id: the lower-case world ids it depends on.
     std::unordered_map<std::string, std::vector<std::string>> m_worldDependencies;
+    // Lower-case world id: its first and last item id in the merged base.
+    std::unordered_map<std::string, std::pair<uint32_t, uint32_t>> m_baseItemRanges;
     std::vector<ItemModelBinding> m_groundModels;
     // By item id: index into m_groundModels, or -1 for the placeholder.
     std::vector<int32_t> m_groundModelIndexByItemId;

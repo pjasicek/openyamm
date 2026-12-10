@@ -838,6 +838,21 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
         manifest.groundGoldByItemTier = groundGoldNode.as<bool>();
     }
 
+    if (const YAML::Node baseItemsNode = root["baseItemIds"])
+    {
+        const bool pair = baseItemsNode.IsSequence() && baseItemsNode.size() == 2;
+        const uint32_t first = pair ? baseItemsNode[0].as<uint32_t>() : 0;
+        const uint32_t last = pair ? baseItemsNode[1].as<uint32_t>() : 0;
+
+        if (first == 0 || first > last)
+        {
+            errorMessage = "world.yml baseItemIds must be [first, last] item ids, first at least 1";
+            return false;
+        }
+
+        manifest.baseItemIds = std::make_pair(first, last);
+    }
+
     if (const YAML::Node openAirNode = root["openAirMaps"])
     {
         if (!openAirNode.IsSequence())

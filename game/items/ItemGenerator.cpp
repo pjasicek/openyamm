@@ -64,6 +64,20 @@ bool ItemGenerator::shopPoolAllows(const ItemDefinition &entry, const std::vecto
     return !ItemRuntime::isRareItem(entry) && !isPooledEquipment(entry);
 }
 
+bool ItemGenerator::ownGameAllows(const ItemDefinition &entry, const ItemTable &itemTable, const std::string &worldId)
+{
+    const std::pair<uint32_t, uint32_t> *pRange = itemTable.baseItemRange(worldId);
+
+    if (pRange == nullptr
+        || toLowerCopy(entry.packageId) != "engine"
+        || (entry.itemId >= pRange->first && entry.itemId <= pRange->second))
+    {
+        return true;
+    }
+
+    return !ItemRuntime::isRareItem(entry) && !isPooledEquipment(entry);
+}
+
 namespace
 {
 bool shouldTryGenerateRareItem(const ItemGenerationRequest &request)
@@ -262,13 +276,17 @@ std::optional<InventoryItem> ItemGenerator::generateRandomInventoryItem(
         || borrowsPools
         || (pParty != nullptr && !pParty->mm9LootInOlderWorlds() && baseWorld);
     const std::vector<std::string> shopPool = ownWorldOnly ? worldPools : std::vector<std::string>();
+    // The Gameplay setting "MM6-MM8 loot from its own game only" (Party::ownGameLoot): the merged base's equipment
+    // only from the map's own game's rows, in random loot and shops alike.
+    const bool ownGame = pParty != nullptr && pParty->ownGameLoot();
     const std::function<bool(const ItemDefinition &)> filter =
-        [&request, &callerFilter, pWorldLoot, &shopPool](const ItemDefinition &entry)
+        [&request, &callerFilter, pWorldLoot, &shopPool, ownGame, &itemTable](const ItemDefinition &entry)
         {
             // Implants never come from random loot or shops, whatever their flags: only scripts and placed chests
             // give them (Hesper's Archive, bosses, vaults).
             return entry.equipStat != "Implant" && entry.availableInWorld(request.worldId)
                 && shopPoolAllows(entry, shopPool)
+                && (!ownGame || ownGameAllows(entry, itemTable, request.worldId))
                 && (!callerFilter || callerFilter(entry))
                 && (!request.boss || ItemEnchantRuntime::isEnchantable(entry))
                 && (pWorldLoot == nullptr || pWorldLoot->listedItemIds.contains(entry.itemId));

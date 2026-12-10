@@ -370,6 +370,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.mm9LootInOlderWorlds ? "true" : "false";
     }
+    if (id == "own_game_loot")
+    {
+        return settings.ownGameLoot ? "true" : "false";
+    }
     if (id == "party_pouches")
     {
         return settings.partyPouches ? "true" : "false";
@@ -1101,6 +1105,15 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         settings.mm9LootInOlderWorlds = value == "true";
+        return true;
+    }
+    if (id == "own_game_loot")
+    {
+        if (value != "true" && value != "false")
+        {
+            return false;
+        }
+        settings.ownGameLoot = value == "true";
         return true;
     }
     if (id == "party_pouches")

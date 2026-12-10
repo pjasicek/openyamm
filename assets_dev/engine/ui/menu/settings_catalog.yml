@@ -103,6 +103,12 @@ settings:
   name: MM9 loot in MM6-MM8
   type: toggle
   desc: Drops and chests in Enroth, Antagarich and Jadame can hold Might and Magic IX's weapons, armour and jewellery.
+- id: own_game_loot
+  section: gameplay
+  group: Loot
+  name: MM6-MM8 loot from its own game only
+  type: toggle
+  desc: Drops, chests and shops in Enroth, Antagarich and Jadame hold only their own game's weapons, armour and jewellery.
 - id: party_pouches
   section: gameplay
   group: Inventory

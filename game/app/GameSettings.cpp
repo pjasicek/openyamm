@@ -1338,6 +1338,11 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "own_game_loot"))
+    {
+        parseBoolValue(*value, settings.ownGameLoot);
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "quest_markers"))
     {
         bool parsed = settings.questMarkers;
@@ -2916,6 +2921,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("save_list_order", settings.saveListNewestFirst ? "newest" : "name");
     serializer.add("quicksave_slots", std::clamp(settings.quickSaveSlots, 1, 20));
     serializer.add("mm9_loot_in_older_worlds", boolValue(settings.mm9LootInOlderWorlds));
+    serializer.add("own_game_loot", boolValue(settings.ownGameLoot));
     serializer.add("party_pouches", boolValue(settings.partyPouches));
     serializer.add("loot_pouch", boolValue(settings.lootPouch));
     serializer.add("party_frame", boolValue(settings.partyFrame));

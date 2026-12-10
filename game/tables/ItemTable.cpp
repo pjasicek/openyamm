@@ -1154,6 +1154,22 @@ bool ItemTable::chestArtifactsOnly(const std::string &worldId) const
     return !worldId.empty() && m_chestArtifactsOnlyWorlds.contains(toLowerCopy(worldId));
 }
 
+void ItemTable::setBaseItemRanges(std::unordered_map<std::string, std::pair<uint32_t, uint32_t>> rangesByWorld)
+{
+    m_baseItemRanges.clear();
+
+    for (const auto &[worldId, range] : rangesByWorld)
+    {
+        m_baseItemRanges[toLowerCopy(worldId)] = range;
+    }
+}
+
+const std::pair<uint32_t, uint32_t> *ItemTable::baseItemRange(const std::string &worldId) const
+{
+    const auto found = m_baseItemRanges.find(toLowerCopy(worldId));
+    return found != m_baseItemRanges.end() ? &found->second : nullptr;
+}
+
 void ItemTable::setGroundGoldByItemTierWorlds(std::unordered_set<std::string> worldIds)
 {
     m_groundGoldByItemTierWorlds.clear();

@@ -5098,6 +5098,7 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
 
     std::unordered_set<std::string> chestArtifactsOnlyWorlds;
     std::unordered_set<std::string> groundGoldByItemTierWorlds;
+    std::unordered_map<std::string, std::pair<uint32_t, uint32_t>> baseItemRanges;
 
     for (const WorldManifest &manifest : mountedWorlds)
     {
@@ -5110,10 +5111,16 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
         {
             groundGoldByItemTierWorlds.insert(manifest.id);
         }
+
+        if (manifest.baseItemIds)
+        {
+            baseItemRanges[manifest.id] = *manifest.baseItemIds;
+        }
     }
 
     m_itemTable.setChestArtifactsOnlyWorlds(std::move(chestArtifactsOnlyWorlds));
     m_itemTable.setGroundGoldByItemTierWorlds(std::move(groundGoldByItemTierWorlds));
+    m_itemTable.setBaseItemRanges(std::move(baseItemRanges));
 
     // The worlds a world borrows from (world.yml dependencies naming mounted worlds) lend it their loot pools.
     std::unordered_map<std::string, std::vector<std::string>> worldDependencies;

@@ -32,6 +32,18 @@ is ignored. It is part of the MM9 balance plan ([BALANCE_PLAN.md](mm9_rework/BAL
   MM9's books are world-flagged. The party carries it (`Party::mm9LootInOlderWorlds`, set from the
   settings in `GameApplication::bindPartyDependencies` and `applyCurrentSettingsToActiveRuntime`). Items already
   found stay.
+- **Setting: "MM6-MM8 loot from its own game only"** (user, 2026-12-10; Settings → Gameplay → Loot, `[gameplay]
+  own_game_loot`, off by default; it changes at any time, existing saves included). The merged base is MMMerge's one
+  table of all three games (MM8 rows 1–802, MM7 803–1602, MM6 1603–2245), so off, an MM6 map's drops, chests and shops
+  hold MM7's and MM8's equipment too, as in MMMerge. On, random loot and the shops' random stock on an MM6–MM8 map take
+  the base's weapons, armour, jewellery and rare items only from that world's own rows; potions, scrolls, books,
+  reagents, gems and wands still come from anywhere (`ItemGenerator::ownGameAllows`, used by
+  `generateRandomInventoryItem` and the shops' `generateStockItems`). Each world.yml names its rows as `baseItemIds:
+  [first, last]` (`WorldManifest::baseItemIds`, `ItemTable::baseItemRange`); a world without them (MM9, Xeen) is not
+  limited, and MM9's own equipment follows "MM9 loot in MM6-MM8". Every equipment family has rows of each game at every
+  treasure level (2026-12-10 count of `random_items.txt`: MM6 206/495/696/755/722/501 equipment weight at levels 1–6,
+  MM7 286/497/633/682/663/508, MM8 231/495/699/796/753/587), so no family vanishes. The party carries it
+  (`Party::ownGameLoot`, set where `mm9LootInOlderWorlds` is). Items already found and authored shop stock stay.
 - **A world that borrows MM6–MM8** (its world.yml `dependencies` name mounted worlds: Xeen's `mm6, mm7, mm8`, D-44)
   draws on their pools as well as its own (`ItemTable::lootPoolsForWorld`; the dependencies reach the table through
   `ItemTable::setWorldDependencies` in `GameDataLoader`). Xeen's pools are `xeen` and `engine`: its shops stock the
@@ -46,7 +58,7 @@ is ignored. It is part of the MM9 balance plan ([BALANCE_PLAN.md](mm9_rework/BAL
   too). The setting above replaced it; saves 172 to 177 hold its byte, which loading skips
   (`SaveVersionOtherWorldsLootRetired` = 178), and the scenario key `other_worlds_loot` is gone.
 - Tests: `tests/LootPoolTests.cpp` (the real shops' stock per world: "the installed worlds' shops stock no equipment
-  ..."); MM9's mix in `tests/Mm9RudeDialogueTests.cpp`; the retired choice's saves in `tests/RulesetTests.cpp`.
+  ..."; the own-game setting on the real tables: "the installed MM6-MM8 worlds keep to their own game's equipment ..."); MM9's mix in `tests/Mm9RudeDialogueTests.cpp`; the retired choice's saves in `tests/RulesetTests.cpp`.
 
 ## World random-treasure weights
 

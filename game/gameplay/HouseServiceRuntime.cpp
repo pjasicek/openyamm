@@ -510,6 +510,8 @@ std::vector<InventoryItem> generateStockItems(
     // A shop keeps its world's pools (devdocs/LOOT_POOL.md): a candidate from outside them would be refused below and
     // sold as a plain copy.
     const std::vector<std::string> worldPools = itemTable.lootPoolsForWorld(houseEntry.worldId);
+    // "MM6-MM8 loot from its own game only" keeps an MM6-MM8 shop to its own game's equipment too.
+    const bool ownGame = pParty != nullptr && pParty->ownGameLoot();
 
     for (const ItemDefinition &entry : itemTable.entries())
     {
@@ -520,6 +522,7 @@ std::vector<InventoryItem> generateStockItems(
             || entry.equipStat == "Implant"
             || !entry.availableInWorld(houseEntry.worldId)
             || !ItemGenerator::shopPoolAllows(entry, worldPools)
+            || (ownGame && !ItemGenerator::ownGameAllows(entry, itemTable, houseEntry.worldId))
             || !predicate(entry))
         {
             continue;

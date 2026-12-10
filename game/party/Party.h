@@ -870,6 +870,10 @@ public:
     // keeps to the base's equipment; MM9's maps roll every world's.
     void setMm9LootInOlderWorlds(bool active);
     bool mm9LootInOlderWorlds() const;
+    // The Gameplay setting GameSettings::ownGameLoot: on, random loot and shops on MM6-MM8 maps take the merged base's
+    // equipment only from their own game's rows (ItemGenerator::ownGameAllows).
+    void setOwnGameLoot(bool active);
+    bool ownGameLoot() const;
     int32_t formationCell(size_t combatantIndex) const;
     // Moves a combatant to an empty cell; false for an occupied or invalid cell.
     bool setFormationCell(size_t combatantIndex, int32_t cell);
@@ -1431,6 +1435,7 @@ private:
     bool m_fleetFootWorld = false;
     // A setting like m_formationTargetingActive: not saved, not reset.
     bool m_mm9LootInOlderWorlds = false;
+    bool m_ownGameLoot = false;
     bool m_partyPouches = false;
     bool m_lootPouch = false;
     PartyBuffState m_cartographerWizardEye = {};

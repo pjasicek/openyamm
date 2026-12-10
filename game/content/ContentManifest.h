@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace YAML
@@ -311,6 +312,11 @@ struct WorldManifest
     // whose markers are raised to the level that gives exactly the map's item tiers, so their gold came a tier too rich
     // (the user, 2026-11-09); default false.
     bool groundGoldByItemTier = false;
+    // world.yml baseItemIds: [first, last], this world's own rows of the engine's merged MM6-MM8 item table (MM8 1-802,
+    // MM7 803-1602, MM6 1603-2245). With the Gameplay setting "MM6-MM8 loot from its own game only" on, random loot and
+    // shops here take the merged base's equipment only from these rows (ItemGenerator::ownGameAllows,
+    // devdocs/LOOT_POOL.md); none (MM9, Xeen): the setting changes nothing.
+    std::optional<std::pair<uint32_t, uint32_t>> baseItemIds;
     // world.yml openAirMaps: this world's BLV maps that lie open to the sky (lowercase file names). Their spells follow
     // the outdoor rules: Meteor Shower, Starburst, Death Blossom, Sunray and Armageddon work there, Inferno and
     // Prismatic Light do not (MapStatsEntry::openAir, IGameplayWorldRuntime::isOpenAirMap). MM9, whose regions and
