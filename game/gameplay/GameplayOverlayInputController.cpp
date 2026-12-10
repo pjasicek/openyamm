@@ -2248,10 +2248,11 @@ bool GameplayOverlayInputController::handleSaveGameOverlayInput(
     const bool escapePressed =
         pKeyboardState != nullptr
         && pKeyboardState[SDL_SCANCODE_ESCAPE];
+    // A phone's on-screen keyboard sends Enter's press and release between two frames: its press counts as well.
     const bool commitPressed =
         pKeyboardState != nullptr
         && saveGameScreen.editActive
-        && pKeyboardState[SDL_SCANCODE_RETURN];
+        && (pKeyboardState[SDL_SCANCODE_RETURN] || input.scancodePressCount(SDL_SCANCODE_RETURN) > 0);
 
     if (escapePressed)
     {
@@ -3827,57 +3828,36 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
             SDL_SCANCODE_KP_9,
         };
 
-        for (size_t digit = 0; digit < view.interactionState().houseBankDigitLatches.size(); ++digit)
+        // Keys are read by their presses, not as held: a phone's on-screen keyboard sends Enter's and Backspace's press
+        // and release together, between two frames (issue 129).
+        std::string &amountText = view.houseBankState().inputText;
+
+        for (size_t digit = 0; digit < std::size(DigitScancodes); ++digit)
         {
-            const bool pressed = pKeyboardState[DigitScancodes[digit]]
-                || pKeyboardState[KeypadDigitScancodes[digit]];
-
-            if (pressed)
+            if (!input.textInput.empty())
             {
-                if (input.textInput.empty()
-                    && !view.interactionState().houseBankDigitLatches[digit]
-                    && view.houseBankState().inputText.size() < 10)
-                {
-                    view.houseBankState().inputText.push_back(static_cast<char>('0' + digit));
-                }
-
-                view.interactionState().houseBankDigitLatches[digit] = true;
+                break;
             }
-            else
+
+            const uint16_t pressCount = input.scancodePressCount(DigitScancodes[digit])
+                + input.scancodePressCount(KeypadDigitScancodes[digit]);
+
+            for (uint16_t press = 0; press < pressCount && amountText.size() < 10; ++press)
             {
-                view.interactionState().houseBankDigitLatches[digit] = false;
+                amountText.push_back(static_cast<char>('0' + digit));
             }
         }
 
-        const bool backspacePressed = pKeyboardState[SDL_SCANCODE_BACKSPACE];
+        const uint16_t backspaceCount = input.scancodePressCount(SDL_SCANCODE_BACKSPACE);
 
-        if (backspacePressed)
+        for (uint16_t press = 0; press < backspaceCount && !amountText.empty(); ++press)
         {
-            if (!view.interactionState().houseBankBackspaceLatch && !view.houseBankState().inputText.empty())
-            {
-                view.houseBankState().inputText.pop_back();
-            }
-
-            view.interactionState().houseBankBackspaceLatch = true;
-        }
-        else
-        {
-            view.interactionState().houseBankBackspaceLatch = false;
+            amountText.pop_back();
         }
 
-        const bool confirmPressed = pKeyboardState[SDL_SCANCODE_RETURN] || pKeyboardState[SDL_SCANCODE_KP_ENTER];
-
-        if (confirmPressed)
+        if (input.scancodePressCount(SDL_SCANCODE_RETURN) > 0 || input.scancodePressCount(SDL_SCANCODE_KP_ENTER) > 0)
         {
-            if (!view.interactionState().houseBankConfirmLatch)
-            {
-                view.confirmHouseBankInput();
-                view.interactionState().houseBankConfirmLatch = true;
-            }
-        }
-        else
-        {
-            view.interactionState().houseBankConfirmLatch = false;
+            view.confirmHouseBankInput();
         }
 
         // A gamepad has no digits: the left stick (the wheel on a screen) adds or takes 100, X puts in the whole sum

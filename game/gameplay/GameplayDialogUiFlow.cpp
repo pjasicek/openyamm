@@ -149,10 +149,6 @@ GameplayDialogController::Result returnToHouseBankMainDialog(
     EventRuntimeState *pEventRuntimeState,
     GameplayDialogController::Context &context)
 {
-    state.interactionState.houseBankDigitLatches.fill(false);
-    state.interactionState.houseBankBackspaceLatch = false;
-    state.interactionState.houseBankConfirmLatch = false;
-
     if (pEventRuntimeState == nullptr)
     {
         return {};
@@ -168,16 +164,9 @@ GameplayDialogController::Result confirmHouseBankInput(
 {
     if (pEventRuntimeState == nullptr)
     {
-        state.interactionState.houseBankDigitLatches.fill(false);
-        state.interactionState.houseBankBackspaceLatch = false;
-        state.interactionState.houseBankConfirmLatch = false;
         return {};
     }
 
-    const GameplayDialogController::Result result = state.dialogController.confirmHouseBankInput(context);
-    state.interactionState.houseBankDigitLatches.fill(false);
-    state.interactionState.houseBankBackspaceLatch = false;
-    state.interactionState.houseBankConfirmLatch = false;
-    return result;
+    return state.dialogController.confirmHouseBankInput(context);
 }
 }

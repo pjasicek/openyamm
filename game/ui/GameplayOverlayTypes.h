@@ -1009,9 +1009,6 @@ struct GameplayOverlayInteractionState
     bool inventoryNestedOverlayClickLatch = false;
     GameplayInventoryNestedOverlayPointerTarget inventoryNestedOverlayPressedTarget = {};
     bool inventoryNestedOverlayItemClickLatch = false;
-    std::array<bool, 10> houseBankDigitLatches = {};
-    bool houseBankBackspaceLatch = false;
-    bool houseBankConfirmLatch = false;
     bool lootChestItemLatch = false;
     bool chestSelectUpLatch = false;
     bool chestSelectDownLatch = false;

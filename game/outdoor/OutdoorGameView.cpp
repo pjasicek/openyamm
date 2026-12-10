@@ -2394,7 +2394,6 @@ OutdoorGameView::OutdoorGameView(GameSession &gameSession, SpriteAtlasCache &spr
 {
     GameplayOverlayInteractionState &overlayInteractionState = m_gameSession.overlayInteractionState();
     overlayInteractionState.eventDialogPartySelectLatches.fill(false);
-    overlayInteractionState.houseBankDigitLatches.fill(false);
 }
 
 OutdoorGameView::~OutdoorGameView()

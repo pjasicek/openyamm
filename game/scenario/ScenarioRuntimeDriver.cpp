@@ -2033,8 +2033,35 @@ bool ScenarioRuntimeDriver::answerHouseBankInput(const std::string &text, std::s
         return false;
     }
 
-    screenRuntime.houseBankState().inputText = text;
-    screenRuntime.confirmHouseBankInput();
+    // Typed as a phone's on-screen keyboard does (issue 129): the digits come as text, and Enter's press and release
+    // both land between two frames, so the key is never seen held.
+    GameSession &session = ScenarioGameApplicationAccess::gameSession(m_application);
+    GameplayInputFrame input = {};
+    input.screenWidth = ScenarioViewWidth;
+    input.screenHeight = ScenarioViewHeight;
+    input.textInput = text;
+    session.updateGameplay(input, 0.0f, false);
+
+    if (screenRuntime.houseBankState().inputActive() && screenRuntime.houseBankState().inputText != text)
+    {
+        session.bindCurrentGameplayInputFrame(nullptr);
+        failure = "the bank's box took \"" + screenRuntime.houseBankState().inputText + "\" from typed \"" + text
+            + "\"";
+        return false;
+    }
+
+    input.textInput.clear();
+    input.keyboardPressCounts[SDL_SCANCODE_RETURN] = 1;
+    session.updateGameplay(input, 0.0f, false);
+    session.bindCurrentGameplayInputFrame(nullptr);
+
+    // A co-op guest's box stays open until the host answers, but the amount has left it.
+    if (screenRuntime.houseBankState().inputActive() && !screenRuntime.houseBankState().inputText.empty())
+    {
+        failure = "Enter, pressed and released between two frames, did not confirm the bank's amount";
+        return false;
+    }
+
     return true;
 }
 
