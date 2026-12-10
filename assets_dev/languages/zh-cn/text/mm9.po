@@ -42118,3 +42118,7 @@ msgstr "无聊读者"
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:50
 msgid "Hallvard's Tomes"
 msgstr "哈尔瓦德的典籍"
+
+#: assets_dev/worlds/mm9/data_tables/decoration_data.txt
+msgid "clansoldierdead2b"
+msgstr "阵亡的氏族士兵"

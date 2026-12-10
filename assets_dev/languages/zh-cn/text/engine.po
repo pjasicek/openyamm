@@ -120560,3 +120560,7 @@ msgstr "黑白药剂"
 #: assets_dev/engine/data_tables/object_list.txt
 msgid "MM9 Treasure Bag"
 msgstr "九代宝藏袋"
+
+#: assets_dev/engine/data_tables/decoration_data.txt:555
+msgid "tree69"
+msgstr "树"

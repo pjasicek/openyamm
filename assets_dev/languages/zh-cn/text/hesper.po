@@ -4661,3 +4661,7 @@ msgstr "蜂巢女王死了，母巢被击溃。赫斯珀的火焰在冷却，风
 # imported from 27-hesper-zh_text_hesper.po
 #~ msgid "Unknown Hesper directive: {key}"
 #~ msgstr "未知的赫斯珀指令：{key}"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt
+msgid "Well of Fury: +40 Might, Speed and Accuracy, -40 Intellect and Personality until rest"
+msgstr "狂怒之井：力量、速度和准确 +40，智力和个性 -40，直到休息"
