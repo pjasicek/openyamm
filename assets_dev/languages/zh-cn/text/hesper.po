@@ -1258,6 +1258,178 @@ msgid "Root Heart"
 msgstr "根须之心"
 
 # imported from 27-hesper-zh_text_hesper.po
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Annihilate Hornholt"
+msgstr "歼灭角堡城"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Bank the Forge"
+msgstr "封炉"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Break the Crown"
+msgstr "打破王冠"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Break the Gap Fort"
+msgstr "攻破隘口要塞"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Burn the Pods: Kreegfall"
+msgstr "烧毁孵化荚：克里根陨地"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Burn the Pods: the Shelf"
+msgstr "烧毁孵化荚：台地"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Crack the Clutch"
+msgstr "捣毁卵巢"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Cut out the Gullet"
+msgstr "割除巨喉"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Depose the Court"
+msgstr "推翻宫廷"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Douse the Crucible"
+msgstr "熄灭熔炉"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Empty the Kennels"
+msgstr "清空犬舍"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "End the Brood"
+msgstr "终结虫巢"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "First Ward"
+msgstr "第一结界"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Second Ward"
+msgstr "第二结界"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Ground the Storm"
+msgstr "平息风暴"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Kill the Ship"
+msgstr "击毁巢舰"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Marked: Ashjaw"
+msgstr "悬赏：灰颚"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Marked: Huntmaster Vreth"
+msgstr "悬赏：猎师长弗雷斯"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Purge the Ruins"
+msgstr "净化遗迹"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Raze Ashgate"
+msgstr "踏平灰门营"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Shut the Gate"
+msgstr "关闭魔门"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Silence the Guns"
+msgstr "让炮台闭嘴"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Slay the Matriarch"
+msgstr "斩杀女族长"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Strip the Derelict"
+msgstr "搜刮星舰"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "The Creepmire"
+msgstr "菌毯沼泽"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "The Brimstone Shelf"
+msgstr "硫磺台地"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Ward Heart II"
+msgstr "结界之心 II"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. {count} of 12."
+msgstr "孵化荚已摧毁。{count}/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. {count} of 8 on the Shelf."
+msgstr "孵化荚已摧毁。台地上 {count}/8。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 2 of 12."
+msgstr "孵化荚已摧毁。2/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 3 of 12."
+msgstr "孵化荚已摧毁。3/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 4 of 12."
+msgstr "孵化荚已摧毁。4/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 5 of 12."
+msgstr "孵化荚已摧毁。5/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 6 of 12."
+msgstr "孵化荚已摧毁。6/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 7 of 12."
+msgstr "孵化荚已摧毁。7/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 8 of 12."
+msgstr "孵化荚已摧毁。8/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 9 of 12."
+msgstr "孵化荚已摧毁。9/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 10 of 12."
+msgstr "孵化荚已摧毁。10/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "Pod destroyed. 11 of 12."
+msgstr "孵化荚已摧毁。11/12。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr "罪孽收割者：“你们身上的每一桩罪孽都熟透了。我的摇篮会把它们缝进我的身体。”（冷蓝色的摇篮可以被打破。）"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "The cradles hum. A grafted limb tears free of the first and sews itself into the Sin-Harvester."
+msgstr "摇篮嗡鸣。一条被移植的肢体从第一个摇篮里挣脱，缝进了罪孽收割者的身体。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "The second graft takes. The Sin-Harvester moves faster now."
+msgstr "第二次移植成功了。罪孽收割者的动作更快了。"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua
+msgid "The gate is open the way you came. Leave Hesper? The hive will keep."
+msgstr "来时的门开着。要离开赫斯珀吗？虫巢会等着的。"
+
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:5 assets_dev/worlds/hesper/data_tables/monster_data.txt:15
 msgid "Ashjaw"
 msgstr "灰颚"
