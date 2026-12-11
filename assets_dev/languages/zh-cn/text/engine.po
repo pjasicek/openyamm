@@ -97000,6 +97000,10 @@ msgid "Lichs'"
 msgstr "巫妖的"
 
 # imported from packs (base v1.21)
+#: assets_dev/engine/rulesets/maw/patches/special_item_enchants.txt
+msgid "WarriorMage'"
+msgstr "战法师的"
+
 #: assets_dev/engine/rulesets/maw/patches/special_item_enchants.txt:54
 msgid "Paladins'"
 msgstr "圣武士的"
