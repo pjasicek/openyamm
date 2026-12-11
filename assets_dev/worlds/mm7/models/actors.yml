@@ -2725,7 +2725,7 @@ actors:
 # MM7 Peasant Elf Male m332 (340-348): one body, nine palette looks (tights + hair ramps); sheathed dagger on the belt; no attack.
 - descriptor: Peasant Elf MaleA A
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_a1
   animation:
@@ -2751,7 +2751,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleA B
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_a2
   animation:
@@ -2777,7 +2777,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleA C
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_a3
   animation:
@@ -2803,7 +2803,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleB A
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_b1
   animation:
@@ -2829,7 +2829,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleB B
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_b2
   animation:
@@ -2855,7 +2855,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleB C
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_b3
   animation:
@@ -2881,7 +2881,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleC A
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_c1
   animation:
@@ -2907,7 +2907,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleC B
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_c2
   animation:
@@ -2933,7 +2933,7 @@ actors:
     fidget: Fidget
 - descriptor: Peasant Elf MaleC C
   model: worlds/mm7/models/mm7_m332.glb
-  scale: 85.4
+  scale: 102.62
   yaw_offset: -1.570796327
   skin: m332_c3
   animation:
@@ -2960,7 +2960,7 @@ actors:
 # MM7 Peasant Elf Female m322 (331-339): one body, nine palette looks; staff attachment on node Sword (carried upright); no attack.
 - descriptor: Peasant Elf FemaleA A
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_a1
   animation:
@@ -2989,7 +2989,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleA B
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_a2
   animation:
@@ -3018,7 +3018,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleA C
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_a3
   animation:
@@ -3047,7 +3047,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleB A
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_b1
   animation:
@@ -3076,7 +3076,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleB B
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_b2
   animation:
@@ -3105,7 +3105,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleB C
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_b3
   animation:
@@ -3134,7 +3134,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleC A
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_c1
   animation:
@@ -3163,7 +3163,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleC B
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_c2
   animation:
@@ -3192,7 +3192,7 @@ actors:
     node: Sword
 - descriptor: Peasant Elf FemaleC C
   model: worlds/mm7/models/mm7_m322.glb
-  scale: 87.23
+  scale: 99.97
   yaw_offset: -1.570796327
   skin: m322_c3
   animation:
@@ -4150,7 +4150,7 @@ actors:
 # MM7 Peasant Human1 Male (batch K, mm7_m352_claude; reduced mm7_m352_reduce_claude): 9 skins (tunic/hair/beard ramps, palettes 353-361); peasants walk for run and attack (native).
 - descriptor: Peasant Human1 MaleA A
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_aa
   animation:
@@ -4175,7 +4175,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleA B
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_ab
   animation:
@@ -4200,7 +4200,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleA C
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_ac
   animation:
@@ -4225,7 +4225,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleB A
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_ba
   animation:
@@ -4250,7 +4250,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleB B
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_bb
   animation:
@@ -4275,7 +4275,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleB C
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_bc
   animation:
@@ -4300,7 +4300,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleC A
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_ca
   animation:
@@ -4325,7 +4325,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleC B
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_cb
   animation:
@@ -4350,7 +4350,7 @@ actors:
 
 - descriptor: Peasant Human1 MaleC C
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_cc
   animation:
@@ -4375,7 +4375,7 @@ actors:
 # MM7 Peasant Human1 Female (batch K, mm7_m342_claude; reduced mm7_m342_reduce_claude): robe chains, legs under the skirt, 9 skins (dress/hair, palettes 343-351).
 - descriptor: Peasant Human1 FemaleA A
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_aa
   animation:
@@ -4400,7 +4400,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleA B
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_ab
   animation:
@@ -4425,7 +4425,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleA C
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_ac
   animation:
@@ -4450,7 +4450,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleB A
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_ba
   animation:
@@ -4475,7 +4475,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleB B
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_bb
   animation:
@@ -4500,7 +4500,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleB C
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_bc
   animation:
@@ -4525,7 +4525,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleC A
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_ca
   animation:
@@ -4550,7 +4550,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleC B
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_cb
   animation:
@@ -4575,7 +4575,7 @@ actors:
 
 - descriptor: Peasant Human1 FemaleC C
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_cc
   animation:
@@ -4600,7 +4600,7 @@ actors:
 # MM7 Peasant Human2 Male (batch K, mm7_m362_claude; reduced mm7_m362_reduce_claude): sheathed rapier in the body mesh, 9 skins (palettes 363-371).
 - descriptor: Peasant Human2 MaleA A
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_aa
   animation:
@@ -4625,7 +4625,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleA B
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_ab
   animation:
@@ -4650,7 +4650,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleA C
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_ac
   animation:
@@ -4675,7 +4675,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleB A
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_ba
   animation:
@@ -4700,7 +4700,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleB B
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_bb
   animation:
@@ -4725,7 +4725,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleB C
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_bc
   animation:
@@ -4750,7 +4750,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleC A
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_ca
   animation:
@@ -4775,7 +4775,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleC B
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_cb
   animation:
@@ -4800,7 +4800,7 @@ actors:
 
 - descriptor: Peasant Human2 MaleC C
   model: worlds/mm7/models/mm7_m362.glb
-  scale: 91.3
+  scale: 105.62
   yaw_offset: -1.570796327
   skin: m362_cc
   animation:
@@ -4825,7 +4825,7 @@ actors:
 # MM7 Peasant Human2 Female (batch K, mm7_m372_claude; reduced mm7_m372_reduce_claude): robe and bell-sleeve chains, legs under the robe; outfits B and C share palettes 376-378 (6 skins).
 - descriptor: Peasant Human2 FemaleA A
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_aa
   animation:
@@ -4850,7 +4850,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleA B
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_ab
   animation:
@@ -4875,7 +4875,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleA C
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_ac
   animation:
@@ -4900,7 +4900,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleB A
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_ba
   animation:
@@ -4925,7 +4925,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleB B
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_bb
   animation:
@@ -4950,7 +4950,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleB C
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_bc
   animation:
@@ -4975,7 +4975,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleC A
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_ba
   animation:
@@ -5000,7 +5000,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleC B
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_bb
   animation:
@@ -5025,7 +5025,7 @@ actors:
 
 - descriptor: Peasant Human2 FemaleC C
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_bc
   animation:

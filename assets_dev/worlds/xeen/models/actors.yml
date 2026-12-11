@@ -9918,7 +9918,7 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Alicia the Just
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_aa
   animation:
@@ -9944,7 +9944,7 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Princess Sheewana
   model: worlds/mm7/models/mm7_m372.glb
-  scale: 100.2
+  scale: 102.9
   yaw_offset: -1.570796327
   skin: m372_aa
   animation:
@@ -10335,7 +10335,7 @@ actors:
   skin: xvam_d
 - descriptor: Xeen Camilla the Captured
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_ab
   animation:
@@ -10361,7 +10361,7 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Aretha the Helpless
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_ba
   animation:
@@ -10387,7 +10387,7 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Isabella the Victim
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 97.8958
+  scale: 102.77
   yaw_offset: -1.570796327
   skin: m342_ca
   animation:
@@ -10413,7 +10413,7 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Rhett the Wimp
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 103.739
+  scale: 105.74
   yaw_offset: -1.570796327
   skin: m352_aa
   animation:
