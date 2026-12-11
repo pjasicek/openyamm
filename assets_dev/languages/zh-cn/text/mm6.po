@@ -1525,10 +1525,7 @@ msgstr "记忆模块已恢复。"
 #: assets_dev/worlds/mm6/events/maps/outa1.lua:102
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            Itotecthothesaip"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"石运西在"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nItotecthothesaip"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outa1.lua:22
@@ -1583,10 +1580,7 @@ msgstr "法力临时 +100。"
 #: assets_dev/worlds/mm6/events/maps/outa2.lua:182
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            nhrh_aherheatvdi"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"，转下龙"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nnhrh_aherheatvdi"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outa2.lua:42
@@ -1602,10 +1596,7 @@ msgstr "返老还童！"
 #: assets_dev/worlds/mm6/events/maps/outa3.lua:52
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _etecpe__ersoede"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"你的方的"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\n_etecpe__ersoede"
 
 # imported from terms.mm6.po
 #: assets_dev/worlds/mm6/events/maps/outb1.lua:203
@@ -1641,10 +1632,7 @@ msgstr "元素抗性永久 +5。"
 #: assets_dev/worlds/mm6/events/maps/outb1.lua:326
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            t_haat_lt__en_lc"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"就太，故"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nt_haat_lt__en_lc"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outb1.lua:58
@@ -1735,10 +1723,7 @@ msgstr "+50 法术值已恢复。"
 #: assets_dev/worlds/mm6/events/maps/outb2.lua:834
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            hd_scawehSfdewee"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"赢阳船乡"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nhd_scawehSfdewee"
 
 # imported from terms.engine.po
 #: assets_dev/worlds/mm6/events/maps/outb2.lua:854
@@ -1783,10 +1768,7 @@ msgstr "所有属性永久 +20。"
 #: assets_dev/worlds/mm6/events/maps/outb3.lua:245
 msgid ""
 "\"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            erbthieaeuu,_o'd\""
-msgstr ""
-"“方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"erbthieaeuu,_o'd”"
+msgstr "“方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nerbthieaeuu,_o'd\""
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outb3.lua:44
@@ -1847,10 +1829,7 @@ msgstr "耐力永久 +5。"
 #: assets_dev/worlds/mm6/events/maps/outc1.lua:496
 msgid ""
 "\"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _ay,enis_nn_ans.\""
-msgstr ""
-"“方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"_ay,enis_nn_ans.”"
+msgstr "“方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\n_ay,enis_nn_ans.\""
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outc1.lua:85
@@ -1923,10 +1902,7 @@ msgstr "嗝……"
 #: assets_dev/worlds/mm6/events/maps/outc2.lua:783
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            lg____gtS_cln;__"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"破而贮部"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nlg____gtS_cln;__"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outc3.lua:66
@@ -1942,10 +1918,7 @@ msgstr "耐力永久 +2。"
 #: assets_dev/worlds/mm6/events/maps/outc3.lua:763
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            aoflo'h.hbtid_p_"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"解藏藏一"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\naoflo'h.hbtid_p_"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outd1.lua:104
@@ -1998,10 +1971,7 @@ msgstr "那把剑纹丝不动！"
 #: assets_dev/worlds/mm6/events/maps/outd1.lua:615
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            nnaifnt_ieif_tu_"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"谜。，个"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nnnaifnt_ieif_tu_"
 
 #: assets_dev/worlds/mm6/events/maps/outd1_1.lua:3
 msgid "Silver Cove guard hostility fixup"
@@ -2062,10 +2032,7 @@ msgstr "+20 法术值已恢复。"
 #: assets_dev/worlds/mm6/events/maps/outd2.lua:752
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            d_re_e_Hpfotyhz_"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"题抬为不"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nd_re_e_Hpfotyhz_"
 
 # imported from terms.mm6.po
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
@@ -2111,10 +2078,7 @@ msgstr "生命值全部恢复。"
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:546
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _t_staoi_on_oiz_"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"之起当起"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\n_t_staoi_on_oiz_"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/outd3.lua:82
@@ -2162,10 +2126,7 @@ msgstr "魔法抗性临时 +20。"
 #: assets_dev/worlds/mm6/events/maps/oute1.lua:163
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            oon_htfdorstusl_"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"荣那时眼"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\noon_htfdorstusl_"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/oute1.lua:36
@@ -2208,10 +2169,7 @@ msgstr "幸运临时 +20。"
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:439
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            f_oteh__fe_h__e_"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"光块尚的"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\nf_oteh__fe_h__e_"
 
 # machine translation (Claude, the status message without its full stop), review
 #: assets_dev/worlds/mm6/events/maps/oute2.lua:71
@@ -2294,10 +2252,7 @@ msgstr "你把钱傻乎乎地扔进井里，钱包顿时轻了不少。"
 #: assets_dev/worlds/mm6/events/maps/oute3.lua:719
 msgid ""
 "The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _nrh__tf__cehr__"
-msgstr ""
-"方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n"
-"\n"
-"。大在东"
+msgstr "方尖碑的表面摸上去像血一样温热。你收回手时，一段文字浮现眼前：\n\n_nrh__tf__cehr__"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/oute3_1.lua:3
