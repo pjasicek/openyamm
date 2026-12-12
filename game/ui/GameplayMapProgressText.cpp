@@ -80,6 +80,11 @@ std::string GameplayMapProgressBar::popupBody(const RulesetMapProgress &progress
                     {{"alive", alive}, {"hidden", int64_t(progress.hidden)}})
                 : Engine::tr("Alive: {alive}", {{"alive", alive}}));
 
+        if (showsRemainingMonsters(progress))
+        {
+            lines.push_back(Engine::tr("The journal map marks them in red"));
+        }
+
         if (progress.revival)
         {
             lines.push_back(progress.revivalPassed ? Engine::tr("Dead rise again on leaving: no longer")
@@ -99,5 +104,14 @@ std::string GameplayMapProgressBar::popupBody(const RulesetMapProgress &progress
     }
 
     return body;
+}
+
+bool GameplayMapProgressBar::showsRemainingMonsters(const RulesetMapProgress &progress)
+{
+    constexpr int AlwaysMarkedCount = 2;
+    const int alive = progress.counted - progress.slain;
+
+    return progress.kind != RulesetMapProgress::Kind::Arena && alive > 0
+        && (alive <= AlwaysMarkedCount || alive * 20 < progress.counted);
 }
 }

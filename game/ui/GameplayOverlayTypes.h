@@ -908,6 +908,9 @@ struct GameplayOverlayInteractionState
     // The map progress bar's numbers (GameplayMapProgressBar): the count walks every actor of the map, and the bar,
     // its tab's bounds and the solo HUD's buff rows all ask for it in one frame.
     HudReading<std::optional<RulesetMapProgress>, const IGameplayWorldRuntime *> mapProgress;
+    // Where the journal map marks the map's last living monsters (GameplayMapProgressBar::showsRemainingMonsters),
+    // empty when it marks none: found by the same walk.
+    HudReading<std::vector<GameplayWorldPoint>, const IGameplayWorldRuntime *> remainingMonsterMarks;
     // A solo run's action-bar swap slot (a weapon slot with id 1) was pressed: swap the melee weapon and the bow.
     bool soloWeaponSwapRequested = false;
     // A solo run's action bar asked for a talent (its index in the talent table), used by the world interaction frame.

@@ -49,5 +49,8 @@ std::string percentText(double percent);
 std::string tabText(const RulesetMapProgress &progress, bool percentOnly);
 // The popup's body lines, one per line.
 std::string popupBody(const RulesetMapProgress &progress);
+// Whether the journal map marks the map's living counted monsters as red dots: once fewer than 5 % of the counted are
+// left, and always the last two (a small map's 5 % is less than one monster). Hidden ones are never marked.
+bool showsRemainingMonsters(const RulesetMapProgress &progress);
 }
 }

@@ -149,3 +149,37 @@ TEST_CASE("Map progress popup and Standard rules (maw_map_progress)")
     const OpenYAMM::Tests::PartySpellTestWorldRuntime world;
     CHECK_FALSE(standard.mapProgress(world));
 }
+
+TEST_CASE("Map progress: the journal map marks the last monsters (maw_map_progress)")
+{
+    const MawMapProgressFacts facts;
+    const auto marks = [&facts](int counted, int slain, int hidden = 0)
+    {
+        return GameplayMapProgressBar::showsRemainingMonsters(*mawMapProgress(
+            kills("d05.blv", true, counted, slain, hidden), facts));
+    };
+
+    // Fewer than 5 % of the counted: 18 of 363 are, 19 are not; hidden ones do not count.
+    CHECK(marks(363, 345));
+    CHECK_FALSE(marks(363, 344));
+    CHECK(marks(363, 345, 6));
+    // Past completion while some still live (292 of 300 completes), and none when every one is slain.
+    CHECK(marks(300, 292));
+    CHECK_FALSE(marks(300, 300));
+    // A small map's last two, though they are more than 5 %.
+    CHECK(marks(12, 10));
+    CHECK_FALSE(marks(12, 9));
+
+    const std::optional<RulesetMapProgress> progress = mawMapProgress(kills("d05.blv", true, 300, 290), facts);
+    CHECK_NE(GameplayMapProgressBar::popupBody(*progress).find("Alive: 10\nThe journal map marks them in red"),
+        std::string::npos);
+    CHECK_EQ(GameplayMapProgressBar::popupBody(*mawMapProgress(kills("d05.blv", true, 300, 112), facts))
+                 .find("journal map"),
+        std::string::npos);
+
+    // Never in the Arena.
+    MawMapProgressFacts arena;
+    arena.arenaLevel = 5;
+    arena.arenaPercent = 99;
+    CHECK_FALSE(GameplayMapProgressBar::showsRemainingMonsters(*mawMapProgress(kills("d42.blv", true, 40, 39), arena)));
+}

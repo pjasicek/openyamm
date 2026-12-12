@@ -36,6 +36,7 @@
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplayJournalMapUi.h"
 #include "game/ui/GameplayMapEntrances.h"
+#include "game/ui/GameplayMapProgressBar.h"
 #include "game/render/QuestMarkerGeometry.h"
 #include "game/tables/JournalQuestTable.h"
 #include "game/ui/GameplayJournalAuras.h"
@@ -676,6 +677,103 @@ void renderRuntimeMapNotes(
     }
 }
 
+// The map's last living counted monsters as red dots with a dark rim, over the notes and under the party's arrow, once
+// few are left (GameplayMapProgressBar::showsRemainingMonsters): a Discord request, to find the last ones a map's
+// completion needs. Only where the rules give a map progress (MAW); the ones the map hides stay unmarked.
+void renderJournalRemainingMonsters(
+    GameplayScreenRuntime &context,
+    const GameplayScreenRuntime::ResolvedHudLayoutElement &mapResolved,
+    const GameplayUiController::JournalScreenState &journalScreen,
+    const GameplayMinimapState *pMinimapState)
+{
+    constexpr uint32_t DotColor = 0xff1c1ce6u;
+    constexpr uint32_t RimColor = 0xff000000u;
+    constexpr float DotLogicalSize = 4.0f;
+    const Party *pParty = context.partyReadOnly();
+    const IGameplayWorldRuntime *pWorld = context.worldRuntime();
+
+    if (pParty == nullptr || pWorld == nullptr)
+    {
+        return;
+    }
+
+    // Both walks run at most once a tenth of a second, as the progress bar's.
+    constexpr uint64_t MaxAgeMilliseconds = 100;
+    const std::vector<GameplayWorldPoint> &marks = context.interactionState().remainingMonsterMarks.get(pWorld,
+        SDL_GetTicks(), MaxAgeMilliseconds,
+        [pParty, pWorld]()
+        {
+            std::vector<GameplayWorldPoint> found;
+            const std::optional<RulesetMapProgress> progress = pParty->rules().monsters.mapProgress(*pWorld);
+            MapKillProgress kills;
+
+            if (!progress || !GameplayMapProgressBar::showsRemainingMonsters(*progress)
+                || !pWorld->mapKillProgress(kills))
+            {
+                return found;
+            }
+
+            for (const size_t actorIndex : kills.remainingActors)
+            {
+                GameplayActorRulesView actor;
+
+                if (pWorld->actorRulesView(actorIndex, actor) && !actor.isDead && !actor.isInvisible)
+                {
+                    found.push_back({actor.preciseX, actor.preciseY, actor.preciseZ});
+                }
+            }
+
+            return found;
+        });
+    std::vector<GameplayJournalMapPoint> points;
+
+    for (const GameplayWorldPoint &mark : marks)
+    {
+        points.push_back(gameplayJournalWorldToScreen(mark.x, mark.y, mapResolved.x, mapResolved.y,
+            mapResolved.width, mapResolved.height, journalScreen, pMinimapState));
+    }
+
+    const std::optional<GameplayScreenRuntime::HudTextureHandle> dotTexture = points.empty()
+        ? std::nullopt
+        : context.gameplayUiRuntime().ensureSolidHudTextureLoaded("__journal_remaining_monster__", DotColor);
+    const std::optional<GameplayScreenRuntime::HudTextureHandle> rimTexture = points.empty()
+        ? std::nullopt
+        : context.gameplayUiRuntime().ensureSolidHudTextureLoaded("__journal_remaining_monster__", RimColor);
+
+    if (!dotTexture || !rimTexture)
+    {
+        return;
+    }
+
+    const float dotSize = std::max(3.0f, std::round(DotLogicalSize * mapResolved.scale));
+    const float rimSize = std::max(1.0f, std::round(mapResolved.scale));
+    std::vector<GameplayHudBatchQuad> quads;
+
+    // Every rim first, so a pack of monsters reads as one red patch inside one rim.
+    for (const bool dots : {false, true})
+    {
+        const float size = dots ? dotSize : dotSize + 2 * rimSize;
+
+        for (const GameplayJournalMapPoint &point : points)
+        {
+            GameplayHudBatchQuad quad = {};
+            quad.textureHandle = dots ? dotTexture->textureHandle : rimTexture->textureHandle;
+            quad.x = std::round(point.x - dotSize * 0.5f) - (dots ? 0 : rimSize);
+            quad.y = std::round(point.y - dotSize * 0.5f) - (dots ? 0 : rimSize);
+            quad.width = size;
+            quad.height = size;
+            quad.clipped = true;
+            quad.scissorX = uint16_t(std::max(0.0f, std::floor(mapResolved.x)));
+            quad.scissorY = uint16_t(std::max(0.0f, std::floor(mapResolved.y)));
+            quad.scissorWidth = uint16_t(std::max(0.0f, std::ceil(mapResolved.width)));
+            quad.scissorHeight = uint16_t(std::max(0.0f, std::ceil(mapResolved.height)));
+            quads.push_back(quad);
+        }
+    }
+
+    context.submitHudQuadBatch(quads);
+}
+
 float resolvedLayoutFontScale(const GameplayScreenRuntime::HudLayoutElement &layout, float scale);
 
 // A journal map quest marker under the pointer: its door and where and how large it is drawn.
@@ -1059,6 +1157,7 @@ void renderJournalVectorMap(
     renderRuntimeMapNotes(context, mapResolved, journalScreen, pins, &minimapState);
     const JournalQuestMarkerHover questHover =
         renderJournalQuestMarkerDoors(context, mapResolved, journalScreen, &minimapState);
+    renderJournalRemainingMonsters(context, mapResolved, journalScreen, &minimapState);
 
     const GameplayJournalMapPoint markerPoint = gameplayJournalWorldToScreen(
         context.partyX(),
@@ -5055,6 +5154,8 @@ void GameplayPartyOverlayRenderer::renderJournalOverlay(GameplayScreenRuntime &c
                         mapPins,
                         hasMinimapState ? &minimapState : nullptr);
                     const JournalQuestMarkerHover questHover = renderJournalQuestMarkerDoors(
+                        context, *mapResolved, journalScreen, hasMinimapState ? &minimapState : nullptr);
+                    renderJournalRemainingMonsters(
                         context, *mapResolved, journalScreen, hasMinimapState ? &minimapState : nullptr);
 
                     const GameplayJournalMapPoint markerPoint = gameplayJournalWorldToScreen(
