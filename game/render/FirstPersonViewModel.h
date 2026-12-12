@@ -100,6 +100,7 @@ public:
         float partyY = 0.0f;
         float yawRadians = 0.0f;
         Kit kit;
+        uint32_t armRaceId = 0;
         // A swing gameplay started and waits on (its blow is reported in Output), and the member's melee recovery
         // when it started: the swing plays fast enough to reach its chain point when the recovery ends.
         uint32_t swingSerial = 0;
@@ -168,6 +169,7 @@ public:
     static Kit dragonKit();
     // The engine's model for a kit: the dragon's forelegs for the claws, the arms for everything else.
     static std::string packagedModelPath(const Kit &kit);
+    static uint32_t armVariant(const Engine::ModelAsset &arms, uint32_t raceId);
     // The claws' blow for a combo step (as comboAction): right and left rakes as the chain keys hand on, the fifth
     // blow of each round the bite (the power attack's slot).
     static std::string clawsAction(uint32_t step, char side);

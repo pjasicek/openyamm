@@ -16,7 +16,9 @@ B=level_generation/props/items_claude/blasters_20261212
 mkdir -p $B/work
 python3 $B/bake.py $W/work/arms_hd_human.glb $W/work/arms_hd_human.textkeys.json \
   $B/work/arms.glb $B/work/arms.textkeys.json || { echo "blaster bake failed"; exit 1; }
-tools/heavy.sh 8 python3 tools/install_model.py $B/work/arms.glb --view-model --name arms.glb \
+python3 level_generation/solo_action_arms_20261113/scripts/apply_arm_skins.py \
+  $B/work/arms.glb $B/work/arms_skinned.glb || exit 1
+tools/heavy.sh 8 python3 tools/install_model.py $B/work/arms_skinned.glb --view-model --name arms.glb \
   || { echo "install failed"; exit 1; }
 cp $B/work/arms.textkeys.json $K.whirlwind.tmp && chmod 644 $K.whirlwind.tmp && mv -f $K.whirlwind.tmp $K \
   || { echo "text keys not installed"; exit 1; }

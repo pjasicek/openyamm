@@ -3092,11 +3092,13 @@ void ModelRenderer::render(
 }
 
 void ModelRenderer::renderPortrait(const ModelInstanceSystem &instances, ModelInstanceHandle handle, uint16_t viewId,
-    const std::array<float, 3> &cameraPosition, const ModelRenderLighting &lighting)
+    const std::array<float, 3> &cameraPosition, const ModelRenderLighting &lighting, bool singleVariant)
 {
     const std::shared_ptr<const ModelAsset> asset = instances.sharedAsset(handle);
     const ModelPose *pPose = instances.pose(handle, false);
-    const AssetResources *pResources = bgfx::isValid(m_programHandle) ? prepare(asset) : nullptr;
+    const uint32_t variant = instances.materialVariant(handle);
+    const AssetResources *pResources = bgfx::isValid(m_programHandle)
+        ? prepare(asset, nullptr, singleVariant ? std::optional(variant) : std::nullopt) : nullptr;
     if (asset == nullptr || pPose == nullptr || pResources == nullptr)
     {
         return;
@@ -3124,7 +3126,6 @@ void ModelRenderer::renderPortrait(const ModelInstanceSystem &instances, ModelIn
     bgfx::setUniform(m_glowUniformHandle, noGlow);
 
     std::vector<Draw> draws;
-    const uint32_t variant = instances.materialVariant(handle);
     for (size_t nodeIndex = 0; nodeIndex < asset->nodes.size(); ++nodeIndex)
     {
         const int meshIndex = asset->nodes[nodeIndex].meshIndex;
@@ -3324,7 +3325,7 @@ ModelRenderer::PreparedTextures ModelRenderer::prepareTextures(
 }
 
 const ModelRenderer::AssetResources *ModelRenderer::prepare(std::shared_ptr<const ModelAsset> asset,
-    PreparedTextures *pPrepared)
+    PreparedTextures *pPrepared, std::optional<uint32_t> onlyVariant)
 {
     if (asset == nullptr)
     {
@@ -3333,11 +3334,17 @@ const ModelRenderer::AssetResources *ModelRenderer::prepare(std::shared_ptr<cons
     const auto existing = m_assets.find(asset.get());
     if (existing != m_assets.end())
     {
-        return &existing->second;
+        if (!existing->second.onlyVariant || existing->second.onlyVariant == onlyVariant)
+        {
+            return &existing->second;
+        }
+        destroy(existing->second);
+        m_assets.erase(existing);
     }
 
     AssetResources resources;
     resources.asset = asset;
+    resources.onlyVariant = onlyVariant;
     resources.textures.reserve(asset->materials.size() * 3);
     resources.materialTextures.reserve(asset->materials.size());
     const auto textureFor = [&](const MaterialImageUse &use)
@@ -3379,8 +3386,29 @@ const ModelRenderer::AssetResources *ModelRenderer::prepare(std::shared_ptr<cons
     };
     try
     {
+        std::vector<bool> used;
+        if (onlyVariant)
+        {
+            used.resize(asset->materials.size());
+            for (const ModelMesh &mesh : asset->meshes)
+            {
+                for (const ModelPrimitive &primitive : mesh.primitives)
+                {
+                    const int index = primitive.materialIndices[*onlyVariant];
+                    if (index >= 0)
+                    {
+                        used[index] = true;
+                    }
+                }
+            }
+        }
         for (const ModelMaterial &material : asset->materials)
         {
+            if (onlyVariant && !used[resources.materialTextures.size()])
+            {
+                resources.materialTextures.emplace_back();
+                continue;
+            }
             const auto uses = materialImageUses(material);
             resources.materialTextures.push_back({
                 textureFor(uses[0]),

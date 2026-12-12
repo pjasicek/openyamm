@@ -106,13 +106,13 @@ Lessons from the prototype (mm8 vampire, `reference/oblivion_poc/glb/arms_own_hu
 What a texture cannot do: claws (troll, vampire, goblin), the minotaur's thick hands, the undead's bones (route B's
 lich graft has them), dwarf and minotaur proportions. Those come from route B's per-race meshes.
 
-## Engine hook (not built)
+## Installed skins (2026-12-12)
 
-The arms are one GLB per `[debug] view_model_path`. For race skins the presentation needs: pick
-`<stem>_<race>.glb` beside the configured path when it exists (race id from the active member, names: human, vampire,
-darkelf, minotaur, troll, undead, elf, goblin, dwarf, zombie), falling back to the configured file. One branch in
-`GameApplication::renderFirstPersonViewModel` before `ensureLoaded`; `FirstPersonViewModel` already reloads on a
-path change.
+The [solo arms](../../devdocs/solo_action/README.md#installed-skins-2026-12-12) now use five material variants on
+the current animated source. The prototype GLBs here are historical. Reinstalling one would lose newer clips.
+Both animation installers run `scripts/apply_arm_skins.py` on the fresh human bake before installation. It takes
+the variants from `assets_source/engine/view_model/arms.glb` and checks that the original UVs still match.
+The troll and minotaur colour and normal maps start at the engine's 2K mip to keep the GLB below 100 MiB.
 
 ## Credits
 

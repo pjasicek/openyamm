@@ -12,6 +12,7 @@
 #include <chrono>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -241,9 +242,10 @@ public:
     // inspect preview. It draws whether or not the instance is visible to the world passes (a portrait instance stays
     // hidden from them), without sun shadows, hover outline or a change of sky environment, and leaves the world
     // views' LOD and attachment state untouched. The caller sets viewId's frame buffer and transform; the view should
-    // be sequential, as the draws share uniforms set once.
+    // be sequential, as the draws share uniforms set once. A private model such as the first-person arms can keep
+    // only the displayed variant's textures resident.
     void renderPortrait(const ModelInstanceSystem &instances, ModelInstanceHandle handle, uint16_t viewId,
-        const std::array<float, 3> &cameraPosition, const ModelRenderLighting &lighting);
+        const std::array<float, 3> &cameraPosition, const ModelRenderLighting &lighting, bool singleVariant = false);
     // Water reflection of the static groups and creatures, drawn into viewId from the reflected camera. The main
     // view's LOD state stays untouched; nothing is culled (the mirrored view flips winding) and there are no hover
     // outlines or foliage prepass. The caller sets u_worldClipPlane, which fs_model clips against.
@@ -305,6 +307,7 @@ private:
             bgfx::TextureHandle handle = BGFX_INVALID_HANDLE;
         };
         std::shared_ptr<const ModelAsset> asset;
+        std::optional<uint32_t> onlyVariant;
         std::vector<Texture> textures;
         std::vector<MaterialTextures> materialTextures;
         mutable std::vector<RecoloredRamps> recoloredRamps;
@@ -320,7 +323,8 @@ private:
 
     // Decodes every texture these assets need that is not resident yet, in parallel (preloads only).
     PreparedTextures prepareTextures(const std::vector<std::shared_ptr<const ModelAsset>> &assets) const;
-    const AssetResources *prepare(std::shared_ptr<const ModelAsset> asset, PreparedTextures *pPrepared = nullptr);
+    const AssetResources *prepare(std::shared_ptr<const ModelAsset> asset, PreparedTextures *pPrepared = nullptr,
+        std::optional<uint32_t> onlyVariant = std::nullopt);
     void pruneUnusedAssets();
     void destroy(AssetResources &resources);
     // The draws of one LOD mesh at a node of a posed instance.

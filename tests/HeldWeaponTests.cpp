@@ -1,3 +1,5 @@
+#include "engine/AssetFileSystem.h"
+#include "engine/AssetScaleTier.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/party/Party.h"
 #include "game/render/FirstPersonViewModel.h"
@@ -538,6 +540,38 @@ TEST_CASE("pole weapons: spears, tridents, polearms and poleaxes get the pole se
         poles += ViewModel::poleKind(grip.kind) ? 1 : 0;
     }
     CHECK(poles >= 40);
+}
+
+TEST_CASE("first-person arms select the race skin on both hands and forearms")
+{
+    const std::filesystem::path root = OPENYAMM_SOURCE_DIR;
+    Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(root, root / "assets_dev", Engine::AssetScaleTier::X1));
+    const Engine::ModelLoadResult loaded = Engine::GltfModelLoader().load(assets,
+        FirstPersonViewModel::packagedModelPath({}));
+    REQUIRE_MESSAGE(loaded, loaded.error);
+    const Engine::ModelAsset &arms = *loaded.asset;
+    const std::array<std::string, 12> skins = {
+        "", "vampire", "darkelf", "minotaur", "troll", "", "", "", "goblin", "", "", "goblin"};
+    for (uint32_t race = 0; race < skins.size(); ++race)
+    {
+        CAPTURE(race);
+        const uint32_t variant = FirstPersonViewModel::armVariant(arms, race);
+        if (skins[race].empty())
+        {
+            CHECK(variant == 0);
+            continue;
+        }
+        REQUIRE(variant != 0);
+        CHECK(arms.findMaterialVariant(skins[race]) == variant);
+        for (const Engine::ModelMesh &mesh : arms.meshes)
+        {
+            for (const Engine::ModelPrimitive &primitive : mesh.primitives)
+            {
+                CHECK(primitive.materialIndices.at(variant) != primitive.materialIndices.front());
+            }
+        }
+    }
 }
 
 TEST_CASE("dragon view model: a dragon gets the clawed forelegs, everyone else the arms")

@@ -1245,6 +1245,7 @@ FirstPersonViewModel::Output FirstPersonViewModel::update(const Input &input)
     {
         return output;
     }
+    m_instances.setMaterialVariant(m_handle, armVariant(*m_asset, input.armRaceId));
     const float delta = std::max(input.deltaSeconds, 0.0f);
     m_clock += delta;
     if (m_trace && (input.memberRecoverySeconds > 0.0f) != (m_lastMemberRecovery > 0.0f))
@@ -1666,7 +1667,7 @@ void FirstPersonViewModel::render(Engine::ModelRenderer &renderer, bgfx::FrameBu
     bgfx::setUniform(m_worldClipPlaneUniform, noClip);
     const Engine::ModelRenderLighting lighting = pScene != nullptr
         ? sceneViewModelLighting(*pScene, yawRadians, pitchRadians, eye) : viewModelLighting();
-    renderer.renderPortrait(m_instances, m_handle, viewId, {eye.x, eye.y, eye.z}, lighting);
+    renderer.renderPortrait(m_instances, m_handle, viewId, {eye.x, eye.y, eye.z}, lighting, true);
     if (m_bowShown && m_instances.contains(m_bowHandle))
     {
         renderer.renderPortrait(m_instances, m_bowHandle, viewId, {eye.x, eye.y, eye.z}, lighting);

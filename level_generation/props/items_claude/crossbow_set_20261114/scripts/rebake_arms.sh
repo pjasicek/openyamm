@@ -32,7 +32,9 @@ for r in $RACES; do
   echo "$r: $(tail -1 "$TMP/$r.xbow.log" | sed 's/ and .*//'); pole: $(tail -1 "$TMP/$r.pole.log" | sed 's/ and .*//');"\
     "whirlwind: $(tail -1 "$TMP/$r.spin.log")"
   if [ "$r" = human ]; then
-    python3 tools/install_model.py $G/arms_hd_human.glb --view-model --name arms.glb || { echo "install failed"; exit 1; }
+    python3 level_generation/solo_action_arms_20261113/scripts/apply_arm_skins.py \
+      $G/arms_hd_human.glb "$TMP/arms.glb" || exit 1
+    python3 tools/install_model.py "$TMP/arms.glb" --view-model || { echo "install failed"; exit 1; }
     cp $G/arms_hd_human.textkeys.json assets_dev/engine/view_model/arms.textkeys.json
   fi
 done

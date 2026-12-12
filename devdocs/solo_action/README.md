@@ -95,8 +95,8 @@ installed GLBs are sources in `assets_source/engine/view_model/` (install with `
 `*.textkeys.json` stay there beside them; they ship (see above). They are a stand-in for our
 own arms; the engine side does not depend on them beyond the clip and node names below.
 
-- A solo run draws the engine's arms, `assets_dev/engine/view_model/arms.glb` (since 2026-11-14 the HD human arms,
-  `arms_hd_human.glb`: hands, forearms, 147 first-person clips), loaded through the packages like any asset.
+- A solo run draws the engine's hands and forearms, `assets_dev/engine/view_model/arms.glb`, loaded through the
+  packages like any asset. The active member's paperdoll selects the skin (see below).
   `[debug] view_model_path` names another arms GLB on disk instead (another race, `arms_full.glb`). Weapons
   and the shield are separate GLBs beside it (`w_*.glb`, `s_steelshield.glb`) in the space of the node they hang on
   (`Weapon`, `Bip01 L ForearmTwist`); `<arms>.textkeys.json` holds Oblivion's text keys.
@@ -324,7 +324,19 @@ Full record: [level_generation/solo_action_arms_20261113/README.md](../../level_
   so it proves the rig contract but is not the shippable arm.
 - **Recommendation:** route A for the prototype now; for shipping, a dedicated first-person arm pair of our own built
   in the first-person bind pose (HD masters, Meshy, playbook hand gate), then this UV, 4K paint and detail pass.
-- **Engine hook (not built):** pick `<stem>_<race>.glb` beside `[debug] view_model_path` by the active member's race.
+
+### Installed skins (2026-12-12)
+
+The source `assets_source/engine/view_model/arms.glb` carries five named `KHR_materials_variants` on both meshes.
+Preserve them when adding clips. The old `arms_hd_<race>.glb` files above predate some clips and are only references.
+The vampire, dark elf and goblin use colour ramps fitted to the prototype paints on the human texture. The troll and
+minotaur use their own colour, normal and metallic-roughness maps on the same UVs. All share the rig and text keys.
+
+`FirstPersonViewModel::armVariant` follows the active paperdoll's race. Lizardfolk use the goblin's olive skin.
+Other humanoids, including undead and liches, keep the default. Dragons keep their forelegs and a standalone debug
+model keeps its own material. The renderer uploads only the selected skin for the arms. To compare in a solo run,
+hold `viewmodel pose handtohandidle 0.6` with `viewmodel kit handtohand none 0` and use `doll 1 portrait <id>`
+with 13 (vampire), 17 (dark elf), 56 (goblin), 24 (troll), 21 (minotaur), 79 (lizardfolk) or 1 (default).
 
 ## Open decisions
 

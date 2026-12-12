@@ -12281,12 +12281,21 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
     const ClassAbilityLooks::WeaponGlow weaponGlow =
         pMember != nullptr ? ClassAbilityLooks::weaponGlow(*pMember) : ClassAbilityLooks::WeaponGlow();
     const bool glowTrail = link.weaponElement == 0 && weaponGlow.count > 0;
+    // Follow the visible paperdoll, including a portrait preview that leaves gameplay race unchanged.
+    uint32_t armRaceId = 0;
+    if (packagedArms && !dragon && pMember != nullptr)
+    {
+        const CharacterDollEntry *pDoll =
+            m_gameDataLoader.getCharacterDollTable().getCharacter(pMember->characterDataId);
+        armRaceId = pDoll != nullptr && pDoll->raceId >= 0 ? uint32_t(pDoll->raceId) : pMember->raceId;
+    }
     const FirstPersonViewModel::Output output = viewModel.update({
         .deltaSeconds = deltaSeconds,
         .partyX = world.partyX(),
         .partyY = world.partyY(),
         .yawRadians = world.gameplayCameraYawRadians(),
         .kit = kit,
+        .armRaceId = armRaceId,
         .swingSerial = link.swingSerial,
         .swingRecoverySeconds = link.swingRecoverySeconds,
         .actionSerial = link.actionSerial,

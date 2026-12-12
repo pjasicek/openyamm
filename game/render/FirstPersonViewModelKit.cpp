@@ -144,6 +144,27 @@ std::string FirstPersonViewModel::packagedModelPath(const Kit &kit)
     return kit.set == WeaponSet::Claws ? "engine/view_model/dragon_forelegs.glb" : "engine/view_model/arms.glb";
 }
 
+uint32_t FirstPersonViewModel::armVariant(const Engine::ModelAsset &arms, uint32_t raceId)
+{
+    // character_selection.yml race ids. Lizardfolk share the goblin's olive skin.
+    switch (raceId)
+    {
+        case 1:
+            return arms.findMaterialVariant("vampire").value_or(0);
+        case 2:
+            return arms.findMaterialVariant("darkelf").value_or(0);
+        case 3:
+            return arms.findMaterialVariant("minotaur").value_or(0);
+        case 4:
+            return arms.findMaterialVariant("troll").value_or(0);
+        case 8:
+        case 11:
+            return arms.findMaterialVariant("goblin").value_or(0);
+        default:
+            return 0;
+    }
+}
+
 std::string FirstPersonViewModel::clawsAction(uint32_t step, char side)
 {
     // Five blows a round as comboAction's: the claws have no chops or directional power attacks, so the fifth is the
