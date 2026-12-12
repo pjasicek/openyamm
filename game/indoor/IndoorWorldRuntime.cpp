@@ -18018,6 +18018,7 @@ bool IndoorWorldRuntime::tryStealFromActor(size_t actorIndex, uint32_t successRo
     }
 
     InventoryItem inventoryItem = stolenItem.item;
+    inventoryItem.stolen = true;
 
     if (inventoryItem.objectDescriptionId == 0)
     {

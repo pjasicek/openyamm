@@ -66,6 +66,7 @@ public:
     // showsCraftPreview: whether item popups add, in grey, what crafting would add to the item next (rules with
     // crafting: MAW). The craft_preview setting: always, while the Show Craftable Stats key is held, or never.
     static bool showsCraftPreview(GameplayScreenRuntime &context);
+    static void renderContrabandMark(GameplayScreenRuntime &context, float right, float top, float cellSize);
     static void renderItemRarityGlow(
         GameplayScreenRuntime &context,
         const InventoryItem &item,

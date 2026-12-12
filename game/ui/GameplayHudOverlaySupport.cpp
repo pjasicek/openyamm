@@ -2035,6 +2035,28 @@ bool GameplayHudOverlaySupport::showsCraftPreview(GameplayScreenRuntime &context
     return mode == "always" || (pInput != nullptr && pInput->action(KeyboardAction::ShowCraftableStats).held);
 }
 
+void GameplayHudOverlaySupport::renderContrabandMark(
+    GameplayScreenRuntime &context, float right, float top, float cellSize)
+{
+    // A no-entry sign in the corner of the item's cells, independent of the icon's transparent padding.
+    GameplayUiRuntime &ui = context.gameplayUiRuntime();
+    const auto rim = ui.ensureSolidHudTextureLoaded("__contraband_rim", 0xff10121bu);
+    const auto red = ui.ensureSolidHudTextureLoaded("__contraband_red", 0xff3026dau);
+    const auto ivory = ui.ensureSolidHudTextureLoaded("__contraband_bar", 0xffd5efffu);
+    if (!rim || !red || !ivory)
+    {
+        return;
+    }
+
+    const float size = std::round(cellSize * 0.44f);
+    const float inset = std::max(1.0f, std::round(size * 0.08f));
+    const float x = std::round(right) - size - inset;
+    const float y = std::round(top) + inset;
+    ui.submitHudTexturedEllipse(rim->textureHandle, x, y, size, size);
+    ui.submitHudTexturedEllipse(red->textureHandle, x + inset, y + inset, size - 2 * inset, size - 2 * inset);
+    context.submitHudTexturedQuad(*ivory, x + size * 0.21f, y + size * 0.4f, size * 0.58f, size * 0.2f);
+}
+
 void GameplayHudOverlaySupport::renderItemRarityGlow(
     GameplayScreenRuntime &context,
     const InventoryItem &item,

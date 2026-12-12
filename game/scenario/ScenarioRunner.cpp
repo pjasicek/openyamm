@@ -3915,7 +3915,7 @@ bool checkExpectedOutcome(
 }
 
 // grant_item: {item_id, count, member_index, power, state, enchant: [id, power], second_enchant: [id, power],
-// special, rarity, drop_level, item_power, charges, identified (default true), equip: slot, roll_level, boss, seed}: a
+// special, rarity, drop_level, item_power, charges, identified (default true), stolen, equip: slot, roll_level, boss, seed}: a
 // made-up item put into a member's pack, or worn with `equip` (crafting materials, potions of a power, enchanted
 // equipment). `roll_level` rolls its enchantments as the party's rules roll loot of that level (`boss` for a boss's);
 // `legendary` sets its legendary affix.
@@ -3942,6 +3942,7 @@ bool runGrantItem(
     item.standardEnchantPower = step.payload["power"].as<uint16_t>(item.standardEnchantPower);
     item.rulesetFields.craftState = step.payload["state"].as<uint16_t>(0);
     item.identified = step.payload["identified"].as<bool>(true);
+    item.stolen = step.payload["stolen"].as<bool>(false);
     item.currentCharges = step.payload["charges"].as<uint16_t>(item.currentCharges);
     item.specialEnchantId = step.payload["special"].as<uint16_t>(item.specialEnchantId);
     item.rulesetFields.lootRarity = step.payload["rarity"].as<uint8_t>(item.rulesetFields.lootRarity);

@@ -11607,6 +11607,13 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                                 pClip);
                         }
 
+                        if (item.stolen && cellsBottom - cellsTop >= gridMetrics.cellHeight * 0.6f)
+                        {
+                            GameplayHudOverlaySupport::renderContrabandMark(context,
+                                gridMetrics.x + float(item.gridX + item.width) * gridMetrics.cellWidth,
+                                cellsTop, std::min(gridMetrics.cellWidth, gridMetrics.cellHeight));
+                        }
+
                         if (inspectedCharacterCanAct)
                         {
                             GameplayRenderedInspectableHudItem inspectableItem = {};

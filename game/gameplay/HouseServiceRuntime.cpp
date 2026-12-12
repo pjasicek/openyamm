@@ -1682,7 +1682,7 @@ int HouseServiceRuntime::sellPrice(
 {
     const ItemDefinition *pItemDefinition = itemTable.get(item.objectDescriptionId);
 
-    if (pItemDefinition == nullptr)
+    if (item.stolen || pItemDefinition == nullptr)
     {
         return 0;
     }
@@ -1716,8 +1716,7 @@ bool HouseServiceRuntime::canSellItemToHouse(
         return false;
     }
 
-    // Every shop that buys at all buys every item with a value, whatever it stocks itself.
-    return supportsEquipmentSell(houseEntry) && pItemDefinition->value > 0;
+    return !item.stolen && supportsEquipmentSell(houseEntry) && pItemDefinition->value > 0;
 }
 
 std::string HouseServiceRuntime::buildBuyHoverText(
@@ -1779,6 +1778,11 @@ std::string HouseServiceRuntime::buildSellHoverText(
     const InventoryItem &item,
     int effectiveReputation)
 {
+    if (item.stolen)
+    {
+        return Engine::tr("I won't buy contraband.");
+    }
+
     const ItemDefinition *pItemDefinition = itemTable.get(item.objectDescriptionId);
 
     if (pItemDefinition == nullptr)
@@ -2060,7 +2064,8 @@ bool HouseServiceRuntime::tryStealStockItem(
         return false;
     }
 
-    const InventoryItem item = oneFromStockSlot((*pStock)[slotIndex]);
+    InventoryItem item = oneFromStockSlot((*pStock)[slotIndex]);
+    item.stolen = true;
     const ItemDefinition *pItemDefinition = itemTable.get(item.objectDescriptionId);
     const Character *pMember = party.activeMember();
 
@@ -2377,7 +2382,7 @@ bool HouseServiceRuntime::trySellInventoryItem(
 
     if (!canSellItemToHouse(itemTable, houseEntry, *pItem))
     {
-        statusText = Engine::tr("That item cannot be sold.");
+        statusText = pItem->stolen ? Engine::tr("I won't buy contraband.") : Engine::tr("That item cannot be sold.");
 
         if (pResult != nullptr)
         {

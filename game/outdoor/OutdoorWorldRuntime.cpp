@@ -19384,6 +19384,7 @@ bool OutdoorWorldRuntime::tryStealFromActor(size_t actorIndex, uint32_t successR
     }
 
     InventoryItem inventoryItem = stolenItem.item;
+    inventoryItem.stolen = true;
 
     if (inventoryItem.objectDescriptionId == 0)
     {

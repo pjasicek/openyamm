@@ -211,7 +211,7 @@ const std::vector<StepKeys> &stepKeyTable()
         {ScenarioStepKind::QuickLoad, {"save", "expect", "expect_status"}},
         {ScenarioStepKind::GrantItem, {"item_id", "count", "member_index", "power", "state", "enchant",
             "second_enchant", "special", "rarity", "drop_level", "item_power", "charges", "identified", "equip",
-            "roll_level", "boss", "seed", "dimension_map", "legendary"}},
+            "roll_level", "boss", "seed", "dimension_map", "legendary", "stolen"}},
         {ScenarioStepKind::UseItem, {"item_id", "member_index", "expect"}},
         {ScenarioStepKind::EquipItem, {"item_id", "member_index", "slot", "paperdoll", "expect", "status"}},
         {ScenarioStepKind::FitImplant, {"item_id", "member_index", "socket", "expect"}},

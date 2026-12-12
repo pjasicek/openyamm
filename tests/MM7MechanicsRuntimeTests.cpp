@@ -716,6 +716,27 @@ TEST_CASE("MMerge shop stealing integrates with stock and reputation")
     CHECK_EQ(party.inventoryItemCount(), initialInventoryCount + 1u);
     CHECK_EQ(worldRuntime.currentLocationReputation(), 1);
 
+    REQUIRE_FALSE(party.activeMember()->inventory.empty());
+    const InventoryItem stolen = party.activeMember()->inventory.back();
+    REQUIRE(stolen.stolen);
+    InventoryItem legal = stolen;
+    legal.stolen = false;
+    CHECK(HouseServiceRuntime::canSellItemToHouse(gameData.itemTable, *pHouseEntry, legal));
+    CHECK_FALSE(HouseServiceRuntime::canSellItemToHouse(gameData.itemTable, *pHouseEntry, stolen));
+    CHECK_FALSE(HouseServiceRuntime::canSellTrashItem(party, gameData.itemTable, *pHouseEntry, stolen));
+    CHECK_EQ(HouseServiceRuntime::sellPrice(party, gameData.itemTable, gameData.standardItemEnchantTable,
+        gameData.specialItemEnchantTable, *pHouseEntry, stolen), 0);
+    const int goldBefore = party.gold();
+    CHECK_FALSE(HouseServiceRuntime::trySellInventoryItem(party, gameData.itemTable,
+        gameData.standardItemEnchantTable, gameData.specialItemEnchantTable, *pHouseEntry,
+        0, stolen.gridX, stolen.gridY, statusText, &serviceResult));
+    CHECK(serviceResult == HouseServiceRuntime::ShopItemServiceResult::Unavailable);
+    CHECK_EQ(statusText, "I won't buy contraband.");
+    CHECK_EQ(statusText, HouseServiceRuntime::buildSellHoverText(party, gameData.itemTable,
+        gameData.standardItemEnchantTable, gameData.specialItemEnchantTable, *pHouseEntry, stolen));
+    CHECK_EQ(party.gold(), goldBefore);
+    CHECK_EQ(party.inventoryItemCount(), initialInventoryCount + 1u);
+
     // The stolen item leaves the shelf, so the slot cannot be stolen from again.
     const CampaignState::HouseStockState *pStockState = party.campaign().houseStockState(pHouseEntry->id);
     REQUIRE(pStockState != nullptr);

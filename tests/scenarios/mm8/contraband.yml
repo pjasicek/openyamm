@@ -1,0 +1,33 @@
+id: mm8.contraband
+title: Shops refuse stolen goods after a save and still buy an identical lawful item
+world: mm8
+mode: faithful
+tags: [shops, inventory, stealing]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Tess, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - grant_item: {item_id: 1, stolen: true}
+  - grant_item: {item_id: 1}
+  - save_game: contraband
+  - load_game: contraband
+  - advance_runtime: {seconds: 1}
+  - lua_event: {source: "evt.EnterHouse(1)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Display Equipment"}
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Sell"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(item_count(1) == 2)
+        local before = gold()
+        hud_click(23, 48) -- Stolen sword in the first slot.
+        assert(item_count(1) == 2 and gold() == before)
+        hud_click(55, 48) -- Lawful sword in the adjacent slot.
+        assert(item_count(1) == 1 and gold() > before)
