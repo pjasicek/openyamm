@@ -7,12 +7,11 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-# machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
 msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to "
+"Your party has already completed this quest. Eligible companions are promoted to {class}."
 msgstr ""
-"Ваш отряд уже выполнил это задание. Достойные спутники получают повышение до класса: "
+"Ваш отряд уже выполнил это задание. Достойные спутники получают повышение до класса: {class}."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
@@ -22,6 +21,27 @@ msgid ""
 msgstr ""
 "Пусть вы и стали Верховными жрецами почти неприлично быстро, но лучших Верховных жрецов мне не доводилось видеть за все мои годы.\n"
 "Примите мою благодарность за все, что вы сделали для меня и для Энрота."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+msgid "Hmm..."
+msgstr "Хм..."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+msgid ""
+"My favorite wine is the stuff they give you for winning at the circus."
+msgstr "Моё любимое вино — то, что дают в награду за победу в цирке."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+msgid "Hurray!"
+msgstr "Ура!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+msgid "Excellent specimen!"
+msgstr "Превосходный экземпляр!"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
@@ -457,11 +477,6 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
 msgid "Answer?  "
 msgstr "Ответ?"
-
-# imported from LocRU_Maslyonok_anims (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
-msgid "dark"
-msgstr "тьма"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 # address made plural (Claude)
@@ -3139,6 +3154,12 @@ msgstr "Скала"
 msgctxt "world:mm7"
 msgid "Refreshing"
 msgstr "Освежающий"
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Your party has already completed this quest. Eligible companions are promoted to "
+#~ msgstr ""
+#~ "Ваш отряд уже выполнил это задание. Достойные спутники получают повышение до класса: "
 
 # machine translation (Claude), review
 #~ msgid "Nicolai Kidnap"

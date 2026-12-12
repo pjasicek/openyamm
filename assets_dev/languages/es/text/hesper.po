@@ -1530,11 +1530,6 @@ msgid "Pit Lord"
 msgstr "Señor del Foso"
 
 # imported from hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:61
-msgid "Pit Fiend"
-msgstr "Demonio del Foso"
-
-# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
 msgid "Pit Tyrant"
 msgstr "Tirano del Foso"
@@ -1648,11 +1643,6 @@ msgstr "Torreta de asedio"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:85
 msgid "Lightning Turret"
 msgstr "Torreta de relámpagos"
-
-# imported from hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:86
-msgid "Bulwark"
-msgstr "Baluarte"
 
 # imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:87

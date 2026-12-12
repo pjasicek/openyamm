@@ -1179,10 +1179,6 @@ msgstr ""
 msgid "Pit Lord"
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:61
-msgid "Pit Fiend"
-msgstr ""
-
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
 msgid "Pit Tyrant"
 msgstr ""
@@ -1273,10 +1269,6 @@ msgstr ""
 
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:85
 msgid "Lightning Turret"
-msgstr ""
-
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:86
-msgid "Bulwark"
 msgstr ""
 
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:87

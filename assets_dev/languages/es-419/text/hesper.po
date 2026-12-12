@@ -1529,11 +1529,6 @@ msgid "Pit Lord"
 msgstr "Señor del Abismo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:61
-msgid "Pit Fiend"
-msgstr "Demonio del Abismo"
-
-# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
 msgid "Pit Tyrant"
 msgstr "Tirano del Abismo"
@@ -1647,11 +1642,6 @@ msgstr "Torreta de Asedio"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:85
 msgid "Lightning Turret"
 msgstr "Torreta de Relámpagos"
-
-# machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:86
-msgid "Bulwark"
-msgstr "Baluarte"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:87

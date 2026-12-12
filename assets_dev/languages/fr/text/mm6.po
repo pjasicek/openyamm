@@ -7,12 +7,11 @@ msgstr ""
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-# machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
 msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to "
+"Your party has already completed this quest. Eligible companions are promoted to {class}."
 msgstr ""
-"Votre équipe a déjà accompli cette quête. Les compagnons qui remplissent les conditions sont promus au rang de "
+"Votre équipe a déjà accompli cette quête. Les compagnons qui remplissent les conditions sont promus au rang de {class}."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
@@ -22,6 +21,28 @@ msgid ""
 msgstr ""
 "Bien que votre ascension au rang de grand prêtre ait été d'une rapidité presque inconvenante, je n'ai jamais vu de meilleurs grands prêtres de toute ma vie.\n"
 "Je vous suis reconnaissant pour tout ce que vous avez fait pour moi et pour Enroth."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+msgid "Hmm..."
+msgstr "Hum..."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+msgid ""
+"My favorite wine is the stuff they give you for winning at the circus."
+msgstr ""
+"Mon vin préféré, c'est celui qu'on vous donne quand vous gagnez au cirque."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+msgid "Hurray!"
+msgstr "Hourra !"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+msgid "Excellent specimen!"
+msgstr "Excellent spécimen !"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
@@ -459,11 +480,6 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
 msgid "Answer?  "
 msgstr "Réponse ?  "
-
-# imported from FR (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
-msgid "dark"
-msgstr "noir"
 
 # imported from FR (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:435
@@ -3124,6 +3140,12 @@ msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""
 "La Ruche des Kreegan est en ruine et les démons qui s’acharnaient sur Enroth sont brisés. Le royaume des Ironfist peut enfin panser ses plaies, et son peuple se souviendra longtemps des héros qui ont pénétré au cœur de la Ruche et en sont revenus."
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Your party has already completed this quest. Eligible companions are promoted to "
+#~ msgstr ""
+#~ "Votre équipe a déjà accompli cette quête. Les compagnons qui remplissent les conditions sont promus au rang de "
 
 # machine translation (Claude), review
 #~ msgid "Nicolai Kidnap"

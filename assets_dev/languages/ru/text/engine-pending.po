@@ -2821,10 +2821,6 @@ msgid "Aisilinn"
 msgstr "Айзилинн"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Alchemy design"
-msgstr "Дизайн алхимии"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Alchemy skill"
 msgstr "Умение - алхимия"
 
@@ -3757,10 +3753,6 @@ msgstr ""
 "Облако Нэлдон хотел заключить сделку с Повелителями Воздуха. Он ушел искать путь в Измерение Воздуха, где надеялся постичь все, что оставалось ему неясным в путях Магии Воздуха. Чтобы узнать, удалось ли ему это, вам придется отправиться в Измерение Воздуха."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Co-lead designer"
-msgstr "Второй ведущий дизайнер"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Colour & effects"
 msgstr "Цвет и эффекты"
 
@@ -3805,10 +3797,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Congratulations! You have won %d gold."
 msgstr "Поздравляем! Вы выиграли %d з.м."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Contributor"
-msgstr "Участник"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Coreywyn"
@@ -6579,10 +6567,6 @@ msgid "Lawrence "
 msgstr "Лоуренс"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Lead developer and designer"
-msgstr "Ведущий разработчик и дизайнер"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Learn %s for %d gold"
 msgstr "Изучить умение %s за %d з.м."
 
@@ -8461,10 +8445,6 @@ msgid "Selected: %s"
 msgstr "Выбрано: %s"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Senior contributor"
-msgstr "Старший участник"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Sep %d, %d"
 msgstr "%d сент. %d"
 
@@ -8696,10 +8676,6 @@ msgstr "Бонус умения: "
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Skill bonus: +%d"
 msgstr "Бонус умения: +%d"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Skill limit removal"
-msgstr "Снятие предела умений"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Skills: %d"
@@ -11864,12 +11840,6 @@ msgstr ""
 "В вашем отряде для меня нет места, но у меня есть план… Я сбегу из гильдии и встречусь с вами в гостинице «Искатель приключений». Добираться туда я, возможно, буду долго: путешествовать придется с осторожностью.\n"
 "\n"
 "Приходите туда, когда сможете. Моя месть ждала больше года. Подождет еще несколько недель. Пожелайте мне удачи!"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to %s."
-msgstr ""
-"Ваш отряд уже выполнил это задание. Соратники, имеющие на это право, получают звание %s."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Yvedsey"

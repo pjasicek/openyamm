@@ -2879,10 +2879,6 @@ msgid "LMB cast  Esc cancel"
 msgstr "左键施放　Esc 取消"
 
 # imported from packs (base v1.21)
-msgid "Lead developer and designer"
-msgstr "主开发与设计"
-
-# imported from packs (base v1.21)
 msgid "Learn {skill} for {cost} gold"
 msgstr "学习{skill}，{cost} 金币"
 
@@ -5895,11 +5891,6 @@ msgstr ""
 "你们的下一个任务可有点难度。看来密探比神偷更适合完成这个任务。现在死灵法师和我们之间的战争已经到了最关键的阶段。我接到命令必须捣毁他们硕果仅存的6 号哨塔，使其丧失战斗力。杀光里面的守兵是无济于事的，死灵法师只会派更多的队伍来防守哨塔。唯一的办法就是派人偷偷潜入那里，把在塔顶哨口里的顶门石移到塔楼底层的房间里去。那块石头就在塔顶一堵墙对面的房间里，用一根绳子系着。你们只要完成任务，我们一旦发动进攻，他们不能关上大门，这样部队就可以长驱直入了。那个哨塔就在死灵法师领地的南部。如果你们能完成这项任务，你们就无愧于密探的称号了。"
 
 # imported from packs (base v1.21)
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to"
-msgstr "你的队伍已经完成了此任务。符合条件的同伴将被晋升为"
-
-# imported from packs (base v1.21)
 msgid "Your score: {s}"
 msgstr "你的得分：{s}"
 
@@ -7093,62 +7084,656 @@ msgid ""
 "Feed me! the skull demands, and clacks its jaw. 'Three scrolls of Mind Blast for it, dearie. One gem. A shiny one. And do something about that face.'"
 msgstr "“喂我！”头骨要求道，咔嗒咔嗒地动着下颚。“换三卷心灵冲击卷轴，亲爱的。一颗宝石。要闪亮的。还有，把那张脸收拾收拾。”"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Arch Druid."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为德鲁伊长老。"
+# imported from pr134_zh-cn.po
+msgid "2 handed sword"
+msgstr "双手剑"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Cavalier."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为豪侠。"
+# imported from pr134_zh-cn.po
+msgid "A pile of gold"
+msgstr "一堆金币"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Champion."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为勇士。"
+# imported from pr134_zh-cn.po
+msgid "A small pile of gold"
+msgstr "一小堆金币"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Crusader."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为十字军。"
+# imported from pr134_zh-cn.po
+msgid "Annihilate Hornholt"
+msgstr "歼灭角堡城"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Great Druid."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为大德鲁伊。"
+# imported from pr134_zh-cn.po
+msgid "Bank the Forge"
+msgstr "封炉"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Hero."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为英雄。"
+# imported from pr134_zh-cn.po
+msgid "Black and white potion"
+msgstr "黑白药剂"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to High Priest."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为大主教。"
+# imported from pr134_zh-cn.po
+msgid "Blaster Pistol"
+msgstr "爆能手枪"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Master Archer."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为神箭手。"
+# imported from pr134_zh-cn.po
+msgid "Bottle of Poison"
+msgstr "毒药瓶"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Master Wizard."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为大魔法师。"
+# imported from pr134_zh-cn.po
+msgid "Break the Crown"
+msgstr "打破王冠"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Priest."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为神甫。"
+# imported from pr134_zh-cn.po
+msgid "Break the Gap Fort"
+msgstr "攻破隘口要塞"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
-msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Warrior Mage."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为战斗法师。"
+# imported from pr134_zh-cn.po
+msgid "Burn the Pods: Kreegfall"
+msgstr "烧毁孵化荚：克里根陨地"
 
-# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+# imported from pr134_zh-cn.po
+msgid "Burn the Pods: the Shelf"
+msgstr "烧毁孵化荚：台地"
+
+# imported from pr134_zh-cn.po
+msgid "Castle in a Bottle"
+msgstr "瓶中城堡"
+
+# imported from pr134_zh-cn.po
+msgid "Chainmail "
+msgstr "锁甲"
+
+# imported from pr134_zh-cn.po
+msgid "Crack the Clutch"
+msgstr "捣毁卵巢"
+
+# imported from pr134_zh-cn.po
+msgid "Cut out the Gullet"
+msgstr "割除巨喉"
+
+# imported from pr134_zh-cn.po
+msgid "Deck of Cards (Arcomage)"
+msgstr "魔幻牌牌组"
+
+# imported from pr134_zh-cn.po
+msgid "Depose the Court"
+msgstr "推翻宫廷"
+
+# imported from pr134_zh-cn.po
+msgid "Douse the Crucible"
+msgstr "熄灭熔炉"
+
+# imported from pr134_zh-cn.po
+msgid "Dragon's eye"
+msgstr "龙之眼"
+
+# imported from pr134_zh-cn.po
+msgid "Empty Potion Bottle"
+msgstr "空药剂瓶"
+
+# imported from pr134_zh-cn.po
+msgid "Empty the Kennels"
+msgstr "清空犬舍"
+
+# imported from pr134_zh-cn.po
+msgid "Enchanted Amulets"
+msgstr "魔法护身符"
+
+# imported from pr134_zh-cn.po
+msgid "End the Brood"
+msgstr "终结虫巢"
+
+# imported from pr134_zh-cn.po
+msgid "Fae dust"
+msgstr "非尔之尘"
+
+# imported from pr134_zh-cn.po
+msgid "First Ward"
+msgstr "第一结界"
+
+# imported from pr134_zh-cn.po
+msgid "Floor Tile"
+msgstr "地砖"
+
+# imported from pr134_zh-cn.po
+msgid "Golem parts "
+msgstr "人偶肢体"
+
+# imported from pr134_zh-cn.po
+msgid "Good half of amulet"
+msgstr "护身符的善良半片"
+
+# imported from pr134_zh-cn.po
+msgid "Ground the Storm"
+msgstr "平息风暴"
+
+# imported from pr134_zh-cn.po
+msgid "Infused rod"
+msgstr "注魔棒"
+
+# imported from pr134_zh-cn.po
+msgid "Jar with Magic Dust"
+msgstr "魔尘罐"
+
+# imported from pr134_zh-cn.po
+msgid "Kill the Ship"
+msgstr "击毁巢舰"
+
+# imported from pr134_zh-cn.po
+msgid "Lich Jar Case"
+msgstr "巫妖之瓶盒"
+
+# imported from pr134_zh-cn.po
+msgid "Long bow"
+msgstr "长弓"
+
+# imported from pr134_zh-cn.po
+msgid "MM9 Treasure Bag"
+msgstr "九代宝藏袋"
+
+# imported from pr134_zh-cn.po
+msgid "Marked: Ashjaw"
+msgstr "悬赏：灰颚"
+
+# imported from pr134_zh-cn.po
+msgid "Marked: Huntmaster Vreth"
+msgstr "悬赏：猎师长弗雷斯"
+
+# imported from pr134_zh-cn.po
+msgid "Meteorite fragment"
+msgstr "陨星碎片"
+
+# imported from pr134_zh-cn.po
+msgid "Mushrooms"
+msgstr "蘑菇"
+
+# imported from pr134_zh-cn.po
+msgid "Musical Instrument 1"
+msgstr "乐器1"
+
+# imported from pr134_zh-cn.po
+msgid "Musical Instrument 2"
+msgstr "乐器2"
+
+# imported from pr134_zh-cn.po
+msgid "Musical Instrument 3"
+msgstr "乐器3"
+
+# imported from pr134_zh-cn.po
+msgid "Mystery Cube"
+msgstr "神秘立方体"
+
+# imported from pr134_zh-cn.po
+msgid "Painting 1"
+msgstr "画像1"
+
+# imported from pr134_zh-cn.po
+msgid "Painting 2"
+msgstr "画像2"
+
+# imported from pr134_zh-cn.po
+msgid "Painting 3"
+msgstr "画像3"
+
+# imported from pr134_zh-cn.po
+msgid "Peacock Feather Quill"
+msgstr "孔雀羽毛笔"
+
+# imported from pr134_zh-cn.po
+msgid "Plate mail "
+msgstr "板甲"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 10 of 12."
+msgstr "孵化荚已摧毁。10/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 11 of 12."
+msgstr "孵化荚已摧毁。11/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 2 of 12."
+msgstr "孵化荚已摧毁。2/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 3 of 12."
+msgstr "孵化荚已摧毁。3/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 4 of 12."
+msgstr "孵化荚已摧毁。4/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 5 of 12."
+msgstr "孵化荚已摧毁。5/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 6 of 12."
+msgstr "孵化荚已摧毁。6/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 7 of 12."
+msgstr "孵化荚已摧毁。7/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 8 of 12."
+msgstr "孵化荚已摧毁。8/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. 9 of 12."
+msgstr "孵化荚已摧毁。9/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. {count} of 12."
+msgstr "孵化荚已摧毁。{count}/12。"
+
+# imported from pr134_zh-cn.po
+msgid "Pod destroyed. {count} of 8 on the Shelf."
+msgstr "孵化荚已摧毁。台地上 {count}/8。"
+
+# imported from pr134_zh-cn.po
+msgid "Poppysnaps "
+msgstr "罂粟花"
+
+# imported from pr134_zh-cn.po
+msgid "Purge the Ruins"
+msgstr "净化遗迹"
+
+# imported from pr134_zh-cn.po
+msgid "Raze Ashgate"
+msgstr "踏平灰门营"
+
+# imported from pr134_zh-cn.po
+msgid "Reptilian Egg"
+msgstr "爬虫蛋"
+
+# imported from pr134_zh-cn.po
+msgid "Rose petals "
+msgstr "玫瑰花瓣"
+
+# imported from pr134_zh-cn.po
+msgid "Sealed Letter"
+msgstr "未拆开的信"
+
+# imported from pr134_zh-cn.po
+msgid "Second Ward"
+msgstr "第二结界"
+
+# imported from pr134_zh-cn.po
+msgid "Shut the Gate"
+msgstr "关闭魔门"
+
+# imported from pr134_zh-cn.po
+msgid "Silence the Guns"
+msgstr "让炮台闭嘴"
+
+# imported from pr134_zh-cn.po
+msgid "Slay the Matriarch"
+msgstr "斩杀女族长"
+
+# imported from pr134_zh-cn.po
+msgid "Small Shield "
+msgstr "小盾牌"
+
+# imported from pr134_zh-cn.po
+msgid "Strip the Derelict"
+msgstr "搜刮星舰"
+
+# imported from pr134_zh-cn.po
+msgid "The Brimstone Shelf"
+msgstr "硫磺台地"
+
+# imported from pr134_zh-cn.po
+msgid "The Creepmire"
+msgstr "菌毯沼泽"
+
+# imported from pr134_zh-cn.po
 msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to Wizard."
-msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为法师。"
+"The Sin-Harvester: \"Every sin you carry is ripe. My cradles will sew them into me.\" (The cold-blue cradles can be broken.)"
+msgstr "罪孽收割者：“你们身上的每一桩罪孽都熟透了。我的摇篮会把它们缝进我的身体。”（冷蓝色的摇篮可以被打破。）"
+
+# imported from pr134_zh-cn.po
+msgid ""
+"The cradles hum. A grafted limb tears free of the first and sews itself into the Sin-Harvester."
+msgstr "摇篮嗡鸣。一条被移植的肢体从第一个摇篮里挣脱，缝进了罪孽收割者的身体。"
+
+# imported from pr134_zh-cn.po
+msgid "The gate is open the way you came. Leave Hesper? The hive will keep."
+msgstr "来时的门开着。要离开赫斯珀吗？虫巢会等着的。"
+
+# imported from pr134_zh-cn.po
+msgid "The second graft takes. The Sin-Harvester moves faster now."
+msgstr "第二次移植成功了。罪孽收割者的动作更快了。"
+
+# imported from pr134_zh-cn.po
+msgid "Toadstool"
+msgstr "毒菌"
+
+# imported from pr134_zh-cn.po
+msgid "Two handed axe"
+msgstr "双手斧"
+
+# imported from pr134_zh-cn.po
+msgid "Vial of Ooze endoplasm"
+msgstr "粘液之瓶"
+
+# imported from pr134_zh-cn.po
+msgid "Vial of Troll's Blood"
+msgstr "巨魔血瓶"
+
+# imported from pr134_zh-cn.po
+msgid "Ward Heart II"
+msgstr "结界之心 II"
+
+# imported from pr134_zh-cn.po
+msgid "Wet Suit"
+msgstr "潜水服"
+
+# imported from pr134_zh-cn.po
+msgid "Wisp wrappings"
+msgstr "鬼火裹布"
+
+# imported from pr134_zh-cn.po
+msgid "You have cleared the Dragon Slayer training camp"
+msgstr "你已肃清了屠龙者训练营"
+
+# imported from pr134_zh-cn.po
+msgid "a large pile of gold"
+msgstr "一大堆金币"
+
+# imported from pr134_zh-cn.po
+msgid "ankh"
+msgstr "十字架"
+
+# imported from pr134_zh-cn.po
+msgid "apple"
+msgstr "苹果"
+
+# imported from pr134_zh-cn.po
+msgid "bear statuette"
+msgstr "熊像"
+
+# imported from pr134_zh-cn.po
+msgid "black pearl"
+msgstr "黑珍珠"
+
+# imported from pr134_zh-cn.po
+msgid "blaster"
+msgstr "榴弹枪"
+
+# imported from pr134_zh-cn.po
+msgid "blaster rifle"
+msgstr "榴弹枪"
+
+# imported from pr134_zh-cn.po
+msgid "bone"
+msgstr "骨头"
+
+# imported from pr134_zh-cn.po
+msgid "broadsword"
+msgstr "宽刃剑"
+
+# imported from pr134_zh-cn.po
+msgid "cape"
+msgstr "披风"
+
+# imported from pr134_zh-cn.po
+msgid "chain mail"
+msgstr "锁甲"
+
+# imported from pr134_zh-cn.po
+msgid "chalice"
+msgstr "圣杯"
+
+# imported from pr134_zh-cn.po
+msgid "chime"
+msgstr "钟琴"
+
+# imported from pr134_zh-cn.po
+msgid "club"
+msgstr "棍棒"
+
+# imported from pr134_zh-cn.po
+msgid "control cube"
+msgstr "控制方块"
+
+# imported from pr134_zh-cn.po
+msgid "crate "
+msgstr "木箱"
+
+# imported from pr134_zh-cn.po
+msgid "crossbow"
+msgstr "十字弓"
+
+# imported from pr134_zh-cn.po
+msgid "crown"
+msgstr "头冠"
+
+# imported from pr134_zh-cn.po
+msgid "crystal ball"
+msgstr "水晶球"
+
+# imported from pr134_zh-cn.po
+msgid "crystal skull"
+msgstr "水晶头骨"
+
+# imported from pr134_zh-cn.po
+msgid "cutlass"
+msgstr "短刀"
+
+# imported from pr134_zh-cn.po
+msgid "dragon claw"
+msgstr "龙爪"
+
+# imported from pr134_zh-cn.po
+msgid "dragon statuette"
+msgstr "龙像"
+
+# imported from pr134_zh-cn.po
+msgid "eagle statuette"
+msgstr "鹰像"
+
+# imported from pr134_zh-cn.po
+msgid "empty lich jar"
+msgstr "空的巫妖之瓶"
+
+# imported from pr134_zh-cn.po
+msgid "evil half of amulet"
+msgstr "护身符的邪恶半片"
+
+# imported from pr134_zh-cn.po
+msgid "flute"
+msgstr "长笛"
+
+# imported from pr134_zh-cn.po
+msgid "four leafed clover"
+msgstr "四叶草"
+
+# imported from pr134_zh-cn.po
+msgid "gem"
+msgstr "宝石"
+
+# imported from pr134_zh-cn.po
+msgid "glass shard"
+msgstr "玻璃碎片"
+
+# imported from pr134_zh-cn.po
+msgid "gong"
+msgstr "锣"
+
+# imported from pr134_zh-cn.po
+msgid "halberd"
+msgstr "戟"
+
+# imported from pr134_zh-cn.po
+msgid "hat"
+msgstr "布帽"
+
+# imported from pr134_zh-cn.po
+msgid "herb"
+msgstr "草药"
+
+# imported from pr134_zh-cn.po
+msgid "horn"
+msgstr "角"
+
+# imported from pr134_zh-cn.po
+msgid "horned helm"
+msgstr "守护头盔"
+
+# imported from pr134_zh-cn.po
+msgid "horse shoe"
+msgstr "马蹄铁"
+
+# imported from pr134_zh-cn.po
+msgid "hourglass"
+msgstr "时间沙漏"
+
+# imported from pr134_zh-cn.po
+msgid "jewelled egg"
+msgstr "宝石蛋"
+
+# imported from pr134_zh-cn.po
+msgid "keyring"
+msgstr "钥匙戒指"
+
+# imported from pr134_zh-cn.po
+msgid "large pile of coins"
+msgstr "一大堆硬币"
+
+# imported from pr134_zh-cn.po
+msgid "large shield"
+msgstr "大盾"
+
+# imported from pr134_zh-cn.po
+msgid "leather armor"
+msgstr "皮甲"
+
+# imported from pr134_zh-cn.po
+msgid "leather pouch"
+msgstr "皮囊"
+
+# imported from pr134_zh-cn.po
+msgid "letter"
+msgstr "信件"
+
+# imported from pr134_zh-cn.po
+msgid "living heart"
+msgstr "活体心脏"
+
+# imported from pr134_zh-cn.po
+msgid "lock picks"
+msgstr "开锁器"
+
+# imported from pr134_zh-cn.po
+msgid "long bow"
+msgstr "长弓"
+
+# imported from pr134_zh-cn.po
+msgid "long dagger"
+msgstr "长匕首"
+
+# imported from pr134_zh-cn.po
+msgid "long sword"
+msgstr "长剑"
+
+# imported from pr134_zh-cn.po
+msgid "longsword"
+msgstr "长剑"
+
+# imported from pr134_zh-cn.po
+msgid "mace"
+msgstr "钉锤"
+
+# imported from pr134_zh-cn.po
+msgid "magic lamp"
+msgstr "神灯"
+
+# imported from pr134_zh-cn.po
+msgid "map"
+msgstr "地图"
+
+# imported from pr134_zh-cn.po
+msgid "medium pile of coins"
+msgstr "一堆硬币"
+
+# imported from pr134_zh-cn.po
+msgid "ore"
+msgstr "矿石"
+
+# imported from pr134_zh-cn.po
+msgid "oscillation overthruster"
+msgstr "振荡器"
+
+# imported from pr134_zh-cn.po
+msgid "plate mail"
+msgstr "板甲"
+
+# imported from pr134_zh-cn.po
+msgid "pyramid"
+msgstr "金字塔"
+
+# imported from pr134_zh-cn.po
+msgid "quill"
+msgstr "羽毛笔"
+
+# imported from pr134_zh-cn.po
+msgid "rat's tail"
+msgstr "鼠尾"
+
+# imported from pr134_zh-cn.po
+msgid "rose"
+msgstr "玫瑰花"
+
+# imported from pr134_zh-cn.po
+msgid "shovel"
+msgstr "铲"
+
+# imported from pr134_zh-cn.po
+msgid "small pile of coins"
+msgstr "一小堆硬币"
+
+# imported from pr134_zh-cn.po
+msgid "small shield"
+msgstr "小盾牌"
+
+# imported from pr134_zh-cn.po
+msgid "spear"
+msgstr "长矛"
+
+# imported from pr134_zh-cn.po
+msgid "staff"
+msgstr "手杖"
+
+# imported from pr134_zh-cn.po
+msgid "tiger statuette"
+msgstr "虎像"
+
+# imported from pr134_zh-cn.po
+msgid "tooth"
+msgstr "牙齿"
+
+# imported from pr134_zh-cn.po
+msgid "trident"
+msgstr "三叉戟"
+
+# imported from pr134_zh-cn.po
+msgid "two-handed axe"
+msgstr "双手斧"
+
+# imported from pr134_zh-cn.po
+msgid "two-handed sword"
+msgstr "双手剑"
+
+# imported from pr134_zh-cn.po
+msgid "wand"
+msgstr "魔杖"
+
+# imported from pr134_zh-cn.po
+msgid "war hammer"
+msgstr "战锤"
+
+# imported from pr134_zh-cn.po
+msgid "white pearl"
+msgstr "白珍珠"
+
+# imported from pr134_zh-cn.po
+msgid "wolf statuette"
+msgstr "狼像"

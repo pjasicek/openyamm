@@ -100,7 +100,9 @@ Contexts are `msgctxt` in the `.po` file.
 
 House names (`house_data.txt`) are looked up with the context `house` first: a language whose translation of a name
 differs for the house adds a `msgctxt "house"` entry next to the plain one (zh-cn's ship "Queen Catherine", whose
-plain entry is the queen), and `update` keeps it.
+plain entry is the queen), and `update` keeps it. NPC profession names (`npc_professions.txt`) are looked up the same
+way with the context `profession`: "Merchant" is also the skill and two houses, so cs, de, fr, pl, ru and zh-cn name
+the hireling in a `msgctxt "profession"` entry (obchodník, not the skill Obchodování; issue #145).
 
 A text found in none of these is looked up last in the other worlds' files (`TextCatalog::findInWorldFiles`, in the
 files' name order): a world's own text is also shown outside its world, as when the party carries an MM9 item to
@@ -332,7 +334,8 @@ Sources the extractor reads:
 - Data tables: the player-visible columns in `TABLE_TEXT_COLUMNS` (identifier and note columns stay out), ruleset
   tables and patch files (`PATCH_TEXT_COLUMNS` by column name, and columns given by position, `#1`, that are text
   columns of the patched table). A ruleset's `ruleset.yml` says which table each of its files patches or appends
-  rows to (`quests_maw.txt` holds rows of `english/quests.txt`); appended rows have no header lines.
+  rows to (`quests_maw.txt` holds rows of `english/quests.txt`); appended rows have no header lines. Layers
+  (`engine/layers/<id>/layer.yml`, the Summoner) are read the same way through their `tables`.
 - YAML: layout labels (`text: value:` under `engine/ui` and `worlds/*/ui`), the Settings catalog (names,
   descriptions, units, groups, option labels), ruleset `texts.yml` and `ruleset.yml`, world presentation
   (`world.yml`, cinematics), certificates and engine data YAML.
@@ -495,6 +498,73 @@ many fonts and tables) are ignored. Points the import and review must handle:
    for one (their branch's 汉化：考拉粑粑, in place of the "OpenYAMM on GitHub" label, is not taken).
 
 English texts changed since 1.21 come out of the import as untranslated or fuzzy, the normal `update` workflow.
+
+## Glossary
+
+Terms chosen for texts that had no human translation, kept the same in every text of a language. A reviewer who
+changes one changes it everywhere (its class, skill, spell and the sentences that name it).
+
+### Advanced classes and the Summoner (2026-12-12)
+
+Machine drafts by Claude, for review. Shared entries: "Warlord" is also an Arcomage card, "Thane" also a random
+peasant name, "Imp" also an Arcomage card, "Blaster" and "Blaster Rifle" also MM7's items (human in several
+languages; zh-cn's human "Blaster Rifle" is 榴弹枪 like "Blaster", MAW's Blaster Rifle I-V items say 榴弹步枪).
+In a MAW solo run the Barbarian's Rage is the Arms path's rage bar: the talents' rage texts use the same word.
+Sentences that insert `{bar}`, `{class}` or `{spell}` are phrased so the name keeps its base form.
+
+| English | cs | de | es | es-419 | fr | pl | ru | zh-cn |
+|---|---|---|---|---|---|---|---|---|
+| Barbarian | Barbar | Barbar | Bárbaro | Bárbaro | Barbare | Barbarzyńca | Варвар | 野蛮人 |
+| Warmonger | Válečník | Kriegstreiber | Belicista | Belicista | Belliciste | Siewca wojny | Воитель | 战狂 |
+| Chieftain | Náčelník | Häuptling | Caudillo | Caudillo | Chef de clan | Watażka | Вождь | 酋长 |
+| Jarl | Jarl | Jarl | Jarl | Jarl | Jarl | Jarl | Ярл | 雅尔 |
+| Thane | Thane | Thane | Thane | Thane | Thane | Thane | Тан | 萨内 |
+| Warlord | Vojevůdce | Kriegsherr | Señor de la Guerra | Señor de la Guerra | Seigneur de guerre | Wódz | Полководец | 督军 |
+| Marksman | Střelec | Kunstschütze | Tirador Certero | Tirador Certero | Tireur d’élite | Strzelec | Меткий стрелок | 射手 |
+| Sharpshooter | Ostrostřelec | Präzisionsschütze | Tirador de Élite | Tirador de Élite | Tireur émérite | Snajper | Зоркий стрелок | 精准射手 |
+| Deadeye | Sokolí oko | Adlerauge | Infalible | Infalible | Infaillible | Bystre Oko | Соколиный глаз | 鹰眼射手 |
+| Summoner | Vyvolávač | Beschwörer | Invocador | Invocador | Invocateur | Przywoływacz | Призыватель | 召唤者 |
+| Conjurer | Zaříkávač | Herbeirufer | Conjurador | Conjurador | Conjurateur | Zaklinacz | Колдун | 咒术师 |
+| Archsummoner | Arcivyvolávač | Erzbeschwörer | Archiinvocador | Archiinvocador | Archinvocateur | Arcyprzywoływacz | Архипризыватель | 大召唤者 |
+| Fury | Zuřivost | Raserei | Furia | Furia | Furie | Furia | Неистовство | 狂怒 |
+| Runes | Runy | Runen | Runas | Runas | Runes | Runy | Руны | 符文 |
+| Summoning | Vyvolávání | Beschwörung | Invocación | Invocación | Invocation | Przywoływanie | Призыв | 召唤术 |
+| Rage | Vztek | Wut | Ira | Ira | Rage | Gniew | Ярость | 怒气 |
+| Runic Power | Runová moc | Runenkraft | Poder Rúnico | Poder Rúnico | Puissance runique | Moc run | Сила рун | 符文能量 |
+| Cleave | Rozetnutí | Spalten | Tajo | Tajo | Enchaînement | Rozpłatanie | Рассечение | 劈砍 |
+| Second Wind | Druhý dech | Zweiter Atem | Segundo Aliento | Segundo Aliento | Second souffle | Drugi oddech | Второе дыхание | 重振 |
+| Frenzy | Běsnění | Blutrausch | Arrebato | Arrebato | Frénésie | Rzeź | Исступление | 血怒 |
+| Terrify | Zastrašení | Einschüchtern | Aterrorizar | Aterrorizar | Effroi | Zastraszenie | Устрашение | 威吓 |
+| Whirlwind | Vichřice | Wirbelwind | Torbellino | Torbellino | Tourbillon | Wir | Вихрь | 旋风 |
+| Thunder Rune | Hromová runa | Donnerrune | Runa de Trueno | Runa de Trueno | Rune de tonnerre | Runa gromu | Руна грома | 雷霆符文 |
+| Thunder Bolt | Hromový úder | Donnerkeil | Rayo de Trueno | Rayo de Trueno | Foudre | Piorun | Удар молнии | 雷霆之锤 |
+| Thunderclap | Hromobití | Donnerschlag | Golpe de Trueno | Golpe de Trueno | Coup de tonnerre | Grzmot | Раскат грома | 雷霆一击 |
+| Precision | Přesnost | Präzision | Puntería | Puntería | Précision | Precyzja | Точность | 精准 |
+| Elemental infusion | Živelné nasycení | Elementarladung | Infusión elemental | Infusión elemental | Infusion élémentaire | Nasycenie żywiołem | Стихийный заряд | 元素灌注 |
+| Blaster | Blaster | Blaster | Bláster | Bláster | Blaster | Miotacz | Бластер | 榴弹枪 |
+| Blaster Rifle | Blasterová puška | Blaster - Gewehr | Rifle Bláster | Rifle Bláster | Fusil Blaster | Karabin miotający | Лучевое ружье | 榴弹步枪 |
+| pet | tvor | Begleiter | mascota | mascota | familier | chowaniec | питомец | 召唤物 |
+| Beast | bestie | Bestie | Bestia | Bestia | Bête | bestia | Зверь | 野兽 |
+| Fiend | běs | Höllenwesen | Engendro | Engendro | Démon | bies | Исчадие | 恶魔 |
+| bond meter | ukazatel pouta | Bandanzeige | medidor de vínculo | medidor de vínculo | jauge de lien | wskaźnik więzi | шкала связи | 羁绊槽 |
+| Command | Velení | Führung | Mando | Mando | Commandement | Dowodzenie | Командование | 统御 |
+| Summon Beast | Přivolat bestii | Bestie beschwören | Invocar Bestia | Invocar Bestia | Invoquer bête | Przyzwanie bestii | Призыв зверя | 野兽召唤 |
+| Conjure Swarm | Vyvolat roj | Schwarm rufen | Conjurar Enjambre | Conjurar Enjambre | Conjurer un essaim | Przywołanie roju | Призыв роя | 群体召唤 |
+| Greater Summoning | Velké vyvolání | Große Beschwörung | Gran Invocación | Gran Invocación | Invocation majeure | Wielkie przywołanie | Великий призыв | 高等召唤 |
+| Ward Ally | Ochrana spojence | Verbündeten schützen | Proteger Aliado | Proteger Aliado | Protéger un allié | Osłona sojusznika | Оберег союзника | 盟友守护 |
+| Mend Ally | Zacelit spojence | Verbündeten heilen | Sanar Aliado | Sanar Aliado | Soigner un allié | Uleczenie sojusznika | Лечение союзника | 盟友治愈 |
+| Summon Fiend | Přivolat běsa | Höllenwesen beschwören | Invocar Engendro | Invocar Engendro | Invoquer démon | Przyzwanie biesa | Призыв исчадия | 恶魔召唤 |
+| Empower Ally | Posílit spojence | Verbündeten stärken | Potenciar Aliado | Potenciar Aliado | Renforcer un allié | Wzmocnienie sojusznika | Усиление союзника | 盟友强化 |
+| Swap | Prohodit | Tauschen | Intercambiar | Intercambiar | Echanger | Zamień | Поменять | 交换 |
+| Spirit Link | Duchovní pouto | Geistband | Vínculo Espiritual | Vínculo Espiritual | Lien spirituel | Więź duchowa | Духовная связь | 灵魂链接 |
+| Bulwark | Hradba | Bollwerk | Baluarte | Baluarte | Rempart | Bastion | Оплот | 壁垒 |
+| Sacrifice Ally | Obětovat spojence | Verbündeten opfern | Sacrificar Aliado | Sacrificar Aliado | Sacrifier un allié | Poświęcenie sojusznika | Жертва союзника | 牺牲盟友 |
+
+Kept apart on purpose: Fury and Rage everywhere (cs, pl had named the Arms rage bar with the Fury word; ru's
+Onslaught talent was Fury's Неистовство, now Напор); Frenzy and the Berserk spell or Feeding Frenzy (es and es-419
+Arrebato, pl Rzeź); Terrify and the Fear spells (fr Effroi, as Terreur is the monster Terror); Conjurer and the
+Enchanter profession (cs Zaříkávač, ru Колдун); Fiend and Imp or Wight (de Höllenwesen, ru Исчадие); Precision (es
+Puntería) and the Accuracy stat.
 
 ## Status
 
@@ -728,6 +798,29 @@ Done (2026-11-07 and 08):
   language's files, so the first file's translation replaced a different one in another (Hesper's Armario over the
   Gabinete of MM6, MM7 and Xeen); it now keeps each file's own translation and lends another file's only to a text
   new to the file.
+- Issue #145 (2026-12-11, cs, English hireling talk in 3.15): the MMMerge packs had filled some NPC lines with the
+  English itself, which `report` counts as translated. The NPC dialogue entries (`npc_topic_text`, `npc_greet`,
+  `npc_topic`) of four or more words whose translation equals the English were redrafted by Claude and marked for
+  review: cs 324 (hireling offers and effects, MM6 greetings and reputation lines; their English had grown since the
+  older Czech of the obsolete entries), de 58, pl 23, fr 5 (Verdant's and the Devil Queen's MMMerge lines, the
+  MM7 reputation lines). Names and short entries that rightly equal the English stay. The hireling's profession
+  takes the context `profession` (see [Contexts](#contexts)): "Merchant" showed the skill's name in every language
+  but es.
+- Pull request #139 (2026-12-11, fr): the MM6 collectors' speeches (`MM6.SellCollectorItem` in
+  `Global_mm6_mmmerge.lua`) were not extracted; `LUA_TEXT_CALLS` now names the call. The cobra collector's speech
+  had straight apostrophes where the table text has curly ones, so no language matched it: it now has the table's
+  text, and fr takes the translator's version. The four short replies are machine drafts in every language. The
+  pull request's "Fighting" (a news topic, "Combat" since 3.14) was not taken.
+- School specials (2026-12-11, `summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md`): `extract`, `update`, then
+  Claude drafts (`import machine`) in all eight languages for the three new engine texts, the item suffixes "of Arcane
+  Magic" and "of Summoning" (after each language's "of Fire Magic" and its Arcane and Summoning terms) and MAW's
+  "Summoning Skill +{amount}". No new zh-cn characters.
+- Advanced classes and the Summoner (2026-12-12): `extract`, `update`, then Claude drafts (`import machine`, one agent
+  per language) for every missing or fuzzy engine text in all eight languages (cs, de, fr, pl 76; es, es-419 75; ru 70;
+  zh-cn 73: the layers' class, trait, ability, pet and spell texts, the MAW blasters, the Summoner's pet lines, credits
+  roles, the critical-hit sound setting, the load-failure messages), and a review of the earlier drafts of this work
+  (367 texts; 9-33 rewritten per language for the terms of the [Glossary](#glossary) or their meaning). The engine
+  domain is complete in every language (zh-cn's 4 deliberate blanks stay). No new zh-cn characters.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

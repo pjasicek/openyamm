@@ -7,12 +7,11 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-# machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
 msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to "
+"Your party has already completed this quest. Eligible companions are promoted to {class}."
 msgstr ""
-"Eure Gruppe hat diese Aufgabe bereits erfüllt. Geeignete Gefährten erhalten den Rang "
+"Eure Gruppe hat diese Aufgabe bereits erfüllt. Geeignete Gefährten erhalten den Rang {class}."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
@@ -22,6 +21,27 @@ msgid ""
 msgstr ""
 "Auch wenn Euer Aufstieg zum Hohepriester beinahe unziemlich schnell ging, habe ich in all meinen Jahren keine besseren Hohepriester gesehen.\n"
 "Ich bin Euch dankbar für alles, was Ihr für mich und für Enroth getan habt."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+msgid "Hmm..."
+msgstr "Hmm..."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+msgid ""
+"My favorite wine is the stuff they give you for winning at the circus."
+msgstr "Mein Lieblingswein ist der, den man im Zirkus als Gewinn bekommt."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+msgid "Hurray!"
+msgstr "Hurra!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+msgid "Excellent specimen!"
+msgstr "Ein prächtiges Exemplar!"
 
 # imported from GR (MMMerge localization)
 # address made plural (Claude)
@@ -460,11 +480,6 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
 msgid "Answer?  "
 msgstr "Antwort?  "
-
-# imported from GR (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
-msgid "dark"
-msgstr "Schatten"
 
 # imported from GR (MMMerge localization)
 # address made plural (Claude)
@@ -3212,6 +3227,12 @@ msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""
 "Der Hort der Kreeganer liegt in Trümmern, und die Dämonen, die Enroth heimgesucht haben, sind gebrochen. Das Königreich der Ironfists kann endlich heilen, und sein Volk wird sich noch lange an die Helden erinnern, die ins Herz des Hortes vordrangen und zurückkehrten."
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Your party has already completed this quest. Eligible companions are promoted to "
+#~ msgstr ""
+#~ "Eure Gruppe hat diese Aufgabe bereits erfüllt. Geeignete Gefährten erhalten den Rang "
 
 # machine translation (Claude), review
 #~ msgid "Nicolai Kidnap"

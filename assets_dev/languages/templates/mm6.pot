@@ -7,13 +7,30 @@ msgstr ""
 
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
 msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to "
+"Your party has already completed this quest. Eligible companions are promoted to {class}."
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
 msgid ""
 "Though your rise to high priest status was almost unseemly quick, I have never seen finer high priests in all my years.\n"
 "I am grateful for all you've done for myself and for Enroth."
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+msgid "Hmm..."
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+msgid ""
+"My favorite wine is the stuff they give you for winning at the circus."
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+msgid "Hurray!"
+msgstr ""
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+msgid "Excellent specimen!"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
@@ -391,10 +408,6 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/maps/pyramid.lua:381 assets_dev/worlds/mm6/events/maps/pyramid.lua:93 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:44
 #: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
 msgid "Answer?  "
-msgstr ""
-
-#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
-msgid "dark"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:435

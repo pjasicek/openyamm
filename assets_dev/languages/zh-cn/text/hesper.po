@@ -192,11 +192,11 @@ msgstr "母巢之井：耐力 +5，并染上疾病"
 msgid "Furnace Well: +20 fire resistance; burns away half your hit points"
 msgstr "炉膛之井：火焰抗性 +20；烧掉你一半的生命值"
 
-# imported from 27-hesper-zh_text_hesper.po
+# imported from pr134_zh-cn.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:53
 msgid ""
 "Well of Fury: +40 Might, Speed and Accuracy, -40 Intellect and Personality until rest"
-msgstr "狂怒之井：力量、速度、准确 +40，智力、个性 -40，直到休息"
+msgstr "狂怒之井：力量、速度和准确 +40，智力和个性 -40，直到休息"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:54
@@ -1454,11 +1454,6 @@ msgid "Pit Lord"
 msgstr "深渊领主"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:61
-msgid "Pit Fiend"
-msgstr "深渊魔"
-
-# imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
 msgid "Pit Tyrant"
 msgstr "深渊暴君"
@@ -1572,11 +1567,6 @@ msgstr "攻城炮台"
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:85
 msgid "Lightning Turret"
 msgstr "闪电炮台"
-
-# imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:86
-msgid "Bulwark"
-msgstr "壁垒"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:87

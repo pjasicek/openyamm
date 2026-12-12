@@ -7,12 +7,11 @@ msgstr ""
 "Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-# machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
 msgid ""
-"Your party has already completed this quest. Eligible companions are promoted to "
+"Your party has already completed this quest. Eligible companions are promoted to {class}."
 msgstr ""
-"Wasza drużyna wykonała już to zadanie. Towarzysze, którym to przysługuje, otrzymują awans na klasę "
+"Wasza drużyna wykonała już to zadanie. Towarzysze, którym to przysługuje, otrzymują awans na klasę {class}."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
@@ -22,6 +21,27 @@ msgid ""
 msgstr ""
 "Choć wasze wyniesienie do godności arcykapłanów nastąpiło niemal niestosownie szybko, przez wszystkie te lata nie widziałem lepszych arcykapłanów.\n"
 "Jestem wdzięczny za wszystko, co uczyniliście dla mnie i dla Enroth."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+msgid "Hmm..."
+msgstr "Hmm..."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+msgid ""
+"My favorite wine is the stuff they give you for winning at the circus."
+msgstr "Moje ulubione wino to to, które dają za wygraną w cyrku."
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+msgid "Hurray!"
+msgstr "Hurra!"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+msgid "Excellent specimen!"
+msgstr "Wspaniały okaz!"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
@@ -456,11 +476,6 @@ msgstr ""
 #: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
 msgid "Answer?  "
 msgstr "Odpowiedź?  "
-
-# imported from PL (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
-msgid "dark"
-msgstr "ciemność"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:435
@@ -3134,6 +3149,12 @@ msgid ""
 "The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
 msgstr ""
 "Ul Kreegan leży w gruzach, a demony, które żerowały na Enroth, zostały rozbite. Królestwo Ironfistów może wreszcie się uleczyć, a jego mieszkańcy długo będą pamiętać bohaterów, którzy weszli do samego serca Ula i powrócili."
+
+# machine translation (Claude), review
+#~ msgid ""
+#~ "Your party has already completed this quest. Eligible companions are promoted to "
+#~ msgstr ""
+#~ "Wasza drużyna wykonała już to zadanie. Towarzysze, którym to przysługuje, otrzymują awans na klasę "
 
 # machine translation (Claude), review
 #~ msgid "Nicolai Kidnap"

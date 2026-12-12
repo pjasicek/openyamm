@@ -49,6 +49,7 @@ GLOSSARY_SOURCES = ("english/Global.txt", "english/class.txt", "english/skill_de
 # column indexes. Identifier columns (skill groups, equip stats, internal names) and developer notes stay out.
 TABLE_TEXT_COLUMNS = {
     "arcomage_cards.txt": (1, [1]),
+    "class_extra.txt": (1, [3]),   # the classes' English names (displayClassName)
     "continent_settings.txt": (1, [1]),
     "decoration_data.txt": (2, [2]),
     "house_animations.txt": (1, [2]),
@@ -106,8 +107,10 @@ PATCH_TEXT_COLUMNS = {
 }
 # Lua calls whose string arguments are shown. A literal joined with .. is a fragment: `check` lists those. The
 # question calls and NPCText (a topic's text, else the literal after its id) are also called without `evt.`.
+# MM6.SellCollectorItem passes its sold and missing messages on to evt.SimpleMessage.
 LUA_TEXT_CALLS = r"(?:evt\.(?:StatusText|SimpleMessage|SetMessage|Question|AskQuestion)|" \
-                 r"\b(?:evt\.)?(?:AskQuestionWithAnswerSteps|AskChoiceWithAnswerSteps|NPCText)|\btr|\bsay)"
+                 r"\b(?:evt\.)?(?:AskQuestionWithAnswerSteps|AskChoiceWithAnswerSteps|NPCText)|\btr|\bsay|" \
+                 r"\bMM6\.SellCollectorItem)"
 LUA_REGISTER_CALLS = r"\b(?:Register|register)(?:Global)?(?:NoOp)?Event"
 # YAML keys whose string values are player text (world.yml, ruleset.yml, cinematics, certificates, data YAML).
 YAML_TEXT_KEYS = {"name", "desc", "description", "title", "text", "label", "summary", "headline", "body", "subtitle",
@@ -748,10 +751,11 @@ def extract_patch(template, path, table, domain="engine", positions=()):
             template.add(domain, row[2].strip(), f"{relative(path)}:{line}")
 
 
-def ruleset_table_files(ruleset):
-    """The table each file of a ruleset patches or appends rows to, as its ruleset.yml declares: {path: (table,
-    appended)}. A file's name does not tell (`quests_maw.txt` holds rows of `english/quests.txt`)."""
-    manifest = ruleset / "ruleset.yml"
+def ruleset_table_files(ruleset, manifest_name="ruleset.yml"):
+    """The table each file of a ruleset (or a layer: layer.yml, same format) patches or appends rows to, as its
+    manifest declares: {path: (table, appended)}. A file's name does not tell (`quests_maw.txt` holds rows of
+    `english/quests.txt`)."""
+    manifest = ruleset / manifest_name
     declared = {}
     if manifest.is_file():
         for entry in (yaml.safe_load(read_text(manifest)) or {}).get("tables") or []:
@@ -771,6 +775,7 @@ WORLD_TABLE_TEXT_COLUMNS = {
     "hirelings.txt": {"name", "attack1_missile", "attack2_missile"},
     "transport_routes.txt": {"DestinationName", "DockName"},
     "service_venues.txt": {"name", "location"},
+    "vendors.txt": {"name"},   # MM9 shops: each vendor becomes a house, its name the house's name
     "npc.txt": {"Name", "Title"},
     "transport_locations.txt": {"Name"},
     "english/trans.txt": {"Transition Description"},
@@ -854,10 +859,14 @@ def extract_tables(template):
             extract_table(template, path, skip, columns)
     extract_news_topics(template)
     extract_voice_names(template)
-    for ruleset in sorted((ENGINE / "rulesets").iterdir()):
+    # Rulesets, and the layers (engine/layers/<id>: the Summoner class), whose layer.yml uses ruleset.yml's format.
+    packages = [(ruleset, "ruleset.yml") for ruleset in sorted((ENGINE / "rulesets").iterdir())]
+    if (ENGINE / "layers").is_dir():
+        packages += [(layer, "layer.yml") for layer in sorted((ENGINE / "layers").iterdir())]
+    for ruleset, manifest_name in packages:
         if not ruleset.is_dir():
             continue
-        declared = ruleset_table_files(ruleset)
+        declared = ruleset_table_files(ruleset, manifest_name)
         for path in sorted(ruleset.rglob("*.txt")):
             stem = path.name
             base = re.sub(r"(_patch|_new|\.append|\.columns)?\.txt$", "", stem)
@@ -996,6 +1005,20 @@ def extract_yaml(template):
                               every_string=name == "teacher_ledger.yml")
     if (ENGINE / "ui/certificates.yml").is_file():
         extract_text_yaml(template, ENGINE / "ui/certificates.yml", "engine")
+    # The Credits screen's entries (game/ui/screens/MainMenuScreen.cpp); names stay as written.
+    if (ENGINE / "ui/menu/credits_entries.yml").is_file():
+        extract_yaml_values(template, ENGINE / "ui/menu/credits_entries.yml", "engine",
+                            lambda keys, key: key in ("heading", "text", "role", "note")
+                            or (key == "label" and keys[-2:-1] == ["link"]))
+    # The layers' class bars (game/rules/ClassResources.cpp): each bar's name and description.
+    if (ENGINE / "layers").is_dir():
+        for layer in sorted((ENGINE / "layers").iterdir()):
+            if (layer / "class_resources.yml").is_file():
+                extract_text_yaml(template, layer / "class_resources.yml", "engine")
+            # The classes' traits (game/rules/ClassTraits.cpp: Choose Class and the character screen's class view).
+            if (layer / "layer.yml").is_file():
+                extract_yaml_values(template, layer / "layer.yml", "engine",
+                                    lambda keys, key: "traits" in keys and key in ("traits", "text", "bonus", "malus"))
     # Dimension Door's door names, printed under the portals.
     if (ENGINE / "data_tables" / "dimension_doors.yml").is_file():
         extract_yaml_values(template, ENGINE / "data_tables" / "dimension_doors.yml", "engine",
@@ -1222,6 +1245,8 @@ def area_of(reference):
         return "menus and HUD"
     if "data_tables" in parts:
         return "table " + Path(path).name
+    if "layers" in parts:
+        return "layer " + parts[parts.index("layers") + 1]
     if "rulesets" in parts:
         return "ruleset " + parts[parts.index("rulesets") + 1]
     if "worlds" in parts:
