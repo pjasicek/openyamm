@@ -1,0 +1,39 @@
+# A ring "of Arcane Magic" (special 74, devdocs/plans/summoner_implementation/FOLLOWUP_SCHOOL_ENCHANTS.md) under
+# Standard: half the trained Arcane Magic as a bonus (10 + 5), which the spells read: a Grandmaster Arcane Mark lasts
+# a game minute (60 s) a point, 600 s before the ring and 900 s with it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/arcane/standard_school_enchant.yml --scenario-no-color
+id: arcane.standard_school_enchant
+title: "Arcane Standard: a ring of Arcane Magic raises the skill and Arcane Mark's length"
+world: mm6
+mode: faithful
+tags: [arcane, spells, items]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: ArchMage
+            level: 30
+            skills:
+              - {name: ArcaneMagic, level: 10, mastery: 4}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 160}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11019, z: 160}
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      member_state: {member_index: 0, skill: ArcaneMagic, skill_mastery: 4, skill_level_min: 10, skill_level_max: 10}
+  - cast_spell: {member_index: 0, spell_id: 136, actor_index: last-1}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: arcane_mark, effect_min: 595.0, effect_max: 600.0}}
+  # The ring: Arcane Magic 15.
+  - grant_item: {item_id: 137, member_index: 0, special: 74, equip: ring1}
+  - assert:
+      member_state: {member_index: 0, skill: ArcaneMagic, skill_level_min: 15, skill_level_max: 15}
+  - cast_spell: {member_index: 0, spell_id: 136, actor_index: last}
+  - assert: {turn_based: {actor_index: last, actor_effect: arcane_mark, effect_min: 895.0, effect_max: 900.0}}

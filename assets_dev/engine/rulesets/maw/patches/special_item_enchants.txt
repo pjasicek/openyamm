@@ -68,7 +68,7 @@ key	column	value
 77	Lvl	C
 77	Description fo special Bonuses and values	20 per 20 acc
 78	Bonus Stat	+15 Endurance and +5 Armor.
-78	Name Add	WarriorMage'
+78	Name Add	Warrior Mages'
 78	W1	5
 78	W2	5
 78	Miss	5
@@ -170,6 +170,10 @@ key	column	value
 83	Lvl	D
 83	Description fo special Bonuses and values	End (+10), Acc (+10)
 84	Bonus Stat	
+84	Name Add	
+85	Bonus Stat	
+85	Name Add	
+86	Bonus Stat	
 87	W1	505
 87	W2	505
 87	Miss	505

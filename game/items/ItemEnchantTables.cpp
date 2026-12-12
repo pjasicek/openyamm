@@ -560,6 +560,16 @@ SpecialItemEnchantKind parseSpecialEnchantKind(const std::string &value)
         return SpecialItemEnchantKind::FeatherFalling;
     }
 
+    if (normalized == "of arcane magic")
+    {
+        return SpecialItemEnchantKind::ArcaneMagic;
+    }
+
+    if (normalized == "of summoning")
+    {
+        return SpecialItemEnchantKind::SummoningMagic;
+    }
+
     static const std::array<const char *, 9> RulesetSpecials = {
         "of ascension", "lichs'", "paladins'", "warriormage'", "shadows'", "rangers'", "elementals'", "selfs'",
         "divines'",

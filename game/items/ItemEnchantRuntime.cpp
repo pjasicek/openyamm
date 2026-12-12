@@ -531,6 +531,14 @@ void ItemEnchantRuntime::applySpecialEnchantBonus(Character &member, SpecialItem
             addHalfLearnedSkillBonus(member, "WaterMagic");
             break;
 
+        case SpecialItemEnchantKind::ArcaneMagic:
+            addHalfLearnedSkillBonus(member, "ArcaneMagic");
+            break;
+
+        case SpecialItemEnchantKind::SummoningMagic:
+            addHalfLearnedSkillBonus(member, "Summoning");
+            break;
+
         case SpecialItemEnchantKind::Thievery:
             addSkillBonus(member, "Stealing", 2);
             addSkillBonus(member, "Disarm", 2);

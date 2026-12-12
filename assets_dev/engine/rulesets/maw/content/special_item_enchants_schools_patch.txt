@@ -1,0 +1,35 @@
+key	column	value
+84	Bonus Stat	Increases effect of all Arcane spells.
+84	Name Add	of Arcane Magic
+84	W1	0
+84	W2	0
+84	Miss	0
+84	Arm	0
+84	Shld	0
+84	Helm	0
+84	Belt	0
+84	Cape	0
+84	Gaunt	0
+84	Boot	0
+84	Ring	10
+84	Amul	10
+84	Value	2000
+84	Lvl	D
+84	Description fo special Bonuses and values	50% increase of spell effect and duration
+85	Bonus Stat	Increases effect of all Summoning spells.
+85	Name Add	of Summoning
+85	W1	0
+85	W2	0
+85	Miss	0
+85	Arm	0
+85	Shld	0
+85	Helm	0
+85	Belt	0
+85	Cape	0
+85	Gaunt	0
+85	Boot	0
+85	Ring	10
+85	Amul	10
+85	Value	2000
+85	Lvl	D
+85	Description fo special Bonuses and values	50% increase of spell effect and duration

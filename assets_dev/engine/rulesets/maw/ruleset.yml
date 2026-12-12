@@ -206,6 +206,13 @@ tables:
     path: content/special_item_enchants_patch.txt
     keyColumn: "row"
     headerRow: 2
+  # OpenYAMM's school specials of Arcane Magic and of Summoning (Standard's 74 and 75) at 81 and 82, after MAW's
+  # class specials 74-80; their skill bonus is MawItemRules' as for MAW's other schools.
+  - table: special_item_enchants.txt
+    mode: override
+    path: content/special_item_enchants_schools_patch.txt
+    keyColumn: "row"
+    headerRow: 2
   # The cost the name-keyed patch cannot reach, by spell id: Mind Charm 5 (both Charms share a name; MAW's
   # Spells2.txt). The damage spells' costs come from spellPowers in the generated patch. The Arcane school's costs,
   # delays and damage (133-143; SPELLBOOK_EXPANSION_STUDY.md "MAW numbers"; Time Stop keeps the base 500 delay).

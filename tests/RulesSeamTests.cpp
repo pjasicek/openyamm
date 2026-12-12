@@ -69,9 +69,11 @@ TEST_CASE("special enchantments end before the notes under the table")
     const OpenYAMM::Game::SpecialItemEnchantTable &table =
         OpenYAMM::Tests::regressionGameData().specialItemEnchantTable;
 
-    REQUIRE_EQ(table.entries().size(), 73u);
+    // The MM table ends at 73 (of Sparking); OpenYAMM's school specials follow (74 of Arcane Magic, 75 of Summoning).
+    REQUIRE_EQ(table.entries().size(), 75u);
     CHECK_EQ(table.get(73)->suffix, "of Sparking");
-    CHECK(table.get(74) == nullptr);
+    CHECK_EQ(table.get(75)->suffix, "of Summoning");
+    CHECK(table.get(76) == nullptr);
 }
 
 TEST_CASE("damage pipelines run named stages in order, record them and stop early")

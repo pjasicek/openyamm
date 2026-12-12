@@ -8,12 +8,14 @@
 #include "game/debug/MawTestParties.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/ScriptedEventProgram.h"
+#include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/maps/SaveGame.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/SkillData.h"
 #include "game/rules/LootFilter.h"
 #include "game/tables/ClassSkillTable.h"
+#include "game/tables/ItemTable.h"
 #include "game/tables/SpellTable.h"
 #include "tests/SaveIndoorResetCarryCuts.h"
 
@@ -30,6 +32,7 @@
 #include <iterator>
 #include <map>
 #include <optional>
+#include <random>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -1886,6 +1889,43 @@ TEST_CASE("the generated MAW patches apply cleanly to the engine tables")
     CHECK_EQ(specials.get(80)->kind, OpenYAMM::Game::SpecialItemEnchantKind::RulesetSpecial);
     CHECK_EQ(specials.get(73)->kind, OpenYAMM::Game::SpecialItemEnchantKind::None);
     CHECK_EQ(specials.get(18)->name, "Disease and Curse Immunity");
+    // OpenYAMM's school specials after MAW's class specials (Standard's 74 and 75), rolled on rings and amulets as
+    // of Fire Magic (30) is, and nothing after them.
+    REQUIRE(specials.get(81) != nullptr);
+    REQUIRE(specials.get(82) != nullptr);
+    CHECK_EQ(specials.get(81)->kind, OpenYAMM::Game::SpecialItemEnchantKind::ArcaneMagic);
+    CHECK_EQ(specials.get(82)->kind, OpenYAMM::Game::SpecialItemEnchantKind::SummoningMagic);
+    CHECK_EQ(specials.get(81)->slotWeights, specials.get(30)->slotWeights);
+    CHECK_EQ(specials.get(82)->slotWeights, specials.get(30)->slotWeights);
+    CHECK_EQ(specials.get(81)->rarityLevel, specials.get(30)->rarityLevel);
+    CHECK_EQ(specials.get(82)->rarityLevel, specials.get(30)->rarityLevel);
+    CHECK(specials.get(83) == nullptr);
+    // MAW's own pick (an Epic ring's special at pools 5 and 6): about as often as of Fire Magic.
+    OpenYAMM::Game::ItemDefinition ring;
+    ring.itemId = 137;
+    ring.equipStat = "Ring";
+    ring.skillGroup = "Misc";
+
+    for (const int pool : {5, 6})
+    {
+        CAPTURE(pool);
+        std::mt19937 rng{uint32_t(pool)};
+        std::map<uint16_t, int> counts;
+
+        for (int roll = 0; roll < 20000; ++roll)
+        {
+            ++counts[OpenYAMM::Game::ItemEnchantRuntime::chooseSpecialEnchantId(ring, specials, pool, rng).value_or(0)];
+        }
+
+        CAPTURE(counts[30]);
+        CAPTURE(counts[81]);
+        CAPTURE(counts[82]);
+        REQUIRE_GT(counts[30], 200);
+        CHECK_GT(counts[81] * 3, counts[30] * 2);
+        CHECK_LT(counts[81] * 3, counts[30] * 4);
+        CHECK_GT(counts[82] * 3, counts[30] * 2);
+        CHECK_LT(counts[82] * 3, counts[30] * 4);
+    }
 
     // The new classes' skill caps (class_perks.yml skill_caps.new_classes) and MAW's Supreme reading as Grandmaster.
     OpenYAMM::Game::ClassSkillTable classSkills;

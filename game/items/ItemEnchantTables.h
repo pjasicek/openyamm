@@ -114,6 +114,9 @@ enum class SpecialItemEnchantKind : uint8_t
     TheOcean,
     WaterWalking,
     FeatherFalling,
+    // OpenYAMM's own school rows after the MM table (74 and 75; MAW has them at 81 and 82, after its class specials).
+    ArcaneMagic,
+    SummoningMagic,
     // A special a ruleset adds or renames (MAW's "of Ascension", "Lichs'" and the class specials 74-80); its effect
     // comes from the ruleset's item rules alone.
     RulesetSpecial,

@@ -74,10 +74,15 @@ TABLES = [
                  ("Treasure", "30%10D40+5"): "30%10D40+L5"},
           note="Fixes MAW's Affraid and item-level typos (DEVIATIONS.md 5 and 6)."),
     Table("map_stats.txt", "lod:mapstats.txt", base_name="MapStats.txt", key=0, header_row=2),
+    # Rows from 77 (ids from 74) are MAW's whole rows whatever the engine table holds there: OpenYAMM's own rows
+    # (of Arcane Magic and of Summoning, 74 and 75) take MAW's class specials' ids under Standard, and MAW has them
+    # at 81 and 82 (content/special_item_enchants_schools_patch.txt).
     Table("special_item_enchants.txt", "lod:SPCITEMS.TXT", key="row", header_row=2,
-          note="Rows are enchantment ids, so MAW's new ones replace the notes under the table. MAW turns 39 and 40 "
+          fixes={("Name Add", "WarriorMage'"): "Warrior Mages'"}, maw_keys=lambda key: int(key) >= 77,
+          note="Rows are enchantment ids, so MAW's new ones replace the notes under the table and OpenYAMM's own "
+               "rows after the MM table (MAW's rows from 77 are taken whole). MAW turns 39 and 40 "
                "(Ogre and Dragon Slaying) into of Ascension and Lichs', which the engine knows by suffix; their "
-               "effects are rules code."),
+               "effects are rules code. Fixes the WarriorMage' name typo (DEVIATIONS.md 220)."),
     Table("english/place_mon.txt", "lod:Placemon.txt", key=0, header_row=0,
           note="MAW's new monster names are appended by content/place_mon_names.txt."),
     Table("english/class.txt", "lod:class.txt", key=0, header_row=0, append_rows=True),
@@ -284,8 +289,8 @@ def diff_table(table: Table, maw: list[list[str]], base: list[list[str]], ours: 
                         f"{our_key} / {our_name}: ours '{cell(our_row, our_column)}', MMMerge '{base_value}', "
                         f"MAW '{maw_value}'")
                     continue
-                if our_row and cell(our_row, our_column) == our_value:
-                    continue
+                if cell(our_row, our_column) == our_value:
+                    continue  # unchanged, or an empty cell of a row past the end of ours
                 result.patch.append([our_key, column_label(our_header, our_column), our_value])
     if table.append_columns:
         names = [name for (name, occurrence), _ in maw_columns.items()

@@ -64,6 +64,10 @@ constexpr uint16_t AscensionSpecial = 39;
 constexpr uint16_t LichSpecial = 40;
 constexpr uint16_t DarknessSpecial = 41;
 constexpr uint16_t DragonSpecial = 46;
+// OpenYAMM's school specials (Standard's 74 and 75) after MAW's class specials 74-80
+// (content/special_item_enchants_schools_patch.txt): a skill bonus as MAW's other schools (26-34).
+constexpr uint16_t ArcaneMagicSpecial = 81;
+constexpr uint16_t SummoningSpecial = 82;
 
 enum class LegendaryAffix : uint16_t
 {
@@ -428,6 +432,16 @@ std::optional<std::string> mawSpecialText(uint16_t specialId, int itemPower, boo
             {{"school", Engine::tr(Schools[size_t(specialId - 26)])}, {"amount", school}});
     }
 
+    if (specialId == ArcaneMagicSpecial)
+    {
+        return Engine::tr("{school} Magic Skill +{amount}", {{"school", Engine::tr("Arcane")}, {"amount", school}});
+    }
+
+    if (specialId == SummoningSpecial)
+    {
+        return Engine::tr("Summoning Skill +{amount}", {{"amount", school}});
+    }
+
     switch (specialId)
     {
         case 1:
@@ -544,6 +558,13 @@ void applyMawSpecial(
     if (specialId >= 26 && specialId <= 34)
     {
         addCappedSkillBonus(bonuses, wearer, Schools[size_t(specialId - 26)], itemPower / 4 + 5);
+        handled = true;
+    }
+
+    if (specialId == ArcaneMagicSpecial || specialId == SummoningSpecial)
+    {
+        addCappedSkillBonus(bonuses, wearer, specialId == ArcaneMagicSpecial ? "ArcaneMagic" : "Summoning",
+            itemPower / 4 + 5);
         handled = true;
     }
 
