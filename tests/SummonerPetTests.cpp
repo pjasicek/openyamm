@@ -754,10 +754,23 @@ TEST_CASE("pet targets in Aggressive: whatever fights the party out to its yello
     onPet.petEdgeDistance = 50.0f;
     CHECK_EQ(chosen(orders, beast, {onPet}, 3950.0f, 0.0f), 6u);
 
-    // Defend's ranks: the monster in melee with a member first, then the nearest.
+    // Both kinds turn back for the closest threat to the party, even mid-fight with a distant attacker.
     const PetThreat melee = threatAt(7, 100.0f, 0.0f);
-    CHECK_EQ(chosen(orders, beast, {stalker, melee}, 2900.0f, 0.0f), 7u);
-    CHECK_EQ(chosen(orders, beast, {stalker, threatAt(8, -2500.0f, 0.0f)}, 2900.0f, 0.0f), 2u);
+    const PetThreat closer = threatAt(8, -2500.0f, 0.0f);
+    PetThreat shooter = stalker;
+    shooter.ranged = true;
+    for (SummonedPetKind kind : {beast, fiend})
+    {
+        bool ended = false;
+        CHECK_EQ(chosen(orders, kind, {stalker, closer}, 2900.0f, 0.0f), 8u);
+        CHECK_EQ(choosePetTarget(orders, kind, 2900.0f, 0.0f, 2, {shooter, melee}, ended), 7u);
+        CHECK_EQ(choosePetTarget(orders, kind, 3950.0f, 0.0f, 6, {onPet, closer}, ended), 8u);
+        const PetThreat opposite = threatAt(9, -100.0f, 0.0f);
+        CHECK_EQ(choosePetTarget(orders, kind, 0.0f, 0.0f, 9, {melee, opposite}, ended), 9u);
+        orders.attackActorId = 10;
+        CHECK_EQ(chosen(orders, kind, {melee, threatAt(10, 1000.0f, 0.0f)}), 10u);
+        orders.attackActorId = 0;
+    }
 
     // The leash: a pet past 5632 from the party drops it; Defend's 2048 does not hold in Aggressive.
     CHECK_EQ(chosen(orders, beast, {stalker}, 5700.0f, 0.0f), 0u);

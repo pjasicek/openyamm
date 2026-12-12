@@ -2,9 +2,8 @@
 # Standard with a Grandmaster's Beast and Fiend. A bandit provoked 3000 ahead and held there fights the party's side (it
 # takes the Beast, the nearest of the party and its pets): in Defend the pets leave it alone (it is past 1536, Defend's
 # "near"); the Defend key twice is Aggressive and Defend again, pet_aggressive sets Aggressive (again: no change); in
-# Aggressive the Beast charges it and the Fiend walks into its range and shoots, and after the kill they come back. Back
-# in Defend a second bandit, provoked 3000 ahead and then let go, is left alone until it comes within 1536, and then
-# fought.
+# Aggressive the Beast charges it and the Fiend walks into its range. Both turn back for a closer bandit behind the
+# party, finish the fight and return. Back in Defend they wait for another bandit to come within 1536 before attacking.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggressive_outdoor.yml --scenario-no-color
 id: summoner.aggressive_outdoor
 title: "Summoner pets outdoors: Aggressive goes out after what targets the party; Defend waits until it is near"
@@ -61,16 +60,21 @@ steps:
   - advance_runtime: {seconds: 0.5}
   - assert:
       summoned_pets: {mode: aggressive, fighting: true, report: true}
-  # Aggressive: the pets go out and kill it, the Fiend from within its range.
+  # Both pets are chasing the distant bandit when a new one threatens the party from behind.
   - advance_runtime: {seconds: 3.0}
-  - assert:
-      summoned_pets: {kind: fiend, fighting: true, report: true}
-  - advance_runtime: {seconds: 17.0}
+  - assert: {summoned_pets: {kind: fiend, fighting: true, far_from_party: 1200, report: true}}
+  - spawn_actor: {monster_id: 10, x: -9150, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 2.0}
+  - assert: {summoned_pets: {kind: beast, fighting: true, near_party: 700, report: true}}
+  - assert: {summoned_pets: {kind: fiend, fighting: true, near_party: 1150, report: true}}
+  - advance_runtime: {seconds: 30.0}
   - assert: {actor_count: {monster_id: 10, max: 0}}
   - advance_runtime: {seconds: 8.0}
   - assert:
       summoned_pets: {mode: aggressive, fighting: false, near_party: 700, report: true}
-  # Back to Defend (the key from Aggressive). A second bandit, provoked 3000 ahead and then let go, comes at the
+  # Back to Defend (the key from Aggressive). Another bandit, provoked 3000 ahead and then let go, comes at the
   # party's side: the pets wait until it is near, then fight it.
   - press_action: {action: pet_defend}
   - advance_runtime: {seconds: 0.1}

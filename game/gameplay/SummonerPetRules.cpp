@@ -331,11 +331,25 @@ uint32_t choosePetTarget(
             continue;
         }
 
+        const float toParty = distance2d(threat.x, threat.y, orders.ownerX, orders.ownerY);
+
+        if (aggressive)
+        {
+            // Both kinds cover the nearest threat to the party, even while chasing another enemy.
+            if (toParty <= orders.aggressiveEngageRadius
+                && (toParty < bestDistance || (toParty == bestDistance && threat.actorId == currentTargetId)))
+            {
+                best = threat.actorId;
+                bestDistance = toParty;
+            }
+
+            continue;
+        }
+
         const bool meleeOnMember = fightsParty && threat.partyEdgeDistance <= orders.meleeReach;
         const bool meleeOnPet = threat.attackingPet && threat.petEdgeDistance <= orders.meleeReach;
         const bool shooting = fightsParty && threat.ranged && !meleeOnMember;
         const float toPet = distance2d(threat.x, threat.y, petX, petY);
-        const float toParty = distance2d(threat.x, threat.y, orders.ownerX, orders.ownerY);
         int rank = 0;
 
         if (orders.mode == PetMode::Stay)
@@ -343,14 +357,6 @@ uint32_t choosePetTarget(
             const float toStay = distance2d(threat.x, threat.y, orders.stayX, orders.stayY);
 
             if ((beast && toStay > orders.stayReach) || (!beast && toPet > orders.fiendRange))
-            {
-                continue;
-            }
-        }
-        else if (aggressive)
-        {
-            // Aggressive: anywhere within the party's yellow alert, whether the party sees it or not.
-            if (toParty > orders.aggressiveEngageRadius)
             {
                 continue;
             }

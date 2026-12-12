@@ -155,9 +155,9 @@ std::vector<PetThreat> collectPetThreats(const ActorAiFrameFacts &facts, PetThre
 // guard radius of the party, a Fiend the threats within its range (shooters first); Stay a Beast the threats within
 // stayReach of its stay point, a Fiend those in its range. Defend's threats are aggressive, seen by the party (or
 // attacking a pet: in melee with one, or shooting one along a clear line; a melee monster merely chasing a pet out of
-// the party's sight is waited for) and within the engage radius of the party; Stay's are aggressive. Aggressive takes,
-// by Defend's ranks, every monster that has the party as its target (seen by the party or not) or is a threat attacking
-// a pet, within the aggressive engage radius of the party, a Beast and a Fiend alike (the Fiend walks into its range:
+// the party's sight is waited for) and within the engage radius of the party; Stay's are aggressive. Aggressive picks
+// the closest monster to the party within the aggressive engage radius that targets the party (seen or unseen) or is
+// a threat attacking a pet. Both kinds use this rule (the Fiend walks into its range:
 // applySummonerPets). A pet past its leash (Defend, Attack; Aggressive's own) fights no one. `currentTargetId` is
 // kept among equals. Every distance is horizontal. A pet that does not reach a monster (`reach`, petReaches: a walking
 // Beast under a flier) leaves it alone, the Attack command's too (the command goes on for the pets that reach it).
