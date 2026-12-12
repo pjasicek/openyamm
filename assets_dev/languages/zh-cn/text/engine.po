@@ -51570,7 +51570,7 @@ msgstr "萨德乌斯"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_names.txt:485 assets_dev/engine/layers/advanced_classes/class_extra.append.txt:5 assets_dev/engine/layers/advanced_classes/english/class.append.txt:5
 msgid "Thane"
-msgstr "萨内"
+msgstr "雷锤领主"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_names.txt:487
@@ -91949,7 +91949,7 @@ msgstr "酋长"
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/class_extra.append.txt:4 assets_dev/engine/layers/advanced_classes/english/class.append.txt:4
 msgid "Jarl"
-msgstr "雅尔"
+msgstr "战锤领主"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/class_extra.append.txt:7 assets_dev/engine/layers/advanced_classes/english/class.append.txt:7
@@ -91988,7 +91988,7 @@ msgstr "符文能量"
 msgid ""
 "The Jarl's runes run on Runic Power instead of spell points. Only mace blows that deal damage fill it, the off hand half as much as the main hand, a killing blow twice as much; hits taken give nothing. It holds a few seconds after a fight, then slowly drains."
 msgstr ""
-"雅尔的符文以符文能量代替法术值驱动。只有造成伤害的钉锤攻击才会积攒符文能量，副手积攒的量为主手的一半，致命一击积攒两倍；受到的攻击不会增加符文能量。战斗结束后保持数秒，随后缓慢消退。"
+"战锤领主的符文以符文能量代替法术值驱动。只有造成伤害的钉锤攻击才会积攒符文能量，副手积攒的量为主手的一半，致命一击积攒两倍；受到的攻击不会增加符文能量。战斗结束后保持数秒，随后缓慢消退。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:1
@@ -92020,13 +92020,13 @@ msgstr "酋长是野蛮人的第二次也是最后一次晋升。酋长每级再
 msgid ""
 "Jarls are northern hammer-lords with a mace in each hand whose blows knock monsters back. They learn no magic and have no spell points: Runic Power fills as they fight and feeds their Runes. They wear chain and plate but carry no shield, and are promoted along the Knight's quests."
 msgstr ""
-"雅尔是来自北方的战锤领主，双手各持一把钉锤，攻击能击退怪物。他们不学习魔法，也没有法术值：符文能量在战斗中积攒，为他们的符文提供能量。他们穿戴锁甲和钢甲，但不使用盾牌，并沿骑士的任务晋升。"
+"战锤领主是来自北方的锤战士，双手各持一把钉锤，攻击能击退怪物。他们不学习魔法，也没有法术值：符文能量在战斗中积攒，为他们的符文提供能量。他们穿戴锁甲和钢甲，但不使用盾牌，并沿骑士的任务晋升。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:5
 msgid ""
 "Thane is the first Jarl promotion. Thanes gain two extra hit points per level and may reach Expert in Runes."
-msgstr "萨内是雅尔的第一次晋升。萨内每级额外获得 2 点生命值，并可将符文修炼到专家等级。"
+msgstr "雷锤领主是战锤领主的第一次晋升。雷锤领主每级额外获得 2 点生命值，并可将符文修炼到专家等级。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:6
@@ -92035,7 +92035,7 @@ msgstr "萨内是雅尔的第一次晋升。萨内每级额外获得 2 点生命
 msgid ""
 "Warlord is the second and last Jarl promotion. Warlords gain another hit point per level and may reach Grandmaster in Runes, Mace, Plate Armor, Repair Item and Armsmaster, and Master in Regeneration."
 msgstr ""
-"督军是雅尔的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文、钉锤、钢甲、修补术和武器使用术修炼到宗师等级，并可将再生术修炼到大师等级。"
+"督军是战锤领主的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文、钉锤、钢甲、修补术和武器使用术修炼到宗师等级，并可将再生术修炼到大师等级。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:7
@@ -92081,7 +92081,7 @@ msgstr "重振：消耗怒气立即恢复生命"
 #: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
 msgid ""
 "Runes is the Jarl's own page of rune magic, fed by Runic Power instead of spell points: one ability for each rank."
-msgstr "符文是雅尔专属的符文魔法页，以符文能量而非法术值驱动：每个等级一项能力。"
+msgstr "符文是战锤领主专属的符文魔法页，以符文能量而非法术值驱动：每个等级一项能力。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
@@ -92231,7 +92231,7 @@ msgstr "90 度锥形范围。"
 msgid ""
 "A thunderclap: every monster in a 90 degree cone before the Jarl takes half again a blow's damage, is pushed back and stunned for 1.5 seconds. Costs 40 Runic Power; its recovery is a third of a blow's; its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 msgstr ""
-"雷霆：雅尔面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。消耗 40 点符文能量；其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
+"雷霆：战锤领主面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。消耗 40 点符文能量；其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:6 assets_dev/engine/layers/advanced_classes/spells.append.txt:7
@@ -118517,7 +118517,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "The Jarl's runes run on Runic Power instead of spell points. Each mace blow that lands fills it, the off hand half as much as the main hand, and hits taken add to it; it holds a few seconds after a fight, then slowly drains."
 #~ msgstr ""
-#~ "雅尔的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，副手积攒的量为主手的一半，受到的攻击也会增加符文能量；战斗结束后保持数秒，随后缓慢消退。"
+#~ "战锤领主的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，副手积攒的量为主手的一半，受到的攻击也会增加符文能量；战斗结束后保持数秒，随后缓慢消退。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118651,13 +118651,13 @@ msgstr "商人"
 #~ msgid ""
 #~ "Spends the whole Runic Power bar, at least 80, on a thunderclap: every monster in a 90 degree cone before the Jarl takes half again a blow's damage, is pushed back and stunned for 1.5 seconds. Its recovery is a third of a blow's; its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 #~ msgstr ""
-#~ "耗尽整条符文能量（至少 80 点）施放雷霆：雅尔面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
+#~ "耗尽整条符文能量（至少 80 点）施放雷霆：战锤领主面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #~ msgid ""
 #~ "The Jarl's runes run on Runic Power instead of spell points. Each mace blow that lands fills it, each hand apart, and kills and hits taken add to it; it holds a few seconds after a fight, then drains."
 #~ msgstr ""
-#~ "雅尔的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，左右手分别计算，击杀和受到的攻击也会增加符文能量；战斗结束后保持数秒，随后消退。"
+#~ "战锤领主的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，左右手分别计算，击杀和受到的攻击也会增加符文能量；战斗结束后保持数秒，随后消退。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118674,7 +118674,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "Warlord is the second and last Jarl promotion. Warlords gain another hit point per level and may reach Master in Runes and Grandmaster in Mace, Plate Armor, Repair Item and Armsmaster."
 #~ msgstr ""
-#~ "督军是雅尔的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文修炼到大师等级，并可将钉锤、钢甲、修补术和武器使用术修炼到宗师等级。"
+#~ "督军是战锤领主的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文修炼到大师等级，并可将钉锤、钢甲、修补术和武器使用术修炼到宗师等级。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118698,7 +118698,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "Spends a full Runic Power bar on a thunderclap: every monster in a 90 degree cone before the Jarl takes half again a blow's damage, is pushed back and stunned for 1.5 seconds. Its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 #~ msgstr ""
-#~ "耗尽满格符文能量施放雷霆：雅尔面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
+#~ "耗尽满格符文能量施放雷霆：战锤领主面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118834,7 +118834,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "Spends a full Runic Power bar on a thunderclap: every monster in a 90 degree cone before the Jarl takes a blow's damage, is pushed back and stunned for 1.5 seconds. Its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 #~ msgstr ""
-#~ "消耗满格符文能量释放雷霆一击：雅尔前方 90 度锥形范围内的每个怪物受到一次攻击的伤害，被击退并晕眩 1.5 秒。冷却时间为 15 秒，符文技能每点减少 0.1 秒，最少 10 秒。"
+#~ "消耗满格符文能量释放雷霆一击：战锤领主前方 90 度锥形范围内的每个怪物受到一次攻击的伤害，被击退并晕眩 1.5 秒。冷却时间为 15 秒，符文技能每点减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #~ msgid ""
