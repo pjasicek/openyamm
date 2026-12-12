@@ -126,7 +126,7 @@ void addInspectable(GameplayScreenRuntime &context, const InventoryItem &item, c
 std::string itemName(const GameplayScreenRuntime &context, uint32_t itemId)
 {
     const ItemDefinition *pDefinition = context.itemTable() != nullptr ? context.itemTable()->get(itemId) : nullptr;
-    return pDefinition != nullptr ? pDefinition->name : "";
+    return pDefinition != nullptr ? Engine::localize(pDefinition->name) : "";
 }
 
 // A short tag on a material cell: the gem tier, or a charged orb or Endless Potion's content.
