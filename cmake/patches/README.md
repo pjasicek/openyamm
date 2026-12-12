@@ -124,3 +124,20 @@ renderer selects the D24S8 format with that query on every Apple platform, but t
 `API_UNAVAILABLE(ios)` in the iOS SDK, so an iPhone or iPad Metal device does not implement the selector the renderer
 sends. iOS keeps `Depth32Float_Stencil8`, the format the renderer already chose for it a few lines earlier; macOS
 behaviour is unchanged. The iOS Simulator does not show the problem: its Metal device is the Mac's GPU.
+
+## Metal multisampled framebuffers keep their samples
+
+`bgfx-metal-msaa-store.patch` ends every Metal render pass on an offscreen multisampled framebuffer with
+`StoreActionStoreAndMultisampleResolve` (macOS 10.12, iOS 10). The pinned renderer stores and resolves only for a
+back-buffer capture; otherwise it ends a pass with `StoreActionMultisampleResolve`, which keeps the resolved colour and
+discards the samples. bgfx starts a new pass whenever the next view in order targets another framebuffer, so a later
+view drawing into the same multisampled target loads samples Metal no longer holds. OpenGL and Direct3D keep them.
+
+In a solo run the first-person arms (`FirstPersonViewModelView`) draw into the world's multisampled target after the
+bloom views. On a frame with a glow draw (additive particles such as a campfire's flames), bloom's views target other
+framebuffers and end the world's pass; the arms' pass then loads lost samples, and its resolve overwrites the world.
+On Apple silicon the world went black while a flame was near, leaving the arms and bloom's blurred copy of the flames
+(Discord, 2026-12-11; 3.15, Apple GPU, 4× MSAA, the desktop default). Turning anti-aliasing off stopped it; the pause
+menu, which draws the world without the arms, showed the world intact. Party games draw nothing into the target after
+bloom. Back buffers keep the pinned store actions. A multisampled colour attachment always has its single-sample
+texture as the resolve target, and its samples are `StorageModePrivate`, so the store is valid.

@@ -1,0 +1,27 @@
+diff --git a/src/renderer_mtl.cpp b/src/renderer_mtl.cpp
+--- a/src/renderer_mtl.cpp
++++ b/src/renderer_mtl.cpp
+@@ -4495,9 +4495,8 @@
+ 											desc->setLoadAction(MTL::LoadActionLoad);
+ 										}
+ 
+-										if (NULL != m_capture
+-										&&  !isValid(fbh)
+-										&&  m_hasStoreActionStoreAndMultisampleResolve)
++										if (m_hasStoreActionStoreAndMultisampleResolve
++										&&  (isValid(fbh) || NULL != m_capture) )
+ 										{
+ 											desc->setStoreAction(desc->texture()->sampleCount() > 1 ? MTL::StoreActionStoreAndMultisampleResolve : MTL::StoreActionStore);
+ 
+@@ -4548,9 +4547,8 @@
+ 									{
+ 										desc->setLoadAction(MTL::LoadActionLoad);
+ 
+-										if (NULL != m_capture
+-										&&  !isValid(fbh)
+-										&&  m_hasStoreActionStoreAndMultisampleResolve)
++										if (m_hasStoreActionStoreAndMultisampleResolve
++										&&  (isValid(fbh) || NULL != m_capture) )
+ 										{
+ 											desc->setStoreAction(desc->texture()->sampleCount() > 1 ? MTL::StoreActionStoreAndMultisampleResolve : MTL::StoreActionStore);
+ 

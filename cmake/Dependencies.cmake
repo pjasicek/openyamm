@@ -390,6 +390,7 @@ function(openyamm_fetch_bgfx_stack)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-gles-occlusion-query-result)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-egl-opaque-window)
     openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-metal-ios-depth-format)
+    openyamm_patch_bgfx("${bgfxSourceDir}" bgfx-metal-msaa-store)
 
     if (NOT TARGET openyamm_bgfx_headers)
         add_library(openyamm_bgfx_headers INTERFACE)
