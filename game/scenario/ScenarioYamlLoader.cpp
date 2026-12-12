@@ -142,7 +142,7 @@ const std::vector<StepKeys> &stepKeyTable()
             // recorded:
             "target", "method", "shortcut"}},
         {ScenarioStepKind::SetPose, concatKeys({PoseKeys, {"pose"}})},
-        {ScenarioStepKind::PressAction, {"action", "member_index", "seconds", "expect_before", "expect"}},
+        {ScenarioStepKind::PressAction, {"action", "member_index", "seconds", "pointer", "expect_before", "expect"}},
         {ScenarioStepKind::Gamepad,
             {"buttons", "left_stick", "right_stick", "left_trigger", "right_trigger", "seconds"}},
         {ScenarioStepKind::PressInteract, InteractionReplayKeys},

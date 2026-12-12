@@ -253,7 +253,10 @@ public:
     // The running MAW game's rules, or nothing (Standard).
     const MawRules *mawRules() const;
     const CombatLog &combatLog() const;
-    bool holdGameplayAction(KeyboardAction action, float seconds, std::string &failure);
+    // Holds a key binding's action for `seconds` with the pointer in the view's middle. With `pointer`, the Classic
+    // controls hold it (no mouse look) with the pointer resting at that point of the 640x480 view.
+    bool holdGameplayAction(KeyboardAction action, float seconds, std::string &failure,
+        const std::optional<std::array<float, 2>> &pointer = std::nullopt);
     // Holds this gamepad state for `seconds`, through the game's own gamepad mapping (GamepadMapper) with the default
     // bindings: buttons held across steps stay held until a step lets go of them.
     bool holdGamepad(const GamepadState &state, float seconds, std::string &failure);

@@ -1,0 +1,27 @@
+# Issue 147 (after issue 113, the same at a dungeon's entrance): under the Classic controls Space at a dungeon's exit
+# door must ask to leave wherever the mouse pointer rests. The Trigger key looked around the pointer, and indoors only
+# at event faces within 384 pixels of it, so with the pointer in a corner of the view Space at Goblinwatch's exit door
+# did nothing. Trigger now looks from the view's middle, as the originals' Space acts on what lies before the party.
+id: mm6.leave_dungeon_trigger_pointer_away
+title: "Goblinwatch: Space at the exit door asks to leave, the pointer in a corner (issue 147)"
+world: mm6
+mode: faithful
+tags: [mm6, input, travel, regression]
+steps:
+  - new_game_flow: {start_map: 6d01.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - clear_hostiles: {radius: 30000}
+  # Before the Exit Door (event 51, face 16 at y 6944), facing it.
+  - set_pose: {map: 6d01.blv, x: 576, y: 6800, z: 193, yaw: 1.5708, pitch_degrees: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "assert(hover() == 'Exit Door', 'before the door: [' .. hover() .. ']')"}
+  # The pointer in the view's lower right corner, away from the door.
+  - press_action: {action: trigger, pointer: [639, 479]}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - assert:
+      dialog:
+        active: true
+        title: Goblinwatch
+        text_contains: leave Goblinwatch

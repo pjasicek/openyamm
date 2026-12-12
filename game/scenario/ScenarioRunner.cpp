@@ -8390,8 +8390,20 @@ bool runPressAction(
         }
         const float seconds = step.payload.IsMap() ? step.payload["seconds"].as<float>(1.0f / 30.0f)
                                                   : 1.0f / 30.0f;
+        // pointer: [x, y] holds the key under the Classic controls with the pointer resting there (640x480 view).
+        std::optional<std::array<float, 2>> pointer;
+        if (step.payload.IsMap() && step.payload["pointer"])
+        {
+            const YAML::Node pointerNode = step.payload["pointer"];
+            if (!pointerNode.IsSequence() || pointerNode.size() != 2)
+            {
+                failures.push_back(stepLocation(step) + ": press_action pointer must be [x, y]");
+                return false;
+            }
+            pointer = std::array<float, 2>{pointerNode[0].as<float>(), pointerNode[1].as<float>()};
+        }
         std::string failure;
-        if (!context.runtimeDriver->holdGameplayAction(binding->action, seconds, failure))
+        if (!context.runtimeDriver->holdGameplayAction(binding->action, seconds, failure, pointer))
         {
             failures.push_back(stepLocation(step) + ": " + failure);
             return false;

@@ -709,7 +709,8 @@ bool ScenarioRuntimeDriver::startNewGame(
     return loadSelectedMapRuntime(startMapFileName, failure);
 }
 
-bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seconds, std::string &failure)
+bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seconds, std::string &failure,
+    const std::optional<std::array<float, 2>> &pointer)
 {
     if (!std::isfinite(seconds) || seconds <= 0.0f || worldRuntime() == nullptr)
     {
@@ -717,12 +718,40 @@ bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seco
         return false;
     }
 
+    // A pointer of its own: the Classic scheme, whose cursor is free over play (no mouse look), held for the step. The
+    // views keep their own copy of the settings, which the gameplay reads.
+    GameSettings &settings = ScenarioGameApplicationAccess::settings(m_application);
+    const GameSettings savedSettings = settings;
+    const auto applySettings = [this](const GameSettings &applied)
+    {
+        ScenarioGameApplicationAccess::settings(m_application) = applied;
+        ScenarioGameApplicationAccess::outdoorGameView(m_application).setSettingsSnapshot(applied);
+        ScenarioGameApplicationAccess::indoorGameView(m_application).setSettingsSnapshot(applied);
+    };
+
+    if (pointer)
+    {
+        GameSettings classicSettings = savedSettings;
+        classicSettings.controlScheme = ControlScheme::Classic;
+        applySettings(classicSettings);
+    }
+
+    const auto finish = [&](bool success)
+    {
+        if (pointer)
+        {
+            applySettings(savedSettings);
+        }
+
+        return success;
+    };
+
     GameSession &session = ScenarioGameApplicationAccess::gameSession(m_application);
     GameplayInputFrame input = {};
     input.screenWidth = ScenarioViewWidth;
     input.screenHeight = ScenarioViewHeight;
-    input.pointerX = ScenarioViewWidth * 0.5f;
-    input.pointerY = ScenarioViewHeight * 0.5f;
+    input.pointerX = pointer ? (*pointer)[0] : ScenarioViewWidth * 0.5f;
+    input.pointerY = pointer ? (*pointer)[1] : ScenarioViewHeight * 0.5f;
     GameplayButtonInputState &button = input.actions[keyboardActionIndex(action)];
     button.held = true;
     button.pressed = true;
@@ -753,7 +782,7 @@ bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seco
         {
             session.bindCurrentGameplayInputFrame(nullptr);
             failure = "gameplay action lost its active world";
-            return false;
+            return finish(false);
         }
         if (!session.sharedInputFrameResult().worldInputBlocked
             && !session.sharedWorldInteractionBlockedThisFrame()
@@ -774,14 +803,14 @@ bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seco
             && !processPendingMapMove(failure))
         {
             session.bindCurrentGameplayInputFrame(nullptr);
-            return false;
+            return finish(false);
         }
     }
     button.held = false;
     button.released = true;
     session.updateGameplay(input, 0.0f, false);
     session.bindCurrentGameplayInputFrame(nullptr);
-    return true;
+    return finish(true);
 }
 
 bool ScenarioRuntimeDriver::holdGamepad(const GamepadState &state, float seconds, std::string &failure)

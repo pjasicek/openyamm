@@ -2613,11 +2613,14 @@ GameplayInteractionController::updateWorldInteractionFrame(
         && worldReady
         && pWorldRuntime != nullptr)
     {
+        // Trigger acts on what lies before the party, as in the originals, never around the mouse pointer: under the
+        // Classic controls or the Free Cursor the pointer rests anywhere, and Space at a dungeon's exit door did
+        // nothing while it lay away from the door (issue 147). The view's middle is the crosshair under mouse look.
         const GameplayWorldPickRequest keyboardUsePickRequest =
             pWorldRuntime->buildWorldPickRequest(
                 GameplayWorldPickRequestInput{
-                    .screenX = pointerPolicy.inspectScreenX,
-                    .screenY = pointerPolicy.inspectScreenY,
+                    .screenX = screenWidth * 0.5f,
+                    .screenY = screenHeight * 0.5f,
                     .screenWidth = input.screenWidth,
                     .screenHeight = input.screenHeight,
                     .includeRay = true,
