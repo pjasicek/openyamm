@@ -63,45 +63,55 @@ msgstr "{stat}永久+{amount}"
 msgid "Shrine of {name}"
 msgstr "{name}神殿"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:156 assets_dev/worlds/mm6/events/maps/6d01.lua:164
 msgid "B"
-msgstr ""
+msgstr "B"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:166 assets_dev/worlds/mm6/events/maps/6d01.lua:174
 msgid "C"
-msgstr ""
+msgstr "C"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:176 assets_dev/worlds/mm6/events/maps/6d01.lua:185
 msgid "D"
-msgstr ""
+msgstr "D"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:198 assets_dev/worlds/mm6/events/maps/6d01.lua:207
 msgid "F"
-msgstr ""
+msgstr "F"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:217 assets_dev/worlds/mm6/events/maps/6d01.lua:226
 msgid "H"
-msgstr ""
+msgstr "H"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:239 assets_dev/worlds/mm6/events/maps/6d01.lua:249
 msgid "J"
-msgstr ""
+msgstr "J"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:251 assets_dev/worlds/mm6/events/maps/6d01.lua:259
 msgid "K"
-msgstr ""
+msgstr "K"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:261 assets_dev/worlds/mm6/events/maps/6d01.lua:269
 msgid "L"
-msgstr ""
+msgstr "L"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:287 assets_dev/worlds/mm6/events/maps/6d01.lua:295
 msgid "O"
-msgstr ""
+msgstr "O"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:297 assets_dev/worlds/mm6/events/maps/6d01.lua:338
 msgid "P"
-msgstr ""
+msgstr "P"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/6d01.lua:384 assets_dev/worlds/mm6/events/maps/6d01.lua:386
@@ -485,9 +495,10 @@ msgid ""
 "\"What consumes rocks, levels mountains, destroys wood, pushes the clouds across the sky, and can make a young one old?\""
 msgstr "“什么能吞噬岩石、削平山岭、摧毁树木、推动云朵横越天空，还能让少年变成老人？”"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:450
 msgid "time"
-msgstr ""
+msgstr "时间"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:463
@@ -495,13 +506,15 @@ msgid ""
 "\"Alive without breath, as cold as death, never thirsty ever drinking, all in mail never clinking, ever travelling, never walking, mouth ever moving, never talking.  What am I? \""
 msgstr "“活着却没有呼吸，冷得像死亡；从不口渴，却总在饮水；全身披甲，却悄无声息；永远赶路，却从不迈步；嘴巴总在动，却从不出声。我是什么？”"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:464
 msgid "a fish"
-msgstr ""
+msgstr "一条鱼"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:464
 msgid "fish"
-msgstr ""
+msgstr "鱼"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/6d08.lua:487
@@ -1341,10 +1354,11 @@ msgstr "好！"
 msgid "Restricted area - Keep out."
 msgstr "禁区——禁止入内。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
 #: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "JBARD"
-msgstr ""
+msgstr "JBARD"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
@@ -1352,10 +1366,11 @@ msgstr ""
 msgid "What's the password?"
 msgstr "密码是什么？"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
 #: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "jbard"
-msgstr ""
+msgstr "jbard"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/cd2.lua:121 assets_dev/worlds/mm6/events/maps/cd2.lua:123

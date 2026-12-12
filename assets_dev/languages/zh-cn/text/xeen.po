@@ -1326,9 +1326,10 @@ msgid ""
 "Troll Hole. A rough shaft into the dark, with claw marks for a ladder."
 msgstr "巨魔洞。一条粗糙的竖井通向黑暗，用爪痕当梯子。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/trans.txt:44 assets_dev/worlds/xeen/data_tables/english/trans.txt:45
 msgid "as row 41"
-msgstr ""
+msgstr "同第41行"
 
 #: assets_dev/worlds/xeen/data_tables/english/trans.txt:46
 msgid ""
@@ -24555,13 +24556,15 @@ msgstr ""
 "一个没有形体的声音在你们脑中轰鸣：“你们寻求什么？”\n"
 "Wht d y sk?"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:396
 msgid "Chlc"
-msgstr ""
+msgstr "Chlc"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:396
 msgid "aie"
-msgstr ""
+msgstr "aie"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:407 assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:427
 msgid "With a grinding of stone, the wall before you slides aside."

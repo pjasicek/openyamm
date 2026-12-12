@@ -3131,9 +3131,10 @@ msgid ""
 "The Sin-Harvester turns on his dais. \"Four cradles, four captives, four new limbs for me.\" The cradles round the walls glow cold blue: their glass will break."
 msgstr "罪孽收割者在他的高台上转过身。“四个摇篮，四个俘虏，四条新肢体都归我。”墙边的摇篮泛起冷蓝色的光：它们的玻璃会碎。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:479 assets_dev/worlds/hesper/events/maps/hh_d05.lua:485
 msgid "hook:harvester_graft"
-msgstr ""
+msgstr "hook:harvester_graft"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:69 assets_dev/worlds/hesper/events/maps/hh_d05.lua:75
@@ -3416,13 +3417,15 @@ msgid ""
 "The Cinder Matriarch lifts her head. The rock round the lake is cracked and black with old fire; yours will crack it as surely as hers."
 msgstr "余烬女族长抬起头。湖周围的岩石裂了，被旧火烧得发黑；你的火会像她的一样把它烧裂。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:347 assets_dev/worlds/hesper/events/maps/hh_d09.lua:359
 msgid "hook:matriarch_breath"
-msgstr ""
+msgstr "hook:matriarch_breath"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:362 assets_dev/worlds/hesper/events/maps/hh_d09.lua:366
 msgid "hook:matriarch_scream"
-msgstr ""
+msgstr "hook:matriarch_scream"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:62 assets_dev/worlds/hesper/events/maps/hh_d09.lua:64
@@ -3726,9 +3729,10 @@ msgstr "很深的下方，反应炉在一座角笼里燃烧。炉前，一座甲
 msgid "The Hierarch rises. 'You cut my ship's roots. Now face its crown.'"
 msgstr "大祭司长站了起来。“你们切断了我的船根。现在来面对它的王冠吧。”"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:579 assets_dev/worlds/hesper/events/maps/hh_d13.lua:582
 msgid "hook:hierarch_falter"
-msgstr ""
+msgstr "hook:hierarch_falter"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:581
@@ -3927,9 +3931,10 @@ msgstr "这里的地壳薄得像蛋壳。下面有个庞然大物在呼吸。"
 msgid "The Hive Queen lifts her head from the roots of the world."
 msgstr "蜂巢女王从世界的根里抬起头。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:685 assets_dev/worlds/hesper/events/maps/hh_d14.lua:688
 msgid "hook:queen_phase"
-msgstr ""
+msgstr "hook:queen_phase"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:102
@@ -4625,17 +4630,20 @@ msgstr "角堡城一座封闭的穹顶"
 msgid "A burnt dome of Hornholt"
 msgstr "角堡城一座烧毁的穹顶"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:931 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:950
 msgid "hook:crown"
-msgstr ""
+msgstr "hook:crown"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:953 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:962
 msgid "hook:spire"
-msgstr ""
+msgstr "hook:spire"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1008 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:965
 msgid "hook:raze"
-msgstr ""
+msgstr "hook:raze"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/maps/hh_d11.cinematics.yml:45

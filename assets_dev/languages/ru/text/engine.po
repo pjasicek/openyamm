@@ -113972,15 +113972,17 @@ msgctxt "class view group"
 msgid "Bonus"
 msgstr "Премия"
 
+# machine translation (Codex), review
 #: game/ui/ClassInfoPanel.cpp:77
 msgctxt "class view group"
 msgid "Malus"
-msgstr ""
+msgstr "Штраф"
 
+# machine translation (Codex), review
 #: game/ui/ClassInfoPanel.cpp:79
 msgctxt "class view group"
 msgid "Info"
-msgstr ""
+msgstr "Справка"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: game/ui/ClassInfoPanel.cpp:97 game/ui/GameplayPartyOverlayRenderer.cpp:2822

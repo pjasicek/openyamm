@@ -8972,193 +8972,240 @@ msgstr "Drak"
 msgid "Dragon Passage"
 msgstr "Dračí průlet"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:10
 msgid "The Steel Protector"
-msgstr ""
+msgstr "Ocelový ochránce"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:11
 msgid "Tadc's General Store"
-msgstr ""
+msgstr "Tadcův koloniál"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:12
 msgid "The Forged Hammer"
-msgstr ""
+msgstr "Kované kladivo"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:13
 msgid "The Hammered Anvil"
-msgstr ""
+msgstr "U otlučené kovadliny"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:14
 msgid "The Mage's Hand"
-msgstr ""
+msgstr "Mágova ruka"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:15
 msgid "The Clenched Hand"
-msgstr ""
+msgstr "Zaťatá pěst"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:16
 msgid "Skallagrim's Armor"
-msgstr ""
+msgstr "Skallagrimova zbroj"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:17
 msgid "Thorkell's Light"
-msgstr ""
+msgstr "Thorkellovo světlo"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:18
 msgid "The Dark Hand"
-msgstr ""
+msgstr "Temná ruka"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:2
 msgid "Gunnar's Accoutrements"
-msgstr ""
+msgstr "Gunnarova výstroj"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:20
 msgid "Frigg's Sprit"
-msgstr ""
+msgstr "Duch Frigg"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:22
 msgid "Egil's Rare Books"
-msgstr ""
+msgstr "Egilovy vzácné knihy"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:23
 msgid "Fists of Fury"
-msgstr ""
+msgstr "Pěsti zuřivosti"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:24
 msgid "Tryggva's Armor"
-msgstr ""
+msgstr "Zbroje u Tryggvy"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:25
 msgid "The Light of Life"
-msgstr ""
+msgstr "Světlo života"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:26
 msgid "Darkened Towers"
-msgstr ""
+msgstr "Věže v temnotách"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:27
 msgid "Krohn's Fire"
-msgstr ""
+msgstr "Krohnův oheň"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:28
 msgid "The Free Spirit"
-msgstr ""
+msgstr "Svobodný duch"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:29
 msgid "Stonecaster's Scrolls"
-msgstr ""
+msgstr "Stonecasterovy svitky"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:3
 msgid "The Thjoradric Fist"
-msgstr ""
+msgstr "Thjoradská pěst"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:30
 msgid "Halfdan's Books"
-msgstr ""
+msgstr "Halfdanovy knihy"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:31
 msgid "Framish Weapons"
-msgstr ""
+msgstr "Framonské zbraně"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:32
 msgid "Rustavius's Worn Armor"
-msgstr ""
+msgstr "Rustaviovy obnošené zbroje"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:33
 msgid "Fre's Light"
-msgstr ""
+msgstr "Světlo Fré"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:34
 msgid "Bergthora's Weapons"
-msgstr ""
+msgstr "Bergthořiny zbraně"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:35
 msgid "Cobthach's Armor"
-msgstr ""
+msgstr "Cobthachovy zbroje"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:36
 msgid "Wands, Rings, and Stuff"
-msgstr ""
+msgstr "Hůlky, prsteny a jiné zboží"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:37
 msgid "Public Library"
-msgstr ""
+msgstr "Veřejná knihovna"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:38
 msgid "Rober's Magic"
-msgstr ""
+msgstr "Roberova magie"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:39
 msgid "Leaftoucher's Apothecary"
-msgstr ""
+msgstr "Leaftoucherova lékárna"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:4
 msgid "Sea of Magic"
-msgstr ""
+msgstr "Moře magie"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:40
 msgid "Randall's Shop"
-msgstr ""
+msgstr "Randallův krámek"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:41
 msgid "Ulf's Junk"
-msgstr ""
+msgstr "Ulfova veteš"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:42
 msgid "The Heroic Blade"
-msgstr ""
+msgstr "Čepel hrdiny"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:43
 msgid "Golden Armor"
-msgstr ""
+msgstr "Zlatá zbroj"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:44
 msgid "Wyrde's Light"
-msgstr ""
+msgstr "Světlo Wyrdy"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:45
 msgid "Krohn's Fist"
-msgstr ""
+msgstr "Krohnova pěst"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:46
 msgid "Hanndl's Anger"
-msgstr ""
+msgstr "Hanndlův hněv"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:47
 msgid "The Fires of Penance"
-msgstr ""
+msgstr "Ohně pokání"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:48
 msgid "Fenja's General Store"
-msgstr ""
+msgstr "Fenjin koloniál"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:49
 msgid "The Bored Reader"
-msgstr ""
+msgstr "U znuděného čtenáře"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:5
 msgid "The Golden Dryad"
-msgstr ""
+msgstr "Zlatá dryáda"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:50
 msgid "Hallvard's Tomes"
-msgstr ""
+msgstr "Hallvardovy svazky"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:6
 msgid "Hreidmar's Stuff"
-msgstr ""
+msgstr "Hreidmarovy rozličnosti"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:7
 msgid "Ancient Scrolls"
-msgstr ""
+msgstr "Prastaré svitky"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:8
 msgid "Magical Touches"
-msgstr ""
+msgstr "Kouzelné doteky"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:9
 msgid "Ketil's Swords"
-msgstr ""
+msgstr "Ketilovy meče"
 
 # imported from the Czech MM9 (CD Projekt, 2002)
 # party made plural (Claude)

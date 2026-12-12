@@ -2371,51 +2371,67 @@ msgstr ""
 msgid "Wyrmfang"
 msgstr "Клык вирма"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:214
 msgid ""
 "Dragon Pharaoh's Medallion. Bearing the ancient symbol of the Dragon Pharaoh, this magnificent medallion represents the harmony of Xeen's two worlds. Its golden surface is adorned with intricate inscriptions whose origins predate the kingdoms of both sides. The radiant enchantment contained within strengthens the forces of light and protects its bearer against disease and corruption. Some scholars believe its power originates from something far older than magic itself. (Effects: +20 Personality, +30 spell points, Light Magic x1.5, +30 Body resistance, immunity to disease)"
 msgstr ""
+"Медальон Дракона-фараона. Древний знак Дракона-фараона на этом великолепном медальоне олицетворяет гармонию двух миров Ксина. Золотую поверхность покрывают затейливые письмена, появившиеся задолго до первых королевств по обе стороны мира. Сияющие чары медальона укрепляют силы Света и оберегают владельца от болезней и скверны. Некоторые учёные полагают, что источник этой силы гораздо древнее самой магии. (Эффекты: +20 к лидерству, +30 к мане, магия Света x1.5, +30 к сопротивлению магии Тела, иммунитет к болезням)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:214
 msgid "Solaris"
-msgstr ""
+msgstr "Солярис"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:215
 msgid ""
 "Crafted in honor of the eternal cycle of Xeen's four seasons, this remarkable belt bears four gemstones, each representing a different season of the year. The intricate golden buckle symbolizes the delicate balance between growth, warmth, decay, and renewal. Its enchantments strengthen the wearer's vitality and provide protection against the destructive forces of nature. Unfortunately, even the combined power of all four seasons cannot make the weather any more agreeable. (Effects: +20 Endurance, +25 hit points, +20 Fire, Air, Water and Earth resistance)"
 msgstr ""
+"Этот чудесный пояс создан в честь вечного круговорота времён года на Ксине. Каждому сезону посвящён один из четырёх самоцветов. Затейливая золотая пряжка символизирует хрупкое равновесие между ростом, теплом, увяданием и возрождением. Чары пояса придают владельцу жизненных сил и оберегают от разрушительной мощи стихий. Увы, даже всем четырём временам года сообща не под силу наладить погоду. (Эффекты: +20 к выносливости, +25 к здоровью, +20 к сопротивлению магии Огня, Воздуха, Воды и Земли)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:215
 msgid "Equinox"
-msgstr ""
+msgstr "Равноденствие"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:216
 msgid ""
 "Danulf's Faery Cloak. Presented as a gift by Danulf, this extraordinary cloak was woven by the faeries of Xeen from threads of seemingly impossible colors. Its delicate patterns shift with the light, revealing shapes reminiscent of butterfly wings and forest blossoms. Those who wear it often find themselves remarkably fortunate and protected against enchantments that would otherwise leave them helpless. Whether this good fortune is a blessing or merely an elaborate faery prank remains a matter of considerable debate. (Effects: +30 Luck, +30 Mind resistance, +5 Perception, immunity to paralysis)"
 msgstr ""
+"Волшебный плащ Данульфа. Этот чудесный подарок Данульфа феи Ксина соткали из нитей поистине немыслимых цветов. Тонкий узор меняется при разном освещении, напоминая то крылья бабочек, то лесные цветы. Владельцам плаща необычайно везёт, а чары, перед которыми они обычно беззащитны, обходят их стороной. До сих пор идут жаркие споры, что это за везение — благословение или изощрённая проделка фей. (Эффекты: +30 к удаче, +30 к сопротивлению магии Разума, +5 к вниманию, иммунитет к параличу)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
 msgid "Hexweave"
-msgstr ""
+msgstr "Чароткань"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:217
 msgid ""
 "Morgana's Enchanted Cloak. Once worn by Morgana of Sandcaster, this sinister cloak was woven with enchantments designed to influence the minds of others. Its intricate silver patterns seem to rearrange themselves whenever the wearer is distracted. Although the garment greatly enhances mental powers and magical reserves, its enchantments gradually weaken the physical constitution of its bearer. Morgana apparently considered the ability to manipulate others far more useful than the ability to survive their objections. (Effects: +30 Intellect, +35 spell points, Mind Magic x1.5, -25 Endurance, -30 Body resistance)"
 msgstr ""
+"Зачарованный плащ Морганы. В ткань этого зловещего плаща, который некогда носила Моргана из Сэндкастера, вплетены чары, позволяющие влиять на чужие мысли. Стоит владельцу отвлечься, как затейливый серебряный узор словно меняется. Плащ укрепляет разум и значительно увеличивает запас маны, но исподволь подтачивает здоровье. Моргана, видимо, считала умение управлять другими куда полезнее способности пережить их возражения. (Эффекты: +30 к интеллекту, +35 к мане, магия Разума x1.5, -25 к выносливости, -30 к сопротивлению магии Тела)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:218
 msgid ""
 "Kai Wu's Gauntlets. Once belonging to Kai Wu, these magnificent gauntlets embody the ancient martial traditions of his monastery. Their carefully balanced construction allows the wearer to deliver powerful strikes without sacrificing speed or agility. Generations of martial artists have sought to master the techniques for which these gauntlets were originally fashioned. A closed fist and an open mind are recommended, preferably not the other way around. (Effects: +20 Accuracy, +8 Unarmed, +5 Dodging)"
 msgstr ""
+"Рукавицы Кай Ву. Эти великолепные рукавицы некогда принадлежали Кай Ву и воплощают древние боевые традиции его монастыря. Они так хорошо сбалансированы, что позволяют наносить мощные удары без потери скорости и ловкости. Не одно поколение бойцов пыталось освоить приёмы, для которых их создали. Кулак рекомендуется держать сжатым, а разум открытым. Желательно не наоборот. (Эффекты: +20 к меткости, +8 к навыку «Рукопашная», +5 к проворству)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:218
 msgid "Kensei"
-msgstr ""
+msgstr "Кэнсэй"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:219
 msgid ""
 "Gauntlets of the Earth Sleeper. Infused with the primordial strength of the Elemental Plane of Earth, these enormous gauntlets are believed to contain fragments of the Earth Sleeper's essence. Their stone plates grant the wearer tremendous physical strength and an almost unnatural resistance to earthly forces. However, the immense weight of the enchanted stone greatly diminishes both speed and precision. Crushing solid rock is remarkably easy, but picking up a single gold coin requires considerably more effort. (Effects: +40 Might, +20 Endurance, +40 Earth resistance, -25 Speed, -15 Accuracy)"
 msgstr ""
+"Рукавицы Спящего Земли. Говорят, в этих огромных рукавицах, пропитанных первозданной силой Стихийного плана Земли, заключены частицы сущности Спящего Земли. Каменные пластины наделяют владельца исполинской силой и почти сверхъестественной стойкостью к стихии Земли. Однако тяжесть зачарованного камня заметно снижает скорость и меткость. Раскрошить скалу проще простого, а вот поднять одну золотую монету куда труднее. (Эффекты: +40 к мощи, +20 к выносливости, +40 к сопротивлению магии Земли, -25 к скорости, -15 к меткости)"
 
 # imported from LocRU_Maslyonok_anims (MMMerge localization)
 #: assets_dev/worlds/xeen/data_tables/items.txt:219
@@ -2433,87 +2449,115 @@ msgstr ""
 msgid "Strongroom Key"
 msgstr "Ключ от хранилища"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:220
 msgid ""
 "Newcastle's Last Shield. One of the few surviving treasures of old Newcastle, this magnificent shield once belonged to a warrior sworn to defend its inhabitants. Its battered surface bears the scars of countless battles, yet the enchantments woven into its metal remain remarkably powerful. Those who carry it are granted extraordinary resilience and courage in the face of overwhelming odds. Its former bearer may have fallen, but the shield itself has never surrendered. (Effects: +30 Endurance, +5 Shield, +20 Body resistance, immunity to fear)"
 msgstr ""
+"Последний щит Ньюкасла. Одно из немногих уцелевших сокровищ старого Ньюкасла принадлежало воину, поклявшемуся защищать горожан. Щит покрыт шрамами бесчисленных битв, но вплетённые в металл чары по-прежнему сильны. Они даруют стойкость и отвагу даже перед лицом многократно превосходящих сил противника. Пусть прежний владелец и пал, сам щит так и не сдался. (Эффекты: +30 к выносливости, +5 к навыку «Щит», +20 к сопротивлению магии Тела, иммунитет к страху)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:220
 msgid "Sentinel"
-msgstr ""
+msgstr "Часовой"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:221
 msgid "Overlord"
-msgstr ""
+msgstr "Владыка"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:221
 msgid ""
 "Sheltem's Guardian Shield. Constructed from materials unknown to even the finest smiths of Xeen, this mysterious device is believed to have once belonged to the Guardian Sheltem. Its intricate mechanisms generate a powerful defensive field capable of deflecting projectiles and absorbing vast quantities of elemental energy. Unfortunately, prolonged exposure to its energies leaves the wearer increasingly vulnerable to mental and spiritual influences. Its creator apparently considered emotions a design flaw. (Effects: +50 Fire and Air resistance, +30 Earth resistance, half damage from missiles, -40 Mind and Spirit resistance, -25 Personality)"
 msgstr ""
+"Щит-хранитель Шелтема. Считается, что это загадочное устройство из материалов, неведомых даже лучшим кузнецам Ксина, некогда принадлежало Стражу Шелтему. Сложные механизмы создают мощное защитное поле, которое отклоняет снаряды и поглощает огромное количество энергии стихий. Однако со временем владелец становится всё уязвимее для магии Разума и Духа. Создатель щита, по-видимому, считал эмоции изъяном конструкции. (Эффекты: +50 к сопротивлению магии Огня и Воздуха, +30 к сопротивлению магии Земли, вдвое меньше урона от снарядов, -40 к сопротивлению магии Разума и Духа, -25 к лидерству)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:222
 msgid ""
 "Crafted by the martial arts masters of Kai Wu's monastery, these magnificent nunchakas embody the perfect balance between strength and discipline. Their opalescent handles are encased in intricately engraved gold, bearing ancient symbols of harmony and celestial order. Despite their elaborate construction, the weapons are remarkably light and exquisitely balanced, allowing a skilled warrior to strike with extraordinary speed and precision. Achieving inner peace is entirely optional, though maintaining a safe distance from their wielder is strongly recommended. (Effects: +20 Speed, +20 Accuracy)"
 msgstr ""
+"Эти великолепные нунчаки, созданные мастерами боевых искусств из монастыря Кай Ву, воплощают совершенное равновесие силы и дисциплины. Переливчатые рукояти окованы золотом, на котором выгравированы древние символы гармонии и небесного порядка. Несмотря на богатую отделку, оружие на удивление лёгкое и прекрасно сбалансированное. В умелых руках оно разит быстро и точно. Достигать душевного покоя необязательно, а вот держаться от владельца на почтительном расстоянии настоятельно рекомендуется. (Эффекты: +20 к скорости, +20 к меткости)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:222
 msgid "Harmony"
-msgstr ""
+msgstr "Гармония"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:223
 msgid ""
 "Once carried by a forgotten master of the Ninja Clan, this remarkable blade was forged to strike without warning. Its dark surface absorbs nearly every trace of light, while its unnatural balance allows the wielder to attack with extraordinary speed. However, the enchantment gradually exhausts the body and encourages an increasingly solitary existence. Its victims rarely heard it coming, and its owners rarely slept peacefully. (Effects: +50 Speed, +30 Accuracy, swift strikes, -30 Endurance, -20 Personality)"
 msgstr ""
+"Этот чудесный клинок забытого мастера клана ниндзя был выкован, чтобы разить без предупреждения. Тёмная поверхность поглощает почти весь свет, а сверхъестественное равновесие клинка позволяет наносить удары с невероятной быстротой. Однако чары постепенно истощают тело и всё сильнее влекут владельца к уединению. Жертвы редко слышали приближение клинка, а хозяева редко спали спокойно. (Эффекты: +50 к скорости, +30 к меткости, быстрые удары, -30 к выносливости, -20 к лидерству)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:224
 msgid ""
 "Darzog fashioned this sinister blade as an instrument for his experiments in forbidden magic. Strange crystals embedded within its metal amplify the destructive energies of darkness, while feeding upon the vitality of its bearer. Prolonged possession of the weapon is said to diminish both physical resilience and one's capacity for pleasant conversation. Considering its former master, neither effect should come as much of a surprise. (Effects: +12 Body damage, +35 spell points, Dark Magic x1.5, -30 Personality, -30 Body resistance)"
 msgstr ""
+"Дарзог создал этот зловещий клинок для опытов с запретной магией. Странные кристаллы, вкраплённые в металл, умножают разрушительную мощь тьмы, питаясь жизненными силами владельца. Говорят, со временем тот утрачивает и выносливость, и способность поддерживать приятную беседу. Если вспомнить прежнего хозяина, удивляться не приходится ни тому ни другому. (Эффекты: +12 урона магией Тела, +35 к мане, магия Тьмы x1.5, -30 к лидерству, -30 к сопротивлению магии Тела)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:225
 msgid "Aether"
-msgstr ""
+msgstr "Эфир"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:225
 msgid ""
 "Ellinger's Arcane Ring. One of Ellinger's many experiments in the manipulation of magical energy, this ring was fashioned during his studies of the mysterious Energy Disks. Its carefully arranged metallic bands channel magical energy through a brilliant violet crystal. The resulting enchantment strengthens the wearer's magical reserves and mastery of water. Unlike several of Ellinger's earlier creations, this one remains in the same dimension as its wearer. (Effects: +20 Intellect, +30 spell points, Water Magic x1.5, +5 Meditation)"
 msgstr ""
+"Тайное кольцо Эллинджера. Кольцо появилось в ходе одного из опытов Эллинджера по управлению магической энергией, когда он изучал таинственные энергетические диски. Искусно расположенные металлические обручи направляют магическую энергию сквозь ярко-фиолетовый кристалл. Эти чары увеличивают запас маны и усиливают власть над водой. В отличие от некоторых ранних творений Эллинджера, кольцо остаётся в том же измерении, что и его владелец. (Эффекты: +20 к интеллекту, +30 к мане, магия Воды x1.5, +5 к медитации)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:226
 msgid "Panacea"
-msgstr ""
+msgstr "Панацея"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:226
 msgid ""
 "Zelda's Herbalist Ring. Fashioned by Zelda, the renowned herbalist of Castleview, this ring embodies generations of knowledge concerning the medicinal properties of Xeen's flora. Its golden vines surround an emerald of remarkable purity, enchanted to enhance the restorative arts. Even the most inexperienced alchemist will find that ordinary herbs yield surprisingly effective remedies while wearing it. Unfortunately, the ring does nothing to improve the taste of the resulting potions. (Effects: +15 Personality, +10 Alchemy, Body Magic x1.5, immunity to poison)"
 msgstr ""
+"Кольцо травницы Зельды. В этом кольце знаменитая травница из Каслвью воплотила накопленные поколениями знания о целебных свойствах растений Ксина. Золотые побеги обвивают изумруд редкостной чистоты, зачарованный для усиления целительной магии. Надев кольцо, даже начинающий алхимик сумеет приготовить из обычных трав на удивление действенное лекарство. Жаль только, что на вкус зелий кольцо никак не влияет. (Эффекты: +15 к лидерству, +10 к алхимии, магия Тела x1.5, иммунитет к яду)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:227
 msgid "Marrow"
-msgstr ""
+msgstr "Костный мозг"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:227
 msgid ""
 "Sandro's Necromantic Ring. Sandro wore this ring during his studies of the curious relationship between life and death. The bone from which it was carved seems to warm as the wearer's magical reserves are restored. The source of that energy is the vitality of the wearer, which the ring consumes without hesitation. Its former master had long since stopped considering this a disadvantage. (Effects: +40 Intellect, +50 spell points, Dark Magic x1.5, regenerates spell points, -30 Endurance, drains hit points)"
 msgstr ""
+"Кольцо некроманта Сандро. Сандро носил это кольцо, когда изучал причудливую связь между жизнью и смертью. Стоит запасам маны владельца начать восстанавливаться, и кость, из которой вырезано кольцо, словно теплеет. Источником энергии служат жизненные силы самого владельца, которые кольцо поглощает без колебаний. Прежний хозяин давно перестал считать это недостатком. (Эффекты: +40 к интеллекту, +50 к мане, магия Тьмы x1.5, восстановление маны, -30 к выносливости, потеря здоровья)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:228
 msgid "Sundering"
-msgstr ""
+msgstr "Раскол"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:228
 msgid ""
 "The Great Axe of the Clan King. Forged in the deepest workshops of the dwarven kingdoms, this enormous weapon is believed to have once belonged to the legendary Clan King. The ancient geometric inscriptions covering its fractured blade channel tremendous elemental forces through a magnificent amber crystal. Although its enchantments grant the wielder almost unimaginable physical strength, the weapon's immense weight makes even the simplest movements considerably more difficult. Dwarven legends claim that Sundering was capable of splitting mountains, though considerably fewer mountains would have needed splitting had its original owner simply learned to walk around them. (Effects: +60 Might, +5 Axe, 10-20 Earth damage, -35 Speed, -20 Accuracy)"
 msgstr ""
+"Великий топор короля кланов. По преданию, этот огромный топор, выкованный в глубинах подземных кузниц гномов, некогда принадлежал легендарному королю кланов. Древние геометрические знаки на треснувшем лезвии направляют могучие силы стихий сквозь великолепный кристалл янтаря. Чары наделяют хозяина почти немыслимой силой, но тяжесть топора затрудняет даже простейшие движения. Согласно легендам гномов, «Раскол» мог раскалывать горы. Правда, расколоть пришлось бы гораздо меньше гор, научись его первый хозяин их обходить. (Эффекты: +60 к мощи, +5 к навыку «Топор», 10-20 урона магией Земли, -35 к скорости, -20 к меткости)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:229
 msgid ""
 "Fang of the Ancient Wyrm. Fashioned from the enormous fang of an ancient dragon, this sinister weapon is reinforced with the bones and crimson scales of the very creature from which it was fashioned. The residual essence of the dragon grants its wielder tremendous strength and endurance, while an ancient enchantment makes the weapon particularly devastating against dragonkind. Unfortunately, the savage instincts bound within the weapon gradually diminish the intellectual faculties of its bearer and leave them unusually vulnerable to fire. The irony of a legendary dragonslayer's weapon offering little protection against dragonfire has not escaped the attention of its previous owners. (Effects: +50 Might, +25 Endurance, double damage against dragons, -30 Intellect, -30 Fire resistance)"
 msgstr ""
+"Клык древнего дракона. Это зловещее оружие выточено из огромного клыка древнего дракона и укреплено костями и багряной чешуёй той же твари. Остатки драконьей сути даруют владельцу невероятную силу и выносливость, а древние чары особенно губительны для драконов. Увы, заточённые в оружии звериные инстинкты постепенно притупляют ум хозяина и делают его необычайно уязвимым для огня. Прежние владельцы не раз отмечали иронию судьбы — оружие легендарного драконоборца почти не защищает от драконьего пламени. (Эффекты: +50 к мощи, +25 к выносливости, двойной урон драконам, -30 к интеллекту, -30 к сопротивлению магии Огня)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:229
 msgid "Wyrmcleaver"
-msgstr ""
+msgstr "Драконобой"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:23
@@ -2525,70 +2569,91 @@ msgstr "Бутылка с запиской внутри."
 msgid "Crodo's Bottle"
 msgstr "Бутыль Кродо"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:230
 msgid "Axiom"
-msgstr ""
+msgstr "Аксиома"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:230
 msgid ""
 "Corak's Blade. Believed to have once belonged to the Guardian Corak, this extraordinary greatsword was fashioned from an alloy whose composition remains a mystery to even the most accomplished weaponsmiths of Xeen. The intricate golden channels and brilliant blue crystals embedded within its blade form a complex arrangement of ancient mechanisms, granting the weapon remarkable precision and destructive power. Unlike conventional enchanted weapons, its unusual properties appear to follow a set of perfectly consistent principles rather than the unpredictable workings of magic. Several scholars have attempted to determine exactly how it functions, although none have managed to locate the instruction manual. (Effects: +25 Intellect, +30 Accuracy, +5 Sword, +5 Armsmaster, 10-20 Light (energy) damage, +30 Mind resistance)"
 msgstr ""
+"Клинок Корака. Этот необычайный двуручный меч, по преданию принадлежавший Стражу Кораку, выкован из сплава, состав которого остаётся загадкой даже для лучших оружейников Ксина. Затейливые золотые желобки и ярко-голубые кристаллы образуют сложную систему древних механизмов, придающих клинку поразительную точность и разрушительную мощь. В отличие от обычного зачарованного оружия, меч, похоже, подчиняется строгим законам и не зависит от капризов магии. Несколько учёных пытались выяснить, как он устроен, но ни одному не удалось найти руководство по эксплуатации. (Эффекты: +25 к интеллекту, +30 к меткости, +5 к навыку «Меч», +5 к навыку «Владение оружием», 10-20 урона магией Света (энергией), +30 к сопротивлению магии Разума)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:231
 msgid ""
 "Blade of the Fire Sleeper. Forged within the deepest reaches of the Elemental Plane of Fire, this magnificent greatsword is believed to contain a fragment of the Fire Sleeper's primordial essence. Its enormous undulating blade is adorned with golden ornaments resembling twisting flames, while crimson crystals imprison an astonishing quantity of elemental energy. Although Inferno grants its wielder tremendous strength and protection against fire, its relentless enchantments gradually consume the bearer's vitality and leave them dangerously vulnerable to the opposing element of water. Its previous owners rarely complained about cold weather, although most developed a perfectly understandable aversion to swimming. (Effects: +40 Might, +5 Sword, 20-40 Fire damage, +50 Fire resistance, immunity to fear, -50 Water resistance, -25 Endurance)"
 msgstr ""
+"Клинок Спящего Огня. Говорят, в этом великолепном двуручном мече, выкованном в недрах Стихийного плана Огня, заключена частица первозданной сущности Спящего Огня. По огромному волнистому клинку вьются золотые языки пламени, а багряные кристаллы хранят поразительные запасы стихийной энергии. «Адский огонь» дарует огромную силу и защиту от огня, но его неумолимые чары постепенно истощают жизненные силы владельца и делают его опасно уязвимым для противоположной стихии — воды. Прежние хозяева редко жаловались на холод, хотя большинство приобрело вполне понятную неприязнь к плаванию. (Эффекты: +40 к мощи, +5 к навыку «Меч», 20-40 урона огнём, +50 к сопротивлению магии Огня, иммунитет к страху, -50 к сопротивлению магии Воды, -25 к выносливости)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:232
 msgid ""
 "The Blade of the Water Dragons. Inspired by the ancient power of the Water Dragons, this extraordinary glaive bears a crystalline blade resembling the crest of an enormous ocean wave. The golden dragon coiled around its shaft is said to channel elemental water through the weapon, granting its bearer tremendous strength and devastating offensive power. Those who wield Tidebreaker often describe hearing the distant roar of the ocean, even in the driest regions of Xeen. Whether the weapon is particularly effective against seasickness remains a subject of considerable debate. (Effects: +25 Might, +5 Spear, 10-20 Water damage, +40 Water resistance)"
 msgstr ""
+"Клинок водных драконов. Древняя мощь водных драконов вдохновила создателей этой необычайной глефы с хрустальным лезвием, похожим на гребень огромной океанской волны. Говорят, обвивший древко золотой дракон направляет сквозь оружие энергию стихии Воды, наделяя владельца огромной силой, а его удары — сокрушительной мощью. Владельцы «Волнолома» часто слышат далёкий рёв океана даже в самых засушливых уголках Ксина. А вот о том, помогает ли глефа от морской болезни, до сих пор горячо спорят. (Эффекты: +25 к мощи, +5 к навыку «Копье», 10-20 урона водой, +40 к сопротивлению магии Воды)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:232
 msgid "Tidebreaker"
-msgstr ""
+msgstr "Волнолом"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:233
 msgid "Silverbough"
-msgstr ""
+msgstr "Серебряная ветвь"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:233
 msgid ""
 "The Glaive of Elvenkind. Believed to have been fashioned by the ancient elven craftsmen of Xeen, this elegant glaive combines a remarkably light silver blade with a shaft of enchanted whitewood. Living vines embrace its surface, drawing upon the restorative energies of nature to sustain both the weapon and its bearer. Its perfect balance allows experienced warriors to strike with extraordinary speed and precision. Remarkably, the leaves remain green throughout every season, regardless of how thoroughly their owner neglects to water them. (Effects: +25 Accuracy, +25 Speed, +5 Spear, +30 Earth resistance, regeneration)"
 msgstr ""
+"Глефа эльфов. По преданию, эту изящную глефу создали древние эльфийские мастера Ксина. У неё удивительно лёгкое серебряное лезвие и древко из зачарованного белого дерева. Обвивающие его живые лозы черпают целительные силы природы, питая и глефу, и её владельца. Идеальное равновесие позволяет опытному воину наносить удары с поразительной скоростью и точностью. Что примечательно, листья зеленеют круглый год, как бы усердно хозяин ни забывал их поливать. (Эффекты: +25 к меткости, +25 к скорости, +5 к навыку «Копье», +30 к сопротивлению магии Земли, регенерация)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:234
 msgid "Destiny"
-msgstr ""
+msgstr "Судьба"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:234
 msgid ""
 "The Blade of Prince Roland. Once belonging to Prince Roland, this magnificent katana is distinguished by its golden crane, ivory-white blade, and bindings of the finest indigo silk. Ancient enchantments woven into its intricate ornaments are said to guide the blade toward its intended destination, granting its bearer extraordinary precision and seemingly impossible fortune. Some believe that the weapon does not merely serve its wielder, but actively guides them toward the destiny for which they were chosen. Whether that destiny involves saving the world or becoming an exceptionally well-equipped corpse remains entirely up to the adventurer. (Effects: +25 Accuracy, +30 Luck, +5 Sword)"
 msgstr ""
+"Клинок принца Роланда. Эту великолепную катану, некогда принадлежавшую принцу Роланду, легко узнать по золотому журавлю, клинку цвета слоновой кости и обмотке из тончайшего шёлка индиго. Говорят, вплетённые в узоры древние чары направляют клинок к цели и даруют владельцу необыкновенную меткость и невероятную удачу. Некоторые верят, что меч сам ведёт хозяина навстречу его судьбе. А уж спасти мир или стать на редкость хорошо экипированным трупом — решать самому искателю приключений. (Эффекты: +25 к меткости, +30 к удаче, +5 к навыку «Меч»)"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:235 assets_dev/worlds/xeen/data_tables/monster_data.txt:177
 msgid "Scorpion"
 msgstr "Скорпион"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:235
 msgid ""
 "Sting of Sandcaster. Forged by the ancient weaponsmiths of Sandcaster, this sinister naginata embodies the deadly elegance of the giant scorpions inhabiting the surrounding deserts. Its bronze ornaments, crimson gemstones, and curved blade conceal powerful enchantments that infuse every strike with venom while protecting its bearer from poison. Unfortunately, prolonged exposure to its energies gradually weakens the wearer's constitution and resistance to water. Its original creator apparently believed that anything capable of surviving in the desert had little reason to learn how to swim. (Effects: +35 Accuracy, +25 Speed, +5 Spear, 15-25 Body (poison) damage, immunity to poison, -25 Endurance, -40 Water resistance)"
 msgstr ""
+"Жало Сэндкастера. В этой зловещей нагинате древние оружейники Сэндкастера воплотили смертоносное изящество гигантских скорпионов окрестных пустынь. Бронзовые украшения, багряные самоцветы и изогнутый клинок таят могущественные чары. Каждый удар несёт яд, от которого сам владелец надёжно защищён. К сожалению, со временем чары подтачивают его здоровье и снижают сопротивление магии Воды. Создатель нагинаты, видимо, полагал, что тому, кто умеет выживать в пустыне, незачем учиться плавать. (Эффекты: +35 к меткости, +25 к скорости, +5 к навыку «Копье», 15-25 урона магией Тела (ядом), иммунитет к яду, -25 к выносливости, -40 к сопротивлению магии Воды)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:236
 msgid ""
 "The Silent Blade of Shangri-La. Created by a reclusive master of Shangri-La, this extraordinary naginata bears upon its ivory-colored blade a delicate depiction of mountains, ancient temples, and peaceful forests beneath a silent moon. Its enchantments sharpen the senses and protect the mind from fear and madness, allowing the wielder to remain remarkably composed even in the midst of battle. However, the spiritual energies contained within gradually diminish the physical strength and resilience of its bearer, favoring discipline and precision over brute force. Its creator spent a lifetime pursuing inner peace, although the possession of such an exceptionally sharp weapon suggests that he occasionally encountered difficulties along the way. (Effects: +40 Accuracy, +30 Speed, +5 Spear, +5 Meditation, +40 Mind and Spirit resistance, immunity to insanity and fear, -30 Might, -25 Body resistance)"
 msgstr ""
+"Безмолвный клинок Шангри-Ла. На лезвии этой необычайной нагинаты цвета слоновой кости мастер-отшельник из Шангри-Ла тонко изобразил горы, древние храмы и тихие леса под безмолвной луной. Чары обостряют чувства и защищают разум от страха и безумия, позволяя сохранять удивительное спокойствие даже в гуще боя. Однако заключённая в оружии духовная энергия постепенно отнимает физическую силу и выносливость в пользу дисциплины и точности. Всю жизнь мастер искал душевного покоя, хотя, судя по исключительной остроте клинка, этот путь не всегда был гладким. (Эффекты: +40 к меткости, +30 к скорости, +5 к навыку «Копье», +5 к медитации, +40 к сопротивлению магии Разума и Духа, иммунитет к безумию и страху, -30 к мощи, -25 к сопротивлению магии Тела)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:236
 msgid "Tranquility"
-msgstr ""
+msgstr "Безмятежность"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:237
 msgid ""
 "Darzog's Staff of Ruin. Once wielded by the sinister wizard Darzog, this formidable staff was created through experiments with the destructive forces of elemental magic. Its fractured crystalline core contains an enormous reserve of unstable magical energy, granting its bearer extraordinary command over storms and the very foundations of the earth. Unfortunately, the enchantments that sustain this power gradually undermine the physical constitution and fortune of their wielder. Darzog himself apparently considered the occasional catastrophe an acceptable part of magical research. (Effects: +35 Intellect, +50 spell points, Air and Earth Magic x1.5, regenerates spell points, -30 Endurance, -25 Luck, -30 Body resistance)"
 msgstr ""
+"Посох разрушения Дарзога. Этот грозный посох зловещего чародея Дарзога появился в результате опытов с разрушительными силами стихийной магии. Треснувшая кристаллическая сердцевина хранит огромный запас нестабильной магической энергии, дающей владельцу невероятную власть над бурями и самой земной твердью. Увы, чары, поддерживающие эту мощь, исподволь подтачивают его здоровье и лишают удачи. Сам Дарзог, видимо, считал редкие катастрофы вполне приемлемой частью магических исследований. (Эффекты: +35 к интеллекту, +50 к мане, магия Воздуха и Земли x1.5, восстановление маны, -30 к выносливости, -25 к удаче, -30 к сопротивлению магии Тела)"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:238
@@ -2980,23 +3045,29 @@ msgid ""
 msgstr ""
 "Эти тяжёлые сапоги сочетают железную кольчугу, усиленную кожу и густой звериный мех, защищая от ледяных пустошей вокруг Винтеркилла. Прочная подошва обеспечивает отличное сцепление со снегом и льдом, хотя и не помогает убежать от того, кто оставил эти огромные следы."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:268
 msgid "Nightwatch Chainmail"
-msgstr ""
+msgstr "Кольчуга Ночного дозора"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:268
 msgid ""
 "This battered silver chainmail once belonged to a band of crusaders who swore to rid Nightshadow of its vampire infestation. Though their crusade ended in failure, their silver-plated armor remains a grim reminder of their courage, and their unfortunate lack of wooden stakes."
 msgstr ""
+"Эта потрёпанная серебряная кольчуга принадлежала крестоносцам, поклявшимся избавить Найтшэдоу от нашествия вампиров. Их поход завершился неудачей, а посеребрённые доспехи остались мрачным напоминанием об их мужестве и о досадной нехватке деревянных кольев."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:269
 msgid "Nightwatch Hat"
-msgstr ""
+msgstr "Шляпа Ночного дозора"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:269
 msgid ""
 "Worn by the vampire hunters of Nightshadow, this broad-brimmed hat was designed to conceal its wearer's identity during dangerous nighttime patrols. Unfortunately, the hunters soon discovered that vampires rarely had trouble identifying their enemies, especially those wearing matching uniforms."
 msgstr ""
+"Широкие поля этой шляпы должны были скрывать лица охотников на вампиров из Найтшэдоу во время опасных ночных дозоров. Увы, вскоре выяснилось, что вампиры без труда узнают своих врагов, особенно когда те носят одинаковую форму."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:27
@@ -3008,95 +3079,125 @@ msgstr "Камень тысячи ужасов"
 msgid "The stone that opens the Tomb of a Thousand Terrors."
 msgstr "Камень, открывающий Гробницу тысячи ужасов."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:270
 msgid "Nightwatch Boots"
-msgstr ""
+msgstr "Сапоги Ночного дозора"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:270
 msgid ""
 "These sturdy, silver-reinforced boots once carried the crusaders of Nightshadow through countless midnight hunts and desperate battles against the undead. Their worn soles and bloodstained bindings suggest that their owners did a great deal of running, not all of it toward the enemy."
 msgstr ""
+"В этих крепких, окованных серебром сапогах крестоносцы Найтшэдоу пережили немало полуночных облав и отчаянных схваток с нежитью. Судя по стёртым подошвам и окровавленным ремешкам, хозяевам довелось много бегать, и далеко не всегда в сторону врага."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:271
 msgid "Amberbark Leather Armor"
-msgstr ""
+msgstr "Кожаные доспехи из янтарной коры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:271
 msgid ""
 "Crafted from the hides of forest beasts and reinforced with ancient amber, this armor was once worn by the wardens of the Aging Forest. Some pieces still contain insects trapped thousands of years ago. Remarkably, the insects are in better condition than most of the wardens."
 msgstr ""
+"Этот доспех из шкур лесных зверей, укреплённый древним янтарём, некогда носили стражи Стареющего леса. В некоторых кусочках янтаря до сих пор видны насекомые, увязшие в смоле тысячи лет назад. Что примечательно, сохранились они лучше большинства стражей."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:272
 msgid ""
 "Adorned with twisted branches and golden amber, this helmet was traditionally worn by the wardens who patrolled the ancient paths of the Aging Forest. Its imposing antlers were meant to frighten away intruders, though they proved considerably more effective at getting tangled in low-hanging branches."
 msgstr ""
+"Такие шлемы, украшенные причудливо изогнутыми ветвями и золотистым янтарём, издавна носили стражи древних троп Стареющего леса. Внушительные оленьи рога должны были отпугивать незваных гостей, но куда лучше у них получалось запутываться в низко нависших ветках."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:272
 msgid "Amberbark Helmet"
-msgstr ""
+msgstr "Шлем из янтарной коры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:273
 msgid "Amberbark Boots"
-msgstr ""
+msgstr "Сапоги из янтарной коры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:273
 msgid ""
 "These sturdy leather boots are reinforced with ancient amber and entwined with vines gathered from the Aging Forest. The wardens believed the forest itself would guide their footsteps, although this did little to explain why so many of them were eventually found wandering in circles."
 msgstr ""
+"Эти прочные кожаные сапоги укреплены древним янтарём и обвиты лозами из Стареющего леса. Стражи верили, что лес сам направит их шаги. Вот только почему тогда так многих из них заставали бродящими по кругу?"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:274
 msgid "Darkstone Sentinel Chainmail"
-msgstr ""
+msgstr "Кольчуга стража Даркстоуна"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:274
 msgid ""
 "Forged from refined ebony and reinforced with dark crystalline plates, this formidable chainmail was once worn by the sentinels guarding Darkstone Tower. Its glowing runes were said to ward off intruders, although the guards eventually discovered that a locked door was considerably cheaper."
 msgstr ""
+"Эту грозную кольчугу из обработанного эбенового дерева, укреплённую пластинами из тёмного кристалла, некогда носили стражи Башни Даркстоуна. Говорят, светящиеся руны отваживали незваных гостей. Впрочем, со временем стражи обнаружили, что запертая дверь обходится куда дешевле."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:275
 msgid "Darkstone Sentinel Helmet"
-msgstr ""
+msgstr "Шлем стража Даркстоуна"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:275
 msgid ""
 "This imposing helmet once concealed the faces of the silent guardians stationed within Darkstone Tower. Its enchanted visor glows with an eerie violet light, making it particularly useful for intimidating trespassers and particularly useless for remaining unseen."
 msgstr ""
+"Этот внушительный шлем когда-то скрывал лица безмолвных стражей Башни Даркстоуна. Зачарованное забрало источает жутковатое фиолетовое сияние. Очень удобно, если хочешь напугать незваного гостя, и совершенно бесполезно, если хочешь остаться незамеченным."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:276
 msgid "Darkstone Sentinel Boots"
-msgstr ""
+msgstr "Сапоги стража Даркстоуна"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:276
 msgid ""
 "Reinforced with ebony plates and engraved with ancient runes, these heavy boots were designed for the endless patrols of Darkstone Tower's guardians. Legend claims their enchantments allowed the sentinels to march tirelessly for days, though no one has explained why the tower needed quite so many stairs."
 msgstr ""
+"Эти тяжёлые сапоги с эбеновыми пластинами и выгравированными на них древними рунами предназначались для бесконечных обходов Башни Даркстоуна. По легенде, чары позволяли стражам шагать без устали целыми днями. Зачем башне понадобилось столько лестниц, до сих пор никто не объяснил."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:277
 msgid ""
 "Forged from thick steel plates and reinforced with chainmail, this battle-worn armor was once issued to seasoned soldiers in the service of Castle Burlock. The numerous dents in its steel plates are a testament to its former owner's military experience, or perhaps his inability to use a shield."
 msgstr ""
+"Эти видавшие виды латы из толстых стальных пластин, усиленные кольчужным плетением, выдавали бывалым солдатам замка Бёрлока. Многочисленные вмятины свидетельствуют о богатом боевом опыте прежнего владельца. Или о его неумении пользоваться щитом."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:277
 msgid "Veteran's Plate"
-msgstr ""
+msgstr "Латы ветерана"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:278
 msgid ""
 "This heavy steel helmet offers excellent protection against sword blows and flying arrows, making it a reliable choice among veteran soldiers. Its numerous breathing holes allow just enough air to keep its wearer conscious, though seeing where the enemy is remains something of a luxury."
 msgstr ""
+"Ветераны ценят этот тяжёлый стальной шлем за надёжную защиту от ударов меча и летящих стрел. Через многочисленные отверстия поступает ровно столько воздуха, чтобы не потерять сознание. А вот видеть, где находится враг, — уже роскошь."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:278
 msgid "Veteran's Helmet"
-msgstr ""
+msgstr "Шлем ветерана"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:279
 msgid ""
 "These sturdy steel-plated boots have endured years of military campaigns, muddy roads, and countless hours of marching. Veteran soldiers insist that they become more comfortable with age, though it remains unclear whether they are referring to the boots or their increasingly numb feet."
 msgstr ""
+"Эти крепкие сапоги со стальными накладками выдержали долгие годы походов, дорожную грязь и бесчисленные часы на марше. Ветераны уверяют, что со временем ходить в них всё удобнее. То ли дело в сапогах, то ли ноги постепенно теряют чувствительность."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:279
 msgid "Veteran's Boots"
-msgstr ""
+msgstr "Сапоги ветерана"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:28
@@ -3108,95 +3209,125 @@ msgstr "Камень допуска голема"
 msgid "The stone that opens the Golem Dungeon."
 msgstr "Камень, открывающий подземелье големов."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:280
 msgid ""
 "Crafted by the master enchanters of the Tower of High Magic, this magnificent chainmail is reinforced with carefully faceted quartz plates that scatter light into a thousand colors. Its construction requires considerable knowledge of both magic and metallurgy, as well as a complete disregard for the cost of materials."
 msgstr ""
+"Эту великолепную кольчугу мастера чар из Башни высшей магии укрепили пластинами из искусно огранённого кварца. Свет в них рассыпается тысячей красок. Для такой работы нужны глубокие познания в магии и металлургии, а также полное безразличие к стоимости материалов."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:280
 msgid "Prismatic Quartzmail"
-msgstr ""
+msgstr "Призматическая кварцевая кольчуга"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:281
 msgid ""
 "Adorned with crimson and ivory plumes, this elaborate helmet combines enchanted quartz with intricate gilded metalwork. Its crystalline surfaces are said to represent the mastery of light and magic, although the magnificent feathers seem to serve no purpose beyond making its wearer look important."
 msgstr ""
+"В этом искусно сделанном шлеме зачарованный кварц сочетается с позолоченной чеканкой и пышным плюмажем из багряных перьев и перьев цвета слоновой кости. Говорят, кристаллы символизируют власть над светом и магией. Перья, похоже, нужны лишь для того, чтобы придать владельцу важности."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:281
 msgid "Prismatic Helmet"
-msgstr ""
+msgstr "Призматический шлем"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:282
 msgid "Prismatic Boots"
-msgstr ""
+msgstr "Призматические сапоги"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:282
 msgid ""
 "These finely crafted boots are reinforced with polished prismatic quartz, shaped and hardened through the arcane arts practiced at the Tower of High Magic. They offer exceptional protection for their weight, though their dazzling appearance makes stepping unnoticed into a room an achievement worthy of a master illusionist."
 msgstr ""
+"Эти изящные сапоги укреплены полированным призматическим кварцем, которому в Башне высшей магии с помощью тайных искусств придали нужную форму и прочность. Для своего веса они защищают на редкость хорошо, но незаметно войти в комнату в столь ослепительной обуви — подвиг, достойный мастера иллюзий."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:283
 msgid ""
 "Crafted by the armorers of Sandcaster, this golden plate armor is traditionally worn by seasoned warriors and caravan guards crossing the deserts of Darkside. Its sun-shaped breastplate is a symbol of endurance, a quality particularly necessary when wearing this much metal under the desert sun."
 msgstr ""
+"Золотые латы работы оружейников Сэндкастера издавна носят бывалые воины и стражи караванов, пересекающих пустыни Тёмной стороны. Нагрудник в форме солнца символизирует выносливость — качество, особенно ценное, когда приходится таскать на себе столько металла под палящим солнцем пустыни."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:283
 msgid "Sunforged Plate"
-msgstr ""
+msgstr "Латы, закалённые солнцем"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:284
 msgid "Sunforged Helmet"
-msgstr ""
+msgstr "Шлем, закалённый солнцем"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:284
 msgid ""
 "This golden helmet features a reinforced faceguard and layers of woven cloth to protect its wearer from the fierce sandstorms surrounding Sandcaster. The narrow eye openings are excellent for keeping out sand, though finding one's way through a crowded marketplace is another matter entirely."
 msgstr ""
+"Усиленная лицевая пластина и несколько слоёв ткани защищают владельца золотого шлема от свирепых песчаных бурь в окрестностях Сэндкастера. Узкие прорези для глаз прекрасно задерживают песок. А вот найти в таком шлеме дорогу через многолюдный рынок — совсем другое дело."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:285
 msgid ""
 "Reinforced with golden plates and decorated with traditional desert patterns, these sturdy boots were designed for the long marches of Sandcaster's caravan guards. Their construction keeps most of the sand out, a remarkable achievement considering that the desert usually finds its way into everything else."
 msgstr ""
+"Эти прочные сапоги с золотыми накладками и традиционными узорами жителей пустыни созданы для долгих переходов караванной стражи Сэндкастера. Песок почти не попадает внутрь. Немалое достижение, если учесть, что обычно пустыня проникает всюду."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:285
 msgid "Sunforged Boots"
-msgstr ""
+msgstr "Сапоги, закалённые солнцем"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:286
 msgid "Argent Vanguard Plate"
-msgstr ""
+msgstr "Латы Серебряного авангарда"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:286
 msgid ""
 "Forged from finely worked platinum and adorned with gold-trimmed emerald cloth, this magnificent plate armor was commissioned for the professional heavy infantry of Castleview. Its exceptional craftsmanship reflects the wealth of the city, although the cost of equipping an entire regiment nearly convinced the city officials that diplomacy was a better investment."
 msgstr ""
+"Эти великолепные латы из тонко обработанной платины с отделкой из изумрудно-зелёной ткани с золотой каймой изготовлены по заказу тяжёлой пехоты Каслвью. Работа свидетельствует о богатстве города, хотя стоимость снаряжения целого полка едва не убедила городские власти, что выгоднее вкладывать деньги в дипломатию."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:287
 msgid "Argent Vanguard Helmet"
-msgstr ""
+msgstr "Шлем Серебряного авангарда"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:287
 msgid ""
 "This elegantly crafted platinum helmet bears the distinctive green and gold colors of Castleview's elite infantry. Its reinforced visor offers excellent protection in battle, while conveniently concealing the expression of a soldier who has just been ordered to charge."
 msgstr ""
+"Этот изящный платиновый шлем выдержан в зелёных и золотых цветах отборной пехоты Каслвью. Усиленное забрало отлично защищает в бою, а заодно скрывает выражение лица солдата, только что получившего приказ идти в атаку."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:288
 msgid "Argent Vanguard Boots"
-msgstr ""
+msgstr "Сапоги Серебряного авангарда"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:288
 msgid ""
 "Fashioned from overlapping platinum plates and lined with fine green fabric, these boots are designed to withstand the rigors of military service without sacrificing elegance. Castleview's officers insist that their soldiers keep them polished at all times, apparently believing that a sufficiently shiny army is a formidable weapon in itself."
 msgstr ""
+"В этих сапогах из платиновых пластин, заходящих одна на другую, с подкладкой из тонкой зелёной ткани можно стойко переносить тяготы военной службы, не жертвуя изяществом. Офицеры Каслвью требуют, чтобы солдаты всегда начищали сапоги до блеска. Видимо, достаточно блестящая армия уже сама по себе грозное оружие."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:289
 msgid ""
 "Crafted in the workshop of Linus the Ruby Gemsmith, this formidable plate armor is fashioned from carefully shaped ruby plates held together by a reinforced metal framework. Favored by experienced warriors and wealthy mercenaries, it offers exceptional protection, provided its owner survives the initial shock of its purchase price."
 msgstr ""
+"В мастерской Линуса, мастера по обработке рубинов, эти могучие латы собрали из тщательно подогнанных рубиновых пластин на усиленном металлическом каркасе. Любимые доспехи бывалых воинов и богатых наёмников обеспечивают превосходную защиту, если только владелец переживёт первое потрясение при виде цены."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:289
 msgid "Crimson Warplate"
-msgstr ""
+msgstr "Багряные боевые латы"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:29
@@ -3208,95 +3339,125 @@ msgstr "Зачарованный ключ"
 msgid "The key to the Tower of High Magic."
 msgstr "Ключ от Башни высшей магии."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:290
 msgid "Crimson Helmet"
-msgstr ""
+msgstr "Багряный шлем"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:290
 msgid ""
 "This imposing helmet bears the distinctive geometric patterns of Linus the Ruby Gemsmith's craftsmanship, with polished rubies set into its reinforced frame. The gemstones are nearly as hard as the skulls of the warriors who insist on testing their durability in battle."
 msgstr ""
+"Характерный геометрический узор и полированные рубины в прочной оправе выдают руку Линуса, мастера по обработке рубинов. Самоцветы почти так же тверды, как черепа воинов, которые непременно хотят испытать их прочность в бою."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:291
 msgid "Crimson Boots"
-msgstr ""
+msgstr "Багряные сапоги"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:291
 msgid ""
 "Reinforced with carefully fitted ruby plates, these heavy boots demonstrate the remarkable skill of Darkside's master gemsmiths. Their craftsmanship makes them equally suitable for marching into battle or attending a royal banquet, although the latter is considerably less likely to require expensive repairs."
 msgstr ""
+"Тяжёлые сапоги с тщательно подогнанными рубиновыми пластинами — прекрасный образец искусства ювелиров Тёмной стороны. В них не зазорно пойти хоть в бой, хоть на королевский пир. После пира, правда, дорогостоящий ремонт требуется значительно реже."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:292
 msgid ""
 "An exquisite creation of Simon the Emerald Gemsmith, this magnificent armor consists of finely sculpted emerald plates adorned with delicate golden foliage. Simon firmly believes that armor should be as beautiful as it is protective, a philosophy more readily appreciated by wealthy nobles than by the monsters they encounter."
 msgstr ""
+"Эти великолепные латы — творение Саймона, мастера по обработке изумрудов. Искусно вырезанные изумрудные пластины украшены тонкими золотыми листьями. Саймон твёрдо убеждён, что доспехи должны быть столь же красивы, сколь и надёжны. Богатые дворяне разделяют его взгляды куда охотнее, чем встреченные ими чудовища."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:292
 msgid "Verdant Sovereign Plate"
-msgstr ""
+msgstr "Латы Изумрудного владыки"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:293
 msgid ""
 "Masterfully fashioned from polished emerald and decorated with intricate golden engravings, this helmet exemplifies Simon's artistic approach to armorcraft. Its elegant contours lend its wearer an air of nobility, regardless of how questionable their ancestry or table manners might be."
 msgstr ""
+"Этот шлем из полированного изумруда с тонкой золотой гравировкой наглядно показывает, как Саймон превращает изготовление доспехов в искусство. Изящные очертания шлема придают владельцу благородный вид, сколь бы сомнительными ни были его происхождение и манеры за столом."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:293
 msgid "Verdant Sovereign Helmet"
-msgstr ""
+msgstr "Шлем Изумрудного владыки"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:294
 msgid ""
 "These remarkable boots feature overlapping emerald plates shaped into graceful, leaf-like patterns and finished with fine golden embellishments. Simon reportedly spent more time perfecting their appearance than most adventurers spend cleaning their boots in an entire lifetime."
 msgstr ""
+"Изумрудные пластины в форме изящных листьев заходят одна на другую, а тонкая золотая отделка довершает облик этих чудесных сапог. Говорят, Саймон потратил на доведение их облика до совершенства больше времени, чем большинство искателей приключений тратят на чистку сапог за всю жизнь."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:294
 msgid "Verdant Sovereign Boots"
-msgstr ""
+msgstr "Сапоги Изумрудного владыки"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:295
 msgid "Celestial Aegis Plate"
-msgstr ""
+msgstr "Латы Небесной эгиды"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:295
 msgid ""
 "Crafted by Toby the Sapphire Gemsmith, this magnificent plate armor combines finely sculpted sapphires with gilded metalwork and intricate celestial motifs. Toby discovered a means of harnessing the gemstones' natural magical properties, though he remains considerably less successful at convincing his customers that the price is reasonable."
 msgstr ""
+"В этих великолепных латах Тоби, мастер по обработке сапфиров, соединил искусно вырезанные сапфиры с позолоченным металлом и затейливыми небесными узорами. Тоби нашёл способ использовать природную магию самоцветов. Убедить покупателей в разумности цены ему удаётся гораздо хуже."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:296
 msgid "Celestial Aegis Helmet"
-msgstr ""
+msgstr "Шлем Небесной эгиды"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:296
 msgid ""
 "This majestic helmet is fashioned from enchanted sapphire plates and crowned with elaborate golden ornaments resembling the rays of a distant star. Toby claims that its crystalline structure is capable of channeling celestial energies, although he makes no promises regarding the intelligence of the head contained within."
 msgstr ""
+"Этот величественный шлем из зачарованных сапфировых пластин венчают затейливые золотые украшения, напоминающие лучи далёкой звезды. Тоби уверяет, что кристаллическая структура шлема способна проводить небесную энергию. Насчёт умственных способностей головы внутри он ничего не обещает."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:297
 msgid "Celestial Aegis Boots"
-msgstr ""
+msgstr "Сапоги Небесной эгиды"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:297
 msgid ""
 "Masterfully crafted from magically treated sapphires, these splendid boots reflect light in patterns reminiscent of the night sky. Despite their celestial appearance and remarkable craftsmanship, Toby reminds his customers that walking on clouds requires an entirely different kind of magic."
 msgstr ""
+"Эти великолепные сапоги из искусно обработанных магией сапфиров отражают свет так, что на них проступают узоры ночного неба. При всей неземной красоте и тонкости работы Тоби напоминает покупателям, что для хождения по облакам нужна совсем другая магия."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:298
 msgid "Leatherbound Gloves"
-msgstr ""
+msgstr "Перчатки с кожаными накладками"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:298
 msgid ""
 "Made from thick brown leather and reinforced with additional padding around the knuckles, these humble gloves are commonly worn by travelers and novice adventurers. They offer modest protection against rough surfaces, splinters, and the occasional unfortunate handshake."
 msgstr ""
+"Эти простые перчатки из толстой коричневой кожи с мягкими накладками на костяшках пальцев часто носят путешественники и начинающие искатели приключений. Они в какой-то мере защищают от ссадин, заноз и особо неудачных рукопожатий."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:299
 msgid "Bronze Gauntlets"
-msgstr ""
+msgstr "Бронзовые рукавицы"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:299
 msgid ""
 "Constructed from overlapping bronze plates and fitted with articulated fingers, these sturdy gauntlets provide dependable protection without greatly restricting movement. Their former owners probably found them more useful in battle than when attempting to pick up a single gold coin."
 msgstr ""
+"Прочные рукавицы из заходящих одна на другую бронзовых пластин с подвижными сочленениями пальцев надёжно защищают руки, почти не стесняя движений. Вероятно, прежним владельцам они пригодились в битве куда больше, чем при попытке поднять одну золотую монету."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:3
@@ -3318,95 +3479,125 @@ msgstr "Разрешение Артемуса на раскопки под Нь�
 msgid "Excavation Permit"
 msgstr "Разрешение на раскопки"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:300
 msgid "Coralweave Gauntlets"
-msgstr ""
+msgstr "Рукавицы с коралловым плетением"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:300
 msgid ""
 "Fashioned from tough leather and reinforced with branching coral formations, these unusual gauntlets are decorated with braided cords and polished pearls. Their distinctive construction offers surprisingly good protection, although their tendency to catch on clothing makes getting dressed something of an adventure."
 msgstr ""
+"Эти необычные рукавицы из прочной кожи укреплены веточками коралла и украшены плетёными шнурами и полированными жемчужинами. Они удивительно хорошо защищают руки, но так и норовят зацепиться за одежду, превращая одевание в целое приключение."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:301
 msgid ""
 "Crafted from finely worked metal and adorned with glowing violet runes, these elaborate gauntlets reflect the skill of Xeen's accomplished enchanters. Scholars have devoted considerable effort to deciphering their inscriptions, while most warriors are content simply knowing which hand goes into which gauntlet."
 msgstr ""
+"Тонкая работа по металлу и сияющие фиолетовые руны на этих рукавицах свидетельствуют об искусстве чародеев Ксина. Учёные потратили немало сил на расшифровку надписей. Большинству воинов достаточно знать, какая рукавица на какую руку надевается."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:301
 msgid "Runic Gauntlets"
-msgstr ""
+msgstr "Рунные рукавицы"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:302
 msgid ""
 "Fashioned from dark volcanic glass, these formidable gauntlets feature glowing fissures and fiery gemstones that resemble embers from the depths of Mount Firestone. Despite their unsettling appearance, they remain remarkably comfortable to wear, though innkeepers tend to discourage their owners from handling wooden furniture."
 msgstr ""
+"Светящиеся трещины и огненные самоцветы на этих грозных рукавицах из тёмного вулканического стекла напоминают тлеющие угли из недр горы Файрстоун. Несмотря на зловещий вид, рукавицы на удивление удобны. Правда, трактирщики обычно просят владельцев не трогать деревянную мебель."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:302
 msgid "Obsidian Gauntlets"
-msgstr ""
+msgstr "Обсидиановые рукавицы"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:303
 msgid ""
 "Made from sturdy wood and reinforced with a simple iron rim, this lightweight shield is a common possession among inexperienced adventurers and wandering merchants. It offers modest protection against common dangers, provided its owner remembers which arm to raise."
 msgstr ""
+"Этот лёгкий щит из крепкого дерева с простым железным ободом часто встречается у начинающих искателей приключений и бродячих торговцев. Он худо-бедно защищает от обычных опасностей, если только хозяин помнит, какую руку поднимать."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:303
 msgid "Traveler's Buckler"
-msgstr ""
+msgstr "Кулачный щит путника"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:304
 msgid ""
 "Crafted by the inhabitants of the desert surrounding the Great Sphinx, this compact shield combines hardened leather with metal reinforcements and sun-inspired decorations. Its lightweight construction makes it ideal for long journeys across the dunes, where carrying anything heavier than necessary is generally considered a form of madness."
 msgstr ""
+"Жители пустыни вокруг Великого Сфинкса делают эти небольшие щиты из затвердевшей кожи, укрепляют металлическими накладками и украшают изображениями солнца. Лёгкий щит идеален для долгих переходов по дюнам, где тащить на себе лишнюю тяжесть считается форменным безумием."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:304
 msgid "Sandstrider Shield"
-msgstr ""
+msgstr "Щит пустынника"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:305
 msgid ""
 "Carved from the resilient wood of the Fairy Forest, this elegant shield is decorated with intricate woodland patterns and delicate natural ornaments. The fairies are said to bless those who carry such shields, although their idea of a blessing occasionally differs from that of the recipient."
 msgstr ""
+"Этот изящный щит вырезан из прочной древесины Леса фей и украшен затейливым узором из тонких веточек и листьев. Говорят, феи благословляют тех, кто носит такие щиты. Правда, их представления о благословении не всегда совпадают с представлениями того, кому оно досталось."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:305
 msgid "Fairywood Guard"
-msgstr ""
+msgstr "Щит Леса фей"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:306
 msgid ""
 "Designed for hunters and warriors who venture into the cloud realms above Xeen, this lightweight buckler offers excellent protection without restricting movement. Its compact design is particularly useful when fighting flying creatures, though it offers little consolation to those who forget to cast Levitate."
 msgstr ""
+"Этот лёгкий кулачный щит создан для охотников и воинов, отважившихся отправиться в облачные царства над Ксином. Он отлично защищает, не стесняя движений. Небольшой размер особенно удобен в бою с летающими тварями, но тому, кто забыл наложить «Левитацию», это слабое утешение."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:306
 msgid "Skyhunter Buckler"
-msgstr ""
+msgstr "Кулачный щит небесного охотника"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:307
 msgid "Obsidian Disc"
-msgstr ""
+msgstr "Обсидиановый диск"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:307
 msgid ""
 "Shaped from polished volcanic glass and reinforced with a sturdy metal framework, this dark circular shield is prized for its remarkable hardness and distinctive appearance. Its reflective surface is particularly popular among vain warriors, who can admire themselves while waiting for their enemies to strike."
 msgstr ""
+"Этот тёмный круглый щит из полированного вулканического стекла в прочной металлической оправе ценят за необыкновенную твёрдость и примечательный вид. Его зеркальная поверхность особенно по душе тщеславным воинам — в ожидании вражеского удара можно полюбоваться собой."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:308
 msgid ""
 "Constructed from sturdy wooden planks and reinforced with a broad iron rim and central boss, this shield is standard equipment among town guards throughout Xeen. Its simple design has remained largely unchanged over the years, much like the wages of those who carry it."
 msgstr ""
+"Такой щит из крепких досок с широким железным ободом и выпуклой бляхой в центре входит в снаряжение городской стражи по всему Ксину. За долгие годы его нехитрое устройство почти не изменилось, как и жалованье тех, кто его носит."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:308
 msgid "Watchman's Shield"
-msgstr ""
+msgstr "Щит дозорного"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:309
 msgid ""
 "Decorated with flowing blue waters and golden reeds, this finely crafted wooden shield is traditionally carried by the guards of Rivercity. Its protective metal framework makes it a reliable companion in battle, while its wooden construction has occasionally proven useful when a guard finds himself unexpectedly in the river."
 msgstr ""
+"Этот искусно сделанный деревянный щит с изображением синих волн и золотого тростника издавна носят стражи Риверсити. В бою можно положиться на крепкую металлическую оковку, а если стражник нежданно-негаданно оказывается в реке, тут уж выручает дерево."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:309
 msgid "River Ward Shield"
-msgstr ""
+msgstr "Щит речного стража"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:31
@@ -3418,190 +3609,250 @@ msgstr "Костяной свисток Оротина"
 msgid "The hermit Orothin's whistle, lost in Pitchfork Creek."
 msgstr "Свисток отшельника Оротина, потерянный в Ручье Вил."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid "Dwarven Bastion"
-msgstr ""
+msgstr "Бастион гномов"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:310
 msgid ""
 "Fashioned from thick metal plates and reinforced with an elaborate bronze framework, this massive shield bears the traditional dwarven symbols of mountains, hammers, and an anvil. Dwarven smiths insist that a shield should be as immovable as a mountain, a philosophy that becomes painfully apparent when attempting to carry one."
 msgstr ""
+"Этот массивный щит из толстых металлических пластин в узорной бронзовой оправе украшен традиционными символами гномов — горами, молотами и наковальней. Кузнецы-гномы считают, что щит должен быть неподвижен, как гора. Всю тяжесть этого убеждения ощущаешь при первой же попытке его поднять."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
 msgid ""
 "Bearing a magnificent golden sun upon a field of crimson and blue, this imposing tower shield was commissioned for the royal guards of Queen Kalindra. Its elaborate decorations reflect the dignity of the royal court, while its considerable size allows less courageous soldiers to preserve their dignity by hiding behind it."
 msgstr ""
+"Этот внушительный башенный щит с великолепным золотым солнцем на багряно-синем поле изготовлен для гвардии королевы Калиндры. Богатая отделка подчёркивает достоинство королевского двора, а внушительные размеры позволяют менее храбрым солдатам сохранить собственное достоинство, спрятавшись за щитом."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:311
 msgid "Kalindran Tower Shield"
-msgstr ""
+msgstr "Башенный щит Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
 msgid ""
 "Crafted from dark metal and overlapping crimson dragon scales, this extraordinary shield is adorned with the fearsome likeness of a dragon whose eyes glow like burning embers. Collecting the materials required to construct such a shield is considered considerably more dangerous than most of the battles in which it will subsequently be used."
 msgstr ""
+"На этом необычайном щите из тёмного металла и плотно пригнанных багряных чешуй дракона красуется грозный дракон с горящими, словно угли, глазами. Считается, что добывать материалы для такого щита гораздо опаснее, чем участвовать в большинстве сражений, где он потом пригодится."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:312
 msgid "Dragonguard Aegis"
-msgstr ""
+msgstr "Эгида Драконьей стражи"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:313
 msgid ""
 "Made from coarse brown cloth and fastened with a simple metal clasp, this weathered cape is a common possession among wandering adventurers. Its crude patches suggest that its previous owner was either particularly fond of it or unable to afford a replacement."
 msgstr ""
+"Такие поношенные плащи из грубой коричневой ткани с простой металлической застёжкой часто встречаются у странствующих искателей приключений. Судя по неумелым заплатам, прежний хозяин либо очень дорожил этим плащом, либо не мог позволить себе новый."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:313
 msgid "Wayfarer's Cape"
-msgstr ""
+msgstr "Плащ путника"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:314
 msgid ""
 "Decorated with traditional desert patterns and fastened with a bronze sun-shaped clasp, this lightweight wrap is commonly worn by travelers crossing the Desert of the Sphinx. Its loose folds provide welcome shelter from the scorching sun, though they seem remarkably efficient at collecting sand."
 msgstr ""
+"Эту лёгкую накидку с традиционными узорами жителей пустыни и бронзовой застёжкой в форме солнца часто носят путники, пересекающие пустыню Сфинкса. Просторные складки дарят желанную защиту от палящего солнца и с поразительным усердием собирают песок."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:314
 msgid "Sandstrider's Wrap"
-msgstr ""
+msgstr "Накидка пустынника"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:315
 msgid "Ferryman's Cape"
-msgstr ""
+msgstr "Плащ паромщика"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:315
 msgid ""
 "This deep green cape is made from water-resistant fabric and decorated with wave patterns and a bronze clasp depicting a small ferry. Popular among the riverfolk of Rivercity, it keeps its wearer reasonably dry, provided they remain on the correct side of the boat."
 msgstr ""
+"Этот тёмно-зелёный плащ из непромокаемой ткани украшен узором из волн и бронзовой застёжкой в виде маленького парома. Речники Риверсити любят его за то, что в нём можно остаться почти сухим, если, конечно, не оказаться за бортом."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:316
 msgid "Fairywood Veil"
-msgstr ""
+msgstr "Вуаль Леса фей"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:316
 msgid ""
 "Woven from fine violet fabric and adorned with delicate floral embroidery and shimmering crystals, this elegant cloak reflects the enchanting beauty of the Fairy Forest. Some believe its intricate patterns were inspired by the fairies themselves, though no fairy has ever offered a particularly consistent account of its creation."
 msgstr ""
+"Эта изящная накидка из тонкой фиолетовой ткани, украшенная нежной цветочной вышивкой и сверкающими кристаллами, воплощает очарование Леса фей. Говорят, на замысловатые узоры мастериц вдохновили сами феи, хотя ни одна фея так и не смогла толком объяснить, откуда взялась накидка."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:317
 msgid ""
 "Crafted from thick blue fabric and embellished with silver embroidery depicting a leaping stag, this magnificent mantle is a fine example of Winterkill's textile craftsmanship. Its distinctive sapphire-blue clasp and elegant decorations make it equally suitable for a winter expedition or an evening spent explaining why one would rather remain at the tavern."
 msgstr ""
+"Эта великолепная мантия из плотной синей ткани с вышитым серебром оленем в прыжке — прекрасный образец искусства ткачей Винтеркилла. Благодаря приметной сапфировой застёжке и изящной отделке в ней одинаково уместно отправиться в зимний поход или весь вечер объяснять, почему лучше остаться в таверне."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:317
 msgid "Frostbound Mantle"
-msgstr ""
+msgstr "Скованная морозом мантия"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:318
 msgid "Ashen Mantle"
-msgstr ""
+msgstr "Пепельная мантия"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:318
 msgid ""
 "This charcoal-colored mantle features intricate bronze embroidery and a clasp set with a fiery orange gemstone. Its scorched edges bear witness to the dangers of the Red River Basin, although the fact that the cloak survived does not necessarily mean its previous owner did."
 msgstr ""
+"Эту угольно-серую мантию украшают затейливая бронзовая вышивка и застёжка с огненно-оранжевым самоцветом. Обгоревшие края свидетельствуют об опасностях, подстерегающих путников в бассейне Красной реки. То, что мантия уцелела, ещё не значит, что уцелел её прежний хозяин."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:319
 msgid ""
 "Fashioned from sturdy leather and fitted with a simple iron buckle, this belt is a common accessory among travelers throughout Xeen. It performs its intended function admirably, a quality not always found in more expensive adventuring equipment."
 msgstr ""
+"Такой пояс из прочной кожи с простой железной пряжкой носят путешественники по всему Ксину. Он прекрасно справляется со своей задачей, чем может похвастаться далеко не вся дорогая экипировка для искателей приключений."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:319
 msgid "Wanderer's Belt"
-msgstr ""
+msgstr "Пояс странника"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:32
 msgid "A root from Toad Meadow. Myra the Herbalist pays for these."
 msgstr "Корень с Жабьего луга. Травница Майра покупает такие корни."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:320
 msgid ""
 "Decorated with engraved star motifs and equipped with a small leather pouch, this belt is favored by scouts and wilderness explorers. The pouch is particularly useful for carrying maps, spare coins, and directions that its owner will inevitably ignore."
 msgstr ""
+"Этот пояс с выгравированными звёздами и небольшим кожаным кошельком особенно любят разведчики и первопроходцы. В кошельке удобно хранить карты, мелочь и записки с указаниями, как добраться до места. Этим указаниям хозяин, конечно же, не последует."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:320
 msgid "Scout's Belt"
-msgstr ""
+msgstr "Пояс разведчика"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:321
 msgid "Ironbound Girdle"
-msgstr ""
+msgstr "Пояс с железными накладками"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:321
 msgid ""
 "Reinforced with riveted iron plates and adorned with a stern, bearded face upon its buckle, this heavy belt reflects the practical craftsmanship of dwarven smiths. Its imposing decoration is said to intimidate enemies, although it appears to spend most of its time staring disapprovingly at the ground."
 msgstr ""
+"Этот тяжёлый пояс с приклёпанными железными пластинами и строгим бородатым лицом на пряжке — образец практичного подхода гномов-кузнецов к своему ремеслу. Говорят, внушительное лицо устрашает врагов, хотя большую часть времени оно неодобрительно смотрит в землю."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:322
 msgid "Runekeeper's Sash"
-msgstr ""
+msgstr "Кушак хранителя рун"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:322
 msgid ""
 "Woven from fine purple fabric and adorned with intricate silverwork, polished gemstones, and arcane inscriptions, this elaborate sash is favored by scholars of magic. The precise meaning of its runes remains a subject of debate, particularly among sorcerers unwilling to admit that they cannot read them."
 msgstr ""
+"Этот кушак из тонкой пурпурной ткани, украшенный серебряной вязью, полированными самоцветами и тайными письменами, в почёте у знатоков магии. О точном значении его рун до сих пор спорят, особенно те чародеи, которые не хотят признаться, что не умеют их читать."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:323
 msgid ""
 "A plain metal band of little craftsmanship, commonly worn by ordinary citizens throughout Xeen. It may not impress a nobleman, but at least no thief would consider it worth stealing."
 msgstr ""
+"Простое металлическое кольцо грубой работы. Такие носят простолюдины по всему Ксину. На вельможу оно вряд ли произведёт впечатление, зато ни один вор не сочтёт его достойным кражи."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:323
 msgid "Vertigo Copper Band"
-msgstr ""
+msgstr "Медное кольцо из Вертиго"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:324
 msgid ""
 "Decorated with intricate engravings, this finely crafted ring is a considerable improvement over ordinary jewelry. Its elaborate design suggests that its former owner had either excellent taste or too much gold."
 msgstr ""
+"Тонкая работа и затейливая гравировка выгодно отличают это кольцо от обычных украшений. Судя по отделке, у прежнего владельца был либо отменный вкус, либо избыток золота."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:324
 msgid "Rivercity Pearl Ring"
-msgstr ""
+msgstr "Жемчужное кольцо из Риверсити"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:325
 msgid "Sandcaster Jeweled Ring"
-msgstr ""
+msgstr "Кольцо с самоцветами из Сэндкастера"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:325
 msgid ""
 "Set with carefully polished gemstones, this valuable ring demonstrates the remarkable skill of Xeen's jewelers. Experienced adventurers know that even the smallest piece of jewelry can be worth more than an entire suit of armor."
 msgstr ""
+"Это дорогое кольцо с тщательно отполированными самоцветами свидетельствует о недюжинном искусстве ювелиров Ксина. Опытные искатели приключений знают, что даже самое крошечное украшение может стоить дороже полного комплекта доспехов."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:326
 msgid ""
 "Fashioned from precious metals and adorned with gemstones of exceptional quality, this magnificent ring would not look out of place upon the finger of a king. Fortunately, royal ancestry is not a requirement for wearing it."
 msgstr ""
+"Это великолепное кольцо из благородных металлов с самоцветами редкой чистоты достойно украсить руку короля. К счастью, чтобы его носить, необязательно быть королевской крови."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:326
 msgid "Kalindran Royal Signet"
-msgstr ""
+msgstr "Королевская печатка Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:327
 msgid "Shangri-La Charm"
-msgstr ""
+msgstr "Оберег из Шангри-Ла"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:327
 msgid ""
 "This modest charm is traditionally carried by pilgrims and seekers of wisdom visiting Shangri-La. It is said to remind its wearer that true enlightenment cannot be purchased, although the merchants of Shangri-La seem to have found a way to sell reminders of it."
 msgstr ""
+"Этот скромный оберег по традиции носят паломники и искатели мудрости, посещающие Шангри-Ла. Он призван напоминать владельцу, что истинное просветление не купишь. Зато продавать напоминания об этом торговцы Шангри-Ла, похоже, научились."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:328
 msgid ""
 "Carved from the enchanted wood of the Fairy Forest and decorated with delicate natural ornaments, this pendant is a fine example of woodland craftsmanship. According to local folklore, wearing one earns the favor of the fairies, which is not necessarily the same thing as being left alone by them."
 msgstr ""
+"Эта подвеска из зачарованной древесины Леса фей с тонким растительным орнаментом — прекрасный образец работы лесных мастеров. Местное поверье гласит, что тот, кто её носит, снискает благосклонность фей. Это ещё не значит, что они оставят его в покое."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:328
 msgid "Fairywood Pendant"
-msgstr ""
+msgstr "Подвеска Леса фей"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:329
 msgid ""
 "Fashioned from polished black onyx and engraved with ancient funerary symbols, this mysterious amulet originates from the gloomy city of Necropolis. Such ornaments were traditionally buried with the dead, although in Necropolis their owners have an unfortunate habit of returning to reclaim them."
 msgstr ""
+"Этот таинственный амулет из полированного чёрного оникса с выгравированными древними погребальными знаками родом из мрачного Некрополя. Такие украшения полагалось хоронить вместе с усопшими, однако в Некрополе покойники имеют досадную привычку возвращаться за своим добром."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:329
 msgid "Necropolis Onyx Amulet"
-msgstr ""
+msgstr "Ониксовый амулет из Некрополя"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:33
@@ -3613,95 +3864,125 @@ msgstr "Жезл Данульфа, короля фей, похищенный з�
 msgid "Wand of Faery Magic"
 msgstr "Жезл волшебства фей"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:330
 msgid ""
 "Adorned with an elaborate golden sun motif, this magnificent medallion bears symbols associated with the Great Pyramid of Darkside. Scholars believe such medallions once held great ceremonial significance, while treasure hunters generally prefer to measure their significance in gold pieces."
 msgstr ""
+"Этот великолепный медальон украшен золотым солнцем и символами Великой пирамиды Тёмной стороны. Учёные полагают, что подобные медальоны некогда играли важную роль в обрядах. Охотники за сокровищами предпочитают измерять их значимость в золотых монетах."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:330
 msgid "Pyramid Sun Medallion"
-msgstr ""
+msgstr "Солнечный медальон Пирамиды"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:331
 msgid ""
 "A short, curved blade commonly used by the martial artists of Xeen. Its modest size makes it an excellent companion for travelers who prefer discretion over intimidation."
 msgstr ""
+"Короткий изогнутый клинок, распространённый среди мастеров боевых искусств Ксина. Благодаря скромным размерам он идеально подходит путникам, которые ценят скрытность больше, чем грозный вид."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:331
 msgid "Wakazashi"
-msgstr ""
+msgstr "Вакидзаси"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:332
 msgid ""
 "Carefully tempered and sharpened by skilled weaponsmiths, this wakazashi is considerably more reliable than its common counterpart. Its edge is particularly unforgiving of careless handling."
 msgstr ""
+"Этот вакидзаси, тщательно закалённый и заточенный опытными оружейниками, гораздо надёжнее обычного. Его лезвие не прощает ни малейшей неосторожности."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:332
 msgid "Honed Wakazashi"
-msgstr ""
+msgstr "Отточенный вакидзаси"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:333
 msgid ""
 "Favored by the seasoned warriors of Xeen's Ninja Clan, this blade combines excellent balance with exceptional durability. Its craftsmanship reflects the experience of those who have survived more battles than they care to remember."
 msgstr ""
+"Этот клинок, излюбленное оружие бывалых воинов клана ниндзя Ксина, сочетает превосходный баланс с исключительной прочностью. В нём воплощён опыт тех, кто пережил больше битв, чем им хотелось бы помнить."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:333
 msgid "Veteran Wakazashi"
-msgstr ""
+msgstr "Вакидзаси ветерана"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:334
 msgid ""
 "Crafted according to the ancient traditions preserved at Kai Wu's monastery, this exquisite wakazashi represents the pinnacle of conventional swordsmithing. A true master requires neither enchantments nor elaborate tricks to appreciate its remarkable quality."
 msgstr ""
+"Этот изящный вакидзаси изготовлен по древним традициям, которые бережно хранят в монастыре Кай Ву. Перед вами вершина искусства кузнецов-оружейников. Чтобы оценить безупречную работу, истинному мастеру не нужны ни чары, ни хитрые уловки."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:334
 msgid "Master Wakazashi"
-msgstr ""
+msgstr "Вакидзаси мастера"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:335
 msgid "Nunchakas"
-msgstr ""
+msgstr "Нунчаки"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:335
 msgid ""
 "Two wooden sticks connected by a short length of rope. In the hands of an inexperienced adventurer, they are nearly as dangerous to their owner as to the enemy."
 msgstr ""
+"Две деревянные палки, соединённые короткой верёвкой. В руках начинающего искателя приключений они почти так же опасны для него самого, как и для противника."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:336
 msgid "Reinforced Nunchakas"
-msgstr ""
+msgstr "Укреплённые нунчаки"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:336
 msgid ""
 "Reinforced with iron bands and connected by a sturdy chain, these weapons are popular among students of the martial arts."
 msgstr ""
+"Эти нунчаки, окованные железными полосами и соединённые прочной цепью, популярны среди тех, кто постигает азы боевых искусств."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:337
 msgid ""
 "Designed for actual combat rather than training, these heavy weapons bear the craftsmanship of Xeen's eastern fighting traditions."
 msgstr ""
+"Эти тяжёлые нунчаки предназначены для настоящего боя, а не для тренировок. В них воплотилось искусство оружейников восточных боевых школ Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:337
 msgid "War Nunchakas"
-msgstr ""
+msgstr "Боевые нунчаки"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:338
 msgid ""
 "Crafted in the tradition of the martial artists of Kai Wu's monastery, these exquisitely balanced weapons are usually entrusted only to experienced fighters."
 msgstr ""
+"Эти превосходно сбалансированные нунчаки изготовлены по традициям мастеров боевых искусств из монастыря Кай Ву. Такое оружие обычно доверяют лишь опытным бойцам."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:338
 msgid "Master Nunchakas"
-msgstr ""
+msgstr "Нунчаки мастера"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:339
 msgid "Bardiche"
-msgstr ""
+msgstr "Бердыш"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:339
 msgid ""
 "This heavy polearm consists of a broad, crescent-shaped iron blade mounted upon a reinforced wooden shaft. Its rather crude construction favors brute strength over elegance, making it a popular weapon among mercenaries and wandering barbarians. Despite its considerable weight, the bardiche remains surprisingly effective against armored opponents. It is also quite capable of chopping firewood, although the firewood rarely puts up much of a fight."
 msgstr ""
+"У этого тяжёлого древкового оружия широкое железное лезвие в форме полумесяца на укреплённом деревянном древке. В грубоватой работе чувствуется ставка на силу, а не на изящество, что по душе наёмникам и странствующим варварам. Несмотря на изрядный вес, бердыш на удивление хорош в бою с противниками в доспехах. Им можно и дров наколоть, хотя дрова редко оказывают серьёзное сопротивление."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:34
@@ -3713,96 +3994,125 @@ msgstr "Череп Лигоно"
 msgid "The skull of Ligono, whose spirit waits in the surf."
 msgstr "Череп Лигоно, чей дух ждёт в морском прибое."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:340
 msgid ""
 "Forged from carefully tempered steel, this superior bardiche features intricate engravings, reinforced fittings, and a finely crafted leather grip. Its improved balance allows experienced warriors to deliver powerful blows with greater precision. Weapons of this quality are frequently commissioned by veteran soldiers who have grown dissatisfied with ordinary iron weaponry. The decorative engravings are considerably easier to appreciate when the blade is not being swung in one's direction."
 msgstr ""
+"Этот превосходный бердыш из тщательно закалённой стали отличают тонкая гравировка, усиленные крепления и искусно выделанная кожаная обмотка. Тщательная балансировка позволяет бывалому воину наносить мощные удары с большей точностью. Такое оружие часто заказывают ветераны, которых уже не устраивает обычное железо. Красоту гравировки гораздо легче оценить, когда лезвие летит не в твою сторону."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:340
 msgid "Steel Bardiche"
-msgstr ""
+msgstr "Стальной бердыш"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:341
 msgid ""
 "Crafted by the finest weaponsmiths of Rivercity, this elegant bardiche is distinguished by its turquoise leather bindings, golden ornaments, and intricate wave patterns adorning its polished steel blade. The golden fish depicted upon its surface symbolizes prosperity and the enduring importance of the Red River to the city's inhabitants. Traditionally carried by distinguished warriors of the river settlements, this weapon combines exceptional craftsmanship with remarkable striking power. Despite its impressive aquatic decorations, it is considerably better suited to fighting monsters than catching fish."
 msgstr ""
+"Этот изящный бердыш работы лучших оружейников Риверсити отличают бирюзовые кожаные ремешки, золотая отделка и затейливый узор из волн на полированном стальном лезвии. Золотая рыба символизирует процветание и неизменную важность Красной реки для горожан. В этом оружии прославленных воинов прибрежных поселений тонкость работы сочетается с сокрушительной силой удара. Несмотря на обилие водных мотивов, бердыш куда лучше подходит для битвы с чудовищами, чем для рыбной ловли."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:341
 msgid "Elite Bardiche"
-msgstr ""
+msgstr "Элитный бердыш"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:342
 msgid ""
 "Commissioned for the most distinguished warriors of Xeen's royal households, this magnificent bardiche represents the pinnacle of conventional polearm craftsmanship. Its royal blue enamel, golden heraldic ornaments, and sculpted lion distinguish it from lesser weapons. Despite its ceremonial appearance, the weapon possesses exceptional strength and balance, making it equally suitable for royal processions and desperate battles. Those wishing to borrow one from the royal armory are advised to obtain permission first."
 msgstr ""
+"Этот великолепный бердыш создан для самых именитых воинов королевских домов Ксина. Перед вами вершина традиционного искусства изготовления древкового оружия. Насыщенная синяя эмаль, золотые гербы и фигурка льва отличают его от более скромных собратьев. Прочность и превосходный баланс делают его одинаково уместным и в королевском шествии, и в отчаянной схватке. Желающим одолжить такой бердыш в королевском арсенале советуют сперва спросить разрешения."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:342
 msgid "Royal Bardiche"
-msgstr ""
+msgstr "Королевский бердыш"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:343
 msgid ""
 "Distinguished by its enormous, flame-shaped blade, this heavy two-handed sword is favored by warriors who prefer overwhelming force to subtle swordsmanship. Its simple iron fittings and leather-wrapped handle reflect a practical approach to weaponsmithing. Despite its unusual appearance, the weapon is remarkably effective when wielded by a sufficiently strong adventurer. Contrary to popular belief, its wavy blade is not the result of an unfortunate accident at the forge."
 msgstr ""
+"Этот тяжёлый двуручный меч с огромным клинком в форме языка пламени любят воины, предпочитающие сокрушительную силу тонкостям фехтования. Простые железные детали и обмотанная кожей рукоять выдают практичный подход оружейника. Несмотря на необычный вид, в достаточно сильных руках это на редкость грозное оружие. Вопреки расхожему мнению, волнистая форма клинка вовсе не следствие несчастного случая в кузнице."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:343
 msgid "Flamberge"
 msgstr "Фламберг"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:344
 msgid ""
 "Fashioned from carefully tempered steel, this refined flamberge features intricate silver engravings running along its distinctive undulating blade. Its ornate crossguard and reinforced leather grip provide superior balance without sacrificing the tremendous striking power associated with such weapons. Veteran knights and mercenaries frequently commission blades of this quality. The elaborate decorations are primarily intended to impress those fortunate enough to remain on the correct side of the sword."
 msgstr ""
+"Вдоль характерного волнистого клинка этого изящного фламберга из тщательно закалённой стали тянется затейливая серебряная вязь. Украшенная крестовина и усиленная рукоять в кожаной оплётке улучшают баланс меча, сохраняя всю мощь его удара. Клинки такого качества часто заказывают бывалые рыцари и наёмники. Затейливая отделка призвана произвести впечатление прежде всего на тех, кому повезло оказаться с нужной стороны меча."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:344
 msgid "Steel Flamberge"
-msgstr ""
+msgstr "Стальной фламберг"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:345
 msgid ""
 "Among the finest conventional greatswords produced by the weaponsmiths of Xeen, this magnificent flamberge is adorned with golden filigree, crimson leather bindings, and carefully polished rubies. Its remarkable craftsmanship allows the weapon to retain exceptional strength despite the intricate shape of its blade. Such swords are traditionally carried by distinguished champions and members of wealthy noble households. The considerable expense of its decorations often makes repairing the sword more painful than the injuries it inflicts."
 msgstr ""
+"Этот великолепный фламберг — один из лучших традиционных двуручных мечей, созданных оружейниками Ксина. Его украшают золотая филигрань, багряная кожаная оплётка и тщательно отполированные рубины. Благодаря искусству кузнеца клинок исключительно прочен, несмотря на сложную форму. Такие мечи издавна носят прославленные бойцы и отпрыски богатых дворянских родов. Из-за стоимости отделки ремонт меча нередко оказывается болезненнее нанесённых им ран."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:345
 msgid "Elite Flamberge"
-msgstr ""
+msgstr "Элитный фламберг"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:346
 msgid ""
 "Consisting of a broad, curved iron blade mounted upon a sturdy wooden shaft, this inexpensive weapon is commonly carried by guards and mercenaries throughout Xeen. Its simple construction makes it relatively easy to maintain, even during extended journeys. The considerable reach of the weapon allows its wielder to keep troublesome creatures at a comfortable distance. Unfortunately, it also makes entering small taverns considerably more troublesome."
 msgstr ""
+"Эту недорогую глефу с широким изогнутым железным лезвием на прочном деревянном древке можно увидеть у стражников и наёмников по всему Ксину. Благодаря простоте устройства она не требует особого ухода даже в долгих странствиях. Длина глефы позволяет держать назойливых тварей на почтительном расстоянии. Увы, с ней куда сложнее войти в маленькую таверну."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:346
 msgid "Glaive"
-msgstr ""
+msgstr "Глефа"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:347
 msgid ""
 "An improved version of the common glaive, this weapon features a carefully forged steel blade and a reinforced shaft wrapped in durable leather. Its superior balance and sturdy construction make it a popular choice among professional soldiers. The additional expense is generally considered worthwhile by those who regularly encounter heavily armored opponents. A broken weapon is rarely appreciated in the middle of a battle."
 msgstr ""
+"От обычной глефы эта отличается искусно выкованным стальным лезвием и усиленным древком в оплётке из прочной кожи. За отличный баланс и надёжность её ценят профессиональные солдаты. Те, кому часто приходится сражаться с противниками в тяжёлых доспехах, считают, что она стоит своих денег. Мало кто радуется, когда оружие ломается в разгар боя."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:347
 msgid "Steel Glaive"
-msgstr ""
+msgstr "Стальная глефа"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:348
 msgid ""
 "Crafted by the skilled weaponsmiths of Rivercity, this distinctive glaive bears turquoise bindings and golden ornaments resembling the flowing waters of the Red River. Such weapons are traditionally carried by experienced guards responsible for protecting merchants and travelers along the waterways. Its elegant curved blade reflects a remarkable combination of craftsmanship and martial tradition. Despite its aquatic decorations, the weapon is not particularly useful for catching fish."
 msgstr ""
+"Эту необычную глефу работы мастеров Риверсити отличают бирюзовая оплётка и золотые украшения, напоминающие струи Красной реки. Такое оружие по традиции носят бывалые стражники, охраняющие купцов и путников на речных путях. В изящном изгибе лезвия искусство кузнеца сочетается с воинской традицией. Несмотря на водные мотивы в отделке, для рыбной ловли глефа годится мало."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:348
 msgid "Riverguard Glaive"
-msgstr ""
+msgstr "Глефа речной стражи"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:349
 msgid ""
 "Fashioned for the elite guardians of Castle Kalindra, this magnificent glaive is adorned with royal blue enamel, golden heraldic ornaments, and a finely polished steel blade. Only the most accomplished weaponsmiths are entrusted with producing arms of such exceptional quality. Its imposing appearance serves as a reminder of the authority and dignity of the Kalindran crown. Those carrying one are advised not to confuse possessing royal equipment with possessing royal authority."
 msgstr ""
+"Эта великолепная глефа с тщательно отполированным стальным лезвием, синей эмалью и золотыми гербами создана для отборной стражи замка Калиндры. Такое оружие доверяют изготавливать лишь лучшим мастерам. Его внушительный вид напоминает о власти и достоинстве короны Калиндры. Владельцам глефы советуют не путать обладание королевским снаряжением с обладанием королевской властью."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:349
 msgid "Kalindran Glaive"
-msgstr ""
+msgstr "Глефа Калиндры"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:35
@@ -3814,95 +4124,125 @@ msgstr "Скарабей Карлауны, украденный горгулья
 msgid "Scarab of Imaging"
 msgstr "Скарабей иллюзий"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:350
 msgid ""
 "An ordinary sword forged in the eastern tradition, distinguished by its curved blade and leather-wrapped handle. Although its craftsmanship is rather modest, it remains a reliable weapon in the hands of a trained swordsman. Such blades are commonly carried by wandering warriors and students of the martial arts. Owning a katana, however, does not automatically make one a master swordsman."
 msgstr ""
+"Обычный меч восточной работы с изогнутым клинком и рукоятью в кожаной оплётке. Несмотря на скромную отделку, в руках обученного фехтовальщика это надёжное оружие. Такие мечи часто носят странствующие воины и ученики боевых школ. Впрочем, само по себе обладание катаной ещё никого не сделало мастером меча."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:350
 msgid "Katana"
-msgstr ""
+msgstr "Катана"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:351
 msgid ""
 "Carefully tempered by an experienced weaponsmith, this katana possesses a considerably finer edge than its more ordinary counterparts. Its polished blade, dark bindings, and angular guard reflect a preference for practicality over decoration. These swords are often entrusted to warriors who have completed their initial training. Their owners are generally expected to know which end of the weapon to hold."
 msgstr ""
+"Благодаря искусной закалке лезвие этой катаны куда острее, чем у обычных мечей. Полированный клинок, тёмная оплётка и угловатая гарда говорят о том, что для мастера практичность была важнее украшений. Такие мечи обычно доверяют воинам, прошедшим начальное обучение. Предполагается, что к этому времени они уже знают, за какой конец меча браться."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:351
 msgid "Tempered Katana"
-msgstr ""
+msgstr "Закалённая катана"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:352
 msgid ""
 "Recognizable by its crimson silk bindings and fearsome tiger-shaped guard, this katana was fashioned for experienced warriors rather than students. Its sturdy blade combines exceptional durability with the precision demanded by eastern swordsmanship. The tiger represents courage and determination in the face of overwhelming odds. Fortunately, the tiger itself requires considerably less feeding than a real one."
 msgstr ""
+"Эту катану с оплёткой из багряного шёлка и гардой в виде свирепого тигра создавали для опытных воинов, а не для учеников. Исключительная прочность клинка сочетается с точностью, которой требует восточное искусство фехтования. Тигр символизирует отвагу и решимость перед лицом превосходящих сил врага. К счастью, корма ему нужно куда меньше, чем настоящему тигру."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:352
 msgid "Warrior's Katana"
-msgstr ""
+msgstr "Катана воина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:353
 msgid "Master Katana"
-msgstr ""
+msgstr "Катана мастера"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:353
 msgid ""
 "The intricate patterns within this finely crafted blade reveal the work of a truly accomplished weaponsmith. Its emerald-green silk bindings and golden dragon ornament symbolize wisdom, strength, and mastery over one's own abilities. Weapons of this quality are highly prized among the practitioners of Kai Wu's ancient martial traditions. The dragon decorating its guard is considerably easier to defeat than the dragons encountered elsewhere in Xeen."
 msgstr ""
+"Затейливый узор на клинке выдаёт руку настоящего мастера. Изумрудно-зелёная шёлковая оплётка и золотой дракон символизируют мудрость, силу и умение владеть собой. Приверженцы древних боевых традиций Кай Ву высоко ценят такое оружие. Дракона на гарде одолеть куда проще, чем тех, что встречаются в других уголках Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:354
 msgid "Imperial Katana"
-msgstr ""
+msgstr "Императорская катана"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:354
 msgid ""
 "Reserved for warriors of exceptional standing, this magnificent katana represents the highest achievements of conventional eastern weaponsmithing. Its flawless blade is adorned with golden floral patterns, while its ivory-colored silk bindings and elaborate fittings reflect the dignity of its intended bearer. Few weapons can rival its remarkable balance and exquisite craftsmanship. Its price alone is sufficient to discourage most aspiring swordsmen from practicing with it."
 msgstr ""
+"Эта великолепная катана предназначена для особо знатных воинов и знаменует вершину традиционного оружейного искусства Востока. Безупречный клинок украшен золотым цветочным узором, а шёлковая оплётка цвета слоновой кости и искусная отделка подчёркивают достоинство владельца. Редкий меч сравнится с ней по балансу и тонкости работы. Одной цены достаточно, чтобы у большинства начинающих фехтовальщиков пропало желание с ней упражняться."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:355
 msgid "Naginata"
-msgstr ""
+msgstr "Нагината"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:355
 msgid ""
 "This traditional eastern polearm consists of a slender curved blade mounted upon a long wooden shaft. Its simple construction and considerable reach make it a favored weapon among students of the martial arts. Although lacking the craftsmanship of more expensive weapons, it remains remarkably effective in experienced hands. Beginners are advised to practice outdoors, preferably somewhere without expensive furniture."
 msgstr ""
+"Традиционное восточное оружие с узким изогнутым лезвием на длинном деревянном древке. За простоту устройства и большую дальность удара нагинату любят ученики боевых школ. Пусть ей недостаёт тонкости работы более дорогих образцов, в умелых руках она на удивление действенна. Новичкам советуют упражняться на открытом воздухе, желательно подальше от дорогой мебели."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:356
 msgid ""
 "Forged from carefully tempered steel, this refined naginata features delicate engravings, reinforced metallic fittings, and a durable leather-wrapped shaft. Its superior balance allows skilled warriors to perform graceful and remarkably precise movements. Weapons of this quality are highly valued by experienced practitioners of eastern martial traditions. Its decorative engravings should not be mistaken for instructions on how to use it."
 msgstr ""
+"Эту изящную нагинату из тщательно закалённой стали отличают тонкая гравировка, усиленные металлические крепления и древко в оплётке из прочной кожи. Отличный баланс придаёт движениям умелого воина изящество и удивительную точность. Мастера восточных единоборств высоко ценят оружие такого качества. Декоративную гравировку не следует принимать за инструкцию по применению."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:356
 msgid "Steel Naginata"
-msgstr ""
+msgstr "Стальная нагината"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:357
 msgid ""
 "Combining eastern martial traditions with the exceptional craftsmanship of Rivercity, this elegant naginata is adorned with turquoise bindings, golden fittings, and intricate patterns resembling flowing water. Its carefully balanced blade allows its wielder to deliver swift and precise strikes with remarkable ease. The flowing wave ornaments symbolize adaptability and the importance of remaining composed during battle. The decorative tassels, however, are considerably less composed on windy days."
 msgstr ""
+"В этой изящной нагинате восточные боевые традиции сочетаются с искусством оружейников Риверсити. Её украшают бирюзовая оплётка, золотая отделка и затейливый узор, напоминающий струи воды. Превосходный баланс клинка позволяет с удивительной лёгкостью наносить быстрые и точные удары. Плавные линии волн символизируют гибкость и умение сохранять спокойствие в бою. Украшающие нагинату кисти в ветреные дни ведут себя гораздо менее спокойно."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:357
 msgid "Elite Naginata"
-msgstr ""
+msgstr "Элитная нагината"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:358
 msgid ""
 "Commissioned for warriors of distinguished rank, this magnificent naginata represents the finest achievements of conventional eastern weaponsmithing. Its royal blue enamel, golden heraldic ornaments, and luxurious silk tassels reflect the wealth and prestige of its intended bearer. Beneath its ceremonial appearance lies a weapon of extraordinary balance and precision. Fortunately, the privilege of owning one does not require the adventurer to attend royal ceremonies."
 msgstr ""
+"Эта великолепная нагината, изготовленная по заказу для высокопоставленных воинов, — гордость восточных оружейников. Насыщенная синяя эмаль, золотые гербы и роскошные шёлковые кисти говорят о богатстве и высоком положении владельца. За парадным видом скрывается исключительно точное и прекрасно сбалансированное оружие. К счастью, обладание им не обязывает искателя приключений посещать королевские церемонии."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:358
 msgid "Royal Naginata"
-msgstr ""
+msgstr "Королевская нагината"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:359
 msgid ""
 "Fashioned from sturdy hardwood and reinforced with iron fittings, this simple staff is a common companion among the travelers of Xeen. Its modest construction makes it equally useful for walking along difficult roads and defending oneself against their less welcoming inhabitants. Although it possesses no remarkable qualities, it remains a dependable weapon for those unable to afford anything better. It is also considerably cheaper than hiring a bodyguard."
 msgstr ""
+"Простой посох из твёрдой древесины с железными оковками — верный спутник путешественников по всему Ксину. С ним одинаково удобно пробираться по трудным дорогам и отбиваться от их менее гостеприимных обитателей. Ничем особенным он не выделяется, но для тех, кому не по карману оружие получше, вполне надёжен. К тому же обходится куда дешевле наёмного телохранителя."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:359
 msgid "Wanderer's Staff"
-msgstr ""
+msgstr "Посох странника"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:36
@@ -3914,32 +4254,41 @@ msgstr "Кристаллы из Аспа. Волшебник Фалагар хо
 msgid "Crystals of Piezoelectricity"
 msgstr "Пьезоэлектрические кристаллы"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:360
 msgid ""
 "Originating from the martial traditions of Kai Wu's monastery, this unusual weapon consists of three lacquered wooden sections connected by sturdy metal chains. Its flexibility allows skilled martial artists to perform techniques impossible with an ordinary staff. Although particularly favored by ninjas, mastering its movements requires considerable patience and coordination. Beginners are advised to practice well away from their companions."
 msgstr ""
+"Это необычное оружие из монастыря Кай Ву состоит из трёх лакированных деревянных звеньев, соединённых прочными металлическими цепями. Благодаря его гибкости мастерам доступны приёмы, немыслимые с обычным посохом. Трёхзвенный посох особенно любят ниндзя, но, чтобы овладеть им, нужны недюжинное терпение и координация движений. Новичкам советуют упражняться подальше от товарищей."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:360
 msgid "Three-Section Staff"
-msgstr ""
+msgstr "Трёхзвенный посох"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:361
 msgid "Amberbark Staff"
-msgstr ""
+msgstr "Посох из янтарной коры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:361
 msgid ""
 "Carved from the ancient trees of the Aging Forest, this remarkable staff is fashioned in the tradition of the woodland druids. Its intertwined branches cradle a magnificent piece of amber containing an insect preserved from a forgotten age. The druids believe that the amber embodies the enduring memory of the forest and its countless generations of life. The insect itself has remained remarkably uncommunicative on the matter."
 msgstr ""
+"Этот необычный посох вырезан из древесины вековых деревьев Стареющего леса по обычаю лесных друидов. Переплетённые ветви обнимают великолепный кусок янтаря, в котором сохранилось насекомое из давно забытой эпохи. Друиды верят, что в янтаре живёт вечная память леса и бесчисленных поколений его обитателей. Само насекомое на этот счёт на редкость немногословно."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:362
 msgid "Astral Conduit Staff"
-msgstr ""
+msgstr "Посох-проводник астрала"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:362
 msgid ""
 "Developed by the scholars of the Tower of High Magic, this extraordinary staff incorporates concentric metallic rings surrounding a carefully suspended crystalline core. Its unusual construction reflects centuries of experimentation with the mysterious forces governing Xeen's magical energies. Few craftsmen outside the Tower understand how its intricate mechanisms function, and fewer still would dare to dismantle one. Replacement parts are, regrettably, not available at the local blacksmith."
 msgstr ""
+"В этом необычайном посохе, созданном учёными Башни высшей магии, концентрические металлические кольца окружают искусно подвешенный кристалл. Столь необычное устройство — плод многовековых опытов с таинственными силами, управляющими магической энергией Ксина. Мало кто из мастеров за пределами Башни понимает устройство его сложных механизмов, а разобрать их отважатся и вовсе единицы. К сожалению, запасных частей у местного кузнеца нет."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:37
@@ -15795,14 +16144,12 @@ msgid ""
 msgstr ""
 "Принц Роланд удерживается Аламаром на нижнем уровне замка. Жив — в некотором смысле. Аламар любит собирать всякое."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:291 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1533
-#, fuzzy
-#| msgid ""
-#| "Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed."
 msgid ""
 "Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed. And take my blade, Axiom: I will have no room for it in the box."
 msgstr ""
-"Ах! Душешкатулка! Вы отлично справились. Я укроюсь внутри, пока вы несёте меня к Шелтему. Когда окажетесь перед ним, бросьте шкатулку на землю — я выйду и сражусь с ним. Будьте осторожны: потеряете шкатулку или погибнете — и Ксин обречён."
+"Ах! Душешкатулка! Вы отлично справились. Я укроюсь внутри, пока вы несёте меня к Шелтему. Когда окажетесь перед ним, бросьте шкатулку на землю — я выйду и сражусь с ним. Будьте осторожны: потеряете шкатулку или погибнете — и Ксин обречён. И возьмите мой клинок «Аксиома»: в шкатулке для него места не хватит."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:292 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1544
@@ -16029,10 +16376,12 @@ msgid ""
 msgstr ""
 "Я друид Зимы. Принесите мне Последний опавший лист осени, иначе зима не наступит — а вместе с ней задержится и всё последующее."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:509 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1729
 msgid ""
 "The last snowflake of Winter. Here is the Last Raindrop of Spring, and your reward. As I renew the year, so will I renew you. Take this belt as well: it holds all four seasons, and it will not ask for them back."
 msgstr ""
+"Последняя снежинка зимы. Вот вам последняя капля весеннего дождя и заслуженная награда. Обновляя год, я обновлю и ваши силы. Возьмите ещё этот пояс. В нём заключены все четыре времени года, и назад он их не потребует."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:510 assets_dev/worlds/xeen/events/common/xeen_quests.lua:1739
@@ -16396,10 +16745,12 @@ msgstr ""
 msgid "The sea's cold and the fish are rude. I've never been happier."
 msgstr "Море холодное, а рыбы грубые. И всё же я никогда не была счастливее."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:636 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2123
 msgid ""
 "You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation: Tidebreaker. My grandfather netted it out of the lake and never dared fish with it. And my boat is yours whenever you want the island."
 msgstr ""
+"Вы убили озёрных чудовищ! Прошу вас, примите в знак моей благодарности «Волнолом». Мой дед вытащил его из озера сетью, но рыбачить с ним так и не решился. А когда соберётесь на остров, берите мою лодку."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:637 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2133
@@ -16555,14 +16906,12 @@ msgstr "В лесу снова тихо. Феи теперь лишь грубя
 msgid "Elven blood in the dark, and the wand remembers it. Rise, Patriarch."
 msgstr "В вас течёт эльфийская кровь, и жезл узнал её. Восстаньте, патриарх!"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:663 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2292
-#, fuzzy
-#| msgid ""
-#| "You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward. And ask me about the Spirit: I can teach it to the rank of Master."
 msgid ""
 "You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward, and Silverbough, the Glaive of Elvenkind: the temple has kept it for a hand worthy of it. And ask me about the Spirit: I can teach it to the rank of Master."
 msgstr ""
-"Вы вернули Священную книгу эльфов! Всё королевство эльфов благодарит вас. Примите эту награду. И спросите меня о магии Духа: я могу обучить вас ей до уровня мастера."
+"Вы вернули Священную книгу эльфов! Всё королевство эльфов благодарит вас. Примите в награду это золото и эльфийскую глефу «Серебряная ветвь». В храме её берегли для того, кто будет достоин взять её в руки. И спросите меня о магии Духа: я могу обучить вас ей до уровня мастера."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:664 assets_dev/worlds/xeen/events/common/xeen_quests.lua:2303
@@ -17995,10 +18344,12 @@ msgid ""
 msgstr ""
 "Вы вернули его тем ворчащим рыцарям? Лучше умру от жажды, чем от яда. Убирайтесь!"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1014 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3584
 msgid ""
 "Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure, and Sundering, the great axe of the Clan Kings. My arms are too old for it, and my heirs too young."
 msgstr ""
+"Хвала богам! Чаша у вас. За спасение моей жизни я назначаю вас королевскими дегустаторами и дарю вам это сокровище и «Раскол», великую секиру королей клана. Мои руки для неё уже слишком стары, а наследники ещё слишком молоды."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1015 assets_dev/worlds/xeen/events/common/xeen_quests.lua:3600
@@ -18480,10 +18831,12 @@ msgid "My father's killers. Sit, if you like. Nobody here will try it twice."
 msgstr ""
 "Убийцы моего отца. Садитесь, если хотите. Здесь никто не станет пытаться убить вас дважды."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1316 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4019
 msgid ""
 "My father kept a blade he never let anyone see: Whisper. A forgotten master of the clan forged it to strike before it is heard. It made him quick, and it made him sleep badly. Take it. I would rather sleep."
 msgstr ""
+"Отец хранил клинок, которого никому не показывал. «Шептун». Забытый всеми мастер нашего клана выковал его так, чтобы удар опережал звук. Отец стал быстр, но лишился покоя по ночам. Возьмите его. Я предпочитаю крепкий сон."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1317 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4028
@@ -22950,14 +23303,12 @@ msgstr "Портал погас. Его близнец стоит снаружи
 msgid "An empty stasis coffin, still faintly cold."
 msgstr "Пустая стазис-камера, всё ещё слегка холодная."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:438 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7448
-#, fuzzy
-#| msgid ""
-#| "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding.\""
 msgid ""
 "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on.\""
 msgstr ""
-"Крышка саркофага отъезжает, и мужчина, моргая, садится. «Позвольте представиться. Я принц Роланд, брат короля Бёрлока. Благодарю вас за освобождение из стазис-камеры, куда меня поместил Аламар. Мы с королевой Калиндрой должны пожениться в облачном мире над Башней Тёмного Камня. У вас есть ключ от башни, но для пути в облачный мир понадобится другой ключ. Его можно найти в Южном сфинксе на другой стороне мира. Вот амулет Южного сфинкса. Возьмите его. А мне пора вернуться к брату и готовиться к свадьбе»."
+"Крышка саркофага отъезжает, и мужчина, моргая, садится. «Позвольте представиться. Я принц Роланд, брат короля Бёрлока. Благодарю вас за освобождение из стазис-камеры, куда меня поместил Аламар. Мы с королевой Калиндрой должны пожениться в облачном мире над Башней Тёмного Камня. У вас есть ключ от башни, но для пути в облачный мир понадобится другой ключ. Его можно найти в Южном сфинксе на другой стороне мира. Вот амулет Южного сфинкса. Возьмите его. А мне пора вернуться к брату и готовиться к свадьбе. И возьмите мой меч «Судьба». Отныне я буду носить цветы»."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:435 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7456
@@ -23270,25 +23621,29 @@ msgid "The black key turns without a sound. So does the door."
 msgstr ""
 "Чёрный ключ поворачивается бесшумно. Дверь тоже открывается без звука."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:487 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7773 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:12
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:14 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:7 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:9
 msgid "Empire Deluxe"
-msgstr ""
+msgstr "Empire Deluxe"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:490 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7779 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:17
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:19 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:22 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:24
 msgid "Inherit the Earth"
-msgstr ""
+msgstr "Inherit the Earth"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:486 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7785 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:27
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:29 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:32 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:34
 msgid "King's Bounty"
-msgstr ""
+msgstr "King's Bounty"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:485 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7791 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:37
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:39 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:42 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:44
 msgid "Might and Magic"
-msgstr ""
+msgstr "Might and Magic"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:28 assets_dev/worlds/xeen/events/common/xeen_quests.lua:780
@@ -23297,30 +23652,35 @@ msgid ""
 msgstr ""
 "Рог Фалисты! Но Верховная ведьма ещё жива и придёт за ним. Завершите начатое!"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:493 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7803 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:47
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:49 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:52 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:54
 msgid "Nuclear War"
-msgstr ""
+msgstr "Nuclear War"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:494 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7809 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:67
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:69 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:72 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:74
 msgid "Planets Edge"
-msgstr ""
+msgstr "Planets Edge"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:488 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7815 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:77
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:79 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:82 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:84
 msgid "Spaceward Ho!"
-msgstr ""
+msgstr "Spaceward Ho!"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:492 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7821 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:87
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:89 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:92 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:94
 msgid "Tunnels and Trolls"
-msgstr ""
+msgstr "Tunnels and Trolls"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:489 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7827 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:102
 #: assets_dev/worlds/xeen/events/maps/xeen_p5.lua:104 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:97 assets_dev/worlds/xeen/events/maps/xeen_p5.lua:99
 msgid "Vegas Games"
-msgstr ""
+msgstr "Vegas Games"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:498 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7835
@@ -24864,10 +25224,12 @@ msgid ""
 "Thanks! We'll have the work done by the time you get back to the site."
 msgstr "Спасибо! К вашему возвращению на стройку мы уже закончим работу."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:984 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9400
 msgid ""
 "Morgana is dead. Her robes keep glowing for a while, out of habit. Her cloak, Hexweave, still glows when you take it."
 msgstr ""
+"Моргана мертва. Её одеяния ещё какое-то время светятся по привычке. Её плащ «Чароткань» продолжает светиться, даже когда вы его берёте."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1126 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1128 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1130
@@ -24891,10 +25253,12 @@ msgid ""
 msgstr ""
 "Фиолетовое зелье. Ваши ноги уже несут вас в следующую комнату. (+2 к скорости навсегда)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:983 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9435
 msgid ""
 "Xenoc falls, still in the middle of a sentence about his betters. His naginata, Scorpion, the Sting of Sandcaster, clatters to the floor beside him."
 msgstr ""
+"Ксенок падает, не договорив фразу о тех, кто выше него. Рядом с ним со звоном падает на пол его нагината «Скорпион», прозванная Жалом Сэндкастера."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:996 assets_dev/worlds/xeen/events/common/xeen_quests.lua:9442
@@ -28824,9 +29188,10 @@ msgstr "Бутылка"
 msgid "What do you seek?"
 msgstr "Что вы ищете?"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:193
 msgid "AIR"
-msgstr ""
+msgstr "ВОЗДУХ"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:193 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:221
@@ -28834,17 +29199,20 @@ msgstr ""
 msgid "Answer?"
 msgstr "Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:207
 msgid "EARTH"
-msgstr ""
+msgstr "ЗЕМЛЯ"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:221
 msgid "FIRE"
-msgstr ""
+msgstr "ОГОНЬ"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:235
 msgid "WATER"
-msgstr ""
+msgstr "ВОДА"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_d7.lua:252 assets_dev/worlds/xeen/events/maps/xeen_d7.lua:262
@@ -30327,9 +30695,10 @@ msgstr "Гонг всё ещё гудит. Дверь на лестницу ря
 msgid "Ring gong how many times?"
 msgstr "Сколько раз ударить в гонг? (ответ вводите цифрой или по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:136 assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:157 assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:178
 msgid "three"
-msgstr ""
+msgstr "три"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:190
@@ -30380,13 +30749,15 @@ msgstr "Сундук Али-Бабы. Каков пароль?"
 msgid "What's the password?"
 msgstr "Какой пароль?"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:23
 msgid "open sesame"
-msgstr ""
+msgstr "сим-сим, откройся"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:23
 msgid "opensesame"
-msgstr ""
+msgstr "симсимоткройся"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:249 assets_dev/worlds/xeen/events/maps/xeen_dd06.lua:251
@@ -30746,13 +31117,15 @@ msgstr ""
 "Голос без тела гремит у вас в голове: «Чего вы ищете?»\n"
 "Wht d y sk?"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:396
 msgid "Chlc"
-msgstr ""
+msgstr "Chlc"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:396
 msgid "aie"
-msgstr ""
+msgstr "aie"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:407 assets_dev/worlds/xeen/events/maps/xeen_dd08.lua:427
@@ -32440,13 +32813,15 @@ msgid ""
 msgstr ""
 "Бронзовая дверь с замком из цифровых клавиш. Над ней выпуклыми буквами написано: «РЕГИСТРАЦИОННЫЙ НОМЕР ЗВЁЗДНОГО ФЛОТА NCC»."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd15.lua:382
 msgid "NCC 1701"
-msgstr ""
+msgstr "NCC 1701"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd15.lua:382
 msgid "NCC-1701"
-msgstr ""
+msgstr "NCC-1701"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_dd15.lua:382
@@ -32597,17 +32972,20 @@ msgstr "Странное энергетическое поле окружает 
 msgid "To boldly go..."
 msgstr "Туда, куда ещё не ступала нога человека… (ответ вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:124
 msgid "where no man has gone before"
-msgstr ""
+msgstr "туда, где не ступала нога человека"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:124
 msgid "where no man has gone before!"
-msgstr ""
+msgstr "туда, где не ступала нога человека!"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:124
 msgid "where no man has gone before."
-msgstr ""
+msgstr "туда, где не ступала нога человека."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:128 assets_dev/worlds/xeen/events/maps/xeen_dd16.lua:130
@@ -34006,9 +34384,10 @@ msgstr ""
 msgid "What is my name?"
 msgstr "Как меня зовут? (ответ вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:212 assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:235
 msgid "picard"
-msgstr ""
+msgstr "пикар"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd02.lua:232
@@ -34228,17 +34607,20 @@ msgstr ""
 msgid "Corak"
 msgstr "Корак"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:130
 msgid "Corak."
-msgstr ""
+msgstr "Корак."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:130
 msgid "The Corak"
-msgstr ""
+msgstr "Корак"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:130
 msgid "The Corak."
-msgstr ""
+msgstr "Корак."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:145 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:165
@@ -34255,166 +34637,205 @@ msgstr "1 по горизонтали: посох короля. Скипетр."
 msgid "1 Across: King's Staff. Answer?"
 msgstr "1 по горизонтали: посох короля. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Scepter"
-msgstr ""
+msgstr "Скипетр"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Scepter of Temporal Distortion"
-msgstr ""
+msgstr "Скипетр временного искажения"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Scepter of Temporal Distortion."
-msgstr ""
+msgstr "Скипетр временного искажения."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Scepter."
-msgstr ""
+msgstr "Скипетр."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Sceptre"
-msgstr ""
+msgstr "Скипетр"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Sceptre of Temporal Distortion"
-msgstr ""
+msgstr "Скипетр временного искажения"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Sceptre of Temporal Distortion."
-msgstr ""
+msgstr "Скипетр временного искажения."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Sceptre."
-msgstr ""
+msgstr "Скипетр."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Scepter"
-msgstr ""
+msgstr "Скипетр"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Scepter of Temporal Distortion"
-msgstr ""
+msgstr "Скипетр временного искажения"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Scepter of Temporal Distortion."
-msgstr ""
+msgstr "Скипетр временного искажения."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Scepter."
-msgstr ""
+msgstr "Скипетр."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Sceptre"
-msgstr ""
+msgstr "Скипетр"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Sceptre of Temporal Distortion"
-msgstr ""
+msgstr "Скипетр временного искажения"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Sceptre of Temporal Distortion."
-msgstr ""
+msgstr "Скипетр временного искажения."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Sceptre."
-msgstr ""
+msgstr "Скипетр."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen's Scepter"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen's Scepter."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen's Sceptre"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen's Sceptre."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeens Scepter"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeens Scepter."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeens Sceptre"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeens Sceptre."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen’s Scepter"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen’s Scepter."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen’s Sceptre"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "The Xeen’s Sceptre."
-msgstr ""
+msgstr "Скипетр Ксина."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:77 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen's Scepter"
 msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen's Scepter."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen's Sceptre"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen's Sceptre."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeens Scepter"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeens Scepter."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeens Sceptre"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeens Sceptre."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen’s Scepter"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen’s Scepter."
-msgstr ""
+msgstr "Скипетр Ксина."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen’s Sceptre"
-msgstr ""
+msgstr "Скипетр Ксина"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:164
 msgid "Xeen’s Sceptre."
-msgstr ""
+msgstr "Скипетр Ксина."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:180 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:197
@@ -34432,29 +34853,35 @@ msgid "21 Across: Castle beyond the Forbidden Zone. Answer?"
 msgstr ""
 "21 по горизонтали: замок за Запретной зоной. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "Alamar."
-msgstr ""
+msgstr "Аламар."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "Castle Alamar."
-msgstr ""
+msgstr "Замок Аламар."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Alamar"
-msgstr ""
+msgstr "Аламар"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Alamar."
-msgstr ""
+msgstr "Аламар."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Castle Alamar"
-msgstr ""
+msgstr "Замок Аламар"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:196
 msgid "The Castle Alamar."
-msgstr ""
+msgstr "Замок Аламар."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:209 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:230
@@ -34471,17 +34898,20 @@ msgstr "24 по горизонтали: «Город нежити». Некро�
 msgid "24 Across: City of the undead. Answer?"
 msgstr "24 по горизонтали: город нежити. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:229
 msgid "Necropolis."
-msgstr ""
+msgstr "Некрополь."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:229
 msgid "The Necropolis"
-msgstr ""
+msgstr "Некрополь"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:229
 msgid "The Necropolis."
-msgstr ""
+msgstr "Некрополь."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:246 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:265
@@ -34498,17 +34928,20 @@ msgstr "40 по горизонтали: город чародеев. Ответ 
 msgid "40 Across: City of sorcerers. Answer?"
 msgstr "40 по горизонтали: город волшебников. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:264
 msgid "Sandcaster."
-msgstr ""
+msgstr "Сэндкастер."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:264
 msgid "The Sandcaster"
-msgstr ""
+msgstr "Сэндкастер"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:264
 msgid "The Sandcaster."
-msgstr ""
+msgstr "Сэндкастер."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:279 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:302
@@ -34526,33 +34959,40 @@ msgid "44 Down: Ellinger's Tower is located here. Answer?"
 msgstr ""
 "44 по вертикали: здесь находится Башня Эллинджера. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "Castle View"
-msgstr ""
+msgstr "Каслвью"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "Castle View."
-msgstr ""
+msgstr "Каслвью."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "Castleview."
-msgstr ""
+msgstr "Каслвью."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "The Castle View"
-msgstr ""
+msgstr "Каслвью"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "The Castle View."
-msgstr ""
+msgstr "Каслвью."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "The Castleview"
-msgstr ""
+msgstr "Каслвью"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:301
 msgid "The Castleview."
-msgstr ""
+msgstr "Каслвью."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:320 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:341
@@ -34569,13 +35009,15 @@ msgstr "45 по вертикали: город призраков. Ответ �
 msgid "45 Down: City of Ghosts. Answer?"
 msgstr "45 по вертикали: город призраков. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:340
 msgid "The Winterkill"
-msgstr ""
+msgstr "Винтеркилл"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:340
 msgid "The Winterkill."
-msgstr ""
+msgstr "Винтеркилл."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/town_portal_switch.txt:7 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:340 assets_dev/worlds/xeen/events/maps/xeen_x3.lua:611
@@ -34585,9 +35027,10 @@ msgstr ""
 msgid "Winterkill"
 msgstr "Винтеркилл"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:340
 msgid "Winterkill."
-msgstr ""
+msgstr "Винтеркилл."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:357 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:376
@@ -34610,30 +35053,36 @@ msgstr ""
 msgid "Southern Sphinx"
 msgstr "Южный Сфинкс"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "Southern Sphinx."
-msgstr ""
+msgstr "Южный Сфинкс."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "Sphinx"
-msgstr ""
+msgstr "Сфинкс"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "Sphinx."
-msgstr ""
+msgstr "Сфинкс."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375 assets_dev/worlds/xeen/events/maps/xeen_x6.lua:274 assets_dev/worlds/xeen/events/maps/xeen_x6.lua:380
 #: assets_dev/worlds/xeen/events/maps/xeen_x6.lua:385 assets_dev/worlds/xeen/events/maps/xeen_x6.lua:396 assets_dev/worlds/xeen/events/maps/xeen_x6.lua:54
 msgid "The Southern Sphinx"
-msgstr ""
+msgstr "Южный Сфинкс"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "The Southern Sphinx."
-msgstr ""
+msgstr "Южный Сфинкс."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375
 msgid "The Sphinx."
-msgstr ""
+msgstr "Сфинкс."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:390 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:408
@@ -34650,37 +35099,45 @@ msgstr "5 по горизонтали: граф Блэкфанг. Ответ —
 msgid "5 Across: Count Blackfang. Answer?"
 msgstr "5 по горизонтали: граф Блэкфанг. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "A vampire"
-msgstr ""
+msgstr "Вампир"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "A vampire."
-msgstr ""
+msgstr "Вампир."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "The Vampire"
-msgstr ""
+msgstr "Вампир"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "The Vampire."
-msgstr ""
+msgstr "Вампир."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "The Vampires"
-msgstr ""
+msgstr "Вампиры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "The Vampires."
-msgstr ""
+msgstr "Вампиры."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "Vampire."
-msgstr ""
+msgstr "Вампир."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:407
 msgid "Vampires."
-msgstr ""
+msgstr "Вампиры."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:42
@@ -34704,37 +35161,45 @@ msgstr "6 по горизонтали: пленённая королева. Ка
 msgid "6 Across: Imprisoned Queen. Answer?"
 msgstr "6 по горизонтали: пленённая королева. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindra"
-msgstr ""
+msgstr "Калиндра"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindra's"
-msgstr ""
+msgstr "Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindra's."
-msgstr ""
+msgstr "Калиндры."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindra."
-msgstr ""
+msgstr "Калиндра."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindras"
-msgstr ""
+msgstr "Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindras."
-msgstr ""
+msgstr "Калиндры."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindra’s"
-msgstr ""
+msgstr "Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Kalindra’s."
-msgstr ""
+msgstr "Калиндры."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:332 assets_dev/worlds/xeen/data_tables/monster_data.txt:335 assets_dev/worlds/xeen/data_tables/npc.txt:297
@@ -34742,49 +35207,60 @@ msgstr ""
 msgid "Queen Kalindra"
 msgstr "Королева Калиндра"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "Queen Kalindra."
-msgstr ""
+msgstr "Королева Калиндра."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindra"
-msgstr ""
+msgstr "Калиндра"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindra's"
-msgstr ""
+msgstr "Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindra's."
-msgstr ""
+msgstr "Калиндры."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindra."
-msgstr ""
+msgstr "Калиндра."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindras"
-msgstr ""
+msgstr "Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindras."
-msgstr ""
+msgstr "Калиндры."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindra’s"
-msgstr ""
+msgstr "Калиндры"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Kalindra’s."
-msgstr ""
+msgstr "Калиндры."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Queen Kalindra"
-msgstr ""
+msgstr "Королева Калиндра"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:439
 msgid "The Queen Kalindra."
-msgstr ""
+msgstr "Королева Калиндра."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:454 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:473
@@ -34802,29 +35278,35 @@ msgid "76 Down: Way of transportation in the Land of Xeen. Answer?"
 msgstr ""
 "76 по вертикали: способ перемещения по земле Ксина. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "Mirror."
-msgstr ""
+msgstr "Зеркало."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "Mirrors."
-msgstr ""
+msgstr "Зеркала."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "The Mirror"
-msgstr ""
+msgstr "Зеркало"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "The Mirror."
-msgstr ""
+msgstr "Зеркало."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "The Mirrors"
-msgstr ""
+msgstr "Зеркала"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:472
 msgid "The Mirrors."
-msgstr ""
+msgstr "Зеркала."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:487 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:506
@@ -34842,29 +35324,35 @@ msgid "77 Down: He had a pet dragon. Answer?"
 msgstr ""
 "77 по вертикали: у него был ручной дракон. Ответ? (вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "Lord Xeen."
-msgstr ""
+msgstr "Лорд Ксин."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Lord Xeen"
-msgstr ""
+msgstr "Лорд Ксин"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Lord Xeen."
-msgstr ""
+msgstr "Лорд Ксин."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Xeen"
-msgstr ""
+msgstr "Ксин"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "The Xeen."
-msgstr ""
+msgstr "Ксин."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:505
 msgid "Xeen."
-msgstr ""
+msgstr "Ксин."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:540 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:542 assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:973
@@ -39070,13 +39558,15 @@ msgstr ""
 msgid "\"What is the secret of the Dragon?\""
 msgstr "«В чём тайна Дракона?» (ответ вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:388
 msgid "Infinite"
-msgstr ""
+msgstr "Бесконечный"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:388
 msgid "Infinity"
-msgstr ""
+msgstr "Бесконечность"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:392 assets_dev/worlds/xeen/events/maps/xeen_x9.lua:394 assets_dev/worlds/xeen/events/maps/xeen_x9.lua:397
@@ -42761,17 +43251,20 @@ msgstr "СТОЙ! Каков пароль? (ответ вводите по-ан�
 msgid "Password:"
 msgstr "Пароль? (ответ вводите по-английски)"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:293
 msgid "There wolf"
-msgstr ""
+msgstr "There wolf"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:293
 msgid "There-wolf"
-msgstr ""
+msgstr "There-wolf"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:293
 msgid "therewolf"
-msgstr ""
+msgstr "therewolf"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:30 assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:38 assets_dev/worlds/xeen/events/maps/xeen_xd14.lua:52
@@ -42838,9 +43331,10 @@ msgid ""
 msgstr ""
 "Рычаг со скрипом опускается. В ряду камер решётки с грохотом уходят под потолок."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:113
 msgid "golux"
-msgstr ""
+msgstr "golux"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:117 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:120 assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:123

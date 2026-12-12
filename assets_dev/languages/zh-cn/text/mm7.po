@@ -1063,9 +1063,10 @@ msgstr "你觉得那是个好主意吗？"
 msgid "+10 Mind, Earth, and Body Resistance(Permanent)"
 msgstr "心智、土系与体系抗性 +10（永久）"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm7/events/maps/7out05.lua:468
 msgid " a_eetcoa"
-msgstr ""
+msgstr " a_eetcoa"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm7/events/maps/7out05.lua:529 assets_dev/worlds/mm7/events/maps/7out05.lua:531
@@ -1108,9 +1109,10 @@ msgstr "智力与个性 +25（临时）"
 msgid "Dock"
 msgstr "码头"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm7/events/maps/7out06.lua:465
 msgid " ts_rehmu"
-msgstr ""
+msgstr " ts_rehmu"
 
 # imported from terms.mm7.po
 #: assets_dev/worlds/mm7/events/maps/7out06.lua:506 assets_dev/worlds/mm7/events/maps/7out06.lua:556 assets_dev/worlds/mm7/events/maps/out12.lua:198
@@ -1312,9 +1314,10 @@ msgstr "跳进水井"
 msgid "+10 Accuracy and Speed(Permanent)"
 msgstr "精确与速度 +10（永久）"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm7/events/maps/out09.lua:243
 msgid " _vehlgpe"
-msgstr ""
+msgstr " _vehlgpe"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm7/events/maps/out09.lua:257 assets_dev/worlds/mm7/events/maps/out09.lua:259

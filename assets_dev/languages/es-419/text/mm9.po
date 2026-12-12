@@ -8909,194 +8909,240 @@ msgstr "El Dragón"
 msgid "Dragon Passage"
 msgstr "Paso del Dragón"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:10
 msgid "The Steel Protector"
-msgstr ""
+msgstr "El Protector de Acero"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:11
 msgid "Tadc's General Store"
-msgstr ""
+msgstr "El Bazar de Tadc"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:12
 msgid "The Forged Hammer"
-msgstr ""
+msgstr "El Martillo Forjado"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:13
 msgid "The Hammered Anvil"
-msgstr ""
+msgstr "El Yunque Martillado"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:14
 msgid "The Mage's Hand"
-msgstr ""
+msgstr "La Mano del Mago"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:15
 msgid "The Clenched Hand"
-msgstr ""
+msgstr "El Puño Cerrado"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:16
 msgid "Skallagrim's Armor"
-msgstr ""
+msgstr "Armaduras de Skallagrim"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:17
 msgid "Thorkell's Light"
-msgstr ""
+msgstr "La Luz de Thorkell"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:18
 msgid "The Dark Hand"
-msgstr ""
+msgstr "La Mano Oscura"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:2
 msgid "Gunnar's Accoutrements"
-msgstr ""
+msgstr "Los Pertrechos de Gunnar"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:20
 msgid "Frigg's Sprit"
-msgstr ""
+msgstr "El Espíritu de Frigg"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:22
 msgid "Egil's Rare Books"
-msgstr ""
+msgstr "Libros Raros de Egil"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:23
 msgid "Fists of Fury"
-msgstr ""
+msgstr "Puños de Furia"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:24
 msgid "Tryggva's Armor"
-msgstr ""
+msgstr "Armaduras de Tryggva"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:25
 msgid "The Light of Life"
-msgstr ""
+msgstr "La Luz de la Vida"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:26
 msgid "Darkened Towers"
-msgstr ""
+msgstr "Torres en Penumbra"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:27
 msgid "Krohn's Fire"
-msgstr ""
+msgstr "El Fuego de Krohn"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:28
 msgid "The Free Spirit"
-msgstr ""
+msgstr "El Espíritu Libre"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:29
 msgid "Stonecaster's Scrolls"
-msgstr ""
+msgstr "Pergaminos de Stonecaster"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:3
 msgid "The Thjoradric Fist"
-msgstr ""
+msgstr "El Puño de Thjorad"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:30
 msgid "Halfdan's Books"
-msgstr ""
+msgstr "Libros de Halfdan"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:31
 msgid "Framish Weapons"
-msgstr ""
+msgstr "Armas Framesas"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:32
 msgid "Rustavius's Worn Armor"
-msgstr ""
+msgstr "Armaduras Usadas de Rustavius"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:33
 msgid "Fre's Light"
-msgstr ""
+msgstr "La Luz de Fre"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:34
 msgid "Bergthora's Weapons"
-msgstr ""
+msgstr "Armas de Bergthora"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:35
 msgid "Cobthach's Armor"
-msgstr ""
+msgstr "Armaduras de Cobthach"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:36
 msgid "Wands, Rings, and Stuff"
-msgstr ""
+msgstr "Varitas, Anillos y Algo Más"
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:37
 msgid "Public Library"
 msgstr "Biblioteca Pública"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:38
 msgid "Rober's Magic"
-msgstr ""
+msgstr "La Magia de Rober"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:39
 msgid "Leaftoucher's Apothecary"
-msgstr ""
+msgstr "La Botica de Leaftoucher"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:4
 msgid "Sea of Magic"
-msgstr ""
+msgstr "Mar de Magia"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:40
 msgid "Randall's Shop"
-msgstr ""
+msgstr "La Tienda de Randall"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:41
 msgid "Ulf's Junk"
-msgstr ""
+msgstr "Los Trastos de Ulf"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:42
 msgid "The Heroic Blade"
-msgstr ""
+msgstr "La Espada Heroica"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:43
 msgid "Golden Armor"
-msgstr ""
+msgstr "La Armadura Dorada"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:44
 msgid "Wyrde's Light"
-msgstr ""
+msgstr "La Luz de Wyrde"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:45
 msgid "Krohn's Fist"
-msgstr ""
+msgstr "El Puño de Krohn"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:46
 msgid "Hanndl's Anger"
-msgstr ""
+msgstr "La Ira de Hanndl"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:47
 msgid "The Fires of Penance"
-msgstr ""
+msgstr "Los Fuegos de la Penitencia"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:48
 msgid "Fenja's General Store"
-msgstr ""
+msgstr "El Bazar de Fenja"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:49
 msgid "The Bored Reader"
-msgstr ""
+msgstr "El Lector Aburrido"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:5
 msgid "The Golden Dryad"
-msgstr ""
+msgstr "La Dríade Dorada"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:50
 msgid "Hallvard's Tomes"
-msgstr ""
+msgstr "Los Tomos de Hallvard"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:6
 msgid "Hreidmar's Stuff"
-msgstr ""
+msgstr "Los Cachivaches de Hreidmar"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:7
 msgid "Ancient Scrolls"
-msgstr ""
+msgstr "Pergaminos Antiguos"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:8
 msgid "Magical Touches"
-msgstr ""
+msgstr "Toques Mágicos"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/vendors.txt:9
 msgid "Ketil's Swords"
-msgstr ""
+msgstr "Espadas de Ketil"
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC1.rude:1

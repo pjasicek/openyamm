@@ -1857,9 +1857,10 @@ msgid ""
 msgstr ""
 "Una tenue respuesta llega desde lo más remoto de la red, más allá de cualquier portal que los Antiguos jamás construyeran."
 
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:9
 msgid "Enroth · Antagarich · Jadame"
-msgstr ""
+msgstr "Enroth · Antagarich · Jadame"
 
 # imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:1215

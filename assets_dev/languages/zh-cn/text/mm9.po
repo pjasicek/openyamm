@@ -8271,6 +8271,7 @@ msgstr ""
 "\n"
 "巫妖之主"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/data_tables/readable_items.txt:484
 msgid ""
 "JNAN\n"
@@ -8278,6 +8279,10 @@ msgid ""
 "AMJM\n"
 "MJNA"
 msgstr ""
+"JNAN\n"
+"NAMJ\n"
+"AMJM\n"
+"MJNA"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/readable_items.txt:488
@@ -9023,6 +9028,7 @@ msgstr "别把勇气当成能力。她的军队将要面对塔穆尔·伦格，�
 msgid "Thronheim?  Kira the Cold's soldiers will certainly stop them!"
 msgstr "索隆海姆？冷血基拉的士兵肯定能拦住他们！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC1.rude:10 assets_dev/worlds/mm9/dialogue/rude/NPC141.rude:2 assets_dev/worlds/mm9/dialogue/rude/NPC161.rude:5
 #: assets_dev/worlds/mm9/dialogue/rude/NPC179.rude:9 assets_dev/worlds/mm9/dialogue/rude/NPC181.rude:7 assets_dev/worlds/mm9/dialogue/rude/NPC182.rude:1
 #: assets_dev/worlds/mm9/dialogue/rude/NPC189.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC190.rude:7 assets_dev/worlds/mm9/dialogue/rude/NPC217.rude:1
@@ -9087,7 +9093,7 @@ msgstr "索隆海姆？冷血基拉的士兵肯定能拦住他们！"
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:53 assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:55 assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:6
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:7 assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:8 assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:9
 msgid "blank"
-msgstr ""
+msgstr "空白"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC1.rude:11
@@ -9555,6 +9561,7 @@ msgid ""
 msgstr ""
 "没错！我女儿想要它。你们现在就得去拿回来！！赢下它，或者从古伯兰的马克尔宫殿里偷一个。我在他的架子上见过六个，他现在一个也不会惦记了。怎么弄到我不管！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC10.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC104.rude:28 assets_dev/worlds/mm9/dialogue/rude/NPC118.rude:1
 #: assets_dev/worlds/mm9/dialogue/rude/NPC12.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC134.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC136.rude:1
 #: assets_dev/worlds/mm9/dialogue/rude/NPC138.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC139.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC145.rude:32
@@ -9579,7 +9586,7 @@ msgstr ""
 #: assets_dev/worlds/mm9/dialogue/rude/NPC98.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC99.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:90
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:54
 msgid "asdf"
-msgstr ""
+msgstr "asdf"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm9/dialogue/rude/NPC10.rude:10 assets_dev/worlds/mm9/dialogue/rude/NPC419.rude:10 assets_dev/worlds/mm9/dialogue/rude/NPC48.rude:4
@@ -11419,16 +11426,18 @@ msgstr "去乔加德找西格蕾·比亚尔尼多蒂尔。她会帮你们的。"
 msgid "Where can we become Grandmasters in Unarmed?"
 msgstr "我们在哪里可以成为空手搏斗术宗师？"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC116.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC41.rude:9
 msgctxt "said by the party"
 msgid "Blank"
-msgstr ""
+msgstr "空白"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC116.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC126.rude:6 assets_dev/worlds/mm9/dialogue/rude/NPC274.rude:8
 #: assets_dev/worlds/mm9/dialogue/rude/NPC41.rude:9 assets_dev/worlds/mm9/dialogue/rude/NPC423.rude:4 assets_dev/worlds/mm9/dialogue/rude/NPC43.rude:1
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:24
 msgid "Blank"
-msgstr ""
+msgstr "空白"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC116.rude:2
@@ -13475,10 +13484,11 @@ msgstr "你对防御了解多少？"
 msgid "Have a look around!"
 msgstr "随便看看吧！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC135.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC137.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC215.rude:1
 #: assets_dev/worlds/mm9/dialogue/rude/NPC97.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:91
 msgid "adsf"
-msgstr ""
+msgstr "adsf"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC135.rude:2
@@ -18610,9 +18620,10 @@ msgid ""
 "Make sure you have someone who can cast spells in your group.  They're worth their weight in Thjorad!"
 msgstr "确保你们队伍里有会施法的人。他们可是价比乔拉德！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC227.rude:1
 msgid "blka"
-msgstr ""
+msgstr "blka"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC227.rude:2
@@ -18822,9 +18833,10 @@ msgstr "我想破冰的唯一办法，就是找个足够大的东西去砸它。
 msgid "What do you know about breaking up ice."
 msgstr "你对破冰知道些什么？"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC232.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC431.rude:1
 msgid "asd"
-msgstr ""
+msgstr "asd"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC232.rude:2
@@ -25856,9 +25868,10 @@ msgid ""
 "I've heard of this magical armor known as Poltergeist it is said to be made of the chains that bind ghosts to this world."
 msgstr "我听说过一种名叫骚灵的魔法盔甲，据说是用束缚幽灵于此世的锁链打造的。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC386.rude:6
 msgid "lank"
-msgstr ""
+msgstr "lank"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC387.rude:1
@@ -26600,9 +26613,10 @@ msgstr "队伍把尼亚姆关进了监狱"
 msgid "Put that bastard in prison!!"
 msgstr "把那混蛋关进监狱！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:2
 msgid "When the script stuff works, Ill be the found the party"
-msgstr ""
+msgstr "等脚本能用了，我就是“找到队伍”这一项。"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:2
 msgid "found all members of the party."
@@ -26616,9 +26630,10 @@ msgstr "赎罪六火已经点燃"
 msgid "Player lit the 6 fires of penance"
 msgstr "队伍点燃了赎罪六火"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:21
 msgid "When the script stuff works, I'll be Luwdwig's Manuscript"
-msgstr ""
+msgstr "等脚本能用了，我就是“路德维希的手稿”。"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:21
 msgid "got the manuscript!"
@@ -26636,9 +26651,10 @@ msgstr "命运敕令！"
 msgid "Got Thjorad!"
 msgstr "拿到了乔拉德！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:3
 msgid "When the script stuff works, Ill be The artifact Thjorad"
-msgstr ""
+msgstr "等脚本能用了，我就是“神器乔拉德”。"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:4
 msgid "Cleared out the keep!"
@@ -26652,33 +26668,37 @@ msgstr "队伍清理了安斯克拉姆要塞"
 msgid "Got Kira's response!"
 msgstr "收到了基拉的答复！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:5
 msgid "I'm kira's response from Bjarni"
-msgstr ""
+msgstr "我是比亚尔尼给基拉的答复。"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:6
 msgid "Fixed the mines and refinery!"
 msgstr "修好了矿井和精炼厂！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:6
 msgid "When the script stuff works I be the refinery quest."
-msgstr ""
+msgstr "等脚本能用了，我就是精炼厂任务。"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:7
 msgid "Disabled the defenses!!"
 msgstr "解除了防御！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:7
 msgid "I'm the defenses in Stenig"
-msgstr ""
+msgstr "我是斯特尼格的防御工事。"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:8
 msgid "Got the Crona Kiga!"
 msgstr "拿到了克罗纳·基加！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:8
 msgid "I'm the crona Kiga."
-msgstr ""
+msgstr "我是克罗纳·基加。"
 
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:9
 msgid "Book of rules"
@@ -27823,9 +27843,10 @@ msgstr "谢谢。你现在可以把门关上了。"
 msgid "Nothing.  Goodbye."
 msgstr "没事了。再见。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC425.rude:8 assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:16
 msgid "blank."
-msgstr ""
+msgstr "空白。"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC426.rude:1
@@ -27917,9 +27938,10 @@ msgstr "我们不是守卫。我们是来救你的。"
 msgid "What sort of torture is this?  Do not tease me so!"
 msgstr "这是什么酷刑？别这样戏弄我！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC427.rude:5
 msgid "b;anmk"
-msgstr ""
+msgstr "b;anmk"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC427.rude:6
@@ -30091,9 +30113,10 @@ msgid ""
 "What do you mean?  I don't know anyting!  I'm not the one who unlocked the town gates!"
 msgstr "你什么意思？我什么都不知道！打开城门的人可不是我！"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC51.rude:7
 msgid "BLANK"
-msgstr ""
+msgstr "空白"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm9/dialogue/rude/NPC51.rude:7
@@ -32692,9 +32715,10 @@ msgstr "原来如此。恭喜你们，我在此擢升你们为刺客。"
 msgid "We shall see your worth."
 msgstr "我们拭目以待，看看你们的本事。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC88.rude:2
 msgid "sdef"
-msgstr ""
+msgstr "sdef"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC88.rude:4
@@ -37733,141 +37757,175 @@ msgstr "进来！四处看看！"
 msgid "MM9 promotion service"
 msgstr "MM9 转职服务"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1000
 msgid "Cinema njam_freeze_win: switch"
-msgstr ""
+msgstr "过场动画 njam_freeze_win：switch"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1001
 msgid "Cinema njam_freeze_win: done"
-msgstr ""
+msgstr "过场动画 njam_freeze_win：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1026
 msgid "Cinema njam_taunt: key"
-msgstr ""
+msgstr "过场动画 njam_taunt：key"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1027
 msgid "Cinema njam_taunt: door_open"
-msgstr ""
+msgstr "过场动画 njam_taunt：door_open"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1028
 msgid "Cinema njam_taunt: door_close"
-msgstr ""
+msgstr "过场动画 njam_taunt：door_close"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1029
 msgid "Cinema njam_taunt: vanish"
-msgstr ""
+msgstr "过场动画 njam_taunt：vanish"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1030
 msgid "Cinema njam_taunt: done"
-msgstr ""
+msgstr "过场动画 njam_taunt：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1043
 msgid "Cinema chess_capture_2: done"
-msgstr ""
+msgstr "过场动画 chess_capture_2：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1056
 msgid "Cinema chess_capture_4: done"
-msgstr ""
+msgstr "过场动画 chess_capture_4：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1069
 msgid "Cinema chess_capture_5: done"
-msgstr ""
+msgstr "过场动画 chess_capture_5：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1082
 msgid "Cinema chess_capture_8: done"
-msgstr ""
+msgstr "过场动画 chess_capture_8：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1095
 msgid "Cinema chess_capture_9: done"
-msgstr ""
+msgstr "过场动画 chess_capture_9：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1108
 msgid "Cinema chess_capture_12: done"
-msgstr ""
+msgstr "过场动画 chess_capture_12：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1121
 msgid "Cinema chess_capture_13: done"
-msgstr ""
+msgstr "过场动画 chess_capture_13：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1134
 msgid "Cinema chess_capture_15: done"
-msgstr ""
+msgstr "过场动画 chess_capture_15：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1147
 msgid "Cinema chess_capture_17: done"
-msgstr ""
+msgstr "过场动画 chess_capture_17：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1160
 msgid "Cinema chess_capture_19: done"
-msgstr ""
+msgstr "过场动画 chess_capture_19：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1173
 msgid "Cinema chess_capture_25: done"
-msgstr ""
+msgstr "过场动画 chess_capture_25：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1186
 msgid "Cinema chess_capture_29: done"
-msgstr ""
+msgstr "过场动画 chess_capture_29：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1199
 msgid "Cinema chess_capture_31: done"
-msgstr ""
+msgstr "过场动画 chess_capture_31：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1212
 msgid "Cinema chess_capture_33: done"
-msgstr ""
+msgstr "过场动画 chess_capture_33：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1225
 msgid "Cinema chess_capture_34: done"
-msgstr ""
+msgstr "过场动画 chess_capture_34：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1238
 msgid "Cinema chess_capture_35: done"
-msgstr ""
+msgstr "过场动画 chess_capture_35：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1251
 msgid "Cinema chess_capture_36: done"
-msgstr ""
+msgstr "过场动画 chess_capture_36：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1264
 msgid "Cinema chess_capture_40: done"
-msgstr ""
+msgstr "过场动画 chess_capture_40：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1277
 msgid "Cinema chess_capture_42: done"
-msgstr ""
+msgstr "过场动画 chess_capture_42：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1290
 msgid "Cinema chess_capture_43: done"
-msgstr ""
+msgstr "过场动画 chess_capture_43：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1303
 msgid "Cinema chess_capture_44: done"
-msgstr ""
+msgstr "过场动画 chess_capture_44：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1316
 msgid "Cinema chess_capture_50: done"
-msgstr ""
+msgstr "过场动画 chess_capture_50：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1329
 msgid "Cinema chess_capture_53: done"
-msgstr ""
+msgstr "过场动画 chess_capture_53：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1342
 msgid "Cinema chess_capture_57: done"
-msgstr ""
+msgstr "过场动画 chess_capture_57：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1355
 msgid "Cinema chess_capture_58: done"
-msgstr ""
+msgstr "过场动画 chess_capture_58：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1368
 msgid "Cinema chess_capture_60: done"
-msgstr ""
+msgstr "过场动画 chess_capture_60：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:1381
 msgid "Cinema chess_capture_62: done"
-msgstr ""
+msgstr "过场动画 chess_capture_62：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:466 assets_dev/worlds/mm9/events/maps/1000terrors.lua:467 assets_dev/worlds/mm9/events/maps/1000terrors.lua:468
@@ -37907,6 +37965,7 @@ msgstr "拼图石块"
 msgid "Pull"
 msgstr "拉动"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:915 assets_dev/worlds/mm9/events/maps/afterworld.lua:206 assets_dev/worlds/mm9/events/maps/anskramkeep.lua:564
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:211 assets_dev/worlds/mm9/events/maps/bathhouse.lua:283 assets_dev/worlds/mm9/events/maps/beethoven.lua:244
 #: assets_dev/worlds/mm9/events/maps/bootcamp.lua:270 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:679 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:537
@@ -37922,7 +37981,7 @@ msgstr "拉动"
 #: assets_dev/worlds/mm9/events/maps/traininghall.lua:424 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:496 assets_dev/worlds/mm9/events/maps/wizardslab.lua:586
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:497 assets_dev/worlds/mm9/events/maps/yorwick.lua:244
 msgid "Map load"
-msgstr ""
+msgstr "加载地图"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:917 assets_dev/worlds/mm9/events/maps/1000terrors.lua:918 assets_dev/worlds/mm9/events/maps/1000terrors.lua:919
@@ -37979,10 +38038,12 @@ msgstr "开关"
 msgid "Genie lamp"
 msgstr "精灵灯"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:926
 msgid "Taunt"
-msgstr ""
+msgstr "嘲讽"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:929 assets_dev/worlds/mm9/events/maps/bootcamp.lua:280 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:681
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:540 assets_dev/worlds/mm9/events/maps/drangheim.lua:174 assets_dev/worlds/mm9/events/maps/drangheimcity.lua:326
 #: assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:821 assets_dev/worlds/mm9/events/maps/frosgard.lua:122 assets_dev/worlds/mm9/events/maps/frosgardcity.lua:543
@@ -37993,31 +38054,37 @@ msgstr ""
 #: assets_dev/worlds/mm9/events/maps/traininghall.lua:434 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:500 assets_dev/worlds/mm9/events/maps/wizardslab.lua:595
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:252
 msgid "Shared objects"
-msgstr ""
+msgstr "共享对象"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:996
 msgid "Cinema njam_freeze_win: win"
-msgstr ""
+msgstr "过场动画 njam_freeze_win：win"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:997
 msgid "Cinema njam_freeze_win: ball"
-msgstr ""
+msgstr "过场动画 njam_freeze_win：ball"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:998
 msgid "Cinema njam_freeze_win: lightning"
-msgstr ""
+msgstr "过场动画 njam_freeze_win：lightning"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/1000terrors.lua:999
 msgid "Cinema njam_freeze_win: exit"
-msgstr ""
+msgstr "过场动画 njam_freeze_win：exit"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/afterworld.lua:179 assets_dev/worlds/mm9/events/maps/afterworld.lua:181
 msgid "Cinema afterworld_guilt: done"
-msgstr ""
+msgstr "过场动画 afterworld_guilt：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/afterworld.lua:180
 msgid "Cinema afterworld_guilt: greeting"
-msgstr ""
+msgstr "过场动画 afterworld_guilt：greeting"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:224 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:336 assets_dev/worlds/mm9/events/maps/afterworld.lua:203
@@ -38237,53 +38304,65 @@ msgstr "铁拳塔利克"
 msgid "Stu Grimssen"
 msgstr "斯图·格里姆森"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:271
 msgid "Cinema gate_fate: key"
-msgstr ""
+msgstr "过场动画 gate_fate：key"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:272
 msgid "Cinema gate_fate: peephole_open"
-msgstr ""
+msgstr "过场动画 gate_fate：peephole_open"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:273
 msgid "Cinema gate_fate: peephole_close"
-msgstr ""
+msgstr "过场动画 gate_fate：peephole_close"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:274
 msgid "Cinema gate_fate: experience"
-msgstr ""
+msgstr "过场动画 gate_fate：experience"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:275
 msgid "Cinema gate_fate: exit"
-msgstr ""
+msgstr "过场动画 gate_fate：exit"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:276
 msgid "Cinema gate_fate: done"
-msgstr ""
+msgstr "过场动画 gate_fate：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:305
 msgid "Cinema gate_writ: key"
-msgstr ""
+msgstr "过场动画 gate_writ：key"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:306
 msgid "Cinema gate_writ: peephole_open"
-msgstr ""
+msgstr "过场动画 gate_writ：peephole_open"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:307
 msgid "Cinema gate_writ: peephole_close"
-msgstr ""
+msgstr "过场动画 gate_writ：peephole_close"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:308
 msgid "Cinema gate_writ: experience"
-msgstr ""
+msgstr "过场动画 gate_writ：experience"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:309
 msgid "Cinema gate_writ: gate"
-msgstr ""
+msgstr "过场动画 gate_writ：gate"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:310
 msgid "Cinema gate_writ: done"
-msgstr ""
+msgstr "过场动画 gate_writ：done"
 
 # imported from terms.mm6.po
 #: assets_dev/worlds/mm9/events/maps/arslegardcity.lua:32 assets_dev/worlds/mm9/events/maps/bathhouse.lua:91 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:45
@@ -38313,17 +38392,20 @@ msgstr "警告"
 msgid "Flap"
 msgstr "挡板"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:358
 msgid "Cinema ebora_escape: column"
-msgstr ""
+msgstr "过场动画 ebora_escape：column"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:359
 msgid "Cinema ebora_escape: clear"
-msgstr ""
+msgstr "过场动画 ebora_escape：clear"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:360
 msgid "Cinema ebora_escape: done"
-msgstr ""
+msgstr "过场动画 ebora_escape：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:77
@@ -38444,18 +38526,20 @@ msgstr "摆锤"
 msgid "Pivot trap"
 msgstr "翻板陷阱"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:672
 msgid "Pit west"
-msgstr ""
+msgstr "深坑西侧"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:256 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:677
 msgid "Crona Kiga"
 msgstr "克罗娜·基加"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:678
 msgid "Dais shooter"
-msgstr ""
+msgstr "高台射手"
 
 # imported from terms.mm6.po
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:35
@@ -38544,6 +38628,7 @@ msgstr "萨金特"
 msgid "Pillar"
 msgstr "石柱"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:154 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:156 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:158
 #: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:160 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:162 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:164
 #: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:166 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:168 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:170
@@ -38552,11 +38637,12 @@ msgstr "石柱"
 #: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:184 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:186 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:188
 #: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:190 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:192 assets_dev/worlds/mm9/events/maps/dragonstadium.lua:194
 msgid "Pillar destroyed"
-msgstr ""
+msgstr "石柱已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/dragonstadium.lua:195
 msgid "Dragon trigger"
-msgstr ""
+msgstr "巨龙触发器"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:90 assets_dev/worlds/mm9/events/maps/drangheim.lua:157 assets_dev/worlds/mm9/events/maps/drangheim.lua:158
@@ -38769,17 +38855,20 @@ msgstr "瓜伊尔·阿维尔西"
 msgid "Clover"
 msgstr "三叶草"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:370
 msgid "Cinema dwarves_and_humans: key"
-msgstr ""
+msgstr "过场动画 dwarves_and_humans：key"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:371
 msgid "Cinema dwarves_and_humans: fight"
-msgstr ""
+msgstr "过场动画 dwarves_and_humans：fight"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/drangheimcity.lua:372
 msgid "Cinema dwarves_and_humans: done"
-msgstr ""
+msgstr "过场动画 dwarves_and_humans：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:422 assets_dev/worlds/mm9/events/maps/drangheimprison.lua:473
@@ -38811,13 +38900,15 @@ msgstr "井盖"
 msgid "Hatch"
 msgstr "舱口"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:513
 msgid "Interrogator arrives"
-msgstr ""
+msgstr "审讯者到达"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:514
 msgid "Prisoner arrives"
-msgstr ""
+msgstr "囚犯到达"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:420 assets_dev/worlds/mm9/events/maps/dungeonofsecrets.lua:819
@@ -38957,37 +39048,45 @@ msgstr "码头总管"
 msgid "Tryggva"
 msgstr "特里格瓦"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:485
 msgid "Pledge 191"
-msgstr ""
+msgstr "誓约 191"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:486
 msgid "Pledge 193"
-msgstr ""
+msgstr "誓约 193"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:487
 msgid "Pledge 195"
-msgstr ""
+msgstr "誓约 195"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:488
 msgid "Pledge 196"
-msgstr ""
+msgstr "誓约 196"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:489
 msgid "Pledge 197"
-msgstr ""
+msgstr "誓约 197"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:490
 msgid "Pledge 199"
-msgstr ""
+msgstr "誓约 199"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:491
 msgid "Pledge 217"
-msgstr ""
+msgstr "誓约 217"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:492
 msgid "Pledge 218"
-msgstr ""
+msgstr "誓约 218"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/data_tables/hirelings.txt:16 assets_dev/worlds/mm9/data_tables/monster_data.txt:246 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:309
@@ -39131,81 +39230,100 @@ msgstr "门娅·凯蒂尔多蒂尔"
 msgid "Trota Atlia"
 msgstr "特罗塔·阿特利娅"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:544 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:735 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:599
 msgid "Script poses"
-msgstr ""
+msgstr "脚本设定的姿势"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:624
 msgid "Cinema break_ice: shooter1"
-msgstr ""
+msgstr "过场动画 break_ice：shooter1"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:625
 msgid "Cinema break_ice: floe27"
-msgstr ""
+msgstr "过场动画 break_ice：floe27"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:626
 msgid "Cinema break_ice: shooter2"
-msgstr ""
+msgstr "过场动画 break_ice：shooter2"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:627
 msgid "Cinema break_ice: floe17"
-msgstr ""
+msgstr "过场动画 break_ice：floe17"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:628
 msgid "Cinema break_ice: shooter3"
-msgstr ""
+msgstr "过场动画 break_ice：shooter3"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:629
 msgid "Cinema break_ice: floe18"
-msgstr ""
+msgstr "过场动画 break_ice：floe18"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:630
 msgid "Cinema break_ice: shooter4"
-msgstr ""
+msgstr "过场动画 break_ice：shooter4"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:631
 msgid "Cinema break_ice: floe6"
-msgstr ""
+msgstr "过场动画 break_ice：floe6"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:632
 msgid "Cinema break_ice: floe15"
-msgstr ""
+msgstr "过场动画 break_ice：floe15"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:633
 msgid "Cinema break_ice: floe26"
-msgstr ""
+msgstr "过场动画 break_ice：floe26"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:634
 msgid "Cinema break_ice: floe25"
-msgstr ""
+msgstr "过场动画 break_ice：floe25"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:635
 msgid "Cinema break_ice: group1"
-msgstr ""
+msgstr "过场动画 break_ice：group1"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:636
 msgid "Cinema break_ice: group2"
-msgstr ""
+msgstr "过场动画 break_ice：group2"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:637
 msgid "Cinema break_ice: group3"
-msgstr ""
+msgstr "过场动画 break_ice：group3"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:638
 msgid "Cinema break_ice: points"
-msgstr ""
+msgstr "过场动画 break_ice：points"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:639
 msgid "Cinema break_ice: done"
-msgstr ""
+msgstr "过场动画 break_ice：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:655
 msgid "Cinema bob_and_doug: key"
-msgstr ""
+msgstr "过场动画 bob_and_doug：key"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/frosgardcity.lua:656
 msgid "Cinema bob_and_doug: done"
-msgstr ""
+msgstr "过场动画 bob_and_doug：done"
 
 # reviewed by the zh-cn translators (2.0 review)
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:146
@@ -39410,57 +39528,70 @@ msgstr "奥拉夫·乌尔森"
 msgid "Hungerda Atlidotir"
 msgstr "洪格尔达·阿特利多蒂尔"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:822
 msgid "Cinema newgame_talk: key"
-msgstr ""
+msgstr "过场动画 newgame_talk：key"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:823
 msgid "Cinema newgame_talk: hears02"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears02"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:824
 msgid "Cinema newgame_talk: hears03"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears03"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:825
 msgid "Cinema newgame_talk: hears04"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears04"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:826
 msgid "Cinema newgame_talk: hears05"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears05"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:827
 msgid "Cinema newgame_talk: hears06"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears06"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:828
 msgid "Cinema newgame_talk: hears07"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears07"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:829
 msgid "Cinema newgame_talk: hears08"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears08"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:830
 msgid "Cinema newgame_talk: hears09"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears09"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:831
 msgid "Cinema newgame_talk: hears10"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears10"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:832
 msgid "Cinema newgame_talk: hears11"
-msgstr ""
+msgstr "过场动画 newgame_talk：hears11"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:833
 msgid "Cinema newgame_talk: walk_away"
-msgstr ""
+msgstr "过场动画 newgame_talk：walk_away"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberland.lua:834
 msgid "Cinema newgame_talk: done"
-msgstr ""
+msgstr "过场动画 newgame_talk：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:202
@@ -39597,29 +39728,35 @@ msgstr "努尔蒂根"
 msgid "Markel's awards"
 msgstr "马克尔的奖品"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:707
 msgid "Narrator arrives"
-msgstr ""
+msgstr "旁白到场"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:708
 msgid "Wilam arrives"
-msgstr ""
+msgstr "威拉姆到场"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:709
 msgid "Trislan arrives"
-msgstr ""
+msgstr "特里斯兰到场"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:710
 msgid "Abriel arrives"
-msgstr ""
+msgstr "阿布里尔到场"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:711
 msgid "Ralof arrives"
-msgstr ""
+msgstr "拉洛夫到场"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:712
 msgid "Leffery arrives"
-msgstr ""
+msgstr "莱弗里到场"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:143 assets_dev/worlds/mm9/events/maps/guberlandcity.lua:718
@@ -39693,21 +39830,25 @@ msgstr "克罗恩"
 msgid "Fre"
 msgstr "弗蕾"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:156
 msgid "Cinema gods_epilogue: gather"
-msgstr ""
+msgstr "过场动画 gods_epilogue：gather"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:157
 msgid "Cinema gods_epilogue: writ"
-msgstr ""
+msgstr "过场动画 gods_epilogue：writ"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:158
 msgid "Cinema gods_epilogue: release"
-msgstr ""
+msgstr "过场动画 gods_epilogue：release"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:159
 msgid "Cinema gods_epilogue: done"
-msgstr ""
+msgstr "过场动画 gods_epilogue：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:77
@@ -39768,29 +39909,35 @@ msgstr "抽屉"
 msgid "Cracked wall"
 msgstr "开裂的墙"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:375
 msgid "ScurryBasilisk0 hidden"
-msgstr ""
+msgstr "ScurryBasilisk0 已隐藏"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:376
 msgid "ScurryBasilisk1 hidden"
-msgstr ""
+msgstr "ScurryBasilisk1 已隐藏"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:377
 msgid "ScurryBasilisk2 hidden"
-msgstr ""
+msgstr "ScurryBasilisk2 已隐藏"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:378
 msgid "ScurryBasilisk3 hidden"
-msgstr ""
+msgstr "ScurryBasilisk3 已隐藏"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:379
 msgid "ScurryBasilisk4 hidden"
-msgstr ""
+msgstr "ScurryBasilisk4 已隐藏"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/inventastorca.lua:380
 msgid "ScurryBasilisk5 hidden"
-msgstr ""
+msgstr "ScurryBasilisk5 已隐藏"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:211 assets_dev/worlds/mm9/events/maps/inventastorca.lua:393 assets_dev/worlds/mm9/events/maps/inventastorca.lua:394
@@ -39804,33 +39951,40 @@ msgstr "连接宝珠"
 msgid "+10 Might for 1 hour"
 msgstr "+10 力量，持续1小时"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:505
 msgid "Isle cinema: monsters"
-msgstr ""
+msgstr "岛屿过场动画：monsters"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:506
 msgid "Isle cinema: fortWall"
-msgstr ""
+msgstr "岛屿过场动画：fortWall"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:507
 msgid "Isle cinema: shooter"
-msgstr ""
+msgstr "岛屿过场动画：shooter"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:508
 msgid "Isle cinema: shooter0"
-msgstr ""
+msgstr "岛屿过场动画：shooter0"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:509
 msgid "Isle cinema: sink"
-msgstr ""
+msgstr "岛屿过场动画：sink"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:510
 msgid "Isle cinema: exit"
-msgstr ""
+msgstr "岛屿过场动画：exit"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:511
 msgid "Isle cinema: done"
-msgstr ""
+msgstr "岛屿过场动画：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:513
@@ -39842,13 +39996,15 @@ msgstr "讲经台"
 msgid "Yrsa"
 msgstr "伊尔莎"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:517
 msgid "Yrsa: dialogue exit"
-msgstr ""
+msgstr "伊尔莎：退出对话"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/isleofashes.lua:519
 msgid "Forad Darre: dialogue exit"
-msgstr ""
+msgstr "弗拉德·达尔：退出对话"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:138 assets_dev/worlds/mm9/events/maps/isleofashes.lua:520
@@ -39945,13 +40101,15 @@ msgstr "巫妖开关"
 msgid "Burner"
 msgstr "燃烧炉"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/lichlab.lua:657
 msgid "SkeletonDoorA conscript arrives"
-msgstr ""
+msgstr "SkeletonDoorA 的新兵到达"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/lichlab.lua:664
 msgid "SkeletonDoorA0 conscript arrives"
-msgstr ""
+msgstr "SkeletonDoorA0 的新兵到达"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/data_tables/hirelings.txt:14 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:308 assets_dev/worlds/mm9/events/maps/lindisfarne.lua:134
@@ -40635,49 +40793,60 @@ msgstr "疤脸比里"
 msgid "Arena kills"
 msgstr "竞技场击杀"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1000
 msgid "CaveWall4 destroyed"
-msgstr ""
+msgstr "CaveWall4 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1001
 msgid "CaveIn destroyed"
-msgstr ""
+msgstr "CaveIn 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1002
 msgid "ABMineBoards0 destroyed"
-msgstr ""
+msgstr "ABMineBoards0 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1003
 msgid "ABMineBoards1 destroyed"
-msgstr ""
+msgstr "ABMineBoards1 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1004
 msgid "ABMineBoards2 destroyed"
-msgstr ""
+msgstr "ABMineBoards2 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1005
 msgid "ABMineBoards3 destroyed"
-msgstr ""
+msgstr "ABMineBoards3 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1006
 msgid "MCarBlocker1 destroyed"
-msgstr ""
+msgstr "MCarBlocker1 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1007
 msgid "TorchHolder1 destroyed"
-msgstr ""
+msgstr "TorchHolder1 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1008
 msgid "BustOutBrush0 destroyed"
-msgstr ""
+msgstr "BustOutBrush0 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1009
 msgid "BustOutBrush1 destroyed"
-msgstr ""
+msgstr "BustOutBrush1 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1010
 msgid "BustOutBrush2 destroyed"
-msgstr ""
+msgstr "BustOutBrush2 已摧毁"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:8 assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1048
@@ -40699,17 +40868,20 @@ msgstr "强镐凯蒂尔"
 msgid "Hjarrand Fixer"
 msgstr "修理匠亚兰德"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1132
 msgid "Cinema ebora_free: fire"
-msgstr ""
+msgstr "过场动画 ebora_free：fire"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1133
 msgid "Cinema ebora_free: removed"
-msgstr ""
+msgstr "过场动画 ebora_free：removed"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:1134
 msgid "Cinema ebora_free: done"
-msgstr ""
+msgstr "过场动画 ebora_free：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:807
@@ -40809,18 +40981,20 @@ msgstr ""
 msgid "Hjarrand"
 msgstr "亚兰德"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:941
 msgid "Hjarrand arrives"
-msgstr ""
+msgstr "亚兰德到达"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:942
 msgid "Gudrek"
 msgstr "古德雷克"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:943
 msgid "Gudrek arrives"
-msgstr ""
+msgstr "古德雷克到达"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:945
@@ -40893,21 +41067,25 @@ msgstr "机器"
 msgid "Cave-in"
 msgstr "塌方"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:996
 msgid "CaveWall0 destroyed"
-msgstr ""
+msgstr "CaveWall0 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:997
 msgid "CaveWall1 destroyed"
-msgstr ""
+msgstr "CaveWall1 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:998
 msgid "CaveWall2 destroyed"
-msgstr ""
+msgstr "CaveWall2 已摧毁"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:999
 msgid "CaveWall3 destroyed"
-msgstr ""
+msgstr "CaveWall3 已摧毁"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:260
@@ -40989,9 +41167,10 @@ msgstr "钟锤"
 msgid "Arm wrestler"
 msgstr "掰腕子的人"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thjorgard.lua:731
 msgid "Training hall wall broken"
-msgstr ""
+msgstr "训练馆的墙已破坏"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:18 assets_dev/worlds/mm9/events/maps/thjorgard.lua:733
@@ -41389,33 +41568,40 @@ msgstr "约尔蒙雷克·约纳克森"
 msgid "Magnus ver Magnussen"
 msgstr "马格努斯·维尔·马格努森"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:673
 msgid "Cinema council_argument: stage"
-msgstr ""
+msgstr "过场动画 council_argument：stage"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:674
 msgid "Cinema council_argument: forad"
-msgstr ""
+msgstr "过场动画 council_argument：forad"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:675
 msgid "Cinema council_argument: war"
-msgstr ""
+msgstr "过场动画 council_argument：war"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:676
 msgid "Cinema council_argument: kira_sheath"
-msgstr ""
+msgstr "过场动画 council_argument：kira_sheath"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:677
 msgid "Cinema council_argument: kira_draw"
-msgstr ""
+msgstr "过场动画 council_argument：kira_draw"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:678
 msgid "Cinema council_argument: end"
-msgstr ""
+msgstr "过场动画 council_argument：end"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:679
 msgid "Cinema council_argument: done"
-msgstr ""
+msgstr "过场动画 council_argument：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/traininghall.lua:187 assets_dev/worlds/mm9/events/maps/traininghall.lua:188 assets_dev/worlds/mm9/events/maps/traininghall.lua:189
@@ -41504,13 +41690,15 @@ msgstr "令状"
 msgid "Scrap of Diary"
 msgstr "日记残页"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:481
 msgid "BreakOut1 broken"
-msgstr ""
+msgstr "BreakOut1 已破坏"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:482
 msgid "BreakOut0 broken"
-msgstr ""
+msgstr "BreakOut0 已破坏"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:246 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:73
@@ -41565,41 +41753,50 @@ msgstr ""
 msgid "Robinssen"
 msgstr "罗宾森"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:655
 msgid "Cinema summoning: apprentice1"
-msgstr ""
+msgstr "过场动画 summoning：apprentice1"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:656
 msgid "Cinema summoning: apprentice2"
-msgstr ""
+msgstr "过场动画 summoning：apprentice2"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:657
 msgid "Cinema summoning: apprentice3"
-msgstr ""
+msgstr "过场动画 summoning：apprentice3"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:658
 msgid "Cinema summoning: apprentice4"
-msgstr ""
+msgstr "过场动画 summoning：apprentice4"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:659
 msgid "Cinema summoning: apprentice5"
-msgstr ""
+msgstr "过场动画 summoning：apprentice5"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:660
 msgid "Cinema summoning: apprentice6"
-msgstr ""
+msgstr "过场动画 summoning：apprentice6"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:661
 msgid "Cinema summoning: master"
-msgstr ""
+msgstr "过场动画 summoning：master"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:662
 msgid "Cinema summoning: demon"
-msgstr ""
+msgstr "过场动画 summoning：demon"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/wizardslab.lua:663
 msgid "Cinema summoning: done"
-msgstr ""
+msgstr "过场动画 summoning：done"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:251 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:255 assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:259
@@ -41641,45 +41838,55 @@ msgstr "墙"
 msgid "Cage"
 msgstr "笼子"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:553
 msgid "Cinema yanmir_death: experience"
-msgstr ""
+msgstr "过场动画 yanmir_death：experience"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:554
 msgid "Cinema yanmir_death: floor"
-msgstr ""
+msgstr "过场动画 yanmir_death：floor"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:555
 msgid "Cinema yanmir_death: planks"
-msgstr ""
+msgstr "过场动画 yanmir_death：planks"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:556
 msgid "Cinema yanmir_death: gone"
-msgstr ""
+msgstr "过场动画 yanmir_death：gone"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yanmirsfort.lua:557
 msgid "Cinema yanmir_death: done"
-msgstr ""
+msgstr "过场动画 yanmir_death：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:177
 msgid "Cinema battlefield_sven: start"
-msgstr ""
+msgstr "过场动画 battlefield_sven：start"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:178
 msgid "Cinema battlefield_sven: award"
-msgstr ""
+msgstr "过场动画 battlefield_sven：award"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:179
 msgid "Cinema battlefield_sven: finale"
-msgstr ""
+msgstr "过场动画 battlefield_sven：finale"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:180
 msgid "Cinema battlefield_sven: done"
-msgstr ""
+msgstr "过场动画 battlefield_sven：done"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:233
 msgid "CTgate unbarred"
-msgstr ""
+msgstr "CTgate 的门闩已打开"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/events/maps/yorwick.lua:243

@@ -113100,15 +113100,17 @@ msgctxt "class view group"
 msgid "Bonus"
 msgstr "Bonos"
 
+# machine translation (Codex), review
 #: game/ui/ClassInfoPanel.cpp:77
 msgctxt "class view group"
 msgid "Malus"
-msgstr ""
+msgstr "Penalizaciones"
 
+# machine translation (Codex), review
 #: game/ui/ClassInfoPanel.cpp:79
 msgctxt "class view group"
 msgid "Info"
-msgstr ""
+msgstr "Información"
 
 # machine translation (Claude), review
 #: game/ui/ClassInfoPanel.cpp:97 game/ui/GameplayPartyOverlayRenderer.cpp:2822

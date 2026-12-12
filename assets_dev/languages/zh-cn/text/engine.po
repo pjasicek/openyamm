@@ -8666,9 +8666,10 @@ msgstr "兽群之王"
 msgid "Grognard"
 msgstr "格拉内达"
 
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/place_mon.txt:124 assets_dev/engine/data_tables/english/place_mon.txt:134
 msgid "Q"
-msgstr ""
+msgstr "Q"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/place_mon.txt:125
@@ -10855,10 +10856,12 @@ msgid ""
 msgstr ""
 "问候， 多年前，在先前的一场战争中，精灵在一次突袭中从我们这里偷走了一件神器。他们一直设法把它藏了起来，但现在他们决定将它转移到土拉立安洞穴中保管。我们已派出一支突袭队，赶在他们把神器送进洞穴之前把它夺回来。我请求你协助我们的部队，确保神器物归原主。 谢谢， 艾伦·洛克威"
 
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/scroll.txt:105
 msgid ""
 "Y iupj xckox nmw henv ik eoiuyl pwzmjh usv vqwy xjvisfx nmw qeey zwga xjm htlsi. Jn cx fchub yfkh iponm osiu uhi usduyl. Rq xec cm igbu bhx yzs tfvn uswt. Hiii disl."
 msgstr ""
+"Y iupj xckox nmw henv ik eoiuyl pwzmjh usv vqwy xjvisfx nmw qeey zwga xjm htlsi. Jn cx fchub yfkh iponm osiu uhi usduyl. Rq xec cm igbu bhx yzs tfvn uswt. Hiii disl."
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/scroll.txt:106
@@ -37588,9 +37591,10 @@ msgstr "鲨鱼"
 msgid "Piranha Shark"
 msgstr "大鲨鱼"
 
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/monster_data.txt:4
 msgid "A"
-msgstr ""
+msgstr "A"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/monster_data.txt:40
@@ -72225,6 +72229,7 @@ msgid ""
 msgstr ""
 "布拉森·暴风枪是查尔斯·科切特训练过的最出色的骑士。他与影旋山脉的死灵法师们有私仇，一心要阻止他们制造骸骨龙。若你让他同行，他的本事一定会派上大用场。"
 
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/roster.txt:39 assets_dev/engine/data_tables/roster.txt:40 assets_dev/engine/data_tables/roster.txt:41
 #: assets_dev/engine/data_tables/roster.txt:42 assets_dev/engine/data_tables/roster.txt:43 assets_dev/engine/data_tables/roster.txt:44
 #: assets_dev/engine/data_tables/roster.txt:45 assets_dev/engine/data_tables/roster.txt:46 assets_dev/engine/data_tables/roster.txt:47
@@ -72232,7 +72237,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/roster.txt:51 assets_dev/engine/data_tables/roster.txt:52 assets_dev/engine/data_tables/roster.txt:53
 msgid ""
 "Placeholder text. Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah"
-msgstr ""
+msgstr "占位文本。如此这般，如此这般，诸如此类，等等等等……"
 
 # imported from pr101_engine.po
 #: assets_dev/engine/data_tables/roster.txt:4
@@ -110377,15 +110382,17 @@ msgctxt "class view group"
 msgid "Bonus"
 msgstr "奖励"
 
+# machine translation (Codex), review
 #: game/ui/ClassInfoPanel.cpp:77
 msgctxt "class view group"
 msgid "Malus"
-msgstr ""
+msgstr "惩罚"
 
+# machine translation (Codex), review
 #: game/ui/ClassInfoPanel.cpp:79
 msgctxt "class view group"
 msgid "Info"
-msgstr ""
+msgstr "说明"
 
 # reviewed by the zh-cn translators (2.0 review)
 #: game/ui/ClassInfoPanel.cpp:97 game/ui/GameplayPartyOverlayRenderer.cpp:2822

@@ -821,6 +821,10 @@ Done (2026-11-07 and 08):
   roles, the critical-hit sound setting, the load-failure messages), and a review of the earlier drafts of this work
   (367 texts; 9-33 rewritten per language for the terms of the [Glossary](#glossary) or their meaning). The engine
   domain is complete in every language (zh-cn's 4 deliberate blanks stay). No new zh-cn characters.
+- 3.16 catalogue pass (2026-12-12). Filled 36,157 missing or fuzzy entries across the eight languages, including
+  Xeen, Hesper, the MM9 shops and the class panel. Codex and local MADLAD-400 drafts carry the machine translation
+  comment for future translator review. Technical identifiers, ciphers and some names deliberately match the
+  English text. The es descriptions of Danulf's cloak and Zelda's ring also regained their missing effect lists.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the
