@@ -18,6 +18,7 @@
 #include <iostream>
 #include <mutex>
 #include <optional>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -84,10 +85,21 @@ public:
 #endif
     }
 
+    // bgfx traces only in diagnostic builds (OPENYAMM_BGFX_DEBUG): the GL driver's strings, shader link logs, warnings.
+    // They go through std::cerr, which openyamm.log copies: C stderr reaches no file on Windows.
     void traceVargs(const char *pFilePath, uint16_t line, const char *pFormat, va_list argList) override
     {
-        std::fprintf(stderr, "bgfx trace [%s:%u] ", pFilePath != nullptr ? pFilePath : "?", line);
-        std::vfprintf(stderr, pFormat, argList);
+        char message[4096] = {};
+        std::vsnprintf(message, sizeof(message), pFormat, argList);
+        std::string text = "bgfx trace [" + std::string(pFilePath != nullptr ? pFilePath : "?") + ":"
+            + std::to_string(line) + "] " + message;
+
+        if (text.back() != '\n')
+        {
+            text += '\n';
+        }
+
+        std::cerr << text;
     }
 
     void profilerBegin(const char *, uint32_t, const char *, uint16_t) override

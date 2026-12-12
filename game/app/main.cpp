@@ -438,6 +438,46 @@ std::string updateChannelUrl()
     return savedSettings().updateUrl;
 }
 
+// Lists the player's settings.ini in the log, so a reported problem comes with the settings it may depend on: the keys
+// the file keeps (the player's choices and keys this version does not know), as a save writes them. Players post their
+// logs in public, so the co-op addresses and password are hidden.
+void logSettingsFile()
+{
+    std::error_code existsError;
+
+    if (!std::filesystem::exists("settings.ini", existsError))
+    {
+        std::cout << "Settings: no settings.ini, every setting at its default\n";
+        return;
+    }
+
+    std::string error;
+    const std::optional<OpenYAMM::Game::GameSettings> settings =
+        OpenYAMM::Game::loadGameSettings("settings.ini", error);
+
+    if (!settings)
+    {
+        std::cout << "Settings: settings.ini could not be read: " << error << '\n';
+        return;
+    }
+
+    std::cout << "Settings (settings.ini; the rest are at their defaults):\n";
+    std::string section;
+
+    for (const OpenYAMM::Game::SettingsEntry &entry : OpenYAMM::Game::settingsEntriesToSave(*settings))
+    {
+        if (entry.section != section)
+        {
+            std::cout << "  [" << entry.section << "]\n";
+            section = entry.section;
+        }
+
+        const bool hidden = entry.section == "coop" && !entry.value.empty()
+            && (entry.key == "lobby_address" || entry.key == "host_address" || entry.key == "host_password");
+        std::cout << "  " << entry.key << '=' << (hidden ? "(hidden)" : entry.value) << '\n';
+    }
+}
+
 int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
 {
     setGameplayProfilingEnabled(false);
@@ -525,6 +565,11 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
     {
         // Windows: a crash adds its exception, module and call stack to the log and writes a minidump beside it.
         OpenYAMM::Engine::installCrashHandler(LogFileName);
+    }
+
+    if (!headlessCommand)
+    {
+        logSettingsFile();
     }
 
     applySettingsConfigOverridesIfConfigured(
