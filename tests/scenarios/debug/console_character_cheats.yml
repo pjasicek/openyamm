@@ -1,0 +1,32 @@
+# The debug console's character commands on the active member: `level [add] [count]` trains as a hall does (skill
+# points with each level), `skill <name> <level> <mastery>` is the short form of `skill set` and takes mastery words,
+# `skillpoints <n>` adds skill points and `learn all|<school>...` teaches whole spellbook schools.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/debug/console_character_cheats.yml --scenario-no-color
+id: debug.console_character_cheats
+title: "Debug console: level, skill short form, skillpoints and learn on the active character"
+world: mm6
+mode: faithful
+tags: [debug, console]
+steps:
+  - new_game_flow:
+      start_map: 6d01.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Brokk, class: Knight, level: 1, skills: [], equipment: {}}
+  - console: {line: skillpoints set 0, expect_contains: "skill points=0"}
+  - console: {line: level add 1, expect_contains: "level 2 (+1), earned 5 skill points, has 5"}
+  - console: {line: level 3, expect_contains: "level 5 (+3), earned 15 skill points, has 20"}
+  - console: {line: level get, expect_contains: "Brokk level 5,"}
+  - console: {line: skillpoints 100, expect_contains: "skill points=120"}
+  - console: {line: skillpoints set 100, expect_contains: "skill points=100"}
+  - console: {line: skill dodging 20 expert, expect_contains: "Dodging 20 Expert"}
+  - console: {line: skill arcane 30 grandmaster, expect_contains: "Arcane Magic 30 Grandmaster"}
+  - console: {line: skill body 12 gm, expect_contains: "Body Magic 12 Grandmaster"}
+  - console: {line: skill get dodging, expect_contains: "Dodging 20 Expert"}
+  - console: {line: skill set sword 4 M, expect_contains: "Sword 4 Master"}
+  - console: {line: learn arcane, expect_contains: "learned 11 new spells, knows 11"}
+  - console: {line: learn arcane body, expect_contains: "learned 11 new spells, knows 22"}
+  - console: {line: learn all, expect_contains: "learned 88 new spells, knows 110"}
+  - console: {line: learn summoning, expect_refusal: "skill summoning"}

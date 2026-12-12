@@ -2151,6 +2151,35 @@ std::optional<int32_t> parseInt32Argument(const std::string &value)
     return static_cast<int32_t>(parsed);
 }
 
+// A console mastery: a letter (B, N, E, M, G) or a word (basic, normal, novice, expert, master, grandmaster, gm), any
+// case; None for anything else.
+SkillMastery parseConsoleSkillMastery(const std::string &value)
+{
+    const std::string token = toLowerCopy(value);
+
+    if (token == "b" || token == "n" || token == "basic" || token == "normal" || token == "novice")
+    {
+        return SkillMastery::Normal;
+    }
+
+    if (token == "e" || token == "expert")
+    {
+        return SkillMastery::Expert;
+    }
+
+    if (token == "m" || token == "master")
+    {
+        return SkillMastery::Master;
+    }
+
+    if (token == "g" || token == "gm" || token == "grandmaster")
+    {
+        return SkillMastery::Grandmaster;
+    }
+
+    return SkillMastery::None;
+}
+
 std::optional<float> parseFloatArgument(const std::string &value)
 {
     if (value.empty())
@@ -9130,8 +9159,8 @@ void GameApplication::registerDebugConsoleCommands()
     m_debugConsole.registerCommand({
         .name = "skill",
         .description = "Read or grant a skill, or grant skill points or tech points, of the active character.",
-        .usage = "skill get <skill-name> | skill set <skill-name> <level> [B|E|M|G] | skill points <amount>"
-            " | skill techpoints <amount>",
+        .usage = "skill get <skill-name> | skill [set] <skill-name> <level> [B|E|M|G|expert|master|grandmaster]"
+            " | skill points <amount> | skill techpoints <amount> | skill raise <skill-name>",
         .callback = [activeParty, commandResult](const DebugConsole::CommandContext &context)
         {
             Party *pParty = activeParty();
@@ -9142,11 +9171,34 @@ void GameApplication::registerDebugConsoleCommands()
                 return commandResult(false, "No active character.");
             }
 
-            const std::string action = context.args.empty() ? std::string() : toLowerCopy(context.args[0]);
+            std::vector<std::string> args = context.args;
+            std::string action = args.empty() ? std::string() : toLowerCopy(args[0]);
 
-            if ((action == "techpoints" || action == "points") && context.args.size() == 2)
+            // skill raise <skill-name>: one level for its skill points, as the character screen's click raises it (the
+            // ruleset's masteries by level with it).
+            if (action == "raise" && args.size() == 2)
             {
-                const std::optional<int32_t> amount = parseInt32Argument(context.args[1]);
+                const std::optional<uint32_t> raiseId = skillIdForSkillName(args[1]);
+
+                if (!raiseId || !pParty->increaseActiveMemberSkillLevel(*skillNameForSkillId(*raiseId)))
+                {
+                    return commandResult(false, "Cannot raise " + args[1] + ": " + pParty->lastStatus());
+                }
+
+                return commandResult(true, pMember->name + " raised " + args[1] + ": " + pParty->lastStatus());
+            }
+
+            // skill <skill-name> <level> [mastery]: the short form of skill set (skill dodging 20 expert).
+            if (args.size() >= 2 && action != "get" && action != "set" && action != "points" && action != "techpoints"
+                && action != "raise")
+            {
+                args.insert(args.begin(), "set");
+                action = "set";
+            }
+
+            if ((action == "techpoints" || action == "points") && args.size() == 2)
+            {
+                const std::optional<int32_t> amount = parseInt32Argument(args[1]);
 
                 if (!amount || *amount < 0)
                 {
@@ -9158,9 +9210,9 @@ void GameApplication::registerDebugConsoleCommands()
                 return commandResult(true, pMember->name + " " + action + "=" + std::to_string(points));
             }
 
-            if (action == "get" && context.args.size() == 2)
+            if (action == "get" && args.size() == 2)
             {
-                const std::optional<uint32_t> readId = skillIdForSkillName(context.args[1]);
+                const std::optional<uint32_t> readId = skillIdForSkillName(args[1]);
 
                 // Implants exist only with a world that provides them (skillAvailable).
                 if (!readId || !skillAvailable(*skillNameForSkillId(*readId)))
@@ -9176,14 +9228,14 @@ void GameApplication::registerDebugConsoleCommands()
                         + " " + masteryDisplayName(known->second.mastery));
             }
 
-            if (action != "set" || context.args.size() < 3)
+            if (action != "set" || args.size() < 3)
             {
-                return commandResult(false, "Usage: skill get <skill-name> | skill set <skill-name> <level> [B|E|M|G]"
+                return commandResult(false, "Usage: skill get <skill-name> | skill [set] <skill-name> <level> [B|E|M|G]"
                     " | skill points <n> | skill techpoints <n>");
             }
 
-            const std::optional<uint32_t> skillId = skillIdForSkillName(context.args[1]);
-            const std::optional<int32_t> level = parseInt32Argument(context.args[2]);
+            const std::optional<uint32_t> skillId = skillIdForSkillName(args[1]);
+            const std::optional<int32_t> level = parseInt32Argument(args[2]);
 
             if (!skillId || !level || *level < 0 || !skillAvailable(*skillNameForSkillId(*skillId)))
             {
@@ -9200,23 +9252,207 @@ void GameApplication::registerDebugConsoleCommands()
 
             SkillMastery mastery = SkillMastery::Normal;
 
-            if (context.args.size() >= 4)
+            if (args.size() >= 4)
             {
-                mastery = parseSkillMasteryToken(context.args[3]);
+                mastery = parseConsoleSkillMastery(args[3]);
 
                 if (mastery == SkillMastery::None)
                 {
-                    return commandResult(false, "Mastery must be B, E, M or G.");
+                    return commandResult(false, "Mastery must be B, E, M, G or basic, expert, master, grandmaster.");
                 }
             }
 
             pMember->skills[skillName] = {skillName, static_cast<uint32_t>(*level), mastery};
+            pMember->synchronizeInnateAbilitySpells();
             return commandResult(
                 true,
                 pMember->name + " " + displaySkillName(skillName) + " " + std::to_string(*level) + " "
                     + masteryDisplayName(mastery));
         },
         .readOnlyWith = readOnlyConsoleActions(false, {"get"})});
+
+    m_debugConsole.registerCommand({
+        .name = "level",
+        .description = "Train the active character up by levels as a training hall does (skill points, hit and spell "
+            "points), giving it the experience each level needs; no gold, time or level cap.",
+        .usage = "level [add] [count] | level get",
+        .callback = [activeParty, commandResult](const DebugConsole::CommandContext &context)
+        {
+            Party *pParty = activeParty();
+            Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
+
+            if (pMember == nullptr)
+            {
+                return commandResult(false, "No active character.");
+            }
+
+            std::vector<std::string> args = context.args;
+
+            if (!args.empty() && toLowerCopy(args[0]) == "get")
+            {
+                return commandResult(true, pMember->name + " level " + std::to_string(pMember->level)
+                    + ", experience " + std::to_string(pMember->experience) + ", skill points "
+                    + std::to_string(pMember->skillPoints));
+            }
+
+            if (!args.empty() && toLowerCopy(args[0]) == "add")
+            {
+                args.erase(args.begin());
+            }
+
+            const std::optional<int32_t> count = args.empty() ? std::optional<int32_t>(1)
+                : args.size() == 1 ? parseInt32Argument(args[0]) : std::nullopt;
+
+            if (!count || *count < 1)
+            {
+                return commandResult(false, "Usage: level [add] [count] | level get");
+            }
+
+            uint32_t levelsGained = 0;
+            uint32_t skillPointsEarned = 0;
+
+            for (int32_t step = 0; step < *count; ++step)
+            {
+                const uint64_t needed = pParty->rules().experience.experienceForNextLevel(pMember->level);
+
+                if (pMember->experience < needed)
+                {
+                    pParty->setMemberExperience(pParty->activeMemberIndex(), needed);
+                }
+
+                uint32_t newLevel = 0;
+                uint32_t levelSkillPoints = 0;
+
+                if (!pParty->trainActiveMember(0, newLevel, levelSkillPoints))
+                {
+                    break;
+                }
+
+                ++levelsGained;
+                skillPointsEarned += levelSkillPoints;
+            }
+
+            if (levelsGained == 0)
+            {
+                return commandResult(false, pMember->name + " cannot train past level "
+                    + std::to_string(pMember->level) + " (the ruleset's experience limit).");
+            }
+
+            return commandResult(true, pMember->name + " is now level " + std::to_string(pMember->level) + " (+"
+                + std::to_string(levelsGained) + "), earned " + std::to_string(skillPointsEarned)
+                + " skill points, has " + std::to_string(pMember->skillPoints));
+        },
+        .readOnlyWith = readOnlyConsoleActions(false, {"get"})});
+
+    m_debugConsole.registerCommand({
+        .name = "skillpoints",
+        .description = "Add skill points to the active character (skill points set <n> sets them).",
+        .usage = "skillpoints <amount> | skillpoints set <amount> | skillpoints get",
+        .callback = [activeParty, commandResult](const DebugConsole::CommandContext &context)
+        {
+            Party *pParty = activeParty();
+            Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
+
+            if (pMember == nullptr)
+            {
+                return commandResult(false, "No active character.");
+            }
+
+            const std::string action = context.args.empty() ? std::string() : toLowerCopy(context.args[0]);
+
+            if (action.empty() || action == "get")
+            {
+                return commandResult(true, pMember->name + " skill points=" + std::to_string(pMember->skillPoints));
+            }
+
+            const bool namedAction = action == "set" || action == "add";
+            const std::optional<int32_t> amount = namedAction
+                ? (context.args.size() == 2 ? parseInt32Argument(context.args[1]) : std::nullopt)
+                : (context.args.size() == 1 ? parseInt32Argument(context.args[0]) : std::nullopt);
+
+            if (!amount)
+            {
+                return commandResult(false, "Usage: skillpoints <amount> | skillpoints set <amount> | skillpoints get");
+            }
+
+            const int64_t current = pMember->skillPoints;
+            const int64_t wanted = action == "set" ? *amount : current + *amount;
+            pMember->skillPoints =
+                static_cast<uint32_t>(std::clamp<int64_t>(wanted, 0, std::numeric_limits<uint32_t>::max()));
+            return commandResult(true, pMember->name + " skill points=" + std::to_string(pMember->skillPoints));
+        },
+        .readOnlyWith = readOnlyConsoleActions(true, {"get"})});
+
+    m_debugConsole.registerCommand({
+        .name = "learn",
+        .description = "Teach the active character every spell of the named schools or of all ten spellbook schools "
+            "(only the spells: grant the school's skill with skill <school> <level> <mastery>).",
+        .usage = "learn all | learn <school>... (fire air water earth spirit mind body light dark arcane darkelf "
+            "vampire dragon)",
+        .callback = [activeParty, commandResult](const DebugConsole::CommandContext &context)
+        {
+            static constexpr std::array<const char *, 10> BookSchoolSkillNames = {
+                "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic",
+                "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic",
+            };
+            const std::string usage = "Usage: learn all | learn <school>... (fire air water earth spirit mind body "
+                "light dark arcane darkelf vampire dragon)";
+
+            Party *pParty = activeParty();
+            Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
+
+            if (pMember == nullptr)
+            {
+                return commandResult(false, "No active character.");
+            }
+
+            if (context.args.empty())
+            {
+                return commandResult(false, usage);
+            }
+
+            std::vector<std::string> schoolSkillNames;
+
+            for (const std::string &argument : context.args)
+            {
+                if (toLowerCopy(argument) == "all")
+                {
+                    schoolSkillNames.insert(
+                        schoolSkillNames.end(), BookSchoolSkillNames.begin(), BookSchoolSkillNames.end());
+                    continue;
+                }
+
+                const std::string skillName = canonicalSkillName(argument);
+
+                if (skillName == "Summoning")
+                {
+                    return commandResult(false, "Summoning spells come with its mastery: skill summoning <level> "
+                        "<mastery>.");
+                }
+
+                if (!spellIdRangeForMagicSkill(skillName))
+                {
+                    return commandResult(false, "Unknown school: " + argument + ". " + usage);
+                }
+
+                schoolSkillNames.push_back(skillName);
+            }
+
+            size_t learnedCount = 0;
+
+            for (const std::string &skillName : schoolSkillNames)
+            {
+                const std::pair<uint32_t, uint32_t> range = *spellIdRangeForMagicSkill(skillName);
+
+                for (uint32_t spellId = range.first; spellId <= range.second; ++spellId)
+                {
+                    learnedCount += pMember->learnSpell(spellId) ? 1 : 0;
+                }
+            }
+
+            return commandResult(true, pMember->name + " learned " + std::to_string(learnedCount)
+                + " new spells, knows " + std::to_string(pMember->sortedKnownSpellIds().size()));
+        }});
 
     m_debugConsole.registerCommand({
         .name = "food",

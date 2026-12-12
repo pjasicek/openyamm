@@ -1821,6 +1821,10 @@ void DebugConsole::renderHelpText() const
     ImGui::BulletText("item give <id|text> [qty]");
     ImGui::BulletText("gold get|add|set <amount>");
     ImGui::BulletText("food get|add|set <amount>");
+    ImGui::BulletText("level [add] [count] | level get");
+    ImGui::BulletText("skill <name> <level> [basic|expert|master|gm]");
+    ImGui::BulletText("skillpoints <amount> | skillpoints set <amount>");
+    ImGui::BulletText("learn all | learn <school>...");
     ImGui::BulletText("tp <x> <y> <z>");
 }
 }
