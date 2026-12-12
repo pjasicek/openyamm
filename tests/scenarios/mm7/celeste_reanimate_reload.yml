@@ -1,0 +1,35 @@
+id: mm7.celeste_reanimate_reload
+title: MM7 Celeste - a reanimated Angel Lord stays friendly across a Dark Path reload
+world: mm7
+mode: faithful
+tags: [mm7, spells, events, save_load, regression]
+steps:
+  # Celeste makes group 55 hostile on entry. Only the Angel Lord raised by the party should be friendly.
+  - new_game_flow:
+      start_map: 7out02.odm
+      party:
+        members:
+          - name: Amy
+            class: Lich
+            level: 80
+            skills: [{name: DarkMagic, level: 30, mastery: 4}]
+            spells: [89]
+            equipment: {}
+  - setup_shortcut: {kind: set_qbit, id: 612, value: true}
+  - load_map: {map: 7d25.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_visible: {actor_index: 26, hostile_to_party: true}}
+  - console: {line: "tp -1664 19064 224"}
+  - damage_actor: {actor_index: 26, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 26, dead: true}}
+  - cast_spell: {member_index: 0, spell_id: 89, skill: 30, mastery: 4, ui: true, actor_index: 26}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_visible: {actor_index: 26, dead: false, hostile_to_party: false, combat_targeting_party: false}}
+  - save_game: celeste_reanimate
+  - load_game: celeste_reanimate
+  - assert: {actor_visible: {actor_index: 26, dead: false, hostile_to_party: false, combat_targeting_party: false}}
+  - assert: {turn_based: {actor_index: 26, actor_effect: control, effect_min: 1}}
+  - assert: {actor_visible: {actor_index: 27, hostile_to_party: true}}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: 26, dead: false, hostile_to_party: false, combat_targeting_party: false}}

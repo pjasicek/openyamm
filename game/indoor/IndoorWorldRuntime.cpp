@@ -16510,6 +16510,14 @@ void IndoorWorldRuntime::setMapActorHostilityFromEvent(size_t actorIndex, bool h
 
     syncMapActorAiStates();
 
+    // Reloading a map reapplies group hostility (e.g. Celeste on the Dark Path). Reanimate keeps the
+    // actor in its original group, so restore its friendly state even in saves made after a hostile reload.
+    if (actorIndex < m_mapActorAiStates.size()
+        && m_mapActorAiStates[actorIndex].spellEffects.controlMode == GameplayActorControlMode::Reanimated)
+    {
+        hostileToParty = false;
+    }
+
     MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
     if (hostileToParty)
     {
