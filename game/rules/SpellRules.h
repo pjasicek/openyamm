@@ -120,6 +120,7 @@ public:
     // A buff from a scroll, a map event, a temple or a hireling. True when the rules dealt with it and the engine's
     // buff is not applied (MAW: a fixed aura, or nothing for a hireling's). Standard: false.
     virtual bool castSourceBuff(Party &party, uint32_t spellId, BuffSource source) const;
+    virtual bool immolationRequiresSight() const;
     // One tick of a damaging party aura on a monster (Immolation), before its resistance; nothing keeps the engine's
     // roll from the buff's skill.
     virtual std::optional<int> auraDamage(const Party &party, uint32_t spellId) const;

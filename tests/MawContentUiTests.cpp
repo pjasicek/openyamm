@@ -344,6 +344,7 @@ TEST_CASE("MAW's inspect panel: level, 95 % damage ranges after the viewer's def
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{});
     Party party = mawParty(rules, 1);
+    rules.gameRules().experience.prepareNewParty(party);
     MonsterTable::MonsterStatsEntry stats;
     stats.attack1Type = "Phys";
     stats.attack2Type = "Fire";
@@ -379,9 +380,9 @@ TEST_CASE("MAW's inspect panel: level, 95 % damage ranges after the viewer's def
     CHECK_EQ(raw.spellDamage, std::to_string(int(mawRound(fireball - halfWidth))) + "-"
             + std::to_string(int(mawRound(fireball + halfWidth))));
 
-    // Special attack, the viewer's share of the kill (one member: all of it, by HP over a member-level monster's),
+    // Special attack, the viewer's share of the kill (a fifth, by HP over a member-level monster's),
     // and the spear stack.
-    const MawMemberKillExperience share = mawMemberKillExperience(rules, party.members()[0], 1, 1000, 5000);
+    const MawMemberKillExperience share = mawMemberKillExperience(rules, party.members()[0], 1, 200, 5000);
     REQUIRE_GE(raw.effectLines.size(), 3u);
     CHECK_EQ(raw.effectLines[0], "Special: Poison 2");
     CHECK_EQ(raw.effectLines[1], "Experience: " + std::to_string(int64_t(mawRound(share.award))));
@@ -698,7 +699,7 @@ TEST_CASE("MAW gem popups give the tier and the caps by item class (L7.5)")
     REQUIRE_MESSAGE(crafting.loadFromYaml(read("assets_dev/engine/rulesets/maw/data/crafting.yml"), error), error);
     MawRules rules(RulesetOptions{}, MawMapLevels{}, MawItemData{}, MawPromotionData{}, std::move(crafting), texts);
 
-    // Tier 20 on a x1 item reaches the Primordial maximum (125 up to Hell), two-handed weapons twice that.
+    // Tier 20 reaches half of the new cap. Tier 40 reaches the full 250.
     InventoryItem gem;
     gem.objectDescriptionId = 1060;
     const std::optional<std::string> text = rules.gameRules().items.itemDescription(gem, nullptr);

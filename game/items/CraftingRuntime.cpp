@@ -307,7 +307,7 @@ CraftPlan CraftingRuntime::plan(
     {
         for (int tier = 1; tier <= chosenTier; ++tier)
         {
-            const uint32_t gemId = material.itemId - uint32_t(chosenTier - tier);
+            const uint32_t gemId = rules.gemItemId(tier);
             const CraftMaterialKey key{gemId, 0, 0};
             pools.push_back({key, materialRefs(party, key)});
         }
@@ -486,17 +486,7 @@ GemCombinePlan CraftingRuntime::planCombine(
         return uint32_t(materialRefs(party, {itemId, 0, 0}).size());
     };
 
-    uint32_t itemId = gemItemId;
-
-    if (cascade)
-    {
-        // The climb starts at the lowest tier.
-        while (rules.gemTier(itemId) > 1)
-        {
-            --itemId;
-        }
-    }
-
+    uint32_t itemId = cascade ? rules.gemItemId(1) : gemItemId;
     uint32_t carried = 0;
 
     while (rules.combinedGem(itemId) != 0)

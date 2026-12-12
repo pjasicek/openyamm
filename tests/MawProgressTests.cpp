@@ -102,6 +102,7 @@ TEST_CASE("MAW's Progress tab lists each continent's maps with their state, leve
     state.mapResetCounts["6d01.blv"] = 2;
     state.mapVisits["6d02.blv"] = {3, 12, 1};
     state.dimensionRunsCleared = 4;
+    state.highestDimensionLevel = 345;
     state.bountiesClaimed = 2;
     const MonsterRules &monsters = rules.gameRules().monsters;
     CHECK(monsters.hasProgressTab());
@@ -126,6 +127,7 @@ TEST_CASE("MAW's Progress tab lists each continent's maps with their state, leve
     CHECK_EQ(summary->difficulty, "MAW");
     CHECK_EQ(summary->dimensionQuest, "not started");
     CHECK_EQ(summary->dimensionRunsCleared, 4);
+    CHECK_EQ(summary->highestDimensionLevel, 345);
     CHECK_EQ(summary->bountiesClaimed, 2);
     CHECK_NE(summary->currentRun.find("power 3"), std::string::npos);
     CHECK_FALSE(summary->deaths);

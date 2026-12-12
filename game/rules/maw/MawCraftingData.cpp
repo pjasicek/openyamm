@@ -2,6 +2,7 @@
 
 #include <yaml-cpp/yaml.h>
 
+#include <algorithm>
 #include <exception>
 #include <stdexcept>
 
@@ -55,6 +56,7 @@ bool MawCraftingData::loadFromYaml(const std::string &text, std::string &errorMe
         const YAML::Node root = YAML::Load(text);
         const YAML::Node gems = root["gems"];
         m_firstGemItemId = gems["first_item"].as<uint32_t>();
+        m_firstCelestialGem = gems["celestial_first_item"].as<uint32_t>();
         m_gemTiers = gems["tiers"].as<int>();
         m_gemDropMaxTier = gems["drop_max_tier"].as<int>();
         m_gemCombineCount = gems["combine"].as<int>();
@@ -102,19 +104,37 @@ bool MawCraftingData::loadFromYaml(const std::string &text, std::string &errorMe
 
 int MawCraftingData::gemTier(uint32_t itemId) const
 {
-    return itemId >= m_firstGemItemId && itemId < m_firstGemItemId + uint32_t(m_gemTiers)
+    if (itemId >= m_firstCelestialGem && itemId - m_firstCelestialGem < uint32_t(m_gemTiers))
+    {
+        return m_gemTiers + int(itemId - m_firstCelestialGem) + 1;
+    }
+    return itemId >= m_firstGemItemId && itemId - m_firstGemItemId < uint32_t(m_gemTiers)
         ? int(itemId - m_firstGemItemId) + 1
         : 0;
 }
 
 uint32_t MawCraftingData::gemItemId(int tier) const
 {
-    return tier >= 1 && tier <= m_gemTiers ? m_firstGemItemId + uint32_t(tier - 1) : 0;
+    if (tier <= 0 || tier > gemTiers())
+    {
+        return 0;
+    }
+    return tier <= m_gemTiers ? m_firstGemItemId + tier - 1 : m_firstCelestialGem + tier - m_gemTiers - 1;
 }
 
 int MawCraftingData::gemTiers() const
 {
-    return m_gemTiers;
+    return m_gemTiers * 2;
+}
+
+double MawCraftingData::gemLevel(double level)
+{
+    return level >= 500 ? level - 500 : level;
+}
+
+uint32_t MawCraftingData::droppedGem(double level, int tier) const
+{
+    return gemItemId(std::clamp(tier, 1, m_gemDropMaxTier) + (level >= 500 ? m_gemTiers : 0));
 }
 
 int MawCraftingData::gemDropMaxTier() const
@@ -129,7 +149,7 @@ int MawCraftingData::gemCombineCount() const
 
 int MawCraftingData::gemShopPrice(int tier) const
 {
-    return tier >= 1 && tier <= m_gemTiers ? m_gemShopPrices[size_t(tier - 1)] : 0;
+    return tier >= 1 && tier <= gemTiers() ? m_gemShopPrices[size_t((tier - 1) % m_gemTiers)] : 0;
 }
 
 const MawCraftMaterial *MawCraftingData::material(uint32_t itemId) const

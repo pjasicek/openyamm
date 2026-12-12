@@ -215,7 +215,7 @@ double mawChanceToBeHit(double speed, int monsterLevel, MawBalanceModel &model)
 
 double mawGrandmasterDodgeChance(double dodgingSkill, bool grandmaster)
 {
-    return grandmaster ? 1 - 1 / (1 + (dodgingSkill + 10) / 200) : 0;
+    return grandmaster ? 1 - 1 / (1 + dodgingSkill / 128) : 0;
 }
 
 double mawMitigatedDamage(const MawMitigationInputs &inputs)
@@ -227,7 +227,10 @@ double mawMitigatedDamage(const MawMitigationInputs &inputs)
     const auto withFloor = [&inputs, input](double value)
     {
         const double floored = std::max(value, MawDamageFloor * input) * inputs.legendaryMultiplier;
-        return inputs.flatReduction > 0 ? std::max(floored - inputs.flatReduction, 0.25 * floored) : floored;
+        const double reduced = std::max(floored - inputs.flatReduction, (1 - inputs.flatCutCap) * floored);
+        // Outside Austerity Air and Water together can remove at most three quarters.
+        return inputs.limitShamanCut ? std::max(reduced, 0.25 * floored * (1 + inputs.physicalCutSkill / 100))
+                                    : reduced;
     };
 
     if (inputs.type == CombatDamageType::Physical)
@@ -316,12 +319,6 @@ double mawAscensionCastShare(double castAscension)
     return 1 / std::pow(1.016, std::max(castAscension, 0.0));
 }
 
-double mawDragonSkillDamage(double skillLevel)
-{
-    const double s = std::max(skillLevel, 0.0);
-    return (1 + 0.015 * s) / (1 + 0.016 * s);
-}
-
 double mawSpeedRecoveryBonus(double speed)
 {
     return speed <= 21 ? (speed - 13) / 4 : std::floor(speed / 10);
@@ -393,7 +390,7 @@ double MawAusteritySpellFormula::cheapBoost(double ascensionSkill, double grandm
     return gap > 1 ? gap / ((gap - 1) / (1 + boostRate * ascensionSkill) + 1) : 1;
 }
 
-MawSpellDice MawAusteritySpellFormula::dice(const MawSpellDice &base, double ascensionSkill, double schoolSkill,
+MawSpellDice MawAusteritySpellFormula::dice(const MawSpellBase &base, double ascensionSkill, double schoolSkill,
     double grandmasterCost, double empowerMultiplier) const
 {
     const double diceMin = base.diceMin * empowerMultiplier;
@@ -418,7 +415,7 @@ double mawFocusDiceScale(double ascensionSkill)
     return 1 + std::pow(std::max(ascensionSkill, 0.0), 3.0) / 2260;
 }
 
-MawSpellDice mawFocusedSpellDice(const MawSpellDice &base, double ascensionSkill, double empowerMultiplier)
+MawSpellDice mawFocusedSpellDice(const MawSpellBase &base, double ascensionSkill, double empowerMultiplier)
 {
     const double diceMin = base.diceMin * empowerMultiplier;
     const double diceMax = base.diceMax * empowerMultiplier;

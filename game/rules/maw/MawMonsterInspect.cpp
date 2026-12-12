@@ -178,8 +178,9 @@ MonsterInspectNumbers mawMonsterInspectNumbers(const MawRules &rules, const Mons
     if (pViewer != nullptr && query.maxHp > 0)
     {
         const int partySize = int(std::max<size_t>(1, query.pParty->members().size()));
+        const int shares = rules.gameRules().experience.oneHeroChallenge(*pViewer) ? 5 : partySize;
         const MawMemberKillExperience share = mawMemberKillExperience(rules, *pViewer, partySize,
-            double(facts.experience) / partySize, query.maxHp, mawMonsterResistanceHealthFactor(stats));
+            mawRound(double(facts.experience) / shares), query.maxHp, mawMonsterResistanceHealthFactor(stats));
         numbers.effectLines.push_back(
             Engine::tr("Experience: {experience}", {{"experience", int64_t(mawRound(share.award))}}));
     }

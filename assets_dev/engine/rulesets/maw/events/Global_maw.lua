@@ -600,3 +600,16 @@ for _, trade in ipairs(TradeGoods) do
         end)
     end
 end
+
+RegisterGlobalEvent(10042, "Equality", function(step)
+    if step == 1 then
+        evt.SetMessage(evt.RulesTopic("equality_confirmed") or "")
+    elseif step == nil then
+        local text, _, confirm = evt.RulesTopic("equality")
+        if confirm then
+            AskQuestionWithAnswerSteps(10042, 2, text, {{Answer = "yes", Step = 1}})
+        else
+            evt.SetMessage(text or "")
+        end
+    end
+end)

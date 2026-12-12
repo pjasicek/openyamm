@@ -138,6 +138,8 @@ struct CharacterRulesetState
     // Austerity's auto-mastery skips the masteries that would raise the character's Spellstrike divisor, switched by
     // the player (H on the stats or skills page; vars.holdDivisorMasteries, MAW fc6125c9).
     bool holdDivisorMasteries = false;
+    // A regular MAW party started with this hero alone. Dismissing companions never starts the challenge.
+    bool oneHeroChallenge = false;
 
     // The strongest timed potion effect of this kind and key in force, or 0.
     int potionEffect(TimedPotionEffect::Kind kind, uint32_t key) const

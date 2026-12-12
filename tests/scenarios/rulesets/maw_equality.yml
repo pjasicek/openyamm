@@ -1,0 +1,30 @@
+id: rulesets.maw_equality
+title: The Recluse splits experience only after the party accepts
+world: mm8
+mode: faithful
+tags: [rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: out02.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        members:
+          - {name: Dawn, class: Knight, level: 50, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {main_hand: 1}}
+          - {name: Dusk, class: Cleric, level: 51, skills: [{name: Mace, level: 4, mastery: 1}], equipment: {main_hand: 1}}
+  - setup_shortcut: {kind: set_experience, member_index: 0, value: 2000001}
+  - setup_shortcut: {kind: set_experience, member_index: 1, value: 3000000}
+  - speak_npc: {source_id: 895}
+  - select_topic: {action_id: 10042}
+  - answer_input:
+      text: "no"
+      expect_before:
+        input_prompt: {event_id: 10042}
+  - assert:
+      runtime_event_variable: {id: 13, member_index: 0, value: 2000001}
+  - select_topic: {action_id: 10042}
+  - answer_input:
+      text: "yes"
+  - assert:
+      runtime_event_variable: {id: 13, member_index: 0, value: 2500000}
+  - assert:
+      runtime_event_variable: {id: 13, member_index: 1, value: 2500000}

@@ -103,6 +103,11 @@ bool SpellRules::castSourceBuff(Party &, uint32_t, BuffSource) const
     return false;
 }
 
+bool SpellRules::immolationRequiresSight() const
+{
+    return false;
+}
+
 std::optional<int> SpellRules::auraDamage(const Party &, uint32_t) const
 {
     return std::nullopt;

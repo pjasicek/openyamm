@@ -10,3 +10,5 @@ key	column	value
 314	#14	10040
 413	#15	10040
 794	#15	10040
+895	Name	The Recluse
+895	#10	10042

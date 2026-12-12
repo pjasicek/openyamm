@@ -1,5 +1,7 @@
 # MAW as an optional ruleset
 
+> Latest sync [`37601b87`](UPSTREAM_SYNC_37601b87.md) → [`3c6c990f`](UPSTREAM_SYNC_3c6c990f.md) (2026-12-12).
+>
 > Formulas updated to MAW `8fbb48d1` (2026-11-05), `8967ae88` (2026-11-12), `7ddb228c` (2026-11-18) and `88a9d7b4` (2026-11-26) where [UPSTREAM_SYNC_8fbb48d1.md](UPSTREAM_SYNC_8fbb48d1.md), [UPSTREAM_SYNC_8967ae88.md](UPSTREAM_SYNC_8967ae88.md), [UPSTREAM_SYNC_7ddb228c.md](UPSTREAM_SYNC_7ddb228c.md) and [UPSTREAM_SYNC_88a9d7b4.md](UPSTREAM_SYNC_88a9d7b4.md) list a change.
 
 Status: investigation only (2026-10-22). Built since (2026-10-24): the MAW ruleset in `game/rules/maw/` and
@@ -74,7 +76,7 @@ which overlaps MAW's Nightmare and Beyond Madness rules.
 
   | README says | Code does |
   |---|---|
-  | Ancient and Primordial items; 14 crafting items | 8 rarities (Common, Uncommon, Rare, Epic, Ancient, Primordial, Legendary, Celestial); 20 gem tiers plus 10 special crafting items |
+  | Ancient and Primordial items; 14 crafting items | 8 rarities (Common, Uncommon, Rare, Epic, Ancient, Primordial, Legendary, Celestial); 40 gem tiers plus 10 special crafting items |
   | Monsters ×2 early, ×12 at L100, ×250 at L250 | HP and damage are derived from a model of the average player at that level, as hits-to-kill tables per difficulty |
   | Difficulty multiplies HP and damage by 0.6/0.8/1/1.5/2/3 | Hits-to-kill tables, widened further by the balance model (at level 300 Hell is ×1.63 HP and ×1.26 damage of MAW); Easy and Normal are accidentally identical |
   | Loot cannot be save-scummed | Only partly true: rolls follow the item id, corpse loot depends on other draws in the same frame, chest and shop base items are unseeded ([RANDOMS.md](RANDOMS.md)) |

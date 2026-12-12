@@ -44,7 +44,13 @@ int CraftingRules::gemCombineCount() const
     return 0;
 }
 
-uint32_t CraftingRules::combinedGem(uint32_t) const
+uint32_t CraftingRules::combinedGem(uint32_t itemId) const
+{
+    const int tier = gemTier(itemId);
+    return tier > 0 ? gemItemId(tier + 1) : 0;
+}
+
+uint32_t CraftingRules::gemItemId(int) const
 {
     return 0;
 }

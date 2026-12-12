@@ -22,24 +22,24 @@ Fire Bolt	Normal Mana	2
 Fire Bolt	Expert Mana	2
 Fire Bolt	Master Mana	2
 Fire Bolt	Grandmaster Mana	2
-Fire Bolt	Normal Recovery	110
-Fire Bolt	Expert Recovery	110
-Fire Bolt	Master Recovery	100
-Fire Bolt	Grandmaster Recovery	90
-Fire Bolt	DamageBase	8
+Fire Bolt	Normal Recovery	100
+Fire Bolt	Expert Recovery	95
+Fire Bolt	Master Recovery	90
+Fire Bolt	Grandmaster Recovery	85
+Fire Bolt	DamageBase	3
 Fire Bolt	DamageDiceMin	1
-Fire Bolt	DamageDiceSides	2
+Fire Bolt	DamageDiceSides	1
 Fireball	Normal Mana	8
 Fireball	Expert Mana	8
 Fireball	Master Mana	8
 Fireball	Grandmaster Mana	8
-Fireball	Normal Recovery	100
-Fireball	Expert Recovery	100
-Fireball	Master Recovery	90
-Fireball	Grandmaster Recovery	80
+Fireball	Normal Recovery	120
+Fireball	Expert Recovery	110
+Fireball	Master Recovery	100
+Fireball	Grandmaster Recovery	90
 Fireball	DamageBase	0
 Fireball	DamageDiceMin	1
-Fireball	DamageDiceSides	8
+Fireball	DamageDiceSides	3
 Fire Spike	Normal Mana	10
 Fire Spike	Expert Mana	10
 Fire Spike	Master Mana	10
@@ -48,9 +48,9 @@ Fire Spike	Normal Recovery	100
 Fire Spike	Expert Recovery	100
 Fire Spike	Master Recovery	100
 Fire Spike	Grandmaster Recovery	100
-Fire Spike	DamageBase	0
+Fire Spike	DamageBase	5
 Fire Spike	DamageDiceMin	1
-Fire Spike	DamageDiceSides	10
+Fire Spike	DamageDiceSides	4
 Fire Spike	Normal Damage %	100
 Fire Spike	Expert Damage %	100
 Fire Spike	Master Damage %	133
@@ -63,9 +63,9 @@ Immolation	Normal Recovery	120
 Immolation	Expert Recovery	120
 Immolation	Master Recovery	120
 Immolation	Grandmaster Recovery	120
-Immolation	DamageBase	10
+Immolation	DamageBase	0
 Immolation	DamageDiceMin	1
-Immolation	DamageDiceSides	30
+Immolation	DamageDiceSides	12
 Meteor Shower	Normal Mana	40
 Meteor Shower	Expert Mana	40
 Meteor Shower	Master Mana	40
@@ -74,42 +74,42 @@ Meteor Shower	Normal Recovery	200
 Meteor Shower	Expert Recovery	200
 Meteor Shower	Master Recovery	200
 Meteor Shower	Grandmaster Recovery	180
-Meteor Shower	DamageBase	2
+Meteor Shower	DamageBase	1
 Meteor Shower	DamageDiceMin	1
 Meteor Shower	DamageDiceSides	1
 Inferno	Normal Mana	50
 Inferno	Expert Mana	50
 Inferno	Master Mana	50
 Inferno	Grandmaster Mana	50
-Inferno	Normal Recovery	100
-Inferno	Expert Recovery	100
-Inferno	Master Recovery	100
-Inferno	Grandmaster Recovery	90
-Inferno	DamageBase	10
+Inferno	Normal Recovery	150
+Inferno	Expert Recovery	150
+Inferno	Master Recovery	150
+Inferno	Grandmaster Recovery	135
+Inferno	DamageBase	6
 Inferno	DamageDiceMin	1
-Inferno	DamageDiceSides	5
+Inferno	DamageDiceSides	2
 Incinerate	Normal Mana	30
 Incinerate	Expert Mana	30
 Incinerate	Master Mana	30
 Incinerate	Grandmaster Mana	30
-Incinerate	Normal Recovery	90
-Incinerate	Expert Recovery	90
-Incinerate	Master Recovery	90
-Incinerate	Grandmaster Recovery	90
-Incinerate	DamageBase	20
+Incinerate	Normal Recovery	100
+Incinerate	Expert Recovery	100
+Incinerate	Master Recovery	100
+Incinerate	Grandmaster Recovery	100
+Incinerate	DamageBase	10
 Incinerate	DamageDiceMin	1
-Incinerate	DamageDiceSides	20
+Incinerate	DamageDiceSides	9
 Sparks	Normal Mana	4
-Sparks	Expert Mana	8
-Sparks	Master Mana	10
-Sparks	Grandmaster Mana	12
-Sparks	Normal Recovery	110
+Sparks	Expert Mana	4
+Sparks	Master Mana	4
+Sparks	Grandmaster Mana	4
+Sparks	Normal Recovery	100
 Sparks	Expert Recovery	100
-Sparks	Master Recovery	90
-Sparks	Grandmaster Recovery	80
+Sparks	Master Recovery	100
+Sparks	Grandmaster Recovery	100
 Sparks	DamageBase	0
 Sparks	DamageDiceMin	1
-Sparks	DamageDiceSides	4
+Sparks	DamageDiceSides	1
 Lightning Bolt	Normal Mana	10
 Lightning Bolt	Expert Mana	10
 Lightning Bolt	Master Mana	15
@@ -118,9 +118,9 @@ Lightning Bolt	Normal Recovery	100
 Lightning Bolt	Expert Recovery	100
 Lightning Bolt	Master Recovery	100
 Lightning Bolt	Grandmaster Recovery	100
-Lightning Bolt	DamageBase	12
+Lightning Bolt	DamageBase	5
 Lightning Bolt	DamageDiceMin	1
-Lightning Bolt	DamageDiceSides	8
+Lightning Bolt	DamageDiceSides	4
 Implosion	Normal Mana	20
 Implosion	Expert Mana	20
 Implosion	Master Mana	20
@@ -129,9 +129,9 @@ Implosion	Normal Recovery	100
 Implosion	Expert Recovery	100
 Implosion	Master Recovery	100
 Implosion	Grandmaster Recovery	90
-Implosion	DamageBase	20
+Implosion	DamageBase	10
 Implosion	DamageDiceMin	1
-Implosion	DamageDiceSides	12
+Implosion	DamageDiceSides	5
 Starburst	Normal Mana	60
 Starburst	Expert Mana	60
 Starburst	Master Mana	60
@@ -140,20 +140,20 @@ Starburst	Normal Recovery	140
 Starburst	Expert Recovery	140
 Starburst	Master Recovery	140
 Starburst	Grandmaster Recovery	140
-Starburst	DamageBase	7
+Starburst	DamageBase	3
 Starburst	DamageDiceMin	1
 Starburst	DamageDiceSides	1
 Poison Spray	Normal Mana	2
-Poison Spray	Expert Mana	4
-Poison Spray	Master Mana	6
-Poison Spray	Grandmaster Mana	8
-Poison Spray	Normal Recovery	110
-Poison Spray	Expert Recovery	100
-Poison Spray	Master Recovery	90
-Poison Spray	Grandmaster Recovery	70
-Poison Spray	DamageBase	5
+Poison Spray	Expert Mana	2
+Poison Spray	Master Mana	2
+Poison Spray	Grandmaster Mana	2
+Poison Spray	Normal Recovery	80
+Poison Spray	Expert Recovery	80
+Poison Spray	Master Recovery	80
+Poison Spray	Grandmaster Recovery	80
+Poison Spray	DamageBase	1
 Poison Spray	DamageDiceMin	1
-Poison Spray	DamageDiceSides	5
+Poison Spray	DamageDiceSides	1
 Ice Bolt	Normal Mana	4
 Ice Bolt	Expert Mana	4
 Ice Bolt	Master Mana	4
@@ -162,9 +162,9 @@ Ice Bolt	Normal Recovery	110
 Ice Bolt	Expert Recovery	100
 Ice Bolt	Master Recovery	90
 Ice Bolt	Grandmaster Recovery	80
-Ice Bolt	DamageBase	6
+Ice Bolt	DamageBase	3
 Ice Bolt	DamageDiceMin	1
-Ice Bolt	DamageDiceSides	5
+Ice Bolt	DamageDiceSides	2
 Acid Burst	Normal Mana	10
 Acid Burst	Expert Mana	10
 Acid Burst	Master Mana	10
@@ -173,9 +173,9 @@ Acid Burst	Normal Recovery	100
 Acid Burst	Expert Recovery	100
 Acid Burst	Master Recovery	90
 Acid Burst	Grandmaster Recovery	80
-Acid Burst	DamageBase	4
+Acid Burst	DamageBase	3
 Acid Burst	DamageDiceMin	1
-Acid Burst	DamageDiceSides	14
+Acid Burst	DamageDiceSides	7
 Ice Blast	Normal Mana	25
 Ice Blast	Expert Mana	25
 Ice Blast	Master Mana	25
@@ -184,9 +184,9 @@ Ice Blast	Normal Recovery	80
 Ice Blast	Expert Recovery	80
 Ice Blast	Master Recovery	80
 Ice Blast	Grandmaster Recovery	80
-Ice Blast	DamageBase	6
+Ice Blast	DamageBase	5
 Ice Blast	DamageDiceMin	1
-Ice Blast	DamageDiceSides	6
+Ice Blast	DamageDiceSides	4
 Deadly Swarm	Normal Mana	4
 Deadly Swarm	Expert Mana	4
 Deadly Swarm	Master Mana	4
@@ -195,9 +195,9 @@ Deadly Swarm	Normal Recovery	110
 Deadly Swarm	Expert Recovery	100
 Deadly Swarm	Master Recovery	90
 Deadly Swarm	Grandmaster Recovery	80
-Deadly Swarm	DamageBase	8
+Deadly Swarm	DamageBase	4
 Deadly Swarm	DamageDiceMin	1
-Deadly Swarm	DamageDiceSides	5
+Deadly Swarm	DamageDiceSides	1
 Blades	Normal Mana	8
 Blades	Expert Mana	8
 Blades	Master Mana	8
@@ -206,20 +206,20 @@ Blades	Normal Recovery	100
 Blades	Expert Recovery	100
 Blades	Master Recovery	90
 Blades	Grandmaster Recovery	80
-Blades	DamageBase	7
+Blades	DamageBase	0
 Blades	DamageDiceMin	1
-Blades	DamageDiceSides	7
+Blades	DamageDiceSides	8
 Rock Blast	Normal Mana	15
 Rock Blast	Expert Mana	15
 Rock Blast	Master Mana	15
 Rock Blast	Grandmaster Mana	15
-Rock Blast	Normal Recovery	90
-Rock Blast	Expert Recovery	90
+Rock Blast	Normal Recovery	110
+Rock Blast	Expert Recovery	100
 Rock Blast	Master Recovery	90
 Rock Blast	Grandmaster Recovery	80
-Rock Blast	DamageBase	8
+Rock Blast	DamageBase	3
 Rock Blast	DamageDiceMin	1
-Rock Blast	DamageDiceSides	8
+Rock Blast	DamageDiceSides	2
 Death Blossom	Normal Mana	50
 Death Blossom	Expert Mana	50
 Death Blossom	Master Mana	50
@@ -228,9 +228,9 @@ Death Blossom	Normal Recovery	180
 Death Blossom	Expert Recovery	180
 Death Blossom	Master Recovery	180
 Death Blossom	Grandmaster Recovery	160
-Death Blossom	DamageBase	4
+Death Blossom	DamageBase	2
 Death Blossom	DamageDiceMin	1
-Death Blossom	DamageDiceSides	2
+Death Blossom	DamageDiceSides	1
 Mass Distortion	Normal Mana	30
 Mass Distortion	Expert Mana	30
 Mass Distortion	Master Mana	30
@@ -247,9 +247,9 @@ Spirit Lash	Normal Recovery	100
 Spirit Lash	Expert Recovery	100
 Spirit Lash	Master Recovery	100
 Spirit Lash	Grandmaster Recovery	100
-Spirit Lash	DamageBase	20
-Spirit Lash	DamageDiceMin	2
-Spirit Lash	DamageDiceSides	16
+Spirit Lash	DamageBase	4
+Spirit Lash	DamageDiceMin	1
+Spirit Lash	DamageDiceSides	1
 Mind Blast	Normal Mana	4
 Mind Blast	Expert Mana	4
 Mind Blast	Master Mana	4
@@ -258,9 +258,9 @@ Mind Blast	Normal Recovery	120
 Mind Blast	Expert Recovery	110
 Mind Blast	Master Recovery	100
 Mind Blast	Grandmaster Recovery	90
-Mind Blast	DamageBase	12
+Mind Blast	DamageBase	3
 Mind Blast	DamageDiceMin	1
-Mind Blast	DamageDiceSides	6
+Mind Blast	DamageDiceSides	2
 Psychic Shock	Normal Mana	25
 Psychic Shock	Expert Mana	25
 Psychic Shock	Master Mana	25
@@ -269,9 +269,9 @@ Psychic Shock	Normal Recovery	110
 Psychic Shock	Expert Recovery	110
 Psychic Shock	Master Recovery	110
 Psychic Shock	Grandmaster Recovery	100
-Psychic Shock	DamageBase	25
+Psychic Shock	DamageBase	5
 Psychic Shock	DamageDiceMin	1
-Psychic Shock	DamageDiceSides	25
+Psychic Shock	DamageDiceSides	13
 Harm	Normal Mana	4
 Harm	Expert Mana	4
 Harm	Master Mana	4
@@ -280,9 +280,9 @@ Harm	Normal Recovery	110
 Harm	Expert Recovery	100
 Harm	Master Recovery	90
 Harm	Grandmaster Recovery	80
-Harm	DamageBase	4
+Harm	DamageBase	5
 Harm	DamageDiceMin	1
-Harm	DamageDiceSides	4
+Harm	DamageDiceSides	1
 Flying Fist	Normal Mana	25
 Flying Fist	Expert Mana	25
 Flying Fist	Master Mana	25
@@ -291,9 +291,9 @@ Flying Fist	Normal Recovery	110
 Flying Fist	Expert Recovery	110
 Flying Fist	Master Recovery	110
 Flying Fist	Grandmaster Recovery	100
-Flying Fist	DamageBase	20
+Flying Fist	DamageBase	14
 Flying Fist	DamageDiceMin	1
-Flying Fist	DamageDiceSides	10
+Flying Fist	DamageDiceSides	4
 Light Bolt	Normal Mana	5
 Light Bolt	Expert Mana	5
 Light Bolt	Master Mana	5
@@ -302,31 +302,31 @@ Light Bolt	Normal Recovery	110
 Light Bolt	Expert Recovery	100
 Light Bolt	Master Recovery	90
 Light Bolt	Grandmaster Recovery	80
-Light Bolt	DamageBase	12
+Light Bolt	DamageBase	5
 Light Bolt	DamageDiceMin	1
-Light Bolt	DamageDiceSides	2
-Destroy Undead	Normal Mana	50
-Destroy Undead	Expert Mana	50
-Destroy Undead	Master Mana	50
-Destroy Undead	Grandmaster Mana	50
+Light Bolt	DamageDiceSides	1
+Destroy Undead	Normal Mana	10
+Destroy Undead	Expert Mana	10
+Destroy Undead	Master Mana	10
+Destroy Undead	Grandmaster Mana	10
 Destroy Undead	Normal Recovery	120
 Destroy Undead	Expert Recovery	110
 Destroy Undead	Master Recovery	100
 Destroy Undead	Grandmaster Recovery	90
-Destroy Undead	DamageBase	45
+Destroy Undead	DamageBase	13
 Destroy Undead	DamageDiceMin	1
-Destroy Undead	DamageDiceSides	45
+Destroy Undead	DamageDiceSides	12
 Prismatic Light	Normal Mana	70
 Prismatic Light	Expert Mana	70
 Prismatic Light	Master Mana	70
 Prismatic Light	Grandmaster Mana	70
 Prismatic Light	Normal Recovery	135
 Prismatic Light	Expert Recovery	135
-Prismatic Light	Master Recovery	120
-Prismatic Light	Grandmaster Recovery	100
-Prismatic Light	DamageBase	12
+Prismatic Light	Master Recovery	125
+Prismatic Light	Grandmaster Recovery	110
+Prismatic Light	DamageBase	6
 Prismatic Light	DamageDiceMin	1
-Prismatic Light	DamageDiceSides	7
+Prismatic Light	DamageDiceSides	3
 Sunray	Normal Mana	50
 Sunray	Expert Mana	50
 Sunray	Master Mana	50
@@ -335,9 +335,9 @@ Sunray	Normal Recovery	150
 Sunray	Expert Recovery	150
 Sunray	Master Recovery	150
 Sunray	Grandmaster Recovery	135
-Sunray	DamageBase	40
+Sunray	DamageBase	14
 Sunray	DamageDiceMin	1
-Sunray	DamageDiceSides	40
+Sunray	DamageDiceSides	13
 Toxic Cloud	Normal Mana	15
 Toxic Cloud	Expert Mana	15
 Toxic Cloud	Master Mana	15
@@ -346,20 +346,20 @@ Toxic Cloud	Normal Recovery	120
 Toxic Cloud	Expert Recovery	110
 Toxic Cloud	Master Recovery	100
 Toxic Cloud	Grandmaster Recovery	90
-Toxic Cloud	DamageBase	15
+Toxic Cloud	DamageBase	8
 Toxic Cloud	DamageDiceMin	1
-Toxic Cloud	DamageDiceSides	9
+Toxic Cloud	DamageDiceSides	4
 Shrapmetal	Normal Mana	30
 Shrapmetal	Expert Mana	30
 Shrapmetal	Master Mana	30
 Shrapmetal	Grandmaster Mana	30
 Shrapmetal	Normal Recovery	90
 Shrapmetal	Expert Recovery	90
-Shrapmetal	Master Recovery	80
-Shrapmetal	Grandmaster Recovery	70
+Shrapmetal	Master Recovery	90
+Shrapmetal	Grandmaster Recovery	90
 Shrapmetal	DamageBase	0
 Shrapmetal	DamageDiceMin	1
-Shrapmetal	DamageDiceSides	7
+Shrapmetal	DamageDiceSides	5
 Dragon Breath	Normal Mana	50
 Dragon Breath	Expert Mana	50
 Dragon Breath	Master Mana	50
@@ -367,10 +367,10 @@ Dragon Breath	Grandmaster Mana	50
 Dragon Breath	Normal Recovery	120
 Dragon Breath	Expert Recovery	120
 Dragon Breath	Master Recovery	120
-Dragon Breath	Grandmaster Recovery	100
+Dragon Breath	Grandmaster Recovery	120
 Dragon Breath	DamageBase	0
 Dragon Breath	DamageDiceMin	1
-Dragon Breath	DamageDiceSides	28
+Dragon Breath	DamageDiceSides	10
 Armageddon	Normal Mana	55
 Armageddon	Expert Mana	55
 Armageddon	Master Mana	55
@@ -379,7 +379,7 @@ Armageddon	Normal Recovery	250
 Armageddon	Expert Recovery	250
 Armageddon	Master Recovery	250
 Armageddon	Grandmaster Recovery	250
-Armageddon	DamageBase	30
+Armageddon	DamageBase	1
 Armageddon	DamageDiceMin	1
 Armageddon	DamageDiceSides	1
 Souldrinker	Normal Mana	60
@@ -390,9 +390,9 @@ Souldrinker	Normal Recovery	300
 Souldrinker	Expert Recovery	300
 Souldrinker	Master Recovery	300
 Souldrinker	Grandmaster Recovery	300
-Souldrinker	DamageBase	25
+Souldrinker	DamageBase	6
 Souldrinker	DamageDiceMin	1
-Souldrinker	DamageDiceSides	5
+Souldrinker	DamageDiceSides	2
 Darkfire Bolt	Normal Mana	20
 Darkfire Bolt	Expert Mana	20
 Darkfire Bolt	Master Mana	20
@@ -401,20 +401,20 @@ Darkfire Bolt	Normal Recovery	120
 Darkfire Bolt	Expert Recovery	120
 Darkfire Bolt	Master Recovery	120
 Darkfire Bolt	Grandmaster Recovery	120
-Darkfire Bolt	DamageBase	46
+Darkfire Bolt	DamageBase	24
 Darkfire Bolt	DamageDiceMin	1
-Darkfire Bolt	DamageDiceSides	28
+Darkfire Bolt	DamageDiceSides	7
 Lifedrain	Normal Mana	5
 Lifedrain	Expert Mana	5
-Lifedrain	Master Mana	10
-Lifedrain	Grandmaster Mana	15
-Lifedrain	Normal Recovery	100
+Lifedrain	Master Mana	5
+Lifedrain	Grandmaster Mana	5
+Lifedrain	Normal Recovery	110
 Lifedrain	Expert Recovery	100
-Lifedrain	Master Recovery	100
-Lifedrain	Grandmaster Recovery	100
+Lifedrain	Master Recovery	90
+Lifedrain	Grandmaster Recovery	80
 Lifedrain	DamageBase	0
 Lifedrain	DamageDiceMin	1
-Lifedrain	DamageDiceSides	15
+Lifedrain	DamageDiceSides	13
 Flame Blast	Normal Mana	25
 Flame Blast	Expert Mana	40
 Flame Blast	Master Mana	50
@@ -423,6 +423,6 @@ Flame Blast	Normal Recovery	100
 Flame Blast	Expert Recovery	100
 Flame Blast	Master Recovery	90
 Flame Blast	Grandmaster Recovery	90
-Flame Blast	DamageBase	0
+Flame Blast	DamageBase	12
 Flame Blast	DamageDiceMin	1
-Flame Blast	DamageDiceSides	25
+Flame Blast	DamageDiceSides	11

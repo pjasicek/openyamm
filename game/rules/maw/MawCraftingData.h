@@ -56,10 +56,12 @@ class MawCraftingData
 public:
     bool loadFromYaml(const std::string &text, std::string &errorMessage);
 
-    // The gem tier (1-20) of an item, or 0.
+    // The gem tier (1-40) of an item, or 0.
     int gemTier(uint32_t itemId) const;
     uint32_t gemItemId(int tier) const;
     int gemTiers() const;
+    static double gemLevel(double level);
+    uint32_t droppedGem(double level, int tier) const;
     int gemDropMaxTier() const;
     int gemCombineCount() const;
     int gemShopPrice(int tier) const;
@@ -82,6 +84,7 @@ public:
     int mapCompletionGems() const;
 
 private:
+    uint32_t m_firstCelestialGem = 0;
     uint32_t m_firstGemItemId = 0;
     int m_gemTiers = 0;
     int m_gemDropMaxTier = 0;

@@ -10,6 +10,16 @@ uint64_t ExperienceRules::experienceForNextLevel(uint32_t level) const
     return 1000ull * level * (level + 1) / 2;
 }
 
+bool ExperienceRules::oneHeroChallenge(const Character &) const
+{
+    return false;
+}
+
+uint32_t ExperienceRules::trainingPoints(const Character &member) const
+{
+    return (5 + member.level / 10) * (oneHeroChallenge(member) ? 2 : 1);
+}
+
 uint32_t ExperienceRules::grantKillExperience(Party &party, const MonsterKillReward &kill) const
 {
     if ((kill.byPartyAlly && !kill.byPet) || kill.mindControlled)

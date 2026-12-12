@@ -1,0 +1,20 @@
+13020	maw_craft_gem01	Celestial Lunar Shard	1000	Gem	Misc	0	0	0	0	Crafting Item	142	0	0	0	0	A crafting gem of tier 21. Use it at the Workbench to raise a base enchantment.				NoShop
+13021	maw_craft_gem02	Celestial Fire Topaz	2000	Gem	Misc	0	0	0	0	Crafting Item	143	0	0	0	0	A crafting gem of tier 22. Use it at the Workbench to raise a base enchantment.				NoShop
+13022	maw_craft_gem03	Celestial Amethyst Chunk	3000	Gem	Misc	0	0	0	0	Crafting Item	144	0	0	0	0	A crafting gem of tier 23. Use it at the Workbench to raise a base enchantment.				NoShop
+13023	maw_craft_gem04	Celestial Amber Droplet	4000	Gem	Misc	0	0	0	0	Crafting Item	145	0	0	0	0	A crafting gem of tier 24. Use it at the Workbench to raise a base enchantment.				NoShop
+13024	maw_craft_gem05	Celestial Royal Amethyst	5000	Gem	Misc	0	0	0	0	Crafting Item	146	0	0	0	0	A crafting gem of tier 25. Use it at the Workbench to raise a base enchantment.				NoShop
+13025	maw_craft_gem06	Celestial Gemcutter's Ruby	6000	Gem	Misc	0	0	0	0	Crafting Item	147	0	0	0	0	A crafting gem of tier 26. Use it at the Workbench to raise a base enchantment.				NoShop
+13026	maw_craft_gem07	Celestial Solarstone	7000	Gem	Misc	0	0	0	0	Crafting Item	148	0	0	0	0	A crafting gem of tier 27. Use it at the Workbench to raise a base enchantment.				NoShop
+13027	maw_craft_gem08	Celestial Erudite Crystal	8000	Gem	Misc	0	0	0	0	Crafting Item	149	0	0	0	0	A crafting gem of tier 28. Use it at the Workbench to raise a base enchantment.				NoShop
+13028	maw_craft_gem09	Celestial Erathian Sapphire	9000	Gem	Misc	0	0	0	0	Crafting Item	150	0	0	0	0	A crafting gem of tier 29. Use it at the Workbench to raise a base enchantment.				NoShop
+13029	maw_craft_gem10	Celestial Queen's Diamond	10000	Gem	Misc	0	0	0	0	Crafting Item	151	0	0	0	0	A crafting gem of tier 30. Use it at the Workbench to raise a base enchantment.				NoShop
+13030	maw_craft_gem11	Celestial Ascended Lunar Shard	11000	Gem	Misc	0	0	0	0	Crafting Item	142	0	0	0	0	A crafting gem of tier 31. Use it at the Workbench to raise a base enchantment.				NoShop
+13031	maw_craft_gem12	Celestial Ascended Fire Topaz	12000	Gem	Misc	0	0	0	0	Crafting Item	143	0	0	0	0	A crafting gem of tier 32. Use it at the Workbench to raise a base enchantment.				NoShop
+13032	maw_craft_gem13	Celestial Ascended Amethyst Chunk	13000	Gem	Misc	0	0	0	0	Crafting Item	144	0	0	0	0	A crafting gem of tier 33. Use it at the Workbench to raise a base enchantment.				NoShop
+13033	maw_craft_gem14	Celestial Ascended Amber Droplet	14000	Gem	Misc	0	0	0	0	Crafting Item	145	0	0	0	0	A crafting gem of tier 34. Use it at the Workbench to raise a base enchantment.				NoShop
+13034	maw_craft_gem15	Celestial Ascended Royal Amethyst	15000	Gem	Misc	0	0	0	0	Crafting Item	146	0	0	0	0	A crafting gem of tier 35. Use it at the Workbench to raise a base enchantment.				NoShop
+13035	maw_craft_gem16	Celestial Ascended Gemcutter's Ruby	16000	Gem	Misc	0	0	0	0	Crafting Item	147	0	0	0	0	A crafting gem of tier 36. Use it at the Workbench to raise a base enchantment.				NoShop
+13036	maw_craft_gem17	Celestial Ascended Solarstone	17000	Gem	Misc	0	0	0	0	Crafting Item	148	0	0	0	0	A crafting gem of tier 37. Use it at the Workbench to raise a base enchantment.				NoShop
+13037	maw_craft_gem18	Celestial Ascended Erudite Crystal	18000	Gem	Misc	0	0	0	0	Crafting Item	149	0	0	0	0	A crafting gem of tier 38. Use it at the Workbench to raise a base enchantment.				NoShop
+13038	maw_craft_gem19	Celestial Ascended Erathian Sapphire	19000	Gem	Misc	0	0	0	0	Crafting Item	150	0	0	0	0	A crafting gem of tier 39. Use it at the Workbench to raise a base enchantment.				NoShop
+13039	maw_craft_gem20	Celestial Ascended Queen's Diamond	20000	Gem	Misc	0	0	0	0	Crafting Item	151	0	0	0	0	A crafting gem of tier 40. Use it at the Workbench to raise a base enchantment.				NoShop

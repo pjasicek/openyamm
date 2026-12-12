@@ -16,6 +16,7 @@ public:
     explicit MawExperienceRules(MawRules &rules);
 
     uint64_t experienceForNextLevel(uint32_t level) const override;
+    bool oneHeroChallenge(const Character &member) const override;
     uint32_t grantKillExperience(Party &party, const MonsterKillReward &kill) const override;
     // Map completion (zzMaw-Monsters.lua checkMapCompletition): the first time 0.99^floor(n / 100) of a map's n
     // monsters are slain, experience, gold, a bank deposit sized by the map's level band, a Crafting Cube and gems;

@@ -157,11 +157,11 @@ void rollCraftingDrops(MawRules &rules, const CorpseLootContext &context, int le
     if (gemsAndSpecials && unitDraw(stream) < gemChance)
     {
         // Box-Muller: a normal draw around max(level^0.6 / 4 + 1, level / 40), deviation 2.
-        const double mean = std::max(std::pow(level, 0.6) / 4 + 1, level / 40.0);
+        const double gemLevel = data.gemLevel(level);
+        const double mean = std::max(std::pow(gemLevel, 0.6) / 4 + 1, gemLevel / 40);
         const double radius = std::sqrt(-2 * std::log(std::max(unitDraw(stream), 1e-12)));
         const double normal = mean + 2 * radius * std::cos(2 * 3.14159265358979323846 * unitDraw(stream));
-        const int tier = std::clamp(int(std::floor(normal)), 1, data.gemDropMaxTier());
-        result.extraItems.push_back({data.gemItemId(tier)});
+        result.extraItems.push_back({data.droppedGem(level, int(std::floor(normal)))});
     }
 
     // The specials in id order, each with its own counter: base^(1.38 - base x counter / 2) x bonus.
@@ -2705,6 +2705,43 @@ std::optional<std::string> MawMonsterRules::lloydsBeaconRefusal() const
 std::optional<RulesTopicReply> MawMonsterRules::rulesTopic(
     const std::string &topic, Party &party, const IGameplayWorldRuntime *pWorld) const
 {
+    if (topic == "equality" || topic == "equality_confirmed")
+    {
+        RulesTopicReply reply;
+        const size_t count = party.members().size();
+        if (count == 0)
+        {
+            return std::nullopt;
+        }
+        // Divide before summing so a party of high-experience characters cannot overflow.
+        uint64_t each = 0;
+        uint64_t remainder = 0;
+        for (const Character &member : party.members())
+        {
+            if (member.level < 50)
+            {
+                reply.text = Engine::tr("Come back when everyone in your party has reached level 50.");
+                return reply;
+            }
+            each += member.experience / count;
+            remainder += member.experience % count;
+        }
+        each += remainder / count;
+        if (topic == "equality")
+        {
+            reply.text = Engine::tr("I can divide your experience equally. Each of you would have {amount} experience. "
+                                    "Type yes to accept.", {{"amount", std::to_string(each)}});
+            reply.confirmTopic = "equality_confirmed";
+            return reply;
+        }
+        for (size_t index = 0; index < count; ++index)
+        {
+            party.member(index)->experience = each;
+        }
+        reply.text = Engine::tr("Your experience is now shared equally.");
+        return reply;
+    }
+
     if (topic == "dimensional_maps_repeat" || topic == "dimensional_maps_repeat_confirmed")
     {
         return repeatQuestMap(m_rules, party, pWorld, topic == "dimensional_maps_repeat_confirmed");

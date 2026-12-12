@@ -5368,7 +5368,7 @@ bool Party::trainLeader(uint32_t maxLevel, uint32_t &newLevel, uint32_t &skillPo
     }
 
     leader.level += 1;
-    skillPointsEarned = 5 + leader.level / 10;
+    skillPointsEarned = rules().experience.trainingPoints(leader);
     leader.skillPoints += skillPointsEarned;
     GameMechanics::refreshCharacterBaseResources(leader, true, m_pClassMultiplierTable);
     newLevel = leader.level;
@@ -5398,7 +5398,7 @@ bool Party::trainActiveMember(uint32_t maxLevel, uint32_t &newLevel, uint32_t &s
     }
 
     pMember->level += 1;
-    skillPointsEarned = 5 + pMember->level / 10;
+    skillPointsEarned = rules().experience.trainingPoints(*pMember);
 
     if (m_statistics.pStatistics != nullptr)
     {
@@ -5590,9 +5590,14 @@ int Party::withdrawAllBankGold()
     return withdrawBankGold(m_bankGold);
 }
 
+bool Party::recruitmentLocked() const
+{
+    return m_soloRun || (m_members.size() == 1 && rules().experience.oneHeroChallenge(m_members.front()));
+}
+
 bool Party::isFull() const
 {
-    return m_members.size() >= (m_soloRun ? 1 : MaxMembers);
+    return m_members.size() >= MaxMembers || (!m_members.empty() && recruitmentLocked());
 }
 
 bool Party::recruitRosterMember(const RosterEntry &rosterEntry)
@@ -10902,6 +10907,11 @@ void makeSoloRunParty(Party &party)
 
     if (Character *pMember = party.member(0))
     {
+        if (pMember->rulesetState.oneHeroChallenge)
+        {
+            pMember->rulesetState.oneHeroChallenge = false;
+            party.refreshMemberResources(0);
+        }
         prefillSoloActionBar(*pMember);
     }
 

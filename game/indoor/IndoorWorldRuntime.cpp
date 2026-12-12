@@ -14590,6 +14590,13 @@ void IndoorWorldRuntime::burnWithImmolation(PlayerId player, const Party &party,
             continue;
         }
 
+        if (party.rules().spells.immolationRequiresSight()
+            && !hasLineOfSight(partyX, partyY, partyZ + PartyTargetHeightOffset, aiState.preciseX, aiState.preciseY,
+                aiState.preciseZ + std::max(24.0f, actor.height * 0.5f)))
+        {
+            continue;
+        }
+
         ++affectedActors;
         spawnImmediateSpellImpactVisual(actorIndex, spellId);
 

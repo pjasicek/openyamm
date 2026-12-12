@@ -69,8 +69,8 @@ TEST_CASE("MAW hit chances match the Champion example at MAW and Hell")
 
     CHECK(mawChanceToBeHit(89, 50, maw) == doctest::Approx(0.7901).epsilon(2e-4));
     CHECK(mawChanceToBeHit(89, 50, hell) == doctest::Approx(0.7944).epsilon(2e-4));
-    CHECK(mawChanceToBeHit(279, 150, maw) == doctest::Approx(0.6785).epsilon(2e-4));
-    CHECK(mawChanceToBeHit(279, 150, hell) == doctest::Approx(0.6880).epsilon(2e-4));
+    CHECK(mawChanceToBeHit(279, 150, maw) == doctest::Approx(0.67724).epsilon(2e-4));
+    CHECK(mawChanceToBeHit(279, 150, hell) == doctest::Approx(0.68668).epsilon(2e-4));
 }
 
 TEST_CASE("MAW weapon recovery and attack delay match the Champion example")
@@ -173,12 +173,12 @@ TEST_CASE("MAW monster hits on the Champion match the worked examples")
     // 1758, 969, 211, 121, 2166, 1203).
     CHECK(monsterHit(MawDifficulty, 50, 1, CombatDamageType::Physical, 63, 34) == 163);
     CHECK(monsterHit(MawDifficulty, 50, fireball, CombatDamageType::Fire, 63, 34) == 92);
-    CHECK(monsterHit(MawDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 1588);
-    CHECK(monsterHit(MawDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 866);
+    CHECK(monsterHit(MawDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 1580);
+    CHECK(monsterHit(MawDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 860);
     CHECK(monsterHit(HellDifficulty, 50, 1, CombatDamageType::Physical, 63, 34) == 236);
     CHECK(monsterHit(HellDifficulty, 50, fireball, CombatDamageType::Fire, 63, 34) == 134);
-    CHECK(monsterHit(HellDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 2333);
-    CHECK(monsterHit(HellDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 1280);
+    CHECK(monsterHit(HellDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 2320);
+    CHECK(monsterHit(HellDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 1271);
 }
 
 TEST_CASE("MAW mitigation keeps a hundredth of the hit and honours immunities")

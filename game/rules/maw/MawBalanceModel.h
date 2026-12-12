@@ -86,6 +86,13 @@ public:
     double attack(double level);
     double power(double level);
     double spellPower(double level);
+    double spellHit(double level);
+    double levelAtSkill(double rank) const;
+    double damageBaseCost(double cost, double ascension) const;
+    double damageManaScale(double ascension, int mastery);
+    // Flat damage and mean die of a unit-coefficient spell, before Empower and delay.
+    std::pair<double, double> spellParts(double cost, double ascension);
+    static constexpr double SpellEnchantShare = 0.3 / (1 + 3 * 0.25);
 
     // A B-tier, non-boss monster of a family whose B row resolves to this level.
     double monsterHealth(double level);
@@ -105,7 +112,7 @@ public:
     double gradualSkillValue(const std::array<double, 4> &perMastery, double skill, int mastery) const;
     // getWeaponLevelDamage (Estimates.lua:150-163): the average damage a weapon of this level adds, with the expected
     // Armsmaster, weapon skill and might of its level; what damage enchantments and Fire Aura scale with. A Celestial
-    // weapon's item power is not held at MAW's cap of 100 (DEVIATIONS 221).
+    // weapon's item power is not held at MAW's cap of 200 (DEVIATIONS 221).
     double weaponLevelDamage(double itemLevel, bool twoHanded, double weaponFlat, bool celestial = false);
 
     // The levels the model keeps computed numbers for (whole levels only).
@@ -118,7 +125,11 @@ private:
     double buffFlat(int spellId, double skill, int mastery, double level, double levelDivisor = 4) const;
     double buffMult(int spellId, double skill, int mastery) const;
     double lootTier(double level) const;
-    double enchantStrengthCurve(double tier) const;
+    double effectiveMana(double level);
+    double levelAtMana(double mana);
+    double m_referenceLevel = 0;
+    std::unordered_map<double, double> m_spellSkillCache;
+    std::unordered_map<double, double> m_spellHitCache;
     double expectedEnchantFraction(double lootTier, double drops, int difficulty) const;
     double wornArmor(double level);
     double statEnchantPower(double level, bool caster);

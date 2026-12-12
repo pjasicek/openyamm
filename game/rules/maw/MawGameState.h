@@ -128,6 +128,7 @@ struct MawGameState
     // dimension runs cleared and the town bounties claimed in this game.
     std::unordered_map<std::string, MawMapVisit> mapVisits;
     int32_t dimensionRunsCleared = 0;
+    int32_t highestDimensionLevel = 0;
     int32_t bountiesClaimed = 0;
     // The barrels and cauldrons that raised a stat, by lowercase map file name: decor var index to the state they were
     // left in (empty). They stay so through refills and resets (vars.usedBarrels, zzMaw-Maps.lua:240-283).

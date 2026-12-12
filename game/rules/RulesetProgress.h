@@ -72,6 +72,7 @@ struct RulesetProgressSummary
     std::vector<RulesetProgressContinent> continents;
     std::string dimensionQuest;
     int dimensionRunsCleared = 0;
+    int highestDimensionLevel = 0;
     std::string currentRun;
     int bountiesClaimed = 0;
     int bountyGold = 0;

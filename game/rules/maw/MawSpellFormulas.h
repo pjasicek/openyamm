@@ -37,7 +37,8 @@ int mawSpellManaCost(
     int baseCost,
     double ascensionSkill,
     SkillMastery ascensionMastery,
-    double personalityFactor);
+    double personalityFactor,
+    bool shamanDiscount = false);
 
 // A crowd-control spell's cast time: round(table x 1.015^(Ascension - school skill)) (§1.3), never above the table's
 // here (DEVIATIONS 216).

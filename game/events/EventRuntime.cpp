@@ -7335,7 +7335,8 @@ int luaDamagePlayer(lua_State *pLuaState)
 
     for (size_t memberIndex : targets)
     {
-        const int memberDamage = pParty->rules().combat.environmentDamage(*pParty, memberIndex, damage, type, indoor);
+        const int memberDamage = pParty->rules().combat.environmentDamage(
+            *pParty, memberIndex, damage, type, indoor, selector.kind == PartySelectorKind::All);
         pParty->applyDamageToMember(memberIndex, memberDamage, status, allowUnconscious);
     }
 

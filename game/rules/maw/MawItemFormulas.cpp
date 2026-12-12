@@ -12,11 +12,8 @@ namespace
 {
 constexpr int TierLevels = 15;
 constexpr int StrengthDivisor = 20;
-constexpr int PowerCap = 100;
+constexpr int PowerCap = 200;
 constexpr int PowerHardCap = 255;
-// The normal enchant curve's top (100 at tier 37), past which a Celestial item's keeps rising at half the slope.
-constexpr double CurveTopTier = 37;
-constexpr double CelestialRisePerTier = 1.5;
 constexpr double BossRollDivisor = 4;
 constexpr double BossRarityMultiplier = 2;
 constexpr double PityExponent = 1.38;
@@ -84,13 +81,7 @@ double mawEnchantStrengthCurve(double lootTier, bool austerity)
         return tier <= 30 ? tier + 2 : 32 + (tier - 30) * 2;
     }
 
-    return tier <= 12 ? 1 + 2 * tier : 25 + std::min((tier - 12) * 3, 75.0);
-}
-
-double mawCelestialEnchantStrengthCurve(double lootTier, bool austerity)
-{
-    const double curve = mawEnchantStrengthCurve(lootTier, austerity);
-    return austerity || lootTier <= CurveTopTier ? curve : curve + CelestialRisePerTier * (lootTier - CurveTopTier);
+    return tier <= 12 ? 1 + 2 * tier : 25 + 175 * std::min((tier - 12) / (1000.0 / 15 + 6 - 12), 1.0);
 }
 
 MawStrengthRange mawEnchantStrengthRange(MawRarity rarity)

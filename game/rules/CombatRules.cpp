@@ -292,7 +292,7 @@ std::optional<SkillMastery> CombatRules::spellChainMastery(int, SkillMastery) co
     return std::nullopt;
 }
 
-int CombatRules::environmentDamage(const Party &, size_t, int damage, CombatDamageType, bool) const
+int CombatRules::environmentDamage(const Party &, size_t, int damage, CombatDamageType, bool, bool) const
 {
     return damage;
 }

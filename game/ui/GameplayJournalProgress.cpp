@@ -967,7 +967,10 @@ void renderJournalProgress(
         x += paint.text(TextFont, TextHeight, Ivory, value, x, FooterTop) + 14;
     };
     record(Engine::tr("Dimension quest"), summary.dimensionQuest);
-    record(Engine::tr("Dimension runs"), Engine::tr("{count} cleared", {{"count", summary.dimensionRunsCleared}}));
+    record(Engine::tr("Dimension runs"), summary.highestDimensionLevel > 0
+            ? Engine::tr("{count} cleared, best {level}",
+                  {{"count", summary.dimensionRunsCleared}, {"level", summary.highestDimensionLevel}})
+            : Engine::tr("{count} cleared", {{"count", summary.dimensionRunsCleared}}));
     record(Engine::tr("Current run"), summary.currentRun);
     record(Engine::tr("Bounties"), Engine::tr("{count} claimed, {gold} gold",
         {{"count", summary.bountiesClaimed}, {"gold", summary.bountyGold}}));

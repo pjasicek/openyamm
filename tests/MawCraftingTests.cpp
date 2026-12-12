@@ -380,7 +380,13 @@ TEST_CASE("MAW gem caps match CRAFTING.md §3.3 for every tier and slot")
 {
     const std::unique_ptr<MawRules> pRules = mawRules();
     const MawCraftingRules &crafting = static_cast<const MawCraftingRules &>(pRules->gameRules().crafting);
-    CHECK_EQ(crafting.primordialMaxStrength(), 125);
+    CHECK_EQ(crafting.primordialMaxStrength(), 250);
+    CHECK_EQ(crafting.combinedGem(1060), 13020u);
+    CHECK_EQ(crafting.gemTier(13039), 40);
+    CHECK_EQ(crafting.combinedGem(13039), 0u);
+    CHECK_EQ(pRules->craftingData().droppedGem(499, 20), 1056u);
+    CHECK_EQ(pRules->craftingData().droppedGem(500, 1), 13020u);
+    CHECK_EQ(pRules->craftingData().droppedGem(1000, 20), 13035u);
 
     const std::array<std::array<int, 20>, 5> stat = {{
         {6, 13, 19, 25, 31, 38, 44, 50, 56, 63, 69, 75, 81, 88, 94, 100, 106, 113, 119, 125},
@@ -417,13 +423,13 @@ TEST_CASE("MAW gem caps match CRAFTING.md §3.3 for every tier and slot")
     RulesetOptions insanity;
     insanity.challengeMode = RulesetChallengeMode::RoadToInsanity;
     CHECK_EQ(static_cast<const MawCraftingRules &>(mawRules(nightmare)->gameRules().crafting).primordialMaxStrength(),
-        131);
+        263);
     const std::unique_ptr<MawRules> pDoom = mawRules(doom);
     const MawCraftingRules &doomCrafting = static_cast<const MawCraftingRules &>(pDoom->gameRules().crafting);
-    CHECK_EQ(doomCrafting.primordialMaxStrength(), 138);
+    CHECK_EQ(doomCrafting.primordialMaxStrength(), 275);
     CHECK_EQ(doomCrafting.gemCap(20, 2, false), 276);
     CHECK_EQ(static_cast<const MawCraftingRules &>(mawRules(insanity)->gameRules().crafting).primordialMaxStrength(),
-        150);
+        300);
 }
 
 TEST_CASE("a MAW gem raises the base enchantment furthest below its own cap")
@@ -498,14 +504,14 @@ TEST_CASE("MAW crafting is seeded: the preview is the result, and the next craft
     const ItemDefinition &ring = baseItem(*pRules, "Ring");
     const InventoryItem target = item(ring, 3, 40);
 
-    // Creator's Hourglass: a second enchantment of another kind, 40 to 50 strong (ring cap 75).
+    // Creator's Hourglass: a second enchantment of another kind, scaled down for a skill.
     const CraftResult first = crafting.craft(target, material(1062), context());
     const CraftResult again = crafting.craft(target, material(1062), context());
     REQUIRE(first.possible);
     CHECK(first.target == again.target);
     CHECK_NE(first.target.rulesetFields.secondStandardEnchantId, 3);
-    CHECK_GE(first.target.rulesetFields.secondStandardEnchantPower, 40);
-    CHECK_LE(first.target.rulesetFields.secondStandardEnchantPower, 50);
+    CHECK_GE(first.target.rulesetFields.secondStandardEnchantId, 17);
+    CHECK_EQ(first.target.rulesetFields.secondStandardEnchantPower, 6);
     CHECK(MawRarity(first.target.rulesetFields.lootRarity) == MawRarity::Rare);
 
 }

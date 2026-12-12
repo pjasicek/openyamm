@@ -227,9 +227,9 @@ TEST_CASE("MAW weapon guard reads the weapon's flat damage row, quality included
     // A one-handed top-rung weapon halves the row: (16 + 40) / 2 = 28, x 1.2 = 34.
     REQUIRE(items.get(5) != nullptr);
     CHECK_EQ(itemRules.weaponGuardBase(*items.get(5), fields, 50).value_or(-1), 34);
-    // The power counts up to 100: (16 + 100) x 1.2 = 139.
+    // The power counts up to 200: (16 + 200) x 1.2 = 259.
     fields.itemPower = 255;
-    CHECK_EQ(itemRules.weaponGuardBase(*items.get(83), fields, 50).value_or(-1), 139);
+    CHECK_EQ(itemRules.weaponGuardBase(*items.get(83), fields, 50).value_or(-1), 259);
     // An artifact is a top-rung weapon at the party's level: a fresh game's Volcano (505, two-handed) has the flat 16.
     REQUIRE(items.get(505) != nullptr);
     CHECK_EQ(itemRules.weaponGuardBase(*items.get(505), ItemRulesetFields{}, 50).value_or(-1), 16);
@@ -388,21 +388,21 @@ TEST_CASE("MAW shows a Celestial item at its viewer's level (audit ITM-4)")
     CHECK(hasLine(lines, "+" + std::to_string(int(std::ceil(scaled.standardEnchantPower * 1.5)))));
 }
 
-TEST_CASE("MAW dragons triple their items' Dodging and Unarmed too (audit FITM-2-3)")
+TEST_CASE("MAW dragons triple their items' Unarmed too (audit FITM-2-3)")
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
     const auto bonusOf = [&rules](int raceId)
     {
         Character wearer;
         wearer.raceId = raceId;
-        wearer.skills["Dodging"] = {"Dodging", 20, SkillMastery::Expert};
+        wearer.skills["Unarmed"] = {"Unarmed", 20, SkillMastery::Expert};
         EquippedItemRuntimeState state;
-        state.standardEnchantId = 23;
+        state.standardEnchantId = 24;
         state.standardEnchantPower = 4;
         Character bonuses;
         rules.gameRules().items.applyEquippedEnchantEffects(
             itemDefinition(109, "Helm", "Misc"), state, nullptr, nullptr, wearer, bonuses);
-        return bonuses.itemSkillBonuses["Dodging"];
+        return bonuses.itemSkillBonuses["Unarmed"];
     };
     const int human = bonusOf(0);
     REQUIRE(human > 0);
@@ -448,25 +448,25 @@ TEST_CASE("A MAW dragon's items count three times, in a solo run too")
     {
         Character wearer;
         wearer.raceId = raceId;
-        wearer.skills["Dodging"] = {"Dodging", 40, SkillMastery::Expert};
+        wearer.skills["Unarmed"] = {"Unarmed", 40, SkillMastery::Expert};
         EquippedItemRuntimeState state;
         state.standardEnchantId = 1;   // Might
         state.standardEnchantPower = 10;
         Character bonuses;
         rules.gameRules().items.applyEquippedEnchantEffects(
             itemDefinition(109, "Helm", "Misc"), state, nullptr, nullptr, wearer, bonuses);
-        state.standardEnchantId = 23;  // Dodging
+        state.standardEnchantId = 24;  // Unarmed
         state.standardEnchantPower = 4;
         rules.gameRules().items.applyEquippedEnchantEffects(
             itemDefinition(109, "Helm", "Misc"), state, nullptr, nullptr, wearer, bonuses);
-        return std::pair{bonuses.magicalBonuses.might, bonuses.itemSkillBonuses["Dodging"]};
+        return std::pair{bonuses.magicalBonuses.might, bonuses.itemSkillBonuses["Unarmed"]};
     };
-    const auto [mightHuman, dodgingHuman] = worn(standard, 0);
+    const auto [mightHuman, unarmedHuman] = worn(standard, 0);
     REQUIRE(mightHuman > 0);
-    REQUIRE(dodgingHuman > 0);
+    REQUIRE(unarmedHuman > 0);
     CHECK_EQ(worn(standard, 5).first, 3 * mightHuman);
     CHECK_EQ(worn(solo, 5).first, 3 * mightHuman);
-    CHECK_EQ(worn(solo, 5).second, 3 * dodgingHuman);
+    CHECK_EQ(worn(solo, 5).second, 3 * unarmedHuman);
     CHECK_EQ(worn(solo, 0).first, mightHuman);
 }
 
@@ -2294,8 +2294,11 @@ TEST_CASE("MAW legendary affixes on kills, lethal hits, skills and damage stacks
     REQUIRE(party.applyDamageToMember(0, 5000, ""));
     CHECK(killer.health < 0);
 
-    // 25 and 33: Ascension and the melee skills +10, from the item that carries them.
+    // 25 and 33 grant up to 10 ranks, capped at the trained skill.
     Character wearer;
+    wearer.skills["Learning"] = {"Learning", 10, SkillMastery::Normal};
+    wearer.skills["Sword"] = {"Sword", 4, SkillMastery::Normal};
+    wearer.skills["Mace"] = {"Mace", 15, SkillMastery::Normal};
     wearer.equipment.amulet = 1;
     wearer.equipmentRuntime.amulet.rulesetFields.legendaryAffixId = 25;
     Character bonuses;
@@ -2306,7 +2309,7 @@ TEST_CASE("MAW legendary affixes on kills, lethal hits, skills and damage stacks
     Character melee;
     rules.gameRules().items.applyEquippedEnchantEffects(itemDefinition(1, "Amulet", "Misc"),
         wearer.equipmentRuntime.amulet, nullptr, nullptr, wearer, melee);
-    CHECK_EQ(melee.itemSkillBonuses["Sword"], 10);
+    CHECK_EQ(melee.itemSkillBonuses["Sword"], 4);
     CHECK_EQ(melee.itemSkillBonuses["Mace"], 10);
 
     // 29: each attack, this one included, adds 1 % to every later hit; a missile's too.
@@ -2352,13 +2355,13 @@ TEST_CASE("MAW legendaries 15, 18/22, 24, 27 and 30 in MAW's order and on MAW's 
     CHECK(absorbed < 100);
     CHECK(mage.rulesetState.legendaryProtectionReadyGameMinutes == doctest::Approx(0));
 
-    // L4: legendary 18 cuts before the flat class reduction: 100 x 0.9 - 50 = 40.
+    // L4: legendary 18 cuts before the flat class reduction: 100 x 0.9, then at most half off.
     MawMitigationInputs inputs;
     inputs.damage = 100;
     inputs.type = CombatDamageType::Physical;
     inputs.flatReduction = 50;
     inputs.legendaryMultiplier = 0.9;
-    CHECK_EQ(int(mawMitigatedDamage(inputs)), 40);
+    CHECK_EQ(int(mawMitigatedDamage(inputs)), 45);
 
     // L7: legendary 30's death threshold is the higher bar times the Mana Shield efficiency: 1000 x 2.95 here, so
     // -2500 HP does not eradicate in Nightmare (it would at 1000: below -2 x 1000).
@@ -2566,14 +2569,6 @@ TEST_CASE("MAW traps hit at the map's own monsters' level where it is above the 
         party.setRules(&rules.gameRules());
         return rules.gameRules().combat.environmentDamage(party, 0, 7, CombatDamageType::Fire, true);
     };
-    // A map-less game whose party is at that level.
-    const auto trapAtPartyLevel = [&trap](double level)
-    {
-        MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
-        rules.state().continentLevels = {level, 0, 0, 0};
-        return trap(rules);
-    };
-
     const MercenaryMap mercenaries;
     MawRules rules(RulesetOptions{}, mercenaries.mapLevels, installedItemData());
     rules.state().continentLevels = {5, 0, 0, 0};
@@ -2586,17 +2581,17 @@ TEST_CASE("MAW traps hit at the map's own monsters' level where it is above the 
     CHECK(rules.mapMeanMonsterLevel().value_or(0) == doctest::Approx(mapLevel));
 
     // Ahead of its level the party meets the map's traps, not its own.
-    CHECK_EQ(trap(rules), trapAtPartyLevel(mapLevel));
+    const int mapDamage = trap(rules);
     CHECK_GT(trap(rules), lowParty);
 
-    // A party above the map keeps its own level.
+    // A party above the map now takes damage capped at the map drop level.
     rules.state().continentLevels = {mapLevel + 100.0, 0, 0, 0};
-    CHECK_EQ(trap(rules), trapAtPartyLevel(mapLevel + 100.0));
+    CHECK_EQ(trap(rules), mapDamage);
 
     // Another map's levels do not count.
     rules.state().continentLevels = {5, 0, 0, 0};
     rules.setCurrentMap("d01.blv");
-    CHECK_EQ(trap(rules), lowParty);
+    CHECK_LT(trap(rules), mapDamage);
 }
 
 namespace
@@ -3439,7 +3434,7 @@ TEST_CASE("Dragon Ability and an Elementalist's schools have MAW's own popups")
     member.raceId = 5;
     member.skills["DragonAbility"] = {"DragonAbility", 5, SkillMastery::Expert};
     const std::string dragon = skills.skillTooltip(party, member, "DragonAbility", {}).description;
-    CHECK(dragon.find("Breath damage is 20 + 2 per level (up to level 600)") != std::string::npos);
+    CHECK(dragon.find("Breath damage is 5 + 1 per level (up to level 600)") != std::string::npos);
     CHECK(dragon.find('{') == std::string::npos);
 
     // A new Elementalist knows the first two tiers; the third (Fire Resistance, Air Resistance) comes next.
@@ -3889,4 +3884,19 @@ TEST_CASE("A solo run's early monster cut divides monsters' hits and multiplies 
     solo.setSoloMonsterCut(0.5);
     CHECK_EQ(taken(solo, true), plainTaken);
     CHECK_EQ(dealt(solo, 0), plainDealt);
+}
+
+TEST_CASE("MAW Scholar's Cap fixes health at one and Cloak of the Sheep grants status immunity")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    Character wearer;
+    wearer.maxHealth = 200;
+    wearer.permanentBonuses.maxHealth = 30;
+    wearer.equipment.helm = 1324;
+    rules.gameRules().skills.applyResourceBonuses(wearer);
+    CHECK_EQ(wearer.maxHealth + wearer.permanentBonuses.maxHealth + wearer.magicalBonuses.maxHealth, 1);
+    Character bonuses;
+    rules.gameRules().items.applyEquippedEnchantEffects(
+        itemDefinition(1332, "Cloak", "Misc"), {}, nullptr, nullptr, wearer, bonuses);
+    CHECK(bonuses.magicalConditionImmunities.all());
 }

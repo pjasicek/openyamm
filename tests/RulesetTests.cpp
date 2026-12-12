@@ -1556,6 +1556,7 @@ TEST_CASE("saves keep each character's ruleset state: toggles, elemental progres
     member.rulesetState.soloStoredMasteries["Merchant"] = OpenYAMM::Game::SkillMastery::Expert;
     // The next Divine Intervention (version 206).
     member.rulesetState.divineInterventionReadyGameMinutes = 4321.5f;
+    member.rulesetState.oneHeroChallenge = true;
     save.party.members.push_back(member);
 
     std::string error;
@@ -1591,6 +1592,7 @@ TEST_CASE("saves keep the MAW level banks, loot counters and each actor's rulese
     // The Journal's Progress tab: the maps left, the runs cleared and the bounties claimed.
     mawState.mapVisits["d10.blv"] = {7, 20, 31};
     mawState.dimensionRunsCleared = 3;
+    mawState.highestDimensionLevel = 325;
     mawState.bountiesClaimed = 5;
     mawState.usedStatDecorations["d10.blv"] = {{3, 0}, {7, 0}};
     save.party.rulesetState.madnessDeaths = 4;
@@ -1648,6 +1650,35 @@ TEST_CASE("saves keep the MAW level banks, loot counters and each actor's rulese
     CHECK_EQ(restored->indoorScene.mapDeltaData->actors[0].hp, 123456);
     CHECK(restored->indoorScene.mapDeltaData->actors[0].rulesetFacts == facts);
     CHECK_FALSE(roundTrip(minimalSave(), error)->mawState.has_value());
+}
+
+TEST_CASE("MAW saves before version 224 keep recruiting and start without a rift record")
+{
+    OpenYAMM::Game::GameSaveData save = minimalSave();
+    save.mawState.emplace();
+    save.mawState->arenaGoldPaid = 123456;
+    save.mawState->highestDimensionLevel = 0x1234abcd;
+    constexpr float Ready = 4321.5f;
+    save.party.members.emplace_back().rulesetState.divineInterventionReadyGameMinutes = Ready;
+    save.party.members.front().rulesetState.holdDivisorMasteries = true;
+    const std::filesystem::path path = makeTemporaryRoot("maw_223").replace_extension(".oysav");
+    std::string error;
+    REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, save, error), error);
+    std::vector<uint8_t> bytes = readBytes(path);
+    eraseBytes(bytes, findValue(bytes, save.mawState->highestDimensionLevel), sizeof(int32_t));
+    eraseBytes(bytes, findValue(bytes, Ready) + sizeof(float) + sizeof(bool), sizeof(bool));
+    const uint32_t version = 223;
+    std::memcpy(bytes.data() + 8, &version, sizeof(version));
+    writeBytes(path, bytes);
+    const auto restored = OpenYAMM::Game::loadGameDataFromPath(path, error);
+    std::filesystem::remove(path);
+    REQUIRE_MESSAGE(restored.has_value(), error);
+    REQUIRE(restored->mawState.has_value());
+    CHECK_EQ(restored->mawState->arenaGoldPaid, 123456u);
+    CHECK_EQ(restored->mawState->highestDimensionLevel, 0);
+    REQUIRE_EQ(restored->party.members.size(), 1u);
+    CHECK(restored->party.members.front().rulesetState.holdDivisorMasteries);
+    CHECK_FALSE(restored->party.members.front().rulesetState.oneHeroChallenge);
 }
 
 TEST_CASE("ruleset option ids apply in any order")
@@ -1962,8 +1993,8 @@ TEST_CASE("the generated MAW patches apply cleanly to the engine tables")
     // Inferno 50 since MAW e6dcec35 (25 before).
     CHECK_EQ(manaAt(10, OpenYAMM::Game::SkillMastery::Normal), 50);
     CHECK_EQ(manaAt(123, OpenYAMM::Game::SkillMastery::Grandmaster), 60);
-    CHECK_EQ(manaAt(111, OpenYAMM::Game::SkillMastery::Master), 10);
-    CHECK_EQ(manaAt(111, OpenYAMM::Game::SkillMastery::Grandmaster), 15);
+    CHECK_EQ(manaAt(111, OpenYAMM::Game::SkillMastery::Master), 5);
+    CHECK_EQ(manaAt(111, OpenYAMM::Game::SkillMastery::Grandmaster), 5);
 
     // MAW's item rows (GAPS.md A2.4, A2.12, A2.13, L4.4, A4.9): two-handed halberds, book and special prices, the
     // removed potions and the black potions' art.

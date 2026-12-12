@@ -28,7 +28,7 @@ idRanges:
   npc_topics: {begin: 10001, end: 10099}
   monster_names: {begin: 205, end: 301}
   portraits: {begin: 78, end: 78}
-  # The blaster ladders, Blaster I-V and Blaster Rifle I-V (content/items_blasters.append.txt).
+  # The blaster ladders (13000-13009) and Celestial crafting gems (13020-13039).
   items: {begin: 13000, end: 13099}
 options:
   difficulties: [easy, normal, maw, hard, hell, nightmare]
@@ -190,6 +190,11 @@ tables:
   - table: items.txt
     mode: override
     append: content/items_blasters.append.txt
+    keyColumn: 0
+    headerRow: 1
+  - table: items.txt
+    mode: override
+    append: content/items_gems.append.txt
     keyColumn: 0
     headerRow: 1
   # Rungs I-IV of both ladders drop as random treasure from treasure level 3 (advanced classes phase 7): about a fifth

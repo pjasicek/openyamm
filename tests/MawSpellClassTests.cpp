@@ -641,7 +641,7 @@ TEST_CASE("MAW artifact popups give the on-hit damage a blow rolls")
     CHECK(elsenrail->first > 0);
     CHECK(elsenrail->second > elsenrail->first);
     CHECK_FALSE(hitOf(523).has_value());
-    CHECK_FALSE(hitOf(2020).has_value());
+    CHECK(hitOf(2020).has_value());
 }
 
 TEST_CASE("MAW dragon rules follow the portrait's race (A6.1, A6.3)")
@@ -934,8 +934,8 @@ TEST_CASE("MAW Assassins lose their Assassination bonus to a crowd and without e
     Character assassin = assassinWithSword();
     assassin.maxSpellPoints = 100;
     assassin.spellPoints = 100;
-    // Assassination's 10 x (1 + Master) = 40 flat damage at Sword 10's x1.2; bare hands carry none.
-    CHECK(mawAssassinationBonus(rules, assassin, items) == doctest::Approx(48));
+    // Assassination's 10 x 9 flat damage at Sword 10's x1.4; bare hands carry none.
+    CHECK(mawAssassinationBonus(rules, assassin, items) == doctest::Approx(126));
     Character bare = assassin;
     bare.equipment.mainHand = 0;
     CHECK(mawAssassinationBonus(rules, bare, items) == doctest::Approx(0));
@@ -962,9 +962,9 @@ TEST_CASE("MAW Assassins lose their Assassination bonus to a crowd and without e
     // Alone it keeps the bonus; two more monsters take 40 % of it back, five or more 80 %; no energy, all of it.
     const int alone = blow(1, 100);
     CHECK(blow(0, 100) == alone);
-    CHECK(double(blow(3, 100)) == doctest::Approx(alone * (200.0 - 19.2) / 200).epsilon(0.02));
-    CHECK(double(blow(6, 100)) == doctest::Approx(alone * (200.0 - 38.4) / 200).epsilon(0.02));
-    CHECK(double(blow(1, 0)) == doctest::Approx(alone * (200.0 - 48) / 200).epsilon(0.02));
+    CHECK(double(blow(3, 100)) == doctest::Approx(alone * (200.0 - 50.4) / 200).epsilon(0.02));
+    CHECK(double(blow(6, 100)) == doctest::Approx(alone * (200.0 - 100.8) / 200).epsilon(0.02));
+    CHECK(double(blow(1, 0)) == doctest::Approx(alone * (200.0 - 126) / 200).epsilon(0.02));
 }
 
 TEST_CASE("MAW names final classes promoted on two, three or four worlds Elder, Ultimate and Supreme (L6.5)")
@@ -1047,11 +1047,11 @@ TEST_CASE("MAW class spells crit against their target and lose the Assassination
         return total / 4000;
     };
 
-    // Blades is three blows; a crowd of six takes back four fifths of half the 48-point bonus from each: 57.6, at
+    // Blades is three blows; a crowd of six takes back four fifths of half the 126-point bonus from each: 151.2, at
     // the sword's speed multiplier.
     const MawAttackDelay delay = mawCharacterAttackDelay(rules, assassin, items, CharacterAttackMode::Melee, 0);
     const double alone = average(20, 1);
-    CHECK(alone - average(20, 6) == doctest::Approx(57.6 * delay.damageMultiplier).epsilon(0.15));
+    CHECK(alone - average(20, 6) == doctest::Approx(151.2 * delay.damageMultiplier).epsilon(0.15));
     // A target far above the attacker is crit far less often than one far below: at 500 Luck, always against level 1
     // and about a fifth of the time against level 100000.
     assassin.luck = 500;

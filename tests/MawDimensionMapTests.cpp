@@ -957,3 +957,35 @@ TEST_CASE("MAW dimension maps lie in the crafting pouch, and a save's map in the
                  [mapItemId](const CraftTargetEntry &target) { return target.item.objectDescriptionId == mapItemId; }),
         1);
 }
+
+TEST_CASE("MAW records the highest cleared four-affix rift with at least 250 kills")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    Party party;
+    rules.setCurrentMap("6d02.blv");
+    rules.setMapInstanceId(MawRiftInstanceId);
+    const auto clear = [&](uint16_t power, int slain, uint8_t lastAffix)
+    {
+        MawDimensionRun run;
+        run.affixes = {1, 2, 3, lastAffix};
+        run.power = power;
+        rules.state().dimensionRuns["6d02.blv"] = run;
+        MapKillProgress progress;
+        progress.mapFileName = "6d02.blv";
+        progress.countedMonsters = slain;
+        progress.slainMonsters = slain;
+        progress.indoor = true;
+        const int level = int(std::lround(rules.mapDropLevel()));
+        rules.gameRules().experience.rewardMapProgress(party, progress);
+        REQUIRE(rules.dimensionRun("6d02.blv") != nullptr);
+        CHECK(rules.dimensionRun("6d02.blv")->completed);
+        return level;
+    };
+    clear(50, 249, 4);
+    clear(50, 250, 0);
+    CHECK_EQ(rules.state().highestDimensionLevel, 0);
+    const int level = clear(40, 250, 4);
+    CHECK_GT(level, 0);
+    clear(35, 300, 4);
+    CHECK_EQ(rules.state().highestDimensionLevel, level);
+}

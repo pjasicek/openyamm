@@ -1,5 +1,7 @@
 # MAW ruleset: implementation handoff
 
+Latest sync (2026-12-12) [MAW `3c6c990f`](UPSTREAM_SYNC_3c6c990f.md) covers the one-hero party rules and save version 224.
+
 Start here when picking up the MAW work in a new session. This file states what was decided, what to build in which
 order, how to check each step, and when to stop and ask the user. The analysis behind it is in [README.md](README.md)
 and the spec documents it lists.
@@ -292,6 +294,7 @@ reports in play come first.
 | 195 | `SaveVersionMapInstances` | the map instance the party stands in, and a rift's origin, progress and dropped maps (dev 198, 2026-11-17); an older save's open dimension run moves from its map's state into the rift's |
 | 196 | `SaveVersionMawMapsInCraftingPouch` | no new data: dimension maps lie in the Crafting pouch (2026-11-17); an older save's move there from the Quest pouch, where the Workbench did not list them |
 | 206 | `SaveVersionMawDailyLimits` | each member's next Divine Intervention and the gold the ordinary Arena bouts paid (MAW 88a9d7b4 sync, 2026-11-26); older saves have neither |
+| 224 | `SaveVersionMawOneHero` | One-hero challenge and highest qualifying Dimension level. Earlier saves have neither. |
 
 `RulesetTests.cpp` carries the round trips and the legacy-save tests. A new version needs a round trip test and,
 for a reader change, a test of the older layout.
@@ -305,7 +308,7 @@ for a reader change, a test of the older layout.
   game captures). Build natively only after approval, then add native captures to the README. Text must stay
   readable at 1600x900; the user asks for stronger fonts (Alegreya SemiBold for small text, Fondamento for titles).
 - MAW is the truth at `/home/pjasicek/github/Maw-Mod-MMMerge`: ported from `ef23ee17`, synced to `8fbb48d1`,
-  `8967ae88`, `7ddb228c` and `88a9d7b4` (UPSTREAM_SYNC_*.md list what each sync changed). `reference/Maw-Mod-MMMerge` is an
+  `8967ae88`, `7ddb228c`, `88a9d7b4`, `37601b87` and `3c6c990f` (UPSTREAM_SYNC_*.md list what each sync changed). `reference/Maw-Mod-MMMerge` is an
   older clone with other formulas: never audit against it. Follow MAW's code over its README and texts. Each
   deliberate difference gets a DEVIATIONS row; never copy MAW Lua.
 - MAW behaviour goes behind a rules hook (`game/rules/*Rules.h`, MAW in `game/rules/maw/`) whose Standard default
@@ -355,7 +358,7 @@ for a reader change, a test of the older layout.
 | Where the choice lives | **Continent screen plus a Rules panel**: a Standard/MAW switch above the three continent cards; "Rules…" opens one panel with difficulty, progression, challenge mode, randomizer and preferences ([README.md](README.md) §4.1) |
 | Difficulty changes | **Like MAW**: changeable during play from an in-game "Current game" page, except that Nightmare and the challenge modes lock. A change must invalidate cached per-actor monster stats |
 | First target | **A playable MAW: phases 1–7** ([README.md](README.md) §4.6). Phases 8 (content) and 9 (challenge modes, randomizer) come after |
-| MAW version | Port the behaviour of MAW commit `ef23ee17` (`/home/pjasicek/github/Maw-Mod-MMMerge`), since synced to `88a9d7b4` ([UPSTREAM_SYNC_88a9d7b4.md](UPSTREAM_SYNC_88a9d7b4.md)). Follow the code, not MAW's README |
+| MAW version | Port the behaviour of MAW commit `ef23ee17` (`/home/pjasicek/github/Maw-Mod-MMMerge`), since synced to [`3c6c990f`](UPSTREAM_SYNC_3c6c990f.md). Follow the code, not MAW's README |
 | MAW bugs | Default: fix each bug listed in [README.md](README.md) §6 and in the specs, and record it as a deviation (§4). Ask the user only where a fix changes balance noticeably |
 | Crafting (2026-10-23) | The Mirror copies no artifacts; the Emerald of Power sells; every magic shop may stock crafting items (alchemists too until 2026-11-13, when the user took them out: alchemists sell potions and reagents only); dimension-map drops get 4/3/2 affixes at 10/20/70 %; Doom's caps use exact arithmetic (138); the Workbench opens from the inventory only; crafting is instant and Apply ×N runs the whole batch; our own crafting item icons through the icon pipeline |
 

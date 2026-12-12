@@ -33,7 +33,7 @@ public:
 
     int gemTier(uint32_t itemId) const override;
     int gemCombineCount() const override;
-    uint32_t combinedGem(uint32_t itemId) const override;
+    uint32_t gemItemId(int tier) const override;
     // MAW's Alt view (Tooltip.lua:295-340, 471-474), here where it is used: "Item Bonus Power: x/cap", each base
     // enchantment's reach with the strongest gem, and the exact step the Hourglass and the Eye of Void would make
     // (from the item's own craft stream, as their preview does).
@@ -52,11 +52,9 @@ public:
     };
     Forecast forecast(const InventoryItem &target, const CraftingContext &context) const;
 
-    // The strongest enchantment of a Primordial drop at this difficulty, the gems' cap at tier 20 on a x1 item:
-    // round(ceil(100 x difficulty power) x 1.25), 125 up to Hell, 131 Nightmare, 138 Doom, 150 Insanity and Madness.
+    // The strongest Primordial enchantment at this difficulty sets the last gem tier's cap.
     int primordialMaxStrength() const;
-    // GetGemCap: r = round(tier / 20 x primordialMax); a skill enchantment ceil(max(sqrt(r), r / 10)); times the slot
-    // multiplier, rounded up.
+    // Scale by tier before applying the skill curve and the slot multiplier.
     int gemCap(int tier, double slotMultiplier, bool skillEnchant) const;
 
 private:

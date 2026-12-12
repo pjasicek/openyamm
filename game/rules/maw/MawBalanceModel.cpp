@@ -2,6 +2,9 @@
 
 #include "game/rules/maw/MawCombatFormulas.h"
 
+#include "game/rules/maw/MawItemFormulas.h"
+#include "game/rules/maw/MawSpellFormulas.h"
+
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -65,7 +68,7 @@ MasteryTable zeroBased(std::initializer_list<double> values)
 }
 
 // zzMAW-Skills.lua tables the model reads (sword and chain stand for every weapon and armour).
-const MasteryTable ArmsmasterDamage = zeroBased({0, 0, 1, 1, 1.5});
+const MasteryTable ArmsmasterDamage = zeroBased({0, 2, 3, 3, 4});
 const MasteryTable ArmsmasterSpeed = zeroBased({0, 0, 0, 1, 1});
 const MasteryTable ArmsmasterAttack = zeroBased({0, 1, 1, 1, 1});
 const MasteryTable SwordAttack = zeroBased({0, 1, 2, 3, 4});
@@ -91,7 +94,7 @@ constexpr double RingSlotMultiplier = 0.75;
 // How much more a covering tank survives than the member it covers (TANK_VITALITY_RATIO).
 constexpr double TankVitalityRatio = 2;
 
-constexpr double SwordSkillDamagePerPoint = 2;
+constexpr double SwordSkillDamagePerPoint = 4;
 
 // The buff table in play after the first map load (Global/zzMaw_Mapping.lua): base and per-skill scaling.
 struct BuffPower
@@ -146,7 +149,7 @@ double legendaryRamp(double level)
 
 double powerFor(double itemLevel)
 {
-    return std::min(std::floor(std::max(itemLevel, 0.0) / 5.0), 100.0);
+    return mawItemPowerForLevel(itemLevel);
 }
 
 struct WeaponDamage
@@ -158,7 +161,7 @@ struct WeaponDamage
 
 // getWeaponDamageForLevel: even points of item power buy flat damage, odd points dice. Its first return value is
 // always dice + flat, so the model's (total - dice - flat) terms are 0 and left out. A Celestial weapon's power is not
-// held at MAW's cap of 100 (DEVIATIONS 221).
+// held at MAW's cap of 200 (DEVIATIONS 221).
 WeaponDamage weaponDamageForLevel(double itemLevel, bool twoHanded, double flat, bool celestial = false)
 {
     const double power =
@@ -542,16 +545,6 @@ double MawBalanceModel::lootTier(double level) const
     return level / 15 + std::min(1 + level / 15, 6.0);
 }
 
-double MawBalanceModel::enchantStrengthCurve(double tier) const
-{
-    if (m_config.austerity)
-    {
-        return tier <= 30 ? tier + 2 : 32 + (tier - 30) * 2;
-    }
-
-    return tier <= 12 ? 1 + tier * 2 : 25 + std::min((tier - 12) * 3, 75.0);
-}
-
 double MawBalanceModel::maxEnchantStrength(double level) const
 {
     const double extraPower = m_config.insanityMode ? 1.2
@@ -559,7 +552,7 @@ double MawBalanceModel::maxEnchantStrength(double level) const
         : m_config.trueNightmare                    ? 1.05
                                                     : 1.0;
     // Expected items are Primordial or Legendary: an average of 1.1 (PRIMORDIAL_ENCHANT_MULT 1.25 at 40 %).
-    return enchantStrengthCurve(lootTier(level)) * extraPower * 1.1;
+    return mawEnchantStrengthCurve(lootTier(level), m_config.austerity) * extraPower * 1.1;
 }
 
 double MawBalanceModel::expectedEnchantFraction(double tier, double drops, int difficulty) const
@@ -630,7 +623,7 @@ double MawBalanceModel::statEnchantPower(double level, bool caster)
         skillEnchants /= std::ceil(std::max(std::sqrt(roll), roll / 10));
     }
 
-    return (EnchantsWorn * strength - skillEnchants * strength) * EnchantStatShare * geared;
+    return (EnchantsWorn * strength - skillEnchants * strength) * (caster ? 0.2 : EnchantStatShare) * geared;
 }
 
 double MawBalanceModel::stat(double level, bool caster)
@@ -815,7 +808,8 @@ double MawBalanceModel::weaponLevelDamage(double itemLevel, bool twoHanded, doub
         statFlat /= 2;
     }
 
-    return ((levelDamage + arms) * (1 + 0.02 * skill(itemLevel)) + statFlat) * (1 + stat(itemLevel) / 1000);
+    const double multiplier = 1 + SwordSkillDamagePerPoint * skill(itemLevel) / 100;
+    return ((levelDamage + arms) * multiplier + statFlat) * (1 + stat(itemLevel) / 1000);
 }
 
 // estimateWeapon: the two-handed weapon of the expected rung, between a bare one and the Primordial one of this level
@@ -887,6 +881,106 @@ double MawBalanceModel::power(double level)
     return damage * std::min(0.75 + blessHit, 1.0);
 }
 
+double MawBalanceModel::levelAtSkill(double rank) const
+{
+    double low = 1;
+    double high = 2;
+    while (skill(high) <= rank)
+    {
+        low = high;
+        high *= 2;
+    }
+    while (high - low > 1)
+    {
+        const double mid = std::floor((high + low) / 2);
+        (skill(mid) <= rank ? low : high) = mid;
+    }
+    return low;
+}
+
+double MawBalanceModel::effectiveMana(double level)
+{
+    return mana(level) / mawPersonalityCostFactor(stat(level, true), level);
+}
+
+double MawBalanceModel::levelAtMana(double target)
+{
+    double low = 1;
+    double high = 2;
+    while (effectiveMana(high) < target)
+    {
+        low = high;
+        high *= 2;
+    }
+    for (int i = 0; i < 30; ++i)
+    {
+        const double mid = (high + low) / 2;
+        (effectiveMana(mid) < target ? low : high) = mid;
+    }
+    return high;
+}
+
+double MawBalanceModel::damageBaseCost(double cost, double ascension) const
+{
+    return m_config.austerity ? cost : cost + std::max(30 - cost, 0.0) * 0.2 * std::min(ascension / 50, 1.0);
+}
+
+double MawBalanceModel::damageManaScale(double ascension, int mastery)
+{
+    const double discount = 1 - 0.125 * std::clamp(mastery, 0, 4);
+    if (m_config.austerity)
+    {
+        return discount * (1 + 0.125 * ascension) * std::pow(1.04, ascension);
+    }
+    if (ascension <= 0)
+    {
+        return discount;
+    }
+    if (m_referenceLevel == 0)
+    {
+        m_referenceLevel = levelAtMana(330);
+    }
+    return discount * effectiveMana(m_referenceLevel + levelAtSkill(ascension)) / 330;
+}
+
+std::pair<double, double> MawBalanceModel::spellParts(double cost, double ascension)
+{
+    const double key = std::round(cost * 100);
+    auto [it, inserted] = m_spellSkillCache.try_emplace(key);
+    if (inserted)
+    {
+        it->second = skill(levelAtMana(key / 100 * 20));
+    }
+    const double die = std::pow(cost / 2, 0.6);
+    const double base = die * std::max(2.0, 1.5 * it->second);
+    if (ascension <= 0)
+    {
+        return {base, die};
+    }
+
+    const double gain = std::pow(damageManaScale(ascension, 0), 0.9) - 1;
+    const double norm = m_referenceLevel / (m_referenceLevel + levelAtSkill(ascension));
+    const double dice = 1.5 * ascension;
+    const double bonus = gain * die * (2 + dice * norm) / 2;
+    const double growth = std::pow(1.02, ascension);
+    return {(base + bonus) * growth, (die + bonus / dice) * growth};
+}
+
+double MawBalanceModel::spellHit(double level)
+{
+    auto [it, inserted] = m_spellHitCache.try_emplace(level);
+    if (inserted)
+    {
+        const double rank = skill(level);
+        const int tier = mastery(level);
+        const double cost = effectiveMana(level) / 20 / damageManaScale(rank, tier);
+        const auto [base, die] = spellParts(cost, rank);
+        it->second = (base + 1.5 * rank * die) * (1 + buffMult(SpellHaste, rank, tier))
+            * (1 + stat(level, true) / 1000);
+    }
+    return it->second;
+}
+
 double MawBalanceModel::spellPower(double level)
 {
     const double estimatedSkill = skill(level);
@@ -901,14 +995,11 @@ double MawBalanceModel::spellPower(double level)
     const double empower = 1 + buffMult(SpellHaste, estimatedSkill, estimatedMastery);
     // Austerity's Ascension spell formula with the school at the Ascension (an even split) and no cheap-spell boost
     // (getPlayerEstimatedSpellPower, Estimates.lua:668-677; MAW fce1fcbf).
-    dice *= empower
-        * (m_config.austerity ? MawAusteritySpell.diceScale(estimatedSkill, estimatedSkill)
-                              : mawSpellDiceScale(estimatedSkill))
-        * MawSpellDamageMultiplier;
-    add *= empower
-        * (m_config.austerity ? MawAusteritySpell.addScale(estimatedSkill) : mawSpellAddScale(estimatedSkill))
-        * MawSpellDamageMultiplier;
-    double power = (add + estimatedSkill * 1.5 * (1 + dice) / 2) * (1 + expectedStat / 1000);
+    dice *= empower * MawAusteritySpell.diceScale(estimatedSkill, estimatedSkill) * MawSpellDamageMultiplier;
+    add *= empower * MawAusteritySpell.addScale(estimatedSkill) * MawSpellDamageMultiplier;
+    const double power = m_config.austerity
+        ? (add + estimatedSkill * 1.5 * (1 + dice) / 2) * (1 + expectedStat / 1000)
+        : spellHit(level);
 
     const double ramp = legendaryRamp(level);
     const double critChance = expectedStat / std::min(500 + level * 5, 3000.0) + 0.05 + 0.1 * ramp
@@ -916,30 +1007,31 @@ double MawBalanceModel::spellPower(double level)
     const double critDamage =
         expectedStat / (std::min(250 + level * 2.5, m_config.madnessMode ? 3000.0 : 2000.0) * 4) + 1.5;
     const double critFactor = 1 + std::min(critChance, 1.0) * (critDamage - 1);
-    power *= critFactor;
-
-    const double enchantLegendary = (1 + (1.5 - 1) * ramp) * (1 + (critFactor - 1) * ramp);
-    const double enchantBase = expectedWeaponLevelDamage(level) * enchantLegendary;
-    const double enchant = enchantBase
-        * (0.5 * std::min(level / 100, 1.0) + gradualMasteryValue(FireAuraDamage, estimatedSkill, estimatedMastery))
-        * std::pow(1.015, estimatedSkill);
+    const double enchantLegendary = (1 + 0.5 * ramp) * (1 + (critFactor - 1) * ramp);
+    const double aura = gradualMasteryValue(FireAuraDamage, estimatedSkill, estimatedMastery);
+    const double enchantRamp = std::min(level / 200, 1.0);
+    const double enchant = enchantLegendary * (m_config.austerity
+        ? expectedWeaponLevelDamage(level) * (0.5 * std::min(level / 100, 1.0) + aura) * std::pow(1.015, estimatedSkill)
+        : power * SpellEnchantShare * (enchantRamp + 3 * aura));
     // MAW's slower, stronger casts: the estimate per second stays MAW's, so monsters scale as in MAW though casts here
     // keep their pace for a little less damage per second (mawAscensionCastShare).
     const double delay = baseDelay / (1 + std::floor(expectedStat / 20) / 100) * std::pow(1.015, estimatedSkill)
         / (1 + buffMult(SpellHaste, estimatedSkill, estimatedMastery));
-    return (power + enchant) / (delay / 100) * std::max(critChance, 1.0);
+    const double haste = m_config.austerity ? 1 : 1 + 0.1 * enchantRamp;
+    return (power * critFactor + enchant) / (delay / 100) * haste * std::max(critChance, 1.0);
 }
 
 double MawBalanceModel::monsterHealth(double level)
 {
     const std::array<double, 10> &hits = m_config.austerity ? HitsToKillMonsterAusterity : HitsToKillMonster;
-    return power(level) * hits[size_t(m_config.difficulty)];
+    return power(level) * hits[size_t(m_config.difficulty)] * std::pow(1.002, std::max(level - 1000, 0.0));
 }
 
 double MawBalanceModel::monsterDamage(double level, MawDamageClass damageClass)
 {
     const std::array<double, 10> &hits = m_config.austerity ? HitsToKillCharacterAusterity : HitsToKillCharacter;
-    return vitality(level, damageClass) / hits[size_t(m_config.difficulty)];
+    return vitality(level, damageClass) / hits[size_t(m_config.difficulty)]
+        * std::pow(1.001, std::max(level - 1000, 0.0));
 }
 
 double MawBalanceModel::monsterExperienceMultiplier() const

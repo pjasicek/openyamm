@@ -27,7 +27,7 @@ constexpr MasteryRow UnarmedAttack = {0, 2, 2, 3, 3};
 constexpr MasteryRow StaffArmor = {0, 0, 2, 3, 4};
 constexpr MasteryRow SwordArmor = {0, 0, 0, 1, 2};
 constexpr MasteryRow SpearArmor = {0, 0, 4, 6, 8};
-constexpr MasteryRow DodgingArmor = {0, 4, 5, 6, 6};
+constexpr MasteryRow DodgingArmor = {0, 6, 8, 10, 10};
 constexpr MasteryRow BodyArmorPercent = {0, 3, 4, 5, 6};
 constexpr MasteryRow ShieldArmorPercent = {0, 4, 6, 8, 10};
 constexpr MasteryRow LeatherResistancePercent = {0, 2, 3, 4, 5};
@@ -35,7 +35,7 @@ constexpr MasteryRow ChainResistancePercent = {0, 1, 2, 3, 4};
 constexpr MasteryRow PlateResistancePercent = {0, 0, 1, 2, 3};
 constexpr MasteryRow ShieldResistancePercent = {0, 4, 6, 8, 10};
 // Armsmaster damage per point by mastery none, N, E, M, G, Supreme.
-constexpr std::array<double, 6> ArmsmasterDamage = {0, 0, 1, 1, 1.5, 2};
+constexpr std::array<double, 6> ArmsmasterDamage = {0, 2, 3, 3, 4, 5};
 
 struct Skill
 {
@@ -95,7 +95,8 @@ void applyDragonRows(const MawRules &rules, const Character &character, const Ch
 {
     static constexpr std::array<double, 5> FangDamage = {0, 4, 6, 8, 10};
     static constexpr std::array<double, 5> FangAttack = {0, 2, 3, 4, 5};
-    static constexpr std::array<double, 5> BreathDamage = {0, 3, 4, 5, 6};
+    static constexpr std::array<double, 5> BreathDamage = {0, 2, 4, 6, 8};
+    static constexpr std::array<double, 5> BreathMultiplier = {1, 1, 1, 1.5, 2};
     static constexpr std::array<double, 5> ScalesArmor = {0, 2, 3, 3, 4};
     static constexpr std::array<double, 5> ScalesResistance = {0, 1, 1, 2, 3};
     const double level = dragonLevel(rules, character);
@@ -109,16 +110,22 @@ void applyDragonRows(const MawRules &rules, const Character &character, const Ch
         return size_t(std::clamp(skill.mastery, 0, 4));
     };
 
-    const double bite = (1 + FangDamage[rank(fangs)] * fangs.level / 100) * (2 * level + 30);
-    const double biteRoll =
-        (bite * (1 + might / 1000) + mightEffect * might / 1000) * mawDragonSkillDamage(fangs.level);
+    const auto hit = [&](double bonus, double rank, double growth)
+    {
+        const double base = (1 + bonus * rank / 100) * (2 * level + 10);
+        // Keep OpenYAMM's constant attack speed and compensate for MAW's slower recovery.
+        return (base * (1 + might / 1000) + mightEffect * might / 1000) * (1 + growth * rank) / (1 + 0.016 * rank);
+    };
+    const std::optional<double> heroism = rules.auraSkill(51, &character);
+    const double biteRoll = hit(FangDamage[rank(fangs)], fangs.level, 0.03)
+        * (1 + (heroism ? mawBuffMultiplier(51, *heroism, rules.buffScale()) : 0));
     // The bite is an item bonus on top of the engine's melee base, which carries Might's effect (CL:765-772).
     rows.meleeMinimumDamage = int(mawRound(biteRoll * 0.75) + mightEffect);
     rows.meleeMaximumDamage = int(mawRound(biteRoll * 1.25) + mightEffect);
     rows.meleeAttack = mawStatEffect(stats.accuracy) + int(FangAttack[rank(fangs)] * fangs.level + 10);
 
-    const double flame = ((1 + BreathDamage[rank(breath)] * breath.level / 100) * (20 + 2 * level) + mightEffect)
-        * (1 + might / 1000) * mawDragonSkillDamage(breath.level);
+    const double flame =
+        hit(BreathDamage[rank(breath)], breath.level, 0.02) * 0.5 * BreathMultiplier[rank(breath)];
     rows.rangedMinimumDamage = int(mawRound(flame * 0.75));
     rows.rangedMaximumDamage = int(mawRound(flame * 1.25));
     rows.rangedAttack = mawStatEffect(stats.accuracy) + int(breath.level);
@@ -283,9 +290,7 @@ CharacterCombatRows mawCombatRows(
             arms = staff.mastery >= 4 ? Skill{unarmed.level / 2, unarmed.mastery} : Skill{};
         }
 
-        // skillDamage: 2 % a point, 4 % for a blaster (a bow's was 4 % until MAW ed2e57cd).
-        const double percent = weapon.skill == "Blaster" ? 4 : 2;
-        const double multiplier = 1 + weaponSkill.level * percent / 100;
+        const double multiplier = 1 + weaponSkill.level * 0.04;
         double side = sides * multiplier;
         double add = bonus * multiplier;
         double armsDamage = ArmsmasterDamage[size_t(std::clamp(arms.mastery, 0, 5))] * arms.level * multiplier;
@@ -309,7 +314,7 @@ CharacterCombatRows mawCombatRows(
 
         if (weapon.skill == "Staff")
         {
-            armsDamage = 2 * arms.level * multiplier;
+            armsDamage = 4 * arms.level * multiplier;
         }
 
         if (!weapon.bow)
@@ -539,7 +544,7 @@ double mawAssassinationBonus(const MawRules &rules, const Character &character, 
         return 0;
     }
 
-    // The main hand's weapon, else the off hand's, multiplies the bonus by its skill's 2 % a point; a staff takes
+    // The main hand's weapon, else the off hand's, multiplies the bonus by its skill's 4 % a point; a staff takes
     // half of Unarmed as its Armsmaster at Grandmaster.
     const ItemDefinition *pWeapon = nullptr;
 
@@ -561,7 +566,7 @@ double mawAssassinationBonus(const MawRules &rules, const Character &character, 
     }
 
     const std::string skill = mawWeaponSkill(character, *pWeapon);
-    const double multiplier = 1 + skillOf(character, skill).level * 2.0 / 100;
+    const double multiplier = 1 + skillOf(character, skill).level * 0.04;
     Skill arms = {skillOf(character, "Armsmaster").level, armsmasterMastery(rules, character)};
 
     if (skill == "Staff")

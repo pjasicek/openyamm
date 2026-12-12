@@ -545,6 +545,13 @@ void NewGameScreen::drawCreationRoster(bool input)
         sheetText({box.x + 28 * u, solo.y + 30 * u, solo.width - 46 * u, 20 * u},
                   Engine::tr("One adventurer in first person, with an action bar"), "menu_lucida", 12, 0xff93aeb6u);
 
+        if (!m_soloRun && m_ruleset.id == MawRulesetId)
+        {
+            sheetText({roster.x, solo.y + solo.height + 8 * u, roster.width, 22 * u},
+                      Engine::tr("Starting alone in MAW gives bonuses and locks recruitment."),
+                      "menu_lucida", 12, Gold);
+        }
+
         if (soloInput.activated)
         {
             setSoloRun(!m_soloRun);

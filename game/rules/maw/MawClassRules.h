@@ -147,11 +147,7 @@ struct MawClassDefense
     double flatReduction = 0;
 };
 
-// Shaman Air divides every hit by 1 + s/100, Death Knight Blood physical and Unholy other hits; the Seraphim's
-// Spirit and Shaman's Water take round(monsterDamage(L + 1) x s / estimatedSkill(L) x averageTaken / 2 x
-// 0.99^estimatedSkill(L)) off each hit, L the party's banked level, by the balance model of the party's size (CMB-8).
-// An Austerity Shaman's Water takes round(monsterDamage(L + 1) x averageTaken x 0.25 x (s/R)^2) instead
-// (shamanWaterFlat, zzMaw-Stats.lua:746-764).
+// Shaman Water and Seraph Spirit subtract part of an estimated hit after mitigation.
 MawClassDefense mawClassDefense(const MawRules &rules, const Character &character, int partyCount);
 
 // What an Ascension level is read for: a spell's mana, its heal, its damage, its cast time or a crowd control's
@@ -196,20 +192,6 @@ bool mawFocusedCast(const MawRules &rules, const Character &caster, uint32_t spe
 // The Shaman's sum of the seven elemental and self schools (spell damage x (1 + sum/200), heals x (1 + sum/400));
 // 0 for every other class.
 double mawShamanSchoolSum(const Character &caster);
-// Austerity's Shaman Fire, Earth and Water (Formulas.shamanSchoolFactor, Formulas.lua:390-406; MAW 40fd209a,
-// ade59c61): (trained school / R)^2, R = 0.81 x the balance model's expected skill at the character's own level, so
-// each school's share holds steady across levels. Fire adds 15 % of the melee weapon hit as fire, Earth 15 % melee
-// damage, Water takes 25 % of an average hit off each hit, each at R.
-struct MawShamanSchoolShares
-{
-    double reference = 0.81;
-    double fire = 0.15;
-    double earth = 0.15;
-    double water = 0.25;
-};
-
-inline constexpr MawShamanSchoolShares MawShamanAusterity {};
-
 double mawShamanSchoolReference(const MawRules &rules, const Character &shaman);
 double mawShamanSchoolFactor(const MawRules &rules, const Character &shaman, const char *pSchool);
 // Whether the Shaman's Austerity rules apply: an Austerity game and a Shaman, Sekhem or Marabou.

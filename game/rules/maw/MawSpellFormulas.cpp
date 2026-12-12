@@ -56,26 +56,24 @@ int mawSpellManaCost(
     int baseCost,
     double ascensionSkill,
     SkillMastery ascensionMastery,
-    double personalityFactor)
+    double personalityFactor,
+    bool shamanDiscount)
 {
-    const double s = std::max(ascensionSkill, 0.0);
-    const double mastery = masteryCostFactor(ascensionMastery);
-
-    switch (category)
+    if (category == MawSpellCategory::Other)
     {
-        case MawSpellCategory::Damage:
-            return int(std::min(std::ceil(baseCost * (1 + 0.125 * s) * std::pow(1.04, s) * mastery * personalityFactor),
-                double(MawMaximumManaCost)));
-        case MawSpellCategory::Heal:
-            return int(std::min(std::floor(baseCost * (1 + 0.125 * s) * std::pow(1.04, s) * mastery * personalityFactor
-                                           + 0.5),
-                double(MawMaximumManaCost)));
-        case MawSpellCategory::CrowdControl:
-            return int(std::min(std::ceil(baseCost * (1 + 0.2 * s) * std::pow(1.03, s) * mastery * personalityFactor),
-                double(MawMaximumManaCost)));
-        default:
-            return baseCost;
+        return baseCost;
     }
+    const double s = std::max(ascensionSkill, 0.0);
+    const bool control = category == MawSpellCategory::CrowdControl;
+    double scale = (control ? (1 + 0.2 * s) * std::pow(1.03, s) : (1 + 0.125 * s) * std::pow(1.04, s))
+        * masteryCostFactor(ascensionMastery);
+    if (shamanDiscount)
+    {
+        scale = 1 + (scale - 1) / 4;
+    }
+    const double cost = baseCost * scale * personalityFactor;
+    return int(std::min(category == MawSpellCategory::Heal ? std::round(cost) : std::ceil(cost),
+        double(MawMaximumManaCost)));
 }
 
 int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill)

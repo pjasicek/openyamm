@@ -716,8 +716,7 @@ classes:
 #   ladder_expert, ladder_master, ladder_grandmaster   the levels a self-taught skill gains its masteries at
 #   school_cut                the share of hits a Death Knight's Blood or Unholy (or a Shaman's Air) takes off
 #   school_damage             a class's flat melee damage from the school
-#   shaman_fire_pct, shaman_earth_pct, shaman_reference   an Austerity Shaman's Fire and Earth percents and the
-#                             skill at which they are 15 %
+#   shaman_reference          rank where Water removes 40 % of an average hit in Austerity
 #   elemental_progress_line   an Elementalist's progress to the next spell of the school, naming it (a line)
 #   dragon_leech              a dragon's bite leech from Regeneration (its own paragraph; empty for other races)
 #   armor_items               the worn armour's Armor Class and the skill's bonuses (a paragraph; empty without it)
@@ -726,7 +725,7 @@ classes:
 skills:
   Staff:
     append: >-
-      Each point raises the damage of the staff by 2 % (never less than 1 per point). At Grandmaster, Unarmed adds half
+      Each point raises the damage of the staff by 4 % (never less than 1 per point). At Grandmaster, Unarmed adds half
       its skill to a staff's damage. From Expert, a staff in hand also adds Armor Class, and as much to the whole
       party's resistances: the percent below of the staff's guard (it grows with the staff's power) for each point of
       skill, counted as if you had 10 more points. {stun_line}{guard_line}
@@ -738,7 +737,7 @@ skills:
       Unarmed, paralysis lasts 4 s"
   Sword:
     append: >-
-      Each point raises the damage of the sword, Armsmaster and special abilities by 2 % (never less than 1 per
+      Each point raises the damage of the sword, Armsmaster and special abilities by 4 % (never less than 1 per
       point). From Master, a sword in hand also adds Armor Class: the percent below of the sword's guard (it grows
       with the sword's power) for each point of skill, counted as if you had 10 more points.{guard_line}
     normal: "Attack +1 per point"
@@ -747,7 +746,7 @@ skills:
     grandmaster: "Attack +4, speed +2 % per point; Armor Class 2 % of the guard per point"
   Dagger:
     append: >-
-      Each point raises the damage of the dagger, Armsmaster and special abilities by 2 % (never less than 1 per
+      Each point raises the damage of the dagger, Armsmaster and special abilities by 4 % (never less than 1 per
       point). Critical chance falls as monsters grow stronger, up to level 600.
     normal: "Attack +1 per point"
     expert: "Attack +2 per point; can dual wield"
@@ -755,7 +754,7 @@ skills:
     grandmaster: "Attack +4, speed +1 % per point"
   Axe:
     append: >-
-      Each point raises the damage of the axe, Armsmaster and special abilities by 2 % (never less than 1 per point).
+      Each point raises the damage of the axe, Armsmaster and special abilities by 4 % (never less than 1 per point).
       Dwarves and Minotaurs can wield a one-handed axe in the off hand from Expert; Minotaurs hold a two-handed axe in
       one hand, and in the off hand from Master.
     normal: "Attack +1 per point"
@@ -764,7 +763,7 @@ skills:
     grandmaster: "Attack +4, speed +1 % per point; critical damage +1 % per point"
   Spear:
     append: >-
-      Each point raises the damage of the spear, Armsmaster and special abilities by 2 % (never less than 1 per
+      Each point raises the damage of the spear, Armsmaster and special abilities by 4 % (never less than 1 per
       point). From Expert, a spear in hand also adds Armor Class: the percent below of the spear's guard (it grows
       with the spear's power) for each point of skill, counted as if you had 10 more points.{guard_line}
     normal: "Attack +2 per point"
@@ -781,7 +780,7 @@ skills:
     grandmaster: "Attack +4, speed +2 % per point; shoots fire arrows, dealing the higher of fire and physical damage"
   Mace:
     append: >-
-      Each point raises the damage of the mace, Armsmaster and special abilities by 2 % (never less than 1 per point).
+      Each point raises the damage of the mace, Armsmaster and special abilities by 4 % (never less than 1 per point).
       {stun_line}
     normal: "Attack +1 per point"
     expert: "Attack +2 per point"
@@ -833,21 +832,21 @@ skills:
     master: "Armor Class +5 %, resistances +2 % per point"
     grandmaster: "Armor Class +6 %, resistances +3 % per point; no recovery penalty"
   Dodging:
-    normal: "Armor Class +4 per point"
-    expert: "Armor Class +5 per point"
-    master: "Armor Class +6 per point; usable with leather armor"
-    grandmaster: "Armor Class +6 per point; a chance to dodge a blow, growing with the skill; usable with leather armor"
+    normal: "Armor Class +6 per point"
+    expert: "Armor Class +8 per point"
+    master: "Armor Class +10 per point; usable with leather armor"
+    grandmaster: "Armor Class +10 per point; chance to dodge equals skill divided by (skill + 128); usable with leather armor"
   Armsmaster:
     description: >-
       Armsmaster represents a warrior's tricks of the trade with every weapon but staves: faster, smoother attacks
       and more powerful blows. Its damage grows with the weapon skill. Knights reach Supreme Armsmaster by
       themselves at a high skill: Supreme Armsmaster comes at <value>{supreme_level}</> points with Grandmaster, and each
       10 points of Armsmaster then raise every melee weapon skill by 1, up to double its base. Supreme Armsmaster
-      adds 2 damage per point.
-    normal: "Each point adds 1 attack"
-    expert: "Each point adds 1 damage, 1 attack"
-    master: "Each point adds 1 damage, 1 attack, 1 % speed"
-    grandmaster: "Each point adds 1.5 damage, 1 attack, 1 % speed"
+      adds 5 damage per point.
+    normal: "Each point adds 2 damage, 1 attack"
+    expert: "Each point adds 3 damage, 1 attack"
+    master: "Each point adds 3 damage, 1 attack, 1 % speed"
+    grandmaster: "Each point adds 4 damage, 1 attack, 1 % speed"
   Bodybuilding:
     append: >-
       Hit points also grow by 0.5 %, 1 %, 1.5 % or 2 % per point, by mastery.
@@ -918,8 +917,8 @@ class_skills:
   death_knight:
     WaterMagic:
       description: >-
-        Frost, only for Death Knights: melee damage +0.5, +0.75 or +1 per point (Novice, Expert, Master; Grandmaster
-        adds nothing more) and attack speed +1 % per point. Its mastery unlocks Icy Touch, Water Walk, Frostbite and
+        Frost, only for Death Knights: melee damage rises gradually to +1.5, +2, +2.5 or +3 per point by
+        mastery and attack speed +1 % per point. Its mastery unlocks Icy Touch, Water Walk, Frostbite and
         Ice Bomb.
       normal: "Effects vary per spell"
       expert: "Effects vary per spell"
@@ -935,7 +934,7 @@ class_skills:
       grandmaster: "Effects vary per spell"
     DarkMagic:
       description: >-
-        Unholy, only for Death Knights: melee damage +0.5, +0.75 or +1 per point (Novice, Expert, Master) and magic
+        Unholy, only for Death Knights: melee damage rises gradually to +1.5, +2, +2.5 or +3 per point by mastery. Magic
         damage taken falls by <good>{school_cut:1}</> %. Its mastery unlocks Vampiric Aura, Death Coil, Death Grasp and Death
         Breath.
       normal: "Effects vary per spell"
@@ -969,7 +968,7 @@ class_skills:
       grandmaster: "You regenerate 14 energy per second"
     EarthMagic:
       description: >-
-        Assassination: blows that spend energy, and spells, deal 2, 3, 4 or 5 more damage per point by mastery, 20 %
+        Assassination: blows that spend energy, and spells, deal 4, 6, 9 or 12 more damage per point by mastery, 20 %
         less for each other monster near the target (up to 4). Such blows grant a combo point for offensive spells;
         arrows half as often. Higher levels also give more energy.
       normal: "Maximum energy +10"
@@ -983,12 +982,13 @@ class_skills:
         Dragon abilities are cast like spells but acquired like skills: Fear from the start, then Breath Weapon, Flight
         and Wing Buffet at Expert, Master and Grandmaster.
 
-        Breath damage is 20 + 2 per level (up to level {dragon_level_cap}), raised by 3, 4, 5 or 6 % per point of
-        Dragon Ability at Novice, Expert, Master or Grandmaster. While Dragon Ability is at least as high as Fangs,
+        Breath damage is 5 + 1 per level (up to level {dragon_level_cap}), raised by 2, 4, 6 or 8 % per point of
+        Dragon Ability at Novice, Expert, Master or Grandmaster. Master multiplies damage by 1.5 and Grandmaster by 2.
+        While Dragon Ability is at least as high as Fangs,
         bites throw monsters back.
     Unarmed:
       description: >-
-        Dragons use their fangs to deal atrocious damage to enemies. Damage is 30 + 2 per level (up to level
+        Dragons use their fangs to deal atrocious damage to enemies. Damage is 10 + 2 per level (up to level
         {dragon_level_cap}); the Fangs skill raises it by a percentage of mastery and skill level. While Dragon Ability
         is at least as high as Fangs, each bite also throws the monster back.
       normal: "Attack +2, damage +4 % per point"
@@ -1030,7 +1030,7 @@ class_skills:
         healing and costs.
     EarthMagic:
       append: >-
-        Shaman: your melee blows deal 0.5, 1, 1.5 or 2 extra damage per point at Novice, Expert, Master or
+        Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or
         Grandmaster.
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
@@ -1057,68 +1057,51 @@ class_skills:
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
         healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
         healing and costs.
-  # The Shaman line in Austerity (MAW ade59c61), in place of `shaman`.
   shaman_austerity:
     FireMagic:
       append: >-
-        Shaman: your melee blows also deal <good>{shaman_fire_pct:1}</> % of the weapon hit as fire damage (15 %
-        at skill {shaman_reference}, growing with the square of your skill).
+        Shaman. Your blows burn the target for fire damage equal to Fire skill to the power 1.25 times the target's
+        current hit points to the power 0.75, divided by 150.
 
-        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
-        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
-        more the same way.
+        Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing,
+        and raise mana costs for damage spells and heals other than Power Cure.
     AirMagic:
       append: >-
-        Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.
+        Shaman. You take <good>{school_cut:1}</> % less damage.
 
-        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
-        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
-        more the same way.
+        Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing,
+        and raise mana costs for damage spells and heals other than Power Cure.
     WaterMagic:
       append: >-
-        Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances,
-        never below a quarter of the hit: 25 % of an average hit at your level at skill {shaman_reference},
-        growing with the square of your skill.
+        Shaman. Water removes <good>{school_flat_cut}</> damage after resistances, up to 80 % of the hit. At rank
+        {shaman_reference} it removes 40 % of an average hit at your level.
 
-        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
-        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
-        more the same way.
+        Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing,
+        and raise mana costs for damage spells and heals other than Power Cure.
     EarthMagic:
       append: >-
-        Shaman: your melee damage is raised by <good>{shaman_earth_pct:1}</> % (15 % at skill
-        {shaman_reference}, growing with the square of your skill).
+        Shaman. Earth adds <good>{school_damage:1}</> melee damage, equal to the square of your skill divided by 7.
 
-        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
-        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
-        more the same way.
+        Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing,
+        and raise mana costs for damage spells and heals other than Power Cure.
     SpiritMagic:
       append: >-
-        Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).
+        Shaman. Spirit raises melee damage by <good>{school_percent:1}</> %.
 
-        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
-        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
-        more the same way.
+        Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing,
+        and raise mana costs for damage spells and heals other than Power Cure.
     MindMagic:
       append: >-
-        Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.
+        Shaman. Each melee blow restores <mana>{mind_sp}</> spell points.
 
-        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
-        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
-        more the same way.
+        Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing,
+        and raise mana costs for damage spells and heals other than Power Cure.
     BodyMagic:
       append: >-
-        Shaman: each of your melee blows restores <good>{body_hp}</> hit points.
+        Shaman. Each melee blow restores <good>{body_hp}</> hit points.
 
-        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
-        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
-        more the same way.
+        Novice Ascension strengthens damage spells. Your seven schools increase spell damage and healing,
+        and raise mana costs for damage spells and heals other than Power Cure.
   seraphim:
     SpiritMagic:
       append: >-
@@ -1128,10 +1111,10 @@ class_skills:
       append: >-
         Seraphim: Mind adds <good>{school_damage}</> damage to each blow, growing with Might, weapon speed and the weapon's
         damage multiplier.
-      normal: "Damage +1 per point"
-      expert: "Damage +1.5 per point"
-      master: "Damage +2 per point"
-      grandmaster: "Damage +2 per point"
+      normal: "Damage +3 per point"
+      expert: "Damage +4 per point"
+      master: "Damage +5 per point"
+      grandmaster: "Damage +6 per point"
     BodyMagic:
       append: >-
         Seraphim: Body heals the party member with the lowest share of hit points on each blow, growing with
@@ -1292,8 +1275,9 @@ stats:
 items:
   gem: "A special Gem that raises an item's Enchant Strength: +3, +1 on a skill (choose it on the Workbench with an
     item that has a base enchantment).\nMax Power is the highest Enchant Strength a Primordial item can roll, scaled by
-    the gem's tier.\n\n{combine} gems of a tier combine into 1 of the next on the Workbench. Gems drop only up to tier
-    {drop_max_tier}: tiers above it come only from combining.\n\nTier: <value>{tier}</>\nMax Power: <value>{max_power}</>\n
+    the gem's tier.\n\n{combine} gems of a tier combine into 1 of the next on the Workbench. Gems drop up to tier
+    {drop_max_tier} below level 500 and up to tier {upper_drop_max_tier} from level 500. Combine gems to reach tier
+    {tiers}.\n\nTier: <value>{tier}</>\nMax Power: <value>{max_power}</>\n
     Skills Max Power: <value>{skill_max}</>\n\nItem Modifier:\nTwo Handed Weapons: <value>{two_handed}</>\nBody Armor:
     <value>{body}</>\nHelm-Boots-Gloves-Bow: <value>{helm}</>\nRings: <value>{ring}</>"
   222: "<value>Heals {heal_small} Hit Points</>"
@@ -1521,8 +1505,8 @@ variants:
       8:
         description: >-
           An aura: surrounds your characters with a very hot fire that is only harmful to others. Cast focused, it
-          deals {add} points of damage to every nearby monster for as long as they remain in the area, with no dice
-          per point of skill. You can take it up only while its focused cost of <mana>{focus_cost}</> mana fits in
+          deals 1-{dice} damage per point of Fire Magic to every nearby monster. You can take it up only
+          while its focused cost of <mana>{focus_cost}</> mana fits in
           your maximum spell points; holding it reserves its usual share.
     skills:
       Learning:

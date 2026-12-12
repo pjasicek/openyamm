@@ -3,8 +3,8 @@
 # The Workbench's Crafting tab offers these; MawCraftingRules does the operations. Item names, icons, sizes and selling
 # values are item rows 1041-1070 (content/items_patch.txt).
 #
-# gems: the twenty tiers are items first_item .. first_item + 19; `combine` gems of a tier make one of the next.
-#   shop_prices: buy-screen prices by tier (MAW's reagentPrices). Drops and shops stock tiers up to drop_max_tier.
+# gems: each of the two runs has twenty tiers; `combine` gems of a tier make one of the next.
+#   shop_prices: buy-screen prices by tier within each run. Drops and shops stock tiers up to drop_max_tier.
 # materials: <item id>:
 #   operation                 what the material does to an item (MawCraftingRules)
 #   shop_price, shop_weight   buy-screen price and weight among the specials a shop stocks (none: never sold)
@@ -16,6 +16,7 @@
 
 gems:
   first_item: 1041
+  celestial_first_item: 13020
   tiers: 20
   drop_max_tier: 16
   combine: 3

@@ -1026,7 +1026,8 @@ public:
     int withdrawBankGold(int amount);
     int depositAllGoldToBank();
     int withdrawAllBankGold();
-    // Full at five members, at one in a solo run: nobody joins a solo run (setSoloRun).
+    // Both dedicated Solo and a one-hero challenge block recruitment.
+    bool recruitmentLocked() const;
     bool isFull() const;
     bool recruitRosterMember(const RosterEntry &rosterEntry);
     bool recruitCharacter(const Character &character);

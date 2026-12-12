@@ -375,7 +375,8 @@ public:
         size_t memberIndex,
         int damage,
         CombatDamageType type,
-        bool indoor) const;
+        bool indoor,
+        bool eventTargetsAll = false) const;
     // How fast a party member's missile turns toward the actor it was aimed at, in radians per second; 0 (Standard)
     // flies straight.
     virtual float partyMissileHomingTurnRate() const;

@@ -146,7 +146,8 @@ uint32_t MawSkillRules::skillRaiseCost(const Character &character, const std::st
     const uint32_t newLevel = pSkill != nullptr ? pSkill->level + 1 : 1;
     const bool hybrid = mawIsHybridClass(character.className);
 
-    if (!mawIsSharedCostSkill(canonicalSkill, hybrid))
+    if (!mawIsSharedCostSkill(canonicalSkill, hybrid)
+        || (mawShamanAusterity(m_rules, character) && mawIsSharedCostSkill(canonicalSkill, true)))
     {
         return newLevel;
     }
@@ -457,7 +458,8 @@ bool MawSkillRules::resetSkills(Character &character) const
             remembered = std::max(remembered, skill.mastery);
         }
 
-        if (mawIsSharedCostSkill(canonical, hybrid))
+        if (mawIsSharedCostSkill(canonical, hybrid)
+            && !(mawShamanAusterity(m_rules, character) && mawIsSharedCostSkill(canonical, true)))
         {
             sharedLevels.push_back(skill.level);
         }
@@ -504,6 +506,13 @@ void MawSkillRules::applyStatBonuses(Character &member) const
             const int total = int(member.*stats[index].first) + member.magicalBonuses.*stats[index].second;
             member.magicalBonuses.*stats[index].second += int(mawRound(std::max(total, 0) * percent / 100));
         }
+    }
+
+    // A Meditation potion shares the equipment cap, including for a character without the skill.
+    if (auto bonus = member.itemSkillBonuses.find("Meditation"); bonus != member.itemSkillBonuses.end())
+    {
+        const CharacterSkill *pSkill = member.findSkill("Meditation");
+        bonus->second = std::min(bonus->second, pSkill != nullptr ? int(pSkill->level) : 0);
     }
 
     // With its bonuses a skill reaches at most 1023 (MaxSkillVal 0x3FF), a capped one twice its cap (S:198-212);
@@ -554,6 +563,11 @@ void MawSkillRules::applyResourceBonuses(Character &member) const
     const double bodybuildingBonus =
         (fullHealth + enduranceBonus) * BodybuildingPercent[size_t(bodybuildingMastery)] * 0.01 * bodybuilding;
     member.magicalBonuses.maxHealth += int(enduranceBonus + bodybuildingBonus);
+
+    if (mawWornItemCount(member, {1324}) > 0)
+    {
+        member.magicalBonuses.maxHealth = 1 - member.maxHealth - member.permanentBonuses.maxHealth;
+    }
 
     // Enlightenment's base also counts Meditation, which adds no SP of its own (IT:3131-3146).
     const auto [enlightenment, enlightenmentMastery] = skill("Enlightenment");
@@ -687,16 +701,28 @@ SkillTooltipText MawSkillRules::skillTooltip(
     // MAW's tooltip shows the Ascension growth alone, without the cut of every damage spell.
     // Austerity's Ascension spell formula shows its own Ascension part (spellAddAscension, spellDiceAscension).
     const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
-    values["asc_damage_scaling"] = std::round(
-        100 * ((austerity ? MawAusteritySpell.diceAscension(ascension) : mawSpellDiceScale(ascension)) * share - 1));
-    values["asc_damage_base"] = std::round(
-        100 * ((austerity ? MawAusteritySpell.addAscension(ascension) : mawSpellAddScale(ascension)) * share - 1));
+    double scaling = MawAusteritySpell.diceAscension(ascension);
+    double base = MawAusteritySpell.addAscension(ascension);
+    if (!austerity)
+    {
+        const auto [startBase, startDie] = model.spellParts(30, 0);
+        const auto [raisedBase, raisedDie] = model.spellParts(30, ascension);
+        scaling = raisedDie / startDie;
+        base = raisedBase / startBase;
+    }
+    values["asc_damage_scaling"] = std::round(100 * (scaling * share - 1));
+    values["asc_damage_base"] = std::round(100 * (base * share - 1));
     values["asc_heal_scaling"] = 100 * ((1 + 0.02 * healAscension) * std::pow(1.015, healAscension) * share - 1);
     values["asc_heal_base"] =
         100 * ((1 + 0.01 * healAscension * healAscension) * std::pow(1.015, healAscension) * share - 1);
-    values["asc_mana"] =
-        mawSpellManaCost(MawSpellCategory::Damage, 1000, costAscension.skill, costAscension.mastery, 1) * share / 10.0
-        - 100;
+    const MawAscension damageRank = mawAscension(m_rules, character, MawAscensionUse::Damage);
+    const MawAscension manaRank = mawShamanAusterity(m_rules, character) ? damageRank : costAscension;
+    double manaScale = model.damageManaScale(manaRank.skill, int(manaRank.mastery));
+    if (line == "shaman" && !austerity)
+    {
+        manaScale = 1 + (manaScale - 1) / 4;
+    }
+    values["asc_mana"] = 100 * (manaScale * share - 1);
     values["asc_cc_mana"] =
         mawSpellManaCost(MawSpellCategory::CrowdControl, 1000, costAscension.skill, costAscension.mastery, 1) / 10.0
         - 100;
@@ -736,23 +762,24 @@ SkillTooltipText MawSkillRules::skillTooltip(
     }
 
     // The class schools: a cut of 1 - 1 / (1 + s / 100), the Shaman's Fire share and Spirit percent, the Seraph's
-    // Mind damage s (m + 1) / 2, an Elementalist's progress.
+    // Mind damage s (m + 2), an Elementalist's progress.
     values["school_cut"] = 100 * (1 - 1 / (1 + level / 100));
     values["school_share"] = level / 10;
     values["school_percent"] = level;
-    values["school_damage"] = std::round(level * (int(mastery) + 1) / 2);
+    values["school_damage"] = level * (int(mastery) + 2);
     // The class schools' live numbers: the Shaman's Water and the Seraph's Spirit flat cut, the Shaman's Mind and Body
     // returns, the Seraph's Body heal (SkillTooltip.lua:351-424, TXT-2-11).
     values["school_flat_cut"] =
         mawClassDefense(m_rules, character, int(std::max<size_t>(1, party.members().size()))).flatReduction;
-    values["mind_sp"] = mawShamanMindSpellPoints(character);
-    values["body_hp"] = mawShamanBodyHeal(character);
-    // An Austerity Shaman's reference rank and Fire and Earth percents, to one decimal (SkillTooltip.lua:399-406).
+    values["mind_sp"] = mawShamanMindSpellPoints(m_rules, character);
+    values["body_hp"] = mawShamanBodyHeal(m_rules, character);
     values["shaman_reference"] = std::round(mawShamanSchoolReference(m_rules, character));
-    values["shaman_fire_pct"] = std::round(
-        MawShamanAusterity.fire * mawShamanSchoolFactor(m_rules, character, "FireMagic") * 1000) / 10;
-    values["shaman_earth_pct"] = std::round(
-        MawShamanAusterity.earth * mawShamanSchoolFactor(m_rules, character, "EarthMagic") * 1000) / 10;
+    if (mawShamanAusterity(m_rules, character))
+    {
+        values["school_cut"] = 100 * (1 - 1 / (1 + std::pow(level, 1.25) / 120));
+        values["school_percent"] = std::pow(level, 1.25);
+        values["school_damage"] = level * level / 7;
+    }
     values["seraph_heal"] = mawSeraphBodyHeal(m_rules, character, party);
     // Dragons' Fangs and Scales grow with the level up to 600, 900 in Beyond Madness.
     values["dragon_level_cap"] =
@@ -1839,11 +1866,24 @@ const ImplantShare &MawSkillRules::implantShare(const ImplantComponent &componen
 SkillMastery MawSkillRules::masteryCap(
     const Character &character, const std::string &canonicalSkill, SkillMastery classCap) const
 {
-    // Austerity: the Shaman line tops out at Expert Dagger, Sekhem and Marabou too (shamanAusterityClasses,
-    // zzClasses.lua:84-96; MAW ade59c61). A mastery already learned stays.
-    if (canonicalSkill == "Dagger" && mawShamanAusterity(m_rules, character))
+    if (mawShamanAusterity(m_rules, character))
     {
-        return std::min(classCap, SkillMastery::Expert);
+        if (canonicalSkill == "Learning")
+        {
+            return SkillMastery::Normal;
+        }
+        if (canonicalSkill == "Dagger" || canonicalSkill == "ChainArmor")
+        {
+            return std::min(classCap, SkillMastery::Expert);
+        }
+        if (canonicalSkill == "LeatherArmor")
+        {
+            return std::min(classCap, SkillMastery::Master);
+        }
+        if (canonicalSkill == "Bodybuilding")
+        {
+            classCap = std::min(classCap, SkillMastery::Normal);
+        }
     }
 
     // Lone Discipline (solo run), whatever the class (class_extra.txt promotion steps: 1 the first promotion, 2 the

@@ -85,7 +85,8 @@ public:
     // (0 when there is none).
     virtual int gemTier(uint32_t itemId) const;
     virtual int gemCombineCount() const;
-    virtual uint32_t combinedGem(uint32_t itemId) const;
+    virtual uint32_t gemItemId(int tier) const;
+    uint32_t combinedGem(uint32_t itemId) const;
     // What crafting can still do to an item, for the Workbench's item panel (MAW: its power against the Crafting
     // Cube's cap, how far gems raise each enchantment, what the Hourglass and the Eye of Void would add). Standard:
     // nothing.

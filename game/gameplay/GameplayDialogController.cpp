@@ -4008,10 +4008,12 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
         const EventRuntimeState::DialogueOfferState invite = *context.eventRuntimeState.dialogueState.currentOffer;
         context.eventRuntimeState.dialogueState.currentOffer.reset();
 
-        // A solo run takes nobody in: the companion stays where it is, not sent to the Adventurer's Inn.
-        if (context.pParty->soloRun())
+        // A locked party leaves the companion in place, including the inn roster.
+        if (context.pParty->recruitmentLocked())
         {
-            context.eventRuntimeState.messages.push_back(Engine::tr("You travel alone: nobody joins a solo run."));
+            context.eventRuntimeState.messages.push_back(context.pParty->soloRun()
+                ? Engine::tr("You travel alone: nobody joins a solo run.")
+                : Engine::tr("You cannot recruit companions in a one-hero MAW party."));
             setPendingDialogueContext(
                 context.eventRuntimeState,
                 DialogueContextKind::NpcTalk,

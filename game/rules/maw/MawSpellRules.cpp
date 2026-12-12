@@ -76,7 +76,9 @@ std::pair<MawHealSpell, double> casterHeal(
     }
 
     MawHealSpell scaled = heal;
-    const double shaman = spellId != 77 ? 1 + mawShamanSchoolSum(caster) / 400 : 1;
+    const double shaman = spellId != 77
+        ? 1 + mawShamanSchoolSum(caster) / (mawShamanAusterity(rules, caster) ? 260 : 400)
+        : 1;
     // Each cast heals its share of MAW's, as it no longer slows with Ascension (mawCasterAscensionShare).
     const double share = mawCasterAscensionShare(rules, caster, spellId);
     scaled.base *= shaman * share;
@@ -104,9 +106,6 @@ uint32_t auraBuffSkill(const MawAuraSource &source)
 
 // A scroll read in a solo run holds its aura for a game day, wherever the party goes.
 constexpr double SoloScrollAuraMinutes = 24.0 * 60.0;
-// Divine Intervention's wait between two casts of one caster: a game day (DIVINE_INTERVENTION_COOLDOWN).
-constexpr float DivineInterventionMinutes = 24.0f * 60.0f;
-
 // The time an aura's buff is set to: a timed aura's time left, else AuraSeconds.
 float auraBuffSeconds(const MawAuraSource &source)
 {
@@ -401,7 +400,7 @@ SpellTooltipText MawSpellRules::spellTooltip(const Party &party, const Character
     const uint32_t spellId = uint32_t(spell.id);
     const std::string line = mawClassLine(caster.className);
     // Austerity's own texts (texts.yml variants) over the ruleset's, under the class line's, and over them a focused
-    // caster's (Immolation's flat burn, DEVIATIONS 143).
+    // caster's (the cost of taking up Immolation).
     std::vector<std::string> variants;
 
     if (austerity(m_rules))
@@ -454,7 +453,7 @@ SpellTooltipText MawSpellRules::spellTooltip(const Party &party, const Character
         values["skill"] = schoolLevel;
         values["cost"] = manaCost(castAt(mastery), spellNumbersAtMastery(spell, mastery).manaCost);
 
-        if (const std::optional<MawSpellDice> dice = mawCasterSpellDice(m_rules, caster, spell))
+        if (const std::optional<MawSpellDice> dice = mawCasterSpellDice(m_rules, caster, spell, mastery))
         {
             const double percent = spell.damagePercents[masteryIndex] / 100.0;
             values["add"] = dice->add;
@@ -488,8 +487,9 @@ SpellTooltipText MawSpellRules::spellTooltip(const Party &party, const Character
         // against a monster of the caster's level (ascendCCTooltips, SP:2522-2541; MAW da0d7bc0).
         if (const MawCrowdControlSpell *pOld = austerity(m_rules) ? mawOldCrowdControlSpell(spellId) : nullptr)
         {
+            const bool alone = !m_rules.options().soloRun && party.members().size() == 1;
             values["cc_seconds"] = spellId == 34 ? 2.0 + schoolLevel * std::max(1, int(mastery)) / 128.0
-                                                 : 2 * pOld->oldMinutes;
+                                                 : (alone ? 6 : 2) * pOld->oldMinutes;
             values["cc_chance"] =
                 mawRound(100 * mawOldCrowdControlTooltipChance(*pOld, int(caster.level), schoolLevel));
             values["cc_chance_step"] = 100 * pOld->chanceMult;
@@ -672,7 +672,9 @@ void MawSpellRules::afterCast(
 
     if (pCaster != nullptr && spellId == spellIdValue(SpellId::DivineIntervention))
     {
-        pCaster->rulesetState.divineInterventionReadyGameMinutes = party.gameMinutes() + DivineInterventionMinutes;
+        // Divine Intervention refreshes at the same dawn as Armageddon.
+        const int32_t nextDay = ArcaneSpell::dailySpellDay(party.gameMinutes()) + 1;
+        pCaster->rulesetState.divineInterventionReadyGameMinutes = 180.0f + nextDay * 1440.0f;
     }
 
     // A solo run's Spell Surge is spent by the damaging cast it made free; a heal or a buff leaves it armed.
@@ -814,14 +816,30 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
         return int(std::ceil(std::pow(std::min(double(caster.level), 255.0), 1.4) / 12.5 * personality));
     }
 
-    // An Elementalist's stacks raise the base and then the whole cost (SP:2270-2272).
-    if (mawClassLine(caster.className) == "elementalist" && mawElementalistOffensiveSpell(spellId))
+    const bool shaman = mawClassLine(caster.className) == "shaman";
+    const auto costShare = [&](double multiplier)
     {
-        const MawAscension ascension = mawAscension(caster, MawAscensionUse::Cost);
-        const int stacks = m_rules.classRuntime(caster).elementalStacks;
-        const double ascended = mawRound(
-            (tableCost + stacks) * (1 + 0.125 * ascension.skill) * std::pow(1.04, ascension.skill) * 0.5);
-        return int(std::min(std::ceil(ascended * (1 + 0.075 * stacks) * personality), double(MawMaximumManaCost)));
+        return shaman && !austerity(m_rules) ? 1 + (multiplier - 1) / 4 : multiplier;
+    };
+    if (category == MawSpellCategory::Damage && spellId <= 132)
+    {
+        const MawAscension ascension = mawAscension(m_rules, caster, MawAscensionUse::Damage);
+        MawBalanceModel &model = m_rules.model(1);
+        const double rank = shaman && !austerity(m_rules) ? mawAscension(caster, MawAscensionUse::Cost).skill
+                                                         : ascension.skill;
+        const double raised = model.damageBaseCost(tableCost, rank);
+        double scale = costShare(model.damageManaScale(rank, int(ascension.mastery)));
+        if (mawShamanAusterity(m_rules, caster))
+        {
+            scale *= std::pow(1 + mawShamanSchoolSum(caster) / 130, 1.75);
+        }
+        double cost = (shaman ? tableCost + (raised - tableCost) / 4 : raised) * scale;
+        if (mawClassLine(caster.className) == "elementalist" && mawElementalistOffensiveSpell(spellId))
+        {
+            const int stacks = m_rules.classRuntime(caster).elementalStacks;
+            cost = mawRound((raised + stacks) * scale) * (1 + 0.075 * stacks);
+        }
+        return int(std::min(std::ceil(cost * personality), double(MawMaximumManaCost)));
     }
 
     int baseCost = tableCost;
@@ -833,25 +851,11 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
     }
 
     const MawAscension ascension = mawAscension(caster, MawAscensionUse::Cost);
-    const int cost = mawSpellManaCost(category, baseCost, ascension.skill, ascension.mastery, personality);
-
-    // Austerity's Shaman: damage spells cost the table's x (1 + school sum / 200)^2 instead of Ascension's growth, as
-    // their damage grows; heals but Power Cure keep it and cost x (1 + sum / 400) on top (Formulas.shamanSpellCostMult,
-    // shamanHealCostMult; SP:2469-2475, 2743-2754; MAW 40fd209a, ade59c61).
-    if (mawShamanAusterity(m_rules, caster))
+    const int cost = mawSpellManaCost(category, baseCost, ascension.skill, ascension.mastery, personality,
+        shaman && !austerity(m_rules));
+    if (mawShamanAusterity(m_rules, caster) && category == MawSpellCategory::Heal && spellId != 77)
     {
-        const double sum = mawShamanSchoolSum(caster);
-
-        if (category == MawSpellCategory::Damage)
-        {
-            return int(std::min(std::ceil(baseCost * std::pow(1 + sum / 200, 2) * personality),
-                double(MawMaximumManaCost)));
-        }
-
-        if (category == MawSpellCategory::Heal && spellId != 77)
-        {
-            return int(std::min(mawRound(cost * (1 + sum / 400)), double(MawMaximumManaCost)));
-        }
+        return int(std::min(mawRound(cost * (1 + mawShamanSchoolSum(caster) / 260)), double(MawMaximumManaCost)));
     }
 
     return cost;
@@ -869,6 +873,13 @@ int MawSpellRules::recoveryTicks(const CharacterSpellCast &cast, int tableTicks)
         && (mawSpellCategory(spellId) != MawSpellCategory::CrowdControl || austerity(m_rules));
     const std::optional<double> slower = m_rules.mapAffix(MawMapAffix::PlayerSpellRecovery);
     const int slowed = slower && normalPath ? int(mawRound(ticks / (1 - *slower / 100))) : ticks;
+    // Weapon-paced spells already use the reduced attack delay.
+    const bool weaponPaced = cast.pItemTable && (line == "death_knight" || line == "assassin" || spellId == FlameBlast);
+    if (!weaponPaced && m_rules.gameRules().experience.oneHeroChallenge(*cast.pCaster))
+    {
+        return int(mawRound(slowed * 0.7));
+    }
+
     // A solo run's Onslaught speeds every recovery, a cast's as a weapon attack's (user, 2026-11-18).
     return m_rules.options().soloRun
         ? int(std::lround(slowed * MawSoloTalents::attackRecoveryScale(*cast.pCaster)))
@@ -1351,6 +1362,11 @@ bool MawSpellRules::castSourceBuff(Party &party, uint32_t spellId, BuffSource so
     return true;
 }
 
+bool MawSpellRules::immolationRequiresSight() const
+{
+    return austerity(m_rules);
+}
+
 std::optional<int> MawSpellRules::auraDamage(const Party &party, uint32_t spellId) const
 {
     const std::optional<MawAuraSource> source = m_rules.activeAura(spellId);
@@ -1373,14 +1389,7 @@ std::optional<int> MawSpellRules::auraDamage(const Party &party, uint32_t spellI
     cast.skillLevel = uint32_t(std::max(1.0, source->skill));
     cast.partyCount = int(std::max<size_t>(1, party.members().size()));
 
-    // A focused holder's burn is MAW's: its tick passes the buff's unset power as the skill, so it rolls no dice and
-    // deals only the focused flat part (SP:2163-2173 with ascendSpellDamage's focused branch). Everyone else's keeps
-    // the dice per point of skill (DEVIATIONS 143).
-    if (mawFocusedCast(m_rules, *pHolder, spellId))
-    {
-        cast.skillLevel = 0;
-    }
-
+    // Immolation has no flat damage in 3c6c990f. Both casts need the holder's Fire skill.
     return m_rules.gameRules().combat.rollSpellDamage(cast);
 }
 
@@ -1593,6 +1602,22 @@ std::unordered_map<uint32_t, MawAuraSource> MawSpellRules::ownAuraSources(const 
         }
     }
 
+    for (const Character &member : party.members())
+    {
+        if (mawWornItemCount(member, {534}) > 0)
+        {
+            sources.try_emplace(ProtectionFromMagic, MawAuraSource{50, 4, 0, 0, 0});
+        }
+        if (mawWornItemCount(member, {536}) > 0)
+        {
+            constexpr int FullPower = 200;
+            const double fate = mawPotionAuraSkill(47, FullPower);
+            if (sources[47].skill < fate)
+            {
+                sources[47] = MawAuraSource{fate, 3, mawPotionAuraLevel(FullPower), 0, 0};
+            }
+        }
+    }
     return sources;
 }
 
@@ -2037,8 +2062,9 @@ std::optional<float> MawSpellRules::crowdControlSeconds(const CrowdControlCast &
             return 0.0f;
         }
 
+        const bool alone = !m_rules.options().soloRun && cast.partySize == 1;
         return cast.spellId == Stun ? float(2.0 + double(cast.skillLevel) * std::max(1, int(cast.mastery)) / 128.0)
-                                    : float(2 * pOld->oldMinutes);
+                                    : float((alone ? 6 : 2) * pOld->oldMinutes);
     }
 
     // Stun keeps a success roll; it paralyses one game minute plus skill x mastery ticks (TW:50-58), through

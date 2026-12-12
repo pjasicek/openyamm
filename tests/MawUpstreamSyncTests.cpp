@@ -90,8 +90,8 @@ TEST_CASE("Under MAW each caster may cast Divine Intervention once a game day (i
     CHECK_FALSE(spells.castRefusal(party, 1, divineIntervention).has_value());
     CHECK_FALSE(spells.castRefusal(party, 0, 68).has_value());
 
-    party.setGameMinutes(1000.0f + 24 * 60 - 1);
+    party.setGameMinutes((24 + 3) * 60 - 1);
     CHECK(spells.castRefusal(party, 0, divineIntervention).has_value());
-    party.setGameMinutes(1000.0f + 24 * 60);
+    party.setGameMinutes((24 + 3) * 60);
     CHECK_FALSE(spells.castRefusal(party, 0, divineIntervention).has_value());
 }

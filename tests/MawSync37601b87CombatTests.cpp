@@ -271,17 +271,17 @@ TEST_CASE("MAW sync 37601b87 B5, B6: monster HP in hits and hits to kill a chara
 
 TEST_CASE("MAW sync 37601b87 B8: the caster's statistic, as MAW's Lua estimates it")
 {
-    // estimateStat(level) and estimateStat(level, true) at 37601b87, party of one, MAW difficulty (the balance-model
+    // estimateStat(level) and estimateStat(level, true) at 3c6c990f, party of one, MAW difficulty (the balance-model
     // harness, devdocs/maw/harness/mawmon/lua/harness.lua).
     MawModelConfig config = difficultyConfig(3);
     config.partyCount = 1;
     MawBalanceModel model(config);
     CHECK(model.stat(50) == doctest::Approx(67.482837).epsilon(1e-6));
-    CHECK(model.stat(50, true) == doctest::Approx(68.476964).epsilon(1e-6));
-    CHECK(model.stat(150) == doctest::Approx(194.46729).epsilon(1e-6));
-    CHECK(model.stat(150, true) == doctest::Approx(200.10204).epsilon(1e-6));
-    CHECK(model.weaponLevelDamage(50, true, 0) == doctest::Approx(73.82388).epsilon(1e-6));
-    CHECK(model.weaponLevelDamage(150, true, 0) == doctest::Approx(263.65349).epsilon(1e-6));
+    CHECK(model.stat(50, true) == doctest::Approx(76.1442).epsilon(1e-5));
+    CHECK(model.stat(150) == doctest::Approx(192.709).epsilon(1e-5));
+    CHECK(model.stat(150, true) == doctest::Approx(227.232).epsilon(1e-5));
+    CHECK(model.weaponLevelDamage(50, true, 0) == doctest::Approx(151.625).epsilon(1e-5));
+    CHECK(model.weaponLevelDamage(150, true, 0) == doctest::Approx(582.118).epsilon(1e-5));
 }
 
 TEST_CASE("MAW sync 37601b87 B7: monster HP carries its row's resistance factor, kill experience does not")

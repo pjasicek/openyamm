@@ -9676,6 +9676,13 @@ void OutdoorWorldRuntime::burnWithImmolation(PlayerId player, const Party &party
             continue;
         }
 
+        if (party.rules().spells.immolationRequiresSight()
+            && !hasLineOfSight(partyX, partyY, partyZ + PartyTargetHeightOffset, actor.preciseX, actor.preciseY,
+                actor.preciseZ + std::max(24.0f, actor.height * 0.5f)))
+        {
+            continue;
+        }
+
         ++affectedActors;
         spawnImmediateSpellVisual(
             spellId,

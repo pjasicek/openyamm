@@ -813,3 +813,13 @@ TEST_CASE("MAW skill popups preview what one more point does to the power rows, 
     party.member(0)->skillPoints = 0;
     CHECK_EQ(footer("Bodybuilding").find("With one more point"), std::string::npos);
 }
+
+TEST_CASE("MAW Meditation potions cannot more than double trained Meditation")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    Character member;
+    member.skills["Meditation"] = {"Meditation", 4, SkillMastery::Normal};
+    member.itemSkillBonuses["Meditation"] = 10;
+    rules.gameRules().skills.applyStatBonuses(member);
+    CHECK_EQ(member.itemSkillBonuses["Meditation"], 4);
+}

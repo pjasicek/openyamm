@@ -56,7 +56,8 @@ public:
         size_t memberIndex,
         int damage,
         CombatDamageType type,
-        bool indoor) const override;
+        bool indoor,
+        bool eventTargetsAll = false) const override;
     int rollSpellDamage(const CharacterSpellCast &cast, bool *pCritical = nullptr) const override;
     // The least and the most of the roll below without a crit, and the spell crit (the class spells' blow crit).
     std::optional<SpellDamagePreview> spellDamagePreview(const CharacterSpellCast &cast) const override;
@@ -187,7 +188,8 @@ private:
         const StandardItemEnchantTable *pStandardTable,
         const SpecialItemEnchantTable *pSpecialTable,
         CombatDamageType type,
-        int partyCount) const;
+        int partyCount,
+        bool eventTargetsAll = false) const;
     // A hit of `damage` on the member after their armour or resistances (calcMawDamage), measured against
     // attackerLevel, with a dimension map's affixes on armour and resistance and legendaries 18 and 22.
     int mitigatedDamage(const CharacterDamageHit &hit, double damage, double attackerLevel) const;
@@ -275,8 +277,8 @@ struct MawPowerReport
 int mawSeraphBodyHeal(const MawRules &rules, const Character &seraph, const Party &party);
 // A Shaman's melee blow returns s^1.25 SP from Mind and max(round(FullHP^0.5 s^1.5 / 70 (0.5 + m/2)), s) HP from Body,
 // at the trained levels (DM:673-693).
-double mawShamanMindSpellPoints(const Character &shaman);
-int mawShamanBodyHeal(const Character &shaman);
+double mawShamanMindSpellPoints(const MawRules &rules, const Character &shaman);
+int mawShamanBodyHeal(const MawRules &rules, const Character &shaman);
 
 // A Mace's (15 %) or Staff's (10 %) chance to paralyse a monster of this level with a blow from Master up, 0 below
 // or with another weapon: skill / reference skill x share x speed multiplier / min(1 + L / 150, 3) (DM:599-610).
@@ -316,7 +318,8 @@ std::optional<std::string> mawStrongestSchoolSpell(
 
 // The dice and flat damage per point a MAW damage spell rolls for the caster (Ascension, Empower Magic, an
 // Elementalist's stacks), or nothing for a spell MAW leaves to the engine.
-std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Character &caster, const SpellEntry &spell);
+std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Character &caster, const SpellEntry &spell,
+    SkillMastery mastery = SkillMastery::None);
 
 // The share of MAW's damage, healing and mana a cast gives and costs, which MAW would slow with Ascension instead
 // (mawAscensionCastShare): damage and heal spells, not the Death Knight's or Assassin's weapon casts, Flame Blast,

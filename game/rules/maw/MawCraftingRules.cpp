@@ -27,7 +27,7 @@ constexpr int LastResistanceEnchant = 16;
 constexpr int MaxQualityPercent = 20;
 // An artifact's step (CUBE_QUALITY_STEP_ARTIFACT; 2 until MAW f178d17c, when the quality began to raise its bonuses).
 constexpr int ArtifactQualityStep = 1;
-constexpr int ItemPowerCap = 120;
+constexpr int ItemPowerCap = 240;
 constexpr int EnchantItemMaxPower = 500;
 constexpr int SecondEnchantMaxStrength = 65535;
 // The strongest special pool, MAW's SPCITEMS level D.
@@ -316,11 +316,9 @@ int MawCraftingRules::gemCombineCount() const
     return m_rules.craftingData().gemCombineCount();
 }
 
-uint32_t MawCraftingRules::combinedGem(uint32_t itemId) const
+uint32_t MawCraftingRules::gemItemId(int tier) const
 {
-    const MawCraftingData &data = m_rules.craftingData();
-    const int tier = data.gemTier(itemId);
-    return tier > 0 && tier < data.gemTiers() ? data.gemItemId(tier + 1) : 0;
+    return m_rules.craftingData().gemItemId(tier);
 }
 
 std::vector<std::string> MawCraftingRules::craftOutlook(
@@ -359,7 +357,8 @@ std::vector<std::string> MawCraftingRules::craftOutlook(
 
         if (hasSecondEnchant(target))
         {
-            reach(target.rulesetFields.secondStandardEnchantId, target.rulesetFields.secondStandardEnchantPower, false);
+            reach(target.rulesetFields.secondStandardEnchantId, target.rulesetFields.secondStandardEnchantPower,
+                isSkillEnchant(target.rulesetFields.secondStandardEnchantId));
         }
     }
 
@@ -431,9 +430,9 @@ MawCraftingRules::Forecast MawCraftingRules::forecast(const InventoryItem &targe
 
 int MawCraftingRules::primordialMaxStrength() const
 {
-    // Exact arithmetic: MAW's ceil(100 x 1.1) is 111 in floating point, which made Doom's cap 139 (DEVIATIONS.md).
+    // Do not round an exact integer up due to floating-point error.
     const double enchantPower = m_rules.lootConfig().enchantPower;
-    return int(mawRound(std::ceil(100 * enchantPower - 1e-9) * 25 / 20));
+    return int(mawRound(std::ceil(200 * enchantPower - 1e-9) * 25 / 20));
 }
 
 int MawCraftingRules::gemCap(int tier, double slotMultiplier, bool skillEnchant) const
@@ -700,7 +699,8 @@ CraftResult MawCraftingRules::raiseEnchant(
     const double slot = slotMultiplier(definition);
     const bool skill = isSkillEnchant(item.standardEnchantId);
     const int cap1 = gemCap(tier, slot, skill);
-    const int cap2 = gemCap(tier, slot, false);
+    const bool secondSkill = isSkillEnchant(item.rulesetFields.secondStandardEnchantId);
+    const int cap2 = gemCap(tier, slot, secondSkill);
     uint16_t &strength2 = item.rulesetFields.secondStandardEnchantPower;
     const double fraction1 =
         item.standardEnchantId != 0 ? double(item.standardEnchantPower) / cap1 : std::numeric_limits<double>::max();
@@ -715,10 +715,10 @@ CraftResult MawCraftingRules::raiseEnchant(
     }
     else if (fraction2 <= fraction1 && strength2 < cap2 && strength2 < SecondEnchantMaxStrength)
     {
-        strength2 = uint16_t(std::min({strength2 + 3, cap2, SecondEnchantMaxStrength}));
+        strength2 = uint16_t(std::min({strength2 + (secondSkill ? 1 : 3), cap2, SecondEnchantMaxStrength}));
         result.summary = Engine::tr("{stat} +{amount} (cap {cap})",
             {{"stat", mawEnchantStatName(context.pStandardEnchantTable, item.rulesetFields.secondStandardEnchantId)},
-                {"amount", 3}, {"cap", cap2}});
+                {"amount", secondSkill ? 1 : 3}, {"cap", cap2}});
     }
     else
     {
@@ -827,21 +827,20 @@ CraftResult MawCraftingRules::addSecondEnchant(
         return refuse(result, Engine::tr("Already has a second enchantment"));
     }
 
-    // A stat (rings: also a resistance) other than the first, near its strength: x (1 to 1.25), capped at 100 x the
-    // difficulty's multiplier x the slot multiplier.
+    const int lastBase = isRing(definition) ? LastResistanceEnchant : 10;
     int type = item.standardEnchantId;
-
     while (type == item.standardEnchantId)
     {
-        type = uniform(rng, 1, isRing(definition) ? LastResistanceEnchant : 10);
+        const int pick = uniform(rng, 1, lastBase + LastSkillEnchant - FirstSkillEnchant + 1);
+        type = pick <= lastBase ? pick : FirstSkillEnchant + pick - lastBase - 1;
     }
-
-    static constexpr std::array<double, 10> DifficultyMultipliers = {1, 1, 1, 1, 1.05, 1.1, 1.2, 1.5, 1.5, 1.5};
-    const int difficulty = std::clamp(m_rules.lootConfig().difficulty, 0, 9);
-    const double cap = std::min(100 * DifficultyMultipliers[size_t(difficulty)] * slotMultiplier(definition),
-        double(SecondEnchantMaxStrength));
-    const double roll = std::uniform_real_distribution<double>(0.0, 1.0)(rng);
-    const int strength = int(std::min(mawRound(item.standardEnchantPower * (1 + 0.25 * roll)), cap));
+    int strength = item.standardEnchantPower;
+    if (isSkillEnchant(type) && !isSkillEnchant(item.standardEnchantId))
+    {
+        const double slot = slotMultiplier(definition);
+        const double roll = strength / slot;
+        strength = int(std::ceil(std::ceil(std::max(std::sqrt(roll), roll / 10)) * slot));
+    }
     item.rulesetFields.secondStandardEnchantId = uint16_t(type);
     item.rulesetFields.secondStandardEnchantPower = uint16_t(strength);
     result.possible = true;
@@ -1259,6 +1258,7 @@ std::optional<std::string> MawCraftingRules::materialDescription(const Inventory
         {"helm", gemCap(tier, 1.25, false)},
         {"ring", gemCap(tier, 0.75, false)},
         {"drop_max_tier", data.gemDropMaxTier()},
+        {"upper_drop_max_tier", data.gemTiers() / 2 + data.gemDropMaxTier()},
         {"tiers", data.gemTiers()},
         {"combine", gemCombineCount()},
     });

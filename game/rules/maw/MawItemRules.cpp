@@ -42,7 +42,6 @@ namespace
 constexpr int FirstSkillEnchant = 17;
 constexpr int LastSkillEnchant = 24;
 constexpr int ArmsmasterEnchant = 22;
-constexpr int DodgeEnchant = 23;
 constexpr int UnarmedEnchant = 24;
 constexpr int HitPointsEnchant = 8;
 constexpr int SpellPointsEnchant = 9;
@@ -855,7 +854,8 @@ namespace
 
 // The words items.yml gives an artifact's on-hit damage kind and the monsters it hurts more, translated where the
 // tooltip names them; Fire, Air and the other schools are marked with mawSpecialText's.
-[[maybe_unused]] constexpr std::array<std::string_view, 7> ArtifactHitWords = {Engine::trNoop("Physical"),
+[[maybe_unused]] constexpr std::array<std::string_view, 9> ArtifactHitWords = {Engine::trNoop("Physical"),
+    Engine::trNoop("Elements"), Engine::trNoop("Poison"),
     Engine::trNoop("Ogre"), Engine::trNoop("Dragon"), Engine::trNoop("Demon"), Engine::trNoop("Elemental"),
     Engine::trNoop("Elf"), Engine::trNoop("Undead")};
 
@@ -863,7 +863,8 @@ namespace
 std::string enchantSkillName(int type)
 {
     static const std::array<const char *, 8> Skills = {
-        "Alchemy", "RepairItem", "DisarmTraps", "IdentifyItem", "IdentifyMonster", "Armsmaster", "Dodging", "Unarmed",
+        "Alchemy", "RepairItem", "DisarmTraps", "IdentifyItem", "IdentifyMonster",
+        "Armsmaster", "Armsmaster", "Unarmed",
     };
     return isSkillEnchant(type) ? Skills[size_t(type - FirstSkillEnchant)] : std::string();
 }
@@ -1556,19 +1557,13 @@ void MawItemRules::rollRarityEnchantments(
         type1 = rollEnchantType(ring, rng);
         strength1 = rollStrength();
 
-        // A tenth of first enchantments raise a skill instead; Dodge on chain or plate and Unarmed on a weapon other
-        // than a staff or a club become Armsmaster (IT:1175-1182).
+        // A tenth of first enchantments raise a skill. Both 22 and 23 now raise Armsmaster.
         if (uniform(rng, 1, 10) == 10)
         {
             type1 = uniform(rng, FirstSkillEnchant, LastSkillEnchant);
             const std::string skill = canonicalSkillName(itemDefinition.skillGroup);
 
-            if (type1 == DodgeEnchant && itemDefinition.equipStat == "Armor"
-                && (skill == "ChainArmor" || skill == "PlateArmor"))
-            {
-                type1 = ArmsmasterEnchant;
-            }
-            else if (type1 == UnarmedEnchant && isWeapon(itemDefinition) && skill != "Staff" && skill != "Club")
+            if (type1 == UnarmedEnchant && isWeapon(itemDefinition) && skill != "Staff" && skill != "Club")
             {
                 type1 = ArmsmasterEnchant;
             }
@@ -1702,13 +1697,16 @@ InventoryItem MawItemRules::celestialAtLevel(
     const MawLootConfig config = m_rules.lootConfig();
     const double tier = celestialLevel(wearerLevel) / 11 + 5;
     const double strength =
-        mawRound(std::ceil(mawCelestialEnchantStrengthCurve(tier, config.austerity) * config.enchantPower) * 1.25
+        mawRound(std::ceil(mawEnchantStrengthCurve(tier, config.austerity) * config.enchantPower) * 1.25
             * mawEnchantSlotMultiplier(itemDefinition, *pBase));
     InventoryItem scaled = item;
     scaled.rulesetFields.itemPower = uint16_t(celestialPower(wearerLevel));
-    scaled.standardEnchantPower =
-        uint16_t(isSkillEnchant(item.standardEnchantId) ? int(mawRound(strength / 10)) : int(strength));
-    scaled.rulesetFields.secondStandardEnchantPower = uint16_t(std::min(strength, 65535.0));
+    const auto power = [strength](int type)
+    {
+        return uint16_t(std::min(isSkillEnchant(type) ? mawRound(strength / 10) : strength, 65535.0));
+    };
+    scaled.standardEnchantPower = power(item.standardEnchantId);
+    scaled.rulesetFields.secondStandardEnchantPower = power(item.rulesetFields.secondStandardEnchantId);
     return scaled;
 }
 
@@ -1753,7 +1751,7 @@ std::optional<MawWeaponDamage> MawItemRules::weaponDamage(
 
     if (MawRarity(fields.lootRarity) == MawRarity::Celestial)
     {
-        // A Celestial item grows with its wearer: Primordial power at the wearer's level, past MAW's cap of 100.
+        // A Celestial item grows with its wearer at the Primordial rate.
         return mawWeaponDamageAtPower(
             celestialPower(wearerLevel), pBase->twoHanded, pBase->rung, pBase->diceCount, scale);
     }
@@ -1950,17 +1948,17 @@ void MawItemRules::applyItemEffects(
         return;
     }
 
-    // Legendaries 25 and 33: Ascension +10, every melee weapon skill +10, past the item skill cap (S:2598-2628).
+    // Legendaries 25 and 33 share the same twice-trained-rank ceiling as other skill bonuses.
     if (legendaryCarrier(wearer, LegendaryAffix::Ascension) == &runtimeState)
     {
-        bonuses.itemSkillBonuses["Learning"] += 10;
+        addCappedSkillBonus(bonuses, wearer, "Learning", 10);
     }
 
     if (legendaryCarrier(wearer, LegendaryAffix::MeleeSkills) == &runtimeState)
     {
         for (const char *pSkill : {"Staff", "Sword", "Dagger", "Axe", "Spear", "Mace"})
         {
-            bonuses.itemSkillBonuses[pSkill] += 10;
+            addCappedSkillBonus(bonuses, wearer, pSkill, 10);
         }
     }
 
@@ -1997,6 +1995,11 @@ void MawItemRules::applyItemEffects(
             bonuses.magicalBonuses.armorClass +=
                 itemDefinition.itemId == Galahad || itemDefinition.itemId == Pellinore ? 20 : 0;
             bonuses.itemSkillBonuses = skillsBefore;
+        }
+
+        if (itemDefinition.itemId == 1332)
+        {
+            bonuses.magicalConditionImmunities.set();
         }
 
         const MawArtifactBonuses budget = artifactBonuses(*pArtifact, itemDefinition, runtimeState.rulesetFields);
@@ -2077,7 +2080,7 @@ void MawItemRules::applyItemEffects(
 
     const auto applyEnchant = [&](int type, int power, bool first)
     {
-        if (type == 0 || (isSkillEnchant(type) && !first))
+        if (type == 0)
         {
             return;
         }
@@ -2380,8 +2383,12 @@ std::string MawItemRules::specialText(
 
     if (const MawDamageEnchant *pEnchant = mawDamageEnchant(item.specialEnchantId))
     {
-        const MawEnchantRange range = mawEnchantDamageRange(
-            m_rules.model(1).weaponLevelDamage(itemPower * 5.0, isTwoHanded(itemDefinition), 0, celestial),
+        MawBalanceModel &model = m_rules.model(1);
+        const double levelDamage = pEnchant->spellOnly && !model.config().austerity
+            ? model.spellHit(itemPower * 5.0) * MawBalanceModel::SpellEnchantShare
+                * (isTwoHanded(itemDefinition) ? 2 : 1)
+            : model.weaponLevelDamage(itemPower * 5.0, isTwoHanded(itemDefinition), 0, celestial);
+        const MawEnchantRange range = mawEnchantDamageRange(levelDamage,
             pEnchant->minimum, pEnchant->maximum, pEnchant->coefficient, isTwoHanded(itemDefinition));
         // The viewer's Legendary 19 is in the range (GetLegendary19Mult, IT:1817-1826).
         const double legendary = pViewer != nullptr && mawWearsLegendaryAffix(*pViewer, 19) ? 1.5 : 1;
@@ -2624,12 +2631,11 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
             }
         }
 
-        // Mordred and Spiritslayer, MAW's vampiric artifacts, hit for no extra damage: their line reads "Vampiric", as
-        // MAW's MawArtifactOnHitText has it (OY-428); Snake hits for none either and only slows.
         const std::optional<std::pair<int, int>> hit = pViewer != nullptr && pArtifact->onHitDamage > 0
             ? mawArtifactHitOnWeapon(m_rules, *pViewer, itemDefinition, item)
             : std::nullopt;
 
+        // A zero damage coefficient denotes a pure on-hit effect.
         if (!pArtifact->onHitType.empty() && pArtifact->onHitDamage <= 0)
         {
             lines.push_back({Engine::tr(pArtifact->onHitSlow ? "Slows its target on hit" : "Vampiric"), 0xffbe5a});
@@ -2668,6 +2674,25 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
         }
 
         // Its lasting powers (MawArtifactOnHitText, zzzMaw_Artifacts.lua:410-460): read off what wearing it does.
+        switch (itemDefinition.itemId)
+        {
+            case 528:
+                lines.push_back({Engine::tr("Ignores physical resistance"), 0xffbe5a});
+                break;
+            case 534:
+                lines.push_back({Engine::tr("Permanent Protection from Magic for the party"), 0xffbe5a});
+                break;
+            case 536:
+                lines.push_back({Engine::tr("Permanent Fate for the party"), 0xffbe5a});
+                break;
+            case 1324:
+                lines.push_back({Engine::tr("Sets maximum Hit Points to 1"), 0xff3232});
+                break;
+            case 1332:
+                lines.push_back({Engine::tr("Immune to all status effects"), 0xffbe5a});
+                break;
+        }
+
         for (const std::string &power : artifactPowerLines(itemDefinition, pStandardTable, pSpecialTable))
         {
             lines.push_back({power, 0x96c8ff});
@@ -3087,9 +3112,8 @@ void MawItemRules::adjustShopStock(
         else
         {
             std::discrete_distribution<size_t> bonus(bonusWeights.begin(), bonusWeights.end());
-            const int tier = 1 + std::min(int(std::floor(bankedLevel / 25)) + int(bonus(rng)),
-                crafting.gemDropMaxTier() - 1);
-            replacement = crafting.gemItemId(tier);
+            const int tier = 1 + int(std::floor(crafting.gemLevel(bankedLevel) / 25)) + int(bonus(rng));
+            replacement = crafting.droppedGem(bankedLevel, tier);
         }
 
         if (itemTable.get(replacement) != nullptr)
@@ -3418,6 +3442,7 @@ bool MawItemRules::gathersItem(const InventoryItem &item) const
 {
     constexpr uint32_t DimensionMapItemId = 290;
     return (item.objectDescriptionId >= 1041 && item.objectDescriptionId <= 1070)
+        || m_rules.craftingData().gemTier(item.objectDescriptionId) > 0
         || item.objectDescriptionId == DimensionMapItemId;
 }
 
@@ -3440,7 +3465,7 @@ std::optional<ItemPouch> MawItemRules::pouch(const ItemDefinition &definition) c
     }
 
     if ((definition.itemId >= 1041 && definition.itemId <= 1070)
-        || (mapItemId != 0 && definition.itemId == mapItemId))
+        || m_rules.craftingData().gemTier(definition.itemId) > 0 || (mapItemId != 0 && definition.itemId == mapItemId))
     {
         return ItemPouch::Crafting;
     }

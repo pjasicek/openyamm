@@ -35,6 +35,7 @@ public:
     bool castSourceBuff(Party &party, uint32_t spellId, BuffSource source) const override;
     // Immolation burns as its holder's spell: 10 + 1-30 per point of the aura's skill with Ascension, through the
     // spell damage rules (the spells patch; Party.SpellBuffs[10].Caster names the holder, SP:2946-2951).
+    bool immolationRequiresSight() const override;
     std::optional<int> auraDamage(const Party &party, uint32_t spellId) const override;
     // Invisibility lasts (15 + s) x 1.5 game minutes at Master, (30 + 2 s) x 1.5 at Grandmaster (SP:711-718); a solo
     // party's Fly scroll seven hours (SP:1109-1117).

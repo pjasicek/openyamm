@@ -42,6 +42,7 @@ approach").
 | MAW's classes, auras, crafting, Ascension | MAW | both | — |
 | Arcane Magic (skill 49, spells 133-143) | both, own numbers each | both, own solo rules | base game |
 | Talents (Arms, Archery, Arcana) | MAW today | solo only | — |
+| [One-hero bonuses](maw/UPSTREAM_SYNC_3c6c990f.md) | MAW | regular party started with one hero, recruitment locked, never Solo | — |
 | Doomfall sliders (difficulty, density, bosses) | both | both | planned ([MUTATORS](hotn/MUTATORS.md)) |
 | Rise of Baa | both | both | planned ([RISE_OF_BAA](hotn/RISE_OF_BAA.md)) |
 | The Summoner and Summoning (with the solo Command path) | both | both | `summoner` ([CLASSES](hotn/CLASSES.md)) |

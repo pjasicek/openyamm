@@ -280,8 +280,7 @@ public:
 
     // The level a Celestial item scales to on a wearer of `wearerLevel`: at most 600, 1000 in Beyond Madness.
     double celestialLevel(int wearerLevel) const;
-    // A Celestial item's power on a wearer of `wearerLevel`: Primordial power at celestialLevel, not held at MAW's cap
-    // of 100 (mawCelestialItemPower).
+    // Primordial power at the capped wearer level.
     int celestialPower(int wearerLevel) const;
     // A Celestial item as it is at its wearer's level: the item power and the enchantment strengths of a Primordial
     // one there (updateCelestialItem, IT:1622-1661), growing on past the tops where drops stop (DEVIATIONS 221).

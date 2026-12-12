@@ -152,19 +152,24 @@ TEST_CASE("Austerity's old CC holds its flat time with no diminishing returns, S
         {81, 8}, {92, 8}, {96, 12}, {48, 10}, {94, 8}, {102, 8},
     }};
     uint64_t key = 1;
+    RulesetOptions options = austerityOptions();
+    options.soloRun = true;
+    MawRules solo(options, MawMapLevels{});
 
     for (const auto &[spellId, expected] : seconds)
     {
         CAPTURE(spellId);
 
-        // No mastery, Ascension, resistance, solo or boss part, and no diminishing returns on a recast.
+        // A regular party of one holds for triple time. Dedicated solo keeps the existing duration.
         for (int recast = 0; recast < 6; ++recast)
         {
             CrowdControlCast cast = sureCast(spellId, caster, key, recast * expected);
             cast.mastery = recast % 2 == 0 ? SkillMastery::Normal : SkillMastery::Grandmaster;
             cast.partySize = recast < 3 ? 4 : 1;
             cast.boss = recast == 5;
-            CHECK_EQ(spells.crowdControlSeconds(cast).value_or(-1), doctest::Approx(expected));
+            const float duration = cast.partySize == 1 ? 3 * expected : expected;
+            CHECK_EQ(spells.crowdControlSeconds(cast).value_or(-1), doctest::Approx(duration));
+            CHECK_EQ(solo.gameRules().spells.crowdControlSeconds(cast).value_or(-1), doctest::Approx(expected));
         }
 
         ++key;
@@ -218,7 +223,7 @@ TEST_CASE("Austerity's old CC lands at its chance, counted on the table level th
         const std::optional<float> seconds = partyCrowdControlSeconds(
             &party, 0, 35, 20, SkillMastery::Master, 30, facts, 60, false, "test", size_t(cast % 7), cast);
         REQUIRE(seconds.has_value());
-        CHECK((*seconds == 0.0f || *seconds == doctest::Approx(12)));
+        CHECK((*seconds == 0.0f || *seconds == doctest::Approx(36)));
         landed += *seconds > 0 ? 1 : 0;
     }
 

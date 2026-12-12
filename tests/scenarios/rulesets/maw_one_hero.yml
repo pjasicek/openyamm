@@ -1,0 +1,24 @@
+id: rulesets.maw_one_hero
+title: "MAW keeps the one-hero recruitment lock across a save and reload"
+world: mm6
+mode: faithful
+tags: [rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        members:
+          - {name: Ben, class: Knight, level: 1, skills: [], equipment: {}}
+      ruleset: {id: maw}
+  - console: {line: "player add Knight Ada", expect_refusal: "Party is full"}
+  - save_game: one_hero
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        members:
+          - {name: Ben, class: Knight, level: 1, skills: [], equipment: {}}
+          - {name: Cal, class: Cleric, level: 1, skills: [], equipment: {}}
+      ruleset: {id: maw}
+  - console: {line: "player add Knight Ada", expect_contains: "Added Ada"}
+  - load_game: one_hero
+  - console: {line: "player add Knight Ada", expect_refusal: "Party is full"}

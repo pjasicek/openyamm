@@ -197,6 +197,7 @@ std::optional<RulesetProgressSummary> MawMonsterRules::progressSummary(const Rul
                                    : "level {level}",
             {{"level", int64_t(quest.tierLevel)}});
     summary.dimensionRunsCleared = state.dimensionRunsCleared;
+    summary.highestDimensionLevel = state.highestDimensionLevel;
     summary.currentRun = Engine::tr("none");
 
     for (const auto &[file, run] : state.dimensionRuns)

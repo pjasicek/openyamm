@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 223;
+constexpr uint32_t SaveVersion = 224;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -430,6 +430,8 @@ constexpr uint32_t SaveVersionThunderBolt = 222;
 // Enrage replaced the held-rage bonus (ADVANCED_CLASSES_IMPLEMENTATION.md, "Enrage replaces the held-Rage bonus"): a
 // character keeps Enrage's seconds and per cent, and no Whirlwind bar (versions 221 and 222 kept it; read and dropped).
 constexpr uint32_t SaveVersionEnrage = 223;
+// The MAW one-hero challenge and the highest four-affix rift cleared with 250 kills. Older games have neither.
+constexpr uint32_t SaveVersionMawOneHero = 224;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -1028,6 +1030,7 @@ void writeValue(BinaryWriter &writer, const CharacterRulesetState &value)
         writeValue(writer, value.soloStoredMasteries);
         writeValue(writer, value.divineInterventionReadyGameMinutes);
         writeValue(writer, value.holdDivisorMasteries);
+        writeValue(writer, value.oneHeroChallenge);
     }
 }
 
@@ -1145,7 +1148,8 @@ bool readValue(BinaryReader &reader, CharacterRulesetState &value)
                 && (reader.version() < SaveVersionMawDailyLimits
                     || readValue(reader, value.divineInterventionReadyGameMinutes))
                 && (reader.version() < SaveVersionMawHoldBackMasteries
-                    || readValue(reader, value.holdDivisorMasteries))));
+                    || readValue(reader, value.holdDivisorMasteries))
+                && (reader.version() < SaveVersionMawOneHero || readValue(reader, value.oneHeroChallenge))));
 }
 
 // One byte for a Standard item; the fields follow only when a ruleset set any.
@@ -1327,6 +1331,7 @@ void writeMawState(BinaryWriter &writer, const MawGameState &value, const PartyR
     writeValue(writer, party.fixedAuraEndMinutes);
     writeValue(writer, value.pendingRefills);
     writeValue(writer, value.arenaGoldPaid);
+    writeValue(writer, value.highestDimensionLevel);
 }
 
 void writeValue(BinaryWriter &writer, const MawMapVisit &value)
@@ -1406,7 +1411,8 @@ bool readMawState(BinaryReader &reader, MawGameState &value, PartyRulesetState &
         && (reader.version() < SaveVersionMawMadnessDeaths || readValue(reader, party.madnessDeaths))
         && (reader.version() < SaveVersionMawScrollAuraEnds || readValue(reader, party.fixedAuraEndMinutes))
         && (reader.version() < SaveVersionMawPendingRefills || readValue(reader, value.pendingRefills))
-        && (reader.version() < SaveVersionMawDailyLimits || readValue(reader, value.arenaGoldPaid));
+        && (reader.version() < SaveVersionMawDailyLimits || readValue(reader, value.arenaGoldPaid))
+        && (reader.version() < SaveVersionMawOneHero || readValue(reader, value.highestDimensionLevel));
 }
 
 bool readValue(BinaryReader &reader, MawGameState &value)
