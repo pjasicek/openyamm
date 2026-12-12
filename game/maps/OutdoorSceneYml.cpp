@@ -281,6 +281,24 @@ bool parseOptionalRendering(
         return false;
     }
 
+    if (const YAML::Node allNightNode = renderingNode["window_lights_all_night"])
+    {
+        if (!allNightNode.IsSequence())
+        {
+            errorMessage = "rendering.window_lights_all_night must be a list of BModel names";
+            return false;
+        }
+        for (const YAML::Node &nameNode : allNightNode)
+        {
+            if (!nameNode.IsScalar() || nameNode.Scalar().empty())
+            {
+                errorMessage = "rendering.window_lights_all_night must be a list of BModel names";
+                return false;
+            }
+            rendering.windowLightsAllNight.push_back(nameNode.Scalar());
+        }
+    }
+
     if (!renderingNode["view_distance_scale"])
     {
         return true;
@@ -3493,6 +3511,7 @@ bool buildOutdoorMapStateFromScene(
     outdoorMapData.locationType = sceneData.environment.locationType;
     outdoorMapData.lightmapBrightnessScale = sceneData.lighting.lightmapBrightnessScale;
     outdoorMapData.flightCeiling = sceneData.movement.flightCeiling;
+    outdoorMapData.windowLightsAllNight = sceneData.rendering.windowLightsAllNight;
     outdoorMapData.mist = sceneData.mist;
     outdoorMapData.ambientSounds = sceneData.ambientSounds;
     outdoorMapData.viewDistanceScale = sceneData.rendering.viewDistanceScale.value_or(

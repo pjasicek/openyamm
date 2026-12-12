@@ -2494,6 +2494,9 @@ bool OutdoorGameView::initialize(
     m_pOutdoorWorldRuntime->bindEventPrograms(
         &sceneRuntime.localEventProgram(),
         &sceneRuntime.globalEventProgram());
+    m_windowLights.build(*m_pOutdoorMapData,
+        sceneRuntime.localEventProgram() ? &*sceneRuntime.localEventProgram() : nullptr,
+        sceneRuntime.globalEventProgram() ? &*sceneRuntime.globalEventProgram() : nullptr, data.houseTable());
     m_pOutdoorWorldRuntime->setWorldFxSystem(&m_worldFxSystem);
     m_gameSettings = settings;
     refreshViewDistanceCache();
@@ -2618,6 +2621,8 @@ bool OutdoorGameView::initialize(
             m_surfaceNormalSamplerHandle = bgfx::createUniform("s_surfaceNormal", bgfx::UniformType::Sampler);
             m_surfaceDetailSamplerHandle = bgfx::createUniform("s_surfaceDetail", bgfx::UniformType::Sampler);
             m_surfaceMaterialUniformHandle = bgfx::createUniform("u_surfaceMaterial", bgfx::UniformType::Vec4);
+            m_windowLightsUniformHandle = bgfx::createUniform("u_windowLights", bgfx::UniformType::Vec4,
+                uint16_t(OutdoorWindowLights::MaxBuildings / 4));
             m_surfaceSunUniformHandle = bgfx::createUniform("u_surfaceSun", bgfx::UniformType::Vec4);
             if (!m_surfaceReflectionBinding.create())
             {
@@ -3317,6 +3322,7 @@ void OutdoorGameView::shutdown()
         m_isInitialized = false;
         m_map.reset();
         m_pOutdoorMapData = nullptr;
+        m_windowLights.clear();
         m_pOutdoorPartyRuntime = nullptr;
         m_pAssetFileSystem = nullptr;
         m_pOutdoorSceneRuntime = nullptr;
@@ -3389,6 +3395,7 @@ void OutdoorGameView::shutdown()
         m_surfaceNormalSamplerHandle = BGFX_INVALID_HANDLE;
         m_surfaceDetailSamplerHandle = BGFX_INVALID_HANDLE;
         m_surfaceMaterialUniformHandle = BGFX_INVALID_HANDLE;
+        m_windowLightsUniformHandle = BGFX_INVALID_HANDLE;
         m_surfaceSunUniformHandle = BGFX_INVALID_HANDLE;
         m_surfaceReflectionBinding.destroy(false);
         m_outdoorTexturedFogArrayProgramHandle = BGFX_INVALID_HANDLE;
@@ -3567,7 +3574,8 @@ void OutdoorGameView::shutdown()
         {&m_bakedSkySamplerHandle, &m_bakedSunDirectSamplerHandle, &m_bakedLocalSamplerHandle,
             &m_bakedLightingUniformHandle, &m_bakedLocalUniformHandle, &m_bakedTerrainBoundsUniformHandle,
             &m_surfaceNormalSamplerHandle,
-            &m_surfaceDetailSamplerHandle, &m_surfaceMaterialUniformHandle, &m_surfaceSunUniformHandle})
+            &m_surfaceDetailSamplerHandle, &m_surfaceMaterialUniformHandle, &m_windowLightsUniformHandle,
+            &m_surfaceSunUniformHandle})
     {
         if (bgfx::isValid(*pHandle))
         {
@@ -5098,7 +5106,7 @@ void OutdoorGameView::LightmappedBModelVertex::init()
     ms_layout.begin()
         .add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
         .add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float)
-        .add(bgfx::Attrib::TexCoord1, 3, bgfx::AttribType::Float)
+        .add(bgfx::Attrib::TexCoord1, 4, bgfx::AttribType::Float)
         .add(bgfx::Attrib::TexCoord3, 4, bgfx::AttribType::Float)
         .add(bgfx::Attrib::TexCoord4, 2, bgfx::AttribType::Float)
         .add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Uint8, true)

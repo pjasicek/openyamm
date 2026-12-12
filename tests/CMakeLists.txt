@@ -177,6 +177,7 @@ add_executable(openyamm_unit_tests
     MergedBaseTablesTests.cpp
     OutdoorLightingRuntimeTests.cpp
     OutdoorSunlightTests.cpp
+    OutdoorWindowLightsTests.cpp
     OutdoorLightingDataTests.cpp
     OutdoorPathfindingBuilderTests.cpp
     OutdoorNavigationDataTests.cpp
@@ -517,6 +518,7 @@ add_executable(openyamm_unit_tests
     ../game/ui/GameplayMm9TalkBarScroll.cpp
     ../game/outdoor/OutdoorMeadow.cpp
     ../game/outdoor/OutdoorLightingRuntime.cpp
+    ../game/outdoor/OutdoorWindowLights.cpp
     ../game/outdoor/OutdoorLightingData.cpp
     ../game/render/lighting/BakedLightingFormat.cpp
     ../game/outdoor/OutdoorNavigationData.cpp
@@ -582,6 +584,11 @@ target_link_libraries(openyamm_unit_tests
 )
 
 add_dependencies(openyamm_unit_tests openyamm_ffmpeg_build)
+
+if (WIN32)
+    # FFmpeg's random seed (bcrypt) and the updater's HttpTransport (winhttp), as the game links them.
+    target_link_libraries(openyamm_unit_tests PRIVATE bcrypt winhttp)
+endif()
 
 if (UNIX AND NOT APPLE)
     target_link_options(openyamm_unit_tests

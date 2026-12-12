@@ -98,8 +98,8 @@ The lists of every mounted world are read (`MapCompanionLoadOptions::surfaceGlow
 `surfaceGlowListWorlds`), so a texture borrowed from another world (MM7's `hkm3elw` on a Xeen map) finds its own; the
 map is still taken only from the folder beside the texture's own. The renderers then load the glow variants of the
 ordinary programs (`fs_outdoor_bmodel_baked{,_array}{,_shadow}_glow`, `fs_indoor_textured_{lit,baked}_glow{,_fog}`,
-`SURFACE_GLOW_ONLY`) into the material program slots: the ordinary shading plus `surfaceGlowColor(albedo) × glow ×
-SURFACE_GLOW_SCALE` (outdoors with the night factor), added in linear light; a texel without glow draws exactly as
+`SURFACE_GLOW_ONLY`) into the material program slots: the ordinary shading plus `surfaceGlowLight` (section 4.1;
+outdoors with the night factor), added in linear light; a texel without glow draws exactly as
 without the variant. Relief, roughness, metal, parallax and reflections stay behind the setting. A world without the
 field reads no list and loads nothing with the setting off. Android ships no surface maps, so there the glow stays off.
 
@@ -138,10 +138,14 @@ faces meet (a dark seam on every wall). The CPU computes each triangle's world-s
   looks, and a fully specular metal goes black without a detailed environment.
 - Only smooth and metal surfaces reflect the sky or room; the painted colours already hold rough surfaces' faint
   sheen (full reflection on brick greyed whole facades in the first capture).
-- Glow: `surfaceGlowColor(albedo)` × strength × 0.8, added to the light: the texel's hue with the darkness of its
-  paint compressed (`0.35 + 0.65 √peak`), as backlit stained glass shows its colours even where they are dark.
-  Glowing at the paint's own brightness left dark cells black, which read as holes in the windows. The glow mask is
-  the class alone; night glow follows `u_surfaceMaterial.y`.
+- Glow (`surfaceGlowLight`): colour × strength × 0.8, added to the light, with the darkness of the paint compressed
+  (`0.35 + 0.65 √peak`). Glowing at the paint's own brightness left dark cells black, which read as holes in the
+  windows. The glow mask is the class alone; night glow follows `u_surfaceMaterial.y`.
+  - Always-glowing texels (fire, lava, runes) glow in their own hue (`surfaceGlowColor`).
+  - Night-glowing texels (window glass) outdoors glow in firelight (`surfaceFirelitWindowColor`, about 2000 K): plain
+    glass is painted with the sky's grey-blue, and glowing in that hue lit New Sorpigal's windows blue at night, so
+    the warm light shows through it with a quarter of its hue; saturated stained glass keeps its colours, warmed.
+    Indoors the same glass is lit by the day outside and keeps its own hue.
 
 ### 4.2 Outdoor
 
@@ -157,7 +161,33 @@ Linear lighting from the bake for the flat face, as the terrain does:
 - rain: wet surfaces darken and smooth (walls less), and on level faces the recesses fill first: puddles in mortar
   joints with a flat normal and roughness 0.03;
 - night glow: 0 while the sun is above 0.05, 1 once it is 0.15 below the horizon (`OutdoorGameView::
-  m_surfaceNightGlow`, from the game clock).
+  m_surfaceNightGlow`, from the game clock), times the building's window light level (below).
+
+#### Window lights
+
+Not every house has its lamps lit all night (`game/outdoor/OutdoorWindowLights.h`). A building is a BModel. When the
+map loads, each BModel gets the first house with a service (shop, temple, bank, tavern, training hall, guild,
+transport, town hall) that an event on one of its faces enters (the map script's `contextActions` with `enter_house`
+and `houseId`, the same metadata the hover names use). A BModel without a door of its own (no `enter_house` event)
+whose ground plan overlaps a business's by more than 64 units on both axes is part of that business: New Sorpigal's
+tavern is a front with the door and a back wing whose stained-glass side windows went dark with the homes. Neighbours
+in a row only touch and stay apart.
+
+- A business's windows are lit while it is open (`isHouseOpenAtGameMinute`, the house table's hours; open round the
+  clock when the open and close hours are equal).
+- Every other building (homes, houses without a service, buildings without a door event) is lit in the evening and
+  goes to sleep at its own minute until 06:00: normally distributed around midnight with a spread of an hour and
+  held between 23:00 (a home drawn earlier sleeps then) and 02:30, when nearly every tavern of MM6–MM8 has closed
+  (two uniforms hashed from its BModel index through Box-Muller, the same every night).
+- Closed or asleep, the windows keep a faint glow (0.09), never dark, in the deeper red of banked embers
+  (`SURFACE_EMBERLIGHT`; the shader moves from firelight to embers as the level drops).
+- A building the scene names in `rendering.window_lights_all_night` (BModel names) stays fully lit all night, whatever
+  the quest state: MM6's six Dragon Towers (`AntiFly*`) are manned. Add a manned tower or watch post there, never in
+  code.
+
+The levels (four per vector, by BModel index) go to `u_windowLights[64]` with the surface maps; each vertex carries
+its BModel index in `a_texcoord1.w` (`LightmappedBModelVertex::windowLightSlot`), and BModels past index 255 stay fully
+lit. Every map with glowing windows does this; besides the all-night list nothing is set per town.
 
 ### 4.3 Indoor
 
