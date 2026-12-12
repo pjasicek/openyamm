@@ -7874,3 +7874,15 @@ msgstr "经验与金币随密度缩放"
 #: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
 msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
 msgstr "按当前设置，击杀可获得 {xp}% 经验和 {gold}% 金币。"
+
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt
+msgid "Marksmen are the finest archers, better with a bow than anyone and useless without one. They fight with a bow or a blaster only, never a melee weapon or a shield, and learn no magic. Every shot strikes harder and carries a random element, and their blasters train with the Bow skill. Meditation restores the spell points that fuel Mana Shield. They wear leather and chain, and are promoted along the Archer's quests."
+msgstr "射手是最出色的弓箭手，弓术无人能及，离开弓便毫无用处。他们只用弓或榴弹枪作战，从不使用近战武器或盾牌，也不学习魔法。每次射击都更有力，并附带一种随机元素，他们的榴弹枪随弓箭技能提升。冥想术恢复驱动法力护盾的法术值。他们穿戴皮甲和锁甲，并沿弓箭手的任务晋升。"
+
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt
+msgid "Sharpshooter is the first Marksman promotion. Sharpshooters gain an extra hit point and spell point per level and may reach Grandmaster in Bow, Master in Mana Shield and Body Building, and Expert in Meditation."
+msgstr "精准射手是射手的第一次晋升。精准射手每级额外获得 1 点生命值和 1 点法术值，可将弓箭修炼到宗师等级，将法力护盾和健身术修炼到大师等级，将冥想术修炼到专家等级。"
+
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt
+msgid "Deadeye is the second and last Marksman promotion. Deadeyes gain two more hit points and another spell point per level and may reach Grandmaster in Chain Armor and Perception and Master in Meditation."
+msgstr "鹰眼射手是射手的第二次也是最后一次晋升。鹰眼射手每级再获得 2 点生命值和 1 点法术值，可将锁甲和洞察术修炼到宗师等级，将冥想术修炼到大师等级。"
