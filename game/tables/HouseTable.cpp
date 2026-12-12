@@ -1572,13 +1572,16 @@ bool HouseTable::applyHouseRules(
     return true;
 }
 
-void HouseTable::applyMapWorlds(const MapStats &mapStats)
+void HouseTable::applyMapWorlds(
+    const MapStats &mapStats,
+    const std::function<std::string(const std::string &)> &ruleWorldOf)
 {
     for (auto &[houseId, entry] : m_entries)
     {
         (void)houseId;
         const MapStatsEntry *pMap = entry.mapId != 0 ? mapStats.findById(entry.mapId) : nullptr;
         entry.worldId = pMap != nullptr ? pMap->worldId : std::string();
+        entry.ruleWorldId = ruleWorldOf && !entry.worldId.empty() ? ruleWorldOf(entry.worldId) : entry.worldId;
     }
 }
 

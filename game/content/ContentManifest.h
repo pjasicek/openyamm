@@ -214,6 +214,7 @@ struct WorldManifest
     std::string id = "mm8";
     std::string name = "MM8";
     std::string sourceGame = "mm8";
+    std::string actorProfilesPath;
     WorldStartDefinition start;
     WorldPartyDeathDefinition partyDeath;
     // world.yml deathPoints: [{area, map, position: [x, y, z], yaw}]: a defeat on a map of this world whose death area
@@ -317,6 +318,11 @@ struct WorldManifest
     // shops here take the merged base's equipment only from these rows (ItemGenerator::ownGameAllows,
     // devdocs/LOOT_POOL.md); none (MM9, Xeen): the setting changes nothing.
     std::optional<std::pair<uint32_t, uint32_t>> baseItemIds;
+    // world.yml globalCommon: true runs the world's common scripts (events/common) before the global scripts on every
+    // map, whichever world it belongs to, not only on its own maps: a world whose people or events also live on
+    // another world's maps (Amber Island's cider buyer in Steadwick, its MM7 Arena exit). Only definitions belong in
+    // such scripts, since they run on every map. Default false.
+    bool globalCommon = false;
     // world.yml openAirMaps: this world's BLV maps that lie open to the sky (lowercase file names). Their spells follow
     // the outdoor rules: Meteor Shower, Starburst, Death Blossom, Sunray and Armageddon work there, Inferno and
     // Prismatic Light do not (MapStatsEntry::openAir, IGameplayWorldRuntime::isOpenAirMap). MM9, whose regions and
@@ -330,6 +336,10 @@ struct WorldManifest
     // this world's maps load before its own events/common scripts: the Web of Worlds' guide that Hesper and Kore
     // share. Default none.
     std::vector<std::string> sharedScripts;
+    // world.yml lootPool: the item pool this world's own items belong to. "engine" for a world that adds items to the
+    // merged MM6-MM8 base rather than being a game of its own (a mod's items in mm7); empty, the default, gives a
+    // world with items its own pool (MM9, Xeen).
+    std::string lootPool;
     uint32_t contentSchemaVersion = 1;
     std::vector<std::string> dependencies;
     std::vector<ContentIdRangeDefinition> idRanges;

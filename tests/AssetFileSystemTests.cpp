@@ -524,6 +524,56 @@ TEST_CASE("AssetFileSystem mounts named mods over the packs in their order, behi
     std::filesystem::remove_all(temporaryRoot);
 }
 
+TEST_CASE("AssetFileSystem makes a world only a named mod brings the active world of a release")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path temporaryRoot = makeTemporaryRoot();
+    const std::filesystem::path assetRoot = temporaryRoot / "assets";
+    const std::filesystem::path modsRoot = temporaryRoot / "mods";
+    writeZipFile(assetRoot / "packs/engine.core.zip", {{"data_tables/spells.txt", "game-spells"}});
+    writeZipFile(assetRoot / "packs/mm6.core.zip", {{"world.yml", "id: mm6"}, {"maps/d01.blv", "game-map"}});
+    writeZipFile(assetRoot / "packs/mm7.core.zip", {{"world.yml", "id: mm7"}, {"maps/7d28.blv", "game-mm7-map"}});
+    writeCorePackIndex(assetRoot, {"engine", "mm6", "mm7"});
+    const AssetScaleProfile profile = createUniformAssetScaleProfile(AssetScaleTier::X1);
+
+    writeTextFile(modsRoot / "island" / "mod.yml", "format: 1\nid: island\nname: Island\nversion: 1\n");
+    writeTextFile(modsRoot / "island" / "worlds" / "island" / "world.yml", "id: island");
+    writeTextFile(modsRoot / "island" / "worlds" / "island" / "maps" / "cave.blv", "island-map");
+    writeTextFile(modsRoot / "enabled.yml", "format: 1\nenabled: [island]\n");
+    InstalledContentOptions options;
+    options.modsRoot = modsRoot;
+
+    {
+        AssetFileSystem fs;
+        REQUIRE(fs.initialize(temporaryRoot, assetRoot, AssetScaleTier::X1, profile, "mm7", options));
+        REQUIRE(fs.setNamedMods({"island"}));
+        // A packed world stays first for its own unqualified requests; the mod's world is reached by its package path.
+        CHECK(fs.readTextFile("world.yml") == std::optional<std::string>("id: mm7"));
+        CHECK(fs.readTextFile("worlds/island/world.yml") == std::optional<std::string>("id: island"));
+        // Not active, it still answers what no pack holds, after the packs (its global scripts reach MM7's maps).
+        CHECK(fs.readTextFile("maps/cave.blv") == std::optional<std::string>("island-map"));
+        CHECK(fs.readTextFile("maps/7d28.blv") == std::optional<std::string>("game-mm7-map"));
+        const std::vector<std::string> maps = fs.enumerate("maps");
+        CHECK(std::find(maps.begin(), maps.end(), "cave.blv") != maps.end());
+        CHECK(std::find(maps.begin(), maps.end(), "7d28.blv") != maps.end());
+
+        // Active, the mod's world answers its unqualified requests before the packed worlds (no packs of its own put
+        // it first), and the packs still give the rest.
+        REQUIRE(fs.switchActiveWorld("island"));
+        CHECK(fs.readTextFile("world.yml") == std::optional<std::string>("id: island"));
+        CHECK(fs.readTextFile("maps/cave.blv") == std::optional<std::string>("island-map"));
+        CHECK(fs.readTextFile("Data/games/cave.blv") == std::optional<std::string>("island-map"));
+        CHECK(fs.readTextFile("maps/7d28.blv") == std::optional<std::string>("game-mm7-map"));
+        CHECK(fs.readTextFile("data_tables/spells.txt") == std::optional<std::string>("game-spells"));
+
+        // Back on a packed world, its own files come first again.
+        REQUIRE(fs.switchActiveWorld("mm6"));
+        CHECK(fs.readTextFile("world.yml") == std::optional<std::string>("id: mm6"));
+    }
+
+    std::filesystem::remove_all(temporaryRoot);
+}
+
 TEST_CASE("AssetFileSystem reads an extra development mount in front of a development root")
 {
     using namespace OpenYAMM::Engine;
@@ -1555,6 +1605,40 @@ TEST_CASE("AssetFileSystem authoritative icon packages isolate restored and reta
         CHECK(fs.readTextFile("Data/icons/mm9_item.png") == std::optional<std::string>("retained native"));
         REQUIRE(fs.switchActiveWorld("mm7"));
         CHECK(fs.readTextFile("Data/icons/npc1.png") == std::optional<std::string>("mm7 portrait"));
+    }
+    std::filesystem::remove_all(temporaryRoot);
+}
+
+TEST_CASE("AssetFileSystem reads mixed declared icon tiers in package order")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path temporaryRoot = makeTemporaryRoot();
+    const std::filesystem::path assets = temporaryRoot / "assets";
+    writeZipFile(assets / "packs/engine.core.zip", {
+        {"icon_packages.txt", "engine x2\nworlds/mm7 x4\nworlds/mm7 x2\n"},
+        {"icons_x2/engine_only.png", "engine"},
+    });
+    writeZipFile(assets / "packs/mm7.core.zip", {
+        {"icons_x4/coin.png", "coin x4"},
+        {"icons_x2/coin.png", "coin x2"},
+        {"icons_x2/portrait.png", "portrait x2"},
+        {"icons/retired.png", "native"},
+    });
+    writeCorePackIndex(assets, {"engine", "mm7"});
+    {
+        AssetFileSystem fs;
+        REQUIRE(fs.initialize(temporaryRoot, assets, AssetScaleTier::X1, AssetScaleProfile{}, "mm7"));
+        CHECK(fs.readTextFile("Data/icons/coin.png") == std::optional<std::string>("coin x4"));
+        CHECK(fs.readTextFile("worlds/mm7/icons/coin.png") == std::optional<std::string>("coin x4"));
+        CHECK(fs.readTextFile("Data/icons/portrait.png") == std::optional<std::string>("portrait x2"));
+        CHECK(fs.readTextFile("Data/icons/engine_only.png") == std::optional<std::string>("engine"));
+        CHECK_FALSE(fs.readTextFile("Data/icons/retired.png"));
+        const auto coinPath = fs.resolveExistingFilePath("Data/icons/coin.png");
+        REQUIRE(coinPath);
+        CHECK(assetScaleTierFromResolvedPath(*coinPath) == AssetScaleTier::X4);
+        const auto portraitPath = fs.resolveExistingFilePath("Data/icons/portrait.png");
+        REQUIRE(portraitPath);
+        CHECK(assetScaleTierFromResolvedPath(*portraitPath) == AssetScaleTier::X2);
     }
     std::filesystem::remove_all(temporaryRoot);
 }

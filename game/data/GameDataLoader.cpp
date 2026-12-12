@@ -1325,7 +1325,7 @@ bool GameDataLoader::loadInternal(
         return false;
     }
 
-    if (!loadSpellTable(assetFileSystem))
+    if (!loadSpellTable(assetFileSystem) || !loadActorProfiles(assetFileSystem))
     {
         return false;
     }
@@ -2355,6 +2355,33 @@ bool GameDataLoader::loadMapStats(const Engine::AssetFileSystem &assetFileSystem
     }
 
     m_mapRegistry.initialize(m_mapStats.getEntries());
+    return true;
+}
+
+bool GameDataLoader::loadActorProfiles(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_monsterTable.clearActorProfiles();
+    std::vector<WorldManifest> worlds;
+    std::string error;
+    if (!loadMountedWorldManifests(assetFileSystem, worlds, error))
+    {
+        std::cerr << "Failed to resolve actor profiles: " << error << '\n';
+        return false;
+    }
+    for (const WorldManifest &world : worlds)
+    {
+        if (world.actorProfilesPath.empty())
+        {
+            continue;
+        }
+        const std::string path = "worlds/" + world.id + "/" + world.actorProfilesPath;
+        const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+        if (!text || !m_monsterTable.loadActorProfiles(*text, world.id, m_spellTable, error))
+        {
+            std::cerr << "Failed to load " << path << ": " << error << '\n';
+            return false;
+        }
+    }
     return true;
 }
 
@@ -4437,6 +4464,17 @@ bool GameDataLoader::loadPotionEffects(const Engine::AssetFileSystem &assetFileS
     return true;
 }
 
+std::string GameDataLoader::ruleWorldId(const std::string &worldId) const
+{
+    const auto found = m_ruleWorldIds.find(normalizeWorldId(worldId));
+    return found != m_ruleWorldIds.end() ? found->second : worldId;
+}
+
+const std::unordered_map<std::string, std::string> &GameDataLoader::ruleWorldIds() const
+{
+    return m_ruleWorldIds;
+}
+
 bool GameDataLoader::applyMergedRuntimeTables()
 {
     if (!m_classSkillTable.applyRaceSkillOverrides(m_mergedRaceSkillTable))
@@ -4475,7 +4513,7 @@ bool GameDataLoader::applyMergedRuntimeTables()
         return false;
     }
 
-    m_houseTable.applyMapWorlds(m_mapStats);
+    m_houseTable.applyMapWorlds(m_mapStats, [this](const std::string &worldId) { return ruleWorldId(worldId); });
     m_itemTable.applyPotionSettings(m_mergedPotionSettingTable);
 
     if (!m_mapStats.applyMergedOutdoorTravels(m_mergedOutdoorTravelTable))
@@ -5124,6 +5162,21 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
     m_itemTable.setGroundGoldByItemTierWorlds(std::move(groundGoldByItemTierWorlds));
     m_itemTable.setBaseItemRanges(std::move(baseItemRanges));
 
+    // A world that plays as one of MM6-MM8 (world.yml sourceGame: Amber Island's mm7, a world of its own built on that
+    // game) takes the game's item gates, and its houses and skies follow the game (ruleWorldId).
+    m_ruleWorldIds.clear();
+
+    for (const WorldManifest &manifest : mountedWorlds)
+    {
+        const std::string game = normalizeWorldId(manifest.sourceGame);
+
+        if (game != manifest.id && (game == "mm6" || game == "mm7" || game == "mm8"))
+        {
+            m_ruleWorldIds[manifest.id] = game;
+            m_itemTable.shareWorldGates(manifest.id, game);
+        }
+    }
+
     // The worlds a world borrows from (world.yml dependencies naming mounted worlds) lend it their loot pools.
     std::unordered_map<std::string, std::vector<std::string>> worldDependencies;
 
@@ -5142,6 +5195,19 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
     }
 
     m_itemTable.setWorldDependencies(std::move(worldDependencies));
+
+    // A world whose items join another pool (world.yml lootPool: engine, a mod's items in mm7) keeps that pool.
+    std::unordered_map<std::string, std::string> worldLootPools;
+
+    for (const WorldManifest &manifest : mountedWorlds)
+    {
+        if (!manifest.lootPool.empty())
+        {
+            worldLootPools[manifest.id] = manifest.lootPool;
+        }
+    }
+
+    m_itemTable.setWorldLootPools(std::move(worldLootPools));
 
     ItemModelBindings groundModels;
     std::string groundModelError;
@@ -5762,6 +5828,26 @@ bool GameDataLoader::loadSelectedMap(
     }
     timingLogger.stage("map assets loaded");
 
+    for (const MapDeltaData *pDelta : {
+        loadedMap->indoorMapDeltaData ? &*loadedMap->indoorMapDeltaData : nullptr,
+        loadedMap->outdoorMapDeltaData ? &*loadedMap->outdoorMapDeltaData : nullptr})
+    {
+        if (pDelta == nullptr)
+        {
+            continue;
+        }
+        for (const MapDeltaActor &actor : pDelta->actors)
+        {
+            const int16_t monsterId = actor.monsterInfoId > 0 ? actor.monsterInfoId : actor.monsterId;
+            if (!actor.actorProfile.empty() && m_monsterTable.findStatsById(monsterId, actor.actorProfile) == nullptr)
+            {
+                std::cerr << selectedMap->fileName << ": unknown or incompatible actor profile "
+                          << actor.actorProfile << '\n';
+                return false;
+            }
+        }
+    }
+
     m_selectedMap.emplace(std::move(*loadedMap));
     m_selectedMapRenderSourcePixelsReleased = false;
     m_lastReleasedMapRenderSourcePixelBytes = 0;
@@ -5855,8 +5941,34 @@ bool GameDataLoader::loadSelectedMap(
                     activeRulesetRoot(),
                     *luaSource,
                     resolvedLuaPath);
+            // The common scripts of the worlds that serve every map's global scripts (world.yml globalCommon), after
+            // the map's own world's.
+            std::optional<std::string> globalCommonLuaSource = worldCommonLuaSource;
+
+            if (const std::vector<WorldManifest> *pWorlds = mountedWorldManifests(assetFileSystem))
+            {
+                for (const WorldManifest &world : *pWorlds)
+                {
+                    if (!world.globalCommon || world.id == normalizeWorldId(selectedMap->worldId))
+                    {
+                        continue;
+                    }
+
+                    std::string resolvedCommonPath;
+
+                    if (const std::optional<std::string> commonSource = readExistingTexts(
+                            assetFileSystem,
+                            buildLuaWorldCommonPathCandidates(assetFileSystem, world.id),
+                            resolvedCommonPath))
+                    {
+                        globalCommonLuaSource = globalCommonLuaSource.value_or("") + "\n\n" + *commonSource;
+                        resolvedLuaPath += " + " + resolvedCommonPath;
+                    }
+                }
+            }
+
             const std::string combinedLuaSource =
-                prependLuaSupport(supportLuaSource, worldCommonLuaSource, globalLuaSource);
+                prependLuaSupport(supportLuaSource, globalCommonLuaSource, globalLuaSource);
             std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
                 combinedLuaSource,
                 "@" + resolvedLuaPath,
@@ -6264,7 +6376,7 @@ void GameDataLoader::applyMergedContinentSettingsToSelectedMap(const Engine::Ass
                 return cachedNameIt->second;
             }
 
-            const std::string resolvedName = resolveMergedSkyTextureName(*m_knownSkyNames, m_activeWorldId, textureName);
+            const std::string resolvedName = resolveMergedSkyTextureName(*m_knownSkyNames, ruleWorldId(m_activeWorldId), textureName);
             m_resolvedMergedSkyTextureNameByKey[cacheKey] = resolvedName;
             return resolvedName;
         };

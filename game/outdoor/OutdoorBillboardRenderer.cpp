@@ -1470,7 +1470,7 @@ void OutdoorBillboardRenderer::prepareKeyboardInteractionBillboardCache(
             {
                 candidate.inspectHit.bModelIndex = actorIndex;
                 candidate.inspectHit.name = pActorState->displayName;
-                candidate.inspectHit.npcId = 0;
+                candidate.inspectHit.npcId = pActorState->npcId;
                 candidate.inspectHit.actorGroup = pActorState->group;
             }
             candidate.inspectHit.distance = cameraDepth;

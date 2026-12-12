@@ -1116,6 +1116,13 @@ std::string ItemTable::lootPoolForWorld(const std::string &worldId) const
     }
 
     const std::string world = toLowerCopy(worldId);
+    const auto declared = m_worldLootPools.find(world);
+
+    if (declared != m_worldLootPools.end())
+    {
+        return declared->second;
+    }
+
     return m_itemPackageIds.contains(world) ? world : std::string("engine");
 }
 
@@ -1145,6 +1152,31 @@ std::vector<std::string> ItemTable::lootPoolsForWorld(const std::string &worldId
     }
 
     return pools;
+}
+
+void ItemTable::shareWorldGates(const std::string &worldId, const std::string &sourceWorldId)
+{
+    const std::string world = toLowerCopy(worldId);
+    const std::string source = toLowerCopy(sourceWorldId);
+
+    for (ItemDefinition &entry : m_entries)
+    {
+        if (std::find(entry.worldIds.begin(), entry.worldIds.end(), source) != entry.worldIds.end()
+            && std::find(entry.worldIds.begin(), entry.worldIds.end(), world) == entry.worldIds.end())
+        {
+            entry.worldIds.push_back(world);
+        }
+    }
+}
+
+void ItemTable::setWorldLootPools(std::unordered_map<std::string, std::string> lootPoolsByWorld)
+{
+    m_worldLootPools.clear();
+
+    for (auto &[world, pool] : lootPoolsByWorld)
+    {
+        m_worldLootPools[toLowerCopy(world)] = toLowerCopy(pool);
+    }
 }
 
 void ItemTable::setWorldDependencies(std::unordered_map<std::string, std::vector<std::string>> dependenciesByWorld)
