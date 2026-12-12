@@ -1429,11 +1429,29 @@ void GameSession::setMadnessLedgerFile(const std::filesystem::path &file)
 void GameSession::setRandomRootSeed(uint64_t rootSeed)
 {
     m_randomRootSeed = rootSeed;
+    m_mapVisitCount = 0;
 
     if (m_pMawRules)
     {
         m_pMawRules->setRandomRootSeed(rootSeed, m_partyState ? m_partyState->rulesetState().madnessDeaths : 0);
     }
+}
+
+void GameSession::setMapVisitSeedsFromRootSeed(bool fromRootSeed)
+{
+    m_mapVisitSeedsFromRootSeed = fromRootSeed;
+}
+
+std::optional<uint32_t> GameSession::takeMapVisitSeed(const std::string &mapFileName)
+{
+    if (!m_mapVisitSeedsFromRootSeed)
+    {
+        return std::nullopt;
+    }
+
+    const uint64_t key =
+        randomStreamKey(m_randomRootSeed, RandomDomain::MapVisit, randomNameKey(mapFileName), m_mapVisitCount++);
+    return uint32_t(key ^ (key >> 32));
 }
 
 GameplayUiController &GameSession::gameplayUiController()

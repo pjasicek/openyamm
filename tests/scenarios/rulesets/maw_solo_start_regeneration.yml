@@ -8,7 +8,8 @@ steps:
       text: >-
         Every new solo run's character starts with Regeneration at 1 (makeSoloRunParty, SoloRunStartSkill; user,
         2026-11-19), where the ruleset lets its class learn it: under MAW every class, by Lone Discipline. A Knight
-        has no Regeneration of its own, so the same Knight in an ordinary party starts without it.
+        has no Regeneration of its own, so the same Knight in an ordinary party starts without it. A solo run also
+        starts with Margaret the Docent's Emerald Island tour off (QBit 529, Discord 2026-12-11); a party keeps it.
   - new_game_flow:
       start_map: oute3.odm
       ruleset: "maw:solo"
@@ -24,6 +25,8 @@ steps:
             equipment: {}
   - console: {line: "skill get Regeneration", expect_contains: "Lone Regeneration 1 "}
   - console: {line: "skill get Sword", expect_contains: "Lone Sword 1 "}
+  - assert:
+      qbit_set: [529]
   - new_game_flow:
       start_map: oute3.odm
       ruleset: "maw"
@@ -44,3 +47,5 @@ steps:
               - {name: Mace, level: 1, mastery: 1}
             equipment: {}
   - console: {line: "skill get Regeneration", expect_contains: "First has no Regeneration"}
+  - assert:
+      qbit_clear: [529]

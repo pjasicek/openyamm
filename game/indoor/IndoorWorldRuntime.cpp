@@ -720,6 +720,14 @@ bx::Vec3 actorKnockbackVelocityFromMagnitude(
     return {direction.x * magnitude, direction.y * magnitude, direction.z * magnitude};
 }
 
+// A new map visit's own seed (normal play; scenarios set one from the root seed: setVisitSeed).
+uint32_t drawVisitSeed()
+{
+    std::random_device randomDevice;
+    const uint64_t timeSeed = uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
+    return randomDevice() ^ uint32_t(timeSeed) ^ uint32_t(timeSeed >> 32);
+}
+
 bx::Vec3 actorKnockbackVelocity(
     const IndoorWorldRuntime::MapActorAiState &actor,
     float sourceX,
@@ -4184,9 +4192,7 @@ void IndoorWorldRuntime::initialize(
     {
         m_pGameplayProjectileService->clear();
     }
-    std::random_device randomDevice;
-    const uint64_t timeSeed = uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
-    m_sessionChestSeed = randomDevice() ^ uint32_t(timeSeed) ^ uint32_t(timeSeed >> 32);
+    m_sessionChestSeed = m_visitSeed ? *m_visitSeed : drawVisitSeed();
     initializeMm9Barrels();
     initializeIndoorDestructibles();
     materializeIndoorLootContainers(
@@ -4338,9 +4344,7 @@ void IndoorWorldRuntime::initialize(
     m_decorationClearRules = m_pIndoorMapData != nullptr && m_pIndoorDecorationBillboardSet != nullptr
         ? decorationClearRules(m_pIndoorMapData->entities, m_pIndoorDecorationBillboardSet->decorationTable)
         : std::vector<DecorationClearRule>{};
-    std::random_device randomDevice;
-    const uint64_t timeSeed = uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
-    m_sessionChestSeed = randomDevice() ^ uint32_t(timeSeed) ^ uint32_t(timeSeed >> 32);
+    m_sessionChestSeed = m_visitSeed ? *m_visitSeed : drawVisitSeed();
     initializeMm9Barrels();
     initializeIndoorDestructibles();
     materializeIndoorLootContainers(
@@ -4460,6 +4464,11 @@ void IndoorWorldRuntime::bindGameplayView(IndoorGameView *pView)
 void IndoorWorldRuntime::setBolsterMonstersEnabled(bool enabled)
 {
     m_bolsterMonstersEnabled = enabled;
+}
+
+void IndoorWorldRuntime::setVisitSeed(std::optional<uint32_t> seed)
+{
+    m_visitSeed = seed;
 }
 
 void IndoorWorldRuntime::setActorNpcNames(const ActorNpcNameTables &npcNames)

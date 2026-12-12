@@ -12659,6 +12659,7 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         m_pOutdoorWorldRuntime->setReplica(m_gameSession.coopReplica());
         m_pOutdoorWorldRuntime->setPartyCollisionDimensions(partyCollisionRadius, partyCollisionHeight);
         m_pOutdoorWorldRuntime->setBolsterMonstersEnabled(m_settings.bolsterMonsters);
+        m_pOutdoorWorldRuntime->setVisitSeed(m_gameSession.takeMapVisitSeed(selectedMap->map.fileName));
         m_pOutdoorWorldRuntime->setActorNpcNames(
             {&m_gameDataLoader.getNpcDialogTable(), &m_gameDataLoader.getMergedNpcProfessionTable()});
         m_pOutdoorWorldRuntime->initialize(
@@ -13020,7 +13021,8 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             selectedMap->itemSourceData ? &*selectedMap->itemSourceData : nullptr,
             &m_gameDataLoader.getMm9MapTransitionTable(),
             &m_gameDataLoader.getMm9TeacherScheduleTable(),
-            &m_gameDataLoader.getMergedNpcProfessionTable()
+            &m_gameDataLoader.getMergedNpcProfessionTable(),
+            m_gameSession.takeMapVisitSeed(selectedMap->map.fileName)
         );
         pIndoorSceneRuntime->worldRuntime().bindActorBehaviorCatalog(reloadActorBehaviorCatalog());
         pIndoorSceneRuntime->worldRuntime().setReplica(m_gameSession.coopReplica());

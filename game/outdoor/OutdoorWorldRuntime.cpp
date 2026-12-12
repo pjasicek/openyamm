@@ -634,6 +634,14 @@ bx::Vec3 actorKnockbackVelocityFromMagnitude(
     return {direction.x * magnitude, direction.y * magnitude, direction.z * magnitude};
 }
 
+// A new map visit's own seed (normal play; scenarios set one from the root seed: setVisitSeed).
+uint32_t drawVisitSeed()
+{
+    std::random_device randomDevice;
+    const uint64_t timeSeed = uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
+    return randomDevice() ^ uint32_t(timeSeed) ^ uint32_t(timeSeed >> 32);
+}
+
 bx::Vec3 actorKnockbackVelocity(
     const OutdoorWorldRuntime::MapActorState &actor,
     float sourceX,
@@ -5514,10 +5522,7 @@ void OutdoorWorldRuntime::initialize(
         m_nextActorId = static_cast<uint32_t>(m_mapActors.size());
     }
 
-    std::random_device randomDevice;
-    const uint64_t timeSeed = static_cast<uint64_t>(
-        std::chrono::steady_clock::now().time_since_epoch().count());
-    m_sessionChestSeed = randomDevice() ^ static_cast<uint32_t>(timeSeed) ^ static_cast<uint32_t>(timeSeed >> 32);
+    m_sessionChestSeed = m_visitSeed ? *m_visitSeed : drawVisitSeed();
     initializeMm9Barrels();
     if (!m_itemSourceData.lootContainers.empty())
     {
@@ -7224,6 +7229,11 @@ bool OutdoorWorldRuntime::isInitialized() const
 void OutdoorWorldRuntime::setBolsterMonstersEnabled(bool enabled)
 {
     m_bolsterMonstersEnabled = enabled;
+}
+
+void OutdoorWorldRuntime::setVisitSeed(std::optional<uint32_t> seed)
+{
+    m_visitSeed = seed;
 }
 
 void OutdoorWorldRuntime::setActorNpcNames(const ActorNpcNameTables &npcNames)

@@ -631,6 +631,8 @@ bool ScenarioRuntimeDriver::initialize(std::string &failure)
 
     ScenarioGameApplicationAccess::gameSession(m_application).gameplayUiController().setStatusBarEventLog(
         &m_statusLines);
+    // With the fixed root seed below (startNewGame), every map visit rolls the same chests, encounters and actors.
+    ScenarioGameApplicationAccess::gameSession(m_application).setMapVisitSeedsFromRootSeed(true);
     m_initialized = true;
     return true;
 }

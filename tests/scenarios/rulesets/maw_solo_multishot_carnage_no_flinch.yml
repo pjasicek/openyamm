@@ -34,10 +34,10 @@ steps:
   - clear_hostiles: {radius: 6000}
   # Rank 1's two headings fly 12 degrees either side of the aim (east), a Master bow's pair 1.5 degrees either side
   # of each: none down the aim itself. Trees stand still. The first stands on the +12 degree heading 1000 out, within
-  # the party's shot reach (two arrows strike it); the second on the aim line, 208 from the first: inside the blast,
-  # 180 from the nearest arrow.
+  # the party's shot reach (two arrows strike it); the second on the aim line, 318 from the first (spawns step out of
+  # another body's room since 2026-11-28, so not nearer): inside the blast, off every arrow's line.
   - spawn_actor: {monster_id: 451, x: -8750, y: -11111, z: 200}
-  - spawn_actor: {monster_id: 451, x: -8750, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 451, x: -8510, y: -11319, z: 200}
   - advance_runtime: {seconds: 0.1}
   - console: {line: "talent use multishot", expect_contains: "using"}
   - advance_runtime: {seconds: 0.05}
@@ -52,10 +52,10 @@ steps:
       actor_visible: {actor_index: last, hp_below: 40, got_hit: false, report_state: true}
   - advance_runtime: {seconds: 0.1}
   - assert:
-      actor_visible: {actor_index: last, got_hit: false, near: {x: -8750, y: -11319, max_distance: 1}}
+      actor_visible: {actor_index: last, got_hit: false, near: {x: -8510, y: -11319, max_distance: 1}}
   - advance_runtime: {seconds: 0.1}
   - assert:
-      actor_visible: {actor_index: last, got_hit: false, near: {x: -8750, y: -11319, max_distance: 1}}
+      actor_visible: {actor_index: last, got_hit: false, near: {x: -8510, y: -11319, max_distance: 1}}
   - advance_runtime: {seconds: 0.1}
   - assert:
-      actor_visible: {actor_index: last, got_hit: false, near: {x: -8750, y: -11319, max_distance: 1}}
+      actor_visible: {actor_index: last, got_hit: false, near: {x: -8510, y: -11319, max_distance: 1}}

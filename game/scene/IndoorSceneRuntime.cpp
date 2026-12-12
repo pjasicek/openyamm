@@ -323,7 +323,8 @@ IndoorSceneRuntime::IndoorSceneRuntime(
     const MapItemSourceData *pItemSourceData,
     const Mm9MapTransitionTable *pMm9MapTransitionTable,
     const Mm9TeacherScheduleTable *pMm9TeacherScheduleTable,
-    const MergedNpcProfessionTable *pNpcProfessionTable)
+    const MergedNpcProfessionTable *pNpcProfessionTable,
+    std::optional<uint32_t> visitSeed)
     : m_map(map)
     , m_mapFileName(mapFileName)
     , m_pIndoorMapData(&indoorMapData)
@@ -352,6 +353,7 @@ IndoorSceneRuntime::IndoorSceneRuntime(
 
     m_partyRuntime.setParty(*m_pSessionParty);
     m_partyRuntime.party().setStatistics(m_pSessionParty->statistics());
+    m_worldRuntime.setVisitSeed(visitSeed);
     m_worldRuntime.setBolsterMonstersEnabled(bolsterMonstersEnabled);
     m_worldRuntime.setActorNpcNames({pNpcDialogTable, pNpcProfessionTable});
     m_worldRuntime.initialize(

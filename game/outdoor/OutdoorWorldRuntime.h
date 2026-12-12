@@ -718,6 +718,9 @@ public:
     // Recomputes hiddenDecorationEntities for this frame's actor movement and returns it.
     const std::vector<bool> &refreshHiddenDecorationEntities();
     void setBolsterMonstersEnabled(bool enabled);
+    // The visit's seed for the next initialize (its chests, encounters and the rolls taken from it): scenarios take it
+    // from the session's root seed (GameSession::takeMapVisitSeed); without one the visit draws its own.
+    void setVisitSeed(std::optional<uint32_t> seed);
     // The NPC tables that name an actor with an NPC id (resolveMapDeltaActorName); set before initialize.
     void setActorNpcNames(const ActorNpcNameTables &npcNames);
     void setPartyCollisionDimensions(float radius, float height);
@@ -2079,6 +2082,7 @@ private:
     float m_queuedActorAiPartyY = 0.0f;
     float m_queuedActorAiPartyZ = 0.0f;
     uint32_t m_sessionChestSeed = 0;
+    std::optional<uint32_t> m_visitSeed;
     uint32_t m_nextActorId = 0;
     std::vector<std::optional<CorpseViewState>> m_mapActorCorpseViews;
     // Gold and random item that Telepathy rolled for a living actor; its corpse takes them at death.

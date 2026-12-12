@@ -385,6 +385,13 @@ public:
     // Root of the game's named random streams (game/rules/RandomStreams.h), chosen at new game and saved.
     uint64_t randomRootSeed() const;
     void setRandomRootSeed(uint64_t rootSeed);
+    // Scenarios (ScenarioRuntimeDriver): every map visit's seed (its chests, encounter sizes, the actors' rolls seeded
+    // from their ids) comes from the random root seed, so that a run with the runner's fixed root seed repeats itself
+    // (audit ROB-2-8). Normal play leaves it off: each visit draws a new seed (RandomStreams.h, the per-visit seeds).
+    void setMapVisitSeedsFromRootSeed(bool fromRootSeed);
+    // The seed of the map visit about to begin when the visits' seeds come from the root seed (the root seed, the
+    // map and the visit's number since the root seed was set), else nothing: the world draws its own.
+    std::optional<uint32_t> takeMapVisitSeed(const std::string &mapFileName);
     // Where MAW's Beyond Madness death ledger lives, for every MAW game the session creates (scenarios keep it in their
     // own save folder); the default is the game's saves folder.
     void setMadnessLedgerFile(const std::filesystem::path &file);
@@ -789,6 +796,8 @@ private:
     RulesetSelection m_ruleset;
     std::unique_ptr<MawRules> m_pMawRules;
     uint64_t m_randomRootSeed = 0;
+    bool m_mapVisitSeedsFromRootSeed = false;
+    uint64_t m_mapVisitCount = 0;
     float m_cameraYawRadians = 0.0f;
     float m_cameraPitchRadians = 0.0f;
     bool m_cameraAnglesValid = false;

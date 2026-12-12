@@ -45,10 +45,14 @@ steps:
   - spawn_actor: {monster_id: 195, x: -3788, y: -9989, z: 1500}
   - console: {line: "actor immobile last on"}
   - advance_runtime: {seconds: 5}
+  - assert:
+      actor_count: {monster_id: 195, hurt: false, min: 5, max: 5}
+  # Every one struck: none left unhurt (a blow at 150 % can kill a Mercenary Captain outright, and a dead one is no
+  # longer counted, so "five hurt" failed whenever one died; 2026-12-11).
   - console: {line: "talent use cleave"}
   - advance_runtime: {seconds: 0.1}
   - assert:
-      actor_count: {monster_id: 195, hurt: true, min: 5}
+      actor_count: {monster_id: 195, hurt: false, max: 0}
   # Sweeping Blows (rank 3: three more) on an Attack with no monster under the crosshair: the nearest and three others.
   - set_pose: {map: oute3.odm, x: -8328, y: -9919, z: 1500, yaw_degrees: 0, pitch: 0}
   - advance_runtime: {seconds: 7}
@@ -65,8 +69,9 @@ steps:
   - console: {line: "actor immobile last on"}
   - advance_runtime: {seconds: 5}
   - assert:
-      actor_count: {monster_id: 195, hurt: true, max: 0}
+      actor_count: {monster_id: 195, hurt: false, min: 5, max: 5}
   - press_action: {action: attack}
   - advance_runtime: {seconds: 0.1}
+  # Four struck: at most one left unhurt (a struck one may die).
   - assert:
-      actor_count: {monster_id: 195, hurt: true, min: 4}
+      actor_count: {monster_id: 195, hurt: false, max: 1}

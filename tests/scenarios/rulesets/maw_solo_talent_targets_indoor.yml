@@ -41,10 +41,13 @@ steps:
   - console: {line: "actor immobile last on"}
   - set_pose: {map: 6d01.blv, x: 2560, y: 384, z: -768, yaw_degrees: 0, pitch_degrees: 50}
   - advance_runtime: {seconds: 2}
+  - assert:
+      actor_count: {monster_id: 195, hurt: false, min: 3, max: 3}
+  # Every one struck: none left unhurt (a blow at 150 % can kill one outright, and a dead one is no longer counted).
   - console: {line: "talent use cleave"}
   - advance_runtime: {seconds: 0.1}
   - assert:
-      actor_count: {monster_id: 195, hurt: true, min: 3}
+      actor_count: {monster_id: 195, hurt: false, max: 0}
   # Round a corner: the party at the corridor's bend, the monster in its east arm. The inner corner hides its middle
   # at every height; its far side is in view. It stands at 2580/430. The Attack's fallback (the middle's line) does not take it; Cleave does.
   - clear_hostiles: {radius: 30000}
@@ -57,9 +60,9 @@ steps:
   - press_action: {action: attack}
   - advance_runtime: {seconds: 0.1}
   - assert:
-      actor_count: {monster_id: 195, hurt: true, max: 0}
+      actor_count: {monster_id: 195, hurt: false, min: 1, max: 1}
   - advance_runtime: {seconds: 3}
   - console: {line: "talent use cleave"}
   - advance_runtime: {seconds: 0.1}
   - assert:
-      actor_count: {monster_id: 195, hurt: true, min: 1}
+      actor_count: {monster_id: 195, hurt: false, max: 0}

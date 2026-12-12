@@ -351,6 +351,9 @@ public:
         const MapItemSourceData *pItemSourceData = nullptr
     );
     void setBolsterMonstersEnabled(bool enabled);
+    // The visit's seed for the next initialize (its chests, encounters and the rolls taken from it): scenarios take it
+    // from the session's root seed (GameSession::takeMapVisitSeed); without one the visit draws its own.
+    void setVisitSeed(std::optional<uint32_t> seed);
     // The NPC tables that name an actor with an NPC id (resolveMapDeltaActorName); set before initialize.
     void setActorNpcNames(const ActorNpcNameTables &npcNames);
     const ActorNpcNameTables &actorNpcNames() const;
@@ -1472,6 +1475,7 @@ private:
     std::optional<float> m_heldMinuteOfDay;
     int m_currentLocationReputation = 0;
     uint32_t m_sessionChestSeed = 0;
+    std::optional<uint32_t> m_visitSeed;
     std::vector<std::optional<ChestViewState>> m_materializedChestViews;
     std::optional<ChestViewState> m_activeChestView;
     // The chest and corpse the other players have open, and the player whose are in the members now.
