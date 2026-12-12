@@ -288,11 +288,11 @@ def normal_relief(png):
 
 def normal_strength(rules, relative, sidecar, png):
     """Multiplier of a material's glTF normalTexture.scale in the cooked model. A sidecar's `normal_strength` fixes it;
-    a class's `normal_relief` ({target, max}) lifts weak maps toward the target relief (normal_relief) and never weakens
-    one; otherwise 1 (as authored)."""
+    a sidecar's or else the class's `normal_relief` ({target, max}) lifts weak maps toward the target relief
+    (normal_relief) and never weakens one; otherwise 1 (as authored)."""
     if "normal_strength" in sidecar:
         return float(sidecar["normal_strength"])
-    lift = rules.model_class(relative).get("normal_relief")
+    lift = sidecar.get("normal_relief", rules.model_class(relative).get("normal_relief"))
     if not lift:
         return 1.0
     relief = normal_relief(png)

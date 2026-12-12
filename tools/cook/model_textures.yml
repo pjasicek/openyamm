@@ -36,8 +36,8 @@ codecs:
 # largest side per profile by dropping the largest mip levels.
 # A texture shared by models of different classes (corpses reuse creature skins) takes the larger size and the
 # higher-quality codec of its uses. A model's <name>.cook.yml sidecar can override quality, max_size, normal_scale,
-# normal_strength and colour_mip_sharpening for the model, and max_size or codec for one image (by glTF image name);
-# `back_faces: keep` skips the hidden back face pass (cook_model_geometry.py).
+# normal_relief, normal_strength and colour_mip_sharpening for the model, and max_size or codec for one image (by glTF
+# image name); `back_faces: keep` skips the hidden back face pass (cook_model_geometry.py).
 #   normal_relief          {target, max}: each material's normalTexture.scale is multiplied so the map's 90th percentile
 #                          tilt |xy| reaches target, by at most max and never below 1 (tools/cook_models.py
 #                          normal_strength); a sidecar's normal_strength sets the multiplier instead.
