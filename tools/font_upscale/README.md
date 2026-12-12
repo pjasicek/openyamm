@@ -5,6 +5,12 @@ restore those optional banks to use the linked studies below. Installed fonts sh
 `assets_dev/engine/fonts`. The tools and their tests need the optional FontTools, NumPy, Pillow, SciPy,
 `pathops` and `potrace` Python modules; the game build does not need them.
 
+The [2026-12-12 reading font review](reading_refinement_20261212/index.html) covers the current development
+versions of Arrus (0.300) and Autonote (1.200). It includes game captures, letterforms and size comparisons.
+Rebuild either face with `build_native_font.py` and its `reading_refinement_20261212/<face>/manifest.json`.
+The earlier banks below preserve the previous designs. The new masters use the original FNT advances and
+require no external typefaces.
+
 See the [complete font inventory and replacement workflow](FONT_REPLACEMENT_PLAN.md) for the active-game backlog,
 source exceptions, and the recommended production and validation process.
 
