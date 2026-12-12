@@ -96,6 +96,10 @@ void checkLineCaps(const ClassSkillTable &classes)
     CHECK_EQ(classes.getClassCap("Conjurer", "Alchemy"), SkillMastery::Master);
     CHECK_EQ(classes.getClassCap("Archsummoner", "Alchemy"), SkillMastery::Grandmaster);
 
+    CHECK_EQ(classes.getClassCap("Marksman", "IdentifyMonster"), SkillMastery::Expert);
+    CHECK_EQ(classes.getClassCap("Sharpshooter", "IdentifyMonster"), SkillMastery::Master);
+    CHECK_EQ(classes.getClassCap("Deadeye", "IdentifyMonster"), SkillMastery::Grandmaster);
+
     for (const char *pSkill : {"Armsmaster", "LeatherArmor"})
     {
         CAPTURE(pSkill);
@@ -194,6 +198,8 @@ TEST_CASE("Standard teachers sell the masteries a new class's step allows and na
         {"Marksman", "Bow", SkillMastery::Grandmaster, "Sharpshooter"},
         {"Sharpshooter", "Bow", SkillMastery::Grandmaster, ""},
         {"Sharpshooter", "Perception", SkillMastery::Grandmaster, "Deadeye"},
+        {"Sharpshooter", "IdentifyMonster", SkillMastery::Grandmaster, "Deadeye"},
+        {"Deadeye", "IdentifyMonster", SkillMastery::Grandmaster, ""},
         {"Deadeye", "ChainArmor", SkillMastery::Grandmaster, ""},
         {"Marksman", "DisarmTraps", SkillMastery::Expert, "Sharpshooter"},
         {"Sharpshooter", "DisarmTraps", SkillMastery::Master, "Deadeye"},

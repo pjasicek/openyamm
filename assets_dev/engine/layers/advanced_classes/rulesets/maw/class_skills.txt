@@ -32,8 +32,5 @@ Meditation	Deadeye	M
 IdentifyItem	Marksman	M
 IdentifyItem	Sharpshooter	M
 IdentifyItem	Deadeye	G
-IdentifyMonster	Marksman	B
-IdentifyMonster	Sharpshooter	B
-IdentifyMonster	Deadeye	B
 Bodybuilding	Sharpshooter	M
 Bodybuilding	Deadeye	M

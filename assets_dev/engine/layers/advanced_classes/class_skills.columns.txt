@@ -35,7 +35,7 @@ Regeneration	E	M	M	E	E	M	-	-	-
 DisarmTraps	B	B	B	B	B	B	B	E	M
 Dodging	E	E	M	E	E	E	E	E	E
 Unarmed	E	E	E	E	E	E	-	-	-
-IdentifyMonster	B	B	B	B	B	B	-	-	-
+IdentifyMonster	B	B	B	B	B	B	E	M	G
 Armsmaster	M	M	G	M	M	G	-	-	-
 Stealing	-	-	-	-	-	-	-	-	-
 Alchemy	E	E	E	E	E	E	E	E	E
