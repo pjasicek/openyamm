@@ -7782,3 +7782,95 @@ msgstr "召唤大魔鬼"
 #: assets_dev/worlds/mm9/data_tables/decoration_data.txt
 msgid "clansoldierdead2b"
 msgstr "阵亡的氏族士兵"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Adjust the number of bosses. Off keeps MAW's own boss rules."
+msgstr "调整首领数量。关闭时沿用 MAW 自身的首领规则。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Bosses"
+msgstr "首领"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Brutal"
+msgstr "残酷"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall"
+msgstr "末日降临"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall settings must match"
+msgstr "末日降临设置必须一致"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall {difficulty} / {density} / {bosses}"
+msgstr "末日降临 {difficulty} / {density} / {bosses}"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall {difficulty} / {density} / {bosses} (full rewards)"
+msgstr "末日降临 {difficulty} / {density} / {bosses}（完整奖励）"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall · On"
+msgstr "末日降临 · 开"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Give some enemies MAW boss abilities. Rare Omnipotent bosses have several."
+msgstr "让部分敌人获得 MAW 首领能力。稀有的全能首领拥有多种能力。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Group size where space permits\nEncounters {encounters}% · Placed groups {placed}%"
+msgstr "空间允许时扩大怪群规模\n遭遇 {encounters}% · 固定怪群 {placed}%"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Health {hp}% · Damage {damage}%\nSpeed {speed}% · Spell skill {spell}%\nKill XP +{xp}% · Loot upgrade chance {loot}%"
+msgstr "生命 {hp}% · 伤害 {damage}%\n速度 {speed}% · 法术技能 {spell}%\n击杀经验 +{xp}% · 战利品升级几率 {loot}%"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "High monster density can lower FPS."
+msgstr "怪物密度较高时可能降低帧数。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Horde"
+msgstr "兽潮"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Legion"
+msgstr "军团"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Many"
+msgstr "大量"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Plenty"
+msgstr "众多"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Some"
+msgstr "若干"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Very Easy"
+msgstr "非常简单"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Monster density"
+msgstr "怪物密度"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Monster difficulty"
+msgstr "怪物难度"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Monster difficulty · {difficulty}\nKill XP +{xp}% · Loot upgrade chance {loot}%\nMonster density · {density}\nBosses · {bosses}\nScale XP and gold with density · {rewards}\nFixed for the whole adventure."
+msgstr "怪物难度 · {difficulty}\n击杀经验 +{xp}% · 战利品升级几率 {loot}%\n怪物密度 · {density}\n首领 · {bosses}\n经验与金币随密度缩放 · {rewards}\n整个冒险期间固定不变。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Scale XP and gold with density"
+msgstr "经验与金币随密度缩放"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
+msgstr "按当前设置，击杀可获得 {xp}% 经验和 {gold}% 金币。"
