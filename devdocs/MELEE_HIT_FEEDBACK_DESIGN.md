@@ -31,6 +31,7 @@ slash, pierce or crush mark over the target, plus damage numbers.
 | Target hitstop | Struck actor's animation clock holds for 0 to 90 ms; combat timing untouched | `gameplay.melee_hit_feedback` (on) |
 | Target flash | 70 to 120 ms mix towards warm white over the struck sprite or model, peak 12 to 25% | `gameplay.melee_hit_flash` (off) |
 | Camera kick | A 1.5 degree turn of the view along a critical or killing blow, back within 0.2 s | `gameplay.melee_camera_kick` (off) |
+| Critical hit sound | `engine/audio/combat/critical_hit.wav` over the impact on a critical blow or non-spell missile, not placed in the world, once per hit (criticals within 0.15 s of the last are silent: Cleave's monsters, a volley's arrows; `GameplayScreenRuntime::playCriticalHitSound`) | `gameplay.critical_hit_sound` (on), Gameplay → Combat |
 
 All five settings are in the Video settings menu (Colour & effects) and the INI `[gameplay]` section.
 

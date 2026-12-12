@@ -346,6 +346,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.meleeCameraKick ? "true" : "false";
     }
+    if (id == "critical_hit_sound")
+    {
+        return settings.criticalHitSound ? "true" : "false";
+    }
     if (id == "fast_attack_repeat")
     {
         return settings.fastAttackRepeat ? "true" : "false";
@@ -1053,6 +1057,15 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         settings.meleeCameraKick = value == "true";
+        return true;
+    }
+    if (id == "critical_hit_sound")
+    {
+        if (value != "true" && value != "false")
+        {
+            return false;
+        }
+        settings.criticalHitSound = value == "true";
         return true;
     }
     if (id == "fast_attack_repeat")

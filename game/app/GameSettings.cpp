@@ -1487,6 +1487,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "critical_hit_sound"))
+    {
+        bool parsed = settings.criticalHitSound;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.criticalHitSound = parsed;
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "fast_attack_repeat"))
     {
         bool parsed = settings.fastAttackRepeat;
@@ -2949,6 +2959,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("melee_hit_effects", boolValue(settings.meleeHitEffects));
     serializer.add("melee_hit_flash", boolValue(settings.meleeHitFlash));
     serializer.add("melee_camera_kick", boolValue(settings.meleeCameraKick));
+    serializer.add("critical_hit_sound", boolValue(settings.criticalHitSound));
     serializer.add("weapon_trails", boolValue(settings.weaponTrails));
     serializer.add("fast_attack_repeat", boolValue(settings.fastAttackRepeat));
     serializer.add("formations_everywhere", boolValue(settings.formationsEverywhere));

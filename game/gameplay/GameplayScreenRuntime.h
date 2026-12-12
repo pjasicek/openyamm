@@ -391,6 +391,9 @@ public:
         const PartySpellCastRequest &request,
         const std::string &spellName);
     void triggerSpellFailureFeedback(size_t casterMemberIndex, const std::string &statusText);
+    // The critical hit sound (the critical_hit_sound setting) of a weapon's or non-spell missile's critical, at most
+    // once per hit: criticals within 0.15 s of the last one sounded stay silent.
+    void playCriticalHitSound();
     void resetUtilitySpellOverlayInteractionState();
     void resetInventoryNestedOverlayInteractionState();
     void resetLootOverlayInteractionState();
@@ -730,6 +733,7 @@ private:
     std::optional<EventDialogAction> m_dialogActionOverride;
     std::optional<DelayedSpeechReaction> m_delayedSpeechReaction;
     uint64_t m_lastSpellFailSoundTicks = 0;
+    uint64_t m_lastCriticalHitSoundTicks = 0;
     mutable std::optional<std::string> m_resolvedInteractiveAssetName;
     mutable IGameplayWorldRuntime *m_pCachedMinimapWorldRuntime = nullptr;
     mutable uint32_t m_cachedMinimapLineMilliseconds = 0;

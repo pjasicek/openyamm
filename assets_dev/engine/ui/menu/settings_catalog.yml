@@ -44,6 +44,12 @@ settings:
   name: Melee impact feedback
   type: toggle
   desc: Impact sounds by what was struck, and a brief pause of the struck creature.
+- id: critical_hit_sound
+  section: gameplay
+  group: Combat
+  name: Critical hit sound
+  type: toggle
+  desc: An impact sound on a critical hit by a weapon or missile (not a spell), once per hit.
 - id: melee_camera_kick
   section: gameplay
   group: Combat

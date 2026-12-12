@@ -1729,6 +1729,14 @@ void GameplayCombatController::handlePartyAttackPresentation(
         pRuntime != nullptr && pRuntime->party() != nullptr ? pRuntime->party()->member(attack.memberIndex) : nullptr);
     showHitStatus(pRuntime, status);
 
+    // Missiles sound their criticals where they land (handlePendingCombatEvents).
+    if (pRuntime != nullptr && attack.actionPerformed && attack.attack.mode == CharacterAttackMode::Melee
+        && attack.attacked && attack.attack.hit && attack.attack.criticalDamage && attack.appliedDamage
+        && *attack.appliedDamage > 0)
+    {
+        pRuntime->playCriticalHitSound();
+    }
+
     if (pRuntime != nullptr && pRuntime->party() != nullptr && attack.actionPerformed
         && attack.attack.mode == CharacterAttackMode::Melee && attack.attacked && attack.attack.hit
         && attack.appliedDamage)
@@ -2030,6 +2038,13 @@ void GameplayCombatController::handlePendingCombatEvents(
                 statusTotal != statusTotals.end() ? statusTotal->weaponDamage : event.weaponDamage,
                 pSourceMember);
             showHitStatus(context.pRuntime, status);
+
+            // A weapon's missile (arrow, bolt, blaster shot), not a spell: one sound for the volley however many of
+            // its arrows were critical (playCriticalHitSound).
+            if (context.pRuntime != nullptr && event.critical && event.spellId <= 0 && event.damage > 0)
+            {
+                context.pRuntime->playCriticalHitSound();
+            }
 
             // A solo run's ordinary bow attack: its first arrow to hit a monster takes the talents' cooldown_per_hit
             // off their cooldowns (Multishot).

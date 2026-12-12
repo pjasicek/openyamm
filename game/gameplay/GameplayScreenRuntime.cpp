@@ -373,6 +373,9 @@ uint32_t speechSpeakerKey(size_t memberIndex, SpeechId speechId)
 constexpr uint32_t SpeechReactionCooldownMs = 900;
 constexpr uint32_t CombatSpeechReactionCooldownMs = 2500;
 constexpr uint64_t SpellFailSoundCooldownMs = 250;
+// Criticals within this time of the last one sounded are the same hit: a Cleave's monsters, a multishot's arrows.
+constexpr uint64_t CriticalHitSoundCooldownMs = 150;
+constexpr const char *CriticalHitSoundPath = "engine/audio/combat/critical_hit.wav";
 } // namespace
 
 GameplayScreenRuntime::GameplayScreenRuntime(GameSession &session)
@@ -3944,6 +3947,26 @@ void GameplayScreenRuntime::triggerSpellFailureFeedback(size_t casterMemberIndex
     }
 
     setStatusBarEvent(statusText.empty() ? Engine::tr("Spell failed") : statusText);
+}
+
+void GameplayScreenRuntime::playCriticalHitSound()
+{
+    if (audioSystem() == nullptr || !settingsSnapshot().criticalHitSound)
+    {
+        return;
+    }
+
+    const uint64_t nowTicks = SDL_GetTicks();
+
+    if (m_lastCriticalHitSoundTicks != 0 && nowTicks >= m_lastCriticalHitSoundTicks
+        && nowTicks - m_lastCriticalHitSoundTicks < CriticalHitSoundCooldownMs)
+    {
+        return;
+    }
+
+    // Not placed in the world: an arrow's critical far off sounds as near as a blow's.
+    audioSystem()->playAssetInstance(CriticalHitSoundPath, GameAudioSystem::PlaybackGroup::World, std::nullopt, false);
+    m_lastCriticalHitSoundTicks = nowTicks;
 }
 
 void GameplayScreenRuntime::resetUtilitySpellOverlayInteractionState()

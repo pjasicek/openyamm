@@ -79,6 +79,10 @@ void GameplayScreenRuntime::playCommonUiSound(SoundId soundId)
     (void)soundId;
 }
 
+void GameplayScreenRuntime::playCriticalHitSound()
+{
+}
+
 void GameplayScreenRuntime::setStatusBarEvent(
     const std::string &text,
     float durationSeconds,
