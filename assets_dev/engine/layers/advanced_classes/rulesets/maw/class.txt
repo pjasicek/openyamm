@@ -1,0 +1,4 @@
+key	column	value
+Marksman	Class description	Marksmen are the finest archers, better with a bow than anyone and useless without one. They fight with a bow or a blaster only, never a melee weapon or a shield, and learn no magic; every shot strikes harder and carries a random element, and their blasters train with the Bow skill. Mana Shield keeps them alive. They wear leather and chain, and are promoted along the Archer's quests.
+Sharpshooter	Class description	Sharpshooter is the first Marksman promotion. Sharpshooters gain an extra hit point and spell point per level and may reach Grandmaster in Bow and Master in Mana Shield, Enlightenment and Body Building.
+Deadeye	Class description	Deadeye is the second and last Marksman promotion. Deadeyes gain two more hit points and another spell point per level and may reach Grandmaster in Chain Armor, Perception and Enlightenment.

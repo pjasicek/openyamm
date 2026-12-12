@@ -1,0 +1,85 @@
+# The Jarl's knockback outdoors (devdocs/hotn/CLASSES.md "Knockback on every blow"; class_weapons.yml): each blow of a
+# mace shoves the monster back 96, never past its own melee reach of the party less 24, so it stays where it hits back
+# and the party's blows still reach it. Under MAW an Adamantite boss goes half as far a blow. (A monster placed
+# immobile is not moved by any push.)
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/jarl_knockback_outdoor.yml --scenario-no-color
+id: advanced_classes.jarl_knockback_outdoor
+title: "Advanced classes: the Jarl's blows push a monster back to the edge of its reach, a boss half as far"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Jarl
+            level: 5
+            accuracy: 900
+            skills:
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 67, member_index: 0, equip: offhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # A Mercenary Captain 200 east: within its reach of the party, it stands and fights.
+  - spawn_actor: {monster_id: 195, x: -9528, y: -11319, z: 200}
+  - advance_runtime: {seconds: 0.3}
+  - assert:
+      actor_visible: {actor_index: last, near: {x: -9528, y: -11319, max_distance: 16}, report_state: true}
+  # The Jarl's blows: each one outside its wind-up shoves it back (one into a wind-up leaves it standing, as the
+  # ordinary hit-reaction rules do), and it stops where its own reach of the party ends, short of it by the margin.
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.7}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2.3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.9}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2.1}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_visible: {actor_index: last, far: {x: -9728, y: -11319, min_distance: 250}, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last, near: {x: -9728, y: -11319, max_distance: 420}, report_state: true}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}
+  # Under MAW an Adamantite boss at the same spot: half the push.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Jarl
+            level: 5
+            accuracy: 900
+            skills:
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 67, member_index: 0, equip: offhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9528, y: -11319, z: 200, boss_affix: 8}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}
+  - assert:
+      actor_visible: {actor_index: last, far: {x: -9728, y: -11319, min_distance: 236}, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last, near: {x: -9728, y: -11319, max_distance: 260}, report_state: true}

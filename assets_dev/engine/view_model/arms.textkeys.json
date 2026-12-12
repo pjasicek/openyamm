@@ -5235,5 +5235,110 @@
     "end"
    ]
   ]
+ },
+ "dualwhirlwind": {
+  "length": 0.5,
+  "keys": [
+   [
+    0.0,
+    "start"
+   ],
+   [
+    0.0333,
+    "Blend: 3"
+   ],
+   [
+    0.1869,
+    "Hit"
+   ],
+   [
+    0.5,
+    "end"
+   ]
+  ]
+ },
+ "onehandwhirlwind": {
+  "length": 0.5,
+  "keys": [
+   [
+    0.0,
+    "start"
+   ],
+   [
+    0.0333,
+    "Blend: 3"
+   ],
+   [
+    0.1869,
+    "Hit"
+   ],
+   [
+    0.5,
+    "end"
+   ]
+  ]
+ },
+ "handtohandwhirlwind": {
+  "length": 0.5,
+  "keys": [
+   [
+    0.0,
+    "start"
+   ],
+   [
+    0.0333,
+    "Blend: 3"
+   ],
+   [
+    0.1869,
+    "Hit"
+   ],
+   [
+    0.5,
+    "end"
+   ]
+  ]
+ },
+ "twohandwhirlwind": {
+  "length": 0.5,
+  "keys": [
+   [
+    0.0,
+    "start"
+   ],
+   [
+    0.0333,
+    "Blend: 3"
+   ],
+   [
+    0.1869,
+    "Hit"
+   ],
+   [
+    0.5,
+    "end"
+   ]
+  ]
+ },
+ "polewhirlwind": {
+  "length": 0.5,
+  "keys": [
+   [
+    0.0,
+    "start"
+   ],
+   [
+    0.0333,
+    "Blend: 3"
+   ],
+   [
+    0.1869,
+    "Hit"
+   ],
+   [
+    0.5,
+    "end"
+   ]
+  ]
  }
 }

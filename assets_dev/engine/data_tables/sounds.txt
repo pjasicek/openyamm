@@ -9661,3 +9661,15 @@ time_stop_end	47019	swap	0
 arcane_arrow_cast	47020	swap	0	
 arcane_arrow_impact	47021	swap	0	
 arcane_missiles_channel	47022	swap	0	
+/Advanced classes sounds (level_generation/sounds/advanced_classes_20261211/install.py)
+talent_cleave	47201	swap	0	
+fury_second_wind_cast	47202	swap	0	
+fury_frenzy_cast	47203	swap	0	
+runes_thunder_bolt_launch	47204	swap	0	
+runes_thunderclap_cast	47205	swap	0	
+runes_thunder_rune_cast	47206	swap	0	
+runes_thunder_bolt_impact	47207	swap	0	
+rune_thunder_hit	47208	swap	0	
+jarl_knockback	47209	swap	0	
+fury_terrify_cast	47210	swap	0	
+fury_whirlwind_spin	47211	swap	0	

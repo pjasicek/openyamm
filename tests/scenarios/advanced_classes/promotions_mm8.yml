@@ -1,0 +1,111 @@
+# Jadame's Knight promotion under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and
+# mastery"): Sir Charles Quixote's "Promotion to Champion" (Global_mm8_promotions.lua) takes the Knight line straight
+# to its last step, as it makes a Knight a Champion: a Barbarian becomes a Chieftain and a Thane a Warlord, each with
+# the Fury or Runes masteries its level already reached, the new abilities and their orders. Jadame has no Archer or
+# Sorcerer promotion: the Marksman and the Summoner keep their classes and get the honorary experience, as an Archer
+# or a Sorcerer would.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_mm8.yml --scenario-no-color
+id: advanced_classes.promotions_mm8
+title: "Advanced classes, Standard, MM8: the Champion promotion makes Chieftains and Warlords; Marksman honorary"
+world: mm8
+mode: faithful
+tags: [advanced_classes, rulesets, promotions]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: {id: standard}
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 5
+            skills:
+              - {name: Fury, level: 7, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Thane
+            level: 5
+            skills:
+              - {name: Runes, level: 4, mastery: 2}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 5
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+            equipment: {}
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+          - name: Roland
+            class: Knight
+            level: 5
+            skills:
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      member_state: {member_index: 0, class: Barbarian, skill: Fury, knows_spells: [155], unknown_spells: [156]}
+  - assert:
+      member_state: {member_index: 1, class: Thane, skill: Runes, skill_mastery: 2, knows_spells: [159],
+        unknown_spells: [160]}
+  - console: {line: "classbar orders 2", expect_contains: "orders:", expect_not_contains: ";"}
+  # The Sword of the Slayer's sibling quest: Ebonest brought to Sir Charles Quixote.
+  - grant_item: {item_id: 539, member_index: 0}
+  # Quixote offers the topic once Blazen Stormlance's cure was received (QBit 73, as Global.lua's topic check).
+  - lua_event:
+      source: >-
+        SetQBit(QBit(70))
+        SetQBit(QBit(73))
+  - lua_event: {source: "evt.SpeakNPC(15)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 15}}
+  - select_topic: {action_id: 58}
+  - advance_runtime: {seconds: 0.5}
+  # Fury 7 is Master at the Chieftain's cap: Second Wind and Frenzy at once, in their default places.
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 3, knows_spells: [155, 156, 157]}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes, skill_mastery: 2, knows_spells: [158, 159],
+        unknown_spells: [160]}
+  - assert:
+      member_state: {member_index: 4, class: Champion}
+  - assert:
+      member_state: {member_index: 2, class: Marksman}
+  - assert:
+      member_state: {member_index: 3, class: Summoner}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - lua_event:
+      source: >-
+        if not IsQBitSet(QBit(1540)) then error('the Champion promotion was not recorded') end
+        if not IsQBitSet(QBit(1541)) then error('the honorary Champion was not recorded') end
+        if GetPlayerClassName(2) ~= 'Archer' then error('a Marksman reads as ' .. GetPlayerClassName(2)) end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # The Warlord's Runes raised to 7: Master by itself, Thunderclap and its order first.
+  - press_action: {action: select_member, member_index: 1}
+  - console: {line: "skill points 30"}
+  - console: {line: "skill raise Runes"}
+  - console: {line: "skill raise Runes"}
+  - console: {line: "skill raise Runes", expect_contains: "Master Runes learned"}
+  - assert:
+      member_state: {member_index: 1, skill: Runes, skill_mastery: 3, knows_spells: [160]}
+  - console: {line: "classbar orders 2", expect_contains: "orders:", expect_not_contains: ";"}
+  # Quixote's repeat topic ("Promote Knights") finds nobody left to promote and changes no class.
+  - lua_event: {source: "evt.SetNPCTopic(15, 2, 735)"}
+  - lua_event: {source: "evt.SpeakNPC(15)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 735}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain}
+  - assert:
+      member_state: {member_index: 1, class: Warlord}
+  - assert:
+      member_state: {member_index: 2, class: Marksman}

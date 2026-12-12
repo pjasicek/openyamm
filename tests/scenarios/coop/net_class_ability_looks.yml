@@ -1,0 +1,63 @@
+# Thunderclap's cone shows in both games, once (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b): a guest
+# Jarl's cast is tried in its own game without a look (its replica's dry run) and cast for real by the host, whose
+# cone is shared as the Summoners' area looks are; the host's own Thunderclap shows in the guest's game too. The cast
+# sound is the caster's alone. tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_class_ability_looks.yml --scenario-no-color
+id: coop.net_class_ability_looks
+title: "Class ability looks, co-op: a guest's and the host's Thunderclap show once in each game"
+world: mm6
+mode: faithful
+tags: [coop, regression, advanced_classes]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: H, class: Warlord, level: 40, skills: [{name: Runes, level: 10, mastery: 4}], equipment: {}}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Warlord, level: 40, skills: [{name: Runes, level: 10, mastery: 4}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 8000}
+  - advance_runtime: {seconds: 2}
+  # Thunderclap needs a hostile monster in its cone (none: refused at no cost). The guest stands 100 north of the host,
+  # both looking east, and an immobile monster 300 ahead of them is in both cones.
+  - set_pose: {map: oute3.odm, x: -9728, y: -11219, z: 200, yaw_degrees: 0, pitch: 0}
+    game: guest
+  - spawn_actor: {monster_id: 79, x: -9428, y: -11269, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  # The guest's Thunderclap: one cone in each game. The full bar reaches the host with the guest's character before the
+  # cast: the guest's dry run checks it, the host's cast pays it.
+  - console: {line: "classbar set 1 100"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - cast_spell: {member_index: 0, spell_id: 160, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert: {pet_looks: {areas: {160: 1}, areas_max: {160: 1}, report: true}}
+  - assert: {pet_looks: {areas: {160: 1}, areas_max: {160: 1}, report: true}}
+    game: guest
+  # The host's own: a second cone in each game. The guest's push threw the first monster out of reach: another.
+  - spawn_actor: {monster_id: 79, x: -9478, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 160, expect: applied}
+  - advance_runtime: {seconds: 1}
+  - assert: {pet_looks: {areas: {160: 2}, areas_max: {160: 2}, report: true}}
+  - assert: {pet_looks: {areas: {160: 2}, areas_max: {160: 2}, report: true}}
+    game: guest

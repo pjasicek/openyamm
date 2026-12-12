@@ -1,0 +1,76 @@
+# The class orders at work (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): a Chieftain's battle orders
+# (the player's own: no class starts with any since 2026-12-12, the user) cast his abilities from Attack in order, each
+# passed over while it cannot be cast (its bar short or not full, its effect running, on cooldown), down to the blow. A
+# hire (`player add`) brings no orders.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/default_orders.yml --scenario-no-color
+id: advanced_classes.default_orders
+title: "Advanced classes: orders cast Second Wind, Frenzy and Cleave from Attack; a hired Jarl brings none"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat, battle_orders]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 10, mastery: 4}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Second Wind, own_hp_below: 40}
+                - {spell: Frenzy, bar_at_least: 100}
+                - {spell: Cleave}
+                - {melee: true}
+  - grant_item: {item_id: 31, member_index: 0, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # 400 away: within Bjorn's reach (about 460) but outside the Captain's own (about 360), so no hit taken (4.5 rage below
+  # half health) fills the bar in the frame a check reads it.
+  - spawn_actor: {monster_id: 195, x: -9328, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  # Own HP below 40 % and a full bar: Second Wind first.
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 50}
+  - console: {line: "classbar set 1 100"}
+  - press_action: {action: attack}
+  - console: {line: "classbar atmost 1 0"}
+  - console: {line: "classbar ability 1 cooldown:156 atleast 10"}
+  - advance_runtime: {seconds: 3}
+  # A full bar again, Second Wind cooling down: Frenzy.
+  - console: {line: "classbar set 1 100"}
+  - press_action: {action: attack}
+  - console: {line: "classbar ability 1 frenzy atleast 9"}
+  - console: {line: "classbar ability 1 cooldown:157 atleast 15"}
+  - advance_runtime: {seconds: 2}
+  # Frenzy rages: Cleave waits (the bar is Frenzy's timer), the blows land. Attack held 6 s: about one blow in three
+  # misses the Captain's AC 20 (the hit roll is seeded from the clock), so a single blow failed about one run in three.
+  - press_action: {action: attack, seconds: 6}
+  - console: {line: "classbar ability 1 cleave atmost 0"}
+  - assert: {combat_log: {dealt_min: 1}}
+  - advance_runtime: {seconds: 12}
+  - console: {line: "classbar ability 1 frenzy atmost 0"}
+  # A fresh Captain at the same place: the held blows may have killed the first.
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9328, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  # Frenzy over, a bar below full: Cleave.
+  - console: {line: "classbar set 1 50"}
+  - press_action: {action: attack}
+  - console: {line: "classbar ability 1 cleave atleast 2"}
+  - console: {line: "classbar atmost 1 35"}
+  # A hired Jarl brings no orders (the user, 2026-12-12).
+  - console: {line: "player add Jarl Sigrun", expect_contains: "Jarl"}
+  - console: {line: "classbar orders 2", expect_contains: "orders:", expect_not_contains: ";"}

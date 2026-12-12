@@ -1,0 +1,161 @@
+# Antagarich's promotions on the path of Darkness under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md,
+# "Promotions and mastery"): Frederick Org's Cavaliers and Black Knights make a Barbarian a Warmonger and a Chieftain
+# and a Jarl a Thane and a Warlord, as they make the Knight beside them a Cavalier and a Black Knight; Steagal Snick's
+# Warrior Mages and Snipers make a Marksman a Sharpshooter and a Deadeye. The Lich promotion takes a Summoner's jar
+# and leaves it a Conjurer (the honorary reward). A Fury level raised after a promotion reaches the next mastery
+# without a teacher, with its ability and order.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_mm7_dark.yml --scenario-no-color
+id: advanced_classes.promotions_mm7_dark
+title: "Advanced classes, Standard, MM7 Dark: Black Knight and Sniper steps, the Lich refuses a Summoner, Fury raised"
+world: mm7
+mode: faithful
+tags: [advanced_classes, rulesets, promotions]
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: {id: standard}
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 5
+            skills:
+              - {name: Fury, level: 4, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 5
+            skills:
+              - {name: Runes, level: 10, mastery: 1}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 5
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+            equipment: {}
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+          - name: Roland
+            class: Knight
+            level: 5
+            skills:
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+  # Frederick Org's Cavaliers, then his Black Knights (Darkness; the elven treasury robbed).
+  - lua_event:
+      source: >-
+        SetQBit(QBit(652))
+        evt.SetNPCTopic(382, 0, 824)
+  - lua_event: {source: "evt.SpeakNPC(382)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 382}}
+  - select_topic: {action_id: 824}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, class: Warmonger, skill: Fury, skill_mastery: 2, knows_spells: [156]}
+  - assert:
+      member_state: {member_index: 1, class: Thane, skill: Runes, skill_mastery: 2, knows_spells: [159],
+        unknown_spells: [160]}
+  - assert:
+      member_state: {member_index: 4, class: Cavalier}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event:
+      source: >-
+        SetQBit(QBit(612))
+        SetQBit(QBit(572))
+        evt.SetNPCTopic(382, 0, 826)
+  - lua_event: {source: "evt.SpeakNPC(382)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 826}
+  - advance_runtime: {seconds: 0.5}
+  # The Black Knight step is the line's last: Chieftain and Warlord (each line has one step-2 class).
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 2, unknown_spells: [157]}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes, skill_mastery: 4, knows_spells: [158, 159, 160]}
+  - assert:
+      member_state: {member_index: 4, class: BlackKnight}
+  - console: {line: "classbar orders 2", expect_contains: "orders:", expect_not_contains: ";"}
+  - lua_event:
+      source: >-
+        if GetPlayerClassName(0) ~= 'BlackKnight' then error('a Chieftain reads as ' .. GetPlayerClassName(0)) end
+        if not IsQBitSet(QBit(1570)) then error('the Black Knight promotion was not recorded') end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Fury 4 Expert; raised to 7 the Chieftain's cap lets Master come by itself, with Frenzy and its order.
+  - press_action: {action: select_member, member_index: 0}
+  - console: {line: "skill points 30"}
+  - console: {line: "skill raise Fury"}
+  - console: {line: "skill raise Fury"}
+  - console: {line: "skill raise Fury", expect_contains: "Master Fury learned"}
+  - assert:
+      member_state: {member_index: 0, skill: Fury, skill_mastery: 3, knows_spells: [155, 156, 157]}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  # Steagal Snick's Warrior Mages, then his Snipers (Darkness; the artifact handed in).
+  - lua_event:
+      source: >-
+        SetQBit(QBit(570))
+        evt.SetNPCTopic(380, 0, 818)
+  - lua_event: {source: "evt.SpeakNPC(380)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 818}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 2, class: Sharpshooter}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - grant_item: {item_id: 1344, member_index: 2}
+  - lua_event: {source: "evt.SetNPCTopic(380, 0, 820)"}
+  - lua_event: {source: "evt.SpeakNPC(380)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 820}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye}
+  - lua_event:
+      source: >-
+        if not IsQBitSet(QBit(1588)) then error('the Sniper promotion was not recorded') end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # The Summoner: Wizard, then the Lich promotion with a jar: the jar is taken, the Summoner stays a Conjurer.
+  - lua_event:
+      source: >-
+        SetQBit(QBit(585))
+        evt.SetNPCTopic(387, 0, 843)
+  - lua_event: {source: "evt.SpeakNPC(387)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 843}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 3, class: Conjurer}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - grant_item: {item_id: 1417, member_index: 3}
+  - lua_event: {source: "evt.SetNPCTopic(388, 0, 847)"}
+  - lua_event: {source: "evt.SpeakNPC(388)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 847}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 3, class: Conjurer, skill: Summoning}
+  - lua_event:
+      source: >-
+        if PlayerHasItem(3, 1417) then error('the jar was not taken') end
+        if not IsQBitSet(QBit(1624)) then error('the Lich promotion was not recorded') end
+  # Nothing promoted a line into another: every class is still its own line's.
+  - assert:
+      member_state: {member_index: 0, class: Chieftain}
+  - assert:
+      member_state: {member_index: 1, class: Warlord}
+  - assert:
+      member_state: {member_index: 4, class: BlackKnight}

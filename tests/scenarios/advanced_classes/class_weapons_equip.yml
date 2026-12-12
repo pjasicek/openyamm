@@ -1,0 +1,102 @@
+# The class weapon rules on the paperdoll (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4; class_weapons.yml):
+# a Barbarian wears a two-handed sword and a two-handed axe, one in each hand; a Jarl a mace in each hand and no shield;
+# a Marksman no melee weapon nor shield, and a blaster puts the bow in the packs (and back). A Knight's off hand takes
+# no two-hander. Supreme Plate (Knights only) fits the Jarl (the Barbarian wears no plate); a Paladin is told whose it is.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/class_weapons_equip.yml --scenario-no-color
+id: advanced_classes.class_weapons_equip
+title: "Advanced classes: two two-handers, two maces, no shield, bow or blaster, Knight-only plate"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, items]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 10
+            skills:
+              - {name: Sword, level: 4, mastery: 1}
+              - {name: Axe, level: 4, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 10
+            skills:
+              - {name: Mace, level: 4, mastery: 1}
+              - {name: Plate, level: 4, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 10
+            skills:
+              - {name: Bow, level: 4, mastery: 1}
+              - {name: Blaster, level: 4, mastery: 1}
+            equipment: {}
+          - name: Brokk
+            class: Knight
+            level: 10
+            skills:
+              - {name: Sword, level: 4, mastery: 1}
+              - {name: Axe, level: 4, mastery: 1}
+            equipment: {}
+          - name: Hild
+            class: Paladin
+            level: 10
+            skills:
+              - {name: Plate, level: 4, mastery: 1}
+            equipment: {}
+  # The Barbarian: a two-handed sword, then a two-handed axe into the off hand beside it.
+  - grant_item: {item_id: 6, member_index: 0}
+  - grant_item: {item_id: 36, member_index: 0}
+  - equip_item: {item_id: 6, member_index: 0, slot: main_hand, paperdoll: true}
+  - equip_item: {item_id: 36, member_index: 0, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 6, member_index: 0, slot: main_hand}, {item_id: 36, member_index: 0, slot: off_hand}]
+  # A Knight's two-handed sword leaves the off hand to nothing: the axe goes to the main hand in its place.
+  - grant_item: {item_id: 6, member_index: 3}
+  - grant_item: {item_id: 36, member_index: 3}
+  - equip_item: {item_id: 6, member_index: 3, slot: main_hand, paperdoll: true}
+  - equip_item: {item_id: 36, member_index: 3, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 36, member_index: 3, slot: main_hand}]
+  # The Jarl: a mace in each hand at Novice; the shield refused with the class's reason.
+  - grant_item: {item_id: 66, member_index: 1}
+  - grant_item: {item_id: 67, member_index: 1}
+  - grant_item: {item_id: 99, member_index: 1}
+  - equip_item: {item_id: 66, member_index: 1, slot: main_hand, paperdoll: true}
+  - equip_item: {item_id: 67, member_index: 1, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 66, member_index: 1, slot: main_hand}, {item_id: 67, member_index: 1, slot: off_hand}]
+  - equip_item: {item_id: 99, member_index: 1, slot: off_hand, paperdoll: true, expect: refused,
+      status: "The Jarl cannot use a shield"}
+  # The Marksman: no sword, no shield; a bow, then a blaster that puts the bow in the packs, then the bow back.
+  - grant_item: {item_id: 1, member_index: 2}
+  - grant_item: {item_id: 99, member_index: 2}
+  - grant_item: {item_id: 56, member_index: 2}
+  - grant_item: {item_id: 866, member_index: 2}
+  - equip_item: {item_id: 1, member_index: 2, slot: main_hand, paperdoll: true, expect: refused,
+      status: "The Marksman fights with a bow or a blaster only"}
+  - equip_item: {item_id: 99, member_index: 2, slot: off_hand, paperdoll: true, expect: refused,
+      status: "The Marksman cannot use a shield"}
+  - equip_item: {item_id: 56, member_index: 2, slot: bow, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 56, member_index: 2, slot: bow}]
+  - equip_item: {item_id: 866, member_index: 2, slot: main_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 866, member_index: 2, slot: main_hand}, {item_id: 0, member_index: 2, slot: bow}]
+  - equip_item: {item_id: 56, member_index: 2, slot: bow, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 56, member_index: 2, slot: bow}, {item_id: 0, member_index: 2, slot: main_hand}]
+  # Supreme Plate, Knights only: the Jarl wears it, a Paladin is told whose it is.
+  - grant_item: {item_id: 515, member_index: 1}
+  - equip_item: {item_id: 515, member_index: 1, slot: armor, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 515, member_index: 1, slot: armor}]
+  - grant_item: {item_id: 515, member_index: 4}
+  - equip_item: {item_id: 515, member_index: 4, slot: armor, paperdoll: true, expect: refused,
+      status: "Knight, Barbarian, Jarl only"}

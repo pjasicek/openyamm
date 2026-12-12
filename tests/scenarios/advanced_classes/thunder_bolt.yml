@@ -1,0 +1,126 @@
+# Thunder Bolt under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder Bolt
+# replaces Fire Rune"): the Expert Runes ability. 10 Runic Power (15 before phase 7), cooldown 6 s; a hammer thrown
+# at one hostile monster within 1536 (none there: refused, nothing paid); it strikes for (100 + s) % of a blow and
+# stuns 1 s, with its launch (47204) and impact (47207) sounds. Its order is skipped while the attack's target is out
+# of reach. Thunder Rune on a lone monster strikes it with its lightning (phase 7).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/thunder_bolt.yml --scenario-no-color
+id: advanced_classes.thunder_bolt
+title: "Advanced classes, Standard: Thunder Bolt strikes and stuns one monster in reach, refused beyond, its order"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 20, mastery: 2}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Thunderclap, bar_at_least: 40, distance: [0, 407]}
+                - {spell: Thunder Rune}
+                - {spell: Thunder Bolt}
+                - {melee: true}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # Expert Runes: Thunder Rune and Thunder Bolt, not Thunderclap.
+  - console: {line: "classbar orders 1", expect_contains: "orders: Thunderclap; Thunder Rune; Thunder Bolt; melee;"}
+  - cast_spell: {member_index: 0, spell_id: 160, expect: refused}
+  # A monster 2000 away only: out of reach, refused before anything is paid.
+  - spawn_actor: {monster_id: 195, x: -7728, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 159, actor_index: last, expect: refused, expect_status_text: "No monster within reach"}
+  - console: {line: "classbar atleast 1 100"}
+  - console: {line: "classbar ability 1 cooldown:159 atmost 0"}
+  # A short bar refuses it too.
+  - spawn_actor: {monster_id: 195, x: -8928, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 9"}
+  - cast_spell: {member_index: 0, spell_id: 159, actor_index: last, expect: refused, expect_status_text: "needs 10"}
+  # One 800 away: the hammer flies, strikes and stuns it; 10 paid, 6 s cooldown, its two sounds.
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 159, actor_index: last, keep_cooldown: true, expect: applied}
+  - console: {line: "classbar atmost 1 90"}
+  - console: {line: "classbar ability 1 cooldown:159 atleast 5"}
+  - assert: {sound_played: {sound_id: 47204, min: 1, max: 1}}
+  # 3072 a second: still in flight at 0.1 s, struck by 0.4 s.
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_count: {monster_id: 195, hurt: true, max: 0}}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {turn_based: {actor_index: last, actor_effect: stun, effect_min: 0.4}}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1, max: 1}}
+  - assert: {combat_log: {dealt_min: 1}}
+  - assert: {sound_played: {sound_id: 47207, min: 1, max: 1}}
+  # Not a blow: the hit gives no Runic Power.
+  - console: {line: "classbar atmost 1 90"}
+  # On cooldown: refused.
+  - cast_spell: {member_index: 0, spell_id: 159, actor_index: last, keep_cooldown: true, expect: refused}
+  # The battle orders: a bar of 20 is short of Thunder Rune's 35, so Attack casts Thunder Bolt at the monster in front.
+  - advance_runtime: {seconds: 6}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 20"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "classbar ability 1 cooldown:159 atleast 4"}
+  - assert: {sound_played: {sound_id: 47204, min: 2, max: 2}}
+  # Out of reach: its order is passed over (no cast, no cooldown).
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -7728, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 20"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "classbar ability 1 cooldown:159 atmost 0"}
+  - assert: {sound_played: {sound_id: 47204, min: 2, max: 2}}
+  # Thunder Rune on a lone monster (phase 7's ruling): no other monster within 512, so the blow's lightning strikes
+  # the struck monster itself, a hit of its own: the two hammers so far, then the blow and its lightning.
+  - assert: {combat_log: {dealt_min: 2}}
+  - clear_hostiles: {radius: 9000}
+  # A Lesser Earth Elemental (400 HP, no armour, no special attack): its blows cannot paralyse Sigrun (a Cyclops's
+  # paralysed her, and a paralysed member does not swing). Her blow misses it about one time in four (the hit roll), so
+  # she presses five times in the rune's 10 s, each after her recovery: a blow that lands knocks the monster out of
+  # reach and the later presses swing at nothing. Five blows with their lightning cannot kill it. The rune's crack
+  # (47208) proves the lightning; the combat log counts the two hammers, the blow and its lightning.
+  - spawn_actor: {monster_id: 79, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 158, expect: applied, keep_cooldown: true}
+  - console: {line: "classbar set 1 5"}
+  - advance_runtime: {seconds: 1}
+  - assert: {sound_played: {sound_id: 47208, min: 0, max: 0}}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.6}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.6}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.6}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.6}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 79, hurt: true, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47208, min: 1}}
+  - assert: {combat_log: {dealt_min: 4}}

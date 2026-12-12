@@ -1,0 +1,76 @@
+# MAW solo runs: promotions and the ability pages they open (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md,
+# "Promotions and mastery"). A lone Barbarian's page there is Terrify (Novice), Second Wind (Expert) and Whirlwind
+# (Master): the Cavalier promotion of the line he follows makes him a Warmonger with Expert Fury, Enroth's Champions
+# finished make him a Chieftain with Master Fury at the mode's levels (horizontal: 6, 12, 20), and each new ability's
+# order joins his list. A lone Marksman's Mana Shield reaches Master with the Warrior Mage step.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_maw_solo.yml --scenario-no-color
+id: advanced_classes.promotions_maw_solo
+title: "Advanced classes, MAW solo: promotions open Second Wind and Whirlwind; the Marksman's Mana Shield"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, solo, promotions]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo:horizontal"
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 5
+            skills:
+              - {name: Fury, level: 12, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, class: Barbarian, skill: Fury, knows_spells: [161],
+        unknown_spells: [155, 156, 157, 162]}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  # Osric Temper's Cavaliers (by script, as the lord's topic does).
+  - lua_event:
+      source: >-
+        if not SetPlayerClass(0, 'Cavalier') then error('the Cavalier promotion was refused') end
+  - assert:
+      member_state: {member_index: 0, class: Warmonger, skill: Fury, skill_mastery: 2, knows_spells: [161, 156],
+        unknown_spells: [162]}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  # Enroth's Champions finished: MAW makes him a Chieftain; Fury 12 is Master: Whirlwind.
+  - lua_event: {source: "SetQBit(QBit(1645))"}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 3, knows_spells: [161, 156, 162],
+        unknown_spells: [155, 157]}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - save_game: advanced_classes_promotions_maw_solo
+  - load_game: advanced_classes_promotions_maw_solo
+  - assert:
+      ruleset: "maw:solo:horizontal"
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 3, knows_spells: [162]}
+  # A lone Marksman: Mana Shield 12 holds at the Marksman's Expert cap... until the Warrior Mage step lifts it.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo:horizontal"
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Aela
+            class: Marksman
+            level: 5
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+              - {name: ManaShield, level: 12, mastery: 1}
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: >-
+        if not SetPlayerClass(0, 'WarriorMage') then error('the Warrior Mage promotion was refused') end
+  - assert:
+      member_state: {member_index: 0, class: Sharpshooter, skill: ManaShield, skill_mastery: 3}
+  - lua_event: {source: "SetQBit(QBit(1657))"}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      member_state: {member_index: 0, class: Deadeye, skill: ManaShield, skill_mastery: 3}

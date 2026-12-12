@@ -1,0 +1,87 @@
+# The class ability pages in MAW solo runs (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3 and "The
+# Barbarian's solo page"): the Barbarian line's page there is Terrify, Second Wind and Whirlwind (its talents repeat
+# Cleave and Frenzy), a fixed rule of the mode; the Jarl line keeps its whole page. Both pay from their bars.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_abilities.yml --scenario-no-color
+id: advanced_classes.maw_solo_abilities
+title: "Advanced classes, MAW solo runs: the Barbarian's page is Terrify, Second Wind, Whirlwind; the Jarl's whole"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, solo]
+steps:
+  # A Chieftain at Grandmaster Fury.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            skills:
+              - {name: Fury, level: 10, mastery: 4}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 155, expect: refused, expect_status_text: "in a solo run"}
+  - cast_spell: {member_index: 0, spell_id: 157, expect: refused, expect_status_text: "in a solo run"}
+  - console: {line: "classbar atleast 1 100"}
+  # Its class orders keep only what the page offers.
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  # At full health Second Wind is refused and spends nothing.
+  - cast_spell: {member_index: 0, spell_id: 156, expect: refused, expect_status_text: "not hurt"}
+  - console: {line: "classbar atleast 1 100"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 50}
+  - cast_spell: {member_index: 0, spell_id: 156, expect: applied, expect_status_text: "second wind"}
+  - console: {line: "classbar atmost 1 0"}
+  # A Warlord at Grandmaster Runes: the whole page.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            skills:
+              - {name: Runes, level: 10, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Thunderclap, bar_at_least: 40, distance: [0, 407]}
+                - {spell: Thunder Rune}
+                - {spell: Thunder Bolt}
+                - {melee: true}
+  - advance_runtime: {seconds: 0.5}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "classbar orders 1", expect_contains: "Thunderclap; Thunder Rune; Thunder Bolt; melee;"}
+  - console: {line: "classbar set 1 100"}
+  # Thunder Rune (28 at Grandmaster); Thunder Bolt with no monster in reach is refused and costs nothing.
+  - cast_spell: {member_index: 0, spell_id: 158, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 159, ui: true, quick_cast: true, expect: refused, expect_status_text: "No monster within reach"}
+  - console: {line: "classbar atleast 1 72"}
+  - console: {line: "classbar atmost 1 72"}
+  - console: {line: "classbar ability 1 thunder_rune atleast 9"}
+  - console: {line: "classbar set 1 100"}
+  # Thunderclap with no hostile monster in its cone is refused and costs nothing, as Thunder Bolt is; with one in
+  # front (the cone looks along the view, east) it is cast.
+  - cast_spell: {member_index: 0, spell_id: 160, expect: refused, expect_status_text: "No monster within reach of Thunderclap"}
+  - console: {line: "classbar atleast 1 100"}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - spawn_actor: {monster_id: 79, x: -9478, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 160, expect: applied}
+  # Thunderclap costs 40.
+  - console: {line: "classbar atleast 1 60"}
+  - console: {line: "classbar atmost 1 60"}

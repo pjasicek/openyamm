@@ -1,0 +1,65 @@
+# The class ability pages under MAW, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): every
+# ability on both pages, paid from the bars; the masteries come by themselves at the mode's levels (horizontal: 6, 12,
+# 20) and a new ability's class order joins the list; Thunderclap strikes and stuns.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_party_abilities.yml --scenario-no-color
+id: advanced_classes.maw_party_abilities
+title: "Advanced classes, MAW party: both pages, masteries by the mode's levels, orders added, Thunderclap's stun"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 5, mastery: 1}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 20, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 31, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 66, member_index: 1, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # Fury 5 at Novice knows Cleave only; its orders hold Cleave and the blow.
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 156, expect: refused}
+  # Skill 6 makes it Expert under horizontal progression: Second Wind, and its order before Cleave.
+  - console: {line: "skill points 20"}
+  - console: {line: "skill raise Fury", expect_contains: "Expert Fury learned"}
+  - assert:
+      member_state: {member_index: 0, skill: Fury, skill_mastery: 2}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 50}
+  - cast_spell: {member_index: 0, spell_id: 156, expect: applied}
+  # Thunderclap: the blow's share and the stun on a monster in the cone, pushed away (the diminishing returns of
+  # repeated stuns: tests/ClassAbilitiesTests.cpp).
+  - spawn_actor: {monster_id: 150, x: -9428, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 2 100"}
+  - cast_spell: {member_index: 1, spell_id: 160, expect: applied}
+  - assert: {turn_based: {actor_index: last, actor_effect: stun, effect_min: 1.0}}
+  - assert: {actor_count: {monster_id: 150, hurt: true, min: 1}}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "classbar ability 2 cooldown:160 atleast 10"}
+  - console: {line: "classbar set 2 100"}
+  - cast_spell: {member_index: 1, spell_id: 158, expect: applied}
+  - console: {line: "classbar atmost 2 72"}

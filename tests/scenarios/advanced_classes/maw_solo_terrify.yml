@@ -1,0 +1,95 @@
+# The Barbarian's solo page, Terrify (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"): in
+# a MAW solo run the Novice page has Terrify in Cleave's place. 20 rage; every hostile monster within 1024 flees for
+# (4 + 0.05 s) s, none beyond; a hit from him frees the one struck; its cooldown is 30 s less 0.1 s a point. A
+# Standard solo run and a MAW party do not offer it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_terrify.yml --scenario-no-color
+id: advanced_classes.maw_solo_terrify
+title: "Advanced classes, MAW solo Barbarian: Terrify frightens the monsters within 1024 and a hit frees one"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, solo, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 20, mastery: 1}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 31, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # The Novice page: Terrify, not Cleave; its order waits for his health under 60 % and a monster in reach.
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 155, expect: refused, expect_status_text: "in a solo run"}
+  # Two monsters within 1024 (one in reach, one far to the side), one beyond it.
+  - spawn_actor: {monster_id: 195, x: -9448, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9728, y: -10419, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -11428, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 161, expect: applied, expect_status_text: "2 monsters flee"}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: fear, effect_min: 4.5, effect_max: 5.0}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: fear, effect_min: 4.5, effect_max: 5.0}}
+  - assert: {turn_based: {actor_index: last, actor_effect: fear, effect_max: 0.0}}
+  - console: {line: "classbar atmost 1 80"}
+  - console: {line: "classbar ability 1 cooldown:161 atleast 27"}
+  - cast_spell: {member_index: 0, spell_id: 161, keep_cooldown: true, expect: refused}
+  # A blow on the one in reach frees it; the other still flees.
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.2}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}
+  - assert: {turn_based: {actor_index: last-2, actor_effect: fear, effect_max: 0.0}}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: fear, effect_min: 2.0}}
+  # The fear ends with its seconds.
+  - advance_runtime: {seconds: 5}
+  - assert: {turn_based: {actor_index: last-1, actor_effect: fear, effect_max: 0.0}}
+  # A Standard solo run and a MAW party keep Cleave there and do not offer Terrify.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 40
+            skills:
+              - {name: Fury, level: 20, mastery: 1}
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 161, keep_cooldown: true, expect: refused}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 40
+            skills:
+              - {name: Fury, level: 20, mastery: 1}
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 161, keep_cooldown: true, expect: refused}

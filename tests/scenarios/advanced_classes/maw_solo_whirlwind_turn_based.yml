@@ -1,0 +1,58 @@
+# The Barbarian's Whirlwind in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's
+# solo page"): his battle orders cast it at a full bar with a monster in reach; it is one action, every spin lands at
+# once (one roll each on every monster around), he does not move, and the turn passes with his melee recovery.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_whirlwind_turn_based.yml --scenario-no-color
+id: advanced_classes.maw_solo_whirlwind_turn_based
+title: "Advanced classes, MAW solo Barbarian, turn-based: Whirlwind is one action, all its spins at once"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, solo, turn_based, combat, battle_orders]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 20, mastery: 3}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Second Wind, own_hp_below: 40}
+                - {spell: Whirlwind, bar_at_least: 100, distance: [0, 407]}
+                - {spell: Terrify, own_hp_below: 60, distance: [0, 407]}
+                - {melee: true}
+  - grant_item: {item_id: 31, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9448, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -10008, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 2}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack}}
+  # A full bar and a monster in reach: the orders cast Whirlwind, and every spin lands at once.
+  - console: {line: "classbar set 1 100"}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "classbar ability 1 whirlwind_spins atmost 0"}
+  - console: {line: "classbar ability 1 whirlwind atmost 0"}
+  - console: {line: "classbar ability 1 cooldown:162 atleast 30"}
+  # Its loop sounds once, for the one swirl of the turn's action.
+  - assert: {sound_played: {sound_id: 47211, min: 1, max: 1}}
+  - console: {line: "classbar atmost 1 30"}
+  # Both struck (none left unhurt, living or slain).
+  - assert: {actor_count: {monster_id: 195, hurt: false, max: 0}}
+  - assert: {turn_based: {active: true}}

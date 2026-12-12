@@ -1,0 +1,52 @@
+# Frenzy (devdocs/hotn/CLASSES.md "The Fury page"; ADVANCED_CLASSES_IMPLEMENTATION.md phase 3): the rage spent becomes
+# its timer and drains over its time, nothing fills or drains it otherwise meanwhile, and a save keeps it running (the
+# kills' extra seconds and the frozen damage bonus: tests/ClassAbilitiesTests.cpp).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/frenzy_timer.yml --scenario-no-color
+id: advanced_classes.frenzy_timer
+title: "Advanced classes: Frenzy's bar drains as its timer, survives a save, ends empty"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 10, mastery: 4}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 31, member_index: 0, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "classbar set 1 15"}
+  - cast_spell: {member_index: 0, spell_id: 157, expect: refused, expect_status_text: "needs 20"}
+  # A full bar: (100 / 10) x 1.1 = 11 s.
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 157, expect: applied, expect_status_text: "rages for 11 s"}
+  - console: {line: "classbar atleast 1 99"}
+  - console: {line: "classbar ability 1 frenzy atleast 10.5"}
+  - cast_spell: {member_index: 0, spell_id: 155, expect: refused, expect_status_text: "is its timer"}
+  # Half its time: half the bar; nothing fills it.
+  - advance_runtime: {seconds: 5.5}
+  - console: {line: "classbar atleast 1 44"}
+  - console: {line: "classbar atmost 1 56"}
+  - console: {line: "classbar atmost 1 56"}
+  - save_game: advanced_classes_frenzy
+  - new_game_flow:
+      start_map: oute3.odm
+  - load_game: advanced_classes_frenzy
+  - console: {line: "classbar ability 1 frenzy atleast 4.5"}
+  - console: {line: "classbar ability 1 frenzy atmost 6"}
+  - advance_runtime: {seconds: 6.5}
+  - console: {line: "classbar ability 1 frenzy atmost 0"}
+  - console: {line: "classbar atmost 1 0"}

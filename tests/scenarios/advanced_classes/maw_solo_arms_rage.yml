@@ -1,0 +1,70 @@
+# A MAW solo Barbarian on the Arms path (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): the class's rage
+# is the Arms path's rage meter, one value. Blows fill it by the Arms path's rules, the talents read it ("talent list"),
+# set it ("talent rage"), and Heroic Strike spends the full bar; it drains after the fight and survives a save.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_arms_rage.yml --scenario-no-color
+id: advanced_classes.maw_solo_arms_rage
+title: "Advanced classes, MAW solo Arms Barbarian: one rage meter, filled in a fight, spent by Heroic Strike, saved"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, solo, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 60
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 1, mastery: 1}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 31, equip: mainhand}
+  - console: {line: "talent cleave 1", expect_contains: "cleave"}
+  - console: {line: "talent heroic_strike 3", expect_contains: "heroic_strike"}
+  - assert:
+      member_points: {member_index: 0, spell_points_max: 0}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -4128, y: -9919, z: 1500, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # A Lesser Earth Elemental (400 HP, no armour, no special attack): no blow of the test, critical or not, kills it
+  # before Heroic Strike (a dead monster left the strike nothing in reach), and none of its blows paralyses Bjorn.
+  - spawn_actor: {monster_id: 79, x: -3898, y: -9919, z: 1500}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "talent rage 0", expect_contains: "rage 0"}
+  - console: {line: "classbar atmost 1 0"}
+  # A blow that lands fills the one meter by the Arms path's rules (its recovery and the monster's bar it took).
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "classbar atleast 1 2"}
+  - console: {line: "talent list", expect_contains: "(not full)", expect_not_contains: "rage 0 ("}
+  # The talents' setter is the class bar.
+  - advance_runtime: {seconds: 3}
+  - console: {line: "talent rage 100", expect_contains: "rage 100"}
+  - console: {line: "classbar atleast 1 100"}
+  - console: {line: "talent list", expect_contains: "rage 100 (full)"}
+  # Heroic Strike spends the full bar. Its own blow and the monster's hits refill it at most 20 a second (the rage
+  # limit); 0.2 s can span two of those seconds, so at most 40 is back: still far below the 100 spent.
+  - console: {line: "talent use heroic_strike", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: "classbar atmost 1 40"}
+  - console: {line: "talent list", expect_contains: "(not full)", expect_not_contains: "rage 100"}
+  # After the fight it drains; a save keeps it.
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "classbar set 1 50"}
+  - advance_runtime: {seconds: 20}
+  - console: {line: "classbar atmost 1 0"}
+  - console: {line: "talent rage 64", expect_contains: "rage 64"}
+  - save_game: advanced_classes_maw_solo_arms
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+  - load_game: advanced_classes_maw_solo_arms
+  - console: {line: "classbar atleast 1 62"}
+  - console: {line: "talent list", expect_contains: "rage 6"}

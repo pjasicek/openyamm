@@ -1,0 +1,49 @@
+# The Jarl's knockback indoors (devdocs/hotn/CLASSES.md "Knockback on every blow"; class_weapons.yml), in a corridor of
+# the Temple of Tsantsa (6t3.blv), the party facing north: blows shove a Mercenary Captain 200 ahead back (a blow
+# into its wind-up leaves it standing), never past the edge of its own reach of the party, where it still strikes.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/jarl_knockback_indoor.yml --scenario-no-color
+id: advanced_classes.jarl_knockback_indoor
+title: "Advanced classes: the Jarl's blows push a monster back indoors, never out of its reach"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Jarl
+            level: 5
+            accuracy: 900
+            skills:
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 67, member_index: 0, equip: offhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - load_map: {map: 6t3.blv}
+  - damage_actor: {all: true, amount: 100000}
+  - set_pose: {map: 6t3.blv, x: -2350, y: -2250, z: -128, yaw_degrees: 90}
+  # The first indoor summon appears 96 units east of the requested point, on the party's aim line at x = -2350.
+  - spawn_actor: {monster_id: 195, x: -2446, y: -2050, z: -128}
+  - advance_runtime: {seconds: 0.3}
+  - assert:
+      actor_visible: {actor_index: last, near: {x: -2350, y: -2250, max_distance: 230}, report_state: true}
+  # Blows that land while it winds up an attack leave it standing (no forced stagger); the others shove it.
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_visible: {actor_index: last, far: {x: -2350, y: -2250, min_distance: 260}, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last, near: {x: -2350, y: -2250, max_distance: 420}, report_state: true}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}

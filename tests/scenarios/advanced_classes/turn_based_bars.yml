@@ -1,0 +1,76 @@
+# The class bars in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's and a
+# Jarl's blows in their turns fill the bars as in real time; the bars never drain while turn-based combat is on (the
+# user, 2026-12-11: combat is always active there), only in real time once it is over.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/turn_based_bars.yml --scenario-no-color
+id: advanced_classes.turn_based_bars
+title: "Advanced classes, turn-based: blows in turns fill rage and Runic Power, which drain only in real time"
+world: mm6
+mode: faithful
+tags: [advanced_classes, turn_based, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        # Blows only: the class orders would cast Cleave (15 rage) and Thunder Rune (35) once the bars hold enough, and a
+        # cast that leaves a bar below 2 would read as a blow that never landed.
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 20
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 1, mastery: 1}
+              - {name: Axe, level: 10, mastery: 2}
+            equipment: {}
+            battle_orders: {fallback: weapon, orders: [{melee: true}]}
+          - name: Sigrun
+            class: Jarl
+            level: 20
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 1, mastery: 1}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders: {fallback: weapon, orders: [{melee: true}]}
+  - grant_item: {item_id: 31, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 66, member_index: 1, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # 400 away: within the members' reach (about 460) but outside the Captain's own (about 360): only their blows fill
+  # the bars, no hit taken does.
+  - spawn_actor: {monster_id: 195, x: -9328, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  # A moment in real time first: a monster spawned in the same frame as the switch is not yet a target.
+  - advance_runtime: {seconds: 3}
+  - press_action: combat
+  # Room for the monster, if it rolled first, to finish its action.
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack}}
+  # Attack held through several turns: each member strikes in each of its turns. About one blow in three misses the
+  # Captain's AC 20 (the hit roll is seeded from the clock), so one blow each failed about one run in ten.
+  - press_action: {action: attack, seconds: 16}
+  - console: {line: "classbar show"}
+  - assert: {turn_based: {active: true}}
+  - assert: {combat_log: {dealt_min: 1}}
+  - console: {line: "classbar atleast 1 2"}
+  - console: {line: "classbar atleast 2 2"}
+  # Twelve turns with nobody hitting: no drain while turn-based combat is on.
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "classbar set 1 50"}
+  - console: {line: "classbar set 2 50"}
+  - turn_based_turns: {count: 12}
+  - console: {line: "classbar show"}
+  - console: {line: "classbar atleast 1 50"}
+  - console: {line: "classbar atleast 2 50"}
+  # Back in real time they hold 4 s, then drain 1.25 a second (50 takes 44 s).
+  - press_action: combat
+  - advance_runtime: {seconds: 1}
+  - assert: {turn_based: {active: false}}
+  - advance_runtime: {seconds: 50}
+  - console: {line: "classbar atmost 1 0"}
+  - console: {line: "classbar atmost 2 0"}

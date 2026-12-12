@@ -107,9 +107,12 @@ public:
         Action action = Action::Melee;
         // The active member's remaining recovery, for the trace only.
         float memberRecoverySeconds = 0.0f;
-        // A solo run's talent to show (cleave, heroic_strike, charge, volley, blink ...).
+        // A solo run's talent to show (cleave, heroic_strike, charge, volley, blink ...); a spin clip played
+        // talentRepeats times in a row at talentRate (a turn-based Whirlwind's spins).
         uint32_t talentSerial = 0;
         std::string talentClip;
+        uint32_t talentRepeats = 1;
+        float talentRate = 1.0f;
         // A solo run's Onslaught stacks, 0..1 of the most any rank holds: red and yellow dots on the hands. Not passed
         // for now (the user turned the dots off, 2026-11-14): GameApplication leaves it 0.
         float onslaught = 0.0f;
@@ -125,6 +128,10 @@ public:
         bool trailEnabled = true;
         std::array<float, 3> trailColor = {0.82f, 0.88f, 1.0f};
         float trailIntensity = 0.5f;
+        // Effects running on the member that show on its weapons (game/gameplay/ClassAbilityLooks.h: Frenzy, Fire
+        // Rune, Thunder Rune): motes of their colours along the held blades while they last.
+        std::array<std::array<float, 3>, 3> weaponGlowColors = {};
+        size_t weaponGlowCount = 0;
     };
 
     struct Output
@@ -262,7 +269,8 @@ private:
     // Starts a talent's clips (Whirlwind: two sweeps back to back).
     // recoverySeconds: the member's recovery for the talent's attack; a talent whose strike waits for its clip (Cleave,
     // the bow talents) plays fitted to it, as a swing does. 0: the talents' own pace.
-    void startTalent(const std::string &talent, const Kit &kit, float recoverySeconds);
+    void startTalent(
+        const std::string &talent, const Kit &kit, float recoverySeconds, uint32_t repeats = 1, float repeatRate = 1.0f);
     std::optional<std::array<float, 2>> bladeScreenPoint(bool offHand = false) const;
     // The arms have the dual clips and the OffHandWeapon node; without them a Dual kit is shown as OneHand.
     bool dualReady() const;
@@ -279,7 +287,8 @@ private:
     std::vector<std::array<float, 3>> castPalms(uint8_t hands) const;
     // Both palms, or a dragon's two talon tips (its forelegs have no fingers).
     std::vector<std::array<float, 3>> handPoints() const;
-    // Onslaught's dots on the hands, a talent's glint on the weapon, and Shield Wall's on the guarding hands.
+    // Onslaught's dots on the hands, a talent's glint on the weapon, Shield Wall's on the guarding hands, and the
+    // running effects' glow on the held weapons (Input::weaponGlowColors).
     void updateTalentEffects(const Input &input, float delta);
     // The blade's hilt and tip in the arms' space (offHand: the off-hand blade); none without a weapon in that hand.
     std::optional<std::pair<std::array<float, 3>, std::array<float, 3>>> bladePoints(bool offHand = false) const;

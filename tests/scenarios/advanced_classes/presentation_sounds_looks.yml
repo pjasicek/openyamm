@@ -1,0 +1,135 @@
+# The class abilities' sounds and looks (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b;
+# game/gameplay/ClassAbilityLooks.h): each cast plays its own sound (spells 155-160; Thunder Rune 47206, Thunderclap
+# 47205); Thunderclap's cone is a class ability's area look (counted with the Summoners' looks); a mace blow under
+# Thunder Rune cracks (47208), and the Jarl's knockback thumps (47209). Thunder Bolt's launch (47204) and impact
+# (47207) are thunder_bolt.yml's. Standard, then MAW.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/presentation_sounds_looks.yml --scenario-no-color
+id: advanced_classes.presentation_sounds_looks
+title: "Advanced classes: the six casts' sounds, Thunderclap's cone, the runes' and the knockback's sounds on blows"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat, presentation]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 10, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 10, mastery: 4}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 67, member_index: 0, equip: offhand}
+  - grant_item: {item_id: 31, member_index: 1, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # The Barbarian's three casts, each with its own sound.
+  - console: {line: "classbar set 2 100"}
+  - cast_spell: {member_index: 1, spell_id: 155, ui: true, expect: applied}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 50}
+  - console: {line: "classbar set 2 100"}
+  - cast_spell: {member_index: 1, spell_id: 156, ui: true, expect: applied}
+  - console: {line: "classbar set 2 100"}
+  - cast_spell: {member_index: 1, spell_id: 157, ui: true, expect: applied}
+  - assert: {sound_played: {sound_id: 47201, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47202, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47203, min: 1, max: 1}}
+  # Thunder Rune: its cast sound; no blow yet, so no rune's sound on one, and no Thunder Bolt.
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 158, ui: true, expect: applied, keep_cooldown: true}
+  - assert: {sound_played: {sound_id: 47206, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47204, min: 0, max: 0}}
+  - assert: {sound_played: {sound_id: 47207, min: 0, max: 0}}
+  - assert: {sound_played: {sound_id: 47208, min: 0, max: 0}}
+  # Mace blows on a monster with another beside it: Thunder Rune's crack on each landed blow, the knockback's thump
+  # where it shoves the monster back.
+  - spawn_actor: {monster_id: 195, x: -9528, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 195, x: -9528, y: -11119, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  # The presses take turns between the two members: three swings for the Jarl, so a miss cannot fail the check. The
+  # bars stay empty, so the battle orders strike instead of casting (Thunderclap's sound is counted below).
+  - console: {line: "classbar set 1 0"}
+  - console: {line: "classbar set 2 0"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "classbar set 1 0"}
+  - console: {line: "classbar set 2 0"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "classbar set 1 0"}
+  - console: {line: "classbar set 2 0"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "classbar set 1 0"}
+  - console: {line: "classbar set 2 0"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "classbar set 1 0"}
+  - console: {line: "classbar set 2 0"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}
+  - assert: {sound_played: {sound_id: 47207, min: 0, max: 0}}
+  - assert: {sound_played: {sound_id: 47208, min: 1}}
+  - assert: {sound_played: {sound_id: 47209, min: 1}}
+  # Thunderclap: its cast sound and its cone, once, however many monsters it strikes (one sound a cast: the user's
+  # supplied Warcraft III recording, 2026-12-11).
+  - advance_runtime: {seconds: 12}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9428, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9428, y: -11199, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9428, y: -11439, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 160, ui: true, expect: applied}
+  - assert: {sound_played: {sound_id: 47205, min: 1, max: 1}}
+  - assert: {pet_looks: {areas: {160: 1}, report: true}}
+  # MAW: the same sounds come with the same casts.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 10, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9428, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 160, ui: true, expect: applied}
+  - assert: {sound_played: {sound_id: 47205, min: 2, max: 2}}
+  - assert: {pet_looks: {areas: {160: 1}, report: true}}

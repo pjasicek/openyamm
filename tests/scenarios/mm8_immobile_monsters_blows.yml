@@ -1,0 +1,28 @@
+# An immobile monster keeps its place under landed blows (the deciders' ruling, 2026-12-12; ADVANCED_CLASSES_
+# IMPLEMENTATION.md "Open points (co-op Whirlwind, turn-based arms, scenario seed)"): MM8's Malevolent Boulder (the
+# Immobile kind) takes forty landed blows of a Knight's sword, whose ordinary damage knockback used to nudge it a few
+# units each time it was stunned (a nudge it could never walk back). It still staggers; only the push is gone.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm8_immobile_monsters_blows.yml --scenario-no-color
+id: mm8.immobile_monsters_blows
+title: "An immobile monster (MM8's Malevolent Boulder) is not knocked back by landed blows"
+world: mm8
+mode: faithful
+tags: [mm8, actors, regression]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: K, class: Knight, level: 40, skills: [{name: Sword, level: 10, mastery: 2}], equipment: {}}
+  - grant_item: {item_id: 1, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - spawn_actor: {monster_id: 144, x: 5260, y: 7696, z: 545}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_visible: {actor_index: last, near: {x: 5260, y: 7696, max_distance: 0.5}, report_state: true}
+  - party_attack: {actor_index: last, member_index: 0, count: 40, min_hit_rate: 0.3, report: true}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_visible: {actor_index: last, near: {x: 5260, y: 7696, max_distance: 0.5}, report_state: true}

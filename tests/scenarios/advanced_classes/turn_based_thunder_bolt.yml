@@ -1,0 +1,55 @@
+# Thunder Bolt in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder
+# Bolt replaces Fire Rune"): with a bar short of Thunder Rune's 35, the Jarl's orders throw the hammer at the monster
+# in reach as the turn's action; it strikes and stuns, its cooldown runs by the turns' time.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/turn_based_thunder_bolt.yml --scenario-no-color
+id: advanced_classes.turn_based_thunder_bolt
+title: "Advanced classes, turn-based: the Jarl's orders throw Thunder Bolt; it strikes, stuns, cools down by turns"
+world: mm6
+mode: faithful
+tags: [advanced_classes, turn_based, combat, battle_orders]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 20, mastery: 2}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Thunderclap, bar_at_least: 40, distance: [0, 407]}
+                - {spell: Thunder Rune}
+                - {spell: Thunder Bolt}
+                - {melee: true}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 2}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack}}
+  - console: {line: "classbar set 1 20"}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar atmost 1 10"}
+  - console: {line: "classbar ability 1 cooldown:159 atleast 4"}
+  - assert: {sound_played: {sound_id: 47204, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47207, min: 1, max: 1}}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}
+  # Eight turns with nobody about: the cooldown ends by the turns' time.
+  - clear_hostiles: {radius: 9000}
+  - turn_based_turns: {count: 8}
+  - console: {line: "classbar ability 1 cooldown:159 atmost 0"}

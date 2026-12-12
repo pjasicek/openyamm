@@ -1,0 +1,73 @@
+# The class weapon rules (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 4; devdocs/hotn/CLASSES.md "Two
+# maces", "Knockback on every blow", "A two-handed weapon in each hand", "Weapons and the drawback"; phase 5: "The two
+# passives", "Blasters under MAW"), read by game/rules/ClassWeapons.cpp. The same under every ruleset, party or solo,
+# but for maw_ keys, which only MAW reads. Starting points for calibration (phase 7).
+#
+#   class_kinds: class_extra.txt kinds the entry is for (the whole line: every promotion step).
+#   either_hand_two_handers: two-handed weapons of these skills go in either hand (held in one).
+#   two_hander_pair: with a weapon in each hand such a two-hander deals `share` of its damage rows (a penalty, kept
+#     outside the class bonus cap) and the attack recovers at the slower weapon's pace + `recovery_percent`. Armsmaster
+#     counts once for both hands under Standard and half a hand under MAW, as for any dual wielder.
+#   off_hand_weapons: one-handed weapons of these skills also go in the off hand, at any mastery.
+#   shield, melee_weapons, wands: false refuses every shield, every melee weapon (blasters are not melee weapons),
+#     every wand (scrolls stay usable).
+#   one_ranged_weapon: a blaster and a bow exclude each other; wearing one puts the other in the packs.
+#   damage_taken_percent: every damage the character takes, from any source, is this many per cent more (after
+#     resistances and armour, before shields; Party::applyDamageToMember and MAW's leech aura).
+#   prefer_bow: Attack shoots even at melee range, in party play and turn-based combat too.
+#   knockback: each blow of a hand holding one of `weapons` shoves the monster `push` units, never past its own melee
+#     reach of the party less `keep_margin` (it stays where it hits back: a shove, never a lock), with the ordinary
+#     hit-reaction rules. Bosses are pushed `boss_share` as far and never interrupted. critical_interrupt: a critical
+#     blow interrupts a monster's wind-up, under Standard once per `standard_cooldown_seconds` per monster, under MAW
+#     through the paralysis group's diminishing returns (`maw_seconds` recorded, refused from a 0.15 share).
+#   shot_passives: every arrow and blaster shot deals `precision_percent` more of its own damage (before MAW's crit;
+#     never the bow's enchantment, aura or artifact damage), and adds `infusion_percent` of that damage as one of
+#     `infusion_elements` drawn at random, resisted by that element. Kept outside the class bar bonus cap.
+#   maw_blaster (MAW only): the line's blasters train on `skill` and shoot as such a bow of the same item power: its
+#     ranged rows and skill damage, its delay at the blaster's item level, divided by `master_delay_divisor` from Master
+#     of the skill; a shot stays energy, as every blaster's, and carries the blaster's own enchantment and Fire Aura.
+#   maw_skill_speed (MAW only): the line's weapons of `skill` speed up `per_point` per cent a point of it by mastery
+#     (None, Novice, Expert, Master, Grandmaster), in place of MAW's row for the skill, paid once for both hands.
+#   standard_pair (Standard only): with a one-handed weapon of `weapons` in each hand, each deals `share` of its damage
+#     rows; no recovery change, outside the class bonus cap.
+#   starter_weapons: skill to item id: the line's starting weapon for the skill, in place of the creation kit's; a hired
+#     member's generated weapon of the skill takes the same hold (one- or two-handed).
+classes:
+  - class_kinds: [22]   # Barbarian, Warmonger, Chieftain
+    either_hand_two_handers: [Sword, Axe, Mace]
+    # 0.74 (three deciders, 2026-12-12; 0.6 before): Enrage replaced the held-Rage bonus, worth +25-30 % on every
+    # blow, and left him under the bands' floors; the share moves every page and the plain swing alike.
+    two_hander_pair: {share: 0.74, recovery_percent: 5}
+    # The user, 2026-12-12: two-handed swords, never a shield, and a two-handed weapon to start with (Iron Two-Handed
+    # Sword, Two-Handed Axe). His swords take MAW's own Sword row (the user: no class row of its own).
+    shield: false
+    starter_weapons: {Sword: 6, Axe: 36}
+    damage_taken_percent: 15   # the user, 2026-12-12: from every source
+  - class_kinds: [23]   # Jarl, Thane, Warlord
+    off_hand_weapons: [Mace]
+    shield: false
+    knockback:
+      weapons: [Mace]
+      push: 96
+      keep_margin: 24
+      boss_share: 0.5
+      critical_interrupt: {standard_cooldown_seconds: 6, maw_seconds: 1}
+    # Phase 7's ruling (2026-12-12): MAW's Mace row has no speed a point, so the Jarl swung half the Champion's damage
+    # a second; his maces take the Sword's row (the Axe's, 0/0/1/1/1, left him 0.97 of the Champion late, under the
+    # 1.10 floor). Under Standard two maces dealt both dice whole and outran the Knight:
+    # each deals 0.65 of its rows (0.7 left his page 1.61 of the Knight at level 10, the ruling's step to 0.65).
+    maw_skill_speed: {skill: Mace, per_point: [0, 0, 1, 1, 2]}
+    standard_pair: {weapons: [Mace], share: 0.65}
+  - class_kinds: [24]   # Marksman, Sharpshooter, Deadeye
+    shield: false
+    melee_weapons: false
+    wands: false
+    one_ranged_weapon: true
+    prefer_bow: true
+    shot_passives:
+      precision_percent: 15
+      infusion_percent: 20
+      infusion_elements: [Fire, Air, Water, Earth]
+    maw_blaster:
+      skill: Bow
+      master_delay_divisor: 1.7

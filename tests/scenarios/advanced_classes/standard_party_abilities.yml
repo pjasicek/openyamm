@@ -1,0 +1,129 @@
+# The class ability pages under Standard, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): a
+# Chieftain's Fury and a Warlord's Runes are paid from their bars (never SP), refused on a short bar, while running and
+# on cooldown; Cleave's blows, Thunder Rune and Thunderclap's stun land on monsters; a save keeps the running effects.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/standard_party_abilities.yml --scenario-no-color
+id: advanced_classes.standard_party_abilities
+title: "Advanced classes, Standard party: Fury and Runes cast from the bars, refusals, cooldowns, a save"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 10, mastery: 4}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Second Wind, own_hp_below: 40}
+                - {spell: Frenzy, bar_at_least: 100}
+                - {spell: Cleave}
+                - {melee: true}
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 10, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Thunderclap, bar_at_least: 40, distance: [0, 407]}
+                - {spell: Thunder Rune}
+                - {spell: Thunder Bolt}
+                - {melee: true}
+  - grant_item: {item_id: 31, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 66, member_index: 1, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # The party's own orders (no class starts with any since 2026-12-12, the user).
+  - console: {line: "classbar orders 1", expect_contains: "Second Wind; Frenzy; Cleave; melee;"}
+  - console: {line: "classbar orders 2", expect_contains: "Thunderclap; Thunder Rune; Thunder Bolt; melee;"}
+  # Empty bars refuse every ability before anything is paid.
+  - cast_spell: {member_index: 0, spell_id: 155, expect: refused, expect_status_text: "needs 15"}
+  - cast_spell: {member_index: 1, spell_id: 160, expect: refused, expect_status_text: "needs 40"}
+  # Cleave: 15 rage, three blows that cleave, then its 10 s cooldown.
+  - console: {line: "classbar set 1 40"}
+  - cast_spell: {member_index: 0, spell_id: 155, expect: applied}
+  - console: {line: "classbar atmost 1 25"}
+  - console: {line: "classbar ability 1 cleave atleast 3"}
+  - console: {line: "classbar ability 1 cooldown:155 atleast 9"}
+  - cast_spell: {member_index: 0, spell_id: 155, expect: refused, expect_status_text: "still running"}
+  # Second Wind: the whole bar into HP.
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 50}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 156, expect: applied, expect_status_text: "second wind"}
+  - console: {line: "classbar atmost 1 0"}
+  - cast_spell: {member_index: 0, spell_id: 156, expect: refused}
+  # Thunder Rune: 35 (28 at Grandmaster), 10 s.
+  - console: {line: "classbar set 2 100"}
+  - cast_spell: {member_index: 1, spell_id: 158, expect: applied, keep_cooldown: true}
+  - console: {line: "classbar atmost 2 72"}
+  - console: {line: "classbar ability 2 thunder_rune atleast 9"}
+  - console: {line: "classbar ability 2 cooldown:158 atleast 11"}
+  # Blows with the rune on a monster and a neighbour: the lightning jumps to the neighbour. A bar of 5 is short of
+  # Thunder Bolt's 10, so her orders swing the mace.
+  - console: {line: "classbar set 2 5"}
+  - spawn_actor: {monster_id: 195, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9498, y: -11119, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 2}
+  # Three rounds: a blow misses its roll about one press in three (Standard raises the monsters' armour with the
+  # party's level), and the rune needs one of Sigrun's blows to land.
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "classbar set 2 5"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.5}
+  - console: {line: "classbar set 2 5"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "classbar set 2 5"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.5}
+  - console: {line: "classbar set 2 5"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "classbar set 2 5"}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1}
+  - assert: {combat_log: {dealt_min: 1}}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 2}}
+  # A save keeps the rune's time and the cooldowns.
+  - console: {line: "classbar ability 2 cooldown:158 atleast 3"}
+  - save_game: advanced_classes_party_abilities
+  - new_game_flow:
+      start_map: oute3.odm
+  - load_game: advanced_classes_party_abilities
+  - console: {line: "classbar ability 2 thunder_rune atleast 2"}
+  - console: {line: "classbar ability 2 cooldown:158 atleast 3"}
+  - console: {line: "classbar orders 1", expect_contains: "Second Wind; Frenzy; Cleave; melee;"}
+  - advance_runtime: {seconds: 12}
+  - console: {line: "classbar ability 2 thunder_rune atmost 0"}
+  - console: {line: "classbar ability 2 cooldown:158 atmost 0"}
+  # Thunderclap: 40 Runic Power; monsters in the cone are struck and stunned.
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9428, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 2 100"}
+  - cast_spell: {member_index: 1, spell_id: 160, expect: applied}
+  - console: {line: "classbar atmost 2 60"}
+  - assert: {turn_based: {actor_index: last, actor_effect: stun, effect_min: 0.5}}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}

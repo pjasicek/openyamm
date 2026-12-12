@@ -1,0 +1,14 @@
+key	column	value
+Barbarian	HPPerLevel	5
+Warmonger	HPPerLevel	7
+Jarl	HPPerLevel	4
+Thane	HPPerLevel	6
+Marksman	BaseMana	5
+Marksman	ManaPerLevel	1
+Marksman	ManaStat	Intellect
+Sharpshooter	BaseMana	5
+Sharpshooter	ManaPerLevel	2
+Sharpshooter	ManaStat	Intellect
+Deadeye	BaseMana	5
+Deadeye	ManaPerLevel	3
+Deadeye	ManaStat	Intellect

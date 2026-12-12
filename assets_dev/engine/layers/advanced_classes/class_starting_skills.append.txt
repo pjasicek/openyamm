@@ -1,0 +1,3 @@
+Barbarian	-	F	-	C	C	-	C	-	-	F	C	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	C	-	C	C	-	-	-	-	C	-	-	-
+Jarl	-	C	-	C	C	C	F	-	-	-	F	C	-	-	-	-	-	-	-	-	-	-	-	-	-	-	C	C	-	C	-	-	-	-	-	C	-	-	-
+Marksman	-	-	-	-	-	F	-	-	-	F	C	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	C	-	C	-	C	C	-	-	-	-	C	C

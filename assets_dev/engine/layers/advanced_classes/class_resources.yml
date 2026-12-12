@@ -1,0 +1,86 @@
+# The class bars (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2; devdocs/hotn/CLASSES.md "Rage instead of
+# SP" and the Jarl's "Runic Power instead of SP"), read by game/rules/ClassResources.cpp. A class kind listed here has no
+# spell points: its bar takes the SP bar's place on every HUD, in its colours, with a soft glow when full. The same
+# numbers under every ruleset, party or solo, real time or turn-based. The gains and the drain are World of Warcraft's
+# rage rules (warcraft.wiki.gg "Rage"; user, 2026-12-12), the same for both bars.
+#
+#   class_kinds: class_extra.txt kinds whose bar it is (the whole line: every promotion step).
+#   colors: the fill's shading across its thickness, light to dark (the glow takes the first).
+#   maximum: the full bar.
+#   gain: per_recovery_second for each melee blow that lands, times its swing's recovery in seconds (WoW's rule: a
+#     fixed amount a second of swinging, whatever the weapon's speed; a talent's extra blow gives none); with
+#     blow_weapons only blows made with those weapon skills count, and per_hand counts each hand that holds one, the
+#     off hand off_hand_share of the main hand's (WoW: half). Every monster's hit that takes HP: per_hit_taken plus
+#     per_health_percent_taken for each per cent of the full HP it took, at most hit_taken_cap a hit (the user,
+#     2026-12-12: "every attack received should ramp up the rage: some minimal value + more if the blow is big"; WoW's
+#     older rage from damage taken grew with the blow, today's gives 3 once a second); per_kill for each kill, by any
+#     hit (WoW: none). blow_needs_damage: only a blow that took the monster's HP fills (a miss or a hit an energy
+#     shield took whole gives nothing); kill_multiplier: a killing blow's gain times this (default 1).
+#     low_health: every gain times `multiplier` while HP are below `below` of the full. limit_per_second: all gains
+#     together, at most this many points a second (review 2026-12-11: a guard against late attack speed).
+#   drain: per_second, once after_seconds passed since the last blow landed or hit taken (WoW: 1.25 a second out of
+#     combat); real time only, never while turn-based combat is on (user, 2026-12-11).
+#   enrage: World of Warcraft Fury's Enrage (the user, 2026-12-12: the bonus comes from spending the bar, never from
+#     holding it): each spend of the bar (any ability, a MAW Arms talent's rage cost) enrages the character for
+#     `seconds`, the melee blow's roll (before MAW's crit; never the enchantments, auras or legendary bonuses)
+#     +max_percent x spent / (spent + half_at) per cent: half_at points give half of max_percent, a full bar nearly
+#     all of it. A spend while enraged takes the larger per cent, or with `stacks` adds both up to max_percent; the
+#     time starts again. Saved, on the cooldown clock (a turn-based turn's time), co-op synced. A bar without it
+#     gives no damage for points held or spent (the Jarl's).
+#   damage_cap_percent: the class's own bonuses (Enrage and Frenzy) together add at most this.
+#   arms_rage: in a MAW solo run on the Arms path this bar is the Arms path's rage (one meter): the Arms path's rules
+#     fill and drain it there, and Heroic Strike and Demoralizing Shout spend it.
+#
+# The bars are their own values, never spell points: rest, Magic potions, SP fountains and shrines, scripts that set
+# SP and SP drains never touch them; a rest leaves them empty (user, 2026-12-11).
+resources:
+  - id: rage
+    name: Rage
+    description: >-
+      The Barbarian fights on rage instead of spell points. Blows landed and hits taken fill it, faster below half
+      health; it holds a few seconds after a fight, then slowly drains. Spending it enrages him: for a few seconds
+      his blows strike harder, the more rage spent the harder.
+    class_kinds: [22]
+    colors: ["#f07a66", "#c23a2e", "#6a1a16"]
+    maximum: 100
+    gain:
+      per_recovery_second: 6
+      per_hand: true
+      off_hand_share: 0.5
+      # Three deciders (2026-12-12): 3 + 1 a per cent, at most 25 (a tenth of his HP gives 13; the 20-a-second guard
+      # binds first); a full bar from empty against one monster 10.3 -> 8.5 s (MAW L50), 8.8 -> 5.4 s (Standard 30).
+      per_hit_taken: 3
+      per_health_percent_taken: 1
+      hit_taken_cap: 25
+      low_health: {below: 0.5, multiplier: 1.5}
+      limit_per_second: 20
+    drain: {per_second: 1.25, after_seconds: 4}
+    # Enrage replaced the held-bar bonus (+0.4 % a point held, 10 % faster recovery from 50; the user, 2026-12-12:
+    # it paid him for not using his abilities; "up to 20% more damage maximum"). Three deciders: half at 15 (Cleave's
+    # 15 give 10 %, Terrify's 20 11 %, a full bar 17 %), 10 s (the median of 8, 10, 12), the larger of two spends
+    # (two of three: adding up would let two Cleaves reach the cap and stay there); measured against 8 s and 12 s
+    # and adding up, the gated cells moved by at most 0.03.
+    enrage: {max_percent: 20, half_at: 15, seconds: 10, stacks: false}
+    damage_cap_percent: 60
+    arms_rage: true
+  - id: runic_power
+    name: Runic Power
+    description: >-
+      The Jarl's runes run on Runic Power instead of spell points. Only mace blows that deal damage fill it, the
+      off hand half as much as the main hand, a killing blow twice as much; hits taken give nothing. It holds a few
+      seconds after a fight, then slowly drains.
+    class_kinds: [23]
+    colors: ["#9ef2e4", "#2fb3a4", "#0f5852"]
+    maximum: 100
+    gain:
+      per_recovery_second: 6
+      blow_weapons: [Mace]
+      per_hand: true
+      off_hand_share: 0.5
+      # The user (2026-12-12): Runic Power fills only from damage dealt, a killing blow double; no gain from hits
+      # taken (3 + 1 a per cent, at most 25 before; the Barbarian keeps it).
+      blow_needs_damage: true
+      kill_multiplier: 2
+      limit_per_second: 20
+    drain: {per_second: 1.25, after_seconds: 4}
+    arms_rage: true

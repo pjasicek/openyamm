@@ -46,3 +46,5 @@ projectiles:
      spin: {axis: side, degrees_per_second: 540}}
   - {object: 19012, model: engine/models/projectile_egg.glb, length: 52,         # MM9 egg (MM9Egg)
      spin: {axis: side, degrees_per_second: 360}}
+  - {object: 13010, model: engine/models/projectile_hammer.glb, length: 125,     # Thunder Bolt (the Jarl's thrown hammer)
+     spin: {axis: side, degrees_per_second: 720}}

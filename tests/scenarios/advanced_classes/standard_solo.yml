@@ -1,0 +1,131 @@
+# The advanced classes in Standard solo runs (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 1): a lone
+# Barbarian, Jarl and Marksman, each with its skills, a trained level, the promotions of the line it follows (as the
+# promotion scripts set them), and a save that loads.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/standard_solo.yml --scenario-no-color
+id: advanced_classes.standard_solo
+title: "Advanced classes, Standard solo runs: skills, training, promotions, save and load"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, solo]
+steps:
+  # The Barbarian.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 1
+            skills:
+              - {name: Fury, level: 1, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: "standard:solo"
+      member_state: {member_index: 0, class: Barbarian, skill: Fury, skill_mastery: 1}
+  - assert:
+      member_points: {member_index: 0, spell_points_max: 0}
+  - lua_event:
+      source: "evt.ForPlayer(0) AddValue(Experience, 3000)"
+  - lua_event:
+      source: "evt.EnterHouse(1583)"
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Train to level 2"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "player sheet", expect_contains: "Bjorn (Barbarian) level 2"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event:
+      source: >-
+        if not SetPlayerClass(0, 'Cavalier') then error('the Cavalier promotion was refused') end
+        if GetPlayerClassName(0) ~= 'Cavalier' then error('a Warmonger reads as ' .. GetPlayerClassName(0)) end
+        if not SetPlayerClass(0, 'Champion') then error('the Champion promotion was refused') end
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury}
+  - save_game: advanced_classes_solo_barbarian
+  - load_game: advanced_classes_solo_barbarian
+  - assert:
+      ruleset: "standard:solo"
+      member_state: {member_index: 0, class: Chieftain, skill: Fury}
+  # The Jarl.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Sigrun
+            class: Jarl
+            level: 1
+            skills:
+              - {name: Runes, level: 1, mastery: 1}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: "standard:solo"
+      member_state: {member_index: 0, class: Jarl, skill: Runes, skill_mastery: 1}
+  - lua_event:
+      source: "evt.ForPlayer(0) AddValue(Experience, 3000)"
+  - lua_event:
+      source: "evt.EnterHouse(1583)"
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Train to level 2"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "player sheet", expect_contains: "Sigrun (Jarl) level 2"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event:
+      source: >-
+        if not SetPlayerClass(0, 'Cavalier') then error('the Cavalier promotion was refused') end
+        if SetPlayerClass(0, 'Wizard') then error('a Thane became a Wizard') end
+        if not SetPlayerClass(0, 'BlackKnight') then error('the Black Knight promotion was refused') end
+  - assert:
+      member_state: {member_index: 0, class: Warlord, skill: Runes}
+  - save_game: advanced_classes_solo_jarl
+  - load_game: advanced_classes_solo_jarl
+  - assert:
+      ruleset: "standard:solo"
+      member_state: {member_index: 0, class: Warlord, skill: Runes}
+  # The Marksman.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Aela
+            class: Marksman
+            level: 1
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: "standard:solo"
+      member_state: {member_index: 0, class: Marksman, skill: Bow, skill_mastery: 1}
+  - lua_event:
+      source: "evt.ForPlayer(0) AddValue(Experience, 3000)"
+  - lua_event:
+      source: "evt.EnterHouse(1583)"
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Train to level 2"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "player sheet", expect_contains: "Aela (Marksman) level 2"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event:
+      source: >-
+        if GetPlayerClassName(0) ~= 'Archer' then error('a Marksman reads as ' .. GetPlayerClassName(0)) end
+        if not SetPlayerClass(0, 'WarriorMage') then error('the Warrior Mage promotion was refused') end
+        if not SetPlayerClass(0, 'Sniper') then error('the Sniper promotion was refused') end
+  - assert:
+      member_state: {member_index: 0, class: Deadeye, skill: Bow}
+  - save_game: advanced_classes_solo_marksman
+  - load_game: advanced_classes_solo_marksman
+  - assert:
+      ruleset: "standard:solo"
+      member_state: {member_index: 0, class: Deadeye, skill: Bow}

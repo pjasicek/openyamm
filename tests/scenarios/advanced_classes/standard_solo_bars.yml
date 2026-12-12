@@ -1,0 +1,56 @@
+# The class bars in a Standard solo run (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a lone Jarl's
+# Runic Power fills with mace blows that deal damage (never with hits taken), drains after the fight and keeps its
+# points through a save.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/standard_solo_bars.yml --scenario-no-color
+id: advanced_classes.standard_solo_bars
+title: "Advanced classes, Standard solo run: Runic Power rises in a fight, drains after it, survives a save"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, solo, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Jarl
+            level: 20
+            accuracy: 900
+            # No Runes: his orders would cast Thunder Rune once his blows (a killing one double since
+            # 2026-12-12) pass its 35, and the rune would spend the bar before it is read.
+            skills:
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 66, equip: mainhand}
+  - assert:
+      member_points: {member_index: 0, spell_points_max: 0}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -4128, y: -9919, z: 1500, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -3898, y: -9919, z: 1500}
+  - console: {line: "actor immobile last on"}
+  # Only blows that deal damage fill Runic Power (the user, 2026-12-12; hits taken no longer hid a miss): the monster
+  # lands first, then Attack is held for several swings.
+  - advance_runtime: {seconds: 1.5}
+  - press_action: {action: attack, seconds: 4}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "classbar show"}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}
+  - console: {line: "classbar atleast 1 2"}
+  - clear_hostiles: {radius: 9000}
+  # The fight over, the bar holds 4 s, then drains 1.25 a second (40 takes 36 s).
+  - console: {line: "classbar set 1 40"}
+  - advance_runtime: {seconds: 40}
+  - console: {line: "classbar atmost 1 0"}
+  - console: {line: "classbar set 1 23"}
+  - save_game: advanced_classes_solo_bars
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+  - load_game: advanced_classes_solo_bars
+  - console: {line: "classbar atleast 1 21"}
+  - console: {line: "classbar atmost 1 23"}

@@ -1,0 +1,145 @@
+# The class ability pages (game/rules/ClassAbilities.h; devdocs/hotn/CLASSES.md "The Runes page", "The Fury page";
+# devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 3): the Barbarian's Fury (skill 51) and the Jarl's Runes
+# (skill 52), one ability per mastery step (Novice, Expert, Master; spell rows 155-162 in spells.append.txt), paid from
+# the class bar (class_resources.yml), never from spell points. The same under every ruleset, party or solo, real time
+# or turn-based. Times are in seconds of real time (cooldown seconds, SpellCooldowns.h); turn-based combat runs them by
+# each turn's world time.
+#
+# spend: cost (the cost's points), whole_bar (all of the bar, at least the cost), full_bar (all of a full bar).
+# cooldown: seconds + per_point x skill, at least minimum. share: base + per_point x skill per cent, at most cap.
+# grandmaster: what the Grandmaster step changes (CLASSES.md "Grandmaster": stronger, not a fourth ability; the caps
+# stay). talent_run: false where the page drops the ability in a MAW solo run, whose talents repeat it; only
+# where it is offered there alone (the Barbarian's solo page). duration: seconds, or {seconds, per_point,
+# maximum}. spins, spin_interval: Whirlwind's. melee_recovery_divisor: the cast recovers in the caster's current melee
+# recovery divided by this, in place of the spell row's recovery (the Runes page: 3, phase 7's ruling, 2026-12-12).
+abilities:
+  # Fury, the Barbarian's page.
+  - spell: 155
+    id: cleave
+    effect: cleave
+    talent_run: false
+    cost: 15
+    cooldown: 10
+    # The next 3 blows also strike up to 2 monsters beside the target (within radius of it, nearest first) for
+    # (32 + 0.25 s) % of the blow, at most 55 % (Sweeping Blows' rule; 30 before calibration, phase 7; 26 / 50 until
+    # Enrage's L200 ruling, 2026-12-12).
+    blows: 3
+    targets: 2
+    radius: 384
+    share: {base: 32, per_point: 0.25, cap: 55}
+    grandmaster:
+      targets: 3
+  - spell: 156
+    id: second_wind
+    effect: second_wind
+    spend: whole_bar
+    cost: 30
+    cooldown: {seconds: 30, per_point: -0.1, minimum: 20}
+    # 0.3 % of maximum HP per point of rage spent: 30 % for a full bar.
+    heal_percent_per_bar_point: 0.3
+    grandmaster:
+      cost: 20
+      cooldown: {minimum: 15}
+  - spell: 157
+    id: frenzy
+    effect: frenzy
+    talent_run: false
+    spend: whole_bar
+    # The least rage Frenzy takes (CLASSES.md names none; 20 rage give 2 s). Its default order waits for a full bar.
+    cost: 20
+    cooldown: 25
+    # (bar / 10) x (1 + 0.01 s) seconds, the skill's factor at most x 1.5; damage and attack speed +30 % each; each kill
+    # adds 1 s, at most 5 s. The class bonus cap (+60 %, class_resources.yml) holds Frenzy's damage too. +20 %,
+    # cooldown 40 s (GM 32) until Enrage's L200 ruling (three deciders, 2026-12-12).
+    seconds_per_bar_point: 0.1
+    skill_percent: 1
+    maximum_skill_scale: 1.5
+    damage_percent: 30
+    speed_percent: 30
+    kill_seconds: 1
+    kill_seconds_maximum: 5
+    grandmaster:
+      cooldown: 20
+  # Runes, the Jarl's page (Thunder Bolt replaced Fire Rune, rows renumbered in place: ADVANCED_CLASSES_IMPLEMENTATION.md,
+  # "The Jarl's Runes page").
+  - spell: 158
+    id: thunder_rune
+    effect: thunder_rune
+    cost: 35
+    cooldown: 15
+    duration: 10
+    # Each blow's lightning strikes one more monster within 512 of the target, or the struck monster itself when
+    # none is that near (phase 7's rulings, 2026-12-12), for (25 + 0.25 s) % of the blow, at most 40 %, as Air, a hit
+    # of its own outside the class bonus cap.
+    radius: 512
+    share: {base: 25, per_point: 0.25, cap: 40}
+    lone_share: {base: 25, per_point: 0.25, cap: 40}
+    melee_recovery_divisor: 3
+    grandmaster:
+      cost: 28
+      cooldown: 12
+  - spell: 159
+    id: thunder_bolt
+    effect: thunder_bolt
+    talent_run: true
+    # 15 before phase 7's ruling (2026-12-12): Thunderclap starved behind the rune and the bolt.
+    cost: 10
+    cooldown: 6
+    # A hammer thrown at one hostile monster within range (none: refused), flying straight; it strikes for
+    # (100 + 1 x s) % of a blow, at most 150 % (physical: the hammer), and stuns 1 s (MAW: group 3's diminishing
+    # returns, a boss or an Unstoppable monster half; SpellRules::classAbilityHoldSeconds). Its recovery is a third of
+    # the Jarl's melee recovery. Not a melee blow: no rune leap, knockback, stun roll or Runic Power from the hit.
+    melee_recovery_divisor: 3
+    range: 1536
+    share: {base: 100, per_point: 1, cap: 150}
+    stun_seconds: 1
+    grandmaster:
+      cooldown: 5
+  - spell: 160
+    id: thunderclap
+    effect: thunderclap
+    # 40 Runic Power (phase 7's second ruling, 2026-12-12: from a full bar, then from 80 with the whole bar, it came
+    # 0.1-0.9 times a minute, the rune and the bolt spending the bar first; at 40 about 1.7 a minute at L200).
+    spend: cost
+    cost: 40
+    cooldown: {seconds: 15, per_point: -0.1, minimum: 10}
+    # The cone before the Jarl (the pack's 90 degrees of 400 units): each monster takes 150 % of a blow (the page's
+    # capstone; Thunderclap's damage type, Air), is pushed 300 units and stunned 1.5 s (MAW: crowd control's group 3
+    # diminishing returns, a boss or an Unstoppable monster half; SpellRules::classAbilityHoldSeconds).
+    cone_degrees: 90
+    range: 400
+    blow_percent: 150
+    push: 300
+    stun_seconds: 1.5
+    melee_recovery_divisor: 3
+    grandmaster:
+      cone_degrees: 120
+  # The Barbarian's solo page (talent_run: only, a MAW solo run with talents; ADVANCED_CLASSES_IMPLEMENTATION.md "The
+  # Barbarian's solo page"): Terrify in Cleave's place, Whirlwind in Frenzy's, beside Second Wind.
+  - spell: 161
+    id: terrify
+    effect: terrify
+    talent_run: only
+    cost: 20
+    cooldown: {seconds: 30, per_point: -0.1, minimum: 20}
+    # Every hostile monster within the radius flees (4 + 0.05 s) seconds, at most 8; no resistance roll, undead too;
+    # damage from the party frees it. MAW: the fear and control group's diminishing returns, a boss or an Unstoppable
+    # monster half (SpellRules::classAbilityHoldSeconds). No Grandmaster step (the user, 2026-12-11).
+    radius: 1024
+    duration: {seconds: 4, per_point: 0.05, maximum: 8}
+  - spell: 162
+    id: whirlwind
+    effect: whirlwind
+    talent_run: only
+    spend: full_bar
+    cooldown: 35
+    # 8 spins (4 s; Grandmaster 10, 5 s; the user, 2026-12-12: "a second more"), one each 0.5 s from the cast (attack
+    # speed does not change them), each striking every monster within melee reach all around for (55 + 0.25 s) % of a
+    # whole blow, at most 75 %; the full bar spent enrages him (class_resources.yml). 40 / 60 % and 60 s until
+    # Enrage's L200 ruling (three deciders, 2026-12-12).
+    spins: 8
+    spin_interval: 0.5
+    radius: 407.2
+    share: {base: 55, per_point: 0.25, cap: 75}
+    grandmaster:
+      spins: 10

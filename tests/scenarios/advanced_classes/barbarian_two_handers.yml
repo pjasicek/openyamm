@@ -1,0 +1,50 @@
+# The Barbarian's pair of two-handers through the real attack path (devdocs/hotn/CLASSES.md "A two-handed weapon in
+# each hand"; class_weapons.yml): with a two-handed sword and a two-handed axe each hand deals 0.74 of its weapon (0.6
+# until Enrage replaced the held-rage bonus, 2026-12-12), so a swing of both hits harder than the sword alone but well
+# short of both whole; it recovers at the slower weapon's pace
+# and 5 % more. Under Standard and MAW.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/barbarian_two_handers.yml --scenario-no-color
+id: advanced_classes.barbarian_two_handers
+title: "Advanced classes: a Barbarian's two two-handers strike at 0.74 each and the slower one's recovery + 5 %"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 20
+            accuracy: 900
+            skills:
+              - {name: Sword, level: 4, mastery: 1}
+              - {name: Axe, level: 4, mastery: 1}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - grant_item: {item_id: 36, member_index: 0, equip: mainhand}
+  - spawn_actor: {monster_id: 195, near_party: true}
+  - party_attack: {actor_index: last, count: 200, record: axe, min_hit_rate: 0.5, report: true}
+  - grant_item: {item_id: 6, member_index: 0}
+  - equip_item: {item_id: 6, member_index: 0, slot: main_hand, paperdoll: true}
+  - party_attack: {actor_index: last, count: 200, record: sword, min_hit_rate: 0.5, report: true}
+  - grant_item: {item_id: 36, member_index: 0}
+  - equip_item: {item_id: 36, member_index: 0, slot: off_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 6, member_index: 0, slot: main_hand}, {item_id: 36, member_index: 0, slot: off_hand}]
+  - party_attack:
+      actor_index: last
+      count: 200
+      ratio_to: sword
+      damage_ratio: [1.25, 1.75]
+      report: true
+  - party_attack:
+      actor_index: last
+      count: 50
+      ratio_to: axe
+      recovery_ratio: [1.04, 1.06]
+      report: true

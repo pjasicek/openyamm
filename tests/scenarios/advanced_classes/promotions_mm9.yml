@@ -1,0 +1,138 @@
+# MM9's promotions for the new lines under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and
+# mastery"; MM9.Promotions in worlds/mm9/events/common/mm9_common.lua, dialogue/promotions.yml): with a promotion
+# quest done, its promoter's "Promote our eligible characters." promotes by the class the scripts see, so the
+# Mercenary quest (Thorfinn) makes a Barbarian a Warmonger and a Jarl a Thane, the Gladiator quest (Fridleif) a
+# Chieftain and a Warlord; the Mercenary quest makes a Marksman a Sharpshooter and the Ranger quest (Fenja) a Deadeye;
+# the Scholar quest (Tymon) makes a Summoner a Conjurer and the Mage quest (Johannes) an Archsummoner. The promoter
+# names each new class, the masteries the promotion allows come with it, and a second pick has nobody left.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_mm9.yml --scenario-no-color
+id: advanced_classes.promotions_mm9
+title: "Advanced classes, Standard, MM9: the promoters' service promotes the new lines, masteries and abilities follow"
+world: mm9
+mode: faithful
+tags: [advanced_classes, rulesets, promotions, mm9]
+steps:
+  - new_game_flow:
+      start_map: thronheimcity.blv
+      ruleset: {id: standard}
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 20
+            skills:
+              - {name: Fury, level: 10, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 20
+            skills:
+              - {name: Runes, level: 4, mastery: 1}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 20
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+            equipment: {}
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  # The Mercenary quest done: Thorfinn of Thronheim (RUDE 240).
+  - lua_event: {source: "evt.SetQuestBit(90127)"}
+  - set_pose: {map: thronheimcity.blv, x: 11851, y: 2094, z: 3124, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 6}
+  - assert: {dialog: {active: true, source_id: 240, action_label_present: "Promote our eligible characters."}}
+  - select_topic: {match_label: "Promote our eligible characters."}
+  - assert: {dialog: {active: true, text_contains: "Bjorn is now a Warmonger."}}
+  - assert: {dialog: {active: true, text_contains: "Sigrun is now a Thane."}}
+  - assert: {dialog: {active: true, text_contains: "Aela is now a Sharpshooter."}}
+  - assert:
+      member_state: {member_index: 0, class: Warmonger, skill: Fury, skill_mastery: 2, knows_spells: [156],
+        unknown_spells: [157]}
+  - assert:
+      member_state: {member_index: 1, class: Thane, skill: Runes, skill_mastery: 2, knows_spells: [159]}
+  - assert:
+      member_state: {member_index: 2, class: Sharpshooter}
+  - assert:
+      member_state: {member_index: 3, class: Summoner}
+  - select_topic: {match_label: "Promote our eligible characters."}
+  - assert: {dialog: {active: true, text_contains: "No one among you can take this promotion now."}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  # The Gladiator quest done: Fridleif of Sturmford (RUDE 61).
+  - load_map: {map: sturmfordcity.blv}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {source: "evt.SetQuestBit(90221)"}
+  - set_pose: {map: sturmfordcity.blv, x: 5775, y: 4453, z: 20565, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 31}
+  - assert: {dialog: {active: true, source_id: 61, action_label_present: "Promote our eligible characters."}}
+  - select_topic: {match_label: "Promote our eligible characters."}
+  - assert: {dialog: {active: true, text_contains: "Bjorn is now a Chieftain."}}
+  - assert: {dialog: {active: true, text_contains: "Sigrun is now a Warlord."}}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 4, knows_spells: [155, 156, 157]}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes, skill_mastery: 2, unknown_spells: [160]}
+  - assert:
+      member_state: {member_index: 2, class: Sharpshooter}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  # The Ranger quest done: Fenja of Frosgard (RUDE 181) makes the Sharpshooter a Deadeye.
+  - load_map: {map: frosgardcity.blv}
+  - advance_runtime: {seconds: 1}
+  - lua_event: {source: "evt.SetQuestBit(90249)"}
+  - set_pose: {map: frosgardcity.blv, x: 4260, y: 4274, z: -5, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 45}
+  - assert: {dialog: {active: true, source_id: 181, action_label_present: "Promote our eligible characters."}}
+  - select_topic: {match_label: "Promote our eligible characters."}
+  - assert: {dialog: {active: true, text_contains: "Aela is now a Deadeye."}}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  # The Scholar and Mage quests done: Tymon and Johannes of Thjorgard (RUDE 161, 4) take the Summoner along the
+  # Sorcerer line.
+  - load_map: {map: thjorgardcity.blv}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: >-
+        evt.SetQuestBit(90205)
+        evt.SetQuestBit(90294)
+  - set_pose: {map: thjorgardcity.blv, x: 4915, y: 12630, z: 1, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 13}
+  - assert: {dialog: {active: true, source_id: 161, action_label_present: "Promote our eligible characters."}}
+  - select_topic: {match_label: "Promote our eligible characters."}
+  - assert: {dialog: {active: true, text_contains: "Vela is now a Conjurer."}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - set_pose: {map: thjorgardcity.blv, x: 5079, y: 12302, z: 1, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 0}
+  - assert: {dialog: {active: true, source_id: 4, action_label_present: "Promote our eligible characters."}}
+  - select_topic: {match_label: "Promote our eligible characters."}
+  - assert: {dialog: {active: true, text_contains: "Vela is now a"}}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 0.3}
+  - assert:
+      member_state: {member_index: 3, class: Archsummoner}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain}
+  - assert:
+      member_state: {member_index: 1, class: Warlord}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye}

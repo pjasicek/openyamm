@@ -1,0 +1,4 @@
+FIELD1	Fury	Runes
+Barbarian	F	-
+Jarl	-	F
+Marksman	-	-

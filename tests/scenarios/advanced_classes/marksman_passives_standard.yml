@@ -1,0 +1,58 @@
+# The Marksman's damage under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 5; class_weapons.yml
+# shot_passives): her arrows and her blaster's shots carry Precision and an Elemental infusion to the monster they
+# strike (the world's party missile path: request, flight, impact, status line); no wand fits her hand.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/marksman_passives_standard.yml --scenario-no-color
+id: advanced_classes.marksman_passives_standard
+title: "Advanced classes, Standard: the Marksman's arrows and blaster shots land with their passives; no wands"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Aela
+            class: Marksman
+            level: 10
+            accuracy: 900
+            skills:
+              - {name: Bow, level: 4, mastery: 1}
+              - {name: Blaster, level: 4, mastery: 1}
+            equipment: {}
+  - grant_item: {item_id: 56, member_index: 0, equip: bow}
+  - grant_item: {item_id: 152, member_index: 0}
+  - equip_item: {item_id: 152, member_index: 0, slot: main_hand, paperdoll: true, expect: refused,
+      status: "The Marksman cannot use wands"}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # An arrow.
+  - spawn_actor: {monster_id: 195, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: attack}
+  - assert: {projectiles: {source: party, min_count: 1}}
+  - advance_runtime: {seconds: 2}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  # A blaster shot: the blaster puts the bow in the packs.
+  - grant_item: {item_id: 866, member_index: 0}
+  - equip_item: {item_id: 866, member_index: 0, slot: main_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 866, member_index: 0, slot: main_hand}, {item_id: 0, member_index: 0, slot: bow}]
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 3}
+  - press_action: {action: attack}
+  - assert: {projectiles: {source: party, min_count: 1}}
+  - advance_runtime: {seconds: 2}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 2}
+  # Four shots, at least one struck (a shot may miss; the damage itself is MarksmanDamageTests' to check).
+  - assert: {combat_log: {dealt_min: 1}}

@@ -1,0 +1,78 @@
+# The class abilities in turn-based combat (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 3): two Warlords'
+# default orders in one turn: Thunderclap from 40, Thunder Rune below it; the rune's time and the cooldowns run by
+# each turn's world time.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/turn_based_abilities.yml --scenario-no-color
+id: advanced_classes.turn_based_abilities
+title: "Advanced classes, turn-based: the orders cast Thunderclap and the runes; cooldowns run by the turns' time"
+world: mm6
+mode: faithful
+tags: [advanced_classes, turn_based, combat, battle_orders]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 10, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Thunderclap, bar_at_least: 40, distance: [0, 407]}
+                - {spell: Thunder Rune}
+                - {spell: Thunder Bolt}
+                - {melee: true}
+          - name: Hild
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 10, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {spell: Thunderclap, bar_at_least: 40, distance: [0, 407]}
+                - {spell: Thunder Rune}
+                - {spell: Thunder Bolt}
+                - {melee: true}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 66, member_index: 1, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 3}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack}}
+  # Sigrun's full bar casts Thunderclap (40); Hild's 38, under its 40, passes it over for Thunder Rune.
+  - console: {line: "classbar set 1 100"}
+  - console: {line: "classbar set 2 38"}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: attack, seconds: 0.034}
+  - advance_runtime: {seconds: 4}
+  - console: {line: "classbar atmost 1 72"}
+  - console: {line: "classbar ability 1 cooldown:160 atleast 5"}
+  - console: {line: "classbar ability 2 thunder_rune atleast 5"}
+  - console: {line: "classbar ability 2 cooldown:160 atmost 0"}
+  - console: {line: "classbar atmost 2 60"}
+  # Twelve turns with nobody about: the rune runs out, the cooldowns end.
+  - clear_hostiles: {radius: 9000}
+  - turn_based_turns: {count: 12}
+  - assert: {turn_based: {active: true}}
+  - console: {line: "classbar ability 2 thunder_rune atmost 0"}
+  - console: {line: "classbar ability 1 cooldown:160 atmost 0"}
+  - console: {line: "classbar ability 2 cooldown:158 atmost 0"}

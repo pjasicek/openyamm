@@ -1,0 +1,9 @@
+Barbarian	40	6	0	0	None
+Warmonger	40	8	0	0	None
+Chieftain	40	9	0	0	None
+Jarl	35	5	0	0	None
+Thane	35	7	0	0	None
+Warlord	35	8	0	0	None
+Marksman	30	3	0	0	None
+Sharpshooter	30	4	0	0	None
+Deadeye	30	6	0	0	None

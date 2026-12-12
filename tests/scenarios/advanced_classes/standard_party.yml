@@ -1,0 +1,135 @@
+# The advanced classes under Standard, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 1): a
+# Barbarian, a Jarl and a Marksman with their skills and no spell points, a level trained at New Sorpigal, Enroth's
+# own promotion quests (the Knight line's for the Barbarian and the Jarl, the Archer line's for the Marksman), no Lich,
+# the game adding each class, and a save that loads over another new game.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/standard_party.yml --scenario-no-color
+id: advanced_classes.standard_party
+title: "Advanced classes, Standard party: skills, training, Enroth's promotions, save and load"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 1
+            skills:
+              - {name: Fury, level: 1, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 1
+            skills:
+              - {name: Runes, level: 1, mastery: 1}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 1
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: {id: standard}
+      member_state: {member_index: 0, class: Barbarian, skill: Fury, skill_mastery: 1}
+  - assert:
+      member_state: {member_index: 1, class: Jarl, skill: Runes, skill_mastery: 1}
+  - assert:
+      member_state: {member_index: 2, class: Marksman, skill: Bow, skill_mastery: 1}
+  # No spell points for any of them under Standard.
+  - assert:
+      member_points: {member_index: 0, spell_points_max: 0}
+  - assert:
+      member_points: {member_index: 1, spell_points_max: 0}
+  - assert:
+      member_points: {member_index: 2, spell_points_max: 0}
+  # The promotion scripts see the lines they follow.
+  - lua_event:
+      source: >-
+        if GetPlayerClassName(0) ~= 'Knight' then error('a Barbarian reads as ' .. GetPlayerClassName(0)) end
+        if GetPlayerClassName(1) ~= 'Knight' then error('a Jarl reads as ' .. GetPlayerClassName(1)) end
+        if GetPlayerClassName(2) ~= 'Archer' then error('a Marksman reads as ' .. GetPlayerClassName(2)) end
+  # A level trained at the New Sorpigal Training Grounds.
+  - lua_event:
+      source: "evt.ForPlayer(0) AddValue(Experience, 3000)"
+  - lua_event:
+      source: "evt.EnterHouse(1583)"
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Train to level 2"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "player sheet", expect_contains: "Bjorn (Barbarian) level 2"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Lord Osric's promotions for a party that finished his quests: Cavaliers make the Barbarian a Warmonger and the
+  # Jarl a Thane, Champions a Chieftain and a Warlord; Lord Stromgard's Warrior Mages and Master Archers make the
+  # Marksman a Sharpshooter and a Deadeye. The lords offer both topics once both quests are done (their castles'
+  # enter hook sets them; the scenario talks to them directly, so it sets them as the hook does).
+  - lua_event:
+      source: >-
+        SetQBit(QBit(1643))
+        SetQBit(QBit(1645))
+        SetQBit(QBit(1655))
+        SetQBit(QBit(1657))
+        evt.SetNPCTopic(791, 5, 1382)
+        evt.SetNPCTopic(791, 1, 1384)
+        evt.SetNPCTopic(800, 5, 1405)
+        evt.SetNPCTopic(800, 1, 1413)
+  - lua_event: {source: "evt.SpeakNPC(791)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 791}}
+  - select_topic: {action_id: 1382}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, class: Warmonger, skill: Fury}
+  - assert:
+      member_state: {member_index: 1, class: Thane, skill: Runes}
+  - select_topic: {action_id: 1384}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes}
+  - assert:
+      member_state: {member_index: 2, class: Marksman}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event: {source: "evt.SpeakNPC(800)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 800}}
+  - select_topic: {action_id: 1405}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 2, class: Sharpshooter, skill: Bow}
+  - select_topic: {action_id: 1413}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye, skill: Bow}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - lua_event:
+      source: >-
+        if ApplyLichTransformation(0) then error('a Chieftain became a Lich') end
+  # The game creates each class (the debug console's level-1 character, the creation path's tables).
+  - console: {line: "player add Barbarian Ulf", expect_contains: "as Barbarian"}
+  - assert:
+      member_state: {member_index: 3, class: Barbarian, skill: Fury}
+  - save_game: advanced_classes_party
+  - new_game_flow:
+      start_map: oute3.odm
+  - load_game: advanced_classes_party
+  - assert:
+      map: oute3.odm
+      ruleset: {id: standard}
+      member_state: {member_index: 0, class: Chieftain, skill: Fury}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye}
+  - console: {line: "player sheet", expect_contains: "Bjorn (Chieftain) level 2"}

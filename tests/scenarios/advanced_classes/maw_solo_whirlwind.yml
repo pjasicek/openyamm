@@ -1,0 +1,85 @@
+# The Barbarian's solo page, Whirlwind (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Barbarian's solo page"):
+# in a MAW solo run the Master page has Whirlwind in Frenzy's place. A full bar; 8 spins, one each 0.5 s, each striking
+# every monster within melee reach all around; while it spins he takes no ability, spell or attack; 35 s cooldown.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_solo_whirlwind.yml --scenario-no-color
+id: advanced_classes.maw_solo_whirlwind
+title: "Advanced classes, MAW solo Barbarian: Whirlwind's eight spins strike every monster around, nothing else meanwhile"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, solo, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Chieftain
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 20, mastery: 3}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 31, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # The Master page: Terrify, Second Wind, Whirlwind; one list of orders, filtered to them.
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - cast_spell: {member_index: 0, spell_id: 157, expect: refused, expect_status_text: "in a solo run"}
+  # A short bar refuses it.
+  - console: {line: "classbar set 1 99"}
+  - cast_spell: {member_index: 0, spell_id: 162, keep_cooldown: true, expect: refused}
+  # Three monsters in reach: ahead, behind and beside; one out of reach.
+  - spawn_actor: {monster_id: 195, x: -9448, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -10008, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9728, y: -11039, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9728, y: -12519, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 162, expect: applied, expect_status_text: "spins"}
+  - console: {line: "classbar atmost 1 0"}
+  - advance_runtime: {seconds: 0.1}
+  # The first spin is struck at once (a blow may miss: the spins together reach all three below).
+  - console: {line: "classbar ability 1 whirlwind_spins atmost 7"}
+  - console: {line: "classbar ability 1 whirlwind_spins atleast 7"}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1}}
+  # Its sound (47211) is one loop from the first spin on.
+  - assert: {sound_played: {sound_id: 47211, min: 1, max: 1}}
+  # While it spins: no ability, no other spell.
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 156, keep_cooldown: true, expect: refused, expect_status_text: "spinning"}
+  - cast_spell: {member_index: 0, spell_id: 161, keep_cooldown: true, expect: refused, expect_status_text: "spinning"}
+  # One spin each half second: two more by 1.1 s, all eight by 3.6 s; it ends at 4 s.
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: "classbar ability 1 whirlwind_spins atmost 5"}
+  - console: {line: "classbar ability 1 whirlwind_spins atleast 5"}
+  - advance_runtime: {seconds: 2.5}
+  - console: {line: "classbar ability 1 whirlwind_spins atmost 0"}
+  - console: {line: "classbar ability 1 whirlwind atleast 0.1"}
+  # Still the one loop, no sound a spin.
+  - assert: {sound_played: {sound_id: 47211, min: 1, max: 1}}
+  # The spins struck all three around him (behind too; none left unhurt, living or slain), not the one far off.
+  - assert: {actor_count: {monster_id: 195, hurt: false, near: [-9728, -11319, 400], max: 0}}
+  - assert: {actor_count: {monster_id: 195, hurt: false, near: [-9728, -12519, 100], min: 1, max: 1}}
+  - advance_runtime: {seconds: 0.6}
+  - console: {line: "classbar ability 1 whirlwind atmost 0"}
+  - console: {line: "classbar ability 1 cooldown:162 atleast 30"}
+  - cast_spell: {member_index: 0, spell_id: 161, keep_cooldown: true, expect: applied}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 162, keep_cooldown: true, expect: refused}
+  # The loop stopped when the spins ended: a second Whirlwind (its cooldown cleared) starts it anew, where a loop
+  # still sounding would only have been kept going.
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 162, expect: applied}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {sound_played: {sound_id: 47211, min: 2, max: 2}}

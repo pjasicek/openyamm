@@ -1,0 +1,182 @@
+# Antagarich's promotions on the path of Light under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md,
+# "Promotions and mastery"): the promoters' own topics (Global_mm7_mmmerge.lua) make a Barbarian a Warmonger and then a
+# Chieftain, a Jarl a Thane and then a Warlord (Frederick Org's Cavaliers, Leda Rowan's Champions), a Marksman a
+# Sharpshooter and then a Deadeye (Steagal Snick's Warrior Mages, Lawrence Mark's Master Archers) and a Summoner a
+# Conjurer and then an Archsummoner (the Wizard and Archmage promotions), with the experience of a promotion. Each
+# promotion lifts the Fury and Runes caps: the masteries the skill's level already reached come with it, the ability
+# pages know the new abilities, and the new ability's order joins the battle orders.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_mm7_light.yml --scenario-no-color
+id: advanced_classes.promotions_mm7_light
+title: "Advanced classes, Standard, MM7 Light: promoters' topics, classes, Fury and Runes masteries, abilities, orders"
+world: mm7
+mode: faithful
+tags: [advanced_classes, rulesets, promotions]
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+      ruleset: {id: standard}
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 5
+            skills:
+              - {name: Fury, level: 10, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 5
+            skills:
+              - {name: Runes, level: 7, mastery: 1}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 5
+            skills:
+              - {name: Bow, level: 10, mastery: 3}
+            equipment: {}
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 4, mastery: 1}
+            equipment: {}
+  # The step's caps hold the masteries back: Novice Fury and Runes at levels 10 and 7, one ability each.
+  - assert:
+      member_state: {member_index: 0, class: Barbarian, skill: Fury, skill_level_min: 10, knows_spells: [155],
+        unknown_spells: [156, 157]}
+  - assert:
+      member_state: {member_index: 1, class: Jarl, skill: Runes, knows_spells: [158], unknown_spells: [159, 160]}
+  - lua_event:
+      source: >-
+        for i, name in ipairs({'Knight', 'Knight', 'Archer', 'Sorcerer'}) do
+          if GetPlayerClassName(i - 1) ~= name then error('member ' .. i .. ' reads as ' .. GetPlayerClassName(i - 1)) end
+        end
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - console: {line: "classbar orders 2", expect_contains: "orders:", expect_not_contains: ";"}
+  # Frederick Org's Cavaliers (the haunted mansion cleaned out): the Knight line's first promotion.
+  - lua_event:
+      source: >-
+        SetQBit(QBit(652))
+        evt.SetNPCTopic(382, 0, 824)
+  - lua_event: {source: "evt.SpeakNPC(382)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 382}}
+  - select_topic: {action_id: 824}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, class: Warmonger, skill: Fury, skill_mastery: 2, knows_spells: [155, 156],
+        unknown_spells: [157]}
+  - assert:
+      member_state: {member_index: 1, class: Thane, skill: Runes, skill_mastery: 2, knows_spells: [158, 159],
+        unknown_spells: [160]}
+  - assert:
+      member_state: {member_index: 2, class: Marksman}
+  - assert:
+      member_state: {member_index: 3, class: Summoner}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - console: {line: "classbar orders 2", expect_contains: "orders:", expect_not_contains: ";"}
+  - lua_event:
+      source: >-
+        if GetPlayerClassName(0) ~= 'Cavalier' then error('a Warmonger reads as ' .. GetPlayerClassName(0)) end
+        if GetPlayerClassName(1) ~= 'Cavalier' then error('a Thane reads as ' .. GetPlayerClassName(1)) end
+        if not IsQBitSet(QBit(1566)) then error('the Cavalier promotion was not recorded') end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Leda Rowan's Champions (Light; five arena wins at Knight level): the last step.
+  - lua_event:
+      source: >-
+        SetQBit(QBit(611))
+        SetValue(ArenaWinsKnight, 5)
+        evt.SetNPCTopic(381, 0, 822)
+  - lua_event: {source: "evt.SpeakNPC(381)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, source_id: 381}}
+  - select_topic: {action_id: 822}
+  - advance_runtime: {seconds: 0.5}
+  # Fury 10 at the Chieftain's Grandmaster cap; Runes 7 is Master (Grandmaster at 10).
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 4, knows_spells: [155, 156, 157]}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes, skill_mastery: 3, knows_spells: [158, 159, 160]}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  - console: {line: "classbar orders 2", expect_contains: "orders:", expect_not_contains: ";"}
+  - assert:
+      member_state: {member_index: 2, class: Marksman}
+  - lua_event:
+      source: >-
+        if not IsQBitSet(QBit(1568)) then error('the Champion promotion was not recorded') end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Steagal Snick's Warrior Mages (the critter generator destroyed): the Archer line's first promotion.
+  - lua_event:
+      source: >-
+        SetQBit(QBit(570))
+        evt.SetNPCTopic(380, 0, 818)
+  - lua_event: {source: "evt.SpeakNPC(380)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 818}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 2, class: Sharpshooter, skill: Bow, skill_mastery: 3}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Lawrence Mark's Master Archers (the Light side's artifact handed in).
+  - grant_item: {item_id: 1344, member_index: 2}
+  - lua_event: {source: "evt.SetNPCTopic(379, 0, 816)"}
+  - lua_event: {source: "evt.SpeakNPC(379)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 816}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye, skill: Bow}
+  - lua_event:
+      source: >-
+        if GetPlayerClassName(2) ~= 'MasterArcher' then error('a Deadeye reads as ' .. GetPlayerClassName(2)) end
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # The Summoner along the Sorcerer line: Wizard (the Golem's parts brought), then Archmage (Light).
+  - lua_event:
+      source: >-
+        SetQBit(QBit(585))
+        evt.SetNPCTopic(387, 0, 843)
+  - lua_event: {source: "evt.SpeakNPC(387)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 843}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 3, class: Conjurer, skill: Summoning}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - grant_item: {item_id: 1289, member_index: 3}
+  - lua_event: {source: "evt.SetNPCTopic(387, 0, 845)"}
+  - lua_event: {source: "evt.SpeakNPC(387)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {action_id: 845}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 3, class: Archsummoner, skill: Summoning}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  - save_game: advanced_classes_promotions_mm7
+  - new_game_flow:
+      start_map: 7out02.odm
+  - load_game: advanced_classes_promotions_mm7
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 4, knows_spells: [157]}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes, skill_mastery: 3, knows_spells: [160]}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye}
+  - assert:
+      member_state: {member_index: 3, class: Archsummoner}

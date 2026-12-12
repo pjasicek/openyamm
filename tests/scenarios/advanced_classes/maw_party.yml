@@ -1,0 +1,96 @@
+# The advanced classes under MAW, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 1): the
+# Barbarian and Jarl without spell points, the Marksman with the Archer line's for Mana Shield, a trained level, MAW's
+# promotions by the worlds whose quests the party finished (the Knight line's for the Barbarian and the Jarl, the
+# Archer line's for the Marksman), and a save that loads over another new game.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_party.yml --scenario-no-color
+id: advanced_classes.maw_party
+title: "Advanced classes, MAW party: spell points, training, MAW's promotions, save and load"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 1
+            skills:
+              - {name: Fury, level: 1, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 1
+            skills:
+              - {name: Runes, level: 1, mastery: 1}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 1
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+              - {name: ManaShield, level: 1, mastery: 1}
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      member_state: {member_index: 0, class: Barbarian, skill: Fury, skill_mastery: 1}
+  - assert:
+      member_state: {member_index: 1, class: Jarl, skill: Runes, skill_mastery: 1}
+  - assert:
+      member_state: {member_index: 2, class: Marksman, skill: ManaShield, skill_mastery: 1}
+  - assert:
+      member_points: {member_index: 0, spell_points_max: 0}
+  - assert:
+      member_points: {member_index: 1, spell_points_max: 0}
+  - assert:
+      member_points: {member_index: 2, spell_points_min: 1}
+  - lua_event:
+      source: "evt.ForPlayer(0) AddValue(Experience, 3000)"
+  - lua_event:
+      source: "evt.EnterHouse(1583)"
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Train to level 2"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "player sheet", expect_contains: "Bjorn (Barbarian) level 2"}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.3}
+  # Enroth's Champions quest done: MAW makes the Knight line's followers their last step at once.
+  - lua_event:
+      source: "SetQBit(QBit(1645))"
+  - advance_runtime: {seconds: 1}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes}
+  - assert:
+      member_state: {member_index: 2, class: Marksman}
+  # Enroth's Master Archers quest done: the Marksman's line.
+  - lua_event:
+      source: "SetQBit(QBit(1657))"
+  - advance_runtime: {seconds: 1}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye, skill: Bow}
+  - lua_event:
+      source: >-
+        if ApplyLichTransformation(1) then error('a Warlord became a Lich') end
+  - console: {line: "player add Marksman Ulf", expect_contains: "as Marksman"}
+  - save_game: advanced_classes_maw
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+  - load_game: advanced_classes_maw
+  - assert:
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      member_state: {member_index: 0, class: Chieftain, skill: Fury}
+  - assert:
+      member_state: {member_index: 1, class: Warlord, skill: Runes}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye, skill: ManaShield}
+  - console: {line: "player sheet", expect_contains: "Bjorn (Chieftain) level 2"}

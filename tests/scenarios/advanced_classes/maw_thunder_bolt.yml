@@ -1,0 +1,80 @@
+# Thunder Bolt under MAW (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md "The Jarl's Runes page: Thunder Bolt
+# replaces Fire Rune"): in a party the chosen monster takes the hammer and its stun (crowd control's group 3: the
+# first stun whole); in a solo run the hammer goes at the monster along the aim. 10 Runic Power, cooldown 6 s, 5 s at
+# Grandmaster.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_thunder_bolt.yml --scenario-no-color
+id: advanced_classes.maw_thunder_bolt
+title: "Advanced classes, MAW: Thunder Bolt in a party (the chosen monster) and a solo run (along the aim)"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 20, mastery: 4}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
+  # A party: the chosen monster of two.
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11519, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11119, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 159, actor_index: last, keep_cooldown: true, expect: applied}
+  - console: {line: "classbar atmost 1 90"}
+  # Grandmaster: 5 s.
+  - console: {line: "classbar ability 1 cooldown:159 atleast 4"}
+  - console: {line: "classbar ability 1 cooldown:159 atmost 5"}
+  - advance_runtime: {seconds: 0.4}
+  - assert: {turn_based: {actor_index: last, actor_effect: stun, effect_min: 0.4}}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47207, min: 1, max: 1}}
+  # A MAW solo run: a quick cast at the monster in front (the aim's monster: headless runs have no crosshair hit).
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 20, mastery: 2}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 66, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -8928, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  - cast_spell: {member_index: 0, spell_id: 159, actor_index: last, ui: true, quick_cast: true, keep_cooldown: true, expect: applied}
+  - console: {line: "classbar atmost 1 90"}
+  - console: {line: "classbar ability 1 cooldown:159 atleast 5"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 195, hurt: true, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47204, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 47207, min: 1, max: 1}}

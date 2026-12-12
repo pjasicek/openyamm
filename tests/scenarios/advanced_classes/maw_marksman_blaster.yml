@@ -1,0 +1,57 @@
+# The Marksman's blaster under MAW (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 5; class_weapons.yml
+# maw_blaster): the Blaster Rifle Archibald gives (867, a level-scaled artifact) becomes Blaster Rifle V, the top of
+# MAW's rifle ladder, with the Emerald of Power; with no Blaster skill she wears it on her Bow skill and shoots it into
+# a monster; an Archer without Blaster cannot wear the found rifle. Her passives ride along.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_marksman_blaster.yml --scenario-no-color
+id: advanced_classes.maw_marksman_blaster
+title: "Advanced classes, MAW: a found Blaster Rifle becomes Blaster Rifle V; the Marksman shoots it on Bow"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: horizontal}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Aela
+            class: Marksman
+            level: 20
+            accuracy: 900
+            skills:
+              - {name: Bow, level: 10, mastery: 3}
+            equipment: {}
+          - name: Rolf
+            class: Archer
+            level: 20
+            accuracy: 900
+            skills:
+              - {name: Bow, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 867, member_index: 0}
+  - grant_item: {item_id: 1065, member_index: 0}
+  - craft: {member_index: 0, target_item_id: 867, material_item_id: 1065}
+  - assert:
+      inventory_any_member: [{item_id: 867, count: 0}, {item_id: 1065, count: 0}, {item_id: 13009, count: 1}]
+  - equip_item: {item_id: 13009, member_index: 0, slot: main_hand, paperdoll: true}
+  - assert:
+      equipped_item: [{item_id: 13009, member_index: 0, slot: main_hand}]
+  - grant_item: {item_id: 867, member_index: 1}
+  - equip_item: {item_id: 867, member_index: 1, slot: main_hand, paperdoll: true, expect: refused}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  # A Troll Chieftain (258 HP): the rifle (about 94 a shot, more on a critical) now and then killed a Mercenary Captain
+  # (129 HP), and actor_count counts only the living.
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 60, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: select_member, member_index: 0}
+  - press_action: {action: attack}
+  - assert: {projectiles: {source: party, min_count: 1}}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {monster_id: 60, hurt: true, min: 1}}
+  - assert: {combat_log: {dealt_min: 1}}

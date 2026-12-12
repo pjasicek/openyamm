@@ -1,0 +1,83 @@
+# The class bars under MAW, in a party (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, phase 2): a Barbarian's rage
+# and a Jarl's Runic Power fill as they land blows and take hits, drain once the fight is over, and keep their points
+# through a save; MAW's mana rules give neither spell points (as its Knights).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/maw_party_bars.yml --scenario-no-color
+id: advanced_classes.maw_party_bars
+title: "Advanced classes, MAW party: rage and Runic Power rise in a fight, drain after it, survive a save"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, maw, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 20
+            accuracy: 900
+            skills:
+              - {name: Fury, level: 1, mastery: 1}
+              - {name: Axe, level: 10, mastery: 3}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 20
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 1, mastery: 1}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+  - grant_item: {item_id: 31, member_index: 0, equip: mainhand}
+  - grant_item: {item_id: 66, member_index: 1, equip: mainhand}
+  - assert:
+      member_points: {member_index: 0, spell_points_max: 0}
+  - assert:
+      member_points: {member_index: 1, spell_points_max: 0}
+  - console: {line: "classbar show", expect_contains: "Bjorn rage 0.0"}
+  - console: {line: "classbar show", expect_contains: "Sigrun runic_power 0.0"}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -4128, y: -9919, z: 1500, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -3898, y: -9919, z: 1500}
+  - console: {line: "actor immobile last on"}
+  # Both swing in turn; the Captain's blows land too. Three rounds: a blow misses its roll now and then.
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: "classbar show"}
+  - console: {line: "classbar atleast 1 2"}
+  - console: {line: "classbar atleast 2 2"}
+  # The fight over, the bars hold 4 s, then drain 1.25 a second (60 takes 52 s).
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "classbar set 1 60"}
+  - console: {line: "classbar set 2 30"}
+  - advance_runtime: {seconds: 60}
+  - console: {line: "classbar atmost 1 0"}
+  - console: {line: "classbar atmost 2 0"}
+  # A save keeps the points.
+  - console: {line: "classbar set 1 42"}
+  - console: {line: "classbar set 2 17"}
+  - save_game: advanced_classes_maw_party_bars
+  - new_game_flow:
+      start_map: oute3.odm
+  - load_game: advanced_classes_maw_party_bars
+  - console: {line: "classbar atleast 1 40"}
+  - console: {line: "classbar atmost 1 42"}
+  - console: {line: "classbar atleast 2 15"}
+  - console: {line: "classbar atmost 2 17"}
+  - assert:
+      member_points: {member_index: 0, spell_points_max: 0}

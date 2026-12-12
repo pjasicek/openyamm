@@ -1,0 +1,137 @@
+# The Barbarian, the Jarl and the Marksman (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md; devdocs/hotn/CLASSES.md
+# "The Jarl", "The Barbarian", "The Marksman"): a layer every game plays with, under any ruleset, as the Summoner's
+# (layers/summoner/layer.yml). Its tables use ruleset.yml's patch format and apply after the active ruleset's; a patch
+# under rulesets/<ruleset id>/ applies only under that ruleset. Phase 1: the class lines, their caps and texts, the
+# skills Fury (51) and Runes (52) with caps only. Phase 2: the class bars in place of spell points (class_resources.yml:
+# the Barbarian's rage, the Jarl's Runic Power). Phase 3: the Fury and Runes pages (class_abilities.yml, spell rows
+# 155-160 in spells.append.txt); the weapon rules come later. No default battle orders: a new character of the
+# line starts with an empty list like every class (the user, 2026-12-12).
+# The caps, HP and starting skills are a draft awaiting the user's review (the plan's Progress, phase 1).
+id: advanced_classes
+name: Advanced classes
+description: Adds the Barbarian, the Jarl and the Marksman.
+# The Barbarian (22) and the Jarl (23) follow the Knight line's (6) promotion quests, the Marksman (24) the Archer
+# line's (1).
+promotion_lines:
+  22: 6
+  23: 6
+  24: 1
+# Character creation offers them on every continent to every race that may be a Knight or an Archer.
+# `traits`: the line's rules no skill table shows, one short line each, listed under the description by Choose Class
+# and the character screen's class view (right button on the name; game/rules/ClassTraits.h, which names the
+# {placeholders}: numbers from class_resources.yml and class_weapons.yml, so calibration shows as it plays). A plain
+# text is a rule; `{bonus: <text>}` shows green with a star, `{malus: <text>}` red with a down arrow, as the race card
+# shows a race's strengths and weaknesses. `ruleset: <id>` in the map shows it only under that ruleset (mmerge:
+# Standard, maw: MAW). English; tools/l10n.py extracts them.
+classes:
+  - class: Barbarian
+    races_like: Knight
+    traits:
+      - {malus: "No magic and no spell points."}
+      - "{bar} fills with blows landed and hits taken, the off hand half as much; {bar_low_health_multiplier}× as fast below {bar_low_health_percent}% health."
+      - {bonus: "Spending {bar} enrages for {bar_enrage_seconds} seconds: blows deal up to +{bar_enrage_max}% damage, more the more {bar} is spent (+{bar_enrage_full}% for a full bar); a new spend renews it at the larger of the two."}
+      - {bonus: "A two-handed sword, axe or mace in each hand: both strike every swing for {pair_share}% damage each, recovering {pair_recovery}% slower than the slower one."}
+      - {malus: "Never a shield."}
+      - {malus: "Takes {damage_taken_percent}% more damage from every source."}
+      - "Fury spends {bar}: Cleave (Novice), Second Wind (Expert), Frenzy (Master); Grandmaster strengthens all three."
+      - {ruleset: maw, text: "Solo run: the Arms path fills {bar} and its talents spend it; Terrify (Novice) and Whirlwind (Master) replace Cleave and Frenzy."}
+  - class: Jarl
+    races_like: Knight
+    traits:
+      - {malus: "No magic and no spell points."}
+      - "{bar} fills only with mace blows that deal damage, the off hand half as much; a killing blow fills it {bar_kill_multiplier}× as much. Hits taken give none."
+      - {bonus: "A mace in each hand."}
+      - {ruleset: mmerge, malus: "Two maces deal {standard_pair_share}% of their damage each."}
+      - {ruleset: maw, bonus: "Maces swing faster with each point of Mace from Expert, as swords do."}
+      - {malus: "Never a shield."}
+      - {bonus: "Mace blows knock monsters back, never out of reach; bosses {knockback_boss_share}% as far."}
+      - {ruleset: mmerge, bonus: "Critical blows interrupt a monster's attack, once per {interrupt_seconds} s each; never a boss's."}
+      - {ruleset: maw, bonus: "Critical blows interrupt a monster's attack, with paralysis's diminishing returns; never a boss's."}
+      - {ruleset: mmerge, malus: "Two maces stun with one roll per swing, not one per hand."}
+      - {ruleset: maw, malus: "Two maces paralyse with one roll per swing, not one per hand."}
+      - "Runes spend {bar}: Thunder Rune (Novice), Thunder Bolt (Expert), Thunderclap (Master); Grandmaster strengthens all three."
+      - {ruleset: maw, text: "Solo run: the Arms path fills {bar} and its talents spend it."}
+  - class: Marksman
+    races_like: Archer
+    traits:
+      - {malus: "A bow or a blaster only, never both: no melee weapon and no shield."}
+      - {bonus: "Shoots even at melee range, in party play and turn-based combat too."}
+      - {ruleset: mmerge, malus: "No magic: scrolls work, wands do not."}
+      - {ruleset: maw, malus: "No magic but Mana Shield, the only use of spell points; scrolls work, wands do not."}
+      - {bonus: "Precision: +{precision}% damage with every arrow and blaster shot."}
+      - {bonus: "Elemental infusion: every shot adds {infusion}% of its damage as {infusion_elements}, at random."}
+      - {ruleset: maw, bonus: "Blasters train with {blaster_skill} and shoot as a bow of the same power, {blaster_divisor}× as fast from Master; energy, which no monster resists."}
+tables:
+  - table: class_extra.txt
+    mode: override
+    append: class_extra.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_multipliers.txt
+    mode: override
+    append: class_multipliers.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_multipliers.txt
+    mode: override
+    path: rulesets/maw/class_multipliers.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_skills.txt
+    mode: override
+    append: class_skills.append.txt
+    appendColumns: class_skills.columns.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_skills.txt
+    mode: override
+    path: rulesets/maw/class_skills.txt
+    keyColumn: 0
+    headerRow: 0
+  # Standard only ("mmerge"): the Barbarian's and the Warmonger's Axe stop at Expert, as the Knight line's do, and the
+  # Chieftain at Master (phase 7's ruling, 2026-12-12: at Master the Warmonger's two axes ran 1.83 of the best Knight
+  # at level 30, over the 1.45 ceiling; no Grandmaster Axe, the user). Chain, Armsmaster and Leather keep the columns'
+  # (Chain Master, Master, Master; Armsmaster and Leather Master, Master, Grandmaster, the user: he usually wears
+  # leather). MAW reads the columns: Axe Master, Master, Master.
+  - table: class_skills.txt
+    mode: override
+    path: rulesets/mmerge/class_skills.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_starting_skills.txt
+    mode: override
+    append: class_starting_skills.append.txt
+    appendColumns: class_starting_skills.columns.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_starting_skills.txt
+    mode: override
+    path: rulesets/maw/class_starting_skills.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: english/class.txt
+    mode: override
+    append: english/class.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: english/class.txt
+    mode: override
+    path: rulesets/maw/class.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: english/skill_des.txt
+    mode: override
+    append: english/skill_des.append.txt
+    keyColumn: 0
+    headerRow: 0
+  # Spells 155-162: the Fury and Runes pages (class_abilities.yml holds their numbers; no SP, no MAW patch).
+  - table: spells.txt
+    mode: override
+    append: spells.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: english/spells.txt
+    mode: override
+    append: english/spells.append.txt
+    keyColumn: 0
+    headerRow: 0

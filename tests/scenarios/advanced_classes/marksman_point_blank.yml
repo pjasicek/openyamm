@@ -1,0 +1,80 @@
+# The Marksman shoots at point-blank range (devdocs/hotn/CLASSES.md "Weapons and the drawback"; class_weapons.yml
+# prefer_bow): in party play a monster 230 away, within a blow's reach, takes an arrow from the Marksman where the
+# Archer beside it swings its sword; in turn-based combat the Marksman's turn shoots too.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/marksman_point_blank.yml --scenario-no-color
+id: advanced_classes.marksman_point_blank
+title: "Advanced classes: the Marksman shoots at point-blank range in party and turn-based play"
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat, turn_based]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Aela
+            class: Marksman
+            level: 10
+            accuracy: 900
+            skills:
+              - {name: Bow, level: 4, mastery: 1}
+            equipment: {}
+          - name: Rolf
+            class: Archer
+            level: 10
+            accuracy: 900
+            skills:
+              - {name: Bow, level: 4, mastery: 1}
+              - {name: Sword, level: 4, mastery: 1}
+            equipment: {}
+  - grant_item: {item_id: 56, member_index: 0, equip: bow}
+  - grant_item: {item_id: 56, member_index: 1, equip: bow}
+  - grant_item: {item_id: 1, member_index: 1, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  # The Archer at a blow's reach swings: no arrow.
+  - press_action: {action: select_member, member_index: 1}
+  - press_action: {action: attack}
+  - assert: {projectiles: {source: party, max_count: 0}}
+  - advance_runtime: {seconds: 2}
+  # The Marksman shoots.
+  - press_action: {action: select_member, member_index: 0}
+  - press_action: {action: attack}
+  - assert: {projectiles: {source: party, min_count: 1}}
+  - advance_runtime: {seconds: 2}
+  # Turn-based, the Marksman alone: her turn shoots as well.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Aela
+            class: Marksman
+            level: 10
+            accuracy: 900
+            skills:
+              - {name: Bow, level: 4, mastery: 1}
+            equipment: {}
+  - grant_item: {item_id: 56, member_index: 0, equip: bow}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  - spawn_actor: {monster_id: 195, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, stage: attack}}
+  - press_action: {action: attack, seconds: 0.034}
+  - assert: {projectiles: {source: party, min_count: 1}}
