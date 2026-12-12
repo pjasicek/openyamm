@@ -1,0 +1,39 @@
+# Encounter maps must exceed their native maximum (placed actors + every spawn rolling its highest count).
+# The precomputed pack reserves have exact counts and survive reloads and a change of active game.
+id: rulesets.doomfall_density
+title: "Doomfall density across the six worlds, both rulesets and saves"
+world: mm6
+mode: faithful
+tags: [rulesets, doomfall, maw]
+steps:
+  - new_game_flow: {start_map: 6d01.blv, ruleset: "standard:density_legion"}
+  - assert: {actor_count: {min: 307, max: 1500}}
+  - load_map: {map: 7out01.odm}
+  - assert: {actor_count: {min: 88, max: 1500}}
+  - load_map: {map: d11.blv}
+  - assert: {actor_count: {min: 214, max: 1500}}
+  # Vharakesh has only six spawn points. The guards in its placed packs must grow too.
+  - load_map: {map: hh_vharakesh.odm}
+  - assert: {actor_count: {min: 400, max: 1500}}
+  - new_game_flow: {start_map: xeen_dd02.blv, ruleset: "standard:density_plenty"}
+  - assert: {actor_count: {min: 76, max: 76}}
+  - save_game: doomfall_ellinger
+  - new_game_flow: {start_map: xeen_dd02.blv}
+  - assert: {actor_count: {min: 51, max: 51}}
+  - load_game: doomfall_ellinger
+  - assert: {actor_count: {min: 76, max: 76}}
+  - load_map: {map: sturmford.blv}
+  - assert: {actor_count: {monster_id: 9090, min: 44, max: 44}}
+  # MAW Nightmare 1.4 times Light 1.25, so 51 + floor(51 * 0.75) actors.
+  - new_game_flow: {start_map: xeen_dd02.blv, ruleset: "maw:nightmare:density_light"}
+  - assert: {actor_count: {min: 89, max: 89}}
+  - load_map: {map: sturmford.blv}
+  - assert: {actor_count: {monster_id: 9090, min: 55, max: 55}}
+  - new_game_flow: {start_map: 6d01.blv, ruleset: "maw:maw:density_legion"}
+  - assert: {actor_count: {min: 307, max: 1500}}
+  - load_map: {map: 7out01.odm}
+  - assert: {actor_count: {min: 88, max: 1500}}
+  - load_map: {map: d11.blv}
+  - assert: {actor_count: {min: 214, max: 1500}}
+  - load_map: {map: hh_vharakesh.odm}
+  - assert: {actor_count: {min: 400, max: 1500}}

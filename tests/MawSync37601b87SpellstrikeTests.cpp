@@ -775,6 +775,7 @@ TEST_CASE("Save version 208 keeps the hold-back switch; a 207 save holds nothing
         bytes.erase(bytes.begin() + std::ptrdiff_t(offset));
     }
 
+    SaveIndoorResetCarryCuts::eraseDoomfall(saveWithHoldBack(true), bytes);
     const uint32_t previousVersion = 207;
     std::memcpy(bytes.data() + 8, &previousVersion, sizeof(previousVersion));
     const std::optional<GameSaveData> old = loadBytes(bytes, "207_load");

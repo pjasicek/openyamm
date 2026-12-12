@@ -1,0 +1,18 @@
+id: rulesets.doomfall_world_bosses
+title: Doomfall promotes hostile monsters in Xeen, Hesper and MM9 with both rulesets
+world: mm6
+mode: faithful
+tags: [rulesets, doomfall, maw, xeen, hesper, mm9]
+steps:
+  - new_game_flow: {start_map: xeen_dd02.blv, ruleset: "standard:bosses_swarm"}
+  - assert: {actor_count: {boss: true, hostile: true, min: 1}}
+  - load_map: {map: hh_vharakesh.odm}
+  - assert: {actor_count: {boss: true, hostile: true, min: 1}}
+  - load_map: {map: sturmford.blv}
+  - assert: {actor_count: {boss: true, hostile: true, min: 1}}
+  - new_game_flow: {start_map: xeen_dd02.blv, ruleset: "maw:normal:bosses_swarm"}
+  - assert: {actor_count: {boss: true, hostile: true, min: 1}}
+  - load_map: {map: hh_vharakesh.odm}
+  - assert: {actor_count: {boss: true, hostile: true, min: 1}}
+  - load_map: {map: sturmford.blv}
+  - assert: {actor_count: {boss: true, hostile: true, min: 1}}

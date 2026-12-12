@@ -1,0 +1,26 @@
+id: coop.net_doomfall
+title: A Standard guest sees the host's Doomfall monsters and their shared MAW boss powers
+world: mm8
+mode: faithful
+tags: [coop, doomfall, regression]
+steps:
+  - new_game_flow: {start_map: out01.odm, ruleset: "standard:df_brutal:density_light:bosses_some"}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow: {start_map: out02.odm, ruleset: "standard:df_brutal:density_light"}
+    game: guest
+  - coop_join: {expect: refused}
+  - console: {line: coop net, expect_contains: "Doomfall settings must match"}
+    game: guest
+  - new_game_flow: {start_map: out02.odm, ruleset: "standard:df_brutal:density_light:bosses_some"}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - spawn_actor: {monster_id: 181, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: last, current_hp: 40, max_hp: 40}}
+    game: guest
+  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 13}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_count: {name: Swift Mercenary Captain, boss: true, min: 1}}
+    game: guest

@@ -117,13 +117,15 @@ public:
     bool loadForGameplay(const Engine::AssetFileSystem &assetFileSystem);
     bool loadForHeadlessGameplay(const Engine::AssetFileSystem &assetFileSystem);
     bool loadMapById(const Engine::AssetFileSystem &assetFileSystem, int mapId);
-    bool loadMapByIdForGameplay(const Engine::AssetFileSystem &assetFileSystem, int mapId);
+    bool loadMapByIdForGameplay(
+        const Engine::AssetFileSystem &assetFileSystem, int mapId, uint8_t doomfallDensity = 0);
     bool loadMapByIdForHeadlessGameplay(const Engine::AssetFileSystem &assetFileSystem, int mapId);
     bool loadMapByFileName(const Engine::AssetFileSystem &assetFileSystem, const std::string &fileName);
     bool loadMapByFileNameForGameplay(
         const Engine::AssetFileSystem &assetFileSystem,
         const std::string &fileName,
-        const MapLoadProgressPump &progressPump = {});
+        const MapLoadProgressPump &progressPump = {},
+        uint8_t doomfallDensity = 0);
     bool loadMapByFileNameForHeadlessGameplay(
         const Engine::AssetFileSystem &assetFileSystem,
         const std::string &fileName
@@ -248,7 +250,8 @@ private:
         const Engine::AssetFileSystem &assetFileSystem,
         int mapId,
         MapLoadPurpose mapLoadPurpose,
-        const MapLoadProgressPump &progressPump = {});
+        const MapLoadProgressPump &progressPump = {},
+        uint8_t doomfallDensity = 0);
     void applyMergedContinentSettingsToSelectedMap(const Engine::AssetFileSystem &assetFileSystem);
     // An indoor map open to the sky with scene `sky: {weather}` (MM9's outdoor regions as BLVs): its weather profile
     // (weather.yml rules and this map's chances), as an outdoor map's; nothing for every other indoor map.

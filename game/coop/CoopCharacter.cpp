@@ -338,14 +338,14 @@ std::string coopRulesText(const RulesetSelection &ruleset)
 {
     if (ruleset.isStandard())
     {
-        return ruleset.id;
+        return ruleset.id + ruleset.options.doomfall.optionIds();
     }
 
     const RulesetOptions &options = ruleset.options;
     return ruleset.id + " " + std::string(rulesetDifficultyId(options.difficulty))
         + (options.challengeMode != RulesetChallengeMode::None
                 ? " " + std::string(rulesetChallengeModeId(options.challengeMode)) : std::string())
-        + (options.soloRun ? " solo" : "");
+        + (options.soloRun ? " solo" : "") + options.doomfall.optionIds();
 }
 
 std::optional<std::string> coopRulesRefusal(const std::string &host, const std::string &guest)
@@ -383,6 +383,12 @@ std::optional<std::string> coopRulesRefusal(const std::string &host, const std::
     const Rules guestRules = read(guest);
     const std::string both = Engine::tr("the host plays \"{host}\" and this game \"{guest}\"",
         {{"host", host}, {"guest", guest}});
+
+    if (hostRules.id == guestRules.id && hostRules.readable && guestRules.readable
+        && hostRules.options.doomfall != guestRules.options.doomfall)
+    {
+        return both + ": " + Engine::tr("Doomfall settings must match");
+    }
 
     if (hostRules.id != guestRules.id || hostRules.hasOptions != guestRules.hasOptions || !hostRules.readable
         || !guestRules.readable)

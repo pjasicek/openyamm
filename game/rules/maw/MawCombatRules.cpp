@@ -244,18 +244,6 @@ bool mawMonsterHit(const CharacterDamageHit &hit)
     return hit.monsterAttack && hit.attackerFacts.level > 0;
 }
 
-bool hasAffix(const ActorRulesetFacts &facts, MawBossAffix affix)
-{
-    return mawHasBossAffix(facts, affix);
-}
-
-// A Skilled boss turns 40 % of the party's weapon hits that landed into misses (PlayerHitOrMiss,
-// zzMaw-Monsters.lua:3136-3140); no draw for other monsters.
-bool skilledTargetDodges(const ActorRulesetFacts &target, std::mt19937 &rng)
-{
-    return hasAffix(target, MawBossAffix::Skilled) && std::uniform_real_distribution<double>(0.0, 1.0)(rng) < 0.4;
-}
-
 // Whether the struck monster is hostile to the party; one the world cannot name counts as hostile.
 bool targetHostile(const PartyHitOnMonster &hit)
 {
@@ -1133,17 +1121,7 @@ MawCombatRules::MawCombatRules(MawRules &rules)
             hit.amount = pierce ? hit.amount : int(std::ceil(resisted(hit.amount,
                 partyMissile ? hit.resistance : monsterResistanceFor(hit.resistances, hit.type), bonus)));
         });
-    m_damageToMonster.add(
-        "boss-affixes",
-        [](MonsterDamageHit &hit)
-        {
-            // Adamantite shrugs off 4 x level^1.15 of every hit, down to a quarter of it (level capped at 255).
-            if (hit.amount > 0 && hasAffix(hit.targetFacts, MawBossAffix::Adamantite))
-            {
-                const double level = std::min(hit.targetFacts.level, 255);
-                hit.amount = int(mawRound(std::max(hit.amount - 4 * std::pow(level, 1.15), hit.amount / 4.0)));
-            }
-        });
+    m_damageToMonster.add("boss-affixes", applyAdamantite);
 
     m_damageToMonster.add(
         "legendary-blows",
@@ -1451,13 +1429,13 @@ MawCombatRules::MawCombatRules(MawRules &rules)
                 // multiplier; the monster-only spells keep what they rolled.
                 damage = uint32_t(hit.spellId) < FirstPlayerStyleMonsterSpell
                     ? mawMonsterBaseDamage(m_rules, facts, hit.partyCount, hit.type)
-                        * mawMonsterSpellMultiplier(uint32_t(hit.spellId))
+                        * mawMonsterSpellMultiplier(uint32_t(hit.spellId)) * m_rules.options().doomfall.factors().spell
                     : hit.rolledAmount;
             }
 
             // A Berserker boss hits harder as its health runs out: x (2 - HP / max HP) at the blow (getMonsterDamage,
             // Estimates.lua:491-493).
-            if (hasAffix(facts, MawBossAffix::Berserker) && hit.attackerMaxHp > 0)
+            if (mawHasBossAffix(facts, MawBossAffix::Berserker) && hit.attackerMaxHp > 0)
             {
                 damage *= mawBerserkerDamageMultiplier(hit.attackerCurrentHp, hit.attackerMaxHp);
             }
@@ -1603,7 +1581,7 @@ MawCombatRules::MawCombatRules(MawRules &rules)
         [](CharacterDamageHit &hit)
         {
             // An Exploding boss's hit is halved; applyMonsterHitEffects spreads the other half over the party.
-            if (mawMonsterHit(hit) && hasAffix(hit.attackerFacts, MawBossAffix::Exploding))
+            if (mawMonsterHit(hit) && mawHasBossAffix(hit.attackerFacts, MawBossAffix::Exploding))
             {
                 hit.amount /= 2;
             }
@@ -3238,30 +3216,6 @@ int MawCombatRules::trapDamage(
     return std::max(0, int(mawMitigatedDamage(inputs)));
 }
 
-void MawCombatRules::summonBossFamilyMember(
-    IGameplayWorldRuntime &world, const GameplayRuntimeActorState &summonerState,
-    const GameplayWorldPoint &partyFeet, std::mt19937 &rng) const
-{
-    if (summonerState.monsterId <= 0)
-    {
-        return;
-    }
-
-    const MawMonsterFamily family = mawMonsterFamily(world.monsterTable(), summonerState.monsterId);
-    const int16_t monsterId =
-        int16_t(std::uniform_real_distribution<double>(0, 1)(rng) < 0.75 ? family.row(1) : family.row(2));
-    // Halfway to the party, at MAW's summon speed 350.
-    GameplayMonsterSpawnRequest request;
-    request.monsterId = monsterId;
-    request.x = (summonerState.preciseX + partyFeet.x) / 2;
-    request.y = (summonerState.preciseY + partyFeet.y) / 2;
-    request.z = (summonerState.preciseZ + partyFeet.z) / 2;
-    request.radius = 1.0f;
-    request.moveSpeed = 350;
-    request.seed = rng();
-    world.spawnMonsters(request);
-}
-
 float MawCombatRules::partyMissileHomingTurnRate() const
 {
     // MAW turns the missile onto its target every frame; a turn this fast does the same at any frame rate.
@@ -3912,31 +3866,6 @@ void MawCombatRules::characterConditionApplied(Party &party, size_t memberIndex,
     seconds = seconds <= 0 ? 25 : std::min(seconds + 5, 50.0f);
 }
 
-std::optional<size_t> MawCombatRules::monsterAttackTarget(const Party &party, const ActorRulesetFacts &attacker) const
-{
-    if (!hasAffix(attacker, MawBossAffix::Fixator))
-    {
-        return std::nullopt;
-    }
-
-    // A Fixator always goes for the conscious member with the lowest maximum HP.
-    std::optional<size_t> target;
-    int lowestMaxHp = 0;
-
-    for (size_t memberIndex = 0; memberIndex < party.members().size(); ++memberIndex)
-    {
-        const Character &member = party.members()[memberIndex];
-
-        if (conscious(member) && (!target || member.maxHealth < lowestMaxHp))
-        {
-            target = memberIndex;
-            lowestMaxHp = member.maxHealth;
-        }
-    }
-
-    return target;
-}
-
 bool MawCombatRules::piercesConditionSave(const Party &) const
 {
     static thread_local std::mt19937 rng(std::random_device{}());
@@ -4076,21 +4005,6 @@ void MawCombatRules::applyPartyHitEffects(Party &party, const PartyHitOnMonster 
             marks.spearDamage = stack;
             hit.pWorld->addActorHitMarks(*hit.targetActorIndex, marks);
         }
-    }
-
-    // A Regenerating boss counts the party's damage as a share of its health: it regenerates once hit, slower the
-    // more it took. MAW counts hits (Damage.lua:944-954, FCOR-2-6); here a blow of 1 % weakens it as one hit did there
-    // (DEVIATIONS 201). Any blow counts at least a hundredth of a percent, so the first one starts the regeneration.
-    if (hasAffix(*hit.pTarget, MawBossAffix::Regenerating) && hit.pWorld != nullptr && hit.targetActorIndex)
-    {
-        // Its health on the map (with the co-op players' share), as its regeneration reads it.
-        GameplayRuntimeActorState target = {};
-        const int maxHp =
-            hit.pWorld->actorRuntimeState(*hit.targetActorIndex, target) ? target.maxHp : hit.pTarget->maxHp;
-        const double share = double(hit.damage) / double(std::max(1, maxHp));
-        ActorHitMarks marks;
-        marks.regeneratingDamage = uint16_t(std::clamp(std::lround(share * 10000.0), 1L, 10000L));
-        hit.pWorld->addActorHitMarks(*hit.targetActorIndex, marks);
     }
 
     // A dragon's bite throws its target along the blow once Dragon Ability reaches Fangs: 800 × fang / level^0.75
@@ -4259,28 +4173,19 @@ void MawCombatRules::applyPartyHitEffects(Party &party, const PartyHitOnMonster 
     }
 
     const bool physical = hit.type == CombatDamageType::Physical;
-    const bool reflected = (physical && hasAffix(*hit.pTarget, MawBossAffix::Thorn))
-        || (!physical && hasAffix(*hit.pTarget, MawBossAffix::Reflecting));
-    const auto reflect = [&](int amount)
+    CombatRules::applyPartyHitEffects(party, hit);
+
+    // A dimension map reflects its share of the hit (MAW returns 100 - X %; DEVIATIONS.md).
+    if (const std::optional<double> share =
+            m_rules.mapAffix(physical ? MawMapAffix::ReflectPhysical : MawMapAffix::ReflectMagic))
     {
+        const int amount = int(mawRound(hit.damage * *share / 100));
         const int returned = reflectedDamage(party, hit.memberIndex, amount, hit.type);
 
         if (returned > 0)
         {
             party.applyDamageToMember(hit.memberIndex, returned, "");
         }
-    };
-
-    if (reflected)
-    {
-        reflect(hit.damage);
-    }
-
-    // A dimension map reflects its share of the hit (MAW returns 100 - X %; DEVIATIONS.md).
-    if (const std::optional<double> share =
-            m_rules.mapAffix(physical ? MawMapAffix::ReflectPhysical : MawMapAffix::ReflectMagic))
-    {
-        reflect(int(mawRound(hit.damage * *share / 100)));
     }
 
     if (!conscious(*party.member(hit.memberIndex)))
@@ -4899,121 +4804,6 @@ void MawCombatRules::rewardAssassinKill(Character &member) const
     runtime.comboPoints = std::min(5.0, runtime.comboPoints + 1);
 }
 
-void MawCombatRules::applyMonsterHitEffects(
-    Party &party,
-    IGameplayWorldRuntime *pWorld,
-    size_t memberIndex,
-    const ActorRulesetFacts &attacker,
-    uint32_t attackerActorId,
-    int appliedDamage,
-    CombatDamageType type) const
-{
-    static thread_local std::mt19937 rng(std::random_device{}());
-    const bool special = !immuneToMonsterSpecialAttacks(*party.combatant(memberIndex));
-    std::optional<size_t> attackerIndex;
-    GameplayRuntimeActorState attackerState = {};
-
-    for (size_t actorIndex = 0; pWorld != nullptr && actorIndex < pWorld->mapActorCount(); ++actorIndex)
-    {
-        if (pWorld->actorRuntimeState(actorIndex, attackerState) && attackerState.actorId == attackerActorId)
-        {
-            attackerIndex = actorIndex;
-            break;
-        }
-    }
-
-    // An Omnipotent boss's hit does all of these (Damage.lua:1787-1825).
-    // Every physical hit of a Summoner, and 40 % of the others, calls a weaker one of the family (75 % A, 25 % B).
-    if (hasAffix(attacker, MawBossAffix::Summoner) && attackerIndex
-        && (type == CombatDamageType::Physical || std::uniform_real_distribution<double>(0, 1)(rng) < 0.4))
-    {
-        // The party the boss fights, which with several players need not be the local one.
-        summonBossFamilyMember(*pWorld, attackerState,
-            attackerIndex ? pWorld->actorPartyFeet(*attackerIndex)
-                          : GameplayWorldPoint{pWorld->partyX(), pWorld->partyY(), pWorld->partyFootZ()},
-            rng);
-    }
-
-    // A Venomous, Plagueborn or Fixator boss's condition goes past Protection from Magic, as in MAW, which writes it
-    // directly; a member immune to it is spared (DEVIATIONS 10).
-    if (hasAffix(attacker, MawBossAffix::Venomous) && special)
-    {
-        party.applyMemberCondition(memberIndex, CharacterCondition::PoisonSevere);
-    }
-
-    if (hasAffix(attacker, MawBossAffix::Plagueborn) && special)
-    {
-        party.applyMemberCondition(memberIndex, CharacterCondition::DiseaseSevere);
-    }
-
-    if (hasAffix(attacker, MawBossAffix::Fixator) && special)
-    {
-        party.applyMemberCondition(memberIndex, CharacterCondition::Weak);
-    }
-
-    if (hasAffix(attacker, MawBossAffix::Exploding))
-    {
-        // The halved-off share, split over every member, the target included.
-        const int share = appliedDamage / int(std::max<size_t>(1, party.members().size()));
-
-        for (size_t member = 0; member < party.members().size() && share > 0; ++member)
-        {
-            party.applyDamageToMember(member, share, "", true);
-        }
-    }
-
-    // A Swapper trades places with the party; a Puller jumps the party at itself (evt.Jump: ZAngle 128 of a 2048-step
-    // turn, speed 1000).
-    // Both move the body of the party that was struck. In a co-op host's game that is the host's own body only:
-    // another player's is its own game's to move, and struck there the host's party is not moved in its place.
-    const bool ownBodyStruck = pWorld->party() == &party;
-
-    if (hasAffix(attacker, MawBossAffix::Swapper) && attackerIndex && ownBodyStruck)
-    {
-        pWorld->swapActorPlaces(*attackerIndex, std::nullopt);
-        pWorld->actorRuntimeState(*attackerIndex, attackerState);
-    }
-
-    if (hasAffix(attacker, MawBossAffix::Puller) && attackerIndex && ownBodyStruck)
-    {
-        constexpr float PullSpeed = 1000.0f;
-        constexpr float PullElevation = 128.0f / 2048.0f * 2.0f * 3.14159265f;
-        const float heading =
-            std::atan2(attackerState.preciseY - pWorld->partyY(), attackerState.preciseX - pWorld->partyX());
-        pWorld->launchParty(heading, PullSpeed * std::cos(PullElevation), PullSpeed * std::sin(PullElevation));
-    }
-}
-
-bool MawCombatRules::deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const
-{
-    GameplayRuntimeActorState boss = {};
-
-    if (!world.actorRuntimeState(actorIndex, boss) || !hasAffix(boss.rulesetFacts, MawBossAffix::Swapper))
-    {
-        return false;
-    }
-
-    // MAW swaps with every active monster on the map; ours are those in the party's engagement range.
-    bool swapped = false;
-
-    for (size_t otherIndex = 0; otherIndex < world.mapActorCount(); ++otherIndex)
-    {
-        GameplayRuntimeActorState other = {};
-
-        if (otherIndex == actorIndex || !world.actorRuntimeState(otherIndex, other) || other.isDead
-            || other.currentHp <= 0 || other.isInvisible || !other.hostileToParty || other.rulesetFacts.bossAffix != 0
-            || std::hypot(other.preciseX - world.partyX(), other.preciseY - world.partyY())
-                > world.partyEngagementRange())
-        {
-            continue;
-        }
-
-        swapped = world.swapActorPlaces(actorIndex, otherIndex) || swapped;
-    }
-
-    return swapped;
-}
-
 int MawCombatRules::deathThreshold(const Character &member) const
 {
     // Legendary 30: the higher of full HP and full SP, times the Mana Shield efficiency, sets the threshold (MAW's
@@ -5089,7 +4879,7 @@ bool MawCombatRules::characterEvades(const MonsterAttackOnCharacter &attack) con
     // A Skilled boss's attacks are never dodged: no Speed roll, no Dodging (MawRollDodge, zzMaw_MonsterHit.lua:16-18;
     // pstage_damageRecompute, DM:1673).
     const bool undodgeable =
-        attack.pAttackerFacts != nullptr && hasAffix(*attack.pAttackerFacts, MawBossAffix::Skilled);
+        attack.pAttackerFacts != nullptr && mawHasBossAffix(*attack.pAttackerFacts, MawBossAffix::Skilled);
     const double chanceToBeHit = undodgeable
         ? 1
         : mawChanceToBeHit(sheet.speed.actual, std::max(1, attack.monsterLevel), m_rules.model(attack.partyCount));

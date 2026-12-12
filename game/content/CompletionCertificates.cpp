@@ -10,6 +10,7 @@
 #include <cmath>
 #include <ctime>
 #include <exception>
+#include <initializer_list>
 #include <optional>
 #include <string_view>
 
@@ -281,6 +282,18 @@ CompletionCertificate buildCompletionCertificate(
     certificate.art = definition.art;
     certificate.grand = !definition.worldIds.empty();
     certificate.originalLayout = definition.layout;
+    const DoomfallOptions &doomfall = party.doomfall();
+    if (doomfall.active())
+    {
+        const std::initializer_list<Engine::TextArgument> settings = {
+            {"difficulty", Engine::tr(doomfallDifficultyName(doomfall.difficulty))},
+            {"density", Engine::tr(doomfallDensityName(doomfall.density))},
+            {"bosses", Engine::tr(doomfallBossesName(doomfall.bosses))}};
+        certificate.doomfallLine = doomfall.density != 0 && !doomfall.densityRewards
+            ? Engine::tr("Doomfall {difficulty} / {density} / {bosses} (full rewards)", settings)
+            : Engine::tr("Doomfall {difficulty} / {density} / {bosses}", settings);
+    }
+
     const bool original = definition.layout.declared;
     // A world's texts are English in its world.yml, translated under the world's context; the grand certificate's
     // come from the engine's certificates.yml.

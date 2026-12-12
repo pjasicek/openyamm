@@ -89,7 +89,8 @@ public:
         const Mm9MapTransitionTable *pMm9MapTransitionTable = nullptr,
         const Mm9TeacherScheduleTable *pMm9TeacherScheduleTable = nullptr,
         const MergedNpcProfessionTable *pNpcProfessionTable = nullptr,
-        std::optional<uint32_t> visitSeed = std::nullopt
+        std::optional<uint32_t> visitSeed = std::nullopt,
+        const ActorBehaviorCatalog *pBehaviorCatalog = nullptr
     );
     IndoorSceneRuntime(
         const std::string &mapFileName,

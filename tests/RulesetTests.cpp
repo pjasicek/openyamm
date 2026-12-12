@@ -8,11 +8,13 @@
 #include "game/debug/MawTestParties.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/ScriptedEventProgram.h"
+#include "game/gameplay/CorpseLootRuntime.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/maps/SaveGame.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/SkillData.h"
+#include "game/rules/GameRules.h"
 #include "game/rules/LootFilter.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/ItemTable.h"
@@ -462,6 +464,77 @@ TEST_CASE("ruleset difficulty locks and the load-screen badge")
     CHECK_EQ(
         OpenYAMM::Game::describeRulesetSelection(selection, ""),
         "maw · Easy difficulty · Horizontal progression · Road to Insanity");
+}
+
+TEST_CASE("Doomfall choices are independent of MAW and survive the save under either ruleset")
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData save = minimalSave();
+    RulesetSelection &selection = save.ruleset;
+    CHECK_FALSE(selection.options.doomfall.active());
+    REQUIRE(applyRulesetOptionIds("df_brutal:density_plenty:bosses_swarm:full_rewards", selection.options));
+    CHECK(selection.options.difficulty == RulesetDifficulty::Maw);
+    CHECK(describeRulesetSelection(selection, "") == "Doomfall Brutal / Plenty / Swarm");
+    for (const char *id : {StandardRulesetId, MawRulesetId})
+    {
+        selection.id = id;
+        std::string error;
+        const auto restored = roundTrip(save, error);
+        REQUIRE_MESSAGE(restored.has_value(), error);
+        CHECK(restored->ruleset == selection);
+    }
+
+    for (const DoomfallOptions invalid : {DoomfallOptions{7}, DoomfallOptions{2, 5}, DoomfallOptions{2, 0, 5}})
+    {
+        selection.options.doomfall = invalid;
+        CHECK_FALSE(rulesetOptionsValid(selection.options));
+    }
+}
+
+TEST_CASE("Doomfall scales both attacks once and combines kill XP bonuses with density")
+{
+    using namespace OpenYAMM::Game;
+    Party party;
+    party.seed(Party::createDefaultSeed());
+    MonsterTable::MonsterStatsEntry stats;
+    stats.hitPoints = 60;
+    stats.speed = 100;
+    stats.attack1Damage.diceRolls = 2;
+    stats.attack1Damage.diceSides = 5;
+    stats.attack2Damage.bonus = 10;
+    stats.spell1SkillLevel = 10;
+    party.setDoomfall({4, 3});
+    const GameplayMonsterBolsterResult monster =
+        party.rules().monsters.resolveMonster({.pParty = &party}, stats, nullptr);
+    CHECK(monster.maxHp == 120);
+    CHECK(monster.moveSpeed == 110);
+    CHECK(monster.attack1DamageDiceRolls == 2);
+    CHECK(monster.attack1DamageDiceSides == 8);
+    CHECK(monster.attack2DamageBonus == 15);
+    CHECK(monster.spell1SkillLevel == 12);
+    CHECK(monster.spell2SkillLevel == 0);
+    CHECK(monster.rewardMultiplier == 1);
+    MonsterKillReward kill{.baseExperience = 100, .baseHitPoints = 60};
+    CHECK(party.grantMonsterKillExperience(kill) == 48);
+    kill.facts.bossAffix = 1;
+    CHECK(party.grantMonsterKillExperience(kill) == 96);
+
+    CorpseLoot loot;
+    loot.loot.goldDiceRolls = 100;
+    loot.loot.goldDiceSides = 1;
+    const auto gold = [&]() { return rollMonsterCarriedLoot("", loot, nullptr, &party, "").items.at(0).goldAmount; };
+    CHECK(gold() == 40);
+    party.setDoomfall({4, 3, 0, false});
+    CHECK(gold() == 100);
+    CHECK(party.grantMonsterKillExperience(kill) == 240);
+    kill.facts = {};
+    constexpr std::array<uint32_t, 7> expectedXp = {100, 100, 100, 110, 120, 135, 150};
+    for (uint8_t difficulty = 0; difficulty < expectedXp.size(); ++difficulty)
+    {
+        party.setDoomfall({difficulty});
+        CHECK(party.grantMonsterKillExperience(kill) == expectedXp[difficulty]);
+        CHECK(gold() == 100);
+    }
 }
 
 TEST_CASE("ruleset option ids parse back to their values")
@@ -1667,6 +1740,7 @@ TEST_CASE("MAW saves before version 224 keep recruiting and start without a rift
     std::vector<uint8_t> bytes = readBytes(path);
     eraseBytes(bytes, findValue(bytes, save.mawState->highestDimensionLevel), sizeof(int32_t));
     eraseBytes(bytes, findValue(bytes, Ready) + sizeof(float) + sizeof(bool), sizeof(bool));
+    SaveIndoorResetCarryCuts::eraseDoomfall(save, bytes);
     const uint32_t version = 223;
     std::memcpy(bytes.data() + 8, &version, sizeof(version));
     writeBytes(path, bytes);

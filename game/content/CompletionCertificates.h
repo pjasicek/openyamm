@@ -49,6 +49,7 @@ struct CompletionCertificate
     std::vector<std::string> worldLines;
     std::string timeLine;
     std::string scoreLine;
+    std::string doomfallLine;
     std::string dateLine;
     // The rules the game was played by, beside the OpenYAMM wordmark (certificateRulesetLabel); empty for Standard.
     std::string rulesetLabel;

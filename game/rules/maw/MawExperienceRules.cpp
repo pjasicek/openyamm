@@ -127,7 +127,8 @@ uint32_t MawExperienceRules::grantKillExperience(Party &party, const MonsterKill
             return 0;
         }
 
-        const int64_t share = int64_t(std::floor(double(kill.facts.experience) / (alone ? 5 : consciousCount)));
+        const double reward = kill.facts.experience * m_rules.options().doomfall.killExperienceFactor();
+        const int64_t share = int64_t(std::floor(reward / (alone ? 5 : consciousCount)));
         uint32_t grantedExperience = 0;
 
         for (size_t memberIndex = 0; memberIndex < members.size(); ++memberIndex)
@@ -209,10 +210,11 @@ MawMemberKillExperience mawMemberKillExperience(
     const double memberLevel =
         std::max(1.0, std::min(mawLevelForExperience(member.experience), rules.state().totalLevel()));
     const double healthAffix = rules.mapAffix(MawMapAffix::MonsterHealth).value_or(0);
-    const double healthRatio =
-        monsterMaxHp / (1 + healthAffix / 100) / healthResistanceFactor / model.monsterHealth(memberLevel);
+    const DoomfallOptions &doomfall = rules.options().doomfall;
+    const double healthRatio = monsterMaxHp / doomfall.factors().health / (1 + healthAffix / 100)
+        / healthResistanceFactor / model.monsterHealth(memberLevel);
     MawMemberKillExperience share;
-    share.award = std::min(experience * healthRatio, (member.level + 1) * 1000.0);
+    share.award = std::min(experience * healthRatio, (member.level + 1) * 1000.0) * doomfall.killExperienceFactor();
     return share;
 }
 

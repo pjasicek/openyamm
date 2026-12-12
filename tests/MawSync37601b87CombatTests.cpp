@@ -315,6 +315,16 @@ TEST_CASE("MAW sync 37601b87 B7: monster HP carries its row's resistance factor,
     const double award = mawMemberKillExperience(rules, member, 1, 10, 500).award;
     REQUIRE(award > 0);
     CHECK(mawMemberKillExperience(rules, member, 1, 10, 1000, 2.0).award == doctest::Approx(award));
+
+    RulesetOptions options;
+    options.doomfall = {.difficulty = 4, .density = 3};
+    rules.setOptions(options);
+    CHECK(mawMemberKillExperience(rules, member, 1, 10, 2000, 2.0).award == doctest::Approx(award * 0.48));
+    options.doomfall.densityRewards = false;
+    rules.setOptions(options);
+    CHECK(mawMemberKillExperience(rules, member, 1, 10, 2000, 2.0).award == doctest::Approx(award * 1.2));
+    const double cappedXp = (member.level + 1) * 1000.0;
+    CHECK(mawMemberKillExperience(rules, member, 1, 1e9, 2000, 2.0).award == doctest::Approx(cappedXp * 1.2));
 }
 
 TEST_CASE("MAW sync 37601b87 B11, K3: the turn-based recovery floor and the recovery after a revive")

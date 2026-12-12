@@ -558,6 +558,7 @@ TEST_CASE("Save version 208 keeps an item's repair and identify failures; a 207 
         bytes.erase(bytes.begin() + std::ptrdiff_t(offset));
     }
 
+    SaveIndoorResetCarryCuts::eraseDoomfall(save, bytes);
     const uint32_t previousVersion = 207;
     std::memcpy(bytes.data() + 8, &previousVersion, sizeof(previousVersion));
     const std::optional<GameSaveData> old = loadBytes(bytes, "207_load");

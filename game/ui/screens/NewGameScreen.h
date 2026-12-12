@@ -193,7 +193,9 @@ public:
     CreationPartyMember creationPartyMember(const CreationState &state) const;
     std::vector<CreationPartyMember> creationPartyMembers() const;
     void drawRulesetSwitch();
+    void switchRuleset(const RulesetDefinition &next);
     void drawRulesPanel();
+    void drawDoomfall();
     // One rule setting: name and control on a line, description below; returns the y after it.
     float drawRulesSetting(const std::string &id, const std::string &name, const std::string &description,
                            bool select, const std::string &value, bool enabled, bool last, float y, bool &activated);
@@ -281,7 +283,13 @@ public:
     std::vector<RulesetDefinition> m_rulesets;
     // The options last chosen for each ruleset in this run, so switching rulesets back and forth keeps them.
     std::unordered_map<std::string, RulesetOptions> m_rulesetOptions;
-    bool m_rulesPanelOpen = false;
+    enum class RulesPage
+    {
+        Closed,
+        Ruleset,
+        Doomfall,
+    };
+    RulesPage m_rulesPage = RulesPage::Closed;
     RulesetOptions m_rulesDraft;
     // The difficulty and progression chosen before a challenge mode forced others, restored when it no longer does.
     std::optional<RulesetDifficulty> m_unforcedDifficulty;

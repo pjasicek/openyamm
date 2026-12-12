@@ -187,7 +187,7 @@ MainMenuScreen::MainMenuScreen(const Engine::AssetFileSystem &assets, const Game
         m_rulesetDraft = m_currentGame->selection.options;
     }
     // A section left open in another game may not exist in this one.
-    if (m_section == GameSection && !m_currentGame)
+    if (m_section == GameSection && (!m_currentGame || m_currentGame->selection.isStandard()))
     {
         m_section = "gameplay";
     }
@@ -227,10 +227,11 @@ void MainMenuScreen::loadCatalog()
         throw std::runtime_error("Missing menu settings catalog");
     }
     const YAML::Node catalog = YAML::Load(*text);
+    const bool hasRulesTab = m_currentGame && !m_currentGame->selection.isStandard();
     for (const YAML::Node &item : catalog["sections"])
     {
         if ((item["updater_only"].as<bool>(false) && m_pUpdater == nullptr)
-            || (item["game_only"].as<bool>(false) && !m_currentGame))
+            || (item["game_only"].as<bool>(false) && !hasRulesTab))
         {
             continue;
         }
@@ -245,7 +246,7 @@ void MainMenuScreen::loadCatalog()
         // Names, descriptions and choices show in the interface language; ids, values and groups stay English.
         setting.name = Engine::localize(item["name"].as<std::string>());
         setting.description = Engine::localize(item["desc"].as<std::string>());
-        if (m_currentGame && item["ruleset_desc"])
+        if (hasRulesTab && item["ruleset_desc"])
         {
             setting.description = Engine::localize(item["ruleset_desc"].as<std::string>());
         }
@@ -288,7 +289,7 @@ void MainMenuScreen::loadCatalog()
         }
         if (setting.section == GameSection)
         {
-            if (!m_currentGame)
+            if (!hasRulesTab)
             {
                 continue;
             }
@@ -339,7 +340,6 @@ void MainMenuScreen::loadCatalog()
         }
         // A setting only one ruleset uses is left out of the pause menu of another ruleset's game; the main menu lists
         // it (audit STD4-2-5: the rarity glow does nothing in Standard).
-        // A Standard game's pause menu has no m_currentGame.
         const std::string gameRuleset = item["game_ruleset"].as<std::string>("");
         if (!gameRuleset.empty() && m_paused
             && (m_currentGame ? m_currentGame->selection.id : std::string(StandardRulesetId)) != gameRuleset)
@@ -1394,6 +1394,22 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
             return;
         }
     }
+    if (m_section == "gameplay" && m_currentGame && m_currentGame->selection.options.doomfall.active()
+        && action("SettingsGameplayDoomfallButton"))
+    {
+        const DoomfallOptions &options = m_currentGame->selection.options.doomfall;
+        confirm(Engine::tr("Doomfall"),
+                Engine::tr("Monster difficulty · {difficulty}\nKill XP +{xp}% · Loot upgrade chance {loot}%\n"
+                           "Monster density · {density}\nBosses · {bosses}\n"
+                           "Scale XP and gold with density · {rewards}\nFixed for the whole adventure.",
+                           {{"difficulty", Engine::tr(doomfallDifficultyName(options.difficulty))},
+                            {"xp", options.factors().killXpBonusPercent},
+                            {"loot", options.factors().lootUpgradePercent},
+                            {"density", Engine::tr(doomfallDensityName(options.density))},
+                            {"bosses", Engine::tr(doomfallBossesName(options.bosses))},
+                            {"rewards", options.densityRewards ? Engine::tr("On") : Engine::tr("Off")}}),
+                {Engine::tr("OK")}, [](int) {}, true);
+    }
     if (action(prefix + "DefaultsButton"))
     {
         restoreDefaults();
@@ -1532,12 +1548,6 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         }
         else if (setting.type == "steps")
         {
-            // A slider snapping to its options; a value that is none of them (Custom) shows no thumb.
-            button(id, rect, "", "text_field", enabled);
-            if (enabled)
-            {
-                addGamepadTarget(rect, true);
-            }
             const int count = int(setting.options.size());
             int current = -1;
             std::string display = capitalized(value);
@@ -1549,35 +1559,7 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
                     display = setting.options[size_t(index)].second;
                 }
             }
-            const auto stepX = [&](int index)
-            { return rect.x + rect.width * float(index) / float(std::max(1, count - 1)); };
-            const float y = rect.y + rect.height / 2;
-            drawSolidRect({rect.x, y - 2, rect.width, 4}, 0xff273629u);
-            if (current >= 0)
-            {
-                drawSolidRect({rect.x, y - 2, stepX(current) - rect.x, 4}, 0xff6a93acu);
-            }
-            for (int index = 0; index < count; ++index)
-            {
-                drawSolidRect({stepX(index) - 1, y - 5, 2, 10}, index <= current ? 0xff6a93acu : 0xff3d5163u);
-            }
-            if (current >= 0)
-            {
-                drawSolidRect({stepX(current) - 4, y - 7, 8, 14}, 0xff7bbad8u);
-            }
-            int chosen = -1;
-            if (const std::optional<float> position = sliderDragPosition(id, rect, enabled))
-            {
-                chosen = int(std::round(*position * float(count - 1)));
-            }
-            if (enabled && focused(id))
-            {
-                const int delta = int(keyPressed(SDL_SCANCODE_RIGHT)) - int(keyPressed(SDL_SCANCODE_LEFT));
-                if (delta != 0)
-                {
-                    chosen = current < 0 ? count / 2 : std::clamp(current + delta, 0, count - 1);
-                }
-            }
+            const int chosen = stepSlider(id, rect, current, count, enabled);
             if (chosen >= 0 && chosen != current)
             {
                 editSetting(setting, setting.options[size_t(chosen)].first);
@@ -1639,41 +1621,6 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         }
     }
     setDesignClip(std::nullopt);
-}
-
-std::optional<float> MainMenuScreen::sliderDragPosition(const std::string &id, const Rect &rect, bool enabled)
-{
-    if (!leftMouseDown())
-    {
-        if (m_draggedSlider == id)
-        {
-            m_draggedSlider.clear();
-        }
-
-        return std::nullopt;
-    }
-
-    if (leftMouseJustPressed())
-    {
-        if (enabled && !modalOpen() && pointerInside(rect))
-        {
-            m_draggedSlider = id;
-            cancelContentDrag();
-        }
-        else if (m_draggedSlider == id)
-        {
-            m_draggedSlider.clear();
-        }
-    }
-
-    if (m_draggedSlider != id || !enabled || modalOpen())
-    {
-        return std::nullopt;
-    }
-
-    // The ends saturate half a thumb inside the track, and the pointer may leave the track while dragging.
-    const float inset = std::min(4.0f, rect.width / 4);
-    return std::clamp((mouseX() - rect.x - inset) / std::max(1.0f, rect.width - 2 * inset), 0.0f, 1.0f);
 }
 
 void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewport)

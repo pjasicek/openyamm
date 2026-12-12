@@ -115,7 +115,7 @@ public:
     virtual std::optional<AuraCastResult> castAura(Party &party, size_t casterIndex, uint32_t spellId) const;
     // The further monsters a single-target monster spell takes near its target (MAW's Shrinking Ray). Standard: none.
     virtual SpellSplash spellSplash(uint32_t spellId, SkillMastery mastery) const;
-    // Whether no crowd control holds the monster, so a splash passes it over (MAW's Unstoppable bosses). Standard: no.
+    // Crowd control skips Unstoppable bosses under either ruleset, including in a splash.
     virtual bool ignoresCrowdControl(const ActorRulesetFacts &target) const;
     // A buff from a scroll, a map event, a temple or a hireling. True when the rules dealt with it and the engine's
     // buff is not applied (MAW: a fixed aura, or nothing for a hireling's). Standard: false.

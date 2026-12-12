@@ -2064,7 +2064,8 @@ void GameplayCombatController::handlePendingCombatEvents(
 
             // Only rules with hit effects need the hit, and its actor found by a scan of the map's actors (STD3-4).
             // A hireling's missile has none of the members' hit effects (rulesets' skills and items).
-            if (event.hit && event.damage > 0 && targetActor && context.party.rules().combat.usesPartyHitEffects()
+            if (event.hit && event.damage > 0 && targetActor
+                && (targetActor->rulesetFacts.bossAffix != 0 || context.party.rules().combat.usesPartyHitEffects())
                 && !context.party.isHirelingCombatant(event.sourcePartyMemberIndex))
             {
                 PartyHitOnMonster hit;

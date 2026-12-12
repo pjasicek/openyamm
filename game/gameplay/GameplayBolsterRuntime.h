@@ -27,6 +27,8 @@ struct GameplayBolsterRuntimeContext
     size_t playerCount = 1;
     // What the ruleset resolved for this actor before: a reload or re-resolve keeps its rolls (bosses).
     const ActorRulesetFacts *pExistingFacts = nullptr;
+    // A map's initial placement and each refill get a fresh draw for Doomfall bosses.
+    uint32_t visitSeed = 0;
 };
 
 struct GameplayMonsterBolsterResult

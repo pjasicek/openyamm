@@ -33,6 +33,8 @@ struct MapMonsterPlacement
     int32_t uniqueNameId = 0;
     // The actor runs a Lua behaviour (MM9's Dragon King, Njam): never a boss either.
     bool scripted = false;
+    // Keep Doomfall off corpses, props and actors that guard a specific item.
+    bool protectedActor = false;
 };
 
 // A slain monster whose carried loot the rules size.
@@ -191,12 +193,12 @@ public:
         const MonsterTable::MonsterStatsEntry &stats,
         const MonsterEntry *pMonsterEntry) const;
     // Map-wide choices when a map's monsters are first placed (MAW: bosses), after each was resolved. True when facts
-    // changed, so the world resolves those actors again. Standard changes nothing.
+    // changed, so the world resolves those actors again. Standard places bosses only with Doomfall on.
     virtual bool placeMapMonsters(
         const GameplayBolsterRuntimeContext &context,
         std::vector<MapMonsterPlacement> &monsters) const;
     // Turns a resolved monster into a boss with the rolls `seed` draws (MAW: an affix and stronger numbers), with the
-    // given affix instead of a rolled one when it is not 0; the world resolves it again. Standard has no bosses: false.
+    // given affix instead of a rolled one when it is not 0; the world resolves it again.
     virtual bool makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t affix) const;
     // The encounter counts and tier mix a map spawns with (MAW: more and stronger monsters on harder difficulties).
     virtual void adjustMapEncounters(MapStatsEntry &map) const;
@@ -302,8 +304,7 @@ public:
     // monster that counts for its clear, slain or alive (a town hall), so it stands cleared.
     virtual int saveFoodCost(
         const std::string &mapFileName, bool indoor, bool enemiesNear, bool nothingToClear) const;
-    // What the rules do to the map's monsters and the party each frame of play (MAW: boss auras and regeneration).
-    // Standard: nothing.
+    // Both rulesets update hatching, auras and regeneration here when bosses are enabled.
     virtual void updateMonsters(IGameplayWorldRuntime &world, float deltaSeconds) const;
     // The map's clearing progress the HUD's progress bar shows (MAW: the slain share against its threshold, the
     // revival mark, dimension runs and the Endless Arena). Standard: none, so no bar.
@@ -344,12 +345,11 @@ public:
     // materials, reagents and dimension maps), and whether it goes straight to the party (MAW: the water monsters,
     // whose drops would sink). Standard: nothing, without a draw.
     virtual LootWithoutCorpse lootWithoutCorpse(const CorpseLootContext &context) const;
-    // Icons beside the actor's floating health bar (MAW: a boss's skull, then its affix's badge); the first goes left
-    // of the bar, the rest right. Standard: none.
+    // The skull goes left of the health bar and the affix badge, when available, goes right.
     virtual std::vector<std::string> actorBadges(const ActorRulesetFacts &facts) const;
-    // How much larger the actor is drawn (sprite and model; its collision stays). Standard: 1.
+    // Bosses are drawn larger while keeping their collision size.
     virtual float actorDrawScale(const ActorRulesetFacts &facts, bool indoor) const;
-    // The name an actor shows (MAW: a boss's affix before the monster's name).
+    // A boss's affix goes before the monster's name.
     virtual std::string actorDisplayName(const ActorRulesetFacts &facts, const std::string &name) const;
     // A monster resistance as the inspect panel shows it. Standard: 200 and above is an immunity.
     virtual std::string monsterResistanceText(int resistance, const ActorRulesetFacts &facts) const;

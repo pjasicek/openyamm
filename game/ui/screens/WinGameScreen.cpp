@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <string>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
@@ -28,8 +29,6 @@ constexpr float GrandTextBottom = 750.0f;
 // An original game's certificate background.
 constexpr float OriginalArtWidth = 640.0f;
 constexpr float OriginalArtHeight = 480.0f;
-// Smallest share of the designed sizes a crowded certificate shrinks to.
-constexpr float MinimumFit = 0.7f;
 constexpr float CloseDelaySeconds = 0.6f;
 constexpr const char *SealTexture = "hud_x2/menus/omenu_seal.png";
 constexpr const char *HeadingFont = "fondamento";
@@ -185,6 +184,7 @@ std::vector<WinGameScreen::TextLine> WinGameScreen::layoutLines(float zoneWidth)
         add(results, pBodyFont, resultSize, inkColor, 24.0f);
     }
 
+    add(m_certificate.doomfallLine, pBodyFont, original ? 50.0f : 24.0f, mutedColor, 8.0f);
     add(m_certificate.dateLine.empty() ? "" : Engine::tr("Completed on {date}", {{"date", m_certificate.dateLine}}),
         pBodyFont, original ? 46.0f : 22.0f, mutedColor, 6.0f);
     return lines;
@@ -220,14 +220,30 @@ void WinGameScreen::drawScreen(float deltaSeconds)
         drawSolidRect(artRect, ParchmentColor);
     }
 
+    const float zoneLeft = original ? originalLayout.text[0] : DesignTextLeft;
+    const float zoneRight = original ? originalLayout.text[2] : DesignTextRight;
+    const float zoneWidth = zoneRight - zoneLeft;
+    const auto fitText = [this](const std::string &font, const std::string &text, float height, float maxWidth)
+    {
+        const float base = float(std::max(1, fontHeight(font)));
+        float width = measureTextWidth(font, text, height / base);
+        // Outline fonts round to a whole pixel size. Measure the actual face again after shrinking.
+        while (width > maxWidth && height > 1)
+        {
+            height = std::max(1.0f, std::floor(std::min(height - 0.5f, height * maxWidth / width)));
+            width = measureTextWidth(font, text, height / base);
+        }
+        return std::pair{height / base, width};
+    };
+
     if (original)
     {
         // The OpenYAMM mark: the seal and the wordmark beside it, centred on layout.mark.
         const float markHeight = originalLayout.mark[2] * scale;
-        const float wordmarkScale = markHeight * 0.62f / float(std::max(1, fontHeight(HeadingFont)));
         const std::string markText = wordmark();
-        const float wordmarkWidth = measureTextWidth(HeadingFont, markText, wordmarkScale);
         const float gap = markHeight * 0.18f;
+        const auto [wordmarkScale, wordmarkWidth] =
+            fitText(HeadingFont, markText, markHeight * 0.62f, zoneWidth * scale - markHeight - gap);
         const float left = artX + originalLayout.mark[0] * scale - (markHeight + gap + wordmarkWidth) * 0.5f;
         const float top = artY + originalLayout.mark[1] * scale - markHeight * 0.5f;
         drawTexture(SealTexture, {left, top, markHeight, markHeight});
@@ -245,12 +261,9 @@ void WinGameScreen::drawScreen(float deltaSeconds)
 
     // The header stays at the top of the zone and the rest is centred below it; the lines shrink together when a
     // large party or a long text would overrun the zone.
-    const float zoneLeft = original ? originalLayout.text[0] : DesignTextLeft;
     const float zoneTop = original ? originalLayout.text[1] : DesignTextTop;
-    const float zoneRight = original ? originalLayout.text[2] : DesignTextRight;
     const float designBottom = m_certificate.grand ? GrandTextBottom : DesignTextBottom;
     const float zoneBottom = original ? originalLayout.text[3] : designBottom;
-    const float zoneWidth = zoneRight - zoneLeft;
     const float zoneHeight = zoneBottom - zoneTop;
     const std::vector<TextLine> lines = layoutLines(zoneWidth);
     float headerHeight = 0.0f;
@@ -261,7 +274,7 @@ void WinGameScreen::drawScreen(float deltaSeconds)
         (line.header ? headerHeight : bodyHeight) += line.gapAbove + line.size;
     }
 
-    const float fit = std::clamp(zoneHeight / std::max(1.0f, headerHeight + bodyHeight), MinimumFit, 1.0f);
+    const float fit = std::min(zoneHeight / std::max(1.0f, headerHeight + bodyHeight), 1.0f);
     const float bodyOffset = std::max(0.0f, (zoneHeight - (headerHeight + bodyHeight) * fit) * 0.5f);
     float y = zoneTop;
     bool inHeader = true;
@@ -276,8 +289,7 @@ void WinGameScreen::drawScreen(float deltaSeconds)
 
         y += line.gapAbove * fit;
         const float size = line.size * fit;
-        const float textScale = size * scale / float(std::max(1, fontHeight(line.fontName)));
-        const float width = measureTextWidth(line.fontName, line.text, textScale);
+        const auto [textScale, width] = fitText(line.fontName, line.text, size * scale, zoneWidth * scale);
         const float x = std::round(artX + (zoneLeft + zoneWidth * 0.5f) * scale - width * 0.5f);
         drawText(line.fontName, line.text, x, std::round(artY + y * scale), line.colorAbgr, textScale, false);
         y += size;

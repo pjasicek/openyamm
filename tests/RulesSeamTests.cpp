@@ -109,9 +109,9 @@ TEST_CASE("the party carries the Standard rules until a ruleset installs its own
     CHECK_EQ(party.rules().experience.experienceForNextLevel(7), 28000u);
     CHECK_EQ(
         standardGameRules().combat.damageToCharacterStages().stageNames(),
-        std::vector<std::string>{"missile-shield", "physical-taken", "resistance-and-armor"});
+        std::vector<std::string>{"boss-affixes", "missile-shield", "physical-taken", "resistance-and-armor"});
     CHECK_EQ(standardGameRules().combat.damageToMonsterStages().stageNames(),
-        std::vector<std::string>{"resistance", "arcane-mark"});
+        std::vector<std::string>{"resistance", "arcane-mark", "boss-affixes"});
 
     // A resisted hit on a monster through the Standard stages: immune at 200, untouched when irresistible.
     std::mt19937 rng(7);

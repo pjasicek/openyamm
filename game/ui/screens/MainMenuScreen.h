@@ -95,9 +95,6 @@ class MainMenuScreen : public MenuDesignScreen
     // Draws text in a template of the credits scroll box, its top `top` design units into the content; returns the
     // text's height in design units.
     float drawCreditsText(const std::string &id, const std::string &text, float top);
-    // A slider's position (0-1) while the left button drags it: grabbed by a press inside its track and held until
-    // release, so the pointer may leave the track and both ends are reachable.
-    std::optional<float> sliderDragPosition(const std::string &id, const Rect &rect, bool enabled);
     void drawKeyboard(const std::string &prefix, const Rect &viewport);
     void drawGamepadLayout(const Rect &viewport, GamepadStyle style);
     // The pad family whose button names the menu shows: the Button names setting being edited, else the pad's.
@@ -179,8 +176,6 @@ class MainMenuScreen : public MenuDesignScreen
     int m_lootFilterRule = -1;
     float m_displaySeconds = 0;
     float m_scroll = 0;
-    // The settings slider the left button grabbed; it follows the pointer until release (sliderDragPosition).
-    std::string m_draggedSlider;
     GameUpdater *m_pUpdater = nullptr;
     bool m_updatesStarted = false;
     bool m_followingUpdate = false;

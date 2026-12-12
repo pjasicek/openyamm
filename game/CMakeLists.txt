@@ -237,6 +237,8 @@ add_library(openyamm_game STATIC
     tables/WebOfWorldsTable.cpp
     tables/MapEntranceTable.cpp
     tables/PotionEffectTable.cpp
+    rules/BossAffixes.cpp
+    rules/BossRuntime.cpp
     rules/CombatRules.cpp
     rules/SummoningSpellRules.cpp
     rules/ArcaneSpellRules.cpp

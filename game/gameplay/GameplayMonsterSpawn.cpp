@@ -1,10 +1,80 @@
 #include "game/gameplay/GameplayMonsterSpawn.h"
 
+#include "game/events/EvtEnums.h"
+#include "game/maps/MapDeltaData.h"
+#include "game/party/Party.h"
+#include "game/rules/DoomfallEligibility.h"
+#include "game/rules/GameRules.h"
+
+#include <algorithm>
 #include <cmath>
 #include <numbers>
 
 namespace OpenYAMM::Game
 {
+DoomfallPack doomfallPack(const DoomfallOptions &options, const MonsterTable::MonsterStatsEntry &stats,
+    const MapDeltaActor *pPlacement, size_t index, size_t population, float x, float y, float radius)
+{
+    constexpr size_t PopulationLimit = 1500;
+    constexpr uint32_t ProtectedBits = uint32_t(EvtActorAttribute::QuestTarget) | uint32_t(EvtActorAttribute::Invisible)
+        | uint32_t(EvtActorAttribute::HasItem);
+    if (!doomfallTieredMonster(stats) || population >= PopulationLimit
+        || stats.aiType == MonsterTable::MonsterAiType::Wimp
+        || stats.movementType == MonsterTable::MonsterMovementType::Stationary
+        || (pPlacement && (pPlacement->npcId || pPlacement->uniqueNameIndex || pPlacement->carriedItemId
+            || pPlacement->ally || pPlacement->mm9Ai || pPlacement->mm9SourceObjectIndex || pPlacement->mm9RudeId
+            || pPlacement->mm9Guard || pPlacement->mm9Civilian || !pPlacement->mm9CanReceiveDamage
+            || pPlacement->posed || pPlacement->immobile || pPlacement->dormant || !pPlacement->respawnsOnRefill
+            || !pPlacement->patrolPoints.empty() || (pPlacement->attributes & ProtectedBits) != 0)))
+    {
+        return {};
+    }
+
+    // Distribute fractional additions across the original actors, including one-member encounters.
+    const double extra = (pPlacement ? options.reserveFactor() : options.encounterFactor()) - 1.0;
+    DoomfallPack pack = {};
+    pack.wanted = std::min(PopulationLimit - population, size_t((index + 1) * extra) - size_t(index * extra));
+    if (!pack.wanted)
+    {
+        return pack;
+    }
+
+    // The world's body probe rejects blocked spots. Spread larger groups over wider rings.
+    const float step = std::max(144.0f, radius * 2.0f + 32.0f);
+    for (size_t i = 0; i < pack.candidates.size(); ++i)
+    {
+        const float angle = float((i * 3 + index) % 8) * (std::numbers::pi_v<float> / 4.0f);
+        const float distance = step * float(1 + i / 8);
+        pack.candidates[i] = {std::round(x + distance * std::cos(angle)), std::round(y + distance * std::sin(angle))};
+    }
+    return pack;
+}
+
+bool applySpawnRules(const GameplayMonsterSpawnRequest &request, const Party *pParty,
+    const MonsterTable::MonsterStatsEntry *pStats, ActorRulesetFacts &facts, uint64_t seed)
+{
+    if (facts.empty())
+    {
+        if (!request.boss || pParty == nullptr || pParty->doomfall().bosses == 0 || pStats == nullptr)
+        {
+            return false;
+        }
+
+        facts.level = std::max(1, pStats->level);
+    }
+
+    facts.level += request.levelBonus;
+    facts.familyLevel += request.levelBonus;
+    facts.bossHealthMultiplier *= request.healthMultiplier;
+
+    if (request.boss)
+    {
+        gameRulesFor(pParty).monsters.makeBoss(facts, seed, request.bossAffix);
+    }
+
+    return true;
+}
+
 int16_t gameplaySpawnMonsterId(
     const GameplayMonsterSpawnRequest &request, std::mt19937_64 &rng, const MonsterTable *pMonsterTable)
 {

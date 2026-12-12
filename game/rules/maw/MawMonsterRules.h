@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/rules/BossAffixes.h"
 #include "game/rules/MonsterRules.h"
 
 #include <string>
@@ -49,12 +50,6 @@ public:
     bool makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t affix) const override;
     std::string petRulesetRow() const override;
     std::optional<SummonedPetAnchor> petAnchor(int level, int partyCount) const override;
-    std::string actorDisplayName(const ActorRulesetFacts &facts, const std::string &name) const override;
-    // A boss shows the boss skull and its affix's badge (maw_boss_<affix>).
-    std::vector<std::string> actorBadges(const ActorRulesetFacts &facts) const override;
-    // Bosses are drawn x1.4 indoors and x2 outdoors, an Omnipotent one half as much again
-    // (zzMaw-Monsters.lua:3641-3653).
-    float actorDrawScale(const ActorRulesetFacts &facts, bool indoor) const override;
     // A completed dungeon can be reset at its entrance: +20 monster levels each time, no second completion reward
     // (zzMaw-Maps.lua:183-237); never in Road to Insanity and Beyond Madness.
     // Respawn on exit (zzMaw-Monsters.lua:2206-2263, 2785-2794): from Nightmare an indoor map left before 65 % of its
@@ -171,26 +166,6 @@ private:
     void capInsanityFood(IGameplayWorldRuntime &world) const;
     // Runtime only: a seed per map refilled this session, so its bosses are rolled again.
     mutable std::unordered_map<std::string, uint64_t> m_refillSeeds;
-    // Runtime only: what MAW keeps in its map variables between ticks. A reload starts it afresh.
-    struct BossTrack
-    {
-        double healCarry = 0;
-    };
-
-    // A Broodlord, Broodling or Omnipotent boss seen alive, where it last stood.
-    struct HatchingBoss
-    {
-        int16_t monsterId = 0;
-        uint8_t affix = 0;
-        float x = 0;
-        float y = 0;
-        float z = 0;
-    };
-
-    // What a special boss leaves when it dies (zzMaw-Monsters.lua:4098-4122): three Broodlings of the next tier
-    // down (a Broodlord's of its own), and from an Omnipotent boss one boss per affix besides.
-    void hatchBoss(IGameplayWorldRuntime &world, uint32_t actorId, const HatchingBoss &boss) const;
-
     MawRules &m_rules;
     // The map the boss tracks belong to.
     mutable std::string m_trackedMap;
@@ -198,20 +173,13 @@ private:
     mutable int32_t m_loadDay = 0;
     // The map just loaded whose used barrels and cauldrons the first update empties again.
     mutable std::string m_usedDecorationsMap;
-    mutable std::unordered_map<uint32_t, HatchingBoss> m_hatchingBosses;
-    mutable std::string m_hatchingMap;
     // The monsters seen alive on a summon-on-death dimension map, by actor id (their monster id).
     mutable std::unordered_map<uint32_t, int16_t> m_livingMonsters;
     // Runtime: the map Road to Insanity's food cap last ran on.
     mutable std::string m_foodCapMap;
-    mutable std::unordered_map<uint32_t, BossTrack> m_bossTracks;
-    mutable float m_regenerationSeconds = 0;
-    mutable float m_auraSeconds = 0;
     mutable float m_weakenSeconds = 0;
     mutable float m_mapRegenerationSeconds = 0;
     mutable float m_completionSeconds = 0;
-    // The Leecher drain each member owes below one point, hit points then spell points (amountHP/amountSP).
-    mutable std::vector<std::pair<double, double>> m_leechCarry;
     // The map whose arrival was last announced (flight maps from Hard up).
     mutable std::string m_announcedMap;
     // The game minute each monster (mapActorKey) last reacted to a missile or a spell (MonsterHitstun.lua); cleared on
@@ -275,49 +243,4 @@ struct MawMapProgressFacts
 // first completion pays. None for a map without counted monsters, or the Arena between bouts.
 std::optional<RulesetMapProgress> mawMapProgress(const MapKillProgress &progress, const MawMapProgressFacts &facts);
 
-// MAW's boss affixes in its SkillList order (zzMaw-Monsters.lua); stored on the actor as ActorRulesetFacts::bossAffix.
-enum class MawBossAffix : uint8_t
-{
-    None = 0,
-    Summoner,
-    Venomous,
-    Plagueborn,
-    Fixator,
-    Exploding,
-    Thorn,
-    Reflecting,
-    Adamantite,
-    Swapper,
-    Regenerating,
-    Puller,
-    Leecher,
-    Swift,
-    Shadow,
-    // MAW's special bosses (bosses.yml `special`): a Broodlord and its Broodlings, which hatch from each other as they
-    // die, have no affix of their own; an Omnipotent boss has all fourteen above.
-    Broodlord,
-    Broodling,
-    Omnipotent,
-    // The affixes added later (MAW 8fbb48d1), rolled like the first fourteen but not part of an Omnipotent boss
-    // (OmnipotentExcluded): immune to crowd control; up to twice the damage as its health runs out; named Cryptic
-    // but fighting with a hidden other affix (ActorRulesetFacts::crypticAffix); 40 % of the party's weapon hits
-    // miss it and its own hits cannot be dodged, and it drops four Horseshoes.
-    Unstoppable,
-    Berserker,
-    Cryptic,
-    Skilled,
-};
-
-std::string mawBossAffixName(MawBossAffix affix);
-// The affix a boss fights with: a Cryptic boss's hidden one, otherwise its own (MAW's getBossSkill).
-MawBossAffix mawBossEffectAffix(const ActorRulesetFacts &facts);
-// Whether a monster's boss affix includes this one: the affix it fights with, and for an Omnipotent boss each of the
-// first fourteen.
-bool mawHasBossAffix(const ActorRulesetFacts &facts, MawBossAffix affix);
-// Whether no crowd control holds the monster (an Unstoppable boss): spells, weapon stuns, Retaliation and the class
-// abilities that stun, slow or hold.
-bool mawIgnoresCrowdControl(const ActorRulesetFacts &facts);
-// A Berserker boss's damage multiplier at its health: 2 - HP / max HP, from 1 at full health to 2 near death
-// (getMonsterDamage, Estimates.lua:491-493).
-double mawBerserkerDamageMultiplier(int currentHp, int maxHp);
 }

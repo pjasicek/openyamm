@@ -74,6 +74,10 @@ void addInitialStateLayout(LayoutHasher &hasher, const std::optional<MapDeltaDat
     {
         hasher.add(uint64_t(initialState->packReserve.size()));
     }
+    if (initialState->doomfallDensity != 0)
+    {
+        hasher.add(uint64_t(0x44464c00u | initialState->doomfallDensity));
+    }
     hasher.add(uint64_t(initialState->spriteObjects.size()));
     hasher.add(uint64_t(initialState->chests.size()));
 

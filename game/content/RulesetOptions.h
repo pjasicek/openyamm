@@ -158,6 +158,38 @@ struct RulesetPreferences
     bool operator==(const RulesetPreferences &) const = default;
 };
 
+struct DoomfallDifficultyFactors
+{
+    double health;
+    double damage;
+    double speed;
+    double spell;
+    int killXpBonusPercent = 0;
+    int lootUpgradePercent = 0;
+};
+
+// Indices are saved. The default leaves the selected ruleset's encounters and bosses alone.
+struct DoomfallOptions
+{
+    uint8_t difficulty = 2;
+    uint8_t density = 0;
+    uint8_t bosses = 0;
+    bool densityRewards = true;
+
+    bool active() const { return difficulty != 2 || density != 0 || bosses != 0; }
+    DoomfallDifficultyFactors factors() const;
+    double encounterFactor() const;
+    double reserveFactor() const;
+    double rewardFactor() const;
+    double killExperienceFactor() const;
+    std::string optionIds() const;
+    bool operator==(const DoomfallOptions &) const = default;
+};
+
+std::string_view doomfallDifficultyName(uint8_t difficulty);
+std::string_view doomfallDensityName(uint8_t density);
+std::string_view doomfallBossesName(uint8_t bosses);
+
 struct RulesetOptions
 {
     RulesetDifficulty difficulty = RulesetDifficulty::Maw;
@@ -167,17 +199,17 @@ struct RulesetOptions
     bool randomizer = false;
     // The augmented solo run (devdocs/solo_action/README.md): a party of one played in first person with the solo HUD
     // and, under MAW, the talents. Chosen at new game, fixed for the adventure. It changes no rule of the ruleset:
-    // presentation and the solo-only additions read it. Standard games keep it too (the options' other fields are
-    // ignored there).
+    // presentation and the solo-only additions read it.
     bool soloRun = false;
     RulesetPreferences preferences;
+    DoomfallOptions doomfall;
 
     // Nightmare and the Doom modes cannot be left once chosen; Austerity keeps a changeable difficulty.
     bool difficultyLocked() const;
     bool operator==(const RulesetOptions &) const = default;
 };
 
-// The ruleset of one game. Standard games ignore the options.
+// The ruleset of one game. Standard games also use soloRun and doomfall.
 // The key of a ruleset's package among a save's required content packages: "rulesets/<id>".
 inline const std::string RulesetContentPackagePrefix = "rulesets/";
 
@@ -226,6 +258,6 @@ bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options);
 bool rulesetOptionsValid(const RulesetOptions &options);
 
 // The Load-screen badge, such as "MAW · Hell difficulty · Horizontal progression" or
-// "MAW · Nightmare difficulty · Free progression · Doom"; for Standard only "Solo run", empty without it.
+// "MAW · Nightmare difficulty · Free progression · Doom". Both rulesets show solo and Doomfall when active.
 std::string describeRulesetSelection(const RulesetSelection &selection, const std::string &rulesetName);
 }

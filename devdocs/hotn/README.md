@@ -1,6 +1,6 @@
 # Doomfall, Rise of Baa and the class pack (Heroes of the Nexus mods)
 
-Status (2026-12-08): design only, nothing built. This project plans how OpenYAMM gets the ideas of three MMMerge mods
+Doomfall is implemented as of 2026-12-12. This project brings OpenYAMM the ideas of three MMMerge mods
 by "Heroes of the Nexus". We rebuild them natively with our own code, and every monster is 3D. The unpacked mods, the
 diff tools and the raw inventories are local only, in `reference/hotn_mods/` (git-ignored; its README lists what every
 file is).
@@ -43,17 +43,13 @@ Corrections to first impressions, from reading the files:
 
 ## Our approach
 
-1. **New-game layers, recorded in the save.** One mechanism carries all three: choices made on the Rules panel at
-   party creation, stored in `RulesetSelection` beside the ruleset and its options, shown on the Load screen badge,
-   compared at co-op admission, and valid under Standard and MAW alike. The solo run (`RulesetOptions::soloRun`) and
-   co-op already work this way. Named mods are not the right home: they are global, data-only and not recorded in
-   saves (`devdocs/NAMED_MODS.md`, "Saves").
-   - **Mutators** (Doomfall): numbers applied in shared, non-virtual wrappers such as `MonsterRules::resolveMonster`.
+1. **New-game settings.** Doomfall has its own button on the continent screen. Its settings live in
+   `RulesetSelection`, appear on the Load screen and must match for co-op. The same choices apply to Standard and MAW.
    - **Content layers** (Rise of Baa, the class pack): packages under `assets_dev/engine/layers/<id>/` with a
      `layer.yml` (id ranges, table patches in the rulesets' formats, scene overlays, global Lua, models), mounted only
      in games that chose them. The rulesets' patch machinery (`ContentTableComposer`) applies their rows.
-2. **Shared systems, not per-mod hacks.** Boss affixes become one catalogue that MAW's bosses and the mutator both use.
-   Density uses offline-generated, safety-checked reserves, as MAW's pack reserve does, not cloning at load. Class
+2. **Shared systems.** Both rulesets use MAW’s boss powers. Density uses checked pack reserves where available
+   and the world’s own placement checks for extra monsters on other maps. Class
    abilities are spells with a cooldown, and summons extend the native Summon Wisp path.
 3. **3D only.** Every new monster is a model. Most Rise of Baa families are tiers or retextures of models we already
    have (MODELS_3D.md); only a handful need new geometry. Maestro's frames are the look we aim for: HD masters and
@@ -68,12 +64,12 @@ Corrections to first impressions, from reading the files:
 |---|---|---|---|
 | H0 | Decisions D1-D8 below; id allocation; layer mechanism in `RulesetSelection` and the Rules panel | — | S-M |
 | H1 | Mutators: difficulty, experience/gold scaling, density on spawn points, shared boss affixes, presentation, co-op | H0 | L |
-| H2 | Density reserves for MM6-8 indoor and outdoor maps (offline generator, outdoor reserve support) | H1 | L |
+| H2 | Density for placed groups indoors and outdoors with collision checks and existing reserves | H1 | L |
 | H3 | Rise of Baa content layer: cult and corrupted families, occupation overlays, plague, texts; models per MODELS_3D | H0, H1; H2 for its higher levels | L |
 | H4 | Class engine work: class/skill registries, rules add-on stages, ability slot, class summons, auto-promotion | H0 | L |
 | H5 | Class pack content: a first wave of classes with our own portraits, dolls and icons | H4 | L |
 
-H1 gives the most for the least: no art, every world, both rulesets. H3 shares its cult models with the Kreegan
+H1 and H2 are implemented for both rulesets in all six worlds. H3 shares its cult models with the Kreegan
 campaign (`devdocs/kreegan/BATTLES.md` uses Baa priests and the cult's temples; its item E27 rolls "Baa's people" on
 fallen maps), so build those models once for both.
 
@@ -96,8 +92,8 @@ Allocated here so the layers can be checked like worlds and rulesets (`idRanges`
 |---|---|---|
 | D1 | Home for the three: new-game layers in `RulesetSelection` (this plan), named mods, or rulesets | Layers; named mods lack save records, `requires` and localization |
 | D2 | Rise of Baa: keep its premise (an occupied, plague-ridden Enroth, Antagarich and Jadame) as an optional layer | Yes; drop the droids; trim the bestiary to the families in MODELS_3D's first wave |
-| D3 | Mutator bosses under MAW: replace MAW's bosses, add to them, or off | Off under MAW at first (MAW has its own), on under Standard |
-| D4 | Density: offline reserves only (safe, MAW's rule) or also a runtime clone fallback for maps without a reserve | Reserves plus a spawn-point factor; no runtime cloning |
+| D3 | Mutator bosses under MAW: replace MAW's bosses, add to them, or off | Off preserves native behavior. Other settings select frequency for both rulesets using MAW powers |
+| D4 | Density: offline reserves only (safe, MAW's rule) or also a runtime clone fallback for maps without a reserve | Use available reserves and collision-checked new spawns elsewhere |
 | D5 | Class pack scope: all 25 classes or a first wave | A first wave of 6-8 with strong identities (see CLASSES.md) |
 | D6 | The class pack's changes to standard classes (dodge, thieves, wisp, promotions) | A separate switch, off by default |
 | D7 | Look of new monsters and classes: follow Maestro's art, or design our own | Follow Maestro's art (agreement on record); our own design only for sets that are not his |
@@ -105,4 +101,4 @@ Allocated here so the layers can be checked like worlds and rulesets (`idRanges`
 
 ## Status
 
-Nothing is built. Next step: the user's answers to D1-D8, then H0.
+[Doomfall](MUTATORS.md) is available under both rulesets. See [Game modes](../GAME_MODES.md) for the content layers.

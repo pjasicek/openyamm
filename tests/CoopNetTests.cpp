@@ -530,6 +530,15 @@ TEST_CASE("co-op net: a joining game is told the first thing its content differs
     CHECK_FALSE(coopContentDifference(hard, guest).has_value());
     CHECK_FALSE(coopRulesRefusal("maw hard solo", "maw easy solo").has_value());
     CHECK_FALSE(coopRulesRefusal("mmerge", "mmerge").has_value());
+    RulesetSelection game;
+    game.options.doomfall.densityRewards = false;
+    CHECK(coopRulesText(game) == "mmerge");
+    game.options.doomfall.density = 3;
+    CHECK(coopRulesText(game) == "mmerge density_horde full_rewards");
+    CHECK(coopRulesRefusal("mmerge", "mmerge df_easy").has_value());
+    CHECK(coopRulesRefusal("maw hard bosses_many", "maw easy bosses_some").has_value());
+    CHECK(coopRulesRefusal("maw hard density_horde", "maw hard density_horde full_rewards").has_value());
+    CHECK_FALSE(coopRulesRefusal("maw hard df_doom bosses_many", "maw easy df_doom bosses_many").has_value());
 
     // Nightmare and the challenge modes are no exception: the guest plays by the host's.
     CHECK_FALSE(coopRulesRefusal("maw nightmare", "maw hard").has_value());

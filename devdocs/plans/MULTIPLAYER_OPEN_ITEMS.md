@@ -67,7 +67,7 @@ Wound outdoors with no delay between the games.
 | --- | --- | --- |
 | CO-30 | **House screens a guest cannot use:** Arcomage, the coach and boat schedule (a later day's ride). The guest reaches the house's menu and those choices do nothing useful. The bank is closed below (CO-142). Since 2026-11-28 the timetable opens in the guest's own game and closing it leaves the dialogue as it was (CO-216); a departure picked there by a guest was not run | Open |
 | CO-32 | **MAW's level bank** grows by the killing party's share, not by the mean of the players' awards (architecture, "Monster level when characters differ") | Open |
-| CO-33 | **MAW's monster rules also run in a guest's game** on its copy of the world. Read on 2026-11-20 (the audit, not run): monsters regenerate once per player (the healing is passed to the host), bosses hatch and summon in the copy, and a finished map may pay its reward to the guest's own party | Open |
+| CO-33 | **Some MAW monster timers still run on a guest.** Check dimension regeneration and summon-on-death, and whether a finished map can pay the guest's own party. The shared MAW and Doomfall boss regeneration and hatching now run only on the host. Leecher and Shadow still run for each party at its own position (`BossRuntime.cpp`, 2026-12-12). | Open |
 | CO-34 | **Beyond Madness counts deaths per world, not per character.** The death count is the campaign's event variable, so each game's ledger counts every player's death | Open |
 | CO-35 | **Austerity's respec flag** (no Identify Monster until the next map) is set in the host's copy of a guest's party and never reaches the guest's game | Open |
 | CO-36 | **MAW's stat barrels** are used once per world; the plan says once per character per world | Open |

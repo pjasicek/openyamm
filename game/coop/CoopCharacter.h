@@ -51,14 +51,14 @@ std::optional<std::string> coopContentDifference(
 
 // The rules a game plays by as a session advertises them and a joining game names them: the ruleset's id and, for a
 // ruleset package (MAW), its difficulty, its challenge mode and whether it is a solo run ("maw nightmare solo").
-// Standard rules are its id alone.
+// Both rulesets append the active Doomfall options.
 std::string coopRulesText(const RulesetSelection &ruleset);
 
 // Why a game of `guest` rules does not join a host of `host` rules (both coopRulesText); nothing when it does.
 // The world is the host's, so a guest plays by the host's difficulty, progression and challenge mode for the session,
 // whatever its own game's are, Nightmare included (as in MAW's own multiplayer; the user, 2026-11-21: "it's co-op,
 // let them do whatever"). What must be the same:
-//   - the ruleset;
+//   - the ruleset and active Doomfall options;
 //   - under a ruleset package, the kind: a solo run or a party (the solo run is a rule of the whole world there).
 std::optional<std::string> coopRulesRefusal(const std::string &host, const std::string &guest);
 

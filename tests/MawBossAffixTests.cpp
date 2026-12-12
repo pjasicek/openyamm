@@ -75,6 +75,121 @@ Character member(uint32_t level)
 }
 }
 
+TEST_CASE("Doomfall chooses eligible Standard bosses by visit seed even without a C tier")
+{
+    const MonsterRules &monsters = standardGameRules().monsters;
+    Party party;
+    MapStatsEntry map = {};
+    map.fileName = "out05.odm";
+    GameplayBolsterRuntimeContext context = {.pMap = &map, .pParty = &party, .visitSeed = 42};
+    MonsterTable::MonsterStatsEntry stats;
+    stats.id = 11000;
+    stats.level = 8;
+    stats.pictureName = "Scorpion A";
+    MonsterTable::MonsterStatsEntry wimp = stats;
+    wimp.aiType = MonsterTable::MonsterAiType::Wimp;
+    MonsterTable::MonsterStatsEntry unique = stats;
+    unique.pictureName = "zReactor";
+    std::vector<ActorRulesetFacts> facts(126);
+    std::vector<MapMonsterPlacement> placements;
+
+    for (ActorRulesetFacts &actor : facts)
+    {
+        placements.push_back({.pStats = &stats, .hostile = true, .pFacts = &actor});
+    }
+
+    placements[0].named = true;
+    placements[1].scripted = true;
+    placements[2].hostile = false;
+    placements[3].protectedActor = true;
+    placements[4].pStats = &wimp;
+    placements[5].pStats = &unique;
+    CHECK_FALSE(monsters.placeMapMonsters(context, placements));
+    party.setDoomfall({.bosses = 4});
+    REQUIRE(monsters.placeMapMonsters(context, placements));
+    const auto boss = [](const ActorRulesetFacts &roll) { return roll.bossAffix != 0; };
+    CHECK_EQ(std::count_if(facts.begin(), facts.end(), boss), 4);
+    CHECK(std::none_of(facts.begin(), facts.begin() + 6, boss));
+
+    const std::vector<ActorRulesetFacts> first = facts;
+    std::fill(facts.begin(), facts.end(), ActorRulesetFacts{});
+    REQUIRE(monsters.placeMapMonsters(context, placements));
+    CHECK(facts == first);
+
+    ++context.visitSeed;
+    std::fill(facts.begin(), facts.end(), ActorRulesetFacts{});
+    REQUIRE(monsters.placeMapMonsters(context, placements));
+    CHECK(facts != first);
+}
+
+TEST_CASE("Standard Doomfall uses MAW affixes, keeps their rolls on resolve and rewards bosses once")
+{
+    const GameRules &rules = standardGameRules();
+    MonsterTable::MonsterStatsEntry stats;
+    stats.id = 195;
+    stats.hitPoints = 129;
+    stats.speed = 300;
+    stats.loot.goldDiceRolls = 5;
+    stats.loot.goldDiceSides = 6;
+    ActorRulesetFacts facts;
+    facts.level = stats.level = 24;
+    REQUIRE(rules.monsters.makeBoss(facts, 77, uint8_t(MawBossAffix::Swift)));
+    const GameplayMonsterBolsterResult first =
+        rules.monsters.resolveMonster({.pExistingFacts = &facts}, stats, nullptr);
+    CHECK_EQ(first.moveSpeed, 900);
+    CHECK_GT(first.maxHp, stats.hitPoints * 2);
+    CHECK_EQ(first.maxHp, first.rulesetFacts.maxHp);
+    CHECK_EQ(first.rewardMultiplier, 1.0f);
+    const GameplayMonsterBolsterResult reload =
+        rules.monsters.resolveMonster({.pExistingFacts = &first.rulesetFacts}, stats, nullptr);
+    CHECK_EQ(reload.maxHp, first.maxHp);
+    CHECK_EQ(reload.moveSpeed, first.moveSpeed);
+    CHECK_EQ(rules.monsters.actorDisplayName(facts, "Orc"), "Swift Orc");
+    CHECK_EQ(rules.monsters.actorBadges(facts), std::vector<std::string>{"maw_boss_skull", "maw_boss_swift"});
+    CorpseLootContext corpse = {.pStats = &stats, .pFacts = &facts};
+    const CorpseLoot loot = rules.monsters.corpseLoot(corpse);
+    CHECK_EQ(loot.loot.goldDiceRolls, 15);
+    CHECK_EQ(loot.loot.itemChance, 100);
+    corpse.part = CorpseLootPart::Extras;
+    CHECK_EQ(rules.monsters.corpseLoot(corpse).loot.itemChance, 0);
+
+    std::mt19937 rng(7);
+    const ActorRulesetFacts cryptic = bossFacts(MawBossAffix::Cryptic, MawBossAffix::Adamantite);
+    CHECK_EQ(resolveDamageToMonster(rules.combat, 40, CombatDamageType::Irresistible, 0, 0, rng, cryptic), 10);
+    CHECK(rules.spells.ignoresCrowdControl(bossFacts(MawBossAffix::Unstoppable)));
+}
+
+TEST_CASE("Doomfall runs each boss hit effect once under both Standard and vanilla MAW")
+{
+    MawRules maw(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    const GameRules *rules[] = {&standardGameRules(), &maw.gameRules()};
+
+    for (const GameRules *pRules : rules)
+    {
+        const CombatRules &combat = pRules->combat;
+        const std::vector<std::string> outgoing = combat.damageToMonsterStages().stageNames();
+        const std::vector<std::string> incoming = combat.damageToCharacterStages().stageNames();
+        CHECK_EQ(std::count(outgoing.begin(), outgoing.end(), "boss-affixes"), 1);
+        CHECK_EQ(std::count(incoming.begin(), incoming.end(), "boss-affixes"), 1);
+
+        PartySeed seed;
+        seed.members.resize(1);
+        seed.members[0].health = seed.members[0].maxHealth = 1000;
+        Party party;
+        party.seed(seed);
+        party.setRules(pRules);
+        const ActorRulesetFacts target = bossFacts(MawBossAffix::Cryptic, MawBossAffix::Reflecting);
+        PartyHitOnMonster hit = {.pTarget = &target, .damage = 100};
+        combat.applyPartyHitEffects(party, hit);
+        CHECK_EQ(party.members()[0].health, 1000);
+        hit.type = CombatDamageType::Irresistible;
+        const int expected = combat.reflectedDamage(party, 0, hit.damage, hit.type);
+        CHECK_GT(expected, 0);
+        combat.applyPartyHitEffects(party, hit);
+        CHECK_EQ(party.members()[0].health, 1000 - expected);
+    }
+}
+
 TEST_CASE("MAW's later affixes are rolled, named, and not part of an Omnipotent boss")
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
@@ -230,7 +345,8 @@ TEST_CASE("MAW Unstoppable bosses shrug off crowd control")
     CHECK(spells.ignoresCrowdControl(cryptic));
     CHECK_FALSE(spells.ignoresCrowdControl(plain));
     CHECK_FALSE(spells.ignoresCrowdControl(bossFacts(MawBossAffix::Omnipotent)));
-    CHECK_FALSE(standardGameRules().spells.ignoresCrowdControl(unstoppable));
+    CHECK(standardGameRules().spells.ignoresCrowdControl(unstoppable));
+    CHECK_FALSE(standardGameRules().spells.ignoresCrowdControl(plain));
 
     // Retaliation's stun: a Grandmaster's three stacks stun 75 % of blows, never an Unstoppable boss.
     ItemTable items;

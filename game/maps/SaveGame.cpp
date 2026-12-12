@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 224;
+constexpr uint32_t SaveVersion = 225;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -432,6 +432,7 @@ constexpr uint32_t SaveVersionThunderBolt = 222;
 constexpr uint32_t SaveVersionEnrage = 223;
 // The MAW one-hero challenge and the highest four-affix rift cleared with 250 kills. Older games have neither.
 constexpr uint32_t SaveVersionMawOneHero = 224;
+constexpr uint32_t SaveVersionDoomfall = 225;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -5941,6 +5942,10 @@ void writeValue(BinaryWriter &writer, const RulesetSelection &value)
     writeValue(writer, value.options.soloRun);
     writeValue(writer, value.options.preferences.lootFilter.rules);
     writeValue(writer, value.options.preferences.lootFilter.otherwise);
+    writeValue(writer, value.options.doomfall.difficulty);
+    writeValue(writer, value.options.doomfall.density);
+    writeValue(writer, value.options.doomfall.bosses);
+    writeValue(writer, value.options.doomfall.densityRewards);
 }
 
 // The retired per-game loot choice of saves 172 to 177 (SaveVersionOtherWorldsLootRetired).
@@ -6008,6 +6013,11 @@ bool readValue(BinaryReader &reader, RulesetSelection &value)
             || (readValue(reader, value.options.preferences.lootFilter.rules)
                 && readValue(reader, value.options.preferences.lootFilter.otherwise)))
         && skipRetiredLayers(reader)
+        && (reader.version() < SaveVersionDoomfall
+            || (readValue(reader, value.options.doomfall.difficulty)
+                && readValue(reader, value.options.doomfall.density)
+                && readValue(reader, value.options.doomfall.bosses)
+                && readValue(reader, value.options.doomfall.densityRewards)))
         && !value.id.empty()
         && rulesetOptionsValid(value.options);
 }

@@ -441,7 +441,7 @@ void NewGameScreen::onEnter()
     m_stage = FlowStage::ContinentSelection;
     m_characterCreationInitialized = false;
     m_selectedContinent = {};
-    m_rulesPanelOpen = false;
+    m_rulesPage = RulesPage::Closed;
     loadRulesets();
 }
 
@@ -2021,6 +2021,15 @@ std::optional<size_t> NewGameScreen::drawSegmentedSwitch(const std::string &id, 
     return clicked;
 }
 
+void NewGameScreen::switchRuleset(const RulesetDefinition &next)
+{
+    const DoomfallOptions doomfall = m_ruleset.options.doomfall;
+    m_rulesetOptions[m_ruleset.id] = m_ruleset.options;
+    const auto stored = m_rulesetOptions.find(next.id);
+    m_ruleset = {next.id, stored != m_rulesetOptions.end() ? stored->second : next.defaultOptions()};
+    m_ruleset.options.doomfall = doomfall;
+}
+
 void NewGameScreen::drawRulesetSwitch()
 {
     if (m_rulesets.size() < 2)
@@ -2041,10 +2050,7 @@ void NewGameScreen::drawRulesetSwitch()
         drawSegmentedSwitch("ruleset", designRect("ContinentSelectionRulesetSwitch"), names, selected, true);
     if (clicked && m_rulesets[*clicked].id != m_ruleset.id)
     {
-        m_rulesetOptions[m_ruleset.id] = m_ruleset.options;
-        const RulesetDefinition &next = m_rulesets[*clicked];
-        const auto stored = m_rulesetOptions.find(next.id);
-        m_ruleset = {next.id, stored != m_rulesetOptions.end() ? stored->second : next.defaultOptions()};
+        switchRuleset(m_rulesets[*clicked]);
     }
     const RulesetDefinition &ruleset = chosenRulesetDefinition();
     const std::string summary =
@@ -2060,10 +2066,7 @@ void NewGameScreen::drawRulesetSwitch()
     label("ContinentSelectionFooterNote", summary);
     if (action("ContinentSelectionRulesButton"))
     {
-        m_rulesDraft = m_ruleset.options;
-        m_rulesScroll = 0;
-        m_rulesContentHeight = 0;
-        m_rulesPanelOpen = true;
+        m_rulesPage = RulesPage::Ruleset;
     }
 }
 
@@ -2120,6 +2123,67 @@ float NewGameScreen::drawRulesSetting(const std::string &id, const std::string &
     return bottom + RulesPixel;
 }
 
+void NewGameScreen::drawDoomfall()
+{
+    DoomfallOptions &options = m_rulesDraft.doomfall;
+    const float unit = designScale();
+    float y = 8;
+    const auto slider = [&](const std::string &id, const std::string &label, uint8_t &value, int count,
+                            std::string_view (*name)(uint8_t))
+    {
+        const Rect row = rulesRect("RulesetRulesDetail", y);
+        const Rect track{row.x + 6 * unit, row.y + 21 * unit, row.width - 12 * unit, 28 * unit};
+        value = uint8_t(stepSlider(id, track, value, count));
+        labelIn("RulesetRulesDetailTitle", {row.x, row.y, row.width / 2, 16 * unit}, label);
+        textInRect({row.x + row.width / 2, row.y, row.width / 2, 16 * unit},
+                   Engine::tr(name(value)), "menu_arrus", 14, RulesSelectedText, true);
+    };
+    const auto describe = [&](const std::string &text, const std::string &warning = {})
+    {
+        float height = drawRulesText("RulesetRulesProgressionText", text, y + 4);
+        height += drawRulesText("RulesetRulesProgressionText", warning, y + 4 + height, RulesWarningText);
+        y += std::max(52.0f, height + 8);
+        const Rect row = rulesRect("RulesetRulesDetail", y + 5);
+        const Rect end = rulesRect("RulesetRulesProgressionSwitch", y);
+        drawSolidRect({row.x, row.y, end.x + end.width - row.x, std::max(1.0f, RulesPixel * unit)}, RulesDivider);
+        y += 14;
+    };
+    const auto percent = [](double factor) { return int(std::round(100 * factor)); };
+    slider("doomfall-difficulty", Engine::tr("Monster difficulty"), options.difficulty, 7, doomfallDifficultyName);
+    const DoomfallDifficultyFactors factors = options.factors();
+    describe(Engine::tr("Health {hp}% · Damage {damage}%\nSpeed {speed}% · Spell skill {spell}%\n"
+                        "Kill XP +{xp}% · Loot upgrade chance {loot}%",
+                        {{"hp", percent(factors.health)}, {"damage", percent(factors.damage)},
+                         {"speed", percent(factors.speed)}, {"spell", percent(factors.spell)},
+                         {"xp", factors.killXpBonusPercent}, {"loot", factors.lootUpgradePercent}}));
+
+    slider("doomfall-density", Engine::tr("Monster density"), options.density, 5, doomfallDensityName);
+    describe(Engine::tr("Group size where space permits\nEncounters {encounters}% · Placed groups {placed}%",
+                        {{"encounters", percent(options.encounterFactor())},
+                         {"placed", percent(options.reserveFactor())}}),
+             options.density >= 3 ? Engine::tr("High monster density can lower FPS.") : "");
+
+    slider("doomfall-bosses", Engine::tr("Bosses"), options.bosses, 5, doomfallBossesName);
+    describe(m_ruleset.isStandard()
+                 ? Engine::tr("Give some enemies MAW boss abilities. Rare Omnipotent bosses have several.")
+                 : Engine::tr("Adjust the number of bosses. Off keeps MAW's own boss rules."));
+
+    const Rect row = rulesRect("RulesetRulesDetail", y);
+    const Rect toggle{row.x + row.width - 74 * unit, row.y, 68 * unit, 28 * unit};
+    labelIn("RulesetRulesDetailTitle", {row.x, row.y, row.width - 80 * unit, toggle.height},
+            Engine::tr("Scale XP and gold with density"));
+    if (button("doomfall-rewards", toggle, "", options.densityRewards ? "toggle_on" : "toggle_off"))
+    {
+        options.densityRewards = !options.densityRewards;
+    }
+    textInRect({toggle.x + toggle.width * 0.42f, toggle.y, toggle.width * 0.46f, toggle.height},
+               options.densityRewards ? Engine::tr("On") : Engine::tr("Off"),
+               "menu_lucida", 12, RulesSelectedText, true);
+    const std::string rewards = Engine::tr("With these settings, kills grant {xp}% XP and {gold}% gold.",
+        {{"xp", percent(options.killExperienceFactor())}, {"gold", percent(options.rewardFactor())}});
+    m_rulesContentHeight = y + std::max(28.0f, drawRulesText("RulesetRulesProgressionText", rewards, y)) + 8;
+}
+
 void NewGameScreen::drawRulesPanel()
 {
     const RulesetDefinition &ruleset = chosenRulesetDefinition();
@@ -2129,13 +2193,14 @@ void NewGameScreen::drawRulesPanel()
     loadDesign("gameplay/ruleset_rules");
     beginDesign("RulesetRules");
     drawDesign();
-    label("RulesetRulesTitle", panel.title.empty()
+    const bool doomfall = m_rulesPage == RulesPage::Doomfall;
+    label("RulesetRulesTitle", doomfall ? Engine::tr("Doomfall") : panel.title.empty()
                                    ? Engine::tr("{ruleset} Rules", {{"ruleset", Engine::localize(ruleset.name)}})
                                    : Engine::localize(panel.title));
-    label("RulesetRulesStep", Engine::localize(panel.subtitle));
+    label("RulesetRulesStep", Engine::localize(doomfall ? ruleset.name : panel.subtitle));
 
     // A quiet link to the ruleset's player's guide, when it has one.
-    if (!ruleset.guideUrl.empty())
+    if (!doomfall && !ruleset.guideUrl.empty())
     {
         const Rect guideRect = designRect("RulesetRulesGuideLink");
         const bool hovered = !modalOpen() && pointerInside(guideRect);
@@ -2151,7 +2216,7 @@ void NewGameScreen::drawRulesPanel()
     // Doom, Road to Insanity and Beyond Madness set the difficulty; Austerity keeps the chosen one.
     const bool challengeDifficulty = rulesetChallengeModeDifficulty(draft.challengeMode).has_value();
     label("RulesetRulesNote",
-          choices.difficulties.empty() ? Engine::tr("Chosen once for the whole adventure.")
+          doomfall || choices.difficulties.empty() ? Engine::tr("Chosen once for the whole adventure.")
           : challengeDifficulty
               ? Engine::tr("{challenge} sets the difficulty for the whole adventure; preferences can change.",
                            {{"challenge", challengeName}})
@@ -2162,18 +2227,27 @@ void NewGameScreen::drawRulesPanel()
     if (action("RulesetRulesBackButton") || (m_escapePressed && !modalOpen()))
     {
         m_escapePressed = false;
-        m_rulesPanelOpen = false;
+        m_rulesPage = RulesPage::Closed;
         return;
     }
     if (action("RulesetRulesDefaultsButton"))
     {
-        draft = ruleset.defaultOptions();
+        if (doomfall)
+        {
+            draft.doomfall = {};
+        }
+        else
+        {
+            const DoomfallOptions saved = draft.doomfall;
+            draft = ruleset.defaultOptions();
+            draft.doomfall = saved;
+        }
     }
     if (action("RulesetRulesApplyButton", ruleset.offers(draft)))
     {
         m_ruleset.options = draft;
         m_rulesetOptions[ruleset.id] = draft;
-        m_rulesPanelOpen = false;
+        m_rulesPage = RulesPage::Closed;
         return;
     }
 
@@ -2181,6 +2255,12 @@ void NewGameScreen::drawRulesPanel()
     const Rect viewport = designRect("RulesetRulesScrollViewport");
     scrollViewport(viewport, m_rulesContentHeight, m_rulesScroll);
     setDesignClip(viewport);
+    if (doomfall)
+    {
+        drawDoomfall();
+        setDesignClip(std::nullopt);
+        return;
+    }
 
     // Left column: the difficulty table, the chosen level's rules and the credits. A ruleset without difficulties
     // (Standard) shows its summary there instead.
@@ -2465,7 +2545,7 @@ bool NewGameScreen::continentOffered(const std::string &continentKey) const
 void NewGameScreen::drawContinentSelection(float deltaSeconds)
 {
     static_cast<void>(deltaSeconds);
-    if (m_rulesPanelOpen)
+    if (m_rulesPage != RulesPage::Closed)
     {
         drawRulesPanel();
         return;
@@ -2542,6 +2622,17 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
         m_escapePressed = false;
         cancelCreation();
         return;
+    }
+    if (action("ContinentSelectionDoomfallButton", true,
+               m_ruleset.options.doomfall.active() ? Engine::tr("Doomfall · On") : ""))
+    {
+        m_rulesPage = RulesPage::Doomfall;
+    }
+    if (m_rulesPage != RulesPage::Closed)
+    {
+        m_rulesDraft = m_ruleset.options;
+        m_rulesScroll = 0;
+        m_rulesContentHeight = 0;
     }
     if (!chosenContinent.empty())
     {

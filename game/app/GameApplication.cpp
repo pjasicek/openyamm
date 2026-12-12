@@ -4705,8 +4705,11 @@ void GameApplication::registerDebugConsoleCommands()
             MawRules *pMawRules = m_gameSession.mawRules();
             const auto describe = [&]()
             {
-                std::string text = selection.isStandard() ? definition.name
-                                                          : describeRulesetSelection(selection, definition.name);
+                std::string text = describeRulesetSelection(selection, definition.name);
+                if (selection.isStandard())
+                {
+                    text = text.empty() ? definition.name : definition.name + " · " + text;
+                }
                 if (pMawRules != nullptr)
                 {
                     const MawGameState &state = pMawRules->state();
@@ -11298,7 +11301,8 @@ bool GameApplication::processPendingDebugMapJump()
     renderLoadingOverlayProgress(15);
     timingLogger.stage("loading overlay begun");
 
-    if (!m_gameDataLoader.loadMapByIdForGameplay(*m_pAssetFileSystem, mapId))
+    if (!m_gameDataLoader.loadMapByIdForGameplay(*m_pAssetFileSystem, mapId,
+            m_gameSession.ruleset().options.doomfall.density))
     {
         if (pLeavingRuntimeState != nullptr
             && m_pMapSceneRuntime != nullptr
@@ -13208,6 +13212,9 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
         m_pOutdoorWorldRuntime->setVisitSeed(m_gameSession.takeMapVisitSeed(selectedMap->map.fileName));
         m_pOutdoorWorldRuntime->setActorNpcNames(
             {&m_gameDataLoader.getNpcDialogTable(), &m_gameDataLoader.getMergedNpcProfessionTable()});
+        // Initial placement must already know which monsters have scripted encounters.
+        m_pOutdoorWorldRuntime->actorBehaviorRuntime()->bind(
+            reloadActorBehaviorCatalog(), &m_gameDataLoader.getSpellTable());
         m_pOutdoorWorldRuntime->initialize(
             selectedMap->map,
             m_gameDataLoader.getMonsterTable(),
@@ -13238,7 +13245,6 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             &m_gameDataLoader.getMergedBolsterMonsterTable(),
             selectedMap->itemSourceData ? &*selectedMap->itemSourceData : nullptr
         );
-        m_pOutdoorWorldRuntime->bindActorBehaviorCatalog(reloadActorBehaviorCatalog());
         timingLogger.stage("outdoor runtime initialized");
 
         if (restoreSavedOutdoorState)
@@ -13568,9 +13574,9 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
             &m_gameDataLoader.getMm9MapTransitionTable(),
             &m_gameDataLoader.getMm9TeacherScheduleTable(),
             &m_gameDataLoader.getMergedNpcProfessionTable(),
-            m_gameSession.takeMapVisitSeed(selectedMap->map.fileName)
+            m_gameSession.takeMapVisitSeed(selectedMap->map.fileName),
+            reloadActorBehaviorCatalog()
         );
-        pIndoorSceneRuntime->worldRuntime().bindActorBehaviorCatalog(reloadActorBehaviorCatalog());
         pIndoorSceneRuntime->worldRuntime().setReplica(m_gameSession.coopReplica());
         timingLogger.stage("indoor runtime initialized");
 
@@ -13781,6 +13787,7 @@ void GameApplication::bindPartyDependencies(Party &party)
     const GameDataRepository &data = m_gameSession.data();
     party.setRules(m_gameSession.rulesetGameRules());
     party.setSoloRun(m_gameSession.ruleset().options.soloRun);
+    party.setDoomfall(m_gameSession.ruleset().options.doomfall);
     party.setMm9LootInOlderWorlds(m_settings.mm9LootInOlderWorlds);
     party.setOwnGameLoot(m_settings.ownGameLoot);
     party.setPartyPouches(m_settings.partyPouches);
@@ -14021,8 +14028,11 @@ bool GameApplication::loadCurrentSessionMap(
 
     const std::optional<MapAssetInfo> &selectedMap = m_gameDataLoader.getSelectedMap();
     // The same file set up another way by the rules (MAW: the map itself against its rift) is another map to load.
+    const uint8_t density = m_gameSession.ruleset().options.doomfall.density;
     const bool selectedMapMatchesSession =
         selectedMap.has_value() && sameMapFileName(selectedMap->map.fileName, m_gameSession.currentMapFileName())
+        && (!selectedMap->indoorMapDeltaData || selectedMap->indoorMapDeltaData->doomfallDensity == density)
+        && (!selectedMap->outdoorMapDeltaData || selectedMap->outdoorMapDeltaData->doomfallDensity == density)
         && m_gameDataLoader.selectedMapRulesVariant()
             == boundGameRules().monsters.mapAssetVariant(m_gameSession.currentMapFileName());
     const bool forceReloadSelectedMapForRespawn =
@@ -14054,7 +14064,8 @@ bool GameApplication::loadCurrentSessionMap(
                 [this]()
                 {
                     pumpLoadingOverlayAnimation();
-                }))
+                },
+                density))
     {
         std::cerr
             << "GameApplication: loadCurrentSessionMap failed to load map assets for "
@@ -16792,7 +16803,7 @@ bool GameApplication::applyRulesetOptions(const RulesetOptions &options, std::st
     // What cannot change mid-game: a locked difficulty, the challenge mode and the randomizer.
     if ((current.options.difficultyLocked() && options.difficulty != current.options.difficulty)
         || options.challengeMode != current.options.challengeMode || options.randomizer != current.options.randomizer
-        || !m_gameDataLoader.activeRuleset().offers(options))
+        || options.doomfall != current.options.doomfall || !m_gameDataLoader.activeRuleset().offers(options))
     {
         error = Engine::tr("The {ruleset} ruleset does not allow that change.",
             {{"ruleset", m_gameDataLoader.activeRuleset().name}});
@@ -16879,7 +16890,7 @@ void GameApplication::openMenuScreen(bool paused)
         Engine::tr("{world} - Day {day}",
                    {{"world", Engine::localizeKnown(m_activeWorldManifest.name)}, {"day", int64_t(days + 1)}});
     std::optional<MainMenuScreen::CurrentGame> currentGame;
-    if (paused && !m_gameSession.ruleset().isStandard())
+    if (paused && (!m_gameSession.ruleset().isStandard() || m_gameSession.ruleset().options.doomfall.active()))
     {
         currentGame = MainMenuScreen::CurrentGame{m_gameSession.ruleset(), m_gameDataLoader.activeRuleset(), {}};
         const Party *pParty = m_pMapSceneRuntime != nullptr ? &m_pMapSceneRuntime->party()

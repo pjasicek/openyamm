@@ -5,9 +5,8 @@
 
 namespace OpenYAMM::Game
 {
-// What a ruleset resolved for one monster when it spawned (devdocs/maw/HANDOFF.md phase 3); empty under Standard,
-// whose numbers live in the actor's own fields. Saved with the actor, so random rolls (bosses) survive a reload and a
-// difficulty change can re-resolve the numbers from the same level and rolls.
+// Saved with the actor so boss rolls survive a reload and MAW can recalculate stats when difficulty changes.
+// Standard keeps ordinary stats on the actor and uses these facts for Doomfall bosses.
 struct ActorRulesetFacts
 {
     // The actor's level (not capped at 255), its family's B-tier level and its tier (1-3 for A-C, 0 when unknown).

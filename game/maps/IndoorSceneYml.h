@@ -175,7 +175,8 @@ public:
     bool applyOverlayFromText(
         IndoorSceneData &sceneData,
         const std::string &yamlText,
-        std::string &errorMessage) const;
+        std::string &errorMessage,
+        bool packReserveOnly = false) const;
 };
 
 const IndoorSceneFaceAttributeOverride *findIndoorSceneFaceOverride(const IndoorSceneData &sceneData, size_t faceIndex);

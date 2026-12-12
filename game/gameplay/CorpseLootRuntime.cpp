@@ -16,6 +16,7 @@
 #include "game/tables/ItemTable.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <random>
 
@@ -293,6 +294,11 @@ GameplayCorpseViewState rollMonsterCarriedLoot(
             goldItem.goldAmount += uint32_t(std::uniform_int_distribution<int>(1, loot.goldDiceSides)(rng));
         }
 
+        if (pParty != nullptr)
+        {
+            goldItem.goldAmount = uint32_t(std::round(goldItem.goldAmount * pParty->doomfall().rewardFactor()));
+        }
+
         if (goldItem.goldAmount > 0)
         {
             const GoldHeapVisual goldVisual = classifyGoldHeapVisual(goldItem.goldAmount);
@@ -311,20 +317,26 @@ GameplayCorpseViewState rollMonsterCarriedLoot(
         && loot.itemLevel > 0
         && std::uniform_int_distribution<int>(0, 99)(rng) < loot.itemChance)
     {
+        ItemGenerationRequest request{
+            .treasureLevel = loot.itemLevel,
+            .mode = ItemGenerationMode::MonsterLoot,
+            .worldId = worldId,
+            .dropLevel = corpseLoot.dropLevel,
+            .boss = corpseLoot.boss,
+            .omnipotent = corpseLoot.omnipotent,
+        };
+        if (pParty != nullptr)
+        {
+            request.rollMonsterLootUpgrade(pParty->doomfall(), rng);
+        }
+
         const std::optional<InventoryItem> generatedItem =
             pItemTable != nullptr && pStandardItemEnchantTable != nullptr && pSpecialItemEnchantTable != nullptr
             ? ItemGenerator::generateRandomInventoryItem(
                 *pItemTable,
                 *pStandardItemEnchantTable,
                 *pSpecialItemEnchantTable,
-                ItemGenerationRequest{
-                    .treasureLevel = loot.itemLevel,
-                    .mode = ItemGenerationMode::MonsterLoot,
-                    .worldId = worldId,
-                    .dropLevel = corpseLoot.dropLevel,
-                    .boss = corpseLoot.boss,
-                    .omnipotent = corpseLoot.omnipotent,
-                },
+                request,
                 pParty,
                 rng,
                 [kind = loot.itemKind](const ItemDefinition &entry)

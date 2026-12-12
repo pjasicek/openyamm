@@ -431,11 +431,9 @@ public:
     // The party member a monster's single-target attack goes for, when the rules decide it (MAW's Fixator bosses);
     // otherwise the monster's attack preferences choose.
     virtual std::optional<size_t> monsterAttackTarget(const Party &party, const ActorRulesetFacts &attacker) const;
-    // What a party member's hit on a monster does back to them after it landed (MAW's Thorn and Reflecting bosses).
-    // Standard: nothing.
+    // Effects after a party hit lands, including Thorn and Reflecting under either ruleset.
     virtual void applyPartyHitEffects(Party &party, const PartyHitOnMonster &hit) const;
-    // Whether applyPartyHitEffects does anything, so callers skip building its hit (finding the actor) when not.
-    // Standard: no.
+    // Whether ordinary monsters also need applyPartyHitEffects. Bosses always do.
     virtual bool usesPartyHitEffects() const;
     // Whether the attack's caller halves a Weak member's missile of this mode after resolveCharacterAttack. Standard:
     // yes; MAW: not for bows and blasters, whose attack halves the shot's own roll and leaves the add-ons whole
@@ -461,8 +459,7 @@ public:
     // Whether the party's blows, missiles and spells hurt a Summoner's pets (MAW's friendly-fire preference); when not,
     // its missiles and blasts pass them by. Standard: never (devdocs/hotn/CLASSES.md "Monsters and pets").
     virtual bool harmsPets() const;
-    // Whether a party hit on the actor is turned aside before it lands; the rules may move monsters through the world
-    // (MAW's Swapper bosses swap places with the other monsters instead). Standard: never.
+    // Swapper bosses trade places with another monster before the party's hit lands.
     virtual bool deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const;
     // The share of physical damage Mist Form lets through: Standard 0 (immunity).
     virtual float mistFormPhysicalShare() const;
@@ -492,8 +489,7 @@ public:
     virtual void observeRemoteParty(const Party &party, const IGameplayWorldRuntime &world, float x, float y) const;
     // A condition landed on a member (again or for the first time). Standard: nothing.
     virtual void characterConditionApplied(Party &party, size_t memberIndex, CharacterCondition condition) const;
-    // What else a monster's hit does to the party after its damage landed (MAW boss affixes); the attacker's actor id
-    // finds it in the world. Standard: nothing.
+    // Effects after monster damage lands. Boss powers use the attacker's actor id to find it in the world.
     virtual void applyMonsterHitEffects(
         Party &party,
         IGameplayWorldRuntime *pWorld,

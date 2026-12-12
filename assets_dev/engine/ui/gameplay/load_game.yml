@@ -413,7 +413,7 @@ elements:
     offset_x: 438.4
     offset_y: 374.0
     width: 323.2
-    height: 12.0
+    height: 24.0
     z_index: 10
     visible: true
     interactive: false
@@ -425,7 +425,7 @@ elements:
       align_y: middle
       scale: 0.60235
       pad_x: 0.0
-    notes: The selected save's ruleset; empty for Standard saves.
+    notes: The selected save's ruleset, solo mode and Doomfall choices.
   - id: LoadGameCancelButton
     anchor: top_left
     offset_x: 91.7333

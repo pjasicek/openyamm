@@ -2,6 +2,7 @@
 
 #include "game/audio/SoundIds.h"
 #include "game/audio/SoundRef.h"
+#include "game/content/RulesetOptions.h"
 #include "game/gameplay/NpcFollowerTypes.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/outdoor/OutdoorMovementDriver.h"
@@ -667,6 +668,8 @@ public:
     void setClassSkillTable(const ClassSkillTable *pClassSkillTable);
     // The active ruleset's rules, owned by the session; Standard until set.
     void setRules(const GameRules *pRules);
+    void setDoomfall(const DoomfallOptions &options) { m_doomfall = options; }
+    const DoomfallOptions &doomfall() const { return m_doomfall; }
     // A ruleset's slow on the party's movement, set each frame (MAW's dimension affix 25 while enemies are near).
     // 1: none; not saved.
     void setRulesMovementMultiplier(float multiplier);
@@ -1471,6 +1474,7 @@ private:
     // World configuration like m_pRules: not saved, not reset.
     bool m_npcFollowersActive = true;
     bool m_soloRun = false;
+    DoomfallOptions m_doomfall;
     std::vector<Mm9PartyHireling> m_mm9Hirelings;
     std::vector<SummonedPet> m_summonedPets;
     PetMode m_petMode = PetMode::Defend;

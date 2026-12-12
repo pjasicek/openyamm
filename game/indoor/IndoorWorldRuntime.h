@@ -1128,6 +1128,7 @@ private:
     bool autoLootMapActorCorpse(size_t actorIndex);
     bool materializeTreasureSpawn(size_t spawnIndex, const IndoorSpawn &spawn);
     void materializeInitialMonsterSpawns();
+    void growDoomfallPacks(size_t placedCount);
     void syncMapActorAiStates();
     // Records each first-fill actor's place for MAW's Nightmare revival (MapDeltaActor::fillPosition).
     void recordFillPositions();

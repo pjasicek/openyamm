@@ -445,7 +445,8 @@ struct GameApplicationTestAccess
             return false;
         }
 
-        return application.m_gameDataLoader.loadMapByFileNameForGameplay(assetFileSystem, mapFileName);
+        return application.m_gameDataLoader.loadMapByFileNameForGameplay(
+            assetFileSystem, mapFileName, {}, application.m_gameSession.ruleset().options.doomfall.density);
     }
 
     static void shutdownRenderer(GameApplication &application)

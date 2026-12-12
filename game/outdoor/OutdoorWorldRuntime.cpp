@@ -3040,11 +3040,8 @@ OutdoorWorldRuntime::MapActorState buildMapActorState(
     state.displayName = resolveMapDeltaActorName(monsterTable, actor, npcNames);
     state.maxHp = pStats != nullptr ? bolster.maxHp : std::max(0, static_cast<int>(actor.hp));
     state.currentHp = actor.hp > 0 && actor.hp > baseMaxHp ? actor.hp : state.maxHp;
-    state.bolsterRewardMultiplier = pStats != nullptr
-        ? std::max(
-            std::max(1.0f, actor.bolsterRewardMultiplier),
-            gameplayBolsterRewardMultiplier(pStats->hitPoints, state.maxHp, bolster.statsEnabled))
-        : 1.0f;
+    state.bolsterRewardMultiplier =
+        pStats != nullptr ? std::max(actor.bolsterRewardMultiplier, bolster.rewardMultiplier) : 1.0f;
     state.rulesetFacts = bolster.rulesetFacts;
     state.x = actor.x;
     state.y = actor.y;
@@ -5425,6 +5422,7 @@ void OutdoorWorldRuntime::initialize(
     m_actorPathPlansThisStep = 0;
     m_actorUpdateAccumulatorSeconds = 0.0f;
     m_actorHitFeedback.clear();
+    bossRuntime() = {};
     m_mm9FoundPlayerAccumulatorSeconds = 0.0f;
     m_immolationTickAccumulatorGameMinutes = 0.0f;
     m_immolationTickSequence = 0;
@@ -5690,6 +5688,11 @@ void OutdoorWorldRuntime::initialize(
     }
 
     applyEventRuntimeState(true);
+
+    if (m_pParty && m_pParty->doomfall().density && shouldMaterializeEncounterSpawnsOnInitialize(outdoorMapDeltaData))
+    {
+        growDoomfallPacks();
+    }
 
     // The ruleset places the map's monsters once its spawn points have filled it, so the bosses count them too.
     if (outdoorMapDeltaData)
@@ -20540,6 +20543,86 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
     return true;
 }
 
+void OutdoorWorldRuntime::growDoomfallPacks()
+{
+    const size_t originalCount = m_mapActors.size();
+    for (size_t index = 0; index < originalCount; ++index)
+    {
+        const MapActorState &source = m_mapActors[index];
+        const MonsterTable::MonsterStatsEntry *pStats = m_pMonsterTable->findStatsById(source.monsterId);
+        const MapDeltaActor *pPlacement = index < m_pOutdoorMapDeltaData->actors.size()
+            ? &m_pOutdoorMapDeltaData->actors[index] : nullptr;
+        if (!pStats || !source.hostileToParty || source.isDead || source.isInvisible || source.immobile
+            || source.anchored || source.questTarget || source.dormant || (!pPlacement && !source.fromSpawnPoint)
+            || m_actorBehaviors.scripted(index, source.monsterId))
+        {
+            continue;
+        }
+
+        DoomfallPack pack = doomfallPack(m_pParty->doomfall(), *pStats, pPlacement, index, m_mapActors.size(),
+            source.preciseX, source.preciseY, float(source.radius));
+        for (const auto &[x, y] : pack.candidates)
+        {
+            if (!pack.wanted)
+            {
+                break;
+            }
+            const std::optional<float> footZ =
+                checkMapActorSpot(index, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr);
+            if (!footZ)
+            {
+                continue;
+            }
+            const MapActorState &anchor = m_mapActors[index];
+            MapActorState actor = buildSpawnedMapActorState(*m_pMonsterTable, m_pSpellTable, m_pOutdoorMapData,
+                *pStats, monsterRulesContext(), m_nextActorId++, 0, true, anchor.spawnPointIndex, anchor.group, 0,
+                x, y, *footZ);
+            actor.hostileToParty = true;
+            appendEncounterActor(std::move(actor), *pStats, resolveMonsterEntry(*m_pMonsterTable,
+                anchor.monsterId, pStats));
+            --pack.wanted;
+        }
+    }
+}
+
+void OutdoorWorldRuntime::appendEncounterActor(MapActorState actor, const MonsterTable::MonsterStatsEntry &stats,
+    const MonsterEntry *pMonsterEntry)
+{
+    const auto visualIt = m_monsterVisualsById.find(actor.monsterId);
+
+    if (visualIt != m_monsterVisualsById.end())
+    {
+        applyMonsterVisualState(actor, visualIt->second);
+    }
+    else if (m_pActorSpriteFrameTable != nullptr)
+    {
+        const MonsterVisualState visualState = buildMonsterVisualState(*m_pActorSpriteFrameTable, pMonsterEntry);
+
+        if (visualState.spriteFrameIndex != 0)
+        {
+            m_monsterVisualsById[actor.monsterId] = visualState;
+            applyMonsterVisualState(actor, visualState);
+        }
+    }
+
+    applyOeOutdoorActorFloorCorrection(actor, stats);
+
+    if (m_outdoorMovementController)
+    {
+        const float collisionRadius = actorCollisionRadius(actor, &stats);
+        actor.movementState = m_outdoorMovementController->initializeActorStateForBodyPreservingZ(
+            actor.preciseX,
+            actor.preciseY,
+            actor.preciseZ + GroundSnapHeight,
+            collisionRadius);
+        actor.movementStateInitialized = true;
+        actor.movementState.verticalVelocity = actor.velocityZ;
+        syncActorFromMovementState(actor);
+    }
+
+    m_mapActors.push_back(std::move(actor));
+}
+
 bool OutdoorWorldRuntime::spawnEncounterFromResolvedData(
     int encounterSlot,
     char fixedTier,
@@ -20613,40 +20696,8 @@ bool OutdoorWorldRuntime::spawnEncounterFromResolvedData(
             spawnPosition.y,
             spawnPosition.z);
 
-        const auto visualIt = m_monsterVisualsById.find(actor.monsterId);
-
-        if (visualIt != m_monsterVisualsById.end())
-        {
-            applyMonsterVisualState(actor, visualIt->second);
-        }
-        else if (m_pActorSpriteFrameTable != nullptr)
-        {
-            const MonsterVisualState visualState = buildMonsterVisualState(*m_pActorSpriteFrameTable, pMonsterEntry);
-
-            if (visualState.spriteFrameIndex != 0)
-            {
-                m_monsterVisualsById[actor.monsterId] = visualState;
-                applyMonsterVisualState(actor, visualState);
-            }
-        }
-
         actor.hostileToParty = actor.hostileToParty || aggro;
-        applyOeOutdoorActorFloorCorrection(actor, *pStats);
-
-        if (m_outdoorMovementController)
-        {
-            const float collisionRadius = actorCollisionRadius(actor, pStats);
-            actor.movementState = m_outdoorMovementController->initializeActorStateForBodyPreservingZ(
-                actor.preciseX,
-                actor.preciseY,
-                actor.preciseZ + GroundSnapHeight,
-                collisionRadius);
-            actor.movementStateInitialized = true;
-            actor.movementState.verticalVelocity = actor.velocityZ;
-            syncActorFromMovementState(actor);
-        }
-
-        m_mapActors.push_back(std::move(actor));
+        appendEncounterActor(std::move(actor), *pStats, pMonsterEntry);
         spawnedAny = true;
     }
 
@@ -20824,12 +20875,18 @@ void OutdoorWorldRuntime::placeRulesetMapMonsters()
             .pFacts = &actor.rulesetFacts,
             .uniqueNameId = int32_t(actor.uniqueNameId),
             .scripted = m_actorBehaviors.scripted(actorIndex, actor.monsterId),
+            .protectedActor = actor.isDead || actor.isInvisible || actor.currentHp <= 0 || actor.specialItemId != 0
+                || actor.ally == 999 || actor.questTarget || !actor.canReceiveDamage || actor.mm9Guard
+                || actor.mm9Civilian,
         });
     }
 
     const MonsterRules &monsterRules = gameRulesFor(m_pParty).monsters;
 
-    if (!monsterRules.placeMapMonsters(monsterRulesContext(), placements))
+    GameplayBolsterRuntimeContext context = monsterRulesContext();
+    context.visitSeed = m_sessionChestSeed;
+
+    if (!monsterRules.placeMapMonsters(context, placements))
     {
         return;
     }
@@ -21434,6 +21491,10 @@ void OutdoorWorldRuntime::refreshRulesetMonster(MapActorState &actor)
     actor.attack2DamageDiceRolls = bolster.attack2DamageDiceRolls;
     actor.attack2DamageDiceSides = bolster.attack2DamageDiceSides;
     actor.attack2DamageBonus = bolster.attack2DamageBonus;
+    actor.spell1SkillLevel = bolster.spell1SkillLevel;
+    actor.spell1SkillMastery = bolster.spell1SkillMastery;
+    actor.spell2SkillLevel = bolster.spell2SkillLevel;
+    actor.spell2SkillMastery = bolster.spell2SkillMastery;
     // Rules may give or take abilities with the difficulty (MAW's Hell ranged attack).
     applyOutdoorBolsterAbilityOverrides(actor, bolster, m_pSpellTable);
     actor.rulesetFacts = bolster.rulesetFacts;
@@ -25200,17 +25261,8 @@ std::vector<size_t> OutdoorWorldRuntime::spawnMonsters(const GameplayMonsterSpaw
         }
 
         // The rules' numbers again with the script's level, health and boss.
-        if (!actor.rulesetFacts.empty())
+        if (applySpawnRules(request, m_pParty, pStats, actor.rulesetFacts, bossSeed))
         {
-            actor.rulesetFacts.level += request.levelBonus;
-            actor.rulesetFacts.familyLevel += request.levelBonus;
-            actor.rulesetFacts.bossHealthMultiplier *= request.healthMultiplier;
-
-            if (request.boss)
-            {
-                monsterRules.makeBoss(actor.rulesetFacts, bossSeed, request.bossAffix);
-            }
-
             refreshRulesetMonster(actor);
             actor.currentHp = actor.maxHp;
             actor.displayName = monsterRules.actorDisplayName(actor.rulesetFacts, actor.displayName);

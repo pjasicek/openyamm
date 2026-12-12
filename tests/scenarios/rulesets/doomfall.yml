@@ -1,0 +1,34 @@
+id: rulesets.doomfall
+title: Doomfall scales Standard and MAW without compounding on load or a MAW difficulty change
+world: mm6
+mode: faithful
+tags: [rulesets, doomfall, maw]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:df_brutal:density_light:bosses_many"}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_count: {boss: true, min: 1}}
+  - spawn_actor: {monster_id: 181, near_party: true}
+  - assert: {actor_visible: {actor_index: last, current_hp: 40, max_hp: 40}}
+  - damage_actor: {actor_index: last, amount: 10}
+  - save_game: doomfall_standard
+  - load_game: doomfall_standard
+  - assert:
+      actor_count: {boss: true, min: 1}
+      actor_visible: {actor_index: last, current_hp: 30, max_hp: 40}
+  - load_map: {map: 6d01.blv}
+  - spawn_actor: {monster_id: 181, near_party: true}
+  - assert: {actor_visible: {actor_index: last, current_hp: 40, max_hp: 40}}
+  - damage_actor: {actor_index: last, amount: 25}
+  - save_game: doomfall_indoor
+  - load_game: doomfall_indoor
+  - assert: {actor_visible: {actor_index: last, current_hp: 15, max_hp: 40}}
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:hell:horizontal:df_brutal"}
+  - assert: {actor_visible: {actor_index: 0, max_hp: 156}}
+  - set_ruleset: {options: easy}
+  - assert: {actor_visible: {actor_index: 0, max_hp: 54}}
+  - save_game: doomfall_maw
+  - load_game: doomfall_maw
+  - assert: {actor_visible: {actor_index: 0, max_hp: 54}}
+  - new_game_flow: {start_map: oute3.odm}
+  - spawn_actor: {monster_id: 181, near_party: true}
+  - assert: {actor_visible: {actor_index: last, current_hp: 20, max_hp: 20}}

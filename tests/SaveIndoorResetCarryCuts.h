@@ -329,7 +329,23 @@ inline std::vector<size_t> summonerPetOffsets(const OpenYAMM::Game::GameSaveData
     return cuts;
 }
 
-// Cuts only versions 216's and 217's bytes from `bytes`, which must still be `save` as it serializes (a save turned into
+// Save 225 appended four bytes to the ruleset in the summary, before the name, preview and playthrough.
+inline void eraseDoomfall(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
+{
+    constexpr size_t SizeOffset = 12;
+    uint32_t size = 0;
+    std::memcpy(&size, bytes.data() + SizeOffset, sizeof(size));
+    const size_t tail = 3 * sizeof(uint64_t) + save.saveName.size() + save.previewBmp.size()
+        + save.playthroughId.size() + sizeof(double);
+    REQUIRE(size >= tail + 4);
+    size -= 4;
+    const size_t offset = SizeOffset + sizeof(size) + size - tail;
+    REQUIRE(offset + 4 <= bytes.size());
+    bytes.erase(bytes.begin() + std::ptrdiff_t(offset), bytes.begin() + std::ptrdiff_t(offset + 4));
+    std::memcpy(bytes.data() + SizeOffset, &size, sizeof(size));
+}
+
+// Cuts versions 216, 217 and 225 from `bytes`, which must still be `save` as it serializes (a save turned into
 // version 214 without indoor map states).
 inline void eraseSummonerPets(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
 {
@@ -341,6 +357,7 @@ inline void eraseSummonerPets(const OpenYAMM::Game::GameSaveData &save, std::vec
     {
         bytes.erase(bytes.begin() + std::ptrdiff_t(offset));
     }
+    eraseDoomfall(save, bytes);
 }
 
 // Cuts them from `bytes`, which must still be `save` as it serializes.
@@ -354,5 +371,6 @@ inline void erase(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t>
     {
         bytes.erase(bytes.begin() + std::ptrdiff_t(offset));
     }
+    eraseDoomfall(save, bytes);
 }
 }

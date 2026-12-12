@@ -2,10 +2,12 @@
 #include "game/content/ContentManifest.h"
 #include "game/content/ContentTableComposer.h"
 #include "game/data/GameDataLoader.h"
+#include "game/gameplay/CorpseLootRuntime.h"
 #include "game/gameplay/HouseServiceRuntime.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/items/ItemGenerator.h"
 #include "game/party/Party.h"
+#include "game/rules/ItemRules.h"
 #include "game/tables/ItemTable.h"
 
 #include <doctest/doctest.h>
@@ -124,6 +126,56 @@ TEST_CASE("a shop stocks its world's own equipment and artifacts, everything els
     CHECK(allowed("mm7") == std::set<uint32_t>{1, 2, 5, 6});
     // A request without a world is not filtered.
     CHECK(allowed("") == std::set<uint32_t>{1, 2, 3, 4, 5, 6});
+}
+
+TEST_CASE("Doomfall upgrades a successful monster drop once without creating new drops")
+{
+    const ItemTable table = loadTable({weightRow("1", 10), {"9", "item9", "0", "0", "0", "10", "0", "0"}});
+    const StandardItemEnchantTable standard;
+    const SpecialItemEnchantTable special;
+    Party party;
+    party.setItemTable(&table);
+    party.setItemEnchantTables(&standard, &special);
+    CorpseLoot corpse;
+    corpse.loot.itemKind = MonsterTable::LootItemKind::Weapon;
+    corpse.loot.itemLevel = 3;
+    corpse.loot.itemChance = 100;
+    corpse.seed = 123;
+    const auto drop = [&]() { return rollMonsterCarriedLoot("", corpse, &table, &party, "mm6").items; };
+    REQUIRE(drop().size() == 1);
+    CHECK(drop().front().itemId == 1);
+    party.setDoomfall({6, 4});
+    REQUIRE(drop().size() == 1);
+    CHECK(drop().front().itemId == 9);
+    corpse.boss = true;
+    REQUIRE(drop().size() == 1);
+    CHECK(drop().front().itemId == 9);
+    corpse.loot.itemChance = 0;
+    CHECK(drop().empty());
+}
+
+TEST_CASE("Doomfall loot upgrades respect the treasure cap and leave unrelated rolls alone")
+{
+    const ItemRules rules;
+    std::mt19937 rng(92);
+    ItemGenerationRequest request{.treasureLevel = 6, .mode = ItemGenerationMode::ChestLoot};
+    request.rollMonsterLootUpgrade({6}, rng);
+    CHECK_FALSE(request.upgradedAtCap);
+    request.mode = ItemGenerationMode::MonsterLoot;
+    request.rollMonsterLootUpgrade({}, rng);
+    CHECK_FALSE(request.upgradedAtCap);
+    CHECK(rng == std::mt19937(92));
+    request.rollMonsterLootUpgrade({6}, rng);
+    CHECK(request.upgradedAtCap);
+    CHECK(request.treasureLevel == 6);
+    std::mt19937 reference = rng;
+    for (int i = 0; i < 100; ++i)
+    {
+        const bool rare = std::uniform_int_distribution<int>(0, 99)(reference) < 10;
+        CHECK(rules.rollsRareItem(request, nullptr, rng) == rare);
+    }
+    request.allowRareItems = false;
+    CHECK_FALSE(rules.rollsRareItem(request, nullptr, rng));
 }
 
 TEST_CASE("random loot rolls from every world's items and shops keep their world's pool")

@@ -3475,6 +3475,7 @@ IndoorWorldRuntime::MapActorAiState buildIndoorMapActorAiState(
 
 void refreshIndoorMapActorAiStaticFields(
     IndoorWorldRuntime::MapActorAiState &state,
+    const MonsterRules &rules,
     const MapDeltaActor &actor,
     size_t actorIndex,
     const MonsterTable *pMonsterTable,
@@ -3495,7 +3496,7 @@ void refreshIndoorMapActorAiStaticFields(
 
     state.actorId = defaults.actorId;
     state.monsterId = defaults.monsterId;
-    state.displayName = defaults.displayName;
+    state.displayName = rules.actorDisplayName(actor.rulesetFacts, defaults.displayName);
     state.spriteFrameIndex = defaults.spriteFrameIndex;
     state.actionSpriteFrameIndices = defaults.actionSpriteFrameIndices;
     state.collisionRadius = defaults.collisionRadius;
@@ -4242,6 +4243,7 @@ void IndoorWorldRuntime::initialize(
     ++m_bloodSplatRevision;
     m_actorUpdateAccumulatorSeconds = 0.0f;
     m_actorHitFeedback.clear();
+    bossRuntime() = {};
     m_actorPathRuntimeSeconds = 0.0;
     m_actorPathPlansThisStep = 0;
     m_nextPositionRecoveryBatchSeconds = 0.0;
@@ -4256,6 +4258,7 @@ void IndoorWorldRuntime::initialize(
     m_runtimeGeometryCache.pathMapSnapshot.reset();
     invalidateRuntimeGeometryCache();
     dropRestingWorldItemsToFloor();
+    const size_t placedCount = mapDeltaData() != nullptr ? mapDeltaData()->actors.size() : 0;
     materializeInitialMonsterSpawns();
     // A map whose actors carry no ruleset facts yet is placed for the first time. Asked before the event state
     // applies: its actor sync gives every actor its facts.
@@ -4290,6 +4293,7 @@ void IndoorWorldRuntime::initialize(
 
     if (firstPlacement)
     {
+        growDoomfallPacks(placedCount);
         placeRulesetMapMonsters();
     }
 
@@ -4392,6 +4396,7 @@ void IndoorWorldRuntime::initialize(
     ++m_bloodSplatRevision;
     m_actorUpdateAccumulatorSeconds = 0.0f;
     m_actorHitFeedback.clear();
+    bossRuntime() = {};
     m_actorPathRuntimeSeconds = 0.0;
     m_actorPathPlansThisStep = 0;
     m_nextPositionRecoveryBatchSeconds = 0.0;
@@ -4406,6 +4411,7 @@ void IndoorWorldRuntime::initialize(
     m_runtimeGeometryCache.pathMapSnapshot.reset();
     invalidateRuntimeGeometryCache();
     dropRestingWorldItemsToFloor();
+    const size_t placedCount = mapDeltaData() != nullptr ? mapDeltaData()->actors.size() : 0;
     materializeInitialMonsterSpawns();
     // A map whose actors carry no ruleset facts yet is placed for the first time. Asked before the event state
     // applies: its actor sync gives every actor its facts.
@@ -4440,6 +4446,7 @@ void IndoorWorldRuntime::initialize(
 
     if (firstPlacement)
     {
+        growDoomfallPacks(placedCount);
         placeRulesetMapMonsters();
     }
 
@@ -5553,8 +5560,8 @@ void IndoorWorldRuntime::syncMapActorAiStates()
         MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
         const MonsterTable::MonsterStatsEntry *pStats = findIndoorActorStats(m_pMonsterTable, actor);
         const std::optional<GameplayMonsterBolsterResult> bolster = resolveActorBolster(actor);
-        // A fresh actor (unbolstered hit points) takes its bolstered health and reward.
-        const bool freshActor = bolster && actor.hp > 0 && actor.hp <= pStats->hitPoints;
+        // A new actor in a replica already carries its host's health, even if it arrived wounded.
+        const bool freshActor = !m_replica && bolster && actor.hp > 0 && actor.hp <= pStats->hitPoints;
 
         if (freshActor)
         {
@@ -5562,7 +5569,7 @@ void IndoorWorldRuntime::syncMapActorAiStates()
             actor.bolsterRewardMultiplier = bolster->rewardMultiplier;
         }
 
-        if (bolster)
+        if (bolster && !m_replica)
         {
             actor.rulesetFacts = bolster->rulesetFacts;
         }
@@ -20081,17 +20088,9 @@ std::vector<size_t> IndoorWorldRuntime::spawnMonsters(const GameplayMonsterSpawn
         MapDeltaActor &actor = pMapDeltaData->actors[spawned[index]];
 
         // The rules' numbers again with the script's level, health and boss.
-        if (!actor.rulesetFacts.empty())
+        if (applySpawnRules(request, m_pParty, findIndoorActorStats(m_pMonsterTable, actor),
+                actor.rulesetFacts, bossSeeds[index]))
         {
-            actor.rulesetFacts.level += request.levelBonus;
-            actor.rulesetFacts.familyLevel += request.levelBonus;
-            actor.rulesetFacts.bossHealthMultiplier *= request.healthMultiplier;
-
-            if (request.boss)
-            {
-                monsterRules.makeBoss(actor.rulesetFacts, bossSeeds[index], request.bossAffix);
-            }
-
             refreshRulesetMonster(spawned[index]);
             actor.hp = std::max(1, actor.rulesetFacts.maxHp);
             MapActorAiState &aiState = m_mapActorAiStates[spawned[index]];
@@ -22021,6 +22020,10 @@ void IndoorWorldRuntime::placeRulesetMapMonsters()
             .pFacts = &actor.rulesetFacts,
             .uniqueNameId = actor.uniqueNameIndex,
             .scripted = pStats != nullptr && m_actorBehaviors.scripted(actorIndex, int16_t(pStats->id)),
+            .protectedActor = actor.hp <= 0 || actor.posed || actor.carriedItemId != 0 || actor.ally == 999
+                || !actor.mm9CanReceiveDamage || actor.mm9Guard || actor.mm9Civilian
+                || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::Invisible)) != 0
+                || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::QuestTarget)) != 0,
         });
     }
 
@@ -22035,6 +22038,7 @@ void IndoorWorldRuntime::placeRulesetMapMonsters()
                 .pParty = m_pParty,
                 .bolsterMonstersEnabled = m_bolsterMonstersEnabled,
                 .playerCount = m_monsterHealthPlayerCount,
+                .visitSeed = m_sessionChestSeed,
             },
             placements))
     {
@@ -22248,6 +22252,7 @@ bool IndoorWorldRuntime::applyReplicaActor(size_t actorIndex, std::span<const ui
     // What a load works out for a monster from its tables: its sprites, its sizes, its strength under the rules.
     refreshIndoorMapActorAiStaticFields(
         aiState,
+        gameRulesFor(m_pParty).monsters,
         pMapDeltaData->actors[actorIndex],
         actorIndex,
         m_pMonsterTable,
@@ -27912,6 +27917,7 @@ void IndoorWorldRuntime::restoreSnapshot(const Snapshot &snapshot)
         {
             refreshIndoorMapActorAiStaticFields(
                 m_mapActorAiStates[actorIndex],
+                gameRulesFor(m_pParty).monsters,
                 pMapDeltaData->actors[actorIndex],
                 actorIndex,
                 m_pMonsterTable,
@@ -28732,6 +28738,76 @@ bool IndoorWorldRuntime::materializeTreasureSpawn(size_t spawnIndex, const Indoo
     return true;
 }
 
+void IndoorWorldRuntime::growDoomfallPacks(size_t placedCount)
+{
+    if (!m_pParty || !m_pParty->doomfall().density || !m_pIndoorMapData || !m_pMonsterTable
+        || !shouldMaterializeIndoorSpawnsOnInitialize(m_pMapDeltaData) || !mapDeltaData()->packReserve.empty())
+    {
+        return;
+    }
+
+    std::vector<MapDeltaActor> &actors = mapDeltaData()->actors;
+    const size_t originalCount = actors.size();
+    for (size_t index = 0; index < originalCount; ++index)
+    {
+        const MapDeltaActor &source = actors[index];
+        const MonsterTable::MonsterStatsEntry *pStats = findIndoorActorStats(m_pMonsterTable, source);
+        const MapActorAiState &state = m_mapActorAiStates[index];
+        if (!pStats || !state.hostileToParty || source.hp <= 0 || m_actorBehaviors.scripted(index, int16_t(pStats->id))
+            || (source.attributes & uint32_t(EvtActorAttribute::Invisible)) != 0)
+        {
+            continue;
+        }
+
+        DoomfallPack pack = doomfallPack(m_pParty->doomfall(), *pStats, index < placedCount ? &source : nullptr,
+            index, actors.size(), state.preciseX, state.preciseY, float(state.collisionRadius));
+        for (const auto &[x, y] : pack.candidates)
+        {
+            if (!pack.wanted)
+            {
+                break;
+            }
+            const std::optional<IndoorActorSpot> spot =
+                checkMapActorSpot(index, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr);
+            if (!spot || spot->sectorId != m_mapActorAiStates[index].sectorId)
+            {
+                continue;
+            }
+
+            RuntimeGeometryCache &geometry = runtimeGeometryCache();
+            const IndoorFloorSample floor = sampleIndoorFloor(*m_pIndoorMapData, geometry.vertices, x, y,
+                spot->footZ + 1.0f, 4.0f, 4096.0f, spot->sectorId, nullptr, &geometry.geometryCache);
+            constexpr uint32_t hazards = uint32_t(FaceAttribute::PressurePlate) | uint32_t(FaceAttribute::Fluid)
+                | uint32_t(FaceAttribute::Lava) | uint32_t(FaceAttribute::TriggerByMonster)
+                | uint32_t(FaceAttribute::TriggerByTouch);
+            if (!floor.hasFloor || (m_pIndoorMapData->faces[floor.faceIndex].attributes & hazards) != 0)
+            {
+                continue;
+            }
+
+            MapDeltaActor member = {};
+            member.diagnosticSourceActorIndex = actors.size();
+            member.name = pStats->name;
+            member.attributes = defaultActorAttributes(true);
+            member.hp = pStats->hitPoints;
+            member.hostilityType = actors[index].hostilityType;
+            member.monsterInfoId = member.monsterId = int16_t(pStats->id);
+            member.radius = actors[index].radius;
+            member.height = actors[index].height;
+            member.moveSpeed = uint16_t(pStats->speed);
+            member.x = int(x);
+            member.y = int(y);
+            member.z = int(std::ceil(spot->footZ));
+            member.sectorId = spot->sectorId;
+            member.group = actors[index].group;
+            member.leashRadius = actors[index].leashRadius;
+            actors.push_back(std::move(member));
+            syncMapActorAiStates();
+            --pack.wanted;
+        }
+    }
+}
+
 void IndoorWorldRuntime::materializeInitialMonsterSpawns()
 {
     if (!m_map
@@ -28753,7 +28829,8 @@ void IndoorWorldRuntime::materializeInitialMonsterSpawns()
 
     // The rules' share of the pack reserve (MAW's density in MM9), right after the scene's actors: the k-th appended
     // actor is reserve entry k, which the profile refresh of a load relies on.
-    const double densityFactor = gameRulesFor(m_pParty).monsters.packDensityFactor(*m_map);
+    const double densityFactor = gameRulesFor(m_pParty).monsters.packDensityFactor(*m_map)
+        * (m_pParty ? m_pParty->doomfall().reserveFactor() : 1.0);
 
     for (const MapDeltaPackReserveActor &reserve : pMapDeltaData->packReserve)
     {

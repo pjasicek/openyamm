@@ -112,6 +112,7 @@ void MenuDesignScreen::beginDesign(const std::string &screen)
         m_focus.clear();
         m_focusTargets.clear();
         m_pressed.clear();
+        m_draggedSlider.clear();
         m_scrollDragOffset.reset();
         m_contentDrag.reset();
     }
@@ -601,6 +602,80 @@ bool MenuDesignScreen::selectBox(const std::string &id, const Rect &rect, const 
     drawTextureColor(ArtRoot + "chevron_down.png",
                      {centerX - 6 * scale, centerY - 4 * scale, 12 * scale, 8 * scale}, color);
     return activated;
+}
+
+int MenuDesignScreen::stepSlider(const std::string &id, const Rect &rect, int current, int count, bool enabled)
+{
+    button(id, rect, "", "text_field", enabled);
+    if (enabled)
+    {
+        addGamepadTarget(rect, true);
+    }
+    const auto stepX = [&](int index)
+    { return rect.x + rect.width * float(index) / float(std::max(1, count - 1)); };
+    const float y = rect.y + rect.height / 2;
+    drawSolidRect({rect.x, y - 2, rect.width, 4}, 0xff273629u);
+    if (current >= 0)
+    {
+        drawSolidRect({rect.x, y - 2, stepX(current) - rect.x, 4}, 0xff6a93acu);
+    }
+    for (int index = 0; index < count; ++index)
+    {
+        drawSolidRect({stepX(index) - 1, y - 5, 2, 10}, index <= current ? 0xff6a93acu : 0xff3d5163u);
+    }
+    if (current >= 0)
+    {
+        drawSolidRect({stepX(current) - 4, y - 7, 8, 14}, 0xff7bbad8u);
+    }
+    int chosen = current;
+    if (const std::optional<float> position = sliderDragPosition(id, rect, enabled))
+    {
+        chosen = int(std::round(*position * float(count - 1)));
+    }
+    if (enabled && focused(id))
+    {
+        const int delta = int(keyPressed(SDL_SCANCODE_RIGHT)) - int(keyPressed(SDL_SCANCODE_LEFT));
+        if (delta != 0)
+        {
+            chosen = current < 0 ? count / 2 : std::clamp(current + delta, 0, count - 1);
+        }
+    }
+    return chosen;
+}
+
+std::optional<float> MenuDesignScreen::sliderDragPosition(const std::string &id, const Rect &rect, bool enabled)
+{
+    if (!leftMouseDown())
+    {
+        if (m_draggedSlider == id)
+        {
+            m_draggedSlider.clear();
+        }
+
+        return std::nullopt;
+    }
+
+    if (leftMouseJustPressed())
+    {
+        if (enabled && !modalOpen() && pointerInside(rect))
+        {
+            m_draggedSlider = id;
+            cancelContentDrag();
+        }
+        else if (m_draggedSlider == id)
+        {
+            m_draggedSlider.clear();
+        }
+    }
+
+    if (m_draggedSlider != id || !enabled || modalOpen())
+    {
+        return std::nullopt;
+    }
+
+    // The ends saturate half a thumb inside the track, and the pointer may leave the track while dragging.
+    const float inset = std::min(4.0f, rect.width / 4);
+    return std::clamp((mouseX() - rect.x - inset) / std::max(1.0f, rect.width - 2 * inset), 0.0f, 1.0f);
 }
 
 bool MenuDesignScreen::action(const std::string &id, bool enabled, const std::string &text)

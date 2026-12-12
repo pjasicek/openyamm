@@ -80,7 +80,6 @@ public:
     int reflectedDamage(const Party &party, size_t memberIndex, int damage, CombatDamageType type) const override;
     // Chain Lightning leaps on with one mastery less until Novice: Novice hits once, Grandmaster four times (DM:399-428).
     std::optional<SkillMastery> spellChainMastery(int spellId, SkillMastery mastery) const override;
-    std::optional<size_t> monsterAttackTarget(const Party &party, const ActorRulesetFacts &attacker) const override;
     // Members with Cover switched on and the mastery the attack needs each roll their chance; of those who succeed,
     // the one with the most HP takes the hit, and may store a Retaliation stack (COMBAT_SPEC.md §7.3).
     std::optional<CoverOutcome> coverMonsterAttack(Party &party, const MonsterAttackCover &attack) const override;
@@ -115,9 +114,6 @@ public:
     bool harmsFriendlyActors() const override;
     // The pets too, under the same preference.
     bool harmsPets() const override;
-    // A Swapper boss swaps places with every other living, visible, hostile monster in reach in turn and takes no
-    // damage, while there is one (Damage.lua:933-941).
-    bool deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const override;
     // Mist Form cuts physical damage taken by 75 % (DM:1729-1731).
     float mistFormPhysicalShare() const override;
     // The Doom modes and Austerity: 370 units a movement phase (MON:3663-3679).
@@ -129,14 +125,6 @@ public:
     float reviveRecoverySeconds(CharacterCondition worstCured) const override;
     // The party's Blades are physical (DM:519-522).
     CombatDamageType partySpellDamageType(uint32_t spellId, CombatDamageType tableType) const override;
-    void applyMonsterHitEffects(
-        Party &party,
-        IGameplayWorldRuntime *pWorld,
-        size_t memberIndex,
-        const ActorRulesetFacts &attacker,
-        uint32_t attackerActorId,
-        int appliedDamage,
-        CombatDamageType type) const override;
     // "Name hits Target for N points!", "shoots" for missiles, "inflicts N points killing Target!", an area spell's
     // "Spell hits for a total of N points!", with the spell named as the attacker, "(CRIT!)" and MAW's short numbers
     // (Damage.lua:1365-1430).
@@ -160,9 +148,6 @@ private:
         size_t actorIndex = 0;
     };
 
-    // partyFeet: the party the summoner fights (halfway to it the new monster appears).
-    void summonBossFamilyMember(IGameplayWorldRuntime &world, const GameplayRuntimeActorState &summoner,
-        const GameplayWorldPoint &partyFeet, std::mt19937 &rng) const;
     // MAW's artifact effects on the regeneration tick (every 5 game minutes) and its 2-second buff refresh.
     void updateArtifacts(Party &party, IGameplayWorldRuntime &world) const;
     // Counts the living hostile monsters around a place for the party in play (MawPartyRuntime).

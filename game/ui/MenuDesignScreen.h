@@ -48,6 +48,9 @@ class MenuDesignScreen : public MenuScreenBase
                 bool enabled = true, bool selected = false, const std::string &font = "fondamento");
     bool selectBox(const std::string &id, const Rect &rect, const std::string &value, bool enabled = true,
                    float logicalSize = 11.52f, const std::string &font = "menu_lucida");
+    // Returns the selected step. A custom value (-1) has no thumb until the player chooses a step.
+    int stepSlider(const std::string &id, const Rect &rect, int current, int count, bool enabled = true);
+    std::optional<float> sliderDragPosition(const std::string &id, const Rect &rect, bool enabled);
     void skin(const std::string &name, const Rect &rect, bool sliced = false, float padding = 0);
     void outline(const Rect &rect, uint32_t color);
     void confirm(const std::string &title, const std::string &body, std::vector<std::string> choices,
@@ -97,6 +100,7 @@ class MenuDesignScreen : public MenuScreenBase
         bool moving = false;
     };
     std::optional<ContentDrag> m_contentDrag;
+    std::string m_draggedSlider;
     std::string m_focus;
     std::string m_pressed;
     bool m_keyboardFocus = false;

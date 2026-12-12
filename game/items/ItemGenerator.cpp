@@ -252,6 +252,25 @@ void ItemGenerator::assignSpecialItemEnchants(InventoryItem &item, const ItemDef
     item.specialEnchantId = itemDefinition.specialItemSpecialEnchantId;
 }
 
+void ItemGenerationRequest::rollMonsterLootUpgrade(const DoomfallOptions &options, std::mt19937 &rng)
+{
+    const int chance = options.factors().lootUpgradePercent;
+    if (mode != ItemGenerationMode::MonsterLoot || treasureLevel < 1 || chance == 0
+        || (chance < 100 && std::uniform_int_distribution<int>(0, 99)(rng) >= chance))
+    {
+        return;
+    }
+
+    if (treasureLevel < 6)
+    {
+        ++treasureLevel;
+    }
+    else
+    {
+        upgradedAtCap = true;
+    }
+}
+
 std::optional<InventoryItem> ItemGenerator::generateRandomInventoryItem(
     const ItemTable &itemTable,
     const StandardItemEnchantTable &standardItemEnchantTable,

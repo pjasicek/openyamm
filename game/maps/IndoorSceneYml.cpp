@@ -3409,7 +3409,8 @@ std::optional<IndoorSceneData> IndoorSceneYmlLoader::loadFromText(
 bool IndoorSceneYmlLoader::applyOverlayFromText(
     IndoorSceneData &sceneData,
     const std::string &yamlText,
-    std::string &errorMessage) const
+    std::string &errorMessage,
+    bool packReserveOnly) const
 {
     YAML::Node rootNode;
 
@@ -3448,6 +3449,18 @@ bool IndoorSceneYmlLoader::applyOverlayFromText(
     {
         errorMessage = "kind must be \"indoor_scene_overlay\"";
         return false;
+    }
+
+    if (packReserveOnly)
+    {
+        const YAML::Node initial = rootNode["initial_state"];
+        if (initial && !initial.IsMap())
+        {
+            errorMessage = "initial_state must be a map";
+            return false;
+        }
+        return !initial || !initial["pack_reserve"]
+            || applyScenePackReserve(initial["pack_reserve"], sceneData.initialState, errorMessage);
     }
 
     if (!parseArenaDefinition(rootNode, sceneData.arena, errorMessage))

@@ -37,6 +37,10 @@ struct ItemGenerationRequest
     bool omnipotent = false;
     // The roll leaves a ruleset's bad-luck counters as they are (MAW: gear made for mercenaries on offer).
     bool sparesLuck = false;
+    // At grade six the ruleset spends the upgrade on rarity or enchantments instead.
+    bool upgradedAtCap = false;
+
+    void rollMonsterLootUpgrade(const DoomfallOptions &options, std::mt19937 &rng);
 };
 
 class ItemGenerator

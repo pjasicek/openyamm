@@ -148,7 +148,8 @@ MonsterInspectNumbers mawMonsterInspectNumbers(const MawRules &rules, const Mons
     {
         // A spell deals the monster's damage for its element (zzMaw-Monsters.lua:2037-2046).
         const int partyCount = query.pParty != nullptr ? int(std::max<size_t>(1, query.pParty->members().size())) : 5;
-        const double spellBase = mawMonsterBaseDamage(rules, facts, partyCount, query.spellDamageType);
+        const double spellBase = mawMonsterBaseDamage(rules, facts, partyCount, query.spellDamageType)
+            * rules.options().doomfall.factors().spell;
         numbers.spellDamage = damageRange(
             rules, query, spellBase * mapDamage * mawMonsterSpellMultiplier(query.spellId), query.spellDamageType);
     }

@@ -3,6 +3,9 @@
 #include "game/gameplay/GameplayBolsterRuntime.h"
 #include "game/party/Party.h"
 
+#include <algorithm>
+#include <cmath>
+
 namespace OpenYAMM::Game
 {
 uint64_t ExperienceRules::experienceForNextLevel(uint32_t level) const
@@ -27,8 +30,10 @@ uint32_t ExperienceRules::grantKillExperience(Party &party, const MonsterKillRew
         return 0;
     }
 
-    const uint32_t experience =
+    const uint32_t bolstered =
         gameplayBolsterExperienceReward(kill.baseExperience, kill.baseHitPoints, kill.bolsterRewardMultiplier);
+    const double factor = party.doomfall().killExperienceFactor() * (kill.facts.bossAffix != 0 ? 2 : 1);
+    const uint32_t experience = uint32_t(std::min(double(UINT32_MAX), std::round(bolstered * factor)));
 
     if (experience > 0)
     {

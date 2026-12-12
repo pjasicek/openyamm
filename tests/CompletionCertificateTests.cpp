@@ -219,6 +219,7 @@ TEST_CASE("a completion certificate shows the party, the variant of the path tak
 
     const CompletionCertificate certificate = buildCompletionCertificate(certificates[1], certificates, party);
     CHECK_FALSE(certificate.grand);
+    CHECK(certificate.doomfallLine.empty());
     CHECK_EQ(certificate.headline, "Antagarich Bows to the Dark");
     CHECK_EQ(certificate.text, "The Forge burns.");
     CHECK_EQ(certificate.partyLines, std::vector<std::string>{"Aldric, Level 40 Knight", "Mira, Level 38 Sorcerer"});
@@ -243,6 +244,25 @@ TEST_CASE("an original game's certificate words its lines as the original did")
         std::vector<std::string>{"Aldric the Level 40 Knight", "Mira the Level 38 Sorcerer"});
     CHECK_EQ(certificate.timeLine, "Total Time: 0 Years, 0 Months, 9 Days");
     CHECK_EQ(certificate.scoreLine, "Your score: 100000");
+}
+
+TEST_CASE("Doomfall has its own line on world and grand completion certificates")
+{
+    std::vector<CompletionCertificateDefinition> certificates = threeWorldCertificates();
+    certificates[0].layout.declared = true;
+    Party party = certifiedParty();
+    party.setDoomfall({5, 4, 4, false});
+    for (size_t index : {0u, 3u})
+    {
+        const CompletionCertificate certificate = buildCompletionCertificate(certificates[index], certificates, party);
+        CHECK_EQ(certificate.doomfallLine, "Doomfall Nightmare / Legion / Swarm (full rewards)");
+    }
+
+    party.setDoomfall({6, 0, 0, false});
+    CHECK_EQ(buildCompletionCertificate(certificates[0], certificates, party).doomfallLine,
+        "Doomfall Doom / Normal / Off");
+    party.setDoomfall({2, 0, 0, false});
+    CHECK(buildCompletionCertificate(certificates[0], certificates, party).doomfallLine.empty());
 }
 
 TEST_CASE("a certificate names the rules of a game played by a ruleset")

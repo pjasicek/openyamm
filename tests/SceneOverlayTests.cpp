@@ -1,6 +1,8 @@
 #include "doctest/doctest.h"
 
 #include "game/gameplay/CinematicLibrary.h"
+#include "game/gameplay/GameplayMonsterSpawn.h"
+#include "game/content/RulesetOptions.h"
 #include "game/indoor/IndoorMapData.h"
 #include "game/maps/IndoorSceneYml.h"
 #include "game/maps/MapLayoutIdentity.h"
@@ -254,6 +256,50 @@ TEST_CASE("a world overlay's actors do not void a ruleset's pack reserve made ag
     REQUIRE_MESSAGE(IndoorSceneYmlLoader{}.applyOverlayFromText(withActor, reserve, error), error);
     CHECK_EQ(withActor.initialState.actors.size(), sceneActors + 1);
     CHECK_EQ(withActor.initialState.packReserve.size(), plain.initialState.packReserve.size());
+}
+
+TEST_CASE("Doomfall reads the pack reserve alone, without changing Standard's placed actors")
+{
+    IndoorSceneData scene = loadIndoorScene("worlds/mm9/maps/bathhouse.scene.yml");
+    const size_t count = scene.initialState.actors.size();
+    const std::string mixed = readText("engine/rulesets/maw/maps/bathhouse_zz_maw.scene.yml")
+        + "\nauthored_content:\n  actors:" + OverlayActor + "\n";
+    std::string error;
+    REQUIRE_MESSAGE(IndoorSceneYmlLoader{}.applyOverlayFromText(scene, mixed, error, true), error);
+    CHECK_FALSE(scene.initialState.packReserve.empty());
+    CHECK_EQ(scene.initialState.actors.size(), count);
+}
+
+TEST_CASE("Doomfall scales each type of pack once, preserving protected placements and the population cap")
+{
+    DoomfallOptions options;
+    MapDeltaActor placed;
+    MonsterTable::MonsterStatsEntry stats;
+    stats.pictureName = "Dragon A";
+    const auto extras = [&](const MapDeltaActor *pPlacement, size_t index, size_t population = 100)
+    {
+        return doomfallPack(options, stats, pPlacement, index, population, 0, 0, 64).wanted;
+    };
+    CHECK_EQ(extras(nullptr, 0), 0);
+    options.density = 1;
+    CHECK_EQ(extras(nullptr, 0) + extras(nullptr, 1), 1);
+    CHECK_EQ(extras(&placed, 0) + extras(&placed, 1) + extras(&placed, 2) + extras(&placed, 3), 1);
+    options.density = 4;
+    CHECK_EQ(extras(nullptr, 0), 3);
+    CHECK_EQ(extras(nullptr, 0, 1499), 1);
+    CHECK_EQ(extras(nullptr, 0, 1500), 0);
+    CHECK_EQ(extras(&placed, 0) + extras(&placed, 1), 3);
+    placed.npcId = 1;
+    CHECK_EQ(extras(&placed, 1), 0);
+    placed.npcId = 0;
+    placed.uniqueNameIndex = 42;
+    CHECK_EQ(extras(&placed, 1), 0);
+    stats.pictureName = "zReactor";
+    CHECK_EQ(extras(nullptr, 1), 0);
+    stats.pictureName = "Xeen Gremlin I";
+    CHECK_EQ(extras(nullptr, 1), 3);
+    stats.aiType = MonsterTable::MonsterAiType::Wimp;
+    CHECK_EQ(extras(nullptr, 1), 0);
 }
 
 TEST_CASE("outdoor scene overlays append actors and floor items after the base map's")

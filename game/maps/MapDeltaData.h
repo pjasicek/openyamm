@@ -260,6 +260,8 @@ struct MapDeltaData
     // append those the rules' density factor reaches right after the scene's actors (before encounter spawns), so the
     // k-th appended actor is always reserve entry k.
     std::vector<MapDeltaPackReserveActor> packReserve;
+    // Part of the initial layout. The save keeps the setting with the party and the resulting actors with the map.
+    uint8_t doomfallDensity = 0;
     std::vector<MapDeltaSpriteObject> spriteObjects;
     std::vector<MapDeltaChest> chests;
     uint32_t doorSlotCount = 0;

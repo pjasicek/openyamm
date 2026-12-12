@@ -1237,7 +1237,21 @@ void LoadGameScreen::drawSaveDetails(const std::string &prefix, const SaveSlotSu
     {
         label(prefix + "SelectedMetadata",
             Engine::tr("{save}\nSaved {saved_at}", {{"save", pSlot->fileLabel}, {"saved_at", pSlot->savedAt}}));
-        label(prefix + "SelectedRuleset", pSlot->rulesetBadge);
+        const std::string id = prefix + "SelectedRuleset";
+        const auto *pBadge = m_designLayouts.findElement(id);
+        if (pBadge == nullptr || pSlot->rulesetBadge.empty())
+        {
+            return;
+        }
+        const Rect rect = designRect(id);
+        const float size = fontHeight(pBadge->fontName) * pBadge->textScale;
+        float scale = 1;
+        while (scale > 0.65f
+               && textBlockHeight(pSlot->rulesetBadge, pBadge->fontName, size * scale, rect.width) > rect.height)
+        {
+            scale -= 0.05f;
+        }
+        labelIn(id, rect, pSlot->rulesetBadge, 0, scale);
     }
 }
 
@@ -1644,8 +1658,8 @@ void LoadGameScreen::refreshSaveSlots()
         if (!summary.ruleset.isStandard())
         {
             slot.difficultyName = Engine::tr(rulesetDifficultyName(summary.ruleset.options.difficulty));
-            slot.rulesetBadge = describeRulesetSelection(summary.ruleset, slot.rulesetName);
         }
+        slot.rulesetBadge = describeRulesetSelection(summary.ruleset, slot.rulesetName);
 
         if (save.playthrough)
         {

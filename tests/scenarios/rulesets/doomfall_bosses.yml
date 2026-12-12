@@ -1,0 +1,37 @@
+id: rulesets.doomfall_bosses
+title: Doomfall uses MAW powers in Standard and enables map bosses below MAW difficulty
+world: mm6
+mode: faithful
+tags: [rulesets, doomfall, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: standard:bosses_many
+  - assert:
+      actor_count: {boss: true, min: 1}
+  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 15}
+  - assert:
+      actor_count: {name: Broodlord Mercenary Captain, boss: true, min: 1}
+  - advance_runtime: {seconds: 0.1}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      actor_count: {name: Broodling Mercenary Captain, boss: true, min: 3, max: 3}
+  - load_map: {map: 6d01.blv}
+  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 13}
+  - assert:
+      actor_count: {name: Swift Mercenary Captain, boss: true, min: 1}
+  - damage_actor: {actor_index: last, amount: 40}
+  - spawn_actor: {monster_id: 195, near_party: true}
+  - damage_actor: {actor_index: last, amount: 40}
+  - save_game: wounded_doomfall
+  - load_game: wounded_doomfall
+  - assert:
+      actor_count: {name: Swift Mercenary Captain, boss: true, hurt: true, min: 1}
+  - assert:
+      actor_count: {monster_id: 195, boss: false, hurt: true, min: 1}
+  - new_game_flow:
+      start_map: 6d01.blv
+      ruleset: maw:normal:bosses_many
+  - assert:
+      actor_count: {boss: true, min: 1}

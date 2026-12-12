@@ -25,6 +25,32 @@ constexpr std::array<OptionNames, 6> DifficultyNames = {{
     {"nightmare", Engine::trNoop("Nightmare")},
 }};
 
+constexpr std::array<OptionNames, 7> DoomfallDifficultyNames = {{
+    {"df_very_easy", Engine::trNoop("Very Easy")},
+    {"df_easy", Engine::trNoop("Easy")},
+    {"df_normal", Engine::trNoop("Normal")},
+    {"df_hard", Engine::trNoop("Hard")},
+    {"df_brutal", Engine::trNoop("Brutal")},
+    {"df_nightmare", Engine::trNoop("Nightmare")},
+    {"df_doom", Engine::trNoop("Doom")},
+}};
+
+constexpr std::array<OptionNames, 5> DensityNames = {{
+    {"density_normal", Engine::trNoop("Normal")},
+    {"density_light", Engine::trNoop("Light")},
+    {"density_plenty", Engine::trNoop("Plenty")},
+    {"density_horde", Engine::trNoop("Horde")},
+    {"density_legion", Engine::trNoop("Legion")},
+}};
+
+constexpr std::array<OptionNames, 5> BossNames = {{
+    {"bosses_off", Engine::trNoop("Off")},
+    {"bosses_rare", Engine::trNoop("Rare")},
+    {"bosses_some", Engine::trNoop("Some")},
+    {"bosses_many", Engine::trNoop("Many")},
+    {"bosses_swarm", Engine::trNoop("Swarm")},
+}};
+
 constexpr std::array<OptionNames, 2> ProgressionNames = {{
     {"free", Engine::trNoop("Free")},
     {"horizontal", Engine::trNoop("Horizontal")},
@@ -66,6 +92,81 @@ const OptionNames &optionNames(const std::array<OptionNames, Count> &names, Enum
     const size_t index = static_cast<size_t>(value);
     return names[index < names.size() ? index : 0];
 }
+}
+
+std::string_view doomfallDifficultyName(uint8_t difficulty)
+{
+    return optionNames(DoomfallDifficultyNames, difficulty).name;
+}
+
+std::string_view doomfallDensityName(uint8_t density)
+{
+    return optionNames(DensityNames, density).name;
+}
+
+std::string_view doomfallBossesName(uint8_t bosses)
+{
+    return optionNames(BossNames, bosses).name;
+}
+
+DoomfallDifficultyFactors DoomfallOptions::factors() const
+{
+    constexpr std::array<DoomfallDifficultyFactors, DoomfallDifficultyNames.size()> Factors = {{
+        // Health, attack damage, movement speed, spell skill, bonus kill XP %, loot upgrade chance %.
+        {0.5, 0.6, 1, 0.75},
+        {0.75, 0.8, 1, 0.9},
+        {1, 1, 1, 1},
+        {1.5, 1.25, 1.05, 1.1, 10, 25},
+        {2, 1.5, 1.1, 1.2, 20, 50},
+        {3, 1.8, 1.15, 1.3, 35, 75},
+        {4, 2.2, 1.2, 1.4, 50, 100},
+    }};
+    return Factors.at(difficulty);
+}
+
+double DoomfallOptions::encounterFactor() const
+{
+    constexpr std::array<double, DensityNames.size()> Factors = {1, 1.5, 2, 3, 4};
+    return Factors.at(density);
+}
+
+double DoomfallOptions::reserveFactor() const
+{
+    constexpr std::array<double, DensityNames.size()> Factors = {1, 1.25, 1.5, 2, 2.5};
+    return Factors.at(density);
+}
+
+double DoomfallOptions::rewardFactor() const
+{
+    constexpr std::array<double, DensityNames.size()> Factors = {1, 0.75, 0.55, 0.4, 0.3};
+    return densityRewards ? Factors.at(density) : 1;
+}
+
+double DoomfallOptions::killExperienceFactor() const
+{
+    return rewardFactor() * (100 + factors().killXpBonusPercent) / 100;
+}
+
+std::string DoomfallOptions::optionIds() const
+{
+    std::string ids;
+    if (difficulty != 2)
+    {
+        ids += " " + std::string(DoomfallDifficultyNames.at(difficulty).id);
+    }
+    if (density != 0)
+    {
+        ids += " " + std::string(DensityNames.at(density).id);
+    }
+    if (bosses != 0)
+    {
+        ids += " " + std::string(BossNames.at(bosses).id);
+    }
+    if (density != 0 && !densityRewards)
+    {
+        ids += " full_rewards";
+    }
+    return ids;
 }
 
 bool RulesetOptions::difficultyLocked() const
@@ -263,6 +364,22 @@ bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options)
         {
             options.challengeMode = *challengeMode;
         }
+        else if (const auto level = parseOption<uint8_t>(DoomfallDifficultyNames, id))
+        {
+            options.doomfall.difficulty = *level;
+        }
+        else if (const auto density = parseOption<uint8_t>(DensityNames, id))
+        {
+            options.doomfall.density = *density;
+        }
+        else if (const auto bosses = parseOption<uint8_t>(BossNames, id))
+        {
+            options.doomfall.bosses = *bosses;
+        }
+        else if (id == "full_rewards")
+        {
+            options.doomfall.densityRewards = false;
+        }
         else if (id == "randomizer")
         {
             options.randomizer = true;
@@ -294,6 +411,9 @@ bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options)
 bool rulesetOptionsValid(const RulesetOptions &options)
 {
     return static_cast<size_t>(options.difficulty) < DifficultyNames.size()
+        && options.doomfall.difficulty < DoomfallDifficultyNames.size()
+        && options.doomfall.density < DensityNames.size()
+        && options.doomfall.bosses < BossNames.size()
         && static_cast<size_t>(options.progression) < ProgressionNames.size()
         && static_cast<size_t>(options.challengeMode) < ChallengeModeNames.size()
         && static_cast<size_t>(options.preferences.lootFilter.preset) < LootFilterPresetNames.size()
@@ -303,37 +423,49 @@ bool rulesetOptionsValid(const RulesetOptions &options)
 
 std::string describeRulesetSelection(const RulesetSelection &selection, const std::string &rulesetName)
 {
-    if (selection.isStandard())
+    std::string badge;
+    if (!selection.isStandard())
     {
-        return selection.options.soloRun ? Engine::tr("Solo run") : std::string();
-    }
-
-    // The ruleset's name (ruleset.yml English, or already shown text from the save list) and its options, each in
-    // the interface language.
-    std::string badge = rulesetName.empty() ? selection.id : Engine::localizeKnown(rulesetName);
-    badge += " · ";
-    badge += Engine::tr("{difficulty} difficulty",
-        {{"difficulty", Engine::tr(rulesetDifficultyName(selection.options.difficulty))}});
-    badge += " · ";
-    badge += Engine::tr("{progression} progression",
-        {{"progression", Engine::tr(rulesetProgressionName(selection.options.progression))}});
-
-    if (selection.options.challengeMode != RulesetChallengeMode::None)
-    {
+        badge = rulesetName.empty() ? selection.id : Engine::localizeKnown(rulesetName);
         badge += " · ";
-        badge += Engine::tr(rulesetChallengeModeName(selection.options.challengeMode));
-    }
-
-    if (selection.options.randomizer)
-    {
+        badge += Engine::tr("{difficulty} difficulty",
+            {{"difficulty", Engine::tr(rulesetDifficultyName(selection.options.difficulty))}});
         badge += " · ";
-        badge += Engine::tr("Randomizer");
-    }
+        badge += Engine::tr("{progression} progression",
+            {{"progression", Engine::tr(rulesetProgressionName(selection.options.progression))}});
 
+        if (selection.options.challengeMode != RulesetChallengeMode::None)
+        {
+            badge += " · ";
+            badge += Engine::tr(rulesetChallengeModeName(selection.options.challengeMode));
+        }
+
+        if (selection.options.randomizer)
+        {
+            badge += " · ";
+            badge += Engine::tr("Randomizer");
+        }
+    }
     if (selection.options.soloRun)
     {
-        badge += " · ";
+        if (!badge.empty())
+        {
+            badge += " · ";
+        }
         badge += Engine::tr("Solo run");
+    }
+
+    const DoomfallOptions &doomfall = selection.options.doomfall;
+    if (doomfall.active())
+    {
+        if (!badge.empty())
+        {
+            badge += " · ";
+        }
+        badge += Engine::tr("Doomfall {difficulty} / {density} / {bosses}",
+            {{"difficulty", Engine::tr(doomfallDifficultyName(doomfall.difficulty))},
+                {"density", Engine::tr(doomfallDensityName(doomfall.density))},
+                {"bosses", Engine::tr(doomfallBossesName(doomfall.bosses))}});
     }
 
     return badge;

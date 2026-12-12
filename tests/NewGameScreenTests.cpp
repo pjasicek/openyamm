@@ -138,6 +138,26 @@ struct NewGameScreenTestAccess
         return screen.continentOffered(key);
     }
 
+    static void chooseDoomfall(NewGameScreen &screen)
+    {
+        screen.loadRulesets();
+        const auto maw = std::find_if(screen.m_rulesets.begin(), screen.m_rulesets.end(),
+            [](const RulesetDefinition &ruleset) { return ruleset.id == MawRulesetId; });
+        REQUIRE(maw != screen.m_rulesets.end());
+        screen.m_ruleset.options.doomfall.difficulty = 4;
+        screen.switchRuleset(*maw);
+        CHECK(screen.m_ruleset.options.doomfall.difficulty == 4);
+        screen.m_ruleset.options.difficulty = RulesetDifficulty::Hell;
+        screen.m_ruleset.options.doomfall.density = 3;
+        screen.m_ruleset.options.doomfall.bosses = 2;
+        screen.m_ruleset.options.doomfall.densityRewards = false;
+        CHECK(maw->offers(screen.m_ruleset.options));
+        screen.switchRuleset(standardRulesetDefinition());
+        CHECK(standardRulesetDefinition().offers(screen.m_ruleset.options));
+        screen.selectContinent("antagarich");
+        screen.confirmCreation();
+    }
+
     static size_t candidateCountFor(NewGameScreen &screen, const std::string &key)
     {
         screen.selectContinent(key);
@@ -210,6 +230,26 @@ TEST_CASE("party creation offers all starting characters with continent-specific
             CHECK(options.ruleset.isStandard());
         }, {}, {});
     NewGameScreenTestAccess::checkAllContinents(screen, data, createdParty, startingContinentId);
+}
+
+TEST_CASE("Doomfall follows the party across new-game ruleset switches while MAW difficulty stays with MAW")
+{
+    using namespace OpenYAMM::Game;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    OpenYAMM::Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, "mm6"));
+    GameDataLoader loader;
+    REQUIRE(loader.loadForHeadlessGameplay(assets));
+    GameDataRepository data;
+    data.bind(loader);
+    RulesetSelection created;
+    NewGameScreen screen(assets, nullptr, data, false, false, true,
+        [&](const std::vector<Character> &, const NewGameOptions &options) { created = options.ruleset; }, {}, {});
+    NewGameScreenTestAccess::chooseDoomfall(screen);
+    CHECK(created.isStandard());
+    CHECK(created.options.difficulty == standardRulesetDefinition().defaultOptions().difficulty);
+    const DoomfallOptions expected{4, 3, 2, false};
+    CHECK(created.options.doomfall == expected);
 }
 
 TEST_CASE("party creation sheet adds, removes and edits adventurers")

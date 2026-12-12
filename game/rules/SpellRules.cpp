@@ -3,6 +3,7 @@
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/ArcaneSpellRules.h"
+#include "game/rules/BossAffixes.h"
 #include "game/rules/CrowdControlDiminishing.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/SpellTable.h"
@@ -93,9 +94,9 @@ SpellSplash SpellRules::spellSplash(uint32_t, SkillMastery) const
     return {};
 }
 
-bool SpellRules::ignoresCrowdControl(const ActorRulesetFacts &) const
+bool SpellRules::ignoresCrowdControl(const ActorRulesetFacts &target) const
 {
-    return false;
+    return mawIgnoresCrowdControl(target);
 }
 
 bool SpellRules::castSourceBuff(Party &, uint32_t, BuffSource) const
@@ -213,6 +214,11 @@ SpellTooltipText SpellRules::spellTooltip(const Party &, const Character &caster
 
 std::optional<float> SpellRules::crowdControlSeconds(const CrowdControlCast &cast) const
 {
+    if (cast.pTargetFacts != nullptr && ignoresCrowdControl(*cast.pTargetFacts))
+    {
+        return 0.0f;
+    }
+
     // A boss-modifier monster: MAW's durations and diminishing returns.
     if (cast.pBossHistory != nullptr)
     {

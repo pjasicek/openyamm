@@ -1,9 +1,9 @@
 # Mutators: difficulty, density and bosses (from Doomfall)
 
-Status (2026-12-08): design. Part of [the HotN project](README.md), phases H1 and H2.
-
-Three sliders chosen at party creation, applied on top of whichever ruleset the game uses (Standard or MAW), saved
-with the game and fixed after the start. They need no art and work in every world.
+Implemented 2026-12-12. Open **New Game → Doomfall** at the continent selection screen. The settings follow the
+party if you switch rulesets before starting. They apply to party and solo games under Standard MMMerge and MAW,
+including MM6, MM7, MM8, MM9, Xeen and Hesper. During play, **Settings → Gameplay → Doomfall** shows the active
+settings. The Load screen shows the three choices.
 
 ## What Doomfall does (source behaviour)
 
@@ -28,64 +28,47 @@ Known weaknesses we do not copy:
   knockback, two affixes sharing one state).
 - Bosses are not synced in co-op; difficulty refills a monster's HP when it re-applies.
 
-## Our design
+## Native implementation
 
-### The options
+The independent settings live in `RulesetOptions::doomfall`. Save version 225 stores them in the summary.
+Earlier saves keep Normal difficulty, Normal density, Off for bosses and the reward adjustment enabled.
+Existing play stays unchanged at these defaults. The settings are fixed at creation. MAW’s own difficulty can
+still change when its rules allow it. Co-op admission requires matching Doomfall options. The host rolls the
+monsters, including bosses. Replicas receive their facts, while Leecher and Shadow measure each player’s distance.
 
-A `GameMutators` record inside `RulesetSelection` (`game/content/RulesetOptions.h`; saved at `SaveGame.cpp:5686`, save
-version bump), shown in its own section of the Rules panel (`NewGameScreen::drawRulesPanel`, layout
-`gameplay/ruleset_rules`) for every ruleset, Standard included, read-only in the in-game settings, on the Load screen
-badge (`describeRulesetSelection`) and in co-op admission. Default: everything off, so an unchanged game is exactly as
-today.
-
-| Field | Values | Default |
-|---|---|---|
-| `difficulty` | Very Easy, Easy, Normal, Hard, Brutal, Nightmare, Doom (7) | Normal |
-| `density` | Normal, Light, Plenty, Horde, Legion (5; more after the performance pass) | Normal |
-| `bosses` | Off, Rare, Some, Many, Swarm (5) | Off |
-| `density_rewards` | scale experience and gold with density | on |
-
-Names go through `Engine::tr()`. Fewer, clearer levels than Doomfall's twelve; the numbers live in one data file,
-`assets_dev/engine/data_tables/mutators.yml`, so balance is tuned without code.
+For scenarios use a scalar such as `ruleset: "standard:df_brutal:density_plenty:bosses_some"` or
+`ruleset: "maw:hell:horizontal:df_easy:density_horde:bosses_many:full_rewards"`. The command line uses
+`--ruleset mmerge:df_brutal:density_plenty:bosses_some` for Standard. The ids and factors used by the UI and game
+are in `game/content/RulesetOptions.cpp`.
 
 ### Difficulty
 
-Applied in the non-virtual wrapper `MonsterRules::resolveMonster` (`game/rules/MonsterRules.cpp:12`), after the
-ruleset's own resolve and the co-op health factor already there, so it holds under every ruleset and every spawn path
-(placed, encounter, summoned, refilled).
+`MonsterRules::resolveMonster` applies these factors after the ruleset resolves the monster. A reload or a change
+to MAW difficulty resolves the original stats again. The attack multiplier scales the average die and the bonus.
+MAW also uses its own attack values and computes damage for player-school spells directly. The inspect panel uses
+the same numbers. The extra HP stays out of Standard bolster rewards and MAW’s kill XP calculation.
 
-| Level | HP | Damage (dice and bonus) | Speed | Spell skill |
-|---|---|---|---|---|
-| Very Easy | x0.5 | x0.6 | x1.0 | x0.75 |
-| Easy | x0.75 | x0.8 | x1.0 | x0.9 |
-| Normal | x1.0 | x1.0 | x1.0 | x1.0 |
-| Hard | x1.5 | x1.25 | x1.05 | x1.1 |
-| Brutal | x2.0 | x1.5 | x1.1 | x1.2 |
-| Nightmare | x3.0 | x1.8 | x1.15 | x1.3 |
-| Doom | x4.0 | x2.2 | x1.2 | x1.4 |
+| Level | HP | Damage (dice and bonus) | Speed | Spell skill | Kill XP bonus | Loot upgrade chance |
+|---|---|---|---|---|---|---|
+| Very Easy | x0.5 | x0.6 | x1.0 | x0.75 | — | — |
+| Easy | x0.75 | x0.8 | x1.0 | x0.9 | — | — |
+| Normal | x1.0 | x1.0 | x1.0 | x1.0 | — | — |
+| Hard | x1.5 | x1.25 | x1.05 | x1.1 | +10% | 25% |
+| Brutal | x2.0 | x1.5 | x1.1 | x1.2 | +20% | 50% |
+| Nightmare | x3.0 | x1.8 | x1.15 | x1.3 | +35% | 75% |
+| Doom | x4.0 | x2.2 | x1.2 | x1.4 | +50% | 100% |
 
-- Multipliers, not a flat bonus by map level: every monster keeps its own place in the curve.
-- Experience and gold are not touched by difficulty (as in Doomfall); keep the HP factor out of
-  `gameplayBolsterRewardMultiplier`, or Standard's experience would grow with it.
-- Under MAW the slider is offered too and multiplies MAW's result; MAW's own difficulty stays the main control. The
-  Rules panel says so.
-- A starting table of numbers; H1 ends with a balance pass on a fresh party through New Sorpigal, the Goblinwatch, and
-  one mid-game dungeon of each world.
+The kill XP bonus multiplies the usual award after MAW’s cap and stacks with the density adjustment.
+For example, Doom with Horde and density scaling on pays 60% XP and 40% gold per kill. Turning scaling off
+gives 150% XP and 100% gold. Quest XP stays unchanged.
+
+When a monster or boss drops a random item, an upgrade raises its treasure grade by one. For drops already
+at grade six, an upgrade raises Standard’s rare-item roll from 5% to 10% where allowed, or adds one tier to
+MAW’s enchantment and rarity roll. The monster’s drop level and the item drop chance stay the same.
+Ordinary devils in Standard’s Hive give bonus XP but have no random item roll. Chests, fixed drops, crafting
+materials and shops keep their usual rules. Previously rolled items, including those seen with Telepathy, stay put.
 
 ### Density
-
-Two sources, both safe by construction:
-
-1. **Spawn points** (cheap, every MM6-8 map): a count factor on the map's `encounter1-3` minimum and maximum
-   (`game/tables/MapStats.h:31-94`) next to `adjustMapEncounters` (Outdoor `OutdoorWorldRuntime.cpp:5203`, Indoor
-   `IndoorWorldRuntime.cpp:4137, 4294`). Spawn points were placed by the original designers, so more monsters there is
-   always valid ground.
-2. **Placed-monster reserves** (H2): offline-generated copies of placed monsters, checked by the same rules as
-   `tools/maw/mm9_pack_reserve.py` (no doors, plates, water or walls; floor reachable). Today reserves exist only for
-   MM9 and Xeen dungeons, indoors, and load only in MAW games (`<stem>_zz_maw.scene.yml`, `pack_reserve`, parsed at
-   `IndoorSceneYml.cpp:2634`, applied in `IndoorWorldRuntime::materializeInitialMonsterSpawns`, `:27493`). H2 moves
-   them to engine scope, generates them for MM6-8, adds outdoor support in `OutdoorWorldRuntime`, and lets
-   `packDensityFactor` combine MAW's factor with the mutator's.
 
 | Level | Spawn-point factor | Reserve factor |
 |---|---|---|
@@ -95,78 +78,41 @@ Two sources, both safe by construction:
 | Horde | x3 | 2.0 |
 | Legion | x4 | 2.5 |
 
-- **Rewards**: with `density_rewards` on, experience and gold per kill are divided by the level's monster factor
-  (x1, 0.75, 0.55, 0.4, 0.3), at `Party::grantMonsterKillExperience` (`Party.cpp:4041`) and the two corpse-gold sites
-  (`OutdoorWorldRuntime.cpp:23013`, `IndoorWorldRuntime.cpp:23889`).
-- **Saves**: reserve copies are part of the map's initial state, so a map's layout identity follows the density level
-  (`devdocs/SAVED_MAP_STATE_IDENTITY.md`); changing it is impossible after the start anyway.
-- **Performance gate before more levels**: about 7-18 µs per active monster per AI step and 157 µs for 200 actors
-  (`devdocs/mm9_rework/monster_ai/OPENYAMM_AI_CURRENT.md:306`); New Sorpigal already holds about 230 monsters; co-op
-  sends about 30 kB/s for 100 moving monsters. Measure New Sorpigal, 6d01 and one MM8 outdoor map at x3 and x4 (FPS,
-  AI time, memory, co-op bandwidth) before adding Doomfall's "Swarm" and "Flood".
+These are upper targets. On maps with precomputed reserves (MM9 and Xeen dungeons), Standard reads only the
+`pack_reserve` from the engine’s MAW scene file. MAW multiplies its own density by the reserve factor. A map
+can run out of checked positions before the requested level, so Horde and Legion may give the same population.
+
+Elsewhere, during the initial fill, the world checks candidate positions near eligible hostile groups using its
+collision checks. A successful placement creates a fresh monster of the same type. This keeps the original actor
+indices and avoids copying a quest item, NPC identity or script state. The runtime stops adding monsters at 1,500.
+Tight spaces can produce fewer. Refills repeat placement. Saved maps keep their actors and the density is part of
+the layout identity. Summons during play do not grow the pack.
+
+With **Scale XP and gold with density** on, the selected level gives 100%, 75%, 55%, 40% or 30% of normal
+kill XP and rolled monster gold respectively. This depends on the selected level, even on a sparse map.
+Quest rewards, chest gold and the proceeds of MAW’s loot filter keep their own rules. `full_rewards` turns off
+the adjustment.
 
 ### Bosses
 
-**One affix catalogue for MAW and the mutator.** MAW's 14 affixes live inside its combat and monster rules today
-(`game/rules/maw/MawMonsterRules.h:47-55`, data in `devdocs/maw/data/bosses.yml`). Lift them into a shared
-`BossAffixes` system with the affix id saved on the actor, and describe affixes as data
-(`assets_dev/engine/data_tables/boss_affixes.yml`): a small set of parameterised kinds and named presets.
+**Off** leaves each ruleset’s native boss selection alone. Rare, Some, Many and Swarm use one boss per 200, 120,
+60 or 30 eligible hostiles, rounded up, with at least five candidates and a cap of 20 before MAW map modifiers.
+Under MAW this replaces the normal frequency and also works on Easy and Normal. The rules prefer C-tier monsters,
+then choose among the remaining eligible rows. Scripted actors, named NPCs, quest targets and protected actors
+stay out of the draw.
 
-| Kind | Doomfall presets | MAW presets | Engine support today |
-|---|---|---|---|
-| On-hit condition | Enfeebler (Weak), Morpheus (Asleep), Terror (Afraid), Brewmaster (Drunk), Horror (Insane), Paralyse, Petrify, Voodoo (Zombie), Venomous, Plagueborn, Punisher (Eradicated under 30 %) | Venomous, Plagueborn, Fixator (Weak) | conditions exist; `spell_conditions` modifier is the pattern |
-| On-hit damage | Bleeder (+10 % of max HP), Smasher (33 % x3), Lifedrinker, ManaVampire, Souldrinker (ages) | Exploding | new kind |
-| Defence | Elusive (33 % parry), Diamondskin, Stormshell (only melee hurts), Thorn, Reflecting, Adamantite | Thorn, Reflecting, Adamantite | MAW code |
-| Aura (timer, radius) | Immolator, Stinky, Leecher, ManaLeecher, Mudguard (slows), Demoralizer, Shadow, Watcher | Leecher, Shadow | MAW code (`updateMonsters`) |
-| Movement | Blinker, VoidStalker, Swapper, Puller, Ironram, Skyshaker, Swift | Swapper, Puller, Swift | `blink`, `charge` modifiers; MAW code |
-| Summons | Summoner, Clayey (adds at 80/60/40/20 % and on death), Broodlord | Summoner, Broodlord, Broodling | `summon` in actor scripting |
-| Healing | Healer, Regenerating, Survivor (one full heal) | Regenerating | MAW code |
-| Ally auras | Chieftain, WrathAnimator, Veilmaster, Woundweaver, PainDiffuser, ShellGuardian (off in Doomfall) | — | later; `ward` heals in actor scripting are close |
+Both rulesets use MAW’s 18 regular powers and the Broodlord, Broodling and Omnipotent special bosses.
+`game/rules/BossAffixes.cpp` owns the rolls and shared powers, `BossRuntime.cpp` handles healing, auras and hatching.
+`ActorRulesetFacts` keeps the affix, hidden Cryptic power and rolled multipliers in saves and replicas.
+The name, skull, available affix icons and draw scale are shared. Standard keeps its own combat and progression,
+with double kill XP, triple gold dice and a guaranteed equipment roll one tier above the map, capped at six.
+MAW keeps its own level, damage, loot and challenge rules.
 
-- **Who and how many**: per map at first entry and at each refill, ceil((hostile monsters - 30) / N) bosses with N from
-  the slider (Rare 200, Some 120, Many 60, Swarm 30), capped at 20. Candidates: hostile, unnamed, not AI "Wimp", not a
-  quest monster; the boss takes the C tier of its family.
-- **Elite**: 15 % of bosses take two or three compatible affixes from a combo list; HP a further x1.25.
-- **Stats**: HP x2.5-4, damage x1.2-1.4 (MAW's curve), after the difficulty slider.
-- **Saved per actor**: a new `ActorMutatorFacts` (affix ids, elite flag, seed), separate from `ActorRulesetFacts`, so
-  "empty under Standard" keeps its meaning. Travels to co-op replicas with the actor record.
-- **Presentation**: name "<Affix> <Monster>" through `tr()` with placeholders; the boss skull and an affix badge on the
-  health bar (`healthBarBadges`); drawn x1.3; a colour overlay per affix kind (the actor material overlay of
-  [MODELS_3D.md](MODELS_3D.md), shared with Rise of Baa's infected); aura affixes show a ground effect from the effect
-  library. Non-virtual wrappers combine ruleset and mutator for name, badges and scale.
-- **Rewards**: gold x3, one guaranteed item one level above the map's (MAW's rule), experience x2. Doomfall gives no
-  extra experience, which makes bosses a pure cost; ours should pay.
-- **MAW**: mutator bosses are off under MAW until decided otherwise (README, D3).
+### Checks
 
-### Quality-of-life options
-
-Not part of the first build. If wanted later: auto-repair as an option on the existing Repair skill, and friendly-fire
-protection through `CombatRules::harmsFriendlyActors()`.
-
-## Work items
-
-| # | Item | Size | Where |
-|---|---|---|---|
-| M1 | `GameMutators` in `RulesetSelection`, save version, Load badge, admission | S-M | `RulesetOptions.h`, `SaveGame.cpp:5686`, co-op admission |
-| M2 | Rules panel section for every ruleset; locked after the start | M | `NewGameScreen.cpp:2206`, `MainMenuScreen.cpp:905` |
-| M3 | `mutators.yml` and its loader | S | `GameDataLoader` |
-| M4 | Difficulty in `resolveMonster`, kept out of the reward multiplier; boss HP cap | S-M | `MonsterRules.cpp:12` |
-| M5 | Spawn-point density factor | S | `adjustMapEncounters` call sites |
-| M6 | Experience and gold scaling | S | `Party.cpp:4041`, corpse gold sites |
-| M7 | `ActorMutatorFacts`, saved and sent to replicas | M | actor save record |
-| M8 | Shared `BossAffixes`: MAW's 14 lifted, kinds and presets as data, MAW scenarios still pass | L | `game/rules/maw/`, new `game/gameplay/BossAffixes.*` |
-| M9 | Mutator boss placement, elites, rewards | M | beside `placeMapMonsters` |
-| M10 | Boss presentation wrappers; actor colour overlay | S-M | `MonsterRules.h:361`, `ModelRenderer` |
-| M11 | Co-op: admission, replica presentation, a two-game scenario | S | `tests/scenarios/coop/` |
-| M12 | Performance pass at x3/x4 | M | `tools/PERF_PROFILING.md` |
-| M13 | (H2) reserves at engine scope, MM6-8 generator, outdoor reserves | L | `tools/maw/mm9_pack_reserve.py`, `IndoorSceneYml.cpp:2634`, `OutdoorWorldRuntime` |
-
-## Tests
-
-- Unit (doctest): factor maths per level, reward scaling, affix preset parsing and errors, elite combos.
-- Scenarios, each under Standard and MAW (patterns: `tests/scenarios/rulesets/maw_bosses.yml`,
-  `maw_map_boss_count.yml`, `maw_difficulty_change.yml`, `tests/scenarios/mm9/maw_density.yml`): a new game with each
-  slider (`new_game_flow`), `assert actor_count` on New Sorpigal and a dungeon, save/load keeps bosses and affixes,
-  a refill rolls new bosses, one scenario per affix kind (`spawn_actor ... boss_affix`).
-- Co-op: `tests/scenarios/coop/run.sh` with and without `COOP_LINE`; a guest sees boss names, badges and scale.
-- MM6/MM7/MM8 regression with every slider at its default: identical actor counts and stats to today.
+- `tests/scenarios/rulesets/doomfall.yml` covers both rulesets, HP, changes in MAW difficulty, loading and defaults.
+- `doomfall_hive.yml` checks the Hive’s Devil Master and MAW’s capped kill XP with and without Doom.
+- `doomfall_bosses.yml` and `doomfall_world_bosses.yml` exercise shared affixes, hatching and world-specific monsters.
+- `doomfall_density.yml` covers all six worlds, both rulesets and a save across a new game.
+- `tests/scenarios/coop/net_doomfall.yml` checks mismatched settings, a matching guest, health and boss identity.
+- Unit and runtime cases matching `*Doomfall*` cover selection, scaling, rewards, placement and party creation.

@@ -12,6 +12,7 @@
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
 #include "game/rules/ActorRulesetFacts.h"
+#include "game/rules/BossRuntime.h"
 #include "game/rules/PartyBlastFacts.h"
 #include "game/tables/MonsterTable.h"
 
@@ -1111,7 +1112,10 @@ struct ReplicaActorSmoothing
 
 class IGameplayWorldRuntime
 {
+    BossRuntime m_bossRuntime;
+
 public:
+    BossRuntime &bossRuntime() { return m_bossRuntime; }
     virtual ~IGameplayWorldRuntime() = default;
 
     virtual const std::string &mapName() const = 0;

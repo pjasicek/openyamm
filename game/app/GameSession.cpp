@@ -338,6 +338,7 @@ void GameSession::setPartyState(const Party &party)
     bindPartyStateCampaign();
     m_partyState->setRules(rulesetGameRules());
     m_partyState->setSoloRun(m_ruleset.options.soloRun);
+    m_partyState->setDoomfall(m_ruleset.options.doomfall);
     m_partyState->setStatistics(&m_playthroughStatistics);
 }
 
@@ -347,6 +348,7 @@ void GameSession::setPartyState(Party &&party)
     bindPartyStateCampaign();
     m_partyState->setRules(rulesetGameRules());
     m_partyState->setSoloRun(m_ruleset.options.soloRun);
+    m_partyState->setDoomfall(m_ruleset.options.doomfall);
     m_partyState->setStatistics(&m_playthroughStatistics);
 }
 
@@ -490,6 +492,7 @@ PlayerId GameSession::addGuestPlayer(
     pGuest->party.bindCampaign(&m_campaign);
     pGuest->party.setRules(rulesetGameRules());
     pGuest->party.setSoloRun(m_ruleset.options.soloRun);
+    pGuest->party.setDoomfall(m_ruleset.options.doomfall);
     pGuest->party.setStatistics(nullptr);
     pGuest->body = body;
     pGuest->timedStatesGameMinutes =
@@ -1268,12 +1271,14 @@ void GameSession::setRuleset(const RulesetSelection &ruleset)
     {
         pGuest->party.setRules(rulesetGameRules());
         pGuest->party.setSoloRun(m_ruleset.options.soloRun);
+        pGuest->party.setDoomfall(m_ruleset.options.doomfall);
     }
 
     if (m_partyState)
     {
         m_partyState->setRules(rulesetGameRules());
         m_partyState->setSoloRun(m_ruleset.options.soloRun);
+        m_partyState->setDoomfall(m_ruleset.options.doomfall);
     }
 
     bindGameRules(m_pMawRules ? &m_pMawRules->gameRules() : nullptr);
@@ -3793,6 +3798,7 @@ void GameSession::restoreFromSaveData(const GameSaveData &saveData)
     {
         m_partyState->setStatistics(&m_playthroughStatistics);
         m_partyState->setSoloRun(m_ruleset.options.soloRun);
+        m_partyState->setDoomfall(m_ruleset.options.doomfall);
         migrateBlazenRescueRosterUnlock(*m_partyState);
 
         if (saveData.currentSceneKind == SceneKind::Outdoor && saveData.hasOutdoorRuntimeState)

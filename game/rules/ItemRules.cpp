@@ -19,7 +19,7 @@ bool ItemRules::rollsRareItem(const ItemGenerationRequest &request, Party *, std
     return request.allowRareItems
         && request.mode != ItemGenerationMode::Shop
         && std::clamp(request.treasureLevel, 1, 6) >= 6
-        && std::uniform_int_distribution<int>(0, 99)(rng) < 5;
+        && std::uniform_int_distribution<int>(0, 99)(rng) < (request.upgradedAtCap ? 10 : 5);
 }
 
 void ItemRules::rollPlainItem(InventoryItem &, const ItemDefinition &, const ItemGenerationRequest &) const

@@ -1557,9 +1557,10 @@ bool GameDataLoader::loadMapById(const Engine::AssetFileSystem &assetFileSystem,
     return loadSelectedMap(assetFileSystem, mapId, MapLoadPurpose::Full);
 }
 
-bool GameDataLoader::loadMapByIdForGameplay(const Engine::AssetFileSystem &assetFileSystem, int mapId)
+bool GameDataLoader::loadMapByIdForGameplay(
+    const Engine::AssetFileSystem &assetFileSystem, int mapId, uint8_t doomfallDensity)
 {
-    return loadSelectedMap(assetFileSystem, mapId, MapLoadPurpose::FullGameplay);
+    return loadSelectedMap(assetFileSystem, mapId, MapLoadPurpose::FullGameplay, {}, doomfallDensity);
 }
 
 bool GameDataLoader::loadMapByIdForHeadlessGameplay(const Engine::AssetFileSystem &assetFileSystem, int mapId)
@@ -1582,7 +1583,8 @@ bool GameDataLoader::loadMapByFileName(const Engine::AssetFileSystem &assetFileS
 bool GameDataLoader::loadMapByFileNameForGameplay(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &fileName,
-    const MapLoadProgressPump &progressPump)
+    const MapLoadProgressPump &progressPump,
+    uint8_t doomfallDensity)
 {
     const std::optional<MapStatsEntry> selectedMap = m_mapRegistry.findByFileName(fileName);
 
@@ -1591,7 +1593,8 @@ bool GameDataLoader::loadMapByFileNameForGameplay(
         return false;
     }
 
-    return loadSelectedMap(assetFileSystem, selectedMap->id, MapLoadPurpose::FullGameplay, progressPump);
+    return loadSelectedMap(
+        assetFileSystem, selectedMap->id, MapLoadPurpose::FullGameplay, progressPump, doomfallDensity);
 }
 
 bool GameDataLoader::loadMapByFileNameForHeadlessGameplay(
@@ -6031,7 +6034,8 @@ bool GameDataLoader::loadSelectedMap(
     const Engine::AssetFileSystem &assetFileSystem,
     int mapId,
     MapLoadPurpose mapLoadPurpose,
-    const MapLoadProgressPump &progressPump
+    const MapLoadProgressPump &progressPump,
+    uint8_t doomfallDensity
 )
 {
     m_selectedMap.reset();
@@ -6082,7 +6086,8 @@ bool GameDataLoader::loadSelectedMap(
         m_monsterTable,
         m_objectTable,
         mapLoadPurpose,
-        MapCompanionLoadOptions{.rulesetRoot = activeRulesetRoot(), .surfaceMaterials = m_surfaceMaterials,
+        MapCompanionLoadOptions{.rulesetRoot = activeRulesetRoot(), .doomfallDensity = doomfallDensity,
+            .surfaceMaterials = m_surfaceMaterials,
             .surfaceGlowWorlds = surfaceGlowWorlds,
             .actorNpcNames = {&m_npcDialogTable, &m_mergedNpcProfessionTable}},
         progressPump,

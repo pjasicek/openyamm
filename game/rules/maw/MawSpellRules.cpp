@@ -1310,11 +1310,6 @@ SpellSplash MawSpellRules::spellSplash(uint32_t spellId, SkillMastery mastery) c
     return {size_t(std::max(int(mastery), 1) - 1), 512.0f};
 }
 
-bool MawSpellRules::ignoresCrowdControl(const ActorRulesetFacts &target) const
-{
-    return mawIgnoresCrowdControl(target);
-}
-
 bool MawSpellRules::castSourceBuff(Party &party, uint32_t spellId, BuffSource source) const
 {
     if (mawAura(spellId) == nullptr)

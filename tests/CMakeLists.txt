@@ -449,6 +449,8 @@ add_executable(openyamm_unit_tests
     ../game/tables/WebOfWorldsTable.cpp
     ../game/tables/MapEntranceTable.cpp
     ../game/tables/PotionEffectTable.cpp
+    ../game/rules/BossAffixes.cpp
+    ../game/rules/BossRuntime.cpp
     ../game/rules/CombatRules.cpp
     ../game/rules/ArcaneSpellRules.cpp
     ../game/rules/SummoningSpellRules.cpp

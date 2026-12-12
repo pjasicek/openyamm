@@ -1663,6 +1663,9 @@ private:
     bool steerOutdoorHomingProjectile(ProjectileState &projectile, float deltaSeconds, float partyX, float partyY,
         float partyZ);
     bool monsterNeverStaggers(int16_t monsterId) const;
+    void growDoomfallPacks();
+    void appendEncounterActor(MapActorState actor, const MonsterTable::MonsterStatsEntry &stats,
+        const MonsterEntry *pMonsterEntry);
     bool spawnEncounterFromResolvedData(
         int encounterSlot,
         char fixedTier,

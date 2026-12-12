@@ -1463,7 +1463,7 @@ void MawItemRules::rollEnchantments(
     // the tier by 20 (GetEnchantTierBonus, GetRarityMultiplier).
     const MawDimensionRun *pRun = m_rules.dimensionRun(m_rules.currentMap());
     const int tierBonus = (pRun != nullptr ? std::max((int(pRun->power) - 28) / 2, 0) : 0)
-        + (m_rules.currentMap() == "d42.blv" ? 20 : 0);
+        + (m_rules.currentMap() == "d42.blv" ? 20 : 0) + (request.upgradedAtCap ? 1 : 0);
     const int grade = std::clamp(request.treasureLevel, 1, 6);
     const int lootTier = mawLootTier(grade, dropLevel, request.boss, request.omnipotent, tierBonus, unitDraw(rng));
 

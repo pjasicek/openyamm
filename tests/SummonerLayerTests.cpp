@@ -427,6 +427,7 @@ TEST_CASE("a save of versions 215 to 217 drops its layer list; older and newer s
     // Version 217: the ruleset selection ends with the layers the game chose, before the save name in the summary
     // (after the magic, the version and the summary's size).
     std::vector<uint8_t> bytes = current;
+    SaveIndoorResetCarryCuts::eraseDoomfall(save, bytes);
     const std::string name = save.saveName;
     const auto nameAt = std::search(bytes.begin(), bytes.end(), name.begin(), name.end());
     REQUIRE(nameAt != bytes.end());

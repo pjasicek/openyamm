@@ -79,6 +79,19 @@ std::optional<GameSaveData> roundTrip(const GameSaveData &save, std::string &err
 }
 }
 
+TEST_CASE("Doomfall density changes a map's layout identity indoors and outdoors")
+{
+    MapDeltaData state = smallIndoorState();
+    const uint64_t indoor = computeIndoorMapLayoutIdentity(smallIndoorMap(), state);
+    const uint64_t outdoor = computeOutdoorMapLayoutIdentity(smallOutdoorMap(), state);
+    state.doomfallDensity = 2;
+    CHECK_NE(indoor, computeIndoorMapLayoutIdentity(smallIndoorMap(), state));
+    CHECK_NE(outdoor, computeOutdoorMapLayoutIdentity(smallOutdoorMap(), state));
+    state.doomfallDensity = 0;
+    CHECK_EQ(indoor, computeIndoorMapLayoutIdentity(smallIndoorMap(), state));
+    CHECK_EQ(outdoor, computeOutdoorMapLayoutIdentity(smallOutdoorMap(), state));
+}
+
 TEST_CASE("an indoor map's layout identity follows its geometry and doors, not its textures or lights")
 {
     const IndoorMapData map = smallIndoorMap();

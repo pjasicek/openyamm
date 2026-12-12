@@ -1,0 +1,25 @@
+id: rulesets.doomfall_hive
+title: Doomfall affects native Hive spawns and increases capped MAW kill XP
+world: mm6
+mode: faithful
+tags: [rulesets, doomfall, maw]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:df_doom"}
+  - load_map: {map: hive.blv}
+  - assert: {actor_visible: {actor_index: 2, monster_id: 500, current_hp: 1600, max_hp: 1600}}
+  - assert: {actor_count: {boss: true, max: 0}}
+  # 3,000 XP times Doom's 1.5, then the scenario hero's GM 200 Learning adds 1,009%.
+  - setup_shortcut: {kind: set_experience, value: 0}
+  - damage_actor: {actor_index: 2, amount: 10000}
+  - assert: {runtime_event_variable: {id: 13, member_index: 0, value: 49905}}
+  # A level-five hero receives the normal 6,000 cap, then the Doom bonus on the same kill.
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:normal"}
+  - load_map: {map: hive.blv}
+  - setup_shortcut: {kind: set_experience, value: 0}
+  - damage_actor: {actor_index: 2, amount: 100000000}
+  - assert: {runtime_event_variable: {id: 13, member_index: 0, value: 6000}}
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:normal:df_doom"}
+  - load_map: {map: hive.blv}
+  - setup_shortcut: {kind: set_experience, value: 0}
+  - damage_actor: {actor_index: 2, amount: 100000000}
+  - assert: {runtime_event_variable: {id: 13, member_index: 0, value: 9000}}

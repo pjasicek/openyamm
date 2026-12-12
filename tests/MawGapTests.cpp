@@ -880,6 +880,39 @@ TEST_CASE("MAW mercenaries' gear leaves the loot's bad-luck counters alone (audi
     CHECK(rules.state().legendaryPity + rules.state().celestialPity + rules.state().primordialPity > 0);
 }
 
+TEST_CASE("Doomfall upgrades grade six MAW enchantments without raising the item's required level")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const OpenYAMM::Tests::RegressionGameData &data = OpenYAMM::Tests::regressionGameData();
+    const ItemRollTables tables{data.itemTable, data.standardItemEnchantTable, data.specialItemEnchantTable};
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    const auto roll = [&](uint32_t seed, uint8_t difficulty)
+    {
+        std::mt19937 rng(seed);
+        ItemGenerationRequest request{.treasureLevel = 6, .mode = ItemGenerationMode::MonsterLoot,
+            .allowRareItems = false, .dropLevel = 60, .sparesLuck = true};
+        request.rollMonsterLootUpgrade({difficulty}, rng);
+        InventoryItem helm;
+        helm.objectDescriptionId = 109;
+        rules.gameRules().items.rollEnchantments(helm, *data.itemTable.get(109), tables, request, nullptr, rng);
+        return helm;
+    };
+
+    int stronger = 0;
+    for (uint32_t seed = 0; seed < 100; ++seed)
+    {
+        const InventoryItem normal = roll(seed, 2);
+        const InventoryItem doom = roll(seed, 6);
+        CHECK(doom.rulesetFields.dropLevel == 60);
+        if (normal.standardEnchantId == doom.standardEnchantId
+            && normal.standardEnchantPower < doom.standardEnchantPower)
+        {
+            ++stronger;
+        }
+    }
+    CHECK(stronger > 0);
+}
+
 TEST_CASE("MAW stores an item's drop level floored (audit ITM-6)")
 {
     REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
@@ -3133,7 +3166,7 @@ TEST_CASE("MAW bosses are drawn larger and fast monsters keep their speed bonus 
     CHECK(monsters.actorDrawScale(facts, false) == doctest::Approx(2.0f));
     facts.bossAffix = uint8_t(MawBossAffix::Omnipotent);
     CHECK(monsters.actorDrawScale(facts, false) == doctest::Approx(2.5f));
-    CHECK(standardGameRules().monsters.actorDrawScale(facts, false) == doctest::Approx(1.0f));
+    CHECK(standardGameRules().monsters.actorDrawScale(facts, false) == doctest::Approx(2.5f));
 
     // A fast melee monster: the bonus speed for a fight, its own while calm.
     std::vector<std::string> row = monsterRow(193, "Human Mercenary A", 10);

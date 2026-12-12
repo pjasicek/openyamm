@@ -11,6 +11,21 @@
 
 namespace OpenYAMM::Game
 {
+struct ActorRulesetFacts;
+struct DoomfallOptions;
+struct MapDeltaActor;
+class Party;
+
+// Additional members join after all regular encounters to preserve the original actors' indices.
+struct DoomfallPack
+{
+    size_t wanted = 0;
+    std::array<std::array<float, 2>, 24> candidates;
+};
+
+DoomfallPack doomfallPack(const DoomfallOptions &options, const MonsterTable::MonsterStatsEntry &stats,
+    const MapDeltaActor *pPlacement, size_t index, size_t population, float x, float y, float radius);
+
 // A scripted spawn: monsters of one family placed around a point (MAW's pseudoSpawnpoint, its ambushes, arena waves
 // and bounties).
 struct GameplayMonsterSpawnRequest
@@ -63,4 +78,7 @@ int16_t gameplaySpawnMonsterId(
 // A random point within the request's radius of its centre.
 std::array<float, 2> gameplaySpawnOffset(const GameplayMonsterSpawnRequest &request, std::mt19937_64 &rng);
 std::mt19937_64 gameplaySpawnRng(const GameplayMonsterSpawnRequest &request);
+// True when the script or a hatching boss changed the actor's rolls and it must be resolved again.
+bool applySpawnRules(const GameplayMonsterSpawnRequest &request, const Party *pParty,
+    const MonsterTable::MonsterStatsEntry *pStats, ActorRulesetFacts &facts, uint64_t seed);
 }

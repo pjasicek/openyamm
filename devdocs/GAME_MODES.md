@@ -18,9 +18,8 @@ Layers are not chosen (the user, 2026-12-11): every game, under every ruleset, p
 (`rulesetLayers()` in `game/content/RulesetOptions.cpp`). A layer is a package `assets_dev/engine/layers/<id>/layer.yml`
 whose table patches `GameDataLoader` applies after the ruleset's on every load; a new class is simply offered at
 character creation, and a player who does not want it does not pick it. Saves of versions 215 to 217 still carry the
-list of layers chosen then; it is read and dropped. The co-op rules text names no layer. The Doomfall sliders change
-existing play and have settings of their own; how a game chooses them is open ([the HotN README](hotn/README.md), "Our
-approach").
+list of layers chosen then; it is read and dropped. The co-op rules text names no layer. The [Doomfall sliders](hotn/MUTATORS.md)
+have their own button at party creation. Their settings are fixed for the adventure and saved with the ruleset.
 
 ## Rules
 
@@ -43,7 +42,7 @@ approach").
 | Arcane Magic (skill 49, spells 133-143) | both, own numbers each | both, own solo rules | base game |
 | Talents (Arms, Archery, Arcana) | MAW today | solo only | — |
 | [One-hero bonuses](maw/UPSTREAM_SYNC_3c6c990f.md) | MAW | regular party started with one hero, recruitment locked, never Solo | — |
-| Doomfall sliders (difficulty, density, bosses) | both | both | planned ([MUTATORS](hotn/MUTATORS.md)) |
+| Doomfall sliders (difficulty, density, bosses) | both | both | [Saved mutators](hotn/MUTATORS.md) |
 | Rise of Baa | both | both | planned ([RISE_OF_BAA](hotn/RISE_OF_BAA.md)) |
 | The Summoner and Summoning (with the solo Command path) | both | both | `summoner` ([CLASSES](hotn/CLASSES.md)) |
 

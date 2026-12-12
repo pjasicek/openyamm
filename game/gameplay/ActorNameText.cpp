@@ -1,7 +1,7 @@
 #include "game/gameplay/ActorNameText.h"
 
 #include "engine/Localization.h"
-#include "game/rules/maw/MawMonsterRules.h"
+#include "game/rules/BossAffixes.h"
 
 #include <string_view>
 
