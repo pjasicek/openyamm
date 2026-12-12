@@ -83,8 +83,8 @@ struct Lesson
     const char *pRefusal;
 };
 
-// Class caps shared by Standard and MAW, before race bonuses or solo mastery.
-void checkLineCaps(const ClassSkillTable &classes)
+// Class caps before race bonuses or solo mastery.
+void checkLineCaps(const ClassSkillTable &classes, SkillMastery summonerEnlightenment)
 {
     for (const char *pClass : {"Barbarian", "Warmonger", "Chieftain", "Jarl", "Thane", "Warlord", "Marksman",
              "Sharpshooter", "Deadeye"})
@@ -95,6 +95,13 @@ void checkLineCaps(const ClassSkillTable &classes)
     CHECK_EQ(classes.getClassCap("Summoner", "Alchemy"), SkillMastery::Master);
     CHECK_EQ(classes.getClassCap("Conjurer", "Alchemy"), SkillMastery::Master);
     CHECK_EQ(classes.getClassCap("Archsummoner", "Alchemy"), SkillMastery::Grandmaster);
+    for (const char *pClass : {"Summoner", "Conjurer", "Archsummoner"})
+    {
+        CAPTURE(pClass);
+        CHECK_EQ(classes.getClassCap(pClass, "Bodybuilding"), SkillMastery::Expert);
+        CHECK_EQ(classes.getClassCap(pClass, "DisarmTraps"), SkillMastery::Normal);
+        CHECK_EQ(classes.getClassCap(pClass, "Enlightenment"), summonerEnlightenment);
+    }
 
     CHECK_EQ(classes.getClassCap("Marksman", "IdentifyMonster"), SkillMastery::Expert);
     CHECK_EQ(classes.getClassCap("Sharpshooter", "IdentifyMonster"), SkillMastery::Master);
@@ -256,7 +263,7 @@ TEST_CASE("Standard teachers sell the masteries a new class's step allows and na
     }
 
     CHECK_EQ(classes.getClassCap("Chieftain", "Sword"), SkillMastery::Grandmaster);
-    checkLineCaps(classes);
+    checkLineCaps(classes, SkillMastery::None);
 }
 
 TEST_CASE("MAW teachers gate Master Body Building and Meditation at the first and second Marksman promotions")
@@ -292,7 +299,7 @@ TEST_CASE("MAW teachers gate Master Body Building and Meditation at the first an
     CHECK_EQ(classes.getClassCap("Warmonger", "Axe"), SkillMastery::Master);
     CHECK_EQ(classes.getClassCap("Chieftain", "Axe"), SkillMastery::Master);
     CHECK_EQ(classes.getClassCap("Chieftain", "Sword"), SkillMastery::Grandmaster);
-    checkLineCaps(classes);
+    checkLineCaps(classes, SkillMastery::Master);
 }
 
 TEST_CASE("a promotion grants the masteries the new step allows: Fury and Runes always, MAW's ladder skills too")

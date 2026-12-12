@@ -41,6 +41,11 @@ tables:
     appendColumns: class_skills.columns.txt
     keyColumn: 0
     headerRow: 0
+  - table: class_skills.txt
+    mode: override
+    path: rulesets/maw/class_skills.txt
+    keyColumn: 0
+    headerRow: 0
   - table: class_starting_skills.txt
     mode: override
     append: class_starting_skills.append.txt

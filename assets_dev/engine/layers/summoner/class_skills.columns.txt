@@ -28,11 +28,11 @@ DragonAbility	-	-	-
 IdentifyItem	M	M	G
 Merchant	B	B	B
 Repair	-	E	E
-Bodybuilding	-	-	-
+Bodybuilding	E	E	E
 Meditation	M	M	M
 Perception	E	E	E
 Regeneration	-	-	-
-DisarmTraps	-	-	-
+DisarmTraps	B	B	B
 Dodging	-	-	-
 Unarmed	-	-	-
 IdentifyMonster	E	E	E

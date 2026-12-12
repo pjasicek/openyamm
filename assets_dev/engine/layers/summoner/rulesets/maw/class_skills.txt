@@ -1,0 +1,4 @@
+key	column	value
+Enlightenment	Summoner	M
+Enlightenment	Conjurer	M
+Enlightenment	Archsummoner	M
