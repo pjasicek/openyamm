@@ -16281,10 +16281,13 @@ void GameApplication::openMenuScreen(bool paused)
     MainMenuScreen::Actions actions;
     actions.newGame = [this, paused]()
     {
-        if (ensureCommonGameDataLoaded())
+        if (!ensureCommonGameDataLoaded())
         {
-            openNewGameScreen(paused ? "gameplay_menu" : "main_menu");
+            return false;
         }
+
+        openNewGameScreen(paused ? "gameplay_menu" : "main_menu");
+        return true;
     };
     actions.loadGame = [this, paused]() { openLoadGameScreen(paused, paused ? "gameplay_menu" : "main_menu"); };
     actions.saveGame = [this]() { openSaveGameScreen(); };

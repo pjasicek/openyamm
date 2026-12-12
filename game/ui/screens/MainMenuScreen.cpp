@@ -393,20 +393,139 @@ void MainMenuScreen::drawScreen(float deltaSeconds)
     }
     else
     {
-        loadDesign("menu/credits");
-        beginDesign("Credits");
-        drawDesign();
-        if (button("github", designRect("CreditsProjectLink"), Engine::tr("OpenYAMM on GitHub"), "button_quiet"))
-        {
-            SDL_OpenURL("https://github.com/pjasicek/OpenYAMM");
-        }
-        if (action("CreditsBackButton") || (!modalOpen() && keyPressed(SDL_SCANCODE_ESCAPE)))
-        {
-            m_page = Page::Home;
-        }
+        drawCredits();
     }
     drawConfirmation();
     m_suppressEscape = false;
+}
+
+void MainMenuScreen::loadCredits()
+{
+    if (!m_credits.empty())
+    {
+        return;
+    }
+    const std::optional<std::string> text = assetFileSystem().readTextFile("ui/menu/credits_entries.yml");
+    if (!text)
+    {
+        throw std::runtime_error("Missing menu credits");
+    }
+    const YAML::Node credits = YAML::Load(*text);
+    for (const YAML::Node &item : credits["entries"])
+    {
+        CreditsEntry entry;
+        entry.heading = item["heading"].as<std::string>();
+        entry.text = item["text"].as<std::string>("");
+        entry.note = item["note"].as<std::string>("");
+        for (const YAML::Node &person : item["people"])
+        {
+            entry.people.emplace_back(person["name"].as<std::string>(), person["role"].as<std::string>());
+        }
+        if (const YAML::Node link = item["link"])
+        {
+            entry.linkLabel = link["label"].as<std::string>();
+            entry.linkUrl = link["url"].as<std::string>();
+        }
+        m_credits.push_back(std::move(entry));
+    }
+}
+
+void MainMenuScreen::drawCredits()
+{
+    // The wheel's and the arrow keys' step, and the space between two people's rows, in design units.
+    constexpr float LineStep = 33;
+    constexpr float RowGap = 4;
+    // The size button() sets a quiet button's label in, and the room each of the button's ends takes beside it.
+    constexpr float LinkLabelSize = 13.8667f;
+    constexpr float LinkEnd = 18;
+    loadDesign("menu/credits");
+    beginDesign("Credits");
+    drawDesign();
+    loadCredits();
+    const float unit = designScale();
+    const Rect viewport = designRect("CreditsScrollViewport");
+    // The screen is one scroll box: the wheel (a gamepad's left stick) scrolls it wherever the pointer is, and the
+    // arrow, page, Home and End keys move it.
+    if (!modalOpen())
+    {
+        if (!pointerInside(viewport))
+        {
+            m_scroll -= mouseWheelDelta() * LineStep;
+        }
+        const float page = viewport.height / unit - LineStep;
+        m_scroll += LineStep * float(int(keyPressed(SDL_SCANCODE_DOWN)) - int(keyPressed(SDL_SCANCODE_UP)));
+        m_scroll += page * float(int(keyPressed(SDL_SCANCODE_PAGEDOWN)) - int(keyPressed(SDL_SCANCODE_PAGEUP)));
+        if (keyPressed(SDL_SCANCODE_HOME))
+        {
+            m_scroll = 0;
+        }
+        if (keyPressed(SDL_SCANCODE_END))
+        {
+            m_scroll = m_creditsHeight;
+        }
+    }
+    scrollViewport(viewport, m_creditsHeight, m_scroll, LineStep);
+    setDesignClip(viewport);
+    // A template's offset_y is the space above it.
+    const auto gap = [this](const char *pId) { return m_designLayouts.findElement(pId)->gapY; };
+    float y = 0;
+    for (size_t index = 0; index < m_credits.size(); ++index)
+    {
+        const CreditsEntry &entry = m_credits[index];
+        y += index == 0 ? 0 : gap("CreditsEntryHeading");
+        y += drawCreditsText("CreditsEntryHeading", Engine::localize(entry.heading), y);
+        if (!entry.text.empty())
+        {
+            y += gap("CreditsEntryText");
+            y += drawCreditsText("CreditsEntryText", Engine::localize(entry.text), y);
+        }
+        for (size_t row = 0; row < entry.people.size(); ++row)
+        {
+            y += row == 0 ? gap("CreditsEntryName") : RowGap;
+            const float nameHeight = drawCreditsText("CreditsEntryName", entry.people[row].first, y);
+            const float roleHeight =
+                drawCreditsText("CreditsEntryRole", Engine::localize(entry.people[row].second), y);
+            y += std::max(nameHeight, roleHeight);
+        }
+        if (!entry.note.empty())
+        {
+            y += gap("CreditsEntryNote");
+            y += drawCreditsText("CreditsEntryNote", Engine::localize(entry.note), y);
+        }
+        if (!entry.linkUrl.empty())
+        {
+            y += gap("CreditsEntryLink");
+            const std::string label = Engine::localize(entry.linkLabel);
+            const float labelWidth =
+                measureTextWidth("fondamento", label, unit * LinkLabelSize / std::max(1, fontHeight("fondamento")));
+            Rect rect = designRect("CreditsEntryLink");
+            rect.y = viewport.y + (y - m_scroll) * unit;
+            rect.width = std::clamp(labelWidth + 2 * LinkEnd * unit, rect.width, designRect("CreditsEntryText").width);
+            if (button("credits-link-" + std::to_string(index), rect, label, "button_quiet"))
+            {
+                SDL_OpenURL(entry.linkUrl.c_str());
+            }
+            y += rect.height / unit;
+        }
+    }
+    // Room under the last entry for the frame of a link.
+    m_creditsHeight = y + 6;
+    setDesignClip(std::nullopt);
+    if (action("CreditsBackButton") || (!modalOpen() && keyPressed(SDL_SCANCODE_ESCAPE)))
+    {
+        m_page = Page::Home;
+    }
+}
+
+float MainMenuScreen::drawCreditsText(const std::string &id, const std::string &text, float top)
+{
+    const UiLayoutManager::LayoutElement *pElement = m_designLayouts.findElement(id);
+    const float size = fontHeight(pElement->fontName) * pElement->textScale;
+    Rect rect = designRect(id);
+    rect.y = designRect("CreditsScrollViewport").y + (top - m_scroll) * designScale();
+    rect.height = textBlockHeight(text, pElement->fontName, size, rect.width);
+    textInRect(rect, text, pElement->fontName, size, pElement->textColorAbgr);
+    return rect.height / designScale();
 }
 
 void MainMenuScreen::drawHome()
@@ -420,24 +539,33 @@ void MainMenuScreen::drawHome()
         m_page = Page::Settings;
         m_scroll = 0;
     };
-    const auto newGame = [this]()
+    // A table that fails to load stops New Game: say so, where the button would only seem dead.
+    const auto startNewGame = [this]()
+    {
+        if (!m_actions.newGame())
+        {
+            confirm(Engine::tr("The game's tables could not be loaded"),
+                    Engine::tr("The game's log file, openyamm.log, says why."), {Engine::tr("OK")}, [](int) {});
+        }
+    };
+    const auto newGame = [this, startNewGame]()
     {
         if (m_paused)
         {
             confirm(Engine::tr("Start a New Adventure?"),
                     Engine::tr("Unsaved progress in this adventure will be lost."),
                     {Engine::tr("Cancel"), Engine::tr("New Game")},
-                    [this](int choice)
+                    [startNewGame](int choice)
                     {
                         if (choice == 1)
                         {
-                            m_actions.newGame();
+                            startNewGame();
                         }
                     });
         }
         else
         {
-            m_actions.newGame();
+            startNewGame();
         }
     };
     const auto quit = [this]()
@@ -546,6 +674,7 @@ void MainMenuScreen::drawHome()
         if (action("MainMenuCreditsButton"))
         {
             m_page = Page::Credits;
+            m_scroll = 0;
         }
         if (action("MainMenuQuitButton"))
         {

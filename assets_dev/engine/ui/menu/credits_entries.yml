@@ -1,0 +1,29 @@
+# The Credits screen's entries, top to bottom. game/ui/screens/MainMenuScreen.cpp lays them out in the scroll box of
+# menu/credits.yml, whose CreditsEntry* elements give their fonts, sizes and spacing. Each entry has a heading and, in
+# this order, any of: text, people (a name with a role), a note and a link. Headings, texts, roles, notes and link
+# labels are translated (tools/l10n.py); names stay as written.
+entries:
+  - heading: New World Computing
+    text: For creating Might and Magic and the worlds that started it all.
+  - heading: OpenEnroth
+    text: For inspiring the engine’s development.
+  - heading: Rodril & the MMMerge contributors
+    text: For bringing the worlds of Might and Magic together.
+  - heading: The MAW team
+    text: For MAW, the MMMerge mod led by Malekith, on which OpenYAMM’s MAW ruleset is built.
+    people:
+      - {name: Malekith, role: Lead developer and designer}
+      - {name: Rawsugar, role: Co-lead designer}
+      - {name: Eksekk, role: Senior contributor}
+      - {name: Yuji Sakai/Knightmarevive, role: Contributor}
+      - {name: 2D (Perduelion), role: Alchemy design}
+      - {name: Thor Thunderfist, role: Skill limit removal}
+    note: With thanks to GrayFace and Rodril.
+  - heading: Maestro
+    text: For art used in OpenYAMM, and for inspiring its new classes, the Doomfall mutators and the Rise of Baa scenario.
+    link: {label: Heroes of the Nexus on Nexus Mods, url: 'https://www.nexusmods.com/profile/heroesofnexus'}
+  - heading: OpenYAMM
+    people:
+      - {name: pjasicek, role: Main developer}
+    note: With thanks to everyone testing OpenYAMM and helping make it better.
+    link: {label: OpenYAMM on GitHub, url: 'https://github.com/pjasicek/OpenYAMM'}

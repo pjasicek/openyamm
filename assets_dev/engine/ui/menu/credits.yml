@@ -118,250 +118,120 @@ elements:
     visible: true
     interactive: false
     notes: 'Renderer primitive: 1px brass rule, #b5a47755, in the browser reference.'
-  - id: CreditsHeading0
+  - id: CreditsScrollViewport
     anchor: top_left
-    offset_x: 101.7333
-    offset_y: 122.0
-    width: 200.0
-    height: 37.1168
+    offset_x: 91.7333
+    offset_y: 116.0
+    width: 669.8667
+    height: 283.0
     z_index: 10
     visible: true
     interactive: false
-    text:
-      value: New World Computing
-      font: fondamento
-      color: '#e6d1a8'
-      align_x: left
-      align_y: bottom
-      scale: 0.48333
-      pad_x: 0.0
-  - id: CreditsHeading1
-    anchor: top_left
-    offset_x: 331.7333
-    offset_y: 122.0
-    width: 200.0
-    height: 37.1168
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: OpenEnroth
-      font: fondamento
-      color: '#e6d1a8'
-      align_x: left
-      align_y: bottom
-      scale: 0.48333
-      pad_x: 0.0
-  - id: CreditsHeading2
-    anchor: top_left
-    offset_x: 561.7333
-    offset_y: 122.0
-    width: 200.0
-    height: 37.1168
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: Rodril & the MMMerge contributors
-      font: fondamento
-      color: '#e6d1a8'
-      align_x: left
-      align_y: bottom
-      scale: 0.48333
-      pad_x: 0.0
-  - id: CreditsHeading3
-    anchor: top_left
-    offset_x: 561.7333
-    offset_y: 232.0
-    width: 200.0
-    height: 18.5584
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: OpenYAMM
-      font: fondamento
-      color: '#e6d1a8'
-      align_x: left
-      align_y: bottom
-      scale: 0.48333
-      pad_x: 0.0
-  - id: CreditsHeading4
-    anchor: top_left
-    offset_x: 101.7333
-    offset_y: 232.0
-    width: 430.0
-    height: 18.5584
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: The MAW team
-      font: fondamento
-      color: '#e6d1a8'
-      align_x: left
-      align_y: bottom
-      scale: 0.48333
-      pad_x: 0.0
-  - id: CreditsText0
-    anchor: top_left
-    offset_x: 101.7333
-    offset_y: 166.0
-    width: 200.0
-    height: 54.5504
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: For creating Might and Magic and the worlds that started it all.
-      font: menu_arrus
-      color: '#c9c9b6'
-      align_x: left
-      align_y: middle
-      scale: 0.74105
-      pad_x: 0.0
-  - id: CreditsText1
-    anchor: top_left
-    offset_x: 331.7333
-    offset_y: 166.0
-    width: 200.0
-    height: 36.3669
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: For inspiring the engine’s development.
-      font: menu_arrus
-      color: '#c9c9b6'
-      align_x: left
-      align_y: middle
-      scale: 0.74105
-      pad_x: 0.0
-  - id: CreditsText2
-    anchor: top_left
-    offset_x: 561.7333
-    offset_y: 166.0
-    width: 200.0
-    height: 36.3669
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: For bringing the worlds of Might and Magic together.
-      font: menu_arrus
-      color: '#c9c9b6'
-      align_x: left
-      align_y: middle
-      scale: 0.74105
-      pad_x: 0.0
-  - id: CreditsText3
-    anchor: top_left
-    offset_x: 561.7333
-    offset_y: 256.0
-    width: 200.0
-    height: 72.7333
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: 'pjasicek · Main developer
-
-        With thanks to everyone testing OpenYAMM and helping make it better.'
-      font: menu_arrus
-      color: '#c9c9b6'
-      align_x: left
-      align_y: middle
-      scale: 0.74105
-      pad_x: 0.0
-  - id: CreditsText4
-    anchor: top_left
-    offset_x: 101.7333
-    offset_y: 256.0
-    width: 180.0
-    height: 109.1004
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: 'Malekith
-
-        Rawsugar
-
-        Eksekk
-
-        Yuji Sakai/Knightmarevive
-
-        2D (Perduelion)
-
-        Thor Thunderfist'
-      font: menu_arrus
-      color: '#c9c9b6'
-      align_x: left
-      align_y: middle
-      scale: 0.74105
-      pad_x: 0.0
-  - id: CreditsText5
-    anchor: top_left
-    offset_x: 290.0
-    offset_y: 256.0
-    width: 240.0
-    height: 109.1004
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: 'Lead developer and designer
-
-        Co-lead designer
-
-        Senior contributor
-
-        Contributor
-
-        Alchemy design
-
-        Skill limit removal'
-      font: menu_arrus
-      color: '#c9c9b6'
-      align_x: left
-      align_y: middle
-      scale: 0.74105
-      pad_x: 0.0
-  - id: CreditsText6
-    anchor: top_left
-    offset_x: 101.7333
-    offset_y: 370.0
-    width: 430.0
-    height: 18.1835
-    z_index: 10
-    visible: true
-    interactive: false
-    text:
-      value: With thanks to GrayFace and Rodril.
-      font: menu_arrus
-      color: '#c9c9b6'
-      align_x: left
-      align_y: middle
-      scale: 0.74105
-      pad_x: 0.0
-  - id: CreditsProjectLink
-    anchor: top_left
-    offset_x: 561.7333
-    offset_y: 358.6
-    width: 184
-    height: 26
-    z_index: 10
-    visible: true
-    interactive: true
-    text:
-      value: OpenYAMM on GitHub
-      font: menu_lucida
-      color: '#d9c391'
-      align_x: left
-      align_y: middle
-      scale: 0.64
-      pad_x: 0.0
-    notes: Explicit click opens https://github.com/pjasicek/OpenYAMM in the browser.
+    notes: 'Clips and scrolls the entries of menu/credits_entries.yml: the mouse wheel anywhere on the screen, the
+      scrollbar, dragging, and the arrow, page, Home and End keys. MainMenuScreen places the templates below one under
+      another and owns the scroll offset; a template''s offset_y is the space above it (none above the first heading).'
+    children:
+    - id: CreditsEntryHeading
+      anchor: top_left
+      offset_x: 10.0
+      offset_y: 22.0
+      width: 632.0
+      height: 24.0
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{heading}'
+        font: fondamento
+        color: '#e6d1a8'
+        align_x: left
+        align_y: top
+        scale: 0.625
+        pad_x: 0.0
+      notes: 'An entry''s heading; offset_y is the space between entries.'
+    - id: CreditsEntryText
+      anchor: top_left
+      offset_x: 10.0
+      offset_y: 4.0
+      width: 632.0
+      height: 18.0
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{text}'
+        font: menu_arrus
+        color: '#c9c9b6'
+        align_x: left
+        align_y: top
+        scale: 0.94737
+        pad_x: 0.0
+      notes: 'Word-wrapped to the width; the height follows the text.'
+    - id: CreditsEntryName
+      anchor: top_left
+      offset_x: 10.0
+      offset_y: 8.0
+      width: 236.0
+      height: 18.0
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{name}'
+        font: menu_arrus
+        color: '#dcc9a0'
+        align_x: left
+        align_y: top
+        scale: 0.94737
+        pad_x: 0.0
+      notes: 'A person''s name, beside the role; offset_y is the space above the list. A row is as tall as its taller
+        column.'
+    - id: CreditsEntryRole
+      anchor: top_left
+      offset_x: 252.0
+      offset_y: 8.0
+      width: 390.0
+      height: 18.0
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{role}'
+        font: menu_arrus
+        color: '#c9c9b6'
+        align_x: left
+        align_y: top
+        scale: 0.94737
+        pad_x: 0.0
+      notes: 'The role beside the name, word-wrapped to the width.'
+    - id: CreditsEntryNote
+      anchor: top_left
+      offset_x: 10.0
+      offset_y: 8.0
+      width: 632.0
+      height: 18.0
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{note}'
+        font: menu_arrus
+        color: '#c9c9b6'
+        align_x: left
+        align_y: top
+        scale: 0.94737
+        pad_x: 0.0
+      notes: 'A line of thanks under the list.'
+    - id: CreditsEntryLink
+      anchor: top_left
+      offset_x: 10.0
+      offset_y: 10.0
+      width: 184.0
+      height: 26.0
+      z_index: 10
+      visible: true
+      interactive: true
+      notes: 'A quiet button that opens the entry''s link in the browser: at least this wide, wider for a longer label.'
   - id: CreditsBackButton
     anchor: top_left
     offset_x: 91.7333

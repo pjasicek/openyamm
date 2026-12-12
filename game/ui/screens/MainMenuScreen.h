@@ -21,7 +21,9 @@ class MainMenuScreen : public MenuDesignScreen
     using Action = std::function<void()>;
     struct Actions
     {
-        Action newGame, loadGame, saveGame, quit, resume, mainMenu;
+        Action loadGame, saveGame, quit, resume, mainMenu;
+        // Opens the New Game screen; false when the game's tables could not be loaded for it.
+        std::function<bool()> newGame;
         // The Multiplayer screen (CoopMenuScreen): at once from the game menu; from the title menu once the game
         // that the title menu then continues or starts is running.
         Action multiplayer;
@@ -71,6 +73,13 @@ class MainMenuScreen : public MenuDesignScreen
     {
         std::string id, name;
     };
+    // An entry of the Credits screen (ui/menu/credits_entries.yml) in English; drawn translated, names as written.
+    struct CreditsEntry
+    {
+        std::string heading, text, note, linkLabel, linkUrl;
+        // Each person's name and role.
+        std::vector<std::pair<std::string, std::string>> people;
+    };
     enum class Page
     {
         Home,
@@ -80,6 +89,12 @@ class MainMenuScreen : public MenuDesignScreen
     void drawScreen(float deltaSeconds) override;
     void drawHome();
     void drawSettings(float deltaSeconds);
+    // The credits, one entry under another in a scroll box (menu/credits.yml).
+    void drawCredits();
+    void loadCredits();
+    // Draws text in a template of the credits scroll box, its top `top` design units into the content; returns the
+    // text's height in design units.
+    float drawCreditsText(const std::string &id, const std::string &text, float top);
     // A slider's position (0-1) while the left button drags it: grabbed by a press inside its track and held until
     // release, so the pointer may leave the track and both ends are reachable.
     std::optional<float> sliderDragPosition(const std::string &id, const Rect &rect, bool enabled);
@@ -125,6 +140,9 @@ class MainMenuScreen : public MenuDesignScreen
     std::vector<Setting> m_settings;
     std::vector<Binding> m_bindings;
     std::vector<Section> m_sections;
+    std::vector<CreditsEntry> m_credits;
+    // The credits' height in design units as last drawn, which the scroll box needs before it draws them.
+    float m_creditsHeight = 0;
     std::optional<std::filesystem::path> m_latestSave;
     std::string m_latestSaveMap;
     std::string m_latestSaveLocation;
