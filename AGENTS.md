@@ -32,6 +32,8 @@ into the topic's own document, with at most one index line here.
   shows and includes the captures. Keep it beside the mockups (`viewer.html`), publish it as an Artifact with the
   mockups' files and give the user its link. Delegated mockup work includes the viewer.
 - When the user references an image by filename or bare id (`901.png`, `901`), first resolve it as `test_img/901.png`.
+- When sharing local images or screenshots with the user, paste each absolute file path as plain text on its own line.
+  Do not use Markdown links for image paths.
 - Start searches in relevant source directories; include `reference/`, `mm9/`, generated assets and build trees only
   when needed.
 
