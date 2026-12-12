@@ -157,10 +157,12 @@ struct WeaponDamage
 };
 
 // getWeaponDamageForLevel: even points of item power buy flat damage, odd points dice. Its first return value is
-// always dice + flat, so the model's (total - dice - flat) terms are 0 and left out.
-WeaponDamage weaponDamageForLevel(double itemLevel, bool twoHanded, double flat)
+// always dice + flat, so the model's (total - dice - flat) terms are 0 and left out. A Celestial weapon's power is not
+// held at MAW's cap of 100 (DEVIATIONS 221).
+WeaponDamage weaponDamageForLevel(double itemLevel, bool twoHanded, double flat, bool celestial = false)
 {
-    const double power = std::min(powerFor(itemLevel), 255.0);
+    const double power =
+        std::min(celestial ? std::floor(std::max(itemLevel, 0.0) / 5.0) : powerFor(itemLevel), 255.0);
     const double flatPower = std::floor(power / 2);
     const double powerFlat = 2 * flatPower;
     const double powerDice = 2 * 2 * (power - flatPower);
@@ -800,9 +802,9 @@ double MawBalanceModel::attack(double level)
         + buffFlat(SpellBless, estimatedSkill, estimatedMastery, level);
 }
 
-double MawBalanceModel::weaponLevelDamage(double itemLevel, bool twoHanded, double flat)
+double MawBalanceModel::weaponLevelDamage(double itemLevel, bool twoHanded, double flat, bool celestial)
 {
-    const double levelDamage = weaponDamageForLevel(itemLevel, twoHanded, flat).levelDamage;
+    const double levelDamage = weaponDamageForLevel(itemLevel, twoHanded, flat, celestial).levelDamage;
     const double armsSkill = skill(itemLevel) * 1.5;
     double arms = gradualMasteryValue(ArmsmasterDamage, armsSkill, masteryForSkill(armsSkill)) * armsSkill;
     double statFlat = statisticEffect(stat(itemLevel));

@@ -254,6 +254,8 @@ A Celestial is Primordial + legendary affix + "grows with you". On every stat re
 `lvl = min(pl.LevelBase, 1.2*totalLevel)`, `tier = lvl/11 + 5` (madness: `min(lvl,500)/11+5`),
 `strength = encStrUp(tier) * diffPower * 1.25 * slotMult` (skill enchants /10), `MaxCharges = GetPrimordialCharges(lvl)`.
 No level requirement; gems and cubes refuse it (the tooltip says it scales to level 600, or 1000 in madness).
+Power and strengths stop where a Primordial drop's do (wearer level 500, enchantments 352); OpenYAMM lets a Celestial
+grow on to 600, or 1000 in Beyond Madness ([DEVIATIONS.md](DEVIATIONS.md) 221).
 
 ### 1.9 Attack speed on weapons (zzMAW-Skills.lua:425)
 

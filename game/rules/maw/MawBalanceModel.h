@@ -104,8 +104,9 @@ public:
     // mastery thresholds, Grandmaster's to 1.4 x its threshold. `perMastery` holds Novice to Grandmaster.
     double gradualSkillValue(const std::array<double, 4> &perMastery, double skill, int mastery) const;
     // getWeaponLevelDamage (Estimates.lua:150-163): the average damage a weapon of this level adds, with the expected
-    // Armsmaster, weapon skill and might of its level; what damage enchantments and Fire Aura scale with.
-    double weaponLevelDamage(double itemLevel, bool twoHanded, double weaponFlat);
+    // Armsmaster, weapon skill and might of its level; what damage enchantments and Fire Aura scale with. A Celestial
+    // weapon's item power is not held at MAW's cap of 100 (DEVIATIONS 221).
+    double weaponLevelDamage(double itemLevel, bool twoHanded, double weaponFlat, bool celestial = false);
 
     // The levels the model keeps computed numbers for (whole levels only).
     size_t cachedLevelCount() const;

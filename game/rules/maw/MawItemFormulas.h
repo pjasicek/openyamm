@@ -37,6 +37,9 @@ struct MawLootConfig
 // The enchant strength of a loot tier (encStrUp): 1 + 2t to tier 12, then +3 per tier to 100 at tier 37. Tiers may be
 // fractional (Celestial items and artifacts scale with a level).
 double mawEnchantStrengthCurve(double lootTier, bool austerity);
+// A Celestial item's curve (OpenYAMM, devdocs/maw/DEVIATIONS.md 221): past the top of 100 at tier 37 it keeps rising,
+// 1.5 a tier (half the slope below the top). Austerity's curve has no top.
+double mawCelestialEnchantStrengthCurve(double lootTier, bool austerity);
 
 // The per-twentieth range a rarity rolls its enchant strength from (8-20 Common to Epic, 16-20 Legendary, 20-25
 // Ancient, 25 Primordial and Celestial).
@@ -104,6 +107,9 @@ int mawItemPowerForLevel(double level);
 // +2), Primordial and Celestial 1.2x (at least +4); capped at 255.
 MawStrengthRange mawItemPowerRange(MawRarity rarity);
 int mawItemPower(int dropLevel, MawRarity rarity, int draw);
+// A Celestial item's power at the level it scales to: a Primordial drop's there, but not held at MAW's cap of 100
+// (OpenYAMM, DEVIATIONS 221): 144 at level 600, 240 at 1000; capped at 255.
+int mawCelestialItemPower(double level);
 
 // A weapon's damage at an item level (getWeaponDamageForLevel, GetWeaponDamageMinMax): only the dice count comes from
 // the table; the ladder rung (1-6) is the base item's place in its family.
@@ -118,6 +124,8 @@ struct MawWeaponDamage
 };
 
 MawWeaponDamage mawWeaponDamage(double itemLevel, bool twoHanded, double rung, int diceCount, double quality = 1);
+// The same at an item power. mawWeaponDamage holds it at MAW's cap of 100; a Celestial's is not held (DEVIATIONS 221).
+MawWeaponDamage mawWeaponDamageAtPower(int power, bool twoHanded, double rung, int diceCount, double quality = 1);
 
 // Armour class at an item power: base AC + round(reference AC x power / 40) (collectArmorAC), the reference being the
 // top rung of the family.

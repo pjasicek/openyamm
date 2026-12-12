@@ -14,6 +14,9 @@ constexpr int TierLevels = 15;
 constexpr int StrengthDivisor = 20;
 constexpr int PowerCap = 100;
 constexpr int PowerHardCap = 255;
+// The normal enchant curve's top (100 at tier 37), past which a Celestial item's keeps rising at half the slope.
+constexpr double CurveTopTier = 37;
+constexpr double CelestialRisePerTier = 1.5;
 constexpr double BossRollDivisor = 4;
 constexpr double BossRarityMultiplier = 2;
 constexpr double PityExponent = 1.38;
@@ -53,6 +56,12 @@ double expectedPityWait(double base, double multiplier)
 
     return expected;
 }
+
+// Primordial and Celestial power: 1.2 x a level's power, at least 4 more (rollTierCharges).
+int primordialPower(int power)
+{
+    return std::max(int(mawRound(power * 1.2)), power + 4);
+}
 }
 
 const char *mawRarityName(MawRarity rarity)
@@ -76,6 +85,12 @@ double mawEnchantStrengthCurve(double lootTier, bool austerity)
     }
 
     return tier <= 12 ? 1 + 2 * tier : 25 + std::min((tier - 12) * 3, 75.0);
+}
+
+double mawCelestialEnchantStrengthCurve(double lootTier, bool austerity)
+{
+    const double curve = mawEnchantStrengthCurve(lootTier, austerity);
+    return austerity || lootTier <= CurveTopTier ? curve : curve + CelestialRisePerTier * (lootTier - CurveTopTier);
 }
 
 MawStrengthRange mawEnchantStrengthRange(MawRarity rarity)
@@ -341,15 +356,24 @@ int mawItemPower(int dropLevel, MawRarity rarity, int draw)
     }
     else if (rarity == MawRarity::Primordial || rarity == MawRarity::Celestial)
     {
-        result = std::max(int(mawRound(power * 1.2)), power + 4);
+        result = primordialPower(power);
     }
 
     return std::min(result, PowerHardCap);
 }
 
+int mawCelestialItemPower(double level)
+{
+    return std::min(primordialPower(int(std::floor(std::max(level, 0.0) / 5))), PowerHardCap);
+}
+
 MawWeaponDamage mawWeaponDamage(double itemLevel, bool twoHanded, double rung, int diceCount, double quality)
 {
-    const int power = mawItemPowerForLevel(itemLevel);
+    return mawWeaponDamageAtPower(mawItemPowerForLevel(itemLevel), twoHanded, rung, diceCount, quality);
+}
+
+MawWeaponDamage mawWeaponDamageAtPower(int power, bool twoHanded, double rung, int diceCount, double quality)
+{
     const int flatPower = power / 2;
     double dice = 8 * 2 + 2 * 2 * (power - flatPower);
     double flat = 16 * (rung - 1) / 5 + 2 * flatPower;
