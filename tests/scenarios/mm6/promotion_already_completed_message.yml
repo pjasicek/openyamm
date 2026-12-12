@@ -1,0 +1,28 @@
+id: mm6.promotion_already_completed_message
+title: MM6 - a promotion the party already completed promotes a later Cleric and names the class in one tr() sentence
+world: mm6
+mode: faithful
+tags: [mm6, promotions, dialogue, localization]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Recruit
+            class: Cleric
+            level: 10
+            skills:
+              - {name: SpiritMagic, level: 4, mastery: 1}
+            equipment: {}
+  # Bit 1647 marks the Priest promotion as done by an earlier member, so Anthony Stone's topic takes the
+  # "already completed" branch, whose class name is a {class} placeholder (Global_mm6_mmmerge.lua).
+  - setup_shortcut: {kind: set_qbit, id: 1647, value: true}
+  - speak_npc: {source_id: 801}
+  # Hearing the offer (1348) puts the promotion topic (1349) in its place.
+  - select_topic: {action_id: 1348}
+  - select_topic: {action_id: 1349}
+  - assert:
+      dialog:
+        text_contains: "Eligible companions are promoted to Priest."

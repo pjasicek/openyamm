@@ -1501,7 +1501,8 @@ std::string MergedNpcProfessionTable::nameAndTitle(const std::string &name, uint
     }
 
     return Engine::tr("{name} the {profession}",
-                      {{"name", Engine::localize(name)}, {"profession", Engine::localize(pProfession->profession)}});
+                      {{"name", Engine::localize(name)},
+                       {"profession", Engine::localize(pProfession->profession, "profession")}});
 }
 
 bool MergedNpcNameTable::loadFromRows(const std::vector<std::vector<std::string>> &rows)

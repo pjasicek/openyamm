@@ -315,8 +315,8 @@ for _, family in ipairs(promotionFamilies) do
             if firstTime then
                 evt.SetMessage(Game.NPCText[stage.message])
             else
-                evt.SetMessage("Your party has already completed this quest. Eligible companions are promoted to "
-                    .. GetClassName(stage.to) .. ".")
+                evt.SetMessage(tr("Your party has already completed this quest. Eligible companions are promoted to "
+                    .. "{class}.", {class = tr(GetClassName(stage.to))}))
             end
 
             for _, player in ipairs(PartyMembers()) do
@@ -468,7 +468,7 @@ ReplaceGlobalEvent(1625, nil, function()
         300,
         0,
         "Excellent specimen!",
-        "I am a collector of rare and exotic creatures, and I make a living by selling some of these creatures as pets.\nCurrently, cobras are in great demand, and I don't have many cobras left to sell.\nTherefore, I'm willing to pay handsomely for any cobra eggs you might have.\nRemember, if you find any cobra eggs, I'll give you the best prices.")
+        "I am a collector of rare and exotic creatures, and I make a living by selling some of these creatures as pets.\nCurrently, cobras are in great demand, and I don’t have many cobras left to sell.\nTherefore, I’m willing to pay handsomely for any cobra eggs you might have.\nRemember, if you find any cobra eggs, I’ll give you the best prices.")
 end)
 
 AppendGlobalEvent(1631, function(continueStep)

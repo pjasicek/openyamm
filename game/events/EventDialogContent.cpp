@@ -934,7 +934,7 @@ std::string formatNpcProfessionText(
         {"%11", reputationLabel(effectiveReputation)},
         {"%12", reputationLabel(requiredReputation.value_or(effectiveReputation))},
         {"%13", memberName},
-        {"%14", Engine::localize(profession.profession)},
+        {"%14", Engine::localize(profession.profession, "profession")},
         {"%15", memberName},
         {"%16", memberName},
         {"%17", std::to_string(profession.weeklyCost / 100u)},
@@ -1971,8 +1971,9 @@ EventDialogContent buildEventDialogContent(
                                 action.id = pProfession->actionTopicId;
                                 action.label = professionTopic && !professionTopic->topic.empty()
                                     ? Engine::localize(professionTopic->topic)
-                                    : (!pProfession->profession.empty() ? Engine::localize(pProfession->profession)
-                                                                        : Engine::tr("Profession"));
+                                    : (!pProfession->profession.empty()
+                                           ? Engine::localize(pProfession->profession, "profession")
+                                           : Engine::tr("Profession"));
                                 dialog.actions.push_back(std::move(action));
                             }
                         }
@@ -2024,8 +2025,9 @@ EventDialogContent buildEventDialogContent(
                         action.secondaryId = pProfessionTopic->newsTextId;
                         action.label = newsTopic && !newsTopic->empty()
                             ? Engine::localize(*newsTopic)
-                            : (!pProfession->profession.empty() ? Engine::localize(pProfession->profession)
-                                                                : Engine::tr("Profession"));
+                            : (!pProfession->profession.empty()
+                                   ? Engine::localize(pProfession->profession, "profession")
+                                   : Engine::tr("Profession"));
                         dialog.actions.push_back(std::move(action));
                     }
                 }

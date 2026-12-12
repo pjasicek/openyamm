@@ -5,6 +5,7 @@
 #include "game/gameplay/ActorNameText.h"
 #include "game/gameplay/BountyHuntRuntime.h"
 #include "game/party/CampaignState.h"
+#include "game/tables/MergedBaseTables.h"
 #include "game/ui/GameplayMapEntrances.h"
 
 #include <doctest/doctest.h>
@@ -708,6 +709,40 @@ TEST_CASE("A composed boss name takes the affix's own translation and the langua
     CHECK(OpenYAMM::Game::bountyHuntTargetText(bountyTarget, nullptr).find("Gobline (speed)") != std::string::npos);
     REQUIRE(activateLanguage(fs, EnglishLanguageId));
     CHECK(OpenYAMM::Game::localizedActorName("Swift Goblin") == "Swift Goblin");
+
+    std::filesystem::remove_all(temporaryRoot);
+}
+
+TEST_CASE("A hireling's profession takes its profession translation, not the skill that shares its English")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path temporaryRoot = makeTemporaryRoot();
+    const AssetScaleProfile profile = createUniformAssetScaleProfile(AssetScaleTier::X1);
+    const std::filesystem::path developmentRoot = temporaryRoot / "assets_dev";
+    writeTextFile(developmentRoot / "engine" / "data_tables" / "items.txt", "game-items");
+    writeTextFile(developmentRoot / "languages" / "ts" / "language.yml", "name: Test\n");
+    // Issue #145: Czech showed Marisa the Merchant with the Merchant skill's name.
+    writeTextFile(developmentRoot / "languages" / "ts" / "text" / "engine.po",
+                  "msgid \"Merchant\"\nmsgstr \"Merchanting\"\n\n"
+                  "msgctxt \"profession\"\nmsgid \"Merchant\"\nmsgstr \"Trader\"\n\n"
+                  "msgid \"{name} the {profession}\"\nmsgstr \"{name}, {profession}\"\n");
+
+    OpenYAMM::Game::MergedNpcProfessionTable professions;
+    REQUIRE(professions.loadFromRows({{"#", "Profession"},
+                                      {"23", "Merchant", "0", "1", "100", "", "0", "", "", "0", "0"},
+                                      {"8", "Sailor", "0", "1", "100", "", "0", "", "", "0", "0"}}));
+
+    InstalledContentOptions options;
+    options.languageId = "ts";
+    AssetFileSystem fs;
+    REQUIRE(fs.initialize(temporaryRoot, developmentRoot, AssetScaleTier::X1, profile, "mm6", options));
+    REQUIRE(activateLanguage(fs, "ts"));
+    CHECK(professions.nameAndTitle("Marisa", 23) == "Marisa, Trader");
+    CHECK(localize("Merchant") == "Merchanting");
+    // A profession without its own entry falls back to the plain one (here none: English).
+    CHECK(professions.nameAndTitle("Tor", 8) == "Tor, Sailor");
+    REQUIRE(activateLanguage(fs, EnglishLanguageId));
+    CHECK(professions.nameAndTitle("Marisa", 23) == "Marisa the Merchant");
 
     std::filesystem::remove_all(temporaryRoot);
 }

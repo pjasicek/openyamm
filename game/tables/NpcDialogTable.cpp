@@ -945,8 +945,9 @@ std::string npcNameAndTitle(const NpcEntry &npc, const MergedNpcProfessionTable 
 
     if (pProfession != nullptr && !pProfession->profession.empty())
     {
-        return Engine::tr("{name} the {profession}", {{"name", Engine::localize(npc.name)},
-                                                      {"profession", Engine::localize(pProfession->profession)}});
+        return Engine::tr("{name} the {profession}",
+                          {{"name", Engine::localize(npc.name)},
+                           {"profession", Engine::localize(pProfession->profession, "profession")}});
     }
 
     return Engine::localize(npc.name);
