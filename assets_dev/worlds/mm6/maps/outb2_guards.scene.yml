@@ -1,0 +1,96 @@
+# Blackshire's guards (group 55, named Guard, as Enroth's other towns): MM6's highest archers, the guard Fire Archers
+# (monster 12002 of worlds/mm6/data_tables, faction 4001), join its Master Swordsmen. The map's own tower archers
+# (actors 20 and 25, group 39) became Fire Archers in outb2.scene.yml; two more join them on the tower and two keep the
+# town. outb2_guards.lua sets their wars with the cave dragons, werewolves and air elementals round the town.
+format_version: 1
+kind: "outdoor_scene_overlay"
+source:
+  geometry_file: "outb2.odm"
+authored_content:
+  actors:
+    # The tower, beside the map's own two archers.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -14345
+        y: 16836
+        z: 804
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -14273
+        y: 16782
+        z: 804
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    # The town, by the Master Swordsmen in its centre and east.
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -15120
+        y: 10844
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10
+    - name: ""
+      npc_id: 0
+      attributes: 0
+      hp: 171
+      hostility_type: 0
+      monster_info_id: 12002
+      monster_id: 12002
+      radius: 40
+      height: 161
+      move_speed: 160
+      position:
+        x: -11984
+        y: 9658
+        z: 96
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 0
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 55
+      ally: 0
+      unique_name_index: 10

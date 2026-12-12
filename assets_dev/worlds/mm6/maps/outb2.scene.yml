@@ -25105,18 +25105,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 93
+      hp: 171
       hostility_type: 0
-      monster_info_id: 476
-      monster_id: 551
+      monster_info_id: 12002
+      monster_id: 12002
       radius: 40
       height: 161
-      move_speed: 150
+      move_speed: 160
       position:
         x: -14292
         y: 16907
         z: 804
-      sprite_ids: [2530, 2531, 2532, 2533]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0
@@ -25215,18 +25215,18 @@ initial_state:
       name: ""
       npc_id: 0
       attributes: 0
-      hp: 93
+      hp: 171
       hostility_type: 0
-      monster_info_id: 476
-      monster_id: 551
+      monster_info_id: 12002
+      monster_id: 12002
       radius: 40
       height: 161
-      move_speed: 150
+      move_speed: 160
       position:
         x: -14398
         y: 16766
         z: 804
-      sprite_ids: [2530, 2531, 2532, 2533]
+      sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
       carried_item_id: 0

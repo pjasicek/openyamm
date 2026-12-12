@@ -1,0 +1,7 @@
+# MM6 world monsters (worlds/mm6/world.yml idRanges.monsters): the Arch Druid wears the Grand Druid's sprites, the guard
+# archers the BArchers'.
+Monster Descriptor Data	Descriptor																		Hit reaction
+#	InternalName	Height	Radius	MovementSpeed	ToHitRadius	TintColor	AttackSoundId	DeathSoundId	WinceSoundId	AwareSoundId	SpriteStanding	SpriteWalking	SpriteAttackMelee	SpriteAttackRanged	SpriteGotHit	SpriteDying	SpriteDead	SpriteBored	InspectYOffset	InspectAttackChance	InspectFidgetWhenMoving	HitMaterial
+12000	Arch Druid	165	43	140	0	0x00e7e7e7	2670	2671	2672	2673	dru3sta	dru3walk	dru3ata	dru3ata	dru3wnce	dru3die	dru3dead	dru3figt	-30	30	0	Flesh
+12001	Guard Archer B	161	40	140	0	0x00e7e7e7	2530	2531	2532	2533	ARC2STA	arc2wkA	arc2atK	arc2atK	arc2wiF	arc2diQ	arc2diV	arc2fia	-40	30	0	ArmorLeather
+12002	Guard Archer C	161	40	140	0	0x00e7e7e7	2530	2531	2532	2533	ARC3STA	arc3wkA	arc3atK	arc3atK	arc3wiF	arc3diQ	arc3diV	arc3fia	-40	30	0	ArmorLeather
