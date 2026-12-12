@@ -1,0 +1,75 @@
+# Xeen's promotions for the new lines under Standard (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "Promotions and
+# mastery"; Xeen.Promotions in worlds/xeen/events/common/xeen_common.lua): a promotion quest promotes by the class the
+# scripts see, as MM9's. Crusade (Knight line) makes a Barbarian a Warmonger and a Jarl a Thane, Pendant (Archer and
+# Sorcerer lines) a Marksman a Sharpshooter and a Summoner a Conjurer; tier 2 Light: Dimitri a Chieftain and a
+# Warlord, Statuettes a Deadeye, Jewel an Archsummoner. The scenario's Lua has no Xeen table, so each step runs
+# Xeen.promote's body on that quest's rows (copied from xeen_common.lua): GetPlayerClassName, then SetPlayerClass.
+# The masteries the promotion allows come with it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_xeen.yml --scenario-no-color
+id: advanced_classes.promotions_xeen
+title: "Advanced classes, Standard, Xeen: the promotion quests promote the new lines, masteries follow"
+world: xeen
+mode: faithful
+tags: [advanced_classes, rulesets, promotions, xeen]
+steps:
+  - new_game_flow:
+      start_map: xeen_x1.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - name: Bjorn
+            class: Barbarian
+            level: 20
+            skills:
+              - {name: Fury, level: 10, mastery: 1}
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+          - name: Sigrun
+            class: Jarl
+            level: 20
+            skills:
+              - {name: Runes, level: 4, mastery: 1}
+              - {name: Mace, level: 1, mastery: 1}
+            equipment: {}
+          - name: Aela
+            class: Marksman
+            level: 20
+            skills:
+              - {name: Bow, level: 1, mastery: 1}
+            equipment: {}
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1}
+  # Tier 1.
+  - lua_event: {source: "local function key(n) return (string.gsub(string.lower(tostring(n or '')), '[%s_%-]', '')) end local function promote(lines) for p = 0, 3 do local c = key(GetPlayerClassName(p)) for from, to in pairs(lines) do if key(from) == c then SetPlayerClass(p, to) end end end end promote({Knight = 'Cavalier', Paladin = 'Crusader', Ranger = 'Hunter'})"}
+  - lua_event: {source: "local function key(n) return (string.gsub(string.lower(tostring(n or '')), '[%s_%-]', '')) end local function promote(lines) for p = 0, 3 do local c = key(GetPlayerClassName(p)) for from, to in pairs(lines) do if key(from) == c then SetPlayerClass(p, to) end end end end promote({Sorcerer = 'Wizard', Archer = 'WarriorMage'})"}
+  - advance_runtime: {seconds: 0.3}
+  - assert:
+      member_state: {member_index: 0, class: Warmonger, skill: Fury, skill_mastery: 2, knows_spells: [156],
+        unknown_spells: [157]}
+  - assert:
+      member_state: {member_index: 1, class: Thane, skill: Runes, skill_mastery: 2, knows_spells: [159]}
+  - assert:
+      member_state: {member_index: 2, class: Sharpshooter}
+  - assert:
+      member_state: {member_index: 3, class: Conjurer}
+  # Tier 2, Light.
+  - lua_event: {source: "local function key(n) return (string.gsub(string.lower(tostring(n or '')), '[%s_%-]', '')) end local function promote(lines) for p = 0, 3 do local c = key(GetPlayerClassName(p)) for from, to in pairs(lines) do if key(from) == c then SetPlayerClass(p, to) end end end end promote({Cavalier = 'Champion'})"}
+  - lua_event: {source: "local function key(n) return (string.gsub(string.lower(tostring(n or '')), '[%s_%-]', '')) end local function promote(lines) for p = 0, 3 do local c = key(GetPlayerClassName(p)) for from, to in pairs(lines) do if key(from) == c then SetPlayerClass(p, to) end end end end promote({WarriorMage = 'MasterArcher'})"}
+  - lua_event: {source: "local function key(n) return (string.gsub(string.lower(tostring(n or '')), '[%s_%-]', '')) end local function promote(lines) for p = 0, 3 do local c = key(GetPlayerClassName(p)) for from, to in pairs(lines) do if key(from) == c then SetPlayerClass(p, to) end end end end promote({Wizard = 'ArchMage'})"}
+  - advance_runtime: {seconds: 0.3}
+  - assert:
+      member_state: {member_index: 0, class: Chieftain, skill: Fury, skill_mastery: 3, knows_spells: [157]}
+  - assert:
+      member_state: {member_index: 1, class: Warlord}
+  - assert:
+      member_state: {member_index: 2, class: Deadeye}
+  - assert:
+      member_state: {member_index: 3, class: Archsummoner}
