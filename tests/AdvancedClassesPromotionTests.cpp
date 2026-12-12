@@ -83,9 +83,19 @@ struct Lesson
     const char *pRefusal;
 };
 
-// The Barbarian line's Armsmaster and Leather (the user, 2026-12-12): Master, Master, Grandmaster in every ruleset.
+// Class caps shared by Standard and MAW, before race bonuses or solo mastery.
 void checkLineCaps(const ClassSkillTable &classes)
 {
+    for (const char *pClass : {"Barbarian", "Warmonger", "Chieftain", "Jarl", "Thane", "Warlord", "Marksman",
+             "Sharpshooter", "Deadeye"})
+    {
+        CAPTURE(pClass);
+        CHECK_EQ(classes.getClassCap(pClass, "Alchemy"), SkillMastery::Expert);
+    }
+    CHECK_EQ(classes.getClassCap("Summoner", "Alchemy"), SkillMastery::Master);
+    CHECK_EQ(classes.getClassCap("Conjurer", "Alchemy"), SkillMastery::Master);
+    CHECK_EQ(classes.getClassCap("Archsummoner", "Alchemy"), SkillMastery::Grandmaster);
+
     for (const char *pSkill : {"Armsmaster", "LeatherArmor"})
     {
         CAPTURE(pSkill);
@@ -193,6 +203,8 @@ TEST_CASE("Standard teachers sell the masteries a new class's step allows and na
         {"Summoner", "Summoning", SkillMastery::Master, "Conjurer"},
         {"Conjurer", "Summoning", SkillMastery::Grandmaster, "Archsummoner"},
         {"Archsummoner", "Summoning", SkillMastery::Grandmaster, ""},
+        {"Conjurer", "Alchemy", SkillMastery::Grandmaster, "Archsummoner"},
+        {"Archsummoner", "Alchemy", SkillMastery::Grandmaster, ""},
     });
 
     // The step's own paragraph in the class view (ClassInfoPanel::characterClassContent, after the line's) names the
@@ -213,6 +225,7 @@ TEST_CASE("Standard teachers sell the masteries a new class's step allows and na
         {"Sharpshooter", "Grandmaster in Bow", "Bow", SkillMastery::Grandmaster},
         {"Deadeye", "Grandmaster in Chain Armor", "ChainArmor", SkillMastery::Grandmaster},
         {"Archsummoner", "Grandmaster in Summoning", "Summoning", SkillMastery::Grandmaster},
+        {"Archsummoner", "Alchemy", "Alchemy", SkillMastery::Grandmaster},
     };
 
     for (const auto &step : steps)
@@ -257,6 +270,7 @@ TEST_CASE("MAW teachers gate Master Body Building and Meditation at the first an
         {"Sharpshooter", "Meditation", SkillMastery::Master, "Deadeye"},
         {"Deadeye", "Meditation", SkillMastery::Master, ""},
         {"Deadeye", "Meditation", SkillMastery::Grandmaster, "Deadeye"},
+        {"Archsummoner", "Alchemy", SkillMastery::Grandmaster, ""},
         {"Marksman", "Bow", SkillMastery::Grandmaster, "Sharpshooter"},
         {"Barbarian", "Sword", SkillMastery::Grandmaster, "Chieftain"},
         {"Jarl", "Mace", SkillMastery::Grandmaster, "Warlord"},

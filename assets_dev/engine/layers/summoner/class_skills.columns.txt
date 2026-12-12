@@ -38,6 +38,6 @@ Unarmed	-	-	-
 IdentifyMonster	E	E	E
 Armsmaster	-	-	-
 Stealing	-	-	-
-Alchemy	M	M	M
+Alchemy	M	M	G
 Learning	E	E	E
 Summoning	E	M	G

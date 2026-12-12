@@ -1,0 +1,49 @@
+id: advanced_classes.maw_solo_alchemy
+title: A solo Barbarian can buy Alchemy and reach Grandmaster by raising its level
+world: mm8
+mode: faithful
+tags: [advanced_classes, rulesets, maw, solo]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 5000
+        members:
+          - name: Bjorn
+            class: Barbarian
+            portrait_id: 89
+            race_id: 9  # Dwarf. MAW humans get a bonus rank even if the class has no Alchemy.
+            level: 1
+            skills:
+              - {name: Sword, level: 1, mastery: 1}
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "evt.EnterHouse(110)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Learn Skills"}
+  - select_topic: {match_label: "Alchemy"}
+  - assert:
+      member_state: {member_index: 0, skill: Alchemy, skill_mastery: 1}
+  - press_action: {action: escape}
+  - press_action: {action: escape}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "skill points 60"}
+  - console: {line: "skill raise Alchemy"}
+  - console: {line: "skill raise Alchemy"}
+  - console: {line: "skill raise Alchemy"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, skill: Alchemy, skill_mastery: 2}
+  - console: {line: "skill raise Alchemy"}
+  - console: {line: "skill raise Alchemy"}
+  - console: {line: "skill raise Alchemy"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, skill: Alchemy, skill_mastery: 3}
+  - console: {line: "skill raise Alchemy"}
+  - console: {line: "skill raise Alchemy"}
+  - console: {line: "skill raise Alchemy"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      member_state: {member_index: 0, skill: Alchemy, skill_mastery: 4}

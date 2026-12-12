@@ -38,7 +38,7 @@ Unarmed	E	E	E	E	E	E	-	-	-
 IdentifyMonster	B	B	B	B	B	B	-	-	-
 Armsmaster	M	M	G	M	M	G	-	-	-
 Stealing	-	-	-	-	-	-	-	-	-
-Alchemy	-	-	-	-	-	-	E	E	E
+Alchemy	E	E	E	E	E	E	E	E	E
 Learning	B	B	B	B	B	B	M	M	M
 Fury	B	E	G	-	-	-	-	-	-
 Runes	-	-	-	B	E	G	-	-	-
