@@ -6,6 +6,7 @@
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/items/ItemGenerator.h"
 #include "game/party/Party.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/RandomStreams.h"
 #include "game/rules/maw/MawCombatFormulas.h"
 #include "game/rules/maw/MawCombatRules.h"
@@ -935,6 +936,21 @@ bool MawMonsterRules::placeMapBosses(
     }
 
     return true;
+}
+
+std::string MawMonsterRules::petRulesetRow() const
+{
+    return "maw";
+}
+
+std::optional<SummonedPetAnchor> MawMonsterRules::petAnchor(int level, int partyCount) const
+{
+    MawBalanceModel model(mawModelConfig(m_rules.options(), std::max(1, partyCount)));
+    const double summonerLevel = std::max(1, level);
+    return SummonedPetAnchor{
+        .hp = model.vitality(summonerLevel),
+        .damage = model.power(summonerLevel),
+        .armorClass = model.armorClass(summonerLevel)};
 }
 
 bool MawMonsterRules::makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix) const
@@ -2394,7 +2410,8 @@ void MawMonsterRules::updateMonsters(IGameplayWorldRuntime &world, float deltaSe
             // Fractions carry to the next tick; spell points drain even from a member below one hit point.
             if (pMember->health >= 1)
             {
-                healthCarry += pMember->maxHealth * strength;
+                // A class's share more of every damage (the Barbarian's 15 %) takes the leech too.
+                healthCarry += pMember->maxHealth * strength * ClassWeapons::damageTakenScale(*pMember);
                 const int taken = int(std::floor(healthCarry));
                 pMember->health = std::max(1, pMember->health - taken);
                 healthCarry -= taken;

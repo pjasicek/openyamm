@@ -10,6 +10,7 @@
 #include "game/mm9/Mm9HirelingTable.h"
 #include "game/mm9/Mm9SkillTrainer.h"
 #include "game/mm9/Mm9TransportRoute.h"
+#include "game/party/SummonerPets.h"
 #include "game/tables/CharacterDollTable.h"
 #include "game/tables/CharacterInspectTable.h"
 #include "game/tables/AwardTable.h"
@@ -85,6 +86,8 @@ public:
     const Mm9RudeDialogueTable &mm9RudeDialogueTable() const;
     const Mm9SkillTrainerTable &mm9SkillTrainerTable() const;
     const Mm9HirelingTable &mm9HirelingTable() const;
+    // The Summoner layer's pets.yml; null unless the layer is active.
+    const SummonerPetTable *summonerPetTable() const;
     const Mm9TransportRouteTable &mm9TransportRouteTable() const;
     const Mm9QuestInteractionTable &mm9QuestInteractionTable() const;
     const RosterTable &rosterTable() const;
@@ -159,6 +162,7 @@ private:
     const Mm9RudeDialogueTable *m_pMm9RudeDialogueTable = nullptr;
     const Mm9SkillTrainerTable *m_pMm9SkillTrainerTable = nullptr;
     const Mm9HirelingTable *m_pMm9HirelingTable = nullptr;
+    const SummonerPetTable *m_pSummonerPetTable = nullptr;
     const Mm9TransportRouteTable *m_pMm9TransportRouteTable = nullptr;
     const Mm9QuestInteractionTable *m_pMm9QuestInteractionTable = nullptr;
     const RosterTable *m_pRosterTable = nullptr;

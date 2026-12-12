@@ -26,6 +26,7 @@
 #include "game/mm9/Mm9QuestMarkers.h"
 #include "game/mm9/Mm9RudeDialogue.h"
 #include "game/mm9/Mm9HirelingTable.h"
+#include "game/party/SummonerPets.h"
 #include "game/mm9/Mm9SkillTrainer.h"
 #include "game/mm9/Mm9TransportRoute.h"
 #include "game/outdoor/WeatherModel.h"
@@ -41,6 +42,10 @@
 #include "game/tables/PortraitFxEventTable.h"
 #include "game/tables/PotionMixingTable.h"
 #include "game/tables/PotionNoteTable.h"
+#include "game/rules/ClassAbilities.h"
+#include "game/rules/ClassResources.h"
+#include "game/rules/ClassTraits.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/SoloTalents.h"
 #include "game/rules/maw/MawCraftingData.h"
 #include "game/rules/maw/MawDimensionMaps.h"
@@ -161,6 +166,8 @@ public:
     const Mm9SkillTrainerTable &getMm9SkillTrainerTable() const;
     // The MM9 world's hirelings; empty in other worlds.
     const Mm9HirelingTable &getMm9HirelingTable() const;
+    // An active layer's pets.yml (the Summoner's pets); null without one.
+    const SummonerPetTable *getSummonerPetTable() const;
     const Mm9TransportRouteTable &getMm9TransportRouteTable() const;
     const Mm9QuestInteractionTable &getMm9QuestInteractionTable() const;
     const RosterTable &getRosterTable() const;
@@ -247,6 +254,11 @@ private:
     // (weather.yml rules and this map's chances), as an outdoor map's; nothing for every other indoor map.
     void applyOpenSkyWeatherToSelectedMap(const Engine::AssetFileSystem &assetFileSystem);
     const WeatherRules &weatherRules(const Engine::AssetFileSystem &assetFileSystem);
+    // Every layer's package (rulesetLayers), whose tables each load applies after the ruleset's, in id order.
+    bool loadLayers(const Engine::AssetFileSystem &assetFileSystem);
+    // class_extra.txt (with the ruleset's and the layers' rows), registered (registerClasses) before any table that
+    // names classes.
+    bool loadClassRegistry(const Engine::AssetFileSystem &assetFileSystem);
     bool loadMapStats(const Engine::AssetFileSystem &assetFileSystem);
     bool loadMonsterTable(const Engine::AssetFileSystem &assetFileSystem);
     bool loadMonsterProjectileTable(const Engine::AssetFileSystem &assetFileSystem);
@@ -274,6 +286,15 @@ private:
         const Engine::AssetFileSystem &assetFileSystem,
         const Mm9RudeDialogueTable &dialogue);
     bool loadMm9HirelingTable(const Engine::AssetFileSystem &assetFileSystem, const WorldManifest &manifest);
+    bool loadSummonerPetTable(const Engine::AssetFileSystem &assetFileSystem);
+    // The layers' class bars (class_resources.yml), bound for the rules and the HUD (ClassResources.h).
+    bool loadClassResourceTable(const Engine::AssetFileSystem &assetFileSystem);
+    // Their class ability pages (class_abilities.yml, ClassAbilities.h), bound the same way.
+    bool loadClassAbilityTable(const Engine::AssetFileSystem &assetFileSystem);
+    // Their class weapon rules (class_weapons.yml, ClassWeapons.h), bound the same way.
+    bool loadClassWeaponTable(const Engine::AssetFileSystem &assetFileSystem);
+    // Their classes' traits (layer.yml `traits`, ClassTraits.h): the active ruleset's, every placeholder known.
+    bool loadClassTraitTable();
     bool loadMm9TransportRouteTable(const Engine::AssetFileSystem &assetFileSystem, const WorldManifest &manifest);
     bool loadMm9QuestInteractionTable(const Engine::AssetFileSystem &assetFileSystem);
     bool loadRosterTable(const Engine::AssetFileSystem &assetFileSystem);
@@ -353,6 +374,7 @@ private:
     std::vector<LoadedTableSummary> m_loadedTables;
     std::string m_activeWorldId = "mm8";
     RulesetDefinition m_activeRuleset = standardRulesetDefinition();
+    std::vector<LayerDefinition> m_layers;
     std::optional<std::vector<WorldManifest>> m_mountedWorldManifests;
     std::vector<NamedModManifest> m_namedMods;
     mutable std::set<std::string> m_appliedRulesetContributions;
@@ -395,6 +417,11 @@ private:
     std::shared_ptr<Mm9RudeDialogueTable> m_pMm9RudeDialogueTable;
     std::shared_ptr<Mm9SkillTrainerTable> m_pMm9SkillTrainerTable;
     std::shared_ptr<Mm9HirelingTable> m_pMm9HirelingTable;
+    std::optional<SummonerPetTable> m_summonerPetTable;
+    ClassResourceTable m_classResourceTable;
+    ClassAbilityTable m_classAbilityTable;
+    ClassWeaponTable m_classWeaponTable;
+    ClassTraitTable m_classTraitTable;
     std::shared_ptr<Mm9TransportRouteTable> m_pMm9TransportRouteTable;
     Mm9QuestInteractionTable m_mm9QuestInteractionTable;
     RosterTable m_rosterTable;

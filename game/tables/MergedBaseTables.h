@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/party/SkillData.h"
 #include "game/tables/PotionEffectTable.h"
 
 #include <array>
@@ -445,6 +446,8 @@ class MergedClassExtraTable
 public:
     bool loadFromRows(const std::vector<std::vector<std::string>> &rows);
     const std::vector<MergedClassExtraEntry> &entries() const;
+    // The rows as the class registry takes them (registerClasses): the note is the English name.
+    std::vector<ClassRecord> classRecords() const;
 
 private:
     std::vector<MergedClassExtraEntry> m_entries;
@@ -462,6 +465,8 @@ public:
         uint32_t firstId,
         uint32_t lastId,
         std::string &errorMessage);
+    // A layer's class (LayerDefinition::classes): offered to every race that may be a `racesLike`, on every continent.
+    void addClassLike(const std::string &className, uint32_t classId, const std::string &racesLike);
     const std::vector<std::string> *allowedClassesForRaceId(uint32_t raceId) const;
     const std::vector<MergedCharacterSelectionContinent> &continents() const;
     std::optional<std::string> raceNameForId(uint32_t raceId) const;

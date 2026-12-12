@@ -23,26 +23,31 @@ using GameplayObsidianColors::abgr;
 // (level_generation/ui/solo_talents_v2_20261114/): the points header, the keystone strip, the three trees, the Any-tree
 // line, and the detail card at the right. Lone Discipline (innate) is not shown (user, 2026-11-14). Only learned
 // talents wear a rim; a talent not yet learned shows none, and a locked one is greyed. Since the archetypes
-// (2026-11-18, devdocs/solo_action/ARCHETYPES_BUILD.md) a path has nine talents, in compact rows, and the first rank in
-// a path closes the other two: their headers and rows grey out.
+// (2026-11-18, devdocs/solo_action/ARCHETYPES_BUILD.md) a path has nine talents, and the first rank in a path closes the
+// others. With the fourth path, Command (devdocs/hotn/CLASSES.md "The Talents page, for every path", 2026-12-10), the
+// page shows one path at a time: before the first rank tabs across the top of the path column (Arms, Archery, Arcana,
+// and Command for a hero who can take it) for free browsing, opening on the path that suits the class; after it only
+// the chosen path, no tabs. The path's nine talents at the left in rows tall enough for a line of their effect, the
+// Any tree at the right, the keystones above, the detail card at the far right.
 constexpr float CanvasWidth = 800;
 constexpr float CanvasHeight = 450;
-constexpr float ColumnLeft = 24;
-constexpr float ColumnWidth = 186;
+constexpr float PathLeft = 24;
+constexpr float PathWidth = 318;
+constexpr float AnyLeft = 362;
+constexpr float AnyWidth = 214;
 constexpr float KeystoneTop = 80;
 constexpr float KeystoneLeft = 150;
 constexpr float KeystoneWidth = 200;
-constexpr float TreeHeaderTop = 126;
-constexpr float RowTop = 154;
-constexpr float RowHeight = 22;
+// The tabs (before the lock) or the path's header (after it), and the Any tree's header beside them.
+constexpr float TabTop = 124;
+constexpr float TabHeight = 24;
+constexpr float TabGap = 4;
+constexpr float RowTop = 158;
+constexpr float RowHeight = 31;
 // The keystones' rows keep the larger size the talents' had.
 constexpr float KeystoneRowHeight = 36;
 constexpr float KeystoneIconSize = 30;
-// The Any tree: a header like the trees' and its talents in the trees' three columns, a second row past three.
-constexpr float AnyHeaderTop = 358;
-constexpr float AnyTop = 382;
-constexpr float RowWidth = ColumnWidth - 8;
-constexpr float IconSize = 19;
+constexpr float IconSize = 24;
 constexpr float CardLeft = 594;
 constexpr float CardTop = 78;
 constexpr float CardWidth = 184;
@@ -69,11 +74,66 @@ constexpr int MaxRankPips = 10;
 constexpr uint32_t Backdrop = abgr(0x0b0e10, 0xf4);
 constexpr uint32_t CardFill = abgr(0x000000, 0x50);
 
-const std::array<TalentTree, 3> Trees = {TalentTree::Arms, TalentTree::Archery, TalentTree::Arcana};
+const std::array<TalentTree, 4> Trees = {TalentTree::Arms, TalentTree::Archery, TalentTree::Arcana,
+    TalentTree::Command};
 
 std::string treeName(TalentTree tree)
 {
     return talentTreeName(tree);
+}
+
+// The paths the page offers the character as tabs: the table's (all four trees when it has none) that it may take.
+std::vector<TalentTree> offeredPaths(const SoloTalentTable &table, const Character &member)
+{
+    std::vector<TalentTree> paths;
+    for (const TalentTree tree : Trees)
+    {
+        if ((table.paths().empty() || table.isPath(tree)) && talentPathOffered(table, member, tree))
+        {
+            paths.push_back(tree);
+        }
+    }
+    return paths;
+}
+
+// The path the page shows: the chosen one after the lock; before it the tab picked, else the one that suits the class.
+TalentTree shownPath(const SoloTalentTable &table, const Character &member,
+    const GameplayUiController::CharacterScreenState &screen)
+{
+    if (const std::optional<TalentTree> path = talentPath(table, member))
+    {
+        return *path;
+    }
+    const std::vector<TalentTree> offered = offeredPaths(table, member);
+    if (screen.talentTab
+        && std::find(offered.begin(), offered.end(), TalentTree(*screen.talentTab)) != offered.end())
+    {
+        return TalentTree(*screen.talentTab);
+    }
+    return suggestedTalentPath(table, member);
+}
+
+// The tabs before the lock (none after it): each path's box in page units.
+struct PathTab
+{
+    TalentTree tree = TalentTree::Arms;
+    GameplayObsidianRect box;
+};
+
+std::vector<PathTab> layoutTabs(const SoloTalentTable &table, const Character &member)
+{
+    std::vector<PathTab> tabs;
+    if (talentPath(table, member))
+    {
+        return tabs;
+    }
+    const std::vector<TalentTree> offered = offeredPaths(table, member);
+    const float width = offered.empty() ? 0.0f : (PathWidth - TabGap * float(offered.size() - 1)) / float(offered.size());
+    for (size_t index = 0; index < offered.size(); ++index)
+    {
+        tabs.push_back({offered[index], {PathLeft + float(index) * (width + TabGap), TabTop, width, TabHeight}});
+    }
+    return tabs;
 }
 
 // What a hover index names: the table's talents first, then its keystones.
@@ -104,49 +164,42 @@ Entry entryAt(const SoloTalentTable &table, size_t index)
     return {};
 }
 
-// A row on the page: its hover index (see entryAt) and its top-left corner in page units.
+// A row on the page: its hover index (see entryAt), its top-left corner and its size in page units.
 struct TalentRow
 {
     size_t index = 0;
     float x = 0;
     float y = 0;
     float height = RowHeight;
+    float width = PathWidth;
 };
 
-std::vector<TalentRow> layoutRows()
+// The shown path's talents at the left, the Any tree's at the right, the keystones' strip above.
+std::vector<TalentRow> layoutRows(const Character &member, const GameplayUiController::CharacterScreenState &screen)
 {
     std::vector<TalentRow> rows;
     const SoloTalentTable &table = soloTalentTable();
     const std::vector<TalentDefinition> &talents = table.talents();
-    for (size_t column = 0; column < Trees.size(); ++column)
-    {
-        float y = RowTop;
-        for (size_t index = 0; index < talents.size(); ++index)
-        {
-            if (talents[index].tree == Trees[column])
-            {
-                rows.push_back({index, ColumnLeft + float(column) * ColumnWidth, y});
-                y += RowHeight;
-            }
-        }
-    }
-    // The Any tree, in the trees' columns.
-    size_t anyCount = 0;
+    const TalentTree path = shownPath(table, member, screen);
+    float pathY = RowTop;
+    float anyY = RowTop;
     for (size_t index = 0; index < talents.size(); ++index)
     {
-        if (talents[index].tree == TalentTree::Any)
+        if (talents[index].tree == path)
         {
-            const size_t column = anyCount % Trees.size();
-            const size_t line = anyCount / Trees.size();
-            rows.push_back({index, ColumnLeft + float(column) * ColumnWidth, AnyTop + float(line) * RowHeight});
-            ++anyCount;
+            rows.push_back({index, PathLeft + 3, pathY, RowHeight, PathWidth - 3});
+            pathY += RowHeight;
+        }
+        else if (talents[index].tree == TalentTree::Any)
+        {
+            rows.push_back({index, AnyLeft + 3, anyY, RowHeight, AnyWidth - 3});
+            anyY += RowHeight;
         }
     }
-    // The keystones' strip.
     for (size_t keystone = 0; keystone < table.keystones().size(); ++keystone)
     {
         rows.push_back({talents.size() + keystone, KeystoneLeft + float(keystone) * KeystoneWidth, KeystoneTop,
-            KeystoneRowHeight});
+            KeystoneRowHeight, KeystoneWidth - 8});
     }
     return rows;
 }
@@ -306,42 +359,49 @@ void GameplaySoloTalentsPage::render(GameplayScreenRuntime &context, int width, 
     painter.fill(painter.rect(24, 68, CardLeft - 40, 0.8f), Rule);
 
     const int slots = keystoneSlots(table, *pMember);
-    painter.text("Fondamento", 17, Gold, Engine::tr("Keystones"), ColumnLeft + 2, KeystoneTop + 1);
+    painter.text("Fondamento", 17, Gold, Engine::tr("Keystones"), PathLeft + 2, KeystoneTop + 1);
     painter.text("Lucida", 10, Grey, Engine::tr("{bound} of {slots} bound",
-        {{"bound", int64_t(keystonesBound(table, *pMember))}, {"slots", int64_t(slots)}}), ColumnLeft + 2,
+        {{"bound", int64_t(keystonesBound(table, *pMember))}, {"slots", int64_t(slots)}}), PathLeft + 2,
         KeystoneTop + 22);
-    painter.fill(painter.rect(24, TreeHeaderTop - 8, CardLeft - 40, 0.8f), Rule);
+    painter.fill(painter.rect(24, TabTop - 6, CardLeft - 40, 0.8f), Rule);
 
-    // One path a character: the chosen path's header says so, the other two grey out.
+    // One path a character: before the first rank a tab for each path it may take, after it the chosen path alone.
     const std::optional<TalentTree> path = talentPath(table, *pMember);
-    for (size_t column = 0; column < Trees.size(); ++column)
+    const TalentTree shown = shownPath(table, *pMember, screen);
+    if (path)
     {
-        const float headerX = ColumnLeft + float(column) * ColumnWidth + 2;
-        const bool closed = path && table.isPath(Trees[column]) && Trees[column] != *path;
-        const std::string name = treeName(Trees[column]);
-        painter.text("Fondamento", 17, closed ? Grey : Gold, name, headerX, TreeHeaderTop);
-        if (path && table.isPath(Trees[column]))
-        {
-            painter.text("Lucida", 9, closed ? Grey : Ivory,
-                closed ? Engine::tr("another path") : Engine::tr("your path"),
-                headerX + painter.width("Fondamento", 17, name) + 8, TreeHeaderTop + 7);
-        }
+        const std::string name = treeName(*path);
+        painter.text("Fondamento", 17, Gold, name, PathLeft + 2, TabTop + 1);
+        painter.text("Lucida", 9, Ivory, Engine::tr("your path"), PathLeft + 2 + painter.width("Fondamento", 17, name) + 8,
+            TabTop + 8);
     }
-    painter.text("Fondamento", 17, Gold, treeName(TalentTree::Any), ColumnLeft + 2, AnyHeaderTop);
+    for (const PathTab &tab : layoutTabs(table, *pMember))
+    {
+        const GameplayObsidianRect box = painter.rect(tab.box.x, tab.box.y, tab.box.width, tab.box.height);
+        const bool selected = tab.tree == shown;
+        const bool hovered = box.contains(pointerX, pointerY);
+        painter.fill(box, selected ? abgr(0x2a2416, 0xe0) : hovered ? HoverFill : abgr(0x000000, 0x40));
+        painter.frame(box, selected ? Gold : Rule);
+        painter.text("Fondamento", 15, selected ? Gold : hovered ? Ivory : Body,
+            painter.fitted("Fondamento", 15, treeName(tab.tree), tab.box.width - 8), tab.box.x + tab.box.width / 2,
+            tab.box.y + 3, 1);
+    }
+    painter.text("Fondamento", 17, Gold, treeName(TalentTree::Any), AnyLeft + 2, TabTop + 1);
+    painter.fill(painter.rect(AnyLeft - 10, TabTop, 0.8f, CanvasHeight - TabTop - 14), Rule);
 
-    for (const TalentRow &row : layoutRows())
+    for (const TalentRow &row : layoutRows(*pMember, screen))
     {
         const Entry entry = entryAt(table, row.index);
         const bool hovered = screen.talentHover && *screen.talentHover == row.index;
         if (hovered)
         {
-            painter.fill(painter.rect(row.x - 3, row.y - 2, RowWidth, row.height - 2), HoverFill);
+            painter.fill(painter.rect(row.x - 3, row.y - 2, row.width, row.height - 2), HoverFill);
         }
         const float iconSize = entry.kind == EntryKind::Keystone ? KeystoneIconSize : IconSize;
         const GameplayObsidianRect icon = painter.rect(row.x, row.y, iconSize, iconSize);
         const TalentDefinition &talent = *entry.pDefinition;
         const float textX = row.x + iconSize + 8;
-        const float textWidth = RowWidth - iconSize - 12;
+        const float textWidth = row.width - iconSize - 12;
         if (entry.kind == EntryKind::Keystone)
         {
             const bool bound = hasKeystone(*pMember, talent.id);
@@ -372,36 +432,48 @@ void GameplaySoloTalentsPage::render(GameplayScreenRuntime &context, int width, 
                 painter.frame(painter.rect(row.x - 2, row.y - 2, IconSize + 4, IconSize + 4), Gold);
             }
         }
-        // A talent without a last rank shows its rank alone, and no pips.
+        // The name, its pips and rank on the first line; under them the effect at its rank (the next rank's before
+        // the first), fitted to the row (the card reads it whole).
         const std::string rankText = std::to_string(rank)
             + (talent.unlimitedRanks ? std::string() : "/" + std::to_string(talent.maxRank));
+        const float rankX = row.x + row.width - 6;
         const float rankWidth = painter.width("Lucida", 10, rankText) + 4;
-        painter.text("Fondamento", 13, locked ? Grey : rank > 0 ? Ivory : Body,
-            painter.fitted("Fondamento", 13, Engine::tr(talent.name), textWidth - rankWidth), textX, row.y - 2);
-        painter.text("Lucida", 10, rank > 0 ? Gold : Grey, rankText, row.x + RowWidth - 4, row.y, 2);
-        // Up to ten ranks a pip each; more (Spell Suppression's 41) one bar as wide as ten pips, filled by the share.
-        constexpr float PipTop = 14.5f;
-        constexpr float PipStep = 8;
-        constexpr float PipWidth = 6;
+        // Up to ten ranks a pip each, left of the rank; more (Spell Suppression's 41) one bar as wide as ten pips.
+        constexpr float PipStep = 7;
+        constexpr float PipWidth = 5;
         constexpr float PipHeight = 3.5f;
-        if (!talent.unlimitedRanks && talent.maxRank <= MaxRankPips)
+        constexpr float PipTop = 6;
+        float pipsWidth = 0;
+        if (!talent.unlimitedRanks)
         {
-            for (int pip = 0; pip < talent.maxRank; ++pip)
+            pipsWidth = talent.maxRank <= MaxRankPips ? float(talent.maxRank) * PipStep : MaxRankPips * PipStep;
+            const float pipsX = rankX - rankWidth - pipsWidth;
+            if (talent.maxRank <= MaxRankPips)
             {
-                painter.fill(painter.rect(textX + float(pip) * PipStep, row.y + PipTop, PipWidth, PipHeight),
-                    pip < rank ? Gold : PipOff);
+                for (int pip = 0; pip < talent.maxRank; ++pip)
+                {
+                    painter.fill(painter.rect(pipsX + float(pip) * PipStep, row.y + PipTop, PipWidth, PipHeight),
+                        pip < rank ? Gold : PipOff);
+                }
+            }
+            else
+            {
+                constexpr float BarWidth = MaxRankPips * PipStep - 2;
+                painter.fill(painter.rect(pipsX, row.y + PipTop, BarWidth, PipHeight), PipOff);
+                if (rank > 0)
+                {
+                    painter.fill(painter.rect(pipsX, row.y + PipTop, BarWidth * float(rank) / float(talent.maxRank),
+                        PipHeight), Gold);
+                }
             }
         }
-        else if (!talent.unlimitedRanks)
-        {
-            constexpr float BarWidth = MaxRankPips * PipStep - 2;
-            painter.fill(painter.rect(textX, row.y + PipTop, BarWidth, PipHeight), PipOff);
-            if (rank > 0)
-            {
-                painter.fill(painter.rect(textX, row.y + PipTop, BarWidth * float(rank) / float(talent.maxRank),
-                    PipHeight), Gold);
-            }
-        }
+        painter.text("Fondamento", 13, locked ? Grey : rank > 0 ? Ivory : Body,
+            painter.fitted("Fondamento", 13, Engine::tr(talent.name), textWidth - rankWidth - pipsWidth - 4), textX,
+            row.y - 2);
+        painter.text("Lucida", 10, rank > 0 ? Gold : Grey, rankText, rankX, row.y, 2);
+        painter.text("Lucida", 9.5f, locked ? Grey : Body,
+            painter.fitted("Lucida", 9.5f, talentEffectText(talent, std::max(rank, 1)), textWidth), textX,
+            row.y + 14);
     }
 
     // The detail card at the right.
@@ -472,9 +544,9 @@ void GameplaySoloTalentsPage::render(GameplayScreenRuntime &context, int width, 
         if (!table.paths().empty())
         {
             y = paragraph(painter, "Lucida", 12, path ? Body : Gold,
-                path ? Engine::tr("Your path is {path}. The other two stay closed until you forget your talents.",
+                path ? Engine::tr("Your path is {path}. The others stay closed until you forget your talents.",
                            {{"path", treeName(*path)}})
-                     : Engine::tr("Choose a path: your first rank in Arms, Archery or Arcana closes the other two "
+                     : Engine::tr("Choose a path: browse them with the tabs; your first rank in one closes the others "
                                   "until you forget your talents. The Any tree is open to every path."),
                 CardLeft, y, CardWidth, Line) + 8;
         }
@@ -520,6 +592,7 @@ bool GameplaySoloTalentsPage::handleInput(GameplayScreenRuntime &context, const 
             {
                 screen.talentsView = true;
                 screen.talentHover.reset();
+                screen.talentTab.reset();
             }
             return anyButton;
         }
@@ -551,15 +624,27 @@ bool GameplaySoloTalentsPage::handleInput(GameplayScreenRuntime &context, const 
     }
 
     screen.talentHover.reset();
-    for (const TalentRow &row : layoutRows())
+    const SoloTalentTable &table = soloTalentTable();
+    // A tab shows its path (before the first rank).
+    for (const PathTab &tab : layoutTabs(table, *pMember))
     {
-        if (localX >= row.x - 3 && localX <= row.x + RowWidth - 3 && localY >= row.y - 2
+        if (tab.box.contains(localX, localY))
+        {
+            if (input.leftMouseButton.pressed)
+            {
+                screen.talentTab = uint8_t(tab.tree);
+            }
+            return true;
+        }
+    }
+    for (const TalentRow &row : layoutRows(*pMember, screen))
+    {
+        if (localX >= row.x - 3 && localX <= row.x + row.width - 3 && localY >= row.y - 2
             && localY <= row.y + row.height - 4)
         {
             screen.talentHover = row.index;
         }
     }
-    const SoloTalentTable &table = soloTalentTable();
     const Entry entry = screen.talentHover ? entryAt(table, *screen.talentHover) : Entry{};
     if (entry.kind == EntryKind::Keystone && entry.pDefinition != nullptr && input.leftMouseButton.pressed)
     {

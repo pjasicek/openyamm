@@ -3,6 +3,8 @@
 #include "game/gameplay/PlayerId.h"
 #include <bx/math.h>
 
+#include <array>
+#include <cstdint>
 #include <functional>
 #include <optional>
 #include <span>
@@ -65,8 +67,11 @@ struct CoopHudPlayer
     std::string portraitTextureName;
     // Its health as a share of its most, 0 to 1.
     float healthShare = 0.0f;
-    // Its spell points as a share of its most; none when it has no spell points at all.
+    // Its spell points as a share of its most; none when it has no spell points at all. For a class whose bar
+    // replaces them (ClassResources.h) the bar's share, drawn in the bar's colours (light to dark, 0xRRGGBB) with
+    // its glow when full.
     std::optional<float> spellPointShare;
+    std::optional<std::array<uint32_t, 3>> classBarColors;
     // What ails it, as the character sheet names it; empty when nothing does.
     std::string condition;
     bool down = false;

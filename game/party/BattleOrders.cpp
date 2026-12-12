@@ -70,6 +70,12 @@ bool battleOrderConditionsHold(const BattleOrder &order, const BattleOrderSituat
         }
     }
 
+    // A class bar's share (the Barbarian's rage, the Jarl's Runic Power) before the order is carried out.
+    if (order.classBarAtLeastPercent > 0 && situation.classBarShare * 100.0f + 0.001f < order.classBarAtLeastPercent)
+    {
+        return false;
+    }
+
     return true;
 }
 

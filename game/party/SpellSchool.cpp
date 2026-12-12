@@ -57,6 +57,22 @@ std::optional<std::string> resolveMagicSkillName(uint32_t spellId)
         return "ArcaneMagic";
     }
 
+    if (isSummoningSpell(spellId))
+    {
+        return "Summoning";
+    }
+
+    if (spellIdInRange(spellId, SpellId::FuryCleave, SpellId::FuryFrenzy)
+        || spellIdInRange(spellId, SpellId::FuryTerrify, SpellId::FuryWhirlwind))
+    {
+        return "Fury";
+    }
+
+    if (spellIdInRange(spellId, SpellId::RunesThunderRune, SpellId::RunesThunderclap))
+    {
+        return "Runes";
+    }
+
     if (spellIdInRange(spellId, SpellId::Glamour, SpellId::DarkfireBolt))
     {
         return "DarkElfAbility";
@@ -129,6 +145,21 @@ std::optional<std::pair<uint32_t, uint32_t>> spellIdRangeForMagicSkill(const std
         return {{spellIdValue(SpellId::ArcaneMagicArrow), spellIdValue(SpellId::ArcaneTimeStop)}};
     }
 
+    if (canonicalSkillNameValue == "Summoning")
+    {
+        return {{spellIdValue(SpellId::SummonBeast), spellIdValue(SpellId::SummonGreaterSummoning)}};
+    }
+
+    if (canonicalSkillNameValue == "Fury")
+    {
+        return {{spellIdValue(SpellId::FuryCleave), spellIdValue(SpellId::FuryFrenzy)}};
+    }
+
+    if (canonicalSkillNameValue == "Runes")
+    {
+        return {{spellIdValue(SpellId::RunesThunderRune), spellIdValue(SpellId::RunesThunderclap)}};
+    }
+
     if (canonicalSkillNameValue == "DarkElfAbility")
     {
         return {{spellIdValue(SpellId::Glamour), spellIdValue(SpellId::DarkfireBolt)}};
@@ -142,6 +173,122 @@ std::optional<std::pair<uint32_t, uint32_t>> spellIdRangeForMagicSkill(const std
     if (canonicalSkillNameValue == "DragonAbility")
     {
         return {{spellIdValue(SpellId::Fear), spellIdValue(SpellId::WingBuffet)}};
+    }
+
+    return std::nullopt;
+}
+
+bool isSummoningSpell(uint32_t spellId)
+{
+    return spellIdInRange(spellId, SpellId::SummonBeast, SpellId::SummonGreaterSummoning);
+}
+
+bool isSummonerPetSpell(uint32_t spellId)
+{
+    return isSpellId(spellId, SpellId::SummonBeast) || isSpellId(spellId, SpellId::SummonFiend);
+}
+
+std::optional<SkillMastery> summoningSpellMastery(uint32_t spellId)
+{
+    if (!isSummoningSpell(spellId))
+    {
+        return std::nullopt;
+    }
+
+    const uint32_t level = spellId - spellIdValue(SpellId::SummonBeast) + 1;
+
+    if (level <= 3)
+    {
+        return SkillMastery::Normal;
+    }
+
+    if (level <= 6)
+    {
+        return SkillMastery::Expert;
+    }
+
+    return level <= 10 ? SkillMastery::Master : SkillMastery::Grandmaster;
+}
+
+std::vector<uint32_t> summoningSpellsKnownAt(SkillMastery mastery)
+{
+    std::vector<uint32_t> spellIds;
+
+    for (uint32_t spellId = spellIdValue(SpellId::SummonBeast);
+         spellId <= spellIdValue(SpellId::SummonGreaterSummoning);
+         ++spellId)
+    {
+        if (mastery != SkillMastery::None && mastery >= *summoningSpellMastery(spellId))
+        {
+            spellIds.push_back(spellId);
+        }
+    }
+
+    return spellIds;
+}
+
+bool isClassAbilitySpell(uint32_t spellId)
+{
+    return spellIdInRange(spellId, SpellId::FuryCleave, SpellId::FuryWhirlwind);
+}
+
+const std::vector<uint32_t> &classAbilitySpellIds()
+{
+    static const std::vector<uint32_t> Ids = []()
+    {
+        std::vector<uint32_t> ids;
+
+        for (uint32_t spellId = spellIdValue(SpellId::FuryCleave); spellId <= spellIdValue(SpellId::FuryWhirlwind);
+             ++spellId)
+        {
+            ids.push_back(spellId);
+        }
+
+        return ids;
+    }();
+    return Ids;
+}
+
+uint32_t classAbilityPageSlotSpell(uint32_t spellId)
+{
+    if (isSpellId(spellId, SpellId::FuryTerrify))
+    {
+        return spellIdValue(SpellId::FuryCleave);
+    }
+
+    if (isSpellId(spellId, SpellId::FuryWhirlwind))
+    {
+        return spellIdValue(SpellId::FuryFrenzy);
+    }
+
+    return spellId;
+}
+
+std::optional<SkillMastery> classAbilitySpellMastery(uint32_t spellId)
+{
+    if (!isClassAbilitySpell(spellId))
+    {
+        return std::nullopt;
+    }
+
+    // One ability a mastery step: the first of a page at Novice, the second at Expert, the third at Master; a solo
+    // page's ability at the step of the one whose place it takes.
+    const uint32_t slot = classAbilityPageSlotSpell(spellId);
+    const uint32_t first = slot <= spellIdValue(SpellId::FuryFrenzy) ? spellIdValue(SpellId::FuryCleave)
+                                                                     : spellIdValue(SpellId::RunesThunderRune);
+    return SkillMastery(int(SkillMastery::Normal) + int(slot - first));
+}
+
+std::optional<MasteryKnownSpell> masteryKnownSpell(uint32_t spellId)
+{
+    if (const std::optional<SkillMastery> mastery = summoningSpellMastery(spellId))
+    {
+        return MasteryKnownSpell{.skillName = "Summoning", .mastery = *mastery};
+    }
+
+    if (const std::optional<SkillMastery> mastery = classAbilitySpellMastery(spellId))
+    {
+        return MasteryKnownSpell{.skillName = *resolveMagicSkillName(spellId), .mastery = *mastery};
     }
 
     return std::nullopt;

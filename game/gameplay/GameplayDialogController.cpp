@@ -4219,7 +4219,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 *context.pClassSkillTable,
                 *context.pNpcDialogTable,
                 context.pTeacherTopicTable,
-                message))
+                message,
+                action.argument))
         {
             if (!message.empty())
             {
@@ -4245,7 +4246,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 *context.pParty,
                 *context.pClassSkillTable,
                 *context.pNpcDialogTable,
-                context.pTeacherTopicTable
+                context.pTeacherTopicTable,
+                action.argument
             );
 
             if (evaluation && !evaluation->displayText.empty())

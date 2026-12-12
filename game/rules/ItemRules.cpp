@@ -6,6 +6,7 @@
 #include "game/items/ItemRuntime.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/LootFilter.h"
 #include "game/tables/ItemTable.h"
 
@@ -139,6 +140,8 @@ ItemWield ItemRules::wield(const Character &character, const ItemDefinition &ite
     wield.offHand = (itemDefinition.equipStat == "Weapon" || itemDefinition.equipStat == "WeaponW")
         && ((skill == "Dagger" && mastery("Dagger") >= SkillMastery::Expert)
             || (skill == "Sword" && mastery("Sword") >= SkillMastery::Master));
+    // The class's own weapon rules (the Barbarian's two-handers, the Jarl's off-hand mace) have the last word.
+    ClassWeapons::applyWield(character, itemDefinition, wield);
     return wield;
 }
 

@@ -3,8 +3,10 @@
 #include "game/coop/CoopBodies.h"
 #include "game/coop/CoopLobbyBrowser.h"
 #include "game/coop/CoopSession.h"
+#include "game/coop/ReplicaWorldCalls.h"
 #include "game/rules/SoloTalents.h"
 
+#include "game/gameplay/ClassAbilityLooks.h"
 #include "game/gameplay/BountyHuntRuntime.h"
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/gameplay/ActorBehaviorRuntime.h"
@@ -24,12 +26,14 @@
 #include "game/gameplay/HouseServiceRuntime.h"
 #include "game/gameplay/InteractiveDecorationRules.h"
 #include "game/gameplay/ReputationRuntime.h"
+#include "game/gameplay/SummonerPetRuntime.h"
 #include "game/scene/IndoorSceneRuntime.h"
 #include "game/scene/OutdoorSceneRuntime.h"
 #include "game/items/InventoryBags.h"
 #include "game/items/ItemGenerator.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SkillData.h"
+#include "game/party/SpellCooldowns.h"
 #include "game/party/SpellIds.h"
 #include "game/mm9/Mm9Formation.h"
 #include "game/mm9/Mm9HirelingServices.h"
@@ -38,6 +42,8 @@
 #include "game/render/SkyClock.h"
 #include "game/render/TextureFiltering.h"
 #include "game/render/WaterMath.h"
+#include "game/rules/ClassResources.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/ItemRules.h"
 #include "game/rules/RandomStreams.h"
@@ -2990,7 +2996,8 @@ bool isStarterMagicSkill(const std::string &skillName)
         || canonicalName == "BodyMagic"
         || canonicalName == "LightMagic"
         || canonicalName == "DarkMagic"
-        || canonicalName == "ArcaneMagic";
+        || canonicalName == "ArcaneMagic"
+        || canonicalName == "Summoning";
 }
 
 void addStarterInventoryItem(Character &character, InventoryItem item)
@@ -3065,7 +3072,14 @@ void grantCreatedCharacterStarterItems(
             continue;
         }
 
-        const std::optional<uint32_t> starterItemId = starterItemIdForSkill(skillName);
+        // A class line's own starting weapon for the skill first (class_weapons.yml starter_weapons: the
+        // Barbarian's two-handers).
+        std::optional<uint32_t> starterItemId = ClassWeapons::starterWeapon(character, skillName);
+
+        if (!starterItemId)
+        {
+            starterItemId = starterItemIdForSkill(skillName);
+        }
 
         if (starterItemId)
         {
@@ -3498,8 +3512,9 @@ void GameApplication::registerDebugConsoleCommands()
             // The same commands' forms that only show something have no argument or a showing one.
             const bool shows = args.empty() || first == "list" || first == "show" || first == "get" || first == "dump"
                 || first == "count" || first == "sheet" || first == "search" || first == "trace";
+            // `actor pets` is the player's Attack command (pet_attack), which goes to the host as the key's does.
             const bool refused = (world && !shows)
-                || (command.name == "actor" && !shows)
+                || (command.name == "actor" && !shows && first != "pets")
                 || (command.name == "time" && !args.empty())
                 || (command.name == "cinematic" && (first == "play" || first == "load" || first == "skip"))
                 || (command.name == "hireling" && (first == "add" || first == "remove"))
@@ -4554,6 +4569,29 @@ void GameApplication::registerDebugConsoleCommands()
                         + taken);
             }
 
+            // Another player's Attack order on an actor as the host takes it from that player's game
+            // (ReplicaWorldCalls::petOrder), whatever that game would have refused: whether its pets now attack it.
+            if (action == "petattack" && context.args.size() == 3)
+            {
+                Party *pParty = player != LocalPlayer ? m_gameSession.partyOfPlayer(player) : nullptr;
+                const std::optional<int32_t> actorIndex = toLowerCopy(context.args[2]) == "last" && pWorldRuntime
+                    ? std::optional<int32_t>(int32_t(pWorldRuntime->mapActorCount()) - 1)
+                    : parseInt32Argument(context.args[2]);
+                GameplayRuntimeActorState actor = {};
+
+                if (pParty == nullptr || pWorldRuntime == nullptr || !actorIndex || *actorIndex < 0
+                    || !pWorldRuntime->actorRuntimeState(size_t(*actorIndex), actor))
+                {
+                    return commandResult(false, "Usage: coop petattack <another player> <actor index|last>");
+                }
+
+                m_gameSession.playerCommands().runReplicaWorldCall(
+                    player, ReplicaWorldCalls::petOrder(uint8_t(PetCommand::Attack), actor.actorId, 0.0f));
+                const bool sent = pParty->petAttackActorId() == actor.actorId;
+                return commandResult(sent, "the host " + std::string(sent ? "sent" : "refused to send") + " player "
+                    + context.args[1] + "'s pets at actor " + std::to_string(*actorIndex));
+            }
+
             if (action == "mark" && context.args.size() == 2)
             {
                 const Party *pParty = m_gameSession.partyOfPlayer(player);
@@ -4622,7 +4660,7 @@ void GameApplication::registerDebugConsoleCommands()
             return commandResult(false, "Usage: coop [on | off | show | add [dx dy] | remove <player>"
                                         " | pose <player> <x> <y> <z> | check <player> <field> <op> <value>"
                                         " | damage <player> <amount> | chest <player> [show|take|close]"
-                                        " | return <player> | vote <player> yes|no"
+                                        " | petattack <player> <actor> | return <player> | vote <player> yes|no"
                                         " | vote force]");
         }});
 
@@ -5751,6 +5789,42 @@ void GameApplication::registerDebugConsoleCommands()
         },
         .readOnly = true});
     m_debugConsole.registerCommand({
+        .name = "pethud",
+        .description = "The Summoner's pet HUD: its orders' style for this run (not saved), or its orders' ring.",
+        .usage = "pethud style compass|grid|hidden | pethud ring [close]",
+        .callback = [this, commandResult](const DebugConsole::CommandContext &context)
+        {
+            GameplayScreenRuntime &runtime = m_gameSession.gameplayScreenRuntime();
+            const std::string action = context.args.empty() ? std::string() : toLowerCopy(context.args[0]);
+
+            const std::optional<PetHud::BarStyle> style = action == "style" && context.args.size() == 2
+                ? PetHud::parseBarStyle(toLowerCopy(context.args[1]))
+                : std::nullopt;
+
+            if (style)
+            {
+                m_settings.petBarStyle = *style;
+                m_outdoorGameView.setSettingsSnapshot(m_settings);
+                m_indoorGameView.setSettingsSnapshot(m_settings);
+                return commandResult(true, "pet_bar_style=" + std::string(PetHud::barStyleName(*style)));
+            }
+
+            if (action == "ring")
+            {
+                if (context.args.size() == 2 && toLowerCopy(context.args[1]) == "close")
+                {
+                    GameplayMenuRing::close(runtime);
+                    return commandResult(true, "Pet ring closed.");
+                }
+
+                GameplayMenuRing::openPetOrders(runtime);
+                return commandResult(true, "Pet ring open.");
+            }
+
+            return commandResult(false, "Usage: pethud style compass|grid|hidden | pethud ring [close]");
+        },
+        .readOnly = true});
+    m_debugConsole.registerCommand({
         .name = "hireling",
         .description = "Add, remove, talk to or set up an MM9 hireling by its RUDE id (the MM9 world's hirelings.txt).",
         .usage = "hireling list | hireling add|remove|active|talk <rude-id> | hireling hp <rude-id> <percent>"
@@ -6067,7 +6141,7 @@ void GameApplication::registerDebugConsoleCommands()
         .usage = "actor count <id> [ids...] | actor spawn <id> [count] [x y z] [group|friendly|boss]"
             " | actor kill <radius> | actor remaining"
             " | actor behavior [<index> <behavior-id>] | actor damage <index|last|last-N> <amount> [tier] [crit]"
-            " | actor immobile <index|last> on|off"
+            " | actor immobile <index|last> on|off | actor pets <index|last|last-N>"
             " | actor shield <index|last> [points] | actor blink <index|last> | actor charge <index|last>"
             " | actor cast <index|last> <spell-id> [skill] [mastery]"
             " | actor frenzy <index|last> | actor detonate <index|last>",
@@ -6274,6 +6348,40 @@ void GameApplication::registerDebugConsoleCommands()
                 return commandResult(true, "Shield "
                     + std::to_string(int(pShields->shieldPoints(size_t(*parsedIndex)))) + " (was "
                     + std::to_string(int(std::lround(state.shield.fraction * 100.0f))) + "%)");
+            }
+            if (context.args.size() == 2 && toLowerCopy(context.args[0]) == "pets")
+            {
+                // The party's pets go for the actor, as pet_attack does for the crosshair's monster (scenarios: a
+                // headless game has no crosshair).
+                IGameplayWorldRuntime *pWorld = activeGameplayWorld();
+                if (pWorld == nullptr || pWorld->party() == nullptr || pWorld->mapActorCount() == 0)
+                {
+                    return commandResult(false, "No actors on the current map.");
+                }
+                const std::string indexText = toLowerCopy(context.args[1]);
+                const std::optional<int32_t> back = indexText == "last" ? std::optional<int32_t>(0)
+                    : indexText.rfind("last-", 0) == 0 ? parseInt32Argument(indexText.substr(5)) : std::nullopt;
+                const std::optional<int32_t> parsedIndex = back
+                    ? std::optional<int32_t>(int32_t(pWorld->mapActorCount()) - 1 - *back)
+                    : parseInt32Argument(context.args[1]);
+                GameplayRuntimeActorState state = {};
+                if (!parsedIndex || *parsedIndex < 0 || !pWorld->actorRuntimeState(size_t(*parsedIndex), state)
+                    || state.isDead || state.petKind != SummonedPetKind::None)
+                {
+                    return commandResult(false, "Usage: actor pets <index|last|last-N> (a living actor, not a pet)");
+                }
+                const PetAttackTarget target{state.actorId,
+                    std::hypot(state.preciseX - pWorld->partyX(), state.preciseY - pWorld->partyY()),
+                    petsReachActor(*pWorld, *pWorld->party(), state.actorId), state.hostileToParty};
+                const std::string status =
+                    applyPetCommand(*pWorld->party(), PetCommand::Attack, target, pWorld->isIndoorMap());
+                // A peaceful actor is refused as the key refuses it (the host hears no order).
+                if (!state.hostileToParty)
+                {
+                    return commandResult(false, status);
+                }
+                pWorld->replicaPetOrder(uint8_t(PetCommand::Attack), target.actorId, target.distanceToParty);
+                return commandResult(true, status);
             }
             if (context.args.size() == 3 && toLowerCopy(context.args[0]) == "immobile")
             {
@@ -7270,7 +7378,7 @@ void GameApplication::registerDebugConsoleCommands()
         .name = "talent",
         .description = "A MAW solo run's talents (devdocs/solo_action/TALENTS.md): set a rank, forget them, list them.",
         .usage = "talent <id> <rank> | talent learn <id> | talent reset | talent list | talent page | talent use <id>"
-                 " | talent clearbar | talent stacks <onslaught stacks> | talent rage <amount>",
+                 " | talent clearbar | talent stacks <onslaught stacks> | talent rage <amount> | talent bond <amount>",
         .callback = [this, commandResult, activeParty](const DebugConsole::CommandContext &context)
         {
             const std::vector<std::string> &args = context.args;
@@ -7289,6 +7397,7 @@ void GameApplication::registerDebugConsoleCommands()
                 screen.sourceIndex = pParty->activeMemberIndex();
                 screen.page = GameplayUiController::CharacterPage::Skills;
                 screen.talentsView = true;
+                screen.talentTab.reset();
                 return commandResult(true, "talents page");
             }
             if (!m_gameSession.gameplayScreenRuntime().soloTalents())
@@ -7313,9 +7422,20 @@ void GameApplication::registerDebugConsoleCommands()
                     // An answer, not a console error.
                     return commandResult(true, "no rage bar: the character is not on the Arms path");
                 }
-                pMember->talentState.rage =
-                    std::clamp(float(std::atof(args[1].c_str())), 0.0f, soloTalentTable().rage().maximum);
-                return commandResult(true, "rage " + std::to_string(int(pMember->talentState.rage)));
+                armsRage(*pMember) = std::clamp(
+                    float(std::atof(args[1].c_str())), 0.0f, armsRageMaximum(soloTalentTable(), *pMember));
+                return commandResult(true, "rage " + std::to_string(int(armsRage(*pMember))));
+            }
+            if (args.size() == 2 && args[0] == "bond")
+            {
+                // The Command path's bond meter, set for review and tests (only a hero on that path has it).
+                if (!hasBondMeter(soloTalentTable(), *pMember))
+                {
+                    return commandResult(true, "no bond meter: the character is not on the Command path");
+                }
+                pMember->talentState.bond =
+                    std::clamp(float(std::atof(args[1].c_str())), 0.0f, soloTalentTable().bond().maximum);
+                return commandResult(true, "bond " + std::to_string(int(pMember->talentState.bond)));
             }
             if (args.size() == 2 && args[0] == "learn")
             {
@@ -7374,11 +7494,19 @@ void GameApplication::registerDebugConsoleCommands()
                     }
                     out << ' ';
                 }
-                const bool rageFull = state.rage >= soloTalentTable().rage().maximum;
-                out << "| rage " << int(state.rage) << (rageFull ? " (full)" : " (not full)") << ", phase "
+                const bool rageFull = armsRage(*pMember) >= armsRageMaximum(soloTalentTable(), *pMember);
+                out << "| rage " << int(armsRage(*pMember)) << (rageFull ? " (full)" : " (not full)") << ", phase "
                     << state.phaseSeconds << " s, onslaught " << state.onslaughtStacks
                     << " for " << state.onslaughtSeconds << " s, cheat death " << state.cheatDeathSeconds
                     << " s (cooldown " << state.cheatDeathCooldown << " s)";
+                // The Command path: the bond meter, Feeding Frenzy, Mark Prey's monster, Last Stand's cooldown.
+                if (hasBondMeter(soloTalentTable(), *pMember))
+                {
+                    const bool bondFull = state.bond >= soloTalentTable().bond().maximum;
+                    out << ", bond " << int(state.bond) << (bondFull ? " (full)" : " (not full)") << ", frenzy "
+                        << state.frenzySeconds << " s, mark " << state.markActorId << " for " << state.markSeconds
+                        << " s, last stand cooldown " << talentCooldownRemaining(*pMember, "last_stand") << " s";
+                }
                 // What the two pack talents count now, each within its own reach.
                 if (const MawRules *pMawRules = m_gameSession.mawRules())
                 {
@@ -9196,6 +9324,165 @@ void GameApplication::registerDebugConsoleCommands()
             return commandResult(true, "Party restored.");
         },
         .readOnlyWith = readOnlyConsoleActions(false, {"show", "atleast", "atmost"})});
+
+    m_debugConsole.registerCommand({
+        .name = "classbar",
+        .description = "Show, set or check the class bars that replace spell points (rage, Runic Power), the class "
+            "abilities' running effects and cooldowns, and a member's battle orders.",
+        .usage = "classbar show | classbar set <member 1-8> <value> | classbar atleast|atmost <member 1-8> <value> | "
+            "classbar ability <member 1-8> <cleave|thunder_rune|frenzy|whirlwind|whirlwind_spins|enrage|enrage_percent|"
+            "cooldown:<spell id>> atleast|atmost <value> | classbar orders <member 1-8>",
+        .callback = [activeParty, commandResult](const DebugConsole::CommandContext &context)
+        {
+            const std::string action = context.args.empty() ? std::string() : toLowerCopy(context.args[0]);
+            const bool withMember = ((action == "set" || action == "atleast" || action == "atmost")
+                    && context.args.size() == 3)
+                || (action == "ability" && context.args.size() == 5)
+                || (action == "orders" && context.args.size() == 2);
+
+            if (action != "show" && !withMember)
+            {
+                return commandResult(false,
+                    "Usage: classbar show | classbar set|atleast|atmost <member 1-8> <value> | classbar ability "
+                    "<member 1-8> <effect> atleast|atmost <value> | classbar orders <member 1-8>");
+            }
+
+            Party *pParty = activeParty();
+
+            if (pParty == nullptr)
+            {
+                return commandResult(false, "No active party.");
+            }
+
+            if (action == "show")
+            {
+                std::string text;
+
+                for (const Character &member : pParty->members())
+                {
+                    const ClassResourceDefinition *pBar = classResourceOf(member);
+                    const ClassAbilityState &abilities = member.classAbilities;
+                    text += (text.empty() ? "" : "; ") + member.name + " "
+                        + (pBar != nullptr ? pBar->id + " " + std::to_string(member.classResource) : "none");
+
+                    if (pBar != nullptr)
+                    {
+                        text += " (cleave " + std::to_string(abilities.cleaveBlows) + ", thunder_rune "
+                            + std::to_string(abilities.thunderRuneSeconds) + ", frenzy "
+                            + std::to_string(abilities.frenzySeconds) + ", whirlwind "
+                            + std::to_string(abilities.whirlwindSeconds) + " spins "
+                            + std::to_string(abilities.whirlwindSpinsLeft) + ", enrage "
+                            + std::to_string(abilities.enrageSeconds) + " s "
+                            + std::to_string(abilities.enragePercent) + " %)";
+                    }
+                }
+
+                return commandResult(true, text);
+            }
+
+            if (action == "orders" || action == "ability")
+            {
+                const int number = std::atoi(context.args[1].c_str());
+                const Character *pMember = number >= 1 ? pParty->member(size_t(number - 1)) : nullptr;
+
+                if (pMember == nullptr)
+                {
+                    return commandResult(false, "No member " + context.args[1] + ".");
+                }
+
+                if (action == "orders")
+                {
+                    std::string text = pMember->name + " orders:";
+
+                    for (const BattleOrder &order : pMember->battleOrders)
+                    {
+                        text += " " + (order.kind == BattleOrderKind::Spell ? order.spellName
+                                : order.kind == BattleOrderKind::Melee      ? std::string("melee")
+                                : order.kind == BattleOrderKind::Shoot      ? std::string("shoot")
+                                                                            : std::string("other")) + ";";
+                    }
+
+                    return commandResult(true, text);
+                }
+
+                // For scenarios: an error when the effect's count or seconds are not within the bound.
+                const std::string effect = toLowerCopy(context.args[2]);
+                const ClassAbilityState &abilities = pMember->classAbilities;
+                std::optional<float> value;
+
+                if (effect == "cleave")
+                {
+                    value = float(abilities.cleaveBlows);
+                }
+                else if (effect == "thunder_rune")
+                {
+                    value = abilities.thunderRuneSeconds;
+                }
+                else if (effect == "frenzy")
+                {
+                    value = abilities.frenzySeconds;
+                }
+                else if (effect == "whirlwind")
+                {
+                    value = abilities.whirlwindSeconds;
+                }
+                else if (effect == "enrage")
+                {
+                    value = abilities.enrageSeconds;
+                }
+                else if (effect == "enrage_percent")
+                {
+                    value = abilities.enragePercent;
+                }
+                else if (effect == "whirlwind_spins")
+                {
+                    value = float(abilities.whirlwindSpinsLeft);
+                }
+                else if (effect.rfind("cooldown:", 0) == 0)
+                {
+                    value = spellCooldownRemaining(*pMember, uint32_t(std::atoi(effect.c_str() + 9)));
+                }
+
+                const std::string check = toLowerCopy(context.args[3]);
+
+                if (!value || (check != "atleast" && check != "atmost"))
+                {
+                    return commandResult(false, "Usage: classbar ability <member 1-8> "
+                        "<cleave|thunder_rune|frenzy|whirlwind|whirlwind_spins|enrage|enrage_percent|"
+                        "cooldown:<spell id>> atleast|atmost <value>");
+                }
+
+                const float bound = float(std::atof(context.args[4].c_str()));
+                const bool holds = check == "atleast" ? *value >= bound : *value <= bound;
+                return commandResult(holds, pMember->name + " " + effect + " " + std::to_string(*value) + ", "
+                    + check + " " + context.args[4]);
+            }
+
+            const int memberNumber = std::atoi(context.args[1].c_str());
+            Character *pMember = memberNumber >= 1 ? pParty->member(size_t(memberNumber - 1)) : nullptr;
+            const ClassResourceDefinition *pBar = pMember != nullptr ? classResourceOf(*pMember) : nullptr;
+
+            if (pBar == nullptr)
+            {
+                return commandResult(false, "Member " + context.args[1] + " has no class bar.");
+            }
+
+            const float value = float(std::atof(context.args[2].c_str()));
+
+            if (action == "set")
+            {
+                // Set as after a fight: it holds a moment before it drains (for reviews and captures).
+                ClassResources::set(*pMember, value);
+                pMember->classResourceIdleSeconds = 0.0f;
+                return commandResult(true, pMember->name + " " + pBar->id + " " + std::to_string(pMember->classResource));
+            }
+
+            // For scenarios: an error when the member's bar is not within the bound.
+            const bool holds = action == "atleast" ? pMember->classResource >= value : pMember->classResource <= value;
+            return commandResult(holds, pMember->name + " " + pBar->id + " " + std::to_string(pMember->classResource)
+                + ", " + action + " " + context.args[2]);
+        },
+        .readOnlyWith = readOnlyConsoleActions(false, {"show", "atleast", "atmost", "ability", "orders"})});
 
     m_debugConsole.registerCommand({
         .name = "player",
@@ -11750,6 +12037,11 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         link.action == GameplayScreenRuntime::ViewModelAction::Cast ? FirstPersonViewModel::Action::Cast
         : link.action == GameplayScreenRuntime::ViewModelAction::Shot ? FirstPersonViewModel::Action::Shot
         : FirstPersonViewModel::Action::Melee;
+    // A running rune or Frenzy glows on the weapons and colours their trail where the weapon has no element of its
+    // own (ClassAbilityLooks.h).
+    const ClassAbilityLooks::WeaponGlow weaponGlow =
+        pMember != nullptr ? ClassAbilityLooks::weaponGlow(*pMember) : ClassAbilityLooks::WeaponGlow();
+    const bool glowTrail = link.weaponElement == 0 && weaponGlow.count > 0;
     const FirstPersonViewModel::Output output = viewModel.update({
         .deltaSeconds = deltaSeconds,
         .partyX = world.partyX(),
@@ -11763,13 +12055,17 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         .memberRecoverySeconds = pMember != nullptr ? pMember->recoverySecondsRemaining : 0.0f,
         .talentSerial = link.talentSerial,
         .talentClip = link.talentClip,
+        .talentRepeats = link.talentRepeats,
+        .talentRate = link.talentRate,
         .swingIsCast = link.waitIsCast,
         .castSelf = link.castSelf,
         .castColor = FirstPersonViewModel::schoolColor(link.castSchool),
         .channelling = pMember != nullptr && pMember->channelledSpellId != 0,
         .trailEnabled = m_settings.weaponTrails,
-        .trailColor = FirstPersonViewModel::elementColor(link.weaponElement),
-        .trailIntensity = link.weaponElement != 0 ? 0.7f : 0.5f,
+        .trailColor = glowTrail ? weaponGlow.colors[0] : FirstPersonViewModel::elementColor(link.weaponElement),
+        .trailIntensity = link.weaponElement != 0 || glowTrail ? 0.7f : 0.5f,
+        .weaponGlowColors = weaponGlow.colors,
+        .weaponGlowCount = weaponGlow.count,
     });
     link.meleeSwings = output.meleeSwings;
     // The last casting palm seen: a cast made after its clip's release still leaves from about there.
@@ -13246,6 +13542,7 @@ void GameApplication::bindPartyDependencies(Party &party)
     party.setClassMultiplierTable(&data.classMultiplierTable());
     party.setClassSkillTable(&data.classSkillTable());
     party.setTrainerDirectory(&data.trainerDirectory());
+    party.setSummonerPetTable(data.summonerPetTable());
     party.setMm9HirelingTable(&data.mm9HirelingTable());
     // MM9's hirelings wait behind in a world without their table (every world but MM9).
     party.setMm9HirelingsAlong(!data.mm9HirelingTable().entries().empty());
@@ -14915,6 +15212,12 @@ void GameApplication::syncCoopPlayerBodies(WorldFxSystem &worldFx, float deltaSe
         {
             hudPlayer.spellPointShare =
                 std::clamp(float(player.spellPoints) / float(player.maxSpellPoints), 0.0f, 1.0f);
+        }
+
+        // A class bar comes in the spell points' place (CoopSession::fillOtherPlayerFromParty).
+        if (const ClassResourceDefinition *pBar = classResourceOfClass(player.className))
+        {
+            hudPlayer.classBarColors = pBar->colors;
         }
 
         if (player.condition != 0)
@@ -16868,7 +17171,6 @@ bool GameApplication::startNewSession(std::optional<uint32_t> rosterId, bool ini
     const size_t rulesetSeparator = rulesetText.find(':');
     RulesetSelection ruleset = {};
     ruleset.id = rulesetText.empty() ? StandardRulesetId : rulesetText.substr(0, rulesetSeparator);
-
     if (!activateRuleset(ruleset.id, rulesetError))
     {
         std::cerr << "GameApplication: startNewSession failed to load common gameplay data: " << rulesetError << '\n';
@@ -17480,7 +17782,8 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
     // moves the pointer and A clicks, as on a screen.
     m_gameInputSystem.setRightButtonInPlay(
         pActiveScreenForInput == nullptr && hudScreenStateForInput == GameplayHudScreenState::Gameplay
-        && !GameplayQuickItems::needsCursor(m_gameSession.gameplayScreenRuntime()));
+        && !GameplayQuickItems::needsCursor(m_gameSession.gameplayScreenRuntime())
+        && !GameplayMenuRing::isOpen(m_gameSession.gameplayScreenRuntime()));
     m_gameInputSystem.updateFromEngineInput(
         width,
         height,

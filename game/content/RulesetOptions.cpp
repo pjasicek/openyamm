@@ -232,6 +232,17 @@ RulesetLootFilter rulesetLootFilterFromLegacyRarity(uint8_t rarity)
     return rulesetLootFilterWithPreset(Nearest[std::min<size_t>(rarity, Nearest.size() - 1)]);
 }
 
+const std::vector<std::string_view> &rulesetLayers()
+{
+    static const std::vector<std::string_view> Layers = {AdvancedClassesLayerId, SummonerLayerId};
+    return Layers;
+}
+
+bool isRulesetLayer(std::string_view id)
+{
+    return std::find(rulesetLayers().begin(), rulesetLayers().end(), id) != rulesetLayers().end();
+}
+
 bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options)
 {
     while (!ids.empty())

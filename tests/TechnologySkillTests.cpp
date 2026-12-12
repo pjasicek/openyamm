@@ -164,7 +164,7 @@ TEST_CASE("technology skills are appended after the classic skill ids")
         "IdentifyMonster", "Armsmaster", "Stealing", "Alchemy", "Learning", "Throwing"};
     const std::vector<std::string> allSkills = allCanonicalSkillNames();
 
-    REQUIRE_EQ(allSkills.size(), 50u);
+    REQUIRE_EQ(allSkills.size(), 53u);
     CHECK(std::equal(classicSkills.begin(), classicSkills.end(), allSkills.begin()));
     CHECK_EQ(FirstTechnologySkillId, 40u);
     CHECK_EQ(skillNameForSkillId(40).value_or(""), "EnergyGuns");
@@ -178,7 +178,13 @@ TEST_CASE("technology skills are appended after the classic skill ids")
     // Arcane Magic, the tenth magic school, came after Implants.
     CHECK_EQ(skillNameForSkillId(ArcaneMagicSkillId).value_or(""), "ArcaneMagic");
     CHECK_EQ(ArcaneMagicSkillId, 49u);
-    CHECK_FALSE(skillNameForSkillId(50).has_value());
+    // Summoning, the Summoner layer's school, came after Arcane Magic.
+    CHECK_EQ(skillNameForSkillId(SummoningSkillId).value_or(""), "Summoning");
+    CHECK_EQ(SummoningSkillId, 50u);
+    // Fury and Runes, the advanced_classes layer's, came after Summoning.
+    CHECK_EQ(skillNameForSkillId(FurySkillId).value_or(""), "Fury");
+    CHECK_EQ(skillNameForSkillId(RunesSkillId).value_or(""), "Runes");
+    CHECK_FALSE(skillNameForSkillId(53).has_value());
     CHECK_EQ(canonicalSkillName("Arcane"), "ArcaneMagic");
     CHECK_EQ(canonicalSkillName("arcane"), "ArcaneMagic");
     CHECK_EQ(canonicalSkillName("Arcane Magic"), "ArcaneMagic");
@@ -237,7 +243,7 @@ TEST_CASE("the sheet's skill groups are unchanged and Technology shows only with
         std::vector<std::string>{"LeatherArmor", "ChainArmor", "PlateArmor", "Shield", "Dodging", "Cover", "Retaliation",
             "ManaShield"});
     CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Misc).size(), implantsAvailable() ? 13u : 12u);
-    CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Magic).size(), 13u);
+    CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Magic).size(), 16u);
     CHECK_EQ(skillSheetGroupSkillNames(SkillSheetGroup::Technology),
         std::vector<std::string>{"EnergyGuns", "EnergyBlades", "ShieldTech", "Hacking"});
 

@@ -30,6 +30,9 @@ struct MonsterKillReward
     // rewards only the party's own kills, and those in full.
     bool partyAlly = false;
     bool byPartyAlly = false;
+    // The killer was a Summoner's pet (with byPartyAlly): Standard pays it as the party's own kill, in full; MAW keeps
+    // its ally split.
+    bool byPet = false;
     // A monster killed a monster and one of the two was charmed or berserk (gameplayActorMindControlled). Standard
     // gives nothing for it; MAW pays it as the party's own kill (DEVIATIONS 192).
     bool mindControlled = false;

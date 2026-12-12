@@ -2,6 +2,7 @@
 
 #include "engine/Localization.h"
 #include "engine/Utf8Text.h"
+#include "game/data/GameDataRepository.h"
 #include "game/tables/CharacterDollTable.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/MergedBaseTables.h"
@@ -9,6 +10,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
+#include <optional>
 #include <unordered_map>
 
 namespace OpenYAMM::Game
@@ -89,6 +91,131 @@ std::string raceSkillRuleEffect(const MergedRaceSkillOverride &rule, const Class
 }
 } // namespace
 
+RaceStatRule raceRuleForBaseStat(int baseStatValue)
+{
+    if (baseStatValue > NeutralBaseStatValue)
+    {
+        return {2, 1, BoostedMaximumStatValue};
+    }
+
+    if (baseStatValue < NeutralBaseStatValue)
+    {
+        return {1, 2, MaximumStatValue};
+    }
+
+    return {1, 1, MaximumStatValue};
+}
+
+namespace
+{
+std::array<RaceStatRule, CreationStatCount> raceRulesForStats(
+    const std::array<int, CreationStatCount> &baseStats)
+{
+    std::array<RaceStatRule, CreationStatCount> rules = {};
+
+    for (size_t statIndex = 0; statIndex < baseStats.size(); ++statIndex)
+    {
+        rules[statIndex] = raceRuleForBaseStat(baseStats[statIndex]);
+    }
+
+    return rules;
+}
+} // namespace
+
+std::array<RaceStatRule, CreationStatCount> raceRulesForData(
+    const GameDataRepository *pGameData,
+    const std::string &raceName,
+    const std::array<int, CreationStatCount> &baseStats)
+{
+    std::array<RaceStatRule, CreationStatCount> rules = raceRulesForStats(baseStats);
+
+    if (pGameData == nullptr)
+    {
+        return rules;
+    }
+
+    const RaceStartingStatsTable::Entry *pEntry = pGameData->raceStartingStatsTable().get(raceName);
+
+    if (pEntry == nullptr)
+    {
+        return rules;
+    }
+
+    for (size_t statIndex = 0; statIndex < CreationStatCount; ++statIndex)
+    {
+        if (pEntry->addSteps[statIndex] > 0)
+        {
+            rules[statIndex].baseStep = pEntry->addSteps[statIndex];
+        }
+
+        if (pEntry->droppedSteps[statIndex] > 0)
+        {
+            rules[statIndex].droppedStep = pEntry->droppedSteps[statIndex];
+        }
+
+        if (pEntry->maximumStats[statIndex] > 0)
+        {
+            rules[statIndex].maximumValue = pEntry->maximumStats[statIndex];
+        }
+    }
+
+    return rules;
+}
+
+// A race as the sheet names it: character_selection.yml names races by identifier ("DarkElf"), the race tables and the
+// language packs by name ("Dark Elf"); Lizardfolk has no race table row of its own.
+std::string raceDisplayName(const std::string &race)
+{
+    if (race == "DarkElf")
+    {
+        return Engine::localizeKnown("Dark Elf");
+    }
+
+    if (race == "Lizardfolk")
+    {
+        return Engine::tr("Lizardfolk");
+    }
+
+    return Engine::localizeKnown(race);
+}
+
+std::array<int, CreationStatCount> raceStartingStats(const GameDataRepository *pGameData, const std::string &raceName)
+{
+    std::array<int, CreationStatCount> stats = {};
+    stats.fill(NeutralBaseStatValue);
+    const RaceStartingStatsTable::Entry *pEntry =
+        pGameData != nullptr ? pGameData->raceStartingStatsTable().get(raceName) : nullptr;
+    return pEntry != nullptr ? pEntry->stats : stats;
+}
+
+std::array<RaceStatLine, CreationStatCount> raceStatLines(
+    const GameDataRepository *pGameData, const std::string &raceName, const std::array<int, CreationStatCount> &baseStats)
+{
+    const std::array<RaceStatRule, CreationStatCount> rules = raceRulesForData(pGameData, raceName, baseStats);
+    std::array<RaceStatLine, CreationStatCount> lines = {};
+
+    for (size_t index = 0; index < CreationStatCount; ++index)
+    {
+        lines[index] = {baseStats[index], rules[index].maximumValue, rules[index].baseStep, rules[index].droppedStep};
+    }
+
+    return lines;
+}
+
+std::vector<RaceCardLine> characterRaceCardLines(
+    const GameDataRepository &data, uint32_t raceId, const std::vector<std::string> &notes)
+{
+    const std::optional<std::string> raceName = data.mergedCharacterSelectionTable().raceNameForId(raceId);
+
+    if (!raceName)
+    {
+        return {};
+    }
+
+    return raceCardLines(raceStatLines(&data, *raceName, raceStartingStats(&data, *raceName)), creationStatNames(),
+        data.mergedRaceSkillTable().overrides(), raceId, data.classSkillTable(), notes);
+}
+
 const std::array<const char *, CreationStatCount> &creationStatNames()
 {
     // English: the names look up the stats' descriptions; the sheet translates them where it shows them.
@@ -109,7 +236,7 @@ const std::vector<CreationSkillGroup> &creationSkillGroups()
          {"Shield", "LeatherArmor", "ChainArmor", "PlateArmor", "Dodging", "Cover", "Retaliation", "ManaShield"}},
         {std::string(Engine::trNoop("Magic")),
          {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic",
-          "DarkMagic", "ArcaneMagic"}},
+          "DarkMagic", "ArcaneMagic", "Summoning", "Fury", "Runes"}},
         {std::string(Engine::trNoop("Racial")), {"DarkElfAbility", "VampireAbility", "DragonAbility"}},
         {std::string(Engine::trNoop("Misc")),
          {"IdentifyItem", "Merchant", "RepairItem", "Bodybuilding", "Meditation", "Perception", "Regeneration",

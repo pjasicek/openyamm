@@ -47,6 +47,13 @@ constexpr uint32_t FirstRulesetSkillId = 44;
 constexpr uint32_t ImplantsSkillId = 48;
 // Arcane Magic, the tenth magic school (spells 133-143), came after Implants. An ordinary class skill.
 constexpr uint32_t ArcaneMagicSkillId = 49;
+// Summoning, the Summoner's school (spells 144-154), came after Arcane Magic. Only the Summoner layer's class tables
+// give it a cap, so no other class is offered it.
+constexpr uint32_t SummoningSkillId = 50;
+// Fury (the Barbarian's) and Runes (the Jarl's), the class ability pages of the advanced_classes layer
+// (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md). Only that layer's class tables give them a cap.
+constexpr uint32_t FurySkillId = 51;
+constexpr uint32_t RunesSkillId = 52;
 
 struct CharacterSkill
 {
@@ -55,8 +62,44 @@ struct CharacterSkill
     SkillMastery mastery = SkillMastery::None;
 };
 
+// A class of class_extra.txt (the base rows, then the active ruleset's and the layers' appended rows).
+struct ClassRecord
+{
+    uint32_t id = 0;
+    uint32_t kind = 0;
+    uint32_t promotionStep = 0;
+    // The name saves, scripts and the other class tables use ("WarriorMage"): classNameFromClassExtraName of the
+    // English name.
+    std::string name;
+    // class_extra's English name, shown to the player ("Warrior Mage").
+    std::string displayName;
+};
+
+// The class registry: canonicalClassName, displayClassName, promotionClassNames and classTrainingTier read it. Each
+// data load registers class_extra.txt's rows (with its ruleset's and the layers' patches) before any other class
+// table; rows replace the registered row of the same id, others stay, so a class once loaded keeps its name as the
+// fixed list of names did before the registry (MAW's names after a Standard load).
+void registerClasses(const std::vector<ClassRecord> &classes);
+// The registered class of a name (any spelling canonicalClassName accepts); null for an unknown class.
+const ClassRecord *registeredClass(const std::string &className);
+// The layer lines that follow another kind's promotion quests (ClassSkillTable::setPromotionLines' map: 22 -> 6, the
+// Barbarian's line follows the Knight's), registered with it by each data load.
+void registerClassPromotionLines(const std::map<uint32_t, uint32_t> &lines);
+const std::map<uint32_t, uint32_t> &registeredClassPromotionLines();
+// Whether className's line follows requiredClassName's line and requiredClassName is the first class of its line: a
+// restriction to a whole line ("Knights only") admits the layer lines that follow it, at every step (user,
+// 2026-12-11: Knight-only items accept the Barbarian and the Jarl). A restriction to a promoted class (a Necromancer,
+// a Lich) admits none.
+bool classFollowsLineOf(const std::string &className, const std::string &requiredClassName);
+// The first classes of the lines classFollowsLineOf admits to requiredClassName's (Knight: Barbarian, Jarl), by class
+// id; none when it is not its line's first class.
+std::vector<std::string> classLinesFollowing(const std::string &requiredClassName);
+// The canonical name of a class_extra English name: each word capitalised and joined ("Master of Elements" ->
+// "MasterOfElements"), or the legacy alias of its MMerge name ("Priest of the Light" -> "PriestLight").
+std::string classNameFromClassExtraName(const std::string &englishName);
 std::string canonicalClassName(const std::string &name);
 std::string canonicalSkillName(const std::string &name);
+// The English name class_extra.txt gives the class; the canonical name for a class it does not know.
 std::string displayClassName(const std::string &className);
 std::string displaySkillName(const std::string &skillName);
 // The active ruleset's names for skills it shows differently (MAW: Learning is Ascension); empty for Standard.
@@ -79,8 +122,13 @@ bool implantsAvailable();
 // Every skill but Implants while implants are not available.
 bool skillAvailable(const std::string &skillName);
 const std::vector<std::string> &skillSheetGroupSkillNames(SkillSheetGroup group);
-std::optional<std::string> nextPromotionClassName(const std::string &className);
+// The registered classes of the same kind one promotion step up, by class id (Priest: the Priests of the Light and
+// the Dark and the High Priest); none for kind 0 or an unknown class.
 std::vector<std::string> promotionClassNames(const std::string &className);
+// The training price's class tier: 1 for a line's first class, 2 for its first promotion, 3 for the second. A line
+// that starts promoted (Dark Elf, Dragon, Minotaur, Troll, Vampire, Necromancer at step 1) starts at tier 1; an unknown
+// class or kind 0 is tier 1.
+int classTrainingTier(const std::string &className);
 std::optional<uint32_t> mm8ClassIdForClassName(const std::string &className);
 std::optional<std::string> classNameForMm8ClassId(uint32_t classId);
 SkillMastery parseSkillMasteryToken(const std::string &token);

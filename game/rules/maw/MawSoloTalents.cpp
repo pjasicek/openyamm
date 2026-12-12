@@ -1,6 +1,7 @@
 #include "game/rules/maw/MawSoloTalents.h"
 
 #include "game/party/Party.h"
+#include "game/rules/GameRules.h"
 #include "game/rules/SoloTalents.h"
 #include "game/rules/maw/MawExperienceCurve.h"
 
@@ -114,18 +115,51 @@ void update(Party &party, float partyX, float partyY, bool calm, float deltaSeco
             state.onslaughtStacks = 0;
         }
 
-        // Rage: its limit counts a second at a time, and the bar drains while nothing fights the character.
+        // Rage: its limit counts a second at a time, and the bar drains while nothing fights the character. The
+        // Command path's bond meter the same.
         state.rageSecondLeft -= deltaSeconds;
 
         if (state.rageSecondLeft <= 0.0f)
         {
             state.rageSecondLeft = 1.0f;
             state.rageSecondGained = 0.0f;
+            state.bondSecondGained = 0.0f;
         }
 
-        if (calm && state.rage > 0.0f)
+        // On the Arms path the meter may be a class bar (armsRage: the Barbarian's rage, the Jarl's Runic Power); it
+        // drains by these rules then, not the class's.
+        if (float &rage = armsRage(member); calm && rage > 0.0f)
         {
-            state.rage = std::max(0.0f, state.rage - soloTalentTable().rage().drainPerSecond * deltaSeconds);
+            rage = std::max(0.0f, rage - soloTalentTable().rage().drainPerSecond * deltaSeconds);
+        }
+
+        // The bond meter: calm also needs the hero's pets to fight no one (a pet's fight away from the party raises
+        // no alert).
+        const bool petsFight = std::any_of(party.summonedPets().begin(), party.summonedPets().end(),
+            [memberIndex](const SummonedPet &pet)
+            { return pet.ownerMemberIndex == memberIndex && pet.targetActorId != 0; });
+
+        if (calm && !petsFight && state.bond > 0.0f)
+        {
+            state.bond = std::max(0.0f, state.bond - soloTalentTable().bond().drainPerSecond * deltaSeconds);
+        }
+
+        state.frenzySeconds = std::max(0.0f, state.frenzySeconds - deltaSeconds);
+
+        // Mark Prey: when the mark ends, so does the Attack it gave the pets (unless another order replaced it).
+        if (state.markSeconds > 0.0f)
+        {
+            state.markSeconds = std::max(0.0f, state.markSeconds - deltaSeconds);
+
+            if (state.markSeconds <= 0.0f)
+            {
+                if (state.markActorId != 0 && party.petAttackActorId() == state.markActorId)
+                {
+                    party.setPetAttackActorId(0);
+                }
+
+                state.markActorId = 0;
+            }
         }
 
         // Quickfoot: the solo's movement, faster out of combat.
@@ -382,12 +416,13 @@ void gainRage(Character &member, double amount)
         return;
     }
 
+    // The meter may be a class bar (armsRage): these rules fill it on the Arms path, up to the bar's maximum.
     const double room = rules.limitPerSecond > 0.0f
         ? std::max(0.0, double(rules.limitPerSecond) - state.rageSecondGained)
         : amount;
     const double gained = std::min(amount, room);
     state.rageSecondGained += float(gained);
-    state.rage = std::min(rules.maximum, state.rage + float(gained));
+    armsRage(member) = std::min(armsRageMaximum(soloTalentTable(), member), armsRage(member) + float(gained));
 }
 }
 
@@ -468,6 +503,148 @@ void spendSurge(Character &caster)
         // A missile rolls its damage when it lands: a few seconds' window keeps the surge on it.
         caster.talentState.surgeDamageSeconds = 3.0f;
     }
+}
+
+bool commandTalentsApply(const Party &party)
+{
+    return party.soloRun() && party.rules().monsters.petRulesetRow() == "maw";
+}
+
+void gainBondFromPetHit(Character &member, bool petTookHit)
+{
+    const SoloBondRules &rules = soloTalentTable().bond();
+    SoloTalentState &state = member.talentState;
+    const float amount = petTookHit ? rules.perHitTaken : rules.perHitDealt;
+
+    if (amount <= 0.0f || !hasBondMeter(soloTalentTable(), member))
+    {
+        return;
+    }
+
+    const float room = rules.limitPerSecond > 0.0f ? std::max(0.0f, rules.limitPerSecond - state.bondSecondGained)
+                                                   : amount;
+    const float gained = std::min(amount, room);
+    state.bondSecondGained += gained;
+    state.bond = std::min(rules.maximum, state.bond + gained);
+}
+
+double packLeaderScale(const Character &member)
+{
+    return 1.0 + passivePercent(member, "pack_leader") / 100.0;
+}
+
+float markPreyPercent(const Character &member)
+{
+    return passivePercent(member, "mark_prey");
+}
+
+float markPreySeconds(const Character &member)
+{
+    const TalentDefinition *pTalent = talentRank(member, "mark_prey") > 0 ? soloTalentTable().find("mark_prey") : nullptr;
+    return pTalent != nullptr ? pTalent->duration : 0.0f;
+}
+
+void markPrey(Party &party, size_t memberIndex, uint32_t actorId)
+{
+    Character *pMember = party.member(memberIndex);
+    const float seconds = pMember != nullptr ? markPreySeconds(*pMember) : 0.0f;
+    const std::vector<SummonedPet> &pets = party.summonedPets();
+    const bool hasPet = std::any_of(pets.begin(), pets.end(),
+        [memberIndex](const SummonedPet &pet) { return pet.ownerMemberIndex == memberIndex && pet.currentHp > 0; });
+
+    if (seconds <= 0.0f || actorId == 0 || !hasPet)
+    {
+        return;
+    }
+
+    pMember->talentState.markActorId = actorId;
+    pMember->talentState.markSeconds = seconds;
+    party.setPetAttackActorId(actorId);
+}
+
+double petDamageDealtScale(const Character &owner, uint32_t targetActorId)
+{
+    const SoloTalentState &state = owner.talentState;
+    const bool marked = targetActorId != 0 && state.markActorId == targetActorId && state.markSeconds > 0.0f;
+    return marked ? 1.0 + markPreyPercent(owner) / 100.0 : 1.0;
+}
+
+double petDamageTakenScale(const Character &owner, bool taunting)
+{
+    return taunting ? std::clamp(1.0 - passivePercent(owner, "iron_hide") / 100.0, 0.0, 1.0) : 1.0;
+}
+
+float swiftReturnScale(const Character &member)
+{
+    return std::clamp(1.0f - passivePercent(member, "swift_return") / 100.0f, 0.0f, 1.0f);
+}
+
+float kinshipPercent(const Character &member)
+{
+    return passivePercent(member, "kinship");
+}
+
+float ironHideSeconds(const Character &member)
+{
+    const int rank = talentRank(member, "iron_hide");
+    const TalentDefinition *pTalent = rank > 0 ? soloTalentTable().find("iron_hide") : nullptr;
+    return pTalent != nullptr ? talentDurationSeconds(*pTalent, rank) : 0.0f;
+}
+
+bool twinBond(const Character &member)
+{
+    return talentRank(member, "twin_bond") > 0;
+}
+
+bool bloodiedPact(const Character &member)
+{
+    return talentRank(member, "bloodied_pact") > 0;
+}
+
+float feedingFrenzySeconds(const Character &member)
+{
+    const int rank = talentRank(member, "feeding_frenzy");
+    const TalentDefinition *pTalent = rank > 0 ? soloTalentTable().find("feeding_frenzy") : nullptr;
+    return pTalent != nullptr ? talentDurationSeconds(*pTalent, rank) : 0.0f;
+}
+
+int lastStand(Party &party, size_t memberIndex, int damage, int currentHealth)
+{
+    Character *pMember = party.member(memberIndex);
+
+    if (pMember == nullptr || damage < currentHealth || currentHealth <= 0)
+    {
+        return damage;
+    }
+
+    const float minutes = passivePercent(*pMember, "last_stand");
+
+    if (minutes <= 0.0f || talentCooldownRemaining(*pMember, "last_stand") > 0.0f)
+    {
+        return damage;
+    }
+
+    // The living pet with the least health dies for the summoner (its body on the next frame: SummonerPetRuntime).
+    std::vector<SummonedPet> &pets = party.summonedPets();
+    SummonedPet *pVictim = nullptr;
+
+    for (SummonedPet &pet : pets)
+    {
+        if (pet.ownerMemberIndex == memberIndex && pet.currentHp > 0 && !pet.killRequested
+            && (pVictim == nullptr || pet.currentHp < pVictim->currentHp))
+        {
+            pVictim = &pet;
+        }
+    }
+
+    if (pVictim == nullptr)
+    {
+        return damage;
+    }
+
+    pVictim->killRequested = true;
+    pMember->talentState.cooldownSeconds["last_stand"] = minutes * 60.0f;
+    return 0;
 }
 
 namespace

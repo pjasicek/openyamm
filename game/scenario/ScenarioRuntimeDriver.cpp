@@ -3,11 +3,13 @@
 #include "game/content/ContentManifest.h"
 #include "game/gameplay/HouseInteraction.h"
 
+#include "engine/Localization.h"
 #include "engine/net/LoopbackTransport.h"
 #include "game/coop/CoopSession.h"
 
 #include "game/events/EventRuntime.h"
 #include "game/events/ScriptedEventProgram.h"
+#include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayMonsterSpawn.h"
 #include "game/gameplay/GameplayActionController.h"
 #include "game/gameplay/GameplayHeldItemController.h"
@@ -19,6 +21,7 @@
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SpellSchool.h"
 #include "game/ui/GameplayCraftingBenchView.h"
+#include "game/ui/GameplayPetHud.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayInputController.h"
 #include "game/gameplay/GameplayOverlayInputController.h"
@@ -1443,6 +1446,19 @@ bool ScenarioRuntimeDriver::simulateMovementSegment(
         return false;
     }
 
+    if (command.startFlying)
+    {
+        OutdoorPartyRuntime *pPartyRuntime = ScenarioGameApplicationAccess::outdoorPartyRuntime(m_application);
+
+        if (pPartyRuntime == nullptr)
+        {
+            failure = "a flying movement start needs an outdoor map";
+            return false;
+        }
+
+        pPartyRuntime->teleportFlying(command.startPose.x, command.startPose.y, command.startPose.z);
+    }
+
     IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
 
     if (pWorldRuntime == nullptr)
@@ -1701,6 +1717,51 @@ std::vector<ScenarioPose> ScenarioRuntimeDriver::planWalkRoute(
     return route;
 }
 
+namespace
+{
+// killHostilesNear's reach: a living, visible enemy of the party within `radius` across the ground and `heightBand`
+// above or below the party's feet; `state` gets the actor's state.
+bool hostileNear(
+    IGameplayWorldRuntime &world, size_t actorIndex, float radius, float heightBand, GameplayRuntimeActorState &state)
+{
+    return world.actorRuntimeState(actorIndex, state) && !state.isDead && !state.isInvisible && state.hostileToParty
+        && std::hypot(state.preciseX - world.partyX(), state.preciseY - world.partyY()) <= radius
+        && std::abs(state.preciseZ - world.partyFootZ()) <= heightBand;
+}
+
+float hostilesHeightBand(const IGameplayWorldRuntime &world, float radius, std::optional<float> height)
+{
+    const bool storeyBand = world.isIndoorMap() && radius < ScenarioRuntimeDriver::MapClearHostilesRadius;
+    return height.value_or(storeyBand ? std::min(radius, ScenarioRuntimeDriver::DefaultClearHostilesHeight) : radius);
+}
+}
+
+bool ScenarioRuntimeDriver::countHostilesNear(
+    float radius,
+    std::optional<float> height,
+    size_t &count,
+    std::string &failure)
+{
+    count = 0;
+    IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
+
+    if (pWorldRuntime == nullptr)
+    {
+        failure = "cannot count hostiles without an active world runtime";
+        return false;
+    }
+
+    const float heightBand = hostilesHeightBand(*pWorldRuntime, radius, height);
+
+    for (size_t actorIndex = 0; actorIndex < pWorldRuntime->mapActorCount(); ++actorIndex)
+    {
+        GameplayRuntimeActorState state = {};
+        count += hostileNear(*pWorldRuntime, actorIndex, radius, heightBand, state) ? 1 : 0;
+    }
+
+    return true;
+}
+
 bool ScenarioRuntimeDriver::killHostilesNear(
     float radius,
     std::optional<float> height,
@@ -1716,17 +1777,13 @@ bool ScenarioRuntimeDriver::killHostilesNear(
         return false;
     }
 
-    const bool storeyBand = pWorldRuntime->isIndoorMap() && radius < MapClearHostilesRadius;
-    const float heightBand = height.value_or(storeyBand ? std::min(radius, DefaultClearHostilesHeight) : radius);
+    const float heightBand = hostilesHeightBand(*pWorldRuntime, radius, height);
 
     for (size_t actorIndex = 0; actorIndex < pWorldRuntime->mapActorCount(); ++actorIndex)
     {
         GameplayRuntimeActorState state = {};
 
-        if (!pWorldRuntime->actorRuntimeState(actorIndex, state) || state.isDead || state.isInvisible
-            || !state.hostileToParty
-            || std::hypot(state.preciseX - pWorldRuntime->partyX(), state.preciseY - pWorldRuntime->partyY()) > radius
-            || std::abs(state.preciseZ - pWorldRuntime->partyFootZ()) > heightBand)
+        if (!hostileNear(*pWorldRuntime, actorIndex, radius, heightBand, state))
         {
             continue;
         }
@@ -2897,7 +2954,7 @@ bool ScenarioRuntimeDriver::setRulesetOptions(const std::string &optionIds, std:
 }
 
 bool ScenarioRuntimeDriver::damageActor(
-    size_t actorIndex, int amount, ShieldAttackTier shieldTier, std::string &failure)
+    size_t actorIndex, int amount, ShieldAttackTier shieldTier, std::string &failure, bool byMonster)
 {
     IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
     GameplayRuntimeActorState state = {};
@@ -2912,8 +2969,9 @@ bool ScenarioRuntimeDriver::damageActor(
 
     const ScenarioPose pose = currentPose();
 
-    if (!pWorldRuntime->applyPartyAttackMeleeDamage(
-            actorIndex, amount, GameplayWorldPoint{pose.x, pose.y, pose.z}, shieldTier))
+    if (byMonster ? !pWorldRuntime->debugDamageActorUnattributed(actorIndex, amount)
+                  : !pWorldRuntime->applyPartyAttackMeleeDamage(
+                        actorIndex, amount, GameplayWorldPoint{pose.x, pose.y, pose.z}, shieldTier))
     {
         failure = "damage_actor could not damage actor " + std::to_string(actorIndex);
         return false;
@@ -3653,6 +3711,52 @@ void ScenarioRuntimeDriver::clickHud(float x, float y)
     session.bindCurrentGameplayInputFrame(nullptr);
 }
 
+bool ScenarioRuntimeDriver::clickPetOrder(size_t order, std::string &failure)
+{
+    GameSession &session = ScenarioGameApplicationAccess::gameSession(m_application);
+    GameplayScreenRuntime &screen = session.gameplayScreenRuntime();
+    const std::optional<PetHud::Rect> button =
+        GameplayPetHud::orderButtonRect(screen, ScenarioViewWidth, ScenarioViewHeight, order);
+
+    if (!button)
+    {
+        failure = "pet_hud_click: no pet order buttons are shown (the party has no pet)";
+        return false;
+    }
+
+    // The Classic scheme: the cursor is free over play (no mouse look), so the HUD takes the click.
+    GameSettings &settings = ScenarioGameApplicationAccess::settings(m_application);
+    const GameSettings savedSettings = settings;
+    const auto applySettings = [this](const GameSettings &applied)
+    {
+        ScenarioGameApplicationAccess::settings(m_application) = applied;
+        ScenarioGameApplicationAccess::outdoorGameView(m_application).setSettingsSnapshot(applied);
+        ScenarioGameApplicationAccess::indoorGameView(m_application).setSettingsSnapshot(applied);
+    };
+    GameSettings clickSettings = savedSettings;
+    clickSettings.controlScheme = ControlScheme::Classic;
+    applySettings(clickSettings);
+    clickHud(button->centerX(), button->centerY());
+    applySettings(savedSettings);
+    // The application holds a pulsed action for the next frame (GameApplication); here the step holds it.
+    std::optional<KeyboardAction> &pulsed = screen.interactionState().pulsedAction;
+
+    if (pulsed != GameplayPetHud::orderAction(order))
+    {
+        const std::optional<GameplayHudPointerTarget> target = GameplayPetHud::targetAt(
+            screen, ScenarioViewWidth, ScenarioViewHeight, button->centerX(), button->centerY());
+        failure = "pet_hud_click: the click on " + GameplayPetHud::orderName(order) + " at "
+            + std::to_string(int(button->centerX())) + "," + std::to_string(int(button->centerY()))
+            + " gave no order (the pet HUD's target there: "
+            + (target ? std::to_string(int(target->type)) + "/" + std::to_string(target->index) : "none") + ")";
+        pulsed.reset();
+        return false;
+    }
+
+    pulsed.reset();
+    return holdGameplayAction(GameplayPetHud::orderAction(order), RuntimeStepSeconds, failure);
+}
+
 bool ScenarioRuntimeDriver::runConsoleLine(const std::string &line, std::string &output, std::string &failure)
 {
     if (!ScenarioGameApplicationAccess::runConsoleLine(m_application, line, output))
@@ -3932,6 +4036,87 @@ bool ScenarioRuntimeDriver::equipCarriedItem(
         return false;
     }
 
+    return true;
+}
+
+bool ScenarioRuntimeDriver::equipCarriedItemByPaperdoll(
+    size_t memberIndex,
+    uint32_t itemId,
+    EquipmentSlot slot,
+    bool &applied,
+    std::string &status,
+    std::string &failure)
+{
+    applied = false;
+    status.clear();
+    Party *pParty = party();
+    const Character *pMember = pParty != nullptr ? pParty->member(memberIndex) : nullptr;
+
+    if (pMember == nullptr || pParty->itemTable() == nullptr)
+    {
+        failure = "equip_item needs a party member " + std::to_string(memberIndex);
+        return false;
+    }
+
+    std::optional<BagItemRef> found = findCarriedItem(*pParty, memberIndex, itemId);
+
+    for (size_t carrier = 0; !found && carrier < pParty->memberCount(); ++carrier)
+    {
+        found = findCarriedItem(*pParty, carrier, itemId);
+    }
+
+    const ItemDefinition *pItemDefinition = pParty->itemTable()->get(itemId);
+
+    if (!found || pItemDefinition == nullptr)
+    {
+        failure = "equip_item: no member carries item " + std::to_string(itemId);
+        return false;
+    }
+
+    // As GameplayPartyOverlayInputController's drop on the paperdoll (no doll type: no doll's own restriction): a
+    // hand has no slot of its own there, the doll's right half prefers the off hand.
+    const bool hand = slot == EquipmentSlot::MainHand || slot == EquipmentSlot::OffHand;
+    const std::optional<CharacterEquipPlan> plan = GameMechanics::resolveCharacterEquipPlan(*pMember,
+        *pItemDefinition, pParty->itemTable(), nullptr, hand ? std::nullopt : std::optional<EquipmentSlot>(slot),
+        slot == EquipmentSlot::OffHand);
+
+    if (!plan)
+    {
+        status = GameMechanics::equipRefusalReason(*pMember, *pItemDefinition, nullptr)
+                     .value_or(Engine::tr("Can't equip that item there"));
+        return true;
+    }
+
+    InventoryItem item;
+    const int bagCount = pParty->rules().items.bagCount(*pParty);
+
+    if (!InventoryBags::takeFromBag(*pParty, found->memberIndex, found->bag, bagCount, found->gridX, found->gridY,
+            item))
+    {
+        failure = "equip_item: no member carries item " + std::to_string(itemId);
+        return false;
+    }
+
+    std::optional<InventoryItem> held;
+
+    if (!pParty->tryEquipItemOnMember(
+            memberIndex, plan->targetSlot, item, plan->displacedSlot, plan->autoStoreDisplacedItem, held))
+    {
+        std::optional<InventoryItem> replaced;
+        InventoryBags::placeInBag(
+            *pParty, found->memberIndex, found->bag, bagCount, item, found->gridX, found->gridY, replaced);
+        status = pParty->lastStatus();
+        return true;
+    }
+
+    // A swap the plan did not store hands the old item back: the packs take it, as the cursor would drop it there.
+    if (held && !pParty->member(memberIndex)->addInventoryItem(*held))
+    {
+        failure = "equip_item: no room for the swapped item " + std::to_string(held->objectDescriptionId);
+        return false;
+    }
+
+    applied = true;
     return true;
 }
 
@@ -5625,6 +5810,11 @@ const EventRuntimeState *ScenarioRuntimeDriver::eventRuntimeState() const
 {
     const IMapSceneRuntime *pSceneRuntime = ScenarioGameApplicationAccess::mapSceneRuntime(m_application);
     return pSceneRuntime != nullptr ? pSceneRuntime->eventRuntimeState() : nullptr;
+}
+
+Party *ScenarioRuntimeDriver::partyOfPlayer(PlayerId player)
+{
+    return ScenarioGameApplicationAccess::gameSession(m_application).partyOfPlayer(player);
 }
 
 std::optional<GameplayPlayerBody> ScenarioRuntimeDriver::guestPlayerBody(PlayerId player)

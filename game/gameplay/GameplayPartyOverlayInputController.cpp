@@ -19,6 +19,7 @@
 #include "game/app/KeyboardBindings.h"
 #include "game/items/InventoryBags.h"
 #include "game/ui/GameplayBattleOrders.h"
+#include "game/ui/GameplayClassInfoHeader.h"
 #include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/InventoryBagOverview.h"
 #include "game/items/InventoryItemUseRuntime.h"
@@ -1580,7 +1581,7 @@ void GameplayPartyOverlayInputController::handleSpellbookOverlayInput(
 
         if (input.scancodePressCount(SDL_SCANCODE_TAB) > 0 && spells.tabCyclesSpellbookSchools())
         {
-            const std::array<SpellbookSchoolUiDefinition, 13> &definitions = spellbookSchoolUiDefinitions();
+            const std::array<SpellbookSchoolUiDefinition, SpellbookSchoolCount> &definitions = spellbookSchoolUiDefinitions();
             const auto current = std::find_if(definitions.begin(), definitions.end(),
                 [&context](const SpellbookSchoolUiDefinition &definition)
                 {
@@ -1632,7 +1633,7 @@ void GameplayPartyOverlayInputController::handleSpellbookOverlayInput(
             {
                 return context.activeMemberHasSpellbookSchool(school);
             };
-            // The tabs as drawn (the class book's, or the standard book's: schools fixed, racial pages stacked);
+            // The tabs as drawn (the class book's, or the standard book's: both columns, spellbookStandardTabs);
             // a later tab is drawn over an earlier one where a full column closes up, so it is asked first.
             const std::vector<SpellbookSkinTab> tabs = !bookRoot ? std::vector<SpellbookSkinTab>()
                 : pSkin != nullptr                              ? spellbookSkinTabs(*pSkin, memberHasSchool)
@@ -1747,15 +1748,15 @@ void GameplayPartyOverlayInputController::handleSpellbookOverlayInput(
 
             for (uint32_t spellOffset = 0; spellOffset < pDefinition->spellCount; ++spellOffset)
             {
-                const uint32_t spellId = pDefinition->firstSpellId + spellOffset;
+                const uint32_t spellId = spellbookPlaceSpellId(pDefinition->firstSpellId + spellOffset,
+                    [&context](uint32_t spell) { return context.activeMemberKnowsSpell(spell); });
 
                 if (!context.activeMemberKnowsSpell(spellId))
                 {
                     continue;
                 }
 
-                const uint32_t spellOrdinal = spellOffset + 1;
-                const std::string layoutId = spellbookSpellLayoutId(context.spellbook().school, spellOrdinal);
+                const std::string layoutId = spellbookSpellLayoutIdForSpell(spellId);
                 const GameplayScreenRuntime::HudLayoutElement *pLayout = context.findHudLayoutElement(layoutId);
 
                 if (pLayout == nullptr)
@@ -2819,6 +2820,13 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
             const bool held = !isReadOnlyAdventurersInnView && context.heldInventoryItem().active;
             const bool implantsShown = pActiveCharacter != nullptr && pActiveCharacter->showsImplantSockets();
             const bool implantsOpen = implantsShown && screen.dollImplantsOverlayOpen;
+
+            // The name and class, where X held shows the class view (GameplayClassInfoView.h).
+            if (const std::optional<GameplayResolvedHudLayoutElement> header =
+                    GameplayClassInfoHeader::rect(screen.page, resolveLayout))
+            {
+                input.addGamepadTarget(header->x, header->y, header->width, header->height);
+            }
 
             if (implantsShown)
             {

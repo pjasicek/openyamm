@@ -73,6 +73,9 @@ struct CounterHit
     GameplayResolvedHudLayoutElement rect;
 };
 
+// Where the buff and condition rows end under the unit frame (its units; 0 without a tile), for the pet frames under
+// them (GameplayPetHud).
+float buffRowsBottom(GameplayScreenRuntime &context, int width, int height);
 std::optional<CounterHit> counterAt(GameplayScreenRuntime &context, int width, int height, float x, float y);
 // Whether a point (screen pixels) is on the unit frame's weapon socket, while the member carries a bow: a click or tap
 // there swaps the melee weapon and the bow, as the swap key does (a touch screen has no wheel).

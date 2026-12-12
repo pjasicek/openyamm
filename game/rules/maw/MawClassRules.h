@@ -61,7 +61,8 @@ public:
     bool offersMercenaries() const override;
     // 4 + floor(i / 10 + 1) for each level i from 2 (NPCMercenaries.lua:196-199).
     uint32_t mercenarySkillPoints(uint32_t level) const override;
-    // MAW's kinds: every continent's vanilla kinds and Peasants, MAW's own classes in Enroth (NPCMercenaries.lua:13-17).
+    // MAW's kinds: every continent's vanilla kinds and Peasants, MAW's own classes in Enroth
+    // (NPCMercenaries.lua:13-17), and the layers' class lines the continent offers (registeredClassPromotionLines).
     std::vector<uint32_t> mercenaryClassKinds(uint32_t continentId, std::vector<uint32_t> offeredKinds) const override;
     // The race's flat skill bonuses, resistances and immunities, and the vampires' night Preservation.
     std::vector<std::string> raceNotes(const Character &character) const override;
@@ -69,6 +70,7 @@ public:
     // MAW's L key lifts the party 100 units, then waits five game minutes (zzMAW-Skills.lua:2501-2510).
     std::optional<float> unstuckLift(double gameMinutes) const override;
     bool hasUnstuck() const override;
+    bool talentsActive() const override;
     // A lone Knight, Cavalier, Black Knight or Champion charges a monster 500-3000 units away: the party covers 20/22
     // of the way and the monster is paralysed 3, 4 or 5 seconds by promotion (diminishing returns), once every 25
     // seconds (zzMAW-Skills.lua:950-1037).

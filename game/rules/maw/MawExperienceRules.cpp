@@ -100,6 +100,7 @@ uint32_t MawExperienceRules::grantKillExperience(Party &party, const MonsterKill
     {
         MonsterKillReward tableKill = kill;
         tableKill.byPartyAlly = kill.byPartyAlly && !kill.mindControlled;
+        tableKill.byPet = false;
         tableKill.mindControlled = false;
         return ExperienceRules::grantKillExperience(party, tableKill);
     }

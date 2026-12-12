@@ -52,6 +52,8 @@ struct ScenarioMovementCommand
     bool jump = false;
     bool flyUp = false;
     bool flyDown = false;
+    // Outdoors: the party starts flying at the start pose's height (a Fly buff must be on), not on the floor under it.
+    bool startFlying = false;
     bool shift = false;
     bool ctrl = false;
     bool actorCollision = true;
@@ -294,6 +296,8 @@ public:
     static constexpr float DefaultClearHostilesHeight = 384.0f;
     static constexpr float MapClearHostilesRadius = 5000.0f;
     bool killHostilesNear(float radius, std::optional<float> height, size_t &killed, std::string &failure);
+    // How many of those enemies live (killHostilesNear's reach), harming none.
+    bool countHostilesNear(float radius, std::optional<float> height, size_t &count, std::string &failure);
     // A temple's Heal for every member it can treat, each selected in turn as at the temple's counter (house
     // `houseId`, its prices; the active member is kept). `lines` gets one line per member treated or refused.
     bool healAtTemple(uint32_t houseId, size_t &healed, std::vector<std::string> &lines, std::string &failure);
@@ -396,8 +400,10 @@ public:
         std::string &failure);
     ScenarioInteractionResult activateActor(size_t actorIndex, std::string &failure);
     // A party melee hit on a living actor through the normal damage path (it turns on the party, alerts its kin);
-    // shieldTier: what the hit is to an energy shield.
-    bool damageActor(size_t actorIndex, int amount, ShieldAttackTier shieldTier, std::string &failure);
+    // shieldTier: what the hit is to an energy shield. byMonster: a physical blow from no one instead
+    // (IGameplayWorldRuntime::debugDamageActorUnattributed), as on a Summoner's pet the party never hurts.
+    bool damageActor(
+        size_t actorIndex, int amount, ShieldAttackTier shieldTier, std::string &failure, bool byMonster = false);
     bool partyAttack(
         const ScenarioPartyAttackRequest &request, ScenarioPartyAttackResult &result, std::string &failure);
     // Applies colon-separated ruleset option ids to the game in progress, as the pause menu's Rules tab does.
@@ -468,6 +474,8 @@ public:
     bool runConsoleLine(const std::string &line, std::string &output, std::string &failure);
     // A left press and release in the scenario's 640 x 480 gameplay viewport.
     void clickHud(float x, float y);
+    // Clicks the pet order's button (GameplayPetHud: the compartment or the solo row) and runs the order it gives.
+    bool clickPetOrder(size_t order, std::string &failure);
     // The launch directives debug.startup_console_file and debug.exit_pose_path, done as the game does them; output
     // is the console's report, or the exit pose file's text.
     bool runStartupConsoleFile(const std::filesystem::path &path, std::string &output, std::string &failure);
@@ -483,8 +491,12 @@ public:
     // right-click on the portrait does; `used` tells whether the game took it.
     bool useInventoryItem(size_t memberIndex, uint32_t itemId, bool &used, std::string &failure);
     // Wears the first pack item of this id that any member carries (the wearer's own bag first) on the member in the
-    // slot, under the game's wearing rules; a refused item stays where it was.
+    // slot, under the game's wearing rules; a refused item stays where it was. With `paperdoll` as the inventory
+    // screen's drop on the slot does: the equip plan picks the slot and what it displaces, and a refusal is no failure
+    // (`applied` false, `status` the status line's text).
     bool equipCarriedItem(size_t memberIndex, uint32_t itemId, EquipmentSlot slot, std::string &failure);
+    bool equipCarriedItemByPaperdoll(size_t memberIndex, uint32_t itemId, EquipmentSlot slot, bool &applied,
+        std::string &status, std::string &failure);
     // Fits the first pack item of this id any member carries into the member's implant socket (Party::fitImplant, as
     // the implants overlay does); a refused implant stays where it was and `result` says why.
     bool fitCarriedImplant(size_t memberIndex, uint32_t itemId, ImplantSocket socket, Party::ImplantFitResult &result,
@@ -556,6 +568,8 @@ public:
     void setGameMinutes(float gameMinutes);
     Party *party();
     const Party *party() const;
+    // A player's party (GameSession::partyOfPlayer): the local one, or a guest's on the host's game.
+    Party *partyOfPlayer(PlayerId player);
     EventRuntimeState *eventRuntimeState();
     const EventRuntimeState *eventRuntimeState() const;
     const IGameplayWorldRuntime *worldRuntime() const;

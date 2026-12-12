@@ -112,6 +112,8 @@ public:
     bool autoRepairs(const Party &party, const ItemDefinition &item) const override;
     // With the preference off (the default), hits on monsters not hostile to the party do nothing (DM:1197-1202).
     bool harmsFriendlyActors() const override;
+    // The pets too, under the same preference.
+    bool harmsPets() const override;
     // A Swapper boss swaps places with every other living, visible, hostile monster in reach in turn and takes no
     // damage, while there is one (Damage.lua:933-941).
     bool deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const override;
@@ -330,6 +332,22 @@ MawAttackDelay mawCharacterAttackDelay(
     CharacterAttackMode mode,
     double speed,
     std::optional<double> hasteSkill = std::nullopt);
+
+// The shot of a class whose blasters shoot as bows (the Marksman's maw_blaster) with its main hand's blaster: the damage
+// range after the speed multiplier and Precision (before crit and resistances), and the delay in ticks; none without
+// such a blaster in hand (the item tooltip's comparison).
+struct MawClassBlasterShot
+{
+    int minimum = 0;
+    int maximum = 0;
+    int delay = 0;
+};
+std::optional<MawClassBlasterShot> mawClassBlasterShot(
+    const MawRules &rules,
+    const Character &character,
+    const ItemTable &itemTable,
+    const StandardItemEnchantTable *pStandardItemEnchantTable,
+    const SpecialItemEnchantTable *pSpecialItemEnchantTable);
 
 // The percent an offhand shield and the body armour slow attacks and casting by, at the character's masteries
 // (weaponImpair).

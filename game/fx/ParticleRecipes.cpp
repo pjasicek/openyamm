@@ -54,7 +54,7 @@ constexpr uint32_t ProjectileFxBloodRed = 0xff0000f0u;
 constexpr uint32_t ProjectileFxRed = 0xff0000ffu;
 constexpr uint32_t ProjectileFxWhite = 0xffffffffu;
 
-constexpr std::array<std::string_view, 73> ProjectileRecipeNames = {
+constexpr std::array<std::string_view, 82> ProjectileRecipeNames = {
     "none",
     "fire_bolt",
     "fireball",
@@ -125,6 +125,15 @@ constexpr std::array<std::string_view, 73> ProjectileRecipeNames = {
     "arcane_cage",
     "arcane_mana_storm",
     "arcane_time_stop",
+    "summoning_swap",
+    "summoning_bulwark",
+    "summoning_sacrifice",
+    "summoning_conjure",
+    "runes_thunderclap",
+    "runes_thunder_rune",
+    "runes_thunder_bolt",
+    "fury_terrify",
+    "fury_whirlwind",
     "generic_particle_trail",
     "generic_fire_trail",
     "generic_line_trail",
@@ -719,6 +728,25 @@ ProjectileRecipe classifyProjectileRecipe(
             return ProjectileRecipe::ArcaneManaStorm;
         case SpellId::ArcaneTimeStop:
             return ProjectileRecipe::ArcaneTimeStop;
+        case SpellId::SummonSwap:
+            return ProjectileRecipe::SummoningSwap;
+        case SpellId::SummonBulwark:
+            return ProjectileRecipe::SummoningBulwark;
+        case SpellId::SummonSacrificeAlly:
+            return ProjectileRecipe::SummoningSacrifice;
+        case SpellId::SummonConjureSwarm:
+        case SpellId::SummonGreaterSummoning:
+            return ProjectileRecipe::SummoningConjure;
+        case SpellId::RunesThunderclap:
+            return ProjectileRecipe::RunesThunderclap;
+        case SpellId::RunesThunderRune:
+            return ProjectileRecipe::RunesThunderRune;
+        case SpellId::RunesThunderBolt:
+            return ProjectileRecipe::RunesThunderBolt;
+        case SpellId::FuryTerrify:
+            return ProjectileRecipe::FuryTerrify;
+        case SpellId::FuryWhirlwind:
+            return ProjectileRecipe::FuryWhirlwind;
         default:
             break;
     }
@@ -1725,7 +1753,7 @@ float projectileRecipeBackOffset(ProjectileRecipe recipe, uint16_t radius)
 
 bool projectileRecipeIsBindingOnly(ProjectileRecipe recipe)
 {
-    return recipe >= ProjectileRecipe::Arrow && recipe <= ProjectileRecipe::ArcaneTimeStop;
+    return recipe >= ProjectileRecipe::Arrow && recipe <= ProjectileRecipe::FuryWhirlwind;
 }
 
 bool projectileRecipeUsesDedicatedImpactFx(ProjectileRecipe recipe)

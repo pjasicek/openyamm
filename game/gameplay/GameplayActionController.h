@@ -203,6 +203,10 @@ public:
         float talentFanArcRadians = 0.0f;
         // A talent's blow that makes the monster neither flinch nor stagger back (Sweeping Blows' extra blows).
         bool talentNoHitReaction = false;
+        // A Whirlwind spin's blow (ClassAbilities.h): a talent blow (talentBlow) struck whatever the recovery, without
+        // the swing's sound (the spin's whoosh plays) or recovery, the class's follow-ups or rage from the hit; its hit
+        // sound plays where it lands. It is a whole blow to the rules otherwise (its leech, its on-hit effects).
+        bool whirlwindSpin = false;
         // Chaining Arrows: every arrow of a bow shot leaps on from the monster it strikes to this many more, each
         // within chainRadius of the one before and struck at chainShare of its damage.
         uint8_t chainCount = 0;

@@ -682,6 +682,19 @@ TEST_CASE("MAW Death Knights and Assassins have their own spellbook pages and no
     CHECK(tabs[0].rect.y == doctest::Approx(2));
     CHECK(tabs[2].rect.y == doctest::Approx(80));
     CHECK(tabs[2].rect.x == doctest::Approx(592));
+
+    // A school of the left column (Arcane) goes to the class book's left strip, as on the standard book.
+    const std::vector<SpellbookSkinTab> arcaneTabs = spellbookSkinTabs(deathKnightBook, [](SpellbookSchool school)
+        {
+            return school == SpellbookSchool::Dark || school == SpellbookSchool::Arcane;
+        });
+    REQUIRE_EQ(arcaneTabs.size(), 2);
+    CHECK(arcaneTabs[0].school == SpellbookSchool::Dark);
+    CHECK(arcaneTabs[0].rect.x == doctest::Approx(592));
+    CHECK(arcaneTabs[1].school == SpellbookSchool::Arcane);
+    CHECK(arcaneTabs[1].pPage == nullptr);
+    CHECK(arcaneTabs[1].rect.x == doctest::Approx(0));
+    CHECK(arcaneTabs[1].rect.y == doctest::Approx(2));
 }
 
 TEST_CASE("MAW's Vampiric Aura and Fire Aura show on every member while held")

@@ -81,6 +81,8 @@ public:
 
   private:
     friend struct NewGameScreenTestAccess;
+    // Draws the class detail panel (ClassInfoPanel.h) with the sheet's text and art.
+    friend class NewGameScreenClassCanvas;
 
     enum class FlowStage
     {
@@ -161,10 +163,6 @@ public:
     // The veil and frame of a popup over the sheet (mockup pixels); returns false when its Close button or Escape
     // closed it. The content area starts below the title row.
     bool drawPopupFrame(const std::string &title, float x, float y, float width, float height);
-    // A class line's skill table for a race: rows the line learns, columns the class and its promotions; returns its
-    // height in mockup pixels.
-    float drawClassLineTable(float x, float y, float width, uint32_t raceId, const std::string &className,
-                             uint32_t startingClassId);
     // Mockup pixels (1600x900) to screen pixels, and a mockup rect on screen.
     float sheetPx(float browserPixels) const;
     Rect sheetRect(float x, float y, float width, float height) const;

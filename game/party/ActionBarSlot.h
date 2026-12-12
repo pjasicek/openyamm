@@ -23,7 +23,13 @@ enum class ActionBarSlotKind : uint8_t
     Talent,
     // The Upkeep key's action (devdocs/BATTLE_ORDERS.md "Upkeep"): held, it casts and drinks what is due.
     Upkeep,
+    // A Summoner's pet order (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pet commands"): `id` is the order in
+    // PetCommand's order (0 Attack, 1 Defend, 2 Stay, 3 Follow, 4 Recall), given as its key gives it.
+    PetCommand,
 };
+
+// How many pet orders a PetCommand slot can name.
+constexpr uint32_t ActionBarPetOrderCount = 5;
 
 struct ActionBarSlot
 {

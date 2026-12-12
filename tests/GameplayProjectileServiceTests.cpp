@@ -901,6 +901,8 @@ TEST_CASE("projectile collision filters dead actor-source and friendly actors")
     actorFacts.dead = false;
     actorFacts.friendlyToProjectileSource = true;
     CHECK_FALSE(service.canProjectileCollideWithActor(makeActorProjectile(), actorFacts));
+    // The party's missile passes a pet the rules keep out of its fire (CombatRules::harmsPets).
+    CHECK_FALSE(service.canProjectileCollideWithActor(makePartyProjectile(), actorFacts));
 }
 
 TEST_CASE("party projectile direct actor hit radius has small-monster floor")

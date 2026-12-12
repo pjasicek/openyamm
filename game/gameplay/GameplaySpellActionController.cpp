@@ -62,6 +62,25 @@ bool GameplaySpellActionController::prepareViewModelCast(
     {
         return false;
     }
+    // Whirlwind spins at the press: its spins are the arms' motion (strikeWhirlwindSpins), with no cast gesture first.
+    if (spellIdFromValue(uint32_t(pSpell->id)) == SpellId::FuryWhirlwind)
+    {
+        return false;
+    }
+    // A class ability its cast would refuse (cooldown, bar, Second Wind unhurt, Thunder Bolt with no monster in
+    // reach) is cast at once instead: the refusal shows, and no gesture plays for a cast that never happens.
+    const Party *pCasterParty = runtime.party();
+    size_t casterIndex = 0;
+    while (pCasterParty != nullptr && casterIndex < pCasterParty->memberCount()
+        && pCasterParty->member(casterIndex) != &caster)
+    {
+        ++casterIndex;
+    }
+    if (pCasterParty != nullptr && casterIndex < pCasterParty->memberCount()
+        && PartySpellSystem::classAbilityRefusedNow(*pCasterParty, casterIndex, *pSpell, runtime.worldRuntime()))
+    {
+        return false;
+    }
     const PartySpellCastEffectKind effect = descriptor ? descriptor->effectKind : PartySpellCastEffectKind::Projectile;
     // Heals, buffs and cures gather on the caster (Oblivion's castself); missiles and spells on monsters reach out.
     link.castSelf = effect == PartySpellCastEffectKind::PartyBuff || effect == PartySpellCastEffectKind::CharacterBuff

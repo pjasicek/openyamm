@@ -198,6 +198,29 @@ projectiles:
   arcane_cage: {impact: openyamm:fx/impact/arcane_cage_break}
   arcane_mana_storm: {impact: openyamm:fx/impact/arcane_mana_storm}
   arcane_time_stop: {impact: openyamm:fx/impact/arcane_time_stop_cast}
+  # The Summoning spells' area looks (level_generation/ui/summoner_presentation_20261211/): Swap at both ends,
+  # Bulwark from each beast, Sacrifice where the pet bursts, Conjure Swarm and Greater Summoning at the summoner's
+  # feet (each creature called steps out of its own circle: spell_auras.yml creature_summon).
+  summoning_swap: {impact: openyamm:fx/impact/summoning_swap}
+  summoning_bulwark: {impact: openyamm:fx/impact/summoning_bulwark}
+  summoning_sacrifice: {impact: openyamm:fx/impact/summoning_sacrifice}
+  summoning_conjure: {impact: openyamm:fx/impact/summoning_conjure}
+  # The Jarl's Runes (level_generation/ui/advanced_classes_effects_20261211/): Thunderclap's cone
+  # along the view from the Jarl's feet, and Thunder Rune's lightning leaping from the struck monster to the next
+  # (WorldFxSystem::spawnSpellJumpFx).
+  runes_thunderclap: {impact: openyamm:fx/impact/runes_thunderclap}
+  runes_thunder_rune:
+    flight: openyamm:fx/projectile/runes_thunder_jump
+    impact: openyamm:fx/impact/runes_thunder_jump
+    impact_follows_target: true
+  # Thunder Bolt's thrown hammer (its model: models/projectiles.yml object 13010): its trail and its strike.
+  runes_thunder_bolt:
+    flight: openyamm:fx/projectile/runes_thunder_bolt
+    impact: openyamm:fx/impact/runes_thunder_bolt
+  # The Barbarian's solo Fury: Terrify's war-cry ring at his feet (authored for 512, spawned at scale radius / 512)
+  # and one Whirlwind spin round him (one each 0.5 s), both turned to the view.
+  fury_terrify: {impact: openyamm:fx/impact/fury_terrify}
+  fury_whirlwind: {impact: openyamm:fx/impact/fury_whirlwind_spin}
   # Debuffs applied at once fly only when a map event casts them: no sprite then.
   charm: {sprite: hidden}
   blind: {sprite: hidden}

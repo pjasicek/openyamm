@@ -4,6 +4,8 @@
 
 #include "game/app/GameSession.h"
 #include "game/audio/GameAudioSystem.h"
+#include "game/gameplay/ClassAbilityLooks.h"
+#include "game/gameplay/CinematicRuntime.h"
 #include "game/gameplay/CombatLog.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayHeldItemController.h"
@@ -186,6 +188,15 @@ GameplaySpellService::MemberSpellCastResolution GameplaySpellService::castSpellF
     PartySpellCastRequest request = {};
     request.casterMemberIndex = casterMemberIndex;
     request.spellId = spellId;
+
+    // Swap and Sacrifice Ally take the pet under the crosshair, else the caster's nearest (SummoningSpellCasts.h).
+    const SpellId summoningSpell = spellIdFromValue(spellId);
+
+    if ((summoningSpell == SpellId::SummonSwap || summoningSpell == SpellId::SummonSacrificeAlly)
+        && runtime.worldRuntime() != nullptr)
+    {
+        request.targetActorIndex = runtime.worldRuntime()->spellActionHoveredActorIndex();
+    }
 
     if (quickCast
         && pTargetQueries != nullptr
@@ -1016,7 +1027,11 @@ PartySpellCastResult GameplaySpellService::castSpell(
         logHeals(*pParty, healthBefore, pCaster != nullptr ? pCaster->name : std::string(), spellName);
     }
 
-    if (turnBasedRecovery
+    // Whirlwind's spins are its turn-based action (GameplayInteractionController strikes them all at once, then the
+    // turn passes with the member's melee recovery).
+    const bool spinsAreTheAction = result.succeeded() && isSpellId(request.spellId, SpellId::FuryWhirlwind);
+
+    if (turnBasedRecovery && !spinsAreTheAction
         && (result.recoverySeconds > 0.0f || result.status == PartySpellCastStatus::NotEnoughSpellPoints))
     {
         turnBasedCombatRuntime.storeMemberTurnRecovery(request.casterMemberIndex, result.recoverySeconds);
@@ -1192,6 +1207,13 @@ void GameplaySpellService::applySuccessFeedback(
                 pSpellEntry->effectSoundId,
                 GameAudioSystem::PlaybackGroup::Ui);
         }
+    }
+
+    // Terrify's roar shakes the caster's view briefly.
+    if (isSpellId(request.spellId, SpellId::FuryTerrify))
+    {
+        m_session.cinematicRuntime().shake().start(
+            ClassAbilityLooks::TerrifyShakeIntensity, ClassAbilityLooks::TerrifyShakeSeconds);
     }
 
     const std::string statusText = successStatusText(spellName, result);

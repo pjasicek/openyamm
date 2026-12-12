@@ -89,6 +89,22 @@ enum class ProjectileRecipe
     ArcaneCage,
     ArcaneManaStorm,
     ArcaneTimeStop,
+    // The Summoning spells' looks at a point (devdocs/plans/SUMMONER_IMPLEMENTATION.md phases 3 and 6; their own
+    // effects in projectiles.yml): Swap's at both ends, Bulwark's on each Beast, Sacrifice Ally's burst, Conjure
+    // Swarm's and Greater Summoning's call beside the summoner.
+    SummoningSwap,
+    SummoningBulwark,
+    SummoningSacrifice,
+    SummoningConjure,
+    // The Jarl's Runes (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b; their effects in
+    // projectiles.yml): Thunderclap's cone, Thunder Rune's lightning leaping to the next monster, Thunder Bolt's
+    // hammer in flight (its storm-blue trail and blue-white flash where it strikes).
+    RunesThunderclap,
+    RunesThunderRune,
+    RunesThunderBolt,
+    // The Barbarian's solo page: Terrify's ground ring (sized to its radius) and a Whirlwind spin's swirl.
+    FuryTerrify,
+    FuryWhirlwind,
     GenericParticleTrail,
     GenericFireTrail,
     GenericLineTrail,

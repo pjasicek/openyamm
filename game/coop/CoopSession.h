@@ -380,6 +380,8 @@ private:
         uint8_t avatarMember = 0;
         // The key of the seat to keep when the peer goes: its game asked to step out (0 when it did not).
         uint64_t stepOutKey = 0;
+        // The running second of the bond meter's limit for the peer's members (hostSendBondGains).
+        float bondSecondSeconds = 0.0f;
     };
     // A player who stepped out: the key its game names when it is back, and what the others are shown of it.
     struct AwaySeat
@@ -446,6 +448,8 @@ private:
     void hostSendMapSections();
     void hostSendProjectiles();
     void hostSendSounds();
+    void hostSendWorldLooks();
+    void hostSendBondGains();
     void hostSendPartyStates();
     // One guest's character: whole when something of it changed besides its vitals or a change of that game's is to
     // be answered, else the vitals when they changed.
@@ -490,6 +494,9 @@ private:
     void guestHandleProjectiles(Engine::ByteReader &reader);
     void guestHandleProjectilePoses(Engine::ByteReader &reader);
     void guestHandleSounds(Engine::ByteReader &reader);
+    void guestHandleWorldLooks(Engine::ByteReader &reader);
+    void guestHandleBondGains(Engine::ByteReader &reader);
+    void guestSendCommandTalents();
     void guestHandleHouseScreens(Engine::ByteReader &reader);
     // A shop screen the host opened and this game's player left is closed on the host too.
     void guestSendHouseScreenChanges();
@@ -515,8 +522,9 @@ private:
     void guestSendLootChanges(std::vector<uint8_t> chest, std::vector<uint8_t> corpse);
     std::vector<uint8_t> guestChestBytes() const;
     std::vector<uint8_t> guestCorpseBytes() const;
-    // Puts the local party at the place the host gave it, turned as the host turned it.
-    void guestPlaceParty(const GameplayPlayerBody &body);
+    // Puts the local party at the place the host gave it, turned as the host turned it; in the air, flying on, when
+    // `flying` (a Swap with a flying pet).
+    void guestPlaceParty(const GameplayPlayerBody &body, bool flying);
     // Takes the host's numbers of a state it sent and what this game now has as the state the host knows.
     void guestNotePartyState(uint32_t revision, uint32_t commandEpoch);
     // Takes a state of the host's that answers this game's last change. What this game did with its character
@@ -685,6 +693,14 @@ private:
     uint32_t m_guestCommandSerial = 0;
     // The last place the host put this game's party at (Message::MoveOrder); positions sent carry it.
     uint32_t m_guestBodyOrderSerial = 0;
+    // Each member's Feeding Frenzy and Mark Prey as the host was last told (guestSendCommandTalents).
+    struct SentCommandTalents
+    {
+        float frenzySeconds = 0.0f;
+        uint32_t markActorId = 0;
+        float markSeconds = 0.0f;
+    };
+    std::vector<SentCommandTalents> m_guestSentCommandTalents;
     // The open chest and corpse as the host last had them here, or as this game last sent them.
     std::vector<uint8_t> m_guestChestBytes;
     // The shop screens the host has open for this player.

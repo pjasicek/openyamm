@@ -92,6 +92,22 @@ TEST_CASE("solo run: a new character's bar holds the weapon first, then its spel
     CHECK(member.actionBar == before);
 }
 
+TEST_CASE("solo run: a bow with a melee weapon gets the swap on 2; a bow alone is the attack on 1, with no swap")
+{
+    Character archer;
+    archer.equipment.mainHand = 66;
+    archer.equipment.bow = 60;
+    prefillSoloActionBar(archer);
+    CHECK(archer.actionBar[0] == ActionBarSlot{ActionBarSlotKind::Weapon, 0, {}});
+    CHECK(archer.actionBar[1] == ActionBarSlot{ActionBarSlotKind::Weapon, ActionBarWeaponSwapId, {}});
+
+    Character marksman;
+    marksman.equipment.bow = 60;
+    prefillSoloActionBar(marksman);
+    CHECK(marksman.actionBar[0] == ActionBarSlot{ActionBarSlotKind::Weapon, 0, {}});
+    CHECK(marksman.actionBar[1].kind == ActionBarSlotKind::Empty);
+}
+
 TEST_CASE("solo hud: the bar's panel size decides its grid and the keys")
 {
     const SoloActionBarGrid twoByFive = soloActionBarGrid(175.3f, 81.7f, 27.7f, 3.2f, 4.3f, 12, 11);

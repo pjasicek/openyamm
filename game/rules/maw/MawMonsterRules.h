@@ -47,6 +47,8 @@ public:
     // A boss of the actor's own level: twice its level less its family's, a random affix, x 2.5-7.5 health and
     // x 1.2-1.4 damage (generateBoss, zzMaw-Monsters.lua:2866-3110).
     bool makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t affix) const override;
+    std::string petRulesetRow() const override;
+    std::optional<SummonedPetAnchor> petAnchor(int level, int partyCount) const override;
     std::string actorDisplayName(const ActorRulesetFacts &facts, const std::string &name) const override;
     // A boss shows the boss skull and its affix's badge (maw_boss_<affix>).
     std::vector<std::string> actorBadges(const ActorRulesetFacts &facts) const override;

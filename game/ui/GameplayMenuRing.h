@@ -15,6 +15,10 @@ namespace GameplayMenuRing
 {
 bool isOpen(const GameplayScreenRuntime &context);
 void open(GameplayScreenRuntime &context);
+// The same ring with the Summoner's pet orders (GameplayPetHud, T2): Defend, Stay, Follow and Recall on its diagonals,
+// the party's pets in the middle, Close below. Opened by the touch compartment, a long press on the Pet button, a tap
+// on a solo pet frame, or the pad's Back + D-pad left held.
+void openPetOrders(GameplayScreenRuntime &context);
 void close(GameplayScreenRuntime &context);
 // Taps and Escape while it is open (the game is paused under it).
 void handleInput(GameplayScreenRuntime &context, const GameplayInputFrame &input, int width, int height);

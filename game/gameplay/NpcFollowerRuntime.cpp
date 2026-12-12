@@ -284,7 +284,7 @@ int hiredNpcSkillBonus(
         else if (skillName == "FireMagic" || skillName == "AirMagic" || skillName == "WaterMagic"
             || skillName == "EarthMagic" || skillName == "SpiritMagic" || skillName == "MindMagic"
             || skillName == "BodyMagic" || skillName == "LightMagic" || skillName == "DarkMagic"
-            || skillName == "ArcaneMagic")
+            || skillName == "ArcaneMagic" || skillName == "Summoning")
         {
             if (professionId == 17) add(2);
             else if (professionId == 18) add(3);

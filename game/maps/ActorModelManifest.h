@@ -25,7 +25,8 @@ class SpriteFrameTable;
 struct ActorAttackTiming;
 struct ActorClipChoices;
 
-// Actor model bindings (worlds/<world>/models/actors.yml): the monster descriptors drawn as 3D models. Descriptors are
+// Actor model bindings (worlds/<world>/models/actors.yml, and a layer's engine/layers/<id>/actors.yml, bound as a
+// world's that is never the active one): the monster descriptors drawn as 3D models. Descriptors are
 // global, so every mounted world contributes its bindings to all worlds (an MM9 map spawning an MM6 monster shows the
 // MM6 model). A world binds a descriptor once; the active world's binding replaces another world's, and two other
 // worlds binding one descriptor is an error. Loading only indexes the entries: WorldFxSystem builds a binding (loads

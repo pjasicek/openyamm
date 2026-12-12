@@ -903,6 +903,9 @@ constexpr const char *MagicSkillNames[] = {
     "LightMagic",
     "DarkMagic",
     "ArcaneMagic",
+    "Summoning",
+    "Fury",
+    "Runes",
 };
 
 constexpr const char *ArmorSkillNames[] = {

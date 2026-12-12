@@ -15,10 +15,14 @@
 #include "game/gameplay/InteractiveDecorationRules.h"
 #include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/MercenaryRecruitmentRuntime.h"
+#include "game/gameplay/SummonerPetLooks.h"
+#include "game/gameplay/SummonerPetRuntime.h"
 #include "game/items/ItemRuntime.h"
 #include "game/maps/MapIdentity.h"
 #include "game/maps/SaveGame.h"
 #include "game/party/Party.h"
+#include "game/party/SpellCooldowns.h"
+#include "game/party/SummonerPets.h"
 #include "game/gameplay/CombatLog.h"
 #include "game/rules/maw/MawRules.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
@@ -2420,6 +2424,7 @@ bool ensureGameDataLoaded(
         &context.gameDataLoader.getStandardItemEnchantTable(),
         &context.gameDataLoader.getSpecialItemEnchantTable());
     context.party.setTrainerDirectory(&context.gameDataLoader.getTrainerDirectory());
+    context.party.setSummonerPetTable(context.gameDataLoader.getSummonerPetTable());
     context.gameDataLoaded = true;
     return true;
 }
@@ -2642,6 +2647,11 @@ bool readScenarioBattleOrders(
         if (orderNode["keep_sp"])
         {
             order.keepSpellPointsPercent = uint8_t(std::clamp(orderNode["keep_sp"].as<int>(), 0, 100));
+        }
+
+        if (orderNode["bar_at_least"])
+        {
+            order.classBarAtLeastPercent = uint8_t(std::clamp(orderNode["bar_at_least"].as<int>(), 1, 100));
         }
 
         const std::string place = orderNode["place"].as<std::string>("anywhere");
@@ -3598,7 +3608,8 @@ bool runSetRuleset(
 // actor, again until none lives (monsters summoned meanwhile count), for clearing a whole map; `spare: N` leaves the
 // first N actors it would hit alone, for a map left almost cleared; with `monster_ids: [...]` or `name` it hits only
 // those actors (a map's placed pods or a boss found by row or name, whatever their index). expect: refused passes when
-// the hit does nothing.
+// the hit does nothing. `by: monster`: a physical blow from no one instead of the party's (no friendly-fire rule, no
+// hostility, no reward), for hurting a Summoner's pets, which the party's own hits never touch outside friendly fire.
 bool runDamageActor(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -3610,6 +3621,15 @@ bool runDamageActor(
     }
 
     const bool all = step.payload["all"].as<bool>(false);
+    const std::string by = step.payload["by"].as<std::string>("party");
+
+    if (by != "party" && by != "monster")
+    {
+        failures.push_back(stepLocation(step) + ": damage_actor by must be party or monster");
+        return false;
+    }
+
+    const bool byMonster = by == "monster";
 
     if (!all && (!step.payload["actor_index"] || !step.payload["actor_index"].IsScalar()))
     {
@@ -3684,7 +3704,7 @@ bool runDamageActor(
                 }
                 std::string ignored;
                 anyHit = context.runtimeDriver->damageActor(
-                             actorIndex, step.payload["amount"].as<int>(1), *shieldTier, ignored)
+                             actorIndex, step.payload["amount"].as<int>(1), *shieldTier, ignored, byMonster)
                     || anyHit;
             }
         }
@@ -3694,7 +3714,7 @@ bool runDamageActor(
     }
 
     const bool applied = context.runtimeDriver->damageActor(scenarioActorIndex(context, step.payload["actor_index"]),
-        step.payload["amount"].as<int>(1), *shieldTier, failure);
+        step.payload["amount"].as<int>(1), *shieldTier, failure, byMonster);
 
     // expect: refused checks that the hit did nothing (MAW's friendly-fire preference).
     if (step.payload["expect"].as<std::string>("applied") == "refused")
@@ -4676,6 +4696,8 @@ int scenarioPlayParty(lua_State *pLuaState)
                 pParty->specialItemEnchantTable());
             text += " " + member.name + " (might " + std::to_string(might) + ", recovery "
                 + scenarioFloat(member.recoverySecondsRemaining) + " s, conditions " + member.conditions.to_string()
+                + ", hp " + std::to_string(member.health) + "/"
+                + std::to_string(Party::effectiveMaximumHealth(member))
                 + ")";
         }
     }
@@ -4942,6 +4964,26 @@ int scenarioPlayClearHostiles(lua_State *pLuaState)
     return 1;
 }
 
+// hostiles([radius[, height]]): how many of the party's enemies live within clear_hostiles' reach (none harmed).
+int scenarioPlayHostiles(lua_State *pLuaState)
+{
+    ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
+    size_t count = 0;
+    std::string failure;
+    std::optional<float> height;
+    if (!lua_isnoneornil(pLuaState, 2))
+    {
+        height = float(luaL_checknumber(pLuaState, 2));
+    }
+    if (!play.pContext->runtimeDriver->countHostilesNear(
+            float(luaL_optnumber(pLuaState, 1, 2048.0)), height, count, failure))
+    {
+        return luaL_error(pLuaState, "hostiles: %s", failure.c_str());
+    }
+    lua_pushinteger(pLuaState, lua_Integer(count));
+    return 1;
+}
+
 int scenarioPlayLog(lua_State *pLuaState)
 {
     std::cout << "PLAY " << luaL_checkstring(pLuaState, 1) << '\n';
@@ -5033,8 +5075,9 @@ bool runPlayLua(
     luaL_requiref(pLuaState, LUA_TABLIBNAME, luaopen_table, 1);
     luaL_requiref(pLuaState, LUA_MATHLIBNAME, luaopen_math, 1);
     lua_settop(pLuaState, 0);
-    const std::array<std::pair<const char *, lua_CFunction>, 32> functions = {{
-        {"clear_hostiles", scenarioPlayClearHostiles}, {"party", scenarioPlayParty}, {"held", scenarioPlayHeld},
+    const std::array<std::pair<const char *, lua_CFunction>, 33> functions = {{
+        {"clear_hostiles", scenarioPlayClearHostiles}, {"hostiles", scenarioPlayHostiles}, {"party", scenarioPlayParty},
+        {"held", scenarioPlayHeld},
         {"hover", scenarioPlayHover},
         {"stow", scenarioPlayStow}, {"take", scenarioPlayTake}, {"conditions", scenarioPlayConditions},
         {"item_count", scenarioPlayItemCount}, {"item_identified", scenarioPlayItemIdentified},
@@ -5434,8 +5477,10 @@ bool runUseItem(
     return checkExpectedOutcome(step, "use_item", used, failures);
 }
 
-// equip_item: {item_id, member_index, slot}: the first pack item of the id any member carries, worn by the member in
-// the slot under the game's wearing rules (as dropped on the paperdoll); what it displaces goes to the packs.
+// equip_item: {item_id, member_index, slot, paperdoll, expect, status}: the first pack item of the id any member
+// carries, worn by the member in the slot under the game's wearing rules; what it displaces goes to the packs. With
+// `paperdoll: true` it goes through the paperdoll's equip plan (the slot it picks, what it displaces, its refusal):
+// `expect` is applied (the default) or refused, and `status` a text the refusal's status line must contain.
 bool runEquipItem(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -5456,6 +5501,31 @@ bool runEquipItem(
 
     seedRuntimeDriverFromContext(context);
     std::string failure;
+
+    if (step.payload["paperdoll"].as<bool>(false))
+    {
+        bool applied = false;
+        std::string status;
+
+        if (!context.runtimeDriver->equipCarriedItemByPaperdoll(step.payload["member_index"].as<size_t>(0),
+                step.payload["item_id"].as<uint32_t>(0), *slot, applied, status, failure))
+        {
+            failures.push_back(stepLocation(step) + ": " + failure);
+            return false;
+        }
+
+        syncContextFromRuntime(context);
+        const std::string expectedStatus = step.payload["status"].as<std::string>("");
+
+        if (!expectedStatus.empty() && status.find(expectedStatus) == std::string::npos)
+        {
+            failures.push_back(stepLocation(step) + ": equip_item status was '" + status + "', expected it to contain '"
+                + expectedStatus + "'");
+            return false;
+        }
+
+        return checkExpectedOutcome(step, "equip_item", applied, failures);
+    }
 
     if (!context.runtimeDriver->equipCarriedItem(
             step.payload["member_index"].as<size_t>(0), step.payload["item_id"].as<uint32_t>(0), *slot, failure))
@@ -7655,6 +7725,41 @@ bool assertTurnBased(
             queued ? "true" : "false");
     }
 
+    // pets_queued: how many of the local party's pets are in the queue, each after its summoner's entry (it acts right
+    // after its summoner).
+    if (node["pets_queued"])
+    {
+        const std::vector<TurnBasedCombatRuntime::QueueEntry> &queue = turnBased.queue();
+        size_t queuedPets = 0;
+
+        for (size_t queueIndex = 0; queueIndex < queue.size(); ++queueIndex)
+        {
+            const TurnBasedCombatRuntime::QueueEntry &entry = queue[queueIndex];
+            GameplayRuntimeActorState actor = {};
+
+            if (entry.kind != TurnBasedCombatRuntime::QueueEntry::Kind::Actor
+                || !std::as_const(*context.runtimeDriver).worldRuntime()->actorRuntimeState(entry.id, actor)
+                || actor.petKind == SummonedPetKind::None || actor.petOwnerPlayer != LocalPlayer)
+            {
+                continue;
+            }
+
+            const auto owner = std::find_if(queue.begin(), queue.end(),
+                [&actor](const TurnBasedCombatRuntime::QueueEntry &other)
+                {
+                    return other.kind == TurnBasedCombatRuntime::QueueEntry::Kind::Character
+                        && int32_t(other.id) == actor.summonerMemberIndex;
+                });
+
+            if (owner == queue.end() || size_t(owner - queue.begin()) < queueIndex)
+            {
+                ++queuedPets;
+            }
+        }
+
+        check("pets_queued", node["pets_queued"].as<std::string>(), std::to_string(queuedPets));
+    }
+
     // A monster's spell effect (slow, stun, paralyze, fear, or control: charm, berserk and enslavement): its remaining
     // real-time-equivalent seconds.
     if (node["actor_effect"])
@@ -7691,6 +7796,8 @@ bool assertTurnBased(
                 : effect == "power_drawn"         ? std::optional<float>(inspectState.arcane.powerDrawn ? 1.0f : 0.0f)
                 : effect == "arcane_root"         ? std::optional<float>(inspectState.arcane.rootRemainingSeconds)
                 : effect == "time_stop"           ? std::optional<float>(inspectState.arcane.timeStopRemainingSeconds)
+                // A Summoner's Bulwark: the seconds the monster must attack the Beast.
+                : effect == "taunt"               ? std::optional<float>(inspectState.arcane.tauntRemainingSeconds)
                                                   : std::nullopt;
         }
 
@@ -7698,7 +7805,7 @@ bool assertTurnBased(
         {
             failures.push_back(stepLocation(step) + ": turn_based actor_effect needs an actor and slow, stun, "
                 "paralyze, fear, control, silence, move_slow, demoralize, exposed, arcane_silence, arcane_mark, "
-                "arcane_mark_percent, spell_reaver, arcane_cage, power_drawn, arcane_root or time_stop");
+                "arcane_mark_percent, spell_reaver, arcane_cage, power_drawn, arcane_root, time_stop or taunt");
             return false;
         }
 
@@ -7781,6 +7888,685 @@ bool assertMemberPoints(
 
     check("spell_points", pMember->spellPoints);
     check("health", pMember->health);
+    return success;
+}
+
+// assert summoned_pets: {player, member_index, kind, count, mode, attacking, recall_cooling, monster_id, bodies,
+// near_party, far_from_party, fighting, hp_full, hurt, report}: a party's Summoner pets (Party::summonedPets; the
+// player's party, the local one by default), of the member and the kind (beast, fiend) when given. count: how many
+// records; mode (defend, stay, follow, aggressive), attacking (an Attack command runs) and recall_cooling (pet_recall
+// waits) hold for the party; monster_id, hp_full and hurt for each pet; bodies: how many living pet bodies the map has;
+// near_party / far_from_party: every body within / beyond that distance of the party; fighting: every body has a
+// target (true) or none has (false) (summoner/*.yml). The Summoning spells (summoner/spells_*.yml): kind also swarm or
+// champion; role (beast, fiend) each pet fights as; warded (a Ward Ally shield), ward_min (its HP at least),
+// empowered (Empower Ally runs) and timed (a Swarm's or a champion's time runs) for each pet; spirit_linked and
+// greater_summoning_spent for the member (member_index, else 0). The Command path (summoner/command_*.yml): max_hp_min
+// / max_hp_max for each pet; view_clear: no body ahead of the party stands within that many degrees of its facing.
+// Flying and water (summoner/flying_*.yml): below_party (every body's feet at least that far below the party's),
+// level_with_party (within that height of the party's feet), on_floor (within that height of the floor under it).
+// minimap_dots: how many orange pet dots the minimap shows.
+// What of a co-op guest's pet records differs from its host's (summoned_pets matches_host): the order, the Attack
+// command, Recall's cooldown, each pet with its HP and ward (within a fiftieth of its HP) and its timers, each member's
+// Spirit Link, Greater Summoning and summons' cooldowns (timers within `tolerance` seconds); empty when nothing does.
+std::string petRecordDifference(const Party &guest, const Party &host, float tolerance)
+{
+    const auto near = [tolerance](float mine, float theirs) { return std::abs(mine - theirs) <= tolerance; };
+    const auto number = [](float value) { return std::to_string(int(std::lround(value * 10.0f))) + "/10"; };
+
+    if (guest.petMode() != host.petMode())
+    {
+        return std::string("mode ") + petModeName(host.petMode());
+    }
+
+    if ((guest.petAttackActorId() != 0) != (host.petAttackActorId() != 0))
+    {
+        return "attacking " + std::to_string(host.petAttackActorId());
+    }
+
+    if (!near(guest.petRecallCooldownSeconds(), host.petRecallCooldownSeconds()))
+    {
+        return "recall cooldown " + number(host.petRecallCooldownSeconds()) + " here "
+            + number(guest.petRecallCooldownSeconds());
+    }
+
+    const std::vector<SummonedPet> &mine = guest.summonedPets();
+    const std::vector<SummonedPet> &theirs = host.summonedPets();
+
+    if (mine.size() != theirs.size())
+    {
+        return "count " + std::to_string(theirs.size()) + " here " + std::to_string(mine.size());
+    }
+
+    for (size_t index = 0; index < mine.size(); ++index)
+    {
+        const SummonedPet &a = mine[index];
+        const SummonedPet &b = theirs[index];
+        const int slack = std::max(1, int(b.maxHp) / 50);
+        const std::string name = "pet " + std::to_string(index) + " ";
+
+        if (a.kind != b.kind || a.monsterId != b.monsterId || a.ownerMemberIndex != b.ownerMemberIndex
+            || a.maxHp != b.maxHp)
+        {
+            return name + "is another (monster " + std::to_string(b.monsterId) + " max hp " + std::to_string(b.maxHp)
+                + ")";
+        }
+
+        if (std::abs(int(a.currentHp) - int(b.currentHp)) > slack || std::abs(int(a.wardHp) - int(b.wardHp)) > slack)
+        {
+            return name + "hp " + std::to_string(b.currentHp) + " ward " + std::to_string(b.wardHp) + " here "
+                + std::to_string(a.currentHp) + " ward " + std::to_string(a.wardHp);
+        }
+
+        if (!near(a.remainingSeconds, b.remainingSeconds) || !near(a.wardSeconds, b.wardSeconds)
+            || !near(a.empowerSeconds, b.empowerSeconds))
+        {
+            return name + "timers " + number(b.remainingSeconds) + " " + number(b.wardSeconds) + " "
+                + number(b.empowerSeconds) + " here " + number(a.remainingSeconds) + " " + number(a.wardSeconds) + " "
+                + number(a.empowerSeconds);
+        }
+    }
+
+    for (size_t memberIndex = 0; memberIndex < guest.members().size(); ++memberIndex)
+    {
+        const Character *pMine = guest.member(memberIndex);
+        const Character *pTheirs = host.member(memberIndex);
+
+        if (pMine == nullptr || pTheirs == nullptr)
+        {
+            return "members";
+        }
+
+        if (!near(pMine->spiritLinkSeconds, pTheirs->spiritLinkSeconds)
+            || pMine->greaterSummoningSpent != pTheirs->greaterSummoningSpent)
+        {
+            return "member " + std::to_string(memberIndex) + " spirit link " + number(pTheirs->spiritLinkSeconds)
+                + " here " + number(pMine->spiritLinkSeconds) + " or greater summoning";
+        }
+
+        for (const SummonedPetKind kind : {SummonedPetKind::Beast, SummonedPetKind::Fiend})
+        {
+            const uint32_t spellId = summonSpellForPetKind(kind);
+
+            if (!near(spellCooldownRemaining(*pMine, spellId), spellCooldownRemaining(*pTheirs, spellId)))
+            {
+                return "member " + std::to_string(memberIndex) + " summon " + std::to_string(spellId) + " cooldown "
+                    + number(spellCooldownRemaining(*pTheirs, spellId)) + " here "
+                    + number(spellCooldownRemaining(*pMine, spellId));
+            }
+        }
+    }
+
+    return {};
+}
+
+bool assertSummonedPets(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["summoned_pets"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsMap() || !ensureRuntimeDriver(context, failures))
+    {
+        failures.push_back(stepLocation(step) + ": summoned_pets must be a map");
+        return false;
+    }
+
+    const PlayerId player = PlayerId(node["player"].as<uint32_t>(LocalPlayer));
+    const Party *pParty = context.runtimeDriver->partyOfPlayer(player);
+    const IGameplayWorldRuntime *pWorld = std::as_const(*context.runtimeDriver).worldRuntime();
+
+    if (pParty == nullptr || pWorld == nullptr)
+    {
+        failures.push_back(stepLocation(step) + ": summoned_pets needs the player's party on a map");
+        return false;
+    }
+
+    const std::optional<uint32_t> memberIndex =
+        node["member_index"] ? std::optional<uint32_t>(node["member_index"].as<uint32_t>()) : std::nullopt;
+    const auto kindByName = [](const std::string &name)
+    {
+        return name == "fiend" ? SummonedPetKind::Fiend
+            : name == "swarm"  ? SummonedPetKind::Swarm
+            : name == "champion" ? SummonedPetKind::Champion
+                                 : SummonedPetKind::Beast;
+    };
+    const std::optional<SummonedPetKind> kind = node["kind"]
+        ? std::optional<SummonedPetKind>(kindByName(node["kind"].as<std::string>())) : std::nullopt;
+    std::vector<const SummonedPet *> pets;
+
+    for (const SummonedPet &pet : pParty->summonedPets())
+    {
+        if ((!memberIndex || pet.ownerMemberIndex == *memberIndex) && (!kind || pet.kind == *kind))
+        {
+            pets.push_back(&pet);
+        }
+    }
+
+    std::vector<GameplayPetBodyState> allBodies;
+    pWorld->collectPetBodies(allBodies);
+    std::vector<GameplayPetBodyState> bodies;
+    // A co-op guest's own pets' bodies carry its player's number in the host's world.
+    CoopSession &coopSession = context.runtimeDriver->coopSession();
+    const PlayerId bodyPlayer = !node["player"] && coopSession.joined() ? coopSession.ownPlayer() : player;
+
+    for (const GameplayPetBodyState &body : allBodies)
+    {
+        if (!body.dead && body.ownerPlayer == bodyPlayer
+            && (!memberIndex || body.ownerMemberIndex == int32_t(*memberIndex)) && (!kind || body.kind == *kind))
+        {
+            bodies.push_back(body);
+        }
+    }
+
+    std::string report = std::string(" mode ") + petModeName(pParty->petMode())
+        + (pParty->petAttackActorId() != 0 ? " attacking " + std::to_string(pParty->petAttackActorId()) : "");
+
+    for (const SummonedPet *pPet : pets)
+    {
+        report += " [member " + std::to_string(pPet->ownerMemberIndex) + " monster "
+            + std::to_string(pPet->monsterId) + " hp " + std::to_string(pPet->currentHp) + "/"
+            + std::to_string(pPet->maxHp) + " damage " + std::to_string(pPet->damage) + " ac "
+            + std::to_string(pPet->armorClass) + " ward " + std::to_string(pPet->wardHp) + " empower "
+            + std::to_string(int(pPet->empowerSeconds)) + " s time " + std::to_string(int(pPet->remainingSeconds))
+            + " s]";
+    }
+
+    for (const GameplayPetBodyState &body : bodies)
+    {
+        const float off = std::remainder(std::atan2(body.y - pWorld->partyY(), body.x - pWorld->partyX())
+            - context.runtimeDriver->currentPose().yawRadians, 2.0f * 3.14159265f);
+        report += " body " + std::to_string(body.actorId) + " at "
+            + std::to_string(int(std::hypot(body.x - pWorld->partyX(), body.y - pWorld->partyY()))) + " ("
+            + std::to_string(int(std::lround(off * 180.0f / 3.14159265f))) + " deg) hp "
+            + std::to_string(body.currentHp) + " target " + std::to_string(body.targetActorId) + " z "
+            + std::to_string(int(std::lround(body.z - pWorld->partyFootZ()))) + " from the party's feet";
+    }
+
+    if (node["report"].as<bool>(false))
+    {
+        scenarioLog(context, ScenarioLogColor::Cyan, "PETS step=" + std::to_string(step.stepIndex) + report);
+    }
+
+    bool success = true;
+    const auto fail = [&](const std::string &text)
+    {
+        failures.push_back(stepLocation(step) + ": summoned_pets " + text + ";" + report);
+        success = false;
+    };
+
+    if (node["count"] && pets.size() != node["count"].as<size_t>())
+    {
+        fail("count " + std::to_string(pets.size()) + ", expected " + node["count"].as<std::string>());
+    }
+
+    if (node["bodies"] && bodies.size() != node["bodies"].as<size_t>())
+    {
+        fail("bodies " + std::to_string(bodies.size()) + ", expected " + node["bodies"].as<std::string>());
+    }
+
+    if (node["mode"] && petModeName(pParty->petMode()) != node["mode"].as<std::string>())
+    {
+        fail("mode " + std::string(petModeName(pParty->petMode())));
+    }
+
+    if (node["attacking"] && (pParty->petAttackActorId() != 0) != node["attacking"].as<bool>())
+    {
+        fail("attacking differs");
+    }
+
+    if (node["recall_cooling"] && (pParty->petRecallCooldownSeconds() > 0.0f) != node["recall_cooling"].as<bool>())
+    {
+        fail("recall_cooling differs");
+    }
+
+    for (const SummonedPet *pPet : pets)
+    {
+        if (node["monster_id"] && pPet->monsterId != node["monster_id"].as<int>())
+        {
+            fail("monster " + std::to_string(pPet->monsterId));
+        }
+
+        if (node["hp_full"] && (pPet->currentHp >= pPet->maxHp) != node["hp_full"].as<bool>())
+        {
+            fail("hp_full differs");
+        }
+
+        if (node["hurt"] && (pPet->currentHp < pPet->maxHp) != node["hurt"].as<bool>())
+        {
+            fail("hurt differs");
+        }
+
+        if (node["role"] && petRole(*pPet) != kindByName(node["role"].as<std::string>()))
+        {
+            fail("role differs");
+        }
+
+        if (node["warded"] && (pPet->wardHp > 0) != node["warded"].as<bool>())
+        {
+            fail("warded differs (" + std::to_string(pPet->wardHp) + ")");
+        }
+
+        if (node["ward_min"] && pPet->wardHp < node["ward_min"].as<int>())
+        {
+            fail("ward " + std::to_string(pPet->wardHp));
+        }
+
+        if (node["empowered"] && (pPet->empowerSeconds > 0.0f) != node["empowered"].as<bool>())
+        {
+            fail("empowered differs");
+        }
+
+        if (node["timed"] && (pPet->remainingSeconds > 0.0f) != node["timed"].as<bool>())
+        {
+            fail("timed differs");
+        }
+
+        if (node["max_hp_min"] && pPet->maxHp < node["max_hp_min"].as<int>())
+        {
+            fail("max hp " + std::to_string(pPet->maxHp));
+        }
+
+        if (node["max_hp_max"] && pPet->maxHp > node["max_hp_max"].as<int>())
+        {
+            fail("max hp " + std::to_string(pPet->maxHp));
+        }
+    }
+
+    if (node["spirit_linked"] || node["greater_summoning_spent"])
+    {
+        const Character *pMember = pParty->member(memberIndex.value_or(0));
+
+        if (pMember == nullptr)
+        {
+            fail("no member");
+        }
+        else if (node["spirit_linked"] && (pMember->spiritLinkSeconds > 0.0f) != node["spirit_linked"].as<bool>())
+        {
+            fail("spirit_linked differs (" + std::to_string(pMember->spiritLinkSeconds) + " s)");
+        }
+        else if (node["greater_summoning_spent"]
+            && pMember->greaterSummoningSpent != node["greater_summoning_spent"].as<bool>())
+        {
+            fail("greater_summoning_spent differs");
+        }
+    }
+
+    // Co-op (coop/net_summoner_*.yml), for the member (member_index, else 0): summon_cooling (its summon of the kind,
+    // a Beast without one, waits for its cooldown), reserved_min (the spell points its pets hold, MAW), frenzied (its
+    // Feeding Frenzy runs in this game's records).
+    if (node["summon_cooling"] || node["reserved_min"] || node["frenzied"])
+    {
+        const size_t member = memberIndex.value_or(0);
+        const Character *pMember = pParty->member(member);
+        const float cooldown = pMember != nullptr
+            ? spellCooldownRemaining(*pMember, summonSpellForPetKind(kind.value_or(SummonedPetKind::Beast))) : 0.0f;
+        const int reserved = pParty->rules().spells.reservedSpellPoints(*pParty, member);
+
+        if (pMember == nullptr)
+        {
+            fail("no member");
+        }
+        else if (node["summon_cooling"] && (cooldown > 0.0f) != node["summon_cooling"].as<bool>())
+        {
+            fail("summon_cooling differs (" + std::to_string(cooldown) + " s)");
+        }
+        else if (node["reserved_min"] && reserved < node["reserved_min"].as<int>())
+        {
+            fail("reserved " + std::to_string(reserved));
+        }
+        else if (node["frenzied"] && (pMember->talentState.frenzySeconds > 0.0f) != node["frenzied"].as<bool>())
+        {
+            fail("frenzied differs (" + std::to_string(pMember->talentState.frenzySeconds) + " s)");
+        }
+    }
+
+    // all_bodies: how many living pet bodies of any player the map has (none left of a guest that went).
+    if (node["all_bodies"])
+    {
+        const size_t living = size_t(std::count_if(allBodies.begin(), allBodies.end(),
+            [](const GameplayPetBodyState &body) { return !body.dead; }));
+
+        if (living != node["all_bodies"].as<size_t>())
+        {
+            fail("all_bodies " + std::to_string(living));
+        }
+    }
+
+    // minimap_dots: how many orange pet dots (any player's pets) this game's minimap shows, Wizard Eye or not.
+    if (node["minimap_dots"])
+    {
+        std::vector<GameplayMinimapMarkerState> markers;
+        pWorld->collectGameplayMinimapMarkers(markers);
+        const size_t dots = size_t(std::count_if(markers.begin(), markers.end(),
+            [](const GameplayMinimapMarkerState &marker)
+            {
+                return marker.type == GameplayMinimapMarkerType::PetActor;
+            }));
+
+        if (dots != node["minimap_dots"].as<size_t>())
+        {
+            fail("minimap_dots " + std::to_string(dots) + " of " + std::to_string(markers.size()) + " markers");
+        }
+    }
+
+    // bodies_linked: each record knows its living body on this map (a guest's game finds them in its host's world).
+    if (node["bodies_linked"].as<bool>(false))
+    {
+        for (const SummonedPet *pPet : pets)
+        {
+            const bool linked = std::any_of(allBodies.begin(), allBodies.end(), [pPet](const GameplayPetBodyState &body)
+                { return pPet->bodyActorId != 0 && body.actorId == pPet->bodyActorId && !body.dead; });
+
+            if (!linked)
+            {
+                fail("a record knows no body (" + std::to_string(pPet->bodyActorId) + ")");
+            }
+        }
+    }
+
+    // numbers_as_own: each pet's numbers are those this game works out from its summoner (a co-op guest's Command
+    // talents in its host's records).
+    if (node["numbers_as_own"].as<bool>(false))
+    {
+        for (const SummonedPet *pPet : pets)
+        {
+            SummonedPet own = *pPet;
+            const bool pair = memberPetCount(*pParty, pPet->ownerMemberIndex) > 1;
+
+            if (pWorld->monsterTable() == nullptr
+                || !computeSummonedPetNumbers(*pParty, pPet->ownerMemberIndex, *pWorld->monsterTable(), pair, own))
+            {
+                fail("no numbers for a pet");
+            }
+            else if (own.maxHp != pPet->maxHp || own.damage != pPet->damage || own.armorClass != pPet->armorClass)
+            {
+                fail("numbers here: max hp " + std::to_string(own.maxHp) + " damage " + std::to_string(own.damage)
+                    + " ac " + std::to_string(own.armorClass));
+            }
+        }
+    }
+
+    // matches_host: a co-op guest's records as its host has them (tolerance_seconds for the timers, 1 by default).
+    if (node["matches_host"].as<bool>(false))
+    {
+        const Party *pHostParty = context.otherGame && coopSession.joined()
+            ? context.otherGame->runtimeDriver->partyOfPlayer(coopSession.ownPlayer()) : nullptr;
+        const std::string difference = pHostParty != nullptr
+            ? petRecordDifference(*pParty, *pHostParty, node["tolerance_seconds"].as<float>(1.0f))
+            : std::string("no host's party");
+
+        if (!difference.empty())
+        {
+            fail("matches_host: " + difference);
+        }
+    }
+
+    for (const GameplayPetBodyState &body : bodies)
+    {
+        const float distance = std::hypot(body.x - pWorld->partyX(), body.y - pWorld->partyY());
+
+        if (node["near_party"] && distance > node["near_party"].as<float>())
+        {
+            fail("a body stands " + std::to_string(int(distance)) + " from the party");
+        }
+
+        if (node["far_from_party"] && distance < node["far_from_party"].as<float>())
+        {
+            fail("a body stands only " + std::to_string(int(distance)) + " from the party");
+        }
+
+        if (node["fighting"] && (body.targetActorId != 0) != node["fighting"].as<bool>())
+        {
+            fail(std::string("a body ") + (body.targetActorId != 0 ? "fights" : "fights no one"));
+        }
+
+        if (node["view_clear"])
+        {
+            const float yaw = context.runtimeDriver->currentPose().yawRadians;
+            const float off = std::abs(std::remainder(
+                std::atan2(body.y - pWorld->partyY(), body.x - pWorld->partyX()) - yaw, 2.0f * 3.14159265f));
+
+            if (off * 180.0f / 3.14159265f < node["view_clear"].as<float>())
+            {
+                fail("a body stands " + std::to_string(int(off * 180.0f / 3.14159265f)) + " degrees off the view");
+            }
+        }
+
+        // Flying and water (summoner/flying_*.yml): the body's feet against the party's and the floor under it.
+        const float belowParty = pWorld->partyFootZ() - body.z;
+
+        if (node["below_party"] && belowParty < node["below_party"].as<float>())
+        {
+            fail("a body's feet are only " + std::to_string(int(belowParty)) + " below the party's");
+        }
+
+        if (node["level_with_party"] && std::abs(belowParty) > node["level_with_party"].as<float>())
+        {
+            fail("a body's feet are " + std::to_string(int(-belowParty)) + " from the party's");
+        }
+
+        if (node["on_floor"])
+        {
+            const std::optional<float> floor = pWorld->eventFloorHeight(body.x, body.y, body.z);
+
+            if (!floor || std::abs(body.z - *floor) > node["on_floor"].as<float>())
+            {
+                fail("a body stands " + (floor ? std::to_string(int(body.z - *floor)) : std::string("?"))
+                    + " above the floor");
+            }
+        }
+    }
+
+    scenarioLogAssert(context, step, "summoned_pets", "as given", std::to_string(pets.size()) + " pets", success);
+    return success;
+}
+
+// assert pet_looks: {appear_min, appear_max, fade_min, fade_max, death_min, ward_min, areas: {spell: min}, areas_max:
+// {spell: max}, buffs: {spell: min}, report}: how many of the Summoners' looks this game's world played
+// (SummonerPetLooks::Counts): summoning circles, fades (no death's), deaths, wards begun on a body, Summoning spells'
+// bursts at a point (and the class abilities': Thunderclap's cone) and their looks on an actor, by spell
+// (coop/net_summoner_looks.yml: a co-op host's looks play in its guests' games too; coop/net_summoner_slow_line.yml: a
+// guest's cast lands once; coop/net_class_ability_looks.yml: a guest's Thunderclap shows once in each game).
+bool assertPetLooks(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["pet_looks"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    const IGameplayWorldRuntime *pWorld =
+        node.IsMap() && ensureRuntimeDriver(context, failures) ? std::as_const(*context.runtimeDriver).worldRuntime()
+                                                               : nullptr;
+    const SummonerPetLooks::Counts *pCounts = pWorld != nullptr ? pWorld->petLookCounts() : nullptr;
+
+    if (pCounts == nullptr)
+    {
+        failures.push_back(stepLocation(step) + ": pet_looks needs a map");
+        return false;
+    }
+
+    std::string report = " appear " + std::to_string(pCounts->appear) + " fade " + std::to_string(pCounts->fade)
+        + " death " + std::to_string(pCounts->death) + " ward " + std::to_string(pCounts->wardHolds) + " areas";
+
+    for (const auto &[spellId, count] : pCounts->areas)
+    {
+        report += " " + std::to_string(spellId) + "x" + std::to_string(count);
+    }
+
+    report += " buffs";
+
+    for (const auto &[spellId, count] : pCounts->buffs)
+    {
+        report += " " + std::to_string(spellId) + "x" + std::to_string(count);
+    }
+
+    if (node["report"].as<bool>(false))
+    {
+        scenarioLog(context, ScenarioLogColor::Cyan, "LOOKS step=" + std::to_string(step.stepIndex) + report);
+    }
+
+    bool success = true;
+    const auto atLeast = [&](const char *key, uint32_t count)
+    {
+        if (node[key] && count < node[key].as<uint32_t>())
+        {
+            failures.push_back(stepLocation(step) + ": pet_looks " + key + " " + std::to_string(count) + ";" + report);
+            success = false;
+        }
+    };
+    atLeast("appear_min", pCounts->appear);
+    atLeast("fade_min", pCounts->fade);
+    atLeast("death_min", pCounts->death);
+    atLeast("ward_min", pCounts->wardHolds);
+
+    for (const auto &[key, count] : {std::pair<const char *, uint32_t>{"appear_max", pCounts->appear},
+             std::pair<const char *, uint32_t>{"fade_max", pCounts->fade}})
+    {
+        if (node[key] && count > node[key].as<uint32_t>())
+        {
+            failures.push_back(stepLocation(step) + ": pet_looks " + key + " " + std::to_string(count) + ";" + report);
+            success = false;
+        }
+    }
+
+    for (const char *key : {"areas", "buffs"})
+    {
+        const std::map<uint32_t, uint32_t> &counts = std::string_view(key) == "areas" ? pCounts->areas : pCounts->buffs;
+
+        for (const auto &entry : node[key])
+        {
+            const uint32_t spellId = entry.first.as<uint32_t>();
+            const auto found = counts.find(spellId);
+            const uint32_t count = found != counts.end() ? found->second : 0;
+
+            if (count < entry.second.as<uint32_t>())
+            {
+                failures.push_back(stepLocation(step) + ": pet_looks " + key + " " + std::to_string(spellId) + " "
+                    + std::to_string(count) + ";" + report);
+                success = false;
+            }
+        }
+    }
+
+    // areas_max: at most this many of a spell's bursts (a guest's own try of a cast shows none: only its host's).
+    for (const auto &entry : node["areas_max"])
+    {
+        const uint32_t spellId = entry.first.as<uint32_t>();
+        const auto found = pCounts->areas.find(spellId);
+        const uint32_t count = found != pCounts->areas.end() ? found->second : 0;
+
+        if (count > entry.second.as<uint32_t>())
+        {
+            failures.push_back(stepLocation(step) + ": pet_looks areas_max " + std::to_string(spellId) + " "
+                + std::to_string(count) + ";" + report);
+            success = false;
+        }
+    }
+
+    scenarioLogAssert(context, step, "pet_looks", "as given", report, success);
+    return success;
+}
+
+// assert member_state: {member_index, class, skill, skill_mastery, skill_level_min, skill_level_max, knows_spells,
+// unknown_spells}: a member's class (canonical name), a skill at a mastery (1-4) or better, the skill's level as its
+// spells read it (trained plus item and follower bonuses, Character::skillBonus) within the bounds, and the spells the
+// spellbook shows it as knowing or not (Character::knowsSpell: a Summoner knows its school's spells by mastery,
+// summoner/standard_party.yml).
+bool assertMemberState(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["member_state"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    const Party *pParty = node.IsMap() && ensureRuntimeDriver(context, failures)
+        ? context.runtimeDriver->party()
+        : nullptr;
+    const Character *pMember = pParty != nullptr ? pParty->member(node["member_index"].as<size_t>(0)) : nullptr;
+
+    if (pMember == nullptr)
+    {
+        failures.push_back(stepLocation(step) + ": member_state assertion requires an existing member");
+        return false;
+    }
+
+    bool success = true;
+    const auto fail = [&](const std::string &text)
+    {
+        failures.push_back(stepLocation(step) + ": member " + pMember->name + " " + text);
+        success = false;
+    };
+
+    if (const YAML::Node classNode = node["class"])
+    {
+        const std::string expected = canonicalClassName(classNode.as<std::string>());
+        const std::string actual = canonicalClassName(pMember->className);
+        scenarioLogAssert(context, step, "member_state.class", expected, actual, expected == actual);
+
+        if (expected != actual)
+        {
+            fail("is a " + actual + ", not a " + expected);
+        }
+    }
+
+    if (const YAML::Node skillNode = node["skill"])
+    {
+        const CharacterSkill *pSkill = pMember->findSkill(skillNode.as<std::string>());
+        const uint32_t mastery = node["skill_mastery"].as<uint32_t>(1);
+
+        if (pSkill == nullptr || pSkill->level == 0 || uint32_t(pSkill->mastery) < mastery)
+        {
+            fail("lacks " + skillNode.as<std::string>() + " at mastery " + std::to_string(mastery));
+        }
+
+        if (node["skill_level_min"] || node["skill_level_max"])
+        {
+            const int level =
+                (pSkill != nullptr ? int(pSkill->level) : 0) + pMember->skillBonus(skillNode.as<std::string>());
+            const int minimum = node["skill_level_min"].as<int>(std::numeric_limits<int>::min());
+            const int maximum = node["skill_level_max"].as<int>(std::numeric_limits<int>::max());
+            const bool matched = level >= minimum && level <= maximum;
+            scenarioLogAssert(context, step, "member_state.skill_level", "[" + std::to_string(minimum) + ", "
+                + std::to_string(maximum) + "]", std::to_string(level), matched);
+
+            if (!matched)
+            {
+                fail("has " + skillNode.as<std::string>() + " at level " + std::to_string(level) + " with bonuses");
+            }
+        }
+    }
+
+    for (const char *pKey : {"knows_spells", "unknown_spells"})
+    {
+        const bool known = std::string_view(pKey) == "knows_spells";
+
+        for (const YAML::Node &spellNode : node[pKey])
+        {
+            const uint32_t spellId = spellNode.as<uint32_t>();
+
+            if (pMember->knowsSpell(spellId) != known)
+            {
+                fail(std::string(known ? "does not know" : "knows") + " spell " + std::to_string(spellId));
+            }
+        }
+    }
+
     return success;
 }
 
@@ -8252,6 +9038,41 @@ bool runSetPose(
 }
 
 // Holds a gamepad state: buttons by their settings names, sticks as [x, y] with y down positive, triggers 0..1.
+// A click on a pet order's button in the HUD (the basebar's compartment, or a solo run's row): the button must give its
+// order (GameplayPetHud), which then runs as its key does.
+bool runPetHudClick(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const std::string name = step.payload.IsScalar() ? step.payload.as<std::string>()
+        : step.payload.IsMap() ? step.payload["order"].as<std::string>("") : std::string();
+    constexpr std::array<const char *, 5> Orders = {"attack", "defend", "stay", "follow", "recall"};
+    const auto found = std::find(Orders.begin(), Orders.end(), name);
+
+    if (found == Orders.end())
+    {
+        failures.push_back(stepLocation(step) + ": pet_hud_click order must be attack, defend, stay, follow or recall");
+        return false;
+    }
+
+    if (!ensureRuntimeDriver(context, failures))
+    {
+        return false;
+    }
+
+    std::string failure;
+
+    if (!context.runtimeDriver->clickPetOrder(size_t(found - Orders.begin()), failure))
+    {
+        failures.push_back(stepLocation(step) + ": " + failure);
+        return false;
+    }
+
+    syncContextFromRuntime(context);
+    return true;
+}
+
 bool runGamepad(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -9064,6 +9885,7 @@ bool runMovementSegment(
     command.jump = heldKey("jump");
     command.flyUp = heldKey("fly_up");
     command.flyDown = heldKey("fly_down");
+    command.startFlying = heldKey("flying");
 
     const YAML::Node rawStart = step.payload["raw_start"];
     const YAML::Node modifierSource = rawStart && rawStart.IsMap() ? rawStart : step.payload;
@@ -9547,6 +10369,15 @@ bool runAssertMechanism(
     return assertMechanismPayload(context, step, step.payload, failures);
 }
 
+bool runAssert(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures);
+bool runWaitUntilAssert(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures);
+
 bool runWaitUntil(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -9555,6 +10386,11 @@ bool runWaitUntil(
     if (!payloadIsMap(step, failures))
     {
         return false;
+    }
+
+    if (step.payload["until"])
+    {
+        return runWaitUntilAssert(context, step, failures);
     }
 
     float timeoutSeconds = 0.0f;
@@ -9595,6 +10431,53 @@ bool runWaitUntil(
     }
 
     return true;
+}
+
+// wait_until: {until: {<assert>}, timeout_runtime_seconds}: the game runs in steps of PollSeconds until the assert
+// holds, at most the timeout; then the assert is checked once more, reported as any assert step.
+bool runWaitUntilAssert(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    constexpr float PollSeconds = 0.25f;
+    const float timeoutSeconds = step.payload["timeout_runtime_seconds"].as<float>(30.0f);
+    ScenarioStep check = step;
+    // reset, not assignment: an assignment would write through to the step's own payload.
+    check.payload.reset(step.payload["until"]);
+
+    if (!check.payload.IsMap() || !ensureRuntimeDriver(context, failures))
+    {
+        failures.push_back(stepLocation(step) + ": wait_until until must be an assert map");
+        return false;
+    }
+
+    const bool traceEnabled = context.traceEnabled;
+
+    for (float waited = 0.0f; waited < timeoutSeconds; waited += PollSeconds)
+    {
+        std::vector<std::string> pollFailures;
+        context.traceEnabled = false;
+        const bool holds = runAssert(context, check, pollFailures);
+        context.traceEnabled = traceEnabled;
+
+        if (holds)
+        {
+            break;
+        }
+
+        std::string failure;
+
+        if (!context.runtimeDriver->advanceRuntime(PollSeconds, failure))
+        {
+            failures.push_back(stepLocation(step) + ": " + failure);
+            return false;
+        }
+
+        syncContextFromRuntime(context);
+    }
+
+    return runAssert(context, check, failures);
 }
 
 bool runAdvanceGameTime(
@@ -11235,12 +12118,15 @@ bool assertVariableObservations(
     return success;
 }
 
-// ai_trace: {actor_index | arena_monster, decision | event, target, min_count, max_count, max_in_window, within_seconds,
-// after, before, report}: how many trace lines match (an AI arena's decision trace): a decision (actorAiDecisionName) or
-// a world event (spawn, motion, target, damaged, healed, died, revived, anim), of the actor (any without one), against
-// the target ("party", "actor:N"), whose detail contains `detail`, in the last within_seconds of the trace clock or
-// between after and before (trace seconds). Without bounds at least one must match. max_in_window: {count, seconds}:
-// no span of that many trace seconds holds more than count of them (an animation's crossfades flickering).
+// ai_trace: {actor_index | arena_monster, decision | event, target, latest, min_count, max_count, max_in_window,
+// within_seconds, after, before, report}: how many trace lines match (an AI arena's decision trace): a decision
+// (actorAiDecisionName) or a world event (spawn, motion, target, damaged, healed, died, revived, anim), of the actor
+// (any without one), against the target ("party", "actor:N", a kind such as "actor", or "pet", "beast", "fiend": an
+// actor that is a Summoner's pet of that kind now), whose detail contains `detail`, in the last within_seconds of the
+// trace clock or between after and before (trace seconds). latest: only the actor's last line of that decision or event
+// counts (`event: target, latest: true, target: party`: what it targets now). Without bounds at least one must match.
+// max_in_window: {count, seconds}: no span of that many trace seconds holds more than count of them (an animation's
+// crossfades flickering).
 bool assertAiTrace(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -11309,11 +12195,48 @@ bool assertAiTrace(
     const ActorAiTrace &trace = context.runtimeDriver->aiTrace();
     const std::string target = node["target"].as<std::string>("");
     const std::string detail = node["detail"].as<std::string>("");
+    const bool latest = node["latest"].as<bool>(false);
     const float after = node["within_seconds"]
         ? trace.timeSeconds() - node["within_seconds"].as<float>()
         : node["after"].as<float>(-1.0f);
     const float before = node["before"].as<float>(std::numeric_limits<float>::max());
     std::vector<const ActorAiTraceEntry *> matches;
+
+    if (latest && !actorIndex)
+    {
+        failures.push_back(stepLocation(step) + ": ai_trace latest needs actor_index or arena_monster");
+        return false;
+    }
+
+    // A pet target: the trace names the actor ("actor:N"); whether it is a pet is the actor's state now.
+    const auto targetMatches = [&context, &target](const std::string &entryTarget)
+    {
+        if (target.empty() || entryTarget == target || entryTarget.starts_with(target + ":"))
+        {
+            return true;
+        }
+
+        if ((target != "pet" && target != "beast" && target != "fiend") || !entryTarget.starts_with("actor:"))
+        {
+            return false;
+        }
+
+        GameplayActorInspectState inspectState = {};
+        GameplayRuntimeActorState runtimeState = {};
+        bool hasRuntimeState = false;
+        std::string failure;
+        const size_t index = size_t(std::strtoul(entryTarget.c_str() + 6, nullptr, 10));
+
+        if (!context.runtimeDriver->actorInspectState(index, inspectState, runtimeState, hasRuntimeState, failure)
+            || !hasRuntimeState)
+        {
+            return false;
+        }
+
+        return target == "pet" ? runtimeState.petKind != SummonedPetKind::None
+            : runtimeState.petKind == (target == "beast" ? SummonedPetKind::Beast : SummonedPetKind::Fiend);
+    };
+    const ActorAiTraceEntry *pLatest = nullptr;
 
     for (const ActorAiTraceEntry &entry : trace.entries())
     {
@@ -11322,12 +12245,23 @@ bool assertAiTrace(
             : std::find(decisions.begin(), decisions.end(), entry.name) != decisions.end();
 
         if ((!actorIndex || entry.actorIndex == *actorIndex) && entry.decision == !decisions.empty() && nameMatches
-            && (target.empty() || entry.target == target || entry.target.starts_with(target + ":"))
-            && (detail.empty() || entry.detail.find(detail) != std::string::npos)
             && entry.timeSeconds >= after && entry.timeSeconds <= before)
         {
-            matches.push_back(&entry);
+            if (latest)
+            {
+                pLatest = &entry;
+            }
+            else if (targetMatches(entry.target) && (detail.empty() || entry.detail.find(detail) != std::string::npos))
+            {
+                matches.push_back(&entry);
+            }
         }
+    }
+
+    if (pLatest != nullptr && targetMatches(pLatest->target)
+        && (detail.empty() || pLatest->detail.find(detail) != std::string::npos))
+    {
+        matches.push_back(pLatest);
     }
 
     const bool bounded = node["min_count"] || node["max_count"] || node["max_in_window"];
@@ -13170,6 +14104,9 @@ bool runAssert(
     success = assertCombatLog(context, step, failures) && success;
     success = assertTurnBased(context, step, failures) && success;
     success = assertMemberPoints(context, step, failures) && success;
+    success = assertMemberState(context, step, failures) && success;
+    success = assertSummonedPets(context, step, failures) && success;
+    success = assertPetLooks(context, step, failures) && success;
     success = assertRecoveryProgress(context, step, failures) && success;
 
     if (step.payload["mechanism"])
@@ -13768,6 +14705,9 @@ ScenarioRunResult ScenarioRunner::run(
             break;
         case ScenarioStepKind::Gamepad:
             stepSuccess = runGamepad(context, step, result.failures);
+            break;
+        case ScenarioStepKind::PetHudClick:
+            stepSuccess = runPetHudClick(context, step, result.failures);
             break;
         case ScenarioStepKind::PressInteract:
             stepSuccess = runPressInteract(context, step, result.failures);

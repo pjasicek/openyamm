@@ -14,6 +14,14 @@ namespace OpenYAMM::Game
 {
 using SpellbookSchool = GameplayUiController::SpellbookSchool;
 
+// The book edge a school's tab is on: the right edge (the nine schools and the racial pages, as the original book) or
+// the left page's edge strip above the book's buttons (the schools added since: Arcane, Summoning and later ones).
+enum class SpellbookTabColumn
+{
+    Right,
+    Left
+};
+
 struct SpellbookSchoolUiDefinition
 {
     SpellbookSchool school = SpellbookSchool::Fire;
@@ -21,10 +29,14 @@ struct SpellbookSchoolUiDefinition
     const char *pButtonLayoutId = "";
     uint32_t firstSpellId = 0;
     uint32_t spellCount = 0;
+    SpellbookTabColumn column = SpellbookTabColumn::Right;
 };
 
-// In tab order (Arcane after Dark, then the racial pages).
-const std::array<SpellbookSchoolUiDefinition, 13> &spellbookSchoolUiDefinitions();
+inline constexpr size_t SpellbookSchoolCount = 16;
+
+// In tab order: the right column top-down (Fire to Dark, the racial pages), then the left column top-down (Arcane,
+// Summoning, the class ability pages Fury and Runes). MAW's Tab key and the page a member first sees follow it.
+const std::array<SpellbookSchoolUiDefinition, SpellbookSchoolCount> &spellbookSchoolUiDefinitions();
 
 const SpellbookSchoolUiDefinition *findSpellbookSchoolUiDefinition(SpellbookSchool school);
 
@@ -33,15 +45,23 @@ const SpellbookSchoolUiDefinition *findSpellbookSchoolUiDefinitionForSpellId(uin
 const char *spellbookSchoolDisplayName(SpellbookSchool school);
 
 std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal);
+// The layout element of a spell: its school's place for it, or for a solo page's class ability its own element in the
+// place it takes (SpellbookPageFurySpellTerrify in Cleave's).
+std::string spellbookSpellLayoutIdForSpell(uint32_t spellId);
+// The spell a page shows in a place (its first spell plus the place's offset): a solo page's class ability that takes
+// the place where the member knows it (the Barbarian's Terrify for Cleave, Whirlwind for Frenzy, in a MAW solo run),
+// else the place's own spell.
+uint32_t spellbookPlaceSpellId(uint32_t placeSpellId, const std::function<bool(uint32_t)> &knowsSpell);
 
 // The active member's class spellbook look (SpellRules::spellbookSkin), or null for the standard book.
 const SpellbookSkin *activeSpellbookSkin(const Party *pParty);
 // The active member's class page of a school, or null: the school's standard page.
 const SpellbookSkinPage *activeSpellbookSkinPage(const Party *pParty, SpellbookSchool school);
 
-// A school tab of a member with a class spellbook. The tabs stack from the top at the standard tabs' spacing: the
-// class's pages in their order, then any other school the member has (a racial page) in the standard order, with
-// its standard art (pPage null).
+// A school tab of a member with a class spellbook. The class's pages stack from the top of the right column in their
+// order, then any other school the member has in the standard order with its standard art (pPage null): a racial
+// page below them, a left-column school (Arcane, Summoning) in the left column from its top. The class books share
+// the standard book's frame, left strip included.
 struct SpellbookSkinTab
 {
     SpellbookSchool school = SpellbookSchool::Fire;
@@ -53,13 +73,14 @@ std::vector<SpellbookSkinTab> spellbookSkinTabs(
     const SpellbookSkin &skin,
     const std::function<bool(SpellbookSchool)> &memberHasSchool);
 
-// The first schools in tab order (Fire to Dark, then Arcane) keep a fixed place on the standard book, so a school's
-// tab is where it always is; the pages after them (the racial pages and any later school) stack below in that order,
-// only those the member has. With no school at all the member sees the Fire tab.
-inline constexpr size_t SpellbookFixedTabCount = 10;
+// The first schools in tab order (Fire to Dark) keep a fixed place in the standard book's right column, so a school's
+// tab is where it always is; the right column's pages after them (the racial pages) stack below in that order, only
+// those the member has. The left column's schools stack from its top in order, only those the member has. With no
+// school at all the member sees the Fire tab.
+inline constexpr size_t SpellbookFixedTabCount = 9;
 
-// The standard book's school tabs of a member (pPage null, the art is the school's button layout's). Tabs that would
-// run past the book's bottom (only a member with every page, a debug character) close up to fit, each still shown.
+// The standard book's school tabs of a member (pPage null, the art is the school's button layout's), the right column
+// first. Tabs that would run past a column's end close up to fit, each still shown.
 std::vector<SpellbookSkinTab> spellbookStandardTabs(const std::function<bool(SpellbookSchool)> &memberHasSchool);
 
 // The layout element of the whole book; class spellbook rectangles are placed in it.

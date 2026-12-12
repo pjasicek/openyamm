@@ -870,7 +870,7 @@ TEST_CASE("scripted and MAW pushes leave an anchored actor fixed indoors and out
     const auto checkPush = [](IGameplayWorldRuntime &world, size_t actorIndex, bool anchored)
     {
         CAPTURE(anchored);
-        CHECK(world.pushActor(actorIndex, 1.0f, 0.0f, 250.0f) == !anchored);
+        CHECK(world.pushActor(actorIndex, 1.0f, 0.0f, 250.0f, ActorPushStagger::Force) == !anchored);
         GameplayRuntimeActorState actor = {};
         REQUIRE(world.actorRuntimeState(actorIndex, actor));
         if (anchored)
@@ -913,6 +913,110 @@ TEST_CASE("scripted and MAW pushes leave an anchored actor fixed indoors and out
             REQUIRE(world.summonHostileMonsterById(modifiers.monsterId, 1, 0, 0, fixture.ground(0, 0), 0));
             checkPush(world, actorIndex, anchored);
         }
+    }
+}
+
+TEST_CASE("outdoors a push's stagger mode, the monster's melee reach and the wind-up interrupt's cooldown")
+{
+    OutdoorFixture fixture;
+    REQUIRE(fixture.load("mm6", "oute3.odm"));
+    const int16_t monsterId = rangedMonsterId(fixture.monsters, false);
+    REQUIRE(monsterId != 0);
+    fixture.start();
+    OutdoorWorldRuntime &world = *fixture.world;
+    const size_t actorIndex = world.mapActorCount();
+    REQUIRE(world.summonHostileMonsterById(monsterId, 1, 0.0f, 0.0f, fixture.ground(0.0f, 0.0f), 0));
+    // The test winds the monster up by hand: no world call starts an attack on demand.
+    OutdoorWorldRuntime::MapActorState &actor =
+        const_cast<OutdoorWorldRuntime::MapActorState &>(*world.mapActorState(actorIndex));
+
+    // Its reach of the party: its radius and the melee range (307.2) between centres.
+    const std::optional<float> reach = world.actorPartyMeleeReach(actorIndex);
+    REQUIRE(reach.has_value());
+    CHECK_EQ(*reach, doctest::Approx(float(actor.radius) + 307.2f));
+
+    // A Normal push leaves a wind-up alone (the ordinary hit-reaction rules) and moves it; a Force push staggers it.
+    actor.aiState = OutdoorWorldRuntime::ActorAiState::Attacking;
+    REQUIRE(world.pushActor(actorIndex, 1.0f, 0.0f, 50.0f, ActorPushStagger::Normal));
+    CHECK_EQ(actor.aiState, OutdoorWorldRuntime::ActorAiState::Attacking);
+    CHECK_GT(actor.velocityX, 0.0f);
+    CHECK(actor.pushed);
+    REQUIRE(world.pushActor(actorIndex, 1.0f, 0.0f, 50.0f, ActorPushStagger::Force));
+    CHECK_EQ(actor.aiState, OutdoorWorldRuntime::ActorAiState::Stunned);
+
+    // The interrupt: only a wind-up, then not again before its cooldown.
+    CHECK_FALSE(world.interruptActorWindUp(actorIndex, 6.0f));
+    actor.aiState = OutdoorWorldRuntime::ActorAiState::Attacking;
+    CHECK(world.interruptActorWindUp(actorIndex, 6.0f));
+    CHECK_EQ(actor.aiState, OutdoorWorldRuntime::ActorAiState::Stunned);
+    actor.aiState = OutdoorWorldRuntime::ActorAiState::Attacking;
+    CHECK_FALSE(world.interruptActorWindUp(actorIndex, 6.0f));
+    CHECK_EQ(actor.aiState, OutdoorWorldRuntime::ActorAiState::Attacking);
+}
+
+TEST_CASE("outdoors a push stops at the shore and at a ledge's edge, as indoors; on open ground it carries")
+{
+    OutdoorFixture fixture;
+    REQUIRE(fixture.load("mm6", "oute3.odm"));
+    const int16_t monsterId = rangedMonsterId(fixture.monsters, false);
+    const MonsterTable::MonsterStatsEntry *pStats = fixture.monsters.findStatsById(monsterId);
+    REQUIRE(pStats != nullptr);
+    REQUIRE_FALSE(pStats->canFly);
+    REQUIRE_FALSE(pStats->hasKind(MonsterKind::Swimmer));
+    const OutdoorMapData &map = *fixture.pMap->outdoorMapData;
+    const auto water = [&map](float x, float y) { return isOutdoorTerrainWater(map, x, y); };
+
+    // Keep the monster close enough to run its movement step, with the party off the push's path.
+    const auto push = [&](const bx::Vec3 &spot) -> bx::Vec3
+    {
+        fixture.start();
+        OutdoorWorldRuntime &world = *fixture.world;
+        const size_t actorIndex = world.mapActorCount();
+        REQUIRE(world.summonHostileMonsterById(monsterId, 1, spot.x, spot.y, spot.z, 0));
+        const OutdoorWorldRuntime::MapActorState &actor = *world.mapActorState(actorIndex);
+        // Let it settle on its feet.
+        for (int step = 0; step < 32; ++step)
+        {
+            world.updateMapActors(Step, spot.x, spot.y + 2000.0f, spot.z);
+        }
+
+        REQUIRE(actor.preciseZ == doctest::Approx(spot.z));
+        REQUIRE(world.pushActor(actorIndex, 1.0f, 0.0f, 400.0f, ActorPushStagger::Force));
+
+        for (int step = 0; step < 64; ++step)
+        {
+            world.updateMapActors(Step, spot.x, spot.y + 2000.0f, spot.z);
+        }
+
+        CHECK_GT(actor.preciseX, spot.x);
+        return {actor.preciseX, actor.preciseY, actor.preciseZ};
+    };
+
+    SUBCASE("the shore")
+    {
+        const bx::Vec3 shore = {-16480.0f, -20000.0f, 0.0f};
+        REQUIRE_FALSE(water(shore.x, shore.y));
+        REQUIRE(water(shore.x + 96.0f, shore.y));
+        const bx::Vec3 end = push(shore);
+        CHECK_FALSE(water(end.x, end.y));
+        CHECK_LT(end.x, shore.x + 96.0f);
+    }
+
+    SUBCASE("the ledge")
+    {
+        // The terrain slopes gradually. A roof edge drops more than a walker's step in one tick.
+        const bx::Vec3 ledge = {-19008.0f, -15648.0f, 1984.0f};
+        REQUIRE(sampleOutdoorSupportFloorHeight(map, ledge.x + 96.0f, ledge.y, ledge.z) < ledge.z - 300.0f);
+        const bx::Vec3 end = push(ledge);
+        CHECK_GT(end.z, ledge.z - 100.0f);
+        CHECK_LT(end.x, ledge.x + 96.0f);
+    }
+
+    SUBCASE("open ground: the whole push")
+    {
+        const bx::Vec3 open = {-9728.0f, -11319.0f, fixture.ground(-9728.0f, -11319.0f)};
+        const bx::Vec3 end = push(open);
+        CHECK_GT(end.x, open.x + 250.0f);
     }
 }
 

@@ -89,6 +89,9 @@ public:
     // CLASSES_SPELLS_SPEC.md §4: durations by mastery, Ascension and resistance, twice as long solo; diminishing
     // returns per monster for fear and control and for paralysis, bosses half as long; Stun rolls 30 / (30 + L / 4).
     std::optional<float> crowdControlSeconds(const CrowdControlCast &cast) const override;
+    float classAbilityHoldSeconds(const CrowdControlCast &cast, float seconds, int group) const override;
+    std::optional<float> classAbilityInterruptCooldown(
+        const CrowdControlCast &cast, float standardCooldownSeconds, float mawSeconds) const override;
     // R releases every aura, the scroll, pedestal and temple ones too; the next update ends their buffs (SP:22-27).
     std::optional<std::string> removeAllBuffs(Party &party) const override;
     // The held auras with their holders' strengths: each effect against the party's other auras at their strengths

@@ -651,6 +651,22 @@ std::optional<uint32_t> tableBackedClassIdForName(const Party *pParty, const std
     return mm8ClassIdForClassName(className);
 }
 
+// The class the scripts see for a member: a layer class as the class of the line it follows (a Conjurer reads as a
+// Wizard), so every world's Sorcerer promotion quests take a Summoner (devdocs/plans/SUMMONER_IMPLEMENTATION.md).
+std::string scriptClassName(const Party *pParty, const Character &member)
+{
+    const ClassSkillTable *pClassSkillTable = pParty != nullptr ? pParty->classSkillTable() : nullptr;
+    return pClassSkillTable != nullptr ? pClassSkillTable->promotionLineClassName(member.className) : member.className;
+}
+
+// The class a script's class change gives a member (ClassSkillTable::promotionTargetClassName); nullopt refuses it.
+std::optional<std::string> scriptClassChange(const Party *pParty, const Character &member, const std::string &className)
+{
+    const ClassSkillTable *pClassSkillTable = pParty != nullptr ? pParty->classSkillTable() : nullptr;
+    return pClassSkillTable != nullptr ? pClassSkillTable->promotionTargetClassName(member.className, className)
+                                       : std::optional<std::string>(className);
+}
+
 std::optional<std::string> tableBackedClassNameForId(const Party *pParty, uint32_t classId)
 {
     const ClassSkillTable *pClassSkillTable = pParty != nullptr ? pParty->classSkillTable() : nullptr;
@@ -2519,7 +2535,7 @@ int32_t EventRuntime::getVariableValue(
             return 0;
         }
 
-        const std::optional<uint32_t> classId = tableBackedClassIdForName(pParty, pMember->className);
+        const std::optional<uint32_t> classId = tableBackedClassIdForName(pParty, scriptClassName(pParty, *pMember));
         return classId ? static_cast<int32_t>(*classId) : 0;
     }
 
@@ -3094,13 +3110,15 @@ void EventRuntime::setVariableValue(
         for (size_t memberIndex : targetMemberIndices)
         {
             const Character *pMember = pParty->member(memberIndex);
+            const std::optional<std::string> memberClassName =
+                pMember != nullptr ? scriptClassChange(pParty, *pMember, *className) : std::nullopt;
 
-            if (pMember == nullptr || pMember->className == *className)
+            if (!memberClassName || pMember->className == *memberClassName)
             {
                 continue;
             }
 
-            if (pParty->setMemberClassName(memberIndex, *className))
+            if (pParty->setMemberClassName(memberIndex, *memberClassName))
             {
                 changedMemberIndices.push_back(memberIndex);
             }
@@ -8968,7 +8986,7 @@ int luaGetPlayerClass(lua_State *pLuaState)
         return 1;
     }
 
-    const std::optional<uint32_t> classId = tableBackedClassIdForName(pParty, pMember->className);
+    const std::optional<uint32_t> classId = tableBackedClassIdForName(pParty, scriptClassName(pParty, *pMember));
     lua_pushinteger(pLuaState, classId ? static_cast<lua_Integer>(*classId) : -1);
     return 1;
 }
@@ -8978,7 +8996,7 @@ int luaGetPlayerClassName(lua_State *pLuaState)
     const Party *pParty = readableParty(pLuaState);
     const std::optional<size_t> memberIndex = luaMemberIndexArgument(pLuaState, 1);
     const Character *pMember = pParty != nullptr && memberIndex ? pParty->member(*memberIndex) : nullptr;
-    lua_pushstring(pLuaState, pMember != nullptr ? pMember->className.c_str() : "");
+    lua_pushstring(pLuaState, pMember != nullptr ? scriptClassName(pParty, *pMember).c_str() : "");
     return 1;
 }
 
@@ -8988,13 +9006,17 @@ int luaSetPlayerClass(lua_State *pLuaState)
     const std::optional<size_t> memberIndex = luaMemberIndexArgument(pLuaState, 1);
     const std::optional<std::string> className = luaClassNameArgument(pLuaState, 2);
 
-    if (pParty == nullptr || !memberIndex || !className)
+    const Character *pMember = pParty != nullptr && memberIndex ? pParty->member(*memberIndex) : nullptr;
+    const std::optional<std::string> memberClassName =
+        pMember != nullptr && className ? scriptClassChange(pParty, *pMember, *className) : std::nullopt;
+
+    if (!memberClassName)
     {
         lua_pushboolean(pLuaState, 0);
         return 1;
     }
 
-    lua_pushboolean(pLuaState, pParty->setMemberClassName(*memberIndex, *className) ? 1 : 0);
+    lua_pushboolean(pLuaState, pParty->setMemberClassName(*memberIndex, *memberClassName) ? 1 : 0);
     return 1;
 }
 

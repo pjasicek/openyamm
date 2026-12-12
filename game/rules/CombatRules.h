@@ -201,6 +201,8 @@ struct PartyHitOnMonster
     // (a dragon's bite SP, a Death Knight's SP and Blood Leech, a Shaman's and a Seraph's) are a third as strong, and
     // the special on-hit effects (pushes, slows, artifact spells, Death Grasp) are the main blow's alone.
     bool extraBlow = false;
+    // A blow that fills no rage (a Whirlwind spin's: ClassAbilities.h); a kill still counts.
+    bool noRage = false;
 };
 
 // A party member's missile reaching a monster.
@@ -353,7 +355,8 @@ public:
     // Whether the target avoids an attack that landed (Standard: Grandmaster Unarmed).
     virtual bool characterEvades(const MonsterAttackOnCharacter &attack) const;
     // Lets a ruleset decide a party member's weapon attack again: hit, damage, crit and recovery. Standard keeps the
-    // engine's attack.
+    // engine's attack and adds the class's shot passives (ClassWeapons::applyShotPassives); a ruleset that overrides
+    // this applies them itself.
     virtual void resolveCharacterAttack(CharacterAttackResult &attack, const CharacterAttackOnMonster &context) const;
     // The recovery ticks of a party member's weapon attack as the rules decide it, for the character sheet; nothing
     // when the engine's own recovery applies (Standard).
@@ -454,6 +457,9 @@ public:
     // Whether the party's hits hurt monsters that are not hostile to it (MAW's friendly-fire preference). Standard:
     // always.
     virtual bool harmsFriendlyActors() const;
+    // Whether the party's blows, missiles and spells hurt a Summoner's pets (MAW's friendly-fire preference); when not,
+    // its missiles and blasts pass them by. Standard: never (devdocs/hotn/CLASSES.md "Monsters and pets").
+    virtual bool harmsPets() const;
     // Whether a party hit on the actor is turned aside before it lands; the rules may move monsters through the world
     // (MAW's Swapper bosses swap places with the other monsters instead). Standard: never.
     virtual bool deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const;

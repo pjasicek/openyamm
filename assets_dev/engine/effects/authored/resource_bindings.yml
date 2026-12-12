@@ -856,3 +856,19 @@ bindings:
   asset: engine/effects/authored/sprites/arcane_comet_trail.yml
   status: bound
   kind: sprite
+- resource: openyamm:texture/fx/summoning_circle_00
+  asset: engine/effects/authored/textures/summoning_circle_00.png
+  status: bound
+  kind: texture
+- resource: openyamm:effect-sprite/summoning_circle
+  asset: engine/effects/authored/sprites/summoning_circle.yml
+  status: bound
+  kind: sprite
+- resource: openyamm:texture/fx/summoning_bond_sigil_00
+  asset: engine/effects/authored/textures/summoning_bond_sigil_00.png
+  status: bound
+  kind: texture
+- resource: openyamm:effect-sprite/summoning_bond_sigil
+  asset: engine/effects/authored/sprites/summoning_bond_sigil.yml
+  status: bound
+  kind: sprite

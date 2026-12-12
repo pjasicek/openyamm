@@ -2,12 +2,17 @@
 #include "engine/Localization.h"
 
 #include "game/debug/GameplayDebugTrace.h"
+#include "game/gameplay/ClassAbilityCasts.h"
 #include "game/gameplay/GameplayBolsterRuntime.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/party/PlaythroughStatistics.h"
+#include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemRuntime.h"
+#include "game/rules/ClassResources.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SoloTalents.h"
 #include "game/tables/ItemTable.h"
@@ -1473,7 +1478,32 @@ std::string GameplayCombatController::formatPartyProjectileActorImpactStatusText
     int monstersHit,
     int totalDamage,
     double totalWeaponDamage,
-    const Character *pShooter)
+    const Character *pShooter,
+    const std::string &abilityName)
+{
+    const std::string text = partyProjectileImpactText(
+        sourceName, targetName, event, pRules, monstersHit, totalDamage, totalWeaponDamage, pShooter, abilityName);
+    const std::string infusion = ClassWeapons::infusionElementName(event.infusionType);
+
+    // The Marksman's Elemental infusion names its element after the line (a separate sentence for translators).
+    if (text.empty() || infusion.empty())
+    {
+        return text;
+    }
+
+    return text + " " + Engine::tr("(infusion: {element})", {{"element", infusion}});
+}
+
+std::string GameplayCombatController::partyProjectileImpactText(
+    const std::string &sourceName,
+    const std::string &targetName,
+    const CombatEvent &event,
+    const CombatRules *pRules,
+    int monstersHit,
+    int totalDamage,
+    double totalWeaponDamage,
+    const Character *pShooter,
+    const std::string &abilityName)
 {
     if (!event.hit)
     {
@@ -1503,12 +1533,20 @@ std::string GameplayCombatController::formatPartyProjectileActorImpactStatusText
     if (event.killed)
     {
         return Engine::tr("{attacker} inflicts {damage} points killing {target}",
-            {{"attacker", sourceName}, {"damage", int64_t(event.damage)}, {"target", targetName}});
+            {{"attacker", abilityName.empty() ? sourceName : abilityName}, {"damage", int64_t(event.damage)},
+                {"target", targetName}});
     }
 
     if (!partyHitLands(event.damage, false))
     {
         return {};
+    }
+
+    // A class ability's missile is no shot: it names the ability, as MAW's line does.
+    if (!abilityName.empty())
+    {
+        return Engine::tr("{spell} hits {target} for {damage} points",
+            {{"spell", abilityName}, {"target", targetName}, {"damage", int64_t(event.damage)}});
     }
 
     return Engine::tr("{attacker} shoots {target} for {damage} points",
@@ -1997,6 +2035,33 @@ void GameplayCombatController::handlePendingCombatEvents(
                     targetName);
             }
 
+            // A member's missile or spell that killed fills a class bar (ClassResources.h); a hireling has none.
+            if (event.hit && event.killed && !context.party.isHirelingCombatant(event.sourcePartyMemberIndex))
+            {
+                if (Character *pKiller = context.party.member(event.sourcePartyMemberIndex))
+                {
+                    ClassResources::killed(*pKiller);
+                }
+            }
+
+            // Thunder Bolt's hammer stuns the monster it struck and left standing (ClassAbilityCasts.h).
+            if (event.hit && !event.killed && event.spellId == int(spellIdValue(SpellId::RunesThunderBolt))
+                && targetActor && context.pWorldRuntime != nullptr)
+            {
+                for (size_t actorIndex = 0; actorIndex < context.pWorldRuntime->mapActorCount(); ++actorIndex)
+                {
+                    GameplayRuntimeActorState state;
+
+                    if (context.pWorldRuntime->actorRuntimeState(actorIndex, state)
+                        && state.actorId == targetActor->actorId)
+                    {
+                        thunderBoltStruck(context.party, *context.pWorldRuntime, event.sourcePartyMemberIndex,
+                            actorIndex);
+                        break;
+                    }
+                }
+            }
+
             // Only rules with hit effects need the hit, and its actor found by a scan of the map's actors (STD3-4).
             // A hireling's missile has none of the members' hit effects (rulesets' skills and items).
             if (event.hit && event.damage > 0 && targetActor && context.party.rules().combat.usesPartyHitEffects()
@@ -2036,7 +2101,10 @@ void GameplayCombatController::handlePendingCombatEvents(
                 statusTotal != statusTotals.end() ? int(statusTotal->targets.size()) : 1,
                 statusTotal != statusTotals.end() ? statusTotal->damage : event.damage,
                 statusTotal != statusTotals.end() ? statusTotal->weaponDamage : event.weaponDamage,
-                pSourceMember);
+                pSourceMember,
+                event.spellId > 0 && isClassAbilitySpell(uint32_t(event.spellId))
+                    ? combatLogSpellName(contextSpellTable(context), event.spellId)
+                    : std::string());
             showHitStatus(context.pRuntime, status);
 
             // A weapon's missile (arrow, bolt, blaster shot), not a spell: one sound for the volley however many of
@@ -2706,7 +2774,8 @@ void GameplayCombatController::recordPartyProjectileActorImpact(
     bool killed,
     bool critical,
     std::shared_ptr<bool> hitCredit,
-    double weaponDamage)
+    double weaponDamage,
+    CombatDamageType infusionType)
 {
     CombatEvent event = buildPartyProjectileActorImpactEvent(
         sourceId,
@@ -2720,6 +2789,7 @@ void GameplayCombatController::recordPartyProjectileActorImpact(
         critical,
         std::move(hitCredit));
     event.weaponDamage = hit ? weaponDamage : 0.0;
+    event.infusionType = hit ? infusionType : CombatDamageType::Physical;
     queueCombatEvent(std::move(event));
 }
 

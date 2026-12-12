@@ -715,6 +715,59 @@ TEST_CASE("co-op net: a spell's cooldown seconds are vitals; the host's cooldown
     CHECK_FALSE(applyCharacterVitals(ready, vitals));
 }
 
+TEST_CASE("co-op net: a Summoner's pets' HP, wards and timers and its Spirit Link are vitals")
+{
+    Party::Snapshot party = oneCharacter(60, 500);
+    SummonedPet pet;
+    pet.kind = SummonedPetKind::Swarm;
+    pet.monsterId = 85;
+    pet.maxHp = 200;
+    pet.currentHp = 150;
+    pet.wardHp = 30;
+    pet.remainingSeconds = 12.0f;
+    pet.wardSeconds = 20.0f;
+    pet.empowerSeconds = 40.0f;
+    pet.targetActorId = 77;
+    party.summonedPets.push_back(pet);
+    party.members[0].spiritLinkSeconds = 25.0f;
+    const CharacterVitals vitals = takeCharacterVitals(party);
+    REQUIRE(vitals.pets.size() == 1);
+    REQUIRE(vitals.spiritLinkSeconds.size() == 1);
+
+    // A fight and the clock change none of the character but its vitals: the guest's pet HUD runs on them.
+    Party::Snapshot later = party;
+    later.summonedPets[0].currentHp = 40;
+    later.summonedPets[0].wardHp = 0;
+    later.summonedPets[0].remainingSeconds = 2.0f;
+    later.summonedPets[0].wardSeconds = 0.0f;
+    later.summonedPets[0].empowerSeconds = 30.0f;
+    later.summonedPets[0].targetActorId = 0;
+    later.members[0].spiritLinkSeconds = 0.0f;
+    CHECK(SaveSections::encodeCharacters(withoutCharacterVitals(party))
+        == SaveSections::encodeCharacters(withoutCharacterVitals(later)));
+    REQUIRE(applyCharacterVitals(later, vitals));
+    CHECK(later.summonedPets[0].currentHp == 150);
+    CHECK(later.summonedPets[0].wardHp == 30);
+    CHECK(later.summonedPets[0].remainingSeconds == doctest::Approx(12.0f));
+    CHECK(later.summonedPets[0].wardSeconds == doctest::Approx(20.0f));
+    CHECK(later.summonedPets[0].empowerSeconds == doctest::Approx(40.0f));
+    CHECK(later.summonedPets[0].targetActorId == 77);
+    CHECK(later.members[0].spiritLinkSeconds == doctest::Approx(25.0f));
+
+    // Another pet is another character, and vitals for other pets are refused.
+    Party::Snapshot two = party;
+    two.summonedPets.push_back(pet);
+    CHECK(SaveSections::encodeCharacters(withoutCharacterVitals(party))
+        != SaveSections::encodeCharacters(withoutCharacterVitals(two)));
+    CHECK_FALSE(applyCharacterVitals(two, vitals));
+
+    // An older host's vitals carry no pets: the rest still applies.
+    CharacterVitals older = vitals;
+    older.pets.clear();
+    older.spiritLinkSeconds.clear();
+    CHECK(applyCharacterVitals(two, older));
+}
+
 TEST_CASE("co-op net: a guest tells its host only of the quest items its pouch holds beyond the host's")
 {
     const auto at = [](uint32_t objectDescriptionId, uint8_t gridX, uint8_t gridY)

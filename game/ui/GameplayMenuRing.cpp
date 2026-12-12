@@ -6,6 +6,7 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/rules/GameRules.h"
 #include "game/ui/GameplayObsidianPainter.h"
+#include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplayUiSkin.h"
 
 
@@ -50,8 +51,17 @@ enum class Command
     QuickSave,
     QuickLoad,
     GameSpeed,
-    Unstuck
+    Unstuck,
+    // The pet orders' page (openPetOrders).
+    PetDefend,
+    PetStay,
+    PetFollow,
+    PetRecall
 };
+
+// The pet page's Close sits under the pets, smaller: the middle shows the pets.
+constexpr float PetCloseSize = 40.0f;
+constexpr float PetCloseOffset = 74.0f;
 
 struct Entry
 {
@@ -65,9 +75,18 @@ GameplayMenuRingState &state(GameplayScreenRuntime &context)
     return context.interactionState().menuRing;
 }
 
-// What the ring holds in this game: Unstuck only under rules that have it.
+// What the ring holds in this game: Unstuck only under rules that have it; on the pet page the four orders (Defend's
+// entry shows the stance: Defend or Aggressive).
 std::vector<Entry> entries(const GameplayScreenRuntime &context)
 {
+    if (context.interactionState().menuRing.petOrders)
+    {
+        const bool aggressive = GameplayPetHud::aggressiveStance(context.partyReadOnly());
+        return {{Command::PetDefend, GameplayPetHud::orderGlyph(PetHud::DefendOrder, aggressive)},
+            {Command::PetStay, "obsidian_pet_glyph_stay"}, {Command::PetFollow, "obsidian_pet_glyph_follow"},
+            {Command::PetRecall, "obsidian_pet_glyph_recall"}};
+    }
+
     std::vector<Entry> result = {{Command::Books, "obsidian_books"},
         {Command::QuickReference, "obsidian_party"},
         {Command::Statistics, "obsidian_statistics"},
@@ -86,7 +105,7 @@ std::vector<Entry> entries(const GameplayScreenRuntime &context)
     return result;
 }
 
-std::string caption(Command command)
+std::string caption(Command command, bool aggressive)
 {
     switch (command)
     {
@@ -108,6 +127,11 @@ std::string caption(Command command)
             return Engine::tr("Game Speed");
         case Command::Unstuck:
             return Engine::tr("Unstuck");
+        case Command::PetDefend:
+        case Command::PetStay:
+        case Command::PetFollow:
+        case Command::PetRecall:
+            return GameplayPetHud::orderName(size_t(command) - size_t(Command::PetDefend) + 1, aggressive);
     }
 
     return {};
@@ -122,16 +146,24 @@ GameplayResolvedHudLayoutElement page(int width, int height)
     return {(float(width) - pixels) / 2, (float(height) - pixels) / 2, pixels, pixels, scale};
 }
 
-// An entry's plate in page units: clockwise from the top.
-GameplayObsidianRect plateRect(size_t index, size_t count)
+// An entry's plate in page units: clockwise from the top; the pet page's on the diagonals.
+GameplayObsidianRect plateRect(size_t index, size_t count, bool petOrders)
 {
-    const float angle = (-90.0f + 360.0f * float(index) / float(std::max<size_t>(1, count))) * 3.14159265f / 180.0f;
+    const float degrees = petOrders && index < PetHud::RingAngles.size() ? PetHud::RingAngles[index]
+        : -90.0f + 360.0f * float(index) / float(std::max<size_t>(1, count));
+    const float angle = degrees * 3.14159265f / 180.0f;
     return {PageHalf + std::cos(angle) * RingRadius - ButtonSize / 2,
         PageHalf + std::sin(angle) * RingRadius - ButtonSize / 2, ButtonSize, ButtonSize};
 }
 
-GameplayObsidianRect closeRect()
+GameplayObsidianRect closeRect(bool petOrders)
 {
+    if (petOrders)
+    {
+        return {PageHalf - PetCloseSize / 2, PageHalf + PetCloseOffset - PetCloseSize / 2, PetCloseSize,
+            PetCloseSize};
+    }
+
     return {PageHalf - CloseSize / 2, PageHalf - CloseSize / 2, CloseSize, CloseSize};
 }
 
@@ -144,14 +176,15 @@ bool insideCircle(const GameplayObsidianRect &plate, float x, float y)
     return dx * dx + dy * dy <= radius * radius;
 }
 
-std::optional<size_t> entryAt(const GameplayResolvedHudLayoutElement &frame, size_t count, float x, float y)
+std::optional<size_t> entryAt(const GameplayResolvedHudLayoutElement &frame, size_t count, bool petOrders, float x,
+    float y)
 {
     const float unitX = (x - frame.x) / frame.scale;
     const float unitY = (y - frame.y) / frame.scale;
 
     for (size_t index = 0; index < count; ++index)
     {
-        if (insideCircle(plateRect(index, count), unitX, unitY))
+        if (insideCircle(plateRect(index, count, petOrders), unitX, unitY))
         {
             return index;
         }
@@ -204,6 +237,12 @@ void act(GameplayScreenRuntime &context, Command command)
         case Command::Unstuck:
             context.interactionState().pulsedAction = KeyboardAction::Unstuck;
             break;
+        case Command::PetDefend:
+        case Command::PetStay:
+        case Command::PetFollow:
+        case Command::PetRecall:
+            GameplayPetHud::issueOrder(context, size_t(command) - size_t(Command::PetDefend) + 1);
+            break;
         case Command::GameSpeed:
             break;
     }
@@ -219,6 +258,7 @@ void GameplayMenuRing::open(GameplayScreenRuntime &context)
 {
     GameplayMenuRingState &ring = state(context);
     ring.open = true;
+    ring.petOrders = false;
     ring.pressed.reset();
     ring.pressActive = false;
     ring.pressEntry.reset();
@@ -226,10 +266,17 @@ void GameplayMenuRing::open(GameplayScreenRuntime &context)
     ring.pointerLatch = true;
 }
 
+void GameplayMenuRing::openPetOrders(GameplayScreenRuntime &context)
+{
+    open(context);
+    state(context).petOrders = true;
+}
+
 void GameplayMenuRing::close(GameplayScreenRuntime &context)
 {
     GameplayMenuRingState &ring = state(context);
     ring.open = false;
+    ring.petOrders = false;
     ring.pressed.reset();
     ring.pressActive = false;
     ring.pressEntry.reset();
@@ -253,7 +300,18 @@ void GameplayMenuRing::handleInput(GameplayScreenRuntime &context, const Gamepla
 
     const std::vector<Entry> shown = entries(context);
     const GameplayResolvedHudLayoutElement frame = page(width, height);
-    const std::optional<size_t> under = entryAt(frame, shown.size(), input.pointerX, input.pointerY);
+    const std::optional<size_t> under = entryAt(frame, shown.size(), ring.petOrders, input.pointerX, input.pointerY);
+
+    // A pad's D-pad steps among the plates and Close.
+    for (size_t index = 0; index < shown.size(); ++index)
+    {
+        const GameplayResolvedHudLayoutElement plate =
+            onScreen(frame, plateRect(index, shown.size(), ring.petOrders));
+        input.addGamepadTarget(plate.x, plate.y, plate.width, plate.height);
+    }
+
+    const GameplayResolvedHudLayoutElement closePlate = onScreen(frame, closeRect(ring.petOrders));
+    input.addGamepadTarget(closePlate.x, closePlate.y, closePlate.width, closePlate.height);
 
     // As every button: a press marks its entry, the release over the same entry acts (slide off to cancel).
     if (input.leftMouseButton.pressed)
@@ -300,24 +358,51 @@ void GameplayMenuRing::render(GameplayScreenRuntime &context, int width, int hei
     const GameplayObsidianPainter painter(context, frame);
     const std::vector<Entry> shown = entries(context);
 
+    const Party *pParty = context.partyReadOnly();
+
     for (size_t index = 0; index < shown.size(); ++index)
     {
         const Entry &entry = shown[index];
-        const GameplayObsidianRect plate = plateRect(index, shown.size());
+        const GameplayObsidianRect plate = plateRect(index, shown.size(), ring.petOrders);
         const bool pressed = ring.pressed == index;
-        GameplayUiSkin::renderTexture(context, pressed ? "obsidian_touch_pressed" : "obsidian_touch_normal",
+        // The pet page lights the mode's plate gold.
+        const size_t order = size_t(entry.command) - size_t(Command::PetDefend) + 1;
+        const bool lit = ring.petOrders && pParty != nullptr && GameplayPetHud::orderLit(*pParty, order);
+
+        if (lit && !pressed)
+        {
+            const GameplayResolvedHudLayoutElement onPage = onScreen(frame, plate);
+            GameplayPetHud::renderLitHalo(context, {onPage.x, onPage.y, onPage.width, onPage.height});
+        }
+
+        GameplayUiSkin::renderTexture(context, pressed ? "obsidian_touch_pressed"
+                : lit ? "obsidian_touch_active" : "obsidian_touch_normal",
             onScreen(frame, plate));
         const float centreX = plate.x + plate.width / 2;
         const float centreY = plate.y + plate.height / 2 + (pressed ? 1.0f : 0.0f);
-        const std::string name = caption(entry.command);
+        const std::string name = caption(entry.command, GameplayPetHud::aggressiveStance(pParty));
 
         if (entry.pIcon[0] != '\0')
         {
-            const float inset = plate.width * 0.17f;
+            const float inset = plate.width * (ring.petOrders ? 0.18f : 0.17f);
             GameplayUiSkin::renderTexture(context, entry.pIcon,
                 onScreen(frame, {plate.x + inset, plate.y + inset + (pressed ? 1.0f : 0.0f), plate.width - 2 * inset,
                     plate.height - 2 * inset}));
-            painter.text(TextFont, CaptionHeight, Label, name, centreX, plate.y + plate.height + CaptionGap, 1);
+
+            // Recall's cooldown on its plate.
+            if (entry.command == Command::PetRecall && pParty != nullptr && pParty->petRecallCooldownSeconds() > 0)
+            {
+                const float left = pParty->petRecallCooldownSeconds();
+                const float total = pParty->summonerPetTable() != nullptr
+                    ? pParty->summonerPetTable()->recallCooldownSeconds : left;
+                const GameplayResolvedHudLayoutElement onPlate = onScreen(frame, plate);
+                GameplayPetHud::renderCooldownSweep(context, onPlate.x + onPlate.width / 2,
+                    onPlate.y + onPlate.height / 2, onPlate.width * 0.42f,
+                    PetHud::cooldownShare(left, std::max(total, left)), left, frame.scale);
+            }
+
+            painter.text(TextFont, CaptionHeight, lit ? Gold : Label, name, centreX,
+                plate.y + plate.height + CaptionGap, 1);
             continue;
         }
 
@@ -339,9 +424,45 @@ void GameplayMenuRing::render(GameplayScreenRuntime &context, int width, int hei
         }
     }
 
-    const GameplayObsidianRect close = closeRect();
+    const GameplayObsidianRect close = closeRect(ring.petOrders);
     GameplayUiSkin::renderTexture(context, "obsidian_touch_normal", onScreen(frame, close));
-    painter.text(TextFont, InsideTextHeight, Ivory, Engine::tr("Close"), close.x + close.width / 2,
-        close.y + close.height / 2 - InsideTextHeight * 0.55f, 1);
+    const float closeText = ring.petOrders ? InsideTextHeight * 0.8f : InsideTextHeight;
+    painter.text(TextFont, closeText, Ivory, Engine::tr("Close"), close.x + close.width / 2,
+        close.y + close.height / 2 - closeText * 0.55f, 1);
+
+    if (!ring.petOrders || pParty == nullptr)
+    {
+        return;
+    }
+
+    // The party's pets in the middle (the orders go to all of them), and the caption under them.
+    std::vector<GameplayPetHud::PetView> pets;
+
+    for (size_t member = 0; member < pParty->members().size(); ++member)
+    {
+        for (GameplayPetHud::PetView &pet : GameplayPetHud::memberPets(context, member, true))
+        {
+            if (!pet.dead)
+            {
+                pets.push_back(std::move(pet));
+            }
+        }
+    }
+
+    const bool many = pets.size() > 2;
+    const float step = many ? std::min(52.0f, 2 * (RingRadius - ButtonSize / 2 - 30.0f) / float(pets.size())) : 74.0f;
+    const float diameter = many ? std::min(44.0f, step * 0.85f) : 62.0f;
+
+    for (size_t index = 0; index < pets.size(); ++index)
+    {
+        const float offset = (float(index) - float(pets.size() - 1) / 2) * step;
+        const GameplayResolvedHudLayoutElement face = onScreen(frame, {PageHalf + offset - diameter / 2,
+            PageHalf - 8 - diameter / 2, diameter, diameter});
+        GameplayPetHud::renderPetFace(context, pets[index], {face.x, face.y, face.width, face.height}, 1.4f,
+            many ? 3.2f : 4.0f, frame.scale);
+    }
+
+    painter.text(TextFont, 11.0f, Label, Engine::tr("Orders go to all the party's pets"), PageHalf,
+        PageHalf + (many ? 32.0f : 44.0f) - 6.0f, 1);
 }
 }

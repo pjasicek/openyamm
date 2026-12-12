@@ -46,10 +46,7 @@ constexpr uint32_t DebugGodLichLearningLevel = 20;
 constexpr uint32_t CharacterCreationVoicePreviewSpeakerKey = 0x43525650u;
 constexpr int32_t UndeadRaceId = 6;
 constexpr int StartingBonusPool = 15;
-constexpr int NeutralBaseStatValue = 11;
 constexpr int MinimumStatOffset = 2;
-constexpr int MaximumStatValue = 25;
-constexpr int BoostedMaximumStatValue = 34;
 constexpr float NameBackspaceInitialRepeatDelaySeconds = 0.35f;
 constexpr float NameBackspaceRepeatIntervalSeconds = 0.065f;
 constexpr size_t MaximumOptionalSkillSelections = 2;
@@ -57,13 +54,6 @@ constexpr size_t MaximumNameLength = 15;
 constexpr std::string_view CreationCompletionErrorText =
     Engine::trNoop("Create Party cannot be completed unless you have assigned all characters 2 extra skills and have "
                    "spent all of your bonus points.");
-
-struct RaceStatRule
-{
-    int baseStep = 1;
-    int droppedStep = 1;
-    int maximumValue = MaximumStatValue;
-};
 
 struct DebugEquipmentItem
 {
@@ -99,7 +89,7 @@ constexpr std::array<DebugEquipmentItem, 11> DebugGodLichEquipment = {{
     {&CharacterEquipment::ring2, &CharacterEquipmentRuntimeState::ring2, 535},         // Ring of Fusion
 }};
 
-constexpr std::array<const char *, 41> OrderedSkillNames = {{
+constexpr std::array<const char *, 44> OrderedSkillNames = {{
     "Staff",
     "Sword",
     "Dagger",
@@ -123,9 +113,12 @@ constexpr std::array<const char *, 41> OrderedSkillNames = {{
     "LightMagic",
     "DarkMagic",
     "ArcaneMagic",
+    "Summoning",
     "DarkElfAbility",
     "VampireAbility",
     "DragonAbility",
+    "Fury",
+    "Runes",
     "IdentifyItem",
     "Merchant",
     "RepairItem",
@@ -286,74 +279,6 @@ uint32_t startingCasterClassId(uint32_t classId, const MergedCharacterSelectionC
         return offers(44) ? 44 : 42;
     }
     return classId;
-}
-
-RaceStatRule raceRuleForBaseStat(int baseStatValue)
-{
-    if (baseStatValue > NeutralBaseStatValue)
-    {
-        return {2, 1, BoostedMaximumStatValue};
-    }
-
-    if (baseStatValue < NeutralBaseStatValue)
-    {
-        return {1, 2, MaximumStatValue};
-    }
-
-    return {1, 1, MaximumStatValue};
-}
-
-std::array<RaceStatRule, static_cast<size_t>(StatId::Count)> raceRulesForStats(
-    const std::array<int, static_cast<size_t>(StatId::Count)> &baseStats)
-{
-    std::array<RaceStatRule, static_cast<size_t>(StatId::Count)> rules = {};
-
-    for (size_t statIndex = 0; statIndex < baseStats.size(); ++statIndex)
-    {
-        rules[statIndex] = raceRuleForBaseStat(baseStats[statIndex]);
-    }
-
-    return rules;
-}
-
-std::array<RaceStatRule, static_cast<size_t>(StatId::Count)> raceRulesForData(
-    const GameDataRepository *pGameData,
-    const std::string &raceName,
-    const std::array<int, static_cast<size_t>(StatId::Count)> &baseStats)
-{
-    std::array<RaceStatRule, static_cast<size_t>(StatId::Count)> rules = raceRulesForStats(baseStats);
-
-    if (pGameData == nullptr)
-    {
-        return rules;
-    }
-
-    const RaceStartingStatsTable::Entry *pEntry = pGameData->raceStartingStatsTable().get(raceName);
-
-    if (pEntry == nullptr)
-    {
-        return rules;
-    }
-
-    for (size_t statIndex = 0; statIndex < static_cast<size_t>(StatId::Count); ++statIndex)
-    {
-        if (pEntry->addSteps[statIndex] > 0)
-        {
-            rules[statIndex].baseStep = pEntry->addSteps[statIndex];
-        }
-
-        if (pEntry->droppedSteps[statIndex] > 0)
-        {
-            rules[statIndex].droppedStep = pEntry->droppedSteps[statIndex];
-        }
-
-        if (pEntry->maximumStats[statIndex] > 0)
-        {
-            rules[statIndex].maximumValue = pEntry->maximumStats[statIndex];
-        }
-    }
-
-    return rules;
 }
 
 void equipDebugGodLichItem(Character &character, const ItemTable *pItemTable, const DebugEquipmentItem &equipmentItem)
@@ -910,23 +835,7 @@ const CreationCandidate &NewGameScreen::candidateAt(size_t candidateIndex) const
 
 std::array<int, static_cast<size_t>(StatId::Count)> NewGameScreen::statsForRace(const std::string &raceName) const
 {
-    const std::array<int, static_cast<size_t>(StatId::Count)> defaultStats = {
-        NeutralBaseStatValue,
-        NeutralBaseStatValue,
-        NeutralBaseStatValue,
-        NeutralBaseStatValue,
-        NeutralBaseStatValue,
-        NeutralBaseStatValue,
-        NeutralBaseStatValue
-    };
-
-    if (m_pGameData == nullptr)
-    {
-        return defaultStats;
-    }
-
-    const RaceStartingStatsTable::Entry *pEntry = m_pGameData->raceStartingStatsTable().get(raceName);
-    return pEntry != nullptr ? pEntry->stats : defaultStats;
+    return raceStartingStats(m_pGameData, raceName);
 }
 
 const CharacterDollEntry *NewGameScreen::selectedCharacterEntry() const
@@ -1975,6 +1884,10 @@ void NewGameScreen::selectContinent(const std::string &continentKey)
     if (m_activateRulesetAction && !m_activateRulesetAction(m_ruleset.id, rulesetError))
     {
         std::cerr << "New game: " << rulesetError << '\n';
+        // Without a word the click would only seem to stop the music (a Discord report after 3.15).
+        confirm(Engine::tr("The {ruleset} ruleset could not be loaded",
+                           {{"ruleset", Engine::localize(chosenRulesetDefinition().name)}}),
+                Engine::tr("The game's log file, openyamm.log, says why."), {Engine::tr("OK")}, [](int) {});
         return;
     }
 
@@ -2560,6 +2473,11 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
     loadDesign("gameplay/continent_selection");
     beginDesign("ContinentSelection");
     drawDesign();
+    // Escape closes an open message (drawConfirmation), not the screen.
+    if (modalOpen())
+    {
+        m_escapePressed = false;
+    }
     drawRulesetSwitch();
     std::string chosenContinent;
     // A card for each new-game continent with a card (character_selection.yml and the worlds' own), by its order:
@@ -2629,6 +2547,7 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
     {
         selectContinent(chosenContinent);
     }
+    drawConfirmation();
 }
 
 bool NewGameScreen::stateComplete(const CreationState &state) const
@@ -2647,17 +2566,7 @@ size_t NewGameScreen::requiredSkillCount(const CreationState &state) const
 
 std::array<RaceStatLine, CreationStatCount> NewGameScreen::raceStatLinesForState(const CreationState &state) const
 {
-    const std::array<RaceStatRule, static_cast<size_t>(StatId::Count)> rules =
-        raceRulesForData(m_pGameData, candidateForState(state).raceName, state.baseStats);
-    std::array<RaceStatLine, CreationStatCount> lines = {};
-
-    for (size_t index = 0; index < CreationStatCount; ++index)
-    {
-        lines[index] = {state.baseStats[index], rules[index].maximumValue, rules[index].baseStep,
-                        rules[index].droppedStep};
-    }
-
-    return lines;
+    return raceStatLines(m_pGameData, candidateForState(state).raceName, state.baseStats);
 }
 
 CreationPartyMember NewGameScreen::creationPartyMember(const CreationState &state) const

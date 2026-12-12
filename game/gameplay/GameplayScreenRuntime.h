@@ -21,6 +21,7 @@
 #include "game/ui/GameplayUiController.h"
 #include "game/ui/GameplayUiRuntime.h"
 #include "game/ui/UiLayoutManager.h"
+#include "game/ui/PetHudLayout.h"
 
 #include <bgfx/bgfx.h>
 
@@ -35,6 +36,7 @@
 
 namespace OpenYAMM::Game
 {
+class GameDataRepository;
 class GameSession;
 class PlayerCommands;
 class PlaythroughStatistics;
@@ -132,6 +134,10 @@ public:
     bool soloRun() const;
     // Whether the solo HUD replaces the party frame: a solo run, or the [debug] solo_hud preview on any game.
     bool soloHud() const;
+    // Whether the party basebar carries the pet orders' compartment (PetHudLayout.h): while the party has a pet, off a
+    // solo HUD; and the style chosen in Settings, Interface, Pet orders.
+    bool petCompartmentShown() const;
+    PetHud::BarStyle petBarStyle() const;
     // Whether the first-person arms and what they hold are drawn: with the solo HUD, and never while a cinematic
     // draws the frame from its own camera (an ambient one keeps the party's view and the arms).
     bool firstPersonArmsShown() const;
@@ -140,6 +146,8 @@ public:
     const StandardItemEnchantTable *standardItemEnchantTable() const;
     const SpecialItemEnchantTable *specialItemEnchantTable() const;
     const ClassSkillTable *classSkillTable() const;
+    // The session's tables (the class view builds a race card from several).
+    const GameDataRepository &gameData() const;
     const CharacterDollTable *characterDollTable() const;
     const CharacterInspectTable *characterInspectTable() const;
     const RosterTable *rosterTable() const;
@@ -579,6 +587,12 @@ public:
         uint32_t colorAbgr,
         std::span<const GameplayHudTextRun> runs,
         float fontScale) const;
+    // The same with a face found by findHudFont (one rasterized at its drawn size draws at scale 1, crisp).
+    void renderHudTextRuns(
+        const HudFontHandle &font,
+        uint32_t colorAbgr,
+        std::span<const GameplayHudTextRun> runs,
+        float fontScale) const;
 
     void resetHudTransientState() const;
     void addRenderedInspectableHudItem(const GameplayRenderedInspectableHudItem &item) const;
@@ -650,9 +664,12 @@ public:
         std::optional<std::array<float, 2>> blowDirection;
         uint32_t actionSerial = 0;
         ViewModelAction action = ViewModelAction::Melee;
-        // A solo run's talent the arms show (cleave, whirlwind, charge, blink ...): FirstPersonViewModel plays its clip.
+        // A solo run's talent the arms show (cleave, whirlwind, charge, blink ...): FirstPersonViewModel plays its clip,
+        // talentRepeats times in a row at talentRate (a turn-based Whirlwind's spins; 1 and 1 otherwise).
         uint32_t talentSerial = 0;
         std::string talentClip;
+        uint32_t talentRepeats = 1;
+        float talentRate = 1.0f;
         // A talent whose strike waits for its clip's blow as a swing does (swingWaiting): Cleave lands mid-swing, at
         // the blow's release (GameplayInteractionController).
         std::optional<uint32_t> talentAtBlow;
@@ -683,9 +700,11 @@ public:
     {
         return m_viewModelLink;
     }
-    void noteViewModelTalent(const std::string &clip)
+    void noteViewModelTalent(const std::string &clip, uint32_t repeats = 1, float rate = 1.0f)
     {
         m_viewModelLink.talentClip = clip;
+        m_viewModelLink.talentRepeats = repeats;
+        m_viewModelLink.talentRate = rate;
         ++m_viewModelLink.talentSerial;
     }
     void noteViewModelAction(ViewModelAction action)

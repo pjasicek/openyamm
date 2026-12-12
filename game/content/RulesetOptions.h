@@ -13,6 +13,11 @@ namespace OpenYAMM::Game
 // (devdocs/maw/HANDOFF.md §3.1). Chosen at new game and carried by the save.
 inline constexpr const char *StandardRulesetId = "mmerge";
 inline constexpr const char *MawRulesetId = "maw";
+// The layers (devdocs/GAME_MODES.md): content packages (engine/layers/<id>/layer.yml) every game plays with, under
+// every ruleset (no choice; the user, 2026-12-11). The Summoner class is the first; the Barbarian, the Jarl and the
+// Marksman are the second (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md).
+inline constexpr const char *AdvancedClassesLayerId = "advanced_classes";
+inline constexpr const char *SummonerLayerId = "summoner";
 
 // The enum values are stored in saves; never renumber them.
 enum class RulesetDifficulty : uint8_t
@@ -210,13 +215,17 @@ std::string rulesetLootFilterValue(const RulesetLootFilter &filter);
 // Saves before version 126 stored MAW's own filter, a rarity (0 off, 1 Common .. 6 Primordial) at or below which every
 // drop turned into gold: the nearest preset.
 RulesetLootFilter rulesetLootFilterFromLegacyRarity(uint8_t rarity);
+// Every layer, by id in id order: the packages every game loads (GameDataLoader), whatever its ruleset.
+const std::vector<std::string_view> &rulesetLayers();
+bool isRulesetLayer(std::string_view id);
 // Applies colon-separated option ids in any order: difficulties, progressions, challenge modes, "randomizer",
-// "friendlyfire" and "nobow" or "bow" (the preferences) ("hell:horizontal"). False on an unknown id.
+// "friendlyfire" and "nobow" or "bow" (the preferences) ("hell:horizontal"). A layer id ("summoner") changes nothing:
+// it is accepted for the scenarios written while a layer was a choice (devdocs/maw/solo_sim). False on an unknown id.
 bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options);
 // False when a stored value is outside its enum, as in a damaged save.
 bool rulesetOptionsValid(const RulesetOptions &options);
 
 // The Load-screen badge, such as "MAW · Hell difficulty · Horizontal progression" or
-// "MAW · Nightmare difficulty · Free progression · Doom"; empty for Standard.
+// "MAW · Nightmare difficulty · Free progression · Doom"; for Standard only "Solo run", empty without it.
 std::string describeRulesetSelection(const RulesetSelection &selection, const std::string &rulesetName);
 }

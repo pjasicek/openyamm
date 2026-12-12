@@ -10,6 +10,7 @@
 namespace OpenYAMM::Game
 {
 class ClassSkillTable;
+class GameDataRepository;
 struct CharacterDollEntry;
 struct MergedRaceSkillOverride;
 
@@ -96,6 +97,31 @@ constexpr size_t CreationStatCount = 7;
 // Might, Intellect, Personality, Endurance, Accuracy, Speed, Luck.
 const std::array<const char *, CreationStatCount> &creationStatNames();
 
+// Creation's attribute rules: an attribute starts at NeutralBaseStatValue; a race that starts one higher buys 2 with a
+// bonus point up to BoostedMaximumStatValue, one that starts it lower pays 2 points a +1, and race_starting_stats may
+// set its own steps and maximum.
+constexpr int NeutralBaseStatValue = 11;
+constexpr int MaximumStatValue = 25;
+constexpr int BoostedMaximumStatValue = 34;
+
+struct RaceStatRule
+{
+    int baseStep = 1;
+    int droppedStep = 1;
+    int maximumValue = MaximumStatValue;
+};
+
+RaceStatRule raceRuleForBaseStat(int baseStatValue);
+std::array<RaceStatRule, CreationStatCount> raceRulesForData(
+    const GameDataRepository *pGameData, const std::string &raceName, const std::array<int, CreationStatCount> &baseStats);
+// A race as the sheet names it, in the interface language ("DarkElf" as "Dark Elf").
+std::string raceDisplayName(const std::string &race);
+// The race's starting attributes; NeutralBaseStatValue each for a race the table lacks.
+std::array<int, CreationStatCount> raceStartingStats(const GameDataRepository *pGameData, const std::string &raceName);
+// The race card's attribute lines for these starting attributes.
+std::array<RaceStatLine, CreationStatCount> raceStatLines(
+    const GameDataRepository *pGameData, const std::string &raceName, const std::array<int, CreationStatCount> &baseStats);
+
 // The race card: attributes that differ from the even 1-for-1 rule (attributes alike share a line), the race's skill
 // rules grouped by effect, then the ruleset's notes.
 std::vector<RaceCardLine> raceCardLines(
@@ -105,6 +131,10 @@ std::vector<RaceCardLine> raceCardLines(
     uint32_t raceId,
     const ClassSkillTable &table,
     const std::vector<std::string> &notes);
+// A character's race card as the class view shows it in game: the race's starting attributes, its skill rules and the
+// ruleset's notes for the character; empty for a race the tables lack.
+std::vector<RaceCardLine> characterRaceCardLines(
+    const GameDataRepository &data, uint32_t raceId, const std::vector<std::string> &notes);
 
 // The marker shown for an attribute on the sheet: +1 when a bonus point buys more than 1, -1 when +1 costs more than
 // a point, 0 otherwise; and its explanation.

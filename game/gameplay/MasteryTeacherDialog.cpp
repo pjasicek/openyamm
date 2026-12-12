@@ -7,6 +7,7 @@
 #include "game/party/Party.h"
 #include "game/rules/GameRules.h"
 
+#include <algorithm>
 #include <cctype>
 
 namespace OpenYAMM::Game
@@ -171,7 +172,8 @@ int masteryTeacherCost(const std::string &skillName, SkillMastery targetMastery)
             || canonicalSkill == "EarthMagic"
             || canonicalSkill == "SpiritMagic"
             || canonicalSkill == "MindMagic"
-            || canonicalSkill == "BodyMagic")
+            || canonicalSkill == "BodyMagic"
+            || canonicalSkill == "Summoning")
         {
             return 1000;
         }
@@ -235,7 +237,8 @@ int masteryTeacherCost(const std::string &skillName, SkillMastery targetMastery)
             || canonicalSkill == "EarthMagic"
             || canonicalSkill == "SpiritMagic"
             || canonicalSkill == "MindMagic"
-            || canonicalSkill == "BodyMagic")
+            || canonicalSkill == "BodyMagic"
+            || canonicalSkill == "Summoning")
         {
             return 4000;
         }
@@ -311,6 +314,7 @@ int masteryTeacherCost(const std::string &skillName, SkillMastery targetMastery)
             || canonicalSkill == "LightMagic"
             || canonicalSkill == "DarkMagic"
             || canonicalSkill == "ArcaneMagic"
+            || canonicalSkill == "Summoning"
             || canonicalSkill == "Merchant"
             || canonicalSkill == "Dodging"
             || canonicalSkill == "Unarmed"
@@ -476,13 +480,35 @@ std::string joinPromotionClassNames(const std::vector<std::string> &classNames)
 }
 }
 
-std::optional<MasteryTeacherEvaluation> evaluateMasteryTeacherTopic(
+std::vector<std::string> masteryTeacherTopicExtraSkills(
     uint32_t topicId,
     const Party &party,
     const ClassSkillTable &classSkillTable,
-    const NpcDialogTable &npcDialogTable,
     const MergedTeacherTopicTable *pTeacherTopicTable
 )
+{
+    const std::optional<MasteryTeacherTopicDefinition> teacherTopic =
+        resolveMasteryTeacherTopic(topicId, pTeacherTopicTable);
+    const Character *pMember = party.activeMember();
+
+    if (!teacherTopic || pMember == nullptr || canonicalSkillName(teacherTopic->skillName) != "FireMagic"
+        || classSkillTable.getHighestPromotionCap(pMember->className, "Summoning") == SkillMastery::None)
+    {
+        return {};
+    }
+
+    return {"Summoning"};
+}
+
+namespace
+{
+// The topic's lesson, or with `skillName` (one of its extra skills) that skill's at the topic's price and skill rule.
+std::optional<SkillMasteryTrainingRequest> masteryTeacherTopicRequest(
+    uint32_t topicId,
+    const Party &party,
+    const ClassSkillTable &classSkillTable,
+    const MergedTeacherTopicTable *pTeacherTopicTable,
+    const std::string &skillName)
 {
     const std::optional<MasteryTeacherTopicDefinition> teacherTopic =
         resolveMasteryTeacherTopic(topicId, pTeacherTopicTable);
@@ -492,13 +518,48 @@ std::optional<MasteryTeacherEvaluation> evaluateMasteryTeacherTopic(
         return std::nullopt;
     }
 
-    const SkillMasteryTrainingRequest request = {
+    SkillMasteryTrainingRequest request = {
         .skillName = teacherTopic->skillName,
         .targetMastery = teacherTopic->targetMastery,
         .requiredGold = teacherTopic->requiredGold,
         .requiredSkill = teacherTopic->requiredSkill,
     };
-    return evaluateSkillMasteryTraining(request, party, party.activeMemberIndex(), classSkillTable, npcDialogTable);
+
+    if (!skillName.empty())
+    {
+        const std::vector<std::string> extraSkills =
+            masteryTeacherTopicExtraSkills(topicId, party, classSkillTable, pTeacherTopicTable);
+
+        if (std::find(extraSkills.begin(), extraSkills.end(), skillName) == extraSkills.end())
+        {
+            return std::nullopt;
+        }
+
+        request.skillName = skillName;
+    }
+
+    return request;
+}
+}
+
+std::optional<MasteryTeacherEvaluation> evaluateMasteryTeacherTopic(
+    uint32_t topicId,
+    const Party &party,
+    const ClassSkillTable &classSkillTable,
+    const NpcDialogTable &npcDialogTable,
+    const MergedTeacherTopicTable *pTeacherTopicTable,
+    const std::string &skillName
+)
+{
+    const std::optional<SkillMasteryTrainingRequest> request =
+        masteryTeacherTopicRequest(topicId, party, classSkillTable, pTeacherTopicTable, skillName);
+
+    if (!request)
+    {
+        return std::nullopt;
+    }
+
+    return evaluateSkillMasteryTraining(*request, party, party.activeMemberIndex(), classSkillTable, npcDialogTable);
 }
 
 std::optional<MasteryTeacherEvaluation> evaluateSkillMasteryTraining(
@@ -667,25 +728,20 @@ bool applyMasteryTeacherTopic(
     const ClassSkillTable &classSkillTable,
     const NpcDialogTable &npcDialogTable,
     const MergedTeacherTopicTable *pTeacherTopicTable,
-    std::string &message
+    std::string &message,
+    const std::string &skillName
 )
 {
-    const std::optional<MasteryTeacherTopicDefinition> teacherTopic =
-        resolveMasteryTeacherTopic(topicId, pTeacherTopicTable);
+    const std::optional<SkillMasteryTrainingRequest> request =
+        masteryTeacherTopicRequest(topicId, party, classSkillTable, pTeacherTopicTable, skillName);
 
-    if (!teacherTopic)
+    if (!request)
     {
         return false;
     }
 
-    const SkillMasteryTrainingRequest request = {
-        .skillName = teacherTopic->skillName,
-        .targetMastery = teacherTopic->targetMastery,
-        .requiredGold = teacherTopic->requiredGold,
-        .requiredSkill = teacherTopic->requiredSkill,
-    };
     return applySkillMasteryTraining(
-        request, party, party.activeMemberIndex(), classSkillTable, npcDialogTable, message);
+        *request, party, party.activeMemberIndex(), classSkillTable, npcDialogTable, message);
 }
 
 int masteryTeacherStandardCost(const std::string &skillName, SkillMastery targetMastery)

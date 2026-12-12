@@ -46,10 +46,38 @@ bool memberCanStayInTurnQueue(const Character &member)
 }
 
 // A hidden or resting monster waits outside the queue, so a surprise stays one in turn-based mode too (K-24): its
-// group joins when an event shows or wakes it, or a blow wakes it.
+// group joins when an event shows or wakes it, or a blow wakes it. The local party's pets take their turns too.
 bool actorCanEnterTurnQueue(const GameplayRuntimeActorState &actor)
 {
-    return !actor.isDead && actor.hostileToParty && !actor.isInvisible && !actor.dormant;
+    const bool localPet = actor.petKind != SummonedPetKind::None && actor.petOwnerPlayer == LocalPlayer;
+    return !actor.isDead && (actor.hostileToParty || localPet) && !actor.isInvisible && !actor.dormant;
+}
+
+// A pet takes its turn right after its summoner's (the owner's queued initiative; Character entries go first on a
+// tie), else at `initiative`.
+int petTurnInitiative(
+    const IGameplayWorldRuntime &worldRuntime,
+    size_t actorIndex,
+    const std::vector<TurnBasedCombatRuntime::QueueEntry> &queue,
+    int initiative)
+{
+    GameplayRuntimeActorState actor = {};
+
+    if (!worldRuntime.actorRuntimeState(actorIndex, actor) || actor.petKind == SummonedPetKind::None)
+    {
+        return initiative;
+    }
+
+    for (const TurnBasedCombatRuntime::QueueEntry &entry : queue)
+    {
+        if (entry.kind == TurnBasedCombatRuntime::QueueEntry::Kind::Character
+            && int32_t(entry.id) == actor.summonerMemberIndex)
+        {
+            return entry.initiative;
+        }
+    }
+
+    return initiative;
 }
 
 bool actorIsNearParty(
@@ -940,7 +968,8 @@ void TurnBasedCombatRuntime::rebuildInitialQueue(
             m_queue.push_back(QueueEntry{
                 .kind = QueueEntry::Kind::Actor,
                 .id = actorIndex,
-                .initiative = roll < 33u ? 1 : roll < 66u ? 3 : 5,
+                .initiative =
+                    petTurnInitiative(*pWorldRuntime, actorIndex, m_queue, roll < 33u ? 1 : roll < 66u ? 3 : 5),
             });
             ++queuedActors;
         }
@@ -996,7 +1025,7 @@ void TurnBasedCombatRuntime::addArrivedCombatants(const Party &party, const IGam
             m_queue.push_back(QueueEntry{
                 .kind = QueueEntry::Kind::Actor,
                 .id = actorIndex,
-                .initiative = ArrivedActorInitiative,
+                .initiative = petTurnInitiative(*pWorldRuntime, actorIndex, m_queue, ArrivedActorInitiative),
             });
             GAMEPLAY_DEBUG_TRACE("turn_based_actor_joined actor=" + std::to_string(actorIndex));
         }
@@ -1240,9 +1269,11 @@ void TurnBasedCombatRuntime::beginReadyActorActions(Party *pParty, IGameplayWorl
             continue;
         }
 
-        // OE: an actor acts when its initiative runs out, then waits its own monster recovery.
+        // OE: an actor acts when its initiative runs out, then waits its own monster recovery; a Summoner's pet waits
+        // for its summoner's next turn and acts right after it.
         pWorldRuntime->grantTurnBasedActorAction(entry.id);
-        entry.initiative = std::max(1, pWorldRuntime->turnBasedActorRecoveryTicks(entry.id));
+        entry.initiative = std::max(1, petTurnInitiative(
+            *pWorldRuntime, entry.id, m_queue, pWorldRuntime->turnBasedActorRecoveryTicks(entry.id)));
         ++grantedActors;
     }
 

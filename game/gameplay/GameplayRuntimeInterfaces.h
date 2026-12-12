@@ -7,6 +7,7 @@
 #include "game/gameplay/GameplayWorldInteraction.h"
 #include "game/gameplay/GameplayWorldPoint.h"
 #include "game/gameplay/HouseDoors.h"
+#include "game/gameplay/SummonerPetRules.h"
 #include "game/items/WorldItemShape.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
@@ -28,6 +29,11 @@
 
 namespace OpenYAMM::Game
 {
+namespace SummonerPetLooks
+{
+struct Counts;
+}
+
 // How far ahead of the party MAW's gather key tries to put what it brings, the nearer ones when a wall or a drop is in
 // the way of the farther; at the party's feet when none will do.
 inline constexpr std::array<float, 3> LootGatherDistances = {192.0f, 128.0f, 64.0f};
@@ -212,6 +218,22 @@ struct GameplayActorArcaneState
     // Time Stop: the monster is frozen, its AI, movement, animation and other timers with it. Real seconds the world
     // runs down itself (IGameplayWorldRuntime::timeStop), not the actor's spell timers, and only while it lives.
     float timeStopRemainingSeconds = 0.0f;
+    // Bulwark (a Summoner's spell): the monster attacks the pet body tauntActorId before any other target while the
+    // time runs and the pet lives.
+    float tauntRemainingSeconds = 0.0f;
+    uint32_t tauntActorId = 0;
+};
+
+// How a push treats the actor's hit reaction (IGameplayWorldRuntime::pushActor).
+enum class ActorPushStagger : uint8_t
+{
+    // It staggers whatever it was doing: Force Wave, MAW's dragon bites, Thunderclap.
+    Force,
+    // By the ordinary hit-reaction rules (a never-stagger monster, monster modifiers, a wind-up, MAW's limit on
+    // ranged reactions): the Jarl's blows.
+    Normal,
+    // The push alone.
+    None,
 };
 
 struct GameplayRuntimeActorState
@@ -274,6 +296,11 @@ struct GameplayRuntimeActorState
     bool combatTargetingParty = false;
     // The party member whose spell summoned the actor, -1 for none.
     int32_t summonerMemberIndex = -1;
+    // The body of a Summoner's pet and the player whose party it serves (SummonerPetRuntime); None for other actors.
+    SummonedPetKind petKind = SummonedPetKind::None;
+    PlayerId petOwnerPlayer = LocalPlayer;
+    // A pet's resistance on top of each of its row's, from its summoner's Summoning mastery (petBodyResistance).
+    int petResistanceBonus = 0;
     int currentHp = 0;
     int maxHp = 0;
     // What the ruleset resolved for the actor (empty under Standard).
@@ -395,12 +422,16 @@ enum class GameplayActorArcaneEffectKind : uint8_t
     Root,
     // Time Stop's freeze for `seconds`.
     TimeStop,
+    // Bulwark: the monster attacks the pet body `sourceActorId` for `seconds` (a new taunt replaces an older one).
+    Taunt,
 };
 
 struct GameplayActorArcaneEffect
 {
     GameplayActorArcaneEffectKind kind = GameplayActorArcaneEffectKind::Mark;
     float seconds = 0.0f;
+    // Taunt: the pet body it must attack.
+    uint32_t sourceActorId = 0;
     // Mark: its percent and whether it jumps on death.
     int percent = 0;
     bool jumps = false;
@@ -526,6 +557,68 @@ struct GameplayActorTargetPolicyState
     uint32_t actorId = 0;
     // The monster that last hit it (the original's lastCharacterIdToHit): it fights that one back at long range.
     std::optional<uint32_t> lastActorAttackerId;
+    // The body of a Summoner's pet (SummonerPetRules.h), None for any other actor.
+    SummonedPetKind petKind = SummonedPetKind::None;
+    // Hostile to the party and aware of it: a fight a pet may join (it never starts one).
+    bool engagedWithParty = false;
+    // A pet's taunt reach (PetActorOrders::tauntReach; SummonerPetRules petTaunts), 0 for any other actor.
+    float petTauntReach = 0.0f;
+    // A monster under a pet's Bulwark: the pet body it attacks before any other target (0: none).
+    uint32_t tauntedByActorId = 0;
+};
+
+// A pet body to put beside its summoner (IGameplayWorldRuntime::spawnPetBody).
+struct GameplayPetBodyRequest
+{
+    SummonedPetKind kind = SummonedPetKind::None;
+    PlayerId ownerPlayer = LocalPlayer;
+    uint32_t ownerMemberIndex = 0;
+    int16_t monsterId = 0;
+    PetBodyNumbers numbers;
+    int currentHp = 1;
+    float x = 0.0f;
+    float y = 0.0f;
+    float z = 0.0f;
+    // Its model's size against its binding's (a Greater Summoning champion's 1.5); 0 for its own.
+    float drawScale = 0.0f;
+};
+
+// What the party's spells keep on a pet body (SummonerPetRuntime -> IGameplayWorldRuntime::updatePetBody): its ward
+// when the party set it (a cast, its end; the body's own ward otherwise comes back to the record), Empower Ally's Haste
+// (the body's Haste lasts at least this long), and damage Spirit Link moved to it (the ward takes it first; it never
+// leaves the body below 1 HP). The ward lives on the body, not saved with the map (the record keeps it).
+struct PetBodyEffects
+{
+    std::optional<int> wardHp;
+    float hasteSeconds = 0.0f;
+    int pendingDamage = 0;
+    // Last Stand: the body dies now, for its summoner.
+    bool kill = false;
+};
+
+// A pet body as the world has it (IGameplayWorldRuntime::collectPetBodies).
+struct GameplayPetBodyState
+{
+    uint32_t actorId = 0;
+    SummonedPetKind kind = SummonedPetKind::None;
+    PlayerId ownerPlayer = LocalPlayer;
+    int32_t ownerMemberIndex = -1;
+    int currentHp = 0;
+    bool dead = false;
+    float x = 0.0f;
+    float y = 0.0f;
+    float z = 0.0f;
+    // Its body: radius, height and whether it flies (its monster row's Fly).
+    float radius = 0.0f;
+    float height = 0.0f;
+    bool flies = false;
+    // The actor it fights now (0: none), and whether the party's Attack command ended for it (the target died, went
+    // or passed the leash) since the last orders.
+    uint32_t targetActorId = 0;
+    uint32_t attackActorId = 0;
+    bool attackEnded = false;
+    // Its Ward Ally shield left.
+    int wardHp = 0;
 };
 
 struct GameplayActorTargetPolicyResult
@@ -726,6 +819,8 @@ enum class GameplayActorHitDebuff : uint8_t
     Silence,
     MoveSlow,
     Demoralize,
+    // The Barbarian's Terrify: the monster flees (as under Mass Fear), until damage from the party frees it.
+    Fear,
 };
 
 struct GameplayCombatActorInfo
@@ -782,6 +877,10 @@ struct GameplayPartyAttackProjectileRequest
     ShieldHitModifiers shieldModifiers;
     // Resisted by the lower of the monster's physical and fire resistance (MAW's Grandmaster fire arrows).
     bool weakerOfPhysicalAndFire = false;
+    // The shot's Elemental infusion (CharacterAttackResult::infusionDamage), joining its damage at a monster
+    // struck directly.
+    int infusionDamage = 0;
+    CombatDamageType infusionType = CombatDamageType::Physical;
     // The radius the missile's damage reaches around its impact (Carnage arrows); 0 strikes only what it hits.
     float explosionRadius = 0.0f;
     // The shot's damage range, rolled again for each monster its blast reaches (Carnage arrows); 0: its one damage.
@@ -885,6 +984,8 @@ struct ReplicaActorPose
         // A detonate modifier's charge, and the short hold after its blast (GameplayActorModifiers::DetonatePhase).
         DetonateCharging = 1 << 5,
         DetonateBlasted = 1 << 6,
+        // A Summoner's pet with a Ward Ally shield (its look holds on the body while it lasts).
+        PetWarded = 1 << 7,
     };
 
     uint16_t actorIndex = 0;
@@ -911,6 +1012,41 @@ struct ReplicaActorPose
     uint8_t attackAbility = 0;
     uint8_t skirmishPhase = 0;
     uint8_t flags = 0;
+};
+
+// A Summoner's look a co-op host's world showed, as its guests' replicas show it too
+// (IGameplayWorldRuntime::takeReplicaWorldLooks): a Summoning spell's burst at a point, its look on a pet, or a pet's
+// summoning circle (appearing) or fade at a point.
+struct ReplicaWorldLook
+{
+    enum class Kind : uint8_t
+    {
+        SpellArea,
+        ActorBuff,
+        PetSummon,
+    };
+
+    Kind kind = Kind::SpellArea;
+    // The spell whose look it is (a pet's: SummonerPetLooks::lookSpellId).
+    uint32_t spellId = 0;
+    // ActorBuff: the actor it shows on.
+    uint32_t actorIndex = 0;
+    // PetSummon: a circle (true) or a fade (false), and the look's seed.
+    bool appearing = false;
+    uint32_t seed = 0;
+    float x = 0.0f;
+    float y = 0.0f;
+    float z = 0.0f;
+    // SpellArea: the look's facing and its size (1 as authored; 0 from an older host's game, read as 1);
+    // PetSummon: the body's height.
+    float yawRadians = 0.0f;
+    float height = 0.0f;
+    // SpellArea: how long the look's own looping sound holds from now (Whirlwind's loop: a turn-based turn's spins);
+    // 0 for its usual time (one spin interval).
+    float soundSeconds = 0.0f;
+    // Not sent: the guest whose own game already showed the look (its Whirlwind swirl, playGuestWorldLook); the host
+    // sends it to the other guests only. LocalPlayer: to every guest.
+    PlayerId shownBy = LocalPlayer;
 };
 
 // A place the local party stepped on that runs an event (a pressure plate): a replica names it to its host, which
@@ -1273,6 +1409,12 @@ public:
         static_cast<void>(y);
         static_cast<void>(footZ);
     }
+    // Places a flying party at a point in the air, flying on (a Swap with a flying pet); a world that keeps no party
+    // in the air places it as teleportParty does.
+    virtual void teleportPartyFlying(float x, float y, float footZ)
+    {
+        teleportParty(x, y, footZ);
+    }
     // The map's placed ambient sounds (devdocs/AMBIENT_SOUNDS.md), or none.
     virtual const std::vector<WorldAmbientSound> *ambientSounds() const
     {
@@ -1376,6 +1518,14 @@ public:
         (void)radius;
         (void)seconds;
     }
+    // A guest's replica keeps a pet command of its player for the host (ReplicaWorldCalls::petOrder), which runs the
+    // pets; nothing on any other world.
+    virtual void replicaPetOrder(uint8_t command, uint32_t targetActorId, float targetDistance)
+    {
+        (void)command;
+        (void)targetActorId;
+        (void)targetDistance;
+    }
     virtual bool turnBasedActorActionInProgress() const
     {
         return false;
@@ -1408,6 +1558,13 @@ public:
         (void)y;
         (void)z;
         return std::nullopt;
+    }
+    // The floor a walking monster may stand on under (x, y) near height z (eventFloorHeight's), or none: off the map,
+    // or water it would sink in. A Summoner's walking pet keeps its spot there under a flying party and waits on the
+    // shore while the party is over water (SummonerPetRuntime).
+    virtual std::optional<float> walkerFloorHeight(float x, float y, float z) const
+    {
+        return eventFloorHeight(x, y, z);
     }
     // Turn-based combat: what the original's timed effects run once per completed turn, by the turn's game time in
     // equivalent real seconds, never by frame time: the monsters' spell effects (stun, paralysis, slow, their buffs),
@@ -1703,6 +1860,92 @@ public:
         float y,
         float z,
         int32_t summonerMemberIndex) = 0;
+    // A Summoner's pets' bodies (SummonerPetRuntime, devdocs/plans/SUMMONER_IMPLEMENTATION.md "Pets"). A body is an
+    // allied actor (it fights for the party and never expires) marked with its kind and its owner, whose numbers and
+    // orders the runtime sets each frame. Worlds without actors have none; a replica world (a co-op guest) never
+    // spawns or changes one: its host's runs them.
+    virtual std::optional<uint32_t> spawnPetBody(const GameplayPetBodyRequest &request)
+    {
+        (void)request;
+        return std::nullopt;
+    }
+    // Every pet body of the map that has not been removed, living or dead.
+    virtual void collectPetBodies(std::vector<GameplayPetBodyState> &bodies) const
+    {
+        bodies.clear();
+    }
+    // Sets a living body's orders and numbers, its HP when `hp` is given (a rest's heal), and what the party's spells
+    // keep on it (PetBodyEffects). False when the actor is no living pet body.
+    virtual bool updatePetBody(
+        uint32_t actorId,
+        const PetActorOrders &orders,
+        const PetBodyNumbers &numbers,
+        std::optional<int> hp,
+        const PetBodyEffects &effects)
+    {
+        (void)actorId;
+        (void)orders;
+        (void)numbers;
+        (void)hp;
+        (void)effects;
+        return false;
+    }
+    // A party spell's buff look on an actor (its creature_buff aura, engine/effects/spell_auras.yml; the cast plays its
+    // sound): a Summoner's Ward, Mend or Empower on a pet. Presentation only.
+    virtual void showActorSpellBuff(size_t actorIndex, uint32_t spellId)
+    {
+        (void)actorIndex;
+        (void)spellId;
+    }
+    // A solo talent's look on an actor (its talents entry in engine/effects/spell_auras.yml): Feeding Frenzy on each
+    // of the hero's pets. Presentation only.
+    virtual void showActorTalentLook(size_t actorIndex, const std::string &talentId)
+    {
+        (void)actorIndex;
+        (void)talentId;
+    }
+    // Takes a body from the map (a dismissed or dead pet, a body its party no longer has): it vanishes, a living one
+    // with its fade (fade false: a sacrificed pet, whose burst shows instead).
+    virtual bool removePetBody(uint32_t actorId, bool fade = true)
+    {
+        (void)actorId;
+        (void)fade;
+        return false;
+    }
+    // Puts a living body on the floor near the point (a pet left behind).
+    virtual bool movePetBody(uint32_t actorId, float x, float y, float z)
+    {
+        (void)actorId;
+        (void)x;
+        (void)y;
+        (void)z;
+        return false;
+    }
+    // The Summoners' looks a host's world showed since the last call while other players play in it (a summoning
+    // circle or fade, a Summoning spell on a pet, its burst at a point): CoopSession sends them to the guests' games,
+    // whose replicas play them (playReplicaWorldLook). A pet's death and its ward are not among them: each game sees
+    // those on the body.
+    virtual std::vector<ReplicaWorldLook> takeReplicaWorldLooks()
+    {
+        return {};
+    }
+    virtual void playReplicaWorldLook(const ReplicaWorldLook &look)
+    {
+        (void)look;
+    }
+    // A host's world: a class ability's look the acting guest's own game showed (its Whirlwind swirl,
+    // ReplicaWorldCalls::areaLook), shown here and sent to the other guests (ReplicaWorldLook::shownBy). False for a
+    // look a guest may not send.
+    virtual bool playGuestWorldLook(const ReplicaWorldLook &look)
+    {
+        (void)look;
+        return false;
+    }
+    // Scenarios (assert pet_looks): how many of the Summoners' looks this world has played.
+    virtual const SummonerPetLooks::Counts *petLookCounts() const
+    {
+        return nullptr;
+    }
     // Debug and scenarios: the actor fires its attack or spell at the party now, through the path of an AI shot (a
     // true_aim monster's shot homes), with `damage`, regardless of range, recovery and sight. Worlds without support
     // return false.
@@ -1710,6 +1953,14 @@ public:
     {
         (void)actorIndex;
         (void)ability;
+        (void)damage;
+        return false;
+    }
+    // Scenarios: a physical blow on the actor from no one (as a monster's, not the party's: no friendly-fire rule, no
+    // hostility, no reward), e.g. on a Summoner's pet the party's own hits never touch. False when nothing landed.
+    virtual bool debugDamageActorUnattributed(size_t actorIndex, int damage)
+    {
+        (void)actorIndex;
         (void)damage;
         return false;
     }
@@ -1757,14 +2008,35 @@ public:
         (void)effect;
         return false;
     }
-    // Pushes a living actor about `distance` units along the unit direction, staggering it whatever it was doing
-    // (MAW's dragon bites); false for a dead actor or where the world cannot.
-    virtual bool pushActor(size_t actorIndex, float directionX, float directionY, float distance)
+    // Pushes a living actor about `distance` units along the unit direction, with the stagger the mode asks
+    // (ActorPushStagger: Force staggers it whatever it was doing, as MAW's dragon bites and Force Wave). Walls stop
+    // it; a living walker is never pushed over a drop, into water or lava (a swimmer aside) or the void. False for a
+    // dead actor or where the world cannot.
+    virtual bool pushActor(
+        size_t actorIndex, float directionX, float directionY, float distance, ActorPushStagger stagger)
     {
         (void)actorIndex;
         (void)directionX;
         (void)directionY;
         (void)distance;
+        (void)stagger;
+        return false;
+    }
+    // The horizontal distance between the acting party's centre and a living actor's within which the actor's melee
+    // reaches the party (its radius, the party's and its melee range: MM9's attack reach for an MM9 walker); nothing
+    // for a dead actor or where the world cannot tell.
+    virtual std::optional<float> actorPartyMeleeReach(size_t actorIndex) const
+    {
+        (void)actorIndex;
+        return std::nullopt;
+    }
+    // A critical blow's interrupt (the Jarl's knockback): a living actor winding up an attack staggers by force, at
+    // most once per cooldownSeconds of game time per actor (the actor keeps the time; 0: no cooldown of its own). A
+    // monster that never staggers and an actor that is not attacking are left alone (false).
+    virtual bool interruptActorWindUp(size_t actorIndex, float cooldownSeconds)
+    {
+        (void)actorIndex;
+        (void)cooldownSeconds;
         return false;
     }
     // Dashes the party `distance` units along the unit direction over a third of a second, with the world's collision
@@ -1939,15 +2211,21 @@ public:
     }
     // A spell's area look at a point: the impact effect its recipe binds (engine/effects/projectiles.yml), turned by
     // yawRadians about +Z (a cone's effect points along its +X), and its sound where one belongs there (Spell
-    // Reaver's burst; Arcane Cage's look and sound are its bars breaking, played where a cage ends). Presentation
-    // only; nothing in worlds without effects.
-    virtual void spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians)
+    // Reaver's burst; Arcane Cage's look and sound are its bars breaking, played where a cage ends). scale sizes the
+    // look (Terrify's ring follows its radius). Presentation only; nothing in worlds without effects.
+    // soundSeconds: how long the look's own looping sound holds (Whirlwind's loop; 0 its usual one spin interval). A
+    // co-op guest's own class ability look outside its try (Whirlwind's swirl: the guest strikes its spins itself)
+    // shows at once and goes to its host, which shows it to everyone else (playGuestWorldLook).
+    virtual void spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians, float scale = 1.0f,
+        float soundSeconds = 0.0f)
     {
         (void)spellId;
         (void)x;
         (void)y;
         (void)z;
         (void)yawRadians;
+        (void)scale;
+        (void)soundSeconds;
     }
     // The Time Stop on the map as the screen shows it (its dial, tint and sounds): seconds left and its whole length,
     // both 0 when none runs. A co-op guest's replica reads it from its monsters.

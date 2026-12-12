@@ -2390,6 +2390,7 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
         bool hasHealthBar = false;
         bool healthBarFocused = false;
         bool healthBarAttacking = false;
+        bool petHealthBar = false;
         uint16_t healthBarStandingFrame = 0;
         float questMarkerZ = 0.0f;
     };
@@ -2481,12 +2482,15 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
     const float actorViewVerticalTangent = std::tan(view.m_viewVerticalFovDegrees * Pi / 360.0f);
     const float actorViewHorizontalTangent = actorViewVerticalTangent * actorViewAspectRatio;
 
-    // Offers a hostile actor whose body is in view (its centre relative to the camera and half extents) a health bar.
+    // Offers a hostile actor or a Summoner's pet whose body is in view (its centre relative to the camera and half
+    // extents) a health bar.
     const auto considerActorHealthBar =
         [&](BillboardDrawItem &drawItem, const OutdoorWorldRuntime::MapActorState &actor, size_t actorIndex,
             const bx::Vec3 &centerDelta, float halfWidth, float halfHeight)
         {
-            if (!renderCombatActorHealthBars || !actor.hostileToParty || actor.currentHp <= 0 || actor.maxHp <= 0)
+            const bool pet = actor.petKind != SummonedPetKind::None;
+            if (!renderCombatActorHealthBars || (!actor.hostileToParty && !pet) || actor.currentHp <= 0
+                || actor.maxHp <= 0)
             {
                 return;
             }
@@ -2497,6 +2501,15 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
                 || std::abs(bx::dot(centerDelta, cameraRight)) > centerDepth * actorViewHorizontalTangent + halfWidth
                 || std::abs(bx::dot(centerDelta, cameraUp)) > centerDepth * actorViewVerticalTangent + halfHeight)
             {
+                return;
+            }
+
+            if (pet)
+            {
+                drawItem.hasHealthBar = petHealthBarShown(
+                    view.settingsSnapshot().enemyHealthBarMode, drawItem.distanceSquared);
+                drawItem.petHealthBar = drawItem.hasHealthBar;
+                drawItem.healthBarFocused = focusedActor == actorIndex;
                 return;
             }
 
@@ -3542,7 +3555,7 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
         {
             view.m_pendingEnemyHealthBars.push_back({item.actorIndex, {item.x, item.y, item.z},
                 {item.x, item.y, item.questMarkerZ + 26.0f}, item.distanceSquared,
-                item.healthBarFocused, item.healthBarAttacking});
+                item.healthBarFocused, item.healthBarAttacking, item.petHealthBar});
         }
         else if (item.hasHealthBar)
         {
@@ -3563,7 +3576,8 @@ void OutdoorBillboardRenderer::renderActorPreviewBillboards(
                 * (1.0f - pStandingTexture->opacityMask.opaqueTopNormalized());
             const float anchorZ = item.z + (standingTop * pStandingFrame->scale + 26.0f) * item.heightScale;
             view.m_pendingEnemyHealthBars.push_back({item.actorIndex, {item.x, item.y, item.z},
-                {item.x, item.y, anchorZ}, item.distanceSquared, item.healthBarFocused, item.healthBarAttacking});
+                {item.x, item.y, anchorZ}, item.distanceSquared, item.healthBarFocused, item.healthBarAttacking,
+                item.petHealthBar});
         }
     }
 

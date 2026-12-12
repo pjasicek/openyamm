@@ -208,7 +208,8 @@ public:
     // Loot satchels: a slain creature's body, model or sprite, sinks and dissolves once it has come to rest, and a
     // satchel sized by its loot value takes its place (none for an empty corpse). Hover, picking and sprite hiding
     // then go through the satchel, as through an actor model. Off (the keep_corpses setting) keeps the bodies: they stay
-    // until looted, and turning it off brings back the bodies already gone.
+    // until looted, and turning it off brings back the bodies already gone. A body that burns up (a burn death_effect)
+    // keeps its satchel either way: nothing of it stays to loot.
     bool configureCorpseSatchels(const Engine::AssetFileSystem &assets, std::string &error);
     void setCorpseSatchels(bool enabled);
     void syncCorpseSatchels(const IGameplayWorldRuntime &world, float deltaSeconds);
@@ -304,8 +305,22 @@ public:
         float partyY);
     // Plays the impact effect the enhanced style binds to the spell's recipe at a point (Armageddon's strikes).
     // Returns false when nothing is bound (the classic style).
-    // The spell's bound impact effect at a point, turned by yawRadians about +Z.
-    bool spawnSpellImpactEffect(uint32_t spellId, float x, float y, float z, uint32_t seed, float yawRadians = 0.0f);
+    // The spell's bound impact effect at a point, turned by yawRadians about +Z and sized by scale; soundSeconds holds
+    // its own loop (Whirlwind's, noteWhirlwindSpin).
+    // Whirlwind's loop runs by the world's time (the world runtimes' updateWorld: it ends with the spins, also while
+    // nothing is drawn).
+    void updateWhirlwindLoop(float deltaSeconds);
+    bool spawnSpellImpactEffect(uint32_t spellId, float x, float y, float z, uint32_t seed, float yawRadians = 0.0f,
+        float scale = 1.0f, float soundSeconds = 0.0f);
+    // A spell's visual leap from one point to a creature (Thunder Rune's lightning jumping from the struck monster to
+    // the next): the flight its recipe binds (projectiles.yml), in a short quick arc, then the bound impact on the
+    // creature. False when nothing is bound (the classic style plays nothing).
+    bool spawnSpellJumpFx(
+        uint32_t spellId,
+        const std::array<float, 3> &origin,
+        size_t targetActorIndex,
+        const std::array<float, 3> &target,
+        uint32_t seed);
     // A creature's buff or heal on itself, as spawnActorDebuffFx.
     void spawnActorBuffFx(
         uint32_t spellId,
@@ -317,6 +332,28 @@ public:
         float frontDirectionX,
         float frontDirectionY,
         size_t actorIndex = static_cast<size_t>(-1));
+    // A Summoner's pet appearing in its summoning circle (a summon, a catch-up, Recall, a map change) or fading away
+    // (dismissed, its time up, dead): the creature_summon or creature_dismiss aura its summon spell binds
+    // (engine/effects/spell_auras.yml), at the body's feet and sized to it; it stays where it played. False when
+    // nothing is bound (the classic style plays nothing).
+    bool spawnPetSummonFx(
+        uint32_t summonSpellId,
+        bool appearing,
+        uint32_t seed,
+        float x,
+        float y,
+        float z,
+        float actorHeight);
+    // A solo talent's look on a creature (its creature_buff under talents in spell_auras.yml: Feeding Frenzy on each
+    // pet), following it. False when the talent binds none.
+    bool spawnActorTalentFx(
+        const std::string &talentId,
+        uint32_t seed,
+        float x,
+        float y,
+        float z,
+        float actorHeight,
+        size_t actorIndex);
     // Projectile visuals: engine/effects/projectiles.yml binds recipes (and monsters' variants of them) to named
     // flight, settled and impact effects that replace the recipe's trail particles, beam and impact burst, and may
     // override the native sprite and the flight light.
@@ -997,8 +1034,23 @@ private:
         float actorHeight,
         size_t actorIndex,
         EffectHandle *pHandle = nullptr);
+    // The named aura effect on a creature, as spawnActorAuraEffect.
+    bool spawnActorAuraById(
+        const std::string &effectId,
+        uint32_t seed,
+        float x,
+        float y,
+        float z,
+        float actorHeight,
+        size_t actorIndex,
+        EffectHandle *pHandle = nullptr);
     void cleanupSeenProjectileImpactIds(GameSession &session);
     void processNamedEffectAudio();
+    // Whirlwind's loop (ClassAbilityLooks::WhirlwindLoopSoundId): a spin's swirl starts it or keeps it going one spin
+    // interval longer (holdSeconds when given: a turn-based turn's spins), at the swirl; once that time is up it fades
+    // out and stops. One loop for the world's swirls.
+    void noteWhirlwindSpin(float x, float y, float z, float holdSeconds);
+    void stopWhirlwindLoop();
 
     float m_particleUpdateAccumulatorSeconds = 0.0f;
     ParticleSystem m_particleSystem;
@@ -1010,6 +1062,9 @@ private:
     Engine::ModelInstanceSystem m_models;
     GameAudioSystem *m_pNamedEffectAudioSystem = nullptr;
     std::unordered_map<NamedSoundKey, uint64_t, NamedSoundKeyHash> m_namedSoundInstances;
+    uint64_t m_whirlwindLoopInstance = 0;
+    float m_whirlwindLoopSecondsLeft = 0.0f;
+    float m_whirlwindLoopFadeLeft = 0.0f;
     std::vector<WorldFxGlowBillboard> m_glowBillboards;
     std::vector<WorldFxLightEmitter> m_lightEmitters;
     std::vector<WorldFxContactShadow> m_contactShadows;

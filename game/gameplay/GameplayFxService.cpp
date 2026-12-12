@@ -99,6 +99,7 @@ void GameplayFxService::clear()
     m_activeProjectileImpactPresentationStates.clear();
     m_endedProjectilePresentationStates.clear();
     m_pendingWorldEffects.clear();
+    m_pendingSpellJumps.clear();
     m_nextWorldEffectSeed = 1;
 }
 
@@ -516,11 +517,32 @@ void GameplayFxService::consumePendingEventFxRequests(GameplayScreenRuntime &run
     pEventRuntimeState->spellFxRequests.clear();
 }
 
+void GameplayFxService::queueSpellJump(
+    uint32_t spellId,
+    const std::array<float, 3> &origin,
+    size_t targetActorIndex,
+    const std::array<float, 3> &target)
+{
+    m_pendingSpellJumps.push_back({
+        .spellId = spellId,
+        .origin = origin,
+        .targetActorIndex = targetActorIndex,
+        .target = target,
+        .seed = m_nextWorldEffectSeed++,
+    });
+}
+
 void GameplayFxService::consumePendingWorldFxRequests(
     EventRuntimeState *pEventRuntimeState,
     WorldFxSystem &worldFxSystem,
     Engine::AssetFileSystem &assetFileSystem)
 {
+    for (const PendingSpellJump &jump : m_pendingSpellJumps)
+    {
+        worldFxSystem.spawnSpellJumpFx(jump.spellId, jump.origin, jump.targetActorIndex, jump.target, jump.seed);
+    }
+    m_pendingSpellJumps.clear();
+
     for (const PendingWorldEffect &request : m_pendingWorldEffects)
     {
         EffectSpawnParams params;

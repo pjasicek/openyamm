@@ -1087,7 +1087,13 @@ TEST_CASE("a refused gated artifact says who may wear it")
         == "Requires the Plate Armor skill");
 
     paladin.skills["PlateArmor"] = {"PlateArmor", 1, OpenYAMM::Game::SkillMastery::Normal};
-    CHECK(OpenYAMM::Game::GameMechanics::equipRefusalReason(paladin, *pSupremePlate, &dollType) == "Knights only");
+    // "Knights only", or with the advanced classes' layer loaded "Knight, Barbarian, Jarl only" (its lines follow the
+    // Knight's and pass the restriction).
+    const std::optional<std::string> knightsOnly =
+        OpenYAMM::Game::GameMechanics::equipRefusalReason(paladin, *pSupremePlate, &dollType);
+    REQUIRE(knightsOnly.has_value());
+    CHECK_EQ(knightsOnly, OpenYAMM::Game::ItemRuntime::wearRequirementText(*pSupremePlate));
+    CHECK(knightsOnly->rfind("Knight", 0) == 0);
 
     OpenYAMM::Game::Character champion = paladin;
     champion.className = "Champion";

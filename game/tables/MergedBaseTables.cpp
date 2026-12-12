@@ -1500,6 +1500,7 @@ std::string MergedNpcProfessionTable::nameAndTitle(const std::string &name, uint
         return Engine::localize(name);
     }
 
+    // The "profession" context: a language may name the job apart from the skill or house that shares its English.
     return Engine::tr("{name} the {profession}",
                       {{"name", Engine::localize(name)},
                        {"profession", Engine::localize(pProfession->profession, "profession")}});
@@ -1831,11 +1832,58 @@ const std::vector<MergedClassExtraEntry> &MergedClassExtraTable::entries() const
     return m_entries;
 }
 
+std::vector<ClassRecord> MergedClassExtraTable::classRecords() const
+{
+    std::vector<ClassRecord> records;
+
+    for (const MergedClassExtraEntry &entry : m_entries)
+    {
+        ClassRecord record;
+        record.id = entry.classId;
+        record.kind = entry.kind;
+        record.promotionStep = entry.promotionStep;
+        record.name = classNameFromClassExtraName(entry.note);
+        record.displayName = entry.note;
+        records.push_back(std::move(record));
+    }
+
+    return records;
+}
+
 const std::vector<std::string> *MergedCharacterSelectionTable::allowedClassesForRaceId(uint32_t raceId) const
 {
     const std::unordered_map<uint32_t, std::vector<std::string>>::const_iterator it =
         m_characterSelectionAllowedClassesByRaceId.find(raceId);
     return it != m_characterSelectionAllowedClassesByRaceId.end() ? &it->second : nullptr;
+}
+
+void MergedCharacterSelectionTable::addClassLike(
+    const std::string &className,
+    uint32_t classId,
+    const std::string &racesLike)
+{
+    const std::string like = canonicalClassName(racesLike);
+
+    for (auto &[raceId, classNames] : m_characterSelectionAllowedClassesByRaceId)
+    {
+        const bool offersLike = std::any_of(classNames.begin(), classNames.end(),
+            [&like](const std::string &name) { return canonicalClassName(name) == like; });
+
+        if (offersLike && std::find(classNames.begin(), classNames.end(), className) == classNames.end())
+        {
+            classNames.push_back(className);
+        }
+    }
+
+    for (MergedCharacterSelectionContinent &continent : m_characterSelectionContinents)
+    {
+        std::vector<uint32_t> &classIds = continent.availableClassIds;
+
+        if (std::find(classIds.begin(), classIds.end(), classId) == classIds.end())
+        {
+            classIds.push_back(classId);
+        }
+    }
 }
 
 const std::vector<MergedCharacterSelectionContinent> &

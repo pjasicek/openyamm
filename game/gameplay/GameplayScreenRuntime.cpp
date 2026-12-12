@@ -10,6 +10,7 @@
 #include "game/app/GameSession.h"
 #include "game/ui/MinimapClusterLayout.h"
 #include "game/ui/SoloHudLayout.h"
+#include "game/ui/TouchHudLayout.h"
 #include "game/audio/SoundIds.h"
 #include "game/debug/GameplayDebugTrace.h"
 #include "game/gameplay/GameplayItemService.h"
@@ -812,6 +813,21 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
         // right part would otherwise turn the camera.
         append("SoloUnitFrame");
     }
+    // The Summoner's pets: the Pet button (a tap is Attack, a long press the orders' ring) and a solo run's pet frames
+    // (a tap opens the ring) under the unit frame, as far down as three frames and the buff rows above them reach.
+    const Party *pPetParty = partyReadOnly();
+    if (pPetParty != nullptr && !pPetParty->summonedPets().empty())
+    {
+        append("OutdoorMobileButtonPet", GameplayTouchRole::HudLongPress);
+        const std::optional<ResolvedHudLayoutElement> unitFrame =
+            soloHud() ? resolveHudLayoutElement("SoloUnitFrame", width, height, 0, 0) : std::nullopt;
+        if (unitFrame)
+        {
+            const float scale = unitFrame->scale;
+            controls.push_back({GameplayTouchRole::HudLongPress, unitFrame->x + PetHud::SoloTouchFrameX * scale,
+                unitFrame->y + PetHud::SoloFrameY * scale, 134 * scale, (3 * PetHud::SoloFramePitch + 30) * scale});
+        }
+    }
     if (interactionState().followerPanelOpen)
     {
         append("OutdoorFollowerPanel");
@@ -936,6 +952,17 @@ bool GameplayScreenRuntime::soloHud() const
     return soloRun() || (m_pSettings != nullptr && m_pSettings->soloHudPreview);
 }
 
+bool GameplayScreenRuntime::petCompartmentShown() const
+{
+    const Party *pParty = partyReadOnly();
+    return pParty != nullptr && !pParty->summonedPets().empty() && !soloHud() && PetHud::barShown(petBarStyle());
+}
+
+PetHud::BarStyle GameplayScreenRuntime::petBarStyle() const
+{
+    return m_pSettings != nullptr ? m_pSettings->petBarStyle : PetHud::BarStyle::Compass;
+}
+
 bool GameplayScreenRuntime::firstPersonArmsShown() const
 {
     return soloHud() && !m_session.cinematicRuntime().takesOverView();
@@ -954,6 +981,11 @@ const SpecialItemEnchantTable *GameplayScreenRuntime::specialItemEnchantTable() 
 const ClassSkillTable *GameplayScreenRuntime::classSkillTable() const
 {
     return &m_session.data().classSkillTable();
+}
+
+const GameDataRepository &GameplayScreenRuntime::gameData() const
+{
+    return m_session.data();
 }
 
 const CharacterDollTable *GameplayScreenRuntime::characterDollTable() const
@@ -4511,6 +4543,30 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
                 rect->width -= unusedWidth;
             }
         }
+        // The pet orders' compartment (PetHudLayout.h) grows the bar while the party has a pet: at its right end, the
+        // grown bar centred again (the portraits keep their places on the bar); on touch screens at its left end, the
+        // portraits keeping their places on the screen.
+        if (!solo && petCompartmentShown())
+        {
+            const float growth = PetHud::barGrowth(petBarStyle()) * rect->scale;
+            const bool wholeBar = layoutId == "OutdoorGameplayBasebar" || layoutId == "MapProgressChannel";
+            if (touchHudLayout())
+            {
+                if (wholeBar)
+                {
+                    rect->x -= growth;
+                    rect->width += growth;
+                }
+            }
+            else
+            {
+                rect->x -= growth * 0.5f;
+                if (wholeBar)
+                {
+                    rect->width += growth;
+                }
+            }
+        }
     }
     // The top bar and the clock plate round the minimap; off a solo run the buff panels and movement indicators too.
     if (const std::optional<ResolvedHudLayoutElement> placed = minimapClusterRect(layoutId, screenWidth, screenHeight))
@@ -4545,6 +4601,21 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
     const HudLayoutElement *pElement = findHudLayoutElement(layoutId);
     while (pElement != nullptr)
     {
+        // A solo run's turn plate and Pass button stand right of the action bar where the bar reaches the plate's
+        // corner (the desktop column at the left edge); the touch layout keeps them apart already.
+        if (solo && pElement->id == "ObsidianTurnDock")
+        {
+            const std::optional<ResolvedHudLayoutElement> dock =
+                uiRuntime().resolveHudLayoutElement(pElement->id, screenWidth, screenHeight, 0, 0);
+            const std::optional<ResolvedHudLayoutElement> bar =
+                resolveHudLayoutElement("SoloActionBar", screenWidth, screenHeight, 0, 0);
+            if (dock && bar && bar->x < dock->x + dock->width && dock->x < bar->x + bar->width
+                && bar->y < dock->y + dock->height && dock->y < bar->y + bar->height)
+            {
+                rect->x += bar->x + bar->width + 6 * dock->scale - dock->x;
+            }
+            break;
+        }
         // The tabs under the minimap and their icons line up from the right edge without gaps.
         if (const std::optional<float> shift = minimapTabShift(pElement->id, screenWidth, screenHeight))
         {
@@ -4585,6 +4656,16 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
             break;
         }
         pElement = pElement->parentId.empty() ? nullptr : findHudLayoutElement(pElement->parentId);
+    }
+    // The touch Pet button stands over Spell where the context action's popup was: the popup rises above it.
+    if (layoutId == "OutdoorMobileContextActionButton" && touchHudLayout() && partyReadOnly() != nullptr
+        && !partyReadOnly()->summonedPets().empty())
+    {
+        if (const std::optional<ResolvedHudLayoutElement> pet =
+                resolveHudLayoutElement("OutdoorMobileButtonPet", screenWidth, screenHeight, 0, 0))
+        {
+            rect->y = std::min(rect->y, pet->y - rect->height - 4 * rect->scale);
+        }
     }
     return rect;
 }
@@ -5491,8 +5572,22 @@ void GameplayScreenRuntime::renderHudTextRuns(
         return;
     }
 
-    uiRuntime().renderHudFontLayerRuns(*font, font->shadowLayer(), runs, fontScale);
-    uiRuntime().renderHudFontLayerRuns(*font, hudFontMainLayer(*font, colorAbgr), runs, fontScale);
+    renderHudTextRuns(*font, colorAbgr, runs, fontScale);
+}
+
+void GameplayScreenRuntime::renderHudTextRuns(
+    const HudFontHandle &font,
+    uint32_t colorAbgr,
+    std::span<const GameplayHudTextRun> runs,
+    float fontScale) const
+{
+    if (runs.empty())
+    {
+        return;
+    }
+
+    uiRuntime().renderHudFontLayerRuns(font, font.shadowLayer(), runs, fontScale);
+    uiRuntime().renderHudFontLayerRuns(font, hudFontMainLayer(font, colorAbgr), runs, fontScale);
 }
 
 void GameplayScreenRuntime::resetHudTransientState() const

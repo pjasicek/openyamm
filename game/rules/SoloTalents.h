@@ -18,13 +18,15 @@ class Party;
 // from engine data_tables/talents.yml, the point economy and the locks. The talents' effects live in the MAW rules
 // (passives) and in game/gameplay/SoloTalentActions (actives); nothing here changes a rule by itself.
 // What a tree trains (talent tree v2, devdocs/solo_action/TALENT_TREE_V2_BUILD.md): weapon fighting, the bow (never a
-// dragon's breath), spells, and the few talents of any tree.
+// dragon's breath), spells, and the few talents of any tree. Command (the Summoner's path, devdocs/hotn/CLASSES.md
+// "Solo: the Command path") trains the pets, for a hero with the Summoning skill.
 enum class TalentTree : uint8_t
 {
     Arms,
     Archery,
     Arcana,
     Any,
+    Command,
 };
 
 enum class TalentKind : uint8_t
@@ -89,6 +91,8 @@ struct TalentDefinition
     float cooldownPerCast = 0.0f;
     // The rage an active needs and spends (the Arms path's bar; 0: none).
     float rageCost = 0.0f;
+    // The bond an active needs and spends (the Command path's meter; 0: none).
+    float bondCost = 0.0f;
     // Where a passive that grows with distance, from `distance`, reaches its value (`full_distance`; Long Shot).
     float fullDistance = 0.0f;
 };
@@ -105,6 +109,17 @@ struct SoloRageRules
     // A hit taken: this times the share of the character's full HP it took.
     float perOwnBar = 0.0f;
     // The most gained in one second, and what is lost a second while no hostile monster has noticed the character.
+    float limitPerSecond = 0.0f;
+    float drainPerSecond = 0.0f;
+};
+
+// The Command path's bond meter (`bond` in talents.yml): what one hit a pet lands or takes gives, the most gained in one
+// second, and what is lost a second while no hostile monster has noticed the hero.
+struct SoloBondRules
+{
+    float maximum = 0.0f;
+    float perHitDealt = 0.0f;
+    float perHitTaken = 0.0f;
     float limitPerSecond = 0.0f;
     float drainPerSecond = 0.0f;
 };
@@ -136,6 +151,8 @@ public:
     bool isPath(TalentTree tree) const;
     // The Arms path's rage bar; maximum 0 when the table has none.
     const SoloRageRules &rage() const;
+    // The Command path's bond meter; maximum 0 when the table has none.
+    const SoloBondRules &bond() const;
     // What the solo run's own cuts of a hit on the character leave of it together at the least (`damage_floor`; 0:
     // no floor).
     double damageFloor() const;
@@ -151,6 +168,7 @@ private:
     std::optional<double> m_experienceSurcharge;
     std::vector<TalentTree> m_paths;
     SoloRageRules m_rage;
+    SoloBondRules m_bond;
     double m_damageFloor = 0.0;
     uint32_t m_levelsPerPoint = 15;
 };
@@ -175,11 +193,31 @@ uint32_t nextTalentPointLevel(const SoloTalentTable &table, const Character &cha
 std::optional<TalentTree> talentPath(const SoloTalentTable &table, const Character &character);
 // Whether the character fights on the Arms path's rage bar.
 bool hasRageBar(const SoloTalentTable &table, const Character &character);
+// The Arms path's rage of the character, one value: the class bar when the class's bar is the Arms rage (the
+// Barbarian's rage and the Jarl's Runic Power, ClassResourceDefinition::armsRage), which the Arms path's rules then
+// fill and drain (MawSoloTalents) in place of the class's; else the talents' own (SoloTalentState::rage). Its maximum
+// is that bar's.
+bool armsRageIsClassBar(const Character &character);
+float &armsRage(Character &character);
+float armsRage(const Character &character);
+float armsRageMaximum(const SoloTalentTable &table, const Character &character);
+// An Arms talent's refusal on a bar short of full, naming the bar: the class bar's own name where it is the Arms rage
+// (Runic Power for a Jarl), as the class abilities name it; else the rage bar.
+std::string fullRageRefusal(const Character &character, const std::string &talentName);
+// Whether the character fills the Command path's bond meter.
+bool hasBondMeter(const SoloTalentTable &table, const Character &character);
+// Whether the path is offered to the character at all: Command only to a hero with the Summoning skill (the summoner
+// layer's class); every other path to everyone.
+bool talentPathOffered(const SoloTalentTable &table, const Character &character, TalentTree tree);
+// The path the Talents page opens on before the first rank: Command for a hero with Summoning, Archery for one whose
+// best trained skill of the three trees is Bow, Arcana for one whose best is a magic school, Arms otherwise. Only
+// paths in the table that the character is offered.
+TalentTree suggestedTalentPath(const SoloTalentTable &table, const Character &character);
 // The tree's name as the Talents page shows it.
 std::string talentTreeName(TalentTree tree);
 
-// Why a rank cannot be learned now (empty: it can): no points, the last rank, another path, or the tree's skill below
-// the mastery.
+// Why a rank cannot be learned now (empty: it can): no points, the last rank, a path not offered, another path, or the
+// tree's skill below the mastery.
 std::string talentLearnRefusal(const SoloTalentTable &table, const Character &character, const TalentDefinition &talent);
 // Learns the next rank; false (and nothing changed) when refused. A newly learned active goes on the first free slot
 // of the action bar's main row.
@@ -211,7 +249,7 @@ int talentTreeMastery(const Character &character, TalentTree tree);
 float talentCooldownSeconds(const TalentDefinition &talent, int rank);
 // The seconds before the character may use the active again (0: ready).
 float talentCooldownRemaining(const Character &character, std::string_view id);
-// Whether the character has the active, off its cooldown and with the rage it costs (a battle order's test).
+// Whether the character has the active, off its cooldown and with the rage and bond it costs (a battle order's test).
 bool talentReady(const SoloTalentTable &table, const Character &character, std::string_view id);
 // An ordinary weapon attack (not a talent's blow) takes the talents' cooldown_per_attack off their running cooldowns,
 // or their cooldown_per_hit for the attack's hit on a monster.

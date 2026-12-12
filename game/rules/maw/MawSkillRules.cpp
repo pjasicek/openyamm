@@ -6,6 +6,7 @@
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/party/Party.h"
 #include "game/party/SpellSchool.h"
+#include "game/rules/ClassResources.h"
 #include "game/rules/maw/MawAuras.h"
 #include "game/rules/maw/MawCharacterSheet.h"
 #include "game/rules/maw/MawClassRules.h"
@@ -166,7 +167,8 @@ uint32_t MawSkillRules::skillRaiseCost(const Character &character, const std::st
 
 std::vector<std::pair<std::string, std::array<uint32_t, 3>>> MawSkillRules::teacherlessMasteryLadders() const
 {
-    std::vector<std::pair<std::string, std::array<uint32_t, 3>>> ladders;
+    // The class ability pages at MAW's levels for the run's mode (masteryRequiredLevel), then MAW's own skills.
+    std::vector<std::pair<std::string, std::array<uint32_t, 3>>> ladders = SkillRules::teacherlessMasteryLadders();
 
     for (const char *pSkill : {"Cover", "ManaShield", "Enlightenment", "Retaliation"})
     {
@@ -1787,8 +1789,9 @@ void MawSkillRules::updateRegeneration(Party &party, const IGameplayWorldRuntime
             track.lastHealth = member.health;
         }
 
-        // A hireling has no spell points to restore.
-        if (party.isHirelingCombatant(index) || member.conditions.test(size_t(CharacterCondition::Insane)))
+        // A hireling has no spell points to restore, nor a class whose bar replaces them (ClassResources.h).
+        if (party.isHirelingCombatant(index) || member.conditions.test(size_t(CharacterCondition::Insane))
+            || classResourceOf(member) != nullptr)
         {
             continue;
         }
@@ -1810,7 +1813,12 @@ void MawSkillRules::updateRegeneration(Party &party, const IGameplayWorldRuntime
 
 uint32_t MawSkillRules::masteryRequiredLevel(const std::string &canonicalSkill, SkillMastery mastery) const
 {
-    if (!mawIsHorizontalSkill(canonicalSkill) || mastery < SkillMastery::Expert)
+    // The class ability pages (Fury, Runes; ClassAbilities::grantMasteries) follow the mode's levels as every MAW skill
+    // does (CLASSES.md "Masteries come by themselves": 4/7/10 free, 6/12/20 horizontal or Doom, 8/16/25 Road to
+    // Insanity, 10/24/40 Beyond Madness).
+    const bool classAbilityPage = canonicalSkill == "Fury" || canonicalSkill == "Runes";
+
+    if ((!mawIsHorizontalSkill(canonicalSkill) && !classAbilityPage) || mastery < SkillMastery::Expert)
     {
         return SkillRules::masteryRequiredLevel(canonicalSkill, mastery);
     }

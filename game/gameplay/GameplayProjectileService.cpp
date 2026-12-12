@@ -566,6 +566,8 @@ GameplayProjectileService::ProjectileSpawnResult GameplayProjectileService::spaw
         projectile.shieldTier = request.shieldTier;
         projectile.shieldModifiers = request.shieldModifiers;
         projectile.weakerOfPhysicalAndFire = request.weakerOfPhysicalAndFire;
+        projectile.infusionDamage = request.infusionDamage;
+        projectile.infusionType = request.infusionType;
         projectile.explosionRadius = request.explosionRadius;
         projectile.blastMinimumDamage = request.blastMinimumDamage;
         projectile.blastMaximumDamage = request.blastMaximumDamage;
@@ -664,6 +666,8 @@ GameplayProjectileService::ProjectileSpawnResult GameplayProjectileService::spaw
     projectile.shieldTier = request.shieldTier;
     projectile.shieldModifiers = request.shieldModifiers;
     projectile.weakerOfPhysicalAndFire = request.weakerOfPhysicalAndFire;
+    projectile.infusionDamage = request.infusionDamage;
+    projectile.infusionType = request.infusionType;
     projectile.explosionRadius = request.explosionRadius;
     projectile.blastMinimumDamage = request.blastMinimumDamage;
     projectile.blastMaximumDamage = request.blastMaximumDamage;
@@ -2695,13 +2699,7 @@ bool GameplayProjectileService::canProjectileCollideWithActor(
         return false;
     }
 
-    if (projectile.sourceKind != ProjectileState::SourceKind::Party
-        && actorFacts.friendlyToProjectileSource)
-    {
-        return false;
-    }
-
-    return true;
+    return !actorFacts.friendlyToProjectileSource;
 }
 
 uint32_t GameplayProjectileService::fireSpikeLimitForMastery(uint32_t skillMastery)
@@ -3153,28 +3151,53 @@ void GameplayProjectileService::addPartyArrowElements(
     const ItemTable *pItemTable,
     std::mt19937 &rng)
 {
-    if (source.pAttacker == nullptr
-        || pParty == nullptr
-        || projectile.spellId != 0
-        || projectile.damageType == CombatDamageType::Irresistible
-        || !pParty->rules().combat.addsWeaponElementalDamage())
+    if (source.pAttacker == nullptr || pParty == nullptr || projectile.spellId != 0)
     {
         return;
     }
 
-    const ElementalDamageBonuses enchantDamage = ItemEnchantRuntime::rollCharacterAttackElementalDamage(
-        *source.pAttacker,
-        CharacterAttackMode::Bow,
-        pItemTable,
-        pParty->specialItemEnchantTable(),
-        rng);
-    ElementalDamageBonuses elements = enchantDamage;
-    elements +=
-        ItemEnchantRuntime::characterWeaponDamageElements(*source.pAttacker, CharacterAttackMode::Bow, pItemTable);
+    // The Marksman's Elemental infusion (ClassWeapons::applyShotPassives) under every ruleset, arrow or blaster shot.
+    ElementalDamageBonuses infusion;
+
+    if (projectile.infusionDamage > 0)
+    {
+        switch (projectile.infusionType)
+        {
+            case CombatDamageType::Fire: infusion.fire = projectile.infusionDamage; break;
+            case CombatDamageType::Air: infusion.air = projectile.infusionDamage; break;
+            case CombatDamageType::Water: infusion.water = projectile.infusionDamage; break;
+            case CombatDamageType::Earth: infusion.earth = projectile.infusionDamage; break;
+            case CombatDamageType::Body: infusion.body = projectile.infusionDamage; break;
+            case CombatDamageType::Light: infusion.light = projectile.infusionDamage; break;
+            case CombatDamageType::Dark: infusion.dark = projectile.infusionDamage; break;
+            default: break;
+        }
+    }
+
+    // Rules whose hit already holds the weapon's elements (Standard) count them in the damage too; MAW resists them
+    // apart and adds them after the boss affixes.
+    const bool addsElements = pParty->rules().combat.addsWeaponElementalDamage();
+    ElementalDamageBonuses enchantDamage;
+    ElementalDamageBonuses elements;
+
+    if (addsElements && projectile.damageType != CombatDamageType::Irresistible)
+    {
+        enchantDamage = ItemEnchantRuntime::rollCharacterAttackElementalDamage(
+            *source.pAttacker,
+            CharacterAttackMode::Bow,
+            pItemTable,
+            pParty->specialItemEnchantTable(),
+            rng);
+        elements = enchantDamage;
+        elements +=
+            ItemEnchantRuntime::characterWeaponDamageElements(*source.pAttacker, CharacterAttackMode::Bow, pItemTable);
+    }
+
+    elements += infusion;
 
     if (elements.total() > 0)
     {
-        source.addedElementalDamage = enchantDamage.total();
+        source.addedElementalDamage = addsElements ? enchantDamage.total() + infusion.total() : 0;
         source.weaponElements = elements;
     }
 }

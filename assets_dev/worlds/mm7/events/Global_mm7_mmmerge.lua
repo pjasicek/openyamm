@@ -880,11 +880,10 @@ ReplaceGlobalEvent(847, "MMMerge Lich promotion", function()
             RemovePlayerItem(playerIndex, jarItem)
             consumedJarCount = consumedJarCount + 1
 
-            if PlayerClassMatches(playerIndex, {43, 44, 47}) then
-                if ApplyLichTransformation(playerIndex) then
-                    promotedCount = promotedCount + 1
-                    ApplyPlayerRewards(playerIndex, {Experience = 40000})
-                end
+            -- A Summoner reads as its Sorcerer step but is never made a Lich: the honorary path.
+            if PlayerClassMatches(playerIndex, {43, 44, 47}) and ApplyLichTransformation(playerIndex) then
+                promotedCount = promotedCount + 1
+                ApplyPlayerRewards(playerIndex, {Experience = 40000})
             else
                 honoraryCount = honoraryCount + 1
 

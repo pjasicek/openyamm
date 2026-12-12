@@ -90,6 +90,39 @@ bool takeAreaManaLeech(Character &member);
 bool nextSpellFree(const Character &caster);
 // A damaging cast spends an armed surge (its damage window opens).
 void spendSurge(Character &caster);
+// The Command path (devdocs/hotn/CLASSES.md "Solo: the Command path"). The pet code is shared by every ruleset and
+// mode: it asks commandTalentsApply first (a MAW solo run), then these numbers (each none without the talent).
+bool commandTalentsApply(const Party &party);
+// The bond meter: a hit one of the member's pets landed or took fills it (only on the Command path), at most the
+// table's limit a second.
+void gainBondFromPetHit(Character &member, bool petTookHit);
+// Pack Leader: what the member's pets' HP and damage are multiplied by.
+double packLeaderScale(const Character &member);
+// Mark Prey: the percent the member's pets deal more to its marked monster, and how long a mark lasts (0: none).
+float markPreyPercent(const Character &member);
+float markPreySeconds(const Character &member);
+// The member's hit on a monster (its actor id) marks it: its pets are sent at it (the party's Attack, ended with the
+// mark by update). No-op without Mark Prey or without a pet.
+void markPrey(Party &party, size_t memberIndex, uint32_t actorId);
+// What a pet of the member's deals to a monster (Mark Prey on the marked one) and takes (Iron Hide while it taunts):
+// the damage multiplied.
+double petDamageDealtScale(const Character &owner, uint32_t targetActorId);
+double petDamageTakenScale(const Character &owner, bool taunting);
+// Swift Return: what a fallen pet's summon cooldown is multiplied by (1: none).
+float swiftReturnScale(const Character &member);
+// Kinship: the percent Spirit Link passes more (added to its share).
+float kinshipPercent(const Character &member);
+// Iron Hide: the seconds Bulwark lasts longer.
+float ironHideSeconds(const Character &member);
+// Twin Bond: two pets from Master.
+bool twinBond(const Character &member);
+// Bloodied Pact: Sacrifice Ally's cooldown starts again when its blast kills.
+bool bloodiedPact(const Character &member);
+// Feeding Frenzy: the seconds its pets attack faster (Haste on their bodies) at the member's rank.
+float feedingFrenzySeconds(const Character &member);
+// Last Stand: a killing blow on the member (`damage` against `currentHealth`) kills one of its living pets instead,
+// when its cooldown (saved, cooldownSeconds["last_stand"]) is over; returns the damage left (0 when a pet died for it).
+int lastStand(Party &party, size_t memberIndex, int damage, int currentHealth);
 // The solo run's early monster cut for the character (SoloTalentTable::earlyMonsterCut; not a talent, a rule of the
 // run): by the level its experience has earned, so an untrained character does not keep a larger cut.
 double earlyMonsterCut(const Character &member);

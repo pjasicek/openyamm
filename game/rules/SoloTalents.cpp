@@ -2,6 +2,7 @@
 
 #include "engine/Localization.h"
 #include "game/party/Party.h"
+#include "game/rules/ClassResources.h"
 
 #include <yaml-cpp/yaml.h>
 
@@ -22,8 +23,9 @@ const SoloTalentTable *g_pSoloTalentTable = nullptr;
 constexpr std::array<const char *, 8> MeleeSkills = {
     "Sword", "Axe", "Mace", "Dagger", "Spear", "Staff", "Unarmed", "Armsmaster"};
 constexpr std::array<const char *, 1> RangedSkills = {"Bow"};
-constexpr std::array<const char *, 10> CasterSkills = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
-    "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic"};
+constexpr std::array<const char *, 11> CasterSkills = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
+    "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic", "Summoning"};
+constexpr std::array<const char *, 1> CommandSkills = {"Summoning"};
 
 template <size_t N>
 int bestMastery(const Character &character, const std::array<const char *, N> &skills)
@@ -67,6 +69,10 @@ std::optional<TalentTree> parseTree(const std::string &text)
     if (text == "arcana")
     {
         return TalentTree::Arcana;
+    }
+    if (text == "command")
+    {
+        return TalentTree::Command;
     }
     if (text == "any")
     {
@@ -134,7 +140,7 @@ bool SoloTalentTable::loadFromYaml(const std::string &text, std::string &error)
             const std::optional<TalentTree> tree = parseTree(path.as<std::string>(""));
             if (!tree || *tree == TalentTree::Any)
             {
-                error = "paths takes arms, archery and arcana";
+                error = "paths takes arms, archery, arcana and command";
                 return false;
             }
             m_paths.push_back(*tree);
@@ -152,6 +158,20 @@ bool SoloTalentTable::loadFromYaml(const std::string &text, std::string &error)
             if (m_rage.maximum <= 0.0f)
             {
                 error = "rage: maximum must be above 0";
+                return false;
+            }
+        }
+        m_bond = {};
+        if (const YAML::Node bond = root["bond"])
+        {
+            m_bond.maximum = bond["maximum"].as<float>(100.0f);
+            m_bond.perHitDealt = bond["per_hit_dealt"].as<float>(0.0f);
+            m_bond.perHitTaken = bond["per_hit_taken"].as<float>(0.0f);
+            m_bond.limitPerSecond = bond["limit_per_second"].as<float>(0.0f);
+            m_bond.drainPerSecond = bond["drain_per_second"].as<float>(0.0f);
+            if (m_bond.maximum <= 0.0f)
+            {
+                error = "bond: maximum must be above 0";
                 return false;
             }
         }
@@ -193,7 +213,7 @@ bool SoloTalentTable::loadFromYaml(const std::string &text, std::string &error)
             const std::optional<TalentTree> tree = parseTree(node["tree"].as<std::string>(""));
             if (!tree)
             {
-                error = "talent " + talent.id + ": tree must be arms, archery, arcana or any";
+                error = "talent " + talent.id + ": tree must be arms, archery, arcana, command or any";
                 return false;
             }
             talent.tree = *tree;
@@ -247,6 +267,7 @@ bool SoloTalentTable::loadFromYaml(const std::string &text, std::string &error)
             talent.cooldownPerKill = node["cooldown_per_kill"].as<float>(0.0f);
             talent.cooldownPerCast = node["cooldown_per_cast"].as<float>(0.0f);
             talent.rageCost = node["rage_cost"].as<float>(0.0f);
+            talent.bondCost = node["bond_cost"].as<float>(0.0f);
             talent.fullDistance = node["full_distance"].as<float>(0.0f);
             if (talent.recovery <= 0.0f)
             {
@@ -329,6 +350,11 @@ bool SoloTalentTable::isPath(TalentTree tree) const
 const SoloRageRules &SoloTalentTable::rage() const
 {
     return m_rage;
+}
+
+const SoloBondRules &SoloTalentTable::bond() const
+{
+    return m_bond;
 }
 
 double SoloTalentTable::damageFloor() const
@@ -438,6 +464,8 @@ int talentTreeMastery(const Character &character, TalentTree tree)
             return bestMastery(character, RangedSkills);
         case TalentTree::Arcana:
             return bestMastery(character, CasterSkills);
+        case TalentTree::Command:
+            return bestMastery(character, CommandSkills);
         case TalentTree::Any:
             return int(SkillMastery::Grandmaster);
     }
@@ -461,11 +489,90 @@ bool hasRageBar(const SoloTalentTable &table, const Character &character)
     return table.rage().maximum > 0.0f && talentPath(table, character) == TalentTree::Arms;
 }
 
+bool armsRageIsClassBar(const Character &character)
+{
+    const ClassResourceDefinition *pResource = classResourceOf(character);
+    return pResource != nullptr && pResource->armsRage;
+}
+
+float &armsRage(Character &character)
+{
+    return armsRageIsClassBar(character) ? character.classResource : character.talentState.rage;
+}
+
+float armsRage(const Character &character)
+{
+    return armsRageIsClassBar(character) ? character.classResource : character.talentState.rage;
+}
+
+std::string fullRageRefusal(const Character &character, const std::string &talentName)
+{
+    const ClassResourceDefinition *pResource = classResourceOf(character);
+
+    if (pResource != nullptr && pResource->armsRage)
+    {
+        return Engine::tr("{spell} needs a full {bar}",
+            {{"spell", talentName}, {"bar", Engine::localize(pResource->name)}});
+    }
+
+    return Engine::tr("{talent} needs a full rage bar", {{"talent", talentName}});
+}
+
+float armsRageMaximum(const SoloTalentTable &table, const Character &character)
+{
+    const ClassResourceDefinition *pResource = classResourceOf(character);
+    return pResource != nullptr && pResource->armsRage ? pResource->maximum : table.rage().maximum;
+}
+
+bool hasBondMeter(const SoloTalentTable &table, const Character &character)
+{
+    return table.bond().maximum > 0.0f && talentPath(table, character) == TalentTree::Command;
+}
+
+bool talentPathOffered(const SoloTalentTable &table, const Character &character, TalentTree tree)
+{
+    if (tree == TalentTree::Any)
+    {
+        return true;
+    }
+    if (!table.isPath(tree) && !table.paths().empty())
+    {
+        return false;
+    }
+    return tree != TalentTree::Command || bestLevel(character, CommandSkills) > 0;
+}
+
+TalentTree suggestedTalentPath(const SoloTalentTable &table, const Character &character)
+{
+    const auto offered = [&](TalentTree tree) { return table.isPath(tree) && talentPathOffered(table, character, tree); };
+    if (offered(TalentTree::Command))
+    {
+        return TalentTree::Command;
+    }
+    const int melee = bestLevel(character, MeleeSkills);
+    const int bow = bestLevel(character, RangedSkills);
+    const int magic = bestLevel(character, CasterSkills);
+    if (offered(TalentTree::Archery) && bow > 0 && bow > melee && bow >= magic)
+    {
+        return TalentTree::Archery;
+    }
+    if (offered(TalentTree::Arcana) && magic > 0 && magic > melee && magic > bow)
+    {
+        return TalentTree::Arcana;
+    }
+    if (offered(TalentTree::Arms) || table.paths().empty())
+    {
+        return TalentTree::Arms;
+    }
+    return table.paths().front();
+}
+
 std::string talentTreeName(TalentTree tree)
 {
     return tree == TalentTree::Arms  ? Engine::tr("Arms")
         : tree == TalentTree::Archery ? Engine::tr("Archery")
         : tree == TalentTree::Arcana  ? Engine::tr("Arcana")
+        : tree == TalentTree::Command ? Engine::tr("Command")
                                       : Engine::tr("Any tree");
 }
 
@@ -474,6 +581,10 @@ std::string talentLearnRefusal(const SoloTalentTable &table, const Character &ch
     if (talentRank(character, talent.id) >= talent.maxRank)
     {
         return Engine::tr("Fully learned");
+    }
+    if (!talentPathOffered(table, character, talent.tree))
+    {
+        return Engine::tr("Only a hero with the Summoning skill can take the Command path");
     }
     if (const std::optional<TalentTree> path = talentPath(table, character);
         path && table.isPath(talent.tree) && talent.tree != *path)
@@ -489,6 +600,7 @@ std::string talentLearnRefusal(const SoloTalentTable &table, const Character &ch
         const std::string mastery = needed == int(SkillMastery::Master) ? Engine::tr("Master") : Engine::tr("Expert");
         const std::string skill = talent.tree == TalentTree::Arms ? Engine::tr("a melee weapon or Armsmaster")
             : talent.tree == TalentTree::Archery                     ? Engine::tr("Bow")
+            : talent.tree == TalentTree::Command                     ? Engine::tr("Summoning")
                                                                      : Engine::tr("a magic school");
         return Engine::tr("Needs {skill} at {mastery}", {{"skill", skill}, {"mastery", mastery}});
     }
@@ -612,6 +724,7 @@ float talentSkillShare(const TalentDefinition &talent, const Character &characte
 {
     const int skill = talent.tree == TalentTree::Archery ? bestLevel(character, RangedSkills)
         : talent.tree == TalentTree::Arcana              ? bestLevel(character, CasterSkills)
+        : talent.tree == TalentTree::Command             ? bestLevel(character, CommandSkills)
                                                          : bestLevel(character, MeleeSkills);
     float percent = talent.share + talent.sharePerSkill * float(skill);
     if (talent.shareCap > 0.0f)
@@ -636,7 +749,7 @@ bool talentReady(const SoloTalentTable &table, const Character &character, std::
 {
     const TalentDefinition *pTalent = table.find(id);
     return pTalent != nullptr && talentRank(character, id) > 0 && talentCooldownRemaining(character, id) <= 0.0f
-        && character.talentState.rage >= pTalent->rageCost;
+        && armsRage(character) >= pTalent->rageCost && character.talentState.bond >= pTalent->bondCost;
 }
 
 void shortenTalentCooldowns(const SoloTalentTable &table, Character &character, bool hit)

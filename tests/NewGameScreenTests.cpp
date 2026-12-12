@@ -32,7 +32,8 @@ struct NewGameScreenTestAccess
             screen.selectContinent(continent.key);
             const uint32_t clericClassId = continent.key == "jadame" ? 5 : 4;
             const uint32_t mageClassId = continent.key == "jadame" || continent.key == "between_time" ? 44 : 42;
-            const std::vector<uint32_t> humanClassIds = {0, clericClassId, 12, 16, 22, 26, 30, 34, mageClassId};
+            const std::vector<uint32_t> humanClassIds = {
+                0, clericClassId, 12, 16, 22, 26, 30, 34, mageClassId, 65, 68, 71, 74};
             std::vector<uint32_t> characterIds;
             std::vector<size_t> dragonIndices;
             bool foundHuman = false;

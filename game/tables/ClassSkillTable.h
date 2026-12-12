@@ -2,6 +2,7 @@
 
 #include "game/party/SkillData.h"
 
+#include <map>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -60,6 +61,22 @@ public:
     const ClassMetadataEntry *classMetadata(const std::string &className) const;
     // The classes of a kind at a promotion step, by class id.
     std::vector<std::string> classNamesOfKind(uint32_t classKind, uint32_t promotionStep) const;
+    // The layers' class kinds that follow another kind's promotion quests (LayerDefinition::promotionLines, the
+    // Summoner's 21 -> the Sorcerer's 14). Set by the loader after the class tables.
+    void setPromotionLines(const std::map<uint32_t, uint32_t> &lines);
+    // The kind a layer kind follows (14 for 21); nullopt for a kind no layer maps.
+    std::optional<uint32_t> promotionLineKind(uint32_t classKind) const;
+    const std::map<uint32_t, uint32_t> &promotionLines() const;
+    // What the promotion scripts see: a layer class as the first class (by id) of the kind it follows at its step
+    // (Conjurer as Wizard); any other class as itself.
+    std::string promotionLineClassName(const std::string &className) const;
+    // The class an event that sets `targetClass` gives a member of `memberClass`. A layer class takes its own line's
+    // class of the target's step when the target is of the kind it follows (Wizard makes a Summoner a Conjurer), keeps
+    // a step-0 target of another kind, and refuses (nullopt) a promoted class of another kind. Any other member gets
+    // the target.
+    std::optional<std::string> promotionTargetClassName(
+        const std::string &memberClass,
+        const std::string &targetClass) const;
 
 private:
     struct RaceSkillRule
@@ -91,5 +108,6 @@ private:
     std::unordered_map<uint32_t, std::string> m_classNamesById;
     std::vector<RaceSkillRule> m_raceSkillRules;
     bool m_raceShiftWithoutClassCap = false;
+    std::map<uint32_t, uint32_t> m_promotionLines;
 };
 }

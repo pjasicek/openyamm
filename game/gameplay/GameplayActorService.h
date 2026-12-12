@@ -253,6 +253,10 @@ private:
         const GameplayActorTargetPolicyState &actor,
         const GameplayActorTargetPolicyState &target,
         bool strikesBack) const;
+    // A Summoner's pet on either side: it stands with the party (resolveTargetPolicy).
+    GameplayActorTargetPolicyResult resolvePetTargetPolicy(
+        const GameplayActorTargetPolicyState &actor,
+        const GameplayActorTargetPolicyState &target) const;
     const MonsterTable *m_pMonsterTable = nullptr;
     const SpellTable *m_pSpellTable = nullptr;
     float m_partyEngagementRange = MaximumPartyEngagementRange;

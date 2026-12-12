@@ -899,4 +899,56 @@ std::vector<std::string> ClassSkillTable::classNamesOfKind(uint32_t classKind, u
 
     return names;
 }
+
+void ClassSkillTable::setPromotionLines(const std::map<uint32_t, uint32_t> &lines)
+{
+    m_promotionLines = lines;
+}
+
+std::optional<uint32_t> ClassSkillTable::promotionLineKind(uint32_t classKind) const
+{
+    const std::map<uint32_t, uint32_t>::const_iterator line = m_promotionLines.find(classKind);
+    return line != m_promotionLines.end() ? std::optional<uint32_t>(line->second) : std::nullopt;
+}
+
+const std::map<uint32_t, uint32_t> &ClassSkillTable::promotionLines() const
+{
+    return m_promotionLines;
+}
+
+std::string ClassSkillTable::promotionLineClassName(const std::string &className) const
+{
+    const ClassMetadataEntry *pEntry = classMetadata(className);
+    const std::optional<uint32_t> lineKind = pEntry != nullptr ? promotionLineKind(pEntry->classKind) : std::nullopt;
+
+    if (!lineKind)
+    {
+        return className;
+    }
+
+    const std::vector<std::string> lineClasses = classNamesOfKind(*lineKind, pEntry->promotionStep);
+    return lineClasses.empty() ? className : lineClasses.front();
+}
+
+std::optional<std::string> ClassSkillTable::promotionTargetClassName(
+    const std::string &memberClass,
+    const std::string &targetClass) const
+{
+    const ClassMetadataEntry *pMember = classMetadata(memberClass);
+    const ClassMetadataEntry *pTarget = classMetadata(targetClass);
+    const std::optional<uint32_t> lineKind = pMember != nullptr ? promotionLineKind(pMember->classKind) : std::nullopt;
+
+    if (!lineKind || pTarget == nullptr || pTarget->classKind == pMember->classKind)
+    {
+        return targetClass;
+    }
+
+    if (pTarget->classKind == *lineKind)
+    {
+        const std::vector<std::string> ownClasses = classNamesOfKind(pMember->classKind, pTarget->promotionStep);
+        return !ownClasses.empty() ? std::optional<std::string>(ownClasses.front()) : std::nullopt;
+    }
+
+    return pTarget->promotionStep == 0 ? std::optional<std::string>(targetClass) : std::nullopt;
+}
 }

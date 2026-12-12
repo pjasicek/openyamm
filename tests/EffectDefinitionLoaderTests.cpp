@@ -317,8 +317,12 @@ TEST_CASE("EffectDefinitionLoader composes authored showcase with MM9 for all le
         // effects (with Hesper's Blaster Cannon plasma orb and blast, lane CV), the 73 melee effects (nine blows,
         // three misses, 18 element accents, eleven material contacts in three strengths, ten dragon claw rakes), the
         // MM8 wisp stars, the 24 Arcane school effects (level_generation/ui/arcane_school_20261207, with the cage held
-        // on each monster) and the MM9 library.
-        REQUIRE_EQ(definitions->size(), 286);
+        // on each monster), the 18 Summoner effects (level_generation/ui/summoner_presentation_20261211: eight pet
+        // appearances and fades, six auras on the pets, four area looks), the ten advanced class effects
+        // (level_generation/ui/advanced_classes_effects_20261211: four casts, Thunderclap's cone, Thunder Rune's jump
+        // and its strike, Thunder Bolt's trail and its strike, the knockback's dust), the Barbarian's solo page two
+        // (Terrify's ring, a Whirlwind spin) and the MM9 library.
+        REQUIRE_EQ(definitions->size(), 316);
         Game::EffectLibrary library;
         REQUIRE(library.replace(*definitions, error));
         REQUIRE(library.find("openyamm:fx/projectile/plasma_orb") != nullptr);
@@ -607,6 +611,38 @@ TEST_CASE("Projectile effect bindings name existing effects and resolve monster 
     CHECK_EQ(auras.findOwn(Game::SpellAuraKind::CreatureDebuff, 136), "openyamm:fx/aura/arcane_mark");
     CHECK(auras.findOwn(Game::SpellAuraKind::CreatureDebuff, 141).empty());
     CHECK(auras.find(Game::SpellAuraKind::CreatureHold, 34).empty());
+    // The Summoner: a pet appearing and fading by its summon spell (no default), the ward held on a pet, and
+    // Feeding Frenzy's look by its talent id.
+    CHECK_EQ(auras.find(Game::SpellAuraKind::CreatureSummon, 144), "openyamm:fx/aura/summon_beast");
+    CHECK_EQ(auras.find(Game::SpellAuraKind::CreatureDismiss, 147), "openyamm:fx/aura/dismiss_fiend");
+    CHECK_EQ(auras.find(Game::SpellAuraKind::CreatureSummon, 154), "openyamm:fx/aura/summon_champion");
+    CHECK(auras.find(Game::SpellAuraKind::CreatureSummon, 34).empty());
+    CHECK_EQ(auras.find(Game::SpellAuraKind::CreatureHold, 145), "openyamm:fx/aura/summoning_ward_hold");
+    CHECK_EQ(auras.findTalent(Game::SpellAuraKind::CreatureBuff, "feeding_frenzy"),
+        "openyamm:fx/aura/summoning_frenzy");
+    CHECK(auras.findTalent(Game::SpellAuraKind::CreatureBuff, "spell_surge").empty());
+    // The class abilities (phase 6b): each cast its own look in front of the party, Second Wind a heal; Thunderclap's
+    // is its cone and Thunder Rune's leap a flight to the next monster.
+    CHECK_EQ(auras.findOwn(Game::SpellAuraKind::PartyBuff, 155), "openyamm:fx/aura/fury_cleave");
+    CHECK_EQ(auras.findOwn(Game::SpellAuraKind::Heal, 156), "openyamm:fx/aura/fury_second_wind");
+    CHECK_EQ(auras.findOwn(Game::SpellAuraKind::PartyBuff, 157), "openyamm:fx/aura/fury_frenzy");
+    CHECK_EQ(auras.findOwn(Game::SpellAuraKind::PartyBuff, 158), "openyamm:fx/aura/runes_thunder_rune");
+    CHECK(auras.findOwn(Game::SpellAuraKind::PartyBuff, 159).empty());
+    CHECK(auras.findOwn(Game::SpellAuraKind::PartyBuff, 160).empty());
+    CHECK_EQ(Game::FxRecipes::classifyProjectileRecipe(158, "", "", 0), ProjectileRecipe::RunesThunderRune);
+    CHECK_EQ(Game::FxRecipes::classifyProjectileRecipe(159, "", "", 0), ProjectileRecipe::RunesThunderBolt);
+    CHECK_EQ(Game::FxRecipes::classifyProjectileRecipe(160, "", "", 0), ProjectileRecipe::RunesThunderclap);
+    const Game::ProjectileEffectBinding *pThunderBolt = bindings.find(ProjectileRecipe::RunesThunderBolt, "");
+    REQUIRE(pThunderBolt != nullptr);
+    CHECK_EQ(pThunderBolt->flight, "openyamm:fx/projectile/runes_thunder_bolt");
+    CHECK_EQ(pThunderBolt->impact, "openyamm:fx/impact/runes_thunder_bolt");
+    REQUIRE(bindings.find(ProjectileRecipe::RunesThunderclap, "") != nullptr);
+    CHECK_EQ(bindings.find(ProjectileRecipe::RunesThunderclap, "")->impact, "openyamm:fx/impact/runes_thunderclap");
+    const Game::ProjectileEffectBinding *pThunderJump = bindings.find(ProjectileRecipe::RunesThunderRune, "");
+    REQUIRE(pThunderJump != nullptr);
+    CHECK_EQ(pThunderJump->flight, "openyamm:fx/projectile/runes_thunder_jump");
+    CHECK(pThunderJump->impactFollowsTarget);
+    CHECK(library.find("openyamm:fx/impact/jarl_knockback") != nullptr);
     std::set<std::string> boundAuras;
     for (const std::string &id : auras.effectIds())
     {
@@ -617,6 +653,7 @@ TEST_CASE("Projectile effect bindings name existing effects and resolve monster 
     // the party, the area version of Arcane Cage's bars (no aura kind plays these).
     const std::set<std::string> heldEffects = {"openyamm:fx/aura/arcane_cage_hold", "openyamm:fx/aura/arcane_rooted",
         "openyamm:fx/aura/arcane_mark_hold", "openyamm:fx/aura/arcane_time_frozen",
+        "openyamm:fx/aura/summoning_ward_hold",
         "openyamm:fx/impact/arcane_time_stop_hold",
         "openyamm:fx/impact/arcane_cage"};
     for (const auto &definition : *definitions)
@@ -637,6 +674,8 @@ TEST_CASE("Projectile effect bindings name existing effects and resolve monster 
     CHECK_FALSE(parseAuras("defaults: {cure: openyamm:fx/aura/heal}\n"));
     CHECK_FALSE(parseAuras("spells: {34: {creature_debuff: openyamm:fx/aura/missing}}\n"));
     CHECK_FALSE(parseAuras("spells: {0: {heal: openyamm:fx/aura/heal}}\n"));
+    CHECK(parseAuras("talents: {feeding_frenzy: {creature_buff: openyamm:fx/aura/summoning_frenzy}}\n"));
+    CHECK_FALSE(parseAuras("talents: {feeding_frenzy: {creature_buff: openyamm:fx/aura/missing}}\n"));
     CHECK_FALSE(parseAuras("extra: 1\n"));
     const Game::ProjectileEffectBinding *pFireSpike = bindings.find(ProjectileRecipe::FireSpike, "");
     REQUIRE(pFireSpike != nullptr);
@@ -726,9 +765,10 @@ TEST_CASE("Projectile effect bindings name existing effects and resolve monster 
         }
     }
     // Hesper's Blaster Cannon (lane CV) adds one of each, bound by object name; the Arcane school five flights,
-    // eleven impacts and eight auras.
-    CHECK_EQ(flights.size(), 56);
-    CHECK_EQ(impacts.size(), 92);
+    // eleven impacts and eight auras; the Summoner four impacts and fourteen auras; the advanced classes two flights,
+    // four impacts and four auras; the Barbarian's solo page two impacts.
+    CHECK_EQ(flights.size(), 58);
+    CHECK_EQ(impacts.size(), 120);
     CHECK(flights.contains("openyamm:fx/projectile/plasma_orb"));
     CHECK(impacts.contains("openyamm:fx/impact/plasma_blast"));
     for (const std::string &id : impacts)

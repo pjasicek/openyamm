@@ -1726,7 +1726,8 @@ void ActorBehaviorRuntime::applyFrameResult(IGameplayWorldRuntime &world, const 
                 }
                 else
                 {
-                    world.pushActor(command.targetActorIndex, dx / length, dy / length, command.seconds);
+                    world.pushActor(command.targetActorIndex, dx / length, dy / length, command.seconds,
+                        ActorPushStagger::Force);
                 }
 
                 break;

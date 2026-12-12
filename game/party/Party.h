@@ -8,6 +8,7 @@
 #include "game/party/ActionBarSlot.h"
 #include "game/party/BattleOrders.h"
 #include "game/party/CampaignState.h"
+#include "game/party/ClassAbilityState.h"
 #include "game/party/CharacterRulesetState.h"
 #include "game/party/PartyRulesetState.h"
 #include "game/party/CharacterState.h"
@@ -17,6 +18,7 @@
 #include "game/party/QuickItemSlot.h"
 #include "game/party/SoloTalentState.h"
 #include "game/party/SpellCooldowns.h"
+#include "game/party/SummonerPets.h"
 #include "game/party/SpeechIds.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/MonsterShields.h"
@@ -125,6 +127,16 @@ struct Character
     int health = 100;
     int maxSpellPoints = 0;
     int spellPoints = 0;
+    // The class bar of a class whose bar replaces spell points (game/rules/ClassResources.h: the Barbarian's rage, the
+    // Jarl's Runic Power), 0 to the bar's maximum; saved. The seconds since its last fight (a blow landed, a hit
+    // taken, a kill), which its drain waits for; not saved, so a loaded bar holds a moment before it drains.
+    float classResource = 0.0f;
+    float classResourceIdleSeconds = 0.0f;
+    // The points gained in the current second and what is left of it, for the bar's per-second limit; not saved.
+    float classResourceSecondGained = 0.0f;
+    float classResourceSecondLeft = 0.0f;
+    // The class abilities' running effects (Cleave's blows, the runes, Frenzy; game/rules/ClassAbilities.h). Saved.
+    ClassAbilityState classAbilities;
     // The daily spells' casts on dailySpellDay (ArcaneSpell::dailySpellDay, from 03:00): Armageddon's and Time Stop's
     // limits count them; a cast on a later day starts them again (refreshDailySpellCasts). Saved.
     uint8_t armageddonCastsToday = 0;
@@ -132,6 +144,14 @@ struct Character
     int32_t dailySpellDay = 0;
     // The spells this character cannot cast again yet (game/party/SpellCooldowns.h). Saved.
     std::vector<SpellCooldown> spellCooldowns;
+    // A Summoner's Spirit Link (SummoningSpellRules.h): its seconds left and the percent of the damage the character
+    // takes that goes to one of its pets; and the kind it last called (Summon Beast or Summon Fiend), whose minions
+    // Conjure Swarm and whose champion Greater Summoning call. Saved.
+    float spiritLinkSeconds = 0.0f;
+    int32_t spiritLinkPercent = 0;
+    SummonedPetKind lastSummonedPetKind = SummonedPetKind::None;
+    // Greater Summoning was cast since the last rest (once between rests). Saved.
+    bool greaterSummoningSpent = false;
     std::string quickSpellName;
     // MMMerge's four extra quick spells (ExtraQuickSpells.lua), set in the spellbook, cast by Quick Spell 1-4.
     std::array<std::string, ExtraQuickSpellSlotCount> extraQuickSpellNames;
@@ -315,7 +335,10 @@ struct Character
     bool hasTechnologySkill() const;
     bool setSkillMastery(const std::string &skillName, SkillMastery mastery);
     void synchronizeInnateAbilitySpells();
+    // A Summoning spell is known from the Summoning mastery alone (summoningSpellMastery), never from knownSpellIds.
     bool knowsSpell(uint32_t spellId) const;
+    // Every known spell in id order: knownSpellIds and the Summoning spells of the mastery.
+    std::vector<uint32_t> sortedKnownSpellIds() const;
     bool learnSpell(uint32_t spellId);
     bool forgetSpell(uint32_t spellId);
 
@@ -331,8 +354,8 @@ class Party;
 // The skill a new solo run's character starts with (the user, 2026-11-19), where its ruleset lets its class learn it
 // (MAW's Lone Discipline lets every class; Standard only the classes that have the skill).
 inline constexpr const char *SoloRunStartSkill = "Regeneration";
-// A new solo run's party: the first member alone (with the first's character buffs), its action bar filled, and
-// SoloRunStartSkill learned. Every new game path with RulesetOptions::soloRun calls it once (New Game, the debug
+// A new solo run's party: the first member alone (with the first's character buffs), its action bar filled,
+// SoloRunStartSkill learned and Margaret the Docent's Emerald Island tour off (QBit 529). Every new game path with RulesetOptions::soloRun calls it once (New Game, the debug
 // start, scenarios), with the party on the run's rules.
 void makeSoloRunParty(Party &party);
 // A new solo run's travel scrolls, one each of Water Walk, Jump, Town Portal, Fly and Lloyd's Beacon (user,
@@ -559,6 +582,10 @@ public:
         PartyRulesetState rulesetState;
         // Items an event gave that found no room yet (Party::waitingGivenItems); older saves have none.
         std::vector<InventoryItem> waitingGivenItems;
+        // The Summoners' pets (Party::summonedPets) and the party's order to them (Party::petMode); older saves have
+        // none.
+        std::vector<SummonedPet> summonedPets;
+        PetMode petMode = PetMode::Defend;
     };
 
     struct PendingAudioRequest
@@ -821,6 +848,26 @@ public:
     // The MM9 world's hireling table (GameDataRepository::mm9HirelingTable), for the hirelings' passives and scripts.
     void setMm9HirelingTable(const Mm9HirelingTable *pTable);
     const Mm9HirelingTable *mm9HirelingTable() const;
+    // The Summoner layer's pet numbers (GameDataRepository::summonerPetTable); null until the tables are bound.
+    void setSummonerPetTable(const SummonerPetTable *pTable);
+    const SummonerPetTable *summonerPetTable() const;
+    // The Summoners' pets, oldest first (SummonerPets.h; the world's bodies follow them: SummonerPetRuntime). Saved.
+    const std::vector<SummonedPet> &summonedPets() const;
+    std::vector<SummonedPet> &summonedPets();
+    // A rest heals every pet to full and readies Greater Summoning.
+    void healSummonedPets();
+    // Spirit Link (SummoningSpellRules.h): moves the member's share of `damage` to its pet with the most health (the
+    // ward first; never below 1 HP) and returns it; 0 without a link or a pet.
+    int takeSpiritLinkShare(size_t memberIndex, int damage);
+    // The order all of the party's pets follow (pet_defend, pet_stay, pet_follow). Saved.
+    PetMode petMode() const;
+    void setPetMode(PetMode mode);
+    // pet_attack: the actor every pet goes for until it dies, is gone or passes the leash (0: none). Not saved.
+    uint32_t petAttackActorId() const;
+    void setPetAttackActorId(uint32_t actorId);
+    // pet_recall's shared cooldown, seconds left (SummonerPetRuntime counts it down). Not saved.
+    float petRecallCooldownSeconds() const;
+    void setPetRecallCooldownSeconds(float seconds);
     // What the hirelings along give (mm9PartyHirelingPassives): +20 % found gold (Edina), +10 % experience
     // (Cleirach), identify and repair that never fail, skill bonuses for the members who have the skill.
     Mm9HirelingPassives mm9HirelingPassives() const;
@@ -1169,6 +1216,10 @@ public:
     // Per-second HP/SP regeneration (items, spells, skills) and personal shields, part of updateRecovery. Turn-based
     // combat runs it once per turn for the turn's game time instead (OE NextTurn -> _494035_timed_effects).
     void updateRegeneration(float deltaSeconds);
+    // The class bars (ClassResources.h), each frame (GameSession): the per-second limit on gains always, and with
+    // `drain` the hold and drain after a fight, which is real time only, never while turn-based combat is on (user,
+    // 2026-12-11: combat is always active there).
+    void updateClassResources(float deltaSeconds, bool drain);
     // Personal shields regenerate after their delay without damage (part of updateRegeneration).
     void updatePersonalShields(float deltaSeconds);
     bool applyRecoveryToMember(size_t memberIndex, float recoverySeconds);
@@ -1420,6 +1471,11 @@ private:
     bool m_npcFollowersActive = true;
     bool m_soloRun = false;
     std::vector<Mm9PartyHireling> m_mm9Hirelings;
+    std::vector<SummonedPet> m_summonedPets;
+    PetMode m_petMode = PetMode::Defend;
+    uint32_t m_petAttackActorId = 0;
+    float m_petRecallCooldownSeconds = 0.0f;
+    const SummonerPetTable *m_pSummonerPetTable = nullptr;
     // The hirelings while they wait behind (setMm9HirelingsAlong(false)); m_mm9Hirelings is then empty. World
     // configuration like m_npcFollowersActive: the flag is not saved and not reset.
     std::vector<Mm9PartyHireling> m_mm9HirelingsBehind;

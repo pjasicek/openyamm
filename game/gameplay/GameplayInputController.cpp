@@ -4,6 +4,7 @@
 #include "game/ui/GameplayBattleOrders.h"
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayMenuRing.h"
+#include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayLootSummaryRenderer.h"
 #include "game/ui/GameplayModalOverlays.h"
@@ -1125,6 +1126,11 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
                 else if (slot.kind == ActionBarSlotKind::Upkeep)
                 {
                     heldBarUpkeep = true;
+                }
+                else if (slot.kind == ActionBarSlotKind::PetCommand && pressed)
+                {
+                    // A pet order, given as its key gives it (the action pulsed for the next frame).
+                    GameplayPetHud::issueOrder(context, slot.id);
                 }
             }
         }

@@ -248,6 +248,20 @@ public:
         const Character &caster,
         const SpellTable &spellTable,
         uint32_t spellId);
+    // Why the member cannot cast the spell now beyond its SP and a target, as castSpell would refuse it: its cooldown
+    // (SpellCooldowns.h), a class ability's running effect or class bar (ClassAbilities::castRefusal), the rules'
+    // castRefusal. Nothing when it can. The battle orders and the upkeep list pass over a spell with a reason.
+    static std::optional<std::string> readinessRefusal(
+        const Party &party,
+        size_t casterIndex,
+        const SpellEntry &spell);
+    // Whether a class ability's cast would be refused at a press now (readinessRefusal; Thunder Bolt with no living
+    // hostile monster within its reach, Thunderclap with none in its cone along the view): the arms play no gesture.
+    static bool classAbilityRefusedNow(
+        const Party &party,
+        size_t casterIndex,
+        const SpellEntry &spell,
+        const IGameplayWorldRuntime *pWorldRuntime);
     // Whether the place and the hour let the spell be cast: the outdoor-only spells indoors (Sunray where the rules
     // allow it), the indoor-only ones outdoors and Sunray outdoors at night fail with recovery (castSpell).
     static bool worldAllowsSpell(const Party &party, const IGameplayWorldRuntime &worldRuntime, uint32_t spellId);

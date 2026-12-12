@@ -5,6 +5,10 @@
 #include "game/gameplay/CorpseLootRuntime.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/PartyHostileAlert.h"
+#include "game/gameplay/SummonerPetRuntime.h"
+#include "game/gameplay/SummoningSpellCasts.h"
+#include "game/gameplay/ClassAbilityCasts.h"
+#include "game/gameplay/ClassAbilityLooks.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemEnchantTables.h"
 #include "game/items/InventoryItemMixingRuntime.h"
@@ -16,6 +20,7 @@
 #include "game/party/SpellIds.h"
 #include "game/party/WorldSpells.h"
 #include "game/rules/ArcaneSpellRules.h"
+#include "game/rules/ClassAbilities.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SoloTalents.h"
 #include "game/tables/MonsterTable.h"
@@ -272,6 +277,7 @@ size_t summonedMonsterCount(const IGameplayWorldRuntime &worldRuntime, size_t ca
 
         if (worldRuntime.actorRuntimeState(actorIndex, actor)
             && actor.summonerMemberIndex == int32_t(casterMemberIndex)
+            && actor.petKind == SummonedPetKind::None
             && !actor.isDead
             && !actor.isInvisible)
         {
@@ -884,6 +890,28 @@ std::optional<BackendSpellRule> resolveBackendSpellRule(const Party *pParty, uin
         case SpellId::Paralyze:
             return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::ActorEffect);
         case SpellId::SummonWisp:
+        case SpellId::SummonBeast:
+        case SpellId::SummonFiend:
+        case SpellId::SummonWardAlly:
+        case SpellId::SummonMendAlly:
+        case SpellId::SummonEmpowerAlly:
+        case SpellId::SummonSwap:
+        case SpellId::SummonSpiritLink:
+        case SpellId::SummonBulwark:
+        case SpellId::SummonSacrificeAlly:
+        case SpellId::SummonConjureSwarm:
+        case SpellId::SummonGreaterSummoning:
+            return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::AreaEffect);
+        case SpellId::RunesThunderBolt:
+            // The Jarl's thrown hammer: a class ability's missile at one monster (ClassAbilityCasts.h).
+            return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::Projectile);
+        case SpellId::FuryCleave:
+        case SpellId::FurySecondWind:
+        case SpellId::FuryFrenzy:
+        case SpellId::RunesThunderclap:
+        case SpellId::RunesThunderRune:
+        case SpellId::FuryTerrify:
+        case SpellId::FuryWhirlwind:
             return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::AreaEffect);
         case SpellId::DayOfGods:
             return makeBackendSpellRule(
@@ -1532,6 +1560,36 @@ PartySpellCastResult PartySpellSystem::castSpell(
             Engine::tr(SpellFailedText));
     }
 
+    // The Summoning school (the Summoner layer) beyond its two summons: a spell on the caster's pets without one,
+    // Bulwark without a Beast and a second Greater Summoning between rests are refused before they cost anything.
+    if (isSummoningSpell(request.spellId) && !isSummonerPetSpell(request.spellId))
+    {
+        const std::optional<std::string> refusal = summoningCastRefusal(party,
+            SummoningSpellCast{.spellId = request.spellId, .casterMemberIndex = request.casterMemberIndex});
+
+        if (refusal)
+        {
+            return makeFailure(
+                request.spellId,
+                PartySpellCastStatus::Failed,
+                PartySpellCastTargetKind::None,
+                PartySpellCastEffectKind::AreaEffect,
+                *refusal);
+        }
+    }
+
+    // A class ability the rules do not offer (the Barbarian's Cleave and Frenzy in a MAW solo run, ClassAbilities.h).
+    if (isClassAbilitySpell(request.spellId) && !ClassAbilities::offered(party.rules(), request.spellId))
+    {
+        return makeFailure(
+            request.spellId,
+            PartySpellCastStatus::Failed,
+            PartySpellCastTargetKind::None,
+            PartySpellCastEffectKind::AreaEffect,
+            Engine::tr("The talents take the place of {spell} in a solo run",
+                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")}}));
+    }
+
     // A null field (the world's Hum at 0 here): no spell is cast without a Null Damper II.
     if (party.castingBlockedFor(*pCaster))
     {
@@ -1658,7 +1716,10 @@ PartySpellCastResult PartySpellSystem::castSpell(
     spellCast.fromScroll = request.fromScroll;
     const SpellRules &spellRules = party.rules().spells;
     const SpellMasteryNumbers spellNumbers = spellNumbersAtMastery(*pSpellEntry, skillMastery);
-    result.manaCost = static_cast<uint32_t>(spellRules.manaCost(spellCast, spellNumbers.manaCost));
+    // A class ability is paid from the class bar, never from SP (ClassAbilities.h).
+    result.manaCost = isClassAbilitySpell(request.spellId)
+        ? 0u
+        : static_cast<uint32_t>(spellRules.manaCost(spellCast, spellNumbers.manaCost));
     const int tableRecoveryTicks = spellNumbers.recoveryTicks;
     const int baseSpellRecoveryTicks = spellRules.recoveryTicks(spellCast, tableRecoveryTicks);
     // Arcane Missiles: the table's cost is a missile's. A party pays the volley at the cast; a solo hero channels it
@@ -1835,6 +1896,47 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     {"seconds", int(std::ceil(cooldownLeft))}}));
     }
 
+    // A class ability's effect still running, Frenzy holding the bar, or a bar that cannot pay (ClassAbilities.h).
+    if (request.spendMana && isClassAbilitySpell(request.spellId))
+    {
+        if (const std::optional<std::string> refusal = ClassAbilities::castRefusal(*pCaster, request.spellId,
+                Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")))
+        {
+            return makeFailure(
+                request.spellId,
+                PartySpellCastStatus::NotEnoughSpellPoints,
+                rule->targetKind,
+                rule->effectKind,
+                *refusal);
+        }
+    }
+
+    // Second Wind at full health heals nothing: refused before its bar is spent.
+    if (isClassAbilitySpell(request.spellId))
+    {
+        if (const std::optional<std::string> refusal = ClassAbilities::healthRefusal(
+                *pCaster, request.spellId, party.reachableMaximumHealth(request.casterMemberIndex)))
+        {
+            return makeFailure(
+                request.spellId,
+                PartySpellCastStatus::Failed,
+                rule->targetKind,
+                rule->effectKind,
+                *refusal);
+        }
+    }
+
+    // A Whirlwind under way takes no spell (ClassAbilities::spinRefusal); its own class abilities refused it above.
+    if (const std::optional<std::string> spinning = ClassAbilities::spinRefusal(*pCaster))
+    {
+        return makeFailure(
+            request.spellId,
+            PartySpellCastStatus::Failed,
+            rule->targetKind,
+            rule->effectKind,
+            *spinning);
+    }
+
     if (request.spendMana)
     {
         if (const std::optional<std::string> refusal =
@@ -1875,6 +1977,48 @@ PartySpellCastResult PartySpellSystem::castSpell(
             rule->targetKind,
             rule->effectKind,
             *worldAvailabilityFailure);
+    }
+
+    // Thunder Bolt's hammer flies at one living hostile monster within its reach (ClassAbilities::targetRange), never at
+    // a point: none there, it is refused before it costs anything (its battle order waits, castableOrderSpell). With no
+    // monster chosen yet the cast asks for one (NeedActorTarget below), unless it is a quick cast at the aim.
+    if (spellId == SpellId::RunesThunderBolt && (request.targetActorIndex || request.quickCast))
+    {
+        GameplayRuntimeActorState actor = {};
+        const float range = ClassAbilities::targetRange(*pCaster, request.spellId);
+        const bool inReach = request.targetActorIndex
+            && worldRuntime.actorRuntimeState(*request.targetActorIndex, actor) && !actor.isDead && !actor.isInvisible
+            && actor.hostileToParty
+            && std::hypot(actor.preciseX - worldRuntime.partyX(), actor.preciseY - worldRuntime.partyY(),
+                   actor.preciseZ - worldRuntime.partyFootZ()) - float(actor.radius)
+                <= range;
+
+        if (!inReach)
+        {
+            return makeFailure(
+                request.spellId,
+                PartySpellCastStatus::Failed,
+                rule->targetKind,
+                rule->effectKind,
+                Engine::tr("No monster within reach of {spell}",
+                    {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")}}));
+        }
+    }
+
+    // Thunderclap strikes only the hostile monsters in its cone along the view: none there, it is refused before it
+    // costs anything, as Thunder Bolt is (its battle order waits, castableOrderSpell).
+    if (spellId == SpellId::RunesThunderclap
+        && !thunderclapFindsMonster(*pCaster, worldRuntime, worldRuntime.partyX(), worldRuntime.partyY(),
+            worldRuntime.partyFootZ(),
+            request.hasViewTransform ? request.viewYawRadians : worldRuntime.gameplayCameraYawRadians()))
+    {
+        return makeFailure(
+            request.spellId,
+            PartySpellCastStatus::Failed,
+            rule->targetKind,
+            rule->effectKind,
+            Engine::tr("No monster within reach of {spell}",
+                {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")}}));
     }
 
     if (rule->targetKind == PartySpellCastTargetKind::Actor)
@@ -2135,6 +2279,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
     }
 
     bool castSucceeded = false;
+    bool summoningCooldownReset = false;
     const float sourceX = worldRuntime.partyX();
     const float sourceY = worldRuntime.partyY();
     const float footZ = worldRuntime.partyFootZ();
@@ -2938,6 +3083,32 @@ PartySpellCastResult PartySpellSystem::castSpell(
         worldRequest.targetY = targetPoint.y;
         worldRequest.targetZ = targetPoint.z;
         worldRequest.targetActorIndex = request.targetActorIndex;
+        std::optional<ThunderBoltThrow> thunderBolt;
+
+        // Thunder Bolt: the hammer strikes with the share of the caster's blow at its monster, physical (it is the
+        // hammer), flies straight and costs a share of the blow's recovery (a third; ClassAbilityCasts.h).
+        if (spellId == SpellId::RunesThunderBolt)
+        {
+            thunderBolt = thunderBoltThrow(party, worldRuntime, request.casterMemberIndex, *request.targetActorIndex);
+
+            if (!thunderBolt)
+            {
+                return makeFailure(
+                    request.spellId,
+                    PartySpellCastStatus::Failed,
+                    rule->targetKind,
+                    rule->effectKind,
+                    Engine::tr(NoValidTargetText));
+            }
+
+            worldRequest.damage = thunderBolt->damage;
+            worldRequest.critical = thunderBolt->critical;
+            worldRequest.damageType = CombatDamageType::Physical;
+            worldRequest.partyBlast.reset();
+            worldRequest.impactSoundIdOverride = ClassAbilityLooks::ThunderBoltImpactSoundId;
+            result.recoverySeconds = thunderBolt->recoverySeconds;
+        }
+
         // Magic Arrow always hits: it homes on its target. Arcane Missiles home for their whole flight and turn on
         // another monster when theirs dies.
         worldRequest.homing = spellId == SpellId::ArcaneMagicArrow || arcaneMissiles;
@@ -2945,8 +3116,10 @@ PartySpellCastResult PartySpellSystem::castSpell(
 
         // A solo run's Arc talent: a single-target spell's missile leaps on from the monster it strikes, as an arrow
         // with Chaining Arrows does. A spell with a blast never chains (the projectile ends at its blast), and a spell
-        // that chains by its own rules (MAW's Chain Lightning) keeps them.
-        if (const int arcRank = pCaster != nullptr ? talentRank(*pCaster, "arc") : 0; arcRank > 0)
+        // that chains by its own rules (MAW's Chain Lightning) keeps them. A class ability's row (Thunder Bolt's
+        // hammer) is no spell to the spell talents: none of them applies to it.
+        const bool spellTalents = pCaster != nullptr && !isClassAbilitySpell(request.spellId);
+        if (const int arcRank = spellTalents ? talentRank(*pCaster, "arc") : 0; arcRank > 0)
         {
             const TalentDefinition *pArc = soloTalentTable().find("arc");
             const bool chainsItself = party.rules().combat.spellChainMastery(request.spellId, skillMastery).has_value();
@@ -2962,6 +3135,14 @@ PartySpellCastResult PartySpellSystem::castSpell(
         if (!arcaneMissiles)
         {
             castSucceeded = worldRuntime.castPartySpellProjectile(worldRequest);
+
+            // The class bar pays for the throw once the hammer flies (a debug cast pays nothing).
+            if (castSucceeded && thunderBolt)
+            {
+                const float spent = request.spendMana ? ClassAbilities::spend(*pCaster, request.spellId) : 0.0f;
+                result.statusText = ClassAbilities::statusText(*pCaster, request.spellId,
+                    Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell"), spent, 0);
+            }
         }
         else
         {
@@ -3354,6 +3535,41 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 effectCenterY,
                 effectCenterZ);
         }
+        else if (isClassAbilitySpell(request.spellId))
+        {
+            // The class ability pages (ClassAbilityCasts.h): they pay the class bar here, once nothing refused them.
+            const ClassAbilityCastResult ability = castClassAbility(party, worldRuntime,
+                ClassAbilityCast{
+                    .spellId = request.spellId,
+                    .casterMemberIndex = request.casterMemberIndex,
+                    .skillLevel = skillLevel,
+                    .skillMastery = skillMastery,
+                    .spendBar = request.spendMana,
+                    .casterX = sourceX,
+                    .casterY = sourceY,
+                    .casterZ = footZ,
+                    .viewYawRadians =
+                        request.hasViewTransform ? request.viewYawRadians : worldRuntime.gameplayCameraYawRadians()},
+                Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell"));
+            castSucceeded = ability.succeeded;
+            healedTotal += ability.healed;
+
+            if (castSucceeded)
+            {
+                result.recoverySeconds = classAbilityRecoverySeconds(
+                    party, worldRuntime, *pCaster, request.spellId, result.recoverySeconds);
+            }
+
+            if (!ability.statusText.empty())
+            {
+                result.statusText = ability.statusText;
+            }
+
+            if (ability.healed > 0)
+            {
+                result.affectedCharacterIndices.push_back(request.casterMemberIndex);
+            }
+        }
         else if (spellId == SpellId::ArcaneForceWave || spellId == SpellId::ArcaneManaStorm
             || spellId == SpellId::ArcaneSpellReaver || spellId == SpellId::ArcaneCage)
         {
@@ -3408,8 +3624,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     const float length = std::sqrt(deltaX * deltaX + deltaY * deltaY);
                     const float directionX = length > 0.01f ? deltaX / length : std::cos(coneYaw);
                     const float directionY = length > 0.01f ? deltaY / length : std::sin(coneYaw);
-                    worldRuntime.pushActor(
-                        actorIndex, directionX, directionY, ArcaneSpell::forceWavePushDistance(skillMastery));
+                    worldRuntime.pushActor(actorIndex, directionX, directionY,
+                        ArcaneSpell::forceWavePushDistance(skillMastery), ActorPushStagger::Force);
                     worldRuntime.stunActor(actorIndex, ArcaneSpell::ForceWaveStaggerSeconds);
                 }
                 else if (spellId == SpellId::ArcaneSpellReaver)
@@ -3438,6 +3654,54 @@ PartySpellCastResult PartySpellSystem::castSpell(
         }
         else
         {
+            if (spellId == SpellId::SummonBeast || spellId == SpellId::SummonFiend)
+            {
+                // The party keeps the pet; its body comes beside the summoner (SummonerPetRuntime).
+                const MonsterTable *pMonsterTable = worldRuntime.monsterTable();
+                const PetSummonResult summon = pMonsterTable != nullptr
+                    ? summonPet(party, request.casterMemberIndex, LocalPlayer, summonedPetKindForSpell(request.spellId),
+                        skillMastery, *pMonsterTable)
+                    : PetSummonResult{.summoned = false, .refusal = Engine::tr("The summoning fails")};
+
+                if (!summon.summoned)
+                {
+                    return makeFailure(
+                        request.spellId,
+                        PartySpellCastStatus::Failed,
+                        rule->targetKind,
+                        rule->effectKind,
+                        summon.refusal);
+                }
+
+                castSucceeded = true;
+            }
+            else if (isSummoningSpell(request.spellId) && !isSummonerPetSpell(request.spellId))
+            {
+                const SummoningCastResult summoning = castSummoningSpell(party, worldRuntime,
+                    SummoningSpellCast{
+                        .spellId = request.spellId,
+                        .casterMemberIndex = request.casterMemberIndex,
+                        .skillLevel = skillLevel,
+                        .skillMastery = skillMastery,
+                        .targetActorIndex = request.targetActorIndex,
+                        .casterX = sourceX,
+                        .casterY = sourceY,
+                        .casterZ = footZ});
+
+                if (!summoning.succeeded)
+                {
+                    return makeFailure(
+                        request.spellId,
+                        PartySpellCastStatus::Failed,
+                        rule->targetKind,
+                        rule->effectKind,
+                        summoning.failure);
+                }
+
+                castSucceeded = true;
+                summoningCooldownReset = summoning.cooldownReset;
+            }
+
             if (spellId == SpellId::SummonWisp)
             {
                 // Each caster keeps their own summons up to the mastery's limit; past it the rules may add a permanent
@@ -3524,7 +3788,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     ? 768.0f
                     : spellId == SpellId::Fear
                     ? 4096.0f
-                    : spellId == SpellId::SummonWisp
+                    : spellId == SpellId::SummonWisp || isSummoningSpell(request.spellId)
                     ? 0.0f
                     : spellId == SpellId::SpiritLash
                     ? party.rules().spells.spiritLashRadius(skillMastery)
@@ -3741,10 +4005,14 @@ PartySpellCastResult PartySpellSystem::castSpell(
         party.applyRecoveryToMember(request.casterMemberIndex, result.recoverySeconds);
     }
 
-    // The spell's cooldown on a caster who paid for the cast (a scroll's, a hireling's and a debug cast have none).
-    if (request.spendMana)
+    // The spell's cooldown on a caster who paid for the cast (a scroll's, a hireling's and a debug cast have none), unless
+    // the cast reset it (a solo Summoner's Bloodied Pact).
+    if (request.spendMana && !summoningCooldownReset)
     {
-        startSpellCooldown(*pCaster, request.spellId, pSpellEntry->cooldownSeconds);
+        // A class ability's cooldown follows its skill and mastery (ClassAbilities::cooldownSeconds).
+        startSpellCooldown(*pCaster, request.spellId, isClassAbilitySpell(request.spellId)
+                ? ClassAbilities::cooldownSeconds(*pCaster, request.spellId)
+                : pSpellEntry->cooldownSeconds);
     }
 
     // The playthrough statistics count the members' casts (MM9 hirelings' casts are their own).
@@ -3770,6 +4038,104 @@ PartySpellCastResult PartySpellSystem::castSpell(
 
     result.status = PartySpellCastStatus::Succeeded;
     return result;
+}
+
+std::optional<std::string> PartySpellSystem::readinessRefusal(
+    const Party &party,
+    size_t casterIndex,
+    const SpellEntry &spell)
+{
+    const Character *pCaster = party.member(casterIndex);
+    const uint32_t spellId = uint32_t(spell.id);
+
+    if (pCaster == nullptr)
+    {
+        return Engine::tr(SpellFailedText);
+    }
+
+    const std::string name = Engine::localize(partySpellName(&party, *pCaster, spell), "spell");
+
+    if (const float cooldownLeft = spellCooldownRemaining(*pCaster, spellId); cooldownLeft > 0.0f)
+    {
+        return Engine::tr("{spell} is ready again in {seconds} s",
+            {{"spell", name}, {"seconds", int(std::ceil(cooldownLeft))}});
+    }
+
+    if (isClassAbilitySpell(spellId))
+    {
+        if (std::optional<std::string> refusal = ClassAbilities::castRefusal(*pCaster, spellId, name))
+        {
+            return refusal;
+        }
+
+        if (std::optional<std::string> refusal =
+                ClassAbilities::healthRefusal(*pCaster, spellId, party.reachableMaximumHealth(casterIndex)))
+        {
+            return refusal;
+        }
+    }
+
+    // A Whirlwind under way takes no spell either (ClassAbilities::spinRefusal).
+    if (std::optional<std::string> spinning = ClassAbilities::spinRefusal(*pCaster))
+    {
+        return spinning;
+    }
+
+    return party.rules().spells.castRefusal(party, casterIndex, spellId);
+}
+
+bool PartySpellSystem::classAbilityRefusedNow(
+    const Party &party,
+    size_t casterIndex,
+    const SpellEntry &spell,
+    const IGameplayWorldRuntime *pWorldRuntime)
+{
+    const uint32_t spellId = uint32_t(spell.id);
+    const Character *pCaster = party.member(casterIndex);
+
+    if (pCaster == nullptr || !isClassAbilitySpell(spellId))
+    {
+        return false;
+    }
+
+    if (readinessRefusal(party, casterIndex, spell))
+    {
+        return true;
+    }
+
+    if (pWorldRuntime == nullptr)
+    {
+        return false;
+    }
+
+    if (spellId == spellIdValue(SpellId::RunesThunderclap))
+    {
+        return !thunderclapFindsMonster(*pCaster, *pWorldRuntime, pWorldRuntime->partyX(), pWorldRuntime->partyY(),
+            pWorldRuntime->partyFootZ(), pWorldRuntime->gameplayCameraYawRadians());
+    }
+
+    const float range = ClassAbilities::targetRange(*pCaster, spellId);
+
+    if (range <= 0.0f)
+    {
+        return false;
+    }
+
+    for (size_t actorIndex = 0; actorIndex < pWorldRuntime->mapActorCount(); ++actorIndex)
+    {
+        GameplayRuntimeActorState actor = {};
+
+        if (pWorldRuntime->actorRuntimeState(actorIndex, actor) && !actor.isDead && !actor.isInvisible
+            && actor.hostileToParty
+            && std::hypot(actor.preciseX - pWorldRuntime->partyX(), actor.preciseY - pWorldRuntime->partyY(),
+                   actor.preciseZ - pWorldRuntime->partyFootZ()) - float(actor.radius)
+                <= range)
+        {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 std::optional<uint32_t> PartySpellSystem::manaCost(
@@ -3801,6 +4167,13 @@ std::optional<uint32_t> PartySpellSystem::manaCost(
     cast.mastery = skillMastery;
     cast.skillLevel = skillLevel;
     cast.partyCount = int(std::max<size_t>(1, party.members().size()));
+
+    // A class ability spends the class bar, not SP (ClassAbilities.h).
+    if (isClassAbilitySpell(spellId))
+    {
+        return 0u;
+    }
+
     return static_cast<uint32_t>(
         party.rules().spells.manaCost(cast, spellNumbersAtMastery(*pSpellEntry, skillMastery).manaCost));
 }

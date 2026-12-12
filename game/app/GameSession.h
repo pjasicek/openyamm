@@ -19,6 +19,7 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/GameplayDialogController.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
+#include "game/gameplay/SummonerPetRuntime.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/maps/SaveGame.h"
 #include "game/party/PlaythroughStatistics.h"
@@ -716,6 +717,8 @@ private:
     // Twice a second in a host's game with other players: every party is lent the auras of the parties within the
     // aid reach of it (no line of sight needed; the user, 2026-11-21), the strongest of each.
     void updateLentAuras(float deltaSeconds);
+    // The pets of the local party and of every guest in the map (SummonerPetRuntime).
+    void updateSummonerPets(IGameplayWorldRuntime &worldRuntime, float deltaSeconds);
     float m_lentAuraSeconds = 0.0f;
     bool m_aurasLent = false;
 
@@ -764,6 +767,8 @@ private:
     GameplaySpellService m_gameplaySpellService;
     PlayerCommands m_playerCommands;
     TurnBasedCombatRuntime m_turnBasedCombatRuntime;
+    // The Summoner's pets' bodies for the local party and the guests' (not run on a co-op guest's game).
+    SummonerPetRuntime m_summonerPetRuntime;
     size_t m_turnBasedPendingWorldActions = 0;
     GameplayScreenRuntime m_gameplayScreenRuntime;
     GameplayDialogController m_gameplayDialogController;

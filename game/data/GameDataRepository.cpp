@@ -43,6 +43,7 @@ void GameDataRepository::clear()
     m_pMm9RudeDialogueTable = nullptr;
     m_pMm9SkillTrainerTable = nullptr;
     m_pMm9HirelingTable = nullptr;
+    m_pSummonerPetTable = nullptr;
     m_pMm9TransportRouteTable = nullptr;
     m_pMm9QuestInteractionTable = nullptr;
     m_pRosterTable = nullptr;
@@ -108,6 +109,7 @@ void GameDataRepository::bind(const GameDataLoader &loader)
     m_pMm9RudeDialogueTable = &loader.getMm9RudeDialogueTable();
     m_pMm9SkillTrainerTable = &loader.getMm9SkillTrainerTable();
     m_pMm9HirelingTable = &loader.getMm9HirelingTable();
+    m_pSummonerPetTable = loader.getSummonerPetTable();
     m_pMm9TransportRouteTable = &loader.getMm9TransportRouteTable();
     m_pMm9QuestInteractionTable = &loader.getMm9QuestInteractionTable();
     m_pRosterTable = &loader.getRosterTable();
@@ -275,6 +277,11 @@ const Mm9SkillTrainerTable &GameDataRepository::mm9SkillTrainerTable() const
 const Mm9HirelingTable &GameDataRepository::mm9HirelingTable() const
 {
     return requireBound(m_pMm9HirelingTable);
+}
+
+const SummonerPetTable *GameDataRepository::summonerPetTable() const
+{
+    return m_pSummonerPetTable;
 }
 
 const Mm9TransportRouteTable &GameDataRepository::mm9TransportRouteTable() const

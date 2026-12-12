@@ -4112,7 +4112,8 @@ bool executeDialogActionInScenario(
                 gameDataLoader.getClassSkillTable(),
                 gameDataLoader.getNpcDialogTable(),
                 &gameDataLoader.getMergedTeacherTopicTable(),
-                message))
+                message,
+                action.argument))
         {
             EventRuntimeState::PendingDialogueContext context = {};
             context.kind = DialogueContextKind::NpcTalk;
@@ -7852,7 +7853,8 @@ int HeadlessGameplayDiagnostics::runDialogSequence(
                     gameDataLoader.getClassSkillTable(),
                     gameDataLoader.getNpcDialogTable(),
                     &gameDataLoader.getMergedTeacherTopicTable(),
-                    message))
+                    message,
+                    action.argument))
             {
                 if (!message.empty())
                 {

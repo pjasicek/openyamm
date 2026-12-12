@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/gameplay/GameplayBolsterRuntime.h"
+#include "game/party/SummonerPets.h"
 #include "game/rules/CorpseLoot.h"
 #include "game/rules/MonsterInspect.h"
 #include "game/rules/RulesetProgress.h"
@@ -236,6 +237,11 @@ public:
     // Whether such a kill also fulfils other towns' bounties on the same monster (MAW: only the current map's).
     // Standard: yes.
     virtual bool bountyKillCountsElsewhere() const;
+    // A Summoner's pet (SummonerPets.h): the ruleset's row of pets.yml ("standard" or "maw") and its anchor at the
+    // summoner's level, nothing for the Standard median-monster anchor (SummonerPetTable::standardAnchor). MAW: the
+    // expected character of that level's vitality, power and armour (MawBalanceModel).
+    virtual std::string petRulesetRow() const;
+    virtual std::optional<SummonedPetAnchor> petAnchor(int level, int partyCount) const;
     // Whether the target slain by anyone but a party member (an ally, another monster, a trap) calls the bounty off
     // (MAW). Standard: any death fulfils it.
     virtual bool bountyCancelledByOtherKill() const;

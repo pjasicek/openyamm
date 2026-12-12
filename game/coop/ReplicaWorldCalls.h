@@ -39,13 +39,25 @@ std::vector<uint8_t> stunActor(size_t actorIndex, float seconds);
 std::vector<uint8_t> debuffActor(size_t actorIndex, GameplayActorHitDebuff debuff, float seconds, float power);
 std::vector<uint8_t> healActor(size_t actorIndex, int amount);
 std::vector<uint8_t> reflectedDamage(uint32_t actorId, int damage, CombatDamageType damageType, uint32_t memberIndex);
-std::vector<uint8_t> pushActor(size_t actorIndex, float directionX, float directionY, float distance);
+std::vector<uint8_t> pushActor(
+    size_t actorIndex, float directionX, float directionY, float distance, ActorPushStagger stagger);
+std::vector<uint8_t> interruptActorWindUp(size_t actorIndex, float cooldownSeconds);
 std::vector<uint8_t> suspendActorShield(size_t actorIndex, float seconds);
 std::vector<uint8_t> restoreActorShield(size_t actorIndex);
 std::vector<uint8_t> actorHitMarks(size_t actorIndex, const ActorHitMarks &marks);
 std::vector<uint8_t> revealActorsAround(size_t actorIndex, float radius);
 std::vector<uint8_t> scareNearbyPeasants(float radius, float seconds);
 std::vector<uint8_t> dropHeldItem(const GameplayHeldItemDropRequest &request);
+// A pet command of the guest's party (SummonerPetRuntime.h applyPetCommand, PetCommand as a byte, with the Attack
+// command's target and its distance from the guest's party): the host runs the guest's pets.
+std::vector<uint8_t> petOrder(uint8_t command, uint32_t targetActorId, float targetDistance);
+// A solo Summoner's Command path talents on its pets as the guest's game runs them (MAW solo, MawSoloTalents): Feeding
+// Frenzy's seconds and Mark Prey's monster and seconds, sent as each starts, is renewed or ends; the host keeps them on
+// the guest's member, where the pets it runs read them (and the pets turn on a marked monster, as Mark Prey does).
+std::vector<uint8_t> commandTalents(uint32_t memberIndex, float frenzySeconds, uint32_t markActorId, float markSeconds);
+// A class ability's area look the guest's game showed for its player (Whirlwind's swirl, which that game strikes): the
+// host shows it and sends it to the other guests (IGameplayWorldRuntime::playGuestWorldLook).
+std::vector<uint8_t> areaLook(const ReplicaWorldLook &look);
 
 // The host's side: runs a call on the map, for the party the map acts with (the calling player's). False for a call
 // that cannot be read or names what the map has not.

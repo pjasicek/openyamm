@@ -69,56 +69,6 @@ int highestMinorConditionWeekdayMultiplier(const Character &member)
 
     return highestMultiplier;
 }
-
-int classTierForClassName(const std::string &className)
-{
-    const std::string canonicalClass = canonicalClassName(className);
-
-    if (canonicalClass == "PriestLight"
-        || canonicalClass == "PriestDark"
-        || canonicalClass == "HighPriest"
-        || canonicalClass == "MasterArcher"
-        || canonicalClass == "Sniper"
-        || canonicalClass == "Warlock"
-        || canonicalClass == "ArchDruid"
-        || canonicalClass == "BlackKnight"
-        || canonicalClass == "Champion"
-        || canonicalClass == "Master"
-        || canonicalClass == "Ninja"
-        || canonicalClass == "Hero"
-        || canonicalClass == "Villain"
-        || canonicalClass == "BountyHunter"
-        || canonicalClass == "RangerLord"
-        || canonicalClass == "Assassin"
-        || canonicalClass == "Spy"
-        || canonicalClass == "ArchMage"
-        || canonicalClass == "DarkArchMage"
-        || canonicalClass == "MasterWizard")
-    {
-        return 3;
-    }
-
-    if (canonicalClass == "WarriorMage"
-        || canonicalClass == "Priest"
-        || canonicalClass == "Patriarch"
-        || canonicalClass == "GreatWyrm"
-        || canonicalClass == "GreatDruid"
-        || canonicalClass == "Cavalier"
-        || canonicalClass == "MinotaurLord"
-        || canonicalClass == "Initiate"
-        || canonicalClass == "Crusader"
-        || canonicalClass == "Hunter"
-        || canonicalClass == "Rogue"
-        || canonicalClass == "WarTroll"
-        || canonicalClass == "Nosferatu"
-        || canonicalClass == "Wizard"
-        || canonicalClass == "Lich")
-    {
-        return 2;
-    }
-
-    return 1;
-}
 }
 
 int PriceCalculator::playerMerchant(const Character *pCharacter, int effectiveReputation)
@@ -385,7 +335,7 @@ int PriceCalculator::trainingPrice(
     }
 
     // Whether the character has the experience is the party's rules' call (HouseInteraction checks it first).
-    const int classTier = std::max(1, classTierForClassName(canonicalClassName(pCharacter->className)));
+    const int classTier = classTrainingTier(pCharacter->className);
     const int basePrice = std::max(
             1,
             static_cast<int>(std::round(

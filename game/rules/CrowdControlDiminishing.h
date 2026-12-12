@@ -26,6 +26,9 @@ public:
 
     // The seconds the target is held, recorded under its key; groups other than 2 and 3 pass unchanged.
     double apply(uint64_t targetKey, int group, double nowSeconds, double seconds, bool boss);
+    // A whole hold or none: refused (false, nothing recorded) once the group has held the target for any shortening
+    // share of the window (MAW's 0.15), else `seconds` recorded whole (the Jarl's critical interrupt).
+    bool applyWhole(uint64_t targetKey, int group, double nowSeconds, double seconds);
     void clear();
 
 private:

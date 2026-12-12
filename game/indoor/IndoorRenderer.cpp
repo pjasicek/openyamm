@@ -8963,6 +8963,7 @@ void IndoorRenderer::renderActorPreviewBillboards(
         bool hasHealthBar = false;
         bool healthBarFocused = false;
         bool healthBarAttacking = false;
+        bool petHealthBar = false;
         uint16_t healthBarStandingFrame = 0;
         float questMarkerZ = 0.0f;
         uint64_t lightingCacheKey = 0;
@@ -8998,17 +8999,28 @@ void IndoorRenderer::renderActorPreviewBillboards(
     std::vector<BillboardDrawItem> drawItems;
     CombatActorHealthBarSelection healthBarSelection = {};
     const bool useRuntimeBillboards = mapDeltaData.has_value() && m_pSceneRuntime != nullptr;
-    // Offers a hostile actor in view a health bar.
+    // Offers a hostile actor or a Summoner's pet in view a health bar.
     const auto considerActorHealthBar =
         [&](BillboardDrawItem &drawItem, const IndoorWorldRuntime::MapActorAiState *pActorAiState)
         {
             const size_t actorIndex = drawItem.actorIndex;
             if (!renderCombatActorHealthBars
                 || pActorAiState == nullptr
-                || !pActorAiState->hostileToParty
                 || !mapDeltaData
                 || actorIndex >= mapDeltaData->actors.size()
                 || mapDeltaData->actors[actorIndex].hp <= 0)
+            {
+                return;
+            }
+            // The actor's record carries the pet mark, a co-op guest's replica too.
+            if (mapDeltaData->actors[actorIndex].petKind != SummonedPetKind::None)
+            {
+                drawItem.hasHealthBar = petHealthBarShown(pSettings->enemyHealthBarMode, drawItem.distanceSquared);
+                drawItem.petHealthBar = drawItem.hasHealthBar;
+                drawItem.healthBarFocused = focusedActor == actorIndex;
+                return;
+            }
+            if (!pActorAiState->hostileToParty)
             {
                 return;
             }
@@ -9547,7 +9559,7 @@ void IndoorRenderer::renderActorPreviewBillboards(
         {
             m_pendingEnemyHealthBars.push_back({item.actorIndex, {float(item.x), float(item.y), float(item.z)},
                 {float(item.x), float(item.y), item.questMarkerZ + 26.0f}, item.distanceSquared,
-                item.healthBarFocused, item.healthBarAttacking});
+                item.healthBarFocused, item.healthBarAttacking, item.petHealthBar});
         }
         else if (item.hasHealthBar && pGameSession != nullptr)
         {
@@ -9569,7 +9581,7 @@ void IndoorRenderer::renderActorPreviewBillboards(
             const float anchorZ = item.z + (standingTop * pStandingFrame->scale + 26.0f) * item.heightScale;
             m_pendingEnemyHealthBars.push_back({item.actorIndex, {float(item.x), float(item.y), float(item.z)},
                 {float(item.x), float(item.y), anchorZ}, item.distanceSquared,
-                item.healthBarFocused, item.healthBarAttacking});
+                item.healthBarFocused, item.healthBarAttacking, item.petHealthBar});
         }
     }
 

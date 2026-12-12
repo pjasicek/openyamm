@@ -66,7 +66,8 @@ TEST_CASE("arcane magic is skill 49 and owns spells 133-143")
         CHECK_EQ(resolveMagicSkillName(spellId), std::optional<std::string>("ArcaneMagic"));
     }
 
-    CHECK_FALSE(resolveMagicSkillName(LastArcaneSpellId + 1).has_value());
+    // Summoning (the Summoner layer) follows.
+    CHECK_EQ(resolveMagicSkillName(LastArcaneSpellId + 1), std::optional<std::string>("Summoning"));
     const std::optional<std::pair<uint32_t, uint32_t>> range = spellIdRangeForMagicSkill("ArcaneMagic");
     REQUIRE(range.has_value());
     CHECK_EQ(range->first, FirstArcaneSpellId);
@@ -188,12 +189,13 @@ TEST_CASE("MAW prices and drops the arcane books as their Dark counterparts; MM9
     CHECK_GT(items.get(487)->randomTreasureWeights[5], 0);
 }
 
-TEST_CASE("the arcane spellbook page comes after Dark and names its eleven spells")
+TEST_CASE("the arcane spellbook page heads the left tab column and names its eleven spells")
 {
     const SpellbookSchoolUiDefinition *pArcane = findSpellbookSchoolUiDefinition(SpellbookSchool::Arcane);
     REQUIRE(pArcane != nullptr);
     CHECK_EQ(pArcane->firstSpellId, FirstArcaneSpellId);
     CHECK_EQ(pArcane->spellCount, 11u);
+    CHECK(pArcane->column == SpellbookTabColumn::Left);
 
     const SpellbookSchoolUiDefinition *pTimeStop = findSpellbookSchoolUiDefinitionForSpellId(LastArcaneSpellId);
     REQUIRE(pTimeStop != nullptr);
@@ -204,20 +206,25 @@ TEST_CASE("the arcane spellbook page comes after Dark and names its eleven spell
     CHECK(spellbookSpellLayoutId(SpellbookSchool::Arcane, 12).empty());
     CHECK_EQ(std::string(spellbookSchoolDisplayName(SpellbookSchool::Arcane)), "Arcane Magic");
 
-    const std::array<SpellbookSchoolUiDefinition, 13> &definitions = spellbookSchoolUiDefinitions();
-    size_t darkPlace = definitions.size();
-    size_t arcanePlace = definitions.size();
+    // Tab order: the right column top-down (Fire to Dark, the racial pages), then the left column (Arcane first).
+    const std::array<SpellbookSchoolUiDefinition, SpellbookSchoolCount> &definitions = spellbookSchoolUiDefinitions();
+    const std::array<SpellbookSchool, SpellbookSchoolCount> order = {
+        SpellbookSchool::Fire, SpellbookSchool::Air, SpellbookSchool::Water, SpellbookSchool::Earth,
+        SpellbookSchool::Spirit, SpellbookSchool::Mind, SpellbookSchool::Body, SpellbookSchool::Light,
+        SpellbookSchool::Dark, SpellbookSchool::DarkElf, SpellbookSchool::Vampire, SpellbookSchool::Dragon,
+        SpellbookSchool::Arcane, SpellbookSchool::Summoning, SpellbookSchool::Fury, SpellbookSchool::Runes};
+    bool leftColumnReached = false;
 
     for (size_t place = 0; place < definitions.size(); ++place)
     {
-        darkPlace = definitions[place].school == SpellbookSchool::Dark ? place : darkPlace;
-        arcanePlace = definitions[place].school == SpellbookSchool::Arcane ? place : arcanePlace;
+        CHECK(definitions[place].school == order[place]);
+        // Every left-column school comes after every right-column one.
+        leftColumnReached = leftColumnReached || definitions[place].column == SpellbookTabColumn::Left;
+        CHECK_EQ(definitions[place].column == SpellbookTabColumn::Left, leftColumnReached);
     }
-
-    CHECK_EQ(arcanePlace, darkPlace + 1);
 }
 
-TEST_CASE("spellbook tabs: the schools keep their places, the racial pages stack below, a full column closes up")
+TEST_CASE("spellbook tabs: the schools keep their places, the racial pages stack below, new schools go left")
 {
     const auto tabsOf = [](std::vector<SpellbookSchool> schools)
     {
@@ -226,37 +233,71 @@ TEST_CASE("spellbook tabs: the schools keep their places, the racial pages stack
                 return std::find(schools.begin(), schools.end(), school) != schools.end();
             });
     };
-    const auto top = [](const std::vector<SpellbookSkinTab> &tabs, SpellbookSchool school)
+    const auto find = [](const std::vector<SpellbookSkinTab> &tabs, SpellbookSchool school) -> const SpellbookSkinTab *
     {
         for (const SpellbookSkinTab &tab : tabs)
         {
             if (tab.school == school)
             {
-                return tab.rect.y;
+                return &tab;
             }
         }
 
-        return -1.0f;
+        return nullptr;
+    };
+    const auto top = [&find](const std::vector<SpellbookSkinTab> &tabs, SpellbookSchool school)
+    {
+        const SpellbookSkinTab *pTab = find(tabs, school);
+        return pTab != nullptr ? pTab->rect.y : -1.0f;
+    };
+    const auto isLeft = [&find](const std::vector<SpellbookSkinTab> &tabs, SpellbookSchool school)
+    {
+        const SpellbookSkinTab *pTab = find(tabs, school);
+        return pTab != nullptr && pTab->rect.x == 0.0f && pTab->rect.width == 40.0f && pTab->rect.height == 35.0f;
     };
 
     // A Fire and Dark caster with the Vampire page: Fire and Dark at their places, Vampire in the first free place
-    // after Arcane's (the 11th), never on another tab.
+    // after Dark's (the 10th), never on another tab.
     const std::vector<SpellbookSkinTab> vampire =
         tabsOf({SpellbookSchool::Fire, SpellbookSchool::Dark, SpellbookSchool::Vampire});
     REQUIRE_EQ(vampire.size(), 3u);
     CHECK_EQ(top(vampire, SpellbookSchool::Fire), doctest::Approx(2));
     CHECK_EQ(top(vampire, SpellbookSchool::Dark), doctest::Approx(2 + 8 * 39));
-    CHECK_EQ(top(vampire, SpellbookSchool::Vampire), doctest::Approx(2 + 10 * 39));
+    CHECK_EQ(top(vampire, SpellbookSchool::Vampire), doctest::Approx(2 + 9 * 39));
     CHECK_EQ(vampire[0].rect.x, doctest::Approx(640 - 48));
+    CHECK_EQ(vampire[0].rect.width, doctest::Approx(48));
 
-    // The Dark Elf page alone takes the same place; with Arcane, Arcane keeps its own (the 10th).
+    // Arcane goes to the left column's top; the racial pages stack on the right from the 10th place.
     const std::vector<SpellbookSkinTab> darkElf =
         tabsOf({SpellbookSchool::Arcane, SpellbookSchool::DarkElf, SpellbookSchool::Dragon});
-    CHECK_EQ(top(darkElf, SpellbookSchool::Arcane), doctest::Approx(2 + 9 * 39));
-    CHECK_EQ(top(darkElf, SpellbookSchool::DarkElf), doctest::Approx(2 + 10 * 39));
-    CHECK_EQ(top(darkElf, SpellbookSchool::Dragon), doctest::Approx(2 + 11 * 39));
+    CHECK(isLeft(darkElf, SpellbookSchool::Arcane));
+    CHECK_EQ(top(darkElf, SpellbookSchool::Arcane), doctest::Approx(2));
+    CHECK_EQ(top(darkElf, SpellbookSchool::DarkElf), doctest::Approx(2 + 9 * 39));
+    CHECK_EQ(top(darkElf, SpellbookSchool::Dragon), doctest::Approx(2 + 10 * 39));
 
-    // Every page (a debug character): thirteen tabs close up, in order, the last ending inside the book.
+    // A Summoner without Arcane: Summoning packs to the left column's top.
+    const std::vector<SpellbookSkinTab> summoner =
+        tabsOf({SpellbookSchool::Fire, SpellbookSchool::Air, SpellbookSchool::Summoning});
+    REQUIRE_EQ(summoner.size(), 3u);
+    CHECK(isLeft(summoner, SpellbookSchool::Summoning));
+    CHECK_EQ(top(summoner, SpellbookSchool::Summoning), doctest::Approx(2));
+    CHECK_EQ(top(summoner, SpellbookSchool::Air), doctest::Approx(2 + 39));
+
+    // Both: Arcane above Summoning, one 35 tab apart, above the book's buttons (the Battle Orders button's top, 294).
+    const std::vector<SpellbookSkinTab> both = tabsOf({SpellbookSchool::Arcane, SpellbookSchool::Summoning});
+    REQUIRE_EQ(both.size(), 2u);
+    CHECK_EQ(top(both, SpellbookSchool::Arcane), doctest::Approx(2));
+    CHECK_EQ(top(both, SpellbookSchool::Summoning), doctest::Approx(2 + 35));
+    CHECK(isLeft(both, SpellbookSchool::Summoning));
+
+    // An ordinary caster: the left column stays empty.
+    for (const SpellbookSkinTab &tab : tabsOf({SpellbookSchool::Spirit, SpellbookSchool::Mind, SpellbookSchool::Body}))
+    {
+        CHECK_EQ(tab.rect.x, doctest::Approx(640 - 48));
+    }
+
+    // Every page (a debug character): the right column's twelve fit at full pitch now that Arcane is on the left; the
+    // left column holds Arcane and Summoning; no tab overlaps another.
     std::vector<SpellbookSchool> every;
     for (const SpellbookSchoolUiDefinition &definition : spellbookSchoolUiDefinitions())
     {
@@ -264,11 +305,26 @@ TEST_CASE("spellbook tabs: the schools keep their places, the racial pages stack
     }
     const std::vector<SpellbookSkinTab> all = tabsOf(every);
     REQUIRE_EQ(all.size(), every.size());
-    for (size_t index = 1; index < all.size(); ++index)
+    CHECK_EQ(top(all, SpellbookSchool::Dragon), doctest::Approx(2 + 11 * 39));
+    CHECK(top(all, SpellbookSchool::Dragon) + 39.0f <= 480.0f);
+    CHECK(isLeft(all, SpellbookSchool::Arcane));
+    CHECK(isLeft(all, SpellbookSchool::Summoning));
+    for (size_t index = 0; index < all.size(); ++index)
     {
-        CHECK(all[index].rect.y > all[index - 1].rect.y);
+        CHECK(all[index].school == every[index]);
+        for (size_t other = index + 1; other < all.size(); ++other)
+        {
+            const SpellbookSkinRect &a = all[index].rect;
+            const SpellbookSkinRect &b = all[other].rect;
+            const bool overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height
+                && b.y < a.y + a.height;
+            CHECK_FALSE(overlap);
+        }
+        if (all[index].rect.x == 0.0f)
+        {
+            CHECK(all[index].rect.y + all[index].rect.height <= 294.0f);
+        }
     }
-    CHECK(all.back().rect.y + all.back().rect.height <= 480.0f);
 
     // No school at all: the Fire tab.
     const std::vector<SpellbookSkinTab> none = tabsOf({});

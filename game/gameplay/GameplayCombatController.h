@@ -66,6 +66,8 @@ public:
         // and how far the struck party's feet were from the blast point (0 for the missile's own hit).
         std::optional<PartyBlastFacts> partyBlast;
         float blastDistance = 0.0f;
+        // A party shot's Elemental infusion (the Marksman's): its element, Physical for none; the status line names it.
+        CombatDamageType infusionType = CombatDamageType::Physical;
     };
 
     struct PendingCombatEventContext
@@ -110,7 +112,20 @@ public:
         int monstersHit = 1,
         int totalDamage = 0,
         double totalWeaponDamage = 0.0,
-        const Character *pShooter = nullptr);
+        const Character *pShooter = nullptr,
+        const std::string &abilityName = {});
+    // The line without the infusion's note. A class ability's missile (Thunderclap, Thunder Bolt) is named by
+    // `abilityName` where the rules name no attacker of their own (Standard), as MAW names it.
+    static std::string partyProjectileImpactText(
+        const std::string &sourceName,
+        const std::string &targetName,
+        const CombatEvent &event,
+        const CombatRules *pRules,
+        int monstersHit,
+        int totalDamage,
+        double totalWeaponDamage,
+        const Character *pShooter,
+        const std::string &abilityName = {});
 
     static void handlePartyAttackPresentation(
         GameplayScreenRuntime *pRuntime,
@@ -177,7 +192,8 @@ public:
         bool killed,
         bool critical = false,
         std::shared_ptr<bool> hitCredit = nullptr,
-        double weaponDamage = 0.0);
+        double weaponDamage = 0.0,
+        CombatDamageType infusionType = CombatDamageType::Physical);
     const std::vector<CombatEvent> &pendingCombatEvents() const;
     void clearPendingCombatEvents();
     void handleAndClearPendingCombatEvents(PendingCombatEventContext &context);

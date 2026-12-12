@@ -229,3 +229,9 @@ conversions:
 - sprite: openyamm:effect-sprite/arcane_comet_trail
   source: openyamm
   conversion: level_generation/ui/arcane_school_20261207/scripts/install_fx.py; procedural silky comet-tail strands, tileable along U
+- sprite: openyamm:effect-sprite/summoning_circle
+  source: openyamm
+  conversion: Codex image generation (level_generation/ui/summoner_presentation_20261211/fx/masters/fx_summoning_circle.png), white lines on black; alpha = line brightness plus a soft halo, 512 px
+- sprite: openyamm:effect-sprite/summoning_bond_sigil
+  source: openyamm
+  conversion: Codex image generation (level_generation/ui/summoner_presentation_20261211/fx/masters/fx_bond_sigil.png), white lines on black; alpha = line brightness plus a soft halo, 256 px

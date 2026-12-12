@@ -95,9 +95,9 @@ TEST_CASE("solo talents: the shipped table loads (tree v2 and the archetypes)")
     std::string error;
     REQUIRE_MESSAGE(table.loadFromYaml(text.str(), error), error);
     // The archetypes of 2026-11-18: nine talents a path, the 19 old places kept (the action bar keeps talents by
-    // place).
-    CHECK(table.talents().size() == 32);
-    for (const TalentTree path : {TalentTree::Arms, TalentTree::Archery, TalentTree::Arcana})
+    // place); the Command path's nine appended after them (2026-12-10).
+    CHECK(table.talents().size() == 41);
+    for (const TalentTree path : {TalentTree::Arms, TalentTree::Archery, TalentTree::Arcana, TalentTree::Command})
     {
         CHECK(std::count_if(table.talents().begin(), table.talents().end(),
                   [path](const TalentDefinition &talent) { return talent.tree == path; })
@@ -212,7 +212,8 @@ TEST_CASE("solo talents: the shipped table loads (tree v2 and the archetypes)")
     CHECK(table.talents()[18].id == "manathirst");
     CHECK(table.talents()[18].maxRank == 5);
     CHECK(talentValue(table.talents()[18], 5) == doctest::Approx(10.0f));
-    CHECK(table.talents().back().id == "phase");
+    CHECK(table.talents()[31].id == "phase");
+    CHECK(table.talents().back().id == "last_stand");
 }
 
 TEST_CASE("solo talents: an unlimited talent takes every point the character has")

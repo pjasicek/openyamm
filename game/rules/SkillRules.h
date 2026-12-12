@@ -43,6 +43,9 @@ struct CharacterCombatRows
     int rangedMaximumDamage = 0;
     // A blaster shot's range when the rules set one (MAW fires blasters with the melee rows); else the engine's.
     std::optional<std::pair<int, int>> blasterDamage;
+    // A blaster shot's attack row when it is not the melee one (MAW's Marksman shoots blasters as bows: the ranged
+    // row); the ranged attack bonuses add to it.
+    std::optional<int> blasterAttack;
     int armorClass = 0;
     CharacterResistanceSet resistances;
     // The share the rules add to the items' own flat resistances (MAW: the body armour skill's resistance percent,
@@ -124,10 +127,12 @@ public:
     // Skills a house teaches besides its own list (MAW: Cover at training halls, Mana Shield and Enlightenment at
     // magic shops). Standard: none.
     virtual std::vector<std::string> extraHouseSkills(const std::string &houseType) const;
-    // Skills that become Expert, Master and Grandmaster at these base levels with no teacher (MAW: Cover, Mana
-    // Shield, Enlightenment and Retaliation), for the journal's trainer finder. Standard: none.
+    // Skills that become Expert, Master and Grandmaster at these base levels with no teacher (the class ability pages
+    // Fury and Runes under every ruleset; MAW also Cover, Mana Shield, Enlightenment and Retaliation), for the
+    // journal's trainer finder.
     virtual std::vector<std::pair<std::string, std::array<uint32_t, 3>>> teacherlessMasteryLadders() const;
-    // The base skill level a teacher wants for a mastery. Standard: 4, 7 and 10.
+    // The base skill level a teacher wants for a mastery, or the class ability pages reach it at. Standard: 4, 7 and
+    // 10.
     virtual uint32_t masteryRequiredLevel(const std::string &canonicalSkill, SkillMastery mastery) const;
     // The level an implant's per-level shares count (DECISIONS H-91): the Implants level with its item bonuses, at
     // most ImplantEffectLevelCap (50), in every ruleset; 0 without the skill.

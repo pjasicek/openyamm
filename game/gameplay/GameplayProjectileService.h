@@ -139,6 +139,10 @@ public:
         ShieldHitModifiers shieldModifiers;
         // Resisted by the lower of the monster's physical and fire resistance (MAW's fire arrows); not saved.
         bool weakerOfPhysicalAndFire = false;
+        // The shot's Elemental infusion (CharacterAttackResult::infusionDamage), joining its damage at a monster
+        // struck directly; not saved.
+        int infusionDamage = 0;
+        CombatDamageType infusionType = CombatDamageType::Physical;
         // The radius its damage reaches around the impact when it is not the spell's (Carnage arrows); saved.
         float explosionRadius = 0.0f;
         // A party shot's damage range, rolled again for each monster its blast reaches, as the original rolls the
@@ -256,6 +260,10 @@ public:
         ShieldHitModifiers shieldModifiers;
         // Resisted by the lower of the monster's physical and fire resistance (MAW's fire arrows); not saved.
         bool weakerOfPhysicalAndFire = false;
+        // The shot's Elemental infusion (CharacterAttackResult::infusionDamage), joining its damage at a monster
+        // struck directly; not saved.
+        int infusionDamage = 0;
+        CombatDamageType infusionType = CombatDamageType::Physical;
         // The radius its damage reaches around the impact when it is not the spell's (Carnage arrows); not saved.
         float explosionRadius = 0.0f;
         // ProjectileState::blastMinimumDamage and blastMaximumDamage.
@@ -687,6 +695,8 @@ public:
         uint32_t actorId = 0;
         bool dead = false;
         bool unavailableForCombat = false;
+        // The missile passes it: a monster's shot its friend (isProjectileSourceFriendlyToActor), the party's a
+        // Summoner's pet the rules keep out of the party's fire (CombatRules::harmsPets).
         bool friendlyToProjectileSource = false;
     };
 
@@ -1107,7 +1117,8 @@ public:
     static int impactMonsterCount(const ProjectileFrameResult &frameResult);
     // A party arrow's direct hit gains its bow's elemental enchantment and artifact damage, rolled for the hit and
     // after the slaying multiplier and shield halving, as MM8 adds it; each element resists its own part. Nothing for
-    // spells, blaster shots, an explosion's splash or rules that add it themselves.
+    // spells, blaster shots, an explosion's splash or rules that add it themselves. Any party arrow's or blaster shot's
+    // Elemental infusion (ProjectileState::infusionDamage) joins as such a part under every ruleset.
     static void addPartyArrowElements(
         PartyMissileSource &source,
         const ProjectileState &projectile,

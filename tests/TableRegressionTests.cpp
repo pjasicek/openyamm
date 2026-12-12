@@ -24,6 +24,8 @@ namespace
 {
 TEST_CASE("merged class display names hide mechanics keys")
 {
+    // The class registry (class_extra.txt's English names) is filled by the data load.
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
     CHECK_EQ(OpenYAMM::Game::displayClassName("GreatWyrm"), "Great Wyrm");
     CHECK_EQ(OpenYAMM::Game::displayClassName("Great Wyrm"), "Great Wyrm");
     CHECK_EQ(OpenYAMM::Game::displayClassName("PriestLight"), "Priest of the Light");

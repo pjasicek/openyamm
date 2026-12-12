@@ -4,6 +4,7 @@
 #include "game/gameplay/CombatLog.h"
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/tables/SpellTable.h"
 
 #include <algorithm>
@@ -160,8 +161,13 @@ uint64_t mapActorKey(const std::string &mapName, size_t actorIndex)
     return std::hash<std::string>{}(mapName) ^ (uint64_t(actorIndex) << 40);
 }
 
-void CombatRules::resolveCharacterAttack(CharacterAttackResult &, const CharacterAttackOnMonster &) const
+void CombatRules::resolveCharacterAttack(CharacterAttackResult &attack, const CharacterAttackOnMonster &context) const
 {
+    // The class's shot passives (the Marksman's Precision and Elemental infusion) on the engine's roll.
+    if (context.pCharacter != nullptr && context.pRng != nullptr)
+    {
+        ClassWeapons::applyShotPassives(*context.pCharacter, attack, *context.pRng);
+    }
 }
 
 std::optional<PartyBlastFacts> CombatRules::partyBlastFacts(const CharacterSpellCast &) const
@@ -376,6 +382,11 @@ bool CombatRules::autoRepairs(const Party &, const ItemDefinition &) const
 bool CombatRules::harmsFriendlyActors() const
 {
     return true;
+}
+
+bool CombatRules::harmsPets() const
+{
+    return false;
 }
 
 bool CombatRules::deflectsPartyHit(IGameplayWorldRuntime &, size_t) const

@@ -70,6 +70,11 @@ double MawRules::diminishedCrowdControlSeconds(
     return m_crowdControlHistory.apply(targetKey, group, nowSeconds, seconds, boss);
 }
 
+bool MawRules::wholeCrowdControlHold(uint64_t targetKey, int group, double nowSeconds, double seconds) const
+{
+    return m_crowdControlHistory.applyWhole(targetKey, group, nowSeconds, seconds);
+}
+
 MawClassRuntime &MawRules::classRuntime(const Character &member) const
 {
     return member.rulesetState.runtime;

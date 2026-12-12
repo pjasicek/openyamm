@@ -5,9 +5,11 @@
 #include <doctest/doctest.h>
 
 #include <algorithm>
+#include <bit>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -16,7 +18,10 @@
 
 // Tests that turn a save into an older version's cut what each later version added. These are the bytes version 214
 // added to every indoor map state (devdocs/SAVED_MAP_STATE_IDENTITY.md): its revealed automap line keys, an empty
-// list in a test's save, and its placed actor count.
+// list in a test's save, and its placed actor count; version 216's Summoner pets: the party's pet list (empty in a
+// test's save) and every actor's pet kind and owner; version 217's Summoning spells: every character's Spirit Link,
+// last pet kind and Greater Summoning, and every actor's Bulwark taunt. Version 215's layer list in the summary is no
+// longer written (218), so a save turned into 215 to 217 lacks it.
 namespace SaveIndoorResetCarryCuts
 {
 inline std::vector<uint8_t> serialize(const OpenYAMM::Game::GameSaveData &save)
@@ -47,7 +52,9 @@ inline OpenYAMM::Game::GameSaveData withPlacedActorCounts(const OpenYAMM::Game::
     return marked;
 }
 
-// The offsets, in `save` as it serializes, of each byte version 214 added.
+inline std::vector<size_t> summonerPetOffsets(const OpenYAMM::Game::GameSaveData &save);
+
+// The offsets, in `save` as it serializes, of each byte versions 214, 216 and 217 added.
 inline std::vector<size_t> offsets(const OpenYAMM::Game::GameSaveData &save)
 {
     const std::vector<uint8_t> first = serialize(withPlacedActorCounts(save, 0x5a5a5a5au));
@@ -80,7 +87,260 @@ inline std::vector<size_t> offsets(const OpenYAMM::Game::GameSaveData &save)
         index += sizeof(uint32_t);
     }
 
+    const std::vector<size_t> petCuts = summonerPetOffsets(save);
+    cuts.insert(cuts.end(), petCuts.begin(), petCuts.end());
     return cuts;
+}
+
+// The save with version 217's fields set to markers, which keeps its size: every character's Spirit Link, last pet
+// kind and Greater Summoning, and every actor's Bulwark taunt.
+inline constexpr uint32_t SummoningSpellMarker = 0x5a5a5a5au;
+
+inline OpenYAMM::Game::GameSaveData withSummoningSpellMarkers(const OpenYAMM::Game::GameSaveData &save)
+{
+    OpenYAMM::Game::GameSaveData marked = save;
+    const auto markCharacter = [](OpenYAMM::Game::Character &character)
+    {
+        character.spiritLinkSeconds = std::bit_cast<float>(SummoningSpellMarker);
+        character.spiritLinkPercent = int32_t(SummoningSpellMarker);
+        character.lastSummonedPetKind = OpenYAMM::Game::SummonedPetKind::Champion;
+        character.greaterSummoningSpent = true;
+    };
+    const auto markArcane = [](OpenYAMM::Game::GameplayActorArcaneState &arcane)
+    {
+        arcane.tauntRemainingSeconds = std::bit_cast<float>(SummoningSpellMarker);
+        arcane.tauntActorId = SummoningSpellMarker;
+    };
+    const auto markOutdoor = [&markArcane](OpenYAMM::Game::OutdoorWorldRuntime::Snapshot &world)
+    {
+        for (OpenYAMM::Game::OutdoorWorldRuntime::MapActorState &actor : world.mapActors)
+        {
+            markArcane(actor.arcane);
+        }
+    };
+    const auto markIndoor = [&markArcane](OpenYAMM::Game::IndoorSceneRuntime::Snapshot &scene)
+    {
+        for (OpenYAMM::Game::IndoorWorldRuntime::MapActorAiState &actor : scene.worldRuntime.mapActorAiStates)
+        {
+            markArcane(actor.spellEffects.arcane);
+        }
+    };
+
+    for (OpenYAMM::Game::Character &member : marked.party.members)
+    {
+        markCharacter(member);
+    }
+
+    for (OpenYAMM::Game::AdventurersInnMember &innMember : marked.party.adventurersInnMembers)
+    {
+        markCharacter(innMember.character);
+    }
+
+    for (OpenYAMM::Game::Mm9PartyHireling &hireling : marked.party.mm9Hirelings)
+    {
+        markCharacter(hireling.character);
+    }
+
+    markOutdoor(marked.outdoorWorld);
+    markIndoor(marked.indoorScene);
+
+    for (auto &[key, state] : marked.outdoorWorldStates)
+    {
+        markOutdoor(state);
+    }
+
+    for (auto &[key, state] : marked.indoorSceneStates)
+    {
+        markIndoor(state);
+    }
+
+    return marked;
+}
+
+// The offsets, in `save` as it serializes, of each byte versions 219 to 223 added: every character's class bar, its
+// class abilities' state (Whirlwind's and Enrage's too) and each of its orders' class bar condition (zero in a test's
+// save).
+inline std::vector<size_t> classResourceOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    OpenYAMM::Game::GameSaveData marked = save;
+    const auto markCharacter = [](OpenYAMM::Game::Character &character)
+    {
+        const float marker = std::bit_cast<float>(SummoningSpellMarker);
+        character.classResource = marker;
+        character.classAbilities.cleaveBlows = uint8_t(SummoningSpellMarker);
+        character.classAbilities.thunderRuneSeconds = marker;
+        character.classAbilities.frenzySeconds = marker;
+        character.classAbilities.frenzyTotalSeconds = marker;
+        character.classAbilities.frenzyBar = marker;
+        character.classAbilities.frenzyKillSeconds = marker;
+        character.classAbilities.whirlwindSpinsLeft = uint8_t(SummoningSpellMarker);
+        character.classAbilities.whirlwindSeconds = marker;
+        character.classAbilities.enrageSeconds = marker;
+        character.classAbilities.enragePercent = marker;
+
+        for (OpenYAMM::Game::BattleOrder &order : character.battleOrders)
+        {
+            order.classBarAtLeastPercent = uint8_t(SummoningSpellMarker);
+        }
+
+        for (OpenYAMM::Game::BattleOrder &order : character.upkeepOrders)
+        {
+            order.classBarAtLeastPercent = uint8_t(SummoningSpellMarker);
+        }
+    };
+
+    for (OpenYAMM::Game::Character &member : marked.party.members)
+    {
+        markCharacter(member);
+    }
+
+    for (OpenYAMM::Game::AdventurersInnMember &innMember : marked.party.adventurersInnMembers)
+    {
+        markCharacter(innMember.character);
+    }
+
+    for (OpenYAMM::Game::Mm9PartyHireling &hireling : marked.party.mm9Hirelings)
+    {
+        markCharacter(hireling.character);
+    }
+
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> markedBytes = serialize(marked);
+    REQUIRE_EQ(plain.size(), markedBytes.size());
+    std::vector<size_t> cuts;
+
+    for (size_t index = 0; index < plain.size(); ++index)
+    {
+        if (plain[index] != markedBytes[index])
+        {
+            REQUIRE_EQ(plain[index], 0);
+            cuts.push_back(index);
+        }
+    }
+
+    return cuts;
+}
+
+// The offsets, in `save` as it serializes, of each byte version 217 added (zero in a test's save), and those of the
+// later versions' per-character fields.
+inline std::vector<size_t> summoningSpellOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> marked = serialize(withSummoningSpellMarkers(save));
+    REQUIRE_EQ(plain.size(), marked.size());
+    std::vector<size_t> cuts;
+
+    for (size_t index = 0; index < plain.size(); ++index)
+    {
+        if (plain[index] != marked[index])
+        {
+            REQUIRE_EQ(plain[index], 0);
+            cuts.push_back(index);
+        }
+    }
+
+    // Version 219's bytes come later still: a save older than 217 lacks them too.
+    const std::vector<size_t> classBarCuts = classResourceOffsets(save);
+    cuts.insert(cuts.end(), classBarCuts.begin(), classBarCuts.end());
+    return cuts;
+}
+
+// The save with every actor's pet kind and owner set to markers, which keeps its size.
+inline OpenYAMM::Game::GameSaveData withPetMarkers(const OpenYAMM::Game::GameSaveData &save)
+{
+    OpenYAMM::Game::GameSaveData marked = save;
+    const auto markOutdoor = [](OpenYAMM::Game::OutdoorWorldRuntime::Snapshot &world)
+    {
+        for (OpenYAMM::Game::OutdoorWorldRuntime::MapActorState &actor : world.mapActors)
+        {
+            actor.petKind = OpenYAMM::Game::SummonedPetKind::Champion;
+            actor.petOwnerPlayer = 0xa5;
+        }
+    };
+    const auto markIndoor = [](OpenYAMM::Game::IndoorSceneRuntime::Snapshot &scene)
+    {
+        if (!scene.mapDeltaData)
+        {
+            return;
+        }
+
+        for (OpenYAMM::Game::MapDeltaActor &actor : scene.mapDeltaData->actors)
+        {
+            actor.petKind = OpenYAMM::Game::SummonedPetKind::Champion;
+            actor.petOwnerPlayer = 0xa5;
+        }
+    };
+    markOutdoor(marked.outdoorWorld);
+    markIndoor(marked.indoorScene);
+    marked.party.petMode = OpenYAMM::Game::PetMode::Follow;
+
+    for (auto &[key, state] : marked.outdoorWorldStates)
+    {
+        markOutdoor(state);
+    }
+
+    for (auto &[key, state] : marked.indoorSceneStates)
+    {
+        markIndoor(state);
+    }
+
+    return marked;
+}
+
+// The offsets, in `save` as it serializes, of each byte version 216 added: the party's empty pet list (its count) and
+// pet mode, and every actor's pet kind and owner (zero in a test's save).
+inline std::vector<size_t> summonerPetOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    REQUIRE(save.party.summonedPets.empty());
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> marked = serialize(withPetMarkers(save));
+    REQUIRE_EQ(plain.size(), marked.size());
+    std::vector<size_t> cuts;
+
+    for (size_t index = 0; index < plain.size(); ++index)
+    {
+        if (plain[index] != marked[index])
+        {
+            REQUIRE_EQ(plain[index], 0);
+            cuts.push_back(index);
+        }
+    }
+
+    // The pet list's count: where a save with one pet first differs (after the magic, version and summary size).
+    OpenYAMM::Game::GameSaveData withPet = save;
+    withPet.party.summonedPets.push_back(OpenYAMM::Game::SummonedPet{.kind = OpenYAMM::Game::SummonedPetKind::Beast});
+    const std::vector<uint8_t> petBytes = serialize(withPet);
+    constexpr size_t SummaryStart = 16;
+    const auto difference =
+        std::mismatch(plain.begin() + SummaryStart, plain.end(), petBytes.begin() + SummaryStart, petBytes.end());
+    REQUIRE(difference.first != plain.end());
+    const size_t countOffset = size_t(difference.first - plain.begin());
+    REQUIRE(countOffset + sizeof(uint64_t) <= plain.size());
+
+    for (size_t offset = countOffset; offset < countOffset + sizeof(uint64_t); ++offset)
+    {
+        REQUIRE_EQ(plain[offset], 0);
+        cuts.push_back(offset);
+    }
+
+    // Version 217's bytes come after: a save older than 216 lacks them too.
+    const std::vector<size_t> spellCuts = summoningSpellOffsets(save);
+    cuts.insert(cuts.end(), spellCuts.begin(), spellCuts.end());
+    return cuts;
+}
+
+// Cuts only versions 216's and 217's bytes from `bytes`, which must still be `save` as it serializes (a save turned into
+// version 214 without indoor map states).
+inline void eraseSummonerPets(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
+{
+    REQUIRE_EQ(serialize(save).size(), bytes.size());
+    std::vector<size_t> cuts = summonerPetOffsets(save);
+    std::sort(cuts.rbegin(), cuts.rend());
+
+    for (const size_t offset : cuts)
+    {
+        bytes.erase(bytes.begin() + std::ptrdiff_t(offset));
+    }
 }
 
 // Cuts them from `bytes`, which must still be `save` as it serializes.

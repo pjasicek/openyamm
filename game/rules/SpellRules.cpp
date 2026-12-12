@@ -227,6 +227,20 @@ std::optional<float> SpellRules::crowdControlSeconds(const CrowdControlCast &cas
     return std::nullopt;
 }
 
+float SpellRules::classAbilityHoldSeconds(const CrowdControlCast &cast, float seconds, int group) const
+{
+    (void)group;
+    return cast.pTargetFacts != nullptr && ignoresCrowdControl(*cast.pTargetFacts) ? seconds * 0.5f : seconds;
+}
+
+std::optional<float> SpellRules::classAbilityInterruptCooldown(
+    const CrowdControlCast &cast, float standardCooldownSeconds, float mawSeconds) const
+{
+    (void)cast;
+    (void)mawSeconds;
+    return standardCooldownSeconds;
+}
+
 int SpellRules::powerDrawRefundCap(int manaCost) const
 {
     (void)manaCost;

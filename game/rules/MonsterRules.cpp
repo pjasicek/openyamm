@@ -219,6 +219,16 @@ bool MonsterRules::bountyKillCountsElsewhere() const
     return true;
 }
 
+std::string MonsterRules::petRulesetRow() const
+{
+    return "standard";
+}
+
+std::optional<SummonedPetAnchor> MonsterRules::petAnchor(int, int) const
+{
+    return std::nullopt;
+}
+
 bool MonsterRules::bountyCancelledByOtherKill() const
 {
     return false;

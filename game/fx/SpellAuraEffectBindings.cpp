@@ -34,6 +34,14 @@ std::optional<SpellAuraKind> auraKindFromName(const std::string &name)
     {
         return SpellAuraKind::CreatureHold;
     }
+    if (name == "creature_summon")
+    {
+        return SpellAuraKind::CreatureSummon;
+    }
+    if (name == "creature_dismiss")
+    {
+        return SpellAuraKind::CreatureDismiss;
+    }
     return std::nullopt;
 }
 
@@ -87,10 +95,19 @@ const std::string &SpellAuraEffectBindings::findOwn(SpellAuraKind kind, uint32_t
     return it != m_spells[index].end() ? it->second : none;
 }
 
+const std::string &SpellAuraEffectBindings::findTalent(SpellAuraKind kind, const std::string &talentId) const
+{
+    static const std::string none;
+    const size_t index = static_cast<size_t>(kind);
+    const auto it = m_talents[index].find(talentId);
+    return it != m_talents[index].end() ? it->second : none;
+}
+
 bool SpellAuraEffectBindings::empty() const
 {
     return std::all_of(m_defaults.begin(), m_defaults.end(), [](const std::string &id) { return id.empty(); }) &&
-        std::all_of(m_spells.begin(), m_spells.end(), [](const auto &spells) { return spells.empty(); });
+        std::all_of(m_spells.begin(), m_spells.end(), [](const auto &spells) { return spells.empty(); }) &&
+        std::all_of(m_talents.begin(), m_talents.end(), [](const auto &talents) { return talents.empty(); });
 }
 
 std::vector<std::string> SpellAuraEffectBindings::effectIds() const
@@ -103,6 +120,10 @@ std::vector<std::string> SpellAuraEffectBindings::effectIds() const
             ids.push_back(m_defaults[index]);
         }
         for (const auto &[spellId, effectId] : m_spells[index])
+        {
+            ids.push_back(effectId);
+        }
+        for (const auto &[talentId, effectId] : m_talents[index])
         {
             ids.push_back(effectId);
         }
@@ -120,6 +141,11 @@ void SpellAuraEffectBindings::setDefault(SpellAuraKind kind, std::string effectI
 void SpellAuraEffectBindings::setSpell(SpellAuraKind kind, uint32_t spellId, std::string effectId)
 {
     m_spells[static_cast<size_t>(kind)][spellId] = std::move(effectId);
+}
+
+void SpellAuraEffectBindings::setTalent(SpellAuraKind kind, const std::string &talentId, std::string effectId)
+{
+    m_talents[static_cast<size_t>(kind)][talentId] = std::move(effectId);
 }
 
 bool loadSpellAuraEffectBindings(
@@ -160,7 +186,7 @@ bool parseSpellAuraEffectBindings(
         for (const auto &entry : root)
         {
             const std::string key = entry.first.as<std::string>();
-            if (key != "schema" && key != "defaults" && key != "spells")
+            if (key != "schema" && key != "defaults" && key != "spells" && key != "talents")
             {
                 error = path + ": unknown key " + key;
                 return false;
@@ -194,6 +220,27 @@ bool parseSpellAuraEffectBindings(
                         [&](SpellAuraKind kind, const std::string &effectId)
                         {
                             bindings.setSpell(kind, static_cast<uint32_t>(spellId), effectId);
+                        },
+                        error))
+                {
+                    return false;
+                }
+            }
+        }
+        if (const YAML::Node talents = root["talents"])
+        {
+            if (!talents.IsMap())
+            {
+                error = path + ": talents must map talent ids to aura kinds";
+                return false;
+            }
+            for (const auto &entry : talents)
+            {
+                const std::string talentId = entry.first.as<std::string>();
+                if (!readKindMap(entry.second, library, path + ": talent " + talentId,
+                        [&](SpellAuraKind kind, const std::string &effectId)
+                        {
+                            bindings.setTalent(kind, talentId, effectId);
                         },
                         error))
                 {

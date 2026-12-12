@@ -1196,6 +1196,15 @@ int MawSpellRules::reservedPoints(const Party &party, size_t memberIndex, bool h
         }
     }
 
+    // A Summoner's living pets hold their share too (pets.yml reserve_percent, SummonedPet::reservedPercent).
+    for (const SummonedPet &pet : party.summonedPets())
+    {
+        if (pet.ownerMemberIndex == memberIndex)
+        {
+            percent += pet.reservedPercent;
+        }
+    }
+
     return std::min(maximum, int(std::ceil(maximum * percent / 100)) + flat);
 }
 
@@ -2097,6 +2106,32 @@ std::optional<float> MawSpellRules::crowdControlSeconds(const CrowdControlCast &
         cast.partySize <= 1);
     return float(m_rules.diminishedCrowdControlSeconds(
         cast.targetKey, pSpell->group, cast.nowSeconds, minutes * 2, cast.boss));
+}
+
+float MawSpellRules::classAbilityHoldSeconds(const CrowdControlCast &cast, float seconds, int group) const
+{
+    // MAW's diminishing returns, where a boss holds half (CLASSES.md, Thunderclap: bosses half); an Unstoppable boss,
+    // immune to other crowd control, is held half as well, not a quarter.
+    const bool unstoppable = cast.pTargetFacts != nullptr && mawIgnoresCrowdControl(*cast.pTargetFacts);
+    const double held = unstoppable ? seconds * 0.5 : seconds;
+    return float(m_rules.diminishedCrowdControlSeconds(cast.targetKey, group, cast.nowSeconds, held,
+        cast.boss && !unstoppable));
+}
+
+std::optional<float> MawSpellRules::classAbilityInterruptCooldown(
+    const CrowdControlCast &cast, float standardCooldownSeconds, float mawSeconds) const
+{
+    // Group 3's diminishing returns (CLASSES.md, the Jarl's knockback): about a second recorded, refused from a 0.15
+    // share; no cooldown of the world's.
+    (void)standardCooldownSeconds;
+
+    if (!m_rules.wholeCrowdControlHold(
+            cast.targetKey, CrowdControlDiminishingReturns::ParalyzeGroup, cast.nowSeconds, mawSeconds))
+    {
+        return std::nullopt;
+    }
+
+    return 0.0f;
 }
 
 std::optional<std::string> MawSpellRules::removeAllBuffs(Party &party) const

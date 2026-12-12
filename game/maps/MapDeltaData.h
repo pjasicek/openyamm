@@ -3,6 +3,7 @@
 #include "game/indoor/IndoorMapData.h"
 #include "game/outdoor/OutdoorMapData.h"
 #include "game/party/InventoryItem.h"
+#include "game/party/SummonedPetTypes.h"
 #include "game/rules/ActorRulesetFacts.h"
 #include "game/tables/Mm9MonsterAi.h"
 
@@ -124,6 +125,12 @@ struct MapDeltaActor
     int16_t fillSectorId = 0;
     // The party member whose spell summoned it, -1 for none (MM8's Summoner field: a caster's summon limit counts it).
     int32_t summonerMemberIndex = -1;
+    // The body of a Summoner's pet (SummonerPetRuntime) and the player whose party it serves (a PlayerId); saved, so
+    // that a body the party no longer has is found and removed.
+    SummonedPetKind petKind = SummonedPetKind::None;
+    uint8_t petOwnerPlayer = 0;
+    // Its numbers while it is a pet, set by the pet runtime (not saved).
+    PetBodyNumbers petNumbers;
     float bolsterRewardMultiplier = 1.0f;
     ActorRulesetFacts rulesetFacts;
 };

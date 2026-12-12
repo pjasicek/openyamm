@@ -87,6 +87,9 @@ struct BattleOrder
     bool ownHealth = false;
     // The cast must leave at least this share of the caster's SP, in percent.
     std::optional<uint8_t> keepSpellPointsPercent;
+    // The member's class bar (ClassResources.h) holds at least this share of its maximum, in percent (100: full); 0:
+    // no such condition. For the classes whose bar replaces SP, in place of keepSpellPointsPercent.
+    uint8_t classBarAtLeastPercent = 0;
     BattleOrderPlace place = BattleOrderPlace::Anywhere;
     // Upkeep only: the buff is cast again while fewer game minutes of it are left (upkeepBuffDue); unset, only once
     // it is gone.
@@ -115,6 +118,8 @@ struct BattleOrderSituation
     float ownHealthShare = 1.0f;
     int spellPoints = 0;
     int maximumSpellPoints = 0;
+    // The acting member's class bar as a share of its maximum (0..1; 0 without one).
+    float classBarShare = 0.0f;
     // The map follows the indoor spell rules (not open to the sky).
     bool indoors = false;
 };
@@ -122,8 +127,8 @@ struct BattleOrderSituation
 // A bound as a distance: the melee reach is the blow's exact reach.
 float battleOrderDistanceBound(uint16_t units);
 bool battleOrderDistanceHolds(const BattleOrderDistance &distance, std::optional<float> targetDistance);
-// The order's own conditions (distance, an ally's or the member's own HP, SP kept after the cast's manaCost, the place); not whether the
-// spell or weapon can be used.
+// The order's own conditions (distance, an ally's or the member's own HP, SP kept after the cast's manaCost, the class
+// bar, the place); not whether the spell or weapon can be used.
 bool battleOrderConditionsHold(const BattleOrder &order, const BattleOrderSituation &situation, uint32_t manaCost = 0);
 
 // Whether an upkeep cast that gives castSeconds of a buff is due with remainingSeconds of it left (game seconds): the

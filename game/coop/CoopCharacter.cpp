@@ -1,6 +1,7 @@
 #include "game/coop/CoopCharacter.h"
 
 #include "engine/Localization.h"
+#include "game/rules/ClassResources.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -65,6 +66,11 @@ void mergeMember(const Character &base, const Character &host, Character &merged
 {
     merged.health = withHostChange(base.health, host.health, merged.health);
     merged.spellPoints = withHostChange(base.spellPoints, host.spellPoints, merged.spellPoints);
+    // A class bar (ClassResources.h): the guest's game fills it with its blows, the host's with hits taken and its
+    // drain. The hold before the drain runs on the host's clock, unless the guest's game filled the bar (a fight).
+    const float putBar = merged.classResource;
+    ClassResources::set(merged, putBar + (host.classResource - base.classResource));
+    merged.classResourceIdleSeconds = putBar > base.classResource ? 0.0f : host.classResourceIdleSeconds;
     merged.experience = withHostChange(base.experience, host.experience, merged.experience);
     merged.skillPoints = withHostChange(base.skillPoints, host.skillPoints, merged.skillPoints);
     merged.techPoints = withHostChange(base.techPoints, host.techPoints, merged.techPoints);
@@ -135,6 +141,35 @@ void mergeMember(const Character &base, const Character &host, Character &merged
     // A spell's cooldown starts with the host's cast and runs on the host's clock.
     merged.spellCooldowns = host.spellCooldowns;
     merged.channelledSpellId = host.channelledSpellId;
+    // The Summoning spells' state on the caster comes with the host's cast and runs on its clock.
+    merged.spiritLinkSeconds = host.spiritLinkSeconds;
+    merged.spiritLinkPercent = host.spiritLinkPercent;
+    merged.lastSummonedPetKind = host.lastSummonedPetKind;
+    merged.greaterSummoningSpent = host.greaterSummoningSpent;
+    // The class abilities (ClassAbilities.h) begin with the host's cast and run on its clock; the guest's game uses
+    // Cleave's blows with its own blows, strikes Whirlwind's spins and adds Frenzy's seconds for its kills. Enrage
+    // comes with the host's cast too, or from the guest's game when it spent the bar itself (an Arms talent): then its
+    // seconds there grew since the base.
+    const ClassAbilityState put = merged.classAbilities;
+    merged.classAbilities = host.classAbilities;
+    merged.classAbilities.cleaveBlows =
+        hostChangeFirst(base.classAbilities.cleaveBlows, host.classAbilities.cleaveBlows, put.cleaveBlows);
+    merged.classAbilities.whirlwindSpinsLeft = hostChangeFirst(
+        base.classAbilities.whirlwindSpinsLeft, host.classAbilities.whirlwindSpinsLeft, put.whirlwindSpinsLeft);
+
+    if (put.enrageSeconds > base.classAbilities.enrageSeconds)
+    {
+        merged.classAbilities.enrageSeconds = put.enrageSeconds;
+        merged.classAbilities.enragePercent = put.enragePercent;
+    }
+
+    if (const float killSeconds = put.frenzyKillSeconds - base.classAbilities.frenzyKillSeconds;
+        killSeconds > 0.0f && host.classAbilities.frenzySeconds > 0.0f)
+    {
+        merged.classAbilities.frenzySeconds += killSeconds;
+        merged.classAbilities.frenzyTotalSeconds += killSeconds;
+        merged.classAbilities.frenzyKillSeconds += killSeconds;
+    }
 
     // A skill the host taught or raised; the guest's own raises of the others stay.
     for (const auto &[name, skill] : host.skills)
@@ -287,6 +322,10 @@ Party::Snapshot mergeGuestCharacter(
     merged.adventurersInnMembers = host.adventurersInnMembers;
     merged.hiredNpcFollowers = host.hiredNpcFollowers;
     merged.mm9Hirelings = host.mm9Hirelings;
+    // The Summoners' pets: the host's world runs them (their bodies, health and deaths), and does the player's pet
+    // keys for it (ReplicaWorldCalls::petOrder).
+    merged.summonedPets = host.summonedPets;
+    merged.petMode = host.petMode;
     merged.itemEffectElapsedGameSeconds = host.itemEffectElapsedGameSeconds;
     merged.itemWeeklyEffectSequence = host.itemWeeklyEffectSequence;
     merged.daysWithoutRest = host.daysWithoutRest;
@@ -443,7 +482,8 @@ CharacterVitals takeCharacterVitals(const Party::Snapshot &party)
 
     for (const Character &member : party.members)
     {
-        vitals.members.push_back({member.health, member.spellPoints, member.recoverySecondsRemaining});
+        vitals.members.push_back({member.health, member.spellPoints, member.recoverySecondsRemaining,
+            member.classResource, member.classAbilities.whirlwindSeconds});
     }
 
     for (size_t buff = 0; buff < party.partyBuffs.size(); ++buff)
@@ -470,6 +510,18 @@ CharacterVitals takeCharacterVitals(const Party::Snapshot &party)
     }
 
     vitals.itemEffectElapsedGameSeconds = party.itemEffectElapsedGameSeconds;
+
+    for (const SummonedPet &pet : party.summonedPets)
+    {
+        vitals.pets.push_back({pet.currentHp, pet.wardHp, pet.remainingSeconds, pet.wardSeconds, pet.empowerSeconds,
+            pet.bulwarkSeconds, pet.targetActorId});
+    }
+
+    for (const Character &member : party.members)
+    {
+        vitals.spiritLinkSeconds.push_back(member.spiritLinkSeconds);
+    }
+
     return vitals;
 }
 
@@ -480,6 +532,7 @@ Party::Snapshot withoutCharacterVitals(Party::Snapshot party)
         member.health = 0;
         member.spellPoints = 0;
         member.recoverySecondsRemaining = 0.0f;
+        member.classResource = 0.0f;
         // What else runs with the host's clock. A guest's game does not need these between two whole states: the
         // times it shows of them are then a little old.
         member.healthRegenAccumulator = 0.0f;
@@ -501,6 +554,28 @@ Party::Snapshot withoutCharacterVitals(Party::Snapshot party)
         {
             cooldown.remainingSeconds = 1.0f;
         }
+
+        member.spiritLinkSeconds = 0.0f;
+        // The class abilities' timers (Thunder Rune, Frenzy, Enrage) keep a mark that they run: one that began or ended
+        // is no change of vitals alone. Frenzy's bar is the class bar, a vital.
+        ClassAbilityState &abilities = member.classAbilities;
+        abilities.thunderRuneSeconds = abilities.thunderRuneSeconds > 0.0f ? 1.0f : 0.0f;
+        abilities.frenzySeconds = abilities.frenzySeconds > 0.0f ? 1.0f : 0.0f;
+        abilities.frenzyTotalSeconds = abilities.frenzyTotalSeconds > 0.0f ? 1.0f : 0.0f;
+        abilities.whirlwindSeconds = abilities.whirlwindSeconds > 0.0f ? 1.0f : 0.0f;
+        abilities.enrageSeconds = abilities.enrageSeconds > 0.0f ? 1.0f : 0.0f;
+    }
+
+    // The pets' HP, wards, the Summoning spells' timers on them and what they fight change all the time in a fight.
+    for (SummonedPet &pet : party.summonedPets)
+    {
+        pet.currentHp = 0;
+        pet.wardHp = 0;
+        pet.remainingSeconds = 0.0f;
+        pet.wardSeconds = 0.0f;
+        pet.empowerSeconds = 0.0f;
+        pet.bulwarkSeconds = 0.0f;
+        pet.targetActorId = 0;
     }
 
     // A buff that is there keeps a mark of it: one that began or ended is no change of vitals alone.
@@ -588,8 +663,13 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
         spellCooldownCount += member.spellCooldowns.size();
     }
 
+    // The pets' and Spirit Link's: none from an older host.
+    const bool summonerVitals = !vitals.pets.empty() || !vitals.spiritLinkSeconds.empty();
+
     if (vitals.members.size() != party.members.size() || vitals.characterBuffSeconds.size() != characterBuffCount * 2
-        || vitals.spellCooldownSeconds.size() != spellCooldownCount)
+        || vitals.spellCooldownSeconds.size() != spellCooldownCount
+        || (summonerVitals && (vitals.pets.size() != party.summonedPets.size()
+            || vitals.spiritLinkSeconds.size() != party.members.size())))
     {
         return false;
     }
@@ -599,6 +679,8 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
         party.members[member].health = vitals.members[member].health;
         party.members[member].spellPoints = vitals.members[member].spellPoints;
         party.members[member].recoverySecondsRemaining = vitals.members[member].recoverySecondsRemaining;
+        party.members[member].classResource = vitals.members[member].classResource;
+        party.members[member].classAbilities.whirlwindSeconds = vitals.members[member].whirlwindSeconds;
     }
 
     for (size_t buff = 0; buff < party.partyBuffs.size(); ++buff)
@@ -628,6 +710,28 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
     }
 
     party.itemEffectElapsedGameSeconds = vitals.itemEffectElapsedGameSeconds;
+
+    if (summonerVitals)
+    {
+        for (size_t index = 0; index < party.summonedPets.size(); ++index)
+        {
+            SummonedPet &pet = party.summonedPets[index];
+            const CharacterVitals::Pet &sent = vitals.pets[index];
+            pet.currentHp = sent.currentHp;
+            pet.wardHp = sent.wardHp;
+            pet.remainingSeconds = sent.remainingSeconds;
+            pet.wardSeconds = sent.wardSeconds;
+            pet.empowerSeconds = sent.empowerSeconds;
+            pet.bulwarkSeconds = sent.bulwarkSeconds;
+            pet.targetActorId = sent.targetActorId;
+        }
+
+        for (size_t member = 0; member < party.members.size(); ++member)
+        {
+            party.members[member].spiritLinkSeconds = vitals.spiritLinkSeconds[member];
+        }
+    }
+
     return true;
 }
 }

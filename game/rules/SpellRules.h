@@ -170,6 +170,17 @@ public:
     // Standard's resistance roll and durations, except on a boss-modifier monster (CrowdControlCast::pBossHistory),
     // which Standard holds by MAW's durations and diminishing returns.
     virtual std::optional<float> crowdControlSeconds(const CrowdControlCast &cast) const;
+    // A hold a class ability lays (Thunderclap's stun; ClassAbilities.h), `seconds` from its data, in the
+    // diminishing-returns group. Standard: whole, half on a monster that ignores crowd control (none do), no history.
+    // MAW: its diminishing returns, a boss or an Unstoppable monster half.
+    virtual float classAbilityHoldSeconds(const CrowdControlCast &cast, float seconds, int group) const;
+    // Whether a critical blow may interrupt the monster's wind-up (the Jarl's knockback, ClassWeapons.h), and the
+    // game seconds the world then keeps it from another: Standard at most once per `standardCooldownSeconds` per
+    // monster (the world's cooldown); MAW through group 3's diminishing returns, `mawSeconds` recorded whole and
+    // refused once the monster spent any shortening share of the window held (no cooldown of the world's). Nothing:
+    // refused. A boss is never interrupted: the caller asks only for others.
+    virtual std::optional<float> classAbilityInterruptCooldown(
+        const CrowdControlCast &cast, float standardCooldownSeconds, float mawSeconds) const;
     // The spellbook's R key: ends every buff the party holds and returns the status line (MAW: every aura is
     // released). Standard: nothing, the key does nothing.
     virtual std::optional<std::string> removeAllBuffs(Party &party) const;

@@ -97,6 +97,9 @@ public:
     // Why a paid MM9 hireling will not join, or nothing when it does (MAW: as its followers, from Doom up; story
     // companions always join). Standard: it does.
     virtual std::optional<FollowerHireRefusal> paidHirelingRefusal() const;
+    // Whether the run's solo talents are active (a MAW solo run): the class ability pages that repeat a talent path
+    // offer less there (ClassAbilities::offered). Standard: no.
+    virtual bool talentsActive() const;
 };
 
 const ClassRules &standardClassRules();

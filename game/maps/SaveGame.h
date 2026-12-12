@@ -128,6 +128,11 @@ constexpr uint32_t SaveVersionMawMapsInCraftingPouch = 196;
 // (Party::movePouchItemsToTheirPouches).
 constexpr uint32_t SaveVersionMawEndlessPotionInAlchemyPouch = 208;
 
+// Saves 220 and 221 (Thunder Bolt replaced Fire Rune on the Jarl's Runes page, rows renumbered in place): Fire Rune's
+// orders and cooldown go, Thunder Rune's and Thunderclap's cooldowns move to their new rows (160 -> 158, 159 -> 160)
+// and a member who knows Thunder Bolt gets its order. Loading applies it to every character of such a save.
+void migrateThunderBoltRunesPage(Character &value);
+
 void migrateLegacyConsumedCorpseMarkers(GameSaveData &data, uint32_t sourceSaveVersion);
 void migrateLegacyNpcRosters(GameSaveData &data);
 void migrateLegacyMapAutonotes(GameSaveData &data, uint32_t sourceSaveVersion);

@@ -14,6 +14,7 @@
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellSchool.h"
+#include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/ItemRules.h"
 #include "game/tables/ItemTable.h"
@@ -1327,8 +1328,17 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
     const Box &bars = layout->bars;
     renderPopupBar(paint, {bars.x, bars.y, bars.width, 12 * k}, pMember->health,
         Party::effectiveMaximumHealth(*pMember), preview.healthGain, HealthFill, HealthGhost, k);
-    renderPopupBar(paint, {bars.x, bars.y + 17 * k, bars.width, 12 * k}, pMember->spellPoints,
-        Party::effectiveMaximumSpellPoints(*pMember), preview.spellPointGain, ManaFill, ManaGhost, k);
+    // A class whose bar replaces spell points (ClassResources.h): that bar in its colour; no potion fills it.
+    if (const ClassResourceDefinition *pClassBar = classResourceOf(*pMember))
+    {
+        renderPopupBar(paint, {bars.x, bars.y + 17 * k, bars.width, 12 * k}, int(pMember->classResource),
+            int(pClassBar->maximum), 0, abgr(pClassBar->colors[1]), ManaGhost, k);
+    }
+    else
+    {
+        renderPopupBar(paint, {bars.x, bars.y + 17 * k, bars.width, 12 * k}, pMember->spellPoints,
+            Party::effectiveMaximumSpellPoints(*pMember), preview.spellPointGain, ManaFill, ManaGhost, k);
+    }
 
     const Box &close = layout->close;
     paint.fill(close, ChipFill);

@@ -1,6 +1,7 @@
 #include "game/rules/maw/MawCharacterSheet.h"
 
 #include "game/party/Party.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/maw/MawClassRules.h"
 #include "game/rules/maw/MawCombatFormulas.h"
 #include "game/rules/maw/MawItemRules.h"
@@ -193,6 +194,9 @@ CharacterCombatRows mawCombatRows(
     const ItemDefinition *pBow = character.equipmentRuntime.bow.broken ? nullptr : equipped(character.equipment.bow);
     const bool shieldInOffHand = pOffHand != nullptr && canonicalSkillName(pOffHand->skillGroup) == "Shield";
     const std::string mainSkill = pMainHand != nullptr ? canonicalSkillName(pMainHand->skillGroup) : std::string();
+    // A class whose blasters shoot as bows (the Marksman's maw_blaster, ClassWeapons.h): the main hand's blaster rolls
+    // the ranged rows of such a bow, on its own MAW base.
+    const bool blasterAsBow = mainSkill == "Blaster" && ClassWeapons::mawBlaster(character) != nullptr;
 
     std::vector<HeldWeapon> weapons;
     const auto addWeapon = [&](const ItemDefinition *pItem, const EquippedItemRuntimeState &state, bool bow)
@@ -210,7 +214,7 @@ CharacterCombatRows mawCombatRows(
         }
     };
     addWeapon(pOffHand, character.equipmentRuntime.offHand, false);
-    addWeapon(pMainHand, character.equipmentRuntime.mainHand, false);
+    addWeapon(pMainHand, character.equipmentRuntime.mainHand, blasterAsBow);
     addWeapon(pBow, character.equipmentRuntime.bow, true);
 
     // A blaster in the main hand puts every other weapon away, the bow too (IT:2816-2819).
@@ -218,9 +222,9 @@ CharacterCombatRows mawCombatRows(
     {
         std::erase_if(
             weapons,
-            [](const HeldWeapon &weapon)
+            [&character, blasterAsBow](const HeldWeapon &weapon)
             {
-                return weapon.skill != "Blaster";
+                return blasterAsBow ? weapon.pState != &character.equipmentRuntime.mainHand : weapon.skill != "Blaster";
             });
     }
 
@@ -286,7 +290,18 @@ CharacterCombatRows mawCombatRows(
         double add = bonus * multiplier;
         double armsDamage = ArmsmasterDamage[size_t(std::clamp(arms.mastery, 0, 5))] * arms.level * multiplier;
 
-        if (!weapon.bow && heldAxes >= 2)
+        // A class's pair of two-handers (the Barbarian's, ClassWeapons::handShare) deals its share of each weapon's
+        // rows in place of the two axes' cut; Armsmaster is halved per hand below as for any dual wielder.
+        const ItemDefinition *pOtherHand = weapon.pDefinition == pMainHand ? pOffHand : pMainHand;
+        const double handShare =
+            weapon.bow ? 1.0 : double(ClassWeapons::handShare(character, *weapon.pDefinition, pOtherHand));
+
+        if (handShare != 1.0)
+        {
+            side *= handShare;
+            add *= handShare;
+        }
+        else if (!weapon.bow && heldAxes >= 2)
         {
             side *= 1 - 0.1 * twoHandedAxes;
             add *= 1 - 0.1 * twoHandedAxes;
@@ -331,7 +346,7 @@ CharacterCombatRows mawCombatRows(
         else
         {
             meleeAttackRow += mawRound(bonus);
-            meleeMinimumRow += dice + mawRound(total);
+            meleeMinimumRow += dice * handShare + mawRound(total);
             meleeMaximumRow += mawRound(side) * dice + mawRound(total);
         }
     }
@@ -405,8 +420,14 @@ CharacterCombatRows mawCombatRows(
     rows.rangedMaximumDamage = std::max(rows.rangedMinimumDamage,
         int(rangedMaximumRow + (rangedMaximumRow + mightEffect) * (mightMultiplier - 1)));
 
-    // A blaster shot rolls the melee rows (DM:462-474).
-    if (std::any_of(weapons.begin(), weapons.end(), [](const HeldWeapon &weapon) { return weapon.skill == "Blaster"; }))
+    // A blaster shot rolls the melee rows (DM:462-474); the Marksman's the ranged ones, at the ranged attack.
+    if (blasterAsBow && !weapons.empty())
+    {
+        rows.blasterDamage = std::pair(rows.rangedMinimumDamage, rows.rangedMaximumDamage);
+        rows.blasterAttack = rows.rangedAttack;
+    }
+    else if (std::any_of(
+                 weapons.begin(), weapons.end(), [](const HeldWeapon &weapon) { return weapon.skill == "Blaster"; }))
     {
         rows.blasterDamage = std::pair(rows.meleeMinimumDamage, rows.meleeMaximumDamage);
     }

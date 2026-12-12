@@ -309,6 +309,74 @@ bool parsePanel(const YAML::Node &panelNode, RulesetPanelText &panel, std::strin
         && readOptionTexts(panelNode, "challengeModes", parseChallengeMode, panel.challengeModes, errorMessage);
 }
 
+// A layer class's traits: each a text (a rule), or a map with the text under `text`, `bonus` or `malus` (which of the
+// three the class view marks it as) and, for one ruleset's games only, `ruleset: <ruleset id>`.
+bool parseClassTraits(
+    const YAML::Node &traitsNode, std::vector<LayerDefinition::ClassTrait> &traits, std::string &errorMessage)
+{
+    if (!traitsNode)
+    {
+        return true;
+    }
+
+    if (!traitsNode.IsSequence())
+    {
+        errorMessage = "traits must be a list";
+        return false;
+    }
+
+    for (const YAML::Node &traitNode : traitsNode)
+    {
+        LayerDefinition::ClassTrait trait;
+
+        if (traitNode.IsScalar())
+        {
+            trait.text = traitNode.as<std::string>();
+        }
+        else if (traitNode.IsMap())
+        {
+            size_t texts = 0;
+
+            for (const auto &entry : traitNode)
+            {
+                const std::string key = entry.first.as<std::string>();
+
+                if (key == "text" || key == "bonus" || key == "malus")
+                {
+                    ++texts;
+                    trait.text = scalarString(traitNode, key.c_str());
+                    trait.kind = key == "bonus" ? ClassTraitKind::Bonus
+                        : key == "malus"        ? ClassTraitKind::Malus
+                                                : ClassTraitKind::Rule;
+                }
+                else if (key != "ruleset")
+                {
+                    errorMessage = "a trait has no key '" + key + "'";
+                    return false;
+                }
+            }
+
+            if (texts > 1)
+            {
+                errorMessage = "a trait has one of text, bonus and malus";
+                return false;
+            }
+
+            trait.rulesetId = scalarString(traitNode, "ruleset");
+        }
+
+        if (trait.text.empty())
+        {
+            errorMessage = "a trait needs a text";
+            return false;
+        }
+
+        traits.push_back(std::move(trait));
+    }
+
+    return true;
+}
+
 bool parseTables(const YAML::Node &tablesNode, std::vector<RulesetTableContribution> &tables, std::string &errorMessage)
 {
     if (!tablesNode)
@@ -352,7 +420,13 @@ bool parseTables(const YAML::Node &tablesNode, std::vector<RulesetTableContribut
             return false;
         }
 
-        if (!isSafeRelativePath(table.table) || !isSafeRelativePath(table.path))
+        table.appendPath = scalarString(tableNode, "append");
+        table.appendColumnsPath = scalarString(tableNode, "appendColumns");
+        // Only appended rows or columns: no override patch.
+        const bool appendsOnly = table.path.empty() && table.mode == TableContributionMode::Override
+            && (!table.appendPath.empty() || !table.appendColumnsPath.empty());
+
+        if (!isSafeRelativePath(table.table) || (!appendsOnly && !isSafeRelativePath(table.path)))
         {
             errorMessage = "table '" + table.table + "' needs a relative table name and patch path";
             return false;
@@ -364,7 +438,8 @@ bool parseTables(const YAML::Node &tablesNode, std::vector<RulesetTableContribut
             return false;
         }
 
-        if (!tablePaths.insert(table.world + '\n' + table.table + '\n' + table.path).second)
+        if (!tablePaths.insert(table.world + '\n' + table.table + '\n' + table.path + '\n' + table.appendPath + '\n'
+                + table.appendColumnsPath).second)
         {
             errorMessage = "table '" + table.table + "' lists " + table.path + " twice";
             return false;
@@ -374,8 +449,6 @@ bool parseTables(const YAML::Node &tablesNode, std::vector<RulesetTableContribut
         table.keyColumn = keyColumn == "row" ? RowNumberKeyColumn
             : keyColumn.empty()               ? 0
                                               : tableNode["keyColumn"].as<size_t>();
-        table.appendPath = scalarString(tableNode, "append");
-        table.appendColumnsPath = scalarString(tableNode, "appendColumns");
 
         for (const std::string &path : {table.appendPath, table.appendColumnsPath})
         {
@@ -452,6 +525,31 @@ std::vector<const RulesetTableContribution *> RulesetDefinition::findTables(
                                                           : "worlds/" + table.world + "/" + table.table;
 
         if (tablePath == tableVirtualPath)
+        {
+            found.push_back(&table);
+        }
+    }
+
+    return found;
+}
+
+std::vector<const RulesetTableContribution *> LayerDefinition::findTables(
+    const std::string &tableVirtualPath,
+    const std::string &rulesetId) const
+{
+    std::vector<const RulesetTableContribution *> found;
+
+    for (const RulesetTableContribution &table : tables)
+    {
+        const std::string tablePath = table.world.empty() ? EngineDataTableRoot + table.table
+                                                          : "worlds/" + table.world + "/" + table.table;
+        const std::string firstPath = !table.path.empty() ? table.path
+            : !table.appendPath.empty()                    ? table.appendPath
+                                                           : table.appendColumnsPath;
+        const bool otherRuleset =
+            firstPath.starts_with("rulesets/") && !firstPath.starts_with("rulesets/" + rulesetId + "/");
+
+        if (tablePath == tableVirtualPath && !otherRuleset)
         {
             found.push_back(&table);
         }
@@ -594,6 +692,123 @@ std::optional<RulesetDefinition> parseRulesetDefinition(
     }
 
     return definition;
+}
+
+std::string layerPackageRoot(const std::string &layerId)
+{
+    return std::string(LayersRoot) + "/" + layerId + "/";
+}
+
+std::optional<LayerDefinition> parseLayerDefinition(
+    const std::string &yamlText,
+    const std::string &expectedId,
+    std::string &errorMessage)
+{
+    errorMessage.clear();
+    LayerDefinition definition = {};
+
+    try
+    {
+        const YAML::Node root = YAML::Load(yamlText);
+
+        if (!root || !root.IsMap())
+        {
+            errorMessage = "layer.yml root must be a map";
+            return std::nullopt;
+        }
+
+        definition.id = scalarString(root, "id");
+        definition.name = scalarString(root, "name");
+        definition.description = scalarString(root, "description");
+
+        if (definition.id != expectedId || definition.name.empty())
+        {
+            errorMessage = "layer id '" + definition.id + "' must match its package folder '" + expectedId
+                + "' and have a name";
+            return std::nullopt;
+        }
+
+        if (const YAML::Node linesNode = root["promotion_lines"])
+        {
+            if (!linesNode.IsMap())
+            {
+                errorMessage = "layer promotion_lines must be a map of class kinds";
+                return std::nullopt;
+            }
+
+            for (const auto &entry : linesNode)
+            {
+                definition.promotionLines[entry.first.as<uint32_t>()] = entry.second.as<uint32_t>();
+            }
+        }
+
+        if (const YAML::Node classesNode = root["classes"])
+        {
+            if (!classesNode.IsSequence())
+            {
+                errorMessage = "layer classes must be a list";
+                return std::nullopt;
+            }
+
+            for (const YAML::Node &classNode : classesNode)
+            {
+                LayerDefinition::OfferedClass offered = {};
+                offered.className = canonicalClassName(scalarString(classNode, "class"));
+                offered.racesLike = canonicalClassName(scalarString(classNode, "races_like"));
+
+                if (offered.className.empty() || offered.racesLike.empty())
+                {
+                    errorMessage = "layer classes entries need a class and races_like";
+                    return std::nullopt;
+                }
+
+                if (!parseClassTraits(classNode["traits"], offered.traits, errorMessage))
+                {
+                    errorMessage = "layer '" + definition.id + "' class " + offered.className + ": " + errorMessage;
+                    return std::nullopt;
+                }
+
+                definition.classes.push_back(std::move(offered));
+            }
+        }
+
+        if (!parseTables(root["tables"], definition.tables, errorMessage))
+        {
+            errorMessage = "layer '" + definition.id + "': " + errorMessage;
+            return std::nullopt;
+        }
+    }
+    catch (const std::exception &exception)
+    {
+        errorMessage = std::string("layer.yml could not be parsed: ") + exception.what();
+        return std::nullopt;
+    }
+
+    return definition;
+}
+
+std::optional<LayerDefinition> loadLayerDefinition(
+    const Engine::AssetFileSystem &assetFileSystem,
+    const std::string &layerId,
+    std::string &errorMessage)
+{
+    errorMessage.clear();
+
+    if (!isRulesetLayer(layerId))
+    {
+        errorMessage = "unknown layer '" + layerId + "'";
+        return std::nullopt;
+    }
+
+    const std::optional<std::string> text = assetFileSystem.readTextFile(layerPackageRoot(layerId) + "layer.yml");
+
+    if (!text)
+    {
+        errorMessage = "the layer '" + layerId + "' is not installed";
+        return std::nullopt;
+    }
+
+    return parseLayerDefinition(*text, layerId, errorMessage);
 }
 
 std::optional<RulesetDefinition> loadRulesetDefinition(

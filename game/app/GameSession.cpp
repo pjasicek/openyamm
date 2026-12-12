@@ -21,9 +21,6 @@
 #include "game/party/WorldSpells.h"
 #include "game/rules/RandomStreams.h"
 #include "game/rules/maw/MawRulesFactory.h"
-#include "game/ui/GameplayFormationBuilder.h"
-#include "game/ui/GameplayMenuRing.h"
-#include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplaySpellTargetingOverlayRenderer.h"
 #include "game/ui/GameplayUiSkin.h"
 
@@ -122,6 +119,7 @@ Party buildConfiguredParty(
     party.setClassMultiplierTable(&data.classMultiplierTable());
     party.setClassSkillTable(&data.classSkillTable());
     party.setTrainerDirectory(&data.trainerDirectory());
+    party.setSummonerPetTable(data.summonerPetTable());
     party.restoreSnapshot(snapshot);
     return party;
 }
@@ -1103,6 +1101,9 @@ void GameSession::updateGuestPlayers(IGameplayWorldRuntime &worldRuntime, float 
         // As a party's own movement frame does for it: recovery in real time, timed states by the game's clock.
         pGuest->party.setGameMinutes(gameMinutes);
         pGuest->party.updateRecovery(deltaSeconds);
+
+        // The class bars drain in real time only, as the host's own party's (updateClassResources).
+        pGuest->party.updateClassResources(deltaSeconds, !m_turnBasedCombatRuntime.active());
         pGuest->party.advanceTimedStates(std::max(0.0f, gameMinutes - pGuest->timedStatesGameMinutes) * 60.0f);
         pGuest->timedStatesGameMinutes = gameMinutes;
         pGuest->downSeconds = pGuest->party.hasActableMember() ? 0.0f : pGuest->downSeconds + deltaSeconds;
@@ -1306,6 +1307,32 @@ const GameRules *GameSession::rulesetGameRules() const
 MawRules *GameSession::mawRules()
 {
     return m_pMawRules.get();
+}
+
+void GameSession::updateSummonerPets(IGameplayWorldRuntime &worldRuntime, float deltaSeconds)
+{
+    // A co-op guest's pets' bodies carry its player's number in the host's world.
+    const IPlayerCommandRemote *pRemote = m_playerCommands.remote();
+    std::vector<SummonerPetParty> parties;
+    parties.push_back(SummonerPetParty{
+        .player = pRemote != nullptr ? pRemote->ownPlayer() : LocalPlayer,
+        .pParty = worldRuntime.party(),
+        .body = GameplayPlayerBody{
+            .x = worldRuntime.partyX(),
+            .y = worldRuntime.partyY(),
+            .footZ = worldRuntime.partyFootZ(),
+            .yawRadians = worldRuntime.gameplayCameraYawRadians(),
+            .flying = worldRuntime.partyIsFlyingForEventChecks()}});
+
+    for (const std::unique_ptr<GuestPlayer> &pGuest : m_guestPlayers)
+    {
+        if (!pGuest->loadingMap)
+        {
+            parties.push_back(SummonerPetParty{.player = pGuest->id, .pParty = &pGuest->party, .body = pGuest->body});
+        }
+    }
+
+    m_summonerPetRuntime.update(worldRuntime, parties, deltaSeconds);
 }
 
 void GameSession::updateLentAuras(float deltaSeconds)
@@ -2247,6 +2274,11 @@ void GameSession::updateGameplay(
             worldMovementDeltaSeconds,
             deltaSeconds);
 
+        if (!gameplayWorldPaused)
+        {
+            updateSummonerPets(*pWorldRuntime, deltaSeconds);
+        }
+
         if (!gameplayWorldPaused && !turnBasedWorldPaused)
         {
             if (collectPerformanceDiagnostics)
@@ -2286,6 +2318,9 @@ void GameSession::updateGameplay(
                     pParty->rules().spells.updateAuras(*pParty, deltaSeconds);
                     pParty->rules().skills.updateRegeneration(*pParty, *pWorldRuntime, deltaSeconds);
                 }
+
+                // The class bars drain in real time only (user, 2026-12-11); their per-second limit counts always.
+                pParty->updateClassResources(deltaSeconds, !turnBased);
 
                 pParty->rules().combat.updateCombat(*pParty, *pWorldRuntime, rulesSeconds);
                 pParty->rules().classes.update(*pParty, *pWorldRuntime, rulesSeconds);

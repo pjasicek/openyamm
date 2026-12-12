@@ -1503,6 +1503,66 @@ MISSILE_WHITE = (255, 236, 252)
 MISSILE_VIOLET = (165, 70, 250)
 
 
+# The glow sprite's bright part spans about 55 % of its quad; sizes below are of that visible part, in units.
+GLOW_VISIBLE = 0.55
+
+
+def segment(centre, along, across, length, thickness, start, end, colors, travel=None, grow=1.0):
+    """A soft bar of light: length along `along`, thickness along `across` (both unit vectors; the quad lies in
+    their plane). travel moves it by that vector over its span while it grows by grow, so a ring of segments
+    expanding outward stays closed. Many small sprites instead of one big one: the renderer drops a sprite
+    whose centre is behind the camera, so only pieces draw a ring the camera stands inside."""
+    quad = thickness / GLOW_VISIBLE
+    component = {"type": "sprite", "start_seconds": start, "end_seconds": end, "sprite_resource": SPRITE + "glow",
+                 "blend": "additive", "offset": [round(value, 1) for value in centre], "alignment": "world_plane",
+                 "plane_right": [round(value, 4) for value in along],
+                 "plane_up": [round(value, 4) for value in across],
+                 "stretch_u": round(length / thickness, 2),
+                 "scale_keys": scales(round(quad / 128, 3), round(quad * grow / 128, 3)),
+                 "color_keys": colors, "motion_keys": []}
+    if travel:
+        component["motion_keys"] = [{"time": 0, "value": [0, 0, 0]},
+                                    {"time": 1, "value": [round(value, 1) for value in travel]}]
+    return component
+
+
+def ground_ring(radius, count, thickness, start, end, colors, lift=20, to_radius=None, arc=(0, 2 * math.pi)):
+    """A ring (or an arc) on the floor made of count segments; with to_radius it expands to that radius."""
+    components = []
+    first, last = arc
+    step = (last - first) / count
+    for index in range(count):
+        angle = first + step * (index + 0.5)
+        radial = (math.cos(angle), math.sin(angle), 0)
+        tangent = (-math.sin(angle), math.cos(angle), 0)
+        length = radius * step * 1.25
+        travel = None
+        grow = 1.0
+        if to_radius:
+            travel = [value * (to_radius - radius) for value in radial]
+            grow = to_radius / radius
+        components.append(segment([value * radius for value in radial[:2]] + [lift], tangent, radial, length,
+                                  thickness, start, end, colors, travel, grow))
+    return components
+
+
+def wave_front(count, spread, from_radius, to_radius, height, start, end, colors, lift):
+    """An arc of upright sheets across spread radians around +X, rushing out from from_radius to to_radius and
+    growing with the distance, so the front stays closed: a wall of force."""
+    components = []
+    step = spread / count
+    for index in range(count):
+        angle = -spread / 2 + step * (index + 0.5)
+        radial = (math.cos(angle), math.sin(angle), 0)
+        tangent = (-math.sin(angle), math.cos(angle), 0)
+        grow = to_radius / from_radius
+        length = to_radius * step * 1.3
+        components.append(segment([value * from_radius for value in radial[:2]] + [lift], tangent, (0, 0, 1),
+                                  length / grow * 1.0, height / grow, start, end, colors,
+                                  [value * (to_radius - from_radius) for value in radial], grow))
+    return components
+
+
 def arcane_school_effects():
     """The Arcane school (devdocs/plans/SPELLBOOK_EXPANSION_STUDY.md section 4): violet and lilac with pale cyan and a
     white core, in crisp geometry (rune circles, sigils, faceted shards, bars of light). Effects whose direction
@@ -1584,46 +1644,6 @@ def arcane_school_effects():
                                           lift=round(base + rise * math.sin(latitude), 1))))
         return components
 
-    # The glow sprite's bright part spans about 55 % of its quad; sizes below are of that visible part, in units.
-    visible = 0.55
-
-    def segment(centre, along, across, length, thickness, start, end, colors, travel=None, grow=1.0):
-        """A soft bar of light: length along `along`, thickness along `across` (both unit vectors; the quad lies in
-        their plane). travel moves it by that vector over its span while it grows by grow, so a ring of segments
-        expanding outward stays closed. Many small sprites instead of one big one: the renderer drops a sprite
-        whose centre is behind the camera, so only pieces draw a ring the camera stands inside."""
-        quad = thickness / visible
-        component = {"type": "sprite", "start_seconds": start, "end_seconds": end, "sprite_resource": SPRITE + "glow",
-                     "blend": "additive", "offset": [round(value, 1) for value in centre], "alignment": "world_plane",
-                     "plane_right": [round(value, 4) for value in along],
-                     "plane_up": [round(value, 4) for value in across],
-                     "stretch_u": round(length / thickness, 2),
-                     "scale_keys": scales(round(quad / 128, 3), round(quad * grow / 128, 3)),
-                     "color_keys": colors, "motion_keys": []}
-        if travel:
-            component["motion_keys"] = [{"time": 0, "value": [0, 0, 0]},
-                                        {"time": 1, "value": [round(value, 1) for value in travel]}]
-        return component
-
-    def ground_ring(radius, count, thickness, start, end, colors, lift=20, to_radius=None, arc=(0, 2 * math.pi)):
-        """A ring (or an arc) on the floor made of count segments; with to_radius it expands to that radius."""
-        components = []
-        first, last = arc
-        step = (last - first) / count
-        for index in range(count):
-            angle = first + step * (index + 0.5)
-            radial = (math.cos(angle), math.sin(angle), 0)
-            tangent = (-math.sin(angle), math.cos(angle), 0)
-            length = radius * step * 1.25
-            travel = None
-            grow = 1.0
-            if to_radius:
-                travel = [value * (to_radius - radius) for value in radial]
-                grow = to_radius / radius
-            components.append(segment([value * radius for value in radial[:2]] + [lift], tangent, radial, length,
-                                      thickness, start, end, colors, travel, grow))
-        return components
-
     def ground_ticks(radius, count, length, thickness, start, end, colors, lift=22):
         """Radial ticks on the floor around a circle: the hours of a clock face."""
         components = []
@@ -1633,22 +1653,6 @@ def arcane_school_effects():
             tangent = (-math.sin(angle), math.cos(angle), 0)
             components.append(segment([value * radius for value in radial[:2]] + [lift], radial, tangent, length,
                                       thickness, start, end, colors))
-        return components
-
-    def wave_front(count, spread, from_radius, to_radius, height, start, end, colors, lift):
-        """An arc of upright sheets across spread radians around +X, rushing out from from_radius to to_radius and
-        growing with the distance, so the front stays closed: a wall of force."""
-        components = []
-        step = spread / count
-        for index in range(count):
-            angle = -spread / 2 + step * (index + 0.5)
-            radial = (math.cos(angle), math.sin(angle), 0)
-            tangent = (-math.sin(angle), math.cos(angle), 0)
-            grow = to_radius / from_radius
-            length = to_radius * step * 1.3
-            components.append(segment([value * from_radius for value in radial[:2]] + [lift], tangent, (0, 0, 1),
-                                      length / grow * 1.0, height / grow, start, end, colors,
-                                      [value * (to_radius - from_radius) for value in radial], grow))
         return components
 
     def clock_face(start, end, ring_colors, tick_colors, collapse_to=None):
@@ -2001,7 +2005,565 @@ def arcane_school_effects():
     ]
 
 
-PLASMA_ARC = [key(0, (235, 250, 255), 0), key(0.4, (120, 215, 255), 40), key(1, (90, 70, 240), 255)]
+SUMMON_AMBER = (255, 182, 78)
+SUMMON_TEAL = (84, 232, 214)
+SUMMON_GOLD = (255, 214, 120)
+SUMMON_WHITE = (255, 246, 222)
+FIEND_RED = (255, 62, 30)
+FIEND_EMBER = (255, 150, 52)
+FIEND_SMOKE = (70, 18, 12)
+FRENZY_RED = (255, 40, 28)
+
+
+def summoner_effects():
+    """The Summoner's looks (devdocs/plans/summoner_implementation/PHASE6_PRESENTATION.md;
+    level_generation/ui/summoner_presentation_20261211/): a pet stepping out of its summoning circle and fading away
+    (bound as creature_summon and creature_dismiss by summon spell in spell_auras.yml: a Beast amber and teal, a Fiend
+    red and ember, a Swarm minion small and quick, a Greater Summoning champion large), the buffs on the pets (Ward Ally
+    with its ward held on the body while it lasts, Mend, Empower, Spirit Link, Feeding Frenzy) and the spells' area
+    looks (Swap, Bulwark, Sacrifice, the conjuring at the summoner's feet). Auras are centred on a creature 150 units
+    tall (feet at -75) and scaled to the real one."""
+    feet = -72
+
+    def plane(component):
+        component.update({"alignment": "world_plane", "plane_right": [1, 0, 0], "plane_up": [0, 1, 0]})
+        return component
+
+    def floor_circle(texture, start, end, size_keys, colors, spin=0.0, lift=feet, local=False):
+        """A flat sprite on the floor for [start, end] that turns (one particle, so it can spin)."""
+        disc = burst(texture, 1, round(end - start, 3), 0, scales(*size_keys), colors, start=start, radius=0,
+                     spin=spin, lift=lift, local=local)
+        return plane(disc)
+
+    def column(start, end, width, height, colors, rise=60):
+        """A shaft of light rising from the feet: a glow stretched upright that climbs by `rise` while it fades."""
+        stretch = round(height / (width * 128) * 1.6, 2)
+        return {"type": "sprite", "start_seconds": start, "end_seconds": end, "sprite_resource": SPRITE + "glow",
+                "blend": "additive", "offset": [0, 0, round(feet + height / 2, 1)], "stretch_v": stretch,
+                "scale_keys": scales((0, width * 0.6), (0.2, width), (1, width * 0.8)), "color_keys": colors,
+                "motion_keys": [{"time": 0, "value": [0, 0, -rise]}, {"time": 1, "value": [0, 0, 0]}]}
+
+    def circle_colors(rgb, transparency=0, fade_in=0.12, hold=0.6):
+        return [key(0, rgb, 255), key(fade_in, rgb, transparency), key(hold, rgb, transparency + 20),
+                key(1, rgb, 255)]
+
+    def appear(effect_id, name, comment, outer, inner, spark_end, size=1.0, quick=1.0, fiend=False,
+               champion=False):
+        """A pet stepping out of its circle: the circle drawn on the floor (spinning in, then fading), a counter-
+        turning inner circle, a ring of light washing out, a shaft of light rising through the body with a flash
+        as it arrives, and motes rising off the lines. quick shortens every time; size scales the whole."""
+        def t(value):
+            return round(value * quick, 3)
+
+        components = [
+            floor_circle("summoning_circle", 0, t(1.5), ((0, 0.4 * size), (0.15, 1.75 * size), (1, 1.6 * size)),
+                         circle_colors(outer), spin=0.8 / quick),
+            floor_circle("summoning_circle", t(0.05), t(1.4), ((0, 0.2 * size), (0.2, 1.05 * size), (1, 1.0 * size)),
+                         circle_colors(inner, 70), spin=-1.5 / quick, lift=feet + 2),
+            plane(flash("glow", 0, t(1.2), scales(1.0 * size, 2.4 * size), fade(outer, 110, peak=0.4),
+                        lift=feet + 3)),
+            plane(flash("ring", t(0.08), t(0.6), scales(0.5 * size, 2.6 * size), fade(inner, 0, outer),
+                        lift=feet + 4)),
+            column(t(0.05), t(0.75), 0.55 * size, 230 * size, fade(SUMMON_WHITE, 40, inner, peak=0.3)),
+            column(t(0.1), t(0.9), 0.95 * size, 260 * size, fade(outer, 110, peak=0.35)),
+            flash("flare_star", t(0.18), t(0.5), scales(0.4 * size, 1.5 * size), fade(SUMMON_WHITE), lift=10),
+            burst("spark", 3, t(0.9), 40, scales(0.065 * size, 0.015 * size), fade(inner, 0, spark_end),
+                  radius=int(70 * size), wind=rising(170), window=t(0.9), interval=0.04, lift=feet + 6),
+            burst("soft_star", 2, t(1.1), 30, scales(0.09 * size, 0.02 * size), fade(SUMMON_WHITE, 0, outer),
+                  radius=int(55 * size), wind=rising(120), window=t(0.8), interval=0.06, lift=feet + 10),
+        ]
+        if fiend:
+            components += [
+                burst("smoke_puff", 1, t(1.2), 30, scales(0.35 * size, 0.8 * size), fade(FIEND_SMOKE, 120, peak=0.3),
+                      blend="alpha", radius=int(50 * size), wind=rising(90), window=t(0.6), interval=0.08,
+                      roll=True, spin=0.6, lift=feet + 20),
+                burst("spark", 2, t(0.7), 90, scales(0.05 * size, 0.01 * size), fade((255, 220, 140), 0, FIEND_RED),
+                      radius=int(40 * size), wind=rising(260), window=t(0.7), interval=0.03, velocity_aligned=True,
+                      stretch=2.4, lift=feet + 8)]
+        if champion:
+            components += [
+                plane(flash("ripple", t(0.15), t(0.9), scales(1.0, 6.0), fade(SUMMON_WHITE, 20, outer),
+                            lift=feet + 6)),
+                flash("rays", t(0.15), t(0.6), scales(1.0, 2.6), fade(SUMMON_GOLD), lift=20),
+                burst("dust_cloud", 5, t(1.1), 160, scales(0.5, 1.0), fade((150, 130, 110), 150, peak=0.3),
+                      start=t(0.15), blend="alpha", radius=60, roll=True, spin=0.5, lift=feet + 15)]
+        return aura(effect_id, name, comment, t(1.8), components)
+
+    def dismiss(effect_id, name, comment, outer, inner, size=1.0, quick=1.0):
+        """A pet fading away: its circle flickers back under it and closes, the light draining from the body into
+        it, motes lifting off and dispersing."""
+        def t(value):
+            return round(value * quick, 3)
+
+        return aura(effect_id, name, comment, t(1.2), [
+            floor_circle("summoning_circle", 0, t(0.9), ((0, 1.5 * size), (1, 0.2 * size)),
+                         [key(0, outer, 255), key(0.15, outer, 30), key(1, inner, 255)], spin=-1.6 / quick),
+            flash("glow", 0, t(0.7), scales(1.3 * size, 0.5 * size), fade(outer, 60)),
+            column(0, t(0.6), 0.7 * size, 200 * size, fade(inner, 60, outer), rise=-40),
+            burst("soft_star", 2, t(0.9), 50, scales(0.08 * size, 0.015 * size), fade(SUMMON_WHITE, 0, outer),
+                  radius=int(60 * size), wind=rising(140), window=t(0.6), interval=0.05, lift=-20),
+            burst("wisp", 1, t(0.6), -80, scales(0.18 * size, 0.06 * size), fade(inner, 50, outer),
+                  radius=int(80 * size), window=t(0.5), interval=0.07, roll=True, spin=3, lift=0)])
+
+    def body_glow(rgb, end, transparency=60, size=(0.9, 1.3), start=0.0):
+        return flash("glow", start, end, scales(*size), fade(rgb, transparency, peak=0.5))
+
+    ward_light = (150, 235, 225)
+    link_rose = (255, 170, 200)
+    link_violet = (190, 140, 255)
+    return [
+        # --- A pet appearing and fading -------------------------------------------------------------------------
+        appear("summon_beast", "Summon: a beast",
+               "A beast stepping out of its summoning circle (a summon, a catch-up, Recall, a map change): an amber "
+               "circle of claws and paw prints spinning in on the floor, a teal inner circle, a rising shaft of light.",
+               SUMMON_AMBER, SUMMON_TEAL, (255, 150, 60)),
+        appear("summon_fiend", "Summon: a fiend",
+               "A fiend climbing out of its summoning circle: a red circle and an ember inner circle, a shaft of fire "
+               "light, dark smoke and embers flung up.",
+               FIEND_RED, FIEND_EMBER, (200, 30, 10), fiend=True),
+        appear("summon_swarm", "Summon: a swarm minion",
+               "One minion of Conjure Swarm: a small quick golden circle and a short flash (three play at once).",
+               SUMMON_GOLD, SUMMON_AMBER, (255, 140, 50), size=0.75, quick=0.55),
+        appear("summon_champion", "Summon: a champion",
+               "Greater Summoning's champion: a large golden circle with a white inner circle, a tall shaft of light, "
+               "rays, a shockwave over the ground and dust thrown up.",
+               SUMMON_GOLD, SUMMON_WHITE, (255, 160, 60), size=1.35, quick=1.25, champion=True),
+        dismiss("dismiss_beast", "Dismiss: a beast",
+                "A beast fading away (dismissed, its time up, dead): its amber circle closes under it, the light "
+                "drains into it, motes lift off.",
+                SUMMON_AMBER, SUMMON_TEAL),
+        dismiss("dismiss_fiend", "Dismiss: a fiend",
+                "A fiend fading away: its red circle closes under it, the ember light drains into it.",
+                FIEND_RED, FIEND_EMBER),
+        dismiss("dismiss_swarm", "Dismiss: a swarm minion",
+                "A swarm minion fading when its time is up: a small quick golden closing circle.",
+                SUMMON_GOLD, SUMMON_AMBER, size=0.75, quick=0.6),
+        dismiss("dismiss_champion", "Dismiss: a champion",
+                "A champion fading when its time is up: a large golden circle closing slowly.",
+                SUMMON_GOLD, SUMMON_WHITE, size=1.35, quick=1.2),
+        # --- The buffs on the pets ------------------------------------------------------------------------------
+        aura("summoning_ward", "Ward Ally",
+             "Ward Ally landing on a pet: a teal shell closing round it with an amber edge, the bond sigil flaring at "
+             "its feet, glints sliding over the shell.",
+             1.2,
+             [flash("ripple", 0, 0.5, scales(2.0, 1.25), fade(ward_light, 20, SUMMON_TEAL)),
+              flash("glow", 0, 0.8, scales(1.5, 1.2), fade(SUMMON_TEAL, 110, peak=0.4)),
+              floor_circle("summoning_bond_sigil", 0, 0.9, ((0, 1.8), (1, 1.2)), circle_colors(SUMMON_AMBER, 30),
+                           spin=1.2),
+              burst("glint", 2, 0.5, 30, scales(0.09, 0.02), fade((235, 255, 250), 0, SUMMON_TEAL), radius=75,
+                    window=0.9, interval=0.05, local=True)]),
+        aura("summoning_ward_hold", "Ward Ally, held",
+             "A pet's ward while it holds (until stopped): a faint teal shell breathing round the body, the bond "
+             "sigil turning slowly at its feet and glints now and then; it follows the pet.",
+             DURATION,
+             [flash("ripple", 0, DURATION, [{"time": round(phase / 30, 4), "value": value}
+                                             for phase, value in ((0, 1.25), (10, 1.32), (20, 1.25), (30, 1.32))],
+                    [key(0, ward_light, 255), key(0.01, ward_light, 175), key(1, ward_light, 175)]),
+              flash("glow", 0, DURATION, scales(1.35), [key(0, SUMMON_TEAL, 255), key(0.01, SUMMON_TEAL, 215),
+                                                        key(1, SUMMON_TEAL, 215)]),
+              floor_circle("summoning_bond_sigil", 0, DURATION, (1.15, 1.15),
+                           [key(0, SUMMON_AMBER, 255), key(0.005, SUMMON_AMBER, 130), key(1, SUMMON_AMBER, 130)],
+                           spin=0.45, local=True),
+              burst("glint", 1, 0.7, 0, scales((0, 0.0), (0.5, 0.07), (1, 0.0)), [key(0, (235, 255, 250), 30)],
+                    radius=70, window=DURATION, interval=0.22, local=True)]),
+        aura("summoning_mend", "Mend Ally",
+             "Mend Ally healing a pet: a warm amber-green glow, an amber ring at its feet and soft stars and leaves "
+             "of light rising through it.",
+             1.6,
+             [body_glow((190, 240, 120), 1.0, 60, (0.8, 1.3)),
+              plane(flash("ring", 0, 0.9, scales(0.4, 1.6), fade(SUMMON_AMBER, 0, (150, 220, 90)), lift=feet)),
+              burst("soft_star", 2, 1.0, 40, scales(0.1, 0.03), fade((240, 255, 200), 0, (140, 220, 90)), radius=45,
+                    wind=rising(90), window=1.0, interval=0.05, lift=-50, local=True),
+              burst("wisp", 1, 0.8, 30, scales(0.16, 0.06), fade((230, 220, 140), 60, (110, 190, 80)), radius=40,
+                    wind=rising(100), window=1.0, interval=0.08, roll=True, spin=2, lift=-40, local=True)]),
+        aura("summoning_empower", "Empower Ally",
+             "Empower Ally on a pet: two red-gold pulses like heartbeats, a fiery ring at its feet and speed streaks "
+             "racing up round it.",
+             1.4,
+             [flash("glow", 0, 1.0, scales((0, 0.7), (0.2, 1.4), (0.4, 0.9), (0.6, 1.5), (1, 0.8)),
+                    fade((255, 120, 40), 40)),
+              plane(flash("ring", 0, 0.6, scales(0.4, 1.7), fade(SUMMON_GOLD, 0, (230, 70, 20)), lift=feet)),
+              burst("streak", 4, 0.35, 280, scales(0.24, 0.1), fade((255, 210, 130), 0, (230, 70, 20)), radius=45,
+                    wind=rising(400), window=0.9, interval=0.04, velocity_aligned=True, stretch=3.0, lift=-60,
+                    local=True),
+              burst("spark", 10, 0.45, 220, scales(0.07, 0.02), fade((255, 200, 120), 0, (220, 60, 20)), radius=20,
+                    velocity_aligned=True, stretch=2.5)]),
+        aura("summoning_spirit_link", "Spirit Link",
+             "Spirit Link binding a pet to its summoner: the bond sigil glowing rose and violet at its feet, a soft "
+             "glow beating twice and pale wisps spiralling up round it.",
+             1.6,
+             [floor_circle("summoning_bond_sigil", 0, 1.3, ((0, 0.6), (0.2, 1.5), (1, 1.3)),
+                           circle_colors(link_rose, 20), spin=-1.0),
+              flash("glow", 0, 1.2, scales((0, 0.8), (0.2, 1.3), (0.35, 0.9), (0.55, 1.3), (1, 0.9)),
+                    fade(link_violet, 70)),
+              burst("wisp", 2, 0.9, 40, scales(0.18, 0.07), fade((255, 220, 240), 40, link_violet), radius=50,
+                    wind=rising(120), window=1.1, interval=0.07, roll=True, spin=4, lift=-50, local=True),
+              burst("soft_star", 1, 0.9, 20, scales(0.08, 0.02), fade((255, 235, 245), 0, link_rose), radius=55,
+                    wind=rising(80), window=1.1, interval=0.06, lift=-40, local=True)]),
+        aura("summoning_frenzy", "Feeding Frenzy",
+             "Feeding Frenzy on a pet: the summoning circle burns blood red under it, the body's outline flares red "
+             "three times, big claw slashes flash across it, red streaks race up round it and dark red smoke rolls "
+             "off. Everything sits outside a big body (an earth elemental hid the first, body-sized version).",
+             1.6,
+             [plane(flash("summoning_circle", 0, 1.4, scales((0, 0.9), (0.2, 1.7), (1, 1.9)),
+                          fade((255, 90, 50), 0, FRENZY_RED, peak=0.25), lift=feet + 3)),
+              flash("glow", 0, 1.2, scales((0, 1.0), (0.15, 2.2), (0.33, 1.3), (0.5, 2.2), (0.66, 1.3), (0.83, 2.2),
+                                         (1, 1.0)), fade(FRENZY_RED, 50)),
+              flash("slash", 0.05, 0.3, scales(1.2, 2.1), fade((255, 210, 180), 0, FRENZY_RED)),
+              flash("slash", 0.35, 0.6, scales(1.2, 2.1), fade((255, 210, 180), 0, FRENZY_RED), lift=30),
+              flash("slash", 0.65, 0.9, scales(1.2, 2.1), fade((255, 210, 180), 0, FRENZY_RED), lift=-20),
+              plane(flash("ring", 0, 0.7, scales(0.8, 3.2), fade((255, 120, 80), 0, FRENZY_RED), lift=feet + 4)),
+              burst("streak", 5, 0.35, 300, scales(0.3, 0.12), fade((255, 170, 140), 0, (200, 20, 10)), radius=95,
+                    wind=rising(420), window=1.0, interval=0.04, velocity_aligned=True, stretch=3.0, lift=-60,
+                    local=True),
+              burst("smoke_puff", 1, 1.0, 30, scales(0.4, 0.8), fade((70, 8, 8), 110), blend="alpha", radius=80,
+                    wind=rising(60), window=0.9, interval=0.15, roll=True, spin=0.6)]),
+        # --- The spells' area looks -----------------------------------------------------------------------------
+        impact("summoning_swap", "Swap",
+               "Swap, at both ends: a teal and amber shaft of light at the place left, the circle flashing on the "
+               "floor and wisps drawn in as the two trade places.",
+               0.9,
+               [plane(flash("summoning_circle", 0, 0.5, scales(0.6, 2.2), fade(SUMMON_TEAL, 0, SUMMON_AMBER), lift=2)),
+                {"type": "sprite", "start_seconds": 0, "end_seconds": 0.5, "sprite_resource": SPRITE + "glow",
+                 "blend": "additive", "offset": [0, 0, 110], "stretch_v": 4.0, "scale_keys": scales(0.8, 0.4),
+                 "color_keys": fade(SUMMON_WHITE, 20, SUMMON_TEAL), "motion_keys": []},
+                flash("flare_star", 0, 0.25, scales(0.6, 1.4), fade(SUMMON_WHITE), lift=80),
+                burst("wisp", 6, 0.45, -260, scales(0.2, 0.06), fade(SUMMON_TEAL, 40, SUMMON_AMBER), radius=140,
+                      roll=True, spin=4, lift=80),
+                burst("spark", 14, 0.5, 260, scales(0.05, 0.01), fade(SUMMON_WHITE, 0, SUMMON_AMBER),
+                      velocity_aligned=True, stretch=2.5, lift=60)]),
+        impact("summoning_bulwark", "Bulwark",
+               "Bulwark from a beast (its taunt reaches 768): an amber roar flare at the beast, two shock rings and a "
+               "ripple racing over the ground to the taunt's edge, and dust thrown up.",
+               1.3,
+               [flash("glow", 0, 0.4, scales(1.0, 2.6), fade((255, 200, 110)), lift=70),
+                flash("rays", 0, 0.35, scales(1.0, 2.4), fade(SUMMON_AMBER), lift=70),
+                plane(flash("ripple", 0, 0.7, scales(1.0, 12.0), fade((255, 220, 150), 20, (230, 110, 40)), lift=4)),
+                plane(flash("ring", 0, 0.5, scales(0.8, 9.0), fade(SUMMON_GOLD, 0, (220, 90, 30)), lift=6)),
+                plane(flash("ring", 0.15, 0.75, scales(0.8, 12.0), fade((255, 170, 90), 40, (200, 70, 30)), lift=6)),
+                plane(flash("summoning_circle", 0, 0.8, scales(1.2, 2.6), fade(SUMMON_AMBER, 0, SUMMON_TEAL), lift=3)),
+                burst("dust_cloud", 8, 1.0, 260, scales(0.5, 1.1), fade((150, 130, 110), 150, peak=0.3), blend="alpha",
+                      radius=80, roll=True, spin=0.5, lift=10)]),
+        impact("summoning_sacrifice", "Sacrifice Ally",
+               "Sacrifice Ally (its blast reaches 512): light sucked into the pet, then a blood-red burst, rays, a "
+               "crimson ring over the ground, bone-red shards and embers flung out and dark smoke.",
+               1.5,
+               [burst("wisp", 10, 0.25, -520, scales(0.22, 0.06), fade((255, 120, 110), 40, FRENZY_RED), radius=160,
+                      roll=True, spin=5, lift=60),
+                flash("glow", 0, 0.22, scales(1.2, 0.4), fade((255, 150, 140), 40), lift=60),
+                flash("glow", 0.2, 0.6, scales(1.2, 4.0), fade((255, 90, 70), 0, (150, 10, 10)), lift=60),
+                flash("rays", 0.2, 0.5, scales(1.0, 3.6), fade((255, 120, 90)), lift=60),
+                plane(flash("ring", 0.2, 0.7, scales(0.6, 8.0), fade((255, 110, 80), 0, (160, 20, 10)), lift=6)),
+                plane(flash("summoning_circle", 0.2, 0.9, scales(1.5, 5.0), fade(FRENZY_RED, 0, (120, 10, 10)),
+                            lift=4)),
+                burst("debris", 24, 0.8, 520, scales(0.12, 0.05), fade((170, 40, 30), 0), start=0.2, radius=20,
+                      roll=True, spin=8, wind=falling(260), lift=50),
+                burst("spark", 30, 0.6, 620, scales(0.07, 0.015), fade((255, 210, 150), 0, FRENZY_RED), start=0.2,
+                      velocity_aligned=True, stretch=3, lift=50),
+                burst("smoke_puff", 5, 1.2, 80, scales(0.6, 1.4), fade((60, 10, 10), 120, peak=0.3), start=0.25,
+                      blend="alpha", radius=100, wind=rising(40), roll=True, spin=0.4, lift=40)]),
+        impact("summoning_conjure", "Conjure Swarm, Greater Summoning",
+               "Conjure Swarm or Greater Summoning at the summoner's feet: a golden circle flashing out on the floor "
+               "with a ring and sparks (each creature called steps out of its own circle).",
+               0.9,
+               [plane(flash("summoning_circle", 0, 0.7, scales(1.0, 3.4), fade(SUMMON_GOLD, 0, SUMMON_AMBER), lift=2)),
+                plane(flash("ring", 0, 0.5, scales(0.6, 4.5), fade(SUMMON_WHITE, 0, SUMMON_GOLD), lift=4)),
+                burst("spark", 18, 0.6, 300, scales(0.06, 0.012), fade(SUMMON_WHITE, 0, SUMMON_AMBER),
+                      wind=rising(200), velocity_aligned=True, stretch=2.4, radius=60, lift=10)]),
+    ]
+
+
+# The Barbarian's rage (the rage bar's red, class_resources.yml) and the Jarl's two runes: fire-orange and storm
+# blue-white.
+RAGE_RED = (235, 58, 40)
+RAGE_LIGHT = (255, 170, 140)
+RAGE_DARK = (110, 16, 10)
+RUNE_FIRE = (255, 128, 36)
+RUNE_EMBER = (255, 210, 130)
+STORM_BLUE = (110, 175, 255)
+STORM_WHITE = (238, 246, 255)
+STORM_DEEP = (70, 90, 230)
+
+
+def advanced_class_effects():
+    """The Barbarian's and the Jarl's looks (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md phase 6b;
+    level_generation/ui/advanced_classes_effects_20261211/): the casts of the Fury and Runes abilities in front of
+    the party (spell_auras.yml party_buff, Second Wind's heal), Thunderclap's cone along +X (projectiles.yml
+    runes_thunderclap, spawned with the caster's yaw at its feet), Thunder Rune's lightning jumping from the struck
+    monster to the next (runes_thunder_rune's flight and impact), Thunder Bolt's hammer in flight and striking
+    (runes_thunder_bolt: the hammer is its model, projectile_hammer.glb, the effect its trail) and the dust a Jarl's blow kicks up under the pushed
+    monster (+X the push, spawned at its feet and scaled to it). A rune's fire and lightning on the blow itself are the
+    melee library's element accents; Cleave's extra strikes the weapon's own blow on each monster."""
+    storm = fade(STORM_WHITE, 0, STORM_BLUE)
+    ember = fade(RUNE_EMBER, 0, RUNE_FIRE)
+
+    def forward(amount):
+        return ((1, 0, 0), amount)
+
+    return [
+        # --- The casts, in front of the party (party auras play 150 ahead and 75 below the eyes) ------------------
+        aura("fury_cleave", "Cleave",
+             "Cleave readied: two wide red-steel slashes sweep across the view, a red flare behind them and sparks "
+             "flung sideways.",
+             1.1,
+             [flash("glow", 0, 0.7, scales(1.0, 1.9), fade(RAGE_RED, 70, peak=0.3), lift=40),
+              flash("slash", 0, 0.42, scales(2.0, 3.4), fade((255, 236, 220), 0, RAGE_RED), lift=55),
+              flash("slash", 0.12, 0.5, scales(1.7, 3.0), fade(RAGE_LIGHT, 20, RAGE_DARK), lift=25),
+              flash("ring", 0, 0.6, scales(0.4, 2.0), fade((255, 150, 120), 0, RAGE_DARK), lift=-60, ground=True),
+              burst("spark", 18, 0.6, 300, scales(0.07, 0.015), fade((255, 225, 200), 0, RAGE_RED), radius=50,
+                    velocity_aligned=True, stretch=2.6, lift=40),
+              burst("streak", 4, 0.35, 380, scales(0.26, 0.08), fade(RAGE_LIGHT, 0, RAGE_RED), radius=40,
+                    velocity_aligned=True, stretch=3.0, start=0.05, lift=40)]),
+        aura("fury_second_wind", "Second Wind",
+             "Second Wind's heal: a warm red-gold burst ahead, a ring spreading on the ground, a heartbeat pulse and "
+             "golden motes and red wisps rising past the view.",
+             1.6,
+             [flash("glow", 0, 0.9, scales((0, 0.8), (0.18, 1.7), (0.35, 1.1), (0.55, 1.6), (1, 1.0)),
+                    fade((255, 190, 110), 70)),
+              flash("ring", 0, 0.8, scales(0.4, 2.1), fade((255, 220, 150), 0, RAGE_RED), lift=-60, ground=True),
+              flash("rays", 0, 0.35, scales(0.6, 1.4), fade((255, 230, 170), 30)),
+              burst("soft_star", 3, 1.1, 40, scales(0.1, 0.03), fade((255, 245, 205), 0, (255, 170, 70)),
+                    radius=100, wind=rising(160), window=0.8, interval=0.05, lift=-50),
+              burst("wisp", 1, 1.0, 30, scales(0.18, 0.08), fade(RAGE_LIGHT, 60, RAGE_RED), radius=90,
+                    wind=rising(140), window=0.8, interval=0.08, roll=True, spin=2, lift=-50)]),
+        aura("fury_frenzy", "Frenzy",
+             "Frenzy breaking out: a blood-red flare beating three times, rays, a red shock ring on the ground, red "
+             "streaks racing up past the view and dark red smoke.",
+             1.4,
+             [flash("glow", 0, 1.0, scales((0, 1.0), (0.15, 2.0), (0.33, 1.2), (0.5, 2.0), (0.66, 1.2), (0.83, 1.9),
+                                         (1, 0.9)), fade(RAGE_RED, 50), lift=40),
+              flash("rays", 0, 0.4, scales(0.8, 2.0), fade(RAGE_LIGHT, 0, RAGE_RED), lift=40),
+              flash("ring", 0, 0.6, scales(0.5, 2.6), fade((255, 140, 110), 0, RAGE_DARK), lift=-60, ground=True),
+              burst("streak", 5, 0.35, 300, scales(0.28, 0.1), fade((255, 110, 80), 0, (200, 20, 10)), radius=110,
+                    wind=rising(420), window=0.9, interval=0.04, velocity_aligned=True, stretch=3.0, lift=-60),
+              burst("smoke_puff", 1, 1.0, 30, scales(0.4, 0.8), fade((70, 8, 8), 120), blend="alpha", radius=90,
+                    wind=rising(60), window=0.8, interval=0.15, roll=True, spin=0.6, lift=-40)]),
+        aura("runes_thunder_rune", "Thunder Rune",
+             "Thunder Rune charging the maces: a white flash, crackling arcs flickering ahead, a blue ring on the "
+             "ground and glints rising past the view.",
+             1.3,
+             [flash("flare_cross", 0, 0.25, scales(0.5, 1.2), fade(STORM_WHITE)),
+              flash("glow", 0, 0.8, scales(0.8, 1.5), fade(STORM_BLUE, 100, peak=0.4)),
+              flash("electric", 0, 0.6, scales(0.9, 1.5), storm),
+              burst("electric", 2, 0.12, 20, scales(0.5, 0.8), storm, radius=70, roll=True, window=0.6,
+                    interval=0.06),
+              flash("ring", 0, 0.7, scales(0.4, 1.9), fade(STORM_WHITE, 0, STORM_DEEP), lift=-60, ground=True),
+              burst("glint", 3, 0.9, 40, scales(0.07, 0.015), storm, radius=100, wind=rising(160), window=0.7,
+                    interval=0.05, lift=-50)]),
+        # --- Thunderclap: a cone of 400 along +X (90 degrees, 120 at Grandmaster) ---------------------------------
+        impact("runes_thunderclap", "Thunderclap",
+               "Thunderclap (a 90 degree cone of 400, 120 at Grandmaster): a white thunder flash at the Jarl's feet, "
+               "a storm-blue wall of force rushing forward along +X with a white edge, a ground shock arc, arcs "
+               "crackling over the front and dust and pebbles blown ahead.",
+               1.0,
+               [flash("glow", 0, 0.18, scales(0.8, 2.0), fade(STORM_WHITE), lift=70),
+                flash("flare_wide", 0, 0.16, scales(1.0, 2.4), fade((220, 235, 255)), lift=70),
+                *wave_front(9, math.radians(105), 70, 430, 200, 0, 0.45, fade((170, 205, 255), 40, STORM_DEEP), 95),
+                *wave_front(9, math.radians(105), 70, 440, 80, 0.02, 0.45, fade(STORM_WHITE, 0, STORM_BLUE), 70),
+                *ground_ring(70, 9, 10, 0, 0.45, fade(STORM_WHITE, 20, STORM_BLUE), to_radius=420,
+                             arc=(-math.radians(52), math.radians(52))),
+                burst("electric", 2, 0.12, 30, scales(0.6, 1.0), storm, radius=150, roll=True, window=0.45,
+                      interval=0.04, wind=forward(700), lift=80),
+                burst("dust_cloud", 6, 0.9, 140, scales(0.45, 1.0), fade((150, 135, 120), 150, peak=0.3),
+                      blend="alpha", radius=70, wind=forward(560), roll=True, spin=0.5, lift=10),
+                burst("debris", 10, 0.7, 170, scales(0.06, 0.03), fade((120, 100, 85), 0), radius=70,
+                      wind=forward(640), roll=True, spin=6, lift=10)]),
+        # --- Thunder Rune's jump: from the struck monster to the next --------------------------------------------
+        effect("runes_thunder_jump", "Thunder Rune's jump (projectile)",
+               "Thunder Rune's lightning leaping from the struck monster to the next in a short arc: a white-hot "
+               "electric head, a jittering blue arc and a glow ribbon, sparks.",
+               [sprite("glow", 0.9, STORM_BLUE, 170),
+                sprite("electric", 0.4, STORM_WHITE, 0, pulse=(0.06, 0.8, 1.2)),
+                ribbon("trail_noise", 22, 260, 0.25, [key(0, (190, 220, 255), 80), key(1, STORM_DEEP, 255)],
+                       width_keys=scales(1.0, 0.5), sample=14, texture_length=120, scroll=2, fill=0.45,
+                       erosion=0.4),
+                ribbon("trail_electric", 34, 520, 0.3, ELECTRIC, width_keys=scales(1.0, 0.7), sample=18,
+                       texture_length=90, scroll=7, fill=0, erosion=0.35, jitter=12, jitter_rate=28),
+                sparks(STORM_WHITE, STORM_BLUE, interval=0.02, velocity=160, lifetime=0.22, wind=None,
+                       per_emission=2, radius=10, stretch=2.6)]),
+        impact("runes_thunder_jump", "Thunder Rune's jump striking",
+               "Thunder Rune's lightning striking the monster it jumped to: a white flash, an electric burst, a "
+               "small shock ring and sparks.",
+               0.5,
+               [flash("glow", 0, 0.2, scales(0.8, 1.6), fade(STORM_WHITE), lift=50),
+                flash("electric", 0, 0.3, scales(0.8, 1.6), storm, lift=50),
+                flash("ring", 0, 0.25, scales(0.3, 1.6), fade(STORM_WHITE, 20, STORM_BLUE), lift=50),
+                burst("spark", 14, 0.35, 420, scales(0.06, 0.012), storm, velocity_aligned=True, stretch=3,
+                      lift=50)]),
+        # --- Thunder Bolt: the thrown hammer (its model is the hammer; this is what flies with it) ---------------
+        effect("runes_thunder_bolt", "Thunder Bolt (projectile)",
+               "Thunder Bolt's hammer spinning through the air: a storm-blue trail behind it with a white core, "
+               "a jittering electric arc along it, a faint blue glow round the hammer and sparks flung off.",
+               [sprite("glow", 0.55, STORM_BLUE, 140),
+                ribbon("trail_noise", 26, 420, 0.3, [key(0, (200, 225, 255), 90), key(1, STORM_DEEP, 255)],
+                       width_keys=scales(1.0, 0.4), sample=14, texture_length=140, scroll=2, fill=0.5,
+                       erosion=0.35),
+                ribbon("trail_electric", 30, 360, 0.22, ELECTRIC, width_keys=scales(1.0, 0.6), sample=18,
+                       texture_length=90, scroll=7, fill=0, erosion=0.35, jitter=10, jitter_rate=30),
+                sparks(STORM_WHITE, STORM_BLUE, interval=0.025, velocity=140, lifetime=0.25, wind=None,
+                       per_emission=2, radius=14, stretch=2.4)]),
+        impact("runes_thunder_bolt", "Thunder Bolt striking",
+               "Thunder Bolt's hammer striking its monster: a blue-white flash, a crack of lightning bursting out, a "
+               "shock ring and a spray of sparks, with a short electric crackle round the struck point (the stun).",
+               0.7,
+               [flash("glow", 0, 0.22, scales(0.9, 2.0), fade(STORM_WHITE), lift=50),
+                flash("flare_cross", 0, 0.18, scales(0.6, 1.5), fade((225, 238, 255)), lift=50),
+                flash("electric", 0, 0.35, scales(0.9, 1.8), storm, lift=50),
+                flash("ring", 0, 0.3, scales(0.3, 2.0), fade(STORM_WHITE, 20, STORM_BLUE), lift=50),
+                burst("electric", 2, 0.12, 20, scales(0.4, 0.7), storm, radius=40, roll=True, window=0.5,
+                      interval=0.08, lift=60),
+                burst("spark", 18, 0.4, 460, scales(0.065, 0.012), storm, velocity_aligned=True, stretch=3,
+                      lift=50)]),
+        # --- The Jarl's knockback ----------------------------------------------------------------------------------
+        impact("jarl_knockback", "Knockback",
+               "A Jarl's blow shoving a monster back (+X the push): a small puff of dust kicked up behind its feet, a "
+               "faint scuff ring and a few pebbles. Cheap: five sprites and six motes.",
+               0.7,
+               [burst("dust_cloud", 4, 0.7, 90, scales(0.36, 0.8), fade((185, 165, 138), 70, peak=0.3),
+                      blend="alpha", radius=30, wind=forward(220), roll=True, spin=0.6, lift=30),
+                flash("ring", 0, 0.3, scales(0.2, 1.1), fade((200, 185, 160), 120), lift=4, ground=True),
+                burst("debris", 6, 0.45, 160, scales(0.05, 0.025), fade((120, 100, 85), 0), radius=20,
+                      wind=forward(260), roll=True, spin=6, lift=26)]),
+    ] + fury_solo_effects()
+
+
+def fury_solo_effects():
+    """The Barbarian's solo-only Fury abilities (ADVANCED_CLASSES_IMPLEMENTATION.md, "The Barbarian's solo page"),
+    both spawned at the Barbarian's feet with the view's yaw (+X ahead): Terrify's war-cry shockwave (projectiles.yml
+    fury_terrify; authored for a radius of 512 at scale 1, spawned at scale radius / 512, so 1.5 at Grandmaster's
+    768: the effect system scales every offset, path, emission radius, speed, wind and sprite size alike, and keeps the
+    timing) and one spin of Whirlwind (fury_whirlwind, at scale 1, once each 0.5 s)."""
+
+    def eased(components, power=2.0):
+        """Ease out the travel and growth of segments made with travel (two motion keys): fast from the centre,
+        slowing towards the edge, as a shockwave does."""
+        times = (0, 0.15, 0.35, 0.6, 1)
+        for component in components:
+            travel = component["motion_keys"][-1]["value"]
+            first, last = component["scale_keys"][0]["value"], component["scale_keys"][-1]["value"]
+            amounts = [1 - (1 - time) ** power for time in times]
+            component["motion_keys"] = [{"time": time, "value": [round(value * amount, 1) for value in travel]}
+                                        for time, amount in zip(times, amounts)]
+            component["scale_keys"] = [{"time": time, "value": round(first + (last - first) * amount, 4)}
+                                       for time, amount in zip(times, amounts)]
+        return components
+
+    def alpha(components):
+        for component in components:
+            component["blend"] = "alpha"
+        return components
+
+    def overlapped(components, factor=1.35):
+        """Longer segments, so neighbours overlap more and a wide ring reads as one band, not beads."""
+        for component in components:
+            component["stretch_u"] = round(component["stretch_u"] * factor, 2)
+        return components
+
+    def ring_burst(component, radius, z):
+        """Sprites flung outward along the floor from a circle of radius round the feet (plane_out)."""
+        component.update({"emission_shape": "plane_out", "radius": radius, "plane_direction": [0, 0, 1],
+                          "offset": [0, 0, z]})
+        return component
+
+    # --- Terrify: a dark red shockwave ring out to 512 --------------------------------------------------------------
+    terrify_from, terrify_to, terrify_span = 80, 512, 0.55
+
+    def terrify_radius(time):
+        return terrify_from + (terrify_to - terrify_from) * (1 - (1 - min(time / terrify_span, 1)) ** 2)
+
+    terrify_kicks = []
+    for time in (0.04, 0.12, 0.2, 0.3, 0.42):
+        radius = round(terrify_radius(time), 1)
+        terrify_kicks.append(ring_burst(
+            burst("dust_cloud", 8, 0.65, 160, scales(0.3, 0.75), fade((120, 72, 60), 110, (70, 50, 45), peak=0.3),
+                  start=time, blend="alpha", roll=True, spin=0.6, wind=rising(45)), radius, 18))
+        terrify_kicks.append(ring_burst(
+            burst("spark", 5, 0.45, 300, scales(0.06, 0.014), fade((255, 150, 110), 0, RAGE_DARK), start=time,
+                  wind=rising(220), velocity_aligned=True, stretch=2.4), radius, 22))
+
+    # --- Whirlwind: two blade trails circling the Barbarian once ----------------------------------------------------
+    spin_seconds, steps, trail_seconds, first_angle = 0.45, 14, 0.16, -math.radians(110)
+    hot = (255, 205, 185)
+    red_edge = [key(0, hot, 0), key(0.2, RAGE_RED, 35), key(1, RAGE_DARK, 255)]
+    ash_core = [key(0, (245, 236, 230), 0), key(0.25, (165, 155, 150), 60), key(1, (90, 82, 80), 255)]
+
+    def head(radius, height, angle):
+        return [radius * math.cos(angle), radius * math.sin(angle), height]
+
+    def blade_trail(radius, height, start_angle, edge_width, core_width, tilt=math.radians(30)):
+        """One blade's trail, counter-clockwise from above (from the right of the view across the front to the
+        left): segment index appears as the blade passes it and fades over trail_seconds behind it. A red edge lies
+        flat (seen from above), an ash-grey core stands leaning outward (seen from the side and from the eye)."""
+        components = []
+        step = 2 * math.pi / steps
+        for index in range(steps):
+            angle = start_angle + step * (index + 0.5)
+            radial = (math.cos(angle), math.sin(angle), 0)
+            tangent = (-math.sin(angle), math.cos(angle), 0)
+            leaning = (radial[0] * math.sin(tilt), radial[1] * math.sin(tilt), math.cos(tilt))
+            centre = head(radius, height, angle)
+            length = 2 * radius * math.sin(step / 2) * 1.35
+            start = round(spin_seconds * index / steps, 3)
+            end = round(start + trail_seconds, 3)
+            components.append(segment(centre, tangent, radial, length, edge_width, start, end, red_edge, grow=0.6))
+            components.append(segment(centre, tangent, leaning, length, core_width, start, end, ash_core, grow=0.5))
+        return components
+
+    def ash_trail(radius, height, start_angle):
+        """Ash smoke shed along the outer blade's path (the emitter sits on the path's start, so its first sample
+        is not dragged from the feet)."""
+        start = head(radius, height, start_angle)
+        keys = []
+        for index in range(steps + 1):
+            point = head(radius, height, start_angle + 2 * math.pi * index / steps)
+            keys.append({"time": round(index / steps, 4), "value": [round(b - a, 1) for a, b in zip(start, point)]})
+        component = shed("smoke_puff", scales(0.4, 0.8), fade((150, 140, 135), 80, peak=0.2), 0.3, distance=70,
+                         blend="alpha", radius=10, velocity=25, roll=True, spin=1.2)
+        component.update({"start_seconds": 0, "end_seconds": spin_seconds,
+                          "offset": [round(value, 1) for value in start]})
+        component["motion_keys"] = keys
+        return component
+
+    spin_sparks = []
+    for quarter in range(4):
+        angle = first_angle + math.pi / 2 * quarter
+        spark = burst("spark", 4, 0.28, 280, scales(0.06, 0.012), fade(hot, 0, RAGE_RED),
+                      start=round(spin_seconds * quarter / 4, 3), wind=falling(200), velocity_aligned=True,
+                      stretch=2.6, radius=8)
+        spark["offset"] = [round(value, 1) for value in head(220, 75, angle)]
+        spin_sparks.append(spark)
+
+    return [
+        impact("fury_terrify", "Terrify",
+               "Terrify's war cry (radius 512 at scale 1): a dark red flash, a dark red shockwave ring racing out "
+               "over the ground and slowing, a low red heat wall riding it, dust and embers kicked up behind it.",
+               1.1,
+               # The flash lies on the floor: an upright glow at the feet would fill a first-person view.
+               [flash("glow", 0, 0.35, scales(1.2, 3.2), fade(RAGE_RED, 50, RAGE_DARK), lift=8, ground=True),
+                *overlapped(alpha(eased(ground_ring(terrify_from - 20, 28, 16, 0.03, 0.75,
+                                                    fade((80, 7, 4), 40, (45, 4, 2), peak=0.4), lift=14,
+                                                    to_radius=terrify_to - 40)))),
+                *overlapped(eased(ground_ring(terrify_from, 32, 10, 0, 0.6,
+                                              [key(0, (255, 115, 85), 0), key(0.4, (215, 38, 24), 20),
+                                               key(1, RAGE_DARK, 255)],
+                                              lift=16, to_radius=terrify_to))),
+                *overlapped(eased(wave_front(24, 2 * math.pi, terrify_from, terrify_to - 10, 90, 0, 0.55,
+                                             fade((210, 48, 32), 90, RAGE_DARK), 45))),
+                *terrify_kicks]),
+        impact("fury_whirlwind_spin", "Whirlwind spin",
+               "One Whirlwind spin (0.45 s, one each 0.5 s): two blade trails circling once at waist height, ash-grey "
+               "with a red edge, fading in 0.16 s; ash smoke, sparks flung off, a scuff of dust at the feet.",
+               0.76,
+               [*blade_trail(220, 75, first_angle, 46, 20),
+                *blade_trail(150, 100, first_angle + math.pi, 36, 16),
+                ash_trail(220, 75, first_angle),
+                *spin_sparks,
+                ring_burst(burst("dust_cloud", 6, 0.5, 120, scales(0.3, 0.6), fade((140, 125, 110), 140, peak=0.3),
+                                 blend="alpha", roll=True, spin=0.5), 90, 12)]),
+    ]
+
+
+PLASMA_ARC =[key(0, (235, 250, 255), 0), key(0.4, (120, 215, 255), 40), key(1, (90, 70, 240), 255)]
 
 
 def world_effects():
@@ -2069,7 +2631,8 @@ def build():
     effects = (fire_effects() + air_effects() + water_effects() + earth_effects() + body_effects() +
                mind_effects() + spirit_effects() + light_effects() + dark_effects() + tech_effects() +
                variant_effects() + spell_flights() + fire_impacts() + energy_impacts() + water_earth_impacts() +
-               spirit_impacts() + spell_impacts() + spell_auras() + arcane_school_effects() + world_effects())
+               spirit_impacts() + spell_impacts() + spell_auras() + arcane_school_effects() + summoner_effects() +
+               advanced_class_effects() + world_effects())
     return effects
 
 

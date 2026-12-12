@@ -8,6 +8,11 @@
 # Mark's sigil): the world starts it when the hold begins and stops it when the hold ends
 # (WorldFxSystem::setActorHoldFx); a spell with one plays only its own creature_debuff besides it, never the
 # default. It has no default.
+# creature_summon plays where a Summoner's pet appears (a summon, a catch-up, Recall, a map change) and
+# creature_dismiss where one fades (dismissed, its time up, dead), keyed by the pet's summon spell (144 Summon
+# Beast, 147 Summon Fiend, 153 Conjure Swarm, 154 Greater Summoning; SummonerPetLooks::lookSpellId); they stay
+# where they played. talents binds a solo talent's own look on a creature (creature_buff: Feeding Frenzy on each
+# pet).
 schema: openyamm.spellAuraEffects.v1
 defaults:
   creature_debuff: openyamm:fx/aura/debuff
@@ -62,3 +67,23 @@ spells:
   139: {creature_hold: openyamm:fx/aura/arcane_rooted}  # Warding Rune (its root)
   140: {creature_debuff: openyamm:fx/aura/arcane_power_draw, heal: openyamm:fx/aura/arcane_power_gain}  # Power Draw
   141: {creature_hold: openyamm:fx/aura/arcane_cage_hold}  # Arcane Cage
+  # The Summoner (level_generation/ui/summoner_presentation_20261211/): its pets appearing and fading, its spells
+  # on them, and the ward held on each warded pet while it lasts (IndoorWorldRuntime/OutdoorWorldRuntime
+  # showPetLooks).
+  144: {creature_summon: openyamm:fx/aura/summon_beast, creature_dismiss: openyamm:fx/aura/dismiss_beast}  # Summon Beast
+  145: {creature_buff: openyamm:fx/aura/summoning_ward, creature_hold: openyamm:fx/aura/summoning_ward_hold}  # Ward Ally
+  146: {creature_buff: openyamm:fx/aura/summoning_mend}  # Mend Ally
+  147: {creature_summon: openyamm:fx/aura/summon_fiend, creature_dismiss: openyamm:fx/aura/dismiss_fiend}  # Summon Fiend
+  148: {creature_buff: openyamm:fx/aura/summoning_empower}  # Empower Ally
+  150: {creature_buff: openyamm:fx/aura/summoning_spirit_link}  # Spirit Link
+  153: {creature_summon: openyamm:fx/aura/summon_swarm, creature_dismiss: openyamm:fx/aura/dismiss_swarm}  # Conjure Swarm
+  154: {creature_summon: openyamm:fx/aura/summon_champion, creature_dismiss: openyamm:fx/aura/dismiss_champion}  # Greater Summoning
+  # The Barbarian and the Jarl (level_generation/ui/advanced_classes_effects_20261211/): the Fury and
+  # Runes abilities' casts before the party (WorldFxSystem::triggerPartySpellFx: a class ability plays its party_buff,
+  # Second Wind its heal); Thunderclap's cone is its area look (projectiles.yml runes_thunderclap).
+  155: {party_buff: openyamm:fx/aura/fury_cleave}  # Cleave
+  156: {heal: openyamm:fx/aura/fury_second_wind}  # Second Wind
+  157: {party_buff: openyamm:fx/aura/fury_frenzy}  # Frenzy
+  158: {party_buff: openyamm:fx/aura/runes_thunder_rune}  # Thunder Rune (Thunder Bolt's look is its hammer)
+talents:
+  feeding_frenzy: {creature_buff: openyamm:fx/aura/summoning_frenzy}  # on each of the hero's pets

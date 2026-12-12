@@ -74,7 +74,10 @@ bool matchesClassOrPromotion(const std::string &characterClassName, const std::s
         return false;
     }
 
-    if (canonicalCharacterClass == canonicalRequiredClass)
+    // A layer line that follows the required class's line (the Barbarian and the Jarl the Knight's) passes a
+    // restriction to that whole line at every step (classFollowsLineOf).
+    if (canonicalCharacterClass == canonicalRequiredClass
+        || classFollowsLineOf(canonicalCharacterClass, canonicalRequiredClass))
     {
         return true;
     }
@@ -101,6 +104,35 @@ bool matchesClassOrPromotion(const std::string &characterClassName, const std::s
 const std::string &characterClassName(const Character &character)
 {
     return character.className.empty() ? character.role : character.className;
+}
+
+// "Knight, Barbarian, Jarl": the classes a restriction to each of `classRoots` admits by line, each line's first class
+// once, localized.
+std::string restrictionClassList(const std::vector<std::string> &classRoots)
+{
+    std::vector<std::string> names;
+
+    for (const std::string &classRoot : classRoots)
+    {
+        names.push_back(classRoot);
+
+        for (const std::string &line : classLinesFollowing(classRoot))
+        {
+            names.push_back(line);
+        }
+    }
+
+    std::string classes;
+
+    for (size_t index = 0; index < names.size(); ++index)
+    {
+        if (std::find(names.begin(), names.begin() + index, names[index]) == names.begin() + index)
+        {
+            classes += (classes.empty() ? "" : ", ") + Engine::localize(displayClassName(names[index]), "class");
+        }
+    }
+
+    return classes;
 }
 }
 
@@ -211,14 +243,7 @@ std::optional<std::string> ItemRuntime::wearRequirementText(const ItemDefinition
 {
     if (!itemDefinition.allowedClassRoots.empty())
     {
-        std::string classes;
-
-        for (const std::string &classRoot : itemDefinition.allowedClassRoots)
-        {
-            classes += (classes.empty() ? "" : ", ") + Engine::localize(displayClassName(classRoot), "class");
-        }
-
-        return Engine::tr("{classes} only", {{"classes", classes}});
+        return Engine::tr("{classes} only", {{"classes", restrictionClassList(itemDefinition.allowedClassRoots)}});
     }
 
     // MAW's artifactWearReq texts for MMMerge's gated artifacts.
@@ -247,6 +272,13 @@ std::optional<std::string> ItemRuntime::wearRequirementText(const ItemDefinition
     if (!restriction)
     {
         return std::nullopt;
+    }
+
+    // A class restriction that layer lines pass too names them all (Knight, Barbarian, Jarl only).
+    if (const std::optional<std::string> classRoot = classRestriction(itemDefinition);
+        classRoot && !classLinesFollowing(*classRoot).empty())
+    {
+        return Engine::tr("{classes} only", {{"classes", restrictionClassList({*classRoot})}});
     }
 
     const std::unordered_map<std::string, std::string_view>::const_iterator textIt = Texts.find(*restriction);

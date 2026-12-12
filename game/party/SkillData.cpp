@@ -47,79 +47,10 @@ std::string canonicalLookupKey(const std::string &value)
     return result;
 }
 
-// MMMerge's classes, then MAW's four class lines (ids 53-64), which only a ruleset's class tables make playable.
-const std::array<std::string, 65> CanonicalClassNames = {
-    "Archer",
-    "WarriorMage",
-    "MasterArcher",
-    "Sniper",
-    "Cleric",
-    "Priest",
-    "PriestLight",
-    "PriestDark",
-    "DarkElf",
-    "Patriarch",
-    "Dragon",
-    "GreatWyrm",
-    "Druid",
-    "GreatDruid",
-    "Warlock",
-    "ArchDruid",
-    "Knight",
-    "Cavalier",
-    "BlackKnight",
-    "Champion",
-    "Minotaur",
-    "MinotaurLord",
-    "Monk",
-    "Initiate",
-    "Master",
-    "Ninja",
-    "Paladin",
-    "Crusader",
-    "Hero",
-    "Villain",
-    "Ranger",
-    "Hunter",
-    "BountyHunter",
-    "RangerLord",
-    "Thief",
-    "Rogue",
-    "Assassin",
-    "Spy",
-    "Troll",
-    "WarTroll",
-    "Vampire",
-    "Nosferatu",
-    "Sorcerer",
-    "Wizard",
-    "Necromancer",
-    "Lich",
-    "ArchMage",
-    "DarkArchMage",
-    "Peasant",
-    "n/u",
-    "HighPriest",
-    "MasterWizard",
-    "None",
-    "Seraphim",
-    "Angel",
-    "Archangel",
-    "DeathKnight",
-    "DeathLord",
-    "LichKing",
-    "Shaman",
-    "Sekhem",
-    "Marabou",
-    "Elementalist",
-    "ElementalAdept",
-    "MasterOfElements",
-};
-
 // Skill ids are positions in this list. The 40 classic skills keep their MMerge ids (teacher topics name skills by
 // id); the technology skills are appended from FirstTechnologySkillId and never renumber the classic ones, and the
 // ruleset skills follow from FirstRulesetSkillId.
-const std::array<std::string, 50> CanonicalSkillNames = {
+const std::array<std::string, 53> CanonicalSkillNames = {
     "Staff",
     "Sword",
     "Dagger",
@@ -170,16 +101,20 @@ const std::array<std::string, 50> CanonicalSkillNames = {
     "Retaliation",
     "Implants",
     "ArcaneMagic",
+    "Summoning",
+    "Fury",
+    "Runes",
 };
 
 const std::vector<std::string> WeaponSheetSkillNames = {
     "Axe", "Bow", "Throwing", "Dagger", "Mace", "Spear", "Staff", "Sword", "Unarmed", "Blaster",
 };
 
-// The racial abilities are cast like spells and follow the schools, as in MM8.
+// The racial abilities are cast like spells and follow the schools, as in MM8; the class ability pages (Fury, Runes)
+// follow them.
 const std::vector<std::string> MagicSheetSkillNames = {
     "FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic",
-    "DarkMagic", "ArcaneMagic", "DarkElfAbility", "VampireAbility", "DragonAbility",
+    "DarkMagic", "ArcaneMagic", "Summoning", "DarkElfAbility", "VampireAbility", "DragonAbility", "Fury", "Runes",
 };
 
 // A ruleset's Cover, Retaliation and Mana Shield follow the armour skills, as in MAW (zzMAW-Skills.lua:2185-2214).
@@ -202,6 +137,7 @@ const std::vector<std::string> TechnologySheetSkillNames = {
     "EnergyGuns", "EnergyBlades", "ShieldTech", "Hacking",
 };
 
+// Names of MMerge's scripts and tables for classes whose canonical name differs (compared as canonicalLookupKey).
 const std::unordered_map<std::string, std::string> ClassAliases = {
     {"cleric2", "Priest"},
     {"priestoflight", "PriestLight"},
@@ -252,32 +188,8 @@ const std::unordered_map<std::string, std::string> SkillAliases = {
     {"lightmagic", "LightMagic"},
     {"darkmagic", "DarkMagic"},
     {"arcane", "ArcaneMagic"},
+    {"summoningmagic", "Summoning"},
     {"cybernetics", "Implants"},
-};
-
-const std::unordered_map<std::string, std::string_view> DisplayClassNames = {
-    {"WarriorMage", Engine::trNoop("Warrior Mage")},
-    {"MasterArcher", Engine::trNoop("Master Archer")},
-    {"PriestLight", Engine::trNoop("Priest of the Light")},
-    {"PriestDark", Engine::trNoop("Priest of the Dark")},
-    {"DeathKnight", Engine::trNoop("Death Knight")},
-    {"DeathLord", Engine::trNoop("Death Lord")},
-    {"LichKing", Engine::trNoop("Lich King")},
-    {"ElementalAdept", Engine::trNoop("Elemental Adept")},
-    {"MasterOfElements", Engine::trNoop("Master of Elements")},
-    {"DarkElf", Engine::trNoop("Dark Elf")},
-    {"GreatWyrm", Engine::trNoop("Great Wyrm")},
-    {"GreatDruid", Engine::trNoop("Great Druid")},
-    {"ArchDruid", Engine::trNoop("Arch Druid")},
-    {"BlackKnight", Engine::trNoop("Black Knight")},
-    {"MinotaurLord", Engine::trNoop("Minotaur Lord")},
-    {"BountyHunter", Engine::trNoop("Bounty Hunter")},
-    {"RangerLord", Engine::trNoop("Ranger Lord")},
-    {"WarTroll", Engine::trNoop("War Troll")},
-    {"ArchMage", Engine::trNoop("Arch Mage")},
-    {"DarkArchMage", Engine::trNoop("Dark ArchMage")},
-    {"HighPriest", Engine::trNoop("High Priest")},
-    {"MasterWizard", Engine::trNoop("Master Wizard")},
 };
 
 const std::unordered_map<std::string, std::string_view> DisplaySkillNames = {
@@ -311,6 +223,9 @@ const std::unordered_map<std::string, std::string_view> DisplaySkillNames = {
     {"Enlightenment", Engine::trNoop("Enlightenment")},
     {"Retaliation", Engine::trNoop("Retaliation")},
     {"Implants", Engine::trNoop("Implants")},
+    {"Summoning", Engine::trNoop("Summoning")},
+    {"Fury", Engine::trNoop("Fury")},
+    {"Runes", Engine::trNoop("Runes")},
 };
 
 std::map<std::string, std::string> RulesetDisplaySkillNames;
@@ -318,17 +233,13 @@ std::map<std::string, std::string> RulesetDisplaySkillNames;
 // Set once per data load (GameDataLoader): a mounted world provides the implants table.
 bool ImplantsAvailable = false;
 
-std::unordered_map<std::string, std::string> buildCanonicalClassLookup()
-{
-    std::unordered_map<std::string, std::string> lookup = ClassAliases;
-
-    for (const std::string &candidate : CanonicalClassNames)
-    {
-        lookup.try_emplace(canonicalLookupKey(candidate), candidate);
-    }
-
-    return lookup;
-}
+// The class registry (registerClasses): the records by id, and every spelling's lookup key (canonicalLookupKey of
+// the canonical and the English name) to the canonical name.
+std::map<uint32_t, ClassRecord> RegisteredClasses;
+std::unordered_map<std::string, std::string> RegisteredClassLookup;
+std::unordered_map<std::string, uint32_t> RegisteredClassIds;
+// The layer kinds that follow another kind's promotion quests (registerClassPromotionLines).
+std::map<uint32_t, uint32_t> RegisteredPromotionLines;
 
 std::unordered_map<std::string, std::string> buildCanonicalSkillLookup()
 {
@@ -342,8 +253,60 @@ std::unordered_map<std::string, std::string> buildCanonicalSkillLookup()
     return lookup;
 }
 
-const std::unordered_map<std::string, std::string> CanonicalClassLookup = buildCanonicalClassLookup();
 const std::unordered_map<std::string, std::string> CanonicalSkillLookup = buildCanonicalSkillLookup();
+}
+
+void registerClasses(const std::vector<ClassRecord> &classes)
+{
+    for (const ClassRecord &record : classes)
+    {
+        RegisteredClasses[record.id] = record;
+    }
+
+    RegisteredClassLookup.clear();
+    RegisteredClassIds.clear();
+
+    for (const auto &[id, record] : RegisteredClasses)
+    {
+        RegisteredClassLookup[canonicalLookupKey(record.name)] = record.name;
+        RegisteredClassLookup.try_emplace(canonicalLookupKey(record.displayName), record.name);
+        RegisteredClassIds.try_emplace(record.name, id);
+    }
+}
+
+const ClassRecord *registeredClass(const std::string &className)
+{
+    const std::unordered_map<std::string, uint32_t>::const_iterator id =
+        RegisteredClassIds.find(canonicalClassName(className));
+    return id != RegisteredClassIds.end() ? &RegisteredClasses.at(id->second) : nullptr;
+}
+
+std::string classNameFromClassExtraName(const std::string &englishName)
+{
+    const std::unordered_map<std::string, std::string>::const_iterator alias =
+        ClassAliases.find(canonicalLookupKey(englishName));
+
+    if (alias != ClassAliases.end())
+    {
+        return alias->second;
+    }
+
+    std::string name;
+    bool wordStart = true;
+
+    for (const unsigned char character : trimCopy(englishName))
+    {
+        if (std::isspace(character) != 0)
+        {
+            wordStart = true;
+            continue;
+        }
+
+        name.push_back(wordStart ? char(std::toupper(character)) : char(character));
+        wordStart = false;
+    }
+
+    return name;
 }
 
 std::string canonicalClassName(const std::string &name)
@@ -355,11 +318,14 @@ std::string canonicalClassName(const std::string &name)
         return {};
     }
 
-    const std::unordered_map<std::string, std::string>::const_iterator lookupIt = CanonicalClassLookup.find(lookupKey);
-
-    if (lookupIt != CanonicalClassLookup.end())
+    if (const auto alias = ClassAliases.find(lookupKey); alias != ClassAliases.end())
     {
-        return lookupIt->second;
+        return alias->second;
+    }
+
+    if (const auto registered = RegisteredClassLookup.find(lookupKey); registered != RegisteredClassLookup.end())
+    {
+        return registered->second;
     }
 
     return trimCopy(name);
@@ -386,16 +352,8 @@ std::string canonicalSkillName(const std::string &name)
 
 std::string displayClassName(const std::string &className)
 {
-    const std::string canonicalName = canonicalClassName(className);
-    const std::unordered_map<std::string, std::string_view>::const_iterator displayIt =
-        DisplayClassNames.find(canonicalName);
-
-    if (displayIt != DisplayClassNames.end())
-    {
-        return std::string(displayIt->second);
-    }
-
-    return canonicalName;
+    const ClassRecord *pRecord = registeredClass(className);
+    return pRecord != nullptr ? pRecord->displayName : canonicalClassName(className);
 }
 
 std::string displaySkillName(const std::string &skillName)
@@ -519,255 +477,90 @@ const std::vector<std::string> &skillSheetGroupSkillNames(SkillSheetGroup group)
     return MiscSheetSkillNames;
 }
 
-std::optional<std::string> nextPromotionClassName(const std::string &className)
-{
-    const std::string canonicalName = canonicalClassName(className);
-
-    if (canonicalName == "Cleric")
-    {
-        return "Priest";
-    }
-
-    if (canonicalName == "Archer")
-    {
-        return "WarriorMage";
-    }
-
-    if (canonicalName == "WarriorMage")
-    {
-        return "MasterArcher";
-    }
-
-    if (canonicalName == "DarkElf")
-    {
-        return "Patriarch";
-    }
-
-    if (canonicalName == "Dragon")
-    {
-        return "GreatWyrm";
-    }
-
-    if (canonicalName == "Knight")
-    {
-        return "Cavalier";
-    }
-
-    if (canonicalName == "Cavalier")
-    {
-        return "BlackKnight";
-    }
-
-    if (canonicalName == "Minotaur")
-    {
-        return "MinotaurLord";
-    }
-
-    if (canonicalName == "Troll")
-    {
-        return "WarTroll";
-    }
-
-    if (canonicalName == "Vampire")
-    {
-        return "Nosferatu";
-    }
-
-    if (canonicalName == "Necromancer")
-    {
-        return "Lich";
-    }
-
-    if (canonicalName == "Druid")
-    {
-        return "GreatDruid";
-    }
-
-    if (canonicalName == "GreatDruid")
-    {
-        return "Warlock";
-    }
-
-    if (canonicalName == "Monk")
-    {
-        return "Initiate";
-    }
-
-    if (canonicalName == "Initiate")
-    {
-        return "Master";
-    }
-
-    if (canonicalName == "Paladin")
-    {
-        return "Crusader";
-    }
-
-    if (canonicalName == "Crusader")
-    {
-        return "Hero";
-    }
-
-    if (canonicalName == "Ranger")
-    {
-        return "Hunter";
-    }
-
-    if (canonicalName == "Hunter")
-    {
-        return "BountyHunter";
-    }
-
-    if (canonicalName == "Thief")
-    {
-        return "Rogue";
-    }
-
-    if (canonicalName == "Rogue")
-    {
-        return "Assassin";
-    }
-
-    if (canonicalName == "Sorcerer")
-    {
-        return "Wizard";
-    }
-
-    if (canonicalName == "Wizard")
-    {
-        return "ArchMage";
-    }
-
-    return std::nullopt;
-}
-
 std::vector<std::string> promotionClassNames(const std::string &className)
 {
-    const std::string canonicalName = canonicalClassName(className);
+    const ClassRecord *pRecord = registeredClass(className);
+    std::vector<std::string> promotions;
 
-    if (canonicalName == "Archer")
+    if (pRecord == nullptr || pRecord->kind == 0)
     {
-        return {"WarriorMage"};
+        return promotions;
     }
 
-    if (canonicalName == "WarriorMage")
+    for (const auto &[id, candidate] : RegisteredClasses)
     {
-        return {"MasterArcher", "Sniper"};
+        if (candidate.kind == pRecord->kind && candidate.promotionStep == pRecord->promotionStep + 1)
+        {
+            promotions.push_back(candidate.name);
+        }
     }
 
-    if (canonicalName == "Cleric")
-    {
-        return {"Priest"};
-    }
-
-    if (canonicalName == "Priest")
-    {
-        return {"PriestLight", "PriestDark", "HighPriest"};
-    }
-
-    if (canonicalName == "DarkElf")
-    {
-        return {"Patriarch"};
-    }
-
-    if (canonicalName == "Dragon")
-    {
-        return {"GreatWyrm"};
-    }
-
-    if (canonicalName == "Druid")
-    {
-        return {"GreatDruid"};
-    }
-
-    if (canonicalName == "GreatDruid")
-    {
-        return {"Warlock", "ArchDruid"};
-    }
-
-    if (canonicalName == "Knight")
-    {
-        return {"Cavalier"};
-    }
-
-    if (canonicalName == "Cavalier")
-    {
-        return {"BlackKnight", "Champion"};
-    }
-
-    if (canonicalName == "Minotaur")
-    {
-        return {"MinotaurLord"};
-    }
-
-    if (canonicalName == "Monk")
-    {
-        return {"Initiate"};
-    }
-
-    if (canonicalName == "Initiate")
-    {
-        return {"Master", "Ninja"};
-    }
-
-    if (canonicalName == "Paladin")
-    {
-        return {"Crusader"};
-    }
-
-    if (canonicalName == "Crusader")
-    {
-        return {"Hero", "Villain"};
-    }
-
-    if (canonicalName == "Ranger")
-    {
-        return {"Hunter"};
-    }
-
-    if (canonicalName == "Hunter")
-    {
-        return {"BountyHunter", "RangerLord"};
-    }
-
-    if (canonicalName == "Thief")
-    {
-        return {"Rogue"};
-    }
-
-    if (canonicalName == "Rogue")
-    {
-        return {"Assassin", "Spy"};
-    }
-
-    if (canonicalName == "Troll")
-    {
-        return {"WarTroll"};
-    }
-
-    if (canonicalName == "Vampire")
-    {
-        return {"Nosferatu"};
-    }
-
-    if (canonicalName == "Sorcerer")
-    {
-        return {"Wizard"};
-    }
-
-    if (canonicalName == "Wizard")
-    {
-        return {"ArchMage", "DarkArchMage", "MasterWizard"};
-    }
-
-    if (canonicalName == "Necromancer")
-    {
-        return {"Lich"};
-    }
-
-    return {};
+    return promotions;
 }
 
+void registerClassPromotionLines(const std::map<uint32_t, uint32_t> &lines)
+{
+    RegisteredPromotionLines = lines;
+}
+
+const std::map<uint32_t, uint32_t> &registeredClassPromotionLines()
+{
+    return RegisteredPromotionLines;
+}
+
+bool classFollowsLineOf(const std::string &className, const std::string &requiredClassName)
+{
+    const ClassRecord *pClass = registeredClass(className);
+    const ClassRecord *pRequired = registeredClass(requiredClassName);
+
+    if (pClass == nullptr || pRequired == nullptr || pRequired->kind == 0)
+    {
+        return false;
+    }
+
+    const std::map<uint32_t, uint32_t>::const_iterator line = RegisteredPromotionLines.find(pClass->kind);
+    return line != RegisteredPromotionLines.end() && line->second == pRequired->kind
+        && classTrainingTier(pRequired->name) == 1;
+}
+
+std::vector<std::string> classLinesFollowing(const std::string &requiredClassName)
+{
+    std::vector<std::string> lines;
+
+    for (const auto &[id, candidate] : RegisteredClasses)
+    {
+        if (classTrainingTier(candidate.name) == 1 && classFollowsLineOf(candidate.name, requiredClassName))
+        {
+            lines.push_back(candidate.name);
+        }
+    }
+
+    return lines;
+}
+
+int classTrainingTier(const std::string &className)
+{
+    const ClassRecord *pRecord = registeredClass(className);
+
+    if (pRecord == nullptr || pRecord->kind == 0)
+    {
+        return 1;
+    }
+
+    uint32_t firstStep = pRecord->promotionStep;
+
+    for (const auto &[id, candidate] : RegisteredClasses)
+    {
+        if (candidate.kind == pRecord->kind)
+        {
+            firstStep = std::min(firstStep, candidate.promotionStep);
+        }
+    }
+
+    return int(pRecord->promotionStep - firstStep) + 1;
+}
+
+// MM8's own class ids, which its event scripts use where the class tables have no row of that id.
 std::optional<uint32_t> mm8ClassIdForClassName(const std::string &className)
 {
     const std::string canonicalName = canonicalClassName(className);

@@ -215,6 +215,10 @@ struct CharacterAttackResult
     bool fireArrow = false;
     // A Carnage bow's arrow: fire, it cannot miss, and it explodes like a fireball where it strikes.
     bool explosiveArrow = false;
+    // The Marksman's Elemental infusion (ClassWeapons::applyShotPassives): this much damage of infusionType joins the
+    // shot at the monster it strikes, resisted by that element.
+    int infusionDamage = 0;
+    CombatDamageType infusionType = CombatDamageType::Physical;
     bool stunTarget = false;
     // How long the stun lasts when the rules set it (MAW's item stuns); otherwise 0.5 s plus 0.35 s per skill level.
     std::optional<float> stunSeconds;

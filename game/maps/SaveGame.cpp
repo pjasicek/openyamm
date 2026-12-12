@@ -4,6 +4,7 @@
 #include "game/events/EvtEnums.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/PlaythroughStatistics.h"
+#include "game/party/SpellIds.h"
 #include "game/tables/HouseTable.h"
 #include "game/tables/ItemTable.h"
 
@@ -27,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 214;
+constexpr uint32_t SaveVersion = 223;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -400,6 +401,35 @@ constexpr uint32_t SaveVersionTimeStopRealTimeOnly = 213;
 // An indoor map state records its revealed automap lines by their end points and how many of its actors the map placed,
 // which a reset hands to the rebuilt map (devdocs/SAVED_MAP_STATE_IDENTITY.md).
 constexpr uint32_t SaveVersionIndoorResetCarry = 214;
+// Saves 215 to 217 end the ruleset selection with the layers the game chose (the Summoner class first); it is read and
+// dropped (SaveVersionLayersRetired).
+constexpr uint32_t SaveVersionLayers = 215;
+// The party keeps the Summoners' pets (Party::Snapshot::summonedPets), and an actor says which pet's body it is
+// (petKind, petOwnerPlayer); older saves have neither.
+constexpr uint32_t SaveVersionSummonerPets = 216;
+// The Summoning spells (summoner phase 3): a pet's role, time left, ward and Empower (SummonedPet), a character's Spirit
+// Link and last pet kind, and a monster's Bulwark taunt (GameplayActorArcaneState); older saves have none.
+constexpr uint32_t SaveVersionSummoningSpells = 217;
+// Every game plays with every layer (the user, 2026-12-11; ADVANCED_CLASSES_IMPLEMENTATION.md phase 0): the ruleset
+// selection no longer lists them.
+constexpr uint32_t SaveVersionLayersRetired = 218;
+// A character keeps its class bar (Character::classResource: the Barbarian's rage, the Jarl's Runic Power;
+// ADVANCED_CLASSES_IMPLEMENTATION.md phase 2); older saves have none, an empty bar.
+constexpr uint32_t SaveVersionClassResources = 219;
+// A character keeps its class abilities' running effects (Character::classAbilities: Cleave's blows, the runes,
+// Frenzy) and a battle order its class bar condition (BattleOrder::classBarAtLeastPercent;
+// ADVANCED_CLASSES_IMPLEMENTATION.md phase 3); older saves have none.
+constexpr uint32_t SaveVersionClassAbilities = 220;
+// A character keeps a Whirlwind under way (Character::classAbilities: its spins left, seconds and bar; the Barbarian's
+// solo page, ADVANCED_CLASSES_IMPLEMENTATION.md); older saves have none.
+constexpr uint32_t SaveVersionWhirlwind = 221;
+// Thunder Bolt replaced Fire Rune on the Jarl's Runes page (ADVANCED_CLASSES_IMPLEMENTATION.md, "The Jarl's Runes
+// page"): a character keeps no Fire Rune seconds; an older save's orders and cooldowns move to the new rows
+// (migrateThunderBoltRunesPage).
+constexpr uint32_t SaveVersionThunderBolt = 222;
+// Enrage replaced the held-rage bonus (ADVANCED_CLASSES_IMPLEMENTATION.md, "Enrage replaces the held-Rage bonus"): a
+// character keeps Enrage's seconds and per cent, and no Whirlwind bar (versions 221 and 222 kept it; read and dropped).
+constexpr uint32_t SaveVersionEnrage = 223;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -552,6 +582,8 @@ bool readValue(BinaryReader &reader, MawMapVisit &value);
 bool readValue(BinaryReader &reader, HiredNpcFollower &value);
 void writeValue(BinaryWriter &writer, const Mm9PartyHireling &value);
 bool readValue(BinaryReader &reader, Mm9PartyHireling &value);
+void writeValue(BinaryWriter &writer, const SummonedPet &value);
+bool readValue(BinaryReader &reader, SummonedPet &value);
 void writeValue(BinaryWriter &writer, const GameplayProjectileService::Snapshot &value);
 bool readValue(BinaryReader &reader, GameplayProjectileService::Snapshot &value);
 void writeValue(BinaryWriter &writer, const ActorBehaviorRuntime::Snapshot &value);
@@ -887,7 +919,13 @@ bool readValue(BinaryReader &reader, ActionBarSlot &value)
         return false;
     }
 
-    value.kind = kind <= uint8_t(ActionBarSlotKind::Upkeep) ? ActionBarSlotKind(kind) : ActionBarSlotKind::Empty;
+    value.kind = kind <= uint8_t(ActionBarSlotKind::PetCommand) ? ActionBarSlotKind(kind) : ActionBarSlotKind::Empty;
+
+    if (value.kind == ActionBarSlotKind::PetCommand && value.id >= ActionBarPetOrderCount)
+    {
+        value.kind = ActionBarSlotKind::Empty;
+    }
+
     return true;
 }
 
@@ -1765,6 +1803,7 @@ void writeValue(BinaryWriter &writer, const BattleOrder &value)
     writeValue(writer, uint8_t(value.bottleRule));
     writeValue(writer, value.stockDrinks);
     writeValue(writer, value.brewPower);
+    writeValue(writer, value.classBarAtLeastPercent);
 }
 
 bool readPotionUpkeep(BinaryReader &reader, BattleOrder &value)
@@ -1794,7 +1833,8 @@ bool readValue(BinaryReader &reader, BattleOrder &value)
         && (reader.version() < SaveVersionUpkeepOrders || readValue(reader, value.renewBelowMinutes))
         && (reader.version() < SaveVersionOwnHealthOrders || readValue(reader, value.ownHealth))
         && (reader.version() < SaveVersionTalentOrders || readValue(reader, value.talentId))
-        && (reader.version() < SaveVersionPotionUpkeep || readPotionUpkeep(reader, value));
+        && (reader.version() < SaveVersionPotionUpkeep || readPotionUpkeep(reader, value))
+        && (reader.version() < SaveVersionClassAbilities || readValue(reader, value.classBarAtLeastPercent));
 }
 
 void writeValue(BinaryWriter &writer, const Character &value)
@@ -1875,6 +1915,21 @@ void writeValue(BinaryWriter &writer, const Character &value)
     writeValue(writer, value.timeStopCastsToday);
     writeValue(writer, value.dailySpellDay);
     writeValue(writer, value.spellCooldowns);
+    writeValue(writer, value.spiritLinkSeconds);
+    writeValue(writer, value.spiritLinkPercent);
+    writeValue(writer, value.lastSummonedPetKind);
+    writeValue(writer, value.greaterSummoningSpent);
+    writeValue(writer, value.classResource);
+    writeValue(writer, value.classAbilities.cleaveBlows);
+    writeValue(writer, value.classAbilities.thunderRuneSeconds);
+    writeValue(writer, value.classAbilities.frenzySeconds);
+    writeValue(writer, value.classAbilities.frenzyTotalSeconds);
+    writeValue(writer, value.classAbilities.frenzyBar);
+    writeValue(writer, value.classAbilities.frenzyKillSeconds);
+    writeValue(writer, value.classAbilities.whirlwindSpinsLeft);
+    writeValue(writer, value.classAbilities.whirlwindSeconds);
+    writeValue(writer, value.classAbilities.enrageSeconds);
+    writeValue(writer, value.classAbilities.enragePercent);
 }
 
 // Saves before SaveVersionWideExperience hold a character's experience in 32 bits.
@@ -1895,6 +1950,39 @@ bool readCharacterExperience(BinaryReader &reader, uint64_t &experience)
     experience = narrowExperience;
     return true;
 }
+
+}
+
+void migrateThunderBoltRunesPage(Character &value)
+{
+    // The rows before: 158 Fire Rune, 159 Thunderclap, 160 Thunder Rune; now 158 Thunder Rune, 159 Thunder Bolt, 160
+    // Thunderclap. Orders name their spell, so only Fire Rune's go; cooldowns name its id.
+    constexpr uint32_t OldFireRune = 158;
+    constexpr uint32_t OldThunderclap = 159;
+    constexpr uint32_t OldThunderRune = 160;
+    const auto fireRuneOrder = [](const BattleOrder &order)
+    {
+        return order.kind == BattleOrderKind::Spell && order.spellName == "Fire Rune";
+    };
+    std::erase_if(value.battleOrders, fireRuneOrder);
+    std::erase_if(value.upkeepOrders, fireRuneOrder);
+    std::erase_if(value.spellCooldowns, [](const SpellCooldown &cooldown) { return cooldown.spellId == OldFireRune; });
+
+    for (SpellCooldown &cooldown : value.spellCooldowns)
+    {
+        if (cooldown.spellId == OldThunderRune)
+        {
+            cooldown.spellId = spellIdValue(SpellId::RunesThunderRune);
+        }
+        else if (cooldown.spellId == OldThunderclap)
+        {
+            cooldown.spellId = spellIdValue(SpellId::RunesThunderclap);
+        }
+    }
+}
+
+namespace
+{
 
 // Power Shot replaced Pinning Shot in the archery tree (2026-11-16): the ranks spent on it, and its running cooldown,
 // carry over.
@@ -2065,6 +2153,10 @@ bool readValue(BinaryReader &reader, Character &value)
 {
     // Before battle orders the attack spell sat after the quick spell.
     std::string legacyAttackSpellName;
+    // Versions 220 and 221 kept Fire Rune's seconds (SaveVersionThunderBolt), 221 and 222 Whirlwind's bar
+    // (SaveVersionEnrage).
+    float legacyFireRuneSeconds = 0.0f;
+    float legacyWhirlwindBar = 0.0f;
     const bool read = readValue(reader, value.name)
         && readValue(reader, value.role)
         && readValue(reader, value.className)
@@ -2147,7 +2239,26 @@ bool readValue(BinaryReader &reader, Character &value)
         && (reader.version() < SaveVersionArcaneTimeStop
             || (readValue(reader, value.armageddonCastsToday) && readValue(reader, value.timeStopCastsToday)
                 && readValue(reader, value.dailySpellDay)))
-        && (reader.version() < SaveVersionSpellCooldowns || readValue(reader, value.spellCooldowns));
+        && (reader.version() < SaveVersionSpellCooldowns || readValue(reader, value.spellCooldowns))
+        && (reader.version() < SaveVersionSummoningSpells
+            || (readValue(reader, value.spiritLinkSeconds) && readValue(reader, value.spiritLinkPercent)
+                && readValue(reader, value.lastSummonedPetKind) && readValue(reader, value.greaterSummoningSpent)))
+        && (reader.version() < SaveVersionClassResources || readValue(reader, value.classResource))
+        && (reader.version() < SaveVersionClassAbilities
+            || (readValue(reader, value.classAbilities.cleaveBlows)
+                && (reader.version() >= SaveVersionThunderBolt || readValue(reader, legacyFireRuneSeconds))
+                && readValue(reader, value.classAbilities.thunderRuneSeconds)
+                && readValue(reader, value.classAbilities.frenzySeconds)
+                && readValue(reader, value.classAbilities.frenzyTotalSeconds)
+                && readValue(reader, value.classAbilities.frenzyBar)
+                && readValue(reader, value.classAbilities.frenzyKillSeconds)))
+        && (reader.version() < SaveVersionWhirlwind
+            || (readValue(reader, value.classAbilities.whirlwindSpinsLeft)
+                && readValue(reader, value.classAbilities.whirlwindSeconds)
+                && (reader.version() >= SaveVersionEnrage || readValue(reader, legacyWhirlwindBar))))
+        && (reader.version() < SaveVersionEnrage
+            || (readValue(reader, value.classAbilities.enrageSeconds)
+                && readValue(reader, value.classAbilities.enragePercent)));
 
     if (read && reader.version() < SaveVersionBattleOrders)
     {
@@ -2167,6 +2278,11 @@ bool readValue(BinaryReader &reader, Character &value)
     if (read && reader.version() < SaveVersionSoloArchetypes)
     {
         migrateTalentPaths(value);
+    }
+
+    if (read && reader.version() >= SaveVersionClassAbilities && reader.version() < SaveVersionThunderBolt)
+    {
+        migrateThunderBoltRunesPage(value);
     }
 
     return read;
@@ -2401,6 +2517,44 @@ bool readValue(BinaryReader &reader, Mm9PartyHireling &value)
         && readValue(reader, value.formationCell);
 }
 
+void writeValue(BinaryWriter &writer, const SummonedPet &value)
+{
+    writeValue(writer, value.ownerMemberIndex);
+    writeValue(writer, value.ownerPlayer);
+    writeValue(writer, value.kind);
+    writeValue(writer, value.monsterId);
+    writeValue(writer, value.currentHp);
+    writeValue(writer, value.maxHp);
+    writeValue(writer, value.damage);
+    writeValue(writer, value.armorClass);
+    writeValue(writer, value.level);
+    writeValue(writer, value.reservedPercent);
+    writeValue(writer, value.role);
+    writeValue(writer, value.remainingSeconds);
+    writeValue(writer, value.wardHp);
+    writeValue(writer, value.wardSeconds);
+    writeValue(writer, value.empowerSeconds);
+    writeValue(writer, value.empowerPercent);
+}
+
+bool readValue(BinaryReader &reader, SummonedPet &value)
+{
+    return readValue(reader, value.ownerMemberIndex)
+        && readValue(reader, value.ownerPlayer)
+        && readValue(reader, value.kind)
+        && readValue(reader, value.monsterId)
+        && readValue(reader, value.currentHp)
+        && readValue(reader, value.maxHp)
+        && readValue(reader, value.damage)
+        && readValue(reader, value.armorClass)
+        && readValue(reader, value.level)
+        && readValue(reader, value.reservedPercent)
+        && (reader.version() < SaveVersionSummoningSpells
+            || (readValue(reader, value.role) && readValue(reader, value.remainingSeconds)
+                && readValue(reader, value.wardHp) && readValue(reader, value.wardSeconds)
+                && readValue(reader, value.empowerSeconds) && readValue(reader, value.empowerPercent)));
+}
+
 // Hirelings saved before SaveVersionMm9Formation had primary stats of 0, which the shared formulas read as penalties.
 bool migrateMm9HirelingStats(const BinaryReader &reader, Party::Snapshot &value)
 {
@@ -2481,6 +2635,8 @@ void writeValue(BinaryWriter &writer, const Party::Snapshot &value)
     writeValue(writer, value.campaign.questPouch);
     writeValue(writer, value.waitingGivenItems);
     writeValue(writer, value.pouches[size_t(ItemPouch::Loot)]);
+    writeValue(writer, value.summonedPets);
+    writeValue(writer, value.petMode);
 }
 
 bool readValue(BinaryReader &reader, Party::Snapshot &value)
@@ -2540,6 +2696,8 @@ bool readValue(BinaryReader &reader, Party::Snapshot &value)
         && readPouches(reader, value)
         && (reader.version() < SaveVersionWaitingGivenItems || readValue(reader, value.waitingGivenItems))
         && (reader.version() < SaveVersionLootPouch || readValue(reader, value.pouches[size_t(ItemPouch::Loot)]))
+        && (reader.version() < SaveVersionSummonerPets
+            || (readValue(reader, value.summonedPets) && readValue(reader, value.petMode)))
         && migrateMm9HirelingStats(reader, value);
 }
 
@@ -2669,6 +2827,8 @@ void writeValue(BinaryWriter &writer, const GameplayActorArcaneState &value)
     writeValue(writer, value.powerDrawn);
     writeValue(writer, value.rootRemainingSeconds);
     writeValue(writer, value.timeStopRemainingSeconds);
+    writeValue(writer, value.tauntRemainingSeconds);
+    writeValue(writer, value.tauntActorId);
 }
 
 bool readValue(BinaryReader &reader, GameplayActorArcaneState &value)
@@ -2681,7 +2841,9 @@ bool readValue(BinaryReader &reader, GameplayActorArcaneState &value)
         && readValue(reader, value.cageRemainingSeconds)
         && readValue(reader, value.powerDrawn)
         && (reader.version() < SaveVersionArcaneTimeStop
-            || (readValue(reader, value.rootRemainingSeconds) && readValue(reader, value.timeStopRemainingSeconds)));
+            || (readValue(reader, value.rootRemainingSeconds) && readValue(reader, value.timeStopRemainingSeconds)))
+        && (reader.version() < SaveVersionSummoningSpells
+            || (readValue(reader, value.tauntRemainingSeconds) && readValue(reader, value.tauntActorId)));
 }
 
 void writeValue(BinaryWriter &writer, const GameplayActorSpellEffectState &value)
@@ -4183,6 +4345,8 @@ void writeValue(BinaryWriter &writer, const MapDeltaActor &value)
     writeValue(writer, value.heldItems);
     writeValue(writer, value.fillPosition);
     writeValue(writer, value.fillSectorId);
+    writeValue(writer, value.petKind);
+    writeValue(writer, value.petOwnerPlayer);
 }
 
 bool readHitPoints(BinaryReader &reader, int32_t &value)
@@ -4283,7 +4447,9 @@ bool readValue(BinaryReader &reader, MapDeltaActor &value)
         && (reader.version() < SaveVersionActorPosed || readValue(reader, value.posed))
         && (reader.version() < SaveVersionActorHeldItems || readValue(reader, value.heldItems))
         && (reader.version() < SaveVersionActorFillPosition
-            || (readValue(reader, value.fillPosition) && readValue(reader, value.fillSectorId)));
+            || (readValue(reader, value.fillPosition) && readValue(reader, value.fillSectorId)))
+        && (reader.version() < SaveVersionSummonerPets
+            || (readValue(reader, value.petKind) && readValue(reader, value.petOwnerPlayer)));
 }
 
 void writeValue(BinaryWriter &writer, const MapDeltaSpriteObject &value)
@@ -4831,6 +4997,8 @@ void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::MapActorState &
         writeValue(writer, value.spawnYawRadians);
     }
     writeValue(writer, value.arcane);
+    writeValue(writer, value.petKind);
+    writeValue(writer, value.petOwnerPlayer);
 }
 
 // Versions 133-168 saved the reach of a far hit after provokedByParty; it is read and dropped.
@@ -5027,7 +5195,9 @@ bool readValue(BinaryReader &reader, OutdoorWorldRuntime::MapActorState &value)
         }
     }
 
-    return reader.version() < SaveVersionArcaneActorState || readValue(reader, value.arcane);
+    return (reader.version() < SaveVersionArcaneActorState || readValue(reader, value.arcane))
+        && (reader.version() < SaveVersionSummonerPets
+            || (readValue(reader, value.petKind) && readValue(reader, value.petOwnerPlayer)));
 }
 
 void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::ChestItemState &value)
@@ -5779,6 +5949,18 @@ bool skipRetiredOtherWorldsLoot(BinaryReader &reader)
     return readValue(reader, retired);
 }
 
+// The retired layer list of saves 215 to 217 (SaveVersionLayersRetired).
+bool skipRetiredLayers(BinaryReader &reader)
+{
+    if (reader.version() < SaveVersionLayers || reader.version() >= SaveVersionLayersRetired)
+    {
+        return true;
+    }
+
+    std::vector<std::string> layers;
+    return readValue(reader, layers);
+}
+
 bool readLootFilter(BinaryReader &reader, RulesetLootFilter &filter)
 {
     if (reader.version() >= SaveVersionLootFilterPresets)
@@ -5819,6 +6001,7 @@ bool readValue(BinaryReader &reader, RulesetSelection &value)
         && (reader.version() < SaveVersionLootFilterRules
             || (readValue(reader, value.options.preferences.lootFilter.rules)
                 && readValue(reader, value.options.preferences.lootFilter.otherwise)))
+        && skipRetiredLayers(reader)
         && !value.id.empty()
         && rulesetOptionsValid(value.options);
 }

@@ -1248,6 +1248,11 @@ bool GameDataLoader::ensureActorModelManifest(const Engine::AssetFileSystem &ass
             }
         }
         std::sort(paths.begin(), paths.end());
+        // The layers' own bodies (the Summoner's pets): every game has every layer.
+        for (const LayerDefinition &layer : m_layers)
+        {
+            paths.push_back(layerPackageRoot(layer.id) + "actors.yml");
+        }
         activePath = "worlds/" + m_activeWorldId + "/models/actors.yml";
     }
     std::shared_ptr<ActorModelManifest> pManifest = std::make_shared<ActorModelManifest>();
@@ -1304,6 +1309,11 @@ bool GameDataLoader::loadInternal(
     m_scriptBitmapDirectoryAssetPathsByPath.clear();
     m_scriptBitmapPathByKey.clear();
     m_scriptBitmapPixelsByKey.clear();
+
+    if (!loadLayers(assetFileSystem) || !loadClassRegistry(assetFileSystem))
+    {
+        return false;
+    }
 
     if (!loadMapStats(assetFileSystem))
     {
@@ -1770,6 +1780,221 @@ const Mm9HirelingTable &GameDataLoader::getMm9HirelingTable() const
 {
     static const Mm9HirelingTable EmptyTable;
     return m_pMm9HirelingTable != nullptr ? *m_pMm9HirelingTable : EmptyTable;
+}
+
+const SummonerPetTable *GameDataLoader::getSummonerPetTable() const
+{
+    return m_summonerPetTable ? &*m_summonerPetTable : nullptr;
+}
+
+bool GameDataLoader::loadLayers(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_layers.clear();
+
+    for (const std::string_view id : rulesetLayers())
+    {
+        std::string error;
+        std::optional<LayerDefinition> layer = loadLayerDefinition(assetFileSystem, std::string(id), error);
+
+        if (!layer)
+        {
+            std::cerr << "Failed to load layer " << id << ": " << error << '\n';
+            return false;
+        }
+
+        m_layers.push_back(std::move(*layer));
+    }
+
+    return true;
+}
+
+bool GameDataLoader::loadClassRegistry(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const std::string tablePath = engineDataTablePath("class_extra.txt");
+    std::vector<std::vector<std::string>> rows;
+
+    if (!loadTextTableRows(assetFileSystem, tablePath, rows) || !m_mergedClassExtraTable.loadFromRows(rows))
+    {
+        std::cerr << "Failed to load the class registry: " << tablePath << '\n';
+        return false;
+    }
+
+    registerClasses(m_mergedClassExtraTable.classRecords());
+    return true;
+}
+
+bool GameDataLoader::loadSummonerPetTable(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_summonerPetTable.reset();
+
+    // The last layer (in id order) that has one.
+    for (const LayerDefinition &layer : m_layers)
+    {
+        const std::string path = layerPackageRoot(layer.id) + "pets.yml";
+
+        if (!assetFileSystem.exists(path))
+        {
+            continue;
+        }
+
+        const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+        std::string error;
+        std::optional<SummonerPetTable> table =
+            text ? SummonerPetTable::parse(*text, error) : std::optional<SummonerPetTable>();
+
+        if (!table)
+        {
+            std::cerr << "Failed to load " << path << ": " << (text ? error : "unreadable") << '\n';
+            return false;
+        }
+
+        m_summonerPetTable = std::move(table);
+    }
+
+    return true;
+}
+
+bool GameDataLoader::loadClassResourceTable(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_classResourceTable = {};
+
+    // Every layer's, in layer order; a class kind two layers name takes the later one's bar.
+    for (const LayerDefinition &layer : m_layers)
+    {
+        const std::string path = layerPackageRoot(layer.id) + "class_resources.yml";
+
+        if (!assetFileSystem.exists(path))
+        {
+            continue;
+        }
+
+        const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+        std::string error;
+        const std::optional<ClassResourceTable> table =
+            text ? ClassResourceTable::parse(*text, error) : std::optional<ClassResourceTable>();
+
+        if (!table)
+        {
+            std::cerr << "Failed to load " << path << ": " << (text ? error : "unreadable") << '\n';
+            return false;
+        }
+
+        m_classResourceTable.append(*table);
+    }
+
+    bindClassResourceTable(&m_classResourceTable);
+    return loadClassAbilityTable(assetFileSystem);
+}
+
+bool GameDataLoader::loadClassAbilityTable(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_classAbilityTable = {};
+
+    // Every layer's class ability pages (ClassAbilities.h), in layer order; a spell two layers name takes the later
+    // one's numbers.
+    for (const LayerDefinition &layer : m_layers)
+    {
+        const std::string path = layerPackageRoot(layer.id) + "class_abilities.yml";
+
+        if (!assetFileSystem.exists(path))
+        {
+            continue;
+        }
+
+        const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+        std::string error;
+        const std::optional<ClassAbilityTable> table =
+            text ? ClassAbilityTable::parse(*text, error) : std::optional<ClassAbilityTable>();
+
+        if (!table)
+        {
+            std::cerr << "Failed to load " << path << ": " << (text ? error : "unreadable") << '\n';
+            return false;
+        }
+
+        m_classAbilityTable.append(*table);
+    }
+
+    bindClassAbilityTable(&m_classAbilityTable);
+    return loadClassWeaponTable(assetFileSystem) && loadClassTraitTable();
+}
+
+bool GameDataLoader::loadClassTraitTable()
+{
+    m_classTraitTable = {};
+
+    // The layer classes' traits (ClassTraits.h) by class kind: the ones for every ruleset and the active ruleset's own,
+    // each placeholder one the class's rule tables fill (a misspelt one fails the load rather than show braces).
+    for (const LayerDefinition &layer : m_layers)
+    {
+        for (const LayerDefinition::OfferedClass &offered : layer.classes)
+        {
+            const ClassRecord *pClass = registeredClass(offered.className);
+
+            if (offered.traits.empty() || pClass == nullptr)
+            {
+                continue;
+            }
+
+            std::vector<ClassTraitLine> traits;
+
+            for (const LayerDefinition::ClassTrait &trait : offered.traits)
+            {
+                if (!trait.rulesetId.empty() && trait.rulesetId != m_activeRuleset.id)
+                {
+                    continue;
+                }
+
+                if (const std::vector<std::string> unknown = ClassTraits::unknownPlaceholders(pClass->kind, trait.text);
+                    !unknown.empty())
+                {
+                    std::cerr << "Layer " << layer.id << " class " << offered.className << ": trait placeholder {"
+                              << unknown.front() << "} is not one of the class's (ClassTraits.h)\n";
+                    return false;
+                }
+
+                traits.push_back({trait.kind, trait.text});
+            }
+
+            m_classTraitTable.setTraits(pClass->kind, std::move(traits));
+        }
+    }
+
+    bindClassTraitTable(&m_classTraitTable);
+    return true;
+}
+
+bool GameDataLoader::loadClassWeaponTable(const Engine::AssetFileSystem &assetFileSystem)
+{
+    m_classWeaponTable = {};
+
+    // Every layer's class weapon rules (ClassWeapons.h), in layer order; a class kind two layers name takes the later
+    // one's.
+    for (const LayerDefinition &layer : m_layers)
+    {
+        const std::string path = layerPackageRoot(layer.id) + "class_weapons.yml";
+
+        if (!assetFileSystem.exists(path))
+        {
+            continue;
+        }
+
+        const std::optional<std::string> text = assetFileSystem.readTextFile(path);
+        std::string error;
+        const std::optional<ClassWeaponTable> table =
+            text ? ClassWeaponTable::parse(*text, error) : std::optional<ClassWeaponTable>();
+
+        if (!table)
+        {
+            std::cerr << "Failed to load " << path << ": " << (text ? error : "unreadable") << '\n';
+            return false;
+        }
+
+        m_classWeaponTable.append(*table);
+    }
+
+    bindClassWeaponTable(&m_classWeaponTable);
+    return true;
 }
 
 const Mm9TransportRouteTable &GameDataLoader::getMm9TransportRouteTable() const
@@ -3401,6 +3626,15 @@ bool GameDataLoader::loadClassSkillTable(const Engine::AssetFileSystem &assetFil
         return false;
     }
 
+    std::map<uint32_t, uint32_t> promotionLines;
+
+    for (const LayerDefinition &layer : m_layers)
+    {
+        promotionLines.insert(layer.promotionLines.begin(), layer.promotionLines.end());
+    }
+
+    m_classSkillTable.setPromotionLines(promotionLines);
+    registerClassPromotionLines(promotionLines);
     return true;
 }
 
@@ -3848,6 +4082,37 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
         return true;
     };
 
+    // The classes the layers add to character creation (LayerDefinition::classes), by their class_extra ids.
+    const auto addLayerClasses = [this]() -> bool
+    {
+        for (const LayerDefinition &layer : m_layers)
+        {
+            for (const LayerDefinition::OfferedClass &offered : layer.classes)
+            {
+                std::optional<uint32_t> classId;
+
+                for (const MergedClassExtraEntry &entry : m_mergedClassExtraTable.entries())
+                {
+                    if (canonicalClassName(entry.note) == offered.className)
+                    {
+                        classId = entry.classId;
+                    }
+                }
+
+                if (!classId)
+                {
+                    std::cerr << "Layer " << layer.id << " offers " << offered.className
+                              << ", which its class tables do not add\n";
+                    return false;
+                }
+
+                m_mergedCharacterSelectionTable.addClassLike(offered.className, *classId, offered.racesLike);
+            }
+        }
+
+        return true;
+    };
+
     // town_portal_switch.txt with the mounted worlds' own groups (tableContributions `town_portal_switch`, mode
     // append): whole groups, each from its "@" row, with a new name and a continent in the world's range of the
     // contribution's idDomain (continents).
@@ -4037,15 +4302,15 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
             return true;
         };
 
-    return loadBaseTable(
-        "class_extra.txt",
-        m_mergedClassExtraTable,
-        "Class Extra.txt")
-        && loadBaseYamlTable(
+    // class_extra.txt is loaded first of all, by loadClassRegistry.
+    return loadBaseYamlTable(
             "character_selection.yml",
             m_mergedCharacterSelectionTable,
             "character_selection.yml")
         && appendWorldNewGameContinents()
+        && addLayerClasses()
+        && loadSummonerPetTable(assetFileSystem)
+        && loadClassResourceTable(assetFileSystem)
         && loadBaseYamlTable(
             "race_skills.yml",
             m_mergedRaceSkillTable,
@@ -4386,6 +4651,26 @@ GameDataLoader::~GameDataLoader()
     if (&soloTalentTable() == &m_soloTalentTable)
     {
         bindSoloTalentTable(nullptr);
+    }
+
+    if (&classResourceTable() == &m_classResourceTable)
+    {
+        bindClassResourceTable(nullptr);
+    }
+
+    if (&classAbilityTable() == &m_classAbilityTable)
+    {
+        bindClassAbilityTable(nullptr);
+    }
+
+    if (&classWeaponTable() == &m_classWeaponTable)
+    {
+        bindClassWeaponTable(nullptr);
+    }
+
+    if (&classTraitTable() == &m_classTraitTable)
+    {
+        bindClassTraitTable(nullptr);
     }
 }
 
@@ -5510,6 +5795,28 @@ std::optional<std::string> GameDataLoader::readRulesetDataFile(
     const std::string &virtualPath
 ) const
 {
+    // A layer's replacement wins over the ruleset's (the last layer's, in id order).
+    for (std::vector<LayerDefinition>::const_reverse_iterator layer = m_layers.rbegin();
+         layer != m_layers.rend();
+         ++layer)
+    {
+        const std::vector<const RulesetTableContribution *> layerTables =
+            layer->findTables(virtualPath, m_activeRuleset.id);
+
+        if (layerTables.empty())
+        {
+            continue;
+        }
+
+        if (layerTables.size() != 1 || layerTables.front()->mode != TableContributionMode::Replace)
+        {
+            std::cerr << "Layer " << layer->id << " can only replace " << virtualPath << '\n';
+            return std::nullopt;
+        }
+
+        return assetFileSystem.readTextFile(layerPackageRoot(layer->id) + layerTables.front()->path);
+    }
+
     const std::vector<const RulesetTableContribution *> tables = m_activeRuleset.findTables(virtualPath);
 
     if (tables.empty())
@@ -5555,51 +5862,79 @@ bool GameDataLoader::applyActiveRulesetTable(
         return tableRows;
     };
 
-    for (const RulesetTableContribution *pTable : m_activeRuleset.findTables(virtualPath))
+    // One contribution of the ruleset's or a layer's package: the overrides (a layer's may have only appends), then
+    // the appended rows, then the appended columns.
+    const auto applyContribution = [&](const std::string &packageRoot, const RulesetTableContribution &table) -> bool
     {
-        const std::string patchPath = rulesetPackageRoot(m_activeRuleset.id) + pTable->path;
-        std::optional<std::vector<std::vector<std::string>>> patchRows = readRows(patchPath);
-        m_appliedRulesetContributions.insert(pTable->path);
-
-        if (!patchRows)
-        {
-            return false;
-        }
-
-        if (pTable->mode == TableContributionMode::Replace)
-        {
-            rows = std::move(*patchRows);
-            continue;
-        }
-
         std::string error;
 
-        if (!applyTableCellOverrides(rows, *patchRows, pTable->keyColumn, pTable->headerRow, error))
+        if (!table.path.empty())
         {
-            std::cerr << "Failed to apply ruleset table " << patchPath << ": " << error << '\n';
-            return false;
+            const std::string patchPath = packageRoot + table.path;
+            std::optional<std::vector<std::vector<std::string>>> patchRows = readRows(patchPath);
+
+            if (!patchRows)
+            {
+                return false;
+            }
+
+            if (table.mode == TableContributionMode::Replace)
+            {
+                rows = std::move(*patchRows);
+                return true;
+            }
+
+            if (!applyTableCellOverrides(rows, *patchRows, table.keyColumn, table.headerRow, error))
+            {
+                std::cerr << "Failed to apply ruleset table " << patchPath << ": " << error << '\n';
+                return false;
+            }
         }
 
-        if (!pTable->appendPath.empty())
+        if (!table.appendPath.empty())
         {
-            const std::string appendPath = rulesetPackageRoot(m_activeRuleset.id) + pTable->appendPath;
+            const std::string appendPath = packageRoot + table.appendPath;
             const std::optional<std::vector<std::vector<std::string>>> appendRows = readRows(appendPath);
 
-            if (!appendRows || !appendTableRows(rows, *appendRows, pTable->keyColumn, pTable->headerRow, error))
+            if (!appendRows || !appendTableRows(rows, *appendRows, table.keyColumn, table.headerRow, error))
             {
                 std::cerr << "Failed to append ruleset table " << appendPath << ": " << error << '\n';
                 return false;
             }
         }
 
-        if (!pTable->appendColumnsPath.empty())
+        if (!table.appendColumnsPath.empty())
         {
-            const std::string columnsPath = rulesetPackageRoot(m_activeRuleset.id) + pTable->appendColumnsPath;
+            const std::string columnsPath = packageRoot + table.appendColumnsPath;
             const std::optional<std::vector<std::vector<std::string>>> columns = readRows(columnsPath);
 
-            if (!columns || !appendTableColumns(rows, *columns, pTable->keyColumn, pTable->headerRow, error))
+            if (!columns || !appendTableColumns(rows, *columns, table.keyColumn, table.headerRow, error))
             {
                 std::cerr << "Failed to append ruleset table columns " << columnsPath << ": " << error << '\n';
+                return false;
+            }
+        }
+
+        return true;
+    };
+
+    for (const RulesetTableContribution *pTable : m_activeRuleset.findTables(virtualPath))
+    {
+        m_appliedRulesetContributions.insert(pTable->path);
+
+        if (!applyContribution(rulesetPackageRoot(m_activeRuleset.id), *pTable))
+        {
+            return false;
+        }
+    }
+
+    // The layers' patches, after the ruleset's, in id order.
+    for (const LayerDefinition &layer : m_layers)
+    {
+        for (const RulesetTableContribution *pTable : layer.findTables(virtualPath, m_activeRuleset.id))
+        {
+            if (!applyContribution(layerPackageRoot(layer.id), *pTable))
+            {
                 return false;
             }
         }

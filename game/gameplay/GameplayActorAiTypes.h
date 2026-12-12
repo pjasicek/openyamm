@@ -999,6 +999,9 @@ struct ActorTargetFacts
     float currentVelocityX = 0.0f;
     float currentVelocityY = 0.0f;
     bool partyCanSenseActor = false;
+    // The line between the actor and the party it deals with is clear (the party sees it), whatever it targets; known
+    // within its sense range of the party outdoors and its detect range indoors (the Summoner pets' threat rule).
+    bool partyLineOfSight = false;
     std::vector<ActorTargetCandidateFacts> candidates;
 };
 
@@ -1211,6 +1214,8 @@ struct ActorAiFacts
     ActorTacticsFacts tactics = {};
     // An MM9 monster's world facts (hits, kills, winces, reachability, water, pods); unused by every other actor.
     ActorMm9WorldFacts mm9World = {};
+    // A Summoner's pet's orders (SummonerPetRules.h: applySummonerPets); unset for every other actor.
+    std::optional<PetActorOrders> pet;
 };
 
 struct ActorStateUpdate

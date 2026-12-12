@@ -4,6 +4,7 @@
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayMenuRing.h"
 #include "game/ui/GameplayModalOverlays.h"
+#include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplayLootSummaryRenderer.h"
 
 #include "game/debug/GameplayDebugTrace.h"
@@ -1071,7 +1072,10 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
     // A solo run's bar opens its slot selector on Ctrl and a key or a Ctrl click (not over an open potion popup).
     const bool soloBarClick = GameplaySoloBarSelector::handleBarInput(context, input, config.width, config.height,
         quickItemsAllowed && !GameplayQuickItems::needsCursor(context), config.allowGameplayPointerInput);
-    const bool quickItemClick = soloBarClick
+    // A long press on the touch Pet button opens the pets' orders ring (its tap is Attack, a HUD click).
+    const bool petRingOpened = quickItemsAllowed
+        && GameplayPetHud::handleLongPress(context, input, config.width, config.height);
+    const bool quickItemClick = soloBarClick || petRingOpened
         || GameplayQuickItems::handleHudInput(context, input, config.width, config.height,
             quickItemsAllowed && !GameplaySoloBarSelector::isOpen(context), config.allowGameplayPointerInput);
 

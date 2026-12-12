@@ -13,6 +13,7 @@
 #include "game/fx/TalkPortraitFrame.h"
 #include "game/fx/import/EffectDefinitionLoader.h"
 #include "game/gameplay/ActorBehaviorRuntime.h"
+#include "game/gameplay/ClassAbilityLooks.h"
 #include "game/gameplay/GameplayFxService.h"
 #include "game/gameplay/GameplayProjectileService.h"
 #include "game/gameplay/ActorModelPresentation.h"
@@ -20,6 +21,8 @@
 #include "game/maps/MapDeltaData.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
+#include "game/rules/ClassAbilities.h"
 #include "game/tables/MonsterProjectileTable.h"
 #include "game/tables/ItemTable.h"
 #include "game/tables/ObjectTable.h"
@@ -163,6 +166,11 @@ constexpr float DrainFlightSpeed = 1100.0f;
 constexpr float DrainFlightMinSeconds = 0.45f;
 constexpr float DrainFlightMaxSeconds = 1.3f;
 constexpr float DrainFlightBow = 140.0f;
+// Thunder Rune's lightning leaps from the struck monster to the next in a short, quick arc.
+constexpr float SpellJumpSpeed = 2600.0f;
+constexpr float SpellJumpMinSeconds = 0.08f;
+constexpr float SpellJumpMaxSeconds = 0.25f;
+constexpr float SpellJumpBow = 45.0f;
 // A drain striking a crowd (Souldrinker) sends at most this many lives back at once, so their trails stay readable.
 constexpr size_t MaxDrainFlights = 8;
 // Flights to and from the party end or start this far in front of its eyes, and a little lower, so they neither fill
@@ -614,6 +622,7 @@ void WorldFxSystem::reset()
     m_beams.clear();
     m_wardLinks.clear();
     m_scriptedActorEffects.clear();
+    stopWhirlwindLoop();
     processNamedEffectAudio();
     for (const auto &[key, instanceId] : m_namedSoundInstances)
     {
@@ -2872,7 +2881,7 @@ void WorldFxSystem::syncShieldDomes(const IGameplayWorldRuntime &world, float de
 
 void WorldFxSystem::syncCorpseSatchels(const IGameplayWorldRuntime &world, float deltaSeconds)
 {
-    if (!m_corpseSatchels || m_satchelAssets[0] == nullptr)
+    if (m_satchelAssets[0] == nullptr)
     {
         return;
     }
@@ -2887,14 +2896,26 @@ void WorldFxSystem::syncCorpseSatchels(const IGameplayWorldRuntime &world, float
     }
     // One pass over the actors, each state read once, with the ordered satchels walked alongside. A satchel goes when
     // its actor is no longer a fallen body (revived, gone invisible, or its slot reused by another actor).
+    // With satchels off (Keep bodies) only a body that burns up gets one, nothing of it staying to loot; its satchel
+    // stays once the burnt model is released.
     auto next = m_corpseSatchelStates.begin();
     for (size_t index = 0; index < actorCount; ++index)
     {
+        auto found = next != m_corpseSatchelStates.end() && next->first == index ? next : m_corpseSatchelStates.end();
+        const auto burning = m_actorModels.find(index);
+        const bool burnsUp = burning != m_actorModels.end() && burning->second.pBinding != nullptr
+            && burning->second.pBinding->burn;
+        if (!m_corpseSatchels && !burnsUp && found == m_corpseSatchelStates.end())
+        {
+            continue;
+        }
         GameplayRuntimeActorState state;
-        const bool fallen = world.actorRuntimeState(index, state) && !state.isInvisible
+        const bool hasState = world.actorRuntimeState(index, state);
+        const bool satchelled = m_corpseSatchels || burnsUp
+            || (found != m_corpseSatchelStates.end() && found->second.actorId == state.actorId);
+        const bool fallen = satchelled && hasState && !state.isInvisible
             && (state.isDead || state.animationState == ActorAiAnimationState::Dying
                 || state.animationState == ActorAiAnimationState::Dead);
-        auto found = next != m_corpseSatchelStates.end() && next->first == index ? next : m_corpseSatchelStates.end();
         if (found != m_corpseSatchelStates.end())
         {
             ++next;
@@ -3897,6 +3918,7 @@ void WorldFxSystem::bindNamedEffectAudio(GameAudioSystem *pAudioSystem)
     {
         return;
     }
+    stopWhirlwindLoop();
     for (const auto &[key, instanceId] : m_namedSoundInstances)
     {
         if (m_pNamedEffectAudioSystem != nullptr)
@@ -4692,6 +4714,74 @@ void WorldFxSystem::updateParticles(float deltaSeconds, bool paused)
     }
 }
 
+void WorldFxSystem::noteWhirlwindSpin(float x, float y, float z, float holdSeconds)
+{
+    if (m_pNamedEffectAudioSystem == nullptr)
+    {
+        return;
+    }
+
+    const ClassAbilityDefinition *pWhirlwind = classAbility(spellIdValue(SpellId::FuryWhirlwind));
+    const GameAudioSystem::WorldPosition position = {x, y, z + 96.0f};
+    m_whirlwindLoopSecondsLeft =
+        holdSeconds > 0.0f ? holdSeconds : pWhirlwind != nullptr ? pWhirlwind->normal.spinInterval : 0.5f;
+    m_whirlwindLoopFadeLeft = 0.0f;
+
+    if (m_whirlwindLoopInstance != 0)
+    {
+        m_pNamedEffectAudioSystem->setSoundInstanceVolume(
+            m_whirlwindLoopInstance, GameAudioSystem::PlaybackGroup::World, 1.0f);
+        m_pNamedEffectAudioSystem->setSoundInstancePosition(m_whirlwindLoopInstance, position);
+        return;
+    }
+
+    m_whirlwindLoopInstance = m_pNamedEffectAudioSystem->playSoundInstance(
+        ClassAbilityLooks::WhirlwindLoopSoundId, GameAudioSystem::PlaybackGroup::World, position, true);
+}
+
+void WorldFxSystem::updateWhirlwindLoop(float deltaSeconds)
+{
+    if (m_whirlwindLoopInstance == 0 || m_pNamedEffectAudioSystem == nullptr)
+    {
+        return;
+    }
+
+    if (m_whirlwindLoopSecondsLeft > 0.0f)
+    {
+        m_whirlwindLoopSecondsLeft -= deltaSeconds;
+
+        if (m_whirlwindLoopSecondsLeft <= 0.0f)
+        {
+            m_whirlwindLoopFadeLeft = ClassAbilityLooks::WhirlwindLoopFadeSeconds;
+        }
+
+        return;
+    }
+
+    m_whirlwindLoopFadeLeft -= deltaSeconds;
+
+    if (m_whirlwindLoopFadeLeft <= 0.0f)
+    {
+        stopWhirlwindLoop();
+        return;
+    }
+
+    m_pNamedEffectAudioSystem->setSoundInstanceVolume(m_whirlwindLoopInstance, GameAudioSystem::PlaybackGroup::World,
+        m_whirlwindLoopFadeLeft / ClassAbilityLooks::WhirlwindLoopFadeSeconds);
+}
+
+void WorldFxSystem::stopWhirlwindLoop()
+{
+    if (m_whirlwindLoopInstance != 0 && m_pNamedEffectAudioSystem != nullptr)
+    {
+        m_pNamedEffectAudioSystem->stopSoundInstance(m_whirlwindLoopInstance);
+    }
+
+    m_whirlwindLoopInstance = 0;
+    m_whirlwindLoopSecondsLeft = 0.0f;
+    m_whirlwindLoopFadeLeft = 0.0f;
+}
+
 void WorldFxSystem::processNamedEffectAudio()
 {
     const std::vector<EffectSoundEvent> events = m_namedEffects.consumeSoundEvents();
@@ -4850,6 +4940,24 @@ void WorldFxSystem::triggerPartySpellFx(const PartySpellCastResult &result)
         return;
     }
 
+    // A class ability (the Fury and Runes pages) plays its own cast in front of the party: its party_buff, or its heal
+    // (Second Wind), never another spell's default; Thunderclap has neither, its look is its cone
+    // (spawnSpellImpactEffect).
+    if (isClassAbilitySpell(result.spellId))
+    {
+        const std::string &healId = m_spellAuraEffectBindings.findOwn(SpellAuraKind::Heal, result.spellId);
+        const std::string &effectId =
+            !healId.empty() ? healId : m_spellAuraEffectBindings.findOwn(SpellAuraKind::PartyBuff, result.spellId);
+        if (!effectId.empty())
+        {
+            PartyAuraEffect aura;
+            aura.effectId = effectId;
+            aura.seed = result.spellId * 2654435761u ^ static_cast<uint32_t>(m_partyAuraEffects.size() + 1);
+            m_partyAuraEffects.push_back(std::move(aura));
+        }
+        return;
+    }
+
     // The enhanced style plays one bound aura in front of the party instead of the particles around it.
     const bool buffAura = shouldTriggerPartySpellBuffAura(result.effectKind);
     if (buffAura || shouldTriggerPartySpellSparkles(result.effectKind))
@@ -4998,8 +5106,16 @@ bool WorldFxSystem::spawnSpellImpactEffect(
     float y,
     float z,
     uint32_t seed,
-    float yawRadians)
+    float yawRadians,
+    float scale,
+    float soundSeconds)
 {
+    // A Whirlwind spin's swirl keeps the spin's sound looping (here, so each co-op player hears the others' spins).
+    if (spellIdFromValue(spellId) == SpellId::FuryWhirlwind)
+    {
+        noteWhirlwindSpin(x, y, z, soundSeconds);
+    }
+
     const ProjectileEffectBinding *pBinding = projectileEffectBinding(
         FxRecipes::classifyProjectileRecipe(static_cast<int>(spellId), "", "", 0),
         0);
@@ -5010,8 +5126,40 @@ bool WorldFxSystem::spawnSpellImpactEffect(
     EffectSpawnParams params;
     params.position = {x, y, z};
     params.rotation = {0.0f, 0.0f, std::sin(yawRadians * 0.5f), std::cos(yawRadians * 0.5f)};
+    params.scale = scale > 0.0f ? scale : 1.0f;
     params.seed = seed;
     return m_namedEffects.contains(m_namedEffects.spawn(pBinding->impact, params));
+}
+
+bool WorldFxSystem::spawnSpellJumpFx(
+    uint32_t spellId,
+    const std::array<float, 3> &origin,
+    size_t targetActorIndex,
+    const std::array<float, 3> &target,
+    uint32_t seed)
+{
+    const ProjectileEffectBinding *pBinding = projectileEffectBinding(
+        FxRecipes::classifyProjectileRecipe(static_cast<int>(spellId), "", "", 0),
+        0);
+    if (pBinding == nullptr || pBinding->flight.empty())
+    {
+        return false;
+    }
+
+    SpellVisualFlight flight;
+    flight.flightEffect = pBinding->flight;
+    flight.origin = origin;
+    flight.target = target;
+    flight.targetActorIndex = targetActorIndex;
+    flight.speed = SpellJumpSpeed;
+    flight.minSeconds = SpellJumpMinSeconds;
+    flight.maxSeconds = SpellJumpMaxSeconds;
+    flight.bow = SpellJumpBow;
+    flight.impactEffect = pBinding->impact;
+    flight.impactFollowsTarget = pBinding->impactFollowsTarget;
+    flight.seed = seed;
+    m_spellVisualFlights.push_back(std::move(flight));
+    return true;
 }
 
 void WorldFxSystem::spawnActorBuffFx(
@@ -5039,6 +5187,32 @@ void WorldFxSystem::spawnActorBuffFx(
         actorHeight,
         frontDirectionX,
         frontDirectionY);
+}
+
+bool WorldFxSystem::spawnPetSummonFx(
+    uint32_t summonSpellId,
+    bool appearing,
+    uint32_t seed,
+    float x,
+    float y,
+    float z,
+    float actorHeight)
+{
+    return spawnActorAuraEffect(appearing ? SpellAuraKind::CreatureSummon : SpellAuraKind::CreatureDismiss,
+        summonSpellId, seed, x, y, z, actorHeight, static_cast<size_t>(-1));
+}
+
+bool WorldFxSystem::spawnActorTalentFx(
+    const std::string &talentId,
+    uint32_t seed,
+    float x,
+    float y,
+    float z,
+    float actorHeight,
+    size_t actorIndex)
+{
+    return spawnActorAuraById(m_spellAuraEffectBindings.findTalent(SpellAuraKind::CreatureBuff, talentId), seed, x,
+        y, z, actorHeight, actorIndex);
 }
 
 void WorldFxSystem::clearSpatialFx()
@@ -5842,7 +6016,20 @@ bool WorldFxSystem::spawnActorAuraEffect(
     size_t actorIndex,
     EffectHandle *pHandle)
 {
-    const std::string &effectId = m_spellAuraEffectBindings.find(kind, spellId);
+    return spawnActorAuraById(
+        m_spellAuraEffectBindings.find(kind, spellId), seed, x, y, z, actorHeight, actorIndex, pHandle);
+}
+
+bool WorldFxSystem::spawnActorAuraById(
+    const std::string &effectId,
+    uint32_t seed,
+    float x,
+    float y,
+    float z,
+    float actorHeight,
+    size_t actorIndex,
+    EffectHandle *pHandle)
+{
     if (effectId.empty())
     {
         return false;

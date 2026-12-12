@@ -128,6 +128,34 @@ elements:
         z_index: 10
         asset:
           default: sbar000
+      - id: SpellbookPageSummoning
+        anchor: top_left
+        offset_x: 0
+        offset_y: 0
+        width: 640
+        height: 480
+        z_index: 10
+        asset:
+          default: sbsm000
+      # The advanced_classes layer's class ability pages (art: level_generation/ui/fury_runes_pages_20261211).
+      - id: SpellbookPageFury
+        anchor: top_left
+        offset_x: 0
+        offset_y: 0
+        width: 640
+        height: 480
+        z_index: 10
+        asset:
+          default: sbfu000
+      - id: SpellbookPageRunes
+        anchor: top_left
+        offset_x: 0
+        offset_y: 0
+        width: 640
+        height: 480
+        z_index: 10
+        asset:
+          default: sbru000
       - id: SpellbookSelectLabel
         anchor: top_left
         offset_x: 55
@@ -154,10 +182,11 @@ elements:
           color: "#28180c"
           align_x: right
           align_y: middle
-      # The school buttons give the tabs' art and size; their places are computed (spellbookStandardTabs in
-      # game/ui/SpellbookUiLayout.cpp): Fire to Dark and Arcane at fixed places, the racial pages (Dark Elf,
-      # Vampire, Dragon) and later schools stacked below them, only those the member has. The offsets below are
-      # the places with every school.
+      # The school buttons give the tabs' art; their places and sizes are computed (spellbookStandardTabs in
+      # game/ui/SpellbookUiLayout.cpp): Fire to Dark at fixed places in the right column with the racial pages
+      # (Dark Elf, Vampire, Dragon) stacked below them, and the later schools (Arcane, Summoning, Fury, Runes) in the
+      # left column on the left page's edge strip above the book's buttons, 40 x 35 left-facing tabs (the _l art),
+      # only those the member has. The offsets below are the places with every school.
       - id: SpellbookSchoolButtonFire
         anchor: top_right
         offset_x: 0
@@ -269,7 +298,7 @@ elements:
       - id: SpellbookSchoolButtonDarkElf
         anchor: top_right
         offset_x: 0
-        offset_y: 392
+        offset_y: 353
         width: 48
         height: 39
         z_index: 60
@@ -303,17 +332,53 @@ elements:
           highlighted: STDRd
           pressed: STDRu
       - id: SpellbookSchoolButtonArcane
-        anchor: top_right
+        anchor: top_left
         offset_x: 0
-        offset_y: 353
-        width: 48
-        height: 39
+        offset_y: 2
+        width: 40
+        height: 35
         z_index: 60
         interactive: true
         asset:
-          default: stard
-          highlighted: stard
-          pressed: staru
+          default: stard_l
+          highlighted: stard_l
+          pressed: staru_l
+      - id: SpellbookSchoolButtonSummoning
+        anchor: top_left
+        offset_x: 0
+        offset_y: 37
+        width: 40
+        height: 35
+        z_index: 60
+        interactive: true
+        asset:
+          default: stsmd_l
+          highlighted: stsmd_l
+          pressed: stsmu_l
+      - id: SpellbookSchoolButtonFury
+        anchor: top_left
+        offset_x: 0
+        offset_y: 72
+        width: 40
+        height: 35
+        z_index: 60
+        interactive: true
+        asset:
+          default: stfud_l
+          highlighted: stfud_l
+          pressed: stfuu_l
+      - id: SpellbookSchoolButtonRunes
+        anchor: top_left
+        offset_x: 0
+        offset_y: 107
+        width: 40
+        height: 35
+        z_index: 60
+        interactive: true
+        asset:
+          default: strud_l
+          highlighted: strud_l
+          pressed: struu_l
       - id: SpellbookCloseButton
         anchor: bottom_left
         offset_x: 0
@@ -1831,3 +1896,231 @@ elements:
           default: sbar11b
           highlighted: sbar11a
           pressed: sbar11a
+      - id: SpellbookPageSummoningSpellSummonbeast
+        anchor: center
+        offset_x: -91
+        offset_y: -120
+        width: 136
+        height: 103
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm01b
+          highlighted: sbsm01a
+          pressed: sbsm01a
+      - id: SpellbookPageSummoningSpellWardally
+        anchor: center
+        offset_x: -210
+        offset_y: -6
+        width: 112
+        height: 102
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm02b
+          highlighted: sbsm02a
+          pressed: sbsm02a
+      - id: SpellbookPageSummoningSpellMendally
+        anchor: center
+        offset_x: -88
+        offset_y: 6
+        width: 117
+        height: 97
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm03b
+          highlighted: sbsm03a
+          pressed: sbsm03a
+      - id: SpellbookPageSummoningSpellSummonfiend
+        anchor: center
+        offset_x: -208
+        offset_y: 131
+        width: 119
+        height: 107
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm04b
+          highlighted: sbsm04a
+          pressed: sbsm04a
+      - id: SpellbookPageSummoningSpellEmpowerally
+        anchor: center
+        offset_x: -95
+        offset_y: 139
+        width: 115
+        height: 100
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm05b
+          highlighted: sbsm05a
+          pressed: sbsm05a
+      - id: SpellbookPageSummoningSpellSwap
+        anchor: center
+        offset_x: 78
+        offset_y: -152
+        width: 128
+        height: 97
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm06b
+          highlighted: sbsm06a
+          pressed: sbsm06a
+      - id: SpellbookPageSummoningSpellSpiritlink
+        anchor: center
+        offset_x: 189
+        offset_y: -115
+        width: 133
+        height: 91
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm07b
+          highlighted: sbsm07a
+          pressed: sbsm07a
+      - id: SpellbookPageSummoningSpellBulwark
+        anchor: center
+        offset_x: 78
+        offset_y: -7
+        width: 114
+        height: 99
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm08b
+          highlighted: sbsm08a
+          pressed: sbsm08a
+      - id: SpellbookPageSummoningSpellSacrificeally
+        anchor: center
+        offset_x: 200
+        offset_y: 6
+        width: 123
+        height: 104
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm09b
+          highlighted: sbsm09a
+          pressed: sbsm09a
+      - id: SpellbookPageSummoningSpellConjureswarm
+        anchor: center
+        offset_x: 83
+        offset_y: 127
+        width: 122
+        height: 99
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm10b
+          highlighted: sbsm10a
+          pressed: sbsm10a
+      - id: SpellbookPageSummoningSpellGreatersummoning
+        anchor: center
+        offset_x: 203
+        offset_y: 143
+        width: 111
+        height: 102
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbsm11b
+          highlighted: sbsm11a
+          pressed: sbsm11a
+      - id: SpellbookPageFurySpellCleave
+        anchor: center
+        offset_x: -146
+        offset_y: 48
+        width: 208
+        height: 156
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbfu01b
+          highlighted: sbfu01a
+          pressed: sbfu01a
+      - id: SpellbookPageFurySpellSecondwind
+        anchor: center
+        offset_x: 146
+        offset_y: -84
+        width: 201
+        height: 173
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbfu02b
+          highlighted: sbfu02a
+          pressed: sbfu02a
+      - id: SpellbookPageFurySpellFrenzy
+        anchor: center
+        offset_x: 141
+        offset_y: 104
+        width: 192
+        height: 181
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbfu03b
+          highlighted: sbfu03a
+          pressed: sbfu03a
+      - id: SpellbookPageFurySpellTerrify
+        anchor: center
+        offset_x: -146
+        offset_y: 48
+        width: 208
+        height: 156
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbfu04b
+          highlighted: sbfu04a
+          pressed: sbfu04a
+      - id: SpellbookPageFurySpellWhirlwind
+        anchor: center
+        offset_x: 141
+        offset_y: 104
+        width: 192
+        height: 181
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbfu05b
+          highlighted: sbfu05a
+          pressed: sbfu05a
+      - id: SpellbookPageRunesSpellThunderrune
+        anchor: center
+        offset_x: -163
+        offset_y: 45
+        width: 231
+        height: 176
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbru01b
+          highlighted: sbru01a
+          pressed: sbru01a
+      - id: SpellbookPageRunesSpellThunderbolt
+        anchor: center
+        offset_x: 135
+        offset_y: -92
+        width: 209
+        height: 168
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbru02b
+          highlighted: sbru02a
+          pressed: sbru02a
+      - id: SpellbookPageRunesSpellThunderclap
+        anchor: center
+        offset_x: 138
+        offset_y: 96
+        width: 201
+        height: 162
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbru03b
+          highlighted: sbru03a
+          pressed: sbru03a

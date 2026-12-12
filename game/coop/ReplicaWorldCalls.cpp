@@ -1,7 +1,9 @@
 #include "game/coop/ReplicaWorldCalls.h"
 
 #include "engine/net/ByteStream.h"
+#include "game/gameplay/SummonerPetRuntime.h"
 #include "game/maps/SaveSections.h"
+#include "game/party/Party.h"
 
 #include <algorithm>
 #include <cmath>
@@ -31,6 +33,10 @@ enum class Call : uint8_t
     ScareNearbyPeasants = 17,
     DropHeldItem = 18,
     ActorHitMarks = 19,
+    PetOrder = 20,
+    CommandTalents = 21,
+    InterruptActorWindUp = 22,
+    AreaLook = 23,
 };
 
 // More than any blow deals; a call beyond it is not a blow.
@@ -270,6 +276,8 @@ std::vector<uint8_t> attackProjectile(const GameplayPartyAttackProjectileRequest
     writer.u8(uint8_t(request.shieldTier));
     writeShieldModifiers(writer, request.shieldModifiers);
     writer.boolean(request.weakerOfPhysicalAndFire);
+    writer.i32(request.infusionDamage);
+    writer.u8(uint8_t(request.infusionType));
     writer.f32(request.explosionRadius);
     writer.i32(request.blastMinimumDamage);
     writer.i32(request.blastMaximumDamage);
@@ -368,13 +376,23 @@ std::vector<uint8_t> reflectedDamage(uint32_t actorId, int damage, CombatDamageT
     return writer.take();
 }
 
-std::vector<uint8_t> pushActor(size_t actorIndex, float directionX, float directionY, float distance)
+std::vector<uint8_t> pushActor(
+    size_t actorIndex, float directionX, float directionY, float distance, ActorPushStagger stagger)
 {
     Engine::ByteWriter writer = begin(Call::PushActor);
     writer.u32(uint32_t(actorIndex));
     writer.f32(directionX);
     writer.f32(directionY);
     writer.f32(distance);
+    writer.u8(uint8_t(stagger));
+    return writer.take();
+}
+
+std::vector<uint8_t> interruptActorWindUp(size_t actorIndex, float cooldownSeconds)
+{
+    Engine::ByteWriter writer = begin(Call::InterruptActorWindUp);
+    writer.u32(uint32_t(actorIndex));
+    writer.f32(cooldownSeconds);
     return writer.take();
 }
 
@@ -427,6 +445,36 @@ std::vector<uint8_t> dropHeldItem(const GameplayHeldItemDropRequest &request)
     writer.block(SaveSections::encode(request.item));
     writePoint(writer, GameplayWorldPoint{request.sourceX, request.sourceY, request.sourceZ});
     writer.f32(request.yawRadians);
+    return writer.take();
+}
+
+std::vector<uint8_t> petOrder(uint8_t command, uint32_t targetActorId, float targetDistance)
+{
+    Engine::ByteWriter writer = begin(Call::PetOrder);
+    writer.u8(command);
+    writer.u32(targetActorId);
+    writer.f32(targetDistance);
+    return writer.take();
+}
+
+std::vector<uint8_t> commandTalents(uint32_t memberIndex, float frenzySeconds, uint32_t markActorId, float markSeconds)
+{
+    Engine::ByteWriter writer = begin(Call::CommandTalents);
+    writer.u32(memberIndex);
+    writer.f32(frenzySeconds);
+    writer.u32(markActorId);
+    writer.f32(markSeconds);
+    return writer.take();
+}
+
+std::vector<uint8_t> areaLook(const ReplicaWorldLook &look)
+{
+    Engine::ByteWriter writer = begin(Call::AreaLook);
+    writer.u32(look.spellId);
+    writePoint(writer, GameplayWorldPoint{look.x, look.y, look.z});
+    writer.f32(look.yawRadians);
+    writer.f32(look.height);
+    writer.f32(look.soundSeconds);
     return writer.take();
 }
 
@@ -518,6 +566,8 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             readEnum(reader, ShieldAttackTier::Spell, request.shieldTier);
             request.shieldModifiers = readShieldModifiers(reader);
             request.weakerOfPhysicalAndFire = reader.boolean();
+            request.infusionDamage = reader.i32();
+            readEnum(reader, CombatDamageType::Arcane, request.infusionType);
             request.explosionRadius = reader.f32();
             request.blastMinimumDamage = reader.i32();
             request.blastMaximumDamage = reader.i32();
@@ -531,7 +581,8 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             request.chainRadius = readFinite(reader);
             request.quietBlast = reader.boolean();
 
-            if (!reader.ok() || !saneDamage(request.damage) || !saneDamage(request.blastMinimumDamage)
+            if (!reader.ok() || !saneDamage(request.damage) || !saneDamage(request.infusionDamage)
+                || !saneDamage(request.blastMinimumDamage)
                 || !saneDamage(request.blastMaximumDamage) || !finitePoint(request.source)
                 || !finitePoint(request.target) || !std::isfinite(request.explosionRadius)
                 || (request.targetActorIndex && *request.targetActorIndex >= actorCount))
@@ -627,7 +678,7 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
         {
             const size_t actorIndex = reader.u32();
             GameplayActorHitDebuff debuff = GameplayActorHitDebuff::DarkGrasp;
-            readEnum(reader, GameplayActorHitDebuff::Demoralize, debuff);
+            readEnum(reader, GameplayActorHitDebuff::Fear, debuff);
             const float seconds = reader.f32();
             const float power = reader.f32();
             return reader.ok() && actorIndex < actorCount && std::isfinite(seconds) && std::isfinite(power)
@@ -659,8 +710,18 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             const float directionX = reader.f32();
             const float directionY = reader.f32();
             const float distance = reader.f32();
+            ActorPushStagger stagger = ActorPushStagger::Force;
+            readEnum(reader, ActorPushStagger::None, stagger);
             return reader.ok() && actorIndex < actorCount && std::isfinite(directionX) && std::isfinite(directionY)
-                && std::isfinite(distance) && worldRuntime.pushActor(actorIndex, directionX, directionY, distance);
+                && std::isfinite(distance) && worldRuntime.pushActor(actorIndex, directionX, directionY, distance, stagger);
+        }
+
+        case Call::InterruptActorWindUp:
+        {
+            const size_t actorIndex = reader.u32();
+            const float cooldownSeconds = reader.f32();
+            return reader.ok() && actorIndex < actorCount && std::isfinite(cooldownSeconds) && cooldownSeconds >= 0.0f
+                && worldRuntime.interruptActorWindUp(actorIndex, cooldownSeconds);
         }
 
         case Call::SuspendActorShield:
@@ -669,6 +730,47 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             const float seconds = reader.f32();
             return reader.ok() && actorIndex < actorCount && std::isfinite(seconds)
                 && worldRuntime.suspendActorShield(actorIndex, seconds);
+        }
+
+        case Call::PetOrder:
+        {
+            const uint8_t command = reader.u8();
+            const uint32_t targetActorId = reader.u32();
+            const float targetDistance = reader.f32();
+            Party *pParty = worldRuntime.party();
+
+            if (!reader.ok() || pParty == nullptr || command > uint8_t(PetCommand::Aggressive)
+                || !std::isfinite(targetDistance))
+            {
+                return false;
+            }
+
+            // The target as this world has it, as a player's Attack key takes it here: the guest's game refuses a
+            // peaceful actor itself, and an order for one that comes all the same meets the same rule
+            // (applyPetCommand: pets fight only enemies).
+            std::optional<PetAttackTarget> target;
+
+            if (targetActorId != 0)
+            {
+                bool hostile = false;
+
+                for (size_t actorIndex = 0; actorIndex < actorCount; ++actorIndex)
+                {
+                    GameplayRuntimeActorState state = {};
+
+                    if (worldRuntime.actorRuntimeState(actorIndex, state) && state.actorId == targetActorId)
+                    {
+                        hostile = !state.isDead && state.petKind == SummonedPetKind::None && state.hostileToParty;
+                        break;
+                    }
+                }
+
+                target = PetAttackTarget{targetActorId, targetDistance,
+                    petsReachActor(worldRuntime, *pParty, targetActorId), hostile};
+            }
+
+            applyPetCommand(*pParty, PetCommand(command), target, worldRuntime.isIndoorMap());
+            return true;
         }
 
         case Call::ActorHitMarks:
@@ -744,6 +846,69 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             }
 
             return worldRuntime.dropHeldItemToWorld(request);
+        }
+
+        case Call::CommandTalents:
+        {
+            // Longer than any rank of either talent lasts.
+            constexpr float MaximumSeconds = 120.0f;
+            const uint32_t memberIndex = reader.u32();
+            const float frenzySeconds = reader.f32();
+            const uint32_t markActorId = reader.u32();
+            const float markSeconds = reader.f32();
+            Party *pParty = worldRuntime.party();
+            Character *pMember = pParty != nullptr ? pParty->member(memberIndex) : nullptr;
+
+            if (!reader.ok() || pMember == nullptr || !std::isfinite(frenzySeconds) || !std::isfinite(markSeconds))
+            {
+                return false;
+            }
+
+            // Kept as the guest's game last said: it says when each ends (the host counts no guest's talents down).
+            SoloTalentState &state = pMember->talentState;
+            const uint32_t oldMark = state.markActorId;
+            state.frenzySeconds = std::clamp(frenzySeconds, 0.0f, MaximumSeconds);
+            state.markSeconds = std::clamp(markSeconds, 0.0f, MaximumSeconds);
+            state.markActorId = state.markSeconds > 0.0f ? markActorId : 0;
+
+            // As Mark Prey does there: the pets turn on the marked monster, and leave it when the mark ends.
+            if (state.markActorId != 0 && state.markActorId != oldMark)
+            {
+                pParty->setPetAttackActorId(state.markActorId);
+            }
+            else if (state.markActorId == 0 && oldMark != 0 && pParty->petAttackActorId() == oldMark)
+            {
+                pParty->setPetAttackActorId(0);
+            }
+
+            return true;
+        }
+
+        case Call::AreaLook:
+        {
+            // Larger and longer than any area look is.
+            constexpr float MaximumScale = 16.0f;
+            constexpr float MaximumSoundSeconds = 30.0f;
+            ReplicaWorldLook look;
+            look.kind = ReplicaWorldLook::Kind::SpellArea;
+            look.spellId = reader.u32();
+            const GameplayWorldPoint point = readPoint(reader);
+            look.x = point.x;
+            look.y = point.y;
+            look.z = point.z;
+            look.yawRadians = reader.f32();
+            look.height = reader.f32();
+            look.soundSeconds = reader.f32();
+
+            if (!reader.ok() || !finitePoint(point) || !std::isfinite(look.yawRadians) || !std::isfinite(look.height)
+                || !std::isfinite(look.soundSeconds))
+            {
+                return false;
+            }
+
+            look.height = std::clamp(look.height, 0.0f, MaximumScale);
+            look.soundSeconds = std::clamp(look.soundSeconds, 0.0f, MaximumSoundSeconds);
+            return worldRuntime.playGuestWorldLook(look);
         }
     }
 

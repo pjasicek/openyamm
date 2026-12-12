@@ -22,6 +22,8 @@
 #include "game/gameplay/WaitingPlayerViews.h"
 #include "game/gameplay/MonsterDeathExplosion.h"
 #include "game/gameplay/SearchableLootPropRuntime.h"
+#include "game/gameplay/SummonerPetLooks.h"
+#include "game/gameplay/SummonerPetRules.h"
 #include "game/gameplay/WorldItemSpotter.h"
 #include "game/data/ActorNameResolver.h"
 #include "game/maps/ActorModelManifest.h"
@@ -277,6 +279,17 @@ public:
         uint32_t ally = 0;
         // The party member whose spell summoned it, -1 for none (MM8's Summoner field).
         int32_t summonerMemberIndex = -1;
+        // The body of a Summoner's pet (SummonerPetRuntime) and the player whose party it serves; saved, so that a
+        // body the party no longer has is found and removed. Its orders come each frame and are not saved.
+        SummonedPetKind petKind = SummonedPetKind::None;
+        PlayerId petOwnerPlayer = LocalPlayer;
+        PetActorOrders petOrders;
+        // The pet's choice of its last AI step (applySummonerPets): the actor it fights, the Attack command's end.
+        uint32_t petTargetActorId = 0;
+        bool petAttackEnded = false;
+        PetBodyNumbers petNumbers;
+        // Its Ward Ally shield left (not saved: the pet's record keeps it).
+        int petWardHp = 0;
         uint8_t hostilityType = 0;
         uint32_t specialItemId = 0;
         bool proceduralDeathLoot = true;
@@ -372,6 +385,13 @@ public:
         float velocityX = 0.0f;
         float velocityY = 0.0f;
         float velocityZ = 0.0f;
+        // The horizontal velocity is a push's (pushActor) until it stops or its own walk takes over: it carries a
+        // monster that stands its ground, and the physics step keeps a living walker so pushed from drops, water, lava
+        // and the void, as indoors. Not saved.
+        bool pushed = false;
+        // The game time (seconds, two a game minute) before which a critical blow does not interrupt its wind-up
+        // again (interruptActorWindUp). Not saved.
+        double windUpInterruptReadySeconds = 0.0;
         // Horizontal speed the AI's movement asked for before collision; 0 when it did not try to move.
         float intendedSpeed = 0.0f;
         float yawRadians = 0.0f;
@@ -801,6 +821,7 @@ public:
     void applyReplicaMechanisms(std::unordered_map<uint32_t, RuntimeMechanismState> mechanisms) override;
     std::optional<GameplayPlayerBody> takeActingBodyOrder() override;
     std::vector<std::vector<uint8_t>> takeReplicaWorldCalls() override;
+    void replicaPetOrder(uint8_t command, uint32_t targetActorId, float targetDistance) override;
     void setReplicaDryRun(bool dryRun) override;
     std::vector<ReplicaPositionTrigger> takeReplicaPositionTriggers() override;
     bool executeReplicaPositionTrigger(const ReplicaPositionTrigger &trigger, const GameplayPlayerBody &body) override;
@@ -1120,7 +1141,8 @@ public:
         std::string &failureText) override;
     bool tryStartTimeStop(size_t casterMemberIndex, uint32_t skillLevel, std::string &failureText) override;
     std::pair<float, float> timeStopSeconds() const override;
-    void spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians) override;
+    void spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians, float scale = 1.0f,
+        float soundSeconds = 0.0f) override;
     bool canActivateWorldHit(
         const GameplayWorldHit &hit,
         GameplayInteractionMethod interactionMethod) const override;
@@ -1167,6 +1189,7 @@ public:
     float partyY() const override;
     float partyFootZ() const override;
     void teleportParty(float x, float y, float footZ) override;
+    void teleportPartyFlying(float x, float y, float footZ) override;
     float partyEyeZ() const override;
     float partyEngagementRange() const override;
     float partyHitReach() const override;
@@ -1204,6 +1227,7 @@ public:
         return m_turnBasedActorFacts.mode;
     }
     std::optional<float> eventFloorHeight(float x, float y, std::optional<float> z) const override;
+    std::optional<float> walkerFloorHeight(float x, float y, float z) const override;
     void grantTurnBasedActorAction(size_t actorIndex) override;
     bool turnBasedActorActionGrantPending() const override;
     int turnBasedActorRecoveryTicks(size_t actorIndex) const override;
@@ -1344,16 +1368,36 @@ public:
         float y,
         float z,
         int32_t summonerMemberIndex) override;
+    std::optional<uint32_t> spawnPetBody(const GameplayPetBodyRequest &request) override;
+    void collectPetBodies(std::vector<GameplayPetBodyState> &bodies) const override;
+    bool updatePetBody(
+        uint32_t actorId,
+        const PetActorOrders &orders,
+        const PetBodyNumbers &numbers,
+        std::optional<int> hp,
+        const PetBodyEffects &effects) override;
+    void showActorSpellBuff(size_t actorIndex, uint32_t spellId) override;
+    void showActorTalentLook(size_t actorIndex, const std::string &talentId) override;
+    bool removePetBody(uint32_t actorId, bool fade = true) override;
+    bool movePetBody(uint32_t actorId, float x, float y, float z) override;
+    std::vector<ReplicaWorldLook> takeReplicaWorldLooks() override;
+    void playReplicaWorldLook(const ReplicaWorldLook &look) override;
+    bool playGuestWorldLook(const ReplicaWorldLook &look) override;
+    const SummonerPetLooks::Counts *petLookCounts() const override;
     bool debugFireActorProjectile(
         size_t actorIndex,
         GameplayActorAttackAbility ability,
         const GameplayWorldPoint &target) override;
     bool debugFireActorProjectileAtParty(size_t actorIndex, GameplayActorAttackAbility ability, int damage) override;
+    bool debugDamageActorUnattributed(size_t actorIndex, int damage) override;
     bool blinkActor(size_t actorIndex) override;
     bool suspendActorShield(size_t actorIndex, float seconds) override;
     bool restoreActorShield(size_t actorIndex) override;
     bool swapActorPlaces(size_t actorIndex, std::optional<size_t> otherActorIndex) override;
-    bool pushActor(size_t actorIndex, float directionX, float directionY, float distance) override;
+    bool pushActor(
+        size_t actorIndex, float directionX, float directionY, float distance, ActorPushStagger stagger) override;
+    std::optional<float> actorPartyMeleeReach(size_t actorIndex) const override;
+    bool interruptActorWindUp(size_t actorIndex, float cooldownSeconds) override;
     bool launchParty(float headingRadians, float horizontalSpeed, float verticalSpeed) override;
     bool liftParty(float height) override;
     bool dashParty(float directionX, float directionY, float distance) override;
@@ -1480,6 +1524,8 @@ public:
         std::optional<ShieldAttackTier> shieldTier;
         ShieldHitModifiers shieldModifiers;
         bool weakerOfPhysicalAndFire = false;
+        int infusionDamage = 0;
+        CombatDamageType infusionType = CombatDamageType::Physical;
         float explosionRadius = 0.0f;
         int blastMinimumDamage = 0;
         int blastMaximumDamage = 0;
@@ -1584,6 +1630,21 @@ private:
     // The place round a spawn of its ordinal-th monster (calculateEncounterSpawnPosition), or when its body would stand
     // in a solid there, the first free of its later ring places (ordinal + count, + 2 count, ...); the first place
     // when none of them is free.
+    // An allied actor of the row beside the point (a summon, a pet's body); its index.
+    std::optional<size_t> spawnFriendlyActor(int16_t monsterId, float x, float y, float z, uint32_t ordinal,
+        uint32_t count, float durationSeconds, int32_t summonerMemberIndex);
+    // A living, visible pet body's index.
+    std::optional<size_t> petBodyIndex(uint32_t actorId) const;
+    // A pet body appearing in its summoning circle or fading away where it stands (SummonerPetLooks), with its sound
+    // (none: soundId 0); the guests' games are shown it too, but for a death (each game sees that on the body).
+    void playPetLook(size_t actorIndex, bool appearing, uint32_t soundId, bool death = false);
+    // A look the guests' games show too (takeReplicaWorldLooks), kept while other players play here.
+    void shareReplicaWorldLook(const ReplicaWorldLook &look);
+    // spawnSpellAreaVisual's look in this world, shared with the guests but shownBy (who showed it already).
+    void showSpellAreaVisual(const ReplicaWorldLook &look);
+    // Each frame: a pet's death (its fade and sound) and its ward shown while it holds (SummonerPetLooks::Tracker).
+    void showPetLooks(float deltaSeconds);
+    static void applyPetBodyNumbers(MapActorState &actor, const PetBodyNumbers &numbers);
     bx::Vec3 freeEncounterSpawnPosition(float x, float y, float z, uint16_t spawnRadius,
         const MonsterTable::MonsterStatsEntry &stats, const MonsterEntry *pMonsterEntry, uint32_t ordinal,
         uint32_t count) const;
@@ -1918,6 +1979,8 @@ private:
     bool m_timerDefinitionsInitialized = false;
     bool m_resetLegacyTimersOnInitialize = false;
     std::vector<MapActorState> m_mapActors;
+    // What the monsters did lately, for the Summoners' pets (applySummonerPets).
+    PetThreatMemory m_petThreatMemory;
     bool m_monsterKilledHooksEnabled = false;
     std::vector<MonsterKilledEvent> m_pendingMonsterKilledEvents;
     // Deaths of exploding monsters, detonated on the next actor update (MonsterDeathExplosion.h).
@@ -2107,6 +2170,13 @@ private:
     // Which Arcane holds each monster was in last frame (showArcaneHolds: the ArcaneSpell::HoldCage and HoldRoot bits);
     // presentation only, not saved.
     std::vector<uint8_t> m_arcaneHeldActors;
+    // The pets' bodies last frame (showPetLooks); presentation only, not saved.
+    SummonerPetLooks::Tracker m_petLooks;
+    // The Summoners' looks not yet sent to the guests' games (takeReplicaWorldLooks).
+    std::vector<ReplicaWorldLook> m_replicaWorldLooks;
+    // The guests' own looks to show here (playGuestWorldLook), at the next world update: outside the guest's command,
+    // whose sounds this game holds back (its loop must sound here).
+    std::vector<ReplicaWorldLook> m_guestWorldLooks;
     float m_partyCollisionRadius = 37.0f;
     float m_partyCollisionHeight = 192.0f;
 

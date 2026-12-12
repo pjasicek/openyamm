@@ -1,5 +1,6 @@
 #include "game/ui/GameplayPartyOverlayRenderer.h"
 #include "game/ui/GameplayBattleOrders.h"
+#include "game/ui/GameplayClassInfoView.h"
 #include "engine/Localization.h"
 #include "engine/Utf8Text.h"
 #include "game/ui/CalendarText.h"
@@ -28,6 +29,7 @@
 #include "game/items/ItemRuntime.h"
 #include "game/items/PriceCalculator.h"
 #include "game/party/LloydsBeaconRuntime.h"
+#include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/MergedBaseTables.h"
 #include "game/tables/MonsterTable.h"
@@ -3676,8 +3678,9 @@ void GameplayPartyOverlayRenderer::renderQuickReferenceOverlay(GameplayScreenRun
             const float naturalWidth = context.measureHudTextWidth(label.fontName, text);
             // A text fitted exactly loses its last letter to rounding when it is clamped: keep a margin, and stay
             // clear of a bitmap font's snap up to a whole scale.
-            // A long class name ("Elder Priest of the Light") shrinks further rather than lose its end.
-            const float minimumScale = rowIndex == 2 ? 0.4f : 14.0f / 19.0f;
+            // A long class name ("Elder Priest of the Light") or a named class bar ("Runic Power 35") shrinks further
+            // rather than lose its end.
+            const float minimumScale = rowIndex == 2 || rowIndex == 4 ? 0.4f : 14.0f / 19.0f;
             label.textScale = std::clamp((column->width / column->scale - 10) / std::max(1.0f, naturalWidth),
                 minimumScale, 1.0f);
             const float fontScale = row->scale * label.textScale;
@@ -3720,11 +3723,22 @@ void GameplayPartyOverlayRenderer::renderQuickReferenceOverlay(GameplayScreenRun
             3,
             std::to_string(summary.health.current),
             quickReferenceResourceColor(summary.health.current, summary.health.maximum));
-        renderMemberRow(
-            memberIndex,
-            4,
-            std::to_string(summary.spellPoints.current),
-            quickReferenceResourceColor(summary.spellPoints.current, summary.spellPoints.maximum));
+        // A class whose bar replaces spell points (ClassResources.h): the bar on the SP row, named, in its colour.
+        if (const ClassResourceDefinition *pClassBar = classResourceOf(character))
+        {
+            const uint32_t rgb = pClassBar->colors[0];
+            renderMemberRow(memberIndex, 4, Engine::tr("{bar} {points}", {{"bar", Engine::localize(pClassBar->name)},
+                {"points", int(character.classResource)}}),
+                0xff000000u | (rgb & 0xffu) << 16 | (rgb & 0xff00u) | (rgb >> 16 & 0xffu));
+        }
+        else
+        {
+            renderMemberRow(
+                memberIndex,
+                4,
+                std::to_string(summary.spellPoints.current),
+                quickReferenceResourceColor(summary.spellPoints.current, summary.spellPoints.maximum));
+        }
         renderMemberRow(
             memberIndex,
             5,
@@ -6324,8 +6338,9 @@ void GameplayPartyOverlayRenderer::renderSpellbookOverlay(GameplayScreenRuntime 
         }
     }
 
-    // The standard book's tabs: the schools at their fixed places, the racial and later pages stacked below them
-    // (spellbookStandardTabs); the button layouts give the art.
+    // The standard book's tabs: the nine schools at their fixed places on the right with the racial pages stacked below
+    // them, the later schools (Arcane, Summoning) on the left strip (spellbookStandardTabs); the button layouts give
+    // the art.
     const std::vector<SpellbookSkinTab> standardTabs = skinTabs.empty()
         ? spellbookStandardTabs([&context](SpellbookSchool school)
             {
@@ -6459,15 +6474,15 @@ void GameplayPartyOverlayRenderer::renderSpellbookOverlay(GameplayScreenRuntime 
 
     for (uint32_t spellOffset = 0; pSkinPage == nullptr && spellOffset < pSchoolDefinition->spellCount; ++spellOffset)
     {
-        const uint32_t spellOrdinal = spellOffset + 1;
-        const uint32_t spellId = pSchoolDefinition->firstSpellId + spellOffset;
+        const uint32_t spellId = spellbookPlaceSpellId(pSchoolDefinition->firstSpellId + spellOffset,
+            [&context](uint32_t spell) { return context.activeMemberKnowsSpell(spell); });
 
         if (!context.activeMemberKnowsSpell(spellId))
         {
             continue;
         }
 
-        const std::string layoutId = spellbookSpellLayoutId(spellbook.school, spellOrdinal);
+        const std::string layoutId = spellbookSpellLayoutIdForSpell(spellId);
         const GameplayScreenRuntime::HudLayoutElement *pLayout = context.findHudLayoutElement(layoutId);
 
         if (pLayout == nullptr)
@@ -7618,6 +7633,12 @@ void GameplayPartyOverlayRenderer::renderCharacterInspectOverlay(GameplayScreenR
         return;
     }
 
+    if (overlay.classInfo)
+    {
+        GameplayClassInfoView::render(context, width, height);
+        return;
+    }
+
     const GameplayScreenRuntime::HudLayoutElement *pRootLayout = context.findHudLayoutElement("CharacterInspectRoot");
     const GameplayScreenRuntime::HudLayoutElement *pTitleLayout = context.findHudLayoutElement("CharacterInspectTitle");
     const GameplayScreenRuntime::HudLayoutElement *pBodyLayout = context.findHudLayoutElement("CharacterInspectBody");
@@ -8445,8 +8466,10 @@ void GameplayPartyOverlayRenderer::renderSpellInspectOverlay(GameplayScreenRunti
 
     renderSingleLine("SpellInspectTitle", overlay.title);
     renderSingleLine("SpellInspectSchool", overlay.school);
-    renderSingleLine("SpellInspectSpCostLabel", overlay.hasManaCost ? Engine::tr("SP Cost") : "");
-    renderSingleLine("SpellInspectSpCostValue", overlay.hasManaCost ? std::to_string(overlay.manaCost) : "");
+    renderSingleLine("SpellInspectSpCostLabel", !overlay.hasManaCost ? ""
+        : !overlay.costLabel.empty() ? overlay.costLabel : Engine::tr("SP Cost"));
+    renderSingleLine("SpellInspectSpCostValue", !overlay.hasManaCost ? ""
+        : !overlay.costText.empty() ? overlay.costText : std::to_string(overlay.manaCost));
 
     if (pBodyFont != nullptr)
     {
@@ -9310,7 +9333,9 @@ void GameplayPartyOverlayRenderer::renderCharacterDetailOverlay(GameplayScreenRu
     const std::vector<std::string> statLines = !overlay.statLines.empty() ? overlay.statLines
         : std::vector<std::string>{
             Engine::tr("Hit Points : {value}", {{"value", overlay.hitPointsText}}),
-            Engine::tr("Spell Points : {value}", {{"value", overlay.spellPointsText}}),
+            overlay.spellPointsLabel.empty()
+                ? Engine::tr("Spell Points : {value}", {{"value", overlay.spellPointsText}})
+                : Engine::tr("{bar} : {value}", {{"bar", overlay.spellPointsLabel}, {"value", overlay.spellPointsText}}),
             Engine::tr("Condition: {condition}", {{"condition", overlay.conditionText}}),
             Engine::tr("Quick Spell: {spell}", {{"spell", overlay.quickSpellText}})};
     for (const std::string &line : statLines)
@@ -9827,6 +9852,16 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             std::to_string(summary.health.current) + " / " + std::to_string(summary.health.maximum));
         spellPointsValue = statRules.statValueText(
             std::to_string(summary.spellPoints.current) + " / " + std::to_string(summary.spellPoints.maximum));
+
+        // A class whose bar replaces spell points (ClassResources.h): the bar on the SP line, named and coloured.
+        if (const ClassResourceDefinition *pClassBar = classResourceOf(*pCharacter))
+        {
+            spellPointsValue = std::to_string(int(pCharacter->classResource)) + " / "
+                + std::to_string(int(pClassBar->maximum));
+            const uint32_t rgb = pClassBar->colors[0];
+            statLabelColors["characterstatspellpointslabel"] =
+                0xff000000u | (rgb & 0xffu) << 16 | (rgb & 0xff00u) | (rgb >> 16 & 0xffu);
+        }
         armorClassValue = statRules.statValueText(formatSheetValue(summary.armorClass));
         conditionValue = Engine::localizeKnown(summary.conditionText);
         quickSpellValue = Engine::localizeKnown(summary.quickSpellText);
@@ -11261,6 +11296,13 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             {
                 label = Engine::localizeKnown(quickSpellRow->label);
             }
+            else if (normalizedLayoutId == "characterstatspellpointslabel" && pCharacter != nullptr)
+            {
+                if (const ClassResourceDefinition *pClassBar = classResourceOf(*pCharacter))
+                {
+                    label = Engine::localize(pClassBar->name);
+                }
+            }
 
             label = replaceAllText(label, "{gold}", std::to_string(party.gold()));
             label = replaceAllText(label, "{food}", std::to_string(party.food()));
@@ -11295,10 +11337,17 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 label,
                 "{character_class_race}",
                 pCharacter != nullptr ? party.rules().classes.displayName(party, *pCharacter) : "");
+            const ClassResourceDefinition *pQuickClassBar =
+                pCharacter != nullptr ? classResourceOf(*pCharacter) : nullptr;
             label = replaceAllText(
                 label,
                 "{quick_stats}",
-                pCharacter != nullptr
+                pQuickClassBar != nullptr
+                    ? Engine::tr("HP {health}/{maximumHealth}\n{bar} {amount}/{maximum}",
+                        {{"health", pCharacter->health}, {"maximumHealth", pCharacter->maxHealth},
+                            {"bar", Engine::localize(pQuickClassBar->name)},
+                            {"amount", int(pCharacter->classResource)}, {"maximum", int(pQuickClassBar->maximum)}})
+                : pCharacter != nullptr
                     ? Engine::tr("HP {health}/{maximumHealth}\nSP {spellPoints}/{maximumSpellPoints}",
                         {{"health", pCharacter->health}, {"maximumHealth", pCharacter->maxHealth},
                             {"spellPoints", pCharacter->spellPoints},
@@ -12085,8 +12134,12 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 AdventurersInnColumn2Y + uiViewport.y / baseScale,
                 130.0f,
                 16.0f);
+            const ClassResourceDefinition *pInnClassBar = classResourceOf(*pCharacter);
             renderInnLabel(
-                Engine::tr("SP: {value}", {{"value", pCharacter->spellPoints}}),
+                pInnClassBar != nullptr
+                    ? Engine::tr("{bar}: {value}", {{"bar", Engine::localize(pInnClassBar->name)},
+                        {"value", int(pCharacter->classResource)}})
+                    : Engine::tr("SP: {value}", {{"value", pCharacter->spellPoints}}),
                 AdventurersInnColumn2X + uiViewport.x / baseScale,
                 AdventurersInnColumn2Y + AdventurersInnColumnLineStep + uiViewport.y / baseScale,
                 130.0f,
@@ -12984,11 +13037,14 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     renderMultilineTextForLayout("ActorInspectEffectsBody", effectRows, 0.0f);
 
     const MonsterRules &monsterRules = gameRulesFor(context.partyReadOnly()).monsters;
+    // A pet shows its row's resistances with its summoner's mastery bonus.
     const auto resistanceText =
-        [&reveal, &unknownValueText, &monsterRules, &actorState](int value)
+        [&reveal, &unknownValueText, &monsterRules, &actorState, &runtimeActorState](int value)
         {
-            return reveal.resistances ? monsterRules.monsterResistanceText(value, actorState.rulesetFacts)
-                                      : unknownValueText;
+            return reveal.resistances
+                ? monsterRules.monsterResistanceText(
+                      petBodyResistance(value, runtimeActorState.petResistanceBonus), actorState.rulesetFacts)
+                : unknownValueText;
         };
 
     for (const char *pLabelId : {

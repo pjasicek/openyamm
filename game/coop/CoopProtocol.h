@@ -9,7 +9,8 @@ namespace OpenYAMM::Game::Coop
 // travels over the network"). Every message starts with its Message byte; the fields follow one by one
 // (Engine::ByteWriter). Larger pieces of state travel as blocks in the save's own encoding (SaveSections.h), which is
 // why both games must be the same build: the admission compares ProtocolVersion and the save version.
-constexpr uint32_t ProtocolVersion = 28;
+// 30: the pets' Aggressive stance (PetMode 3, PetCommand 5; MULTIPLAYER_OPEN_ITEMS.md CO-240).
+constexpr uint32_t ProtocolVersion = 30;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a
@@ -117,6 +118,12 @@ enum class Message : uint8_t
     // none: such a page is made by what the host did (a topic's node, a trainer's skills and lessons) and from no
     // context the guest's game could present by itself (Outcome). Its texts are in the host's language.
     DialoguePage = 63,
+    // The Summoners' looks the host's world showed since the last (IGameplayWorldRuntime::takeReplicaWorldLooks): a
+    // summoning circle, a Summoning spell on a pet, its burst at a point. An older guest skips the message.
+    WorldLooks = 64,
+    // What a guest's pets gave their summoners' bond meters in the host's world since the last (MAW solo's Command
+    // path, MawSoloTalents::gainBondFromPetHit): the meter is the guest's game's. An older guest skips the message.
+    BondGains = 65,
 };
 
 // What a guest's player does that the host has to do (Message::Command). Each carries a number of its own, which the

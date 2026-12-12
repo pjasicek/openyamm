@@ -1,5 +1,6 @@
 #include "game/ui/GameplayUiController.h"
 #include "engine/Localization.h"
+#include "game/ui/TouchHudLayout.h"
 
 #include <algorithm>
 #include <iostream>
@@ -12,9 +13,8 @@ namespace
 {
 const std::vector<std::string> GameplayLayoutFiles = {
     "Data/ui/gameplay/gameplay.yml",
-#if defined(__ANDROID__) || defined(OPENYAMM_IOS)
+    // Loaded only where the HUD takes its touch form (touchHudLayout).
     "Data/ui/gameplay/touch_controls.yml",
-#endif
     "Data/ui/gameplay/chest.yml",
     "Data/ui/gameplay/dialogue.yml",
     "Data/ui/gameplay/character.yml",
@@ -117,6 +117,11 @@ bool GameplayUiController::loadGameplayLayouts(
 
     for (const std::string &layoutFile : GameplayLayoutFiles)
     {
+        if (layoutFile == "Data/ui/gameplay/touch_controls.yml" && !touchHudLayout())
+        {
+            continue;
+        }
+
         const std::optional<std::string> fileContents = assetFileSystem.readTextFile(layoutFile);
 
         if (!fileContents)

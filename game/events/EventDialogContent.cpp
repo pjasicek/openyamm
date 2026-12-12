@@ -1750,6 +1750,25 @@ EventDialogContent buildEventDialogContent(
                     learnAction.label = evaluation->displayText;
                     dialog.actions.push_back(std::move(learnAction));
                 }
+
+                // A Summoner trains Summoning at the Fire teachers: its own row, the skill in the argument.
+                for (const std::string &extraSkill : masteryTeacherTopicExtraSkills(
+                         pCurrentOffer->topicId, *pParty, *pClassSkillTable, pTeacherTopicTable))
+                {
+                    const std::optional<MasteryTeacherEvaluation> extra = evaluateMasteryTeacherTopic(
+                        pCurrentOffer->topicId, *pParty, *pClassSkillTable, *pNpcDialogTable, pTeacherTopicTable,
+                        extraSkill);
+
+                    if (extra && !extra->displayText.empty())
+                    {
+                        EventDialogAction learnAction = {};
+                        learnAction.kind = EventDialogActionKind::MasteryTeacherLearn;
+                        learnAction.id = pCurrentOffer->topicId;
+                        learnAction.argument = extraSkill;
+                        learnAction.label = extra->displayText;
+                        dialog.actions.push_back(std::move(learnAction));
+                    }
+                }
             }
             else if (hasPendingGuildMembershipOffer)
             {

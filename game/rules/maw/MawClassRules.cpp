@@ -9,6 +9,8 @@
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
+#include "game/rules/ClassResources.h"
 #include "game/rules/CombatRules.h"
 #include "game/rules/maw/MawClassSpells.h"
 #include "game/rules/maw/MawCombatFormulas.h"
@@ -322,11 +324,12 @@ void MawClassRules::applyClassBonuses(Character &member) const
     {
         member.magicalBonuses.maxSpellPoints = 0;
     }
-    else if (knightOrTroll)
+    else if (knightOrTroll || classResourceOf(member) != nullptr)
     {
         // The Knight and Troll classes and their promotions have no mana at all: no item, potion or fountain gives
         // them spell points (the user, 2026-11-13). No race and no other class is affected. Their base is 0
-        // (baseMaxSpellPoints), so the bonuses cancel to a maximum of 0.
+        // (baseMaxSpellPoints), so the bonuses cancel to a maximum of 0. So for a class whose bar replaces spell points
+        // (ClassResources.h: the Barbarian, the Jarl; not the Marksman, who keeps MAW's spell points for Mana Shield).
         member.magicalBonuses.maxSpellPoints = -(member.maxSpellPoints + member.permanentBonuses.maxSpellPoints);
         member.spellPoints = std::min(member.spellPoints, 0);
     }
@@ -712,6 +715,15 @@ void MawClassRules::updatePromotions(Party &party) const
         }
     }
 
+    // A layer's class line is promoted by the quests of the kind it follows (the Summoner's 21 by the Sorcerer's 14).
+    for (const auto &[layerKind, lineKind] : pClasses->promotionLines())
+    {
+        if (const auto found = worlds.find(lineKind); found != worlds.end())
+        {
+            worlds[layerKind] = found->second;
+        }
+    }
+
     const bool worldsChanged = worlds != m_rules.promotionWorldsByKind();
     m_rules.setPromotionWorlds(worlds);
 
@@ -725,7 +737,8 @@ void MawClassRules::updatePromotions(Party &party) const
             continue;
         }
 
-        const auto promotion = m_rules.promotionData().kinds.find(pClass->classKind);
+        const auto promotion = m_rules.promotionData().kinds.find(
+            pClasses->promotionLineKind(pClass->classKind).value_or(pClass->classKind));
         uint32_t step = pClass->promotionStep;
 
         if (worlds.contains(pClass->classKind) && step < 2)
@@ -1116,7 +1129,7 @@ bool mawFocusSpell(uint32_t spellId)
     constexpr uint32_t MassDistortion = 44;
     constexpr uint32_t Resurrection = 55;
     const bool schoolSpell = (spellId >= 1 && spellId <= 99)
-        || spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop);
+        || spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop) || isSummoningSpell(spellId);
     return schoolSpell && spellId != MassDistortion && spellId != Resurrection;
 }
 
@@ -1332,6 +1345,12 @@ bool MawClassRules::hasUnstuck() const
     return true;
 }
 
+bool MawClassRules::talentsActive() const
+{
+    // MAW's solo talents run in every MAW solo run (soloTalentsActive).
+    return m_rules.options().soloRun;
+}
+
 std::optional<FollowerHireRefusal> MawClassRules::followerHireRefusal(uint32_t houseId) const
 {
     constexpr std::array<uint32_t, 2> HiringHouses = {1466, 1486};
@@ -1351,17 +1370,36 @@ std::optional<FollowerHireRefusal> MawClassRules::paidHirelingRefusal() const
     return followerHireRefusal(0);
 }
 
-std::vector<uint32_t> MawClassRules::mercenaryClassKinds(uint32_t continentId, std::vector<uint32_t>) const
+std::vector<uint32_t> MawClassRules::mercenaryClassKinds(uint32_t continentId, std::vector<uint32_t> offeredKinds) const
 {
     // Class kinds of class_extra.txt: 16 Peasant, 17 Seraphim, 18 Death Knight, 19 Shaman, 20 Elementalist.
+    std::vector<uint32_t> kinds;
+
     switch (continentId)
     {
         case 1:
-            return {2, 3, 4, 6, 7, 12, 13, 15, 16};
+            kinds = {2, 3, 4, 6, 7, 12, 13, 15, 16};
+            break;
         case 2:
-            return {1, 2, 5, 6, 8, 9, 10, 11, 14, 16};
+            kinds = {1, 2, 5, 6, 8, 9, 10, 11, 14, 16};
+            break;
         default:
-            return {1, 2, 5, 6, 9, 14, 16, 17, 18, 19, 20};
+            kinds = {1, 2, 5, 6, 9, 14, 16, 17, 18, 19, 20};
+            break;
     }
+
+    // The layers' class lines (the Summoner, the Barbarian, the Jarl, the Marksman) where the continent offers them,
+    // as Standard's mercenaries (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md, "MAW mercenaries").
+    const std::map<uint32_t, uint32_t> &layerLines = registeredClassPromotionLines();
+
+    for (uint32_t kind : offeredKinds)
+    {
+        if (layerLines.contains(kind) && std::find(kinds.begin(), kinds.end(), kind) == kinds.end())
+        {
+            kinds.push_back(kind);
+        }
+    }
+
+    return kinds;
 }
 }

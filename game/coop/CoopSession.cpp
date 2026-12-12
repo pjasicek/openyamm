@@ -17,6 +17,8 @@
 #include "game/gameplay/HouseServiceRuntime.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/PlaythroughStatistics.h"
+#include "game/rules/ClassResources.h"
+#include "game/rules/SoloTalents.h"
 #include "game/render/HeldWeapons.h"
 
 #include <chrono>
@@ -230,6 +232,8 @@ void writeVitals(Engine::ByteWriter &writer, const CharacterVitals &vitals)
         writer.i32(member.health);
         writer.i32(member.spellPoints);
         writer.f32(member.recoverySecondsRemaining);
+        writer.f32(member.classResource);
+        writer.f32(member.whirlwindSeconds);
     }
 
     for (float seconds : vitals.partyBuffSeconds)
@@ -252,6 +256,26 @@ void writeVitals(Engine::ByteWriter &writer, const CharacterVitals &vitals)
     }
 
     writer.f32(vitals.itemEffectElapsedGameSeconds);
+    // Added after the rest, which an older guest's game reads alone.
+    writer.u16(uint16_t(vitals.pets.size()));
+
+    for (const CharacterVitals::Pet &pet : vitals.pets)
+    {
+        writer.i32(pet.currentHp);
+        writer.i32(pet.wardHp);
+        writer.f32(pet.remainingSeconds);
+        writer.f32(pet.wardSeconds);
+        writer.f32(pet.empowerSeconds);
+        writer.f32(pet.bulwarkSeconds);
+        writer.u32(pet.targetActorId);
+    }
+
+    writer.u8(uint8_t(vitals.spiritLinkSeconds.size()));
+
+    for (float seconds : vitals.spiritLinkSeconds)
+    {
+        writer.f32(seconds);
+    }
 }
 
 CharacterVitals readVitals(Engine::ByteReader &reader)
@@ -265,6 +289,8 @@ CharacterVitals readVitals(Engine::ByteReader &reader)
         one.health = reader.i32();
         one.spellPoints = reader.i32();
         one.recoverySecondsRemaining = reader.f32();
+        one.classResource = reader.f32();
+        one.whirlwindSeconds = reader.f32();
         vitals.members.push_back(one);
     }
 
@@ -288,6 +314,33 @@ CharacterVitals readVitals(Engine::ByteReader &reader)
     }
 
     vitals.itemEffectElapsedGameSeconds = reader.f32();
+
+    // An older host's game sends no pets.
+    if (reader.ok() && reader.remaining() > 0)
+    {
+        const size_t petCount = reader.u16();
+
+        for (size_t pet = 0; pet < petCount && reader.ok(); ++pet)
+        {
+            CharacterVitals::Pet one;
+            one.currentHp = reader.i32();
+            one.wardHp = reader.i32();
+            one.remainingSeconds = reader.f32();
+            one.wardSeconds = reader.f32();
+            one.empowerSeconds = reader.f32();
+            one.bulwarkSeconds = reader.f32();
+            one.targetActorId = reader.u32();
+            vitals.pets.push_back(one);
+        }
+
+        const size_t memberCount = reader.u8();
+
+        for (size_t member = 0; member < memberCount && reader.ok(); ++member)
+        {
+            vitals.spiritLinkSeconds.push_back(reader.f32());
+        }
+    }
+
     return vitals;
 }
 
@@ -338,8 +391,11 @@ void fillOtherPlayerFromParty(CoopSession::OtherPlayer &player, const Party &par
     player.level = pMember->level;
     player.health = pMember->health;
     player.maxHealth = pMember->maxHealth;
-    player.spellPoints = pMember->spellPoints;
-    player.maxSpellPoints = pMember->maxSpellPoints;
+    // A class bar (ClassResources.h) travels in the place of the spell points it replaces; the other games know the
+    // class, so they draw it as the bar.
+    const ClassResourceDefinition *pBar = classResourceOf(*pMember);
+    player.spellPoints = pBar != nullptr ? int32_t(std::lround(pMember->classResource)) : pMember->spellPoints;
+    player.maxSpellPoints = pBar != nullptr ? int32_t(std::lround(pBar->maximum)) : pMember->maxSpellPoints;
     const std::optional<CharacterCondition> condition = GameMechanics::displayedCondition(*pMember);
     player.condition = condition ? uint8_t(uint8_t(*condition) + 1) : uint8_t(0);
     player.down = !party.hasActableMember();
@@ -1772,6 +1828,7 @@ void CoopSession::updateHost(float deltaSeconds)
             }
 
             hostSendPartyStates();
+            hostSendBondGains();
             hostSendTravelProposal();
             hostSendRulesState();
             hostSendLentAuras();
@@ -1789,6 +1846,7 @@ void CoopSession::updateHost(float deltaSeconds)
             hostSendActorPoses();
             hostSendProjectiles();
             hostSendSounds();
+            hostSendWorldLooks();
 
             for (HostPeer &peer : m_hostPeers)
             {
@@ -2735,8 +2793,19 @@ void CoopSession::hostHandleCharacterPut(HostPeer &peer, Engine::ByteReader &rea
     if (readable && commandEpoch == peer.commandEpoch && base != peer.sentParties.end())
     {
         peer.acceptedPutSerial = serial;
-        pGuest->party.applyMirror(
-            mergeGuestCharacter(base->second, characterForWire(pGuest->party.characterSnapshot()), put));
+        const Party::Snapshot merged =
+            mergeGuestCharacter(base->second, characterForWire(pGuest->party.characterSnapshot()), put);
+        pGuest->party.applyMirror(merged);
+
+        // A class bar the guest's game filled holds again before it drains (mergeMember), where applyMirror keeps the
+        // hold this game had: else the bar of a guest that came to a fight idle drained under its blows.
+        for (size_t memberIndex = 0; memberIndex < merged.members.size(); ++memberIndex)
+        {
+            if (Character *pMember = pGuest->party.member(memberIndex))
+            {
+                pMember->classResourceIdleSeconds = merged.members[memberIndex].classResourceIdleSeconds;
+            }
+        }
         pGuest->ui.heldInventoryItem() = {};
 
         if (heldItem)
@@ -3707,6 +3776,107 @@ void CoopSession::hostSendSounds()
     }
 }
 
+// A guest's pets fight in this world and fill their summoner's bond meter here (MawSoloTalents::gainBondFromPetHit, on
+// the member as this game keeps it, whose limit per second counts on here): the meter is the guest's game's, which
+// drains and spends it, so what they gave goes there.
+void CoopSession::hostSendBondGains()
+{
+    for (HostPeer &peer : m_hostPeers)
+    {
+        GameSession::GuestPlayer *pGuest = peer.player != LocalPlayer ? m_session.guestPlayer(peer.player) : nullptr;
+
+        if (pGuest == nullptr)
+        {
+            continue;
+        }
+
+        peer.bondSecondSeconds += StateIntervalSeconds;
+        const bool newSecond = peer.bondSecondSeconds >= 1.0f;
+        peer.bondSecondSeconds = newSecond ? 0.0f : peer.bondSecondSeconds;
+        Engine::ByteWriter gains;
+        uint8_t count = 0;
+
+        for (size_t memberIndex = 0; memberIndex < pGuest->party.members().size() && count < 255; ++memberIndex)
+        {
+            SoloTalentState &state = pGuest->party.member(memberIndex)->talentState;
+            state.bondSecondGained = newSecond ? 0.0f : state.bondSecondGained;
+
+            if (state.bond > 0.0f)
+            {
+                gains.u8(uint8_t(memberIndex));
+                gains.f32(state.bond);
+                state.bond = 0.0f;
+                ++count;
+            }
+        }
+
+        if (count > 0 && peer.readyMapRevision == m_mapRevision)
+        {
+            Engine::ByteWriter message = beginMessage(Coop::Message::BondGains);
+            message.u8(count);
+            message.raw(gains.bytes());
+            send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
+        }
+    }
+}
+
+void CoopSession::hostSendWorldLooks()
+{
+    IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+    const std::vector<ReplicaWorldLook> looks =
+        pWorldRuntime != nullptr ? pWorldRuntime->takeReplicaWorldLooks() : std::vector<ReplicaWorldLook>();
+
+    if (looks.empty())
+    {
+        return;
+    }
+
+    // Each guest is sent the looks but those its own game showed already (a guest's Whirlwind swirl: shownBy).
+    for (const HostPeer &peer : m_hostPeers)
+    {
+        if (peer.player == LocalPlayer || peer.readyMapRevision != m_mapRevision)
+        {
+            continue;
+        }
+
+        std::vector<const ReplicaWorldLook *> sent;
+
+        for (const ReplicaWorldLook &look : looks)
+        {
+            if (look.shownBy != peer.player && sent.size() < 255)
+            {
+                sent.push_back(&look);
+            }
+        }
+
+        if (sent.empty())
+        {
+            continue;
+        }
+
+        Engine::ByteWriter message = beginMessage(Coop::Message::WorldLooks);
+        message.u16(m_mapRevision);
+        message.u8(uint8_t(sent.size()));
+
+        for (const ReplicaWorldLook *pLook : sent)
+        {
+            message.u8(uint8_t(pLook->kind));
+            message.u32(pLook->spellId);
+            message.u32(pLook->actorIndex);
+            message.u8(pLook->appearing ? 1 : 0);
+            message.u32(pLook->seed);
+            message.f32(pLook->x);
+            message.f32(pLook->y);
+            message.f32(pLook->z);
+            message.f32(pLook->yawRadians);
+            message.f32(pLook->height);
+            message.f32(pLook->soundSeconds);
+        }
+
+        send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
+    }
+}
+
 void CoopSession::hostSendMapSections()
 {
     const IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
@@ -3809,6 +3979,7 @@ void CoopSession::updateGuest(float deltaSeconds)
             || guestBeganRecovery();
         guestSendCharacterPut(atOnce);
         guestSendWorldRequests(worldCalls);
+        guestSendCommandTalents();
         guestSendLootChanges(std::move(chest), std::move(corpse));
         guestSendHouseScreenChanges();
         guestSendQuestPouchAdditions();
@@ -4204,6 +4375,12 @@ void CoopSession::guestHandleMessage(uint8_t, const std::vector<uint8_t> &payloa
             guestHandleDialoguePage(reader);
             break;
 
+        case Coop::Message::WorldLooks:
+            guestHandleWorldLooks(reader);
+            break;
+        case Coop::Message::BondGains:
+            guestHandleBondGains(reader);
+            break;
         case Coop::Message::MoveOrder:
             guestHandleMoveOrder(reader);
             break;
@@ -4303,7 +4480,7 @@ void CoopSession::guestHandleWorldState(Engine::ByteReader &reader)
         return;
     }
 
-    guestPlaceParty(body);
+    guestPlaceParty(body, false);
     m_guestBodyOrderSerial = bodyOrderSerial;
 
     // The character here is a mirror of the one the host keeps, and what its player does that the host has to do
@@ -4314,6 +4491,7 @@ void CoopSession::guestHandleWorldState(Engine::ByteReader &reader)
     }
 
     m_session.playerCommands().setRemote(this);
+    m_guestSentCommandTalents.clear();
 
     if (m_session.partyState())
     {
@@ -4752,6 +4930,106 @@ void CoopSession::guestHandleSounds(Engine::ByteReader &reader)
     }
 
     pEventState->pendingSounds.insert(pEventState->pendingSounds.end(), sounds.begin(), sounds.end());
+}
+
+void CoopSession::guestHandleBondGains(Engine::ByteReader &reader)
+{
+    const size_t count = reader.u8();
+    Party *pParty = m_session.partyOfPlayer(LocalPlayer);
+
+    for (size_t index = 0; index < count && reader.ok(); ++index)
+    {
+        const size_t memberIndex = reader.u8();
+        const float amount = reader.f32();
+        Character *pMember = pParty != nullptr ? pParty->member(memberIndex) : nullptr;
+
+        if (reader.ok() && pMember != nullptr && std::isfinite(amount) && amount > 0.0f
+            && hasBondMeter(soloTalentTable(), *pMember))
+        {
+            pMember->talentState.bond = std::min(soloTalentTable().bond().maximum, pMember->talentState.bond + amount);
+        }
+    }
+}
+
+// Feeding Frenzy and Mark Prey run in this game (MawSoloTalents), on pets the host runs: each start, renewal and end
+// goes to the host (ReplicaWorldCalls::commandTalents), which keeps them on the member for its pets.
+void CoopSession::guestSendCommandTalents()
+{
+    const Party *pParty = m_session.partyOfPlayer(LocalPlayer);
+
+    if (pParty == nullptr)
+    {
+        return;
+    }
+
+    m_guestSentCommandTalents.resize(pParty->members().size());
+
+    for (size_t memberIndex = 0; memberIndex < pParty->members().size(); ++memberIndex)
+    {
+        const SoloTalentState &state = pParty->members()[memberIndex].talentState;
+        SentCommandTalents &sent = m_guestSentCommandTalents[memberIndex];
+        const uint32_t mark = state.markSeconds > 0.0f ? state.markActorId : 0;
+        // A talent that began or ended, or began anew (its seconds grew).
+        const bool frenzyChanged =
+            (state.frenzySeconds > 0.0f) != (sent.frenzySeconds > 0.0f) || state.frenzySeconds > sent.frenzySeconds;
+        const bool markChanged = mark != sent.markActorId || (mark != 0 && state.markSeconds > sent.markSeconds);
+        sent.frenzySeconds = state.frenzySeconds;
+        sent.markSeconds = mark != 0 ? state.markSeconds : 0.0f;
+
+        if (!frenzyChanged && !markChanged)
+        {
+            continue;
+        }
+
+        sent.markActorId = mark;
+        Engine::ByteWriter payload;
+        payload.block(
+            ReplicaWorldCalls::commandTalents(uint32_t(memberIndex), state.frenzySeconds, mark, sent.markSeconds));
+        guestSendCommand(Coop::Command::WorldCall, payload, false);
+    }
+}
+
+void CoopSession::guestHandleWorldLooks(Engine::ByteReader &reader)
+{
+    const uint16_t mapRevision = reader.u16();
+    const size_t count = reader.u8();
+    std::vector<ReplicaWorldLook> looks;
+
+    for (size_t index = 0; index < count && reader.ok(); ++index)
+    {
+        ReplicaWorldLook look;
+        const uint8_t kind = reader.u8();
+        look.spellId = reader.u32();
+        look.actorIndex = reader.u32();
+        look.appearing = reader.u8() != 0;
+        look.seed = reader.u32();
+        look.x = reader.f32();
+        look.y = reader.f32();
+        look.z = reader.f32();
+        look.yawRadians = reader.f32();
+        look.height = reader.f32();
+        look.soundSeconds = reader.f32();
+
+        if (kind > uint8_t(ReplicaWorldLook::Kind::PetSummon) || !std::isfinite(look.soundSeconds))
+        {
+            return;
+        }
+
+        look.kind = ReplicaWorldLook::Kind(kind);
+        looks.push_back(look);
+    }
+
+    IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+
+    if (!reader.ok() || mapRevision != m_mapRevision || !m_guestMapLoaded || pWorldRuntime == nullptr)
+    {
+        return;
+    }
+
+    for (const ReplicaWorldLook &look : looks)
+    {
+        pWorldRuntime->playReplicaWorldLook(look);
+    }
 }
 
 void CoopSession::guestHandlePartyAudio(Engine::ByteReader &reader)
@@ -5743,11 +6021,13 @@ void CoopSession::guestHandleMoveOrder(Engine::ByteReader &reader)
         return;
     }
 
-    guestPlaceParty(body);
+    // A Swap with a flying pet leaves a flying party in the air (OutdoorWorldRuntime::swapActorPlaces); every other
+    // order lands it, as it does the host's party.
+    guestPlaceParty(body, body.flying);
     m_guestBodyOrderSerial = bodyOrderSerial;
 }
 
-void CoopSession::guestPlaceParty(const GameplayPlayerBody &body)
+void CoopSession::guestPlaceParty(const GameplayPlayerBody &body, bool flying)
 {
     IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
 
@@ -5756,7 +6036,14 @@ void CoopSession::guestPlaceParty(const GameplayPlayerBody &body)
         return;
     }
 
-    pWorldRuntime->teleportParty(body.x, body.y, body.footZ);
+    if (flying)
+    {
+        pWorldRuntime->teleportPartyFlying(body.x, body.y, body.footZ);
+    }
+    else
+    {
+        pWorldRuntime->teleportParty(body.x, body.y, body.footZ);
+    }
 
     if (m_session.currentSceneKind() == SceneKind::Outdoor)
     {

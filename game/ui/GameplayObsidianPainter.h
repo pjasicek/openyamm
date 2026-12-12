@@ -339,8 +339,8 @@ public:
             return;
         }
 
-        const GameplayScreenRuntime::HudLayoutElement *pLayout = m_context.findHudLayoutElement(
-            spellbookSpellLayoutId(pSchool->school, spellId - pSchool->firstSpellId + 1));
+        const GameplayScreenRuntime::HudLayoutElement *pLayout =
+            m_context.findHudLayoutElement(spellbookSpellLayoutIdForSpell(spellId));
 
         if (pLayout == nullptr || (pLayout->hoverAsset.empty() && pLayout->primaryAsset.empty()))
         {

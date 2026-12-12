@@ -1129,7 +1129,8 @@ namespace
 class PushTestWorld : public OpenYAMM::Tests::PartySpellTestWorldRuntime
 {
 public:
-    bool pushActor(size_t actorIndex, float directionX, float directionY, float distance) override
+    bool pushActor(size_t actorIndex, float directionX, float directionY, float distance,
+        ActorPushStagger) override
     {
         pushes.push_back({float(actorIndex), directionX, directionY, distance});
         return true;

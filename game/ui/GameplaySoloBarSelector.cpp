@@ -9,12 +9,15 @@
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellSchool.h"
+#include "game/rules/ClassAbilities.h"
+#include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/ItemRules.h"
 #include "game/rules/SoloTalents.h"
 #include "game/tables/ItemTable.h"
 #include "game/tables/SpellTable.h"
 #include "game/ui/GameplayObsidianPainter.h"
+#include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplaySoloHud.h"
 #include "game/ui/SoloBarSelectorModel.h"
 
@@ -120,8 +123,15 @@ std::optional<SoloBarSelectorEntry> entryFor(GameplayScreenRuntime &context, con
         entry.name = Engine::localize(pSpell->name, "spell");
         const std::optional<std::string> skill = resolveMagicSkillName(slot.id);
         const std::string school = skill ? Engine::localize(displaySkillName(*skill), "skill") : std::string();
+        // A class ability costs its bar (ClassAbilities.h), never SP.
+        if (const ClassResourceDefinition *pClassBar = classResourceOf(member);
+            pClassBar != nullptr && classAbility(slot.id) != nullptr)
+        {
+            entry.detail = Engine::tr("{school} · {cost} {bar}", {{"school", school},
+                {"cost", ClassAbilities::costText(member, slot.id)}, {"bar", Engine::localize(pClassBar->name)}});
+        }
         // The cost the bar's tab shows (the same check: PartySpellSystem::manaCost).
-        if (const std::optional<uint32_t> cost = PartySpellSystem::manaCost(party, member, *context.spellTable(),
+        else if (const std::optional<uint32_t> cost = PartySpellSystem::manaCost(party, member, *context.spellTable(),
                 slot.id))
         {
             entry.detail = Engine::tr("{school} · {cost} SP", {{"school", school}, {"cost", int64_t(*cost)}});
@@ -174,6 +184,18 @@ std::optional<SoloBarSelectorEntry> entryFor(GameplayScreenRuntime &context, con
         return entry;
     }
 
+    if (slot.kind == ActionBarSlotKind::PetCommand)
+    {
+        if (slot.id >= ActionBarPetOrderCount)
+        {
+            return std::nullopt;
+        }
+        entry.category = SoloBarSelectorTab::Actions;
+        entry.name = Engine::tr("Pets: {order}", {{"order", GameplayPetHud::orderName(slot.id)}});
+        entry.detail = GameplayPetHud::orderDescription(slot.id);
+        return entry;
+    }
+
     if (slot.kind == ActionBarSlotKind::Weapon)
     {
         const bool swap = slot.id == ActionBarWeaponSwapId;
@@ -198,10 +220,7 @@ std::vector<SoloBarSelectorEntry> buildEntries(GameplayScreenRuntime &context, c
     const Character &member, size_t slot)
 {
     std::vector<ActionBarSlot> candidates;
-    std::vector<uint32_t> spells(member.knownSpellIds.begin(), member.knownSpellIds.end());
-    std::sort(spells.begin(), spells.end());
-
-    for (const uint32_t spellId : spells)
+    for (const uint32_t spellId : member.sortedKnownSpellIds())
     {
         candidates.push_back({ActionBarSlotKind::Spell, spellId, {}});
     }
@@ -248,6 +267,15 @@ std::vector<SoloBarSelectorEntry> buildEntries(GameplayScreenRuntime &context, c
     }
 
     candidates.push_back({ActionBarSlotKind::Upkeep, 0, {}});
+
+    // A Summoner's five pet orders (phase 5 of the Summoner).
+    if (GameplayPetHud::memberCommandsPets(party, member))
+    {
+        for (uint32_t order = 0; order < ActionBarPetOrderCount; ++order)
+        {
+            candidates.push_back({ActionBarSlotKind::PetCommand, order, {}});
+        }
+    }
 
     std::vector<SoloBarSelectorEntry> entries;
 

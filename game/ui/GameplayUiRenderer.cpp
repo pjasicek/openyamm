@@ -3,6 +3,7 @@
 #include "game/ui/GameplayUiSkin.h"
 #include "game/ui/GameplayPortraitGems.h"
 #include "game/ui/GameplayBuffHud.h"
+#include "game/ui/GameplayPetHud.h"
 #include "game/ui/GameplaySoloHud.h"
 #include "game/ui/GameplayClock.h"
 #include "game/ui/GameplayMapProgressBar.h"
@@ -13,6 +14,7 @@
 #include "game/ui/MinimapClusterLayout.h"
 
 #include "game/gameplay/PartyHostileAlert.h"
+#include "game/gameplay/ClassAbilityLooks.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayFxService.h"
 #include "game/gameplay/GameplayInputFrame.h"
@@ -20,6 +22,8 @@
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/mm9/Mm9HirelingHud.h"
 #include "game/gameplay/NpcFollowerRuntime.h"
+#include "game/rules/ClassAbilities.h"
+#include "game/rules/ClassResources.h"
 #include "game/rules/ClassRules.h"
 #include "game/rules/GameRules.h"
 #include "game/StringUtils.h"
@@ -866,7 +870,21 @@ void renderCoopPlayersRail(GameplayScreenRuntime &context, int width, int height
             GameplayUiSkin::renderArc(context, *healthRect, arc.strokeWidth + 0.5f * PortraitScale, start, sweep,
                 ArcMaterial::Track);
 
-            if (*player.spellPointShare > 0.0f)
+            if (player.classBarColors)
+            {
+                // A class bar in its colours, glowing while full.
+                if (*player.spellPointShare >= 1.0f)
+                {
+                    GameplayUiSkin::renderArcGlow(context, *healthRect, arc.strokeWidth, start, sweep,
+                        (*player.classBarColors)[0]);
+                }
+                if (*player.spellPointShare > 0.0f)
+                {
+                    GameplayUiSkin::renderColoredArc(context, *healthRect, arc.strokeWidth, start, sweep,
+                        *player.classBarColors, 0, *player.spellPointShare);
+                }
+            }
+            else if (*player.spellPointShare > 0.0f)
             {
                 GameplayUiSkin::renderArc(context, *healthRect, arc.strokeWidth, start, sweep, ArcMaterial::Mana, 0,
                     *player.spellPointShare);
@@ -1175,12 +1193,18 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
         }
         const int maximumHealth = GameMechanics::calculateEffectiveCharacterMaxHealth(member);
         const int maximumMana = GameMechanics::calculateEffectiveCharacterMaxSpellPoints(member);
+        // A class whose bar replaces spell points (ClassResources.h) has its bar in the SP gauge's place and shape,
+        // in the bar's colours, glowing while full.
+        const ClassResourceDefinition *pClassBar = classResourceOf(member);
+        // Frenzy (ClassAbilityLooks.h): both gauges glow blood red round the portrait while it rages.
+        const bool frenzy = pClassBar != nullptr && ClassAbilities::frenzyRunning(member);
         const float health = std::clamp(float(member.health) / std::max(1, maximumHealth), 0.0f, 1.0f);
-        const float mana = std::clamp(float(member.spellPoints) / std::max(1, maximumMana), 0.0f, 1.0f);
+        const float mana = pClassBar != nullptr ? ClassResources::share(member)
+            : std::clamp(float(member.spellPoints) / std::max(1, maximumMana), 0.0f, 1.0f);
         const float trail = updatePortraitHealthTrail(meter, health, context.animationTicks());
         for (bool isHealth : {true, false})
         {
-            if (!isHealth && maximumMana <= 0)
+            if (!isHealth && maximumMana <= 0 && pClassBar == nullptr)
             {
                 continue;
             }
@@ -1201,9 +1225,14 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
                     arc.startDegrees, arc.sweepDegrees, ArcMaterial::TrackEdge);
                 GameplayUiSkin::renderArc(context, *rect, arc.strokeWidth + 0.5f,
                     arc.startDegrees, arc.sweepDegrees, ArcMaterial::Track);
+                if (frenzy)
+                {
+                    GameplayUiSkin::renderArcGlow(context, *rect, arc.strokeWidth, arc.startDegrees,
+                        arc.sweepDegrees, ClassAbilityLooks::FrenzyGlowColor);
+                }
                 // The end of the gauge the member's auras hold, which the pool cannot fill.
                 const int reservedPoints = isHealth ? party.rules().spells.reservedHitPoints(party, i)
-                    : party.rules().spells.reservedSpellPoints(party, i);
+                    : pClassBar != nullptr ? 0 : party.rules().spells.reservedSpellPoints(party, i);
                 const float reserved = std::clamp(
                     float(reservedPoints) / std::max(1, isHealth ? maximumHealth : maximumMana), 0.0f, 1.0f);
                 if (reserved > 0)
@@ -1221,7 +1250,20 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
                     : band == GameplayUiSkin::HealthBand::High ? ArcMaterial::HealthHigh
                     : band == GameplayUiSkin::HealthBand::Middle ? ArcMaterial::HealthMiddle
                     : ArcMaterial::HealthLow;
-                if (amount > 0)
+                if (!isHealth && pClassBar != nullptr)
+                {
+                    if (ClassResources::full(member))
+                    {
+                        GameplayUiSkin::renderArcGlow(context, *rect, arc.strokeWidth,
+                            arc.startDegrees, arc.sweepDegrees, pClassBar->colors[0]);
+                    }
+                    if (amount > 0)
+                    {
+                        GameplayUiSkin::renderColoredArc(context, *rect, arc.strokeWidth,
+                            arc.startDegrees, arc.sweepDegrees, pClassBar->colors, 0, amount);
+                    }
+                }
+                else if (amount > 0)
                 {
                     GameplayUiSkin::renderArc(context, *rect, arc.strokeWidth,
                         arc.startDegrees, arc.sweepDegrees, material, 0, amount);
@@ -1270,8 +1312,17 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
             }
             const std::optional<GameplayHudTextureHandle> texture =
                 isHealth ? GameplayUiSkin::healthMeterTexture(context, health, vertical)
+                    : pClassBar != nullptr ? GameplayUiSkin::coloredMeterTexture(context, pClassBar->colors, vertical)
                     : context.gameplayUiRuntime().ensureHudTextureLoaded(
                         vertical ? "obsidian_party_meter_sp" : "obsidian_hud_meter_sp");
+            if (frenzy)
+            {
+                GameplayUiSkin::renderMeterGlow(context, *rect, ClassAbilityLooks::FrenzyGlowColor);
+            }
+            else if (!isHealth && pClassBar != nullptr && ClassResources::full(member))
+            {
+                GameplayUiSkin::renderMeterGlow(context, *rect, pClassBar->colors[0]);
+            }
             if (isHealth && trail > health)
             {
                 const std::optional<GameplayHudTextureHandle> damage =
@@ -1300,6 +1351,22 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
         GameplaySoloHud::renderHud(context, width, height, pSoloMember != nullptr
             ? GameplaySoloHud::soloAlert(context, *pSoloMember, nearestHostile, engagementRange)
             : GameplaySoloHud::SoloAlert::Unlit);
+    }
+    // The Summoner's pets (GameplayPetHud): the basebar's orders compartment and the portraits' badges, or the solo
+    // frames under the unit frame; the touch screens' Pet button.
+    if (!isLimitedOverlayHud && !partyFrameHidden)
+    {
+        flushQueuedHudQuads();
+        if (soloHud)
+        {
+            GameplayPetHud::renderSoloPets(context, width, height);
+        }
+        else
+        {
+            GameplayPetHud::renderCompartment(context, width, height);
+            GameplayPetHud::renderBadges(context, width, height);
+        }
+        GameplayPetHud::renderTouchPetButton(context, width, height);
     }
     if (isLimitedOverlayHud)
     {
@@ -1350,6 +1417,12 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
         }
         // The top bar is the minimap cluster's (renderMinimapCluster).
         if (entry.topBar)
+        {
+            continue;
+        }
+
+        // The Pet button is the pet HUD's (GameplayPetHud::renderTouchPetButton: shown only with a pet).
+        if (normalizedRoleId == "outdoormobilebuttonpet")
         {
             continue;
         }
@@ -1690,6 +1763,9 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
             minimapState.wizardEyeActive ? uiRuntime.ensureHudPaletteColor(0xff0000ffu) : std::nullopt;
         const std::optional<GameplayHudPaletteColor> corpseMarkerTexture =
             minimapState.wizardEyeActive ? uiRuntime.ensureHudPaletteColor(0xff00ffffu) : std::nullopt;
+        // Summoners' pets in orange (ABGR), with or without Wizard Eye, a little larger than the other actors.
+        const std::optional<GameplayHudPaletteColor> petMarkerTexture = uiRuntime.ensureHudPaletteColor(0xff1a8cffu);
+        const float petMarkerSize = std::max(2.0f, 3.0f * minimapOverlay.scale);
         const std::optional<GameplayHudPaletteColor> worldItemMarkerTexture =
             minimapState.wizardEyeShowsExpertObjects ? uiRuntime.ensureHudPaletteColor(0xffff0000u) : std::nullopt;
         // Spotted ground items in teal-blue (ABGR) beside the others' blue.
@@ -1715,6 +1791,11 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
                 break;
             case GameplayMinimapMarkerType::HostileActor:
                 pTexture = hostileMarkerTexture ? &*hostileMarkerTexture : nullptr;
+                break;
+            case GameplayMinimapMarkerType::PetActor:
+                pTexture = petMarkerTexture ? &*petMarkerTexture : nullptr;
+                markerHalfExtent = petMarkerSize * 0.5f;
+                markerDrawSize = petMarkerSize;
                 break;
             case GameplayMinimapMarkerType::CorpseActor:
                 pTexture = corpseMarkerTexture ? &*corpseMarkerTexture : nullptr;

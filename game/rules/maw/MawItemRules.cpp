@@ -18,6 +18,7 @@
 #include "game/rules/maw/MawPotionRules.h"
 #include "game/rules/maw/MawRules.h"
 #include "game/rules/maw/MawTexts.h"
+#include "game/rules/ClassWeapons.h"
 #include "game/rules/RandomStreams.h"
 #include "game/tables/PotionEffectTable.h"
 #include "game/tables/HouseTable.h"
@@ -788,6 +789,13 @@ bool mawIsHalberd(uint32_t itemId)
 std::string mawWeaponSkill(const Character &character, const ItemDefinition &itemDefinition)
 {
     const std::string skill = canonicalSkillName(itemDefinition.skillGroup);
+
+    // A class whose blasters shoot as bows (the Marksman's maw_blaster, ClassWeapons.h) trains them on its skill.
+    if (skill == "Blaster")
+    {
+        const ClassMawBlaster *pBlaster = ClassWeapons::mawBlaster(character);
+        return pBlaster != nullptr ? pBlaster->skill : skill;
+    }
 
     if (skill != "Spear" || !mawIsHalberd(itemDefinition.itemId))
     {
@@ -2139,6 +2147,8 @@ ItemWield MawItemRules::wield(const Character &character, const ItemDefinition &
         }
     }
 
+    // The class's own weapon rules (the Barbarian's two-handers, the Jarl's off-hand mace) over the race rules above.
+    ClassWeapons::applyWield(character, itemDefinition, wield);
     return wield;
 }
 
@@ -2809,7 +2819,17 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
         const std::string skill = pViewer != nullptr ? mawWeaponSkill(*pViewer, itemDefinition)
                                                      : canonicalSkillName(itemDefinition.skillGroup);
         const bool twoHanded = pBase->twoHanded;
-        const int recovery = mawItemRecovery(weaponBaseRecovery(skill), fields.itemPower * 5, twoHanded);
+        int recovery = mawItemRecovery(weaponBaseRecovery(skill), fields.itemPower * 5, twoHanded);
+
+        // A class whose blasters shoot as bows (the Marksman's): one bolt from Master, quicker by the divisor.
+        if (const ClassMawBlaster *pClassBlaster = pViewer != nullptr ? ClassWeapons::mawBlaster(*pViewer) : nullptr;
+            pClassBlaster != nullptr && canonicalSkillName(itemDefinition.skillGroup) == "Blaster"
+            && pViewer->findSkill(pClassBlaster->skill) != nullptr
+            && pViewer->findSkill(pClassBlaster->skill)->mastery >= SkillMastery::Master)
+        {
+            recovery = int(mawRound(recovery / double(pClassBlaster->masterDelayDivisor)));
+        }
+
         lines.push_back({Engine::tr("Attack speed: {speed}", {{"speed", formatSpeed(recovery)}}), 0xffffff});
     }
 
@@ -3949,6 +3969,17 @@ std::vector<ItemInspectLine> MawItemRules::comparisonLines(
     };
     addLine(Engine::trNoop("Power"), powerBefore, powerAfter);
     addLine(Engine::trNoop("Vitality"), before.vitality, after.vitality);
+
+    // A blaster in the hands of a class that shoots it as a bow (the Marksman's): the shot it would fire.
+    if (const std::optional<MawClassBlasterShot> shot = mawClassBlasterShot(m_rules, *trial.member(memberIndex),
+            *trial.itemTable(), trial.standardItemEnchantTable(), trial.specialItemEnchantTable()))
+    {
+        lines.push_back({Engine::tr("Your shot: {minimum}-{maximum} damage, recovery {recovery}",
+                             {{"minimum", shot->minimum}, {"maximum", shot->maximum},
+                                 {"recovery", formatSpeed(shot->delay)}}),
+            0xffffff});
+    }
+
     return lines;
 }
 
