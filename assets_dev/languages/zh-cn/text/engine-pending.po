@@ -7737,3 +7737,48 @@ msgstr "白珍珠"
 # imported from pr134_zh-cn.po
 msgid "wolf statuette"
 msgstr "狼像"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/data_tables/decoration_data.txt:555
+msgid "tree69"
+msgstr "树"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/data_tables/special_item_enchants.txt:78
+msgid "Increases effect of all Arcane spells."
+msgstr "增强所有奥术法术的效果。"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/data_tables/special_item_enchants.txt:79
+msgid "Increases effect of all Summoning spells."
+msgstr "增强所有召唤术法术的效果。"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/rulesets/maw/content/npc_respec_patch.txt:13
+msgid "The Recluse"
+msgstr "隐士"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/layers/summoner/monster_data.append.txt
+msgid "Summoner Bear"
+msgstr "召唤熊"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/layers/summoner/monster_data.append.txt
+msgid "Summoner Imp"
+msgstr "召唤小恶魔"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/layers/summoner/monster_data.append.txt
+msgid "Summoner Pit Fiend"
+msgstr "召唤深渊魔"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/engine/layers/summoner/monster_data.append.txt
+msgid "Summoner Archdevil"
+msgstr "召唤大魔鬼"
+
+# imported from PR #153 (jimmyownd-hash)
+#: assets_dev/worlds/mm9/data_tables/decoration_data.txt
+msgid "clansoldierdead2b"
+msgstr "阵亡的氏族士兵"
