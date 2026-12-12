@@ -36104,3 +36104,407 @@ msgstr "税"
 
 #~ msgid "You have found an Ogre lair.  Destroy?"
 #~ msgstr "你们发现了一座食人魔巢穴。要摧毁吗？"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:228
+msgid "Sundering"
+msgstr "碎岳"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:228
+msgid "The Great Axe of the Clan King. Forged in the deepest workshops of the dwarven kingdoms, this enormous weapon is believed to have once belonged to the legendary Clan King. The ancient geometric inscriptions covering its fractured blade channel tremendous elemental forces through a magnificent amber crystal. Although its enchantments grant the wielder almost unimaginable physical strength, the weapon's immense weight makes even the simplest movements considerably more difficult. Dwarven legends claim that Sundering was capable of splitting mountains, though considerably fewer mountains would have needed splitting had its original owner simply learned to walk around them. (Effects: +60 Might, +5 Axe, 10-20 Earth damage, -35 Speed, -20 Accuracy)"
+msgstr "族王的巨斧。出自矮人王国最深处的工坊，据信曾属于传说中的族王。斧刃已经断裂，上面刻满远古的几何铭文，通过一颗华美的琥珀水晶引导着强大的元素之力。附魔赐予持有者难以想象的蛮力，但这把斧子太重，连最简单的动作都变得吃力。矮人传说称，碎岳能劈开山岳；不过如果它最初的主人肯绕着山走，要劈的山大概会少得多。（效果：+60 力量，+5 战斧，10-20 土系伤害，-35 速度，-20 准确）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:229
+msgid "Wyrmcleaver"
+msgstr "斩龙者"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:229
+msgid "Fang of the Ancient Wyrm. Fashioned from the enormous fang of an ancient dragon, this sinister weapon is reinforced with the bones and crimson scales of the very creature from which it was fashioned. The residual essence of the dragon grants its wielder tremendous strength and endurance, while an ancient enchantment makes the weapon particularly devastating against dragonkind. Unfortunately, the savage instincts bound within the weapon gradually diminish the intellectual faculties of its bearer and leave them unusually vulnerable to fire. The irony of a legendary dragonslayer's weapon offering little protection against dragonfire has not escaped the attention of its previous owners. (Effects: +50 Might, +25 Endurance, double damage against dragons, -30 Intellect, -30 Fire resistance)"
+msgstr "远古巨龙之牙。用一头远古巨龙的巨牙制成，再以那头龙自身的骨骼和赤红鳞片加固，样子阴森可怕。龙的残余精华赋予持有者惊人的力量与耐力，古老的附魔还让这把武器对龙类格外致命。可惜，武器里束缚的野性会慢慢侵蚀持有者的智力，还让人特别怕火。屠龙传奇武器居然挡不住龙焰，这个讽刺，它的历任主人都没少体会。（效果：+50 力量，+25 耐力，对龙伤害加倍，-30 智力，-30 火系抗性）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:230
+msgid "Axiom"
+msgstr "公理"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:230
+msgid "Corak's Blade. Believed to have once belonged to the Guardian Corak, this extraordinary greatsword was fashioned from an alloy whose composition remains a mystery to even the most accomplished weaponsmiths of Xeen. The intricate golden channels and brilliant blue crystals embedded within its blade form a complex arrangement of ancient mechanisms, granting the weapon remarkable precision and destructive power. Unlike conventional enchanted weapons, its unusual properties appear to follow a set of perfectly consistent principles rather than the unpredictable workings of magic. Several scholars have attempted to determine exactly how it functions, although none have managed to locate the instruction manual. (Effects: +25 Intellect, +30 Accuracy, +5 Sword, +5 Armsmaster, 10-20 Light (energy) damage, +30 Mind resistance)"
+msgstr "柯拉克之刃。据信曾属于守护者柯拉克，这把非凡的巨剑用一种合金打造，其成分连辛恩最出色的武器匠也无从知晓。剑身上精巧的金色沟槽和璀璨的蓝色晶体，组成一套复杂的古老机关，赋予武器惊人的精准与破坏力。与一般的魔法武器不同，它的奇特性能似乎遵循一套完全一致的原理，而不是无常的魔法。好几位学者试图弄清它的运作方式，可惜没人找到说明书。（效果：+25 智力，+30 准确，+5 长剑，+5 武器使用术，10-20 光（能量）伤害，+30 心智抗性）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:231
+msgid "Blade of the Fire Sleeper. Forged within the deepest reaches of the Elemental Plane of Fire, this magnificent greatsword is believed to contain a fragment of the Fire Sleeper's primordial essence. Its enormous undulating blade is adorned with golden ornaments resembling twisting flames, while crimson crystals imprison an astonishing quantity of elemental energy. Although Inferno grants its wielder tremendous strength and protection against fire, its relentless enchantments gradually consume the bearer's vitality and leave them dangerously vulnerable to the opposing element of water. Its previous owners rarely complained about cold weather, although most developed a perfectly understandable aversion to swimming. (Effects: +40 Might, +5 Sword, 20-40 Fire damage, +50 Fire resistance, immunity to fear, -50 Water resistance, -25 Endurance)"
+msgstr "火之沉睡者的利刃。在火元素之界的最深处锻造而成，这把华丽的巨剑据信含有火之沉睡者原初精华的一片碎片。起伏的巨大剑身饰有火焰般扭曲的金色装饰，赤红的晶体囚禁着惊人的元素能量。炼狱赋予持有者强大的力量和防火能力，但它不停歇的附魔会慢慢吞噬持有者的生命力，还让人对相反的水元素毫无抵抗。它的历任主人很少抱怨天冷，不过大多养成了情有可原的怕游泳习惯。（效果：+40 力量，+5 长剑，20-40 火系伤害，+50 火系抗性，免疫恐惧，-50 水系抗性，-25 耐力）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:232
+msgid "Tidebreaker"
+msgstr "破潮者"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:232
+msgid "The Blade of the Water Dragons. Inspired by the ancient power of the Water Dragons, this extraordinary glaive bears a crystalline blade resembling the crest of an enormous ocean wave. The golden dragon coiled around its shaft is said to channel elemental water through the weapon, granting its bearer tremendous strength and devastating offensive power. Those who wield Tidebreaker often describe hearing the distant roar of the ocean, even in the driest regions of Xeen. Whether the weapon is particularly effective against seasickness remains a subject of considerable debate. (Effects: +25 Might, +5 Spear, 10-20 Water damage, +40 Water resistance)"
+msgstr "水龙之刃。受水龙远古力量的启发，这把非凡的长柄刀拥有水晶般的刃，形如巨浪的浪尖。缠绕在刀柄上的金龙据说能引导元素之水通过武器，赋予持有者强大的力量和毁灭性的攻击力。持有破潮者的人常说，即使在辛恩最干燥的地方，也能听见远处的海啸声。至于它对晕船是否特别有效，至今仍有很大争议。（效果：+25 力量，+5 长矛，10-20 水系伤害，+40 水系抗性）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:233
+msgid "Silverbough"
+msgstr "银枝"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:233
+msgid "The Glaive of Elvenkind. Believed to have been fashioned by the ancient elven craftsmen of Xeen, this elegant glaive combines a remarkably light silver blade with a shaft of enchanted whitewood. Living vines embrace its surface, drawing upon the restorative energies of nature to sustain both the weapon and its bearer. Its perfect balance allows experienced warriors to strike with extraordinary speed and precision. Remarkably, the leaves remain green throughout every season, regardless of how thoroughly their owner neglects to water them. (Effects: +25 Accuracy, +25 Speed, +5 Spear, +30 Earth resistance, regeneration)"
+msgstr "精灵一族的长柄刀。据信由辛恩远古的精灵工匠打造，这把优雅的长柄刀把轻得出奇的银刃与附魔白木刀柄结合在一起。活的藤蔓缠绕其上，汲取大自然的恢复之力，滋养武器，也滋养持有者。绝佳的平衡让老练的战士出手快如闪电，准确无比。奇怪的是，不管主人多么疏于浇水，叶子在四季里始终是绿的。（效果：+25 准确，+25 速度，+5 长矛，+30 土系抗性，再生）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:234
+msgid "Destiny"
+msgstr "命运"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:234
+msgid "The Blade of Prince Roland. Once belonging to Prince Roland, this magnificent katana is distinguished by its golden crane, ivory-white blade, and bindings of the finest indigo silk. Ancient enchantments woven into its intricate ornaments are said to guide the blade toward its intended destination, granting its bearer extraordinary precision and seemingly impossible fortune. Some believe that the weapon does not merely serve its wielder, but actively guides them toward the destiny for which they were chosen. Whether that destiny involves saving the world or becoming an exceptionally well-equipped corpse remains entirely up to the adventurer. (Effects: +25 Accuracy, +30 Luck, +5 Sword)"
+msgstr "罗兰德王子之刃。这把华丽的武士刀曾属于罗兰德王子，以金色的鹤、象牙白的刀身和上等靛蓝丝绳著称。编入精美饰物的古老附魔，据说能引导刀锋走向它该去的地方，赋予持有者超凡的精准和近乎不可思议的好运。有人相信这把武器不只是供人驱使，而是在主动引导持有者走向被选定的命运。至于这命运是拯救世界，还是成为一具装备极好的尸体，全看冒险者自己。（效果：+25 准确，+30 幸运，+5 长剑）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:235
+msgid "Sting of Sandcaster. Forged by the ancient weaponsmiths of Sandcaster, this sinister naginata embodies the deadly elegance of the giant scorpions inhabiting the surrounding deserts. Its bronze ornaments, crimson gemstones, and curved blade conceal powerful enchantments that infuse every strike with venom while protecting its bearer from poison. Unfortunately, prolonged exposure to its energies gradually weakens the wearer's constitution and resistance to water. Its original creator apparently believed that anything capable of surviving in the desert had little reason to learn how to swim. (Effects: +35 Accuracy, +25 Speed, +5 Spear, 15-25 Body (poison) damage, immunity to poison, -25 Endurance, -40 Water resistance)"
+msgstr "沙堡镇之刺。由沙堡镇古老的武器匠打造，这把阴森的薙刀体现了周边沙漠中巨型蝎子致命的优雅。铜饰、赤红宝石和弯曲的刀身之下藏着强大的附魔：每一击都带着毒，同时保护持有者不中毒。可惜长期接触它的能量，会慢慢削弱穿戴者的体质和对水的抵抗力。它的创造者显然认为，能在沙漠里活下来的东西，没有理由去学游泳。（效果：+35 准确，+25 速度，+5 长矛，15-25 肢体（毒）伤害，免疫毒素，-25 耐力，-40 水系抗性）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:236
+msgid "Tranquility"
+msgstr "宁静"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:236
+msgid "The Silent Blade of Shangri-La. Created by a reclusive master of Shangri-La, this extraordinary naginata bears upon its ivory-colored blade a delicate depiction of mountains, ancient temples, and peaceful forests beneath a silent moon. Its enchantments sharpen the senses and protect the mind from fear and madness, allowing the wielder to remain remarkably composed even in the midst of battle. However, the spiritual energies contained within gradually diminish the physical strength and resilience of its bearer, favoring discipline and precision over brute force. Its creator spent a lifetime pursuing inner peace, although the possession of such an exceptionally sharp weapon suggests that he occasionally encountered difficulties along the way. (Effects: +40 Accuracy, +30 Speed, +5 Spear, +5 Meditation, +40 Mind and Spirit resistance, immunity to insanity and fear, -30 Might, -25 Body resistance)"
+msgstr "香格里拉的静默之刃。由香格里拉一位隐居的大师打造，这把非凡的薙刀象牙色的刀身上，精致地描绘着静月之下的山岭、古寺和宁静的森林。附魔能敏锐感官，保护心智不受恐惧与疯狂侵扰，让持有者即使身处战斗也异常沉着。不过其中蕴含的灵性之力会慢慢削弱持有者的体力和韧性，崇尚纪律与精准，而非蛮力。它的创造者用一生追求内心的平静，不过他持有一件如此锋利的武器，说明他偶尔在路上也遇到过困难。（效果：+40 准确，+30 速度，+5 长矛，+5 冥想术，+40 心智和灵魂抗性，免疫疯狂和恐惧，-30 力量，-25 肢体抗性）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:237
+msgid "Darzog's Staff of Ruin. Once wielded by the sinister wizard Darzog, this formidable staff was created through experiments with the destructive forces of elemental magic. Its fractured crystalline core contains an enormous reserve of unstable magical energy, granting its bearer extraordinary command over storms and the very foundations of the earth. Unfortunately, the enchantments that sustain this power gradually undermine the physical constitution and fortune of their wielder. Darzog himself apparently considered the occasional catastrophe an acceptable part of magical research. (Effects: +35 Intellect, +50 spell points, Air and Earth Magic x1.5, regenerates spell points, -30 Endurance, -25 Luck, -30 Body resistance)"
+msgstr "达佐格的毁灭法杖。这把可怕的法杖曾为邪恶的巫师达佐格所用，是他研究元素魔法破坏力的实验产物。碎裂的水晶核心里储存着大量不稳定的魔法能量，赋予持有者操控风暴和大地根基的非凡力量。可惜维持这股力量的附魔，会慢慢损害持有者的体质和运气。达佐格本人显然认为，偶尔来一场灾难是魔法研究可以接受的一部分。（效果：+35 智力，+50 魔法值，风系和土系魔法 x1.5，恢复魔法值，-30 耐力，-25 幸运，-30 肢体抗性）"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:283
+msgid "Sunforged Plate"
+msgstr "日铸板甲"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:283
+msgid "Crafted by the armorers of Sandcaster, this golden plate armor is traditionally worn by seasoned warriors and caravan guards crossing the deserts of Darkside. Its sun-shaped breastplate is a symbol of endurance, a quality particularly necessary when wearing this much metal under the desert sun."
+msgstr "由沙堡镇的盔甲匠打造，这副金色板甲通常由穿越暗面沙漠的老练战士和商队护卫穿戴。太阳形的胸甲象征耐力，这在烈日下穿着这么多金属时尤其必要。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:284
+msgid "Sunforged Helmet"
+msgstr "日铸头盔"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:284
+msgid "This golden helmet features a reinforced faceguard and layers of woven cloth to protect its wearer from the fierce sandstorms surrounding Sandcaster. The narrow eye openings are excellent for keeping out sand, though finding one's way through a crowded marketplace is another matter entirely."
+msgstr "这顶金色头盔有加固的护面和多层编织布，保护穿戴者不受沙堡镇周围猛烈沙暴的侵袭。狭窄的眼孔很能挡沙，不过要在拥挤的集市里找路，就是另一回事了。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:285
+msgid "Sunforged Boots"
+msgstr "日铸战靴"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:285
+msgid "Reinforced with golden plates and decorated with traditional desert patterns, these sturdy boots were designed for the long marches of Sandcaster's caravan guards. Their construction keeps most of the sand out, a remarkable achievement considering that the desert usually finds its way into everything else."
+msgstr "以金片加固，饰有传统的沙漠纹样，这双结实的战靴是为沙堡镇商队护卫的长途行军设计的。它们的做工能挡住大部分沙子，考虑到沙漠总是想钻进其他一切东西，这已经很了不起了。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:286
+msgid "Argent Vanguard Plate"
+msgstr "银辉先锋板甲"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:286
+msgid "Forged from finely worked platinum and adorned with gold-trimmed emerald cloth, this magnificent plate armor was commissioned for the professional heavy infantry of Castleview. Its exceptional craftsmanship reflects the wealth of the city, although the cost of equipping an entire regiment nearly convinced the city officials that diplomacy was a better investment."
+msgstr "以精细加工的白金打造，配以镶金边的翠绿布料，这副华丽的板甲是为堡景镇的职业重步兵订制的。精湛的工艺体现了这座城市的财富，不过为整个团配齐装备的花销，差点让市政官员相信外交是更划算的投资。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:287
+msgid "Argent Vanguard Helmet"
+msgstr "银辉先锋头盔"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:287
+msgid "This elegantly crafted platinum helmet bears the distinctive green and gold colors of Castleview's elite infantry. Its reinforced visor offers excellent protection in battle, while conveniently concealing the expression of a soldier who has just been ordered to charge."
+msgstr "这顶做工优雅的白金头盔带有堡景镇精锐步兵标志性的绿金配色。加固的面甲提供出色的战斗防护，同时恰到好处地遮住了刚接到冲锋命令的士兵脸上的表情。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:288
+msgid "Argent Vanguard Boots"
+msgstr "银辉先锋战靴"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:288
+msgid "Fashioned from overlapping platinum plates and lined with fine green fabric, these boots are designed to withstand the rigors of military service without sacrificing elegance. Castleview's officers insist that their soldiers keep them polished at all times, apparently believing that a sufficiently shiny army is a formidable weapon in itself."
+msgstr "用层叠的白金片制成，内衬精致的绿布，这双战靴能承受军旅生涯的艰苦，又不失优雅。堡景镇的军官要求士兵时刻擦亮它们，显然认为一支足够闪亮的军队本身就是一件可怕的武器。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:289
+msgid "Crimson Warplate"
+msgstr "绯红战甲"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:289
+msgid "Crafted in the workshop of Linus the Ruby Gemsmith, this formidable plate armor is fashioned from carefully shaped ruby plates held together by a reinforced metal framework. Favored by experienced warriors and wealthy mercenaries, it offers exceptional protection, provided its owner survives the initial shock of its purchase price."
+msgstr "出自红宝石匠莱纳斯的作坊，这副强悍的板甲用精心切割的红宝石板以加固的金属框架固定而成。它受到老练战士和富有佣兵的青睐，防护极佳，前提是主人能挺过购买价格带来的第一轮冲击。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:290
+msgid "Crimson Helmet"
+msgstr "绯红头盔"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:290
+msgid "This imposing helmet bears the distinctive geometric patterns of Linus the Ruby Gemsmith's craftsmanship, with polished rubies set into its reinforced frame. The gemstones are nearly as hard as the skulls of the warriors who insist on testing their durability in battle."
+msgstr "这顶气势逼人的头盔带有红宝石匠莱纳斯手艺标志性的几何纹样，抛光的红宝石嵌在加固的框架上。这些宝石几乎和那些非要在战斗中测试它们耐久度的战士们的脑袋一样硬。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:291
+msgid "Crimson Boots"
+msgstr "绯红战靴"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:291
+msgid "Reinforced with carefully fitted ruby plates, these heavy boots demonstrate the remarkable skill of Darkside's master gemsmiths. Their craftsmanship makes them equally suitable for marching into battle or attending a royal banquet, although the latter is considerably less likely to require expensive repairs."
+msgstr "以精心镶嵌的红宝石板加固，这双沉重的战靴展现了暗面宝石匠大师的高超技艺。它们的做工既适合开赴战场，也适合出席王室宴会，不过后者需要昂贵修理的可能性要小得多。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:292
+msgid "Verdant Sovereign Plate"
+msgstr "翠玉君王板甲"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:292
+msgid "An exquisite creation of Simon the Emerald Gemsmith, this magnificent armor consists of finely sculpted emerald plates adorned with delicate golden foliage. Simon firmly believes that armor should be as beautiful as it is protective, a philosophy more readily appreciated by wealthy nobles than by the monsters they encounter."
+msgstr "祖母绿匠西蒙的精美之作，这副华丽的盔甲由精雕细琢的祖母绿板和精致的金色叶饰组成。西蒙坚信盔甲应当既美丽又能防身，这个理念，富有的贵族比他们遇到的怪物更容易欣赏。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:293
+msgid "Verdant Sovereign Helmet"
+msgstr "翠玉君王头盔"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:293
+msgid "Masterfully fashioned from polished emerald and decorated with intricate golden engravings, this helmet exemplifies Simon's artistic approach to armorcraft. Its elegant contours lend its wearer an air of nobility, regardless of how questionable their ancestry or table manners might be."
+msgstr "这顶头盔用抛光的祖母绿精心制成，饰有繁复的金色雕纹，体现了西蒙对盔甲工艺的艺术追求。优雅的轮廓让佩戴者显得高贵，不管他的出身或餐桌礼仪多么可疑。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:294
+msgid "Verdant Sovereign Boots"
+msgstr "翠玉君王战靴"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:294
+msgid "These remarkable boots feature overlapping emerald plates shaped into graceful, leaf-like patterns and finished with fine golden embellishments. Simon reportedly spent more time perfecting their appearance than most adventurers spend cleaning their boots in an entire lifetime."
+msgstr "这双出色的战靴由层叠的祖母绿板制成，形状如优雅的叶片，再饰以精致的金色点缀。据说西蒙花在打磨它们外观上的时间，比大多数冒险者一辈子擦靴子的时间还多。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:295
+msgid "Celestial Aegis Plate"
+msgstr "天穹神盾板甲"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:295
+msgid "Crafted by Toby the Sapphire Gemsmith, this magnificent plate armor combines finely sculpted sapphires with gilded metalwork and intricate celestial motifs. Toby discovered a means of harnessing the gemstones' natural magical properties, though he remains considerably less successful at convincing his customers that the price is reasonable."
+msgstr "出自蓝宝石匠托比之手，这副华丽的板甲把精雕的蓝宝石与镀金的金属工艺和繁复的星空图案结合起来。托比找到了利用宝石天然魔力的办法，不过他仍然没能成功说服顾客相信价格是合理的。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:296
+msgid "Celestial Aegis Helmet"
+msgstr "天穹神盾头盔"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:296
+msgid "This majestic helmet is fashioned from enchanted sapphire plates and crowned with elaborate golden ornaments resembling the rays of a distant star. Toby claims that its crystalline structure is capable of channeling celestial energies, although he makes no promises regarding the intelligence of the head contained within."
+msgstr "这顶庄严的头盔由附魔的蓝宝石板制成，顶部饰有精美的金色装饰，形如远方星辰的光芒。托比声称它的晶体结构能引导星界能量，不过对于头盔里那颗脑袋的智力，他可不敢打包票。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:297
+msgid "Celestial Aegis Boots"
+msgstr "天穹神盾战靴"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:297
+msgid "Masterfully crafted from magically treated sapphires, these splendid boots reflect light in patterns reminiscent of the night sky. Despite their celestial appearance and remarkable craftsmanship, Toby reminds his customers that walking on clouds requires an entirely different kind of magic."
+msgstr "以魔法处理过的蓝宝石精心打造，这双华丽的战靴反射光线的方式令人想起夜空。尽管外观如星空般美丽，做工也很出色，托比还是提醒顾客：在云上行走需要完全不同的魔法。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:339
+msgid "Bardiche"
+msgstr "宽刃戟"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:339
+msgid "This heavy polearm consists of a broad, crescent-shaped iron blade mounted upon a reinforced wooden shaft. Its rather crude construction favors brute strength over elegance, making it a popular weapon among mercenaries and wandering barbarians. Despite its considerable weight, the bardiche remains surprisingly effective against armored opponents. It is also quite capable of chopping firewood, although the firewood rarely puts up much of a fight."
+msgstr "这种沉重的长柄武器由一片宽阔的新月形铁刃装在加固的木杆上构成。做工相当粗糙，靠蛮力而非优雅取胜，是佣兵和流浪蛮族的热门武器。尽管分量很重，宽刃戟对付披甲对手却出奇地有效。它砍柴也很在行，只不过木柴很少反抗。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:340
+msgid "Steel Bardiche"
+msgstr "钢制宽刃戟"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:340
+msgid "Forged from carefully tempered steel, this superior bardiche features intricate engravings, reinforced fittings, and a finely crafted leather grip. Its improved balance allows experienced warriors to deliver powerful blows with greater precision. Weapons of this quality are frequently commissioned by veteran soldiers who have grown dissatisfied with ordinary iron weaponry. The decorative engravings are considerably easier to appreciate when the blade is not being swung in one's direction."
+msgstr "用精心回火的钢锻造，这把上乘的宽刃戟带有精致的雕纹、加固的配件和做工细致的皮握把。更好的平衡让老练的战士能更精准地发出有力的重击。这种品质的武器常由对普通铁制武器感到不满的老兵订制。当刀刃不是朝你挥来时，上面的装饰雕纹要容易欣赏得多。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:341
+msgid "Elite Bardiche"
+msgstr "精英宽刃戟"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:341
+msgid "Crafted by the finest weaponsmiths of Rivercity, this elegant bardiche is distinguished by its turquoise leather bindings, golden ornaments, and intricate wave patterns adorning its polished steel blade. The golden fish depicted upon its surface symbolizes prosperity and the enduring importance of the Red River to the city's inhabitants. Traditionally carried by distinguished warriors of the river settlements, this weapon combines exceptional craftsmanship with remarkable striking power. Despite its impressive aquatic decorations, it is considerably better suited to fighting monsters than catching fish."
+msgstr "出自河城最优秀的武器匠之手，这把优雅的宽刃戟以青绿色皮绳、金色饰物和抛光钢刃上繁复的波浪花纹著称。刃面上的金鱼象征繁荣，也象征红河对这座城市居民的长久意义。它传统上由河畔聚居地的杰出战士携带，把出色的做工与惊人的打击力结合在一起。尽管有令人印象深刻的水纹装饰，它更适合对付怪物，而不是钓鱼。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:342
+msgid "Royal Bardiche"
+msgstr "皇家宽刃戟"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:342
+msgid "Commissioned for the most distinguished warriors of Xeen's royal households, this magnificent bardiche represents the pinnacle of conventional polearm craftsmanship. Its royal blue enamel, golden heraldic ornaments, and sculpted lion distinguish it from lesser weapons. Despite its ceremonial appearance, the weapon possesses exceptional strength and balance, making it equally suitable for royal processions and desperate battles. Those wishing to borrow one from the royal armory are advised to obtain permission first."
+msgstr "为辛恩王室最杰出的战士订制，这把华丽的宽刃戟代表了常规长柄武器工艺的巅峰。皇家蓝珐琅、金色纹章饰物和雕刻的狮子使它有别于次等武器。尽管外表有仪式感，它的力量和平衡都极为出色，既适合王室游行，也适合殊死战斗。想从王家军械库借一把的人，最好先取得许可。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:343
+msgid "Flamberge"
+msgstr "波刃巨剑"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:343
+msgid "Distinguished by its enormous, flame-shaped blade, this heavy two-handed sword is favored by warriors who prefer overwhelming force to subtle swordsmanship. Its simple iron fittings and leather-wrapped handle reflect a practical approach to weaponsmithing. Despite its unusual appearance, the weapon is remarkably effective when wielded by a sufficiently strong adventurer. Contrary to popular belief, its wavy blade is not the result of an unfortunate accident at the forge."
+msgstr "这把沉重的双手剑以巨大的火焰形剑身著称，受到偏爱压倒性力量而非精巧剑术的战士青睐。简单的铁配件和皮革缠绕的握柄体现了务实的武器制作态度。尽管外形奇特，只要使用者足够强壮，它的效果就出奇地好。与流行的看法相反，它的波浪形剑身并不是铁匠铺里一次不幸事故的结果。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:344
+msgid "Steel Flamberge"
+msgstr "钢制波刃巨剑"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:344
+msgid "Fashioned from carefully tempered steel, this refined flamberge features intricate silver engravings running along its distinctive undulating blade. Its ornate crossguard and reinforced leather grip provide superior balance without sacrificing the tremendous striking power associated with such weapons. Veteran knights and mercenaries frequently commission blades of this quality. The elaborate decorations are primarily intended to impress those fortunate enough to remain on the correct side of the sword."
+msgstr "用精心回火的钢制成，这把精良的波刃巨剑沿着独特的起伏剑身刻有精致的银色雕纹。华丽的护手和加固的皮握把提供了出色的平衡，又不损失此类武器应有的惊人打击力。老骑士和佣兵常订制这种品质的剑。繁复的装饰主要是为了给那些有幸站在剑的正确一侧的人留下深刻印象。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:345
+msgid "Elite Flamberge"
+msgstr "精英波刃巨剑"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:345
+msgid "Among the finest conventional greatswords produced by the weaponsmiths of Xeen, this magnificent flamberge is adorned with golden filigree, crimson leather bindings, and carefully polished rubies. Its remarkable craftsmanship allows the weapon to retain exceptional strength despite the intricate shape of its blade. Such swords are traditionally carried by distinguished champions and members of wealthy noble households. The considerable expense of its decorations often makes repairing the sword more painful than the injuries it inflicts."
+msgstr "在辛恩武器匠打造的常规巨剑中堪称最精良之一，这把华丽的波刃巨剑饰有金色花丝、绯红皮绳和精心抛光的红宝石。出色的做工使它在剑身造型复杂的情况下依然保持非凡的强度。这类剑传统上由杰出的勇士和富有的贵族家族成员携带。装饰的高昂花费，往往让修理这把剑比它造成的伤口更让人心疼。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:346
+msgid "Glaive"
+msgstr "长柄刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:346
+msgid "Consisting of a broad, curved iron blade mounted upon a sturdy wooden shaft, this inexpensive weapon is commonly carried by guards and mercenaries throughout Xeen. Its simple construction makes it relatively easy to maintain, even during extended journeys. The considerable reach of the weapon allows its wielder to keep troublesome creatures at a comfortable distance. Unfortunately, it also makes entering small taverns considerably more troublesome."
+msgstr "一片宽阔的弧形铁刃装在结实的木杆上，这种廉价武器在辛恩各地的卫兵和佣兵中很常见。构造简单，即使长途旅行也相对容易保养。武器的长度能让使用者与麻烦的生物保持舒适的距离。可惜，它也让进入小酒馆变得麻烦得多。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:347
+msgid "Steel Glaive"
+msgstr "钢制长柄刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:347
+msgid "An improved version of the common glaive, this weapon features a carefully forged steel blade and a reinforced shaft wrapped in durable leather. Its superior balance and sturdy construction make it a popular choice among professional soldiers. The additional expense is generally considered worthwhile by those who regularly encounter heavily armored opponents. A broken weapon is rarely appreciated in the middle of a battle."
+msgstr "普通长柄刀的改良版，这件武器配有精心锻造的钢刃和包着耐用皮革的加固刀杆。更好的平衡和结实的构造使它成为职业士兵的热门选择。对于经常遇到重甲对手的人来说，多花的钱通常是值得的。没人喜欢战斗到一半时武器断掉。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:348
+msgid "Riverguard Glaive"
+msgstr "河卫长柄刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:348
+msgid "Crafted by the skilled weaponsmiths of Rivercity, this distinctive glaive bears turquoise bindings and golden ornaments resembling the flowing waters of the Red River. Such weapons are traditionally carried by experienced guards responsible for protecting merchants and travelers along the waterways. Its elegant curved blade reflects a remarkable combination of craftsmanship and martial tradition. Despite its aquatic decorations, the weapon is not particularly useful for catching fish."
+msgstr "出自河城技艺高超的武器匠之手，这把独特的长柄刀饰有青绿色的缠绳和形如红河流水的金色饰物。这类武器传统上由经验丰富的卫兵携带，负责保护沿水路往来的商人和旅人。优雅的弧形刀刃体现了精湛工艺与武艺传统的完美结合。尽管有水纹装饰，它并不特别适合钓鱼。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:349
+msgid "Kalindran Glaive"
+msgstr "卡琳德拉长柄刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:349
+msgid "Fashioned for the elite guardians of Castle Kalindra, this magnificent glaive is adorned with royal blue enamel, golden heraldic ornaments, and a finely polished steel blade. Only the most accomplished weaponsmiths are entrusted with producing arms of such exceptional quality. Its imposing appearance serves as a reminder of the authority and dignity of the Kalindran crown. Those carrying one are advised not to confuse possessing royal equipment with possessing royal authority."
+msgstr "为卡琳德拉城堡的精锐守卫订制，这把华丽的长柄刀饰有皇家蓝珐琅、金色纹章饰物和精心抛光的钢刃。只有最出色的武器匠才有资格制作如此品质的兵器。它威严的外观提醒人们卡琳德拉王冠的权威与尊严。携带它的人最好别把拥有王室装备误认为拥有王室权力。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:350
+msgid "Katana"
+msgstr "武士刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:350
+msgid "An ordinary sword forged in the eastern tradition, distinguished by its curved blade and leather-wrapped handle. Although its craftsmanship is rather modest, it remains a reliable weapon in the hands of a trained swordsman. Such blades are commonly carried by wandering warriors and students of the martial arts. Owning a katana, however, does not automatically make one a master swordsman."
+msgstr "一把按东方传统锻造的普通刀，以弯曲的刀身和皮革缠绕的刀柄为特色。虽然做工相当朴素，在训练有素的剑士手里仍然是件可靠的武器。这种刀常由流浪武士和武术学徒携带。不过，拥有一把武士刀并不会自动让人成为剑术大师。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:351
+msgid "Tempered Katana"
+msgstr "淬火武士刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:351
+msgid "Carefully tempered by an experienced weaponsmith, this katana possesses a considerably finer edge than its more ordinary counterparts. Its polished blade, dark bindings, and angular guard reflect a preference for practicality over decoration. These swords are often entrusted to warriors who have completed their initial training. Their owners are generally expected to know which end of the weapon to hold."
+msgstr "经老练武器匠精心淬火，这把武士刀的锋利程度远胜寻常刀具。抛光的刀身、深色的缠绳和棱角分明的护手，体现了重实用而轻装饰的取向。这类刀通常交给完成了初步训练的战士。它们的主人一般被认为至少知道该握哪一头。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:352
+msgid "Warrior's Katana"
+msgstr "勇士武士刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:352
+msgid "Recognizable by its crimson silk bindings and fearsome tiger-shaped guard, this katana was fashioned for experienced warriors rather than students. Its sturdy blade combines exceptional durability with the precision demanded by eastern swordsmanship. The tiger represents courage and determination in the face of overwhelming odds. Fortunately, the tiger itself requires considerably less feeding than a real one."
+msgstr "以赤红丝绳和凶猛的虎形护手而易于辨认，这把武士刀是为老练的战士而非学徒打造的。结实的刀身兼具出色的耐用性和东方剑术所要求的精准。老虎代表面对压倒性劣势时的勇气和决心。幸好，这只老虎要比真老虎好养得多。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:353
+msgid "Master Katana"
+msgstr "大师武士刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:353
+msgid "The intricate patterns within this finely crafted blade reveal the work of a truly accomplished weaponsmith. Its emerald-green silk bindings and golden dragon ornament symbolize wisdom, strength, and mastery over one's own abilities. Weapons of this quality are highly prized among the practitioners of Kai Wu's ancient martial traditions. The dragon decorating its guard is considerably easier to defeat than the dragons encountered elsewhere in Xeen."
+msgstr "这把精工细作的刀身里的繁复纹样，显露出一位真正出色的武器匠的手笔。翠绿的丝绳和金色的龙饰象征智慧、力量，以及对自身能力的掌控。这种品质的武器在凯吴古老武术传统的修习者中极受珍视。刀护手上装饰的龙，比辛恩其他地方遇到的龙好对付得多。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:354
+msgid "Imperial Katana"
+msgstr "御用武士刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:354
+msgid "Reserved for warriors of exceptional standing, this magnificent katana represents the highest achievements of conventional eastern weaponsmithing. Its flawless blade is adorned with golden floral patterns, while its ivory-colored silk bindings and elaborate fittings reflect the dignity of its intended bearer. Few weapons can rival its remarkable balance and exquisite craftsmanship. Its price alone is sufficient to discourage most aspiring swordsmen from practicing with it."
+msgstr "留给地位非凡的战士，这把华丽的武士刀代表了常规东方武器制作的最高成就。无瑕的刀身饰有金色花纹，象牙色的丝绳和精美的配件体现了预定持有者的尊严。很少有武器能在平衡和工艺的精致上与之匹敌。光是它的价格，就足以让大多数有志成为剑士的人不敢拿它练习。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:355
+msgid "Naginata"
+msgstr "薙刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:355
+msgid "This traditional eastern polearm consists of a slender curved blade mounted upon a long wooden shaft. Its simple construction and considerable reach make it a favored weapon among students of the martial arts. Although lacking the craftsmanship of more expensive weapons, it remains remarkably effective in experienced hands. Beginners are advised to practice outdoors, preferably somewhere without expensive furniture."
+msgstr "这种传统的东方长柄武器由一片纤细的弧形刀刃装在长木杆上构成。简单的构造和很长的攻击距离，使它成为武术学徒喜爱的武器。虽然不如昂贵的武器精致，它在老手手里仍然非常有效。建议初学者在室外练习，最好选一个没有昂贵家具的地方。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:356
+msgid "Steel Naginata"
+msgstr "钢制薙刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:356
+msgid "Forged from carefully tempered steel, this refined naginata features delicate engravings, reinforced metallic fittings, and a durable leather-wrapped shaft. Its superior balance allows skilled warriors to perform graceful and remarkably precise movements. Weapons of this quality are highly valued by experienced practitioners of eastern martial traditions. Its decorative engravings should not be mistaken for instructions on how to use it."
+msgstr "用精心回火的钢锻造，这把精良的薙刀带有精致的雕纹、加固的金属配件和耐用的皮革缠绕刀杆。出色的平衡让熟练的战士能做出优雅而极其精准的动作。这种品质的武器深受东方武术传统的资深习练者推崇。上面的装饰雕纹不要误当成使用说明。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:357
+msgid "Elite Naginata"
+msgstr "精英薙刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:357
+msgid "Combining eastern martial traditions with the exceptional craftsmanship of Rivercity, this elegant naginata is adorned with turquoise bindings, golden fittings, and intricate patterns resembling flowing water. Its carefully balanced blade allows its wielder to deliver swift and precise strikes with remarkable ease. The flowing wave ornaments symbolize adaptability and the importance of remaining composed during battle. The decorative tassels, however, are considerably less composed on windy days."
+msgstr "结合东方武术传统与河城卓越的工艺，这把优雅的薙刀饰有青绿色缠绳、金色配件和形如流水的繁复花纹。精心平衡的刀刃让使用者能轻松地发出迅捷而精准的攻击。流动的波浪饰纹象征适应力，以及在战斗中保持镇定的重要性。不过那些装饰流苏，在有风的日子就镇定得多了。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:358
+msgid "Royal Naginata"
+msgstr "皇家薙刀"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:358
+msgid "Commissioned for warriors of distinguished rank, this magnificent naginata represents the finest achievements of conventional eastern weaponsmithing. Its royal blue enamel, golden heraldic ornaments, and luxurious silk tassels reflect the wealth and prestige of its intended bearer. Beneath its ceremonial appearance lies a weapon of extraordinary balance and precision. Fortunately, the privilege of owning one does not require the adventurer to attend royal ceremonies."
+msgstr "为地位显赫的战士订制，这把华丽的薙刀代表了常规东方武器制作的最高成就。皇家蓝珐琅、金色纹章饰物和奢华的丝质流苏，体现了预定持有者的财富与声望。仪式感的外表之下是一件平衡与精准都非同寻常的武器。幸好，拥有一把这样的薙刀，并不要求冒险者出席王室典礼。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:359
+msgid "Wanderer's Staff"
+msgstr "旅人木杖"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:359
+msgid "Fashioned from sturdy hardwood and reinforced with iron fittings, this simple staff is a common companion among the travelers of Xeen. Its modest construction makes it equally useful for walking along difficult roads and defending oneself against their less welcoming inhabitants. Although it possesses no remarkable qualities, it remains a dependable weapon for those unable to afford anything better. It is also considerably cheaper than hiring a bodyguard."
+msgstr "以结实的硬木制成，用铁配件加固，这根简单的木杖是辛恩旅人的常见伴侣。朴素的构造让它既便于在崎岖的路上行走，也便于抵御路上不太友好的居民。它虽然没有任何出众之处，但对买不起更好东西的人来说，仍然是件可靠的武器。它也比雇一个保镖便宜得多。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:360
+msgid "Three-Section Staff"
+msgstr "三节棍"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:360
+msgid "Originating from the martial traditions of Kai Wu's monastery, this unusual weapon consists of three lacquered wooden sections connected by sturdy metal chains. Its flexibility allows skilled martial artists to perform techniques impossible with an ordinary staff. Although particularly favored by ninjas, mastering its movements requires considerable patience and coordination. Beginners are advised to practice well away from their companions."
+msgstr "起源于凯吴寺院的武术传统，这件奇特的武器由三段上漆的木棍和结实的金属链条连接而成。灵活的特性让熟练的武者能做出普通木杖做不到的招式。尽管特别受忍者喜爱，掌握其招式需要相当的耐心和协调。建议初学者在远离同伴的地方练习。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:361
+msgid "Amberbark Staff"
+msgstr "琥珀树皮杖"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:361
+msgid "Carved from the ancient trees of the Aging Forest, this remarkable staff is fashioned in the tradition of the woodland druids. Its intertwined branches cradle a magnificent piece of amber containing an insect preserved from a forgotten age. The druids believe that the amber embodies the enduring memory of the forest and its countless generations of life. The insect itself has remained remarkably uncommunicative on the matter."
+msgstr "用衰老森林的古树雕成，这根非凡的木杖按林地德鲁伊的传统制作。盘绕的枝条托着一块华美的琥珀，里面封存着一只来自被遗忘年代的昆虫。德鲁伊相信这块琥珀体现了森林以及无数代生命的不朽记忆。至于那只昆虫，它对此事一直保持着出奇的沉默。"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:362
+msgid "Astral Conduit Staff"
+msgstr "星界导能杖"
+
+#: assets_dev/worlds/xeen/data_tables/items.txt:362
+msgid "Developed by the scholars of the Tower of High Magic, this extraordinary staff incorporates concentric metallic rings surrounding a carefully suspended crystalline core. Its unusual construction reflects centuries of experimentation with the mysterious forces governing Xeen's magical energies. Few craftsmen outside the Tower understand how its intricate mechanisms function, and fewer still would dare to dismantle one. Replacement parts are, regrettably, not available at the local blacksmith."
+msgstr "由高等魔法之塔的学者研制，这根非凡的法杖包含同心的金属环，环绕着一颗精心悬浮的晶体核心。奇特的构造反映了几百年来对支配辛恩魔法能量的神秘力量的探索。塔外几乎没有工匠懂得它精巧的机关是如何运作的，敢拆开它的人就更少了。遗憾的是，本地铁匠铺没有备用零件。"
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:41601
+msgid "Ah! A Soulbox! You have done well. I will hide in the box while you take me to Sheltem. Once you are in his presence, throw the box to the ground and I will come out and fight him. Be careful. If you lose the box or are killed, Xeen is doomed. And take my blade, Axiom: I will have no room for it in the box."
+msgstr "啊！灵魂盒！你们做得好。我将躲进盒子里，你们带我去见谢尔特姆。一旦到了他面前，就把盒子摔在地上，我会出来与他战斗。小心。如果你们丢了盒子或者被杀，辛恩就完了。还有，拿上我的剑“公理”：盒子里没有它的地方。"
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:41968
+msgid "The coffin's lid slides back and a man sits up, blinking. \"Allow me to introduce myself. I am Prince Roland, brother to King Burlock. I must thank you for freeing me from that stasis chamber Alamar put me in. Queen Kalindra and I are destined to marry on the cloud world above Darkstone Tower. You hold the key to the Tower, but you will need a key to open the way to the cloud world above it. That key can be found in the Southern Sphinx on the other side of the world. I have here the Amulet of the Southern Sphinx. Take it. I must return to my brother and prepare for the wedding. And take Destiny, my blade. I shall carry flowers from now on.\""
+msgstr "棺材的盖子滑开，一个男人坐起身来，眨着眼睛。“请允许我自我介绍。我是罗兰德王子，伯洛克国王的兄弟。我必须感谢你们把我从阿拉玛关我的静滞舱里放出来。卡琳德拉女王和我注定要在暗石塔上方的云中世界结婚。你们持有塔的钥匙，但还需要一把钥匙来打开通往它上方云中世界的路。那把钥匙在世界另一面的南方斯芬克斯里。我这里有南方斯芬克斯护身符。拿着它。我必须回到我兄弟那里，准备婚礼。还有，拿上我的剑“命运”。从今往后，我只拿花。”"
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:43151
+msgid "You have slain the monsters of the lake! Here, I insist you take this as a token of my appreciation: Tidebreaker. My grandfather netted it out of the lake and never dared fish with it. And my boat is yours whenever you want the island."
+msgstr "你们杀死了湖中的怪兽！这里，我坚持要你们收下这个，作为我感谢的心意：破潮者。我祖父从湖里把它网了上来，却从来不敢用它钓鱼。你们想去岛上时，我的船随时归你们用。"
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:43401
+msgid "You have recovered the Holy Book of Elvenkind! The entire Elf kingdom thanks you. Please accept this gold as a reward, and Silverbough, the Glaive of Elvenkind: the temple has kept it for a hand worthy of it. And ask me about the Spirit: I can teach it to the rank of Master."
+msgstr "你们找回了精灵圣书！整个精灵王国感谢你们。请接受这些金币作为奖励，还有精灵一族的长柄刀“银枝”：神殿一直把它留给配得上它的人。还可以向我询问灵魂魔法：我可以教到大师级。"
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:44709
+msgid "Xenoc falls, still in the middle of a sentence about his betters. His naginata, Scorpion, the Sting of Sandcaster, clatters to the floor beside him."
+msgstr "克塞诺克倒下了，话还停在一句关于他的上级的话中间。他的薙刀“蝎子”，沙堡镇之刺，哐当一声掉在他身旁的地上。"
+
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:44852
+msgid "Oh, thank the Gods! You have the Chalice. For saving my life, I dub thee royal taste testers and give you this treasure, and Sundering, the great axe of the Clan Kings. My arms are too old for it, and my heirs too young."
+msgstr "哦，感谢众神！你们拿到了圣杯。为了救我的命，我封你们为皇家试饮官，并赠予你们这份宝藏，还有族王的巨斧“碎岳”。我的胳膊太老，扛不动它，我的继承人又太年轻。"

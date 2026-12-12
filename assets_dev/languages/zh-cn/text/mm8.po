@@ -1186,3 +1186,7 @@ msgid ""
 "Excellent work! By thwarting the Destroyer of Worlds, you have pulled your world from the brink of unending oblivion. Not only may life continue, but a new peace reigns over Jadame. The mighty alliance you forged will see to the land's restoration and eventual prosperity."
 msgstr ""
 "干得漂亮！你阻止了世界毁灭者，把你的世界从永恒湮灭的边缘拉了回来。生命不仅得以延续，贾丹姆也迎来了新的和平。你缔造的强大同盟将负责这片土地的重建与最终的繁荣。"
+
+#: assets_dev/worlds/mm8/events/maps/out05_mmmerge.lua:27
+msgid "You have cleared the Dragon Slayer training camp"
+msgstr "你已肃清了屠龙者训练营"

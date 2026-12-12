@@ -98234,6 +98234,10 @@ msgid "Lichs'"
 msgstr "巫妖的"
 
 # imported from packs (base v1.21)
+#: assets_dev/engine/rulesets/maw/patches/special_item_enchants.txt
+msgid "WarriorMage'"
+msgstr "战法师的"
+
 #: assets_dev/engine/rulesets/maw/patches/special_item_enchants.txt:54
 msgid "Paladins'"
 msgstr "圣武士的"
@@ -122345,3 +122349,483 @@ msgstr "商人"
 #~ msgid ""
 #~ "The village of Rust will always be in your debt for finding the Ancient Troll Home."
 #~ msgstr "铁锈镇将永远感激你找到了巨魔古老家园。"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "longsword"
+msgstr "长剑"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Chainmail "
+msgstr "锁甲"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Plate mail "
+msgstr "板甲"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Small Shield "
+msgstr "小盾牌"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "letter"
+msgstr "信件"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Poppysnaps "
+msgstr "罂粟花"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Dragon's eye"
+msgstr "龙之眼"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Meteorite fragment"
+msgstr "陨星碎片"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Fae dust"
+msgstr "非尔之尘"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Vial of Ooze endoplasm"
+msgstr "粘液之瓶"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Golem parts "
+msgstr "人偶肢体"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "horned helm"
+msgstr "守护头盔"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "ore"
+msgstr "矿石"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "control cube"
+msgstr "控制方块"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "crate "
+msgstr "木箱"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "oscillation overthruster"
+msgstr "振荡器"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "long sword"
+msgstr "长剑"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "two-handed sword"
+msgstr "双手剑"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "broadsword"
+msgstr "宽刃剑"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "cutlass"
+msgstr "短刀"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "long dagger"
+msgstr "长匕首"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "two-handed axe"
+msgstr "双手斧"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "spear"
+msgstr "长矛"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "halberd"
+msgstr "戟"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "trident"
+msgstr "三叉戟"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "crossbow"
+msgstr "十字弓"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "mace"
+msgstr "钉锤"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "club"
+msgstr "棍棒"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "staff"
+msgstr "手杖"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "blaster"
+msgstr "榴弹枪"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "blaster rifle"
+msgstr "榴弹枪"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "leather armor"
+msgstr "皮甲"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "chain mail"
+msgstr "锁甲"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "plate mail"
+msgstr "板甲"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "large shield"
+msgstr "大盾"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "small shield"
+msgstr "小盾牌"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "hat"
+msgstr "布帽"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "crown"
+msgstr "头冠"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "wand"
+msgstr "魔杖"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "leather pouch"
+msgstr "皮囊"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "hourglass"
+msgstr "时间沙漏"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "chalice"
+msgstr "圣杯"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "horn"
+msgstr "角"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "crystal ball"
+msgstr "水晶球"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "ankh"
+msgstr "十字架"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "tiger statuette"
+msgstr "虎像"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "bear statuette"
+msgstr "熊像"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "wolf statuette"
+msgstr "狼像"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "eagle statuette"
+msgstr "鹰像"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "dragon statuette"
+msgstr "龙像"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "dragon claw"
+msgstr "龙爪"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "black pearl"
+msgstr "黑珍珠"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "white pearl"
+msgstr "白珍珠"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "rose"
+msgstr "玫瑰花"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "gong"
+msgstr "锣"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "bone"
+msgstr "骨头"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "crystal skull"
+msgstr "水晶头骨"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "shovel"
+msgstr "铲"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "quill"
+msgstr "羽毛笔"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "pyramid"
+msgstr "金字塔"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "map"
+msgstr "地图"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "chime"
+msgstr "钟琴"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "tooth"
+msgstr "牙齿"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "flute"
+msgstr "长笛"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "magic lamp"
+msgstr "神灯"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "apple"
+msgstr "苹果"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "gem"
+msgstr "宝石"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "herb"
+msgstr "草药"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "2 handed sword"
+msgstr "双手剑"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Two handed axe"
+msgstr "双手斧"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Long bow"
+msgstr "长弓"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Blaster Pistol"
+msgstr "爆能手枪"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Mushrooms"
+msgstr "蘑菇"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Toadstool"
+msgstr "毒菌"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Empty Potion Bottle"
+msgstr "空药剂瓶"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "small pile of coins"
+msgstr "一小堆硬币"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "medium pile of coins"
+msgstr "一堆硬币"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "large pile of coins"
+msgstr "一大堆硬币"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Enchanted Amulets"
+msgstr "魔法护身符"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Rose petals "
+msgstr "玫瑰花瓣"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Vial of Troll's Blood"
+msgstr "巨魔血瓶"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Peacock Feather Quill"
+msgstr "孔雀羽毛笔"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Sealed Letter"
+msgstr "未拆开的信"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Painting 1"
+msgstr "画像1"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Painting 2"
+msgstr "画像2"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Painting 3"
+msgstr "画像3"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Jar with Magic Dust"
+msgstr "魔尘罐"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Bottle of Poison"
+msgstr "毒药瓶"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Musical Instrument 1"
+msgstr "乐器1"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Musical Instrument 2"
+msgstr "乐器2"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Musical Instrument 3"
+msgstr "乐器3"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Floor Tile"
+msgstr "地砖"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Reptilian Egg"
+msgstr "爬虫蛋"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Castle in a Bottle"
+msgstr "瓶中城堡"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Deck of Cards (Arcomage)"
+msgstr "魔幻牌牌组"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Wet Suit"
+msgstr "潜水服"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Lich Jar Case"
+msgstr "巫妖之瓶盒"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Good half of amulet"
+msgstr "护身符的善良半片"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "evil half of amulet"
+msgstr "护身符的邪恶半片"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "empty lich jar"
+msgstr "空的巫妖之瓶"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "long bow"
+msgstr "长弓"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "war hammer"
+msgstr "战锤"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "cape"
+msgstr "披风"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "keyring"
+msgstr "钥匙戒指"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Mystery Cube"
+msgstr "神秘立方体"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "glass shard"
+msgstr "玻璃碎片"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "horse shoe"
+msgstr "马蹄铁"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "lock picks"
+msgstr "开锁器"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "four leafed clover"
+msgstr "四叶草"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "jewelled egg"
+msgstr "宝石蛋"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "living heart"
+msgstr "活体心脏"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "A small pile of gold"
+msgstr "一小堆金币"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "A pile of gold"
+msgstr "一堆金币"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "a large pile of gold"
+msgstr "一大堆金币"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "rat's tail"
+msgstr "鼠尾"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Infused rod"
+msgstr "注魔棒"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Wisp wrappings"
+msgstr "鬼火裹布"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "Black and white potion"
+msgstr "黑白药剂"
+
+#: assets_dev/engine/data_tables/object_list.txt
+msgid "MM9 Treasure Bag"
+msgstr "九代宝藏袋"
+
+#: assets_dev/engine/data_tables/decoration_data.txt:555
+msgid "tree69"
+msgstr "树"
