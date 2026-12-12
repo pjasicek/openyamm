@@ -43,6 +43,7 @@ packages:
       # The optional rulesets (engine/rulesets/<id>, devdocs/maw/HANDOFF.md): small text and YAML, one pack. They
       # live in the engine package because releases up to 1.10 accept only /engine and /worlds/<id> mounts.
       rulesets:          {buckets: 1}
+      layers:            {buckets: 1}
       # The text of every language pack (languages/<id>/language.yml and text/): small, always installed.
       languages:         {buckets: 1}
   # Every world; a world entry below replaces single domains or the core list.
