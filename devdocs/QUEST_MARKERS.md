@@ -7,8 +7,9 @@ both share the marker states, the glyphs (`engine/sprites/quest_marker_*.png`, t
 
 ## Where it shows
 
-- Over the door of a house on the current map whose resident shows a hand-in topic: floating in the world, and on the
-  journal's Map view (both map styles). Not on the minimap (user, 2026-12-08).
+- Over the door of a house on the current map whose resident shows a hand-in topic, on the journal's Map view only
+  (both map styles). Not on the minimap (user, 2026-12-08), and no longer floating over the door in the world
+  (user, 2026-12-12: a `?` hanging in the sky over a distant house read as a glitch).
 - Over a placed NPC (a map actor with an `npc.txt` id), as MM9's head markers.
 
 On the journal map the `?` is about a house wide at the map's zoom (640 world units), kept between 6 and 14 logical
@@ -53,14 +54,17 @@ At export time (2026-12-08), 182 topic events hand in quests; 11 are unknown.
   residents (`collectSelectableResidentNpcIds`, so NPCs sent away or moved count as the house dialogue counts them).
 - `IGameplayWorldRuntime::houseDoors()` (`game/gameplay/HouseDoors.*`): the current map's doors, from the map
   script's `enter_house` context actions and the faces and decorations carrying those events (centre, top, facing).
+  A decoration counts by the event its click runs (`scriptEventId()`), never by its cog number: MM7 fruit trees and
+  flowers have cogs equal to house events (39 doors on seven MM7/MM8 maps were pulled off their houses until
+  2026-12-11).
 - `GameSession::updateQuestHandInMarkerCache` runs each gameplay update next to MM9's. It rebuilds only when its stamp
   changes (the party's dialogue revision, which now also counts NPC topic, house and availability changes in
   `CampaignState`; the map; its NPC actors) or when an item a hand-in checks comes or goes (its count is watched).
   Each door keeps the quests behind it (`QuestMarkerDoor::handIns`: resident, QBit, state) for the popup.
   Measured on Dagger Wound: about 4 µs a frame, 0.3 ms a rebuild; the first rebuild that needs a topic's
   `canShowTopic` loads the global script into the cache's own Lua state once (about 10 ms).
-- Drawing: the actor and door batches of `OutdoorBillboardRenderer`/`IndoorRenderer` (`questMarkerDoorPoint` in
-  `QuestMarkerGeometry.h`) and the journal map in `GameplayPartyOverlayRenderer` (`renderJournalQuestMarkerDoors`,
+- Drawing: the actor batches of `OutdoorBillboardRenderer`/`IndoorRenderer` (`QuestMarkerGeometry.h`) and the
+  journal map in `GameplayPartyOverlayRenderer` (`renderJournalQuestMarkerDoors`,
   `renderJournalQuestMarkerPopup`), with the `quest-marker` HUD icon (`engine/icons_x2`, the `?` sprite downscaled
   to 32 px).
 
@@ -68,7 +72,7 @@ At export time (2026-12-08), 182 topic events hand in quests; 11 are unknown.
 
 - Unit tests: `QuestHandInMarkerTests.cpp`, and the exporter case in `LegacyLuaExportTests.cpp` (real MM8
   `Global.EVT`).
-- In the game: `--world mm8 --map out01.odm`, console `qbit set 85` gives a gold `?` over Dadeross' hall
-  (event 197, about 9471 6464); `qbit set 3` turns it grey. A menu tour with `action: map_book` and
+- In the game: `--world mm8 --map out01.odm`, console `qbit set 85` gives a gold `?` over Dadeross' hall on
+  the journal map (event 197, about 9471 6464); `qbit set 3` turns it grey. A menu tour with `action: map_book` and
   `pointer_move: [808, 413]` shows the journal popup. Indoors: `d17.blv`, `qbit set 157` and `qbit set 158`,
   Jerin Flame-eye's door (event 131).

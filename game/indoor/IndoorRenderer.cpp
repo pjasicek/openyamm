@@ -9587,32 +9587,19 @@ void IndoorRenderer::renderActorPreviewBillboards(
         {Mm9QuestMarkerState::Trainer},
     }};
 
-    // House doors with a quest hand-in (QuestHandInMarkers.h), not in the water's reflection.
-    const std::span<const QuestMarkerDoor> doorMarkers = pGameSession != nullptr && pReflection == nullptr
-        ? std::span<const QuestMarkerDoor>(pGameSession->questMarkerDoors())
-        : std::span<const QuestMarkerDoor>();
-    const auto doorMarkerDistance = [&cameraPosition](const QuestMarkerDoor &marker)
-    {
-        return std::hypot(marker.door.x - cameraPosition.x, marker.door.y - cameraPosition.y,
-            marker.door.z - cameraPosition.z);
-    };
+    // Only actors carry a marker in the world; house doors with a hand-in show it on the journal map alone.
     const bool hasVisibleQuestMarker =
         pGameSession != nullptr
         && pSettings != nullptr
         && pSettings->questMarkers
-        && (std::any_of(
-                drawItems.begin(),
-                drawItems.end(),
-                [pGameSession](const BillboardDrawItem &drawItem)
-                {
-                    return questMarkerAlpha(std::sqrt(drawItem.distanceSquared)) > 0
-                        && !questMarkerTextureName(pGameSession->questMarkerForActor(drawItem.actorIndex)).empty();
-                })
-            || std::any_of(doorMarkers.begin(), doorMarkers.end(),
-                [&doorMarkerDistance](const QuestMarkerDoor &marker)
-                {
-                    return questMarkerAlpha(doorMarkerDistance(marker)) > 0;
-                }));
+        && std::any_of(
+            drawItems.begin(),
+            drawItems.end(),
+            [pGameSession](const BillboardDrawItem &drawItem)
+            {
+                return questMarkerAlpha(std::sqrt(drawItem.distanceSquared)) > 0
+                    && !questMarkerTextureName(pGameSession->questMarkerForActor(drawItem.actorIndex)).empty();
+            });
 
     if (hasVisibleQuestMarker)
     {
@@ -9625,39 +9612,10 @@ void IndoorRenderer::renderActorPreviewBillboards(
             batch.pTexture = findBillboardTexture(std::string(questMarkerTextureName(batch.state)), 0);
         }
 
-        // Each marker as (world point at its origin, state, distance): the actors', then the doors'.
-        struct QuestMarkerPlacement
-        {
-            bx::Vec3 origin;
-            Mm9QuestMarkerState state = Mm9QuestMarkerState::None;
-            float distance = 0.0f;
-        };
-
-        std::vector<QuestMarkerPlacement> placements;
-
         for (const BillboardDrawItem &drawItem : drawItems)
         {
+            const Mm9QuestMarkerState markerState = pGameSession->questMarkerForActor(drawItem.actorIndex);
             const float distance = std::sqrt(drawItem.distanceSquared);
-            const float scale = questMarkerWorldScale(distance);
-            placements.push_back({
-                {static_cast<float>(drawItem.x), static_cast<float>(drawItem.y),
-                    drawItem.questMarkerZ + questMarkerOriginOffset(scale)},
-                pGameSession->questMarkerForActor(drawItem.actorIndex),
-                distance,
-            });
-        }
-
-        for (const QuestMarkerDoor &marker : doorMarkers)
-        {
-            const float distance = doorMarkerDistance(marker);
-            const GameplayWorldPoint point = questMarkerDoorPoint(marker.door, questMarkerWorldScale(distance));
-            placements.push_back({{point.x, point.y, point.z}, marker.state, distance});
-        }
-
-        for (const QuestMarkerPlacement &placement : placements)
-        {
-            const Mm9QuestMarkerState markerState = placement.state;
-            const float distance = placement.distance;
             const uint8_t alpha = questMarkerAlpha(distance);
             const auto batchIterator = std::find_if(
                 questMarkerBatches.begin(),
@@ -9675,8 +9633,12 @@ void IndoorRenderer::renderActorPreviewBillboards(
                 continue;
             }
 
-            const float halfExtent = questMarkerHalfExtent(questMarkerWorldScale(distance));
-            const bx::Vec3 center = transformIndoorPoint(placement.origin, pViewMatrix);
+            const float scale = questMarkerWorldScale(distance);
+            const float halfExtent = questMarkerHalfExtent(scale);
+            const bx::Vec3 center = transformIndoorPoint(
+                {static_cast<float>(drawItem.x), static_cast<float>(drawItem.y),
+                    drawItem.questMarkerZ + questMarkerOriginOffset(scale)},
+                pViewMatrix);
             const bx::Vec3 right = {halfExtent, 0.0f, 0.0f};
             const bx::Vec3 up = {0.0f, halfExtent, 0.0f};
             std::vector<LitBillboardVertex> &vertices = batchIterator->vertices;

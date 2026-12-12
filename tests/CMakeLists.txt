@@ -608,6 +608,7 @@ add_executable(openyamm_runtime_tests
     IndoorDecorationInteractionTests.cpp
     OutdoorLightingProbeRuntimeTests.cpp
     OutdoorEventSpellProjectileTests.cpp
+    QuestMarkerDoorRuntimeTests.cpp
     OutdoorClassicMechanismTests.cpp
     MawSync37601b87SpellRuntimeTests.cpp
     MawSync37601b87RepairIdentifyRuntimeTests.cpp

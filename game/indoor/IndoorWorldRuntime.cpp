@@ -16694,11 +16694,9 @@ std::vector<GameplayHouseDoor> IndoorWorldRuntime::houseDoors() const
 
     for (const IndoorEntity &entity : m_pIndoorMapData->entities)
     {
-        // A decoration's door: its top is not known here, so the marker floats a little above its foot.
-        for (const uint16_t eventId : {entity.eventIdPrimary, entity.eventIdSecondary})
-        {
-            collector.add(eventId, float(entity.x), float(entity.y), float(entity.z) + 160.0f);
-        }
+        // A decoration's door is the event a click runs, never its cog number (eventIdPrimary). Its top is not known
+        // here, so the marker floats a little above its foot.
+        collector.add(entity.scriptEventId(), float(entity.x), float(entity.y), float(entity.z) + 160.0f);
     }
 
     return collector.doors();
