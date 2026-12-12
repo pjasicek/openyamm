@@ -6,11 +6,11 @@
 # (world_effects).
 objects:
   # The Blaster Cannon's shot (11202; the user, 2026-11-28: "the impact should be energy explosion, projectile should
-  # be energy"): a crackling plasma orb and a plasma blast as wide as its 512 burst; cyan light in flight, a wide
-  # blue-white flash at the blast.
+  # be energy"): a crackling plasma orb and a plasma blast as wide as its 512 burst; the regular blaster's red light
+  # in flight and a wider red-orange flash at the blast.
   HH cannon plasma orb:
     flight: openyamm:fx/projectile/plasma_orb
     impact: openyamm:fx/impact/plasma_blast
     sprite: hidden
-    light: {rgb: [110, 190, 255], radius: 300}
-    impact_light: {rgb: [150, 205, 255], radius: 720}
+    light: {rgb: [255, 60, 40], radius: 300}
+    impact_light: {rgb: [255, 100, 60], radius: 720}
