@@ -9,6 +9,7 @@
 
 #include <chrono>
 #include <filesystem>
+#include <limits>
 #include <optional>
 #include <string>
 
@@ -124,6 +125,13 @@ TEST_CASE("solo hud: recovery and buff sweeps run from 0 to 1")
     CHECK(soloRecoveryProgress(0.5f, 0) == doctest::Approx(1));
     CHECK(soloBuffSpent(30, 120) == doctest::Approx(0.75f));
     CHECK(soloBuffSpent(10, 0) == doctest::Approx(0));
+    // A buff's rim (game seconds): plain above an hour, amber from an hour, red (pulsing) in the last ten minutes.
+    CHECK(soloBuffExpiry(7200) == SoloBuffExpiry::Lasting);
+    CHECK(soloBuffExpiry(3601) == SoloBuffExpiry::Lasting);
+    CHECK(soloBuffExpiry(3600) == SoloBuffExpiry::Soon);
+    CHECK(soloBuffExpiry(601) == SoloBuffExpiry::Soon);
+    CHECK(soloBuffExpiry(600) == SoloBuffExpiry::Ending);
+    CHECK(soloBuffExpiry(std::numeric_limits<float>::infinity()) == SoloBuffExpiry::Lasting);
 
     // The unit frame's medallion overlaps the box's left end and the bars sit inside the box.
     const SoloUnitFrameLayout layout = soloUnitFrameLayout();

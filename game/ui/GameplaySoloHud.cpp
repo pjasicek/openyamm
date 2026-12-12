@@ -68,7 +68,9 @@ constexpr uint32_t TileEdge = abgr(0xa58f5f);
 constexpr uint32_t TrailFill = abgr(0xe4c793);
 constexpr uint32_t ReservedFill = abgr(0x0d1a14, 0xd0);
 constexpr uint32_t ShieldLine = abgr(0x4ad2f0);
-constexpr uint32_t Expiring = abgr(0xf2c66b);
+// A buff tile's rim as it runs out (soloBuffExpiry): amber under an hour, red in its last ten minutes (game time).
+constexpr uint32_t ExpirySoonEdge = abgr(0xf2b54a);
+constexpr uint32_t ExpiryEndingEdge = abgr(0xff4a36);
 constexpr uint32_t TextOutline = abgr(0x050708);
 constexpr uint32_t ClassText = abgr(0xd9d2b6);
 
@@ -171,13 +173,6 @@ std::optional<GameplayHudTextureHandle> glowTexture(GameplayUiRuntime &ui, float
     return texture;
 }
 
-std::string durationText(float seconds)
-{
-    const int whole = int(std::ceil(std::max(seconds, 0.0f)));
-    return whole >= 3600 ? std::to_string((whole + 3599) / 3600) + "h"
-        : whole >= 60 ? std::to_string((whole + 59) / 60) + "m" : std::to_string(whole) + "s";
-}
-
 // One tile of the buff rows: what it shows and where it points.
 struct BuffTile
 {
@@ -188,10 +183,12 @@ struct BuffTile
     bool debuff = false;
     GameplayHudPointerTarget target;
     // A solo run's talent state (Onslaught, Cheat Death): an item icon (the talents' own), a count in the corner
-    // (stacks), and a cooldown the tile shows dimmed with its time.
+    // (stacks), and a cooldown the tile shows dimmed. Their timers are seconds long, so their rims do not warn
+    // (`expiryRim`): Onslaught would pulse all the time.
     std::string itemIcon;
     std::string corner;
     float cooldownSeconds = 0;
+    bool expiryRim = true;
 };
 
 void drawItemIcon(GameplayScreenRuntime &context, const std::string &iconName, const GameplayObsidianRect &icon);
@@ -380,6 +377,7 @@ std::pair<std::vector<BuffTile>, std::vector<BuffTile>> buffTiles(const Party &p
         tile.itemIcon = "talent_onslaught";
         tile.remainingSeconds = talents.onslaughtSeconds;
         tile.corner = std::to_string(talents.onslaughtStacks);
+        tile.expiryRim = false;
         tile.target = {GameplayHudPointerTargetType::PersonalBuffs, memberIndex};
         talentTiles.push_back(std::move(tile));
     }
@@ -390,6 +388,7 @@ std::pair<std::vector<BuffTile>, std::vector<BuffTile>> buffTiles(const Party &p
         tile.itemIcon = "talent_cheat_death";
         tile.remainingSeconds = talents.cheatDeathSeconds;
         tile.cooldownSeconds = talents.cheatDeathSeconds > 0.0f ? 0.0f : talents.cheatDeathCooldown;
+        tile.expiryRim = false;
         tile.target = {GameplayHudPointerTargetType::PersonalBuffs, memberIndex};
         talentTiles.push_back(std::move(tile));
     }
@@ -481,24 +480,50 @@ void renderTile(GameplayScreenRuntime &context, const SoloPainter &painter, cons
     {
         GameplayUiSkin::renderTexture(context, tile.icon, resolved(box, painter.scale()));
     }
-    if (!tile.debuff && tile.remainingSeconds > 0)
+    // No timer text (unreadable at the tile's size): the sweep and the rim tell the time left, hovering the exact time.
+    const bool timed = !tile.debuff && tile.remainingSeconds > 0;
+    const SoloBuffExpiry expiry = timed && tile.expiryRim ? soloBuffExpiry(tile.remainingSeconds)
+        : SoloBuffExpiry::Lasting;
+    SoloPainter::Quads quads;
+    if (timed)
     {
         const float spent = soloBuffSpent(tile.remainingSeconds, longestSeen(context, tile.key, tile.remainingSeconds));
-        painter.fill({box.x, box.y, box.width, box.height * spent}, abgr(0x06080a, 0x9e));
-        painter.text("SMALLNUM", 5.4f, tile.remainingSeconds < 30 ? Expiring : Ivory,
-            durationText(tile.remainingSeconds), x + size / 2, y + size + 0.8f, 1);
+        painter.addFill(quads, {box.x, box.y, box.width, box.height * spent}, abgr(0x06080a, 0x9e));
     }
     if (tile.cooldownSeconds > 0)
     {
-        // Spent for now: veiled, its time to ready below.
-        painter.fill(box, abgr(0x06080a, 0xb4));
-        painter.text("SMALLNUM", 5.4f, Ivory, durationText(tile.cooldownSeconds), x + size / 2, y + size + 0.8f, 1);
+        // Spent for now: veiled until ready.
+        painter.addFill(quads, box, abgr(0x06080a, 0xb4));
     }
+    if (expiry == SoloBuffExpiry::Ending)
+    {
+        // The last ten minutes: the icon fades into the tile and back once a second, a veil of the tile's own colour
+        // whose alpha moves in eight steps, so the HUD palette gains at most eight shades.
+        const float phase = float(context.animationTicks() % 128) / 128.0f;
+        const float fade = 0.5f - 0.5f * std::cos(phase * 6.2831853f);
+        const uint32_t step = uint32_t(std::lround(fade * 7.0f));
+        if (step > 0)
+        {
+            painter.addFill(quads, box, abgr(0x1b1f22, step * 0x1c));
+        }
+    }
+    if (expiry == SoloBuffExpiry::Lasting)
+    {
+        painter.addFrame(quads, box, tile.debuff ? DebuffEdge : TileEdge);
+    }
+    else
+    {
+        // A double rim in the warning colour, readable at a glance.
+        const uint32_t edge = expiry == SoloBuffExpiry::Soon ? ExpirySoonEdge : ExpiryEndingEdge;
+        const float line = std::max(1.0f, std::round(painter.scale() * 0.6f));
+        painter.addFrame(quads, box, edge);
+        painter.addFrame(quads, {box.x + line, box.y + line, box.width - 2 * line, box.height - 2 * line}, edge);
+    }
+    painter.submit(quads);
     if (!tile.corner.empty())
     {
         outlinedText(painter, "SMALLNUM", 6.4f, Ivory, tile.corner, x + size - 1.0f, y + size - 7.2f, 2);
     }
-    painter.frame(box, tile.debuff ? DebuffEdge : TileEdge);
 }
 
 void renderMeter(GameplayScreenRuntime &context, const SoloPainter &painter, const SoloHudRect &area, float amount,

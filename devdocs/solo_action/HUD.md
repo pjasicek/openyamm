@@ -143,6 +143,15 @@ panels no longer answer there. A timed potion effect shows the buff it matches: 
 Heroism, Bless, Stoneskin ...), regeneration Regeneration's, an immunity the spell that cures its first condition; a
 skill bonus keeps the generic potion art.
 
+**Time left (2026-12-12).** The tiles carry no timer text: at 17 units it was unreadable. The time left shows as the
+dark sweep and the rim (`soloBuffExpiry` in `SoloHudLayout.h`, game time, which runs 30 times real time): the plain
+brass rim above an hour (no green "healthy" rim, so a row of long buffs stays quiet and only the ones that need
+recasting stand out), a double amber rim from an hour (two real minutes), a double red rim in the last ten minutes
+(twenty real seconds, the potions' own expiry warning) with the icon fading into the tile and back once a second (one
+veil quad in the tile's own batch; its alpha moves in eight steps, so the HUD palette gains at most eight shades).
+Onslaught and Cheat Death keep the brass rim: their timers are seconds long. The exact time is on hover or inspect.
+The rows sit one tile plus the gap apart now that no timer line runs under them.
+
 **Icons and gaps.**
 - Debuff icons reuse the enemy bar's `obsidian_debuff_*` set (stun, paralyze, fear, slow, shrink, dark grasp, charm and
   the rest).
