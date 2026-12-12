@@ -1,0 +1,45 @@
+# Mark Prey (PHASE4_COMMAND.md): the hero's hit marks the monster for 5 s and sends the pets at it (the party's Attack
+# command); the Attack ends with the mark. A boss target (affix 13) that one punch does not kill, held in place.
+id: summoner.command_mark_prey
+title: "Summoner Command path, MAW solo: Mark Prey sends the pet at the hero's target for 5 s"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw, solo, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 60
+            accuracy: 900
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - console: {line: "talent mark_prey 3", expect_contains: "mark_prey rank 3"}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 9000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 3.0}
+  - spawn_actor: {monster_id: 195, x: -9528, y: -11319, z: 200, boss_affix: 13}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {count: 1, attacking: false, report: true}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      actor_count: {monster_id: 195, hurt: true, min: 1}
+  # The pet goes for it (the Attack command).
+  - assert:
+      summoned_pets: {count: 1, attacking: true, fighting: true, report: true}
+  - console: {line: "talent list", expect_not_contains: "mark 0 for"}
+  # Five seconds after the hit the mark ends, and the Attack with it.
+  - advance_runtime: {seconds: 5.0}
+  - assert:
+      summoned_pets: {count: 1, attacking: false, report: true}

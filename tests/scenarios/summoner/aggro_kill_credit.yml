@@ -1,0 +1,39 @@
+# A pet's kill is the party's (devdocs/hotn/CLASSES.md "Monsters and pets", "Kills"): outdoors under Standard, a
+# Grandmaster's Beast and Fiend kill a lizardman soldier that comes for the party (a headless party does not fight):
+# the party gets its experience, and the corpse gives up its gold (1d6) when searched.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggro_kill_credit.yml --scenario-no-color
+id: summoner.aggro_kill_credit
+title: "Summoner pets: a pet's kill gives the party its experience and a corpse to search"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - setup_shortcut: {kind: set_experience, value: 0}
+  - play_lua: {source: 'remember("gold", gold())'}
+  - spawn_actor: {monster_id: 4, x: -9128, y: -11319, z: 200}
+  - wait_until:
+      until: {actor_count: {monster_id: 4, max: 0}}
+      timeout_runtime_seconds: 20
+  - assert: {runtime_event_variable: {id: 13, member_index: 0, min: 1}}
+  - advance_runtime: {seconds: 2.0}
+  - combat_loot: {actor_index: last}
+  - play_lua: {source: 'if gold() <= recall("gold") then error("the corpse gave no gold") end'}

@@ -1,0 +1,67 @@
+# Pets indoors on another floor (devdocs/plans/summoner_implementation/PHASE_FLYING.md, CLASSES.md "Flying and
+# water"): Fly is refused indoors, so a dungeon's case is a party on a floor far above or below its pets. In 6d01 a
+# ledge stands 900 over the floor of a tall room beside it: from the ledge the party drops to the floor below, then
+# comes back up. The walking Beast (Expert: the Bear) finds no way within 4 s and comes beside the party on its
+# floor (the catch-up, with the summon look); the Griffin (Master) flies down and up with the party.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/flying_indoor.yml --scenario-no-color
+id: summoner.flying_indoor
+title: "Summoner pets indoors: a party on another floor; the walker catches up, the flier follows in the air"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+          - name: Orin
+            class: Conjurer
+            level: 30
+            skills:
+              - {name: Summoning, level: 10, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - load_map: {map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: 7168, y: 3200, z: 128, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 20000}
+  - cast_spell:
+      {member_index: 0, spell_id: 21, skill: 10, mastery: 3, expect: refused, expect_status_text: "Can not cast Fly"}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 1, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, level_with_party: 100, near_party: 700, report: true}
+  - assert:
+      summoned_pets: {member_index: 1, bodies: 1, near_party: 700, report: true}
+  # Down to the floor below the ledge.
+  - set_pose: {map: 6d01.blv, x: 7296, y: 3328, z: -768, yaw_degrees: 0, pitch: 0}
+  - console: {line: loc}
+  - wait_until:
+      until: {summoned_pets: {member_index: 0, bodies: 1, level_with_party: 100, near_party: 700}}
+      timeout_runtime_seconds: 20
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, level_with_party: 100, on_floor: 48, near_party: 700, report: true}
+  - wait_until:
+      until: {summoned_pets: {member_index: 1, bodies: 1, level_with_party: 200, near_party: 700}}
+      timeout_runtime_seconds: 20
+  - assert:
+      summoned_pets: {member_index: 1, bodies: 1, level_with_party: 200, near_party: 700, report: true}
+  # Back up on the ledge.
+  - set_pose: {map: 6d01.blv, x: 7168, y: 3200, z: 128, yaw_degrees: 0, pitch: 0}
+  - wait_until:
+      until: {summoned_pets: {member_index: 0, bodies: 1, level_with_party: 100, near_party: 700}}
+      timeout_runtime_seconds: 20
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, level_with_party: 100, on_floor: 48, near_party: 700, report: true}
+  - wait_until:
+      until: {summoned_pets: {member_index: 1, bodies: 1, level_with_party: 200, near_party: 700}}
+      timeout_runtime_seconds: 20

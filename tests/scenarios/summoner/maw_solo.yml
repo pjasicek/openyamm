@@ -1,0 +1,30 @@
+# The Summoner layer in a MAW solo run: a lone Summoner with the school's Novice spells and a refused cast.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/maw_solo.yml --scenario-no-color
+id: summoner.maw_solo
+title: "Summoner layer, MAW solo run: Novice spells, cast refused, save and load"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Vela
+            class: Summoner
+            level: 1
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: "maw:solo"
+      member_state: {member_index: 0, class: Summoner, knows_spells: [144, 146], unknown_spells: [147]}
+  - cast_spell: {member_index: 0, spell_id: 146, expect: refused, expect_status_text: "You have no pet"}
+  - save_game: summoner_maw_solo
+  - load_game: summoner_maw_solo
+  - assert:
+      ruleset: "maw:solo"
+      member_state: {member_index: 0, class: Summoner, knows_spells: [145]}

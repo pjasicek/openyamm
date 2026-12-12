@@ -39,6 +39,12 @@ so the pad sets actions directly, as the mobile touch controls do, instead of fa
 - Back held for any time and released alone is a tap, as in PR #87 (no time limit).
 - The four quick spells (MMMerge's F5-F8) are Back with A, B, X and Y. Quick reference, History, Yell and Auto walk
   have no pad button by default (rebind them on the Keyboard tab); Gather loot is Back with the left stick.
+- The Summoner's pets (2026-12-10, `devdocs/plans/summoner_implementation/PHASE5_HUD.md`): Back with the D-pad's
+  right (`pet_pad_order`) taps Attack and, held 0.45 s, Recalls; Back with the D-pad's left (`pet_pad_mode`) taps to
+  the next order (Defend, Stay, Follow) and, held, opens the pets' orders ring, where the pad works as on a screen (the
+  D-pad steps among its plates, A chooses). They took Land and Always Run, which have no pad button by default now
+  (Land: fly down; Always Run: the left stick's deflection already runs); the Keyboard tab binds them again. The tap and
+  hold are told apart in `GameplayInteractionController` (the pet keys).
 - Inspect (a held right mouse button: a monster's level and stats, a ground item's identification) is the right stick
   press. Pass turn moved to Back with it; Centre view has no pad button by default (rebind on the Keyboard tab).
   The pad's Inspect in play looks at the middle of the view under either control preset (in Classic the mouse pointer

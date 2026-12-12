@@ -1,0 +1,50 @@
+# Last Stand (PHASE4_COMMAND.md): a killing blow on the hero kills a living pet instead, once every 5 / 4 / 3 minutes;
+# the cooldown is kept by a save. A blow of 1,000 (the console's `coop damage`) on a hero of 50 HP.
+id: summoner.command_last_stand
+title: "Summoner Command path, MAW solo: Last Stand saves the hero once, the pet dies"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw, solo, combat, save]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 60
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - console: {line: "talent last_stand 1", expect_contains: "last_stand rank 1"}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 9000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 50}
+  - console: {line: "coop damage 0 1000"}
+  - advance_runtime: {seconds: 1.0}
+  # The pet died for the hero, who stands.
+  - assert:
+      summoned_pets: {count: 0, bodies: 0, report: true}
+  - assert:
+      member_points: {member_index: 0, health_min: 50}
+  - console: {line: "talent list", expect_contains: "last stand cooldown 29"}
+  - save_game: summoner_command_last_stand
+  - load_game: summoner_command_last_stand
+  - console: {line: "talent list", expect_contains: "last stand cooldown 29"}
+  # A new pet (the summon's own 30 s cooldown first), a second blow within Last Stand's cooldown: the hero falls.
+  - advance_runtime: {seconds: 31.0}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 50}
+  - console: {line: "coop damage 0 1000"}
+  - assert:
+      member_points: {member_index: 0, health_max: 0}

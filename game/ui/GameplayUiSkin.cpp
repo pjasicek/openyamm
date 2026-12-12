@@ -19,6 +19,8 @@ constexpr std::array<std::array<uint32_t, 3>, 3> HealthColors = {{
 }};
 // The energy shield's cyan, as the portrait rim (ArcMaterial::Shield) draws it.
 constexpr std::array<uint32_t, 3> ShieldColors = {{0xa8f3ff, 0x4ad2f0, 0x166a8a}};
+// A Summoner's pet's orange (0xRRGGBB, as ShieldColors).
+constexpr std::array<uint32_t, 3> PetHealthColors = {{0xffb45c, 0xf0821a, 0x863e0c}};
 }
 
 namespace
@@ -75,6 +77,72 @@ std::optional<GameplayHudTextureHandle> shieldMeterTexture(const GameplayScreenR
     return meterGradientTexture(context, "__obsidian_shield_meter__", ShieldColors, false);
 }
 
+std::optional<GameplayHudTextureHandle> petHealthMeterTexture(const GameplayScreenRuntime &context)
+{
+    return meterGradientTexture(context, "__obsidian_pet_hp_orange__", PetHealthColors, false);
+}
+
+namespace
+{
+// An arc's fill: the colours shaded across the stroke, with narrow edge and end fades; uploaded once per name.
+std::optional<GameplayHudTextureHandle> arcTexture(GameplayUiRuntime &runtime, const std::string &name,
+    const std::array<uint32_t, 3> &colors)
+{
+    constexpr const char *pSignature = "split-arc-shading-v1";
+    std::optional<GameplayHudTextureHandle> texture = runtime.findCachedDynamicHudTexture(name, pSignature);
+    if (texture)
+    {
+        return texture;
+    }
+    // Shading and narrow edge/end fades are sampled with the normal HUD shader, once per material.
+    constexpr int Width = 256;
+    constexpr int Height = HudArcTextureHeight;
+    std::vector<uint8_t> pixels(Width * Height * 4);
+    for (int y = 0; y < Height; ++y)
+    {
+        const float phase = y / float(Height - 1);
+        const size_t stop = phase < 0.3f ? 0 : 1;
+        const float t = stop == 0 ? phase / 0.3f : (phase - 0.3f) / 0.7f;
+        const float opacity = std::min(1.0f, std::min(y, Height - 1 - y) / HudArcEdgeTexels);
+        for (int x = 0; x < Width; ++x)
+        {
+            const size_t pixel = size_t(y * Width + x) * 4;
+            for (int channel = 0; channel < 3; ++channel)
+            {
+                const uint8_t from = (colors[stop] >> (channel * 8)) & 0xff;
+                const uint8_t to = (colors[stop + 1] >> (channel * 8)) & 0xff;
+                pixels[pixel + channel] = static_cast<uint8_t>(from + (to - from) * t);
+            }
+            pixels[pixel + 3] = x == 0 || x == Width - 1 ? 0 : static_cast<uint8_t>(255 * opacity);
+        }
+    }
+    texture = runtime.ensureDynamicHudTexture(name, Width, Height, pixels);
+    if (texture)
+    {
+        runtime.setDynamicHudTextureContentSignature(name, pSignature);
+    }
+    return texture;
+}
+
+std::string colorKey(uint32_t color)
+{
+    constexpr char Digits[] = "0123456789abcdef";
+    std::string key(6, '0');
+    for (int digit = 5; digit >= 0; --digit, color >>= 4)
+    {
+        key[size_t(digit)] = Digits[color & 0xf];
+    }
+    return key;
+}
+
+// The glow's breath: its size swings gently over 1.6 seconds (animation ticks are 1/128 s).
+float glowBreath(const GameplayScreenRuntime &context)
+{
+    constexpr float PeriodTicks = 205.0f;
+    return 0.5f + 0.5f * std::sin(float(context.animationTicks() % 205u) / PeriodTicks * 2.0f * Pi);
+}
+}
+
 void renderArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
     float strokeWidth, float startDegrees, float sweepDegrees, ArcMaterial material, float begin, float end)
 {
@@ -93,32 +161,64 @@ void renderArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutEl
         {{0xffe7a8, 0xf2a23c, 0xa5651a}}
     }};
     GameplayUiRuntime &runtime = context.gameplayUiRuntime();
-    const std::string name = "__obsidian_arc_" + std::to_string(int(material));
-    constexpr const char *pSignature = "split-arc-shading-v1";
+    const std::optional<GameplayHudTextureHandle> texture =
+        arcTexture(runtime, "__obsidian_arc_" + std::to_string(int(material)), Colors[size_t(material)]);
+    if (texture)
+    {
+        runtime.submitHudTexturedArc(texture->textureHandle, rect, strokeWidth * rect.scale,
+            startDegrees, sweepDegrees, begin, end);
+    }
+}
+
+void renderColoredArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
+    float strokeWidth, float startDegrees, float sweepDegrees, const std::array<uint32_t, 3> &colors, float begin,
+    float end)
+{
+    GameplayUiRuntime &runtime = context.gameplayUiRuntime();
+    const std::optional<GameplayHudTextureHandle> texture = arcTexture(runtime,
+        "__obsidian_arc_" + colorKey(colors[0]) + colorKey(colors[1]) + colorKey(colors[2]), colors);
+    if (texture)
+    {
+        runtime.submitHudTexturedArc(texture->textureHandle, rect, strokeWidth * rect.scale,
+            startDegrees, sweepDegrees, begin, end);
+    }
+}
+
+std::optional<GameplayHudTextureHandle> coloredMeterTexture(const GameplayScreenRuntime &context,
+    const std::array<uint32_t, 3> &colors, bool vertical)
+{
+    return meterGradientTexture(context,
+        "__obsidian_meter_" + colorKey(colors[0]) + colorKey(colors[1]) + colorKey(colors[2])
+            + (vertical ? "vertical" : ""),
+        colors, vertical);
+}
+
+void renderArcGlow(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
+    float strokeWidth, float startDegrees, float sweepDegrees, uint32_t color)
+{
+    GameplayUiRuntime &runtime = context.gameplayUiRuntime();
+    const std::string name = "__obsidian_arc_glow_" + colorKey(color);
+    constexpr const char *pSignature = "class-bar-glow-v1";
     std::optional<GameplayHudTextureHandle> texture = runtime.findCachedDynamicHudTexture(name, pSignature);
     if (!texture)
     {
-        // Shading and narrow edge/end fades are sampled with the normal HUD shader, once per material.
+        // The colour, its alpha a soft hump across the stroke that fades to nothing at both edges and both ends.
         constexpr int Width = 256;
         constexpr int Height = HudArcTextureHeight;
+        constexpr float Peak = 0.5f;
         std::vector<uint8_t> pixels(Width * Height * 4);
-        const std::array<uint32_t, 3> &colors = Colors[size_t(material)];
         for (int y = 0; y < Height; ++y)
         {
-            const float phase = y / float(Height - 1);
-            const size_t stop = phase < 0.3f ? 0 : 1;
-            const float t = stop == 0 ? phase / 0.3f : (phase - 0.3f) / 0.7f;
-            const float opacity = std::min(1.0f, std::min(y, Height - 1 - y) / HudArcEdgeTexels);
+            const float across = std::sin(Pi * y / float(Height - 1));
             for (int x = 0; x < Width; ++x)
             {
+                const float along = std::min(1.0f, std::min(x, Width - 1 - x) / 12.0f);
                 const size_t pixel = size_t(y * Width + x) * 4;
                 for (int channel = 0; channel < 3; ++channel)
                 {
-                    const uint8_t from = (colors[stop] >> (channel * 8)) & 0xff;
-                    const uint8_t to = (colors[stop + 1] >> (channel * 8)) & 0xff;
-                    pixels[pixel + channel] = static_cast<uint8_t>(from + (to - from) * t);
+                    pixels[pixel + channel] = static_cast<uint8_t>((color >> (channel * 8)) & 0xff);
                 }
-                pixels[pixel + 3] = x == 0 || x == Width - 1 ? 0 : static_cast<uint8_t>(255 * opacity);
+                pixels[pixel + 3] = static_cast<uint8_t>(255 * Peak * across * across * along);
             }
         }
         texture = runtime.ensureDynamicHudTexture(name, Width, Height, pixels);
@@ -129,8 +229,50 @@ void renderArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutEl
     }
     if (texture)
     {
-        runtime.submitHudTexturedArc(texture->textureHandle, rect, strokeWidth * rect.scale,
-            startDegrees, sweepDegrees, begin, end);
+        runtime.submitHudTexturedArc(texture->textureHandle, rect, strokeWidth * (2.6f + 0.5f * glowBreath(context))
+            * rect.scale, startDegrees, sweepDegrees, 0, 1);
+    }
+}
+
+void renderMeterGlow(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect, uint32_t color)
+{
+    GameplayUiRuntime &runtime = context.gameplayUiRuntime();
+    const std::string name = "__obsidian_meter_glow_" + colorKey(color);
+    constexpr const char *pSignature = "class-bar-glow-v1";
+    std::optional<GameplayHudTextureHandle> texture = runtime.findCachedDynamicHudTexture(name, pSignature);
+    if (!texture)
+    {
+        // A rounded halo: the alpha rises from every edge to a flat middle.
+        constexpr int Width = 64;
+        constexpr int Height = 32;
+        constexpr float Peak = 0.5f;
+        std::vector<uint8_t> pixels(Width * Height * 4);
+        for (int y = 0; y < Height; ++y)
+        {
+            const float fy = std::min(1.0f, std::min(y, Height - 1 - y) / (Height * 0.45f));
+            for (int x = 0; x < Width; ++x)
+            {
+                const float fx = std::min(1.0f, std::min(x, Width - 1 - x) / (Height * 0.45f));
+                const float alpha = fx * fy;
+                const size_t pixel = size_t(y * Width + x) * 4;
+                for (int channel = 0; channel < 3; ++channel)
+                {
+                    pixels[pixel + channel] = static_cast<uint8_t>((color >> (channel * 8)) & 0xff);
+                }
+                pixels[pixel + 3] = static_cast<uint8_t>(255 * Peak * alpha * alpha);
+            }
+        }
+        texture = runtime.ensureDynamicHudTexture(name, Width, Height, pixels);
+        if (texture)
+        {
+            runtime.setDynamicHudTextureContentSignature(name, pSignature);
+        }
+    }
+    if (texture)
+    {
+        const float pad = std::max(rect.height, 4.0f * rect.scale) * (0.6f + 0.25f * glowBreath(context));
+        runtime.submitHudTexturedQuad(texture->textureHandle, rect.x - pad, rect.y - pad, rect.width + 2 * pad,
+            rect.height + 2 * pad);
     }
 }
 

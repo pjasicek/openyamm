@@ -1,0 +1,64 @@
+# Attack on a monster high in the air (devdocs/plans/summoner_implementation/PHASE_FLYING.md, CLASSES.md "Flying and
+# water"): the party flies about 900 over the ground with a Giant Bat beside it. The walking Beast (Expert: a Pack
+# Leader) cannot reach the Bat, so it leaves it (no target) and the Attack command is refused ("Your Beast cannot
+# reach it"); once a flying pet (a Master's Griffin) is out the command is taken and the Griffin kills the Bat.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/flying_attack.yml --scenario-no-color
+id: summoner.flying_attack
+title: "Summoner pets and a flying monster: a walker cannot reach it (Attack refused), a flier takes it"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+          - name: Orin
+            class: Conjurer
+            level: 30
+            skills:
+              - {name: Summoning, level: 10, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - cast_spell: {member_index: 0, spell_id: 21, skill: 10, mastery: 3, expect: applied}
+  - movement_segment:
+      input: none
+      fly_up: true
+      seconds: 0.6
+      start: {map: oute3.odm, x: -9728, y: -11319, z: 161, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -9728, y: -11319, z: 1073, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 50
+      tolerance_z: 300
+  - spawn_actor: {monster_id: 205, x: -9228, y: -11319, z: 1073}
+  - advance_runtime: {seconds: 2.0}
+  # The Bear leaves the Bat it cannot reach, and Attack on it is refused.
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, fighting: false, on_floor: 48, report: true}
+  - console: {line: "actor pets last", expect_contains: "cannot reach"}
+  - assert:
+      summoned_pets: {attacking: false, report: true}
+  # A Griffin can: the command is taken and the Bat dies.
+  - cast_spell: {member_index: 1, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: "actor pets last-1", expect_not_contains: "cannot reach"}
+  - assert:
+      summoned_pets: {attacking: true, report: true}
+  - wait_until:
+      until: {actor_count: {monster_id: 205, max: 0}}
+      timeout_runtime_seconds: 40
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, on_floor: 48, report: true}

@@ -1,0 +1,92 @@
+# A guest's pets through map changes, the host's save and load, the guest leaving and joining again
+# (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 5), under MAW, whose pets hold a share of their
+# summoner's spell points. Both players travel: the guest's pet comes along on the new map. The host saves and loads
+# with it alive: the guest follows into the loaded world with its own character (net_host_loads_save.yml), and the
+# host calls its pet's body again. The guest leaves: its pet's body leaves the host's world at once; the pet is its
+# character's (its record goes home with it, as with a map change), its body comes beside it in its own game, and its
+# share of spell points stays held while it lives. The guest joins again with that character: the host calls the pet
+# back. tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_summoner_maps_and_leaving.yml \
+#     --scenario-no-color
+id: coop.net_summoner_maps_and_leaving
+title: "Summoner pets, co-op: a guest's pet through travel, the host's load, leaving and joining again (MAW)"
+world: mm8
+mode: faithful
+tags: [coop, regression, summoner, maw]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Conjurer, level: 30, skills: [{name: Summoning, level: 8, mastery: 3}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, count: 1, kind: beast, bodies: 1, reserved_min: 1, report: true}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, reserved_min: 1, matches_host: true, report: true}
+    game: guest
+  # Both travel to the Abandoned Temple: the guest's pet comes along.
+  - lua_event:
+      source: "evt.MoveToMap(-3008, -1696, 2464, 512, 0, 0, 0, 1, 'd05.blv')"
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - select_topic: {match_label: "Travel"}
+    game: guest
+  - advance_runtime: {seconds: 3, follow_map_move: true}
+  - assert: {map: d05.blv}
+  - assert: {map: d05.blv}
+    game: guest
+  - assert:
+      summoned_pets: {player: 1, count: 1, bodies: 1, report: true}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, matches_host: true, bodies_linked: true}
+    game: guest
+  # Indoors too the guest's game shows the summoning circle its pet came in with.
+  - assert: {pet_looks: {appear_min: 1, report: true}}
+    game: guest
+  # The host saves and loads with the guest's pet alive: the guest keeps its character, the pet its body.
+  - save_game: {name: coop_summoner_host}
+  - load_game: {name: coop_summoner_host}
+  - advance_runtime: {seconds: 3}
+  - console: {line: coop net, expect_contains: "1 connection(s)"}
+  - assert:
+      summoned_pets: {player: 1, count: 1, bodies: 1, report: true}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, reserved_min: 1, matches_host: true}
+    game: guest
+  # The guest leaves: no body of its pet stays in the host's world; at home the pet comes beside it, and its share of
+  # spell points stays held while it lives.
+  - console: {line: "coop leave", expect_contains: "left the network session"}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {count: 0, all_bodies: 0}
+  - console: {line: coop net, expect_contains: "no network session"}
+    game: guest
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, reserved_min: 1, near_party: 800, report: true}
+    game: guest
+  # Joining again with that character: the host calls the pet back.
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      summoned_pets: {player: 1, count: 1, bodies: 1, report: true}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, matches_host: true, bodies_linked: true}
+    game: guest

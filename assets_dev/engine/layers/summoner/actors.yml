@@ -1,0 +1,169 @@
+# The Summoner's own pet bodies (pets.yml kinds and champion): the bear made for the Beast's Expert tier and Rise of
+# Baa's imp, devil and Archdevil, on the layer's own monster rows (monster_data.append.txt,
+# monster_descriptors.append.txt), so the pets look the same in every game whether or not Rise of Baa's rows exist.
+# The rows keep the numbers of the stand-ins they replaced (87 the MM8 Pack Leader, 499 the MM6 flying demon, 220 and
+# 222 the MM7 Devil), so the pets' calibration is unchanged. The blocks follow Rise of Baa's drafts
+# (level_generation/creatures/rise_of_baa/bindings_draft.yml, "L11 bear", "L3 imp", "L2 devil", "L2 archdevil"; models
+# final, the Rise of Baa session, 2026-12-11); height and radius are the pets' (the descriptor rows'), not MonList's,
+# and the rows cast the stand-ins' spells, so each body casts with its ranged clip (none of the models has a cast
+# clip). Check a change with --headless-validate-actor-models --all-worlds, which lists every binding the game refuses.
+actors:
+# The brown bear (lane L11, rob_bear_claude/), the Beast's Expert tier: one look (the GLB's own material). Scale 300:
+# 300 long and 209 tall, the Pack Leader's height on a heavier body. The walk (0.670 m) and run (1.05 m) play inside
+# the gait window for Spd 259-517 (the row's 315 at x0.92). The swipe lands 0.45 s in; it has no missile or spell.
+- descriptor: Summoner Bear
+  model: engine/models/rob_bear.glb
+  scale: 300
+  yaw_offset: -1.570796327
+  height: 170
+  radius: 100
+  animation:
+    cast: AttackMelee
+    run: Running
+    stride_length: 0.670
+    run_stride_length: 1.05
+    upper_body_root: Spine2
+    look:
+      nodes: [Neck1, Head]
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+    events:
+      attack_melee: {impact: 0.45}
+      attack_ranged: {impact: 0.45}
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackMelee
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+# Imp (lane L3, rob_imp_claude/n/): it flies, so every living clip hovers or flaps. Scale 46.5 from Maestro's frames
+# (122 units to the wing tips). The claw swipe and the Fire Bolt (left hand) both land 0.442 s in.
+- descriptor: Summoner Imp
+  model: engine/models/rob_imp.glb
+  scale: 46.5
+  yaw_offset: -1.570796327
+  height: 122
+  radius: 60
+  skin: imp_a
+  animation:
+    cast: AttackRanged
+    run: Walking
+    stride_length: 1.2
+    gait_rate: [0.8, 1.5]
+    upper_body_root: Bip01 Spine2
+    look:
+      nodes: [Bip01 Neck, Bip01 Head]
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    sockets:
+      cast_hand: Bip01 L Hand
+    events:
+      attack_melee: {impact: 0.442}
+      attack_ranged: {impact: 0.442, release: cast_hand}
+      cast: {impact: 0.442, release: cast_hand}
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  script_clips:
+    hit2: Hit2
+    death2: Death2
+# The Baa devil (lane L2, rob_devil_claude/, r6: the whip in a closed fist on every clip): MM9 STAGE1DEMON's clips with
+# an upright posture and the burning whip. AttackMelee lashes (the hit at 0.48 s); AttackRanged spits from the mouth
+# (0.488 s), which the Fiend's fire missile and its spells leave from. Skin dv_a, Maestro red: the Master's Fiend.
+- descriptor: Summoner Pit Fiend
+  model: engine/models/rob_devil.glb
+  scale: 115.4
+  yaw_offset: -1.570796327
+  height: 225
+  radius: 125
+  skin: dv_a
+  animation:
+    cast: AttackRanged
+    run: Running
+    stride_length: 1.73
+    run_stride_length: 1.91
+    upper_body_root: Bip01 Spine1
+    sockets:
+      mouth: Xtong
+      whip_tip: Socket_WhipTip
+    look:
+      nodes: [Bip01 Neck, Xhead]
+      max_yaw_degrees: 40
+      max_pitch_degrees: 20
+    events:
+      attack_melee: {impact: 0.48}
+      attack_ranged: {impact: 0.488, release: mouth}
+      cast: {impact: 0.488, release: mouth}
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  script_clips:
+    fidget2: Fidget2
+    taunt: Taunt
+    block: Block
+    attack_melee2: AttackMelee2
+    dodge_left: DodgeLeft
+    dodge_right: DodgeRight
+    hit2: Hit2
+    backpedal: Backpedal
+    backpedal_run: BackpedalRun
+# The Archdevil (lane L2, rob_archdevil_claude/: the devil's rig and clips without the whip on an armoured body):
+# the Grandmaster's Fiend and the Fiend's champion (CLASSES.md "The two pets", Greater Summoning). Scale 119.8 from
+# Maestro's frames; AttackMelee lands at 0.341 s (MM9's), the spit at 0.488 s. Skin ad_a.
+- descriptor: Summoner Archdevil
+  model: engine/models/rob_archdevil.glb
+  scale: 119.8
+  yaw_offset: -1.570796327
+  height: 234
+  radius: 125
+  skin: ad_a
+  animation:
+    cast: AttackRanged
+    run: Running
+    stride_length: 1.73
+    run_stride_length: 1.91
+    upper_body_root: Bip01 Spine1
+    sockets:
+      mouth: Xtong
+    look:
+      nodes: [Bip01 Neck, Xhead]
+      max_yaw_degrees: 40
+      max_pitch_degrees: 20
+    events:
+      attack_melee: {impact: 0.341}
+      attack_ranged: {impact: 0.488, release: mouth}
+      cast: {impact: 0.488, release: mouth}
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  script_clips:
+    fidget2: Fidget2
+    taunt: Taunt
+    block: Block
+    attack_melee2: AttackMelee2
+    dodge_left: DodgeLeft
+    dodge_right: DodgeRight
+    hit2: Hit2
+    backpedal: Backpedal
+    backpedal_run: BackpedalRun

@@ -1,0 +1,3 @@
+Summoner	20	2	15	3	Intellect
+Conjurer	20	3	25	4	Intellect
+Archsummoner	20	3	25	6	Intellect

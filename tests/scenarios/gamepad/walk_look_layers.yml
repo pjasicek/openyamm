@@ -28,7 +28,8 @@ steps:
   - gamepad: {right_stick: [1, 0], seconds: 0.3}
   - gamepad: {seconds: 0.1}
   - assert: {party_position: {x: -9728, y: -11319, radius: 2, facing: 116, facing_within: 24}}
-  # The D-pad's left opens the scroll popup; with Back held it is Land instead, and the popup stays shut.
+  # The D-pad's left opens the scroll popup; with Back held it is the pets' order button instead, and the popup stays
+  # shut.
   - assert: {quick_item_popup: {kind: none}}
   - gamepad: {buttons: [back]}
   - gamepad: {buttons: [back, dpad_left]}

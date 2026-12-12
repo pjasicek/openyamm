@@ -1,0 +1,45 @@
+# A Summoner's pet in turn-based combat (devdocs/plans/summoner_implementation/PHASE2_PETS.md): it joins the queue with
+# the monsters, after its summoner, keeps that place turn after turn and fights the monster that fights the party.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pets_turn_based.yml --scenario-no-color
+id: summoner.pets_turn_based
+title: "Summoner pets, turn-based: the pet takes its turn right after its summoner"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, turn_based]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 20
+            skills:
+              - {name: FireMagic, level: 4, mastery: 1}
+            equipment: {}
+          - name: Vela
+            class: Conjurer
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 1, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {member_index: 1, count: 1, bodies: 1, near_party: 600}
+  - spawn_actor: {monster_id: 4, x: -9128, y: -11319, z: 200}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, pets_queued: 1, report: true}}
+  - turn_based_turns: {count: 6}
+  - assert: {turn_based: {active: true, pets_queued: 1, report: true}}
+  # The pet's blows landed: the soldier is dead or hurt (a hurt one may flee past the engage radius, where the pet
+  # leaves it).
+  - assert: {actor_count: {monster_id: 4, hurt: false, max: 0}}

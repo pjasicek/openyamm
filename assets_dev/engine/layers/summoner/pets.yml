@@ -1,0 +1,162 @@
+# The Summoner's pets (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: numbers"; devdocs/hotn/CLASSES.md "What the pet
+# scales from"). Read by game/party/SummonerPets.cpp when the summoner layer is on. Starting points: phase 7 calibrates
+# them in the solo and party simulations.
+#
+# A pet's numbers at the summoner's level L:
+#   HP     = hp_share     x anchor HP(L)     x mastery step x (1 + skill x skill_percent / 100) x Personality factor
+#   damage = damage_share x anchor damage(L) x mastery step x (1 + skill x skill_percent / 100) x Intellect factor
+#   armour = armor_share  x anchor armour(L) x mastery step
+# each times its ruleset's scale (rulesets: hp_scale, damage_scale, armor_scale) and level scale (level_scale), and with
+# the ruleset's skill_percent where it has one.
+# The anchor is the ruleset's yardstick: MAW's expected character of level L (MawBalanceModel: Vitality for HP, Power
+# for damage, its armour class), Standard's median monster of level L in the monster table (its HP, its first attack's
+# damage per 100 recovery ticks, its armour class; the pet's own row's recovery turns the damage into a blow).
+# Intellect and Personality: MAW x (1 + stat / stat_divisor); Standard + the stat's effect (the 13 = 0, 15 = +1 table)
+# in percent. At Grandmaster a summoner may keep two pets, each at grandmaster_pair_share of the share.
+
+# How the pets keep beside the party and whom they fight (SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"). One order
+# for all of a party's pets: Defend (or its other stance, Aggressive: the Defend button toggles them), Stay or Follow,
+# and the Attack command. Distances in map units; indoor and outdoor values where they may differ.
+# A Fiend (and every pet on Follow) keeps follow_distance behind the party and to the side. A Beast keeps
+# guard_distance plus guard_size_share of its body's radius out from the party, guard_angle degrees to the side away
+# from the Fiend's spot of the nearest threat (else of where the party faces): out of the view's middle, and a big body
+# further out (user, 2026-12-10: an earth elemental 150 in front filled the screen; at 1.0 x radius, 300 units, its 3D
+# model still covered a quarter of the screen: 1.5). An idle pet never stands within
+# view_clear_angle degrees of the party's line of sight (its body's width added): one there walks out of it.
+follow_distance: 200
+guard_distance: 200
+guard_size_share: 1.5
+guard_angle: 40
+view_clear_angle: 12
+# A hostile is a threat when it fights the party or a pet (pursues or attacks it, or attacked it within
+# threat_memory_seconds), the party sees it or it attacks a pet, and it is within engage_radius of the party. In Defend
+# a Beast fights the threats within guard_radius of the party and those in melee (melee_reach, edge to edge) with a
+# member or a pet; a Fiend shoots the threats within fiend_range of itself, stepping at most fight_slack from its spot.
+# Defend fights what is "near" the party (the user, 2026-12-12: 1536, indoors as outdoors; before, 512 and 768 guard,
+# 1024 and 1536 engage indoors and outdoors).
+engage_radius: {indoor: 1536, outdoor: 1536}
+guard_radius: {indoor: 1536, outdoor: 1536}
+melee_reach: 320
+threat_memory_seconds: 4
+fiend_range: 1536
+fight_slack: 150
+# A pet farther than this from the party drops its target and comes back (Defend and the Attack command, whatever the
+# stance).
+leash: {indoor: 2048, outdoor: 2048}
+# Aggressive (the user, 2026-12-12; a decider's ruling): the pets go after every hostile that has the party as its
+# target (it senses the party, moving or not; the party need not see it) or is a threat as above, within
+# aggressive_engage_radius of the party (the party's yellow alert, 5120). A Beast charges it with no guard radius; a
+# Fiend walks toward it until it is within fiend_range with a clear shot, then stands and shoots (no fight_slack). A pet
+# farther than aggressive_leash from the party drops its target and comes back to its Defend spot. A playtest may lower
+# the indoor values (to about 3072).
+aggressive_engage_radius: {indoor: 5120, outdoor: 5120}
+aggressive_leash: {indoor: 5632, outdoor: 5632}
+# Stay: a Beast fights the threats within stay_reach of where it stays; a Fiend shoots from there.
+stay_reach: 768
+# A Beast this close to a hostile monster (edge to edge) draws it from the party (taunt); a Fiend never draws one.
+taunt_reach: 512
+# A pet this far from the party (or on a floor it cannot reach) for stuck_seconds is placed beside its summoner.
+teleport_distance: 3072
+stuck_seconds: 4
+# While the party flies (or walks on water) a walking pet keeps its spot on the floor under it, a flying pet at its
+# height, and distances are horizontal (CLASSES.md "Flying and water"). A walking Beast reaches a monster whose feet are
+# at most this far above its head; a flier or a Fiend reaches any.
+melee_reach_height: 128
+# pet_recall places every pet of the party beside its summoner, then waits this long.
+recall_cooldown_seconds: 15
+mastery_step: {novice: 0.6, expert: 0.8, master: 1.0, grandmaster: 1.2}
+# Added to each of the pet's monster row resistances (physical and the nine magic ones) by its summoner's Summoning
+# mastery (the user, 2026-12-11), never up to immunity (200; a row immune stays immune): against monsters' blows, and
+# shown when the pet is inspected. Standard rolls a resistance r as up to four halvings, each at r / (r + 30): +10, +20
+# and +30 on a row without one cut an average hit by 14, 25 and 33 %. MAW divides by 2^(r / 100), so a point is worth
+# about half as much there: its row below doubles the bonus for the same cut (13, 24 and 34 %).
+mastery_resistance: {novice: 0, expert: 10, master: 20, grandmaster: 30}
+skill_percent: 1
+stat_divisor: 8000
+grandmaster_pair_share: 0.75
+
+# The pool by mastery: the monster row a summoner of that mastery calls (its model comes with the row).
+kinds:
+  beast:
+    spell: 144
+    hp_share: 1.5
+    damage_share: 0.35
+    armor_share: 1.0
+    # Dire Wolf Yearling (mm8_wolf), the Bear (the layer's row 949, rob_bear, made for this tier; the numbers of the
+    # MM8 Pack Leader, 87, which it replaced on 2026-12-11), Griffin (mm7_m258), Earth Elemental (mm8_m504).
+    pool: {novice: 85, expert: 949, master: 280, grandmaster: 80}
+  fiend:
+    spell: 147
+    hp_share: 0.5
+    damage_share: 0.8
+    armor_share: 0.5
+    # The layer's own rows (monster_data.append.txt, bodies in actors.yml), Rise of Baa's models as CLASSES.md names
+    # them: the Imp (rob_imp), the Pit Fiend (rob_devil) and the Archdevil (rob_archdevil). Their numbers are those of
+    # the stand-ins they replaced on 2026-12-11: 499 MM6's flying demon, 220 and 222 the MM7 Devil's first and top
+    # tiers. CLASSES.md's Magog King at 15 points is not built (the pool goes by mastery only).
+    pool: {expert: 952, master: 955, grandmaster: 957}
+
+# Greater Summoning's champion by the kind the summoner last called (its numbers and 1.5x size:
+# game/rules/SummoningSpellRules.h): the Beast's an elemental lord, the earth elemental's top tier (Greater Earth
+# Elemental, mm8_m504); the Fiend's the Archdevil (rob_archdevil). Conjure Swarm's minions are each kind's lowest
+# pool tier.
+champion: {beast: 81, fiend: 957}
+
+# The cost of a summon per ruleset. Standard: the spell's own spell points (spells.txt) once. MAW: the spell costs
+# nothing, and each living pet reserves reserve_percent of its summoner's maximum spell points, as MAW's auras do. A
+# pet that dies cannot be called again for cooldown_seconds.
+# A ruleset may also scale the pets: hp_scale, damage_scale and armor_scale (1 when left out); skill_percent and
+# mastery_resistance in place of the ones above; kind_damage_share {beast, fiend} in place of a kind's damage_share;
+# level_scale, {level, factor} points by the summoner's level (log-log between them, flat past the ends) on the pets'
+# numbers and on the anchor HP of Ward and Mend; and extra_summoner_share, the stacking rule: in a party of n
+# Summoners (members who know Summoning) each one's pets keep (1 + (n - 1) x share) / n of their HP and damage, so
+# every Summoner after the first adds that share of one (1, no rule, when left out).
+# MAW's anchor (its expected character) grows faster with level than a hero's own HP and damage, so MAW's pets take a
+# smaller share of it as the level rises; Standard's (the median monster of the level) outgrows a Grandmaster's own
+# defence past level 30. Calibration: devdocs/maw/solo_sim/SUMMONER_RESULTS.md (phase 7 and v2, 2026-12-11): MAW's
+# Fiend at 0.45 of the anchor's damage (Standard 0.8: it never draws a monster, so in a MAW party it was faster and
+# safer than the Sorcerer it replaced), and two Summoners at 0.7 each, three at 0.6.
+rulesets:
+  standard:
+    reserve_percent: 0
+    cooldown_seconds: 30
+    # Below level 10 the anchor stays level 10's (anchor_min_level: the table's level 1-4 monsters are rats and bugs of
+    # 3-9 HP, while a level-1 party meets New Sorpigal's level-4 goblins), tapering to 0.8 at level 1: a level-1
+    # Novice wolf has 29 HP instead of 4 (the user, 2026-12-12: "totally obliterated" by four goblins; a decider's
+    # ruling). Level 10 and up are unchanged.
+    anchor_min_level: 10
+    level_scale: [[1, 0.8], [10, 1.0], [30, 1.0], [60, 0.65]]
+  maw:
+    reserve_percent: 20
+    cooldown_seconds: 30
+    skill_percent: 0.25
+    hp_scale: 1.0
+    damage_scale: 3.0
+    armor_scale: 0.1
+    kind_damage_share: {fiend: 0.45}
+    # Levels 1-9 (2026-12-12, a decider's ruling on the user's MAW level-1 wolf, 15 HP, dead in seconds to four goblins):
+    # a taper from 0.36 at level 1 to level 10's 0.3. 0.32 at level 5 is the strongest point that keeps the stage-10
+    # party (a level 4-5 Summoner) inside the calibration (SUMMONER_RESULTS.md "Levels 1-9"; 0.38 failed); 0.36 at level
+    # 1 the strongest that keeps the pets' blows from falling as the summoner levels (MAW's anchor damage grows only
+    # 4-5 % a level there).
+    level_scale: [[1, 0.36], [5, 0.32], [10, 0.3], [50, 0.22], [200, 0.1], [500, 0.05]]
+    mastery_resistance: {novice: 0, expert: 20, master: 40, grandmaster: 60}
+    extra_summoner_share: 0.4
+
+# The pet HUD's faces (game/ui/GameplayPetHud.cpp; art from the installed pets' HD masters,
+# level_generation/ui/summoner_hud_20261210/native/install_art.py): each pool monster and its family's other tiers (a
+# Swarm or a champion keeps its pool row's face).
+hud_faces:
+  85: obsidian_pet_face_wolf
+  86: obsidian_pet_face_wolf
+  87: obsidian_pet_face_wolf
+  949: obsidian_pet_face_bear
+  280: obsidian_pet_face_griffin
+  281: obsidian_pet_face_griffin
+  282: obsidian_pet_face_griffin
+  79: obsidian_pet_face_earth
+  80: obsidian_pet_face_earth
+  81: obsidian_pet_face_earth
+  952: obsidian_pet_face_imp
+  955: obsidian_pet_face_devil
+  957: obsidian_pet_face_archdevil

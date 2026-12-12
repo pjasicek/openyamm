@@ -130,8 +130,11 @@ GamepadBindings createDefaultGamepadBindings()
     bind(KeyboardAction::DoubleSpeed, GamepadButton::RightTrigger, true);
     bind(KeyboardAction::FlyUp, GamepadButton::DpadUp, true);
     bind(KeyboardAction::FlyDown, GamepadButton::DpadDown, true);
-    bind(KeyboardAction::Land, GamepadButton::DpadLeft, true);
-    bind(KeyboardAction::AlwaysRun, GamepadButton::DpadRight, true);
+    // The Summoner's pets (2026-12-10, phase 5): Back + D-pad right taps Attack and holds Recall, Back + D-pad left
+    // taps to the next order and holds the orders' ring. Land and Always Run, which had these, have no pad button by
+    // default (Land: fly down to the ground; Always Run: the left stick's deflection; the Keyboard tab binds them).
+    bind(KeyboardAction::PetPadMode, GamepadButton::DpadLeft, true);
+    bind(KeyboardAction::PetPadOrder, GamepadButton::DpadRight, true);
     bind(KeyboardAction::GatherLoot, GamepadButton::LeftStick, true);
     bind(KeyboardAction::Pass, GamepadButton::RightStick, true);
     bind(KeyboardAction::Statistics, GamepadButton::Start, true);

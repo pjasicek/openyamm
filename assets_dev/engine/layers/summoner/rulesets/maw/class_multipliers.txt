@@ -1,0 +1,2 @@
+key	column	value
+Archsummoner	HPPerLevel	4

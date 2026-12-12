@@ -1,0 +1,25 @@
+# The Command path is offered only to a hero with the Summoning skill (PHASE4_COMMAND.md): a MAW solo Knight is
+# refused its talents, and takes Arms as before.
+id: summoner.command_not_offered
+title: "Summoner Command path: a hero without Summoning is refused it"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Knight
+            level: 60
+            skills:
+              - {name: Sword, level: 10, mastery: 3}
+            equipment: {}
+  - console: {line: "talent learn pack_leader", expect_contains: "refused: Only a hero with the Summoning skill can take the Command path"}
+  - console: {line: "talent learn twin_bond", expect_contains: "refused: Only a hero with the Summoning skill"}
+  - console: {line: "talent learn cleave", expect_contains: "learned cleave rank 1"}
+  - console: {line: "talent bond 50", expect_contains: "no bond meter"}

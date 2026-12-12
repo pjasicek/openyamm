@@ -1,0 +1,134 @@
+# A Summoner's pets under Standard, in a party (devdocs/plans/summoner_implementation/PHASE2_PETS.md): Summon Beast
+# outdoors, the Beast follows the party across 50 m, fights a monster that fights the party on Defend, stays where it
+# stands on Stay, keeps out on Follow and is beside the party at once on a Recall, which then waits for its cooldown;
+# a Fiend at Expert replaces the Beast; a Grandmaster keeps two; the
+# pets go along to a dungeon and back, through a save and a load, a rest heals them; a pet that dies takes its body
+# away and its kind's cooldown refuses a new one.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pets_standard_party.yml --scenario-no-color
+id: summoner.pets_standard_party
+title: "Summoner pets, Standard party: summon, follow, modes, recall, replace, pair, maps, save, rest, death"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  # Summon Beast at Expert: a Bear beside its summoner.
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: beast, monster_id: 949, mode: defend, bodies: 1,
+        near_party: 600, hp_full: true, minimap_dots: 1, report: true}
+  # It follows across 50 m.
+  - walk_to: {x: -4728, y: -11319, z: 200, radius: 200, timeout_seconds: 40}
+  - advance_runtime: {seconds: 4.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, bodies: 1, near_party: 700, report: true}
+  # Defend: a monster that fights the party beside it is the Beast's (the map's own monsters here cleared first).
+  - clear_hostiles: {radius: 4000}
+  - spawn_actor: {monster_id: 4, x: -4428, y: -11019, z: 200}
+  # Until the fight is won (about 12 s; the pets' numbers, still being calibrated, decide how long).
+  - wait_until:
+      until: {actor_count: {monster_id: 4, max: 0}}
+      timeout_runtime_seconds: 40
+  # Stay: it stays where it stands while the party walks away.
+  - press_action: {action: pet_stay}
+  - assert:
+      summoned_pets: {member_index: 0, mode: stay}
+  - walk_to: {x: -2728, y: -11319, z: 200, radius: 200, timeout_seconds: 30}
+  - advance_runtime: {seconds: 3.0}
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, far_from_party: 1200, report: true}
+  # Follow: it comes along and never fights, even a monster that fights the party.
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 8.0}
+  - assert:
+      summoned_pets: {member_index: 0, mode: follow, bodies: 1, near_party: 700, report: true}
+  - spawn_actor: {monster_id: 4, x: -2428, y: -11019, z: 200}
+  - advance_runtime: {seconds: 6.0}
+  - assert: {actor_count: {monster_id: 4, hurt: false, min: 1, max: 1}}
+  - assert:
+      summoned_pets: {member_index: 0, fighting: false}
+  - clear_hostiles: {radius: 8000}
+  - press_action: {action: pet_defend}
+  - assert:
+      summoned_pets: {member_index: 0, mode: defend}
+  # Recall: on Stay it is left behind; a Recall puts it beside the party at once, keeps the mode, then waits.
+  - press_action: {action: pet_stay}
+  - walk_to: {x: -728, y: -11319, z: 200, radius: 200, timeout_seconds: 30}
+  - assert:
+      summoned_pets: {member_index: 0, far_from_party: 1200}
+  - press_action: {action: pet_recall}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      summoned_pets: {member_index: 0, mode: stay, recall_cooling: true, near_party: 500, report: true}
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 16.0}
+  - assert:
+      summoned_pets: {recall_cooling: false}
+  # A Fiend at Expert replaces the Beast.
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: fiend, monster_id: 952, bodies: 1}
+  # A Grandmaster keeps two.
+  - cast_spell: {member_index: 1, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 1, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 1, count: 2, bodies: 2, near_party: 800, report: true}
+  # To a dungeon and back: the pets come along.
+  - load_map: {map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: 672, y: 6912, z: 192, yaw_degrees: -90, pitch: 0}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 3, bodies: 3, near_party: 900, minimap_dots: 3, report: true}
+  - load_map: {map: oute3.odm}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 3, bodies: 3, near_party: 900, report: true}
+  # Through a save and a load.
+  - save_game: summoner_pets_party
+  - load_game: summoner_pets_party
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 3, bodies: 3, near_party: 900, report: true}
+  # A rest heals them.
+  - damage_actor: {all: true, monster_ids: [952], amount: 2, by: monster}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      summoned_pets: {member_index: 0, hurt: true}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 12.0}
+  - assert:
+      summoned_pets: {member_index: 0, hp_full: true, report: true}
+  # A pet that dies is gone, and its kind's cooldown refuses a new one.
+  - damage_actor: {all: true, monster_ids: [952], amount: 100000, by: monster}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 0, bodies: 0}
+  - cast_spell: {member_index: 0, spell_id: 147, keep_cooldown: true, expect: refused, expect_status_text: "ready again in"}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: beast}

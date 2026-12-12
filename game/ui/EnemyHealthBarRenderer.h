@@ -20,6 +20,8 @@ public:
         float distanceSquared = 0.0f;
         bool focused = false;
         bool attackingParty = false;
+        // A Summoner's pet (any party's): an orange fill, and its HP numbers without Identify Monster.
+        bool pet = false;
     };
 
     static void preload(const GameplayScreenRuntime &context);

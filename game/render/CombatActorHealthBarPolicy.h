@@ -83,6 +83,13 @@ inline void considerCombatActorHealthBarCandidate(
     selection.candidates[index] = candidate;
 }
 
+// A Summoner's pet (any party's) has its own orange bar in every mode but off, within the bars' reach, outside the
+// enemies' MaximumCombatActorHealthBars: the summoner watches its pet's health as its party's, targeted or not.
+inline bool petHealthBarShown(std::string_view mode, float distanceSquared)
+{
+    return mode != "off" && distanceSquared <= MaximumCombatActorHealthBarDistanceSquared;
+}
+
 inline float combatActorHealthBarScale(float distanceSquared)
 {
     const float distance = std::sqrt(std::clamp(distanceSquared, 0.0f, MaximumCombatActorHealthBarDistanceSquared));

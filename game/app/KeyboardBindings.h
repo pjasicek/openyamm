@@ -159,6 +159,20 @@ enum class KeyboardAction : uint8_t
     // Held in play: inspects as the right button does (the popups, their pause, the cursor under mouse look), for a
     // player whose right button is bound to another action, which then has it in play (issue #85). Unbound by default.
     Inspect,
+    // The party's pets (SummonerPetRuntime.h applyPetCommand): attack the target, Defend (which toggles Defend and
+    // Aggressive: resolvePetCommand), Stay, Follow, Recall. Comma, period, semicolon, apostrophe and left bracket by
+    // default: every letter is taken.
+    PetAttack,
+    PetDefend,
+    PetStay,
+    PetFollow,
+    PetRecall,
+    // The pad's two pet buttons (Back with the D-pad's right and left; no key by default): a tap is Attack or the next
+    // mode (Defend, Stay, Follow), a hold Recall or the orders' ring (GameplayInteractionController, GAMEPAD.md).
+    PetPadOrder,
+    PetPadMode,
+    // The pets' Aggressive stance at once (pet_defend toggles to it; no key by default).
+    PetAggressive,
     Count
 };
 

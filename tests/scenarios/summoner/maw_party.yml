@@ -1,0 +1,52 @@
+# The Summoner layer under MAW, in a party: the class and its Novice spells, a refused cast, the Sorcerer line's
+# promotion, and a save and load that keep MAW's options.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/maw_party.yml --scenario-no-color
+id: summoner.maw_party
+title: "Summoner layer, MAW party: Novice spells, cast refused, promotion, save and load"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+          - name: Ilsa
+            class: Sorcerer
+            level: 5
+            skills:
+              - {name: FireMagic, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      member_state:
+        member_index: 0
+        class: Summoner
+        knows_spells: [144, 145, 146]
+        unknown_spells: [147, 154]
+  - cast_spell: {member_index: 0, spell_id: 146, expect: refused, expect_status_text: "You have no pet"}
+  - lua_event:
+      source: >-
+        if not SetPlayerClass(0, 'Wizard') then error('the Wizard promotion was refused') end
+  - assert:
+      member_state: {member_index: 0, class: Conjurer}
+  - console: {line: "player add Summoner Zed", expect_contains: "as Summoner"}
+  - save_game: summoner_maw
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+  - assert:
+      ruleset: {id: maw}
+  - load_game: summoner_maw
+  - assert:
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      member_state: {member_index: 0, class: Conjurer, knows_spells: [144]}

@@ -1,0 +1,40 @@
+# A ring "of Summoning" under MAW (special 82, after MAW's class specials; FOLLOWUP_SCHOOL_ENCHANTS.md): MAW's
+# school bonus, item power / 4 + 5, at most the trained skill: power 20 gives 8 + 8. The Beast already out takes the
+# higher skill's numbers at the pet runtime's next check (each second): 100 HP, then 102 (pets.yml of
+# 2026-12-11, calibration v2; a pet retune changes both, and the asserts read the first).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/maw_school_enchant.yml --scenario-no-color
+id: summoner.maw_school_enchant
+title: "Summoner MAW: a ring of Summoning raises the skill and the Beast's HP"
+world: mm6
+mode: faithful
+tags: [summoner, items, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - assert:
+      member_state: {member_index: 0, skill: Summoning, skill_mastery: 2, skill_level_min: 8, skill_level_max: 8}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_max: 100, report: true}
+  # The ring: Summoning 16.
+  - grant_item: {item_id: 137, member_index: 0, special: 82, item_power: 20, equip: ring1}
+  - assert:
+      member_state: {member_index: 0, skill: Summoning, skill_level_min: 16, skill_level_max: 16}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_min: 101, report: true}

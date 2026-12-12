@@ -1,0 +1,72 @@
+# The Summoning spells in a Standard solo run (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): the hero's
+# Spirit Link moves a share of a blow to its Beast; Ward Ally wraps it; Swap trades the hero's place with the Beast's;
+# Bulwark taunts a soldier; Conjure Swarm's minions go after their time.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_standard_solo.yml --scenario-no-color
+id: summoner.spells_standard_solo
+title: "Summoning spells, Standard solo run: link, ward, swap, bulwark, swarm"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 150, expect: refused, expect_status_text: "You have no pet"}
+  # Master: a Griffin.
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - press_action: {action: pet_follow}
+  - cast_spell: {member_index: 0, spell_id: 150, expect: applied}
+  # A blow on the hero, not a monster's missile: Standard rolls a missile to hit, so it missed one run in three.
+  - console: {line: "coop damage 0 60"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {kind: beast, monster_id: 280, hurt: true, spirit_linked: true, report: true}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 145, expect: applied}
+  - assert:
+      summoned_pets: {kind: beast, warded: true}
+  # Swap: the hero walks away from the staying Griffin and trades places with it.
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: -7728, y: -11319, z: 200, radius: 200, timeout_seconds: 30}
+  - advance_runtime: {seconds: 1.0}
+  - cast_spell: {member_index: 0, spell_id: 149, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {party_position: {x: -9728, y: -11319, radius: 700}}
+  - assert:
+      summoned_pets: {bodies: 1, far_from_party: 1200}
+  - press_action: {action: pet_recall}
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 1.0}
+  # Bulwark at Master: 5 s.
+  - spawn_actor: {monster_id: 4, near_party: true}
+  - cast_spell: {member_index: 0, spell_id: 151, expect: applied}
+  - assert: {turn_based: {actor_index: last, actor_effect: taunt, effect_min: 4.5, effect_max: 5.0}}
+  - clear_hostiles: {radius: 8000}
+  # Conjure Swarm: three Dire Wolf Yearlings for 20 s, beside the Griffin.
+  - cast_spell: {member_index: 0, spell_id: 153, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {kind: swarm, count: 3, bodies: 3, monster_id: 85}
+  - assert:
+      summoned_pets: {kind: beast, count: 1, bodies: 1}
+  - advance_runtime: {seconds: 20.0}
+  - assert:
+      summoned_pets: {kind: swarm, count: 0, bodies: 0}
+  - assert:
+      summoned_pets: {kind: beast, count: 1, bodies: 1}

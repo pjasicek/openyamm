@@ -228,6 +228,22 @@ const std::array<KeyboardBindingDefinition, KeyboardActionCount> KeyboardBinding
         KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_G, 0}, true},
     {KeyboardAction::Inspect, "inspect", Engine::trNoop("Inspect"), KeyboardBindingPage::Hidden,
         KeyboardBindingColumn::Left, 0, {}, true},
+    {KeyboardAction::PetAttack, "pet_attack", Engine::trNoop("Pets: Attack"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_COMMA, 0}, true},
+    {KeyboardAction::PetDefend, "pet_defend", Engine::trNoop("Pets: Defend"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_PERIOD, 0}, true},
+    {KeyboardAction::PetStay, "pet_stay", Engine::trNoop("Pets: Stay"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_SEMICOLON, 0}, true},
+    {KeyboardAction::PetFollow, "pet_follow", Engine::trNoop("Pets: Follow"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_APOSTROPHE, 0}, true},
+    {KeyboardAction::PetRecall, "pet_recall", Engine::trNoop("Pets: Recall"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {InputBindingKind::Keyboard, SDL_SCANCODE_LEFTBRACKET, 0}, true},
+    {KeyboardAction::PetPadOrder, "pet_pad_order", Engine::trNoop("Pets: Attack (tap), Recall (hold)"),
+        KeyboardBindingPage::Hidden, KeyboardBindingColumn::Left, 0, {}, true},
+    {KeyboardAction::PetPadMode, "pet_pad_mode", Engine::trNoop("Pets: Next Order (tap), Orders Ring (hold)"),
+        KeyboardBindingPage::Hidden, KeyboardBindingColumn::Left, 0, {}, true},
+    {KeyboardAction::PetAggressive, "pet_aggressive", Engine::trNoop("Pets: Aggressive"), KeyboardBindingPage::Hidden,
+        KeyboardBindingColumn::Left, 0, {}, true},
 }};
 
 const std::array<KeyboardScancodeName, 98> KeyboardScancodeNames = {{

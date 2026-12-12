@@ -1,0 +1,49 @@
+# Whom monsters fight among the party and its pets in turn-based combat (devdocs/hotn/CLASSES.md "Monsters and pets"):
+# the same rule as in real time. A minotaur held just ahead of the party, inside the taunt of the Grandmaster's Beast
+# following behind, takes the Beast; the Beast queues after its summoner; the Beast slain, the minotaur takes the party
+# on its next turn and no pet stays in the queue. The pet's place in the queue: pets_turn_based.yml.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggro_turn_based.yml --scenario-no-color
+id: summoner.aggro_turn_based
+title: "Summoner pets, turn-based: the Beast's taunt draws a monster, its death returns the monster to the party"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, turn_based]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, mode: follow, report: true}
+  - console: {line: "arena trace on"}
+  - spawn_actor: {monster_id: 64, x: -9578, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.3}
+  - press_action: combat
+  - advance_runtime: {seconds: 2.0}
+  - assert: {turn_based: {active: true, pets_queued: 1, report: true}}
+  - turn_based_turns: {count: 2}
+  - assert: {turn_based: {active: true, pets_queued: 1}}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - damage_actor: {actor_index: last-1, amount: 100000, by: monster}
+  - turn_based_turns: {count: 2}
+  - assert:
+      summoned_pets: {kind: beast, count: 0, bodies: 0}
+  - assert: {turn_based: {active: true, pets_queued: 0, report: true}}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: party, report: true}}

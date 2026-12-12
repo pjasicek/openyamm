@@ -106,6 +106,16 @@ elements:
     z_index: 240
     interactive: true
     notes: Right-thumb context action above Attack/Spell, with four units of clearance above Quick Cast.
+  - id: OutdoorMobileButtonPet
+    anchor: top_left
+    offset_x: 140
+    offset_y: -94
+    width: 80
+    height: 80
+    z_index: 240
+    notes: The Summoner's Pet button (GameplayPetHud, devdocs/plans/summoner_implementation/PHASE5_HUD.md), over
+      Spell while the party has a pet, drawn by the pet HUD with the mode's picture and a claws pip. A tap sends the
+      pets at the target, a long press opens the orders' ring; the context action's popup rises above it.
   notes: Slightly reduced width scaling keeps this thumb group beside all five portraits
     at 2:1. Wider phones retain full size; narrower screens lift the whole group only
     when it would overlap the party basebar.

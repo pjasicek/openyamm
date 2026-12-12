@@ -1,0 +1,63 @@
+# A guest's Summoning spells in a co-op session (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): the guest's
+# trial cast allows Ward Ally and Conjure Swarm by its records, the host carries them out on the guest's pets and the
+# records reach the guest's game; a guest without a pet is refused before anything is paid.
+# tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_summoner_spells.yml --scenario-no-color
+id: coop.net_summoner_spells
+title: "Summoning spells, co-op: the host casts the guest's Ward Ally and Conjure Swarm"
+world: mm6
+mode: faithful
+tags: [coop, regression, summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Conjurer, level: 20, skills: [{name: Summoning, level: 8, mastery: 3}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 8000}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 0, spell_id: 145, expect: refused, expect_status_text: "You have no pet"}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, count: 1, kind: beast, monster_id: 280, bodies: 1}
+  # Ward Ally: the host wraps the guest's Griffin; the guest's game has the ward.
+  - cast_spell: {member_index: 0, spell_id: 145, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, kind: beast, warded: true, report: true}
+  - assert:
+      summoned_pets: {kind: beast, warded: true}
+    game: guest
+  # Conjure Swarm: three minions for the guest, run by the host.
+  - cast_spell: {member_index: 0, spell_id: 153, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, kind: swarm, count: 3, bodies: 3, report: true}
+  - assert:
+      summoned_pets: {kind: swarm, count: 3}
+    game: guest
+  - assert:
+      summoned_pets: {count: 0, bodies: 0}
+  - advance_runtime: {seconds: 20}
+  - assert:
+      summoned_pets: {player: 1, kind: swarm, count: 0, bodies: 0}
+  - assert:
+      summoned_pets: {kind: swarm, count: 0}
+    game: guest

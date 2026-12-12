@@ -1,0 +1,3 @@
+Summoner	Summoners fight through the creatures they call: a beast that holds the enemy and a fiend that shoots beside them, both growing with the summoner. They learn Fire, Air, Water and Earth magic to Expert, Summoning to Expert, and are promoted along the Sorcerer's quests.	Wiz
+Conjurer	Conjurer is the first Summoner promotion. Conjurers gain an extra hit point and spell point per level and may reach Master in Summoning.	Wiz
+Archsummoner	Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning, Master in the four elemental schools, and call two pets at once.	Wiz

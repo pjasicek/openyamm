@@ -1,0 +1,69 @@
+# The Summoner layer under Standard, in a party (devdocs/plans/summoner_implementation/PHASE1_FOUNDATION.md): a
+# Summoner knows the Summoning spells of its mastery, a cast is refused cleanly, the Sorcerer line's promotion makes
+# it a Conjurer (never a Lich), the game adds a Summoner, and a save loads over another new game.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/standard_party.yml --scenario-no-color
+id: summoner.standard_party
+title: "Summoner layer, Standard party: spells by mastery, cast refused, promotion, save and load"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - name: Vela
+            class: Summoner
+            level: 5
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+              - {name: FireMagic, level: 1, mastery: 1}
+            equipment: {}
+          - name: Ilsa
+            class: Sorcerer
+            level: 5
+            skills:
+              - {name: FireMagic, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: {id: standard}
+      member_state:
+        member_index: 0
+        class: Summoner
+        skill: Summoning
+        skill_mastery: 1
+        knows_spells: [144, 145, 146]
+        unknown_spells: [147, 148, 149, 150, 151, 152, 153, 154]
+  - assert:
+      member_state: {member_index: 1, class: Sorcerer, unknown_spells: [144]}
+  # Mend Ally without a pet is refused before it costs anything (the spells cast: spells_*.yml).
+  - cast_spell: {member_index: 0, spell_id: 146, expect: refused, expect_status_text: "You have no pet"}
+  - assert:
+      member_state: {member_index: 0, unknown_spells: [147]}
+  # The promotion scripts see the Sorcerer line: Wizard makes the Summoner a Conjurer, and the Lich refuses it.
+  - lua_event:
+      source: >-
+        if GetPlayerClassName(0) ~= 'Sorcerer' then error('a Summoner reads as ' .. GetPlayerClassName(0)) end
+        if not SetPlayerClass(0, 'Wizard') then error('the Wizard promotion was refused') end
+        if GetPlayerClassName(0) ~= 'Wizard' then error('a Conjurer reads as ' .. GetPlayerClassName(0)) end
+        if ApplyLichTransformation(0) then error('a Conjurer became a Lich') end
+  - assert:
+      member_state: {member_index: 0, class: Conjurer}
+      ruleset: {id: standard}
+  # The game creates a Summoner (the debug console's level-1 character, the creation path's tables).
+  - console: {line: "player add Summoner Zed", expect_contains: "as Summoner"}
+  - assert:
+      member_state: {member_index: 2, class: Summoner, skill: Summoning, knows_spells: [144]}
+  - save_game: summoner_party
+  - new_game_flow:
+      start_map: oute3.odm
+  - assert:
+      ruleset: {id: standard}
+  - load_game: summoner_party
+  - assert:
+      map: oute3.odm
+      ruleset: {id: standard}
+      member_state: {member_index: 0, class: Conjurer, knows_spells: [146], unknown_spells: [147]}

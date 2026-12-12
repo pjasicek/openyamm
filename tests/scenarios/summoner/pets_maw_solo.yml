@@ -1,0 +1,74 @@
+# A Summoner's pets in a MAW solo run (devdocs/plans/summoner_implementation/PHASE2_PETS.md): the hero's Beast
+# follows, fights for it, takes the pet keys, goes along to a dungeon and back and through a save and a load; when it
+# dies its cooldown refuses a new one.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pets_maw_solo.yml --scenario-no-color
+id: summoner.pets_maw_solo
+title: "Summoner pets, MAW solo run: summon, follow, fight, keys, maps, save, death"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      # Friendly fire on: the scenario's own hits on the pet (damage_actor) land.
+      ruleset: "maw:solo:friendlyfire"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  # Summon Beast at Master: a Griffin.
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 1, kind: beast, monster_id: 280, bodies: 1, near_party: 600, report: true}
+  - walk_to: {x: -4728, y: -11319, z: 200, radius: 200, timeout_seconds: 40}
+  # The map's monsters there go first: since Defend reaches 1536 (2026-12-12) the Beast fights one that came at the
+  # party on the way instead of following.
+  - clear_hostiles: {radius: 4000}
+  - advance_runtime: {seconds: 4.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, near_party: 700, report: true}
+  - spawn_actor: {monster_id: 4, x: -4428, y: -11019, z: 200}
+  - advance_runtime: {seconds: 12.0}
+  - assert: {actor_count: {monster_id: 4, max: 0}}
+  # The pet commands act on the hero's pets.
+  - press_action: {action: pet_stay}
+  - assert:
+      summoned_pets: {mode: stay}
+  - press_action: {action: pet_recall}
+  - advance_runtime: {seconds: 0.2}
+  - assert:
+      summoned_pets: {recall_cooling: true, near_party: 500}
+  - press_action: {action: pet_defend}
+  - assert:
+      summoned_pets: {mode: defend}
+  - advance_runtime: {seconds: 4.0}
+  - load_map: {map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: 672, y: 6912, z: 192, yaw_degrees: -90, pitch: 0}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, near_party: 900, report: true}
+  - load_map: {map: oute3.odm}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, near_party: 900}
+  - save_game: summoner_pets_maw_solo
+  - load_game: summoner_pets_maw_solo
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, near_party: 900}
+  - damage_actor: {all: true, monster_ids: [280], amount: 100000}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 0, bodies: 0}
+  - cast_spell: {member_index: 0, spell_id: 144, keep_cooldown: true, expect: refused, expect_status_text: "ready again in"}

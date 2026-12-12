@@ -1,0 +1,40 @@
+# The solo pet HUD's row of orders under the pet frame (devdocs/plans/summoner_implementation/PHASE5_HUD.md): a click on
+# each button gives its order as its key does (pet_hud_click fails unless the click gives the order).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pet_hud_orders_solo.yml --scenario-no-color
+id: summoner.pet_hud_orders_solo
+title: "Summoner pet HUD, solo run: each button of the row gives its order"
+world: mm6
+mode: faithful
+tags: [summoner, hud, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, bodies: 1, mode: defend}
+  - pet_hud_click: {order: stay}
+  - assert: {summoned_pets: {mode: stay}}
+  - pet_hud_click: {order: follow}
+  - assert: {summoned_pets: {mode: follow}}
+  - pet_hud_click: {order: defend}
+  - assert: {summoned_pets: {mode: defend}}
+  - pet_hud_click: {order: recall}
+  - assert: {summoned_pets: {recall_cooling: true}}
+  # Attack: the click gives the Attack order (pet_hud_click checks it). Its target is the crosshair's monster or the
+  # nearest one in view, which a headless run never has (no rendered view): the target is not asserted here.
+  - pet_hud_click: {order: attack}

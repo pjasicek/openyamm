@@ -9673,3 +9673,25 @@ rune_thunder_hit	47208	swap	0
 jarl_knockback	47209	swap	0	
 fury_terrify_cast	47210	swap	0	
 fury_whirlwind_spin	47211	swap	0	
+/Summoner sounds (level_generation/sounds/summoner_20261211/install.py)
+summon_beast_cast	47101	swap	0	
+summon_ward_cast	47102	swap	0	
+summon_mend_cast	47103	swap	0	
+summon_fiend_cast	47104	swap	0	
+summon_empower_cast	47105	swap	0	
+summon_swap_cast	47106	swap	0	
+summon_spirit_link_cast	47107	swap	0	
+summon_bulwark_cast	47108	swap	0	
+summon_sacrifice_cast	47109	swap	0	
+summon_swarm_cast	47110	swap	0	
+summon_greater_cast	47111	swap	0	
+summon_appear	47112	swap	0	
+summon_dismiss	47113	swap	0	
+pet_death	47114	swap	0	
+pet_recall	47115	swap	0	
+bond_full	47116	swap	0	
+feeding_frenzy	47117	swap	0	
+bear_attack	47118	swap	0	
+bear_death	47119	swap	0	
+bear_hit	47120	swap	0	
+bear_aware	47121	swap	0	

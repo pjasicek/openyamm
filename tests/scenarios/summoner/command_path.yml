@@ -1,0 +1,54 @@
+# The solo Command path (devdocs/plans/summoner_implementation/PHASE4_COMMAND.md): a MAW solo hero with the Summoning
+# skill takes it, which closes the other three paths and gives the bond meter; Pack Leader's ranks raise the pet's HP
+# (its numbers are taken when it is called).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/command_path.yml --scenario-no-color
+id: summoner.command_path
+title: "Summoner Command path, MAW solo: taken, locked, Pack Leader raises the pet's HP"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 60
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  # No bond meter before the path.
+  - console: {line: "talent bond 100", expect_contains: "no bond meter"}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 1, kind: beast, monster_id: 280, max_hp_max: 625, report: true}
+  # The first rank in Command closes Arms, Archery and Arcana; the Any tree stays open.
+  - console: {line: "talent learn pack_leader", expect_contains: "learned pack_leader rank 1"}
+  - console: {line: "talent learn cleave", expect_contains: "refused: Your path is Command"}
+  - console: {line: "talent learn multishot", expect_contains: "refused: Your path is Command"}
+  - console: {line: "talent learn arcane_ward", expect_contains: "refused: Your path is Command"}
+  - console: {line: "talent learn onslaught", expect_contains: "learned onslaught rank 1"}
+  - console: {line: "talent learn pack_leader", expect_contains: "learned pack_leader rank 2"}
+  - console: {line: "talent learn pack_leader", expect_contains: "learned pack_leader rank 3"}
+  - console: {line: "talent list", expect_contains: "bond 0 (not full)"}
+  # Called again with Pack Leader 3: 15 % more HP (625 to 719, pets.yml of calibration v2).
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 1, kind: beast, max_hp_min: 718, report: true}
+  # The pet keeps out of the view's middle while idle, ahead and aside.
+  - advance_runtime: {seconds: 5.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, near_party: 600, view_clear: 15, report: true}
+  # Forgetting the talents reopens every path.
+  - console: {line: "talent reset", expect_contains: "forgotten"}
+  - console: {line: "talent learn arcane_ward", expect_contains: "learned arcane_ward rank 1"}
+  - console: {line: "talent learn pack_leader", expect_contains: "refused: Your path is Arcana"}

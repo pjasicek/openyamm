@@ -1,0 +1,52 @@
+# Swap indoors (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): in a dungeon the party trades places with its
+# staying Beast down a corridor, on the floor and inside the walls (IndoorWorldRuntime::swapActorPlaces checks that
+# the party fits and the pet's new place lies in a sector). The Expert's Bear walks, as the party does.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_swap_indoor.yml --scenario-no-color
+id: summoner.spells_swap_indoor
+title: "Summoning spells, Swap indoors: the party and the Beast trade places in a dungeon"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - load_map: {map: 6d01.blv}
+  # The corridor below the entrance's ledge, on its floor.
+  - set_pose: {map: 6d01.blv, x: 672, y: 6300, z: 0, yaw_degrees: -90, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {count: 1, bodies: 1, near_party: 600, report: true}
+  # Behind the party first (Follow), so the Beast's guard spot ahead and aside does not stand in the corridor's way.
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 3.0}
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: 672, y: 5589, z: 0, radius: 150, timeout_seconds: 25}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {bodies: 1, far_from_party: 500, report: true}
+  - cast_spell: {member_index: 0, spell_id: 149, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {party_position: {x: 672, y: 6300, radius: 450, z_min: -50, z_max: 100}}
+  - assert:
+      summoned_pets: {bodies: 1, far_from_party: 500, report: true}
+  # It still walks back to its summoner from where the party stood.
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 6.0}
+  - assert:
+      summoned_pets: {bodies: 1, near_party: 600, report: true}

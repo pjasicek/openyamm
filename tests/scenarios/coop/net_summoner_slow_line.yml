@@ -1,0 +1,71 @@
+# A guest's pet orders and Summoning casts land once on a slow line (devdocs/plans/summoner_implementation/
+# FOLLOWUP_COOP_AUDIT.md, item 8): 120 ms each way with 30 ms of jitter. One Summon Beast is one pet and one summoning
+# circle in the host's world; one Recall is one catch-up (a fade and a circle) and one cooldown; one Conjure Swarm is
+# three minions; one Attack command is one order. tests/scenarios/coop/run.sh runs it (its own line, with or without
+# COOP_LINE); alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_summoner_slow_line.yml --scenario-no-color
+id: coop.net_summoner_slow_line
+title: "Summoner pets, co-op: a guest's orders and casts land once on a slow line"
+world: mm6
+mode: faithful
+tags: [coop, regression, summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - coop_network: {delay_ms: 120, jitter_ms: 30}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Conjurer, level: 30, skills: [{name: Summoning, level: 8, mastery: 3}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 8000}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, count: 1, kind: beast, bodies: 1}
+  - assert: {pet_looks: {appear_min: 1, appear_max: 1, fade_max: 0, report: true}}
+  # Stay and Recall pressed together: one order each, one catch-up.
+  - press_action: {action: pet_stay}
+    game: guest
+  - press_action: {action: pet_recall}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, mode: stay, recall_cooling: true}
+  - assert: {pet_looks: {appear_max: 2, fade_max: 1, report: true}}
+  - press_action: {action: pet_defend}
+    game: guest
+  # One Swarm: three minions, three circles.
+  - cast_spell: {member_index: 0, spell_id: 153, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, kind: swarm, count: 3, bodies: 3}
+  - assert: {pet_looks: {appear_min: 4, appear_max: 5, areas: {153: 1}, report: true}}
+  # One Attack command on a boss that stands still (a soldier could die to the Defend pets before the order lands): the
+  # host's pets attack it, and the command ends with it.
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11019, z: 200, boss_affix: 13}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "actor pets last"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, attacking: true}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {count: 4, mode: defend, attacking: false, matches_host: true, bodies_linked: true, report: true}
+    game: guest

@@ -1,0 +1,92 @@
+# The Summoner class (devdocs/plans/SUMMONER_IMPLEMENTATION.md; devdocs/hotn/CLASSES.md "The Summoner"): a layer every
+# game plays with, under any ruleset (no Rules panel choice; the user, 2026-12-11). Its tables use ruleset.yml's patch
+# format and apply after the active ruleset's; a patch under rulesets/<ruleset id>/ applies only under that ruleset. The class columns copy
+# the Sorcerer line's where CLASSES.md says "as the Sorcerer".
+id: summoner
+name: Summoner class
+description: Adds the Summoner, a caster who fights through summoned beasts and fiends.
+# The Summoner line (kind 21) follows the Sorcerer line's (kind 14) promotion quests.
+promotion_lines:
+  21: 14
+# Character creation offers the Summoner on every continent to every race that may be a Sorcerer. `traits`: the line's
+# rules the class view lists (layers/advanced_classes/layer.yml explains them; game/rules/ClassTraits.h).
+classes:
+  - class: Summoner
+    races_like: Sorcerer
+    traits:
+      - "Fights through pets: Summon Beast (Novice) holds monsters in melee, Summon Fiend (Expert) shoots and never draws them."
+      - "One pet at a time; two at Grandmaster, Beast or Fiend in any mix."
+      - {bonus: "Pets grow with level and Summoning; Intellect raises their damage, Personality their health."}
+      - {ruleset: mmerge, bonus: "A summon costs its spell points once; the pet stays until it falls or is dismissed."}
+      - {ruleset: maw, malus: "A pet keeps its spell points reserved while it lives, as an aura does."}
+tables:
+  - table: class_extra.txt
+    mode: override
+    append: class_extra.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_multipliers.txt
+    mode: override
+    append: class_multipliers.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_multipliers.txt
+    mode: override
+    path: rulesets/maw/class_multipliers.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_skills.txt
+    mode: override
+    append: class_skills.append.txt
+    appendColumns: class_skills.columns.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_starting_skills.txt
+    mode: override
+    append: class_starting_skills.append.txt
+    appendColumns: class_starting_skills.columns.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: class_starting_skills.txt
+    mode: override
+    path: rulesets/maw/class_starting_skills.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: english/class.txt
+    mode: override
+    append: english/class.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: english/skill_des.txt
+    mode: override
+    append: english/skill_des.append.txt
+    keyColumn: 0
+    headerRow: 0
+  # Spells 144-154 (placeholder costs: Arcane's at the same place; phase 7 calibrates).
+  - table: spells.txt
+    mode: override
+    append: spells.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: spells.txt
+    mode: override
+    path: rulesets/maw/spells.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: english/spells.txt
+    mode: override
+    append: english/spells.append.txt
+    keyColumn: 0
+    headerRow: 0
+  # The pets' own rows (pets.yml): 949 Bear, 952 Imp, 955 Pit Fiend, 957 Archdevil, clear of Rise of Baa's 656-913.
+  # Their bodies are bound in actors.yml.
+  - table: monster_data.txt
+    mode: override
+    append: monster_data.append.txt
+    keyColumn: 0
+    headerRow: 1
+  - table: monster_descriptors.txt
+    mode: override
+    append: monster_descriptors.append.txt
+    keyColumn: 0
+    headerRow: 1

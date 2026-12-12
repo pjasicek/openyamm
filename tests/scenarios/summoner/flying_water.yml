@@ -1,0 +1,91 @@
+# A Summoner's walking pet when the party crosses deep water (devdocs/plans/summoner_implementation/PHASE_FLYING.md,
+# CLASSES.md "Flying and water"): on New Sorpigal's island the party flies west over the river that cuts the west of the
+# island off (about 800 wide, its land bridge 10,000 to the south), the walking Beast waits on the east bank while the
+# party is over the water and catches up once it lands across (no way round within 4 s); Water Walk counts as flying:
+# walking back over the river on the water the Beast stays on land, and it comes beside the party on the east bank.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/flying_water.yml --scenario-no-color
+id: summoner.flying_water
+title: "Summoner pets and water: a walker waits on the shore, catches up across; Water Walk counts as flying"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -15104, y: -3072, z: 400, yaw_degrees: 180, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - console: {line: loc}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, monster_id: 949, bodies: 1, on_floor: 48, report: true}
+  # Fly west over the river (water from x -16824 to -16312 here) and on beyond it.
+  - cast_spell: {member_index: 0, spell_id: 21, skill: 10, mastery: 3, expect: applied}
+  - movement_segment:
+      input: none
+      fly_up: true
+      seconds: 0.4
+      start: {map: oute3.odm, x: -15104, y: -3072, z: 400, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -15104, y: -3072, z: 900, yaw_degrees: 180, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 50
+      tolerance_z: 1000
+  - console: {line: loc}
+  - movement_segment:
+      input: forward
+      seconds: 1.4
+      flying: true
+      start: {map: oute3.odm, x: -15104, y: -3072, z: 900, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -17254, y: -3072, z: 900, yaw_degrees: 180, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 300
+      tolerance_z: 1500
+  - console: {line: loc}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, on_floor: 48, far_from_party: 700, report: true}
+  # Land on the west bank: no way round within 4 s, so the Beast comes beside the party.
+  - movement_segment:
+      input: none
+      fly_down: true
+      seconds: 2.0
+      flying: true
+      start: {map: oute3.odm, x: -17252, y: -3072, z: 900, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -17252, y: -3072, z: 100, yaw_degrees: 180, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 100
+      tolerance_z: 1000
+  - console: {line: loc}
+  - wait_until:
+      until: {summoned_pets: {member_index: 0, bodies: 1, near_party: 700}}
+      timeout_runtime_seconds: 15
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, level_with_party: 100, on_floor: 48, near_party: 700, report: true}
+  # Water Walk back east over the river: the Beast stays on land and comes beside the party on the east bank.
+  - cast_spell: {member_index: 0, spell_id: 27, skill: 10, mastery: 3, expect: applied}
+  - movement_segment:
+      input: forward
+      seconds: 4.0
+      start: {map: oute3.odm, x: -17252, y: -3072, z: 100, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -14190, y: -3085, z: 287, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 300
+      tolerance_z: 300
+  - console: {line: loc}
+  - wait_until:
+      until: {summoned_pets: {member_index: 0, bodies: 1, near_party: 700}}
+      timeout_runtime_seconds: 15
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, on_floor: 48, near_party: 700, report: true}

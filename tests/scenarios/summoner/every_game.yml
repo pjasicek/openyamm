@@ -1,0 +1,39 @@
+# Every game has the Summoner layer, with no choice at new game (devdocs/plans/ADVANCED_CLASSES_IMPLEMENTATION.md
+# phase 0): under Standard and MAW the game adds a Summoner, and a Sorcerer plays as before (no Summoning spells, the
+# Wizard promotion).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/every_game.yml --scenario-no-color
+id: summoner.every_game
+title: "Summoner in every game: offered under Standard and MAW, Sorcerers as before"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 5
+            skills:
+              - {name: FireMagic, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: {id: standard}
+      member_state: {member_index: 0, class: Sorcerer, unknown_spells: [144]}
+  - console: {line: "player add Summoner Zed", expect_contains: "as Summoner"}
+  - assert:
+      member_state: {member_index: 1, class: Summoner, skill: Summoning, knows_spells: [144]}
+  - lua_event:
+      source: >-
+        if not SetPlayerClass(0, 'Wizard') then error('the Wizard promotion was refused') end
+  - assert:
+      member_state: {member_index: 0, class: Wizard, unknown_spells: [144]}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+  - assert:
+      ruleset: {id: maw, difficulty: hell, progression: horizontal}
+  - console: {line: "player add Summoner Zed", expect_contains: "as Summoner"}

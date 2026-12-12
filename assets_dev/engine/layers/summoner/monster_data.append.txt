@@ -1,0 +1,4 @@
+949	Bear	Summoner Bear	19	93	14	551	25%L2Ring	1	N	Med	Suicidal	2	315	80	0	Curse	Phys	5D4+6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	10	0
+952	Imp	Summoner Imp	30	180	25	1200	0	1	Y	Long	Aggress	4	250	60	0	Disease2	Phys	2D8+10	0	20	Fire	3D8	Fire	20	"Fireball,N,6"	0	0	Imm	30	30	30	30	30	30	30	30	50	0
+955	Pit Fiend	Summoner Pit Fiend	30	180	25	1200	0	1	N	Med	Suicidal	2	200	60	0	Disease2	Phys	2D6+8	Fire	0	0	0	0	20	"Fireball,E,6"	0	0	Imm	20	20	20	Imm	25	20	20	20	20	0
+957	Archdevil	Summoner Archdevil	70	700	45	5600	0	1	N	Short	Aggress	2	300	40	0	DrainSP	Phys	2D6+20	Fire	0	0	0	0	20	"Incinerate,M,12"	15	"Meteor Shower,M,12"	Imm	40	40	40	Imm	25	40	40	40	40	0

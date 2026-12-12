@@ -526,7 +526,7 @@ elements:
     - id: SettingsInterfaceGroup6
       anchor: top_left
       offset_x: 0.0
-      offset_y: 1072.8742
+      offset_y: 1134.8331
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -1541,10 +1541,64 @@ elements:
       asset:
         default: hud_x2/menus/omenu_toggle_off.png
         selected: hud_x2/menus/omenu_toggle_on.png
-    - id: SettingsInterfacePotionExpiryWarningsLabel
+    - id: SettingsInterfacePetBarStyleLabel
       anchor: top_left
       offset_x: 1.6
       offset_y: 1029.6822
+      width: 395.2
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Pet orders
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfacePetBarStyleDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1045.8907
+      width: 395.2
+      height: 34.5504
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: The Summoner's pet orders at the end of the party frame, while the party has a pet. The compass puts Attack
+          in the middle; the grid is narrower; Hidden leaves them to the keys.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfacePetBarStyleControl
+      anchor: top_left
+      offset_x: 412.8
+      offset_y: 1043.3283
+      width: 110.9333
+      height: 23.4667
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_text_field.png
+      text:
+        value: '{pet_bar_style}'
+        font: menu_lucida
+        color: '#e9dcc0'
+        align_x: left
+        align_y: middle
+        scale: 0.71529
+        pad_x: 6.9333
+    - id: SettingsInterfacePotionExpiryWarningsLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1091.6411
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1561,7 +1615,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1045.8907
+      offset_y: 1107.8496
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1578,7 +1632,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1027.4659
+      offset_y: 1089.4248
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1590,7 +1644,7 @@ elements:
     - id: SettingsInterfaceRarityGlowLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1098.4742
+      offset_y: 1160.4331
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1607,7 +1661,7 @@ elements:
     - id: SettingsInterfaceRarityGlowDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1114.6827
+      offset_y: 1176.6416
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1624,7 +1678,7 @@ elements:
     - id: SettingsInterfaceRarityGlowControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 1100.6035
+      offset_y: 1162.5624
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1643,7 +1697,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1137.3995
+      offset_y: 1199.3584
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1660,7 +1714,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1153.608
+      offset_y: 1215.5669
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -1678,7 +1732,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 1145.2872
+      offset_y: 1207.2461
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1697,7 +1751,7 @@ elements:
     - id: SettingsInterfaceLootSparkleLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1187.8416
+      offset_y: 1249.8005
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1714,7 +1768,7 @@ elements:
     - id: SettingsInterfaceLootSparkleDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1204.0501
+      offset_y: 1266.009
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1732,7 +1786,7 @@ elements:
     - id: SettingsInterfaceLootSparkleControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1191.3836
+      offset_y: 1253.3426
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1744,7 +1798,7 @@ elements:
     - id: SettingsInterfaceShopListViewLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1238.2837
+      offset_y: 1300.2426
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1761,7 +1815,7 @@ elements:
     - id: SettingsInterfaceShopListViewDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1254.4922
+      offset_y: 1316.4511
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1779,7 +1833,7 @@ elements:
     - id: SettingsInterfaceShopListViewControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1241.8257
+      offset_y: 1303.7847
       width: 70.4
       height: 32.158
       z_index: 10

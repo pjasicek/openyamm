@@ -1,0 +1,73 @@
+# A guest who swaps with a flying pet while it flies stays in the air
+# (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 2; CLASSES.md "Flying and water"): the host
+# carries the Swap out for the guest, and the guest's own game puts its party at the Griffin's place still flying, as
+# the host's own party would be (summoner/flying_swap.yml). Before, the move order landed it on the ground.
+# tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_summoner_swap_flier.yml --scenario-no-color
+id: coop.net_summoner_swap_flier
+title: "Summoner Swap, co-op: a flying guest swapping with its Griffin keeps flying"
+world: mm6
+mode: faithful
+tags: [coop, regression, summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Conjurer, level: 30, skills: [{name: Summoning, level: 10, mastery: 3}], equipment: {}}
+          - {name: H, class: Lich, level: 30, skills: [{name: AirMagic, level: 10, mastery: 4}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 8000}
+  - console: {line: "coop pose 1 -9228 -11819 200"}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, count: 1, kind: beast, monster_id: 280, bodies: 1}
+  # The guest flies up; its Griffin comes to fly beside it.
+  - cast_spell: {member_index: 1, spell_id: 21, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert: {buff: {spell_id: 21, present: true}}
+    game: guest
+  - movement_segment:
+      input: none
+      fly_up: true
+      seconds: 0.6
+      actor_collision: false
+      start: {map: oute3.odm, x: -9228, y: -11819, z: 161, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -9228, y: -11819, z: 1073, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 50
+      tolerance_z: 300
+    game: guest
+  - wait_until:
+      until: {summoned_pets: {bodies: 1, level_with_party: 150, near_party: 700}}
+      timeout_runtime_seconds: 15
+    game: guest
+  - console: {line: coop show, expect_contains: "flying"}
+  # Swap with it: the guest stays in the air where the Griffin was; the host stays on the ground.
+  - cast_spell: {member_index: 0, spell_id: 149, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2.0}
+  - console: {line: loc}
+    game: guest
+  - assert: {party_position: {x: -9228, y: -11819, radius: 700, z_min: 800, z_max: 1400}}
+    game: guest
+  - assert: {party_position: {x: -9728, y: -11319, radius: 100, z_max: 400}}
+  - console: {line: coop show, expect_contains: "flying"}
+  - assert:
+      summoned_pets: {bodies: 1, level_with_party: 200, report: true}
+    game: guest

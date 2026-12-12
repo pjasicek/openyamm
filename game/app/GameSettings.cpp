@@ -1412,6 +1412,14 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         parseBoolValue(*value, settings.basebarItemButtons);
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "pet_bar_style"))
+    {
+        if (const std::optional<PetHud::BarStyle> style = PetHud::parseBarStyle(*value))
+        {
+            settings.petBarStyle = *style;
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "follower_panel"))
     {
         parseBoolValue(*value, settings.followerPanel);
@@ -2954,6 +2962,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     }
     serializer.add("quick_item_rings", boolValue(settings.quickItemRings));
     serializer.add("item_buttons", boolValue(settings.basebarItemButtons));
+    serializer.add("pet_bar_style", std::string(PetHud::barStyleName(settings.petBarStyle)));
     serializer.add("melee_hit_blood_effects", boolValue(settings.meleeHitBloodEffects));
     serializer.add("melee_hit_feedback", boolValue(settings.meleeHitFeedback));
     serializer.add("melee_hit_effects", boolValue(settings.meleeHitEffects));

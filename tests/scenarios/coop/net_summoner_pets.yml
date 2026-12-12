@@ -1,0 +1,101 @@
+# A guest's Summoner pet in a co-op session (devdocs/plans/summoner_implementation/PHASE2_PETS.md): the host casts the
+# guest's Summon Beast with the guest as its owner, keeps the record in the guest's party and runs the body; the
+# record reaches the guest's game with the character's state; the guest's pet commands travel to the host
+# (ReplicaWorldCalls::petOrder), and the pet fights for the guest. tests/scenarios/coop/run.sh runs it with and
+# without COOP_LINE; alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_summoner_pets.yml --scenario-no-color
+id: coop.net_summoner_pets
+title: "Summoner pets, co-op: a guest's pet is cast, run and ordered by the host"
+world: mm6
+mode: faithful
+tags: [coop, regression, summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Summoner, level: 20, skills: [{name: Summoning, level: 8, mastery: 2}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 8000}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  # The host runs it for the guest; the guest's game has the record. Both minimaps show it as a pet's orange dot.
+  - assert:
+      summoned_pets: {player: 1, count: 1, kind: beast, monster_id: 949, bodies: 1, minimap_dots: 1, report: true}
+  - assert:
+      summoned_pets: {count: 0, bodies: 0}
+  - assert:
+      summoned_pets: {count: 1, kind: beast, minimap_dots: 1, report: true}
+    game: guest
+  # The guest's pet commands reach the host, for the guest's party alone.
+  - press_action: {action: pet_stay}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, mode: stay}
+  - assert:
+      summoned_pets: {mode: defend}
+  - assert:
+      summoned_pets: {mode: stay}
+    game: guest
+  - press_action: {action: pet_defend}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, mode: defend}
+  # The Defend key again is the Aggressive stance (CO-240), and again Defend; pet_aggressive sets it. The guest's game
+  # sends the order it applied, so the host's copy and the guest's own agree; the host's party keeps its own order.
+  - press_action: {action: pet_defend}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, mode: aggressive}
+  - assert:
+      summoned_pets: {mode: defend}
+  - assert:
+      summoned_pets: {mode: aggressive}
+    game: guest
+  - press_action: {action: pet_defend}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, mode: defend}
+  - assert:
+      summoned_pets: {mode: defend}
+    game: guest
+  - press_action: {action: pet_aggressive}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, mode: aggressive}
+  - assert:
+      summoned_pets: {mode: aggressive}
+    game: guest
+  - press_action: {action: pet_defend}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, mode: defend}
+  # It fights a monster that fights the players.
+  - console: {line: "actor spawn 4 1 -9228 -11019 200"}
+  - advance_runtime: {seconds: 12}
+  - assert: {actor_count: {monster_id: 4, max: 0}}
+  # A Recall by the guest: the host puts the guest's pet beside the guest and starts the guest's cooldown.
+  - press_action: {action: pet_recall}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {player: 1, count: 1, bodies: 1, recall_cooling: true}

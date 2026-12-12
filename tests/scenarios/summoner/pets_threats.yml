@@ -1,0 +1,128 @@
+# Whom a Summoner's pets fight (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"), outdoors under Standard
+# with a Grandmaster's Beast and Fiend. Idle monsters ahead of the party are left alone; a chaser in sight is fought; the
+# Beast takes the monster in melee with the summoner; an archer shooting from 1200 ahead is within Defend's 1536 (since
+# 2026-12-12), so the Beast runs at it and the Fiend shoots; an archer beyond the Fiend's range is no one's (the Fiend
+# never walks out); a provoked monster past 1536 is left alone (Aggressive's work); on Follow the pets never
+# fight, even when the party is hit; the Attack command sends them at an idle monster of a group of three, and after
+# the kill they come back and leave the other two; the party running past the leash brings them back.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pets_threats.yml --scenario-no-color
+id: summoner.pets_threats
+title: "Summoner pets: the threat rule, the Beast's guard, the Fiend's range, Follow, Attack and the leash"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {count: 2, bodies: 2, mode: defend, fighting: false, near_party: 500, report: true}
+  # Idle monsters: three pirates (hostile, but they notice the party only within 1024), held where they stand 1800 and
+  # 2000 ahead, never notice it; nor do the pets go for them.
+  - spawn_actor: {monster_id: 181, x: -7928, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 181, x: -7728, y: -11069, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 181, x: -7728, y: -11569, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 6.0}
+  - assert:
+      summoned_pets: {bodies: 2, fighting: false, near_party: 500, report: true}
+  - assert: {actor_count: {monster_id: 181, hurt: false, min: 3, max: 3}}
+  # Attack on the nearest of the three (what pet_attack does for the crosshair's monster): the Beast goes and kills it
+  # (the Fiend keeps its place, out of range); then it comes back to the party and leaves the other two, which strike
+  # at it but stand beyond the engage radius of the party.
+  - console: {line: "actor pets last-2"}
+  - assert:
+      summoned_pets: {attacking: true, report: true}
+  - advance_runtime: {seconds: 15.0}
+  - assert:
+      summoned_pets: {attacking: false, report: true}
+  - assert: {actor_count: {monster_id: 181, min: 2, max: 2}}
+  - advance_runtime: {seconds: 6.0}
+  - assert:
+      summoned_pets: {kind: beast, fighting: false, near_party: 700, report: true}
+  - assert:
+      summoned_pets: {kind: fiend, fighting: false, near_party: 500}
+  - assert: {actor_count: {monster_id: 181, min: 2, max: 2}}
+  - clear_hostiles: {radius: 8000}
+  - advance_runtime: {seconds: 4.0}
+  # A chaser in sight, 600 ahead: Defend engages it.
+  # (A headless party does not fight: a kill is the pets' work.)
+  - spawn_actor: {monster_id: 10, x: -9128, y: -11319, z: 200}
+  - advance_runtime: {seconds: 15.0}
+  - assert: {actor_count: {monster_id: 10, max: 0}}
+  - advance_runtime: {seconds: 4.0}
+  # A monster in melee with the summoner, behind the party: the Beast takes it.
+  - spawn_actor: {monster_id: 10, x: -9848, y: -11319, z: 200}
+  - advance_runtime: {seconds: 15.0}
+  - assert: {actor_count: {monster_id: 10, max: 0}}
+  - advance_runtime: {seconds: 4.0}
+  # An archer shooting from 1200 ahead, held in place: within Defend's 1536 since 2026-12-12 (the guard radius was 768,
+  # and the Beast stayed by the party), so the Beast runs at it while the Fiend shoots from its spot; then they return.
+  - spawn_actor: {monster_id: 202, x: -8528, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 3.0}
+  - assert:
+      summoned_pets: {kind: beast, fighting: true, report: true}
+  - assert:
+      summoned_pets: {kind: fiend, near_party: 500}
+  - advance_runtime: {seconds: 10.0}
+  - assert: {actor_count: {monster_id: 202, max: 0}}
+  - advance_runtime: {seconds: 6.0}
+  - assert:
+      summoned_pets: {kind: beast, fighting: false, near_party: 700, report: true}
+  # An archer beyond the Fiend's range: the Fiend does not walk out to it, nor the Beast.
+  - spawn_actor: {monster_id: 202, x: -7628, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 6.0}
+  - assert:
+      summoned_pets: {fighting: false, near_party: 500, report: true}
+  - assert: {actor_count: {monster_id: 202, hurt: false, min: 1, max: 1}}
+  - clear_hostiles: {radius: 8000}
+  # A provoked bandit held 1800 ahead, past Defend's 1536 (1200 ahead and past the 768 guard radius before
+  # 2026-12-12): the pets stay by the party (Aggressive would go; aggressive_outdoor.yml).
+  - spawn_actor: {monster_id: 10, x: -7928, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 4.0}
+  - assert:
+      summoned_pets: {fighting: false, near_party: 500, report: true}
+  - clear_hostiles: {radius: 8000}
+  # Follow: the pets never fight, even with a monster at the party (spawned once the Fiend's last missiles at the
+  # bandit have landed: one in flight struck it on the way).
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 2.0}
+  - spawn_actor: {monster_id: 4, x: -9428, y: -11319, z: 200}
+  - advance_runtime: {seconds: 8.0}
+  - assert:
+      summoned_pets: {mode: follow, fighting: false, near_party: 500, report: true}
+  - assert: {actor_count: {monster_id: 4, hurt: false, min: 1, max: 1}}
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 12.0}
+  - assert: {actor_count: {monster_id: 4, max: 0}}
+  # The leash: the pets sent at a monster come back when the party runs past the leash.
+  - spawn_actor: {monster_id: 4, x: -8028, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - console: {line: "actor pets last"}
+  - advance_runtime: {seconds: 1.0}
+  - walk_to: {x: -12728, y: -11319, z: 200, radius: 200, timeout_seconds: 40}
+  - advance_runtime: {seconds: 6.0}
+  - assert:
+      summoned_pets: {attacking: false, bodies: 2, near_party: 1000, report: true}

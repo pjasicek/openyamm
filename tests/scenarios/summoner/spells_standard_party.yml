@@ -1,0 +1,136 @@
+# The Summoning spells under Standard, in a party outdoors (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md):
+# the pet spells are refused without a pet and Bulwark without a Beast; Spirit Link moves a share of the caster's damage
+# to the Beast, Mend Ally heals it, Ward Ally and Empower Ally run out; Bulwark taunts a soldier into attacking the
+# Beast; Swap trades the places of the party and the Beast; Sacrifice Ally bursts a Beast on a soldier; Conjure Swarm's
+# three minions keep through a save and a load and go after 20 s; Greater Summoning calls the earth elemental lord
+# once, until a rest.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_standard_party.yml --scenario-no-color
+id: summoner.spells_standard_party
+title: "Summoning spells, Standard party: refusals, link, mend, ward, empower, bulwark, swap, sacrifice, swarm, champion"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+          - name: Ilsa
+            class: Sorcerer
+            level: 20
+            skills:
+              - {name: FireMagic, level: 4, mastery: 1}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  # Without a pet, before anything is paid.
+  - cast_spell: {member_index: 0, spell_id: 145, expect: refused, expect_status_text: "You have no pet"}
+  - cast_spell: {member_index: 0, spell_id: 151, expect: refused, expect_status_text: "Bulwark needs a Beast"}
+  # A Grandmaster's Beast: the earth elemental.
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: beast, monster_id: 80, bodies: 1, hp_full: true}
+  # Spirit Link: a blow on the party hurts the Beast (Follow: it fights no one meanwhile).
+  - press_action: {action: pet_follow}
+  - cast_spell: {member_index: 0, spell_id: 150, expect: applied}
+  - assert:
+      summoned_pets: {member_index: 0, spirit_linked: true}
+  # Every member takes a blow: only the caster's goes in part to its pet.
+  - console: {line: "coop damage 0 60"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: beast, hurt: true, report: true}
+  - clear_hostiles: {radius: 8000}
+  # Mend Ally heals it.
+  - cast_spell: {member_index: 0, spell_id: 146, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {member_index: 0, kind: beast, hp_full: true, report: true}
+  # Ward Ally and Empower Ally on it, until their time runs out.
+  - cast_spell: {member_index: 0, spell_id: 145, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 148, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {member_index: 0, kind: beast, warded: true, ward_min: 2, empowered: true, report: true}
+  - advance_runtime: {seconds: 31.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: beast, warded: false, empowered: true}
+  - advance_runtime: {seconds: 22.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: beast, empowered: false}
+  # Bulwark: a soldier near the Beast must attack it for the Grandmaster's 6 s.
+  - spawn_actor: {monster_id: 4, near_party: true}
+  - cast_spell: {member_index: 0, spell_id: 151, expect: applied}
+  - assert: {turn_based: {actor_index: last, actor_effect: taunt, effect_min: 5.5, effect_max: 6.0}}
+  - advance_runtime: {seconds: 7.0}
+  - assert: {turn_based: {actor_index: last, actor_effect: taunt, effect_max: 0.0}}
+  - clear_hostiles: {radius: 8000}
+  # Swap: the Beast stays; the party walks 2000 away and trades places with it.
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: -7728, y: -11319, z: 200, radius: 200, timeout_seconds: 30}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, far_from_party: 1200}
+  - cast_spell: {member_index: 0, spell_id: 149, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {party_position: {x: -9728, y: -11319, radius: 700}}
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, far_from_party: 1200, report: true}
+  - press_action: {action: pet_defend}
+  - press_action: {action: pet_recall}
+  - advance_runtime: {seconds: 1.0}
+  # Sacrifice Ally: the Beast bursts on a soldier beside it and is gone.
+  - press_action: {action: pet_follow}
+  - spawn_actor: {monster_id: 4, near_party: true}
+  - cast_spell: {member_index: 0, spell_id: 152, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 0, bodies: 0}
+  - assert: {actor_count: {monster_id: 4, hurt: false, max: 0}}
+  - clear_hostiles: {radius: 8000}
+  - press_action: {action: pet_defend}
+  # Conjure Swarm: three of the Beast's first tier for 20 s; they go along through a save and a load.
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 153, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: swarm, count: 3, role: beast, monster_id: 85, timed: true, bodies: 3,
+        near_party: 900, report: true}
+  - assert:
+      summoned_pets: {member_index: 0, kind: beast, count: 1}
+  - save_game: summoner_spells_party
+  - load_game: summoner_spells_party
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: swarm, count: 3, bodies: 3}
+  - advance_runtime: {seconds: 19.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: swarm, count: 0, bodies: 0}
+  # Greater Summoning: the Beast summoner's elemental lord for 30 s, once until a rest.
+  - cast_spell: {member_index: 0, spell_id: 154, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: champion, count: 1, monster_id: 81, timed: true, bodies: 1,
+        greater_summoning_spent: true, report: true}
+  - cast_spell: {member_index: 0, spell_id: 154, expect: refused, expect_status_text: "spent until you rest"}
+  - advance_runtime: {seconds: 30.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: champion, count: 0, bodies: 0}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 12.0}
+  - assert:
+      summoned_pets: {member_index: 0, greater_summoning_spent: false}
+  - cast_spell: {member_index: 0, spell_id: 154, expect: applied}

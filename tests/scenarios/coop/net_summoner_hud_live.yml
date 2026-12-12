@@ -1,0 +1,118 @@
+# A guest's pet HUD follows the host's truth (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 1):
+# the badge's HP, the mode, Recall's cooldown, a Swarm's timers through a calm spell, the Attack command's end, a ward,
+# and a dead pet's summon cooldown are in the guest's records as the host has them (within a replication tick,
+# summoned_pets matches_host), and each record finds its body on the guest's map (bodies_linked: the badges' hit marks
+# and the timers' rings follow the bodies). An Attack on a peaceful actor is refused by the guest's game and by the host
+# (ReplicaWorldCalls::petOrder takes the target as its own world has it). tests/scenarios/coop/run.sh runs it with and
+# without COOP_LINE; alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_summoner_hud_live.yml --scenario-no-color
+id: coop.net_summoner_hud_live
+title: "Summoner pets, co-op: a guest's pet HUD matches the host's records"
+world: mm6
+mode: faithful
+tags: [coop, regression, summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Conjurer, level: 30, skills: [{name: Summoning, level: 8, mastery: 3}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 8000}
+  - advance_runtime: {seconds: 2}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, count: 1, kind: beast, bodies: 1, report: true}
+  - assert:
+      summoned_pets: {count: 1, matches_host: true, bodies_linked: true, report: true}
+    game: guest
+  # The badge's HP: the host's world hurts the Griffin (the last actor), the guest's record follows.
+  - damage_actor: {actor_index: last, amount: 40, by: monster}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {player: 1, hurt: true}
+  - assert:
+      summoned_pets: {hurt: true, matches_host: true, report: true}
+    game: guest
+  # The mode the compartment lights, and Recall's cooldown sweep.
+  - press_action: {action: pet_stay}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {mode: stay, matches_host: true}
+    game: guest
+  - press_action: {action: pet_recall}
+    game: guest
+  - advance_runtime: {seconds: 3}
+  - assert:
+      summoned_pets: {player: 1, recall_cooling: true}
+  - assert:
+      summoned_pets: {recall_cooling: true, matches_host: true}
+    game: guest
+  - press_action: {action: pet_defend}
+    game: guest
+  # Ward Ally and Conjure Swarm: their timers run on the guest's HUD through a calm spell (nothing else changes).
+  - cast_spell: {member_index: 0, spell_id: 145, expect: applied}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 153, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 5}
+  - assert:
+      summoned_pets: {player: 1, kind: swarm, count: 3, bodies: 3, timed: true, report: true}
+  - assert:
+      summoned_pets: {count: 4, mode: defend, matches_host: true, bodies_linked: true, report: true}
+    game: guest
+  # Attack on a peaceful townsman: the guest's own game refuses it, and so does the host when such an order comes all
+  # the same (coop petattack runs it there as the guest's game would send it).
+  - spawn_actor: {monster_id: 313, x: -9328, y: -11019, z: 200, group: 77}
+  - lua_event: {source: "evt.SetMonGroupBit(77, MonsterBits.Hostile, false)"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "actor pets last", expect_refusal: "fight only enemies"}
+    game: guest
+  - console: {line: "coop petattack 1 last", expect_refusal: "refused"}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {player: 1, attacking: false}
+  - assert:
+      summoned_pets: {attacking: false}
+    game: guest
+  # The Attack command lights the compartment's Attack while it runs and ends with its target on every game.
+  - console: {line: "actor spawn 4 1 -9228 -11019 200"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "actor pets last"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {player: 1, attacking: true}
+  - console: {line: "coop petattack 1 last", expect_contains: "the host sent"}
+  - assert:
+      summoned_pets: {attacking: true}
+    game: guest
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      summoned_pets: {player: 1, attacking: false}
+  - assert:
+      summoned_pets: {attacking: false, matches_host: true}
+    game: guest
+  # The Griffin dies: the badge shows its summon's cooldown on both games.
+  - damage_actor: {all: true, monster_ids: [280], amount: 1000000, by: monster}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      summoned_pets: {player: 1, kind: beast, count: 0, summon_cooling: true}
+  - assert:
+      summoned_pets: {kind: beast, count: 0, summon_cooling: true, matches_host: true, report: true}
+    game: guest

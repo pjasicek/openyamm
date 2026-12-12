@@ -1,0 +1,48 @@
+# A chaser behind a wall (devdocs/plans/SUMMONER_IMPLEMENTATION.md, "Pets: behaviour"): indoors under Standard, in the
+# Temple of Tsantsa, a Queen Cobra provoked in the room west of the ring corridor, 760 from the party (inside the indoor
+# engage radius) but with walls between, is no threat the pets go for: they hold by the party. Let loose, it comes
+# round through the neck into sight and the pets kill it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/pets_wall.yml --scenario-no-color
+id: summoner.pets_wall
+title: "Summoner pets: a chaser behind a wall is left alone until it comes into sight"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {count: 2, bodies: 2, mode: defend, fighting: false, near_party: 500, report: true}
+  - load_map: {map: 6t3.blv}
+  - damage_actor: {all: true, amount: 100000}
+  - set_pose: {map: 6t3.blv, x: -2350, y: -2250, z: -128, yaw_degrees: 90}
+  - advance_runtime: {seconds: 4.0}
+  - assert:
+      summoned_pets: {bodies: 2, fighting: false, near_party: 500, report: true}
+  - spawn_actor: {monster_id: 495, count: 1, x: -1664, y: -1920, z: -128}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 6.0}
+  - assert:
+      summoned_pets: {bodies: 2, fighting: false, near_party: 500, report: true}
+  - assert: {actor_visible: {actor_index: last, report_state: true, near: {x: -1664, y: -1920, max_distance: 160}}}
+  - console: {line: "actor immobile last off"}
+  - advance_runtime: {seconds: 20.0}
+  - assert: {actor_count: {monster_id: 495, max: 0}}

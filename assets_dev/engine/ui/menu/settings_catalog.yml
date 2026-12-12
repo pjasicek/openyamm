@@ -310,6 +310,16 @@ settings:
   name: Quick item rings
   type: toggle
   desc: A button at each portrait opens its ring of six quick slots; the Potions key opens the ring, not the list.
+- id: pet_bar_style
+  section: interface
+  group: Party
+  name: Pet orders
+  type: select
+  options:
+  - [compass, Compass]
+  - [grid, Grid]
+  - [hidden, Hidden]
+  desc: The Summoner's pet orders at the end of the party frame, while the party has a pet. The compass puts Attack in the middle; the grid is narrower; Hidden leaves them to the keys.
 - id: potion_expiry_warnings
   section: interface
   group: Party
@@ -1058,6 +1068,24 @@ bindings:
   group: Combat
 - id: pass
   name: Pass turn (turn-based)
+  group: Combat
+- id: pet_attack
+  name: Pets attack the target (Summoner)
+  group: Combat
+- id: pet_defend
+  name: "Pets: Defend the party; again for Aggressive (Summoner)"
+  group: Combat
+- id: pet_aggressive
+  name: "Pets: Aggressive, go after what fights the party (Summoner)"
+  group: Combat
+- id: pet_stay
+  name: "Pets: Stay where they stand (Summoner)"
+  group: Combat
+- id: pet_follow
+  name: "Pets: Follow, never fight (Summoner)"
+  group: Combat
+- id: pet_recall
+  name: Recall the pets to their summoners (Summoner)
   group: Combat
 - id: use
   name: Use / interact

@@ -1,0 +1,47 @@
+# The party's own attacks and the Summoner's pets under MAW (devdocs/hotn/CLASSES.md "Monsters and pets", "Friendly
+# fire"): with the friendly-fire preference off (MAW's default) a blow on the Beast does nothing, as under Standard
+# (aggro_friendly_fire.yml, which also sends missiles and a blast past a pet); with it on, the blow lands and the Beast
+# stays the party's: still a pet, on its orders, turned on no one.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggro_friendly_fire_maw.yml --scenario-no-color
+id: summoner.aggro_friendly_fire_maw
+title: "Summoner pets under MAW: the party's hits pass them by unless friendly fire is on, and never turn them"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  # The Beast holds its spot, about 240 away at 61 degrees (-9612, -11109); the party faces it.
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, mode: stay, hp_full: true, report: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 61, pitch: 0}
+  # Friendly fire off: the blow is refused.
+  - damage_actor: {actor_index: last, amount: 50, expect: refused}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, hp_full: true}
+  # Friendly fire on: the blow lands; the Beast stays the party's (still a pet, on Stay, fighting no one).
+  - set_ruleset: {options: friendlyfire}
+  - damage_actor: {actor_index: last, amount: 50}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, mode: stay, hp_full: false, fighting: false, report: true}
+  - assert: {actor_visible: {actor_index: last, hostile_to_party: false}}

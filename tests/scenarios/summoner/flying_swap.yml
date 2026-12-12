@@ -1,0 +1,79 @@
+# Swap while the party flies (devdocs/plans/summoner_implementation/PHASE_FLYING.md, CLASSES.md "Flying and water"):
+# about 900 over the ground the Summoner swaps with her walking Beast (Expert: the Bear) on the ground: the party
+# lands in its place, the Beast drops to the floor under the party's old place, unhurt. Flying again, the Conjurer
+# swaps with his Griffin beside the party in the air: the party keeps flying where the Griffin was, the Griffin flies
+# where the party was.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/flying_swap.yml --scenario-no-color
+id: summoner.flying_swap
+title: "Summoner Swap while flying: a walker's place lands the party, a flier's keeps it in the air"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+          - name: Orin
+            class: Conjurer
+            level: 30
+            skills:
+              - {name: Summoning, level: 10, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 1, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - cast_spell: {member_index: 0, spell_id: 21, skill: 10, mastery: 3, expect: applied}
+  - movement_segment:
+      input: none
+      fly_up: true
+      seconds: 0.6
+      start: {map: oute3.odm, x: -9728, y: -11319, z: 161, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -9728, y: -11319, z: 1073, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 50
+      tolerance_z: 300
+  - wait_until:
+      until: {summoned_pets: {member_index: 1, bodies: 1, level_with_party: 150, near_party: 700}}
+      timeout_runtime_seconds: 15
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, below_party: 500, on_floor: 48, report: true}
+  # Swap with the Beast on the ground: the party lands in its place, the Beast drops to the floor under the sky spot.
+  - cast_spell: {member_index: 0, spell_id: 149, skill: 8, mastery: 2, expect: applied}
+  - advance_runtime: {seconds: 0.1}
+  - console: {line: loc}
+  - assert: {party_position: {x: -9508, y: -11099, radius: 60, z_min: 100, z_max: 300}}
+  - assert:
+      summoned_pets: {member_index: 0, bodies: 1, level_with_party: 100, on_floor: 48, far_from_party: 200,
+        report: true}
+  # Up again; the Griffin comes along. Swap with it: the party stays in the air, flying.
+  - movement_segment:
+      input: none
+      fly_up: true
+      seconds: 0.6
+      start: {map: oute3.odm, x: -9728, y: -11319, z: 161, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: oute3.odm, x: -9728, y: -11319, z: 1073, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 50
+      tolerance_z: 300
+  - wait_until:
+      until: {summoned_pets: {member_index: 1, bodies: 1, level_with_party: 150, near_party: 700}}
+      timeout_runtime_seconds: 15
+  - cast_spell: {member_index: 1, spell_id: 149, skill: 10, mastery: 3, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - console: {line: loc}
+  - assert: {party_position: {x: -9728, y: -11319, radius: 700, z_min: 800, z_max: 1400}}
+  - assert:
+      summoned_pets: {member_index: 1, bodies: 1, level_with_party: 200, report: true}

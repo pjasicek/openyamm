@@ -114,6 +114,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.basebarItemButtons ? "true" : "false";
     }
+    if (id == "pet_bar_style")
+    {
+        return std::string(PetHud::barStyleName(settings.petBarStyle));
+    }
     if (id == "combat_text")
     {
         return settings.combatText ? "true" : "false";
@@ -603,6 +607,16 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         (id == "quick_item_rings" ? settings.quickItemRings : settings.basebarItemButtons) = value == "true";
+        return true;
+    }
+    if (id == "pet_bar_style")
+    {
+        const std::optional<PetHud::BarStyle> style = PetHud::parseBarStyle(value);
+        if (!style)
+        {
+            return false;
+        }
+        settings.petBarStyle = *style;
         return true;
     }
     if (id == "combat_text")

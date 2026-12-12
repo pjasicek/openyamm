@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <unordered_map>
 
@@ -46,5 +47,13 @@ struct SoloTalentState
     // saved: it lasts a fraction of a second).
     int areaManaLeechHits = 0;
     float areaManaLeechSeconds = 0.0f;
+    // The Command path (devdocs/hotn/CLASSES.md "Solo: the Command path"), none of it saved: the bond meter (0 to the
+    // table's maximum) and what it gained in the rage limit's running second; Feeding Frenzy's seconds left on the
+    // pets; Mark Prey's monster (its actor id) and its seconds left. Last Stand's cooldown is saved, in cooldownSeconds.
+    float bond = 0.0f;
+    float bondSecondGained = 0.0f;
+    float frenzySeconds = 0.0f;
+    uint32_t markActorId = 0;
+    float markSeconds = 0.0f;
 };
 }

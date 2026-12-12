@@ -1,0 +1,53 @@
+# Feeding Frenzy (PHASE4_COMMAND.md): the pet's hits fill the bond meter; on a full meter the active empties it and
+# hastes the pets (+50 % attack speed) for 6 / 8 / 10 s; the meter drains out of combat (not while a pet fights).
+id: summoner.command_feeding_frenzy
+title: "Summoner Command path, MAW solo: the bond meter fills from the pet's fight; Feeding Frenzy fires on it"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw, solo, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Vela
+            class: Conjurer
+            level: 60
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - console: {line: "talent learn feeding_frenzy", expect_contains: "learned feeding_frenzy rank 1"}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 9000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - console: {line: "talent list", expect_contains: "bond 0 (not full)"}
+  # Not ready on an empty meter.
+  - console: {line: "talent use feeding_frenzy", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: "talent list", expect_contains: "frenzy 0 s"}
+  # A boss the pet fights: its hits fill the meter.
+  - spawn_actor: {monster_id: 195, x: -9328, y: -11319, z: 200, boss_affix: 13}
+  - console: {line: "actor immobile last on"}
+  - press_action: {action: pet_attack}
+  - advance_runtime: {seconds: 3.0}
+  - assert:
+      summoned_pets: {count: 1, fighting: true, report: true}
+  - console: {line: "talent list", expect_not_contains: "bond 0 (not full)"}
+  - console: {line: "talent bond 100", expect_contains: "bond 100"}
+  - console: {line: "talent use feeding_frenzy", expect_contains: "using"}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: "talent list", expect_not_contains: "frenzy 0 s"}
+  - console: {line: "talent list", expect_contains: "feeding_frenzy=1 (cooldown"}
+  # Six seconds at rank 1, then the haste is gone.
+  - advance_runtime: {seconds: 6.5}
+  - console: {line: "talent list", expect_contains: "frenzy 0 s"}
+  # Calm: the meter drains.
+  - clear_hostiles: {radius: 9000}
+  - console: {line: "talent bond 40", expect_contains: "bond 40"}
+  - advance_runtime: {seconds: 12.0}
+  - console: {line: "talent list", expect_contains: "bond 0 (not full)"}

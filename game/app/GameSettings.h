@@ -4,6 +4,7 @@
 #include "game/app/GamepadBindings.h"
 #include "game/app/KeyboardBindings.h"
 #include "game/gameplay/CharacterAttackTuning.h"
+#include "game/ui/PetHudLayout.h"
 
 #include <SDL3/SDL.h>
 
@@ -530,6 +531,9 @@ struct GameSettings
     bool quickItemRings = false;
     // The potion and scroll buttons on the party basebar's end ornaments, opening the paused popups.
     bool basebarItemButtons = true;
+    // The Summoner's pet orders in the basebar's compartment (Interface, Pet orders; game/ui/PetHudLayout.h): the
+    // compass by default, the 2 x 3 grid, or hidden (orders by keys alone).
+    PetHud::BarStyle petBarStyle = PetHud::BarStyle::Compass;
     bool meleeHitBloodEffects = true;
     // Melee hit impact sound by struck material and a brief hitstop on the target (GameplayActorHitFeedback).
     bool meleeHitFeedback = true;

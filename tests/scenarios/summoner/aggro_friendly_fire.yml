@@ -1,0 +1,57 @@
+# The party's own attacks and the Summoner's pets (devdocs/hotn/CLASSES.md "Monsters and pets", "Friendly fire"):
+# under Standard, which has no friendly fire, a blow on the Beast does nothing, a Fire Bolt aimed past it at a minotaur
+# flies through it, and a Fireball bursting beside it leaves it whole. The minotaur stands peaceful (its group's Hostile
+# bit off) until the bolt, so the Beast on Stay has not engaged it. MAW, with its friendly-fire preference:
+# aggro_friendly_fire_maw.yml.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggro_friendly_fire.yml --scenario-no-color
+id: summoner.aggro_friendly_fire
+title: "Summoner pets under Standard: the party's blows, missiles and blasts pass the pets by"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  # The Beast holds its spot, about 240 away at 61 degrees (-9612, -11109); the party faces it.
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, mode: stay, hp_full: true, report: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 61, pitch: 0}
+  # A blow: refused.
+  - damage_actor: {actor_index: last, amount: 50, expect: refused}
+  - assert:
+      summoned_pets: {kind: beast, hp_full: true}
+  # A peaceful minotaur 600 along the line through the Beast: a Fire Bolt at it flies through the Beast.
+  - spawn_actor: {monster_id: 64, x: -9437, y: -10794, z: 200, group: 78}
+  - lua_event: {source: "evt.SetMonGroupBit(78, MonsterBits.Hostile, false)"}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 64, hostile: false, hurt: false, min: 1, max: 1}}
+  - cast_spell: {member_index: 0, spell_id: 2, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {actor_count: {monster_id: 64, hurt: true, min: 1, max: 1}}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, hp_full: true, report: true}
+  # A Fireball bursting at the minotaur, 360 from the Beast: the Beast is whole.
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, hp_full: true, report: true}

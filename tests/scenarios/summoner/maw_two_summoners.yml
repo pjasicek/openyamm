@@ -1,0 +1,64 @@
+# MAW's stacking rule (pets.yml extra_summoner_share 0.4, calibration v2: devdocs/maw/solo_sim/SUMMONER_RESULTS.md):
+# in a party of n members who know Summoning each one's pets keep (1 + (n - 1) x 0.4) / n of their HP and damage, so
+# two Summoners keep 0.7 each. The same party of two calls the same Beast twice: beside a Knight it has 100 HP and
+# hits for 11; beside a second Summoner (Novice, skill 1: knowing the skill is what counts) 70 and 8 (the report line
+# shows the blow and the armour, which stays; the asserts read the HP).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/maw_two_summoners.yml --scenario-no-color
+id: summoner.maw_two_summoners
+title: "Summoner MAW: a second Summoner in the party shrinks the first one's Beast to 0.7"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+          - name: Bram
+            class: Knight
+            level: 20
+            skills:
+              - {name: Sword, level: 4, mastery: 1}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_min: 100, max_hp_max: 100, report: true}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Vela
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 2}
+            equipment: {}
+          - name: Ilse
+            class: Summoner
+            level: 20
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, kind: beast, max_hp_min: 70, max_hp_max: 70, report: true}

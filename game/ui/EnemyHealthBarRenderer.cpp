@@ -259,15 +259,18 @@ void EnemyHealthBarRenderer::render(const GameplayScreenRuntime &context, const 
     if (context.settingsSnapshot().enemyHealthBarDamageTrail)
     {
         const float trail = history.damageRatio(actorIndex, ratio);
-        const std::optional<GameplayHudTextureHandle> gold =
-            ui.ensureSolidHudTextureLoaded("__enemy_health_damage__", 0xff558faau);
+        // A pet's trail in cream: the enemies' amber would vanish beside its orange.
+        const std::optional<GameplayHudTextureHandle> gold = draw.pet
+            ? ui.ensureSolidHudTextureLoaded("__pet_health_damage__", 0xffc8e6f5u)
+            : ui.ensureSolidHudTextureLoaded("__enemy_health_damage__", 0xff558faau);
         if (gold && trail > ratio)
         {
             quad(gold->textureHandle, innerX + innerWidth * ratio, -innerHeight * 0.5f,
                 innerWidth * (trail - ratio), innerHeight);
         }
     }
-    const std::optional<GameplayHudTextureHandle> fill = GameplayUiSkin::healthMeterTexture(context, ratio);
+    const std::optional<GameplayHudTextureHandle> fill = draw.pet
+        ? GameplayUiSkin::petHealthMeterTexture(context) : GameplayUiSkin::healthMeterTexture(context, ratio);
     if (fill)
     {
         quad(fill->textureHandle, innerX, -innerHeight * 0.5f, innerWidth * ratio, innerHeight);
@@ -442,9 +445,9 @@ void EnemyHealthBarRenderer::render(const GameplayScreenRuntime &context, const 
 
     const std::string &valuesMode = context.settingsSnapshot().enemyHealthBarValues;
     // The numbers only when Identify Monster reveals hit points, as the inspect panel does (OY-245); asked only for a
-    // bar that would show them.
+    // bar that would show them. A pet's are its summoner's to know (the pet HUD shows them).
     const bool showValues = (valuesMode == "all" || (valuesMode == "target" && focused))
-        && hitPointsRevealed(context, actorIndex, actor.monsterId);
+        && (draw.pet || hitPointsRevealed(context, actorIndex, actor.monsterId));
     if (focused || showValues)
     {
         const std::optional<GameplayHudFontHandle> font = ui.findHudFont(GameplayUiSkin::CombatFontName);

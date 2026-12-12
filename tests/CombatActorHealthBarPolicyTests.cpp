@@ -217,3 +217,15 @@ TEST_CASE("enemy health consecutive hits do not restore an already drained damag
     history.advance(6.01f);
     CHECK_FALSE(history.inCombat(8));
 }
+
+TEST_CASE("a Summoner's pet keeps its own bar in every mode but off, within the bars' reach")
+{
+    for (const char *pMode : {"target", "combat", "nearby"})
+    {
+        CAPTURE(pMode);
+        CHECK(petHealthBarShown(pMode, 0.0f));
+        CHECK(petHealthBarShown(pMode, MaximumCombatActorHealthBarDistanceSquared));
+        CHECK_FALSE(petHealthBarShown(pMode, MaximumCombatActorHealthBarDistanceSquared * 1.01f));
+    }
+    CHECK_FALSE(petHealthBarShown("off", 0.0f));
+}

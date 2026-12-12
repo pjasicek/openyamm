@@ -38,6 +38,15 @@ void startSpellCooldown(Character &character, uint32_t spellId, float seconds)
     character.spellCooldowns.push_back({spellId, seconds});
 }
 
+void clearSpellCooldown(Character &character, uint32_t spellId)
+{
+    std::erase_if(character.spellCooldowns,
+        [spellId](const SpellCooldown &cooldown)
+        {
+            return cooldown.spellId == spellId;
+        });
+}
+
 void advanceSpellCooldowns(Character &character, float seconds)
 {
     if (seconds <= 0.0f || character.spellCooldowns.empty())

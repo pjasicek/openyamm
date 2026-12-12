@@ -1,0 +1,86 @@
+# The pets' Aggressive stance indoors (devdocs/hotn/CLASSES.md "How the pet behaves"; the user, 2026-12-12), under
+# Standard with a Grandmaster's Beast and Fiend, in the long flat hall of 6d17 (z 0, about 9700 by 4800). A soldier
+# provoked 3000 east of the party and held there fights the party's side (the Beast, its nearest): in Defend the pets
+# leave it alone (past 1536); in Aggressive (the Defend key) the Beast charges it and the Fiend walks into its range and
+# shoots, and after the kill they come back. Back in Defend (the key again), a second soldier, provoked 3000 east and
+# then let go, is left alone until it comes within 1536, and then fought. Defend's 1536 indoors: a third soldier held
+# and provoked 1400 east is fought at once.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggressive_indoor.yml --scenario-no-color
+id: summoner.aggressive_indoor
+title: "Summoner pets indoors: Aggressive goes out after what targets the party; Defend fights within 1536"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - load_map: {map: 6d17.blv}
+  - damage_actor: {all: true, amount: 100000}
+  - set_pose: {map: 6d17.blv, x: -3500, y: 6700, z: 0, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 3.0}
+  - assert:
+      summoned_pets: {count: 2, bodies: 2, mode: defend, fighting: false, near_party: 500, report: true}
+  - console: {line: "arena trace on"}
+  # A soldier 3000 east, held and provoked: it takes the Beast. Defend leaves it alone.
+  - spawn_actor: {monster_id: 4, x: -500, y: 6700, z: 0}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 2.0}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - advance_runtime: {seconds: 5.0}
+  - assert:
+      summoned_pets: {mode: defend, fighting: false, near_party: 500, report: true}
+  - assert: {actor_count: {monster_id: 4, min: 1, max: 1}}
+  # The Defend key: Aggressive. The pets go out and kill it, the Fiend from within its range.
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {mode: aggressive, fighting: true, report: true}
+  - advance_runtime: {seconds: 20.0}
+  - assert: {actor_count: {monster_id: 4, max: 0}}
+  - advance_runtime: {seconds: 8.0}
+  - assert:
+      summoned_pets: {mode: aggressive, fighting: false, near_party: 700, report: true}
+  # The key again: Defend. A second soldier, provoked 3000 east and then let go, comes at the party: the pets wait
+  # until it is near, then fight it.
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      summoned_pets: {mode: defend}
+  - spawn_actor: {monster_id: 4, x: -500, y: 6700, z: 0}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 4.0}
+  - assert:
+      summoned_pets: {mode: defend, fighting: false, near_party: 500, report: true}
+  - console: {line: "actor immobile last off"}
+  - advance_runtime: {seconds: 25.0}
+  - assert: {actor_count: {monster_id: 4, max: 0}}
+  - advance_runtime: {seconds: 6.0}
+  # Defend reaches 1536 indoors (before: the Beast 512, any pet 1024): a soldier held and provoked 1400 east is fought.
+  - spawn_actor: {monster_id: 4, x: -2100, y: 6700, z: 0}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {kind: beast, fighting: true, report: true}
+  - advance_runtime: {seconds: 15.0}
+  - assert: {actor_count: {monster_id: 4, max: 0}}

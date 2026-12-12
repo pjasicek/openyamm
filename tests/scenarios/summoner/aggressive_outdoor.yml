@@ -1,0 +1,87 @@
+# The pets' Aggressive stance outdoors (devdocs/hotn/CLASSES.md "How the pet behaves"; the user, 2026-12-12), under
+# Standard with a Grandmaster's Beast and Fiend. A bandit provoked 3000 ahead and held there fights the party's side (it
+# takes the Beast, the nearest of the party and its pets): in Defend the pets leave it alone (it is past 1536, Defend's
+# "near"); the Defend key twice is Aggressive and Defend again, pet_aggressive sets Aggressive (again: no change); in
+# Aggressive the Beast charges it and the Fiend walks into its range and shoots, and after the kill they come back. Back
+# in Defend a second bandit, provoked 3000 ahead and then let go, is left alone until it comes within 1536, and then
+# fought.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggressive_outdoor.yml --scenario-no-color
+id: summoner.aggressive_outdoor
+title: "Summoner pets outdoors: Aggressive goes out after what targets the party; Defend waits until it is near"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 180, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {count: 2, bodies: 2, mode: defend, fighting: false, near_party: 500, report: true}
+  - console: {line: "arena trace on"}
+  # A bandit 3000 west, held and provoked on level ground (the ground 3000 east stands 450 higher, out of a walking
+  # Beast's reach): it targets the Beast, the nearest of the party's side. Defend leaves it alone.
+  - spawn_actor: {monster_id: 10, x: -12728, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 2.0}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - advance_runtime: {seconds: 5.0}
+  - assert:
+      summoned_pets: {mode: defend, fighting: false, near_party: 500, report: true}
+  - assert: {actor_count: {monster_id: 10, min: 1, max: 1}}
+  # The Defend key: Aggressive, and again Defend; pet_aggressive: Aggressive, twice.
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      summoned_pets: {mode: aggressive}
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      summoned_pets: {mode: defend, fighting: false}
+  - press_action: {action: pet_aggressive}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: pet_aggressive}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {mode: aggressive, fighting: true, report: true}
+  # Aggressive: the pets go out and kill it, the Fiend from within its range.
+  - advance_runtime: {seconds: 3.0}
+  - assert:
+      summoned_pets: {kind: fiend, fighting: true, report: true}
+  - advance_runtime: {seconds: 17.0}
+  - assert: {actor_count: {monster_id: 10, max: 0}}
+  - advance_runtime: {seconds: 8.0}
+  - assert:
+      summoned_pets: {mode: aggressive, fighting: false, near_party: 700, report: true}
+  # Back to Defend (the key from Aggressive). A second bandit, provoked 3000 ahead and then let go, comes at the
+  # party's side: the pets wait until it is near, then fight it.
+  - press_action: {action: pet_defend}
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      summoned_pets: {mode: defend}
+  - spawn_actor: {monster_id: 10, x: -12728, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - damage_actor: {actor_index: last, amount: 1}
+  - advance_runtime: {seconds: 4.0}
+  - assert:
+      summoned_pets: {mode: defend, fighting: false, near_party: 500, report: true}
+  - console: {line: "actor immobile last off"}
+  - advance_runtime: {seconds: 25.0}
+  - assert: {actor_count: {monster_id: 10, max: 0}}

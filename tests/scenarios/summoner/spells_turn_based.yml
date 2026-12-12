@@ -1,0 +1,63 @@
+# The Summoning spells in turn-based combat (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): Empower Ally (a
+# buff) and Conjure Swarm (a summon) are one action each; their timers stand while the combat waits for the party and
+# run by each completed turn's time (1.66 s), so 20 s of Swarm last about twelve turns.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_turn_based.yml --scenario-no-color
+id: summoner.spells_turn_based
+title: "Summoning spells, turn-based: Empower and Swarm count by turns"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, turn_based]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Ilsa
+            class: Sorcerer
+            level: 20
+            skills:
+              - {name: FireMagic, level: 4, mastery: 1}
+            equipment: {}
+          - name: Vela
+            class: Conjurer
+            level: 20
+            skills:
+              - {name: Summoning, level: 8, mastery: 3}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 1, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 2.0}
+  - press_action: {action: pet_follow}
+  - spawn_actor: {monster_id: 4, x: -7728, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: combat
+  - advance_runtime: {seconds: 2}
+  - assert: {turn_based: {active: true, report: true}}
+  - cast_spell: {member_index: 1, spell_id: 148, expect: applied}
+  - cast_spell: {member_index: 1, spell_id: 153, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 1, kind: swarm, count: 3, timed: true, bodies: 3, report: true}
+  - assert:
+      summoned_pets: {member_index: 1, kind: beast, empowered: true}
+  # The combat waits for the party: real time runs, the Swarm stays.
+  - advance_runtime: {seconds: 25.0}
+  - assert: {turn_based: {active: true}}
+  - assert:
+      summoned_pets: {member_index: 1, kind: swarm, count: 3, report: true}
+  # Twenty turns (about 33 s): the Swarm's 20 s run out; Empower's 38 s not yet.
+  - turn_based_turns: {count: 14}
+  - assert:
+      summoned_pets: {member_index: 1, kind: swarm, count: 0, report: true}
+  - assert:
+      summoned_pets: {member_index: 1, kind: beast, empowered: true}
+  - turn_based_turns: {count: 12}
+  - assert:
+      summoned_pets: {member_index: 1, kind: beast, empowered: false, report: true}

@@ -1,0 +1,117 @@
+# The Summoning spells under MAW, in a party outdoors (devdocs/plans/summoner_implementation/PHASE3_SPELLS.md): a
+# Grandmaster's Beast and Fiend take Ward Ally, Mend Ally and Empower Ally; Spirit Link moves a share of the caster's damage; Bulwark
+# taunts a soldier into attacking the Beast; Swap trades places; Sacrifice Ally bursts the Beast on a soldier; Conjure
+# Swarm calls the Fiend's first tier (the last kind called) for 20 s and Greater Summoning the Archdevil, once until
+# a rest. The timed pets reserve no spell points.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/spells_maw_party.yml --scenario-no-color
+id: summoner.spells_maw_party
+title: "Summoning spells, MAW party: ward, mend, empower, link, bulwark, swap, sacrifice, swarm, champion"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, maw]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free, friendly_fire: true}
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+          - name: Ilsa
+            class: Sorcerer
+            level: 20
+            skills:
+              - {name: FireMagic, level: 4, mastery: 1}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 148, expect: refused, expect_status_text: "You have no pet"}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 2, bodies: 2}
+  # Spirit Link: a blow on the party hurts one of the pets.
+  - press_action: {action: pet_follow}
+  - cast_spell: {member_index: 0, spell_id: 150, expect: applied}
+  # Every member takes a blow: only the caster's goes in part to its pet.
+  - console: {line: "coop damage 0 200"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, spirit_linked: true, report: true}
+  - clear_hostiles: {radius: 8000}
+  # Mend heals both; Ward and Empower on both. Under MAW one Mend heals 0.2 of the anchor (phase 7: 53 HP of the
+  # Beast's 361), less than Spirit Link's share of the blow above and this hit took (90), so it is cast twice.
+  - damage_actor: {all: true, monster_ids: [80, 957], amount: 2}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {member_index: 0, count: 2, hurt: true, report: true}
+  - cast_spell: {member_index: 0, spell_id: 146, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {member_index: 0, kind: fiend, hp_full: true}
+  - cast_spell: {member_index: 0, spell_id: 146, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {member_index: 0, count: 2, hp_full: true, report: true}
+  - cast_spell: {member_index: 0, spell_id: 145, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 148, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {member_index: 0, count: 2, warded: true, empowered: true, report: true}
+  - advance_runtime: {seconds: 31.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 2, warded: false}
+  # Bulwark: the Beast holds a soldier for 6 s.
+  - spawn_actor: {monster_id: 4, near_party: true}
+  - cast_spell: {member_index: 0, spell_id: 151, expect: applied}
+  - assert: {turn_based: {actor_index: last, actor_effect: taunt, effect_min: 5.5, effect_max: 6.0}}
+  - clear_hostiles: {radius: 8000}
+  # Swap with the nearer pet, both staying behind.
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: -7728, y: -11319, z: 200, radius: 200, timeout_seconds: 30}
+  - advance_runtime: {seconds: 1.0}
+  - cast_spell: {member_index: 0, spell_id: 149, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {party_position: {x: -9728, y: -11319, radius: 700}}
+  - press_action: {action: pet_recall}
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 1.0}
+  # Sacrifice Ally on a soldier: one pet fewer.
+  - spawn_actor: {monster_id: 4, near_party: true}
+  - cast_spell: {member_index: 0, spell_id: 152, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, count: 1, bodies: 1, report: true}
+  - clear_hostiles: {radius: 8000}
+  - press_action: {action: pet_defend}
+  # The Fiend was called last: Conjure Swarm calls Imps, Greater Summoning the Archdevil.
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - cast_spell: {member_index: 0, spell_id: 153, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: swarm, count: 3, role: fiend, monster_id: 952, timed: true, bodies: 3}
+  - cast_spell: {member_index: 0, spell_id: 154, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: champion, count: 1, role: fiend, monster_id: 957, bodies: 1,
+        greater_summoning_spent: true, report: true}
+  - cast_spell: {member_index: 0, spell_id: 154, expect: refused, expect_status_text: "spent until you rest"}
+  - advance_runtime: {seconds: 30.0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: swarm, count: 0, bodies: 0}
+  - assert:
+      summoned_pets: {member_index: 0, kind: champion, count: 0, bodies: 0}
+  - console: {line: "rest heal 480"}
+  - advance_runtime: {seconds: 12.0}
+  - assert:
+      summoned_pets: {member_index: 0, greater_summoning_spent: false}

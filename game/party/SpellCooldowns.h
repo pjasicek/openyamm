@@ -29,6 +29,8 @@ constexpr float GameSecondsPerCooldownSecond = 30.0f;
 float spellCooldownRemaining(const Character &character, uint32_t spellId);
 // Starts (or restarts) the spell's cooldown on the character.
 void startSpellCooldown(Character &character, uint32_t spellId, float seconds);
+// Ends the spell's cooldown on the character (Sacrifice Ally readies its pet's summon).
+void clearSpellCooldown(Character &character, uint32_t spellId);
 // Runs the character's cooldowns down by seconds of the world's time; those that run out are gone.
 void advanceSpellCooldowns(Character &character, float seconds);
 }

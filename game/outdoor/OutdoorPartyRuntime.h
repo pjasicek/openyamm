@@ -26,6 +26,8 @@ public:
     void initialize(float x, float y, float footZHint, bool resetParty = true);
     // keepHeight: the party is placed at footZHint in the air and falls from there (a fall from the sky).
     void teleportTo(float x, float y, float footZHint, bool keepHeight = false);
+    // A party under Fly moved to a place in the air (a Swap with a flying pet): it stays there, flying.
+    void teleportFlying(float x, float y, float footZ);
     void update(
         const OutdoorMovementInput &input,
         float deltaSeconds,

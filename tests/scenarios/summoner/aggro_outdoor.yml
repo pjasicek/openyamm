@@ -1,0 +1,118 @@
+# Whom monsters fight among the party and its pets outdoors (devdocs/hotn/CLASSES.md "Monsters and pets"), under
+# Standard with a Grandmaster Summoner and the monsters held where they stand (the AI trace says what each targets).
+# With the Beast on Follow (it fights no one): a soldier 630 from the party and 760 from the Beast (past its taunt,
+# inside its Bulwark) takes the party, the Beast while its Bulwark runs, the party again after; one just ahead of the
+# party is drawn to the Beast by its taunt. With the Beast on Stay: Swap puts the Beast beside a bandit fighting the
+# party, which takes it at once; Recall takes the Beast from beside a pirate far from the party, which takes no one at
+# once; the Beast slain, the bandit it drew takes the party at once. A Fiend draws no one (the bandit beside the party
+# keeps the party) but is fought when it is the nearest. A pirate beyond the notice range of the Fiend and the party
+# takes no one, until the Fiend's shot (Attack) hits it.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/aggro_outdoor.yml --scenario-no-color
+id: summoner.aggro_outdoor
+title: "Summoner pets outdoors: taunt, Bulwark, swap, recall, a slain Beast, the Fiend nearest, notice range and hits"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  # Follow: the Beast walks behind the party, about 170 back and to the left (-9820, -11172).
+  - press_action: {action: pet_follow}
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, mode: follow, report: true}
+  - console: {line: "arena trace on"}
+  # Past the taunt, inside the Bulwark: the party, then the Beast for the Grandmaster's 6 s, then the party.
+  - spawn_actor: {monster_id: 4, x: -9421, y: -11869, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: party, report: true}}
+  - cast_spell: {member_index: 0, spell_id: 151, expect: applied}
+  - assert: {turn_based: {actor_index: last, actor_effect: taunt, effect_min: 5.5}}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - advance_runtime: {seconds: 6.0}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: party, report: true}}
+  # Inside the taunt, the party nearer: the Beast.
+  - spawn_actor: {monster_id: 4, x: -9578, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - clear_hostiles: {radius: 8000}
+  # Swap: the Beast stays; the party steps 1,200 east, a bandit beside it fights it; Swap puts the Beast there.
+  - press_action: {action: pet_stay}
+  - advance_runtime: {seconds: 0.5}
+  - set_pose: {map: oute3.odm, x: -8620, y: -11172, z: 200, yaw_degrees: 180, pitch: 0}
+  - spawn_actor: {monster_id: 10, x: -8770, y: -11172, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: party, report: true}}
+  - cast_spell: {member_index: 0, spell_id: 149, expect: applied}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - clear_hostiles: {radius: 8000}
+  # Recall: the party 1,600 from a pirate its staying Beast draws (a monster fighting an actor forgets the party), so
+  # beyond its notice of the party; the Beast recalled to its summoner, the pirate takes no one at once.
+  - set_pose: {map: oute3.odm, x: -10520, y: -11172, z: 200, yaw_degrees: 0, pitch: 0}
+  - spawn_actor: {monster_id: 181, x: -8920, y: -11172, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - press_action: {action: pet_recall}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {kind: beast, bodies: 1, near_party: 500, report: true}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: none, report: true}}
+  # The Beast slain: the bandit it drew from the party takes the party at once.
+  - spawn_actor: {monster_id: 10, x: -10370, y: -11172, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: beast, report: true}}
+  - damage_actor: {actor_index: last-5, amount: 100000, by: monster}
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {kind: beast, count: 0, bodies: 0}
+  - assert: {ai_trace: {actor_index: last, event: target, latest: true, target: party, report: true}}
+  # A Fiend draws no one: the bandit beside the party keeps it; the party steps away, the Fiend is the nearest.
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {kind: fiend, bodies: 1, report: true}
+  - assert: {ai_trace: {actor_index: last-1, event: target, latest: true, target: party, report: true}}
+  - set_pose: {map: oute3.odm, x: -11220, y: -11172, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {kind: fiend, bodies: 1, report: true}
+  - assert: {ai_trace: {actor_index: last-1, event: target, latest: true, target: fiend, report: true}}
+  - clear_hostiles: {radius: 8000}
+  - advance_runtime: {seconds: 2.0}
+  # A pirate placed as a map places one (hostile by its row, the party not noticed yet), beyond its notice range
+  # (1,024) of the Fiend and the party: no one, until the Fiend's shot (Attack) hits it.
+  - lua_event:
+      source: "evt.SummonMonstersById{monster = 181, x = -9270, y = -11172, z = 200, radius = 0, hostile = false}"
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 3.0}
+  - assert:
+      summoned_pets: {kind: fiend, bodies: 1, report: true}
+  - assert: {ai_trace: {actor_index: last, event: target, target: pet, max_count: 0, report: true}}
+  - assert: {ai_trace: {actor_index: last, event: target, target: party, max_count: 0}}
+  - console: {line: "actor pets last", expect_contains: "Attack"}
+  - advance_runtime: {seconds: 6.0}
+  - assert: {ai_trace: {actor_index: last, event: target, target: fiend, min_count: 1, report: true}}

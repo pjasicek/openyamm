@@ -1,0 +1,146 @@
+# Every Summoning spell a guest casts (145-154) works with the guest as the owner
+# (devdocs/plans/summoner_implementation/FOLLOWUP_COOP_AUDIT.md, item 2): the guest's trial cast allows it by its own
+# records, the host carries it out on the guest's pets and party, and the records reach the guest's game. Swap moves
+# the guest's own party (not the host's); Sacrifice bursts the guest's pet on a soldier and readies its summon.
+# tests/scenarios/coop/run.sh runs it with and without COOP_LINE; alone:
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/coop/net_summoner_spells_all.yml --scenario-no-color
+id: coop.net_summoner_spells_all
+title: "Summoning spells, co-op: every spell of a guest Archsummoner, Swap and Sacrifice included"
+world: mm6
+mode: faithful
+tags: [coop, regression, summoner]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: G, class: Archsummoner, level: 40, skills: [{name: Summoning, level: 12, mastery: 4}],
+             equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - setup_shortcut: {kind: immortal, value: true}
+  - clear_hostiles: {radius: 8000}
+  - console: {line: "coop pose 1 -9728 -11019 200"}
+  - advance_runtime: {seconds: 2}
+  # Two pets at Grandmaster: the earth elemental and the Devil's top tier.
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert:
+      summoned_pets: {player: 1, count: 2, bodies: 2, report: true}
+  - assert:
+      summoned_pets: {count: 0, bodies: 0}
+  - assert:
+      summoned_pets: {count: 2, bodies: 2, matches_host: true, report: true}
+    game: guest
+  # Spirit Link (on the guest's member, from the host's cast); a blow on the guest's party hurts its Beast.
+  - press_action: {action: pet_follow}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 150, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {player: 1, spirit_linked: true}
+  - console: {line: "coop damage 1 60"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {player: 1, kind: beast, hurt: true, report: true}
+  - assert:
+      summoned_pets: {spirit_linked: true, kind: beast, hurt: true, matches_host: true}
+    game: guest
+  # Mend Ally heals it; Ward Ally and Empower Ally wrap both pets.
+  - cast_spell: {member_index: 0, spell_id: 146, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {player: 1, kind: beast, hp_full: true}
+  - cast_spell: {member_index: 0, spell_id: 145, expect: applied}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 148, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert:
+      summoned_pets: {player: 1, warded: true, empowered: true, report: true}
+  - assert:
+      summoned_pets: {count: 2, warded: true, empowered: true, matches_host: true}
+    game: guest
+  # Bulwark: a soldier beside the guest is taunted onto the guest's Beast.
+  - press_action: {action: pet_defend}
+    game: guest
+  - spawn_actor: {monster_id: 4, near_player: 1}
+  - cast_spell: {member_index: 0, spell_id: 151, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {turn_based: {actor_index: last, actor_effect: taunt, effect_min: 4.0, effect_max: 6.0}}
+  - clear_hostiles: {radius: 8000}
+  # Swap: the guest's pets stay; the guest is put 1500 away and trades places with the nearest of its pets. The guest
+  # moves (its game puts it there), the host does not.
+  - press_action: {action: pet_stay}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop pose 1 -8228 -11019 200"}
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {count: 2, bodies: 2, far_from_party: 1000}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 149, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 1.0}
+  - assert: {party_position: {x: -9728, y: -11019, radius: 700}}
+    game: guest
+  - assert: {party_position: {x: -9728, y: -11319, radius: 100}}
+  - assert:
+      summoned_pets: {count: 2, bodies: 2, matches_host: true, report: true}
+    game: guest
+  - press_action: {action: pet_defend}
+    game: guest
+  - press_action: {action: pet_recall}
+    game: guest
+  - advance_runtime: {seconds: 1.0}
+  # Sacrifice Ally: the guest's Beast (the nearest) bursts on a soldier beside it and is gone; its summon is ready.
+  - press_action: {action: pet_follow}
+    game: guest
+  - spawn_actor: {monster_id: 4, near_player: 1}
+  - cast_spell: {member_index: 0, spell_id: 152, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 1.0}
+  - assert:
+      summoned_pets: {player: 1, count: 1, bodies: 1, report: true}
+  # The Fiend left alone takes a single pet's numbers on the host a moment later; over a line the guest has them soon.
+  - wait_until:
+      until: {summoned_pets: {count: 1, matches_host: true}}
+      timeout_runtime_seconds: 3
+    game: guest
+  - clear_hostiles: {radius: 8000}
+  - press_action: {action: pet_defend}
+    game: guest
+  # Conjure Swarm and Greater Summoning: timed pets of the guest's last kind, run by the host.
+  - cast_spell: {member_index: 0, spell_id: 153, expect: applied}
+    game: guest
+  - cast_spell: {member_index: 0, spell_id: 154, expect: applied}
+    game: guest
+  - advance_runtime: {seconds: 2.0}
+  - assert:
+      summoned_pets: {player: 1, kind: swarm, count: 3, bodies: 3, timed: true}
+  - assert:
+      summoned_pets: {player: 1, kind: champion, count: 1, bodies: 1, timed: true, greater_summoning_spent: true}
+  - assert:
+      summoned_pets: {count: 5, greater_summoning_spent: true, matches_host: true, bodies_linked: true, report: true}
+    game: guest
+  # A second Greater Summoning is refused in the guest's own game before anything is paid.
+  - cast_spell: {member_index: 0, spell_id: 154, expect: refused,
+      expect_status_text: "Greater Summoning is spent until you rest"}
+    game: guest
+  - assert:
+      summoned_pets: {count: 0, bodies: 0}

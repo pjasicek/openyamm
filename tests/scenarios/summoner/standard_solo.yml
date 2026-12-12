@@ -1,0 +1,40 @@
+# The Summoner layer in a Standard solo run: a lone Summoner with the school's Novice spells, a refused cast, and a
+# save and load that keep the solo run.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/standard_solo.yml --scenario-no-color
+id: summoner.standard_solo
+title: "Summoner layer, Standard solo run: Novice spells, cast refused, save and load"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets, solo]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Vela
+            class: Summoner
+            level: 1
+            skills:
+              - {name: Summoning, level: 1, mastery: 1}
+            equipment: {}
+  - assert:
+      ruleset: "standard:solo"
+      member_state:
+        member_index: 0
+        class: Summoner
+        knows_spells: [144, 145, 146]
+        unknown_spells: [147, 154]
+  - cast_spell: {member_index: 0, spell_id: 146, expect: refused, expect_status_text: "You have no pet"}
+  - save_game: summoner_solo
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "standard:solo"
+  - assert:
+      ruleset: "standard:solo"
+  - load_game: summoner_solo
+  - assert:
+      ruleset: "standard:solo"
+      member_state: {member_index: 0, class: Summoner, knows_spells: [146]}
