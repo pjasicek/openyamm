@@ -552,7 +552,7 @@ Decoration Data			Descriptor							Comments	Map aliases
 549	tree60b	tree	0	16	256	0	0	0	0	0	0	581	-
 550	tree60a	tree	0	16	256	0	0	0	0	0	0	580	-
 551	tree59	willow tree	0	16	256	0	0	0	0	0	0	578	-
-552	tree69	tree69	0	96	400	0	0	0	0	0	0	8154	-
+552	tree69	tree	0	96	400	0	0	0	0	0	0	8154	-
 553	plant01b	plant	0	0	0	0	0	0	0	0	0	8171	-
 554	plant01	plants	0	16	8	0	0	0	0	0	0	422	-
 555	plant02b	plant	0	0	0	0	0	0	0	0	0	8173	-
