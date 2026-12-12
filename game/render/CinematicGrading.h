@@ -36,6 +36,7 @@ public:
     uint16_t glowView() const { return m_bloomActive ? WorldGlowView : UINT16_MAX; }
     // Something drew into the glow view this frame; without it the bloom passes are skipped.
     void markGlowDrawn() { m_glowDrawn = true; }
+    void compositeBloomBeforeViewModel();
     // Whether this frame's world target is multisampled and supports alpha to coverage: cut-out draws into the world
     // views then turn their alpha test into coverage.
     bool alphaToCoverage() const { return m_alphaToCoverage; }

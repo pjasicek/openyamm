@@ -92,7 +92,7 @@ held:
   - {icon: 7item062, kind: staff, long: z, head: -1, edge: 1, across: 0.492, grip: 0.25, girth: 0.74, length: 115.0}   # Iron Core Staff
   - {icon: 7item063, kind: staff, long: z, head: -1, edge: 1, across: 0.442, grip: 0.25, girth: 0.594, length: 114.2}   # Wizard Staff
   - {icon: 7item064, kind: blaster, long: x, head: -1, edge: 1, across: 0.589, grip: 0.25, length: 45.0}   # Blaster
-  - {icon: 7item065, kind: blaster, long: z, head: -1, edge: 1, across: 0.617, grip: 0.25, length: 45.0}   # Blaster Rifle
+  - {icon: 7item065, kind: blaster_rifle, long: z, head: -1, edge: 1, across: 0.617, grip: 0.25, length: 45.0}   # Blaster Rifle
   - {icon: 7item079, kind: shield, long: z, head: -1, edge: 1, grip: 0.5, length: 54.0}   # Goblin Shield
   - {icon: 7item080, kind: shield, long: z, head: -1, edge: 1, grip: 0.5, length: 52.1}   # Wooden Shield
   - {icon: 7item081, kind: shield, long: z, head: -1, edge: 1, grip: 0.5, length: 54.0}   # Horseman's Shield
@@ -142,7 +142,7 @@ held:
   - {icon: axe3, kind: axe, long: z, head: -1, edge: -1, across: 0.59, grip: 0.3, length: 50.0}   # War Axe
   - {icon: axe4, kind: axe, long: z, head: -1, edge: -1, across: 0.577, grip: 0.3, length: 51.7}   # Dwarven Noble Axe
   - {icon: axe5, kind: axe, long: z, head: -1, edge: -1, across: 0.638, grip: 0.3, length: 51.7}   # Supreme Axe
-  - {icon: blastsg, kind: blaster, long: z, head: -1, edge: 1, across: 0.723, grip: 0.25, length: 45.0}   # Blaster Shotgun
+  - {icon: blastsg, kind: blaster_shotgun, long: z, head: -1, edge: 1, across: 0.723, grip: 0.25, length: 45.0}   # Blaster Shotgun
   - {icon: bow1, kind: bow, long: z, head: 1, edge: 1, across: 0.894, grip: 0.5, length: 107.0}   # Crude Longbow
   - {icon: bow2, kind: bow, long: z, head: -1, edge: 1, across: 0.676, grip: 0.5, length: 107.0}   # Elven Bow
   - {icon: bow3, kind: bow, long: z, head: -1, edge: 1, across: 0.911, grip: 0.5, length: 107.0}   # Precision Bow
@@ -171,6 +171,8 @@ held:
   - {icon: hammer1, kind: hammer, long: z, head: -1, edge: 1, across: 0.501, grip: 0.3, length: 62.0}   # Massive Hammer
   - {icon: hammer2, kind: hammer, long: z, head: -1, edge: 1, across: 0.487, grip: 0.3, length: 62.0}   # Dark Hammer
   - {icon: hammer3, kind: hammer, long: z, head: -1, edge: 1, across: 0.352, grip: 0.3, length: 62.0}   # Holy Hammer
+  - {icon: hh_kl_blaster_cannon, kind: blaster_cannon, long: z, head: -1, edge: 1, across: 0.712, grip: 0.25, length: 45.0}   # Blaster Cannon
+  - {icon: hh_kl_blaster_shotgun, kind: blaster_shotgun, long: z, head: 1, edge: 1, across: 0.593, grip: 0.25, length: 44.9}   # Blaster Shotgun
   - {icon: item001, kind: sword, long: z, head: -1, edge: 1, across: 0.499, grip: 0.235, length: 79.0}   # Iron Longsword
   - {icon: item002, kind: sword, long: z, head: -1, edge: 1, across: 0.499, grip: 0.175, length: 79.0}   # Trollish War Sword
   - {icon: item003, kind: sword, long: z, head: -1, edge: 1, across: 0.501, grip: 0.165, length: 78.7}   # Dark Elven Longsword
@@ -318,7 +320,7 @@ held:
   - {icon: mace4, kind: mace, long: z, head: -1, edge: 1, across: 0.514, grip: 0.3, length: 53.0}   # Wonder Mace
   - {icon: mace5, kind: mace, long: z, head: -1, edge: 1, across: 0.547, grip: 0.3, length: 53.0}   # Death Mace
   - {icon: raygun1, kind: blaster, long: z, head: -1, edge: 1, across: 0.7, grip: 0.25, length: 45.0}   # Blaster
-  - {icon: raygun2, kind: blaster, long: z, head: -1, edge: 1, across: 0.701, grip: 0.25, length: 45.0}   # Blaster Rifle
+  - {icon: raygun2, kind: blaster_rifle, long: z, head: -1, edge: 1, across: 0.701, grip: 0.25, length: 45.0}   # Blaster Rifle
   - {icon: spear1, kind: spear, long: z, head: -1, edge: 1, across: 0.514, grip: 0.3, girth: 0.786, length: 130.0}   # Spear
   - {icon: spear2, kind: spear, long: z, head: -1, edge: 1, across: 0.5, grip: 0.3, length: 130.0}   # Stout Spear
   - {icon: spear3, kind: spear, long: z, head: -1, edge: 1, across: 0.499, grip: 0.3, girth: 0.7, length: 129.3}   # Serpent Spear

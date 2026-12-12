@@ -42,9 +42,13 @@ FirstPersonViewModel::Kit FirstPersonViewModel::kitFor(const std::string &skillG
         kit.set = twoHanded ? WeaponSet::TwoHand : WeaponSet::OneHand;
         kit.weapon = twoHanded ? "w_warhammer.glb" : "w_mace.glb";
     }
-    else if (skillGroup == "Blaster" || skillGroup == "Misc")
+    else if (skillGroup == "Blaster")
     {
-        // A blaster or a wand: held in the right hand (our model only; Oblivion has none, so the template is bare).
+        kit.set = WeaponSet::Blaster;
+        kit.weapon = "w_blaster.glb";
+    }
+    else if (skillGroup == "Misc")
+    {
         kit.set = WeaponSet::OneHand;
     }
     else if (skillGroup == "Spear" || skillGroup == "Staff")
@@ -106,6 +110,14 @@ bool FirstPersonViewModel::poleKind(const std::string &heldKind)
 
 FirstPersonViewModel::Kit FirstPersonViewModel::kitForHeldKind(const Kit &kit, const std::string &mainHeldKind)
 {
+    if (kit.set == WeaponSet::Blaster && mainHeldKind.starts_with("blaster_"))
+    {
+        // All long blasters share the support hand pose. The held kind selects the mesh in held_tiers.yml.
+        Kit rifle = kit;
+        rifle.set = WeaponSet::BlasterRifle;
+        rifle.weapon = "w_blaster_rifle.glb";
+        return rifle;
+    }
     if (kit.set == WeaponSet::Dual || !poleKind(mainHeldKind))
     {
         return kit;

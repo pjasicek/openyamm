@@ -2414,11 +2414,19 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
             rangedTarget = config.rayRangedTarget;
         }
 
-        const WorldPoint rangedSource = offsetPartyProjectileSourceForMember(
+        WorldPoint rangedSource = offsetPartyProjectileSourceForMember(
             config,
             rangedTarget,
             actingMemberIndex,
             party.members().size());
+
+        const auto muzzle = attack.mode == CharacterAttackMode::Blaster && config.pRuntime != nullptr
+                && config.pWorldRuntime != nullptr && config.pRuntime->soloHud()
+            ? config.pRuntime->fxService().blasterSource(*config.pWorldRuntime) : std::nullopt;
+        if (muzzle)
+        {
+            rangedSource = {muzzle->x, muzzle->y, muzzle->z};
+        }
 
         if (attack.mode == CharacterAttackMode::DragonBreath)
         {
@@ -2578,8 +2586,8 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
                             + (arrowsPerHeading > 1 ? (float(copy) - float(arrowsPerHeading - 1) * 0.5f) : 0.0f)
                                 * PairOffsetRadians;
                         const float arrows = float(attack.projectileCount) * float(arrowsPerHeading);
-                        const float across = (float(projectileIndex * arrowsPerHeading + copy) - (arrows - 1) * 0.5f)
-                            * SourceSpacing;
+                        const float across = muzzle ? 0.0f
+                            : (float(projectileIndex * arrowsPerHeading + copy) - (arrows - 1) * 0.5f) * SourceSpacing;
                         projectileRequest.source = toRuntimeWorldPoint(WorldPoint{
                             .x = rangedSource.x + std::sin(aimYawRadians) * across,
                             .y = rangedSource.y - std::cos(aimYawRadians) * across,
@@ -2610,7 +2618,7 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
                         rangedTarget,
                         actingMemberIndex + projectileIndex,
                         party.members().size() + attack.projectileCount - 1);
-                    projectileRequest.source = toRuntimeWorldPoint(secondSource);
+                    projectileRequest.source = toRuntimeWorldPoint(muzzle ? rangedSource : secondSource);
                     // Each further arrow rolls its own damage and crit, as a fanned volley's arrows do.
                     CharacterAttackResult arrow = buildRangedReleaseAttack(attack.mode, attackProfile, rng);
                     GameMechanics::applyExplosiveArrows(*pAttacker, arrow);

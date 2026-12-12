@@ -50,6 +50,10 @@ const char *setPrefix(FirstPersonViewModel::WeaponSet set)
             return "dual";
         case FirstPersonViewModel::WeaponSet::Crossbow:
             return "crossbow";
+        case FirstPersonViewModel::WeaponSet::Blaster:
+            return "blaster";
+        case FirstPersonViewModel::WeaponSet::BlasterRifle:
+            return "rifle";
         case FirstPersonViewModel::WeaponSet::Pole:
             return "pole";
         case FirstPersonViewModel::WeaponSet::Claws:
@@ -63,7 +67,8 @@ const char *setPrefix(FirstPersonViewModel::WeaponSet set)
 // The sets whose attack shoots (a missile leaves at the clip's Release) rather than swings.
 bool shoots(FirstPersonViewModel::WeaponSet set)
 {
-    return set == FirstPersonViewModel::WeaponSet::Bow || set == FirstPersonViewModel::WeaponSet::Crossbow;
+    using Set = FirstPersonViewModel::WeaponSet;
+    return set == Set::Bow || set == Set::Crossbow || set == Set::Blaster || set == Set::BlasterRifle;
 }
 
 // A dragon's spells cast from the mouth (Flame Blast): how far in front of the eye their glow sits (the arms' units) and
@@ -682,6 +687,18 @@ void FirstPersonViewModel::holdWeapon(const std::string &heldModel, const std::s
             attachment.localMatrix = matrix;
         }
         attachments.push_back(attachment);
+        // A blaster's emitter sits above the grip and can be behind the tips of its shroud.
+        const HeldWeaponGrip *pKind = heldGrip(heldIcon);
+        const HeldKindTemplate *pModel = pKind != nullptr ? heldKindTemplate(skinRules(), pKind->kind) : nullptr;
+        if (pModel != nullptr && pModel->muzzle)
+        {
+            bladeTip = *pModel->muzzle;
+            for (float &coordinate : bladeTip)
+            {
+                coordinate *= scale;
+            }
+            return;
+        }
         // The positive end of the model's longest axis: the blade's tip or a club's head (Oblivion's weapons point
         // along +Y from the grip; a staff's butt reaches further the other way).
         const Engine::ModelBounds &bounds = weapon->staticBounds;
@@ -939,7 +956,7 @@ std::optional<FirstPersonViewModel::ClipInfo> FirstPersonViewModel::castClip(boo
     }
     // The crossbow's and the pole's own casts: the left hand casts, the right holds the weapon low (arms without them:
     // Oblivion's one-handed casts below).
-    if (kit.set == WeaponSet::Crossbow || kit.set == WeaponSet::Pole)
+    if (shoots(kit.set) || kit.set == WeaponSet::Pole)
     {
         if (std::optional<ClipInfo> own = clip(std::string(setPrefix(kit.set)) + (self ? "castself" : "casttarget")))
         {
@@ -1534,6 +1551,10 @@ FirstPersonViewModel::Output FirstPersonViewModel::update(const Input &input)
     m_fx.update(delta);
 
     const std::optional<std::array<float, 2>> bladePoint = bladeScreenPoint();
+    if ((kit.set == WeaponSet::Blaster || kit.set == WeaponSet::BlasterRifle) && !m_weaponHidden)
+    {
+        output.blasterMuzzleScreen = bladePoint;
+    }
     // Bare fists strike with either hand, and so do two blades: the left fist's (or the off-hand blade's) path too,
     // and the blow follows the one that travelled further since the swing began (at contact the punching fist slows,
     // so speed alone can pick the other).

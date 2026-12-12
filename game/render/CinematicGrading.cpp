@@ -662,6 +662,31 @@ void CinematicGrading::submitBloom()
     }
 }
 
+void CinematicGrading::compositeBloomBeforeViewModel()
+{
+    if (!m_active || !m_bloomActive || !m_glowDrawn)
+    {
+        return;
+    }
+
+    // Screen-blend the world's glow before the opaque arms cover it. Applying it in the final grade
+    // would paint a projectile's ribbon over the very weapon hiding it.
+    submitBloom();
+    bgfx::setViewMode(FirstPersonViewModelView, bgfx::ViewMode::Sequential);
+    bgfx::setViewFrameBuffer(FirstPersonViewModelView, m_frameBuffer);
+    bgfx::setViewRect(FirstPersonViewModelView, 0, 0, m_width, m_height);
+    const float noGrade[4] = {};
+    const float bloom[4] = {m_bloomStrength, 0.0f, 0.0f, 0.0f};
+    bgfx::setUniform(m_params, noGrade);
+    bgfx::setUniform(m_gradeBloom, bloom);
+    bgfx::setTexture(0, m_sceneSampler, m_noBloom);
+    bgfx::setTexture(2, m_gradeBloomSampler, bgfx::getTexture(m_bloomFrameBuffers[0]));
+    bgfx::setVertexBuffer(0, &m_vertices);
+    bgfx::setState(BGFX_STATE_WRITE_RGB | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_ONE, BGFX_STATE_BLEND_INV_SRC_COLOR));
+    bgfx::submit(FirstPersonViewModelView, m_program);
+    m_glowDrawn = false;
+}
+
 void CinematicGrading::submit(bgfx::FrameBufferHandle target)
 {
     if (!m_active)

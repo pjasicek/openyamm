@@ -10,6 +10,7 @@
 #include "game/gameplay/GameplayHudInputController.h"
 
 #include "game/gameplay/GameplayHeldItemController.h"
+#include "game/gameplay/GameplayFxService.h"
 #include "game/audio/GameAudioSystem.h"
 #include "game/gameplay/ClassAbilityLooks.h"
 #include "game/gameplay/GameMechanics.h"
@@ -1057,21 +1058,19 @@ GameplaySpellActionController::TargetQueries buildSpellActionTargetQueries(
     return targetQueries;
 }
 
-// A solo run with the bow in the arms shoots at any range: the bow swapped in, or an archer's bow with nothing (or only
-// a broken weapon) in the main hand, as the view model's kit shows it.
-// The member's recovery for a melee blow or a bow shot, in real seconds: the profile's, or the rules' own when they
+// The member's attack recovery in real seconds: the profile's, or the rules' own when they
 // decide it (MAW: weapon delay, speed, Haste), in the original's ticks (128 per 2.13 s of real time, as MawCombatRules
 // turns them into seconds).
-float attackRecoverySeconds(GameplayScreenRuntime &runtime, const Party *pParty, const Character &member, bool shot)
+float attackRecoverySeconds(GameplayScreenRuntime &runtime, const Party *pParty, const Character &member,
+    CharacterAttackMode mode)
 {
     const CharacterAttackProfile profile = GameMechanics::buildCharacterAttackProfile(member, runtime.itemTable(),
         runtime.spellTable(), characterAttackTuningFromSettings(runtime.settingsSnapshot()));
-    float seconds = shot ? profile.rangedRecoverySeconds : profile.meleeRecoverySeconds;
+    float seconds = mode == CharacterAttackMode::Melee ? profile.meleeRecoverySeconds : profile.rangedRecoverySeconds;
     if (runtime.itemTable() != nullptr)
     {
-        if (const std::optional<int> ticks = gameRulesFor(pParty).combat.characterAttackRecoveryTicks(member,
-                shot ? CharacterAttackMode::Bow : CharacterAttackMode::Melee, *runtime.itemTable(),
-                runtime.standardItemEnchantTable(), runtime.specialItemEnchantTable()))
+        if (const std::optional<int> ticks = gameRulesFor(pParty).combat.characterAttackRecoveryTicks(member, mode,
+                *runtime.itemTable(), runtime.standardItemEnchantTable(), runtime.specialItemEnchantTable()))
         {
             constexpr float RealtimeSecondsPerTick = 2.133333333333333f / 128.0f;
             seconds = float(*ticks) * RealtimeSecondsPerTick;
@@ -1080,6 +1079,7 @@ float attackRecoverySeconds(GameplayScreenRuntime &runtime, const Party *pParty,
     return seconds;
 }
 
+// A solo run shoots at any range with the bow swapped in or an archer's empty main hand.
 bool soloBowDrawn(GameplayScreenRuntime &runtime, const Character *pMember)
 {
     const bool archer = pMember != nullptr && pMember->equipment.bow != 0 && !pMember->equipmentRuntime.bow.broken
@@ -1357,6 +1357,8 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
                 })
             : std::nullopt;
 
+    const GameplayProjectileService *pProjectiles = runtime.soloHud() ? pWorldRuntime->projectileServiceView() : nullptr;
+    const uint32_t firstProjectileId = pProjectiles != nullptr ? pProjectiles->nextProjectileId() : 0;
     const GameplayActionController::PartyAttackExecutionResult attackResult =
         runtime.playerCommands().attack(
         LocalPlayer,
@@ -1416,6 +1418,12 @@ GameplayActionController::PartyAttackExecutionResult executePartyAttack(
                 ? useTalentOrder
                 : std::function<bool(const std::string &)>{},
         });
+
+    if (pProjectiles != nullptr && attackResult.actionPerformed
+        && attackResult.attack.mode == CharacterAttackMode::Blaster)
+    {
+        runtime.fxService().noteBlasterShot(*pWorldRuntime, firstProjectileId);
+    }
 
     // A solo run's ordinary weapon attack shortens the cooldowns that say so (Charge's cooldown_per_attack; a hit's
     // cooldown_per_hit is taken where it lands).
@@ -1622,7 +1630,7 @@ void strikeWhirlwindSpins(GameplayScreenRuntime &runtime, GameplaySpellService &
     // Turn-based: the spins were the one action; the turn passes with the member's melee recovery.
     if (allNow)
     {
-        const float recovery = attackRecoverySeconds(runtime, pParty, *pMember, false);
+        const float recovery = attackRecoverySeconds(runtime, pParty, *pMember, CharacterAttackMode::Melee);
         turnBased.storeMemberTurnRecovery(memberIndex, recovery);
         turnBased.applyPlayerAction(*pParty, memberIndex, recovery);
     }
@@ -1732,8 +1740,9 @@ std::string useSoloTalent(GameplayScreenRuntime &runtime, GameplaySpellService &
         viewModel.blowDirection.reset();
         viewModel.swingWaitSeconds = 0.0f;
         // The clip plays fitted to the talent's recovery (the attack's, times `recovery`), as a swing's does.
-        viewModel.swingRecoverySeconds =
-            attackRecoverySeconds(runtime, pParty, *pMember, std::string_view(pClip) == "volley") * recoveryScale;
+        const CharacterAttackMode mode = std::string_view(pClip) == "volley" ? CharacterAttackMode::Bow
+                                                                            : CharacterAttackMode::Melee;
+        viewModel.swingRecoverySeconds = attackRecoverySeconds(runtime, pParty, *pMember, mode) * recoveryScale;
         viewModel.waitIsCast = false;
         viewModel.quickCastWaiting = false;
         viewModel.talentAtBlow = talentIndex;
@@ -3355,13 +3364,17 @@ GameplayInteractionController::updateWorldInteractionFrame(
                                                                          : weaponElements.front());
             }
             ++viewModel.swingSerial;
-            // The swing (or the drawn bow's shot) fits the member's recovery for it; a swing's whoosh plays now
-            // rather than at the blow, while the bow sounds as the arrow leaves.
+            // Only a swing sounds at the press. Shots sound when the projectile leaves.
             if (const Character *pMember = viewModel.waitIsCast ? nullptr : pAttacker)
             {
-                const bool shot = soloBowDrawn(runtime, pMember);
-                viewModel.swingRecoverySeconds = attackRecoverySeconds(runtime, pSwingParty, *pMember, shot);
-                if (!shot)
+                const ItemTable *pItems = runtime.itemTable();
+                const ItemDefinition *pMain = pItems != nullptr && !pMember->equipmentRuntime.mainHand.broken
+                    ? pItems->get(pMember->equipment.mainHand) : nullptr;
+                const CharacterAttackMode mode = soloBowDrawn(runtime, pMember) ? CharacterAttackMode::Bow
+                    : pMain != nullptr && pMain->skillGroup == "Blaster" ? CharacterAttackMode::Blaster
+                                                                         : CharacterAttackMode::Melee;
+                viewModel.swingRecoverySeconds = attackRecoverySeconds(runtime, pSwingParty, *pMember, mode);
+                if (mode == CharacterAttackMode::Melee)
                 {
                     GameplayActionController::playMeleeSwingSound(
                         runtime, *pMember, runtime.itemTable(), pWorldRuntime->partyX(), pWorldRuntime->partyY(),

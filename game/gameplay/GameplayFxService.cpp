@@ -3,7 +3,9 @@
 #include "game/app/GameSession.h"
 #include "game/audio/GameAudioSystem.h"
 #include "game/fx/WorldFxSystem.h"
+#include "game/fx/ParticleRecipes.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
+#include "game/gameplay/ViewModelPoint.h"
 #include "game/party/Party.h"
 #include "game/ui/GameplayUiSkin.h"
 
@@ -95,12 +97,53 @@ void GameplayFxService::clear()
     m_timeStopLoopInstance = 0;
     m_timeStopTickedSecond = 0;
     m_gameplayScreenOverlayState = {};
+    m_blasterMuzzle.reset();
+    m_blasterLaunches.clear();
     m_activeProjectilePresentationStates.clear();
     m_activeProjectileImpactPresentationStates.clear();
     m_endedProjectilePresentationStates.clear();
     m_pendingWorldEffects.clear();
     m_pendingSpellJumps.clear();
     m_nextWorldEffectSeed = 1;
+}
+
+void GameplayFxService::setBlasterMuzzle(std::optional<std::array<float, 2>> screenPoint)
+{
+    m_blasterMuzzle = screenPoint;
+}
+
+std::optional<GameplayWorldPoint> GameplayFxService::blasterSource(const IGameplayWorldRuntime &world) const
+{
+    if (!m_blasterMuzzle || m_session.gameplayProjectileService().spawningPlayer() != LocalPlayer)
+    {
+        return std::nullopt;
+    }
+
+    // Like a casting hand, the muzzle stays inside the party radius so a wall still stops the shot.
+    const auto source = viewModelWorldPoint(*m_blasterMuzzle, 32.0f, {world.partyX(), world.partyY(), world.partyEyeZ()},
+        world.gameplayCameraYawRadians(), world.gameplayCameraPitchRadians(), world.gameplayViewAspectRatio(),
+        world.gameplayViewVerticalFovDegrees());
+    return GameplayWorldPoint{source[0], source[1], source[2]};
+}
+
+void GameplayFxService::noteBlasterShot(const IGameplayWorldRuntime &world, uint32_t firstProjectileId)
+{
+    if (!m_blasterMuzzle)
+    {
+        return;
+    }
+    for (const auto &shot : m_session.gameplayProjectileService().projectiles())
+    {
+        if (shot.projectileId >= firstProjectileId && shot.sourcePlayer == LocalPlayer
+            && shot.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party && shot.spellId == 0)
+        {
+            const auto recipe = FxRecipes::classifyProjectileRecipe(
+                shot.spellId, shot.objectName, shot.objectSpriteName, shot.objectFlags);
+            m_blasterLaunches[shot.projectileId] = {
+                {world.partyX(), world.partyY(), world.partyEyeZ()}, {shot.sourceX, shot.sourceY, shot.sourceZ},
+                FxRecipes::projectileRecipeAnchorOffset(recipe, shot.radius, shot.height)};
+        }
+    }
 }
 
 void GameplayFxService::syncProjectilePresentation()
@@ -112,6 +155,41 @@ void GameplayFxService::syncProjectilePresentation()
         m_activeProjectilePresentationStates,
         m_activeProjectileImpactPresentationStates);
     m_endedProjectilePresentationStates = m_session.gameplayProjectileService().takeEndedProjectiles();
+
+    for (auto it = m_blasterLaunches.begin(); it != m_blasterLaunches.end();)
+    {
+        auto &shots = m_activeProjectilePresentationStates;
+        const auto shot = std::find_if(shots.begin(), shots.end(),
+            [&](const auto &state) { return state.projectileId == it->first; });
+        if (shot == shots.end())
+        {
+            it = m_blasterLaunches.erase(it);
+            continue;
+        }
+        BlasterLaunch &launch = it->second;
+        // Seed the ribbon at release even if simulation advanced before the first draw.
+        if (!launch.started)
+        {
+            launch.started = true;
+            shot->x = launch.source[0];
+            shot->y = launch.source[1];
+            shot->z = launch.source[2];
+        }
+        // Keep a world-sized glow from filling the screen. Move it only along the ray through the
+        // actual bolt so the projected heading never changes, even beyond the picked aim point.
+        const auto &eye = launch.eye;
+        const float distance = std::hypot(shot->x - eye[0], shot->y - eye[1], shot->z - eye[2]);
+        constexpr float MinGlowDistance = 192.0f;
+        if (distance > 0.0f && distance < MinGlowDistance)
+        {
+            const float scale = MinGlowDistance / distance;
+            shot->x = eye[0] + (shot->x - eye[0]) * scale;
+            shot->y = eye[1] + (shot->y - eye[1]) * scale;
+            shot->z = eye[2] + (shot->z - eye[2]) * scale;
+        }
+        shot->z -= launch.anchorOffset;
+        ++it;
+    }
 }
 
 GameplayProjectileService::ProjectileImpactSpawnResult GameplayFxService::spawnProjectileImpactVisual(

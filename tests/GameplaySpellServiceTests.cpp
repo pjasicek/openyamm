@@ -22,6 +22,57 @@
 #include <fstream>
 #include <sstream>
 
+TEST_CASE("solo blaster bolts share the muzzle and keep their heading past the picked point")
+{
+    using namespace OpenYAMM;
+    Tests::PartySpellTestWorldRuntime world;
+    Game::GameSession session;
+    auto &fx = session.gameplayFxService();
+    CHECK_FALSE(fx.blasterSource(world));
+    fx.setBlasterMuzzle(std::array<float, 2>{0.25f, -0.3f});
+    const auto source = fx.blasterSource(world);
+    REQUIRE(source);
+    CHECK(source->x == doctest::Approx(32.0f));
+    CHECK(source->y < 0.0f);
+    CHECK(source->z < world.partyEyeZ());
+    auto &shots = session.gameplayProjectileService().projectiles();
+    using Shot = Game::GameplayProjectileService::ProjectileState;
+    shots.resize(4);
+    for (uint32_t i = 0; i < shots.size(); ++i)
+    {
+        shots[i].sourceKind = i == 3 ? Shot::SourceKind::Actor : Shot::SourceKind::Party;
+        shots[i].projectileId = i + 1;
+        shots[i].firedDistance = 400.0f;
+        shots[i].sourceX = source->x;
+        shots[i].sourceY = source->y;
+        shots[i].sourceZ = source->z;
+        shots[i].x = source->x + 80.0f;
+        shots[i].y = source->y + float(i);
+        shots[i].z = source->z + 60.0f;
+    }
+    fx.noteBlasterShot(world, 2);
+    fx.syncProjectilePresentation();
+    const auto &shown = fx.activeProjectilePresentationStates();
+    REQUIRE(shown.size() == 4);
+    CHECK(shown[0].x == shots[0].x);
+    CHECK(shown[3].x == shots[3].x);
+    CHECK(shown[1].y / shown[1].x == doctest::Approx(source->y / source->x));
+    CHECK(shown[1].y == doctest::Approx(shown[2].y));
+    // The effect adds back the default eight-unit sprite centre.
+    CHECK((shown[1].z + 8.0f - world.partyEyeZ()) / shown[1].x
+        == doctest::Approx((source->z - world.partyEyeZ()) / source->x));
+    fx.setBlasterMuzzle(std::nullopt);
+    fx.syncProjectilePresentation();
+    CHECK(shown[1].y / shown[1].x == doctest::Approx(shots[1].y / shots[1].x));
+    CHECK(shown[1].y < shown[2].y);
+    shots[1].x += 1600.0f;
+    shots[1].z += 1200.0f;
+    fx.syncProjectilePresentation();
+    CHECK(shown[1].x == shots[1].x);
+    CHECK(shown[1].y == shots[1].y);
+    CHECK(shown[1].z + 8.0f == doctest::Approx(shots[1].z));
+}
+
 TEST_CASE("quick Heal goes to the member most in danger, else to the one it helps most (GAPS A7.2)")
 {
     using namespace OpenYAMM;

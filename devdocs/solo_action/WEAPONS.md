@@ -78,7 +78,8 @@ reads as a spear thrust with a long shaft. `twohandattackforwardpower` is an ove
 | Bow, crossbow (`Missile` Bow) | own slot | bow; crossbow (built, see "Crossbow set") | draw, hold, release; crossbow: raise, release, recoil, span | Oblivion bow → ours; our crossbow template |
 | Throwing (MM9 `Missile` Throwing) | own slot | onehand | `attackright` released at Hit with the item flying | ours |
 | Wand (`WeaponW`) | 1H main | onehand | `onehandcasttarget` (point and release) with the wand in hand | ours |
-| Blaster, rifle (Blaster, `Weapon`) | 1H | onehand | `onehandcasttarget` hold plus a code recoil kick; no swing | ours |
+| Blaster (`Weapon`) | 1H | blaster | `blasterattack` raises, fires and settles | ours |
+| Blaster rifle, shotgun and cannon (`Weapon`) | 1H slot, both hands shown | rifle | `rifleattack` with left hand supporting | ours |
 
 Attack paths are data, not code: a small table per kind (clip list, chain order, the movement-direction overrides),
 so changing the sword's third blow is one line. Power and perk clips (`attackpower`, `skill1`–`4`) are the natural
@@ -182,7 +183,7 @@ for comparison, and `viewmodel held <icon>` holds any icon's model (contact shee
 | Spears, tridents, halberds | Heads at the far end after the flatness rule | Long shafts thinned only to 0.7 (bladed heads share the cross axes); polearm textures 512×1024 over a 2 m shaft |
 | Staves | Ornament up | Thinned up to 0.45, which also slims ornaments (serpent, bone) |
 | Wands | Head up | — |
-| Blasters | Held as pistols, muzzle forward | No aim or recoil clip: swings use the one-handed set |
+| Blasters | Pistol or long model by icon | Dedicated sets since 2026-12-12 |
 | Bows | Riser in the left hand, string toward the archer | Static: no string draw, no arrow (Oblivion's bow animates both) |
 | Crossbows | Stock forward, the foregrip in the left fist, carried by the right hand in the crossbow set | Our ground models' prods are wide and their stocks short: they read less well than the template |
 | Shields | Face out, emblem upright, top up | Kite shields sit low in the block pose, as Oblivion's does |
@@ -370,8 +371,7 @@ before). Record, route, measures and credits (370 Meshy credits):
   size); star-metal heads and fittings from new masters (30 credits). High (black and gold, crimson wrap) does not
   glow; legendary is the only tier that does. A legendary pole's textures take 72.7 MB at runtime (raw RGBA with
   mips).
-- **Open:** the blaster and wand have no aim or recoil clip (a blaster shot plays the right swing, which swings the
-  pistol sideways).
+- The wand still uses the one-handed set. Blasters now have their own animations.
 
 ### Blaster, wand and crossbow after the review (2026-11-14)
 
@@ -383,8 +383,7 @@ Record: the project README's "Blaster", "Wand glow" and "Crossbow tiller and ski
   `shift` and `aim`): the whole grip in the fist, the index finger behind the trigger guard, the pommel below the
   little finger, the barrel up the frame toward the crosshair.
 - **Gun mount:** `heldWeaponMatrix` now puts a ground blaster's muzzle along +X (out of the knuckles); with −X it
-  pointed at the eye. A blaster bolt still leaves the party's ranged source (the party's position at
-  `PartyAttackProjectileSourceHeight`, as arrows do), not the muzzle; only spells start at the hand on screen.
+  pointed at the eye. See "Blaster sets" below for the visible bolt's origin.
 - **Wand:** the crystal glows on every tier, faint on low to clear on legendary, in its own saturated hue, brighter
   toward the tip and on the lighter facets (post.py `WAND_GLOW`).
 - **Crossbow ("doesn't look that different between the versions"):** the ribbing was the colour map (Meshy's paint
@@ -482,6 +481,25 @@ skins' heads were never seen.
   kit (`setClip`'s fallback), as before the set existed.
 - **Open:** the spear's narrow head is the smallest at idle; the chop's Hit shows the halberd's blade edge on; the
   right hand is never on screen at idle; one set for every pole kind (a spear also chops, a halberd also jabs).
+
+## Blaster sets (2026-12-12)
+
+The pistol uses `blaster*`. Both rifles, the shotgun and Hesper's cannon use `rifle*` with a second hand supporting
+the model. All keep their existing equipment slots. The held icon selects the template, including on MAW's I–V
+items and Xith's Storm Rifle. Each model uses the same four value, enchantment and rarity tiers as other weapons.
+An unrecognized Blaster icon gets the pistol.
+
+The clips release at 0.1 s and can chain at 0.4 s before settling at 0.5 s. The view model scales playback to blaster
+recovery. The shot sounds at release. The bow swap still takes precedence.
+
+Each template has a `muzzle` in model coordinates in `held_tiers.yml`, shared across skins. The animated Weapon node
+projects it to the screen at release. The local bolt and its ribbon start there, including every pellet of a spread.
+The physical source is on the marker's ray 32 units ahead of the eye, inside the party radius like a cast.
+The near glow is drawn farther along the same sight line to keep it small. The shotgun uses one source for all
+seven headings, with no switch back to the party trajectory beyond the point under the crosshair.
+With arms on screen, world bloom is composited before the arms draw so a bolt behind the barrel stays hidden.
+
+[Models, grips and bake](../../level_generation/props/items_claude/blasters_20261212/README.md)
 
 ## Quality bar for shippable held weapons
 

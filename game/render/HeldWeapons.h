@@ -3,6 +3,7 @@
 #include "engine/models/ModelAsset.h"
 
 #include <cstdint>
+#include <array>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -81,6 +82,7 @@ struct HeldKindTemplate
     std::string file;
     // The highest skin tier it is drawn in (0: any); clubs draw the mace's low tier.
     uint8_t maxTier = 0;
+    std::optional<std::array<float, 3>> muzzle;
 };
 
 // Tier skins of the view model's weapon templates (engine/world_items/held_tiers.yml, schema

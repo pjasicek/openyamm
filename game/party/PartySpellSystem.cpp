@@ -7,6 +7,7 @@
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/gameplay/SummonerPetRuntime.h"
 #include "game/gameplay/SummoningSpellCasts.h"
+#include "game/gameplay/ViewModelPoint.h"
 #include "game/gameplay/ClassAbilityCasts.h"
 #include "game/gameplay/ClassAbilityLooks.h"
 #include "game/items/ItemEnchantRuntime.h"
@@ -90,21 +91,10 @@ SpellSourcePoint handProjectileSource(const PartySpellCastRequest &request, cons
         return fallback;
     }
 
-    const float cosPitch = std::cos(request.viewPitchRadians);
-    const float sinPitch = std::sin(request.viewPitchRadians);
-    const float cosYaw = std::cos(request.viewYawRadians);
-    const float sinYaw = std::sin(request.viewYawRadians);
-    const float halfVerticalTan = std::tan(request.viewVerticalFovDegrees * Pi / 360.0f);
-    const float halfHorizontalTan = halfVerticalTan * std::max(0.1f, request.viewAspectRatio);
-    const float distance = HandProjectileSourceDistance;
-    const float across = (*request.handScreenPoint)[0] * halfHorizontalTan * distance;
-    const float lift = (*request.handScreenPoint)[1] * halfVerticalTan * distance;
-    // Forward, screen right (forward x up) and screen up of the view.
-    return SpellSourcePoint{
-        .x = request.viewX + cosYaw * cosPitch * distance + sinYaw * across - cosYaw * sinPitch * lift,
-        .y = request.viewY + sinYaw * cosPitch * distance - cosYaw * across - sinYaw * sinPitch * lift,
-        .z = request.viewZ + sinPitch * distance + cosPitch * lift,
-    };
+    const auto point = viewModelWorldPoint(*request.handScreenPoint, HandProjectileSourceDistance,
+        {request.viewX, request.viewY, request.viewZ}, request.viewYawRadians, request.viewPitchRadians,
+        request.viewAspectRatio, request.viewVerticalFovDegrees);
+    return {point[0], point[1], point[2]};
 }
 
 }

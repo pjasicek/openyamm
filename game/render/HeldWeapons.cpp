@@ -30,7 +30,7 @@ std::optional<HeldWeaponMount> parseMount(const std::string &kind)
     {
         return HeldWeaponMount::Crossbow;
     }
-    if (kind == "blaster")
+    if (kind == "blaster" || kind.starts_with("blaster_"))
     {
         return HeldWeaponMount::Gun;
     }
@@ -295,6 +295,18 @@ bool parseHeldSkinRules(const std::string &text, const std::string &path, HeldSk
                     return false;
                 }
                 own.maxTier = uint8_t(maxTier);
+                if (entry.second["muzzle"])
+                {
+                    own.muzzle = entry.second["muzzle"].as<std::array<float, 3>>();
+                    for (float coordinate : *own.muzzle)
+                    {
+                        if (!std::isfinite(coordinate))
+                        {
+                            error = path + ": non-finite muzzle coordinate in " + own.file;
+                            return false;
+                        }
+                    }
+                }
                 parsed.kindTemplates[entry.first.as<std::string>()] = own;
             }
         }

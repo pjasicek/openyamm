@@ -9,7 +9,9 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace OpenYAMM::Engine
@@ -38,6 +40,9 @@ public:
 
     void clear();
     void syncProjectilePresentation();
+    void setBlasterMuzzle(std::optional<std::array<float, 2>> screenPoint);
+    std::optional<GameplayWorldPoint> blasterSource(const IGameplayWorldRuntime &world) const;
+    void noteBlasterShot(const IGameplayWorldRuntime &world, uint32_t firstProjectileId);
     GameplayProjectileService::ProjectileImpactSpawnResult spawnProjectileImpactVisual(
         const GameplayProjectileService::ProjectileState &projectile,
         const GameplayProjectileService::ProjectileImpactVisualDefinition &definition,
@@ -138,6 +143,15 @@ private:
 
     GameSession &m_session;
     GameplayScreenOverlayState m_gameplayScreenOverlayState;
+    struct BlasterLaunch
+    {
+        std::array<float, 3> eye;
+        std::array<float, 3> source;
+        float anchorOffset;
+        bool started = false;
+    };
+    std::optional<std::array<float, 2>> m_blasterMuzzle;
+    std::unordered_map<uint32_t, BlasterLaunch> m_blasterLaunches;
     std::vector<GameplayProjectilePresentationState> m_activeProjectilePresentationStates;
     std::vector<GameplayProjectileImpactPresentationState> m_activeProjectileImpactPresentationStates;
     std::vector<GameplayProjectileEndPresentationState> m_endedProjectilePresentationStates;

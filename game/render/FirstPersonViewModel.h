@@ -50,6 +50,8 @@ public:
         // A crossbow (held.yml kind crossbow) in both hands, the stock in the right hand's Weapon node: the crossbow*
         // clips baked into the arms (level_generation/props/items_claude/crossbow_set_20261114). Shoots like the bow.
         Crossbow,
+        Blaster,
+        BlasterRifle,
         // A dragon's clawed forelegs: their own model (engine/view_model/dragon_forelegs.glb, claws* clips), no weapon
         // or shield. Rakes right and left, the fifth blow a bite, the breath at range (devdocs/solo_action/DRAGON.md).
         Claws,
@@ -144,6 +146,7 @@ public:
         // While a cast gathers or leaves: its casting palm on screen (normalized device x right, y up), where gameplay
         // starts the spell's missile.
         std::optional<std::array<float, 2>> castHandScreen;
+        std::optional<std::array<float, 2>> blasterMuzzleScreen;
     };
 
     // The kit for a main-hand weapon's skill group (empty: none) and whether it is wielded two-handed.

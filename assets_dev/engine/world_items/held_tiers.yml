@@ -7,7 +7,7 @@ schema: openyamm.heldTiers.v1
 # blasters).
 # `viewmodel weapons ours` holds our ground model for every kind with a grip.
 template_kinds: [sword, shortsword, dagger, greatsword, axe, greataxe, mace, hammer, staff, bow, shield, spear, trident,
-  polearm, poleaxe, club, crossbow, wand, blaster]
+  polearm, poleaxe, club, crossbow, wand, blaster, blaster_rifle, blaster_shotgun, blaster_cannon]
 # held.yml kinds with a template of their own instead of their skill group's (devdocs/solo_action/WEAPONS.md "New
 # templates (2026-11-14)"): our own models, built in level_generation/props/items_claude/view_model_weapons_20261114.
 # max_tier caps the skin tier (clubs: every club is valued below the mid band, so the club has only low and mid
@@ -23,7 +23,10 @@ kind_templates:
   club: {file: w_club.glb, max_tier: 2}
   crossbow: {file: w_crossbow.glb}
   wand: {file: w_wand.glb}
-  blaster: {file: w_blaster.glb}
+  blaster: {file: w_blaster.glb, muzzle: [18.06, 8.62, 0]}
+  blaster_rifle: {file: w_blaster_rifle.glb, muzzle: [36.36, 12.61, 0]}
+  blaster_shotgun: {file: w_blaster_shotgun.glb, muzzle: [27.32, 10.91, 0]}
+  blaster_cannon: {file: w_blaster_cannon.glb, muzzle: [32.11, 11.96, 0]}
 # Templates drawn smaller or larger than authored, scaled about the grip with all their skins. The two-handed battle
 # axe's broad blade covered the middle of the screen (a player's request on Discord, 2026-11-26).
 template_scales: {w_battleaxe.glb: 0.8}

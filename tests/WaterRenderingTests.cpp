@@ -728,6 +728,19 @@ TEST_CASE("world post processing orders solid geometry AO transparencies grading
     }
 }
 
+TEST_CASE("world bloom is ready for compositing behind first-person arms")
+{
+    for (bool ao : {false, true})
+    {
+        const auto order = worldRenderViewOrder(true, ao, true);
+        const auto position = [&](uint16_t view) { return std::find(order.begin(), order.end(), view); };
+        CHECK(position(ao ? WorldTransparentView : 1) < position(WorldGlowView));
+        CHECK(position(WorldGlowView) < position(BloomBlurVerticalView));
+        CHECK(position(BloomBlurVerticalView) < position(FirstPersonViewModelView));
+        CHECK(position(FirstPersonViewModelView) < position(WorldGradingView));
+    }
+}
+
 TEST_CASE("water quality settings survive save load and clamp reflection allocation size")
 {
     const std::filesystem::path path = std::filesystem::temp_directory_path()

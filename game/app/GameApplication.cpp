@@ -7654,6 +7654,8 @@ void GameApplication::registerDebugConsoleCommands()
                     : set == "staff" ? FirstPersonViewModel::WeaponSet::Staff
                     : set == "bow" ? FirstPersonViewModel::WeaponSet::Bow
                     : set == "crossbow" ? FirstPersonViewModel::WeaponSet::Crossbow
+                    : set == "blaster" ? FirstPersonViewModel::WeaponSet::Blaster
+                    : set == "rifle" ? FirstPersonViewModel::WeaponSet::BlasterRifle
                     : set == "pole" ? FirstPersonViewModel::WeaponSet::Pole
                     : FirstPersonViewModel::WeaponSet::HandToHand;
                 kit.weapon = args[2] == "none" ? std::string() : args[2];
@@ -12184,6 +12186,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
     {
         link.meleeSwings = false;
         link.castHandScreen.reset();
+        m_gameSession.gameplayFxService().setBlasterMuzzle(std::nullopt);
         // A swing still waiting when the arms go away lands now rather than holding the attack key.
         link.blowReleased = link.blowReleased || link.swingWaiting;
         m_viewModelHeldBack = screenRuntime.soloHud() && !armsShown;
@@ -12304,6 +12307,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         .weaponGlowCount = weaponGlow.count,
     });
     link.meleeSwings = output.meleeSwings;
+    m_gameSession.gameplayFxService().setBlasterMuzzle(output.blasterMuzzleScreen);
     // The last casting palm seen: a cast made after its clip's release still leaves from about there.
     if (output.castHandScreen)
     {
@@ -12320,6 +12324,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
     }
     const bool outdoor = m_pMapSceneRuntime->kind() == SceneKind::Outdoor;
     Engine::ModelRenderer &renderer = outdoor ? m_outdoorGameView.modelRenderer() : m_indoorRenderer.modelRenderer();
+    m_cinematicGrading.compositeBloomBeforeViewModel();
     viewModel.render(renderer, m_cinematicGrading.worldFrameBuffer(), uint16_t(width),
         uint16_t(height), outdoor ? m_outdoorGameView.eyeModelLighting() : m_indoorRenderer.eyeModelLighting(),
         world.gameplayCameraYawRadians(), world.gameplayCameraPitchRadians());
