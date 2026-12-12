@@ -8131,6 +8131,11 @@ bool IndoorWorldRuntime::applyIndoorActorProjectileRequest(const ActorProjectile
     // rains down on the target, as outdoors, each meteor from as high as the room's ceiling allows.
     if (isSpellId(projectileRequest.spellId, SpellId::MeteorShower))
     {
+        if (sourceState.petKind != SummonedPetKind::None)
+        {
+            spawnRequest.definition.objectFlags |= ObjectDescSparesParty;
+        }
+
         const GameplayWorldPoint &target = projectileRequest.target;
         return spawnIndoorFallingShots(
             spawnRequest,

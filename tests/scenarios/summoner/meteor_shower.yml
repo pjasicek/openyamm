@@ -1,0 +1,40 @@
+# Force the Archdevil's second spell to land on the party, then repeat with a hostile caster.
+id: summoner.meteor_shower
+title: "Only the enemy's Meteor Shower hurts the party"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - name: Orin
+            class: Archsummoner
+            level: 40
+            skills:
+              - {name: Summoning, level: 12, mastery: 4}
+            equipment: {}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 180, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100, spell_points: 2000}
+  - cast_spell: {member_index: 0, spell_id: 147, expect: applied}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {actor_count: {monster_id: 957, min: 1, max: 1}}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}
+  # Follow prevents ordinary pet attacks. Only the falling meteors can hit the stationary bandit.
+  - press_action: {action: pet_follow}
+  - fire_actor_projectile: {actor_index: last, ability: spell2}
+  - spawn_actor: {monster_id: 10, x: -10128, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - assert: {actor_count: {monster_id: 10, hurt: false, min: 1}}
+  - advance_runtime: {seconds: 4.0}
+  - assert: {actor_count: {monster_id: 10, hurt: false, max: 0}}
+  - assert: {member_points: {member_index: 0, health_min: 100}}
+  - spawn_actor: {monster_id: 221, x: -12728, y: -11319, z: 200}
+  - fire_actor_projectile: {actor_index: last, ability: spell2}
+  - advance_runtime: {seconds: 4.0}
+  - assert: {member_points: {member_index: 0, health_max: 99}}

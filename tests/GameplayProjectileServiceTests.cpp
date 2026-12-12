@@ -181,6 +181,20 @@ TEST_CASE("a SparesParty object's burst spares the party at point-blank and stil
     CHECK_EQ(sparingImpact.actorHits.front().actorIndex, 7u);
     CHECK_EQ(sparingImpact.actorHits.front().damage, 40);
 
+    // A pet's meteor passes through the party on the way down and still blasts the enemy beside it.
+    GameplayProjectileService::ProjectileState meteor = makeActorProjectile();
+    meteor.spellId = int(SpellId::MeteorShower);
+    input.nonPartyProjectileDamage = 30;
+    CHECK(service.canProjectileCollideWithParty(meteor));
+    CHECK(service.buildProjectileAreaImpact(meteor, input).hitParty);
+    meteor.fromSummonedMonster = true;
+    meteor.objectFlags |= ObjectDescSparesParty;
+    CHECK_FALSE(service.canProjectileCollideWithParty(meteor));
+    const GameplayProjectileService::ProjectileAreaImpact shower = service.buildProjectileAreaImpact(meteor, input);
+    CHECK_FALSE(shower.hitParty);
+    REQUIRE_EQ(shower.actorHits.size(), 1u);
+    CHECK_EQ(shower.actorHits.front().damage, 30);
+
     // The flag's name in an object_list.txt row.
     ObjectTable objects;
     REQUIRE(objects.loadRows({{"HH cannon plasma orb", "null", "23010", "16", "16", "768", "4000", "0",

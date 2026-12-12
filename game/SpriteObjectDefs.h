@@ -19,8 +19,7 @@ constexpr uint16_t ObjectDescBounce = 0x0080;
 constexpr uint16_t ObjectDescTrailParticle = 0x0100;
 constexpr uint16_t ObjectDescTrailFire = 0x0200;
 constexpr uint16_t ObjectDescTrailLine = 0x0400;
-// OpenYAMM's own: the object's area burst never harms a party (any player's, the shooter's own included); monsters
-// take it as before (GameplayProjectileService::buildProjectileAreaImpact). Hesper's Blaster Cannon orb.
+// Hesper's Blaster Cannon orb and a pet's Meteor Shower pass through parties and spare them in the blast.
 constexpr uint16_t ObjectDescSparesParty = 0x4000;
 
 constexpr uint16_t SpriteAttrTemporary = 0x0002;

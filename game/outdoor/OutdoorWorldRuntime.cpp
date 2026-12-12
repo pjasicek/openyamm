@@ -15062,6 +15062,11 @@ bool OutdoorWorldRuntime::castSpell(const SpellCastRequest &request)
 
     if (isSpellId(request.spellId, SpellId::MeteorShower))
     {
+        if (request.sourceKind == RuntimeSpellSourceKind::Actor && petBodyIndex(request.sourceId))
+        {
+            definition.objectFlags |= ObjectDescSparesParty;
+        }
+
         return castMeteorShower(request, definition);
     }
 

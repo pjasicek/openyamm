@@ -2638,6 +2638,7 @@ std::optional<GameplayProjectileService::ProjectileWardBlock> GameplayProjectile
 bool GameplayProjectileService::canProjectileCollideWithParty(const ProjectileState &projectile) const
 {
     return projectile.sourceKind != ProjectileState::SourceKind::Party
+        && !blastSparesParties(projectile)
         && (!projectile.eventMissile || projectile.eventMissileStrikesParty);
 }
 
