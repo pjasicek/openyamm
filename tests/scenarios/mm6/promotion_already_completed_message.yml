@@ -26,3 +26,12 @@ steps:
   - assert:
       dialog:
         text_contains: "Eligible companions are promoted to Priest."
+  # A multi-word class must use its display name so it matches the translation catalogue.
+  - press_action: {action: cancel_dialog}
+  - setup_shortcut: {kind: set_qbit, id: 1649, value: true}
+  - speak_npc: {source_id: 801}
+  - select_topic: {action_id: 1350}
+  - select_topic: {action_id: 1351}
+  - assert:
+      dialog:
+        text_contains: "Eligible companions are promoted to High Priest."

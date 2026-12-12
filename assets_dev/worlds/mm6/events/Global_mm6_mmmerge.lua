@@ -316,7 +316,7 @@ for _, family in ipairs(promotionFamilies) do
                 evt.SetMessage(Game.NPCText[stage.message])
             else
                 evt.SetMessage(tr("Your party has already completed this quest. Eligible companions are promoted to "
-                    .. "{class}.", {class = tr(GetClassName(stage.to))}))
+                    .. "{class}.", {class = evt.GetClassDisplayName(stage.to)}))
             end
 
             for _, player in ipairs(PartyMembers()) do

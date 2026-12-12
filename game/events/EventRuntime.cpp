@@ -8975,6 +8975,14 @@ int luaGetClassName(lua_State *pLuaState)
     return 1;
 }
 
+int luaGetClassDisplayName(lua_State *pLuaState)
+{
+    const std::optional<std::string> className = luaClassNameArgument(pLuaState, 1);
+    const std::string name = className ? Engine::localize(displayClassName(*className), "class") : "";
+    lua_pushlstring(pLuaState, name.data(), name.size());
+    return 1;
+}
+
 int luaGetPlayerClass(lua_State *pLuaState)
 {
     const Party *pParty = readableParty(pLuaState);
@@ -11290,6 +11298,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "SetPartyVariable", luaSetPartyVariable);
     registerLuaFunction(pLuaState, "GetClassId", luaGetClassId);
     registerLuaFunction(pLuaState, "GetClassName", luaGetClassName);
+    registerLuaFunction(pLuaState, "GetClassDisplayName", luaGetClassDisplayName);
     registerLuaFunction(pLuaState, "GetPlayerClass", luaGetPlayerClass);
     registerLuaFunction(pLuaState, "GetPlayerClassName", luaGetPlayerClassName);
     registerLuaFunction(pLuaState, "SetPlayerClass", luaSetPlayerClass);
