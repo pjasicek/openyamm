@@ -52,6 +52,7 @@ enum class MonsterKind : uint32_t
     NoCorpse = 1u << 9,
     Demon = 1u << 10,
     Elf = 1u << 11,
+    Construct = 1u << 12,
 };
 
 inline uint32_t monsterKindFlag(MonsterKind kind)

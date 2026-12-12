@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <unordered_map>
 
@@ -26,6 +27,8 @@ struct PartyRulesetState
     std::unordered_map<uint32_t, double> fixedAuraEndMinutes;
     // Road to Insanity: the food a dungeon's cap held back, returned on the next outdoor map (vars.refundFood).
     int32_t heldFood = 0;
+    // MAW tiers that charge food for saves share one successful Create Food per party per spell day.
+    std::optional<int32_t> createdFoodDay;
     // Beyond Madness's death count as of the save, so a save moved to another installation (whose death ledger has no
     // line for the run) keeps its count (vars.MadnessDeathCounter, zzMaw-Monsters.lua:2385-2400).
     int32_t madnessDeaths = 0;

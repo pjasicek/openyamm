@@ -379,7 +379,7 @@ TEST_CASE("Obsidian buffs sort all active effects by expiry with stable ties")
     party.restoreSnapshot(snapshot);
     const auto buffs = sortedGameplayBuffs(party);
     REQUIRE(buffs.size() == PartyBuffCount);
-    CHECK(buffs.front() == PartyBuffId::LavaWalk);
+    CHECK(buffs.front() == PartyBuffId::GuardianAngel);
     CHECK(buffs.back() == PartyBuffId::TorchLight);
     snapshot.partyBuffs[0].remainingSeconds = 1;
     snapshot.partyBuffs[1].remainingSeconds = 1;
@@ -401,7 +401,8 @@ TEST_CASE("Obsidian ordinary party buffs keep their panels or movement indicator
         snapshot.partyBuffs[i].remainingSeconds = 1;
         const GameplayBuffHudDefinition &definition = GameplayBuffHudDefinitions[i];
         if (i == size_t(PartyBuffId::Fly) || i == size_t(PartyBuffId::WaterWalk) || i == size_t(PartyBuffId::Levitate)
-            || i == size_t(PartyBuffId::FleetFoot) || i == size_t(PartyBuffId::LavaWalk))
+            || i == size_t(PartyBuffId::FleetFoot) || i == size_t(PartyBuffId::LavaWalk)
+            || i == size_t(PartyBuffId::GuardianAngel))
         {
             CHECK(definition.presentation == GameplayBuffPresentation::Movement);
             CHECK(gameplayBuffPanelLayoutId(definition.presentation) == nullptr);
@@ -418,7 +419,7 @@ TEST_CASE("Obsidian ordinary party buffs keep their panels or movement indicator
     CHECK(gameplayBuffPanelLayoutId(GameplayBuffPresentation::Special) == nullptr);
 }
 
-TEST_CASE("Obsidian movement indicators line up Fly, Levitate, Water Walk and Fleet Foot")
+TEST_CASE("Obsidian shows Guardian Angel beside the active movement indicators")
 {
     const auto buffs = [](const Party &party)
     {
@@ -441,9 +442,18 @@ TEST_CASE("Obsidian movement indicators line up Fly, Levitate, Water Walk and Fl
     snapshot.partyBuffs[size_t(PartyBuffId::Fly)].remainingSeconds = 60;
     snapshot.partyBuffs[size_t(PartyBuffId::WaterWalk)].spellId = spellIdValue(SpellId::WaterWalk);
     snapshot.partyBuffs[size_t(PartyBuffId::FleetFoot)].remainingSeconds = 60;
+    snapshot.partyBuffs[size_t(PartyBuffId::GuardianAngel)].remainingSeconds = 60;
     party.restoreSnapshot(snapshot);
     CHECK(buffs(party) == std::vector<PartyBuffId>{
-        PartyBuffId::Fly, PartyBuffId::Levitate, PartyBuffId::WaterWalk, PartyBuffId::FleetFoot});
+        PartyBuffId::Fly, PartyBuffId::Levitate, PartyBuffId::WaterWalk, PartyBuffId::FleetFoot,
+        PartyBuffId::GuardianAngel});
+    const GameplayMovementIndicator *pAngel = findGameplayMovementIndicator("OutdoorGuardianAngelBuffIcon");
+    REQUIRE(pAngel != nullptr);
+    CHECK(pAngel->buff == PartyBuffId::GuardianAngel);
+    CHECK(pAngel->pAnimation == nullptr);
+    snapshot.partyBuffs[size_t(PartyBuffId::GuardianAngel)].remainingSeconds = 0;
+    party.restoreSnapshot(snapshot);
+    CHECK_FALSE(pAngel->visible(party));
 }
 
 TEST_CASE("Obsidian vertical meters and damage trails remain anchored at the bottom")
@@ -476,6 +486,7 @@ TEST_CASE("Obsidian skull effects retain the legacy desktop spell meanings")
     CHECK(definition(PartyBuffId::WizardEye).pLayer == &GameplayBuffHudNearEye);
     CHECK(definition(PartyBuffId::FeatherFall).pLayer == &GameplayBuffHudClouds);
     CHECK(definition(PartyBuffId::Stoneskin).pLayer == &GameplayBuffHudStone);
+    CHECK(definition(PartyBuffId::GuardianAngel).pLayer == nullptr);
     CHECK(definition(PartyBuffId::DayOfGods).pLayer == &GameplayBuffHudHalo);
     CHECK(definition(PartyBuffId::ProtectionFromMagic).pLayer == &GameplayBuffHudGarland);
     CHECK(definition(PartyBuffId::Stoneskin).presentation == GameplayBuffPresentation::Skull);

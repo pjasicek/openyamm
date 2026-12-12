@@ -1,6 +1,54 @@
 # Spellbook expansion study: MM6, MM7 and MM9 spells, a second page, an Arcane school
 
-Status (2026-12-07): study only, nothing built. Question from the user: which MM6, MM7 and MM9 spells does MM8 (our
+## Implemented on 2026-12-12
+
+Fire, Spirit and Dark each have 13 illustrations on their original page. Light has 12. The first 11 IDs are
+unchanged. Use `schoolSpellIds` to enumerate a page and `spellTierSlot` for the equivalent learning tier.
+Keep the actual ID for costs, damage, effects, targeting and save data.
+
+| School | Added spells | Learning tiers |
+|---|---|---|
+| Fire | 163 Ring of Fire, 164 Fire Blast | Expert, Expert |
+| Spirit | 165 Spirit Arrow, 166 Guardian Angel | Normal, Normal |
+| Light | 167 Create Food | Normal |
+| Dark | 169 Finger of Death, 170 Moon Ray | Normal (Master in MAW), Master |
+
+Books in spell order start at 2246 in MM8, 2254 in MM7, 2262 in MM6 and 10881 in MM9. Scrolls start at
+2270 in MM8, 2278 in MM7 and 2286 in MM6. MM9, Xeen and Hesper share the MM8 scrolls. World flags keep
+only one design per spell in each loot pool. Spell 168 and its item slots stay unused.
+MAW uses each spell's tier for sealed books and progression. Its Ascension damage dice
+apply to Ring of Fire, Fire Blast, Spirit Arrow, Finger of Death wounds and Moon Ray damage. Moon Ray
+healing keeps its original dice. Spirit Arrow rolls 1–3 per point of Spirit Magic in Standard.
+Create Food is limited to one outdoor cast per party per day in modes where saves can cost food.
+
+Finger of Death rolls on the host. Standard follows MM6, with 3%, 4% and 5% per Dark Magic rank at
+Normal, Expert and Master. Grandmaster keeps the Master rate. A failed roll does no damage. Base cost is
+80 SP with 130 recovery ticks. The cursor shows the combined odds. Constructs are immune in both rulesets.
+MAW keeps 2% and 2.5% per rank at Master and Grandmaster, with 180 and 150 recovery ticks. A failed roll
+or a hit on a protected target such as a boss can still inflict the ordinary wound in MAW.
+
+The MM6 executable in `reference/Misc-MM8Patch-2.5.7/MMPatches/Install/MM6patch/Files/` (SHA-256
+`fe3adb9ed62cb300f979ef337a9c093a0115d656ebf9ed758408532699ebf4d7`) sets the chance at `0x4235f8`,
+stores mana and recovery at `0x4be2a2`, rolls the skill chance at
+`0x45d623`, then calls `0x421e90` with resistance type 1, Magic. The second roll succeeds with probability
+`30 / (30 + target level + Magic resistance)`, or zero at resistance 200 or above. Standard uses the same
+roll with Dark resistance in place of MM6's Magic resistance. MAW uses its own resistance divisor
+including map affixes in place of that second roll.
+
+Guardian Angel lasts one hour per point of Spirit Magic. The next defeat returns the party to the last
+temple doorway visited, or the usual respawn point if none is known. Normal restores 1 HP, Expert half HP
+and Master or Grandmaster full HP. The party keeps 90% of carried gold at Grandmaster and 50% at lower ranks,
+rounded down. Worlds that already keep all gold still do. An angel appears beside Fly and Water Walk while
+the ward lasts.
+
+Save version 226 records Guardian Angel and the party's Create Food day. Version 227 adds the last temple.
+Earlier saves start without the corresponding records. Co-op protocol 32 carries spell results and effects.
+See `tests/scenarios/restored_spells/`
+and `tests/scenarios/coop/net_restored_spells.yml`.
+
+## Original study
+
+Question from 2026-12-07: which MM6, MM7 and MM9 spells does MM8 (our
 spell table) lack, how would they fit our schools (perhaps on a second page per school), would an Arcane school work,
 and where would the effects and sounds come from.
 

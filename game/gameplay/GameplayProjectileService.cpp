@@ -629,6 +629,10 @@ GameplayProjectileService::ProjectileSpawnResult GameplayProjectileService::spaw
     projectile.y = request.sourceY + directionY * spawnForwardOffset;
     projectile.z = request.sourceZ + directionZ * spawnForwardOffset;
     float speed = request.definition.speed;
+    if (isSpellId(projectile.spellId, SpellId::SpiritArrow))
+    {
+        speed *= 1.0f + 0.25f * float(std::clamp(int(request.skillMastery) - 1, 0, 3));
+    }
     projectile.lifetimeTicks = request.definition.lifetimeTicks;
 
     if (!request.eventMissile && request.speedMultiplier > 1.0f)
@@ -1588,6 +1592,7 @@ GameplayProjectileService::buildProjectileReleaseAudioRequest(
 
     ProjectileAudioRequest request = {};
     request.soundId = static_cast<uint32_t>(projectile.effectSoundId);
+    request.mergeNearby = isSpellId(projectile.spellId, SpellId::FireBlast);
     request.sourceId = projectile.sourceId;
     request.x = x;
     request.y = y;
@@ -1631,6 +1636,7 @@ GameplayProjectileService::buildProjectileImpactAudioRequest(
         projectile.impactSoundIdOverride != 0
             ? projectile.impactSoundIdOverride
             : static_cast<uint32_t>(projectile.effectSoundId + 1);
+    request.mergeNearby = isSpellId(projectile.spellId, SpellId::FireBlast);
     request.sourceId = projectile.sourceId;
     request.x = x;
     request.y = y;

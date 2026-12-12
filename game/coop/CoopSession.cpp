@@ -6,6 +6,7 @@
 #include "engine/net/NetCompression.h"
 #include "game/app/GameApplication.h"
 #include "game/app/GameSession.h"
+#include "game/audio/SoundIds.h"
 #include "game/coop/CoopBodies.h"
 #include "game/coop/CoopCharacter.h"
 #include "game/coop/CoopCodec.h"
@@ -13,13 +14,18 @@
 #include "game/events/EventDialogContent.h"
 #include "game/events/EventRuntime.h"
 #include "game/gameplay/GameMechanics.h"
+#include "game/gameplay/GameplayFxService.h"
 #include "game/gameplay/GameplayInteractionController.h"
 #include "game/gameplay/HouseServiceRuntime.h"
+#include "game/items/InventoryItemUseRuntime.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/PlaythroughStatistics.h"
+#include "game/party/SpellIds.h"
 #include "game/rules/ClassResources.h"
+#include "game/rules/GameRules.h"
 #include "game/rules/SoloTalents.h"
 #include "game/render/HeldWeapons.h"
+#include "game/tables/SpellTable.h"
 
 #include <chrono>
 #include <random>
@@ -2852,6 +2858,7 @@ void CoopSession::hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader)
 
     static_cast<void>(commandSerial);
     PlayerCommands &commands = m_session.playerCommands();
+    std::optional<PartySpellCastResult> spellHud;
 
     switch (command)
     {
@@ -2887,12 +2894,66 @@ void CoopSession::hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader)
         case Coop::Command::CastSpell:
         {
             std::optional<PlayerId> targetPlayer;
-            const PartySpellCastRequest request = CoopCodec::readSpellCastRequest(reader, targetPlayer);
+            PartySpellCastRequest request = CoopCodec::readSpellCastRequest(reader, targetPlayer);
 
             if (reader.ok() && request.casterMemberIndex < pGuest->party.members().size())
             {
                 ++peer.commandEpoch;
-                commands.castSpellDirect(peer.player, m_session.data().spellTable(), request, targetPlayer);
+                const SpellTable &spells = m_session.data().spellTable();
+                const bool utility = isSpellId(request.spellId, SpellId::CreateFood);
+                if (utility && request.fromScroll)
+                {
+                    // This command supersedes any later character put from before its answer. Consume the scroll on
+                    // the host with the sale or food gain so the party state cannot put it back in the guest's hand.
+                    const GameplayUiController::HeldInventoryItemState &held = pGuest->ui.heldInventoryItem();
+                    const ItemTable &items = m_session.data().itemTable();
+                    const ItemDefinition *pItem = held.active ? items.get(held.item.objectDescriptionId) : nullptr;
+                    if (pItem == nullptr || InventoryItemUseRuntime::scrollSpellId(*pItem) != request.spellId
+                        || InventoryItemUseRuntime::classifyItemUse(held.item, items)
+                            != InventoryItemUseAction::CastScroll)
+                    {
+                        peer.partyStateOwed = true;
+                        pGuest->outcome.statusTexts.emplace_back(Engine::tr("The scroll is no longer in hand."), 3.0f);
+                        break;
+                    }
+                    const InventoryItemUseResult scroll = InventoryItemUseRuntime::useItemOnMember(
+                        pGuest->party, request.casterMemberIndex, held.item, items, nullptr);
+                    if (!scroll.consumed)
+                    {
+                        peer.partyStateOwed = true;
+                        pGuest->outcome.statusTexts.emplace_back(scroll.statusText, 3.0f);
+                        break;
+                    }
+                    request.skillLevelOverride = scroll.spellSkillLevelOverride;
+                    request.skillMasteryOverride = scroll.spellSkillMasteryOverride;
+                    request.bypassRequiredMastery = scroll.spellBypassRequiredMastery;
+                    request.spendMana = false;
+                }
+                PartySpellCastResult result = commands.castSpellDirect(peer.player, spells, request, targetPlayer);
+                if (utility)
+                {
+                    if (result.succeeded() && request.fromScroll
+                        && !pGuest->party.rules().spells.keepsScroll(pGuest->party, request.spellId))
+                    {
+                        pGuest->ui.heldInventoryItem() = {};
+                        pGuest->party.clearHeldItemForQueries();
+                    }
+                    peer.partyStateOwed = true;
+                    if (!result.statusText.empty())
+                    {
+                        pGuest->outcome.statusTexts.emplace_back(result.statusText, 3.0f);
+                    }
+                    const SpellEntry *pSpell = spells.findById(request.spellId);
+                    EventRuntimeState::PendingSound sound;
+                    sound.soundId = result.succeeded() && pSpell != nullptr
+                        ? uint32_t(pSpell->effectSoundId) : uint32_t(SoundId::SpellFail);
+                    pGuest->outcome.sounds.push_back(std::move(sound));
+                }
+                if (result.succeeded() && (utility || (isSpellId(request.spellId, SpellId::MoonRay)
+                    && !result.affectedCharacterIndices.empty())))
+                {
+                    spellHud = std::move(result);
+                }
             }
 
             break;
@@ -3160,17 +3221,17 @@ void CoopSession::hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader)
             break;
     }
 
-    hostSendOutcome(peer);
+    hostSendOutcome(peer, spellHud ? &*spellHud : nullptr);
     hostSendDialoguePage(peer);
     hostSendLootViews(peer);
     hostSendHouseScreens(peer);
 }
 
-void CoopSession::hostSendOutcome(HostPeer &peer)
+void CoopSession::hostSendOutcome(HostPeer &peer, const PartySpellCastResult *pSpellHud)
 {
     GameSession::GuestPlayer *pGuest = peer.player != LocalPlayer ? m_session.guestPlayer(peer.player) : nullptr;
 
-    if (pGuest == nullptr || !pGuest->outcome.any() || peer.readyMapRevision != m_mapRevision)
+    if (pGuest == nullptr || (!pGuest->outcome.any() && !pSpellHud) || peer.readyMapRevision != m_mapRevision)
     {
         return;
     }
@@ -3207,6 +3268,22 @@ void CoopSession::hostSendOutcome(HostPeer &peer)
     {
         message.text(outcome.statusTexts[index].first, 1024);
         message.f32(outcome.statusTexts[index].second);
+    }
+
+    message.boolean(pSpellHud != nullptr);
+    if (pSpellHud)
+    {
+        message.u32(pSpellHud->spellId);
+        uint8_t healed = 0;
+        static_assert(Party::MaxMembers <= 8);
+        for (const size_t index : pSpellHud->affectedCharacterIndices)
+        {
+            if (index < Party::MaxMembers)
+            {
+                healed |= uint8_t(1u << index);
+            }
+        }
+        message.u8(healed);
     }
 
     send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
@@ -3871,6 +3948,14 @@ void CoopSession::hostSendWorldLooks()
             message.f32(pLook->yawRadians);
             message.f32(pLook->height);
             message.f32(pLook->soundSeconds);
+            if (pLook->kind == ReplicaWorldLook::Kind::FingerOfDeath)
+            {
+                for (const float coordinate : pLook->origin)
+                {
+                    message.f32(coordinate);
+                }
+                message.u8(uint8_t(pLook->outcome));
+            }
         }
 
         send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
@@ -5010,12 +5095,28 @@ void CoopSession::guestHandleWorldLooks(Engine::ByteReader &reader)
         look.height = reader.f32();
         look.soundSeconds = reader.f32();
 
-        if (kind > uint8_t(ReplicaWorldLook::Kind::PetSummon) || !std::isfinite(look.soundSeconds))
+        if (kind > uint8_t(ReplicaWorldLook::Kind::FingerOfDeath) || !std::isfinite(look.soundSeconds))
         {
             return;
         }
 
         look.kind = ReplicaWorldLook::Kind(kind);
+        if (look.kind == ReplicaWorldLook::Kind::FingerOfDeath)
+        {
+            for (float &coordinate : look.origin)
+            {
+                coordinate = reader.f32();
+                if (!std::isfinite(coordinate))
+                {
+                    return;
+                }
+            }
+            look.outcome = FingerOfDeathOutcome(reader.u8());
+            if (look.outcome == FingerOfDeathOutcome::Invalid || look.outcome > FingerOfDeathOutcome::Fatal)
+            {
+                return;
+            }
+        }
         looks.push_back(look);
     }
 
@@ -5481,6 +5582,11 @@ void CoopSession::guestHandlePartyVitals(Engine::ByteReader &reader)
 
 void CoopSession::castSpell(const PartySpellCastRequest &request, std::optional<PlayerId> targetPlayer)
 {
+    if (request.fromScroll && isSpellId(request.spellId, SpellId::CreateFood))
+    {
+        // A scroll picked up this frame must already be in hand when the host checks it.
+        guestSendCharacterPut(true);
+    }
     Engine::ByteWriter payload;
     CoopCodec::writeSpellCastRequest(payload, request, targetPlayer);
     guestSendCommand(Coop::Command::CastSpell, payload);
@@ -5647,6 +5753,10 @@ void CoopSession::guestHandleOutcome(Engine::ByteReader &reader)
         statusTexts.emplace_back(std::move(text), std::isfinite(seconds) ? seconds : 0.0f);
     }
 
+    const bool spellHud = reader.boolean();
+    const uint32_t spellId = spellHud ? reader.u32() : 0;
+    const uint8_t healed = spellHud ? reader.u8() : 0;
+
     IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
     EventRuntimeState *pEventState = pWorldRuntime != nullptr ? pWorldRuntime->eventRuntimeState() : nullptr;
 
@@ -5657,6 +5767,19 @@ void CoopSession::guestHandleOutcome(Engine::ByteReader &reader)
     }
 
     GameplayScreenRuntime &screenRuntime = m_session.gameplayScreenRuntime();
+
+    if (spellHud)
+    {
+        std::vector<size_t> members;
+        for (size_t member = 0; member < Party::MaxMembers; ++member)
+        {
+            if (healed & (1u << member))
+            {
+                members.push_back(member);
+            }
+        }
+        m_session.gameplayFxService().triggerSpellHud(spellId, members);
+    }
 
     for (const std::pair<std::string, float> &status : statusTexts)
     {

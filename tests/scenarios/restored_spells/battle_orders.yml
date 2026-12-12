@@ -1,0 +1,48 @@
+id: restored_spells.battle_orders
+title: "Attack skips constructs and uses Finger of Death on a full-health enemy"
+world: mm6
+mode: faithful
+tags: [restored_spells, battle_orders, spells]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        food: 10
+        members:
+          - name: Ilsa
+            class: Lich
+            level: 100
+            skills:
+              - {name: DarkMagic, level: 20, mastery: 4}
+              - {name: FireMagic, level: 10, mastery: 4}
+            spells: [163, 169, 170]
+            equipment: {}
+            battle_orders:
+              fallback: hold
+              orders:
+                - {spell: Ring of Fire}
+                - {spell: Moon Ray}
+                - {spell: Finger of Death}
+  # Ignore the local unlimited mana cheat. Headless runs never save settings.
+  - console: {line: "config set unlimited_mana false"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 100}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - console: {line: "time set 12:00"}
+  - spawn_actor: {monster_id: 388, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  # Out of the ring, daytime, and immune to Finger of Death.
+  - press_action: {action: attack}
+  - assert: {recovering_members: 0}
+  - assert: {member_points: {member_index: 0, spell_points_min: 100}}
+  - assert: {actor_count: {monster_id: 388, hurt: true, max: 0}}
+  - clear_hostiles: {radius: 8000}
+  - spawn_actor: {monster_id: 93, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {sound_played: {sound_id: 42852, max: 1}}
+  - assert: {member_points: {member_index: 0, spell_points_min: 20, spell_points_max: 20}}

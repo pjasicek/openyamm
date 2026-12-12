@@ -1646,7 +1646,7 @@ TEST_CASE("MM9 world data loads transitions trainers and source monster gameplay
         }
     }
     CHECK_EQ(mm9VendorCount, 49);
-    CHECK_EQ(mm9VendorStockRowCount, 6342);
+    CHECK_EQ(mm9VendorStockRowCount, 6390);
     CHECK(stockItemIdsWithoutMountedIcons.empty());
     const OpenYAMM::Game::HouseEntry *pSturmfordWeaponVendor =
         houseTable.resolvePackageSourceVendorId("mm9", 53);
@@ -1674,9 +1674,8 @@ TEST_CASE("MM9 world data loads transitions trainers and source monster gameplay
     CHECK_EQ(vendorRootActions[2].id, OpenYAMM::Game::HouseActionId::OpenLearnSkillsMenu);
     CHECK(std::find(pSturmfordWeaponVendor->offeredSkills.begin(), pSturmfordWeaponVendor->offeredSkills.end(), "Axe")
         != pSturmfordWeaponVendor->offeredSkills.end());
-    // 8: the Elemental and every-school spellbook shops also sell the Arcane books (generate_mm9_vendors.py
-    // STOCK_GENERATION_VERSION; devdocs/plans/ARCANE_IMPLEMENTATION.md phase 5).
-    CHECK_EQ(pSturmfordWeaponVendor->deterministicStockGenerationVersion, 8);
+    // Stock version 9 adds restored MM6 spellbooks (generate_mm9_vendors.py).
+    CHECK_EQ(pSturmfordWeaponVendor->deterministicStockGenerationVersion, 9);
 
     const OpenYAMM::Game::HouseEntry *pSturmfordTraining =
         houseTable.resolvePackageSourceServiceId("mm9", 62);
@@ -1884,7 +1883,7 @@ TEST_CASE("MM9 world data loads transitions trainers and source monster gameplay
         *pSturmfordWeaponVendor,
         100.0f,
         OpenYAMM::Game::HouseStockMode::ShopStandard);
-    CHECK_EQ(pMigrationState->generationVersion, 8);
+    CHECK_EQ(pMigrationState->generationVersion, pSturmfordWeaponVendor->deterministicStockGenerationVersion);
     const std::vector<OpenYAMM::Game::InventoryItem> unchangedStock =
         OpenYAMM::Game::HouseServiceRuntime::ensureStock(
             vendorParty,
@@ -2078,7 +2077,7 @@ TEST_CASE("MM9 world data loads transitions trainers and source monster gameplay
             return state.houseId == 30053;
         });
     REQUIRE(loadedStockIt != loadedVendorSave->party.campaign.houseStockStates.end());
-    CHECK_EQ(loadedStockIt->generationVersion, 8);
+    CHECK_EQ(loadedStockIt->generationVersion, pSturmfordWeaponVendor->deterministicStockGenerationVersion);
     REQUIRE_EQ(loadedStockIt->standardStock.size(), secondStock.size());
     CHECK_EQ(loadedStockIt->standardStock[0].objectDescriptionId, secondStock[0].objectDescriptionId);
     CHECK_EQ(loadedStockIt->standardStock[0].specialEnchantId, secondStock[0].specialEnchantId);

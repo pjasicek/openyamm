@@ -3601,8 +3601,10 @@ TEST_CASE("house service guild spellbook stock offers its world's books up to th
 
     for (const OpenYAMM::Game::InventoryItem &item : selfStock)
     {
-        CHECK_GE(item.objectDescriptionId, 1902u);
-        CHECK_LE(item.objectDescriptionId, 2018u);
+        const OpenYAMM::Game::ItemDefinition *pBook = gameData.itemTable.get(item.objectDescriptionId);
+        REQUIRE(pBook != nullptr);
+        CHECK(pBook->availableInWorld("mm6"));
+        CHECK_EQ(pBook->equipStat, "Book");
     }
 }
 
@@ -3654,6 +3656,8 @@ TEST_CASE("MM8 guilds sell as many spells per school as in the original MM8")
 
     CHECK(books.contains(ArmageddonBookId));
     CHECK(books.contains(SouldrinkerBookId));
+    CHECK(books.contains(2252)); // Finger of Death
+    CHECK(books.contains(2253)); // Moon Ray
 }
 
 TEST_CASE("MM7's Divine Intervention book is not sold or dropped before the Breeding Zone; MM8's is sold")
@@ -3707,8 +3711,9 @@ TEST_CASE("MM7's Divine Intervention book is not sold or dropped before the Bree
     REQUIRE_EQ(pCeleste->spellbookStockRule.quality, 11);
     const std::set<uint32_t> before = guildBooks(CelesteLightGuildHouseId, false);
     CHECK_FALSE(before.contains(Mm7BookId));
-    // The other ten Light spells fill the shelf.
-    CHECK_EQ(before.size(), 10u);
+    // Create Food joins the other ten Light spells.
+    CHECK_EQ(before.size(), 11u);
+    CHECK(before.contains(2258));
     CHECK(guildBooks(CelesteLightGuildHouseId, true).contains(Mm7BookId));
     CHECK(guildBooks(MurmurwoodsLightGuildHouseId, false).contains(Mm8BookId));
 }
@@ -3733,13 +3738,7 @@ TEST_CASE("spellbooks are gated to their own world's design")
     CHECK(pSword->availableInWorld("mm6"));
     CHECK(pSword->availableInWorld(""));
 
-    const std::array<std::pair<const char *, std::pair<uint32_t, uint32_t>>, 3> worlds = {{
-        {"mm8", {400, 498}},
-        {"mm7", {1202, 1300}},
-        {"mm6", {1902, 2018}},
-    }};
-
-    for (const auto &[worldId, range] : worlds)
+    for (const char *worldId : {"mm8", "mm7", "mm6"})
     {
         std::mt19937 rng(17);
         size_t generatedBooks = 0;
@@ -3763,8 +3762,10 @@ TEST_CASE("spellbooks are gated to their own world's design")
                     });
 
             REQUIRE(item.has_value());
-            CHECK_GE(item->objectDescriptionId, range.first);
-            CHECK_LE(item->objectDescriptionId, range.second);
+            const OpenYAMM::Game::ItemDefinition *pBook = gameData.itemTable.get(item->objectDescriptionId);
+            REQUIRE(pBook != nullptr);
+            CHECK(pBook->availableInWorld(worldId));
+            CHECK_FALSE(pBook->availableInWorld(""));
             ++generatedBooks;
         }
 

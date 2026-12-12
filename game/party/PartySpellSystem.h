@@ -95,6 +95,8 @@ struct PartySpellCastRequest
     std::optional<uint8_t> targetInventoryGridX;
     std::optional<uint8_t> targetInventoryGridY;
     std::optional<EquipmentSlot> targetEquipmentSlot;
+    // The host alone rolls Finger of Death.
+    bool guestPreview = false;
     bool hasTargetPoint = false;
     float targetX = 0.0f;
     float targetY = 0.0f;
@@ -265,6 +267,10 @@ public:
     // Whether the place and the hour let the spell be cast: the outdoor-only spells indoors (Sunray where the rules
     // allow it), the indoor-only ones outdoors and Sunray outdoors at night fail with recovery (castSpell).
     static bool worldAllowsSpell(const Party &party, const IGameplayWorldRuntime &worldRuntime, uint32_t spellId);
+    static std::optional<FingerOfDeathOdds> fingerOfDeathPreview(
+        const Party &party, size_t casterMemberIndex, const IGameplayWorldRuntime &world, size_t actorIndex,
+        const PartySpellCastRequest &request = {});
+    static float ringOfFireRadius(SkillMastery mastery);
     // Why a Town Portal is refused here and now, or nothing when one would open: the map forbids it (world.yml
     // noTeleportMaps, the scene) or the ruleset refuses it with enemies near (MAW's Beyond Madness). The cast and
     // evt.TownPortalRefusal() (Kore's and Hesper's way home, K-22) ask the same, so they cannot drift. The cast's own

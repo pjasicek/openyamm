@@ -232,7 +232,7 @@ tables:
     path: content/class_skills_arcane_patch.txt
     keyColumn: 0
     headerRow: 0
-  # The Arcane books in MAW's treasure pool: the weights MAW gives their Dark counterparts.
+  # Arcane and restored books and scrolls use MAW's weights for their respective tiers.
   - table: random_items.txt
     mode: override
     path: content/random_items_arcane_patch.txt

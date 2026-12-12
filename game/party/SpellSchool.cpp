@@ -5,8 +5,43 @@
 
 namespace OpenYAMM::Game
 {
+uint32_t spellTierSlot(uint32_t spellId)
+{
+    switch (spellIdFromValue(spellId))
+    {
+        case SpellId::RingOfFire: return spellIdValue(SpellId::Haste);
+        case SpellId::FireBlast: return spellIdValue(SpellId::FireSpike);
+        case SpellId::SpiritArrow: return spellIdValue(SpellId::DetectLife);
+        case SpellId::GuardianAngel: return spellIdValue(SpellId::Bless);
+        case SpellId::CreateFood: return spellIdValue(SpellId::DestroyUndead);
+        case SpellId::FingerOfDeath: return spellIdValue(SpellId::DarkGrasp);
+        case SpellId::MoonRay: return spellIdValue(SpellId::DragonBreath);
+        default: return spellId;
+    }
+}
+
+std::vector<uint32_t> schoolSpellIds(uint32_t first, uint32_t last)
+{
+    std::vector<uint32_t> result;
+    for (uint32_t id = first; id <= last; ++id)
+    {
+        result.push_back(id);
+    }
+
+    for (uint32_t id = spellIdValue(SpellId::RingOfFire); id <= spellIdValue(SpellId::MoonRay); ++id)
+    {
+        const uint32_t slot = spellTierSlot(id);
+        if (slot >= first && slot <= last)
+        {
+            result.push_back(id);
+        }
+    }
+    return result;
+}
+
 std::optional<std::string> resolveMagicSkillName(uint32_t spellId)
 {
+    spellId = spellTierSlot(spellId);
     if (spellIdInRange(spellId, SpellId::TorchLight, SpellId::Incinerate))
     {
         return "FireMagic";

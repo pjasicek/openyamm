@@ -6472,9 +6472,9 @@ void GameplayPartyOverlayRenderer::renderSpellbookOverlay(GameplayScreenRuntime 
         }
     }
 
-    for (uint32_t spellOffset = 0; pSkinPage == nullptr && spellOffset < pSchoolDefinition->spellCount; ++spellOffset)
+    for (size_t i = 0; pSkinPage == nullptr && i < pSchoolDefinition->spellIds.size(); ++i)
     {
-        const uint32_t spellId = spellbookPlaceSpellId(pSchoolDefinition->firstSpellId + spellOffset,
+        const uint32_t spellId = spellbookPlaceSpellId(pSchoolDefinition->spellIds[i],
             [&context](uint32_t spell) { return context.activeMemberKnowsSpell(spell); });
 
         if (!context.activeMemberKnowsSpell(spellId))

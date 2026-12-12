@@ -7,18 +7,22 @@
 #include "game/gameplay/MonsterSpellSupport.h"
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/maps/SaveGame.h"
+#include "game/maps/SaveSections.h"
 #include "game/party/LloydsBeaconRuntime.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SpellIds.h"
 #include "game/party/WorldSpells.h"
 #include "game/rules/SpellRules.h"
+#include "game/rules/maw/MawRules.h"
 
 #include "tests/PartySpellTestHarness.h"
 #include "tests/RegressionGameData.h"
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <filesystem>
+#include <limits>
 #include <optional>
 #include <random>
 
@@ -120,11 +124,12 @@ public:
         float partyY,
         float partyZ,
         uint32_t sourcePartyMemberIndex,
-        bool critical) override
+        bool critical,
+        bool execution = false) override
     {
         if (!PartySpellTestWorldRuntime::applyPartySpellToActor(
                 actorIndex, spellId, skillLevel, skillMastery, damage,
-                partyX, partyY, partyZ, sourcePartyMemberIndex, critical))
+                partyX, partyY, partyZ, sourcePartyMemberIndex, critical, execution))
         {
             return false;
         }
@@ -144,6 +149,106 @@ public:
         return true;
     }
 };
+}
+
+TEST_CASE("Guardian Angel replaces its ward and protects each party's carried gold once")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    Party guest = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    PartySpellCastRequest request;
+    request.spellId = spellIdValue(SpellId::GuardianAngel);
+    request.aidParties.push_back(&guest);
+    request.applyRecovery = false;
+    party.member(0)->skills["SpiritMagic"] = {"SpiritMagic", 9, SkillMastery::Expert};
+    CHECK_FALSE(PartySpellSystem::isUpkeepSpell(request.spellId));
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    CHECK(guest.goldLostOnDefeat() == 100);
+    CHECK(party.goldLostOnDefeat() == 100);
+    request.aidParties.clear();
+    party.member(0)->skills["SpiritMagic"] = {"SpiritMagic", 7, SkillMastery::Master};
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    REQUIRE(party.partyBuff(PartyBuffId::GuardianAngel) != nullptr);
+    CHECK(party.partyBuff(PartyBuffId::GuardianAngel)->remainingSeconds == 7 * 3600);
+    CHECK(party.goldLostOnDefeat() == 100);
+    CHECK(guest.goldLostOnDefeat() == 100);
+
+    Party::Snapshot read;
+    REQUIRE(SaveSections::decodeCharacters(SaveSections::encodeCharacters(party.snapshot()), read));
+    party.restoreSnapshot(read);
+    CHECK(party.goldLostOnDefeat() == 100);
+    party.addGold(-party.goldLostOnDefeat(), GoldReason::Defeat);
+    party.reviveAndRestoreAll(true);
+    CHECK(party.gold() == 100);
+    CHECK(party.goldLostOnDefeat() == 100);
+}
+
+TEST_CASE("Guardian Angel restores HP by rank and protects 90 percent of gold at Grandmaster")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    for (const SkillMastery rank : {SkillMastery::Normal, SkillMastery::Expert,
+             SkillMastery::Master, SkillMastery::Grandmaster})
+    {
+        CAPTURE(int(rank));
+        Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+        OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+        world.bindParty(&party);
+        PartySpellCastRequest request;
+        request.spellId = spellIdValue(SpellId::GuardianAngel);
+        Character &member = *party.member(0);
+        member.skills["SpiritMagic"] = {"SpiritMagic", 10, rank};
+        REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+        const bool grandmaster = rank == SkillMastery::Grandmaster;
+        REQUIRE(party.hasPartyBuff(PartyBuffId::GuardianAngel));
+        CHECK_EQ(party.partyBuff(PartyBuffId::GuardianAngel)->power, grandmaster ? 90 : 50);
+        CHECK_EQ(party.goldLostOnDefeat(), grandmaster ? 20 : 100);
+        member.health = 0;
+        party.reviveAndRestoreAll(true);
+        const int full = party.effectiveMaximumHealth(member);
+        CHECK_EQ(member.health, rank == SkillMastery::Normal ? 1 : rank == SkillMastery::Expert ? full / 2 : full);
+        CHECK_FALSE(party.hasPartyBuff(PartyBuffId::GuardianAngel));
+    }
+}
+
+TEST_CASE("A saved Grandmaster Guardian Angel uses the current gold percentage even for a large purse")
+{
+    using namespace OpenYAMM::Game;
+    Party party;
+    Party::Snapshot snapshot = party.snapshot();
+    snapshot.gold = 100000001;
+    PartyBuffState &ward = snapshot.partyBuffs[size_t(PartyBuffId::GuardianAngel)];
+    ward.remainingSeconds = 3600;
+    ward.skillMastery = SkillMastery::Grandmaster;
+    ward.power = 100;
+    party.restoreSnapshot(snapshot);
+    CHECK_EQ(party.goldLostOnDefeat(), 10000001);
+}
+
+TEST_CASE("Create Food tops up only the shortfall and charges nothing at the target")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    world.setIndoorMap(true);
+    PartySpellCastRequest request;
+    request.spellId = spellIdValue(SpellId::CreateFood);
+    Character &caster = *party.member(0);
+    caster.skills["LightMagic"] = {"LightMagic", 39, SkillMastery::Expert};
+    REQUIRE(party.food() == 7);
+    CHECK_FALSE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    CHECK(caster.spellPoints == 20);
+    CHECK(caster.recoverySecondsRemaining == 0);
+    caster.skills["LightMagic"].mastery = SkillMastery::Master;
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    CHECK(party.food() == 10);
+    CHECK(caster.spellPoints == 0);
+    CHECK_FALSE(party.rulesetState().createdFoodDay);
 }
 
 TEST_CASE("party spell backend rejects cast without spell points")
@@ -1667,14 +1772,301 @@ TEST_CASE("spell table stays within authoritative merged spell ids")
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
 
     CHECK(gameData.spellTable.findById(132) != nullptr);
-    // 133-143: the Arcane school (OpenYAMM's own, ARCANE_IMPLEMENTATION.md); nothing past it without a layer.
+    // The Arcane and restored spells are in the base. Class spells starting at 144 come from their layers.
     CHECK(gameData.spellTable.findById(143) != nullptr);
     CHECK(gameData.spellTable.findById(144) == nullptr);
     CHECK(gameData.spellTable.findByName("Cannonball") == nullptr);
     CHECK(gameData.spellTable.findByName("Mass Curse") == nullptr);
-    CHECK(gameData.spellTable.findByName("Finger of Death") == nullptr);
+    CHECK(gameData.spellTable.findByName("Finger of Death") == gameData.spellTable.findById(169));
     CHECK(OpenYAMM::Game::isKnownUnsupportedMonsterSpellName("Mass Curse"));
     CHECK(OpenYAMM::Game::isKnownUnsupportedMonsterSpellName("Finger of Death"));
+}
+
+TEST_CASE("restored spells use MM6 skill and resistance rolls for Finger of Death in Standard")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &data = requireRegressionGameData();
+    const SpellEntry *pFinger = data.spellTable.findById(spellIdValue(SpellId::FingerOfDeath));
+    const SpellEntry *pIncinerate = data.spellTable.findById(spellIdValue(SpellId::Incinerate));
+    REQUIRE(pFinger);
+    REQUIRE(pIncinerate);
+    CHECK_GT(pFinger->masterRecoveryTicks, pIncinerate->grandmasterRecoveryTicks);
+    CHECK_GT(pFinger->grandmasterRecoveryTicks, pIncinerate->grandmasterRecoveryTicks);
+
+    class FingerWorld : public OpenYAMM::Tests::PartySpellTestWorldRuntime
+    {
+    public:
+        bool blocked = false;
+        bool named = false;
+        std::optional<GameplayPartyAttackActorFacts> partyAttackActorFacts(size_t, bool) const override
+        {
+            GameplayPartyAttackActorFacts aim;
+            aim.lineOfSightToParty = !blocked;
+            aim.protectedFromExecution = named;
+            return aim;
+        }
+    } world;
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    world.bindParty(&party);
+    MonsterTable monsters;
+    const auto row = [](const std::string &id, const std::string &darkResistance)
+    {
+        std::vector<std::string> cells(39);
+        cells[0] = id;
+        cells[3] = id == "93" ? "0" : "100"; // A zero-level fixture guarantees a passed save.
+        cells[36] = darkResistance;
+        return cells;
+    };
+    REQUIRE(monsters.loadStatsFromRows({row("225", "30"), row("57", "Imm"), row("277", "0"),
+        row("235", "0"), row("291", "0"), row("388", "0"), row("622", "0"), row("93", "0")}));
+    REQUIRE(monsters.applyKindFlagsFromBolsterMonsterTable(data.mergedBolsterMonsterTable));
+    world.bindMonsterTable(&monsters);
+    const size_t index = seedDefaultSpellTarget(world);
+    GameplayRuntimeActorState &dragon = world.actor(index);
+    dragon.monsterId = 225;
+    dragon.maxHp = 1300;
+    dragon.currentHp = 400;
+    Character &caster = *party.member(0);
+    caster.skills["DarkMagic"] = {"DarkMagic", 10, SkillMastery::Grandmaster};
+    caster.level = 100;
+    caster.spellPoints = caster.maxSpellPoints = 180;
+    PartySpellCastRequest request;
+    request.targetActorIndex = index;
+    request.spellId = spellIdValue(SpellId::FingerOfDeath);
+    request.applyRecovery = false;
+    const auto aim = [&]() { return PartySpellSystem::fingerOfDeathPreview(party, 0, world, index); };
+    const auto cast = [&]() { return PartySpellSystem::castSpell(party, world, data.spellTable, request); };
+
+    // The target's level and Dark resistance count. Its HP and the caster's level do not.
+    REQUIRE(aim());
+    CHECK_FALSE(aim()->woundsOnFailure);
+    CHECK_EQ(aim()->skillChance, 0.5);
+    CHECK_EQ(aim()->passResistanceChance, doctest::Approx(30.0 / 160));
+    CHECK_EQ(aim()->fatalChance(), doctest::Approx(0.5 * 30 / 160));
+    dragon.currentHp = dragon.maxHp;
+    caster.level = 50;
+    CHECK_EQ(aim()->fatalChance(), doctest::Approx(0.5 * 30 / 160));
+    PartySpellCastRequest scroll = request;
+    scroll.fromScroll = true;
+    scroll.spendMana = false;
+    scroll.skillLevelOverride = 10;
+    const auto scrollChance = [&](SkillMastery mastery)
+    {
+        scroll.skillMasteryOverride = mastery;
+        return PartySpellSystem::fingerOfDeathPreview(party, 0, world, index, scroll).value().skillChance;
+    };
+    CHECK_EQ(scrollChance(SkillMastery::Normal), doctest::Approx(0.3));
+    CHECK_EQ(scrollChance(SkillMastery::Expert), doctest::Approx(0.4));
+    CHECK_EQ(scrollChance(SkillMastery::Master), doctest::Approx(0.5));
+    request.guestPreview = true;
+    request.spendMana = false;
+    REQUIRE(cast().succeeded());
+    CHECK(world.appliedSpellRequests().empty());
+    request.guestPreview = false;
+    request.spendMana = true;
+    dragon.shield.raised = true;
+    CHECK_EQ(aim()->fatalChance(), 0);
+    dragon.shield.raised = false;
+    dragon.rulesetFacts.bossAffix = 1;
+    CHECK_EQ(aim()->fatalChance(), 0);
+    REQUIRE(cast().succeeded());
+    CHECK(world.appliedSpellRequests().empty());
+    dragon.rulesetFacts = {};
+    world.named = true;
+    CHECK_EQ(aim()->fatalChance(), 0);
+    world.named = false;
+    for (int16_t id : {235, 291, 277, 388, 622}) // Elemental, undead, golem, MM7 droid and MM6 patrol unit.
+    {
+        dragon.monsterId = id;
+        CHECK_EQ(aim()->fatalChance(), 0);
+        CHECK_FALSE(aim()->woundsOnFailure);
+    }
+    dragon.monsterId = 57;
+    CHECK_EQ(aim()->fatalChance(), 0);
+    const PartySpellCastResult resisted = PartySpellSystem::castSpell(party, world, data.spellTable, scroll);
+    CHECK(resisted.succeeded());
+    CHECK_EQ(resisted.statusText, "Immune");
+    CHECK(world.appliedSpellRequests().empty());
+    dragon.monsterId = 225;
+    dragon.isDead = true;
+    CHECK_FALSE(cast().succeeded());
+    dragon.isDead = false;
+    world.blocked = true;
+    CHECK_FALSE(aim());
+    CHECK_FALSE(cast().succeeded());
+    world.blocked = false;
+    dragon.hostileToParty = false;
+    CHECK_FALSE(cast().succeeded());
+    CHECK_EQ(caster.spellPoints, 100);
+    dragon.hostileToParty = true;
+    caster.skills["DarkMagic"].level = 30;
+    CHECK_EQ(aim()->fatalChance(), doctest::Approx(30.0 / 160));
+    dragon.monsterId = 93;
+    CHECK_EQ(aim()->fatalChance(), 1.0);
+    REQUIRE(cast().succeeded());
+    CHECK_EQ(caster.spellPoints, 20);
+    REQUIRE_EQ(world.appliedSpellRequests().size(), 1);
+    CHECK_EQ(world.appliedSpellRequests().back().damage, dragon.maxHp);
+    CHECK_FALSE(world.appliedSpellRequests().back().critical);
+
+    MawRules maw(RulesetOptions{}, MawMapLevels{});
+    party.setRules(&maw.gameRules());
+    caster.skills["DarkMagic"].level = 11;
+    CHECK(aim()->woundsOnFailure);
+    CHECK_EQ(aim()->fatalChance(), doctest::Approx(0.275));
+    CHECK_EQ(scrollChance(SkillMastery::Master), doctest::Approx(0.2));
+    dragon.monsterId = 225;
+    CHECK_EQ(aim()->fatalChance(), doctest::Approx(0.275 / std::pow(2.0, 0.3)));
+    dragon.rulesetFacts.risen = true;
+    CHECK_EQ(aim()->fatalChance(), 0);
+    dragon.rulesetFacts.risen = false;
+    dragon.rulesetFacts.unique = true;
+    CHECK_EQ(aim()->fatalChance(), 0);
+    dragon.monsterId = 622;
+    CHECK_FALSE(aim()->woundsOnFailure);
+}
+
+TEST_CASE("restored spells use one safe ring, a Fire Blast fan and Spirit Arrow dice per skill point")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    const size_t nearIndex = seedDefaultSpellTarget(world);
+    const size_t farIndex = seedDefaultSpellTarget(world);
+    const size_t ally = seedDefaultSpellTarget(world);
+    world.actor(nearIndex).preciseX = 240;
+    world.actor(farIndex).preciseX = 500;
+    world.actor(ally).preciseX = 100;
+    world.actor(ally).hostileToParty = false;
+    PartySpellCastRequest request;
+    request.spellId = spellIdValue(SpellId::RingOfFire);
+    request.skillLevelOverride = 10;
+    request.skillMasteryOverride = SkillMastery::Expert;
+    request.applyRecovery = false;
+    request.spendMana = false;
+    const auto cast = [&]() { return PartySpellSystem::castSpell(party, world, data.spellTable, request); };
+    REQUIRE(cast().succeeded());
+    REQUIRE_EQ(world.appliedSpellRequests().size(), 1);
+    CHECK_EQ(world.appliedSpellRequests().front().actorIndex, nearIndex);
+    CHECK_EQ(world.appliedSpellRequests().front().damage, 16);
+    request.skillMasteryOverride = SkillMastery::Master;
+    REQUIRE(cast().succeeded());
+    CHECK_EQ(world.appliedSpellRequests().size(), 3);
+
+    request.spellId = spellIdValue(SpellId::FireBlast);
+    request.hasTargetPoint = true;
+    request.targetX = 2048;
+    request.targetZ = 96;
+    REQUIRE(cast().succeeded());
+    REQUIRE_EQ(world.projectileRequests().size(), 5);
+    for (const GameplayPartySpellProjectileRequest &bolt : world.projectileRequests())
+    {
+        CHECK_GE(bolt.damage, 14);
+        CHECK_LE(bolt.damage, 34);
+        CHECK_FALSE(bolt.homing);
+    }
+    const auto angle = [&](size_t index)
+    {
+        const GameplayPartySpellProjectileRequest &bolt = world.projectileRequests()[index];
+        return std::atan2(bolt.targetY - bolt.sourceY, bolt.targetX - bolt.sourceX);
+    };
+    CHECK_EQ(world.projectileRequests()[2].targetY, doctest::Approx(0.0f).epsilon(0.0001f));
+    CHECK_EQ(angle(4) - angle(0), doctest::Approx(0.62831853f));
+
+    request.spellId = spellIdValue(SpellId::SpiritArrow);
+    request.hasTargetPoint = false;
+    request.targetActorIndex = farIndex;
+    request.skillLevelOverride = 50;
+    request.spendMana = true;
+    const PartySpellCastResult arrow = cast();
+    REQUIRE(arrow.succeeded());
+    CHECK_EQ(arrow.manaCost, 0);
+    REQUIRE_EQ(world.projectileRequests().size(), 6);
+    CHECK_GE(world.projectileRequests().back().damage, 50);
+    CHECK_LE(world.projectileRequests().back().damage, 150);
+    CHECK_FALSE(world.projectileRequests().back().homing);
+
+    CharacterSpellCast shot;
+    shot.pCaster = party.member(0);
+    shot.pSpell = data.spellTable.findById(165);
+    shot.mastery = SkillMastery::Master;
+    shot.skillLevel = 50;
+    const auto preview = party.rules().combat.spellDamagePreview(shot);
+    REQUIRE(preview);
+    CHECK_EQ(preview->minimum, 50);
+    CHECK_EQ(preview->maximum, 150);
+    MawRules maw(RulesetOptions{}, MawMapLevels{});
+    REQUIRE(mawCasterSpellDice(maw, *shot.pCaster, *shot.pSpell, shot.mastery));
+    const auto high = maw.gameRules().combat.spellDamagePreview(shot);
+    shot.skillLevel = 1;
+    const auto low = maw.gameRules().combat.spellDamagePreview(shot);
+    REQUIRE(high);
+    REQUIRE(low);
+    CHECK_GT(high->average, low->average);
+}
+
+TEST_CASE("restored spells Moon Ray checks the night boundary and heals once only after HP damage")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &data = requireRegressionGameData();
+    class MoonWorld : public OpenYAMM::Tests::PartySpellTestWorldRuntime
+    {
+    public:
+        bool absorb = true;
+        bool applyPartySpellToActor(size_t index, uint32_t spellId, uint32_t rank, SkillMastery mastery,
+            int damage, float x, float y, float z, uint32_t caster, bool critical, bool execution) override
+        {
+            if (!absorb)
+            {
+                actor(index).currentHp -= damage;
+            }
+            return PartySpellTestWorldRuntime::applyPartySpellToActor(index, spellId, rank, mastery, damage,
+                x, y, z, caster, critical, execution);
+        }
+    } world;
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    world.bindParty(&party);
+    for (int i = 0; i < 6; ++i)
+    {
+        const size_t index = seedDefaultSpellTarget(world);
+        world.actor(index).currentHp = 1000;
+        world.actor(index).hostileToParty = i > 0;
+    }
+    Character &caster = *party.member(0);
+    caster.maxHealth = 200;
+    caster.health = 1;
+    Character &dead = *party.member(1);
+    dead.conditions.set(size_t(CharacterCondition::Dead));
+    dead.health = 0;
+    PartySpellCastRequest request;
+    request.spellId = spellIdValue(SpellId::MoonRay);
+    request.skillLevelOverride = 10;
+    request.skillMasteryOverride = SkillMastery::Master;
+    request.applyRecovery = false;
+    request.spendMana = false;
+    const auto allowed = [&]() { return PartySpellSystem::worldAllowsSpell(party, world, request.spellId); };
+    world.setCurrentHour(20);
+    CHECK_FALSE(allowed());
+    world.setCurrentHour(21);
+    CHECK(allowed());
+    world.setIndoorMap(true);
+    CHECK_FALSE(allowed());
+    world.setIndoorMap(false);
+    world.setCurrentHour(5);
+    CHECK_FALSE(allowed());
+    world.setCurrentHour(4);
+    REQUIRE(allowed());
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    CHECK_EQ(caster.health, 1);
+    world.absorb = false;
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    CHECK_EQ(world.appliedSpellRequests().size(), 10);
+    CHECK_EQ(world.actor(0).currentHp, 1000);
+    CHECK_GE(caster.health, 11);
+    CHECK_LE(caster.health, 41);
+    CHECK_EQ(dead.health, 0);
 }
 
 TEST_CASE("party spell backend recharge item restores wand charges")

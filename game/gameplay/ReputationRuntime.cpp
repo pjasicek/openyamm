@@ -36,16 +36,16 @@ bool professionHurtsReputation(uint32_t professionId)
     }
 }
 
-bool isMMergeGuardGroup(uint32_t actorGroup)
-{
-    return actorGroup == MMergeGuardGroup38 || actorGroup == MMergeGuardGroup55;
-}
-
 bool isCivilianAggressionActor(uint32_t actorGroup, const MonsterTable::MonsterStatsEntry *pStats)
 {
     return isMMergeGuardGroup(actorGroup)
         || (pStats != nullptr && pStats->hasKind(MonsterKind::Peasant));
 }
+}
+
+bool isMMergeGuardGroup(uint32_t actorGroup)
+{
+    return actorGroup == MMergeGuardGroup38 || actorGroup == MMergeGuardGroup55;
 }
 
 int clampReputation(int value)
@@ -147,7 +147,7 @@ MonsterKillReputationResult applyMonsterKillReputationPenalty(
         result.reputationDelta += MMergePeasantKillReputationDelta;
     }
 
-    if (actorGroup == MMergeGuardGroup38 || actorGroup == MMergeGuardGroup55)
+    if (isMMergeGuardGroup(actorGroup))
     {
         result.reputationDelta += MMergeGuardKillReputationDelta;
     }

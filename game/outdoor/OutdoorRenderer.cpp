@@ -6083,7 +6083,7 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
         ParticleRenderer::renderParticles(
             view.m_worldFxRenderResources, view.m_worldFxSystem.particles(), transparentView,
             pViewMatrix, cameraPosition, aspectRatio, view.m_viewVerticalFovDegrees,
-            view.m_worldFxSystem.glowBillboards());
+            view.m_worldFxSystem.glowBillboards(), view.m_worldFxSystem.spellGeometry());
         if (view.m_gameSettings.performanceTrace)
         {
             // Glows share particle batches; there is no separate glow submission.

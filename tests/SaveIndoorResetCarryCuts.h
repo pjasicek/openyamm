@@ -96,6 +96,62 @@ inline std::vector<size_t> offsets(const OpenYAMM::Game::GameSaveData &save)
 // kind and Greater Summoning, and every actor's Bulwark taunt.
 inline constexpr uint32_t SummoningSpellMarker = 0x5a5a5a5au;
 
+// Version 226 added the last party buff (Guardian Angel) and, for MAW, an optional Create Food day.
+// The tests start with both empty. Find the buff by its first and last fields, and the day by its presence bit.
+inline std::vector<size_t> restoredSpellOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData marked = save;
+    PartyBuffState &ward = marked.party.partyBuffs[size_t(PartyBuffId::GuardianAngel)];
+    ward.remainingSeconds = std::bit_cast<float>(SummoningSpellMarker);
+    ward.casterMemberIndex = SummoningSpellMarker;
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> withWard = serialize(marked);
+    REQUIRE_EQ(plain.size(), withWard.size());
+    const auto first = std::mismatch(plain.begin(), plain.end(), withWard.begin()).first;
+    const auto end = std::mismatch(plain.rbegin(), plain.rend(), withWard.rbegin()).first.base();
+    REQUIRE(first < end);
+    std::vector<size_t> cuts;
+
+    for (auto it = first; it != end; ++it)
+    {
+        REQUIRE_EQ(*it, 0);
+        cuts.push_back(size_t(it - plain.begin()));
+    }
+
+    if (save.mawState)
+    {
+        REQUIRE_FALSE(save.party.rulesetState.createdFoodDay);
+        marked = save;
+        marked.party.rulesetState.createdFoodDay = 1;
+        const std::vector<uint8_t> withFood = serialize(marked);
+        REQUIRE_EQ(withFood.size(), plain.size() + sizeof(int32_t));
+        const auto day = std::mismatch(plain.begin(), plain.end(), withFood.begin()).first;
+        REQUIRE(day != plain.end());
+        cuts.push_back(size_t(day - plain.begin()));
+    }
+
+    REQUIRE_FALSE(save.party.campaign.lastTemple);
+    marked = save;
+    marked.party.campaign.lastTemple.emplace();
+    const std::vector<uint8_t> withTemple = serialize(marked);
+    const auto temple = std::mismatch(plain.begin(), plain.end(), withTemple.begin()).first;
+    REQUIRE(temple != plain.end());
+    cuts.push_back(size_t(temple - plain.begin()));
+    std::sort(cuts.begin(), cuts.end());
+    return cuts;
+}
+
+inline void eraseRestoredSpells(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
+{
+    const std::vector<size_t> cuts = restoredSpellOffsets(save);
+
+    for (auto it = cuts.rbegin(); it != cuts.rend(); ++it)
+    {
+        bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
+    }
+}
+
 inline OpenYAMM::Game::GameSaveData withSummoningSpellMarkers(const OpenYAMM::Game::GameSaveData &save)
 {
     OpenYAMM::Game::GameSaveData marked = save;
@@ -326,6 +382,8 @@ inline std::vector<size_t> summonerPetOffsets(const OpenYAMM::Game::GameSaveData
     // Version 217's bytes come after: a save older than 216 lacks them too.
     const std::vector<size_t> spellCuts = summoningSpellOffsets(save);
     cuts.insert(cuts.end(), spellCuts.begin(), spellCuts.end());
+    const std::vector<size_t> restoredCuts = restoredSpellOffsets(save);
+    cuts.insert(cuts.end(), restoredCuts.begin(), restoredCuts.end());
     return cuts;
 }
 

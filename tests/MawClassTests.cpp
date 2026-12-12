@@ -819,7 +819,12 @@ TEST_CASE("MAW Elementalists learn the elements by casting them")
     CHECK_EQ(mawElementalistKnownSpells(elementalist, false), std::vector<uint32_t>{2, 15, 24, 37, 1});
     elementalist.rulesetState.elementalProgress[0] = 5000;
     // Tiers 3 to 5 come with the progress; tier 6 wants more and tier 8 a Master.
-    CHECK_EQ(mawElementalistKnownSpells(elementalist, false), std::vector<uint32_t>{2, 15, 24, 37, 1, 3, 4, 5});
+    CHECK_EQ(mawElementalistKnownSpells(elementalist, false), std::vector<uint32_t>{2, 15, 24, 37, 1, 3, 4, 5, 163});
+    elementalist.rulesetState.elementalProgress[0] = 20000;
+    CHECK_EQ(mawElementalistKnownSpells(elementalist, false),
+        std::vector<uint32_t>{2, 15, 24, 37, 1, 3, 4, 5, 6, 7, 163, 164});
+    CHECK(mawElementalistProgress(163, 25, 4, true) == doctest::Approx(std::pow(5, 1.5) * 5 / 3));
+    CHECK(mawElementalistProgress(164, 25, 4, true) == doctest::Approx(std::pow(7, 1.5) * 5));
     CHECK(mawElementalistOffensiveSpell(11));
     CHECK_FALSE(mawElementalistOffensiveSpell(5));
 }

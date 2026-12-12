@@ -11,7 +11,11 @@ namespace OpenYAMM::Game
 enum class SkillMastery;
 
 std::optional<std::string> resolveMagicSkillName(uint32_t spellId);
+// The original contiguous range is used by roster counts and starter items. The book includes later additions.
 std::optional<std::pair<uint32_t, uint32_t>> spellIdRangeForMagicSkill(const std::string &skillName);
+std::vector<uint32_t> schoolSpellIds(uint32_t first, uint32_t last);
+// Slot in the original eleven-tier school for learning, guild quality and MAW progression.
+uint32_t spellTierSlot(uint32_t spellId);
 
 // The Summoning school (144-154): no books; a Summoner knows a spell once its mastery reaches the spell's level band
 // (Novice 1-3, Expert 4-6, Master 7-10, Grandmaster 11).

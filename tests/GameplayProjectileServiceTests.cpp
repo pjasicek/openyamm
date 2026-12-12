@@ -8,6 +8,8 @@
 #include "game/fx/FxSharedTypes.h"
 #include "game/fx/ParticleRecipes.h"
 #include "game/fx/ParticleSystem.h"
+#include "game/fx/SpellGeometry.h"
+#include "game/fx/WorldFxRenderResources.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
@@ -60,6 +62,115 @@ float storedReferenceRoundParticleSize(float particleSize = 1.0f)
 {
     return particleSize * 24.0f / 5.04f;
 }
+}
+
+TEST_CASE("restored spell geometry clips the fire rim to walls and follows the floor without resampling")
+{
+    using namespace OpenYAMM::Game;
+    SpellGeometry spells;
+    int samples = 0;
+    spells.ringOfFire({0, 0, 0}, 180.0f, [&](float x, float y) -> std::optional<float>
+    {
+        ++samples;
+        if (x > 64.0f)
+        {
+            return std::nullopt;
+        }
+        return y * 0.1f;
+    });
+    const int sampled = samples;
+    REQUIRE(sampled > 0);
+    std::vector<WorldFxParticleVertex> alpha;
+    std::vector<WorldFxParticleVertex> light;
+    spells.advance(0.22f);
+    spells.append(alpha, light, {0, 0, 140});
+    CHECK(alpha.empty());
+    REQUIRE_FALSE(light.empty());
+    CHECK(light.size() % 3 == 0);
+    CHECK(std::ranges::all_of(light, [](const WorldFxParticleVertex &v) { return v.x <= 64.0f; }));
+    CHECK(std::ranges::any_of(light, [](const WorldFxParticleVertex &v) { return v.x <= -179.9f; }));
+    CHECK(std::ranges::any_of(light, [](const WorldFxParticleVertex &v) { return v.z < -13.9f; }));
+    CHECK(samples == sampled);
+    spells.advance(0.54f);
+    CHECK(spells.empty());
+
+    // The full Master radius has wider chords even on level ground.
+    spells.ringOfFire({0, 0, 0}, 610.8f, [](float, float) { return 0.0f; });
+    spells.advance(0.22f);
+    light.clear();
+    spells.append(alpha, light, {0, 0, 140});
+    CHECK(std::ranges::any_of(light, [](const WorldFxParticleVertex &v) { return v.x > 610.0f; }));
+}
+
+TEST_CASE("restored spell geometry replaces both missile sprites even for borrowed object names")
+{
+    using namespace OpenYAMM::Game;
+    for (const SpellId id : {SpellId::FireBlast, SpellId::SpiritArrow})
+    {
+        const ProjectileRecipe recipe = FxRecipes::classifyProjectileRecipe(int(id), "Fire Bolt", "spell102", 0);
+        const bool fire = id == SpellId::FireBlast;
+        CHECK(recipe == (fire ? ProjectileRecipe::FireBlast : ProjectileRecipe::SpiritArrow));
+        CHECK_FALSE(FxRecipes::projectileFxRecipe(recipe).renderProjectileBillboard);
+        CHECK(FxRecipes::projectileRecipeUsesDedicatedImpactFx(recipe));
+        CHECK_FALSE(FxRecipes::projectileRecipeShowsImpactBillboard(recipe));
+        SpellGeometry spells;
+        GameplayProjectilePresentationState shot;
+        shot.velocityX = 1600;
+        shot.x = 800;
+        shot.timeSinceCreatedTicks = 64;
+        spells.flight(shot, recipe, 144);
+        std::vector<WorldFxParticleVertex> alpha;
+        std::vector<WorldFxParticleVertex> light;
+        spells.append(alpha, light, {0, 0, 144});
+        REQUIRE_FALSE(light.empty());
+        CHECK(std::ranges::all_of(light, [](const WorldFxParticleVertex &v)
+        {
+            return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z);
+        }));
+        spells.advance(0.01f);
+        CHECK(spells.empty());
+        GameplayProjectileImpactPresentationState impact;
+        impact.flightDirectionX = 1.0f;
+        spells.impact(impact, recipe);
+        CHECK(spells.empty() == !fire);
+        impact.targetActorIndex = 0;
+        spells.impact(impact, recipe);
+        CHECK_FALSE(spells.empty());
+        spells.advance(0.36f);
+        CHECK(spells.empty());
+    }
+}
+
+TEST_CASE("restored spell geometry snapshots moon shafts and reserves soul extraction for a fatal result")
+{
+    using namespace OpenYAMM::Game;
+    SpellGeometry spells;
+    std::vector<WorldFxParticleVertex> alpha;
+    std::vector<WorldFxParticleVertex> light;
+    const bx::Vec3 eye = {0, 0, 120};
+    const bx::Vec3 chest = {350, 0, 120};
+    spells.fingerOfDeath(eye, chest, FingerOfDeathOutcome::Invalid);
+    CHECK(spells.empty());
+    for (const FingerOfDeathOutcome outcome :
+        {FingerOfDeathOutcome::Immune, FingerOfDeathOutcome::Wounds, FingerOfDeathOutcome::Fatal})
+    {
+        spells.fingerOfDeath(eye, chest, outcome);
+        spells.advance(0.48f);
+        light.clear();
+        spells.append(alpha, light, eye);
+        CHECK(light.empty() == (outcome != FingerOfDeathOutcome::Fatal));
+        spells.advance(0.31f);
+        CHECK(spells.empty());
+    }
+    light.clear();
+    spells.moonRay({350, 0, 0}, 100.0f);
+    spells.moonRay({500, 60, 10}, 130.0f);
+    spells.advance(0.14f);
+    spells.append(alpha, light, eye);
+    CHECK(std::ranges::any_of(light, [](const WorldFxParticleVertex &v) { return v.z > 800; }));
+    CHECK(std::ranges::any_of(light, [](const WorldFxParticleVertex &v) { return v.x > 500; }));
+    spells.advance(0.7f);
+    CHECK(spells.empty());
 }
 
 TEST_CASE("actor disintegration particles are bounded, expire and resume at the death clock")
@@ -1208,6 +1319,25 @@ TEST_CASE("projectile lifetime advances at 128hz instead of render-frame rate")
     }
 
     CHECK(expired);
+}
+
+TEST_CASE("Fire Blast merges a fan's launch and nearby impacts while preserving separate impacts")
+{
+    GameplayProjectileService service;
+    GameplayProjectileService::ProjectileState projectile = makePartyProjectile();
+    projectile.spellId = int(SpellId::FireBlast);
+    projectile.effectSoundId = 42734;
+    const auto release = service.buildProjectileReleaseAudioRequest(projectile, 0, 0, 0);
+    const auto impact = service.buildProjectileImpactAudioRequest(projectile, 80, 0, 0);
+    REQUIRE(release);
+    REQUIRE(impact);
+    CHECK_EQ(impact->soundId, 42735u);
+    std::vector<GameplayProjectileService::ProjectileAudioRequest> queue{*release};
+    CHECK(release->alreadyQueued(queue));
+    CHECK_FALSE(impact->alreadyQueued(queue));
+    queue.push_back(*impact);
+    CHECK(service.buildProjectileImpactAudioRequest(projectile, 84, 5, 0)->alreadyQueued(queue));
+    CHECK_FALSE(service.buildProjectileImpactAudioRequest(projectile, 350, 5, 0)->alreadyQueued(queue));
 }
 
 TEST_CASE("dragon breath projectile sound pair uses dragon release and impact ids")

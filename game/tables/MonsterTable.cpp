@@ -190,6 +190,11 @@ std::optional<MonsterKind> parseMonsterKindToken(const std::string &value)
         return MonsterKind::Elf;
     }
 
+    if (token == "construct")
+    {
+        return MonsterKind::Construct;
+    }
+
     return std::nullopt;
 }
 

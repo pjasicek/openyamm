@@ -30,6 +30,7 @@ constexpr int MinReputation = -10000;
 constexpr int MaxReputation = 10000;
 
 int clampReputation(int value);
+bool isMMergeGuardGroup(uint32_t actorGroup);
 bool continentUsesMergedReputation(const MergedContinentSettingEntry *pContinentSetting);
 int hiredNpcReputationPenalty(const EventRuntimeState &runtimeState);
 // The reputation that counts: the stored one with the hired followers' share; 0 under rules where reputation counts

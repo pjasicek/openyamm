@@ -792,6 +792,13 @@ std::string applyDeckOfFateReward(Character &member, float gameMinutes)
 
 SkillMastery requiredMasteryForSpell(uint32_t spellId)
 {
+    // Standard lets novices learn Finger of Death. MAW keeps the Master requirement of its Dark Grasp slot.
+    if (isSpellId(spellId, SpellId::FingerOfDeath) && &boundGameRules() == &standardGameRules())
+    {
+        return SkillMastery::Normal;
+    }
+
+    spellId = spellTierSlot(spellId);
     const std::optional<std::string> skillName = resolveMagicSkillName(spellId);
 
     if (!skillName)

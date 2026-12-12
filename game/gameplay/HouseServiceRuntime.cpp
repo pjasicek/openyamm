@@ -973,13 +973,19 @@ std::vector<InventoryItem> generateGuildSpellbookStock(
         const std::optional<std::pair<uint32_t, uint32_t>> spellRange =
             spellIdRangeForMagicSkill(GuildSchoolSkillNames[schools[shelf]]);
 
-        for (uint32_t spellInSchool = 0; spellRange && spellInSchool < maxSpellInSchool
-             && spellRange->first + spellInSchool <= spellRange->second;
-             ++spellInSchool)
+        if (!spellRange)
         {
-            const std::optional<uint32_t> itemId = itemTable.spellbookItemIdForSpell(
-                spellRange->first + spellInSchool,
-                houseEntry.worldId);
+            continue;
+        }
+
+        for (const uint32_t spellId : schoolSpellIds(spellRange->first, spellRange->second))
+        {
+            if (spellTierSlot(spellId) - spellRange->first >= maxSpellInSchool)
+            {
+                continue;
+            }
+
+            const std::optional<uint32_t> itemId = itemTable.spellbookItemIdForSpell(spellId, houseEntry.worldId);
 
             if (itemId && *itemId == Mm7DivineInterventionBookItemId && !mm7DivineInterventionSold)
             {
@@ -1011,8 +1017,10 @@ std::vector<InventoryItem> generateGuildSpellbookStock(
         }
         else
         {
-            std::shuffle(candidates.begin(), candidates.end(), rng);
-            selected.assign(candidates.begin(), candidates.begin() + shelfSize);
+            // Thirteen books fit a twelve-slot guild by rotating one of the first four Novice books.
+            // Keep the high-tier books, including Divine Intervention once unlocked, available every refill.
+            std::shuffle(candidates.begin(), candidates.begin() + 4, rng);
+            selected.assign(candidates.end() - shelfSize, candidates.end());
         }
 
         std::sort(selected.begin(), selected.end());

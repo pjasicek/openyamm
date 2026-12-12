@@ -990,7 +990,8 @@ public:
         float partyY,
         float partyZ,
         uint32_t sourcePartyMemberIndex = 0,
-        bool critical = false) override;
+        bool critical = false,
+        bool execution = false) override;
     bool applyPartySpellToMapActor(
         size_t actorIndex,
         uint32_t spellId,
@@ -1001,7 +1002,8 @@ public:
         float partyY,
         float partyZ,
         uint32_t sourcePartyMemberIndex = 0,
-        bool critical = false);
+        bool critical = false,
+        bool execution = false);
     bool applyDirectSpellImpactToMapActor(
         size_t actorIndex,
         uint32_t spellId,
@@ -1010,7 +1012,8 @@ public:
         float partyZ,
         uint32_t sourcePartyMemberIndex,
         const GameplayActorService::DirectSpellImpactResult &impact,
-        bool critical = false);
+        bool critical = false,
+        bool execution = false);
     bool healMapActor(size_t actorIndex, int amount) override;
     bool killMapActor(size_t actorIndex) override;
     bool setMapActorHp(size_t actorIndex, int hp) override;
@@ -1141,6 +1144,8 @@ public:
         std::string &failureText) override;
     bool tryStartTimeStop(size_t casterMemberIndex, uint32_t skillLevel, std::string &failureText) override;
     std::pair<float, float> timeStopSeconds() const override;
+    void spawnFingerOfDeathVisual(
+        std::array<float, 3> origin, std::array<float, 3> chest, FingerOfDeathOutcome outcome) override;
     void spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians, float scale = 1.0f,
         float soundSeconds = 0.0f) override;
     bool canActivateWorldHit(

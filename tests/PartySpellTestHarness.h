@@ -806,7 +806,8 @@ public:
         float partyY,
         float partyZ,
         uint32_t sourcePartyMemberIndex,
-        bool critical) override
+        bool critical,
+        bool = false) override
     {
         if (actorIndex >= m_actors.size() || m_actors[actorIndex].isDead || m_actors[actorIndex].isInvisible)
         {

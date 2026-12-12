@@ -10247,6 +10247,7 @@ std::optional<PartyBuffId> partyBuffByName(const std::string &name)
         {"Immolation", PartyBuffId::Immolation}, {"Glamour", PartyBuffId::Glamour},
         {"Levitate", PartyBuffId::Levitate}, {"FleetFoot", PartyBuffId::FleetFoot},
         {"LavaWalk", PartyBuffId::LavaWalk},
+        {"GuardianAngel", PartyBuffId::GuardianAngel},
     }};
     const auto found = std::find_if(Names.begin(), Names.end(),
         [&name](const std::pair<const char *, PartyBuffId> &entry) { return name == entry.first; });

@@ -59,7 +59,7 @@ TEST_CASE("spellbook ui layout uses canonical school slot mapping")
 
     REQUIRE(pHourOfPowerDefinition != nullptr);
     CHECK(pHourOfPowerDefinition->school == GameplayUiController::SpellbookSchool::Light);
-    CHECK(spellbookSpellLayoutId(GameplayUiController::SpellbookSchool::Light, 12).empty());
+    CHECK(spellbookSpellLayoutId(GameplayUiController::SpellbookSchool::Light, 13).empty());
 }
 
 TEST_CASE("spellbook keeps its school and drops the selected spell when closed")

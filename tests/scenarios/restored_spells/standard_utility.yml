@@ -1,0 +1,46 @@
+id: restored_spells.standard_utility
+title: "Learn the restored Spirit and Light spells and replenish food"
+world: mm8
+mode: faithful
+tags: [restored_spells, spells, audio]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 101
+        food: 1
+        members:
+          - name: Hild
+            class: PriestLight
+            level: 50
+            skills:
+              - {name: SpiritMagic, level: 10, mastery: 2}
+              - {name: LightMagic, level: 10, mastery: 1}
+            spells: []
+            equipment: {}
+  - grant_item: {item_id: 2249, member_index: 0}
+  - use_item: {item_id: 2249, member_index: 0}
+  - grant_item: {item_id: 2250, member_index: 0}
+  - use_item: {item_id: 2250, member_index: 0}
+  - console: {line: "config set unlimited_mana false"}
+  - cast_spell: {member_index: 0, spell_id: 166, skill: 10, mastery: 2, ui: true, quick_cast: true}
+  - assert: {member_points: {member_index: 0, spell_points_min: 262, spell_points_max: 262}}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {sound_played: {sound_id: 42797, max: 1}}
+  - cast_spell: {member_index: 0, spell_id: 167, skill: 10, mastery: 1, ui: true}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {food: 2}
+  - cast_spell: {member_index: 0, spell_id: 167, skill: 10, mastery: 1, expect: refused,
+                 expect_status_text: "You already have enough food."}
+  - assert: {sound_played: {sound_id: 42831, max: 1}}
+  - save_game: {name: restored_utility}
+  - load_game: {name: restored_utility}
+  - assert: {buff: {spell_id: 166, present: true}}
+  - grant_item: {item_id: 2249, member_index: 0}
+  - use_item: {item_id: 2249, member_index: 0, expect: refused}
+  # A saved Expert ward protects half the purse once, rounding down.
+  - party_defeat: {knock_out: true, wait_seconds: 5}
+  - assert: {gold: 50}
+  - assert: {buff: {spell_id: 166, present: false}}
+  - party_defeat: {knock_out: true, wait_seconds: 5}
+  - assert: {gold: 0}

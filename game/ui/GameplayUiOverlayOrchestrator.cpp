@@ -248,6 +248,7 @@ void GameplayUiOverlayOrchestrator::renderStandardOverlays(
         GameplayPartyOverlayRenderer::renderQuickReferenceOverlay(overlayContext, width, height);
         recordStage(&GameplayUiOverlayFramePerformanceDiagnostics::quickReferenceNanoseconds);
         GameplayPartyOverlayRenderer::renderSpellbookOverlay(overlayContext, width, height);
+        overlayContext.fxService().renderSpellHud(overlayContext, width, height);
         recordStage(&GameplayUiOverlayFramePerformanceDiagnostics::spellbookNanoseconds);
         // Under the held item and the item popup, so its items can be inspected.
         GameplayLootSummaryRenderer::render(overlayContext, width, height);

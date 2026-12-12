@@ -1,0 +1,35 @@
+id: restored_spells.guardian_angel
+title: "Grandmaster Guardian Angel remembers the last temple across travel and save/load"
+world: mm8
+mode: faithful
+tags: [restored_spells, spells, houses, defeat]
+steps:
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 101
+        members:
+          - name: Hild
+            class: PriestLight
+            level: 50
+            skills: [{name: SpiritMagic, level: 10, mastery: 4}]
+            spells: [166]
+            equipment: {}
+  - advance_runtime: {seconds: 0.5}
+  - execute_event: {id: 185}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - press_action: {action: cancel_dialog}
+  - load_map: {map: out02.odm}
+  - set_pose: {map: out02.odm, x: 0, y: -4800, z: 81, yaw_degrees: -90, pitch: 0}
+  - lua_event: {source: "evt.EnterHouse(304)"}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - press_action: {action: cancel_dialog}
+  - load_map: {map: out01.odm}
+  - cast_spell: {member_index: 0, spell_id: 166, skill: 10, mastery: 4}
+  - save_game: {name: ward_temple}
+  - load_game: {name: ward_temple}
+  - party_defeat: {knock_out: true, wait_seconds: 5}
+  - assert: {map_loaded: out02.odm}
+  - assert: {party_position: {x: 0, y: -4800, radius: 8}}
+  - assert: {gold: 90}
+  - assert: {buff: {spell_id: 166, present: false}}

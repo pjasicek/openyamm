@@ -674,7 +674,7 @@ void moveSummaryPlaythroughToLegacyPlace(std::vector<uint8_t> &bytes)
 
 void eraseEmptyCounts(std::vector<uint8_t> &bytes, size_t offset, size_t count);
 
-// Where the party's pouches start in the save as written: after the party's last outdoor map (empty in these saves).
+// Where the party's pouches start after the initial cuts: after its last outdoor map (empty in these saves).
 // Found by writing the save again with that map named.
 size_t partyPouchesOffset(const OpenYAMM::Game::GameSaveData &save)
 {
@@ -685,8 +685,9 @@ size_t partyPouchesOffset(const OpenYAMM::Game::GameSaveData &save)
     const std::filesystem::path path = makeTemporaryRoot("pouch_probe").replace_extension(".oysav");
     std::string error;
     REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, probe, error), error);
-    const std::vector<uint8_t> probeBytes = readBytes(path);
+    std::vector<uint8_t> probeBytes = readBytes(path);
     std::filesystem::remove(path);
+    SaveIndoorResetCarryCuts::erase(probe, probeBytes);
     const auto markerIt = std::search(probeBytes.begin(), probeBytes.end(), marker.begin(), marker.end());
     REQUIRE(markerIt != probeBytes.end());
     // The map's name starts where, with no name, the pouches' counts do.
@@ -1725,6 +1726,30 @@ TEST_CASE("saves keep the MAW level banks, loot counters and each actor's rulese
     CHECK_FALSE(roundTrip(minimalSave(), error)->mawState.has_value());
 }
 
+TEST_CASE("version 225 saves start without Guardian Angel or a Create Food limit")
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData save = minimalSave();
+    save.mawState.emplace();
+    save.mawState->highestDimensionLevel = 77;
+    save.party.food = 13;
+    save.party.partyBuffs[size_t(PartyBuffId::LavaWalk)].remainingSeconds = 120.0f;
+    std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
+    SaveIndoorResetCarryCuts::eraseRestoredSpells(save, bytes);
+    const uint32_t version = 225;
+    std::memcpy(bytes.data() + 8, &version, sizeof(version));
+    std::string error;
+    const auto restored = SaveSections::decodeGame(bytes, error);
+    REQUIRE_MESSAGE(restored.has_value(), error);
+    REQUIRE(restored->mawState.has_value());
+    CHECK(restored->mawState->highestDimensionLevel == 77);
+    CHECK(restored->party.food == 13);
+    CHECK_FALSE(restored->party.rulesetState.createdFoodDay);
+    CHECK_FALSE(restored->party.partyBuffs[size_t(PartyBuffId::GuardianAngel)].active());
+    CHECK_FALSE(restored->party.campaign.lastTemple);
+    CHECK(restored->party.partyBuffs[size_t(PartyBuffId::LavaWalk)].remainingSeconds == 120.0f);
+}
+
 TEST_CASE("MAW saves before version 224 keep recruiting and start without a rift record")
 {
     OpenYAMM::Game::GameSaveData save = minimalSave();
@@ -1738,6 +1763,7 @@ TEST_CASE("MAW saves before version 224 keep recruiting and start without a rift
     std::string error;
     REQUIRE_MESSAGE(OpenYAMM::Game::saveGameDataToPath(path, save, error), error);
     std::vector<uint8_t> bytes = readBytes(path);
+    SaveIndoorResetCarryCuts::eraseRestoredSpells(save, bytes);
     eraseBytes(bytes, findValue(bytes, save.mawState->highestDimensionLevel), sizeof(int32_t));
     eraseBytes(bytes, findValue(bytes, Ready) + sizeof(float) + sizeof(bool), sizeof(bool));
     SaveIndoorResetCarryCuts::eraseDoomfall(save, bytes);

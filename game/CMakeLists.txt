@@ -67,6 +67,7 @@ add_library(openyamm_game STATIC
     events/ScriptedEventTimer.cpp
     tables/FaceAnimationTable.cpp
     fx/ParticleRecipes.cpp
+    fx/SpellGeometry.cpp
     fx/TimeStopScreenEffect.cpp
     fx/ProjectileEffectBindings.cpp
     fx/ProjectileModelBindings.cpp

@@ -22,6 +22,15 @@ class SpecialItemEnchantTable;
 struct SpellEntry;
 struct ItemDefinition;
 
+struct FingerOfDeathOdds
+{
+    double skillChance = 0;
+    double passResistanceChance = 0;
+    bool woundsOnFailure = false;
+
+    double fatalChance() const { return skillChance * passResistanceChance; }
+};
+
 // A hit on a monster, before its resistances.
 struct MonsterDamageHit
 {
@@ -425,6 +434,8 @@ public:
     // A spell whose damage is a share of its target's hit points (Mass Distortion): the damage on this target, or
     // nothing for the roll above. Standard: 25 % of the target's current hit points plus 2 % per skill point.
     virtual std::optional<int> spellDamageOnTarget(const CharacterSpellCast &cast, const SpellTargetState &target) const;
+    virtual FingerOfDeathOdds fingerOfDeathOdds(uint32_t rank, SkillMastery mastery, int level,
+        int darkResistance, const ActorRulesetFacts &target) const;
     // The mastery a party spell projectile carries on to the next monster after a hit (MAW's Chain Lightning), or
     // nothing when it stops there. Standard: nothing.
     virtual std::optional<SkillMastery> spellChainMastery(int spellId, SkillMastery mastery) const;

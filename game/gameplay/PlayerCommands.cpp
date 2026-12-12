@@ -311,6 +311,7 @@ PartySpellCastResult PlayerCommands::castSpellAsGuest(
     trial.setMirror(false);
     Party otherPlayerStandIn = trial;
     PartySpellCastRequest tried = request;
+    tried.guestPreview = true;
     const bool onAnotherPlayer = targetPlayer && *targetPlayer != m_pRemote->ownPlayer();
     tried.pTargetParty = onAnotherPlayer ? &otherPlayerStandIn : nullptr;
 

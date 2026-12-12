@@ -574,6 +574,27 @@ spells:
     master: "Deals 85 % of breath damage"
     grandmaster: "Deals the full breath damage"
 
+  163:
+    description: >-
+      A ring of flame strikes nearby enemies once. Walls stop the flames. Friends are safe.
+      Fire Magic and Ascension increase the damage.
+  164:
+    description: >-
+      Fire a fan of bolts straight ahead. Each deals {add} damage plus 1–{dice} per point of Fire Magic.
+      Several bolts can strike one enemy at close range.
+  165:
+    description: >-
+      Shoot a dart of ectoplasm at a single enemy. Spirit Magic and Ascension increase its damage.
+      A moving target can dodge it.
+  169:
+    description: >-
+      Try to slay a living enemy outright. Dark resistance lowers the chance. Constructs are immune.
+      A failed attempt or a hit on a boss deals {add} damage plus 1–{dice} per point of Dark Magic.
+  170:
+    description: >-
+      Outdoors between 9 PM and 5 AM, strike all visible enemies. If any take damage, each living party member
+      heals once for 1–4 per point of Dark Magic. Ascension increases damage only.
+
 classes:
   # Death Knights know their spells by school mastery (Frost, Blood and Unholy) and pay fixed costs.
   death_knight:

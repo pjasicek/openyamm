@@ -1339,6 +1339,19 @@ elements:
   asset:
     default: lavawalk01
   notes: Hesper's Lava Walk indicator (Ember Skin; engine/icons_x2 lavawalk01-08), animated while the buff lasts.
+- id: OutdoorGuardianAngelBuffIcon
+  scale_group: top_bar
+  anchor_space: screen
+  anchor: top_left
+  width: 48
+  height: 48
+  scale:
+    min: 0.6
+    max: 8
+    reference_width: 965
+  z_index: 200
+  asset:
+    default: obsidian_buff_guardian_angel
 - id: ObsidianPartyBuffStrip
   scale_group: top_bar
   anchor: top_left

@@ -24,11 +24,13 @@ enum class SpellbookTabColumn
 
 struct SpellbookSchoolUiDefinition
 {
+    SpellbookSchoolUiDefinition(SpellbookSchool school, const char *page, const char *button, uint32_t first,
+        uint32_t count, SpellbookTabColumn column = SpellbookTabColumn::Right);
     SpellbookSchool school = SpellbookSchool::Fire;
     const char *pPageLayoutId = "";
     const char *pButtonLayoutId = "";
     uint32_t firstSpellId = 0;
-    uint32_t spellCount = 0;
+    std::vector<uint32_t> spellIds;
     SpellbookTabColumn column = SpellbookTabColumn::Right;
 };
 

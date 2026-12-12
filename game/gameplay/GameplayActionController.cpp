@@ -1251,7 +1251,8 @@ bool castableOrderSpell(
     size_t memberIndex,
     const Character &member,
     const BattleOrder &order,
-    const BattleOrderSituation &situation)
+    const BattleOrderSituation &situation,
+    const std::optional<GameplayActionController::PartyAttackActorFacts> &target)
 {
     if (config.pParty == nullptr || config.pSpellTable == nullptr || config.pRuntime == nullptr
         || config.pSpellService == nullptr)
@@ -1275,6 +1276,33 @@ bool castableOrderSpell(
     if ((manaCost && !party.canSpendSpellPoints(memberIndex, int(*manaCost)))
         || PartySpellSystem::readinessRefusal(party, memberIndex, *pSpellEntry).has_value()
         || !battleOrderConditionsHold(order, situation, manaCost.value_or(0)))
+    {
+        return false;
+    }
+
+    if (spellId == spellIdValue(SpellId::FingerOfDeath))
+    {
+        const std::optional<size_t> locked = config.pRuntime->viewModelLink().fingerTarget;
+        if (!target || (locked && *locked != target->actorIndex) || !config.pWorldRuntime)
+        {
+            return false;
+        }
+        const auto odds = PartySpellSystem::fingerOfDeathPreview(
+            party, memberIndex, *config.pWorldRuntime, target->actorIndex);
+        return odds && odds->fatalChance() > 0;
+    }
+
+    if (spellId == spellIdValue(SpellId::RingOfFire))
+    {
+        const CharacterSkill *pFire = member.findSkill("FireMagic");
+        if (!pFire || !situation.targetDistance
+            || *situation.targetDistance > PartySpellSystem::ringOfFireRadius(pFire->mastery))
+        {
+            return false;
+        }
+    }
+
+    if (spellId == spellIdValue(SpellId::MoonRay) && !target)
     {
         return false;
     }
@@ -1637,7 +1665,7 @@ std::optional<size_t> nextBattleOrder(
             applies = config.useTalentOrder && battleOrderConditionsHold(order, facts.situation);
             break;
         case BattleOrderKind::Spell:
-            applies = castableOrderSpell(config, memberIndex, member, order, facts.situation);
+            applies = castableOrderSpell(config, memberIndex, member, order, facts.situation, facts.target);
             break;
         case BattleOrderKind::Potion:
             break;
@@ -1653,7 +1681,8 @@ std::optional<size_t> nextBattleOrder(
 }
 } // namespace
 
-std::optional<std::string> GameplayActionController::attackOrderSpell(const PartyAttackConfig &config)
+std::optional<std::string> GameplayActionController::attackOrderSpell(
+    const PartyAttackConfig &config, std::optional<size_t> &targetActorIndex)
 {
     const Party *pParty = config.pParty;
     const Character *pMember = pParty != nullptr && pParty->activeHireling() == nullptr ? pParty->activeMember()
@@ -1666,6 +1695,7 @@ std::optional<std::string> GameplayActionController::attackOrderSpell(const Part
 
     const size_t memberIndex = pParty->activeMemberIndex();
     const AttackOrderFacts facts = attackOrderFacts(config, *pParty, memberIndex, *pMember);
+    targetActorIndex = facts.target ? std::optional<size_t>(facts.target->actorIndex) : std::nullopt;
 
     for (std::optional<size_t> index = nextBattleOrder(config, memberIndex, *pMember, facts, 0); index;
          index = nextBattleOrder(config, memberIndex, *pMember, facts, *index + 1))

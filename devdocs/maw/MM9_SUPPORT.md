@@ -53,7 +53,8 @@ items, hirelings) is in [MM9_BALANCE_DESIGN.md](MM9_BALANCE_DESIGN.md).
 - **Spellbooks**: a world's books (item ids from 10000, `mod1` S<spell>) are sealed when found and cost what MAW asks
   for its own (MM8) book of the same spell (`pricedBook`: MAW's repriced values in `content/items_patch.txt`, so
   Chedian's Meteor Shower costs 40000, not MM9's 2000), with Road to Insanity's multiplier by the spell's school and
-  place on top. MM9's other items already follow MAW's prices: ordinary weapons and armour through `item_bases.yml`,
+  place on top. This includes the restored MM6 books (10881–10888), which use MM8 prices (2246–2253) and their
+  original school tier from `spellTierSlot`. MM9's other items follow MAW's prices through `item_bases.yml` for gear,
   scrolls at the MM6-MM8 scrolls' values, artifacts at their table values as MAW's own are (checked 2026-11-11).
 - **No flying in Chedian** (the user, 2026-11-09): the Dragon's Flight casts MM9's Fleet Foot as Air Magic's Fly does
   (`castsFleetFoot`), and any other Fly there (a scroll, a potion, an event's buff) becomes Fleet Foot in

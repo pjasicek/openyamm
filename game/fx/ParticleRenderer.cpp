@@ -366,7 +366,8 @@ void ParticleRenderer::renderParticles(
     const bx::Vec3 &cameraPosition,
     float aspectRatio,
     float verticalFovDegrees,
-    std::span<const WorldFxGlowBillboard> glows)
+    std::span<const WorldFxGlowBillboard> glows,
+    const SpellGeometry &spells)
 {
     if (!resources.isReady())
     {
@@ -375,7 +376,7 @@ void ParticleRenderer::renderParticles(
 
     const std::vector<FxParticleState> &particles = particleSystem.particles();
 
-    if (particles.empty() && glows.empty())
+    if (particles.empty() && glows.empty() && spells.empty())
     {
         return;
     }
@@ -490,7 +491,7 @@ void ParticleRenderer::renderParticles(
         hasVisibleParticles = hasVisibleParticles || batchVertexCount > 0;
     }
 
-    if (!hasVisibleParticles)
+    if (!hasVisibleParticles && spells.empty())
     {
         return;
     }
@@ -608,6 +609,13 @@ void ParticleRenderer::renderParticles(
     for (size_t batchIndexValue = 0; batchIndexValue < batches.size(); ++batchIndexValue)
     {
         batches[batchIndexValue].resize(batchWriteOffsets[batchIndexValue]);
+    }
+
+    // The missiles and area spells add triangles after the particle batches have been trimmed to live quads.
+    if (!spells.empty())
+    {
+        spells.append(batches[batchIndex(FxParticleMaterial::HardBlob, FxParticleBlendMode::Alpha)],
+            batches[batchIndex(FxParticleMaterial::HardBlob, FxParticleBlendMode::Additive)], cameraPosition);
     }
 
     auto submitParticleBatch =

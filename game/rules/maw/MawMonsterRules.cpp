@@ -2101,6 +2101,11 @@ std::string MawMonsterRules::teleportBlockedText(bool townPortal) const
         : MonsterRules::teleportBlockedText(townPortal);
 }
 
+bool MawMonsterRules::savesCanCostFood() const
+{
+    return nightmareRules(m_rules.options());
+}
+
 int MawMonsterRules::saveFoodCost(
     const std::string &mapFileName, bool indoor, bool enemiesNear, bool nothingToClear) const
 {
@@ -2108,7 +2113,7 @@ int MawMonsterRules::saveFoodCost(
     std::transform(lowercaseMap.begin(), lowercaseMap.end(), lowercaseMap.begin(),
                    [](unsigned char character) { return char(std::tolower(character)); });
 
-    if (!nightmareRules(m_rules.options()) || nothingToClear || m_rules.clearedSinceRefill(lowercaseMap))
+    if (!savesCanCostFood() || nothingToClear || m_rules.clearedSinceRefill(lowercaseMap))
     {
         return 0;
     }

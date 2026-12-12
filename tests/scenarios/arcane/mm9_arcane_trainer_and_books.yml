@@ -1,7 +1,7 @@
 # Arcane phase 5 (devdocs/plans/ARCANE_IMPLEMENTATION.md): MM9's Elemental school takes the Arcane school. Peterk Olin,
 # Guberland's Elemental trainer (RUDE 170), teaches Expert Arcane Magic beside Fire, Air, Water and Earth
 # (generate_mm9_skill_trainers.py), and Hallvard's Tomes in Yorwick (RUDE 500) stocks the Master and Grandmaster Arcane
-# books with every other school's (generate_mm9_vendors.py, mm9_spellbooks.py: 10896-10899 beside 36 others).
+# books with every other school's (generate_mm9_vendors.py, mm9_spellbooks.py: 10896-10899 beside 37 others).
 #   build/game/openyamm --headless-run-scenario tests/scenarios/arcane/mm9_arcane_trainer_and_books.yml \
 #       --scenario-no-color
 id: arcane.mm9_arcane_trainer_and_books
@@ -47,7 +47,7 @@ steps:
   - advance_runtime: {seconds: 0.5}
   - select_topic: {match_label: "Buy"}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: "coop shop", expect_contains: "stock of Hallvard's Tomes: 40 things"}
+  - console: {line: "coop shop", expect_contains: "stock of Hallvard's Tomes: 41 things"}
   - press_action: {action: cancel_dialog}
   - advance_runtime: {seconds: 0.3}
   # Its Learn Skills, as every Elemental and every-school spellbook shop's, has Arcane Magic for a member without it.

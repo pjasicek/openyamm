@@ -384,6 +384,12 @@ std::optional<std::string> spellWorldAvailabilityFailure(
     const IGameplayWorldRuntime &worldRuntime)
 {
     const bool indoors = spellsIndoors(worldRuntime);
+    if (spellId == SpellId::MoonRay
+        && (indoors || (worldRuntime.currentHour() >= 5 && worldRuntime.currentHour() < 21)))
+    {
+        return Engine::tr("Moon Ray only works outdoors at night.");
+    }
+
     const bool noFlight = spellId == SpellId::Fly && worldRuntime.isIndoorMap();
 
     if (((indoors || noFlight) && isSpellOutdoorOnly(spellId) && !castsFleetFoot(party, spellIdValue(spellId)))
@@ -440,6 +446,7 @@ bool isActorPointInsideSpellView(
 bool areaSpellAffectsVisibleCreatures(SpellId spellId)
 {
     return spellId == SpellId::Fear
+        || spellId == SpellId::MoonRay
         || spellId == SpellId::Inferno
         || spellId == SpellId::PrismaticLight
         || spellId == SpellId::SoulDrinker;
@@ -619,8 +626,22 @@ std::optional<BackendSpellRule> resolveBackendSpellRule(const Party *pParty, uin
 
     switch (spellIdFromValue(spellId))
     {
+        case SpellId::GuardianAngel:
+            return makeBackendSpellRule(
+                PartySpellCastTargetKind::None, PartySpellCastEffectKind::PartyBuff, PartyBuffId::GuardianAngel);
+        case SpellId::CreateFood:
+            return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::UtilityUi);
+        case SpellId::MoonRay:
+        case SpellId::RingOfFire:
+            return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::AreaEffect);
+        case SpellId::FireBlast:
+            return makeBackendSpellRule(
+                PartySpellCastTargetKind::GroundPoint, PartySpellCastEffectKind::MultiProjectile);
+        case SpellId::FingerOfDeath:
+            return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::ActorEffect);
         case SpellId::TorchLight:
             return makeBackendSpellRule(PartySpellCastTargetKind::None, PartySpellCastEffectKind::PartyBuff);
+        case SpellId::SpiritArrow:
         case SpellId::FireBolt:
             return makeBackendSpellRule(PartySpellCastTargetKind::Actor, PartySpellCastEffectKind::Projectile);
         case SpellId::FireResistance:
@@ -1093,6 +1114,7 @@ float resolvePartyBuffDurationSeconds(uint32_t spellId, uint32_t skillLevel, Ski
         case SpellId::Fly:
         case SpellId::DetectLife:
         case SpellId::ProtectionFromMagic:
+        case SpellId::GuardianAngel:
         case SpellId::Glamour:
             return secondsFromHours(static_cast<float>(skillLevel));
         case SpellId::Invisibility:
@@ -1473,6 +1495,47 @@ bool isStoneToFleshWorldTarget(const GameplayWorldHit &hit)
         && hit.eventTarget->contextActionMetadata->kind == "stone_to_flesh";
 }
 
+// The same pre-hit check for aiming, Battle Orders and the cast itself. A scroll passes its own skill.
+std::optional<FingerOfDeathOdds> resolveFingerOfDeath(
+    const Party &party, const IGameplayWorldRuntime &world, size_t actorIndex,
+    const GameplayRuntimeActorState &actor, uint32_t rank, SkillMastery mastery)
+{
+    if (actor.isDead || actor.isInvisible || actor.currentHp <= 0 || !actor.hostileToParty
+        || actor.petKind != SummonedPetKind::None
+        || std::hypot(actor.preciseX - world.partyX(), actor.preciseY - world.partyY(),
+               actor.preciseZ - world.partyFootZ()) - float(actor.radius) > world.partyHitReach())
+    {
+        return {};
+    }
+
+    const std::optional<GameplayPartyAttackActorFacts> aim = world.partyAttackActorFacts(actorIndex, false);
+    const MonsterTable *pMonsters = world.monsterTable();
+    const MonsterTable::MonsterStatsEntry *pStats = pMonsters ? pMonsters->findStatsById(actor.monsterId) : nullptr;
+    if (!aim || !aim->lineOfSightToParty || pStats == nullptr)
+    {
+        return {};
+    }
+
+    const ActorRulesetFacts &facts = actor.rulesetFacts;
+    if (pStats->hasKind(MonsterKind::Construct))
+    {
+        return FingerOfDeathOdds{};
+    }
+
+    const int level = facts.level > 0 ? facts.level : pStats->level;
+    FingerOfDeathOdds odds = party.rules().combat.fingerOfDeathOdds(rank, mastery, level, pStats->darkResistance, facts);
+
+    if (aim->protectedFromExecution || actor.npcId != 0 || actor.shield.raised || facts.bossAffix != 0
+        || facts.unique || facts.risen || pStats->hasKind(MonsterKind::Undead)
+        || pStats->hasKind(MonsterKind::Elemental)
+        || pStats->hasKind(MonsterKind::Peasant) || !world.actorWardSourceNames(actorIndex).empty())
+    {
+        odds.skillChance = 0;
+    }
+
+    return odds;
+}
+
 PartySpellCastResult makeFailure(
     uint32_t spellId,
     PartySpellCastStatus status,
@@ -1488,6 +1551,28 @@ PartySpellCastResult makeFailure(
     result.statusText = statusText;
     return result;
 }
+}
+
+std::optional<FingerOfDeathOdds> PartySpellSystem::fingerOfDeathPreview(
+    const Party &party, size_t casterMemberIndex, const IGameplayWorldRuntime &world, size_t actorIndex,
+    const PartySpellCastRequest &request)
+{
+    const Character *pCaster = party.combatant(casterMemberIndex);
+    GameplayRuntimeActorState actor;
+    uint32_t rank = 0;
+    SkillMastery mastery = SkillMastery::None;
+    if (!pCaster || !resolveSpellSkill(*pCaster, spellIdValue(SpellId::FingerOfDeath), request, rank, mastery)
+        || !world.actorRuntimeState(actorIndex, actor))
+    {
+        return {};
+    }
+
+    return resolveFingerOfDeath(party, world, actorIndex, actor, rank, mastery);
+}
+
+float PartySpellSystem::ringOfFireRadius(SkillMastery mastery)
+{
+    return PartyMeleeReachDistance * (mastery >= SkillMastery::Master ? 1.5f : 1.0f);
 }
 
 PartySpellCastResult PartySpellSystem::castSpell(
@@ -1636,7 +1721,10 @@ PartySpellCastResult PartySpellSystem::castSpell(
                                        : MapRuntimeRestrictions::scaledSpellDamage(damage, mapSpellDamagePercent);
     };
 
-    if (party.hasPartyBuff(PartyBuffId::Invisibility))
+    const bool deferInvisibility = isSpellId(request.spellId, SpellId::CreateFood) || isSpellId(request.spellId, SpellId::FingerOfDeath)
+        || isSpellId(request.spellId, SpellId::MoonRay);
+
+    if (!deferInvisibility && party.hasPartyBuff(PartyBuffId::Invisibility))
     {
         party.clearPartyBuff(PartyBuffId::Invisibility);
     }
@@ -2011,6 +2099,18 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 {{"spell", Engine::localize(partySpellName(&party, *pCaster, *pSpellEntry), "spell")}}));
     }
 
+    std::optional<FingerOfDeathOdds> finger;
+    if (spellId == SpellId::FingerOfDeath && request.targetActorIndex)
+    {
+        finger = resolveFingerOfDeath(party, worldRuntime, *request.targetActorIndex, targetActor,
+            skillLevel, skillMastery);
+        if (!finger)
+        {
+            return makeFailure(request.spellId, PartySpellCastStatus::Failed,
+                rule->targetKind, rule->effectKind, Engine::tr(NoValidTargetText));
+        }
+    }
+
     if (rule->targetKind == PartySpellCastTargetKind::Actor)
     {
         if (!request.targetActorIndex)
@@ -2244,6 +2344,37 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 rule->effectKind,
                 Engine::tr("Need spell UI"));
         }
+    }
+
+    int foodGain = 0;
+    std::optional<int32_t> foodDay;
+
+    if (spellId == SpellId::CreateFood)
+    {
+        if (party.rules().monsters.savesCanCostFood())
+        {
+            foodDay = ArcaneSpell::dailySpellDay(party.gameMinutes());
+
+            if (!worldRuntime.isOpenAirMap() || foodDay == party.rulesetState().createdFoodDay)
+            {
+                return makeFailure(request.spellId, PartySpellCastStatus::Failed, rule->targetKind,
+                    rule->effectKind, Engine::tr("Create Food works outdoors once per party each day."));
+            }
+        }
+
+        const int multiplier = std::clamp(int(skillMastery), 1, 3);
+        foodGain = 1 + int(skillLevel / 10) * multiplier - party.food();
+
+        if (foodGain <= 0)
+        {
+            return makeFailure(request.spellId, PartySpellCastStatus::Failed, rule->targetKind,
+                rule->effectKind, Engine::tr("You already have enough food."));
+        }
+    }
+
+    if (deferInvisibility && party.hasPartyBuff(PartyBuffId::Invisibility))
+    {
+        party.clearPartyBuff(PartyBuffId::Invisibility);
     }
 
     // A cursed caster's roll, once the request has its target: a cast still asking for one rolls only when it is
@@ -2670,7 +2801,19 @@ PartySpellCastResult PartySpellSystem::castSpell(
     }
     else if (rule->effectKind == PartySpellCastEffectKind::UtilityUi)
     {
-        if (rule->targetKind == PartySpellCastTargetKind::InventoryItem)
+        if (spellId == SpellId::CreateFood)
+        {
+            party.addFood(foodGain);
+
+            if (foodDay)
+            {
+                party.rulesetState().createdFoodDay = foodDay;
+            }
+
+            result.statusText = Engine::tr("Food increased to {total}.", {{"total", party.food()}});
+            castSucceeded = true;
+        }
+        else if (rule->targetKind == PartySpellCastTargetKind::InventoryItem)
         {
             size_t targetMemberIndex = request.casterMemberIndex;
             const InventoryItem *pTargetInventoryItem = nullptr;
@@ -3229,17 +3372,19 @@ PartySpellCastResult PartySpellSystem::castSpell(
     }
     else if (rule->effectKind == PartySpellCastEffectKind::MultiProjectile)
     {
-        const float targetAngleRadians = std::atan2(targetPoint.y - sourceY, targetPoint.x - sourceX);
-        const float distance = std::sqrt(
-            (targetPoint.x - sourceX) * (targetPoint.x - sourceX)
-            + (targetPoint.y - sourceY) * (targetPoint.y - sourceY));
-        const float baseTargetZ = targetPoint.z;
-        const float spreadArcRadians = Pi / 3.0f;
         const SpellSourcePoint projectileSource = handProjectileSource(request, offsetPartyProjectileSourceForMember(
             request,
             SpellSourcePoint{.x = sourceX, .y = sourceY, .z = sourceZ},
             SpellSourcePoint{.x = targetPoint.x, .y = targetPoint.y, .z = targetPoint.z},
             party.members().size()));
+        // The middle Fire Blast bolt aims from the actual hand, even against a monster at point-blank range.
+        const bool fireBlast = spellId == SpellId::FireBlast;
+        const float fanX = fireBlast ? projectileSource.x : sourceX;
+        const float fanY = fireBlast ? projectileSource.y : sourceY;
+        const float targetAngleRadians = std::atan2(targetPoint.y - fanY, targetPoint.x - fanX);
+        const float distance =
+            std::max(fireBlast ? 1.0f : 512.0f, std::hypot(targetPoint.x - fanX, targetPoint.y - fanY));
+        const float spreadArcRadians = fireBlast ? Pi / 5.0f : Pi / 3.0f;
 
         for (uint32_t projectileIndex = 0; projectileIndex < spellNumbers.projectileCount; ++projectileIndex)
         {
@@ -3261,9 +3406,9 @@ PartySpellCastResult PartySpellSystem::castSpell(
             worldRequest.sourceX = projectileSource.x;
             worldRequest.sourceY = projectileSource.y;
             worldRequest.sourceZ = projectileSource.z;
-            worldRequest.targetX = sourceX + std::cos(yawRadians) * std::max(512.0f, distance);
-            worldRequest.targetY = sourceY + std::sin(yawRadians) * std::max(512.0f, distance);
-            worldRequest.targetZ = baseTargetZ;
+            worldRequest.targetX = fanX + std::cos(yawRadians) * distance;
+            worldRequest.targetY = fanY + std::sin(yawRadians) * distance;
+            worldRequest.targetZ = targetPoint.z;
             castSucceeded = worldRuntime.castPartySpellProjectile(worldRequest) || castSucceeded;
         }
     }
@@ -3279,7 +3424,38 @@ PartySpellCastResult PartySpellSystem::castSpell(
                 Engine::tr(SpellFailedText));
         }
 
-        if (request.targetActorIndex && spellId == SpellId::Telepathy)
+        if (finger && request.guestPreview)
+        {
+            castSucceeded = true;
+        }
+        else if (finger)
+        {
+            static thread_local std::mt19937 rng(std::random_device{}());
+            const bool fatal = std::bernoulli_distribution(finger->skillChance)(rng)
+                && std::bernoulli_distribution(finger->passResistanceChance)(rng);
+            const FingerOfDeathOutcome outcome = fatal ? FingerOfDeathOutcome::Fatal
+                : finger->woundsOnFailure ? FingerOfDeathOutcome::Wounds : FingerOfDeathOutcome::Immune;
+            const float chestZ = targetActor.preciseZ + 0.65f * float(targetActor.bodyHeight
+                ? targetActor.bodyHeight : targetActor.height);
+            worldRuntime.spawnFingerOfDeathVisual({sourceX, sourceY, sourceZ},
+                {targetActor.preciseX, targetActor.preciseY, chestZ}, outcome);
+            if (outcome == FingerOfDeathOutcome::Immune)
+            {
+                result.statusText = finger->fatalChance() > 0 ? Engine::tr("Resisted") : Engine::tr("Immune");
+            }
+            else
+            {
+                bool critical = false;
+                const int damage = fatal ? targetActor.currentHp
+                    : rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, critical);
+                worldRuntime.applyPartySpellToActor(*request.targetActorIndex, request.spellId, skillLevel,
+                    skillMastery, damage, sourceX, sourceY, footZ, uint32_t(request.casterMemberIndex),
+                    critical, fatal);
+            }
+            // A failed roll still spends mana and recovery.
+            castSucceeded = true;
+        }
+        else if (request.targetActorIndex && spellId == SpellId::Telepathy)
         {
             const std::optional<GameplayCorpseViewState> loot =
                 worldRuntime.revealActorLoot(*request.targetActorIndex);
@@ -3774,7 +3950,11 @@ PartySpellCastResult PartySpellSystem::castSpell(
             }
 
             const float effectRadius =
-                spellId == SpellId::WingBuffet
+                spellId == SpellId::RingOfFire
+                    ? ringOfFireRadius(skillMastery)
+                    : spellId == SpellId::MoonRay
+                    ? worldRuntime.partyHitReach()
+                    : spellId == SpellId::WingBuffet
                     ? 768.0f
                     : spellId == SpellId::Fear
                     ? 4096.0f
@@ -3823,6 +4003,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
             }
 
             int totalSoulDrinkerDrain = 0;
+            bool moonRayDrewBlood = false;
 
             for (size_t actorIndex : actorIndices)
             {
@@ -3833,7 +4014,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     continue;
                 }
 
-                if ((spellId == SpellId::Fear || !areaSpellAffectsVisibleCreatures(spellId))
+                if ((spellId == SpellId::Fear || spellId == SpellId::MoonRay
+                        || !areaSpellAffectsVisibleCreatures(spellId))
                     && !actor.hostileToParty)
                 {
                     continue;
@@ -3874,9 +4056,21 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     footZ,
                     static_cast<uint32_t>(request.casterMemberIndex),
                     critical);
-                castSucceeded = applied || castSucceeded;
+                // Hitting only resistant hostiles still spends the cast and shows its effect.
+                castSucceeded = applied || spellId == SpellId::RingOfFire || spellId == SpellId::MoonRay
+                    || castSucceeded;
 
-                if (spellId == SpellId::SoulDrinker && applied)
+                if (spellId == SpellId::MoonRay)
+                {
+                    worldRuntime.spawnSpellAreaVisual(request.spellId, actor.preciseX, actor.preciseY,
+                        actor.preciseZ, 0.0f, float(actor.height) / 100.0f);
+                    GameplayRuntimeActorState after;
+                    if (applied && !moonRayDrewBlood && worldRuntime.actorRuntimeState(actorIndex, after))
+                    {
+                        moonRayDrewBlood = after.currentHp < actor.currentHp;
+                    }
+                }
+                else if (spellId == SpellId::SoulDrinker && applied)
                 {
                     totalSoulDrinkerDrain += std::max(1, spellDamage);
                 }
@@ -3884,7 +4078,40 @@ PartySpellCastResult PartySpellSystem::castSpell(
 
             castSucceeded = castSucceeded || areaSpellSucceedsWithoutTargets(spellId);
 
-            if (spellId == SpellId::SoulDrinker && castSucceeded)
+            if (spellId == SpellId::RingOfFire && castSucceeded)
+            {
+                worldRuntime.spawnSpellAreaVisual(
+                    request.spellId, sourceX, sourceY, footZ, 0.0f, effectRadius / 100.0f);
+            }
+            else if (spellId == SpellId::MoonRay && moonRayDrewBlood)
+            {
+                // One independent heal per living member regardless of the number or health of the victims.
+                static thread_local std::mt19937 rng(std::random_device{}());
+                std::uniform_int_distribution<int> die(1, 4);
+                for (size_t memberIndex = 0; memberIndex < party.combatantCount(); ++memberIndex)
+                {
+                    const Character *pMember = party.combatant(memberIndex);
+                    if (!pMember || pMember->conditions.test(size_t(CharacterCondition::Petrified)))
+                    {
+                        continue;
+                    }
+
+                    int amount = 0;
+                    for (uint32_t roll = 0; roll < skillLevel; ++roll)
+                    {
+                        amount += die(rng);
+                    }
+
+                    // Track recovered HP. The side effect of an attack gives no overheal refund.
+                    const int previousHealth = pMember->health;
+                    if (party.healMember(memberIndex, amount))
+                    {
+                        healedTotal += pMember->health - previousHealth;
+                        appendAffectedCharacterIndex(result.affectedCharacterIndices, memberIndex);
+                    }
+                }
+            }
+            else if (spellId == SpellId::SoulDrinker && castSucceeded)
             {
                 std::vector<size_t> recipientIndices;
                 recipientIndices.reserve(party.members().size());
@@ -4677,7 +4904,7 @@ bool PartySpellSystem::isUpkeepSpell(uint32_t spellId)
 {
     const SpellId spell = spellIdFromValue(spellId);
 
-    if (spell == SpellId::Invisibility)
+    if (spell == SpellId::Invisibility || spell == SpellId::GuardianAngel)
     {
         return false;
     }

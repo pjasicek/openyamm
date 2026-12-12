@@ -1746,9 +1746,9 @@ void GameplayPartyOverlayInputController::handleSpellbookOverlayInput(
                 return {};
             }
 
-            for (uint32_t spellOffset = 0; spellOffset < pDefinition->spellCount; ++spellOffset)
+            for (const uint32_t slot : pDefinition->spellIds)
             {
-                const uint32_t spellId = spellbookPlaceSpellId(pDefinition->firstSpellId + spellOffset,
+                const uint32_t spellId = spellbookPlaceSpellId(slot,
                     [&context](uint32_t spell) { return context.activeMemberKnowsSpell(spell); });
 
                 if (!context.activeMemberKnowsSpell(spellId))

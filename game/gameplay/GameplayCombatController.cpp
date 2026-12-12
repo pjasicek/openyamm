@@ -2064,7 +2064,8 @@ void GameplayCombatController::handlePendingCombatEvents(
 
             // Only rules with hit effects need the hit, and its actor found by a scan of the map's actors (STD3-4).
             // A hireling's missile has none of the members' hit effects (rulesets' skills and items).
-            if (event.hit && event.damage > 0 && targetActor
+            // Finger of Death's execution awards normal kill credit without triggering effects on damage.
+            if (event.hit && !event.execution && event.damage > 0 && targetActor
                 && (targetActor->rulesetFacts.bossAffix != 0 || context.party.rules().combat.usesPartyHitEffects())
                 && !context.party.isHirelingCombatant(event.sourcePartyMemberIndex))
             {
@@ -2776,7 +2777,8 @@ void GameplayCombatController::recordPartyProjectileActorImpact(
     bool critical,
     std::shared_ptr<bool> hitCredit,
     double weaponDamage,
-    CombatDamageType infusionType)
+    CombatDamageType infusionType,
+    bool execution)
 {
     CombatEvent event = buildPartyProjectileActorImpactEvent(
         sourceId,
@@ -2790,6 +2792,7 @@ void GameplayCombatController::recordPartyProjectileActorImpact(
         critical,
         std::move(hitCredit));
     event.weaponDamage = hit ? weaponDamage : 0.0;
+    event.execution = execution;
     event.infusionType = hit ? infusionType : CombatDamageType::Physical;
     queueCombatEvent(std::move(event));
 }

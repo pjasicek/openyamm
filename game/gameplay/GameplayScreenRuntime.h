@@ -679,6 +679,8 @@ public:
         bool waitIsCast = false;
         bool castSelf = false;
         std::string castSchool;
+        // Finger of Death binds at the press. The release may never execute a different monster.
+        std::optional<size_t> fingerTarget;
         // A quick or action-bar cast waiting for that release, and which spell it casts then (GameplayInputController).
         bool quickCastWaiting = false;
         std::optional<size_t> quickCastExtraSlot;

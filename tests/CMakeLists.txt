@@ -389,6 +389,7 @@ add_executable(openyamm_unit_tests
     ../game/indoor/IndoorLightReach.cpp
     ../game/indoor/IndoorPortalVisibility.cpp
     ../game/fx/ParticleRecipes.cpp
+    ../game/fx/SpellGeometry.cpp
     ../game/fx/TimeStopScreenEffect.cpp
     ../game/fx/ProjectileEffectBindings.cpp
     ../game/fx/ProjectileModelBindings.cpp

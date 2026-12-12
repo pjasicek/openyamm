@@ -139,8 +139,7 @@ inline Rect medallionTag(const Rect &medallion)
     return {medallion.centerX() - 11.0f, medallion.centerY() + MedallionDiameter * 0.5f - 3.0f, 22.0f, 7.5f};
 }
 
-// Fly, Levitate, Water Walk, Fleet Foot and Lava Walk: 20-unit icons right-aligned 3 units left of the plate, centred
-// on it; slot 0 is the rightmost.
+// The indicator row starts 3 units left of the plate. Slot 0 is the rightmost.
 inline constexpr float MovementIconSize = 20.0f;
 
 inline Rect movementIndicator(size_t slot)

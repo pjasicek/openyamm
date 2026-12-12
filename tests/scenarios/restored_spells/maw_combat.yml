@@ -1,0 +1,76 @@
+id: restored_spells.maw_combat
+title: "Restored combat spells outdoors and indoors in MAW solo"
+world: mm6
+mode: faithful
+tags: [restored_spells, maw, spells, audio]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:solo"
+      party:
+        food: 10
+        members:
+          - name: Ilsa
+            class: Lich
+            level: 100
+            skills:
+              - {name: DarkMagic, level: 10, mastery: 4}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - console: {line: "time set 04:00"}
+  - spawn_actor: {monster_id: 66, x: -9228, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 5}
+  - cast_spell: {member_index: 0, spell_id: 170, skill: 10, mastery: 4, ui: true}
+  - assert: {member_points: {member_index: 0, health_min: 15, health_max: 45}}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 1}}
+  - assert: {sound_played: {sound_id: 42853, max: 1}}
+  - console: {line: "time set 05:00"}
+  - cast_spell: {member_index: 0, spell_id: 170, skill: 10, mastery: 4, expect: refused}
+
+  - load_map: {map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: 672, y: 6912, z: 192, yaw_degrees: -90, pitch: 0}
+  - console: {line: "time set 22:00"}
+  - cast_spell: {member_index: 0, spell_id: 170, skill: 10, mastery: 4, expect: refused}
+  - spawn_actor: {monster_id: 66, x: 672, y: 6662, z: 192}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 163, skill: 10, mastery: 4, ui: true}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 1}}
+  - assert: {sound_played: {sound_id: 42733, max: 1}}
+  - cast_spell: {member_index: 0, spell_id: 165, skill: 20, mastery: 4, actor_index: last, ui: true}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 42791, max: 1}}
+  - assert: {sound_played: {sound_id: 42792, max: 1}}
+  - cast_spell: {member_index: 0, spell_id: 164, skill: 10, mastery: 2, ui: true, quick_cast: true,
+                 target_point: [672, 6662, 272]}
+  - assert: {projectiles: {source: party, homing: false, min_count: 3, max_count: 3}}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {sound_played: {sound_id: 42734, max: 1}}
+  - assert: {sound_played: {sound_id: 42735}}
+
+  # A Lich King can only take the MAW wound. A droid ignores both effects.
+  - spawn_actor: {monster_id: 291, x: 672, y: 6412, z: 192}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 169, skill: 5, mastery: 3, ui: true, actor_index: last}
+  - assert: {actor_count: {monster_id: 291, hurt: true, min: 1}}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 388, x: 672, y: 6412, z: 192}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 169, skill: 40, mastery: 4, ui: true, actor_index: last}
+  - assert: {actor_count: {monster_id: 388, min: 1}}
+  - assert: {actor_count: {monster_id: 388, hurt: true, max: 0}}
+  - clear_hostiles: {radius: 6000}
+  # At Grandmaster 40 an unresistant Cyclops dies at full HP.
+  - spawn_actor: {monster_id: 93, x: 672, y: 6412, z: 192}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 169, skill: 40, mastery: 4, ui: true, actor_index: last}
+  - assert: {actor_count: {monster_id: 93, max: 0}}
+  - assert: {sound_played: {sound_id: 42852, min: 3, max: 3}}

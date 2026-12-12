@@ -1283,13 +1283,16 @@ GameplaySharedInputFrameResult GameplayInputController::updateSharedGameplayInpu
             viewModel.quickCastWaiting = false;
             viewModel.blowReleased = false;
             viewModel.swingWaitSeconds = 0.0f;
+            GameplaySpellActionController::TargetQueries targets = buildSpellActionTargetQueries(screenState, config);
+            targets.preferredActorIndex = viewModel.fingerTarget;
+            viewModel.fingerTarget.reset();
             if (context.worldRuntime() != nullptr)
             {
                 const GameplaySpellActionController::SpellActionResult released =
                     GameplaySpellActionController::tryBeginQuickSpellCast(
                         context,
                         spellService,
-                        buildSpellActionTargetQueries(screenState, config),
+                        targets,
                         viewModel.quickCastExtraSlot,
                         viewModel.quickCastBarSpell);
                 Party *pParty = context.party();

@@ -5,6 +5,7 @@
 #include "game/content/RulesetDefinition.h"
 #include "game/data/GameDataLoader.h"
 #include "game/gameplay/GameMechanics.h"
+#include "game/items/InventoryItemUseRuntime.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
 #include "game/party/SpellSchool.h"
@@ -18,6 +19,7 @@
 #include <filesystem>
 #include <optional>
 #include <string>
+#include <tuple>
 #include <vector>
 
 // The Arcane school's foundation (devdocs/plans/arcane_implementation/PHASE1_FOUNDATION.md): skill, spell ids, tables,
@@ -72,6 +74,69 @@ TEST_CASE("arcane magic is skill 49 and owns spells 133-143")
     REQUIRE(range.has_value());
     CHECK_EQ(range->first, FirstArcaneSpellId);
     CHECK_EQ(range->second, LastArcaneSpellId);
+}
+
+TEST_CASE("restored spells follow the original spells and keep their own books and scrolls")
+{
+    const OpenYAMM::Tests::RegressionGameData &data = gameData();
+    constexpr std::array schools = {SpellbookSchool::Fire, SpellbookSchool::Spirit,
+        SpellbookSchool::Light, SpellbookSchool::Dark};
+    constexpr std::array<uint32_t, 7> ids = {163, 164, 165, 166, 167, 169, 170};
+    constexpr std::array<uint32_t, 7> slots = {5, 7, 45, 46, 79, 96, 97};
+    constexpr std::array mastery = {SkillMastery::Expert, SkillMastery::Expert, SkillMastery::Normal,
+        SkillMastery::Normal, SkillMastery::Normal, SkillMastery::Normal, SkillMastery::Master};
+
+    Character novice;
+    novice.skills["DarkMagic"] = {"DarkMagic", 1, SkillMastery::Normal};
+    novice.skills["SpiritMagic"] = {"SpiritMagic", 1, SkillMastery::Normal};
+    CHECK(InventoryItemUseRuntime::checkSpellbookLearn(novice, 166) == SpellbookLearnCheck::CanLearn);
+    CHECK(InventoryItemUseRuntime::checkSpellbookLearn(novice, 169) == SpellbookLearnCheck::CanLearn);
+    CHECK(data.spellTable.findById(168) == nullptr);
+    for (size_t i = 0; i < ids.size(); ++i)
+    {
+        const uint32_t id = ids[i];
+        const uint32_t index = id - 163;
+        CAPTURE(id);
+        CHECK_EQ(spellTierSlot(id), slots[i]);
+        CHECK(resolveMagicSkillName(id) == resolveMagicSkillName(slots[i]));
+        const SpellbookSchoolUiDefinition *pPage = findSpellbookSchoolUiDefinitionForSpellId(id);
+        REQUIRE(pPage != nullptr);
+        REQUIRE_EQ(pPage->spellIds.size(), id == 167 ? 12u : 13u);
+        CHECK(pPage->school == schools[index / 2]);
+        CHECK_EQ(pPage->spellIds[11 + index % 2], id);
+        CHECK_FALSE(spellbookSpellLayoutIdForSpell(id).empty());
+        const SpellEntry *pSpell = data.spellTable.findById(id);
+        REQUIRE(pSpell != nullptr);
+        CHECK_EQ(pSpell->requiredMastery, mastery[i]);
+        CHECK_EQ(data.itemTable.spellbookItemIdForSpell(id, "mm8"), std::optional<uint32_t>(2246 + index));
+        CHECK_EQ(data.itemTable.spellbookItemIdForSpell(id, "mm7"), std::optional<uint32_t>(2254 + index));
+        CHECK_EQ(data.itemTable.spellbookItemIdForSpell(id, "mm6"), std::optional<uint32_t>(2262 + index));
+        const ItemDefinition *pOriginal = data.itemTable.get(2270 + index);
+        REQUIRE(pOriginal != nullptr);
+        for (const auto &[world, first, source] : {
+                 std::tuple{"mm8", 2270u, 299u}, std::tuple{"mm7", 2278u, 1101u}, std::tuple{"mm6", 2286u, 1801u}})
+        {
+            CAPTURE(world);
+            const ItemDefinition *pScroll = data.itemTable.get(first + index);
+            const ItemDefinition *pTemplate = data.itemTable.get(source + slots[i]);
+            REQUIRE(pScroll != nullptr);
+            REQUIRE(pTemplate != nullptr);
+            CHECK(pScroll->availableInWorld(world));
+            CHECK_EQ(pScroll->equipStat, "Sscroll");
+            CHECK_EQ(InventoryItemUseRuntime::scrollSpellId(*pScroll), std::optional<uint32_t>(id));
+            CHECK_EQ(pScroll->iconName, pTemplate->iconName);
+            CHECK_EQ(pScroll->spriteIndex, pTemplate->spriteIndex);
+            CHECK_EQ(pScroll->value, pOriginal->value);
+            CHECK(pScroll->randomTreasureWeights == pOriginal->randomTreasureWeights);
+            CHECK_EQ(std::count_if(data.itemTable.entries().begin(), data.itemTable.entries().end(),
+                [&](const ItemDefinition &item)
+                {
+                    return item.equipStat == "Sscroll" && item.mod1 == pScroll->mod1 && item.availableInWorld(world);
+                }), 1);
+        }
+        CHECK(pOriginal->availableInWorld("mm9"));
+        CHECK(pOriginal->availableInWorld("xeen"));
+    }
 }
 
 TEST_CASE("the arcane spells, class caps, books and scrolls are in the Standard tables")
@@ -194,7 +259,7 @@ TEST_CASE("the arcane spellbook page heads the left tab column and names its ele
     const SpellbookSchoolUiDefinition *pArcane = findSpellbookSchoolUiDefinition(SpellbookSchool::Arcane);
     REQUIRE(pArcane != nullptr);
     CHECK_EQ(pArcane->firstSpellId, FirstArcaneSpellId);
-    CHECK_EQ(pArcane->spellCount, 11u);
+    CHECK_EQ(pArcane->spellIds.size(), 11u);
     CHECK(pArcane->column == SpellbookTabColumn::Left);
 
     const SpellbookSchoolUiDefinition *pTimeStop = findSpellbookSchoolUiDefinitionForSpellId(LastArcaneSpellId);

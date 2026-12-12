@@ -434,6 +434,11 @@ uint32_t primaryStatWithMagicalBonus(uint32_t baseValue, int magicalBonus)
     return static_cast<uint32_t>(std::clamp<int64_t>(adjustedValue, 0, std::numeric_limits<int>::max()));
 }
 
+int guardianAngelGoldPercent(SkillMastery mastery)
+{
+    return mastery == SkillMastery::Grandmaster ? 90 : 50;
+}
+
 int currentMaximumHealth(const Character &member)
 {
     return Party::effectiveMaximumHealth(member);
@@ -548,7 +553,7 @@ void grantAllSpellsForMagicSkill(Character &character, const std::string &skillN
         return;
     }
 
-    for (uint32_t spellId = spellRange->first; spellId <= spellRange->second; ++spellId)
+    for (const uint32_t spellId : schoolSpellIds(spellRange->first, spellRange->second))
     {
         character.learnSpell(spellId);
     }
@@ -571,7 +576,7 @@ void forgetAllSpellsForMagicSkill(Character &character, const std::string &skill
         return;
     }
 
-    for (uint32_t spellId = spellRange->first; spellId <= spellRange->second; ++spellId)
+    for (const uint32_t spellId : schoolSpellIds(spellRange->first, spellRange->second))
     {
         character.forgetSpell(spellId);
     }
@@ -3274,6 +3279,12 @@ void Party::assignSnapshotFields(const Snapshot &snapshot)
     m_adventurersInnMembers = snapshot.adventurersInnMembers;
     m_activeMemberIndex = snapshot.activeMemberIndex;
     m_partyBuffs = snapshot.partyBuffs;
+    PartyBuffState &ward = m_partyBuffs[size_t(PartyBuffId::GuardianAngel)];
+    if (ward.active())
+    {
+        // A ward saved under the previous balance can still carry 100% protection.
+        ward.power = guardianAngelGoldPercent(ward.skillMastery);
+    }
     m_characterBuffs = snapshot.characterBuffs;
     m_gold = snapshot.gold;
     m_bankGold = snapshot.bankGold;
@@ -5078,8 +5089,21 @@ void Party::restoreAll()
     restAndHealAll();
 }
 
-void Party::reviveAndRestoreAll()
+int Party::goldLostOnDefeat() const
 {
+    const PartyBuffState *pWard = partyBuff(PartyBuffId::GuardianAngel);
+    if (!pWard)
+    {
+        return m_gold;
+    }
+
+    return m_gold - int(int64_t(m_gold) * pWard->power / 100);
+}
+
+void Party::reviveAndRestoreAll(bool afterDefeat)
+{
+    const PartyBuffState *pWard = afterDefeat ? partyBuff(PartyBuffId::GuardianAngel) : nullptr;
+    const SkillMastery angel = pWard ? pWard->skillMastery : SkillMastery::None;
     for (Character &member : m_members)
     {
         clearTemporaryEventBonuses(member);
@@ -5105,6 +5129,14 @@ void Party::reviveAndRestoreAll()
         member.healthRegenAccumulator = 0.0f;
         member.spellRegenAccumulator = 0.0f;
         member.health = currentMaximumHealth(member);
+        if (angel == SkillMastery::Normal)
+        {
+            member.health = 1;
+        }
+        else if (angel == SkillMastery::Expert)
+        {
+            member.health = std::max(1, member.health / 2);
+        }
         member.spellPoints = currentMaximumSpellPoints(member);
         // A lost fight's wake (the party down, dead or unconscious) starts the class bars empty, as a death does.
         emptyClassBarOnDeath(member);
@@ -9322,6 +9354,11 @@ void Party::applyPartyBuff(
     }
 
     PartyBuffState &buff = m_partyBuffs[static_cast<size_t>(buffId)];
+    if (buffId == PartyBuffId::GuardianAngel)
+    {
+        power = guardianAngelGoldPercent(skillMastery);
+        buff.remainingSeconds = 0.0f;
+    }
     buff.remainingSeconds = std::max(buff.remainingSeconds, std::max(0.0f, durationSeconds));
     buff.spellId = spellId;
     buff.skillLevel = skillLevel;
@@ -9406,6 +9443,7 @@ bool Party::clearDispellableBuffs()
              PartyBuffId::Fly,
              PartyBuffId::FleetFoot,
              PartyBuffId::LavaWalk,
+             PartyBuffId::GuardianAngel,
              PartyBuffId::Invisibility,
              PartyBuffId::Stoneskin,
              PartyBuffId::DayOfGods,
@@ -9455,6 +9493,7 @@ bool Party::hasDispellableBuffs() const
              PartyBuffId::Fly,
              PartyBuffId::FleetFoot,
              PartyBuffId::LavaWalk,
+             PartyBuffId::GuardianAngel,
              PartyBuffId::Invisibility,
              PartyBuffId::Stoneskin,
              PartyBuffId::DayOfGods,

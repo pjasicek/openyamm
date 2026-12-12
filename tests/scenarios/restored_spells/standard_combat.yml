@@ -1,0 +1,83 @@
+id: restored_spells.standard_combat
+title: "Five restored combat spells in New Sorpigal"
+world: mm6
+mode: faithful
+tags: [restored_spells, spells, audio]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ilsa
+            class: Lich
+            level: 100
+            skills:
+              - {name: DarkMagic, level: 10, mastery: 4}
+            spells: []
+            equipment: {}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+
+  # The ring reaches one Minotaur. Both are in sight at night.
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 66, x: -8728, y: -11119, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 163, skill: 10, mastery: 2, ui: true}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 42733, max: 1}}
+  - console: {line: "time set 20:00"}
+  - cast_spell: {member_index: 0, spell_id: 170, skill: 10, mastery: 4, expect: refused}
+  - console: {line: "time set 21:00"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 5}
+  - cast_spell: {member_index: 0, spell_id: 170, skill: 10, mastery: 4, ui: true}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 2, max: 2}}
+  - assert: {member_points: {member_index: 0, health_min: 15, health_max: 45}}
+  - assert: {sound_played: {sound_id: 42853, max: 1}}
+
+  # A droid is immune. The Cyclops must either die or remain at full HP.
+  - spawn_actor: {monster_id: 388, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 169, skill: 20, mastery: 4, ui: true, actor_index: last}
+  - assert: {actor_count: {monster_id: 388, min: 1}}
+  - assert: {actor_count: {monster_id: 388, hurt: true, max: 0}}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 93, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 169, skill: 20, mastery: 4, ui: true, actor_index: last}
+  - lua_event:
+      source: |
+        local n = 0
+        while evt.GetMapActorHp(n) do n = n + 1 end
+        local hp, maximum = evt.GetMapActorHp(n - 1)
+        assert(hp <= 0 or hp == maximum)
+  - assert: {sound_played: {sound_id: 42852, min: 2, max: 2}}
+  - assert: {sound_played: {sound_id: 42853, min: 1, max: 1}}
+  - clear_hostiles: {radius: 6000}
+
+  - spawn_actor: {monster_id: 33, x: -8728, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 165, skill: 20, mastery: 4, ui: true, actor_index: last}
+  - assert: {projectiles: {source: party, homing: false, min_count: 1, max_count: 1}}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {actor_count: {monster_id: 33, hurt: true, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 42791, max: 1}}
+  - assert: {sound_played: {sound_id: 42792, max: 1}}
+  - clear_hostiles: {radius: 6000}
+
+  - spawn_actor: {monster_id: 66, x: -9478, y: -11319, z: 160}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 164, skill: 10, mastery: 4, ui: true, target_point: [-9478, -11319, 255]}
+  - assert: {projectiles: {source: party, homing: false, min_count: 7, max_count: 7}}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 1, max: 1}}
+  - assert: {sound_played: {sound_id: 42734, max: 1}}
+  - assert: {sound_played: {sound_id: 42735}}

@@ -10,6 +10,8 @@
 #include "game/items/ItemRuntime.h"
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
+#include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
 #include "game/rules/maw/MawAuras.h"
 #include "game/rules/maw/MawBalanceModel.h"
 #include "game/rules/maw/MawClassRules.h"
@@ -1160,16 +1162,21 @@ bool isArcaneSpell(int spell)
     return spell >= FirstArcaneSpell && spell <= LastArcaneSpell;
 }
 
-// The spell (1-99, Arcane 133-143) a world's spellbook teaches (MM9's 10889+: mod1 "S<spell>"); 0 for any other item.
+// The spell a world's book teaches (MM9's 10881+ and each edition of the restored MM6 books).
 int worldBookSpell(const ItemDefinition &book)
 {
-    if (book.itemId < MawWorldItemRows || book.equipStat != "Book" || book.mod1.size() < 2 || book.mod1[0] != 'S')
+    if (book.equipStat != "Book" || book.mod1.size() < 2 || book.mod1[0] != 'S')
     {
         return 0;
     }
 
     const int spell = std::atoi(book.mod1.c_str() + 1);
-    return (spell >= 1 && spell <= 99) || isArcaneSpell(spell) ? spell : 0;
+    // The restored books are keyed by spell, regardless of which world's edition dropped.
+    if (spell > 0 && spellTierSlot(spell) != uint32_t(spell))
+    {
+        return spell;
+    }
+    return book.itemId >= MawWorldItemRows && ((spell >= 1 && spell <= 99) || isArcaneSpell(spell)) ? spell : 0;
 }
 
 // The book whose price a spellbook takes: a world's book costs what MAW asks for its own (MM8) book of the same spell,
@@ -1178,8 +1185,23 @@ int worldBookSpell(const ItemDefinition &book)
 const ItemDefinition &pricedBook(const ItemDefinition &book, const ItemTable *pItemTable)
 {
     const int spell = worldBookSpell(book);
-    const uint32_t mawBookId =
-        isArcaneSpell(spell) ? FirstArcaneBookId + uint32_t(spell - FirstArcaneSpell) : uint32_t(399 + spell);
+    uint32_t mawBookId = uint32_t(399 + spell);
+    if (isArcaneSpell(spell))
+    {
+        mawBookId = FirstArcaneBookId + uint32_t(spell - FirstArcaneSpell);
+    }
+    else if (spell > 0 && spellTierSlot(spell) != uint32_t(spell))
+    {
+        // The three engine editions already have their own MAW price patches.
+        if (book.itemId < MawWorldItemRows)
+        {
+            return book;
+        }
+
+        constexpr uint32_t FirstRestoredBookId = 2246;
+        mawBookId = FirstRestoredBookId + uint32_t(spell) - spellIdValue(SpellId::RingOfFire);
+    }
+
     const ItemDefinition *pMawBook = spell > 0 && pItemTable != nullptr ? pItemTable->get(mawBookId) : nullptr;
     return pMawBook != nullptr && pMawBook->equipStat == "Book" && pMawBook->mod1 == book.mod1 ? *pMawBook : book;
 }
@@ -1193,7 +1215,7 @@ int sealableBookSchool(const ItemDefinition &book)
 
     if (const int spell = worldBookSpell(book); spell > 0)
     {
-        return isArcaneSpell(spell) ? ArcaneBookSchool : (spell - 1) / 11 + 1;
+        return isArcaneSpell(spell) ? ArcaneBookSchool : (spellTierSlot(spell) - 1) / 11 + 1;
     }
 
     if (itemId >= FirstArcaneBookId && itemId <= LastArcaneBookId)
@@ -1236,7 +1258,7 @@ int spellbookTier(const ItemDefinition &book)
 
     if (const int spell = worldBookSpell(book); spell > 0)
     {
-        return isArcaneSpell(spell) ? spell - FirstArcaneSpell + 1 : (spell - 1) % 11 + 1;
+        return isArcaneSpell(spell) ? spell - FirstArcaneSpell + 1 : (spellTierSlot(spell) - 1) % 11 + 1;
     }
 
     if (itemId >= FirstArcaneBookId && itemId <= LastArcaneBookId)

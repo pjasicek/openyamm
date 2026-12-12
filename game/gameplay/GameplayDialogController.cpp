@@ -41,6 +41,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <numbers>
 #include <cstdlib>
 #include <optional>
 #include <random>
@@ -5028,6 +5029,20 @@ GameplayDialogController::PresentPendingDialogResult GameplayDialogController::p
     else if (originalContext.kind == DialogueContextKind::HouseService)
     {
         context.eventRuntimeState.dialogueState.hostHouseId = originalContext.sourceId;
+    }
+
+    // Keep the doorway where the visit succeeded, even if the party learns Guardian Angel later.
+    if (pPendingHouseEntry && resolveHouseServiceType(*pPendingHouseEntry) == HouseServiceType::Temple
+        && context.pParty && context.pWorldRuntime && context.pCurrentMap && !context.pCurrentMap->fileName.empty())
+    {
+        const IGameplayWorldRuntime &world = *context.pWorldRuntime;
+        context.pParty->campaign().recordTempleVisit({
+            .mapFileName = context.pCurrentMap->fileName,
+            .x = int32_t(std::lround(world.partyX())),
+            .y = int32_t(std::lround(world.partyY())),
+            .z = int32_t(std::lround(world.partyFootZ())),
+            .directionYawUnits = int32_t(std::lround(world.gameplayCameraYawRadians() * 1024 / std::numbers::pi)),
+        });
     }
 
     if (originalContext.kind == DialogueContextKind::HouseService

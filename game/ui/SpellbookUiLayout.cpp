@@ -16,9 +16,16 @@
 
 namespace OpenYAMM::Game
 {
+SpellbookSchoolUiDefinition::SpellbookSchoolUiDefinition(SpellbookSchool school, const char *page, const char *button,
+    uint32_t first, uint32_t count, SpellbookTabColumn column)
+    : school(school), pPageLayoutId(page), pButtonLayoutId(button), firstSpellId(first),
+      spellIds(schoolSpellIds(first, first + count - 1)), column(column)
+{
+}
+
 namespace
 {
-constexpr std::array<SpellbookSchoolUiDefinition, SpellbookSchoolCount> SpellbookSchoolUiDefinitions = {{
+const std::array<SpellbookSchoolUiDefinition, SpellbookSchoolCount> SpellbookSchoolUiDefinitions = {{
     {SpellbookSchool::Fire, "SpellbookPageFire", "SpellbookSchoolButtonFire", spellIdValue(SpellId::TorchLight), 11},
     {SpellbookSchool::Air, "SpellbookPageAir", "SpellbookSchoolButtonAir", spellIdValue(SpellId::WizardEye), 11},
     {SpellbookSchool::Water, "SpellbookPageWater", "SpellbookSchoolButtonWater", spellIdValue(SpellId::Awaken), 11},
@@ -109,7 +116,7 @@ const SpellbookSchoolUiDefinition *findSpellbookSchoolUiDefinitionForSpellId(uin
 
     for (const SpellbookSchoolUiDefinition &definition : SpellbookSchoolUiDefinitions)
     {
-        if (spellId >= definition.firstSpellId && spellId < definition.firstSpellId + definition.spellCount)
+        if (std::ranges::find(definition.spellIds, spellId) != definition.spellIds.end())
         {
             return &definition;
         }
@@ -173,8 +180,12 @@ std::string spellbookSpellLayoutIdForSpell(uint32_t spellId)
     }
 
     const SpellbookSchoolUiDefinition *pDefinition = findSpellbookSchoolUiDefinitionForSpellId(spellId);
-    return pDefinition != nullptr ? spellbookSpellLayoutId(pDefinition->school, spellId - pDefinition->firstSpellId + 1)
-                                  : std::string();
+    if (pDefinition == nullptr)
+    {
+        return {};
+    }
+    const auto &ids = pDefinition->spellIds;
+    return spellbookSpellLayoutId(pDefinition->school, uint32_t(std::ranges::find(ids, spellId) - ids.begin()) + 1);
 }
 
 uint32_t spellbookPlaceSpellId(uint32_t placeSpellId, const std::function<bool(uint32_t)> &knowsSpell)
@@ -212,7 +223,7 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
 
     if (school == SpellbookSchool::Fire)
     {
-        static constexpr std::array<const char *, 11> suffixes = {{
+        static constexpr std::array<const char *, 13> suffixes = {{
             "Torchlight",
             "Firebolt",
             "Fireresistance",
@@ -224,6 +235,8 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
             "Meteorshower",
             "Inferno",
             "Incinerate",
+            "Ringoffire",
+            "Fireblast",
         }};
 
         return spellLayoutIdForSuffixes(suffixes);
@@ -288,7 +301,7 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
 
     if (school == SpellbookSchool::Spirit)
     {
-        static constexpr std::array<const char *, 11> suffixes = {{
+        static constexpr std::array<const char *, 13> suffixes = {{
             "Detectlife",
             "Bless",
             "Fate",
@@ -300,6 +313,8 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
             "Raisedead",
             "Sharedlife",
             "Resurrection",
+            "Spiritarrow",
+            "Guardianangel",
         }};
 
         return spellLayoutIdForSuffixes(suffixes);
@@ -345,7 +360,7 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
 
     if (school == SpellbookSchool::Light)
     {
-        static constexpr std::array<const char *, 11> suffixes = {{
+        static constexpr std::array<const char *, 12> suffixes = {{
             "Lightbolt",
             "Destroyundead",
             "Dispelmagic",
@@ -357,6 +372,7 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
             "Hourofpower",
             "Sunray",
             "Divineintervention",
+            "Createfood",
         }};
 
         return spellLayoutIdForSuffixes(suffixes);
@@ -364,7 +380,7 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
 
     if (school == SpellbookSchool::Dark)
     {
-        static constexpr std::array<const char *, 11> suffixes = {{
+        static constexpr std::array<const char *, 13> suffixes = {{
             "Reanimate",
             "Toxiccloud",
             "Vampiricweapon",
@@ -376,6 +392,8 @@ std::string spellbookSpellLayoutId(SpellbookSchool school, uint32_t spellOrdinal
             "Dragonbreath",
             "Armageddon",
             "Souldrinker",
+            "Fingerofdeath",
+            "Moonray",
         }};
 
         return spellLayoutIdForSuffixes(suffixes);

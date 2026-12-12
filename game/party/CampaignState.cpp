@@ -43,6 +43,7 @@ CampaignState::Snapshot CampaignState::snapshot() const
     snapshot.npcItemOverrides = m_npcItemOverrides;
     snapshot.unavailableNpcIds = m_unavailableNpcIds;
     snapshot.questPouch = m_questPouch;
+    snapshot.lastTemple = m_lastTemple;
 
     for (const auto &[houseId, state] : m_houseStockStates)
     {
@@ -74,6 +75,7 @@ void CampaignState::restoreSnapshot(const Snapshot &snapshot)
     m_npcItemOverrides = snapshot.npcItemOverrides;
     m_unavailableNpcIds = snapshot.unavailableNpcIds;
     m_questPouch = snapshot.questPouch;
+    m_lastTemple = snapshot.lastTemple;
     m_houseStockStates.clear();
 
     for (const HouseStockState &state : snapshot.houseStockStates)
@@ -102,6 +104,7 @@ void CampaignState::resetForNewParty()
     m_npcItemOverrides.clear();
     m_unavailableNpcIds.clear();
     m_questPouch.clear();
+    m_lastTemple.reset();
     m_houseStockStates.clear();
     ++m_questRevision;
 }
@@ -389,6 +392,16 @@ void CampaignState::setContinentReputation(uint32_t continentId, int32_t value)
     }
 
     m_continentReputations[continentId] = clampReputation(value);
+}
+
+const std::optional<CampaignState::TempleVisit> &CampaignState::lastTemple() const
+{
+    return m_lastTemple;
+}
+
+void CampaignState::recordTempleVisit(const TempleVisit &visit)
+{
+    m_lastTemple = visit;
 }
 
 uint32_t CampaignState::houseStockSeed() const

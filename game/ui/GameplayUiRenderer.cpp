@@ -1599,48 +1599,33 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
         }
         std::string primaryAsset = pLayout->primaryAsset;
 
-        const bool flyBuffIcon = normalizedRoleId == "outdoorflybufficon";
-        const bool levitateBuffIcon = normalizedRoleId == "outdoorlevitatebufficon";
-        const bool waterWalkBuffIcon = normalizedRoleId == "outdoorwaterwalkbufficon";
-        const bool fleetFootBuffIcon = normalizedRoleId == "outdoorfleetfootbufficon";
-        const bool lavaWalkBuffIcon = normalizedRoleId == "outdoorlavawalkbufficon";
-        const bool movementIcon =
-            flyBuffIcon || levitateBuffIcon || waterWalkBuffIcon || fleetFootBuffIcon || lavaWalkBuffIcon;
-        if (movementIcon)
+        const GameplayMovementIndicator *pIndicator = entry.pIndicator;
+        if (pIndicator)
         {
-            const std::vector<GameplayMovementIndicator> indicators = gameplayMovementIndicators(party);
-            const bool shown = std::any_of(indicators.begin(), indicators.end(),
-                [&pLayout](const GameplayMovementIndicator &indicator) { return pLayout->id == indicator.pLayoutId; });
-
-            if (!shown)
+            if (!pIndicator->visible(party) || !gameplayBuffIndicatorLit(party, pIndicator->buff))
             {
                 continue;
             }
 
-            // Fly blinks in its last minutes (gameplayBuffIndicatorLit, OY-508).
-            if (flyBuffIcon && !gameplayBuffIndicatorLit(party, PartyBuffId::Fly))
+            if (pIndicator->pAnimation)
             {
-                continue;
-            }
+                const IGameplayWorldRuntime *pWorld = context.worldRuntime();
+                bool moving = true;
+                if (pIndicator->buff == PartyBuffId::Fly)
+                {
+                    moving = pWorld && pWorld->partyIsActivelyFlyingForHud();
+                }
+                else if (pIndicator->buff == PartyBuffId::WaterWalk)
+                {
+                    moving = pWorld && pWorld->partyIsWalkingOnWaterForHud();
+                }
 
-            // Fly animates while flying, Water Walk while on water, Levitate (MM8's sp109), Fleet Foot (MM9's
-            // winged boot) and Lava Walk (Hesper's burning feet) while they last.
-            const IGameplayWorldRuntime *pWorldRuntime = context.worldRuntime();
-            const bool moving = levitateBuffIcon || fleetFootBuffIcon || lavaWalkBuffIcon
-                || (pWorldRuntime != nullptr
-                    && (flyBuffIcon ? pWorldRuntime->partyIsActivelyFlyingForHud()
-                                    : pWorldRuntime->partyIsWalkingOnWaterForHud()));
-            const char *pAnimationName = levitateBuffIcon ? "sp109"
-                : fleetFootBuffIcon                       ? "fleetfoot"
-                : lavaWalkBuffIcon                        ? "lavawalk"
-                : flyBuffIcon                             ? "spell21"
-                                                          : "spell27";
-            const std::optional<std::string> animationFrame =
-                context.gameplayUiRuntime().movementIconAnimationFrameTextureName(pAnimationName, moving);
-
-            if (animationFrame)
-            {
-                primaryAsset = *animationFrame;
+                const std::optional<std::string> frame =
+                    context.gameplayUiRuntime().movementIconAnimationFrameTextureName(pIndicator->pAnimation, moving);
+                if (frame)
+                {
+                    primaryAsset = *frame;
+                }
             }
         }
 
@@ -1651,7 +1636,7 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
 
         const std::optional<GameplayResolvedHudLayoutElement> interactiveResolved =
             resolveLayout(context, layoutId, pLayout->width, pLayout->height, width, height);
-        const std::string *pAssetName = interactiveResolved && !movementIcon
+        const std::string *pAssetName = interactiveResolved && !pIndicator
             ? context.resolveInteractiveAssetName(*pLayout, *interactiveResolved,
                 characterMouseX, characterMouseY, isLeftMousePressed) : &primaryAsset;
         std::optional<GameplayHudTextureHandle> texture;

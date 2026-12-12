@@ -11,6 +11,7 @@
 #include "game/party/Party.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SpellIds.h"
+#include "game/party/SpellSchool.h"
 #include "game/party/WorldSpells.h"
 #include "game/rules/ClassAbilities.h"
 #include "game/rules/ClassResources.h"
@@ -667,11 +668,11 @@ std::vector<PaletteEntry> paletteEntries(const GameplayScreenRuntime &context, c
 
     for (const SpellbookSchoolUiDefinition &school : spellbookSchoolUiDefinitions())
     {
-        for (uint32_t offset = 0; offset < school.spellCount; ++offset)
+        for (const uint32_t slot : school.spellIds)
         {
             // A solo page's class ability in the place it takes (Terrify for Cleave).
             const uint32_t spellId = spellbookPlaceSpellId(
-                school.firstSpellId + offset, [&member](uint32_t spell) { return member.knowsSpell(spell); });
+                slot, [&member](uint32_t spell) { return member.knowsSpell(spell); });
 
             if (!member.knowsSpell(spellId))
             {
@@ -3600,7 +3601,7 @@ void GameplayBattleOrders::applyPreset(Character &member, const SpellTable &spel
                     continue;
                 }
 
-                const uint32_t ordinal = spellId - pSchool->firstSpellId;
+                const uint32_t ordinal = spellTierSlot(spellId) - pSchool->firstSpellId;
 
                 if (!best || ordinal > bestOrdinal || (ordinal == bestOrdinal && spellId > *best))
                 {

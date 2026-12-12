@@ -136,10 +136,11 @@ class CommandTestWorld : public OpenYAMM::Tests::PartySpellTestWorldRuntime
 {
 public:
     bool applyPartySpellToActor(size_t actorIndex, uint32_t spellId, uint32_t skillLevel, SkillMastery skillMastery,
-        int damage, float partyX, float partyY, float partyZ, uint32_t sourcePartyMemberIndex, bool critical) override
+        int damage, float partyX, float partyY, float partyZ, uint32_t sourcePartyMemberIndex, bool critical,
+        bool execution = false) override
     {
         const bool applied = PartySpellTestWorldRuntime::applyPartySpellToActor(actorIndex, spellId, skillLevel,
-            skillMastery, damage, partyX, partyY, partyZ, sourcePartyMemberIndex, critical);
+            skillMastery, damage, partyX, partyY, partyZ, sourcePartyMemberIndex, critical, execution);
 
         if (applied && damage >= actor(actorIndex).currentHp)
         {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/ui/GameplayBuffHud.h"
 #include "game/ui/UiLayoutManager.h"
 
 #include <initializer_list>
@@ -18,6 +19,7 @@ enum class GameplayHudLayoutMode
 struct GameplayHudLayoutEntry
 {
     const UiLayoutManager::LayoutElement *pLayout = nullptr;
+    const GameplayMovementIndicator *pIndicator = nullptr;
     std::string normalizedRoleId;
     bool overlay = false;
     bool standard = false;
@@ -64,6 +66,7 @@ public:
             }
             GameplayHudLayoutEntry entry;
             entry.pLayout = pLayout;
+            entry.pIndicator = findGameplayMovementIndicator(pLayout->id);
             entry.normalizedRoleId = pLayout->normalizedId;
             constexpr std::string_view standardPrefix = "outdoorstandard";
             if (entry.normalizedRoleId.starts_with(standardPrefix))
@@ -74,11 +77,9 @@ public:
             entry.standard = descendantOfAny(manager, *pLayout, {"outdoorstandardbasebar", "outdoorstandardtopbar"});
             entry.followerPanel = descendantOfAny(manager, *pLayout, {"outdoorfollowerpanel"});
             entry.topBar = descendantOfAny(manager, *pLayout, {"outdoortopbar"});
-            entry.widescreen = entry.followerPanel || descendantOfAny(manager, *pLayout, {
+            entry.widescreen = entry.followerPanel || entry.pIndicator || descendantOfAny(manager, *pLayout, {
                 "outdoorfollowertoggle", "outdoorgameplaybasebar", "outdoortopbar", "outdooroptionsbar", "outdoorgoldbar",
-                "outdoorfoodrestbar", "outdoorflybufficon", "outdoorlevitatebufficon",
-                "outdoorwaterwalkbufficon", "outdoorfleetfootbufficon", "outdoorlavawalkbufficon",
-                "outdoorbuffbodypanel", "outdoorbuffskullpanel",
+                "outdoorfoodrestbar", "outdoorbuffbodypanel", "outdoorbuffskullpanel",
                 "outdoorminimapframe", "outdoormobileactionpanel", "outdoormobileflightpanel",
                 "outdoormobilesystempanel", "outdoormobilebuttonquickcast",
                 "outdoormobilemovementzone"});

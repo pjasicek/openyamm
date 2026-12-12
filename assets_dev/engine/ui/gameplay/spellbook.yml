@@ -434,10 +434,10 @@ elements:
           each member. A right click on a spell assigns it to a quick key or the orders.
       - id: SpellbookPageFireSpellTorchlight
         anchor: center
-        offset_x: 74
-        offset_y: 133
-        width: 133
-        height: 150
+        offset_x: 72
+        offset_y: 147
+        width: 116
+        height: 131
         z_index: 40
         interactive: true
         asset:
@@ -446,10 +446,10 @@ elements:
           pressed: sbf01a
       - id: SpellbookPageFireSpellFirebolt
         anchor: center
-        offset_x: 87
-        offset_y: 16
-        width: 145
-        height: 121
+        offset_x: 77
+        offset_y: 7
+        width: 126
+        height: 105
         z_index: 40
         interactive: true
         asset:
@@ -458,10 +458,10 @@ elements:
           pressed: sbf04a
       - id: SpellbookPageFireSpellFireresistance
         anchor: center
-        offset_x: 81
-        offset_y: -138
-        width: 120
-        height: 130
+        offset_x: 78
+        offset_y: -136
+        width: 110
+        height: 120
         z_index: 40
         interactive: true
         asset:
@@ -470,10 +470,10 @@ elements:
           pressed: sbf03a
       - id: SpellbookPageFireSpellFireaura
         anchor: center
-        offset_x: -70
-        offset_y: 5
-        width: 112
-        height: 155
+        offset_x: -76
+        offset_y: 3
+        width: 101
+        height: 140
         z_index: 40
         interactive: true
         asset:
@@ -482,10 +482,10 @@ elements:
           pressed: sbf02a
       - id: SpellbookPageFireSpellHaste
         anchor: center
-        offset_x: -204
-        offset_y: 141
-        width: 141
-        height: 121
+        offset_x: -209
+        offset_y: 171
+        width: 120
+        height: 103
         z_index: 40
         interactive: true
         asset:
@@ -494,10 +494,10 @@ elements:
           pressed: sbf05a
       - id: SpellbookPageFireSpellFireball
         anchor: center
-        offset_x: -202
-        offset_y: -17
-        width: 150
-        height: 134
+        offset_x: -209
+        offset_y: -35
+        width: 120
+        height: 107
         z_index: 40
         interactive: true
         asset:
@@ -506,10 +506,10 @@ elements:
           pressed: sbf06a
       - id: SpellbookPageFireSpellFirespike
         anchor: center
-        offset_x: 204
-        offset_y: -132
-        width: 111
-        height: 127
+        offset_x: 191
+        offset_y: -146
+        width: 89
+        height: 102
         z_index: 40
         interactive: true
         asset:
@@ -518,10 +518,10 @@ elements:
           pressed: sbf07a
       - id: SpellbookPageFireSpellImmolation
         anchor: center
-        offset_x: 214
-        offset_y: 33
-        width: 118
-        height: 132
+        offset_x: 203
+        offset_y: -39
+        width: 94
+        height: 106
         z_index: 45
         interactive: true
         asset:
@@ -530,10 +530,10 @@ elements:
           pressed: sbf08a
       - id: SpellbookPageFireSpellMeteorshower
         anchor: center
-        offset_x: -76
-        offset_y: 166
-        width: 145
-        height: 134
+        offset_x: -78
+        offset_y: 157
+        width: 128
+        height: 118
         z_index: 40
         interactive: true
         asset:
@@ -542,10 +542,10 @@ elements:
           pressed: sbf09a
       - id: SpellbookPageFireSpellInferno
         anchor: center
-        offset_x: -85
-        offset_y: -156
-        width: 154
-        height: 124
+        offset_x: -81
+        offset_y: -141
+        width: 131
+        height: 105
         z_index: 40
         interactive: true
         asset:
@@ -554,16 +554,40 @@ elements:
           pressed: sbf10a
       - id: SpellbookPageFireSpellIncinerate
         anchor: center
-        offset_x: 196
-        offset_y: 163
-        width: 155
-        height: 132
+        offset_x: 203
+        offset_y: 169
+        width: 124
+        height: 106
         z_index: 40
         interactive: true
         asset:
           default: sbf11b
           highlighted: sbf11a
           pressed: sbf11a
+      - id: SpellbookPageFireSpellRingoffire
+        anchor: center
+        offset_x: -209
+        offset_y: 67
+        width: 94
+        height: 94
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbf12b
+          highlighted: sbf12a
+          pressed: sbf12a
+      - id: SpellbookPageFireSpellFireblast
+        anchor: center
+        offset_x: 205
+        offset_y: 65
+        width: 100
+        height: 100
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbf13b
+          highlighted: sbf13a
+          pressed: sbf13a
       - id: SpellbookPageAirSpellWizardeye
         anchor: center
         offset_x: -214
@@ -962,10 +986,10 @@ elements:
           pressed: sbe11a
       - id: SpellbookPageSpiritSpellDetectlife
         anchor: center
-        offset_x: 69
-        offset_y: -142
-        width: 124
-        height: 121
+        offset_x: 75
+        offset_y: -139
+        width: 114
+        height: 111
         z_index: 40
         interactive: true
         asset:
@@ -974,10 +998,10 @@ elements:
           pressed: sbs01a
       - id: SpellbookPageSpiritSpellBless
         anchor: center
-        offset_x: -89
-        offset_y: -143
-        width: 143
-        height: 123
+        offset_x: -83
+        offset_y: -147
+        width: 126
+        height: 108
         z_index: 40
         interactive: true
         asset:
@@ -986,10 +1010,10 @@ elements:
           pressed: sbs02a
       - id: SpellbookPageSpiritSpellFate
         anchor: center
-        offset_x: 206
-        offset_y: -127
-        width: 128
-        height: 145
+        offset_x: 193
+        offset_y: -144
+        width: 97
+        height: 110
         z_index: 40
         interactive: true
         asset:
@@ -998,10 +1022,10 @@ elements:
           pressed: sbs03a
       - id: SpellbookPageSpiritSpellTurnundead
         anchor: center
-        offset_x: 78
-        offset_y: 13
-        width: 143
-        height: 135
+        offset_x: 75
+        offset_y: 11
+        width: 126
+        height: 119
         z_index: 40
         interactive: true
         asset:
@@ -1010,10 +1034,10 @@ elements:
           pressed: sbs04a
       - id: SpellbookPageSpiritSpellRemovecurse
         anchor: center
-        offset_x: 204
-        offset_y: 0
-        width: 132
-        height: 108
+        offset_x: 199
+        offset_y: -38
+        width: 119
+        height: 97
         z_index: 40
         interactive: true
         asset:
@@ -1022,10 +1046,10 @@ elements:
           pressed: sbs05a
       - id: SpellbookPageSpiritSpellPreservation
         anchor: center
-        offset_x: -78
-        offset_y: 0
-        width: 117
-        height: 149
+        offset_x: -80
+        offset_y: -26
+        width: 94
+        height: 119
         z_index: 40
         interactive: true
         asset:
@@ -1034,10 +1058,10 @@ elements:
           pressed: sbs06a
       - id: SpellbookPageSpiritSpellHeroism
         anchor: center
-        offset_x: 218
-        offset_y: 144
-        width: 93
-        height: 135
+        offset_x: -211
+        offset_y: 77
+        width: 70
+        height: 101
         z_index: 40
         interactive: true
         asset:
@@ -1046,10 +1070,10 @@ elements:
           pressed: sbs07a
       - id: SpellbookPageSpiritSpellSpiritlash
         anchor: center
-        offset_x: 91
-        offset_y: 160
-        width: 127
-        height: 115
+        offset_x: 74
+        offset_y: 143
+        width: 119
+        height: 108
         z_index: 40
         interactive: true
         asset:
@@ -1058,10 +1082,10 @@ elements:
           pressed: sbs08a
       - id: SpellbookPageSpiritSpellRaisedead
         anchor: center
-        offset_x: -204
-        offset_y: 117
-        width: 153
-        height: 126
+        offset_x: 202
+        offset_y: 166
+        width: 125
+        height: 103
         z_index: 40
         interactive: true
         asset:
@@ -1070,10 +1094,10 @@ elements:
           pressed: sbs09a
       - id: SpellbookPageSpiritSpellSharedlife
         anchor: center
-        offset_x: -219
-        offset_y: -19
-        width: 121
-        height: 145
+        offset_x: -212
+        offset_y: -30
+        width: 93
+        height: 112
         z_index: 40
         interactive: true
         asset:
@@ -1082,16 +1106,40 @@ elements:
           pressed: sbs10a
       - id: SpellbookPageSpiritSpellResurrection
         anchor: center
-        offset_x: -126
-        offset_y: 170
-        width: 219
-        height: 123
+        offset_x: -143
+        offset_y: 177
+        width: 171
+        height: 96
         z_index: 40
         interactive: true
         asset:
           default: sbs11b
           highlighted: sbs11a
           pressed: sbs11a
+      - id: SpellbookPageSpiritSpellSpiritarrow
+        anchor: center
+        offset_x: 202
+        offset_y: 62
+        width: 100
+        height: 100
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbs12b
+          highlighted: sbs12a
+          pressed: sbs12a
+      - id: SpellbookPageSpiritSpellGuardianangel
+        anchor: center
+        offset_x: -92
+        offset_y: 81
+        width: 93
+        height: 93
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbs13b
+          highlighted: sbs13a
+          pressed: sbs13a
       - id: SpellbookPageMindSpellTelepathy
         anchor: center
         offset_x: 205
@@ -1358,10 +1406,10 @@ elements:
           pressed: sbb11a
       - id: SpellbookPageLightSpellLightbolt
         anchor: center
-        offset_x: -150
-        offset_y: 44
-        width: 231
-        height: 87
+        offset_x: -153
+        offset_y: 40
+        width: 208
+        height: 78
         z_index: 40
         interactive: true
         asset:
@@ -1370,10 +1418,10 @@ elements:
           pressed: sbl01a
       - id: SpellbookPageLightSpellDestroyundead
         anchor: center
-        offset_x: 76
-        offset_y: -25
-        width: 108
-        height: 148
+        offset_x: 73
+        offset_y: -42
+        width: 82
+        height: 112
         z_index: 40
         interactive: true
         asset:
@@ -1382,10 +1430,10 @@ elements:
           pressed: sbl02a
       - id: SpellbookPageLightSpellDispelmagic
         anchor: center
-        offset_x: -78
-        offset_y: 142
-        width: 120
-        height: 141
+        offset_x: -80
+        offset_y: 151
+        width: 107
+        height: 125
         z_index: 40
         interactive: true
         asset:
@@ -1394,10 +1442,10 @@ elements:
           pressed: sbl03a
       - id: SpellbookPageLightSpellParalyze
         anchor: center
-        offset_x: -86
-        offset_y: -97
-        width: 128
-        height: 205
+        offset_x: -84
+        offset_y: -103
+        width: 115
+        height: 185
         z_index: 40
         interactive: true
         asset:
@@ -1406,10 +1454,10 @@ elements:
           pressed: sbl04a
       - id: SpellbookPageLightSpellSummonwisp
         anchor: center
-        offset_x: 66
-        offset_y: 136
-        width: 104
-        height: 176
+        offset_x: -211
+        offset_y: 152
+        width: 79
+        height: 134
         z_index: 40
         interactive: true
         asset:
@@ -1418,10 +1466,10 @@ elements:
           pressed: sbl05a
       - id: SpellbookPageLightSpellDayofthegods
         anchor: center
-        offset_x: 197
-        offset_y: 164
-        width: 136
-        height: 132
+        offset_x: 205
+        offset_y: 165
+        width: 110
+        height: 107
         z_index: 40
         interactive: true
         asset:
@@ -1430,10 +1478,10 @@ elements:
           pressed: sbl06a
       - id: SpellbookPageLightSpellPrismaticlight
         anchor: center
-        offset_x: 201
-        offset_y: -70
-        width: 136
-        height: 94
+        offset_x: 198
+        offset_y: -54
+        width: 120
+        height: 83
         z_index: 40
         interactive: true
         asset:
@@ -1442,8 +1490,8 @@ elements:
           pressed: sbl07a
       - id: SpellbookPageLightSpellDayofprotection
         anchor: center
-        offset_x: 122
-        offset_y: -155
+        offset_x: 130
+        offset_y: -153
         width: 118
         height: 102
         z_index: 40
@@ -1454,10 +1502,10 @@ elements:
           pressed: sbl08a
       - id: SpellbookPageLightSpellHourofpower
         anchor: center
-        offset_x: -224
-        offset_y: 153
-        width: 113
-        height: 119
+        offset_x: 77
+        offset_y: 163
+        width: 96
+        height: 101
         z_index: 40
         interactive: true
         asset:
@@ -1466,10 +1514,10 @@ elements:
           pressed: sbl09a
       - id: SpellbookPageLightSpellSunray
         anchor: center
-        offset_x: -199
+        offset_x: -208
         offset_y: -46
-        width: 164
-        height: 93
+        width: 133
+        height: 75
         z_index: 40
         interactive: true
         asset:
@@ -1478,22 +1526,34 @@ elements:
           pressed: sbl10a
       - id: SpellbookPageLightSpellDivineintervention
         anchor: center
-        offset_x: 197
-        offset_y: 34
-        width: 129
-        height: 118
+        offset_x: 203
+        offset_y: 50
+        width: 108
+        height: 99
         z_index: 40
         interactive: true
         asset:
           default: sbl11b
           highlighted: sbl11a
           pressed: sbl11a
+      - id: SpellbookPageLightSpellCreatefood
+        anchor: center
+        offset_x: 75
+        offset_y: 64
+        width: 94
+        height: 94
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbl12b
+          highlighted: sbl12a
+          pressed: sbl12a
       - id: SpellbookPageDarkSpellReanimate
         anchor: center
-        offset_x: 167
-        offset_y: -153
-        width: 165
-        height: 107
+        offset_x: 177
+        offset_y: -144
+        width: 132
+        height: 86
         z_index: 40
         interactive: true
         asset:
@@ -1502,10 +1562,10 @@ elements:
           pressed: sbdk01a
       - id: SpellbookPageDarkSpellToxiccloud
         anchor: center
-        offset_x: -75
-        offset_y: -135
-        width: 128
-        height: 134
+        offset_x: -80
+        offset_y: -137
+        width: 118
+        height: 123
         z_index: 40
         interactive: true
         asset:
@@ -1514,10 +1574,10 @@ elements:
           pressed: sbdk02a
       - id: SpellbookPageDarkSpellVampiricweapon
         anchor: center
-        offset_x: 215
-        offset_y: 134
-        width: 121
-        height: 185
+        offset_x: 70
+        offset_y: 37
+        width: 94
+        height: 144
         z_index: 40
         interactive: true
         asset:
@@ -1526,10 +1586,10 @@ elements:
           pressed: sbdk03a
       - id: SpellbookPageDarkSpellShrinkingray
         anchor: center
-        offset_x: 82
-        offset_y: 156
-        width: 146
-        height: 146
+        offset_x: 72
+        offset_y: 169
+        width: 112
+        height: 112
         z_index: 40
         interactive: true
         asset:
@@ -1538,10 +1598,10 @@ elements:
           pressed: sbdk04a
       - id: SpellbookPageDarkSpellShrapmetal
         anchor: center
-        offset_x: -201
-        offset_y: 85
-        width: 149
-        height: 94
+        offset_x: -207
+        offset_y: 47
+        width: 130
+        height: 82
         z_index: 40
         interactive: true
         asset:
@@ -1550,10 +1610,10 @@ elements:
           pressed: sbdk05a
       - id: SpellbookPageDarkSpellControlundead
         anchor: center
-        offset_x: 50
-        offset_y: -119
-        width: 87
-        height: 201
+        offset_x: 65
+        offset_y: -120
+        width: 71
+        height: 165
         z_index: 40
         interactive: true
         asset:
@@ -1562,10 +1622,10 @@ elements:
           pressed: sbdk06a
       - id: SpellbookPageDarkSpellPainreflection
         anchor: center
-        offset_x: 85
-        offset_y: 40
-        width: 158
-        height: 120
+        offset_x: 199
+        offset_y: 159
+        width: 126
+        height: 96
         z_index: 40
         interactive: true
         asset:
@@ -1574,10 +1634,10 @@ elements:
           pressed: sbdk07a
       - id: SpellbookPageDarkSpellDarkgrasp
         anchor: center
-        offset_x: -81
-        offset_y: 7
-        width: 112
-        height: 133
+        offset_x: -84
+        offset_y: 12
+        width: 105
+        height: 125
         z_index: 40
         interactive: true
         asset:
@@ -1586,10 +1646,10 @@ elements:
           pressed: sbdk08a
       - id: SpellbookPageDarkSpellDragonbreath
         anchor: center
-        offset_x: -204
-        offset_y: -35
-        width: 164
-        height: 102
+        offset_x: -206
+        offset_y: -43
+        width: 131
+        height: 82
         z_index: 40
         interactive: true
         asset:
@@ -1598,10 +1658,10 @@ elements:
           pressed: sbdk09a
       - id: SpellbookPageDarkSpellArmageddon
         anchor: center
-        offset_x: 197
-        offset_y: -42
-        width: 143
-        height: 121
+        offset_x: 198
+        offset_y: -47
+        width: 122
+        height: 103
         z_index: 40
         interactive: true
         asset:
@@ -1610,16 +1670,40 @@ elements:
           pressed: sbdk10a
       - id: SpellbookPageDarkSpellSouldrinker
         anchor: center
-        offset_x: -124
-        offset_y: 173
-        width: 167
-        height: 107
+        offset_x: -91
+        offset_y: 159
+        width: 145
+        height: 93
         z_index: 40
         interactive: true
         asset:
           default: sbdk11b
           highlighted: sbdk11a
           pressed: sbdk11a
+      - id: SpellbookPageDarkSpellFingerofdeath
+        anchor: center
+        offset_x: -217
+        offset_y: 152
+        width: 105
+        height: 105
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbdk12b
+          highlighted: sbdk12a
+          pressed: sbdk12a
+      - id: SpellbookPageDarkSpellMoonray
+        anchor: center
+        offset_x: 198
+        offset_y: 56
+        width: 101
+        height: 101
+        z_index: 40
+        interactive: true
+        asset:
+          default: sbdk13b
+          highlighted: sbdk13a
+          pressed: sbdk13a
       - id: SpellbookPageDarkElfSpellGlamour
         anchor: center
         offset_x: -111

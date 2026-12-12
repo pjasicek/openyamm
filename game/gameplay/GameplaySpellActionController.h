@@ -74,7 +74,8 @@ public:
     static bool prepareViewModelCast(
         GameplayScreenRuntime &runtime,
         const Character &caster,
-        const std::string &spellName);
+        const std::string &spellName,
+        std::optional<size_t> orderTarget = std::nullopt);
 
     static AttackCastResult tryBeginAttackCast(
         GameplayScreenRuntime &runtime,

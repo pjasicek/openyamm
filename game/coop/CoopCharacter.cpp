@@ -318,6 +318,7 @@ Party::Snapshot mergeGuestCharacter(
         withHostChange(baseRules.heldFood, hostRules.heldFood, put.rulesetState.heldFood);
 
     // The host's alone: these follow its world and its clock.
+    merged.rulesetState.createdFoodDay = hostRules.createdFoodDay;
     merged.campaign = {};
     merged.adventurersInnMembers = host.adventurersInnMembers;
     merged.hiredNpcFollowers = host.hiredNpcFollowers;

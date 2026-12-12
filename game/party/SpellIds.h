@@ -179,6 +179,13 @@ enum class SpellId : uint32_t
     // MAW solo run with talents, where the Fury page shows Terrify in Cleave's place and Whirlwind in Frenzy's.
     FuryTerrify = 161,
     FuryWhirlwind = 162,
+    RingOfFire = 163,
+    FireBlast = 164,
+    SpiritArrow = 165,
+    GuardianAngel = 166,
+    CreateFood = 167,
+    FingerOfDeath = 169,
+    MoonRay = 170,
 };
 
 constexpr uint32_t spellIdValue(SpellId spellId)

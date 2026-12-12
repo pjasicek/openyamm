@@ -177,7 +177,7 @@ std::string houseShopLedgerSpellbookLine(const ItemDefinition &definition)
 
     // MM6-MM8 spells by their place in the school: 1-4 Normal, 5-7 Expert, 8-10 Master, 11 Grandmaster. Every school
     // range starts one after a multiple of eleven (Arcane at 133), so the place is the id modulo eleven.
-    const int place = (*spell - 1) % SpellsPerSchool + 1;
+    const int place = (spellTierSlot(*spell) - 1) % SpellsPerSchool + 1;
     const char *pMastery = place <= 4 ? "Normal" : place <= 7 ? "Expert" : place <= 10 ? "Master" : "Grandmaster";
     const std::string skill = std::string(houseShopLedgerCategoryLabel(*houseShopLedgerSpellSchoolOf(definition)))
         + " Magic";
@@ -325,7 +325,7 @@ HouseShopLedgerModel buildHouseShopLedgerModel(
         newRow.category = houseShopLedgerCategoryOf(*pDefinition);
         newRow.school = houseShopLedgerSpellSchoolOf(*pDefinition);
         newRow.kind = houseShopLedgerKindOf(*pDefinition);
-        newRow.spellNumber = houseShopLedgerSpellNumber(*pDefinition).value_or(0);
+        newRow.spellNumber = spellTierSlot(houseShopLedgerSpellNumber(*pDefinition).value_or(0));
         allRows.push_back(std::move(newRow));
     }
 

@@ -603,7 +603,8 @@ public:
         float partyY,
         float partyZ,
         uint32_t sourcePartyMemberIndex,
-        bool critical) override
+        bool critical,
+        bool = false) override
     {
         (void)actorIndex;
         (void)spellId;

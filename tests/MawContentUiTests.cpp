@@ -1730,7 +1730,7 @@ TEST_CASE("MAW prices a world's spellbook as its own book of the same spell")
     // the Arcane Power Draw: the MM8 book (2209) at MAW's price and MM9's (10896).
     REQUIRE(itemTable.load(assetFileSystem,
         {row(408, "40000", "S9"), row(10909, "2000", "S9"), row(10910, "3000", "S10"), row(2209, "12000", "S140"),
-            row(10896, "5000", "S140")},
+            row(10896, "5000", "S140"), row(2250, "400", "S167"), row(10885, "1500", "S167")},
         {}));
 
     RulesetOptions insanityOptions;
@@ -1759,6 +1759,11 @@ TEST_CASE("MAW prices a world's spellbook as its own book of the same spell")
     // An Arcane world book takes the MM8 Arcane book's price, and the multiplier of its place (Power Draw, 8th: x10).
     CHECK_EQ(price(plain, 10896), price(plain, 2209));
     CHECK_EQ(price(insanity, 10896), 10 * price(plain, 2209));
+    // MM9's Create Food uses the MAW price and progression of the restored MM8 book.
+    CHECK_EQ(price(plain, 10885), price(plain, 2250));
+    CHECK_EQ(price(insanity, 10885), price(insanity, 2250));
+    CHECK_EQ(plain.gameRules().items.itemValue(item(10885), *itemTable.get(10885), nullptr, nullptr, 1),
+        plain.gameRules().items.itemValue(item(2250), *itemTable.get(2250), nullptr, nullptr, 1));
     // Without a MAW book of that spell the world's book keeps its own value.
     CHECK_EQ(price(plain, 10910), standardGameRules().items.shopBuyValue(item(10910), *itemTable.get(10910),
         nullptr, nullptr));

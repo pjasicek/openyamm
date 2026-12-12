@@ -442,7 +442,6 @@ public:
         }
     }
 
-protected:
     struct Segment
     {
         float x1;
@@ -495,6 +494,7 @@ protected:
         m_context.submitHudQuadBatch(quads);
     }
 
+protected:
     GameplayScreenRuntime &m_context;
     GameplayResolvedHudLayoutElement m_page;
 };

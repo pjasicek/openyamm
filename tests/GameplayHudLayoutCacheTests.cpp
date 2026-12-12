@@ -25,6 +25,7 @@ elements:
     children:
       - {id: FollowerChild, anchor: InsideTopLeft, z_index: 1}
   - {id: OutdoorFollowerToggle, anchor: TopLeft}
+  - {id: OutdoorGuardianAngelBuffIcon, anchor: TopLeft}
   - {id: Unrelated, anchor: TopLeft}
 )"));
     GameplayHudLayoutCache cache;
@@ -43,6 +44,10 @@ elements:
     CHECK_FALSE(find("FollowerChild").visibleIn(GameplayHudLayoutMode::Widescreen, false));
     CHECK(find("FollowerChild").visibleIn(GameplayHudLayoutMode::Widescreen, true));
     CHECK(find("OutdoorFollowerToggle").visibleIn(GameplayHudLayoutMode::Widescreen, false));
+    const GameplayHudLayoutEntry &angel = find("OutdoorGuardianAngelBuffIcon");
+    CHECK(angel.visibleIn(GameplayHudLayoutMode::Widescreen, false));
+    REQUIRE(angel.pIndicator != nullptr);
+    CHECK(angel.pIndicator->buff == PartyBuffId::GuardianAngel);
     CHECK(std::none_of(entries.begin(), entries.end(), [](const GameplayHudLayoutEntry &entry)
         { return entry.pLayout->id == "Unrelated" || entry.pLayout->id == "OutdoorBasebar"; }));
     CHECK(std::is_sorted(entries.begin(), entries.end(), [](const GameplayHudLayoutEntry &a,

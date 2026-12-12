@@ -54,7 +54,7 @@ constexpr uint32_t ProjectileFxBloodRed = 0xff0000f0u;
 constexpr uint32_t ProjectileFxRed = 0xff0000ffu;
 constexpr uint32_t ProjectileFxWhite = 0xffffffffu;
 
-constexpr std::array<std::string_view, 82> ProjectileRecipeNames = {
+constexpr std::array<std::string_view, 84> ProjectileRecipeNames = {
     "none",
     "fire_bolt",
     "fireball",
@@ -134,6 +134,8 @@ constexpr std::array<std::string_view, 82> ProjectileRecipeNames = {
     "runes_thunder_bolt",
     "fury_terrify",
     "fury_whirlwind",
+    "fire_blast",
+    "spirit_arrow",
     "generic_particle_trail",
     "generic_fire_trail",
     "generic_line_trail",
@@ -707,9 +709,13 @@ ProjectileRecipe classifyProjectileRecipe(
     const std::string &spriteName,
     uint16_t objectFlags)
 {
-    // The Arcane spells borrow Mind Blast's and Psychic Shock's objects: their spell decides before the names.
+    // Several schools borrow other missiles' objects. Their spell decides before the names.
     switch (spellIdFromValue(uint32_t(std::max(0, spellId))))
     {
+        case SpellId::FireBlast:
+            return ProjectileRecipe::FireBlast;
+        case SpellId::SpiritArrow:
+            return ProjectileRecipe::SpiritArrow;
         case SpellId::ArcaneMagicArrow:
             return ProjectileRecipe::ArcaneMagicArrow;
         case SpellId::ArcaneForceWave:
@@ -1165,6 +1171,12 @@ const ProjectileFxRecipe &projectileFxRecipe(ProjectileRecipe recipe)
         ProjectileFxWhite,
         0.0f,
         true);
+    static const ProjectileFxRecipe fireBlast = makeProjectileFxRecipe(
+        ProjectileFxPrimitive::SpellMesh, ProjectileFxPrimitive::SpellMesh, ProjectileFxMaterial::None,
+        ProjectileFxMaterial::None, 0xff236bffu, 104.0f, false);
+    static const ProjectileFxRecipe spiritArrow = makeProjectileFxRecipe(
+        ProjectileFxPrimitive::SpellMesh, ProjectileFxPrimitive::SpellMesh, ProjectileFxMaterial::None,
+        ProjectileFxMaterial::None, 0xffffce98u, 94.0f, false);
     static const ProjectileFxRecipe fireTrailRecipe = makeProjectileFxRecipe(
         ProjectileFxPrimitive::HangingTrail,
         ProjectileFxPrimitive::SingleCollisionBurst,
@@ -1426,6 +1438,10 @@ const ProjectileFxRecipe &projectileFxRecipe(ProjectileRecipe recipe)
 
     switch (recipe)
     {
+    case ProjectileRecipe::FireBlast:
+        return fireBlast;
+    case ProjectileRecipe::SpiritArrow:
+        return spiritArrow;
     case ProjectileRecipe::FireBolt:
     case ProjectileRecipe::MonsterFireBolt:
         return fireTrailRecipe;

@@ -551,6 +551,10 @@ bool GameplaySpellService::tryResolveQuickCastRequest(
                 return actorIndex && PartySpellSystem::isUsableSpellActorTarget(*pWorldRuntime, *actorIndex, true);
             };
             request.targetActorIndex = targetQueries.preferredActorIndex;
+            if (request.targetActorIndex && isSpellId(request.spellId, SpellId::FingerOfDeath))
+            {
+                return usable(request.targetActorIndex);
+            }
 
             if (!usable(request.targetActorIndex))
             {
@@ -1174,6 +1178,12 @@ void GameplaySpellService::applySuccessFeedback(
         runtime.closeUtilitySpellOverlayAfterSpellResolution(request.spellId);
     }
 
+    // The host checks the food cap and today's use again and returns its own gain, chime and status.
+    if (m_session.coopReplica() && isSpellId(request.spellId, SpellId::CreateFood))
+    {
+        return;
+    }
+
     runtime.triggerPortraitFaceAnimation(request.casterMemberIndex, FaceAnimationId::CastSpell);
     runtime.playSpeechReaction(request.casterMemberIndex, SpeechId::CastSpell, false);
     runtime.noteSpellCast();
@@ -1184,6 +1194,7 @@ void GameplaySpellService::applySuccessFeedback(
     }
 
     m_session.gameplayFxService().triggerPortraitSpellFx(result);
+    m_session.gameplayFxService().triggerSpellHud(request.spellId, result.affectedCharacterIndices);
     if (result.screenOverlayRequest.has_value())
     {
         m_session.gameplayFxService().triggerGameplayScreenOverlay(*result.screenOverlayRequest);
@@ -1249,6 +1260,12 @@ void GameplaySpellService::applyFailureFeedback(
         runtime.closeUtilitySpellOverlayAfterSpellResolution(request.spellId);
     }
 
+    if (isSpellId(request.spellId, SpellId::CreateFood) && result.status == PartySpellCastStatus::Failed
+        && result.recoverySeconds == 0.0f)
+    {
+        runtime.setStatusBarEvent(result.statusText);
+        return;
+    }
     runtime.triggerSpellFailureFeedback(request.casterMemberIndex, result.statusText);
 }
 }

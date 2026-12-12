@@ -10,10 +10,10 @@ namespace
 {
 // The Arcane school's damaging spells (Magic Arrow, Force Wave, Spell Reaver, Arcane Missiles, Warding Rune, Power
 // Draw, Mana Storm: 133, 134, 137-140, 142) follow MAW's own; Silence (135) and Arcane Cage (141) are crowd control.
-constexpr std::array<uint32_t, 44> DamageSpells = {
+constexpr std::array<uint32_t, 49> DamageSpells = {
     2, 6, 7, 8, 9, 10, 11, 15, 18, 20, 22, 24, 26, 29, 32, 37, 39, 41, 43,
     44, 52, 59, 65, 70, 76, 78, 79, 84, 87, 90, 93, 97, 98, 99, 103, 111, 123,
-    133, 134, 137, 138, 139, 140, 142,
+    133, 134, 137, 138, 139, 140, 142, 163, 164, 165, 169, 170,
 };
 constexpr std::array<uint32_t, 6> HealSpells = {49, 54, 55, 68, 74, 77};
 constexpr std::array<uint32_t, 15> CrowdControlSpells = {

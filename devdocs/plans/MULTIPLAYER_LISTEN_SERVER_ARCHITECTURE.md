@@ -1326,7 +1326,7 @@ guest's game gets the character again.
 | --- | --- | --- |
 | Walks, jumps, flies | Its own game | The host takes the place it is told. No speed check yet |
 | Attacks, shoots, uses a talent | Its own game: the aim, the roll and the number over the monster | What it does to the map goes to the host as calls (melee damage, a missile, a stun, a push ...), which the host runs for that player if the monster is within reach |
-| Casts a spell | The host | The guest's game tries it on a copy first, for the answer on screen and the targeting |
+| Casts a spell | The host | The guest tries it on a copy for targeting. In protocol 32, the host rolls once and consumes held utility scrolls. `Outcome` carries Create Food's gain and which Moon Ray portraits to light. `WorldLooks` carries Ring of Fire's radius, Moon Ray's victims and Finger of Death's caster, chest position and outcome. |
 | Uses a door, an NPC, a chest, a corpse, a thing on the ground | The host | With that player's place and facing |
 | Talks | The host | It keeps a dialogue for every guest and runs each choice; the guest's game shows the same conversation |
 | Shops | The host for the stock (buy, steal, reroll); its own game for its own things (sell, identify, repair) | The host opens the stock screen for the player and the guest's game shows it |

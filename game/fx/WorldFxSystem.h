@@ -13,6 +13,7 @@
 #include "game/items/WorldItemShape.h"
 #include "game/fx/ProjectileModelBindings.h"
 #include "game/fx/SpellAuraEffectBindings.h"
+#include "game/fx/SpellGeometry.h"
 #include "game/fx/WaterRippleRuntime.h"
 #include "game/fx/import/EffectResourceLibrary.h"
 #include "game/gameplay/ActorModelPresentation.h"
@@ -40,6 +41,7 @@ class AssetFileSystem;
 
 namespace OpenYAMM::Game
 {
+struct ReplicaWorldLook;
 class GameSession;
 class GameAudioSystem;
 class IGameplayWorldRuntime;
@@ -266,6 +268,8 @@ public:
     void updateParticles(float deltaSeconds, bool paused);
     void syncProjectileFx(GameSession &session, float deltaSeconds, bool refreshSpatialFx);
     void triggerPartySpellFx(const PartySpellCastResult &result);
+    void spawnSpellGeometry(const ReplicaWorldLook &look, const IGameplayWorldRuntime &world);
+    const SpellGeometry &spellGeometry() const { return m_spellGeometry; }
     void setShadowsEnabled(bool enabled);
     // A debuff's onset on a creature: the enhanced style plays its bound aura effect (engine/effects/spell_auras.yml),
     // following the creature when its index is given; otherwise the procedural aura particles.
@@ -1069,6 +1073,7 @@ private:
     std::vector<WorldFxLightEmitter> m_lightEmitters;
     std::vector<WorldFxContactShadow> m_contactShadows;
     std::vector<WorldFxSegmentProjectile> m_segmentProjectiles;
+    SpellGeometry m_spellGeometry;
     std::unordered_map<uint32_t, ProjectileFxTrailState> m_projectileTrailStates;
     std::unordered_map<uint32_t, PersistentImpactLight> m_persistentImpactLights;
     std::unordered_set<uint32_t> m_seenImpactIds;

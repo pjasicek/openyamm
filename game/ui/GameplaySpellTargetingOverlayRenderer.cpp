@@ -1,4 +1,5 @@
 #include "game/ui/GameplaySpellTargetingOverlayRenderer.h"
+#include "engine/Localization.h"
 
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/GameplaySpellService.h"
@@ -10,6 +11,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 
 namespace OpenYAMM::Game
 {
@@ -113,6 +115,44 @@ void GameplaySpellTargetingOverlayRenderer::renderPendingSpellTargetingOverlay(
     promptRect.height = std::round(24.0f * overlayScale);
     promptRect.scale = overlayScale;
     context.renderLayoutLabel(promptLayout, promptRect, prompt);
+
+    if (isSpellId(pendingSpellCast.spellId, SpellId::FingerOfDeath))
+    {
+        const IGameplayWorldRuntime *pWorld = context.worldRuntime();
+        const Party *pParty = context.partyReadOnly();
+        const std::optional<size_t> actor = pWorld ? pWorld->spellActionHoveredActorIndex() : std::nullopt;
+        if (!pParty || !actor)
+        {
+            return;
+        }
+        const auto preview = PartySpellSystem::fingerOfDeathPreview(
+            *pParty, pendingSpellCast.casterMemberIndex, *pWorld, *actor,
+            spellService.makePendingTargetSelectionRequest());
+        if (!preview)
+        {
+            return;
+        }
+        std::string label;
+        if (preview->fatalChance() > 0)
+        {
+            char percent[16] = {};
+            std::snprintf(percent, sizeof(percent), "%.3g", preview->fatalChance() * 100);
+            label = Engine::tr("{chance}% fatal", {{"chance", percent}});
+        }
+        else
+        {
+            label = preview->woundsOnFailure ? Engine::tr("Wounds") : Engine::tr("Immune");
+        }
+        promptRect.width = std::min(uiViewport.width, 120.0f * overlayScale);
+        promptRect.x = std::clamp(cursorX - promptRect.width * 0.5f, uiViewport.x,
+            uiViewport.x + uiViewport.width - promptRect.width);
+        promptRect.y = cursorY + 18.0f * overlayScale;
+        if (promptRect.y + promptRect.height > uiViewport.y + uiViewport.height)
+        {
+            promptRect.y = cursorY - 18.0f * overlayScale - promptRect.height;
+        }
+        context.renderLayoutLabel(promptLayout, promptRect, label);
+    }
 }
 
 std::optional<GameplaySpellTargetingOverlayRenderer::AreaMarkerVisualPolicy>

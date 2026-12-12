@@ -459,7 +459,7 @@ private:
     void hostHandleCharacterPut(HostPeer &peer, Engine::ByteReader &reader);
     void hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader);
     // What the host did for the peer's player that its game has to show, and where the host put its party.
-    void hostSendOutcome(HostPeer &peer);
+    void hostSendOutcome(HostPeer &peer, const PartySpellCastResult *pSpellHud = nullptr);
     void hostSendMoveOrders();
     void hostSendLootViews(HostPeer &peer);
     void hostSendHouseScreens(HostPeer &peer);

@@ -53,10 +53,11 @@ struct MawDraws
 
 namespace
 {
-// The Arcane school (133-143) and Summoning (144-154) count as spells where MAW's ids up to 131 do.
+// Include later school additions in MAW's spell damage and hit hooks.
 bool appendedSchoolSpell(uint32_t spellId)
 {
-    return spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop) || isSummoningSpell(spellId);
+    return spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop)
+        || isSummoningSpell(spellId) || spellIdInRange(spellId, SpellId::RingOfFire, SpellId::MoonRay);
 }
 
 MawDraws rolledDraws(std::mt19937 &rng)
@@ -303,8 +304,8 @@ constexpr int SparksSpell = 15;
 // id; ours is Soul Drinker's own, 99. The Arcane school adds Force Wave, Spell Reaver, Warding Rune and Mana Storm.
 bool isAreaSpell(uint32_t spellId)
 {
-    static constexpr std::array<uint32_t, 20> AreaSpells = {
-        6, 8, 9, 10, 15, 22, 24, 32, 41, 43, 84, 93, 97, 98, 99, 123, 134, 137, 139, 142,
+    static constexpr std::array<uint32_t, 23> AreaSpells = {
+        6, 8, 9, 10, 15, 22, 24, 32, 41, 43, 84, 93, 97, 98, 99, 123, 134, 137, 139, 142, 163, 164, 170,
     };
     return std::find(AreaSpells.begin(), AreaSpells.end(), spellId) != AreaSpells.end();
 }
@@ -318,7 +319,7 @@ constexpr double SpellstrikeAreaDivisor = 2.5;
 // Shrapmetal (shotgunSpells, Damage.lua:1170-1175).
 bool isShotgunSpell(uint32_t spellId)
 {
-    return spellId == 15 || spellId == 24 || spellId == 32 || spellId == 93;
+    return spellId == 15 || spellId == 24 || spellId == 32 || spellId == 93 || isSpellId(spellId, SpellId::FireBlast);
 }
 
 double unitDraw(std::mt19937 &rng)
@@ -935,10 +936,10 @@ std::optional<MawEnchantRange> artifactHitRange(const MawRules &rules, const Cha
 // The spells MAW rolls itself (spellPowers in zzMaw-Spells.lua, dice in the ruleset's spells.txt), and the Arcane
 // school's damaging spells (devdocs/plans/ARCANE_IMPLEMENTATION.md). Mass Distortion takes a share of the target's HP
 // instead and keeps the engine's handling.
-constexpr std::array<uint32_t, 43> MawDamageSpells = {
+constexpr std::array<uint32_t, 48> MawDamageSpells = {
     2, 6, 7, 8, 9, 10, 11, 15, 18, 20, 22, 24, 26, 29, 32, 37, 39, 41,
     43, 52, 59, 65, 70, 76, 78, 79, 84, 87, 90, 93, 97, 98, 99, 103, 111, 123,
-    133, 134, 137, 138, 139, 140, 142,
+    133, 134, 137, 138, 139, 140, 142, 163, 164, 165, 169, 170,
 };
 
 struct SpellCoefficients
@@ -2674,7 +2675,7 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
     }
     else
     {
-        // OpenYAMM's Arcane spells keep their own dice.
+        // Arcane and restored spells use their own dice with Ascension.
         dice = mawAscendedSpellDice(
             {spell.damageDiceMin, spell.damageDiceSides, spell.damageBase}, ascension, empowerMultiplier);
     }
@@ -2874,6 +2875,15 @@ std::optional<SkillMastery> MawCombatRules::spellChainMastery(int spellId, Skill
     }
 
     return SkillMastery(int(mastery) - 1);
+}
+
+FingerOfDeathOdds MawCombatRules::fingerOfDeathOdds(uint32_t rank, SkillMastery mastery, int,
+    int darkResistance, const ActorRulesetFacts &target) const
+{
+    // MAW caps resistance instead of treating 200 as immune. Ascension only affects the wound.
+    const double perRank = mastery == SkillMastery::Grandmaster ? 0.025 : 0.02;
+    return {std::min(1.0, rank * perRank), resisted(1.0, darkResistance, mawMonsterResistanceBonus(m_rules, target)),
+        true};
 }
 
 int MawCombatRules::rollSpellDamage(const CharacterSpellCast &cast, bool *pCritical) const
@@ -4632,11 +4642,11 @@ void MawCombatRules::applyClassHitEffects(Party &party, const PartyHitOnMonster 
         }
         // Any spell of the four elements that lands on a hostile monster teaches, not only the offensive ones; a
         // friendly one teaches nothing (Damage.lua:156-196, FCOR-2-5).
-        else if (hit.spellId >= 1 && hit.spellId <= 44 && targetHostile(hit))
+        else if (hit.spellId >= 1 && spellTierSlot(hit.spellId) <= 44 && targetHostile(hit))
         {
             const bool insanity = m_rules.options().challengeMode == RulesetChallengeMode::RoadToInsanity
                 || m_rules.options().challengeMode == RulesetChallengeMode::BeyondMadness;
-            member.rulesetState.elementalProgress[size_t((hit.spellId - 1) / 11)] += mawElementalistProgress(
+            member.rulesetState.elementalProgress[(spellTierSlot(hit.spellId) - 1) / 11] += mawElementalistProgress(
                 hit.spellId, hit.pTarget->level, int(party.members().size()), insanity);
         }
 

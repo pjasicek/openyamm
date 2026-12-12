@@ -64,6 +64,8 @@ public:
     // Mass Distortion: 15 % + 0.5 % per point of the target's hit points, less on harder difficulties and bosses, more
     // on monsters above level 250 (SP:1714-1718, 1819-1850).
     std::optional<int> spellDamageOnTarget(const CharacterSpellCast &cast, const SpellTargetState &target) const override;
+    FingerOfDeathOdds fingerOfDeathOdds(uint32_t rank, SkillMastery mastery, int level,
+        int darkResistance, const ActorRulesetFacts &target) const override;
     bool weaponKindMultiplierApplies() const override;
     bool addsWeaponElementalDamage() const override;
     std::optional<int> worldSpellDamage(const CharacterSpellCast &cast) const override;

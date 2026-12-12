@@ -13,6 +13,8 @@ below them, 10889-10899, and copy the engine's MM8 (2202-2212) and MM6 (2224-223
 Since 2026-12-08 those carry the weights of their Dark counterparts, so MM9's Arcane books drop as its Dark
 books do.
 
+The restored MM6 spells (163-170) use 10881-10888 (except 10886), copying the MM8 books 2246-2253 and MM6 books 2262-2269.
+
 The art (level_generation/ui/mm9_spellbooks_20261108/, git-ignored) is listed with its hashes in mm9_spellbook_art.yml;
 import_mm9_items.py installs the icons as icons_x2/mm9_spellbook_<mastery>.png.
 """
@@ -30,10 +32,15 @@ SPELLBOOK_ID_BASE = 10900
 SPELL_COUNT = 99
 ARCANE_SPELLS = range(133, 144)
 ARCANE_SPELLBOOK_ID_BASE = 10889 - ARCANE_SPELLS.start
-BOOK_SPELLS = (*range(1, SPELL_COUNT + 1), *ARCANE_SPELLS)
+RESTORED_SCHOOLS = {
+    163: "Fire", 164: "Fire", 165: "Spirit", 166: "Spirit",
+    167: "Light", 169: "Dark", 170: "Dark",
+}
+RESTORED_SPELLBOOK_ID_BASE = 10881 - 163
+BOOK_SPELLS = (*range(1, SPELL_COUNT + 1), *ARCANE_SPELLS, *RESTORED_SCHOOLS)
 MASTERIES = {"B": "normal", "E": "expert", "M": "master", "G": "grandmaster"}
-MM8_BOOK_IDS = frozenset((*range(400, 800), *range(2202, 2213)))
-MM6_BOOK_IDS = frozenset((*range(1600, 2200), *range(2224, 2235)))
+MM8_BOOK_IDS = frozenset((*range(400, 800), *range(2202, 2213), *range(2246, 2254)))
+MM6_BOOK_IDS = frozenset((*range(1600, 2200), *range(2224, 2235), *range(2262, 2270)))
 ART_MANIFEST = Path(__file__).resolve().with_name("mm9_spellbook_art.yml")
 # A book's source id is its item id - 10000, except where it stands for an MM9 spellbook that scripts name by its MM9
 # id: Eye of the Storm (raw 347) is the Implosion book (import_mm9_items.ENGINE_ITEM_MAPPINGS), and a package's alias
@@ -45,12 +52,20 @@ WORLD_SPELL_NAMES = {21: "Fleet Foot"}
 ICON_SCALE = 2
 
 
+def spellbook_school(spell: int) -> str:
+    if spell in ARCANE_SPELLS:
+        return "Arcane"
+    if spell in RESTORED_SCHOOLS:
+        return RESTORED_SCHOOLS[spell]
+    return ("Fire", "Air", "Water", "Earth", "Spirit", "Mind", "Body", "Light", "Dark")[(spell - 1) // 11]
+
+
 def spellbook_icon(mastery: str) -> str:
     return f"mm9_spellbook_{mastery}"
 
 
 def spell_masteries(spell_rows: list[list[str]]) -> dict[int, str]:
-    """Spell id (1-99, 133-143) -> mastery name, from spells.txt's required mastery column (24; empty is Normal)."""
+    """Spell id -> mastery name, from spells.txt's required mastery column (24, empty is Normal)."""
     out = {}
     for row in spell_rows:
         if row and row[0].strip().isdigit() and int(row[0]) in BOOK_SPELLS:
@@ -157,4 +172,6 @@ def spellbook_rows(
 
 
 def spellbook_item_id(spell: int) -> int:
+    if spell in RESTORED_SCHOOLS:
+        return RESTORED_SPELLBOOK_ID_BASE + spell
     return (ARCANE_SPELLBOOK_ID_BASE if spell in ARCANE_SPELLS else SPELLBOOK_ID_BASE) + spell

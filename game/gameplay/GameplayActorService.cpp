@@ -281,7 +281,10 @@ GameplayActorService::DirectSpellImpactResult GameplayActorService::resolveDirec
     // (their looks are the area's), Power Draw on its target.
     // Sacrifice Ally's burst from its pet and the Jarl's Thunderclap in its cone are the area's look too; Thunder
     // Rune's lightning jumps with the blow's look.
-    if (resolvedSpellId == SpellId::ArcaneForceWave
+    if (resolvedSpellId == SpellId::RingOfFire
+        || resolvedSpellId == SpellId::FingerOfDeath
+        || resolvedSpellId == SpellId::MoonRay
+        || resolvedSpellId == SpellId::ArcaneForceWave
         || resolvedSpellId == SpellId::ArcaneManaStorm
         || resolvedSpellId == SpellId::ArcaneSpellReaver
         || resolvedSpellId == SpellId::ArcanePowerDraw

@@ -7,7 +7,10 @@
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/ViewModelPoint.h"
 #include "game/party/Party.h"
+#include "game/party/SpellIds.h"
+#include "game/ui/GameplayObsidianPainter.h"
 #include "game/ui/GameplayUiSkin.h"
+#include "game/ui/MinimapClusterLayout.h"
 
 #include "engine/AssetFileSystem.h"
 #include "engine/models/ModelAnimation.h"
@@ -97,6 +100,7 @@ void GameplayFxService::clear()
     m_timeStopLoopInstance = 0;
     m_timeStopTickedSecond = 0;
     m_gameplayScreenOverlayState = {};
+    m_spellHud = {};
     m_blasterMuzzle.reset();
     m_blasterLaunches.clear();
     m_activeProjectilePresentationStates.clear();
@@ -309,6 +313,10 @@ void GameplayFxService::advanceGameplayScreenOverlay(float deltaSeconds)
 {
     updateTimeStopPresentation(deltaSeconds);
     updateChannelSound();
+    if (m_spellHud.spellId && (m_spellHud.elapsed += std::max(0.0f, deltaSeconds)) >= 0.9f)
+    {
+        m_spellHud = {};
+    }
 
     if (m_gameplayScreenOverlayState.remainingSeconds <= 0.0f)
     {
@@ -483,6 +491,118 @@ void GameplayFxService::renderTimeStopOverlay(GameplayScreenRuntime &runtime, in
     runtime.renderHudTextLine(GameplayUiSkin::CombatFontName, alphaBits | 0x00fff0f4u, secondsText,
         std::round(dialX + (shownSize - textWidth) * 0.5f), std::round(dialY + shownSize + textHeight * 0.1f),
         fontScale);
+}
+
+void GameplayFxService::triggerSpellHud(uint32_t spellId, const std::vector<size_t> &healed)
+{
+    if (isSpellId(spellId, SpellId::CreateFood)
+        || isSpellId(spellId, SpellId::GuardianAngel) || (isSpellId(spellId, SpellId::MoonRay) && !healed.empty()))
+    {
+        m_spellHud = {spellId, 0.0f, healed};
+    }
+}
+
+void GameplayFxService::renderSpellHud(GameplayScreenRuntime &runtime, int width, int height) const
+{
+    if (!m_spellHud.spellId || width <= 0 || height <= 0)
+    {
+        return;
+    }
+
+    const SpellId spell = spellIdFromValue(m_spellHud.spellId);
+    const float t = m_spellHud.elapsed;
+    const float scale = std::min(width / 640.0f, height / 480.0f);
+    GameplayObsidianPainter ink(runtime, {0, 0, float(width), float(height), scale});
+    std::vector<GameplayObsidianPainter::Segment> lines;
+    constexpr uint32_t Gold = 0xff4ccaff;
+    constexpr uint32_t Ivory = 0xffd5faff;
+
+    if (spell == SpellId::GuardianAngel || spell == SpellId::MoonRay)
+    {
+        const Party *pParty = runtime.partyReadOnly();
+        const float pulse = std::sin(Pi * t / 0.9f);
+        for (size_t i = 0; pParty && i < pParty->combatantCount(); ++i)
+        {
+            if (spell == SpellId::MoonRay && std::ranges::find(m_spellHud.healed, i) == m_spellHud.healed.end())
+            {
+                continue;
+            }
+            const auto portrait = runtime.resolvePartyPortraitRect(width, height, i);
+            if (!portrait)
+            {
+                continue;
+            }
+            const float cx = (portrait->x + portrait->width * 0.5f) / scale;
+            const float r = portrait->width * 0.47f / scale;
+            const float y = portrait->y / scale;
+            if (spell == SpellId::MoonRay)
+            {
+                const float sweep = y + (1 - t / 0.9f) * portrait->height / scale;
+                for (int j = -10; j < 10; ++j)
+                {
+                    const float a = j * 0.1f;
+                    const float b = a + 0.1f;
+                    lines.push_back({cx + r * a * pulse, sweep - r * a * a * 0.4f,
+                        cx + r * b * pulse, sweep - r * b * b * 0.4f});
+                }
+            }
+            else
+            {
+                for (const float side : {-1.0f, 1.0f})
+                {
+                    // Fan the flight feathers from a curved leading edge above each portrait.
+                    const float span = side * r * pulse;
+                    const float lift = r * pulse;
+                    const float root = y - 0.18f * lift;
+                    for (int j = 0; j < 5; ++j)
+                    {
+                        const float bendX = cx + span * (0.43f - 0.06f * j);
+                        const float bendY = root - lift * (0.78f - 0.18f * j);
+                        const float tipX = cx + span * (1.22f - 0.13f * j);
+                        const float tipY = root - lift * (1.24f - 0.31f * j);
+                        lines.push_back({cx, root, bendX, bendY});
+                        lines.push_back({bendX, bendY, tipX, tipY});
+                        lines.push_back({tipX, tipY, bendX + span * 0.17f, bendY + lift * 0.11f});
+                    }
+                }
+            }
+        }
+        ink.lines(lines, spell == SpellId::MoonRay ? 0xbaffb258 : Gold, 2.4f);
+        ink.lines(lines, Ivory, 0.85f);
+        return;
+    }
+
+    const auto frame = runtime.resolveHudLayoutElement("OutdoorMinimapFrame", width, height, 0, 0);
+    if (!frame)
+    {
+        return;
+    }
+    const MinimapCluster::Rect segment = MinimapCluster::foodSegment();
+    const float x = (frame->x + segment.centerX() * frame->scale) / scale;
+    const float y = (frame->y + segment.centerY() * frame->scale) / scale;
+    const float growth = std::sin(Pi * t / 0.9f);
+    const float stem = y + growth * 35;
+    lines.push_back({x, stem, x, stem - growth * 25});
+    for (int i = 0; i < 5; ++i)
+    {
+        const float joint = stem - growth * (6 + i * 4);
+        for (const float side : {-1.0f, 1.0f})
+        {
+            lines.push_back({x, joint, x + side * growth * (6 - i), joint - 6 * growth});
+        }
+    }
+    ink.lines(lines, Gold, 2.7f);
+    ink.lines(lines, Ivory, 1.1f);
+    for (int i = 0; i < 6; ++i)
+    {
+        const float u = (t - 0.32f - i * 0.045f) / 0.32f;
+        if (u >= 0 && u < 1)
+        {
+            const float grainX = x + (i % 2 ? 1 : -1) * (1 - u) * (5 + 6 * std::sin(Pi * u));
+            const float grainY = y + (1 - u) * (15 + 2 * i);
+            ink.ellipse(ink.solid(Gold), ink.rect(grainX - 1, grainY - 2, 2, 4));
+        }
+    }
 }
 
 void GameplayFxService::renderGameplayScreenOverlay(

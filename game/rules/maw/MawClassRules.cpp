@@ -483,7 +483,7 @@ void MawClassRules::update(Party &party, const IGameplayWorldRuntime &world, flo
 
             for (const uint32_t spellId : member.knownSpellIds)
             {
-                if (spellId >= 100)
+                if (spellTierSlot(spellId) >= 100)
                 {
                     spells.insert(spellId);
                 }
@@ -507,7 +507,7 @@ void MawClassRules::update(Party &party, const IGameplayWorldRuntime &world, flo
 
             for (const uint32_t spellId : member.knownSpellIds)
             {
-                if (spellId > 44)
+                if (spellTierSlot(spellId) > 44)
                 {
                     spells.insert(spellId);
                 }
@@ -1121,7 +1121,7 @@ bool mawFocusSpell(uint32_t spellId)
 {
     constexpr uint32_t MassDistortion = 44;
     constexpr uint32_t Resurrection = 55;
-    const bool schoolSpell = (spellId >= 1 && spellId <= 99)
+    const bool schoolSpell = (spellId >= 1 && spellTierSlot(spellId) <= 99)
         || spellIdInRange(spellId, SpellId::ArcaneMagicArrow, SpellId::ArcaneTimeStop) || isSummoningSpell(spellId);
     return schoolSpell && spellId != MassDistortion && spellId != Resurrection;
 }

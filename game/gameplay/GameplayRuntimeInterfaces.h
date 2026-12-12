@@ -807,6 +807,8 @@ struct GameplayPartyAttackActorFacts
     bool hostileToParty = false;
     bool visibleForFallback = false;
     bool lineOfSightToParty = true;
+    // A named, guarded, quest or scripted encounter can be wounded but never executed.
+    bool protectedFromExecution = false;
 };
 
 // A debuff a party member's hit leaves on an actor (MAW's Death Grasp and Icy Touch).
@@ -1015,6 +1017,14 @@ struct ReplicaActorPose
     uint8_t flags = 0;
 };
 
+enum class FingerOfDeathOutcome : uint8_t
+{
+    Invalid,
+    Immune,
+    Wounds,
+    Fatal,
+};
+
 // A Summoner's look a co-op host's world showed, as its guests' replicas show it too
 // (IGameplayWorldRuntime::takeReplicaWorldLooks): a Summoning spell's burst at a point, its look on a pet, or a pet's
 // summoning circle (appearing) or fade at a point.
@@ -1025,6 +1035,7 @@ struct ReplicaWorldLook
         SpellArea,
         ActorBuff,
         PetSummon,
+        FingerOfDeath,
     };
 
     Kind kind = Kind::SpellArea;
@@ -1048,6 +1059,9 @@ struct ReplicaWorldLook
     // Not sent: the guest whose own game already showed the look (its Whirlwind swirl, playGuestWorldLook); the host
     // sends it to the other guests only. LocalPlayer: to every guest.
     PlayerId shownBy = LocalPlayer;
+    // Finger of Death runs from the caster to the victim's chest (x,y,z) as it was before the hit.
+    std::array<float, 3> origin = {};
+    FingerOfDeathOutcome outcome = FingerOfDeathOutcome::Invalid;
 };
 
 // A place the local party stepped on that runs an event (a pressure plate): a replica names it to its host, which
@@ -1779,7 +1793,8 @@ public:
         float partyY,
         float partyZ,
         uint32_t sourcePartyMemberIndex,
-        bool critical) = 0;
+        bool critical,
+        bool execution = false) = 0;
     virtual std::vector<size_t> collectMapActorIndicesWithinRadius(
         float centerX,
         float centerY,
@@ -2230,6 +2245,13 @@ public:
         (void)yawRadians;
         (void)scale;
         (void)soundSeconds;
+    }
+    virtual void spawnFingerOfDeathVisual(
+        std::array<float, 3> origin, std::array<float, 3> chest, FingerOfDeathOutcome outcome)
+    {
+        (void)origin;
+        (void)chest;
+        (void)outcome;
     }
     // The Time Stop on the map as the screen shows it (its dial, tint and sounds): seconds left and its whole length,
     // both 0 when none runs. A co-op guest's replica reads it from its monsters.

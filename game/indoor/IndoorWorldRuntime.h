@@ -608,7 +608,8 @@ public:
         float partyY,
         float partyZ,
         uint32_t sourcePartyMemberIndex,
-        bool critical) override;
+        bool critical,
+        bool execution = false) override;
     std::vector<size_t> collectMapActorIndicesWithinRadius(
         float centerX,
         float centerY,
@@ -762,6 +763,8 @@ public:
         std::string &failureText) override;
     bool tryStartTimeStop(size_t casterMemberIndex, uint32_t skillLevel, std::string &failureText) override;
     std::pair<float, float> timeStopSeconds() const override;
+    void spawnFingerOfDeathVisual(
+        std::array<float, 3> origin, std::array<float, 3> chest, FingerOfDeathOutcome outcome) override;
     void spawnSpellAreaVisual(uint32_t spellId, float x, float y, float z, float yawRadians, float scale = 1.0f,
         float soundSeconds = 0.0f) override;
     bool canActivateWorldHit(

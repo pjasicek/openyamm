@@ -663,6 +663,7 @@ void WorldFxSystem::reset()
     m_projectileTrailStates.clear();
     m_persistentImpactLights.clear();
     m_seenImpactIds.clear();
+    m_spellGeometry = {};
     m_projectileImpactEffectRebinds.clear();
     m_attachedImpactEffects.clear();
     m_actorHoldEffects.clear();
@@ -4533,14 +4534,14 @@ bool WorldFxSystem::projectileShowsNativeSprite(const GameplayProjectilePresenta
         return false;
     }
     const bool classic = projectile.visualMode != GameplayProjectileVisualMode::FxOnly;
-    const ProjectileEffectBinding *pBinding = projectileEffectBinding(
-        FxRecipes::classifyProjectileRecipe(
-            projectile.spellId,
-            projectile.objectName,
-            projectile.objectSpriteName,
-            projectile.objectFlags),
-        projectile.sourceMonsterId,
-        projectile.objectName);
+    const FxRecipes::ProjectileRecipe recipe = FxRecipes::classifyProjectileRecipe(
+        projectile.spellId, projectile.objectName, projectile.objectSpriteName, projectile.objectFlags);
+    if (FxRecipes::projectileFxRecipe(recipe).trailPrimitive == FxRecipes::ProjectileFxPrimitive::SpellMesh)
+    {
+        return false;
+    }
+    const ProjectileEffectBinding *pBinding =
+        projectileEffectBinding(recipe, projectile.sourceMonsterId, projectile.objectName);
     return pBinding != nullptr && pBinding->nativeSprite ? *pBinding->nativeSprite : classic;
 }
 
@@ -4913,6 +4914,7 @@ const Engine::ModelInstanceSystem &WorldFxSystem::models() const
 
 void WorldFxSystem::syncProjectileFx(GameSession &session, float deltaSeconds, bool refreshSpatialFx)
 {
+    m_spellGeometry.advance(deltaSeconds);
     m_pProjectileMonsterTable = &session.data().monsterTable();
     m_pMonsterProjectileTable = &session.data().monsterProjectileTable();
     m_pProjectileObjectTable = &session.data().objectTable();
@@ -4931,6 +4933,33 @@ void WorldFxSystem::syncProjectileFx(GameSession &session, float deltaSeconds, b
     updatePartyAuraEffects(session);
     emitPersistentImpactLights(refreshSpatialFx);
     cleanupSeenProjectileImpactIds(session);
+}
+
+void WorldFxSystem::spawnSpellGeometry(const ReplicaWorldLook &look, const IGameplayWorldRuntime &world)
+{
+    const bx::Vec3 point = {look.x, look.y, look.z};
+    if (look.kind == ReplicaWorldLook::Kind::FingerOfDeath)
+    {
+        m_spellGeometry.fingerOfDeath({look.origin[0], look.origin[1], look.origin[2]}, point, look.outcome);
+    }
+    else if (isSpellId(look.spellId, SpellId::MoonRay))
+    {
+        const float lift = groundLift(std::nullopt, point.x, point.y, point.z);
+        m_spellGeometry.moonRay({point.x, point.y, point.z + lift}, look.height * 100.0f);
+    }
+    else if (isSpellId(look.spellId, SpellId::RingOfFire))
+    {
+        m_spellGeometry.ringOfFire(point, look.height * 100.0f,
+            [&](float x, float y) -> std::optional<float>
+            {
+                const std::optional<float> floor = world.eventFloorHeight(x, y, point.z);
+                if (floor && world.hasClearLineBetween({point.x, point.y, point.z + 32.0f}, {x, y, *floor + 32.0f}))
+                {
+                    return *floor + groundLift(std::nullopt, x, y, *floor);
+                }
+                return std::nullopt;
+            });
+    }
 }
 
 void WorldFxSystem::triggerPartySpellFx(const PartySpellCastResult &result)
@@ -5490,7 +5519,11 @@ void WorldFxSystem::syncProjectileTrails(GameSession &session, bool refreshSpati
             projectileCenterZ - projectile.z,
             {projectile.velocityX, projectile.velocityY, projectile.velocityZ});
 
-        if (!flightEffect && projectileRecipeEmitsTrailParticles(projectile.spellId, recipe))
+        if (FxRecipes::projectileFxRecipe(recipe).trailPrimitive == FxRecipes::ProjectileFxPrimitive::SpellMesh)
+        {
+            m_spellGeometry.flight(projectile, recipe, projectileCenterZ);
+        }
+        else if (!flightEffect && projectileRecipeEmitsTrailParticles(projectile.spellId, recipe))
         {
             const float velocityLength = std::sqrt(
                 projectile.velocityX * projectile.velocityX
@@ -5768,6 +5801,15 @@ void WorldFxSystem::syncProjectileImpacts(GameSession &session)
         }
 
         const bool isNewImpact = m_seenImpactIds.insert(impact.effectId).second;
+        if (pImpactEffect == nullptr
+            && FxRecipes::projectileFxRecipe(recipe).impactPrimitive == FxRecipes::ProjectileFxPrimitive::SpellMesh)
+        {
+            if (isNewImpact)
+            {
+                m_spellGeometry.impact(impact, recipe);
+            }
+            continue;
+        }
 
         // Where the impact effect plays: on the party, in front of its eyes (PartyHitReach). Its loose particles
         // spray from where it struck, mostly out of view.

@@ -4890,6 +4890,10 @@ void OutdoorWorldRuntime::noteMm9ActorHit(
 void OutdoorWorldRuntime::pushProjectileAudioEvent(
     const GameplayProjectileService::ProjectileAudioRequest &request)
 {
+    if (request.alreadyQueued(m_pendingAudioEvents))
+    {
+        return;
+    }
     pushAudioEvent(
         request.soundId,
         request.sourceId,
@@ -19846,6 +19850,10 @@ std::optional<GameplayPartyAttackActorFacts> OutdoorWorldRuntime::partyAttackAct
         .hostileToParty = pActor->hostileToParty,
         .visibleForFallback = visibleForFallback,
         .lineOfSightToParty = aimHeight.has_value(),
+        .protectedFromExecution = pActor->uniqueNameId != 0 || pActor->npcId != 0 || pActor->mm9Guard
+            || pActor->mm9Civilian || !pActor->canReceiveDamage || pActor->specialItemId != 0
+            || pActor->questTarget || isMMergeGuardGroup(pActor->group)
+            || m_actorBehaviors.scripted(actorIndex, pActor->monsterId),
     };
 }
 
@@ -22334,7 +22342,8 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
     float partyZ,
     uint32_t sourcePartyMemberIndex,
     const GameplayActorService::DirectSpellImpactResult &impact,
-    bool critical)
+    bool critical,
+    bool execution)
 {
     if (actorIndex >= m_mapActors.size()
         || impact.disposition != GameplayActorService::DirectSpellImpactDisposition::ApplyDamage)
@@ -22373,7 +22382,7 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
         m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(actor.monsterId) : nullptr;
     const CombatDamageType damageType = GameMechanics::spellCombatDamageType(spellId, m_pSpellTable);
 
-    if (pStats != nullptr)
+    if (pStats != nullptr && !execution)
     {
         std::mt19937 rng(
             actor.actorId
@@ -22429,7 +22438,9 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
             beforeHp > 0 && actor.currentHp <= 0,
             critical,
             nullptr,
-            appliedDamage * weaponShare);
+            appliedDamage * weaponShare,
+            CombatDamageType::Physical,
+            execution);
     }
 
     return applied;
@@ -22445,7 +22456,8 @@ bool OutdoorWorldRuntime::applyPartySpellToMapActor(
     float partyY,
     float partyZ,
     uint32_t sourcePartyMemberIndex,
-    bool critical)
+    bool critical,
+    bool execution)
 {
     if (actorIndex >= m_mapActors.size() || m_pSpellTable == nullptr)
     {
@@ -22578,7 +22590,8 @@ bool OutdoorWorldRuntime::applyPartySpellToMapActor(
                 partyZ,
                 sourcePartyMemberIndex,
                 directImpact,
-                critical);
+                critical,
+                execution);
         }
 
         const bool baselineHostileToParty = actor.hostileToParty;
@@ -22853,7 +22866,8 @@ bool OutdoorWorldRuntime::applyPartySpellToActor(
     float partyY,
     float partyZ,
     uint32_t sourcePartyMemberIndex,
-    bool critical)
+    bool critical,
+    bool execution)
 {
     return applyPartySpellToMapActor(
         actorIndex,
@@ -22865,7 +22879,8 @@ bool OutdoorWorldRuntime::applyPartySpellToActor(
         partyY,
         partyZ,
         sourcePartyMemberIndex,
-        critical);
+        critical,
+        execution);
 }
 
 ActorRulesetFacts *OutdoorWorldRuntime::mutableActorRulesetFacts(size_t actorIndex)
@@ -24893,6 +24908,7 @@ void OutdoorWorldRuntime::playReplicaWorldLook(const ReplicaWorldLook &look)
     switch (look.kind)
     {
         case ReplicaWorldLook::Kind::SpellArea:
+        case ReplicaWorldLook::Kind::FingerOfDeath:
             showSpellAreaVisual(look);
             break;
         case ReplicaWorldLook::Kind::ActorBuff:
@@ -26666,6 +26682,13 @@ bool OutdoorWorldRuntime::tryStartTimeStop(size_t casterMemberIndex, uint32_t sk
     return true;
 }
 
+void OutdoorWorldRuntime::spawnFingerOfDeathVisual(
+    std::array<float, 3> origin, std::array<float, 3> chest, FingerOfDeathOutcome outcome)
+{
+    showSpellAreaVisual({.kind = ReplicaWorldLook::Kind::FingerOfDeath, .spellId = spellIdValue(SpellId::FingerOfDeath),
+        .x = chest[0], .y = chest[1], .z = chest[2], .origin = origin, .outcome = outcome});
+}
+
 void OutdoorWorldRuntime::spawnSpellAreaVisual(
     uint32_t spellId, float x, float y, float z, float yawRadians, float scale, float soundSeconds)
 {
@@ -26712,6 +26735,20 @@ bool OutdoorWorldRuntime::playGuestWorldLook(const ReplicaWorldLook &look)
 void OutdoorWorldRuntime::showSpellAreaVisual(const ReplicaWorldLook &look)
 {
     const uint32_t spellId = look.spellId;
+    if (isSpellId(spellId, SpellId::RingOfFire) || isSpellId(spellId, SpellId::MoonRay)
+        || look.kind == ReplicaWorldLook::Kind::FingerOfDeath)
+    {
+        if (!m_replicaDryRun)
+        {
+            shareReplicaWorldLook(look);
+            if (m_pWorldFxSystem != nullptr)
+            {
+                m_pWorldFxSystem->spawnSpellGeometry(look, *this);
+            }
+        }
+        return;
+    }
+
     const float scale = look.height > 0.0f ? look.height : 1.0f;
 
     // A Summoning spell's burst (Bulwark, Swap, Sacrifice, a Swarm's conjuring) and a class ability's (Thunderclap's

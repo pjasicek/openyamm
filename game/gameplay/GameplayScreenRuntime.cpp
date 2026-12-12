@@ -4574,9 +4574,7 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
         return placed;
     }
     // A solo run's movement indicators line up right of the unit frame's box, without gaps.
-    if (solo && (layoutId == "OutdoorFlyBuffIcon" || layoutId == "OutdoorLevitateBuffIcon"
-        || layoutId == "OutdoorWaterWalkBuffIcon" || layoutId == "OutdoorFleetFootBuffIcon"
-        || layoutId == "OutdoorLavaWalkBuffIcon"))
+    if (solo && findGameplayMovementIndicator(layoutId))
     {
         const std::optional<ResolvedHudLayoutElement> frame =
             resolveHudLayoutElement("SoloUnitFrame", screenWidth, screenHeight, 0, 0);
@@ -4731,9 +4729,6 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
             placed = MinimapCluster::commandIcon(i);
         }
     }
-    const bool movementIndicator = layoutId == "OutdoorFlyBuffIcon" || layoutId == "OutdoorLevitateBuffIcon"
-        || layoutId == "OutdoorWaterWalkBuffIcon" || layoutId == "OutdoorFleetFootBuffIcon"
-        || layoutId == "OutdoorLavaWalkBuffIcon";
     // A solo run shows party buffs in its unit frame's rows and its movement indicators beside the frame.
     const bool solo = soloHud();
     if (!placed && !solo && layoutId == "ObsidianSkullBuffPanel")
@@ -4753,7 +4748,7 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
     {
         placed = MinimapCluster::timeSegment();
     }
-    if (!placed && !solo && movementIndicator)
+    if (!placed && !solo && findGameplayMovementIndicator(layoutId))
     {
         // The shown indicators line up leftward from the plate without gaps (gameplayMovementIndicators).
         size_t slot = 0;

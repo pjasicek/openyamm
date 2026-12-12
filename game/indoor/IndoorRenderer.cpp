@@ -5064,7 +5064,8 @@ void IndoorRenderer::render(
         eye,
         static_cast<float>(viewWidth) / static_cast<float>(viewHeight),
         m_viewVerticalFovDegrees,
-        m_worldFxSystem.glowBillboards());
+        m_worldFxSystem.glowBillboards(),
+        m_worldFxSystem.spellGeometry());
     if (m_pAssetFileSystem != nullptr)
     {
         m_effectRenderer.render(

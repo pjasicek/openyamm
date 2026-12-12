@@ -10,7 +10,8 @@ namespace OpenYAMM::Game::Coop
 // (Engine::ByteWriter). Larger pieces of state travel as blocks in the save's own encoding (SaveSections.h), which is
 // why both games must be the same build: the admission compares ProtocolVersion and the save version.
 // 30: the pets' Aggressive stance (PetMode 3, PetCommand 5; MULTIPLAYER_OPEN_ITEMS.md CO-240).
-constexpr uint32_t ProtocolVersion = 30;
+// 32: Guardian Angel vitals and temple return, spell HUD effects and Finger of Death's beam.
+constexpr uint32_t ProtocolVersion = 32;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a
@@ -77,7 +78,7 @@ enum class Message : uint8_t
     Presentation = 43,
     CommandResult = 44,
     // What the host did for the guest's player that its game has to show: a dialogue that opened or closed, status
-    // lines, sounds.
+    // lines, sounds and HUD effects that depend on the result of a spell in the host's world.
     Outcome = 45,
     // The travel proposal that waits for the players' answers, or that none does.
     TravelVote = 46,
@@ -118,8 +119,8 @@ enum class Message : uint8_t
     // none: such a page is made by what the host did (a topic's node, a trainer's skills and lessons) and from no
     // context the guest's game could present by itself (Outcome). Its texts are in the host's language.
     DialoguePage = 63,
-    // The Summoners' looks the host's world showed since the last (IGameplayWorldRuntime::takeReplicaWorldLooks): a
-    // summoning circle, a Summoning spell on a pet, its burst at a point. An older guest skips the message.
+    // The host's looks (IGameplayWorldRuntime::takeReplicaWorldLooks): pet effects, bursts, and Finger of Death's
+    // chest and caster anchors and outcome.
     WorldLooks = 64,
     // What a guest's pets gave their summoners' bond meters in the host's world since the last (MAW solo's Command
     // path, MawSoloTalents::gainBondFromPetHit): the meter is the guest's game's. An older guest skips the message.

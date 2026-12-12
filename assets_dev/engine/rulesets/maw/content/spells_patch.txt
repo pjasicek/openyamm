@@ -108,3 +108,19 @@ key	column	value
 143	Expert Mana	60
 143	Master Mana	60
 143	Grandmaster Mana	60
+167	Spell Description	Replenish food up to one ration plus a bonus for every 10 points of Light Magic. The spell costs nothing if you already have enough. When saving costs food, you can only cast outdoors once per day.
+169	Required Mastery	M
+169	Normal	n/a
+169	Expert	n/a
+169	Normal Mana	40
+169	Expert Mana	40
+169	Master Mana	40
+169	Grandmaster Mana	40
+169	Normal Recovery	180
+169	Expert Recovery	180
+169	Master Recovery	180
+169	Grandmaster Recovery	150
+169	DamageBase	10
+169	DamageDiceSides	6
+169	Master	2% kill chance per skill point
+169	Grand Master	2.5% kill chance per skill point

@@ -105,6 +105,8 @@ enum class ProjectileRecipe
     // The Barbarian's solo page: Terrify's ground ring (sized to its radius) and a Whirlwind spin's swirl.
     FuryTerrify,
     FuryWhirlwind,
+    FireBlast,
+    SpiritArrow,
     GenericParticleTrail,
     GenericFireTrail,
     GenericLineTrail,
@@ -121,6 +123,7 @@ enum class ProjectileFxPrimitive
     FireballSphereBurst,
     ImplosionSphere,
     MindBlastAfterEffect,
+    SpellMesh,
     Stun,
 };
 

@@ -416,6 +416,8 @@ enum class PartyBuffId : uint8_t
     // Hesper's Ember Skin (DECISIONS H-59): lava floors and lava volumes do not burn the party. Water Walk stays
     // water-only.
     LavaWalk,
+    // Its power is the percentage of carried gold kept after the entire session falls.
+    GuardianAngel,
     Count,
 };
 
@@ -1011,7 +1013,8 @@ public:
     // caller-supplied time (damage knockouts, rule effects) record when they started.
     void setGameMinutes(float gameMinutes);
     float gameMinutes() const;
-    void reviveAndRestoreAll();
+    int goldLostOnDefeat() const;
+    void reviveAndRestoreAll(bool afterDefeat = false);
     void restoreActiveMember();
     bool trainLeader(uint32_t maxLevel, uint32_t &newLevel, uint32_t &skillPointsEarned);
     bool trainActiveMember(uint32_t maxLevel, uint32_t &newLevel, uint32_t &skillPointsEarned);

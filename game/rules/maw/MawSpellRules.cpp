@@ -155,9 +155,9 @@ enum ElementalistSpellKind
 };
 
 constexpr std::array<uint32_t, 7> SingleTargetSpells = {2, 11, 20, 26, 29, 37, 39};
-constexpr std::array<uint32_t, 4> ShotgunSpells = {2, 15, 24, 37};
-constexpr std::array<uint32_t, 5> IndoorAreaSpells = {6, 10, 18, 32, 41};
-constexpr std::array<uint32_t, 7> OutdoorAreaSpells = {6, 9, 18, 22, 32, 41, 43};
+constexpr std::array<uint32_t, 5> ShotgunSpells = {2, 15, 24, 37, 164};
+constexpr std::array<uint32_t, 6> IndoorAreaSpells = {6, 10, 18, 32, 41, 163};
+constexpr std::array<uint32_t, 8> OutdoorAreaSpells = {6, 9, 18, 22, 32, 41, 43, 163};
 
 template <size_t Count>
 bool listed(const std::array<uint32_t, Count> &spells, uint32_t spellId)
@@ -624,7 +624,7 @@ std::optional<SkillMastery> MawSpellRules::classSpellMastery(const Character &ca
         return SkillMastery(pSpell->mastery);
     }
 
-    if (mawClassLine(caster.className) == "elementalist" && spellId >= 1 && spellId <= 44
+    if (mawClassLine(caster.className) == "elementalist" && spellId >= 1 && spellTierSlot(spellId) <= 44
         && caster.knownSpellIds.contains(spellId))
     {
         return SkillMastery::None;
@@ -723,6 +723,11 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
 {
     const uint32_t spellId = uint32_t(cast.pSpell->id);
     const MawSpellCategory category = mawSpellCategory(spellId);
+
+    if (isSpellId(spellId, SpellId::SpiritArrow))
+    {
+        return tableCost;
+    }
 
     // Death Knights and Assassins pay fixed costs; switches cost nothing to throw.
     if (const MawClassSpell *pClassSpell = mawClassSpell(cast.pCaster->className, spellId))

@@ -62,14 +62,26 @@ def test_mm9_item_import_emits_stable_rows_and_readable_text(tmp_path: Path) -> 
     output_root = run_import(tmp_path)
     with (output_root / "data_tables" / "items.txt").open(encoding="utf-8", newline="") as source_file:
         rows = list(csv.reader(source_file, delimiter="\t"))
-    assert len(rows) == 392 + 99 + 11    # MASTERITEMLIST's imported items and MM9's own spellbooks, Arcane's too
+    assert len(rows) == 392 + 99 + 11 + 7    # Imported items and the base, Arcane and restored spellbooks
     by_id = {int(row[0]): row for row in rows[1:]}
     # MM9's spellbooks (mm9_spellbooks.py): one per spell, drawn by mastery, World:mm9.
     assert by_id[10901][1:3] == ["mm9_spellbook_normal", "Torch Light"]
     assert by_id[10911][1:3] == ["mm9_spellbook_grandmaster", "Incinerate"]
     assert by_id[10921][1:3] == ["mm9_spellbook_master", "Fleet Foot"]    # Fly's slot is MM9's Fleet Foot
     assert by_id[10921][18] == "mm9:item/spellbook_fly"
-    assert {row[20] for item_id, row in by_id.items() if item_id >= 10889} == {"World:mm9"}
+    assert {row[20] for item_id, row in by_id.items() if item_id >= 10881} == {"World:mm9"}
+    assert [by_id[i][6] for i in range(10881, 10889) if i != 10886] == [f"S{i}" for i in range(163, 171) if i != 168]
+    assert 10886 not in by_id
+    assert by_id[10884][1:3] == ["mm9_spellbook_normal", "Guardian Angel"]
+    assert by_id[10881][1:3] == ["mm9_spellbook_expert", "Ring of Fire"]
+    assert by_id[10885][1:3] == ["mm9_spellbook_normal", "Create Food"]
+    assert by_id[10888][1:3] == ["mm9_spellbook_master", "Moon Ray"]
+    with (output_root / "data_tables" / "random_items.txt").open(encoding="utf-8", newline="") as stream:
+        weights = {int(row[0]): row[2:8] for row in list(csv.reader(stream, delimiter="\t"))[1:]}
+    with (REPOSITORY_ROOT / "assets_dev/engine/data_tables/random_items.txt").open(encoding="utf-8") as stream:
+        source = {int(row[0]): row[2:8] for row in csv.reader(stream, delimiter="\t") if row and row[0].isdigit()}
+    for offset in (0, 1, 2, 3, 4, 6, 7):
+        assert weights[10881 + offset] == source[2246 + offset]
     # The Arcane books (spells 133-143) take the eleven ids below the others.
     assert by_id[10889][1:3] == ["mm9_spellbook_normal", "Magic Arrow"]
     assert by_id[10889][6] == "S133"

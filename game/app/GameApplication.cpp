@@ -9449,7 +9449,7 @@ void GameApplication::registerDebugConsoleCommands()
             {
                 const std::pair<uint32_t, uint32_t> range = *spellIdRangeForMagicSkill(skillName);
 
-                for (uint32_t spellId = range.first; spellId <= range.second; ++spellId)
+                for (const uint32_t spellId : schoolSpellIds(range.first, range.second))
                 {
                     learnedCount += pMember->learnSpell(spellId) ? 1 : 0;
                 }
@@ -19934,8 +19934,12 @@ void GameApplication::finishPartyDefeat()
         return;
     }
 
+    const bool warded = m_pMapSceneRuntime && m_pMapSceneRuntime->party().hasPartyBuff(PartyBuffId::GuardianAngel);
     applyPartyDefeatConsequences();
-    respawnPartyAfterDefeat(true);
+    if (respawnPartyAfterDefeat(true) && warded)
+    {
+        m_gameSession.gameplayFxService().triggerSpellHud(spellIdValue(SpellId::GuardianAngel));
+    }
     m_pendingPartyDefeatRespawnMapFileName.reset();
     m_pendingPartyDefeatRespawnStart.reset();
 }
@@ -20169,6 +20173,23 @@ GameApplication::MapStartDestination GameApplication::resolvePartyDefeatRespawnD
     const std::string currentMapFileName = toLowerCopy(m_gameSession.currentMapFileName());
     const WorldPartyDeathDefinition &worldDeath = m_activeWorldManifest.partyDeath;
 
+    // Everyone travels together. Each party's own ward determines its gold and revival HP.
+    if (m_pMapSceneRuntime)
+    {
+        const Party &party = m_pMapSceneRuntime->party();
+        const auto &temple = party.campaign().lastTemple();
+        if (temple && m_gameDataLoader.getMapStats().findByFileName(temple->mapFileName)
+            && (party.hasPartyBuff(PartyBuffId::GuardianAngel)
+                || std::ranges::any_of(m_gameSession.guestPlayers(), [](const auto &guest)
+                    { return guest->party.hasPartyBuff(PartyBuffId::GuardianAngel); })))
+        {
+            return MapStartDestination{
+                .mapFileName = temple->mapFileName,
+                .start = DebugMapJumpStart{temple->x, temple->y, temple->z, temple->directionYawUnits},
+            };
+        }
+    }
+
     // A world's own death destination (world.yml partyDeath) for a defeat in one of its maps.
     if (worldPartyDeathApplies())
     {
@@ -20379,28 +20400,28 @@ void GameApplication::applyPartyDefeatConsequences()
     m_gameSession.turnBasedCombatRuntime().end(&party, m_gameSession.activeWorldRuntime(), false);
     // world.yml partyDeath keepGold: MM9's wake takes no gold (cshell.dll 0x100a4e50 only heals the party).
     const bool keepGold = worldPartyDeathApplies() && m_activeWorldManifest.partyDeath.keepGold;
-    const int carriedGold = keepGold ? 0 : party.gold();
+    const int lostGold = keepGold ? 0 : party.goldLostOnDefeat();
 
-    if (carriedGold > 0)
+    if (lostGold > 0)
     {
-        party.addGold(-carriedGold, GoldReason::Defeat);
+        party.addGold(-lostGold, GoldReason::Defeat);
         m_gameAudioSystem.playCommonSound(SoundId::Gold, GameAudioSystem::PlaybackGroup::Ui);
     }
 
     const uint16_t numDeathsVariableId = static_cast<uint16_t>(EvtVariable::NumDeaths);
     party.campaign().addEventVariableValue(numDeathsVariableId, 1);
-    party.reviveAndRestoreAll();
+    party.reviveAndRestoreAll(true);
 
     // A co-op session is defeated when no player can act, and then the defeat is everyone's: each party pays and
     // stands up. The death is one, counted above.
     for (const std::unique_ptr<GameSession::GuestPlayer> &pGuest : m_gameSession.guestPlayers())
     {
-        if (!keepGold && pGuest->party.gold() > 0)
+        if (const int loss = keepGold ? 0 : pGuest->party.goldLostOnDefeat(); loss > 0)
         {
-            pGuest->party.addGold(-pGuest->party.gold(), GoldReason::Defeat);
+            pGuest->party.addGold(-loss, GoldReason::Defeat);
         }
 
-        pGuest->party.reviveAndRestoreAll();
+        pGuest->party.reviveAndRestoreAll(true);
     }
 
     synchronizeSessionFromRuntime();

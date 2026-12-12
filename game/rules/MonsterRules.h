@@ -300,6 +300,8 @@ public:
     virtual bool teleportBlockedNearEnemies() const;
     // What a Town Portal or Lloyd's Beacon refused that way says. Standard: "Can't teleport now".
     virtual std::string teleportBlockedText(bool townPortal) const;
+    // Tiers with a food cost for saving also limit Create Food, even on a cleared map.
+    virtual bool savesCanCostFood() const;
     // Food a manual save costs on this map (MAW from Nightmare). Standard: none. nothingToClear: the map has no
     // monster that counts for its clear, slain or alive (a town hall), so it stands cleared.
     virtual int saveFoodCost(

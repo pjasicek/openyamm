@@ -72,6 +72,8 @@ public:
         size_t memberIndex,
         PortraitFxEventKind kind) const;
     void triggerPortraitSpellFx(const PartySpellCastResult &result) const;
+    void triggerSpellHud(uint32_t spellId, const std::vector<size_t> &healed = {});
+    void renderSpellHud(GameplayScreenRuntime &runtime, int width, int height) const;
     void triggerGameplayScreenOverlay(const PartySpellCastResult::ScreenOverlayRequest &request);
     void advanceGameplayScreenOverlay(float deltaSeconds);
     void renderGameplayScreenOverlay(GameplayScreenRuntime &runtime, int width, int height) const;
@@ -143,6 +145,13 @@ private:
 
     GameSession &m_session;
     GameplayScreenOverlayState m_gameplayScreenOverlayState;
+    struct SpellHud
+    {
+        uint32_t spellId = 0;
+        float elapsed = 0.0f;
+        std::vector<size_t> healed;
+    };
+    SpellHud m_spellHud;
     struct BlasterLaunch
     {
         std::array<float, 3> eye;

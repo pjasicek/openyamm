@@ -2,6 +2,7 @@
 #include "engine/Localization.h"
 
 #include "game/party/Party.h"
+#include "game/party/SpellSchool.h"
 #include "game/rules/maw/MawClassRules.h"
 
 #include <algorithm>
@@ -216,14 +217,15 @@ namespace
 // Fire 1-11, Air 12-22, Water 23-33, Earth 34-44: a spell's school and its tier 1-11 in it.
 std::pair<size_t, int> elementalSchoolAndTier(uint32_t spellId)
 {
+    spellId = spellTierSlot(spellId);
     return {(spellId - 1) / 11, int((spellId - 1) % 11) + 1};
 }
 }
 
 bool mawElementalistOffensiveSpell(uint32_t spellId)
 {
-    static constexpr std::array<uint32_t, 19> Offensive = {
-        2, 6, 7, 9, 10, 11, 15, 18, 20, 22, 24, 26, 29, 32, 37, 39, 41, 43, 44,
+    static constexpr std::array<uint32_t, 21> Offensive = {
+        2, 6, 7, 9, 10, 11, 15, 18, 20, 22, 24, 26, 29, 32, 37, 39, 41, 43, 44, 163, 164,
     };
     return std::find(Offensive.begin(), Offensive.end(), spellId) != Offensive.end();
 }
@@ -232,9 +234,9 @@ double mawElementalistProgress(uint32_t spellId, int monsterLevel, int partyCoun
 {
     // MAW's area spells of the four elements (aoespells, SP:2147) but Sparks and Poison Spray; Fire Spike left the
     // list in MAW 4d23c690.
-    static constexpr std::array<uint32_t, 8> AreaSpells = {6, 8, 9, 10, 22, 32, 41, 43};
+    static constexpr std::array<uint32_t, 9> AreaSpells = {6, 8, 9, 10, 22, 32, 41, 43, 163};
 
-    if (spellId < 1 || spellId > 44)
+    if (spellId < 1 || spellTierSlot(spellId) > 44)
     {
         return 0;
     }
@@ -295,7 +297,8 @@ std::vector<uint32_t> mawElementalistKnownSpells(const Character &character, boo
     static constexpr std::array<uint32_t, 4> AlwaysKnown = {2, 15, 24, 37};
     std::vector<uint32_t> known(AlwaysKnown.begin(), AlwaysKnown.end());
 
-    for (uint32_t spellId = 1; spellId <= 44; ++spellId)
+    static const std::vector<uint32_t> ElementalSpells = schoolSpellIds(1, 44);
+    for (const uint32_t spellId : ElementalSpells)
     {
         const auto [school, tier] = elementalSchoolAndTier(spellId);
         const CharacterSkill *pSkill = character.findSkill(Schools[school]);

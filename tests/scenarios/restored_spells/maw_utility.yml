@@ -1,0 +1,31 @@
+id: restored_spells.maw_utility
+title: "Nightmare limits Create Food to one outdoor cast per party per day across saves"
+world: mm6
+mode: faithful
+tags: [restored_spells, maw, spells, audio]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: nightmare, progression: free}
+      party:
+        food: 0
+        members:
+          - name: Hild
+            class: ArchMage
+            level: 60
+            skills:
+              - {name: LightMagic, level: 10, mastery: 4}
+            spells: []
+            equipment: {}
+  - clear_hostiles: {radius: 6000}
+  - grant_item: {item_id: 2266, member_index: 0}
+  - use_item: {item_id: 2266, member_index: 0}
+  - cast_spell: {member_index: 0, spell_id: 167, skill: 10, mastery: 4, ui: true}
+  - advance_runtime: {seconds: 2.5}
+  - assert: {food: 4}
+  - assert: {sound_played: {sound_id: 42831, max: 1}}
+  - save_game: {name: restored_utility_maw}
+  - load_game: {name: restored_utility_maw}
+  - cast_spell: {member_index: 0, spell_id: 167, skill: 20, mastery: 4, expect: refused,
+                 expect_status_text: "Create Food works outdoors once per party each day."}
+  - assert: {food: 4}

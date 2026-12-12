@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Iterable
 
 import mm9_vendor_balance
-from mm9_spellbooks import ARCANE_SPELLS
+from mm9_spellbooks import spellbook_school
 
 
 SELLING_TYPES = {"Weapon", "Armor", "Magic", "Apothecary", "General Store", "Library"}
@@ -69,7 +69,8 @@ SPELLBOOK_STOCKED_ONLY = {500}
 # 7: Frosgard's and Lindisfarne's spellbook shops stock every Expert and Master book of some schools
 # (SPELLBOOK_STOCKED_SCHOOLS).
 # 8: the Elemental and every-school spellbook shops also sell the Arcane books (mm9_spellbooks.ARCANE_SPELLS).
-STOCK_GENERATION_VERSION = 8
+# 9: Fire, Spirit, Light and Dark offerings include the seven restored MM6 spells.
+STOCK_GENERATION_VERSION = 9
 ITEM_LEVEL_WEIGHTS_BY_TREASURE_LEVEL = {
     0: (75, 25, 0, 0, 0),
     1: (50, 40, 10, 0, 0),
@@ -591,12 +592,7 @@ def vendor_learn_skills(vendor: SourceVendor) -> tuple[str, ...]:
 
 def spell_school(item: Item) -> str:
     spell_index = parse_int(item.skill_group[1:] if item.skill_group.startswith("S") else item.skill_group)
-    if spell_index == 0:
-        return ""
-    if spell_index in ARCANE_SPELLS:
-        return "Arcane"
-    school_index = (spell_index - 1) // 11
-    return ("Fire", "Air", "Water", "Earth", "Spirit", "Mind", "Body", "Light", "Dark")[school_index]
+    return spellbook_school(spell_index) if spell_index else ""
 
 
 def profile_accepts_item(vendor: SourceVendor, item: Item) -> bool:

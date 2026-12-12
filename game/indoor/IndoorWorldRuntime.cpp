@@ -8491,7 +8491,8 @@ void IndoorWorldRuntime::removeBloodSplat(uint32_t sourceActorId)
 void IndoorWorldRuntime::pushIndoorProjectileAudioEvent(
     const GameplayProjectileService::ProjectileAudioRequest &audioRequest)
 {
-    if (audioRequest.soundId == 0 || m_pEventRuntimeState == nullptr || !*m_pEventRuntimeState)
+    if (audioRequest.soundId == 0 || m_pEventRuntimeState == nullptr || !*m_pEventRuntimeState
+        || audioRequest.alreadyQueued((*m_pEventRuntimeState)->pendingSounds))
     {
         return;
     }
@@ -18582,7 +18583,8 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
     float partyY,
     float partyZ,
     uint32_t sourcePartyMemberIndex,
-    bool critical)
+    bool critical,
+    bool execution)
 {
     MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -18714,7 +18716,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
             double weaponShare = 0.0;
             const CombatDamageType damageType = GameMechanics::spellCombatDamageType(spellId, m_pSpellTable);
 
-            if (pStats != nullptr)
+            if (pStats != nullptr && !execution)
             {
                 std::mt19937 rng(
                     aiState.actorId
@@ -18798,7 +18800,9 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                     beforeHp > 0 && afterHp <= 0,
                     critical,
                     nullptr,
-                    appliedDamage * weaponShare);
+                    appliedDamage * weaponShare,
+                    CombatDamageType::Physical,
+                    execution);
             }
 
             return applied;
@@ -19653,6 +19657,7 @@ void IndoorWorldRuntime::playReplicaWorldLook(const ReplicaWorldLook &look)
     switch (look.kind)
     {
         case ReplicaWorldLook::Kind::SpellArea:
+        case ReplicaWorldLook::Kind::FingerOfDeath:
             showSpellAreaVisual(look);
             break;
         case ReplicaWorldLook::Kind::ActorBuff:
@@ -20270,6 +20275,13 @@ bool IndoorWorldRuntime::tryStartTimeStop(size_t casterMemberIndex, uint32_t ski
     return true;
 }
 
+void IndoorWorldRuntime::spawnFingerOfDeathVisual(
+    std::array<float, 3> origin, std::array<float, 3> chest, FingerOfDeathOutcome outcome)
+{
+    showSpellAreaVisual({.kind = ReplicaWorldLook::Kind::FingerOfDeath, .spellId = spellIdValue(SpellId::FingerOfDeath),
+        .x = chest[0], .y = chest[1], .z = chest[2], .origin = origin, .outcome = outcome});
+}
+
 void IndoorWorldRuntime::spawnSpellAreaVisual(
     uint32_t spellId, float x, float y, float z, float yawRadians, float scale, float soundSeconds)
 {
@@ -20316,6 +20328,20 @@ bool IndoorWorldRuntime::playGuestWorldLook(const ReplicaWorldLook &look)
 void IndoorWorldRuntime::showSpellAreaVisual(const ReplicaWorldLook &look)
 {
     const uint32_t spellId = look.spellId;
+    if (isSpellId(spellId, SpellId::RingOfFire) || isSpellId(spellId, SpellId::MoonRay)
+        || look.kind == ReplicaWorldLook::Kind::FingerOfDeath)
+    {
+        if (!m_replicaDryRun)
+        {
+            shareReplicaWorldLook(look);
+            if (m_pRenderer != nullptr)
+            {
+                m_pRenderer->worldFxSystem().spawnSpellGeometry(look, *this);
+            }
+        }
+        return;
+    }
+
     const float scale = look.height > 0.0f ? look.height : 1.0f;
 
     // A Summoning spell's burst (Bulwark, Swap, Sacrifice, a Swarm's conjuring) and a class ability's (Thunderclap's
@@ -21914,6 +21940,7 @@ std::optional<GameplayPartyAttackActorFacts> IndoorWorldRuntime::partyAttackActo
     }
 
     const std::optional<float> aimHeight = partyShotAimHeight(actorIndex);
+    const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
     return GameplayPartyAttackActorFacts{
         .actorIndex = actorIndex,
         .monsterId = inspectState.monsterId,
@@ -21937,6 +21964,10 @@ std::optional<GameplayPartyAttackActorFacts> IndoorWorldRuntime::partyAttackActo
         .hostileToParty = runtimeState.hostileToParty,
         .visibleForFallback = visibleForFallback,
         .lineOfSightToParty = aimHeight.has_value(),
+        .protectedFromExecution = actor.uniqueNameIndex != 0 || actor.npcId != 0 || actor.mm9Guard
+            || actor.mm9Civilian || !actor.mm9CanReceiveDamage || actor.carriedItemId != 0
+            || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::QuestTarget)) != 0
+            || isMMergeGuardGroup(actor.group) || m_actorBehaviors.scripted(actorIndex, inspectState.monsterId),
     };
 }
 

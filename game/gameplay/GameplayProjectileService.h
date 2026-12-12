@@ -374,6 +374,25 @@ public:
         float y = 0.0f;
         float z = 0.0f;
         bool positional = true;
+        bool mergeNearby = false;
+
+        // A fan has one launch and often several impacts on the same actor in the same frame.
+        bool alreadyQueued(const auto &events) const
+        {
+            if (mergeNearby)
+            {
+                for (const auto &event : events)
+                {
+                    const float dx = x - event.x;
+                    const float dy = y - event.y;
+                    if (soundId == event.soundId && dx * dx + dy * dy <= 128.0f * 128.0f)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
     };
 
     struct ProjectileSpawnEffects

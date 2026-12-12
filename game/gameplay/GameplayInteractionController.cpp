@@ -1139,7 +1139,8 @@ AttackHitWorldTarget attackHitWorldTarget(const GameplayWorldHit &hit)
 // (GameplayActionController::attackOrderSpell): the view model shows that cast from the press, else the swing or shot.
 // The orders decide again at the release.
 std::optional<std::string> soloPressOrderSpell(GameplayScreenRuntime &runtime, GameplaySpellService &spellService,
-    IGameplayWorldRuntime &world, const GameplayWorldHit &attackHit, const GameplayWorldPickRequest &pickRequest)
+    IGameplayWorldRuntime &world, const GameplayWorldHit &attackHit, const GameplayWorldPickRequest &pickRequest,
+    std::optional<size_t> &targetActorIndex)
 {
     Party *pParty = world.party();
     const Character *pMember = pParty != nullptr ? pParty->activeMember() : nullptr;
@@ -1171,7 +1172,7 @@ std::optional<std::string> soloPressOrderSpell(GameplayScreenRuntime &runtime, G
             return talentReady(soloTalentTable(), *pMember, talentId);
         };
     }
-    return GameplayActionController::attackOrderSpell(config);
+    return GameplayActionController::attackOrderSpell(config, targetActorIndex);
 }
 
 // A solo run's talent blow (devdocs/solo_action/TALENTS.md): a set target, a share of the damage, an extra blow without
@@ -3267,6 +3268,7 @@ GameplayInteractionController::updateWorldInteractionFrame(
     };
 
     // The spell the battle orders cast on this press, if any (soloPressOrderSpell).
+    std::optional<size_t> orderTarget;
     const auto pressOrderSpell = [&]() -> std::optional<std::string>
     {
         if (pWorldRuntime == nullptr)
@@ -3275,7 +3277,8 @@ GameplayInteractionController::updateWorldInteractionFrame(
         }
         pickCurrentHit();
         return soloPressOrderSpell(runtime, spellService, *pWorldRuntime,
-            pWorldRuntime->pickPartyAttackTarget(currentInteractionPickRequest), currentInteractionPickRequest);
+            pWorldRuntime->pickPartyAttackTarget(currentInteractionPickRequest), currentInteractionPickRequest,
+            orderTarget);
     };
 
     // A solo dragon whose target is out of claw reach breathes at once, as a party dragon does: no swing and no
@@ -3349,7 +3352,8 @@ GameplayInteractionController::updateWorldInteractionFrame(
             {
                 const std::optional<std::string> spellName = pressOrderSpell();
                 viewModel.waitIsCast = spellName
-                    && GameplaySpellActionController::prepareViewModelCast(runtime, *pAttacker, *spellName);
+                    && GameplaySpellActionController::prepareViewModelCast(
+                        runtime, *pAttacker, *spellName, orderTarget);
             }
             if (pAttacker != nullptr && runtime.itemTable() != nullptr)
             {
@@ -3410,6 +3414,7 @@ GameplayInteractionController::updateWorldInteractionFrame(
             const float spent = viewModel.swingWaitSeconds;
             viewModel.swingWaitSeconds = 0.0f;
             runPartyAttack({.shouldAttemptAttack = true, .pressedThisFrame = true}, true);
+            viewModel.fingerTarget.reset();
             Party *pCastParty = pWorldRuntime != nullptr ? pWorldRuntime->party() : nullptr;
             Character *pCaster =
                 pCastParty != nullptr ? pCastParty->member(pCastParty->activeMemberIndex()) : nullptr;

@@ -344,7 +344,7 @@ TEST_CASE("summoning is skill 50 and owns spells 144-154")
     const SpellbookSchoolUiDefinition *pPage = findSpellbookSchoolUiDefinition(SpellbookSchool::Summoning);
     REQUIRE(pPage != nullptr);
     CHECK_EQ(pPage->firstSpellId, FirstSummoningSpellId);
-    CHECK_EQ(pPage->spellCount, 11u);
+    CHECK_EQ(pPage->spellIds.size(), 11u);
     CHECK_EQ(spellbookSpellLayoutId(SpellbookSchool::Summoning, 1), "SpellbookPageSummoningSpellSummonbeast");
     CHECK_EQ(spellbookSpellLayoutId(SpellbookSchool::Summoning, 11), "SpellbookPageSummoningSpellGreatersummoning");
     CHECK_EQ(SpellbookFixedTabCount, 9u);
@@ -427,6 +427,7 @@ TEST_CASE("a save of versions 215 to 217 drops its layer list; older and newer s
     // Version 217: the ruleset selection ends with the layers the game chose, before the save name in the summary
     // (after the magic, the version and the summary's size).
     std::vector<uint8_t> bytes = current;
+    SaveIndoorResetCarryCuts::eraseRestoredSpells(save, bytes);
     SaveIndoorResetCarryCuts::eraseDoomfall(save, bytes);
     const std::string name = save.saveName;
     const auto nameAt = std::search(bytes.begin(), bytes.end(), name.begin(), name.end());

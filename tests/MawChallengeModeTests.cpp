@@ -4,7 +4,10 @@
 #include "game/content/RulesetOptions.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/ScriptedEventProgram.h"
+#include "game/maps/SaveSections.h"
 #include "game/party/Party.h"
+#include "game/party/PartySpellSystem.h"
+#include "game/party/SpellIds.h"
 #include "game/party/SkillData.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/MonsterRules.h"
@@ -68,6 +71,53 @@ TEST_CASE("The Doom modes play at Nightmare; Austerity keeps a changeable diffic
     RulesetOptions austerityParsed;
     REQUIRE(applyRulesetOptionIds("hell:austerity", austerityParsed));
     CHECK(austerityParsed.difficulty == RulesetDifficulty::Hell);
+}
+
+TEST_CASE("MAW Create Food shares an outdoor use across the party until the next spell day")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const auto &data = OpenYAMM::Tests::regressionGameData();
+    const RulesetOptions options = modeOptions(RulesetChallengeMode::RoadToInsanity);
+    MawRules rules(options, MawMapLevels{}, installedItemData());
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    party.setRules(&rules.gameRules());
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    world.advanceGameMinutes(180.0f);
+    PartySpellCastRequest request;
+    request.spellId = spellIdValue(SpellId::CreateFood);
+    request.skillLevelOverride = 20;
+    request.skillMasteryOverride = SkillMastery::Grandmaster;
+    request.spendMana = false;
+    request.applyRecovery = false;
+    auto cast = [&]() { return PartySpellSystem::castSpell(party, world, data.spellTable, request); };
+    CHECK_FALSE(cast().succeeded());
+    CHECK_FALSE(party.rulesetState().createdFoodDay);
+    party.addFood(-3);
+    world.setIndoorMap(true);
+    CHECK_FALSE(cast().succeeded());
+    world.setIndoorMap(false);
+    REQUIRE(cast().succeeded());
+    CHECK(party.food() == 7);
+    CHECK(party.rulesetState().createdFoodDay == 0);
+
+    GameSaveData save;
+    save.ruleset.id = "maw";
+    save.ruleset.options = options;
+    save.mapFileName = "spell_test.odm";
+    save.mawState = rules.state();
+    save.party = party.snapshot();
+    std::string error;
+    const auto loaded = SaveSections::decodeGame(SaveSections::encodeGame(save), error);
+    REQUIRE_MESSAGE(loaded.has_value(), error);
+    CHECK(loaded->party.rulesetState.createdFoodDay == 0);
+    request.casterMemberIndex = 1;
+    party.addFood(-1);
+    world.advanceGameMinutes(1439.0f);
+    CHECK_FALSE(cast().succeeded());
+    world.advanceGameMinutes(1.0f);
+    CHECK(cast().succeeded());
+    CHECK(party.food() == 7);
 }
 
 TEST_CASE("A Doom party starts with 5000 gold, experience and item power (P9.D1)")

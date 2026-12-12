@@ -100,7 +100,7 @@ TEST_CASE("shared Obsidian gameplay layout preserves command and follower owners
     const auto *clock = manager.findElement("ObsidianMinimapClock");
     REQUIRE(clock != nullptr);
     CHECK(clock->parentId == "OutdoorMinimapFrame");
-    for (const char *id : {"OutdoorFlyBuffIcon", "OutdoorWaterWalkBuffIcon"})
+    for (const char *id : {"OutdoorFlyBuffIcon", "OutdoorWaterWalkBuffIcon", "OutdoorGuardianAngelBuffIcon"})
     {
         const auto *movement = manager.findElement(id);
         REQUIRE(movement != nullptr);

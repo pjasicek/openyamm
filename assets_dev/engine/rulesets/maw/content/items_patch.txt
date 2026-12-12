@@ -988,3 +988,24 @@ key	column	value
 804	Not identified name	Longsword
 355	Name	Meditation
 455	Name	Meditation
+2246	Value	1000
+2247	Value	4000
+2248	Value	100
+2249	Value	200
+2250	Value	400
+2252	Value	12000
+2253	Value	16000
+2254	Value	1000
+2255	Value	4000
+2256	Value	100
+2257	Value	200
+2258	Value	200
+2260	Value	6000
+2261	Value	8000
+2262	Value	1000
+2263	Value	4000
+2264	Value	100
+2265	Value	200
+2266	Value	200
+2268	Value	6000
+2269	Value	8000

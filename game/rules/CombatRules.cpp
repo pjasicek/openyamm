@@ -361,6 +361,19 @@ std::optional<int> CombatRules::spellDamageOnTarget(const CharacterSpellCast &ca
     return std::max(1, int(std::round(float(target.currentHp) * (0.25f + 0.02f * float(cast.skillLevel)))));
 }
 
+FingerOfDeathOdds CombatRules::fingerOfDeathOdds(uint32_t rank, SkillMastery mastery, int level,
+    int darkResistance, const ActorRulesetFacts &) const
+{
+    if (darkResistance >= 200)
+    {
+        return {};
+    }
+
+    // MM6 checks Dark skill first, then level and Magic resistance. Dark is its counterpart here.
+    const int percent = mastery >= SkillMastery::Master ? 5 : mastery == SkillMastery::Expert ? 4 : 3;
+    return {std::min(1.0, rank * double(percent) / 100), 30.0 / (30.0 + level + std::max(0, darkResistance))};
+}
+
 std::optional<SkillMastery> CombatRules::spellChainMastery(int, SkillMastery) const
 {
     return std::nullopt;

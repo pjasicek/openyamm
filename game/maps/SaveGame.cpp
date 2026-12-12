@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 225;
+constexpr uint32_t SaveVersion = 227;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -433,6 +433,9 @@ constexpr uint32_t SaveVersionEnrage = 223;
 // The MAW one-hero challenge and the highest four-affix rift cleared with 250 kills. Older games have neither.
 constexpr uint32_t SaveVersionMawOneHero = 224;
 constexpr uint32_t SaveVersionDoomfall = 225;
+// Guardian Angel in party buffs, the party's Create Food day in MAW.
+constexpr uint32_t SaveVersionRestoredSpells = 226;
+constexpr uint32_t SaveVersionLastTemple = 227;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -686,6 +689,21 @@ bool readValue(BinaryReader &reader, std::bitset<N> &value)
 
     value = std::bitset<N>(encoded);
     return true;
+}
+
+void writeValue(BinaryWriter &writer, const CampaignState::TempleVisit &value)
+{
+    writeValue(writer, value.mapFileName);
+    writeValue(writer, value.x);
+    writeValue(writer, value.y);
+    writeValue(writer, value.z);
+    writeValue(writer, value.directionYawUnits);
+}
+
+bool readValue(BinaryReader &reader, CampaignState::TempleVisit &value)
+{
+    return readValue(reader, value.mapFileName) && readValue(reader, value.x) && readValue(reader, value.y)
+        && readValue(reader, value.z) && readValue(reader, value.directionYawUnits);
 }
 
 template <typename T>
@@ -1333,6 +1351,7 @@ void writeMawState(BinaryWriter &writer, const MawGameState &value, const PartyR
     writeValue(writer, value.pendingRefills);
     writeValue(writer, value.arenaGoldPaid);
     writeValue(writer, value.highestDimensionLevel);
+    writeValue(writer, party.createdFoodDay);
 }
 
 void writeValue(BinaryWriter &writer, const MawMapVisit &value)
@@ -1413,7 +1432,8 @@ bool readMawState(BinaryReader &reader, MawGameState &value, PartyRulesetState &
         && (reader.version() < SaveVersionMawScrollAuraEnds || readValue(reader, party.fixedAuraEndMinutes))
         && (reader.version() < SaveVersionMawPendingRefills || readValue(reader, value.pendingRefills))
         && (reader.version() < SaveVersionMawDailyLimits || readValue(reader, value.arenaGoldPaid))
-        && (reader.version() < SaveVersionMawOneHero || readValue(reader, value.highestDimensionLevel));
+        && (reader.version() < SaveVersionMawOneHero || readValue(reader, value.highestDimensionLevel))
+        && (reader.version() < SaveVersionRestoredSpells || readValue(reader, party.createdFoodDay));
 }
 
 bool readValue(BinaryReader &reader, MawGameState &value)
@@ -1430,6 +1450,7 @@ void writeValue(BinaryWriter &writer, const PartyRulesetState &value)
     writeValue(writer, value.fixedAuraEndMinutes);
     writeValue(writer, value.heldFood);
     writeValue(writer, value.madnessDeaths);
+    writeValue(writer, value.createdFoodDay);
 }
 
 bool readValue(BinaryReader &reader, PartyRulesetState &value)
@@ -1438,7 +1459,8 @@ bool readValue(BinaryReader &reader, PartyRulesetState &value)
         && readValue(reader, value.fixedAuraMaps)
         && readValue(reader, value.fixedAuraEndMinutes)
         && readValue(reader, value.heldFood)
-        && readValue(reader, value.madnessDeaths);
+        && readValue(reader, value.madnessDeaths)
+        && (reader.version() < SaveVersionRestoredSpells || readValue(reader, value.createdFoodDay));
 }
 
 // Before the tier was saved apart: a drop's rarity tells its tier (crafted changes before then cannot be told).
@@ -2466,6 +2488,7 @@ bool readPartyBuffs(BinaryReader &reader, std::array<PartyBuffState, PartyBuffCo
 {
     const size_t storedCount = reader.version() < SaveVersionFleetFootBuff ? size_t(PartyBuffId::FleetFoot)
         : reader.version() < SaveVersionImplantSockets                       ? size_t(PartyBuffId::LavaWalk)
+        : reader.version() < SaveVersionRestoredSpells                      ? size_t(PartyBuffId::GuardianAngel)
                                                                               : PartyBuffCount;
 
     for (size_t buffIndex = 0; buffIndex < storedCount; ++buffIndex)
@@ -2636,6 +2659,7 @@ void writeValue(BinaryWriter &writer, const Party::Snapshot &value)
     writeValue(writer, value.mm9Hirelings);
     writeValue(writer, value.memberFormationCells);
     writeValue(writer, value.lastOutdoorMapFileName);
+    writeValue(writer, value.campaign.lastTemple);
 
     writeValue(writer, value.pouches[size_t(ItemPouch::Crafting)]);
     writeValue(writer, value.pouches[size_t(ItemPouch::Alchemy)]);
@@ -2700,6 +2724,7 @@ bool readValue(BinaryReader &reader, Party::Snapshot &value)
         && (reader.version() < SaveVersionMm9Hirelings || readValue(reader, value.mm9Hirelings))
         && (reader.version() < SaveVersionMm9Formation || readValue(reader, value.memberFormationCells))
         && (reader.version() < SaveVersionLastOutdoorMap || readValue(reader, value.lastOutdoorMapFileName))
+        && (reader.version() < SaveVersionLastTemple || readValue(reader, value.campaign.lastTemple))
         && readPouches(reader, value)
         && (reader.version() < SaveVersionWaitingGivenItems || readValue(reader, value.waitingGivenItems))
         && (reader.version() < SaveVersionLootPouch || readValue(reader, value.pouches[size_t(ItemPouch::Loot)]))

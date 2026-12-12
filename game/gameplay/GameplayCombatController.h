@@ -49,6 +49,7 @@ public:
         bool killed = false;
         // A party missile's or spell's damage was a critical hit.
         bool critical = false;
+        bool execution = false;
         // The part of a party spell's damage its caster's weapon added (MAW's Spellstrike), for the status line.
         double weaponDamage = 0.0;
         // A solo run's ordinary bow attack's shared credit (ProjectileState::hitCredit).
@@ -193,7 +194,8 @@ public:
         bool critical = false,
         std::shared_ptr<bool> hitCredit = nullptr,
         double weaponDamage = 0.0,
-        CombatDamageType infusionType = CombatDamageType::Physical);
+        CombatDamageType infusionType = CombatDamageType::Physical,
+        bool execution = false);
     const std::vector<CombatEvent> &pendingCombatEvents() const;
     void clearPendingCombatEvents();
     void handleAndClearPendingCombatEvents(PendingCombatEventContext &context);
