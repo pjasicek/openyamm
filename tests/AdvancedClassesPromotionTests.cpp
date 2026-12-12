@@ -95,6 +95,9 @@ void checkLineCaps(const ClassSkillTable &classes, SkillMastery summonerEnlighte
     CHECK_EQ(classes.getClassCap("Summoner", "Alchemy"), SkillMastery::Master);
     CHECK_EQ(classes.getClassCap("Conjurer", "Alchemy"), SkillMastery::Master);
     CHECK_EQ(classes.getClassCap("Archsummoner", "Alchemy"), SkillMastery::Grandmaster);
+    CHECK_EQ(classes.getClassCap("Summoner", "RepairItem"), SkillMastery::Normal);
+    CHECK_EQ(classes.getClassCap("Conjurer", "RepairItem"), SkillMastery::Expert);
+    CHECK_EQ(classes.getClassCap("Archsummoner", "RepairItem"), SkillMastery::Expert);
     for (const char *pClass : {"Summoner", "Conjurer", "Archsummoner"})
     {
         CAPTURE(pClass);

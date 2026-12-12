@@ -27,7 +27,7 @@ VampireAbility	-	-	-
 DragonAbility	-	-	-
 IdentifyItem	M	M	G
 Merchant	B	B	B
-Repair	-	E	E
+Repair	B	E	E
 Bodybuilding	E	E	E
 Meditation	M	M	M
 Perception	E	E	E
