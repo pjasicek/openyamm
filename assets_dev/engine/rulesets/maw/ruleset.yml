@@ -28,6 +28,8 @@ idRanges:
   npc_topics: {begin: 10001, end: 10099}
   monster_names: {begin: 205, end: 301}
   portraits: {begin: 78, end: 78}
+  # The blaster ladders, Blaster I-V and Blaster Rifle I-V (content/items_blasters.append.txt).
+  items: {begin: 13000, end: 13099}
 options:
   difficulties: [easy, normal, maw, hard, hell, nightmare]
   defaultDifficulty: maw
@@ -183,6 +185,21 @@ tables:
   # descriptions; free class selection at creation; what each potion does (potion_effects.yml); the crafting
   # materials' rows (1041-1070), the top reagents' power (MAW's 30, gray 45) and the
   # potions' descriptions.
+  # The blaster ladders (devdocs/hotn/CLASSES.md "Keeping a found blaster up to date"): MAW's own rows, their bases in
+  # data/items.yml; never sold (NoShop); the Emerald of Power climbs them.
+  - table: items.txt
+    mode: override
+    append: content/items_blasters.append.txt
+    keyColumn: 0
+    headerRow: 1
+  # Rungs I-IV of both ladders drop as random treasure from treasure level 3 (advanced classes phase 7): about a fifth
+  # of the bows' weight at each level (CLASSES.md "Keeping a found blaster up to date"); V comes only from the Emerald
+  # of Power.
+  - table: random_items.txt
+    mode: override
+    append: content/random_items_blasters.append.txt
+    keyColumn: 0
+    headerRow: 2
   # MAW's special texts set at start-up (zzMaw-Items.lua GameInitialized2): keys are table rows, special id + 3.
   - table: special_item_enchants.txt
     mode: override

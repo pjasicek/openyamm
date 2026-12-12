@@ -587,3 +587,26 @@ bases:
   1734: [3.5, 0, 0, 0, 0]
   1735: [4.75, 0, 0, 0, 0]
   1736: [6, 0, 0, 0, 0]
+  # The blaster ladders (devdocs/hotn/CLASSES.md "Keeping a found blaster up to date"; advanced classes phase 5):
+  # Blaster I-V and Blaster Rifle I-V, MAW's own rows (content/items_blasters.append.txt), at the bow ladder's rungs.
+  # The four found blasters (866, 867, 1666, 1667) stay level-scaled artifacts; the Emerald makes one rung V
+  # (`emerald_steps`). Rungs I-IV are not reached in play yet (no drop; phase 7 may place them as loot).
+  13000: [1, 3, 0, 0, 0]
+  13001: [2.25, 3, 0, 0, 0]
+  13002: [3.5, 3, 0, 0, 0]
+  13003: [4.75, 3, 0, 0, 0]
+  13004: [6, 3, 0, 0, 0]
+  13005: [1, 5, 0, 0, 0]
+  13006: [2.25, 5, 0, 0, 0]
+  13007: [3.5, 5, 0, 0, 0]
+  13008: [4.75, 5, 0, 0, 0]
+  13009: [6, 5, 0, 0, 0]
+
+# Where the Emerald of Power takes an item other than by the next item id (MawItemData::emeraldStep), [from, to]: a
+# found MM6 or MM7 blaster, an artifact that deals the party's level as the top rung, becomes the top of its ladder
+# (Blaster V, Blaster Rifle V) at that level's item power, so it deals the same and can be crafted on as a base item.
+emerald_steps:
+  - [866, 13004]
+  - [1666, 13004]
+  - [867, 13009]
+  - [1667, 13009]

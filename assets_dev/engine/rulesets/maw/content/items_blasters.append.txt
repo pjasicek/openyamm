@@ -1,0 +1,10 @@
+13000	7item064	Blaster I	1000	Weapon	Blaster	3d5	8	10	30	Blaster	171	0	0	54	24	A blaster of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13001	7item064	Blaster II	2000	Weapon	Blaster	3d5	8	10	30	Blaster	171	0	0	54	24	A blaster of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13002	7item064	Blaster III	3000	Weapon	Blaster	3d5	8	10	30	Blaster	171	0	0	54	24	A blaster of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13003	7item064	Blaster IV	4000	Weapon	Blaster	3d5	8	10	30	Blaster	171	0	0	54	24	A blaster of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13004	7item064	Blaster V	5000	Weapon	Blaster	3d5	8	10	30	Blaster	171	0	0	54	24	A blaster of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13005	7item065	Blaster Rifle I	1500	Weapon	Blaster	5d5	12	10	30	Blaster Rifle	172	0	0	13	70	A Blaster Rifle of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13006	7item065	Blaster Rifle II	3000	Weapon	Blaster	5d5	12	10	30	Blaster Rifle	172	0	0	13	70	A Blaster Rifle of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13007	7item065	Blaster Rifle III	4500	Weapon	Blaster	5d5	12	10	30	Blaster Rifle	172	0	0	13	70	A Blaster Rifle of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13008	7item065	Blaster Rifle IV	6000	Weapon	Blaster	5d5	12	10	30	Blaster Rifle	172	0	0	13	70	A Blaster Rifle of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop
+13009	7item065	Blaster Rifle V	7500	Weapon	Blaster	5d5	12	10	30	Blaster Rifle	172	0	0	13	70	A Blaster Rifle of the Time of Wonders, kept in repair: each step up the ladder hits harder.				NoShop

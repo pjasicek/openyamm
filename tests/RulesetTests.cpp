@@ -1847,10 +1847,15 @@ TEST_CASE("the generated MAW patches apply cleanly to the engine tables")
         }
 
         Rows &rows = composed[key];
-        REQUIRE_MESSAGE(
-            OpenYAMM::Game::applyTableCellOverrides(
-                rows, readTable(package / table.path), table.keyColumn, table.headerRow, error),
-            error);
+
+        // An append-only contribution (the blaster ladders' rows) patches no cell.
+        if (!table.path.empty())
+        {
+            REQUIRE_MESSAGE(
+                OpenYAMM::Game::applyTableCellOverrides(
+                    rows, readTable(package / table.path), table.keyColumn, table.headerRow, error),
+                error);
+        }
 
         if (!table.appendPath.empty())
         {

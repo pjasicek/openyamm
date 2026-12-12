@@ -506,8 +506,11 @@ CraftResult MawCraftingRules::craft(
         const bool base = m_rules.itemData().baseItem(target.objectDescriptionId) != nullptr;
         const bool artifact = ItemRuntime::isArtifact(*pDefinition);
         const bool takesArtifacts = operation == MawCraftOperation::RefineQuality;
+        // The Emerald takes a found blaster, an artifact, to the top of its ladder (items.yml emerald_steps).
+        const bool emeraldStep = operation == MawCraftOperation::UpgradeBaseType
+            && m_rules.itemData().emeraldStep(target.objectDescriptionId) != 0;
 
-        if (!base && !(takesArtifacts && artifact))
+        if (!base && !(takesArtifacts && artifact) && !emeraldStep)
         {
             return refuse(result,
                 artifact ? Engine::tr("{item} does not work on artifacts",
@@ -907,6 +910,24 @@ CraftResult MawCraftingRules::upgradeBaseType(
 {
     InventoryItem &item = result.target;
     const MawItemData &itemData = m_rules.itemData();
+    const uint32_t stepId = itemData.emeraldStep(definition.itemId);
+    const ItemDefinition *pStep = stepId != 0 ? context.pItemTable->get(stepId) : nullptr;
+
+    // A declared step (CLASSES.md "Keeping a found blaster up to date"): a found blaster, an artifact that deals the
+    // party's level as the top rung, becomes the top of its ladder at that level's item power and drop level, so it
+    // deals the same and is a base item from then on.
+    if (pStep != nullptr && pStep->availableInWorld(context.worldId))
+    {
+        if (itemData.artifact(definition.itemId) != nullptr)
+        {
+            const double level = m_rules.state().totalLevel();
+            item.rulesetFields.itemPower = uint16_t(mawItemPowerForLevel(level));
+            item.rulesetFields.dropLevel = uint16_t(std::clamp(int(std::floor(level)), 0, 2047));
+        }
+
+        return becomeUpgrade(result, *pStep, context);
+    }
+
     const MawBaseItem &own = *itemData.baseItem(definition.itemId);
     const ItemDefinition *pNext = context.pItemTable->get(definition.itemId + 1);
     uint32_t upgradeId = 0;
@@ -954,18 +975,26 @@ CraftResult MawCraftingRules::upgradeBaseType(
         return refuse(result, Engine::tr("Already the strongest of its kind"));
     }
 
-    const ItemDefinition *pUpgrade = context.pItemTable->get(upgradeId);
-    item.objectDescriptionId = upgradeId;
-    item.width = pUpgrade->inventoryWidth;
-    item.height = pUpgrade->inventoryHeight;
+    return becomeUpgrade(result, *context.pItemTable->get(upgradeId), context);
+}
+
+CraftResult MawCraftingRules::becomeUpgrade(
+    CraftResult result,
+    const ItemDefinition &upgrade,
+    const CraftingContext &context) const
+{
+    InventoryItem &item = result.target;
+    item.objectDescriptionId = upgrade.itemId;
+    item.width = upgrade.inventoryWidth;
+    item.height = upgrade.inventoryHeight;
     result.possible = true;
     result.materialConsumed = true;
-    result.summary = Engine::tr("Becomes {item}", {{"item", Engine::localize(pUpgrade->name)}});
+    result.summary = Engine::tr("Becomes {item}", {{"item", Engine::localize(upgrade.name)}});
 
-    if (m_rules.itemRules().levelRequirement(*pUpgrade, item.rulesetFields) > context.ownerLevel)
+    if (m_rules.itemRules().levelRequirement(upgrade, item.rulesetFields) > context.ownerLevel)
     {
         result.confirmation = Engine::tr(
-            "Its owner will be too low in level to use the {item}", {{"item", Engine::localize(pUpgrade->name)}});
+            "Its owner will be too low in level to use the {item}", {{"item", Engine::localize(upgrade.name)}});
     }
 
     return result;

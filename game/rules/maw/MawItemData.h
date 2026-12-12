@@ -87,17 +87,22 @@ public:
     const MawArtifact *artifact(uint32_t itemId) const;
     // Null for anything but a base item MAW rolls.
     const MawBaseItem *baseItem(uint32_t itemId) const;
+    // Where the Emerald of Power takes the item when it is not the next item id (`emerald_steps` in items.yml: a found
+    // blaster, an artifact, becomes the top of its ladder); 0 for none.
+    uint32_t emeraldStep(uint32_t itemId) const;
     // The tooltip text of a legendary affix (MAW id 11-35); empty for an unknown id.
     const std::string &legendaryAffixText(int affixId) const;
 
 private:
     bool loadBases(const YAML::Node &bases, bool worldBases, std::string &errorMessage);
     bool loadArtifacts(const YAML::Node &artifacts, bool worldArtifacts, std::string &errorMessage);
+    bool loadEmeraldSteps(const YAML::Node &steps, std::string &errorMessage);
 
     std::vector<MawArtifact> m_artifacts;
     std::unordered_map<uint32_t, size_t> m_artifactIndex;
     std::unordered_map<int, std::string> m_legendaryAffixTexts;
     std::unordered_map<uint32_t, MawBaseItem> m_baseItems;
+    std::unordered_map<uint32_t, uint32_t> m_emeraldSteps;
 };
 
 inline constexpr int MawFirstLegendaryAffix = 11;

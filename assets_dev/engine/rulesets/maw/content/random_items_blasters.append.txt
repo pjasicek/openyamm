@@ -1,0 +1,8 @@
+13000	7item064	0	0	2	1	0	0	Blaster I
+13001	7item064	0	0	1	1	1	0	Blaster II
+13002	7item064	0	0	0	1	1	1	Blaster III
+13003	7item064	0	0	0	0	1	1	Blaster IV
+13005	7item065	0	0	1	0	0	0	Blaster Rifle I
+13006	7item065	0	0	0	1	0	0	Blaster Rifle II
+13007	7item065	0	0	0	0	1	0	Blaster Rifle III
+13008	7item065	0	0	0	0	0	1	Blaster Rifle IV

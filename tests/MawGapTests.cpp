@@ -3519,7 +3519,7 @@ TEST_CASE("MAW's id ranges are declared and clash with no mounted world (E.3)")
     const std::optional<RulesetDefinition> maw =
         parseRulesetDefinition(readSource("assets_dev/engine/rulesets/maw/ruleset.yml"), "maw", error);
     REQUIRE_MESSAGE(maw.has_value(), error);
-    REQUIRE_EQ(maw->idRanges.size(), 4);
+    REQUIRE_EQ(maw->idRanges.size(), 5);
 
     for (const char *pWorld : {"mm6", "mm7", "mm8", "mm9"})
     {

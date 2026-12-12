@@ -79,6 +79,8 @@ private:
     CraftResult duplicateItem(CraftResult result, const ItemDefinition &definition, uint32_t streamSeed) const;
     CraftResult upgradeBaseType(CraftResult result, const ItemDefinition &definition,
         const CraftingContext &context) const;
+    // The Emerald's result: the item becomes `upgrade`, warned when its owner is too low in level for it.
+    CraftResult becomeUpgrade(CraftResult result, const ItemDefinition &upgrade, const CraftingContext &context) const;
     // Removes the enchantment the player picks (context.choice), each named as the inspect popup reads it.
     CraftResult removeEnchant(
         CraftResult result,
