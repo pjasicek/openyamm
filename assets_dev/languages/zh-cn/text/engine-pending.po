@@ -7886,3 +7886,7 @@ msgstr "精准射手是射手的第一次晋升。精准射手每级额外获得
 #: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt
 msgid "Deadeye is the second and last Marksman promotion. Deadeyes gain two more hit points and another spell point per level and may reach Grandmaster in Chain Armor and Perception and Master in Meditation."
 msgstr "鹰眼射手是射手的第二次也是最后一次晋升。鹰眼射手每级再获得 2 点生命值和 1 点法术值，可将锁甲和洞察术修炼到宗师等级，将冥想术修炼到大师等级。"
+
+#: assets_dev/engine/ui/gameplay/continent_selection.yml assets_dev/engine/ui/gameplay/settings_gameplay.yml
+msgid "Doomfall…"
+msgstr "末日降临…"
