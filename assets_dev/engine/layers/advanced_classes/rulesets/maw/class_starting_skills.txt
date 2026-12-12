@@ -1,2 +1,3 @@
 key	column	value
 Marksman	Learning	-
+Marksman	Meditation	C

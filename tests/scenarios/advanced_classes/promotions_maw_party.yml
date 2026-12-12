@@ -2,8 +2,8 @@
 # "Promotions and mastery"; devdocs/maw/HANDOFF.md): under MAW Antagarich's promoters still give the first step
 # (Frederick Org's Cavaliers, Steagal Snick's Warrior Mages) and a finished last-step quest of the line a new class
 # follows makes it its last step at once (MawClassRules::updatePromotions). Each step lifts the caps of the skills
-# that rise with level and no teacher, at the mode's levels (horizontal: Fury and Runes 6, 12, 20; Cover, Mana Shield
-# and Enlightenment 6, 12, 20): the masteries come when the class changes, never past the new step's cap.
+# that rise without a teacher (Fury, Runes, Cover and Mana Shield at 6, 12, 20 in horizontal mode).
+# Meditation restores spell points for Mana Shield and still needs a teacher for higher masteries.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_maw_party.yml --scenario-no-color
 id: advanced_classes.promotions_maw_party
 title: "Advanced classes, MAW party, MM7: first steps by the promoters, last steps by MAW, ladder masteries per step"
@@ -39,7 +39,7 @@ steps:
             skills:
               - {name: Bow, level: 1, mastery: 1}
               - {name: ManaShield, level: 12, mastery: 1}
-              - {name: Enlightenment, level: 20, mastery: 1}
+              - {name: Meditation, level: 12, mastery: 1}
             equipment: {}
           - name: Roland
             class: Knight
@@ -53,6 +53,12 @@ steps:
       member_state: {member_index: 0, class: Barbarian, skill: Fury, knows_spells: [155], unknown_spells: [156, 157]}
   - assert:
       member_state: {member_index: 1, class: Jarl, skill: Runes, knows_spells: [158], unknown_spells: [159]}
+  - setup_shortcut: {kind: set_member_points, member_index: 2, spell_points: 0}
+  - assert:
+      member_points: {member_index: 2, spell_points_max: 0}
+  - advance_runtime: {seconds: 5}
+  - assert:
+      member_points: {member_index: 2, spell_points_min: 1}
   # Frederick Org's Cavaliers under MAW: Warmonger and Thane, Expert Fury and Runes, Master Cover (the Barbarian
   # line's M M G under MAW).
   - lua_event:
@@ -77,8 +83,7 @@ steps:
   - console: {line: "classbar orders 1", expect_contains: "orders:", expect_not_contains: ";"}
   - press_action: {action: escape}
   - advance_runtime: {seconds: 0.3}
-  # Steagal Snick's Warrior Mages: Sharpshooter, Mana Shield and Enlightenment to Master (the Marksman held Expert at
-  # most; nothing raised them before the class changed).
+  # Steagal Snick's Warrior Mages promote the Marksman to Sharpshooter and unlock Master Mana Shield.
   - lua_event:
       source: >-
         SetQBit(QBit(570))
@@ -90,7 +95,7 @@ steps:
   - assert:
       member_state: {member_index: 2, class: Sharpshooter, skill: ManaShield, skill_mastery: 3}
   - assert:
-      member_state: {member_index: 2, skill: Enlightenment, skill_mastery: 3}
+      member_state: {member_index: 2, skill: Meditation, skill_mastery: 1}
   - press_action: {action: escape}
   - advance_runtime: {seconds: 0.3}
   # Antagarich's Champions finished: MAW makes the Knight line's followers their last step at once. Fury 12 is Master
@@ -113,12 +118,11 @@ steps:
   - console: {line: "skill raise Fury", expect_contains: "Grandmaster Fury learned"}
   - assert:
       member_state: {member_index: 0, skill: Fury, skill_mastery: 4}
-  # Antagarich's Master Archers finished: Deadeye; Enlightenment 20 reaches the Deadeye's Grandmaster, Mana Shield
-  # stays at the line's Master.
+  # Deadeyes can train Master Meditation. Promotion alone leaves the trained rank unchanged.
   - lua_event: {source: "SetQBit(QBit(1586))"}
   - advance_runtime: {seconds: 1}
   - assert:
-      member_state: {member_index: 2, class: Deadeye, skill: Enlightenment, skill_mastery: 4}
+      member_state: {member_index: 2, class: Deadeye, skill: Meditation, skill_mastery: 1}
   - assert:
       member_state: {member_index: 2, skill: ManaShield, skill_mastery: 3}
   # The Knight beside them: MAW draws his last step (Champion or Black Knight).
@@ -138,4 +142,4 @@ steps:
   - assert:
       member_state: {member_index: 1, class: Warlord, skill: Runes, skill_mastery: 2}
   - assert:
-      member_state: {member_index: 2, class: Deadeye, skill: Enlightenment, skill_mastery: 4}
+      member_state: {member_index: 2, class: Deadeye, skill: Meditation, skill_mastery: 1}

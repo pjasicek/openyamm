@@ -211,18 +211,21 @@ void checkLayerTables(const GameDataLoader &loader, bool maw)
         CHECK_EQ(classes.getHighestPromotionCap(pOther, "Runes"), SkillMastery::None);
     }
 
-    // No magic school, no Meditation, no shield for any of the three lines.
+    // None of the three lines learns a magic school or uses a shield.
     for (const char *pLine : {"Barbarian", "Jarl", "Marksman"})
     {
         CAPTURE(pLine);
 
         for (const char *pSkill : {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic",
-                 "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic", "Summoning", "Meditation", "Shield"})
+                 "BodyMagic", "LightMagic", "DarkMagic", "ArcaneMagic", "Summoning", "Shield"})
         {
             CAPTURE(pSkill);
             CHECK_EQ(classes.getHighestPromotionCap(pLine, pSkill), SkillMastery::None);
         }
     }
+
+    CHECK_EQ(classes.getHighestPromotionCap("Barbarian", "Meditation"), SkillMastery::None);
+    CHECK_EQ(classes.getHighestPromotionCap("Jarl", "Meditation"), SkillMastery::None);
 
     // The design's weapons and armour: Grandmaster Sword with the Chieftain, never Grandmaster Axe (the user,
     // 2026-12-12).
@@ -420,6 +423,8 @@ TEST_CASE("the advanced classes under Standard")
     // The Marksman: Blaster to Grandmaster, no Mana Shield, no spell points.
     CHECK_EQ(classes.getClassCap("Marksman", "Blaster"), SkillMastery::Grandmaster);
     CHECK_EQ(classes.getHighestPromotionCap("Marksman", "ManaShield"), SkillMastery::None);
+    CHECK_EQ(classes.getHighestPromotionCap("Marksman", "Meditation"), SkillMastery::None);
+    CHECK_EQ(classes.getClassCap("Marksman", "Learning"), SkillMastery::Master);
     const ClassMultiplierEntry *pDeadeye = tables->loader.getClassMultiplierTable().get("Deadeye");
     REQUIRE(pDeadeye != nullptr);
     CHECK(pDeadeye->manaMode == ClassManaMode::None);
@@ -436,6 +441,12 @@ TEST_CASE("the advanced classes under MAW")
     CHECK_EQ(classes.getHighestPromotionCap("Marksman", "Blaster"), SkillMastery::None);
     CHECK_EQ(classes.getClassCap("Marksman", "ManaShield"), SkillMastery::Expert);
     CHECK_EQ(classes.getClassCap("Deadeye", "ManaShield"), SkillMastery::Master);
+    CHECK(classes.getStartingSkillAvailability("Marksman", "Meditation") == StartingSkillAvailability::CanLearn);
+    CHECK_EQ(classes.getClassCap("Marksman", "Meditation"), SkillMastery::Normal);
+    CHECK_EQ(classes.getClassCap("Sharpshooter", "Meditation"), SkillMastery::Expert);
+    CHECK_EQ(classes.getClassCap("Deadeye", "Meditation"), SkillMastery::Master);
+    CHECK_EQ(classes.getHighestPromotionCap("Marksman", "Enlightenment"), SkillMastery::None);
+    CHECK_EQ(classes.getHighestPromotionCap("Marksman", "Learning"), SkillMastery::None); // MAW's Ascension
     const ClassMultiplierTable &multipliers = tables->loader.getClassMultiplierTable();
 
     for (const auto &[marksman, archer] :

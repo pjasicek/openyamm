@@ -240,7 +240,7 @@ TEST_CASE("Standard teachers sell the masteries a new class's step allows and na
     checkLineCaps(classes);
 }
 
-TEST_CASE("MAW teachers: the Marksman's Body Building to Master with the first promotion, Mana Shield never taught")
+TEST_CASE("MAW teachers gate Master Body Building and Meditation at the first and second Marksman promotions")
 {
     const std::unique_ptr<LoadedTables> tables = loadTables("maw");
     const ClassSkillTable &classes = tables->loader.getClassSkillTable();
@@ -252,6 +252,11 @@ TEST_CASE("MAW teachers: the Marksman's Body Building to Master with the first p
         {"Marksman", "Bodybuilding", SkillMastery::Master, "Sharpshooter"},
         {"Sharpshooter", "Bodybuilding", SkillMastery::Master, ""},
         {"Deadeye", "Bodybuilding", SkillMastery::Grandmaster, "Deadeye"},
+        {"Marksman", "Meditation", SkillMastery::Expert, "Sharpshooter"},
+        {"Sharpshooter", "Meditation", SkillMastery::Expert, ""},
+        {"Sharpshooter", "Meditation", SkillMastery::Master, "Deadeye"},
+        {"Deadeye", "Meditation", SkillMastery::Master, ""},
+        {"Deadeye", "Meditation", SkillMastery::Grandmaster, "Deadeye"},
         {"Marksman", "Bow", SkillMastery::Grandmaster, "Sharpshooter"},
         {"Barbarian", "Sword", SkillMastery::Grandmaster, "Chieftain"},
         {"Jarl", "Mace", SkillMastery::Grandmaster, "Warlord"},
@@ -308,7 +313,7 @@ TEST_CASE("a promotion grants the masteries the new step allows: Fury and Runes 
         CHECK_EQ(party.members()[2].findSkill("Bow")->mastery, SkillMastery::Master);
     }
 
-    SUBCASE("MAW horizontal: 6, 12, 20 for Fury, Runes, Mana Shield, Enlightenment and Cover")
+    SUBCASE("MAW horizontal: 6, 12, 20 for Fury, Runes, Mana Shield and Cover")
     {
         const std::unique_ptr<LoadedTables> tables = loadTables("maw");
         const ClassSkillTable &classes = tables->loader.getClassSkillTable();
@@ -319,7 +324,6 @@ TEST_CASE("a promotion grants the masteries the new step allows: Fury and Runes 
         barbarian.skills["Cover"] = {"Cover", 20, SkillMastery::Normal};
         Character jarl = member("Jarl", "Runes", 20);
         Character marksman = member("Marksman", "ManaShield", 12);
-        marksman.skills["Enlightenment"] = {"Enlightenment", 20, SkillMastery::Normal};
         PartySeed seed = {};
         seed.members = {barbarian, jarl, marksman};
         Party party = {};
@@ -343,10 +347,8 @@ TEST_CASE("a promotion grants the masteries the new step allows: Fury and Runes 
 
         REQUIRE(party.setMemberClassName(2, "Sharpshooter", true));
         CHECK_EQ(party.members()[2].findSkill("ManaShield")->mastery, SkillMastery::Master);
-        CHECK_EQ(party.members()[2].findSkill("Enlightenment")->mastery, SkillMastery::Master);
         REQUIRE(party.setMemberClassName(2, "Deadeye", true));
         CHECK_EQ(party.members()[2].findSkill("ManaShield")->mastery, SkillMastery::Master);
-        CHECK_EQ(party.members()[2].findSkill("Enlightenment")->mastery, SkillMastery::Grandmaster);
     }
 }
 

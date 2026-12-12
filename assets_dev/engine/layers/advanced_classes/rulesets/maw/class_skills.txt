@@ -5,6 +5,9 @@ Learning	Chieftain	-
 Learning	Jarl	-
 Learning	Thane	-
 Learning	Warlord	-
+Learning	Marksman	-
+Learning	Sharpshooter	-
+Learning	Deadeye	-
 Cover	Barbarian	M
 Cover	Warmonger	M
 Cover	Chieftain	G
@@ -23,9 +26,9 @@ Blaster	Deadeye	-
 ManaShield	Marksman	E
 ManaShield	Sharpshooter	M
 ManaShield	Deadeye	M
-Enlightenment	Marksman	E
-Enlightenment	Sharpshooter	M
-Enlightenment	Deadeye	G
+Meditation	Marksman	B
+Meditation	Sharpshooter	E
+Meditation	Deadeye	M
 IdentifyItem	Marksman	M
 IdentifyItem	Sharpshooter	M
 IdentifyItem	Deadeye	G
