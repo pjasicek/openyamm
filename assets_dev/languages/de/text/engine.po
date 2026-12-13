@@ -103910,25 +103910,62 @@ msgstr "Mit Dank an GrayFace und Rodril."
 msgid "Maestro"
 msgstr "Maestro"
 
-# machine translation (Claude), review
+# machine translation (Codex), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:23
+msgid "For sharing his artwork with OpenYAMM."
+msgstr "Für die Grafiken, die er OpenYAMM zur Verfügung gestellt hat."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:24
+msgid "Heroes of the Nexus"
+msgstr "Heroes of the Nexus"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:25
 msgid ""
-"For art used in OpenYAMM, and for inspiring its new classes, the Doomfall mutators and the Rise of Baa scenario."
+"The MMMerge mods Extra Class Pack, Doomfall and Rise of Baa inspired OpenYAMM’s new classes, mutators and scenario."
 msgstr ""
-"Für in OpenYAMM verwendete Grafiken und als Inspiration für seine neuen Klassen, die Doomfall-Mutatoren und das Szenario Rise of Baa."
+"Die MMMerge-Mods Extra Class Pack, Doomfall und Rise of Baa inspirierten die neuen Klassen, die Mutatoren und das Szenario in OpenYAMM."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:27
+msgid "Creator of all three mods"
+msgstr "Autor aller drei Mods"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:28
+msgid "Rise of Baa collaborators"
+msgstr "Mitarbeit an Rise of Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:29
+msgid "Extra Class Pack skill chart"
+msgstr "Fertigkeitstabelle für Extra Class Pack"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:30
+msgid "Libraries for Extra Class Pack"
+msgstr "Bibliotheken für Extra Class Pack"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:31
+msgid ""
+"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+msgstr ""
+"Danke an Karol, Mortis und Gryz.Malhay für das Testen von Doomfall und die Fehlerberichte sowie an Maestro, Yuji Sakai und Malekith für ihre Unterstützung."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:24
+#: assets_dev/engine/ui/menu/credits_entries.yml:32
 msgid "Heroes of the Nexus on Nexus Mods"
 msgstr "Heroes of the Nexus auf Nexus Mods"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:27
+#: assets_dev/engine/ui/menu/credits_entries.yml:35
 msgid "Main developer"
 msgstr "Hauptentwickler"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:28
+#: assets_dev/engine/ui/menu/credits_entries.yml:36
 #| msgid ""
 #| "pjasicek · Main developer\n"
 #| "With thanks to everyone testing OpenYAMM and helping make it better."
@@ -103937,7 +103974,7 @@ msgstr ""
 "Mit Dank an alle, die OpenYAMM testen und helfen, es besser zu machen."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:29
+#: assets_dev/engine/ui/menu/credits_entries.yml:37
 msgid "OpenYAMM on GitHub"
 msgstr "OpenYAMM auf GitHub"
 

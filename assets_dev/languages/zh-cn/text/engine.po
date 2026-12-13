@@ -100421,24 +100421,61 @@ msgstr "同时感谢 GrayFace 与 Rodril。"
 msgid "Maestro"
 msgstr "Maestro"
 
-# machine translation (Claude), review
+# machine translation (Codex), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:23
+msgid "For sharing his artwork with OpenYAMM."
+msgstr "感谢他为 OpenYAMM 提供美术素材。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:24
+msgid "Heroes of the Nexus"
+msgstr "Heroes of the Nexus"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:25
 msgid ""
-"For art used in OpenYAMM, and for inspiring its new classes, the Doomfall mutators and the Rise of Baa scenario."
-msgstr "提供了 OpenYAMM 使用的美术素材，并启发了它的新职业、末日陨落变异规则和羊鸣教崛起剧本。"
+"The MMMerge mods Extra Class Pack, Doomfall and Rise of Baa inspired OpenYAMM’s new classes, mutators and scenario."
+msgstr "MMMerge 的三个模组「额外职业包」「末日降临」和「羊鸣教崛起」为 OpenYAMM 的新职业、变异规则和剧本提供了灵感。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:27
+msgid "Creator of all three mods"
+msgstr "三个模组的作者"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:28
+msgid "Rise of Baa collaborators"
+msgstr "参与制作「羊鸣教崛起」"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:29
+msgid "Extra Class Pack skill chart"
+msgstr "制作「额外职业包」技能表"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:30
+msgid "Libraries for Extra Class Pack"
+msgstr "为「额外职业包」提供程序库"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:31
+msgid ""
+"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+msgstr ""
+"感谢 Karol、Mortis 和 Gryz.Malhay 测试「末日降临」并反馈问题，也感谢 Maestro、Yuji Sakai 和 Malekith 的支持。"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:24
+#: assets_dev/engine/ui/menu/credits_entries.yml:32
 msgid "Heroes of the Nexus on Nexus Mods"
 msgstr "Nexus Mods 上的 Heroes of the Nexus"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:27
+#: assets_dev/engine/ui/menu/credits_entries.yml:35
 msgid "Main developer"
 msgstr "主开发者"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:28
+#: assets_dev/engine/ui/menu/credits_entries.yml:36
 #| msgid ""
 #| "pjasicek · Main developer\n"
 #| "With thanks to everyone testing OpenYAMM and helping make it better."
@@ -100446,7 +100483,7 @@ msgid "With thanks to everyone testing OpenYAMM and helping make it better."
 msgstr "感谢所有测试 OpenYAMM 并帮助它变得更好的人。"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/menu/credits_entries.yml:29
+#: assets_dev/engine/ui/menu/credits_entries.yml:37
 msgid "OpenYAMM on GitHub"
 msgstr "OpenYAMM 的 GitHub 页面"
 

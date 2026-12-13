@@ -79078,23 +79078,52 @@ msgid "Maestro"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:23
-msgid ""
-"For art used in OpenYAMM, and for inspiring its new classes, the Doomfall mutators and the Rise of Baa scenario."
+msgid "For sharing his artwork with OpenYAMM."
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:24
-msgid "Heroes of the Nexus on Nexus Mods"
+msgid "Heroes of the Nexus"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:25
+msgid ""
+"The MMMerge mods Extra Class Pack, Doomfall and Rise of Baa inspired OpenYAMM’s new classes, mutators and scenario."
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:27
-msgid "Main developer"
+msgid "Creator of all three mods"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:28
-msgid "With thanks to everyone testing OpenYAMM and helping make it better."
+msgid "Rise of Baa collaborators"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:29
+msgid "Extra Class Pack skill chart"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:30
+msgid "Libraries for Extra Class Pack"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:31
+msgid ""
+"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:32
+msgid "Heroes of the Nexus on Nexus Mods"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:35
+msgid "Main developer"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:36
+msgid "With thanks to everyone testing OpenYAMM and helping make it better."
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:37
 msgid "OpenYAMM on GitHub"
 msgstr ""
 

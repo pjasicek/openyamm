@@ -20,7 +20,15 @@ entries:
       - {name: Thor Thunderfist, role: Skill limit removal}
     note: With thanks to GrayFace and Rodril.
   - heading: Maestro
-    text: For art used in OpenYAMM, and for inspiring its new classes, the Doomfall mutators and the Rise of Baa scenario.
+    text: For sharing his artwork with OpenYAMM.
+  - heading: Heroes of the Nexus
+    text: The MMMerge mods Extra Class Pack, Doomfall and Rise of Baa inspired OpenYAMM’s new classes, mutators and scenario.
+    people:
+      - {name: mightandmagicfanboy, role: Creator of all three mods}
+      - {name: "DavHern, LemonKitsune", role: Rise of Baa collaborators}
+      - {name: Karol, role: Extra Class Pack skill chart}
+      - {name: Malekith & MAW, role: Libraries for Extra Class Pack}
+    note: Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support.
     link: {label: Heroes of the Nexus on Nexus Mods, url: 'https://www.nexusmods.com/profile/heroesofnexus'}
   - heading: OpenYAMM
     people:
