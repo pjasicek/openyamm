@@ -30,7 +30,7 @@ std::vector<std::pair<std::string, std::array<uint32_t, 3>>> SkillRules::teacher
     // the ruleset's levels.
     std::vector<std::pair<std::string, std::array<uint32_t, 3>>> ladders;
 
-    for (const char *pSkill : {"Fury", "Runes"})
+    for (const char *pSkill : AutomaticClassSkills)
     {
         ladders.emplace_back(pSkill, std::array<uint32_t, 3>{masteryRequiredLevel(pSkill, SkillMastery::Expert),
             masteryRequiredLevel(pSkill, SkillMastery::Master),

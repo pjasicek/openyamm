@@ -341,6 +341,27 @@ elements:
       scale: 0.36667
       pad_x: 0.0
     notes: Opens the Rules panel (ruleset_rules.yml).
+  - id: ContinentSelectionScenarioButton
+    anchor: top_left
+    offset_x: 484.2667
+    offset_y: 414.4
+    width: 160.0
+    height: 26.1333
+    z_index: 10
+    visible: true
+    interactive: true
+    asset:
+      default: hud_x2/menus/omenu_button_small_default.png
+      highlighted: hud_x2/menus/omenu_button_small_hover.png
+      pressed: hud_x2/menus/omenu_button_small_pressed.png
+    text:
+      value: '{scenario}'
+      font: fondamento
+      color: '#e8d1a4'
+      align_x: center
+      align_y: middle
+      scale: 0.36667
+      pad_x: 4.0
   - id: ContinentSelectionDoomfallButton
     anchor: top_left
     offset_x: 654.9333
@@ -366,7 +387,7 @@ elements:
     anchor: top_left
     offset_x: 170.6667
     offset_y: 421.3333
-    width: 470.0
+    width: 301.8667
     height: 12.8
     z_index: 10
     visible: true

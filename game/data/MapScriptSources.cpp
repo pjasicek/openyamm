@@ -107,11 +107,12 @@ bool isLuaMapOverlayFileName(const std::string &entryName, const std::string &ba
 }
 
 // Map overlays of the mounted packages, then those of the active ruleset's package (`rulesetRoot`, empty for
-// Standard), which run last.
+// Standard), followed by the selected scenario.
 std::vector<std::string> buildLuaScriptOverlayPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &baseName,
-    const std::string &rulesetRoot)
+    const std::string &rulesetRoot,
+    const std::string &scenarioRoot)
 {
     std::vector<std::string> directories = {"events/maps"};
     std::vector<std::string> candidates;
@@ -119,6 +120,11 @@ std::vector<std::string> buildLuaScriptOverlayPathCandidates(
     if (!rulesetRoot.empty())
     {
         directories.push_back(rulesetRoot + "events/maps");
+    }
+
+    if (!scenarioRoot.empty())
+    {
+        directories.push_back(scenarioRoot + "events/maps");
     }
 
     for (const std::string &directory : directories)
@@ -136,10 +142,11 @@ std::vector<std::string> buildLuaScriptOverlayPathCandidates(
 }
 
 // Global overlays of the mounted packages, then those of the active ruleset's package (`rulesetRoot`, empty for
-// Standard), which run last.
+// Standard), followed by the selected scenario.
 std::vector<std::string> buildLuaGlobalScriptOverlayPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
-    const std::string &rulesetRoot)
+    const std::string &rulesetRoot,
+    const std::string &scenarioRoot)
 {
     std::vector<std::string> directories = {"events"};
     std::vector<std::string> candidates;
@@ -147,6 +154,11 @@ std::vector<std::string> buildLuaGlobalScriptOverlayPathCandidates(
     if (!rulesetRoot.empty())
     {
         directories.push_back(rulesetRoot + "events");
+    }
+
+    if (!scenarioRoot.empty())
+    {
+        directories.push_back(scenarioRoot + "events");
     }
 
     for (const std::string &directory : directories)
@@ -202,12 +214,26 @@ std::string appendLuaScriptOverlays(
     const std::string &baseName,
     const std::string &rulesetRoot,
     const std::string &luaSource,
-    std::string &resolvedPath)
+    std::string &resolvedPath,
+    const std::string &scenarioRoot)
 {
     std::string combinedLuaSource = luaSource;
 
-    for (const std::string &overlayPath : buildLuaScriptOverlayPathCandidates(assetFileSystem, baseName, rulesetRoot))
+    bool scenarioStarted = false;
+    for (const std::string &overlayPath :
+         buildLuaScriptOverlayPathCandidates(assetFileSystem, baseName, rulesetRoot, scenarioRoot))
     {
+        if (!scenarioStarted && !scenarioRoot.empty() && overlayPath.starts_with(scenarioRoot))
+        {
+            scenarioStarted = true;
+            const std::string common = scenarioRoot + "events/common.lua";
+            if (const std::optional<std::string> source = assetFileSystem.readTextFile(common))
+            {
+                combinedLuaSource += "\n\n" + *source + "\n";
+                resolvedPath += " + " + common;
+            }
+        }
+
         const std::optional<std::string> overlaySource = assetFileSystem.readTextFile(overlayPath);
 
         if (!overlaySource)
@@ -227,11 +253,13 @@ std::string appendLuaGlobalScriptOverlays(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &rulesetRoot,
     const std::string &luaSource,
-    std::string &resolvedPath)
+    std::string &resolvedPath,
+    const std::string &scenarioRoot)
 {
     std::string combinedLuaSource = luaSource;
 
-    for (const std::string &overlayPath : buildLuaGlobalScriptOverlayPathCandidates(assetFileSystem, rulesetRoot))
+    for (const std::string &overlayPath :
+         buildLuaGlobalScriptOverlayPathCandidates(assetFileSystem, rulesetRoot, scenarioRoot))
     {
         const std::optional<std::string> overlaySource = assetFileSystem.readTextFile(overlayPath);
 

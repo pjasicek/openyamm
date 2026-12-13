@@ -1,0 +1,32 @@
+id: coop.net_rise_of_baa
+title: A guest needs the same scenario and sees the host's Plague Shepherd
+world: mm6
+mode: faithful
+tags: [coop, rise_of_baa, regression]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:rise_of_baa"}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_count: {monster_id: 14257, min: 1, max: 1}}
+  - coop_guest: {}
+  - new_game_flow: {start_map: outd3.odm, ruleset: standard}
+    game: guest
+  - coop_join: {expect: refused}
+  - console: {line: coop net, expect_contains: "Adventure scenarios must match"}
+    game: guest
+  - new_game_flow: {start_map: outd3.odm, ruleset: "standard:rise_of_baa"}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_count: {monster_id: 14257, min: 1, max: 1}}
+    game: guest
+  # Only the host deploys the garrison. Its clearance and the separate outbreak reach both journals.
+  - damage_actor: {all: true, monster_ids: [14044, 14029, 14050, 14257], amount: 100000}
+  - advance_runtime: {seconds: 1.5}
+  - assert: {qbit_set: [123302], qbit_clear: [123303]}
+  - assert: {qbit_set: [123302], qbit_clear: [123303], actor_count: {monster_id: 14257, max: 0}}
+    game: guest
+  - damage_actor: {all: true, name: Infected Peasant, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [123302, 123303]}
+  - assert: {qbit_set: [123302, 123303], actor_count: {name: Infected Peasant, max: 0}}
+    game: guest

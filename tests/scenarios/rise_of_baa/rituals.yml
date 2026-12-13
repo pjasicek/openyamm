@@ -1,0 +1,38 @@
+id: rise_of_baa.rituals
+title: A timely strike can prevent the Goblinwatch transformation or stop the Temple rite
+world: mm6
+mode: faithful
+tags: [rise_of_baa, mm6, events]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:rise_of_baa"}
+  - load_map: {map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: -12010, y: 8414, z: -768, yaw_degrees: 0}
+  - advance_runtime: {seconds: 1.2}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaAlarm", 0) == 1 and evt.GetMapVar("BaaReserves", 0) == 0)'}
+  - set_pose: {map: 6d01.blv, x: 601, y: 6871, z: 177, yaw_degrees: 180}
+  - save_game: baa_ritual
+  - damage_actor: {all: true, monster_ids: [14030], amount: 100000}
+  - advance_runtime: {seconds: 4.2}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaReserves", 0) == 0)'}
+  - damage_actor: {all: true, monster_ids: [14029], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123304]}
+  - load_game: baa_ritual
+  - advance_runtime: {seconds: 4.2}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaReserves", 0) == 2)'}
+  - damage_actor: {all: true, monster_ids: [14030, 14029], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_clear: [123304], actor_count: {monster_id: 14140, min: 2}}
+  - damage_actor: {all: true, monster_ids: [14140], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123304]}
+  - load_map: {map: 6t1.blv}
+  - damage_actor: {all: true, monster_ids: [14031], amount: 100000}
+  - advance_runtime: {seconds: 6.2}
+  - assert: {actor_count: {monster_id: 14031, min: 1, max: 1}}
+  - damage_actor: {all: true, monster_ids: [14031, 14033], amount: 100000}
+  - advance_runtime: {seconds: 6.2}
+  - assert: {actor_count: {monster_id: 14031, max: 0}, qbit_clear: [123344]}
+  - damage_actor: {all: true, monster_ids: [14032], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123344]}

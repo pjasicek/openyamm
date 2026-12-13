@@ -11,6 +11,7 @@
 #include <limits>
 #include <optional>
 #include <random>
+#include <utility>
 
 namespace OpenYAMM::Game
 {
@@ -9028,14 +9029,20 @@ void AI_RandomMove(ActorAiCommandContext &ai, float moveDirectionX, float moveDi
     }
 }
 
+void holdIdle(ActorAiUpdate &update, ActorAiAnimationState animation)
+{
+    update.state.motionState = ActorAiMotionState::Standing;
+    update.animation.animationState = animation == ActorAiAnimationState::Bored
+        ? ActorAiAnimationState::Bored : ActorAiAnimationState::Standing;
+    update.movementIntent.action = ActorAiMovementAction::Stand;
+    update.movementIntent.moveDirectionX = 0.0f;
+    update.movementIntent.moveDirectionY = 0.0f;
+    update.movementIntent.clearVelocity = true;
+}
+
 void AI_HoldIdle(ActorAiCommandContext &ai)
 {
-    ai.setMotionState(ActorAiMotionState::Standing);
-    ai.setAnimationState(ai.actor().runtime.animationState == ActorAiAnimationState::Bored
-        ? ActorAiAnimationState::Bored : ActorAiAnimationState::Standing);
-    ai.setMovementAction(ActorAiMovementAction::Stand);
-    ai.clearMovementDirection();
-    ai.clearVelocity();
+    holdIdle(ai.update(), ai.actor().runtime.animationState);
 }
 
 void AI_StartIdleStand(ActorAiCommandContext &ai)
@@ -9622,10 +9629,8 @@ ActorAiUpdate updateActorSteps(ActorAiFacts &actorFacts, const ActorAiFrameFacts
     return AI_ActiveBehavior(actorFacts, frame, statusContinuation, hasTarget);
 }
 
-void appendActorUpdate(ActorAiFrameResult &result, const ActorAiUpdate &update)
+void appendActorUpdate(ActorAiFrameResult &result, ActorAiUpdate &&update)
 {
-    result.actorUpdates.push_back(update);
-
     if (update.attackRequest)
     {
         if (update.attackRequest->kind == ActorAiAttackRequestKind::RangedProjectile
@@ -9663,6 +9668,7 @@ void appendActorUpdate(ActorAiFrameResult &result, const ActorAiUpdate &update)
     {
         result.spawnRequests.push_back(*update.spawnRequest);
     }
+    result.actorUpdates.push_back(std::move(update));
 }
 
 // A post's leash travels with the step to the world (keepStepOnLeash), which steers last; a script's walk is free of it.
@@ -9711,7 +9717,7 @@ void updateBackgroundActors(const ActorAiFrameFacts &facts, ActorAiFrameResult &
             AI_Mm9DeathSpawn(actor, update);
         }
 
-        appendActorUpdate(result, update);
+        appendActorUpdate(result, std::move(update));
     }
 }
 
@@ -9722,7 +9728,7 @@ void updateActiveActors(const ActorAiFrameFacts &facts, ActorAiFrameResult &resu
         result.activeActorIndices.push_back(actor.actorIndex);
         ActorAiUpdate update = updateActor(actor, facts);
         attachPostLeash(actor, update);
-        appendActorUpdate(result, update);
+        appendActorUpdate(result, std::move(update));
     }
 }
 
@@ -9739,6 +9745,36 @@ ActorAiUpdate updateActorAfterWorldMovementInternal(const ActorAiFacts &actor)
 
     return ai.finish();
 }
+}
+
+bool BackgroundIdleSteps::hold(size_t actorIndex, const ActorAiFrameFacts &frame,
+    ActorAiAnimationState animation, float actionSeconds, float animationTicks)
+{
+    // On the expiry tick updateBackgroundActor must choose the next action, facing and fidget as usual.
+    if (actionSeconds <= frame.fixedStepSeconds || frame.turnBased.mode != ActorTurnBasedMode::RealTime
+        || (animation != ActorAiAnimationState::Standing && animation != ActorAiAnimationState::Bored))
+    {
+        return false;
+    }
+    m_holds.push_back({actorIndex, frame.backgroundActors.size(), animation,
+        actionSeconds - frame.fixedStepSeconds, animationTicks + frame.fixedStepSeconds * ActorAiTicksPerSecond});
+    return true;
+}
+
+const ActorAiUpdate *BackgroundIdleSteps::next(const ActorAiFrameResult &result)
+{
+    // updateActors visits background actors in collection order before any active actor.
+    if (m_holdIndex < m_holds.size() && m_holds[m_holdIndex].precedingUpdates == m_updateIndex)
+    {
+        const Hold &hold = m_holds[m_holdIndex++];
+        m_stand.actorIndex = hold.actorIndex;
+        m_stand.state.actionSeconds = hold.seconds;
+        m_stand.state.idleDecisionSeconds = hold.seconds;
+        m_stand.animation.animationTimeTicks = hold.ticks;
+        holdIdle(m_stand, hold.animation);
+        return &m_stand;
+    }
+    return m_updateIndex < result.actorUpdates.size() ? &result.actorUpdates[m_updateIndex++] : nullptr;
 }
 
 ActorAiFrameResult GameplayActorAiSystem::updateActors(const ActorAiFrameFacts &facts) const
@@ -9763,6 +9799,8 @@ ActorAiFrameResult GameplayActorAiSystem::updateActors(const ActorAiFrameFacts &
     }
 
     ActorAiFrameResult result = {};
+    result.actorUpdates.reserve(facts.backgroundActors.size() + facts.activeActors.size());
+    result.activeActorIndices.reserve(facts.activeActors.size());
 
     if (facts.turnBased.mode == ActorTurnBasedMode::Hold)
     {

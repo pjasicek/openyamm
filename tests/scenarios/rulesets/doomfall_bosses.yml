@@ -17,6 +17,10 @@ steps:
   - advance_runtime: {seconds: 0.5}
   - assert:
       actor_count: {name: Broodling Mercenary Captain, boss: true, min: 3, max: 3}
+  # A newly hatched Broodling is itself tracked and hatches the next lower tier.
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_count: {monster_id: 194, boss: true, min: 3}}
   - load_map: {map: 6d01.blv}
   - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 13}
   - assert:

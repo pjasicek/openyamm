@@ -237,6 +237,19 @@ enum class ActorPushStagger : uint8_t
     None,
 };
 
+// Only the changing inputs needed to keep deferring an event-free, offscreen idle pose.
+struct GameplayIdleActorPose
+{
+    uint32_t actorId;
+    int16_t monsterId;
+    ActorAiAnimationState animation;
+    float ticks;
+    float x, y, z;
+    float visualScale;
+    float drawScale;
+    int bodyHeight;
+};
+
 struct GameplayRuntimeActorState
 {
     uint32_t actorId = 0;
@@ -1225,8 +1238,8 @@ public:
     virtual void applyMapReentryReset()
     {
     }
-    // Resolves the living actors' ruleset numbers again (a difficulty change).
-    virtual void refreshRulesetMonsters() = 0;
+    // Refresh all ruleset actors after a difficulty change, or a specific group when its guard orders change.
+    virtual void refreshRulesetMonsters(uint32_t onlyGroup = 0) = 0;
     // The number of players the map's monsters are sized for (MonsterRules::playerHealthFactor), kept with the
     // map's state. resizeMonstersForPlayers sizes the living ones again, each keeping its share of health.
     virtual size_t monsterHealthPlayerCount() const
@@ -1671,6 +1684,10 @@ public:
     }
     virtual size_t mapActorCount() const = 0;
     virtual bool actorRuntimeState(size_t actorIndex, GameplayRuntimeActorState &state) const = 0;
+    // Return false for any presentation that needs the full state this frame.
+    virtual bool idleActorPose(size_t, GameplayIdleActorPose &) const { return false; }
+    // Worlds with direct access to actor positions can avoid a rules view per monster on HUD draws.
+    virtual std::optional<float> nearestHostileDistance() const { return std::nullopt; }
     // A walker's centre over deep water with no deck under its body (the outdoor water rule's test; scenario checks).
     virtual bool actorStandsOverWater(size_t actorIndex) const
     {

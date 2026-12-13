@@ -58,6 +58,7 @@ ModelInstanceHandle ModelInstanceSystem::create(
     slot.visible = true;
     slot.outlineColorAbgr = 0;
     slot.hitFlash = 0.0f;
+    slot.infected = false;
     slot.emissionMultiplier = 1.0f;
     slot.regionRecolor.reset();
     slot.burn.reset();
@@ -407,6 +408,23 @@ uint32_t ModelInstanceSystem::outlineColor(ModelInstanceHandle handle) const
 {
     const Slot *pSlot = find(handle);
     return pSlot != nullptr ? pSlot->outlineColorAbgr : 0;
+}
+
+bool ModelInstanceSystem::setInfected(ModelInstanceHandle handle, bool infected)
+{
+    Slot *pSlot = find(handle);
+    if (pSlot == nullptr)
+    {
+        return false;
+    }
+    pSlot->infected = infected;
+    return true;
+}
+
+bool ModelInstanceSystem::infected(ModelInstanceHandle handle) const
+{
+    const Slot *pSlot = find(handle);
+    return pSlot != nullptr && pSlot->infected;
 }
 
 float ModelInstanceSystem::hitFlash(ModelInstanceHandle handle) const

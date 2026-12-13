@@ -179,9 +179,31 @@ bool RulesetOptions::difficultyLocked() const
     return difficulty == RulesetDifficulty::Nightmare || rulesetChallengeModeDifficulty(challengeMode).has_value();
 }
 
+RulesetOptions initialRulesetOptions(std::string_view id)
+{
+    RulesetOptions options;
+    options.preferences.friendlyFire = id == StandardRulesetId;
+    return options;
+}
+
 bool RulesetSelection::isStandard() const
 {
     return id == StandardRulesetId;
+}
+
+std::string_view adventureScenarioId(AdventureScenario scenario)
+{
+    return optionNames(ScenarioNames, scenario).id;
+}
+
+std::string_view adventureScenarioName(AdventureScenario scenario)
+{
+    return optionNames(ScenarioNames, scenario).name;
+}
+
+std::optional<AdventureScenario> parseAdventureScenario(std::string_view id)
+{
+    return parseOption<AdventureScenario>(ScenarioNames, id);
 }
 
 std::string_view rulesetDifficultyId(RulesetDifficulty difficulty)
@@ -369,6 +391,10 @@ bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options)
         {
             options.challengeMode = *challengeMode;
         }
+        else if (const std::optional<AdventureScenario> scenario = parseAdventureScenario(id))
+        {
+            options.scenario = *scenario;
+        }
         else if (const auto level = parseOption<uint8_t>(DoomfallDifficultyNames, id))
         {
             options.doomfall.difficulty = *level;
@@ -393,9 +419,9 @@ bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options)
         {
             options.soloRun = true;
         }
-        else if (id == "friendlyfire")
+        else if (id == "friendlyfire" || id == "nofriendlyfire")
         {
-            options.preferences.friendlyFire = true;
+            options.preferences.friendlyFire = id == "friendlyfire";
         }
         else if (id == "nobow" || id == "bow")
         {
@@ -459,6 +485,15 @@ std::string describeRulesetSelection(const RulesetSelection &selection, const st
             badge += " · ";
         }
         badge += Engine::tr("Solo run");
+    }
+
+    if (selection.options.scenario != AdventureScenario::Original)
+    {
+        if (!badge.empty())
+        {
+            badge += " · ";
+        }
+        badge += Engine::tr(adventureScenarioName(selection.options.scenario));
     }
 
     const DoomfallOptions &doomfall = selection.options.doomfall;

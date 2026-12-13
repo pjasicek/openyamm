@@ -221,8 +221,7 @@ std::string mawTrainerHintText(
     const MawRules &rules,
     const Party &party,
     const Character &character,
-    const std::string &canonicalSkill,
-    MawSkillMode mode)
+    const std::string &canonicalSkill)
 {
     const MawTrainerHints &hints = rules.trainerHints();
     const CharacterSkill *pSkill = character.findSkill(canonicalSkill);
@@ -253,7 +252,16 @@ std::string mawTrainerHintText(
             SkillMastery(int(std::max(pSkill->mastery, SkillMastery::Normal)) + 1));
     }
 
-    query.ladder = mawSkillMasteryLadder(canonicalSkill, mode);
+    // Use the journal's requirements, including automatic class skills and their mode-specific thresholds.
+    for (const auto &[skill, levels] : rules.gameRules().skills.teacherlessMasteryLadders())
+    {
+        if (skill == canonicalSkill)
+        {
+            query.ladder = levels;
+            break;
+        }
+    }
+
     query.soloMastery = party.members().size() == 1 && mawIsSoloMasterySkill(canonicalSkill);
 
     if (pCurrentMap != nullptr)

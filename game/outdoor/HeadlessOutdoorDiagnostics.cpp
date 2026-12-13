@@ -4113,8 +4113,7 @@ bool executeDialogActionInScenario(
                 gameDataLoader.getClassSkillTable(),
                 gameDataLoader.getNpcDialogTable(),
                 &gameDataLoader.getMergedTeacherTopicTable(),
-                message,
-                action.argument))
+                message))
         {
             EventRuntimeState::PendingDialogueContext context = {};
             context.kind = DialogueContextKind::NpcTalk;
@@ -4325,7 +4324,8 @@ int HeadlessGameplayDiagnostics::runCaptureProjectileFx(
 
 int HeadlessGameplayDiagnostics::runValidateActorModels(
     const std::filesystem::path &basePath,
-    bool allWorlds
+    bool allWorlds,
+    AdventureScenario scenario
 ) const
 {
     Engine::AssetFileSystem assetFileSystem;
@@ -4342,6 +4342,7 @@ int HeadlessGameplayDiagnostics::runValidateActorModels(
     }
 
     GameDataLoader gameDataLoader;
+    gameDataLoader.setActiveRuleset(standardRulesetDefinition(), scenario);
 
     if (!gameDataLoader.loadForHeadlessGameplay(assetFileSystem))
     {
@@ -4368,12 +4369,31 @@ int HeadlessGameplayDiagnostics::runValidateActorModels(
     }
 
     const std::string activeManifest = "worlds/" + m_config.activeWorldId + "/models/actors.yml";
+    const std::string scenarioManifest = gameDataLoader.activeScenarioRoot() + "actors.yml";
+    size_t scenarioCount = 0;
     size_t descriptorCount = 0;
     size_t modelCount = 0;
     const std::vector<std::string> problems = buildActorModelBindings(assetFileSystem,
         gameDataLoader.actorModelManifest(), gameDataLoader.getMonsterTable(), frames,
-        [&](const ActorModelManifest::Entry &entry) { return allWorlds || entry.manifestPath == activeManifest; },
+        [&](const ActorModelManifest::Entry &entry)
+        {
+            if (scenario != AdventureScenario::Original && entry.manifestPath == scenarioManifest)
+            {
+                ++scenarioCount;
+                return true;
+            }
+            return allWorlds || entry.manifestPath == activeManifest;
+        },
         descriptorCount, modelCount);
+    if (scenario != AdventureScenario::Original)
+    {
+        std::cout << scenarioManifest << ": " << scenarioCount << " scenario descriptors\n";
+        if (scenarioCount == 0)
+        {
+            std::cerr << "Actor model validation failed: no scenario descriptors loaded\n";
+            return 1;
+        }
+    }
     std::cout << "Actor models (" << (allWorlds ? std::string("every world") : activeManifest) << "): "
               << descriptorCount << " descriptors on " << modelCount << " models, " << problems.size() << " refused\n";
 
@@ -7854,8 +7874,7 @@ int HeadlessGameplayDiagnostics::runDialogSequence(
                     gameDataLoader.getClassSkillTable(),
                     gameDataLoader.getNpcDialogTable(),
                     &gameDataLoader.getMergedTeacherTopicTable(),
-                    message,
-                    action.argument))
+                    message))
             {
                 if (!message.empty())
                 {
@@ -16316,6 +16335,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         fx.syncActorModels(scenario.world);
         size_t goblins = 0;
         size_t magicians = 0;
+        size_t restingIndex = 0;
         for (size_t index = 0; index < before.mapActors.size(); ++index)
         {
             const OutdoorWorldRuntime::MapActorState &actor = before.mapActors[index];
@@ -16333,6 +16353,7 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
             {
                 goblins += goblin;
                 magicians += magician;
+                restingIndex = index;
             }
             const OutdoorWorldRuntime::MapActorState *pActor = scenario.world.mapActorState(index);
             if (pActor->monsterId != actor.monsterId || pActor->currentHp != actor.currentHp
@@ -16348,6 +16369,70 @@ int HeadlessGameplayDiagnostics::runRegressionSuite(
         if (goblins == 0 || magicians == 0 || fx.models().size() != goblins + magicians)
         {
             failure = "crowd test requires both creature families and one model per matched actor";
+            return false;
+        }
+        // A camera turn between simulation and draw must reveal the current pose on that same frame.
+        OutdoorWorldRuntime::Snapshot resting = before;
+        resting.mapActors[restingIndex].animation = OutdoorWorldRuntime::ActorAnimation::Standing;
+        resting.mapActors[restingIndex].animationTimeTicks = 0;
+        scenario.world.restoreSnapshot(resting);
+        fx.syncActorModels(scenario.world);
+        fx.finishActorPoses(scenario.world, [](Engine::ModelInstanceHandle) { return false; });
+        // Halfway through the demon's 16-tick standing loop.
+        resting.mapActors[restingIndex].animationTimeTicks = 8;
+        scenario.world.restoreSnapshot(resting);
+        fx.syncActorModels(scenario.world, 8.0f / 128.0f);
+        std::string clip, layer;
+        float time = 0.0f;
+        float layerTime = 0.0f;
+        if (!fx.actorModelClipSample(restingIndex, clip, time, layer, layerTime) || time != 0.0f)
+        {
+            failure = "a hidden idle model kept sampling its clip";
+            return false;
+        }
+        fx.finishActorPoses(scenario.world, [](Engine::ModelInstanceHandle) { return true; });
+        if (!fx.actorModelClipSample(restingIndex, clip, time, layer, layerTime) || time != 8.0f / 128.0f
+            || fx.models().size() != goblins + magicians)
+        {
+            failure = "revealing the crowd lost models or presented the previous frame's pose";
+            return false;
+        }
+        // A fidget outlasting the AI's Bored state has its own clock. Defer the hidden pose,
+        // then reveal it mid-clip and ensure the elapsed time has been counted exactly once.
+        fx.setActorAnimationLod(false);
+        auto &actor = resting.mapActors[restingIndex];
+        actor.animation = OutdoorWorldRuntime::ActorAnimation::Bored;
+        actor.animationTimeTicks = 4;
+        scenario.world.restoreSnapshot(resting);
+        fx.syncActorModels(scenario.world);
+        actor.animation = OutdoorWorldRuntime::ActorAnimation::Standing;
+        actor.animationTimeTicks = 0;
+        scenario.world.restoreSnapshot(resting);
+        fx.syncActorModels(scenario.world);
+        fx.finishActorPoses(scenario.world, [](Engine::ModelInstanceHandle) { return false; });
+        for (int step = 0; step < 4; ++step)
+        {
+            fx.syncActorModels(scenario.world, 1.0f / 128.0f);
+        }
+        if (!fx.actorModelClipSample(restingIndex, clip, time, layer, layerTime) || clip != "Fidget"
+            || time != 4.0f / 128.0f)
+        {
+            failure = "the hidden fidget kept sampling its clip";
+            return false;
+        }
+        fx.finishActorPoses(scenario.world, [](Engine::ModelInstanceHandle) { return true; });
+        if (!fx.actorModelClipSample(restingIndex, clip, time, layer, layerTime) || clip != "Fidget"
+            || time != 8.0f / 128.0f)
+        {
+            failure = "the revealed fidget lost or doubled its hidden time";
+            return false;
+        }
+        fx.finishActorPoses(scenario.world, [](Engine::ModelInstanceHandle) { return false; });
+        fx.syncActorModels(scenario.world, 1.0f / 128.0f);
+        fx.syncActorModels(scenario.world, 30.0f);
+        if (!fx.actorModelClipSample(restingIndex, clip, time, layer, layerTime) || clip != "Standing")
+        {
+            failure = "the hidden fidget did not finish on its expiry frame";
             return false;
         }
         return true;

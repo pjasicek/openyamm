@@ -3,11 +3,11 @@
 # Chieftain, a Jarl a Thane and then a Warlord (Frederick Org's Cavaliers, Leda Rowan's Champions), a Marksman a
 # Sharpshooter and then a Deadeye (Steagal Snick's Warrior Mages, Lawrence Mark's Master Archers) and a Summoner a
 # Conjurer and then an Archsummoner (the Wizard and Archmage promotions), with the experience of a promotion. Each
-# promotion lifts the Fury and Runes caps: the masteries the skill's level already reached come with it, the ability
+# promotion lifts the Fury, Runes and Summoning caps. The masteries the skill level already reached come with it, the ability
 # pages know the new abilities, and the new ability's order joins the battle orders.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/advanced_classes/promotions_mm7_light.yml --scenario-no-color
 id: advanced_classes.promotions_mm7_light
-title: "Advanced classes, Standard, MM7 Light: promoters' topics, classes, Fury and Runes masteries, abilities, orders"
+title: "MM7 Light promotions grant eligible Fury, Runes and Summoning masteries under Standard rules"
 world: mm7
 mode: faithful
 tags: [advanced_classes, rulesets, promotions]
@@ -43,7 +43,7 @@ steps:
             class: Summoner
             level: 5
             skills:
-              - {name: Summoning, level: 4, mastery: 1}
+              - {name: Summoning, level: 10, mastery: 2}
             equipment: {}
   # The step's caps hold the masteries back: Novice Fury and Runes at levels 10 and 7, one ability each.
   - assert:
@@ -151,7 +151,7 @@ steps:
   - select_topic: {action_id: 843}
   - advance_runtime: {seconds: 0.5}
   - assert:
-      member_state: {member_index: 3, class: Conjurer, skill: Summoning}
+      member_state: {member_index: 3, class: Conjurer, skill: Summoning, skill_mastery: 3, knows_spells: [150], unknown_spells: [154]}
   - press_action: {action: escape}
   - advance_runtime: {seconds: 0.3}
   - grant_item: {item_id: 1289, member_index: 3}
@@ -161,7 +161,7 @@ steps:
   - select_topic: {action_id: 845}
   - advance_runtime: {seconds: 0.5}
   - assert:
-      member_state: {member_index: 3, class: Archsummoner, skill: Summoning}
+      member_state: {member_index: 3, class: Archsummoner, skill: Summoning, skill_mastery: 4, knows_spells: [154]}
   - assert:
       member_state: {member_index: 0, class: Chieftain}
   - assert:

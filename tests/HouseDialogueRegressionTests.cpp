@@ -6840,6 +6840,128 @@ TEST_CASE("synthetic roster join full party")
     CHECK_FALSE(dialogHasActionLabel(innDialog, "Play Arcomage"));
 }
 
+TEST_CASE("solo sends Talimere to the adventurers inn and can take his gear once")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+    Party &party = harness.party();
+    PartySeed seed;
+    seed.members.resize(1);
+    party.seed(seed);
+    party.setSoloRun(true);
+    const RosterEntry *pFredrick = gameData.rosterTable.get(2);
+    REQUIRE(pFredrick != nullptr);
+
+    SUBCASE("the alternate Power Stone was already used")
+    {
+        party.recordEverOwnedItem(618);
+        REQUIRE(party.addAdventurersInnMember(*pFredrick, 0));
+        for (const InventoryItem &item : party.adventurersInnCharacter(0)->inventory)
+        {
+            CHECK_NE(item.objectDescriptionId, 618u);
+        }
+        CHECK_EQ(party.inventoryItemCount(618), 0);
+    }
+
+    SUBCASE("accepted at his hut")
+    {
+        harness.eventRuntimeState().dialogueState.currentOffer = makeRosterJoinOffer(FredrickNpcId, 2, 202, 203);
+        EventRuntimeState::PendingDialogueContext context = {};
+        context.kind = DialogueContextKind::NpcTalk;
+        context.sourceId = FredrickNpcId;
+        harness.eventRuntimeState().pendingDialogueContext = context;
+        const auto yes = findActionIndexByLabel(harness.presentPendingDialog(0, true), "Yes");
+        REQUIRE(yes.has_value());
+        CHECK(dialogContainsText(harness.executeAndPresent(*yes), "waits at the Adventurer's Inn"));
+        CHECK_EQ(party.campaign().npcHouseOverrides().at(FredrickNpcId), AdventurersInnHouseId);
+        REQUIRE_EQ(party.adventurersInnMembers().size(), 1u);
+        CHECK_FALSE(party.hireAdventurersInnMember(0));
+        const Character &fredrick = *party.adventurersInnCharacter(0);
+        const auto stone = std::find_if(fredrick.inventory.begin(), fredrick.inventory.end(),
+            [](const InventoryItem &item) { return item.objectDescriptionId == 618; });
+        REQUIRE(stone != fredrick.inventory.end());
+        const uint8_t x = stone->gridX;
+        const uint8_t y = stone->gridY;
+        const size_t count = fredrick.inventory.size();
+        REQUIRE(party.takeAdventurersInnItem(0, x, y));
+        CHECK_EQ(fredrick.inventory.size(), count - 1);
+        CHECK_EQ(party.inventoryItemCount(618), 1);
+        CHECK_EQ(party.inventoryItemCount(66), 0);
+
+        party.restoreSnapshot(party.snapshot());
+        CHECK_FALSE(party.addAdventurersInnMember(*pFredrick, 0));
+        CHECK_FALSE(party.takeAdventurersInnItem(0, x, y));
+        CHECK_EQ(party.inventoryItemCount(618), 1);
+        CHECK_EQ(party.inventoryItemCount(66), 0);
+        CHECK_EQ(party.members().size(), 1u);
+        CHECK(party.recruitmentLocked());
+    }
+}
+
+TEST_CASE("adventurers inn keeps gear that does not fit until the solo hero makes room")
+{
+    using namespace OpenYAMM::Game;
+    Party party;
+    PartySeed seed;
+    seed.members.resize(1);
+    party.seed(seed);
+    party.setSoloRun(true);
+    Character companion;
+    InventoryItem largeItem;
+    largeItem.objectDescriptionId = 1;
+    largeItem.width = Character::InventoryWidth;
+    largeItem.height = Character::InventoryHeight;
+    companion.inventory.push_back(largeItem);
+    companion.equipment.mainHand = 66;
+    companion.equipmentRuntime.mainHand.standardEnchantPower = 12;
+    REQUIRE(party.addAdventurersInnMember(companion, 0));
+    party.setMirror(true);
+    CHECK_FALSE(party.takeAdventurersInnItem(0, 0, 0));
+    CHECK_FALSE(party.takeAdventurersInnItem(0, EquipmentSlot::MainHand));
+    party.setMirror(false);
+    REQUIRE(party.takeAdventurersInnItem(0, 3, 5));
+    CHECK_FALSE(party.takeAdventurersInnItem(0, EquipmentSlot::MainHand));
+    CHECK_EQ(party.adventurersInnCharacter(0)->equipment.mainHand, 66u);
+    CHECK_EQ(party.adventurersInnCharacter(0)->equipmentRuntime.mainHand.standardEnchantPower, 12);
+    REQUIRE(party.member(0)->removeInventoryItem(1));
+    REQUIRE(party.takeAdventurersInnItem(0, EquipmentSlot::MainHand));
+    CHECK_FALSE(party.takeAdventurersInnItem(0, EquipmentSlot::MainHand));
+    CHECK_EQ(party.members().front().inventory.front().standardEnchantPower, 12);
+    CHECK_EQ(party.adventurersInnCharacter(0)->equipment.mainHand, 0u);
+    CHECK_EQ(party.adventurersInnCharacter(0)->equipmentRuntime.mainHand.standardEnchantPower, 0);
+}
+
+TEST_CASE("standard parties take individual adventurers inn items independently of hiring")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
+    Party &party = harness.party();
+    const RosterEntry *pDevlin = gameData.rosterTable.get(1);
+    REQUIRE(pDevlin != nullptr);
+
+    for (size_t size : {1u, 3u, 5u})
+    {
+        CAPTURE(size);
+        PartySeed seed;
+        seed.members.resize(size);
+        party.seed(seed);
+        REQUIRE(party.setActiveMemberIndex(size - 1));
+        REQUIRE(party.addAdventurersInnMember(*pDevlin, 0));
+        CHECK_FALSE(party.recruitmentLocked());
+        REQUIRE(party.takeAdventurersInnItem(0, 0, 1));
+        REQUIRE(party.takeAdventurersInnItem(0, EquipmentSlot::MainHand));
+        CHECK_EQ(party.inventoryItemCount(21, size - 1), 1);
+        CHECK_EQ(party.inventoryItemCount(79, size - 1), 1);
+        CHECK_EQ(party.members().size(), size);
+        CHECK_FALSE(party.recruitRosterMember(*pDevlin));
+        CHECK_EQ(party.hireAdventurersInnMember(0), size < 5);
+        CHECK_EQ(party.inventoryItemCount(21), 1);
+        CHECK_EQ(party.inventoryItemCount(79), 1);
+    }
+}
+
 TEST_CASE("adventurers inn hire moves character into party")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

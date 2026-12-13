@@ -360,7 +360,7 @@ TEST_CASE("Frenzy: the bar is its timer and drains over it, the whole bar spent 
     CHECK_EQ(ClassAbilities::cooldownSeconds(barbarian, Frenzy), doctest::Approx(20.0f));
 }
 
-TEST_CASE("the Fury and Runes masteries come by themselves at the ruleset's levels, never past the class step's cap")
+TEST_CASE("Fury, Runes and Summoning gain mastery at the ruleset's levels up to the class cap")
 {
     SUBCASE("Standard: 4, 7 and 10")
     {
@@ -396,12 +396,15 @@ TEST_CASE("the Fury and Runes masteries come by themselves at the ruleset's leve
         CHECK(ClassAbilities::grantMasteries(knight, rules, pSkills).empty());
         CHECK_EQ(knight.skills["Sword"].mastery, SkillMastery::Normal);
 
-        // The trainer finder lists the two pages without a teacher.
+        // The trainer finder lists automatic masteries without a teacher.
         const auto ladders = rules.teacherlessMasteryLadders();
-        const auto fury = std::find_if(ladders.begin(), ladders.end(),
-            [](const auto &ladder) { return ladder.first == "Fury"; });
-        REQUIRE(fury != ladders.end());
-        CHECK_EQ(fury->second, std::array<uint32_t, 3>{4, 7, 10});
+        for (const char *pSkill : {"Fury", "Runes", "Summoning"})
+        {
+            const auto found = std::find_if(ladders.begin(), ladders.end(),
+                [pSkill](const auto &ladder) { return ladder.first == pSkill; });
+            REQUIRE(found != ladders.end());
+            CHECK_EQ(found->second, std::array<uint32_t, 3>{4, 7, 10});
+        }
     }
 
     SUBCASE("MAW: the run's mode's levels")
@@ -419,6 +422,7 @@ TEST_CASE("the Fury and Runes masteries come by themselves at the ruleset's leve
         const std::vector<Mode> modes = {
             {RulesetProgression::Free, RulesetChallengeMode::None, {4, 7, 10}},
             {RulesetProgression::Horizontal, RulesetChallengeMode::None, {6, 12, 20}},
+            {RulesetProgression::Horizontal, RulesetChallengeMode::Austerity, {4, 7, 10}},
             {RulesetProgression::Free, RulesetChallengeMode::Doom, {6, 12, 20}},
             {RulesetProgression::Free, RulesetChallengeMode::RoadToInsanity, {8, 16, 25}},
             {RulesetProgression::Free, RulesetChallengeMode::BeyondMadness, {10, 24, 40}},
@@ -434,9 +438,10 @@ TEST_CASE("the Fury and Runes masteries come by themselves at the ruleset's leve
             CAPTURE(int(mode.challenge));
             CAPTURE(int(mode.progression));
 
-            for (const char *pSkill : {"Fury", "Runes"})
+            for (const auto &[pSkill, pClass] : {std::pair{"Fury", "Chieftain"}, std::pair{"Runes", "Warlord"},
+                     std::pair{"Summoning", "Archsummoner"}})
             {
-                const char *pClass = std::string(pSkill) == "Fury" ? "Chieftain" : "Warlord";
+                CAPTURE(pSkill);
                 const std::array<SkillMastery, 3> steps = {
                     SkillMastery::Expert, SkillMastery::Master, SkillMastery::Grandmaster};
 

@@ -1,0 +1,263 @@
+14000	Fallen Angel	BaaFallen B	54	399	43	3456	30%27D8+L4	1	Y	Med	Aggress	2	236	73	0	0	Light	4D7+5	Light	0	0	0	0	30	"Dispel Magic,M,10"	0	0	25	25	25	25	25	25	25	Imm	25	12	0
+14001	Prelate of Baa	BaaPrelate B	47	318	38	2679	27%23D8+L4	1	N	Med	Aggress	2	185	77	0	0	Dark	3D8+6	Dark	0	0	0	0	30	"Pain Reflection,M,8"	0	0	20	20	20	20	20	20	20	20	20	10	0
+14002	Corrupted Angel	BaaAngel A	30	207	37	1200	22%15D8+L3	1	Y	Med	Aggress	2	235	85	0	0	Light	3D8+2	Light	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	Imm	15	25	0
+14003	Exiled Angel	BaaAngel B	42	348	50	2184	26%21D8+L4	1	Y	Med	Aggress	2	245	79	0	0	Light	4D8+4	Light	0	0	0	0	15	"Light Bolt,M,8"	0	0	20	20	20	20	20	20	20	Imm	20	30	0
+14004	Angel of Ruin	BaaAngel C	55	538	65	3575	30%27D8+L4	1	Y	Med	Aggress	2	255	73	0	0	Light	5D8+6	Light	0	0	0	0	15	"Dispel Magic,M,10"	0	0	25	25	25	25	25	25	25	Imm	25	35	0
+14005	High Priest of Baa	BaaArchpriest A	36	209	30	1656	24%18D8+L3	1	N	Med	Aggress	2	185	82	0	Curse	Dark	3D7+3	Dark	0	0	0	0	30	"Toxic Cloud,E,7"	0	0	15	15	15	15	15	15	15	15	15	7	0
+14006	Archpriest of Baa	BaaArchpriest B	53	387	42	3339	29%26D8+L4	1	N	Med	Aggress	2	195	74	0	Curse	Dark	4D7+5	Dark	0	0	0	0	30	"Shrapmetal,M,9"	0	0	25	25	25	25	25	25	25	25	25	12	0
+14007	Patriarch of Baa	BaaArchpriest C	70	616	55	5600	35%35D8+L6	1	N	Med	Aggress	2	205	65	0	Curse	Dark	5D8+4	Dark	0	0	0	0	30	"Dragon Breath,M,12"	0	0	35	35	35	35	35	35	35	35	35	17	0
+14008	Pit Fiend	BaaFiend A	30	180	30	1200	22%15D8+L3	1	N	Med	Aggress	2	230	85	0	0	Phys	2D8+4	Fire	0	0	0	0	15	"Fire Bolt,E,6"	0	0	Imm	15	15	15	15	15	15	15	15	15	0
+14009	Pit Warden	BaaFiend B	45	338	43	2475	27%22D8+L4	1	N	Med	Aggress	2	240	78	0	0	Phys	3D8+4	Fire	0	0	0	0	15	"Fireball,M,8"	0	0	Imm	20	20	20	20	20	20	20	20	20	0
+14010	Pit Lord	BaaFiend C	65	618	61	4875	33%32D8+L5	1	N	Med	Aggress	2	250	68	0	0	Phys	5D7+5	Fire	0	0	0	0	15	"Incinerate,M,11"	0	0	Imm	30	30	30	30	30	30	30	30	30	0
+14011	Devil Reaper	BaaExecutioner A	46	402	55	2576	27%23D8+L4	1	N	Med	Aggress	2	215	77	0	0	Phys	4D8+6	0	0	0	0	0	0	0	0	0	Imm	20	20	20	20	20	20	20	20	30	0
+14012	Devil Headsman	BaaExecutioner B	62	656	72	4464	32%31D8+L5	1	N	Med	Aggress	2	225	69	0	BrkArmor	Phys	6D7+7	0	0	0	0	0	0	0	0	0	Imm	30	30	30	30	30	30	30	30	40	0
+14013	Archdevil Executioner	BaaExecutioner C	82	1056	95	7544	39%41D8+L6	1	N	Med	Aggress	2	235	59	0	DrainSP	Phys	7D8+8	0	0	0	0	0	0	0	0	0	Imm	40	40	40	40	40	40	40	40	50	0
+14014	Horned Champion	BaaArchdevil A	56	554	66	3696	30%28D8+L5	1	N	Med	Aggress	2	245	72	0	0	Phys	5D8+6	0	0	0	0	0	0	0	0	0	Imm	25	25	25	25	25	25	25	25	35	0
+14015	Nether Executioner	BaaArchdevil B	72	845	84	5904	36%36D8+L6	1	N	Med	Aggress	2	255	64	0	BrkArmor	Phys	6D8+8	0	0	0	0	0	0	0	0	0	Imm	35	35	35	35	35	35	35	35	45	0
+14016	Archdevil	BaaArchdevil C	90	1242	104	9000	42%45D8+L6	1	N	Med	Aggress	2	265	58	0	DrainSP	Phys	8D8+8	Fire	0	0	0	0	15	"Incinerate,M,14"	0	0	Imm	45	45	45	45	45	45	45	45	55	0
+14017	Magog	BaaMagog A	18	76	16	504	18%9D8+L2	1	N	Med	Aggress	2	203	91	0	0	Fire	2D6+2	Fire	0	0	0	0	30	"Fire Bolt,E,4"	0	0	Imm	5	5	5	5	5	5	5	5	2	0
+14018	Magog Adept	BaaMagog B	28	143	24	1064	21%14D8+L3	1	N	Med	Aggress	2	213	86	0	0	Fire	2D8+3	Fire	0	0	0	0	30	"Fireball,E,5"	0	0	Imm	10	10	10	10	10	10	10	10	5	0
+14019	Magog King	BaaMagog C	40	246	33	2000	25%20D8+L3	1	N	Med	Aggress	2	223	80	0	0	Fire	3D8+2	Fire	0	0	0	0	30	"Meteor Shower,E,7"	0	0	Imm	20	20	20	20	20	20	20	20	10	0
+14020	Horned Demon	BaaDemon A	30	207	37	1200	22%15D8+L3	1	N	Med	Aggress	2	212	85	0	Disease1	Phys	3D8+2	0	0	0	0	0	0	0	0	0	Imm	15	15	15	15	15	15	15	15	25	0
+14021	Horned Slayer	BaaDemon B	45	388	53	2475	27%22D8+L4	1	N	Med	Aggress	2	222	78	0	Disease2	Phys	4D8+5	0	0	0	0	0	0	0	0	0	Imm	20	20	20	20	20	20	20	20	30	0
+14022	Horned Overlord	BaaDemon C	60	621	70	4200	32%30D8+L5	1	N	Med	Aggress	2	232	70	0	Disease3	Phys	5D8+8	0	0	0	0	0	0	0	0	0	Imm	30	30	30	30	30	30	30	30	40	0
+14023	Imp	BaaImp A	16	65	15	416	17%8D8+L2	1	Y	Med	Aggress	2	230	92	0	0	Fire	1D8+4	Fire	0	0	0	0	30	"Fire Bolt,N,3"	0	0	Imm	5	5	5	5	5	5	5	5	2	0
+14024	Pit Stalker	BaaImp B	24	114	21	816	20%12D8+L2	1	N	Med	Aggress	2	240	88	0	0	Fire	2D8+2	Fire	0	0	0	0	30	"Fire Bolt,E,5"	0	0	Imm	10	10	10	10	10	10	10	10	5	0
+14025	Magog Prince	BaaImp C	34	191	28	1496	23%17D8+L3	1	N	Med	Aggress	2	250	83	0	0	Fire	3D6+4	Fire	0	0	0	0	30	"Fireball,E,6"	0	0	Imm	15	15	15	15	15	15	15	15	7	0
+14026	Hell Hound	BaaHound A	16	65	17	416	17%8D8+L2	1	N	Med	Aggress	2	310	82	0	0	Phys	2D6+2	0	0	0	0	0	0	0	0	0	Imm	5	5	5	5	5	5	5	5	5	0
+14027	Hell Hound Alpha	BaaHound B	27	135	27	999	21%13D8+L2	1	N	Med	Aggress	2	320	77	0	0	Phys	3D6+4	0	0	0	0	0	0	0	0	0	Imm	10	10	10	10	10	10	10	10	10	0
+14028	Cerberus	BaaHound C	42	266	41	2184	26%21D8+L4	1	N	Med	Aggress	2	330	69	0	Afraid	Phys	4D7+4	0	0	0	0	0	0	0	0	0	Imm	20	20	20	20	20	20	20	20	20	0
+14029	Servant of Baa	BaaCultist A	3	9	5	39	13%1D8+L1	1	N	Med	Normal	2	145	99	0	0	Water	1D4	Water	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14030	Devotee of Baa	BaaCultist B	5	15	7	75	13%2D8+L1	1	N	Med	Normal	2	155	98	0	0	Water	1D5+1	Water	0	0	0	0	30	"Poison Spray,N,1"	0	0	0	0	0	0	0	0	0	0	0	0	0
+14031	Worshipper of Baa	BaaCultist C	8	27	9	144	14%4D8+L1	1	N	Med	Aggress	2	165	96	0	0	Water	1D7+1	Water	0	0	0	0	30	"Acid Burst,N,2"	0	0	0	0	0	0	0	0	0	0	0	0	0
+14032	Disciple of Baa	BaaRitualist A	10	35	10	200	15%5D8+L1	1	N	Med	Aggress	2	150	95	0	0	Dark	1D8+2	Dark	0	0	0	0	30	"Fate,N,2"	0	0	5	5	5	5	5	5	5	5	5	2	0
+14033	Ritualist of Baa	BaaRitualist B	15	59	14	375	17%7D8+L2	1	N	Med	Aggress	2	160	93	0	0	Dark	1D8+2	Dark	0	0	0	0	30	"Harm,N,3"	0	0	5	5	5	5	5	5	5	5	5	2	0
+14034	Apostle of Baa	BaaRitualist C	21	94	19	651	19%10D8+L2	1	N	Med	Aggress	2	170	90	0	0	Dark	2D7+2	Dark	0	0	0	0	30	"Toxic Cloud,E,4"	0	0	10	10	10	10	10	10	10	10	10	5	0
+14035	Winged Apostle	BaaApostle A	22	101	19	704	19%11D8+L2	1	Y	Med	Aggress	2	180	89	0	0	Air	2D7+2	Air	0	0	0	0	30	"Sparks,E,4"	0	0	10	10	10	10	10	10	10	10	10	5	0
+14036	Harbinger of Baa	BaaApostle B	32	175	27	1344	22%16D8+L3	1	Y	Med	Aggress	2	190	84	0	0	Air	2D8+4	Air	0	0	0	0	30	"Lightning Bolt,E,6"	0	0	15	15	15	15	15	15	15	15	15	7	0
+14037	Prophet of Ruin	BaaApostle C	45	297	36	2475	27%22D8+L4	1	N	Med	Aggress	2	200	78	0	0	Air	3D8+4	Air	0	0	0	0	30	"Implosion,M,8"	0	0	20	20	20	20	20	20	20	20	20	10	0
+14038	Herald of Plague	BaaHarbinger A	24	114	21	816	20%12D8+L2	1	Y	Med	Aggress	2	185	88	0	Disease1	Water	2D8+2	Water	0	0	0	0	30	"Poison Spray,E,5"	0	0	10	10	10	10	10	10	10	10	10	5	0
+14039	Herald of Blight	BaaHarbinger B	36	209	30	1656	24%18D8+L3	1	Y	Med	Aggress	2	195	82	0	Disease2	Water	3D7+3	Water	0	0	0	0	30	"Acid Burst,E,7"	0	0	15	15	15	15	15	15	15	15	15	7	0
+14040	Herald of Pestilence	BaaHarbinger C	51	364	41	3111	29%25D8+L4	1	Y	Med	Aggress	2	205	75	0	Disease3	Water	4D7+4	Water	0	0	0	0	30	"IceBlast,M,9"	0	0	25	25	25	25	25	25	25	25	25	12	0
+14041	Prophet of Baa	BaaProphet A	15	59	14	375	17%7D8+L2	1	N	Med	Aggress	2	155	93	0	0	Dark	1D8+2	Dark	0	0	0	0	30	"Fate,N,3"	0	0	5	5	5	5	5	5	5	5	5	2	0
+14042	Oracle of Baa	BaaProphet B	27	135	23	999	21%13D8+L2	1	N	Med	Aggress	2	165	87	0	0	Dark	2D8+3	Dark	0	0	0	0	30	"Mind Blast,E,5"	0	0	10	10	10	10	10	10	10	10	10	5	0
+14043	Seer of Baa	BaaProphet C	43	276	35	2279	26%21D8+L4	1	N	Med	Aggress	2	175	79	0	0	Dark	3D8+4	Dark	0	0	0	0	30	"Psychic Shock,M,8"	0	0	20	20	20	20	20	20	20	20	20	10	0
+14044	Recruit of Baa	BaaRecruit A	3	10	6	39	13%1D8+L1	1	N	Med	Normal	2	160	99	0	0	Phys	1D5+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14045	Footman of Baa	BaaRecruit B	5	18	7	75	13%2D8+L1	1	N	Med	Normal	2	170	98	0	0	Phys	1D7+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14046	Militia of Baa	BaaRecruit C	8	30	10	144	14%4D8+L1	1	N	Med	Aggress	2	180	96	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14047	Soldier of Baa	BaaSoldier A	10	46	14	200	15%5D8+L1	1	N	Med	Aggress	2	173	95	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	15	0
+14048	Guard of Baa	BaaSoldier B	16	85	21	416	17%8D8+L2	1	N	Med	Aggress	2	183	92	0	0	Phys	2D7+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	15	0
+14049	Lieutenant of Baa	BaaSoldier C	24	149	30	816	20%12D8+L2	1	N	Med	Aggress	2	193	88	0	0	Phys	3D6+4	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	20	0
+14050	Crossbowman of Baa	BaaCrossbow A	5	18	7	75	13%2D8+L1	1	N	Med	Normal	2	155	98	0	0	Phys	1D5+1	Arrow	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14051	Veteran Crossbowman	BaaCrossbow B	10	40	12	200	15%5D8+L1	1	N	Med	Aggress	2	165	95	0	0	Phys	1D8+2	Arrow	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14052	Marksman of Baa	BaaCrossbow C	19	93	20	551	18%9D8+L2	1	N	Med	Aggress	2	175	91	0	0	Phys	2D6+2	Arrow	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14053	Corrupted Elf	BaaElf A	11	45	13	231	15%5D8+L1	1	N	Med	Aggress	2	197	95	0	0	Phys	1D8+2	Arrow	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14054	Corrupted Marksman	BaaElf B	18	86	19	504	18%9D8+L2	1	N	Med	Aggress	2	207	91	0	0	Phys	2D6+2	Arrow	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14055	Elven Sharpshooter	BaaElf C	28	162	28	1064	21%14D8+L3	1	N	Med	Aggress	2	217	86	0	0	Phys	2D8+3	Arrow	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14056	Corrupted Druid	BaaDruid A	14	54	13	336	16%7D8+L2	1	N	Med	Aggress	2	185	93	0	0	Earth	1D8+2	Earth	0	0	0	0	30	"Deadly Swarm,N,3"	0	0	5	5	5	5	5	5	5	5	5	2	0
+14057	Blighted Druid	BaaDruid B	23	107	20	759	19%11D8+L2	1	N	Med	Aggress	2	195	89	0	0	Earth	2D7+2	Earth	0	0	0	0	30	"Rock Blast,E,4"	0	0	10	10	10	10	10	10	10	10	10	5	0
+14058	Fallen Druid	BaaDruid C	36	209	30	1656	24%18D8+L3	1	N	Med	Aggress	2	205	82	0	0	Earth	3D7+3	Earth	0	0	0	0	30	"Mass Distortion,E,7"	0	0	15	15	15	15	15	15	15	15	15	7	0
+14059	Dwarf Brute	BaaDwarf A	12	58	16	264	16%6D8+L1	1	N	Med	Aggress	2	152	94	0	0	Phys	1D8+4	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	15	0
+14060	Dwarf Raider	BaaDwarf B	20	115	25	600	18%10D8+L2	1	N	Med	Aggress	2	162	90	0	0	Phys	2D8+3	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	20	0
+14061	Dwarf Warleader	BaaDwarf C	30	207	37	1200	22%15D8+L3	1	N	Med	Aggress	2	172	85	0	0	Phys	3D8+2	0	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	25	0
+14062	Veteran of Baa	BaaVeteran A	22	132	28	704	19%11D8+L2	1	N	Med	Aggress	2	203	89	0	0	Phys	2D8+4	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	20	0
+14063	Zealot of Baa	BaaVeteran B	31	217	38	1271	22%15D8+L3	1	N	Med	Aggress	2	213	85	0	0	Phys	3D8+4	0	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	25	0
+14064	Swordsman of Baa	BaaVeteran C	43	361	51	2279	26%21D8+L4	1	N	Med	Aggress	2	223	79	0	BrkWeapon	Phys	4D8+4	0	0	0	0	0	0	0	0	0	20	20	20	20	20	20	20	20	20	30	0
+14065	Templar of Baa	BaaTemplar A	41	335	49	2091	25%20D8+L3	1	N	Med	Aggress	2	219	80	0	0	Phys	4D7+5	0	0	0	0	0	0	0	0	0	20	20	20	20	20	20	20	20	20	30	0
+14066	Crusader of Baa	BaaTemplar B	58	587	68	3944	31%29D8+L5	1	N	Med	Aggress	2	229	71	0	Curse	Phys	5D8+6	0	0	0	0	0	0	0	0	0	25	25	25	25	25	25	25	25	25	35	0
+14067	Executioner of Baa	BaaTemplar C	77	947	89	6699	37%38D8+L6	1	N	Med	Aggress	2	239	62	0	BrkArmor	Phys	7D8+6	0	0	0	0	0	0	0	0	0	35	35	35	35	35	35	35	35	35	45	0
+14068	Serpentfly	BaaSerpentfly A	2	6	5	24	4%L1	1	Y	Med	Normal	2	285	89	0	0	Phys	1D4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14069	Venom Serpentfly	BaaSerpentfly B	4	12	7	56	4%L1	1	Y	Med	Normal	2	295	88	0	Poison1	Phys	1D5+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14070	Plague Serpentfly	BaaSerpentfly C	7	23	9	119	5%L1	1	Y	Med	Aggress	2	305	87	0	Disease1	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14071	Blackfang Rat	BaaRat A	2	6	5	24	4%L1	1	N	Med	Normal	2	201	89	0	0	Phys	1D4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14072	Blood Rat	BaaRat B	4	12	7	56	4%L1	1	N	Med	Normal	2	211	88	0	0	Phys	1D5+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14073	Plague Rat	BaaRat C	7	23	9	119	5%L1	1	N	Med	Aggress	2	221	87	0	Disease1	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14074	Troglodyte of Baa	BaaTroglodyte A	7	26	9	119	5%L1	1	N	Med	Aggress	2	167	97	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14075	Infernal Troglodyte	BaaTroglodyte B	12	50	14	264	6%L1	1	N	Med	Aggress	2	177	94	0	0	Phys	1D8+4	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14076	Plague Troglodyte	BaaTroglodyte C	19	93	20	551	7%L2	1	N	Med	Aggress	2	187	91	0	Disease2	Phys	2D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14077	Dread Spider	BaaSpider A	4	12	7	56	4%L1	1	N	Med	Normal	2	207	88	0	0	Phys	1D5+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14078	Wolf Spider	BaaSpider B	7	23	9	119	5%L1	1	N	Med	Aggress	2	217	87	0	Poison1	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14079	Black Widow Spider	BaaSpider C	12	44	14	264	6%L1	1	N	Med	Aggress	2	227	84	0	Poison2	Phys	1D8+4	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14080	Outlaw	BaaOutlaw A	9	31	11	171	15%4D8+L1	1	N	Med	Aggress	2	225	86	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14081	Cutthroat	BaaOutlaw B	17	70	18	459	17%8D8+L2	1	N	Med	Aggress	2	235	82	0	Poison1	Phys	2D7+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14082	Master Assassin	BaaOutlaw C	28	143	28	1064	21%14D8+L3	1	N	Med	Aggress	2	245	76	0	Poison2	Phys	3D6+4	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14083	Blooddrinker	BaaVampire A	22	114	23	704	19%11D8+L2	0	N	Med	Aggress	2	217	89	0	0	Phys	2D8+3	0	0	0	0	0	15	"Harm,E,4"	0	0	10	10	10	10	Imm	10	Imm	10	10	10	0
+14084	Crimson Lord	BaaVampire B	34	218	34	1496	23%17D8+L3	0	N	Med	Aggress	2	227	83	0	DrainSP	Phys	3D8+4	0	0	0	0	0	0	0	0	0	15	15	15	15	Imm	15	Imm	15	15	15	0
+14085	Ancient Vampire	BaaVampire C	52	426	50	3224	29%26D8+L4	0	N	Med	Aggress	2	237	74	0	DrainSP	Phys	4D8+6	0	0	0	0	0	15	"Shrapmetal,M,9"	0	0	25	25	25	25	Imm	25	Imm	25	25	25	0
+14086	Brute Troll	BaaTroll A	14	71	19	336	16%7D8+L2	1	N	Med	Aggress	2	165	93	0	0	Phys	2D6+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	15	0
+14087	Berserker Troll	BaaTroll B	22	132	28	704	19%11D8+L2	1	N	Med	Aggress	2	175	89	0	0	Phys	2D8+4	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	20	0
+14088	Bonebreaker Troll	BaaTroll C	32	228	39	1344	22%16D8+L3	1	N	Med	Aggress	2	185	84	0	BrkArmor	Phys	3D8+4	0	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	25	0
+14089	Plague Ghoul	BaaGhoul A	9	31	11	171	15%4D8+L1	0	N	Med	Aggress	2	219	86	0	Disease1	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	Imm	0	Imm	0	0	0	0
+14090	Rotting Ghoul	BaaGhoul B	14	54	16	336	16%7D8+L2	0	N	Med	Aggress	2	229	83	0	Disease2	Phys	1D8+4	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	5	Imm	5	5	5	0
+14091	Pestbringer Ghoul	BaaGhoul C	24	114	25	816	20%12D8+L2	0	N	Med	Aggress	2	239	78	0	Disease3	Phys	2D8+4	0	0	0	0	0	0	0	0	0	10	10	10	10	Imm	10	Imm	10	10	10	0
+14092	Venom Dragon	BaaDragon A	55	538	65	3575	30%27D8+L4	1	Y	Med	Aggress	2	247	73	0	0	Earth	5D8+6	Earth	0	0	0	0	15	"Acid Burst,M,10"	0	0	25	25	25	Imm	25	25	25	25	25	35	0
+14093	Frost Dragon	BaaDragon B	72	845	84	5904	36%36D8+L6	1	Y	Med	Aggress	2	257	64	0	0	Water	6D8+8	Water	0	0	0	0	15	"IceBlast,M,13"	0	0	35	35	Imm	35	35	35	35	35	35	45	0
+14094	Inferno Dragon	BaaDragon C	90	1242	104	9000	42%45D8+L6	1	Y	Med	Aggress	2	267	58	0	0	Fire	8D8+8	Fire	0	0	0	0	15	"Fireball,M,14"	0	0	Imm	45	45	45	45	45	45	45	45	55	0
+14095	Plague Drake	BaaDrake A	18	76	19	504	18%9D8+L2	1	Y	Med	Aggress	2	260	81	0	Disease1	Water	2D6+2	Water	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14096	Venom Drake	BaaDrake B	25	121	25	875	20%12D8+L2	1	Y	Med	Aggress	2	270	78	0	Poison2	Earth	2D8+2	Earth	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14097	Black Drake	BaaDrake C	36	209	35	1656	24%18D8+L3	1	Y	Med	Aggress	2	280	72	0	Curse	Dark	3D7+3	Dark	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	15	0
+14098	Rotting Dragon	BaaRotDragon A	60	621	70	4200	32%30D8+L5	1	Y	Med	Aggress	2	252	70	0	0	Earth	5D8+8	Earth	0	0	0	0	15	"Toxic Cloud,M,11"	0	0	30	30	30	30	30	30	Imm	30	30	40	0
+14099	Void Dragon	BaaRotDragon B	79	990	91	7031	38%39D8+L6	1	Y	Med	Aggress	2	262	61	0	0	Dark	7D8+8	Dark	0	0	0	0	15	"Dragon Breath,M,14"	0	0	35	35	35	35	35	35	35	35	Imm	45	0
+14100	Ashen Dragon	BaaRotDragon C	98	1443	113	10584	44%49D8+L6	1	Y	Med	Aggress	2	272	58	0	0	Fire	9D7+11	Fire	0	0	0	0	15	"Incinerate,M,14"	0	0	Imm	45	45	45	45	45	45	45	45	55	0
+14101	Corrupted Titan	BaaTitan A	45	388	53	2475	27%22D8+L4	1	N	Med	Aggress	2	202	78	0	0	Air	4D8+5	Air	0	0	0	0	15	"Lightning Bolt,M,8"	0	0	20	Imm	20	20	20	20	20	20	20	30	0
+14102	Fallen Titan	BaaTitan B	60	621	70	4200	32%30D8+L5	1	N	Med	Aggress	2	212	70	0	0	Air	5D8+8	Air	0	0	0	0	15	"Lightning Bolt,M,11"	0	0	30	Imm	30	30	30	30	30	30	30	40	0
+14103	Doom Titan	BaaTitan C	78	969	90	6864	38%39D8+L6	1	N	Med	Aggress	2	222	61	0	0	Air	7D8+6	Air	0	0	0	0	15	"Implosion,M,14"	0	0	35	Imm	35	35	35	35	35	35	35	45	0
+14104	Night Bat	BaaBat A	3	9	6	39	4%L1	1	Y	Med	Normal	2	281	89	0	0	Phys	1D5+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14105	Blood Bat	BaaBat B	5	15	7	75	4%L1	1	Y	Med	Normal	2	291	88	0	0	Phys	1D7+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14106	Plague Bat	BaaBat C	8	27	10	144	5%L1	1	Y	Med	Aggress	2	301	86	0	Disease1	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14107	Rotting Eye	BaaEye A	23	107	20	759	7%L2	1	Y	Med	Aggress	2	159	89	0	0	Water	2D7+2	Water	0	0	0	0	30	"Mind Blast,E,4"	0	0	10	10	10	10	Imm	10	10	10	10	5	0
+14108	Plague Eye	BaaEye B	35	200	29	1575	9%L3	1	Y	Med	Aggress	2	169	83	0	Afraid	Fire	3D7+3	Fire	0	0	0	0	30	"Psychic Shock,E,6"	0	0	15	15	15	15	Imm	15	15	15	15	7	0
+14109	Eye of Baa	BaaEye C	48	329	39	2784	12%L4	1	Y	Med	Aggress	2	179	76	0	Insane	Air	3D8+6	Air	0	0	0	0	30	"Dispel Magic,M,9"	0	0	20	20	20	20	Imm	20	20	20	20	10	0
+14110	Corrupted Djinn	BaaDjinn A	25	121	21	875	8%L2	0	Y	Med	Aggress	2	178	88	0	0	Water	2D8+2	Water	0	0	0	0	30	"IceBolt,E,5"	0	0	10	10	10	10	Imm	10	Imm	10	10	5	0
+14111	Withered Djinn	BaaDjinn B	38	227	31	1824	10%L3	0	Y	Med	Aggress	2	188	81	0	0	Air	3D8+2	Air	0	0	0	0	30	"Lightning Bolt,E,7"	0	0	15	15	15	15	Imm	15	Imm	15	15	7	0
+14112	Fallen Djinn	BaaDjinn C	55	411	44	3575	13%L4	0	Y	Med	Aggress	2	198	73	0	0	Fire	4D8+4	Fire	0	0	0	0	30	"Fireball,M,10"	0	0	25	25	25	25	Imm	25	Imm	25	25	12	0
+14113	Plague Wight	BaaWraith A	18	86	19	504	18%9D8+L2	0	N	Med	Aggress	2	179	91	0	Afraid	Phys	2D7+2	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	5	Imm	5	Imm	5	0
+14114	Fester Wraith	BaaWraith B	27	154	27	999	21%13D8+L2	0	N	Med	Aggress	2	189	87	0	DrainSP	Phys	3D6+4	0	0	0	0	0	0	0	0	0	10	10	10	10	Imm	10	Imm	10	Imm	10	0
+14115	Tormented Wraith	BaaWraith C	39	269	38	1911	25%19D8+L3	0	N	Med	Aggress	2	199	81	0	Curse	Phys	3D8+6	0	0	0	0	0	0	0	0	0	15	15	15	15	Imm	15	Imm	15	Imm	15	0
+14116	Infected Dead	BaaZombie A	3	10	6	39	13%1D8+L1	0	N	Med	Normal	2	129	99	0	0	Phys	1D5+1	0	0	0	0	0	0	0	0	0	0	0	0	0	Imm	0	Imm	0	0	0	0
+14117	Putrid Walker	BaaZombie B	10	40	12	200	15%5D8+L1	0	N	Med	Aggress	2	139	95	0	Disease1	Phys	1D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	5	Imm	5	5	5	0
+14118	Plague Zombie	BaaZombie C	21	107	22	651	19%10D8+L2	0	N	Med	Aggress	2	149	90	0	Disease2	Phys	2D8+2	0	0	0	0	0	0	0	0	0	10	10	10	10	Imm	10	Imm	10	10	10	0
+14119	Coven Witch	BaaWitch A	24	114	21	816	20%12D8+L2	1	N	Med	Aggress	2	169	88	0	Curse	Dark	2D8+2	Dark	0	0	0	0	30	"Mind Blast,E,5"	0	0	10	10	10	10	10	10	10	10	10	5	0
+14120	Witch of Baa	BaaWitch B	38	227	31	1824	24%19D8+L3	1	N	Med	Aggress	2	179	81	0	Curse	Dark	3D8+2	Dark	0	0	0	0	30	"Psychic Shock,E,7"	0	0	15	15	15	15	15	15	15	15	15	7	0
+14121	Succubus	BaaWitch C	56	424	44	3696	30%28D8+L5	1	N	Med	Aggress	2	189	72	0	Insane	Dark	4D8+4	Dark	0	0	0	0	30	"Dragon Breath,M,10"	0	0	25	25	25	25	25	25	25	25	25	12	0
+14125	Monk of Baa	BaaMonk A	11	40	13	231	15%5D8+L1	1	N	Med	Aggress	2	212	85	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14126	Penitent of Baa	BaaMonk B	19	82	20	551	18%9D8+L2	1	N	Med	Aggress	2	222	81	0	0	Phys	2D8+2	0	0	0	0	0	15	"Bless,E,4"	0	0	5	5	5	5	5	5	5	5	5	5	0
+14127	Flagellant of Baa	BaaMonk C	32	175	32	1344	22%16D8+L3	1	N	Med	Aggress	2	232	74	0	0	Phys	3D8+2	0	0	0	0	0	15	"Flying Fist,E,6"	0	0	15	15	15	15	15	15	15	15	15	15	0
+14128	Corrupted Griffin	BaaGriffin A	12	44	14	264	6%L1	1	Y	Med	Aggress	2	249	84	0	0	Phys	1D8+4	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14129	Razorclaw Griffin	BaaGriffin B	20	88	21	600	7%L2	1	Y	Med	Aggress	2	259	80	0	0	Phys	2D8+2	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14130	Fallen Griffin	BaaGriffin C	33	183	33	1419	9%L3	1	Y	Med	Aggress	2	269	74	0	0	Phys	3D8+2	0	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	15	0
+14131	Plague Harpy	BaaHarpy A	10	35	12	200	5%L1	1	Y	Med	Aggress	2	224	85	0	Disease1	Phys	1D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14132	Carrion Harpy	BaaHarpy B	17	70	18	459	6%L2	1	Y	Med	Aggress	2	234	82	0	Disease2	Phys	2D7+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14133	Evil Harpy	BaaHarpy C	28	143	28	1064	8%L3	1	Y	Med	Aggress	2	244	76	0	Curse	Phys	3D6+4	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14134	Plague Hydra	BaaHydra A	35	262	42	1575	9%L3	1	N	Med	Aggress	2	154	83	0	Disease2	Water	3D8+6	Water	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	25	0
+14135	Rotting Hydra	BaaHydra B	49	445	58	2891	12%L4	1	N	Med	Aggress	2	164	76	0	Disease3	Earth	5D7+5	Earth	0	0	0	0	0	0	0	0	20	20	20	20	20	20	20	20	20	30	0
+14136	Doom Hydra	BaaHydra C	66	729	77	5016	15%L5	1	N	Med	Aggress	2	174	67	0	DrainSP	Dark	6D8+6	Dark	0	0	0	0	0	0	0	0	30	30	30	30	30	30	30	30	30	40	0
+14137	Carrion Roc	BaaRoc A	16	65	17	416	6%L2	1	Y	Med	Aggress	2	266	82	0	0	Phys	2D6+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14138	Corrupted Roc	BaaRoc B	27	135	27	999	8%L2	1	Y	Med	Aggress	2	276	77	0	0	Phys	3D6+4	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14139	Fallen Roc	BaaRoc C	42	266	41	2184	11%L4	1	Y	Med	Aggress	2	286	69	0	0	Phys	4D7+4	0	0	0	0	0	0	0	0	0	20	20	20	20	20	20	20	20	20	20	0
+14140	Brute Goblin	BaaGoblin A	4	14	7	56	13%2D8+L1	1	N	Med	Normal	2	165	98	0	0	Phys	1D5+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14141	Raider Goblin	BaaGoblin B	6	22	8	96	14%3D8+L1	1	N	Med	Normal	2	200	97	0	0	Phys	1D7+1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14142	Wolf Raider	BaaGoblin C	10	40	12	200	15%5D8+L1	1	N	Med	Aggress	2	290	95	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14143	Blight Skeleton	BaaSkeleton A	6	22	8	96	14%3D8+L1	0	N	Med	Normal	2	155	97	0	0	Phys	1D7+1	0	0	0	0	0	0	0	0	0	0	0	0	0	Imm	0	Imm	0	0	0	0
+14144	Bone Knight	BaaSkeleton B	11	45	13	231	15%5D8+L1	0	N	Med	Aggress	2	165	95	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	5	Imm	5	5	5	0
+14145	Grave Knight	BaaSkeleton C	18	86	19	504	18%9D8+L2	0	N	Med	Aggress	2	175	91	0	Curse	Phys	2D7+2	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	5	Imm	5	5	5	0
+14146	Venom Manticore	BaaManticore A	22	101	23	704	7%L2	1	Y	Med	Aggress	2	239	79	0	Poison1	Phys	2D8+3	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14147	Corrupted Manticore	BaaManticore B	35	200	35	1575	9%L3	1	Y	Med	Aggress	2	249	73	0	Poison2	Phys	3D8+4	0	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	15	0
+14148	Dread Manticore	BaaManticore C	49	341	47	2891	12%L4	1	Y	Med	Aggress	2	259	66	0	Poison3	Phys	4D8+5	0	0	0	0	0	0	0	0	0	20	20	20	20	20	20	20	20	20	20	0
+14149	Blight Gorgon	BaaGorgon A	19	93	20	551	7%L2	1	N	Med	Aggress	2	164	91	0	Poison1	Phys	2D6+2	Arrow	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14150	Gorgon Huntress	BaaGorgon B	30	180	30	1200	9%L3	1	N	Med	Aggress	2	174	85	0	Poison2	Phys	2D8+4	Arrow	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	15	0
+14151	Gorgon of Baa	BaaGorgon C	44	326	43	2376	11%L4	1	N	Med	Aggress	2	184	78	0	Stone	Phys	3D8+4	Arrow	0	0	0	0	0	0	0	0	20	20	20	20	20	20	20	20	20	20	0
+14152	Smoldering Elemental	BaaFire A	17	70	16	459	6%L2	0	N	Med	Aggress	2	181	92	0	0	Fire	1D8+4	Fire	0	0	0	0	30	"Fire Bolt,N,3"	0	0	Imm	5	5	5	Imm	5	Imm	5	5	2	0
+14153	Flame Elemental	BaaFire B	28	143	24	1064	8%L3	0	N	Med	Aggress	2	191	86	0	0	Fire	2D8+3	Fire	0	0	0	0	30	"Fireball,E,5"	0	0	Imm	10	10	10	Imm	10	Imm	10	10	5	0
+14154	Energy Elemental	BaaFire C	43	276	35	2279	11%L4	0	N	Med	Aggress	2	201	79	0	0	Fire	3D8+4	Fire	0	0	0	0	30	"Incinerate,M,8"	0	0	Imm	20	20	20	Imm	20	Imm	20	20	10	0
+14155	Murky Elemental	BaaWater A	16	65	15	416	6%L2	0	N	Med	Aggress	2	158	92	0	0	Water	1D8+4	Water	0	0	0	0	30	"Poison Spray,N,3"	0	0	5	5	Imm	5	Imm	5	Imm	5	5	2	0
+14156	Abyssal Elemental	BaaWater B	27	135	23	999	8%L2	0	N	Med	Aggress	2	168	87	0	0	Water	2D8+3	Water	0	0	0	0	30	"Acid Burst,E,5"	0	0	10	10	Imm	10	Imm	10	Imm	10	10	5	0
+14157	Sea Witch	BaaWater C	42	266	34	2184	11%L4	0	N	Med	Aggress	2	178	79	0	0	Water	3D8+4	Water	0	0	0	0	30	"IceBlast,M,8"	0	0	20	20	Imm	20	Imm	20	Imm	20	20	10	0
+14158	Cracked Elemental	BaaEarth A	17	92	22	459	6%L2	0	N	Med	Aggress	2	139	92	0	0	Earth	2D8+2	0	0	0	0	0	0	0	0	0	5	5	5	Imm	Imm	5	Imm	5	5	15	0
+14159	Blight Terra Elemental	BaaEarth B	28	187	34	1064	8%L3	0	N	Med	Aggress	2	149	86	0	0	Earth	3D8+2	Earth	0	0	0	0	0	0	0	0	10	10	10	Imm	Imm	10	Imm	10	10	20	0
+14160	Magma Elemental	BaaEarth C	43	361	51	2279	11%L4	0	N	Med	Aggress	2	159	79	0	0	Earth	4D8+4	Earth	0	0	0	0	0	0	0	0	20	20	20	Imm	Imm	20	Imm	20	20	30	0
+14161	Whispering Elemental	BaaAir A	16	65	15	416	6%L2	0	N	Med	Aggress	2	228	92	0	0	Air	1D8+4	Air	0	0	0	0	30	"Sparks,N,3"	0	0	5	Imm	5	5	Imm	5	Imm	5	5	2	0
+14162	Tempest Elemental	BaaAir B	27	135	23	999	8%L2	0	N	Med	Aggress	2	238	87	0	0	Air	2D8+3	Air	0	0	0	0	30	"Lightning Bolt,E,5"	0	0	10	Imm	10	10	Imm	10	Imm	10	10	5	0
+14163	Storm Elemental	BaaAir C	42	266	34	2184	11%L4	0	N	Med	Aggress	2	248	79	0	0	Air	3D8+4	Air	0	0	0	0	30	"Implosion,M,8"	0	0	20	Imm	20	20	Imm	20	Imm	20	20	10	0
+14164	Infected Peasant	BaaInfected01 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14165	Infected Peasant	BaaInfected01 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14166	Infected Peasant	BaaInfected01 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14167	Infected Peasant	BaaInfected02 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14168	Infected Peasant	BaaInfected02 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14169	Infected Peasant	BaaInfected02 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14170	Infected Peasant	BaaInfected03 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14171	Infected Peasant	BaaInfected03 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14172	Infected Peasant	BaaInfected03 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14173	Infected Peasant	BaaInfected04 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14174	Infected Peasant	BaaInfected04 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14175	Infected Peasant	BaaInfected04 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14176	Infected Peasant	BaaInfected05 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14177	Infected Peasant	BaaInfected05 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14178	Infected Peasant	BaaInfected05 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14179	Infected Peasant	BaaInfected06 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14180	Infected Peasant	BaaInfected06 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14181	Infected Peasant	BaaInfected06 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14182	Infected Peasant	BaaInfected07 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14183	Infected Peasant	BaaInfected07 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14184	Infected Peasant	BaaInfected07 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14185	Infected Peasant	BaaInfected08 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14186	Infected Peasant	BaaInfected08 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14187	Infected Peasant	BaaInfected08 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14188	Infected Peasant	BaaInfected09 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14189	Infected Peasant	BaaInfected09 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14190	Infected Peasant	BaaInfected09 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14191	Infected Peasant	BaaInfected10 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14192	Infected Peasant	BaaInfected10 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14193	Infected Peasant	BaaInfected10 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14194	Infected Peasant	BaaInfected11 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14195	Infected Peasant	BaaInfected11 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14196	Infected Peasant	BaaInfected11 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14197	Infected Peasant	BaaInfected12 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14198	Infected Peasant	BaaInfected12 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14199	Infected Peasant	BaaInfected12 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14200	Infected Peasant	BaaInfected13 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14201	Infected Peasant	BaaInfected13 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14202	Infected Peasant	BaaInfected13 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14203	Infected Peasant	BaaInfected14 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14204	Infected Peasant	BaaInfected14 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14205	Infected Peasant	BaaInfected14 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14206	Infected Peasant	BaaInfected15 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14207	Infected Peasant	BaaInfected15 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14208	Infected Peasant	BaaInfected15 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14209	Infected Peasant	BaaInfected16 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14210	Infected Peasant	BaaInfected16 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14211	Infected Peasant	BaaInfected16 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14212	Infected Peasant	BaaInfected17 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14213	Infected Peasant	BaaInfected17 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14214	Infected Peasant	BaaInfected17 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14215	Infected Peasant	BaaInfected18 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14216	Infected Peasant	BaaInfected18 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14217	Infected Peasant	BaaInfected18 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14218	Infected Peasant	BaaInfected19 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14219	Infected Peasant	BaaInfected19 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14220	Infected Peasant	BaaInfected19 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14221	Infected Peasant	BaaInfected20 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14222	Infected Peasant	BaaInfected20 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14223	Infected Peasant	BaaInfected20 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14224	Infected Peasant	BaaInfected21 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14225	Infected Peasant	BaaInfected21 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14226	Infected Peasant	BaaInfected21 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14227	Infected Peasant	BaaInfected22 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14228	Infected Peasant	BaaInfected22 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14229	Infected Peasant	BaaInfected22 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14230	Infected Peasant	BaaInfected23 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14231	Infected Peasant	BaaInfected23 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14232	Infected Peasant	BaaInfected23 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14233	Infected Peasant	BaaInfected24 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14234	Infected Peasant	BaaInfected24 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14235	Infected Peasant	BaaInfected24 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14236	Infected Peasant	BaaInfected25 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14237	Infected Peasant	BaaInfected25 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14238	Infected Peasant	BaaInfected25 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14239	Infected Peasant	BaaInfected26 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14240	Infected Peasant	BaaInfected26 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14241	Infected Peasant	BaaInfected26 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14242	Infected Peasant	BaaInfected27 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14243	Infected Peasant	BaaInfected27 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14244	Infected Peasant	BaaInfected27 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14245	Infected Peasant	BaaInfected28 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14246	Infected Peasant	BaaInfected28 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14247	Infected Peasant	BaaInfected28 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14248	Infected Peasant	BaaInfected29 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14249	Infected Peasant	BaaInfected29 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14250	Infected Peasant	BaaInfected29 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14251	Infected Peasant	BaaInfected30 A	1	5	4	5	0	1	N	Short	Normal	1	128	100	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14252	Infected Peasant	BaaInfected30 B	2	8	5	5	0	1	N	Short	Normal	1	138	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14253	Infected Peasant	BaaInfected30 C	3	11	6	5	0	1	N	Short	Normal	1	148	99	0	0	Phys	1D2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14254	Dire Wolf Yearling	BaaWolf A	8	27	10	144	5%L1	1	N	Med	Aggress	2	289	86	0	0	Phys	1D8+2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+14255	Dire Wolf Hunter	BaaWolf B	13	49	15	299	6%L1	1	N	Med	Aggress	2	299	84	0	0	Phys	1D8+4	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	5	0
+14256	Plague Wolf	BaaWolf C	20	88	21	600	7%L2	1	N	Med	Aggress	2	309	80	0	0	Phys	2D8+2	0	0	0	0	0	0	0	0	0	10	10	10	10	10	10	10	10	10	10	0
+14257	Plague Shepherd	BaaShepherd A	5	38	7	75	10D10+L2	1	N	Short	Normal	2	153	98	0	0	Water	1D5+1	Water	0	0	0	0	30	"Poison Spray,N,1"	0	0	0	0	0	0	0	0	0	0	0	0	0
+14258	Plague Shepherd	BaaShepherd B	12	111	12	264	24D10+L2	1	N	Short	Aggress	2	163	94	0	0	Water	1D8+2	Water	0	0	0	0	30	"Acid Burst,N,3"	0	0	5	5	5	5	5	5	5	5	5	2	0
+14259	Plague Shepherd	BaaShepherd C	19	205	17	551	38D10+L3	1	N	Short	Aggress	2	173	91	0	0	Water	2D6+2	Water	0	0	0	0	30	"Toxic Cloud,E,4"	0	0	5	5	5	5	5	5	5	5	5	2	0
+14260	Crimson Inquisitor	BaaInquisitor A	12	116	16	264	24D10+L2	1	N	Short	Aggress	2	205	94	0	0	Phys	1D8+4	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	15	0
+14261	Crimson Inquisitor	BaaInquisitor B	18	199	23	504	36D10+L3	1	N	Short	Aggress	2	215	91	0	Curse	Phys	2D8+2	0	0	0	0	0	0	0	0	0	5	5	5	5	5	5	5	5	5	15	0
+14262	Crimson Inquisitor	BaaInquisitor C	30	414	37	1200	60D10+L4	1	N	Short	Aggress	2	225	85	0	BrkArmor	Phys	3D8+2	0	0	0	0	0	0	0	0	0	15	15	15	15	15	15	15	15	15	25	0
+14263	Herald of Baa	BaaHerald A	30	412	25	1200	60D10+L4	1	Y	Short	Aggress	2	173	85	0	0	Dark	2D8+4	Dark	0	0	0	0	30	"Shrapmetal,E,6"	0	0	15	15	15	15	15	15	15	15	15	7	0
+14264	Herald of Baa	BaaHerald B	50	915	40	3000	100D10+L5	1	Y	Short	Aggress	2	183	75	0	0	Dark	4D7+4	Dark	0	0	0	0	30	"Toxic Cloud,M,9"	0	0	25	25	25	25	25	25	25	25	25	12	0
+14265	Herald of Baa	BaaHerald C	75	1802	59	6375	150D10+L6	1	Y	Short	Aggress	2	193	63	0	0	Dark	5D8+6	Dark	0	0	0	0	30	"Dragon Breath,M,13"	0	0	35	35	35	35	35	35	35	35	35	17	0

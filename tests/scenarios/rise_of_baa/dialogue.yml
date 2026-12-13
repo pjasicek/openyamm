@@ -1,0 +1,22 @@
+id: rise_of_baa.dialogue
+title: Rise of Baa changes Ravenshore rumors only during that adventure
+world: mm8
+mode: faithful
+tags: [mm8, rulesets, dialogue, rise_of_baa]
+steps:
+  - new_game_flow: {start_map: out02.odm, ruleset: "standard:rise_of_baa"}
+  - speak_npc: {source_id: 253}
+  - select_topic: {action_id: 657}
+  - assert: {dialog: {text_contains: "three men in the robes of Baa"}}
+  - select_topic: {action_id: 666}
+  - assert: {dialog: {text_contains: "green bottles"}}
+  - press_action: {action: cancel_dialog}
+  - new_game_flow: {start_map: out02.odm}
+  - speak_npc: {source_id: 253}
+  - select_topic: {action_id: 657}
+  - assert: {dialog: {text_contains: "the crystal erupted in the center of town"}}
+  - press_action: {action: cancel_dialog}
+  - new_game_flow: {start_map: out02.odm, ruleset: "maw:rise_of_baa"}
+  - speak_npc: {source_id: 253}
+  - select_topic: {action_id: 657}
+  - assert: {dialog: {text_contains: "three men in the robes of Baa"}}

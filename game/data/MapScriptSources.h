@@ -33,11 +33,13 @@ bool isLuaMapOverlayFileName(const std::string &entryName, const std::string &ba
 std::vector<std::string> buildLuaScriptOverlayPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &baseName,
-    const std::string &rulesetRoot);
+    const std::string &rulesetRoot,
+    const std::string &scenarioRoot = {});
 
 std::vector<std::string> buildLuaGlobalScriptOverlayPathCandidates(
     const Engine::AssetFileSystem &assetFileSystem,
-    const std::string &rulesetRoot);
+    const std::string &rulesetRoot,
+    const std::string &scenarioRoot = {});
 
 std::vector<std::filesystem::path> buildLuaScriptSidecarPathCandidates(
     const std::string &baseName,
@@ -49,13 +51,15 @@ std::string appendLuaScriptOverlays(
     const std::string &baseName,
     const std::string &rulesetRoot,
     const std::string &luaSource,
-    std::string &resolvedPath);
+    std::string &resolvedPath,
+    const std::string &scenarioRoot = {});
 
 std::string appendLuaGlobalScriptOverlays(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &rulesetRoot,
     const std::string &luaSource,
-    std::string &resolvedPath);
+    std::string &resolvedPath,
+    const std::string &scenarioRoot = {});
 
 std::vector<std::string> buildLuaSupportPathCandidates();
 

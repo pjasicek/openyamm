@@ -219,8 +219,7 @@ int cleaveTargets(const Character &character);
 float cleaveRadius(const Character &character);
 // A blow that landed while Cleave runs: one of its blows is used.
 void cleaveBlowUsed(Character &character);
-// A burning Thunder Rune: the share (0..1) of a blow its lightning strikes one more monster with, and the reach of the
-// jump from the target; 0 when none.
+// Thunder Rune hits one nearby enemy per mastery rank. Each takes this share (0..1) of the blow.
 float thunderRuneShare(const Character &character);
 float thunderRuneRadius(const Character &character);
 // A burning Thunder Rune with no other monster within its radius: the share (0..1) of the blow its lightning strikes
@@ -256,10 +255,8 @@ bool takeWhirlwindSpin(Character &character, bool allNow = false);
 // What the spinning character is refused (an attack, an ability, a talent), or nothing.
 std::optional<std::string> spinRefusal(const Character &character);
 
-// The class ability pages' masteries without a teacher (CLASSES.md "Masteries come by themselves"): each mastery the
-// page's skill level reached at the rules' levels (SkillRules::masteryRequiredLevel: Standard 4, 7 and 10; MAW its
-// mode's), never past the class step's cap. Every ability the new mastery unlocks gets its default order. The status
-// line's text, or empty when nothing changed.
+// Grant automatic class skill masteries up to the current promotion's cap, using the ruleset's level requirements.
+// Returns the status line text, or an empty string when nothing changed.
 std::string grantMasteries(Character &character, const SkillRules &skills, const ClassSkillTable *pClassSkillTable);
 
 // What the status line says after a cast (`amount`: Second Wind's HP, the monsters Terrify frightened).

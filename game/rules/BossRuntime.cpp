@@ -67,6 +67,35 @@ void BossRuntime::hatchBoss(
     world.spawnMonsters(request);
 }
 
+void BossRuntime::invalidateActorIndex()
+{
+    m_bossIndices.clear();
+    m_hatchingIndices.clear();
+    m_indexedActors = 0;
+}
+
+void BossRuntime::indexBosses(const IGameplayWorldRuntime &world)
+{
+    const size_t count = world.mapActorCount();
+    if (count < m_indexedActors)
+    {
+        invalidateActorIndex();
+    }
+
+    for (; m_indexedActors < count; ++m_indexedActors)
+    {
+        GameplayActorRulesView actor = {};
+        if (world.actorRulesView(m_indexedActors, actor) && actor.rulesetFacts.bossAffix != 0)
+        {
+            m_bossIndices.push_back(m_indexedActors);
+            if (specialBoss(actor.rulesetFacts.bossAffix))
+            {
+                m_hatchingIndices.push_back(m_indexedActors);
+            }
+        }
+    }
+}
+
 void BossRuntime::updateHatching(IGameplayWorldRuntime &world, uint64_t seed)
 {
     if (world.replica())
@@ -75,8 +104,10 @@ void BossRuntime::updateHatching(IGameplayWorldRuntime &world, uint64_t seed)
     }
 
     // The special bosses seen alive hatch when they are found dead.
-    for (size_t actorIndex = 0; actorIndex < world.mapActorCount(); ++actorIndex)
+    indexBosses(world);
+    for (size_t i = 0; i < m_hatchingIndices.size(); ++i)
     {
+        const size_t actorIndex = m_hatchingIndices[i];
         GameplayActorRulesView state = {};
 
         if (!world.actorRulesView(actorIndex, state)
@@ -99,6 +130,8 @@ void BossRuntime::updateHatching(IGameplayWorldRuntime &world, uint64_t seed)
             const HatchingBoss boss = hatching->second;
             m_hatchingBosses.erase(hatching);
             hatchBoss(world, seed, state.actorId, boss);
+            // A hatch can append more Broodlings. Observe them alive in this pass too.
+            indexBosses(world);
         }
     }
 }
@@ -129,7 +162,8 @@ void BossRuntime::updateAuras(IGameplayWorldRuntime &world, float deltaSeconds)
     std::vector<double> leechStrengths;
     bool shadowNearby = false;
 
-    for (size_t actorIndex = 0; actorIndex < world.mapActorCount(); ++actorIndex)
+    indexBosses(world);
+    for (size_t actorIndex : m_bossIndices)
     {
         GameplayActorRulesView state = {};
 

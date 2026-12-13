@@ -242,6 +242,9 @@ public:
     // Shows only the actor models and loot satchels whose actor passes visible (indoors: the actor's sector is
     // revealed through the portals, as for actor sprites). Hidden models are neither posed nor drawn.
     void setActorModelVisibility(const std::function<bool(size_t actorIndex)> &visible);
+    // After this frame's portal/frustum tests, before the first pass that can draw these models.
+    void finishActorPoses(const IGameplayWorldRuntime &world,
+        const std::function<bool(Engine::ModelInstanceHandle)> &visibleModel = {});
     // Actor inspect portrait (ActorModelPreview): a copy of the actor's model, hidden from the world passes and drawn
     // only into the inspect popup, facing +X at the origin. Like the sprite preview it demonstrates the creature on the
     // popup's own clock: fidget first, then standing, then a fidget or an attack (the monster's inspect attack
@@ -513,6 +516,7 @@ private:
     {
         std::shared_ptr<const Engine::ModelAsset> asset;
         uint32_t materialVariant = 0;
+        bool infected = false;
         uint32_t eyeColorAbgr = 0;
         // A persistent particle effect at the model origin; radius includes the particles for portrait framing.
         std::string ambientEffect;
@@ -663,6 +667,19 @@ private:
         int16_t monsterId = 0;
         // The syncActorModels pass that last kept this model.
         uint32_t syncPass = 0;
+        // Keep the fields read every frame for hidden actors together, ahead of the clip and FX state.
+        const ActorModelBinding *pBinding = nullptr;
+        bool outsideView = false;
+        uint8_t previousState = 0;
+        bool followStandingOnly = false;
+        float deferredSeconds = 0.0f;
+        float previousX = 0.0f;
+        float previousY = 0.0f;
+        float previousFootZ = 0.0f;
+        float previousScale = 0.0f;
+        float previousTime = 0.0f;
+        uint32_t followClip = UINT32_MAX;
+        float followTime = 0.0f;
         bool dying = false;
         // Locomotion clip playing (actorModelGait, kept between frames for its hysteresis).
         ActorModelGait gait = ActorModelGait::Walk;
@@ -683,8 +700,6 @@ private:
         float yaw = 0.0f;
         // Walking, the model faces its actual movement rather than the AI's yaw (actorModelFacesMovement).
         bool facingMovement = false;
-        float previousX = 0.0f;
-        float previousY = 0.0f;
         float gaitPhase = 0.0f;
         // Distance the body covered that the gait has not advanced by yet (smoothActorModelGaitDistance).
         float gaitTravelLead = 0.0f;
@@ -698,8 +713,6 @@ private:
         // showed a gait at all (under an attack too).
         float gaitHeldSeconds = 0.0f;
         bool locomoted = false;
-        float previousTime = 0.0f;
-        uint8_t previousState = 0;
         bool casting = false;
         bool scripted = false;
         bool secondaryAttack = false;
@@ -738,9 +751,6 @@ private:
         // Action clock when the game applied the marked action; the clip runs on from its marker from then.
         float markedReleaseElapsed = -1.0f;
         float markedTime = 0.0f;
-        uint32_t followClip = UINT32_MAX;
-        float followTime = 0.0f;
-        bool followStandingOnly = false;
         float fxCooldown = 0.0f;
         bool pendingRelease = false;
         bool previousImpact = false;
@@ -758,7 +768,6 @@ private:
         float socketEffectTime = 0.0f;
         uint32_t socketEffectsStarted = 0;
         std::vector<EffectHandle> socketEffectHandles;
-        const ActorModelBinding *pBinding = nullptr;
     };
     struct InspectPortraitState
     {
@@ -826,6 +835,8 @@ private:
     };
     std::unordered_map<uint32_t, PlayerBodyModel> m_playerBodies;
     uint32_t m_actorModelSyncPass = 0;
+    void syncActorModelRange(const IGameplayWorldRuntime &world, float worldDeltaSeconds,
+        std::optional<size_t> liveActorIndex, float liveDeltaSeconds, std::span<const size_t> revealed);
     std::vector<ActorClipSoundCue> m_actorClipSoundCues;
     std::vector<std::pair<float, float>> m_actorCameraShakes;
     struct ShieldDomeState

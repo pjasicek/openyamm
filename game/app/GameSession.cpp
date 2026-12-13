@@ -206,6 +206,25 @@ void synchronizeGameplayActiveMemberToReadyMember(
 }
 }
 
+// Every party (including a live map's copy) sees changes immediately through its rules. The shared
+// Standard defaults used by previews and tools stay immutable.
+struct GameSession::StandardRules final : CombatRules
+{
+    explicit StandardRules(const RulesetPreferences &preferences)
+        : m_preferences(preferences)
+        , m_rules(makeStandardGameRules(*this))
+    {
+    }
+
+    bool harmsFriendlyActors() const override
+    {
+        return m_preferences.friendlyFire;
+    }
+
+    const RulesetPreferences &m_preferences;
+    const GameRules m_rules;
+};
+
 GameSession::GameSession()
     : m_gameplayItemService(*this)
     , m_gameplayFxService(*this)
@@ -213,6 +232,7 @@ GameSession::GameSession()
     , m_playerCommands(*this)
     , m_gameplayScreenRuntime(*this)
 {
+    m_pStandardRules = std::make_unique<StandardRules>(m_ruleset.options.preferences);
     m_gameplayUiController.bindExternalState(&m_gameplayScreenState.uiState());
     m_turnBasedCombatRuntime.seedRandom(std::random_device{}());
     // Under the user data root, beside the saves (devdocs/PLAYTHROUGH_STATISTICS_PLAN.md).
@@ -1351,7 +1371,7 @@ void GameSession::setRulesetOptions(const RulesetOptions &options)
 
 const GameRules *GameSession::rulesetGameRules() const
 {
-    return m_pMawRules ? &m_pMawRules->gameRules() : nullptr;
+    return m_pMawRules ? &m_pMawRules->gameRules() : &m_pStandardRules->m_rules;
 }
 
 MawRules *GameSession::mawRules()

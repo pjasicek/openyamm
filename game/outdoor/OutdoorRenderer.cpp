@@ -5041,6 +5041,26 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
         && (!bakedSun || (outdoorBakedLightingWeights(*pAtmosphereState)[0] > 0.001f
             && view.m_gameSettings.bakedSunStrength > 0.001f))
         && view.m_pOutdoorMapData->locationType == OutdoorLocationType::Exterior;
+    if (view.m_pOutdoorWorldRuntime)
+    {
+        // Secondary views may need a creature that lies outside the main camera's frustum.
+        if (sunlightShadows || (view.m_gameSettings.waterReflections && view.m_gameSettings.waterSpriteReflections))
+        {
+            view.m_worldFxSystem.finishActorPoses(*view.m_pOutdoorWorldRuntime);
+        }
+        else
+        {
+            const std::function<bool(const Engine::ModelBounds &)> visibleBounds = [&](const auto &bounds)
+            {
+                return frustum.intersectsBounds({bounds.min[0], bounds.min[1], bounds.min[2]},
+                    {bounds.max[0], bounds.max[1], bounds.max[2]});
+            };
+            view.m_worldFxSystem.finishActorPoses(*view.m_pOutdoorWorldRuntime, [&](Engine::ModelInstanceHandle handle)
+            {
+                return view.m_modelRenderer.motionVisible(view.m_worldFxSystem.models(), handle, visibleBounds);
+            });
+        }
+    }
     ensureDecorationModels(view);
     updateDecorationModels(view, pLightingData, pAtmosphereState);
     updateTerrainBushes(view, pLightingData, pAtmosphereState, {cameraPosition.x, cameraPosition.y, cameraPosition.z});

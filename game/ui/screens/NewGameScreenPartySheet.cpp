@@ -374,8 +374,13 @@ void NewGameScreen::drawCharacterCreation(float deltaSeconds)
 
 void NewGameScreen::drawCreationHeader()
 {
-    label("CharacterCreationContinent", Engine::localizeKnown(m_selectedContinent.name) + " · "
-                                             + Engine::localize(chosenRulesetDefinition().name));
+    std::string adventure = Engine::localizeKnown(m_selectedContinent.name) + " · "
+        + Engine::localize(chosenRulesetDefinition().name);
+    if (m_ruleset.options.scenario != AdventureScenario::Original)
+    {
+        adventure += " · " + Engine::tr(adventureScenarioName(m_ruleset.options.scenario));
+    }
+    label("CharacterCreationContinent", adventure);
     size_t ready = 0;
 
     for (size_t slotIndex = 0; slotIndex < m_partySize; ++slotIndex)

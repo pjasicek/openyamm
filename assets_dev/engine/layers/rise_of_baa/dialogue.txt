@@ -1,0 +1,20 @@
+key	column	value
+812	#1	I remember the night the crystal split the square. By the flash I saw the stranger who summoned it and three men in the robes of Baa unloading a cart. Ask me which way the stranger went and I couldn't say. I remember every bottle on that cart.
+814	#1	They say the mage brought the fever when he raised the crystal. Nonsense. I had buried my son by then. The mage never said a word to us, but I saw the pity in his eyes.
+816	#1	Regna owns the sea. Some of our fishermen sailed for Erathia to ask for help and never came home. Now the only boats that get through without a fight fly the ram's head.
+818	#1	The Empire of the Endless Ocean, they call it. One of those Regnan bullies took my last barrel of grain and left me a bottle of Baa's cordial in payment. His emperor can come and drink it himself.
+819	#1	Ogres and bandits rob travelers on every road in Jadame. Only the wagons carrying Baa's medicine pass unmolested.
+821	#1	The Merchants of Alvar still get goods to Erathia and Enroth. Now, they own no ships. Smugglers must be running the blockade. Ask yourself what they bring back in those green bottles.
+823	#1	The Cyclopes live southeast of Rust. We can fend off a few at the walls, even with half the village down with fever. Out in the desert they can surround you in a blink.
+1815	#1	Osric Temper sends his vote. With the Devil's Outpost gone, our patrols can ride against Baa again.
+1817	#1	Loretta sends her vote. You may consult the Oracle. She asks that you remember the sick of Silver Cove when you do.
+1819	#1	Anthony Stone approves your audience with the Oracle. He's seen what the price of medicine has done to the poor.
+1821	#1	Eric von Stromgard bids me vote in your favour. You have my leave to visit the Oracle. Even in the snow we've seen the fever.
+1823	#1	Albert has given me leave to support your petition. Take my vote and seek the Oracle. The priests have had their say.
+1825	#1	You want access to the Oracle while you spread these wild accusations against the one order offering a cure? As long as I sit on this Council, your petition is denied.
+2025	#1	Destroy the crystal before Baa gets it! They have men enough to carry it away and a whole town of sick people to hide behind.
+2073	#1	Look inside the volcano for Castle Kriegspire. We raised the ground around it to keep the creatures inside. The egg is there too. Beware the men who come down the slopes selling a cure.
+2119	#1	Take the Letter to Regent Wilbur Humphrey at Castle Ironfist. Whatever the men at the checkpoint tell you, the Regent still holds court.
+2122	#1	You need all six votes of the High Council in Free Haven to see the Oracle. Earn the favour of each lord, then ask that lord's representative for a vote. Clearing Baa's patrols from the streets alone will not open the door.
+2124	#1	Slicker Silvertongue has betrayed the Council. The cult pays him in bottles of its precious cure.
+2127	#1	Show the Letter to Andover Potbello in New Sorpigal. Keep it folded past the guards. The cult pays well for news from the north.

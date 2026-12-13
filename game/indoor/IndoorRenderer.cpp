@@ -4807,6 +4807,7 @@ void IndoorRenderer::render(
                 : actorIndex < mapDeltaData.actors.size() ? mapDeltaData.actors[actorIndex].sectorId : -1;
             return sectorVisibleForRuntimeBillboard(sectorId, &renderVisibleSectorMask);
         });
+        m_worldFxSystem.finishActorPoses(worldRuntime);
         m_worldFxSystem.setObjectModelVisibility([&](int16_t sectorId)
         {
             return sectorVisibleForRuntimeBillboard(sectorId, &renderVisibleSectorMask);

@@ -1,0 +1,5 @@
+schema: openyamm.actorBehaviors.v1
+behaviors:
+  baa/risen: engine/layers/rise_of_baa/behaviors/risen.lua
+  baa/shepherd: engine/layers/rise_of_baa/behaviors/shepherd.lua
+  baa/warded: engine/layers/rise_of_baa/behaviors/warded.lua

@@ -336,6 +336,16 @@ void main()
         color.rgb = mix(color.rgb, texture2D(s_modelRegionRamp, vec2(rampU.z, 0.625)).rgb, regionMask.b);
         color.rgb = mix(color.rgb, texture2D(s_modelRegionRamp, vec2(rampU.w, 0.875)).rgb, regionMask.a);
     }
+    if (u_modelBurn[2].y > 0.5)
+    {
+        // Keep the mottling fixed on the skin through animation. Preserve the luminance detail of the
+        // original clothes and face under the grey-green cast and darker patches.
+        vec3 uv = vec3(v_texcoord0 * 58.0, 3.0);
+        float spots = modelBurnNoise(uv) * 0.75 + modelBurnNoise(uv * 3.1) * 0.25;
+        float lightness = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
+        vec3 pallor = mix(color.rgb, lightness * vec3(0.63, 1.18, 0.52), 0.84);
+        color.rgb = mix(pallor, lightness * vec3(0.31, 0.075, 0.065), smoothstep(0.61, 0.76, spots));
+    }
     color.rgb *= 1.0 - 0.94 * burnChar;
     // Creature contour shell (outline flag 3): the albedo darkened by u_modelOutline.x in the ambient light, then fogged.
     // Unlit and without emission: early depth rejection is off with the alpha test, so this also runs for much of the

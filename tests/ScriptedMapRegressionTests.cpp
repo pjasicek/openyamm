@@ -366,7 +366,7 @@ public:
         setCurrentGameMinutes(currentGameMinutes() + minutes);
     }
 
-    void refreshRulesetMonsters() override
+    void refreshRulesetMonsters(uint32_t = 0) override
     {
     }
 

@@ -1,0 +1,72 @@
+id: advanced_classes.thunder_rune
+title: Thunder Rune hits the nearest one to four additional enemies as Runes mastery rises
+world: mm6
+mode: faithful
+tags: [advanced_classes, rulesets, combat]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: standard}
+      party:
+        members:
+          - name: Sigrun
+            class: Warlord
+            level: 40
+            accuracy: 900
+            skills:
+              - {name: Runes, level: 1, mastery: 1}
+              - {name: Mace, level: 10, mastery: 3}
+            equipment: {}
+            battle_orders:
+              fallback: weapon
+              orders:
+                - {melee: true}
+  - grant_item: {item_id: 66, member_index: 0, equip: mainhand}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 7}
+  - clear_hostiles: {radius: 9000}
+  # One melee target and five neighbours within 512. The furthest neighbour spawns first.
+  - spawn_actor: {monster_id: 79, x: -9048, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 79, x: -9198, y: -11119, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 79, x: -9198, y: -11519, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 79, x: -9348, y: -11169, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 79, x: -9348, y: -11469, z: 200}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 79, x: -9498, y: -11319, z: 200}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "classbar set 1 100"}
+  # A single swing can miss. Hold attack for several swings against the same high-HP target.
+  - save_game: rune_targets
+  - cast_spell: {member_index: 0, spell_id: 158, expect: applied}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: attack, seconds: 5}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 79, hurt: true, min: 2, max: 2}}
+  - load_game: rune_targets
+  - console: {line: "skill set Runes 4 expert"}
+  - cast_spell: {member_index: 0, spell_id: 158, expect: applied}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: attack, seconds: 5}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 79, hurt: true, min: 3, max: 3}}
+  - load_game: rune_targets
+  - console: {line: "skill set Runes 7 master"}
+  - cast_spell: {member_index: 0, spell_id: 158, expect: applied}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: attack, seconds: 5}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 79, hurt: true, min: 4, max: 4}}
+  - load_game: rune_targets
+  - console: {line: "skill set Runes 10 grandmaster"}
+  - cast_spell: {member_index: 0, spell_id: 158, expect: applied}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: attack, seconds: 5}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_count: {monster_id: 79, hurt: true, min: 5, max: 5}}
+  - assert: {actor_count: {monster_id: 79, hurt: false, near: [-9048, -11319, 80], min: 1, max: 1}}

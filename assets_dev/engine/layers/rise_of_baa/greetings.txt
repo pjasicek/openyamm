@@ -1,0 +1,29 @@
+key	column	value
+10	#2	Have you seen a bill of lading with a black hoof beside the seal? My clerks say those crates went ashore before the fever broke.
+14	#2	Welcome back to the Merchants of Alvar. My clerks have traced a curious trade. We pay more for an empty bottle of Baa's remedy than for a full one.
+16	#2	Still on your feet? Good. I've carried enough friends today.
+19	#2	A priest offered to cure my brood if I would bend my neck. He was a very small priest.
+21	#2	My scouts found Baa's colours in a dragon's nest. What business brings you here?
+27	#2	Greetings, friends. The sick among my herd share my own tent. I will not have a priest decide who drinks and who goes thirsty.
+28	#2	Come in, guild friends. I have been studying a most impudent piece of necromancy. Someone is raising corpses before they are cold.
+31	#2	Quickly, please. Each time I finish a count of the dead, one goes missing.
+37	#2	Come into the light. The priests of Baa have made a business of selling cures. Our doors remain open.
+55	#2	That mark on the medicine crates at the docks! We took a seal just like it from a courier in Enroth. How did it find its way to Jadame?
+118	#2	Ask away. Since the people of Baa arrived, half the trouble has been getting a straight answer.
+119	#2	I've a new verse for the contest song. The judges don't like the part where the sheep collect the entry fee.
+121	#2	Have you reconsidered my proposal? A friend with the right connections can get through a cordon these days.
+125	#2	Come closer. I've still got my own colour, haven't I?
+128	#2	Welcome back, mates. On my last crossing they charged me for a clean bill of health twice. Same priest at both ends.
+129	#2	Did you need something? Leave the green bottles outside, please.
+158	#2	Well met, friends. I hear even the villages inland have seen the banners of Baa.
+177	#2	Back for more teaching, kid? Watch the ones that fall. Give them a moment before you turn your back.
+179	#2	My lords! Word travels from Harmondale even when the roads are closed. How do you fare?
+187	#2	Sunlight reveal, my lords. The fever has made poor neighbours of us all. Let us see what we can mend.
+189	#2	Shadow conceal, my lords. Whoever taught Baa the trick of raising the dead has much to answer for.
+202	#2	Back again? My miners found the marks of Baa in a shaft that hasn't seen daylight in a century.
+207	#2	Avlee is listening, my lords. Tell us what came down the road from Harmondale.
+208	#2	I have dispatches from three borders, and every one mentions Baa.
+210	#2	Quickly, Harmondale. My patrols are escorting healers now, and the forest goes unwatched.
+229	#2	Still in one piece! If you find the fellow who sold me that sheep medicine, send him my way.
+241	#2	Welcome back, allies. A priest of Baa offered to bless the garrison. I gave him a broom and put him to work.
+274	#2	My lords, you're welcome here. A clean bandage is worth a silver piece on the road today.

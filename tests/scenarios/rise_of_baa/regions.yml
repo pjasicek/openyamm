@@ -1,0 +1,325 @@
+id: rise_of_baa.regions
+title: Each occupied district has a commander and can be liberated on its own
+world: mm8
+mode: faithful
+tags: [rise_of_baa, mm6, mm7, mm8]
+steps:
+  # Clear the commander before the alarm. This checks every objective independently of local actor order.
+  - new_game_flow: {start_map: out01.odm, ruleset: "standard:rise_of_baa"}
+  - assert:
+      qbit_set: [123501]
+      actor_count: {monster_id: 14045, hostile: true, near: [7616, 12092, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14045, 14029, 14044], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123002, 123003]}
+  - load_map: {map: out02.odm}  # Ravenshore
+  - assert:
+      qbit_set: [123502]
+      actor_count: {monster_id: 14081, hostile: true, near: [14028, -7952, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14081, 14047, 14053, 14032, 14051, 14046], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123004, 123005]}
+  - load_map: {map: out03.odm}  # Alvar
+  - assert:
+      qbit_set: [123503]
+      actor_count: {monster_id: 14049, hostile: true, near: [5676, 15104, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14049, 14054, 14062, 14048, 14047, 14033], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123006, 123007]}
+  - load_map: {map: out04.odm}  # Ironsand Desert
+  - assert:
+      qbit_set: [123504]
+      actor_count: {monster_id: 14042, hostile: true, near: [-5300, 5120, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14042, 14049, 14086, 14087, 14052, 14062, 14048], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123008, 123009]}
+  - load_map: {map: out05.odm}  # Garrote Gorge
+  - assert:
+      qbit_set: [123505]
+      actor_count: {monster_id: 14043, hostile: true, near: [-7964, 1000, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14043, 14064, 14065, 14036, 14027, 14062, 14063], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123010, 123011]}
+  - load_map: {map: out06.odm}  # Shadowspire
+  - assert:
+      qbit_set: [123506]
+      actor_count: {monster_id: 14039, hostile: true, near: [-5769, -13497, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14039, 14063, 14034, 14084, 14083, 14114, 14062], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123012, 123013]}
+  - load_map: {map: out07.odm}  # Murmurwoods
+  - assert:
+      qbit_set: [123507]
+      actor_count: {monster_id: 14057, hostile: true, near: [-2084, -11968, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14057, 14056, 14049, 14052, 14035, 14062, 14048], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123014, 123015]}
+  - load_map: {map: out08.odm}  # Ravage Roaming
+  - assert:
+      qbit_set: [123508]
+      actor_count: {monster_id: 14088, hostile: true, near: [16988, -17728, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14088, 14087, 14062, 14049, 14086, 14033], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123016, 123017]}
+  - load_map: {map: out13.odm}  # Regna
+  - assert:
+      qbit_set: [123513]
+      actor_count: {monster_id: 14006, hostile: true, near: [1724, -1728, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14006, 14065, 14063, 14064, 14052, 14020], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123026, 123027]}
+  - load_map: {map: 7out01.odm}  # Emerald Island
+  - assert:
+      qbit_set: [123562]
+      actor_count: {monster_id: 14030, hostile: true, near: [10244, 7896, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14030, 14044, 14029], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123124, 123125]}
+  - load_map: {map: 7out02.odm}  # Harmondale
+  - assert:
+      qbit_set: [123563]
+      actor_count: {monster_id: 14047, hostile: true, near: [-7188, 12256, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14047, 14046, 14051, 14032, 14045], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123126, 123127]}
+  - load_map: {map: 7out03.odm}  # Erathia
+  - assert:
+      qbit_set: [123564]
+      actor_count: {monster_id: 14034, hostile: true, near: [-9728, 10764, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14034, 14048, 14052, 14126, 14062, 14047], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123128, 123129]}
+  - load_map: {map: 7out04.odm}  # The Tularean Forest
+  - assert:
+      qbit_set: [123565]
+      actor_count: {monster_id: 14057, hostile: true, near: [-11520, -7988, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14057, 14053, 14054, 14056, 14034, 14055, 14047], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123130, 123131]}
+  - load_map: {map: 7out05.odm}  # Deyja
+  - assert:
+      qbit_set: [123566]
+      actor_count: {monster_id: 14041, hostile: true, near: [-15705, 18041, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14041, 14033, 14125, 14090, 14144, 14048, 14047], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123132, 123133]}
+  - load_map: {map: 7out06.odm}  # The Bracada Desert
+  - assert:
+      qbit_set: [123567]
+      actor_count: {monster_id: 14036, hostile: true, near: [-5076, 14560, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14036, 14035, 14049, 14062, 14110, 14033], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123134, 123135]}
+  - load_map: {map: out10.odm}  # Mount Nighon
+  - assert:
+      qbit_set: [123569]
+      actor_count: {monster_id: 14007, hostile: true, near: [2492, -10992, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14007, 14066, 14064, 14065, 14040, 14021], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123138, 123139]}
+  - load_map: {map: out11.odm}  # The Barrow Downs
+  - assert:
+      qbit_set: [123570]
+      actor_count: {monster_id: 14033, hostile: true, near: [-4900, -7160, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14033, 14144, 14125, 14047, 14089, 14032, 14046], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123140, 123141]}
+  - load_map: {map: 7out13.odm}  # Tatalia
+  - assert:
+      qbit_set: [123572]
+      actor_count: {monster_id: 14049, hostile: true, near: [11084, -8960, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14049, 14048, 14057, 14052, 14062, 14053], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123144, 123145]}
+  - load_map: {map: out14.odm}  # Avlee
+  - assert:
+      qbit_set: [123573]
+      actor_count: {monster_id: 14055, hostile: true, near: [16716, 17728, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14055, 14054, 14053, 14057, 14056, 14034, 14048], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123146, 123147]}
+  - load_map: {map: 7d24.blv}  # Stone City
+  - assert:
+      qbit_set: [123598]
+      actor_count: {monster_id: 14060, hostile: true, near: [-4116, -3712, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14060, 14059, 14048, 14033, 14126, 14047], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123196, 123197]}
+  - load_map: {map: 7d25.blv}  # Celeste
+  - assert:
+      qbit_set: [123599]
+      actor_count: {monster_id: 14000, hostile: true, near: [-5376, 11812, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14000, 14036, 14035, 14063, 14002, 14003], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123198, 123199]}
+  - load_map: {map: 7d26.blv}  # The Pit
+  - assert:
+      qbit_set: [123600]
+      actor_count: {monster_id: 14040, hostile: true, near: [2924, -5120, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14040, 14064, 14065, 14120, 14084, 14085, 14063], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123200, 123201]}
+  - load_map: {map: outb1.odm}  # Kriegspire
+  - assert:
+      qbit_set: [123640]
+      actor_count: {monster_id: 14037, hostile: true, near: [-17200, 9400, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14037, 14065, 14064, 14063, 14052, 14062], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123280, 123281]}
+  - load_map: {map: outb2.odm}  # Blackshire
+  - assert:
+      qbit_set: [123641]
+      actor_count: {monster_id: 14001, hostile: true, near: [-13140, 9792, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14001, 14039, 14064, 14065, 14063, 14036], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123282, 123283]}
+  - load_map: {map: outc1.odm}  # Frozen Highlands
+  - assert:
+      qbit_set: [123643]
+      actor_count: {monster_id: 14126, hostile: true, near: [-6932, 16624, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14126, 14125, 14047, 14052, 14048, 14033], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123286, 123287]}
+  - load_map: {map: outc2.odm}  # Free Haven
+  - assert:
+      qbit_set: [123644]
+      actor_count: {monster_id: 14261, hostile: true, near: [1612, 12000, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14261, 14032, 14033, 14047, 14051, 14053, 14125, 14046], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 8, max: 8}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123288, 123289]}
+  - load_map: {map: outc3.odm}  # Mire of the Damned
+  - assert:
+      qbit_set: [123645]
+      actor_count: {monster_id: 14119, hostile: true, near: [-18073, 10889, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14119, 14083, 14114, 14091, 14049, 14062, 14048], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123290, 123291]}
+  - load_map: {map: outd1.odm}  # Silver Cove
+  - assert:
+      qbit_set: [123646]
+      actor_count: {monster_id: 14036, hostile: true, near: [9292, -9792, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14036, 14049, 14063, 14127, 14052, 14035, 14062], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123292, 123293]}
+  - load_map: {map: outd2.odm}  # Bootleg Bay
+  - assert:
+      qbit_set: [123647]
+      actor_count: {monster_id: 14032, hostile: true, near: [-11172, -9696, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14032, 14046, 14047, 14031, 14051, 14045], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6, max: 6}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123294, 123295]}
+  - load_map: {map: outd3.odm}  # Castle Ironfist
+  - assert:
+      qbit_set: [123648]
+      actor_count: {monster_id: 14045, hostile: true, near: [17144, 15356, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14045, 14050, 14030, 14044, 14029], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123296, 123297]}
+  - load_map: {map: oute2.odm}  # Misty Islands
+  - assert:
+      qbit_set: [123650]
+      actor_count: {monster_id: 14030, hostile: true, near: [3692, -13408, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14030, 14029, 14045, 14050, 14044], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123300, 123301]}
+  - load_map: {map: oute3.odm}  # New Sorpigal
+  - assert:
+      qbit_set: [123651]
+      actor_count: {monster_id: 14257, hostile: true, near: [-11276, -5904, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14257, 14044, 14029, 14050], amount: 10000000}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123302, 123303]}
+  - load_map: {map: 6d01.blv}  # Goblinwatch
+  - assert:
+      qbit_set: [123652]
+      actor_count: {monster_id: 14030, hostile: true, near: [-11484, 8448, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14030, 14029], amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123304]}
+  - load_map: {map: 6t1.blv}  # Temple of Baa
+  - assert:
+      qbit_set: [123672]
+      actor_count: {monster_id: 14033, hostile: true, near: [5120, 348, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14033, 14031, 14032], amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123344]}
+  - load_map: {map: 6t6.blv}  # Supreme Temple of Baa
+  - assert:
+      qbit_set: [123677]
+      actor_count: {monster_id: 14265, hostile: true, near: [7680, 732, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14265, 14006, 14005, 14065, 14066, 14063], amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123354]}
+  - load_map: {map: oracle.blv}  # Oracle of Enroth
+  - assert:
+      qbit_set: [123685]
+      actor_count: {monster_id: 14037, hostile: true, near: [967, -593, 192], min: 1}
+  - damage_actor: {all: true, monster_ids: [14037, 14020, 14063, 14065, 14052, 14062], amount: 10000000}
+  - advance_runtime: {seconds: 1.2}
+  - damage_actor: {all: true, monster_ids: [14009, 14064, 14006, 14021], amount: 10000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123370]}

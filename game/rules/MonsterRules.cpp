@@ -12,6 +12,7 @@
 #include <cctype>
 #include <cmath>
 #include <limits>
+#include <map>
 
 namespace OpenYAMM::Game
 {
@@ -67,6 +68,81 @@ GameplayMonsterBolsterResult MonsterRules::resolveMonster(
         scaleMonster(result, context.pParty->doomfall().factors());
     }
     return result;
+}
+
+void MonsterRules::limitGuardStrength(GameplayMonsterBolsterResult &guard, int baseLevel,
+    GameplayBolsterRuntimeContext context, std::span<const int16_t> opponents) const
+{
+    if (!context.pMonsterTable || opponents.empty())
+    {
+        return;
+    }
+
+    // Resolve each distinct troop type once at the map's current difficulty, without the guard's unique/boss rolls.
+    context.pExistingFacts = nullptr;
+    std::map<int16_t, int> counts;
+    for (int16_t id : opponents)
+    {
+        ++counts[id];
+    }
+
+    int count = 0;
+    double hp = 0;
+    double armor = 0;
+    double damage = 0;
+    double level = 0;
+    const auto meanDamage = [](int rolls, int sides, int bonus)
+    {
+        return rolls * (sides + 1.0) / 2 + bonus;
+    };
+    for (const auto &[id, weight] : counts)
+    {
+        const MonsterTable::MonsterStatsEntry *pStats = context.pMonsterTable->findStatsById(id);
+        if (!pStats)
+        {
+            continue;
+        }
+        const GameplayMonsterBolsterResult troop =
+            resolveMonster(context, *pStats, context.pMonsterTable->findById(id));
+        const ActorRulesetFacts &facts = troop.rulesetFacts;
+        count += weight;
+        hp += double(troop.maxHp) * weight;
+        armor += double(troop.armorClass) * weight;
+        level += double(facts.level > 0 ? facts.level : pStats->level) * weight;
+        damage += weight * (facts.attack1Damage > 0 ? facts.attack1Damage
+            : meanDamage(troop.attack1DamageDiceRolls, troop.attack1DamageDiceSides, troop.attack1DamageBonus));
+    }
+    if (count == 0)
+    {
+        return;
+    }
+
+    // Guards can hold off a soldier, but leave the advantage to the occupying force.
+    guard.maxHp = std::min(guard.maxHp, int(std::round(hp / count)));
+    guard.armorClass = std::min(guard.armorClass, int(std::round(armor / count)));
+    const int levelLimit = std::max(1, int(std::round(level / count)));
+    const double damageLimit = std::max(1.0, 0.75 * damage / count);
+    const auto limitAttack = [&](int &rolls, int &sides, int &bonus, float &baseDamage)
+    {
+        // Standard rolls dice. MAW also reads the undivided base directly for monster-versus-monster blows.
+        baseDamage = std::min(baseDamage, float(damageLimit));
+        if (meanDamage(rolls, sides, bonus) > damageLimit)
+        {
+            rolls = 1;
+            sides = std::max(1, int(damageLimit));
+            bonus = int(damageLimit - (sides + 1.0) / 2);
+        }
+    };
+    ActorRulesetFacts &facts = guard.rulesetFacts;
+    facts.maxHp = guard.maxHp;
+    facts.level = std::min(facts.level > 0 ? facts.level : baseLevel, levelLimit);
+    facts.familyLevel = std::min(facts.familyLevel, levelLimit);
+    limitAttack(guard.attack1DamageDiceRolls, guard.attack1DamageDiceSides, guard.attack1DamageBonus,
+        facts.attack1Damage);
+    limitAttack(guard.attack2DamageDiceRolls, guard.attack2DamageDiceSides, guard.attack2DamageBonus,
+        facts.attack2Damage);
+    guard.spell1SkillLevel = std::min(guard.spell1SkillLevel, uint32_t(levelLimit));
+    guard.spell2SkillLevel = std::min(guard.spell2SkillLevel, uint32_t(levelLimit));
 }
 
 float MonsterRules::playerHealthFactor(size_t playerCount)

@@ -1135,6 +1135,8 @@ void strikeClassAbilityFollowUps(
         const std::vector<GameplayActionController::PartyAttackActorFacts> jump =
             nearTarget(ClassAbilities::thunderRuneRadius(attacker), {});
         const uint32_t runeId = spellIdValue(SpellId::RunesThunderRune);
+        const SkillMastery mastery = ClassAbilities::skillMastery(attacker, runeId);
+        const uint32_t level = ClassAbilities::skillLevel(attacker, runeId);
 
         // No other monster within its reach: the lightning strikes the struck monster itself, for its lone share
         // (phase 7's ruling, 2026-12-12), a hit of its own outside the class bonus cap, as the jump is.
@@ -1146,26 +1148,27 @@ void strikeClassAbilityFollowUps(
 
             if (loneShare > 0.0f && after && after->currentHp > 0)
             {
-                world.applyPartySpellToActor(target.actorIndex, runeId,
-                    ClassAbilities::skillLevel(attacker, runeId), ClassAbilities::skillMastery(attacker, runeId),
+                world.applyPartySpellToActor(target.actorIndex, runeId, level, mastery,
                     std::max(1, scaled(blow.damage, loneShare)), config.partyPosition.x, config.partyPosition.y,
                     config.partyPosition.z, uint32_t(attackerMemberIndex), false);
             }
+            return;
         }
-        else if (world.applyPartySpellToActor(jump.front().actorIndex, runeId,
-                ClassAbilities::skillLevel(attacker, runeId), ClassAbilities::skillMastery(attacker, runeId),
-                std::max(1, scaled(blow.damage, runeShare)), config.partyPosition.x, config.partyPosition.y,
-                config.partyPosition.z, uint32_t(attackerMemberIndex), false))
-        {
-            // Its look: the lightning leaps from the struck monster to this one (ClassAbilityLooks.h); its crack is
-            // the blow's (the landed blow's rune sounds).
-            const GameplayActionController::WorldPoint from = actorRangedTargetPoint(target);
-            const GameplayActionController::WorldPoint to = actorRangedTargetPoint(jump.front());
 
-            if (config.pRuntime != nullptr)
+        // One nearby enemy per Runes mastery rank. Every arc starts at the original target.
+        const size_t count = std::min(jump.size(), size_t(mastery));
+        const int damage = std::max(1, scaled(blow.damage, runeShare));
+        const GameplayActionController::WorldPoint from = actorRangedTargetPoint(target);
+        for (size_t i = 0; i < count; ++i)
+        {
+            const GameplayActionController::PartyAttackActorFacts &other = jump[i];
+            if (world.applyPartySpellToActor(other.actorIndex, runeId, level, mastery, damage,
+                    config.partyPosition.x, config.partyPosition.y, config.partyPosition.z,
+                    uint32_t(attackerMemberIndex), false) && config.pRuntime != nullptr)
             {
+                const GameplayActionController::WorldPoint to = actorRangedTargetPoint(other);
                 config.pRuntime->fxService().queueSpellJump(
-                    runeId, {from.x, from.y, from.z}, jump.front().actorIndex, {to.x, to.y, to.z});
+                    runeId, {from.x, from.y, from.z}, other.actorIndex, {to.x, to.y, to.z});
             }
         }
     }

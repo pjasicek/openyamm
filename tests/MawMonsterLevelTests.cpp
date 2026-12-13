@@ -299,6 +299,36 @@ TEST_CASE("a world's MAW balance adds its maps, story bands and completion exclu
     CHECK_FALSE(twice.loadWorldBalance("maps:\n  out02.odm: {band: [1, 2, 3]}\n", error));
 }
 
+TEST_CASE("MAW adventure balance centres extra families on fixed maps and respects native slots")
+{
+    MawMapLevels levels = exampleMapLevels();
+    const MonsterTable monsters = exampleMonsters();
+    MawMonsterLevelInputs inputs;
+    inputs.mapFileName = "6d03.blv";
+    inputs.encounterPictures = {"BThief", "FighterLeath", "0"};
+    inputs.horizontalProgression = true;
+    inputs.madness = true;
+    const auto original = resolveMawMonsterLevels(monsters, levels, inputs);
+
+    std::string error;
+    REQUIRE_MESSAGE(levels.loadWorldBalance(
+        "madness_map_level_families: [86, 638]\n"
+        "band_overrides:\n  out02.odm: {band: [30, 40, 50], madness_level: 300}\n", error), error);
+    CHECK(levels.band("OUT02.ODM")[1] == 40);
+    CHECK(levels.madnessLevel("out02.odm") == 300);
+    const auto scaled = resolveMawMonsterLevels(monsters, levels, inputs);
+    CHECK(scaled.at(86) == 43); // Extra Dire Wolf B now follows the map.
+    CHECK(scaled.at(85) < scaled.at(86));
+    CHECK(scaled.at(87) > scaled.at(86));
+    CHECK(scaled.at(638) == original.at(638)); // BThief is already native in the low slot.
+    CHECK(scaled.at(101) == original.at(101)); // Unlisted extra Centaurs keep the default.
+    inputs.madness = false;
+    CHECK(resolveMawMonsterLevels(monsters, levels, inputs)
+        == resolveMawMonsterLevels(monsters, exampleMapLevels(), inputs));
+    CHECK_FALSE(levels.loadWorldBalance("band_overrides:\n  absent.blv: {band: [1, 2, 3]}\n", error));
+    CHECK_FALSE(levels.loadWorldBalance("madness_map_level_families: [86]\n", error));
+}
+
 TEST_CASE("a world's MAW balance names its placed bosses' health multipliers")
 {
     MawMapLevels mapLevels = exampleMapLevels();

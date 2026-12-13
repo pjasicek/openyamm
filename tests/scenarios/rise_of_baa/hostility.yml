@@ -1,0 +1,81 @@
+id: rise_of_baa.hostility
+title: Baa enemies take hits without turning Mount Nighon against the party, and White Cap keeps its guards
+world: mm7
+mode: faithful
+tags: [rise_of_baa, mm6, mm7, maw, combat]
+steps:
+  # White Cap's towers use M3 in Standard and M2 in MAW. Group 39 must stay friendly Fire Archers.
+  # At Mount Nighon, guard 0 and peasant 17 live beside the garrison. Five extra Templars
+  # follow the six infected. Strike the last Templar and the first infected once each.
+  - new_game_flow: {start_map: 7out01.odm, ruleset: "standard:rise_of_baa"}
+  - load_map: {map: outc1.odm}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_count: {monster_id: 14055, hostile: false, max: 0}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [10300, 15930, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [-14000, 16050, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [1590, 13730, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [21290, -3910, 800], min: 3}}
+  - load_map: {map: out10.odm}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: false}}
+  - assert: {actor_visible: {actor_index: 17, hostile_to_party: false}}
+  - assert: {actor_count: {monster_id: 14065, hostile: true, min: 1}}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6}}
+  - assert: {actor_visible: {actor_index: last, monster_id: 14065, hostile_to_party: true}}
+  - assert: {actor_visible: {actor_index: last-10, monster_id: 14218, hostile_to_party: true}}
+  - damage_actor: {actor_index: last, amount: 1}
+  - damage_actor: {actor_index: last-10, amount: 1}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_count: {monster_id: 14065, hostile: true, hurt: true, min: 1}}
+  - assert: {actor_count: {monster_id: 14218, hostile: true, hurt: true, min: 1}}
+  - damage_actor: {all: true, monster_ids: [14065, 14218], amount: 1000000}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_count: {monster_id: 14065, max: 0}}
+  - assert: {actor_count: {monster_id: 14218, max: 0}}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: false}}
+  - assert: {actor_visible: {actor_index: 17, hostile_to_party: false}}
+  - lua_event: {source: "assert(not evt.Cmp(ReputationInCurrentLocation, 1))"}
+  # Standard allows a deliberate attack on a guard. The nearby peasant turns against the party too.
+  - damage_actor: {actor_index: 0, amount: 1}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: true}}
+  - assert: {actor_visible: {actor_index: 17, hostile_to_party: true}}
+  - new_game_flow: {start_map: 7out01.odm, ruleset: "maw:maw:free:rise_of_baa"}
+  - load_map: {map: outc1.odm}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_count: {monster_id: 14055, hostile: false, max: 0}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [10300, 15930, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [-14000, 16050, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [1590, 13730, 800], min: 3}}
+  - assert: {actor_count: {monster_id: 477, hostile: false, near: [21290, -3910, 800], min: 3}}
+  - load_map: {map: out10.odm}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: false}}
+  - assert: {actor_visible: {actor_index: 17, hostile_to_party: false}}
+  - assert: {actor_count: {monster_id: 14065, hostile: true, min: 1}}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 6}}
+  - assert: {actor_visible: {actor_index: last, monster_id: 14065, hostile_to_party: true}}
+  - assert: {actor_visible: {actor_index: last-10, monster_id: 14218, hostile_to_party: true}}
+  - damage_actor: {actor_index: last, amount: 1}
+  - damage_actor: {actor_index: last-10, amount: 1}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_count: {monster_id: 14065, hostile: true, hurt: true, min: 1}}
+  - assert: {actor_count: {monster_id: 14218, hostile: true, hurt: true, min: 1}}
+  - damage_actor: {all: true, monster_ids: [14065, 14218], amount: 1000000}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_count: {monster_id: 14065, max: 0}}
+  - assert: {actor_count: {monster_id: 14218, max: 0}}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: false}}
+  - assert: {actor_visible: {actor_index: 17, hostile_to_party: false}}
+  - lua_event: {source: "assert(not evt.Cmp(ReputationInCurrentLocation, 1))"}
+  # MAW protects both locals until friendly fire is enabled.
+  - damage_actor: {actor_index: 0, amount: 1, expect: refused}
+  - damage_actor: {actor_index: 17, amount: 1, expect: refused}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: false}}
+  - assert: {actor_visible: {actor_index: 17, hostile_to_party: false}}
+  - set_ruleset: {options: friendlyfire}
+  - damage_actor: {actor_index: 0, amount: 1}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: true}}
+  - assert: {actor_visible: {actor_index: 17, hostile_to_party: true}}

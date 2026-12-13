@@ -217,6 +217,9 @@ public:
     {
         return m_shadowParams[0][0] > 0.5f;
     }
+    // Conservative test before sampling a pose. Include the reach of anything carried by the model.
+    bool motionVisible(const ModelInstanceSystem &instances, ModelInstanceHandle handle,
+        const std::function<bool(const ModelBounds &)> &visibleBounds) const;
     void render(
         const ModelInstanceSystem &instances,
         uint16_t viewId,
@@ -432,7 +435,7 @@ private:
     // u_modelBurn and the burn map for every fs_model/fs_model_shadow draw: off without a burn (uniforms persist
     // between draws). fire: the additive pass over the burnt surface instead of the burning surface itself.
     void bindBurn(const ModelBurn *pBurn, const ModelMaterial &material,
-        const AssetResources::MaterialTextures &textures, bool fire = false) const;
+        const AssetResources::MaterialTextures &textures, bool fire = false, bool infected = false) const;
     void submitNodeMarkers(const ModelPose &pose, uint16_t viewId) const;
     void destroySunShadows(bool destroyGpu);
     void prepareEnvironment(const ModelSkyEnvironment *pSkyEnvironment);

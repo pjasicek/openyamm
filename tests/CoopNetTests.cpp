@@ -5,6 +5,7 @@
 #include "engine/net/LanDiscovery.h"
 #include "engine/net/LoopbackTransport.h"
 #include "engine/net/RendezvousClient.h"
+#include "engine/net/RendezvousProtocol.h"
 #include "engine/net/RendezvousServer.h"
 #include "game/coop/CoopInvitation.h"
 #include "game/coop/CharacterFile.h"
@@ -511,6 +512,50 @@ TEST_CASE("co-op net: a character file keeps the character, what its ruleset hol
     std::filesystem::remove_all(folder, fileError);
 }
 
+TEST_CASE("co-op net: Rise of Baa must match even when the host sets the difficulty")
+{
+    RulesetSelection game;
+    game.options.scenario = AdventureScenario::RiseOfBaa;
+    CHECK(coopRulesText(game) == "mmerge rise_of_baa");
+    const auto mismatch = coopRulesRefusal(coopRulesText(game), "mmerge");
+    REQUIRE(mismatch.has_value());
+    CHECK(mismatch->find("Adventure scenarios must match") != std::string::npos);
+    game.id = MawRulesetId;
+    game.options.soloRun = true;
+    game.options.doomfall.density = 3;
+    CHECK(coopRulesText(game) == "maw maw solo rise_of_baa density_horde");
+    CHECK(coopRulesRefusal("maw easy solo density_horde", coopRulesText(game)).has_value());
+    CHECK_FALSE(coopRulesRefusal("maw easy solo rise_of_baa density_horde", coopRulesText(game)).has_value());
+}
+
+TEST_CASE("co-op net: Rise of Baa and Doomfall fit LAN and lobby advertisements together")
+{
+    CHECK(coopRulesFromTag("maw#99111111") == "maw#99111111");
+    CHECK(coopRulesFromTag("maw#999") == "maw#999");
+    for (const char *id : {StandardRulesetId, MawRulesetId})
+    {
+        RulesetSelection game;
+        game.id = id;
+        CHECK(coopRulesFromTag(coopRulesTag(game)) == coopRulesText(game));
+        if (!game.isStandard())
+        {
+            REQUIRE(applyRulesetOptionIds("beyond_madness:solo", game.options));
+        }
+        REQUIRE(applyRulesetOptionIds("rise_of_baa:df_nightmare:density_horde:bosses_swarm:full_rewards",
+                                      game.options));
+        Engine::LanSessionInfo info;
+        info.ruleset = coopRulesText(game);
+        const auto truncated = Engine::decodeLanAnswer(Engine::encodeLanAnswer(1, info), 1);
+        REQUIRE(truncated.has_value());
+        CHECK(coopRulesRefusal(truncated->ruleset, info.ruleset).has_value());
+        info.ruleset = coopRulesTag(game);
+        CHECK(info.ruleset.size() <= Engine::MaxSessionTagLength);
+        const auto read = Engine::decodeLanAnswer(Engine::encodeLanAnswer(1, info), 1);
+        REQUIRE(read.has_value());
+        CHECK(coopRulesFromTag(read->ruleset) == coopRulesText(game));
+    }
+}
+
 TEST_CASE("co-op net: a joining game is told the first thing its content differs in")
 {
     const std::vector<std::string> host = {"package engine schema 4", "mod a 1.0", "mod b 2.0", "ruleset maw"};
@@ -644,7 +689,9 @@ TEST_CASE("co-op net: a lobby lists a host's session and finds a joining game a 
     Engine::SessionInfo info;
     info.name = "The test world";
     info.world = "mm8";
-    info.ruleset = "mmerge";
+    RulesetSelection game;
+    REQUIRE(applyRulesetOptionIds("rise_of_baa:density_horde:bosses_many", game.options));
+    info.ruleset = coopRulesTag(game);
     Engine::NetAddress hostLocal = *Engine::parseNetAddress("127.0.0.1:1");
     hostLocal.port = hostSocket.localPort();
     pHost->startHosting(info, hostLocal);
@@ -656,6 +703,7 @@ TEST_CASE("co-op net: a lobby lists a host's session and finds a joining game a 
     REQUIRE(run([&pGuest]() { return pGuest->sessionList().has_value(); }));
     REQUIRE(pGuest->sessionList()->size() == 1);
     CHECK(pGuest->sessionList()->front().info.name == "The test world");
+    CHECK(coopRulesFromTag(pGuest->sessionList()->front().info.ruleset) == coopRulesText(game));
     CHECK(Engine::toString(pGuest->sessionList()->front().code) == code);
 
     Engine::NetAddress guestLocal = *Engine::parseNetAddress("127.0.0.1:1");

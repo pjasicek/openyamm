@@ -1,0 +1,54 @@
+id: rise_of_baa.density
+title: Soldiers scale with the local population and density on first deployment
+world: mm6
+mode: faithful
+tags: [rise_of_baa, doomfall, mm6, mm7, mm8, maw, save_load]
+steps:
+  # 38 civilians. The five original posts include two recruits. The other ten recruits are militia.
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:rise_of_baa"}
+  - lua_event:
+      source: |
+        assert(#evt.GetMapPeasants() == 38)
+        assert(evt.GetMapVar("BaaMilitia") == 10)
+        for i = 6, 15 do
+            local index = evt.GetMapVar("BaaPost123302_" .. i)
+            assert(evt.GetMapActorMonsterId(index) == 14044 and evt.IsMapActorHostile(index))
+        end
+  - assert: {actor_count: {monster_id: 14044, hostile: true, min: 12, max: 12}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - console: {line: "ruleset doomfall density_plenty"}
+  - save_game: baa_density
+  - load_game: baa_density
+  - assert: {actor_count: {monster_id: 14044, hostile: true, min: 11, max: 11}}
+  # New district, double density. Reserves follow both the fixed and population-based troops.
+  - load_map: {map: 7out02.odm}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaMilitia") == 14)'}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: 7out02.odm, x: -7010, y: 12256, z: 0, yaw_degrees: 180}
+  - advance_runtime: {seconds: 5.5}
+  - lua_event:
+      source: |
+        assert(evt.GetMapVar("BaaReserves") == 2)
+        assert(evt.GetMapActorMonsterId(evt.GetMapVar("BaaPost123126_19")) == 14045)
+        assert(evt.GetMapActorMonsterId(evt.GetMapVar("BaaPost123126_20")) == 14140)
+        assert(evt.GetMapActorMonsterId(evt.GetMapVar("BaaPost123126_21")) == 14141)
+  - damage_actor: {all: true, monster_ids: [14047, 14046, 14051, 14032, 14140, 14141], amount: 1000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_clear: [123126, 123127]}
+  - damage_actor: {all: true, monster_ids: [14045], amount: 1000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123126], qbit_clear: [123127]}
+  - load_map: {map: oute3.odm}
+  - assert: {actor_count: {monster_id: 14044, min: 11, max: 11}}
+  # Different populations, same multiplier on both rulesets. No density change to the plague.
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:maw:free:rise_of_baa:density_light"}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaMilitia") == 14)'}
+  - new_game_flow: {start_map: 7out01.odm, ruleset: "maw:maw:free:rise_of_baa:density_horde"}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaMilitia") == 18)'}
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:maw:free:rise_of_baa:density_legion"}
+  - assert: {actor_count: {monster_id: 14044, hostile: true, min: 40, max: 40}}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - load_map: {map: out01.odm}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaMilitia") == 48)'}
+  - load_map: {map: 6d01.blv}
+  - lua_event: {source: 'assert(evt.GetMapVar("BaaMilitia", 0) == 0)'}

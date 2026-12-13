@@ -132,6 +132,7 @@ public:
     float secondsDownSinceBreak(size_t actorIndex) const;
     // The actor's shield profile (null without one).
     const MonsterShieldProfile *profile(size_t actorIndex) const;
+    bool present(size_t actorIndex) const;
     void view(size_t actorIndex, GameplayActorShieldView &view) const;
     // Current shield points (0 without an entry), and a debug/test setter that keeps the pool's bounds.
     float shieldPoints(size_t actorIndex) const;

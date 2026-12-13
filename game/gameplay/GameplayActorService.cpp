@@ -1,5 +1,6 @@
 #include "game/gameplay/GameplayActorService.h"
 
+#include "game/events/EventRuntime.h"
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/ArcaneSpellRules.h"
@@ -1254,6 +1255,15 @@ GameplayActorTargetPolicyResult GameplayActorService::resolveTargetPolicy(
 
     if (overrideIterator == pRelationOverrides->end())
     {
+        // A guard assignment follows live allegiance, including quest changes and the party angering the town.
+        if (!result.canTarget && !actor.hostileToParty && target.hostileToParty
+            && target.group != 0 && target.group != actor.group && !isPartyControlledActor(target.controlMode)
+            && guardEnemyGroup(*pRelationOverrides, actor.group) == target.group)
+        {
+            result.canTarget = true;
+            result.relationToTarget = 1;
+            result.engagementRange = HostilityCloseRange;
+        }
         return result;
     }
 
@@ -1359,6 +1369,18 @@ GameplayActorTargetPolicyResult GameplayActorService::resolvePetTargetPolicy(
     }
 
     return result;
+}
+
+int GameplayActorService::actorAttackLevel(const EventRuntimeState *pEvents, uint32_t group, uint32_t targetGroup,
+    int baseLevel, int resolvedLevel)
+{
+    // Guards use the garrison level cap for accuracy against their assigned enemy.
+    if (pEvents && targetGroup && resolvedLevel > 0 && resolvedLevel < baseLevel
+        && guardEnemyGroup(pEvents->monsterRelationOverrides, group) == targetGroup)
+    {
+        return resolvedLevel;
+    }
+    return baseLevel;
 }
 
 bool GameplayActorService::clearSpellEffects(

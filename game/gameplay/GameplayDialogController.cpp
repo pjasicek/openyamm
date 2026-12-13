@@ -1002,19 +1002,6 @@ void queueUiSound(EventRuntimeState &eventRuntimeState, uint32_t soundId)
     eventRuntimeState.pendingSounds.push_back(request);
 }
 
-bool partyHasAdventurersInnRosterMember(const Party &party, uint32_t rosterId)
-{
-    for (const AdventurersInnMember &member : party.adventurersInnMembers())
-    {
-        if (member.character.rosterId == rosterId)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-
 bool isAdventurersInnHouse(const GameplayDialogController::Context &context, uint32_t houseId)
 {
     if (context.pHouseTable == nullptr)
@@ -1066,8 +1053,7 @@ void syncAvailableRosterMembersToAdventurersInn(GameplayDialogController::Contex
         if (pRosterEntry == nullptr
             || pRosterEntry->unlockQuestBitId == 0
             || !context.pParty->campaign().hasQuestBit(pRosterEntry->unlockQuestBitId)
-            || context.pParty->hasRosterMember(pRosterEntry->id)
-            || partyHasAdventurersInnRosterMember(*context.pParty, pRosterEntry->id))
+            || context.pParty->hasRosterMember(pRosterEntry->id))
         {
             continue;
         }
@@ -1086,8 +1072,7 @@ void syncAvailableRosterMembersToAdventurersInn(GameplayDialogController::Contex
     {
         if (!isAdventurersInnHouse(context, recruit.houseId)
             || context.eventRuntimeState.unavailableNpcIds.contains(npcId)
-            || context.pParty->hasRosterMember(recruit.rosterId)
-            || partyHasAdventurersInnRosterMember(*context.pParty, recruit.rosterId))
+            || context.pParty->hasRosterMember(recruit.rosterId))
         {
             continue;
         }
@@ -1125,8 +1110,7 @@ void syncAvailableRosterMembersToAdventurersInn(GameplayDialogController::Contex
                 context.pNpcDialogTable->getRosterJoinOfferForTopic(topicId);
 
             if (!offer.has_value()
-                || context.pParty->hasRosterMember(offer->rosterId)
-                || partyHasAdventurersInnRosterMember(*context.pParty, offer->rosterId))
+                || context.pParty->hasRosterMember(offer->rosterId))
             {
                 continue;
             }
@@ -4010,22 +3994,6 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
         const EventRuntimeState::DialogueOfferState invite = *context.eventRuntimeState.dialogueState.currentOffer;
         context.eventRuntimeState.dialogueState.currentOffer.reset();
 
-        // A locked party leaves the companion in place, including the inn roster.
-        if (context.pParty->recruitmentLocked())
-        {
-            context.eventRuntimeState.messages.push_back(context.pParty->soloRun()
-                ? Engine::tr("You travel alone: nobody joins a solo run.")
-                : Engine::tr("You cannot recruit companions in a one-hero MAW party."));
-            setPendingDialogueContext(
-                context.eventRuntimeState,
-                DialogueContextKind::NpcTalk,
-                invite.npcId,
-                currentDialogueHostHouseId(context.eventRuntimeState));
-            result.shouldOpenPendingEventDialog = true;
-            result.allowNpcFallbackContent = false;
-            return result;
-        }
-
         const auto generatedRecruitIt =
             context.eventRuntimeState.generatedMercenaryRecruitsByNpcId.find(invite.npcId);
 
@@ -4035,7 +4003,7 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
 
             if (context.pParty->isFull())
             {
-                if (!partyHasAdventurersInnRosterMember(*context.pParty, recruit.rosterId))
+                if (!context.pParty->hasRosterMember(recruit.rosterId))
                 {
                     context.pParty->addAdventurersInnMember(recruit.character, recruit.portraitPictureId);
                 }
@@ -4094,21 +4062,22 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
 
         const RosterEntry *pRosterEntry = context.pRosterTable->get(invite.rosterId);
 
-        if (context.pParty->isFull())
+        if (pRosterEntry != nullptr && context.pParty->isFull())
         {
-            if (pRosterEntry != nullptr && !context.pParty->hasRosterMember(invite.rosterId))
-            {
-        const std::optional<NpcEntry> npcEntry =
-            runtimeNpcEntry(context.pNpcDialogTable, context.eventRuntimeState, invite.npcId);
-        const uint32_t portraitPictureId = npcEntry ? npcEntry->pictureId : 0;
-                context.pParty->addAdventurersInnMember(*pRosterEntry, portraitPictureId);
-            }
+            const std::optional<NpcEntry> npcEntry =
+                runtimeNpcEntry(context.pNpcDialogTable, context.eventRuntimeState, invite.npcId);
+            context.pParty->addAdventurersInnMember(*pRosterEntry, npcEntry ? npcEntry->pictureId : 0);
 
             const uint32_t adventurersInnHouseId = defaultAdventurersInnHouseId(context);
             context.eventRuntimeState.npcHouseOverrides[invite.npcId] = adventurersInnHouseId;
             context.pParty->campaign().setNpcHouseOverride(invite.npcId, adventurersInnHouseId);
 
-            if (context.pNpcDialogTable != nullptr)
+            if (context.pParty->recruitmentLocked())
+            {
+                context.eventRuntimeState.messages.push_back(
+                    Engine::tr("{name} waits at the Adventurer's Inn.", {{"name", pRosterEntry->name}}));
+            }
+            else if (context.pNpcDialogTable != nullptr)
             {
                 const std::optional<std::string> fullPartyText =
                     context.pNpcDialogTable->getText(invite.partyFullTextId);
@@ -4223,8 +4192,7 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 *context.pClassSkillTable,
                 *context.pNpcDialogTable,
                 context.pTeacherTopicTable,
-                message,
-                action.argument))
+                message))
         {
             if (!message.empty())
             {
@@ -4250,8 +4218,7 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
                 *context.pParty,
                 *context.pClassSkillTable,
                 *context.pNpcDialogTable,
-                context.pTeacherTopicTable,
-                action.argument
+                context.pTeacherTopicTable
             );
 
             if (evaluation && !evaluation->displayText.empty())

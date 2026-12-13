@@ -1,0 +1,33 @@
+id: rulesets.standard_friendly_fire
+title: Standard allows hitting townsfolk by default and saves the choice for each adventure
+world: mm6
+mode: faithful
+tags: [rulesets, mm6, mm7, combat, save_load]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - assert: {ruleset: {id: standard, friendly_fire: true}}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: false}}
+  - set_ruleset: {options: nofriendlyfire}
+  - damage_actor: {actor_index: 0, amount: 1, expect: refused}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: false}}
+  - save_game: standard_protected
+  - set_ruleset: {options: friendlyfire}
+  - damage_actor: {actor_index: 0, amount: 1}
+  - assert: {actor_visible: {actor_index: 0, hostile_to_party: true}}
+  - load_game: standard_protected
+  - assert: {ruleset: {id: standard, friendly_fire: false}}
+  - damage_actor: {actor_index: 0, amount: 1, expect: refused}
+  # A peaceful dwarf and a hostile gog in the Nighon Tunnels.
+  - load_map: {map: 7d35.blv}
+  - spawn_actor: {monster_id: 229, x: 19328, y: 12160, z: -640, group: 51}
+  - lua_event: {source: "evt.SetMonGroupBit(51, MonsterBits.Hostile, false)"}
+  - damage_actor: {actor_index: last, amount: 1, expect: refused}
+  - spawn_actor: {monster_id: 274, x: 19328, y: 12560, z: -640, group: 52}
+  - damage_actor: {actor_index: last, amount: 1}
+  - set_ruleset: {options: friendlyfire}
+  - damage_actor: {actor_index: last-1, amount: 1}
+  - assert: {actor_visible: {actor_index: last-1, hostile_to_party: true}}
+  - new_game_flow: {start_map: oute3.odm, ruleset: {id: standard, friendly_fire: false}}
+  - damage_actor: {actor_index: 0, amount: 1, expect: refused}
+  - new_game_flow: {start_map: oute3.odm, ruleset: standard}
+  - damage_actor: {actor_index: 0, amount: 1}

@@ -15,10 +15,9 @@ namespace OpenYAMM::Game
 DoomfallPack doomfallPack(const DoomfallOptions &options, const MonsterTable::MonsterStatsEntry &stats,
     const MapDeltaActor *pPlacement, size_t index, size_t population, float x, float y, float radius)
 {
-    constexpr size_t PopulationLimit = 1500;
     constexpr uint32_t ProtectedBits = uint32_t(EvtActorAttribute::QuestTarget) | uint32_t(EvtActorAttribute::Invisible)
         | uint32_t(EvtActorAttribute::HasItem);
-    if (!doomfallTieredMonster(stats) || population >= PopulationLimit
+    if (!doomfallTieredMonster(stats) || population >= PackPopulationLimit
         || stats.aiType == MonsterTable::MonsterAiType::Wimp
         || stats.movementType == MonsterTable::MonsterMovementType::Stationary
         || (pPlacement && (pPlacement->npcId || pPlacement->uniqueNameIndex || pPlacement->carriedItemId
@@ -33,21 +32,28 @@ DoomfallPack doomfallPack(const DoomfallOptions &options, const MonsterTable::Mo
     // Distribute fractional additions across the original actors, including one-member encounters.
     const double extra = (pPlacement ? options.reserveFactor() : options.encounterFactor()) - 1.0;
     DoomfallPack pack = {};
-    pack.wanted = std::min(PopulationLimit - population, size_t((index + 1) * extra) - size_t(index * extra));
+    pack.wanted = std::min(PackPopulationLimit - population, size_t((index + 1) * extra) - size_t(index * extra));
     if (!pack.wanted)
     {
         return pack;
     }
 
+    pack.candidates = packCandidates(index, x, y, radius);
+    return pack;
+}
+
+PackCandidates packCandidates(size_t index, float x, float y, float radius)
+{
+    PackCandidates candidates;
     // The world's body probe rejects blocked spots. Spread larger groups over wider rings.
     const float step = std::max(144.0f, radius * 2.0f + 32.0f);
-    for (size_t i = 0; i < pack.candidates.size(); ++i)
+    for (size_t i = 0; i < candidates.size(); ++i)
     {
         const float angle = float((i * 3 + index) % 8) * (std::numbers::pi_v<float> / 4.0f);
         const float distance = step * float(1 + i / 8);
-        pack.candidates[i] = {std::round(x + distance * std::cos(angle)), std::round(y + distance * std::sin(angle))};
+        candidates[i] = {std::round(x + distance * std::cos(angle)), std::round(y + distance * std::sin(angle))};
     }
-    return pack;
+    return candidates;
 }
 
 bool applySpawnRules(const GameplayMonsterSpawnRequest &request, const Party *pParty,

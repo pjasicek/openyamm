@@ -217,19 +217,25 @@ struct RulesetOptions
     bool operator==(const RulesetOptions &) const = default;
 };
 
-// The ruleset of one game. Standard games also use soloRun, doomfall and scenario.
+// Standard allows attacks on peaceful actors by default. MAW protects them until the player opts in.
+RulesetOptions initialRulesetOptions(std::string_view id);
+
+// The ruleset of one game. Standard games also use friendly fire, soloRun, doomfall and scenario.
 // The key of a ruleset's package among a save's required content packages: "rulesets/<id>".
 inline const std::string RulesetContentPackagePrefix = "rulesets/";
 
 struct RulesetSelection
 {
     std::string id = StandardRulesetId;
-    RulesetOptions options;
+    RulesetOptions options = initialRulesetOptions(id);
 
     bool isStandard() const;
     bool operator==(const RulesetSelection &) const = default;
 };
 
+std::string_view adventureScenarioId(AdventureScenario scenario);
+std::string_view adventureScenarioName(AdventureScenario scenario);
+std::optional<AdventureScenario> parseAdventureScenario(std::string_view id);
 std::string_view rulesetDifficultyId(RulesetDifficulty difficulty);
 std::string_view rulesetDifficultyName(RulesetDifficulty difficulty);
 std::optional<RulesetDifficulty> parseRulesetDifficulty(std::string_view id);
@@ -258,9 +264,8 @@ RulesetLootFilter rulesetLootFilterFromLegacyRarity(uint8_t rarity);
 // Every layer, by id in id order: the packages every game loads (GameDataLoader), whatever its ruleset.
 const std::vector<std::string_view> &rulesetLayers();
 bool isRulesetLayer(std::string_view id);
-// Applies colon-separated option ids in any order: difficulties, progressions, challenge modes, "randomizer",
-// "friendlyfire" and "nobow" or "bow" (the preferences) ("hell:horizontal"). A layer id ("summoner") changes nothing:
-// it is accepted for the scenarios written while a layer was a choice (devdocs/maw/solo_sim). False on an unknown id.
+// Applies colon-separated option ids in any order, including scenarios ("hell:horizontal:rise_of_baa").
+// False on an unknown id.
 bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options);
 // False when a stored value is outside its enum, as in a damaged save.
 bool rulesetOptionsValid(const RulesetOptions &options);

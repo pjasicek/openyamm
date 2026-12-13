@@ -1,10 +1,12 @@
 # Rise of Baa: the occupation and the plague
 
-Status (2026-12-08): design. Part of [the HotN project](README.md), phase H3. Models: [MODELS_3D.md](MODELS_3D.md).
+Implemented 2026-12-13. Part of [the HotN project](README.md), phase H3.
 
-An optional content layer chosen at party creation: the Cult of Baa has seized power on all three continents, its
-soldiers hold the towns, and a plague it made turns peasants into infected and the dead into zombies. The normal
-MMMerge campaign, maps, quests and endings stay as they are.
+Choose **New Game → Scenario → Rise of Baa → Use This Scenario** on the continent screen. Original is the default.
+The choice follows the adventure, including travel between worlds. It changes MM6, MM7 and MM8 only. Houses,
+services, trainers, existing quests and endings stay in place. The occupation and the plague are optional objectives.
+The [asset handoff](../../level_generation/creatures/rise_of_baa/handoff_20261212/RESUMED.md) documents the art
+available before gameplay integration and the inherited visual issues.
 
 ## What Rise of Baa does (source behaviour)
 
@@ -32,105 +34,153 @@ Read from Rise of Baa 2.0 against Doomfall 5.4 (local copy in `reference/hotn_mo
 - **New game**: a pre-baked New Sorpigal map state (`Data/new.lod`) already holding 112 cult and infected monsters,
   apparently a developer's snapshot.
 
-## Our design
+## How it plays in OpenYAMM
 
-### Package
+On the first visit to an occupied district, a plague doctor explains the outbreak in four short subtitles.
+Each district gets a journal entry for the garrison. The 32 inhabited districts get a separate entry for the
+infected. Map notes point to the commander and a patient, then update to surviving targets after kills and on
+return. Clearing either objective pays the district's posted bounty once. New Sorpigal pays 175 gold per
+objective, for example. A survivor elsewhere on the map from a random encounter never prevents liberation.
 
-A content layer `rise_of_baa` (`assets_dev/engine/layers/rise_of_baa/layer.yml`, mechanism in [README](README.md)):
+The 36 scripts cover 29 outdoor maps, Stone City, Celeste, the Pit, Goblinwatch, two Temples of Baa and the Oracle.
+They place 210 fixed troops, the local militia, 188 infected and up to 12 reinforcements. Existing civilians stay in
+place. Baa troops use short detection range, infected use close range, and raised corpses attack immediately.
+Each infected death has a 30% chance to raise a corpse at that position after two seconds. Each patient can rise
+only once. The last infected death ends the outbreak even if a corpse is about to rise.
 
-```
-layers/rise_of_baa/
-  layer.yml                       id ranges, tables, overlays, scripts, models
-  tables/monster_data.append.txt  the families, ids 14000+, A/B/C tiers
-  tables/*.append.txt             hostility, monster kinds, portraits (as the rulesets' patch formats)
-  tables/map_stats.override.txt   encounter families swapped per map (the occupation of spawn points)
-  tables/npc_text.override.txt    the rewritten dialogue
-  maps/<world>/<stem>_zz_baa.scene.yml   garrisons and infected, authored per map
-  events/Global_RiseOfBaa.lua     intro, plague rules, clearance rewards
-  models/actors.yml               bindings to engine or world models with Baa tiers
-```
-
-It works without the density mutator: the occupation is authored, not cloned. The mutator's density still multiplies
-it when chosen.
-
-### Bestiary
-
-Our own families in ids 14000-14999, each one family with A/B/C tiers sharing one model (Rise of Baa gives every tier
-its own sprite set; we use tiers and colour ramps). Looks follow Maestro's art (README, "Rights"; MODELS_3D.md);
-names may follow Rise of Baa ("Plague Rat", "Templar of Baa"); stats, texts and behaviour are ours, balanced against
-the world's tiers.
-
-| Group | Families (first wave in bold) |
+| Where | Encounter |
 |---|---|
-| Cult | **Acolyte / Devotee / Apostle of Baa**, **Prophet of Baa**, **Archpriest of Baa** (boss), **Monk / Penitent / Flagellant of Baa** |
-| Soldiers | **Recruit / Footman / Militia**, **Soldier / Guard / Lieutenant of Baa**, **Crossbowman / Veteran / Marksman of Baa**, **Swordsman / Templar / Crusader of Baa**, Veteran / Zealot / Executioner of Baa |
-| Plague | **Infected peasants** (every peasant model, see below), **Infected Dead / Putrid Walker / Plague Zombie**, **Plague / Rotting / Pestbringer Ghoul**, **Blackfang / Blood / Plague Rat**, **Night / Blood / Plague Bat** |
-| Corrupted | **Brute / Raider Goblin**, Wolf Raider, Corrupted Elf (3), Corrupted Druid (3), Dwarf Brute / Raider / Warleader, Outlaw / Cutthroat / Master Assassin, trolls, troglodytes, skeleton knights, vampires, wraiths, witches |
-| Demons | **Imp**, **Horned Demon**, **Pit Fiend / Pit Lord**, **Hell Hound / Cerberus**, Magog King, **Archdevil** (boss), Archdevil Executioner |
-| Beasts and powers | spiders, serpentflies, griffins, harpies, rocs, manticores, hydras, drakes, dragons, gorgons, djinn, titans, eyes, elementals, fallen and corrupted angels |
+| New Sorpigal | Below 60% health the Plague Shepherd calls up to two fallen infected. Below 30% he calls rats. |
+| Goblinwatch, Castle Ironfist, Harmondale, Ravenshore | Approaching the leader starts a four-second warning. Kill that actor in time to prevent the reserves joining the garrison. |
+| Temple of Baa | Every six seconds the ritualist can recall one dead follower. Each can return once. Killing the ritualist ends the rite. |
+| Free Haven | The Crimson Inquisitor's two attendants sustain a projectile ward and heal him. Step inside the ward or remove the attendants. |
+| Supreme Temple of Baa | The Herald fights under a ward, calls demons in two phases and retaliates when the ward breaks. |
+| Oracle | A second wave arrives one second after the last of the first wave dies. The bounty waits for both waves. |
 
-Dropped: B1 Battle Droid, B2 Super Battle Droid, Droideka (Star Wars). If a machine enemy is wanted, a "Baa war
-automaton" tier on the MM6/MM7 robot models.
+Ordinary encounters on 153 maps use 219 family substitutions in Standard and 220 in MAW. Both name columns
+of each affected spawn slot change together. White Cap's friendly tower guards (group 39) draw Fire Archers
+from slot 3 in Standard and slot 2 in MAW. Only MAW can use slot 3 for the hostile Baa elves.
+For example New Sorpigal draws Brute Goblins and Servants of Baa. Placed actors keep their IDs. Encounter slots
+needed for specific kills stay intact, including Stone City's troglodytes for Spark Burnkindle. On outdoor maps
+keep airborne spawn slots airborne. The Barrow Downs retains its ghosts and uses crossbowmen in the Gog slot.
+Ground melee packs there can spend considerable time seeking routes over the steep slopes.
+The 28 return greetings and 19 topic texts include Ravenshore rumors, council votes, quest reminders and Seer
+hints. Where generated global events embed a reply, the scenario reads its table row and leaves hand-ins to
+the original handlers.
 
-### Occupation
+### Town garrison size
 
-- **Garrisons**: per town map a scene overlay places Baa soldiers at gates, squares and temples, and cultists at the
-  shrines, on ground the Map Studio's checks accept. This replaces `spawnbaa.lua`'s "a guard next to every
-  townsperson", which crowds doorways and shop fronts. Order of work: the MM6 towns first (New Sorpigal, Castle
-  Ironfist, Free Haven, Mist, Silver Cove, Bootleg Bay, Darkmoor, Kriegspire, Blackshire, White Cap, Frozen Highlands,
-  Paradise Valley, Hermit's Isle, Eel Infested Waters, Dragonsand, Sweet Water), then MM7 and MM8 towns.
-- **Spawn points**: `map_stats.txt` encounter families swapped per map in the layer's override (the same idea as Rise
-  of Baa's 190-map table, as data). Placed monsters are never repurposed, so dungeons and quests keep their foes.
-- **Town services**: guards of Baa are hostile to the party; townspeople are not. Shops, temples and quests keep
-  working. Whether a town can be "liberated" (garrison cleared, a qbit set, a text change) is an open question for the
-  user (below).
+In the 32 occupied towns, each map chooses a local Baa troop type. One rule determines the size of the
+additional militia in Standard and MAW. Multiply the number of eligible villagers by the current
+[encounter density](MUTATORS.md#density), divide by four and round to the nearest whole soldier.
+Each soldier joins a different villager. In districts without eligible villagers, the existing garrison
+posts apart from the commander serve as the starting points for the same calculation.
 
-### The plague
+For example, New Sorpigal has 38 eligible villagers and five fixed posts. A fresh MAW game gave these totals
+before any combat, including the Plague Shepherd.
 
-- **Infected peasants**: each peasant family gets an infected twin row (ids in the layer's range) that uses the same
-  peasant model with an "infected" tier: skin ramp to grey-green, clothes darkened, and the actor colour overlay for
-  sores (MODELS_3D.md). Overlays add infected beside peasants on outdoor town maps (Rise of Baa: two per peasant). They
-  are hostile and wander; friendly-fire protection never covers them.
-- **The dead rise**: an actor script on the infected families (`devdocs/ACTOR_SCRIPTING_INVESTIGATION.md`): on death,
-  30 % a plague zombie of the map's tier rises where it fell after two seconds, with a rising clip.
-- **Clearance**: when the last infected of a map dies, a reward and a line from the plague NPC, once per map, recorded
-  in a qbit of the layer (123000+). The amount scales with the map's level instead of a flat 5,000.
-- **Our addition, optional**: an infection counter per region that grows while its maps stay uncleared and adds
-  infected at the next refill. Decide after the first wave plays.
+| Density | Normal | Light | Plenty | Horde | Legion |
+|---|---:|---:|---:|---:|---:|
+| Extra soldiers | 10 | 14 | 19 | 29 | 38 |
+| Total garrison | 15 | 19 | 24 | 34 | 43 |
 
-### Story and text
+The script skips locations within 3,000 units of the arriving party. Soldiers need room on walkable ground
+near the chosen actor. Crowding and the 1,500 actor limit can reduce the count. The original commander,
+patrols, alarms, infected and four dungeon encounters keep their authored numbers.
 
-- **Intro**: at a new game, a speech from a plague-doctor NPC in the starting town (a new NPC in the layer, not the
-  Ogre Peasant).
-- **Dialogue**: the about 42 rewritten records become rows in the layer's text override, written by us to the same
-  effect; new lines go through table localisation (`devdocs/LOCALIZATION.md`).
-- **Title and menu art**: none; the layer shows its name on the Rules panel and the Load badge only.
-- **New game**: no pre-baked map state; the starting town's overlay places its garrison and infected.
+The militia belongs to the occupation. Guards can fight it after the commander falls, and liberation waits
+for the last soldier. Changing density affects new deployments and refills. Saved maps keep their actual
+troops, including maps visited before militia was introduced. A liberated district never gets a new garrison.
 
-### Kreegan campaign overlap
+### Hostility and friendly fire
 
-The Kreegan design ([devdocs/kreegan/](../kreegan/README.md)) uses Baa priests as allies and plans to roll "Baa's
-people" on fallen maps (its item E27). The cult families of this layer (models, rows, clips) are made once and used by
-both, from the engine's model folder.
+Garrison troops and infected are hostile before the first hit. They have separate alert groups, so striking a
+recruit can bring nearby troops without calling in the infected. A hit on either leaves peaceful guards alone.
+Infected use human combatant records and have no peasant reputation penalty.
 
-## Work items
+In 20 towns the surviving local guards can join the fight. The first garrison post is the commander.
+Until that actor dies the watch stays out of the occupation. Then friendly guards within close range attack
+the remaining garrison, including any reserves already deployed. Troops can retaliate. If a guard lands the
+last blow the town still pays the liberation bounty once. The normal rules for kill credit apply.
 
-| # | Item | Size | Notes |
-|---|---|---|---|
-| B1 | Layer mechanism (shared with the class pack) | M | README, H0 |
-| B2 | Bestiary rows, hostility, kinds, portraits for the first wave | M | ids 14000+ |
-| B3 | Models of the first wave | L | MODELS_3D.md |
-| B4 | Garrison overlays for the 16 MM6 towns | M | Map Studio checks |
-| B5 | Spawn-point family swaps for MM6 | S | `map_stats.override.txt` |
-| B6 | Infected twins, overlays, the infected tier and overlay | M | actor colour overlay (MUTATORS M10) |
-| B7 | Rising dead actor script; clearance rewards and qbits | S | actor scripting, `MonsterKilled` (fires indoors only today: make it fire outdoors, CLASSES item C10) |
-| B8 | Intro NPC, dialogue overrides, translations | M | |
-| B9 | MM7 and MM8 towns and spawn points | L | second wave |
+While the order is active, each guard group's combat stats are capped using the local garrison. Count each
+post, militia member and deployed reserve once, including casualties and the commander. Resolve their monster
+types under the current map, party, ruleset and difficulty. A casualty therefore cannot make the remaining
+guards stronger. The occupation sets ceilings, so a weak guard gets no boost.
 
-## Tests
+- Maximum health, armor class and level are capped at the corresponding rounded averages. The level cap
+  also limits spell ranks and attack accuracy against the assigned garrison.
+- Both attacks are limited to 75% of the garrison's mean primary damage, with a minimum ceiling of one.
+  Standard uses dice averages. MAW also caps the base damage used by its combat rules.
+- Changing allegiance affects targeting immediately. The group keeps its limits until liberation. Survivors
+  regain ordinary stats then, keeping the fraction of health left to the nearest hit point.
 
-- A new game with the layer: New Sorpigal holds its garrison and infected; shops and quests still work; the clearance
-  reward fires once and survives save/load.
-- The same new game without the layer: identical to today (actor counts, texts).
-- Rising dead: a scenario kills infected until one rises (seeded).
-- Co-op: a guest joining a layer game sees the same garrison; a guest without the layer is refused at admission.
+For example, New Sorpigal with MAW Free, Doom difficulty and Legion density gives the watch 101 maximum
+HP during the rebellion, down from 436. A recruit has 96. Density affects the average through troop counts.
+
+Each town names its defender groups in its own orders. The watch includes White Cap's archers and Nighon's
+resident warlocks. No extra guards spawn. Quest and reputation changes still decide which guards are friendly.
+Villagers, hirelings and named NPCs keep their routines. The order never targets the infected, risen corpses
+or ordinary encounters, even if they use the same monster type as a soldier.
+
+[Friendly fire](../GAME_MODES.md#friendly-fire) starts on in Standard and off in MAW. Turning it off
+protects peaceful townsfolk and guards from attacks and splash damage. Baa troops and infected remain targets.
+An attack that damages a peaceful guard can turn the town against you. Watch where area spells land.
+
+### Balance and persistence
+
+- Both Standard (MMMerge) and MAW support a party or solo hero. The normal monster and bolster tables supply
+  tiers and scaling. MAW applies its own progression and difficulty. Scripted posts stay out of Nightmare's
+  ordinary dungeon revival pool. Dimension runs skip the occupation deployment. See the
+  [MAW tuning notes](RISE_OF_BAA_MAW.md) for starter encounters, bosses, fixed levels and measurements.
+- The scenario works at default density. Ordinary encounters and random bosses use the existing systems.
+  Density changes the militia count and leaves the scripted bounty alone.
+  In MAW each point of map bolster adds 1% at completion, capped at triple pay and rounded to 25 gold.
+- The save stores the scenario from version 228. Older saves open as Original. A co-op guest must match the
+  host's scenario. The host runs the map hooks.
+- QBit 123000 records the introduction. For map number N, 123500 + N starts the journal, 123000 + 2N records
+  liberation and the next bit records containment. Per-map variables retain actor indices, alarm progress and
+  individual resurrections. Saved map timers handle delayed actions. Completed objectives stay cleared even if
+  the map repopulates or its layout changes. An unfinished objective can repopulate with the map.
+
+## Package and extension points
+
+[The layer](../../assets_dev/engine/layers/rise_of_baa/layer.yml) is part of the engine package. It uses the
+existing ruleset table composer after permanent class layers. Table contributions use keyed cell overrides
+and appended rows. The loader checks declared ID ranges against worlds, the selected ruleset and other layers.
+Switching scenarios reloads the data and actor bindings before constructing the party or loading the saved map.
+See [Game modes](../GAME_MODES.md).
+
+- The three appended monster tables and `actors.yml` add 263 descriptors. The 164 fantasy combatants and 90
+  infected variants use source row + 13344 to preserve A/B/C grouping. Three unrelated droids are omitted.
+  Nine additional rows cover the three commanders' tiers. The 90 infected use peasant rigs with a procedural
+  grey-green tint and sores, including on inspection. They rush for melee using the existing jog motion.
+- `relations.yml` supplies faction awareness. `behaviors.yml` binds the three scripts under `behaviors/`.
+- `evt.GetMapPeasants()` lists living, visible, peaceful villagers without NPC or quest protections.
+  `evt.RulesetInfo().encounterDensity` reads the current map's spawn multiplier. The `nearActor` field
+  of `evt.SummonMonstersById` requests a collision-checked spot. A failed placement returns no actor.
+  The saved `BaaMilitia` count puts the militia after the fixed posts and before any reserves.
+- `evt.SetGuardEnemyGroup(guardGroup, enemyGroup)` assigns one enemy group per guard group on this map.
+  Zero clears the assignment. The map saves it with its relation overrides. The load hook also checks
+  the commander for adventures saved before guards could join the fight.
+- `encounters.txt` patches `map_stats.txt`. `quests.txt` appends journal records. `greetings.txt` and
+  `dialogue.txt` patch the two NPC tables. `events/Global_Baa.lua` overrides selected replies.
+- A map uses its regular program and world and ruleset overlays, followed by the scenario's `events/common.lua`
+  and `events/maps/<stem>_baa.lua` when present. Posts are explicit coordinates. Native map geometry and
+  generated events stay untouched. Keep post order stable because saves address posts by group and index.
+- `AdventureScenario` in `RulesetOptions` selects the final layer by ID. The CLI options are
+  `--ruleset mmerge:rise_of_baa` and `--ruleset maw:rise_of_baa`. New adventures use the same path for
+  scenario selection in the menu, saves and network identity.
+
+## Verification
+
+Run the YAML files in `tests/scenarios/rise_of_baa/` with the headless scenario runner. They cover all
+36 locations, event timing, save/load, layout changes, both rulesets, solo play, Doomfall, a teacher and a
+transport service, Spark Burnkindle's hand-in, travel from MM9 through Xeen, and dialogue isolation.
+`tests/scenarios/coop/net_rise_of_baa.yml` checks admission, the host's garrison and both parties' journals.
+`density.yml` checks the five density settings, a setting change, save/load, and reserves after the militia.
+`guard_balance.yml` checks the wounded guard in New Sorpigal under MAW, Doom and Legion across a reload.
+`rebellion.yml` checks the gate guard, a hostile town, a reload and the bounty on Emerald Island.
+`stone_guard.yml` checks indoor combat under MAW. The all-map test uses directed damage, so it checks
+state transitions and placements without measuring combat difficulty. The model loader check is
+`tools/heavy.sh 6 build/game/openyamm --headless-validate-actor-models --scenario rise_of_baa --all-worlds`.

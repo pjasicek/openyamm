@@ -495,6 +495,7 @@ struct ModelRenderer::Draw
     ModelInstanceHandle instance;
     // Creature hit flash (ModelInstanceSystem::hitFlash), carried in u_modelEdge.y.
     float hitFlash = 0.0f;
+    bool infected = false;
     // Creature emission multiplier (ModelInstanceSystem::emissionMultiplier).
     float emissionMultiplier = 1.0f;
     // The colour the instance's colour regions are turned to (ModelInstanceSystem::regionRecolor), null for none.
@@ -808,7 +809,7 @@ void ModelRenderer::submit(const Draw &draw, uint16_t viewId, const ModelRenderL
         material.specularOcclusionReference};
     bgfx::setUniform(m_edgeUniformHandle, edge);
     bindColorRegions(material, textures);
-    bindBurn(draw.pBurn, material, textures);
+    bindBurn(draw.pBurn, material, textures, false, draw.infected);
     bindEmissiveTexture(material, textures);
     bgfx::setTexture(3, m_environmentSamplerHandle, m_environmentTextureHandle);
     bgfx::setTexture(4, m_environmentBrdfSamplerHandle, m_environmentBrdfTextureHandle);
@@ -1195,6 +1196,32 @@ void ModelRenderer::submitInstancedSkinned(const std::vector<SkinnedRun> &runs, 
     m_lastSubmit = {};
 }
 
+bool ModelRenderer::motionVisible(const ModelInstanceSystem &instances, ModelInstanceHandle handle,
+    const std::function<bool(const ModelBounds &)> &visibleBounds) const
+{
+    const ModelBounds *pMotion = instances.motionBounds(handle);
+    if (!pMotion || !pMotion->valid || !visibleBounds)
+    {
+        return true;
+    }
+    if (instances.attachments(handle).empty())
+    {
+        return visibleBounds(*pMotion);
+    }
+    const auto reach = m_attachmentReach.find(handle.index);
+    if (reach == m_attachmentReach.end() || reach->second.generation != handle.generation)
+    {
+        return true;
+    }
+    ModelBounds padded = *pMotion;
+    for (size_t axis = 0; axis < 3; ++axis)
+    {
+        padded.min[axis] -= reach->second.reach;
+        padded.max[axis] += reach->second.reach;
+    }
+    return visibleBounds(padded);
+}
+
 void ModelRenderer::collectAttachments(const ModelInstanceSystem &instances,
     const std::function<bool(const ModelBounds &)> &visibleBounds)
 {
@@ -1270,21 +1297,9 @@ void ModelRenderer::collectAttachments(const ModelInstanceSystem &instances,
         {
             continue;
         }
-        const auto reach = m_attachmentReach.find(handle.index);
-        const ModelBounds *pMotion = instances.motionBounds(handle);
-        if (visibleBounds && reach != m_attachmentReach.end() && reach->second.generation == handle.generation
-            && pMotion != nullptr && pMotion->valid)
+        if (visibleBounds && !motionVisible(instances, handle, visibleBounds))
         {
-            ModelBounds padded = *pMotion;
-            for (size_t axis = 0; axis < 3; ++axis)
-            {
-                padded.min[axis] -= reach->second.reach;
-                padded.max[axis] += reach->second.reach;
-            }
-            if (!visibleBounds(padded))
-            {
-                continue;
-            }
+            continue;
         }
         float carrierReach = 0.0f;
         for (const ModelAttachment &attachment : attachments)
@@ -1595,7 +1610,7 @@ void ModelRenderer::bindColorRegions(
 }
 
 void ModelRenderer::bindBurn(const ModelBurn *pBurn, const ModelMaterial &material,
-    const AssetResources::MaterialTextures &textures, bool fire) const
+    const AssetResources::MaterialTextures &textures, bool fire, bool infected) const
 {
     // Rows: front, char, edge and fire widths (burn-map units); emission colour and clock; pass (0 none, 1 the
     // burning surface, 2 the fire over its burnt part). A material without a burn map burns with the last texels.
@@ -1606,6 +1621,8 @@ void ModelRenderer::bindBurn(const ModelBurn *pBurn, const ModelMaterial &materi
             pBurn->color[0], pBurn->color[1], pBurn->color[2], pBurn->seconds, fire ? 2.0f : 1.0f, 0, 0, 0};
         std::copy(std::begin(burn), std::end(burn), std::begin(values));
     }
+    // The second channel of the pass row carries the infection overlay independently of burning.
+    values[9] = infected ? 1.0f : 0.0f;
     bgfx::setUniform(m_burnUniformHandle, values, 3);
     bgfx::setTexture(10, m_burnSamplerHandle,
         pBurn != nullptr && bgfx::isValid(textures.burnMap) ? textures.burnMap : m_whiteTextureHandle,
@@ -2578,7 +2595,7 @@ void ModelRenderer::renderSunShadows(const ModelInstanceSystem &instances, uint1
                 bgfx::isValid(textures.base) ? textures.base : m_whiteTextureHandle,
                 samplerFlags(material.baseSampler));
             bgfx::setUniform(m_materialUniformHandle, mask, 2);
-            bindBurn(draw.pBurn, material, textures);
+            bindBurn(draw.pBurn, material, textures, false, draw.infected);
             bgfx::setState((OpaqueState & ~BGFX_STATE_MSAA) | cullState(material, *draw.pCullMatrix));
             bgfx::submit(viewId, m_shadowProgramHandle);
         }
@@ -2783,12 +2800,14 @@ std::vector<ModelRenderer::Draw> ModelRenderer::collectDraws(const ModelInstance
             appendMeshDraws(draws, *asset, *pResources, *pPose, nodeIndex, meshIndex, variant,
                 instances.outlineColor(handle), handle);
             const float hitFlash = instances.hitFlash(handle);
+            const bool infected = !shadow && instances.infected(handle);
             const float emissionMultiplier = instances.emissionMultiplier(handle);
             const std::array<float, 3> *pRegionRecolor = shadow ? nullptr : instances.regionRecolor(handle);
             const ModelShieldShell *pShield = shadow ? nullptr : instances.shieldShell(handle);
             for (size_t drawIndex = firstDraw; drawIndex < draws.size(); ++drawIndex)
             {
                 draws[drawIndex].hitFlash = hitFlash;
+                draws[drawIndex].infected = infected;
                 draws[drawIndex].emissionMultiplier = emissionMultiplier;
                 draws[drawIndex].pRegionRecolor = pRegionRecolor;
                 draws[drawIndex].pBurn = pBurn;
@@ -2944,7 +2963,7 @@ void ModelRenderer::render(
         for (const Draw &draw : opaqueDraws)
         {
             const bool eligible = draw.pSkin != nullptr && draw.outlineColorAbgr == 0 && draw.hitFlash <= 0.0f
-                && draw.emissionMultiplier == 1.0f && draw.pRegionRecolor == nullptr
+                && !draw.infected && draw.emissionMultiplier == 1.0f && draw.pRegionRecolor == nullptr
                 && draw.pBurn == nullptr && draw.pLighting->pointCount == 0
                 && (instanced.empty() || sameSharedLighting(*instanced.front().pLighting, *draw.pLighting));
             (eligible ? instanced : single).push_back(draw);

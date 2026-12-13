@@ -12689,11 +12689,13 @@ bool GameApplication::ensureCommonGameDataLoaded()
     return true;
 }
 
-bool GameApplication::activateRuleset(const std::string &rulesetId, std::string &error)
+bool GameApplication::activateRuleset(
+    const std::string &rulesetId, std::string &error, AdventureScenario scenario)
 {
     error.clear();
 
-    if (m_commonGameDataLoaded && m_gameDataLoader.activeRuleset().id == rulesetId)
+    if (m_commonGameDataLoaded && m_gameDataLoader.activeRuleset().id == rulesetId
+        && m_gameDataLoader.activeScenario() == scenario)
     {
         return true;
     }
@@ -12725,7 +12727,7 @@ bool GameApplication::activateRuleset(const std::string &rulesetId, std::string 
         m_commonGameDataLoaded = false;
     }
 
-    m_gameDataLoader.setActiveRuleset(*ruleset);
+    m_gameDataLoader.setActiveRuleset(*ruleset, scenario);
 
     if (ensureCommonGameDataLoaded())
     {
@@ -12780,7 +12782,7 @@ void GameApplication::updateDeferredMainMenuChildWarmup()
             [](const std::vector<Character> &, const NewGameOptions &)
             {
             },
-            [](const std::string &, std::string &)
+            [](const RulesetSelection &, std::string &)
             {
                 return true;
             },
@@ -13009,7 +13011,8 @@ const ActorBehaviorCatalog *GameApplication::reloadActorBehaviorCatalog()
 
     std::string error;
 
-    if (!m_actorBehaviorCatalog.load(*m_pAssetFileSystem, m_activeWorldManifest.id, error)
+    if (!m_actorBehaviorCatalog.load(
+            *m_pAssetFileSystem, m_activeWorldManifest.id, error, m_gameDataLoader.activeScenarioRoot())
         || !m_actorBehaviorCatalog.applyMonsterModifiers(m_gameDataLoader.getMonsterTable().modifiers(), error))
     {
         std::cerr << "Actor behaviour catalogue load failed: " << error << '\n';
@@ -15961,6 +15964,7 @@ std::vector<std::string> GameApplication::coopContentIdentity() const
         walk("engine/data_tables");
         walk("engine/events");
         walk("engine/rulesets");
+        walk("engine/layers");
 
         for (const std::string &world : m_pAssetFileSystem->enumerate("worlds"))
         {
@@ -16622,7 +16626,8 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
     // Loading a save of another ruleset reloads the tables and ends the game in progress, so the package checks that
     // need no tables come first: a failed load of that kind keeps the current game (audit STD3-1).
     const bool switchesRuleset =
-        m_commonGameDataLoaded && m_gameDataLoader.activeRuleset().id != saveData->ruleset.id;
+        m_commonGameDataLoaded && (m_gameDataLoader.activeRuleset().id != saveData->ruleset.id
+            || m_gameDataLoader.activeScenario() != saveData->ruleset.options.scenario);
 
     if (switchesRuleset && m_pAssetFileSystem != nullptr)
     {
@@ -16675,7 +16680,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
         }
     }
 
-    if (!activateRuleset(saveData->ruleset.id, error))
+    if (!activateRuleset(saveData->ruleset.id, error, saveData->ruleset.options.scenario))
     {
         return fail(error, switchesRuleset);
     }
@@ -17339,9 +17344,9 @@ void GameApplication::openNewGameScreen(const std::string &source)
         {
             startNewSessionFromCharacterCreation(characters, options, true);
         },
-        [this](const std::string &rulesetId, std::string &error)
+        [this](const RulesetSelection &ruleset, std::string &error)
         {
-            return activateRuleset(rulesetId, error);
+            return activateRuleset(ruleset.id, error, ruleset.options.scenario);
         },
         [this]()
         {
@@ -17508,20 +17513,28 @@ bool GameApplication::startNewSession(std::optional<uint32_t> rosterId, bool ini
     const size_t rulesetSeparator = rulesetText.find(':');
     RulesetSelection ruleset = {};
     ruleset.id = rulesetText.empty() ? StandardRulesetId : rulesetText.substr(0, rulesetSeparator);
-    if (!activateRuleset(ruleset.id, rulesetError))
+    const std::optional<RulesetDefinition> definition =
+        loadRulesetDefinition(*m_pAssetFileSystem, ruleset.id, rulesetError);
+    if (!definition)
     {
         std::cerr << "GameApplication: startNewSession failed to load common gameplay data: " << rulesetError << '\n';
         return false;
     }
 
-    ruleset.options = m_gameDataLoader.activeRuleset().defaultOptions();
+    ruleset.options = definition->defaultOptions();
 
     if (rulesetSeparator != std::string::npos
         && (!applyRulesetOptionIds(std::string_view(rulesetText).substr(rulesetSeparator + 1), ruleset.options)
-            || !m_gameDataLoader.activeRuleset().offers(ruleset.options)))
+            || !definition->offers(ruleset.options)))
     {
-        std::cerr << "GameApplication: the " << m_gameDataLoader.activeRuleset().name
+        std::cerr << "GameApplication: the " << definition->name
                   << " ruleset does not offer --ruleset " << rulesetText << '\n';
+        return false;
+    }
+
+    if (!activateRuleset(ruleset.id, rulesetError, ruleset.options.scenario))
+    {
+        std::cerr << "GameApplication: " << rulesetError << '\n';
         return false;
     }
 
@@ -17659,7 +17672,7 @@ bool GameApplication::startNewSessionFromCharacterCreation(
 
     std::string rulesetError;
 
-    if (!activateRuleset(options.ruleset.id, rulesetError))
+    if (!activateRuleset(options.ruleset.id, rulesetError, options.ruleset.options.scenario))
     {
         std::cerr << "GameApplication: startNewSessionFromCharacterCreation: " << rulesetError << '\n';
         return false;

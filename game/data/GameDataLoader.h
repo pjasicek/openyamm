@@ -91,7 +91,10 @@ public:
     // world, as the full load does; a world switch calls it after setActiveWorldId and rebinds GameDataRepository.
     bool loadWorldScopedTables(const Engine::AssetFileSystem &assetFileSystem);
     // The ruleset whose table overrides the next load applies; Standard (no overrides) until set.
-    void setActiveRuleset(const RulesetDefinition &ruleset);
+    void setActiveRuleset(
+        const RulesetDefinition &ruleset, AdventureScenario scenario = AdventureScenario::Original);
+    AdventureScenario activeScenario() const;
+    std::string activeScenarioRoot() const;
     const RulesetDefinition &activeRuleset() const;
     // The named mods that are on, in their order (mountNamedMods): their table rows apply after the ruleset's on
     // every load (devdocs/NAMED_MODS.md). None until set.
@@ -377,6 +380,7 @@ private:
     std::vector<LoadedTableSummary> m_loadedTables;
     std::string m_activeWorldId = "mm8";
     RulesetDefinition m_activeRuleset = standardRulesetDefinition();
+    AdventureScenario m_activeScenario = AdventureScenario::Original;
     std::vector<LayerDefinition> m_layers;
     std::optional<std::vector<WorldManifest>> m_mountedWorldManifests;
     std::vector<NamedModManifest> m_namedMods;

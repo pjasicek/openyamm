@@ -2,6 +2,7 @@
 #include "tests/ContentPackTestSupport.h"
 #include "engine/AssetScaleTier.h"
 #include "engine/Localization.h"
+#include "game/content/RulesetOptions.h"
 #include "game/gameplay/ActorNameText.h"
 #include "game/gameplay/BountyHuntRuntime.h"
 #include "game/party/CampaignState.h"
@@ -678,6 +679,26 @@ TEST_CASE("A language's translation is found for a table cell with spaces or lin
     REQUIRE(activateLanguage(fs, EnglishLanguageId));
 
     std::filesystem::remove_all(temporaryRoot);
+}
+
+TEST_CASE("Chinese Doomfall options and class titles keep their own meaning")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path root = OPENYAMM_SOURCE_DIR;
+    AssetFileSystem fs;
+    InstalledContentOptions options;
+    options.languageId = "zh-cn";
+    REQUIRE(fs.initialize(root, root / "assets_dev", AssetScaleTier::X1,
+        createUniformAssetScaleProfile(AssetScaleTier::X1), "mm8", options));
+    REQUIRE(activateLanguage(fs, options.languageId));
+    OpenYAMM::Game::RulesetSelection selection;
+    selection.options.doomfall = {4, 1, 4};
+    CHECK(describeRulesetSelection(selection, "") == "末日降临 残酷 / 略增 / 成群");
+    CHECK(localize("Light") == "光");
+    CHECK(localize("Swarm") == "致命毒蜂");
+    CHECK(localize("Thane", "class") == "雷锤领主");
+    CHECK(localize("Thane") == "萨内");
+    REQUIRE(activateLanguage(fs, EnglishLanguageId));
 }
 
 TEST_CASE("A composed boss name takes the affix's own translation and the language's word order")

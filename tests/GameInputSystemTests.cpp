@@ -5,6 +5,7 @@
 
 #if defined(__ANDROID__)
 #include "game/app/GameSession.h"
+#include "game/data/GameDataRepository.h"
 #include "game/outdoor/OutdoorWorldRuntime.h"
 #endif
 
@@ -254,7 +255,9 @@ TEST_CASE("Android inventory close stores held items and preserves them when all
     PartySeed seed;
     seed.members.resize(2);
     world.m_party.seed(seed);
+    GameDataRepository data;
     GameSession session;
+    session.bindDataRepository(&data);
     session.bindActiveWorldRuntime(&world);
     GameplayScreenRuntime &runtime = session.gameplayScreenRuntime();
     runtime.characterScreen().open = true;

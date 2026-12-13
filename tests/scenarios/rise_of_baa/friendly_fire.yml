@@ -1,0 +1,32 @@
+id: rise_of_baa.friendly_fire
+title: A Fireball aimed at a Crusader of Baa hurts the guard beside him only with MAW friendly fire on
+world: mm6
+mode: faithful
+tags: [rise_of_baa, mm6, maw, combat, spells]
+steps:
+  # Place a town guard 153 units from the target and keep both inside the blast for the two casts.
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:maw:free:rise_of_baa"
+      party:
+        members:
+          - {name: Hero, class: Sorcerer, level: 50, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 2000}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - spawn_actor: {monster_id: 419, x: -8960, y: -11166, z: 200, group: 55}
+  - lua_event: {source: "evt.SetMonGroupBit(55, MonsterBits.Hostile, false)"}
+  - console: {line: "actor immobile last on"}
+  - spawn_actor: {monster_id: 14066, x: -8960, y: -11319, z: 200, group: 78}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: last-1, hostile_to_party: false}}
+  - assert: {actor_visible: {actor_index: last, hostile_to_party: true}}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 8, mastery: 3, actor_index: last}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {actor_count: {monster_id: 14066, hostile: true, hurt: true, min: 1}}
+  - assert: {actor_count: {monster_id: 419, hostile: false, hurt: false, min: 1}}
+  - set_ruleset: {options: friendlyfire}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 8, mastery: 3, actor_index: last}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {actor_count: {monster_id: 419, hostile: true, hurt: true, min: 1}}

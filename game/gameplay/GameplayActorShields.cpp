@@ -492,11 +492,16 @@ const MonsterShieldProfile *GameplayActorShields::profile(size_t actorIndex) con
     return actorIndex < m_entries.size() && m_entries[actorIndex].used ? m_entries[actorIndex].pProfile : nullptr;
 }
 
+bool GameplayActorShields::present(size_t actorIndex) const
+{
+    return actorIndex < m_entries.size() && m_entries[actorIndex].used && m_entries[actorIndex].pProfile
+        && m_entries[actorIndex].pProfile->pool > 0;
+}
+
 void GameplayActorShields::view(size_t actorIndex, GameplayActorShieldView &view) const
 {
     view = {};
-    if (actorIndex >= m_entries.size() || !m_entries[actorIndex].used || m_entries[actorIndex].pProfile == nullptr
-        || m_entries[actorIndex].pProfile->pool <= 0)
+    if (!present(actorIndex))
     {
         return;
     }

@@ -679,6 +679,7 @@ TEST_CASE("kites_party becomes the tactics ranged band and conflicts with one se
     std::string error;
     REQUIRE(catalog.applyMonsterModifiers(table, error));
     const ActorTacticsFacts *pTactics = catalog.tacticsForMonster(10102);
+    CHECK(catalog.hasTacticsOrProfile(10102));
     REQUIRE(pTactics != nullptr);
     CHECK(pTactics->rangedMinDistance == doctest::Approx(1024.0f));
     CHECK(pTactics->rangedMaxDistance == doctest::Approx(3072.0f));

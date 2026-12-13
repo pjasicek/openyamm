@@ -33,7 +33,7 @@ packages:
       audio:             {buckets: 2}
       terrain_materials: {buckets: 4, group: first_dir}
       icons_x2:          {buckets: 10}
-      models:            {buckets: 8, group: model}
+      models:            {buckets: {desktop: 32, android: 16}, group: model}
       sprites:           {buckets: 3}
       sprites_new:       {buckets: 1, group: first_dir}
       world_items:       {buckets: 3, group: model}

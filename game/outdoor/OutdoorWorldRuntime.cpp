@@ -8877,7 +8877,8 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
     const std::optional<std::array<float, 3>> &keepSightOf,
     bool *pBlockedByParty,
     std::optional<float> eyeBelowTop,
-    int *pSightChecks)
+    int *pSightChecks,
+    const MonsterEntry *pSpawn)
 {
     if (actorIndex >= m_mapActors.size() || m_pOutdoorMapData == nullptr)
     {
@@ -8894,8 +8895,8 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
     const MonsterTable::MonsterStatsEntry *pStats =
         m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(actor.monsterId) : nullptr;
     const bool canFly = pStats != nullptr ? pStats->canFly : actor.canFly;
-    const float radius = static_cast<float>(actor.radius > 0 ? actor.radius : 40);
-    const float height = static_cast<float>(actor.height > 0 ? actor.height : 120);
+    const float radius = pSpawn ? pSpawn->radius : (actor.radius > 0 ? actor.radius : 40);
+    const float height = pSpawn ? pSpawn->height : (actor.height > 0 ? actor.height : 120);
     const float mapHalfExtent = m_pOutdoorMapData->terrainHalfExtent();
     const MapBounds &bounds = m_map.outdoorBounds;
 
@@ -10086,6 +10087,7 @@ void OutdoorWorldRuntime::restoreSnapshot(const Snapshot &snapshot)
     m_timerDefinitionsInitialized = false;
     m_resetLegacyTimersOnInitialize = false;
     m_mapActors = snapshot.mapActors;
+    bossRuntime().invalidateActorIndex();
     m_monsterHealthPlayerCount = std::max<size_t>(1, snapshot.monsterHealthPlayerCount);
     // A yell's short flight does not outlive a restored state.
     m_yellFleeingActorIndices.clear();
@@ -11319,7 +11321,8 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
     float partyX,
     float partyY,
     float partyZ,
-    const std::vector<bool> &activeActorMask) const
+    const std::vector<bool> &activeActorMask,
+    BackgroundIdleSteps &idle) const
 {
     ActorAiFrameFacts facts = {};
     facts.meleeVerticalReach =
@@ -11343,6 +11346,25 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
         return m_actorPathRuntimeSeconds - entry.second.checkedSeconds > 1.0;
     });
 
+    const size_t activeCount = std::count(activeActorMask.begin(), activeActorMask.end(), true);
+    facts.activeActors.reserve(activeCount);
+    facts.backgroundActors.reserve(m_mapActors.size() - activeCount);
+
+    // Actors of one kind usually share attack clips. Scope the cache to this step so changes to the sprite
+    // table, model bindings or modifiers are picked up immediately on the next step.
+    struct AttackTimings
+    {
+        const MapActorState *pSource = nullptr;
+        ActorAttackTiming melee, ranged, spell;
+        float meleeDelay = 0.0f;
+        float rangedDelay = 0.0f;
+    };
+    std::unordered_map<int16_t, AttackTimings> timings;
+    const bool allowIdle = m_pActorAiTrace == nullptr && !environmentFlagEnabled("OPENYAMM_OUTDOOR_ACTOR_AI_TRACE")
+        && (!m_eventRuntimeState || (m_eventRuntimeState->scriptedActorMoves.empty()
+            && m_eventRuntimeState->scriptedActorTargets.empty()))
+        && std::none_of(m_mapActors.begin(), m_mapActors.end(),
+            [](const MapActorState &actor) { return actor.petKind != SummonedPetKind::None; });
     for (size_t actorIndex = 0; actorIndex < m_mapActors.size(); ++actorIndex)
     {
         // A monster Time Stop holds does not think, move or act.
@@ -11352,7 +11374,24 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
         }
 
         const bool active = actorIndex < activeActorMask.size() && activeActorMask[actorIndex];
-        const ActorPartyBody body = actorPartyBody(m_mapActors[actorIndex], partyX, partyY, partyZ);
+        const MapActorState &actor = m_mapActors[actorIndex];
+        const MapDeltaActor *pPlacement = !actor.spawnedAtRuntime && m_pOutdoorMapDeltaData
+            && actorIndex < m_pOutdoorMapDeltaData->actors.size()
+            ? &m_pOutdoorMapDeltaData->actors[actorIndex] : nullptr;
+        if (allowIdle && !active && actor.aiState == ActorAiState::Standing && !actor.isInvisible
+            && !actor.isDead && actor.currentHp > 0 && !actor.dormant && actor.patrolPoints.empty()
+            && (!pPlacement || (pPlacement->leashRadius == 0 && pPlacement->patrolPoints.empty()))
+            && actor.stunRemainingSeconds <= 0 && actor.paralyzeRemainingSeconds <= 0
+            && actor.controlMode == ActorControlMode::None
+            && actor.velocityX == 0 && actor.velocityY == 0 && actor.velocityZ == 0
+            && m_pMonsterTable->findStatsById(actor.monsterId) && !m_pMonsterTable->findModifiers(actor.monsterId)
+            && !m_actorBehaviors.needsBackgroundFacts(actor.monsterId)
+            && idle.hold(actorIndex, facts, actorAiAnimationStateFromOutdoor(actor.animation),
+                actor.actionSeconds, actor.animationTimeTicks))
+        {
+            continue;
+        }
+        const ActorPartyBody body = actorPartyBody(actor, partyX, partyY, partyZ);
         std::optional<ActorAiFacts> actorFacts =
             collectOutdoorActorAiFacts(actorIndex, active, body.x, body.y, body.footZ);
 
@@ -11375,14 +11414,37 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
             actorFacts->party = guestParty;
         }
 
-        if (active)
+        AttackTimings &timing = timings[actor.monsterId];
+        if (!timing.pSource || timing.pSource->actionSpriteFrameIndices != actor.actionSpriteFrameIndices
+            || timing.pSource->attackAnimationSeconds != actor.attackAnimationSeconds)
         {
-            facts.activeActors.push_back(*actorFacts);
+            timing.pSource = &actor;
+            timing.melee = mapActorAttackTiming(actor, ActorModelManifest::AttackRole::Melee);
+            timing.ranged = mapActorAttackTiming(actor, ActorModelManifest::AttackRole::Ranged);
+            timing.spell = mapActorAttackTiming(actor, ActorModelManifest::AttackRole::Cast);
+            timing.meleeDelay =
+                actorAttackSoundDelaySeconds(m_pActorSpriteFrameTable, actor, ActorAnimation::AttackMelee);
+            timing.rangedDelay =
+                actorAttackSoundDelaySeconds(m_pActorSpriteFrameTable, actor, ActorAnimation::AttackRanged);
+            if (const MonsterModifierSet *pMods = m_pMonsterTable->findModifiers(actor.monsterId);
+                pMods && pMods->telegraphedAttack)
+            {
+                applyAttackTelegraph(pMods->telegraphedAttack->meleeSeconds,
+                    timing.melee.actionSeconds, timing.melee.impactSeconds);
+                applyAttackTelegraph(pMods->telegraphedAttack->rangedSeconds,
+                    timing.ranged.actionSeconds, timing.ranged.impactSeconds);
+            }
         }
-        else
-        {
-            facts.backgroundActors.push_back(*actorFacts);
-        }
+        ActorRuntimeFacts &runtime = actorFacts->runtime;
+        runtime.meleeAttackAnimationSeconds = timing.melee.actionSeconds;
+        runtime.meleeAttackImpactSeconds = timing.melee.impactSeconds;
+        runtime.rangedAttackAnimationSeconds = timing.ranged.actionSeconds;
+        runtime.rangedAttackImpactSeconds = timing.ranged.impactSeconds;
+        runtime.spellAttackAnimationSeconds = timing.spell.actionSeconds;
+        runtime.spellAttackImpactSeconds = timing.spell.impactSeconds;
+        runtime.meleeAttackSoundDelaySeconds = timing.meleeDelay;
+        runtime.rangedAttackSoundDelaySeconds = timing.rangedDelay;
+        (active ? facts.activeActors : facts.backgroundActors).push_back(std::move(*actorFacts));
     }
 
     return facts;
@@ -11665,30 +11727,6 @@ std::optional<ActorAiFacts> OutdoorWorldRuntime::collectOutdoorActorAiFacts(
     facts.runtime.hitstopActive = m_actorHitFeedback.hitstopActive(actorIndex);
     facts.runtime.recoverySeconds = actor.recoverySeconds;
     facts.runtime.attackAnimationSeconds = actor.attackAnimationSeconds;
-    const ActorAttackTiming meleeTiming = mapActorAttackTiming(actor, ActorModelManifest::AttackRole::Melee);
-    const ActorAttackTiming rangedTiming = mapActorAttackTiming(actor, ActorModelManifest::AttackRole::Ranged);
-    const ActorAttackTiming spellTiming = mapActorAttackTiming(actor, ActorModelManifest::AttackRole::Cast);
-    facts.runtime.meleeAttackAnimationSeconds = meleeTiming.actionSeconds;
-    facts.runtime.rangedAttackAnimationSeconds = rangedTiming.actionSeconds;
-    facts.runtime.meleeAttackImpactSeconds = meleeTiming.impactSeconds;
-    facts.runtime.rangedAttackImpactSeconds = rangedTiming.impactSeconds;
-    facts.runtime.spellAttackAnimationSeconds = spellTiming.actionSeconds;
-    facts.runtime.spellAttackImpactSeconds = spellTiming.impactSeconds;
-    facts.runtime.meleeAttackSoundDelaySeconds =
-        actorAttackSoundDelaySeconds(m_pActorSpriteFrameTable, actor, ActorAnimation::AttackMelee);
-    facts.runtime.rangedAttackSoundDelaySeconds =
-        actorAttackSoundDelaySeconds(m_pActorSpriteFrameTable, actor, ActorAnimation::AttackRanged);
-
-    // A telegraphed attack's long wind-up (MonsterModifierSet::telegraphedAttack).
-    if (const MonsterModifierSet *pTelegraph =
-            m_pMonsterTable != nullptr ? m_pMonsterTable->findModifiers(actor.monsterId) : nullptr;
-        pTelegraph != nullptr && pTelegraph->telegraphedAttack)
-    {
-        applyAttackTelegraph(pTelegraph->telegraphedAttack->meleeSeconds, facts.runtime.meleeAttackAnimationSeconds,
-            facts.runtime.meleeAttackImpactSeconds);
-        applyAttackTelegraph(pTelegraph->telegraphedAttack->rangedSeconds, facts.runtime.rangedAttackAnimationSeconds,
-            facts.runtime.rangedAttackImpactSeconds);
-    }
     facts.runtime.boredAnimationSeconds = actorAnimationSeconds(
         m_pActorSpriteFrameTable, actor, ActorAnimation::Bored, 2.0f);
     facts.runtime.fidgetClips =
@@ -11975,7 +12013,8 @@ std::optional<ActorAiFacts> OutdoorWorldRuntime::collectOutdoorActorAiFacts(
 void OutdoorWorldRuntime::applyOutdoorActorAiFrameResult(
     const ActorAiFrameResult &result,
     const std::vector<bool> &activeActorMask,
-    const GameplayActorAiSystem &actorAiSystem)
+    const GameplayActorAiSystem &actorAiSystem,
+    BackgroundIdleSteps &idle)
 {
     // Queue action-entry voices first; resolved hit/death requests must replace them in the same frame.
     applyOutdoorActorAudioRequests(result.audioRequests);
@@ -11985,8 +12024,9 @@ void OutdoorWorldRuntime::applyOutdoorActorAiFrameResult(
         actorPhysicsApplied.assign(m_mapActors.size(), 0);
     }
 
-    for (const ActorAiUpdate &update : result.actorUpdates)
+    while (const ActorAiUpdate *pUpdate = idle.next(result))
     {
+        const ActorAiUpdate &update = *pUpdate;
         if (update.actorIndex >= m_mapActors.size())
         {
             continue;
@@ -11996,6 +12036,15 @@ void OutdoorWorldRuntime::applyOutdoorActorAiFrameResult(
         const bool activeActor =
             update.actorIndex < activeActorMask.size()
             && activeActorMask[update.actorIndex];
+        // Only active outdoor actors receive the separate physics step below.
+        if (idle.isHold(update) && !activeActor && !actor.pushed && actor.aiState == ActorAiState::Standing
+            && !actor.isDead && actor.currentHp > 0 && actor.velocityX == 0 && actor.velocityY == 0 && actor.velocityZ == 0)
+        {
+            actor.animation = outdoorActorAnimationFromGameplay(*update.animation.animationState);
+            idle.applyHold(actor);
+            continue;
+        }
+
         const MonsterTable::MonsterStatsEntry *pStats =
             m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(actor.monsterId) : nullptr;
         const bool behaviorUpdate = hasOutdoorActorBehaviorUpdate(update);
@@ -14673,8 +14722,9 @@ void OutdoorWorldRuntime::updateMapActors(float deltaSeconds, float partyX, floa
         m_actorBehaviors.step(*this, ActorUpdateStepSeconds);
         assignActorPartyPlayers();
         const std::vector<bool> activeActorMask = selectOutdoorActiveActors(partyX, partyY, partyZ);
+        BackgroundIdleSteps idle;
         ActorAiFrameFacts actorAiFacts =
-            collectOutdoorActorAiFrameFacts(ActorUpdateStepSeconds, partyX, partyY, partyZ, activeActorMask);
+            collectOutdoorActorAiFrameFacts(ActorUpdateStepSeconds, partyX, partyY, partyZ, activeActorMask, idle);
         m_actorBehaviors.applyAiFacts(actorAiFacts);
 
         if (m_eventRuntimeState)
@@ -14716,7 +14766,7 @@ void OutdoorWorldRuntime::updateMapActors(float deltaSeconds, float partyX, floa
         {
             traceOutdoorActorAiDecisions(actorAiFacts, actorAiResult, activeActorMask);
         }
-        applyOutdoorActorAiFrameResult(actorAiResult, activeActorMask, actorAiSystem);
+        applyOutdoorActorAiFrameResult(actorAiResult, activeActorMask, actorAiSystem, idle);
         updateActorCharges(ActorUpdateStepSeconds);
         m_actorModifiers.tickStagger(ActorUpdateStepSeconds);
         // A turn-based action grant covers one AI decision.
@@ -18676,6 +18726,29 @@ bool OutdoorWorldRuntime::actorStandsOverWater(size_t actorIndex) const
             m_outdoorMovementController ? &*m_outdoorMovementController : nullptr, *pActor, OeNonFlyingActorRadius);
 }
 
+bool OutdoorWorldRuntime::idleActorPose(size_t actorIndex, GameplayIdleActorPose &pose) const
+{
+    const MapActorState *actor = mapActorState(actorIndex);
+    if (!actor || actor->aiState != ActorAiState::Standing || actor->isDead || actor->isInvisible || actor->dormant
+        || (actor->animation != ActorAnimation::Standing && actor->animation != ActorAnimation::Bored)
+        || actor->queuedAttackAbility == MonsterAttackAbility::Spell1
+        || actor->queuedAttackAbility == MonsterAttackAbility::Spell2
+        || actor->arcane.timeStopRemainingSeconds > 0 || !actor->heldItems.empty()
+        || actor->usesMm9ActorRules || actor->mm9Civilian || mm9PlacementRecord(actorIndex)
+        || actor->mm9.awareSeconds > 0 || actor->mm9.fidgetVariant > 0 || actor->skirmishSeconds > 0
+        || !m_pMonsterTable || m_pMonsterTable->findModifiers(actor->monsterId)
+        || m_actorBehaviors.needsBackgroundFacts(actor->monsterId)
+        || (m_eventRuntimeState && m_eventRuntimeState->actorPresentations.contains(uint32_t(actorIndex)))
+        || m_actorShields.present(actorIndex) || m_actorHitFeedback.flashAmount(actorIndex) != 0.0f)
+    {
+        return false;
+    }
+
+    pose = {actor->actorId, actor->monsterId, ActorAiAnimationState(actor->animation), actor->animationTimeTicks,
+        actor->preciseX, actor->preciseY, actor->preciseZ, mapActorVisualScale(*actor), actor->drawScale, actor->height};
+    return true;
+}
+
 bool OutdoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeActorState &state) const
 {
     const MapActorState *pActor = mapActorState(actorIndex);
@@ -18890,6 +18963,23 @@ bool OutdoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAc
     applyActorPresentation(eventRuntimeState(), actorIndex, state);
 
     return true;
+}
+
+std::optional<float> OutdoorWorldRuntime::nearestHostileDistance() const
+{
+    const float x = partyX(), y = partyY(), z = partyFootZ();
+    float nearest = std::numeric_limits<float>::max();
+    m_hostileDistances.resize(m_mapActors.size());
+    for (size_t i = 0; i < m_mapActors.size(); ++i)
+    {
+        const MapActorState &actor = m_mapActors[i];
+        if (!actor.isDead && !actor.isInvisible && actor.hostileToParty)
+        {
+            nearest = std::min(nearest, m_hostileDistances[i].edgeDistance(
+                actor.preciseX - x, actor.preciseY - y, actor.preciseZ - z, float(actor.radius)));
+        }
+    }
+    return nearest;
 }
 
 bool OutdoorWorldRuntime::actorRulesView(size_t actorIndex, GameplayActorRulesView &view) const
@@ -20358,10 +20448,12 @@ bool OutdoorWorldRuntime::applyMonsterActorMeleeAttackToMapActor(
                 damageType,
                 0x9e3779b9u));
 
+        const int attackerLevel = GameplayActorService::actorAttackLevel(eventRuntimeState(), pSourceActor->group,
+            targetActor.group, pSourceStats->level, pSourceActor->rulesetFacts.level);
         // A pet's body is rolled against at its summoner's level.
         if (!GameMechanics::monsterAttackHitsArmorClass(
                 effectiveMapActorArmorClass(actorIndex),
-                petArmorRollLevel(targetActor.petNumbers, pSourceStats->level),
+                petArmorRollLevel(targetActor.petNumbers, attackerLevel),
                 attackBonus,
                 hitRng))
         {
@@ -20925,11 +21017,11 @@ void OutdoorWorldRuntime::placeRulesetMapMonsters()
     }
 }
 
-void OutdoorWorldRuntime::refreshRulesetMonsters()
+void OutdoorWorldRuntime::refreshRulesetMonsters(uint32_t onlyGroup)
 {
     for (MapActorState &actor : m_mapActors)
     {
-        if (!actor.isDead && !actor.rulesetFacts.empty())
+        if (!actor.isDead && (onlyGroup ? actor.group == onlyGroup : !actor.rulesetFacts.empty()))
         {
             refreshRulesetMonster(actor);
         }
@@ -21066,6 +21158,10 @@ bool OutdoorWorldRuntime::applyReplicaActor(size_t actorIndex, std::span<const u
     actor.animationTimeTicks = shown.animationTimeTicks;
     actor.bloodSplatSpawned = shown.bloodSplatSpawned;
     const bool otherMonster = shown.monsterId != actor.monsterId;
+    if (shown.rulesetFacts.bossAffix != actor.rulesetFacts.bossAffix)
+    {
+        bossRuntime().invalidateActorIndex();
+    }
     shown = std::move(actor);
 
     if (otherMonster)
@@ -21497,10 +21593,24 @@ void OutdoorWorldRuntime::refreshRulesetMonster(MapActorState &actor)
     GameplayBolsterRuntimeContext context = monsterRulesContext();
     context.playerCount = healthPlayerCountFor(actor);
     context.pExistingFacts = &actor.rulesetFacts;
-    const GameplayMonsterBolsterResult bolster = gameRulesFor(m_pParty).monsters.resolveMonster(
-        context,
-        *pStats,
-        resolveMonsterEntry(*m_pMonsterTable, actor.monsterId, pStats));
+    const MonsterRules &rules = gameRulesFor(m_pParty).monsters;
+    GameplayMonsterBolsterResult bolster = rules.resolveMonster(
+        context, *pStats, resolveMonsterEntry(*m_pMonsterTable, actor.monsterId, pStats));
+    const EventRuntimeState *pEvents = eventRuntimeState();
+    const uint32_t enemy = pEvents
+        ? GameplayActorService::guardEnemyGroup(pEvents->monsterRelationOverrides, actor.group) : 0;
+    if (enemy)
+    {
+        std::vector<int16_t> opponents;
+        for (const MapActorState &other : m_mapActors)
+        {
+            if (other.group == enemy)
+            {
+                opponents.push_back(other.monsterId);
+            }
+        }
+        rules.limitGuardStrength(bolster, pStats->level, context, opponents);
+    }
     // Keep the share of health the actor has left.
     const int previousMaxHp = actor.rulesetFacts.maxHp > 0 ? actor.rulesetFacts.maxHp : actor.maxHp;
     const float healthFraction = previousMaxHp > 0 ? float(actor.currentHp) / float(previousMaxHp) : 1.0f;
@@ -21521,6 +21631,10 @@ void OutdoorWorldRuntime::refreshRulesetMonster(MapActorState &actor)
     actor.spell2SkillMastery = bolster.spell2SkillMastery;
     // Rules may give or take abilities with the difficulty (MAW's Hell ranged attack).
     applyOutdoorBolsterAbilityOverrides(actor, bolster, m_pSpellTable);
+    if (actor.rulesetFacts.bossAffix != bolster.rulesetFacts.bossAffix)
+    {
+        bossRuntime().invalidateActorIndex();
+    }
     actor.rulesetFacts = bolster.rulesetFacts;
 }
 
@@ -25242,7 +25356,7 @@ std::vector<size_t> OutdoorWorldRuntime::spawnMonsters(const GameplayMonsterSpaw
     {
         const int16_t monsterId = gameplaySpawnMonsterId(request, rng, m_pMonsterTable);
         const MonsterTable::MonsterStatsEntry *pStats = m_pMonsterTable->findStatsById(monsterId);
-        const std::array<float, 2> point = gameplaySpawnOffset(request, rng);
+        std::array<float, 2> point = gameplaySpawnOffset(request, rng);
         const uint64_t bossSeed = rng();
 
         if (pStats == nullptr)
@@ -25257,9 +25371,37 @@ std::vector<size_t> OutdoorWorldRuntime::spawnMonsters(const GameplayMonsterSpaw
         }
 
         const MonsterEntry *pMonsterEntry = resolveMonsterEntry(*m_pMonsterTable, monsterId, pStats);
-        const float groundZ = m_pOutdoorMapData != nullptr
-            ? std::max(request.z, sampleOutdoorTerrainHeight(*m_pOutdoorMapData, point[0], point[1]))
-            : request.z;
+        float groundZ = request.z;
+        if (request.nearActor)
+        {
+            const size_t anchor = *request.nearActor;
+            if (anchor >= m_mapActors.size() || m_mapActors.size() >= PackPopulationLimit || !pMonsterEntry)
+            {
+                break;
+            }
+            const MapActorState &source = m_mapActors[anchor];
+            std::optional<float> floor;
+            for (const auto &[x, y] : packCandidates(anchor, source.preciseX, source.preciseY,
+                     std::max(source.radius, pMonsterEntry->radius)))
+            {
+                floor = checkMapActorSpot(anchor, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr,
+                    pMonsterEntry);
+                if (floor)
+                {
+                    point = {x, y};
+                    groundZ = *floor;
+                    break;
+                }
+            }
+            if (!floor)
+            {
+                continue;
+            }
+        }
+        else if (m_pOutdoorMapData != nullptr)
+        {
+            groundZ = std::max(request.z, sampleOutdoorTerrainHeight(*m_pOutdoorMapData, point[0], point[1]));
+        }
         MapActorState actor = buildSpawnedMapActorState(
             *m_pMonsterTable,
             m_pSpellTable,

@@ -1,0 +1,13 @@
+key	column	value
+4	#16	BaaTroll
+4	#17	BaaTroll
+4	#20	BaaMagog
+4	#21	BaaMagog
+143	#24	BaaElf
+143	#25	BaaElf
+149	#20	BaaManticore
+149	#21	BaaManticore
+178	#16	BaaWitch
+178	#17	BaaWitch
+178	#20	BaaMonk
+178	#21	BaaMonk

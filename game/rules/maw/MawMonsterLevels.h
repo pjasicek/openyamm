@@ -64,6 +64,8 @@ public:
     // A starting map where Hell's melee monsters gain no ranged attack (map_levels.yml `ranged_free_maps`, MAW's six of
     // MON:633-658; a world's balance file `ranged_free`).
     bool isRangedFreeMap(const std::string &mapFileName) const;
+    // Scripted families named in a balance file take the map's Beyond Madness level unless native to it.
+    bool usesMadnessMapLevel(int familyB) const;
     // The fixed Beyond Madness level of a map, or 0 when it has none.
     int madnessLevel(const std::string &mapFileName) const;
 
@@ -96,6 +98,7 @@ private:
     std::unordered_map<std::string, int> m_madnessLevels;
     ImplantScale m_implantScale;
     std::unordered_map<int, double> m_bossHealth;
+    std::unordered_set<int> m_madnessMapLevelFamilies;
 };
 
 // What a map's monster levels depend on besides the monster table.

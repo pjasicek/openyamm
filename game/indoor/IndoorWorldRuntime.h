@@ -18,6 +18,7 @@
 #include "game/gameplay/GameplayBolsterRuntime.h"
 #include "game/gameplay/GameplayProjectileService.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
+#include "game/gameplay/PartyHostileAlert.h"
 #include "game/gameplay/WaitingPlayerViews.h"
 #include "game/gameplay/MonsterDeathExplosion.h"
 #include "game/gameplay/InteractiveDecorationRules.h"
@@ -49,6 +50,8 @@
 namespace OpenYAMM::Game
 {
 class GameplayActorAiSystem;
+class ActorTargetGroups;
+class BackgroundIdleSteps;
 class GameplayActorService;
 class GameplayCombatController;
 class GameplayProjectileService;
@@ -576,6 +579,8 @@ public:
         std::vector<GameplayProjectileImpactPresentationState> &impacts) const;
     bool actorRuntimeState(size_t actorIndex, GameplayRuntimeActorState &state) const override;
     bool actorRulesView(size_t actorIndex, GameplayActorRulesView &view) const override;
+    bool idleActorPose(size_t actorIndex, GameplayIdleActorPose &pose) const override;
+    std::optional<float> nearestHostileDistance() const override;
     GameplayActorHitFeedback &actorHitFeedback() override
     {
         return m_actorHitFeedback;
@@ -743,7 +748,7 @@ public:
     };
     std::optional<IndoorActorSpot> checkMapActorSpot(size_t actorIndex, float x, float y, float maxHeightChange,
         const std::optional<std::array<float, 3>> &keepSightOf, bool *pBlockedByParty,
-        std::optional<float> eyeBelowTop, int *pSightChecks);
+        std::optional<float> eyeBelowTop, int *pSightChecks, const MonsterEntry *pSpawn = nullptr);
     bool mapKillProgress(MapKillProgress &progress) const override;
     size_t reviveSlainMonsters(float experienceShare) override;
     std::vector<size_t> spawnMonsters(const GameplayMonsterSpawnRequest &request) override;
@@ -932,7 +937,7 @@ public:
     Snapshot snapshot() const;
     void restoreSnapshot(const Snapshot &snapshot);
     void applyMapReentryReset() override;
-    void refreshRulesetMonsters() override;
+    void refreshRulesetMonsters(uint32_t onlyGroup = 0) override;
     size_t monsterHealthPlayerCount() const override;
     void resizeMonstersForPlayers(size_t playerCount) override;
     void setReplica(bool replica) override
@@ -1167,10 +1172,12 @@ private:
         IndoorActorAiPerformanceDiagnostics *pDiagnostics = nullptr);
     ActorAiFrameFacts collectIndoorActorAiFrameFacts(
         float deltaSeconds,
+        BackgroundIdleSteps &idle,
         IndoorActorAiPerformanceDiagnostics *pDiagnostics = nullptr);
     std::vector<bool> applyIndoorActorAiFrameResult(
         const ActorAiFrameResult &result,
         const GameplayActorAiSystem &actorAiSystem,
+        BackgroundIdleSteps &idle,
         IndoorActorAiPerformanceDiagnostics *pDiagnostics = nullptr);
     void applyActorSpawnRequests(const std::vector<ActorSpawnRequest> &spawnRequests);
     // The monster a struck missile brings (missile_spawn), while its shooter has fewer than it allows standing.
@@ -1277,7 +1284,8 @@ private:
         const ActorPartyFacts &partyFacts,
         const std::vector<IndoorVertex> &vertices,
         IndoorFaceGeometryCache &geometryCache,
-        const std::vector<uint8_t> &spellEffectOverrideMask
+        const std::vector<uint8_t> &spellEffectOverrideMask,
+        ActorTargetGroups &targetGroups
     ) const;
     std::optional<GameplayMonsterBolsterResult> resolveActorBolster(const MapDeltaActor &actor) const;
     bool indoorActorCanApplyPartyMeleeImpact(size_t actorIndex) const;
@@ -1574,6 +1582,7 @@ private:
     bool m_corpseLootPending = false;
     std::optional<CorpseViewState> m_activeCorpseView;
     std::vector<MapActorAiState> m_mapActorAiStates;
+    mutable std::vector<HostileDistance> m_hostileDistances;
     // What the monsters did lately, for the Summoners' pets (applySummonerPets).
     PetThreatMemory m_petThreatMemory;
     // Each scene water volume's top offset this AI frame (empty on a map without water volumes).

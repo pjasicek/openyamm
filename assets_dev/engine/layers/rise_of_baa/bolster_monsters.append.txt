@@ -1,0 +1,263 @@
+14000	Fallen Angel	Angel	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14001	Prelate of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14002	Corrupted Angel	Angel	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14003	Exiled Angel	Angel	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14004	Angel of Ruin	Angel	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14005	High Priest of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14006	Archpriest of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14007	Patriarch of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14008	Pit Fiend	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14009	Pit Warden	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14010	Pit Lord	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14011	Devil Reaper	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14012	Devil Headsman	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14013	Archdevil Executioner	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14014	Horned Champion	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14015	Nether Executioner	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14016	Archdevil	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14017	Magog	Demon	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14018	Magog Adept	Demon	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14019	Magog King	Demon	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14020	Horned Demon	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14021	Horned Slayer	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14022	Horned Overlord	Demon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14023	Imp	Demon	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14024	Pit Stalker	Demon	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14025	Magog Prince	Demon	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14026	Hell Hound	Demon	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14027	Hell Hound Alpha	Demon	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14028	Cerberus	Demon	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14029	Servant of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14030	Devotee of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14031	Worshipper of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14032	Disciple of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14033	Ritualist of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14034	Apostle of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14035	Winged Apostle	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14036	Harbinger of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14037	Prophet of Ruin	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14038	Herald of Plague	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14039	Herald of Blight	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14040	Herald of Pestilence	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14041	Prophet of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14042	Oracle of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14043	Seer of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14044	Recruit of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14045	Footman of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14046	Militia of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14047	Soldier of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14048	Guard of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14049	Lieutenant of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14050	Crossbowman of Baa	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14051	Veteran Crossbowman	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14052	Marksman of Baa	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14053	Corrupted Elf	Elf	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14054	Corrupted Marksman	Elf	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14055	Elven Sharpshooter	Elf	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14056	Corrupted Druid	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14057	Blighted Druid	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14058	Fallen Druid	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14059	Dwarf Brute	Dwarf	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14060	Dwarf Raider	Dwarf	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14061	Dwarf Warleader	Dwarf	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14062	Veteran of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14063	Zealot of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14064	Swordsman of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14065	Templar of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14066	Crusader of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14067	Executioner of Baa	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14068	Serpentfly	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14069	Venom Serpentfly	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14070	Plague Serpentfly	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14071	Blackfang Rat	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14072	Blood Rat	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14073	Plague Rat	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14074	Troglodyte of Baa	Creature	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14075	Infernal Troglodyte	Creature	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14076	Plague Troglodyte	Creature	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14077	Dread Spider	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14078	Wolf Spider	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14079	Black Widow Spider	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14080	Outlaw	Human	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14081	Cutthroat	Human	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14082	Master Assassin	Human	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14083	Blooddrinker	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14084	Crimson Lord	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14085	Ancient Vampire	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14086	Brute Troll	Troll	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14087	Berserker Troll	Troll	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14088	Bonebreaker Troll	Troll	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14089	Plague Ghoul	Undead	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14090	Rotting Ghoul	Undead	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14091	Pestbringer Ghoul	Undead	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14092	Venom Dragon	Dragon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14093	Frost Dragon	Dragon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14094	Inferno Dragon	Dragon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14095	Plague Drake	Dragon	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14096	Venom Drake	Dragon	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14097	Black Drake	Dragon	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14098	Rotting Dragon	Dragon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14099	Void Dragon	Dragon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14100	Ashen Dragon	Dragon	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14101	Corrupted Titan	Titan	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14102	Fallen Titan	Titan	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14103	Doom Titan	Titan	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14104	Night Bat	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14105	Blood Bat	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14106	Plague Bat	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14107	Rotting Eye	Creature	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14108	Plague Eye	Creature	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14109	Eye of Baa	Creature	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14110	Corrupted Djinn	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14111	Withered Djinn	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14112	Fallen Djinn	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14113	Plague Wight	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14114	Fester Wraith	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14115	Tormented Wraith	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14116	Infected Dead	Undead	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14117	Putrid Walker	Undead	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14118	Plague Zombie	Undead	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14119	Coven Witch	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14120	Witch of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14121	Succubus	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14125	Monk of Baa	Human	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14126	Penitent of Baa	Human	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14127	Flagellant of Baa	Human	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14128	Corrupted Griffin	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14129	Razorclaw Griffin	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14130	Fallen Griffin	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14131	Plague Harpy	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14132	Carrion Harpy	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14133	Evil Harpy	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14134	Plague Hydra	Creature	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14135	Rotting Hydra	Creature	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14136	Doom Hydra	Creature	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14137	Carrion Roc	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14138	Corrupted Roc	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14139	Fallen Roc	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14140	Brute Goblin	Goblin	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14141	Raider Goblin	Goblin	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14142	Wolf Raider	Goblin	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14143	Blight Skeleton	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14144	Bone Knight	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14145	Grave Knight	Undead	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14146	Venom Manticore	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14147	Corrupted Manticore	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14148	Dread Manticore	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14149	Blight Gorgon	Creature	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14150	Gorgon Huntress	Creature	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14151	Gorgon of Baa	Creature	NoArena	Dark		Endurance	0	x	-	-	-	-	-			1200
+14152	Smoldering Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14153	Flame Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14154	Energy Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14155	Murky Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14156	Abyssal Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14157	Sea Witch	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14158	Cracked Elemental	Elemental	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14159	Blight Terra Elemental	Elemental	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14160	Magma Elemental	Elemental	NoArena	Dark		Strength	0	x	-	-	-	-	-			1200
+14161	Whispering Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14162	Tempest Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14163	Storm Elemental	Elemental	NoArena	Dark		Magic	0	x	-	-	-	-	-			1200
+14164	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14165	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14166	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14167	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14168	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14169	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14170	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14171	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14172	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14173	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14174	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14175	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14176	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14177	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14178	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14179	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14180	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14181	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14182	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14183	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14184	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14185	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14186	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14187	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14188	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14189	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14190	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14191	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14192	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14193	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14194	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14195	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14196	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14197	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14198	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14199	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14200	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14201	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14202	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14203	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14204	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14205	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14206	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14207	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14208	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14209	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14210	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14211	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14212	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14213	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14214	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14215	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14216	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14217	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14218	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14219	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14220	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14221	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14222	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14223	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14224	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14225	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14226	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14227	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14228	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14229	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14230	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14231	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14232	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14233	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14234	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14235	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14236	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14237	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14238	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14239	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14240	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14241	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14242	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14243	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14244	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14245	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14246	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14247	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14248	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14249	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14250	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14251	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14252	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14253	Infected Peasant	Human	NoArena	Dark		Endurance	0	x	-	-	-	-	-			200
+14254	Dire Wolf Yearling	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14255	Dire Wolf Hunter	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14256	Plague Wolf	Creature	NoArena	Dark		Speed	0	x	-	-	-	-	-			1200
+14257	Plague Shepherd	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			500
+14258	Plague Shepherd	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			500
+14259	Plague Shepherd	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			500
+14260	Crimson Inquisitor	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			500
+14261	Crimson Inquisitor	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			500
+14262	Crimson Inquisitor	Human	NoArena	Dark		Strength	0	x	-	-	-	-	-			500
+14263	Herald of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			500
+14264	Herald of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			500
+14265	Herald of Baa	Human	NoArena	Dark		Magic	0	x	-	-	-	-	-			500

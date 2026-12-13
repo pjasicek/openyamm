@@ -1,0 +1,39 @@
+id: rise_of_baa.guard_balance
+title: The New Sorpigal watch scales to the deployed Legion and keeps its wounds
+world: mm6
+mode: faithful
+tags: [rise_of_baa, mm6, maw, doomfall, save_load]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: "maw:maw:free:rise_of_baa:df_doom:density_legion"
+      party:
+        gold: 200
+        food: 5
+        members: [{name: God, class: Lich, level: 100, experience: 100000000, skills: [], equipment: {}}]
+  - set_pose: {map: oute3.odm, x: -10900, y: -6210, z: 160, yaw_degrees: 90}
+  - console: {line: config toggle invisible}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 38, max_hp: 436, hostile_to_party: false}}
+  - lua_event: {source: "evt.SetMapActorHp(38, 386)"}
+  # The fallen Shepherd and 42 soldiers average 101 HP. The wounded guard keeps 89 of those.
+  - damage_actor: {all: true, monster_ids: [14257], amount: 1000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: 38, current_hp: 89, max_hp: 101}}
+  - assert: {actor_visible: {actor_index: 39, current_hp: 101, max_hp: 101}}
+  - save_game: baa_guardpower
+  # The party stays invisible. Let the watch fight a full-strength recruit without help.
+  - lua_event: {source: 'assert(evt.SetMapActorPosition(evt.GetMapVar("BaaPost123302_2"), -10520, -5975, 160))'}
+  - advance_runtime: {seconds: 20}
+  - assert: {actor_count: {monster_id: 14044, hurt: true, min: 1}}
+  - assert: {actor_count: {monster_id: 14044, min: 30}, qbit_clear: [123302]}
+  - load_game: baa_guardpower
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: 38, current_hp: 89, max_hp: 101}}
+  - assert: {actor_visible: {actor_index: 39, current_hp: 101, max_hp: 101}}
+  # The return to normal health rounds from 89/101. Liberation should leave the guard wounded.
+  - damage_actor: {all: true, monster_ids: [14044, 14029, 14050], amount: 1000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: 38, current_hp: 384, max_hp: 436}}
+  - assert: {actor_visible: {actor_index: 39, current_hp: 436, max_hp: 436}}
+  - assert: {qbit_set: [123302]}

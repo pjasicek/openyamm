@@ -479,7 +479,7 @@ bool RulesetDefinition::supportsWorld(const std::string &worldId) const
 
 RulesetOptions RulesetDefinition::defaultOptions() const
 {
-    RulesetOptions options = {};
+    RulesetOptions options = initialRulesetOptions(id);
 
     if (!choices.difficulties.empty())
     {
@@ -728,6 +728,11 @@ std::optional<LayerDefinition> parseLayerDefinition(
             return std::nullopt;
         }
 
+        if (!parseContentIdRanges(root["idRanges"], "layer.yml", definition.idRanges, errorMessage))
+        {
+            return std::nullopt;
+        }
+
         if (const YAML::Node linesNode = root["promotion_lines"])
         {
             if (!linesNode.IsMap())
@@ -794,7 +799,9 @@ std::optional<LayerDefinition> loadLayerDefinition(
 {
     errorMessage.clear();
 
-    if (!isRulesetLayer(layerId))
+    const AdventureScenario scenario = parseAdventureScenario(layerId).value_or(AdventureScenario::Original);
+
+    if (!isRulesetLayer(layerId) && scenario == AdventureScenario::Original)
     {
         errorMessage = "unknown layer '" + layerId + "'";
         return std::nullopt;

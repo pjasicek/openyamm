@@ -180,6 +180,9 @@ public:
         const GameplayBolsterRuntimeContext &context,
         const MonsterTable::MonsterStatsEntry &stats,
         const MonsterEntry *pMonsterEntry) const;
+    // Limit a rebel guard to the deployed opposition, keeping casualties in the average until the order ends.
+    void limitGuardStrength(GameplayMonsterBolsterResult &guard, int baseLevel,
+        GameplayBolsterRuntimeContext context, std::span<const int16_t> opponents) const;
     // The factor on monster health for a co-op session's number of players. 1 whatever the number since
     // 2026-11-21 (it was half as much again per extra player; see the definition). A map keeps the count its
     // monsters are sized for (IGameplayWorldRuntime::monsterHealthPlayerCount) and gives it in the context.

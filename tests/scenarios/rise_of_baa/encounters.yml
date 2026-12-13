@@ -1,0 +1,38 @@
+id: rise_of_baa.encounters
+title: The Shepherd, the Inquisitor, the Herald and the second assault on the Oracle
+world: mm6
+mode: faithful
+tags: [rise_of_baa, mm6, bosses]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:rise_of_baa"}
+  - advance_runtime: {seconds: 0.2}
+  - damage_actor: {all: true, monster_ids: [14204, 14223], amount: 100000}
+  - lua_event: {source: 'evt.SetMapActorHp(evt.GetMapVar("BaaPost123302_1"), 8)'}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_count: {monster_id: 14116, min: 2, max: 2}}
+  - assert: {actor_count: {monster_id: 14071, min: 2}}
+  - load_map: {map: outc2.odm}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_count: {monster_id: 14261, min: 1, max: 1}}
+  - damage_actor: {all: true, monster_ids: [14032, 14033], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_clear: [123288]}
+  - load_map: {map: 6t6.blv}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_count: {monster_id: 14265, min: 1, max: 1}}
+  - lua_event: {source: 'evt.SetMapActorHp(evt.GetMapVar("BaaPost123354_1"), 300)'}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_count: {monster_id: 14009, min: 2}}
+  - assert: {actor_count: {monster_id: 14022, min: 1}}
+  - load_map: {map: oracle.blv}
+  - assert: {actor_count: {monster_id: 14037, min: 1, max: 1}, qbit_set: [123685]}
+  - damage_actor: {all: true, monster_ids: [14037, 14020, 14063, 14065, 14052, 14062], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_count: {monster_id: 14021, max: 0}, qbit_clear: [123370]}
+  - save_game: baa_oracle
+  - load_game: baa_oracle
+  - advance_runtime: {seconds: 1.2}
+  - assert: {actor_count: {monster_id: 14021, min: 1, max: 1}, qbit_clear: [123370]}
+  - damage_actor: {all: true, monster_ids: [14009, 14064, 14006, 14021], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123370]}

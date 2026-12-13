@@ -1,0 +1,20 @@
+id: rise_of_baa.stone_city
+title: Spark Burnkindle still requires the original mine population and pays independently of liberation
+world: mm7
+mode: faithful
+tags: [rise_of_baa, mm7, quests]
+steps:
+  - new_game_flow: {start_map: 7d24.blv, ruleset: "standard:rise_of_baa"}
+  - speak_npc: {source_id: 439}
+  - select_topic: {action_id: 944}
+  - assert: {qbit_set: [698]}
+  - select_topic: {action_id: 945}
+  - assert: {dialog: {text_contains: "still troglodytes"}, qbit_set: [698]}
+  - press_action: {action: cancel_dialog}
+  - damage_actor: {all: true, monster_ids: [412, 413, 414], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - lua_event: {source: "SetValue(Gold, 1000)"}
+  - speak_npc: {source_id: 439}
+  - select_topic: {action_id: 945}
+  - assert: {gold: 3500, qbit_clear: [698, 123196, 123197]}
+  - press_action: {action: cancel_dialog}

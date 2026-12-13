@@ -425,9 +425,9 @@ struct ScenarioGameApplicationAccess
         return application.processPendingQuickSaveInput();
     }
 
-    static bool activateRuleset(GameApplication &application, const std::string &rulesetId, std::string &error)
+    static bool activateRuleset(GameApplication &application, const RulesetSelection &ruleset, std::string &error)
     {
-        return application.activateRuleset(rulesetId, error);
+        return application.activateRuleset(ruleset.id, error, ruleset.options.scenario);
     }
 
     static void captureCurrentSceneState(GameApplication &application)
@@ -663,7 +663,7 @@ bool ScenarioRuntimeDriver::startNewGame(
     }
 
     // The same ruleset activation and option check as a new game from party creation.
-    if (!ScenarioGameApplicationAccess::activateRuleset(m_application, ruleset.id, failure))
+    if (!ScenarioGameApplicationAccess::activateRuleset(m_application, ruleset, failure))
     {
         return false;
     }

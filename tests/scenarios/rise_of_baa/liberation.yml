@@ -1,0 +1,58 @@
+id: rise_of_baa.liberation
+title: New Sorpigal can be liberated and cured independently, once per adventure
+world: mm6
+mode: faithful
+tags: [rise_of_baa, mm6, save_load]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:rise_of_baa"}
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      qbit_set: [123000, 123651]
+      qbit_clear: [123302, 123303]
+      actor_count: {monster_id: 14257, hostile: true, min: 1, max: 1}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - play_lua:
+      source: |
+        assert(journal_quest(123302) and journal_quest(123303))
+  - lua_event: {source: "SetValue(Gold, 1000)"}
+  - damage_actor: {all: true, monster_ids: [14044, 14029, 14050], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_clear: [123302, 123303], gold: 1000}
+  - damage_actor: {all: true, monster_ids: [14257], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123302], qbit_clear: [123303], gold: 1175}
+  - save_game: baa_occupation
+  - load_game: baa_occupation
+  - assert: {actor_count: {monster_id: 14257, max: 0}}
+  - assert: {actor_count: {name: Infected Peasant, min: 5, max: 5}}
+  - damage_actor: {all: true, monster_ids: [14204], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_clear: [123303], gold: 1175}
+  # Start the first patient's timer explicitly to exercise a positive rise regardless of event RNG.
+  - lua_event: {source: "evt.StartTimer(61221, 60)"}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_count: {monster_id: 14116, max: 0}}
+  - save_game: baa_rising
+  - load_game: baa_rising
+  - advance_runtime: {seconds: 1.3}
+  - assert: {actor_count: {monster_id: 14116, min: 1, max: 1}}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123302, 123303], gold: 1350}
+  - play_lua:
+      source: |
+        assert(not journal_quest(123302) and not journal_quest(123303))
+  - load_map: {map: outd3.odm}
+  - load_map: {map: oute3.odm}
+  - assert: {actor_count: {name: Infected Peasant, max: 0}, gold: 1350}
+  - save_game: {name: baa_liberated, rebuilt_maps: [oute3.odm]}
+  - load_game: baa_liberated
+  - assert: {actor_count: {monster_id: 14257, max: 0}, gold: 1350}
+  - assert: {actor_count: {name: Infected Peasant, max: 0}, qbit_set: [123302, 123303]}
+  - new_game_flow: {start_map: oute3.odm, ruleset: standard}
+  - assert: {ruleset: {id: standard, scenario: original}}
+  - assert: {actor_count: {monster_id: 14257, max: 0}, qbit_clear: [123000, 123651, 123302, 123303]}
+  - assert: {actor_count: {name: Infected Peasant, max: 0}}
+  - load_game: baa_occupation
+  - assert: {ruleset: {id: standard, scenario: rise_of_baa}}
+  - assert: {actor_count: {name: Infected Peasant, min: 5, max: 5}, qbit_set: [123302], qbit_clear: [123303]}

@@ -978,6 +978,7 @@ may change those in its own game anyway, so refusing them protected nothing. Wha
 (`coopRulesRefusal`):
 
 - the ruleset (MAW against Standard: other tables);
+- the adventure scenario and active Doomfall settings, which determine which encounters populate the map.
 - under a ruleset package, the kind, a solo run or a party: the solo run is a rule of the whole world there (MAW's
   class and skill rules read it for everyone), a party joining a solo host would be cut to one character and a solo
   character in a party's world would lose its talents.
@@ -985,9 +986,12 @@ may change those in its own game anyway, so refusing them protected nothing. Wha
 Nightmare and the challenge modes are no exception (the user, 2026-11-21: "it's co-op, let them do whatever, follow
 MAW"): a game that keeps its difficulty for good may join an easier host and the other way round.
 
-A session advertises its rules as a text (`coopRulesText`: "maw nightmare solo"). The Join list shows it, marks a
-game this one cannot join and does not let it be clicked, and the Multiplayer screen names this game's rules. A
-refusal names both games' rules and which of the two it was. `net_rules_must_match.yml`.
+The Join list shows each game's rules and disables games with incompatible settings. The Multiplayer screen
+also names the player's own rules. A refusal names both games' rules and the reason. The handshake uses the
+full text from `coopRulesText`, such as `maw nightmare solo rise_of_baa`. LAN and lobby listings allow 24 bytes.
+For longer combinations, `coopRulesTag` sends the ruleset id and eight digits. The browser expands these back to
+the same text before comparison and display. See `net_rules_must_match.yml`, `net_doomfall.yml` and
+`net_rise_of_baa.yml`.
 
 **A guest keeps the host's world without asking** (2026-11-21): the host sends it to every guest whenever it saves
 (`CoopSession::hostSaved`) and once more when it stops hosting, which now takes up to twenty seconds: each guest is

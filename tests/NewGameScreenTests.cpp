@@ -138,14 +138,17 @@ struct NewGameScreenTestAccess
         return screen.continentOffered(key);
     }
 
-    static void chooseDoomfall(NewGameScreen &screen)
+    static void chooseRiseOfBaaAndDoomfall(NewGameScreen &screen)
     {
         screen.loadRulesets();
         const auto maw = std::find_if(screen.m_rulesets.begin(), screen.m_rulesets.end(),
             [](const RulesetDefinition &ruleset) { return ruleset.id == MawRulesetId; });
         REQUIRE(maw != screen.m_rulesets.end());
+        CHECK(screen.m_ruleset.options.scenario == AdventureScenario::Original);
+        screen.m_ruleset.options.scenario = AdventureScenario::RiseOfBaa;
         screen.m_ruleset.options.doomfall.difficulty = 4;
         screen.switchRuleset(*maw);
+        CHECK(screen.m_ruleset.options.scenario == AdventureScenario::RiseOfBaa);
         CHECK(screen.m_ruleset.options.doomfall.difficulty == 4);
         screen.m_ruleset.options.difficulty = RulesetDifficulty::Hell;
         screen.m_ruleset.options.doomfall.density = 3;
@@ -232,7 +235,7 @@ TEST_CASE("party creation offers all starting characters with continent-specific
     NewGameScreenTestAccess::checkAllContinents(screen, data, createdParty, startingContinentId);
 }
 
-TEST_CASE("Doomfall follows the party across new-game ruleset switches while MAW difficulty stays with MAW")
+TEST_CASE("Rise of Baa and Doomfall follow new-game ruleset switches while MAW difficulty stays with MAW")
 {
     using namespace OpenYAMM::Game;
     const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
@@ -242,11 +245,19 @@ TEST_CASE("Doomfall follows the party across new-game ruleset switches while MAW
     REQUIRE(loader.loadForHeadlessGameplay(assets));
     GameDataRepository data;
     data.bind(loader);
+    RulesetSelection activated;
     RulesetSelection created;
     NewGameScreen screen(assets, nullptr, data, false, false, true,
-        [&](const std::vector<Character> &, const NewGameOptions &options) { created = options.ruleset; }, {}, {});
-    NewGameScreenTestAccess::chooseDoomfall(screen);
+        [&](const std::vector<Character> &, const NewGameOptions &options) { created = options.ruleset; },
+        [&](const RulesetSelection &selection, std::string &)
+        {
+            activated = selection;
+            return true;
+        }, {});
+    NewGameScreenTestAccess::chooseRiseOfBaaAndDoomfall(screen);
     CHECK(created.isStandard());
+    CHECK(created.options.scenario == AdventureScenario::RiseOfBaa);
+    CHECK(activated == created);
     CHECK(created.options.difficulty == standardRulesetDefinition().defaultOptions().difficulty);
     const DoomfallOptions expected{4, 3, 2, false};
     CHECK(created.options.doomfall == expected);

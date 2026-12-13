@@ -4,11 +4,13 @@
 #include "game/FaceEnums.h"
 #include "game/data/GameDataLoader.h"
 #include "game/gameplay/GameplayActorService.h"
+#include "game/gameplay/PartyHostileAlert.h"
 #include "game/scene/IndoorSceneRuntime.h"
 
 #include <algorithm>
 #include <array>
 #include <filesystem>
+#include <limits>
 #include <vector>
 
 using namespace OpenYAMM::Game;
@@ -270,6 +272,59 @@ private:
             std::nullopt, std::nullopt, &actorService, nullptr);
     }
 };
+}
+
+TEST_CASE("indoor hostile distances follow the party, visibility and spell overrides between draws")
+{
+    SectorDetectionFixture fixture(300, {}, {{-200, 0}, {-600, 0}});
+    IndoorWorldRuntime &world = fixture.pScene->worldRuntime();
+    const auto distance = [&]() { return nearestHostileDistanceToParty(world); };
+    const auto first = distance();
+    REQUIRE(first < 500.0f);
+    CHECK_EQ(distance(), first);
+    fixture.pScene->partyRuntime().teleportPartyPosition(500, 0, 0);
+    CHECK_EQ(distance(), doctest::Approx(first + 200.0f));
+
+    world.mapDeltaData()->actors[0].attributes |= uint32_t(EvtActorAttribute::Invisible);
+    CHECK_EQ(distance(), doctest::Approx(first + 600.0f));
+    auto snapshot = world.snapshot();
+    snapshot.mapActorSpellEffectStates.clear();
+    auto &effects = snapshot.mapActorAiStates[1].spellEffects;
+    effects.controlRemainingSeconds = 1.0f;
+    effects.hostileToParty = false;
+    world.restoreSnapshot(snapshot);
+    CHECK_EQ(distance(), std::numeric_limits<float>::max());
+    effects.controlRemainingSeconds = 0.0f;
+    world.restoreSnapshot(snapshot);
+    CHECK_EQ(distance(), doctest::Approx(first + 600.0f));
+}
+
+TEST_CASE("an indoor idle pose follows the full state and falls back on time stop or invisibility")
+{
+    SectorDetectionFixture fixture(300, {}, {{-200, 0}});
+    IndoorWorldRuntime &world = fixture.pScene->worldRuntime();
+    GameplayIdleActorPose pose;
+    GameplayRuntimeActorState state;
+    REQUIRE(world.actorRuntimeState(0, state));
+    REQUIRE(world.idleActorPose(0, pose));
+    CHECK_EQ(pose.actorId, state.actorId);
+    CHECK_EQ(pose.monsterId, state.monsterId);
+    CHECK_EQ(pose.animation, state.animationState);
+    CHECK_EQ(pose.ticks, state.animationTimeTicks);
+    CHECK_EQ(pose.x, state.preciseX);
+    CHECK_EQ(pose.y, state.preciseY);
+    CHECK_EQ(pose.z, state.preciseZ);
+    CHECK_EQ(pose.visualScale, state.visualScale);
+    auto snapshot = world.snapshot();
+    snapshot.mapActorSpellEffectStates.clear();
+    snapshot.mapActorAiStates[0].spellEffects.arcane.timeStopRemainingSeconds = 1.0f;
+    world.restoreSnapshot(snapshot);
+    CHECK_FALSE(world.idleActorPose(0, pose));
+    snapshot.mapActorAiStates[0].spellEffects.arcane.timeStopRemainingSeconds = 0.0f;
+    world.restoreSnapshot(snapshot);
+    REQUIRE(world.idleActorPose(0, pose));
+    world.mapDeltaData()->actors[0].attributes |= uint32_t(EvtActorAttribute::Invisible);
+    CHECK_FALSE(world.idleActorPose(0, pose));
 }
 
 TEST_CASE("indoor detection needs sight, also within the same or a neighbouring sector")

@@ -464,8 +464,7 @@ public:
     // Whether the rules' own repair would mend this item if it broke now (MAW's auto-repair by the party's best Repair
     // skill). Standard: never.
     virtual bool autoRepairs(const Party &party, const ItemDefinition &item) const;
-    // Whether the party's hits hurt monsters that are not hostile to it (MAW's friendly-fire preference). Standard:
-    // always.
+    // Whether the party's hits hurt peaceful actors. Standard defaults to on, MAW to off.
     virtual bool harmsFriendlyActors() const;
     // Whether the party's blows, missiles and spells hurt a Summoner's pets (MAW's friendly-fire preference); when not,
     // its missiles and blasts pass them by. Standard: never (devdocs/hotn/CLASSES.md "Monsters and pets").

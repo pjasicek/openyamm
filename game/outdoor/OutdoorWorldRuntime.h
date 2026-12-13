@@ -19,6 +19,7 @@
 #include "game/gameplay/GameplayCombatController.h"
 #include "game/gameplay/GameplayProjectileService.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
+#include "game/gameplay/PartyHostileAlert.h"
 #include "game/gameplay/WaitingPlayerViews.h"
 #include "game/gameplay/MonsterDeathExplosion.h"
 #include "game/gameplay/SearchableLootPropRuntime.h"
@@ -793,7 +794,7 @@ public:
     void restoreSnapshot(const Snapshot &snapshot);
     void stampLastVisitTime();
     void applyMapReentryReset() override;
-    void refreshRulesetMonsters() override;
+    void refreshRulesetMonsters(uint32_t onlyGroup = 0) override;
     size_t monsterHealthPlayerCount() const override;
     void resizeMonstersForPlayers(size_t playerCount) override;
     void setReplica(bool replica) override
@@ -870,6 +871,8 @@ public:
     bool actorRuntimeState(size_t actorIndex, GameplayRuntimeActorState &state) const override;
     bool actorStandsOverWater(size_t actorIndex) const override;
     bool actorRulesView(size_t actorIndex, GameplayActorRulesView &view) const override;
+    bool idleActorPose(size_t actorIndex, GameplayIdleActorPose &pose) const override;
+    std::optional<float> nearestHostileDistance() const override;
     GameplayActorHitFeedback &actorHitFeedback() override
     {
         return m_actorHitFeedback;
@@ -1435,7 +1438,7 @@ public:
     // eye; none: 70 % of its height); pSightChecks (optional) counts the sight lines tested.
     std::optional<float> checkMapActorSpot(size_t actorIndex, float x, float y, float maxHeightChange,
         const std::optional<std::array<float, 3>> &keepSightOf, bool *pBlockedByParty,
-        std::optional<float> eyeBelowTop, int *pSightChecks);
+        std::optional<float> eyeBelowTop, int *pSightChecks, const MonsterEntry *pSpawn = nullptr);
     bool mapKillProgress(MapKillProgress &progress) const override;
     std::vector<size_t> spawnMonsters(const GameplayMonsterSpawnRequest &request) override;
     void bindActorAiTrace(ActorAiTrace *pTrace) override;
@@ -1988,6 +1991,7 @@ private:
     bool m_timerDefinitionsInitialized = false;
     bool m_resetLegacyTimersOnInitialize = false;
     std::vector<MapActorState> m_mapActors;
+    mutable std::vector<HostileDistance> m_hostileDistances;
     // What the monsters did lately, for the Summoners' pets (applySummonerPets).
     PetThreatMemory m_petThreatMemory;
     bool m_monsterKilledHooksEnabled = false;
@@ -2201,7 +2205,8 @@ private:
         float partyX,
         float partyY,
         float partyZ,
-        const std::vector<bool> &activeActorMask) const;
+        const std::vector<bool> &activeActorMask,
+        BackgroundIdleSteps &idle) const;
     // Each patrolling actor's place in its round (MapDeltaActor::patrolPoints); advanced as the AI facts are read, not
     // saved (a load starts the round at its first waypoint).
     mutable std::unordered_map<size_t, size_t> m_actorPatrolIndices;
@@ -2221,7 +2226,8 @@ private:
     void applyOutdoorActorAiFrameResult(
         const ActorAiFrameResult &result,
         const std::vector<bool> &activeActorMask,
-        const GameplayActorAiSystem &actorAiSystem);
+        const GameplayActorAiSystem &actorAiSystem,
+        BackgroundIdleSteps &idle);
     void applyOutdoorActorRequests(const ActorAiFrameResult &result, const std::vector<bool> &activeActorMask);
     // Monsters the AI or a missile brings into the world (a Lobber's pods, a Sower's sprouts), each remembering its
     // launcher.

@@ -1,25 +1,35 @@
 # Game modes: where a feature belongs
 
-Status (2026-12-10; layers always on since 2026-12-11): agreed with the user. This note answers "which mode does this
-go into" for new features. It records no code that exists beyond what the table below cites.
+## New game and content layers
 
-## Two choices at new game, and the layers
-
-A game is not one of six modes. It is two independent choices, made at party creation and saved with the game, played
-with every layer.
+Choose the ruleset, party size and adventure scenario before starting. The save records all three.
 
 | Part | Options | Owns | Whose balance |
 |---|---|---|---|
 | **Ruleset** | Standard (MMMerge), MAW | the core numbers and mechanics | upstream's: we stay faithful, every difference is logged (`devdocs/maw/DEVIATIONS.md`), and no power system of our own is added |
 | **Party** | a party of five, a solo run | how many heroes; the solo presentation (arms, the solo HUD, the action bar) and **the talents** | ours: solo play is our mode |
-| **Layers** | content packs (the Summoner; planned: the Barbarian, the Jarl and the Marksman, Rise of Baa) | our own content, **always on**: no choice at new game, nothing in the save | ours, with numbers for both rulesets, calibrated in the simulation |
+| **Scenario** | Original (default), Rise of Baa | changes to the adventure in the worlds it covers | preserves the ruleset's progression and difficulty |
+| **Permanent layers** | class packs such as the Summoner | always available at character creation | ours, with numbers for both rulesets |
 
-Layers are not chosen (the user, 2026-12-11): every game, under every ruleset, plays with every layer the code knows
-(`rulesetLayers()` in `game/content/RulesetOptions.cpp`). A layer is a package `assets_dev/engine/layers/<id>/layer.yml`
-whose table patches `GameDataLoader` applies after the ruleset's on every load; a new class is simply offered at
-character creation, and a player who does not want it does not pick it. Saves of versions 215 to 217 still carry the
-list of layers chosen then; it is read and dropped. The co-op rules text names no layer. The [Doomfall sliders](hotn/MUTATORS.md)
-can change for future map populations in single-player outside Nightmare and challenge modes.
+Permanent layers stay enabled in every game (`rulesetLayers()` in `game/content/RulesetOptions.cpp`). The player
+can ignore a class. A scenario changes the world around the party, so the player opts in on the continent screen.
+`GameDataLoader` composes the ruleset, the permanent layers, then the selected scenario's layer. Each layer has
+a manifest in `assets_dev/engine/layers/<id>/layer.yml`. Original adds nothing.
+
+Saves from versions 215 to 217 still carry an obsolete layer list, read and discarded. Saves before version 228
+open as Original. The scenario stays fixed. The [Doomfall sliders](hotn/MUTATORS.md) can change for future map
+populations in single-player outside Nightmare and challenge modes. Both choices must match for co-op.
+
+### Friendly fire
+
+Use **Settings → Rules → Friendly fire** during play. MAW also offers it at character creation. This preference
+belongs to the adventure and can change at any time. It starts on for Standard (MMMerge) and off for MAW.
+Turning it off protects peaceful townsfolk and guards from direct hits and area spells. Hostile actors and
+designated quest targets still take damage. Standard always protects Summoner pets. MAW includes pets in its
+friendly fire setting.
+
+Save version 230 gives the existing preference meaning in Standard. Earlier Standard saves open with it on,
+preserving their combat behaviour. MAW saves keep their stored choice.
 
 ## Rules
 
@@ -43,7 +53,7 @@ can change for future map populations in single-player outside Nightmare and cha
 | Talents (Arms, Archery, Arcana) | MAW today | solo only | — |
 | [One-hero bonuses](maw/UPSTREAM_SYNC_3c6c990f.md) | MAW | regular party started with one hero, recruitment locked, never Solo | — |
 | Doomfall sliders (difficulty, density, bosses) | both | both | [Saved mutators](hotn/MUTATORS.md) |
-| Rise of Baa | both | both | planned ([RISE_OF_BAA](hotn/RISE_OF_BAA.md)) |
+| Rise of Baa | both | both | [Adventure scenario](hotn/RISE_OF_BAA.md) |
 | The Summoner and Summoning (with the solo Command path) | both | both | `summoner` ([CLASSES](hotn/CLASSES.md)) |
 
 ## Test corners

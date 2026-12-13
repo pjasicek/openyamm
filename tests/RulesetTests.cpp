@@ -11,11 +11,13 @@
 #include "game/gameplay/CorpseLootRuntime.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemEnchantTables.h"
+#include "game/maps/ActorModelManifest.h"
 #include "game/maps/SaveGame.h"
 #include "game/maps/SaveSections.h"
 #include "game/party/SkillData.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/LootFilter.h"
+#include "game/rules/maw/MawMonsterLevels.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/ItemTable.h"
 #include "game/tables/SpellTable.h"
@@ -464,6 +466,56 @@ TEST_CASE("ruleset difficulty locks and the load-screen badge")
     CHECK_EQ(
         OpenYAMM::Game::describeRulesetSelection(selection, ""),
         "maw · Easy difficulty · Horizontal progression · Road to Insanity");
+}
+
+TEST_CASE("Rise of Baa is an independent adventure scenario under both rulesets")
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData save = minimalSave();
+    RulesetSelection &selection = save.ruleset;
+    CHECK(selection.options.scenario == AdventureScenario::Original);
+    REQUIRE(applyRulesetOptionIds("rise_of_baa:solo:df_brutal", selection.options));
+    CHECK(selection.options.scenario == AdventureScenario::RiseOfBaa);
+    CHECK(describeRulesetSelection(selection, "") == "Solo run · Rise of Baa · Doomfall Brutal / Normal / Off");
+    for (const char *id : {StandardRulesetId, MawRulesetId})
+    {
+        selection.id = id;
+        std::string error;
+        const auto restored = roundTrip(save, error);
+        REQUIRE_MESSAGE(restored.has_value(), error);
+        CHECK(restored->ruleset == selection);
+    }
+
+    selection.options.scenario = AdventureScenario(2);
+    CHECK_FALSE(rulesetOptionsValid(selection.options));
+    REQUIRE(applyRulesetOptionIds("original", selection.options));
+    CHECK(selection.options.scenario == AdventureScenario::Original);
+}
+
+TEST_CASE("Standard friendly fire defaults on and older saves keep each ruleset's behaviour")
+{
+    using namespace OpenYAMM::Game;
+    CHECK(RulesetSelection{}.options.preferences.friendlyFire);
+    CHECK(standardRulesetDefinition().defaultOptions().preferences.friendlyFire);
+    GameSaveData save = minimalSave();
+    std::string error;
+    for (const char *id : {StandardRulesetId, MawRulesetId})
+    {
+        CAPTURE(id);
+        save.ruleset.id = id;
+        save.ruleset.options.preferences.friendlyFire = false;
+        const auto current = roundTrip(save, error);
+        REQUIRE_MESSAGE(current.has_value(), error);
+        CHECK_FALSE(current->ruleset.options.preferences.friendlyFire);
+
+        // Version 229 has the same layout. Its friendly fire flag only applied to MAW.
+        std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
+        const uint32_t version = 229;
+        std::memcpy(bytes.data() + 8, &version, sizeof(version));
+        const auto legacy = SaveSections::decodeGame(bytes, error);
+        REQUIRE_MESSAGE(legacy.has_value(), error);
+        CHECK(legacy->ruleset.options.preferences.friendlyFire == save.ruleset.isStandard());
+    }
 }
 
 TEST_CASE("A version 227 save keeps Doomfall and starts in the Original scenario")
@@ -2092,9 +2144,10 @@ TEST_CASE("the generated MAW patches apply cleanly to the engine tables")
     // The new classes' skill caps (class_perks.yml skill_caps.new_classes) and MAW's Supreme reading as Grandmaster.
     OpenYAMM::Game::ClassSkillTable classSkills;
     REQUIRE(classSkills.loadCapsFromRows(composed["class_skills.txt"]));
-    CHECK_EQ(classSkills.getClassCap("DeathKnight", "Axe"), OpenYAMM::Game::SkillMastery::Master);
-    CHECK_EQ(classSkills.getClassCap("LichKing", "DarkMagic"), OpenYAMM::Game::SkillMastery::Grandmaster);
-    CHECK_EQ(classSkills.getClassCap("MasterOfElements", "ManaShield"), OpenYAMM::Game::SkillMastery::Grandmaster);
+    // This test loads raw columns without registering MAW's class aliases first.
+    CHECK_EQ(classSkills.getClassCap("Death Knight", "Axe"), OpenYAMM::Game::SkillMastery::Master);
+    CHECK_EQ(classSkills.getClassCap("Lich King", "DarkMagic"), OpenYAMM::Game::SkillMastery::Grandmaster);
+    CHECK_EQ(classSkills.getClassCap("Master of Elements", "ManaShield"), OpenYAMM::Game::SkillMastery::Grandmaster);
     CHECK_EQ(classSkills.getClassCap("Seraphim", "Cover"), OpenYAMM::Game::SkillMastery::Master);
     CHECK_EQ(classSkills.getClassCap("Shaman", "Learning"), OpenYAMM::Game::SkillMastery::None);
     CHECK_EQ(classSkills.getClassCap("Champion", "Armsmaster"), OpenYAMM::Game::SkillMastery::Grandmaster);
@@ -2261,6 +2314,86 @@ TEST_CASE("the MAW ruleset declares every monster name it adds (audit CNT-13)")
     }
 
     CHECK(count > 0);
+}
+
+TEST_CASE("Rise of Baa encounters and models follow the adventure when changing games under the same ruleset")
+{
+    using namespace OpenYAMM::Game;
+    const StandardSkillNamesRestorer restoreSkillNames;
+    const std::filesystem::path source = OPENYAMM_SOURCE_DIR;
+    OpenYAMM::Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(source, source / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1));
+    GameDataLoader data;
+    data.setActorModels(true, {});
+
+    for (const char *pId : {StandardRulesetId, MawRulesetId})
+    {
+        CAPTURE(pId);
+        std::string error;
+        const std::optional<RulesetDefinition> ruleset = loadRulesetDefinition(assets, pId, error);
+        REQUIRE_MESSAGE(ruleset.has_value(), error);
+
+        for (const AdventureScenario scenario : {AdventureScenario::RiseOfBaa, AdventureScenario::Original})
+        {
+            const bool occupied = scenario == AdventureScenario::RiseOfBaa;
+            CAPTURE(occupied);
+            data.setActiveRuleset(*ruleset, scenario);
+            REQUIRE(data.loadCommonForGameplay(assets));
+            REQUIRE(data.ensureActorModelManifest(assets));
+            REQUIRE(data.actorModelManifest() != nullptr);
+            const MonsterTable &monsters = data.getMonsterTable();
+            const ActorModelManifest &models = *data.actorModelManifest();
+            CHECK(models.bindsMonster(952)); // The Summoner keeps its own Imp in both adventures.
+            CHECK_EQ(models.binds("BaaShepherd A"), occupied);
+            REQUIRE_EQ((monsters.findStatsById(14257) != nullptr), occupied);
+            CHECK_EQ((monsters.getRelationToParty(14164) > 0), occupied);
+
+            if (ruleset->id == MawRulesetId)
+            {
+                const MawMapLevels *pLevels = data.mawMapLevels();
+                REQUIRE(pLevels != nullptr);
+                CHECK(pLevels->bossHealthMultiplier(14257) == (occupied ? 2.25 : 1.0));
+                CHECK(pLevels->madnessLevel("oracle.blv") == (occupied ? 307 : 0));
+                CHECK(pLevels->usesMadnessMapLevel(14264) == occupied);
+                CHECK_FALSE(pLevels->usesMadnessMapLevel(14204)); // Infected civilians stay below combatants.
+            }
+            if (occupied)
+            {
+                const MapStatsEntry *pDesert = data.getMapStats().findByFileName("out04.odm");
+                REQUIRE(pDesert != nullptr);
+                CHECK(pDesert->encounter1.pictureName == (ruleset->id == MawRulesetId ? "BaaTroll" : "BaaMagog"));
+                CHECK(monsters.findStatsById(14257)->level == (ruleset->id == MawRulesetId ? 8 : 5));
+            }
+
+            const MapStatsEntry *pTown = data.getMapStats().findByFileName("oute3.odm");
+            REQUIRE(pTown != nullptr);
+            CHECK_EQ(pTown->encounter1.pictureName, occupied ? "BaaGoblin" : "BGoblin");
+            for (const MapStatsEntry &map : data.getMapStats().getEntries())
+            {
+                for (const MapEncounterInfo *pSlot : {&map.encounter1, &map.encounter2, &map.encounter3})
+                {
+                    if (!pSlot->pictureName.starts_with("Baa"))
+                    {
+                        continue;
+                    }
+
+                    CAPTURE(map.fileName);
+                    CAPTURE(pSlot->pictureName);
+                    REQUIRE(occupied);
+                    CHECK_EQ(pSlot->monsterName, pSlot->pictureName);
+                    for (int tier = 1; tier <= 3; ++tier)
+                    {
+                        const std::string picture = pSlot->pictureName + " " + char('A' + tier - 1);
+                        const MonsterTable::MonsterStatsEntry *pStats = monsters.findStatsByPictureName(picture);
+                        REQUIRE_MESSAGE(pStats != nullptr, picture);
+                        CHECK(models.bindsMonster(pStats->id));
+                        CHECK(monsters.getRelationToParty(pStats->id) > 0);
+                        CHECK_EQ(mawMonsterFamily(&monsters, pStats->id).row(2), pStats->id - tier + 2);
+                    }
+                }
+            }
+        }
+    }
 }
 
 TEST_CASE("the MAW ruleset's every table contribution reaches a loader")

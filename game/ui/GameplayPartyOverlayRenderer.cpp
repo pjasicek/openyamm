@@ -10701,6 +10701,11 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
 
         if (isAdventurersInnRoster && normalizedLayoutId.starts_with("adventurersinn") && pLayout->interactive)
         {
+            if (normalizedLayoutId == "adventurersinnhirebutton" && party.recruitmentLocked())
+            {
+                continue;
+            }
+
             const size_t innCount = party.adventurersInnMembers().size();
             const size_t maximumOffset =
                 innCount > AdventurersInnVisibleCount ? innCount - AdventurersInnVisibleCount : 0;

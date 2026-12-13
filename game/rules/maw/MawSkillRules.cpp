@@ -628,7 +628,7 @@ SkillTooltipText MawSkillRules::skillTooltip(
     const auto footer = [&]()
     {
         const std::string preview = raisePreviewText(party, character, canonicalSkill);
-        const std::string hint = mawTrainerHintText(m_rules, party, character, canonicalSkill, skillMode());
+        const std::string hint = mawTrainerHintText(m_rules, party, character, canonicalSkill);
         return preview + (!preview.empty() && !hint.empty() ? "\n\n" : "") + hint;
     };
 
@@ -1840,12 +1840,11 @@ void MawSkillRules::updateRegeneration(Party &party, const IGameplayWorldRuntime
 
 uint32_t MawSkillRules::masteryRequiredLevel(const std::string &canonicalSkill, SkillMastery mastery) const
 {
-    // The class ability pages (Fury, Runes; ClassAbilities::grantMasteries) follow the mode's levels as every MAW skill
-    // does (CLASSES.md "Masteries come by themselves": 4/7/10 free, 6/12/20 horizontal or Doom, 8/16/25 Road to
-    // Insanity, 10/24/40 Beyond Madness).
-    const bool classAbilityPage = canonicalSkill == "Fury" || canonicalSkill == "Runes";
-
-    if ((!mawIsHorizontalSkill(canonicalSkill) && !classAbilityPage) || mastery < SkillMastery::Expert)
+    // Match grantAusterityMastery on promotion and reload even with Horizontal progression.
+    const bool austerityClassSkill = m_rules.options().challengeMode == RulesetChallengeMode::Austerity
+        && std::find(AutomaticClassSkills.begin(), AutomaticClassSkills.end(), canonicalSkill)
+            != AutomaticClassSkills.end();
+    if (austerityClassSkill || !mawIsHorizontalSkill(canonicalSkill) || mastery < SkillMastery::Expert)
     {
         return SkillRules::masteryRequiredLevel(canonicalSkill, mastery);
     }

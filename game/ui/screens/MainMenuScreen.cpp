@@ -187,7 +187,7 @@ MainMenuScreen::MainMenuScreen(const Engine::AssetFileSystem &assets, const Game
         m_rulesetDraft = m_currentGame->selection.options;
     }
     // A section left open in another game may not exist in this one.
-    if (m_section == GameSection && (!m_currentGame || m_currentGame->selection.isStandard()))
+    if (m_section == GameSection && !m_currentGame)
     {
         m_section = "gameplay";
     }
@@ -227,7 +227,7 @@ void MainMenuScreen::loadCatalog()
         throw std::runtime_error("Missing menu settings catalog");
     }
     const YAML::Node catalog = YAML::Load(*text);
-    const bool hasRulesTab = m_currentGame && !m_currentGame->selection.isStandard();
+    const bool hasRulesTab = m_currentGame.has_value();
     for (const YAML::Node &item : catalog["sections"])
     {
         if ((item["updater_only"].as<bool>(false) && m_pUpdater == nullptr)
@@ -246,7 +246,7 @@ void MainMenuScreen::loadCatalog()
         // Names, descriptions and choices show in the interface language; ids, values and groups stay English.
         setting.name = Engine::localize(item["name"].as<std::string>());
         setting.description = Engine::localize(item["desc"].as<std::string>());
-        if (hasRulesTab && item["ruleset_desc"])
+        if (hasRulesTab && !m_currentGame->selection.isStandard() && item["ruleset_desc"])
         {
             setting.description = Engine::localize(item["ruleset_desc"].as<std::string>());
         }
@@ -289,7 +289,8 @@ void MainMenuScreen::loadCatalog()
         }
         if (setting.section == GameSection)
         {
-            if (!hasRulesTab)
+            if (!hasRulesTab || (m_currentGame->selection.isStandard()
+                    && setting.id != "ruleset_name" && setting.id != "ruleset_friendly_fire"))
             {
                 continue;
             }
@@ -325,7 +326,7 @@ void MainMenuScreen::loadCatalog()
                     && m_currentGame->selection.options.challengeMode != RulesetChallengeMode::RoadToInsanity
                     && m_currentGame->selection.options.challengeMode != RulesetChallengeMode::BeyondMadness)
                 || (setting.id.starts_with("ruleset_") && setting.group == "Preferences"
-                    && !definition.choices.preferences))
+                    && !definition.choices.preferences && !definition.isStandard()))
             {
                 continue;
             }
@@ -1527,6 +1528,17 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
             listedGroups.insert(setting.group);
         }
     }
+    // The shared layout reserves space for MAW's difficulty and challenge rows. In Standard place
+    // Preferences just below the ruleset name, with Friendly fire in the first preference row.
+    float preferenceHeadingOffset = 0;
+    float friendlyFireOffset = 0;
+    if (m_section == GameSection && m_currentGame->selection.isStandard())
+    {
+        preferenceHeadingOffset = (designRect("SettingsGameRulesetDifficultyLabel").y
+            - designRect("SettingsGameGroup1").y) / designScale();
+        friendlyFireOffset = preferenceHeadingOffset + (designRect("SettingsGameRulesetHomingLabel").y
+            - designRect("SettingsGameRulesetFriendlyFireLabel").y) / designScale();
+    }
     float contentHeight = 0;
     for (const std::string &id : m_designLayouts.sortedLayoutIdsForScreenCached(prefix))
     {
@@ -1536,7 +1548,8 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
             continue;
         }
         const Rect rect = designRect(id);
-        contentHeight = std::max(contentHeight, (rect.y + rect.height - viewport.y) / designScale() + 14);
+        const float offset = id == "SettingsGameRulesetFriendlyFireDescription" ? friendlyFireOffset : 0;
+        contentHeight = std::max(contentHeight, (rect.y + rect.height - viewport.y) / designScale() + offset + 14);
     }
     // Configure Keyboard goes below the last row listed (Android leaves out the desktop-only rows).
     const float keyboardButtonY = contentHeight + 7.5f;
@@ -1556,7 +1569,7 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         }
         if (listedGroups.contains(pItem->labelText))
         {
-            label(id, pItem->labelText, 0, -m_scroll);
+            label(id, pItem->labelText, 0, (pItem->labelText == "Preferences" ? preferenceHeadingOffset : 0) - m_scroll);
         }
     }
     for (const Setting &setting : m_settings)
@@ -1566,10 +1579,11 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
             continue;
         }
         const std::string id = prefix + capitalized(setting.id);
-        label(id + "Label", setting.name, 0, -m_scroll);
-        label(id + "Description", setting.description, 0, -m_scroll);
+        const float offset = (setting.id == "ruleset_friendly_fire" ? friendlyFireOffset : 0) - m_scroll;
+        label(id + "Label", setting.name, 0, offset);
+        label(id + "Description", setting.description, 0, offset);
         Rect rect = designRect(id + "Control");
-        rect.y -= m_scroll * designScale();
+        rect.y += offset * designScale();
         const bool enabled = settingEnabled(setting);
         const std::string value = settingValue(setting);
         if (setting.type == "toggle")

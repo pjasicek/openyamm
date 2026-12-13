@@ -249,6 +249,11 @@ Mipmaps stay: small labels alias without them.
 
 ### Fonts in the packs
 
+The font check uses the full translation catalogue for general text. Two faces have smaller character sets.
+The language list needs every pack's name, English and the download label in the selected language. Floating
+combat text needs digits and the word “Miss” in English and the selected language. When a translation of “Miss”
+changes, check the pack's `combat_numbers.charset.txt` if it uses a Unicode combat font.
+
 - **Simplified Chinese** draws every face with LXGW WenKai (SIL OFL; descriptors with `encoding: utf-8` and a
   `characters_file`), shipped unsubset (25.8 MB: disk only). Its character list is generated:
   `l10n.py check zh-cn --charset .../lxgwwenkai.charset.txt` (the characters the translations use plus every
@@ -328,7 +333,7 @@ or chose between to `output/l10n/<lang>-import-review.txt` (outside the pack).
 Sources the extractor reads:
 
 - C++ (`game/`, `engine/`): `tr`, `trc` and `trn` calls with string literals.
-- Lua (`engine/events`, `engine/scripts`, ruleset events, `worlds/*/events`): string literals of the text-taking
+- Lua (`engine/events`, `engine/scripts`, `engine/layers`, ruleset events, `worlds/*/events`): string literals of the text-taking
   `evt` functions, `Register*Event` titles and hints, `targetName`/`title`/`hint` fields and `tr()` calls. Literals
   joined with `..` are left out and listed by `check`.
 - Data tables: the player-visible columns in `TABLE_TEXT_COLUMNS` (identifier and note columns stay out), ruleset

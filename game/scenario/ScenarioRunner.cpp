@@ -2816,7 +2816,7 @@ bool readScenarioPartySeed(
     return true;
 }
 
-// `ruleset: {id, difficulty, progression, challenge_mode}`: the package's defaults with the named options changed.
+// A ruleset mapping starts from package defaults and changes only the named options.
 bool readScenarioRuleset(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -2825,7 +2825,7 @@ bool readScenarioRuleset(
     RulesetDefinition &definition,
     std::vector<std::string> &failures)
 {
-    // Either "maw:hell:horizontal" (the --ruleset form) or a map of id, difficulty, progression and challenge_mode.
+    // Either "maw:hell:horizontal" (the --ruleset form) or a mapping of the id and option names.
     const std::string text = node.IsScalar() ? node.as<std::string>() : std::string();
     const size_t separator = text.find(':');
 
@@ -2884,7 +2884,7 @@ bool readScenarioRuleset(
         return true;
     };
 
-    // friendly_fire: the player preference (MAW: hits on monsters not hostile to the party do nothing while off).
+    // Friendly fire defaults to on in Standard and off in MAW.
     // disintegration: Road to Insanity's and Beyond Madness's preference (on by default).
     if (node["disintegration"])
     {
@@ -2925,7 +2925,8 @@ bool readScenarioRuleset(
             *preset, node["loot_filter_ground"] && node["loot_filter_ground"].as<bool>());
     }
 
-    if (!readOption("difficulty", parseRulesetDifficulty, ruleset.options.difficulty)
+    if (!readOption("scenario", parseAdventureScenario, ruleset.options.scenario)
+        || !readOption("difficulty", parseRulesetDifficulty, ruleset.options.difficulty)
         || !readOption("progression", parseRulesetProgression, ruleset.options.progression)
         || !readOption("challenge_mode", parseRulesetChallengeMode, ruleset.options.challengeMode))
     {
@@ -2970,9 +2971,12 @@ bool assertRuleset(
     const bool matches = node.IsScalar()
         ? actual == expected
         : actual.id == expected.id
+            && (!node["scenario"] || actual.options.scenario == expected.options.scenario)
             && (!node["difficulty"] || actual.options.difficulty == expected.options.difficulty)
             && (!node["progression"] || actual.options.progression == expected.options.progression)
             && (!node["challenge_mode"] || actual.options.challengeMode == expected.options.challengeMode)
+            && (!node["friendly_fire"]
+                || actual.options.preferences.friendlyFire == expected.options.preferences.friendlyFire)
             && (!node["bow_disabled"]
                 || actual.options.preferences.bowDisabled == expected.options.preferences.bowDisabled);
 
@@ -3283,9 +3287,10 @@ bool runNewGameFlow(
         return false;
     }
 
-    if (context.gameDataLoader.activeRuleset().id != ruleset.id)
+    if (context.gameDataLoader.activeRuleset().id != ruleset.id
+        || context.gameDataLoader.activeScenario() != ruleset.options.scenario)
     {
-        context.gameDataLoader.setActiveRuleset(rulesetDefinition);
+        context.gameDataLoader.setActiveRuleset(rulesetDefinition, ruleset.options.scenario);
         context.gameDataLoaded = false;
     }
 
@@ -11162,6 +11167,38 @@ bool runSaveGame(
     return true;
 }
 
+// The runner reads maps and journal rows independently of the live game. A save can switch either the
+// ruleset or the adventure under it, just as a new_game_flow can.
+bool syncLoadedGame(ScenarioExecutionContext &context, std::vector<std::string> &failures)
+{
+    const RulesetSelection &ruleset = context.runtimeDriver->ruleset();
+
+    if (context.gameDataLoader.activeRuleset().id != ruleset.id
+        || context.gameDataLoader.activeScenario() != ruleset.options.scenario)
+    {
+        std::string error;
+        const std::optional<RulesetDefinition> definition = loadRulesetDefinition(context.assetFileSystem,
+            ruleset.id, error);
+
+        if (!definition)
+        {
+            failures.push_back(error);
+            return false;
+        }
+
+        context.gameDataLoader.setActiveRuleset(*definition, ruleset.options.scenario);
+        context.gameDataLoaded = false;
+
+        if (!ensureGameDataLoaded(context, failures))
+        {
+            return false;
+        }
+    }
+
+    syncContextFromRuntime(context);
+    return true;
+}
+
 // quick_load: {save, expect: loaded | warned, expect_status}: one press of the quick load key with the named
 // scenario save as the quicksave. warned: the press only showed the rules' load warning and loaded nothing.
 bool runQuickLoad(
@@ -11195,7 +11232,11 @@ bool runQuickLoad(
         return false;
     }
 
-    syncContextFromRuntime(context);
+    if (!syncLoadedGame(context, failures))
+    {
+        return false;
+    }
+
     std::cout << "QUICK LOAD " << (loaded ? "loaded" : "not loaded") << ": " << status << '\n';
     bool ok = true;
 
@@ -11278,8 +11319,7 @@ bool runLoadGame(
     }
 
     context.saveGamePaths[name] = path;
-    syncContextFromRuntime(context);
-    return true;
+    return syncLoadedGame(context, failures);
 }
 
 bool assertCurrentMap(

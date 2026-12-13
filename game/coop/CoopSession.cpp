@@ -547,7 +547,7 @@ Engine::LanSessionInfo CoopSession::sessionInfoForScan() const
     info.name = m_hostName;
     info.world = m_application.m_activeWorldManifest.id;
     // With its difficulty and kind where a ruleset has them: what a game must match to join.
-    info.ruleset = coopRulesText(m_session.ruleset());
+    info.ruleset = coopRulesTag(m_session.ruleset());
     info.protocol = Coop::ProtocolVersion;
     info.players = uint8_t(1 + m_session.guestPlayers().size());
     info.maxPlayers = uint8_t(1 + Coop::MaxGuests);

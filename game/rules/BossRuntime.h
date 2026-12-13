@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <cstddef>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -16,6 +17,8 @@ public:
     void updateHatching(IGameplayWorldRuntime &world, uint64_t seed);
     void updateAuras(IGameplayWorldRuntime &world, float deltaSeconds);
     bool shadowNearby() const { return m_shadowNearby; }
+    // Appends are picked up automatically. Rebuild after replacing existing actors or changing their affixes.
+    void invalidateActorIndex();
 
 private:
     // A Broodlord, Broodling or Omnipotent boss seen alive, where it last stood.
@@ -29,7 +32,11 @@ private:
     };
 
     void hatchBoss(IGameplayWorldRuntime &world, uint64_t seed, uint32_t actorId, const HatchingBoss &boss);
+    void indexBosses(const IGameplayWorldRuntime &world);
 
+    size_t m_indexedActors = 0;
+    std::vector<size_t> m_bossIndices;
+    std::vector<size_t> m_hatchingIndices;
     std::unordered_map<uint32_t, HatchingBoss> m_hatchingBosses;
     std::unordered_map<uint32_t, double> m_healCarry;
     std::vector<std::pair<double, double>> m_leechCarry;

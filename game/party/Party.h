@@ -1040,6 +1040,9 @@ public:
     bool addAdventurersInnMember(const RosterEntry &rosterEntry, uint32_t portraitPictureId);
     bool addAdventurersInnMember(const Character &character, uint32_t portraitPictureId);
     bool hireAdventurersInnMember(size_t innIndex);
+    bool canTakeAdventurersInnItems() const;
+    bool takeAdventurersInnItem(size_t innIndex, uint8_t gridX, uint8_t gridY);
+    bool takeAdventurersInnItem(size_t innIndex, EquipmentSlot slot);
     bool dismissMemberToAdventurersInn(size_t memberIndex);
     bool replaceMemberWithRosterEntry(size_t memberIndex, const RosterEntry &rosterEntry);
     bool hasRosterMember(uint32_t rosterId) const;

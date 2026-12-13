@@ -724,6 +724,19 @@ TEST_CASE("actor behaviour catalogue reads the shield_break tactic and rejects u
     }
 }
 
+TEST_CASE("background actor eligibility follows tactics additions and catalog resets")
+{
+    ActorBehaviorCatalog catalog;
+    ActorBehaviorRuntime runtime;
+    runtime.bind(&catalog, nullptr);
+    CHECK_FALSE(runtime.needsBackgroundFacts(10067));
+    catalog.setMonsterTactics(10067, {});
+    CHECK(runtime.needsBackgroundFacts(10067));
+    CHECK_FALSE(runtime.needsBackgroundFacts(194));
+    catalog.clear();
+    CHECK_FALSE(runtime.needsBackgroundFacts(10067));
+}
+
 TEST_CASE("actor behaviour runtime applies tactics only to their monster and posts only to immobile placements")
 {
     ActorBehaviorCatalog catalog;

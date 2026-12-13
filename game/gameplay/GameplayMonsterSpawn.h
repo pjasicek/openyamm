@@ -17,10 +17,14 @@ struct MapDeltaActor;
 class Party;
 
 // Additional members join after all regular encounters to preserve the original actors' indices.
+using PackCandidates = std::array<std::array<float, 2>, 24>;
+PackCandidates packCandidates(size_t index, float x, float y, float radius);
+constexpr size_t PackPopulationLimit = 1500;
+
 struct DoomfallPack
 {
     size_t wanted = 0;
-    std::array<std::array<float, 2>, 24> candidates;
+    PackCandidates candidates;
 };
 
 DoomfallPack doomfallPack(const DoomfallOptions &options, const MonsterTable::MonsterStatsEntry &stats,
@@ -40,6 +44,8 @@ struct GameplayMonsterSpawnRequest
     float z = 0.0f;
     // Monsters stand at random points within this distance of the centre.
     float radius = 256.0f;
+    // Instead of x, y, z and radius, require a free spot beside this map actor.
+    std::optional<size_t> nearActor;
     uint32_t group = 0;
     // A place_mon.txt name (0: the monster's own).
     int32_t uniqueNameIndex = 0;
@@ -48,6 +54,8 @@ struct GameplayMonsterSpawnRequest
     // lineups). Without it a monster not made hostile keeps its row's hostility, as a placed one (an aggressive row
     // attacks on sight).
     bool peaceful = false;
+    // A one-time event encounter stays outside the dungeon population that Nightmare can revive.
+    bool transient = false;
     // The rules' numbers: health times this and the level raised by this (MAW); a boss rolls its affix.
     float healthMultiplier = 1.0f;
     int levelBonus = 0;

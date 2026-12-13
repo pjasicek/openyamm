@@ -57,7 +57,7 @@ public:
 
     using ContinueAction = std::function<void(const std::vector<Character> &, const NewGameOptions &)>;
     // Loads the common data under the chosen ruleset's tables before party creation reads them.
-    using ActivateRulesetAction = std::function<bool(const std::string &rulesetId, std::string &error)>;
+    using ActivateRulesetAction = std::function<bool(const RulesetSelection &selection, std::string &error)>;
     using BackAction = std::function<void()>;
 
     NewGameScreen(
@@ -195,6 +195,7 @@ public:
     void drawRulesetSwitch();
     void switchRuleset(const RulesetDefinition &next);
     void drawRulesPanel();
+    void drawAdventureScenarios();
     void drawDoomfall();
     // One rule setting: name and control on a line, description below; returns the y after it.
     float drawRulesSetting(const std::string &id, const std::string &name, const std::string &description,
@@ -287,6 +288,7 @@ public:
     {
         Closed,
         Ruleset,
+        Scenario,
         Doomfall,
     };
     RulesPage m_rulesPage = RulesPage::Closed;

@@ -1,6 +1,7 @@
 #include "game/coop/CoopCharacter.h"
 
 #include "engine/Localization.h"
+#include "engine/net/RendezvousProtocol.h"
 #include "game/rules/ClassResources.h"
 
 #include <algorithm>
@@ -340,16 +341,62 @@ Party::Snapshot mergeGuestCharacter(
 
 std::string coopRulesText(const RulesetSelection &ruleset)
 {
-    if (ruleset.isStandard())
+    const RulesetOptions &options = ruleset.options;
+    std::string text = ruleset.id;
+    if (!ruleset.isStandard())
     {
-        return ruleset.id + ruleset.options.doomfall.optionIds();
+        text += " " + std::string(rulesetDifficultyId(options.difficulty));
+        if (options.challengeMode != RulesetChallengeMode::None)
+        {
+            text += " " + std::string(rulesetChallengeModeId(options.challengeMode));
+        }
+        if (options.soloRun)
+        {
+            text += " solo";
+        }
+    }
+    if (options.scenario != AdventureScenario::Original)
+    {
+        text += " " + std::string(adventureScenarioId(options.scenario));
+    }
+    return text + options.doomfall.optionIds();
+}
+
+std::string coopRulesTag(const RulesetSelection &ruleset)
+{
+    const std::string text = coopRulesText(ruleset);
+    if (text.size() <= Engine::MaxSessionTagLength)
+    {
+        return text;
     }
 
+    // Both discovery protocols truncate at 24 bytes. A cut-off option disables the Join button even for a
+    // matching game. The long form's eight settings each fit one decimal digit in the order saved below.
     const RulesetOptions &options = ruleset.options;
-    return ruleset.id + " " + std::string(rulesetDifficultyId(options.difficulty))
-        + (options.challengeMode != RulesetChallengeMode::None
-                ? " " + std::string(rulesetChallengeModeId(options.challengeMode)) : std::string())
-        + (options.soloRun ? " solo" : "") + options.doomfall.optionIds();
+    return ruleset.id + "#" + std::to_string(int(options.difficulty)) + std::to_string(int(options.challengeMode))
+        + std::to_string(options.soloRun) + std::to_string(int(options.scenario))
+        + std::to_string(options.doomfall.difficulty) + std::to_string(options.doomfall.density)
+        + std::to_string(options.doomfall.bosses) + std::to_string(options.doomfall.densityRewards);
+}
+
+std::string coopRulesFromTag(const std::string &tag)
+{
+    const size_t marker = tag.find('#');
+    if (marker == std::string::npos || marker == 0 || tag.size() - marker != 9
+        || tag.find_first_not_of("0123456789", marker + 1) != std::string::npos)
+    {
+        return tag;
+    }
+    const auto digit = [&](size_t index) { return uint8_t(tag[marker + index] - '0'); };
+    RulesetSelection selection;
+    selection.id = tag.substr(0, marker);
+    RulesetOptions &options = selection.options;
+    options.difficulty = RulesetDifficulty(digit(1));
+    options.challengeMode = RulesetChallengeMode(digit(2));
+    options.soloRun = digit(3) != 0;
+    options.scenario = AdventureScenario(digit(4));
+    options.doomfall = {digit(5), digit(6), digit(7), digit(8) != 0};
+    return digit(3) <= 1 && digit(8) <= 1 && rulesetOptionsValid(options) ? coopRulesText(selection) : tag;
 }
 
 std::optional<std::string> coopRulesRefusal(const std::string &host, const std::string &guest)
@@ -388,10 +435,17 @@ std::optional<std::string> coopRulesRefusal(const std::string &host, const std::
     const std::string both = Engine::tr("the host plays \"{host}\" and this game \"{guest}\"",
         {{"host", host}, {"guest", guest}});
 
-    if (hostRules.id == guestRules.id && hostRules.readable && guestRules.readable
-        && hostRules.options.doomfall != guestRules.options.doomfall)
+    if (hostRules.id == guestRules.id && hostRules.readable && guestRules.readable)
     {
-        return both + ": " + Engine::tr("Doomfall settings must match");
+        if (hostRules.options.scenario != guestRules.options.scenario)
+        {
+            return Engine::tr("The host plays \"{host}\" and this game \"{guest}\". Adventure scenarios must match.",
+                {{"host", host}, {"guest", guest}});
+        }
+        if (hostRules.options.doomfall != guestRules.options.doomfall)
+        {
+            return both + ": " + Engine::tr("Doomfall settings must match");
+        }
     }
 
     if (hostRules.id != guestRules.id || hostRules.hasOptions != guestRules.hasOptions || !hostRules.readable

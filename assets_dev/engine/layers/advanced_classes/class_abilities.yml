@@ -68,9 +68,8 @@ abilities:
     cost: 35
     cooldown: 15
     duration: 10
-    # Each blow's lightning strikes one more monster within 512 of the target, or the struck monster itself when
-    # none is that near (phase 7's rulings, 2026-12-12), for (25 + 0.25 s) % of the blow, at most 40 %, as Air, a hit
-    # of its own outside the class bonus cap.
+    # Lightning hits the nearest enemies within 512 of the target, one per Runes mastery rank.
+    # With no neighbours the target takes one hit. Each hit deals Air damage outside the class bonus cap.
     radius: 512
     share: {base: 25, per_point: 0.25, cap: 40}
     lone_share: {base: 25, per_point: 0.25, cap: 40}

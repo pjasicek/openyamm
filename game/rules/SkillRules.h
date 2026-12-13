@@ -127,9 +127,9 @@ public:
     // Skills a house teaches besides its own list (MAW: Cover at training halls, Mana Shield and Enlightenment at
     // magic shops). Standard: none.
     virtual std::vector<std::string> extraHouseSkills(const std::string &houseType) const;
-    // Skills that become Expert, Master and Grandmaster at these base levels with no teacher (the class ability pages
-    // Fury and Runes under every ruleset; MAW also Cover, Mana Shield, Enlightenment and Retaliation), for the
-    // journal's trainer finder.
+    // These class skills gain mastery by level and promotion under every ruleset.
+    static constexpr std::array<const char *, 3> AutomaticClassSkills = {"Fury", "Runes", "Summoning"};
+    // The journal's trainer finder also includes any skills the ruleset grants automatically.
     virtual std::vector<std::pair<std::string, std::array<uint32_t, 3>>> teacherlessMasteryLadders() const;
     // The base skill level a teacher wants for a mastery, or the class ability pages reach it at. Standard: 4, 7 and
     // 10.

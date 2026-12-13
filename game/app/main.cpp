@@ -14,6 +14,7 @@
 #include "game/app/GameUpdater.h"
 #include "game/app/ProfilingControl.h"
 #include "game/app/OpenYammMain.h"
+#include "game/content/RulesetOptions.h"
 #include "game/indoor/IndoorBakeSceneExport.h"
 #include "game/outdoor/HeadlessOutdoorDiagnostics.h"
 #include "game/scenario/ScenarioHeadlessCommand.h"
@@ -85,7 +86,7 @@ void printUsage(std::ostream &stream, const char *pProgram)
            << "  --headless-open-actor <map> <actor-index>\n"
            << "  --headless-run-dialog-sequence <map> <event-id> <action-index>...\n"
            << "  --headless-run-regression-suite <suite>\n"
-           << "  --headless-validate-actor-models [--all-worlds]\n"
+           << "  --headless-validate-actor-models [--all-worlds] [--scenario original|rise_of_baa]\n"
            << "  --headless-profile-map-load-full <map>\n"
            << "  --headless-dump-outdoor-navigation <map>\n"
            << "  --headless-check-indoor-reachability <map.blv> <pairs.yml> <output.yml>\n"
@@ -692,11 +693,35 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
         return diagnostics.runRegressionSuite(argv[0], arguments[1]);
     }
 
-    if ((arguments.size() == 1 || (arguments.size() == 2 && arguments[1] == "--all-worlds"))
-        && arguments[0] == "--headless-validate-actor-models")
+    if (!arguments.empty() && arguments[0] == "--headless-validate-actor-models")
     {
+        bool allWorlds = false;
+        std::optional<OpenYAMM::Game::AdventureScenario> scenario;
+        for (size_t index = 1; index < arguments.size(); ++index)
+        {
+            if (arguments[index] == "--all-worlds" && !allWorlds)
+            {
+                allWorlds = true;
+            }
+            else if (arguments[index] == "--scenario" && !scenario && index + 1 < arguments.size())
+            {
+                scenario = OpenYAMM::Game::parseAdventureScenario(arguments[++index]);
+                if (!scenario)
+                {
+                    std::cerr << "Unknown adventure scenario: " << arguments[index] << '\n';
+                    return 1;
+                }
+            }
+            else
+            {
+                printUsage(std::cerr, argv[0]);
+                return 1;
+            }
+        }
+
         OpenYAMM::Game::HeadlessGameplayDiagnostics diagnostics(config);
-        return diagnostics.runValidateActorModels(argv[0], arguments.size() == 2);
+        return diagnostics.runValidateActorModels(
+            argv[0], allWorlds, scenario.value_or(OpenYAMM::Game::AdventureScenario::Original));
     }
 
     if (arguments.size() == 2 && arguments[0] == "--headless-profile-map-load-full")

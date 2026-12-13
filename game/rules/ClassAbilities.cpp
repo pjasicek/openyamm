@@ -873,7 +873,7 @@ std::string grantMasteries(Character &character, const SkillRules &skills, const
 {
     std::string status;
 
-    for (const char *pSkillName : {"Fury", "Runes"})
+    for (const char *pSkillName : SkillRules::AutomaticClassSkills)
     {
         CharacterSkill *pSkill = character.findSkillByCanonicalName(pSkillName);
 

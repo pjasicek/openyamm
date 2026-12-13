@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/ApplicationConfig.h"
+#include "game/content/RulesetOptions.h"
 
 #include <cstdint>
 #include <filesystem>
@@ -39,12 +40,13 @@ public:
         const std::filesystem::path &basePath,
         const std::string &mapFileName
     ) const;
-    // Builds every actor model binding of the active world's actors.yml (or of every mounted world's with all) with the
+    // Checks the chosen scenario and active world (or all mounted worlds and layers with --all-worlds) with the
     // game's own loader and binding rules, prints each refusal and returns 1 when one fails: headless scenarios load no
     // models, so a refused GLB passes them and breaks maps only on the desktop.
     int runValidateActorModels(
         const std::filesystem::path &basePath,
-        bool allWorlds
+        bool allWorlds,
+        AdventureScenario scenario
     ) const;
     int runDumpOutdoorNavigation(
         const std::filesystem::path &basePath,

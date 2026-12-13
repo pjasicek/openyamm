@@ -1,0 +1,68 @@
+123002	Drive the Footman of Baa and his garrison off Dagger Wound Island. Follow the garrison mark on your map.	Rise of Baa	Jadame	123501	123002	OpenYAMM
+123003	Contain the plague on Dagger Wound Island. Hunt the infected marked on your map. Spare the healthy and watch for the dead to rise.	Rise of Baa	Jadame	123501	123003	OpenYAMM
+123004	A Cutthroat carries false quarantine orders in Ravenshore. Stop his signal and defeat the soldiers enforcing the cordon.	Rise of Baa	Jadame	123502	123004	OpenYAMM
+123005	Contain the plague in Ravenshore. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123502	123005	OpenYAMM
+123006	Defeat the Lieutenant of Baa and his patrol in northern Alvar.	Rise of Baa	Jadame	123503	123006	OpenYAMM
+123007	Contain the plague in Alvar. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123503	123007	OpenYAMM
+123008	Hunt down the Oracle of Baa and the cult guards occupying Rust in the Ironsand Desert.	Rise of Baa	Jadame	123504	123008	OpenYAMM
+123009	Contain the plague in the Ironsand Desert. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123504	123009	OpenYAMM
+123010	Defeat the Seer of Baa and his guards in Garrote Gorge.	Rise of Baa	Jadame	123505	123010	OpenYAMM
+123011	Contain the plague in Garrote Gorge. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123505	123011	OpenYAMM
+123012	Drive the Herald of Blight and the occupation force out of Shadowspire.	Rise of Baa	Jadame	123506	123012	OpenYAMM
+123013	Contain the plague in Shadowspire. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123506	123013	OpenYAMM
+123014	A Blighted Druid leads the occupation in Murmurwoods. Defeat the druid and the patrol.	Rise of Baa	Jadame	123507	123014	OpenYAMM
+123015	Contain the plague in Murmurwoods. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123507	123015	OpenYAMM
+123016	Defeat the Bonebreaker Troll and the cult detachment in southeastern Ravage Roaming.	Rise of Baa	Jadame	123508	123016	OpenYAMM
+123017	Contain the plague in Ravage Roaming. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123508	123017	OpenYAMM
+123026	Take back Regna from the Archpriest of Baa and his garrison.	Rise of Baa	Jadame	123513	123026	OpenYAMM
+123027	Contain the plague in Regna. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Jadame	123513	123027	OpenYAMM
+123124	Defeat the Devotee of Baa and the garrison on Emerald Island. Follow the garrison mark on your map.	Rise of Baa	Antagarich	123562	123124	OpenYAMM
+123125	Contain the plague on Emerald Island. Hunt the infected marked on your map. Spare the healthy and watch for the dead to rise.	Rise of Baa	Antagarich	123562	123125	OpenYAMM
+123126	Break up Baa's expedition in Harmondale. Stop the soldier before he signals the goblins and defeat his patrol.	Rise of Baa	Antagarich	123563	123126	OpenYAMM
+123127	Contain the plague in Harmondale. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123563	123127	OpenYAMM
+123128	Defeat the Apostle of Baa and the soldiers occupying Erathia.	Rise of Baa	Antagarich	123564	123128	OpenYAMM
+123129	Contain the plague in Erathia. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123564	123129	OpenYAMM
+123130	Drive the Blighted Druid and the cult patrol from the Tularean Forest.	Rise of Baa	Antagarich	123565	123130	OpenYAMM
+123131	Contain the plague in the Tularean Forest. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123565	123131	OpenYAMM
+123132	Silence the Prophet of Baa and defeat the occupation force in northwestern Deyja.	Rise of Baa	Antagarich	123566	123132	OpenYAMM
+123133	Contain the plague in Deyja. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123566	123133	OpenYAMM
+123134	Defeat the Harbinger of Baa and the garrison in the Bracada Desert.	Rise of Baa	Antagarich	123567	123134	OpenYAMM
+123135	Contain the plague in the Bracada Desert. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123567	123135	OpenYAMM
+123138	Find the Patriarch of Baa and defeat his garrison on Mount Nighon.	Rise of Baa	Antagarich	123569	123138	OpenYAMM
+123139	Contain the plague on Mount Nighon. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123569	123139	OpenYAMM
+123140	Defeat the Ritualist of Baa and the occupation force in the Barrow Downs.	Rise of Baa	Antagarich	123570	123140	OpenYAMM
+123141	Contain the plague in the Barrow Downs. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123570	123141	OpenYAMM
+123144	Defeat the Lieutenant of Baa and his patrol in southeastern Tatalia.	Rise of Baa	Antagarich	123572	123144	OpenYAMM
+123145	Contain the plague in Tatalia. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123572	123145	OpenYAMM
+123146	An Elven Sharpshooter leads the occupiers in northeastern Avlee. Defeat the sharpshooter and the patrol.	Rise of Baa	Antagarich	123573	123146	OpenYAMM
+123147	Contain the plague in Avlee. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123573	123147	OpenYAMM
+123196	Defeat the Dwarf Raider and the cult patrol inside Stone City.	Rise of Baa	Antagarich	123598	123196	OpenYAMM
+123197	Contain the plague in Stone City. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123598	123197	OpenYAMM
+123198	Defeat the Fallen Angel and Baa's garrison in Celeste.	Rise of Baa	Antagarich	123599	123198	OpenYAMM
+123199	Contain the plague in Celeste. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123599	123199	OpenYAMM
+123200	Hunt down the Herald of Pestilence and the cult guards in the Pit.	Rise of Baa	Antagarich	123600	123200	OpenYAMM
+123201	Contain the plague in the Pit. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Antagarich	123600	123201	OpenYAMM
+123280	Drive the Prophet of Ruin and the cult soldiers out of Kriegspire village.	Rise of Baa	Enroth	123640	123280	OpenYAMM
+123281	Contain the plague in Kriegspire. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123640	123281	OpenYAMM
+123282	Defeat the Prelate of Baa and his garrison in Blackshire.	Rise of Baa	Enroth	123641	123282	OpenYAMM
+123283	Contain the plague in Blackshire. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123641	123283	OpenYAMM
+123286	Defeat the Penitent of Baa and the cult patrol in the Frozen Highlands.	Rise of Baa	Enroth	123643	123286	OpenYAMM
+123287	Contain the plague in the Frozen Highlands. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123643	123287	OpenYAMM
+123288	Break the Crimson Inquisitor's garrison in Free Haven. A Disciple and a Ritualist sustain his ward and heal his wounds.	Rise of Baa	Enroth	123644	123288	OpenYAMM
+123289	Contain the plague in Free Haven. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123644	123289	OpenYAMM
+123290	Drive the Coven Witch and the occupation force out of the Mire of the Damned.	Rise of Baa	Enroth	123645	123290	OpenYAMM
+123291	Contain the plague in the Mire of the Damned. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123645	123291	OpenYAMM
+123292	Defeat the Harbinger of Baa and his guards in Silver Cove.	Rise of Baa	Enroth	123646	123292	OpenYAMM
+123293	Contain the plague in Silver Cove. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123646	123293	OpenYAMM
+123294	Hunt down the Disciple of Baa and the cult patrol in Bootleg Bay.	Rise of Baa	Enroth	123647	123294	OpenYAMM
+123295	Contain the plague in Bootleg Bay. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123647	123295	OpenYAMM
+123296	Intercept the plague shipment near Castle Ironfist and defeat its escort. The Footman can sound the alarm.	Rise of Baa	Enroth	123648	123296	OpenYAMM
+123297	Contain the plague in Castle Ironfist. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123648	123297	OpenYAMM
+123300	Drive the Devotee of Baa and the garrison from the Misty Islands.	Rise of Baa	Enroth	123650	123300	OpenYAMM
+123301	Contain the plague in the Misty Islands. Hunt down the infected and spare the healthy townsfolk.	Rise of Baa	Enroth	123650	123301	OpenYAMM
+123302	Defeat the Plague Shepherd and his garrison in New Sorpigal. Follow the garrison mark on your map.	Rise of Baa	Enroth	123651	123302	OpenYAMM
+123303	Contain the plague in New Sorpigal. Hunt the infected marked on your map. Spare the healthy and watch for the dead to rise.	Rise of Baa	Enroth	123651	123303	OpenYAMM
+123304	Stop the Devotee's ritual in Goblinwatch and defeat the cultists guarding the pens.	Rise of Baa	Enroth	123652	123304	OpenYAMM
+123344	Silence the ritual in the Temple of Baa near Castle Ironfist. The Ritualist can call fallen worshippers back to life.	Rise of Baa	Enroth	123672	123344	OpenYAMM
+123354	Defeat the Herald of Baa and his followers in the Supreme Temple on Hermit's Isle. Two priests sustain his ward.	Rise of Baa	Enroth	123677	123354	OpenYAMM
+123370	Repel both waves of the cult's assault on the Oracle of Enroth.	Rise of Baa	Enroth	123685	123370	OpenYAMM

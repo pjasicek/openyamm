@@ -215,10 +215,7 @@ TEST_CASE("Standard teachers sell the masteries a new class's step allows and na
         {"Sharpshooter", "DisarmTraps", SkillMastery::Master, "Deadeye"},
         {"Deadeye", "Bodybuilding", SkillMastery::Master, "Deadeye"},
         {"Deadeye", "FireMagic", SkillMastery::Normal, "Deadeye"},
-        // The Summoner line (Summoning at the Fire teachers: SummonerLayerTests).
-        {"Summoner", "Summoning", SkillMastery::Master, "Conjurer"},
-        {"Conjurer", "Summoning", SkillMastery::Grandmaster, "Archsummoner"},
-        {"Archsummoner", "Summoning", SkillMastery::Grandmaster, ""},
+        // The Summoner line.
         {"Conjurer", "Alchemy", SkillMastery::Grandmaster, "Archsummoner"},
         {"Archsummoner", "Alchemy", SkillMastery::Grandmaster, ""},
     });

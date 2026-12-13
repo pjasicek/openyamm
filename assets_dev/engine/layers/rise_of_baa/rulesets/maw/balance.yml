@@ -1,0 +1,48 @@
+# MAW sizes these bosses from the B row, discarding the authored absolute HP. Leave room for the phases.
+bosses:
+  14257: 2.25  # Shepherd, A tier with a low health ratio
+  14261: 1.25  # Inquisitor, protected by two healers
+  14265: 1.5   # Herald, two seals and a ward
+
+# The Oracle is ordinarily a peaceful room with a [1, 1, 1] band. The two waves now guard the Council's
+# destination. Target Gharik's Forge, before the Memory Crystal castles, on the MM6 progression route.
+band_overrides:
+  oracle.blv: {band: [39, 39, 50], madness_level: 307}
+
+# B rows of the garrison, reserves and scripted reinforcements. Beyond Madness puts them on the local
+# level when they have no ordinary encounter slot. The infected and delayed corpses keep their lower levels.
+madness_map_level_families:
+  - 14000  # BaaFallen
+  - 14001  # BaaPrelate
+  - 14003  # BaaAngel
+  - 14006  # BaaArchpriest
+  - 14009  # BaaFiend
+  - 14021  # BaaDemon
+  - 14027  # BaaHound
+  - 14030  # BaaCultist
+  - 14033  # BaaRitualist
+  - 14036  # BaaApostle
+  - 14039  # BaaHarbinger
+  - 14042  # BaaProphet
+  - 14045  # BaaRecruit
+  - 14048  # BaaSoldier
+  - 14051  # BaaCrossbow
+  - 14054  # BaaElf
+  - 14057  # BaaDruid
+  - 14060  # BaaDwarf
+  - 14063  # BaaVeteran
+  - 14066  # BaaTemplar
+  - 14072  # BaaRat
+  - 14081  # BaaOutlaw
+  - 14084  # BaaVampire
+  - 14087  # BaaTroll
+  - 14090  # BaaGhoul
+  - 14111  # BaaDjinn
+  - 14114  # BaaWraith
+  - 14120  # BaaWitch
+  - 14126  # BaaMonk
+  - 14141  # BaaGoblin
+  - 14144  # BaaSkeleton
+  - 14258  # BaaShepherd
+  - 14261  # BaaInquisitor
+  - 14264  # BaaHerald

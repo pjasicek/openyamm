@@ -1,0 +1,52 @@
+id: rise_of_baa
+name: Rise of Baa
+description: Baa occupies the towns of Enroth, Antagarich and Jadame as a plague spreads across all three continents.
+idRanges:
+  monsters: {begin: 14000, end: 14999}
+  qbits: {begin: 123000, end: 123999}
+tables:
+  - table: monster_data.txt
+    mode: override
+    append: monster_data.append.txt
+    keyColumn: 0
+    headerRow: 1
+  - table: monster_data.txt
+    mode: override
+    path: rulesets/maw/monster_data.txt
+    keyColumn: 0
+    headerRow: 1
+  - table: monster_descriptors.txt
+    mode: override
+    append: monster_descriptors.append.txt
+    keyColumn: 0
+    headerRow: 1
+  - table: bolster_monsters.txt
+    mode: override
+    append: bolster_monsters.append.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: map_stats.txt
+    mode: override
+    path: encounters.txt
+    keyColumn: 0
+    headerRow: 2
+  - table: map_stats.txt
+    mode: override
+    path: rulesets/maw/encounters.txt
+    keyColumn: 0
+    headerRow: 2
+  - table: english/quests.txt
+    mode: override
+    append: quests.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: npc_greet.txt
+    mode: override
+    path: greetings.txt
+    keyColumn: 0
+    headerRow: 0
+  - table: npc_topic_text.txt
+    mode: override
+    path: dialogue.txt
+    keyColumn: 0
+    headerRow: 0

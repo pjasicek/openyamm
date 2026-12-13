@@ -1,0 +1,9 @@
+schema: openyamm.monsterRelations.v1
+factions:
+  baa_occupation:
+    monsters: [14000-14121, 14125-14163, 14254-14265]
+  baa_infected:
+    monsters: [14164-14253]
+relations:
+  - {from: baa_occupation, to: party, relation: short}
+  - {from: baa_infected, to: party, relation: close}

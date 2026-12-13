@@ -70,7 +70,8 @@ spell cast is not: `maw_assassin_attack_spell.yml`); `spawn_actor: {monster_id, 
 `damage_actor: {..., expect: refused}` passes when the hit does nothing (`all: true, spare: N` kills every actor but
 the first N, for a map left almost cleared: `maw_dimension_map_repeat.yml`; `by: monster` makes it a blow from no one
 instead of the party's, for hurting a Summoner's pets, which the party's hits never touch outside friendly fire); and a
-scenario's ruleset takes `friendly_fire: true` (or the option id `friendlyfire`) so hits on townsfolk (and pets) count.
+scenario's ruleset takes `friendly_fire: true` or `false` (option ids `friendlyfire` and `nofriendlyfire`).
+It defaults to on in Standard and off in MAW. Standard always protects Summoner pets.
 A ruleset also takes `bow_disabled: true`
 (or the option ids `nobow` and `bow`, also for `set_ruleset`), MAW's Bow preference, which `assert: {ruleset: {...,
 bow_disabled}}` checks; `assert: {projectiles: {source: party, ...}}` counts the party's live missiles instead of

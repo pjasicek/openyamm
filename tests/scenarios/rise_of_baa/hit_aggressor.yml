@@ -1,0 +1,49 @@
+id: rise_of_baa.hit_aggressor
+title: A wounded Baa guard leads his allies into combat and leaves the infected alone
+world: mm8
+mode: faithful
+tags: [rise_of_baa, mm8, maw, actors, ai, regression]
+steps:
+  # On the south shore, the recruits and an infected start beyond their notice ranges. A party hit
+  # should wake the wounded recruit and his nearby ally, even with MAW friendly fire off. The nearby
+  # infected belongs to another faction. The last recruit is too far from the hit to be alerted.
+  - new_game_flow:
+      start_map: out02.odm
+      ruleset: "maw:maw:free:rise_of_baa"
+  - set_pose: {map: out02.odm, x: 0, y: -4800, z: 81, yaw_degrees: 180, pitch: 0}
+  - console: {line: config toggle invisible}
+  - spawn_actor: {monster_id: 14044, x: -4400, y: -4800, z: 1}
+  - spawn_actor: {monster_id: 14044, x: -4700, y: -4500, z: 1}
+  - spawn_actor: {monster_id: 14204, x: -4700, y: -4800, z: 1}
+  - spawn_actor: {monster_id: 14044, x: 3500, y: -4800, z: 1}
+  - advance_runtime: {seconds: 3}
+  - console: {line: config toggle invisible}
+  - advance_runtime: {seconds: 4}
+  - assert:
+      actor_visible:
+        actor_index: last-3
+        combat_targeting_party: false
+        has_detected_party: false
+        near: {x: -4400, y: -4800, max_distance: 200}
+  - assert: {actor_visible: {actor_index: last-2, combat_targeting_party: false}}
+  - assert: {actor_visible: {actor_index: last-1, combat_targeting_party: false}}
+  - assert: {actor_visible: {actor_index: last, combat_targeting_party: false}}
+  - damage_actor: {actor_index: last-3, amount: 1}
+  - advance_runtime: {seconds: 1}
+  - save_game: {name: baa_hit}
+  - load_game: {name: baa_hit}
+  - advance_runtime: {seconds: 5}
+  - assert:
+      actor_visible:
+        actor_index: last-3
+        combat_targeting_party: true
+        far: {x: -4400, y: -4800, min_distance: 1000}
+        hostile_to_party: true
+  - assert:
+      actor_visible:
+        actor_index: last-2
+        combat_targeting_party: true
+        far: {x: -4700, y: -4500, min_distance: 1000}
+        hostile_to_party: true
+  - assert: {actor_visible: {actor_index: last-1, combat_targeting_party: false, hostile_to_party: true}}
+  - assert: {actor_visible: {actor_index: last, combat_targeting_party: false, hostile_to_party: true}}

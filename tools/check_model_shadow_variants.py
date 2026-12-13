@@ -17,7 +17,8 @@ def main():
         shadowed = (args.directory / f"{name}_shadow.bin").read_bytes()
         assert ordinary[:3] == shadowed[:3] == b"FSH", f"{name}: invalid fragment shader"
         assert ordinary[:12] == shadowed[:12], f"{name}: vertex/fragment interfaces differ"
-        for binding in (b"u_sunShadowParams", b"u_sunShadowMatrices", b"s_sunShadowNear", b"s_sunShadowFar"):
+        # All three cascades share a single tiled texture (sun_shadows.sh).
+        for binding in (b"u_sunShadowParams[4]", b"u_sunShadowMatrices[3]", b"sampler2D s_sunShadow;"):
             assert binding not in ordinary, f"{name}: ordinary scenes still carry {binding!r}"
             assert binding in shadowed, f"{name}: shadow receiver missing {binding!r}"
     print(f"Verified {len(names)} receiver-free/shadowed GLSL pairs with matching interfaces.")

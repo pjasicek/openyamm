@@ -646,7 +646,9 @@ def extract_lua_file(template, path, domain):
         shown.update(index for index, (start, _, _) in enumerate(literals) if start == match.end())
     # Xeen's helper tables: a riddle's or a toll's question, its pay and fight answers, a closed mirror's text.
     # Hesper's data (hesper_data.lua): the Lantern's lines, `lantern = "..."`.
-    named_text = r"\b(?:targetName|title|hint|destinationName|completionText|effect|question|pay|fight|closedText|lantern)" \
+    # Rise of Baa map orders also carry the warnings, alarms and victory messages shown by the shared script.
+    named_text = r"\b(?:targetName|title|hint|destinationName|completionText|effect|question|pay|fight|closedText|" \
+                 r"lantern|warning|alarm|victory)" \
                  r"\s*=\s*(?=[\"'])"
     for match in re.finditer(named_text, text):
         shown.update(index for index, (start, _, _) in enumerate(literals) if start == match.end())
@@ -686,6 +688,7 @@ def extract_lua_file(template, path, domain):
 def extract_lua(template):
     sources = [(path, "engine") for folder in (ENGINE / "events", ENGINE / "scripts", ENGINE / "behaviors")
                for path in folder.rglob("*.lua")]
+    sources += [(path, "engine") for path in (ENGINE / "layers").rglob("*.lua")]
     sources += [(path, "engine") for path in (ENGINE / "rulesets").rglob("*.lua")]
     for world in sorted(WORLDS.iterdir()):
         if world.is_dir() and (world / "events").is_dir():
@@ -1371,6 +1374,12 @@ NOT_SHOWN = re.compile(r"std::cout|std::cerr|TRACE|Trace|trace|throw |error\s*=|
 
 def cmd_check(arguments):
     problems = 0
+    # The language list shows every pack's native name in every interface language.
+    names = set("0123456789")
+    for path in LANGUAGES.glob("*/language.yml"):
+        descriptor = yaml.safe_load(read_text(path))
+        names.update(descriptor["name"])
+        names.update(descriptor.get("english_name", ""))
     for language in language_ids(arguments.languages):
         files = load_language(language)
         characters = collections.Counter()
@@ -1401,17 +1410,24 @@ def cmd_check(arguments):
             write_text_file(arguments.charset, "".join(sorted(listed)))
             print(f"{language}: {len(listed)} characters written to {arguments.charset}")
         coverage = font_coverage(language)
-        if coverage and characters:
-            lacking = collections.Counter()
-            for character, count in characters.items():
-                if ord(character) < 32:
-                    continue
-                for face, drawable in coverage.items():
-                    if ord(character) not in drawable:
-                        lacking[face] += 1
-            for face, count in sorted(lacking.items()):
+        # These two faces only render specific labels (MainMenuScreen and CombatFloatingText).
+        labels = ("English", "{language} (download {size} MB)")
+        text = {label: label for label in (*labels, "Miss")}
+        for _, entries in files.values():
+            for entry in entries:
+                if entry.msgid in text and not entry.context and not entry.obsolete and entry.translated():
+                    text[entry.msgid] = entry.msgstr[0]
+        required = {
+            "menu_language_names": names | set("".join(text[label] for label in labels)),
+            "combat_numbers": set("0123456789Miss" + text["Miss"]),
+        }
+        for face in sorted(coverage.keys() | required.keys()):
+            drawable = coverage.get(face, set())
+            used = required.get(face, characters)
+            missing = sorted(c for c in used if ord(c) >= 32 and ord(c) not in drawable)
+            if missing:
                 problems += 1
-                print(f"{language}: font {face} lacks {count} of the {len(characters)} characters the translations use")
+                print(f"{language}: font {face} lacks {len(missing)} of {len(used)} characters: {''.join(missing[:20])}")
     # Lua sentences joined from pieces, and C++ sentences shown without tr().
     template = Template()
     extract_lua(template)

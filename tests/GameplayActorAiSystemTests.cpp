@@ -2,10 +2,13 @@
 
 #include "engine/TextTable.h"
 #include "game/StringUtils.h"
+#include "game/events/EventRuntime.h"
 #include "game/gameplay/GameplayActorAiSystem.h"
+#include "game/gameplay/ActorTargetGroups.h"
 #include "game/gameplay/ActorVocalizationRules.h"
 #include "game/gameplay/GameplayActorService.h"
 #include "game/gameplay/MonsterSpellSupport.h"
+#include "game/rules/MonsterRules.h"
 #include "game/tables/MonsterTable.h"
 #include "game/tables/SpellTable.h"
 
@@ -292,6 +295,37 @@ TEST_CASE("shared actor AI drops an invisible party target")
     CHECK_FALSE(update.attackRequest.has_value());
 }
 
+TEST_CASE("rebel guards are capped by troop numbers and retain any weaker stats")
+{
+    using namespace OpenYAMM::Game;
+    MonsterTable table;
+    std::vector<std::string> commander = makeActorServiceMonsterStatsRow(4);
+    commander[4] = "50";
+    commander[5] = "12";
+    REQUIRE(table.loadStatsFromRows({makeActorServiceMonsterStatsRow(1), commander}));
+    const GameplayBolsterRuntimeContext context = {.pMonsterTable = &table};
+    const int16_t opponents[] = {4, 1, 1, 1};
+    GameplayMonsterBolsterResult guard = {};
+    guard.maxHp = 100;
+    guard.armorClass = 20;
+    guard.attack1DamageDiceRolls = 2;
+    guard.attack1DamageDiceSides = 8;
+    guard.attack2DamageDiceRolls = 1;
+    guard.attack2DamageDiceSides = 2;
+
+    const MonsterRules rules;
+    rules.limitGuardStrength(guard, 20, context, opponents);
+    CHECK(guard.maxHp == 20);
+    CHECK(guard.armorClass == 3);
+    CHECK(guard.rulesetFacts.level == 1);
+    CHECK(guard.attack1DamageDiceRolls * (guard.attack1DamageDiceSides + 1) * 0.5 + guard.attack1DamageBonus <= 1.875);
+    CHECK(guard.attack2DamageDiceSides == 2);
+
+    guard.maxHp = 8;
+    rules.limitGuardStrength(guard, 20, context, opponents);
+    CHECK(guard.maxHp == 8);
+}
+
 TEST_CASE("shared actor service lets hostile actors target party controlled actors in the same group")
 {
     MonsterTable monsterTable = {};
@@ -474,6 +508,149 @@ TEST_CASE("shared actor service ends a monster's grudge with the Berserk that ca
     // A map's relation row keeps a grudge alive as a faction feud does.
     const std::unordered_map<uint32_t, int32_t> overrides = {{GameplayActorService::relationOverrideKey(1, 1), 4}};
     CHECK(service.resolveActorTargetPolicy(packMate, berserkActor, &overrides).canTarget);
+}
+
+TEST_CASE("guard orders follow live allegiance and only the assigned enemy group")
+{
+    using namespace OpenYAMM::Game;
+    MonsterTable table;
+    REQUIRE(table.loadStatsFromRows({makeActorServiceMonsterStatsRow(1), makeActorServiceMonsterStatsRow(4)}));
+    GameplayActorService service;
+    service.bindTables(&table, nullptr);
+    GameplayActorTargetPolicyState guard;
+    guard.actorId = 1;
+    guard.monsterId = 1;
+    guard.relationMonsterId = 7;
+    guard.group = 55;
+    GameplayActorTargetPolicyState soldier;
+    soldier.actorId = 2;
+    soldier.monsterId = 4;
+    soldier.group = 123124;
+    soldier.hostileToParty = true;
+    EventRuntimeState events;
+    auto &orders = events.monsterRelationOverrides;
+    orders[GameplayActorService::guardEnemyGroupKey(55)] = 123124;
+    CHECK(service.actorAttackLevel(&events, 55, 123124, 28, 4) == 4);
+    CHECK(service.actorAttackLevel(&events, 55, 123125, 28, 4) == 28);
+    CHECK(service.actorAttackLevel(&events, 55, 123124, 3, 4) == 3);
+    CHECK_FALSE(service.resolveActorTargetPolicy(guard, soldier).canTarget);
+    CHECK(service.resolveActorTargetPolicy(guard, soldier, &orders).relationToTarget == 1);
+    CHECK_FALSE(service.resolveActorTargetPolicy(soldier, guard, &orders).canTarget);
+    soldier.lastActorAttackerId = guard.actorId;
+    CHECK(service.resolveActorTargetPolicy(soldier, guard, &orders).canTarget);
+    guard.hostileToParty = true;
+    CHECK_FALSE(service.resolveActorTargetPolicy(guard, soldier, &orders).canTarget);
+    CHECK_FALSE(service.resolveActorTargetPolicy(soldier, guard, &orders).canTarget);
+
+    ActorTargetGroups groups;
+    groups.add(0, guard);
+    guard.hostileToParty = false;
+    groups.add(1, guard);
+    soldier.hostileToParty = false;
+    groups.add(2, soldier);
+    CHECK_FALSE(service.resolveActorTargetPolicy(guard, soldier, &orders).canTarget);
+    soldier.hostileToParty = true;
+    groups.add(3, soldier);
+    CHECK_FALSE(groups.restrictedTargets(guard, service, &orders).has_value());
+    soldier.group = 123125;
+    CHECK_FALSE(service.resolveActorTargetPolicy(guard, soldier, &orders).canTarget);
+    soldier.group = 123124 & 0x7FFF;
+    CHECK_FALSE(service.resolveActorTargetPolicy(guard, soldier, &orders).canTarget);
+}
+
+TEST_CASE("a peaceful pack only checks individual targets until a relation changes")
+{
+    using namespace OpenYAMM::Game;
+    GameplayActorService service;
+    GameplayActorTargetPolicyState monster;
+    monster.monsterId = 1;
+    monster.hostileToParty = true;
+    monster.group = 5;
+    GameplayActorTargetPolicyState other = monster;
+    other.group = 6;
+    other.relationMonsterId = 4;
+
+    ActorTargetGroups peaceful;
+    peaceful.add(0, monster);
+    peaceful.add(1, other);
+    const auto none = peaceful.restrictedTargets(monster, service, nullptr);
+    REQUIRE(none.has_value());
+    CHECK(none->empty());
+
+    // Both still hate the party. A map event makes only group 5 attack row 4 on the next step.
+    const std::unordered_map<uint32_t, int32_t> overrides = {
+        {GameplayActorService::relationOverrideKey(GameplayActorService::relationGroupSide(5), 4), 4}};
+    ActorTargetGroups feud;
+    feud.add(0, monster);
+    feud.add(1, other);
+    REQUIRE(service.resolveActorTargetPolicy(monster, other, &overrides).canTarget);
+    CHECK_FALSE(feud.restrictedTargets(monster, service, &overrides).has_value());
+    REQUIRE(feud.restrictedTargets(other, service, &overrides).has_value());
+    other.lastActorAttackerId = monster.actorId;
+    CHECK_FALSE(feud.restrictedTargets(other, service, &overrides).has_value());
+}
+
+TEST_CASE("group filtering preserves every eligible target in map order, including pets and controlled monsters")
+{
+    using namespace OpenYAMM::Game;
+    MonsterTable table;
+    REQUIRE(table.loadStatsFromRows({makeActorServiceMonsterStatsRow(1), makeActorServiceMonsterStatsRow(4)}));
+    REQUIRE(table.loadRelationsFromRows({
+        {"", "Party", "Gargoyle", "Ghost"},
+        {"Party", "0", "4", "4"},
+        {"Gargoyle", "0", "0", "4"},
+        {"Ghost", "0", "0", "0"},
+    }));
+    GameplayActorService service;
+    service.bindTables(&table, nullptr);
+    std::vector<GameplayActorTargetPolicyState> actors(9);
+    for (size_t i = 0; i < actors.size(); ++i)
+    {
+        actors[i].actorId = uint32_t(i);
+        actors[i].monsterId = 1;
+        actors[i].hostileToParty = true;
+    }
+    actors[1].controlMode = GameplayActorControlMode::Reanimated;
+    actors[2].monsterId = 4;
+    actors[3].petKind = SummonedPetKind::Beast;
+    actors[4].controlMode = GameplayActorControlMode::Berserk;
+    actors[5].controlMode = GameplayActorControlMode::Charm;
+    actors[6].controlMode = GameplayActorControlMode::Enslaved;
+    actors[7].controlMode = GameplayActorControlMode::ControlUndead;
+    actors[8].lastActorAttackerId = actors[2].actorId;
+
+    ActorTargetGroups groups;
+    for (size_t i = 0; i < actors.size(); ++i)
+    {
+        groups.add(i, actors[i]);
+    }
+    for (size_t i = 0; i < actors.size(); ++i)
+    {
+        const auto restricted = groups.restrictedTargets(actors[i], service, nullptr);
+        if (i != 0)
+        {
+            CHECK_FALSE(restricted.has_value());
+            continue;
+        }
+        REQUIRE(restricted.has_value());
+        std::vector<size_t> expected;
+        std::vector<size_t> actual;
+        for (size_t j = 0; j < actors.size(); ++j)
+        {
+            if (service.resolveActorTargetPolicy(actors[i], actors[j]).canTarget)
+            {
+                expected.push_back(j);
+            }
+        }
+        for (size_t j : *restricted)
+        {
+            if (service.resolveActorTargetPolicy(actors[i], actors[j]).canTarget)
+            {
+                actual.push_back(j);
+            }
+        }
+        CHECK(actual == expected);
+    }
 }
 
 TEST_CASE("shared actor service notices the party within the relation's range until engaged (OY-605)")
@@ -2679,6 +2856,54 @@ TEST_CASE("shared actor AI leaves victim audio to resolved melee combat")
     REQUIRE(result.actorUpdates.front().attackRequest);
     CHECK(result.actorUpdates.front().attackRequest->kind == OpenYAMM::Game::ActorAiAttackRequestKind::ActorMelee);
     CHECK(result.audioRequests.empty());
+}
+
+TEST_CASE("compact background stands preserve idle clocks and the order of full AI decisions")
+{
+    GameplayActorAiSystem system;
+    ActorAiFrameFacts frame = makeFrame();
+    frame.fixedStepSeconds = 1.0f / 128.0f;
+    OpenYAMM::Game::BackgroundIdleSteps idle;
+    ActorAiFrameFacts reference = frame;
+    for (size_t index = 0; index < 5; ++index)
+    {
+        ActorAiFacts actor = makeActor(index, 100);
+        actor.world.active = false;
+        actor.runtime.animationTimeTicks = float(index + 12);
+        actor.runtime.animationState = index % 2 ? ActorAiAnimationState::Bored : ActorAiAnimationState::Standing;
+        actor.runtime.actionSeconds = index == 2 ? frame.fixedStepSeconds : 0.25f;
+        reference.backgroundActors.push_back(actor);
+        const bool held = idle.hold(index, frame, actor.runtime.animationState,
+            actor.runtime.actionSeconds, actor.runtime.animationTimeTicks);
+        CHECK_EQ(held, index != 2);
+        if (!held)
+        {
+            frame.backgroundActors.push_back(actor);
+        }
+    }
+    frame.activeActors = reference.activeActors = {makeActor(5, 100)};
+    const auto full = system.updateActors(reference);
+    const auto compact = system.updateActors(frame);
+    REQUIRE_EQ(full.actorUpdates.size(), 6);
+    REQUIRE_EQ(compact.actorUpdates.size(), 2);
+    for (const auto &expected : full.actorUpdates)
+    {
+        const auto *pActual = idle.next(compact);
+        REQUIRE(pActual != nullptr);
+        CHECK_EQ(idle.isHold(*pActual), (expected.actorIndex < 5 && expected.actorIndex != 2));
+        CHECK(pActual->actorIndex == expected.actorIndex);
+        CHECK(pActual->state.motionState == expected.state.motionState);
+        CHECK(pActual->state.actionSeconds == expected.state.actionSeconds);
+        CHECK(pActual->state.idleDecisionSeconds == expected.state.idleDecisionSeconds);
+        CHECK(pActual->animation.animationState == expected.animation.animationState);
+        CHECK(pActual->animation.animationTimeTicks == expected.animation.animationTimeTicks);
+        CHECK(pActual->movementIntent.action == expected.movementIntent.action);
+        CHECK(pActual->movementIntent.clearVelocity == expected.movementIntent.clearVelocity);
+    }
+    CHECK(idle.next(compact) == nullptr);
+    CHECK_FALSE(idle.hold(1, frame, ActorAiAnimationState::Walking, 0.5f, 0));
+    frame.turnBased.mode = OpenYAMM::Game::ActorTurnBasedMode::Hold;
+    CHECK_FALSE(idle.hold(1, frame, ActorAiAnimationState::Standing, 0.5f, 0));
 }
 
 TEST_CASE("shared actor AI fidgets and vocalizes on decisions in active and background paths")

@@ -179,7 +179,8 @@ private:
     bool ensureCommonGameDataLoaded();
     // Loads the common data under this ruleset's tables when they are not the loaded ones. Tear the session down
     // first: the reload replaces the tables that runtimes and screens point into.
-    bool activateRuleset(const std::string &rulesetId, std::string &error);
+    bool activateRuleset(const std::string &rulesetId, std::string &error,
+        AdventureScenario scenario = AdventureScenario::Original);
     // The pause menu's Rules tab: what the ruleset lets change mid-game.
     bool applyRulesetOptions(const RulesetOptions &options, std::string &error);
     bool mutatorsLocked() const;

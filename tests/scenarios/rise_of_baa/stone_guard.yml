@@ -1,0 +1,24 @@
+id: rise_of_baa.stone_guard
+title: Stone City defenders engage the remaining occupation under MAW
+world: mm7
+mode: faithful
+tags: [rise_of_baa, mm7, maw, ai]
+steps:
+  - new_game_flow: {start_map: 7d24.blv, ruleset: "maw:maw:free:rise_of_baa"}
+  - set_pose: {map: 7d24.blv, x: -640, y: -1450, z: 0, yaw_degrees: 90}
+  - console: {line: config toggle invisible}
+  - damage_actor: {all: true, monster_ids: [14059, 14048, 14033, 14047], amount: 100000}
+  - lua_event:
+      source: |
+        SetValue(Gold, 1000)
+        local penitent = evt.GetMapVar("BaaPost123196_6")
+        assert(evt.SetMapActorPosition(penitent, -490, -1152, 0))
+        evt.SetMapActorHp(penitent, 1)
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: 29, max_hp: 148, hostile_to_party: false}}
+  - assert: {actor_count: {monster_id: 14126, hostile: true, min: 1}}
+  - damage_actor: {all: true, monster_ids: [14060], amount: 100000}
+  - assert: {actor_visible: {actor_index: 29, max_hp: 94}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: 29, max_hp: 148, hostile_to_party: false}}
+  - assert: {qbit_set: [123196], qbit_clear: [123197], gold: 1650}

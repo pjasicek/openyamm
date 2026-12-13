@@ -117,9 +117,8 @@ enum class ClassTraitKind
     Malus,
 };
 
-// A layer package, engine/layers/<id>/layer.yml (devdocs/GAME_MODES.md): content every game plays with beside its
-// ruleset (rulesetLayers), such as the Summoner class. Its tables use ruleset.yml's format and apply after the active
-// ruleset's, the layers in id order.
+// An engine/layers/<id>/layer.yml package. Tables use the ruleset patch format. The active ruleset applies first,
+// followed by the permanent layers (rulesetLayers), then the optional adventure scenario.
 struct LayerDefinition
 {
     // One of a class's traits (`traits`): English with {placeholders} (ClassTraits.h), a rule, bonus or malus, for every
@@ -147,6 +146,7 @@ struct LayerDefinition
     std::string description;
     // A patch whose path lies under rulesets/<ruleset id>/ applies only under that ruleset.
     std::vector<RulesetTableContribution> tables;
+    std::vector<ContentIdRangeDefinition> idRanges;
     // The class kinds the layer adds that follow another kind's promotion quests (`promotion_lines`: kind -> kind).
     std::map<uint32_t, uint32_t> promotionLines;
     std::vector<OfferedClass> classes;

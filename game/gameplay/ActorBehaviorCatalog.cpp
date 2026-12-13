@@ -199,7 +199,8 @@ bool parseTactics(const YAML::Node &node, ActorTacticsFacts &tactics, std::strin
 bool ActorBehaviorCatalog::load(
     const Engine::AssetFileSystem &assetFileSystem,
     const std::string &worldId,
-    std::string &error)
+    std::string &error,
+    const std::string &scenarioRoot)
 {
     clear();
     m_worldId = worldId;
@@ -210,6 +211,11 @@ bool ActorBehaviorCatalog::load(
     }
 
     if (!worldId.empty() && !loadDocument(assetFileSystem, "worlds/" + worldId + "/behaviors.yml", false, error))
+    {
+        return false;
+    }
+
+    if (!scenarioRoot.empty() && !loadDocument(assetFileSystem, scenarioRoot + "behaviors.yml", false, error))
     {
         return false;
     }
@@ -354,6 +360,7 @@ void ActorBehaviorCatalog::clear()
     m_monsterDefaults.clear();
     m_monsterTactics.clear();
     m_monsterMm9AiProfiles.clear();
+    m_tacticsOrProfile.clear();
 }
 
 void ActorBehaviorCatalog::setLibrary(const std::string &sourcePath, const std::string &source)
@@ -409,15 +416,30 @@ bool ActorBehaviorCatalog::hasMonsterDefaults() const
     return !m_monsterDefaults.empty();
 }
 
+void ActorBehaviorCatalog::markTacticsOrProfile(int16_t monsterId)
+{
+    const size_t index = uint16_t(monsterId);
+    if (m_tacticsOrProfile.size() <= index)
+    {
+        m_tacticsOrProfile.resize(index + 1);
+    }
+    m_tacticsOrProfile[index] = true;
+}
+
 void ActorBehaviorCatalog::setMonsterTactics(int16_t monsterId, const ActorTacticsFacts &tactics)
 {
     m_monsterTactics[monsterId] = tactics;
+    markTacticsOrProfile(monsterId);
 }
 
 bool ActorBehaviorCatalog::applyMonsterModifiers(const MonsterModifierTable &modifiers, std::string &error)
 {
     for (const auto &[monsterId, set] : modifiers.sets())
     {
+        if (set.mm9Ai || set.skirmisher || set.reposition || set.kitesParty)
+        {
+            markTacticsOrProfile(monsterId);
+        }
         // Kept apart from the tactics: an MM9 profile alone must not give its monster tactics (their turret aim and
         // presentation), so MM9 monsters behave as before until the AI reads it.
         if (set.mm9Ai)

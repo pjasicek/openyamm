@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace OpenYAMM::Engine
 {
@@ -30,7 +31,8 @@ struct ActorBehaviorDefinition
 class ActorBehaviorCatalog
 {
 public:
-    bool load(const Engine::AssetFileSystem &assetFileSystem, const std::string &worldId, std::string &error);
+    bool load(const Engine::AssetFileSystem &assetFileSystem, const std::string &worldId, std::string &error,
+        const std::string &scenarioRoot = {});
 
     void clear();
     void setLibrary(const std::string &sourcePath, const std::string &source);
@@ -55,8 +57,15 @@ public:
     // The MM9 AI profile of a monster row (modifier mm9_ai), null for every other monster.
     const Mm9AiProfile *mm9AiProfileForMonster(int16_t monsterId) const;
     bool hasMm9AiProfiles() const;
+    // Both idle simulation and hidden models need only membership, once per actor.
+    bool hasTacticsOrProfile(int16_t monsterId) const
+    {
+        const size_t index = uint16_t(monsterId);
+        return index < m_tacticsOrProfile.size() && m_tacticsOrProfile[index];
+    }
 
 private:
+    void markTacticsOrProfile(int16_t monsterId);
     bool loadDocument(
         const Engine::AssetFileSystem &assetFileSystem,
         const std::string &virtualPath,
@@ -70,5 +79,6 @@ private:
     std::unordered_map<int16_t, std::string> m_monsterDefaults;
     std::unordered_map<int16_t, ActorTacticsFacts> m_monsterTactics;
     std::unordered_map<int16_t, Mm9AiProfile> m_monsterMm9AiProfiles;
+    std::vector<bool> m_tacticsOrProfile;
 };
 }

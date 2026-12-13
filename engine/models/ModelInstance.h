@@ -128,6 +128,8 @@ public:
     // Fraction of a flash colour mixed over the instance's skinned draws (a creature hit), 0 = none.
     bool setHitFlash(ModelInstanceHandle handle, float amount);
     float hitFlash(ModelInstanceHandle handle) const;
+    bool setInfected(ModelInstanceHandle handle, bool infected);
+    bool infected(ModelInstanceHandle handle) const;
     // Multiplier of the emission of the instance's skinned draws (a creature's frenzy glow), 1 = as authored.
     bool setEmissionMultiplier(ModelInstanceHandle handle, float multiplier);
     float emissionMultiplier(ModelInstanceHandle handle) const;
@@ -213,6 +215,7 @@ private:
         bool visible = true;
         uint32_t outlineColorAbgr = 0;
         float hitFlash = 0.0f;
+        bool infected = false;
         float emissionMultiplier = 1.0f;
         std::optional<std::array<float, 3>> regionRecolor;
         std::optional<ModelBurn> burn;

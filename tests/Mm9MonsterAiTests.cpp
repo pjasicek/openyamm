@@ -424,6 +424,9 @@ TEST_CASE("MM9 profiles reach the AI facts without giving their monsters tactics
 
     ActorBehaviorRuntime runtime;
     runtime.bind(&catalog, nullptr);
+    CHECK(runtime.needsBackgroundFacts(9168));
+    CHECK(runtime.needsBackgroundFacts(9183));
+    CHECK_FALSE(runtime.needsBackgroundFacts(10001));
     ActorAiFrameFacts facts = {};
     facts.fixedStepSeconds = 1.0f / 128.0f;
     ActorAiFacts swimmer = {};

@@ -136,7 +136,7 @@ public:
     const DoomfallOptions &mapDoomfall() const { return m_mapDoomfall; }
     DoomfallOptions savedMapDoomfall(const std::string &mapFileName) const;
     void setMapDoomfall(const DoomfallOptions &options);
-    // The rules the ruleset plays by; null for Standard.
+    // The current game shares its combat preferences across its parties.
     const GameRules *rulesetGameRules() const;
     // A co-op session (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Co-op rules"): the world belongs to
     // several players, so nothing this game shows may stop it. Its own screens (inventory, spellbook, journal,
@@ -804,6 +804,8 @@ private:
     float m_gameMinutes = 9.0f * 60.0f;
     RulesetSelection m_ruleset;
     DoomfallOptions m_mapDoomfall;
+    struct StandardRules;
+    std::unique_ptr<StandardRules> m_pStandardRules;
     std::unique_ptr<MawRules> m_pMawRules;
     uint64_t m_randomRootSeed = 0;
     bool m_mapVisitSeedsFromRootSeed = false;

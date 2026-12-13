@@ -5735,8 +5735,11 @@ int luaSetMapActorHp(lua_State *pLuaState)
         : nullptr;
     const lua_Integer actorIndex = luaL_checkinteger(pLuaState, 1);
     const lua_Integer hp = luaL_checkinteger(pLuaState, 2);
+    // Both scene runtimes hold full-width HP and clamp to the actor's current maximum. A legacy 16-bit
+    // ceiling here could turn a scripted heal into damage on a high-level MAW monster.
+    const int value = int(std::clamp<lua_Integer>(hp, 1, std::numeric_limits<int>::max()));
     lua_pushboolean(pLuaState, pSceneEventContext != nullptr && actorIndex >= 0
-        && pSceneEventContext->setMapActorHp(size_t(actorIndex), int(std::clamp<lua_Integer>(hp, 1, 32767))));
+        && pSceneEventContext->setMapActorHp(size_t(actorIndex), value));
     return 1;
 }
 
@@ -5859,6 +5862,42 @@ int luaTurnGroup(lua_State *pLuaState)
 }
 
 // evt.GetMapActorMonsterId(actorIndex): the resolved monster table row, including for a corpse.
+// Living, peaceful villagers. Exclude named and quest actors from population-based encounters.
+int luaGetMapPeasants(lua_State *pLuaState)
+{
+    const auto *pWorld = dynamic_cast<const IGameplayWorldRuntime *>(
+        readonlySceneEventContext(executionContextFromLua(pLuaState)));
+    const MonsterTable *pTable = pWorld != nullptr ? pWorld->monsterTable() : nullptr;
+    lua_newtable(pLuaState);
+    if (pTable == nullptr)
+    {
+        return 1;
+    }
+
+    lua_Integer count = 0;
+    for (size_t index = 0; index < pWorld->mapActorCount(); ++index)
+    {
+        GameplayActorRulesView actor;
+        if (!pWorld->actorRulesView(index, actor) || actor.isDead || actor.isInvisible || actor.currentHp <= 0
+            || actor.hostileToParty || actor.partyAlly)
+        {
+            continue;
+        }
+
+        const MonsterTable::MonsterStatsEntry *pStats = pTable->findStatsById(actor.monsterId);
+        if (pStats != nullptr && pStats->hasKind(MonsterKind::Peasant))
+        {
+            const auto facts = pWorld->partyAttackActorFacts(index, false);
+            if (facts && !facts->protectedFromExecution)
+            {
+                lua_pushinteger(pLuaState, lua_Integer(index));
+                lua_rawseti(pLuaState, -2, ++count);
+            }
+        }
+    }
+    return 1;
+}
+
 int luaGetMapActorMonsterId(lua_State *pLuaState)
 {
     const auto *pWorld = dynamic_cast<const IGameplayWorldRuntime *>(
@@ -9583,6 +9622,37 @@ int luaGetNpcTopic(lua_State *pLuaState)
     return 1;
 }
 
+int luaSetGuardEnemyGroup(lua_State *pLuaState)
+{
+    const lua_Integer guard = luaL_checkinteger(pLuaState, 1);
+    const lua_Integer enemy = luaL_checkinteger(pLuaState, 2);
+    luaL_argcheck(pLuaState, guard > 0 && guard <= 0x7FFF, 1, "guard group must be 1-32767");
+    luaL_argcheck(pLuaState, enemy >= 0 && enemy <= std::numeric_limits<int32_t>::max() && enemy != guard,
+        2, "expected a different enemy group or zero to clear");
+
+    if (EventRuntimeState *pState = writableRuntimeState(pLuaState))
+    {
+        const uint32_t key = GameplayActorService::guardEnemyGroupKey(uint32_t(guard));
+        if (enemy == 0)
+        {
+            if (!pState->monsterRelationOverrides.erase(key))
+            {
+                return 0;
+            }
+        }
+        else
+        {
+            pState->monsterRelationOverrides[key] = int32_t(enemy);
+        }
+        LuaExecutionContext *pContext = executionContextFromLua(pLuaState);
+        if (auto *pWorld = dynamic_cast<IGameplayWorldRuntime *>(pContext->pSceneEventContext))
+        {
+            pWorld->refreshRulesetMonsters(uint32_t(guard));
+        }
+    }
+    return 0;
+}
+
 int luaSetMonsterRelation(lua_State *pLuaState)
 {
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
@@ -9775,10 +9845,13 @@ bool luaValueToYaml(lua_State *pLuaState, int index, int depth, YAML::Node &node
 }
 
 // evt.SummonMonstersById{monster, x, y, z, count = n | {min, max}, tiers = {A, B, C}, radius, group, name,
-// hpScale, levelBonus, boss, speed, item, hostile, peaceful, loot, seed, yawDegrees, patrol = {{x, y, z}, ...},
-// mm9 = {...}, effect, effectScale}: MAW's pseudoSpawnpoint. hostile = false keeps the row's hostility, as a placed
-// monster's (an aggressive row attacks on sight); peaceful = true: no hostility at all until provoked. patrol and mm9 are a scene actor's patrol and mm9_ai (the MM9
-// placement: its wander path, script and ScriptParams, such as script_params = "1" for a Greater Demon's spawn-in),
+// hpScale, levelBonus, boss, speed, item, hostile, peaceful, loot, transient, seed, yawDegrees, nearActor,
+// patrol = {{x,y,z}, ...}, mm9 = {...}, effect, effectScale}: MAW's pseudoSpawnpoint. nearActor replaces x, y,
+// z and radius with a checked spot beside a map actor. transient = true excludes scripted indoor summons
+// from the original dungeon population even on first fill. hostile = false keeps the row's hostility, as a placed
+// monster's (an aggressive row attacks on sight). peaceful = true suppresses hostility until provoked.
+// patrol and mm9 are a scene actor's patrol and mm9_ai (its wander path, script and ScriptParams,
+// such as script_params = "1" for a Greater Demon's spawn-in),
 // given to every monster. effect is a world effect played where each monster stands as it appears (MM9's
 // DoClientFX on a spawned creature: an Imp gate's blue fire). Returns the count placed and their actor indices.
 int luaSummonMonstersById(lua_State *pLuaState)
@@ -9800,6 +9873,14 @@ int luaSummonMonstersById(lua_State *pLuaState)
     request.y = luaNumberField(pLuaState, 1, "y", 0.0f);
     request.z = luaNumberField(pLuaState, 1, "z", 0.0f);
     request.radius = float(luaIntegerField(pLuaState, 1, "radius", 256));
+    lua_getfield(pLuaState, 1, "nearActor");
+    if (!lua_isnil(pLuaState, -1))
+    {
+        const lua_Integer index = luaL_checkinteger(pLuaState, -1);
+        luaL_argcheck(pLuaState, index >= 0, 1, "nearActor must be a nonnegative map actor index");
+        request.nearActor = size_t(index);
+    }
+    lua_pop(pLuaState, 1);
     request.group = luaUnsignedField(pLuaState, 1, "group", 0);
     request.uniqueNameIndex = luaIntegerField(pLuaState, 1, "name", 0);
     request.levelBonus = luaIntegerField(pLuaState, 1, "levelBonus", 0);
@@ -9807,6 +9888,7 @@ int luaSummonMonstersById(lua_State *pLuaState)
     request.hostile = luaBooleanField(pLuaState, 1, "hostile", true);
     // peaceful: no hostility until provoked, whatever the row's (hostile = false keeps the row's, as a placed monster).
     request.peaceful = luaBooleanField(pLuaState, 1, "peaceful", false);
+    request.transient = luaBooleanField(pLuaState, 1, "transient", false);
     request.hostile = request.hostile && !request.peaceful;
     request.dropsLoot = luaBooleanField(pLuaState, 1, "loot", true);
     request.carriedItemId = luaUnsignedField(pLuaState, 1, "item", 0);
@@ -9990,7 +10072,9 @@ int luaRulesetInfo(lua_State *pLuaState)
     const Party *pParty = readableParty(pLuaState);
     const RulesetScriptInfo info = gameRulesFor(pParty).monsters.scriptInfo(
         pRuntimeState != nullptr ? pRuntimeState->activeHistoryContinentId : 0);
-    lua_createtable(pLuaState, 0, 6);
+    lua_createtable(pLuaState, 0, 7);
+    lua_pushnumber(pLuaState, pParty != nullptr ? pParty->doomfall().encounterFactor() : 1.0);
+    lua_setfield(pLuaState, -2, "encounterDensity");
     lua_pushstring(pLuaState, info.rulesetId.c_str());
     lua_setfield(pLuaState, -2, "id");
     lua_pushinteger(pLuaState, info.difficulty);
@@ -11107,6 +11191,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "SetActorRoutine", luaSetActorRoutine);
     registerLuaFunction(pLuaState, "DetachActorItem", luaDetachActorItem);
     registerLuaFunction(pLuaState, "SetMm9ActorCanReceiveDamage", luaSetMm9ActorCanReceiveDamage);
+    registerLuaFunction(pLuaState, "GetMapPeasants", luaGetMapPeasants);
     registerLuaFunction(pLuaState, "GetMapActorMonsterId", luaGetMapActorMonsterId);
     registerLuaFunction(pLuaState, "GetMapActorPosition", luaGetMapActorPosition);
     registerLuaFunction(pLuaState, "TurnActor", luaTurnActor);
@@ -11308,6 +11393,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "CanPlayerLearnSkill", luaCanPlayerLearnSkill);
     registerLuaFunction(pLuaState, "GetPlayerSkill", luaGetPlayerSkill);
     registerLuaFunction(pLuaState, "SetPlayerSkill", luaSetPlayerSkill);
+    registerLuaFunction(pLuaState, "SetGuardEnemyGroup", luaSetGuardEnemyGroup);
     registerLuaFunction(pLuaState, "SetMonsterRelation", luaSetMonsterRelation);
     registerLuaFunction(pLuaState, "SetLocalMonsterRelation", luaSetMonsterRelation);
     registerLuaFunction(pLuaState, "FaceAnimation", luaFaceAnimation);

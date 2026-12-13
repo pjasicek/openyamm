@@ -1,0 +1,27 @@
+id: rise_of_baa.scaling
+title: Solo heroes keep their teachers and services while encounter families use the selected ruleset
+world: mm6
+mode: faithful
+tags: [rise_of_baa, mm6, maw, solo, doomfall]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "standard:solo:rise_of_baa:df_brutal:density_light:bosses_many"}
+  - execute_event: {id: 15}
+  - assert: {dialog: {house_dialog: true, house_title: "New Sorpigal Coach Company"}}
+  - press_action: {action: cancel_dialog}
+  - load_map: {map: outc2.odm}
+  - speak_npc: {source_id: 999}
+  - assert: {dialog: {source_id: 999, action_label_present: "Expert Plate Armor Training"}}
+  - press_action: {action: cancel_dialog}
+  - load_map: {map: 6d01.blv}
+  - assert: {actor_count: {monster_id: 14140, min: 1}}
+  - spawn_actor: {monster_id: 14140, near_party: true}
+  - assert: {actor_visible: {actor_index: last, current_hp: 28, max_hp: 28}}
+  - new_game_flow: {start_map: 6d01.blv, ruleset: "maw:hell:horizontal:solo:rise_of_baa"}
+  - assert: {actor_count: {monster_id: 14140, min: 1}}
+  - spawn_actor: {monster_id: 14140, near_party: true}
+  - assert: {actor_visible: {actor_index: last, max_hp: 45}}
+  - set_ruleset: {options: easy}
+  - assert: {actor_visible: {actor_index: last, max_hp: 16}}
+  - new_game_flow: {start_map: 6d01.blv, ruleset: standard}
+  - assert: {actor_count: {monster_id: 14140, max: 0}}
+  - assert: {actor_count: {monster_id: 550, min: 1}}

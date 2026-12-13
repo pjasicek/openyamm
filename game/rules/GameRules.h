@@ -30,6 +30,7 @@ struct GameRules
     const CraftingRules &crafting;
 };
 
+GameRules makeStandardGameRules(const CombatRules &combat);
 const GameRules &standardGameRules();
 // The party's rules; Standard where there is no party (previews and tools).
 const GameRules &gameRulesFor(const Party *pParty);

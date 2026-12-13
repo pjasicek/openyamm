@@ -2462,6 +2462,9 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     Character *pActiveCharacter = const_cast<Character *>(context.selectedCharacterScreenCharacter());
     Party *pParty = context.party();
     const bool isReadOnlyAdventurersInnView = context.isReadOnlyAdventurersInnCharacterViewActive();
+    const bool canTakeInnItem = isReadOnlyAdventurersInnView && pParty != nullptr
+        && pParty->canTakeAdventurersInnItems() && !context.heldInventoryItem().active
+        && context.characterScreenReadOnly().page == GameplayUiController::CharacterPage::Inventory;
     const size_t selectedPartyMemberIndex =
         pParty != nullptr && !context.isAdventurersInnCharacterSourceActive()
             ? context.selectedCharacterScreenSourceIndex()
@@ -2960,6 +2963,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
          &skillUiData,
          pParty,
          isReadOnlyAdventurersInnView,
+         canTakeInnItem,
          pActiveCharacter,
          pActiveCharacterDollEntry,
          pActiveCharacterDollType,
@@ -3493,7 +3497,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 if ((!isReadOnlyAdventurersInnView && context.heldInventoryItem().active)
                     || (pActiveCharacter != nullptr && equippedId != 0))
                 {
-                    if (isReadOnlyAdventurersInnView)
+                    if (isReadOnlyAdventurersInnView && !canTakeInnItem)
                     {
                         continue;
                     }
@@ -3648,7 +3652,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                     {
                         const InventoryItem *pItem = pActiveCharacter->inventoryItemAt(gridX, gridY);
 
-                        if (pItem != nullptr && !isReadOnlyAdventurersInnView)
+                        if (pItem != nullptr && (!isReadOnlyAdventurersInnView || canTakeInnItem))
                         {
                             GameplayCharacterPointerTarget target = {};
                             target.type = GameplayCharacterPointerTargetType::InventoryItem;
@@ -3839,7 +3843,10 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     // The skills page names a hovered skill's raise cost when the rules show it; a pouch's button names what it holds.
     const Character *pShownCharacter = pParty != nullptr ? pParty->member(selectedPartyMemberIndex) : nullptr;
     context.setStatusBarHoverText(
-        hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::SkillRow && pActiveCharacter != nullptr
+        canTakeInnItem && (hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::InventoryItem
+            || hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::EquipmentSlot)
+            ? Engine::tr("Move to your inventory")
+        : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::SkillRow && pActiveCharacter != nullptr
             ? skillRaiseCostHoverText(
                   *pActiveCharacter, hoveredCharacterTarget.skillName, gameRulesFor(context.partyReadOnly()).skills)
         : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::SkillSwitch && pActiveCharacter != nullptr
@@ -3952,6 +3959,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
          &clearPendingCharacterDismiss,
          &resolveCharacterInventoryGrid,
          isReadOnlyAdventurersInnView,
+         canTakeInnItem,
          selectedPartyMemberIndex,
          selectedPartyMemberCanAct,
          pKeyboardState](
@@ -4012,6 +4020,20 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
             if (target.type != GameplayCharacterPointerTargetType::DismissButton)
             {
                 clearPendingCharacterDismiss();
+            }
+
+            if (isReadOnlyAdventurersInnView && (target.type == GameplayCharacterPointerTargetType::InventoryItem
+                || target.type == GameplayCharacterPointerTargetType::EquipmentSlot))
+            {
+                if (canTakeInnItem && !isInventorySpellTargetMode)
+                {
+                    const size_t innIndex = context.selectedCharacterScreenSourceIndex();
+                    const bool taken = target.type == GameplayCharacterPointerTargetType::InventoryItem
+                        ? pParty->takeAdventurersInnItem(innIndex, target.gridX, target.gridY)
+                        : pParty->takeAdventurersInnItem(innIndex, target.equipmentSlot);
+                    context.setStatusBarEvent(taken ? Engine::tr("Item taken.") : Engine::tr("Inventory full."));
+                }
+                return;
             }
 
             if (isInventorySpellTargetMode)

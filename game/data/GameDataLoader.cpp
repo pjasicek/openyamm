@@ -1156,8 +1156,14 @@ void GameDataLoader::setActiveWorldId(const std::string &worldId)
     m_activeWorldId = normalizedWorldId;
 }
 
-void GameDataLoader::setActiveRuleset(const RulesetDefinition &ruleset)
+void GameDataLoader::setActiveRuleset(const RulesetDefinition &ruleset, AdventureScenario scenario)
 {
+    if (m_activeScenario != scenario)
+    {
+        m_pActorModelManifest.reset();
+        m_activeScenario = scenario;
+    }
+
     m_activeRuleset = ruleset;
     m_appliedRulesetContributions.clear();
     // The cached decoration rows carry the ruleset's edits.
@@ -1194,6 +1200,17 @@ const RulesetDefinition &GameDataLoader::activeRuleset() const
 const std::set<std::string> &GameDataLoader::appliedRulesetContributions() const
 {
     return m_appliedRulesetContributions;
+}
+
+AdventureScenario GameDataLoader::activeScenario() const
+{
+    return m_activeScenario;
+}
+
+std::string GameDataLoader::activeScenarioRoot() const
+{
+    return m_activeScenario == AdventureScenario::Original
+        ? std::string() : layerPackageRoot(std::string(adventureScenarioId(m_activeScenario)));
 }
 
 std::string GameDataLoader::activeRulesetRoot() const
@@ -1248,7 +1265,7 @@ bool GameDataLoader::ensureActorModelManifest(const Engine::AssetFileSystem &ass
             }
         }
         std::sort(paths.begin(), paths.end());
-        // The layers' own bodies (the Summoner's pets): every game has every layer.
+        // The selected scenario contributes its actors after the permanent layers.
         for (const LayerDefinition &layer : m_layers)
         {
             paths.push_back(layerPackageRoot(layer.id) + "actors.yml");
@@ -1794,7 +1811,13 @@ bool GameDataLoader::loadLayers(const Engine::AssetFileSystem &assetFileSystem)
 {
     m_layers.clear();
 
-    for (const std::string_view id : rulesetLayers())
+    std::vector<std::string_view> layers = rulesetLayers();
+    if (m_activeScenario != AdventureScenario::Original)
+    {
+        layers.push_back(adventureScenarioId(m_activeScenario));
+    }
+
+    for (const std::string_view id : layers)
     {
         std::string error;
         std::optional<LayerDefinition> layer = loadLayerDefinition(assetFileSystem, std::string(id), error);
@@ -1803,6 +1826,22 @@ bool GameDataLoader::loadLayers(const Engine::AssetFileSystem &assetFileSystem)
         {
             std::cerr << "Failed to load layer " << id << ": " << error << '\n';
             return false;
+        }
+
+        if (const std::optional<std::string> domain =
+                overlappingContentIdRange(layer->idRanges, m_activeRuleset.idRanges))
+        {
+            std::cerr << "Layer " << id << " overlaps ruleset " << m_activeRuleset.id << " in " << *domain << '\n';
+            return false;
+        }
+
+        for (const LayerDefinition &previous : m_layers)
+        {
+            if (const std::optional<std::string> domain = overlappingContentIdRange(layer->idRanges, previous.idRanges))
+            {
+                std::cerr << "Layer " << id << " overlaps layer " << previous.id << " in " << *domain << '\n';
+                return false;
+            }
         }
 
         m_layers.push_back(std::move(*layer));
@@ -2757,42 +2796,66 @@ bool GameDataLoader::loadMonsterTable(const Engine::AssetFileSystem &assetFileSy
     m_monsterTable.shields().clear();
     m_monsterTable.modifiers().clear();
 
-    for (const WorldManifest &manifest : mountedWorlds)
+    const auto loadAddOns = [&](const std::string &root, const std::string &owner,
+                                const ContentIdRangeDefinition *pMonsterRange)
     {
         for (const char *pFileName : {"relations.yml", "shields.yml", "modifiers.yml"})
         {
-            const std::string addOnPath = "worlds/" + manifest.id + "/" + pFileName;
+            const std::string addOnPath = root + pFileName;
 
             if (!assetFileSystem.exists(addOnPath))
             {
                 continue;
             }
 
-            const ContentIdRangeDefinition *pMonsterRange = manifest.findIdRange("monsters");
             const std::optional<std::string> text = assetFileSystem.readTextFile(addOnPath);
             std::string addOnError;
 
             if (pMonsterRange == nullptr || !text)
             {
-                std::cerr << "Failed to load " << addOnPath << ": the world needs a monsters id range\n";
+                std::cerr << "Failed to load " << addOnPath << ": the package needs a monsters id range\n";
                 return false;
             }
 
             const std::string fileName = pFileName;
             const bool loaded = fileName == "relations.yml"
                 ? m_monsterTable.relationAddOns().loadWorldYaml(
-                    *text, manifest.id, pMonsterRange->begin, pMonsterRange->end, addOnError)
+                    *text, owner, pMonsterRange->begin, pMonsterRange->end, addOnError)
                 : fileName == "shields.yml"
                 ? m_monsterTable.shields().loadWorldYaml(
-                    *text, manifest.id, pMonsterRange->begin, pMonsterRange->end, addOnError)
+                    *text, owner, pMonsterRange->begin, pMonsterRange->end, addOnError)
                 : m_monsterTable.modifiers().loadWorldYaml(
-                    *text, manifest.id, pMonsterRange->begin, pMonsterRange->end, addOnError);
+                    *text, owner, pMonsterRange->begin, pMonsterRange->end, addOnError);
 
             if (!loaded)
             {
                 std::cerr << "Failed to load " << addOnError << '\n';
                 return false;
             }
+        }
+        return true;
+    };
+
+    for (const WorldManifest &manifest : mountedWorlds)
+    {
+        if (!loadAddOns("worlds/" + manifest.id + "/", manifest.id, manifest.findIdRange("monsters")))
+        {
+            return false;
+        }
+    }
+
+    for (const LayerDefinition &layer : m_layers)
+    {
+        if (layer.idRanges.empty())
+        {
+            continue;
+        }
+
+        const auto range = std::find_if(layer.idRanges.begin(), layer.idRanges.end(),
+            [](const ContentIdRangeDefinition &entry) { return entry.domain == "monsters"; });
+        if (!loadAddOns(layerPackageRoot(layer.id), layer.id, range != layer.idRanges.end() ? &*range : nullptr))
+        {
+            return false;
         }
     }
 
@@ -4529,6 +4592,18 @@ bool GameDataLoader::loadRulesetData(const Engine::AssetFileSystem &assetFileSys
 
     }
 
+    // Scenario balance follows the world's, in the same order as the scenario's table contributions.
+    if (m_activeScenario != AdventureScenario::Original)
+    {
+        const std::string balancePath = activeScenarioRoot() + "rulesets/maw/balance.yml";
+        if (const std::optional<std::string> balance = assetFileSystem.readTextFile(balancePath);
+            balance && !mapLevels.loadWorldBalance(*balance, error))
+        {
+            std::cerr << "Failed to load " << balancePath << ": " << error << '\n';
+            return false;
+        }
+    }
+
     if (!loadRulesetMm9DialogueRows(assetFileSystem))
     {
         return false;
@@ -5135,6 +5210,15 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
     for (const WorldManifest &manifest : mountedWorlds)
     {
         m_loadedContentPackageSchemas[manifest.id] = manifest.contentSchemaVersion;
+
+        for (const LayerDefinition &layer : m_layers)
+        {
+            if (const std::optional<std::string> domain = overlappingContentIdRange(layer.idRanges, manifest.idRanges))
+            {
+                std::cerr << "Layer " << layer.id << " overlaps world " << manifest.id << " in " << *domain << '\n';
+                return false;
+            }
+        }
 
         if (const std::optional<std::string> domain =
                 overlappingContentIdRange(m_activeRuleset.idRanges, manifest.idRanges))
@@ -6151,7 +6235,8 @@ bool GameDataLoader::loadSelectedMap(
                 localScriptBaseName,
                 activeRulesetRoot(),
                 *luaSource,
-                resolvedLuaPath);
+                resolvedLuaPath,
+                activeScenarioRoot());
             const std::string combinedLuaSource =
                 prependLuaSupport(supportLuaSource, worldCommonLuaSource, mapLuaSource);
             std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(
@@ -6194,7 +6279,8 @@ bool GameDataLoader::loadSelectedMap(
                     assetFileSystem,
                     activeRulesetRoot(),
                     *luaSource,
-                    resolvedLuaPath);
+                    resolvedLuaPath,
+                    activeScenarioRoot());
             const std::string combinedLuaSource =
                 prependLuaSupport(supportLuaSource, worldCommonLuaSource, globalLuaSource);
             std::optional<ScriptedEventProgram> program = ScriptedEventProgram::loadFromLuaText(

@@ -9695,3 +9695,59 @@ bear_attack	47118	swap	0
 bear_death	47119	swap	0	
 bear_hit	47120	swap	0	
 bear_aware	47121	swap	0	
+rob_devil_attack	48000	swap	0	Pit Fiend A/B (Pitfiend A, B)
+rob_devil_death	48001	swap	0
+rob_devil_wince	48002	swap	0
+rob_devil_fidget	48003	swap	0
+rob_devil_c_attack	48010	swap	0	Pit Lord (Pitfiend C)
+rob_devil_c_death	48011	swap	0
+rob_devil_c_wince	48012	swap	0
+rob_devil_c_fidget	48013	swap	0
+rob_archdevil_attack	48020	swap	0	Archdevil (Arch A, boss)
+rob_archdevil_death	48021	swap	0
+rob_archdevil_wince	48022	swap	0
+rob_archdevil_fidget	48023	swap	0
+rob_executioner_attack	48030	swap	0	Archdevil Executioner (Archdevil A/B/C)
+rob_executioner_death	48031	swap	0
+rob_executioner_wince	48032	swap	0
+rob_executioner_fidget	48033	swap	0
+rob_magog_attack	48040	swap	0	Magog King (MKgog A/B/C)
+rob_magog_death	48041	swap	0
+rob_magog_wince	48042	swap	0
+rob_magog_fidget	48043	swap	0
+rob_horned_demon_attack	48050	swap	0	Horned Demon (Horned A, B)
+rob_horned_demon_death	48051	swap	0
+rob_horned_demon_wince	48052	swap	0
+rob_horned_demon_fidget	48053	swap	0
+rob_horned_demon_c_attack	48060	swap	0	Horned Demon (Horned C)
+rob_horned_demon_c_death	48061	swap	0
+rob_horned_demon_c_wince	48062	swap	0
+rob_horned_demon_c_fidget	48063	swap	0
+rob_archpriest_attack	48070	swap	0	Archpriest of Baa (Highpriest A, B)
+rob_archpriest_death	48071	swap	0
+rob_archpriest_wince	48072	swap	0
+rob_archpriest_fidget	48073	swap	0
+rob_archpriest_c_attack	48080	swap	0	Archpriest of Baa (Highpriest C)
+rob_archpriest_c_death	48081	swap	0
+rob_archpriest_c_wince	48082	swap	0
+rob_archpriest_c_fidget	48083	swap	0
+rob_witch_attack	48090	swap	0	Coven Witch (Witch A)
+rob_witch_death	48091	swap	0
+rob_witch_wince	48092	swap	0
+rob_witch_fidget	48093	swap	0
+rob_witch_b_attack	48100	swap	0	Witch of Baa (Witch B)
+rob_witch_b_death	48101	swap	0
+rob_witch_b_wince	48102	swap	0
+rob_witch_b_fidget	48103	swap	0
+rob_succubus_attack	48110	swap	0	Succubus (Witch C)
+rob_succubus_death	48111	swap	0
+rob_succubus_wince	48112	swap	0
+rob_succubus_fidget	48113	swap	0
+rob_wolf_raider_attack	48120	swap	0	Wolf Raider (CGoblin C)
+rob_wolf_raider_death	48121	swap	0
+rob_wolf_raider_wince	48122	swap	0
+rob_wolf_raider_fidget	48123	swap	0
+rob_imp_attack	48130	swap	0	Imp (Imp A)
+rob_imp_death	48131	swap	0
+rob_imp_wince	48132	swap	0
+rob_imp_fidget	48133	swap	0

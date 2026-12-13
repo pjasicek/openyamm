@@ -142,6 +142,37 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
             }
         }
 
+        // An adventure can turn a previously peaceful map into a real encounter. Change just its band
+        // and optional fixed level, keeping the world's other settings and the duplicate-map check below.
+        for (const auto &entry : root["band_overrides"])
+        {
+            const std::string file = lowerCopy(entry.first.as<std::string>());
+            const auto band = m_bands.find(file);
+            if (band == m_bands.end())
+            {
+                errorMessage = "band_overrides: unknown map " + file;
+                return false;
+            }
+            if (!readBand(entry.second["band"], file, band->second, errorMessage))
+            {
+                return false;
+            }
+            if (const YAML::Node level = entry.second["madness_level"])
+            {
+                m_madnessLevels[file] = level.as<int>();
+            }
+        }
+
+        for (const YAML::Node &row : root["madness_map_level_families"])
+        {
+            const int id = row.as<int>();
+            if (id <= 0 || !m_madnessMapLevelFamilies.insert(id).second)
+            {
+                errorMessage = "madness_map_level_families: invalid or repeated B row " + std::to_string(id);
+                return false;
+            }
+        }
+
         for (const auto &entry : root["bosses"])
         {
             const int monsterId = entry.first.as<int>();
@@ -416,6 +447,11 @@ bool MawMapLevels::isRangedFreeMap(const std::string &mapFileName) const
     return m_rangedFreeMaps.contains(lowerCopy(mapFileName));
 }
 
+bool MawMapLevels::usesMadnessMapLevel(int familyB) const
+{
+    return m_madnessMapLevelFamilies.contains(familyB);
+}
+
 int MawMapLevels::madnessLevel(const std::string &mapFileName) const
 {
     const auto level = m_madnessLevels.find(lowerCopy(mapFileName));
@@ -649,7 +685,9 @@ std::unordered_map<int, int> resolveMawMonsterLevels(
         }
 
         double adjust = 0;
-        double nativeSlot = 0;
+        // For an authored extra family, zero would subtract twice the entire band mean on fixed maps.
+        // Centre it on the map instead. Real encounter slots below still take precedence.
+        double nativeSlot = fixedMadnessLevel && mapLevels.usesMadnessMapLevel(family.row(2)) ? mean : 0;
 
         for (size_t index = 0; index < natives.size(); ++index)
         {

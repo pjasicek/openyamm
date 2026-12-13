@@ -1,0 +1,45 @@
+id: rise_of_baa.rebellion
+title: Emerald Island guards wait for the commander to fall and can finish the occupation after a reload
+world: mm7
+mode: faithful
+tags: [rise_of_baa, mm7, ai, save_load]
+steps:
+  - new_game_flow: {start_map: 7out01.odm, ruleset: "standard:rise_of_baa"}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: 7out01.odm, x: 11155, y: 7300, z: 96, yaw_degrees: 90}
+  - console: {line: config toggle invisible}
+  # Leave a wounded servant and a patient by the gate guard. Nobody else should finish either one.
+  - damage_actor: {all: true, monster_ids: [14044], amount: 100000}
+  - lua_event:
+      source: |
+        SetValue(Gold, 1000)
+        local servant = evt.GetMapVar("BaaPost123124_3")
+        local patient = evt.GetMapVar("BaaPost123125_1")
+        assert(evt.SetMapActorPosition(servant, 11310, 6992, 96))
+        assert(evt.SetMapActorPosition(patient, 11010, 6992, 96))
+        evt.SetMapActorHp(servant, 1)
+        evt.SetMapActorHp(patient, 1)
+  - advance_runtime: {seconds: 4}
+  - assert: {actor_visible: {actor_index: 29, name: Guard, max_hp: 79, hostile_to_party: false, has_aim_target: false}}
+  - assert: {actor_count: {monster_id: 14029, hostile: true, min: 1}}
+  # An ordinary encounter of the same type is outside the garrison.
+  - spawn_actor: {monster_id: 14029, x: 11160, y: 6800, z: 96}
+  - damage_actor: {all: true, monster_ids: [14030], amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_clear: [123124, 123125], gold: 1000}
+  - assert: {actor_visible: {actor_index: 29, max_hp: 10}}
+  - save_game: baa_rebellion
+  - load_game: baa_rebellion
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: 29, max_hp: 79, hostile_to_party: false}}
+  - assert: {actor_visible: {actor_index: 22, name: Peasant, hostile_to_party: false}}
+  - assert: {actor_count: {name: Infected Peasant, hostile: true, min: 5, max: 5}}
+  - assert: {qbit_set: [123124], qbit_clear: [123125], gold: 1150}
+  - assert: {actor_count: {monster_id: 14029, min: 1, max: 1, hurt: false}}
+  # Angering the town changes who the guards will fight for, even mid-rebellion.
+  - load_game: baa_rebellion
+  - lua_event: {source: "evt.SetMonGroupBit(55, MonsterBits.Hostile, true)"}
+  - advance_runtime: {seconds: 6}
+  - assert: {actor_visible: {actor_index: 29, hostile_to_party: true}}
+  - assert: {qbit_clear: [123124, 123125], gold: 1000}
+  - assert: {actor_count: {monster_id: 14029, min: 2}}

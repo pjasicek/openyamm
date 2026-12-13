@@ -4,6 +4,43 @@
 
 namespace OpenYAMM::Game
 {
+// A background actor partway through an ordinary stand needs only three clock writes and the stand
+// intent. Keep these records in step order, then feed the world's normal application and physics pass.
+class BackgroundIdleSteps
+{
+public:
+    bool hold(size_t actorIndex, const ActorAiFrameFacts &frame, ActorAiAnimationState animation,
+        float actionSeconds, float animationTicks);
+    size_t size() const { return m_holds.size(); }
+    // The returned update is valid until the next call.
+    const ActorAiUpdate *next(const ActorAiFrameResult &result);
+    bool isHold(const ActorAiUpdate &update) const { return &update == &m_stand; }
+
+    // Both world representations share these fields on a stationary, held stand.
+    template<class Actor>
+    void applyHold(Actor &actor) const
+    {
+        actor.animationTimeTicks = *m_stand.animation.animationTimeTicks;
+        actor.actionSeconds = *m_stand.state.actionSeconds;
+        actor.idleDecisionSeconds = *m_stand.state.idleDecisionSeconds;
+        actor.moveDirectionX = actor.moveDirectionY = actor.intendedSpeed = 0.0f;
+    }
+
+private:
+    struct Hold
+    {
+        size_t actorIndex;
+        size_t precedingUpdates;
+        ActorAiAnimationState animation;
+        float seconds;
+        float ticks;
+    };
+    std::vector<Hold> m_holds;
+    size_t m_holdIndex = 0;
+    size_t m_updateIndex = 0;
+    ActorAiUpdate m_stand;
+};
+
 class GameplayActorAiSystem
 {
 public:

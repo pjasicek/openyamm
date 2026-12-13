@@ -76,6 +76,11 @@ bool partyHasRedAlert(const IGameplayWorldRuntime &worldRuntime)
 
 float nearestHostileDistanceToParty(const IGameplayWorldRuntime &worldRuntime)
 {
+    if (const auto nearest = worldRuntime.nearestHostileDistance())
+    {
+        return *nearest;
+    }
+
     const float partyX = worldRuntime.partyX();
     const float partyY = worldRuntime.partyY();
     const float partyFootZ = worldRuntime.partyFootZ();

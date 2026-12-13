@@ -38,6 +38,7 @@
 #include "game/gameplay/GameplayBolsterRuntime.h"
 #include "game/gameplay/GameplayActorAiSystem.h"
 #include "game/gameplay/GameplayActorService.h"
+#include "game/gameplay/ActorTargetGroups.h"
 #include "game/gameplay/GameplayCombatController.h"
 #include "game/gameplay/GameplayProjectileService.h"
 #include "game/gameplay/GameplayWorldItemPolicy.h"
@@ -5523,6 +5524,7 @@ void IndoorWorldRuntime::syncMapActorAiStates()
 
     if (m_mapActorAiStates.size() > actorCount)
     {
+        bossRuntime().invalidateActorIndex();
         m_mapActorAiStates.resize(actorCount);
     }
 
@@ -5571,6 +5573,10 @@ void IndoorWorldRuntime::syncMapActorAiStates()
 
         if (bolster && !m_replica)
         {
+            if (actor.rulesetFacts.bossAffix != bolster->rulesetFacts.bossAffix)
+            {
+                bossRuntime().invalidateActorIndex();
+            }
             actor.rulesetFacts = bolster->rulesetFacts;
         }
 
@@ -6325,6 +6331,7 @@ void IndoorWorldRuntime::noteActorThreat(size_t actorIndex, PlayerId player)
 
 ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
     float deltaSeconds,
+    BackgroundIdleSteps &idle,
     IndoorActorAiPerformanceDiagnostics *pDiagnostics)
 {
     refreshActorWaterVolumes();
@@ -6409,12 +6416,28 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
             ? pMapDeltaData->actors.size() - activeActorCount
             : 0);
 
+    // Pet threat selection and script targets can read actors outside the active set.
+    const EventRuntimeState *pEvents = eventRuntimeState();
+    const bool allowIdle = m_pActorAiTrace == nullptr && !logIndoorPathfindingEnabled()
+        && (!pEvents || (pEvents->scriptedActorMoves.empty() && pEvents->scriptedActorTargets.empty()))
+        && std::none_of(pMapDeltaData->actors.begin(), pMapDeltaData->actors.end(),
+            [](const MapDeltaActor &actor) { return actor.petKind != SummonedPetKind::None; });
+    ActorTargetGroups targetGroups;
     std::vector<uint8_t> spellEffectOverrideMask(m_mapActorAiStates.size(), 0);
 
     for (size_t actorIndex = 0; actorIndex < m_mapActorAiStates.size(); ++actorIndex)
     {
-        spellEffectOverrideMask[actorIndex] =
-            hasActiveActorSpellEffectOverride(m_mapActorAiStates[actorIndex].spellEffects) ? 1 : 0;
+        const MapActorAiState &state = m_mapActorAiStates[actorIndex];
+        const bool overrideEffects = hasActiveActorSpellEffectOverride(state.spellEffects);
+        spellEffectOverrideMask[actorIndex] = overrideEffects;
+        // Include inactive actors too. A single chooser is cheaper to handle with the direct scan.
+        if (activeActorCount > 1 && actorIndex < pMapDeltaData->actors.size())
+        {
+            const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+            targetGroups.add(actorIndex, buildIndoorActorTargetPolicyState(state, state.spellEffects,
+                actor.height, overrideEffects ? state.spellEffects.hostileToParty : state.hostileToParty,
+                actor.group, actor.ally));
+        }
     }
 
     for (size_t actorIndex = 0; actorIndex < pMapDeltaData->actors.size(); ++actorIndex)
@@ -6435,6 +6458,20 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
         }
 
         const bool active = actorIndex < activeActorMask.size() && activeActorMask[actorIndex];
+        const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+        if (allowIdle && !active && pAiState->motionState == ActorAiMotionState::Standing
+            && actor.hp > 0 && !spellEffectOverrideMask[actorIndex] && !actor.dormant && !actor.mm9Civilian
+            && (actor.attributes & uint32_t(EvtActorAttribute::Invisible)) == 0
+            && actor.leashRadius == 0 && actor.patrolPoints.empty() && pAiState->bolster
+            && pAiState->velocityX == 0 && pAiState->velocityY == 0 && pAiState->velocityZ == 0
+            && m_pMonsterTable && m_pMonsterTable->findStatsById(pAiState->monsterId)
+            && !m_pMonsterTable->findModifiers(pAiState->monsterId)
+            && !m_actorBehaviors.needsBackgroundFacts(pAiState->monsterId)
+            && idle.hold(actorIndex, facts, pAiState->animationState,
+                pAiState->actionSeconds, pAiState->animationTimeTicks))
+        {
+            continue;
+        }
         const uint64_t actorFactBeginTickCount = pDiagnostics != nullptr ? SDL_GetTicksNS() : 0;
         // The party this monster deals with: the frame's, or another player's.
         std::optional<ActorPartyFacts> guestParty;
@@ -6456,7 +6493,8 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
                 guestParty ? *guestParty : facts.party,
                 *pVertices,
                 *pGeometryCache,
-                spellEffectOverrideMask);
+                spellEffectOverrideMask,
+                targetGroups);
 
         if (actorFacts && guestParty)
         {
@@ -6491,7 +6529,7 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
     if (pDiagnostics != nullptr)
     {
         pDiagnostics->activeActorCount += facts.activeActors.size();
-        pDiagnostics->backgroundActorCount += facts.backgroundActors.size();
+        pDiagnostics->backgroundActorCount += facts.backgroundActors.size() + idle.size();
     }
 
     return facts;
@@ -6500,6 +6538,7 @@ ActorAiFrameFacts IndoorWorldRuntime::collectIndoorActorAiFrameFacts(
 std::vector<bool> IndoorWorldRuntime::applyIndoorActorAiFrameResult(
     const ActorAiFrameResult &result,
     const GameplayActorAiSystem &actorAiSystem,
+    BackgroundIdleSteps &idle,
     IndoorActorAiPerformanceDiagnostics *pDiagnostics)
 {
     MapDeltaData *pMapDeltaData = mapDeltaData();
@@ -6577,7 +6616,7 @@ std::vector<bool> IndoorWorldRuntime::applyIndoorActorAiFrameResult(
     if (pDiagnostics != nullptr)
     {
         pDiagnostics->colliderNanoseconds += SDL_GetTicksNS() - colliderBeginTickCount;
-        pDiagnostics->actorUpdates += result.actorUpdates.size();
+        pDiagnostics->actorUpdates += result.actorUpdates.size() + idle.size();
     }
 
     std::vector<uint8_t> actorPhysicsApplied;
@@ -6588,8 +6627,9 @@ std::vector<bool> IndoorWorldRuntime::applyIndoorActorAiFrameResult(
 
     std::vector<size_t> newlyDetectedActorIndices;
 
-    for (const ActorAiUpdate &update : result.actorUpdates)
+    while (const ActorAiUpdate *pUpdate = idle.next(result))
     {
+        const ActorAiUpdate &update = *pUpdate;
         if (update.actorIndex >= actorCount || update.actorIndex >= m_mapActorAiStates.size())
         {
             continue;
@@ -6597,6 +6637,25 @@ std::vector<bool> IndoorWorldRuntime::applyIndoorActorAiFrameResult(
 
         MapDeltaActor &actor = pMapDeltaData->actors[update.actorIndex];
         MapActorAiState &aiState = m_mapActorAiStates[update.actorIndex];
+
+        // A held stand only advances its clocks and clears movement intent. On solid ground
+        // with no velocity the physics step returns immediately outside position recovery batches.
+        if (idle.isHold(update) && !m_positionRecoveryBatchActive && aiState.grounded
+            && !aiState.mm9Provoked && !aiState.pushed && aiState.motionState == ActorAiMotionState::Standing
+            && aiState.velocityX == 0 && aiState.velocityY == 0 && aiState.velocityZ == 0)
+        {
+            aiState.animationState = *update.animation.animationState;
+            actor.currentActionAnimation = indoorActionAnimationFromActorAi(aiState.animationState);
+            idle.applyHold(aiState);
+            if (!actorPhysicsApplied.empty())
+            {
+                actorPhysicsApplied[update.actorIndex] = 1;
+            }
+            actor.x = static_cast<int>(std::lround(aiState.preciseX));
+            actor.y = static_cast<int>(std::lround(aiState.preciseY));
+            actor.z = static_cast<int>(std::lround(aiState.preciseZ));
+            continue;
+        }
 
         if (update.state.spellEffects)
         {
@@ -12568,19 +12627,34 @@ std::optional<GameplayMonsterBolsterResult> IndoorWorldRuntime::resolveActorBols
         return std::nullopt;
     }
 
-    GameplayMonsterBolsterResult bolster = gameRulesFor(m_pParty).monsters.resolveMonster(
-        GameplayBolsterRuntimeContext{
-            .pMap = m_map ? &*m_map : nullptr,
-            .pMonsterTable = m_pMonsterTable,
-            .pBolsterMapTable = m_pMergedBolsterMapTable,
-            .pBolsterMonsterTable = m_pMergedBolsterMonsterTable,
-            .pParty = m_pParty,
-            .bolsterMonstersEnabled = m_bolsterMonstersEnabled,
-            .playerCount = healthPlayerCountFor(actor),
-            .pExistingFacts = &actor.rulesetFacts,
-        },
-        *pStats,
-        resolveRuntimeMonsterEntry(*m_pMonsterTable, actor));
+    const GameplayBolsterRuntimeContext context = {
+        .pMap = m_map ? &*m_map : nullptr,
+        .pMonsterTable = m_pMonsterTable,
+        .pBolsterMapTable = m_pMergedBolsterMapTable,
+        .pBolsterMonsterTable = m_pMergedBolsterMonsterTable,
+        .pParty = m_pParty,
+        .bolsterMonstersEnabled = m_bolsterMonstersEnabled,
+        .playerCount = healthPlayerCountFor(actor),
+        .pExistingFacts = &actor.rulesetFacts,
+    };
+    const MonsterRules &rules = gameRulesFor(m_pParty).monsters;
+    GameplayMonsterBolsterResult bolster = rules.resolveMonster(
+        context, *pStats, resolveRuntimeMonsterEntry(*m_pMonsterTable, actor));
+    const EventRuntimeState *pEvents = eventRuntimeState();
+    const uint32_t enemy = pEvents
+        ? GameplayActorService::guardEnemyGroup(pEvents->monsterRelationOverrides, actor.group) : 0;
+    if (enemy && mapDeltaData())
+    {
+        std::vector<int16_t> opponents;
+        for (const MapDeltaActor &other : mapDeltaData()->actors)
+        {
+            if (other.group == enemy)
+            {
+                opponents.push_back(resolveIndoorActorStatsId(other));
+            }
+        }
+        rules.limitGuardStrength(bolster, pStats->level, context, opponents);
+    }
 
     // A pet's numbers are its summoner's (SummonerPetRuntime).
     if (actor.petKind != SummonedPetKind::None && actor.petNumbers.maxHp > 0)
@@ -12602,7 +12676,8 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
     const ActorPartyFacts &partyFacts,
     const std::vector<IndoorVertex> &vertices,
     IndoorFaceGeometryCache &geometryCache,
-    const std::vector<uint8_t> &spellEffectOverrideMask) const
+    const std::vector<uint8_t> &spellEffectOverrideMask,
+    ActorTargetGroups &targetGroups) const
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -12978,10 +13053,15 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
 
     if (active)
     {
-        facts.target.candidates.reserve(pMapDeltaData->actors.size() > 0 ? pMapDeltaData->actors.size() - 1 : 0);
-
-        for (size_t otherActorIndex = 0; otherActorIndex < pMapDeltaData->actors.size(); ++otherActorIndex)
+        const EventRuntimeState *pRelationEvents = eventRuntimeState();
+        const auto *pRelationOverrides = pRelationEvents ? &pRelationEvents->monsterRelationOverrides : nullptr;
+        // MM9 can ask the reverse relation or insist on a held target regardless of faction.
+        const auto restricted = mm9Profile ? std::nullopt
+            : targetGroups.restrictedTargets(actorPolicyState, *pActorService, pRelationOverrides);
+        const size_t count = restricted ? restricted->size() : pMapDeltaData->actors.size();
+        for (size_t i = 0; i < count; ++i)
         {
+            const size_t otherActorIndex = restricted ? (*restricted)[i] : i;
             if (otherActorIndex == actorIndex || otherActorIndex >= m_mapActorAiStates.size())
             {
                 continue;
@@ -13020,9 +13100,6 @@ std::optional<ActorAiFacts> IndoorWorldRuntime::collectIndoorActorAiFacts(
                     otherHostileToParty,
                     otherActor.group,
                     otherActor.ally);
-            const EventRuntimeState *pRelationEvents = eventRuntimeState();
-            const std::unordered_map<uint32_t, int32_t> *pRelationOverrides =
-                pRelationEvents != nullptr ? &pRelationEvents->monsterRelationOverrides : nullptr;
             GameplayActorTargetPolicyResult targetPolicy =
                 pActorService->resolveActorTargetPolicy(actorPolicyState, otherPolicyState, pRelationOverrides);
 
@@ -13824,8 +13901,9 @@ void IndoorWorldRuntime::updateActorAi(float deltaSeconds)
 
         m_actorBehaviors.step(*this, ActorUpdateStepSeconds);
         const uint64_t collectBeginTickCount = collectDiagnostics ? SDL_GetTicksNS() : 0;
+        BackgroundIdleSteps idle;
         ActorAiFrameFacts actorAiFacts =
-            collectIndoorActorAiFrameFacts(ActorUpdateStepSeconds, pDiagnostics);
+            collectIndoorActorAiFrameFacts(ActorUpdateStepSeconds, idle, pDiagnostics);
         m_actorBehaviors.applyAiFacts(actorAiFacts);
 
         if (EventRuntimeState *pScriptState = eventRuntimeState(); pScriptState != nullptr)
@@ -13926,7 +14004,7 @@ void IndoorWorldRuntime::updateActorAi(float deltaSeconds)
 
         const uint64_t applyBeginTickCount = collectDiagnostics ? SDL_GetTicksNS() : 0;
         const std::vector<bool> spellEffectsAppliedMask =
-            applyIndoorActorAiFrameResult(actorAiResult, actorAiSystem, pDiagnostics);
+            applyIndoorActorAiFrameResult(actorAiResult, actorAiSystem, idle, pDiagnostics);
         updateActorCharges(ActorUpdateStepSeconds);
         m_actorModifiers.tickStagger(ActorUpdateStepSeconds);
         // A turn-based action grant covers one AI decision.
@@ -15583,6 +15661,10 @@ bool IndoorWorldRuntime::blinkMapActorTo(
     return true;
 }
 
+constexpr uint32_t PackFloorHazards = uint32_t(FaceAttribute::PressurePlate) | uint32_t(FaceAttribute::Fluid)
+    | uint32_t(FaceAttribute::Lava) | uint32_t(FaceAttribute::TriggerByMonster)
+    | uint32_t(FaceAttribute::TriggerByTouch);
+
 std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapActorSpot(
     size_t actorIndex,
     float x,
@@ -15591,7 +15673,8 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
     const std::optional<std::array<float, 3>> &keepSightOf,
     bool *pBlockedByParty,
     std::optional<float> eyeBelowTop,
-    int *pSightChecks)
+    int *pSightChecks,
+    const MonsterEntry *pSpawn)
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -15610,8 +15693,9 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
         return std::nullopt;
     }
 
-    const float radius = static_cast<float>(std::max<uint16_t>(aiState.collisionRadius, 8));
-    const float height = static_cast<float>(std::max<uint16_t>(aiState.collisionHeight, 16));
+    const float radius = pSpawn ? pSpawn->radius : std::max<uint16_t>(aiState.collisionRadius, 8);
+    const float height = pSpawn ? std::max(float(pSpawn->height), radius * 2 + 2)
+                                : std::max<uint16_t>(aiState.collisionHeight, 16);
     RuntimeGeometryCache &geometry = runtimeGeometryCache();
     const std::vector<IndoorVertex> &vertices = geometry.vertices;
     const IndoorFloorSample originFloor = sampleIndoorFloor(*m_pIndoorMapData, vertices, aiState.preciseX,
@@ -15623,6 +15707,12 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
         maxHeightChange, maxHeightChange, std::nullopt, nullptr, &geometry.geometryCache);
 
     if (!floor.hasFloor || floor.sectorId < 0 || (!aiState.canFly && !floor.isWalkable))
+    {
+        return std::nullopt;
+    }
+
+    if (pSpawn && (floor.sectorId != aiState.sectorId
+        || (m_pIndoorMapData->faces[floor.faceIndex].attributes & PackFloorHazards) != 0))
     {
         return std::nullopt;
     }
@@ -17558,6 +17648,41 @@ void IndoorWorldRuntime::collectFireSpikeTrapPresentationStates(
     }
 }
 
+bool IndoorWorldRuntime::idleActorPose(size_t actorIndex, GameplayIdleActorPose &pose) const
+{
+    const MapDeltaData *map = mapDeltaData();
+    if (!map || actorIndex >= map->actors.size() || actorIndex >= m_mapActorAiStates.size())
+    {
+        return false;
+    }
+
+    // Restrict this to plain idles. Scripts, modifier clips, held equipment and MM9 routines
+    // can change the presentation independently of the AI animation clock.
+    const MapActorAiState &ai = m_mapActorAiStates[actorIndex];
+    const MapDeltaActor &actor = map->actors[actorIndex];
+    const EventRuntimeState *events = eventRuntimeState();
+    if (ai.motionState != ActorAiMotionState::Standing
+        || (ai.animationState != ActorAiAnimationState::Standing && ai.animationState != ActorAiAnimationState::Bored)
+        || ai.queuedAttackAbility == GameplayActorAttackAbility::Spell1
+        || ai.queuedAttackAbility == GameplayActorAttackAbility::Spell2
+        || ai.spellEffects.arcane.timeStopRemainingSeconds > 0 || ai.spellEffects.shrinkRemainingSeconds > 0
+        || actor.hp <= 0 || actor.dormant || (actor.attributes & uint32_t(EvtActorAttribute::Invisible))
+        || !actor.heldItems.empty() || actor.mm9Ai || actor.mm9Civilian || ai.mm9.chatClip >= 0
+        || ai.mm9.awareSeconds > 0 || ai.mm9.fidgetVariant > 0 || ai.skirmishSeconds > 0
+        || !m_pMonsterTable || m_pMonsterTable->findModifiers(ai.monsterId)
+        || m_actorBehaviors.needsBackgroundFacts(ai.monsterId)
+        || (events && events->actorPresentations.contains(uint32_t(actorIndex)))
+        || m_actorShields.present(actorIndex) || m_actorHitFeedback.flashAmount(actorIndex) != 0.0f)
+    {
+        return false;
+    }
+
+    pose = {ai.actorId, resolveIndoorActorStatsId(actor), ai.animationState, ai.animationTimeTicks,
+        ai.preciseX, ai.preciseY, ai.preciseZ, gameRulesFor(m_pParty).monsters.actorDrawScale(actor.rulesetFacts, true),
+        actor.drawScale, actor.height};
+    return true;
+}
+
 bool IndoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeActorState &state) const
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();
@@ -17881,6 +18006,40 @@ bool IndoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAct
     applyActorPresentation(eventRuntimeState(), actorIndex, state);
 
     return true;
+}
+
+std::optional<float> IndoorWorldRuntime::nearestHostileDistance() const
+{
+    const MapDeltaData *map = mapDeltaData();
+    if (!map || map->actors.size() != m_mapActorAiStates.size())
+    {
+        return std::nullopt;
+    }
+
+    const float x = partyX(), y = partyY(), z = partyFootZ();
+    float nearest = std::numeric_limits<float>::max();
+    m_hostileDistances.resize(map->actors.size());
+    for (size_t i = 0; i < map->actors.size(); ++i)
+    {
+        const MapActorAiState &ai = m_mapActorAiStates[i];
+        if (ai.motionState == ActorAiMotionState::Dead
+            || (map->actors[i].attributes & uint32_t(EvtActorAttribute::Invisible)))
+        {
+            continue;
+        }
+
+        // Check eligibility live, including a spell changing sides between HUD draws.
+        const bool hostile = ai.hostileToParty != ai.spellEffects.hostileToParty
+            && hasActiveActorSpellEffectOverride(ai.spellEffects) ? ai.spellEffects.hostileToParty : ai.hostileToParty;
+        if (!hostile)
+        {
+            continue;
+        }
+
+        nearest = std::min(nearest, m_hostileDistances[i].edgeDistance(
+            ai.preciseX - x, ai.preciseY - y, ai.preciseZ - z, float(ai.collisionRadius)));
+    }
+    return nearest;
 }
 
 bool IndoorWorldRuntime::actorRulesView(size_t actorIndex, GameplayActorRulesView &view) const
@@ -20033,7 +20192,34 @@ std::vector<size_t> IndoorWorldRuntime::spawnMonsters(const GameplayMonsterSpawn
         std::array<float, 2> point = {request.x, request.y};
         float pointZ = request.z;
 
-        for (int attempt = 0; attempt < 20 && m_pIndoorMapData != nullptr; ++attempt)
+        if (request.nearActor)
+        {
+            const size_t anchor = *request.nearActor;
+            if (anchor >= m_mapActorAiStates.size() || pMapDeltaData->actors.size() >= PackPopulationLimit)
+            {
+                break;
+            }
+            const MapActorAiState &source = m_mapActorAiStates[anchor];
+            std::optional<IndoorActorSpot> spot;
+            for (const auto &[x, y] : packCandidates(anchor, source.preciseX, source.preciseY,
+                     std::max(source.collisionRadius, pMonsterEntry->radius)))
+            {
+                spot = checkMapActorSpot(anchor, x, y, 24.0f, std::nullopt, nullptr, std::nullopt, nullptr,
+                    pMonsterEntry);
+                if (spot)
+                {
+                    point = {x, y};
+                    pointZ = spot->footZ;
+                    break;
+                }
+            }
+            if (!spot)
+            {
+                continue;
+            }
+        }
+
+        for (int attempt = 0; !request.nearActor && attempt < 20 && m_pIndoorMapData != nullptr; ++attempt)
         {
             const std::array<float, 2> candidate = gameplaySpawnOffset(request, rng);
             RuntimeGeometryCache &geometry = runtimeGeometryCache();
@@ -20075,7 +20261,7 @@ std::vector<size_t> IndoorWorldRuntime::spawnMonsters(const GameplayMonsterSpawn
 
         MapDeltaActor actor = {};
         actor.diagnosticSourceActorIndex = pMapDeltaData->actors.size();
-        actor.spawnedAfterFill = !m_firstFillOpen;
+        actor.spawnedAfterFill = request.transient || !m_firstFillOpen;
         actor.name = pStats->name;
         actor.attributes = defaultActorAttributes(request.hostile);
         actor.hp = std::max(0, pStats->hitPoints);
@@ -21121,10 +21307,12 @@ bool IndoorWorldRuntime::applyActorMeleeAttackToMapActor(
                 attackRequest.damageType,
                 0x9e3779b9u));
 
+        const int attackerLevel = GameplayActorService::actorAttackLevel(eventRuntimeState(), sourceActor.group,
+            targetActor.group, pSourceStats->level, sourceActor.rulesetFacts.level);
         // A pet's body is rolled against at its summoner's level.
         if (!GameMechanics::monsterAttackHitsArmorClass(
                 effectiveIndoorActorArmorClass(attackRequest.targetActorIndex, targetActor, *pTargetStats),
-                petArmorRollLevel(targetActor.petNumbers, pSourceStats->level),
+                petArmorRollLevel(targetActor.petNumbers, attackerLevel),
                 attackRequest.attackBonus,
                 hitRng))
         {
@@ -22114,7 +22302,7 @@ void IndoorWorldRuntime::placeRulesetMapMonsters()
     }
 }
 
-void IndoorWorldRuntime::refreshRulesetMonsters()
+void IndoorWorldRuntime::refreshRulesetMonsters(uint32_t onlyGroup)
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -22122,7 +22310,7 @@ void IndoorWorldRuntime::refreshRulesetMonsters()
     {
         const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
 
-        if (actor.hp > 0 && !actor.rulesetFacts.empty())
+        if (actor.hp > 0 && (onlyGroup ? actor.group == onlyGroup : !actor.rulesetFacts.empty()))
         {
             refreshRulesetMonster(actorIndex);
         }
@@ -22277,6 +22465,10 @@ bool IndoorWorldRuntime::applyReplicaActor(size_t actorIndex, std::span<const ui
         decoded.first.y = shown.y;
         decoded.first.z = shown.z;
         decoded.first.sectorId = shown.sectorId;
+        if (shown.rulesetFacts.bossAffix != decoded.first.rulesetFacts.bossAffix)
+        {
+            bossRuntime().invalidateActorIndex();
+        }
         pMapDeltaData->actors[actorIndex] = std::move(decoded.first);
     }
 
@@ -22815,6 +23007,10 @@ void IndoorWorldRuntime::refreshRulesetMonster(size_t actorIndex)
     // Keep the share of health the actor has left.
     const float healthFraction = previousMaxHp > 0 ? float(actor.hp) / float(previousMaxHp) : 1.0f;
     actor.hp = actor.hp > 0 ? std::max(1, int(std::lround(healthFraction * float(bolster->maxHp)))) : actor.hp;
+    if (actor.rulesetFacts.bossAffix != bolster->rulesetFacts.bossAffix)
+    {
+        bossRuntime().invalidateActorIndex();
+    }
     actor.rulesetFacts = bolster->rulesetFacts;
     aiState.bolster = bolster;
 }
@@ -27913,6 +28109,7 @@ void IndoorWorldRuntime::restoreSnapshot(const Snapshot &snapshot)
     m_mapActorRevealedLoot = snapshot.mapActorRevealedLoot;
     m_activeCorpseView = snapshot.activeCorpseView;
     m_mapActorAiStates = snapshot.mapActorAiStates;
+    bossRuntime().invalidateActorIndex();
     // A yell's short flight does not outlive a restored state.
     m_yellFleeingActorIndices.clear();
     for (MapActorAiState &aiState : m_mapActorAiStates)
@@ -28006,6 +28203,7 @@ void IndoorWorldRuntime::restoreSnapshot(const Snapshot &snapshot)
 
 void IndoorWorldRuntime::applyMapReentryReset()
 {
+    bossRuntime().invalidateActorIndex();
     MapDeltaData *pMapDeltaData = mapDeltaData();
 
     if (pMapDeltaData != nullptr)
@@ -28832,10 +29030,7 @@ void IndoorWorldRuntime::growDoomfallPacks(size_t placedCount)
             RuntimeGeometryCache &geometry = runtimeGeometryCache();
             const IndoorFloorSample floor = sampleIndoorFloor(*m_pIndoorMapData, geometry.vertices, x, y,
                 spot->footZ + 1.0f, 4.0f, 4096.0f, spot->sectorId, nullptr, &geometry.geometryCache);
-            constexpr uint32_t hazards = uint32_t(FaceAttribute::PressurePlate) | uint32_t(FaceAttribute::Fluid)
-                | uint32_t(FaceAttribute::Lava) | uint32_t(FaceAttribute::TriggerByMonster)
-                | uint32_t(FaceAttribute::TriggerByTouch);
-            if (!floor.hasFloor || (m_pIndoorMapData->faces[floor.faceIndex].attributes & hazards) != 0)
+            if (!floor.hasFloor || (m_pIndoorMapData->faces[floor.faceIndex].attributes & PackFloorHazards) != 0)
             {
                 continue;
             }

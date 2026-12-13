@@ -1,0 +1,88 @@
+id: rise_of_baa.maw_balance
+title: MAW bosses keep their phases, health and local rewards as the party progresses
+world: mm6
+mode: faithful
+tags: [rise_of_baa, maw, mm6, mm7, bosses, save_load]
+steps:
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:maw:free:rise_of_baa"}
+  - lua_event:
+      source: |
+        local function health(key)
+            local _, m = evt.GetMapActorHp(evt.GetMapVar("BaaPost" .. key))
+            return m
+        end
+        -- The Shepherd outlasts two guards. A first patient takes fewer hits than a guard.
+        local guard = health("123302_2")
+        assert(health("123302_1") > 2 * guard)
+        assert(health("123303_1") < guard)
+  - lua_event: {source: "SetValue(Gold, 1000)"}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123303], gold: 1175}
+  # MAW can update the bank on kills. At bolster 55-59 the 250 gold bounty rounds to 400.
+  - ruleset_banks: {mm8: 61}
+  - load_map: {map: outd3.odm}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - lua_event: {source: "local b = evt.RulesetInfo().bolsterLevel assert(b >= 55 and b < 60)"}
+  - assert: {qbit_set: [123297], gold: 1575}
+  - ruleset_banks: {mm8: 500}
+  - load_map: {map: outc2.odm}
+  - lua_event:
+      source: |
+        local i = evt.GetMapVar("BaaPost123288_1")
+        local _, m = evt.GetMapActorHp(i)
+        assert(evt.RulesetInfo().bolsterLevel > 200)
+        -- Even the wounded Inquisitor is above the old 16-bit scripting limit.
+        assert(m > 65536)
+        evt.SetMapVar("InquisitorMax", m)
+        evt.SetMapActorHp(i, math.floor(m / 2))
+        evt.SetMapVar("BeforeHeal", math.floor(m / 2))
+  - advance_runtime: {seconds: 6.2}
+  - lua_event:
+      source: |
+        local h, m = evt.GetMapActorHp(evt.GetMapVar("BaaPost123288_1"))
+        assert(h == evt.GetMapVar("BeforeHeal") + math.ceil(m / 12))
+        evt.SetMapVar("AfterHeal", h)
+  - save_game: baa_inquisitor
+  - load_game: baa_inquisitor
+  - lua_event:
+      source: |
+        local h, m = evt.GetMapActorHp(evt.GetMapVar("BaaPost123288_1"))
+        assert(m == evt.GetMapVar("InquisitorMax") and h == evt.GetMapVar("AfterHeal"))
+  - lua_event: {source: "SetValue(Gold, 1000)"}
+  - damage_actor: {all: true, name: Infected Peasant, amount: 100000000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [123289], gold: 2500}
+  - new_game_flow: {start_map: oracle.blv, ruleset: "maw:beyond_madness:rise_of_baa"}
+  - lua_event:
+      source: |
+        local h, m = evt.GetMapActorHp(evt.GetMapVar("BaaPost123370_1"))
+        assert(evt.RulesetInfo().bolsterLevel == 307 and h == m and m > 10000)
+  - load_map: {map: 6t6.blv}
+  # Clear ordinary Horned Overlords so only the second seal can supply one.
+  - damage_actor: {all: true, monster_ids: [14022], amount: 100000000}
+  - advance_runtime: {seconds: 0.1}
+  - lua_event:
+      source: |
+        local i = evt.GetMapVar("BaaPost123354_1")
+        local _, m = evt.GetMapActorHp(i)
+        evt.SetMapActorHp(i, math.floor(m / 2))
+        assert(m > 65536 and evt.GetMapActorHp(i) == math.floor(m / 2))
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_count: {monster_id: 14009, min: 2}}
+  - assert: {actor_count: {monster_id: 14022, max: 0}}
+  - lua_event:
+      source: |
+        local i = evt.GetMapVar("BaaPost123354_1")
+        local _, m = evt.GetMapActorHp(i)
+        evt.SetMapActorHp(i, math.floor(m / 4))
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_count: {monster_id: 14022, min: 1}}
+
+  - load_map: {map: 7out04.odm}
+  - lua_event:
+      source: |
+        -- The Blighted Druid has no local spawn slot. Ordinary B-tier monsters have about 500 HP.
+        local _, m = evt.GetMapActorHp(evt.GetMapVar("BaaPost123130_1"))
+        assert(m > 300 and m < 800)

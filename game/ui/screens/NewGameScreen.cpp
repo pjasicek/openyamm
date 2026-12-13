@@ -1881,7 +1881,7 @@ void NewGameScreen::selectContinent(const std::string &continentKey)
     // The data reloads under the ruleset, so preview rules built on the old tables go.
     m_pCreationRules.reset();
 
-    if (m_activateRulesetAction && !m_activateRulesetAction(m_ruleset.id, rulesetError))
+    if (m_activateRulesetAction && !m_activateRulesetAction(m_ruleset, rulesetError))
     {
         std::cerr << "New game: " << rulesetError << '\n';
         // Without a word the click would only seem to stop the music (a Discord report after 3.15).
@@ -2024,10 +2024,12 @@ std::optional<size_t> NewGameScreen::drawSegmentedSwitch(const std::string &id, 
 void NewGameScreen::switchRuleset(const RulesetDefinition &next)
 {
     const DoomfallOptions doomfall = m_ruleset.options.doomfall;
+    const AdventureScenario scenario = m_ruleset.options.scenario;
     m_rulesetOptions[m_ruleset.id] = m_ruleset.options;
     const auto stored = m_rulesetOptions.find(next.id);
     m_ruleset = {next.id, stored != m_rulesetOptions.end() ? stored->second : next.defaultOptions()};
     m_ruleset.options.doomfall = doomfall;
+    m_ruleset.options.scenario = scenario;
 }
 
 void NewGameScreen::drawRulesetSwitch()
@@ -2123,6 +2125,57 @@ float NewGameScreen::drawRulesSetting(const std::string &id, const std::string &
     return bottom + RulesPixel;
 }
 
+void NewGameScreen::drawAdventureScenarios()
+{
+    const float unit = designScale();
+    Rect row = rulesRect("RulesetRulesScrollViewport", 8);
+    row.width -= 18 * unit; // Leave the scrollbar clear.
+    row.height = 32 * unit;
+    const std::vector<std::string> names = {
+        Engine::tr(adventureScenarioName(AdventureScenario::Original)),
+        Engine::tr(adventureScenarioName(AdventureScenario::RiseOfBaa))};
+    const std::optional<size_t> clicked =
+        drawSegmentedSwitch("scenario", row, names, size_t(m_rulesDraft.scenario), true);
+    if (clicked)
+    {
+        m_rulesDraft.scenario = AdventureScenario(*clicked);
+    }
+
+    const std::array<std::string, 2> descriptions = {
+        Engine::tr("Explore the original campaigns of Enroth, Antagarich and Jadame. Towns and dungeons keep "
+                   "the encounters of your chosen ruleset."),
+        Engine::tr("The Cult of Baa offers a cure for the plague in exchange for obedience. In MM6, MM7 and MM8, "
+                   "its soldiers occupy towns and corrupted creatures roam the countryside.\n\n"
+                   "Defeat the garrisons and contain each outbreak. Some of the infected rise again after death.")};
+    const float padding = 12 * unit;
+    const float width = row.width / 2 - 2 * padding;
+    constexpr float FontSize = 12;
+    const std::array<float, 2> heights = {textBlockHeight(descriptions[0], "menu_lucida", FontSize, width),
+                                         textBlockHeight(descriptions[1], "menu_lucida", FontSize, width)};
+    const float height = std::max(heights[0], heights[1]);
+    row.y += row.height + 4 * unit;
+    for (size_t index = 0; index < descriptions.size(); ++index)
+    {
+        const bool selected = index == size_t(m_rulesDraft.scenario);
+        const Rect card{row.x + float(index) * row.width / 2, row.y, row.width / 2, height + 2 * padding};
+        if (selected)
+        {
+            drawSolidRect(card, RulesDetailFill);
+            drawSolidRect({card.x, card.y, 2 * RulesPixel * unit, card.height}, RulesDetailEdge);
+        }
+        textInRect({card.x + padding, card.y + padding, width, heights[index]}, descriptions[index], "menu_lucida",
+                   FontSize, selected ? RulesSelectedText : 0xffb2c1bfu, false);
+    }
+    row.y += height + 2 * padding;
+    drawSolidRect({row.x, row.y, row.width, std::max(1.0f, RulesPixel * unit)}, RulesDivider);
+    row.y += padding;
+    const std::string note = Engine::tr("Both scenarios keep the main quests, teachers, shops and travel routes. "
+                                        "Other worlds are unchanged.");
+    row.height = textBlockHeight(note, "menu_arrus", 14, row.width);
+    textInRect(row, note, "menu_arrus", 14, RulesSelectedText, true);
+    m_rulesContentHeight = (row.y + row.height - designRect("RulesetRulesScrollViewport").y) / unit + m_rulesScroll + 8;
+}
+
 void NewGameScreen::drawDoomfall()
 {
     DoomfallOptions &options = m_rulesDraft.doomfall;
@@ -2194,13 +2247,15 @@ void NewGameScreen::drawRulesPanel()
     beginDesign("RulesetRules");
     drawDesign();
     const bool doomfall = m_rulesPage == RulesPage::Doomfall;
-    label("RulesetRulesTitle", doomfall ? Engine::tr("Doomfall") : panel.title.empty()
+    const bool scenario = m_rulesPage == RulesPage::Scenario;
+    label("RulesetRulesTitle", scenario ? Engine::tr("Adventure scenario")
+                                   : doomfall ? Engine::tr("Doomfall") : panel.title.empty()
                                    ? Engine::tr("{ruleset} Rules", {{"ruleset", Engine::localize(ruleset.name)}})
                                    : Engine::localize(panel.title));
-    label("RulesetRulesStep", Engine::localize(doomfall ? ruleset.name : panel.subtitle));
+    label("RulesetRulesStep", Engine::localize(doomfall || scenario ? ruleset.name : panel.subtitle));
 
     // A quiet link to the ruleset's player's guide, when it has one.
-    if (!doomfall && !ruleset.guideUrl.empty())
+    if (m_rulesPage == RulesPage::Ruleset && !ruleset.guideUrl.empty())
     {
         const Rect guideRect = designRect("RulesetRulesGuideLink");
         const bool hovered = !modalOpen() && pointerInside(guideRect);
@@ -2218,7 +2273,7 @@ void NewGameScreen::drawRulesPanel()
     label("RulesetRulesNote",
           doomfall && !draft.difficultyLocked() && draft.challengeMode == RulesetChallengeMode::None
               ? Engine::tr("Change future encounters in Settings under Gameplay.")
-          : doomfall || choices.difficulties.empty() ? Engine::tr("Chosen once for the whole adventure.")
+          : doomfall || scenario || choices.difficulties.empty() ? Engine::tr("Chosen once for the whole adventure.")
           : challengeDifficulty
               ? Engine::tr("{challenge} sets the difficulty for the whole adventure; preferences can change.",
                            {{"challenge", challengeName}})
@@ -2234,18 +2289,22 @@ void NewGameScreen::drawRulesPanel()
     }
     if (action("RulesetRulesDefaultsButton"))
     {
-        if (doomfall)
+        if (scenario)
+        {
+            draft.scenario = AdventureScenario::Original;
+        }
+        else if (doomfall)
         {
             draft.doomfall = {};
         }
         else
         {
-            const DoomfallOptions saved = draft.doomfall;
             draft = ruleset.defaultOptions();
-            draft.doomfall = saved;
+            draft.doomfall = m_ruleset.options.doomfall;
+            draft.scenario = m_ruleset.options.scenario;
         }
     }
-    if (action("RulesetRulesApplyButton", ruleset.offers(draft)))
+    if (action("RulesetRulesApplyButton", ruleset.offers(draft), scenario ? Engine::tr("Use This Scenario") : ""))
     {
         m_ruleset.options = draft;
         m_rulesetOptions[ruleset.id] = draft;
@@ -2257,6 +2316,12 @@ void NewGameScreen::drawRulesPanel()
     const Rect viewport = designRect("RulesetRulesScrollViewport");
     scrollViewport(viewport, m_rulesContentHeight, m_rulesScroll);
     setDesignClip(viewport);
+    if (scenario)
+    {
+        drawAdventureScenarios();
+        setDesignClip(std::nullopt);
+        return;
+    }
     if (doomfall)
     {
         drawDoomfall();
@@ -2624,6 +2689,11 @@ void NewGameScreen::drawContinentSelection(float deltaSeconds)
         m_escapePressed = false;
         cancelCreation();
         return;
+    }
+    const std::string scenario = Engine::tr(adventureScenarioName(m_ruleset.options.scenario));
+    if (action("ContinentSelectionScenarioButton", true, Engine::tr("Scenario · {name}", {{"name", scenario}})))
+    {
+        m_rulesPage = RulesPage::Scenario;
     }
     if (action("ContinentSelectionDoomfallButton", true,
                m_ruleset.options.doomfall.active() ? Engine::tr("Doomfall · On") : ""))

@@ -3139,9 +3139,19 @@ void Party::restoreSnapshot(const Snapshot &snapshot)
     campaign().restoreSnapshot(snapshot.campaign);
     m_waitingGivenItems = snapshot.waitingGivenItems;
 
+    // Saves from when Summoning required lessons may already qualify, even at the final promotion.
+    const auto catchUpSummoning = [this](Character &member)
+    {
+        if (m_pClassSkillTable != nullptr && member.findSkillByCanonicalName("Summoning") != nullptr)
+        {
+            ClassAbilities::grantMasteries(member, rules().skills, m_pClassSkillTable);
+        }
+    };
+
     for (Character &member : m_members)
     {
         applyCharacterIdentityFromDollTable(member, m_pCharacterDollTable);
+        catchUpSummoning(member);
         member.synchronizeInnateAbilitySpells();
         initializePortraitRuntimeState(member);
     }
@@ -3149,6 +3159,7 @@ void Party::restoreSnapshot(const Snapshot &snapshot)
     for (AdventurersInnMember &member : m_adventurersInnMembers)
     {
         applyCharacterIdentityFromDollTable(member.character, m_pCharacterDollTable);
+        catchUpSummoning(member.character);
         member.character.synchronizeInnateAbilitySpells();
         initializePortraitRuntimeState(member.character);
         member.portraitPictureId = resolveAdventurersInnPortraitPictureId(
@@ -5536,7 +5547,7 @@ bool Party::increaseActiveMemberSkillLevel(const std::string &skillName)
     points -= cost;
     m_lastStatus = rules().skills.afterSkillRaised(*pMember, canonicalSkill, m_pClassSkillTable);
 
-    // The class ability pages' masteries come by themselves (ClassAbilities::grantMasteries), with their orders.
+    // Class skills can unlock a new mastery with this point.
     if (const std::string granted = ClassAbilities::grantMasteries(*pMember, rules().skills, m_pClassSkillTable);
         !granted.empty())
     {
@@ -5637,7 +5648,7 @@ bool Party::isFull() const
 
 bool Party::recruitRosterMember(const RosterEntry &rosterEntry)
 {
-    if (isFull())
+    if (isFull() || hasRosterMember(rosterEntry.id))
     {
         return false;
     }
@@ -5690,6 +5701,11 @@ bool Party::recruitCharacter(const Character &character)
 
 bool Party::addAdventurersInnMember(const RosterEntry &rosterEntry, uint32_t portraitPictureId)
 {
+    if (hasRosterMember(rosterEntry.id))
+    {
+        return false;
+    }
+
     Character character = buildCharacterFromRosterEntry(rosterEntry, m_pClassMultiplierTable);
     grantRosterInventoryToCharacter(
         character,
@@ -5697,6 +5713,16 @@ bool Party::addAdventurersInnMember(const RosterEntry &rosterEntry, uint32_t por
         m_pItemTable,
         m_pStandardItemEnchantTable,
         m_pSpecialItemEnchantTable);
+    // The party may already have taken (and used) the quest item from its alternate source.
+    if (m_pItemTable != nullptr)
+    {
+        std::erase_if(character.inventory, [this](const InventoryItem &item)
+        {
+            const ItemDefinition *pDefinition = m_pItemTable->get(item.objectDescriptionId);
+            return pDefinition != nullptr && ItemRules::questItem(*pDefinition)
+                && hasEverOwnedItem(item.objectDescriptionId);
+        });
+    }
     rules().experience.prepareRosterCharacter(character);
     const uint32_t resolvedPortraitPictureId = resolveAdventurersInnPortraitPictureId(
         character,
@@ -5744,6 +5770,54 @@ bool Party::hireAdventurersInnMember(size_t innIndex)
     normalizeFormationCells();
     gatherPouchItems();
     m_lastStatus = Engine::trNoop("adventurer hired from inn");
+    return true;
+}
+
+bool Party::canTakeAdventurersInnItems() const
+{
+    // A guest's next mirror restores the host's Inn roster, which would give the same item twice.
+    return !m_mirror && !m_members.empty();
+}
+
+bool Party::takeAdventurersInnItem(size_t innIndex, uint8_t gridX, uint8_t gridY)
+{
+    Character *pOwner = adventurersInnCharacter(innIndex);
+    if (!canTakeAdventurersInnItems() || pOwner == nullptr)
+    {
+        return false;
+    }
+
+    auto &items = pOwner->inventory;
+    const auto item = std::find_if(items.begin(), items.end(), [gridX, gridY](const InventoryItem &candidate)
+    {
+        return inventoryItemContainsCell(candidate, gridX, gridY);
+    });
+    if (item == items.end() || !tryGrantInventoryItem(*item))
+    {
+        return false;
+    }
+
+    items.erase(item);
+    return true;
+}
+
+bool Party::takeAdventurersInnItem(size_t innIndex, EquipmentSlot slot)
+{
+    Character *pOwner = adventurersInnCharacter(innIndex);
+    if (!canTakeAdventurersInnItems() || pOwner == nullptr || slot > EquipmentSlot::Ring6)
+    {
+        return false;
+    }
+
+    uint32_t &itemId = ::OpenYAMM::Game::equippedItemId(pOwner->equipment, slot);
+    EquippedItemRuntimeState &state = equippedItemRuntimeState(pOwner->equipmentRuntime, slot);
+    if (itemId == 0 || !tryGrantInventoryItem(makeInventoryItem(m_pItemTable, itemId, state)))
+    {
+        return false;
+    }
+
+    itemId = 0;
+    state = {};
     return true;
 }
 

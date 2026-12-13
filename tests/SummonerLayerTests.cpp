@@ -8,7 +8,6 @@
 #include "game/content/RulesetDefinition.h"
 #include "game/content/RulesetOptions.h"
 #include "game/data/GameDataLoader.h"
-#include "game/gameplay/MasteryTeacherDialog.h"
 #include "game/maps/ActorModelManifest.h"
 #include "game/maps/SaveGame.h"
 #include "game/party/Party.h"
@@ -35,7 +34,7 @@
 
 // The Summoner layer's foundation (devdocs/plans/summoner_implementation/PHASE1_FOUNDATION.md): the layer package's
 // tables under Standard and MAW (every game has every layer since 2026-12-11), the other classes left as they were,
-// skill 50, spells 144-154 known by mastery, training at the Fire teachers and the promotion mapping onto the Sorcerer
+// skill 50, spells 144-154 known by mastery, automatic mastery and the promotion mapping onto the Sorcerer
 // line.
 namespace
 {
@@ -599,58 +598,42 @@ TEST_CASE("the Summoner layer under Standard: class line, caps, spells, creation
     CHECK_EQ(classes.promotionTargetClassName("Conjurer", "Conjurer"), std::optional<std::string>("Conjurer"));
     CHECK_EQ(classes.promotionTargetClassName("Wizard", "Lich"), std::optional<std::string>("Lich"));
 
-    // Training: a Summoner learns Summoning's masteries from the Fire teachers, at Fire's price; nobody else does.
-    const MergedTeacherTopicTable &topics = loader.getMergedTeacherTopicTable();
-    std::optional<uint32_t> fireExpertTopic;
-
-    for (const MergedTeacherTopicEntry &entry : topics.entries())
-    {
-        const std::optional<MasteryTeacherTopicDefinition> topic = resolveMasteryTeacherTopic(entry.topicId, &topics);
-
-        if (!fireExpertTopic && topic && topic->skillName == "FireMagic"
-            && topic->targetMastery == SkillMastery::Expert)
-        {
-            fireExpertTopic = entry.topicId;
-        }
-    }
-
-    REQUIRE(fireExpertTopic.has_value());
     Character summoner = makeMember("Vela", "Summoner");
-    summoner.skills["Summoning"] = {"Summoning", 4, SkillMastery::Normal};
-    summoner.skills["FireMagic"] = {"FireMagic", 4, SkillMastery::Normal};
+    summoner.skills["Summoning"] = {"Summoning", 3, SkillMastery::Normal};
+    summoner.skillPoints = 100;
     Party party = {};
     party.setClassSkillTable(&classes);
     PartySeed seed = {};
-    seed.gold = 50000;
-    seed.members = {summoner, makeMember("Ilsa", "Sorcerer")};
+    seed.members = {summoner};
     party.seed(seed);
-    party.member(1)->skills["FireMagic"] = {"FireMagic", 4, SkillMastery::Normal};
 
-    CHECK_EQ(masteryTeacherTopicExtraSkills(*fireExpertTopic, party, classes, &topics),
-        std::vector<std::string>{"Summoning"});
-    const std::optional<MasteryTeacherEvaluation> fire =
-        evaluateMasteryTeacherTopic(*fireExpertTopic, party, classes, loader.getNpcDialogTable(), &topics);
-    const std::optional<MasteryTeacherEvaluation> summoning = evaluateMasteryTeacherTopic(
-        *fireExpertTopic, party, classes, loader.getNpcDialogTable(), &topics, "Summoning");
-    REQUIRE(fire.has_value());
-    REQUIRE(summoning.has_value());
-    CHECK(summoning->approved);
-    CHECK_EQ(summoning->skillName, "Summoning");
-    CHECK_EQ(summoning->cost, fire->cost);
-
-    std::string message;
-    REQUIRE(applyMasteryTeacherTopic(
-        *fireExpertTopic, party, classes, loader.getNpcDialogTable(), &topics, message, "Summoning"));
+    CHECK_FALSE(party.member(0)->knowsSpell(147));
+    REQUIRE(party.increaseActiveMemberSkillLevel("Summoning"));
     CHECK_EQ(party.member(0)->findSkill("Summoning")->mastery, SkillMastery::Expert);
-    CHECK_EQ(party.member(0)->findSkill("FireMagic")->mastery, SkillMastery::Normal);
+    CHECK(party.member(0)->knowsSpell(147));
 
-    // The Sorcerer is offered no Summoning lesson, and asking for one is refused.
-    REQUIRE(party.setActiveMemberIndex(1));
-    CHECK(masteryTeacherTopicExtraSkills(*fireExpertTopic, party, classes, &topics).empty());
-    CHECK_FALSE(evaluateMasteryTeacherTopic(
-        *fireExpertTopic, party, classes, loader.getNpcDialogTable(), &topics, "Summoning").has_value());
-    CHECK_FALSE(applyMasteryTeacherTopic(
-        *fireExpertTopic, party, classes, loader.getNpcDialogTable(), &topics, message, "Summoning"));
+    // Spend the points before either promotion. Each promotion unlocks the rank and spells immediately.
+    for (int level = 5; level <= 10; ++level)
+    {
+        REQUIRE(party.increaseActiveMemberSkillLevel("Summoning"));
+    }
+    CHECK_FALSE(party.member(0)->knowsSpell(150));
+    REQUIRE(party.setMemberClassName(0, "Conjurer"));
+    CHECK_EQ(party.member(0)->findSkill("Summoning")->mastery, SkillMastery::Master);
+    CHECK(party.member(0)->knowsSpell(150));
+    CHECK_FALSE(party.member(0)->knowsSpell(154));
+    REQUIRE(party.setMemberClassName(0, "Archsummoner"));
+    CHECK_EQ(party.member(0)->findSkill("Summoning")->mastery, SkillMastery::Grandmaster);
+    CHECK(party.member(0)->knowsSpell(154));
+
+    // A save from before automatic mastery can be short of ranks in both the party and the inn.
+    Party::Snapshot snapshot = party.snapshot();
+    snapshot.members[0].skills["Summoning"].mastery = SkillMastery::Normal;
+    snapshot.adventurersInnMembers.emplace_back().character = snapshot.members[0];
+    snapshot.adventurersInnMembers.back().character.className = "Summoner";
+    party.restoreSnapshot(snapshot);
+    CHECK(party.member(0)->knowsSpell(154));
+    CHECK_EQ(party.adventurersInnMembers().back().character.findSkill("Summoning")->mastery, SkillMastery::Expert);
 }
 
 TEST_CASE("the Summoner layer under MAW")

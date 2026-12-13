@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 229;
+constexpr uint32_t SaveVersion = 230;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -439,6 +439,8 @@ constexpr uint32_t SaveVersionLastTemple = 227;
 // Older saves play the Original scenario under their existing ruleset.
 constexpr uint32_t SaveVersionAdventureScenario = 228;
 constexpr uint32_t SaveVersionMapDoomfall = 229;
+// Older Standard games wrote the unused MAW preference but always allowed hits on peaceful actors.
+constexpr uint32_t SaveVersionStandardFriendlyFire = 230;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -6043,7 +6045,7 @@ bool readLootFilter(BinaryReader &reader, RulesetLootFilter &filter)
 
 bool readValue(BinaryReader &reader, RulesetSelection &value)
 {
-    return readValue(reader, value.id)
+    const bool valid = readValue(reader, value.id)
         && readValue(reader, value.options.difficulty)
         && readValue(reader, value.options.progression)
         && readValue(reader, value.options.challengeMode)
@@ -6067,6 +6069,12 @@ bool readValue(BinaryReader &reader, RulesetSelection &value)
         && (reader.version() < SaveVersionAdventureScenario || readValue(reader, value.options.scenario))
         && !value.id.empty()
         && rulesetOptionsValid(value.options);
+
+    if (valid && reader.version() < SaveVersionStandardFriendlyFire && value.isStandard())
+    {
+        value.options.preferences.friendlyFire = true;
+    }
+    return valid;
 }
 
 bool readSummaryFields(BinaryReader &reader, GameSaveSummary &value)

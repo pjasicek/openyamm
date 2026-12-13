@@ -72,22 +72,12 @@ bool applySkillMasteryTraining(
     const NpcDialogTable &npcDialogTable,
     std::string &message
 );
-// The other skills a teacher topic teaches the active member at its price and skill rule, beside its own: Summoning at
-// a Fire Magic teacher for a member whose class may learn it (the Summoner layer's classes; nobody else).
-std::vector<std::string> masteryTeacherTopicExtraSkills(
-    uint32_t topicId,
-    const Party &party,
-    const ClassSkillTable &classSkillTable,
-    const MergedTeacherTopicTable *pTeacherTopicTable
-);
-// `skillName`: one of masteryTeacherTopicExtraSkills to teach in place of the topic's own; empty for its own.
 std::optional<MasteryTeacherEvaluation> evaluateMasteryTeacherTopic(
     uint32_t topicId,
     const Party &party,
     const ClassSkillTable &classSkillTable,
     const NpcDialogTable &npcDialogTable,
-    const MergedTeacherTopicTable *pTeacherTopicTable = nullptr,
-    const std::string &skillName = {}
+    const MergedTeacherTopicTable *pTeacherTopicTable = nullptr
 );
 bool applyMasteryTeacherTopic(
     uint32_t topicId,
@@ -95,7 +85,6 @@ bool applyMasteryTeacherTopic(
     const ClassSkillTable &classSkillTable,
     const NpcDialogTable &npcDialogTable,
     const MergedTeacherTopicTable *pTeacherTopicTable,
-    std::string &message,
-    const std::string &skillName = {}
+    std::string &message
 );
 }

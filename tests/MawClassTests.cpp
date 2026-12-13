@@ -1047,8 +1047,21 @@ TEST_CASE("MAW one-hero challenge locks new parties only and leaves dedicated so
             CHECK(party.isFull());
             CHECK_FALSE(party.recruitCharacter(member("Knight", 1)));
             CHECK_FALSE(party.recruitRosterMember(RosterEntry{}));
-            REQUIRE(party.addAdventurersInnMember(member("Knight", 1), 0));
+            Character companion = member("Knight", 1);
+            companion.inventory.emplace_back().objectDescriptionId = 1;
+            companion.equipment.ring6 = 2;
+            companion.equipmentRuntime.ring6.hardened = true;
+            REQUIRE(party.addAdventurersInnMember(companion, 0));
             CHECK_FALSE(party.hireAdventurersInnMember(0));
+            REQUIRE(party.takeAdventurersInnItem(0, 0, 0));
+            CHECK_EQ(party.inventoryItemCount(2), 0);
+            REQUIRE(party.takeAdventurersInnItem(0, EquipmentSlot::Ring6));
+            CHECK_FALSE(party.takeAdventurersInnItem(0, EquipmentSlot::Ring6));
+            CHECK_EQ(party.inventoryItemCount(1), 1);
+            CHECK_EQ(party.inventoryItemCount(2), 1);
+            CHECK(party.members().front().inventory.back().hardened);
+            CHECK(party.isFull());
+            check(true);
 
             options.soloRun = true;
             rules.setOptions(options);
@@ -1061,12 +1074,15 @@ TEST_CASE("MAW one-hero challenge locks new parties only and leaves dedicated so
             rules.setOptions(options);
             party.setSoloRun(false);
             seed.members.push_back(member("Knight", 1));
+            seed.members.back().inventory.emplace_back().objectDescriptionId = 1;
             party.seed(seed);
             party.setRules(&game);
             game.experience.prepareNewParty(party);
             REQUIRE(party.dismissMemberToAdventurersInn(1));
             check(false);
+            REQUIRE(party.takeAdventurersInnItem(0, 0, 0));
             REQUIRE(party.hireAdventurersInnMember(0));
+            CHECK_EQ(party.inventoryItemCount(1), 1);
             check(false);
         }
     }
