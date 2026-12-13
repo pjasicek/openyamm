@@ -8094,3 +8094,39 @@ msgstr "你的食物已经足够。"
 #: assets_dev/engine/data_tables/spells.txt game/rules
 msgid "{chance}% fatal"
 msgstr "致命 {chance}%"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Doomfall is locked in co-op, Nightmare and challenge games."
+msgstr "末日降临在合作、梦魇和挑战游戏中被锁定。"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Rise of Baa"
+msgstr "羊鸣教的崛起"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Doomfall mutators"
+msgstr "末日降临变异"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Changes apply when you first visit a map or it repopulates. Existing encounters keep their monsters and rewards."
+msgstr "更改会在首次进入地图或地图刷新怪物时生效，已有的遭遇保留原有的怪物和奖励。"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Health {hp}% · Damage {damage}% · Speed {speed}% · Spell skill {spell}% · Loot upgrade {loot}%"
+msgstr "生命 {hp}% · 伤害 {damage}% · 速度 {speed}% · 法术技能 {spell}% · 战利品升级 {loot}%"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Encounters {encounters}% · Placed groups {placed}% where space permits"
+msgstr "遭遇 {encounters}% · 固定怪群 {placed}%（空间允许时）"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "This map · {difficulty} · Density {density} · Bosses {bosses} · XP {xp}% · Gold {gold}%"
+msgstr "本地图 · {difficulty} · 密度 {density} · 首领 {bosses} · 经验 {xp}% · 金币 {gold}%"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Defaults"
+msgstr "默认"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Change future encounters in Settings under Gameplay."
+msgstr "要更改今后的遭遇，请到“设置”中的“玩法”。"
