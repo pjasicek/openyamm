@@ -182,6 +182,7 @@ private:
     bool activateRuleset(const std::string &rulesetId, std::string &error);
     // The pause menu's Rules tab: what the ruleset lets change mid-game.
     bool applyRulesetOptions(const RulesetOptions &options, std::string &error);
+    bool mutatorsLocked() const;
     void updateDeferredStartupLoads();
     // The active scene's (outdoor or indoor) effects and actor models.
     WorldFxSystem &activeWorldFxSystem();

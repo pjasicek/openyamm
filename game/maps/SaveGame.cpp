@@ -28,7 +28,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 227;
+constexpr uint32_t SaveVersion = 229;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -436,6 +436,9 @@ constexpr uint32_t SaveVersionDoomfall = 225;
 // Guardian Angel in party buffs, the party's Create Food day in MAW.
 constexpr uint32_t SaveVersionRestoredSpells = 226;
 constexpr uint32_t SaveVersionLastTemple = 227;
+// Older saves play the Original scenario under their existing ruleset.
+constexpr uint32_t SaveVersionAdventureScenario = 228;
+constexpr uint32_t SaveVersionMapDoomfall = 229;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -5804,6 +5807,26 @@ bool readValue(BinaryReader &reader, OutdoorWorldRuntime::AtmosphereState &value
         && readValue(reader, value.clearColorAbgr);
 }
 
+void writeValue(BinaryWriter &writer, const DoomfallOptions &value)
+{
+    writeValue(writer, value.difficulty);
+    writeValue(writer, value.density);
+    writeValue(writer, value.bosses);
+    writeValue(writer, value.densityRewards);
+}
+
+bool readValue(BinaryReader &reader, DoomfallOptions &value)
+{
+    RulesetOptions options;
+    if (!readValue(reader, value.difficulty) || !readValue(reader, value.density)
+        || !readValue(reader, value.bosses) || !readValue(reader, value.densityRewards))
+    {
+        return false;
+    }
+    options.doomfall = value;
+    return rulesetOptionsValid(options);
+}
+
 void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::Snapshot &value)
 {
     writeValue(writer, value.gameMinutes);
@@ -5844,6 +5867,7 @@ void writeValue(BinaryWriter &writer, const OutdoorWorldRuntime::Snapshot &value
     writeValue(writer, value.actorBehaviors);
     writeValue(writer, value.mapActorRevealedLoot);
     writeValue(writer, value.mapLayoutIdentity);
+    writeValue(writer, value.doomfall);
     writeValue(writer, value.monsterHealthPlayerCount);
     writeValue(writer, value.timeStop);
 }
@@ -5894,6 +5918,7 @@ bool readValue(BinaryReader &reader, OutdoorWorldRuntime::Snapshot &value)
         && (reader.version() < SaveVersionActorBehaviors || readValue(reader, value.actorBehaviors))
         && (reader.version() < SaveVersionActorRevealedLoot || readValue(reader, value.mapActorRevealedLoot))
         && (reader.version() < SaveVersionMapLayoutIdentity || readValue(reader, value.mapLayoutIdentity))
+        && (reader.version() < SaveVersionMapDoomfall || readValue(reader, value.doomfall))
         && (reader.version() < SaveVersionMonsterHealthPlayers
             || readValue(reader, value.monsterHealthPlayerCount))
         && (reader.version() < SaveVersionArcaneTimeStop || readValue(reader, value.timeStop));
@@ -5916,6 +5941,7 @@ void writeValue(BinaryWriter &writer, const IndoorSceneRuntime::Snapshot &value)
     writeValue(writer, value.lastProcessedPartyMoveStateForFaceTriggers);
     writeValue(writer, value.mechanismAccumulatorMilliseconds);
     writeValue(writer, value.mapLayoutIdentity);
+    writeValue(writer, value.doomfall);
     writeValue(writer, value.revealedOutlineKeys);
     writeValue(writer, value.placedActorCount);
 }
@@ -5931,6 +5957,7 @@ bool readValue(BinaryReader &reader, IndoorSceneRuntime::Snapshot &value)
             || readValue(reader, value.lastProcessedPartyMoveStateForFaceTriggers))
         && readValue(reader, value.mechanismAccumulatorMilliseconds)
         && (reader.version() < SaveVersionMapLayoutIdentity || readValue(reader, value.mapLayoutIdentity))
+        && (reader.version() < SaveVersionMapDoomfall || readValue(reader, value.doomfall))
         && (reader.version() < SaveVersionIndoorResetCarry
             || (readValue(reader, value.revealedOutlineKeys) && readValue(reader, value.placedActorCount)));
 }
@@ -5967,10 +5994,8 @@ void writeValue(BinaryWriter &writer, const RulesetSelection &value)
     writeValue(writer, value.options.soloRun);
     writeValue(writer, value.options.preferences.lootFilter.rules);
     writeValue(writer, value.options.preferences.lootFilter.otherwise);
-    writeValue(writer, value.options.doomfall.difficulty);
-    writeValue(writer, value.options.doomfall.density);
-    writeValue(writer, value.options.doomfall.bosses);
-    writeValue(writer, value.options.doomfall.densityRewards);
+    writeValue(writer, value.options.doomfall);
+    writeValue(writer, value.options.scenario);
 }
 
 // The retired per-game loot choice of saves 172 to 177 (SaveVersionOtherWorldsLootRetired).
@@ -6038,11 +6063,8 @@ bool readValue(BinaryReader &reader, RulesetSelection &value)
             || (readValue(reader, value.options.preferences.lootFilter.rules)
                 && readValue(reader, value.options.preferences.lootFilter.otherwise)))
         && skipRetiredLayers(reader)
-        && (reader.version() < SaveVersionDoomfall
-            || (readValue(reader, value.options.doomfall.difficulty)
-                && readValue(reader, value.options.doomfall.density)
-                && readValue(reader, value.options.doomfall.bosses)
-                && readValue(reader, value.options.doomfall.densityRewards)))
+        && (reader.version() < SaveVersionDoomfall || readValue(reader, value.options.doomfall))
+        && (reader.version() < SaveVersionAdventureScenario || readValue(reader, value.options.scenario))
         && !value.id.empty()
         && rulesetOptionsValid(value.options);
 }
@@ -6196,6 +6218,19 @@ bool readValue(BinaryReader &reader, GameSaveData &value)
         && (summaryFirst || readValue(reader, value.saveName))
         && (summaryFirst || readValue(reader, value.previewBmp))
         && (reader.version() < SaveVersionMapInstances || readValue(reader, value.mapInstanceId));
+    if (read && reader.version() < SaveVersionMapDoomfall)
+    {
+        // Before in-game changes, every map used the settings in the save summary.
+        value.outdoorWorld.doomfall = value.indoorScene.doomfall = value.ruleset.options.doomfall;
+        for (auto &[key, state] : value.outdoorWorldStates)
+        {
+            state.doomfall = value.ruleset.options.doomfall;
+        }
+        for (auto &[key, state] : value.indoorSceneStates)
+        {
+            state.doomfall = value.ruleset.options.doomfall;
+        }
+    }
     value.cameraAnglesValid = reader.version() >= SaveVersionIndoorCamera || value.currentSceneKind == SceneKind::Outdoor;
     return read;
 }

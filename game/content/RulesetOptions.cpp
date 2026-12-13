@@ -16,6 +16,11 @@ struct OptionNames
     std::string_view name;
 };
 
+constexpr std::array<OptionNames, 2> ScenarioNames = {{
+    {"original", Engine::trNoop("Original")},
+    {"rise_of_baa", Engine::trNoop("Rise of Baa")},
+}};
+
 constexpr std::array<OptionNames, 6> DifficultyNames = {{
     {"easy", Engine::trNoop("Easy")},
     {"normal", Engine::trNoop("Normal")},
@@ -411,6 +416,7 @@ bool applyRulesetOptionIds(std::string_view ids, RulesetOptions &options)
 bool rulesetOptionsValid(const RulesetOptions &options)
 {
     return static_cast<size_t>(options.difficulty) < DifficultyNames.size()
+        && static_cast<size_t>(options.scenario) < ScenarioNames.size()
         && options.doomfall.difficulty < DoomfallDifficultyNames.size()
         && options.doomfall.density < DensityNames.size()
         && options.doomfall.bosses < BossNames.size()

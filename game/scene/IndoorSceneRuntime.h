@@ -52,6 +52,7 @@ public:
         // The map's layout this state belongs to (MapAssetInfo::layoutIdentity), stamped by GameSession when it is
         // captured; 0 in saves before version 160. Entering a map of another layout resets its state.
         uint64_t mapLayoutIdentity = 0;
+        DoomfallOptions doomfall;
         // What a reset hands to the rebuilt map (devdocs/SAVED_MAP_STATE_IDENTITY.md), from version 214: the automap
         // lines it revealed, by their end points (revealedIndoorOutlineKeys), and how many of its actors the map
         // placed itself (the spawn points' follow), stamped by GameSession with the identity; unknown in older saves.

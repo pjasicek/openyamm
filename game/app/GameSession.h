@@ -132,6 +132,10 @@ public:
     // Changes the options of the game's ruleset mid-game (the Current game page): MAW re-sizes the current map's
     // monsters now and every other map's when it loads. The caller checks what the ruleset allows.
     void setRulesetOptions(const RulesetOptions &options);
+    // Mutator changes apply to the next population. Saved encounters keep their original stats and rewards.
+    const DoomfallOptions &mapDoomfall() const { return m_mapDoomfall; }
+    DoomfallOptions savedMapDoomfall(const std::string &mapFileName) const;
+    void setMapDoomfall(const DoomfallOptions &options);
     // The rules the ruleset plays by; null for Standard.
     const GameRules *rulesetGameRules() const;
     // A co-op session (devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md, "Co-op rules"): the world belongs to
@@ -799,6 +803,7 @@ private:
     std::unordered_map<std::string, int32_t> m_namedGlobalVars;
     float m_gameMinutes = 9.0f * 60.0f;
     RulesetSelection m_ruleset;
+    DoomfallOptions m_mapDoomfall;
     std::unique_ptr<MawRules> m_pMawRules;
     uint64_t m_randomRootSeed = 0;
     bool m_mapVisitSeedsFromRootSeed = false;

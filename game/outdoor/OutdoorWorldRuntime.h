@@ -696,6 +696,7 @@ public:
         // The map's layout this state belongs to (MapAssetInfo::layoutIdentity), stamped by GameSession when it is
         // captured; 0 in saves before version 160. Entering a map of another layout resets its state.
         uint64_t mapLayoutIdentity = 0;
+        DoomfallOptions doomfall;
         // The number of players the monsters are sized for (MonsterRules::playerHealthFactor).
         uint8_t monsterHealthPlayerCount = 1;
     };

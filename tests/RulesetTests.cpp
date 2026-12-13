@@ -466,6 +466,32 @@ TEST_CASE("ruleset difficulty locks and the load-screen badge")
         "maw · Easy difficulty · Horizontal progression · Road to Insanity");
 }
 
+TEST_CASE("A version 227 save keeps Doomfall and starts in the Original scenario")
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData save = minimalSave();
+    save.ruleset.options.doomfall = {4, 3, 2, false};
+    save.saveName = "Before Rise of Baa";
+    save.indoorSceneStates["6d01.blv"] = {};
+    save.outdoorWorldStates["oute3.odm"] = {};
+    std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
+    const std::vector<size_t> cuts = SaveIndoorResetCarryCuts::mapDoomfallOffsets(save);
+    for (auto it = cuts.rbegin(); it != cuts.rend(); ++it)
+    {
+        bytes.erase(bytes.begin() + std::ptrdiff_t(*it));
+    }
+    SaveIndoorResetCarryCuts::eraseRulesetTail(save, bytes, 1);
+    const uint32_t version = 227;
+    std::memcpy(bytes.data() + 8, &version, sizeof(version));
+    std::string error;
+    const auto restored = SaveSections::decodeGame(bytes, error);
+    REQUIRE_MESSAGE(restored.has_value(), error);
+    CHECK(restored->ruleset == save.ruleset);
+    CHECK(restored->indoorSceneStates.at("6d01.blv").doomfall == save.ruleset.options.doomfall);
+    CHECK(restored->outdoorWorldStates.at("oute3.odm").doomfall == save.ruleset.options.doomfall);
+    CHECK(restored->saveName == save.saveName);
+}
+
 TEST_CASE("Doomfall choices are independent of MAW and survive the save under either ruleset")
 {
     using namespace OpenYAMM::Game;
@@ -475,6 +501,8 @@ TEST_CASE("Doomfall choices are independent of MAW and survive the save under ei
     REQUIRE(applyRulesetOptionIds("df_brutal:density_plenty:bosses_swarm:full_rewards", selection.options));
     CHECK(selection.options.difficulty == RulesetDifficulty::Maw);
     CHECK(describeRulesetSelection(selection, "") == "Doomfall Brutal / Plenty / Swarm");
+    save.outdoorWorld.doomfall = {3, 0, 1, true};
+    save.indoorSceneStates["6d01.blv"].doomfall = {5, 1, 0, false};
     for (const char *id : {StandardRulesetId, MawRulesetId})
     {
         selection.id = id;
@@ -482,6 +510,8 @@ TEST_CASE("Doomfall choices are independent of MAW and survive the save under ei
         const auto restored = roundTrip(save, error);
         REQUIRE_MESSAGE(restored.has_value(), error);
         CHECK(restored->ruleset == selection);
+        CHECK(restored->outdoorWorld.doomfall == save.outdoorWorld.doomfall);
+        CHECK(restored->indoorSceneStates.at("6d01.blv").doomfall == save.indoorSceneStates.at("6d01.blv").doomfall);
     }
 
     for (const DoomfallOptions invalid : {DoomfallOptions{7}, DoomfallOptions{2, 5}, DoomfallOptions{2, 0, 5}})
@@ -1736,6 +1766,7 @@ TEST_CASE("version 225 saves start without Guardian Angel or a Create Food limit
     save.party.partyBuffs[size_t(PartyBuffId::LavaWalk)].remainingSeconds = 120.0f;
     std::vector<uint8_t> bytes = SaveIndoorResetCarryCuts::serialize(save);
     SaveIndoorResetCarryCuts::eraseRestoredSpells(save, bytes);
+    SaveIndoorResetCarryCuts::eraseRulesetTail(save, bytes, 1);
     const uint32_t version = 225;
     std::memcpy(bytes.data() + 8, &version, sizeof(version));
     std::string error;

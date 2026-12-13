@@ -4696,7 +4696,8 @@ void GameApplication::registerDebugConsoleCommands()
     m_debugConsole.registerCommand({
         .name = "ruleset",
         .description = "Show the game's ruleset; change its difficulty or MAW's level banks; make it a solo run.",
-        .usage = "ruleset [difficulty <id> | solo | banks <mm8> <mm7> <mm6> <mm9> | maplevels <file.tsv> [banked]"
+        .usage = "ruleset [difficulty <id> | doomfall <ids|reset> | solo | banks <mm8> <mm7> <mm6> <mm9>"
+                 " | maplevels <file.tsv> [banked]"
                  " | aura <member 1-5> <spell id> | counter <member 1-5> <amount>]",
         .callback = [this, activeParty, commandResult](const DebugConsole::CommandContext &context)
         {
@@ -4724,6 +4725,48 @@ void GameApplication::registerDebugConsoleCommands()
             if (context.args.empty())
             {
                 return commandResult(true, describe());
+            }
+            if (toLowerCopy(context.args[0]) == "doomfall")
+            {
+                if (context.args.size() == 1)
+                {
+                    const auto ids = [](const DoomfallOptions &options)
+                    {
+                        return options.active() ? options.optionIds() : std::string(" default");
+                    };
+                    return commandResult(true, "This map:" + ids(m_gameSession.mapDoomfall())
+                        + " | New and refilled maps:" + ids(selection.options.doomfall));
+                }
+                RulesetOptions options = selection.options;
+                const std::string ids = toLowerCopy(context.args[1]);
+                if (context.args.size() != 2 || ids.empty() || ids.back() == ':')
+                {
+                    return commandResult(false, "Usage: ruleset doomfall df_hard:density_light:bosses_rare | reset");
+                }
+                std::istringstream input(ids);
+                for (std::string id; std::getline(input, id, ':');)
+                {
+                    if (id == "reset")
+                    {
+                        options.doomfall = {};
+                    }
+                    else if (id == "scaled_rewards")
+                    {
+                        options.doomfall.densityRewards = true;
+                    }
+                    else if ((!id.starts_with("df_") && !id.starts_with("density_")
+                                 && !id.starts_with("bosses_") && id != "full_rewards")
+                        || !applyRulesetOptionIds(id, options))
+                    {
+                        return commandResult(false, "Unknown Doomfall option: " + id);
+                    }
+                }
+                std::string error;
+                if (!applyRulesetOptions(options, error))
+                {
+                    return commandResult(false, error);
+                }
+                return commandResult(true, describe() + " (new and refilled maps)");
             }
             if (context.args.size() == 2 && toLowerCopy(context.args[0]) == "difficulty")
             {
@@ -11302,7 +11345,7 @@ bool GameApplication::processPendingDebugMapJump()
     timingLogger.stage("loading overlay begun");
 
     if (!m_gameDataLoader.loadMapByIdForGameplay(*m_pAssetFileSystem, mapId,
-            m_gameSession.ruleset().options.doomfall.density))
+            m_gameSession.savedMapDoomfall(pTargetMap->fileName).density))
     {
         if (pLeavingRuntimeState != nullptr
             && m_pMapSceneRuntime != nullptr
@@ -13082,12 +13125,30 @@ bool GameApplication::buildSelectedMapRuntime(bool initializeView)
     }
 
     MapLoadTimingLogger timingLogger(selectedMap->map.fileName, "selected_map_runtime");
-    m_gameSession.setCurrentMapLayoutIdentity(
-        selectedMap->layoutIdentity, uint32_t(indoorPlacedActorCount(*selectedMap)));
     MapProgressCarry mapProgressCarry;
     m_mapStateResetNotice =
         judgeSavedMapStateOnEntry(m_gameSession, *selectedMap, m_loadingSavedGameRuntime, mapProgressCarry);
     m_lastMapLoadResetState = !m_mapStateResetNotice.empty();
+    // Check the old layout with the density it was built with. Only a fresh population uses the new sliders.
+    const bool refill = !m_gameSession.coopReplica()
+        && (savedSelectedMapStateNeedsFreshAssets(
+                m_gameSession, *selectedMap, currentLocationDay(m_gameSession.gameMinutes()))
+            || (selectedMap->map.runtimeRestrictions.isArena && !m_loadingSavedGameRuntime));
+    const DoomfallOptions mutators = refill ? m_gameSession.ruleset().options.doomfall
+                                            : m_gameSession.savedMapDoomfall(selectedMap->map.fileName);
+    if ((selectedMap->indoorMapDeltaData && selectedMap->indoorMapDeltaData->doomfallDensity != mutators.density)
+        || (selectedMap->outdoorMapDeltaData && selectedMap->outdoorMapDeltaData->doomfallDensity != mutators.density))
+    {
+        const std::string fileName = selectedMap->map.fileName;
+        if (!m_gameDataLoader.loadMapByFileNameForGameplay(*m_pAssetFileSystem, fileName,
+                [this]() { pumpLoadingOverlayAnimation(); }, mutators.density))
+        {
+            return false;
+        }
+    }
+    m_gameSession.setMapDoomfall(mutators);
+    m_gameSession.setCurrentMapLayoutIdentity(
+        selectedMap->layoutIdentity, uint32_t(indoorPlacedActorCount(*selectedMap)));
     // The map's cinematics (<stem>.cinematics.yml beside it), before its load events run: they may start one.
     m_gameSession.stopCinematics();
     m_gameSession.setMapCinematics(loadMapCinematics(*selectedMap));
@@ -13787,7 +13848,7 @@ void GameApplication::bindPartyDependencies(Party &party)
     const GameDataRepository &data = m_gameSession.data();
     party.setRules(m_gameSession.rulesetGameRules());
     party.setSoloRun(m_gameSession.ruleset().options.soloRun);
-    party.setDoomfall(m_gameSession.ruleset().options.doomfall);
+    party.setDoomfall(m_gameSession.mapDoomfall());
     party.setMm9LootInOlderWorlds(m_settings.mm9LootInOlderWorlds);
     party.setOwnGameLoot(m_settings.ownGameLoot);
     party.setPartyPouches(m_settings.partyPouches);
@@ -14028,7 +14089,7 @@ bool GameApplication::loadCurrentSessionMap(
 
     const std::optional<MapAssetInfo> &selectedMap = m_gameDataLoader.getSelectedMap();
     // The same file set up another way by the rules (MAW: the map itself against its rift) is another map to load.
-    const uint8_t density = m_gameSession.ruleset().options.doomfall.density;
+    const uint8_t density = m_gameSession.savedMapDoomfall(m_gameSession.currentMapFileName()).density;
     const bool selectedMapMatchesSession =
         selectedMap.has_value() && sameMapFileName(selectedMap->map.fileName, m_gameSession.currentMapFileName())
         && (!selectedMap->indoorMapDeltaData || selectedMap->indoorMapDeltaData->doomfallDensity == density)
@@ -16797,13 +16858,27 @@ bool GameApplication::applyMenuSettings(const GameSettings &settings, bool persi
     return true;
 }
 
+bool GameApplication::mutatorsLocked() const
+{
+    const RulesetOptions &options = m_gameSession.ruleset().options;
+    return m_gameSession.coopSession() || m_pCoopSession->hosting() || m_pCoopSession->joining()
+        || m_pCoopSession->joined() || options.difficultyLocked()
+        || options.challengeMode != RulesetChallengeMode::None;
+}
+
 bool GameApplication::applyRulesetOptions(const RulesetOptions &options, std::string &error)
 {
     const RulesetSelection &current = m_gameSession.ruleset();
-    // What cannot change mid-game: a locked difficulty, the challenge mode and the randomizer.
+    if (options.doomfall != current.options.doomfall && mutatorsLocked())
+    {
+        error = Engine::tr("Doomfall is locked in co-op, Nightmare and challenge games.");
+        return false;
+    }
+    // Keep the adventure scenario, challenge, randomizer and any locked difficulty for this game.
     if ((current.options.difficultyLocked() && options.difficulty != current.options.difficulty)
         || options.challengeMode != current.options.challengeMode || options.randomizer != current.options.randomizer
-        || options.doomfall != current.options.doomfall || !m_gameDataLoader.activeRuleset().offers(options))
+        || options.scenario != current.options.scenario
+        || !m_gameDataLoader.activeRuleset().offers(options))
     {
         error = Engine::tr("The {ruleset} ruleset does not allow that change.",
             {{"ruleset", m_gameDataLoader.activeRuleset().name}});
@@ -16890,9 +16965,10 @@ void GameApplication::openMenuScreen(bool paused)
         Engine::tr("{world} - Day {day}",
                    {{"world", Engine::localizeKnown(m_activeWorldManifest.name)}, {"day", int64_t(days + 1)}});
     std::optional<MainMenuScreen::CurrentGame> currentGame;
-    if (paused && (!m_gameSession.ruleset().isStandard() || m_gameSession.ruleset().options.doomfall.active()))
+    if (paused)
     {
-        currentGame = MainMenuScreen::CurrentGame{m_gameSession.ruleset(), m_gameDataLoader.activeRuleset(), {}};
+        currentGame = MainMenuScreen::CurrentGame{m_gameSession.ruleset(), m_gameDataLoader.activeRuleset(), {},
+            0, 0, mutatorsLocked(), m_gameSession.mapDoomfall()};
         const Party *pParty = m_pMapSceneRuntime != nullptr ? &m_pMapSceneRuntime->party()
             : m_gameSession.partyState() ? &*m_gameSession.partyState() : nullptr;
         if (pParty != nullptr)

@@ -2,8 +2,21 @@
 
 Implemented 2026-12-12. Open **New Game → Doomfall** at the continent selection screen. The settings follow the
 party if you switch rulesets before starting. They apply to party and solo games under Standard MMMerge and MAW,
-including MM6, MM7, MM8, MM9, Xeen and Hesper. During play, **Settings → Gameplay → Doomfall** shows the active
-settings. The Load screen shows the three choices.
+including MM6, MM7, MM8, MM9, Xeen and Hesper. The Load screen shows the choices for future encounters.
+
+## Changing an existing game
+
+Pause and open **Settings → Gameplay → Doomfall**. Adjust any slider in either direction, choose **Done**, then
+**Apply**. Save the game to keep the new settings. **Defaults** restores normal difficulty, normal density,
+native boss rules and density scaling. Co-op, MAW Nightmare and challenge games show the controls read-only.
+
+New settings take effect the first time you enter a map or when it repopulates. The panel shows the current map's
+settings below the sliders. Already visited maps keep their monsters, remaining health, boss powers and reward
+rates until they refill, including across saves. Changing a slider never triggers a refill.
+
+The console command `ruleset doomfall` lists both sets. For example, `ruleset doomfall df_brutal:density_plenty`
+changes two sliders, `ruleset doomfall bosses_rare` changes just one, and `ruleset doomfall reset` restores defaults.
+Use `full_rewards` or `scaled_rewards` for the reward switch. The menu and console share the same restrictions.
 
 ## What Doomfall does (source behaviour)
 
@@ -32,8 +45,9 @@ Known weaknesses we do not copy:
 
 The independent settings live in `RulesetOptions::doomfall`. Save version 225 stores them in the summary.
 Earlier saves keep Normal difficulty, Normal density, Off for bosses and the reward adjustment enabled.
-Existing play stays unchanged at these defaults. The settings are fixed at creation. MAW’s own difficulty can
-still change when its rules allow it. Co-op admission requires matching Doomfall options. The host rolls the
+Save version 229 stores the four options on each map snapshot as well. Older maps inherit the save's choices.
+The loader checks the layout with the saved density before switching to new settings on a refill.
+MAW’s own difficulty can still change when its rules allow it. Co-op requires matching Doomfall options. The host rolls the
 monsters, including bosses. Replicas receive their facts, while Leecher and Shadow measure each player’s distance.
 
 For scenarios use a scalar such as `ruleset: "standard:df_brutal:density_plenty:bosses_some"` or
@@ -109,6 +123,8 @@ with double kill XP, triple gold dice and a guaranteed equipment roll one tier a
 MAW keeps its own level, damage, loot and challenge rules.
 
 ### Checks
+
+- `tests/scenarios/rulesets/doomfall_mutators.yml` covers changing existing games, old populations, saves and refills.
 
 - `tests/scenarios/rulesets/doomfall.yml` covers both rulesets, HP, changes in MAW difficulty, loading and defaults.
 - `doomfall_hive.yml` checks the Hive’s Devil Master and MAW’s capped kill XP with and without Doom.

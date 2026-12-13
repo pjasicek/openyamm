@@ -299,6 +299,7 @@ void GameSession::clear()
     m_namedGlobalVars.clear();
     m_gameMinutes = 9.0f * 60.0f;
     m_ruleset = {};
+    m_mapDoomfall = {};
     m_pMawRules.reset();
     bindGameRules(nullptr);
     m_randomRootSeed = 0;
@@ -338,7 +339,7 @@ void GameSession::setPartyState(const Party &party)
     bindPartyStateCampaign();
     m_partyState->setRules(rulesetGameRules());
     m_partyState->setSoloRun(m_ruleset.options.soloRun);
-    m_partyState->setDoomfall(m_ruleset.options.doomfall);
+    m_partyState->setDoomfall(m_mapDoomfall);
     m_partyState->setStatistics(&m_playthroughStatistics);
 }
 
@@ -348,7 +349,7 @@ void GameSession::setPartyState(Party &&party)
     bindPartyStateCampaign();
     m_partyState->setRules(rulesetGameRules());
     m_partyState->setSoloRun(m_ruleset.options.soloRun);
-    m_partyState->setDoomfall(m_ruleset.options.doomfall);
+    m_partyState->setDoomfall(m_mapDoomfall);
     m_partyState->setStatistics(&m_playthroughStatistics);
 }
 
@@ -492,7 +493,7 @@ PlayerId GameSession::addGuestPlayer(
     pGuest->party.bindCampaign(&m_campaign);
     pGuest->party.setRules(rulesetGameRules());
     pGuest->party.setSoloRun(m_ruleset.options.soloRun);
-    pGuest->party.setDoomfall(m_ruleset.options.doomfall);
+    pGuest->party.setDoomfall(m_mapDoomfall);
     pGuest->party.setStatistics(nullptr);
     pGuest->body = body;
     pGuest->timedStatesGameMinutes =
@@ -1242,6 +1243,7 @@ const RulesetSelection &GameSession::ruleset() const
 void GameSession::setRuleset(const RulesetSelection &ruleset)
 {
     m_ruleset = ruleset;
+    m_mapDoomfall = ruleset.options.doomfall;
     m_pMawRules.reset();
 
     if (ruleset.id == MawRulesetId)
@@ -1284,13 +1286,56 @@ void GameSession::setRuleset(const RulesetSelection &ruleset)
     bindGameRules(m_pMawRules ? &m_pMawRules->gameRules() : nullptr);
 }
 
+DoomfallOptions GameSession::savedMapDoomfall(const std::string &mapFileName) const
+{
+    const std::string key = toLowerCopy(mapFileName) == toLowerCopy(m_currentMapFileName)
+        ? currentMapStateKey(mapFileName) : mapStateKey(mapFileName);
+    if (const auto it = m_outdoorWorldStates.find(key); it != m_outdoorWorldStates.end())
+    {
+        return it->second.doomfall;
+    }
+    if (const auto it = m_indoorSceneStates.find(key); it != m_indoorSceneStates.end())
+    {
+        return it->second.doomfall;
+    }
+    return m_ruleset.options.doomfall;
+}
+
+void GameSession::setMapDoomfall(const DoomfallOptions &options)
+{
+    m_mapDoomfall = options;
+    if (m_partyState)
+    {
+        m_partyState->setDoomfall(options);
+    }
+    for (const std::unique_ptr<GuestPlayer> &pGuest : m_guestPlayers)
+    {
+        pGuest->party.setDoomfall(options);
+    }
+    if (m_pMawRules && m_pMawRules->options().doomfall != options)
+    {
+        RulesetOptions active = m_ruleset.options;
+        active.doomfall = options;
+        m_pMawRules->setOptions(active);
+    }
+}
+
 void GameSession::setRulesetOptions(const RulesetOptions &options)
 {
+    RulesetOptions active = options;
+    active.doomfall = m_mapDoomfall;
+    RulesetOptions previous = m_ruleset.options;
+    previous.doomfall = m_mapDoomfall;
     m_ruleset.options = options;
+
+    if (active == previous)
+    {
+        return;
+    }
 
     if (m_pMawRules)
     {
-        m_pMawRules->setOptions(options);
+        m_pMawRules->setOptions(active);
     }
 
     if (m_partyState)
@@ -3602,6 +3647,7 @@ void GameSession::captureOutdoorRuntimeState(
     OutdoorWorldRuntime::Snapshot normalizedWorldSnapshot = worldSnapshot;
     normalizedWorldSnapshot.gameMinutes = m_gameMinutes;
     normalizedWorldSnapshot.mapLayoutIdentity = m_currentMapLayoutIdentity;
+    normalizedWorldSnapshot.doomfall = m_mapDoomfall;
     if (normalizedWorldSnapshot.eventRuntimeState)
     {
         // A kept state names no party: the list is the running map's (EventRuntimeState::coopParties).
@@ -3629,6 +3675,7 @@ void GameSession::captureIndoorRuntimeState(
     IndoorSceneRuntime::Snapshot normalizedSnapshot = snapshot;
     normalizedSnapshot.worldRuntime.gameMinutes = m_gameMinutes;
     normalizedSnapshot.mapLayoutIdentity = m_currentMapLayoutIdentity;
+    normalizedSnapshot.doomfall = m_mapDoomfall;
     normalizedSnapshot.placedActorCount = m_currentIndoorPlacedActorCount;
     if (normalizedSnapshot.eventRuntimeState)
     {
@@ -3967,6 +4014,7 @@ void GameSession::restoreFromSaveData(const GameSaveData &saveData)
     };
     keyByCanonicalId(m_outdoorWorldStates);
     keyByCanonicalId(m_indoorSceneStates);
+    setMapDoomfall(savedMapDoomfall(m_currentMapFileName));
 
     if (saveData.sourceSaveVersion < SaveVersionMapInstances)
     {

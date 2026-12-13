@@ -1,0 +1,51 @@
+id: rulesets.doomfall_mutators
+title: Doomfall changes preserve saved encounters until the next population
+world: mm6
+mode: faithful
+tags: [rulesets, doomfall, maw]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - spawn_actor: {monster_id: 181, near_party: true}
+  - damage_actor: {actor_index: last, amount: 5}
+  - console: {line: "ruleset doomfall solo", expect_refusal: "Unknown Doomfall option"}
+  - console: {line: "ruleset doomfall df_brutal:density_plenty:bosses_many"}
+  - console: {line: "ruleset doomfall", expect_contains: "This map: default | New and refilled maps: df_brutal"}
+  - save_game: mutators_enabled
+  - load_game: mutators_enabled
+  - assert: {actor_visible: {actor_index: last, current_hp: 15, max_hp: 20}}
+  - assert: {actor_count: {boss: true, max: 0}}
+  - load_map: {map: xeen_dd02.blv}
+  - assert: {actor_count: {min: 76, max: 76}}
+  - load_map: {map: 6d01.blv}
+  - assert: {actor_count: {boss: true, min: 1}}
+  - spawn_actor: {monster_id: 181, near_party: true}
+  - damage_actor: {actor_index: last, amount: 10}
+  - console: {line: "ruleset doomfall reset"}
+  - save_game: mutators_disabled
+  - load_game: mutators_disabled
+  - assert: {actor_visible: {actor_index: last, current_hp: 30, max_hp: 40}}
+  - assert: {actor_count: {boss: true, min: 1}}
+  - load_map: {map: xeen_dd02.blv}
+  - assert: {actor_count: {min: 76, max: 76}}
+  - load_map: {map: oute3.odm}
+  - assert: {actor_count: {boss: true, max: 0}}
+  - console: {line: "ruleset doomfall df_brutal:density_light"}
+  - load_map: {map: 6d01.blv}
+  - console: {line: "time advance 673"}
+  - load_map: {map: oute3.odm}
+  - spawn_actor: {monster_id: 181, near_party: true}
+  - assert: {actor_visible: {actor_index: last, current_hp: 40, max_hp: 40}}
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:hell:horizontal"}
+  - console: {line: "ruleset doomfall df_brutal"}
+  - assert: {actor_visible: {actor_index: 0, max_hp: 78}}
+  - load_map: {map: 6d01.blv}
+  - console: {line: "ruleset doomfall reset"}
+  - save_game: maw_mutators
+  - load_game: maw_mutators
+  - console: {line: "ruleset doomfall", expect_contains: "This map: df_brutal | New and refilled maps: default"}
+  - load_map: {map: oute3.odm}
+  - assert: {actor_visible: {actor_index: 0, max_hp: 78}}
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:nightmare"}
+  - console: {line: "ruleset doomfall df_easy", expect_refusal: "locked"}
+  - new_game_flow: {start_map: oute3.odm, ruleset: "maw:austerity"}
+  - console: {line: "ruleset doomfall df_easy", expect_refusal: "locked"}

@@ -16,7 +16,7 @@ file is).
 
 | Document | What it covers |
 |---|---|
-| [MUTATORS.md](MUTATORS.md) | Doomfall: difficulty, density and boss sliders as new-game mutators over any ruleset |
+| [MUTATORS.md](MUTATORS.md) | Doomfall difficulty, density and boss sliders at creation and during play |
 | [RISE_OF_BAA.md](RISE_OF_BAA.md) | Rise of Baa: the Baa occupation and the plague as a content layer over the normal campaign |
 | [CLASSES.md](CLASSES.md) | The Advanced Class pack: 25 classes, abilities, summons, and what it changes for standard parties |
 | [MODELS_3D.md](MODELS_3D.md) | The 3D delta: every Rise of Baa family mapped to a model we have, a new tier, a retexture, a variant or a new model |

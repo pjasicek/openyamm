@@ -995,7 +995,7 @@ bool ScenarioRuntimeDriver::loadSelectedMapRuntime(const std::string &mapFileNam
             *m_pAssetFileSystem,
             mapFileName,
             {},
-            ScenarioGameApplicationAccess::gameSession(m_application).ruleset().options.doomfall.density))
+            ScenarioGameApplicationAccess::gameSession(m_application).savedMapDoomfall(mapFileName).density))
     {
         failure = "could not load scenario map '" + mapFileName + "'";
         return false;

@@ -977,7 +977,7 @@ void MainMenuScreen::followUpdate()
 
 size_t MainMenuScreen::dirtyCount() const
 {
-    size_t count = 0;
+    size_t count = m_currentGame && m_rulesetDraft.doomfall != m_currentGame->selection.options.doomfall ? 1 : 0;
     for (const Setting &setting : m_settings)
     {
         // A HUD group that starts or stops following the HUD size may keep its number.
@@ -1347,6 +1347,83 @@ void MainMenuScreen::chooseSetting(const Setting &setting)
     }
 }
 
+void MainMenuScreen::drawMutators()
+{
+    const bool editable = !m_currentGame->mutatorsLocked;
+    DoomfallOptions &draft = *m_mutators;
+    const DoomfallOptions &current = m_currentGame->mapDoomfall;
+    constexpr uint32_t Gold = 0xff95c4d9u;
+    constexpr uint32_t Muted = 0xffb8c7c2u;
+    const auto at = [this](float x, float y, float w, float h) { return canvasRect(96 + x, 38 + y, w, h); };
+    drawTexture("hud_x2/menus/omenu_modal_veil.png", {0, 0, float(frameWidth()), float(frameHeight())});
+    drawTexture("hud_x2/menus/omenu_frame.png", at(0, 0, 661, 404));
+    textInRect(at(25, 16, 612, 26), Engine::tr("Doomfall mutators"), "fondamento", 21);
+    textInRect(at(25, 43, 612, 28), editable
+        ? Engine::tr("Changes apply when you first visit a map or it repopulates. Existing encounters keep "
+                     "their monsters and rewards.")
+        : Engine::tr("Doomfall is locked in co-op, Nightmare and challenge games."), "alegreya_semibold", 12, Muted);
+    const auto slider = [&](float y, const std::string &id, const std::string &title, uint8_t &value, int steps,
+                            std::string_view (*name)(uint8_t))
+    {
+        drawSolidRect(at(24, y, 613, 0.6f), 0xff3d5163u);
+        value = uint8_t(stepSlider(id, at(206, y + 6, 301, 24), value, steps, editable));
+        textInRect(at(25, y + 6, 174, 24), title, "fondamento", 14, Gold);
+        textInRect(at(516, y + 6, 122, 24), Engine::trc("doomfall", name(value)), "menu_arrus", 14, Gold, true);
+    };
+    const auto percent = [](double factor) { return int(std::round(100 * factor)); };
+    slider(75, "doomfall-difficulty", Engine::tr("Monster difficulty"), draft.difficulty, 7, doomfallDifficultyName);
+    const DoomfallDifficultyFactors factors = draft.factors();
+    textInRect(at(25, 105, 612, 29),
+        Engine::tr("Health {hp}% · Damage {damage}% · Speed {speed}% · Spell skill {spell}% · Loot upgrade {loot}%",
+            {{"hp", percent(factors.health)}, {"damage", percent(factors.damage)}, {"speed", percent(factors.speed)},
+             {"spell", percent(factors.spell)}, {"loot", factors.lootUpgradePercent}}), "alegreya_semibold", 12, Muted);
+    slider(135, "doomfall-density", Engine::tr("Monster density"), draft.density, 5, doomfallDensityName);
+    textInRect(at(25, 165, 612, 29),
+        Engine::tr("Encounters {encounters}% · Placed groups {placed}% where space permits",
+            {{"encounters", percent(draft.encounterFactor())}, {"placed", percent(draft.reserveFactor())}}),
+        "alegreya_semibold", 12, Muted);
+    slider(195, "doomfall-bosses", Engine::tr("Bosses"), draft.bosses, 5, doomfallBossesName);
+    textInRect(at(25, 225, 612, 29), m_currentGame->selection.isStandard()
+        ? Engine::tr("Give some enemies MAW boss abilities. Rare Omnipotent bosses have several.")
+        : Engine::tr("Adjust the number of bosses. Off keeps MAW's own boss rules."), "alegreya_semibold", 12, Muted);
+    drawSolidRect(at(24, 255, 613, 0.6f), 0xff3d5163u);
+    textInRect(at(25, 261, 494, 25), Engine::tr("Scale XP and gold with density"), "fondamento", 14, Gold);
+    if (button("doomfall-rewards", at(542, 261, 68, 26), "",
+            draft.densityRewards ? "toggle_on" : "toggle_off", editable))
+    {
+        draft.densityRewards = !draft.densityRewards;
+    }
+    textInRect(at(571, 261, 31, 26), draft.densityRewards ? Engine::tr("On") : Engine::tr("Off"),
+        "menu_lucida", 12, Gold, true);
+    textInRect(at(25, 287, 612, 20), Engine::tr("With these settings, kills grant {xp}% XP and {gold}% gold.",
+        {{"xp", percent(draft.killExperienceFactor())}, {"gold", percent(draft.rewardFactor())}}),
+        "alegreya_semibold", 12, Muted);
+    drawSolidRect(at(24, 311, 613, 0.6f), 0xff3d5163u);
+    textInRect(at(25, 314, 612, 32),
+        Engine::tr("This map · {difficulty} · Density {density} · Bosses {bosses} · XP {xp}% · Gold {gold}%",
+            {{"difficulty", Engine::trc("doomfall", doomfallDifficultyName(current.difficulty))},
+             {"density", Engine::trc("doomfall", doomfallDensityName(current.density))},
+             {"bosses", Engine::trc("doomfall", doomfallBossesName(current.bosses))},
+             {"xp", percent(current.killExperienceFactor())}, {"gold", percent(current.rewardFactor())}}),
+        "alegreya_semibold", 13, Gold);
+
+    if (editable && button("doomfall-defaults", at(25, 352, 116, 28), Engine::tr("Defaults")))
+    {
+        draft = {};
+    }
+    if ((editable && button("doomfall-cancel", at(394, 352, 115, 28), Engine::tr("Cancel")))
+        || keyPressed(SDL_SCANCODE_ESCAPE))
+    {
+        m_mutators.reset();
+        return;
+    }
+    if (button("doomfall-done", at(522, 352, 115, 28), Engine::tr("Done")))
+    {
+        m_rulesetDraft.doomfall = draft;
+        m_mutators.reset();
+    }
+}
+
 void MainMenuScreen::drawSettings(float deltaSeconds)
 {
     loadCatalog();
@@ -1361,6 +1438,11 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         }
     }
     drawDesign();
+    if (m_mutators)
+    {
+        drawMutators();
+        return;
+    }
     if (m_lootFilterOpen)
     {
         drawLootFilter();
@@ -1394,21 +1476,12 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
             return;
         }
     }
-    if (m_section == "gameplay" && m_currentGame && m_currentGame->selection.options.doomfall.active()
-        && action("SettingsGameplayDoomfallButton"))
+    if (m_section == "gameplay" && m_currentGame && action("SettingsGameplayDoomfallButton"))
     {
-        const DoomfallOptions &options = m_currentGame->selection.options.doomfall;
-        confirm(Engine::tr("Doomfall"),
-                Engine::tr("Monster difficulty · {difficulty}\nKill XP +{xp}% · Loot upgrade chance {loot}%\n"
-                           "Monster density · {density}\nBosses · {bosses}\n"
-                           "Scale XP and gold with density · {rewards}\nFixed for the whole adventure.",
-                           {{"difficulty", Engine::tr(doomfallDifficultyName(options.difficulty))},
-                            {"xp", options.factors().killXpBonusPercent},
-                            {"loot", options.factors().lootUpgradePercent},
-                            {"density", Engine::tr(doomfallDensityName(options.density))},
-                            {"bosses", Engine::tr(doomfallBossesName(options.bosses))},
-                            {"rewards", options.densityRewards ? Engine::tr("On") : Engine::tr("Off")}}),
-                {Engine::tr("OK")}, [](int) {}, true);
+        m_mutators = m_rulesetDraft.doomfall;
+        m_searchEditing = false;
+        setTextEditing(false);
+        return;
     }
     if (action(prefix + "DefaultsButton"))
     {

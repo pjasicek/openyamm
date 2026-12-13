@@ -19,7 +19,7 @@ Layers are not chosen (the user, 2026-12-11): every game, under every ruleset, p
 whose table patches `GameDataLoader` applies after the ruleset's on every load; a new class is simply offered at
 character creation, and a player who does not want it does not pick it. Saves of versions 215 to 217 still carry the
 list of layers chosen then; it is read and dropped. The co-op rules text names no layer. The [Doomfall sliders](hotn/MUTATORS.md)
-have their own button at party creation. Their settings are fixed for the adventure and saved with the ruleset.
+can change for future map populations in single-player outside Nightmare and challenge modes.
 
 ## Rules
 

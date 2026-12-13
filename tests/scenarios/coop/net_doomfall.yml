@@ -15,6 +15,9 @@ steps:
   - new_game_flow: {start_map: out02.odm, ruleset: "standard:df_brutal:density_light:bosses_some"}
     game: guest
   - coop_join: {expect: joined}
+  - console: {line: "ruleset doomfall reset", expect_refusal: "locked"}
+  - console: {line: "ruleset doomfall reset", expect_refusal: "Only the host's console"}
+    game: guest
   - damage_actor: {all: true, amount: 1000000}
   - spawn_actor: {monster_id: 181, near_party: true}
   - advance_runtime: {seconds: 1}

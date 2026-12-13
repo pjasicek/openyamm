@@ -2216,7 +2216,9 @@ void NewGameScreen::drawRulesPanel()
     // Doom, Road to Insanity and Beyond Madness set the difficulty; Austerity keeps the chosen one.
     const bool challengeDifficulty = rulesetChallengeModeDifficulty(draft.challengeMode).has_value();
     label("RulesetRulesNote",
-          doomfall || choices.difficulties.empty() ? Engine::tr("Chosen once for the whole adventure.")
+          doomfall && !draft.difficultyLocked() && draft.challengeMode == RulesetChallengeMode::None
+              ? Engine::tr("Change future encounters in Settings under Gameplay.")
+          : doomfall || choices.difficulties.empty() ? Engine::tr("Chosen once for the whole adventure.")
           : challengeDifficulty
               ? Engine::tr("{challenge} sets the difficulty for the whole adventure; preferences can change.",
                            {{"challenge", challengeName}})

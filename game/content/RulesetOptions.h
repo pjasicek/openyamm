@@ -20,6 +20,12 @@ inline constexpr const char *AdvancedClassesLayerId = "advanced_classes";
 inline constexpr const char *SummonerLayerId = "summoner";
 
 // The enum values are stored in saves; never renumber them.
+enum class AdventureScenario : uint8_t
+{
+    Original = 0,
+    RiseOfBaa = 1,
+};
+
 enum class RulesetDifficulty : uint8_t
 {
     Easy = 0,
@@ -203,13 +209,15 @@ struct RulesetOptions
     bool soloRun = false;
     RulesetPreferences preferences;
     DoomfallOptions doomfall;
+    // Chosen before party creation, fixed for the entire adventure under either ruleset.
+    AdventureScenario scenario = AdventureScenario::Original;
 
     // Nightmare and the Doom modes cannot be left once chosen; Austerity keeps a changeable difficulty.
     bool difficultyLocked() const;
     bool operator==(const RulesetOptions &) const = default;
 };
 
-// The ruleset of one game. Standard games also use soloRun and doomfall.
+// The ruleset of one game. Standard games also use soloRun, doomfall and scenario.
 // The key of a ruleset's package among a save's required content packages: "rulesets/<id>".
 inline const std::string RulesetContentPackagePrefix = "rulesets/";
 

@@ -42,6 +42,8 @@ class MainMenuScreen : public MenuDesignScreen
         // The party's adventurers and MM9 hirelings: a party of one may become a solo run (the Solo run row).
         size_t partySize = 0;
         size_t hirelingCount = 0;
+        bool mutatorsLocked = false;
+        DoomfallOptions mapDoomfall;
     };
     MainMenuScreen(const Engine::AssetFileSystem &assets, const GameDataRepository &gameData, GameAudioSystem *pAudio,
                    const GameSettings &settings, Actions actions, std::string &settingsSection, bool paused = false,
@@ -89,6 +91,7 @@ class MainMenuScreen : public MenuDesignScreen
     void drawScreen(float deltaSeconds) override;
     void drawHome();
     void drawSettings(float deltaSeconds);
+    void drawMutators();
     // The credits, one entry under another in a scroll box (menu/credits.yml).
     void drawCredits();
     void loadCredits();
@@ -134,6 +137,7 @@ class MainMenuScreen : public MenuDesignScreen
     GameSettings m_draft;
     std::optional<CurrentGame> m_currentGame;
     RulesetOptions m_rulesetDraft;
+    std::optional<DoomfallOptions> m_mutators;
     std::vector<Setting> m_settings;
     std::vector<Binding> m_bindings;
     std::vector<Section> m_sections;

@@ -96,6 +96,43 @@ inline std::vector<size_t> offsets(const OpenYAMM::Game::GameSaveData &save)
 // kind and Greater Summoning, and every actor's Bulwark taunt.
 inline constexpr uint32_t SummoningSpellMarker = 0x5a5a5a5au;
 
+// Version 229 added four bytes per saved map. Flip all four to locate them even for non-default settings.
+inline std::vector<size_t> mapDoomfallOffsets(const OpenYAMM::Game::GameSaveData &save)
+{
+    using namespace OpenYAMM::Game;
+    GameSaveData marked = save;
+    const auto flip = [](DoomfallOptions &options)
+    {
+        options.difficulty = options.difficulty ? 0 : 1;
+        options.density = options.density ? 0 : 1;
+        options.bosses = options.bosses ? 0 : 1;
+        options.densityRewards = !options.densityRewards;
+    };
+    flip(marked.outdoorWorld.doomfall);
+    flip(marked.indoorScene.doomfall);
+    for (auto &[key, state] : marked.outdoorWorldStates)
+    {
+        flip(state.doomfall);
+    }
+    for (auto &[key, state] : marked.indoorSceneStates)
+    {
+        flip(state.doomfall);
+    }
+    const std::vector<uint8_t> plain = serialize(save);
+    const std::vector<uint8_t> changed = serialize(marked);
+    REQUIRE_EQ(plain.size(), changed.size());
+    std::vector<size_t> cuts;
+    for (size_t i = 0; i < plain.size(); ++i)
+    {
+        if (plain[i] != changed[i])
+        {
+            cuts.push_back(i);
+        }
+    }
+    REQUIRE_EQ(cuts.size(), 4 * (2 + save.outdoorWorldStates.size() + save.indoorSceneStates.size()));
+    return cuts;
+}
+
 // Version 226 added the last party buff (Guardian Angel) and, for MAW, an optional Create Food day.
 // The tests start with both empty. Find the buff by its first and last fields, and the day by its presence bit.
 inline std::vector<size_t> restoredSpellOffsets(const OpenYAMM::Game::GameSaveData &save)
@@ -138,6 +175,8 @@ inline std::vector<size_t> restoredSpellOffsets(const OpenYAMM::Game::GameSaveDa
     const auto temple = std::mismatch(plain.begin(), plain.end(), withTemple.begin()).first;
     REQUIRE(temple != plain.end());
     cuts.push_back(size_t(temple - plain.begin()));
+    const std::vector<size_t> mapCuts = mapDoomfallOffsets(save);
+    cuts.insert(cuts.end(), mapCuts.begin(), mapCuts.end());
     std::sort(cuts.begin(), cuts.end());
     return cuts;
 }
@@ -387,23 +426,30 @@ inline std::vector<size_t> summonerPetOffsets(const OpenYAMM::Game::GameSaveData
     return cuts;
 }
 
-// Save 225 appended four bytes to the ruleset in the summary, before the name, preview and playthrough.
-inline void eraseDoomfall(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
+// Remove the last fields of the summary's ruleset, before the name, preview and playthrough.
+inline void eraseRulesetTail(
+    const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes, uint32_t count)
 {
     constexpr size_t SizeOffset = 12;
     uint32_t size = 0;
     std::memcpy(&size, bytes.data() + SizeOffset, sizeof(size));
     const size_t tail = 3 * sizeof(uint64_t) + save.saveName.size() + save.previewBmp.size()
         + save.playthroughId.size() + sizeof(double);
-    REQUIRE(size >= tail + 4);
-    size -= 4;
+    REQUIRE(size >= tail + count);
+    size -= count;
     const size_t offset = SizeOffset + sizeof(size) + size - tail;
-    REQUIRE(offset + 4 <= bytes.size());
-    bytes.erase(bytes.begin() + std::ptrdiff_t(offset), bytes.begin() + std::ptrdiff_t(offset + 4));
+    REQUIRE(offset + count <= bytes.size());
+    bytes.erase(bytes.begin() + std::ptrdiff_t(offset), bytes.begin() + std::ptrdiff_t(offset + count));
     std::memcpy(bytes.data() + SizeOffset, &size, sizeof(size));
 }
 
-// Cuts versions 216, 217 and 225 from `bytes`, which must still be `save` as it serializes (a save turned into
+// Before version 225, neither the four Doomfall bytes nor the version 228 scenario byte existed.
+inline void eraseDoomfall(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
+{
+    eraseRulesetTail(save, bytes, 5);
+}
+
+// Cuts versions 216, 217, 225 and 228 from `bytes`, which must still be `save` as it serializes (a save turned into
 // version 214 without indoor map states).
 inline void eraseSummonerPets(const OpenYAMM::Game::GameSaveData &save, std::vector<uint8_t> &bytes)
 {
