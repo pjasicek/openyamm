@@ -184,6 +184,7 @@ std::vector<WinGameScreen::TextLine> WinGameScreen::layoutLines(float zoneWidth)
         add(results, pBodyFont, resultSize, inkColor, 24.0f);
     }
 
+    add(m_certificate.scenarioLine, pBodyFont, original ? 50.0f : 24.0f, inkColor, 8.0f);
     add(m_certificate.doomfallLine, pBodyFont, original ? 50.0f : 24.0f, mutedColor, 8.0f);
     add(m_certificate.dateLine.empty() ? "" : Engine::tr("Completed on {date}", {{"date", m_certificate.dateLine}}),
         pBodyFont, original ? 46.0f : 22.0f, mutedColor, 6.0f);

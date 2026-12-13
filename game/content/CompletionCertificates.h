@@ -31,6 +31,8 @@ struct CompletionCertificateDefinition
     WorldCompletionDefinition::Layout layout;
     // The grand certificate's worlds, in the order it lists them.
     std::vector<std::string> worldIds;
+    // Adventures that change this story, as listed in engine/ui/certificates.yml.
+    std::vector<AdventureScenario> scenarios;
 };
 
 // What a certificate shows, ready to draw (WinGameScreen).
@@ -49,6 +51,7 @@ struct CompletionCertificate
     std::vector<std::string> worldLines;
     std::string timeLine;
     std::string scoreLine;
+    std::string scenarioLine;
     std::string doomfallLine;
     std::string dateLine;
     // The rules the game was played by, beside the OpenYAMM wordmark (certificateRulesetLabel); empty for Standard.
@@ -83,5 +86,6 @@ std::string formatPlayTime(float gameMinutes);
 CompletionCertificate buildCompletionCertificate(
     const CompletionCertificateDefinition &definition,
     const std::vector<CompletionCertificateDefinition> &certificates,
-    const Party &party);
+    const Party &party,
+    AdventureScenario scenario = AdventureScenario::Original);
 }

@@ -19876,8 +19876,9 @@ bool GameApplication::processPendingCompletionCertificate()
         return false;
     }
 
-    CompletionCertificate certificate = buildCompletionCertificate(*definition, m_completionCertificates, party);
     const RulesetSelection &ruleset = m_gameSession.ruleset();
+    CompletionCertificate certificate =
+        buildCompletionCertificate(*definition, m_completionCertificates, party, ruleset.options.scenario);
 
     if (!ruleset.isStandard())
     {

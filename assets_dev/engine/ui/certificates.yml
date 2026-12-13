@@ -1,3 +1,6 @@
+scenarios:
+  rise_of_baa: [mm6, mm7, mm8, grand]
+
 # The grand completion certificate: given once every world it names is finished, after that world's own certificate
 # (CompletionCertificates.h). Each world's certificate is the completion block of its world.yml.
 grand:

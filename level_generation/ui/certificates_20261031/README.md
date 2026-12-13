@@ -26,7 +26,10 @@ restored at x2, with the OpenYAMM mark added; only the composite certificate is 
   (Beyond Madness)", the challenge mode, else the difficulty ("MAW (Hell)"), both for Austerity ("MAW (Austerity,
   Hard)"), and Randomizer when on; a Standard game shows "OpenYAMM" alone. It is the ruleset at the moment of
   completion (Austerity's difficulty can change during a game).
-- Active Doomfall settings appear below the score on both world and grand certificates. The order matches the
+- The active adventure scenario appears below the score on the certificates listed for it in
+  `engine/ui/certificates.yml`. Rise of Baa covers MM6, MM7, MM8 and the grand certificate in Standard and MAW.
+  Original leaves the line out.
+- Active Doomfall settings follow the scenario or score on both world and grand certificates. The order matches the
   Load screen, for example "Doomfall Nightmare / Legion / Swarm" for difficulty, density and bosses. Increased
   density with XP and gold scaling switched off adds "(full rewards)". The ruleset stays beside the seal.
   The text block fits the art's height, and long lines shrink individually to fit its width.

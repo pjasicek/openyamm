@@ -108,6 +108,7 @@ TEST_CASE("completion certificates come from world manifests and the grand certi
         "    mark: [320, 421, 16]\n");
     writeTextFile(assetRoot / "worlds" / "gamma" / "world.yml", "id: gamma\nname: Gamma\nsourceGame: gamma\n");
     writeTextFile(assetRoot / "engine" / "ui" / "certificates.yml",
+        "scenarios:\n  rise_of_baa: [alpha, grand]\n"
         "grand:\n  worlds: [alpha, beta]\n  art: hud_x2/certificates/grand.png\n  headline: Both Saved\n");
 
     {
@@ -133,6 +134,17 @@ TEST_CASE("completion certificates come from world manifests and the grand certi
         CHECK_EQ(certificates[2].id, GrandCertificateId);
         CHECK_EQ(certificates[2].qbit, 0u);
         CHECK_EQ(certificates[2].worldIds, std::vector<std::string>{"alpha", "beta"});
+
+        Party party = certifiedParty();
+        party.setDoomfall({5, 4, 4, false});
+        for (const CompletionCertificateDefinition &definition : certificates)
+        {
+            CHECK(buildCompletionCertificate(definition, certificates, party).scenarioLine.empty());
+            const CompletionCertificate certificate =
+                buildCompletionCertificate(definition, certificates, party, AdventureScenario::RiseOfBaa);
+            CHECK_EQ(certificate.scenarioLine, (definition.id == "beta" ? "" : "Rise of Baa"));
+            CHECK_EQ(certificate.doomfallLine, "Doomfall Nightmare / Legion / Swarm (full rewards)");
+        }
     }
 
     // A grand certificate naming a world without a completion could never be earned: it is left out.
