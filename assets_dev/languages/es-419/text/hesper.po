@@ -22,7 +22,7 @@ msgstr "Grupo de agujas de vidrio negro"
 msgid "Horn crest"
 msgstr "Cresta de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:104 assets_dev/worlds/hesper/data_tables/decoration_data.txt:105 assets_dev/worlds/hesper/data_tables/decoration_data.txt:106
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:107 assets_dev/worlds/hesper/data_tables/decoration_data.txt:108 assets_dev/worlds/hesper/data_tables/decoration_data.txt:113
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:114 assets_dev/worlds/hesper/data_tables/decoration_data.txt:115 assets_dev/worlds/hesper/data_tables/decoration_data.txt:116
@@ -32,7 +32,7 @@ msgstr "Cresta de cuerno"
 msgid "Bone rib"
 msgstr "Costilla de hueso"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:109 assets_dev/worlds/hesper/data_tables/decoration_data.txt:110 assets_dev/worlds/hesper/data_tables/decoration_data.txt:117
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:118 assets_dev/worlds/hesper/data_tables/decoration_data.txt:119 assets_dev/worlds/hesper/data_tables/decoration_data.txt:129
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:130 assets_dev/worlds/hesper/data_tables/decoration_data.txt:135 assets_dev/worlds/hesper/data_tables/decoration_data.txt:139
@@ -40,7 +40,7 @@ msgstr "Costilla de hueso"
 msgid "Ivory tusk"
 msgstr "Colmillo de marfil"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:11 assets_dev/worlds/hesper/data_tables/decoration_data.txt:58
 msgid "Black glass spire"
 msgstr "Aguja de vidrio negro"
@@ -60,17 +60,17 @@ msgstr "Tramo de empalizada de cuerno"
 msgid "Horned crucible"
 msgstr "Crisol astado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:14
 msgid "Horn-crowned spire"
 msgstr "Aguja coronada de cuernos"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:16
 msgid "Burned-out imp vent"
 msgstr "Respiradero de diablillos apagado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:17
 msgid "Membrane banner"
 msgstr "Estandarte de membrana"
@@ -105,7 +105,7 @@ msgstr "Armario de armas de los Antiguos"
 msgid "Glassfall fissure"
 msgstr "Fisura del Vidrial"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:26
 msgid "Breach Cache"
 msgstr "Alijo de la Brecha"
@@ -135,7 +135,7 @@ msgstr "Barril de icor vacío"
 msgid "Black ichor pool"
 msgstr "Estanque de icor negro"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:35 assets_dev/worlds/hesper/data_tables/decoration_data.txt:36 assets_dev/worlds/hesper/data_tables/decoration_data.txt:37
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:38
 msgid "Ichor well"
@@ -146,7 +146,7 @@ msgstr "Pozo de icor"
 msgid "War Coffer"
 msgstr "Cofre de Guerra"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:4
 msgid "Ancient control console"
 msgstr "Consola de control de los Antiguos"
@@ -166,7 +166,7 @@ msgstr "Fuente de Piel de Brasa: el grupo anda sobre la lava"
 msgid "Font of the Hive Mind: +40 skill points; ages you 5 years"
 msgstr "Fuente de la Mente Colmena: +40 puntos de habilidad; envejece 5 años"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:43 assets_dev/worlds/hesper/data_tables/decoration_data.txt:44 assets_dev/worlds/hesper/data_tables/decoration_data.txt:45
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:46 assets_dev/worlds/hesper/data_tables/decoration_data.txt:47 assets_dev/worlds/hesper/data_tables/decoration_data.txt:48
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:49
@@ -212,7 +212,7 @@ msgstr "Manantial de la Reina: +10 a un atributo al azar, o locura"
 msgid "Bone-cage kennel"
 msgstr "Perrera con jaula de hueso"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:60
 msgid "Rib of an eaten beast"
 msgstr "Costilla de una bestia devorada"
@@ -227,12 +227,12 @@ msgstr "Restos de hueso dorado"
 msgid "Crashed hive pod"
 msgstr "Cápsula estrellada de la colmena"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:73 assets_dev/worlds/hesper/data_tables/decoration_data.txt:75
 msgid "Horn spikes"
 msgstr "Púas de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:74
 msgid "Great horn spikes"
 msgstr "Grandes púas de cuerno"
@@ -242,7 +242,7 @@ msgstr "Grandes púas de cuerno"
 msgid "Burst egg clutch"
 msgstr "Nidada reventada"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:79
 msgid "Steaming fumarole"
 msgstr "Fumarola humeante"
@@ -252,7 +252,7 @@ msgstr "Fumarola humeante"
 msgid "Crucible chimney"
 msgstr "Chimenea del crisol"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:82
 msgid "Fallen alloy panel"
 msgstr "Panel de aleación caído"
@@ -262,12 +262,12 @@ msgstr "Panel de aleación caído"
 msgid "Broken Ancient pylon"
 msgstr "Pilón roto de los Antiguos"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:85
 msgid "Fallen tower tip"
 msgstr "Punta de torre caída"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:86
 msgid "War banner of Hornholt"
 msgstr "Estandarte de guerra de Hornholt"
@@ -277,12 +277,12 @@ msgstr "Estandarte de guerra de Hornholt"
 msgid "Torn war banner"
 msgstr "Estandarte de guerra rasgado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:9
 msgid "Ancient gate ring"
 msgstr "Anillo de la puerta de los Antiguos"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:90
 msgid "Anchor horn"
 msgstr "Cuerno de anclaje"
@@ -297,7 +297,7 @@ msgstr "Cuerno de anclaje roto"
 msgid "Horn brazier tower"
 msgstr "Torre de braseros de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:94
 msgid "Kreegan siege engine"
 msgstr "Máquina de asedio Kreegan"
@@ -307,12 +307,12 @@ msgstr "Máquina de asedio Kreegan"
 msgid "Spawning cradle"
 msgstr "Cuna de desove"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:97
 msgid "Split coil stone"
 msgstr "Piedra de bobina partida"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:99
 msgid "The Demon Gate, shut"
 msgstr "La Puerta Demoníaca, cerrada"
@@ -483,7 +483,7 @@ msgstr ""
 msgid "Kreegan Chitin"
 msgstr "Quitina Kreegan"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:10
 msgid "Gatekeeper's Gorget"
 msgstr "Gorguera del Guardián de la Puerta"
@@ -507,7 +507,7 @@ msgstr ""
 msgid "Relic Weapon"
 msgstr "Arma Reliquia"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:11
 msgid "Ssekh's Fang"
 msgstr "Colmillo de Ssekh"
@@ -519,7 +519,7 @@ msgid ""
 msgstr ""
 "La cuchilla de Lord Mraal, tan larga como la pierna de un hombre. (Efectos: +35 Fuerza, +20 al daño cuerpo a cuerpo)"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:12
 msgid "Mraal's Cleaver"
 msgstr "Cuchilla de Mraal"
@@ -584,7 +584,7 @@ msgid ""
 msgstr ""
 "Un colmillo de sabueso tan largo como una daga, engastado en un anillo de hueso ennegrecido. (Efectos: +25 Velocidad, +25 Precisión)"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:17
 msgid "Ashjaw's Fang"
 msgstr "Colmillo de Mandíbula de Ceniza"
@@ -630,7 +630,7 @@ msgstr ""
 msgid "Cardiac Implant"
 msgstr "Implante Cardíaco"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:20
 msgid "Kreegan Heart"
 msgstr "Corazón Kreegan"
@@ -765,7 +765,7 @@ msgid ""
 msgstr ""
 "Una brasa del estanque de la Madre del Crisol que nunca se enfría. Una vez tragada, arde para siempre dentro de quien la bebe. (Suma 15 a cada atributo permanente de un personaje. Para usarla, tómenla y hagan clic derecho sobre el retrato de un personaje.)"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:3
 msgid "Crucible Ember"
 msgstr "Brasa del Crisol"
@@ -842,7 +842,7 @@ msgstr ""
 msgid "Ion Pike"
 msgstr "Pica Iónica"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:36
 msgid "Hive Sting"
 msgstr "Aguijón de la Colmena"
@@ -873,7 +873,7 @@ msgid ""
 msgstr ""
 "Un martillo cuya cabeza es un crisol de forja, todavía fundido por dentro. Cada golpe salpica lo que lleva. (Sus golpes impactan como energía Kreegan.)"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:38
 msgid "Crucible Maul"
 msgstr "Mazo del Crisol"
@@ -1023,7 +1023,7 @@ msgstr "Sello de Brasa"
 msgid "Artifact Amulet"
 msgstr "Amuleto Artefacto"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:5
 msgid "Collar of Three-Jaws"
 msgstr "Collar de Tres Mandíbulas"
@@ -1083,7 +1083,7 @@ msgstr ""
 msgid "Royal Jelly"
 msgstr "Jalea Real"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:6
 msgid "Pyre Crown"
 msgstr "Corona de la Pira"
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "Artifact Weapon"
 msgstr "Arma Artefacto"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:7
 msgid "Forgemaster's Maul"
 msgstr "Mazo del Maestro Forjador"
@@ -1141,12 +1141,12 @@ msgstr "Bobina de Tormenta"
 msgid "Spawning Pits"
 msgstr "Fosos de Desove"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:11
 msgid "Hall of Sins"
 msgstr "Salón de los Pecados"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:13
 msgid "Ossuary of the Eaten"
 msgstr "Osario de los Devorados"
@@ -1156,7 +1156,7 @@ msgstr "Osario de los Devorados"
 msgid "Hellwyrm Roost"
 msgstr "Nido de la Sierpe Infernal"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:17
 msgid "Storm Spire"
 msgstr "Aguja de la Tormenta"
@@ -1166,12 +1166,12 @@ msgstr "Aguja de la Tormenta"
 msgid "The Brood Throne"
 msgstr "El Trono de la Prole"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:7
 msgid "Imp Crucible"
 msgstr "Crisol de los Diablillos"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:8
 msgid "The Kennels"
 msgstr "Las Perreras"
@@ -1181,7 +1181,7 @@ msgstr "Las Perreras"
 msgid "Ash Hound"
 msgstr "Sabueso de Ceniza"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:100
 msgid "Crown Cerberus"
 msgstr "Cerbero de la Corona"
@@ -1206,12 +1206,12 @@ msgstr "Diablillo de Escoria"
 msgid "Brimstone Magog"
 msgstr "Magog de Azufre"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:105
 msgid "Crown Zealot"
 msgstr "Fanático de la Corona"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:106
 msgid "Pyre Exarch"
 msgstr "Exarca de la Pira"
@@ -1317,12 +1317,12 @@ msgstr "El Celador de las Ruinas"
 msgid "Brood Heart"
 msgstr "Corazón de la Prole"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
 msgid "Cerberus"
 msgstr "Cerbero"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr "Tres Mandíbulas"
@@ -1347,32 +1347,32 @@ msgstr "Pavesa"
 msgid "Ember Imp"
 msgstr "Diablillo de Brasa"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:18
 msgid "Crucible Imp"
 msgstr "Diablillo del Crisol"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:6 assets_dev/worlds/hesper/data_tables/monster_data.txt:19
 msgid "Crucible Mother"
 msgstr "Madre del Crisol"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:20
 msgid "Pyre-Gog"
 msgstr "Gog de la Pira"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:21
 msgid "Pyre-Magog"
 msgstr "Magog de la Pira"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:22
 msgid "Pyre Zealot"
 msgstr "Fanático de la Pira"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:7 assets_dev/worlds/hesper/data_tables/monster_data.txt:23
 msgid "The High Pyre"
 msgstr "La Gran Pira"
@@ -1380,12 +1380,12 @@ msgstr "La Gran Pira"
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:123 assets_dev/worlds/hesper/data_tables/monster_data.txt:24
 msgid "Corrupted Drone"
-msgstr "Dron Corrupto"
+msgstr "Dron Corrompido"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:124 assets_dev/worlds/hesper/data_tables/monster_data.txt:25
 msgid "Corrupted Sentinel"
-msgstr "Centinela Corrupto"
+msgstr "Centinela Corrompido"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:125 assets_dev/worlds/hesper/data_tables/monster_data.txt:26
@@ -1458,7 +1458,7 @@ msgstr "Reptador Ácido"
 msgid "Bile Crawler"
 msgstr "Reptador de Bilis"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:48
 msgid "Corroder"
 msgstr "Corroedor"
@@ -1488,12 +1488,12 @@ msgstr "Odre de Hiel"
 msgid "Plague Bloat"
 msgstr "Odre de Peste"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:10 assets_dev/worlds/hesper/data_tables/monster_data.txt:54
 msgid "The Swollen"
 msgstr "El Hinchado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:55
 msgid "Ganglion"
 msgstr "Ganglio"
@@ -1533,17 +1533,17 @@ msgstr "Señor del Abismo"
 msgid "Pit Tyrant"
 msgstr "Tirano del Abismo"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:12 assets_dev/worlds/hesper/data_tables/monster_data.txt:63
 msgid "The Ossuary Tyrant"
 msgstr "El Tirano del Osario"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:13 assets_dev/worlds/hesper/data_tables/monster_data.txt:64
 msgid "The Sin-Harvester"
 msgstr "El Cosechador de Pecados"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:67
 msgid "Lancer"
 msgstr "Lancero"
@@ -1553,17 +1553,17 @@ msgstr "Lancero"
 msgid "Heavy Lancer"
 msgstr "Lancero Pesado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:69
 msgid "Crown Lancer"
 msgstr "Lancero de la Corona"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:7
 msgid "Kreegan Trooper"
 msgstr "Soldado Kreegan"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:14 assets_dev/worlds/hesper/data_tables/monster_data.txt:70
 msgid "The Forgemaster"
 msgstr "El Maestro Forjador"
@@ -1593,17 +1593,17 @@ msgstr "Maestro de Caza Vreth"
 msgid "Noble Duellist"
 msgstr "Noble Duelista"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:77
 msgid "Court Noble"
 msgstr "Noble de la Corte"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:16 assets_dev/worlds/hesper/data_tables/monster_data.txt:78
 msgid "The Hierarch"
 msgstr "El Jerarca"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:17 assets_dev/worlds/hesper/data_tables/monster_data.txt:79
 msgid "The Conductor"
 msgstr "El Conductor"
@@ -1613,22 +1613,22 @@ msgstr "El Conductor"
 msgid "Kreegan Overseer"
 msgstr "Capataz Kreegan"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:18 assets_dev/worlds/hesper/data_tables/monster_data.txt:80
 msgid "Lady Ssekh"
 msgstr "Lady Ssekh"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:19 assets_dev/worlds/hesper/data_tables/monster_data.txt:81
 msgid "Lord Mraal"
 msgstr "Lord Mraal"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:20 assets_dev/worlds/hesper/data_tables/monster_data.txt:82
 msgid "Lord Xith"
 msgstr "Lord Xith"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:21 assets_dev/worlds/hesper/data_tables/monster_data.txt:83
 msgid "The Gatekeeper"
 msgstr "El Guardián de la Puerta"
@@ -1653,7 +1653,7 @@ msgstr "Gran Cañón"
 msgid "Capacitor Column"
 msgstr "Columna Condensadora"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:89
 msgid "Throne Conduit"
 msgstr "Conducto del Trono"
@@ -1678,12 +1678,12 @@ msgstr "Sierpe Infernal Adulta"
 msgid "Elder Hellwyrm"
 msgstr "Sierpe Infernal Anciana"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:22 assets_dev/worlds/hesper/data_tables/monster_data.txt:93
 msgid "The Cinder Matriarch"
 msgstr "La Matriarca de Ceniza"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:23 assets_dev/worlds/hesper/data_tables/monster_data.txt:94
 msgid "The Hive Queen"
 msgstr "La Reina de la Colmena"
@@ -1750,12 +1750,12 @@ msgstr "La luz de la Linterna se atenúa. \"Los injertos se leen en Hesper.\""
 msgid "The Lantern dims. \"The Crown is read on Hesper.\""
 msgstr "La luz de la Linterna se atenúa. \"La Corona se lee en Hesper.\""
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:14
 msgid "Cloudside · Darkside"
 msgstr "Lado de las Nubes · Lado Oscuro"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:26
 msgid "A Kreegan hive world"
 msgstr "Un mundo colmena de los Kreegan"
@@ -1772,12 +1772,12 @@ msgid ""
 msgstr ""
 "La red de puertas está en línea, o lo que queda de ella. Un solo hilo resiste. Lleva a Hesper."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:38
 msgid "Regions purged"
 msgstr "Regiones purgadas"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:40
 msgid "Dungeons cleared"
 msgstr "Mazmorras despejadas"
@@ -1819,12 +1819,12 @@ msgstr "Boca del Desfiladero · Vharakesh"
 msgid "the Gap mouth, Vharakesh"
 msgstr "la Boca del Desfiladero, Vharakesh"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:58
 msgid "The Crown · Vharakesh"
 msgstr "La Corona · Vharakesh"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:59
 msgid "the Crown, Vharakesh"
 msgstr "la Corona, Vharakesh"
@@ -1834,12 +1834,12 @@ msgstr "la Corona, Vharakesh"
 msgid "Travel between worlds through the Ancients' gates."
 msgstr "Viajen entre mundos a través de las puertas de los Antiguos."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:64
 msgid "Signal II"
 msgstr "Señal II"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:65
 msgid "Signal II · a frozen moon"
 msgstr "Señal II · una luna helada"
@@ -1856,7 +1856,7 @@ msgid ""
 msgstr ""
 "Una respuesta débil desde muy lejos en la red, más allá de cualquier puerta que hayan construido los Antiguos."
 
-# machine translation (Claude, Latin American Spanish), review
+# machine translation (Codex), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:9
 msgid "Enroth · Antagarich · Jadame"
 msgstr "Enroth · Antagarich · Jadame"
@@ -1949,35 +1949,35 @@ msgstr ""
 msgid "{region}: infested (0% purged)."
 msgstr "{region}: con infestación (purga del 0%)."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:406
 msgid "Hesper: cleansed."
 msgstr "Hesper: purificado."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:406
 msgid "Hesper: infested."
 msgstr "Hesper: infestado."
 
-# machine translation (Claude), review
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:412
 msgid ""
 "The second signal is clear now: a frozen moon, further out on the web."
 msgstr "La segunda señal ya es clara: una luna helada, más lejos en la Red."
 
-# machine translation (Claude), review
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:414
 msgid ""
 "A second signal answers on the web. It is too faint to follow while this hive lives."
 msgstr ""
-"Una segunda señal responde en la Red. Es demasiado débil para seguirla mientras esta colmena siga viva."
+"Una segunda señal responde en la Red. Es demasiado débil para seguirla mientras viva esta Colmena."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:618
 msgid "A Bile Bloat bursts"
 msgstr "Revienta un Odre de Bilis"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:623
 msgid "The Sin-Harvester's graft"
 msgstr "El injerto del Cosechador de Pecados"
@@ -2041,7 +2041,7 @@ msgid ""
 msgstr ""
 "Ven a todas las criaturas de la Colmena, y la Colmena los ve a ustedes. La prole se acerca."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:811
 msgid "Unknown Hesper font: {key}"
 msgstr "Fuente de Hesper desconocida: {key}"
@@ -2061,12 +2061,12 @@ msgstr "Ya bebió aquí hoy."
 msgid "The ichor will not take you a second time."
 msgstr "El icor no admite a nadie por segunda vez."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:875
 msgid "Unknown cask stat: {stat}"
 msgstr "Atributo de barril desconocido: {stat}"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:882
 msgid "The cask is dry."
 msgstr "El barril está seco."
@@ -2092,12 +2092,12 @@ msgstr "La bóveda de la aguja del Archivo está abierta."
 msgid "The capacitor columns heal the Forgemaster"
 msgstr "Las columnas condensadoras curan al Maestro Forjador"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1020
 msgid "The Hierarch falters"
 msgstr "El Jerarca flaquea"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1025
 msgid "The Hive Queen's phase"
 msgstr "Fase de la Reina de la Colmena"
@@ -2454,7 +2454,7 @@ msgid ""
 msgstr ""
 "El Corazón de la Barrera III está roto, y la tormenta se rompe con él. Escuchen. Así suena la Meseta sin truenos."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:374
 msgid ""
 "The Storm Spire stands in the Burning Sea at the end of the rib causeway."
@@ -2620,12 +2620,12 @@ msgid ""
 msgstr ""
 "Puerta asegurada. Cuatro regiones de Kreegan, una prole y ustedes. Empiecen por el crisol de Puerta de Ceniza."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/npc_topic.txt:4 assets_dev/worlds/hesper/events/common/hesper_data.lua:604
 msgid "Planet status"
 msgstr "Estado del planeta"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/npc_topic.txt:7 assets_dev/worlds/hesper/events/common/hesper_data.lua:619
 msgid "The Crown"
 msgstr "La Corona"
@@ -2861,7 +2861,7 @@ msgid "The Kennels stand inside Ashgate's tusk palisade."
 msgstr ""
 "Las Perreras están dentro de la empalizada de colmillos de Puerta de Ceniza."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/common/world_common.lua:322 assets_dev/worlds/hesper/events/common/world_common.lua:348
 msgid "Implant: {item}."
 msgstr "Implante: {item}."
@@ -2872,7 +2872,7 @@ msgstr "Implante: {item}."
 msgid "Enter the Imp Crucible"
 msgstr "Entrar al Crisol de los Diablillos"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:117 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:107 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:110
 msgid "The Ancient Gate"
 msgstr "La Puerta de los Antiguos"
@@ -2882,7 +2882,7 @@ msgstr "La Puerta de los Antiguos"
 msgid "The Fallen Pod"
 msgstr "La Cápsula Caída"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:123 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:116
 msgid "Crucible Chimney"
 msgstr "Chimenea del Crisol"
@@ -2911,7 +2911,7 @@ msgstr "La lava se tragó el camino al este, hacia la Meseta de Azufre."
 msgid "Horn fire bowl"
 msgstr "Cuenco de fuego de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:15 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:152 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:159
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:162 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:169 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:172
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:179 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:182 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:189
@@ -2993,7 +2993,7 @@ msgstr "Entrar al Salón de los Pecados"
 msgid "Horn palisade"
 msgstr "Empalizada de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:957 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
 msgid "The red beam"
 msgstr "El rayo rojo"
@@ -3015,7 +3015,7 @@ msgstr "El Pecio"
 msgid "Horn watchtower"
 msgstr "Atalaya de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:539 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:542 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:545
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:548 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:551 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:554
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:557 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:560 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:563
@@ -3026,12 +3026,12 @@ msgstr "Atalaya de cuerno"
 msgid "Black glass"
 msgstr "Vidrio negro"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:55
 msgid "Rock arch"
 msgstr "Arco de roca"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:58 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:46
 msgid "Rib bridge"
 msgstr "Puente de costillas"
@@ -3085,14 +3085,14 @@ msgstr "Masa reptante viva"
 msgid "Living creep seals the pass to the Creepmire."
 msgstr "Una masa reptante viva sella el paso a la Ciénaga Reptante."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:24 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:662 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:665
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:668 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:671 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:674
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:677 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:680 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:683
 msgid "Fractured basalt"
 msgstr "Basalto fracturado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d01.lua:136 assets_dev/worlds/hesper/events/maps/hh_d01.lua:138 assets_dev/worlds/hesper/events/maps/hh_d04.lua:367
 #: assets_dev/worlds/hesper/events/maps/hh_d04.lua:369
 msgid "Membrane"
@@ -3112,7 +3112,7 @@ msgstr ""
 msgid "Cinder Reach"
 msgstr "Llanos de Ceniza"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d01.lua:29 assets_dev/worlds/hesper/events/maps/hh_d01.lua:35 assets_dev/worlds/hesper/events/maps/hh_d04.lua:289
 #: assets_dev/worlds/hesper/events/maps/hh_d04.lua:296
 msgid "Chitin seal"
@@ -3167,7 +3167,7 @@ msgstr "Trancado desde el lado del corral. Algo grande respira detrás."
 msgid "Cage button"
 msgstr "Botón de la jaula"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d02.lua:88
 msgid "The cages are open."
 msgstr "Las jaulas están abiertas."
@@ -3179,19 +3179,19 @@ msgid ""
 msgstr ""
 "El Pecio: una nave de los Antiguos que la Colmena está devorando. Su armería está a proa, pasando el cruce."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:6 assets_dev/worlds/hesper/events/maps/hh_d03.lua:52 assets_dev/worlds/hesper/events/maps/hh_d03.lua:54
 #: assets_dev/worlds/hesper/events/maps/hh_d04.lua:221 assets_dev/worlds/hesper/events/maps/hh_d04.lua:223 assets_dev/worlds/hesper/events/maps/hh_d06.lua:150
 #: assets_dev/worlds/hesper/events/maps/hh_d06.lua:152 assets_dev/worlds/hesper/events/maps/hh_d07.lua:107 assets_dev/worlds/hesper/events/maps/hh_d07.lua:109
 msgid "Kreegfall"
 msgstr "Kreegfall"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d03.lua:72 assets_dev/worlds/hesper/events/maps/hh_d03.lua:74
 msgid "Alloy panel"
 msgstr "Panel de aleación"
 
-# Latin American Spanish, LocSP reviewed (Claude), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d03.lua:77 assets_dev/worlds/hesper/events/maps/hh_d03.lua:79
 msgid "Cabinet"
 msgstr "Armario"
@@ -3256,13 +3256,13 @@ msgstr "El iris está sellado mientras viva el Cosechador de Pecados."
 msgid "Iron door"
 msgstr "Puerta de hierro"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:266 assets_dev/worlds/hesper/events/maps/hh_d05.lua:268 assets_dev/worlds/hesper/events/maps/hh_d05.lua:294
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:296
 msgid "Chitin"
 msgstr "Quitina"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:271 assets_dev/worlds/hesper/events/maps/hh_d05.lua:273
 msgid "Basalt"
 msgstr "Basalto"
@@ -3324,7 +3324,7 @@ msgid ""
 msgstr ""
 "El Cosechador de Pecados se vuelve sobre su estrado. \"Cuatro cunas, cuatro cautivos, cuatro miembros nuevos para mí.\" Las cunas que rodean las paredes brillan con un azul frío: su vidrio se va a romper."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:479 assets_dev/worlds/hesper/events/maps/hh_d05.lua:485
 msgid "hook:harvester_graft"
 msgstr "hook:harvester_graft"
@@ -3352,7 +3352,7 @@ msgstr ""
 msgid "The Gullet convulses and swallows."
 msgstr "El Gaznate se convulsiona y traga."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d06.lua:231 assets_dev/worlds/hesper/events/maps/hh_d06.lua:238 assets_dev/worlds/hesper/events/maps/hh_d06.lua:241
 #: assets_dev/worlds/hesper/events/maps/hh_d06.lua:248 assets_dev/worlds/hesper/events/maps/hh_d14.lua:357 assets_dev/worlds/hesper/events/maps/hh_d14.lua:364
 msgid "Sphincter"
@@ -3372,7 +3372,7 @@ msgid ""
 msgstr ""
 "El esfínter está contraído. El ganglio del Nodo Nervioso Oeste lo mantiene cerrado."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d06.lua:251 assets_dev/worlds/hesper/events/maps/hh_d06.lua:258
 msgid "Pylorus"
 msgstr "Píloro"
@@ -3397,7 +3397,7 @@ msgstr "El Gaznate tiene una arcada y los escupe."
 msgid "The bile burns!"
 msgstr "¡La bilis quema!"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d06.lua:129 assets_dev/worlds/hesper/events/maps/hh_d06.lua:131 assets_dev/worlds/hesper/events/maps/hh_d06.lua:37
 #: assets_dev/worlds/hesper/events/maps/hh_d06.lua:39
 msgid "Soft flesh"
@@ -3495,7 +3495,7 @@ msgstr "Puerta mandíbula"
 msgid "The gantry releases its machine."
 msgstr "El pórtico suelta su máquina."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:183 assets_dev/worlds/hesper/events/maps/hh_d08.lua:209 assets_dev/worlds/hesper/events/maps/hh_d08.lua:235
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:261
 msgid ""
@@ -3503,7 +3503,7 @@ msgid ""
 msgstr ""
 "Una columna condensadora estalla. A lo lejos, uno de los cables del Maestro Forjador se apaga. ({count} de 4)"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:14 assets_dev/worlds/hesper/events/maps/hh_d08.lua:270 assets_dev/worlds/hesper/events/maps/hh_d08.lua:272
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:211 assets_dev/worlds/hesper/events/maps/hh_d09.lua:213 assets_dev/worlds/hesper/events/maps/hh_d10.lua:191
 #: assets_dev/worlds/hesper/events/maps/hh_d10.lua:193 assets_dev/worlds/hesper/events/maps/hh_d11.lua:222 assets_dev/worlds/hesper/events/maps/hh_d11.lua:224
@@ -3523,7 +3523,7 @@ msgstr ""
 msgid "The last cable goes dark. Nothing mends the Forgemaster now."
 msgstr "El último cable se apaga. Ya nada cura al Maestro Forjador."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:322 assets_dev/worlds/hesper/events/maps/hh_d08.lua:328 assets_dev/worlds/hesper/events/maps/hh_d08.lua:331
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:337 assets_dev/worlds/hesper/events/maps/hh_d08.lua:340 assets_dev/worlds/hesper/events/maps/hh_d08.lua:346
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:349 assets_dev/worlds/hesper/events/maps/hh_d08.lua:355 assets_dev/worlds/hesper/events/maps/hh_d08.lua:358
@@ -3609,12 +3609,12 @@ msgid "Behind the crown ledge, the Matriarch's hoard lies open."
 msgstr ""
 "Detrás de la cornisa de la cima, el tesoro de la Matriarca queda al descubierto."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:310 assets_dev/worlds/hesper/events/maps/hh_d09.lua:312
 msgid "Lava fall"
 msgstr "Cascada de lava"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:318 assets_dev/worlds/hesper/events/maps/hh_d09.lua:32 assets_dev/worlds/hesper/events/maps/hh_d09.lua:329
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:39 assets_dev/worlds/hesper/events/maps/hh_d09.lua:46 assets_dev/worlds/hesper/events/maps/hh_d09.lua:53
 msgid "The rock gives way and slides into the lava."
@@ -3627,17 +3627,17 @@ msgid ""
 msgstr ""
 "La Matriarca de Ceniza levanta la cabeza. La roca que rodea el lago está agrietada y ennegrecida por un fuego antiguo; el de ustedes la quebrará igual que el de ella."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:347 assets_dev/worlds/hesper/events/maps/hh_d09.lua:359
 msgid "hook:matriarch_breath"
 msgstr "hook:matriarch_breath"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:362 assets_dev/worlds/hesper/events/maps/hh_d09.lua:366
 msgid "hook:matriarch_scream"
 msgstr "hook:matriarch_scream"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:62 assets_dev/worlds/hesper/events/maps/hh_d09.lua:64
 msgid "Scorched bone"
 msgstr "Hueso chamuscado"
@@ -3692,7 +3692,7 @@ msgstr ""
 msgid "The dead coil carries you down in one long fall of light."
 msgstr "La bobina muerta los baja en una larga caída de luz."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d10.lua:35 assets_dev/worlds/hesper/events/maps/hh_d10.lua:37
 msgid "Ancient hatch"
 msgstr "Escotilla de los Antiguos"
@@ -3709,7 +3709,7 @@ msgid ""
 msgstr ""
 "El mamparo está sellado. Su cerradura brilla azul, a la espera de una señal desde abajo: la consola de la Sala del Repetidor."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d10.lua:75 assets_dev/worlds/hesper/events/maps/hh_d10.lua:77
 msgid "Chitin plate"
 msgstr "Placa de quitina"
@@ -3750,7 +3750,7 @@ msgid ""
 msgstr ""
 "La Puerta Demoníaca se desploma sobre sí misma. Más allá del anillo muerto está el reducto del Guardián de la Puerta."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d11.lua:317 assets_dev/worlds/hesper/events/maps/hh_d11.lua:323
 msgid "The vortex"
 msgstr "El vórtice"
@@ -3856,7 +3856,7 @@ msgstr "Batiente de hueso dorado"
 msgid "Membrane leaf"
 msgstr "Batiente de membrana"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d12.lua:256 assets_dev/worlds/hesper/events/maps/hh_d12.lua:262
 msgid "The Great Doors"
 msgstr "Las Grandes Puertas"
@@ -3875,7 +3875,7 @@ msgid ""
 msgstr ""
 "Las Grandes Puertas de la corte se abren de par en par. En el estrado esperan tres tronos, y ninguno queda vacío por mucho tiempo."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d12.lua:283 assets_dev/worlds/hesper/events/maps/hh_d12.lua:295 assets_dev/worlds/hesper/events/maps/hh_d12.lua:298
 #: assets_dev/worlds/hesper/events/maps/hh_d12.lua:310
 msgid "Bolt button"
@@ -3902,7 +3902,7 @@ msgid "Chains rattle in the pit below. Lord Mraal's beasts lift their heads."
 msgstr ""
 "Resuenan cadenas en el foso de abajo. Las bestias de Lord Mraal levantan la cabeza."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d12.lua:360 assets_dev/worlds/hesper/events/maps/hh_d12.lua:363
 msgid "Horn doors"
 msgstr "Puertas de cuerno"
@@ -3945,7 +3945,7 @@ msgstr "¡La bilis los corroe!"
 msgid "Soft leaf"
 msgstr "Batiente blando"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:41
 msgid "The ship is alive. It breathes through its walls."
 msgstr "La nave está viva. Respira a través de sus paredes."
@@ -3963,7 +3963,7 @@ msgid "The Hierarch rises. 'You cut my ship's roots. Now face its crown.'"
 msgstr ""
 "El Jerarca se levanta. «Cortaron las raíces de mi nave. Ahora enfrenten su corona.»"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:579 assets_dev/worlds/hesper/events/maps/hh_d13.lua:582
 msgid "hook:hierarch_falter"
 msgstr "hook:hierarch_falter"
@@ -3978,7 +3978,7 @@ msgstr "El Jerarca se arranca los cables."
 msgid "The egg clusters split. Brood spill out of the vats."
 msgstr "Las nidadas se abren. La prole se derrama de las tinas."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:634 assets_dev/worlds/hesper/events/maps/hh_d13.lua:641 assets_dev/worlds/hesper/events/maps/hh_d13.lua:644
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:651
 msgid "Throne iris"
@@ -3997,7 +3997,7 @@ msgid "The last conduit dies. Deep in the keel, the throne irises unclench."
 msgstr ""
 "El último conducto muere. En lo profundo de la quilla, los iris del trono se aflojan."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:671 assets_dev/worlds/hesper/events/maps/hh_d13.lua:678 assets_dev/worlds/hesper/events/maps/hh_d13.lua:812
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:816
 msgid "Lift button"
@@ -4034,7 +4034,7 @@ msgid ""
 msgstr ""
 "Las raíces del reactor mantienen cerrada la quilla. Solo la sueltan cuando el reactor mismo se rompe."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d13.lua:797 assets_dev/worlds/hesper/events/maps/hh_d13.lua:799 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:760
 msgid "The Descent"
 msgstr "El Descenso"
@@ -4062,7 +4062,7 @@ msgstr "Los huevos se abren. Salen arrastrándose cosas húmedas."
 msgid "Basalt leaf"
 msgstr "Batiente de basalto"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:233 assets_dev/worlds/hesper/events/maps/hh_d14.lua:235
 msgid "The crater"
 msgstr "El cráter"
@@ -4090,7 +4090,7 @@ msgstr ""
 msgid "The Descent. The rock is warm, and it breathes."
 msgstr "El Descenso. La roca está tibia, y respira."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:295
 msgid ""
 "The roots of the gate blacken and part. The way down to the Queen is open."
@@ -4132,7 +4132,7 @@ msgid ""
 msgstr ""
 "Al norte, las raíces se anudan y cierran el paso. Dos corazones bombean a través de ellas: uno en el oeste y otro en el este."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:436 assets_dev/worlds/hesper/events/maps/hh_d14.lua:438
 msgid "Bone heap"
 msgstr "Montón de huesos"
@@ -4180,7 +4180,7 @@ msgid "The Hive Queen lifts her head from the roots of the world."
 msgstr ""
 "La Reina de la Colmena levanta la cabeza de entre las raíces del mundo."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:685 assets_dev/worlds/hesper/events/maps/hh_d14.lua:688
 msgid "hook:queen_phase"
 msgstr "hook:queen_phase"
@@ -4231,7 +4231,7 @@ msgstr "Costilla de leviatán"
 msgid "Horn brazier"
 msgstr "Brasero de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1200
 msgid "Broken rib"
 msgstr "Costilla rota"
@@ -4275,12 +4275,12 @@ msgid "Ashgate's stores are sealed while the camp stands."
 msgstr ""
 "Las provisiones de Puerta de Ceniza están selladas mientras el campamento siga en pie."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:43
 msgid "Basalt arch"
 msgstr "Arco de basalto"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:49
 msgid "Sinew bridge"
 msgstr "Puente de tendones"
@@ -4367,12 +4367,12 @@ msgstr "La empalizada de cuerno"
 msgid "Gate Mesa"
 msgstr "Mesa de la Puerta"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:960
 msgid "The Hall of Sins"
 msgstr "El Salón de los Pecados"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:963
 msgid "The crucible"
 msgstr "El crisol"
@@ -4392,7 +4392,7 @@ msgstr "El montículo de desove"
 msgid "The Gullet"
 msgstr "El Gaznate"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:978
 msgid "The Leviathan skull"
 msgstr "El cráneo del Leviatán"
@@ -4402,13 +4402,13 @@ msgstr "El cráneo del Leviatán"
 msgid "The Hellforge's runoff"
 msgstr "El derrame de la Forja Infernal"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1014 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1017 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1020
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1023
 msgid "A lava fall"
 msgstr "Una cascada de lava"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:100 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1026 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1029
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1032
 msgid "Forge fire"
@@ -4419,7 +4419,7 @@ msgstr "Fuego de forja"
 msgid "The palace stair"
 msgstr "La escalinata del palacio"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:71 assets_dev/worlds/hesper/data_tables/decoration_data.txt:72 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1074
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1077 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1080 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1083
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1086 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1089 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1092
@@ -4434,7 +4434,7 @@ msgstr "Piedra de bobina"
 msgid "The Crown beacon"
 msgstr "La baliza de la Corona"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1320 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1323 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1326
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1329 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1332 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1335
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1338 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1341 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1344
@@ -4443,18 +4443,18 @@ msgstr "La baliza de la Corona"
 msgid "Fumarole"
 msgstr "Fumarola"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1362 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1365 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1368
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1371 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1374 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1377
 msgid "Ancient pylon"
 msgstr "Pilón de los Antiguos"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1380 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1383 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1386
 msgid "Fallen tower top"
 msgstr "Cima de torre caída"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1389 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1392 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1395
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1398 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1401 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1404
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1407
@@ -4466,13 +4466,13 @@ msgstr "Panel del casco"
 msgid "The Brimstone Gap: the way back to Kreegfall"
 msgstr "El Desfiladero de Azufre: regreso a Kreegfall"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1410 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1413 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1416
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1419 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1422
 msgid "Gilt bones"
 msgstr "Huesos dorados"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1425 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1428 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1431
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1434 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1437 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1440
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1563 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1569 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1575
@@ -4493,7 +4493,7 @@ msgstr "Jaula de la prole"
 msgid "Weapon rack"
 msgstr "Armero"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1470 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1473 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1476
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1479 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1677 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1680
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1683 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1686
@@ -4535,13 +4535,13 @@ msgstr "Estandarte rasgado"
 msgid "Horn lantern"
 msgstr "Farol de cuerno"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:96 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1665 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1668
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1671 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1674
 msgid "War cart"
 msgstr "Carro de guerra"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1689 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1692 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1695
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1698 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1701 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1704
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1707 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1710 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1713
@@ -4556,7 +4556,7 @@ msgstr "Huevos reventados"
 msgid "Rubble"
 msgstr "Escombros"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:101 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1746 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1749
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1752 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1755 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1758
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1761 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1764 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1767
@@ -4574,7 +4574,7 @@ msgstr "Brasas"
 msgid "Barracks of Hornholt"
 msgstr "Cuarteles de Hornholt"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:80 assets_dev/worlds/hesper/data_tables/decoration_data.txt:81 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1314
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1317 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:232 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:235
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:238 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:241 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:244
@@ -4627,7 +4627,7 @@ msgstr "Tina de Refrigerante"
 msgid "Sulphur Spring"
 msgstr "Manantial de Azufre"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:367 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:371
 msgid "Storm Well"
 msgstr "Pozo de la Tormenta"
@@ -4637,7 +4637,7 @@ msgstr "Pozo de la Tormenta"
 msgid "Wyrm Blood Pool"
 msgstr "Estanque de Sangre de Sierpe"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:381 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:385
 msgid "Hive Nectar"
 msgstr "Néctar de la Colmena"
@@ -4669,7 +4669,7 @@ msgstr "El Desfiladero de Azufre"
 msgid "A Kreegan relay post"
 msgstr "Un puesto repetidor Kreegan"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:575
 msgid "The Ruins of the Eaten"
 msgstr "Las Ruinas de los Devorados"
@@ -4679,7 +4679,7 @@ msgstr "Las Ruinas de los Devorados"
 msgid "The Archive spire"
 msgstr "La aguja del Archivo"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:581 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:584 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:587
 msgid "Ruins of the Eaten"
 msgstr "Ruinas de los Devorados"
@@ -4803,7 +4803,7 @@ msgstr "La tesorería está sellada por un gran iris."
 msgid "A rib bridge"
 msgstr "Un puente de costillas"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:15 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:745
 msgid "The Hellforge"
 msgstr "La Forja Infernal"
@@ -4813,18 +4813,18 @@ msgstr "La Forja Infernal"
 msgid "The Hellwyrm Roost"
 msgstr "El Nido de la Sierpe Infernal"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:751
 msgid "The Storm Spire"
 msgstr "La Aguja de la Tormenta"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:98 assets_dev/worlds/hesper/data_tables/map_stats.txt:18 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1803
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1806 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:754
 msgid "The Demon Gate"
 msgstr "La Puerta Demoníaca"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:76
 msgid "Basalt bridge"
 msgstr "Puente de basalto"
@@ -4857,12 +4857,12 @@ msgstr "Puente del paso oeste"
 msgid "Enter the Forsaken Palace"
 msgstr "Entrar al Palacio Abandonado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:19 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:875
 msgid "The Forsaken Palace"
 msgstr "El Palacio Abandonado"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:64 assets_dev/worlds/hesper/data_tables/decoration_data.txt:65 assets_dev/worlds/hesper/data_tables/decoration_data.txt:66
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:100 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:103 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:106
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1062 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1065 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1068
@@ -4883,17 +4883,17 @@ msgstr "Una cúpula sellada de Hornholt"
 msgid "A burnt dome of Hornholt"
 msgstr "Una cúpula quemada de Hornholt"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:931 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:950
 msgid "hook:crown"
 msgstr "hook:crown"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:953 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:962
 msgid "hook:spire"
 msgstr "hook:spire"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from hesper.po
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1008 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:965
 msgid "hook:raze"
 msgstr "hook:raze"
