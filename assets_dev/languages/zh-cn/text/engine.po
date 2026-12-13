@@ -46026,8 +46026,8 @@ msgid ""
 "Hello?\n"
 "You don't look like William's normal people."
 msgstr ""
-"你们好，你们看起来不象是威廉姆的人。\n"
-"你们看起来不像威廉手下的普通人。"
+"你们好？\n"
+"你们看起来不像威廉姆手下的普通人。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:365
@@ -46040,7 +46040,7 @@ msgid ""
 "Hello?\n"
 "I don't think I've seen you before."
 msgstr ""
-"你们好，你们看起来不象是威廉姆的人。\n"
+"你们好？\n"
 "我想我没见过你们。"
 
 # imported from packs (base v1.21)
@@ -61986,7 +61986,7 @@ msgstr "饮茶"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:809
 msgid "Hello?"
-msgstr "你们好，你们看起来不象是威廉姆的人。"
+msgstr "你们好？"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:81
