@@ -151,9 +151,13 @@ function Xeen.promotionTarget(key, playerIndex)
     return nil
 end
 
--- Whether a member is of one of the MAW lines that count the promoter's quest (Xeen.PromotionQualifiers).
+-- Members who can earn MAW's promotion credit without a class change.
 function Xeen.qualifiesForPromotion(key, playerIndex)
     local current = classKey(GetPlayerClassName(playerIndex))
+    -- Another world's promotion can make a Dragon a Great Wyrm before it reaches Scaldrith.
+    if key == "dragon" and current == "greatwyrm" then
+        return evt.RulesetInfo().id == "maw" and not Xeen.isSet("q-c25.wyrm")
+    end
     for _, name in ipairs(Xeen.PromotionQualifiers[key] or {}) do
         if classKey(name) == current then
             return true

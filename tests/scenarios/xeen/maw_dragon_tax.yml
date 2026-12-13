@@ -1,0 +1,42 @@
+id: xeen.maw_dragon_tax
+title: A Great Wyrm earns its fourth MAW promotion at Scaldrith's office
+world: xeen
+mode: faithful
+tags: [xeen, rulesets, maw, promotions]
+steps:
+  - new_game_flow:
+      start_map: xeen_xd18.blv
+      ruleset: "maw:solo"
+      party:
+        members:
+          - {name: Ssarr, class: Dragon, race_id: 5, portrait_id: 71, level: 62, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: xeen_xd18.blv, x: 1856, y: -3536, z: 0, yaw: -1.5708, pitch: 0.0}
+  # The tax and Dragon Lore volume 1 unlock the topic.
+  - console: {line: "qbit set 112500"}
+  - console: {line: "qbit set 112501"}
+  # MM6 and MM7 Champion and MM8 Great Wyrm already count toward the Dragon line.
+  - console: {line: "qbit set 1645"}
+  - console: {line: "qbit set 1568"}
+  - console: {line: "qbit set 1543"}
+  - advance_runtime: {seconds: 2}
+  - assert: {ruleset: {id: maw, member_classes: [GreatWyrm]}}
+  - assert: {qbit_clear: [112507]}
+  - play_lua: {source: "remember('before', experience(0))"}
+  - execute_event: {id: 18}
+  - assert: {dialog: {active: true, source_id: 5702, action_label_present: "Promotion"}}
+  - select_topic: {action_id: 43752, match_label: "Promotion"}
+  - assert: {dialog: {text_contains: "Rise, Great Wyrm."}}
+  - assert: {qbit_set: [112507]}
+  - play_lua:
+      source: |
+        if experience(0) <= recall("before") then error("missing promotion experience") end
+        remember("after", experience(0))
+  # A second request cannot claim another promotion or award the quest experience twice.
+  - select_topic: {action_id: 43752, match_label: "Promotion"}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 1}
+  - assert: {ruleset: {id: maw, member_classes: [GreatWyrm]}}
+  - play_lua:
+      source: |
+        if experience(0) ~= recall("after") then error("promotion paid twice") end
