@@ -1,8 +1,8 @@
 # M35 Castle Xeen (QUESTS M35 ◆; Act V, the Cloudside half). Owner: A3. Format: devdocs/xeen/formats/QUESTS_FORMAT.md.
 # Lord Xeen's castle on the clouds (XD-19, A7). Its barriers are fed by four elemental generators and guarded by
 # machines that make guards; each generator destroyed is a hook, and the map drops the inner barrier when all four are
-# down. Xeen's Pet guards the aviary; Lord Xeen takes damage only from the Xeen Slayer Sword (M23; per-actor behaviour,
-# PRODUCTION E11; D-2.3's `slaying`). His death leaves the Scepter of Temporal Distortion; taking it shatters the Sixth
+# down. Xeen's Pet guards the aviary. One hit with the Xeen Slayer Sword (M23) marks Lord Xeen for the whole party.
+# His death leaves the Scepter of Temporal Distortion. Taking it shatters the Sixth
 # Mirror behind his throne (the cinematic is the map's). King Burlock (4401) closes the mirror quest of M5: the
 # source's thanks, then his brother (the real Roland, M39) is on the other side; the original "Your destiny lies on the
 # darkside of Xeen" only for a party that has never been there.
@@ -20,7 +20,7 @@ after: [m23.done, m34.done]
 source: "QUESTS M35; xeen/aaze0064:14-15 (the King); xeen/aaze0027:4-5 (the statues)"
 
 qbits:
-  started: {id: 111700, journal: "Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him.",
+  started: {id: 111700, journal: "Strike Lord Xeen once with the Xeen Slayer Sword in his castle on the clouds. Then any attack can hurt him.",
             until: [done]}
   gen_fire: {id: 111701}
   gen_air: {id: 111702}
@@ -32,6 +32,7 @@ qbits:
             until: [king_told]}
   king_told: {id: 111708, note: "King Burlock has heard"}
   lord_xeen_seen: {id: 111709}
+  lord_xeen_marked: {id: 111710, note: "The Slayer Sword has broken Lord Xeen's protection."}
   xd19_machine_w_down: {id: 118060, map: XD-19, note: "the map's own: the west guard machine destroyed (A7; its stamping stops)"}
   xd19_machine_e_down: {id: 118061, map: XD-19, note: "the map's own: the east guard machine destroyed (A7)"}
   xd19_barrier_down: {id: 118062, map: XD-19, note: "the map's own: the crown stair's field down (A7; m35.barrier's can on load and after each generator)"}
@@ -42,7 +43,7 @@ awards:
 
 items:
   xeens_scepter: "Lord Xeen's throne (scepter hook); the Pharaoh's (Act VI)"
-  xeen_slayer_sword: "M23's; the only weapon that harms Lord Xeen (the map's actor reads the wielder's weapon, A1/A7)"
+  xeen_slayer_sword: "One melee hit with M23's sword breaks Lord Xeen's protection."
 
 npcs:
   4401:              # King Burlock
@@ -112,9 +113,9 @@ hooks:
     fail_text: "A field of crackling light bars the crown stair. Four pylons feed it, and while one still burns nothing passes."
   untouchable:
     map: XD-19
-    where: "XD-19's MonsterDamage hook (D-47 Q12, A1's E11): the first hit on Lord Xeen per visit that the hook zeroes (anything but melee with the Xeen Slayer Sword 12500) calls this; a status line, the fight goes on"
+    where: "The first blocked hit each visit, before the Slayer Sword marks Lord Xeen"
     status: true
-    text: "Lord Xeen laughs. Only the Slayer Sword can touch him."
+    text: "Lord Xeen laughs. Strike him once with the Slayer Sword!"
   mirror:
     map: XD-19
     where: "the Sixth Mirror behind the throne, clicked before the scepter is taken (xeen/aaze0078:5)"
@@ -146,7 +147,7 @@ hooks:
   lord_xeen:
     map: XD-19
     window: "a voiced line that ends the act (Lord Xeen's death)"
-    where: "Lord Xeen's death at his throne (A7, level 85; only the Slayer Sword harms him; once per save)"
+    where: "Lord Xeen's death at his throne (A7, level 85, once per save)"
     sets: [lord_xeen_slain]
     once: true
     locked: true     # voiced (D-38): the quoted words
@@ -172,6 +173,13 @@ hooks:
     text: "You take the Scepter of Temporal Distortion from the throne. Behind it, the Sixth Mirror begins to sing."
     fail_text: "Lord Xeen sits on his throne, holding his scepter, and smiles with somebody else's face."
     else_text: "An empty throne, and a mirror frame with nothing in it."
+  mark:
+    map: XD-19
+    where: "The first melee hit on Lord Xeen with the Xeen Slayer Sword"
+    sets: [lord_xeen_marked]
+    once: true
+    status: true
+    text: "The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!"
 
 rewards: {xp: 35000, gold: 0, items: "Xeen's Scepter", award: "Defeated Lord Xeen"}
 playthrough: "X9: the gate (the Lord Xeen doll). XD-19: the four generators, Xeen's Pet, Lord Xeen (the Slayer Sword), the scepter. XD-07: King Burlock (Lord Xeen)."

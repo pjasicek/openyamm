@@ -38,12 +38,12 @@ msgid ""
 msgstr ""
 "Разрешение на раскопки от Артемуса: Эмерсон в замке Бёрлок раскопает подземелье Ньюкасла в обмен на разрешение и 5 королевских мегакредитов."
 
-# imported from xeen-ru-0.10.po
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:13
 msgid ""
-"The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower."
+"One hit with the Xeen Slayer Sword breaks Lord Xeen's protection. His castle is in the Clouds of Xeen, above Darzog's tower."
 msgstr ""
-"Меч Истребителя Ксина — единственный клинок, способный ранить лорда Ксина. Его замок находится в Облаках Ксина, над башней Дарзога."
+"Один удар Мечом Истребителя Ксина разрушает защиту лорда Ксина. Его замок находится в Облаках Ксина, над башней Дарзога."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:14
@@ -1064,12 +1064,12 @@ msgid ""
 msgstr ""
 "Отец Меган, Димитрий, капитан королевской стражи, потерял всякую надежду после похищения королевы. Певчая птица безмятежности, заточённая в Подземелье потерянных душ на острове посреди озера, может развеять его тоску."
 
-# imported from xeen-ru-0.10.po
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:31
 msgid ""
-"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."
+"Crodo is free. The man at the King's side is Lord Xeen. The sword under Newcastle can break his protection. Ask Artemus for leave to dig."
 msgstr ""
-"Кродо освобождён. Человек рядом с королём — лорд Ксин. Убить его можно только мечом из подземного хранилища под Ньюкаслом; разрешение на раскопки может выдать Артемус."
+"Кродо освобождён. Человек рядом с королём — лорд Ксин. Меч из подземелья под Ньюкаслом может разрушить его защиту. Попросите у Артемуса разрешение на раскопки."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:32
@@ -1085,12 +1085,12 @@ msgid ""
 msgstr ""
 "Для раскопок подземелья Ньюкасла нужно разрешение. Такие разрешения подписывает Артемус, но, пока Кродо не найден, он ничего не подпишет."
 
-# imported from xeen-ru-0.10.po
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:34
 msgid ""
-"The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word."
+"The sword that can break Lord Xeen's protection lies in a vault under Newcastle. Its door wants a word."
 msgstr ""
-"Меч, способный убить лорда Ксина, лежит в хранилище под Ньюкаслом. Дверь туда требует пароль."
+"Меч, способный разрушить защиту лорда Ксина, лежит в хранилище под Ньюкаслом. Дверь туда требует пароль."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:35
@@ -1248,12 +1248,12 @@ msgid ""
 msgstr ""
 "У вас настоящая кукла лорда Ксина. Ворота замка Ксина теперь откроются перед вами."
 
-# imported from xeen-ru-0.10.po
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:56
 msgid ""
-"Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him."
+"Strike Lord Xeen once with the Xeen Slayer Sword in his castle on the clouds. Then any attack can hurt him."
 msgstr ""
-"Лорд Ксин удерживает свой замок в облаках. Повредить его может только Меч убийцы Ксина."
+"В замке на облаках нанесите лорду Ксину один удар Мечом Истребителя Ксина. После этого его можно ранить любой атакой."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:57
@@ -2108,12 +2108,12 @@ msgstr "Ключ от библиотеки"
 msgid "The key to Darzog's library."
 msgstr "Ключ от библиотеки Дарзога."
 
-# imported from xeen-ru-0.10.po
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
 msgid ""
-"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. It alone can harm Lord Xeen. (Effects: +15 Might, +15 Endurance, double damage against demons)"
+"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. One hit marks Lord Xeen and breaks his protection. (Effects: +15 Might, +15 Endurance, double damage against demons)"
 msgstr ""
-"Невероятно лёгкий двуручный меч — эксперимент короля, погребённый под Ньюкаслом. Только он способен ранить лорда Ксина. (Эффекты: +15 к силе, +15 к выносливости, двойной урон демонам)"
+"Невероятно лёгкий двуручный меч — эксперимент короля, погребённый под Ньюкаслом. Один удар оставляет на лорде Ксине метку и разрушает его защиту. (Эффекты: +15 к силе, +15 к выносливости, двойной урон демонам)"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
@@ -19448,12 +19448,12 @@ msgid ""
 msgstr ""
 "Отец ищет зеркало, дядя ничего не ищет, а я читаю. Хоть кто-то в нашей семье должен разбираться в происходящем."
 
-# imported from xeen-ru-0.10.po
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1596 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4350
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1597 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4351
 msgid ""
-"Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."
+"Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle."
 msgstr ""
-"Лишь один меч способен убить лорда Ксина. Он лежит в руинах подземелья под Ньюкаслом."
+"Лишь один меч способен разрушить защиту лорда Ксина. Он лежит в руинах подземелья под Ньюкаслом."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:43 assets_dev/worlds/xeen/data_tables/npc_topic.txt:291 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4353
@@ -22818,12 +22818,12 @@ msgid ""
 msgstr ""
 "У подножия статуи написано: «В облаках над башней островной / ждёт лорд Ксин свой час последний»."
 
-# imported from xeen-ru-0.10.po
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6933
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6934
 msgid ""
-"A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."
+"A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take."
 msgstr ""
-"У подножия статуи написано: «Лишь меч способен Ксина умертвить / и замыслы войны его разрушить»."
+"У подножия статуи написано: «Удар меча разрушит чары / и каждый сможет Ксина умертвить»."
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:336 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6939
@@ -22963,10 +22963,16 @@ msgid ""
 "He...he (hic) breeeds (hicup) Breeeeeds them in the (hic) warehouse (hicup)"
 msgstr "Он...он (ик) разво-одит (ик!) разво-о-одит их на (ик) складе (ик!)."
 
-# imported from xeen-ru-0.10.po
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7062
-msgid "Lord Xeen laughs. Only the Slayer Sword can touch him."
-msgstr "Лорд Ксин смеётся. Коснуться его может только Меч убийцы Ксина."
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7071
+msgid "Lord Xeen laughs. Strike him once with the Slayer Sword!"
+msgstr "Лорд Ксин смеётся. Ударьте его один раз Мечом Истребителя Ксина!"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:371 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7024
+msgid "The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!"
+msgstr ""
+"Меч оставил метку на лорде Ксине. Теперь его можно ранить любой атакой!"
 
 # imported from xeen-ru-0.10.po
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:376 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:379 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:382

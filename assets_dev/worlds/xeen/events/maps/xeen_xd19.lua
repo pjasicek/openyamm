@@ -554,11 +554,15 @@ end, "War table")
 RegisterMonsterDamageHook(73, nil, function(hook)
     local actors = {[37] = true}
     if not actors[hook.actorIndex] then return end
-    if not (hook.attack == 'melee' and hook.weaponItemId == 12500) then
-        evt.SetHookDamage(0)
-        if not IsAtLeast(MapVar(13), 1) then
-            SetValue(MapVar(13), 1)
-            XeenQuests.hook("m35.untouchable")
+    if not IsQBitSet(QBit(111710)) then
+        if hook.attack == 'melee' and hook.weaponItemId == 12500 then
+            XeenQuests.hook("m35.mark")
+        else
+            evt.SetHookDamage(0)
+            if not IsAtLeast(MapVar(13), 1) then
+                SetValue(MapVar(13), 1)
+                XeenQuests.hook("m35.untouchable")
+            end
         end
     end
     if not IsQBitSet(QBit(111709)) then

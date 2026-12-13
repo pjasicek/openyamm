@@ -148,7 +148,7 @@ hooks:
     where: "the fourth rhyme statue, east wing (8064, -18048) (xeen/aaze0027:5): only a Linguist reads it (xd07.linguist, the Book of Languages in Castle Burlock); otherwise the source's runes line"
     requires: {qbit: xd07.linguist}
     fail_text: "You are unable to understand the strange runes."
-    text: "A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."
+    text: "A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take."
 
 rewards: {xp: 10000, gold: 0, items: "Lord Xeen doll (the games cost at least 1,100 gold and 15 gems)"}
 playthrough: "XD-12's cloud stair to X9. X9: the four booths (a member with 60 in each statistic; retry on a loss); the prize stand; the gate."

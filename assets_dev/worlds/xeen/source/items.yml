@@ -260,7 +260,7 @@ artifacts:
     value: 0     # D-47 Q12: kept until M35; no shop buys it (value 0) and it cannot be dropped (`keep`, NoDrop)
     keep: true
     effects: {might: 15, endurance: 15, effect_flags: SlayingDemon}
-    notes: "An impossibly light two-handed sword, the King's experiment, buried under Newcastle. It alone can harm Lord Xeen. (Effects: +15 Might, +15 Endurance, double damage against demons)"
+    notes: "An impossibly light two-handed sword, the King's experiment, buried under Newcastle. One hit marks Lord Xeen and breaks his protection. (Effects: +15 Might, +15 Endurance, double damage against demons)"
   # The six Elder weapons of the Swords of Xeen.
   elder_long_sword: {id: 12501, name: Elder Long Sword, like: 1302, rarity: Artifact, damage: 3d6, bonus: 14, value: 20000,
                      set: elder, effects: {might: 15},

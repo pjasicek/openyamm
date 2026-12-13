@@ -163,6 +163,7 @@ XeenQuests.qbits = {
     ["m35.done"] = 111707,
     ["m35.king_told"] = 111708,
     ["m35.lord_xeen_seen"] = 111709,
+    ["m35.lord_xeen_marked"] = 111710,
     ["m36.started"] = 111720,
     ["m37.air"] = 111740,
     ["m37.fire"] = 111741,
@@ -4347,7 +4348,7 @@ RegisterGlobalEvent(47604, "The court", function()
 end)
 
 RegisterGlobalEvent(47851, "The sword", function()
-    evt.SetMessage(NPCText(47850, "Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."))
+    evt.SetMessage(NPCText(47850, "Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle."))
 end)
 
 RegisterGlobalEvent(47852, "The Sphinx", function()
@@ -6930,7 +6931,7 @@ XeenQuests.hooks["m34.statue_4"] = {
     requires = function() return IsQBitSet(QBit(116240)) end,
     failText = function() return NPCText(41729, "You are unable to understand the strange runes.") end,
     run = function()
-        evt.SimpleMessage(NPCText(41728, "A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."))
+        evt.SimpleMessage(NPCText(41728, "A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take."))
     end,
 }
 
@@ -7016,6 +7017,14 @@ XeenQuests.hooks["m35.lord_xeen_sight"] = {
     end,
 }
 
+XeenQuests.hooks["m35.mark"] = {
+    once = 111710,
+    run = function()
+        SetQBit(QBit(111710))
+        evt.StatusText(NPCText(41773, "The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!"), 6)
+    end,
+}
+
 XeenQuests.hooks["m35.mirror"] = {
     run = function()
         evt.SimpleMessage(NPCText(41765, "The mirror is protected by some sort of force field that reeks of Lord Xeen's peculiar brand of magic. You are unable to use or touch it."))
@@ -7059,7 +7068,7 @@ XeenQuests.hooks["m35.scepter_ask"] = {
 
 XeenQuests.hooks["m35.untouchable"] = {
     run = function()
-        evt.StatusText(NPCText(41764, "Lord Xeen laughs. Only the Slayer Sword can touch him."), 5)
+        evt.StatusText(NPCText(41764, "Lord Xeen laughs. Strike him once with the Slayer Sword!"), 5)
     end,
 }
 

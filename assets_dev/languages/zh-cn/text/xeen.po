@@ -31,10 +31,11 @@ msgid ""
 "Artemus's Excavation Permit: Emerson, at Castle Burlock, digs out Newcastle's dungeon for the permit and 5 King's Megacredits."
 msgstr "阿尔忒弥斯的挖掘许可：伯洛克城堡的爱默生凭许可和 5 枚国王巨额币，为你们挖开纽卡斯尔的地牢。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:13
 msgid ""
-"The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower."
-msgstr "辛恩屠戮者之剑：唯一能伤到辛恩领主的剑。他的城堡在辛恩之云中，就在达佐格之塔上方。"
+"One hit with the Xeen Slayer Sword breaks Lord Xeen's protection. His castle is in the Clouds of Xeen, above Darzog's tower."
+msgstr "用辛恩屠戮者之剑击中辛恩领主一次就能破除他的防护。他的城堡在辛恩之云中，就在达佐格之塔上方。"
 
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:14
 msgid ""
@@ -794,10 +795,11 @@ msgid ""
 "Megan's father Dimitri, captain of the Queen's guard, has lost all hope. The Songbird of Serenity, caged in the Dungeon of Lost Souls on the lake isle, could lift it."
 msgstr "梅根的父亲季米特里是女王卫队的队长，已经万念俱灰。关在湖心岛失魂地牢里的宁静之歌鸟也许能让他振作起来。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:31
 msgid ""
-"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."
-msgstr "克罗多自由了。国王身边的那个人是辛恩领主；只有纽卡斯尔地下的那把剑能杀死他，而阿尔忒弥斯可以批准你前去挖掘。"
+"Crodo is free. The man at the King's side is Lord Xeen. The sword under Newcastle can break his protection. Ask Artemus for leave to dig."
+msgstr "克罗多自由了。国王身边的那个人是辛恩领主。纽卡斯尔地下的那把剑能破除他的防护。去找阿尔忒弥斯申请挖掘许可。"
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:32
 msgid ""
@@ -810,10 +812,11 @@ msgid ""
 "Newcastle's dungeon needs an Excavation Permit. Artemus signs those, but not while Crodo is missing."
 msgstr "纽卡斯尔的地牢需要挖掘许可证。阿尔忒弥斯负责签发，但克罗多失踪期间他什么都不会签。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:34
 msgid ""
-"The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word."
-msgstr "能杀死辛恩领主的剑藏在纽卡斯尔地下的一座密室里。密室的门需要一个口令。"
+"The sword that can break Lord Xeen's protection lies in a vault under Newcastle. Its door wants a word."
+msgstr "能破除辛恩领主防护的剑藏在纽卡斯尔地下的一座密室里。密室的门需要一个口令。"
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:35
 msgid ""
@@ -928,10 +931,11 @@ msgid ""
 "You have a genuine Lord Xeen cupie doll. Castle Xeen's gate will let you in."
 msgstr "你有了一个货真价实的辛恩领主丘比娃娃。辛恩城堡的大门会放你进去。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:56
 msgid ""
-"Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him."
-msgstr "辛恩领主把城堡建在云端。只有辛恩斩杀之剑能伤到他。"
+"Strike Lord Xeen once with the Xeen Slayer Sword in his castle on the clouds. Then any attack can hurt him."
+msgstr "在云端的城堡里，用辛恩屠戮者之剑击中辛恩领主一次。此后，任何攻击都能伤到他。"
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:57
 msgid ""
@@ -1567,10 +1571,12 @@ msgstr "图书馆钥匙"
 msgid "The key to Darzog's library."
 msgstr "达佐格图书馆的钥匙。"
 
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
 msgid ""
-"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. It alone can harm Lord Xeen. (Effects: +15 Might, +15 Endurance, double damage against demons)"
-msgstr "一把轻得不可思议的双手剑，是国王的实验品，埋在纽卡斯尔之下。只有它能伤到辛恩领主。（效果：+15 力量，+15 耐力，对恶魔伤害加倍）"
+"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. One hit marks Lord Xeen and breaks his protection. (Effects: +15 Might, +15 Endurance, double damage against demons)"
+msgstr ""
+"一把轻得不可思议的双手剑，是国王的实验品，埋在纽卡斯尔之下。只需击中一次，就能给辛恩领主打上印记，破除他的防护。（效果：+15 力量，+15 耐力，对恶魔伤害加倍）"
 
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
 msgid "Xeen Slayer Sword"
@@ -15358,10 +15364,11 @@ msgid ""
 "Father hunts the mirror, my uncle hunts nothing at all, and I read. Somebody in this family has to know things."
 msgstr "父亲在找镜子，我叔叔什么都不找，而我读书。这个家里总得有人知道点事。"
 
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1596 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4350
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1597 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4351
 msgid ""
-"Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."
-msgstr "只有一把剑能杀死辛恩领主。它在纽卡斯尔地下地牢的废墟里。"
+"Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle."
+msgstr "只有一把剑能破除辛恩领主的防护。它在纽卡斯尔地下的地牢废墟里。"
 
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:43 assets_dev/worlds/xeen/data_tables/npc_topic.txt:291 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4353
 #: assets_dev/worlds/xeen/events/maps/xeen_fd04.lua:375 assets_dev/worlds/xeen/events/maps/xeen_x6.lua:256 assets_dev/worlds/xeen/events/maps/xeen_x6.lua:393
@@ -17920,10 +17927,11 @@ msgid ""
 "A message at the base of the statue reads: In clouds above island tower / waits Lord Xeen his final hour."
 msgstr "雕像底座上的信息写着：在岛塔上方的云中/辛恩领主等待他的最后一刻。"
 
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6933
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6934
 msgid ""
-"A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."
-msgstr "雕像底座上的信息写着：唯有那把剑能夺走辛恩的性命/粉碎他所有的战争计划。"
+"A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take."
+msgstr "雕像底座上写着：一剑破防护 / 谁人皆可取其命。"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:336 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6939
 msgid "Slick: The free round was the first one."
@@ -18028,9 +18036,15 @@ msgid ""
 "He...he (hic) breeeds (hicup) Breeeeeds them in the (hic) warehouse (hicup)"
 msgstr "他……他（嗝）饲养（打嗝）饲养它们，在（嗝）仓库里（打嗝）"
 
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7062
-msgid "Lord Xeen laughs. Only the Slayer Sword can touch him."
-msgstr "辛恩领主哈哈大笑。只有屠戮者之剑能碰到他。"
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7071
+msgid "Lord Xeen laughs. Strike him once with the Slayer Sword!"
+msgstr "辛恩领主哈哈大笑。用屠戮者之剑击中他一次！"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:371 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7024
+msgid "The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!"
+msgstr "屠戮者之剑给辛恩领主打上了印记。现在任何攻击都能伤到他！"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:376 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:379 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:382
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:385 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7069 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7084

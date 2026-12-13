@@ -38,12 +38,12 @@ msgid ""
 msgstr ""
 "Permiso de Excavación de Artemus: Emerson, en el Castillo Burlock, excava la mazmorra de Newcastle a cambio del permiso y 5 Megacréditos del Rey."
 
-# machine translation (Claude, Latin American Spanish), review
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:13
 msgid ""
-"The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower."
+"One hit with the Xeen Slayer Sword breaks Lord Xeen's protection. His castle is in the Clouds of Xeen, above Darzog's tower."
 msgstr ""
-"La Espada Matadora de Xeen: la única hoja que puede herir a Lord Xeen. Su castillo está en las Nubes de Xeen, sobre la torre de Darzog."
+"Un golpe con la Espada Matadora de Xeen rompe la protección de Lord Xeen. Su castillo está en las Nubes de Xeen, sobre la Torre de Darzog."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:14
@@ -1072,12 +1072,12 @@ msgid ""
 msgstr ""
 "Dimitri, el padre de Megan y capitán de la guardia de la Reina, perdió toda esperanza. El Pájaro Cantor de la Serenidad, enjaulado en la Mazmorra de las Almas Perdidas, en la isla del lago, podría devolvérsela."
 
-# machine translation (Claude, Latin American Spanish), review
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:31
 msgid ""
-"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."
+"Crodo is free. The man at the King's side is Lord Xeen. The sword under Newcastle can break his protection. Ask Artemus for leave to dig."
 msgstr ""
-"Crodo está libre. El hombre que está junto al Rey es Lord Xeen; solo la espada que hay bajo Newcastle puede matarlo, y Artemus puede conceder el permiso para excavar."
+"Crodo está libre. El hombre que acompaña al rey es Lord Xeen. La espada que se encuentra bajo Newcastle puede romper su protección. Pidan permiso a Artemus para excavar."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:32
@@ -1093,12 +1093,12 @@ msgid ""
 msgstr ""
 "La mazmorra de Newcastle necesita un Permiso de Excavación. Artemus los firma, pero no mientras Crodo siga desaparecido."
 
-# machine translation (Claude, Latin American Spanish), review
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:34
 msgid ""
-"The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word."
+"The sword that can break Lord Xeen's protection lies in a vault under Newcastle. Its door wants a word."
 msgstr ""
-"La espada que puede matar a Lord Xeen yace en una cámara bajo Newcastle. Su puerta pide una palabra."
+"La espada capaz de romper la protección de Lord Xeen se encuentra en una cámara bajo Newcastle. La puerta exige una contraseña."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:35
@@ -1258,12 +1258,12 @@ msgid ""
 msgstr ""
 "Tienen un auténtico muñeco de feria de Lord Xeen. La puerta del Castillo Xeen los dejará entrar."
 
-# machine translation (Claude, Latin American Spanish), review
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:56
 msgid ""
-"Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him."
+"Strike Lord Xeen once with the Xeen Slayer Sword in his castle on the clouds. Then any attack can hurt him."
 msgstr ""
-"Lord Xeen ocupa su castillo sobre las nubes. Solo la Espada Matadora de Xeen puede herirlo."
+"Golpeen a Lord Xeen una vez con la Espada Matadora de Xeen en su castillo en las nubes. Después, cualquier ataque podrá herirlo."
 
 # machine translation (Claude, Latin American Spanish), reviewed, review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:57
@@ -2122,12 +2122,12 @@ msgstr "Llave de la Biblioteca"
 msgid "The key to Darzog's library."
 msgstr "La llave de la biblioteca de Darzog."
 
-# machine translation (Claude, Latin American Spanish), review
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
 msgid ""
-"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. It alone can harm Lord Xeen. (Effects: +15 Might, +15 Endurance, double damage against demons)"
+"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. One hit marks Lord Xeen and breaks his protection. (Effects: +15 Might, +15 Endurance, double damage against demons)"
 msgstr ""
-"Una espada de dos manos increíblemente liviana, el experimento del Rey, enterrada bajo Newcastle. Solo ella puede herir a Lord Xeen. (Efectos: +15 Fuerza, +15 Resistencia, daño doble contra demonios)"
+"Una espada de dos manos increíblemente liviana, el experimento del Rey, enterrada bajo Newcastle. Un golpe marca a Lord Xeen y rompe su protección. (Efectos: +15 Fuerza, +15 Resistencia, daño doble contra demonios)"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
@@ -19491,12 +19491,12 @@ msgid ""
 msgstr ""
 "Mi padre busca el espejo, mi tío no busca nada de nada, y yo leo. Alguien en esta familia tiene que saber cosas."
 
-# machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1596 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4350
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1597 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4351
 msgid ""
-"Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."
+"Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle."
 msgstr ""
-"Solo una espada puede matar a Lord Xeen. Está en las ruinas de la mazmorra bajo Newcastle."
+"Solo una espada puede romper la protección de Lord Xeen. Se encuentra entre las ruinas de la mazmorra bajo Newcastle."
 
 # imported from xeen-es-pr49.po
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:43 assets_dev/worlds/xeen/data_tables/npc_topic.txt:291 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4353
@@ -22864,12 +22864,12 @@ msgid ""
 msgstr ""
 "Un mensaje en la base de la estatua dice: Sobre la torre de la isla, entre las nubes, espera / Lord Xeen su hora postrera."
 
-# machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6933
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6934
 msgid ""
-"A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."
+"A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take."
 msgstr ""
-"Un mensaje en la base de la estatua dice: Solo la espada puede a Xeen la vida quitar / y todos sus planes de guerra desbaratar."
+"Al pie de la estatua se lee: Un golpe de espada su protección romperá / y cualquier mano su vida podrá segar."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:336 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6939
@@ -23011,10 +23011,16 @@ msgid ""
 msgstr ""
 "Él... él (hic) los crííía (hip) Los crííííía en el (hic) almacén (hip)"
 
-# machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7062
-msgid "Lord Xeen laughs. Only the Slayer Sword can touch him."
-msgstr "Lord Xeen se ríe. Solo la Espada Matadora puede herirlo."
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7071
+msgid "Lord Xeen laughs. Strike him once with the Slayer Sword!"
+msgstr "Lord Xeen se ríe. ¡Golpéenlo una vez con la Espada Matadora de Xeen!"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:371 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7024
+msgid "The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!"
+msgstr ""
+"La espada ha marcado a Lord Xeen. ¡Ahora cualquier ataque puede herirlo!"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:376 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:379 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:382

@@ -104,6 +104,9 @@ steps:
   - hook: m35.barrier
   - expect: {last: "the field across the crown stair collapses"}
   - hook: m35.untouchable
+  - expect: {not_qbit: m35.lord_xeen_marked}
+  - hook: m35.mark
+  - expect: {qbit: m35.lord_xeen_marked, last: "The Slayer Sword marks Lord Xeen"}
   - hook: m35.mirror
   - hook: m35.pet
   - hook: [m35.scepter, false]

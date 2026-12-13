@@ -161,8 +161,8 @@ float standardHandShare(const Character &character, const ItemDefinition &hand, 
 // What the slower weapon's recovery is multiplied by for such a pair (1: none).
 float pairRecoveryScale(const Character &character, const ItemDefinition *pMainHand, const ItemDefinition *pOffHand);
 
-// Whether Attack shoots even at melee range (the Marksman), in every mode.
-bool prefersBow(const Character &character);
+// Whether Attack shoots even at melee range, unless a universal melee weapon is in hand.
+bool prefersBow(const Character &character, const ItemTable *pItemTable);
 
 // What every damage the character takes is multiplied by (damageTakenPercent; 1 for a class without it).
 float damageTakenScale(const Character &character);

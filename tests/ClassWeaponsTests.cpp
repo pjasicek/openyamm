@@ -168,20 +168,48 @@ TEST_CASE("class weapons: the layer's three rules by class kind, at every step o
         CHECK_FALSE(pRule->meleeWeapons);
         CHECK(pRule->oneRangedWeapon);
         CHECK(pRule->preferBow);
-        CHECK(ClassWeapons::prefersBow(member(pClass)));
+        CHECK(ClassWeapons::prefersBow(member(pClass), &tables->loader.getItemTable()));
     }
 
     for (const char *pClass : {"Knight", "Archer", "Summoner", "Cleric"})
     {
         CAPTURE(pClass);
         CHECK(classWeaponRuleOf(member(pClass)) == nullptr);
-        CHECK_FALSE(ClassWeapons::prefersBow(member(pClass)));
+        CHECK_FALSE(ClassWeapons::prefersBow(member(pClass), &tables->loader.getItemTable()));
     }
 
     std::string error;
     CHECK_FALSE(ClassWeaponTable::parse("classes:\n  - {class_kinds: [1], knockback: {push: 0}}\n", error));
     CHECK_FALSE(ClassWeaponTable::parse("classes:\n  - {class_kinds: [1], two_hander_pair: {share: 1.5}}\n", error));
     CHECK_FALSE(ClassWeaponTable::parse("nothing: 1\n", error));
+}
+
+TEST_CASE("class weapons: the Marksman line can strike with the Xeen Slayer Sword alongside a bow")
+{
+    constexpr uint32_t SlayerSword = 12500;
+    for (const char *pRuleset : {StandardRulesetId, MawRulesetId})
+    {
+        CAPTURE(pRuleset);
+        const std::unique_ptr<LoadedTables> tables = loadTables(pRuleset);
+        const ItemTable *pItems = &tables->loader.getItemTable();
+        for (const char *pClass : {"Marksman", "Sharpshooter", "Deadeye"})
+        {
+            CAPTURE(pClass);
+            Character marksman = member(pClass);
+            teach(marksman, "Bow");
+            marksman.equipment.bow = HuntingBow;
+            CHECK_FALSE(marksman.hasSkill("Sword"));
+            CHECK_EQ(planSlot(*tables, marksman, SlayerSword, EquipmentSlot::MainHand), EquipmentSlot::MainHand);
+            marksman.equipment.mainHand = SlayerSword;
+            CHECK_FALSE(ClassWeapons::prefersBow(marksman, pItems));
+            CHECK_FALSE(ClassWeapons::excludedSlot(marksman, item(*tables, HuntingBow), pItems).has_value());
+            marksman.equipmentRuntime.mainHand.broken = true;
+            CHECK(ClassWeapons::prefersBow(marksman, pItems));
+            marksman.equipment.mainHand = 0;
+            marksman.equipmentRuntime.mainHand.broken = false;
+            CHECK(ClassWeapons::prefersBow(marksman, pItems));
+        }
+    }
 }
 
 TEST_CASE("class weapons: who holds what in which hand, and the refusals")

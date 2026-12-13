@@ -68,8 +68,8 @@ bosses), D-47's numbers. Rest encounters (map card): 10 %, slot `Xeen Demon` tie
 - **First sight (Q13):** the plate inside the throne doors calls `m35.lord_xeen_sight` once; Lord Xeen and his two
   guards are placed immobile and freed 4 s later (`evt.SetActorImmobile` false, `evt.SetActorTarget` party).
 - **Lord Xeen (Q12, Q13; merge point 21's `monster_damage` trigger, fourteenth session):** `evt:lord_damage`
-  (`trigger: monster_damage`, `actors: [monster:lord_xeen]`) zeroes every hit but melee with the Xeen Slayer Sword
-  (12500) (`evt.SetHookDamage(0)` unless `hook.attack == 'melee' and hook.weaponItemId == 12500`); the first zeroed
+  (`trigger: monster_damage`, `actors: [monster:lord_xeen]`) blocks damage until one melee hit with the Xeen Slayer
+  Sword (12500) calls `m35.mark` (U-23). That hit and all later attacks deal normal damage. The first blocked
   hit of a visit calls A3's `m35.untouchable` (map var `untouched`, cleared by `evt:lord_untouched_leave`); a hit
   before the plate runs `m35.lord_xeen_sight` and starts the 4 s clock (the plate then skips: its condition is the
   sight bit 111709). The load-time `evt.SetMm9ActorCanReceiveDamage` is gone. His death (kill timer) calls

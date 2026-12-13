@@ -341,18 +341,22 @@ events:
     trigger: monster_damage
     actors: [monster:lord_xeen]
     lua: |-
-      if not (hook.attack == 'melee' and hook.weaponItemId == 12500) then
-          evt.SetHookDamage(0)
-          if not IsAtLeast(MapVar(untouched), 1) then
-              SetValue(MapVar(untouched), 1)
-              XeenQuests.hook("m35.untouchable")
+      if not IsQBitSet(QBit(111710)) then
+          if hook.attack == 'melee' and hook.weaponItemId == 12500 then
+              XeenQuests.hook("m35.mark")
+          else
+              evt.SetHookDamage(0)
+              if not IsAtLeast(MapVar(untouched), 1) then
+                  SetValue(MapVar(untouched), 1)
+                  XeenQuests.hook("m35.untouchable")
+              end
           end
       end
       if not IsQBitSet(QBit(111709)) then
           XeenQuests.hook("m35.lord_xeen_sight")
           SetValue(MapVar(sight), 1)
       end
-    notes: "D-47 Q12: every hit on Lord Xeen but melee with the Xeen Slayer Sword (12500) is zeroed; the first zeroed hit of a visit shows A3's m35.untouchable. Q13: a hit before the throne doors' plate runs m35.lord_xeen_sight (its own once bit) and starts the 4 s clock that frees him."
+    notes: "U-23: the first melee hit with the Xeen Slayer Sword (12500) lets all attacks through. The first zeroed hit of a visit shows A3's m35.untouchable. Q13: a hit before the throne doors' plate runs m35.lord_xeen_sight (its own once bit) and starts the 4 s clock that frees him."
   - id: evt:lord_dead
     preset: script
     trigger: timer

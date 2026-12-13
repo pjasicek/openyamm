@@ -170,7 +170,7 @@ chapters:
               - "The vault door wants a password. Crodo gave it to you ('laboratory', also in your autonotes), and Elona the Explorer in Shangri-La says it too. The keep also spells it out in five numbered syllables scratched into the stone, should you want them: '1: la' on the great hall's north wall, '2: bo' under the pantry sack in the north-west, '3: ra' in the statue court by the stair, '4: to' on the flooded cellar's shelf and '5: ry' on the laboratory's last wall."
               - "Enter Newcastle Keep by the stair into the foundations on the Newcastle site. Cross the great hall north to the statue court in the east and take the dug-out stair at its south-east corner down into the flooded cellar (bog things and marsh horrors)."
               - "From the cellar go west into the old laboratory, guarded by iron golems (level 40). The steel vault door is at the laboratory's west end. Click its grille; to 'What is the password?' answer laboratory. The door slides open."
-              - "Open the chest on the rack inside the vault and take the Xeen Slayer Sword. It is the only weapon that can harm Lord Xeen (Castle Xeen): keep it."
+              - "Open the chest on the rack inside the vault and take the Xeen Slayer Sword. Keep it for Castle Xeen. One hit with it breaks Lord Xeen's protection."
             tips:
               - "The scientists' notebooks in the laboratory say the password was changed to 'something we will all remember'."
             reward: "10,000 experience and the Xeen Slayer Sword."

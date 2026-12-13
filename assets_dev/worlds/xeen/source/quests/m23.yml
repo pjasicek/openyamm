@@ -16,14 +16,14 @@ after: [m22.dungeon]
 source: "QUESTS M23; xeen/aaze0061:0 (Crodo), xeen Shangri-La (the password line); MAPS XD-13"
 
 qbits:
-  started: {id: 111460, journal: "The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word.",
+  started: {id: 111460, journal: "The sword that can break Lord Xeen's protection lies in a vault under Newcastle. Its door wants a word.",
             until: [done]}
   vault_opened: {id: 111461, note: "XD-13's vault door (A7), after its password prompt"}
   done: {id: 111462, journal: "You have the Xeen Slayer Sword. Lord Xeen's hideout is in the clouds above Darzog's tower.",
             until: [m35.started]}
 
 autonotes:
-  sword: {id: 4123, text: "The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower.", category: Misc}
+  sword: {id: 4123, text: "One hit with the Xeen Slayer Sword breaks Lord Xeen's protection. His castle is in the Clouds of Xeen, above Darzog's tower.", category: Misc}
 
 items:
   xeen_slayer_sword: "the vault under Newcastle (sword hook)"

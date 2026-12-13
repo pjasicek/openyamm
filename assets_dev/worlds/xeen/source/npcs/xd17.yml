@@ -20,7 +20,7 @@ awards:
 npcs:
   4710:              # Maurice the Know-it-All
     topics:
-      - {n: 1, label: The sword, text: "Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."}
+      - {n: 1, label: The sword, text: "Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle."}
   4711:              # Alexander the Brave
     topics:
       - {n: 2, label: The Sphinx, text: "The name of the Sphinx is Golux."}

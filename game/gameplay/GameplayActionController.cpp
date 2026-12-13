@@ -2087,9 +2087,8 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
         return result;
     }
 
-    // A class that shoots point-blank (the Marksman, ClassWeapons::prefersBow) does in every mode, a blow order too: it
-    // has no melee weapon.
-    const bool classPrefersBow = ClassWeapons::prefersBow(*pAttacker);
+    // The Marksman shoots point-blank unless wielding a quest weapon. An explicit shot still takes priority.
+    const bool classPrefersBow = ClassWeapons::prefersBow(*pAttacker, config.pItemTable);
 
     if (config.talentShot)
     {

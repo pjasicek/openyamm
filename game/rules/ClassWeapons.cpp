@@ -465,7 +465,8 @@ std::optional<std::string> equipRefusal(const Character &character, const ItemDe
         return Engine::tr("The {class} cannot use wands", {{"class", localizedClassName(character)}});
     }
 
-    if (!pRule->meleeWeapons && meleeWeapon(item))
+    // A quest weapon for all classes (Xeen Slayer Sword) also bypasses the class's melee ban.
+    if (!pRule->meleeWeapons && meleeWeapon(item) && !item.hasContentFlag("EquipWithoutSkill"))
     {
         return Engine::tr("The {class} fights with a bow or a blaster only", {{"class", localizedClassName(character)}});
     }
@@ -534,10 +535,17 @@ float pairRecoveryScale(const Character &character, const ItemDefinition *pMainH
     return pair ? 1.0f + pRule->pairRecoveryPercent / 100.0f : 1.0f;
 }
 
-bool prefersBow(const Character &character)
+bool prefersBow(const Character &character, const ItemTable *pItemTable)
 {
     const ClassWeaponRule *pRule = classWeaponRuleOf(character);
-    return pRule != nullptr && pRule->preferBow;
+    if (pRule == nullptr || !pRule->preferBow)
+    {
+        return false;
+    }
+
+    const ItemDefinition *pMain = pItemTable != nullptr && !character.equipmentRuntime.mainHand.broken
+        ? pItemTable->get(character.equipment.mainHand) : nullptr;
+    return pMain == nullptr || !pMain->hasContentFlag("EquipWithoutSkill");
 }
 
 float damageTakenScale(const Character &character)

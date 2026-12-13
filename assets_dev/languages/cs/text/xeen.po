@@ -41,9 +41,9 @@ msgstr ""
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:13
 msgid ""
-"The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower."
+"One hit with the Xeen Slayer Sword breaks Lord Xeen's protection. His castle is in the Clouds of Xeen, above Darzog's tower."
 msgstr ""
-"Meč zhouby Xeena: jediná čepel, která může lordu Xeenovi ublížit. Jeho hrad stojí v oblacích Xeena nad Darzogovou věží."
+"Jediný zásah Mečem zhouby Xeena zlomí ochranu lorda Xeena. Jeho hrad stojí v oblacích Xeena nad Darzogovou věží."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:14
@@ -1053,12 +1053,12 @@ msgid ""
 msgstr ""
 "Meganin otec Dimitri, kapitán královské stráže, ztratil veškerou naději, že by ji mohl zvednout Zpěvák klidu, uvězněný v žaláři ztracených duší na jezerním ostrově."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:31
 msgid ""
-"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."
+"Crodo is free. The man at the King's side is Lord Xeen. The sword under Newcastle can break his protection. Ask Artemus for leave to dig."
 msgstr ""
-"Crodo je volný. Muž na královské straně je lord Xeen. Jedině meč pod Newcastlem ho může zabít a Artemus mu může dát povolení kopat."
+"Crodo je volný. Muž po králově boku je lord Xeen. Meč pod Newcastlem dokáže zlomit jeho ochranu. Požádejte Artema o povolení k vykopávkám."
 
 # machine translation (MADLAD-400 + Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:32
@@ -1074,12 +1074,12 @@ msgid ""
 msgstr ""
 "Artemus podepíše povolení k výkopu, ale ne v době, kdy je Crodo pohřešován."
 
-# machine translation (MADLAD-400 + Codex), review
+# machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:34
 msgid ""
-"The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word."
+"The sword that can break Lord Xeen's protection lies in a vault under Newcastle. Its door wants a word."
 msgstr ""
-"Meč, který může zabít lorda Xeena, leží v trezoru pod Newcastlem a jeho dveře chtějí slovo."
+"Meč, který zlomí ochranu lorda Xeena, leží v trezoru pod Newcastlem. Dveře žádají heslo."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:35
@@ -1240,9 +1240,9 @@ msgstr "Máte tu pravou panenku Lorda Xeena, která vás vpustí do hradu Xeen."
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:56
 msgid ""
-"Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him."
+"Strike Lord Xeen once with the Xeen Slayer Sword in his castle on the clouds. Then any attack can hurt him."
 msgstr ""
-"Lord Xeen vládne ze svého hradu v oblacích. Ublížit mu může jen Meč zhouby Xeena."
+"Zasáhněte lorda Xeena na jeho hradě v oblacích jednou Mečem zhouby Xeena. Pak ho zraní i jiné útoky."
 
 # machine translation (MADLAD-400 + Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:57
@@ -2084,9 +2084,9 @@ msgstr "Klíč od Darzogovy knihovny."
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
 msgid ""
-"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. It alone can harm Lord Xeen. (Effects: +15 Might, +15 Endurance, double damage against demons)"
+"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. One hit marks Lord Xeen and breaks his protection. (Effects: +15 Might, +15 Endurance, double damage against demons)"
 msgstr ""
-"Neuvěřitelně lehký obouruční meč z králových pokusů, zakopaný pod Newcastlem. Jen ten dokáže zranit lorda Xeena. (Účinky: +15 Síla, +15 Odolnost, dvojnásobné zranění démonů)"
+"Neuvěřitelně lehký obouruční meč z králových pokusů, zakopaný pod Newcastlem. Jediný zásah označí lorda Xeena a zlomí jeho ochranu. (Účinky: +15 Síla, +15 Odolnost, dvojnásobné zranění démonů)"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
@@ -19302,12 +19302,12 @@ msgid ""
 msgstr ""
 "Táta loví zrcadlo, strýc neloví vůbec nic a já čtu, někdo v rodině musí věci znát."
 
-# machine translation (MADLAD-400 + Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1596 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4350
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1597 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4351
 msgid ""
-"Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."
+"Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle."
 msgstr ""
-"Lorda Xeena může zabít jen jeden meč, který leží v ruinách žaláře pod Newcastlem."
+"Ochranu lorda Xeena dokáže zlomit jediný meč. Leží v troskách žaláře pod Newcastlem."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:43 assets_dev/worlds/xeen/data_tables/npc_topic.txt:291 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4353
@@ -22631,12 +22631,12 @@ msgid ""
 msgstr ""
 "Na základně sochy je nápis: V oblacích nad ostrůvkovou věží / čeká Lord Xeen svou poslední hodinu."
 
-# machine translation (MADLAD-400 + Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6933
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6934
 msgid ""
-"A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."
+"A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take."
 msgstr ""
-"Na základně sochy je nápis: Jen meč Xeenův život může vzít / Všechny jeho válečné plány zmařit."
+"Na podstavci sochy stojí: Jediná rána mečem jeho ochranu zlomí / pak ho už kterákoli ruka skolí."
 
 # machine translation (MADLAD-400 + Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:336 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6939
@@ -22771,10 +22771,15 @@ msgid ""
 "He...he (hic) breeeds (hicup) Breeeeeds them in the (hic) warehouse (hicup)"
 msgstr "On...on (hic) chová (škytavku) Chová je v (hic) skladu (škytavku)"
 
-# machine translation (MADLAD-400 + Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7062
-msgid "Lord Xeen laughs. Only the Slayer Sword can touch him."
-msgstr "Lord Xeen se směje. Pouze Slayer Sword se ho může dotknout."
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7071
+msgid "Lord Xeen laughs. Strike him once with the Slayer Sword!"
+msgstr "Lord Xeen se směje. Zasáhněte ho jednou Mečem zhouby Xeena!"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:371 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7024
+msgid "The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!"
+msgstr "Meč označil lorda Xeena. Teď ho může zranit každý útok!"
 
 # machine translation (MADLAD-400 + Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:376 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:379 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:382

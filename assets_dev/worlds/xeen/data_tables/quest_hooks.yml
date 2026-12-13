@@ -2745,7 +2745,7 @@ m35.gen_water:
 m35.lord_xeen:
   quest: M35
   map: XD-19
-  where: Lord Xeen's death at his throne (A7, level 85; only the Slayer Sword harms him; once per save)
+  where: Lord Xeen's death at his throne (A7, level 85, once per save)
   sets: {lord_xeen_slain: 111706}
   reads: {}
   gives: {}
@@ -2764,6 +2764,17 @@ m35.lord_xeen_sight:
   needs: {}
   takes: {}
   call: XeenQuests.hook("m35.lord_xeen_sight")
+  once: true
+m35.mark:
+  quest: M35
+  map: XD-19
+  where: The first melee hit on Lord Xeen with the Xeen Slayer Sword
+  sets: {lord_xeen_marked: 111710}
+  reads: {}
+  gives: {}
+  needs: {}
+  takes: {}
+  call: XeenQuests.hook("m35.mark")
   once: true
 m35.mirror:
   quest: M35
@@ -2816,8 +2827,7 @@ m35.scepter_ask:
 m35.untouchable:
   quest: M35
   map: XD-19
-  where: 'XD-19''s MonsterDamage hook (D-47 Q12, A1''s E11): the first hit on Lord Xeen per visit that the hook zeroes (anything
-    but melee with the Xeen Slayer Sword 12500) calls this; a status line, the fight goes on'
+  where: The first blocked hit each visit, before the Slayer Sword marks Lord Xeen
   sets: {}
   reads: {}
   gives: {}

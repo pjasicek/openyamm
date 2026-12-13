@@ -1134,7 +1134,7 @@ monsters:
     hostile: true
     group: 60
     immobile: true
-    notes: "Lord Xeen on his dais: immobile until 4 s after the first-sight line (evt:sight_clock frees him by ActorIndex); only melee with the Xeen Slayer Sword harms him (evt:lord_damage)."
+    notes: "Lord Xeen on his dais: immobile until 4 s after the first-sight line (evt:sight_clock frees him by ActorIndex). One melee hit with the Xeen Slayer Sword marks him (evt:lord_damage)."
   - id: monster:nave_1
     room: room:nave
     monster: 11630

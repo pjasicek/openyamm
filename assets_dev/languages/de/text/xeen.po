@@ -41,9 +41,9 @@ msgstr ""
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:13
 msgid ""
-"The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower."
+"One hit with the Xeen Slayer Sword breaks Lord Xeen's protection. His castle is in the Clouds of Xeen, above Darzog's tower."
 msgstr ""
-"Der Xeen-Töter ist die einzige Klinge, die Lord Xeen verletzen kann. Seine Burg liegt in den Wolken von Xeen über Darzogs Turm."
+"Ein Treffer mit dem Xeen-Töter bricht Lord Xeens Schutz. Seine Burg liegt in den Wolken von Xeen über Darzogs Turm."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/autonote.txt:14
@@ -1071,9 +1071,9 @@ msgstr ""
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:31
 msgid ""
-"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."
+"Crodo is free. The man at the King's side is Lord Xeen. The sword under Newcastle can break his protection. Ask Artemus for leave to dig."
 msgstr ""
-"Crodo ist frei. Der Mann an der Seite des Königs ist Lord Xeen. Nur das Schwert unter Newcastle kann ihn töten. Artemus kann die Grabungserlaubnis erteilen."
+"Crodo ist frei. Der Mann an der Seite des Königs ist Lord Xeen. Das Schwert unter Newcastle kann seinen Schutz brechen. Bittet Artemus um die Grabungserlaubnis."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:32
@@ -1092,9 +1092,9 @@ msgstr ""
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:34
 msgid ""
-"The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word."
+"The sword that can break Lord Xeen's protection lies in a vault under Newcastle. Its door wants a word."
 msgstr ""
-"Das Schwert, das Lord Xeen töten kann, liegt in einer Schatzkammer unter Newcastle. Die Tür verlangt ein Losungswort."
+"Das Schwert, das Lord Xeens Schutz brechen kann, liegt in einer Schatzkammer unter Newcastle. Die Tür verlangt ein Losungswort."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:35
@@ -1256,9 +1256,9 @@ msgstr ""
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:56
 msgid ""
-"Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him."
+"Strike Lord Xeen once with the Xeen Slayer Sword in his castle on the clouds. Then any attack can hurt him."
 msgstr ""
-"Lord Xeen hält sein Schloss auf den Wolken. Nur der Xeen-Töter kann ihn verletzen."
+"Trefft Lord Xeen in seiner Wolkenburg einmal mit dem Xeen-Töter. Danach kann ihn jeder Angriff verletzen."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:57
@@ -2125,9 +2125,9 @@ msgstr "Der Schlüssel zu Darzogs Bibliothek."
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
 msgid ""
-"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. It alone can harm Lord Xeen. (Effects: +15 Might, +15 Endurance, double damage against demons)"
+"An impossibly light two-handed sword, the King's experiment, buried under Newcastle. One hit marks Lord Xeen and breaks his protection. (Effects: +15 Might, +15 Endurance, double damage against demons)"
 msgstr ""
-"Ein unglaublich leichter Zweihänder aus den Versuchen des Königs, unter Newcastle vergraben. Nur er kann Lord Xeen verwunden. (Wirkung: +15 Stärke, +15 Ausdauer, doppelter Schaden gegen Dämonen)"
+"Ein unglaublich leichter Zweihänder aus den Versuchen des Königs, unter Newcastle vergraben. Ein Treffer zeichnet Lord Xeen und bricht seinen Schutz. (Wirkung: +15 Stärke, +15 Ausdauer, doppelter Schaden gegen Dämonen)"
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/items.txt:193
@@ -19562,12 +19562,12 @@ msgid ""
 msgstr ""
 "Vater jagt den Spiegel, mein Onkel jagt gar nichts, und ich lese, jemand in dieser Familie muss Dinge wissen."
 
-# machine translation (MADLAD-400 + Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1596 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4350
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1597 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4351
 msgid ""
-"Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle."
+"Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle."
 msgstr ""
-"Nur ein Schwert kann Lord Xeen töten, das in den Ruinen des Kerkers unter Newcastle liegt."
+"Nur ein Schwert kann Lord Xeens Schutz brechen. Es liegt in den Ruinen des Kerkers unter Newcastle."
 
 # machine translation (Codex), review
 #: assets_dev/worlds/xeen/data_tables/map_stats.txt:43 assets_dev/worlds/xeen/data_tables/npc_topic.txt:291 assets_dev/worlds/xeen/events/common/xeen_quests.lua:4353
@@ -22930,12 +22930,12 @@ msgid ""
 msgstr ""
 "Eine Botschaft am Fuß der Statue lautet: In Wolken über dem Inselturm / wartet Lord Xeen seine letzte Stunde."
 
-# machine translation (MADLAD-400 + Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6933
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:346 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6934
 msgid ""
-"A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake."
+"A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take."
 msgstr ""
-"Eine Botschaft am Fuß der Statue lautet: Nur das Schwert kann Xeens Leben nehmen / Alle seine Kriegspläne vereiteln."
+"Am Fuß der Statue steht: Ein Schwertstreich bricht den Bann / und jede Hand ihn fällen kann."
 
 # machine translation (MADLAD-400 + Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:336 assets_dev/worlds/xeen/events/common/xeen_quests.lua:6939
@@ -23075,10 +23075,16 @@ msgid ""
 "He...he (hic) breeeds (hicup) Breeeeeds them in the (hic) warehouse (hicup)"
 msgstr "Er...er (hic) brütet (hiccup) Brütet sie im (hic) Lager (hiccup)"
 
-# machine translation (MADLAD-400 + Codex), review
-#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7062
-msgid "Lord Xeen laughs. Only the Slayer Sword can touch him."
-msgstr "Lord Xeen lacht. Nur das Slayer-Schwert kann ihn berühren."
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:362 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7071
+msgid "Lord Xeen laughs. Strike him once with the Slayer Sword!"
+msgstr "Lord Xeen lacht. Trefft ihn einmal mit dem Xeen-Töter!"
+
+# machine translation (Codex), review
+#: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:371 assets_dev/worlds/xeen/events/common/xeen_quests.lua:7024
+msgid "The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!"
+msgstr ""
+"Der Xeen-Töter hat Lord Xeen gezeichnet. Jetzt kann ihn jeder Angriff verletzen!"
 
 # machine translation (MADLAD-400 + Codex), review
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:376 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:379 assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:382

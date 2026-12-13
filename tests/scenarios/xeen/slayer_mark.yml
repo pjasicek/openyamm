@@ -1,0 +1,50 @@
+id: xeen.slayer_mark
+title: A Marksman marks Lord Xeen for the whole party with one blow
+world: xeen
+mode: faithful
+tags: [xeen, advanced_classes, combat]
+steps:
+  - new_game_flow:
+      start_map: xeen_xd19.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Aela
+            class: Marksman
+            level: 60
+            accuracy: 900
+            skills: [{name: Bow, level: 4, mastery: 1}]
+            equipment: {}
+          - name: Rolf
+            class: Knight
+            level: 60
+            accuracy: 900
+            might: 100
+            skills: [{name: Sword, level: 12, mastery: 3}]
+            equipment: {}
+  - setup_shortcut: {kind: immortal}
+  - play_lua: {source: "wait(1); close()"}
+  - grant_item: {item_id: 1, member_index: 1, equip: main_hand}
+  - grant_item: {item_id: 56, member_index: 0, equip: bow}
+  - grant_item: {item_id: 12500, member_index: 0}
+  - equip_item: {item_id: 12500, member_index: 0, slot: main_hand}
+  - assert: {equipped_item: [{member_index: 0, slot: main_hand, item_id: 12500}, {member_index: 0, slot: bow, item_id: 56}]}
+  - set_pose: {map: xeen_xd19.blv, x: 0, y: 416, z: 1920, yaw: 1.5708, pitch: 0.0}
+  - play_lua: {source: "wait(1.5); close(); wait(5); close()"}
+  - assert: {qbit_set: [111709]}
+  # Carrying the sword does not help the Knight until the Marksman lands a blow.
+  - party_attack: {actor_index: 37, member_index: 1, count: 15, kill: true, report: true}
+  - assert: {state_dump_map_var: {index: 13, value: 1}}
+  - assert: {qbit_clear: [111710], actor_visible: {actor_index: 37, hp: 2200}}
+  - party_attack: {actor_index: 37, member_index: 0, count: 1, kill: true, report: true}
+  - assert: {qbit_set: [111710], actor_visible: {actor_index: 37, dead: false, hp_below: 2200, report_state: true}}
+  - play_lua: {source: "wait(0.5); close()"}
+  - save_game: {name: xeen_marked}
+  - load_game: {name: xeen_marked}
+  - setup_shortcut: {kind: immortal}
+  - assert: {qbit_set: [111710]}
+  - party_attack: {actor_index: 37, member_index: 1, count: 500, kill: true, report: true}
+  - advance_runtime: {seconds: 3}
+  - assert: {actor_visible: {actor_index: 37, dead: true}}
+  - assert: {qbit_set: [111706]}

@@ -810,7 +810,7 @@ set_pieces:
   - id: set:throne
     kind: scripted
     spaces: [room:throne, room:apse]
-    rule: "First sight at the doors' plate; Lord Xeen harmed only by the Slayer Sword (E11); the scepter's question and the mirror's cinematic."
+    rule: First sight at the doors' plate. One Slayer Sword hit breaks Lord Xeen's protection. The scepter's question and the mirror's cinematic.
 diagram: {file: diagram.txt}
 sketch: {file: rooms.yml, grid: 512}
 totals:

@@ -28,10 +28,10 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 111381	Five disks brought Castle Kalindra's gate and first floor back into the world.	M19 stage1	Xeen	111381	111382	A3
 111382	Ten disks: Castle Kalindra's second floor is back. Someone up there is very sad.	M19 stage2	Xeen	111382	111521	A3
 111400	"Megan's father Dimitri, captain of the Queen's guard, has lost all hope. The Songbird of Serenity, caged in the Dungeon of Lost Souls on the lake isle, could lift it."	M20 started	Xeen	111400	111481	A3
-110501	"Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig."	M21 crodo_freed	Xeen	110501	111441	A3
+110501	Crodo is free. The man at the King's side is Lord Xeen. The sword under Newcastle can break his protection. Ask Artemus for leave to dig.	M21 crodo_freed	Xeen	110501	111441	A3
 111440	Artemus granted an Excavation Permit for Newcastle's dungeon. Emerson digs for five more Megacredits.	M22 started	Xeen	111440	111441	A3
 111442	"Newcastle's dungeon needs an Excavation Permit. Artemus signs those, but not while Crodo is missing."	M22 dig_waits	Xeen	111442	110501,111440,111441	A3
-111460	The sword that can kill Lord Xeen lies in a vault under Newcastle. Its door wants a word.	M23 started	Xeen	111460	111462	A3
+111460	The sword that can break Lord Xeen's protection lies in a vault under Newcastle. Its door wants a word.	M23 started	Xeen	111460	111462	A3
 111462	You have the Xeen Slayer Sword. Lord Xeen's hideout is in the clouds above Darzog's tower.	M23 done	Xeen	111462	111700	A3
 111481	"Dimitri is himself again. The Queen is Count Blackfang's prisoner and a vampire; only her crown can cure her. Ambrose, the Queen's Knight, has a way into Castle Blackfang."	M24 done	Xeen	111481	111500	A3
 111500	"Dimitri sends you to Ambrose, the Queen's Knight, at Griffin Pass on the south edge of the Forbidden Zone."	M25 started	Xeen	111500	111501	A3
@@ -53,7 +53,7 @@ Q Bit	Quest Note Text	Notes	Owner	Required QBits	Forbidden QBits	Author
 111662	"Corak has destroyed Sheltem with his castle. You carry the Cube of Power, and Darkside's sun is whole again."	M33 done	Xeen	111662	111720	A3
 111680	No one may enter Castle Xeen without a cupie doll. Slick the Gamemaster's four games each win one.	M34 started	Xeen	111680	111685	A3
 111685	You have a genuine Lord Xeen cupie doll. Castle Xeen's gate will let you in.	M34 done	Xeen	111685	111700	A3
-111700	Lord Xeen holds his castle on the clouds. Only the Xeen Slayer Sword can harm him.	M35 started	Xeen	111700	111707	A3
+111700	Strike Lord Xeen once with the Xeen Slayer Sword in his castle on the clouds. Then any attack can hurt him.	M35 started	Xeen	111700	111707	A3
 111707	Lord Xeen is dead and his Scepter is yours. The Sixth Mirror shattered with him. Tell King Burlock.	M35 done	Xeen	111707	111708	A3
 111720	"The Dragon Pharaoh's last task: wake the Reflectors and the four Sleepers, free Prince Roland, and bring the Cube and the Scepter to his shrine on the cloud above Darkstone Tower."	M36 started	Xeen	111720	111840	A3
 111740	The Dragon Pharaoh wants the Air Reflector at the north-west corner of the Desert of the Sphinx turned on.	M37 air	Xeen	111720	111740	A3

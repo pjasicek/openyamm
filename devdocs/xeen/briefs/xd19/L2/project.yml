@@ -37,6 +37,7 @@ qbits:
   gen_earth: 111703
   gen_fire: 111701
   gen_water: 111704
+  lord_xeen_marked: 111710
   lord_xeen_seen: 111709
   lord_xeen_slain: 111706
   machine_e_down: 118061

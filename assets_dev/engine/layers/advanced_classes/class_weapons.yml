@@ -9,12 +9,12 @@
 #     outside the class bonus cap) and the attack recovers at the slower weapon's pace + `recovery_percent`. Armsmaster
 #     counts once for both hands under Standard and half a hand under MAW, as for any dual wielder.
 #   off_hand_weapons: one-handed weapons of these skills also go in the off hand, at any mastery.
-#   shield, melee_weapons, wands: false refuses every shield, every melee weapon (blasters are not melee weapons),
-#     every wand (scrolls stay usable).
+#   shield, melee_weapons, wands: false refuses shields, melee weapons or wands respectively. Blasters count as
+#     ranged weapons. EquipWithoutSkill lets every class wield the Xeen Slayer Sword. Scrolls stay usable.
 #   one_ranged_weapon: a blaster and a bow exclude each other; wearing one puts the other in the packs.
 #   damage_taken_percent: every damage the character takes, from any source, is this many per cent more (after
 #     resistances and armour, before shields; Party::applyDamageToMember and MAW's leech aura).
-#   prefer_bow: Attack shoots even at melee range, in party play and turn-based combat too.
+#   prefer_bow: Attack shoots even at melee range unless an intact EquipWithoutSkill weapon is in hand.
 #   knockback: each blow of a hand holding one of `weapons` shoves the monster `push` units, never past its own melee
 #     reach of the party less `keep_margin` (it stays where it hits back: a shove, never a lock), with the ordinary
 #     hit-reaction rules. Bosses are pushed `boss_share` as far and never interrupted. critical_interrupt: a critical

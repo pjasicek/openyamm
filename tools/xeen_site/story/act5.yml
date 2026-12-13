@@ -163,7 +163,7 @@ chapters:
                 caption: "Castle Alamar's gate is on the mesa north-west of Corak's pod."
 
       - title: "The Clouds of Xeen: Slick and Lord Xeen"
-        intro: "Lord Xeen's castle floats on the Clouds of Xeen (X9) above Darzog's Tower. The way up is the cloud stair on the tower's roof, which climbs only once Crodo is free. Lord Xeen dies only to the Xeen Slayer Sword."
+        intro: "Lord Xeen's castle floats on the Clouds of Xeen (X9) above Darzog's Tower. The way up is the cloud stair on the tower's roof, which climbs only once Crodo is free. A single blow with the Xeen Slayer Sword breaks Lord Xeen's protection."
         quests:
           - quest: m34
             requires: "Crodo freed from Darzog's Tower."
@@ -193,7 +193,7 @@ chapters:
               - "From the east ward take the east gallery south to the south-east tower. Climb it to the top: the Air Generator. Go along the upper gallery west to the barrier hall in the middle. With three generators down the field still stands ('Four pylons feed it'), and each pylon's sign names its generator's room."
               - "Continue west along the upper gallery to the top of the south-west tower: the Fire Generator. The last pylon dies and the field across the crown stair collapses."
               - "Climb the crown stair, which leads south out of the barrier hall. In the aviary to the west at its top, kill Xeen's Pet (level 75, about 2,400 HP)."
-              - "Before the throne doors, put the Xeen Slayer Sword in the main hand of your best melee fighter. Only melee blows with it hurt Lord Xeen. Other weapons, missiles and spells do nothing (the status line says 'Lord Xeen laughs. Only the Slayer Sword can touch him.'). Go north through the crown's hall to the throne doors. Lord Xeen sees you and comes down from his throne (level 85, 2,200 HP). Kill him with the sword. His treasury opens."
+              - "Equip the Xeen Slayer Sword in the main hand. Any class can wield it, even a Marksman. Go north through the crown's hall to the throne doors. Lord Xeen sees you and comes down from his throne (level 85, 2,200 HP). Land one melee hit with the sword to mark him. The mark lasts even if you leave the castle. Finish him with any weapon or spell to open his treasury."
               - "The Sixth Mirror behind the throne is sealed by his magic. Click the throne and choose Yes to its 'Take it?': you take the Scepter of Temporal Distortion. The mirror shatters, and you stand on X9's causeway with the castle gone."
               - "Walk off the castle cloud's west rim. You fall to Darzog's island in Lake Darzog (X2), and Medin's boat takes you ashore. Go to Castle Burlock and tell King Burlock in the throne room: his second 'Quest' topic (the first is the Sixth Mirror's). Afterwards his 'Lord Xeen' topic gives his after-word. He thanks you and sends you to find his brother on the other side."
             tips:

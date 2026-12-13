@@ -343,7 +343,7 @@
 41725	You are unable to understand the strange runes.	m34.statue_2 fail_text	Xeen
 41726	A message at the base of the statue reads: In clouds above island tower / waits Lord Xeen his final hour.	m34.statue_3 text	Xeen
 41727	You are unable to understand the strange runes.	m34.statue_3 fail_text	Xeen
-41728	A message at the base of the statue reads: Only the sword Xeen's life can take / All his plans of war unmake.	m34.statue_4 text	Xeen
+41728	A message at the base of the statue reads: One sword stroke his ward shall break / Then any hand his life may take.	m34.statue_4 text	Xeen
 41729	You are unable to understand the strange runes.	m34.statue_4 fail_text	Xeen
 41750	Thank you again. Castle Xeen is a cloud again. The court misses the mirror more than it misses my brother's double.	m35 npc 4401 Quest	Xeen
 41751	"Thank you for rescuing Xeen from that foul spirit. It is a pity about the mirror, though. Your destiny lies on the darkside of Xeen."	m35 npc 4401 Quest	Xeen
@@ -359,7 +359,7 @@
 41761	"A dead generator, dripping."	m35.gen_water else_text	Xeen
 41762	"The last pylon goes dark, and the field across the crown stair collapses with a crackle."	m35.barrier text	Xeen
 41763	"A field of crackling light bars the crown stair. Four pylons feed it, and while one still burns nothing passes."	m35.barrier fail_text	Xeen
-41764	Lord Xeen laughs. Only the Slayer Sword can touch him.	m35.untouchable text	Xeen
+41764	Lord Xeen laughs. Strike him once with the Slayer Sword!	m35.untouchable text	Xeen
 41765	The mirror is protected by some sort of force field that reeks of Lord Xeen's peculiar brand of magic. You are unable to use or touch it.	m35.mirror text	Xeen
 41766	The Scepter of Temporal Distortion lies across the arms of the throne. The whole castle seems to hold its breath. Take it?	m35.scepter_ask text	Xeen
 41767	Xeen's Pet lies still. Its cage door was never locked.	m35.pet text	Xeen
@@ -368,6 +368,7 @@
 41770	"You take the Scepter of Temporal Distortion from the throne. Behind it, the Sixth Mirror begins to sing."	m35.scepter text	Xeen
 41771	"An empty throne, and a mirror frame with nothing in it."	m35.scepter else_text	Xeen
 41772	"Lord Xeen sits on his throne, holding his scepter, and smiles with somebody else's face."	m35.scepter fail_text	Xeen
+41773	The Slayer Sword marks Lord Xeen. He is vulnerable to all attacks!	m35.mark text	Xeen
 41800	"Xeen is one world, and the sun is where it belongs. I have nothing left to ask of you, Chosen Ones. That has not happened to me in a very long time."	m36 npc 5453 Quest	Xeen
 41801	"The machines at the corners of the other side, the four sleepers on this side, Roland in Sheltem's dungeon, the cloud above Darkstone Tower. Then the Cube and the Scepter, together, at my shrine. Rest where you can."	m36 npc 5453 Quest	Xeen
 41802	"Now, with the Cube and the Scepter in hand and the enemies of the world out of the way, the destiny of Xeen is in sight. Turn on the four machines in the corners of the other side of the world. Awaken the elemental sleepers on this side. Open the way to the cloud world above Darkstone Tower: Prince Roland and Queen Kalindra are getting married there. Oh, that reminds me. Have you rescued Prince Roland from the bottom of Sheltem's dungeon yet? If you haven't, that's one more little detail."	m36 npc 5453 Quest	Xeen
@@ -1593,7 +1594,7 @@
 47616	"The plaque reads: Remember, today is the first day of the rest of your life."	xd07.plaque_first_day text	Xeen
 47617	"The plaque reads: Remember, eat less and think thin."	xd07.plaque_think_thin text	Xeen
 47618	You teleported into the air outside the tower!	xd07.old_throne text	Xeen
-47850	Only one sword can slay Lord Xeen. It lies in the ruins of the dungeon under Newcastle.	xd17 npc 4710 The sword	Xeen
+47850	Only one sword can break Lord Xeen's protection. It lies in the ruins of the dungeon under Newcastle.	xd17 npc 4710 The sword	Xeen
 47851	The name of the Sphinx is Golux.	xd17 npc 4711 The Sphinx	Xeen
 47852	The key to the Tower of High Magic lies in the Cave of Illusion.	xd17 npc 4712 The key	Xeen
 47853	I hear the secret password for Newcastle dungeon is 'laboratory'. Not much of a secret if you ask me.	xd17 npc 4714 The password	Xeen

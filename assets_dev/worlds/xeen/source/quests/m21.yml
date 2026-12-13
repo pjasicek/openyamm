@@ -19,7 +19,7 @@ qbits:
   arrived_once: {id: 110503, map: XD-12, note: "the map's own: first arrival, shows the arrival hook once (A8)"}
   darzog_slain: {id: 110500, map: XD-12, note: "was m21_darzog_slain"}
   crodo_freed: {id: 110501, map: XD-12, note: "was m21_crodo_freed; the roof to X9 opens",
-                journal: "Crodo is free. The man at the King's side is Lord Xeen; only the sword under Newcastle can kill him, and Artemus can grant the leave to dig.",
+                journal: "Crodo is free. The man at the King's side is Lord Xeen. The sword under Newcastle can break his protection. Ask Artemus for leave to dig.",
                 until: [m22.dungeon]}
   library_door_opened: {id: 110502, map: XD-12}
 

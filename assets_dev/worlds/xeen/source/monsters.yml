@@ -1425,7 +1425,7 @@ families:
       - {sounds: xeen_lordxeen, key: lord_xeen, id: 11634, name: Lord Xeen, level: 85, look: C, hp_x: 2.25,
          model: worlds/xeen/models/xeen_demon.glb, skin: xdem_lx,
          spell: [Dragon Breath, M, 14, 25], modifiers: [never_staggers],
-         note: "XD-19 (M35); harmed only by the Xeen Slayer Sword 12500: map damage hook, E11 (D-47)"}
+         note: "XD-19 (M35) blocks damage until the Xeen Slayer Sword marks him (U-23)."}
 
   cloud_dragons:
     block: 11640

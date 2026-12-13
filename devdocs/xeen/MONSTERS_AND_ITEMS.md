@@ -21,7 +21,7 @@ follows the curve that nearly every row of `monster_data.txt` follows:
 | Special attacks | The `Bonus` column's conditions (poison, disease, insane, sleep, paralyse, aging, stone, eradicate …); all exist |
 | Damage types | Fire → Fire, electricity → Air, cold → Water, poison/acid → Body, energy → Energy, magic → Mind/Spirit spells |
 | Resistances | From the level base; Xeen 100 → immune; Xeen's "energy" → Light |
-| Behaviour | Bosses and signature monsters get `modifiers.yml` entries (frenzy, blink, charge, kite) and actor scripts where the source has a trick (breeder slimes split, Lord Xeen immune to all but the Slayer Sword, the Megadragon). **Every boss has its own monster_data row with its HP multiplier and treasure; scene `hp` is not read** (as MM6–MM8's Goblin King and Lord Markham's guards) |
+| Behaviour | Bosses and signature monsters get `modifiers.yml` entries (frenzy, blink, charge, kite) and actor scripts where the source has a trick (breeder slimes split, Lord Xeen protected until the Slayer Sword marks him, the Megadragon). **Every boss has its own monster_data row with its HP multiplier and treasure; scene `hp` is not read** (as MM6–MM8's Goblin King and Lord Markham's guards) |
 
 ## 2. Monster families
 
@@ -179,7 +179,7 @@ their armour bonus back to 0.
 
 | Item | Slot | Effect (MM terms) | Skin (engine item, picture) | Source |
 | --- | --- | --- | --- | --- |
-| **Xeen Slayer Sword** 12500 | Sword 2H relic | artifact-cap damage; the only weapon that harms Lord Xeen; double damage vs demons | MM7 Iron Feather 1303, `7item218` | M23 |
+| **Xeen Slayer Sword** 12500 | Sword 2H relic | artifact-cap damage; one hit breaks Lord Xeen's protection; double damage vs demons | MM7 Iron Feather 1303, `7item218` | M23 |
 | **Elder weapons** 12501–12506 (Long Sword, Dagger, Mace, Spear, Staff, Long Bow) | set | each at the artifact cap; set bonus +10 all resistances. Hidden one per late dungeon | Puck 1302 `7item217`, Mordred 2020 `6ldagger4`, Mace of the Sun 538 `item340`, Gibbet 1310 `7item225`, Ethric's Staff 1317 `7item233`, Percival 2025 `6bow6` | WoX tables |
 | **Seasons set** 12510–12513 (Flower, Leaf, Snowflake, Raindrop) | ring, amulet, belt, cloak | +10 one resistance each; set +10 all stats | Faerie Ring 1348 `7item303`, Morgan 2034 `6amulet6`, Titan's Belt 1326 `7item324`, Moon Cloak 1350 `7item348` | Q-C1 |
 | Princess Roxanne's Tiara 12520 | helm (the copy) | the stolen tiara is a quest item, not worn; the copy given back as thanks is a unique helm: +10 Personality, +10 Intellect, +30 Mind resistance (DECISIONS D-2.6) | Noble Crown 900 `7item098`, the stolen tiara's own picture (it is its copy) | Q-C3 |

@@ -10,7 +10,7 @@ Note bit	Autonote Text	Category	Owner
 4118	"Energy disks (Ellinger needs 20): the Gremlin Court (3), Sharla's sprites and the Temple of Bark (2 and 2), Graalg's ogres (2), the Southern, Western and Eastern Towers (2 each), the Chalice of Protection (2), Gurodel's giants (2), Castle Kalindra's own safes."	Misc	Xeen
 4121	Crodo: the word of the sword vault under Newcastle (M23) is 'laboratory'.	Misc	Xeen
 4122	"Artemus's Excavation Permit: Emerson, at Castle Burlock, digs out Newcastle's dungeon for the permit and 5 King's Megacredits."	Misc	Xeen
-4123	"The Xeen Slayer Sword: the only blade that can harm Lord Xeen. His castle is in the Clouds of Xeen, above Darzog's tower."	Misc	Xeen
+4123	"One hit with the Xeen Slayer Sword breaks Lord Xeen's protection. His castle is in the Clouds of Xeen, above Darzog's tower."	Misc	Xeen
 4124	"Dimitri: the disk safes on Castle Kalindra's second floor open to 64-52-31. Ambrose, the Queen's Knight, waits at Griffin Pass."	Misc	Xeen
 4125	"Ambrose, the Queen's Knight, flies to Castle Blackfang from Griffin Pass (the Forbidden Zone's south edge). Castle Blackfang has no other way in."	Misc	Xeen
 4127	Queen Kalindra: her bedroom safe on Castle Kalindra's third floor opens to 3-31-62. The crown in it cures her.	Misc	Xeen
