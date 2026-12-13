@@ -2136,7 +2136,7 @@ void NewGameScreen::drawDoomfall()
         value = uint8_t(stepSlider(id, track, value, count));
         labelIn("RulesetRulesDetailTitle", {row.x, row.y, row.width / 2, 16 * unit}, label);
         textInRect({row.x + row.width / 2, row.y, row.width / 2, 16 * unit},
-                   Engine::tr(name(value)), "menu_arrus", 14, RulesSelectedText, true);
+                   Engine::trc("doomfall", name(value)), "menu_arrus", 14, RulesSelectedText, true);
     };
     const auto describe = [&](const std::string &text, const std::string &warning = {})
     {

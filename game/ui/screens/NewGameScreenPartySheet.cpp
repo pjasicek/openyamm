@@ -444,7 +444,7 @@ void NewGameScreen::drawCreationRoster(bool input)
         const std::string className = classNameForState(state);
         drawTexture(classIconTextureName(className), {textX, card.y + 36 * u, 20 * u, 20 * u});
         sheetText({textX + 24 * u, card.y + 34 * u, textWidth + 4 * u, 24 * u},
-                  Engine::localize(displayClassName(className)), "fondamento", 17, ClassText);
+                  Engine::localize(displayClassName(className), "class"), "fondamento", 17, ClassText);
         const CharacterDollEntry *pEntry = characterEntryForState(state);
         const bool female = pEntry != nullptr && pEntry->defaultSex == 1;
         sheetText({textX, card.y + 60 * u, card.x + card.width - textX - 6 * u, 18 * u},
@@ -606,7 +606,7 @@ void NewGameScreen::drawCreationIdentity(bool input)
     drawTexture(classIconTextureName(selectedClassName()),
                 {classRect.x + 10 * u, classRect.y + (classRect.height - 34 * u) / 2, 34 * u, 34 * u});
     sheetText({classRect.x + 54 * u, classRect.y, classRect.width - 90 * u, classRect.height},
-              Engine::localize(displayClassName(selectedClassName())), "fondamento", 27,
+              Engine::localize(displayClassName(selectedClassName()), "class"), "fondamento", 27,
               pointerInside(classRect) && classEnabled
                   ? HoverEdge : 0xffa6d5ecu);
     drawTextureColor("hud_x2/menus/omenu_chevron_down.png",
@@ -1102,7 +1102,7 @@ void NewGameScreen::drawCreationSkills(bool input, float deltaSeconds)
             case CreationSkillState::Fixed:
                 m_state.statusMessage =
                     Engine::tr("{skill} is a starting skill of the {class}.",
-                               {{"skill", name}, {"class", Engine::localize(displayClassName(className))}});
+                               {{"skill", name}, {"class", Engine::localize(displayClassName(className), "class")}});
                 break;
             case CreationSkillState::Later:
                 m_state.statusMessage = item.reach.now > SkillMastery::None
@@ -1385,7 +1385,7 @@ void NewGameScreen::drawCreationSkillCard(size_t slotIndex, const std::string &s
             for (const std::string &promotion :
                  table.getClosestPromotionClassesWithEffectiveCap(className, raceId, skill, row.mastery))
             {
-                promotions.push_back(Engine::localize(displayClassName(promotion)));
+                promotions.push_back(Engine::localize(displayClassName(promotion), "class"));
             }
 
             row.reach = promotions.empty() ? Engine::tr("promotion") : joinedNames(promotions, " / ");
@@ -1431,7 +1431,7 @@ void NewGameScreen::drawCreationSkillCard(size_t slotIndex, const std::string &s
     sheetText({panel.x + pad, y, inner * 0.6f, 30 * u}, Engine::localize(displaySkillName(skill)), "fondamento", 27,
               TitleText);
     sheetText({panel.x + pad, y, inner, 30 * u},
-              upperCase(state.name + " · " + Engine::localize(displayClassName(className))),
+              upperCase(state.name + " · " + Engine::localize(displayClassName(className), "class")),
               "menu_lucida", 12, CaptionText, 1);
     y += 32 * u;
     const float descriptionHeight = textBlockHeight(text.description, "menu_lucida", bodySize, inner);
@@ -2104,7 +2104,7 @@ void NewGameScreen::drawClassPicker()
 
         drawTexture(classIconTextureName(className), {card.x + 10 * u, card.y + (card.height - 34 * u) / 2, 34 * u,
                                                       34 * u});
-        const std::string shownClass = Engine::localize(displayClassName(className));
+        const std::string shownClass = Engine::localize(displayClassName(className), "class");
         sheetText({card.x + 56 * u, card.y + 6 * u, 260 * u, 32 * u}, shownClass, "fondamento", 24,
                   previewed ? HoverEdge : TitleText);
 
@@ -2205,7 +2205,7 @@ void NewGameScreen::drawMasteryTablePopup()
 
     sheetText(sheetRect(X + 330, Y + 38, 900, 34),
               upperCase(raceDisplayName(selectedCandidate().raceName) + " · "
-                        + Engine::localize(displayClassName(selectedClassName())) + " · "
+                        + Engine::localize(displayClassName(selectedClassName()), "class") + " · "
                         + Engine::tr("starting class and its promotions, shaded where a promotion adds rank")),
               "menu_lucida", 12, CaptionText);
     const float tableTop = Y + 96;
@@ -2273,8 +2273,8 @@ void NewGameScreen::drawPartyBoard()
             }
 
             sheetText(sheetRect(cx - memberColumn / 2, y + 48, memberColumn, 18),
-                      Engine::localize(displayClassName(members[slot].className)), "menu_lucida", 11, 0xff92abb2u,
-                      0);
+                      Engine::localize(displayClassName(members[slot].className), "class"), "menu_lucida", 11,
+                      0xff92abb2u, 0);
         }
 
         sheetText(sheetRect(left + halfWidth - PartyColumn, y + 30, PartyColumn, 18), upperCase(Engine::tr("Party")),

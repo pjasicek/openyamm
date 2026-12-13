@@ -10868,7 +10868,7 @@ msgstr ""
 msgid ""
 "A complex pattern is frequently observed following the relatively rare event of endoplasmic reticuli condensing upon the inner wall of the momentum cantilever wave front formed when endocromancy is performed over improperly prepared arabits.  Since the cube root of i can only be determined by measuring the troughs found amongst the carabine, It is clear that t'was brilling and the slithy toves did gyre and gimble in the wabe during the event.  Obviously, this leads to the inescapable conclusion that all mimsy were the borogoves!  As a matter of fact, when such phenomena are observed, one could further postulate that the cosine A of delta F is positive, and the mome raths outgrabe.   Of course, this is all elementary!  For a more in depth study, refer to Delphine's classic study of Regolith Whitesinage and Malarkey."
 msgstr ""
-"在施行于处理不当的阿拉比特上的内功魔法时，动量悬臂波前内壁上凝缩的内质网这一相当罕见的现象之后，人们经常能观察到一种复杂的图案。由于i的立方根只能通过测量卡宾枪之间的波谷来确定，显然在事件期间是光辉的，滑溜的蟾蜍们在洼地里旋转摇摆。显然，这不可避免地得出所有呆滞的獾猪都是波洛戈夫人的结论！事实上，当观察到此类现象时，人们甚至可以进一步假设ΔF的余弦A为正，且沉默的老鼠们咆哮着。 当然，这些都是基础！若要深入研究，请参阅德尔芬关于雷戈利斯·怀特辛纳吉与马基的经典研究。"
+"A complex pattern is frequently observed following the relatively rare event of endoplasmic reticuli condensing upon the inner wall of the momentum cantilever wave front formed when endocromancy is performed over improperly prepared arabits.  Since the cube root of i can only be determined by measuring the troughs found amongst the carabine, It is clear that t'was brilling and the slithy toves did gyre and gimble in the wabe during the event.  Obviously, this leads to the inescapable conclusion that all mimsy were the borogoves!  As a matter of fact, when such phenomena are observed, one could further postulate that the cosine A of delta F is positive, and the mome raths outgrabe.   Of course, this is all elementary!  For a more in depth study, refer to Delphine's classic study of Regolith Whitesinage and Malarkey."
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/scroll.txt:107
@@ -24689,7 +24689,7 @@ msgstr "密码"
 # imported from zh-cn-conflicts.po
 #: assets_dev/engine/data_tables/english/scroll.txt:106 assets_dev/engine/data_tables/items.txt:1507
 msgid "Scroll of Waves"
-msgstr "一张字条"
+msgstr "波浪魔法卷轴"
 
 # imported from zh-cn-conflicts.po
 #: assets_dev/engine/data_tables/english/scroll.txt:107 assets_dev/engine/data_tables/items.txt:1508
@@ -46026,8 +46026,8 @@ msgid ""
 "Hello?\n"
 "You don't look like William's normal people."
 msgstr ""
-"你们好，你们看起来不象是威廉姆的人。\n"
-"你们看起来不像威廉手下的普通人。"
+"你们好？\n"
+"你们看起来不像威廉姆手下的普通人。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:365
@@ -46040,7 +46040,7 @@ msgid ""
 "Hello?\n"
 "I don't think I've seen you before."
 msgstr ""
-"你们好，你们看起来不象是威廉姆的人。\n"
+"你们好？\n"
 "我想我没见过你们。"
 
 # imported from packs (base v1.21)
@@ -61986,7 +61986,7 @@ msgstr "饮茶"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:809
 msgid "Hello?"
-msgstr "你们好，你们看起来不象是威廉姆的人。"
+msgstr "你们好？"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:81
@@ -89798,7 +89798,13 @@ msgid ""
 "You'll find the tomb in Southern Erathia.\n"
 "[Stephan hands you a scrap of paper] Here is the encoded message."
 msgstr ""
-"我的一个手下交给我一份密码，破解这份密码的关键词隐藏在一份魔法卷轴中。你们要成为忍者，就必须潜入魔法学院，找出波浪魔法卷轴中的关键词，解开这份密码。然后你们要按照密码上提供的信息行动，它会告诉你们如何进入宗师坟墓，那个坟墓就在伊拉西亚的南面。（斯丹芬尼递给你们一张纸片）这就是要破译的密码。"
+"我的一名密探送来了一封密信，需要你们破译。\n"
+"要解开这封密信，得知道用哪本书里的哪个词作密钥。\n"
+"想成为忍者，就潜入魔法学院，找出那卷著名的《波浪魔法卷轴》正文中的第三个单词。\n"
+"用这个词破译密信，然后照信上的指示行动。\n"
+"这是进入宗师坟墓的关键。\n"
+"坟墓就在伊拉西亚南部。\n"
+"（斯丹芬尼递给你们一张纸片）这就是那封密信。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:2420 assets_dev/engine/events/Global.lua:8127 assets_dev/engine/events/Global.lua:8141
@@ -89850,7 +89856,12 @@ msgid ""
 "The only thing that matters is success.\n"
 "Everything else is an excuse for personal weakness."
 msgstr ""
-"（山德叹气）你们这些笨蛋，我再重复一遍。密码就是波浪魔法卷轴中的关键词，你们到魔法学院去，肯定能找到这份卷轴。我不管你们使用什么手段，暗杀，地遁，计策，随你们的便。我要的是结果，别再找什么借口了，这次一定要成功。"
+"（山德叹了口气）我再说一遍，密钥就是《波浪魔法卷轴》正文第一段的第三个单词。\n"
+"卷轴就在魔法学院里。\n"
+"我不管你们怎么进去，杀掉拦路的人也好，偷偷溜进去也好。\n"
+"随你们的便。\n"
+"我要的只有结果。\n"
+"其他的都是为自己的软弱找借口。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:2438 assets_dev/engine/events/Global.lua:8180 assets_dev/engine/events/Global.lua:8191
@@ -91949,7 +91960,7 @@ msgstr "酋长"
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/class_extra.append.txt:4 assets_dev/engine/layers/advanced_classes/english/class.append.txt:4
 msgid "Jarl"
-msgstr "雅尔"
+msgstr "战锤领主"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/class_extra.append.txt:7 assets_dev/engine/layers/advanced_classes/english/class.append.txt:7
@@ -91988,7 +91999,7 @@ msgstr "符文能量"
 msgid ""
 "The Jarl's runes run on Runic Power instead of spell points. Only mace blows that deal damage fill it, the off hand half as much as the main hand, a killing blow twice as much; hits taken give nothing. It holds a few seconds after a fight, then slowly drains."
 msgstr ""
-"雅尔的符文以符文能量代替法术值驱动。只有造成伤害的钉锤攻击才会积攒符文能量，副手积攒的量为主手的一半，致命一击积攒两倍；受到的攻击不会增加符文能量。战斗结束后保持数秒，随后缓慢消退。"
+"战锤领主的符文以符文能量代替法术值驱动。只有造成伤害的钉锤攻击才会积攒符文能量，副手积攒的量为主手的一半，致命一击积攒两倍；受到的攻击不会增加符文能量。战斗结束后保持数秒，随后缓慢消退。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:1
@@ -92020,13 +92031,13 @@ msgstr "酋长是野蛮人的第二次也是最后一次晋升。酋长每级再
 msgid ""
 "Jarls are northern hammer-lords with a mace in each hand whose blows knock monsters back. They learn no magic and have no spell points: Runic Power fills as they fight and feeds their Runes. They wear chain and plate but carry no shield, and are promoted along the Knight's quests."
 msgstr ""
-"雅尔是来自北方的战锤领主，双手各持一把钉锤，攻击能击退怪物。他们不学习魔法，也没有法术值：符文能量在战斗中积攒，为他们的符文提供能量。他们穿戴锁甲和钢甲，但不使用盾牌，并沿骑士的任务晋升。"
+"战锤领主是来自北方的锤战士，双手各持一把钉锤，攻击能击退怪物。他们不学习魔法，也没有法术值：符文能量在战斗中积攒，为他们的符文提供能量。他们穿戴锁甲和钢甲，但不使用盾牌，并沿骑士的任务晋升。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:5
 msgid ""
 "Thane is the first Jarl promotion. Thanes gain two extra hit points per level and may reach Expert in Runes."
-msgstr "萨内是雅尔的第一次晋升。萨内每级额外获得 2 点生命值，并可将符文修炼到专家等级。"
+msgstr "雷锤领主是战锤领主的第一次晋升。雷锤领主每级额外获得 2 点生命值，并可将符文修炼到专家等级。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:6
@@ -92035,7 +92046,7 @@ msgstr "萨内是雅尔的第一次晋升。萨内每级额外获得 2 点生命
 msgid ""
 "Warlord is the second and last Jarl promotion. Warlords gain another hit point per level and may reach Grandmaster in Runes, Mace, Plate Armor, Repair Item and Armsmaster, and Master in Regeneration."
 msgstr ""
-"督军是雅尔的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文、钉锤、钢甲、修补术和武器使用术修炼到宗师等级，并可将再生术修炼到大师等级。"
+"督军是战锤领主的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文、钉锤、钢甲、修补术和武器使用术修炼到宗师等级，并可将再生术修炼到大师等级。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/class.append.txt:7
@@ -92081,7 +92092,7 @@ msgstr "重振：消耗怒气立即恢复生命"
 #: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
 msgid ""
 "Runes is the Jarl's own page of rune magic, fed by Runic Power instead of spell points: one ability for each rank."
-msgstr "符文是雅尔专属的符文魔法页，以符文能量而非法术值驱动：每个等级一项能力。"
+msgstr "符文是战锤领主专属的符文魔法页，以符文能量而非法术值驱动：每个等级一项能力。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
@@ -92231,7 +92242,7 @@ msgstr "90 度锥形范围。"
 msgid ""
 "A thunderclap: every monster in a 90 degree cone before the Jarl takes half again a blow's damage, is pushed back and stunned for 1.5 seconds. Costs 40 Runic Power; its recovery is a third of a blow's; its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 msgstr ""
-"雷霆：雅尔面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。消耗 40 点符文能量；其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
+"雷霆：战锤领主面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。消耗 40 点符文能量；其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:6 assets_dev/engine/layers/advanced_classes/spells.append.txt:7
@@ -118322,6 +118333,18 @@ msgstr "通关证书"
 msgid "Completed on {date}"
 msgstr "通关于{date}"
 
+msgctxt "class"
+msgid "Thane"
+msgstr "雷锤领主"
+
+msgctxt "doomfall"
+msgid "Light"
+msgstr "略增"
+
+msgctxt "doomfall"
+msgid "Swarm"
+msgstr "成群"
+
 # imported from queen.po
 msgctxt "house"
 msgid "Queen Catherine"
@@ -118554,7 +118577,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "The Jarl's runes run on Runic Power instead of spell points. Each mace blow that lands fills it, the off hand half as much as the main hand, and hits taken add to it; it holds a few seconds after a fight, then slowly drains."
 #~ msgstr ""
-#~ "雅尔的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，副手积攒的量为主手的一半，受到的攻击也会增加符文能量；战斗结束后保持数秒，随后缓慢消退。"
+#~ "战锤领主的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，副手积攒的量为主手的一半，受到的攻击也会增加符文能量；战斗结束后保持数秒，随后缓慢消退。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118688,13 +118711,13 @@ msgstr "商人"
 #~ msgid ""
 #~ "Spends the whole Runic Power bar, at least 80, on a thunderclap: every monster in a 90 degree cone before the Jarl takes half again a blow's damage, is pushed back and stunned for 1.5 seconds. Its recovery is a third of a blow's; its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 #~ msgstr ""
-#~ "耗尽整条符文能量（至少 80 点）施放雷霆：雅尔面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
+#~ "耗尽整条符文能量（至少 80 点）施放雷霆：战锤领主面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。其恢复时间为一次攻击的三分之一；冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #~ msgid ""
 #~ "The Jarl's runes run on Runic Power instead of spell points. Each mace blow that lands fills it, each hand apart, and kills and hits taken add to it; it holds a few seconds after a fight, then drains."
 #~ msgstr ""
-#~ "雅尔的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，左右手分别计算，击杀和受到的攻击也会增加符文能量；战斗结束后保持数秒，随后消退。"
+#~ "战锤领主的符文以符文能量代替法术值驱动。每次钉锤攻击命中都会积攒符文能量，左右手分别计算，击杀和受到的攻击也会增加符文能量；战斗结束后保持数秒，随后消退。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118711,7 +118734,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "Warlord is the second and last Jarl promotion. Warlords gain another hit point per level and may reach Master in Runes and Grandmaster in Mace, Plate Armor, Repair Item and Armsmaster."
 #~ msgstr ""
-#~ "督军是雅尔的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文修炼到大师等级，并可将钉锤、钢甲、修补术和武器使用术修炼到宗师等级。"
+#~ "督军是战锤领主的第二次也是最后一次晋升。督军每级再获得 1 点生命值，可将符文修炼到大师等级，并可将钉锤、钢甲、修补术和武器使用术修炼到宗师等级。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118735,7 +118758,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "Spends a full Runic Power bar on a thunderclap: every monster in a 90 degree cone before the Jarl takes half again a blow's damage, is pushed back and stunned for 1.5 seconds. Its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 #~ msgstr ""
-#~ "耗尽满格符文能量施放雷霆：雅尔面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
+#~ "耗尽满格符文能量施放雷霆：战锤领主面前 90 度锥形范围内的每只怪物受到一次攻击一倍半的伤害，被击退并被击晕 1.5 秒。冷却时间为 15 秒，每点符文技能减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #~ msgid ""
@@ -118871,7 +118894,7 @@ msgstr "商人"
 #~ msgid ""
 #~ "Spends a full Runic Power bar on a thunderclap: every monster in a 90 degree cone before the Jarl takes a blow's damage, is pushed back and stunned for 1.5 seconds. Its cooldown is 15 seconds less 0.1 second per point of skill in Runes, at least 10 seconds."
 #~ msgstr ""
-#~ "消耗满格符文能量释放雷霆一击：雅尔前方 90 度锥形范围内的每个怪物受到一次攻击的伤害，被击退并晕眩 1.5 秒。冷却时间为 15 秒，符文技能每点减少 0.1 秒，最少 10 秒。"
+#~ "消耗满格符文能量释放雷霆一击：战锤领主前方 90 度锥形范围内的每个怪物受到一次攻击的伤害，被击退并晕眩 1.5 秒。冷却时间为 15 秒，符文技能每点减少 0.1 秒，最少 10 秒。"
 
 # machine translation (Claude), review
 #~ msgid ""

@@ -42,7 +42,7 @@ constexpr std::array<OptionNames, 7> DoomfallDifficultyNames = {{
 
 constexpr std::array<OptionNames, 5> DensityNames = {{
     {"density_normal", Engine::trNoop("Normal")},
-    {"density_light", Engine::trNoop("Light")},
+    {"density_light", Engine::trcNoop("doomfall", "Light")},
     {"density_plenty", Engine::trNoop("Plenty")},
     {"density_horde", Engine::trNoop("Horde")},
     {"density_legion", Engine::trNoop("Legion")},
@@ -53,7 +53,7 @@ constexpr std::array<OptionNames, 5> BossNames = {{
     {"bosses_rare", Engine::trNoop("Rare")},
     {"bosses_some", Engine::trNoop("Some")},
     {"bosses_many", Engine::trNoop("Many")},
-    {"bosses_swarm", Engine::trNoop("Swarm")},
+    {"bosses_swarm", Engine::trcNoop("doomfall", "Swarm")},
 }};
 
 constexpr std::array<OptionNames, 2> ProgressionNames = {{
@@ -469,9 +469,9 @@ std::string describeRulesetSelection(const RulesetSelection &selection, const st
             badge += " · ";
         }
         badge += Engine::tr("Doomfall {difficulty} / {density} / {bosses}",
-            {{"difficulty", Engine::tr(doomfallDifficultyName(doomfall.difficulty))},
-                {"density", Engine::tr(doomfallDensityName(doomfall.density))},
-                {"bosses", Engine::tr(doomfallBossesName(doomfall.bosses))}});
+            {{"difficulty", Engine::trc("doomfall", doomfallDifficultyName(doomfall.difficulty))},
+                {"density", Engine::trc("doomfall", doomfallDensityName(doomfall.density))},
+                {"bosses", Engine::trc("doomfall", doomfallBossesName(doomfall.bosses))}});
     }
 
     return badge;

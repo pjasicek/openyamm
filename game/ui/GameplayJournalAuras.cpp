@@ -784,8 +784,9 @@ void renderJournalAuras(
 
         if (pool.conscious)
         {
-            paint.text(TextFont, SmallHeight, Muted, paint.fitted(TextFont, SmallHeight,
-                Engine::localizeKnown(displayClassName(member.className)), CardWidth - 40), x + 36, CardTop + 20);
+            const std::string className = Engine::localizeKnown(displayClassName(member.className), "class");
+            paint.text(TextFont, SmallHeight, Muted, paint.fitted(TextFont, SmallHeight, className, CardWidth - 40),
+                x + 36, CardTop + 20);
         }
         else
         {

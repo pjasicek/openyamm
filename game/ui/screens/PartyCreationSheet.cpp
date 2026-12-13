@@ -83,7 +83,8 @@ std::string raceSkillRuleEffect(const MergedRaceSkillOverride &rule, const Class
         if (!kind.empty())
         {
             effect = Engine::tr("{effect} (not {class} line)",
-                                {{"effect", effect}, {"class", Engine::localize(displayClassName(kind.front()))}});
+                                {{"effect", effect},
+                                 {"class", Engine::localize(displayClassName(kind.front()), "class")}});
         }
     }
 

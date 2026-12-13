@@ -7782,3 +7782,347 @@ msgstr "召唤大魔鬼"
 #: assets_dev/worlds/mm9/data_tables/decoration_data.txt
 msgid "clansoldierdead2b"
 msgstr "阵亡的氏族士兵"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Adjust the number of bosses. Off keeps MAW's own boss rules."
+msgstr "调整首领数量。关闭时沿用 MAW 自身的首领规则。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Bosses"
+msgstr "首领"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Brutal"
+msgstr "残酷"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall"
+msgstr "末日降临"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall settings must match"
+msgstr "末日降临设置必须一致"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall {difficulty} / {density} / {bosses}"
+msgstr "末日降临 {difficulty} / {density} / {bosses}"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall {difficulty} / {density} / {bosses} (full rewards)"
+msgstr "末日降临 {difficulty} / {density} / {bosses}（完整奖励）"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Doomfall · On"
+msgstr "末日降临 · 开"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Give some enemies MAW boss abilities. Rare Omnipotent bosses have several."
+msgstr "让部分敌人获得 MAW 首领能力。稀有的全能首领拥有多种能力。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Group size where space permits\nEncounters {encounters}% · Placed groups {placed}%"
+msgstr "空间允许时扩大怪群规模\n遭遇 {encounters}% · 固定怪群 {placed}%"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Health {hp}% · Damage {damage}%\nSpeed {speed}% · Spell skill {spell}%\nKill XP +{xp}% · Loot upgrade chance {loot}%"
+msgstr "生命 {hp}% · 伤害 {damage}%\n速度 {speed}% · 法术技能 {spell}%\n击杀经验 +{xp}% · 战利品升级几率 {loot}%"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "High monster density can lower FPS."
+msgstr "怪物密度较高时可能降低帧数。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Horde"
+msgstr "兽潮"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Legion"
+msgstr "军团"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Many"
+msgstr "大量"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Plenty"
+msgstr "众多"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Some"
+msgstr "若干"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Very Easy"
+msgstr "非常简单"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Monster density"
+msgstr "怪物密度"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Monster difficulty"
+msgstr "怪物难度"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Monster difficulty · {difficulty}\nKill XP +{xp}% · Loot upgrade chance {loot}%\nMonster density · {density}\nBosses · {bosses}\nScale XP and gold with density · {rewards}\nFixed for the whole adventure."
+msgstr "怪物难度 · {difficulty}\n击杀经验 +{xp}% · 战利品升级几率 {loot}%\n怪物密度 · {density}\n首领 · {bosses}\n经验与金币随密度缩放 · {rewards}\n整个冒险期间固定不变。"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "Scale XP and gold with density"
+msgstr "经验与金币随密度缩放"
+
+#: game/ui/screens/NewGameScreen.cpp game/content/RulesetOptions.cpp
+msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
+msgstr "按当前设置，击杀可获得 {xp}% 经验和 {gold}% 金币。"
+
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt
+msgid "Marksmen are the finest archers, better with a bow than anyone and useless without one. They fight with a bow or a blaster only, never a melee weapon or a shield, and learn no magic. Every shot strikes harder and carries a random element, and their blasters train with the Bow skill. Meditation restores the spell points that fuel Mana Shield. They wear leather and chain, and are promoted along the Archer's quests."
+msgstr "射手是最出色的弓箭手，弓术无人能及，离开弓便毫无用处。他们只用弓或榴弹枪作战，从不使用近战武器或盾牌，也不学习魔法。每次射击都更有力，并附带一种随机元素，他们的榴弹枪随弓箭技能提升。冥想术恢复驱动法力护盾的法术值。他们穿戴皮甲和锁甲，并沿弓箭手的任务晋升。"
+
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt
+msgid "Sharpshooter is the first Marksman promotion. Sharpshooters gain an extra hit point and spell point per level and may reach Grandmaster in Bow, Master in Mana Shield and Body Building, and Expert in Meditation."
+msgstr "精准射手是射手的第一次晋升。精准射手每级额外获得 1 点生命值和 1 点法术值，可将弓箭修炼到宗师等级，将法力护盾和健身术修炼到大师等级，将冥想术修炼到专家等级。"
+
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt
+msgid "Deadeye is the second and last Marksman promotion. Deadeyes gain two more hit points and another spell point per level and may reach Grandmaster in Chain Armor and Perception and Master in Meditation."
+msgstr "鹰眼射手是射手的第二次也是最后一次晋升。鹰眼射手每级再获得 2 点生命值和 1 点法术值，可将锁甲和洞察术修炼到宗师等级，将冥想术修炼到大师等级。"
+
+#: assets_dev/engine/ui/gameplay/continent_selection.yml assets_dev/engine/ui/gameplay/settings_gameplay.yml
+msgid "Doomfall…"
+msgstr "末日降临…"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Ring of Fire"
+msgstr "火环"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "A ring of flame strikes nearby enemies once for 6 damage plus 1 per point of Fire Magic. Walls stop the flames. Friends are safe."
+msgstr "火焰之环对附近的敌人打击一次，造成 6 点伤害，火系魔法每点再加 1 点。墙壁会挡住火焰。友军不受伤害。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Melee range"
+msgstr "近战范围"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "50% wider radius"
+msgstr "范围扩大 50%"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Fire Blast"
+msgstr "烈焰冲击"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Fire a fan of bolts straight ahead. Each deals 4 damage plus 1–3 per point of Fire Magic. Several bolts can strike one enemy at close range."
+msgstr "向正前方射出呈扇形散开的火焰弹。每发造成 4 点伤害，火系魔法每点再加 1–3 点。近距离时多发火焰弹可以击中同一个敌人。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "3 bolts"
+msgstr "3 发"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "5 bolts"
+msgstr "5 发"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "7 bolts, faster recovery"
+msgstr "7 发，恢复更快"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Spirit Arrow"
+msgstr "灵魂之箭"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Shoot a dart of ectoplasm at a single enemy for 1–3 damage per point of Spirit Magic. A moving target can dodge it."
+msgstr "向单个敌人射出一支灵质飞镖，灵魂魔法每点造成 1–3 点伤害。移动中的目标可以躲开。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Costs 1 spell point"
+msgstr "消耗 1 点法术值"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Faster arrow and recovery"
+msgstr "箭速和恢复更快"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Costs no spell points"
+msgstr "不消耗法术值"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Fastest arrow and recovery"
+msgstr "箭速和恢复最快"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "On defeat, return to the last temple visited or your usual revival point if you have visited none. Keep 50% of carried gold, or 90% at Grandmaster. Lasts one hour per point of Spirit Magic."
+msgstr "被击败时，回到最近去过的神殿；如果一个也没去过，则回到平时的复活点。保留所携带金币的 50%，宗师为 90%。持续时间为灵魂魔法每点 1 小时。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Revive with 1 HP"
+msgstr "以 1 点生命复活"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Revive with half HP"
+msgstr "以一半生命复活"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Revive with full HP"
+msgstr "以满生命复活"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Revive with full HP and keep 90% of your gold"
+msgstr "以满生命复活，并保留 90% 的金币"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Create Food"
+msgstr "制造食物"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Replenish food up to one ration plus a bonus for every 10 points of Light Magic. The spell costs nothing if you already have enough."
+msgstr "把食物补充到一份口粮，光明魔法每 10 点再多补充一些。如果食物已经足够，则不消耗法术值。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "1 extra ration per 10 skill points"
+msgstr "每 10 点技能多 1 份口粮"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "2 extra rations per 10 skill points"
+msgstr "每 10 点技能多 2 份口粮"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "3 extra rations per 10 skill points"
+msgstr "每 10 点技能多 3 份口粮"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Try to slay a living enemy outright. Its level and Dark resistance reduce the chance. Constructs and bosses are immune. A failed cast deals no damage."
+msgstr "尝试直接杀死一个活着的敌人。敌人的等级和暗黑抗性会降低成功率。构造体和首领免疫。施法失败不造成伤害。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "3% per skill point before resistance"
+msgstr "每点技能 3%（未计抗性）"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "4% per skill point before resistance"
+msgstr "每点技能 4%（未计抗性）"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "5% per skill point before resistance"
+msgstr "每点技能 5%（未计抗性）"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Moon Ray"
+msgstr "月光射线"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Outdoors between 9 PM and 5 AM, strike visible enemies for 1–4 damage per point of Dark Magic. If any take damage, each living party member heals once for 1–4 per point."
+msgstr "在野外晚上 9 点到早上 5 点之间，对可见的敌人造成伤害，暗黑魔法每点 1–4 点。只要有敌人受到伤害，队伍中每个活着的成员各治疗一次，每点 1–4 点。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Normal recovery"
+msgstr "普通恢复"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "A ring of flame strikes nearby enemies once. Walls stop the flames. Friends are safe. Fire Magic and Ascension increase the damage."
+msgstr "火焰之环对附近的敌人打击一次。墙壁会挡住火焰。友军不受伤害。火系魔法和飞升会提高伤害。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Fire a fan of bolts straight ahead. Each deals {add} damage plus 1–{dice} per point of Fire Magic. Several bolts can strike one enemy at close range."
+msgstr "向正前方射出呈扇形散开的火焰弹。每发造成 {add} 点伤害，火系魔法每点再加 1–{dice} 点。近距离时多发火焰弹可以击中同一个敌人。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Shoot a dart of ectoplasm at a single enemy. Spirit Magic and Ascension increase its damage. A moving target can dodge it."
+msgstr "向单个敌人射出一支灵质飞镖。灵魂魔法和飞升会提高伤害。移动中的目标可以躲开。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Try to slay a living enemy outright. Dark resistance lowers the chance. Constructs are immune. A failed attempt or a hit on a boss deals {add} damage plus 1–{dice} per point of Dark Magic."
+msgstr "尝试直接杀死一个活着的敌人。暗黑抗性会降低成功率。构造体免疫。施法失败或击中首领时，造成 {add} 点伤害，暗黑魔法每点再加 1–{dice} 点。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Outdoors between 9 PM and 5 AM, strike all visible enemies. If any take damage, each living party member heals once for 1–4 per point of Dark Magic. Ascension increases damage only."
+msgstr "在野外晚上 9 点到早上 5 点之间，打击所有可见的敌人。只要有敌人受到伤害，队伍中每个活着的成员各治疗一次，暗黑魔法每点 1–4 点。飞升只会提高伤害。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Replenish food up to one ration plus a bonus for every 10 points of Light Magic. The spell costs nothing if you already have enough. When saving costs food, you can only cast outdoors once per day."
+msgstr "把食物补充到一份口粮，光明魔法每 10 点再多补充一些。如果食物已经足够，则不消耗法术值。存档消耗食物时，只能在野外每天施放一次。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "2% kill chance per skill point"
+msgstr "每点技能 2% 的击杀几率"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "2.5% kill chance per skill point"
+msgstr "每点技能 2.5% 的击杀几率"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
+msgstr "大召唤者是召唤者的第二次也是最后一次晋升。大召唤者可将召唤术和炼金术修炼到宗师等级，将四种元素魔法修炼到大师等级，并可同时召唤两只宠物。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Create Food works outdoors once per party each day."
+msgstr "制造食物每天每队只能在野外施放一次。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Food increased to {total}."
+msgstr "食物增加到 {total}。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "I won't buy contraband."
+msgstr "我不收赃物。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Moon Ray only works outdoors at night."
+msgstr "月光射线只能在夜间的野外施放。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Resisted"
+msgstr "被抵抗"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "The scroll is no longer in hand."
+msgstr "卷轴已不在手中。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "Wounds"
+msgstr "仅伤害"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "You already have enough food."
+msgstr "你的食物已经足够。"
+
+#: assets_dev/engine/data_tables/spells.txt game/rules
+msgid "{chance}% fatal"
+msgstr "致命 {chance}%"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Doomfall is locked in co-op, Nightmare and challenge games."
+msgstr "末日降临在合作、梦魇和挑战游戏中被锁定。"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Rise of Baa"
+msgstr "羊鸣教崛起"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Doomfall mutators"
+msgstr "末日降临变异规则"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Changes apply when you first visit a map or it repopulates. Existing encounters keep their monsters and rewards."
+msgstr "更改会在首次进入地图或地图刷新怪物时生效，已有的遭遇保留原有的怪物和奖励。"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Health {hp}% · Damage {damage}% · Speed {speed}% · Spell skill {spell}% · Loot upgrade {loot}%"
+msgstr "生命 {hp}% · 伤害 {damage}% · 速度 {speed}% · 法术技能 {spell}% · 战利品升级 {loot}%"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Encounters {encounters}% · Placed groups {placed}% where space permits"
+msgstr "遭遇 {encounters}% · 固定怪群 {placed}%（空间允许时）"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "This map · {difficulty} · Density {density} · Bosses {bosses} · XP {xp}% · Gold {gold}%"
+msgstr "本地图 · {difficulty} · 密度 {density} · 首领 {bosses} · 经验 {xp}% · 金币 {gold}%"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Defaults"
+msgstr "默认"
+
+#: game/ui/screens/MainMenuScreen.cpp
+msgid "Change future encounters in Settings under Gameplay."
+msgstr "要更改今后的遭遇，请到“设置”中的“玩法”。"

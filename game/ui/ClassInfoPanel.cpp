@@ -137,7 +137,7 @@ Content classContent(const CharacterInspectTable &inspectTable, const std::strin
 {
     Content content;
     content.iconTexture = classIconTextureName(className);
-    content.name = Engine::localize(displayClassName(className));
+    content.name = Engine::localize(displayClassName(className), "class");
 
     if (std::string description = localizedDescription(inspectTable, className); !description.empty())
     {
@@ -153,7 +153,7 @@ Content characterClassContent(
 {
     const std::string first = lineFirstClass(classTable, className);
     Content content = classContent(inspectTable, first);
-    content.name = Engine::localize(displayClassName(className));
+    content.name = Engine::localize(displayClassName(className), "class");
 
     if (first != className)
     {
@@ -369,7 +369,7 @@ float drawLineTable(ClassInfoCanvas &canvas, const ClassSkillTable &classTable, 
 
     for (const std::string &className : classes)
     {
-        names.push_back(Engine::localize(displayClassName(className)));
+        names.push_back(Engine::localize(displayClassName(className), "class"));
         float size = 13;
         std::istringstream words(names.back());
         std::string word;

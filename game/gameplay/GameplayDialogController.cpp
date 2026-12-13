@@ -2504,7 +2504,8 @@ GameplayDialogController::Result GameplayDialogController::executeActiveDialogAc
             if (pMember != nullptr && pMember->className != classesBefore[memberIndex])
             {
                 lines.push_back(Engine::tr("{name} is now a {class}.",
-                    {{"name", pMember->name}, {"class", displayClassName(pMember->className)}}));
+                    {{"name", pMember->name},
+                        {"class", Engine::localize(displayClassName(pMember->className), "class")}}));
             }
         }
         if (lines.empty())

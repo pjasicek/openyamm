@@ -17066,19 +17066,19 @@ void GameApplication::openCoopMenuScreen()
 
             if (pMember != nullptr)
             {
-                state.players.push_back(pMember->name + " (" + Engine::localizeKnown(pMember->className) + " "
+                state.players.push_back(pMember->name + " (" + Engine::localizeKnown(pMember->className, "class") + " "
                     + std::to_string(pMember->level) + ") - " + Engine::tr("you"));
             }
 
             for (size_t index = 0; index < memberCount; ++index)
             {
                 const Character &member = pParty->members()[index];
-                state.ownMembers.push_back(member.name + " (" + Engine::localizeKnown(member.className) + ")");
+                state.ownMembers.push_back(member.name + " (" + Engine::localizeKnown(member.className, "class") + ")");
             }
 
             for (const CoopSession::OtherPlayer &player : m_pCoopSession->otherPlayers())
             {
-                state.players.push_back(player.name + " (" + Engine::localizeKnown(player.className) + " "
+                state.players.push_back(player.name + " (" + Engine::localizeKnown(player.className, "class") + " "
                     + std::to_string(player.level) + ")"
                     + (player.id == LocalPlayer ? " - " + Engine::tr("the host") : std::string())
                     + (player.away ? " - " + Engine::tr("away") : player.loadingMap

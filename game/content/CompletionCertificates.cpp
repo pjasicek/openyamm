@@ -286,9 +286,9 @@ CompletionCertificate buildCompletionCertificate(
     if (doomfall.active())
     {
         const std::initializer_list<Engine::TextArgument> settings = {
-            {"difficulty", Engine::tr(doomfallDifficultyName(doomfall.difficulty))},
-            {"density", Engine::tr(doomfallDensityName(doomfall.density))},
-            {"bosses", Engine::tr(doomfallBossesName(doomfall.bosses))}};
+            {"difficulty", Engine::trc("doomfall", doomfallDifficultyName(doomfall.difficulty))},
+            {"density", Engine::trc("doomfall", doomfallDensityName(doomfall.density))},
+            {"bosses", Engine::trc("doomfall", doomfallBossesName(doomfall.bosses))}};
         certificate.doomfallLine = doomfall.density != 0 && !doomfall.densityRewards
             ? Engine::tr("Doomfall {difficulty} / {density} / {bosses} (full rewards)", settings)
             : Engine::tr("Doomfall {difficulty} / {density} / {bosses}", settings);
@@ -315,7 +315,7 @@ CompletionCertificate buildCompletionCertificate(
     {
         const std::string className = !member.className.empty() ? member.className : member.role;
         const std::string displayClass =
-            !className.empty() ? Engine::localizeKnown(displayClassName(className)) : Engine::tr("Adventurer");
+            !className.empty() ? Engine::localizeKnown(displayClassName(className), "class") : Engine::tr("Adventurer");
         const uint32_t level = std::max<uint32_t>(1u, member.level);
         certificate.partyLines.push_back(original
                 ? Engine::tr("{name} the Level {level} {class}",
