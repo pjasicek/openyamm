@@ -25,7 +25,7 @@ Arcane	-	-	-	-	-	-	-	-	-
 DarkElfAbility	-	-	-	-	-	-	-	-	-
 VampireAbility	-	-	-	-	-	-	-	-	-
 DragonAbility	-	-	-	-	-	-	-	-	-
-IdentifyItem	-	-	-	-	-	-	-	-	-
+IdentifyItem	B	B	B	B	B	B	-	-	-
 Merchant	E	E	E	E	E	E	E	E	E
 Repair	E	E	E	M	M	G	E	E	E
 Bodybuilding	M	M	G	M	M	M	E	E	E

@@ -86,6 +86,12 @@ struct Lesson
 // Class caps before race bonuses or solo mastery.
 void checkLineCaps(const ClassSkillTable &classes, SkillMastery summonerEnlightenment)
 {
+    for (const char *pClass : {"Barbarian", "Warmonger", "Chieftain", "Jarl", "Thane", "Warlord"})
+    {
+        CAPTURE(pClass);
+        CHECK_EQ(classes.getClassCap(pClass, "IdentifyItem"), SkillMastery::Normal);
+    }
+
     for (const char *pClass : {"Barbarian", "Warmonger", "Chieftain", "Jarl", "Thane", "Warlord", "Marksman",
              "Sharpshooter", "Deadeye"})
     {
