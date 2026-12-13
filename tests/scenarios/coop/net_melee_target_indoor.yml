@@ -1,0 +1,48 @@
+id: coop.net_melee_target_indoor
+title: A Spider cannot hand a swing in progress to the other player down the hall
+world: mm8
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  - new_game_flow:
+      start_map: d06.blv
+      ruleset: "maw:solo"
+      party:
+        members:
+          - name: Cleric
+            class: Cleric
+            level: 30
+            endurance: 100
+            skills: [{name: SpiritMagic, level: 8, mastery: 2}]
+            equipment: {}
+  - set_pose: {map: d06.blv, x: 296, y: -640, z: 0, yaw_degrees: 0, pitch: 0}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - name: Shade
+            class: Assassin
+            level: 35
+            endurance: 100
+            skills: [{name: Sword, level: 10, mastery: 2}]
+            equipment: {}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop pose 1 296 360 0"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop mark 0"}
+  - spawn_actor: {monster_id: 634, near_player: 1}
+  - advance_runtime: {seconds: 1.15}
+  - console: {line: coop targets, expect_contains: "Spider fights player 1"}
+  # The guest retreats during the wind-up. The host becomes nearer but is still out of melee range.
+  - console: {line: "coop pose 1 296 -1800 0"}
+  - advance_runtime: {seconds: 0.1}
+  - console: {line: coop targets, expect_contains: "Spider fights player 1"}
+  - advance_runtime: {seconds: 0.6}
+  - console: {line: coop targets, expect_contains: "Spider fights player 0"}
+  - console: {line: "coop check 0 hp_lost = 0"}

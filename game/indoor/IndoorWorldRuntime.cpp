@@ -6191,12 +6191,22 @@ IndoorWorldRuntime::ActorPartyBody IndoorWorldRuntime::actorPartyBody(PlayerId p
 
 void IndoorWorldRuntime::assignActorPartyPlayers()
 {
+    const auto meleeSwing = [](const MapActorAiState &aiState)
+    {
+        return aiState.motionState == ActorAiMotionState::Attacking
+            && aiState.animationState == ActorAiAnimationState::AttackMelee;
+    };
+
     if (m_guestBodies.empty())
     {
         if (m_actorPartyPlayersAssigned)
         {
             for (MapActorAiState &aiState : m_mapActorAiStates)
             {
+                if (aiState.partyPlayer != LocalPlayer && meleeSwing(aiState))
+                {
+                    aiState.attackImpactTriggered = true;
+                }
                 aiState.partyPlayer = LocalPlayer;
             }
 
@@ -6214,6 +6224,11 @@ void IndoorWorldRuntime::assignActorPartyPlayers()
     for (size_t actorIndex = 0; actorIndex < m_mapActorAiStates.size(); ++actorIndex)
     {
         MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+        if (meleeSwing(aiState) && keepMeleeTarget(aiState.partyPlayer, candidates, aiState.attackImpactTriggered))
+        {
+            continue;
+        }
+
         const std::optional<PlayerId> threat = m_gameMinutes < aiState.threatUntilGameMinutes
             ? std::optional<PlayerId>(aiState.threatPlayer) : std::nullopt;
         const PlayerId chosen = chooseMonsterTarget(

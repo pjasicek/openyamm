@@ -66,6 +66,9 @@ void mergeMember(const Character &base, const Character &host, Character &merged
 {
     merged.health = withHostChange(base.health, host.health, merged.health);
     merged.spellPoints = withHostChange(base.spellPoints, host.spellPoints, merged.spellPoints);
+    // The guest earns points on melee hits, the host awards them for arrows and spends them on finishers.
+    double &combo = merged.rulesetState.runtime.comboPoints;
+    combo = std::clamp(combo + host.rulesetState.runtime.comboPoints - base.rulesetState.runtime.comboPoints, 0.0, 5.0);
     // A class bar (ClassResources.h): the guest's game fills it with its blows, the host's with hits taken and its
     // drain. The hold before the drain runs on the host's clock, unless the guest's game filled the bar (a fight).
     const float putBar = merged.classResource;
@@ -490,7 +493,8 @@ CharacterVitals takeCharacterVitals(const Party::Snapshot &party)
     for (const Character &member : party.members)
     {
         vitals.members.push_back({member.health, member.spellPoints, member.recoverySecondsRemaining,
-            member.classResource, member.classAbilities.whirlwindSeconds});
+            member.classResource, member.classAbilities.whirlwindSeconds,
+            uint8_t(member.rulesetState.runtime.comboPoints * 2)});
     }
 
     for (size_t buff = 0; buff < party.partyBuffs.size(); ++buff)
@@ -540,6 +544,7 @@ Party::Snapshot withoutCharacterVitals(Party::Snapshot party)
         member.spellPoints = 0;
         member.recoverySecondsRemaining = 0.0f;
         member.classResource = 0.0f;
+        member.rulesetState.runtime.comboPoints = 0;
         // What else runs with the host's clock. A guest's game does not need these between two whole states: the
         // times it shows of them are then a little old.
         member.healthRegenAccumulator = 0.0f;
@@ -673,7 +678,8 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
     // The pets' and Spirit Link's: none from an older host.
     const bool summonerVitals = !vitals.pets.empty() || !vitals.spiritLinkSeconds.empty();
 
-    if (vitals.members.size() != party.members.size() || vitals.characterBuffSeconds.size() != characterBuffCount * 2
+    if (std::ranges::any_of(vitals.members, [](const CharacterVitals::Member &m) { return m.comboHalves > 10; })
+        || vitals.members.size() != party.members.size() || vitals.characterBuffSeconds.size() != characterBuffCount * 2
         || vitals.spellCooldownSeconds.size() != spellCooldownCount
         || (summonerVitals && (vitals.pets.size() != party.summonedPets.size()
             || vitals.spiritLinkSeconds.size() != party.members.size())))
@@ -688,6 +694,7 @@ bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)
         party.members[member].recoverySecondsRemaining = vitals.members[member].recoverySecondsRemaining;
         party.members[member].classResource = vitals.members[member].classResource;
         party.members[member].classAbilities.whirlwindSeconds = vitals.members[member].whirlwindSeconds;
+        party.members[member].rulesetState.runtime.comboPoints = vitals.members[member].comboHalves * 0.5;
     }
 
     for (size_t buff = 0; buff < party.partyBuffs.size(); ++buff)

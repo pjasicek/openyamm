@@ -313,6 +313,9 @@ minds by `chooseMonsterTarget` (`game/gameplay/MonsterTargetChoice.h`), the same
 - **Else the nearest, in three dimensions,** and its present target stays until another is a quarter nearer, so two
   players at a like distance do not pass it to and fro. A player on the floor above is not near.
 
+A monster keeps the target of a melee swing until impact, even if a different player draws its attention during
+the wind-up. The swing misses if the target leaves. The monster can choose a new party after impact (CO-243).
+
 A charge is aimed at that party, any party's body stops it, and the party it ran into takes the hit. Indoors the
 rooms the other players stand in wake as the host's does.
 
@@ -938,7 +941,7 @@ Slice F without its last step: everything here ran on one PC. Two machines have 
 - Needing it is read from what every game knows of the others: hit points and the one condition shown (the dead
   for the raisings, the stoned for Stone to Flesh, a cure's condition, a wound for a heal); the lowest share of hit
   points first. A character with two ailments shows one, so a cure may be offered for the other only once the first
-  is gone.
+  is gone. When the ruleset also gives the spell a heal, a wound alone qualifies (MAW Remove Curse, CO-245).
 - A guest's game tries the cast on a stand-in as hurt and ailing as it knows that player to be, then asks the host.
 - The other players' faces in the panel are their own portrait art (`OtherPlayer::portraitTextureName`); protocol
   version 9.
@@ -1319,6 +1322,10 @@ The host puts the two together (`mergeGuestCharacter`): numbers such as health, 
 change on top of the guest's; a condition, a buff, an award or the bags that the world changed are the world's; the
 rest is the guest's. A result that was made before the host's last command for that player is dropped and the
 guest's game gets the character again.
+
+An Assassin earns combo points on the guest for melee and on the host for arrows. The host spends them on
+finishers. Protocol 33 carries these points in half-point units in both full live characters and vitals.
+The merge adds the host's change since the common revision. Saves still omit the combat counter (CO-244).
 
 **What a guest's player does, and which game works it out**
 

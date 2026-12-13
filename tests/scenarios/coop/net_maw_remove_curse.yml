@@ -1,0 +1,46 @@
+id: coop.net_maw_remove_curse
+title: MAW Remove Curse heals an injured teammate without a curse
+world: mm8
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  - new_game_flow:
+      start_map: d06.blv
+      ruleset: "maw:solo"
+      party:
+        members:
+          - name: Cleric
+            class: PriestLight
+            level: 30
+            endurance: 100
+            skills: [{name: SpiritMagic, level: 10, mastery: 3}]
+            spells: [49]
+            equipment: {}
+  - set_pose: {map: d06.blv, x: 296, y: -640, z: 0, yaw_degrees: 0, pitch: 0}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - name: Shade
+            class: Assassin
+            level: 35
+            endurance: 100
+            skills: [{name: Sword, level: 10, mastery: 2}]
+            equipment: {}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  # Behind the caster so the spell must pick a teammate automatically.
+  - console: {line: "coop pose 1 -104 -640 0"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop damage 1 150"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop mark 1"}
+  - cast_spell: {member_index: 0, spell_id: 49, skill: 10, mastery: 3, ui: true}
+  - advance_runtime: {seconds: 2}
+  # Passive regeneration alone returns 32 HP here.
+  - console: {line: "coop check 1 hp_lost < -75"}

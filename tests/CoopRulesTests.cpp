@@ -79,6 +79,22 @@ TEST_CASE("co-op: each player has their own open chest, and a chest that waits i
     CHECK_FALSE(waiting.holdsChest(5));
 }
 
+TEST_CASE("co-op: a melee swing keeps its victim until impact and misses if they leave")
+{
+    const PlayerId guest = 1;
+    const std::vector<MonsterTargetCandidate> both = {
+        MonsterTargetCandidate{LocalPlayer, 50.0f, 0.0f, 0.0f, true, false},
+        MonsterTargetCandidate{guest, 1500.0f, 0.0f, 0.0f, true, false},
+    };
+    bool impactTriggered = false;
+    CHECK(keepMeleeTarget(guest, both, impactTriggered));
+    CHECK_FALSE(impactTriggered);
+
+    CHECK_FALSE(keepMeleeTarget(guest, std::span(both).first(1), impactTriggered));
+    CHECK(impactTriggered);
+    CHECK_FALSE(keepMeleeTarget(guest, both, impactTriggered));
+}
+
 TEST_CASE("co-op: whom a monster fights among several players' parties")
 {
     const PlayerId guest = 1;

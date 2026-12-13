@@ -26,6 +26,28 @@ constexpr float MonsterThreatGameMinutes = 3.0f;
 // the hold (MMMerge's own multiplayer hands a monster to a player that much nearer in the same way).
 constexpr float MonsterHoldBreakDistance = 1600.0f;
 
+// A swing can still connect after its victim steps back. Keep that victim until impact so a change of
+// threat or distance cannot hand the blow to a different player. If the victim left, the swing misses.
+inline bool keepMeleeTarget(PlayerId victim, std::span<const MonsterTargetCandidate> candidates,
+                            bool &impactTriggered)
+{
+    if (impactTriggered)
+    {
+        return false;
+    }
+
+    for (const MonsterTargetCandidate &candidate : candidates)
+    {
+        if (candidate.player == victim)
+        {
+            return true;
+        }
+    }
+
+    impactTriggered = true;
+    return false;
+}
+
 // Whether a blow or missile of `striker` that hurt a monster at (x, y, z) gives the striker its hold: the monster
 // fights that player for MonsterThreatGameMinutes from the blow. `holder` is the player whose hold still runs, none
 // when it has run out. The blow counts when

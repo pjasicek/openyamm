@@ -229,6 +229,36 @@ bool readHeldItem(Engine::ByteReader &reader, std::optional<InventoryItem> &held
     return reader.ok();
 }
 
+// Combat counters travel with a live character in both directions, but never go into a save.
+void writeLiveCharacter(Engine::ByteWriter &writer, const Party::Snapshot &party)
+{
+    writer.block(SaveSections::encodeCharacters(party));
+    for (const Character &member : party.members)
+    {
+        writer.u8(uint8_t(member.rulesetState.runtime.comboPoints * 2));
+    }
+}
+
+bool readLiveCharacter(Engine::ByteReader &reader, Party::Snapshot &party)
+{
+    if (!SaveSections::decodeCharacters(reader.block(Coop::MaxBlockBytes), party) || !reader.ok()
+        || party.members.empty() || party.members.size() > Party::MaxMembers)
+    {
+        return false;
+    }
+
+    for (Character &member : party.members)
+    {
+        const uint8_t halves = reader.u8();
+        if (halves > 10)
+        {
+            return false;
+        }
+        member.rulesetState.runtime.comboPoints = halves * 0.5;
+    }
+    return reader.ok();
+}
+
 void writeVitals(Engine::ByteWriter &writer, const CharacterVitals &vitals)
 {
     writer.u8(uint8_t(vitals.members.size()));
@@ -240,6 +270,7 @@ void writeVitals(Engine::ByteWriter &writer, const CharacterVitals &vitals)
         writer.f32(member.recoverySecondsRemaining);
         writer.f32(member.classResource);
         writer.f32(member.whirlwindSeconds);
+        writer.u8(member.comboHalves);
     }
 
     for (float seconds : vitals.partyBuffSeconds)
@@ -297,6 +328,7 @@ CharacterVitals readVitals(Engine::ByteReader &reader)
         one.recoverySecondsRemaining = reader.f32();
         one.classResource = reader.f32();
         one.whirlwindSeconds = reader.f32();
+        one.comboHalves = reader.u8();
         vitals.members.push_back(one);
     }
 
@@ -2744,7 +2776,7 @@ void CoopSession::hostSendPartyState(HostPeer &peer)
     if (whole)
     {
         writeHeldItem(message, heldItem);
-        message.block(SaveSections::encodeCharacters(party));
+        writeLiveCharacter(message, party);
     }
     else
     {
@@ -2788,9 +2820,7 @@ void CoopSession::hostHandleCharacterPut(HostPeer &peer, Engine::ByteReader &rea
     // before it, until its character changed again).
     peer.putSerial = serial;
     peer.partyStateOwed = true;
-    const bool readable = readHeldItem(reader, heldItem)
-        && SaveSections::decodeCharacters(reader.block(Coop::MaxBlockBytes), put) && reader.ok()
-        && !put.members.empty() && put.members.size() <= Party::MaxMembers;
+    const bool readable = readHeldItem(reader, heldItem) && readLiveCharacter(reader, put);
     const auto base = std::find_if(peer.sentParties.begin(), peer.sentParties.end(),
         [baseRevision](const std::pair<uint32_t, Party::Snapshot> &sent) { return sent.first == baseRevision; });
 
@@ -5347,7 +5377,7 @@ std::vector<uint8_t> CoopSession::guestCharacterBytes() const
     const GameplayUiController::HeldInventoryItemState &held = m_session.gameplayUiController().heldInventoryItem();
     Engine::ByteWriter bytes;
     writeHeldItem(bytes, held.active ? std::optional<InventoryItem>(held.item) : std::nullopt);
-    bytes.block(SaveSections::encodeCharacters(characterForWire(pParty->characterSnapshot())));
+    writeLiveCharacter(bytes, characterForWire(pParty->characterSnapshot()));
     return bytes.bytes();
 }
 
@@ -5426,9 +5456,7 @@ void CoopSession::guestHandlePartyState(Engine::ByteReader &reader)
     std::optional<InventoryItem> heldItem;
     Party::Snapshot character;
 
-    if (!readHeldItem(reader, heldItem)
-        || !SaveSections::decodeCharacters(reader.block(Coop::MaxBlockBytes), character) || !reader.ok()
-        || character.members.empty() || character.members.size() > Party::MaxMembers)
+    if (!readHeldItem(reader, heldItem) || !readLiveCharacter(reader, character))
     {
         return;
     }

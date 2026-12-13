@@ -3196,7 +3196,10 @@ void keepUnsavedCharacterState(Character &member, const Character &before)
     // The length of the recovery under way, for the solo HUD: the longest seen since the member was last ready.
     member.recoveryTotalSeconds = member.recoverySecondsRemaining > 0.0f
         ? std::max(before.recoveryTotalSeconds, member.recoverySecondsRemaining) : 0.0f;
+    // Combo points are shared by the two games. The remaining runtime state stays local.
+    const double comboPoints = member.rulesetState.runtime.comboPoints;
     member.rulesetState.runtime = before.rulesetState.runtime;
+    member.rulesetState.runtime.comboPoints = comboPoints;
     // A class bar's hold after its last fight.
     member.classResourceIdleSeconds = before.classResourceIdleSeconds;
     member.classResourceSecondGained = before.classResourceSecondGained;

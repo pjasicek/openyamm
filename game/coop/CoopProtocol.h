@@ -11,7 +11,8 @@ namespace OpenYAMM::Game::Coop
 // why both games must be the same build: the admission compares ProtocolVersion and the save version.
 // 30: the pets' Aggressive stance (PetMode 3, PetCommand 5; MULTIPLAYER_OPEN_ITEMS.md CO-240).
 // 32: Guardian Angel vitals and temple return, spell HUD effects and Finger of Death's beam.
-constexpr uint32_t ProtocolVersion = 32;
+// 33: Assassin combo points in CharacterPut, PartyState and PartyVitals.
+constexpr uint32_t ProtocolVersion = 33;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a

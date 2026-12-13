@@ -89,6 +89,8 @@ struct CharacterVitals
         // Whirlwind's time left (ClassAbilityState::whirlwindSeconds): the host's clock runs it, and a guest's game
         // strikes its spins by it.
         float whirlwindSeconds = 0.0f;
+        // An Assassin's arrow earns half a point.
+        uint8_t comboHalves = 0;
 
         bool operator==(const Member &) const = default;
     };

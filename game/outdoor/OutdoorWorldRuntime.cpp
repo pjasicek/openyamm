@@ -14441,12 +14441,22 @@ Party *OutdoorWorldRuntime::swapActingParty(Party *pParty)
 
 void OutdoorWorldRuntime::assignActorPartyPlayers()
 {
+    const auto meleeSwing = [](const MapActorState &actor)
+    {
+        return actor.aiState == ActorAiState::Attacking
+            && actor.animation == ActorAnimation::AttackMelee;
+    };
+
     if (m_guestBodies.empty())
     {
         if (m_actorPartyPlayersAssigned)
         {
             for (MapActorState &actor : m_mapActors)
             {
+                if (actor.partyPlayer != LocalPlayer && meleeSwing(actor))
+                {
+                    actor.attackImpactTriggered = true;
+                }
                 actor.partyPlayer = LocalPlayer;
             }
 
@@ -14464,6 +14474,11 @@ void OutdoorWorldRuntime::assignActorPartyPlayers()
     for (size_t actorIndex = 0; actorIndex < m_mapActors.size(); ++actorIndex)
     {
         MapActorState &actor = m_mapActors[actorIndex];
+        if (meleeSwing(actor) && keepMeleeTarget(actor.partyPlayer, candidates, actor.attackImpactTriggered))
+        {
+            continue;
+        }
+
         const std::optional<PlayerId> threat = m_gameMinutes < actor.threatUntilGameMinutes
             ? std::optional<PlayerId>(actor.threatPlayer) : std::nullopt;
         const PlayerId chosen = chooseMonsterTarget(

@@ -142,6 +142,9 @@ They fail in code this work did not change. Nobody has confirmed them against a 
 
 | Id | Item | Closed |
 | --- | --- | --- |
+| CO-245 | **MAW Remove Curse overlooked a wounded teammate without a curse.** | 2026-12-13. Aimed and automatic targeting consult the caster's rules for healing as well as the condition. `net_maw_remove_curse.yml` |
+| CO-244 | **A guest Assassin and the host disagreed on available combo points.** | 2026-12-13. Protocol 33 carries half points in live characters and vitals. The merge accounts for guest melee gains, host projectile gains and finisher costs. `net_maw_assassin_combo.yml` and `CoopNetTests.cpp` |
+| CO-243 | **A monster could land a melee swing on a different player down the hall.** | 2026-12-13. Indoors and outdoors the monster keeps the original party until impact. The swing misses if that player leaves. `net_melee_target_indoor.yml` and `CoopRulesTests.cpp` |
 | CO-120 | **On an indoor map a house served the host when a guest asked** (CO-119's twin, found by the audit of 2026-11-20) | 2026-11-20. `IndoorGameView::buildDialogContext` takes the world's party. `net_guest_house_services_indoor.yml` |
 | CO-121 | **Outdoors a guest's corpse click and its context-action pickup looted into the host's bags** (`tryActivateActorInspectEvent`, `tryActivateWorldItemInspectEvent`) | 2026-11-20. They take the world's acting party. Read and fixed; no scenario of its own |
 | CO-122 | **A guest's Town Portal or beacon recall took its game to the other map alone:** the try of the cast left the move in the guest's own event state | 2026-11-20. The try leaves no move behind (`PlayerCommands::castSpellAsGuest`). Read and fixed; not run |

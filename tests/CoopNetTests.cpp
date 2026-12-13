@@ -676,6 +676,31 @@ TEST_CASE("co-op net: a lobby lists a host's session and finds a joining game a 
     CHECK((pGuest->joinFailure() == Engine::JoinFailure::NoSuchSession));
 }
 
+TEST_CASE("co-op net: Assassin combo points earned on both games add up once and a finisher spends them")
+{
+    Party::Snapshot base = oneCharacter(60, 500);
+    base.members[0].rulesetState.runtime.comboPoints = 2;
+    Party::Snapshot host = base;
+    host.members[0].rulesetState.runtime.comboPoints += 0.5;
+    Party::Snapshot guest = base;
+    guest.members[0].rulesetState.runtime.comboPoints += 1;
+    const Party::Snapshot merged = mergeGuestCharacter(base, host, guest);
+    CHECK(merged.members[0].rulesetState.runtime.comboPoints == 3.5);
+
+    CharacterVitals vitals = takeCharacterVitals(merged);
+    REQUIRE(vitals.members.size() == 1);
+    CHECK(vitals.members[0].comboHalves == 7);
+    REQUIRE(applyCharacterVitals(guest, vitals));
+    CHECK(guest.members[0].rulesetState.runtime.comboPoints == 3.5);
+
+    host = merged;
+    host.members[0].rulesetState.runtime.comboPoints -= 3;
+    CHECK(mergeGuestCharacter(merged, host, guest).members[0].rulesetState.runtime.comboPoints == 0.5);
+    vitals.members[0].comboHalves = 11;
+    CHECK_FALSE(applyCharacterVitals(guest, vitals));
+    CHECK(guest.members[0].rulesetState.runtime.comboPoints == 3.5);
+}
+
 TEST_CASE("co-op net: a character's vitals travel alone and go back into the same character")
 {
     Party::Snapshot party = oneCharacter(60, 500);

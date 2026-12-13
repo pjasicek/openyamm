@@ -1,0 +1,61 @@
+id: coop.net_maw_assassin_combo
+title: A guest Assassin can spend melee combo points on Blades once
+world: mm8
+mode: faithful
+tags: [coop, maw, regression]
+steps:
+  - new_game_flow:
+      start_map: d06.blv
+      ruleset: "maw:solo"
+      party:
+        members:
+          - name: Cleric
+            class: Cleric
+            level: 30
+            endurance: 100
+            skills: [{name: SpiritMagic, level: 8, mastery: 2}]
+            equipment: {}
+  - set_pose: {map: d06.blv, x: 296, y: -640, z: 0, yaw_degrees: 0, pitch: 0}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "maw:solo"
+      party:
+        members:
+          - name: Shade
+            class: Assassin
+            level: 35
+            endurance: 100
+            accuracy: 500
+            skills: [{name: Sword, level: 10, mastery: 2}, {name: EarthMagic, level: 12, mastery: 4},
+                     {name: FireMagic, level: 100, mastery: 4}]
+            spells: [39]
+            equipment: {}
+    game: guest
+  - grant_item: {item_id: 1, equip: mainhand}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop pose 1 -104 -640 0"}
+  - advance_runtime: {seconds: 1}
+  - spawn_actor: {monster_id: 150, near_player: 1}
+  - console: {line: "actor immobile last on"}
+  - advance_runtime: {seconds: 1}
+  # Melee earns the points on the guest. The host resolves Blades and charges three of the five possible points.
+  - party_attack: {actor_index: last, member_index: 0, count: 8, report: true}
+    game: guest
+  - advance_runtime: {seconds: 0.6}
+  - cast_spell: {member_index: 0, spell_id: 39, skill: 12, mastery: 4, actor_index: last}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - cast_spell:
+      member_index: 0
+      spell_id: 39
+      skill: 12
+      mastery: 4
+      actor_index: last
+      expect: refused
+      expect_status_text: "Not enough combo points"
+    game: guest
