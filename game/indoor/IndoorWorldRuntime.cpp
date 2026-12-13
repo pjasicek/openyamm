@@ -25984,7 +25984,7 @@ bool IndoorWorldRuntime::checkMonstersKilled(
         switch (static_cast<EvtActorKillCheck>(checkType))
         {
             case EvtActorKillCheck::Any:
-                matches = true;
+                matches = actor.summonerMemberIndex < 0;
                 break;
 
             case EvtActorKillCheck::Group:

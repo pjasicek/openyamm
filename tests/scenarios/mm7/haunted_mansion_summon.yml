@@ -1,0 +1,30 @@
+id: mm7.haunted_mansion_summon
+title: Finish the Haunted Mansion quest with a summoned wisp still alive
+world: mm7
+mode: faithful
+tags: [mm7, events, quests, maw, regression]
+steps:
+  - new_game_flow:
+      start_map: 7out03.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+  - speak_npc: {source_id: 382}
+  - select_topic: {action_id: 823}
+  - assert: {qbit_set: [546]}
+  - press_action: {action: cancel_dialog}
+  - load_map: {map: 7d37.blv}
+  # The leave event must still refuse credit while the mansion's undead live.
+  - execute_event: {id: 2}
+  - assert: {qbit_clear: [652]}
+  - damage_actor: {all: true, amount: 100000000}
+  - cast_spell: {member_index: 0, spell_id: 82, skill: 4, mastery: 2}
+  - assert:
+      actor_count: {monster_id: 97, min: 1}
+  - execute_event: {id: 501}
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - assert: {map: out11.odm, qbit_set: [652]}
+  - load_map: {map: 7out03.odm}
+  - speak_npc: {source_id: 382}
+  - select_topic: {action_id: 824}
+  - assert: {qbit_clear: [546]}

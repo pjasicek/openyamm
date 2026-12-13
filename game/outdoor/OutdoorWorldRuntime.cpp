@@ -25652,7 +25652,7 @@ bool OutdoorWorldRuntime::checkMonstersKilled(
         switch (checkType)
         {
             case static_cast<uint32_t>(EvtActorKillCheck::Any):
-                matches = true;
+                matches = actor.summonerMemberIndex < 0;
                 break;
 
             case static_cast<uint32_t>(EvtActorKillCheck::Group):
