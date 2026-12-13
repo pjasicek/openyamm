@@ -691,6 +691,26 @@ TEST_CASE("The minimap cluster's plate, studs, medallions and tags keep clear of
         CHECK(icon.centerY() == doctest::Approx(stud.centerY()));
     }
 
+    // The full hit boxes on the lower arc stay separate even when some buttons are hidden.
+    for (size_t count = 1; count <= 3; ++count)
+    {
+        for (size_t slot = 0; slot < count; ++slot)
+        {
+            const Rect button = MinimapCluster::lowerButton(slot, count, 26.0f);
+            const Rect mirror = MinimapCluster::lowerButton(count - 1 - slot, count, 26.0f);
+            CHECK(button.centerX() + mirror.centerX() == doctest::Approx(2 * MinimapCluster::CenterX));
+            CHECK(button.centerY() == doctest::Approx(mirror.centerY()));
+            CHECK(std::hypot(button.centerX() - MinimapCluster::CenterX, button.centerY() - MinimapCluster::CenterY)
+                == doctest::Approx(MinimapCluster::MapRadius + 14.0f));
+            CHECK_FALSE(overlaps(button, zoomOut));
+            CHECK_FALSE(overlaps(button, zoomIn));
+            if (slot > 0)
+            {
+                CHECK(button.x + button.width <= MinimapCluster::lowerButton(slot - 1, count, 26.0f).x);
+            }
+        }
+    }
+
     const Rect skull = MinimapCluster::skullMedallion();
     const Rect hero = MinimapCluster::heroMedallion();
     // The skull's top 2.5 units under the plate (the user asked for the medallions high up), the doll under it.

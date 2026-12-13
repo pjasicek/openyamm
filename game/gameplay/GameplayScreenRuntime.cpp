@@ -799,7 +799,7 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
     }
     // (A touch screen shows no command studs round the minimap: its menu ring holds them.)
     for (const char *pId : {"OutdoorTopBar", "ObsidianHeroBuffPanel", "ObsidianSkullBuffPanel",
-        "OutdoorMinimapFrame", "OutdoorFollowerToggle", "OutdoorGameplayBasebar",
+        "OutdoorMinimapFrame", "OutdoorGameplayBasebar",
         "OutdoorMobileSystemPanel", "OutdoorMobileActionPanel", "OutdoorMobileButtonQuickCast"})
     {
         append(pId);
@@ -815,8 +815,8 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
     }
     // The Summoner's pets: the Pet button (a tap is Attack, a long press the orders' ring) and a solo run's pet frames
     // (a tap opens the ring) under the unit frame, as far down as three frames and the buff rows above them reach.
-    const Party *pPetParty = partyReadOnly();
-    if (pPetParty != nullptr && !pPetParty->summonedPets().empty())
+    const Party *pParty = partyReadOnly();
+    if (pParty != nullptr && !pParty->summonedPets().empty())
     {
         append("OutdoorMobileButtonPet", GameplayTouchRole::HudLongPress);
         const std::optional<ResolvedHudLayoutElement> unitFrame =
@@ -828,14 +828,21 @@ std::vector<GameplayTouchControl> GameplayScreenRuntime::mobileTouchControls(int
                 unitFrame->y + PetHud::SoloFrameY * scale, 134 * scale, (3 * PetHud::SoloFramePitch + 30) * scale});
         }
     }
+    if (pParty != nullptr && pParty->npcFollowersActive())
+    {
+        append("OutdoorFollowerToggle");
+    }
     if (interactionState().followerPanelOpen)
     {
         append("OutdoorFollowerPanel");
     }
-    // The MM9 world's formation button (world.yml formations).
     if (GameplayFormationBuilder::available(*this))
     {
         append("Mm9FormationButton");
+    }
+    if (combatLogPanelShown())
+    {
+        append("CombatLogToggle");
     }
     if (turnBasedCombatRuntime().active())
     {
@@ -4614,16 +4621,13 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
             }
             break;
         }
-        // The tabs under the minimap and their icons line up from the right edge without gaps.
-        if (const std::optional<float> shift = minimapTabShift(pElement->id, screenWidth, screenHeight))
+        if (placeMinimapTab(pElement->id, screenWidth, screenHeight, *rect))
         {
-            rect->x += *shift;
             break;
         }
         if (pElement->id == "OutdoorMobileFlightPanel")
         {
-            // The tabs under the minimap (followers, formation, combat log) grow with the minimap's own size setting:
-            // the fly buttons keep below them.
+            // Reserve the original row's height so the flight controls stay put as buttons on the arc come and go.
             const std::optional<ResolvedHudLayoutElement> panel = uiRuntime().resolveHudLayoutElement(
                 pElement->id, screenWidth, screenHeight, 0, 0);
             const std::optional<ResolvedHudLayoutElement> tabs = uiRuntime().resolveHudLayoutElement(
@@ -4668,10 +4672,11 @@ std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRun
     return rect;
 }
 
-std::optional<float> GameplayScreenRuntime::minimapTabShift(
+bool GameplayScreenRuntime::placeMinimapTab(
     const std::string &layoutId,
     int screenWidth,
-    int screenHeight) const
+    int screenHeight,
+    ResolvedHudLayoutElement &rect) const
 {
     // Right to left, each in the next slot while it is shown: the followers' head (worlds with MM6-MM8 followers),
     // the formation button (MM9, or every world with the setting) and the combat log's sword.
@@ -4681,7 +4686,7 @@ std::optional<float> GameplayScreenRuntime::minimapTabShift(
 
     if (tab == Tabs.end())
     {
-        return std::nullopt;
+        return false;
     }
 
     const Party *pParty = partyReadOnly();
@@ -4689,20 +4694,21 @@ std::optional<float> GameplayScreenRuntime::minimapTabShift(
         GameplayFormationBuilder::available(*this), combatLogPanelShown()};
     const std::optional<ResolvedHudLayoutElement> own =
         uiRuntime().resolveHudLayoutElement(layoutId, screenWidth, screenHeight, 0, 0);
-    const std::optional<ResolvedHudLayoutElement> edge =
-        uiRuntime().resolveHudLayoutElement(Tabs.front(), screenWidth, screenHeight, 0, 0);
+    const std::optional<ResolvedHudLayoutElement> frame =
+        uiRuntime().resolveHudLayoutElement("OutdoorMinimapFrame", screenWidth, screenHeight, 0, 0);
 
-    if (!own || !edge)
+    const size_t index = size_t(tab - Tabs.begin());
+    if (!shown[index] || !own || !frame)
     {
-        return std::nullopt;
+        return false;
     }
 
-    // Each slot is the followers' tab wide with a two-unit gap; a smaller button sits in its slot's middle.
-    const size_t index = size_t(tab - Tabs.begin());
     const size_t slot = size_t(std::count(shown.begin(), shown.begin() + index, true));
-    const float pitch = edge->width + 2 * edge->scale;
-    const float x = edge->x - float(slot) * pitch + (edge->width - own->width) * 0.5f;
-    return x - own->x;
+    const size_t count = size_t(std::count(shown.begin(), shown.end(), true));
+    const MinimapCluster::Rect button = MinimapCluster::lowerButton(slot, count, own->width / frame->scale);
+    rect.x += frame->x + button.x * frame->scale - own->x;
+    rect.y += frame->y + button.y * frame->scale - own->y;
+    return true;
 }
 
 std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> GameplayScreenRuntime::minimapClusterRect(

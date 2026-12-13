@@ -468,9 +468,9 @@ public:
         float fallbackWidth,
         float fallbackHeight) const;
     std::optional<ResolvedHudLayoutElement> resolvePartyPortraitRect(int width, int height, size_t memberIndex) const;
-    // How far a tab under the minimap moves from its layout place (OutdoorFollowerToggle, Mm9FormationButton,
-    // CombatLogToggle): the shown ones line up from the right edge without gaps; none for any other element.
-    std::optional<float> minimapTabShift(const std::string &layoutId, int screenWidth, int screenHeight) const;
+    // Apply the same translation to a lower minimap button and its children.
+    bool placeMinimapTab(const std::string &layoutId, int screenWidth, int screenHeight,
+        ResolvedHudLayoutElement &rect) const;
     // Where the status cluster round the minimap (game/ui/MinimapClusterLayout.h) puts a top bar element or the clock
     // plate, and off a solo run a buff panel or a movement indicator; none for any other element.
     std::optional<ResolvedHudLayoutElement> minimapClusterRect(const std::string &layoutId, int screenWidth,

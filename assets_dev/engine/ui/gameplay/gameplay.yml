@@ -1965,17 +1965,17 @@ elements:
   width: 26
   height: 26
   asset:
-    default: obsidian_follower_toggle_normal
-    hover: obsidian_follower_toggle_hover
-    pressed: obsidian_follower_toggle_pressed
-    selected: obsidian_follower_toggle_selected
+    default: obsidian_touch_normal
+    hover: obsidian_touch_hover
+    pressed: obsidian_touch_pressed
+    selected: obsidian_touch_active
   children:
   - id: CombatLogToggleIcon
     anchor: top_left
-    offset_x: 3
-    offset_y: 3
-    width: 20
-    height: 20
+    offset_x: 5
+    offset_y: 5
+    width: 16
+    height: 16
     asset:
       default: obsidian_action_attack
   interactive: true
@@ -2063,10 +2063,10 @@ elements:
   width: 26
   height: 26
   asset:
-    default: obsidian_follower_toggle_normal
-    hover: obsidian_follower_toggle_hover
-    pressed: obsidian_follower_toggle_pressed
-    selected: obsidian_follower_toggle_selected
+    default: obsidian_touch_normal
+    hover: obsidian_touch_hover
+    pressed: obsidian_touch_pressed
+    selected: obsidian_touch_active
   children:
   - id: ObsidianFollowersHead
     anchor: top_left
@@ -2082,9 +2082,8 @@ elements:
     min: 0.5
     max: 8.0
   z_index: 220
-  notes: The head button (rightmost under the minimap, 2 units off the edge) toggles the original three-slot followers
-    panel. No separate followers text button. Its art is a whole button since 2026-12-07 (it was an edge tab, open on
-    the right, and the formation and combat-log buttons that share it looked cut off).
+  notes: The head toggles the three-slot followers panel. The runtime centers the visible buttons on the minimap's
+    lower rim and keeps their full 26 x 26 hit areas. The original row reserves space above the flight controls.
 - id: Mm9FormationButton
   scale_group: minimap
   anchor: top_right
@@ -2093,20 +2092,17 @@ elements:
   width: 26
   height: 26
   asset:
-    default: obsidian_follower_toggle_normal
-    hover: obsidian_follower_toggle_hover
-    pressed: obsidian_follower_toggle_pressed
-    selected: obsidian_follower_toggle_selected
+    default: obsidian_touch_normal
+    hover: obsidian_touch_hover
+    pressed: obsidian_touch_pressed
+    selected: obsidian_touch_active
   interactive: true
   anchor_space: screen
   scale:
     min: 0.5
     max: 8.0
   z_index: 220
-  notes: 'The MM9 world''s formation button (level_generation/ui/mm9_formation_20261106), in the followers'' place
-    (hidden in MM9): the followers'' tab frame, as the combat log''s sword, with a 3 x 3 grid of brass diamonds, the
-    front rank gold (Discord: the three tabs matched in size and frame). Opens the formation builder
-    (mm9_formation.yml); shown with world.yml formations. Drawn by GameplayFormationBuilder.'
+  notes: GameplayFormationBuilder draws the nine diamonds on this button when formations are enabled.
 - id: OutdoorFollowerPanel
   scale_group: minimap
   anchor_space: screen

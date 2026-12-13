@@ -114,6 +114,13 @@ inline Rect commandIcon(size_t index)
     return {stud.centerX() - StudIconSize * 0.5f, stud.centerY() - StudIconSize * 0.5f, StudIconSize, StudIconSize};
 }
 
+// Followers, formation and combat log, right to left between the zoom buttons. Centre the visible set at six o'clock.
+inline Rect lowerButton(size_t slot, size_t count, float diameter)
+{
+    const float angle = 90.0f + 30.0f * (float(slot) - (float(count) - 1.0f) * 0.5f);
+    return onRim(angle, MapRadius + diameter * 0.5f + 1.0f, diameter);
+}
+
 // Today's skull and armour-doll panels, each in a 33-unit brass medallion on the left rim (the user asked for bigger
 // icons and a thinner rim than the mockup's 30 units at 7.5 %): the skull high up, its top 2.5 units under the plate's
 // left end, the doll under it, both clear of the "-" zoom button. Each shows while a buff of its own is active.
