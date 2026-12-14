@@ -1,0 +1,7 @@
+# CombatFloatingText draws amounts and the translated word for a miss at 64px.
+file: korean.ttf
+metrics: freetype
+logical_height: 64
+baseline: 48
+encoding: utf-8
+characters_file: combat_numbers.charset.txt
