@@ -21,7 +21,8 @@ OpenYAMM uses the initial roster and reserves its Solo checkbox for dedicated So
 | Austerity chance-based crowd control | Triple duration except Stun | Normal duration |
 
 `MawExperienceRules::prepareNewParty` marks the starting hero. `Party::recruitmentLocked` keeps companions
-out of the party and leaves recruits at their original locations. Dismissing companions later cannot
+out of the party. Accepted companions wait at the Adventurer's Inn. Double-click a portrait, then click
+a pack item or piece of equipment to move it to the hero. Dismissing companions later cannot
 start the challenge. Older saves stay recruitable. Converting to dedicated Solo clears the flag and
 refreshes resources. No challenge effects apply in dedicated Solo or Standard.
 

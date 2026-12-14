@@ -947,7 +947,7 @@ TEST_CASE("MAW's crowd-control and Elementalist mana costs stop at 65000 (FSPS-2
     options.challengeMode = RulesetChallengeMode::Austerity;
     MawRules rules(options, MawMapLevels{});
     Character elementalist = auditMember("Elementalist", 100);
-    // The exponential Austerity curve can reach the limit even after the cast share.
+    // The exponential Austerity curve reaches the mana limit.
     for (const char *pSchool : {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic"})
     {
         elementalist.skills[pSchool] = {pSchool, 300, SkillMastery::Grandmaster};

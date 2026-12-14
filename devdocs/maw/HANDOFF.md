@@ -1,6 +1,11 @@
 # MAW ruleset: implementation handoff
 
-Latest sync (2026-12-12) [MAW `3c6c990f`](UPSTREAM_SYNC_3c6c990f.md) covers the one-hero party rules and save version 224.
+Latest sync (2026-12-13) [MAW `d85841ce`](UPSTREAM_SYNC_d85841ce.md) covers Ascension, Mana Shield, Meditation and Resurrection.
+
+On 2026-12-14 temple donations and Solo scroll auras were aligned with that revision. MM8-Rel at `0x4b8078`
+(MMMerge's MM8 at `0x4b5b74`) grants spell 86 every `1 + (zero-based day of month % 7)` donations by a member.
+Reputation plays no part. `zzMaw-Spells.lua` lines 3009–3075 and 3170–3171 end a temple aura on leaving the map
+and a scroll aura on entering another outdoor map. See `tests/scenarios/rulesets/maw_temple_and_scroll_auras.yml`.
 
 Start here when picking up the MAW work in a new session. This file states what was decided, what to build in which
 order, how to check each step, and when to stop and ask the user. The analysis behind it is in [README.md](README.md)
@@ -308,7 +313,7 @@ for a reader change, a test of the older layout.
   game captures). Build natively only after approval, then add native captures to the README. Text must stay
   readable at 1600x900; the user asks for stronger fonts (Alegreya SemiBold for small text, Fondamento for titles).
 - MAW is the truth at `/home/pjasicek/github/Maw-Mod-MMMerge`: ported from `ef23ee17`, synced to `8fbb48d1`,
-  `8967ae88`, `7ddb228c`, `88a9d7b4`, `37601b87` and `3c6c990f` (UPSTREAM_SYNC_*.md list what each sync changed). `reference/Maw-Mod-MMMerge` is an
+  `8967ae88`, `7ddb228c`, `88a9d7b4`, `37601b87`, `3c6c990f` and `d85841ce` (UPSTREAM_SYNC_*.md list what each sync changed). `reference/Maw-Mod-MMMerge` is an
   older clone with other formulas: never audit against it. Follow MAW's code over its README and texts. Each
   deliberate difference gets a DEVIATIONS row; never copy MAW Lua.
 - MAW behaviour goes behind a rules hook (`game/rules/*Rules.h`, MAW in `game/rules/maw/`) whose Standard default
@@ -358,7 +363,7 @@ for a reader change, a test of the older layout.
 | Where the choice lives | **Continent screen plus a Rules panel**: a Standard/MAW switch above the three continent cards; "Rules…" opens one panel with difficulty, progression, challenge mode, randomizer and preferences ([README.md](README.md) §4.1) |
 | Difficulty changes | **Like MAW**: changeable during play from an in-game "Current game" page, except that Nightmare and the challenge modes lock. A change must invalidate cached per-actor monster stats |
 | First target | **A playable MAW: phases 1–7** ([README.md](README.md) §4.6). Phases 8 (content) and 9 (challenge modes, randomizer) come after |
-| MAW version | Port the behaviour of MAW commit `ef23ee17` (`/home/pjasicek/github/Maw-Mod-MMMerge`), since synced to [`3c6c990f`](UPSTREAM_SYNC_3c6c990f.md). Follow the code, not MAW's README |
+| MAW version | Port the behaviour of MAW commit `ef23ee17` (`/home/pjasicek/github/Maw-Mod-MMMerge`), since synced to [`d85841ce`](UPSTREAM_SYNC_d85841ce.md). Follow the code, not MAW's README |
 | MAW bugs | Default: fix each bug listed in [README.md](README.md) §6 and in the specs, and record it as a deviation (§4). Ask the user only where a fix changes balance noticeably |
 | Crafting (2026-10-23) | The Mirror copies no artifacts; the Emerald of Power sells; every magic shop may stock crafting items (alchemists too until 2026-11-13, when the user took them out: alchemists sell potions and reagents only); dimension-map drops get 4/3/2 affixes at 10/20/70 %; Doom's caps use exact arithmetic (138); the Workbench opens from the inventory only; crafting is instant and Apply ×N runs the whole batch; our own crafting item icons through the icon pipeline |
 

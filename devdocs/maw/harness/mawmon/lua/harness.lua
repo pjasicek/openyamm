@@ -1,4 +1,4 @@
--- MAW 3c6c990f balance-model harness (Lua 5.4 with Lua 5.1/MMExt shims).
+-- MAW d85841ce balance-model harness (Lua 5.4 with Lua 5.1/MMExt shims).
 -- usage: lua harness.lua <maw_root> <bolster> <mode> <insanity> <madness> <trueNightmare> <austerity>
 --                        <partyCount> <buffTable: spells|mapping> <statEffectRounding: trunc|round> [levels...]
 local ROOT = arg[1]
@@ -71,16 +71,16 @@ chunk(G .. "zzMaw-Items.lua", 2191, 2191)      -- LEGENDARY19_ENCHANT_MULT
 chunk(G .. "zzMaw-Items.lua", 4402, 4402)      -- fireAuraDamage
 chunk(G .. "zzMaw-Items.lua", 1481, 1481)      -- slotMult (statEnchantPower reads the ring's)
 chunk(G .. "zzMaw-Spells.lua", 83, 85)         -- getHealPersonalityBonus
-chunk(G .. "zzMaw-Spells.lua", 2393, 2397)     -- ascendHealingValues
-chunk(G .. "zzMaw-Spells.lua", 2658, 2679)     -- getBaseHealingSpells
-chunk(G .. "zzMaw-Spells.lua", 2958, 2994)     -- GetBuffMultiplier, GetBuffStatPct, buffPower
-chunk(G .. "zzMaw-Spells.lua", 2510, 2516)     -- getPersonalityManaCostMult
+chunk(G .. "zzMaw-Spells.lua", 2405, 2409)     -- ascendHealingValues
+chunk(G .. "zzMaw-Spells.lua", 2670, 2691)     -- getBaseHealingSpells
+chunk(G .. "zzMaw-Spells.lua", 2970, 3006)     -- GetBuffMultiplier, GetBuffStatPct, buffPower
+chunk(G .. "zzMaw-Spells.lua", 2522, 2528)     -- getPersonalityManaCostMult
 chunk(G .. "zzMaw-Items.lua", 2180, 2180)      -- SPELL_HASTE_ENCHANT_MULT
 chunk(G .. "zzMaw-Items.lua", 4750, 4758)      -- spell enchant shares
 if cfg.buff == "mapping" then
   chunk("Scripts/Global/zzMaw_Mapping.lua", 36, 56)  -- the table AfterLoadMap installs on every map load
 end
-chunk("Scripts/Modules/MawCore/Formulas.lua", 1, 650)
+chunk("Scripts/Modules/MawCore/Formulas.lua", 1)
 chunk("Scripts/Modules/MawCore/ItemLevel.lua", 1, 87)
 chunk(G .. "zzzMaw_Experience.lua", 7, 45)     -- calcLevel / calcExp
 chunk(G .. "zzMaw-Monsters.lua", 5, 25)        -- bolsteredLevel, MawTierB
@@ -88,7 +88,7 @@ chunk(G .. "zzMaw-Monsters.lua", 770, 801)     -- density tables, GetMonsterExpM
 -- encStrUp selection done in zzMaw-Items.lua:895-901 (BeforeLoadMap)
 encStrUp = vars.AusterityMode and encStrUpAusterity or encStrUpNormal
 -- Estimates.lua with its locals exported for the golden table
-chunk("Scripts/Modules/MawCore/Estimates.lua", 1, 955, [[
+chunk("Scripts/Modules/MawCore/Estimates.lua", 1, nil, [[
 EXPORT = {armor = estimateArmorClass, res = estimateResistance, enchRes = estimateEnchantResistance,
   hit = estimateChanceToGetHit, phys = estimatePhysicalDamageTaken, magic = estimateMagicDamageTaken,
   leg = estimateLegendaryDamageTaken, cover = coverMultiplier, worn = estimateWornArmor}

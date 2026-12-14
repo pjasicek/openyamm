@@ -946,16 +946,10 @@ end)
 ReplaceGlobalEvent(850, "MMMerge Arch Druid promotion cross-path", function()
     if not MM7.AnyQBit({1613, 1614}) then
         MM7.PromotionMessage(Game.NPCText[1152])
-        return
-    end
-
-    if MM7.CheckPromotionSide(611, 612, Game.NPCText[1156], Game.NPCText[1158], Game.NPCText[1157]) then
-        SetQBit(QBit(566))
-        evt.SetNPCTopic(389, 1, 851)
-        return
-    end
-
-    if IsQBitSet(QBit(612)) then
+    elseif not MM7.AnyQBit({611, 612}) then
+        MM7.PromotionMessage(Game.NPCText[1157])
+    else
+        MM7.PromotionMessage(Game.NPCText[1156])
         SetQBit(QBit(566))
         evt.SetNPCTopic(389, 1, 851)
     end
@@ -984,16 +978,10 @@ end)
 ReplaceGlobalEvent(852, "MMMerge Warlock promotion cross-path", function()
     if not MM7.AnyQBit({1613, 1614}) then
         MM7.PromotionMessage(Game.NPCText[1162])
-        return
-    end
-
-    if MM7.CheckPromotionSide(612, 611, Game.NPCText[1161], Game.NPCText[1164], Game.NPCText[1163]) then
-        SetQBit(QBit(567))
-        evt.SetNPCTopic(390, 0, 853)
-        return
-    end
-
-    if IsQBitSet(QBit(611)) then
+    elseif not MM7.AnyQBit({611, 612}) then
+        MM7.PromotionMessage(Game.NPCText[1163])
+    else
+        MM7.PromotionMessage(Game.NPCText[1161])
         SetQBit(QBit(567))
         evt.SetNPCTopic(390, 0, 853)
     end

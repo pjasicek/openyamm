@@ -966,16 +966,15 @@ const SpellCoefficients *spellCoefficients(int spellId)
 
 double spellEnchantScale(const MawRules &rules, const Character &caster, int spellId, SkillMastery mastery)
 {
-    const double share = mawCasterAscensionShare(rules, caster, spellId);
     if (rules.options().challengeMode != RulesetChallengeMode::Austerity)
     {
         if (const SpellCoefficients *pRow = spellCoefficients(spellId))
         {
             const size_t index = size_t(std::clamp(int(mastery), 1, 4) - 1);
-            return share * (pRow->base[index] + pRow->scaling[index]) / 2;
+            return (pRow->base[index] + pRow->scaling[index]) / 2;
         }
     }
-    return share * std::pow(1.015, mawAscension(rules, caster, MawAscensionUse::Damage).skill)
+    return mawAscensionRecoveryMultiplier(mawAscension(rules, caster, MawAscensionUse::Damage).skill)
         / (isAreaSpell(spellId) ? 2.5 : 1);
 }
 
@@ -1145,7 +1144,7 @@ MawCombatRules::MawCombatRules(MawRules &rules)
             // Legendary 17: a physical blow, or any missile or spell, adds 2 % of the monster's current HP through
             // its physical resistance; half for arrows and area spells, and a Carnage arrow's share of that (MAW
             // 96daa328); at the weapon's speed multiplier, an arrow's at the bow's, a Death Knight's or Assassin's
-            // spell at the melee one, other spells x 1.015^Learning (DM:1045-1068). A blaster shot (energy) counts as a
+            // spell at the melee one, other spells x Ascension recovery. A blaster shot (energy) counts as a
             // spell.
             if (mawWearsLegendaryAffix(*pAttacker, LegendaryHealthDamage) && hit.pItemTable != nullptr
                 && (hit.pMissileAttacker != nullptr || hit.type == CombatDamageType::Physical))
@@ -1175,8 +1174,8 @@ MawCombatRules::MawCombatRules(MawRules &rules)
                 }
                 else
                 {
-                    extra *= std::pow(1.015, skillLevel(*pAttacker, "Learning"))
-                        * mawCasterAscensionShare(m_rules, *pAttacker, hit.missileSpellId);
+                    extra *= mawAscensionRecoveryMultiplier(
+                        mawAscension(m_rules, *pAttacker, MawAscensionUse::LegendaryEffect).skill);
                 }
 
                 hit.amount += int(mawRound(extra));
@@ -1959,7 +1958,7 @@ double mawLegendaryDamageTakenStack(const MawRules &rules, const Character &atta
     }
     else
     {
-        speed = std::pow(1.015, skillLevel(attacker, "Learning")) * mawCasterAscensionShare(rules, attacker, spellId);
+        speed = mawAscensionRecoveryMultiplier(mawAscension(rules, attacker, MawAscensionUse::LegendaryEffect).skill);
     }
 
     return speed * (carnageArrow ? 0.25 : arrow ? 0.5 : 1);
@@ -2521,32 +2520,10 @@ MawPowerReport mawPowerReport(
             (damage * (1 + std::min(spellCrit.chance, 1.0) * (spellCrit.multiplier - 1)) + extra)
             / (std::max(1, recovery) / 100.0) * std::max(spellCrit.chance, 1.0));
     }
-    else if (const std::optional<MawHealSpell> heal = pSpell != nullptr && school
-                 ? mawHealSpell(uint32_t(pSpell->id),
-                       std::max(skillMastery(character, *school), SkillMastery::Normal),
-                       mawModelConfig(rules.options(), partyCount).insanityMode)
-                 : std::nullopt)
+    else if (pSpell != nullptr && school && mawSpellCategory(pSpell->id) == MawSpellCategory::Heal)
     {
-        // A heal shows its healing per second: base + skill x per point, raised by Personality, plus the weapons'
-        // enchantments as a spell carries them; heals do not crit here (calcPowerVitality's healingSpells branch).
+        // Heals have no spellPowers entry, so GetSpellEnchantMult gives them no weapon damage.
         const SkillMastery mastery = std::max(skillMastery(character, *school), SkillMastery::Normal);
-        const double healing = (heal->base + skillLevel(character, *school) * heal->perPoint)
-            * (1 + sheet.personality.actual / std::min(1000.0 + 3 * character.level, 4000.0));
-        double extra = 0;
-
-        for (const HeldWeapon &weapon : heldWeapons(character, itemTable, true, true))
-        {
-            extra += weaponFireAuraDamage(rules, character, weapon, false, partyCount, true);
-
-            if (const std::optional<std::pair<CombatDamageType, double>> enchant =
-                    weaponEnchantDamage(rules, character, itemTable, weapon, true, partyCount, nullptr))
-            {
-                extra += enchant->second;
-            }
-        }
-
-        const double share = mawCasterAscensionShare(rules, character, uint32_t(pSpell->id));
-        extra *= std::pow(1.015, mawAscension(rules, character, MawAscensionUse::Damage).skill) * share;
         CharacterSpellCast cast;
         cast.pCaster = &character;
         cast.pItemTable = &itemTable;
@@ -2558,7 +2535,8 @@ MawPowerReport mawPowerReport(
         cast.partyCount = partyCount;
         const int recovery =
             rules.gameRules().spells.recoveryTicks(cast, spellNumbersAtMastery(*pSpell, mastery).recoveryTicks);
-        report.spell = mawRound((healing * share + extra) / (std::max(1, recovery) / 100.0));
+        const int healing = rules.gameRules().spells.healAmount(cast).value_or(0);
+        report.spell = mawRound(healing / (std::max(1, recovery) / 100.0));
     }
 
     return report;
@@ -2618,15 +2596,6 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
     MawSpellBase tableDice = {double(spell.damageDiceMin), double(spell.damageDiceSides), double(spell.damageBase)};
     const double ascension = mawAscension(rules, caster, MawAscensionUse::Damage).skill;
 
-    // Each cast rolls its share of MAW's damage, as it no longer slows with Ascension (mawCasterAscensionShare).
-    const double share = mawCasterAscensionShare(rules, caster, uint32_t(spell.id));
-    const auto shared = [share](MawSpellDice dice)
-    {
-        dice.diceMax = std::max(dice.diceMin, int(mawRound(dice.diceMax * share)));
-        dice.add = int(mawRound(dice.add * share));
-        return dice;
-    };
-
     // Austerity starts from the Grandmaster table, with fractional dice until the final rounding.
     if (pRow != nullptr && spell.grandmasterManaCost > 0)
     {
@@ -2638,7 +2607,7 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
     // casters who may focus have no Elementalist stacks.
     if (mawFocusedCast(rules, caster, uint32_t(spell.id)))
     {
-        return shared(mawFocusedSpellDice(tableDice, ascension, empowerMultiplier));
+        return mawFocusedSpellDice(tableDice, ascension, empowerMultiplier);
     }
 
     // Austerity's Ascension spell formula adds the trained level of the spell's own school, items not counted (an
@@ -2675,12 +2644,12 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
     }
     else
     {
-        // Arcane and restored spells use their own dice with Ascension.
-        dice = mawAscendedSpellDice(
-            {spell.damageDiceMin, spell.damageDiceSides, spell.damageBase}, ascension, empowerMultiplier);
+        // Arcane and restored spells have no mastery rows. Apply MAW's reference growth to their own dice.
+        const auto [base, die] = rules.model(1).spellGrowth(ascension);
+        dice.diceMin = int(mawRound(tableDice.diceMin * empowerMultiplier));
+        dice.diceMax = std::max(dice.diceMin, int(mawRound(tableDice.diceMax * empowerMultiplier * die)));
+        dice.add = int(mawRound(tableDice.add * empowerMultiplier * base));
     }
-
-    dice = shared(dice);
 
     // An Elementalist's stacks grow the dice and the flat damage by a tenth each (SP:1970-1973).
     if (mawClassLine(caster.className) == "elementalist")
@@ -2691,24 +2660,6 @@ std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Char
     }
 
     return dice;
-}
-
-double mawCasterAscensionShare(const MawRules &rules, const Character &caster, uint32_t spellId)
-{
-    constexpr uint32_t MassDistortion = 44;
-    constexpr uint32_t FlameBlast = 123;
-    const MawSpellCategory category = mawSpellCategory(spellId);
-    const std::string line = mawClassLine(caster.className);
-    const bool austerity = rules.options().challengeMode == RulesetChallengeMode::Austerity;
-
-    if ((category != MawSpellCategory::Damage && category != MawSpellCategory::Heal) || line == "death_knight"
-        || line == "assassin" || spellId == FlameBlast || mawAura(spellId) != nullptr
-        || (spellId == MassDistortion && austerity))
-    {
-        return 1;
-    }
-
-    return mawAscensionCastShare(mawAscension(rules, caster, MawAscensionUse::CastTime).skill);
 }
 
 int MawCombatRules::reflectedDamage(const Party &party, size_t memberIndex, int damage, CombatDamageType type) const
@@ -2853,8 +2804,7 @@ std::optional<int> MawCombatRules::spellDamageOnTarget(const CharacterSpellCast 
     const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
     const double currentHp = std::max(0, target.currentHp);
     double damage = currentHp * mawMassDistortionShare(austerity, cast.skillLevel)
-        * massDistortionScale(m_rules.options(), target.pFacts)
-        * mawCasterAscensionShare(m_rules, *cast.pCaster, uint32_t(MassDistortion));
+        * massDistortionScale(m_rules.options(), target.pFacts);
 
     // Austerity never takes more than 90 % of what the monster has left (DM:418-425).
     if (austerity)

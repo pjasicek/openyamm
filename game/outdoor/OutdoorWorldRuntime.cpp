@@ -18834,6 +18834,7 @@ bool OutdoorWorldRuntime::actorRuntimeState(size_t actorIndex, GameplayRuntimeAc
     state.isInvisible = pActor->isInvisible;
     state.dormant = pActor->dormant;
     state.hostileToParty = pActor->hostileToParty;
+    state.partyControlled = outdoorActorIsPartyControlled(pActor->controlMode);
     state.hasDetectedParty = pActor->hasDetectedParty;
     state.combatTargetingParty = pActor->hostileToParty
         && pActor->hasDetectedParty

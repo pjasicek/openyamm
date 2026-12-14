@@ -13,8 +13,7 @@ enum class MawSpellCategory : uint8_t
 {
     // Costs and cast times follow the table.
     Other,
-    // The 37 spells MAW rolls itself (spellPowers) and the Arcane school's seven damaging spells: Ascension raises
-    // their cost (and in MAW their cast time; here their share, mawAscensionCastShare).
+    // MAW's damage spells, plus Arcane and restored spells. Ascension raises their cost and recovery time.
     Damage,
     // Heal, Remove Curse, Shared Life, Resurrection, Greater Heal (was Cure Disease) and Power Cure.
     Heal,
@@ -30,8 +29,7 @@ double mawPersonalityCostFactor(double personality, double partyTotalLevel);
 // No spell costs more than this (SP:2186, 2269-2272, 2363).
 constexpr int MawMaximumManaCost = 65000;
 
-// A cast's mana: damage ceil(base x (1 + 0.125s) x 1.04^s x (1 - 0.125m) x P), heals the same curve rounded, crowd
-// control ceil(base x (1 + 0.2s) x 1.03^s x (1 - 0.125m) x P) (§1.1); s and m are the Ascension skill and mastery.
+// Healing and control costs. Damage spells use MawBalanceModel::damageManaScale.
 int mawSpellManaCost(
     MawSpellCategory category,
     int baseCost,
@@ -40,9 +38,8 @@ int mawSpellManaCost(
     double personalityFactor,
     bool shamanDiscount = false);
 
-// A crowd-control spell's cast time: round(table x 1.015^(Ascension - school skill)) (§1.3), never above the table's
-// here (DEVIATIONS 216).
-int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill);
+// Regular crowd control keeps its own exponential delay, including when Ascension exceeds the school.
+int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill, double oneHeroMultiplier = 1);
 
 // A crowd-control spell (CCMAP, CLASSES_SPELLS_SPEC.md §4.1): its duration in game minutes at Grandmaster, its
 // diminishing-returns group (1 is exempt) and its special rules.
@@ -71,13 +68,11 @@ const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId);
 const MawCrowdControlSpell *mawOldCrowdControlSpell(uint32_t spellId);
 
 // A cast's duration in game minutes before diminishing returns: base x {0.5, 0.65, 0.8, 1}[mastery] x 1.015^Ascension
-// / (1 + resistance / 100), twice as long for a party of one (SP:1406-1427). Ascension above the spell's school counts
-// only up to the school, as it no longer slows the cast (mawCrowdControlDelay).
+// / (1 + resistance / 100), twice as long for a party of one.
 double mawCrowdControlMinutes(
     const MawCrowdControlSpell &spell,
     SkillMastery mastery,
     double ascensionSkill,
-    double schoolSkill,
     int resistance,
     bool soloParty);
 
@@ -130,7 +125,7 @@ struct MawHealSpell
 // Road to Insanity and Beyond Madness have their own costlier table (getBaseHealingSpells, SP:2335-2343).
 std::optional<MawHealSpell> mawHealSpell(uint32_t spellId, SkillMastery mastery, bool insanity);
 
-// A heal: (round(base x (1 + 0.01s^2) x 1.015^s) + round(perPoint x (1 + 0.02s) x 1.015^s) x points) x
+// A heal scales base by (1 + 0.01s^2) and per-point by (1 + 0.02s), both times the recovery multiplier, then
 // (1 + Personality / min(1000 + 3 x level, 4000)); `points` is the school skill (Shared Life uses half of it).
 double mawHealAmount(
     const MawHealSpell &spell,

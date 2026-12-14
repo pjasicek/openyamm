@@ -40,7 +40,7 @@ std::string withoutColor(std::string text)
 }
 
 // The tables of devdocs/maw/CLASSES_SPELLS_SPEC.md §1-4.
-TEST_CASE("MAW Ascension grows Fire Bolt as the worked example shows")
+TEST_CASE("MAW Fire Bolt matches upstream damage, mana and recovery across Ascension ranks")
 {
     struct Step
     {
@@ -51,27 +51,36 @@ TEST_CASE("MAW Ascension grows Fire Bolt as the worked example shows")
         int cost;
         int delay;
     };
-    // Fire Bolt (8 + 1-2 per point) at Fire 20 GM, cost 2, delay 90, Personality ignored (§2.4).
+    // d85841ce Formulas.lua, Grandmaster Fire Bolt (1.5 base, 0.5 scaling), no Personality or Speed bonus.
     const std::array<Step, 6> steps = {{
-        {0, SkillMastery::None, 1, 6, 2, 90},
-        {5, SkillMastery::Normal, 2, 8, 4, 97},
-        {10, SkillMastery::Expert, 2, 14, 5, 104},
-        {20, SkillMastery::Grandmaster, 3, 42, 8, 121},
-        {30, SkillMastery::Grandmaster, 4, 101, 16, 141},
-        {50, SkillMastery::Grandmaster, 8, 392, 52, 189},
+        {0, SkillMastery::None, 1, 3, 2, 85},
+        {5, SkillMastery::Normal, 1, 10, 4, 91},
+        {10, SkillMastery::Expert, 2, 37, 10, 98},
+        {20, SkillMastery::Grandmaster, 4, 167, 27, 111},
+        {30, SkillMastery::Grandmaster, 8, 477, 74, 123},
+        {50, SkillMastery::Grandmaster, 17, 1644, 245, 149},
     }};
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    SpellEntry fireBolt;
+    fireBolt.id = 2;
+    fireBolt.normalRecoveryTicks = 100;
+    fireBolt.grandmasterManaCost = 2;
+    Character caster;
+    caster.className = "Sorcerer";
+    CharacterSpellCast cast;
+    cast.pCaster = &caster;
+    cast.pSpell = &fireBolt;
+    cast.mastery = SkillMastery::Grandmaster;
 
     for (const Step &step : steps)
     {
         CAPTURE(step.ascension);
-        const MawSpellDice dice = mawAscendedSpellDice({1, 2, 8}, step.ascension);
+        caster.skills["Learning"] = {"Learning", uint32_t(step.ascension), step.mastery};
+        const MawSpellDice dice = mawCasterSpellDice(rules, caster, fireBolt, cast.mastery).value();
         CHECK_EQ(dice.diceMax, step.diceMax);
         CHECK_EQ(dice.add, step.add);
-        CHECK_EQ(mawSpellManaCost(MawSpellCategory::Damage, 2, step.ascension, step.mastery, 1.0), step.cost);
-        MawSpellDelayInputs delay;
-        delay.tableDelay = 90;
-        delay.ascensionSkill = step.ascension;
-        CHECK_EQ(mawSpellDelay(delay), step.delay);
+        CHECK_EQ(rules.gameRules().spells.manaCost(cast, 2), step.cost);
+        CHECK_EQ(rules.gameRules().spells.recoveryTicks(cast, 85), step.delay);
     }
 
     // Personality cheapens spells against the party's banked level (§1.1).
@@ -89,7 +98,7 @@ TEST_CASE("MAW heals match the healing examples")
     const std::array<double, 4> ascension = {0, 10, 20, 30};
     const std::array<SkillMastery, 4> masteries = {
         SkillMastery::None, SkillMastery::Expert, SkillMastery::Grandmaster, SkillMastery::Grandmaster};
-    const std::array<int, 4> amounts = {136, 197, 328, 550};
+    const std::array<int, 4> amounts = {136, 197, 324, 512};
     const std::array<int, 4> costs = {8, 20, 31, 62};
 
     for (size_t step = 0; step < ascension.size(); ++step)
@@ -103,7 +112,7 @@ TEST_CASE("MAW heals match the healing examples")
     // Greater Heal GM at Body 30.
     const std::optional<MawHealSpell> greaterHeal = mawHealSpell(74, SkillMastery::Grandmaster, false);
     REQUIRE(greaterHeal);
-    const std::array<int, 4> greaterAmounts = {340, 513, 839, 1375};
+    const std::array<int, 4> greaterAmounts = {340, 512, 800, 1270};
 
     for (size_t step = 0; step < ascension.size(); ++step)
     {
@@ -217,20 +226,19 @@ TEST_CASE("MAW crowd control lasts as the duration table shows")
             // Ascension.
             const double seconds = 2
                 * mawCrowdControlMinutes(
-                    *pSpell, masteries[column], ascension[column], ascension[column], resistances[column], false);
+                    *pSpell, masteries[column], ascension[column], resistances[column], false);
             CHECK(seconds == doctest::Approx(row.seconds[column]).epsilon(0.005));
         }
     }
 
     // A party of one holds monsters twice as long.
-    CHECK(mawCrowdControlMinutes(*mawCrowdControlSpell(35), SkillMastery::Normal, 0, 0, 0, true) == doctest::Approx(6));
+    CHECK(mawCrowdControlMinutes(*mawCrowdControlSpell(35), SkillMastery::Normal, 0, 0, true) == doctest::Approx(6));
 
-    // Ascension above the school no longer slows the cast, so it counts only up to the school here (user,
-    // 2026-12-08): Grandmaster Slow at Ascension 50 and school 20 holds as long as at Ascension 20.
+    // Regular control retains the entire Ascension duration and slows when Ascension exceeds school skill.
     const MawCrowdControlSpell &slow = *mawCrowdControlSpell(60);
-    CHECK(mawCrowdControlMinutes(slow, SkillMastery::Grandmaster, 50, 20, 0, false)
-        == doctest::Approx(mawCrowdControlMinutes(slow, SkillMastery::Grandmaster, 20, 20, 0, false)));
-    CHECK(mawCrowdControlDelay(100, 50, 20) == 100);
+    CHECK(mawCrowdControlMinutes(slow, SkillMastery::Grandmaster, 50, 0, false)
+        == doctest::Approx(mawCrowdControlMinutes(slow, SkillMastery::Grandmaster, 0, 0, false) * std::pow(1.015, 50)));
+    CHECK(mawCrowdControlDelay(100, 50, 20) == 156);
     CHECK(mawCrowdControlDelay(100, 20, 50) == int(std::floor(100 * std::pow(1.015, -30) + 0.5)));
 }
 

@@ -152,24 +152,21 @@ struct MawSpellDelayInputs
     // The spell table's recovery at the caster's mastery.
     int tableDelay = 0;
     double speed = 0;
-    // A slowdown counted as Ascension points: Austerity's Mass Distortion slows by the caster's level this way. A
-    // cast no longer slows with Ascension itself (mawAscensionCastShare).
+    // Austerity substitutes a level-based rank for Mass Distortion.
     double ascensionSkill = 0;
     double armorImpairmentPercent = 0;
     std::optional<double> hasteSkill;
     double buffScale = 1;
     // Special 40 in any weapon slot.
     bool spellSpeedEnchantment = false;
+    double oneHeroMultiplier = 1;
 };
 
-// getSpellDelay (§4.3) for an ordinary spell.
-int mawSpellDelay(const MawSpellDelayInputs &inputs);
+// getSpellDelay (§4.3) before class and map multipliers and the final rounding.
+double mawSpellDelay(const MawSpellDelayInputs &inputs);
 
-// MAW slows every damage and heal cast by 1.015^Ascension and makes it that much stronger. OpenYAMM keeps the cast's
-// time and gives each cast this share of what MAW's would do and cost instead: 1 / 1.016^Ascension, so damage and
-// healing per second stay about 1 % per 10 points under MAW's and the mana per damage stays MAW's (user, 2026-12-08;
-// DEVIATIONS.md).
-double mawAscensionCastShare(double castAscension);
+// MAW Formulas.ascensionRecoveryMult, also used by healing and Austerity damage.
+double mawAscensionRecoveryMultiplier(double ascensionSkill);
 
 struct MawSpellDice
 {
@@ -178,16 +175,8 @@ struct MawSpellDice
     int add = 0;
 };
 
-// Ascension's growth of a damage spell's dice and of its flat damage (Formulas.spellDiceScale, spellAddScale).
-double mawSpellDiceScale(double ascensionSkill);
-double mawSpellAddScale(double ascensionSkill);
-
-// Every damage spell's dice and flat damage are cut to this share (Formulas.spellDamageMult, MAW fa1ff481).
+// MAW's spellDamageMult applies in Austerity. The normal formula uses mastery coefficients instead.
 constexpr double MawSpellDamageMultiplier = 0.7;
-
-// ascendSpellDamage (§6.7): the spell's dice and flat damage at an Ascension skill, with MawSpellDamageMultiplier.
-// `empowerMultiplier` is 1 + the Empower Magic aura's multiplier when it is active.
-MawSpellDice mawAscendedSpellDice(const MawSpellDice &base, double ascensionSkill, double empowerMultiplier = 1);
 
 struct MawSpellBase
 {
@@ -197,8 +186,8 @@ struct MawSpellBase
 };
 
 // Austerity's Ascension spell formula (Formulas.ascensionSpell, Formulas.lua:180-238; MAW fce1fcbf, d2e985b2,
-// c63f2610): the flat part grows by addNorm x (1 + addPerSkillSq a^2) x skillBase^a, the dice top by diceNorm x
-// (1 + dicePerSkill a) x (1 + dicePerSchool s) x skillBase^a, a the Ascension with items and s the trained level of
+// c63f2610): the flat part grows by addNorm x (1 + addPerSkillSq a^2) x recovery, the dice top by diceNorm x
+// (1 + dicePerSkill a) x (1 + dicePerSchool s) x recovery, a the Ascension with items and s the trained level of
 // the spell's own school. A spell cheaper than the reference cost gets a boost that Ascension closes towards
 // R = (boostReferenceCost / its Grandmaster cost)^boostCostExponent: R / ((R - 1) / (1 + boostRate a) + 1).
 struct MawAusteritySpellFormula
@@ -206,7 +195,6 @@ struct MawAusteritySpellFormula
     double dicePerSkill = 0.02;
     double dicePerSchool = 0.02;
     double addPerSkillSq = 0.015;
-    double skillBase = 1.015;
     double addNorm = 0.85;
     double diceNorm = 0.665;
     double boostReferenceCost = 30;

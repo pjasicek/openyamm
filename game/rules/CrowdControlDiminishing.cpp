@@ -122,7 +122,7 @@ std::optional<float> bossCrowdControlSeconds(const CrowdControlCast &cast, std::
 
     // A game minute is two real seconds.
     const double minutes =
-        mawCrowdControlMinutes(*pSpell, cast.mastery, 0.0, 0.0, cast.resistance, cast.partySize <= 1);
+        mawCrowdControlMinutes(*pSpell, cast.mastery, 0.0, cast.resistance, cast.partySize <= 1);
     return float(history.apply(cast.targetKey, pSpell->group, cast.nowSeconds, minutes * 2, true));
 }
 
@@ -144,7 +144,7 @@ float bossBlowControlSeconds(CrowdControlDiminishingReturns &history, uint64_t t
     }
 
     // A game minute is two real seconds.
-    const double minutes = mawCrowdControlMinutes(*pSpell, mastery, 0.0, 0.0, 0, false);
+    const double minutes = mawCrowdControlMinutes(*pSpell, mastery, 0.0, 0, false);
     return float(history.apply(targetKey, pSpell->group, nowSeconds, minutes * 2, true));
 }
 }

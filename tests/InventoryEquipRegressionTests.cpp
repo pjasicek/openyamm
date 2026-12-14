@@ -457,6 +457,16 @@ TEST_CASE("spellbook knowledge markers follow the learning rule for each member"
     CHECK(knowledge[2] == SpellbookKnowledge::CanLearn);
     CHECK(knowledge[3] == SpellbookKnowledge::NeedsTraining);
 
+    // A Ranger lacks Body until Hunter and reaches Expert after a second promotion.
+    // A Paladin already at Normal can train to Expert as a Crusader.
+    party.member(0)->className = "Ranger";
+    party.member(3)->className = "Paladin";
+    const std::vector<SpellbookKnowledge> afterPromotion =
+        OpenYAMM::Game::InventoryItemUseRuntime::spellbookKnowledge(party, *pBook);
+    REQUIRE(afterPromotion.size() == party.memberCount());
+    CHECK(afterPromotion[0] == SpellbookKnowledge::NeedsTraining);
+    CHECK(afterPromotion[3] == SpellbookKnowledge::NeedsTraining);
+
     // Whoever the markers say can learn it, learns it from the book.
     OpenYAMM::Game::InventoryItem spellbook = {};
     spellbook.objectDescriptionId = 472;

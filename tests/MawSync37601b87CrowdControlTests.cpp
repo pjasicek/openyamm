@@ -274,7 +274,7 @@ TEST_CASE("Austerity's old CC mana: level and difficulty, every mastery, Persona
 
     // Other modes keep the rework's Ascension-scaled cost.
     MawRules maw(RulesetOptions{}, MawMapLevels{});
-    const MawAscension ascension = mawAscension(caster, MawAscensionUse::Cost);
+    const MawAscension ascension = mawAscension(maw, caster, MawAscensionUse::Cost);
     CHECK_EQ(maw.gameRules().spells.manaCost(castOf(caster, slow, SkillMastery::Master, 10), 10),
         mawSpellManaCost(MawSpellCategory::CrowdControl, 10, ascension.skill, ascension.mastery, 1));
 }
@@ -366,11 +366,10 @@ TEST_CASE("Austerity's CC texts: flat time and chance, and the Ascension popup's
     // Stun: 30 / 67.5 x 1.1 = 49 %, paralysis 2 + 10 x 4 / 128 at Grandmaster.
     const SpellTooltipText stun = spellText(austerity, 34);
     CHECK(withoutColor(stun.masteryLines[3]).find("Paralyses for 2.3 seconds, 49 % chance") != std::string::npos);
-    // Other modes keep the rework's durations: Ascension lengthens Grandmaster's 12 s up to Earth's 10 points, to
-    // 13.9 (MAW's 16.2 at Ascension 20 slowed the cast; user, 2026-12-08).
+    // Regular control uses all 20 points of Ascension even with Earth Magic 10.
     const SpellTooltipText rework = spellText(maw, 35);
     CHECK(withoutColor(rework.masteryLines[0]).find("chance") == std::string::npos);
-    CHECK(withoutColor(rework.masteryLines[3]).find("Lasts 13.9 seconds") != std::string::npos);
+    CHECK(withoutColor(rework.masteryLines[3]).find("Lasts 16.2 seconds") != std::string::npos);
 
     const SkillTooltipText table = {"Table description.", {"N", "E", "M", "G"}};
     const auto learning = [&](const MawRules &rules)

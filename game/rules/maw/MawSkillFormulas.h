@@ -30,15 +30,15 @@ bool mawIsHorizontalSkill(const std::string &canonicalSkill);
 
 // The base skill level a teacher wants for a mastery (Expert 4/6/8/10, Master 7/12/16/24, GM 10/20/25/40).
 uint32_t mawMasteryRequiredLevel(MawSkillMode mode, SkillMastery mastery);
-// The highest base level of Alchemy (60), Cover (30), Mana Shield and Retaliation (50); nothing for the rest
-// (S:162-167).
+constexpr uint32_t MawManaShieldCap = 40;
+// Only Alchemy, Cover, Mana Shield and Retaliation have a base level cap.
 std::optional<uint32_t> mawSkillLevelCap(const std::string &canonicalSkill);
 // Cover's chance to take a hit: 10 % + 1 % per point, at most 40 %, plus 15 % once after a Grandmaster's own melee hit
 // (COMBAT_SPEC.md §7.3).
 double mawCoverChance(double coverSkill, bool hitBonus);
 // The mastery Cover needs to take a hit: Novice for physical attacks, Expert for other attacks, Master for spells.
 SkillMastery mawCoverRequiredMastery(bool spell, bool physical);
-// Damage one spell point absorbs: 1 + min(s, 50)^1.4 / 60, 5 at 50 (LG:92-101).
+// Damage one spell point absorbs, up to 5 at the training cap.
 double mawManaShieldEfficiency(double manaShieldSkill);
 // The share of each hit Mana Shield takes: 25/50/75/100 % by mastery.
 double mawManaShieldAbsorbFraction(SkillMastery mastery);
@@ -98,8 +98,8 @@ double mawRegenerationHealthPerSecond(
     double fullHealth,
     double health);
 
-// Meditation's SP per second: {2, 2.5, 3, 4} % x sqrt(estimated mana x pool), the estimate being the expected
-// character's mana at level skill^1.4 / 2 (F:196-205).
+// Meditation's SP per second: {1.5, 2, 2.5, 3} % x sqrt(estimated mana x pool), the estimate being the expected
+// character's mana at half the level corresponding to the caster's Meditation skill.
 double mawMeditationSpellPerSecond(SkillMastery mastery, double estimatedMana, double pool);
 
 // The Regeneration aura's HP per second: sqrt(full HP) x (level^0.65 x (1 + 0.05 x skill))^1.25 x 0.005, level and

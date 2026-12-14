@@ -64,25 +64,19 @@ std::optional<MawHealSpell> rulesetHealSpell(const MawRules &rules, uint32_t spe
 std::pair<MawHealSpell, double> casterHeal(
     const MawRules &rules, const Character &caster, uint32_t spellId, const MawHealSpell &heal)
 {
-    const double ascension = mawAscension(caster, MawAscensionUse::Heal).skill;
+    const double ascension = mawAscension(rules, caster, MawAscensionUse::Heal).skill;
 
     if (mawFocusedCast(rules, caster, spellId))
     {
-        MawHealSpell focused = mawFocusedHealSpell(heal, ascension);
-        const double share = mawCasterAscensionShare(rules, caster, spellId);
-        focused.base *= share;
-        focused.perPoint *= share;
-        return {focused, 0.0};
+        return {mawFocusedHealSpell(heal, ascension), 0.0};
     }
 
     MawHealSpell scaled = heal;
     const double shaman = spellId != 77
         ? 1 + mawShamanSchoolSum(caster) / (mawShamanAusterity(rules, caster) ? 260 : 400)
         : 1;
-    // Each cast heals its share of MAW's, as it no longer slows with Ascension (mawCasterAscensionShare).
-    const double share = mawCasterAscensionShare(rules, caster, spellId);
-    scaled.base *= shaman * share;
-    scaled.perPoint *= shaman * share;
+    scaled.base *= shaman;
+    scaled.perPoint *= shaman;
     return {scaled, ascension};
 }
 
@@ -104,8 +98,6 @@ uint32_t auraBuffSkill(const MawAuraSource &source)
     return uint32_t(std::max(0.0, source.skill));
 }
 
-// A scroll read in a solo run holds its aura for a game day, wherever the party goes.
-constexpr double SoloScrollAuraMinutes = 24.0 * 60.0;
 // The time an aura's buff is set to: a timed aura's time left, else AuraSeconds.
 float auraBuffSeconds(const MawAuraSource &source)
 {
@@ -337,7 +329,7 @@ constexpr uint32_t Immolation = 8;
 double focusedImmolationCastCost(
     const MawRules &rules, const Character &caster, const SpellEntry &spell, SkillMastery mastery, double personality)
 {
-    const MawAscension ascension = mawAscension(caster, MawAscensionUse::Cost);
+    const MawAscension ascension = mawAscension(rules, caster, MawAscensionUse::Cost);
     const SkillMastery castMastery = std::max(mastery, SkillMastery::Normal);
     return std::ceil(mawFocusMana(spellNumbersAtMastery(spell, castMastery).manaCost, ascension.skill,
                          ascension.mastery)
@@ -497,8 +489,7 @@ SpellTooltipText MawSpellRules::spellTooltip(const Party &party, const Character
         else if (const MawCrowdControlSpell *pControl = mawCrowdControlSpell(spellId))
         {
             values["cc_seconds"] = 2 * mawCrowdControlMinutes(*pControl, mastery,
-                mawAscension(caster, MawAscensionUse::CrowdControl).skill, schoolLevel, 0,
-                party.members().size() <= 1);
+                mawAscension(m_rules, caster, MawAscensionUse::CrowdControl).skill, 0, party.members().size() <= 1);
         }
 
         if (pAura != nullptr)
@@ -744,15 +735,11 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
     // Focused Ascension (Austerity) prices every focus spell by its own cost at the cast's mastery, crowd control and
     // the table-priced ones too (ascendFocusCosts runs last, SP:2930-2948); heals keep their Insanity premium
     // (ascendHealingSpells, SP:2720-2730, 2735-2740).
-    // A damage or heal cast costs its share of MAW's mana, as it no longer slows with Ascension; it joins Personality's
-    // factor, before MAW's cap (mawCasterAscensionShare).
-    const double share = mawCasterAscensionShare(m_rules, *cast.pCaster, spellId);
-
     if (mawFocusedCast(m_rules, *cast.pCaster, spellId) && tableCost > 0)
     {
-        const MawAscension ascension = mawAscension(*cast.pCaster, MawAscensionUse::Cost);
+        const MawAscension ascension = mawAscension(m_rules, *cast.pCaster, MawAscensionUse::Cost);
         const double personality =
-            mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel()) * share;
+            mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel());
 
         if (category == MawSpellCategory::Heal)
         {
@@ -792,7 +779,7 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
 
     const Character &caster = *cast.pCaster;
     const double personality =
-        mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel()) * share;
+        mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel());
 
     // Austerity's old crowd control: the caster's level and the difficulty set the cost, the same at every mastery,
     // with no Ascension (ascendCCSpellCosts, SP:2481-2493; MAW da0d7bc0). Dragon Fear keeps its own above.
@@ -826,14 +813,13 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
     {
         return shaman && !austerity(m_rules) ? 1 + (multiplier - 1) / 4 : multiplier;
     };
-    if (category == MawSpellCategory::Damage && spellId <= 132)
+    if (category == MawSpellCategory::Damage)
     {
-        const MawAscension ascension = mawAscension(m_rules, caster, MawAscensionUse::Damage);
+        const MawAscension ascension = mawAscension(m_rules, caster,
+            mawShamanAusterity(m_rules, caster) ? MawAscensionUse::Damage : MawAscensionUse::Cost);
         MawBalanceModel &model = m_rules.model(1);
-        const double rank = shaman && !austerity(m_rules) ? mawAscension(caster, MawAscensionUse::Cost).skill
-                                                         : ascension.skill;
-        const double raised = model.damageBaseCost(tableCost, rank);
-        double scale = costShare(model.damageManaScale(rank, int(ascension.mastery)));
+        const double raised = model.damageBaseCost(tableCost, ascension.skill);
+        double scale = costShare(model.damageManaScale(ascension.skill, int(ascension.mastery)));
         if (mawShamanAusterity(m_rules, caster))
         {
             scale *= std::pow(1 + mawShamanSchoolSum(caster) / 130, 1.75);
@@ -855,7 +841,7 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
         baseCost = heal ? heal->cost : tableCost;
     }
 
-    const MawAscension ascension = mawAscension(caster, MawAscensionUse::Cost);
+    const MawAscension ascension = mawAscension(m_rules, caster, MawAscensionUse::Cost);
     const int cost = mawSpellManaCost(category, baseCost, ascension.skill, ascension.mastery, personality,
         shaman && !austerity(m_rules));
     if (mawShamanAusterity(m_rules, caster) && category == MawSpellCategory::Heal && spellId != 77)
@@ -868,7 +854,7 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
 
 int MawSpellRules::recoveryTicks(const CharacterSpellCast &cast, int tableTicks) const
 {
-    const int ticks = baseRecoveryTicks(cast, tableTicks);
+    const double ticks = baseRecoveryTicks(cast, tableTicks);
     // A dimension map's slower casting applies on the normal path only: crowd control, Dragon Fear and the Death
     // Knight's and Assassin's casts return before it (ST:163-217, 240-242; SPL-11).
     const uint32_t spellId = uint32_t(cast.pSpell->id);
@@ -877,13 +863,7 @@ int MawSpellRules::recoveryTicks(const CharacterSpellCast &cast, int tableTicks)
     const bool normalPath = line != "death_knight" && line != "assassin" && spellId != DragonFear
         && (mawSpellCategory(spellId) != MawSpellCategory::CrowdControl || austerity(m_rules));
     const std::optional<double> slower = m_rules.mapAffix(MawMapAffix::PlayerSpellRecovery);
-    const int slowed = slower && normalPath ? int(mawRound(ticks / (1 - *slower / 100))) : ticks;
-    // Weapon-paced spells already use the reduced attack delay.
-    const bool weaponPaced = cast.pItemTable && (line == "death_knight" || line == "assassin" || spellId == FlameBlast);
-    if (!weaponPaced && m_rules.gameRules().experience.oneHeroChallenge(*cast.pCaster))
-    {
-        return int(mawRound(slowed * 0.7));
-    }
+    const int slowed = int(mawRound(slower && normalPath ? ticks / (1 - *slower / 100) : ticks));
 
     // A solo run's Onslaught speeds every recovery, a cast's as a weapon attack's (user, 2026-11-18).
     return m_rules.options().soloRun
@@ -891,7 +871,7 @@ int MawSpellRules::recoveryTicks(const CharacterSpellCast &cast, int tableTicks)
         : slowed;
 }
 
-int MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTicks) const
+double MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTicks) const
 {
     const uint32_t spellId = uint32_t(cast.pSpell->id);
     const MawSpellCategory category = mawSpellCategory(spellId);
@@ -908,9 +888,11 @@ int MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTi
         return line == "assassin" ? 2 * delay.delay : delay.delay;
     }
 
+    // The one-hero multiplier precedes rounding. Weapon-paced spells already use their reduced attack delay.
+    const double oneHeroMultiplier = m_rules.gameRules().experience.oneHeroChallenge(caster) ? 0.7 : 1;
     if (spellId == DragonFear)
     {
-        return 120;
+        return mawRound(120 * oneHeroMultiplier);
     }
 
     // Flame Blast takes half again the breath's delay (zzMaw-Stats.lua:237-239).
@@ -924,14 +906,18 @@ int MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTi
     // Austerity keeps the old crowd control: recovery like any other spell's (ST:215-222, MAW da0d7bc0).
     if (category == MawSpellCategory::CrowdControl && !austerity(m_rules))
     {
-        return mawCrowdControlDelay(
-            tableTicks, mawAscension(caster, MawAscensionUse::CrowdControlCastTime).skill, cast.skillLevel);
+        const double rank = mawAscension(m_rules, caster, MawAscensionUse::CastTime).skill;
+        return mawCrowdControlDelay(tableTicks, rank, cast.skillLevel, oneHeroMultiplier);
     }
 
-    // Ascension no longer slows a cast: the cast gives and costs its share of MAW's instead (mawCasterAscensionShare).
     MawSpellDelayInputs inputs;
     inputs.tableDelay = tableTicks;
+    inputs.oneHeroMultiplier = oneHeroMultiplier;
     inputs.speed = sheetOf(cast).speed.actual;
+    if (category != MawSpellCategory::Other)
+    {
+        inputs.ascensionSkill = mawAscension(m_rules, caster, MawAscensionUse::CastTime).skill;
+    }
 
     // Austerity slows Mass Distortion by the character's level instead, about an average character's Ascension at
     // that level (ST:188-192).
@@ -950,12 +936,12 @@ int MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTi
     };
     inputs.spellSpeedEnchantment = spellSpeed(caster.equipmentRuntime.offHand)
         || spellSpeed(caster.equipmentRuntime.mainHand) || spellSpeed(caster.equipmentRuntime.bow);
-    const int delay = mawSpellDelay(inputs);
+    const double delay = mawSpellDelay(inputs);
 
     // Elementalists cast half again as slowly, faster with their stacks (ST:228-236).
-    if (mawClassLine(caster.className) == "elementalist")
+    if (line == "elementalist")
     {
-        return int(mawRound(delay * 1.5 / (1 + 0.05 * m_rules.classRuntime(caster).elementalStacks)));
+        return delay * 1.5 / (1 + 0.05 * m_rules.classRuntime(caster).elementalStacks);
     }
 
     return delay;
@@ -982,7 +968,7 @@ int MawSpellRules::castRecoveryTicks(
     cast.mastery = pSkill != nullptr ? pSkill->mastery : SkillMastery::Normal;
     cast.skillLevel = pSkill != nullptr ? pSkill->level : 0;
     cast.partyCount = int(party.members().size());
-    return baseRecoveryTicks(cast, spellNumbersAtMastery(*pSpell, cast.mastery).recoveryTicks);
+    return int(mawRound(baseRecoveryTicks(cast, spellNumbersAtMastery(*pSpell, cast.mastery).recoveryTicks)));
 }
 
 std::optional<int> MawSpellRules::healAmount(const CharacterSpellCast &cast) const
@@ -1282,7 +1268,7 @@ std::optional<std::string> MawSpellRules::heldBuffText(const Party &party, uint3
 
     if (held != party.rulesetState().auraHolders.end() && held->second == MawGameState::FixedAuraHolder)
     {
-        // A solo run's scroll aura shows the time its buff has left.
+        // Older solo saves can still have a timed scroll aura.
         if (party.rulesetState().fixedAuraEndMinutes.contains(spellId))
         {
             return std::nullopt;
@@ -1349,14 +1335,7 @@ bool MawSpellRules::castSourceBuff(Party &party, uint32_t spellId, BuffSource so
     state.auraHolders[spellId] = MawGameState::FixedAuraHolder;
     state.fixedAuraMaps[spellId] = source == BuffSource::Temple ? std::string() : m_rules.currentMap();
 
-    if (source == BuffSource::Scroll && m_rules.options().soloRun && !party.worldShared())
-    {
-        state.fixedAuraEndMinutes[spellId] = double(party.gameMinutes()) + SoloScrollAuraMinutes;
-    }
-    else
-    {
-        state.fixedAuraEndMinutes.erase(spellId);
-    }
+    state.fixedAuraEndMinutes.erase(spellId);
 
     updateAuras(party, 0.0f);
     return true;
@@ -1666,7 +1645,7 @@ void MawSpellRules::updateAuras(Party &party, float deltaSeconds) const
 
         for (auto it = fixedMaps.begin(); it != fixedMaps.end() && !firstUpdate;)
         {
-            // A solo run's scroll aura keeps its time instead.
+            // Honor a timed scroll already active in an older save until it expires or is replaced.
             if (!fixedEnds.contains(it->first) && (it->second.empty() || (outdoor && it->second != map)))
             {
                 holders.erase(it->first);
@@ -2126,8 +2105,7 @@ std::optional<float> MawSpellRules::crowdControlSeconds(const CrowdControlCast &
     const double minutes = mawCrowdControlMinutes(
         *pSpell,
         cast.mastery,
-        mawAscension(*cast.pCaster, MawAscensionUse::CrowdControl).skill,
-        double(cast.skillLevel),
+        mawAscension(m_rules, *cast.pCaster, MawAscensionUse::CrowdControl).skill,
         cast.resistance,
         cast.partySize <= 1);
     return float(m_rules.diminishedCrowdControlSeconds(

@@ -308,11 +308,6 @@ std::optional<std::string> mawStrongestSchoolSpell(
 std::optional<MawSpellDice> mawCasterSpellDice(const MawRules &rules, const Character &caster, const SpellEntry &spell,
     SkillMastery mastery = SkillMastery::None);
 
-// The share of MAW's damage, healing and mana a cast gives and costs, which MAW would slow with Ascension instead
-// (mawAscensionCastShare): damage and heal spells, not the Death Knight's or Assassin's weapon casts, Flame Blast,
-// Austerity's Mass Distortion (it slows by level) or an aura (Immolation burns per tick). 1 for every other spell.
-double mawCasterAscensionShare(const MawRules &rules, const Character &caster, uint32_t spellId);
-
 // A party member's weapon delay under MAW (COMBAT_SPEC §4.1-4.2) from the weapons held, the weapon, Armsmaster and
 // Unarmed skills, Speed, the class terms (an Assassin's Subtlety stacks too), swiftness, Haste and armour impairment.
 MawAttackDelay mawCharacterAttackDelay(
@@ -356,7 +351,7 @@ double mawSpearStackPercent(const MawRules &rules, const Character &attacker, co
 // 1 / (n x the difficulty's area multiplier)), so one monster takes it whole (carnageHitMult, Damage.lua:525-529).
 double mawCarnageShare(int targets, int difficulty);
 // What one hit adds to a monster's legendary 29 stack, in percent: the hit's speed multiplier (a blow's or a blaster's
-// melee one, an arrow's bow one, a Death Knight's or Assassin's spell the melee one, any other spell 1.015^Learning),
+// melee one, an arrow's bow one, Death Knight and Assassin spells use melee, other spells use Learning recovery),
 // half for an arrow, a quarter for a Carnage arrow (Damage.lua:479-497, 676-686; MAW aecde600).
 double mawLegendaryDamageTakenStack(const MawRules &rules, const Character &attacker, const ItemTable &itemTable,
     bool melee, uint32_t spellId, bool blaster, bool carnageArrow);

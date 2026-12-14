@@ -32,7 +32,7 @@ public:
     std::optional<std::string> toggleMasteryHoldBack(Character &character) const override;
     std::vector<std::string> extraHouseSkills(const std::string &houseType) const override;
     std::vector<std::pair<std::string, std::array<uint32_t, 3>>> teacherlessMasteryLadders() const override;
-    // Alchemy 60, Cover 30, Mana Shield and Retaliation 50 (S:300-320).
+    // Alchemy 60, Cover 30, Mana Shield 40 and Retaliation 50 (S:300-320).
     std::optional<uint32_t> skillLevelCap(const std::string &canonicalSkill) const override;
     // In MAW's order (S:348-364): a mastery a respec took returns (Austerity: the auto-mastery instead), Cover at its
     // cap teaches Retaliation, and the four new skills climb their mastery ladders within the class's limit.

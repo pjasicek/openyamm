@@ -314,9 +314,9 @@ MawAttackDelay mawAttackDelay(const MawAttackDelayInputs &inputs)
     return delay;
 }
 
-double mawAscensionCastShare(double castAscension)
+double mawAscensionRecoveryMultiplier(double ascensionSkill)
 {
-    return 1 / std::pow(1.016, std::max(castAscension, 0.0));
+    return 1 + 0.015 * std::max(ascensionSkill, 0.0);
 }
 
 double mawSpeedRecoveryBonus(double speed)
@@ -324,7 +324,7 @@ double mawSpeedRecoveryBonus(double speed)
     return speed <= 21 ? (speed - 13) / 4 : std::floor(speed / 10);
 }
 
-int mawSpellDelay(const MawSpellDelayInputs &inputs)
+double mawSpellDelay(const MawSpellDelayInputs &inputs)
 {
     const double haste = std::floor(inputs.speed / 20);
     const double hasteDivisor = inputs.hasteSkill
@@ -332,41 +332,18 @@ int mawSpellDelay(const MawSpellDelayInputs &inputs)
         : 1;
     const double enchantment = inputs.spellSpeedEnchantment ? 1.1 : 1;
     const double armor = 1 + inputs.armorImpairmentPercent / 100;
-    const double delay = mawRound(
-        inputs.tableDelay / (1 + haste / 100) * std::pow(1.015, inputs.ascensionSkill) / hasteDivisor / enchantment)
-        * armor;
-    return int(mawRound(delay));
-}
-
-double mawSpellDiceScale(double ascensionSkill)
-{
-    return (1 + 0.02 * ascensionSkill) * std::pow(1.02, ascensionSkill);
-}
-
-double mawSpellAddScale(double ascensionSkill)
-{
-    return (1 + 0.01 * ascensionSkill * ascensionSkill) * std::pow(1.02, ascensionSkill);
-}
-
-MawSpellDice mawAscendedSpellDice(const MawSpellDice &base, double ascensionSkill, double empowerMultiplier)
-{
-    MawSpellDice dice;
-    dice.diceMin = int(mawRound(base.diceMin * empowerMultiplier));
-    dice.diceMax = int(mawRound(
-        base.diceMax * empowerMultiplier * mawSpellDiceScale(ascensionSkill) * MawSpellDamageMultiplier));
-    dice.add =
-        int(mawRound(base.add * empowerMultiplier * mawSpellAddScale(ascensionSkill) * MawSpellDamageMultiplier));
-    return dice;
+    return mawRound(inputs.tableDelay / (1 + haste / 100) * mawAscensionRecoveryMultiplier(inputs.ascensionSkill)
+        / hasteDivisor / enchantment * inputs.oneHeroMultiplier) * armor;
 }
 
 double MawAusteritySpellFormula::addAscension(double ascensionSkill) const
 {
-    return (1 + addPerSkillSq * ascensionSkill * ascensionSkill) * std::pow(skillBase, ascensionSkill);
+    return (1 + addPerSkillSq * ascensionSkill * ascensionSkill) * mawAscensionRecoveryMultiplier(ascensionSkill);
 }
 
 double MawAusteritySpellFormula::diceAscension(double ascensionSkill) const
 {
-    return (1 + dicePerSkill * ascensionSkill) * std::pow(skillBase, ascensionSkill);
+    return (1 + dicePerSkill * ascensionSkill) * mawAscensionRecoveryMultiplier(ascensionSkill);
 }
 
 double MawAusteritySpellFormula::addScale(double ascensionSkill) const

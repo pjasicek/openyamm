@@ -306,6 +306,7 @@ struct GameplayRuntimeActorState
     // Resting until hurt or woken (the scene's dormant; evt.WakeGroup).
     bool dormant = false;
     bool hostileToParty = false;
+    bool partyControlled = false;
     bool hasDetectedParty = false;
     bool combatTargetingParty = false;
     // The party member whose spell summoned the actor, -1 for none.

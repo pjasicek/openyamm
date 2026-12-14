@@ -46,11 +46,13 @@ bool memberCanStayInTurnQueue(const Character &member)
 }
 
 // A hidden or resting monster waits outside the queue, so a surprise stays one in turn-based mode too (K-24): its
-// group joins when an event shows or wakes it, or a blow wakes it. The local party's pets take their turns too.
+// group joins when an event shows or wakes it, or a blow wakes it. Charm changes sides without losing initiative.
 bool actorCanEnterTurnQueue(const GameplayRuntimeActorState &actor)
 {
-    const bool localPet = actor.petKind != SummonedPetKind::None && actor.petOwnerPlayer == LocalPlayer;
-    return !actor.isDead && (actor.hostileToParty || localPet) && !actor.isInvisible && !actor.dormant;
+    const bool ally = actor.petKind == SummonedPetKind::None
+        ? actor.partyControlled
+        : actor.petOwnerPlayer == LocalPlayer;
+    return !actor.isDead && (actor.hostileToParty || ally) && !actor.isInvisible && !actor.dormant;
 }
 
 // A pet takes its turn right after its summoner's (the owner's queued initiative; Character entries go first on a

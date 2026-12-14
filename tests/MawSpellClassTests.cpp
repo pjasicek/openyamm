@@ -199,7 +199,7 @@ TEST_CASE("MAW scroll, pedestal and temple buffs hold fixed auras until the map 
     CHECK_FALSE(standardGameRules().spells.castSourceBuff(party, 3, BuffSource::Scroll));
 }
 
-TEST_CASE("a MAW solo run's scroll auras last a game day on any map")
+TEST_CASE("MAW solo scroll auras last until another outdoor map, even after a day")
 {
     RulesetOptions soloOptions;
     soloOptions.soloRun = true;
@@ -215,26 +215,23 @@ TEST_CASE("a MAW solo run's scroll auras last a game day on any map")
     rules.setCurrentMap("oute3.odm");
     spells.updateAuras(party, 0.5f);
 
-    // The scroll's Fire Resistance shows its own time, not the place's blessing, and survives another outdoor map.
+    // Replacing a timed scroll from an older save also replaces its deadline.
     REQUIRE(spells.castSourceBuff(party, 3, BuffSource::Scroll));
-    const PartyBuffState *pResistance = party.partyBuff(PartyBuffId::FireResistance);
-    REQUIRE(pResistance != nullptr);
-    CHECK(pResistance->remainingSeconds == doctest::Approx(24 * 3600.0f));
+    party.rulesetState().fixedAuraEndMinutes[3] = 1000.0 + 24 * 60;
     CHECK_FALSE(spells.heldBuffText(party, 3).has_value());
-    rules.setCurrentMap("outd3.odm");
+    REQUIRE(spells.castSourceBuff(party, 3, BuffSource::Scroll));
+    CHECK_EQ(spells.heldBuffText(party, 3), std::optional<std::string>("Blessing of this place"));
+    CHECK(party.rulesetState().fixedAuraEndMinutes.empty());
+
+    rules.setCurrentMap("d01.blv");
+    party.setGameMinutes(1000.0f + 24 * 60 + 1);
     spells.updateAuras(party, 0.5f);
     CHECK(party.partyBuff(PartyBuffId::FireResistance) != nullptr);
 
-    // A pedestal's aura keeps MAW's end with the map.
-    REQUIRE(tryApplyEventSpellBuffs(party, 14, 10, 3));
-    CHECK_FALSE(party.rulesetState().fixedAuraEndMinutes.contains(14));
-
-    // A day later the scroll's aura is gone.
-    party.setGameMinutes(1000.0f + 24 * 60 + 1);
+    rules.setCurrentMap("outd3.odm");
     spells.updateAuras(party, 0.5f);
     CHECK(party.partyBuff(PartyBuffId::FireResistance) == nullptr);
     CHECK_FALSE(party.rulesetState().auraHolders.contains(3));
-    CHECK(party.rulesetState().fixedAuraEndMinutes.empty());
 }
 
 TEST_CASE("MAW auras on members reach MM9 hirelings and end with them (OY-559)")
@@ -463,6 +460,15 @@ TEST_CASE("quick-cast heals, cures and revivals pick their member; MAW's healing
     // Heal cures nothing: with nobody wounded it has no target.
     party.member(1)->health = Party::effectiveMaximumHealth(*party.member(1));
     CHECK_FALSE(target(party, SpellId::Heal));
+
+    CHECK_FALSE(target(party, SpellId::Resurrection));
+    party.member(1)->health = 15;
+    party.member(2)->health = 2;
+    CHECK_EQ(target(party, SpellId::Resurrection), std::optional<size_t>(2));
+    party.member(1)->conditions.set(size_t(CharacterCondition::Eradicated));
+    party.member(2)->conditions.set(size_t(CharacterCondition::Dead));
+    party.member(2)->health = -50;
+    CHECK_EQ(target(party, SpellId::Resurrection), std::optional<size_t>(1));
 }
 
 TEST_CASE("MAW auras need no target to quick-cast (A7.4)")
@@ -893,6 +899,21 @@ TEST_CASE("MAW Invisibility lasts longer and Resurrection only heals the living 
     CHECK(dead.conditions.test(size_t(CharacterCondition::Dead)));
     CHECK_FALSE(dead.conditions.test(size_t(CharacterCondition::Cursed)));
     CHECK_EQ(dead.health, -50);
+
+    // Quick Resurrection spends Spirit's own cost and heals from 1 HP even after a lethal hit.
+    request.spellId = spellIdValue(SpellId::Resurrection);
+    request.quickCast = true;
+    dead.maxHealth = 5000;
+    caster.recoverySecondsRemaining = 0.0f;
+    const int before = caster.spellPoints;
+    const auto heal = PartySpellSystem::healAmount(party, caster, gameData.spellTable, request.spellId);
+    REQUIRE(heal);
+    const PartySpellCastResult raised = PartySpellSystem::castSpell(party, world, gameData.spellTable, request);
+    REQUIRE(raised.status == PartySpellCastStatus::Succeeded);
+    CHECK_FALSE(dead.conditions.test(size_t(CharacterCondition::Dead)));
+    CHECK_EQ(dead.health, 1 + *heal);
+    CHECK_EQ(raised.manaCost, result.manaCost);
+    CHECK_EQ(before - caster.spellPoints, int(raised.manaCost));
 }
 
 TEST_CASE("MAW solo parties keep their travel scrolls and see by Wizard Eye and torchlight (A7.12)")

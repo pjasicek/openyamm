@@ -1,5 +1,7 @@
 # MAW classes, spells, buffs and potions: implementation spec
 
+> The [d85841ce sync](UPSTREAM_SYNC_d85841ce.md) supersedes the historical Ascension formulas and worked examples below.
+
 > Formulas updated to MAW `8fbb48d1` (2026-11-05), `8967ae88` (2026-11-12) and `7ddb228c` (2026-11-18) where [UPSTREAM_SYNC_8fbb48d1.md](UPSTREAM_SYNC_8fbb48d1.md), [UPSTREAM_SYNC_8967ae88.md](UPSTREAM_SYNC_8967ae88.md) and [UPSTREAM_SYNC_7ddb228c.md](UPSTREAM_SYNC_7ddb228c.md) list a change.
 
 Status: specification draft (2026-10-22). Built since (2026-10-24): the MAW ruleset in `game/rules/maw/` and

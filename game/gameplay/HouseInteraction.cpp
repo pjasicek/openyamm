@@ -284,16 +284,27 @@ void tryApplyTempleDonationBuffs(
         return;
     }
 
-    const uint8_t counter = dialogueState.templeDonationCounters[activeMemberIndex] % 7;
+    uint8_t &counter = dialogueState.templeDonationCounters[activeMemberIndex];
 
-    if (counter != templeDonationTriggerIndexFromGameMinutes(worldRuntime.gameMinutes()))
+    if (!party.rules().monsters.reputationCounts())
+    {
+        // MAW inherits MM8's Hour of Power every 1–7 donations per member (MM8-Rel 0x4b8078).
+        const int day = dayOfWeekFromGameMinutes(worldRuntime.gameMinutes());
+        if (++counter >= day + 1)
+        {
+            counter = 0;
+            castTempleDonationSpell(worldRuntime, party, spellIdValue(SpellId::HourOfPower), day + 1);
+        }
+        return;
+    }
+
+    if (counter++ % 7 != templeDonationTriggerIndexFromGameMinutes(worldRuntime.gameMinutes()))
     {
         return;
     }
 
     const uint32_t spellLevel = templeSpellLevelFromGameMinutes(worldRuntime.gameMinutes());
-    const int reputation =
-        boundGameRules().monsters.reputationCounts() ? worldRuntime.currentLocationReputation() : 0;
+    const int reputation = worldRuntime.currentLocationReputation();
 
     if (reputation <= -5)
     {
@@ -2367,17 +2378,11 @@ HouseActionResult performHouseAction(
 
                 if (EventRuntimeState *pEventRuntimeState = pWorldRuntime->eventRuntimeState())
                 {
-                    const size_t activeMemberIndex = party.activeMemberIndex();
                     tryApplyTempleDonationBuffs(
                         *pWorldRuntime,
                         party,
                         pEventRuntimeState->dialogueState,
-                        activeMemberIndex);
-
-                    if (activeMemberIndex < pEventRuntimeState->dialogueState.templeDonationCounters.size())
-                    {
-                        ++pEventRuntimeState->dialogueState.templeDonationCounters[activeMemberIndex];
-                    }
+                        party.activeMemberIndex());
                 }
             }
 

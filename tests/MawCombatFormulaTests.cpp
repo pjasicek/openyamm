@@ -96,20 +96,12 @@ TEST_CASE("MAW weapon recovery and attack delay match the Champion example")
     CHECK(delay.damageMultiplier == doctest::Approx(53.0 / 48.0));
 }
 
-TEST_CASE("MAW spell delay and ascended dice match the ArchMage example")
+TEST_CASE("MAW spell delay combines linear Ascension recovery with Speed")
 {
-    // Fireball (GM delay 80) and Dragon Breath (100), Learning 11 / 26.
-    CHECK(mawSpellDelay({80, 89, 11}) == 91);
-    CHECK(mawSpellDelay({80, 279, 26}) == 104);
-    CHECK(mawSpellDelay({100, 89, 11}) == 113);
-    CHECK(mawSpellDelay({100, 279, 26}) == 130);
-
-    // Growth 1.02^s and every damage spell at x0.7 (MAW fa1ff481).
-    CHECK(mawAscendedSpellDice({1, 8, 0}, 11).diceMax == 8);
-    CHECK(mawAscendedSpellDice({1, 28, 0}, 11).diceMax == 30);
-    CHECK(mawAscendedSpellDice({1, 8, 0}, 26).diceMax == 14);
-    CHECK(mawAscendedSpellDice({1, 28, 0}, 26).diceMax == 50);
-    CHECK(mawAscendedSpellDice({1, 8, 0}, 26).diceMin == 1);
+    CHECK(mawSpellDelay({80, 89, 11}) == 90);
+    CHECK(mawSpellDelay({80, 279, 26}) == 98);
+    CHECK(mawSpellDelay({100, 89, 11}) == 112);
+    CHECK(mawSpellDelay({100, 279, 26}) == 123);
 }
 
 TEST_CASE("MAW party hits on a monster match the worked examples")

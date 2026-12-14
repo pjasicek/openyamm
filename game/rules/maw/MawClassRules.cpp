@@ -1034,63 +1034,35 @@ MawLeech mawLeech(const MawRules &rules, const Character &character, const ItemT
     return leech;
 }
 
-MawAscension mawAscension(const Character &caster, MawAscensionUse use)
+MawAscension mawAscension(const MawRules &rules, const Character &caster, MawAscensionUse use)
 {
     const std::string line = mawClassLine(caster.className);
-    const auto baseSum = [&caster](std::initializer_list<const char *> schools)
-    {
-        double sum = 0;
-
-        for (const char *pSchool : schools)
-        {
-            const CharacterSkill *pSkill = caster.findSkill(pSchool);
-            sum += pSkill != nullptr ? pSkill->level : 0;
-        }
-
-        return sum;
-    };
-
     if (line == "death_knight" || line == "assassin")
     {
         return {};
     }
 
-    if (line == "elementalist" && use != MawAscensionUse::CrowdControl)
+    if (line == "elementalist" && use != MawAscensionUse::CrowdControl && use != MawAscensionUse::LegendaryEffect)
     {
-        const double sum = baseSum({"FireMagic", "AirMagic", "WaterMagic", "EarthMagic"}) / 4;
-        const bool floored = use == MawAscensionUse::CastTime || use == MawAscensionUse::CrowdControlCastTime;
+        double sum = 0;
+        for (const char *pSchool : {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic"})
+        {
+            sum += schoolSkill(caster, pSchool).first;
+        }
+        sum /= 4;
+        const bool floored = use == MawAscensionUse::CastTime;
         return {floored ? std::floor(sum) : sum, SkillMastery::Grandmaster};
     }
 
-    // MAW's damage roll forgets the Shaman though its texts and spell book promise it (DEVIATIONS 199).
-    if (line == "shaman"
-        && (use == MawAscensionUse::Cost || use == MawAscensionUse::Heal || use == MawAscensionUse::Damage))
+    if (line == "shaman" && (rules.options().challengeMode != RulesetChallengeMode::Austerity
+            || use == MawAscensionUse::Cost || use == MawAscensionUse::Heal))
     {
-        const double sum = baseSum({"FireMagic", "AirMagic", "WaterMagic", "EarthMagic", "SpiritMagic", "MindMagic",
-                               "BodyMagic"})
-            / 7;
-        // MAW's damage roll reads the Learning skill with its item bonuses (Legendary 25, artifact 1324), which a
-        // Shaman can only have from items: they still count on top of the schools' share.
-        const double itemAscension = use == MawAscensionUse::Damage ? caster.skillBonus("Learning") : 0;
-        return {sum + itemAscension, SkillMastery::Grandmaster};
+        return {mawShamanSchoolSum(caster) / 7, SkillMastery::Grandmaster};
     }
 
     const CharacterSkill *pLearning = caster.findSkill("Learning");
     return {(pLearning != nullptr ? double(pLearning->level) : 0.0) + caster.skillBonus("Learning"),
         pLearning != nullptr ? pLearning->mastery : SkillMastery::None};
-}
-
-MawAscension mawAscension(const MawRules &rules, const Character &caster, MawAscensionUse use)
-{
-    // Austerity Shamans use trained Ascension for damage and its mana cost.
-    if (use == MawAscensionUse::Damage && mawShamanAusterity(rules, caster))
-    {
-        const CharacterSkill *pLearning = caster.findSkill("Learning");
-        return {(pLearning != nullptr ? double(pLearning->level) : 0.0) + caster.skillBonus("Learning"),
-            pLearning != nullptr ? pLearning->mastery : SkillMastery::None};
-    }
-
-    return mawAscension(caster, use);
 }
 
 bool mawAscensionFocusAllowed(const MawRules &rules, const Character &caster)

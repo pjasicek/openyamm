@@ -150,18 +150,15 @@ struct MawClassDefense
 // Shaman Water and Seraph Spirit subtract part of an estimated hit after mitigation.
 MawClassDefense mawClassDefense(const MawRules &rules, const Character &character, int partyCount);
 
-// What an Ascension level is read for: a spell's mana, its heal, its damage, its cast time or a crowd control's
-// duration.
 enum class MawAscensionUse : uint8_t
 {
     Cost,
     Heal,
     Damage,
     CastTime,
-    // Crowd control's duration (an Elementalist reads Learning) and its cast time (an Elementalist reads the floored
-    // average of the four elements, ST:176-187; SPL-11).
+    // Elementalists use Learning for both. Their spell delay follows CastTime.
     CrowdControl,
-    CrowdControlCastTime,
+    LegendaryEffect,
 };
 
 struct MawAscension
@@ -170,18 +167,13 @@ struct MawAscension
     SkillMastery mastery = SkillMastery::None;
 };
 
-// The caster's Ascension (CLASSES_SPELLS_SPEC.md §2.1): the Learning skill; Elementalists a quarter of their four
-// elements (floored for cast time) at Grandmaster for spells and their cast time; Shamans a seventh of their seven
-// schools at Grandmaster for costs, heals and damage, damage adding the items' Ascension (their cast time and crowd
-// control read Learning, which they cannot learn); Death Knights and Assassins none.
-MawAscension mawAscension(const Character &caster, MawAscensionUse use);
-// The same in the rules' challenge mode: in Austerity a Shaman's damage spells get no Ascension from the schools, only
-// the Learning skill with its item bonuses that MAW's damage roll reads (ade59c61; DEVIATIONS 199 holds elsewhere).
+// Shamans use the trained seven-school average at Grandmaster. Austerity keeps Learning for
+// damage, recovery and control. Elementalists average their four elements and floor it for cast time.
 MawAscension mawAscension(const MawRules &rules, const Character &caster, MawAscensionUse use);
 // Focused Ascension (Austerity only; ascensionFocusAllowed, isAscensionFocused, zzMaw-Spells.lua:2264-2307). Allowed
 // for every class line but the dragons, Shamans, Death Knights, Elementalists and Assassins; focused when the trained
 // Ascension (Learning) is above the trained Meditation, item bonuses not counted. A focused caster's focus spells use
-// the focused curves for damage, heals and mana, from mawAscension(caster, ...) as before.
+// the focused curves for damage, heals and mana, from mawAscension(rules, caster, ...) as before.
 bool mawAscensionFocusAllowed(const MawRules &rules, const Character &caster);
 bool mawAscensionFocused(const MawRules &rules, const Character &caster);
 // The spells focus changes: 1 to 99 and the Arcane school (133-143) but Mass Distortion (44) and Resurrection (55)

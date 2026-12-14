@@ -1,5 +1,7 @@
 #include "game/rules/maw/MawSpellFormulas.h"
 
+#include "MawCombatFormulas.h"
+
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -76,11 +78,9 @@ int mawSpellManaCost(
         double(MawMaximumManaCost)));
 }
 
-int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill)
+int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill, double oneHeroMultiplier)
 {
-    // Ascension above the school no longer slows the cast; mawCrowdControlMinutes takes the time it held back off the
-    // duration instead (user, 2026-12-08).
-    return int(std::floor(tableDelay * std::pow(1.015, std::min(ascensionSkill - schoolSkill, 0.0)) + 0.5));
+    return int(mawRound(tableDelay * std::pow(1.015, ascensionSkill - schoolSkill) * oneHeroMultiplier));
 }
 
 const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
@@ -133,7 +133,6 @@ double mawCrowdControlMinutes(
     const MawCrowdControlSpell &spell,
     SkillMastery mastery,
     double ascensionSkill,
-    double schoolSkill,
     int resistance,
     bool soloParty)
 {
@@ -143,10 +142,7 @@ double mawCrowdControlMinutes(
 
     if (!spell.ignoresAscension)
     {
-        // MAW's 1.015^Ascension, less the slowdown mawCrowdControlDelay no longer makes for Ascension above the
-        // school: 1.015^min(Ascension, school).
-        const double grown = std::min(std::max(ascensionSkill, 0.0), std::max(schoolSkill, 0.0));
-        minutes *= std::pow(1.015, grown) / (1 + std::max(resistance, 0) / 100.0);
+        minutes *= std::pow(1.015, std::max(ascensionSkill, 0.0)) / (1 + std::max(resistance, 0) / 100.0);
     }
 
     return minutes * (soloParty ? 2 : 1);
@@ -277,7 +273,7 @@ double mawHealAmount(
     double casterLevel)
 {
     const double s = std::max(ascensionSkill, 0.0);
-    const double ascension = std::pow(1.015, s);
+    const double ascension = mawAscensionRecoveryMultiplier(s);
     // The scaled base and per-point numbers are rounded, as Ascension rounds spell dice.
     const double base = std::floor(spell.base * (1 + 0.01 * s * s) * ascension + 0.5);
     const double perPoint = std::floor(spell.perPoint * (1 + 0.02 * s) * ascension + 0.5);

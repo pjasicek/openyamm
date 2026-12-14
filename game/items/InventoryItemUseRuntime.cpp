@@ -1594,7 +1594,9 @@ std::vector<SpellbookKnowledge> InventoryItemUseRuntime::spellbookKnowledge(
             case SpellbookLearnCheck::MasteryTooLow:
             {
                 const bool classReaches = pClassSkillTable != nullptr
-                    && pClassSkillTable->getEffectiveCap(member.className, member.raceId, skillName) >= requiredMastery;
+                    && (pClassSkillTable->getEffectiveCap(member.className, member.raceId, skillName) >= requiredMastery
+                        || pClassSkillTable->getHighestPromotionEffectiveCap(
+                               member.className, member.raceId, skillName) >= requiredMastery);
                 knowledge.push_back(classReaches ? SpellbookKnowledge::NeedsTraining : SpellbookKnowledge::CannotLearn);
                 break;
             }

@@ -730,7 +730,7 @@ classes:
 # {table} stands for the table's own line. Placeholders as for spells, plus:
 #   regen_now, regen_next     Regeneration's HP per second now and with one more point (out of combat it is faster)
 #   med_now, med_next         Meditation's SP per second now and with one more point
-#   asc_damage_base, asc_damage_scaling, asc_heal_base, asc_heal_scaling, asc_mana, asc_cc_mana   Ascension's
+#   asc_recovery, asc_damage_base, asc_damage_scaling, asc_heal_base, asc_heal_scaling, asc_mana, asc_cc_mana   Ascension's
 #                             percents; asc_mana_change and asc_cc_mana_change the mana ones signed and coloured
 #   cover_chance              the chance to cover an ally now
 #   mana_efficiency           damage one spell point absorbs
@@ -895,6 +895,7 @@ skills:
       Current bonuses:
       Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill
       Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill
+      Recovery time: +<bad>{asc_recovery}</> %
       Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}
   Perception:
     normal: "{table}; traps and lava hurt 10 % less"
@@ -923,7 +924,7 @@ skills:
       {cover_state}.
   ManaShield:
     append: >-
-      Now each spell point absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills
+      Each spell point currently absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills
       page (or M) switches it: {mana_shield_state}.
   Enlightenment:
     append: >-
@@ -1032,52 +1033,52 @@ class_skills:
         current hit points (0.1 % per point, at least 1 damage per point).
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
-        healing and costs.
+        healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained
+        schools. It increases spell damage, healing, mana costs and recovery time.
     AirMagic:
       append: >-
         Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
-        healing and costs.
+        healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained
+        schools. It increases spell damage, healing, mana costs and recovery time.
     WaterMagic:
       append: >-
         Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after
         resistances.
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
-        healing and costs.
+        healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained
+        schools. It increases spell damage, healing, mana costs and recovery time.
     EarthMagic:
       append: >-
         Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or
         Grandmaster.
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
-        healing and costs.
+        healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained
+        schools. It increases spell damage, healing, mana costs and recovery time.
     SpiritMagic:
       append: >-
         Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
-        healing and costs.
+        healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained
+        schools. It increases spell damage, healing, mana costs and recovery time.
     MindMagic:
       append: >-
         Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
-        healing and costs.
+        healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained
+        schools. It increases spell damage, healing, mana costs and recovery time.
     BodyMagic:
       append: >-
         Shaman: each of your melee blows restores <good>{body_hp}</> hit points.
 
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
-        healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
-        healing and costs.
+        healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained
+        schools. It increases spell damage, healing, mana costs and recovery time.
   shaman_austerity:
     FireMagic:
       append: >-
@@ -1534,7 +1535,8 @@ variants:
         append: "<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation
           {med_trained})\nCurrent bonuses at skill <value>{asc_skill:1}</>:\nSpell damage:
           +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\nHealing:
-          +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\nMana cost grows
+          +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\nRecovery time:
+          +<bad>{asc_recovery}</> %\nMana cost grows
           with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell
           <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>"
   ascension_unfocused:
@@ -1542,5 +1544,7 @@ variants:
       Learning:
         append: "Current bonuses:\nSpell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> %
           per point of skill\nHealing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of
-          skill\nMana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n\nFocused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much
+          skill\nRecovery time: +<bad>{asc_recovery}</> %\nMana cost: {asc_mana_change}; control spells:
+          {asc_cc_mana_change}\n\nFocused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs
+          {med_trained}) for much
           stronger, much costlier spells."

@@ -92,6 +92,7 @@ is what most of the "3 attacks" and "party turn, enemy turn" reports describe.
 | TB-15 | medium | fixed | outdoors, walking or falling in TB advanced the clock, timers and the monsters' shields | none (code path) |
 | TB-16 | medium | fixed | MAW's timers (poison, monster regeneration and auras, solo talents) ran on actor AI time | `maw_poison_per_turn.yml` |
 | TB-17 | medium | fixed | travelling to another map ended turn-based mode (user decision 2026-11-17: it carries over) | `kept_across_map_change.yml` |
+| TB-19 | medium | fixed | Charm removed the monster from the turn queue, so it could never attack | `charmed_actor_attacks.yml` |
 
 ### TB-1: one press acts for two members
 
@@ -298,6 +299,14 @@ a party standing on the ground gets physics steps only while it walks or is airb
 in TB as it moves a falling one, so a queued or carrying special jump now asks for those steps too
 (`specialJumpActive` on both party runtimes): the party is thrown when the blow lands. Scenario:
 `tests/scenarios/turn_based/maw_puller_pulls_in_turn.yml`.
+
+### TB-19 — Charm removed the monster from the turn queue
+
+Charm ends hostility to the party. The turn queue admitted only hostiles and local pets, so casting Charm during
+combat dropped the monster on the next update. Both worlds now expose the same party control they use for targeting.
+Controlled monsters keep their initiative and use their own recovery. Summoner pets still follow their owner's turn.
+In `charmed_actor_attacks.yml` the party passes eight turns while a charmed Master Swordsman attacks a paralysed
+Minotaur Battleleader in Goblinwatch.
 
 ## Scenario support
 

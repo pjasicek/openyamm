@@ -127,7 +127,7 @@ private:
     // What holding the aura would cost the member, as castAura reckons it.
     AuraReservationCost auraCost(const Party &party, size_t memberIndex, uint32_t spellId) const;
     // The recovery before a dimension map's affix.
-    int baseRecoveryTicks(const CharacterSpellCast &cast, int tableTicks) const;
+    double baseRecoveryTicks(const CharacterSpellCast &cast, int tableTicks) const;
     // The recovery a member's cast of the spell takes now, at their school's skill and mastery; 0 for an unknown spell.
     int castRecoveryTicks(const Party &party, const Character &caster, uint32_t spellId, const SpellTable &spellTable)
         const;

@@ -2680,13 +2680,17 @@ PartySpellCastResult PartySpellSystem::castSpell(
                     && (pTarget->conditions.test(size_t(CharacterCondition::Dead))
                         || pTarget->conditions.test(size_t(CharacterCondition::Eradicated)));
 
-                if (spellId == SpellId::Resurrection && !targetDead)
+                if (spellId == SpellId::Resurrection && targetDead && !request.quickCast)
                 {
-                    healTrackedIn(targetParty, *request.targetCharacterIndex, *rulesetHeal);
+                    targetParty.reviveMember(*request.targetCharacterIndex, std::max(1, *rulesetHeal), true);
                 }
                 else if (spellId == SpellId::Resurrection)
                 {
-                    targetParty.reviveMember(*request.targetCharacterIndex, std::max(1, *rulesetHeal), true);
+                    if (targetDead)
+                    {
+                        targetParty.reviveMember(*request.targetCharacterIndex, std::max(1, pTarget->health), false);
+                    }
+                    healTrackedIn(targetParty, *request.targetCharacterIndex, *rulesetHeal);
                 }
                 else
                 {
@@ -4709,7 +4713,36 @@ std::optional<size_t> PartySpellSystem::quickCastCharacterTarget(
         case SpellId::RaiseDead:
             return withCondition({Dead});
         case SpellId::Resurrection:
-            return withCondition({Dead, Eradicated});
+        {
+            const Character *pCaster = party.member(casterIndex);
+            if (!pCaster || !pSpellTable || !healAmount(party, *pCaster, *pSpellTable, spellId))
+            {
+                return withCondition({Dead, Eradicated});
+            }
+
+            // MAW revives the first casualty. Otherwise heal the lowest fraction, waking the closest to zero first.
+            std::optional<size_t> wounded;
+            for (size_t i = 0; i < party.combatantCount(); ++i)
+            {
+                const Character &member = *party.combatant(i);
+                if (has(member, {Dead, Eradicated}))
+                {
+                    return i;
+                }
+                if (has(member, {Petrified}) || member.health >= party.reachableMaximumHealth(i))
+                {
+                    continue;
+                }
+
+                const bool bothDown = wounded && member.health <= 0 && party.combatant(*wounded)->health <= 0;
+                if (!wounded
+                    || (bothDown ? member.health > party.combatant(*wounded)->health : share(i) < share(*wounded)))
+                {
+                    wounded = i;
+                }
+            }
+            return wounded;
+        }
         case SpellId::StoneToFlesh:
             return withCondition({Petrified});
         default:

@@ -30,21 +30,6 @@ using namespace OpenYAMM::Game;
 
 namespace
 {
-// The share of MAW's output and mana a caster's damage or heal cast gives and costs, as it no longer slows with
-// Ascension (user, 2026-12-08).
-double castShare(const MawRules &rules, const Character &caster)
-{
-    return mawAscensionCastShare(mawAscension(rules, caster, MawAscensionUse::CastTime).skill);
-}
-
-MawSpellDice shared(const MawRules &rules, const Character &caster, MawSpellDice dice)
-{
-    const double share = castShare(rules, caster);
-    dice.diceMax = std::max(dice.diceMin, int(mawRound(dice.diceMax * share)));
-    dice.add = int(mawRound(dice.add * share));
-    return dice;
-}
-
 RulesetOptions austerityOptions()
 {
     RulesetOptions options;
@@ -147,12 +132,11 @@ TEST_CASE("MAW sync 37601b87 A3: Austerity's cheap-spell boost gives Fire Bolt x
 
 TEST_CASE("MAW sync 37601b87 A2, A3: Austerity's dice grow with Ascension and the school, the boost lifts the average")
 {
-    // Fire Bolt at Ascension 20 and Fire 20: flat 8 x 0.85 x 7 x 1.015^20 x 0.7 = 44.88, x 1.538 = 69; top 2 x 0.665
-    // x 1.4 x 1.4 x 1.015^20 x 0.7 = 2.458, x 1.538 + 0.538 x 1 = 4.32 = 4; the low end stays 1.
+    // Fire Bolt at Ascension and Fire 20 gets 30% more recovery and a 1.538 cheap-spell bonus.
     const MawSpellDice dice = MawAusteritySpell.dice({1, 2, 8}, 20, 20, 2);
     CHECK_EQ(dice.diceMin, 1);
     CHECK_EQ(dice.diceMax, 4);
-    CHECK_EQ(dice.add, 69);
+    CHECK_EQ(dice.add, 67);
     // The average roll takes the whole boost: (1 + top) / 2 = boost x (1 + 2.458) / 2 before rounding.
     const double boost = MawAusteritySpell.cheapBoost(20, 2);
     const double top = 2 * MawAusteritySpell.diceScale(20, 20) * MawSpellDamageMultiplier;
@@ -160,10 +144,9 @@ TEST_CASE("MAW sync 37601b87 A2, A3: Austerity's dice grow with Ascension and th
     // No boost at the reference cost; the school term alone separates two casters of the same Ascension.
     const MawSpellDice untrained = MawAusteritySpell.dice({1, 2, 8}, 20, 0, 30);
     CHECK_EQ(untrained.diceMax, 2);
-    CHECK_EQ(untrained.add, 45);
-    // The Ascension popup's parts: (1 + 0.015 a^2) 1.015^a and (1 + 0.02 a) 1.015^a.
-    CHECK_EQ(MawAusteritySpell.addAscension(20), doctest::Approx(7 * std::pow(1.015, 20)));
-    CHECK_EQ(MawAusteritySpell.diceAscension(20), doctest::Approx(1.4 * std::pow(1.015, 20)));
+    CHECK_EQ(untrained.add, 43);
+    CHECK_EQ(MawAusteritySpell.addAscension(20), doctest::Approx(7 * 1.3));
+    CHECK_EQ(MawAusteritySpell.diceAscension(20), doctest::Approx(1.4 * 1.3));
 }
 
 TEST_CASE("MAW sync 3c6c990f A1, A2: the caster's dice take Austerity's formula; focus first, other modes unchanged")
@@ -176,16 +159,15 @@ TEST_CASE("MAW sync 3c6c990f A1, A2: the caster's dice take Austerity's formula;
     Character sorcerer = caster("Sorcerer", 20, 20);
     sorcerer.skills["FireMagic"] = {"FireMagic", 20, SkillMastery::Grandmaster};
     sorcerer.itemSkillBonuses["FireMagic"] = 30;
-    // The roll takes the cast share after the school and cheap-spell bonus.
     const MawSpellDice dice = mawCasterSpellDice(austerity, sorcerer, spell).value();
     CHECK_EQ(dice.diceMin, 1);
     CHECK_EQ(dice.diceMax, 1);
-    CHECK_EQ(dice.add, 19);
+    CHECK_EQ(dice.add, 25);
 
     // Ascension's item bonus counts.
     Character withItems = sorcerer;
     withItems.itemSkillBonuses["Learning"] = 10;
-    const MawSpellDice itemDice = shared(austerity, withItems, MawAusteritySpell.dice({1, 0, 3}, 30, 20, 2));
+    const MawSpellDice itemDice = MawAusteritySpell.dice({1, 0, 3}, 30, 20, 2);
     CHECK_EQ(mawCasterSpellDice(austerity, withItems, spell)->add, itemDice.add);
 
     // Outside Austerity the spell's mana and recovery determine the roll.
@@ -197,7 +179,7 @@ TEST_CASE("MAW sync 3c6c990f A1, A2: the caster's dice take Austerity's formula;
     // A focused caster keeps the focused curves: MAW checks focus first (zzMaw-Spells.lua:2321-2331).
     Character focused = sorcerer;
     focused.skills.erase("Meditation");
-    const MawSpellDice focusedDice = shared(austerity, focused, mawFocusedSpellDice({1, 0, 3}, 20));
+    const MawSpellDice focusedDice = mawFocusedSpellDice({1, 0, 3}, 20);
     CHECK_EQ(mawCasterSpellDice(austerity, focused, spell)->diceMax, focusedDice.diceMax);
     CHECK_EQ(mawCasterSpellDice(austerity, focused, spell)->add, focusedDice.add);
 
@@ -205,7 +187,7 @@ TEST_CASE("MAW sync 3c6c990f A1, A2: the caster's dice take Austerity's formula;
     Character elementalist = caster("Elementalist", 0, 0);
     elementalist.skills["FireMagic"] = {"FireMagic", 20, SkillMastery::Grandmaster};
     elementalist.skills["AirMagic"] = {"AirMagic", 12, SkillMastery::Grandmaster};
-    const MawSpellDice elementDice = shared(austerity, elementalist, MawAusteritySpell.dice({1, 0, 3}, 8, 20, 2));
+    const MawSpellDice elementDice = MawAusteritySpell.dice({1, 0, 3}, 8, 20, 2);
     CHECK_EQ(mawCasterSpellDice(austerity, elementalist, spell)->add, elementDice.add);
 }
 
@@ -229,9 +211,52 @@ TEST_CASE("MAW sync 3c6c990f A4: the Ascension popup shows Austerity's Ascension
             rules.gameRules().skills.skillTooltip(party, party.members()[0], "Learning", table).description);
     };
     // The normal popup uses the reference spell's cost curve.
-    CHECK(learning(austerity).find("Spell damage: +586 % base, +37 % per point of skill") != std::string::npos);
+    CHECK(learning(austerity).find("Spell damage: +810 % base, +82 % per point of skill") != std::string::npos);
+    CHECK(learning(austerity).find("Recovery time: +30 %") != std::string::npos);
     CHECK(learning(maw).find("Spell damage: +") != std::string::npos);
     CHECK_NE(learning(maw), learning(austerity));
+}
+
+TEST_CASE("MAW Silver Cove Chain Lightning uses the caster's own Ascension for damage, cost and recovery")
+{
+    // Save229's schools, banked levels, Empower and Hour of Power. Marabou uses internal Ascension.
+    RulesetOptions options;
+    options.difficulty = RulesetDifficulty::Nightmare;
+    options.challengeMode = RulesetChallengeMode::BeyondMadness;
+    MawRules rules(options, MawMapLevels{});
+    rules.state().continentLevels = {50.4497, 38.1473, 49.2624, 43.0813, 57.9598};
+    rules.setActiveAuras({{28, MawAuraSource{44, 4, 239, 0}}, {86, MawAuraSource{41, 4, 239, 0}}});
+    SpellEntry bolt;
+    bolt.id = 18;
+    bolt.masterManaCost = 15;
+    bolt.normalRecoveryTicks = 100;
+    const auto check = [&](const Character &member, int base, int top, int cost, int ticks)
+    {
+        const auto dice = mawCasterSpellDice(rules, member, bolt, SkillMastery::Master);
+        REQUIRE(dice);
+        CHECK_EQ(dice->add, base);
+        CHECK_EQ(dice->diceMin, 1);
+        CHECK_EQ(dice->diceMax, top);
+        const CharacterSpellCast cast = castOf(member, bolt, SkillMastery::Master);
+        CHECK_EQ(rules.gameRules().spells.manaCost(cast, 15), cost);
+        CHECK_EQ(rules.gameRules().spells.recoveryTicks(cast, 100), ticks);
+    };
+
+    Character marabou = shaman("Marabou", 46);
+    marabou.personality = 343;
+    marabou.speed = 277;
+    marabou.skills["AirMagic"].mastery = SkillMastery::Master;
+    check(marabou, 1464, 50, 116, 130);
+
+    Character elements = caster("MasterOfElements", 0, 0);
+    elements.personality = 299;
+    elements.speed = 570;
+    for (const char *pSchool : {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic"})
+    {
+        elements.skills[pSchool] = {pSchool, 44, SkillMastery::Master};
+    }
+    elements.skills["AirMagic"].level = 45;
+    check(elements, 1286, 46, 433, 168);
 }
 
 TEST_CASE("MAW Shaman pays full price for Austerity schools and learns Novice Ascension")
@@ -249,23 +274,23 @@ TEST_CASE("MAW Shaman pays full price for Austerity schools and learns Novice As
         SkillMastery::Normal);
     CHECK_EQ(mawAscension(austerity, member, MawAscensionUse::Damage).skill, doctest::Approx(5));
     CHECK_EQ(mawAscension(austerity, member, MawAscensionUse::Heal).skill, doctest::Approx(10));
-    const auto dice = shared(austerity, member, MawAusteritySpell.dice({1, 0, 3}, 5, 10, 2));
+    const auto dice = MawAusteritySpell.dice({1, 0, 3}, 5, 10, 2);
     CHECK_EQ(mawCasterSpellDice(austerity, member, spell)->add, dice.add);
     const double schoolCost = std::pow(1 + 70.0 / 130, 1.75);
     const double scale = (1 + 5 * 0.125) * std::pow(1.04, 5) * 0.875;
     const auto cast = castOf(member, spell, SkillMastery::Grandmaster);
     CHECK_EQ(austerity.gameRules().spells.manaCost(cast, 2),
-        int(std::ceil(2 * scale * schoolCost * castShare(austerity, member))));
+        int(std::ceil(2 * scale * schoolCost)));
 
     SpellEntry heal = spell;
     heal.id = 68;
     const int base = mawHealSpell(68, SkillMastery::Grandmaster, false)->cost;
     const int raised = mawSpellManaCost(MawSpellCategory::Heal, base, 10, SkillMastery::Grandmaster,
-        castShare(austerity, member));
+        1);
     const auto healCast = castOf(member, heal, SkillMastery::Grandmaster);
     CHECK_EQ(austerity.gameRules().spells.manaCost(healCast, 8), int(mawRound(raised * (1 + 70.0 / 260))));
     CHECK_EQ(maw.gameRules().spells.manaCost(healCast, 8), mawSpellManaCost(MawSpellCategory::Heal, base, 10,
-        SkillMastery::Grandmaster, castShare(maw, member), true));
+        SkillMastery::Grandmaster, 1, true));
 }
 
 TEST_CASE("MAW Austerity Shaman schools grow with rank and Water uses the character's level")
@@ -359,7 +384,7 @@ TEST_CASE("MAW sync 3c6c990f C7: the Austerity Shaman line uses the same health 
     CHECK_EQ(austerity.gameRules().skills.masteryCap(member, "Dagger", SkillMastery::Master), SkillMastery::Master);
 }
 
-TEST_CASE("MAW sync 3c6c990f C7: the Austerity Shaman's school popups describe rank bonuses")
+TEST_CASE("MAW Shaman school descriptions and Ascension training follow the challenge mode")
 {
     REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
     const OpenYAMM::Tests::RegressionGameData &gameData = OpenYAMM::Tests::regressionGameData();
@@ -371,6 +396,8 @@ TEST_CASE("MAW sync 3c6c990f C7: the Austerity Shaman's school popups describe r
     party.setItemTable(&gameData.itemTable);
     party.seed(seed);
     party.setRules(&austerity.gameRules());
+    party.setClassSkillTable(&gameData.classSkillTable);
+    CHECK(party.canMemberLearnSkill(0, "Learning"));
     const SkillTooltipText table = {"Table description.", {"N", "E", "M", "G"}};
 
     const auto popup = [&](const MawRules &rules, const char *pSkill)
@@ -383,6 +410,9 @@ TEST_CASE("MAW sync 3c6c990f C7: the Austerity Shaman's school popups describe r
     CHECK(popup(austerity, "EarthMagic").find("square of your skill") != std::string::npos);
     CHECK(popup(austerity, "WaterMagic").find("up to 80 % of the hit") != std::string::npos);
     CHECK(popup(austerity, "AirMagic").find("Novice Ascension strengthens") != std::string::npos);
+    party.setRules(&maw.gameRules());
+    CHECK_FALSE(party.learnMemberSkill(0, "Learning"));
+    CHECK(popup(maw, "AirMagic").find("Grandmaster Ascension") != std::string::npos);
     CHECK(popup(maw, "FireMagic").find("current hit points") != std::string::npos);
     CHECK(popup(maw, "EarthMagic").find("extra damage per point") != std::string::npos);
 }

@@ -226,7 +226,7 @@ The current behaviour stays until the user decides; each becomes a deviation or 
 | Id | Question | Current |
 |---|---|---|
 | D.1 | Dwarf gets Shield and Bodybuilding; MAW's README says Axe (README §6) | decided 2026-10-24: MAW's code (Shield and Bodybuilding) |
-| D.2 | Shaman spell damage does not scale with Ascension, only cost and heals | decided 2026-10-24: MAW's code; changed 2026-11-17 after a player's report: damage ascends too, as MAW's texts promise (DEVIATIONS 199) |
+| D.2 | Shaman damage Ascension | Outside Austerity, use the seven-school average for every Ascension effect as promised by the school descriptions. Austerity keeps upstream Novice training. See DEVIATIONS 199. |
 | D.3 | Weapon damage stops growing at item power 100 while armour keeps growing (ITEMS_DATA) | decided 2026-10-24: MAW's code |
 | D.4 | Item skill bonuses are capped at 2× the trained skill, so untrained skills get nothing | decided 2026-10-24: MAW's code |
 | D.5 | Carnage is ×0.25 though its text says half | decided 2026-10-24: MAW's code (×0.25); Carnage arrows explode in Standard too, as in MM7. Since MAW ed2e57cd/2ef24120 (sync 88a9d7b4): ×0.4, the bow's aura and enchantment too, and the text says so |

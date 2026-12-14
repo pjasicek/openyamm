@@ -681,7 +681,7 @@ SkillTooltipText MawSkillRules::skillTooltip(
         : 1.0;
     const auto meditation = [&](double skill, SkillMastery skillMastery)
     {
-        return mawMeditationSpellPerSecond(skillMastery, model.mana(std::pow(skill, 1.4) / 2),
+        return mawMeditationSpellPerSecond(skillMastery, model.mana(model.levelAtCasterSkill(skill) / 2),
                    mawMeditationPool(fullSpellPoints, reserved))
             * legendaryMeditation;
     };
@@ -690,14 +690,12 @@ SkillTooltipText MawSkillRules::skillTooltip(
     values["med_now"] = meditation(level, mastery);
     values["med_next"] = meditation(level + 1, nextMastery);
 
-    // Ascension's percents, each from the ascension its own use reads: a Shaman heals, pays and deals damage by seven
-    // schools, an Elementalist by the four elements at Grandmaster, Death Knights and Assassins have none (TXT-2-5).
-    const double ascension = mawAscension(m_rules, character, MawAscensionUse::Damage).skill;
-    const double healAscension = mawAscension(character, MawAscensionUse::Heal).skill;
-    const MawAscension costAscension = mawAscension(character, MawAscensionUse::Cost);
-    // Ascension no longer slows a cast; each one gives and costs this share of MAW's (mawAscensionCastShare), which
-    // the damage, healing and mana numbers include.
-    const double share = mawAscensionCastShare(mawAscension(character, MawAscensionUse::CastTime).skill);
+    const MawAscension damageRank = mawAscension(m_rules, character, MawAscensionUse::Damage);
+    const double ascension = damageRank.skill;
+    const double healAscension = mawAscension(m_rules, character, MawAscensionUse::Heal).skill;
+    const MawAscension costAscension = mawAscension(m_rules, character, MawAscensionUse::Cost);
+    const double castRank = mawAscension(m_rules, character, MawAscensionUse::CastTime).skill;
+    values["asc_recovery"] = 100 * (mawAscensionRecoveryMultiplier(castRank) - 1);
     // MAW's tooltip shows the Ascension growth alone, without the cut of every damage spell.
     // Austerity's Ascension spell formula shows its own Ascension part (spellAddAscension, spellDiceAscension).
     const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
@@ -705,24 +703,20 @@ SkillTooltipText MawSkillRules::skillTooltip(
     double base = MawAusteritySpell.addAscension(ascension);
     if (!austerity)
     {
-        const auto [startBase, startDie] = model.spellParts(30, 0);
-        const auto [raisedBase, raisedDie] = model.spellParts(30, ascension);
-        scaling = raisedDie / startDie;
-        base = raisedBase / startBase;
+        std::tie(base, scaling) = model.spellGrowth(ascension);
     }
-    values["asc_damage_scaling"] = std::round(100 * (scaling * share - 1));
-    values["asc_damage_base"] = std::round(100 * (base * share - 1));
-    values["asc_heal_scaling"] = 100 * ((1 + 0.02 * healAscension) * std::pow(1.015, healAscension) * share - 1);
+    values["asc_damage_scaling"] = std::round(100 * (scaling - 1));
+    values["asc_damage_base"] = std::round(100 * (base - 1));
+    values["asc_heal_scaling"] = 100 * ((1 + 0.02 * healAscension) * mawAscensionRecoveryMultiplier(healAscension) - 1);
     values["asc_heal_base"] =
-        100 * ((1 + 0.01 * healAscension * healAscension) * std::pow(1.015, healAscension) * share - 1);
-    const MawAscension damageRank = mawAscension(m_rules, character, MawAscensionUse::Damage);
+        100 * ((1 + 0.01 * healAscension * healAscension) * mawAscensionRecoveryMultiplier(healAscension) - 1);
     const MawAscension manaRank = mawShamanAusterity(m_rules, character) ? damageRank : costAscension;
     double manaScale = model.damageManaScale(manaRank.skill, int(manaRank.mastery));
     if (line == "shaman" && !austerity)
     {
         manaScale = 1 + (manaScale - 1) / 4;
     }
-    values["asc_mana"] = 100 * (manaScale * share - 1);
+    values["asc_mana"] = 100 * (manaScale - 1);
     values["asc_cc_mana"] =
         mawSpellManaCost(MawSpellCategory::CrowdControl, 1000, costAscension.skill, costAscension.mastery, 1) / 10.0
         - 100;
@@ -737,15 +731,15 @@ SkillTooltipText MawSkillRules::skillTooltip(
     values["asc_trained"] = trained("Learning");
     values["med_trained"] = trained("Meditation");
     values["asc_skill"] = costAscension.skill;
-    values["focus_damage_base"] = std::round(100 * (mawFocusBaseScale(ascension) * share - 1));
-    values["focus_damage_scaling"] = std::round(100 * (mawFocusDiceScale(ascension) * share - 1));
-    values["focus_heal_base"] = std::round(100 * (mawFocusHealBaseScale(healAscension) * share - 1));
-    values["focus_heal_scaling"] = std::round(100 * (mawFocusHealDiceScale(healAscension) * share - 1));
+    values["focus_damage_base"] = std::round(100 * (mawFocusBaseScale(ascension) - 1));
+    values["focus_damage_scaling"] = std::round(100 * (mawFocusDiceScale(ascension) - 1));
+    values["focus_heal_base"] = std::round(100 * (mawFocusHealBaseScale(healAscension) - 1));
+    values["focus_heal_scaling"] = std::round(100 * (mawFocusHealDiceScale(healAscension) - 1));
 
     for (const int cost : {2, 10, 30})
     {
         values["focus_mana_" + std::to_string(cost)] =
-            std::ceil(mawFocusMana(cost, costAscension.skill, costAscension.mastery) * share);
+            std::ceil(mawFocusMana(cost, costAscension.skill, costAscension.mastery));
     }
 
     values["cover_chance"] = 100 * mawCoverChance(level, false);
@@ -1633,7 +1627,7 @@ std::pair<double, double> MawSkillRules::regenerationPerSecond(const Party &part
     const double pool = mawMeditationPool(fullSpellPoints, reserved);
     const auto [meditation, meditationMastery] = effectiveSkill("Meditation");
     double spellPerSecond =
-        mawMeditationSpellPerSecond(meditationMastery, model.mana(std::pow(meditation, 1.4) / 2), pool);
+        mawMeditationSpellPerSecond(meditationMastery, model.mana(model.levelAtCasterSkill(meditation) / 2), pool);
 
     // Legendary 20: 1 % more for each 1 % of the mana the auras reserve (Formulas.meditationRegenPerSec).
     if (fullSpellPoints > 0 && mawWearsLegendaryAffix(member, 20))
@@ -1889,12 +1883,14 @@ const ImplantShare &MawSkillRules::implantShare(const ImplantComponent &componen
 SkillMastery MawSkillRules::masteryCap(
     const Character &character, const std::string &canonicalSkill, SkillMastery classCap) const
 {
+    if (canonicalSkill == "Learning" && mawClassLine(character.className) == "shaman")
+    {
+        return m_rules.options().challengeMode == RulesetChallengeMode::Austerity
+            ? SkillMastery::Normal : SkillMastery::None;
+    }
+
     if (mawShamanAusterity(m_rules, character))
     {
-        if (canonicalSkill == "Learning")
-        {
-            return SkillMastery::Normal;
-        }
         if (canonicalSkill == "Dagger" || canonicalSkill == "ChainArmor")
         {
             return std::min(classCap, SkillMastery::Expert);

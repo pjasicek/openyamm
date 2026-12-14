@@ -1,0 +1,42 @@
+id: rulesets.maw_temple_and_scroll_auras
+title: "MAW temple donations grant Hour of Power and Solo scroll auras follow the map"
+world: mm6
+mode: faithful
+tags: [rulesets, maw, solo, spells]
+steps:
+  # On day one the first donation at New Sorpigal Temple grants Hour of Power, even at neutral reputation.
+  - new_game_flow: {start_map: oute3.odm, member_count: 1, ruleset: "maw:solo"}
+  - lua_event: {source: "evt.EnterHouse(325)"}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - select_topic: {match_label: Donate}
+  - play_lua: {source: "close()"}
+  - advance_runtime: {seconds: 1}
+  - assert: {buff: {spell_id: 86, present: true}}
+  - assert: {buff: {spell_id: 46, present: false}}
+
+  # A Fire Resistance scroll survives a full day and a dungeon visit. The temple blessing ends on entry.
+  - grant_item: {item_id: 302, member_index: 0}
+  - use_item: {item_id: 302, member_index: 0, expect: applied}
+  - advance_game_time: {minutes: 1441}
+  - advance_runtime: {seconds: 1}
+  - assert: {buff: {spell_id: 3, present: true}}
+  - assert: {buff: {spell_id: 86, present: true}}
+  - load_map: {map: 6d02.blv}
+  - advance_runtime: {seconds: 1}
+  - assert: {buff: {spell_id: 86, present: false}}
+  - assert: {buff: {spell_id: 3, present: true}}
+  - load_map: {map: outd3.odm}
+  - advance_runtime: {seconds: 1}
+  - assert: {buff: {spell_id: 3, present: false}}
+
+  # On day two the second donation triggers the same blessing for a regular party.
+  - new_game_flow: {start_map: oute3.odm, member_count: 2, ruleset: maw}
+  - advance_game_time: {days: 1}
+  - lua_event: {source: "evt.EnterHouse(325)"}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - select_topic: {match_label: Donate}
+  - assert: {buff: {spell_id: 86, present: false}}
+  - select_topic: {match_label: Donate}
+  - play_lua: {source: "close()"}
+  - advance_runtime: {seconds: 1}
+  - assert: {buff: {spell_id: 86, present: true}}

@@ -1,5 +1,7 @@
 # MAW balance model and monster resolution
 
+> For current caster skill, mana, spell power and recovery estimates see [the d85841ce sync](UPSTREAM_SYNC_d85841ce.md).
+
 > Formulas updated to MAW `8fbb48d1` (2026-11-05), `8967ae88` (2026-11-12) and `7ddb228c` (2026-11-18) where [UPSTREAM_SYNC_8fbb48d1.md](UPSTREAM_SYNC_8fbb48d1.md), [UPSTREAM_SYNC_8967ae88.md](UPSTREAM_SYNC_8967ae88.md) and [UPSTREAM_SYNC_7ddb228c.md](UPSTREAM_SYNC_7ddb228c.md) list a change. The tables of section 2 are not regenerated; [data/balance_golden.csv](data/balance_golden.csv) is.
 
 Status: investigation only (2026-10-22). Built since (2026-10-24): the MAW ruleset in `game/rules/maw/` and

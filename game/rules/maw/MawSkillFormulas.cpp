@@ -48,7 +48,7 @@ SkillMastery mawCoverRequiredMastery(bool spell, bool physical)
 
 double mawManaShieldEfficiency(double manaShieldSkill)
 {
-    return manaShieldSkill >= 50 ? 5.0 : 1 + std::pow(std::max(0.0, manaShieldSkill), 1.4) / 60;
+    return 1 + 0.1 * std::clamp(manaShieldSkill, 0.0, double(MawManaShieldCap));
 }
 
 double mawManaShieldAbsorbFraction(SkillMastery mastery)
@@ -93,7 +93,12 @@ std::optional<uint32_t> mawSkillLevelCap(const std::string &canonicalSkill)
         return 30;
     }
 
-    if (canonicalSkill == "ManaShield" || canonicalSkill == "Retaliation")
+    if (canonicalSkill == "ManaShield")
+    {
+        return MawManaShieldCap;
+    }
+
+    if (canonicalSkill == "Retaliation")
     {
         return 50;
     }
@@ -238,7 +243,7 @@ double mawRegenerationHealthPerSecond(
 
 double mawMeditationSpellPerSecond(SkillMastery mastery, double estimatedMana, double pool)
 {
-    static constexpr std::array<double, 4> Rates = {0.02, 0.025, 0.03, 0.04};
+    static constexpr std::array<double, 4> Rates = {0.015, 0.02, 0.025, 0.03};
 
     if (mastery < SkillMastery::Normal || pool <= 0)
     {

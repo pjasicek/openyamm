@@ -1,0 +1,33 @@
+id: mm7.druid_promotion_paths
+title: "MM7 - Both Druid promotions explain their quests on either path (#165)"
+world: mm7
+mode: faithful
+tags: [mm7, promotions, dialogue, quests]
+steps:
+  - new_game_flow: {start_map: 7out02.odm}
+  # Complete Great Druid to unlock Anthony Green's second topic.
+  - speak_npc: {source_id: 389}
+  - select_topic: {action_id: 848}
+  - setup_shortcut: {kind: set_qbit, id: 562, value: true}
+  - select_topic: {action_id: 849}
+  - select_topic: {action_id: 850}
+  - assert: {qbit_clear: [566, 567]}
+  - press_action: {action: cancel_dialog}
+
+  # Dark parties can take Arch Druid.
+  - setup_shortcut: {kind: set_qbit, id: 612, value: true}
+  - speak_npc: {source_id: 389}
+  - select_topic: {action_id: 850}
+  - assert:
+      dialog: {text_contains: "Retrieve his bones"}
+      qbit_set: [566]
+  - press_action: {action: cancel_dialog}
+
+  # Light parties can take Warlock.
+  - setup_shortcut: {kind: set_qbit, id: 612, value: false}
+  - setup_shortcut: {kind: set_qbit, id: 611, value: true}
+  - speak_npc: {source_id: 390}
+  - select_topic: {action_id: 852}
+  - assert:
+      dialog: {text_contains: "You must find a dragon egg"}
+      qbit_set: [567]

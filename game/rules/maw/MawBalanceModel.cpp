@@ -3,6 +3,7 @@
 #include "game/rules/maw/MawCombatFormulas.h"
 
 #include "game/rules/maw/MawItemFormulas.h"
+#include "MawSkillFormulas.h"
 #include "game/rules/maw/MawSpellFormulas.h"
 
 #include <algorithm>
@@ -520,7 +521,9 @@ int MawBalanceModel::statisticEffect(double value)
     return -6;
 }
 
-double MawBalanceModel::skill(double level) const
+namespace
+{
+double skillPointsAtLevel(double level)
 {
     double points = 0;
 
@@ -531,8 +534,26 @@ double MawBalanceModel::skill(double level) const
         points = 5 * (level - 1) + 5 * tens * (tens - 1) + tens * (rest + 1);
     }
 
-    // Spread over five skills; cumulative cost s (s + 1) / 2 - 1.
-    return (std::sqrt(1 + 8 * (points / 5 + 1)) - 1) / 2;
+    return points;
+}
+
+double skillFromPoints(double points)
+{
+    return (std::sqrt(1 + 8 * (points + 1)) - 1) / 2;
+}
+
+double casterSkill(double level)
+{
+    // A caster trains six skills until Mana Shield caps, then splits the remaining points five ways.
+    constexpr double capPoints = MawManaShieldCap * (MawManaShieldCap + 1) / 2 - 1;
+    const double points = skillPointsAtLevel(level);
+    return skillFromPoints(points < 6 * capPoints ? points / 6 : (points - capPoints) / 5);
+}
+}
+
+double MawBalanceModel::skill(double level) const
+{
+    return skillFromPoints(skillPointsAtLevel(level) / 5);
 }
 
 int MawBalanceModel::mastery(double level) const
@@ -682,8 +703,8 @@ double MawBalanceModel::health(double level)
 double MawBalanceModel::mana(double level)
 {
     const double perLevel = std::min(6 * level / (m_config.madnessMode ? 330.0 : 210.0), 6.0) + 3;
-    const double estimatedSkill = skill(level);
-    const int estimatedMastery = mastery(level);
+    const double estimatedSkill = casterSkill(level);
+    const int estimatedMastery = masteryForSkill(estimatedSkill);
     // A caster's statistic, and flat SP enchants on the same curve as the HP ones (computeMana, MAW 499a0c56).
     const double flatBonus = statEnchantPower(level, true) * (1 + std::min(maxEnchantStrength(level) / 50, 5.0));
     const double pool = 15
@@ -881,11 +902,13 @@ double MawBalanceModel::power(double level)
     return damage * std::min(0.75 + blessHit, 1.0);
 }
 
-double MawBalanceModel::levelAtSkill(double rank) const
+namespace
+{
+double levelAtRank(double rank, const auto &estimate)
 {
     double low = 1;
     double high = 2;
-    while (skill(high) <= rank)
+    while (estimate(high) <= rank)
     {
         low = high;
         high *= 2;
@@ -893,9 +916,20 @@ double MawBalanceModel::levelAtSkill(double rank) const
     while (high - low > 1)
     {
         const double mid = std::floor((high + low) / 2);
-        (skill(mid) <= rank ? low : high) = mid;
+        (estimate(mid) <= rank ? low : high) = mid;
     }
     return low;
+}
+}
+
+double MawBalanceModel::levelAtSkill(double rank) const
+{
+    return levelAtRank(rank, [this](double level) { return skill(level); });
+}
+
+double MawBalanceModel::levelAtCasterSkill(double rank) const
+{
+    return levelAtRank(rank, casterSkill);
 }
 
 double MawBalanceModel::effectiveMana(double level)
@@ -958,12 +992,19 @@ std::pair<double, double> MawBalanceModel::spellParts(double cost, double ascens
         return {base, die};
     }
 
-    const double gain = std::pow(damageManaScale(ascension, 0), 0.9) - 1;
+    const double gain = damageManaScale(ascension, 0) - 1;
     const double norm = m_referenceLevel / (m_referenceLevel + levelAtSkill(ascension));
     const double dice = 1.5 * ascension;
     const double bonus = gain * die * (2 + dice * norm) / 2;
-    const double growth = std::pow(1.02, ascension);
+    const double growth = 1 + 0.015 * ascension;
     return {(base + bonus) * growth, (die + bonus / dice) * growth};
+}
+
+std::pair<double, double> MawBalanceModel::spellGrowth(double ascension)
+{
+    const auto [startBase, startDie] = spellParts(30, 0);
+    const auto [raisedBase, raisedDie] = spellParts(30, ascension);
+    return {raisedBase / startBase, raisedDie / startDie};
 }
 
 double MawBalanceModel::spellHit(double level)
@@ -971,8 +1012,8 @@ double MawBalanceModel::spellHit(double level)
     auto [it, inserted] = m_spellHitCache.try_emplace(level);
     if (inserted)
     {
-        const double rank = skill(level);
-        const int tier = mastery(level);
+        const double rank = casterSkill(level);
+        const int tier = masteryForSkill(rank);
         const double cost = effectiveMana(level) / 20 / damageManaScale(rank, tier);
         const auto [base, die] = spellParts(cost, rank);
         it->second = (base + 1.5 * rank * die) * (1 + buffMult(SpellHaste, rank, tier))
@@ -983,8 +1024,8 @@ double MawBalanceModel::spellHit(double level)
 
 double MawBalanceModel::spellPower(double level)
 {
-    const double estimatedSkill = skill(level);
-    const int estimatedMastery = mastery(level);
+    const double estimatedSkill = casterSkill(level);
+    const int estimatedMastery = masteryForSkill(estimatedSkill);
     const double expectedStat = stat(level, true);
     const double reference = std::min(estimatedSkill / masteryThreshold(4), 1.0);
     // Novice Fire Bolt to Grandmaster Incinerate.
@@ -1010,12 +1051,11 @@ double MawBalanceModel::spellPower(double level)
     const double enchantLegendary = (1 + 0.5 * ramp) * (1 + (critFactor - 1) * ramp);
     const double aura = gradualMasteryValue(FireAuraDamage, estimatedSkill, estimatedMastery);
     const double enchantRamp = std::min(level / 200, 1.0);
+    const double recovery = mawAscensionRecoveryMultiplier(estimatedSkill);
     const double enchant = enchantLegendary * (m_config.austerity
-        ? expectedWeaponLevelDamage(level) * (0.5 * std::min(level / 100, 1.0) + aura) * std::pow(1.015, estimatedSkill)
+        ? expectedWeaponLevelDamage(level) * (0.5 * std::min(level / 100, 1.0) + aura) * recovery
         : power * SpellEnchantShare * (enchantRamp + 3 * aura));
-    // MAW's slower, stronger casts: the estimate per second stays MAW's, so monsters scale as in MAW though casts here
-    // keep their pace for a little less damage per second (mawAscensionCastShare).
-    const double delay = baseDelay / (1 + std::floor(expectedStat / 20) / 100) * std::pow(1.015, estimatedSkill)
+    const double delay = baseDelay / (1 + std::floor(expectedStat / 20) / 100) * recovery
         / (1 + buffMult(SpellHaste, estimatedSkill, estimatedMastery));
     const double haste = m_config.austerity ? 1 : 1 + 0.1 * enchantRamp;
     return (power * critFactor + enchant) / (delay / 100) * haste * std::max(critChance, 1.0);

@@ -1,0 +1,22 @@
+id: turn_based.charmed_actor_attacks
+title: A Master Swordsman charmed during combat takes its turn against a nearby enemy
+world: mm6
+mode: faithful
+tags: [turn_based, spells, regression]
+steps:
+  - new_game_flow: {start_map: 6d01.blv}
+  - set_pose: {map: 6d01.blv, x: 672, y: 6912, z: 192, yaw_degrees: -90}
+  - clear_hostiles: {radius: 8000}
+  - spawn_actor: {monster_id: 66, x: 672, y: 6500, z: 192}
+  - spawn_actor: {monster_id: 588, x: 672, y: 6612, z: 192}
+  - advance_runtime: {seconds: 0.1}
+  - cast_spell: {member_index: 0, spell_id: 81, skill: 10, mastery: 2, actor_index: last-1}
+  - press_action: combat
+  - advance_runtime: {seconds: 4}
+  - cast_spell: {member_index: 0, spell_id: 60, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {active: true, actor_index: last, actor_effect: control, effect_min: 60, report: true}}
+  # The party only passes and the Minotaur is paralysed. Only the Swordsman can hurt it.
+  - assert: {actor_count: {monster_id: 66, hurt: false, min: 1, max: 1}}
+  - turn_based_turns: {count: 8}
+  - assert: {actor_count: {monster_id: 66, hurt: true, min: 1, max: 1}}

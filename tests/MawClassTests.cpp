@@ -209,14 +209,13 @@ TEST_CASE("MAW class perks feed the combat numbers")
     CHECK(mawClassMeleeMultiplier(rules, shaman) == doctest::Approx(1.2));
     CHECK(mawClassDefense(rules, shaman, 1).physicalCutSkill == doctest::Approx(30));
     CHECK(mawShamanSchoolSum(shaman) == doctest::Approx(60));
-    const MawAscension shamanCost = mawAscension(shaman, MawAscensionUse::Cost);
+    const MawAscension shamanCost = mawAscension(rules, shaman, MawAscensionUse::Cost);
     CHECK(shamanCost.skill == doctest::Approx(60.0 / 7));
     CHECK_EQ(shamanCost.mastery, SkillMastery::Grandmaster);
-    CHECK(mawAscension(shaman, MawAscensionUse::Damage).skill == doctest::Approx(60.0 / 7));
-    CHECK(mawAscension(shaman, MawAscensionUse::CastTime).skill == doctest::Approx(0));
-    CHECK(mawAscension(shaman, MawAscensionUse::CrowdControl).skill == doctest::Approx(0));
+    CHECK(mawAscension(rules, shaman, MawAscensionUse::Damage).skill == doctest::Approx(shamanCost.skill));
+    CHECK(mawAscension(rules, shaman, MawAscensionUse::CastTime).skill == doctest::Approx(shamanCost.skill));
+    CHECK(mawAscension(rules, shaman, MawAscensionUse::CrowdControl).skill == doctest::Approx(shamanCost.skill));
 
-    // The spell book and the roll read the same dice: a Shaman's grow with the seven schools (DEVIATIONS 199).
     SpellEntry fireBolt;
     fireBolt.id = 2;
     fireBolt.damageDiceMin = 1;
@@ -226,15 +225,15 @@ TEST_CASE("MAW class perks feed the combat numbers")
     REQUIRE(shamanDice);
     const auto plain = mawCasterSpellDice(rules, member("Sorcerer", 20), fireBolt, SkillMastery::Expert);
     REQUIRE(plain);
-    CHECK_GE(shamanDice->diceMax, plain->diceMax);
+    CHECK_EQ(shamanDice->diceMax, plain->diceMax); // Both round to 1 at this spell cost.
     CHECK_GT(shamanDice->add, plain->add);
 
     Character elementalist = member("Elementalist", 20);
     elementalist.skills["FireMagic"] = {"FireMagic", 9, SkillMastery::Expert};
     elementalist.skills["AirMagic"] = {"AirMagic", 4, SkillMastery::Normal};
-    CHECK(mawAscension(elementalist, MawAscensionUse::Damage).skill == doctest::Approx(3.25));
-    CHECK(mawAscension(elementalist, MawAscensionUse::CastTime).skill == doctest::Approx(3));
-    CHECK(mawAscension(member("DeathKnight", 5), MawAscensionUse::Cost).skill == doctest::Approx(0));
+    CHECK(mawAscension(rules, elementalist, MawAscensionUse::Damage).skill == doctest::Approx(3.25));
+    CHECK(mawAscension(rules, elementalist, MawAscensionUse::CastTime).skill == doctest::Approx(3));
+    CHECK(mawAscension(rules, member("DeathKnight", 5), MawAscensionUse::Cost).skill == doctest::Approx(0));
 
     // Leech: the Vampire race, doubled for the Vampire classes; Death Knights' Blood.
     Character nosferatu = member("Nosferatu", 20, 1);
@@ -943,20 +942,33 @@ TEST_CASE("MAW Enlightenment grows a Shaman's small pool by its share, floored (
     CHECK_EQ(enlightened(12, SkillMastery::Master), 6);
 }
 
-TEST_CASE("MAW Shaman spell damage counts the items' Ascension on top of the schools (Discord, 2026-11-23)")
+TEST_CASE("MAW Shaman promotions use only the seven trained schools for internal Ascension")
 {
-    // MAW's damage roll reads Learning with its item bonuses (zzMaw-Spells.lua:1978-1993); a Shaman has Learning only
-    // from items (Legendary 25: +10). Costs and heals keep the schools' share alone, as MAW's ascension() does.
-    Character shaman = member("Shaman", 20);
-    shaman.skills["FireMagic"] = {"FireMagic", 14, SkillMastery::Expert};
-    shaman.skills["BodyMagic"] = {"BodyMagic", 7, SkillMastery::Expert};
-    CHECK(mawAscension(shaman, MawAscensionUse::Damage).skill == doctest::Approx(3));
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    for (const char *pClass : {"Shaman", "Sekhem", "Marabou"})
+    {
+        Character shaman = member(pClass, 20);
+        for (const char *pSchool : {"FireMagic", "AirMagic", "EarthMagic", "WaterMagic"})
+        {
+            shaman.skills[pSchool] = {pSchool, 10, SkillMastery::Expert};
+        }
+        shaman.skills["WaterMagic"].level = 15;
+        CHECK_EQ(rules.gameRules().skills.masteryCap(shaman, "Learning", SkillMastery::Grandmaster),
+            SkillMastery::None);
+        CHECK_FALSE(shaman.hasSkill("Learning"));
+        CHECK_EQ(mawAscension(rules, shaman, MawAscensionUse::Damage).skill, doctest::Approx(45.0 / 7));
 
-    shaman.itemSkillBonuses["Learning"] = 10;
-    CHECK(mawAscension(shaman, MawAscensionUse::Damage).skill == doctest::Approx(13));
-    CHECK(mawAscension(shaman, MawAscensionUse::Cost).skill == doctest::Approx(3));
-    CHECK(mawAscension(shaman, MawAscensionUse::Heal).skill == doctest::Approx(3));
-    CHECK(mawAscension(shaman, MawAscensionUse::CastTime).skill == doctest::Approx(10));
+        shaman.skills["Learning"] = {"Learning", 5, SkillMastery::Normal};
+        shaman.itemSkillBonuses["Learning"] = 10;
+        shaman.itemSkillBonuses["FireMagic"] = 7;
+        for (MawAscensionUse use : {MawAscensionUse::Damage, MawAscensionUse::Heal, MawAscensionUse::Cost,
+                 MawAscensionUse::CastTime, MawAscensionUse::CrowdControl, MawAscensionUse::LegendaryEffect})
+        {
+            const MawAscension rank = mawAscension(rules, shaman, use);
+            CHECK_EQ(rank.skill, doctest::Approx(45.0 / 7));
+            CHECK_EQ(rank.mastery, SkillMastery::Grandmaster);
+        }
+    }
 }
 
 TEST_CASE("MAW Enlightenment raised on the skills page grows the spell points at once (Discord, 2026-11-24)")
@@ -1031,6 +1043,11 @@ TEST_CASE("MAW one-hero challenge locks new parties only and leaves dedicated so
             cast.pSpell = &bolt;
             cast.mastery = SkillMastery::Normal;
             CHECK_EQ(game.spells.recoveryTicks(cast, 100), alone ? 70 : 100);
+            // MAW rounds 90 x 1.105 x 0.7 once, to 70. Rounding the 99.45 ticks first would give 69.
+            Character ascended = hero;
+            ascended.skills["Learning"] = {"Learning", 7, SkillMastery::Expert};
+            cast.pCaster = &ascended;
+            CHECK_EQ(game.spells.recoveryTicks(cast, 90), alone ? 70 : 99);
             const int ticks = mawCharacterAttackDelay(rules, hero, items, CharacterAttackMode::Melee, 0).delay;
             const int normal = mawCharacterAttackDelay(
                 rules, seed.members.front(), items, CharacterAttackMode::Melee, 0).delay;
