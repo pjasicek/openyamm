@@ -2602,6 +2602,11 @@ TEST_CASE("mm6 monthly shrines reward in their month and name the Seer when the 
         {"outb2", 261, 11, {EvtVariable::MindResistance, EvtVariable::BodyResistance, EvtVariable::SpiritResistance}},
     }};
 
+    const std::array<const char *, 12> titles = {
+        "Shrine of Might", "Shrine of Intellect", "Shrine of Personality", "Shrine of Endurance",
+        "Shrine of Accuracy", "Shrine of Speed", "Shrine of Luck", "Shrine of Fire",
+        "Shrine of Electricity", "Shrine of Cold", "Shrine of Poison", "Shrine of Magic"};
+
     for (const ShrineCase &shrine : shrines)
     {
         CAPTURE(std::string(shrine.pMapName));
@@ -2618,6 +2623,8 @@ TEST_CASE("mm6 monthly shrines reward in their month and name the Seer when the 
             ScriptedEventScope::Map,
             error);
         REQUIRE_MESSAGE(program.has_value(), error.c_str());
+        CHECK_EQ(program->getHint(shrine.eventId).value_or(""), titles[shrine.month]);
+        CHECK_EQ(program->summarizeEvent(shrine.eventId).value_or(""), titles[shrine.month]);
 
         PartySeed seed = {};
         seed.members = {makeScriptedRegressionMember(), makeScriptedRegressionMember()};

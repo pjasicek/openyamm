@@ -461,9 +461,9 @@ end
 
 function MM6.ReplaceShrineEvent(eventId, shrineName)
     local shrine = MM6.Shrines[shrineName]
-    local title = tr("Shrine of {name}", {name = tr(shrineName)})
 
-    ReplaceMapEvent(eventId, title, function()
+    -- Keep the map's full, translatable shrine title and hint when replacing the prayer.
+    RegisterEvent(eventId, nil, function()
         MM6.PrayAtShrine(shrine)
-    end, title)
+    end)
 end
