@@ -24,6 +24,11 @@ Players who want to change game files use a `mods` folder or `keep_modified_pack
 
 ## What the workflow builds
 
+For tags and staging releases the desktop content job runs `python3 tools/l10n.py report --strict`.
+Stale templates and missing or fuzzy translations stop publication. Follow the
+[localization workflow](../devdocs/LOCALIZATION.md#tool-toolsl10npy) to refresh the catalogues.
+Machine drafts count toward coverage and still need language review.
+
 | Job | Runner | Output |
 |---|---|---|
 | Content packs (desktop, android) | ubuntu-24.04 | `index.json` and `packs/` per profile (`tools/package_runtime_assets.py`); the Android checkout leaves out the desktop-only BC7 textures |

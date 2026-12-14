@@ -7775,11 +7775,12 @@ msgid ""
 msgstr ""
 "Arcymag to najwyższa ranga, jaką może osiągnąć Mag, który wybrał ścieżkę Światła. Arcymagowie otrzymują dodatkowe 2 punkty magii na poziom oraz dostęp do magii światła. Mogą zostać arcymistrzami w identyfikacji wrogów, a także identyfikacji przedmiotów oraz w posiadanych biegłościach magicznych."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/class.txt:49
 msgid ""
 "Arch Mages is the second and last Sorcerer promotion for Sorcerers following the path of Dark.  Upon their promotions, Arch Mages gain two additional spell points per level, and access to the realm of Dark magic.  Arch Mages can grandmaster in all their spell skills, plus Identify Monster and Identify Item."
-msgstr "Archmage uneven step placeholder."
+msgstr ""
+"Arcymag to drugi i ostatni awans maga podążającego ścieżką ciemności. Po awansie arcymagowie zyskują dwa dodatkowe punkty magii na poziom oraz dostęp do magii ciemności. Mogą zostać arcymistrzami we wszystkich dostępnych im szkołach magii oraz w identyfikacji wrogów i przedmiotów."
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/english/class.txt:5
@@ -14452,19 +14453,19 @@ msgid ""
 msgstr ""
 "Skromne domostwo kogoś niezbyt ważnego... lub kogoś, kto chce stworzyć takie pozory."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:18
 msgid ""
 "This tomb must be the resting place of an eccentric recluse.  The tomb doesn't appear to have been disturbed in quite some time."
 msgstr ""
-"A large dragon obviously makes his residence in these caves.  The undead near his home might have been adventurers seeking the dragon's treasure."
+"W tym grobowcu spoczywa zapewne jakiś ekscentryczny pustelnik. Wygląda na to, że od dawna nikt nie zakłócał mu spokoju."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:19
 msgid ""
 "A large dragon obviously makes his residence in these caves.  The undead near his home might have been adventurers seeking the dragon's treasure."
 msgstr ""
-"A thunderous howl pierces your ears, provoking a feeling of dread. Whatever produced that sound is drawing near, with each step rocking the earth beneath your feet."
+"W tych jaskiniach na pewno mieszka duży smok. Nieumarli w pobliżu jego leża mogli być niegdyś awanturnikami poszukującymi smoczego skarbu."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:195
@@ -14485,12 +14486,12 @@ msgid ""
 msgstr ""
 "Krypty wampirów są zwykle dobrze ukryte. To, że wampiry z Shadowspire działają tak otwarcie, dowodzi ich potęgi w tej krainie."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:20
 msgid ""
 "The faint smell of brimstone and the sound of creatures talking in a strange language drift from the entrance of this cave."
 msgstr ""
-"Ten niesamowity statek kosmiczny jest tylko drobnym przykładem cudów, jakie potrafili stworzyć Starożytni."
+"Od wejścia do jaskini zalatuje lekko siarką. Słychać też głosy stworzeń rozmawiających w dziwnym języku."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:156 assets_dev/engine/data_tables/english/trans.txt:157 assets_dev/engine/data_tables/english/trans.txt:161
@@ -14578,12 +14579,12 @@ msgid ""
 msgstr ""
 "Wejście do tej jaskini zostało prymitywnie poszerzone przez stworzenie o pazurach zdolnych rozdzierać twardy, ciemny kamień."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:26 assets_dev/engine/data_tables/english/trans.txt:42
 msgid ""
 "Regent Wilbur Humphrey, Foremost Paladin, and Prince Nicolai Ironfist, heir to the throne of Enroth, both reside in Castle Ironfist."
 msgstr ""
-"Pierwotnie przeznaczeniem strażnicy było uniemożliwienie wydostania się stworzeń z Mroźnych Wyżyn, teraz strażnica uniemożliwia podróże do i z Zamku Stormgard i miasta Białe Wzgórze."
+"Zamek Ironfist zamieszkują zarówno regent Wilbur Humphrey, pierwszy paladyn, jak i książę Nicolai Ironfist, następca tronu Enroth."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:262
@@ -14607,56 +14608,56 @@ msgstr "Wejdź do Grobowca VARN"
 msgid "Enter Dungeon"
 msgstr "Wejdź do lochu"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:27 assets_dev/engine/data_tables/english/trans.txt:43
 msgid ""
 "Lord Albert Newton, High Sorcerer of Enroth, resides in Castle Newton."
-msgstr ""
-"To laboratorium jest miejscem narodzin niezliczonych, ohydnych eksperymentów. Jej odosobnione położenie zostało wybrane zarówno dla bezpieczeństwa jak i dla zapewnienia poufności."
+msgstr "Lord Albert Newton, wielki czarodziej Enroth, mieszka w zamku Newton."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:28 assets_dev/engine/data_tables/english/trans.txt:44
 msgid "Lord Osric Temper, Foremost Knight, resides in Castle Temper."
-msgstr "Placeholder Text"
+msgstr "Lord Osric Temper, pierwszy rycerz, mieszka w zamku Temper."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:29 assets_dev/engine/data_tables/english/trans.txt:45
 msgid ""
 "Lord Anthony Stone, High Priest of Free Haven, resides in Castle Stone."
-msgstr "Placeholder Text"
+msgstr ""
+"Lord Anthony Stone, arcykapłan Spokojnej Przystani, mieszka w zamku Stone."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:3
 msgid ""
 "A burial mound. Though obviously centuries old, the door's inlaid and gilded decorations are clean and untarnished. They must be preserved by magic."
 msgstr ""
-"Krypty wampirów są zwykle dobrze ukryte. Fakt, że wampiry z Shadowspire działają otwarcie, jest dowodem ich potęgi w tej okolicy."
+"Kurhan. Chociaż na pewno jest tu od wielu stuleci, obicia drzwi i pozłacane ozdoby pozostały czyste i nietknięte. Najwyraźniej zabezpieczono je za pomocą magii."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:30 assets_dev/engine/data_tables/english/trans.txt:46
 msgid ""
 "Lady Loretta Fleise, Chancellor of the Treasury, resides in Castle Fleise."
-msgstr ""
-"Moce magii ognia podgrzewają ten żelazny cylinder do czerwoności. Syk pary wywołuje wrażenie, że w środku pełno jest wrzącej wody."
+msgstr "Lady Loretta Fleise, kanclerz skarbu, mieszka w zamku Fleise."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:31 assets_dev/engine/data_tables/english/trans.txt:47
 msgid ""
 "Lord Eric von Stromgard, Marquis of the Northern Marches, resides in Castle Stromgard."
-msgstr "Placeholder Text"
+msgstr ""
+"Lord Eric von Stromgard, markiz Północnych Marchii, mieszka w zamku Stromgard."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:32 assets_dev/engine/data_tables/english/trans.txt:36
 msgid ""
 "The Oracle has provided the rulers of Enroth with wisdom for as long as anyone can remember."
-msgstr "Placeholder Text"
+msgstr "Od niepamiętnych czasów Wyrocznia służy władcom Enroth mądrą radą."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:4
 msgid ""
 "When he passed away, Lord Brinne was mourned throughout the land. His tomb is a holy place visited by pilgrims and other well-wishers."
 msgstr ""
-"Kurhan. Chociaż na pewno jest tu od wielu stuleci, obicia drzwi i pozłacane ozdoby pozostały czyste i nietknięte. Najwyraźniej zabezpieczono je za pomocą magii."
+"Kiedy Lord Brinne umarł, cały kraj okrył się żałobą. Jego grobowiec jest świętym miejscem odwiedzanym przez pielgrzymów i innych pobożnych ludzi."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:48
@@ -14672,11 +14673,10 @@ msgid ""
 msgstr ""
 "Choć powietrze jest dość ciepłe, ta bryła lodu nie topnieje. Wiruje wokół niej żywiołowa moc magii wody, utrzymując zimowy chłód."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:5
 msgid "You find a passage leading downwards. Do you enter?"
-msgstr ""
-"Kiedy Lord Brinne umarł, cały kraj okrył się żałobą. Jego grobowiec jest świętym miejscem odwiedzanym przez pielgrzymów i innych pobożnych ludzi."
+msgstr "Znaleźliście przejście prowadzące w dół. Wchodzicie?"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:50
@@ -14748,11 +14748,12 @@ msgid ""
 msgstr ""
 "Wrota prowadzą do ziemnego tunelu, który po kilku krokach rozwidla się w lewo i w prawo. Nie sposób powiedzieć, dokąd prowadzą te przejścia."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:6
 msgid ""
 "The volcano has apparently pulled this ancient building from the bottom of the sea. Who were it's mysterious builders?"
-msgstr "Znaleźliście przejście prowadzące w dół. Wchodzicie?"
+msgstr ""
+"Ta starożytna budowla została najwyraźniej wyniesiona z dna morza przez wulkan. Kim byli jej tajemniczy budowniczowie?"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:60
@@ -14824,12 +14825,12 @@ msgid ""
 msgstr ""
 "Smoki są z natury samotnikami. Czasem kilka z nich gnieździ się razem, lecz tu, w Wąwozie Garoty, zbudowały potężną społeczność."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:7
 msgid ""
 "The Alvarian Dark Dwarves are recent arrivals to the area. In a short time, however, they've built an extensive system of mines."
 msgstr ""
-"Ta starożytna budowla została najwyraźniej wyniesiona z dna morza przez wulkan. Kim byli jej tajemniczy budowniczowie?"
+"Mroczne krasnoludy z Alvaru przybyły w te strony niedawno. W tak krótkim czasie zdołały jednak zbudować rozległą sieć kopalń."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/english/trans.txt:70
@@ -15237,10 +15238,10 @@ msgstr "Dom Sparka"
 msgid "Thorinson Residence"
 msgstr "Dom Thorinsona"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1059 assets_dev/engine/data_tables/house_data.txt:1060
 msgid "Urthsmite Residence"
-msgstr "Sala tronowa"
+msgstr "Dom rodziny Urthsmite"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:106 assets_dev/engine/data_tables/house_data.txt:107
@@ -15297,10 +15298,10 @@ msgstr "Osobliwe uroki"
 msgid "The Queen's Forge"
 msgstr "Królewska Kuźnia"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:110 assets_dev/engine/data_tables/house_data.txt:111
 msgid "Mighty Magicks"
-msgstr "Placeholder"
+msgstr "Potężne czary"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:1102 assets_dev/engine/data_tables/house_data.txt:1103
@@ -15603,11 +15604,11 @@ msgstr "Mistrz Złodziei"
 msgid "Markham's Headquarters"
 msgstr "Więzienie"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1165 assets_dev/engine/data_tables/house_animations.txt:1166 assets_dev/engine/data_tables/house_animations.txt:1167
 #: assets_dev/engine/data_tables/house_data.txt:1166 assets_dev/engine/data_tables/house_data.txt:1167 assets_dev/engine/data_tables/house_data.txt:1168
 msgid "Arbiter"
-msgstr "Placeholder"
+msgstr "Arbiter"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:1168 assets_dev/engine/data_tables/house_data.txt:1169
@@ -15871,10 +15872,10 @@ msgstr "Dom 268"
 msgid "Traveler's Supply"
 msgstr "Mistrzowska Gildia Ciemności"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1215 assets_dev/engine/data_tables/house_data.txt:1216
 msgid "Initiate Guild of the Elements"
-msgstr "Prison"
+msgstr "Gildia nowicjuszy magii żywiołów"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:1216 assets_dev/engine/data_tables/house_animations.txt:1245 assets_dev/engine/data_tables/house_data.txt:1217
@@ -15897,20 +15898,20 @@ msgstr "Fiolki Wiary"
 msgid "Lock, Stock, and Barrel"
 msgstr "Nowicjant Gildii Żywiołów"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1231 assets_dev/engine/data_tables/house_data.txt:1232
 msgid "Adept Guild of the Elements"
-msgstr "Dom"
+msgstr "Gildia adeptów magii żywiołów"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:124 assets_dev/engine/data_tables/house_data.txt:125
 msgid "Infernal Temptations"
 msgstr "Piekielne Pokusy"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1246 assets_dev/engine/data_tables/house_data.txt:1247
 msgid "Trader Joe's"
-msgstr "Dom"
+msgstr "U kupca Joego"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:125 assets_dev/engine/data_tables/house_data.txt:126
@@ -15922,20 +15923,20 @@ msgstr "Silne Eliksiry i Wywary"
 msgid "Beakers and Bottles"
 msgstr "Menzurki i Butelki"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1260 assets_dev/engine/data_tables/house_data.txt:1261
 msgid "Abdul's Discount Goods"
-msgstr "Dom"
+msgstr "Okazje u Abdula"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:127 assets_dev/engine/data_tables/house_data.txt:128
 msgid "Aromatic Therapies"
 msgstr "Aromatyczna Terapia"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1275 assets_dev/engine/data_tables/house_data.txt:1276
 msgid "General Store"
-msgstr "Dom"
+msgstr "Sklep wielobranżowy"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:128 assets_dev/engine/data_tables/house_data.txt:129
@@ -15948,10 +15949,10 @@ msgstr "Bankier"
 msgid "Initiate Guild of Fire"
 msgstr "Nowicjat Gildii Ognia"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1290 assets_dev/engine/data_tables/house_data.txt:1291
 msgid "Outland Trading Post"
-msgstr "Dom"
+msgstr "Faktoria na pograniczu"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:13 assets_dev/engine/data_tables/house_data.txt:14
@@ -16023,15 +16024,15 @@ msgstr "Mistrzowska Gildia Wody"
 msgid "Paramount Guild of Water"
 msgstr "Mistrzowska Gildia Powietrza"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1443 assets_dev/engine/data_tables/house_data.txt:1444
 msgid "Free Haven Temple"
-msgstr "Dom"
+msgstr "Świątynia Spokojnej Przystani"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1452 assets_dev/engine/data_tables/house_data.txt:1453
 msgid "Hermit's Hut"
-msgstr "Dom"
+msgstr "Chata pustelnika"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:147 assets_dev/engine/data_tables/house_animations.txt:151 assets_dev/engine/data_tables/house_data.txt:148
@@ -16225,10 +16226,10 @@ msgstr "Akademia nad Rzeką"
 msgid "Prison"
 msgstr "Cyrk"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:1596 assets_dev/engine/data_tables/house_data.txt:1597 assets_dev/engine/data_tables/npc_news.txt:921
 msgid "Circus"
-msgstr "Dom"
+msgstr "Cyrk"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:1597 assets_dev/engine/data_tables/house_animations.txt:1599 assets_dev/engine/data_tables/house_animations.txt:1602
@@ -16395,10 +16396,10 @@ msgstr "Magia ochronna"
 msgid "Self Guild"
 msgstr "Gildia Jaźni"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:188 assets_dev/engine/data_tables/house_data.txt:189
 msgid "Self Study"
-msgstr "Placeholder"
+msgstr "Samokształcenie"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:189 assets_dev/engine/data_tables/house_data.txt:190
@@ -16491,11 +16492,11 @@ msgstr "Komnata Poranka"
 msgid "Hall of Midnight"
 msgstr "Akademia nadbrzeżna"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:209 assets_dev/engine/data_tables/house_animations.txt:211 assets_dev/engine/data_tables/house_animations.txt:212
 #: assets_dev/engine/data_tables/house_data.txt:210 assets_dev/engine/data_tables/house_data.txt:212 assets_dev/engine/data_tables/house_data.txt:213
 msgid "Town Hall"
-msgstr "Sala tronowa"
+msgstr "Ratusz"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:21 assets_dev/engine/data_tables/house_data.txt:22
@@ -16836,10 +16837,10 @@ msgstr "Obuch na każdą głowę"
 msgid "The Broken Promise"
 msgstr "Złamana obietnica"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:281 assets_dev/engine/data_tables/house_data.txt:282
 msgid "The Last Chance"
-msgstr "Placeholder"
+msgstr "Ostatnia szansa"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:282 assets_dev/engine/data_tables/house_data.txt:283
@@ -16983,10 +16984,10 @@ msgstr "Szaman"
 msgid "Haft and Handle Pole arms"
 msgstr "Halabardy lekkie i poręczne"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:310 assets_dev/engine/data_tables/house_data.txt:311
 msgid "The Blessed Sea"
-msgstr "Placeholder"
+msgstr "Błogosławione Morze"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:311 assets_dev/engine/data_tables/house_animations.txt:325 assets_dev/engine/data_tables/house_data.txt:312
@@ -17107,15 +17108,15 @@ msgstr "Gildia przemytników"
 msgid "Castle Ironfist"
 msgstr "Zamek Ironfist"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:337 assets_dev/engine/data_tables/house_data.txt:338
 msgid "Castle Newton"
-msgstr "Sala tronowa"
+msgstr "Zamek Newton"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:338 assets_dev/engine/data_tables/house_data.txt:339
 msgid "Castle Temper"
-msgstr "Sala tronowa"
+msgstr "Zamek Temper"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:339 assets_dev/engine/data_tables/house_data.txt:340
@@ -17127,10 +17128,10 @@ msgstr "Zamek Stone"
 msgid "Mark and Missile"
 msgstr "Cel, pal"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:340 assets_dev/engine/data_tables/house_data.txt:341
 msgid "Castle Fleise"
-msgstr "Sala tronowa"
+msgstr "Zamek Fleise"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:341 assets_dev/engine/data_tables/house_data.txt:342
@@ -17227,10 +17228,10 @@ msgstr "Fort ogrów"
 msgid "Troll Tomb"
 msgstr "Krypta trolli"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:36 assets_dev/engine/data_tables/house_data.txt:37
 msgid "Knight's Paradise"
-msgstr "Placeholder"
+msgstr "Raj rycerzy"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:360 assets_dev/engine/data_tables/house_data.txt:361 assets_dev/engine/data_tables/map_stats.txt:28
@@ -17352,15 +17353,15 @@ msgstr "Zamek Harmondale"
 msgid "Castle Gryphonheart"
 msgstr "Zamek Gryphonheart"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:385 assets_dev/engine/data_tables/house_data.txt:386 assets_dev/engine/data_tables/map_stats.txt:109
 msgid "Castle Navan"
-msgstr "Sala tronowa"
+msgstr "Zamek Navan"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:386 assets_dev/engine/data_tables/house_data.txt:387 assets_dev/engine/data_tables/map_stats.txt:80
 msgid "Castle Gloaming"
-msgstr "Sala tronowa"
+msgstr "Zamek Półmroku"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:387 assets_dev/engine/data_tables/house_data.txt:388 assets_dev/engine/data_tables/map_stats.txt:107
@@ -17716,10 +17717,10 @@ msgstr "Jaskinia Smoczych Jeźdźców"
 msgid "The Seer"
 msgstr "Wieszcz"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:452 assets_dev/engine/data_tables/house_data.txt:453
 msgid "The Oracle"
-msgstr "Placeholder"
+msgstr "Wyrocznia"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:453 assets_dev/engine/data_tables/house_animations.txt:454 assets_dev/engine/data_tables/house_animations.txt:455
@@ -19449,10 +19450,10 @@ msgstr "Gospoda Awanturnika"
 msgid "Oracle"
 msgstr "Wyrocznia"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_animations.txt:76 assets_dev/engine/data_tables/house_data.txt:77 assets_dev/engine/data_tables/npc_news.txt:384
 msgid "The Enchanted Hauberk"
-msgstr "Placeholder"
+msgstr "Zaczarowana kolczuga"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:762 assets_dev/engine/data_tables/house_data.txt:763
@@ -20584,10 +20585,10 @@ msgstr "Caldar"
 msgid "Brunhilde"
 msgstr "Brunhilde"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:111
 msgid "Alastair"
-msgstr "Placeholder"
+msgstr "Alastair"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_data.txt:112
@@ -20705,10 +20706,10 @@ msgstr "Sioned"
 msgid "Kathleen"
 msgstr "Kathleen"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:129 assets_dev/engine/data_tables/house_data.txt:161
 msgid "Agatha"
-msgstr "Placeholder"
+msgstr "Agatha"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_data.txt:1291 assets_dev/engine/data_tables/npc_names.txt:69
@@ -21210,10 +21211,10 @@ msgstr "Quian"
 msgid "Kojo"
 msgstr "Kojo"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:189
 msgid "Larin"
-msgstr "Placeholder"
+msgstr "Larin"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_data.txt:19
@@ -21477,10 +21478,10 @@ msgstr "Joseph"
 msgid "Paul"
 msgstr "Paul"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:249 assets_dev/engine/data_tables/house_data.txt:304 assets_dev/engine/data_tables/npc_names.txt:529
 msgid "Winston"
-msgstr "Placeholder"
+msgstr "Winston"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_data.txt:25 assets_dev/engine/data_tables/house_data.txt:57
@@ -21622,10 +21623,10 @@ msgstr "Random"
 msgid "Royce"
 msgstr "Royce"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:282 assets_dev/engine/data_tables/npc_names.txt:205
 msgid "Melissa"
-msgstr "Placeholder"
+msgstr "Melissa"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:337 assets_dev/engine/data_tables/house_data.txt:283 assets_dev/engine/data_tables/house_data.txt:284
@@ -21790,10 +21791,10 @@ msgstr "Jurt"
 msgid "Wyx"
 msgstr "Wyx"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:311
 msgid "Enid"
-msgstr "Placeholder"
+msgstr "Enid"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_data.txt:312 assets_dev/engine/data_tables/npc_names.txt:161
@@ -21941,10 +21942,10 @@ msgstr "Julian"
 msgid "Gerard"
 msgstr "Gerard"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:37 assets_dev/engine/data_tables/npc_names.txt:178
 msgid "Eric"
-msgstr "Placeholder"
+msgstr "Eric"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_data.txt:38 assets_dev/engine/data_tables/house_data.txt:39 assets_dev/engine/data_tables/house_data.txt:40
@@ -22112,10 +22113,10 @@ msgstr "Todd"
 msgid "Ken"
 msgstr "Ken"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:480 assets_dev/engine/data_tables/npc_names.txt:27
 msgid "Anthony"
-msgstr "Placeholder"
+msgstr "Anthony"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_data.txt:481
@@ -22412,10 +22413,10 @@ msgstr "Sandro"
 msgid "Franklin"
 msgstr "Franklin"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:77 assets_dev/engine/data_tables/npc_names.txt:486
 msgid "Theodore"
-msgstr "Placeholder"
+msgstr "Theodore"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/house_data.txt:774
@@ -41322,10 +41323,10 @@ msgstr "Euclid Kepler"
 msgid "Slicker Silvertongue"
 msgstr "Slicker Srebrny Język"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc.txt:1094 assets_dev/engine/data_tables/npc_topic.txt:1798
 msgid "Runaway Chaos"
-msgstr "Arena Master"
+msgstr "Zbiegły Chaos"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
 #: assets_dev/engine/data_tables/npc.txt:1095
@@ -46717,12 +46718,12 @@ msgid ""
 msgstr ""
 "Hej, jesteście. No cóż, potrzebujecie tego listu, aby wyruszyć śladem dawnych bohaterów... Jesteście bandą szczęśliwych dzieciaków, które uratował pewien miły czarownik. Całe życie spędziliście na treningu, a teraz dorośliście i jesteście gotowi do drogi. Nie trzeba na siłę odgrywać ról, po prostu nie bądźcie palantami. Pochodźcie trochę, przyłóżcie kilku goblinom, rozgniećcie pająka czy dwa, szturchnijcie diabła. Eee... To znaczy, czeladnika czarodzieja, tak. Nigdzie nie ma żadnych diabłów, zapomnijcie o diabłach. Chyba nie powinienem opowiadać wam o waszej przyszłości. To znaczy, o ich przyszłości. Ale teraz też o waszej. Wiecie, o co mi chodzi."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_greet.txt:1223
 msgid ""
 "*Verdant appears behind you suddenly.* Boo! Well, well, you've traveled through time! Look around, can you believe this town, these people, they're all centuries older than you? Or have yet to be born and built? How does it feel to think about it for the first time? Hah. Here, I've got something for you - it's a Connector Gem."
 msgstr ""
-"*Suddenly Verdant appears from behind* Boo! You've passed time! Town, people around, can you believe they are older than you or have not even born at the point of \"your real time\", how it feels? Don't tell me, I have something for you - Connector Gem."
+"*Nagle za wami pojawia się Verdant.* A kuku! No proszę, podróżowaliście w czasie! Rozejrzyjcie się. Uwierzycie, że to miasto i wszyscy ci ludzie są od was starsi o całe stulecia? Albo że ci ludzie dopiero się urodzą, a miasto dopiero powstanie? Co czujecie, kiedy po raz pierwszy o tym myślicie? Ha! Proszę, mam coś dla was. To klejnot łączący."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_greet.txt:1224
@@ -62917,10 +62918,10 @@ msgstr "Przewodnik po podróżach w czasie"
 msgid "Something terrible"
 msgstr "Coś strasznego"
 
-# machine translation (Claude), review
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic.txt:1790
 msgid "The Controlled Breach"
-msgstr "Kontrolowany wyłom"
+msgstr "Kontrolowana Wyrwa"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic.txt:1791
@@ -68382,14 +68383,16 @@ msgstr ""
 "Och, nie wiedzieliście, że jesteście bohaterami? No tak, tak, ciągle zapominam, jak działają i myślą ludzie żyjący w stabilnym czasie. Oczywiście. No cóż, witajcie w bohaterstwie. Możecie próbować uciec przed swoją ścieżką, ale szczerze mówiąc, o wiele łatwiej będzie po prostu uratować świat i mieć to z głowy.\n"
 "Osobiście chyba wręcz uwielbiam ten pomysł. Może to brzmi bezdusznie, ale nic na to nie poradzę, bohaterowie to moja słabość. A trzykrotni zbawcy świata? Zaraz się rozpłynę. Mrrrau! Można by to nazwać promykiem nadziei, co?"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5898
 msgid ""
 "To travel through time and step onto the paths meant to be traversed by other heroes, you will need to use dimension doors present in areas infused with magic. Fear not, they're safe. Somewhat.\n"
 "You'll find one of them in Murmurwoods, another in Dragonsand, and, if I recall correctly, one more awaits on the Evenmorn Island. There could be more. Or not. Who knows? Either way, once you find your door, you can activate it by casting the Town Portal spell nearby. There's also the option of finding Dimension Door scrolls rolling around with other junk at some stores. I think most folks take them for dicey cooking recipes, so ask for those.\n"
 "No need to rush, by the way. The Universe is slow in restructuring itself and acting on the changes made to the fabric of time, but do try to get it all done before you get old, aye?"
 msgstr ""
-"To travel through time and fall onto the paths that were meant to be traversed by the other heroes, you will need to use a Dimension Doors scattered across most magic-filled lands. Don’t worry, it’s mostly safe.  There are one in Murmurwoods, Dragonsand and Evenmorn Island if I recall, maybe somewhere else too. Find one of these spots and if, how you call it? If you have mastered Town Portal spell, just use it. Share your surprise after. Also you could find Dimension Door scrolls amongst junk in some shops, it will work too. You don’t need to hurry too much, it takes time a good while to restructure itself and acknowledge the changes in its fabric, but try to get it all done before you get old, aye?"
+"Aby podróżować w czasie i wkroczyć na ścieżki przeznaczone dla innych bohaterów, musicie skorzystać z wrót wymiarów w miejscach przesyconych magią. Bez obaw, to bezpieczne. W miarę.\n"
+"Jedne znajdziecie w Murmurwoods, drugie na Smoczej Pustyni, a jeśli dobrze pamiętam, kolejne czekają na Wyspie Evenmorn. Może jest ich więcej. A może nie. Kto wie? Tak czy owak, gdy znajdziecie wrota, możecie je otworzyć, rzucając w pobliżu czar Miejski portal. Możecie też poszperać w niektórych sklepach, gdzie wśród rupieci walają się zwoje z czarem Wrota wymiarów. Zdaje się, że większość ludzi bierze je za podejrzane przepisy kulinarne, więc pytajcie o przepisy.\n"
+"Aha, nie musicie się spieszyć. Wszechświat powoli się przebudowuje i reaguje na zmiany w tkance czasu, ale postarajcie się ze wszystkim uwinąć, zanim się zestarzejecie, dobrze?"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5901
@@ -68423,7 +68426,7 @@ msgstr ""
 "Nie będę wchodzić w szczegóły techniczne, bo im więcej bym powiedziała, tym mniej byście zrozumieli – to zupełnie normalne i ani trochę nie ujmuje waszemu rozumowi. Ale najprościej mówiąc, wyobraźcie sobie, że istnieje coś, co nazwiemy Materią Chaosu, siła Chaosu we wszechświecie. Entropia i tak dalej. I od tej materii kawałek… odpadł, powiedzmy, i zaczął wywoływać nieprzewidywalne kłopoty. A choć możecie pomyśleć – przecież chaos właśnie taki powinien być! Chaotyczny! Pozwólcie, że uraczę was hasłem – W każdym Chaosie jest Porządek, w każdym Porządku jest Chaos. \n"
 "Zbiegły Chaos to właśnie ten wspomniany kawałek. Przyczepił się do moich zaklęć i sprawił, że okropnie obróciły się przeciwko mnie, jak dobrze wiecie. Musicie udać się do Kontrolowanej Wyrwy, schwytać Zbiegły Chaos i zwrócić go do, eee… Niespokojnej Materii Źródła. Tak, wymyśliłam tę nazwę, ale nikt przy zdrowych zmysłach nie zapamięta tej, której używamy w konsorcjum, dopóki nie usłyszy jej setki razy."
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5907
 msgid ""
 "The Controlled Breach is a place the consortium has created where it’s possible to see and interact with the Runaway Chaos, and through which the Uneasy Origin Matter can be reached. It’s an artificial realm-esque area where matters *Verdant snickers* can be safely handled without jeopardizing any real world places. \n"
@@ -68432,26 +68435,30 @@ msgid ""
 "What will happen to you after you go in and leave?\n"
 "Well, um. Let’s not overthink things. I’m sure it’s going to be fun, though!"
 msgstr ""
-"The Controlled Breach is a place the consortium has created where it’s possible to see and interact with the Runaway Chaos, and through which the Uneasy Origin Matter can be reached. It’s an artificial realm-esque area where matters *Verdant snickers* can be safely handled without jeopardizing any real world places.   Once there, all you need to do is find the Runaway Chaos and return it to the Uneasy Origin Matter. What can you expect on the way? Aye, this even I cannot tell you. Since it’s a result of a time anomaly, we have obviously never seen it before.  What will happen to you after you go in and leave? Well, um. Let’s not overthink things. I’m sure it’s going to be fun, though!"
+"Kontrolowana Wyrwa to miejsce stworzone przez konsorcjum, gdzie można zobaczyć Zbiegły Chaos, nawiązać z nim kontakt i skąd można dotrzeć do Niespokojnej Materii Źródła. To coś w rodzaju sztucznej krainy, w której można się bezpiecznie zajmować tą materią *Verdant chichocze* bez narażania żadnego miejsca w prawdziwym świecie.\n"
+"Ruiny Kryształu Escatona powinny być na tyle przesycone magią, że nasz stary znajomy, czar Miejski portal, przeniesie was na miejsce.\n"
+"Kiedy już tam dotrzecie, wystarczy odnaleźć Zbiegły Chaos i zwrócić go Niespokojnej Materii Źródła. Czego możecie się spodziewać po drodze? Ano, tego nawet ja nie potrafię wam powiedzieć. To wynik anomalii czasowej, więc rzecz jasna nigdy wcześniej go nie widzieliśmy.\n"
+"A co się z wami stanie, kiedy tam wejdziecie i wyjdziecie?\n"
+"Cóż, eee… Nie roztrząsajmy tego zanadto. Jestem jednak pewna, że będzie wesoło!"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5912
 msgid ""
 "I have to figure out the exact cause of this whole timeline kerfuffle. There might be some more anomalies that I’ve missed. You’ve helped me a bunch already, but would you mind terribly if I called on you again at some point? I mean, you’re face-deep in this mess as it is and it’s not like you’re getting out of it anytime *Verdant snickers* soon. Might as well keep helping me, right?"
 msgstr ""
-"I have to figure out, what exactly caused all that time-mess and find other time anomalies I've might miss. You helped me a lot, but since you are already in this boat, would you mind if I'll ask you again at some point?"
+"Muszę ustalić, co dokładnie wywołało całe to zamieszanie z linią czasu. Może przeoczyłam jeszcze jakieś anomalie. Już bardzo mi pomogliście, ale czy mielibyście coś przeciwko temu, żebym kiedyś znów się do was odezwała? W końcu i tak tkwicie w tym po uszy i raczej nie wygrzebiecie się z tego w najbliższym *Verdant chichocze* czasie. Równie dobrze możecie dalej mi pomagać, prawda?"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5913
 msgid ""
 "Nifty gizmo, isn’t it? This gem will let us speak wherever and whenever. But, eh, as always there’s a but. The thing is quite unstable and will need to recharge after each contact we make. To put it simply, it absorbs energy from the air around it. You can either give it a few days or jump into the time-travel door for an instant recharge. Ever wondered why you come out of those with your hair standing straight in all directions? Now you know. Energy. Tons of it."
 msgstr ""
-"Nice toy, right? This gem allows us to speak wherever and whenever we are. But, um, it is not quiet stable and require recharge after each contact. Each time you use time-travel doors, it... In simple words, it gather required energy to make a call. Or just wait few days and it will recharge itself."
+"Zmyślne ustrojstwo, co? Dzięki temu klejnotowi będziemy mogli rozmawiać niezależnie od tego, gdzie i kiedy się znajdziemy. Ale, ech, zawsze jest jakieś „ale”. Jest dość niestabilny i po każdej rozmowie musi się naładować. Mówiąc prościej, pochłania energię z powietrza wokół siebie. Możecie dać mu kilka dni albo wskoczyć we wrota do podróży w czasie, żeby naładował się od razu. Zastanawialiście się kiedyś, czemu po wyjściu z nich włosy sterczą wam na wszystkie strony? Teraz już wiecie. Energia. Całe mnóstwo energii."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5915
 msgid "(Charged connector stone will heal you up once per day.)"
-msgstr "Placeholder"
+msgstr "(Naładowany kamień łączący uleczy was raz dziennie.)"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5916
@@ -68840,13 +68847,14 @@ msgid ""
 msgstr ""
 "Muszę przyznać, że tak jakby trochę miałam nadzieję, że nie wrócicie… Fuj! Tak, naprawdę muszę zrobić z tego wszystkiego miazgę i to wypić. Teoretycznie wy też musicie, za każdym razem, gdy pijecie ten czy inny eliksir, ale wierzcie mi, to zupełnie co innego, kiedy po prostu… robi się z tego miazgę… bez gotowania… bez magii. *Verdant zamyka oczy i gwałtownie wciąga powietrze.* Już mi niedobrze i czuję się brudna. Możecie mi to chociaż wymieszać? Bez stosin piór…"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5996
 msgid ""
 "With *pleasure*?! What is that supposed to mean?! Some heroes you are! *She crosses her arms on her chest and kicks a pot your way. You mix the ingredients together and offer the sorceress the resulting goop. It is, indeed, a sight to behold… right before barfing.*\n"
 "Here it goes. *It takes Verdant a good while to actually do as she must, but eventually she proves her dedication to the cause and downs the mixture.*"
 msgstr ""
-"With *pleasure*?! What is that supposed to mean?! Some heroes you are! *She crosses her arms on her chest and kicks a pot your way. You mix the ingredients together and offer the sorceress the resulting goop. It is, indeed, a sight to behold… right before barfing.*"
+"Z *przyjemnością*?! A to niby co ma znaczyć?! Ładni mi bohaterowie! *Krzyżuje ręce na piersi i kopnięciem podsuwa wam garnek. Mieszacie składniki i podajecie czarodziejce powstałą breję. Doprawdy, widok wart ujrzenia… tuż przed puszczeniem pawia.*\n"
+"No to siup. *Verdant długo się zbiera, by zrobić to, co musi, aż w końcu dowodzi swego oddania sprawie i wypija mieszankę do dna.*"
 
 # imported from PLfix2 (MMMerge localization)
 # fan text corrected (Claude)
@@ -68864,14 +68872,15 @@ msgstr ""
 "Świat: Enroth. Rok: 1176. Kontynent: Vori.\n"
 "*Przekazywanie dobiega końca, a Verdant otwiera oczy, uśmiechając się do was.*"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6003
 #| msgid ""
 msgid ""
 "All in all, that was pretty hero-efficient, I must say. One group for the prize of three and then two to spare for future or past catastrophes. Though with all of them placed in the same spot it might be a bit of a hero-oversaturation there. On the other hand, maybe they’ll fall in love and multiply eventually? If you ask me, I think the world needs all the heroes it can get. Yes, I *know* I can just check, don’t be such a buzz kill!\n"
 "But great job, I mean it. Saving heroes, saving worlds, I might be falling in love with you myself. Just kidding, that’s a done deal. It was love at first sight!"
 msgstr ""
-"All in all, that was pretty hero-efficient, I must say. One group for the prize of three and then two to spare for future or past catastrophes. Though with all of them placed in the same spot it might be a bit of a hero-oversaturation there. On the other hand, maybe they’ll fall in love and multiply eventually? If you ask me, I think the world needs all the heroes it can get. Yes, I *know* I can just check, don’t be such a buzz kill!"
+"Muszę przyznać, że całkiem oszczędnie gospodarowaliśmy bohaterami. Jedna drużyna wykonała robotę trzech, a jeszcze dwie w zapasie na przyszłe albo przeszłe katastrofy. Chociaż gdy wszyscy znajdą się w jednym miejscu, może tam dojść do lekkiego przesycenia bohaterami. Z drugiej strony, może z czasem się w sobie zakochają i rozmnożą? Moim zdaniem światu przyda się każdy bohater. Tak, *wiem*, że mogę po prostu sprawdzić, nie psujcie mi zabawy!\n"
+"Ale naprawdę świetnie się spisaliście. Ratujecie bohaterów, ratujecie światy, chyba sama się w was zakochuję. Żartuję, to już dawno za mną. To była miłość od pierwszego wejrzenia!"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6005
@@ -68887,152 +68896,194 @@ msgid ""
 msgstr ""
 "Inni bohaterowie#Pomóż guberom#Telelokator#Nasycony metalowy pręt#Klejnot Przewodni#Całun błędnego ognika#Części Telelokatora#Zaczaruj klejnot#Zaczaruj pręt#Dostrój Telelokator#Dostrój #Aktywuj Telelokator#Aktywuj!#Ocal guberów!#Zmieszaj eliksir#...#Guberzy przesunięci w wymiarach"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6008
 msgid ""
 "You see it about in field and town,\n"
 "It cannot get up,\n"
 "But will often fall down."
-msgstr "You see it about in field and town,"
+msgstr ""
+"Na polu i w mieście go spotykacie,\n"
+"Nigdy nie może się podnieść,\n"
+"Choć często pada, jak dobrze wiecie."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6011
 msgid "rain"
 msgstr "deszcz"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6012
 msgid ""
 "The strongest chains will not bind it,\n"
 "ditch and rampart will not slow it down.\n"
 "A thousand soldiers cannot beat it,\n"
 "it can knock down trees with a single push."
-msgstr "The strongest chains will not bind it,"
+msgstr ""
+"Najmocniejszy łańcuch go nie zwiąże,\n"
+"Nie wstrzymają go rów ani wały.\n"
+"Tysiąc żołnierzy go nie pokona,\n"
+"A jednym pchnięciem powala dąb cały."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6016
 msgid "wind"
 msgstr "wiatr"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6017
 msgid ""
 "An untiring servant it is,\n"
 "carrying loads across muddy earth.\n"
 "But one thing that cannot be forced,\n"
 "is a return to the place of its birth."
-msgstr "An untiring servant it is,"
+msgstr ""
+"Niestrudzona służka płynie,\n"
+"Przez błota dźwigając ciężary.\n"
+"Jednego jej nie nakażesz,\n"
+"By wróciła, skąd ruszyła przed laty."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6021
 msgid "river"
 msgstr "rzeka"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6022
 msgid ""
 "With sharp edged wit,\n"
 "And pointed poise,\n"
 "It can settle disputes,\n"
 "Without a noise."
-msgstr "With sharp edged wit,"
+msgstr ""
+"Dowcip ma ostry,\n"
+"Postawę ciętą,\n"
+"Spór umie rozstrzygnąć\n"
+"Z gębą zamkniętą."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6026
 msgid "sword"
 msgstr "miecz"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6027
 msgid ""
 "It is too much for one.\n"
 "Two it is meant for.\n"
 "But it no longer exists,\n"
 "When the two become more."
-msgstr "It is too much for one."
+msgstr ""
+"Dla jednego to za wiele,\n"
+"Dwojgu służy znakomicie,\n"
+"Lecz gdy przyjdzie ktoś trzeci,\n"
+"Kończy się jej życie."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6031
 msgid "secret"
 msgstr "tajemnica"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6032
 msgid ""
 "This old one runs forever,\n"
 "But never moves at all.\n"
 "He has not lungs, nor throat,\n"
 "Still, a mighty roaring call."
-msgstr "This old one runs forever,"
+msgstr ""
+"Ten starzec biegnie bez końca,\n"
+"Choć miejsca nie zmieni ni razu.\n"
+"Nie ma płuc ani gardła,\n"
+"A ryczy, aż drżą głazy."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6036
 msgid "waterfall"
 msgstr "wodospad"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6037
 msgid ""
 "It can move over water,\n"
 "But cannot fly.\n"
 "It can move under water,\n"
 "But stay quite dry."
-msgstr "It can move over water,"
+msgstr ""
+"Po wodzie sunąć potrafi,\n"
+"Choć latać nie umie wcale.\n"
+"I pod wodę zejdzie,\n"
+"Suchy, choć skryją go fale."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6041
 msgid "shadow"
 msgstr "cień"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6042
 msgid ""
 "It doesn't live with in a house,\n"
 "Nor does it live without.\n"
 "Most will use it when they come in,\n"
 "And again when they go out."
-msgstr "It doesn't live with in a house,"
+msgstr ""
+"Ani w domu nie mieszkają,\n"
+"Ani też poza domem.\n"
+"Wchodząc, prawie każdy ich używa,\n"
+"A wychodząc, znowu po nie sięga."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6046
 msgid "door"
 msgstr "drzwi"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6047
 msgid ""
 "A shimmering field that reaches far.\n"
 "Yet it has no tracks,\n"
 "And is crossed without paths."
-msgstr "A shimmering field that reaches far."
+msgstr ""
+"Migotliwe pole aż po horyzont.\n"
+"Nie ma na nim śladów,\n"
+"A przemierza się je bez ścieżek."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6050
 msgid "ocean"
 msgstr "ocean"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6051
 msgid ""
 "This engulfing thing,\n"
 "is strange indeed.\n"
 "The greater it grows,\n"
 "the less you see."
-msgstr "This engulfing thing,"
+msgstr ""
+"Dziwna to rzecz,\n"
+"Co wszystko spowija.\n"
+"Im bardziej narasta,\n"
+"Tym mniej widzisz."
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6055
 msgid "darkness"
 msgstr "ciemnosc"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6056
 msgid ""
 "When it comes in,\n"
 "From sea to shore,\n"
 "Twenty paces you'll see,\n"
 "No less, no more."
-msgstr "When it comes in,"
+msgstr ""
+"Gdy przybywa\n"
+"Z morza na brzeg,\n"
+"Widzisz na dwadzieścia kroków,\n"
+"Ni mniej, ni więcej."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6060
@@ -69071,106 +69122,109 @@ msgstr ""
 msgid "Hello, live being."
 msgstr "Witaj, żywa istoto."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6068
 msgid ""
 "All the wizards around here have gone mad, but their golems are still functioning. The important part is, I don’t want to be here any longer than I absolutely have to."
 msgstr ""
-"Wizards around lost their minds, but golems still active, anyway, I hope to leave this tower as soon as possible."
+"Wszyscy tutejsi czarodzieje postradali zmysły, ale ich golemy nadal działają. Najważniejsze, że nie chcę tu siedzieć ani chwili dłużej, niż to konieczne."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6069
 msgid ""
 "Can you believe these swordsmen thought I was Prince Nicolai? Amazing. Anyway, at least it’s safe in here."
 msgstr ""
-"Can you belive, these swordsmans consider me as Prince Nicolai, at least it is safe here."
+"Uwierzycie, że ci szermierze wzięli mnie za księcia Nicolaia? Niesłychane. W każdym razie przynajmniej jest tu bezpiecznie."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6070
 msgid ""
 "The area is swarming with fire elementals. I killed some, but they just keep on coming. Well, at least the fort is empty, so there’s that. Man, it’s so hot in here. Do you have any water? Anything liquid?"
 msgstr ""
-"Fire elements surrounded this place, but the fort is empty, I killed some, but they keep embarking."
+"W okolicy aż się roi od żywiołaków ognia. Zabiłem kilka, ale wciąż nadciągają następne. No, przynajmniej fort jest pusty. Ależ tu gorąco. Macie trochę wody? Cokolwiek do picia?"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6071
 msgid ""
 "These stinky hulks outside are about as friendly as they smell. I’ve snuck in here to wait for dawn to come, but it’s still dark outside and I’ve lost the track of time completely."
 msgstr ""
-"Trolls outside are not friendly at all. I've hidden here, tried to wait for dawn, but it is still night, I don't even have idea what hour is now."
+"Te śmierdzące olbrzymy na zewnątrz są równie przyjazne, jak przyjemnie pachną. Zakradłem się tu, żeby przeczekać do świtu, ale na dworze wciąż ciemno, a ja zupełnie straciłem poczucie czasu."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6072
 msgid ""
 "This place is a madhouse! The thing we’re looking for – the Runaway Chaos – it’s not a living being. Think of a ghost or a spirit of some sort."
 msgstr ""
-"This place is total madness. Runaway Chaos, whatever we trying to find - is not live being, more like ghost or spirit."
+"To miejsce to dom wariatów! To, czego szukamy, ten Zbiegły Chaos, nie jest żywą istotą. Wyobraźcie sobie zjawę albo jakiegoś ducha."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6073
 msgid ""
 "This place… it sends shivers down my spine. It reminds me of Alvar, but we will find no elves here. The lights in the houses turn on and off, even though nobody is here. I think we should look for Runaway Chaos in one of the buildings."
 msgstr ""
-"This place reminds me Alvar, but I've never seen anyone or anything leaving or entering buildings around, though somethig turns lights on and off there. I think buildings is place where we have to look for Runaway Chaos."
+"Aż mnie ciarki przechodzą w tym miejscu. Przypomina mi Alvar, ale elfów tu nie znajdziemy. W domach światła zapalają się i gasną, choć nikogo tu nie ma. Myślę, że powinniśmy szukać Zbiegłego Chaosu w którymś z budynków."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6074
 msgid ""
 "Look, I found a diary of some poor sod. Or rather what remains of it. It seems someone got into the Breach long before us… if we can speak in terms of time around here at all. He wrote: “Everything in here is a reflection of things that happened, somewhere, somewhen. None of it is real, with the exception of the Personalities.” It looks like the poor fellow has failed to find a way out of here and began to lose his mind. The last pages are just filled with gibberish about some riddles."
 msgstr ""
-"I've found remains and diary of someone who got to this 'breach' long 'before' us, if time-measurement have sense here. Diary says, that everything here is reflection of events happened somewhen, but nothing here exist in fact except personalities. Seems, he have not find the way out and at some point started to loose mind. At last pages he spoke a lot about 'riddles'."
+"Patrzcie, znalazłem pamiętnik jakiegoś biedaka. A raczej to, co z niego zostało. Wygląda na to, że ktoś dostał się do Wyrwy na długo przed nami… o ile w ogóle można tu mówić o czasie. Napisał: „Wszystko tutaj jest odbiciem tego, co się gdzieś, kiedyś wydarzyło. Nic nie jest prawdziwe z wyjątkiem Osobowości”. Zdaje się, że biedak nie znalazł wyjścia i zaczął tracić rozum. Ostatnie strony to same brednie o jakichś zagadkach."
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6075
 msgid ""
 "My friends! I found it! The Runaway Chaos! Or maybe… maybe it found me? I don’t know, I don’t know, it all feels like a grand jest. It surrounded me with hellish creatures, monsters born of my nightmares. To scare me, perhaps, or just see what I would do. I fought to stay alive and it just laughed. As I say these words, I hear echoes of this screeching laughter piercing through my very skull. And when I finally fell to the ground, without a shred of power left to carry on, suddenly the nightmares… dissipated. Gone, every single one. But the wounds they left were real… and yet, when I looked down, there wasn’t a single cut. Only my torn clothes stood as proof that anything had happened at all.\n"
 "And then the being spoke to me, in a voice so calm, my own shivers ceased. “I will ask you riddles five,” it said, “Answer them to feel alive. Make a wish if you succeed, maybe then you shall be freed.” I did not know the answers. But it let me be. I don’t know why. Maybe it felt pity. Or maybe it merely wanted to let me rest before it returns to torment me once again."
 msgstr ""
-"Friend! I'm sure, I had contact with that 'Runaway Chaos', felt myself joshed. He tried to scare me: summoned monsters around and laughed. At the end he healed my wounds and proposed me a riddle. Promised to fulfill any my wish if I'll solve five, but I did not know answers and he disappeared. Don't know, maybe he felt himself in debt."
+"Przyjaciele! Znalazłem go! Zbiegły Chaos! A może… może to on mnie znalazł? Nie wiem, nie wiem, wszystko to wygląda na jeden wielki żart. Otoczył mnie piekielnymi stworami, potworami zrodzonymi z moich koszmarów. Może chciał mnie przestraszyć albo po prostu zobaczyć, co zrobię. Walczyłem o życie, a on tylko się śmiał. Nawet teraz, gdy to mówię, słyszę, jak echo tego piskliwego śmiechu przewierca mi czaszkę. I kiedy wreszcie padłem na ziemię, bez krzty sił do dalszej walki, koszmary nagle… rozpłynęły się. Zniknęły co do jednego. Ale rany, które mi zadały, były prawdziwe… a jednak kiedy spojrzałem w dół, nie było ani jednego zadrapania. Tylko podarte ubranie świadczyło o tym, że cokolwiek się stało.\n"
+"Wtedy istota przemówiła do mnie głosem tak spokojnym, że sam przestałem drżeć. „Pięć zagadek zadam ci. Odgadnij je, a poczujesz, że żyjesz. Gdy ci się uda, pomyśl życzenie, a może zyskasz oswobodzenie”. Nie znałem odpowiedzi. Ale dał mi spokój. Nie wiem czemu. Może się zlitował. A może chciał tylko, żebym odpoczął, zanim wróci znów mnie dręczyć."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6077
 msgid "Don't waste my time!"
 msgstr "Nie marnujcie mojego czasu!"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6078
 msgid "Never heard of it."
-msgstr "Never heard about it."
+msgstr "Nigdy o tym nie słyszałem."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6079
 msgid "What is this? A new shop?"
-msgstr "What is it? New shop?"
+msgstr "A co to? Nowy sklep?"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6080
 msgid "Ah, I do love me some riddles. Tell me what this is:"
-msgstr "Yes, I love riddles, know one:"
+msgstr "Ach, uwielbiam zagadki. Powiedzcie mi, co to takiego:"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6081
 msgid "I remember one from my childhood:"
 msgstr "Pamiętam jedną z dzieciństwa:"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6082
 msgid ""
 "Sometimes you can find riddles in random books. Delightfully unepexected. Like this one:"
-msgstr "In one of my books I've read this:"
+msgstr ""
+"Czasem w przypadkowej książce można znaleźć zagadkę. Cóż za miła niespodzianka! Na przykład taka:"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6083
 msgid ""
 "This one was mumbled in a tavern by a drooling drunk. His last words, actually:"
-msgstr "I've heard this one in tavern:"
+msgstr ""
+"Tę wymamrotał w karczmie pewien zaśliniony pijak. Właściwie były to jego ostatnie słowa:"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6084
 msgid ""
 "Hmm, yes, that will do. It was fun picking your brain, very enjoyable indeed. A good time begs a good reward. Make a wish and I shall make it come true."
 msgstr ""
-"Well, it is me. I had a lot of fun, puzzling you, and I would do you a favor. Wish whatever you want."
+"Hmm, tak, wystarczy. Miło było zmusić was do główkowania, doprawdy wyśmienita zabawa. Za dobrą zabawę należy się dobra nagroda. Wypowiedzcie życzenie, a ja je spełnię."
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6085
@@ -69182,10 +69236,10 @@ msgstr "Już nie wiem."
 msgid "Correct!"
 msgstr "Zgadza się!"
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6087
 msgid "Not quite, friend, not quite."
-msgstr "You are wrong!"
+msgstr "Niezupełnie, przyjacielu, niezupełnie."
 
 # imported from PLfix2 (MMMerge localization)
 # address made plural (Claude)
@@ -72376,14 +72430,15 @@ msgid ""
 msgstr ""
 "Widzę, że możecie być jednymi z osób, z którymi zwykle się zadaję, %02, ale plotki o waszym zachowaniu się wahają.  Muszę usłyszeć więcej zanim będę was tolerować. Może powinniście podporządkować i styranizować jakichś chłopów…"
 
-# imported from PLfix2 (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/npc_topic_text.txt:7051
 #| msgid ""
 msgid ""
 "It is unseemly for me to be seen talking to criminals like yourselves.\n"
 "Now get out of my sight!"
 msgstr ""
-"It is unseemly for me to be seen talking to criminals like yourselves."
+"Nie wypada, by widziano mnie na rozmowie z takimi przestępcami jak wy.\n"
+"A teraz precz mi z oczu!"
 
 # imported from PLfix2 (MMMerge localization)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:7053
@@ -83005,11 +83060,11 @@ msgid ""
 msgstr ""
 "Cóż za okropne trofeum! To serce jest niewątpliwym dowodem na to, że zabiliście nikczemną pajęczą królową. Miejmy nadzieję, że pająki opuszczą Nowy Sorpigal raz na zawsze! Oto obiecana przeze mnie nagroda."
 
-# imported from PL (MMMerge localization)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/house_data.txt:756 assets_dev/engine/data_tables/npc.txt:13 assets_dev/engine/data_tables/npc_topic.txt:99
 #: assets_dev/engine/events/Global.lua:1590
 msgid "Dyson Leland"
-msgstr "Placeholder"
+msgstr "Dyson Leland"
 
 # imported from PL (MMMerge localization)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:5548 assets_dev/engine/events/Global.lua:15904
@@ -127593,3 +127648,2524 @@ msgstr "Kupiec"
 # machine translation (Claude), review
 #~ msgid "Own artifacts, shared items"
 #~ msgstr "Własne artefakty, wspólne przedmioty"
+
+# machine translation (Codex), review
+#: game/app/GameApplication.cpp:16879 game/ui/screens/MainMenuScreen.cpp:1365
+msgid "Doomfall is locked in co-op, Nightmare and challenge games."
+msgstr ""
+"Doomfall jest zablokowany w trybie współpracy, na poziomie Koszmar i w wyzwaniach."
+
+# machine translation (Codex), review
+#: game/content/CompletionCertificates.cpp:315
+msgid "Doomfall {difficulty} / {density} / {bosses} (full rewards)"
+msgstr "Doomfall {difficulty} / {density} / {bosses} (pełne nagrody)"
+
+# machine translation (Codex), review
+#: game/content/CompletionCertificates.cpp:316 game/content/RulesetOptions.cpp:506
+msgid "Doomfall {difficulty} / {density} / {bosses}"
+msgstr "Doomfall {difficulty} / {density} / {bosses}"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:21
+msgid "Rise of Baa"
+msgstr "Powstanie kultu Baa"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:34
+msgid "Very Easy"
+msgstr "Bardzo łatwy"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:38
+msgid "Brutal"
+msgstr "Brutalny"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:45
+msgctxt "doomfall"
+msgid "Light"
+msgstr "Lekko zwiększone"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:46
+msgid "Plenty"
+msgstr "Wysokie"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:47
+msgid "Horde"
+msgstr "Horda"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:48
+msgid "Legion"
+msgstr "Legion"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:54
+msgid "Some"
+msgstr "Kilku"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:55
+msgid "Many"
+msgstr "Wielu"
+
+# machine translation (Codex), review
+#: game/content/RulesetOptions.cpp:56
+msgctxt "doomfall"
+msgid "Swarm"
+msgstr "Rój"
+
+# machine translation (Codex), review
+#: game/coop/CoopCharacter.cpp:442
+msgid ""
+"The host plays \"{host}\" and this game \"{guest}\". Adventure scenarios must match."
+msgstr ""
+"Gospodarz gra w scenariusz „{host}”, a ty w „{guest}”. Scenariusze muszą być takie same."
+
+# machine translation (Codex), review
+#: game/coop/CoopCharacter.cpp:447
+msgid "Doomfall settings must match"
+msgstr "Ustawienia Doomfall muszą być takie same"
+
+# machine translation (Codex), review
+#: game/coop/CoopSession.cpp:2946
+msgid "The scroll is no longer in hand."
+msgstr "Zwoju nie ma już w ręce."
+
+# machine translation (Codex), review
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3848
+msgid "Move to your inventory"
+msgstr "Przenieś do swojego ekwipunku"
+
+# machine translation (Codex), review
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4034
+msgid "Item taken."
+msgstr "Zabrano przedmiot."
+
+# machine translation (Codex), review
+#: game/gameplay/HouseServiceRuntime.cpp:1791 game/gameplay/HouseServiceRuntime.cpp:2393
+msgid "I won't buy contraband."
+msgstr "Nie kupuję towarów z przemytu."
+
+# machine translation (Codex), review
+#: game/party/PartySpellSystem.cpp:390
+msgid "Moon Ray only works outdoors at night."
+msgstr "Księżycowy promień działa tylko w nocy pod gołym niebem."
+
+# machine translation (Codex), review
+#: game/party/PartySpellSystem.cpp:2361
+msgid "Create Food works outdoors once per party each day."
+msgstr ""
+"Tworzenie żywności działa tylko na zewnątrz, raz dziennie na całą drużynę."
+
+# machine translation (Codex), review
+#: game/party/PartySpellSystem.cpp:2371
+msgid "You already have enough food."
+msgstr "Macie już dość żywności."
+
+# machine translation (Codex), review
+#: game/party/PartySpellSystem.cpp:2813
+msgid "Food increased to {total}."
+msgstr "Zapasy żywności wzrosły do {total}."
+
+# machine translation (Codex), review
+#: game/party/PartySpellSystem.cpp:3444
+msgid "Resisted"
+msgstr "Odparto"
+
+# machine translation (Codex), review
+#: game/ui/GameplaySpellTargetingOverlayRenderer.cpp:140
+msgid "{chance}% fatal"
+msgstr "{chance}% szansy na śmierć"
+
+# machine translation (Codex), review
+#: game/ui/GameplaySpellTargetingOverlayRenderer.cpp:144
+msgid "Wounds"
+msgstr "Rany"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1361
+msgid "Doomfall mutators"
+msgstr "Modyfikatory Doomfall"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1363
+msgid ""
+"Changes apply when you first visit a map or it repopulates. Existing encounters keep their monsters and rewards."
+msgstr ""
+"Zmiany wchodzą w życie przy pierwszej wizycie na mapie lub jej ponownym zaludnieniu. Istniejące grupy zachowują swoje potwory i nagrody."
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1375 game/ui/screens/NewGameScreen.cpp:2205
+msgid "Monster difficulty"
+msgstr "Poziom trudności potworów"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1378
+msgid ""
+"Health {hp}% · Damage {damage}% · Speed {speed}% · Spell skill {spell}% · Loot upgrade {loot}%"
+msgstr ""
+"Zdrowie {hp}% · Obrażenia {damage}% · Szybkość {speed}% · Magia {spell}% · Ulepszenie łupów {loot}%"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1381 game/ui/screens/NewGameScreen.cpp:2213
+msgid "Monster density"
+msgstr "Zagęszczenie potworów"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1383
+msgid ""
+"Encounters {encounters}% · Placed groups {placed}% where space permits"
+msgstr ""
+"Spotkania {encounters}% · Rozstawione grupy {placed}%, jeśli jest miejsce"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1386 game/ui/screens/NewGameScreen.cpp:2219
+msgid "Bosses"
+msgstr "Bossowie"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1388 game/ui/screens/NewGameScreen.cpp:2221
+msgid ""
+"Give some enemies MAW boss abilities. Rare Omnipotent bosses have several."
+msgstr ""
+"Niektórzy wrogowie zyskują zdolności bossów z MAW. Rzadcy wszechmocni bossowie mają ich kilka."
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1389 game/ui/screens/NewGameScreen.cpp:2222
+msgid "Adjust the number of bosses. Off keeps MAW's own boss rules."
+msgstr ""
+"Dostosuj liczbę bossów. Po wyłączeniu obowiązują zwykłe zasady MAW dotyczące bossów."
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1391 game/ui/screens/NewGameScreen.cpp:2227
+msgid "Scale XP and gold with density"
+msgstr "Dostosuj doświadczenie i złoto do zagęszczenia"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1399 game/ui/screens/NewGameScreen.cpp:2235
+msgid "With these settings, kills grant {xp}% XP and {gold}% gold."
+msgstr ""
+"Przy tych ustawieniach za zabicie wroga otrzymacie {xp}% doświadczenia i {gold}% złota."
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1404
+msgid ""
+"This map · {difficulty} · Density {density} · Bosses {bosses} · XP {xp}% · Gold {gold}%"
+msgstr ""
+"Ta mapa · {difficulty} · Zagęszczenie {density} · Bossowie {bosses} · PD {xp}% · Złoto {gold}%"
+
+# machine translation (Codex), review
+#: game/ui/screens/MainMenuScreen.cpp:1411
+msgid "Defaults"
+msgstr "Domyślne"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2145
+msgid ""
+"Explore the original campaigns of Enroth, Antagarich and Jadame. Towns and dungeons keep the encounters of your chosen ruleset."
+msgstr ""
+"Poznajcie oryginalne kampanie w Enroth, Antagarichu i Jadame. Spotkania w miastach i lochach zależą od wybranego zestawu zasad."
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2147
+msgid ""
+"The Cult of Baa offers a cure for the plague in exchange for obedience. In MM6, MM7 and MM8, its soldiers occupy towns and corrupted creatures roam the countryside.\n"
+"\n"
+"Defeat the garrisons and contain each outbreak. Some of the infected rise again after death."
+msgstr ""
+"Kult Baa oferuje lek na zarazę w zamian za posłuszeństwo. W MM6, MM7 i MM8 jego żołnierze okupują miasta, a po okolicy grasują spaczone stworzenia.\n"
+"\n"
+"Pokonajcie garnizony i zlikwidujcie wszystkie ogniska zarazy. Niektórzy zarażeni po śmierci znów powstają."
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2172
+msgid ""
+"Both scenarios keep the main quests, teachers, shops and travel routes. Other worlds are unchanged."
+msgstr ""
+"W obu scenariuszach pozostają główne zadania, nauczyciele, sklepy i trasy podróży. Pozostałe światy się nie zmieniają."
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2207
+msgid ""
+"Health {hp}% · Damage {damage}%\n"
+"Speed {speed}% · Spell skill {spell}%\n"
+"Kill XP +{xp}% · Loot upgrade chance {loot}%"
+msgstr ""
+"Zdrowie {hp}% · Obrażenia {damage}%\n"
+"Szybkość {speed}% · Magia {spell}%\n"
+"PD za zabicie +{xp}% · Szansa na lepszy łup {loot}%"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2214
+msgid ""
+"Group size where space permits\n"
+"Encounters {encounters}% · Placed groups {placed}%"
+msgstr ""
+"Wielkość grup, jeśli jest miejsce\n"
+"Spotkania {encounters}% · Rozstawione grupy {placed}%"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2217
+msgid "High monster density can lower FPS."
+msgstr "Duże zagęszczenie potworów może obniżyć FPS."
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2251
+msgid "Adventure scenario"
+msgstr "Scenariusz przygody"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2252
+msgid "Doomfall"
+msgstr "Doomfall"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2275
+msgid "Change future encounters in Settings under Gameplay."
+msgstr "Przyszłe spotkania zmienisz w ustawieniach w sekcji Rozgrywka."
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2307
+msgid "Use This Scenario"
+msgstr "Wybierz ten scenariusz"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2694
+msgid "Scenario · {name}"
+msgstr "Scenariusz · {name}"
+
+# machine translation (Codex), review
+#: game/ui/screens/NewGameScreen.cpp:2699
+msgid "Doomfall · On"
+msgstr "Doomfall · Wł."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/shepherd.lua:10
+msgid "The Plague Shepherd calls to the fallen!"
+msgstr "Pasterz zarazy wzywa poległych!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/shepherd.lua:14
+msgid "Rats answer the Shepherd’s whistle!"
+msgstr "Na gwizd Pasterza zbiegają się szczury!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:28
+msgid "Strike down the two priests or step inside the ward!"
+msgstr "Zabijcie obu kapłanów albo wejdźcie za barierę ochronną!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:30
+msgid ""
+"The Disciple and Ritualist sustain the ward. Kill them or step inside!"
+msgstr ""
+"Uczeń i rytualista podtrzymują barierę. Zabijcie ich albo wejdźcie do środka!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:41
+msgid "The Herald’s ward shatters. His voice shakes the vault."
+msgstr "Bariera Herolda pęka. Jego głos wstrząsa sklepieniem."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:44
+msgid "The Inquisitor casts aside his broken ward and charges!"
+msgstr "Inkwizytor odrzuca resztki bariery i rusza do szarży!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:52
+msgid "The Herald opens the first seal. Two fiends answer."
+msgstr "Herold łamie pierwszą pieczęć. Odpowiadają dwa czarty."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/behaviors/warded.lua:58
+msgid "The last seal gives way. A horned demon tears through the veil."
+msgstr "Ostatnia pieczęć ustępuje. Przez zasłonę przedziera się rogaty demon."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:68
+msgid "Infected townsfolk"
+msgstr "Zarażeni mieszczanie"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:68
+msgid "Baa occupation force"
+msgstr "Wojska okupacyjne kultu Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:143
+msgid "The occupation force has fallen. You collect the garrison’s gold."
+msgstr "Wojska okupacyjne poległy. Zabieracie złoto garnizonu."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:152
+msgid ""
+"The plague doctor hands you a purse. “The fever has broken here. Watch the dead!”"
+msgstr ""
+"Lekarz zarazy podaje wam sakiewkę. „Tu gorączka już ustąpiła. Pilnujcie zmarłych!”"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:185
+msgid "The Shepherd calls the fallen"
+msgstr "Pasterz wzywa poległych"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:235
+msgid "The ritualist calls a fallen worshipper back to life!"
+msgstr "Rytualista przywraca do życia poległego wyznawcę!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:295
+msgid ""
+"A plague doctor steps out of the crowd. “Baa sells the cure to those who kneel.”"
+msgstr ""
+"Z tłumu wychodzi lekarz zarazy. „Kult Baa sprzedaje lek tym, którzy uklękną”."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:297
+msgid ""
+"“Kill the local commander. Loyal guards nearby will help finish off the garrison.”"
+msgstr ""
+"„Zabijcie miejscowego dowódcę. Wierni strażnicy z okolicy pomogą wam dobić garnizon”."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:299
+msgid "“Spare the healthy and hunt the infected. Some rise again.”"
+msgstr ""
+"„Oszczędźcie zdrowych i wytropcie zarażonych. Niektórzy znów powstaną”."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/common.lua:301
+msgid ""
+"“I marked the first sightings on your map. There’s gold for every district you free.”"
+msgstr ""
+"„Pierwsze przypadki zaznaczyłem na waszej mapie. Za każdy wyzwolony obszar dostaniecie złoto”."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/6d01_baa.lua:5
+msgid ""
+"A devotee chants over two captive goblins. Silence him before they turn!"
+msgstr ""
+"Gorliwy sługa śpiewa zaklęcia nad dwoma pojmanymi goblinami. Uciszcie go, zanim się przemienią!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/6d01_baa.lua:6
+msgid "The captives have become brutes!"
+msgstr "Jeńcy zmienili się w osiłków!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/6d01_baa.lua:7
+msgid "The goblin pens are empty. You take the cult’s strongbox."
+msgstr ""
+"Zagrody goblinów są puste. Zabieracie skrzynię kultu z kosztownościami."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/6t1_baa.lua:5
+msgid "The dead lie still. The temple treasury is yours."
+msgstr "Zmarli leżą bez ruchu. Skarbiec świątyni należy do was."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/6t6_baa.lua:5
+msgid "The Herald falls silent. You recover the temple’s tribute."
+msgstr "Herold milknie. Zdobywacie daninę świątynną."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/7out02_baa.lua:8
+msgid ""
+"A Baa scout signals to the goblins. Stop the soldier before they rally!"
+msgstr ""
+"Zwiadowca kultu Baa daje znak goblinom. Powstrzymajcie żołnierza, zanim gobliny się zbiorą!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/7out02_baa.lua:9
+msgid "Goblins pour out of the expedition camp!"
+msgstr "Z obozu wyprawy wylewają się gobliny!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/oracle_baa.lua:5
+msgid "A second force breaches the Oracle’s inner chamber!"
+msgstr "Drugi oddział wdziera się do wewnętrznej komnaty Wyroczni!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/oracle_baa.lua:6
+msgid "The Oracle is safe. You recover the cult’s war chest."
+msgstr "Wyrocznia jest bezpieczna. Zdobywacie wojenną kasę kultu."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/out02_baa.lua:8
+msgid "A masked courier slips a quarantine order under the barracks door."
+msgstr "Zamaskowany kurier wsuwa pod drzwi koszar nakaz kwarantanny."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/out02_baa.lua:9
+msgid "The cordon closes behind you. The courier works for Baa!"
+msgstr "Kordon zamyka się za wami. Kurier pracuje dla kultu Baa!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/outc2_baa.lua:7
+msgid ""
+"The Crimson Inquisitor’s seal lies broken. Free Haven pays your bounty."
+msgstr ""
+"Pieczęć Karmazynowego Inkwizytora pękła. Spokojna Przystań wypłaca wam nagrodę."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/outd3_baa.lua:8
+msgid ""
+"A wagon leaks black fluid onto the road. Its escort reaches for a horn."
+msgstr "Z wozu kapie na drogę czarna ciecz. Eskorta sięga po róg."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/outd3_baa.lua:9
+msgid "The plague shipment’s escort has sprung an ambush!"
+msgstr "Eskorta transportu zarazy zaatakowała was z zasadzki!"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/events/maps/oute3_baa.lua:8
+msgid "The Shepherd’s staff lies broken. New Sorpigal pays your bounty."
+msgstr "Kostur Pasterza jest złamany. Nowe Sorpigal wypłaca wam nagrodę."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/items.txt:2249 assets_dev/engine/data_tables/items.txt:2256 assets_dev/engine/data_tables/items.txt:2263
+#: assets_dev/engine/data_tables/items.txt:2270 assets_dev/engine/data_tables/items.txt:2277 assets_dev/engine/data_tables/items.txt:2284
+#: assets_dev/engine/data_tables/spells.txt:157
+msgid "Ring of Fire"
+msgstr "Krąg ognia"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/items.txt:2250 assets_dev/engine/data_tables/items.txt:2257 assets_dev/engine/data_tables/items.txt:2264
+#: assets_dev/engine/data_tables/items.txt:2271 assets_dev/engine/data_tables/items.txt:2278 assets_dev/engine/data_tables/items.txt:2285
+#: assets_dev/engine/data_tables/spells.txt:158
+msgid "Fire Blast"
+msgstr "Ognista salwa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/items.txt:2251 assets_dev/engine/data_tables/items.txt:2258 assets_dev/engine/data_tables/items.txt:2265
+#: assets_dev/engine/data_tables/items.txt:2272 assets_dev/engine/data_tables/items.txt:2279 assets_dev/engine/data_tables/items.txt:2286
+#: assets_dev/engine/data_tables/spells.txt:159
+msgid "Spirit Arrow"
+msgstr "Strzała ducha"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/items.txt:2253 assets_dev/engine/data_tables/items.txt:2260 assets_dev/engine/data_tables/items.txt:2267
+#: assets_dev/engine/data_tables/items.txt:2274 assets_dev/engine/data_tables/items.txt:2281 assets_dev/engine/data_tables/items.txt:2288
+#: assets_dev/engine/data_tables/spells.txt:161
+msgid "Create Food"
+msgstr "Tworzenie żywności"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/items.txt:2254 assets_dev/engine/data_tables/items.txt:2261 assets_dev/engine/data_tables/items.txt:2268
+#: assets_dev/engine/data_tables/items.txt:2275 assets_dev/engine/data_tables/items.txt:2282 assets_dev/engine/data_tables/items.txt:2289
+#: assets_dev/engine/data_tables/spells.txt:162
+msgid "Finger of Death"
+msgstr "Palec śmierci"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/items.txt:2255 assets_dev/engine/data_tables/items.txt:2262 assets_dev/engine/data_tables/items.txt:2269
+#: assets_dev/engine/data_tables/items.txt:2276 assets_dev/engine/data_tables/items.txt:2283 assets_dev/engine/data_tables/items.txt:2290
+#: assets_dev/engine/data_tables/spells.txt:163
+msgid "Moon Ray"
+msgstr "Księżycowy promień"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:157
+msgid ""
+"A ring of flame strikes nearby enemies once for 6 damage plus 1 per point of Fire Magic. Walls stop the flames. Friends are safe."
+msgstr ""
+"Krąg płomieni raz trafia pobliskich wrogów, zadając 6 obrażeń plus 1 za każdy punkt magii ognia. Ściany zatrzymują płomienie. Sojusznicy są bezpieczni."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:157
+msgid "Melee range"
+msgstr "Zasięg walki wręcz"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:157
+msgid "50% wider radius"
+msgstr "Promień większy o 50%"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:158
+msgid ""
+"Fire a fan of bolts straight ahead. Each deals 4 damage plus 1–3 per point of Fire Magic. Several bolts can strike one enemy at close range."
+msgstr ""
+"Wystrzeliwuje wachlarz pocisków na wprost. Każdy zadaje 4 obrażenia plus 1–3 za każdy punkt magii ognia. Z bliska kilka pocisków może trafić tego samego wroga."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:158
+msgid "3 bolts"
+msgstr "3 pociski"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:158
+msgid "5 bolts"
+msgstr "5 pocisków"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:158
+msgid "7 bolts, faster recovery"
+msgstr "7 pocisków, krótszy czas odpoczynku"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:159
+msgid ""
+"Shoot a dart of ectoplasm at a single enemy for 1–3 damage per point of Spirit Magic. A moving target can dodge it."
+msgstr ""
+"Wystrzeliwuje we wroga strzałkę z ektoplazmy, zadając 1–3 obrażeń za każdy punkt magii ducha. Ruchomy cel może jej uniknąć."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:159
+msgid "Costs 1 spell point"
+msgstr "Kosztuje 1 punkt magii"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:159
+msgid "Faster arrow and recovery"
+msgstr "Szybsza strzała i krótszy czas odpoczynku"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:159
+msgid "Costs no spell points"
+msgstr "Nie kosztuje punktów magii"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:159
+msgid "Fastest arrow and recovery"
+msgstr "Najszybsza strzała i najkrótszy czas odpoczynku"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:160
+msgid ""
+"On defeat, return to the last temple visited or your usual revival point if you have visited none. Keep 50% of carried gold, or 90% at Grandmaster. Lasts one hour per point of Spirit Magic."
+msgstr ""
+"Po porażce wracacie do ostatnio odwiedzonej świątyni, a jeśli żadnej nie odwiedziliście, do zwykłego miejsca odrodzenia. Zachowujecie 50% noszonego złota, a na poziomie arcymistrza 90%. Czas działania to godzina za każdy punkt magii ducha."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:160
+msgid "Revive with 1 HP"
+msgstr "Wskrzeszenie z 1 PŻ"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:160
+msgid "Revive with half HP"
+msgstr "Wskrzeszenie z połową PŻ"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:160
+msgid "Revive with full HP"
+msgstr "Wskrzeszenie z pełnymi PŻ"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:160
+msgid "Revive with full HP and keep 90% of your gold"
+msgstr "Wskrzeszenie z pełnymi PŻ i zachowanie 90% złota"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:161
+msgid ""
+"Replenish food up to one ration plus a bonus for every 10 points of Light Magic. The spell costs nothing if you already have enough."
+msgstr ""
+"Uzupełnia żywność do jednej racji z premią za każde 10 punktów magii światła. Jeśli żywności jest już dość, zaklęcie nic nie kosztuje."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:161
+msgid "1 extra ration per 10 skill points"
+msgstr "1 dodatkowa racja za każde 10 punktów biegłości"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:161
+msgid "2 extra rations per 10 skill points"
+msgstr "2 dodatkowe racje za każde 10 punktów biegłości"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:161
+msgid "3 extra rations per 10 skill points"
+msgstr "3 dodatkowe racje za każde 10 punktów biegłości"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:162
+msgid ""
+"Try to slay a living enemy outright. Its level and Dark resistance reduce the chance. Constructs and bosses are immune. A failed cast deals no damage."
+msgstr ""
+"Próbuje natychmiast zabić żywego wroga. Jego poziom i odporność na ciemność zmniejszają szansę powodzenia. Konstrukty i bossowie są niewrażliwi. Nieudana próba nie zadaje obrażeń."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:162
+msgid "3% per skill point before resistance"
+msgstr "3% za punkt biegłości przed uwzględnieniem odporności"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:162
+msgid "4% per skill point before resistance"
+msgstr "4% za punkt biegłości przed uwzględnieniem odporności"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:162
+msgid "5% per skill point before resistance"
+msgstr "5% za punkt biegłości przed uwzględnieniem odporności"
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:163
+msgid ""
+"Outdoors between 9 PM and 5 AM, strike visible enemies for 1–4 damage per point of Dark Magic. If any take damage, each living party member heals once for 1–4 per point."
+msgstr ""
+"Na zewnątrz między 21 a 5 rano zadaje widocznym wrogom 1–4 obrażeń za każdy punkt magii ciemności. Jeśli którykolwiek odniesie obrażenia, każdy żywy członek drużyny jednorazowo odzyskuje 1–4 PŻ za każdy punkt tej magii."
+
+# machine translation (Codex), review
+#: assets_dev/engine/data_tables/spells.txt:163
+msgid "Normal recovery"
+msgstr "Zwykły czas odpoczynku"
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/content/class_patch.txt:8
+msgid ""
+"Shamans are warriors who use all seven schools of magic (Fire, Air, Water, Earth, Spirit, Mind and Body) to strengthen their weapon. Fire burns away part of the target's health, Earth and Spirit add melee damage, Mind and Body restore spell points and hit points with each blow, and Air and Water reduce the damage they take. Every school point also makes their spells and heals stronger. Outside Austerity, Shamans automatically gain Grandmaster Ascension at the average rank of their seven trained schools. In Austerity, Fire scales with the target's current health, Earth adds the square of its rank divided by seven to melee damage, and Water can absorb up to 80 % of a hit. Schools cost full price and increase spell costs. Only in Austerity can Shamans learn Novice Ascension for damage spells. Daggers are capped at Expert in this mode."
+msgstr ""
+"Szamani to wojownicy, którzy wzmacniają broń za pomocą wszystkich siedmiu szkół magii (ognia, powietrza, wody, ziemi, ducha, umysłu i ciała). Ogień spala część zdrowia celu, ziemia i duch zwiększają obrażenia wręcz, umysł i ciało przywracają punkty magii i życia z każdym ciosem, a powietrze i woda zmniejszają otrzymywane obrażenia. Każdy punkt dowolnej szkoły wzmacnia też zaklęcia i leczenie. Poza trybem Ascezy szamani automatycznie zyskują arcymistrzowskie Wzniesienie na poziomie równym średniej z siedmiu wyćwiczonych szkół. W trybie Ascezy siła ognia zależy od aktualnego zdrowia celu, ziemia dodaje do obrażeń wręcz kwadrat swojego poziomu podzielony przez siedem, a woda może pochłonąć do 80 % obrażeń od ciosu. Szkoły kosztują pełną cenę i podnoszą koszt zaklęć. Tylko w trybie Ascezy szamani mogą nauczyć się Wzniesienia na poziomie nowicjusza dla zaklęć ofensywnych. W tym trybie w walce sztyletem mogą osiągnąć najwyżej poziom eksperta."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/content/skill_des_new.txt:2
+msgid ""
+"While it is on, mana soaks up part of every hit the character takes. Each spell point absorbs 1 damage plus 0.1 per skill point, up to 5 at skill 40. Mastery comes by itself at 6, 12 and 20 points (8, 20 and 32 on Insanity and Madness). The gem beside its name on the skills screen (or M) turns it on or off."
+msgstr ""
+"Gdy tarcza jest aktywna, mana pochłania część każdego ciosu. Każdy punkt magii pochłania 1 punkt obrażeń plus 0.1 za punkt biegłości, najwyżej 5 przy 40 punktach. Kolejne stopnie mistrzostwa zdobywa się automatycznie przy 6, 12 i 20 punktach (8, 20 i 32 w trybach Droga do obłędu i Poza szaleństwem). Tarczę można włączyć lub wyłączyć klejnotem obok jej nazwy na ekranie biegłości lub klawiszem M."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/content/spells_patch.txt:111
+msgid ""
+"Replenish food up to one ration plus a bonus for every 10 points of Light Magic. The spell costs nothing if you already have enough. When saving costs food, you can only cast outdoors once per day."
+msgstr ""
+"Uzupełnia żywność do jednej racji z premią za każde 10 punktów magii światła. Jeśli żywności jest już dość, zaklęcie nic nie kosztuje. Jeśli zapis gry kosztuje żywność, zaklęcie można rzucić tylko na zewnątrz raz dziennie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/content/spells_patch.txt:125
+msgid "2% kill chance per skill point"
+msgstr "2% szansy na zabicie za punkt biegłości"
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/content/spells_patch.txt:126
+msgid "2.5% kill chance per skill point"
+msgstr "2.5% szansy na zabicie za punkt biegłości"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
+msgid "Thunder Rune sends lightning to one nearby enemy per mastery rank"
+msgstr ""
+"Runa gromu razi błyskawicą jednego pobliskiego wroga za każdy stopień mistrzostwa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
+msgid ""
+"For 10 seconds, each blow sends lightning to the nearest enemies within 512 of the target. If none are near, it strikes the target instead. Each hit deals 25% of the blow plus 0.25% per point in Runes, up to 40%. Recovery is a third of a blow's."
+msgstr ""
+"Przez 10 sekund każdy cios razi błyskawicą najbliższych wrogów w promieniu 512 od celu. Jeśli w pobliżu nikogo nie ma, razi sam cel. Każde trafienie zadaje 25% obrażeń ciosu plus 0.25% za punkt w runach, do 40%. Czas odpoczynku wynosi jedną trzecią czasu po ciosie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
+msgid "1 extra foe, 35 power, 15 s cooldown."
+msgstr "1 dodatkowy wróg, moc 35, odnowienie po 15 s."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
+msgid "2 extra foes, 35 power, 15 s cooldown."
+msgstr "2 dodatkowych wrogów, moc 35, odnowienie po 15 s."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
+msgid "3 extra foes, 35 power, 15 s cooldown."
+msgstr "3 dodatkowych wrogów, moc 35, odnowienie po 15 s."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
+msgid "4 extra foes, 28 power, 12 s cooldown."
+msgstr "4 dodatkowych wrogów, moc 28, odnowienie po 12 s."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt:2
+msgid ""
+"Marksmen are the finest archers, better with a bow than anyone and useless without one. They fight with a bow or a blaster only, never a melee weapon or a shield, and learn no magic. Every shot strikes harder and carries a random element, and their blasters train with the Bow skill. Meditation restores the spell points that fuel Mana Shield. They wear leather and chain, and are promoted along the Archer's quests."
+msgstr ""
+"Strzelcy to najlepsi łucznicy. Z łukiem nie mają sobie równych, bez niego są bezużyteczni. Walczą tylko łukiem lub miotaczem, nigdy nie używają broni białej ani tarczy i nie uczą się magii. Każdy strzał uderza mocniej i niesie losowy żywioł. Miotacze doskonalą wraz z biegłością w łuku. Medytacja przywraca punkty magii zasilające Tarczę many. Noszą skórzane zbroje i kolczugi, a awansują dzięki zadaniom łuczników."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt:3
+msgid ""
+"Sharpshooter is the first Marksman promotion. Sharpshooters gain an extra hit point and spell point per level and may reach Grandmaster in Bow, Master in Mana Shield and Body Building, and Expert in Meditation."
+msgstr ""
+"Snajper to pierwszy awans strzelca. Snajperzy otrzymują dodatkowy punkt życia i magii na poziom. Mogą zostać arcymistrzami łuku, mistrzami Tarczy many i atletyki oraz ekspertami medytacji."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt:4
+msgid ""
+"Deadeye is the second and last Marksman promotion. Deadeyes gain two more hit points and another spell point per level and may reach Grandmaster in Chain Armor and Perception and Master in Meditation."
+msgstr ""
+"Bystre Oko to drugi i ostatni awans strzelca. Bystre Oczy otrzymują na poziom jeszcze dwa punkty życia i jeden punkt magii. Mogą zostać arcymistrzami kolczugi i percepcji oraz mistrzami medytacji."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:2
+msgid ""
+"I remember the night the crystal split the square. By the flash I saw the stranger who summoned it and three men in the robes of Baa unloading a cart. Ask me which way the stranger went and I couldn't say. I remember every bottle on that cart."
+msgstr ""
+"Pamiętam noc, gdy kryształ rozdarł plac. W błysku ujrzałem nieznajomego, który go przywołał, i trzech ludzi w szatach kultu Baa rozładowujących wóz. Którędy odszedł nieznajomy, nie powiem. Ale pamiętam każdą butelkę na tym wozie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:3
+msgid ""
+"They say the mage brought the fever when he raised the crystal. Nonsense. I had buried my son by then. The mage never said a word to us, but I saw the pity in his eyes."
+msgstr ""
+"Mówią, że mag sprowadził gorączkę, gdy wzniósł kryształ. Bzdura. Mój syn już wtedy leżał w grobie. Mag nie odezwał się do nas ani słowem, ale w jego oczach widziałem współczucie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:4
+msgid ""
+"Regna owns the sea. Some of our fishermen sailed for Erathia to ask for help and never came home. Now the only boats that get through without a fight fly the ram's head."
+msgstr ""
+"Morze należy do Regny. Kilku naszych rybaków popłynęło do Erathii po pomoc i już nie wróciło. Teraz bez walki przepływają tylko statki z baranim łbem na banderze."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:5
+msgid ""
+"The Empire of the Endless Ocean, they call it. One of those Regnan bullies took my last barrel of grain and left me a bottle of Baa's cordial in payment. His emperor can come and drink it himself."
+msgstr ""
+"Nazywają to Cesarstwem Bezkresnego Oceanu. Jeden z tych zbirów z Regny zabrał mi ostatnią beczkę zboża i zostawił w zapłacie butelkę kordiału kultu Baa. Niech jego cesarz sam tu przyjdzie i ją wypije."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:6
+msgid ""
+"Ogres and bandits rob travelers on every road in Jadame. Only the wagons carrying Baa's medicine pass unmolested."
+msgstr ""
+"Ogry i bandyci rabują podróżnych na wszystkich drogach Jadame. Tylko wozy z lekiem kultu Baa przejeżdżają bez przeszkód."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:7
+msgid ""
+"The Merchants of Alvar still get goods to Erathia and Enroth. Now, they own no ships. Smugglers must be running the blockade. Ask yourself what they bring back in those green bottles."
+msgstr ""
+"Kupcy z Alvaru nadal dostarczają towary do Erathii i Enroth. A przecież nie mają statków. Przemytnicy muszą omijać blokadę. Jak myślicie, co przywożą z powrotem w tych zielonych butelkach?"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:8
+msgid ""
+"The Cyclopes live southeast of Rust. We can fend off a few at the walls, even with half the village down with fever. Out in the desert they can surround you in a blink."
+msgstr ""
+"Cyklopi żyją na południowy wschód od Rust. Pod murami odeprzemy kilku, choć pół wsi leży w gorączce. Na pustyni otoczą was w mgnieniu oka."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:9
+msgid ""
+"Osric Temper sends his vote. With the Devil's Outpost gone, our patrols can ride against Baa again."
+msgstr ""
+"Osric Temper oddaje na was swój głos. Po zniszczeniu diabelskiej strażnicy nasze patrole znów mogą ruszyć przeciwko kultowi Baa."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:10
+msgid ""
+"Loretta sends her vote. You may consult the Oracle. She asks that you remember the sick of Silver Cove when you do."
+msgstr ""
+"Loretta oddaje na was swój głos. Możecie zasięgnąć rady Wyroczni. Prosi, byście przy tym pamiętali o chorych ze Srebrnej Zatoki."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:11
+msgid ""
+"Anthony Stone approves your audience with the Oracle. He's seen what the price of medicine has done to the poor."
+msgstr ""
+"Anthony Stone zgadza się na waszą audiencję u Wyroczni. Widział, jak cena leku dotknęła biednych."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:12
+msgid ""
+"Eric von Stromgard bids me vote in your favour. You have my leave to visit the Oracle. Even in the snow we've seen the fever."
+msgstr ""
+"Eric von Stromgard polecił mi głosować na waszą korzyść. Zezwalam wam na wizytę u Wyroczni. Nawet tu, wśród śniegów, dotarła do nas gorączka."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:13
+msgid ""
+"Albert has given me leave to support your petition. Take my vote and seek the Oracle. The priests have had their say."
+msgstr ""
+"Albert pozwolił mi poprzeć waszą prośbę. Macie mój głos, odszukajcie Wyrocznię. Kapłani już się wypowiedzieli."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:14
+msgid ""
+"You want access to the Oracle while you spread these wild accusations against the one order offering a cure? As long as I sit on this Council, your petition is denied."
+msgstr ""
+"Chcecie dostępu do Wyroczni, a rzucacie tak niedorzeczne oskarżenia pod adresem jedynego zakonu oferującego lek? Dopóki zasiadam w tej Radzie, wasza prośba jest odrzucona."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:15
+msgid ""
+"Destroy the crystal before Baa gets it! They have men enough to carry it away and a whole town of sick people to hide behind."
+msgstr ""
+"Zniszczcie kryształ, zanim zdobędzie go kult Baa! Mają dość ludzi, by go wynieść, i całe miasto chorych, za którymi mogą się ukryć."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:16
+msgid ""
+"Look inside the volcano for Castle Kriegspire. We raised the ground around it to keep the creatures inside. The egg is there too. Beware the men who come down the slopes selling a cure."
+msgstr ""
+"Zamku Kriegspire szukajcie wewnątrz wulkanu. Podnieśliśmy wokół niego ziemię, by potwory nie wyszły. Jajo też tam jest. Strzeżcie się ludzi, którzy schodzą ze zboczy i sprzedają lek."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:17
+msgid ""
+"Take the Letter to Regent Wilbur Humphrey at Castle Ironfist. Whatever the men at the checkpoint tell you, the Regent still holds court."
+msgstr ""
+"Zanieście list regentowi Wilburowi Humphreyowi do zamku Ironfist. Cokolwiek powiedzą wam na posterunku, regent nadal udziela audiencji."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:18
+msgid ""
+"You need all six votes of the High Council in Free Haven to see the Oracle. Earn the favour of each lord, then ask that lord's representative for a vote. Clearing Baa's patrols from the streets alone will not open the door."
+msgstr ""
+"Aby zobaczyć Wyrocznię, potrzebujecie wszystkich sześciu głosów Wysokiej Rady w Spokojnej Przystani. Zyskajcie przychylność każdego lorda i poproście jego przedstawiciela o głos. Samo usunięcie patroli kultu Baa z ulic nie otworzy wam drzwi."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:19
+msgid ""
+"Slicker Silvertongue has betrayed the Council. The cult pays him in bottles of its precious cure."
+msgstr ""
+"Slicker Srebrny Język zdradził Radę. Kult płaci mu butelkami swojego drogocennego leku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/dialogue.txt:20
+msgid ""
+"Show the Letter to Andover Potbello in New Sorpigal. Keep it folded past the guards. The cult pays well for news from the north."
+msgstr ""
+"Pokażcie list Andoverowi Potbello w Nowym Sorpigal. Przy strażnikach go nie rozwijajcie. Kult dobrze płaci za wieści z północy."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:2
+msgid ""
+"Have you seen a bill of lading with a black hoof beside the seal? My clerks say those crates went ashore before the fever broke."
+msgstr ""
+"Nie widzieliście listu przewozowego z czarnym kopytem obok pieczęci? Moi pisarze mówią, że te skrzynie wyładowano na brzeg jeszcze przed wybuchem gorączki."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:3
+msgid ""
+"Welcome back to the Merchants of Alvar. My clerks have traced a curious trade. We pay more for an empty bottle of Baa's remedy than for a full one."
+msgstr ""
+"Witajcie znów u kupców z Alvaru. Moi pisarze wpadli na trop osobliwego interesu. Za pustą butelkę po leku kultu Baa płacimy więcej niż za pełną."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:4
+msgid "Still on your feet? Good. I've carried enough friends today."
+msgstr ""
+"Jeszcze stoicie na nogach? Dobrze. Dość już dziś wyniosłem przyjaciół."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:5
+msgid ""
+"A priest offered to cure my brood if I would bend my neck. He was a very small priest."
+msgstr ""
+"Pewien kapłan zaoferował, że uleczy moje młode, jeśli pochylę kark. To był bardzo mały kapłan."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:6
+msgid ""
+"My scouts found Baa's colours in a dragon's nest. What business brings you here?"
+msgstr ""
+"Moi zwiadowcy znaleźli w smoczym gnieździe barwy kultu Baa. Co was tu sprowadza?"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:7
+msgid ""
+"Greetings, friends. The sick among my herd share my own tent. I will not have a priest decide who drinks and who goes thirsty."
+msgstr ""
+"Witajcie, przyjaciele. Chorzy z mojego stada dzielą ze mną namiot. Nie pozwolę kapłanowi decydować, kto się napije, a kto będzie cierpiał pragnienie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:8
+msgid ""
+"Come in, guild friends. I have been studying a most impudent piece of necromancy. Someone is raising corpses before they are cold."
+msgstr ""
+"Wejdźcie, przyjaciele z gildii. Badam wyjątkowo zuchwały przypadek nekromancji. Ktoś wskrzesza zwłoki, zanim ostygną."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:9
+msgid ""
+"Quickly, please. Each time I finish a count of the dead, one goes missing."
+msgstr ""
+"Szybko, proszę. Za każdym razem, gdy kończę liczyć zmarłych, jeden znika."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:10
+msgid ""
+"Come into the light. The priests of Baa have made a business of selling cures. Our doors remain open."
+msgstr ""
+"Wejdźcie w światło. Kapłani kultu Baa zrobili interes ze sprzedaży leków. Nasze drzwi pozostają otwarte."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:11
+msgid ""
+"That mark on the medicine crates at the docks! We took a seal just like it from a courier in Enroth. How did it find its way to Jadame?"
+msgstr ""
+"Ten znak na skrzyniach z lekami w dokach! Taką samą pieczęć zabraliśmy kurierowi w Enroth. Jak trafiła do Jadame?"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:12
+msgid ""
+"Ask away. Since the people of Baa arrived, half the trouble has been getting a straight answer."
+msgstr ""
+"Pytajcie śmiało. Odkąd przybyli ludzie z kultu Baa, połową sukcesu jest uzyskanie prostej odpowiedzi."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:13
+msgid ""
+"I've a new verse for the contest song. The judges don't like the part where the sheep collect the entry fee."
+msgstr ""
+"Mam nową zwrotkę do pieśni konkursowej. Sędziom nie podoba się fragment, w którym owce pobierają wpisowe."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:14
+msgid ""
+"Have you reconsidered my proposal? A friend with the right connections can get through a cordon these days."
+msgstr ""
+"Przemyśleliście moją propozycję? Przyjaciel z odpowiednimi znajomościami potrafi dziś przejść przez kordon."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:15
+msgid "Come closer. I've still got my own colour, haven't I?"
+msgstr "Podejdźcie bliżej. Wciąż mam swój zwykły kolor skóry, prawda?"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:16
+msgid ""
+"Welcome back, mates. On my last crossing they charged me for a clean bill of health twice. Same priest at both ends."
+msgstr ""
+"Witajcie z powrotem, kamraci. Podczas ostatniego rejsu dwa razy kazali mi płacić za świadectwo zdrowia. Na obu brzegach ten sam kapłan."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:17
+msgid "Did you need something? Leave the green bottles outside, please."
+msgstr "Potrzebujecie czegoś? Proszę, zostawcie zielone butelki na zewnątrz."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:18
+msgid ""
+"Well met, friends. I hear even the villages inland have seen the banners of Baa."
+msgstr ""
+"Witajcie, przyjaciele. Podobno nawet we wsiach w głębi lądu widziano już sztandary kultu Baa."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:19
+msgid ""
+"Back for more teaching, kid? Watch the ones that fall. Give them a moment before you turn your back."
+msgstr ""
+"Znów po naukę, młodzieńcze? Patrz na tych, którzy padają. Odczekaj chwilę, zanim odwrócisz się do nich plecami."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:20
+msgid ""
+"My lords! Word travels from Harmondale even when the roads are closed. How do you fare?"
+msgstr ""
+"Moi panowie! Wieści z Harmondale docierają nawet przy zamkniętych drogach. Jak się miewacie?"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:21
+msgid ""
+"Sunlight reveal, my lords. The fever has made poor neighbours of us all. Let us see what we can mend."
+msgstr ""
+"Niech słońce wszystko odsłoni, moi panowie. Gorączka uczyniła z nas wszystkich złych sąsiadów. Zobaczmy, co da się naprawić."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:22
+msgid ""
+"Shadow conceal, my lords. Whoever taught Baa the trick of raising the dead has much to answer for."
+msgstr ""
+"Niech cień wszystko skryje, moi panowie. Ten, kto nauczył kult Baa wskrzeszać zmarłych, ma wiele na sumieniu."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:23
+msgid ""
+"Back again? My miners found the marks of Baa in a shaft that hasn't seen daylight in a century."
+msgstr ""
+"Znów tu jesteście? Moi górnicy znaleźli znaki kultu Baa w szybie, który od stu lat nie widział światła dziennego."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:24
+msgid ""
+"Avlee is listening, my lords. Tell us what came down the road from Harmondale."
+msgstr ""
+"Avlee słucha, moi panowie. Powiedzcie, co przybyło drogą z Harmondale."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:25
+msgid "I have dispatches from three borders, and every one mentions Baa."
+msgstr "Mam meldunki z trzech granic i każdy wspomina o kulcie Baa."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:26
+msgid ""
+"Quickly, Harmondale. My patrols are escorting healers now, and the forest goes unwatched."
+msgstr ""
+"Szybko, panowie z Harmondale. Moje patrole eskortują teraz uzdrowicieli, a lasu nikt nie pilnuje."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:27
+msgid ""
+"Still in one piece! If you find the fellow who sold me that sheep medicine, send him my way."
+msgstr ""
+"Wciąż w jednym kawałku! Jeśli znajdziecie tego typa, który sprzedał mi lekarstwo dla owiec, przyślijcie go do mnie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:28
+msgid ""
+"Welcome back, allies. A priest of Baa offered to bless the garrison. I gave him a broom and put him to work."
+msgstr ""
+"Witajcie z powrotem, sprzymierzeńcy. Kapłan kultu Baa zaproponował, że pobłogosławi garnizon. Dałem mu miotłę i zagoniłem do roboty."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/greetings.txt:29
+msgid ""
+"My lords, you're welcome here. A clean bandage is worth a silver piece on the road today."
+msgstr ""
+"Witajcie, moi panowie. Na szlaku czysty bandaż jest dziś wart srebrnika."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:1
+msgid "Fallen Angel"
+msgstr "Upadły anioł"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:2
+msgid "Prelate of Baa"
+msgstr "Prałat Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:3
+msgid "Corrupted Angel"
+msgstr "Spaczony anioł"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:4
+msgid "Exiled Angel"
+msgstr "Wygnany anioł"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:5
+msgid "Angel of Ruin"
+msgstr "Anioł zagłady"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:7
+msgid "Archpriest of Baa"
+msgstr "Arcykapłan Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:8
+msgid "Patriarch of Baa"
+msgstr "Patriarcha Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:10
+msgid "Pit Warden"
+msgstr "Strażnik Czeluści"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:12
+msgid "Devil Reaper"
+msgstr "Diabelski żniwiarz"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:13
+msgid "Devil Headsman"
+msgstr "Diabelski kat"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:14
+msgid "Archdevil Executioner"
+msgstr "Arcydiabeł egzekutor"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:15
+msgid "Horned Champion"
+msgstr "Rogaty czempion"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:16
+msgid "Nether Executioner"
+msgstr "Kat podziemi"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:19
+msgid "Magog Adept"
+msgstr "Adept magogów"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:20
+msgid "Magog King"
+msgstr "Król magogów"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:21
+msgid "Horned Demon"
+msgstr "Rogaty demon"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:22
+msgid "Horned Slayer"
+msgstr "Rogaty zabójca"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:23
+msgid "Horned Overlord"
+msgstr "Rogaty władca"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:25
+msgid "Pit Stalker"
+msgstr "Tropiciel z Czeluści"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:26
+msgid "Magog Prince"
+msgstr "Książę magogów"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:27
+msgid "Hell Hound"
+msgstr "Piekielny ogar"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:28
+msgid "Hell Hound Alpha"
+msgstr "Przywódca piekielnych ogarów"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:30
+msgid "Servant of Baa"
+msgstr "Sługa Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:31
+msgid "Devotee of Baa"
+msgstr "Gorliwy sługa Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:32
+msgid "Worshipper of Baa"
+msgstr "Wyznawca Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:33
+msgid "Disciple of Baa"
+msgstr "Uczeń Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:34
+msgid "Ritualist of Baa"
+msgstr "Rytualista Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:35
+msgid "Apostle of Baa"
+msgstr "Apostoł Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:36
+msgid "Winged Apostle"
+msgstr "Skrzydlaty apostoł"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:37
+msgid "Harbinger of Baa"
+msgstr "Zwiastun Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:38
+msgid "Prophet of Ruin"
+msgstr "Prorok zagłady"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:39
+msgid "Herald of Plague"
+msgstr "Herold dżumy"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:40
+msgid "Herald of Blight"
+msgstr "Herold zgnilizny"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:41
+msgid "Herald of Pestilence"
+msgstr "Herold zarazy"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:42
+msgid "Prophet of Baa"
+msgstr "Prorok Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:43
+msgid "Oracle of Baa"
+msgstr "Wyrocznia Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:44
+msgid "Seer of Baa"
+msgstr "Wieszcz Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:45
+msgid "Recruit of Baa"
+msgstr "Rekrut Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:46
+msgid "Footman of Baa"
+msgstr "Piechur Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:47
+msgid "Militia of Baa"
+msgstr "Milicjant Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:48
+msgid "Soldier of Baa"
+msgstr "Żołnierz Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:49
+msgid "Guard of Baa"
+msgstr "Strażnik Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:50
+msgid "Lieutenant of Baa"
+msgstr "Porucznik Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:51
+msgid "Crossbowman of Baa"
+msgstr "Kusznik Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:52
+msgid "Veteran Crossbowman"
+msgstr "Kusznik weteran"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:53
+msgid "Marksman of Baa"
+msgstr "Strzelec Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:54
+msgid "Corrupted Elf"
+msgstr "Spaczony elf"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:55
+msgid "Corrupted Marksman"
+msgstr "Spaczony strzelec"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:56
+msgid "Elven Sharpshooter"
+msgstr "Elfi snajper"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:57
+msgid "Corrupted Druid"
+msgstr "Spaczony druid"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:58
+msgid "Blighted Druid"
+msgstr "Druid dotknięty zgnilizną"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:59
+msgid "Fallen Druid"
+msgstr "Upadły druid"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:60
+msgid "Dwarf Brute"
+msgstr "Krasnoludzki osiłek"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:61
+msgid "Dwarf Raider"
+msgstr "Krasnoludzki najeźdźca"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:62
+msgid "Dwarf Warleader"
+msgstr "Krasnoludzki wódz"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:63
+msgid "Veteran of Baa"
+msgstr "Weteran Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:64
+msgid "Zealot of Baa"
+msgstr "Fanatyk Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:65
+msgid "Swordsman of Baa"
+msgstr "Szermierz Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:66
+msgid "Templar of Baa"
+msgstr "Templariusz Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:67
+msgid "Crusader of Baa"
+msgstr "Krzyżowiec Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:68
+msgid "Executioner of Baa"
+msgstr "Kat Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:69
+msgid "Serpentfly"
+msgstr "Wężowa mucha"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:70
+msgid "Venom Serpentfly"
+msgstr "Jadowita wężowa mucha"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:71
+msgid "Plague Serpentfly"
+msgstr "Morowa wężowa mucha"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:72
+msgid "Blackfang Rat"
+msgstr "Czarnokły szczur"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:73
+msgid "Blood Rat"
+msgstr "Krwawy szczur"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:75
+msgid "Troglodyte of Baa"
+msgstr "Troglodyta Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:76
+msgid "Infernal Troglodyte"
+msgstr "Piekielny troglodyta"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:77
+msgid "Plague Troglodyte"
+msgstr "Morowy troglodyta"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:78
+msgid "Dread Spider"
+msgstr "Straszliwy pająk"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:79
+msgid "Wolf Spider"
+msgstr "Pogońcowaty pająk"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:80
+msgid "Black Widow Spider"
+msgstr "Czarna wdowa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:81
+msgid "Outlaw"
+msgstr "Banita"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:82
+msgid "Cutthroat"
+msgstr "Rzezimieszek"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:83
+msgid "Master Assassin"
+msgstr "Mistrz zabójców"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:84
+msgid "Blooddrinker"
+msgstr "Krwiopijca"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:85
+msgid "Crimson Lord"
+msgstr "Karmazynowy pan"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:86
+msgid "Ancient Vampire"
+msgstr "Pradawny wampir"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:87
+msgid "Brute Troll"
+msgstr "Troll osiłek"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:88
+msgid "Berserker Troll"
+msgstr "Troll berserker"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:89
+msgid "Bonebreaker Troll"
+msgstr "Troll łamacz kości"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:90
+msgid "Plague Ghoul"
+msgstr "Morowy ghul"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:91
+msgid "Rotting Ghoul"
+msgstr "Gnijący ghul"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:92
+msgid "Pestbringer Ghoul"
+msgstr "Ghul roznosiciel zarazy"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:93
+msgid "Venom Dragon"
+msgstr "Jadowity smok"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:95
+msgid "Inferno Dragon"
+msgstr "Piekielny smok"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:96
+msgid "Plague Drake"
+msgstr "Morowy smoczek"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:97
+msgid "Venom Drake"
+msgstr "Jadowity smoczek"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:98
+msgid "Black Drake"
+msgstr "Czarny smoczek"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:99
+msgid "Rotting Dragon"
+msgstr "Gnijący smok"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:100
+msgid "Void Dragon"
+msgstr "Smok pustki"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:101
+msgid "Ashen Dragon"
+msgstr "Popielaty smok"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:102
+msgid "Corrupted Titan"
+msgstr "Spaczony tytan"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:103
+msgid "Fallen Titan"
+msgstr "Upadły tytan"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:104
+msgid "Doom Titan"
+msgstr "Tytan zagłady"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:105
+msgid "Night Bat"
+msgstr "Nocny nietoperz"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:106
+msgid "Blood Bat"
+msgstr "Krwawy nietoperz"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:107
+msgid "Plague Bat"
+msgstr "Morowy nietoperz"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:108
+msgid "Rotting Eye"
+msgstr "Gnijące oko"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:109
+msgid "Plague Eye"
+msgstr "Morowe oko"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:110
+msgid "Eye of Baa"
+msgstr "Oko Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:111
+msgid "Corrupted Djinn"
+msgstr "Spaczony dżin"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:112
+msgid "Withered Djinn"
+msgstr "Uschły dżin"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:113
+msgid "Fallen Djinn"
+msgstr "Upadły dżin"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:114
+msgid "Plague Wight"
+msgstr "Morowy upiór"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:115
+msgid "Fester Wraith"
+msgstr "Ropiejąca zjawa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:116
+msgid "Tormented Wraith"
+msgstr "Udręczona zjawa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:117
+msgid "Infected Dead"
+msgstr "Zarażony zmarły"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:118
+msgid "Putrid Walker"
+msgstr "Zgniły wędrowiec"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:119
+msgid "Plague Zombie"
+msgstr "Morowy zombie"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:121
+msgid "Witch of Baa"
+msgstr "Wiedźma Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:123
+msgid "Monk of Baa"
+msgstr "Mnich Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:124
+msgid "Penitent of Baa"
+msgstr "Pokutnik Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:125
+msgid "Flagellant of Baa"
+msgstr "Biczownik Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:126
+msgid "Corrupted Griffin"
+msgstr "Spaczony gryf"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:127
+msgid "Razorclaw Griffin"
+msgstr "Ostroszpony gryf"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:128
+msgid "Fallen Griffin"
+msgstr "Upadły gryf"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:129
+msgid "Plague Harpy"
+msgstr "Morowa harpia"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:130
+msgid "Carrion Harpy"
+msgstr "Padlinożerna harpia"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:131
+msgid "Evil Harpy"
+msgstr "Zła harpia"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:132
+msgid "Plague Hydra"
+msgstr "Morowa hydra"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:133
+msgid "Rotting Hydra"
+msgstr "Gnijąca hydra"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:134
+msgid "Doom Hydra"
+msgstr "Hydra zagłady"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:135
+msgid "Carrion Roc"
+msgstr "Padlinożerny rok"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:136
+msgid "Corrupted Roc"
+msgstr "Spaczony rok"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:137
+msgid "Fallen Roc"
+msgstr "Upadły rok"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:138
+msgid "Brute Goblin"
+msgstr "Goblin osiłek"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:139
+msgid "Raider Goblin"
+msgstr "Goblin najeźdźca"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:140
+msgid "Wolf Raider"
+msgstr "Wilczy najeźdźca"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:141
+msgid "Blight Skeleton"
+msgstr "Szkielet dotknięty zgnilizną"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:142
+msgid "Bone Knight"
+msgstr "Kościany rycerz"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:143
+msgid "Grave Knight"
+msgstr "Rycerz grobu"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:144
+msgid "Venom Manticore"
+msgstr "Jadowita mantykora"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:145
+msgid "Corrupted Manticore"
+msgstr "Spaczona mantykora"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:146
+msgid "Dread Manticore"
+msgstr "Straszliwa mantykora"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:147
+msgid "Blight Gorgon"
+msgstr "Gorgona dotknięta zgnilizną"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:148
+msgid "Gorgon Huntress"
+msgstr "Gorgona łowczyni"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:149
+msgid "Gorgon of Baa"
+msgstr "Gorgona Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:150
+msgid "Smoldering Elemental"
+msgstr "Tlący się żywiołak"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:151
+msgid "Flame Elemental"
+msgstr "Żywiołak płomienia"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:152
+msgid "Energy Elemental"
+msgstr "Żywiołak energii"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:153
+msgid "Murky Elemental"
+msgstr "Mętny żywiołak"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:154
+msgid "Abyssal Elemental"
+msgstr "Żywiołak otchłani"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:155
+msgid "Sea Witch"
+msgstr "Morska wiedźma"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:156
+msgid "Cracked Elemental"
+msgstr "Popękany żywiołak"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:157
+msgid "Blight Terra Elemental"
+msgstr "Żywiołak skażonej ziemi"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:158
+msgid "Magma Elemental"
+msgstr "Żywiołak magmy"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:159
+msgid "Whispering Elemental"
+msgstr "Szepczący żywiołak"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:160
+msgid "Tempest Elemental"
+msgstr "Żywiołak wichury"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:161
+msgid "Storm Elemental"
+msgstr "Żywiołak burzy"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:162 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:163 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:164
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:165 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:166 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:167
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:168 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:169 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:170
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:171 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:172 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:173
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:174 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:175 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:176
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:177 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:178 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:179
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:180 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:181 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:182
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:183 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:184 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:185
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:186 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:187 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:188
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:189 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:190 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:191
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:192 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:193 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:194
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:195 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:196 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:197
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:198 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:199 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:200
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:201 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:202 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:203
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:204 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:205 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:206
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:207 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:208 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:209
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:210 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:211 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:212
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:213 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:214 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:215
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:216 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:217 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:218
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:219 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:220 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:221
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:222 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:223 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:224
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:225 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:226 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:227
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:228 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:229 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:230
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:231 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:232 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:233
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:234 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:235 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:236
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:237 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:238 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:239
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:240 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:241 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:242
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:243 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:244 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:245
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:246 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:247 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:248
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:249 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:250 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:251
+msgid "Infected Peasant"
+msgstr "Zarażony wieśniak"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:253
+msgid "Dire Wolf Hunter"
+msgstr "Dziki wilk łowca"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:254
+msgid "Plague Wolf"
+msgstr "Morowy wilk"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:255 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:256 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:257
+msgid "Plague Shepherd"
+msgstr "Pasterz zarazy"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:258 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:259 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:260
+msgid "Crimson Inquisitor"
+msgstr "Karmazynowy Inkwizytor"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:261 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:262 assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:263
+msgid "Herald of Baa"
+msgstr "Herold Baa"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:1
+msgid ""
+"Drive the Footman of Baa and his garrison off Dagger Wound Island. Follow the garrison mark on your map."
+msgstr ""
+"Wypędźcie piechura Baa i jego garnizon z Wyspy Krwawego Sztyletu. Kierujcie się oznaczeniem garnizonu na mapie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:2
+msgid ""
+"Contain the plague on Dagger Wound Island. Hunt the infected marked on your map. Spare the healthy and watch for the dead to rise."
+msgstr ""
+"Powstrzymajcie zarazę na Wyspie Krwawego Sztyletu. Wytropcie zarażonych zaznaczonych na mapie. Oszczędźcie zdrowych i uważajcie, bo zmarli mogą powstać."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:3
+msgid ""
+"A Cutthroat carries false quarantine orders in Ravenshore. Stop his signal and defeat the soldiers enforcing the cordon."
+msgstr ""
+"Rzezimieszek niesie w Ravenshore fałszywy nakaz kwarantanny. Nie pozwólcie mu dać sygnału i pokonajcie żołnierzy pilnujących kordonu."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:4
+msgid ""
+"Contain the plague in Ravenshore. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Ravenshore. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:5
+msgid "Defeat the Lieutenant of Baa and his patrol in northern Alvar."
+msgstr "Pokonajcie porucznika Baa i jego patrol na północy Alvaru."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:6
+msgid ""
+"Contain the plague in Alvar. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Alvarze. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:7
+msgid ""
+"Hunt down the Oracle of Baa and the cult guards occupying Rust in the Ironsand Desert."
+msgstr ""
+"Wytropcie i zabijcie Wyrocznię Baa oraz strażników kultu okupujących Rust na Pustyni Ironsand."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:8
+msgid ""
+"Contain the plague in the Ironsand Desert. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę na Pustyni Ironsand. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:9
+msgid "Defeat the Seer of Baa and his guards in Garrote Gorge."
+msgstr "Pokonajcie wieszcza Baa i jego strażników w Wąwozie Garoty."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:10
+msgid ""
+"Contain the plague in Garrote Gorge. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Wąwozie Garoty. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:11
+msgid ""
+"Drive the Herald of Blight and the occupation force out of Shadowspire."
+msgstr "Wypędźcie Herolda zgnilizny i wojska okupacyjne z Shadowspire."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:12
+msgid ""
+"Contain the plague in Shadowspire. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Shadowspire. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:13
+msgid ""
+"A Blighted Druid leads the occupation in Murmurwoods. Defeat the druid and the patrol."
+msgstr ""
+"Okupantami w Murmurwoods dowodzi druid dotknięty zgnilizną. Pokonajcie druida i patrol."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:14
+msgid ""
+"Contain the plague in Murmurwoods. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Murmurwoods. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:15
+msgid ""
+"Defeat the Bonebreaker Troll and the cult detachment in southeastern Ravage Roaming."
+msgstr ""
+"Pokonajcie trolla łamacza kości i oddział kultu na południowym wschodzie Splądrowanych Pustkowi."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:16
+msgid ""
+"Contain the plague in Ravage Roaming. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę na Splądrowanych Pustkowiach. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:17
+msgid "Take back Regna from the Archpriest of Baa and his garrison."
+msgstr "Odbijcie Regnę z rąk arcykapłana Baa i jego garnizonu."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:18
+msgid ""
+"Contain the plague in Regna. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Regnie. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:19
+msgid ""
+"Defeat the Devotee of Baa and the garrison on Emerald Island. Follow the garrison mark on your map."
+msgstr ""
+"Pokonajcie gorliwego sługę Baa i garnizon na Szmaragdowej Wyspie. Kierujcie się oznaczeniem garnizonu na mapie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:20
+msgid ""
+"Contain the plague on Emerald Island. Hunt the infected marked on your map. Spare the healthy and watch for the dead to rise."
+msgstr ""
+"Powstrzymajcie zarazę na Szmaragdowej Wyspie. Wytropcie zarażonych zaznaczonych na mapie. Oszczędźcie zdrowych i uważajcie, bo zmarli mogą powstać."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:21
+msgid ""
+"Break up Baa's expedition in Harmondale. Stop the soldier before he signals the goblins and defeat his patrol."
+msgstr ""
+"Rozbijcie wyprawę kultu Baa w Harmondale. Powstrzymajcie żołnierza, zanim da znak goblinom, i pokonajcie jego patrol."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:22
+msgid ""
+"Contain the plague in Harmondale. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Harmondale. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:23
+msgid "Defeat the Apostle of Baa and the soldiers occupying Erathia."
+msgstr "Pokonajcie apostoła Baa i żołnierzy okupujących Erathię."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:24
+msgid ""
+"Contain the plague in Erathia. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Erathii. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:25
+msgid ""
+"Drive the Blighted Druid and the cult patrol from the Tularean Forest."
+msgstr ""
+"Wypędźcie druida dotkniętego zgnilizną i patrol kultu z Lasu Tulareańskiego."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:26
+msgid ""
+"Contain the plague in the Tularean Forest. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Lesie Tulareańskim. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:27
+msgid ""
+"Silence the Prophet of Baa and defeat the occupation force in northwestern Deyja."
+msgstr ""
+"Uciszcie proroka Baa i pokonajcie wojska okupacyjne na północnym zachodzie Deyii."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:28
+msgid ""
+"Contain the plague in Deyja. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Deyii. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:29
+msgid "Defeat the Harbinger of Baa and the garrison in the Bracada Desert."
+msgstr "Pokonajcie zwiastuna Baa i garnizon na Pustyni Bracada."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:30
+msgid ""
+"Contain the plague in the Bracada Desert. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę na Pustyni Bracada. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:31
+msgid "Find the Patriarch of Baa and defeat his garrison on Mount Nighon."
+msgstr "Znajdźcie patriarchę Baa i pokonajcie jego garnizon na Górze Nighon."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:32
+msgid ""
+"Contain the plague on Mount Nighon. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę na Górze Nighon. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:33
+msgid ""
+"Defeat the Ritualist of Baa and the occupation force in the Barrow Downs."
+msgstr "Pokonajcie rytualistę Baa i wojska okupacyjne w Dolinie Kurhanów."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:34
+msgid ""
+"Contain the plague in the Barrow Downs. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Dolinie Kurhanów. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:35
+msgid "Defeat the Lieutenant of Baa and his patrol in southeastern Tatalia."
+msgstr ""
+"Pokonajcie porucznika Baa i jego patrol na południowym wschodzie Tatalii."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:36
+msgid ""
+"Contain the plague in Tatalia. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Tatalii. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:37
+msgid ""
+"An Elven Sharpshooter leads the occupiers in northeastern Avlee. Defeat the sharpshooter and the patrol."
+msgstr ""
+"Okupantami na północnym wschodzie Avlee dowodzi elfi snajper. Pokonajcie snajpera i patrol."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:38
+msgid ""
+"Contain the plague in Avlee. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Avlee. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:39
+msgid "Defeat the Dwarf Raider and the cult patrol inside Stone City."
+msgstr ""
+"Pokonajcie krasnoludzkiego najeźdźcę i patrol kultu w Kamiennym Mieście."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:40
+msgid ""
+"Contain the plague in Stone City. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Kamiennym Mieście. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:41
+msgid "Defeat the Fallen Angel and Baa's garrison in Celeste."
+msgstr "Pokonajcie upadłego anioła i garnizon kultu Baa w Celeste."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:42
+msgid ""
+"Contain the plague in Celeste. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Celeste. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:43
+msgid "Hunt down the Herald of Pestilence and the cult guards in the Pit."
+msgstr "Wytropcie i zabijcie Herolda zarazy i strażników kultu w Czeluści."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:44
+msgid ""
+"Contain the plague in the Pit. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Czeluści. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:45
+msgid ""
+"Drive the Prophet of Ruin and the cult soldiers out of Kriegspire village."
+msgstr "Wypędźcie proroka zagłady i żołnierzy kultu z wioski Kriegspire."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:46
+msgid ""
+"Contain the plague in Kriegspire. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Kriegspire. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:47
+msgid "Defeat the Prelate of Baa and his garrison in Blackshire."
+msgstr "Pokonajcie prałata Baa i jego garnizon w Czarnym Hrabstwie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:48
+msgid ""
+"Contain the plague in Blackshire. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Czarnym Hrabstwie. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:49
+msgid ""
+"Defeat the Penitent of Baa and the cult patrol in the Frozen Highlands."
+msgstr "Pokonajcie pokutnika Baa i patrol kultu na Mroźnych Wyżynach."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:50
+msgid ""
+"Contain the plague in the Frozen Highlands. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę na Mroźnych Wyżynach. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:51
+msgid ""
+"Break the Crimson Inquisitor's garrison in Free Haven. A Disciple and a Ritualist sustain his ward and heal his wounds."
+msgstr ""
+"Rozbijcie garnizon Karmazynowego Inkwizytora w Spokojnej Przystani. Uczeń i rytualista podtrzymują jego barierę i leczą jego rany."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:52
+msgid ""
+"Contain the plague in Free Haven. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Spokojnej Przystani. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:53
+msgid ""
+"Drive the Coven Witch and the occupation force out of the Mire of the Damned."
+msgstr "Wypędźcie wiedźmę z sabatu i wojska okupacyjne z Bagien Potępionych."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:54
+msgid ""
+"Contain the plague in the Mire of the Damned. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę na Bagnach Potępionych. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:55
+msgid "Defeat the Harbinger of Baa and his guards in Silver Cove."
+msgstr "Pokonajcie zwiastuna Baa i jego strażników w Srebrnej Zatoce."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:56
+msgid ""
+"Contain the plague in Silver Cove. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Srebrnej Zatoce. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:57
+msgid "Hunt down the Disciple of Baa and the cult patrol in Bootleg Bay."
+msgstr ""
+"Wytropcie i zabijcie ucznia Baa oraz patrol kultu w Zatoce Przemytników."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:58
+msgid ""
+"Contain the plague in Bootleg Bay. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w Zatoce Przemytników. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:59
+msgid ""
+"Intercept the plague shipment near Castle Ironfist and defeat its escort. The Footman can sound the alarm."
+msgstr ""
+"Przechwyćcie transport zarazy w pobliżu zamku Ironfist i pokonajcie eskortę. Piechur może wszcząć alarm."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:60
+msgid ""
+"Contain the plague in Castle Ironfist. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę w okolicy zamku Ironfist. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:61
+msgid "Drive the Devotee of Baa and the garrison from the Misty Islands."
+msgstr "Wypędźcie gorliwego sługę Baa i garnizon z Mglistych Wysp."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:62
+msgid ""
+"Contain the plague in the Misty Islands. Hunt down the infected and spare the healthy townsfolk."
+msgstr ""
+"Powstrzymajcie zarazę na Mglistych Wyspach. Wytropcie i zabijcie zarażonych, a zdrowych mieszkańców oszczędźcie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:63
+msgid ""
+"Defeat the Plague Shepherd and his garrison in New Sorpigal. Follow the garrison mark on your map."
+msgstr ""
+"Pokonajcie Pasterza zarazy i jego garnizon w Nowym Sorpigal. Kierujcie się oznaczeniem garnizonu na mapie."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:64
+msgid ""
+"Contain the plague in New Sorpigal. Hunt the infected marked on your map. Spare the healthy and watch for the dead to rise."
+msgstr ""
+"Powstrzymajcie zarazę w Nowym Sorpigal. Wytropcie zarażonych zaznaczonych na mapie. Oszczędźcie zdrowych i uważajcie, bo zmarli mogą powstać."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:65
+msgid ""
+"Stop the Devotee's ritual in Goblinwatch and defeat the cultists guarding the pens."
+msgstr ""
+"Przerwijcie rytuał gorliwego sługi w Goblińskiej Wachcie i pokonajcie kultystów pilnujących zagród."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:66
+msgid ""
+"Silence the ritual in the Temple of Baa near Castle Ironfist. The Ritualist can call fallen worshippers back to life."
+msgstr ""
+"Przerwijcie rytuał w świątyni Baa koło zamku Ironfist. Rytualista może przywracać do życia poległych wyznawców."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:67
+msgid ""
+"Defeat the Herald of Baa and his followers in the Supreme Temple on Hermit's Isle. Two priests sustain his ward."
+msgstr ""
+"Pokonajcie Herolda Baa i jego zwolenników w Najwyższej Świątyni na Wyspie Pustelnika. Dwaj kapłani podtrzymują jego barierę."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/quests.txt:68
+msgid "Repel both waves of the cult's assault on the Oracle of Enroth."
+msgstr "Odeprzyjcie obie fale ataku kultu na Wyrocznię Enroth."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/summoner/english/class.append.txt:3
+msgid ""
+"Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning and Alchemy, Master in the four elemental schools, and call two pets at once."
+msgstr ""
+"Arcyprzywoływacz to drugi i ostatni awans przywoływacza. Arcyprzywoływacze mogą zostać arcymistrzami przywoływania i alchemii oraz mistrzami czterech szkół żywiołów i przywołać dwóch towarzyszy naraz."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/continent_selection.yml:379 assets_dev/engine/ui/gameplay/settings_gameplay.yml:320
+msgid "Doomfall…"
+msgstr "Doomfall…"
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:578
+msgid ""
+"A ring of flame strikes nearby enemies once. Walls stop the flames. Friends are safe. Fire Magic and Ascension increase the damage."
+msgstr ""
+"Krąg płomieni raz trafia pobliskich wrogów. Ściany zatrzymują płomienie. Sojusznicy są bezpieczni. Magia ognia i Wzniesienie zwiększają obrażenia."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:582
+msgid ""
+"Fire a fan of bolts straight ahead. Each deals {add} damage plus 1–{dice} per point of Fire Magic. Several bolts can strike one enemy at close range."
+msgstr ""
+"Wystrzeliwuje wachlarz pocisków na wprost. Każdy zadaje {add} obrażeń plus 1–{dice} za każdy punkt magii ognia. Z bliska kilka pocisków może trafić tego samego wroga."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:586
+msgid ""
+"Shoot a dart of ectoplasm at a single enemy. Spirit Magic and Ascension increase its damage. A moving target can dodge it."
+msgstr ""
+"Wystrzeliwuje we wroga strzałkę z ektoplazmy. Magia ducha i Wzniesienie zwiększają jej obrażenia. Ruchomy cel może jej uniknąć."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:590
+msgid ""
+"Try to slay a living enemy outright. Dark resistance lowers the chance. Constructs are immune. A failed attempt or a hit on a boss deals {add} damage plus 1–{dice} per point of Dark Magic."
+msgstr ""
+"Próbuje natychmiast zabić żywego wroga. Odporność na ciemność zmniejsza szansę powodzenia. Konstrukty są niewrażliwe. Nieudana próba lub trafienie bossa zadaje {add} obrażeń plus 1–{dice} za każdy punkt magii ciemności."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:594
+msgid ""
+"Outdoors between 9 PM and 5 AM, strike all visible enemies. If any take damage, each living party member heals once for 1–4 per point of Dark Magic. Ascension increases damage only."
+msgstr ""
+"Na zewnątrz między 21 a 5 rano razi wszystkich widocznych wrogów. Jeśli którykolwiek odniesie obrażenia, każdy żywy członek drużyny jednorazowo odzyskuje 1–4 PŻ za każdy punkt magii ciemności. Wzniesienie zwiększa tylko obrażenia."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:894
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}"
+msgstr ""
+"Obecne premie:\n"
+"Obrażenia zaklęć: bazowo +<good>{asc_damage_base}</> %, +<good>{asc_damage_scaling}</> % za punkt biegłości\n"
+"Leczenie: bazowo +<good>{asc_heal_base}</> %, +<good>{asc_heal_scaling}</> % za punkt biegłości\n"
+"Czas odpoczynku: +<bad>{asc_recovery}</> %\n"
+"Koszt many: {asc_mana_change}, zaklęcia kontroli: {asc_cc_mana_change}"
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:926
+msgid ""
+"Each spell point currently absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills page (or M) switches it: {mana_shield_state}."
+msgstr ""
+"Każdy punkt magii pochłania teraz <mana>{mana_efficiency:2}</> pkt. obrażeń. Tarczę przełącza klejnot obok jej nazwy na stronie biegłości lub klawisz M: {mana_shield_state}."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1031
+msgid ""
+"Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Szaman: wasze ciosy wręcz zadają też obrażenia od ognia równe <good>{school_share:1}</> % obecnych punktów życia potwora (0.1 % za punkt, co najmniej 1 pkt. obrażeń za punkt).\n"
+"Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1039
+msgid ""
+"Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Szaman: wszystkie otrzymywane obrażenia są mniejsze o <good>{school_cut:1}</> %.\n"
+"Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1046
+msgid ""
+"Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Szaman: po uwzględnieniu odporności obrażenia od każdego otrzymanego ciosu maleją o kolejne <good>{school_flat_cut}</> pkt.\n"
+"Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1054
+msgid ""
+"Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Szaman: wasze ciosy wręcz zadają 2, 3, 4 lub 5 pkt. dodatkowych obrażeń za punkt na stopniu nowicjusza, eksperta, mistrza lub arcymistrza.\n"
+"Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1062
+msgid ""
+"Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Szaman: wasze obrażenia wręcz rosną o <good>{school_percent:1}</> % (1 % za punkt).\n"
+"Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1069
+msgid ""
+"Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Szaman: każdy wasz cios wręcz przywraca <mana>{mind_sp}</> punktów magii.\n"
+"Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1076
+msgid ""
+"Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Szaman: każdy wasz cios wręcz przywraca <good>{body_hp}</> punktów życia.\n"
+"Każdy punkt dowolnej z siedmiu szkół zwiększa też obrażenia zaklęć szamana o 0.5 %, a leczenie o 0.25 %. Poziom waszego arcymistrzowskiego Wzniesienia (<value>{asc_skill:2}</>) to średnia poziomów siedmiu wyćwiczonych szkół. Zwiększa on obrażenia zaklęć, leczenie, koszt many i czas odpoczynku."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1535
+msgid ""
+"<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation {med_trained})\n"
+"Current bonuses at skill <value>{asc_skill:1}</>:\n"
+"Spell damage: +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost grows with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>"
+msgstr ""
+"<value>Skupione rzucanie zaklęć: WŁ.</> (wyćwiczone Wzniesienie {asc_trained} przewyższa Medytację {med_trained})\n"
+"Obecne premie na poziomie biegłości <value>{asc_skill:1}</>:\n"
+"Obrażenia zaklęć: bazowo +<good>{focus_damage_base}</> %, +<good>{focus_damage_scaling}</> % za punkt biegłości\n"
+"Leczenie: bazowo +<good>{focus_heal_base}</> %, +<good>{focus_heal_scaling}</> % za punkt biegłości\n"
+"Czas odpoczynku: +<bad>{asc_recovery}</> %\n"
+"Koszt many rośnie wraz z pierwotnym kosztem zaklęcia. Zaklęcie za 2 kosztuje <bad>{focus_mana_2}</>, za 10 kosztuje <bad>{focus_mana_10}</>, za 30 kosztuje <bad>{focus_mana_30}</>."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1545
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n"
+"\n"
+"Focused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much stronger, much costlier spells."
+msgstr ""
+"Obecne premie:\n"
+"Obrażenia zaklęć: bazowo +<good>{asc_damage_base}</> %, +<good>{asc_damage_scaling}</> % za punkt biegłości\n"
+"Leczenie: bazowo +<good>{asc_heal_base}</> %, +<good>{asc_heal_scaling}</> % za punkt biegłości\n"
+"Czas odpoczynku: +<bad>{asc_recovery}</> %\n"
+"Koszt many: {asc_mana_change}, zaklęcia kontroli: {asc_cc_mana_change}\n"
+"\n"
+"Skupione rzucanie zaklęć: WYŁ. Wytrenuj Wzniesienie powyżej Medytacji (teraz {asc_trained} wobec {med_trained}), by zaklęcia były znacznie silniejsze i o wiele droższe."
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:11
+msgid "Pit Lord"
+msgstr "Władca otchłani"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:120
+msgid "Coven Witch"
+msgstr "Wiedźma sabatu"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:29
+msgid "Cerberus"
+msgstr "Cerber"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:74
+msgid "Plague Rat"
+msgstr "Szczur morowy"
+
+# machine translation (Codex), review
+#: assets_dev/engine/layers/rise_of_baa/monster_data.append.txt:94
+msgid "Frost Dragon"
+msgstr "Mroźny smok"

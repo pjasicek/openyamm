@@ -314,14 +314,16 @@ comes back marked, accented and a third longer: `Settings` → `[Séttíñgs··
 
 ## Tool: `tools/l10n.py`
 
-Python with PyYAML, like the other repository tools (the standard library has no YAML reader). Run by hand before a
-release; `python3 tools/l10n.py --help` lists the options.
+Run `python3 tools/l10n.py report --strict --list` before a release. This reads the current game sources and
+compares each language with the text its world actually loads. If the templates are stale, run `extract` and
+`update` before preparing translator files. A new context needs its own translation, even when the English
+matches an existing word such as “Light”. The tool needs Python and PyYAML.
 
 | Command | What it does |
 |---|---|
 | `extract` | Scans every source below and writes `assets_dev/languages/templates/<domain>.pot`: each English text with its source references (`file:line`). A text the shared template has is left out of the world templates |
 | `update [lang]` | Merges the templates into each language's `.po` files: translations are kept (also when a text moved between files or arrived from an import), new texts come untranslated, a changed English takes the closest old translation marked fuzzy (`#|` shows the old English), removed texts become obsolete (`#~`), and imported translations of texts no template has yet wait in `engine-pending.po` |
-| `report [lang] [--list]` | Translated, fuzzy and missing counts per language and area (C++, menus and HUD, settings, each table, ruleset, world maps); `--list` prints every untranslated entry with its source |
+| `report [lang] [--list] [--strict]` | Counts translations against a fresh scan. `--list` shows each gap with its source. `--strict` fails on missing or fuzzy translations and on template changes to domains, contexts, English text or plurals. Line number changes alone are harmless. |
 | `check [lang] [--charset FILE] [--cpp [--list]]` | Translations that change placeholders, printf values, story or colour codes; how many characters each face lacks; Lua sentences joined with `..`; with `--cpp`, English sentence literals in game code outside `tr()`. `--charset` writes the characters a language uses, for font subsetting |
 | `import tsv FILE... --lang ID [--context CTX]` | English`<TAB>`translation pairs (PR #25's catalogue) |
 | `import pack DIR --lang ID [--base REV]` | Translated copies of the game's files (the Chinese pack), paired with the English files of the release `REV` they were made from |
@@ -456,7 +458,7 @@ Texts no human translation covers can be drafted by a model and marked for revie
 - `l10n.py todo LANG [--refs REGEX] [--limit N] --out FILE`: the untranslated texts with their source references.
 - `l10n.py glossary LANG --out FILE`: the language's established short terms (classes, skills, spells, stats, the
   original interface's words), so a draft uses the human translators' words.
-- `l10n.py import machine FILE --lang LANG [--label NAME]`: writes the drafts (`[{context, msgid, msgstr}]`, a list
+- `l10n.py import machine FILE --lang LANG [--label NAME]`: writes the drafts (`[{domain, context, msgid, msgstr}]`, a list
   of forms for plural texts) with the translator comment `machine translation (NAME), review`, refusing any entry that
   changes placeholders or codes. `report` counts these apart; a human translation replaces them.
 

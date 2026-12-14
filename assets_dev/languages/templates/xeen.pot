@@ -4129,10 +4129,6 @@ msgstr ""
 msgid "Sewer Rat"
 msgstr ""
 
-#: assets_dev/worlds/xeen/data_tables/monster_data.txt:189
-msgid "Plague Rat"
-msgstr ""
-
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:191
 msgid "Dire Rat"
 msgstr ""
@@ -4485,10 +4481,6 @@ msgstr ""
 msgid "Fire Dragon"
 msgstr ""
 
-#: assets_dev/worlds/xeen/data_tables/monster_data.txt:299
-msgid "Frost Dragon"
-msgstr ""
-
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:30
 msgid "Clan Guard"
 msgstr ""
@@ -4778,10 +4770,6 @@ msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:95 assets_dev/worlds/xeen/data_tables/monster_data.txt:99
 msgid "Head Witch"
-msgstr ""
-
-#: assets_dev/worlds/xeen/data_tables/monster_data.txt:97
-msgid "Coven Witch"
 msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/monster_data.txt:98

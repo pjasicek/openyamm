@@ -1007,10 +1007,6 @@ msgstr ""
 msgid "Brood Heart"
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
-msgid "Cerberus"
-msgstr ""
-
 #: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
 msgid "Three-Jaws"
 msgstr ""
@@ -1171,10 +1167,6 @@ msgstr ""
 
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
 msgid "Kreegan Drudge"
-msgstr ""
-
-#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
-msgid "Pit Lord"
 msgstr ""
 
 #: assets_dev/worlds/hesper/data_tables/monster_data.txt:62

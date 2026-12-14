@@ -72575,10 +72575,6 @@ msgid ""
 msgstr ""
 
 #: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
-msgid "Thunder Rune: blows add lightning that jumps to another monster"
-msgstr ""
-
-#: assets_dev/engine/layers/advanced_classes/english/skill_des.append.txt:2
 msgid "Thunderclap: a cone that knocks monsters back and stuns them"
 msgstr ""
 
@@ -72631,19 +72627,6 @@ msgstr ""
 #: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:3 assets_dev/engine/layers/advanced_classes/spells.append.txt:4
 msgid ""
 "Spends the whole rage bar for blows 30% harder and 30% faster. Frenzy lasts 1 second per 10 rage spent, 1% longer per point of skill in Fury (at most half again as long), and each kill adds 1 second, at most 5. While it rages the bar is its timer."
-msgstr ""
-
-#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
-msgid "Costs 28; cooldown 12 seconds."
-msgstr ""
-
-#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
-msgid "Costs 35; cooldown 15 seconds."
-msgstr ""
-
-#: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
-msgid ""
-"For 10 seconds each blow's lightning strikes one more monster within 512 of the target, or the target itself if none is that near, for 25% of the blow plus 0.25% per point of skill in Runes, at most 40%. Costs 35 Runic Power; its recovery is a third of a blow's."
 msgstr ""
 
 #: assets_dev/engine/layers/advanced_classes/english/spells.append.txt:4 assets_dev/engine/layers/advanced_classes/spells.append.txt:5
@@ -72831,21 +72814,6 @@ msgid ""
 "Blasters train with {blaster_skill} and shoot as a bow of the same power, {blaster_divisor}× as fast from Master; energy, which no monster resists."
 msgstr ""
 
-#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt:2
-msgid ""
-"Marksmen are the finest archers, better with a bow than anyone and useless without one. They fight with a bow or a blaster only, never a melee weapon or a shield, and learn no magic; every shot strikes harder and carries a random element, and their blasters train with the Bow skill. Mana Shield keeps them alive. They wear leather and chain, and are promoted along the Archer's quests."
-msgstr ""
-
-#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt:3
-msgid ""
-"Sharpshooter is the first Marksman promotion. Sharpshooters gain an extra hit point and spell point per level and may reach Grandmaster in Bow and Master in Mana Shield, Enlightenment and Body Building."
-msgstr ""
-
-#: assets_dev/engine/layers/advanced_classes/rulesets/maw/class.txt:4
-msgid ""
-"Deadeye is the second and last Marksman promotion. Deadeyes gain two more hit points and another spell point per level and may reach Grandmaster in Chain Armor, Perception and Enlightenment."
-msgstr ""
-
 #: assets_dev/engine/layers/advanced_classes/spells.append.txt:1
 msgid "Class Abilities"
 msgstr ""
@@ -72870,11 +72838,6 @@ msgstr ""
 #: assets_dev/engine/layers/summoner/english/class.append.txt:2
 msgid ""
 "Conjurer is the first Summoner promotion. Conjurers gain an extra hit point and spell point per level and may reach Master in Summoning."
-msgstr ""
-
-#: assets_dev/engine/layers/summoner/english/class.append.txt:3
-msgid ""
-"Archsummoner is the second and last Summoner promotion. Archsummoners may reach Grandmaster in Summoning, Master in the four elemental schools, and call two pets at once."
 msgstr ""
 
 #: assets_dev/engine/layers/summoner/english/skill_des.append.txt:1
@@ -73203,11 +73166,6 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/content/class_patch.txt:7
 msgid ""
 "Lich King is the second and last Death Knight promotion: the most hit points and spell points of the line, and Grandmaster ranks in Sword, Axe, Plate and their three schools."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/content/class_patch.txt:8
-msgid ""
-"Shamans are warriors who use all seven schools of magic (Fire, Air, Water, Earth, Spirit, Mind and Body) to strengthen their weapon. Fire burns away part of the target's health, Earth and Spirit add melee damage, Mind and Body restore spell points and hit points with each blow, and Air and Water reduce the damage they take. Every school point also makes their spells and heals stronger. In Austerity, Fire scales with the target's current health, Earth adds the square of its rank divided by seven to melee damage, and Water can absorb up to 80 % of a hit. Schools cost full price and increase spell costs. Shamans can learn Novice Ascension for damage spells and reach Expert with Daggers."
 msgstr ""
 
 #: assets_dev/engine/rulesets/maw/content/class_patch.txt:9
@@ -74259,11 +74217,6 @@ msgstr ""
 msgid "Absorbs all of each hit while mana lasts"
 msgstr ""
 
-#: assets_dev/engine/rulesets/maw/content/skill_des_new.txt:2
-msgid ""
-"While it is on, mana soaks up part of every hit the character takes. Each spell point absorbs 1 + skill^1.4 / 60 damage, 5 at 50 points, where the skill stops. Mastery comes by itself at 6, 12 and 20 points (8, 20 and 32 on Insanity and Madness). The gem beside its name on the skills screen (or M) turns it on or off."
-msgstr ""
-
 #: assets_dev/engine/rulesets/maw/content/skill_des_new.txt:3
 msgid ""
 "Deepens the character's mana and lightens the mana that buff auras hold. Mastery comes by itself at 6, 12 and 20 points."
@@ -74598,48 +74551,6 @@ msgstr ""
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1006
 msgid "Armor Class +4 %, resistances +3 % per point"
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1009
-msgid ""
-"Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
-"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1017
-msgid ""
-"Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
-"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1024
-msgid ""
-"Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
-"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1032
-msgid ""
-"Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
-"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1040
-msgid ""
-"Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
-"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1047
-msgid ""
-"Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
-"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1054
-msgid ""
-"Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
-"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage, healing and costs."
 msgstr ""
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1062
@@ -75291,25 +75202,6 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:1506
 msgid ""
 "An aura: surrounds your characters with a very hot fire that is only harmful to others. Cast focused, it deals 1-{dice} damage per point of Fire Magic to every nearby monster. You can take it up only while its focused cost of <mana>{focus_cost}</> mana fits in your maximum spell points; holding it reserves its usual share."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1513
-msgid ""
-"<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation {med_trained})\n"
-"Current bonuses at skill <value>{asc_skill:1}</>:\n"
-"Spell damage: +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\n"
-"Healing: +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\n"
-"Mana cost grows with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>"
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:1522
-msgid ""
-"Current bonuses:\n"
-"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
-"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
-"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n"
-"\n"
-"Focused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much stronger, much costlier spells."
 msgstr ""
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:156
@@ -76198,14 +76090,6 @@ msgstr ""
 msgid "A quarter more"
 msgstr ""
 
-#: assets_dev/engine/rulesets/maw/data/texts.yml:873
-msgid ""
-"Current bonuses:\n"
-"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
-"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
-"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}"
-msgstr ""
-
 #: assets_dev/engine/rulesets/maw/data/texts.yml:879
 msgid "{table}; traps and lava hurt 10 % less"
 msgstr ""
@@ -76255,11 +76139,6 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:90
 msgid ""
 "Inferno burns all monsters in sight when cast, excluding your characters. Each monster takes {add} points of damage plus 1-{dice} per point of skill in Fire Magic. This spell only works indoors."
-msgstr ""
-
-#: assets_dev/engine/rulesets/maw/data/texts.yml:904
-msgid ""
-"Now each spell point absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills page (or M) switches it: {mana_shield_state}."
 msgstr ""
 
 #: assets_dev/engine/rulesets/maw/data/texts.yml:908
@@ -81889,14 +81768,6 @@ msgstr ""
 
 #: game/gameplay/GameplayDialogController.cpp:3936 game/gameplay/GameplayDialogController.cpp:3969
 msgid "That companion is not ready to join yet."
-msgstr ""
-
-#: game/gameplay/GameplayDialogController.cpp:4015
-msgid "You travel alone: nobody joins a solo run."
-msgstr ""
-
-#: game/gameplay/GameplayDialogController.cpp:4016
-msgid "You cannot recruit companions in a one-hero MAW party."
 msgstr ""
 
 #: game/gameplay/GameplayDialogController.cpp:4047
@@ -95579,4 +95450,91 @@ msgstr ""
 
 #: game/ui/screens/NewGameScreen.cpp:2699
 msgid "Doomfall · On"
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/content/class_patch.txt:8
+msgid ""
+"Shamans are warriors who use all seven schools of magic (Fire, Air, Water, Earth, Spirit, Mind and Body) to strengthen their weapon. Fire burns away part of the target's health, Earth and Spirit add melee damage, Mind and Body restore spell points and hit points with each blow, and Air and Water reduce the damage they take. Every school point also makes their spells and heals stronger. Outside Austerity, Shamans automatically gain Grandmaster Ascension at the average rank of their seven trained schools. In Austerity, Fire scales with the target's current health, Earth adds the square of its rank divided by seven to melee damage, and Water can absorb up to 80 % of a hit. Schools cost full price and increase spell costs. Only in Austerity can Shamans learn Novice Ascension for damage spells. Daggers are capped at Expert in this mode."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/content/skill_des_new.txt:2
+msgid ""
+"While it is on, mana soaks up part of every hit the character takes. Each spell point absorbs 1 damage plus 0.1 per skill point, up to 5 at skill 40. Mastery comes by itself at 6, 12 and 20 points (8, 20 and 32 on Insanity and Madness). The gem beside its name on the skills screen (or M) turns it on or off."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1031
+msgid ""
+"Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1039
+msgid ""
+"Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1046
+msgid ""
+"Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1054
+msgid ""
+"Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1062
+msgid ""
+"Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1069
+msgid ""
+"Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1076
+msgid ""
+"Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1535
+msgid ""
+"<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation {med_trained})\n"
+"Current bonuses at skill <value>{asc_skill:1}</>:\n"
+"Spell damage: +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost grows with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>"
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1545
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n"
+"\n"
+"Focused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much stronger, much costlier spells."
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:894
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}"
+msgstr ""
+
+#: assets_dev/engine/rulesets/maw/data/texts.yml:926
+msgid ""
+"Each spell point currently absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills page (or M) switches it: {mana_shield_state}."
 msgstr ""

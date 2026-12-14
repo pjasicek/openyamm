@@ -116,7 +116,6 @@ jobs:
               /assets_dev/worlds/xeen/
               /assets_dev/worlds/hesper/
               /assets_dev/languages/
-              !/assets_dev/languages/templates/
           # Android packs the ASTC textures of assets_cooked/android; the desktop BC7 cooks in assets_dev stay out of
           # the checkout (tools/package_runtime_assets.py reads their names from the git index). The APK carries no
           # language sounds or videos (devdocs/LOCALIZATION.md), so they stay out of its checkout.
@@ -177,6 +176,7 @@ jobs:
             /tools/cook_model_textures_main.cpp
             /tools/CookModelGeometry.cpp
             /tools/CookModelGeometry.h
+            /tools/l10n.py
             /tools/package_runtime_assets.py
             /tools/runtime_packs.py
             /tools/packaging/
@@ -185,7 +185,11 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y ninja-build libgl1-mesa-dev libx11-dev libxext-dev
+          sudo apt-get install --no-install-recommends -y ninja-build libgl1-mesa-dev libx11-dev libxext-dev python3-yaml
+
+      - name: Check release translations against source texts
+        if: matrix.profile == 'desktop' && needs.meta.outputs.site != ''
+        run: /usr/bin/python3 tools/l10n.py report --strict
 
       - name: Build the sprite atlas cooker
         run: |

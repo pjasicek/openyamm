@@ -14717,10 +14717,10 @@ msgid ""
 msgstr ""
 "El Regente Wilbur Humphrey, Primer Paladín, y el Príncipe Nicolai Ironfist, heredero del trono de Enroth, residen en el Castillo Ironfist."
 
-# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
+# machine translation (Codex), review
 #: assets_dev/engine/data_tables/english/trans.txt:262
 msgid "Enter Hive"
-msgstr "Entrar en la Colmenal."
+msgstr "Entrar en la Colmena."
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/engine/data_tables/english/trans.txt:263
@@ -129500,3 +129500,138 @@ msgstr "Doomfall · Sí"
 # machine translation (Claude), review
 #~ msgid "Own artifacts, shared items"
 #~ msgstr "Artefactos propios, objetos compartidos"
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/content/class_patch.txt:8
+msgid ""
+"Shamans are warriors who use all seven schools of magic (Fire, Air, Water, Earth, Spirit, Mind and Body) to strengthen their weapon. Fire burns away part of the target's health, Earth and Spirit add melee damage, Mind and Body restore spell points and hit points with each blow, and Air and Water reduce the damage they take. Every school point also makes their spells and heals stronger. Outside Austerity, Shamans automatically gain Grandmaster Ascension at the average rank of their seven trained schools. In Austerity, Fire scales with the target's current health, Earth adds the square of its rank divided by seven to melee damage, and Water can absorb up to 80 % of a hit. Schools cost full price and increase spell costs. Only in Austerity can Shamans learn Novice Ascension for damage spells. Daggers are capped at Expert in this mode."
+msgstr ""
+"Los Chamanes son guerreros que usan las siete escuelas de magia (Fuego, Aire, Agua, Tierra, Espíritu, Mente y Cuerpo) para fortalecer su arma. El Fuego consume parte de la salud del objetivo, la Tierra y el Espíritu aumentan el daño cuerpo a cuerpo, la Mente y el Cuerpo restauran puntos de hechizo y de vida con cada ataque, y el Aire y el Agua reducen el daño recibido. Cada punto en una escuela también potencia los hechizos y las curaciones. Fuera de Austeridad, los Chamanes obtienen automáticamente el rango de Gran Maestro en Ascensión con el nivel medio de las siete escuelas entrenadas. En Austeridad, el daño de Fuego depende de la salud actual del objetivo, la Tierra añade al daño cuerpo a cuerpo el cuadrado de su rango dividido entre siete y el Agua puede absorber hasta el 80 % del daño de un golpe. Las escuelas cuestan el precio completo y aumentan el costo de los hechizos. Solo en Austeridad pueden los Chamanes aprender Ascensión de rango Normal para los hechizos de daño. En este modo, el rango máximo en Daga es Experto."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/content/skill_des_new.txt:2
+msgid ""
+"While it is on, mana soaks up part of every hit the character takes. Each spell point absorbs 1 damage plus 0.1 per skill point, up to 5 at skill 40. Mastery comes by itself at 6, 12 and 20 points (8, 20 and 32 on Insanity and Madness). The gem beside its name on the skills screen (or M) turns it on or off."
+msgstr ""
+"Mientras está activo, el maná absorbe parte de cada golpe que recibe el personaje. Cada punto de hechizo absorbe 1 de daño más 0.1 por punto de habilidad, hasta un máximo de 5 al alcanzar 40 puntos. La maestría se obtiene automáticamente a los 6, 12 y 20 puntos (8, 20 y 32 en Camino a la Locura y Más allá de la Locura). La gema junto a su nombre en la pantalla de habilidades o la tecla M permiten activarlo y desactivarlo."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:894
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}"
+msgstr ""
+"Bonificaciones actuales:\n"
+"Daño de los hechizos: +<good>{asc_damage_base}</> % de base, +<good>{asc_damage_scaling}</> % por punto de habilidad\n"
+"Curación: +<good>{asc_heal_base}</> % de base, +<good>{asc_heal_scaling}</> % por punto de habilidad\n"
+"Tiempo de recuperación: +<bad>{asc_recovery}</> %\n"
+"Costo de maná: {asc_mana_change} para hechizos normales, {asc_cc_mana_change} para hechizos de control"
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:926
+msgid ""
+"Each spell point currently absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills page (or M) switches it: {mana_shield_state}."
+msgstr ""
+"Cada punto de hechizo absorbe ahora <mana>{mana_efficiency:2}</> de daño. La gema junto a su nombre en la página de habilidades o la tecla M permiten cambiar su estado: {mana_shield_state}."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1031
+msgid ""
+"Shaman: your melee blows also deal fire damage equal to <good>{school_share:1}</> % of the monster's current hit points (0.1 % per point, at least 1 damage per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Chamán: sus golpes cuerpo a cuerpo también infligen daño de fuego igual al <good>{school_share:1}</> % de los puntos de vida actuales del monstruo (0.1 % por punto, al menos 1 de daño por punto).\n"
+"Cada punto en cualquiera de las siete escuelas también añade un 0.5 % al daño de los hechizos del Chamán y un 0.25 % a la curación. Su nivel de Ascensión de rango Gran Maestro (<value>{asc_skill:2}</>) es el promedio de sus siete escuelas entrenadas. Aumenta el daño de los hechizos, la curación, el costo de maná y el tiempo de recuperación."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1039
+msgid ""
+"Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Chamán: todo el daño que reciben se reduce un <good>{school_cut:1}</> %.\n"
+"Cada punto en cualquiera de las siete escuelas también añade un 0.5 % al daño de los hechizos del Chamán y un 0.25 % a la curación. Su nivel de Ascensión de rango Gran Maestro (<value>{asc_skill:2}</>) es el promedio de sus siete escuelas entrenadas. Aumenta el daño de los hechizos, la curación, el costo de maná y el tiempo de recuperación."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1046
+msgid ""
+"Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Chamán: una vez aplicadas las resistencias, el daño de cada golpe que reciben se reduce en otros <good>{school_flat_cut}</> puntos.\n"
+"Cada punto en cualquiera de las siete escuelas también añade un 0.5 % al daño de los hechizos del Chamán y un 0.25 % a la curación. Su nivel de Ascensión de rango Gran Maestro (<value>{asc_skill:2}</>) es el promedio de sus siete escuelas entrenadas. Aumenta el daño de los hechizos, la curación, el costo de maná y el tiempo de recuperación."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1054
+msgid ""
+"Shaman: your melee blows deal 2, 3, 4 or 5 extra damage per point at Novice, Expert, Master or Grandmaster.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Chamán: sus golpes cuerpo a cuerpo infligen 2, 3, 4 o 5 de daño adicional por punto en los rangos Normal, Experto, Maestro o Gran Maestro, respectivamente.\n"
+"Cada punto en cualquiera de las siete escuelas también añade un 0.5 % al daño de los hechizos del Chamán y un 0.25 % a la curación. Su nivel de Ascensión de rango Gran Maestro (<value>{asc_skill:2}</>) es el promedio de sus siete escuelas entrenadas. Aumenta el daño de los hechizos, la curación, el costo de maná y el tiempo de recuperación."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1062
+msgid ""
+"Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Chamán: su daño cuerpo a cuerpo aumenta un <good>{school_percent:1}</> % (1 % por punto).\n"
+"Cada punto en cualquiera de las siete escuelas también añade un 0.5 % al daño de los hechizos del Chamán y un 0.25 % a la curación. Su nivel de Ascensión de rango Gran Maestro (<value>{asc_skill:2}</>) es el promedio de sus siete escuelas entrenadas. Aumenta el daño de los hechizos, la curación, el costo de maná y el tiempo de recuperación."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1069
+msgid ""
+"Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Chamán: cada uno de sus golpes cuerpo a cuerpo restaura <mana>{mind_sp}</> puntos de hechizo.\n"
+"Cada punto en cualquiera de las siete escuelas también añade un 0.5 % al daño de los hechizos del Chamán y un 0.25 % a la curación. Su nivel de Ascensión de rango Gran Maestro (<value>{asc_skill:2}</>) es el promedio de sus siete escuelas entrenadas. Aumenta el daño de los hechizos, la curación, el costo de maná y el tiempo de recuperación."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1076
+msgid ""
+"Shaman: each of your melee blows restores <good>{body_hp}</> hit points.\n"
+"Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to healing. Your Grandmaster Ascension rank (<value>{asc_skill:2}</>) is the average of your seven trained schools. It increases spell damage, healing, mana costs and recovery time."
+msgstr ""
+"Chamán: cada uno de sus golpes cuerpo a cuerpo restaura <good>{body_hp}</> puntos de vida.\n"
+"Cada punto en cualquiera de las siete escuelas también añade un 0.5 % al daño de los hechizos del Chamán y un 0.25 % a la curación. Su nivel de Ascensión de rango Gran Maestro (<value>{asc_skill:2}</>) es el promedio de sus siete escuelas entrenadas. Aumenta el daño de los hechizos, la curación, el costo de maná y el tiempo de recuperación."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1535
+msgid ""
+"<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation {med_trained})\n"
+"Current bonuses at skill <value>{asc_skill:1}</>:\n"
+"Spell damage: +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost grows with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>"
+msgstr ""
+"<value>Lanzamiento concentrado: SÍ</> (el nivel entrenado de Ascensión {asc_trained} supera al de Meditación {med_trained})\n"
+"Bonificaciones actuales con nivel de habilidad <value>{asc_skill:1}</>:\n"
+"Daño de los hechizos: +<good>{focus_damage_base}</> % de base, +<good>{focus_damage_scaling}</> % por punto de habilidad\n"
+"Curación: +<good>{focus_heal_base}</> % de base, +<good>{focus_heal_scaling}</> % por punto de habilidad\n"
+"Tiempo de recuperación: +<bad>{asc_recovery}</> %\n"
+"El costo de maná aumenta según el costo original del hechizo. Un hechizo de 2 de maná cuesta <bad>{focus_mana_2}</>, uno de 10 cuesta <bad>{focus_mana_10}</> y uno de 30 cuesta <bad>{focus_mana_30}</>."
+
+# machine translation (Codex), review
+#: assets_dev/engine/rulesets/maw/data/texts.yml:1545
+msgid ""
+"Current bonuses:\n"
+"Spell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> % per point of skill\n"
+"Healing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of skill\n"
+"Recovery time: +<bad>{asc_recovery}</> %\n"
+"Mana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\n"
+"\n"
+"Focused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much stronger, much costlier spells."
+msgstr ""
+"Bonificaciones actuales:\n"
+"Daño de los hechizos: +<good>{asc_damage_base}</> % de base, +<good>{asc_damage_scaling}</> % por punto de habilidad\n"
+"Curación: +<good>{asc_heal_base}</> % de base, +<good>{asc_heal_scaling}</> % por punto de habilidad\n"
+"Tiempo de recuperación: +<bad>{asc_recovery}</> %\n"
+"Costo de maná: {asc_mana_change} para hechizos normales, {asc_cc_mana_change} para hechizos de control\n"
+"\n"
+"Lanzamiento concentrado: NO. Entrenen Ascensión por encima de Meditación (ahora {asc_trained} frente a {med_trained}) para lanzar hechizos mucho más potentes y costosos."

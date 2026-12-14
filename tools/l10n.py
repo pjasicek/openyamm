@@ -4,7 +4,7 @@ report and check them, and import existing translations. Run by hand before a re
 
   extract                 write assets_dev/languages/templates/<domain>.pot from every text source
   update [lang ...]       merge the templates into languages/<lang>/text/<domain>.po (new, changed, removed texts)
-  report [lang ...]       translated, fuzzy and missing counts per area; --list prints the missing entries
+  report [lang ...]       coverage of current sources; --list shows gaps, --strict fails on gaps or stale templates
   check [lang ...]        placeholders and codes, characters the fonts lack, joined Lua sentences, C++ literals
                           without tr(); --charset FILE writes the characters a language uses (for font subsetting)
   import tsv FILE --lang ID [--context CTX]     English<TAB>translation pairs (PR #25's catalogue)
@@ -1161,11 +1161,10 @@ def cmd_update(arguments):
                             if entry.obsolete and entry.msgid not in template_texts]
         # A file keeps its own translation of a text (Hesper's "Cabinet" is not Xeen's); only a text new to the
         # file takes another file's.
-        by_domain_key, by_key, by_text = {}, {}, {}
+        by_domain_key, by_key = {}, {}
         for domain, entry in old_entries:
             by_domain_key.setdefault((domain, entry.key), entry)
             by_key.setdefault(entry.key, entry)
-            by_text.setdefault(entry.msgid, entry)
         used = set()
         totals = collections.Counter()
         result = {}
@@ -1175,8 +1174,8 @@ def cmd_update(arguments):
                 entry = Entry(template_entry.msgid, template_entry.context, template_entry.plural)
                 entry.references = list(template_entry.references)
                 entry.comments = list(template_entry.comments)
-                old = (by_domain_key.get((domain, entry.key)) or by_key.get(entry.key)
-                       or by_text.get(entry.msgid))
+                # Another context can mean something else entirely (Light magic vs. monster density).
+                old = by_domain_key.get((domain, entry.key)) or by_key.get(entry.key)
                 if old is not None and (old.plural is None) == (entry.plural is None):
                     entry.msgstr = list(old.msgstr)
                     entry.flags = set(old.flags)
@@ -1260,20 +1259,35 @@ def area_of(reference):
     return "other"
 
 
+def _catalogue_entries(files):
+    """Keep world-specific translations separate. The game loads engine-pending alongside engine."""
+    entries = {}
+    for domain, (_, texts) in files.items():
+        if domain == PENDING_DOMAIN:
+            domain = "engine"
+        for entry in texts:
+            if not entry.obsolete:
+                entries.setdefault((domain, entry.key), entry)
+    return entries
+
+
 def cmd_report(arguments):
-    templates = load_templates()
+    templates = build_template().domains
+    # Moving a source line or changing extraction order does not change what needs translating.
+    current = {(domain, entry.key, entry.plural) for domain, entries in templates.items() for entry in entries.values()}
+    stored = {(domain, entry.key, entry.plural) for domain, entries in load_templates().items() for entry in entries}
+    stale = current != stored
+    if stale:
+        print(f"Stale translation templates ({len(current - stored)} new, {len(stored - current)} removed). "
+              "Run tools/l10n.py extract and tools/l10n.py update.")
+    incomplete = False
     for language in language_ids(arguments.languages):
-        files = load_language(language)
-        translated = {}
-        for _, entries in files.values():
-            for entry in entries:
-                if not entry.obsolete:
-                    translated.setdefault(entry.key, entry)
+        translated = _catalogue_entries(load_language(language))
         areas = collections.defaultdict(collections.Counter)
         missing = []
-        for entries in templates.values():
-            for template_entry in entries:
-                entry = translated.get(template_entry.key)
+        for domain, entries in templates.items():
+            for template_entry in entries.values():
+                entry = translated.get((domain, template_entry.key))
                 area = area_of(template_entry.references[0]) if template_entry.references else "other"
                 if entry is not None and entry.translated():
                     state = "translated"
@@ -1286,6 +1300,7 @@ def cmd_report(arguments):
                 areas[area][state] += 1
                 if state != "translated":
                     missing.append((area, state, template_entry))
+                    incomplete = True
         total = collections.Counter()
         for counts in areas.values():
             total.update(counts)
@@ -1301,6 +1316,7 @@ def cmd_report(arguments):
             for area, state, entry in sorted(missing, key=lambda item: (item[0], item[2].references)):
                 first = entry.msgid.replace("\n", "\\n")
                 print(f"  [{state}] {entry.references[0] if entry.references else '?'}: {first[:100]}")
+    return 1 if arguments.strict and (stale or incomplete) else 0
 
 
 def _ttf_characters(path):
@@ -1580,20 +1596,20 @@ class Imported:
               f"{relative(review)}")
 
 
-def _translated_keys(language):
-    files = load_language(language)
-    return files, {entry.key for _, entries in files.values() for entry in entries
-                   if not entry.obsolete and entry.translated()}
+def _translated_keys(files):
+    return {key for key, entry in _catalogue_entries(files).items() if entry.translated()}
 
 
 def cmd_todo(arguments):
     """The untranslated texts of a language as JSON for a translator (person or model)."""
-    _, translated = _translated_keys(arguments.language)
+    translated = _translated_keys(load_language(arguments.language))
     pattern = re.compile(arguments.refs) if arguments.refs else None
     rows = []
     for domain, entries in load_templates().items():
         for entry in entries:
-            if entry.key in translated or (pattern and not any(pattern.search(ref) for ref in entry.references)):
+            if (domain, entry.key) in translated:
+                continue
+            if pattern and not any(pattern.search(ref) for ref in entry.references):
                 continue
             rows.append({"domain": domain, "context": entry.context, "msgid": entry.msgid, "plural": entry.plural,
                          "references": entry.references[:4], "notes": entry.comments})
@@ -1609,7 +1625,7 @@ def cmd_todo(arguments):
 def cmd_glossary(arguments):
     """{English: translation} of a language's established short terms (GLOSSARY_SOURCES and the C++ texts with a
     class, skill, mastery or spell context)."""
-    files, _ = _translated_keys(arguments.language)
+    files = load_language(arguments.language)
     terms = {}
     for _, entries in files.values():
         for entry in entries:
@@ -1632,7 +1648,8 @@ def cmd_todo_po(arguments):
     """The untranslated texts of a language as a .po file for its translator, with the language's header; they fill
     it and it comes back through `import po`."""
     language = arguments.language
-    files, translated = _translated_keys(language)
+    files = load_language(language)
+    translated = _translated_keys(files)
     header = next((h for h, _ in files.values() if h), "") or default_header(language, "")
     nplurals = _plural_count(header)
     pattern = re.compile(arguments.refs) if arguments.refs else None
@@ -1641,7 +1658,7 @@ def cmd_todo_po(arguments):
         if (domain in arguments.skip_domain) or (arguments.domain and domain not in arguments.domain):
             continue
         for template_entry in template_entries:
-            if template_entry.key in translated:
+            if (domain, template_entry.key) in translated:
                 continue
             if pattern and not any(pattern.search(ref) for ref in template_entry.references):
                 continue
@@ -1678,7 +1695,7 @@ def cmd_conflicts(arguments):
     import ast
     language = arguments.language
     review = ROOT / "output" / "l10n" / f"{language}-import-review.txt"
-    files, _ = _translated_keys(language)
+    files = load_language(language)
     current = {entry.key: entry for _, entries in files.values() for entry in entries
                if not entry.obsolete and entry.translated() and entry.plural is None}
     header = next((h for h, _ in files.values() if h), "") or default_header(language, "")
@@ -1718,16 +1735,18 @@ def import_machine(arguments):
     rows = json.loads(Path(arguments.file).read_text(encoding="utf-8"))
     templates = load_templates()
     files = load_language(language)
-    template_entries = {entry.key: (domain, entry) for domain, entries in templates.items() for entry in entries}
-    existing = {entry.key: entry for _, entries in files.values() for entry in entries if not entry.obsolete}
+    template_entries = {(domain, entry.key): entry for domain, entries in templates.items() for entry in entries}
+    default_domains = {key: domain for domain, key in template_entries}
+    existing = _catalogue_entries(files)
     nplurals = _plural_count(next((header for header, _ in files.values() if header), ""))
     written, refused = 0, []
     for row in rows:
         key = (row.get("context") or "", row["msgid"])
-        if key not in template_entries:
+        domain = row.get("domain") or default_domains.get(key)
+        template_entry = template_entries.get((domain, key))
+        if template_entry is None:
             refused.append(f"not in the templates: {key[1][:80]!r}")
             continue
-        domain, template_entry = template_entries[key]
         forms = row["msgstr"] if isinstance(row["msgstr"], list) else [row["msgstr"]]
         expected = 1 if template_entry.plural is None else nplurals
         if len(forms) != expected or not all(isinstance(form, str) and form.strip() for form in forms):
@@ -1738,7 +1757,7 @@ def import_machine(arguments):
         if problem:
             refused.append(f"{problem}: {key[1][:80]!r} -> {forms[0][:80]!r}")
             continue
-        entry = existing.get(key)
+        entry = existing.get((domain, key))
         # A human translation stays; an earlier machine translation is replaced by the newer one.
         if entry is not None and entry.translated() and \
                 not any(line.startswith(MACHINE_MARK) for line in entry.translator):
@@ -1749,7 +1768,7 @@ def import_machine(arguments):
             entry.comments = list(template_entry.comments)
             header, current = files.get(domain, ("", []))
             files[domain] = (header, current + [entry])
-            existing[key] = entry
+            existing[domain, key] = entry
         entry.msgstr = forms
         entry.flags.discard("fuzzy")
         entry.translator = [line for line in entry.translator if not line.startswith(MACHINE_MARK)] + \
@@ -2256,6 +2275,8 @@ def main():
         command.add_argument("languages", nargs="*")
         if name in ("report", "check"):
             command.add_argument("--list", action="store_true")
+        if name == "report":
+            command.add_argument("--strict", action="store_true", help="fail on stale templates or incomplete coverage")
         if name == "check":
             command.add_argument("--charset")
             command.add_argument("--cpp", action="store_true", help="also count C++ sentence literals outside tr()")
