@@ -100471,22 +100471,47 @@ msgstr "为「额外职业包」提供程序库"
 # machine translation (Codex), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:31
 msgid ""
-"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+"Thanks to Karol and Mortis for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
 msgstr ""
-"感谢 Karol、Mortis 和 Gryz.Malhay 测试「末日降临」并反馈问题，也感谢 Maestro、Yuji Sakai 和 Malekith 的支持。"
+"感谢 Karol 和 Mortis 测试「末日降临」并反馈问题，也感谢 Maestro、Yuji Sakai 和 Malekith 的支持。"
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:32
 msgid "Heroes of the Nexus on Nexus Mods"
 msgstr "Nexus Mods 上的 Heroes of the Nexus"
 
-# machine translation (Claude), review
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:33
+msgid "Others"
+msgstr "其他贡献者"
+
+# machine translation (Codex), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:35
+msgid "Providing art for Xeen weapons and armour"
+msgstr "为辛恩提供武器和防具美术素材"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:36
+msgid "Comprehensive testing, bug reports and suggestions"
+msgstr "全面测试、报告问题并提出建议"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:37
+msgid "Testing, bug reports and feedback"
+msgstr "测试、报告问题和反馈意见"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:38
+msgid "Testing, suggestions and new ideas"
+msgstr "测试、建议和新想法"
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:41
 msgid "Main developer"
 msgstr "主开发者"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:36
+#: assets_dev/engine/ui/menu/credits_entries.yml:42
 #| msgid ""
 #| "pjasicek · Main developer\n"
 #| "With thanks to everyone testing OpenYAMM and helping make it better."
@@ -100494,7 +100519,7 @@ msgid "With thanks to everyone testing OpenYAMM and helping make it better."
 msgstr "感谢所有测试 OpenYAMM 并帮助它变得更好的人。"
 
 # imported from terms.engine.po
-#: assets_dev/engine/ui/menu/credits_entries.yml:37
+#: assets_dev/engine/ui/menu/credits_entries.yml:43
 msgid "OpenYAMM on GitHub"
 msgstr "OpenYAMM 的 GitHub 页面"
 
@@ -124697,6 +124722,17 @@ msgstr "在隐士岛的羊鸣至尊神殿中击败羊鸣教先驱和他的追随
 #: assets_dev/engine/layers/rise_of_baa/quests.txt:68
 msgid "Repel both waves of the cult's assault on the Oracle of Enroth."
 msgstr "击退教团对恩洛斯神谕发动的两波进攻。"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1872 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "First-person weapon scale"
+msgstr "第一人称武器大小"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1889 assets_dev/engine/ui/menu/settings_catalog.yml:371
+msgid ""
+"Adjust the size of your arms and weapons on screen. This keeps your reach and field of view unchanged."
+msgstr "调整画面中手臂和武器的大小。攻击距离和视野保持不变。"
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:894

@@ -12383,7 +12383,7 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
     m_cinematicGrading.compositeBloomBeforeViewModel();
     viewModel.render(renderer, m_cinematicGrading.worldFrameBuffer(), uint16_t(width),
         uint16_t(height), outdoor ? m_outdoorGameView.eyeModelLighting() : m_indoorRenderer.eyeModelLighting(),
-        world.gameplayCameraYawRadians(), world.gameplayCameraPitchRadians());
+        world.gameplayCameraYawRadians(), world.gameplayCameraPitchRadians(), m_settings.soloWeaponScale / 100.0f);
 }
 
 WorldFxSystem &GameApplication::activeWorldFxSystem()

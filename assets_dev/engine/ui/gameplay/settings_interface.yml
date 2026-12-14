@@ -540,6 +540,23 @@ elements:
         align_y: middle
         scale: 0.4
         pad_x: 0.0
+    - id: SettingsInterfaceGroup7
+      anchor: top_left
+      offset_x: 0.0
+      offset_y: 1354.9514
+      width: 525.3333
+      height: 18.1333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Solo run
+        font: fondamento
+        color: '#e0c990'
+        align_x: left
+        align_y: middle
+        scale: 0.4
+        pad_x: 0.0
     - id: SettingsInterfaceLanguageLabel
       anchor: top_left
       offset_x: 1.6
@@ -1842,6 +1859,66 @@ elements:
       asset:
         default: hud_x2/menus/omenu_toggle_off.png
         selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsInterfaceSoloWeaponScaleLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1380.5514
+      width: 382.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: First-person weapon scale
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfaceSoloWeaponScaleDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1396.7599
+      width: 382.9333
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Adjust the size of your arms and weapons on screen. This keeps your reach and field of view unchanged.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfaceSoloWeaponScaleControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 1392.1724
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsInterfaceSoloWeaponScaleValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 1394.3058
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{solo_weapon_scale}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
   - id: SettingsInterfaceNavigationRule
     anchor: top_left
     offset_x: 201.6

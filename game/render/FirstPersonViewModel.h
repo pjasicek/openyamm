@@ -193,7 +193,7 @@ public:
     // (pScene: directions in world space, point lights relative to the eye; null: a fixed studio light) turned with
     // the camera (yaw, pitch), so the arms take the sun, sky, room and nearby lights as a creature there would.
     void render(Engine::ModelRenderer &renderer, bgfx::FrameBufferHandle target, uint16_t width, uint16_t height,
-        const Engine::ModelRenderLighting *pScene, float yawRadians, float pitchRadians);
+        const Engine::ModelRenderLighting *pScene, float yawRadians, float pitchRadians, float scale);
     void shutdown();
 
     // Debug console (`viewmodel`): hold one clip at one time, override the kit, list the clips.
@@ -333,6 +333,7 @@ private:
     // (measured in crossbowidle); none without those clips.
     std::optional<Engine::ModelMatrix> m_crossbowGrip;
     float m_aspect = 16.0f / 9.0f;
+    float m_scale = 1.0f;
     bool m_trace = false;
     // Game seconds since the arms were loaded: the trace's clock.
     float m_clock = 0.0f;

@@ -1475,6 +1475,15 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "solo_weapon_scale"))
+    {
+        int parsed = settings.soloWeaponScale;
+        if (parseIntValue(*value, parsed))
+        {
+            settings.soloWeaponScale = std::clamp(parsed, MinSoloWeaponScale, MaxSoloWeaponScale);
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "weapon_trails"))
     {
         bool parsed = settings.weaponTrails;
@@ -2970,6 +2979,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("melee_camera_kick", boolValue(settings.meleeCameraKick));
     serializer.add("critical_hit_sound", boolValue(settings.criticalHitSound));
     serializer.add("weapon_trails", boolValue(settings.weaponTrails));
+    serializer.add("solo_weapon_scale", std::clamp(settings.soloWeaponScale, MinSoloWeaponScale, MaxSoloWeaponScale));
     serializer.add("fast_attack_repeat", boolValue(settings.fastAttackRepeat));
     serializer.add("formations_everywhere", boolValue(settings.formationsEverywhere));
     serializer.add("shop_list_view", boolValue(settings.shopListView));

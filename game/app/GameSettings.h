@@ -548,6 +548,7 @@ struct GameSettings
     bool criticalHitSound = true;
     // A solo run's first-person arms leave a faint trail behind a fast blade (devdocs/solo_action/README.md).
     bool weaponTrails = true;
+    int soloWeaponScale = 100;
     // A held Attack or Quick Cast key repeats after 0.14 s, as before 2026-11-07, instead of the original's key-repeat
     // pause of 0.5 s that lets an ordinary tap act once (OY-189).
     bool fastAttackRepeat = false;
@@ -602,6 +603,8 @@ struct GameSettings
 
 inline constexpr int MinHudSize = 50;
 inline constexpr int MaxHudSize = 150;
+inline constexpr int MinSoloWeaponScale = 25;
+inline constexpr int MaxSoloWeaponScale = 100;
 
 // The settings profile version the current code writes. Desktop (up to 2) and Android (up to 4) had separate
 // sequences; from 5 on, both share one.

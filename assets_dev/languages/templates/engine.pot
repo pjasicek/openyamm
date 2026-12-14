@@ -78987,22 +78987,42 @@ msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:31
 msgid ""
-"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+"Thanks to Karol and Mortis for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:32
 msgid "Heroes of the Nexus on Nexus Mods"
 msgstr ""
 
+#: assets_dev/engine/ui/menu/credits_entries.yml:33
+msgid "Others"
+msgstr ""
+
 #: assets_dev/engine/ui/menu/credits_entries.yml:35
-msgid "Main developer"
+msgid "Providing art for Xeen weapons and armour"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:36
-msgid "With thanks to everyone testing OpenYAMM and helping make it better."
+msgid "Comprehensive testing, bug reports and suggestions"
 msgstr ""
 
 #: assets_dev/engine/ui/menu/credits_entries.yml:37
+msgid "Testing, bug reports and feedback"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:38
+msgid "Testing, suggestions and new ideas"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:41
+msgid "Main developer"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:42
+msgid "With thanks to everyone testing OpenYAMM and helping make it better."
+msgstr ""
+
+#: assets_dev/engine/ui/menu/credits_entries.yml:43
 msgid "OpenYAMM on GitHub"
 msgstr ""
 
@@ -95537,4 +95557,13 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/data/texts.yml:926
 msgid ""
 "Each spell point currently absorbs <mana>{mana_efficiency:2}</> damage. The gem beside its name on the skills page (or M) switches it: {mana_shield_state}."
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1872 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "First-person weapon scale"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1889 assets_dev/engine/ui/menu/settings_catalog.yml:371
+msgid ""
+"Adjust the size of your arms and weapons on screen. This keeps your reach and field of view unchanged."
 msgstr ""

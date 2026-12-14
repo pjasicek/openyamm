@@ -102794,27 +102794,52 @@ msgstr "Bibliotecas para Extra Class Pack"
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:31
 msgid ""
-"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+"Thanks to Karol and Mortis for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
 msgstr ""
-"Gracias a Karol, Mortis y Gryz.Malhay por probar Doomfall e informar errores, y a Maestro, Yuji Sakai y Malekith por su apoyo."
+"Gracias a Karol y Mortis por probar Doomfall y comunicar los errores, y a Maestro, Yuji Sakai y Malekith por su apoyo."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:32
 msgid "Heroes of the Nexus on Nexus Mods"
 msgstr "Heroes of the Nexus en Nexus Mods"
 
-# machine translation (Claude), review
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:33
+msgid "Others"
+msgstr "Otros colaboradores"
+
+# machine translation (Codex), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:35
+msgid "Providing art for Xeen weapons and armour"
+msgstr "Aportación de ilustraciones de armas y armaduras para Xeen"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:36
+msgid "Comprehensive testing, bug reports and suggestions"
+msgstr "Pruebas exhaustivas, informes de errores y sugerencias"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:37
+msgid "Testing, bug reports and feedback"
+msgstr "Pruebas, informes de errores y comentarios"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:38
+msgid "Testing, suggestions and new ideas"
+msgstr "Pruebas, sugerencias y nuevas ideas"
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:41
 msgid "Main developer"
 msgstr "Desarrollador principal"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:36
+#: assets_dev/engine/ui/menu/credits_entries.yml:42
 msgid "With thanks to everyone testing OpenYAMM and helping make it better."
 msgstr "Gracias a quienes prueban OpenYAMM y lo mejoran."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:37
+#: assets_dev/engine/ui/menu/credits_entries.yml:43
 msgid "OpenYAMM on GitHub"
 msgstr "OpenYAMM en GitHub"
 
@@ -129514,6 +129539,18 @@ msgid ""
 "While it is on, mana soaks up part of every hit the character takes. Each spell point absorbs 1 damage plus 0.1 per skill point, up to 5 at skill 40. Mastery comes by itself at 6, 12 and 20 points (8, 20 and 32 on Insanity and Madness). The gem beside its name on the skills screen (or M) turns it on or off."
 msgstr ""
 "Mientras está activo, el maná absorbe parte de cada golpe que recibe el personaje. Cada punto de hechizo absorbe 1 de daño más 0.1 por punto de habilidad, hasta un máximo de 5 al alcanzar 40 puntos. La maestría se obtiene automáticamente a los 6, 12 y 20 puntos (8, 20 y 32 en Camino a la Locura y Más allá de la Locura). La gema junto a su nombre en la pantalla de habilidades o la tecla M permiten activarlo y desactivarlo."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1872 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "First-person weapon scale"
+msgstr "Tamaño del arma en primera persona"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1889 assets_dev/engine/ui/menu/settings_catalog.yml:371
+msgid ""
+"Adjust the size of your arms and weapons on screen. This keeps your reach and field of view unchanged."
+msgstr ""
+"Ajusta el tamaño de los brazos y las armas en pantalla sin cambiar el alcance ni el campo de visión."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:894

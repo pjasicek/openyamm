@@ -104004,22 +104004,47 @@ msgstr "Bibliotheken für Extra Class Pack"
 # machine translation (Codex), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:31
 msgid ""
-"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
+"Thanks to Karol and Mortis for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
 msgstr ""
-"Danke an Karol, Mortis und Gryz.Malhay für das Testen von Doomfall und die Fehlerberichte sowie an Maestro, Yuji Sakai und Malekith für ihre Unterstützung."
+"Danke an Karol und Mortis für das Testen von Doomfall und die Fehlerberichte sowie an Maestro, Yuji Sakai und Malekith für ihre Unterstützung."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:32
 msgid "Heroes of the Nexus on Nexus Mods"
 msgstr "Heroes of the Nexus auf Nexus Mods"
 
-# machine translation (Claude), review
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:33
+msgid "Others"
+msgstr "Weitere Mitwirkende"
+
+# machine translation (Codex), review
 #: assets_dev/engine/ui/menu/credits_entries.yml:35
+msgid "Providing art for Xeen weapons and armour"
+msgstr "Bereitstellung der Grafiken für Waffen und Rüstungen in Xeen"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:36
+msgid "Comprehensive testing, bug reports and suggestions"
+msgstr "Umfassende Tests, Fehlerberichte und Vorschläge"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:37
+msgid "Testing, bug reports and feedback"
+msgstr "Tests, Fehlerberichte und Rückmeldungen"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:38
+msgid "Testing, suggestions and new ideas"
+msgstr "Tests, Vorschläge und neue Ideen"
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/menu/credits_entries.yml:41
 msgid "Main developer"
 msgstr "Hauptentwickler"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:36
+#: assets_dev/engine/ui/menu/credits_entries.yml:42
 #| msgid ""
 #| "pjasicek · Main developer\n"
 #| "With thanks to everyone testing OpenYAMM and helping make it better."
@@ -104028,7 +104053,7 @@ msgstr ""
 "Mit Dank an alle, die OpenYAMM testen und helfen, es besser zu machen."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/menu/credits_entries.yml:37
+#: assets_dev/engine/ui/menu/credits_entries.yml:43
 msgid "OpenYAMM on GitHub"
 msgstr "OpenYAMM auf GitHub"
 
@@ -130743,6 +130768,18 @@ msgstr ""
 #: assets_dev/engine/ui/gameplay/continent_selection.yml:379 assets_dev/engine/ui/gameplay/settings_gameplay.yml:320
 msgid "Doomfall…"
 msgstr "Doomfall…"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1872 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "First-person weapon scale"
+msgstr "Waffengröße in der Ich-Perspektive"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1889 assets_dev/engine/ui/menu/settings_catalog.yml:371
+msgid ""
+"Adjust the size of your arms and weapons on screen. This keeps your reach and field of view unchanged."
+msgstr ""
+"Passt die Größe Eurer Arme und Waffen auf dem Bildschirm an. Reichweite und Sichtfeld bleiben gleich."
 
 # machine translation (Codex), review
 #: assets_dev/engine/rulesets/maw/data/texts.yml:578

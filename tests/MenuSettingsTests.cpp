@@ -692,6 +692,12 @@ TEST_CASE("HUD size: the groups follow the global size until given their own, wh
 {
     GameSettings settings = GameSettings::createDefault();
     CHECK(menuSettingValue(settings, "hud_size") == "100");
+    CHECK(menuSettingValue(settings, "solo_weapon_scale") == "100");
+    REQUIRE(setMenuSettingValue(settings, "solo_weapon_scale", "25"));
+    for (const std::string value : {"24", "101", "75junk", "global"})
+    {
+        CHECK_FALSE(setMenuSettingValue(settings, "solo_weapon_scale", value));
+    }
     CHECK_FALSE(menuSettingFollowsGlobal(settings, "hud_size"));
     for (const char *pGroup : {"party_bar_size", "top_bar_size", "minimap_size"})
     {
@@ -721,6 +727,7 @@ TEST_CASE("HUD size: the groups follow the global size until given their own, wh
     const std::optional<GameSettings> loaded = loadGameSettings(path, error);
     REQUIRE_MESSAGE(loaded, error);
     CHECK(loaded->hudSize == 60);
+    CHECK(loaded->soloWeaponScale == 25);
     CHECK(loaded->minimapSize == 130);
     CHECK_FALSE(loaded->partyBarSize.has_value());
     CHECK_FALSE(loaded->topBarSize.has_value());
@@ -733,11 +740,13 @@ TEST_CASE("HUD size: the groups follow the global size until given their own, wh
     {
         std::ofstream file(path);
         file << "[profile]\nname=desktop\nversion=5\n"
-             << "[gameplay]\nhud_size=500\nparty_bar_size=10\ntop_bar_size=global\nminimap_size=75\n";
+             << "[gameplay]\nhud_size=500\nparty_bar_size=10\ntop_bar_size=global\nminimap_size=75\n"
+             << "solo_weapon_scale=1\n";
     }
     const std::optional<GameSettings> bounded = loadGameSettings(path, error);
     REQUIRE_MESSAGE(bounded, error);
     CHECK(bounded->hudSize == MaxHudSize);
+    CHECK(bounded->soloWeaponScale == MinSoloWeaponScale);
     CHECK(bounded->partyBarSize == MinHudSize);
     CHECK_FALSE(bounded->topBarSize.has_value());
     CHECK(bounded->minimapSize == 75);

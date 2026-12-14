@@ -1626,8 +1626,18 @@ void FirstPersonViewModel::updateBow(uint32_t clipIndex, float time, float delta
         transformFromMatrix(*pTorch), delta, transition, {}, restart);
 }
 
+static void viewModelProjection(float *pProjection, float aspect, float scale, bool homogeneousDepth)
+{
+    bx::mtxProj(pProjection, ViewModelFovDegrees, aspect, ViewModelNearClip, ViewModelFarClip, homogeneousDepth,
+        bx::Handedness::Right);
+    // Scale around the bottom centre so the forearms still extend below the screen (clip w = -z).
+    pProjection[0] *= scale;
+    pProjection[5] *= scale;
+    pProjection[9] = 1.0f - scale;
+}
+
 void FirstPersonViewModel::render(Engine::ModelRenderer &renderer, bgfx::FrameBufferHandle target, uint16_t width,
-    uint16_t height, const Engine::ModelRenderLighting *pScene, float yawRadians, float pitchRadians)
+    uint16_t height, const Engine::ModelRenderLighting *pScene, float yawRadians, float pitchRadians, float scale)
 {
     if (m_failed || !m_instances.contains(m_handle) || width == 0 || height == 0
         || bgfx::getRendererType() == bgfx::RendererType::Noop)
@@ -1644,11 +1654,11 @@ void FirstPersonViewModel::render(Engine::ModelRenderer &renderer, bgfx::FrameBu
     float view[16];
     float projection[16];
     bx::mtxLookAt(view, eye, bx::add(eye, forward), {0.0f, 0.0f, 1.0f}, bx::Handedness::Right);
-    bx::mtxProj(projection, ViewModelFovDegrees, float(width) / float(height), ViewModelNearClip, ViewModelFarClip,
-        bgfx::getCaps()->homogeneousDepth, bx::Handedness::Right);
+    m_aspect = float(width) / float(height);
+    m_scale = scale;
+    viewModelProjection(projection, m_aspect, m_scale, bgfx::getCaps()->homogeneousDepth);
     bx::mtxMul(m_viewProjection.data(), view, projection);
     m_hasViewProjection = true;
-    m_aspect = float(width) / float(height);
 
     const uint16_t viewId = FirstPersonViewModelView;
     bgfx::setViewName(viewId, "First-person view model");
@@ -1766,8 +1776,7 @@ std::string FirstPersonViewModel::pathJson(const std::string &clipName, int samp
     json << "{\"clip\":\"" << clipName << "\",\"duration\":" << info->duration << ",\"hit\":" << info->hitSeconds
          << ",\"chain\":" << info->chainSeconds << ",\"aspect\":" << m_aspect << ",\"samples\":[";
     float projection[16];
-    bx::mtxProj(projection, ViewModelFovDegrees, m_aspect, ViewModelNearClip, ViewModelFarClip, false,
-        bx::Handedness::Right);
+    viewModelProjection(projection, m_aspect, m_scale, false);
     for (int sample = 0; sample < samples; ++sample)
     {
         const float time = info->duration * float(sample) / float(samples - 1);

@@ -360,6 +360,15 @@ settings:
   name: Shops as lists
   type: toggle
   desc: The shops of the older games sell from Might and Magic IX's list, one row per kind of item with tabs, instead of the shelves.
+- id: solo_weapon_scale
+  section: interface
+  group: Solo run
+  name: First-person weapon scale
+  type: range
+  min: 25
+  max: 100
+  unit: '%'
+  desc: Adjust the size of your arms and weapons on screen. This keeps your reach and field of view unchanged.
 - id: update_now
   section: updates
   group: Version

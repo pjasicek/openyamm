@@ -89540,12 +89540,6 @@ msgstr "Extra Class Pack 기술표"
 msgid "Libraries for Extra Class Pack"
 msgstr "Extra Class Pack용 라이브러리"
 
-#: assets_dev/engine/ui/menu/credits_entries.yml:31
-msgid ""
-"Thanks to Karol, Mortis and Gryz.Malhay for testing Doomfall and reporting bugs, and to Maestro, Yuji Sakai and Malekith for their support."
-msgstr ""
-"둠폴을 테스트하고 버그를 제보해 주신 Karol, Mortis, Gryz.Malhay 님과 지원을 아끼지 않으신 Maestro, Yuji Sakai, Malekith 님께 감사드립니다."
-
 #: assets_dev/engine/ui/menu/credits_entries.yml:32
 msgid "Heroes of the Nexus on Nexus Mods"
 msgstr "Nexus Mods의 Heroes of the Nexus"
