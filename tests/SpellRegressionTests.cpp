@@ -2069,6 +2069,74 @@ TEST_CASE("restored spells Moon Ray checks the night boundary and heals once onl
     CHECK_EQ(dead.health, 0);
 }
 
+TEST_CASE("Fire Aura can only extend or make permanent a temporary fire enchantment")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Character &owner = *party.member(1);
+    const uint32_t sword = findFirstWeaponItemId(data.itemTable);
+    REQUIRE_NE(sword, 0u);
+
+    PartySpellCastRequest request;
+    request.targetItemMemberIndex = 1;
+    request.spendMana = false;
+    request.applyRecovery = false;
+    const auto cast = [&](SpellId spell, uint32_t skill, SkillMastery mastery)
+    {
+        request.spellId = spellIdValue(spell);
+        request.skillLevelOverride = skill;
+        request.skillMasteryOverride = mastery;
+        return PartySpellSystem::castSpell(party, world, data.spellTable, request).status;
+    };
+
+    SUBCASE("equipped weapon compares with the time left, even across mastery tiers")
+    {
+        owner.equipment.mainHand = sword;
+        request.targetEquipmentSlot = EquipmentSlot::MainHand;
+        const EquippedItemRuntimeState &weapon = owner.equipmentRuntime.mainHand;
+        REQUIRE_EQ(cast(SpellId::FireAura, 5, SkillMastery::Normal), PartySpellCastStatus::Succeeded);
+        CHECK_EQ(cast(SpellId::FireAura, 4, SkillMastery::Expert), PartySpellCastStatus::Failed);
+        CHECK_EQ(cast(SpellId::FireAura, 5, SkillMastery::Expert), PartySpellCastStatus::Failed);
+        CHECK_EQ(weapon.specialEnchantId, data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Fire));
+        CHECK_EQ(weapon.temporaryBonusRemainingSeconds, 5 * 3600);
+
+        party.advanceTimedStates(3601.0f);
+        REQUIRE_EQ(cast(SpellId::FireAura, 4, SkillMastery::Expert), PartySpellCastStatus::Succeeded);
+        CHECK_EQ(weapon.specialEnchantId, data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Flame));
+        CHECK_EQ(weapon.temporaryBonusRemainingSeconds, 4 * 3600);
+        CHECK_EQ(cast(SpellId::VampiricWeapon, 10, SkillMastery::Grandmaster), PartySpellCastStatus::Failed);
+    }
+
+    SUBCASE("inventory weapon accepts a permanent upgrade but never replaces it")
+    {
+        InventoryItem item;
+        item.objectDescriptionId = sword;
+        REQUIRE(owner.addInventoryItemAt(item, 0, 0));
+        request.targetInventoryGridX = 0;
+        request.targetInventoryGridY = 0;
+        REQUIRE_EQ(cast(SpellId::FireAura, 7, SkillMastery::Master), PartySpellCastStatus::Succeeded);
+        REQUIRE_EQ(cast(SpellId::FireAura, 8, SkillMastery::Master), PartySpellCastStatus::Succeeded);
+        CHECK_EQ(owner.inventoryItemAt(0, 0)->temporaryBonusRemainingSeconds, 8 * 3600);
+        REQUIRE_EQ(cast(SpellId::FireAura, 10, SkillMastery::Grandmaster), PartySpellCastStatus::Succeeded);
+        CHECK_EQ(owner.inventoryItemAt(0, 0)->temporaryBonusRemainingSeconds, 0.0f);
+        CHECK_EQ(owner.inventoryItemAt(0, 0)->specialEnchantId,
+            data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Infernos));
+        CHECK_EQ(cast(SpellId::FireAura, 12, SkillMastery::Master), PartySpellCastStatus::Failed);
+        CHECK_EQ(cast(SpellId::FireAura, 12, SkillMastery::Grandmaster), PartySpellCastStatus::Failed);
+    }
+
+    SUBCASE("unrelated temporary enchantments are protected")
+    {
+        owner.equipment.mainHand = sword;
+        request.targetEquipmentSlot = EquipmentSlot::MainHand;
+        REQUIRE_EQ(cast(SpellId::VampiricWeapon, 7, SkillMastery::Master), PartySpellCastStatus::Succeeded);
+        CHECK_EQ(cast(SpellId::FireAura, 10, SkillMastery::Grandmaster), PartySpellCastStatus::Failed);
+    }
+}
+
 TEST_CASE("party spell backend recharge item restores wand charges")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
