@@ -7,6 +7,7 @@ msgstr ""
 "Language: es-419\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
 msgid ""
 "Your party has already completed this quest. Eligible companions are promoted to {class}."
@@ -3146,11 +3147,11 @@ msgid ""
 msgstr ""
 "La Colmena de los Kreegan yace en ruinas y los demonios que hacían presa en Enroth han sido derrotados. El reino de los Ironfist puede sanar por fin, y su pueblo recordará durante mucho tiempo a los héroes que se adentraron en el corazón de la Colmena y regresaron."
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# machine translation (Claude), review
 #~ msgid ""
 #~ "Your party has already completed this quest. Eligible companions are promoted to "
 #~ msgstr ""
-#~ "Su grupo ya ha completado esta misión. Los compañeros que cumplen los requisitos son ascendidos a "
+#~ "Vuestro grupo ya ha completado esta misión. Los compañeros que cumplen los requisitos son ascendidos a "
 
 # machine translation (Claude), review
 #~ msgid "Nicolai Kidnap"

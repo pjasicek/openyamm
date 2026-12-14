@@ -217,7 +217,7 @@ msgstr "Entren bajo su propio riesgo"
 msgid "Enter the Small Sub Pen"
 msgstr "Entrar a la Base de Submarinos Pequeña"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 msgid "Enter the Tularean Caves"
 msgstr "Entrar a las Cuevas de Tularea"
 
@@ -261,9 +261,9 @@ msgstr "Salir del Castillo Gloaming"
 msgid "Leave the Temple of Baa"
 msgstr "Salir del Templo de Baa"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 msgid "Leave the Titan Stronghold"
-msgstr "Salir del Fuerte del Titán"
+msgstr "Salir de la Fortaleza de los Titanes"
 
 # imported from SP (MMMerge localization)
 msgid "Light red liquid filled keg."

@@ -103,7 +103,7 @@ msgstr "Entrar al submarino"
 msgid "Leave the Regnan Pirate Outpost"
 msgstr "Salir del Puesto Avanzado Pirata"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d07.lua:531 assets_dev/worlds/mm8/events/maps/d07.lua:533
 msgid "Leave Smuggler's Cove"
 msgstr "Salir de la Caleta de los Contrabandistas"
@@ -113,7 +113,7 @@ msgstr "Salir de la Caleta de los Contrabandistas"
 msgid "You have killed all of the Dire Wolves"
 msgstr "Han matado a todos los Lobos Feroces"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d08.lua:427 assets_dev/worlds/mm8/events/maps/d08.lua:429
 msgid "Leave the Dire Wolf Den"
 msgstr "Salir de la Cueva del Lobo Feroz"
@@ -182,7 +182,7 @@ msgstr "Salir de la Tumba del Troll"
 msgid "Vilebite is now at rest !"
 msgstr "¡Vilebite ya descansa en paz!"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d14.lua:449 assets_dev/worlds/mm8/events/maps/d14.lua:451
 msgid "Leave the Cyclops Larder"
 msgstr "Salir de la Despensa del Cíclope"
@@ -213,7 +213,7 @@ msgstr "Han matado a todos los Dragones"
 msgid "Leave the dragon cave"
 msgstr "Salir de la Cueva del Dragón"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d18.lua:437 assets_dev/worlds/mm8/events/maps/d18.lua:439
 msgid "Leave the Naga Vault"
 msgstr "Salir de la Bóveda de la Naga"
@@ -293,7 +293,7 @@ msgstr "¡Refrescante!"
 msgid "Leave the Mad Necromancer's Lab"
 msgstr "Salir del Laboratorio de la Nigromante Loca"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d21.lua:412 assets_dev/worlds/mm8/events/maps/d21.lua:414
 msgid "Leave the Vampire Crypt"
 msgstr "Salir de la Cripta de los Vampiros"
@@ -303,7 +303,7 @@ msgstr "Salir de la Cripta de los Vampiros"
 msgid "Leave the Temple of the Sun"
 msgstr "Salir del Templo del Sol"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d23.lua:443 assets_dev/worlds/mm8/events/maps/d23.lua:445
 msgid "Leave the Druid Circle"
 msgstr "Salir del Círculo de los Druidas Abandonado"
@@ -318,13 +318,13 @@ msgstr "Beber de la fuente"
 msgid "Your wounds begin to heal"
 msgstr "Sus heridas comienzan a sanar"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d24.lua:941 assets_dev/worlds/mm8/events/maps/d24.lua:943 assets_dev/worlds/mm8/events/maps/d24.lua:945
 #: assets_dev/worlds/mm8/events/maps/d24.lua:947
 msgid "Leave Balthazar Lair"
 msgstr "Salir de la Guarida de Balthazar"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d25.lua:451 assets_dev/worlds/mm8/events/maps/d25.lua:453 assets_dev/worlds/mm8/events/maps/d25.lua:455
 #: assets_dev/worlds/mm8/events/maps/d25.lua:457 assets_dev/worlds/mm8/events/maps/d25.lua:459 assets_dev/worlds/mm8/events/maps/d25.lua:461
 #: assets_dev/worlds/mm8/events/maps/d25.lua:463 assets_dev/worlds/mm8/events/maps/d25.lua:465
@@ -450,7 +450,7 @@ msgstr "Salir de la Prisión del Señor de la Tierra"
 msgid "You found nothing of interest"
 msgstr "No encuentran nada interesante"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d40.lua:710 assets_dev/worlds/mm8/events/maps/d40.lua:712
 msgid "Leave the Uplifted Library"
 msgstr "Salir de la Biblioteca Elevada"
@@ -722,7 +722,7 @@ msgstr "Entrar al Templo Abandonado"
 msgid "Enter the Regnan Pirate Outpost"
 msgstr "Entrar al Puesto Avanzado Pirata"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out01.lua:905 assets_dev/worlds/mm8/events/maps/out01.lua:907
 msgid "Enter the Uplifted Library"
 msgstr "Entrar a la Biblioteca Elevada"
@@ -754,12 +754,12 @@ msgstr "Roca"
 msgid "Might +25 (Temporary)"
 msgstr "+25 Fuerza (temporal)"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out02.lua:1303 assets_dev/worlds/mm8/events/maps/out02.lua:1305
 msgid "Enter Smuggler's Cove"
 msgstr "Entrar en la Caleta de los Contrabandistas"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out02.lua:1307 assets_dev/worlds/mm8/events/maps/out02.lua:1309
 msgid "Enter the Dire Wolf Den"
 msgstr "Entrar en la Cueva del Lobo Feroz"
@@ -888,7 +888,7 @@ msgstr "Cactus"
 msgid "Enter the Troll Tomb"
 msgstr "Entrar en la Tumba del Troll"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out04.lua:401 assets_dev/worlds/mm8/events/maps/out04.lua:403
 msgid "Enter the Cyclops Larder"
 msgstr "Entrar en la Despensa del Cíclope"
@@ -936,7 +936,7 @@ msgstr "Entrar en el Campamento de Cazadragones"
 msgid "Enter the Dragon Cave"
 msgstr "Entrar en la Cueva del Dragón"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out05.lua:541 assets_dev/worlds/mm8/events/maps/out05.lua:543
 msgid "Enter the Naga Vault"
 msgstr "Entrar en la Bóveda de la Naga"
@@ -987,7 +987,7 @@ msgstr "Entrar en el Gremio de los Nigromantes"
 msgid "Enter the Mad Necromancer's Lab"
 msgstr "Entrar en el Laboratorio de la Nigromante Loca"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out06.lua:645 assets_dev/worlds/mm8/events/maps/out06.lua:647
 msgid "Enter the Vampire Crypt"
 msgstr "Entrar en la Cripta de los Vampiros"
@@ -1002,7 +1002,7 @@ msgstr "ditosCuan"
 msgid "The Temple of the Sun"
 msgstr "Templo del Sol"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out07.lua:353
 msgid "A Druid Circle"
 msgstr "Círculo de los Druidas Abandonado"
@@ -1017,7 +1017,7 @@ msgstr "Portal al Plano del Aire"
 msgid "Enter the Temple of the Sun"
 msgstr "Entrar en el Templo del Sol"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out07.lua:490 assets_dev/worlds/mm8/events/maps/out07.lua:492
 msgid "Enter the Druid Circle"
 msgstr "Entrar en el Círculo de los Druidas Abandonado"
@@ -1047,13 +1047,13 @@ msgstr "ApareceE"
 msgid "Gate to the Plane of Water"
 msgstr "Portal al Plano del Agua"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out08.lua:305 assets_dev/worlds/mm8/events/maps/out08.lua:307 assets_dev/worlds/mm8/events/maps/out08.lua:317
 #: assets_dev/worlds/mm8/events/maps/out08.lua:319
 msgid "Enter the Balthazar Lair"
 msgstr "Entrar en la Guarida de Balthazar"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/out08.lua:309 assets_dev/worlds/mm8/events/maps/out08.lua:311 assets_dev/worlds/mm8/events/maps/out08.lua:321
 #: assets_dev/worlds/mm8/events/maps/out08.lua:323 assets_dev/worlds/mm8/events/maps/out08.lua:325 assets_dev/worlds/mm8/events/maps/out08.lua:327
 #: assets_dev/worlds/mm8/events/maps/out08.lua:329 assets_dev/worlds/mm8/events/maps/out08.lua:331
