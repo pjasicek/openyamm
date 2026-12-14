@@ -23,7 +23,9 @@ recovery, which counts from the press, so the rate of attacks is unchanged. Rule
 - **The one real difference** is the delay inside the recovery (about 0.1–0.4 s). The blow takes the target in reach
   at the blow, so a monster that steps away in that time is missed. Locking the target at the press is the
   alternative.
-- **Turn-based combat** keeps the immediate blow, as now.
+- **Turn-based combat** keeps melee and spells immediate. A solo bow or crossbow with visible arms reserves the
+  turn while drawing and fires at the clip's Release key. The draw follows the party speed setting and the shot
+  costs its full initiative. Attack during movement still ends movement.
 - **Built (2026-11-13):** the solo run is chosen at new game ("Solo run" on the party roster, or `--ruleset maw:solo`),
   saved, and gates the arms, the solo HUD and the action bar; see [HUD.md](HUD.md) "What is built". The talents read
   `GameplayScreenRuntime::soloRun()` and fill `ActionBarSlotKind::Talent` slots.

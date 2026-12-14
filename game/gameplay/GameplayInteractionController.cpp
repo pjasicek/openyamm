@@ -1165,7 +1165,7 @@ std::optional<std::string> soloPressOrderSpell(GameplayScreenRuntime &runtime, G
     config.partyPosition = {input.partyPosition.x, input.partyPosition.y, input.partyPosition.z};
     config.fallbackQuery = input.fallbackQuery;
     // A ready talent order above the spell keeps the swing or shot: the talent lands at its blow.
-    if (runtime.soloTalents())
+    if (runtime.soloTalents() && !runtime.turnBasedCombatRuntime().active())
     {
         config.useTalentOrder = [pMember](const std::string &talentId)
         {
@@ -3301,41 +3301,45 @@ GameplayInteractionController::updateWorldInteractionFrame(
             pWorldRuntime->pickPartyAttackTarget(currentInteractionPickRequest), currentInteractionPickRequest);
     };
 
-    // The prototype view model's swing: a melee attack starts it and lands at its blow, against what is in reach
-    // then (GameplayScreenRuntime::ViewModelLink). A swing under way takes further presses.
+    // Turn-based combat waits only for a solo bow or crossbow. Attack still ends movement and casts orders at once.
+    TurnBasedCombatRuntime &turns = runtime.turnBasedCombatRuntime();
     GameplayScreenRuntime::ViewModelLink &viewModel = runtime.viewModelLink();
-    const Character *pSpinner =
-        pWorldRuntime != nullptr && pWorldRuntime->party() != nullptr ? pWorldRuntime->party()->activeMember() : nullptr;
+    const Character *pAttacker = pParty != nullptr ? pParty->activeMember() : nullptr;
     if (attackActionDecision.shouldAttemptAttack)
     {
-        if (pSpinner != nullptr && ClassAbilities::whirlwindSpinning(*pSpinner))
+        if (pAttacker != nullptr && ClassAbilities::whirlwindSpinning(*pAttacker))
         {
             // A Whirlwind under way is the attack: the press waits (a fresh one says so).
             result.attackAttempted = true;
             if (attackActionDecision.pressedThisFrame)
             {
-                runtime.setStatusBarEvent(ClassAbilities::spinRefusal(*pSpinner).value_or(std::string()));
+                runtime.setStatusBarEvent(ClassAbilities::spinRefusal(*pAttacker).value_or(std::string()));
             }
         }
         else if (viewModel.swingWaiting)
         {
             result.attackAttempted = true;
         }
-        else if (viewModel.meleeSwings && hasReadyMember && !runtime.turnBasedCombatRuntime().active()
-                 && pWorldRuntime != nullptr && pWorldRuntime->party() != nullptr
-                 && pWorldRuntime->party()->activeMember() != nullptr
-                 && !GameMechanics::canTakeGameplayAction(*pWorldRuntime->party()->activeMember()))
+        else if (viewModel.meleeSwings && hasReadyMember && !turns.active() && pAttacker != nullptr
+                 && !GameMechanics::canTakeGameplayAction(*pAttacker))
         {
             // The active member is still recovering: the press waits (a held key retries), no swing is shown.
             result.attackAttempted = true;
         }
-        else if (viewModel.meleeSwings && hasReadyMember && !runtime.turnBasedCombatRuntime().active()
-                 && soloDragonBreathesNow())
+        else if (viewModel.meleeSwings && hasReadyMember && !turns.active() && soloDragonBreathesNow())
         {
             runPartyAttack(attackActionDecision, false);
         }
-        else if (viewModel.meleeSwings && hasReadyMember && !runtime.turnBasedCombatRuntime().active())
+        else if (viewModel.meleeSwings && hasReadyMember
+                 && (!turns.active() || (turns.canBeginPlayerAction(*pParty) && soloBowDrawn(runtime, pAttacker)
+                     && !pWorldRuntime->partyBreathFraction() && !pressOrderSpell())))
         {
+            // Hold the queue through the draw. The shot itself spends the turn at Release.
+            viewModel.turnBasedShot = turns.active();
+            if (viewModel.turnBasedShot)
+            {
+                turns.registerPendingAction();
+            }
             viewModel.swingWaiting = true;
             viewModel.blowReleased = false;
             viewModel.blowDirection.reset();
@@ -3344,11 +3348,9 @@ GameplayInteractionController::updateWorldInteractionFrame(
             viewModel.waitIsCast = false;
             viewModel.quickCastWaiting = false;
             result.attackAttempted = true;
-            const Party *pSwingParty = pWorldRuntime != nullptr ? pWorldRuntime->party() : nullptr;
-            const Character *pAttacker = pSwingParty != nullptr ? pSwingParty->activeMember() : nullptr;
             // An Attack whose battle orders cast a spell now (their conditions at the target, a blow or shot order
             // above it) shows that spell's cast; the orders still decide at the release what is done.
-            if (pAttacker != nullptr)
+            if (pAttacker != nullptr && !turns.active())
             {
                 const std::optional<std::string> spellName = pressOrderSpell();
                 viewModel.waitIsCast = spellName
@@ -3377,7 +3379,7 @@ GameplayInteractionController::updateWorldInteractionFrame(
                 const CharacterAttackMode mode = soloBowDrawn(runtime, pMember) ? CharacterAttackMode::Bow
                     : pMain != nullptr && pMain->skillGroup == "Blaster" ? CharacterAttackMode::Blaster
                                                                          : CharacterAttackMode::Melee;
-                viewModel.swingRecoverySeconds = attackRecoverySeconds(runtime, pSwingParty, *pMember, mode);
+                viewModel.swingRecoverySeconds = attackRecoverySeconds(runtime, pParty, *pMember, mode);
                 if (mode == CharacterAttackMode::Melee)
                 {
                     GameplayActionController::playMeleeSwingSound(
@@ -3398,6 +3400,15 @@ GameplayInteractionController::updateWorldInteractionFrame(
         && (viewModel.blowReleased || viewModel.swingWaitSeconds > SwingTimeoutSeconds))
     {
         viewModel.swingWaiting = false;
+        if (std::exchange(viewModel.turnBasedShot, false))
+        {
+            // A load can discard the turn while the arms are still drawing.
+            if (!turns.active() || !turns.hasPendingActions())
+            {
+                return result;
+            }
+            turns.resolvePendingAction();
+        }
         if (const std::optional<uint32_t> talentIndex = std::exchange(viewModel.talentAtBlow, std::nullopt))
         {
             const std::string status = useSoloTalent(runtime, spellService, standardHoverInput, targetQueries,

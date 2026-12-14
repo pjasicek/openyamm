@@ -4,6 +4,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayActionController.h"
 #include "game/gameplay/GameplayInputController.h"
+#include "game/gameplay/GameplayInteractionController.h"
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/GameRules.h"
@@ -237,6 +238,116 @@ public:
 
     int casts = 0;
 };
+}
+
+TEST_CASE("solo turn-based bow reserves the turn until the arms release one shot")
+{
+    using namespace OpenYAMM;
+    using namespace OpenYAMM::Game;
+    struct BowWorld : Tests::PartySpellTestWorldRuntime
+    {
+        bool worldInspectModeActive() const override
+        {
+            return true;
+        }
+
+        GameplayPartyAttackFrameInput buildPartyAttackFrameInput(const GameplayWorldPickRequest &) const override
+        {
+            return {.enabled = true, .defaultRangedTarget = {1000, 0, 0}};
+        }
+
+        bool spawnPartyAttackProjectile(const GameplayPartyAttackProjectileRequest &request) override
+        {
+            CHECK(request.turnBasedPendingAction);
+            ++shots;
+            return true;
+        }
+
+        int shots = 0;
+    } world;
+
+    const std::filesystem::path root = OPENYAMM_SOURCE_DIR;
+    Engine::AssetFileSystem assets;
+    REQUIRE(assets.initialize(root, root / "assets_dev", Engine::AssetScaleTier::X1));
+    GameDataLoader loader;
+    REQUIRE(loader.loadForHeadlessGameplay(assets));
+    GameDataRepository data;
+    data.bind(loader);
+    PartySeed seed = Tests::createSpellRegressionPartySeed();
+    seed.members.resize(1);
+    Party party;
+    party.seed(seed);
+    party.setSoloRun(true);
+    Character &hero = *party.member(0);
+    hero.equipment.mainHand = 0;
+    hero.equipment.bow = 56;
+    hero.skills["Bow"] = {"Bow", 1, SkillMastery::Normal};
+    world.bindParty(&party);
+    GameSession session;
+    session.bindDataRepository(&data);
+    session.bindActiveWorldRuntime(&world);
+    RulesetSelection rules;
+    rules.options.soloRun = true;
+    session.setRuleset(rules);
+    GameplayScreenRuntime &screen = session.gameplayScreenRuntime();
+    GameSettings settings;
+    screen.bindSettings(&settings);
+    StartingSceneAdapter scene;
+    screen.bindSceneAdapter(&scene);
+    TurnBasedCombatRuntime &turns = session.turnBasedCombatRuntime();
+    REQUIRE(turns.begin(party, nullptr));
+    turns.update(&party, nullptr, 0.6f);
+    REQUIRE(turns.canBeginPlayerAction(party));
+    GameplayScreenRuntime::ViewModelLink &arms = screen.viewModelLink();
+    arms.meleeSwings = true;
+    const auto frame = [&](bool attack)
+    {
+        GameplayInputFrame input = {};
+        input.screenWidth = 1600;
+        input.screenHeight = 900;
+        input.actions[keyboardActionIndex(KeyboardAction::Attack)].held = attack;
+        GameplayInteractionController::updateWorldInteractionFrame(session.gameplayScreenState(),
+            session.overlayInteractionState(), screen, session.gameplaySpellService(), input, {}, false);
+    };
+
+    frame(true);
+    CHECK(world.shots == 0);
+    REQUIRE(arms.swingWaiting);
+    CHECK_FALSE(screen.passTurnBasedTurn());
+    CHECK_FALSE(turns.canToggleOff(party));
+    CHECK_FALSE(turns.canBeginPlayerAction(party));
+    frame(false);
+    frame(true);
+    CHECK(world.shots == 0);
+    SUBCASE("the animation reaches Release")
+    {
+        arms.swingWaitSeconds = 1.1f;
+        arms.blowReleased = true;
+    }
+    SUBCASE("a missing animation signal cannot stall the turn")
+    {
+        arms.swingWaitSeconds = 2.1f;
+    }
+    SUBCASE("a discarded turn cannot fire in the new scene")
+    {
+        turns.leaveMap();
+        arms.blowReleased = true;
+        frame(false);
+        CHECK_FALSE(arms.swingWaiting);
+        CHECK(world.shots == 0);
+        return;
+    }
+    frame(false);
+    CHECK_FALSE(arms.swingWaiting);
+    CHECK_FALSE(turns.hasPendingActions());
+    // The full 100-tick bow recovery spends the 98 initiative left after the hero's opening 2 ticks.
+    REQUIRE(turns.stage() == TurnBasedCombatStage::Movement);
+    REQUIRE(turns.queue().size() == 1);
+    CHECK(turns.queue().front().initiative == 2);
+    frame(true);
+    CHECK_FALSE(arms.swingWaiting);
+    frame(false);
+    CHECK(world.shots == 1);
 }
 
 TEST_CASE("quick cast attacks instead when the quick spell lacks mana or a target")

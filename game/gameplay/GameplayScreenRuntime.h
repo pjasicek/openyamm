@@ -650,6 +650,7 @@ public:
         bool meleeSwings = false;
         uint32_t swingSerial = 0;
         bool swingWaiting = false;
+        bool turnBasedShot = false;
         // A solo run's weapon cycling (KeyboardAction::NextWeapon and PreviousWeapon, the action bar's swap slot): the
         // bow is drawn instead of the melee weapon and Attack shoots, even at melee range. Transient: a loaded game
         // starts with the melee weapon. The tick of the last change keeps one turn of the wheel to one change.
