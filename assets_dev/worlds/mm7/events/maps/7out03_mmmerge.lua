@@ -1,19 +1,11 @@
 -- MMMerge supplement: Erathia transport and scavenger advertisement triggers.
 
 RegisterMapOnLoadEvent(65005, "MMMerge Erathia contest transport", function()
+    evt.ClearTransportRouteOverride(462, 4) -- Older saves put the ship's route on Royal Steeds.
     if IsQBitSet(QBit(519)) then -- Finished Scavenger Hunt
-        evt.SetTransportRouteOverride(462, 4, {
-            destinationName = "Bracada Desert",
-            mapFileName = "7Out06.odm",
-            daysAvailable = {false, false, true, false, false, false, false},
-            travelDays = 6,
-            x = 19171,
-            y = -19722,
-            z = 193,
-            directionDegrees = 180,
-        })
+        evt.ClearTransportRouteOverride(486, 4) -- Lady Catherine resumes her regular Bracada sailing.
     else
-        evt.SetTransportRouteOverride(462, 4, {
+        evt.SetTransportRouteOverride(486, 4, {
             destinationName = "Emerald Island",
             mapFileName = "7Out01.odm",
             daysAvailable = {false, false, true, false, false, false, false},

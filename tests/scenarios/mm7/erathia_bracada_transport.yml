@@ -1,0 +1,28 @@
+id: mm7.erathia_bracada_transport
+title: MM7 Erathia - the Scavenger Hunt changes the ship's destination and leaves the coach at Bracada's stables
+world: mm7
+mode: faithful
+tags: [mm7, houses, transport, regression]
+steps:
+  - new_game_flow:
+      start_map: 7out02.odm
+      party:
+        gold: 1000
+        food: 20
+        members:
+          - {name: Hilda, class: Knight, level: 1, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - setup_shortcut: {kind: set_qbit, id: 519}
+  - load_map: {map: 7out03.odm}
+  - advance_game_time: {hours: 48}
+  - execute_event: {id: 9}
+  - select_topic: {match_label: "3 days to The Bracada Desert for 75 gold"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: 7out06.odm, party_position: {x: 8923, y: 17191, facing: 512}}
+  # Back to Erathia on the following Wednesday for Lady Catherine.
+  - load_map: {map: 7out03.odm}
+  - advance_game_time: {hours: 96}
+  - execute_event: {id: 11}
+  - select_topic: {match_label: "6 days to The Bracada Desert for 100 gold"}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: 7out06.odm, party_position: {x: 19171, y: -19722, facing: 1024}}

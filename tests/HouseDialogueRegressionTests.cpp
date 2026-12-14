@@ -1645,7 +1645,7 @@ TEST_CASE("persistent lua runtime travel state survives save data round trip")
     runtimeState.savedLocations["TempleInABottleReturn"] = location;
 
     OpenYAMM::Game::EventRuntimeState::TransportRouteOverride route = {};
-    route.houseId = 462;
+    route.houseId = 486;
     route.routeIndex = 4;
     route.destinationName = "Emerald Island";
     route.mapFileName = "7Out01.odm";
@@ -1679,7 +1679,7 @@ TEST_CASE("persistent lua runtime travel state survives save data round trip")
     CHECK_EQ(loadedState.savedLocations.at("TempleInABottleReturn").mapName, "7out03.odm");
     CHECK_EQ(loadedState.savedLocations.at("TempleInABottleReturn").x, 101);
 
-    const uint64_t routeKey = OpenYAMM::Game::EventRuntime::transportRouteOverrideKey(462, 4);
+    const uint64_t routeKey = OpenYAMM::Game::EventRuntime::transportRouteOverrideKey(486, 4);
     REQUIRE(loadedState.transportRouteOverrides.contains(routeKey));
     CHECK_EQ(loadedState.transportRouteOverrides.at(routeKey).mapFileName, "7Out01.odm");
     CHECK_EQ(loadedState.transportRouteOverrides.at(routeKey).daysAvailable[2], true);

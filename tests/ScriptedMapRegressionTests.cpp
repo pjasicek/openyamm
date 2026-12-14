@@ -5228,35 +5228,26 @@ TEST_CASE("mm7 erathia mmmerge transport route switches contest destination")
     REQUIRE_MESSAGE(localEventProgram.has_value(), error.c_str());
 
     OpenYAMM::Game::EventRuntime eventRuntime = {};
-    const uint64_t routeKey = OpenYAMM::Game::EventRuntime::transportRouteOverrideKey(462, 4);
+    const uint64_t coachKey = OpenYAMM::Game::EventRuntime::transportRouteOverrideKey(462, 4);
+    const uint64_t shipKey = OpenYAMM::Game::EventRuntime::transportRouteOverrideKey(486, 4);
 
-    OpenYAMM::Game::Party firstVisitParty = makeScriptedRegressionParty();
-    OpenYAMM::Game::EventRuntimeState firstVisitState = {};
-    REQUIRE(eventRuntime.buildOnLoadState(localEventProgram, std::nullopt, std::nullopt, firstVisitState, &firstVisitParty));
-    REQUIRE(firstVisitState.transportRouteOverrides.contains(routeKey));
+    OpenYAMM::Game::Party party = makeScriptedRegressionParty();
+    OpenYAMM::Game::EventRuntimeState state = {};
+    state.transportRouteOverrides[coachKey].mapFileName = "7Out01.odm";
+    REQUIRE(eventRuntime.executeOnLoadEvents(localEventProgram, std::nullopt, state, &party));
+    CHECK_FALSE(state.transportRouteOverrides.contains(coachKey));
+    REQUIRE(state.transportRouteOverrides.contains(shipKey));
     const OpenYAMM::Game::EventRuntimeState::TransportRouteOverride &emeraldRoute =
-        firstVisitState.transportRouteOverrides.at(routeKey);
+        state.transportRouteOverrides.at(shipKey);
     CHECK_EQ(emeraldRoute.mapFileName, "7Out01.odm");
     CHECK_EQ(emeraldRoute.destinationName, "Emerald Island");
     CHECK_EQ(emeraldRoute.x, 12552);
     CHECK_EQ(emeraldRoute.directionDegrees, 90);
 
-    OpenYAMM::Game::Party completedContestParty = makeScriptedRegressionParty();
-    completedContestParty.campaign().setQuestBit(519, true);
-    OpenYAMM::Game::EventRuntimeState completedContestState = {};
-    REQUIRE(eventRuntime.buildOnLoadState(
-        localEventProgram,
-        std::nullopt,
-        std::nullopt,
-        completedContestState,
-        &completedContestParty));
-    REQUIRE(completedContestState.transportRouteOverrides.contains(routeKey));
-    const OpenYAMM::Game::EventRuntimeState::TransportRouteOverride &bracadaRoute =
-        completedContestState.transportRouteOverrides.at(routeKey);
-    CHECK_EQ(bracadaRoute.mapFileName, "7Out06.odm");
-    CHECK_EQ(bracadaRoute.destinationName, "Bracada Desert");
-    CHECK_EQ(bracadaRoute.x, 19171);
-    CHECK_EQ(bracadaRoute.directionDegrees, 180);
+    party.campaign().setQuestBit(519, true);
+    REQUIRE(eventRuntime.executeOnLoadEvents(localEventProgram, std::nullopt, state, &party));
+    CHECK_FALSE(state.transportRouteOverrides.contains(coachKey));
+    CHECK_FALSE(state.transportRouteOverrides.contains(shipKey));
 }
 
 TEST_CASE("mm7 small house mmmerge refill restores cube and blaster monster drops")
