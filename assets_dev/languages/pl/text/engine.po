@@ -108997,6 +108997,20 @@ msgstr "Ładunek wybucha!"
 msgid "EMP!"
 msgstr "EMP!"
 
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1546
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know the {skill} skill to learn this spell."
+msgstr ""
+"Księga zaklęć. Weź księgę i kliknij lewym przyciskiem myszy portret swojej postaci w ekwipunku. Aby nauczyć się tego zaklęcia, postać musi mieć umiejętność {skill}."
+
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1550
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know {mastery} {skill} to learn this spell."
+msgstr ""
+"Księga zaklęć. Weź księgę i kliknij lewym przyciskiem myszy portret swojej postaci w ekwipunku. Aby nauczyć się tego zaklęcia, postać musi mieć umiejętność {skill} na poziomie {mastery}."
+
 # machine translation (Claude), review
 #: game/items/InventoryItemUseRuntime.cpp:600
 msgid "That player is {condition}"

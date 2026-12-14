@@ -108765,6 +108765,20 @@ msgstr "¡La carga estalla!"
 msgid "EMP!"
 msgstr "¡PEM!"
 
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1546
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know the {skill} skill to learn this spell."
+msgstr ""
+"Un libro de hechizos. Recoge el libro y haz clic izquierdo en el retrato de tu personaje en el inventario. Para aprender este hechizo, tu personaje debe tener la habilidad {skill}."
+
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1550
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know {mastery} {skill} to learn this spell."
+msgstr ""
+"Un libro de hechizos. Recoge el libro y haz clic izquierdo en el retrato de tu personaje en el inventario. Para aprender este hechizo, tu personaje debe tener la habilidad {skill} de nivel {mastery}."
+
 # machine translation (Claude), review
 #: game/items/InventoryItemUseRuntime.cpp:600
 msgid "That player is {condition}"

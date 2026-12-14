@@ -6931,9 +6931,22 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
             rulesetLines.insert(rulesetLines.end(), comparison.begin(), comparison.end());
         }
     }
-    const std::string itemDescription = showBrokenOnly || showUnidentifiedOnly
-        ? std::string {}
-        : Engine::localizeKnown(itemRules.itemDescription(resolvedItemState, pViewer).value_or(pItemDefinition->notes));
+    std::string itemDescription;
+    if (!showBrokenOnly && !showUnidentifiedOnly)
+    {
+        if (const std::optional<std::string> text = itemRules.itemDescription(resolvedItemState, pViewer))
+        {
+            itemDescription = Engine::localizeKnown(*text);
+        }
+        else if (const auto book = InventoryItemUseRuntime::spellbookDescription(*pItemDefinition))
+        {
+            itemDescription = *book;
+        }
+        else
+        {
+            itemDescription = Engine::localizeKnown(pItemDefinition->notes);
+        }
+    }
     const std::string itemStatusText = showBrokenOnly
         ? Engine::tr("Broken item")
         : (showUnidentifiedOnly ? Engine::tr("Not identified") : std::string {});

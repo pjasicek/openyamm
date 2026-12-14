@@ -106127,6 +106127,20 @@ msgstr "充能爆掉了！"
 msgid "EMP!"
 msgstr "电磁脉冲！"
 
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1546
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know the {skill} skill to learn this spell."
+msgstr ""
+"魔法书。拿起这本书，在物品栏中用鼠标左键点击角色画像。角色必须掌握{skill}技能才能学会此法术。"
+
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1550
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know {mastery} {skill} to learn this spell."
+msgstr ""
+"魔法书。拿起这本书，在物品栏中用鼠标左键点击角色画像。角色的{skill}技能必须达到{mastery}级才能学会此法术。"
+
 # imported from zh-cn-todo.po
 #: game/items/InventoryItemUseRuntime.cpp:600
 msgid "That player is {condition}"

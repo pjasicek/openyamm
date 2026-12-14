@@ -83773,6 +83773,16 @@ msgstr ""
 msgid "EMP!"
 msgstr ""
 
+#: game/items/InventoryItemUseRuntime.cpp:1546
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know the {skill} skill to learn this spell."
+msgstr ""
+
+#: game/items/InventoryItemUseRuntime.cpp:1550
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know {mastery} {skill} to learn this spell."
+msgstr ""
+
 #: game/items/InventoryItemUseRuntime.cpp:600
 msgid "That player is {condition}"
 msgstr ""

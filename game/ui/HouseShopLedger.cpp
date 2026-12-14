@@ -1,5 +1,6 @@
 #include "game/ui/HouseShopLedger.h"
 
+#include "game/items/InventoryItemUseRuntime.h"
 #include "game/party/SpellSchool.h"
 #include "game/tables/ItemTable.h"
 
@@ -18,8 +19,6 @@ namespace OpenYAMM::Game
 namespace
 {
 using Rect = GameplayResolvedHudLayoutElement;
-
-constexpr int SpellsPerSchool = 11;
 
 // The ten magic schools' tabs by school skill; a spellbook belongs to its spell's school (SpellSchool).
 constexpr std::array<std::pair<std::string_view, HouseShopLedgerCategory>, 10> SchoolCategories = {{
@@ -175,14 +174,10 @@ std::string houseShopLedgerSpellbookLine(const ItemDefinition &definition)
         return {};
     }
 
-    // MM6-MM8 spells by their place in the school: 1-4 Normal, 5-7 Expert, 8-10 Master, 11 Grandmaster. Every school
-    // range starts one after a multiple of eleven (Arcane at 133), so the place is the id modulo eleven.
-    const int place = (spellTierSlot(*spell) - 1) % SpellsPerSchool + 1;
-    const char *pMastery = place <= 4 ? "Normal" : place <= 7 ? "Expert" : place <= 10 ? "Master" : "Grandmaster";
-    const std::string skill = std::string(houseShopLedgerCategoryLabel(*houseShopLedgerSpellSchoolOf(definition)))
-        + " Magic";
+    const std::string mastery = masteryDisplayName(InventoryItemUseRuntime::requiredMasteryForSpell(*spell));
+    const std::string skill = displaySkillName(*resolveMagicSkillName(*spell));
     return Engine::tr("{skill} - {mastery}",
-                      {{"skill", Engine::localize(skill, "skill")}, {"mastery", Engine::localize(pMastery, "mastery")}});
+                      {{"skill", Engine::localize(skill, "skill")}, {"mastery", Engine::localize(mastery, "mastery")}});
 }
 
 HouseShopLedgerCategory houseShopLedgerCategoryOf(const ItemDefinition &definition)

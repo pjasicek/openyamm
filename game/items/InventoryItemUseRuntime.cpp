@@ -790,7 +790,21 @@ std::string applyDeckOfFateReward(Character &member, float gameMinutes)
     return {};
 }
 
-SkillMastery requiredMasteryForSpell(uint32_t spellId)
+InventoryItemUseResult makeFailure(
+    InventoryItemUseAction action,
+    const std::string &statusText,
+    std::optional<SpeechId> speechId = std::nullopt)
+{
+    InventoryItemUseResult result = {};
+    result.handled = true;
+    result.action = action;
+    result.statusText = statusText;
+    result.speechId = speechId;
+    return result;
+}
+}
+
+SkillMastery InventoryItemUseRuntime::requiredMasteryForSpell(uint32_t spellId)
 {
     // Standard lets novices learn Finger of Death. MAW keeps the Master requirement of its Dark Grasp slot.
     if (isSpellId(spellId, SpellId::FingerOfDeath) && &boundGameRules() == &standardGameRules())
@@ -838,20 +852,6 @@ SkillMastery requiredMasteryForSpell(uint32_t spellId)
     }
 
     return SkillMastery::Grandmaster;
-}
-
-InventoryItemUseResult makeFailure(
-    InventoryItemUseAction action,
-    const std::string &statusText,
-    std::optional<SpeechId> speechId = std::nullopt)
-{
-    InventoryItemUseResult result = {};
-    result.handled = true;
-    result.action = action;
-    result.statusText = statusText;
-    result.speechId = speechId;
-    return result;
-}
 }
 
 float InventoryItemUseRuntime::potionDurationSeconds(const Party &party, const PotionEffectTable &effects, int power)
@@ -1529,6 +1529,27 @@ std::optional<uint32_t> InventoryItemUseRuntime::spellbookSpellId(const ItemDefi
 
     const std::optional<uint32_t> spellId = tryParseSpellId(itemDefinition);
     return spellId && resolveMagicSkillName(*spellId) ? spellId : std::nullopt;
+}
+
+std::optional<std::string> InventoryItemUseRuntime::spellbookDescription(const ItemDefinition &itemDefinition)
+{
+    const std::optional<uint32_t> spellId = spellbookSpellId(itemDefinition);
+    if (!spellId)
+    {
+        return std::nullopt;
+    }
+
+    const std::string skill = Engine::localize(displaySkillName(*resolveMagicSkillName(*spellId)), "skill");
+    const SkillMastery mastery = requiredMasteryForSpell(*spellId);
+    if (mastery == SkillMastery::Normal)
+    {
+        return Engine::tr("A spell book. Pick up the book and left-click your character's picture in the inventory. "
+                          "Your character must know the {skill} skill to learn this spell.", {{"skill", skill}});
+    }
+
+    return Engine::tr("A spell book. Pick up the book and left-click your character's picture in the inventory. "
+                      "Your character must know {mastery} {skill} to learn this spell.",
+                      {{"mastery", Engine::localize(masteryDisplayName(mastery), "mastery")}, {"skill", skill}});
 }
 
 SpellbookLearnCheck InventoryItemUseRuntime::checkSpellbookLearn(const Character &member, uint32_t spellId)

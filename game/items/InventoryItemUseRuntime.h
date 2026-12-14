@@ -136,6 +136,8 @@ class InventoryItemUseRuntime
 public:
     // The spell a spellbook teaches; none for other items.
     static std::optional<uint32_t> spellbookSpellId(const ItemDefinition &itemDefinition);
+    static SkillMastery requiredMasteryForSpell(uint32_t spellId);
+    static std::optional<std::string> spellbookDescription(const ItemDefinition &itemDefinition);
     static SpellbookLearnCheck checkSpellbookLearn(const Character &member, uint32_t spellId);
     // One entry per party member, in portrait order; empty for items that are not spellbooks.
     static std::vector<SpellbookKnowledge> spellbookKnowledge(const Party &party, const ItemDefinition &itemDefinition);

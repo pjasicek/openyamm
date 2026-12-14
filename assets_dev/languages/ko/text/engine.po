@@ -94200,6 +94200,20 @@ msgstr "충전물이 폭발합니다!"
 msgid "EMP!"
 msgstr "전자기 펄스!"
 
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1546
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know the {skill} skill to learn this spell."
+msgstr ""
+"마법서입니다. 책을 집어 든 뒤 인벤토리 화면에서 캐릭터 그림을 왼쪽 클릭하십시오. 이 주문을 배우려면 {skill} 기술을 알아야 합니다."
+
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1550
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know {mastery} {skill} to learn this spell."
+msgstr ""
+"마법서입니다. 책을 집어 든 뒤 인벤토리 화면에서 캐릭터 그림을 왼쪽 클릭하십시오. 이 주문을 배우려면 {skill} 기술이 {mastery} 등급 이상이어야 합니다."
+
 #: game/items/InventoryItemUseRuntime.cpp:600
 msgid "That player is {condition}"
 msgstr "해당 캐릭터는 {condition} 상태입니다."

@@ -423,6 +423,30 @@ TEST_CASE("inventory item use spellbook fails without required mastery and prese
     CHECK(result.speechId == OpenYAMM::Game::SpeechId::CantLearnSpell);
 }
 
+TEST_CASE("spellbook descriptions use the learning mastery across worlds and rulesets")
+{
+    using namespace OpenYAMM::Game;
+    const ItemTable &items = requireRegressionGameData().itemTable;
+    const auto description = [&items](uint32_t itemId)
+    {
+        const ItemDefinition *pBook = items.get(itemId);
+        REQUIRE(pBook != nullptr);
+        return InventoryItemUseRuntime::spellbookDescription(*pBook).value_or("");
+    };
+
+    CHECK(description(1903).find("know the Fire Magic skill") != std::string::npos);
+    CHECK(description(405).find("know Expert Fire Magic") != std::string::npos);
+    CHECK(description(1209).find("know Master Fire Magic") != std::string::npos);
+    CHECK(description(2234).find("know Grandmaster Arcane Magic") != std::string::npos);
+    CHECK(description(2260).find("know the Dark Magic skill") != std::string::npos);
+    CHECK(description(1).empty());
+
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    bindGameRules(&rules.gameRules());
+    CHECK(description(2260).find("know Master Dark Magic") != std::string::npos);
+    bindGameRules(nullptr);
+}
+
 TEST_CASE("spellbook knowledge markers follow the learning rule for each member")
 {
     using OpenYAMM::Game::SkillMastery;

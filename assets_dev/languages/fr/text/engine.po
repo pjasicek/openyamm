@@ -108721,6 +108721,20 @@ msgstr "La charge explose !"
 msgid "EMP!"
 msgstr "IEM !"
 
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1546
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know the {skill} skill to learn this spell."
+msgstr ""
+"Un livre de sorts. Prenez le livre et faites un clic gauche sur le portrait de votre personnage dans l’inventaire. Pour apprendre ce sort, votre personnage doit posséder la compétence {skill}."
+
+# machine translation (Codex), review
+#: game/items/InventoryItemUseRuntime.cpp:1550
+msgid ""
+"A spell book. Pick up the book and left-click your character's picture in the inventory. Your character must know {mastery} {skill} to learn this spell."
+msgstr ""
+"Un livre de sorts. Prenez le livre et faites un clic gauche sur le portrait de votre personnage dans l’inventaire. Pour apprendre ce sort, votre personnage doit posséder la compétence {skill} au rang {mastery}."
+
 # machine translation (Claude), review
 #: game/items/InventoryItemUseRuntime.cpp:600
 msgid "That player is {condition}"
