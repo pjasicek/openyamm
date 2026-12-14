@@ -9261,11 +9261,11 @@ msgstr "遏制尼根山的瘟疫。猎杀感染者，放过健康的市民。"
 
 #: assets_dev/engine/layers/rise_of_baa/quests.txt:33
 msgid "Defeat the Ritualist of Baa and the occupation force in the Barrow Downs."
-msgstr "击败古墓丘陵的羊鸣教仪式师和占领军。"
+msgstr "击败丘陵地的羊鸣教仪式师和占领军。"
 
 #: assets_dev/engine/layers/rise_of_baa/quests.txt:34
 msgid "Contain the plague in the Barrow Downs. Hunt down the infected and spare the healthy townsfolk."
-msgstr "遏制古墓丘陵的瘟疫。猎杀感染者，放过健康的市民。"
+msgstr "遏制丘陵地的瘟疫。猎杀感染者，放过健康的市民。"
 
 #: assets_dev/engine/layers/rise_of_baa/quests.txt:35
 msgid "Defeat the Lieutenant of Baa and his patrol in southeastern Tatalia."
