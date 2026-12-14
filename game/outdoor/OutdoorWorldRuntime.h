@@ -71,6 +71,7 @@ class StandardItemEnchantTable;
 class SpecialItemEnchantTable;
 class WorldFxSystem;
 class OutdoorPartyRuntime;
+class ActorTargetGroups;
 
 class OutdoorWorldRuntime : public ISceneEventContext, public IGameplayWorldRuntime
 {
@@ -2215,7 +2216,8 @@ private:
         bool active,
         float partyX,
         float partyY,
-        float partyZ) const;
+        float partyZ,
+        ActorTargetGroups &targetGroups) const;
     // An actor's MM9 placement: a map actor's from the map, a runtime spawn's its own; none for MM9's defaults.
     const Mm9AiPlacementRecord *mm9PlacementRecord(size_t actorIndex) const;
     // How far an MM9 monster on its loop senses the party (its placement's sight and hearing, doubled after contact);

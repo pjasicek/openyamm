@@ -551,7 +551,10 @@ TEST_CASE("guard orders follow live allegiance and only the assigned enemy group
     CHECK_FALSE(service.resolveActorTargetPolicy(guard, soldier, &orders).canTarget);
     soldier.hostileToParty = true;
     groups.add(3, soldier);
-    CHECK_FALSE(groups.restrictedTargets(guard, service, &orders).has_value());
+    const auto enemies = groups.restrictedTargets(guard, service, &orders);
+    REQUIRE(enemies.has_value());
+    REQUIRE(enemies->size() == 1);
+    CHECK(enemies->front() == 3);
     soldier.group = 123125;
     CHECK_FALSE(service.resolveActorTargetPolicy(guard, soldier, &orders).canTarget);
     soldier.group = 123124 & 0x7FFF;
@@ -584,7 +587,10 @@ TEST_CASE("a peaceful pack only checks individual targets until a relation chang
     feud.add(0, monster);
     feud.add(1, other);
     REQUIRE(service.resolveActorTargetPolicy(monster, other, &overrides).canTarget);
-    CHECK_FALSE(feud.restrictedTargets(monster, service, &overrides).has_value());
+    const auto enemies = feud.restrictedTargets(monster, service, &overrides);
+    REQUIRE(enemies.has_value());
+    REQUIRE(enemies->size() == 1);
+    CHECK(enemies->front() == 1);
     REQUIRE(feud.restrictedTargets(other, service, &overrides).has_value());
     other.lastActorAttackerId = monster.actorId;
     CHECK_FALSE(feud.restrictedTargets(other, service, &overrides).has_value());
@@ -603,7 +609,7 @@ TEST_CASE("group filtering preserves every eligible target in map order, includi
     }));
     GameplayActorService service;
     service.bindTables(&table, nullptr);
-    std::vector<GameplayActorTargetPolicyState> actors(9);
+    std::vector<GameplayActorTargetPolicyState> actors(12);
     for (size_t i = 0; i < actors.size(); ++i)
     {
         actors[i].actorId = uint32_t(i);
@@ -618,6 +624,9 @@ TEST_CASE("group filtering preserves every eligible target in map order, includi
     actors[6].controlMode = GameplayActorControlMode::Enslaved;
     actors[7].controlMode = GameplayActorControlMode::ControlUndead;
     actors[8].lastActorAttackerId = actors[2].actorId;
+    actors[9].monsterId = 4;
+    actors[9].group = 7;
+    actors[11].monsterId = 4;
 
     ActorTargetGroups groups;
     for (size_t i = 0; i < actors.size(); ++i)
@@ -627,7 +636,8 @@ TEST_CASE("group filtering preserves every eligible target in map order, includi
     for (size_t i = 0; i < actors.size(); ++i)
     {
         const auto restricted = groups.restrictedTargets(actors[i], service, nullptr);
-        if (i != 0)
+        if (actors[i].controlMode != GameplayActorControlMode::None
+            || actors[i].petKind != SummonedPetKind::None || actors[i].lastActorAttackerId)
         {
             CHECK_FALSE(restricted.has_value());
             continue;
@@ -2862,7 +2872,17 @@ TEST_CASE("compact background stands preserve idle clocks and the order of full 
 {
     GameplayActorAiSystem system;
     ActorAiFrameFacts frame = makeFrame();
-    frame.fixedStepSeconds = 1.0f / 128.0f;
+    SUBCASE("real time") {}
+    SUBCASE("monsters approach")
+    {
+        frame.turnBased.mode = OpenYAMM::Game::ActorTurnBasedMode::MoveOnly;
+    }
+    SUBCASE("a monster has an action grant")
+    {
+        frame.turnBased.mode = OpenYAMM::Game::ActorTurnBasedMode::Hold;
+        frame.turnBased.actionGrantActorIndices = {11};
+    }
+    frame.activeActors = {makeEngagedMeleeActor(0.0f)};
     OpenYAMM::Game::BackgroundIdleSteps idle;
     ActorAiFrameFacts reference = frame;
     for (size_t index = 0; index < 5; ++index)
@@ -2881,7 +2901,6 @@ TEST_CASE("compact background stands preserve idle clocks and the order of full 
             frame.backgroundActors.push_back(actor);
         }
     }
-    frame.activeActors = reference.activeActors = {makeActor(5, 100)};
     const auto full = system.updateActors(reference);
     const auto compact = system.updateActors(frame);
     REQUIRE_EQ(full.actorUpdates.size(), 6);
@@ -2895,6 +2914,7 @@ TEST_CASE("compact background stands preserve idle clocks and the order of full 
         CHECK(pActual->state.motionState == expected.state.motionState);
         CHECK(pActual->state.actionSeconds == expected.state.actionSeconds);
         CHECK(pActual->state.idleDecisionSeconds == expected.state.idleDecisionSeconds);
+        CHECK(pActual->state.idleDecisionCount == expected.state.idleDecisionCount);
         CHECK(pActual->animation.animationState == expected.animation.animationState);
         CHECK(pActual->animation.animationTimeTicks == expected.animation.animationTimeTicks);
         CHECK(pActual->movementIntent.action == expected.movementIntent.action);
@@ -2902,8 +2922,6 @@ TEST_CASE("compact background stands preserve idle clocks and the order of full 
     }
     CHECK(idle.next(compact) == nullptr);
     CHECK_FALSE(idle.hold(1, frame, ActorAiAnimationState::Walking, 0.5f, 0));
-    frame.turnBased.mode = OpenYAMM::Game::ActorTurnBasedMode::Hold;
-    CHECK_FALSE(idle.hold(1, frame, ActorAiAnimationState::Standing, 0.5f, 0));
 }
 
 TEST_CASE("shared actor AI fidgets and vocalizes on decisions in active and background paths")

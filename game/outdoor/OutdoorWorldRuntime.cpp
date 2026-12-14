@@ -10,6 +10,7 @@
 #include "game/party/PlaythroughStatistics.h"
 #include "game/gameplay/Mm9ActorRules.h"
 #include "game/gameplay/ActorAiTrace.h"
+#include "game/gameplay/ActorTargetGroups.h"
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/gameplay/ScriptedActorMoves.h"
 #include "game/gameplay/ActorVocalizationRules.h"
@@ -4199,7 +4200,8 @@ std::vector<OutdoorCombatTargetCandidate> buildCombatTargetCandidates(
     const GameplayActorService *pGameplayActorService,
     const OutdoorWorldRuntime::MapActorState &actor,
     size_t actorIndex,
-    const std::vector<OutdoorWorldRuntime::MapActorState> &mapActors)
+    const std::vector<OutdoorWorldRuntime::MapActorState> &mapActors,
+    std::optional<std::span<const size_t>> restricted = std::nullopt)
 {
     std::vector<OutdoorCombatTargetCandidate> candidates;
 
@@ -4208,10 +4210,12 @@ std::vector<OutdoorCombatTargetCandidate> buildCombatTargetCandidates(
         return candidates;
     }
 
-    candidates.reserve(mapActors.size() > 0 ? mapActors.size() - 1 : 0);
+    const size_t count = restricted ? restricted->size() : mapActors.size();
+    candidates.reserve(count);
 
-    for (size_t otherActorIndex = 0; otherActorIndex < mapActors.size(); ++otherActorIndex)
+    for (size_t i = 0; i < count; ++i)
     {
+        const size_t otherActorIndex = restricted ? (*restricted)[i] : i;
         if (otherActorIndex == actorIndex)
         {
             continue;
@@ -11350,6 +11354,19 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
     facts.activeActors.reserve(activeCount);
     facts.backgroundActors.reserve(m_mapActors.size() - activeCount);
 
+    ActorTargetGroups targetGroups;
+    if (activeCount > 1)
+    {
+        // Inactive monsters can still be targets. A single chooser uses the direct scan.
+        for (size_t i = 0; i < m_mapActors.size(); ++i)
+        {
+            if (!isActorUnavailableForCombat(m_mapActors[i]))
+            {
+                targetGroups.add(i, buildGameplayActorTargetPolicyState(m_mapActors[i]));
+            }
+        }
+    }
+
     // Actors of one kind usually share attack clips. Scope the cache to this step so changes to the sprite
     // table, model bindings or modifiers are picked up immediately on the next step.
     struct AttackTimings
@@ -11393,7 +11410,7 @@ ActorAiFrameFacts OutdoorWorldRuntime::collectOutdoorActorAiFrameFacts(
         }
         const ActorPartyBody body = actorPartyBody(actor, partyX, partyY, partyZ);
         std::optional<ActorAiFacts> actorFacts =
-            collectOutdoorActorAiFacts(actorIndex, active, body.x, body.y, body.footZ);
+            collectOutdoorActorAiFacts(actorIndex, active, body.x, body.y, body.footZ, targetGroups);
 
         if (!actorFacts)
         {
@@ -11491,7 +11508,8 @@ std::optional<ActorAiFacts> OutdoorWorldRuntime::collectOutdoorActorAiFacts(
     bool active,
     float partyX,
     float partyY,
-    float partyZ) const
+    float partyZ,
+    ActorTargetGroups &targetGroups) const
 {
     if (actorIndex >= m_mapActors.size() || m_pMonsterTable == nullptr)
     {
@@ -11544,14 +11562,14 @@ std::optional<ActorAiFacts> OutdoorWorldRuntime::collectOutdoorActorAiFacts(
 
     if (active)
     {
-        if (!mm9HoldsParty)
+        if (!mm9HoldsParty && m_pGameplayActorService != nullptr)
         {
-            combatCandidates =
-                buildCombatTargetCandidates(
-                    m_pGameplayActorService,
-                    actor,
-                    actorIndex,
-                    m_mapActors);
+            const EventRuntimeState *pEvents = eventRuntimeState();
+            const auto restricted = targetGroups.restrictedTargets(
+                buildGameplayActorTargetPolicyState(actor), *m_pGameplayActorService,
+                pEvents ? &pEvents->monsterRelationOverrides : nullptr);
+            combatCandidates = buildCombatTargetCandidates(
+                m_pGameplayActorService, actor, actorIndex, m_mapActors, restricted);
 
             if (swimmerInWater)
             {
@@ -11849,10 +11867,15 @@ std::optional<ActorAiFacts> OutdoorWorldRuntime::collectOutdoorActorAiFacts(
     facts.target.currentHasAttackLineOfSight = combatTarget.attackLineOfSight;
     facts.target.partyCanSenseActor = combatTarget.partyCanSense;
     facts.target.partyLineOfSight = combatTarget.partyLineOfSight;
-    facts.target.candidates.reserve(combatCandidates.size());
 
     for (const OutdoorCombatTargetCandidate &combatCandidate : combatCandidates)
     {
+        // chooseTarget only considers fallbacks with confirmed line of sight.
+        if (!combatCandidate.hasLineOfSight)
+        {
+            continue;
+        }
+
         ActorTargetCandidateFacts candidate = {};
         candidate.kind = ActorAiTargetKind::Actor;
         candidate.actorIndex = combatCandidate.actorIndex;

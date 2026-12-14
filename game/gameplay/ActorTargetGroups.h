@@ -11,8 +11,8 @@
 namespace OpenYAMM::Game
 {
 // One AI step, after relations and spell effects have been updated. Ordinary monsters without a grudge
-// share targeting by relation row, group and party allegiance. If a group has no enemies among them,
-// only pets and actors under control effects need individual checks. Guard orders depend on allegiance.
+// share targeting by relation row, group and party allegiance. Keep pets and controlled actors in
+// every list for individual checks. Guard orders depend on allegiance.
 class ActorTargetGroups
 {
 public:
@@ -23,7 +23,8 @@ public:
             m_individuals.push_back(index);
             return;
         }
-        m_groups.try_emplace(key(actor), Group{actor});
+        Group &group = m_groups.try_emplace(key(actor), Group{actor}).first->second;
+        group.indices.push_back(index);
     }
 
     // No restriction means the caller must use the original scan, including its order and tie breaks.
@@ -41,25 +42,28 @@ public:
         }
 
         Group &group = found->second;
-        if (!group.hasEnemies)
+        if (!group.targets)
         {
-            group.hasEnemies = std::any_of(m_groups.begin(), m_groups.end(), [&](const auto &entry)
+            std::vector<size_t> &targets = group.targets.emplace(m_individuals);
+            for (const auto &[id, other] : m_groups)
             {
-                return service.resolveActorTargetPolicy(actor, entry.second.member, pOverrides).canTarget;
-            });
+                if (service.resolveActorTargetPolicy(actor, other.member, pOverrides).canTarget)
+                {
+                    targets.insert(targets.end(), other.indices.begin(), other.indices.end());
+                }
+            }
+            // Equal-distance ties go to the first actor in map order, regardless of faction.
+            std::sort(targets.begin(), targets.end());
         }
-        if (*group.hasEnemies)
-        {
-            return std::nullopt;
-        }
-        return std::span<const size_t>(m_individuals);
+        return std::span<const size_t>(*group.targets);
     }
 
 private:
     struct Group
     {
         GameplayActorTargetPolicyState member;
-        std::optional<bool> hasEnemies = std::nullopt;
+        std::vector<size_t> indices = {};
+        std::optional<std::vector<size_t>> targets = std::nullopt;
     };
 
     static bool ordinary(const GameplayActorTargetPolicyState &actor)

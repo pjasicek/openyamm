@@ -9751,7 +9751,7 @@ bool BackgroundIdleSteps::hold(size_t actorIndex, const ActorAiFrameFacts &frame
     ActorAiAnimationState animation, float actionSeconds, float animationTicks)
 {
     // On the expiry tick updateBackgroundActor must choose the next action, facing and fidget as usual.
-    if (actionSeconds <= frame.fixedStepSeconds || frame.turnBased.mode != ActorTurnBasedMode::RealTime
+    if (actionSeconds <= frame.fixedStepSeconds
         || (animation != ActorAiAnimationState::Standing && animation != ActorAiAnimationState::Bored))
     {
         return false;
