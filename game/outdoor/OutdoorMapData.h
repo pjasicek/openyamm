@@ -319,6 +319,8 @@ struct OutdoorMapData
     std::vector<WorldAmbientSound> ambientSounds;
     // The scene's movement.flight_ceiling; the default ceiling when absent.
     std::optional<float> flightCeiling;
+    // The scene's rendering.window_lights_all_night: BModel names whose windows stay lit all night.
+    std::vector<std::string> windowLightsAllNight;
     bool noTerrain = false;
     std::string skyTexture;
     std::string groundTilesetName;

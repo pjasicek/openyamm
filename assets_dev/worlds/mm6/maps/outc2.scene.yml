@@ -24,6 +24,9 @@ environment:
     weak_distance: 0
     strong_distance: 4096
   ceiling: 0
+rendering:
+  # The Dragon Tower is manned: its windows stay lit all night.
+  window_lights_all_night: ["AntiFlyC2S"]
 terrain:
   attribute_overrides: []
   footstep_sound_overrides: []

@@ -29,6 +29,35 @@ uniform vec4 u_secretPulseParams;
 #include "light_grid.sh"
 #if SURFACE_MATERIALS || SURFACE_GLOW_ONLY
 #include "surface_material.sh"
+// How lit each building's windows are now (OutdoorWindowLights): four buildings per vector, by BModel index.
+uniform vec4 u_windowLights[64];
+
+// How lit a face's building is (0 to 1); slot (v_texcoord1.w) is the building's BModel index, negative for a face
+// that stays fully lit.
+float windowLightLevel(float slot)
+{
+    if (slot < -0.5)
+    {
+        return 1.0;
+    }
+    float index = floor(slot + 0.5);
+    float vectorIndex = floor(index / 4.0);
+    float lane = index - vectorIndex * 4.0;
+    vec4 levels = u_windowLights[int(vectorIndex)];
+    return lane < 0.5 ? levels.x : (lane < 1.5 ? levels.y : (lane < 2.5 ? levels.z : levels.w));
+}
+
+// The night factor of a face's window glass: the clock's (u_surfaceMaterial.y) times its building's level.
+float windowNightGlow(float slot)
+{
+    return u_surfaceMaterial.y * windowLightLevel(slot);
+}
+
+// How far a dimmed building's light has gone from lamplight to embers.
+float windowEmbers(float slot)
+{
+    return 1.0 - windowLightLevel(slot);
+}
 #endif
 #if SURFACE_MATERIALS
 #if !SUN_SHADOWS
@@ -212,7 +241,7 @@ vec3 surfaceBakedColor(vec3 displayColor, SurfacePoint material, vec3 faceNormal
         roughness), worldPosition, reflected, faceNormal, roughness, reflection);
     specular += environment * surfaceEnvironmentResponse(f0, roughness, nv)
         * (specularOcclusion * reflection * u_surfaceMaterial.w);
-    return color + specular + surfaceGlowColor(albedo) * (material.glow * SURFACE_GLOW_SCALE);
+    return color + specular + surfaceGlowLight(albedo, material.glow, 1.0, windowEmbers(v_texcoord1.w));
 }
 #endif
 
@@ -246,7 +275,7 @@ void main()
         faceNormal, gradientU, gradientV);
     SurfacePoint material = surfacePoint(surfaceMap(s_surfaceNormal, texcoord, materialLayer),
         surfaceMap(s_surfaceDetail, texcoord, materialLayer), faceNormal, gradientU, gradientV,
-        u_surfaceMaterial.y);
+        windowNightGlow(v_texcoord1.w));
 #endif
 
 #if SURFACE_GLOW_ONLY
@@ -291,7 +320,8 @@ void main()
         litTextureColor.rgb = applyWetness(litTextureColor.rgb, v_worldPosition);
 #if SURFACE_GLOW_ONLY
         litTextureColor.rgb = surfaceGlowOnlyColor(litTextureColor.rgb, textureColor.rgb,
-            hasGlow ? surfaceGlowStrength(glowSample, u_surfaceMaterial.y) : 0.0);
+            hasGlow ? surfaceGlowStrengths(glowSample, windowNightGlow(v_texcoord1.w)) : vec2_splat(0.0), 1.0,
+            windowEmbers(v_texcoord1.w));
 #endif
     }
 #else
