@@ -3416,6 +3416,59 @@ TEST_CASE("MAW skill tooltips show live numbers: Mace paralysis, Retaliation, th
     CHECK(skills.skillTooltip(party, knight, "Armsmaster", {}).description.find("20") != std::string::npos);
 }
 
+TEST_CASE("MAW Seraphim Mind shows the extra melee damage and Body heals with fractional Personality scaling")
+{
+    REQUIRE_MESSAGE(OpenYAMM::Tests::regressionGameDataLoaded(), OpenYAMM::Tests::regressionGameDataFailure().c_str());
+    const ItemTable &items = OpenYAMM::Tests::regressionGameData().itemTable;
+    std::string error;
+    MawTextData texts;
+    REQUIRE_MESSAGE(texts.loadFromYaml(readSource("assets_dev/engine/rulesets/maw/data/texts.yml"), error), error);
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData(), {}, {}, texts);
+    rules.setItemTable(&items);
+    PartySeed seed;
+    Character &seraph = seed.members.emplace_back();
+    seraph.className = "Seraphim";
+    seraph.level = 50;
+    seraph.maxHealth = 2000;
+    seraph.might = seraph.personality = seraph.speed = 100;
+    seraph.equipment.mainHand = 6;
+    seraph.skills["Sword"] = {"Sword", 10, SkillMastery::Expert};
+    seraph.skills["MindMagic"] = {"MindMagic", 15, SkillMastery::Expert};
+    seraph.skills["BodyMagic"] = {"BodyMagic", 20, SkillMastery::Master};
+    Party party;
+    party.seed(seed);
+    party.setItemTable(&items);
+    party.setRules(&rules.gameRules());
+    Character &member = *party.member(0);
+    const auto shows = [&](const char *pSkill, int value)
+    {
+        const SkillTooltipText text = rules.gameRules().skills.skillTooltip(party, member, pSkill, {});
+        return text.description.find("\f02016" + std::to_string(value) + "\f00000") != std::string::npos;
+    };
+
+    // At 100 and 500 Might the sword gains 84 and 116 damage before its 67/83 speed multiplier.
+    CHECK(shows("MindMagic", 68));
+    member.magicalBonuses.might = 400;
+    CHECK(shows("MindMagic", 94));
+    member.equipmentRuntime.mainHand.broken = true;
+    CHECK(shows("MindMagic", 0));
+    member.equipmentRuntime.mainHand.broken = false;
+
+    const ActorRulesetFacts target;
+    PartyHitOnMonster hit;
+    hit.pTarget = &target;
+    hit.melee = true;
+    hit.damage = 100;
+    for (const auto [personality, heal] : {std::pair{100, 262}, {500, 357}, {1000, 476}})
+    {
+        member.permanentBonuses.personality = personality - 100;
+        member.health = 100;
+        CHECK(shows("BodyMagic", heal));
+        rules.gameRules().combat.applyPartyHitEffects(party, hit);
+        CHECK_EQ(member.health, 100 + heal);
+    }
+}
+
 TEST_CASE("A dragon's Regeneration popup shows its bite leech (L5.4)")
 {
     REQUIRE_MESSAGE(OpenYAMM::Tests::regressionGameDataLoaded(), OpenYAMM::Tests::regressionGameDataFailure().c_str());

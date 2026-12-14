@@ -761,12 +761,10 @@ SkillTooltipText MawSkillRules::skillTooltip(
         values["ladder_grandmaster"] = (*ladder)[2];
     }
 
-    // The class schools: a cut of 1 - 1 / (1 + s / 100), the Shaman's Fire share and Spirit percent, the Seraph's
-    // Mind damage s (m + 2), an Elementalist's progress.
+    // The class schools: a cut of 1 - 1 / (1 + s / 100), the Shaman's Fire share and Spirit percent.
     values["school_cut"] = 100 * (1 - 1 / (1 + level / 100));
     values["school_share"] = level / 10;
     values["school_percent"] = level;
-    values["school_damage"] = level * (int(mastery) + 2);
     // The class schools' live numbers: the Shaman's Water and the Seraph's Spirit flat cut, the Shaman's Mind and Body
     // returns, the Seraph's Body heal (SkillTooltip.lua:351-424, TXT-2-11).
     values["school_flat_cut"] =
@@ -780,7 +778,33 @@ SkillTooltipText MawSkillRules::skillTooltip(
         values["school_percent"] = std::pow(level, 1.25);
         values["school_damage"] = level * level / 7;
     }
-    values["seraph_heal"] = mawSeraphBodyHeal(m_rules, character, party);
+    if (line == "seraphim" && canonicalSkill == "MindMagic")
+    {
+        values["school_damage"] = 0;
+        if (party.itemTable() != nullptr && trained("MindMagic") > 0)
+        {
+            const CharacterSheetSummary sheet = GameMechanics::buildCharacterSheetSummary(character, party.itemTable(),
+                party.standardItemEnchantTable(), party.specialItemEnchantTable());
+            const MawAttackDelay delay = mawCharacterAttackDelay(m_rules, character, *party.itemTable(),
+                CharacterAttackMode::Melee, sheet.speed.actual, m_rules.auraSkill(5, &character));
+            // Mind also changes how much of the weapon skill's damage floor is needed in each hand.
+            const auto average = [&](const Character &member)
+            {
+                const CharacterCombatRows rows = mawCombatRows(m_rules, member, *party.itemTable(),
+                    {sheet.might.actual, sheet.accuracy.actual, sheet.luck.actual});
+                return (rows.meleeMinimumDamage + rows.meleeMaximumDamage) / 2.0;
+            };
+            Character withoutMind = character;
+            withoutMind.skills.erase("MindMagic");
+            const double weakness = character.conditions.test(size_t(CharacterCondition::Weak)) ? 0.5 : 1;
+            values["school_damage"] = mawRound((average(character) - average(withoutMind)) * delay.damageMultiplier
+                * weakness);
+        }
+    }
+    if (line == "seraphim" && canonicalSkill == "BodyMagic")
+    {
+        values["seraph_heal"] = mawSeraphBodyHeal(m_rules, character, party);
+    }
     // Dragons' Fangs and Scales grow with the level up to 600, 900 in Beyond Madness.
     values["dragon_level_cap"] =
         m_rules.options().challengeMode == RulesetChallengeMode::BeyondMadness ? 900 : 600;

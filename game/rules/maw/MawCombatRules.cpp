@@ -4944,7 +4944,7 @@ int mawSeraphBodyHeal(const MawRules &rules, const Character &seraph, const Part
     const MawAttackDelay delay = mawCharacterAttackDelay(rules, seraph, *party.itemTable(), CharacterAttackMode::Melee,
         sheet.speed.actual, rules.auraSkill(5, &seraph));
     return int(mawRound(
-        std::pow(body, 1.3) * mastery * 2 * delay.damageMultiplier * (1 + sheet.personality.actual / 1000)));
+        std::pow(body, 1.3) * mastery * 2 * delay.damageMultiplier * (1 + sheet.personality.actual / 1000.0)));
 }
 
 double mawShamanMindSpellPoints(const MawRules &rules, const Character &shaman)
