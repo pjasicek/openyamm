@@ -21298,7 +21298,7 @@ bool IndoorWorldRuntime::applyActorMeleeAttackToMapActor(
             ? m_mapActorAiStates[sourceActorIndex].attackDecisionCount
             : 0;
 
-    if (pSourceStats != nullptr && pTargetStats != nullptr)
+    if (pSourceStats != nullptr && pTargetStats != nullptr && !sourceActor.petNumbers.meleeAlwaysHits)
     {
         std::mt19937 hitRng(
             monsterActorAttackSeed(

@@ -1,0 +1,39 @@
+# Hold a level-90 Plane Overlord (100 AC, no physical resistance) still for a level-1 Summoner's wolf.
+# Each hit deals 2-4 damage. In 30 seconds the wolf lands at least 15 blows even with the initial approach.
+id: summoner.beast_accuracy
+title: "A Novice Beast hits a heavily armoured target outdoors and indoors"
+world: mm6
+mode: faithful
+tags: [summoner, rulesets]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: standard
+      party:
+        members:
+          - name: Vela
+            class: Summoner
+            level: 1
+            intellect: 20
+            skills: [{name: Summoning, level: 3, mastery: 1}]
+            equipment: {}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000}
+  - cast_spell: {member_index: 0, spell_id: 144, expect: applied}
+  - advance_runtime: {seconds: 1.5}
+  - spawn_actor: {monster_id: 147, x: -9050, y: -11319, z: 200}
+  - cast_spell: &hold {member_index: 0, spell_id: 81, skill: 100, mastery: 4, actor_index: last, scroll: true}
+  - console: {line: "actor pets last"}
+  - assert: {actor_visible: {actor_index: last, hp: 1080}}
+  - advance_runtime: {seconds: 30}
+  - assert: {actor_visible: {actor_index: last, hp_below: 1051, report_state: true}}
+  - load_map: {map: 6d17.blv}
+  - damage_actor: {all: true, amount: 100000}
+  - set_pose: {map: 6d17.blv, x: -3500, y: 6700, z: 0, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1.5}
+  - spawn_actor: {monster_id: 147, x: -2822, y: 6700, z: 0}
+  - cast_spell: *hold
+  - console: {line: "actor pets last"}
+  - assert: {actor_visible: {actor_index: last, hp: 1080}}
+  - advance_runtime: {seconds: 30}
+  - assert: {actor_visible: {actor_index: last, hp_below: 1051, report_state: true}}

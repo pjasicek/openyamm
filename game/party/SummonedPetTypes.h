@@ -44,6 +44,8 @@ struct PetBodyNumbers
     int32_t level = 0;
     int32_t resistanceBonus = 0;
     bool setsRulesetFacts = false;
+    // Beast melee skips the target's armour roll. Damage resistance still applies.
+    bool meleeAlwaysHits = false;
 
     bool operator==(const PetBodyNumbers &) const = default;
 };

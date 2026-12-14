@@ -14,7 +14,8 @@ steps:
         gold: 0
         food: 10
         members:
-          - name: Ilsa
+          - &sorcerer
+            name: Ilsa
             class: Sorcerer
             level: 5
             skills:
@@ -34,6 +35,13 @@ steps:
   - new_game_flow:
       start_map: oute3.odm
       ruleset: {id: maw, difficulty: hell, progression: horizontal}
+      # Starting MAW with one hero locks recruitment.
+      party:
+        members:
+          - *sorcerer
+          - {name: Bram, class: Knight, level: 5, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
   - assert:
       ruleset: {id: maw, difficulty: hell, progression: horizontal}
   - console: {line: "player add Summoner Zed", expect_contains: "as Summoner"}
+  - assert:
+      member_state: {member_index: 2, class: Summoner, skill: Summoning, knows_spells: [144]}

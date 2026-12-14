@@ -82,7 +82,7 @@ float petHomeFootZ(const PetActorOrders &orders, bool flies);
 // A pet body's hold on the party's side (Enslaved), renewed every frame while its record lives.
 inline constexpr float PetControlSeconds = 3600.0f;
 
-// The dice of a pet's blow of `damage` on average: 1d`damage` plus half of it less a half.
+// One die plus a flat bonus with an exact mean of damage, or 1 for a nonpositive rating.
 void petDamageDice(int damage, int &diceRolls, int &diceSides, int &bonus);
 
 // The point a Fiend keeps (and every pet on Follow): followDistance behind its summoner and to the side, the first pet

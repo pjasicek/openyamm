@@ -300,7 +300,8 @@ PetBodyNumbers petBodyNumbers(const Party &party, const SummonedPet &pet)
         .level = std::max(1, int(pet.level)),
         .resistanceBonus =
             pTable != nullptr ? pTable->resistanceBonus(party.rules().monsters.petRulesetRow(), mastery) : 0,
-        .setsRulesetFacts = mawPets(party)};
+        .setsRulesetFacts = mawPets(party),
+        .meleeAlwaysHits = petRole(pet) == SummonedPetKind::Beast};
 }
 
 bool computeSummonedPetNumbers(
@@ -341,6 +342,7 @@ bool computeSummonedPetNumbers(
     double share = 1.0;
     input.kind = petRole(pet);
     input.pair = pair;
+    input.timed = !isCalledPet(pet.kind);
 
     if (pet.kind == SummonedPetKind::Swarm)
     {

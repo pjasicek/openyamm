@@ -130,6 +130,10 @@ struct SummonerPetRulesetRow
     // In place of a kind's damage_share under this ruleset (kind_damage_share: {beast, fiend}), when set.
     std::optional<double> beastDamageShare;
     std::optional<double> fiendDamageShare;
+    // Minimums for a called Beast under Standard, before rounding. Larger pets use their usual percentages.
+    double beastMinDamage = 0.0;
+    double beastDamagePerIntellectBonus = 0.0;
+    double beastHpPerPersonalityBonus = 0.0;
 
     double levelFactor(int level) const;
     // The damage share of a kind's pets under this ruleset: its own, else the kind row's.
@@ -248,6 +252,8 @@ struct PetScalingInput
     double recoveryScale = 1.0;
     // The party's Summoners (members with Summoning), for the ruleset's extra_summoner_share.
     int summoners = 1;
+    // Swarm minions and champions use their role's shares but do not get the called Beast's minimums.
+    bool timed = false;
 };
 
 struct PetNumbers

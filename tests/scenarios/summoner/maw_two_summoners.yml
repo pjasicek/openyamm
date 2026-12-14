@@ -1,8 +1,7 @@
 # MAW's stacking rule (pets.yml extra_summoner_share 0.4, calibration v2: devdocs/maw/solo_sim/SUMMONER_RESULTS.md):
 # in a party of n members who know Summoning each one's pets keep (1 + (n - 1) x 0.4) / n of their HP and damage, so
-# two Summoners keep 0.7 each. The same party of two calls the same Beast twice: beside a Knight it has 100 HP and
-# hits for 11; beside a second Summoner (Novice, skill 1: knowing the skill is what counts) 70 and 8 (the report line
-# shows the blow and the armour, which stays; the asserts read the HP).
+# two Summoners keep 0.7 each. The same Beast has 100 HP beside a Knight and 70 beside a second Summoner.
+# Even a Novice with Summoning 1 counts. The report also shows the reduced damage and unchanged armour.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/summoner/maw_two_summoners.yml --scenario-no-color
 id: summoner.maw_two_summoners
 title: "Summoner MAW: a second Summoner in the party shrinks the first one's Beast to 0.7"

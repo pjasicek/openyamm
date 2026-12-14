@@ -277,6 +277,45 @@ TEST_CASE("pet numbers under Standard grow with level, mastery and stats")
     CHECK_EQ(numbers.armorClass, int(std::lround(1.0 * 20.0 * table.masteryStep[2])));
 }
 
+TEST_CASE("Standard Beast minimums reward early stats and give way to the usual scaling")
+{
+    const SummonerPetTable &table = petTable();
+    const MonsterTable &monsters = petMonsters();
+    PetScalingInput wolf = scalingInput(false, 1, SkillMastery::Normal, 13, SummonedPetKind::Beast,
+        table.standardAnchor(monsters, 1));
+    wolf.skillLevel = 3;
+    const PetNumbers base = computePetNumbers(table, wolf);
+    CHECK_EQ(base.damage, 3);
+
+    wolf.intellect = 25; // +5, enough for the next point of damage.
+    CHECK_EQ(computePetNumbers(table, wolf).damage, 4);
+    CHECK_EQ(computePetNumbers(table, wolf).maxHp, base.maxHp);
+    wolf.personality = 30; // +6
+    CHECK_EQ(computePetNumbers(table, wolf).maxHp, base.maxHp + 6);
+    CHECK_EQ(computePetNumbers(table, wolf).damage, 4);
+
+    wolf.timed = true;
+    CHECK_EQ(computePetNumbers(table, wolf).damage, 2);
+    CHECK_LT(computePetNumbers(table, wolf).maxHp, base.maxHp + 6);
+
+    PetScalingInput bear = scalingInput(false, 5, SkillMastery::Expert, 20, SummonedPetKind::Beast,
+        table.standardAnchor(monsters, 5));
+    bear.skillLevel = 6;
+    bear.recoveryScale = 0.8;
+    CHECK_EQ(computePetNumbers(table, bear).damage, 3);
+    bear.kind = SummonedPetKind::Fiend;
+    bear.recoveryScale = 0.6;
+    bear.anchor.damage = 1.0;
+    CHECK_EQ(computePetNumbers(table, bear).damage, 1);
+
+    PetScalingInput late = scalingInput(false, 60, SkillMastery::Grandmaster, 30, SummonedPetKind::Beast,
+        table.standardAnchor(monsters, 60));
+    const PetNumbers elemental = computePetNumbers(table, late);
+    late.timed = true;
+    CHECK_EQ(computePetNumbers(table, late).damage, elemental.damage);
+    CHECK_EQ(computePetNumbers(table, late).maxHp, elemental.maxHp);
+}
+
 TEST_CASE("a ruleset's level scale: log-log between its points, flat past the ends")
 {
     SummonerPetRulesetRow row;
@@ -308,7 +347,7 @@ TEST_CASE("pet numbers under MAW grow with level, mastery and stats")
     const double skill = 1.0 + row.skillPercent.value_or(table.skillPercent) / 100.0 * 30;
     const double stat = 1.0 + 400 / table.statDivisor;
     CHECK_EQ(numbers.maxHp, int(std::lround(1.5 * row.hpScale * 10000.0 * step * skill * stat)));
-    CHECK_EQ(numbers.damage, int(std::lround(0.35 * row.damageScale * 1000.0 * step * skill * stat)));
+    CHECK_EQ(numbers.damage, int(std::lround(0.28 * row.damageScale * 1000.0 * step * skill * stat)));
     CHECK_EQ(numbers.armorClass, int(std::lround(1.0 * row.armorScale * 300.0 * step)));
     // Standard has no anchor of its own: the monster table's.
     const GameRules &standard = standardGameRules();
@@ -508,6 +547,7 @@ TEST_CASE("a pet's body: its summoner's level for the armour roll and its master
     CHECK_EQ(standardBody.level, 30);
     CHECK_EQ(standardBody.resistanceBonus, table.resistanceBonus("standard", SkillMastery::Grandmaster));
     CHECK_FALSE(standardBody.setsRulesetFacts);
+    CHECK(standardBody.meleeAlwaysHits);
     CHECK_EQ(standardBody.maxHp, standard.summonedPets()[0].maxHp);
     MawRules maw(RulesetOptions{}, MawMapLevels{});
     Party mawParty = summonerParty(SkillMastery::Expert, &maw.gameRules());
@@ -516,6 +556,25 @@ TEST_CASE("a pet's body: its summoner's level for the armour roll and its master
     CHECK_EQ(mawBody.level, 30);
     CHECK_EQ(mawBody.resistanceBonus, table.resistanceBonus("maw", SkillMastery::Expert));
     CHECK(mawBody.setsRulesetFacts);
+    CHECK_FALSE(mawBody.meleeAlwaysHits);
+}
+
+TEST_CASE("Only pets fighting as Beasts skip the melee armour roll")
+{
+    CHECK_FALSE(PetBodyNumbers{}.meleeAlwaysHits);
+    MawRules maw(RulesetOptions{}, MawMapLevels{});
+    Party party = summonerParty(SkillMastery::Grandmaster, &maw.gameRules());
+    SummonedPet pet;
+    pet.kind = SummonedPetKind::Beast;
+    CHECK(petBodyNumbers(party, pet).meleeAlwaysHits);
+    for (const SummonedPetKind kind : {SummonedPetKind::Swarm, SummonedPetKind::Champion})
+    {
+        pet.kind = kind;
+        pet.role = SummonedPetKind::Beast;
+        CHECK(petBodyNumbers(party, pet).meleeAlwaysHits);
+        pet.role = SummonedPetKind::Fiend;
+        CHECK_FALSE(petBodyNumbers(party, pet).meleeAlwaysHits);
+    }
 }
 
 namespace
@@ -977,8 +1036,15 @@ TEST_CASE("pet taunts, follow points and damage dice")
     int rolls = 0;
     int sides = 0;
     int bonus = 0;
-    petDamageDice(21, rolls, sides, bonus);
-    CHECK_EQ(double(rolls) * (sides + 1) / 2.0 + bonus, doctest::Approx(21.0));
+    for (const int rating : {1, 2, 3, 4, 20, 21})
+    {
+        CAPTURE(rating);
+        petDamageDice(rating, rolls, sides, bonus);
+        CHECK_EQ(rolls, 1);
+        CHECK_GE(sides, 1);
+        CHECK_GE(bonus, 0);
+        CHECK_EQ(double(rolls) * (sides + 1) / 2.0 + bonus, doctest::Approx(rating));
+    }
 }
 
 TEST_CASE("a monster takes its Bulwark's Beast, then a taunting Beast, then the nearest")
@@ -1193,7 +1259,7 @@ TEST_CASE("Standard's early pets: the anchor never below its minimum level, a No
         {
             // More than its summoner's 24 HP; a goblin (1D9) needs several blows.
             CHECK_GE(numbers.maxHp, 25);
-            CHECK_GE(numbers.damage, 2);
+            CHECK_GE(numbers.damage, 3);
             CHECK_GE(numbers.armorClass, 4);
         }
         else if (level <= 30)

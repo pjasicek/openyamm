@@ -165,6 +165,9 @@ bool readRulesetRow(const YAML::Node &node, SummonerPetRulesetRow &row, std::str
         || !readNumber(node, "hp_scale", row.hpScale, error)
         || !readNumber(node, "damage_scale", row.damageScale, error)
         || !readNumber(node, "armor_scale", row.armorScale, error)
+        || !readNumber(node, "beast_min_damage", row.beastMinDamage, error)
+        || !readNumber(node, "beast_damage_per_intellect_bonus", row.beastDamagePerIntellectBonus, error)
+        || !readNumber(node, "beast_hp_per_personality_bonus", row.beastHpPerPersonalityBonus, error)
         || !readNumber(node, "extra_summoner_share", row.extraSummonerShare, error))
     {
         return false;
@@ -771,10 +774,25 @@ PetNumbers computePetNumbers(const SummonerPetTable &table, const PetScalingInpu
     const double damageFactor = petStatFactor(table, input.maw, input.intellect);
     const double healthFactor = petStatFactor(table, input.maw, input.personality);
 
-    numbers.maxHp = std::max(1,
-        int(std::lround(pRow->hpShare * rules.hpScale * input.anchor.hp * step * stacking * skill * healthFactor)));
-    numbers.damage = std::max(1, int(std::lround(rules.damageShare(*pRow) * rules.damageScale * input.anchor.damage
-        * step * stacking * skill * damageFactor * std::max(0.1, input.recoveryScale))));
+    const double baseHp = pRow->hpShare * rules.hpScale * input.anchor.hp * step * stacking * skill;
+    double hp = baseHp * healthFactor;
+    double damage = rules.damageShare(*pRow) * rules.damageScale * input.anchor.damage
+        * step * stacking * skill * damageFactor * std::max(0.1, input.recoveryScale);
+
+    if (!input.maw && input.kind == SummonedPetKind::Beast && !input.timed)
+    {
+        // A percentage of a small blow can round away entirely. Let the usual curve overtake the floor naturally.
+        const int intellect = std::max(0, GameMechanics::primaryStatBonus(input.intellect));
+        const int personality = GameMechanics::primaryStatBonus(input.personality);
+        damage = std::max(damage, rules.beastMinDamage + intellect * rules.beastDamagePerIntellectBonus);
+        if (personality > 0)
+        {
+            hp = std::max(hp, baseHp + personality * rules.beastHpPerPersonalityBonus);
+        }
+    }
+
+    numbers.maxHp = std::max(1, int(std::lround(hp)));
+    numbers.damage = std::max(1, int(std::lround(damage)));
     numbers.armorClass =
         std::max(0, int(std::lround(pRow->armorShare * rules.armorScale * input.anchor.armorClass * step)));
     return numbers;

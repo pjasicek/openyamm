@@ -80,7 +80,7 @@ kinds:
   beast:
     spell: 144
     hp_share: 1.5
-    damage_share: 0.35
+    damage_share: 0.28
     armor_share: 1.0
     # Dire Wolf Yearling (mm8_wolf), the Bear (the layer's row 949, rob_bear, made for this tier; the numbers of the
     # MM8 Pack Leader, 87, which it replaced on 2026-12-11), Griffin (mm7_m258), Earth Elemental (mm8_m504).
@@ -120,6 +120,11 @@ rulesets:
   standard:
     reserve_percent: 0
     cooldown_seconds: 30
+    # A called Beast deals at least 3 + 0.1 per positive Intellect bonus point before rounding.
+    # Each positive Personality bonus point adds at least 1 HP. The normal percentages take over as it grows.
+    beast_min_damage: 3
+    beast_damage_per_intellect_bonus: 0.1
+    beast_hp_per_personality_bonus: 1
     # Below level 10 the anchor stays level 10's (anchor_min_level: the table's level 1-4 monsters are rats and bugs of
     # 3-9 HP, while a level-1 party meets New Sorpigal's level-4 goblins), tapering to 0.8 at level 1: a level-1
     # Novice wolf has 29 HP instead of 4 (the user, 2026-12-12: "totally obliterated" by four goblins; a decider's

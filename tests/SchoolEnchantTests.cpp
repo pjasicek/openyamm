@@ -276,10 +276,9 @@ TEST_CASE("a ring of Arcane Magic makes Magic Arrow hit harder, in Standard and 
 
 TEST_CASE("a ring of Summoning raises a pet's HP and blow, in Standard and MAW")
 {
-    // Standard: half of Summoning 10, at 1 % a point.
-    checkPetRisesWithRing(nullptr, 10, SummoningStandardSpecial, 0, 5);
-    // MAW: item power 140 gives 40, within the trained 40; MAW's pets take 0.25 % a point (pets.yml), so a smaller
-    // ring moves the HP but not yet a blow of 32.
+    // At 16 skill the Standard ring's 8 extra points cross a whole damage step after rounding.
+    checkPetRisesWithRing(nullptr, 16, SummoningStandardSpecial, 0, 8);
+    // MAW grants 0.25% per skill point, so use a ring worth the full 40 trained points.
     MawRules maw(RulesetOptions{}, MawMapLevels{});
     checkPetRisesWithRing(&maw.gameRules(), 40, SummoningMawSpecial, 140, 40);
 }

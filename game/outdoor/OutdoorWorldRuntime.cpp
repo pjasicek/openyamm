@@ -20461,7 +20461,7 @@ bool OutdoorWorldRuntime::applyMonsterActorMeleeAttackToMapActor(
             ? m_pMonsterTable->findStatsById(pSourceActor->monsterId)
             : nullptr;
 
-    if (pSourceStats != nullptr)
+    if (pSourceStats != nullptr && !pSourceActor->petNumbers.meleeAlwaysHits)
     {
         std::mt19937 hitRng(
             monsterActorAttackSeed(

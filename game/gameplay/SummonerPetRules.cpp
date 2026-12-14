@@ -105,8 +105,10 @@ void walkPetTo(ActorAiFacts &actor, const PetActorOrders &orders, float x, float
 void petDamageDice(int damage, int &diceRolls, int &diceSides, int &bonus)
 {
     diceRolls = 1;
-    diceSides = std::max(1, damage);
-    bonus = std::max(0, (damage - 1) / 2);
+    // An odd die has an integer mean. Widen even ratings by one side to avoid losing half a point per hit.
+    const int rating = std::max(1, damage);
+    diceSides = rating % 2 == 0 ? rating + 1 : rating;
+    bonus = (rating - 1) / 2;
 }
 
 bool petReaches(const PetReach &pet, float targetFootZ, float reachHeight)
