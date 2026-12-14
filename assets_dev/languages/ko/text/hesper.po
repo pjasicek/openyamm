@@ -1,0 +1,3880 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenYAMM\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
+msgid "Hesper"
+msgstr "헤스퍼"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:10
+msgid "Black glass spire cluster"
+msgstr "검은 유리 첨탑 군락"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:102 assets_dev/worlds/hesper/data_tables/decoration_data.txt:103
+msgid "Horn crest"
+msgstr "뿔 문장"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:104 assets_dev/worlds/hesper/data_tables/decoration_data.txt:105 assets_dev/worlds/hesper/data_tables/decoration_data.txt:106
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:107 assets_dev/worlds/hesper/data_tables/decoration_data.txt:108 assets_dev/worlds/hesper/data_tables/decoration_data.txt:113
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:114 assets_dev/worlds/hesper/data_tables/decoration_data.txt:115 assets_dev/worlds/hesper/data_tables/decoration_data.txt:116
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:122 assets_dev/worlds/hesper/data_tables/decoration_data.txt:123 assets_dev/worlds/hesper/data_tables/decoration_data.txt:124
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:125 assets_dev/worlds/hesper/data_tables/decoration_data.txt:126 assets_dev/worlds/hesper/data_tables/decoration_data.txt:127
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:128 assets_dev/worlds/hesper/data_tables/decoration_data.txt:133
+msgid "Bone rib"
+msgstr "뼈 갈비뼈"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:109 assets_dev/worlds/hesper/data_tables/decoration_data.txt:110 assets_dev/worlds/hesper/data_tables/decoration_data.txt:117
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:118 assets_dev/worlds/hesper/data_tables/decoration_data.txt:119 assets_dev/worlds/hesper/data_tables/decoration_data.txt:129
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:130 assets_dev/worlds/hesper/data_tables/decoration_data.txt:135 assets_dev/worlds/hesper/data_tables/decoration_data.txt:139
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:142 assets_dev/worlds/hesper/data_tables/decoration_data.txt:143
+msgid "Ivory tusk"
+msgstr "상아 엄니"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:11 assets_dev/worlds/hesper/data_tables/decoration_data.txt:58
+msgid "Black glass spire"
+msgstr "검은 유리 첨탑"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:111
+msgid "Glowing egg sac"
+msgstr "빛나는 알주머니"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:13
+msgid "Horn palisade segment"
+msgstr "뿔 방책 구간"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:131 assets_dev/worlds/hesper/data_tables/decoration_data.txt:132
+msgid "Horned crucible"
+msgstr "뿔 달린 도가니"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:14
+msgid "Horn-crowned spire"
+msgstr "뿔 왕관 첨탑"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:16
+msgid "Burned-out imp vent"
+msgstr "타버린 임프 분출구"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:17
+msgid "Membrane banner"
+msgstr "피막 깃발"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:18
+msgid "Spoils Cage"
+msgstr "전리품 우리"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:19
+msgid "Rib-arch gate"
+msgstr "갈비뼈 아치 문"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:136 assets_dev/worlds/hesper/data_tables/decoration_data.txt:20
+msgid "Ward Heart rib cage"
+msgstr "결계 심장 흉곽"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:21
+msgid "Ward Heart"
+msgstr "결계 심장"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:22
+msgid "Ancient weapon locker"
+msgstr "고대인 무기 보관함"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:25
+msgid "Glassfall fissure"
+msgstr "글래스폴 균열"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:26
+msgid "Breach Cache"
+msgstr "돌파구 은닉처"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:28
+msgid "Burnt brood tent"
+msgstr "불탄 군체 천막"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:29 assets_dev/worlds/hesper/data_tables/decoration_data.txt:30 assets_dev/worlds/hesper/data_tables/decoration_data.txt:31
+msgid "Hive fount"
+msgstr "하이브 샘"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:32
+msgid "Hoard Gizzard"
+msgstr "비축 모래주머니"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:33
+msgid "Drained ichor cask"
+msgstr "비워진 이코르 통"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:34
+msgid "Black ichor pool"
+msgstr "검은 이코르 웅덩이"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:35 assets_dev/worlds/hesper/data_tables/decoration_data.txt:36 assets_dev/worlds/hesper/data_tables/decoration_data.txt:37
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:38
+msgid "Ichor well"
+msgstr "이코르 우물"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:39
+msgid "War Coffer"
+msgstr "전쟁 금고"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:4
+msgid "Ancient control console"
+msgstr "고대인 제어 콘솔"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:40
+msgid "Ember Font: heals the party once a day"
+msgstr "잿불 샘: 하루에 한 번 파티를 치유합니다"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:41
+msgid "Ember Skin Font: the party walks on lava"
+msgstr "잿불 피부 샘: 파티가 용암 위를 걸을 수 있습니다"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:42
+msgid "Font of the Hive Mind: +40 skill points; ages you 5 years"
+msgstr "하이브 정신의 샘: 기술 포인트 +40; 나이가 5살 듭니다"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:43 assets_dev/worlds/hesper/data_tables/decoration_data.txt:44 assets_dev/worlds/hesper/data_tables/decoration_data.txt:45
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:46 assets_dev/worlds/hesper/data_tables/decoration_data.txt:47 assets_dev/worlds/hesper/data_tables/decoration_data.txt:48
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:49
+msgid "Ichor cask"
+msgstr "이코르 통"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:5 assets_dev/worlds/hesper/data_tables/decoration_data.txt:55
+msgid "Giant beast skull"
+msgstr "거대 야수 두개골"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:50
+msgid "Black Ichor Pool: Hive Sight for two hours; the hive notices"
+msgstr "검은 이코르 웅덩이: 2시간 동안 하이브 시야 부여; 하이브가 이를 감지합니다"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:51
+msgid "Brood Well: +5 Endurance, and a disease"
+msgstr "군체 우물: 체력 +5 및 질병 감염"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:52
+msgid "Furnace Well: +20 fire resistance; burns away half your hit points"
+msgstr "용광로 우물: 화염 저항 +20; 생명력의 절반이 불타 사라집니다"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:53
+msgid ""
+"Well of Fury: +40 Might, Speed and Accuracy, -40 Intellect and Personality until rest"
+msgstr "분노의 우물: 휴식 전까지 힘, 속도, 적중률 +40, 지능과 인격 -40"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:54
+msgid "Queen's Spring: +10 to a random stat, or madness"
+msgstr "여왕의 샘: 무작위 능력치 +10 또는 광기"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:6
+msgid "Bone-cage kennel"
+msgstr "뼈 우리 사육장"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:60
+msgid "Rib of an eaten beast"
+msgstr "삼켜진 야수의 갈비뼈"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:67
+msgid "Gilded bone debris"
+msgstr "금박 입힌 뼈 잔해"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:7
+msgid "Crashed hive pod"
+msgstr "추락한 하이브 포드"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:73 assets_dev/worlds/hesper/data_tables/decoration_data.txt:75
+msgid "Horn spikes"
+msgstr "뿔 가시"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:74
+msgid "Great horn spikes"
+msgstr "거대 뿔 가시"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:78
+msgid "Burst egg clutch"
+msgstr "터진 알 무더기"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:79
+msgid "Steaming fumarole"
+msgstr "김이 피어오르는 분기공"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:61 assets_dev/worlds/hesper/data_tables/decoration_data.txt:8
+msgid "Crucible chimney"
+msgstr "도가니 굴뚝"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:82
+msgid "Fallen alloy panel"
+msgstr "떨어진 합금 패널"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:83 assets_dev/worlds/hesper/data_tables/decoration_data.txt:84
+msgid "Broken Ancient pylon"
+msgstr "부서진 고대인 파일런"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:85
+msgid "Fallen tower tip"
+msgstr "무너진 탑 꼭대기"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:86
+msgid "War banner of Hornholt"
+msgstr "혼홀트의 전쟁 깃발"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:87
+msgid "Torn war banner"
+msgstr "찢어진 전쟁 깃발"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:9
+msgid "Ancient gate ring"
+msgstr "고대인 관문 고리"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:90
+msgid "Anchor horn"
+msgstr "닻 뿔"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:91
+msgid "Broken anchor horn"
+msgstr "부러진 닻 뿔"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:92
+msgid "Horn brazier tower"
+msgstr "뿔 화로 탑"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:94
+msgid "Kreegan siege engine"
+msgstr "크리건 공성 병기"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:95
+msgid "Spawning cradle"
+msgstr "산란 요람"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:97
+msgid "Split coil stone"
+msgstr "갈라진 코일 석재"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:99
+msgid "The Demon Gate, shut"
+msgstr "닫힌 악마의 관문"
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:10
+msgid "Crack the Clutch: kill the Brood Mother in the Spawning Pits."
+msgstr "알 무더기 분쇄: 산란 구덩이에서 군체 어미를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:11
+msgid ""
+"Cut out the Gullet: kill the Gullet Maw in the living throat of the Rib Forest."
+msgstr "식도 도려내기: 갈비뼈 숲의 살아 있는 목구멍에서 식도 아귀를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:12
+msgid "Second Ward: break the Ward Heart in the Ossuary of the Eaten."
+msgstr "두 번째 결계: 삼켜진 자들의 납골당에 있는 결계 심장을 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:13
+msgid "The Ossuary Tyrant: kill the Pit Lord who keeps the Ossuary."
+msgstr "납골당의 폭군: 납골당을 지키는 핏 로드를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:14
+msgid "Marked: Ashjaw, an alpha hound, hunts Glassfall at night. Kill it."
+msgstr "표적: 우두머리 사냥개 애시조가 밤마다 글래스폴을 사냥한다. 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:15
+msgid ""
+"Break the Gap Fort: kill the garrison of the fort that holds the Brimstone Gap."
+msgstr "협곡 요새 돌파: 유황 협곡을 지키는 요새의 수비대를 섬멸하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:16
+msgid "Silence the Guns: destroy the six siege turrets on the gun ridges."
+msgstr "포대 침묵: 포대 능선에 있는 공성 포탑 여섯 개를 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:17
+msgid ""
+"Burn the Pods: destroy the eight spawning pods on the Brimstone Shelf."
+msgstr "포드 소각: 유황 대지에 있는 산란 포드 여덟 개를 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:18
+msgid "Purge the Ruins: destroy the Ruin Warden in the Ruins of the Eaten."
+msgstr "폐허 정화: 삼켜진 자들의 폐허에서 폐허 수호자를 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:19
+msgid "Bank the Forge: kill the Forgemaster in the Hellforge."
+msgstr "화덕 진화: 지옥대장간에서 대장장이 군주를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:20
+msgid "Slay the Matriarch: kill the Cinder Matriarch in the Hellwyrm Roost."
+msgstr "대모 토벌: 지옥용 둥지에서 잿불 대모를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:21
+msgid "Ground the Storm: break the Ward Heart on the Storm Spire."
+msgstr "폭풍 잠재우기: 폭풍 첨탑에 있는 결계 심장을 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:22
+msgid ""
+"Break the Crown: break all three Ward Hearts; the Crown's shield falls."
+msgstr "왕관 파괴: 세 개의 결계 심장을 모두 파괴하라. 그러면 왕관의 방어막이 무너진다."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:23
+msgid "Shut the Gate: kill the Gatekeeper of the Demon Gate."
+msgstr "관문 폐쇄: 악마의 관문 관문지기를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:24
+msgid ""
+"Depose the Court: kill Lady Ssekh, Lord Mraal and Lord Xith in the Forsaken Palace."
+msgstr "궁정 축출: 버려진 궁전에서 세크 여군주, 므랄 군주, 시스 군주를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:25
+msgid ""
+"Annihilate Hornholt: kill every defender of the hive city and its six brood hearts."
+msgstr "혼홀트 섬멸: 하이브 도시의 모든 수비병과 여섯 개의 군체 심장을 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:26
+msgid "Kill the Ship: destroy the Hive-Ship's reactor."
+msgstr "함선 파괴: 하이브 함선의 원자로를 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:27
+msgid "End the Brood: kill the Hive Queen in the Brood Throne."
+msgstr "군체 종결: 군체 왕좌에서 하이브 여왕을 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:28
+msgid "Marked: Huntmaster Vreth waits in the Blooding Ring. Kill him."
+msgstr "표적: 사냥대장 브레스가 피의 투기장에서 기다린다. 그를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:3
+msgid "Beachhead: kill every Kreegan on the Gate Mesa."
+msgstr "교두보 확보: 관문 메사의 모든 크리건을 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:4
+msgid "Douse the Crucible: kill the Crucible Mother in the Imp Crucible."
+msgstr "도가니 진화: 임프 도가니에서 도가니 어미를 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:5
+msgid "Empty the Kennels: kill Three-Jaws, the alpha of the Kennels."
+msgstr "사육장 소탕: 사육장의 우두머리 세 턱을 처치하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:6
+msgid ""
+"Strip the Derelict: reach the armoury of the Ancient ship on the ridge."
+msgstr "난파선 수색: 능선에 있는 고대인 함선의 무기고에 도달하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:7
+msgid "First Ward: break the Ward Heart in the Hall of Sins."
+msgstr "첫 번째 결계: 죄악의 전당에 있는 결계 심장을 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:8
+msgid ""
+"Burn the Pods: destroy all twelve spawning pods in Kreegfall, six in each half."
+msgstr "포드 소각: 크리그폴에 있는 산란 포드 열두 개를 양쪽 구역에서 여섯 개씩 모두 파괴하라."
+
+#: assets_dev/worlds/hesper/data_tables/english/quests.txt:9
+msgid ""
+"Raze Ashgate: kill every defender of the war camp and burn its four brood tents."
+msgstr "애시게이트 초토화: 전쟁 야영지의 모든 수비병을 처치하고 군체 천막 네 개를 불태워라."
+
+#: assets_dev/worlds/hesper/data_tables/item_sets.txt:2 assets_dev/worlds/hesper/data_tables/item_sets.txt:3
+msgid "Kreegan Chitin"
+msgstr "크리건 키틴"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:10
+msgid "Gatekeeper's Gorget"
+msgstr "관문지기의 목갑"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:10
+msgid ""
+"The horn ring the Gatekeeper wore round his throat. (Effects: +30 Personality, +30 Luck, +25 to all resistances)"
+msgstr "관문지기가 목에 두르던 뿔 고리입니다. (효과: 인격 +30, 운 +30, 모든 저항 +25)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:11
+msgid ""
+"One of Lady Ssekh's curved fangs, light as a feather. (Effects: +30 Speed, +20 Accuracy, +10 melee damage)"
+msgstr "세크 여군주의 굽은 송곳니 중 하나로, 깃털처럼 가볍습니다. (효과: 속도 +30, 적중률 +20, 근접 피해 +10)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:11 assets_dev/worlds/hesper/data_tables/items.txt:13 assets_dev/worlds/hesper/data_tables/items.txt:16
+msgid "Relic Weapon"
+msgstr "성유물 무기"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:11
+msgid "Ssekh's Fang"
+msgstr "세크의 송곳니"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:12
+msgid ""
+"Lord Mraal's cleaver, as long as a man's leg. (Effects: +35 Might, +20 melee damage)"
+msgstr "성인 다리만큼이나 긴 므랄 군주의 도끼칼입니다. (효과: 힘 +35, 근접 피해 +20)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:12
+msgid "Mraal's Cleaver"
+msgstr "므랄의 도끼칼"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:12
+msgid "Relic Weapon2"
+msgstr "성유물 무기2"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:13
+msgid ""
+"Lord Xith's long rifle, its coils still warm. (Effects: +30 Accuracy, +20 ranged damage)"
+msgstr "코일이 아직도 따뜻한 시스 군주의 장총입니다. (효과: 적중률 +30, 원거리 피해 +20)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:13
+msgid "Xith's Storm Rifle"
+msgstr "시스의 폭풍 소총"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:14
+msgid "Hierarch's Regalia"
+msgstr "교계장의 예복 관"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:14
+msgid ""
+"The Hierarch's crown of fused horn. (Effects: +40 Intellect, +40 Personality, +30 to all resistances)"
+msgstr "융합된 뿔로 만든 교계장의 왕관입니다. (효과: 지능 +40, 인격 +40, 모든 저항 +30)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:15
+msgid ""
+"The Hive Queen's last eye, set in bone. Through it the dead hive is quiet. (Effects: +30 to every stat, +30 to all resistances)"
+msgstr ""
+"뼈에 박아 넣은 하이브 여왕의 마지막 눈입니다. 이를 통해 죽은 하이브는 고요해집니다. (효과: 모든 능력치 +30, 모든 저항 +30)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:15
+msgid "The Queen's Eye"
+msgstr "여왕의 눈"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:16
+msgid ""
+"The Huntmaster's hookblade, edged white-hot. (Effects: +25 Might, +25 Speed, +10 melee damage)"
+msgstr "날이 백열로 달궈진 사냥대장의 갈고리검입니다. (효과: 힘 +25, 속도 +25, 근접 피해 +10)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:16
+msgid "Vreth's Hookblade"
+msgstr "브레스의 갈고리검"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:17
+msgid ""
+"A hound's fang the length of a dagger, set in a ring of blackened bone. (Effects: +25 Speed, +25 Accuracy)"
+msgstr "단검 길이의 사냥개 송곳니를 검게 탄 뼈 고리에 박아 넣었습니다. (효과: 속도 +25, 적중률 +25)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:17
+msgid "Ashjaw's Fang"
+msgstr "애시조의 송곳니"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:18
+msgid ""
+"A lattice of fine violet filaments woven into the brain around an alloy node. (Cranial implant.)"
+msgstr "합금 노드를 중심으로 뇌 속에 엮어 넣는 미세한 보라색 필라멘트 격자입니다. (두개 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:18 assets_dev/worlds/hesper/data_tables/items.txt:19
+msgid "Cranial Implant"
+msgstr "두개 임플란트"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:18
+msgid "Neural Loom"
+msgstr "신경 직기"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:19
+msgid ""
+"A split chitin pod with a blood-red core whose barbed tendrils root in the brain and wake the old killing rage. (Cranial implant.)"
+msgstr "핏빛 핵을 품은 갈라진 키틴 꼬투리로, 가시 돋친 촉수가 뇌에 뿌리내려 오래된 살육의 광기를 깨웁니다. (두개 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:19
+msgid "Berserker's Seed"
+msgstr "광전사의 씨앗"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:20
+msgid "A second heart in a chitin shell, still beating. (Cardiac implant.)"
+msgstr "키틴 껍질 속에서 여전히 뛰고 있는 제2의 심장입니다. (심장 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:20 assets_dev/worlds/hesper/data_tables/items.txt:21 assets_dev/worlds/hesper/data_tables/items.txt:22
+#: assets_dev/worlds/hesper/data_tables/items.txt:23
+msgid "Cardiac Implant"
+msgstr "심장 임플란트"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:20
+msgid "Kreegan Heart"
+msgstr "크리건 심장"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:21
+msgid ""
+"A translucent gland in an alloy clasp, swollen with cold blue-violet mana. (Cardiac implant.)"
+msgstr "합금 걸쇠에 고정된 반투명 분비샘으로, 차가운 청자빛 마나로 부풀어 있습니다. (심장 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:21
+msgid "Mana Gland"
+msgstr "마나 분비샘"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:22
+msgid ""
+"A bone-and-alloy siphon with a translucent bladder that drinks from every wound you deal. (Cardiac implant.)"
+msgstr "반투명 주머니가 달린 뼈와 합금 재질의 흡입관으로, 당신이 입히는 모든 상처에서 활력을 빨아들입니다. (심장 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:22
+msgid "Siphoner"
+msgstr "흡입기"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:23
+msgid ""
+"A taut amber gland in a chitin cage, bristling with alloy needles. It makes the body very fast and burns it down to do so. (Cardiac implant.)"
+msgstr ""
+"합금 바늘이 돋아난 키틴 우리 속의 팽팽한 호박빛 분비샘입니다. 육체를 극도로 빠르게 만들지만 그 대가로 몸을 태워버립니다. (심장 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:23
+msgid "Adrenaline Gland"
+msgstr "아드레날린 분비샘"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:24
+msgid ""
+"A mesh of black chitin plates threaded with ember seams, grafted under the skin. It drinks heat. (Dermal implant.)"
+msgstr "잿불 이음새가 얽힌 검은 키틴 판의 그물망으로, 피부 아래에 이식합니다. 열기를 흡수합니다. (피부 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:24 assets_dev/worlds/hesper/data_tables/items.txt:25 assets_dev/worlds/hesper/data_tables/items.txt:26
+msgid "Dermal Implant"
+msgstr "피부 임플란트"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:24
+msgid "Ember Lattice"
+msgstr "잿불 격자"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:25
+msgid ""
+"A curved plate of plum chitin with bone hooks that bite into the flesh. (Dermal implant.)"
+msgstr "살갗에 파고드는 뼈 갈고리가 달린 자줏빛 키틴 곡면판입니다. (피부 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:25
+msgid "Chitin Graft"
+msgstr "키틴 이식편"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:26
+msgid ""
+"A plate of polished plum chitin that throws back what strikes it. (Dermal implant.)"
+msgstr "공격을 되돌려 보내는 매끈하게 연마된 자줏빛 키틴 판입니다. (피부 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:26
+msgid "Mirror Carapace"
+msgstr "거울 등딱지"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:27
+msgid "Reflex Mesh"
+msgstr "반사 신경망"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:27
+msgid ""
+"Segmented alloy vertebrae with a cold blue light that answers before the nerves do. (Spinal implant.)"
+msgstr "신경보다 먼저 반응하는 차가운 푸른 빛을 띤 마디형 합금 척추입니다. (척추 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:27 assets_dev/worlds/hesper/data_tables/items.txt:28
+msgid "Spinal Implant"
+msgstr "척추 임플란트"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:28
+msgid ""
+"An alloy coil wound tight round a chitin core, crackling with cold sparks. (Spinal implant.)"
+msgstr "키틴 핵 주위에 단단히 감긴 합금 코일로, 차가운 불꽃을 튀기며 파지직거립니다. (척추 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:28
+msgid "Kinetic Coil"
+msgstr "운동 코일"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:29
+msgid ""
+"An amber slit eye in an alloy ring that never blinks. (Optic implant.)"
+msgstr "합금 고리 속에 담긴 채 결코 깜박이지 않는 호박빛 세로 동공입니다. (안구 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:29
+msgid "Hunter's Eye"
+msgstr "사냥꾼의 눈"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:29
+msgid "Optic Implant"
+msgstr "안구 임플란트"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:3
+msgid ""
+"A coal from the Crucible Mother's pool that never cools. Swallowed, it burns into the drinker for good. (Adds 15 to every permanent stat of one character. To use it, pick it up and right-click over a character's portrait.)"
+msgstr ""
+"도가니 어미의 웅덩이에서 나온 결코 식지 않는 숯불입니다. 삼키면 마신 자의 몸에 영구히 타오릅니다. (캐릭터 한 명의 모든 영구 능력치를 15 올립니다. 사용하려면 집어 든 뒤 캐릭터 초상화 위에서 우클릭하세요.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:3
+msgid "Crucible Ember"
+msgstr "도가니 잿불"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:30
+msgid ""
+"An alloy funnel where filaments of every colour run together into one bright channel. (Neural implant.)"
+msgstr "온갖 색의 필라멘트가 하나의 밝은 통로로 모여드는 합금 깔때기입니다. (신경 임플란트)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:30
+msgid "Converter"
+msgstr "변환기"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:30
+msgid "Neural Implant"
+msgstr "신경 임플란트"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:31
+msgid ""
+"A short, heavy Blaster from the Time of Wonders, taken from the Ancients' wrecks by the Kreegan and grown over with chitin. Its single emitter is replaced by a bank of seven: each pull of the trigger scatters seven bolts across a wide arc, every one carrying half the bite of a Blaster Rifle's shot, and it fires as fast as a Blaster Rifle. Devastating against a crowd at close quarters."
+msgstr ""
+"경이의 시대에 만들어진 짧고 묵직한 블래스터로, 크리건이 고대인의 잔해에서 노획한 뒤 키틴으로 덮어 길러냈습니다. 단일 방출기가 일곱 개의 배열로 교체되어 방아쇠를 당길 때마다 넓은 부채꼴로 일곱 발의 에너지탄을 흩뿌리며, 각 탄환은 블래스터 소총 사격의 절반에 해당하는 위력을 지니고 블래스터 소총만큼 빠르게 발사됩니다. 근거리의 무리를 상대로 압도적인 위력을 발휘합니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:32
+msgid "Blaster Cannon"
+msgstr "블래스터 캐논"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:32
+msgid ""
+"The Kreegan's siege gun, cut down to be carried by one strong arm. It fires a slow ball of crackling plasma that bursts where it strikes and blasts every foe around it, as often as a Blaster Rifle fires. (Every monster in the burst takes the shot's damage; the burst never harms the party.)"
+msgstr ""
+"힘센 한 팔로 들 수 있도록 줄여 만든 크리건의 공성포입니다. 느리게 날아가며 파지직거리는 플라즈마 구체를 발사해 착탄 지점에서 폭발시켜 주변의 모든 적을 날려버리며, 블래스터 소총과 같은 속도로 발사됩니다. (폭발 범위 안의 모든 몬스터가 사격 피해를 입으며, 파티는 폭발 피해를 입지 않습니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:33
+msgid ""
+"A sword of black chitin with a seam of living ember down its length. Kreegan shields part before it as before their own. (Its blows strike as Kreegan energy.)"
+msgstr ""
+"검신을 따라 살아 있는 잿불 이음새가 흐르는 검은 키틴 검입니다. 크리건의 방어막이 자신들의 무기 앞처럼 갈라집니다. (공격이 크리건 에너지 속성으로 적중합니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:33
+msgid "Ember Blade"
+msgstr "잿불 검"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:34
+msgid "Harrower Warglaive"
+msgstr "약탈자 전투글레이브"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:34
+msgid ""
+"The hunting blade of the Harrowers, serrated with teeth taken from their kills. It is heavy enough to need both hands and sharp enough to need no skill."
+msgstr ""
+"약탈자들이 사냥감에게서 뽑은 이빨로 톱날을 세운 사냥검입니다. 두 손이 필요할 만큼 무겁고, 기술이 필요 없을 만큼 날카롭습니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:35
+msgid ""
+"A Lancer's pike, a barbed bone head on a shaft of grown chitin, an ember core humming where blade meets haft. (Its blows strike as Kreegan energy.)"
+msgstr ""
+"자라난 키틴 자루에 미늘 달린 뼈 창날을 얹은 창기병의 장창으로, 날과 자루가 만나는 곳에서 잿불 핵이 웅웅거립니다. (공격이 크리건 에너지 속성으로 적중합니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:35
+msgid "Ion Pike"
+msgstr "이온 파이크"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:36
+msgid "Hive Sting"
+msgstr "하이브 독침"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:36
+msgid ""
+"The barbed stinger of a hive drone, hafted in bone. A thread of ember runs to its point and it never quite stops dripping. (Its blows strike as Kreegan energy.)"
+msgstr ""
+"뼈 자루에 꽂은 하이브 일벌의 미늘 독침입니다. 잿불 줄기가 끝까지 이어져 있으며 결코 액체가 떨어지는 것을 멈추지 않습니다. (공격이 크리건 에너지 속성으로 적중합니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:37
+msgid ""
+"A Pit Lord's axe, a crescent of black chitin edged with bone and cracked through with fire. It takes two hands to lift and one swing to end a quarrel."
+msgstr ""
+"뼈로 날을 세우고 불길로 금이 간 검은 키틴 초승달 모양의 핏 로드 도끼입니다. 들어 올리는 데 두 손이 필요하고, 싸움을 끝내는 데는 한 번의 휘두름이면 충분합니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:37
+msgid "Pit Cleaver"
+msgstr "구덩이 도끼칼"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:38
+msgid ""
+"A hammer whose head is a forge crucible, still molten inside. Each blow splashes what it carries. (Its blows strike as Kreegan energy.)"
+msgstr ""
+"내부에 여전히 쇳물이 녹아 있는 대장간 도가니를 머리로 삼은 망치입니다. 내리칠 때마다 안에 담긴 것이 사방으로 튑니다. (공격이 크리건 에너지 속성으로 적중합니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:38
+msgid "Crucible Maul"
+msgstr "도가니 대형 망치"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:39
+msgid ""
+"A longbow bent from a demon's spine and strung with a sinew that glows like a coal. It draws as smoothly as the beast it came from moved."
+msgstr "악마의 척추를 구부려 만들고 숯불처럼 빛나는 힘줄을 맨 장궁입니다. 원래 주인이던 짐승의 움직임만큼이나 매끄럽게 당겨집니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:39
+msgid "Spinebow"
+msgstr "척추궁"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:4
+msgid ""
+"A splinter of the rock that fell from Hesper's sky, still warm, veined with violet metal. Smiths on any world pay well for it."
+msgstr ""
+"헤스퍼의 하늘에서 떨어진 바위 조각으로, 아직도 따뜻하며 보라색 금속맥이 박혀 있습니다. 어느 세계의 대장장이든 후한 값을 쳐 줍니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:4
+msgid "Star-iron Shard"
+msgstr "성철 파편"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:40
+msgid ""
+"A cuirass of overlapping plates shed by a Kreegan noble, lighter than steel and harder. The ember seams between the plates drink the bite of their guns. (Effects: +18 Energy resistance)"
+msgstr ""
+"크리건 귀족이 벗어낸 판을 겹쳐 만든 흉갑으로, 강철보다 가볍고 단단합니다. 판 사이의 잿불 이음새가 그들의 총격을 흡수합니다. (효과: 에너지 저항 +18)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:40
+msgid "Chitin Plate"
+msgstr "키틴 판갑"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:41
+msgid ""
+"A long hauberk of small chitin scales laid like a beetle's wing cases. (Effects: +12 Energy resistance)"
+msgstr "딱정벌레의 겉날개처럼 작은 키틴 비늘을 겹쳐 만든 긴 사슬갑옷입니다. (효과: 에너지 저항 +12)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:41
+msgid "Chitin Mail"
+msgstr "키틴 사슬갑옷"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:42
+msgid ""
+"A jerkin of charred hound hide stitched with sinew. It still smells of the kennels. (Effects: +12 Energy resistance)"
+msgstr "힘줄로 꿰맨 그을린 사냥개 가죽 조끼입니다. 아직도 사육장 냄새가 납니다. (효과: 에너지 저항 +12)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:42
+msgid "Hellhound Hide"
+msgstr "지옥사냥개 가죽옷"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:43
+msgid "Carapace Shield"
+msgstr "등딱지 방패"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:43
+msgid ""
+"The back plate of a great hive beast, rimmed in bronze. Bolts that strike it scatter like sparks from an anvil. (Effects: +12 Energy resistance)"
+msgstr ""
+"청동 테두리를 두른 거대 하이브 야수의 등판입니다. 부딪히는 에너지탄이 모루에서 튀는 불티처럼 흩어집니다. (효과: 에너지 저항 +12)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:44
+msgid ""
+"A closed helm of chitin crowned with a Kreegan's horns. Its eye slit glows faintly in the dark."
+msgstr "크리건의 뿔을 얹은 키틴 밀폐 투구입니다. 눈 구멍이 어둠 속에서 희미하게 빛납니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:45
+msgid ""
+"Braided demon sinew, clasped by a claw that grips an ember. It tightens as the wearer bleeds. (Effects: +30 hit points)"
+msgstr "잿불을 움켜쥔 발톱 걸쇠가 달린 땋은 악마 힘줄입니다. 착용자가 피를 흘릴수록 단단히 조여집니다. (효과: 생명력 +30)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:45
+msgid "Sinew Girdle"
+msgstr "힘줄 허리띠"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:46
+msgid "Ashwing Cloak"
+msgstr "잿날개 망토"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:46
+msgid ""
+"The wing of a hive flier, tanned and folded into a cloak. Ash slides off it and so does flame. (Effects: +18 Fire resistance)"
+msgstr ""
+"하이브 비행체의 날개를 무두질해 접어 만든 망토입니다. 재도 불길도 그대로 미끄러져 흘러내립니다. (효과: 화염 저항 +18)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:47
+msgid ""
+"Chitin gauntlets ending in curved bone claws, made for hands that are not quite human."
+msgstr "끝에 굽은 뼈 발톱이 달린 키틴 건틀릿으로, 완전히 인간은 아닌 손을 위해 만들어졌습니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:47
+msgid "Talon Gauntlets"
+msgstr "발톱 건틀릿"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:48
+msgid ""
+"Chitin greaves with a bone spur at each knee and claws for toes. They grip hot rock as a hound's paws do."
+msgstr "무릎마다 뼈 박차가 돋고 발끝에 발톱이 달린 키틴 경갑입니다. 사냥개의 발처럼 뜨거운 바위를 단단히 움켜쥡니다."
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:48
+msgid "Clawed Greaves"
+msgstr "발톱 경갑"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:49
+msgid ""
+"A heavy ring of bronze and chitin holding a coal that never cools. (Effects: +12 Fire resistance, +6 Energy resistance)"
+msgstr "결코 식지 않는 숯불을 품은 묵직한 청동과 키틴 반지입니다. (효과: 화염 저항 +12, 에너지 저항 +6)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:49
+msgid "Ember Signet"
+msgstr "잿불 인장반지"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:10 assets_dev/worlds/hesper/data_tables/items.txt:15 assets_dev/worlds/hesper/data_tables/items.txt:5
+#: assets_dev/worlds/hesper/data_tables/items.txt:8
+msgid "Artifact Amulet"
+msgstr "유물 부적"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:5
+msgid "Collar of Three-Jaws"
+msgstr "세 턱의 목줄"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:5
+msgid ""
+"The alpha's spiked collar, still warm. Whoever wears it hears the pack before it comes. (Effects: +30 Might, +30 Endurance, +40 Fire resistance)"
+msgstr ""
+"아직도 따뜻한 우두머리의 가시 목줄입니다. 착용한 자는 무리가 오기 전에 먼저 소리를 듣습니다. (효과: 힘 +30, 체력 +30, 화염 저항 +40)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:50
+msgid ""
+"A knot of Kreegan nerve sealed in a bronze cage, still sparking. Worn against the skin, it teaches a common blade to bite through their shields. (36 % of a weapon's blow on a raised shield strikes as Kreegan energy.)"
+msgstr ""
+"청동 우리 안에 봉인되어 여전히 불꽃을 튀기는 크리건 신경 매듭입니다. 살갗에 대고 착용하면 평범한 칼날도 그들의 방어막을 꿰뚫는 법을 익힙니다. (전개된 방어막에 가하는 무기 공격의 36 %가 크리건 에너지 속성으로 적중합니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:50
+msgid "Ganglion Amulet"
+msgstr "신경절 부적"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:51
+msgid ""
+"Hive ichor, thick and dark red, strained through chitin. It closes wounds as fast as a Kreegan's. (Restores 300 hit points and cures poison and disease.)"
+msgstr ""
+"키틴으로 걸러낸 걸쭉하고 검붉은 하이브 이코르입니다. 크리건만큼이나 빠르게 상처를 아물게 합니다. (생명력을 300 회복하고 독과 질병을 치료합니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:51
+msgid "Ichor Draught"
+msgstr "이코르 비약"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:52
+msgid ""
+"Molten light from a hive vent, cooled just enough to swallow. (Restores 240 spell points.)"
+msgstr "삼킬 수 있을 정도로만 식힌 하이브 분출구의 녹아내린 빛입니다. (마나를 240 회복합니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:52
+msgid "Vent Draught"
+msgstr "분출구 비약"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:53
+msgid ""
+"Food meant for a hive's queens, sealed in a bone cell. Whoever eats it shrugs off the elements a little more, for good. (Adds 12 to fire, air, water, earth, mind and body resistance once per character.)"
+msgstr ""
+"뼈 방에 밀봉된 하이브 여왕 전용 양식입니다. 먹은 자는 원소의 힘에 영구적으로 조금 더 강해집니다. (캐릭터당 한 번 화염, 공기, 물, 대지, 정신, 육체 저항을 12 올립니다.)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:53
+msgid "Royal Jelly"
+msgstr "로열 젤리"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:6
+msgid "Pyre Crown"
+msgstr "업화의 왕관"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:6
+msgid ""
+"The High Pyre's horned crown, black iron with an ember at its brow. (Effects: +30 Intellect, +30 Personality, +20 to all resistances)"
+msgstr "이마에 잿불이 박힌 검은 철로 만든 대업화주의 뿔 왕관입니다. (효과: 지능 +30, 인격 +30, 모든 저항 +20)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:7
+msgid ""
+"A two-handed block of star-iron on a horn haft, still ringing from the forge. (Effects: +40 Might, +15 melee damage, +30 Fire resistance)"
+msgstr ""
+"뿔 자루에 얹힌 양손용 성철 덩어리로, 대장간의 울림이 아직도 남아 있습니다. (효과: 힘 +40, 근접 피해 +15, 화염 저항 +30)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:7
+msgid "Artifact Weapon"
+msgstr "유물 무기"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:7
+msgid "Forgemaster's Maul"
+msgstr "대장장이 군주의 대형 망치"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:8
+msgid ""
+"A scale from over the Cinder Matriarch's heart, black glass with a molten seam. (Effects: +40 Endurance, +50 Fire resistance, +80 hit points)"
+msgstr ""
+"잿불 대모의 심장 위에서 떼어낸 비늘로, 녹아내린 이음새가 흐르는 검은 유리 같습니다. (효과: 체력 +40, 화염 저항 +50, 생명력 +80)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:8
+msgid "Matriarch's Heartscale"
+msgstr "대모의 심장 비늘"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:9
+msgid ""
+"A ring wound from the Ancient conductor's last coil; it hums before a storm. (Effects: +30 Speed, +40 Air resistance, +30 spell points)"
+msgstr ""
+"고대인 전도체의 마지막 코일을 감아 만든 반지로, 폭풍이 오기 전에 웅웅거립니다. (효과: 속도 +30, 공기 저항 +40, 마나 +30)"
+
+#: assets_dev/worlds/hesper/data_tables/items.txt:9
+msgid "Storm Coil"
+msgstr "폭풍 코일"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:10
+msgid "Spawning Pits"
+msgstr "산란 구덩이"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:11
+msgid "Hall of Sins"
+msgstr "죄악의 전당"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:13
+msgid "Ossuary of the Eaten"
+msgstr "삼켜진 자들의 납골당"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:16
+msgid "Hellwyrm Roost"
+msgstr "지옥용 둥지"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:17
+msgid "Storm Spire"
+msgstr "폭풍 첨탑"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:21
+msgid "The Brood Throne"
+msgstr "군체 왕좌"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:7
+msgid "Imp Crucible"
+msgstr "임프 도가니"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:8
+msgid "The Kennels"
+msgstr "사육장"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:10
+msgid "Ash Hound"
+msgstr "잿빛 사냥개"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:100
+msgid "Crown Cerberus"
+msgstr "왕관 케르베로스"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:101
+msgid "Brimstone Imp"
+msgstr "유황 임프"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:102
+msgid "Forge Imp"
+msgstr "용광로 임프"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:103
+msgid "Slag Imp"
+msgstr "광재 임프"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:104
+msgid "Brimstone Magog"
+msgstr "유황 마고그"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:105
+msgid "Crown Zealot"
+msgstr "왕관 광신도"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:106
+msgid "Pyre Exarch"
+msgstr "업화 집정관"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:107
+msgid "Crown Brood Warrior"
+msgstr "왕관 군체 전사"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:108
+msgid "Crown Brood Stalker"
+msgstr "왕관 군체 추적자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:109
+msgid "Brood Reaver"
+msgstr "군체 약탈자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:11
+msgid "Hellhound"
+msgstr "지옥사냥개"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:110
+msgid "Elder Brood Mother"
+msgstr "장로 군체 어미"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:111
+msgid "Deep Bile Crawler"
+msgstr "심층 담즙 포복충"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:112
+msgid "Deep Corroder"
+msgstr "심층 부식충"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:113
+msgid "Root Corroder"
+msgstr "뿌리 부식충"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:114
+msgid "Crown Gall Bloat"
+msgstr "왕관 쓸개 팽창체"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:115
+msgid "Crown Plague Bloat"
+msgstr "왕관 역병 팽창체"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:116
+msgid "Root Bloat"
+msgstr "뿌리 팽창체"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:117
+msgid "Deep Gloamer"
+msgstr "심연 어스름괴"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:118
+msgid "Core Gloamer"
+msgstr "핵 어스름괴"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:119
+msgid "Gloamer Tar-Host"
+msgstr "어스름괴 타르 숙주"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:12
+msgid "Hellmaw"
+msgstr "지옥아귀"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:120
+msgid "Crown Pit Lord"
+msgstr "왕관 지옥군주"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:121
+msgid "Crown Pit Fiend"
+msgstr "왕관 지옥마귀"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:122
+msgid "Crown Pit Tyrant"
+msgstr "왕관 지옥폭군"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:24 assets_dev/worlds/hesper/data_tables/monster_data.txt:126
+msgid "The Ruin Warden"
+msgstr "폐허 수호자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:127 assets_dev/worlds/hesper/data_tables/monster_data.txt:128 assets_dev/worlds/hesper/data_tables/monster_data.txt:129
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:130 assets_dev/worlds/hesper/data_tables/monster_data.txt:131 assets_dev/worlds/hesper/data_tables/monster_data.txt:132
+msgid "Brood Heart"
+msgstr "군체 심장"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:13
+msgid "Cerberus"
+msgstr "케르베로스"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:4 assets_dev/worlds/hesper/data_tables/monster_data.txt:14
+msgid "Three-Jaws"
+msgstr "세 턱"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:141 assets_dev/worlds/hesper/data_tables/monster_data.txt:142
+msgid "Root Heart"
+msgstr "뿌리 심장"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:5 assets_dev/worlds/hesper/data_tables/monster_data.txt:15
+msgid "Ashjaw"
+msgstr "잿빛턱"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:16
+msgid "Cinderling"
+msgstr "불씨괴"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:17
+msgid "Ember Imp"
+msgstr "잔불 임프"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:18
+msgid "Crucible Imp"
+msgstr "도가니 임프"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:6 assets_dev/worlds/hesper/data_tables/monster_data.txt:19
+msgid "Crucible Mother"
+msgstr "도가니 어미"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:20
+msgid "Pyre-Gog"
+msgstr "화염 고그"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:21
+msgid "Pyre-Magog"
+msgstr "화염 마고그"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:22
+msgid "Pyre Zealot"
+msgstr "화염 광신도"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:7 assets_dev/worlds/hesper/data_tables/monster_data.txt:23
+msgid "The High Pyre"
+msgstr "대 화염"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:123 assets_dev/worlds/hesper/data_tables/monster_data.txt:24
+msgid "Corrupted Drone"
+msgstr "타락한 드론"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:124 assets_dev/worlds/hesper/data_tables/monster_data.txt:25
+msgid "Corrupted Sentinel"
+msgstr "타락한 파수꾼"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:125 assets_dev/worlds/hesper/data_tables/monster_data.txt:26
+msgid "Grafted Warden"
+msgstr "이식된 수호자"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:8 assets_dev/worlds/hesper/data_tables/monster_data.txt:27
+msgid "The Grafted Custodian"
+msgstr "이식된 관리자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:28
+msgid "Ashkite"
+msgstr "잿빛솔개"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:29
+msgid "Carrion Ashkite"
+msgstr "시체 잿빛솔개"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:30
+msgid "Ashkite Matriarch"
+msgstr "잿빛솔개 어미"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:133 assets_dev/worlds/hesper/data_tables/monster_data.txt:134 assets_dev/worlds/hesper/data_tables/monster_data.txt:135
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:136 assets_dev/worlds/hesper/data_tables/monster_data.txt:137 assets_dev/worlds/hesper/data_tables/monster_data.txt:138
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:139 assets_dev/worlds/hesper/data_tables/monster_data.txt:140 assets_dev/worlds/hesper/data_tables/monster_data.txt:31
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:32 assets_dev/worlds/hesper/data_tables/monster_data.txt:33 assets_dev/worlds/hesper/data_tables/monster_data.txt:34
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:35 assets_dev/worlds/hesper/data_tables/monster_data.txt:36 assets_dev/worlds/hesper/data_tables/monster_data.txt:37
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:38 assets_dev/worlds/hesper/data_tables/monster_data.txt:39 assets_dev/worlds/hesper/data_tables/monster_data.txt:40
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:65 assets_dev/worlds/hesper/data_tables/monster_data.txt:66
+msgid "Spawning Pod"
+msgstr "산란 꼬투리"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:41
+msgid "Brood Spawn"
+msgstr "군체 유충"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:42
+msgid "Brood Warrior"
+msgstr "군체 전사"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:43
+msgid "Brood Stalker"
+msgstr "군체 추적자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:44
+msgid "Brood Mother"
+msgstr "군체 어미"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:9 assets_dev/worlds/hesper/data_tables/monster_data.txt:45
+msgid "The Brood Mother"
+msgstr "군체의 어미"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:46
+msgid "Acid Crawler"
+msgstr "산성 포복충"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:47
+msgid "Bile Crawler"
+msgstr "담즙 포복충"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:48
+msgid "Corroder"
+msgstr "부식충"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:49
+msgid "Egg Clutch"
+msgstr "알 무더기"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:50
+msgid "Queen's Egg Sac"
+msgstr "여왕의 알주머니"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:51
+msgid "Bile Bloat"
+msgstr "담즙 팽창체"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:52
+msgid "Gall Bloat"
+msgstr "쓸개 팽창체"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:53
+msgid "Plague Bloat"
+msgstr "역병 팽창체"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:10 assets_dev/worlds/hesper/data_tables/monster_data.txt:54
+msgid "The Swollen"
+msgstr "부풀어 오른 자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:55
+msgid "Ganglion"
+msgstr "신경절"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:11 assets_dev/worlds/hesper/data_tables/monster_data.txt:56
+msgid "The Gullet Maw"
+msgstr "식도 아귀"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:57
+msgid "Gloamer"
+msgstr "어스름괴"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:58
+msgid "Tar Gloamer"
+msgstr "타르 어스름괴"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:59
+msgid "Gloamer Brood-Host"
+msgstr "어스름괴 군체 숙주"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:6
+msgid "Kreegan Drudge"
+msgstr "크리건 잡역병"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:60
+msgid "Pit Lord"
+msgstr "지옥군주"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:62
+msgid "Pit Tyrant"
+msgstr "지옥폭군"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:12 assets_dev/worlds/hesper/data_tables/monster_data.txt:63
+msgid "The Ossuary Tyrant"
+msgstr "납골당 폭군"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:13 assets_dev/worlds/hesper/data_tables/monster_data.txt:64
+msgid "The Sin-Harvester"
+msgstr "죄악 수확자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:67
+msgid "Lancer"
+msgstr "투창병"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:68
+msgid "Heavy Lancer"
+msgstr "중장 투창병"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:69
+msgid "Crown Lancer"
+msgstr "왕관 투창병"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:7
+msgid "Kreegan Trooper"
+msgstr "크리건 보병"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:14 assets_dev/worlds/hesper/data_tables/monster_data.txt:70
+msgid "The Forgemaster"
+msgstr "대장간 군주"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:71
+msgid "Harrower"
+msgstr "유린자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:72
+msgid "Blooded Harrower"
+msgstr "피에 물든 유린자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:73
+msgid "Crown Harrower"
+msgstr "왕관 유린자"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:15 assets_dev/worlds/hesper/data_tables/monster_data.txt:74
+msgid "Huntmaster Vreth"
+msgstr "사냥단장 브레스"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:76
+msgid "Noble Duellist"
+msgstr "귀족 결투가"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:77
+msgid "Court Noble"
+msgstr "궁정 귀족"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:16 assets_dev/worlds/hesper/data_tables/monster_data.txt:78
+msgid "The Hierarch"
+msgstr "대사제"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:17 assets_dev/worlds/hesper/data_tables/monster_data.txt:79
+msgid "The Conductor"
+msgstr "지휘자"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:8
+msgid "Kreegan Overseer"
+msgstr "크리건 감독관"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:18 assets_dev/worlds/hesper/data_tables/monster_data.txt:80
+msgid "Lady Ssekh"
+msgstr "레이디 스세크"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:19 assets_dev/worlds/hesper/data_tables/monster_data.txt:81
+msgid "Lord Mraal"
+msgstr "로드 므랄"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:20 assets_dev/worlds/hesper/data_tables/monster_data.txt:82
+msgid "Lord Xith"
+msgstr "로드 시스"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:21 assets_dev/worlds/hesper/data_tables/monster_data.txt:83
+msgid "The Gatekeeper"
+msgstr "문지기"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:84
+msgid "Siege Turret"
+msgstr "공성 포탑"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:85
+msgid "Lightning Turret"
+msgstr "번개 포탑"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:87
+msgid "Great Cannon"
+msgstr "거대 대포"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:88
+msgid "Capacitor Column"
+msgstr "축전기 기둥"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:89
+msgid "Throne Conduit"
+msgstr "왕좌 도관"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:3 assets_dev/worlds/hesper/data_tables/monster_data.txt:9
+msgid "Kennelmaster Vharg"
+msgstr "사육장장 바르그"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:90
+msgid "Hellwyrm Whelp"
+msgstr "지옥비룡 새끼"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:91
+msgid "Hellwyrm Drake"
+msgstr "지옥비룡 아성체"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:92
+msgid "Elder Hellwyrm"
+msgstr "고대 지옥비룡"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:22 assets_dev/worlds/hesper/data_tables/monster_data.txt:93
+msgid "The Cinder Matriarch"
+msgstr "잿불 어미용"
+
+#: assets_dev/worlds/hesper/data_tables/english/place_mon.txt:23 assets_dev/worlds/hesper/data_tables/monster_data.txt:94
+msgid "The Hive Queen"
+msgstr "군체 여왕"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:95
+msgid "Brimstone Trooper"
+msgstr "유황 보병"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:96
+msgid "Crown Overseer"
+msgstr "왕관 감독관"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:97
+msgid "Overseer Prime"
+msgstr "수석 감독관"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:98
+msgid "Brimstone Hellmaw"
+msgstr "유황 지옥아귀"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:99
+msgid "Crown Hellmaw"
+msgstr "왕관 지옥아귀"
+
+#: assets_dev/worlds/hesper/data_tables/npc.txt:4
+msgid "The Lantern"
+msgstr "등불"
+
+#: assets_dev/worlds/hesper/data_tables/npc_greet.txt:3
+msgid "The Lantern hums, as if it had been waiting. \"Ask.\""
+msgstr "등불이 마치 기다리고 있었다는 듯 낮게 울립니다. \"물으십시오.\""
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic_text.txt:3
+msgid "The Lantern dims. \"Directives are issued on Hesper.\""
+msgstr "등불의 빛이 흐려집니다. \"지령은 헤스퍼에서 내려집니다.\""
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic_text.txt:4
+msgid "The Lantern dims. \"Planet status is read on Hesper.\""
+msgstr "등불의 빛이 흐려집니다. \"행성 상태는 헤스퍼에서 확인할 수 있습니다.\""
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic_text.txt:5
+msgid "A second signal answers on the web. It is too faint to follow."
+msgstr "세계의 거미줄 너머에서 두 번째 신호가 응답합니다. 따라가기에는 너무 희미합니다."
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic_text.txt:6
+msgid "The Lantern dims. \"Grafts are read on Hesper.\""
+msgstr "등불의 빛이 흐려집니다. \"이식체는 헤스퍼에서 판독할 수 있습니다.\""
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic_text.txt:7
+msgid "The Lantern dims. \"The Crown is read on Hesper.\""
+msgstr "등불의 빛이 흐려집니다. \"왕관은 헤스퍼에서 판독할 수 있습니다.\""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:14
+msgid "Cloudside · Darkside"
+msgstr "구름면 · 어둠면"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:26
+msgid "A Kreegan hive world"
+msgstr "크리건 군체 세계"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:27
+msgid "A dead hive world"
+msgstr "죽어버린 군체 세계"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:3
+msgid ""
+"Gate network online, what is left of it. One thread still holds. It leads to Hesper."
+msgstr "관문망이 가동 중입니다. 남아 있는 부분만이지만요. 한 가닥 실이 아직 이어져 있습니다. 헤스퍼로 향하는 길입니다."
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:38
+msgid "Regions purged"
+msgstr "정화된 지역"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:40
+msgid "Dungeons cleared"
+msgstr "소탕한 던전"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
+msgid "Gate Mesa · Kreegfall"
+msgstr "관문 대지 · 크리그폴"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
+msgid "the Gate Mesa, Kreegfall"
+msgstr "크리그폴의 관문 대지"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:48
+msgid "Creep beacon · Kreegfall"
+msgstr "점막 신호기 · 크리그폴"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:49
+msgid "the Creep beacon, Kreegfall"
+msgstr "크리그폴의 점막 신호기"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:5
+msgid ""
+"The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it."
+msgstr "관문 거미줄이 침묵하고 있습니다. 엔로스, 안타개릭 또는 제이덤의 캠페인을 완료하여 깨우십시오."
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:53
+msgid "Gap mouth · Vharakesh"
+msgstr "협곡 입구 · 바라케시"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:54
+msgid "the Gap mouth, Vharakesh"
+msgstr "바라케시의 협곡 입구"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:58
+msgid "The Crown · Vharakesh"
+msgstr "왕관 · 바라케시"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:59
+msgid "the Crown, Vharakesh"
+msgstr "바라케시의 왕관"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:6
+msgid "Travel between worlds through the Ancients' gates."
+msgstr "고대인의 관문을 통해 세계 사이를 여행합니다."
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:64
+msgid "Signal II"
+msgstr "신호 II"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:65
+msgid "Signal II · a frozen moon"
+msgstr "신호 II · 얼어붙은 위성"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:69
+msgid "A faint answer on the web"
+msgstr "거미줄 너머의 희미한 응답"
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:70
+msgid ""
+"A faint answer from far out on the web, beyond any gate the Ancients built."
+msgstr "고대인이 세운 어떤 관문보다도 먼, 거미줄 저편에서 들려오는 희미한 응답입니다."
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:9
+msgid "Enroth · Antagarich · Jadame"
+msgstr "엔로스 · 안타개릭 · 제이덤"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1215
+msgid ""
+"The lectern wakes. Ancient grafts slide out of the cradles, and the knowledge of fitting them burns into your minds. (Implants learned.)"
+msgstr ""
+"독서대가 깨어납니다. 고대 이식체들이 거치대에서 미끄러져 나오고, 그것을 장착하는 지식이 당신들의 머릿속에 새겨집니다. (임플란트 습득.)"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1221
+msgid ""
+"The lectern teaches the newcomers what it taught you. (Implants learned.)"
+msgstr "독서대가 새로 합류한 이들에게도 같은 지식을 전수합니다. (임플란트 습득.)"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1223
+msgid "The lectern has nothing more to teach."
+msgstr "독서대에는 더 이상 가르쳐 줄 것이 없습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1233
+msgid ""
+"You carry no grafts I can read. The Archive of the Eaten keeps that knowledge."
+msgstr "판독할 수 있는 이식체를 지니고 있지 않습니다. 그 지식은 삼켜진 자들의 기록보관소에 보관되어 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1235
+msgid ""
+"No one teaches grafts. They grow with your skill, up to level 50, and with the blood they see: after enough kills each one evolves. (Implants {level}.)"
+msgstr ""
+"이식체를 가르쳐 주는 자는 없습니다. 이식체는 당신의 기술과 함께 레벨 50까지 성장하며, 적의 피를 보고 자랍니다. 충분히 처치하면 각각 진화합니다. (임플란트 {level}.)"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1261
+msgid "The Bile Bloat bursts. Choking bile splashes over you!"
+msgstr "담즙 팽창체가 터집니다. 숨 막히는 담즙이 사방으로 튑니다!"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1310
+msgid "The last ganglion dies. The Gullet Maw's ward gutters out."
+msgstr "마지막 신경절이 죽습니다. 식도 아귀의 결계가 사그라듭니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1312
+msgid ""
+"A ganglion bursts. The Gullet convulses and swallows ({count} of 4 cut)."
+msgstr "신경절 하나가 터집니다. 식도가 경련하며 삼켜집니다 (4개 중 {count}개 절단)."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:339
+msgid "Cut from the {monster}: {implant}."
+msgstr "{monster}에게서 도려냄: {implant}."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:379
+msgid ""
+"Every Directive on this world is complete. I have nothing left to ask of you."
+msgstr "이 세계의 모든 지령이 완료되었습니다. 더 이상 요청할 것은 없습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:381
+msgid ""
+"Open Directives.\n"
+"{list}"
+msgstr ""
+"진행 중인 지령.\n"
+"{list}"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:390
+msgid "{region}: purged (100%)."
+msgstr "{region}: 정화됨 (100%)."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:393 assets_dev/worlds/hesper/events/common/hesper_common.lua:398
+msgid ""
+"{region}: infested ({percent}% purged, {count} of {total} pods destroyed)."
+msgstr "{region}: 오염됨 ({percent}% 정화, 꼬투리 {total}개 중 {count}개 파괴)."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:402
+msgid "{region}: infested (0% purged)."
+msgstr "{region}: 오염됨 (0% 정화)."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:406
+msgid "Hesper: cleansed."
+msgstr "헤스퍼: 정화 완료."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:406
+msgid "Hesper: infested."
+msgstr "헤스퍼: 오염됨."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:412
+msgid ""
+"The second signal is clear now: a frozen moon, further out on the web."
+msgstr "이제 두 번째 신호가 뚜렷해졌습니다. 세계의 거미줄 더 너머에 있는 얼어붙은 위성입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:414
+msgid ""
+"A second signal answers on the web. It is too faint to follow while this hive lives."
+msgstr "세계의 거미줄 너머에서 두 번째 신호가 응답합니다. 이 하이브가 살아 있는 한 따라가기에는 너무 희미합니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:618
+msgid "A Bile Bloat bursts"
+msgstr "담즙 팽창체가 터짐"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:623
+msgid "The Sin-Harvester's graft"
+msgstr "죄악 수확자의 이식체"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:727
+msgid ""
+"The ember-warm ichor closes every wound. (The party is healed and rested of weakness.)"
+msgstr "잔불처럼 따뜻한 영액이 모든 상처를 아물게 합니다. (파티가 치유되고 쇠약 상태에서 회복되었습니다.)"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:737
+msgid ""
+"Rage floods in. +40 Might, Speed and Accuracy, -40 Intellect and Personality until you rest."
+msgstr "분노가 밀려듭니다. 휴식할 때까지 힘, 속도, 정확도 +40, 지능과 개성 -40."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:743
+msgid ""
+"The brood's vigour takes root, and so does its sickness. +5 Endurance (permanent); diseased."
+msgstr "군체의 활력이 뿌리를 내리고, 그 병마도 함께 스며듭니다. 인내 +5 (영구); 질병에 걸렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:749
+msgid ""
+"A thousand dead minds whisper what they knew. +40 skill points; you are five years older."
+msgstr "수천 개의 죽은 정신이 자신들이 알던 것을 속삭입니다. 기술 포인트 +40; 다섯 살 늙었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:758
+msgid ""
+"It burns all the way down. +20 fire resistance (permanent); half your life burns away."
+msgstr "속 끝까지 타오릅니다. 화염 저항력 +20 (영구); 생명력의 절반이 불타 사라집니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:763
+msgid ""
+"Heat sinks into your skin and stays. The party can walk on lava for half an hour."
+msgstr "열기가 피부 속으로 스며들어 머뭅니다. 파티가 30분 동안 용암 위를 걸을 수 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:769
+msgid "The Queen's voice fills your skull and will not leave. Insane."
+msgstr "여왕의 목소리가 두개골을 가득 채우고 떠나지 않습니다. 광기에 빠졌습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:773
+msgid "Royal ichor. +10 {stat} (permanent)."
+msgstr "왕실 영액입니다. {stat} +10 (영구)."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:784
+msgid ""
+"You see every creature of the hive, and the hive sees you. The brood is coming."
+msgstr "군체의 모든 생물이 보이고, 군체 또한 당신을 봅니다. 군체가 몰려옵니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:811
+msgid "Unknown Hesper font: {key}"
+msgstr "알 수 없는 헤스퍼 샘: {key}"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:824
+msgid "The ichor has gone still. Come back tomorrow."
+msgstr "영액이 잠잠해졌습니다. 내일 다시 오십시오."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:827
+msgid "You have drunk here today already."
+msgstr "오늘은 이미 이곳에서 마셨습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:830
+msgid "The ichor will not take you a second time."
+msgstr "영액이 두 번은 당신을 받아들이지 않습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:875
+msgid "Unknown cask stat: {stat}"
+msgstr "알 수 없는 통 능력치: {stat}"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:882
+msgid "The cask is dry."
+msgstr "통이 비어 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1001
+msgid "The Brood is ended."
+msgstr "군체가 끝장났습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1003
+msgid "The reactor is dead; the Descent into the Brood Throne is open."
+msgstr "반응로가 정지했습니다. 군체 왕좌로의 하강로가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1006
+msgid "The Archive spire's vault is open."
+msgstr "기록보관소 첨탑의 금고가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1015
+msgid "The capacitor columns heal the Forgemaster"
+msgstr "축전기 기둥이 대장간 군주를 치유함"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1020
+msgid "The Hierarch falters"
+msgstr "대사제가 비틀거림"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1025
+msgid "The Hive Queen's phase"
+msgstr "군체 여왕의 국면"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1030
+msgid "The Cinder Matriarch screams"
+msgstr "잿불 어미용이 포효함"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1035
+msgid "The Cinder Matriarch hops"
+msgstr "잿불 어미용이 도약함"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1040
+msgid "The Cinder Matriarch breathed"
+msgstr "잿불 어미용이 숨결을 내뿜음"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:278 assets_dev/worlds/hesper/events/common/hesper_crown.lua:992
+msgid "Hornholt: {defenders} defenders, {spires} spires left."
+msgstr "혼홀트: 수비대 {defenders}명, 첨탑 {spires}개 남음."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:301
+msgid "A brood heart bursts and its spire cracks and falls. {count} left."
+msgstr "군체 심장이 터지며 첨탑이 갈라져 무너집니다. {count}개 남았습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:360
+msgid ""
+"The jaw gate of the Brimstone Gap is shut and fused with brimstone. The fort's garrison holds it."
+msgstr "유황 협곡의 턱 관문이 닫혀 유황으로 녹아 붙어 있습니다. 요새의 주둔군이 지키고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:386
+msgid "Cold relay water. The party is healed and its spell points restored."
+msgstr "차가운 중계수입니다. 파티의 생명력과 마나가 회복되었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:393
+msgid ""
+"The coolant takes five years from you, and the cold takes the rest. Paralysed."
+msgstr "냉각수가 당신에게서 5년의 세월을 앗아가고, 냉기가 나머지를 앗아갑니다. 마비되었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:401
+msgid ""
+"Sulphur burns its way in. +5 Might and +5 Endurance (permanent); poisoned."
+msgstr "유황이 타들어가며 스며듭니다. 힘 +5, 인내 +5 (영구); 중독되었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:427
+msgid ""
+"Lightning answers the well. +20 air resistance (permanent); half your life burns away."
+msgstr "번개가 우물에 응답합니다. 대기 저항력 +20 (영구); 생명력의 절반이 불타 사라집니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:435
+msgid ""
+"Wyrm blood, still hot. +15 fire resistance and +3 Might (permanent); you are afraid."
+msgstr "아직 뜨거운 비룡의 피입니다. 화염 저항력 +15, 힘 +3 (영구); 공포에 질렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:441
+msgid "The nectar basin is sealed while Hornholt stands."
+msgstr "혼홀트가 건재한 동안 꿀 분지는 봉인되어 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:451
+msgid ""
+"The Hive Nectar fills you. +30 to every stat until you rest; you are two years older."
+msgstr "군체 꿀이 온몸을 채웁니다. 휴식할 때까지 모든 능력치 +30; 두 살 늙었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:665
+msgid "The geyser bursts under you!"
+msgstr "발밑에서 간헐천이 분출합니다!"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:723
+msgid "The Demon Gate flares, and the hive pours through it."
+msgstr "악마의 문이 타오르며 군체가 쏟아져 나옵니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:814
+msgid "An Ancient graft rests in the vault's cradle. (Implant: {item}.)"
+msgstr "금고의 거치대에 고대 이식체가 놓여 있습니다. (임플란트: {item}.)"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:898
+msgid ""
+"Green arcs leap from the capacitor columns and knit the Forgemaster's wounds. Break the columns!"
+msgstr "녹색 전류가 축전기 기둥에서 튀어나와 대장간 군주의 상처를 봉합합니다. 기둥을 부수십시오!"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:955
+msgid "The Cinder Matriarch screams, and her nests answer."
+msgstr "잿불 어미용이 포효하자 둥지들이 응답합니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:962
+msgid "The Hierarch staggers. His cables tear out of the throne."
+msgstr "대사제가 비틀거립니다. 그의 케이블이 왕좌에서 뜯겨 나갑니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:968
+msgid ""
+"The Hive Queen shrieks. Her egg sacs swell and a ward closes round her: burst the sacs!"
+msgstr "군체 여왕이 비명을 지릅니다. 알주머니들이 부풀어 오르며 그녀 주위에 결계가 드리워집니다. 주머니를 터뜨리십시오!"
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:970
+msgid "The Hive Queen tears at her roots in fury."
+msgstr "군체 여왕이 분노하여 자신의 뿌리를 쥐어뜯습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:984
+msgid "The Crown's shield is down."
+msgstr "왕관의 보호막이 해제되었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:986
+msgid "The Crown's shield holds: {count} of 3 wards broken."
+msgstr "왕관의 보호막이 유지되고 있습니다: 결계 3개 중 {count}개 파괴."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:989
+msgid "Hornholt is ash."
+msgstr "혼홀트가 잿더미가 되었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:996
+msgid "The Demon Gate is shut."
+msgstr "악마의 문이 닫혔습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:998
+msgid "The Demon Gate is open and surging."
+msgstr "악마의 문이 열려 거세게 요동치고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:111
+msgid ""
+"An Ancient armoury, mostly empty. One blaster is whole, and its cell still holds. Do point it away from me."
+msgstr "대부분 비어 있는 고대 무기고입니다. 블래스터 한 정이 온전하고, 전지도 아직 남아 있습니다. 제 쪽으로 겨누지는 마십시오."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:113
+msgid "The Derelict hangs over the lip of the Rift, east of Ashgate."
+msgstr "폐함은 애쉬게이트 동쪽, 균열의 가장자리 위에 걸려 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:128
+msgid ""
+"Ward Heart I is broken. Far off, the Crown's shield flickers. It is not used to that."
+msgstr "결계 심장 I이 파괴되었습니다. 저 멀리 왕관의 보호막이 깜빡입니다. 흔히 볼 수 있는 일은 아니지요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:130
+msgid "The Hall of Sins is the temple with the red beam, north of Ashgate."
+msgstr "죄악의 전당은 애쉬게이트 북쪽에 붉은 광선이 솟는 신전입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:145
+msgid ""
+"Last pod burned. Nothing new will hatch in Kreegfall. What has already hatched is still your problem."
+msgstr "마지막 꼬투리가 불탔습니다. 크리그폴에서 새로 부화할 것은 없습니다. 이미 부화한 것들은 여전히 당신들의 몫이지만요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:147
+msgid "The pods grow on the ash plain and in the Creepmire, six in each."
+msgstr "꼬투리들은 잿빛 평원과 점막늪에 각각 여섯 개씩 자라고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:162
+msgid ""
+"Ashgate burns. Its stores are open, and so is the Well of Fury. It will make you strong and very bad company."
+msgstr "애쉬게이트가 불타고 있습니다. 보급고와 분노의 우물이 열렸습니다. 강해지겠지만, 아주 험악한 길동무가 될 겁니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:164
+msgid ""
+"Ashgate is the walled war camp in the middle of the lowlands. Burn the tents by hand."
+msgstr "애쉬게이트는 저지대 한가운데 성벽으로 둘러싸인 군영입니다. 천막들을 직접 불태우십시오."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:181
+msgid ""
+"The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open."
+msgstr "군체의 어미가 죽었습니다. 이제 수천 마리의 크리건이 태어나지 못할 것입니다. 그녀의 보물창고가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:183
+msgid "The Spawning Pits lie below the Clutch Fields in the north-east."
+msgstr "산란 구덩이는 북동쪽 알무더기 들판 아래에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:198
+msgid ""
+"The Gullet Maw is dead, and the Pylorus has gone slack. The throat has stopped breathing. You may start again."
+msgstr "식도 아귀가 죽고 유문이 축 늘어졌습니다. 목구멍이 숨을 멈췄습니다. 이제 다시 숨 쉬셔도 됩니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:200
+msgid "Cut its four ganglia first; while one lives, the Maw's ward holds."
+msgstr "먼저 신경절 네 개를 끊으십시오. 하나라도 살아 있는 한 아귀의 결계는 무너지지 않습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:215
+msgid ""
+"Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how."
+msgstr "결계 심장 II가 파괴되었습니다. 이제 폭군에게 상처를 입힐 수 있습니다. 그자는 아픔을 배워 본 적이 없지요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:217
+msgid "The Ossuary lies in the Leviathan fossil's skull, on the Creep Ridge."
+msgstr "납골당은 점막 능선의 리바이어던 화석 두개골 안에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:232
+msgid "The Ossuary Tyrant has joined his collection. The Tail Vault is open."
+msgstr "납골당 폭군이 자신의 수집품에 합류했습니다. 꼬리 금고가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:234
+msgid "His ward falls with the Ward Heart."
+msgstr "그의 결계는 결계 심장과 함께 무너집니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:249
+msgid ""
+"Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter."
+msgstr "잿빛턱이 죽었습니다. 글래스폴은 여전히 어둡고, 여전히 유리로 덮여 있지만, 이제 조금 더 조용해졌습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:251
+msgid "Ashjaw hunts the black glass forest after dark."
+msgstr "잿빛턱은 해가 진 뒤 검은 유리 숲을 사냥합니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:268
+msgid ""
+"The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. It is worse."
+msgstr "협곡 요새가 무너지고 턱 관문이 열렸습니다. 그 너머에는 유황 대지가 있습니다. 훨씬 더 끔찍한 곳입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:270
+msgid "The Gap fort holds the canyon in Kreegfall's north-east corner."
+msgstr "협곡 요새는 크리그폴 북동쪽 모퉁이의 협곡을 지키고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:287
+msgid ""
+"The gun ridges are silent. You may walk to the Crown now, instead of running."
+msgstr "포대 능선이 침묵했습니다. 이제 왕관까지 달리지 않고 걸어가실 수 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:289
+msgid ""
+"The gun ridges are the caldera's south rim, over the road from the Shelf."
+msgstr "포대 능선은 유황 대지에서 이어지는 길 위, 칼데라의 남쪽 가장자리입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:304
+msgid ""
+"The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow."
+msgstr "대지의 마지막 꼬투리가 재가 되었습니다. 유황 대지가 정화되었습니다. 군체가 자랄 곳이 점점 사라지고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:306
+msgid "The pods grow across the Shelf, from the Gap mouth to the coast."
+msgstr "꼬투리들은 협곡 입구에서 해안까지 유황 대지 전역에 자라고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:321
+msgid ""
+"The Warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open."
+msgstr "수호자의 핵이 식었습니다. 군체가 그 안으로 파고들었더군요. 우리의 모든 것에 그러하듯이. 첨탑의 금고가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:323
+msgid ""
+"The Ruins of the Eaten stand east of the arrival; the Warden keeps the Archive spire."
+msgstr "삼켜진 자들의 폐허는 도착지 동쪽에 있으며, 수호자가 기록보관소 첨탑을 지키고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:338
+msgid ""
+"The Forgemaster is dead, and his forge-locks are open. The Hellforge is cold, perhaps for the first time."
+msgstr "대장간 군주가 죽고 대장간의 잠금이 풀렸습니다. 지옥대장간이 아마 처음으로 식어 가고 있을 겁니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:340
+msgid ""
+"The Hellforge is on the west cliff. Every living capacitor column heals him."
+msgstr "지옥대장간은 서쪽 절벽에 있습니다. 살아 있는 축전기 기둥마다 그를 치유합니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:355
+msgid ""
+"The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open behind the crown ledge."
+msgstr "잿불 어미용이 죽었습니다. 이 말을 하게 될 줄은 몰랐군요. 그녀의 보물창고가 왕관 절벽턱 뒤에 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:357
+msgid "The Roost's mouth is in the Wyrm cliffs under the Ashen Heights."
+msgstr "둥지의 입구는 잿빛 고지 아래 비룡 절벽에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:372
+msgid ""
+"Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder."
+msgstr "결계 심장 III이 파괴되었고, 폭풍도 함께 멎었습니다. 들어 보십시오. 천둥 없는 유황 대지의 소리입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:374
+msgid ""
+"The Storm Spire stands in the Burning Sea at the end of the rib causeway."
+msgstr "폭풍 첨탑은 갈비뼈 둑길 끝, 불타는 바다 한가운데 서 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:389
+msgid ""
+"That was the last ward. The Crown's shield is falling, and Hornholt has noticed."
+msgstr "그것이 마지막 결계였습니다. 왕관의 보호막이 무너지고 있고, 혼홀트가 이를 알아차렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:391
+msgid ""
+"Ward I in the Hall of Sins, Ward II in the Ossuary, Ward III on the Storm Spire."
+msgstr "결계 I은 죄악의 전당에, 결계 II는 납골당에, 결계 III은 폭풍 첨탑에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:406
+msgid ""
+"The Demon Gate is shut. Nothing more comes through; whatever waits on the other side can go on waiting."
+msgstr "악마의 관문이 닫혔습니다. 더는 아무것도 넘어오지 못합니다. 저편에서 기다리던 것이 무엇이든 계속 기다리게 두면 됩니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:408
+msgid "The Demon Gate's yard is inside the caldera, on its west side."
+msgstr "악마의 관문 안뜰은 칼데라 내부의 서쪽에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:423
+msgid ""
+"Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open."
+msgstr "지스 군주가 죽었고, 그의 궁정도 함께 끝났습니다. 부디 즐거운 시간이었길 바랍니다. 보물고가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:425
+msgid "The Forsaken Palace is on the caldera's north rim."
+msgstr "버려진 궁전은 칼데라 북쪽 가장자리에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:440
+msgid ""
+"Hornholt burns. It was the hive's last city on Hesper. Its treasury and its Hive Nectar are yours."
+msgstr "혼홀트가 불타고 있습니다. 헤스퍼에 남은 군락의 마지막 도시였습니다. 그 보물고와 군락의 감로는 이제 당신들의 것입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:442
+msgid "Hornholt rings the crater inside the Crown."
+msgstr "혼홀트는 왕관 안쪽의 분화구를 둘러싸고 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:457
+msgid ""
+"The reactor is dead, and the ship with it. The Descent is open. She is down there."
+msgstr "원자로가 멈췄고, 함선도 함께 죽었습니다. 하강로가 열렸습니다. 그녀가 저 아래에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:459
+msgid ""
+"The Hierarch guards the reactor at the ship's heart; his conduits are spread over its decks."
+msgstr "교주가 함선 심장부의 원자로를 지키고 있으며, 그의 도관들은 여러 갑판에 걸쳐 뻗어 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:474
+msgid ""
+"The Queen is dead and the hive is silent. I have nothing left to report. I find I do not mind."
+msgstr "여왕이 죽고 군락이 침묵했습니다. 이제 보고할 것이 남지 않았습니다. 그리 나쁘지 않군요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:476
+msgid "The Brood Throne lies below the crater, down the Descent."
+msgstr "군락의 왕좌는 분화구 아래, 하강로를 따라 내려간 곳에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:491
+msgid ""
+"Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one."
+msgstr "사냥대장 브레스가 죽었습니다. 걸맞은 사냥을 원하더니, 결국 찾아낸 모양이군요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:493
+msgid "The Blooding Ring is in Hornholt's west quarter."
+msgstr "선혈의 투기장은 혼홀트 서쪽 구역에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:502
+msgid ""
+"The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours."
+msgstr "관리인이 작동을 멈췄습니다. 지킬 만한 함선이 사라진 지 오래인데도 계속 이곳을 지켜 왔지요. 그 소총은 당신들의 것입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:511
+msgid ""
+"The High Pyre has gone out. I did not know they could. His reliquary is open."
+msgstr "대불꽃이 꺼졌습니다. 꺼질 수 있는 줄은 몰랐습니다. 그의 성유물함이 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:520
+msgid ""
+"The Sin-Harvester is dead, and his borrowed limbs with him. The Archive stands open."
+msgstr "죄악 수확자가 죽었고, 빌려 붙인 팔다리도 함께 끝났습니다. 기록보관소가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:529
+msgid ""
+"The Conductor is dead. The Grounding Rod will take you down. I would not look at the drop."
+msgstr "전도자가 죽었습니다. 접지봉을 타고 내려갈 수 있습니다. 아래는 내려다보지 않는 편이 좋을 겁니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:538
+msgid ""
+"Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left."
+msgstr "세크 여군주가 죽었습니다. 먼저 피를 조금 보고 싶다고 했지만 누구의 피인지는 말하지 않았지요. 왕좌가 둘 남았습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:547
+msgid "Lord Mraal never said a word. He has kept that up. One throne left."
+msgstr "므랄 군주는 한마디도 하지 않았습니다. 끝까지 그 태도를 지켰군요. 왕좌가 하나 남았습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:565
+msgid ""
+"The Hierarch is dead. His ship is not, yet. The reactor's cage is open: break the core."
+msgstr "교주는 죽었습니다. 하지만 그의 함선은 아직 아닙니다. 원자로의 우리문이 열렸습니다. 노심을 파괴하십시오."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:574
+msgid "Kennelmaster Vharg is dead. The hounds do not seem to miss him."
+msgstr "사육장주 바르그가 죽었습니다. 사냥개들은 그를 별로 그리워하지 않는 것 같군요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:583
+msgid "The Swollen has burst. Most of it is now on you."
+msgstr "부풀어 오른 자가 터졌습니다. 그 잔해 대부분이 지금 당신들 몸에 묻어 있습니다."
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
+msgid "Directives"
+msgstr "지령"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:60
+msgid ""
+"Gate secured. Four regions of Kreegan, one brood, and you. Start with the crucible in Ashgate."
+msgstr "관문이 확보되었습니다. 크리건이 점령한 네 지역, 하나의 군락, 그리고 당신들뿐입니다. 애시게이트의 도가니부터 시작하십시오."
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:4 assets_dev/worlds/hesper/events/common/hesper_data.lua:604
+msgid "Planet status"
+msgstr "행성 현황"
+
+#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:7 assets_dev/worlds/hesper/events/common/hesper_data.lua:619
+msgid "The Crown"
+msgstr "왕관"
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:62
+msgid "The Gate Mesa, where you landed."
+msgstr "당신들이 착륙한 관문 메사입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:630
+msgid ""
+"Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you."
+msgstr "랜턴 가동. 크리건 군락지인 헤스퍼에 오신 것을 환영합니다. 이곳에서 당신들을 반기는 존재는 저뿐입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:634
+msgid "Back on Hesper. The hive did not miss you. I did, somewhat."
+msgstr "헤스퍼에 다시 오셨군요. 군락은 당신들을 그리워하지 않았습니다. 저는 조금 그랬습니다만."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:638
+msgid "You are back. The hive has not improved while you were away."
+msgstr "돌아오셨군요. 당신들이 자리를 비운 사이에도 군락은 전혀 나아지지 않았습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:642
+msgid "Hesper again. The hive has not forgiven you. It does not know how."
+msgstr "또 헤스퍼입니다. 군락은 당신들을 용서하지 않았습니다. 그럴 줄을 모르니까요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:646
+msgid "Hesper is still quiet. I have been listening."
+msgstr "헤스퍼는 여전히 고요합니다. 계속 귀 기울이고 있었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:650
+msgid "Look up. The sky has a colour again. I had no record of which one."
+msgstr "위를 보십시오. 하늘이 다시 색을 되찾았습니다. 원래 무슨 색이었는지는 제 기록에도 없었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:654
+msgid "Go home and rest. The hive will not."
+msgstr "집으로 돌아가 쉬십시오. 군락은 쉬지 않을 테니까요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:658
+msgid "Go. I will mind the quiet."
+msgstr "가십시오. 이 고요는 제가 지키겠습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:662
+msgid ""
+"Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits."
+msgstr ""
+"바라케시입니다. 저 붉은 돔이 왕관이며, 결계가 하나라도 남아 있는 한 유지됩니다. 빠른 탈출을 위해 신호기를 켜 두었습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:666
+msgid "One pod burned. The other eleven have noticed."
+msgstr "포드 하나가 불탔습니다. 나머지 열한 개가 알아차렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:670
+msgid ""
+"Hornholt is mustering. Every defender of the city at once, which does at least save time."
+msgstr "혼홀트가 총동원되고 있습니다. 도시의 모든 수비병이 한꺼번에 몰려드니 적어도 시간은 절약되겠군요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:674
+msgid ""
+"Hornholt is nearly empty. I have marked the last of them. They are not hiding well."
+msgstr "혼홀트가 거의 비었습니다. 마지막 남은 놈들의 위치를 표시해 두었습니다. 썩 잘 숨지는 못했더군요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:678
+msgid ""
+"This pylon was ours once. It still knows me. The beacon is awake: a second gate on the web."
+msgstr "이 파일런은 한때 우리 것이었습니다. 아직도 저를 알아보더군요. 신호기가 깨어났습니다. 거미줄에 연결된 두 번째 관문입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:682
+msgid ""
+"The relay is awake. It found your weakest point and improved it. It did not have to look far."
+msgstr "중계기가 깨어났습니다. 당신들의 가장 약한 부분을 찾아 보강해 주었군요. 찾는 데 오래 걸리지도 않았습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:686
+msgid ""
+"Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did."
+msgstr "고대인의 이식체입니다. 군락은 무엇이든 수집하듯 이것들도 모아 두었지요. 저놈들보다는 제대로 다루시길 바랍니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:690
+msgid ""
+"This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell."
+msgstr "이 봉화는 관문에 응답합니다. 손을 대면 아무 대가 없이 고향으로 보내 줍니다. 돌아오는 것은 당신의 주문에 달려 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:694
+msgid ""
+"The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."
+msgstr "관문 고리가 우리 세계로 열리는데도 아무 대가를 요구하지 않는군요. 대체 무슨 꿍꿍이가 있는지 계속 살펴보는 중입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:701
+msgid ""
+"They pour imps here the way your smiths pour nails. Break the vents first. She does not run out."
+msgstr "이곳에서는 대장장이가 못을 찍어내듯 임프를 쏟아냅니다. 분출구부터 부수십시오. 그녀는 바닥나는 법이 없습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:708
+msgid "The hounds are fed here. Judging by the bones, they are fed well."
+msgstr "사냥개들이 먹이를 먹는 곳입니다. 뼈들을 보니 꽤 잘 먹은 모양이군요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:715
+msgid ""
+"An Ancient ship. My makers' work, half eaten. I would like the rest of it back."
+msgstr "고대인의 함선입니다. 제 창조주들의 작품이 반쯤 먹혀 버렸군요. 남은 부분이라도 되찾고 싶습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:722
+msgid "A nursery. Do not linger by the eggs; they take it as an invitation."
+msgstr "부화장입니다. 알 곁에서 머뭇거리지 마십시오. 초대장으로 받아들일 테니까요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:729
+msgid ""
+"A temple to four sins. The Kreegan were being modest; they have more. The first Ward Heart is at the altar."
+msgstr ""
+"네 가지 죄악에 바쳐진 신전입니다. 크리건치고는 겸손했군요. 그보다 훨씬 많은 죄악이 있는데 말입니다. 첫 번째 결계 심장은 제단에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:736
+msgid ""
+"We are inside something alive, and it is hungry. Keep moving. Standing still is what food does."
+msgstr ""
+"우리는 살아 있는 무언가의 몸속에 들어와 있으며, 그놈은 배가 고픕니다. 계속 움직이십시오. 가만히 서 있는 건 먹잇감이 하는 짓입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:743
+msgid ""
+"Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far end."
+msgstr ""
+"엄청나게 거대한 존재가 여기서 죽었습니다. 크리건들은 그때부터 줄곧 그 위에 뼈를 덧붙여 왔지요. 두 번째 결계 심장은 저 끝자락에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:750
+msgid ""
+"Their war-forge. Most of what has been shooting at you was made here. The rest is being made now."
+msgstr ""
+"놈들의 전쟁 대장간입니다. 지금까지 당신들을 향해 날아온 것들 대부분이 여기서 만들어졌습니다. 나머지는 지금 만들어지고 있고요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:757
+msgid ""
+"Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet, but I have met you."
+msgstr ""
+"지옥룡 둥지입니다. 아래에서 거대한 무언가가 숨 쉬고 있습니다. 조용히 하라고 권하고 싶지만, 당신들을 이미 겪어 봤으니까요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:764
+msgid ""
+"The storm over the Shelf is made here, on purpose. The third Ward Heart is at the top. So is the lightning."
+msgstr "단애 위의 폭풍은 이곳에서 일부러 만들어 내고 있습니다. 세 번째 결계 심장은 꼭대기에 있습니다. 번개도 마찬가지고요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:77
+msgid ""
+"The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her hoard is open."
+msgstr "도가니 어미가 죽었습니다. 그녀의 불씨 넷은 살아남았으니, 어미보다는 오래 버틴 셈이군요. 그녀의 보물 창고가 열렸습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:771
+msgid ""
+"A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them."
+msgstr "크리건의 관문입니다. 제 창조주들은 세계를 잇기 위해 관문을 세웠지만, 이 관문은 세계를 비우기 위해 존재합니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:778
+msgid ""
+"Their nobles keep court here: three lords, three thrones, no subjects left. They will be glad of visitors."
+msgstr "놈들의 귀족들이 이곳에서 궁정을 엽니다. 세 군주, 세 왕좌, 남은 신하는 하나도 없지요. 손님이 찾아오면 반가워할 겁니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:785
+msgid ""
+"The ship that brought the brood here. It ate a world, and it is still not full."
+msgstr "군락을 이곳으로 실어 나른 함선입니다. 세계 하나를 통째로 삼키고도 아직 배가 차지 않았지요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:79
+msgid ""
+"The Imp Crucible is the chimney in Ashgate, the war camp in the middle of Kreegfall."
+msgstr "임프 도가니는 크리그폴 한가운데의 군영, 애시게이트에 있는 굴뚝입니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:792
+msgid ""
+"This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
+msgstr "이곳이 군락의 바닥입니다. 그녀는 당신들이 오고 있다는 걸 알고 있습니다. 이전에는 걱정할 필요조차 없었지요."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:94
+msgid ""
+"Three-Jaws is dead. The packs on the roads have lost their alpha, and are now merely vicious."
+msgstr "세 턱이 죽었습니다. 도로를 배회하던 무리는 우두머리를 잃고 그저 사납기만 한 짐승들로 전락했습니다."
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:96
+msgid "The Kennels stand inside Ashgate's tusk palisade."
+msgstr "사냥개 우리는 애시게이트의 엄니 방책 안에 있습니다."
+
+#: assets_dev/worlds/hesper/events/common/world_common.lua:322 assets_dev/worlds/hesper/events/common/world_common.lua:348
+msgid "Implant: {item}."
+msgstr "임플란트: {item}."
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:112 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:114 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:58
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:60
+msgid "Enter the Imp Crucible"
+msgstr "임프 도가니로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:117 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:107 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:110
+msgid "The Ancient Gate"
+msgstr "고대인의 관문"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:56 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:120 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:113
+msgid "The Fallen Pod"
+msgstr "추락한 포드"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:123 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:116
+msgid "Crucible Chimney"
+msgstr "도가니 굴뚝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:126 assets_dev/worlds/hesper/events/maps/hh_d07.lua:166 assets_dev/worlds/hesper/events/maps/hh_d07.lua:172
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:252 assets_dev/worlds/hesper/events/maps/hh_d11.lua:258 assets_dev/worlds/hesper/events/maps/hh_d11.lua:261
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:267
+msgid "Rib gate"
+msgstr "갈비뼈 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:129 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:131
+msgid "Brimstone Gap"
+msgstr "유황 협곡"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:130
+msgid "The lava has taken the road east to the Brimstone Shelf."
+msgstr "용암이 동쪽 유황 단애로 향하는 길을 집어삼켰다."
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:12 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:134 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:137
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:140 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:143 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:146
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:149
+msgid "Horn fire bowl"
+msgstr "뿔 화로"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:15 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:152 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:159
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:162 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:169 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:172
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:179 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:182 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:189
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:192 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:199 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:202
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:209 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:217 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:224
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:227 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:234 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:237
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:244 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:247 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:254
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:257 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:264 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:267
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:274 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:277 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:284
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:287 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:294
+msgid "Imp vent"
+msgstr "임프 분출구"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:158 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:168 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:178
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:188 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:198 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:208
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:223 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:233 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:243
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:253 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:263 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:273
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:283 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:293
+msgid "You smash the vent. It goes cold."
+msgstr "분출구를 부수자 열기가 식어 간다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:212 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:214 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:217
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:219 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:222 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:224
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:227 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:229 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:232
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:234 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:237 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:239
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:242 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:244 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:247
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:249 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:473 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:475
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:478 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:480 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:483
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:485 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:488 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:490
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:493 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:495 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:498
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:500 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:503 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:505
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:508 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:510 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:513
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:515 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:523 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:525
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:507 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:509 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:512
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:514 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:517 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:519
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:522 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:524 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:527
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:529 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:532 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:534
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:537 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:543 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:546
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:552 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:555 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:557
+msgid "Hive cache"
+msgstr "군락 은닉처"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:25 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:27 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:30
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:914 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:916
+msgid "Enter the Kennels"
+msgstr "사냥개 우리로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:300 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:303 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:306
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:309
+msgid "Bone kennel"
+msgstr "뼈 사육장"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:33 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:35 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:38
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:909 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:911
+msgid "Enter the Hall of Sins"
+msgstr "죄악의 전당으로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:392 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:395 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:398
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:401 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:404 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:407
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:410 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:413 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:416
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:419 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:422 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:425
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:428 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:431 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:434
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:437 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:440 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:443
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:446 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:449 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:452
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:455 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:458 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:461
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:464 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:467 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:470
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:473 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:476 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:479
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:482 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:485 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:488
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:491 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:494 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:497
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:500 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:503 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:506
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:509 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:512 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:515
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:518 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:533 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:536
+msgid "Horn palisade"
+msgstr "뿔 방책"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:957 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
+msgid "The red beam"
+msgstr "붉은 광선"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:44 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:46 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:49
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:919 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:921
+msgid "Enter the Derelict"
+msgstr "버려진 함선으로 들어가기"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:9 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:52 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:969
+msgid "The Derelict"
+msgstr "버려진 함선"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:521 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:524 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:527
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:530
+msgid "Horn watchtower"
+msgstr "뿔 감시탑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:539 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:542 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:545
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:548 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:551 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:554
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:557 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:560 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:563
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:566 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:569 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:572
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:575 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:578 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:581
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:584 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:587 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:590
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:593 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:596
+msgid "Black glass"
+msgstr "검은 유리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:55
+msgid "Rock arch"
+msgstr "바위 아치"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:58 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:46
+msgid "Rib bridge"
+msgstr "갈비뼈 다리"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:23 assets_dev/worlds/hesper/data_tables/decoration_data.txt:89 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:599
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:602 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:605 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:608
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:611 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:614 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:617
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:620 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:623 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:626
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:629 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:632 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:635
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:638 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:641 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:644
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:647 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:650 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:653
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:656 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:659 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1104
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1107 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1110 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1113
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1116 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1122
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1116 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1119
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1122 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1128
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1131 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1134 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1137
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1140 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1143 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1146
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1149 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1152 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1155
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1158 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1161 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1164
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1167 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1170 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1173
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1176 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1179 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1182
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1185 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1188 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1191
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1194 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1197 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1200
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1203 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1206 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1209
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1212 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1215 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1218
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1221 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1224 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1227
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1230 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1233 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1236
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1239 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1242 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1245
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1248 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1251 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1254
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1257 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1260 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1263
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1266 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1269 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1272
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1275 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1278 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1281
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1284 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1287 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1290
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1293 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1296 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1299
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1302 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1305 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1308
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1311 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1773 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1776
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1779 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1782 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1827
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1830
+msgid "Hot scoria"
+msgstr "뜨거운 화산재암"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:61 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:63
+msgid "Living creep"
+msgstr "살아 있는 점막"
+
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:62
+msgid "Living creep seals the pass to the Creepmire."
+msgstr "살아 있는 점막이 점막 늪으로 통하는 고개를 막고 있다."
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:24 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:662 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:665
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:668 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:671 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:674
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:677 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:680 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:683
+msgid "Fractured basalt"
+msgstr "갈라진 현무암"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:136 assets_dev/worlds/hesper/events/maps/hh_d01.lua:138 assets_dev/worlds/hesper/events/maps/hh_d04.lua:367
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:369
+msgid "Membrane"
+msgstr "생체막"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:15
+msgid ""
+"Imp Crucible. The Crucible Mother pours Cinderlings from three vents below."
+msgstr "임프 도가니. 도가니 어미가 아래쪽 세 분출구에서 잿불 임프들을 쏟아내고 있다."
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:5 assets_dev/worlds/hesper/events/maps/hh_d01.lua:24 assets_dev/worlds/hesper/events/maps/hh_d01.lua:26
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:51 assets_dev/worlds/hesper/events/maps/hh_d02.lua:53 assets_dev/worlds/hesper/events/maps/hh_d05.lua:52
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:54
+msgid "Cinder Reach"
+msgstr "잿불 지대"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:29 assets_dev/worlds/hesper/events/maps/hh_d01.lua:35 assets_dev/worlds/hesper/events/maps/hh_d04.lua:289
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:296
+msgid "Chitin seal"
+msgstr "키틴 봉인"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:31
+msgid "Living chitin. It will not open while the Crucible Mother lives."
+msgstr "살아 있는 키틴이다. 도가니 어미가 살아 있는 한 열리지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d01.lua:54 assets_dev/worlds/hesper/events/maps/hh_d01.lua:69 assets_dev/worlds/hesper/events/maps/hh_d01.lua:84
+msgid "The vent caves in and its fire dies."
+msgstr "분출구가 무너져 내리며 불길이 꺼진다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:113
+msgid "Vharg slams the cage button. Every cage swings open!"
+msgstr "바르그가 우리 개방 버튼을 내리친다. 모든 우리가 활짝 열린다!"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:132 assets_dev/worlds/hesper/events/maps/hh_d02.lua:134
+msgid "Wall"
+msgstr "벽"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:18
+msgid "The jaw gate grinds open. Three-Jaws comes out."
+msgstr "턱뼈 문이 삐걱이며 열린다. 세 턱이 모습을 드러낸다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:27
+msgid ""
+"The Kennels. Kennelmaster Vharg keeps the hounds caged; the alpha, Three-Jaws, is penned at the far end."
+msgstr "사냥개 우리. 사육장주 바르그가 사냥개들을 가두어 두고 있으며, 우두머리인 세 턱은 가장 안쪽 우리에 갇혀 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:61 assets_dev/worlds/hesper/events/maps/hh_d02.lua:63 assets_dev/worlds/hesper/events/maps/hh_d11.lua:339
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:347
+msgid "Jaw gate"
+msgstr "턱뼈 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:62
+msgid "Barred from the pen side. Something big breathes behind it."
+msgstr "우리 쪽에서 빗장이 걸려 있다. 그 너머에서 거대한 무언가가 숨을 내쉰다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:78 assets_dev/worlds/hesper/events/maps/hh_d02.lua:89
+msgid "Cage button"
+msgstr "우리 버튼"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d02.lua:88
+msgid "The cages are open."
+msgstr "우리들이 열려 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d03.lua:21
+msgid ""
+"The Derelict: an Ancient ship the hive is eating. Its armoury is forward, past the junction."
+msgstr "버려진 함선. 군락이 먹어 치우고 있는 고대인의 함선이다. 무기고는 분기점을 지나 앞쪽에 있다."
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:6 assets_dev/worlds/hesper/events/maps/hh_d03.lua:52 assets_dev/worlds/hesper/events/maps/hh_d03.lua:54
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:221 assets_dev/worlds/hesper/events/maps/hh_d04.lua:223 assets_dev/worlds/hesper/events/maps/hh_d06.lua:150
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:152 assets_dev/worlds/hesper/events/maps/hh_d07.lua:107 assets_dev/worlds/hesper/events/maps/hh_d07.lua:109
+msgid "Kreegfall"
+msgstr "크리그폴"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d03.lua:72 assets_dev/worlds/hesper/events/maps/hh_d03.lua:74
+msgid "Alloy panel"
+msgstr "합금 패널"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d03.lua:77 assets_dev/worlds/hesper/events/maps/hh_d03.lua:79
+msgid "Cabinet"
+msgstr "보관함"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:291
+msgid "Living chitin. It will not open while the Brood Mother lives."
+msgstr "살아 있는 키틴이다. 산란 어미가 살아 있는 한 열리지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:321
+msgid ""
+"The Brood Mother lifts her head from the pool. Six clutches stir round her."
+msgstr "산란 어미가 웅덩이에서 머리를 든다. 주변의 알 무더기 여섯이 꿈틀거린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:361 assets_dev/worlds/hesper/events/maps/hh_d04.lua:364
+msgid "Horned iris"
+msgstr "뿔 홍채문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:44 assets_dev/worlds/hesper/events/maps/hh_d13.lua:587
+msgid "The ichor burns!"
+msgstr "영액이 살을 태운다!"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d04.lua:53
+msgid "The Spawning Pits. Something below breathes in time with the eggs."
+msgstr "산란 구덩이. 아래의 무언가가 알들과 박자를 맞추어 숨 쉬고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:101 assets_dev/worlds/hesper/events/maps/hh_d05.lua:108 assets_dev/worlds/hesper/events/maps/hh_d05.lua:115
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:122
+msgid "The cradle shatters. Its captive slumps free."
+msgstr "요람이 산산조각 난다. 갇혀 있던 포로가 풀려나며 쓰러진다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:21
+msgid ""
+"Two pyres stand cold, in the chapels of Wrath and Pride. Light them and the altar stair will open."
+msgstr "분노와 오만의 예배당에 화톳불 둘이 식어 있다. 불을 붙이면 제단으로 오르는 계단이 열릴 것이다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:242
+msgid "The egg beds split as you step into the court."
+msgstr "안뜰에 발을 들이자 알자리가 갈라진다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:248
+msgid "The iris is sealed while the Sin-Harvester lives."
+msgstr "죄악 수확자가 살아 있는 동안 홍채문은 봉인되어 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:256 assets_dev/worlds/hesper/events/maps/hh_d05.lua:258 assets_dev/worlds/hesper/events/maps/hh_d05.lua:261
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:263 assets_dev/worlds/hesper/events/maps/hh_d08.lua:265 assets_dev/worlds/hesper/events/maps/hh_d08.lua:267
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:76 assets_dev/worlds/hesper/events/maps/hh_d08.lua:78 assets_dev/worlds/hesper/events/maps/hh_d08.lua:81
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:83 assets_dev/worlds/hesper/events/maps/hh_d08.lua:86 assets_dev/worlds/hesper/events/maps/hh_d08.lua:88
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:431 assets_dev/worlds/hesper/events/maps/hh_d14.lua:433
+msgid "Iron door"
+msgstr "철문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:266 assets_dev/worlds/hesper/events/maps/hh_d05.lua:268 assets_dev/worlds/hesper/events/maps/hh_d05.lua:294
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:296
+msgid "Chitin"
+msgstr "키틴"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:271 assets_dev/worlds/hesper/events/maps/hh_d05.lua:273
+msgid "Basalt"
+msgstr "현무암"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:276 assets_dev/worlds/hesper/events/maps/hh_d05.lua:282 assets_dev/worlds/hesper/events/maps/hh_d05.lua:285
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:291
+msgid "Bolted door"
+msgstr "빗장 걸린 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:278 assets_dev/worlds/hesper/events/maps/hh_d05.lua:287
+msgid "Bolted from the far side."
+msgstr "건너편에서 빗장이 걸려 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:309
+msgid ""
+"Both pyres burn. The Pyre Gate sinks: break the heart in the rib cage to strip the High Pyre of its ward."
+msgstr "두 화톳불이 모두 타오른다. 불꽃 문이 가라앉는다. 갈비뼈 우리 안의 심장을 부수어 대불꽃의 결계를 벗겨 내라."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:401 assets_dev/worlds/hesper/events/maps/hh_d05.lua:403
+msgid "Implant Lectern"
+msgstr "임플란트 독서대"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:402
+msgid "The lectern hums. Its cradle is lit, but nothing answers yet."
+msgstr "독서대가 낮은 진동을 울린다. 거치대에 불은 켜져 있지만 아직 아무것도 응답하지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:406 assets_dev/worlds/hesper/events/maps/hh_d05.lua:416 assets_dev/worlds/hesper/events/maps/hh_d05.lua:428
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:438
+msgid "Cold pyre"
+msgstr "식은 화톳불"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:408
+msgid "The Keeper of Pride still holds the pyre cold."
+msgstr "오만의 수호자가 아직 화톳불을 차갑게 억누르고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:415 assets_dev/worlds/hesper/events/maps/hh_d05.lua:437
+msgid "One pyre burns. The other is still cold."
+msgstr "화톳불 하나가 타오른다. 다른 하나는 아직 식어 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:430
+msgid "The Keeper of Wrath still holds the pyre cold."
+msgstr "분노의 수호자가 아직 화톳불을 차갑게 억누르고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:456
+msgid ""
+"The Sin-Harvester turns on his dais. \"Four cradles, four captives, four new limbs for me.\" The cradles round the walls glow cold blue: their glass will break."
+msgstr ""
+"죄악 수확자가 단상 위에서 몸을 돌린다. \"요람 넷, 포로 넷, 내게 주어질 새 팔다리도 넷이로구나.\" 벽을 두른 요람들이 차가운 푸른빛을 낸다. 그 유리는 깨뜨릴 수 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:479 assets_dev/worlds/hesper/events/maps/hh_d05.lua:485
+msgid "hook:harvester_graft"
+msgstr "hook:harvester_graft"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:69 assets_dev/worlds/hesper/events/maps/hh_d05.lua:75
+msgid "Pyre seal"
+msgstr "불꽃 봉인"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d05.lua:71
+msgid "The High Pyre holds the seal."
+msgstr "대불꽃이 봉인을 유지하고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:140
+msgid ""
+"Across the bile, the Gullet Maw gapes in the far wall. Four nerves pulse into it."
+msgstr "담즙 너머 먼 벽에 식도 아귀가 입을 벌리고 있다. 신경 넷이 그 안으로 맥동하며 이어져 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:167 assets_dev/worlds/hesper/events/maps/hh_d06.lua:181 assets_dev/worlds/hesper/events/maps/hh_d06.lua:197
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:211
+msgid "The Gullet convulses and swallows."
+msgstr "식도가 경련하며 삼킨다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:231 assets_dev/worlds/hesper/events/maps/hh_d06.lua:238 assets_dev/worlds/hesper/events/maps/hh_d06.lua:241
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:248 assets_dev/worlds/hesper/events/maps/hh_d14.lua:357 assets_dev/worlds/hesper/events/maps/hh_d14.lua:364
+msgid "Sphincter"
+msgstr "괄약근"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:233
+msgid ""
+"The sphincter is clenched. The ganglion in the East Nerve Node keeps it shut."
+msgstr "괄약근이 꽉 조여 있다. 동쪽 신경절의 신경핵이 이를 닫아 두고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:243
+msgid ""
+"The sphincter is clenched. The ganglion in the West Nerve Node keeps it shut."
+msgstr "괄약근이 꽉 조여 있다. 서쪽 신경절의 신경핵이 이를 닫아 두고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:251 assets_dev/worlds/hesper/events/maps/hh_d06.lua:258
+msgid "Pylorus"
+msgstr "유문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:253
+msgid "The Pylorus is clenched shut."
+msgstr "유문이 꽉 닫혀 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:301
+msgid "The Maw's shield is gone. It is only meat now."
+msgstr "아귀의 보호막이 사라졌다. 이제 그저 살덩이일 뿐이다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:309
+msgid "The Gullet heaves and spits you out."
+msgstr "식도가 격하게 요동치며 당신들을 뱉어 낸다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:33
+msgid "The bile burns!"
+msgstr "담즙이 살을 태운다!"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:129 assets_dev/worlds/hesper/events/maps/hh_d06.lua:131 assets_dev/worlds/hesper/events/maps/hh_d06.lua:37
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:39
+msgid "Soft flesh"
+msgstr "부드러운 살점"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:47
+msgid "The Gullet. It breathes. Every breath smells of acid."
+msgstr "식도. 살아 숨 쉬고 있다. 숨결마다 산성 악취가 풍긴다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d06.lua:65
+msgid "The floor ripples and opens. The Gullet wants to swallow."
+msgstr "바닥이 물결치며 열린다. 식도가 삼키려 한다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:112 assets_dev/worlds/hesper/events/maps/hh_d07.lua:114 assets_dev/worlds/hesper/events/maps/hh_d07.lua:135
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:137 assets_dev/worlds/hesper/events/maps/hh_d11.lua:165 assets_dev/worlds/hesper/events/maps/hh_d11.lua:167
+msgid "Bone leaf"
+msgstr "뼈 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:123
+msgid ""
+"The Ossuary Tyrant rises from a throne of ribs. Between you, on a bone island, the second Ward Heart beats. While it beats, nothing can harm him."
+msgstr ""
+"납골당 폭군이 갈비뼈 왕좌에서 일어선다. 그 사이, 뼈 섬 위에서 두 번째 결계 심장이 고동친다. 그것이 뛰는 한 아무것도 그를 해칠 수 없다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:127 assets_dev/worlds/hesper/events/maps/hh_d07.lua:132 assets_dev/worlds/hesper/events/maps/hh_d11.lua:350
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:355 assets_dev/worlds/hesper/events/maps/hh_d11.lua:358 assets_dev/worlds/hesper/events/maps/hh_d11.lua:363
+msgid "Button"
+msgstr "버튼"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:131
+msgid "Far off, bone grinds on bone."
+msgstr "멀리서 뼈와 뼈가 맞부딪쳐 갈리는 소리가 울린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:14
+msgid ""
+"The Ossuary of the Eaten. The Leviathan's bones are full of other bones."
+msgstr "삼켜진 자들의 납골당. 레비아탄의 뼈 속이 또 다른 뼈들로 가득 차 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:168
+msgid ""
+"A gate of fused ribs, lifted from elsewhere: a button in one of the cathedral's chapels, perhaps."
+msgstr ""
+"융합된 갈비뼈로 이루어진 문이다. 다른 곳에서 들어 올리는 구조인 듯하다. 대성당의 예배당 중 어딘가에 버튼이 있을지도 모른다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:190 assets_dev/worlds/hesper/events/maps/hh_d13.lua:793 assets_dev/worlds/hesper/events/maps/hh_d14.lua:585
+msgid "The tar drags at you and burns!"
+msgstr "타르가 발목을 붙잡으며 살을 태운다!"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:224 assets_dev/worlds/hesper/events/maps/hh_d07.lua:231
+msgid "Bone jaw"
+msgstr "뼈 턱"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:226
+msgid ""
+"A jaw of bone, clenched shut. It will not open while the Tyrant lives."
+msgstr "꽉 다물린 뼈 턱이다. 폭군이 살아 있는 한 열리지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:25 assets_dev/worlds/hesper/events/maps/hh_d14.lua:250 assets_dev/worlds/hesper/events/maps/hh_d14.lua:261
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:272
+msgid "The tar heaves. Something rises from it."
+msgstr "타르가 꿈틀거린다. 무언가가 그 속에서 솟아오른다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:140 assets_dev/worlds/hesper/events/maps/hh_d07.lua:143 assets_dev/worlds/hesper/events/maps/hh_d07.lua:41
+#: assets_dev/worlds/hesper/events/maps/hh_d07.lua:44 assets_dev/worlds/hesper/events/maps/hh_d08.lua:21 assets_dev/worlds/hesper/events/maps/hh_d08.lua:24
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:170 assets_dev/worlds/hesper/events/maps/hh_d11.lua:172 assets_dev/worlds/hesper/events/maps/hh_d11.lua:180
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:182 assets_dev/worlds/hesper/events/maps/hh_d11.lua:185 assets_dev/worlds/hesper/events/maps/hh_d11.lua:187
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:195 assets_dev/worlds/hesper/events/maps/hh_d11.lua:197 assets_dev/worlds/hesper/events/maps/hh_d11.lua:200
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:202 assets_dev/worlds/hesper/events/maps/hh_d11.lua:210 assets_dev/worlds/hesper/events/maps/hh_d11.lua:213
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:216 assets_dev/worlds/hesper/events/maps/hh_d11.lua:219 assets_dev/worlds/hesper/events/maps/hh_d12.lua:196
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:198 assets_dev/worlds/hesper/events/maps/hh_d12.lua:201 assets_dev/worlds/hesper/events/maps/hh_d12.lua:203
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:206 assets_dev/worlds/hesper/events/maps/hh_d12.lua:208 assets_dev/worlds/hesper/events/maps/hh_d12.lua:211
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:213 assets_dev/worlds/hesper/events/maps/hh_d12.lua:216 assets_dev/worlds/hesper/events/maps/hh_d12.lua:218
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:226 assets_dev/worlds/hesper/events/maps/hh_d12.lua:228 assets_dev/worlds/hesper/events/maps/hh_d12.lua:231
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:233 assets_dev/worlds/hesper/events/maps/hh_d12.lua:241 assets_dev/worlds/hesper/events/maps/hh_d12.lua:243
+msgid "Jaw door"
+msgstr "턱뼈 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:101
+msgid "The gantry releases its machine."
+msgstr "기중기가 기계를 풀어 놓는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:183 assets_dev/worlds/hesper/events/maps/hh_d08.lua:209 assets_dev/worlds/hesper/events/maps/hh_d08.lua:235
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:261
+msgid ""
+"A capacitor column bursts. Far off, one of the Forgemaster's cables goes dark. ({count} of 4)"
+msgstr "축전기 기둥이 터진다. 멀리서 대장장이 군주의 케이블 하나가 꺼진다. ({count}/4)"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:14 assets_dev/worlds/hesper/events/maps/hh_d08.lua:270 assets_dev/worlds/hesper/events/maps/hh_d08.lua:272
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:211 assets_dev/worlds/hesper/events/maps/hh_d09.lua:213 assets_dev/worlds/hesper/events/maps/hh_d10.lua:191
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:193 assets_dev/worlds/hesper/events/maps/hh_d11.lua:222 assets_dev/worlds/hesper/events/maps/hh_d11.lua:224
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:278 assets_dev/worlds/hesper/events/maps/hh_d12.lua:280 assets_dev/worlds/hesper/events/maps/hh_d13.lua:531
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:533
+msgid "Vharakesh"
+msgstr "바라케시"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:279
+msgid "The forge lift carries you up through the rock to the Gate of Horns."
+msgstr "대장간 승강기가 바위를 뚫고 뿔의 관문까지 올려다 준다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:292
+msgid "The last cable goes dark. Nothing mends the Forgemaster now."
+msgstr "마지막 케이블이 꺼진다. 이제 대장장이 군주를 수복해 줄 것은 아무것도 없다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:322 assets_dev/worlds/hesper/events/maps/hh_d08.lua:328 assets_dev/worlds/hesper/events/maps/hh_d08.lua:331
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:337 assets_dev/worlds/hesper/events/maps/hh_d08.lua:340 assets_dev/worlds/hesper/events/maps/hh_d08.lua:346
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:349 assets_dev/worlds/hesper/events/maps/hh_d08.lua:355 assets_dev/worlds/hesper/events/maps/hh_d08.lua:358
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:364
+msgid "Rack"
+msgstr "무기 거치대"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:324 assets_dev/worlds/hesper/events/maps/hh_d08.lua:333 assets_dev/worlds/hesper/events/maps/hh_d08.lua:342
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:351 assets_dev/worlds/hesper/events/maps/hh_d08.lua:360
+msgid ""
+"The racks are sealed with forge-locks. Only the Forgemaster carries the key."
+msgstr "거치대가 대장간 자물쇠로 봉인되어 있다. 열쇠는 대장장이 군주만이 지니고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:327 assets_dev/worlds/hesper/events/maps/hh_d08.lua:336 assets_dev/worlds/hesper/events/maps/hh_d08.lua:345
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:354 assets_dev/worlds/hesper/events/maps/hh_d08.lua:363
+msgid "The forge-locks hang open; the best blade is already in your hands."
+msgstr "대장간 자물쇠가 열려 있다. 가장 뛰어난 칼날은 이미 당신들의 손에 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:367 assets_dev/worlds/hesper/events/maps/hh_d08.lua:369
+msgid "Target board"
+msgstr "표적판"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:372 assets_dev/worlds/hesper/events/maps/hh_d08.lua:374
+msgid "Soot-black leaf"
+msgstr "그을린 검은 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:377 assets_dev/worlds/hesper/events/maps/hh_d08.lua:383
+msgid "Iron shutter"
+msgstr "철제 셔터"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:379
+msgid "A forge-locked shutter. The lock glows with the Forgemaster's mark."
+msgstr "대장간 자물쇠로 잠긴 셔터다. 자물쇠에 대장장이 군주의 인장이 빛나고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d08.lua:72
+msgid ""
+"The Hellforge. The rock itself is hot, and somewhere below, hammers fall."
+msgstr "지옥 대장간. 바위 자체가 뜨겁고, 저 아래 어딘가에서 망치질 소리가 울린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:143 assets_dev/worlds/hesper/events/maps/hh_d09.lua:154 assets_dev/worlds/hesper/events/maps/hh_d09.lua:165
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:176 assets_dev/worlds/hesper/events/maps/hh_d09.lua:187 assets_dev/worlds/hesper/events/maps/hh_d09.lua:198
+msgid "The rock under you glows and splits. Move!"
+msgstr "발밑의 바위가 붉게 달아오르며 갈라진다. 피해라!"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:25
+msgid ""
+"Hellwyrm Roost. The air tastes of sulphur and old blood. Something enormous breathes below."
+msgstr "지옥룡 둥지. 공기에 유황과 묵은 피 냄새가 배어 있다. 아래에서 거대한 무언가가 숨 쉬고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:276 assets_dev/worlds/hesper/events/maps/hh_d09.lua:283
+msgid "Wyrm-rib door"
+msgstr "용 갈비뼈 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:278
+msgid "A door of fused wyrm ribs. It does not move while she lives."
+msgstr "융합된 용의 갈비뼈로 만든 문이다. 그녀가 살아 있는 동안에는 꿈쩍도 하지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:286 assets_dev/worlds/hesper/events/maps/hh_d09.lua:288
+msgid "Hide flap"
+msgstr "가죽 덮개"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:306
+msgid "Behind the crown ledge, the Matriarch's hoard lies open."
+msgstr "왕관 절벽 너머로 어미룡의 보물 창고가 열려 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:310 assets_dev/worlds/hesper/events/maps/hh_d09.lua:312
+msgid "Lava fall"
+msgstr "용암 폭포"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:318 assets_dev/worlds/hesper/events/maps/hh_d09.lua:32 assets_dev/worlds/hesper/events/maps/hh_d09.lua:329
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:39 assets_dev/worlds/hesper/events/maps/hh_d09.lua:46 assets_dev/worlds/hesper/events/maps/hh_d09.lua:53
+msgid "The rock gives way and slides into the lava."
+msgstr "바위가 무너져 내리며 용암 속으로 미끄러진다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:343
+msgid ""
+"The Cinder Matriarch lifts her head. The rock round the lake is cracked and black with old fire; yours will crack it as surely as hers."
+msgstr ""
+"잿불 어미룡이 머리를 든다. 호수 주변의 바위는 오래된 화염에 그을려 검게 갈라져 있다. 그녀의 불길만큼이나 당신들의 공격으로도 부술 수 있을 것이다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:347 assets_dev/worlds/hesper/events/maps/hh_d09.lua:359
+msgid "hook:matriarch_breath"
+msgstr "hook:matriarch_breath"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:362 assets_dev/worlds/hesper/events/maps/hh_d09.lua:366
+msgid "hook:matriarch_scream"
+msgstr "hook:matriarch_scream"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d09.lua:62 assets_dev/worlds/hesper/events/maps/hh_d09.lua:64
+msgid "Scorched bone"
+msgstr "그을린 뼈"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:147 assets_dev/worlds/hesper/events/maps/hh_d10.lua:156
+msgid "Relay console"
+msgstr "중계 콘솔"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:149
+msgid "The console's screen shows the bulkhead above: open."
+msgstr "콘솔 화면에 위쪽 격벽의 상태가 표시된다: 개방됨."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:155
+msgid "The console wakes. Far above, a bulkhead unseals."
+msgstr "콘솔이 깨어난다. 저 위에서 격벽의 봉인이 풀린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:159 assets_dev/worlds/hesper/events/maps/hh_d10.lua:161
+msgid "Machine panel"
+msgstr "기계 패널"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:17
+msgid ""
+"The Storm Spire. The whole rock hums, and far above, the storm is being drawn down into it."
+msgstr "폭풍 첨탑. 바위 전체가 웅웅거리고, 저 위에서 폭풍이 첨탑 안으로 빨려 들어가고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:170
+msgid ""
+"The Conductor lifts his staff. Lightning comes down the coil to meet it. Behind him, in a cage of ribs on the coil's tip, the third Ward Heart burns. While it burns, nothing can harm him."
+msgstr ""
+"전도자가 지팡이를 들어 올린다. 번개가 코일을 타고 내려와 지팡이와 맞닿는다. 그의 등 뒤, 코일 끝의 갈비뼈 우리 안에서 세 번째 결계 심장이 타오른다. 그것이 타오르는 한 아무것도 그를 해칠 수 없다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:179
+msgid "Above, the storm is being drawn into the spire."
+msgstr "위쪽에서 폭풍이 첨탑으로 빨려 들어가고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:198
+msgid "The rod crackles with the Ward's current. It will not carry you yet."
+msgstr "봉에 결계의 전류가 파지직거리며 흐른다. 아직은 당신들을 실어 나를 수 없다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:201
+msgid "The dead coil carries you down in one long fall of light."
+msgstr "죽은 코일이 한 줄기 긴 빛의 낙하로 당신들을 아래로 실어 나른다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:35 assets_dev/worlds/hesper/events/maps/hh_d10.lua:37
+msgid "Ancient hatch"
+msgstr "고대인의 해치"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:66 assets_dev/worlds/hesper/events/maps/hh_d10.lua:72
+msgid "Graft Bulkhead"
+msgstr "이식체 격벽"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:68
+msgid ""
+"The bulkhead is sealed. Its lock glows blue, waiting for a signal from below: the console in the Relay Room."
+msgstr "격벽이 봉인되어 있다. 자물쇠가 푸른빛을 내며 아래쪽 중계실 콘솔의 신호를 기다리고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d10.lua:75 assets_dev/worlds/hesper/events/maps/hh_d10.lua:77
+msgid "Chitin plate"
+msgstr "키틴 판"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:20 assets_dev/worlds/hesper/events/maps/hh_d11.lua:32 assets_dev/worlds/hesper/events/maps/hh_d11.lua:44
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:56
+msgid ""
+"The anchor horn shatters. The gate shudders on its chains. ({count} of 4)"
+msgstr "고정 뿔이 산산조각 난다. 관문이 사슬에 매달린 채 요동친다. ({count}/4)"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:232
+msgid ""
+"The brand on the floor flares, and the hold folds you back to the gatehouse."
+msgstr "바닥의 낙인이 타오르더니, 공간이 접히며 당신들을 문루로 되돌려 보낸다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:254
+msgid ""
+"A rib gate, barred from the North-East Anchor: a button on the anchor's wall lifts it. The east rampart leads there."
+msgstr "북동쪽 고정대에서 빗장이 걸린 갈비뼈 문이다. 고정대 벽의 버튼을 누르면 올라간다. 동쪽 성벽이 그곳으로 이어진다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:263
+msgid ""
+"A rib gate, barred from the North-West Anchor: a button on the anchor's wall lifts it. The west rampart leads there."
+msgstr "북서쪽 고정대에서 빗장이 걸린 갈비뼈 문이다. 고정대 벽의 버튼을 누르면 올라간다. 서쪽 성벽이 그곳으로 이어진다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:272
+msgid ""
+"The Demon Gate collapses into itself. Beyond the dead ring lies the Gatekeeper's hold."
+msgstr "악마의 관문이 스스로 안으로 무너져 내린다. 죽은 고리 너머에 관문지기의 소굴이 놓여 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:317 assets_dev/worlds/hesper/events/maps/hh_d11.lua:323
+msgid "The vortex"
+msgstr "소용돌이"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:319
+msgid "The vortex fills the arch. Nothing passes it but the Host."
+msgstr "소용돌이가 아치를 가득 채우고 있다. 군세 외에는 아무것도 통과할 수 없다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:346
+msgid ""
+"The jaw gate grinds open, and the pens behind you rattle open with it."
+msgstr "턱뼈 문이 삐걱이며 열리고, 등 뒤의 우리들도 함께 덜컹거리며 열린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:354 assets_dev/worlds/hesper/events/maps/hh_d11.lua:362
+msgid "A rib gate grinds up onto the dais."
+msgstr "갈비뼈 문이 삐걱이며 단상 위로 올라간다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:366 assets_dev/worlds/hesper/events/maps/hh_d11.lua:372 assets_dev/worlds/hesper/events/maps/hh_d11.lua:375
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:381 assets_dev/worlds/hesper/events/maps/hh_d11.lua:384 assets_dev/worlds/hesper/events/maps/hh_d11.lua:390
+msgid "Pen gate"
+msgstr "우리 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:368 assets_dev/worlds/hesper/events/maps/hh_d11.lua:377 assets_dev/worlds/hesper/events/maps/hh_d11.lua:386
+msgid "The pen is barred from the yard's jaw gate."
+msgstr "우리는 안뜰의 턱뼈 문 쪽에서 빗장이 걸려 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:421
+msgid "The Gatekeeper roars, and the dead gate flickers faster behind him."
+msgstr "관문지기가 포효하자, 그 뒤에서 죽은 관문이 더 빠르게 깜박인다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:72
+msgid ""
+"With its anchors gone the gate tears wider, and something steps through it to hold it open: the Gatekeeper."
+msgstr "고정대가 사라지자 관문이 더 크게 찢어지고, 그것을 억지로 열어 두려는 무언가가 넘어온다. 관문지기다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:81
+msgid ""
+"The Demon Gate. Its fire breathes like a furnace, and the yard shakes with every breath."
+msgstr "악마의 관문. 그 불길이 용광로처럼 숨을 내쉬고, 숨결마다 안뜰 전체가 뒤흔들린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d11.lua:90 assets_dev/worlds/hesper/events/maps/hh_d11.lua:92
+msgid "Flesh leaf"
+msgstr "살점 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:141
+msgid ""
+"Lord Xith rises last, rifle in hand. 'You have killed my peers. Now entertain me.'"
+msgstr "지스 군주가 소총을 든 채 마지막으로 일어선다. '내 동료들을 죽였군. 이제 나를 즐겁게 해 보아라.'"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:144
+msgid ""
+"Lord Mraal drops from his throne and the dais cracks. He does not speak."
+msgstr "므랄 군주가 왕좌에서 뛰어내리자 단상에 금이 간다. 그는 아무 말도 하지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:147
+msgid "Lady Ssekh uncoils from her throne. 'A little blood first, I think.'"
+msgstr "세크 여군주가 왕좌에서 몸을 풀어내며 일어선다. '먼저 피를 조금 보는 편이 좋겠어.'"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:15
+msgid ""
+"The Forsaken Palace. The court still sits, though the kingdom it ruled was eaten long ago."
+msgstr "버려진 궁전. 이들이 다스리던 왕국은 오래전에 삼켜졌지만, 궁정은 여전히 열려 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:192
+msgid ""
+"A star of gilt bone is set in the mirror floor. Whoever stands on it challenges the court."
+msgstr "거울 바닥에 금박 뼈로 만든 별이 박혀 있다. 그 위에 서는 자는 궁정에 도전하게 된다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:221 assets_dev/worlds/hesper/events/maps/hh_d12.lua:223
+msgid "Chitin leaf"
+msgstr "키틴 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:246 assets_dev/worlds/hesper/events/maps/hh_d12.lua:248
+msgid "Gilt-bone leaf"
+msgstr "금박 뼈 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:251 assets_dev/worlds/hesper/events/maps/hh_d12.lua:253
+msgid "Membrane leaf"
+msgstr "생체막 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:256 assets_dev/worlds/hesper/events/maps/hh_d12.lua:262
+msgid "The Great Doors"
+msgstr "대문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:258
+msgid ""
+"The Great Doors are bolted from within the palace. Two buttons draw the bolts, one in the Seneschal's Study and one in the Chamberlain's Office; and none turns while a lord fights."
+msgstr ""
+"대문은 궁전 안쪽에서 빗장이 걸려 있다. 집사의 서재와 시종장의 집무실에 있는 버튼 둘로 빗장을 풀 수 있지만, 군주가 싸우는 동안에는 어느 쪽도 작동하지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:274
+msgid ""
+"The Great Doors of the court swing open. Three thrones wait on the dais, and none is empty for long."
+msgstr "궁정의 대문이 활짝 열린다. 단상 위에 세 왕좌가 기다리고 있으며, 어느 자리도 오래 비어 있지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:283 assets_dev/worlds/hesper/events/maps/hh_d12.lua:295 assets_dev/worlds/hesper/events/maps/hh_d12.lua:298
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:310
+msgid "Bolt button"
+msgstr "빗장 버튼"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:29
+msgid "At the far end of the bridge the Pit Tyrant lowers his horns."
+msgstr "다리 저편 끝에서 구덩이 폭군이 뿔을 낮춘다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:291 assets_dev/worlds/hesper/events/maps/hh_d12.lua:306
+msgid "Far off, a bolt of the Great Doors draws back. (2 of 2)"
+msgstr "멀리서 대문의 빗장이 풀리는 소리가 들린다. (2/2)"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:293 assets_dev/worlds/hesper/events/maps/hh_d12.lua:308
+msgid "Far off, a bolt of the Great Doors draws back. (1 of 2)"
+msgstr "저 멀리서 대문의 빗장이 풀리는 소리가 들린다. (1/2)"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:356
+msgid "Chains rattle in the pit below. Lord Mraal's beasts lift their heads."
+msgstr "아래 구덩이에서 사슬이 덜그럭거린다. 므랄 군주의 야수들이 고개를 든다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:360 assets_dev/worlds/hesper/events/maps/hh_d12.lua:363
+msgid "Horn doors"
+msgstr "뿔 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:366 assets_dev/worlds/hesper/events/maps/hh_d12.lua:372
+msgid "Horn screen"
+msgstr "뿔 가림막"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d12.lua:368
+msgid ""
+"A screen of horn behind the thrones. It does not move while the court sits."
+msgstr "왕좌 뒤에 놓인 뿔 가림막이다. 궁정이 열려 있는 동안에는 움직이지 않는다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:209 assets_dev/worlds/hesper/events/maps/hh_d13.lua:227 assets_dev/worlds/hesper/events/maps/hh_d13.lua:245
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:263
+msgid ""
+"A throne conduit tears loose. The Hierarch's cables flicker. ({count} of 4)"
+msgstr "왕좌 도관 하나가 뜯겨 나간다. 교주의 전선이 깜빡인다. ({count}/4)"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:21
+msgid "The Hive-Ship. It crashed alive, and it is still breathing."
+msgstr "군체선. 살아 있는 채로 추락했고, 지금도 여전히 숨을 쉬고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:27
+msgid "The bile eats at you!"
+msgstr "담즙이 당신을 부식시킨다!"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:303 assets_dev/worlds/hesper/events/maps/hh_d13.lua:305 assets_dev/worlds/hesper/events/maps/hh_d13.lua:344
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:346 assets_dev/worlds/hesper/events/maps/hh_d13.lua:397 assets_dev/worlds/hesper/events/maps/hh_d13.lua:399
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:420 assets_dev/worlds/hesper/events/maps/hh_d13.lua:422 assets_dev/worlds/hesper/events/maps/hh_d13.lua:461
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:463 assets_dev/worlds/hesper/events/maps/hh_d13.lua:490 assets_dev/worlds/hesper/events/maps/hh_d13.lua:492
+msgid "Soft leaf"
+msgstr "부드러운 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:41
+msgid "The ship is alive. It breathes through its walls."
+msgstr "함선이 살아 있다. 벽을 통해 숨을 쉬고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:542
+msgid ""
+"Far below, the reactor burns in a cage of horn. Before it, on a throne of chitin, the Hierarch. Cables run from his spine down through the walls, into the ship's roots."
+msgstr ""
+"저 아래, 뿔로 된 우리 안에서 반응로가 타오르고 있다. 그 앞 키틴질 왕좌 위에는 교주가 앉아 있다. 그의 척추에서 뻗어 나온 전선들이 벽을 뚫고 함선의 뿌리까지 내려가 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:558
+msgid "The Hierarch rises. 'You cut my ship's roots. Now face its crown.'"
+msgstr "교주가 일어선다. '내 함선의 뿌리를 잘라냈군. 이제 그 왕관과 맞서라.'"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:579 assets_dev/worlds/hesper/events/maps/hh_d13.lua:582
+msgid "hook:hierarch_falter"
+msgstr "hook:hierarch_falter"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:581
+msgid "The Hierarch tears his cables free."
+msgstr "교주가 전선들을 뜯어낸다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:630 assets_dev/worlds/hesper/events/maps/hh_d13.lua:700 assets_dev/worlds/hesper/events/maps/hh_d13.lua:787
+msgid "The egg clusters split. Brood spill out of the vats."
+msgstr "알 무더기가 갈라진다. 배양조에서 유충 무리가 쏟아져 나온다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:634 assets_dev/worlds/hesper/events/maps/hh_d13.lua:641 assets_dev/worlds/hesper/events/maps/hh_d13.lua:644
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:651
+msgid "Throne iris"
+msgstr "왕좌 홍채문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:636 assets_dev/worlds/hesper/events/maps/hh_d13.lua:646
+msgid ""
+"The iris is clenched shut. The throne's cables hold it, fed by the four Conduit Roots."
+msgstr "홍채문이 굳게 닫혀 있다. 네 개의 도관 뿌리에서 동력을 공급받는 왕좌의 전선들이 이를 붙들고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:667
+msgid "The last conduit dies. Deep in the keel, the throne irises unclench."
+msgstr "마지막 도관이 꺼진다. 용골 깊은 곳에서 왕좌 홍채문들이 열린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:671 assets_dev/worlds/hesper/events/maps/hh_d13.lua:678 assets_dev/worlds/hesper/events/maps/hh_d13.lua:812
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:816
+msgid "Lift button"
+msgstr "승강기 버튼"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:677 assets_dev/worlds/hesper/events/maps/hh_d13.lua:815
+msgid "Muscle tightens in the shaft; the platform moves."
+msgstr "수직 통로 안의 근육이 수축하며 승강대가 움직인다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:683
+msgid ""
+"A clenched iris, worked from below: a button by the Sinew Lift in the Brood Pit."
+msgstr "굳게 닫힌 홍채문이다. 아래쪽에서 작동한다. 산란 구덩이의 힘줄 승강기 옆에 버튼이 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:707
+msgid ""
+"The reactor tears itself apart. Under the Reactor Root, the ship's keel splits open: the Descent."
+msgstr "반응로가 스스로 산산조각 난다. 반응로 뿌리 아래에서 함선의 용골이 갈라지며 열린다. 강하구다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:737
+msgid "The iris answers only to the Hierarch."
+msgstr "홍채문은 오직 교주에게만 반응한다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:747
+msgid ""
+"The reactor's roots hold the keel shut. They let go only when the reactor itself breaks."
+msgstr "반응로의 뿌리들이 용골을 굳게 닫아 두고 있다. 반응로 자체가 부서져야만 풀릴 것이다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:797 assets_dev/worlds/hesper/events/maps/hh_d13.lua:799 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:760
+msgid "The Descent"
+msgstr "강하구"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d13.lua:808
+msgid "The floor ripples."
+msgstr "바닥이 물결친다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:196
+msgid ""
+"The floor beats. Ahead, down the stair, the Queen of the hive is waiting."
+msgstr "바닥이 고동친다. 앞쪽 계단 아래에서 군체 여왕이 기다리고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:210 assets_dev/worlds/hesper/events/maps/hh_d14.lua:427 assets_dev/worlds/hesper/events/maps/hh_d14.lua:451
+msgid "The eggs split. Wet things crawl out."
+msgstr "알들이 갈라진다. 축축한 것들이 기어 나온다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:214 assets_dev/worlds/hesper/events/maps/hh_d14.lua:216 assets_dev/worlds/hesper/events/maps/hh_d14.lua:367
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:369
+msgid "Basalt leaf"
+msgstr "현무암 문짝"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:233 assets_dev/worlds/hesper/events/maps/hh_d14.lua:235
+msgid "The crater"
+msgstr "분화구"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:20 assets_dev/worlds/hesper/events/maps/hh_d14.lua:238 assets_dev/worlds/hesper/events/maps/hh_d14.lua:240
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:640 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:757
+msgid "The Hive-Ship"
+msgstr "군체선"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:276 assets_dev/worlds/hesper/events/maps/hh_d14.lua:282
+msgid "Root Gate"
+msgstr "뿌리 관문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:278
+msgid ""
+"Roots as thick as towers, knotted shut. Two root hearts pump through them, one in the Tar Fens and one in the Brood Nurseries."
+msgstr ""
+"탑처럼 굵은 뿌리들이 얽혀 닫혀 있다. 두 개의 뿌리 심장이 그 안으로 맥동하고 있다. 하나는 타르 습지에, 다른 하나는 산란 보육실에 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:29
+msgid "The Descent. The rock is warm, and it breathes."
+msgstr "강하구. 바위가 따뜻하며 숨을 쉬고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:295
+msgid ""
+"The roots of the gate blacken and part. The way down to the Queen is open."
+msgstr "관문의 뿌리들이 검게 시들며 갈라진다. 여왕에게 내려가는 길이 열렸다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:327 assets_dev/worlds/hesper/events/maps/hh_d14.lua:343
+msgid ""
+"The root heart bursts. Far off, the roots of the gate shudder. (%d of 2)"
+msgstr "뿌리 심장이 터진다. 저 멀리서 관문의 뿌리들이 전율한다. (%d/2)"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:347 assets_dev/worlds/hesper/events/maps/hh_d14.lua:354
+msgid "Living flesh"
+msgstr "살아 있는 살점"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:349 assets_dev/worlds/hesper/events/maps/hh_d14.lua:359
+msgid "Living flesh, clenched shut. It answers only to her."
+msgstr "살아 있는 살점이 굳게 닫혀 있다. 오직 그녀에게만 반응한다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:37
+msgid "The root contracts around you and hauls you up through the crust."
+msgstr "뿌리가 당신 주위를 조이며 지각을 뚫고 위로 끌어올린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:377
+msgid "The lava sears you!"
+msgstr "용암이 당신을 불태운다!"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:413
+msgid ""
+"The roots knot shut to the north. Two hearts pump through them: one in the west, one in the east."
+msgstr "북쪽으로 뿌리들이 얽혀 닫혀 있다. 두 개의 심장이 그 안으로 맥동한다. 하나는 서쪽에, 하나는 동쪽에 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:436 assets_dev/worlds/hesper/events/maps/hh_d14.lua:438
+msgid "Bone heap"
+msgstr "뼈 더미"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:490
+msgid ""
+"The Hive Queen is dead. Above you, for the first time in an age, Hesper's sky is clearing."
+msgstr "군체 여왕이 죽었다. 머리 위로, 오랜 세월 만에 처음으로 헤스퍼의 하늘이 개고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:494 assets_dev/worlds/hesper/events/maps/hh_d14.lua:496
+msgid "A husk"
+msgstr "허물"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:512 assets_dev/worlds/hesper/events/maps/hh_d14.lua:530 assets_dev/worlds/hesper/events/maps/hh_d14.lua:548
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:566
+msgid "An egg sac bursts. (%d of 4)"
+msgstr "알주머니가 터진다. (%d/4)"
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:513 assets_dev/worlds/hesper/events/maps/hh_d14.lua:531 assets_dev/worlds/hesper/events/maps/hh_d14.lua:549
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:567
+msgid "Her shield breaks."
+msgstr "그녀의 보호막이 깨진다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:52
+msgid "The drill hole falls into the dark. You hear wet roots below."
+msgstr "시추공이 어둠 속으로 뚫려 있다. 아래에서 축축한 뿌리 소리가 들린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:576
+msgid ""
+"The crust is thin as eggshell here. Below, something vast is breathing."
+msgstr "이곳의 지각은 달걀 껍데기처럼 얇다. 아래에서 거대한 무언가가 숨을 쉬고 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:616
+msgid "The Hive Queen lifts her head from the roots of the world."
+msgstr "군체 여왕이 세계의 뿌리에서 고개를 든다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_d14.lua:685 assets_dev/worlds/hesper/events/maps/hh_d14.lua:688
+msgid "hook:queen_phase"
+msgstr "hook:queen_phase"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:102
+msgid "+5 {stat} (permanent)."
+msgstr "{stat} +5 (영구)."
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:59 assets_dev/worlds/hesper/data_tables/decoration_data.txt:62 assets_dev/worlds/hesper/data_tables/decoration_data.txt:63
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1071 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1074 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1077
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1080 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1083 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1086
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1203 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1206 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1209
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1212
+msgid "Leviathan rib"
+msgstr "리바이어던 갈비뼈"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:57 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1002 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1005
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1008 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1011 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1014
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1017 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1020 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1023
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1026 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1029 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1032
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1035 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1038 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1041
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1044 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1047 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1050
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1053 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1056 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1059
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1062 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1065 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1068
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:122 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:125
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:128 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:131 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:134
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:137 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:140 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:143
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:146 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:149 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:152
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:155 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:158 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:161
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:164 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:167 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:170
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:984 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:987 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:990
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:993 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:996 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:999
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:127 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:130 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:133
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:136 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:139 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:142
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:145 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:148 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:151
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:154 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:157 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:160
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:163 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:166 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:169
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:172 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:175 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:178
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:181 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:184 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:187
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:190 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:193 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:196
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:199 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:202 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:205
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:208 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:211 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:214
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:217 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:220 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:223
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:226 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:229
+msgid "Horn brazier"
+msgstr "뿔 화로"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1200
+msgid "Broken rib"
+msgstr "부러진 갈비뼈"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1215 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1218 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1221
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1224 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1227 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1230
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1233 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1236 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1239
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1242 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1245 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1248
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1251 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1254 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1257
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1260 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1263 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1266
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1269 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1272 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1275
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1278 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1281 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1284
+msgid "Leviathan vertebra"
+msgstr "리바이어던 척추뼈"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:27 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:173 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:181
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:184 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:192 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:195
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:203 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:206 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:214
+msgid "Brood tent"
+msgstr "산란 천막"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:179 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:190 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:201
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:212
+msgid "You put the brood tent to the torch. It burns down to its ribs."
+msgstr "산란 천막에 불을 질렀다. 갈비뼈대만 남기고 타버린다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:307
+msgid "Kreegan guard the well. Raze Ashgate first."
+msgstr "크리건들이 우물을 지키고 있다. 먼저 애쉬게이트를 불태워라."
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:356 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:365 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:374
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:383 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:392 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:401
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:410
+msgid "Ashgate's stores are sealed while the camp stands."
+msgstr "야영지가 남아 있는 동안 애쉬게이트의 창고는 봉인되어 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:43
+msgid "Basalt arch"
+msgstr "현무암 아치"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:49
+msgid "Sinew bridge"
+msgstr "힘줄 다리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:518 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:520
+msgid "Hive hoard"
+msgstr "군체 비축물"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:52 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:73
+msgid "Crust causeway"
+msgstr "지각 둑길"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:55
+msgid "Sinew bridge over the Mere"
+msgstr "미어 위 힘줄 다리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:63 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:65
+msgid "Enter the Gullet"
+msgstr "식도로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1089 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1091 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1094
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1096 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1099 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1101
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:68 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:70 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:73
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:75 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:981
+msgid "The Gap fort"
+msgstr "협곡 요새"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1090 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1095 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1100
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:69 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:74
+msgid ""
+"The jaw gate of the Brimstone Gap is shut and fused with brimstone. The way on to the Brimstone Shelf is not open yet."
+msgstr "유황 협곡의 턱 관문이 닫힌 채 유황으로 융착되어 있다. 유황 단애로 가는 길은 아직 열리지 않았다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:78 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:81
+msgid "Ancient beacon"
+msgstr "고대인 신호기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:80
+msgid "Living creep chokes the pylon. Burn it away first."
+msgstr "살아 있는 점막이 파일런을 뒤덮고 있다. 먼저 태워 없애라."
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:104 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:84
+msgid "Ancient relay"
+msgstr "고대인 중계기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:924 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:926
+msgid "Enter the Spawning Pits"
+msgstr "산란장으로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:929 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:931
+msgid "Enter the Ossuary of the Eaten"
+msgstr "삼켜진 자들의 납골당으로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:934 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:936
+msgid "The jaw gate of the Brimstone Gap"
+msgstr "유황 협곡의 턱 관문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:939
+msgid "Ashgate"
+msgstr "애쉬게이트"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:942 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:945 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:948
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:951
+msgid "The horn palisade"
+msgstr "뿔 목책"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:954
+msgid "Gate Mesa"
+msgstr "관문 메사"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:960
+msgid "The Hall of Sins"
+msgstr "죄악의 전당"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:963
+msgid "The crucible"
+msgstr "도가니"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:966
+msgid "The kennel hive"
+msgstr "사육 군체"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:972
+msgid "The spawning mound"
+msgstr "산란 둔덕"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:12 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:975
+msgid "The Gullet"
+msgstr "식도"
+
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:978
+msgid "The Leviathan skull"
+msgstr "리바이어던 두개골"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1011
+msgid "The Hellforge's runoff"
+msgstr "지옥 대장간의 유출로"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1014 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1017 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1020
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1023
+msgid "A lava fall"
+msgstr "용암 폭포"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:100 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1026 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1029
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1032
+msgid "Forge fire"
+msgstr "대장간 불길"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1071
+msgid "The palace stair"
+msgstr "궁전 계단"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:71 assets_dev/worlds/hesper/data_tables/decoration_data.txt:72 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1074
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1077 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1080 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1083
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1086 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1089 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1092
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1095 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1098 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1101
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1104 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1107 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1110
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1113
+msgid "Coil stone"
+msgstr "코일석"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:124
+msgid "The Crown beacon"
+msgstr "왕관 신호기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1320 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1323 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1326
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1329 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1332 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1335
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1338 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1341 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1344
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1347 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1350 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1353
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1356 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1359
+msgid "Fumarole"
+msgstr "분화공"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1362 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1365 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1368
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1371 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1374 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1377
+msgid "Ancient pylon"
+msgstr "고대인 파일런"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1380 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1383 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1386
+msgid "Fallen tower top"
+msgstr "무너진 탑 꼭대기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1389 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1392 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1395
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1398 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1401 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1404
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1407
+msgid "Hull panel"
+msgstr "선체 패널"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:14 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:16 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:19
+msgid "The Brimstone Gap: the way back to Kreegfall"
+msgstr "유황 협곡: 크리그폴로 돌아가는 길"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1410 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1413 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1416
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1419 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1422
+msgid "Gilt bones"
+msgstr "도금된 뼈"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1425 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1428 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1431
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1434 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1437 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1440
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1563 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1569 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1575
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1581 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1587 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1593
+msgid "War banner"
+msgstr "전쟁 깃발"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:68 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1443 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1446
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1449 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1452 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1455
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1458 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1605 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1608
+msgid "Brood cage"
+msgstr "산란 우리"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:88 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1461 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1464
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1467 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1599 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1602
+msgid "Weapon rack"
+msgstr "무기 거치대"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1470 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1473 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1476
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1479 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1677 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1680
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1683 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1686
+msgid "Crown spikes"
+msgstr "왕관 가시"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:69 assets_dev/worlds/hesper/data_tables/decoration_data.txt:70 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1482
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1485 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1488 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1491
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1494 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1497 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1500
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1503 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1506 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1509
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1512 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1515
+msgid "Chitin growth"
+msgstr "키틴질 증식체"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:76 assets_dev/worlds/hesper/data_tables/decoration_data.txt:77 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1518
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1521 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1524 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1527
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1530 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1533 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1536
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1539 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1542
+msgid "Egg clutch"
+msgstr "알 무더기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1545 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1548 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1551
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1554 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1557 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1560
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1566 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1572 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1578
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1584 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1590 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1596
+msgid "Torn banner"
+msgstr "찢어진 깃발"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1611 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1614 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1617
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1620 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1623 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1626
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1629 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1632 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1635
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1638 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1641 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1644
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1647 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1650 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1653
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1656 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1659 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1662
+msgid "Horn lantern"
+msgstr "뿔 등불"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:96 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1665 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1668
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1671 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1674
+msgid "War cart"
+msgstr "전쟁 수레"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1689 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1692 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1695
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1698 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1701 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1704
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1707 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1710 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1713
+msgid "Burst eggs"
+msgstr "터진 알들"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:93 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1716 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1719
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1722 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1725 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1728
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1731 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1734 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1737
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1740 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1743
+msgid "Rubble"
+msgstr "잔해"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:101 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1746 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1749
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1752 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1755 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1758
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1761 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1764 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1767
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1770 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1785 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1788
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1791 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1794 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1797
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1800
+msgid "Embers"
+msgstr "불씨"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:22 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:25 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:27
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:30 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:38 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:41
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:43 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:46 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:54
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:57 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:59 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:62
+msgid "Barracks of Hornholt"
+msgstr "혼홀트 병영"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:80 assets_dev/worlds/hesper/data_tables/decoration_data.txt:81 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1314
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1317 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:232 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:235
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:238 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:241 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:244
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:247 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:250 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:253
+msgid "Fire geyser"
+msgstr "화염 간헐천"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:256 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:259 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:262
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:265 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:268 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:271
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:274 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:277 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:280
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:283 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:286 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:289
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:292 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:295 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:298
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:301 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:304 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:307
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:310 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:313 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:316
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:319 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:322 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:325
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:328 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:331 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:334
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:337 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:340 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:343
+msgid "Scorched circle"
+msgstr "그을린 원"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:26 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:42 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:58
+msgid "The barracks are sealed with hardened resin."
+msgstr "병영이 굳은 송진으로 봉인되어 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:33 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:35 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:49
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:51 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:65 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:67
+msgid "Burnt barracks"
+msgstr "불탄 병영"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:34 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:50 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:66
+msgid "Burnt out."
+msgstr "모두 타버렸다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:346 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:350
+msgid "Shelf Font"
+msgstr "단애의 샘"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:353 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:357
+msgid "Coolant Vat"
+msgstr "냉각수 통"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:360 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:364
+msgid "Sulphur Spring"
+msgstr "유황 샘"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:367 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:371
+msgid "Storm Well"
+msgstr "폭풍 우물"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:374 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:378
+msgid "Wyrm Blood Pool"
+msgstr "용혈 웅덩이"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:381 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:385
+msgid "Hive Nectar"
+msgstr "군체 과즙"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:390 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:399 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:408
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:417 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:426 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:435
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:444 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:539 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:548
+msgid "Hornholt's treasury is sealed while the city stands."
+msgstr "도시가 남아 있는 동안 혼홀트의 보물고는 봉인되어 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:560 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:566
+msgid "The Archive vault"
+msgstr "기록보관소 금고"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:562
+msgid "The vault is sealed. Its lock wants a Warden's core."
+msgstr "금고가 봉인되어 있다. 자물쇠는 감시자의 핵을 요구한다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:569
+msgid "The Brimstone Gap"
+msgstr "유황 협곡"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:572
+msgid "A Kreegan relay post"
+msgstr "크리건 중계 초소"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:575
+msgid "The Ruins of the Eaten"
+msgstr "삼켜진 자들의 폐허"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:578
+msgid "The Archive spire"
+msgstr "기록보관소 첨탑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:581 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:584 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:587
+msgid "Ruins of the Eaten"
+msgstr "삼켜진 자들의 폐허"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:590 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:592
+msgid "Enter the Hellforge"
+msgstr "지옥 대장간으로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:595 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:597
+msgid "Enter the Hellwyrm Roost"
+msgstr "지옥용 둥지로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:600 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:602
+msgid "Enter the Storm Spire"
+msgstr "폭풍 첨탑으로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:605
+msgid "The rib causeway"
+msgstr "갈비뼈 둑길"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:608
+msgid "The south pass"
+msgstr "남쪽 고개"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:611
+msgid "The west pass"
+msgstr "서쪽 고개"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:620 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:622 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:625
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:627 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:630 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:632
+msgid "Enter the Demon Gate"
+msgstr "악마의 문으로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:635 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:637
+msgid "Enter the Hive-Ship"
+msgstr "군체선으로 들어가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:643 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:649
+msgid "Descend to the Brood Throne"
+msgstr "군체의 왕좌로 내려가기"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:645
+msgid "The Descent is sealed. The hive-ship's reactor still lives."
+msgstr "강하구가 봉인되어 있다. 군체선의 반응로가 아직 살아 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:652 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:655 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:658
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:661 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:664 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:667
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:670 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:673 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:676
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:679 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:682 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:685
+msgid "A brood spire"
+msgstr "산란 첨탑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:688 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:694 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:907
+msgid "A sealed hall of Hornholt"
+msgstr "봉인된 혼홀트 회랑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:691 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:697 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:910
+msgid "A burnt hall of Hornholt"
+msgstr "불탄 혼홀트 회랑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:70
+msgid "Ruins bridge"
+msgstr "폐허 다리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:700 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:706
+msgid "A sealed brood shrine"
+msgstr "봉인된 산란 성소"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:703 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:709
+msgid "A burnt brood shrine"
+msgstr "불탄 산란 성소"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:712 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:715
+msgid "A Kreegan watch tower"
+msgstr "크리건 감시탑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:718 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:721
+msgid "A horn tower"
+msgstr "뿔 탑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:724
+msgid "The kennels of Hornholt"
+msgstr "혼홀트 사육장"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:727
+msgid "The south gate of Hornholt"
+msgstr "혼홀트 남문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:730
+msgid "The treasury of Hornholt"
+msgstr "혼홀트 보물고"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:733
+msgid "The treasury is sealed by a great iris."
+msgstr "보물고는 거대한 홍채문으로 봉인되어 있다."
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:736 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:739 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:742
+msgid "A rib bridge"
+msgstr "갈비뼈 다리"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:15 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:745
+msgid "The Hellforge"
+msgstr "지옥 대장간"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:748
+msgid "The Hellwyrm Roost"
+msgstr "지옥용 둥지"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:751
+msgid "The Storm Spire"
+msgstr "폭풍 첨탑"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:98 assets_dev/worlds/hesper/data_tables/map_stats.txt:18 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1803
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1806 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:754
+msgid "The Demon Gate"
+msgstr "악마의 문"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:76
+msgid "Basalt bridge"
+msgstr "현무암 다리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:79
+msgid "Geyser span"
+msgstr "간헐천 다리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:82
+msgid "South pass bridge"
+msgstr "남쪽 고개 다리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:834 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:837 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:840
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:843 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:846 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:849
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:852 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:855 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:858
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:861 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:864 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:867
+msgid "Horn spire of the Crown"
+msgstr "왕관의 뿔 첨탑"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:85
+msgid "West pass bridge"
+msgstr "서쪽 고개 다리"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:870 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:872
+msgid "Enter the Forsaken Palace"
+msgstr "버려진 궁전으로 들어가기"
+
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:19 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:875
+msgid "The Forsaken Palace"
+msgstr "버려진 궁전"
+
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:64 assets_dev/worlds/hesper/data_tables/decoration_data.txt:65 assets_dev/worlds/hesper/data_tables/decoration_data.txt:66
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:100 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:103 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:106
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1062 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1065 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1068
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:109 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:112 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:115
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:118 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:121 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:614
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:617 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:88 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:91
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:94 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:97
+msgid "The Crown Shield"
+msgstr "왕관 방벽"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:913
+msgid "A sealed dome of Hornholt"
+msgstr "봉인된 혼홀트 돔"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:916
+msgid "A burnt dome of Hornholt"
+msgstr "불탄 혼홀트 돔"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:931 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:950
+msgid "hook:crown"
+msgstr "hook:crown"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:953 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:962
+msgid "hook:spire"
+msgstr "hook:spire"
+
+#: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1008 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:965
+msgid "hook:raze"
+msgstr "hook:raze"
+
+#: assets_dev/worlds/hesper/maps/hh_d11.cinematics.yml:45
+msgid "The vortex folds into a point and is gone."
+msgstr "소용돌이가 한 점으로 접히더니 사라진다."
+
+#: assets_dev/worlds/hesper/world.yml:65
+msgid ""
+"The Hive Queen is dead and the brood is broken. Hesper's fires are cooling, its storms have cleared, and the Kreegan will not rise from this world again."
+msgstr ""
+"군체 여왕은 죽었고 군체는 무너졌다. 헤스퍼의 불길은 식어가고 폭풍은 잦아들었으며, 크리건은 이 세계에서 다시는 일어나지 못할 것이다."
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:61
+msgid "Pit Fiend"
+msgstr "지옥마귀"
+
+#: assets_dev/worlds/hesper/data_tables/monster_data.txt:86
+msgid "Bulwark"
+msgstr "보루"
+
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:157
+msgid "Unknown Hesper directive: {key}"
+msgstr "알 수 없는 헤스퍼 지령: {key}"

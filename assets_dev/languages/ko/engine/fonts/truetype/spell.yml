@@ -1,0 +1,9 @@
+# Korean TrueType face descriptor (NanumMyeongjo, SIL OFL)
+file: korean.ttf
+metrics: freetype
+logical_height: 16
+baseline: 12
+glyph_scale: 0.80
+encoding: utf-8
+characters_file: korean.charset.txt
+max_raster_height: 64

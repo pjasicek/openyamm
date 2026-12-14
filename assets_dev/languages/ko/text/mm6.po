@@ -1,0 +1,2591 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenYAMM\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to {class}."
+msgstr "파티는 이미 이 퀘스트를 완료했습니다. 자격이 되는 동료들은 {class}(으)로 승급됩니다."
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:369
+msgid ""
+"Though your rise to high priest status was almost unseemly quick, I have never seen finer high priests in all my years.\n"
+"I am grateful for all you've done for myself and for Enroth."
+msgstr ""
+"고위 사제의 지위에 오른 속도가 거의 민망할 정도로 빨랐지만, 평생을 살아오며 그대들보다 훌륭한 고위 사제는 본 적이 없소.\n"
+"나와 엔로스를 위해 해 준 모든 일에 감사하오."
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:390
+msgid "Hmm..."
+msgstr "흠..."
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:431
+msgid ""
+"My favorite wine is the stuff they give you for winning at the circus."
+msgstr "제가 가장 좋아하는 포도주는 서커스에서 우승하면 상품으로 주는 술입니다."
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:450
+msgid "Hurray!"
+msgstr "만세!"
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:470
+msgid "Excellent specimen!"
+msgstr "훌륭한 표본이군요!"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:348 assets_dev/worlds/mm6/events/maps/outc2.lua:219
+msgid ""
+"You hand the Sacred Chalice to the monks of the temple who ensconce it in the main altar."
+msgstr "성배를 신전의 수도사들에게 건네자, 그들이 중앙 제단에 안치합니다."
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:361 assets_dev/worlds/mm6/events/maps/outc2.lua:230
+msgid "The stone cutter and carpenter begin rebuilding the temple."
+msgstr "석공과 목수가 신전 재건을 시작합니다."
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:459
+msgid "+{amount} {stat} permanent"
+msgstr "{stat} +{amount} (영구)"
+
+#: assets_dev/worlds/mm6/events/common/mm6_common.lua:464
+msgid "Shrine of {name}"
+msgstr "{name}의 성소"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:156 assets_dev/worlds/mm6/events/maps/6d01.lua:164
+msgid "B"
+msgstr "B"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:166 assets_dev/worlds/mm6/events/maps/6d01.lua:174
+msgid "C"
+msgstr "C"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:176 assets_dev/worlds/mm6/events/maps/6d01.lua:185
+msgid "D"
+msgstr "D"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:198 assets_dev/worlds/mm6/events/maps/6d01.lua:207
+msgid "F"
+msgstr "F"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:217 assets_dev/worlds/mm6/events/maps/6d01.lua:226
+msgid "H"
+msgstr "H"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:239 assets_dev/worlds/mm6/events/maps/6d01.lua:249
+msgid "J"
+msgstr "J"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:251 assets_dev/worlds/mm6/events/maps/6d01.lua:259
+msgid "K"
+msgstr "K"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:261 assets_dev/worlds/mm6/events/maps/6d01.lua:269
+msgid "L"
+msgstr "L"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:287 assets_dev/worlds/mm6/events/maps/6d01.lua:295
+msgid "O"
+msgstr "O"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:297 assets_dev/worlds/mm6/events/maps/6d01.lua:338
+msgid "P"
+msgstr "P"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:384 assets_dev/worlds/mm6/events/maps/6d01.lua:386
+msgid "Exit Door"
+msgstr "출구 문"
+
+#: assets_dev/worlds/mm6/events/maps/6d01.lua:403 assets_dev/worlds/mm6/events/maps/6d01.lua:406 assets_dev/worlds/mm6/events/maps/6d03.lua:46
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:50 assets_dev/worlds/mm6/events/maps/6d03.lua:73 assets_dev/worlds/mm6/events/maps/6d03.lua:77
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:87 assets_dev/worlds/mm6/events/maps/6d03.lua:91 assets_dev/worlds/mm6/events/maps/6d03.lua:93
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:97 assets_dev/worlds/mm6/events/maps/6d05.lua:43 assets_dev/worlds/mm6/events/maps/6d05.lua:46
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:126 assets_dev/worlds/mm6/events/maps/6d06.lua:129 assets_dev/worlds/mm6/events/maps/6d06.lua:155
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:158 assets_dev/worlds/mm6/events/maps/6d06.lua:95 assets_dev/worlds/mm6/events/maps/6d06.lua:98
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:101 assets_dev/worlds/mm6/events/maps/6d07.lua:171 assets_dev/worlds/mm6/events/maps/6d07.lua:192
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:98 assets_dev/worlds/mm6/events/maps/6d08.lua:134 assets_dev/worlds/mm6/events/maps/6d08.lua:137
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:122 assets_dev/worlds/mm6/events/maps/6d10.lua:125 assets_dev/worlds/mm6/events/maps/6d10.lua:127
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:130 assets_dev/worlds/mm6/events/maps/6d11.lua:123 assets_dev/worlds/mm6/events/maps/6d11.lua:126
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:128 assets_dev/worlds/mm6/events/maps/6d11.lua:131 assets_dev/worlds/mm6/events/maps/6d11.lua:145
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:148 assets_dev/worlds/mm6/events/maps/6d11.lua:170 assets_dev/worlds/mm6/events/maps/6d11.lua:173
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:114 assets_dev/worlds/mm6/events/maps/6d14.lua:117 assets_dev/worlds/mm6/events/maps/6d14.lua:84
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:87 assets_dev/worlds/mm6/events/maps/6d14.lua:89 assets_dev/worlds/mm6/events/maps/6d14.lua:92
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:194 assets_dev/worlds/mm6/events/maps/6d16.lua:198 assets_dev/worlds/mm6/events/maps/6d17.lua:241
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:244 assets_dev/worlds/mm6/events/maps/6d19.lua:139 assets_dev/worlds/mm6/events/maps/6d19.lua:142
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:39 assets_dev/worlds/mm6/events/maps/6d19.lua:42 assets_dev/worlds/mm6/events/maps/6d19.lua:44
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:47 assets_dev/worlds/mm6/events/maps/6d19.lua:49 assets_dev/worlds/mm6/events/maps/6d19.lua:58
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:60 assets_dev/worlds/mm6/events/maps/6d19.lua:69 assets_dev/worlds/mm6/events/maps/6d19.lua:71
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:76 assets_dev/worlds/mm6/events/maps/6d19.lua:89 assets_dev/worlds/mm6/events/maps/6d19.lua:92
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:42 assets_dev/worlds/mm6/events/maps/6t2.lua:45 assets_dev/worlds/mm6/events/maps/6t5.lua:84
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:88 assets_dev/worlds/mm6/events/maps/6t6.lua:108 assets_dev/worlds/mm6/events/maps/6t6.lua:112
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:114 assets_dev/worlds/mm6/events/maps/6t6.lua:118 assets_dev/worlds/mm6/events/maps/6t6.lua:120
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:124 assets_dev/worlds/mm6/events/maps/6t6.lua:126 assets_dev/worlds/mm6/events/maps/6t6.lua:130
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:51 assets_dev/worlds/mm6/events/maps/6t8.lua:55 assets_dev/worlds/mm6/events/maps/6t8.lua:61
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:66 assets_dev/worlds/mm6/events/maps/6t8.lua:68 assets_dev/worlds/mm6/events/maps/6t8.lua:72
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:142 assets_dev/worlds/mm6/events/maps/cd1.lua:145 assets_dev/worlds/mm6/events/maps/hive.lua:121
+#: assets_dev/worlds/mm6/events/maps/hive.lua:126 assets_dev/worlds/mm6/events/maps/hive.lua:176 assets_dev/worlds/mm6/events/maps/hive.lua:179
+#: assets_dev/worlds/mm6/events/maps/hive.lua:186 assets_dev/worlds/mm6/events/maps/hive.lua:189 assets_dev/worlds/mm6/events/maps/hive.lua:191
+#: assets_dev/worlds/mm6/events/maps/hive.lua:194 assets_dev/worlds/mm6/events/maps/hive.lua:230 assets_dev/worlds/mm6/events/maps/hive.lua:233
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:130 assets_dev/worlds/mm6/events/maps/pyramid.lua:134 assets_dev/worlds/mm6/events/maps/pyramid.lua:136
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:140 assets_dev/worlds/mm6/events/maps/pyramid.lua:403 assets_dev/worlds/mm6/events/maps/pyramid.lua:406
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:431 assets_dev/worlds/mm6/events/maps/pyramid.lua:434 assets_dev/worlds/mm6/events/maps/zddb06.lua:62
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:77
+msgid "Switch"
+msgstr "스위치"
+
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:148
+msgid "You've Rescued a child!  How patriarchal of you"
+msgstr "아이를 구출했습니다! 참으로 가부장적이군요."
+
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:185 assets_dev/worlds/mm6/events/maps/6d02.lua:187 assets_dev/worlds/mm6/events/maps/6d02.lua:82
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:84 assets_dev/worlds/mm6/events/maps/cd1.lua:175 assets_dev/worlds/mm6/events/maps/cd1.lua:179
+msgid "Teleporter"
+msgstr "순간이동 장치"
+
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:101 assets_dev/worlds/mm6/events/maps/6d02.lua:103 assets_dev/worlds/mm6/events/maps/6d02.lua:107
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:109 assets_dev/worlds/mm6/events/maps/6d02.lua:113 assets_dev/worlds/mm6/events/maps/6d02.lua:115
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:119 assets_dev/worlds/mm6/events/maps/6d02.lua:121 assets_dev/worlds/mm6/events/maps/6d02.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:127 assets_dev/worlds/mm6/events/maps/6d02.lua:131 assets_dev/worlds/mm6/events/maps/6d02.lua:133
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:138 assets_dev/worlds/mm6/events/maps/6d02.lua:140 assets_dev/worlds/mm6/events/maps/6d02.lua:145
+#: assets_dev/worlds/mm6/events/maps/6d02.lua:97 assets_dev/worlds/mm6/events/maps/6t8.lua:177 assets_dev/worlds/mm6/events/maps/6t8.lua:182
+#: assets_dev/worlds/mm6/events/maps/6t8_mmmerge.lua:12 assets_dev/worlds/mm6/events/maps/cd3.lua:221 assets_dev/worlds/mm6/events/maps/cd3.lua:225
+msgid "Cage"
+msgstr "우리"
+
+#: assets_dev/worlds/mm6/events/maps/6d03.lua:54 assets_dev/worlds/mm6/events/maps/6d16.lua:151 assets_dev/worlds/mm6/events/maps/6t1.lua:115
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:139 assets_dev/worlds/mm6/events/maps/6t1.lua:155 assets_dev/worlds/mm6/events/maps/6t1.lua:62
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:73 assets_dev/worlds/mm6/events/maps/6t1.lua:84 assets_dev/worlds/mm6/events/maps/6t1.lua:99
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:109 assets_dev/worlds/mm6/events/maps/cd1.lua:96 assets_dev/worlds/mm6/events/maps/oute3.lua:383
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:151
+msgid "The door is locked."
+msgstr "문이 잠겨 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:117 assets_dev/worlds/mm6/events/maps/6d04.lua:131 assets_dev/worlds/mm6/events/maps/6d04.lua:185
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:198
+msgid "All wards must be destroyed."
+msgstr "모든 수호 결계를 파괴해야 합니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:125 assets_dev/worlds/mm6/events/maps/6d04.lua:138 assets_dev/worlds/mm6/events/maps/6d04.lua:192
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:204
+msgid "The Door is warded."
+msgstr "문에 수호 결계가 걸려 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:228 assets_dev/worlds/mm6/events/maps/6d04.lua:244 assets_dev/worlds/mm6/events/maps/6d04.lua:342
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:358 assets_dev/worlds/mm6/events/maps/6d04.lua:372 assets_dev/worlds/mm6/events/maps/6d04.lua:388
+msgid "Stone Face"
+msgstr "돌 얼굴"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:237 assets_dev/worlds/mm6/events/maps/6d04.lua:351 assets_dev/worlds/mm6/events/maps/6d04.lua:381
+msgid "\"Ah, delicious amber!\""
+msgstr "아, 맛있는 호박이로군!"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:241 assets_dev/worlds/mm6/events/maps/6d04.lua:355 assets_dev/worlds/mm6/events/maps/6d04.lua:385
+msgid "All must have amber.  Take life force!"
+msgstr "모두 호박을 지녀야 한다. 생명력을 바쳐라!"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:285
+msgid "The chest is locked."
+msgstr "상자가 잠겨 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:324
+msgid "Magically Refreshing!"
+msgstr "마법처럼 상쾌합니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d04.lua:390 assets_dev/worlds/mm6/events/maps/6d04.lua:392 assets_dev/worlds/mm6/events/maps/6d08.lua:320
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:322 assets_dev/worlds/mm6/events/maps/6d08.lua:392 assets_dev/worlds/mm6/events/maps/6d08.lua:394
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:396 assets_dev/worlds/mm6/events/maps/6d08.lua:398 assets_dev/worlds/mm6/events/maps/6d08.lua:400
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:402 assets_dev/worlds/mm6/events/maps/6d08.lua:404 assets_dev/worlds/mm6/events/maps/6d08.lua:406
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:408 assets_dev/worlds/mm6/events/maps/6d08.lua:410 assets_dev/worlds/mm6/events/maps/6d08.lua:522
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:524 assets_dev/worlds/mm6/events/maps/6d08.lua:526 assets_dev/worlds/mm6/events/maps/6d08.lua:528
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:530 assets_dev/worlds/mm6/events/maps/6d08.lua:532 assets_dev/worlds/mm6/events/maps/6d08.lua:534
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:536 assets_dev/worlds/mm6/events/maps/6d08.lua:538 assets_dev/worlds/mm6/events/maps/6d08.lua:540
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:542 assets_dev/worlds/mm6/events/maps/6d08.lua:544 assets_dev/worlds/mm6/events/maps/6d08.lua:546
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:548 assets_dev/worlds/mm6/events/maps/zdtl01.lua:46 assets_dev/worlds/mm6/events/maps/zdtl01.lua:48
+msgid "Bag"
+msgstr "가방"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:254 assets_dev/worlds/mm6/events/maps/6d05.lua:256 assets_dev/worlds/mm6/events/maps/6d05.lua:258
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:260 assets_dev/worlds/mm6/events/maps/6d05.lua:262 assets_dev/worlds/mm6/events/maps/6d05.lua:264
+msgid "Black liquid filled barrel"
+msgstr "검은 액체가 든 통"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:271
+msgid "The bones feel weird (+5 Might permanent)"
+msgstr "뼈에서 이상한 기운이 느껴집니다. (힘 +5 영구 증가)"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:276 assets_dev/worlds/mm6/events/maps/6d05.lua:426 assets_dev/worlds/mm6/events/maps/6d05.lua:436
+msgid "No effect"
+msgstr "효과 없음"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:415 assets_dev/worlds/mm6/events/maps/6d05.lua:416 assets_dev/worlds/mm6/events/maps/6d05.lua:417
+msgid "The door will not budge"
+msgstr "문이 꿈쩍도 하지 않습니다"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:423
+msgid "The bones feel weird (+5 Poison resistance permanent)"
+msgstr "뼈에서 이상한 기운이 느껴집니다. (독 저항 +5 영구 증가)"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:433
+msgid "The bones feel weird (+5 Magic resistance permanent)"
+msgstr "뼈에서 이상한 기운이 느껴집니다. (마법 저항 +5 영구 증가)"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:266 assets_dev/worlds/mm6/events/maps/6d05.lua:277 assets_dev/worlds/mm6/events/maps/6d05.lua:48
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:50
+msgid "Glowing dinosaur bones"
+msgstr "빛나는 공룡 뼈"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:52 assets_dev/worlds/mm6/events/maps/6d05.lua:55 assets_dev/worlds/mm6/events/maps/6d06.lua:108
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:120 assets_dev/worlds/mm6/events/maps/6d06.lua:160 assets_dev/worlds/mm6/events/maps/6d06.lua:172
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:100 assets_dev/worlds/mm6/events/maps/6d10.lua:103 assets_dev/worlds/mm6/events/maps/6d10.lua:105
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:108 assets_dev/worlds/mm6/events/maps/6d10.lua:192 assets_dev/worlds/mm6/events/maps/6d10.lua:197
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:199 assets_dev/worlds/mm6/events/maps/6d10.lua:204 assets_dev/worlds/mm6/events/maps/6d15.lua:114
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:117 assets_dev/worlds/mm6/events/maps/6d15.lua:65 assets_dev/worlds/mm6/events/maps/6d15.lua:70
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:72 assets_dev/worlds/mm6/events/maps/6d15.lua:76 assets_dev/worlds/mm6/events/maps/6d18.lua:101
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:104 assets_dev/worlds/mm6/events/maps/6d18.lua:106 assets_dev/worlds/mm6/events/maps/6d18.lua:109
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:111 assets_dev/worlds/mm6/events/maps/6d18.lua:114 assets_dev/worlds/mm6/events/maps/6d18.lua:116
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:120 assets_dev/worlds/mm6/events/maps/6d18.lua:122 assets_dev/worlds/mm6/events/maps/6d18.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:127 assets_dev/worlds/mm6/events/maps/6d18.lua:130 assets_dev/worlds/mm6/events/maps/6d18.lua:132
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:135 assets_dev/worlds/mm6/events/maps/6d18.lua:137 assets_dev/worlds/mm6/events/maps/6d18.lua:140
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:142 assets_dev/worlds/mm6/events/maps/6d18.lua:145 assets_dev/worlds/mm6/events/maps/6d18.lua:147
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:150 assets_dev/worlds/mm6/events/maps/6d18.lua:152 assets_dev/worlds/mm6/events/maps/6d18.lua:155
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:157 assets_dev/worlds/mm6/events/maps/6d18.lua:203 assets_dev/worlds/mm6/events/maps/6d18.lua:205
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:208 assets_dev/worlds/mm6/events/maps/6d18.lua:210 assets_dev/worlds/mm6/events/maps/6d18.lua:213
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:215 assets_dev/worlds/mm6/events/maps/6d18.lua:218 assets_dev/worlds/mm6/events/maps/6d18.lua:220
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:223 assets_dev/worlds/mm6/events/maps/6d18.lua:225 assets_dev/worlds/mm6/events/maps/6d18.lua:228
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:230 assets_dev/worlds/mm6/events/maps/6d18.lua:232 assets_dev/worlds/mm6/events/maps/6d18.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:236 assets_dev/worlds/mm6/events/maps/6d18.lua:238 assets_dev/worlds/mm6/events/maps/6d18.lua:240
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:242 assets_dev/worlds/mm6/events/maps/6d18.lua:244 assets_dev/worlds/mm6/events/maps/6d18.lua:246
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:248 assets_dev/worlds/mm6/events/maps/6d18.lua:250 assets_dev/worlds/mm6/events/maps/6d18.lua:252
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:254 assets_dev/worlds/mm6/events/maps/6d18.lua:256 assets_dev/worlds/mm6/events/maps/6d18.lua:268
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:271 assets_dev/worlds/mm6/events/maps/6d18.lua:273 assets_dev/worlds/mm6/events/maps/6d18.lua:276
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:278 assets_dev/worlds/mm6/events/maps/6d18.lua:281 assets_dev/worlds/mm6/events/maps/6d18.lua:283
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:286 assets_dev/worlds/mm6/events/maps/6d18.lua:288 assets_dev/worlds/mm6/events/maps/6d18.lua:291
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:293 assets_dev/worlds/mm6/events/maps/6d18.lua:297 assets_dev/worlds/mm6/events/maps/6d18.lua:299
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:302 assets_dev/worlds/mm6/events/maps/6d18.lua:91 assets_dev/worlds/mm6/events/maps/6d18.lua:94
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:96 assets_dev/worlds/mm6/events/maps/6d18.lua:99 assets_dev/worlds/mm6/events/maps/6d18_mmmerge.lua:14
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:117 assets_dev/worlds/mm6/events/maps/6t3.lua:120 assets_dev/worlds/mm6/events/maps/6t3.lua:135
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:141 assets_dev/worlds/mm6/events/maps/6t3.lua:143 assets_dev/worlds/mm6/events/maps/6t3.lua:149
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:151 assets_dev/worlds/mm6/events/maps/6t3.lua:154 assets_dev/worlds/mm6/events/maps/6t3.lua:156
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:159 assets_dev/worlds/mm6/events/maps/6t3.lua:165 assets_dev/worlds/mm6/events/maps/6t3.lua:168
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:416 assets_dev/worlds/mm6/events/maps/cd2.lua:439 assets_dev/worlds/mm6/events/maps/znwc.lua:304
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:307
+msgid "Lever"
+msgstr "레버"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:68 assets_dev/worlds/mm6/events/maps/6d05.lua:81 assets_dev/worlds/mm6/events/maps/6t3.lua:128
+#: assets_dev/worlds/mm6/events/maps/hive.lua:269 assets_dev/worlds/mm6/events/maps/hive.lua:82 assets_dev/worlds/mm6/events/maps/hive_mmmerge.lua:119
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:103 assets_dev/worlds/mm6/events/maps/pyramid.lua:148 assets_dev/worlds/mm6/events/maps/pyramid.lua:419
+msgid "The door is locked"
+msgstr "문이 잠겨 있습니다"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:116 assets_dev/worlds/mm6/events/maps/6d05.lua:118 assets_dev/worlds/mm6/events/maps/6d05.lua:150
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:152 assets_dev/worlds/mm6/events/maps/6d05.lua:184 assets_dev/worlds/mm6/events/maps/6d05.lua:186
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:218 assets_dev/worlds/mm6/events/maps/6d05.lua:220 assets_dev/worlds/mm6/events/maps/6d05.lua:252
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:279 assets_dev/worlds/mm6/events/maps/6d05.lua:311 assets_dev/worlds/mm6/events/maps/6d05.lua:84
+msgid "Gold vein"
+msgstr "금광맥"
+
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:123 assets_dev/worlds/mm6/events/maps/6d05.lua:130 assets_dev/worlds/mm6/events/maps/6d05.lua:157
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:164 assets_dev/worlds/mm6/events/maps/6d05.lua:191 assets_dev/worlds/mm6/events/maps/6d05.lua:198
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:225 assets_dev/worlds/mm6/events/maps/6d05.lua:232 assets_dev/worlds/mm6/events/maps/6d05.lua:284
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:291 assets_dev/worlds/mm6/events/maps/6d05.lua:318 assets_dev/worlds/mm6/events/maps/6d05.lua:325
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:352 assets_dev/worlds/mm6/events/maps/6d05.lua:359 assets_dev/worlds/mm6/events/maps/6d05.lua:386
+#: assets_dev/worlds/mm6/events/maps/6d05.lua:393 assets_dev/worlds/mm6/events/maps/6d05.lua:89 assets_dev/worlds/mm6/events/maps/6d05.lua:96
+msgid "Cave-in!"
+msgstr "낙반입니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:202 assets_dev/worlds/mm6/events/maps/6d06.lua:205 assets_dev/worlds/mm6/events/maps/6d09.lua:105
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:108 assets_dev/worlds/mm6/events/maps/6d09.lua:176 assets_dev/worlds/mm6/events/maps/6d09.lua:179
+msgid "Double Door"
+msgstr "양여닫이문"
+
+#: assets_dev/worlds/mm6/events/maps/6d06.lua:309 assets_dev/worlds/mm6/events/maps/6t2.lua:73 assets_dev/worlds/mm6/events/maps/6t5.lua:56
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:303
+msgid "The door won't budge"
+msgstr "문이 꿈쩍도 하지 않습니다"
+
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:330 assets_dev/worlds/mm6/events/maps/6d07.lua:339 assets_dev/worlds/mm6/events/maps/6d07.lua:349
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:357
+msgid "Mural"
+msgstr "벽화"
+
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:103 assets_dev/worlds/mm6/events/maps/6d07.lua:105 assets_dev/worlds/mm6/events/maps/6d07.lua:107
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:109 assets_dev/worlds/mm6/events/maps/6d07.lua:111 assets_dev/worlds/mm6/events/maps/6d07.lua:113
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:115 assets_dev/worlds/mm6/events/maps/6d07.lua:117 assets_dev/worlds/mm6/events/maps/6d07.lua:119
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:121 assets_dev/worlds/mm6/events/maps/6d07.lua:123 assets_dev/worlds/mm6/events/maps/6d07.lua:125
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:127 assets_dev/worlds/mm6/events/maps/6d07.lua:129 assets_dev/worlds/mm6/events/maps/6d07.lua:131
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:133 assets_dev/worlds/mm6/events/maps/6d07.lua:74 assets_dev/worlds/mm6/events/maps/6d07.lua:76
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:78 assets_dev/worlds/mm6/events/maps/6d07.lua:80 assets_dev/worlds/mm6/events/maps/6d07.lua:82
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:84 assets_dev/worlds/mm6/events/maps/6d07.lua:86 assets_dev/worlds/mm6/events/maps/6d07.lua:88
+#: assets_dev/worlds/mm6/events/maps/6d07.lua:90 assets_dev/worlds/mm6/events/maps/6d07.lua:92 assets_dev/worlds/mm6/events/maps/6d17.lua:100
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:102 assets_dev/worlds/mm6/events/maps/6d17.lua:104 assets_dev/worlds/mm6/events/maps/6d17.lua:106
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:108 assets_dev/worlds/mm6/events/maps/6d17.lua:110 assets_dev/worlds/mm6/events/maps/6d17.lua:112
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:114 assets_dev/worlds/mm6/events/maps/6d17.lua:128 assets_dev/worlds/mm6/events/maps/6d17.lua:130
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:140 assets_dev/worlds/mm6/events/maps/6d17.lua:142 assets_dev/worlds/mm6/events/maps/6d17.lua:144
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:146 assets_dev/worlds/mm6/events/maps/6d17.lua:148 assets_dev/worlds/mm6/events/maps/6d17.lua:150
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:152 assets_dev/worlds/mm6/events/maps/6d17.lua:154 assets_dev/worlds/mm6/events/maps/6d17.lua:156
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:158 assets_dev/worlds/mm6/events/maps/6d17.lua:160 assets_dev/worlds/mm6/events/maps/6d17.lua:162
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:164 assets_dev/worlds/mm6/events/maps/6d17.lua:166 assets_dev/worlds/mm6/events/maps/6d17.lua:168
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:170 assets_dev/worlds/mm6/events/maps/6d17.lua:172 assets_dev/worlds/mm6/events/maps/6d17.lua:174
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:176 assets_dev/worlds/mm6/events/maps/6d17.lua:178 assets_dev/worlds/mm6/events/maps/6d17.lua:180
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:182 assets_dev/worlds/mm6/events/maps/6d17.lua:184 assets_dev/worlds/mm6/events/maps/6d17.lua:186
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:224 assets_dev/worlds/mm6/events/maps/6d17.lua:226 assets_dev/worlds/mm6/events/maps/6d17.lua:246
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:248 assets_dev/worlds/mm6/events/maps/6d17.lua:250 assets_dev/worlds/mm6/events/maps/6d17.lua:253
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:255 assets_dev/worlds/mm6/events/maps/6d17.lua:258 assets_dev/worlds/mm6/events/maps/6d17.lua:260
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:263 assets_dev/worlds/mm6/events/maps/6d17.lua:265 assets_dev/worlds/mm6/events/maps/6d17.lua:268
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:92 assets_dev/worlds/mm6/events/maps/6d17.lua:94 assets_dev/worlds/mm6/events/maps/6d17.lua:96
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:98
+msgid "Wooden Door"
+msgstr "나무 문"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:176 assets_dev/worlds/mm6/events/maps/6d08.lua:184 assets_dev/worlds/mm6/events/maps/6d08.lua:186
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:193 assets_dev/worlds/mm6/events/maps/6d08.lua:195 assets_dev/worlds/mm6/events/maps/6d08.lua:202
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:204 assets_dev/worlds/mm6/events/maps/6d08.lua:211 assets_dev/worlds/mm6/events/maps/6d08.lua:213
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:220 assets_dev/worlds/mm6/events/maps/6d08.lua:222 assets_dev/worlds/mm6/events/maps/6d08.lua:229
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:231 assets_dev/worlds/mm6/events/maps/6d08.lua:238 assets_dev/worlds/mm6/events/maps/6d08.lua:240
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:247 assets_dev/worlds/mm6/events/maps/6d08.lua:249 assets_dev/worlds/mm6/events/maps/6d08.lua:256
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:258 assets_dev/worlds/mm6/events/maps/6d08.lua:267 assets_dev/worlds/mm6/events/maps/6d08.lua:269
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:278 assets_dev/worlds/mm6/events/maps/6d08.lua:280 assets_dev/worlds/mm6/events/maps/6d08.lua:295
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:297 assets_dev/worlds/mm6/events/maps/6d08.lua:312 assets_dev/worlds/mm6/events/maps/6d08.lua:329
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:332 assets_dev/worlds/mm6/events/maps/6d08.lua:334 assets_dev/worlds/mm6/events/maps/6d08.lua:337
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:344 assets_dev/worlds/mm6/events/maps/6d08.lua:347 assets_dev/worlds/mm6/events/maps/6d08.lua:349
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:352 assets_dev/worlds/mm6/events/maps/6d08.lua:354 assets_dev/worlds/mm6/events/maps/6d08.lua:357
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:359 assets_dev/worlds/mm6/events/maps/6d08.lua:362
+msgid "Suspicious Floor"
+msgstr "수상한 바닥"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:191 assets_dev/worlds/mm6/events/maps/6d08.lua:200 assets_dev/worlds/mm6/events/maps/6d08.lua:245
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:254
+msgid "Click!"
+msgstr "딸깍!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:209 assets_dev/worlds/mm6/events/maps/6d08.lua:218 assets_dev/worlds/mm6/events/maps/6d08.lua:265
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:276
+msgid "Ca-Click!"
+msgstr "철컥!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:227 assets_dev/worlds/mm6/events/maps/6d08.lua:236 assets_dev/worlds/mm6/events/maps/6d08.lua:286
+msgid "Snick!"
+msgstr "찰칵!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:290
+msgid "Magic Gate Open"
+msgstr "마법의 문이 열렸습니다"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:298 assets_dev/worlds/mm6/events/maps/6d08.lua:331 assets_dev/worlds/mm6/events/maps/6d08.lua:336
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:341 assets_dev/worlds/mm6/events/maps/6d08.lua:346 assets_dev/worlds/mm6/events/maps/6d08.lua:351
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:356 assets_dev/worlds/mm6/events/maps/6d08.lua:361 assets_dev/worlds/mm6/events/maps/pyramid.lua:132
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:138
+msgid "Trap!"
+msgstr "함정입니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:324 assets_dev/worlds/mm6/events/maps/6d08.lua:327
+msgid "Poisoned Spike"
+msgstr "독이 묻은 가시"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:339 assets_dev/worlds/mm6/events/maps/6d08.lua:342
+msgid "Unstable rock"
+msgstr "불안정한 바위"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:412 assets_dev/worlds/mm6/events/maps/6d08.lua:424 assets_dev/worlds/mm6/events/maps/6d08.lua:426
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:438 assets_dev/worlds/mm6/events/maps/6d08.lua:440 assets_dev/worlds/mm6/events/maps/6d08.lua:452
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:454 assets_dev/worlds/mm6/events/maps/6d08.lua:466 assets_dev/worlds/mm6/events/maps/6d08_mmmerge.lua:22
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:116 assets_dev/worlds/mm6/events/maps/6d17.lua:118
+msgid "Magic Door"
+msgstr "마법의 문"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:414 assets_dev/worlds/mm6/events/maps/6d08.lua:428 assets_dev/worlds/mm6/events/maps/6d08.lua:442
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:456 assets_dev/worlds/mm6/events/maps/6d08_mmmerge.lua:6
+msgid "Incorrect"
+msgstr "틀렸습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:421
+msgid ""
+"\"You cannot see me, hear me or touch me.  I lie behind the stars and alter what is real, I am what you really fear, Close your eyes and come I near. What am I?\""
+msgstr ""
+"나를 볼 수도, 들을 수도, 만질 수도 없다. 나는 별들 뒤에 숨어 현실을 뒤바꾸며, 네가 진정 두려워하는 것이다. 눈을 감으면 내가 다가온다. 나는 무엇인가?"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:422 assets_dev/worlds/mm6/events/maps/6d08.lua:436 assets_dev/worlds/mm6/events/maps/6d08.lua:450
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:464 assets_dev/worlds/mm6/events/maps/6d08_mmmerge.lua:20 assets_dev/worlds/mm6/events/maps/pyramid.lua:281
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:306 assets_dev/worlds/mm6/events/maps/pyramid.lua:331 assets_dev/worlds/mm6/events/maps/pyramid.lua:356
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:381 assets_dev/worlds/mm6/events/maps/pyramid.lua:93 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:44
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:85
+msgid "Answer?  "
+msgstr "정답은?"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:435
+msgid ""
+"\"I go through an apple, or point out your way, I fit in a bow, then a target, to stay. What am I?\""
+msgstr "나는 사과를 꿰뚫고, 길을 가리키기도 한다. 활에 걸렸다가 과녁에 박힌다. 나는 무엇인가?"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:436
+msgid "an arrow"
+msgstr "화살"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:436
+msgid "arrow"
+msgstr "화살"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:449
+msgid ""
+"\"What consumes rocks, levels mountains, destroys wood, pushes the clouds across the sky, and can make a young one old?\""
+msgstr "바위를 삼키고 산을 깎으며 나무를 썩게 하고 구름을 하늘로 밀어 보내며 젊은이를 늙게 하는 것은 무엇인가?"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:450
+msgid "time"
+msgstr "시간"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:463
+msgid ""
+"\"Alive without breath, as cold as death, never thirsty ever drinking, all in mail never clinking, ever travelling, never walking, mouth ever moving, never talking.  What am I? \""
+msgstr ""
+"숨 없이 살아 있고 죽음처럼 차갑다. 목마르지 않으나 늘 마시며, 비늘 갑옷을 입었으나 소리 나지 않는다. 늘 움직이지만 걷지 않고, 입을 움직이지만 말하지 않는다. 나는 무엇인가?"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:464
+msgid "a fish"
+msgstr "물고기"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:464
+msgid "fish"
+msgstr "물고기"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:487
+msgid "Magical Wall"
+msgstr "마법의 벽"
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:489 assets_dev/worlds/mm6/events/maps/6d08.lua:496 assets_dev/worlds/mm6/events/maps/6d08.lua:498
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:505 assets_dev/worlds/mm6/events/maps/6d08.lua:507 assets_dev/worlds/mm6/events/maps/6d08.lua:514
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:516 assets_dev/worlds/mm6/events/maps/6d08.lua:520 assets_dev/worlds/mm6/events/maps/zddb02.lua:22
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:30 assets_dev/worlds/mm6/events/maps/zddb03.lua:22 assets_dev/worlds/mm6/events/maps/zddb03.lua:30
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:448 assets_dev/worlds/mm6/events/maps/zddb10.lua:453 assets_dev/worlds/mm6/events/maps/zddb10.lua:455
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:460 assets_dev/worlds/mm6/events/maps/zddb10.lua:462 assets_dev/worlds/mm6/events/maps/zddb10.lua:467
+msgid "Sack"
+msgstr "자루"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:118
+msgid "You are not smart enough!"
+msgstr "지능이 부족합니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:189 assets_dev/worlds/mm6/events/maps/6d09.lua:198 assets_dev/worlds/mm6/events/maps/6d09.lua:200
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:202 assets_dev/worlds/mm6/events/maps/6d09.lua:204 assets_dev/worlds/mm6/events/maps/6d09.lua:206
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:208 assets_dev/worlds/mm6/events/maps/6d09.lua:210 assets_dev/worlds/mm6/events/maps/6d09.lua:212
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:214 assets_dev/worlds/mm6/events/maps/6d09.lua:232 assets_dev/worlds/mm6/events/maps/6d09.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:236 assets_dev/worlds/mm6/events/maps/6d09.lua:238 assets_dev/worlds/mm6/events/maps/6d09.lua:369
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:371 assets_dev/worlds/mm6/events/maps/6d10.lua:214 assets_dev/worlds/mm6/events/maps/6d10.lua:216
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:218 assets_dev/worlds/mm6/events/maps/6d10.lua:220 assets_dev/worlds/mm6/events/maps/6d10.lua:222
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:224 assets_dev/worlds/mm6/events/maps/6d10.lua:226 assets_dev/worlds/mm6/events/maps/6d10.lua:228
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:230 assets_dev/worlds/mm6/events/maps/6d10.lua:232 assets_dev/worlds/mm6/events/maps/6d10.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:236 assets_dev/worlds/mm6/events/maps/6d15.lua:143 assets_dev/worlds/mm6/events/maps/6d15.lua:145
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:274 assets_dev/worlds/mm6/events/maps/6d16.lua:276 assets_dev/worlds/mm6/events/maps/6d16.lua:310
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:312 assets_dev/worlds/mm6/events/maps/6d16.lua:336 assets_dev/worlds/mm6/events/maps/6d16.lua:338
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:352 assets_dev/worlds/mm6/events/maps/6d16.lua:354 assets_dev/worlds/mm6/events/maps/6d16.lua:356
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:358 assets_dev/worlds/mm6/events/maps/6t2.lua:47 assets_dev/worlds/mm6/events/maps/6t2.lua:49
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:51 assets_dev/worlds/mm6/events/maps/6t2.lua:53 assets_dev/worlds/mm6/events/maps/6t4.lua:104
+#: assets_dev/worlds/mm6/events/maps/6t4.lua:92 assets_dev/worlds/mm6/events/maps/sewer.lua:107 assets_dev/worlds/mm6/events/maps/sewer.lua:109
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:745 assets_dev/worlds/mm6/events/maps/zddb08.lua:747
+msgid "Cabinet"
+msgstr "찬장"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:240 assets_dev/worlds/mm6/events/maps/6d09.lua:242 assets_dev/worlds/mm6/events/maps/6d09.lua:245
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:291 assets_dev/worlds/mm6/events/maps/6d09.lua:295 assets_dev/worlds/mm6/events/maps/6d09.lua:297
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:301 assets_dev/worlds/mm6/events/maps/6d09.lua:303 assets_dev/worlds/mm6/events/maps/6d09.lua:307
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:309 assets_dev/worlds/mm6/events/maps/6d09.lua:313 assets_dev/worlds/mm6/events/maps/6d09.lua:315
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:319 assets_dev/worlds/mm6/events/maps/6d09.lua:321 assets_dev/worlds/mm6/events/maps/6d09.lua:325
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:327 assets_dev/worlds/mm6/events/maps/6d09.lua:331 assets_dev/worlds/mm6/events/maps/6d09.lua:333
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:337 assets_dev/worlds/mm6/events/maps/6d09.lua:339 assets_dev/worlds/mm6/events/maps/6d09.lua:343
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:345 assets_dev/worlds/mm6/events/maps/6d09.lua:349 assets_dev/worlds/mm6/events/maps/6d09.lua:351
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:355 assets_dev/worlds/mm6/events/maps/6d09.lua:357 assets_dev/worlds/mm6/events/maps/6d09.lua:361
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:363 assets_dev/worlds/mm6/events/maps/6d09.lua:367
+msgid "Bookshelves"
+msgstr "책장"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:243
+msgid "\"You thumb through the books, but find nothing of interest.\""
+msgstr "책을 훑어보지만 흥미로운 것은 찾지 못했습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:263 assets_dev/worlds/mm6/events/maps/6d09.lua:273 assets_dev/worlds/mm6/events/maps/6d09.lua:275
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:285
+msgid "Pool"
+msgstr "물웅덩이"
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:271 assets_dev/worlds/mm6/events/maps/sewer.lua:186
+msgid "+10 Hit points restored."
+msgstr "생명력 +10 회복."
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:283 assets_dev/worlds/mm6/events/maps/oute2.lua:363
+msgid "+10 Spell points restored."
+msgstr "마나 +10 회복."
+
+#: assets_dev/worlds/mm6/events/maps/6d09.lua:78 assets_dev/worlds/mm6/events/maps/6d09.lua:87 assets_dev/worlds/mm6/events/maps/6d09.lua:95
+msgid "The Door is Locked"
+msgstr "문이 잠겨 있습니다"
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:207 assets_dev/worlds/mm6/events/maps/6d18.lua:379
+msgid "The Door won't budge."
+msgstr "문이 꿈쩍도 하지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:243
+msgid "Caught!"
+msgstr "들켰습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:253
+msgid "Rats!"
+msgstr "젠장!"
+
+#: assets_dev/worlds/mm6/events/maps/6d10.lua:258
+msgid "Are those footsteps?"
+msgstr "저건 발소리인가?"
+
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:158 assets_dev/worlds/mm6/events/maps/6d11.lua:160 assets_dev/worlds/mm6/events/maps/6d11.lua:166
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:168
+msgid "Wall"
+msgstr "벽"
+
+#: assets_dev/worlds/mm6/events/maps/6d11.lua:264
+msgid "This Door won't budge."
+msgstr "이 문은 꼼짝도 하지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:42 assets_dev/worlds/mm6/events/maps/6d12.lua:44 assets_dev/worlds/mm6/events/maps/6d12.lua:46
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:48 assets_dev/worlds/mm6/events/maps/6d12.lua:50 assets_dev/worlds/mm6/events/maps/6d12.lua:52
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:54 assets_dev/worlds/mm6/events/maps/6d12.lua:56 assets_dev/worlds/mm6/events/maps/6d12.lua:58
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:60 assets_dev/worlds/mm6/events/maps/6d12.lua:62 assets_dev/worlds/mm6/events/maps/6d12.lua:64
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:66 assets_dev/worlds/mm6/events/maps/6d12.lua:68 assets_dev/worlds/mm6/events/maps/6d12.lua:74
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:76 assets_dev/worlds/mm6/events/maps/6d12.lua:82 assets_dev/worlds/mm6/events/maps/6d12.lua:84
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:86 assets_dev/worlds/mm6/events/maps/6d12.lua:88 assets_dev/worlds/mm6/events/maps/6d12.lua:90
+#: assets_dev/worlds/mm6/events/maps/6d12.lua:92
+msgid "Skull Door"
+msgstr "해골 문"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:118 assets_dev/worlds/mm6/events/maps/6d13.lua:128 assets_dev/worlds/mm6/events/maps/6d13.lua:138
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:148 assets_dev/worlds/mm6/events/maps/6d13.lua:158 assets_dev/worlds/mm6/events/maps/6d13.lua:168
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:183
+msgid "You search the tree and find something."
+msgstr "나무를 뒤져 무언가를 찾아냅니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:123 assets_dev/worlds/mm6/events/maps/6d13.lua:133 assets_dev/worlds/mm6/events/maps/6d13.lua:143
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:153 assets_dev/worlds/mm6/events/maps/6d13.lua:163 assets_dev/worlds/mm6/events/maps/6d13.lua:173
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:188
+msgid "You find nothing."
+msgstr "아무것도 찾지 못했습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:191 assets_dev/worlds/mm6/events/maps/6d13.lua:221 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:30
+msgid "Evil Altar"
+msgstr "사악한 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:206 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:20
+msgid "+5 Personality permanent to Druids and Clerics."
+msgstr "드루이드와 성직자의 인격이 영구적으로 5 증가합니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:224 assets_dev/worlds/mm6/events/maps/6d14.lua:268 assets_dev/worlds/mm6/events/maps/6d14.lua:306
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:311 assets_dev/worlds/mm6/events/maps/zddb10.lua:444 assets_dev/worlds/mm6/events/maps/zddb10.lua:470
+msgid "The door will not budge."
+msgstr "문이 꿈쩍도 하지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:247 assets_dev/worlds/mm6/events/maps/6d13.lua:273 assets_dev/worlds/mm6/events/maps/6d13.lua:275
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:293 assets_dev/worlds/mm6/events/maps/6d13.lua:46 assets_dev/worlds/mm6/events/maps/6d13.lua:49
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:51 assets_dev/worlds/mm6/events/maps/6d13.lua:54 assets_dev/worlds/mm6/events/maps/6d13.lua:70
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:73
+msgid "Strange rock"
+msgstr "기묘한 바위"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:47 assets_dev/worlds/mm6/events/maps/6d13.lua:52 assets_dev/worlds/mm6/events/maps/6d13.lua:71
+msgid "The rock shifts at your touch."
+msgstr "바위에 손을 대자 움직입니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:176 assets_dev/worlds/mm6/events/maps/6d13.lua:179 assets_dev/worlds/mm6/events/maps/6d13.lua:56
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:59 assets_dev/worlds/mm6/events/maps/6d13.lua:75 assets_dev/worlds/mm6/events/maps/6d13.lua:78
+msgid "Monolith"
+msgstr "모놀리스"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:177 assets_dev/worlds/mm6/events/maps/6d13.lua:57 assets_dev/worlds/mm6/events/maps/6d13.lua:76
+msgid "The monolith feels strange to the touch."
+msgstr "모놀리스에 손을 대자 이상한 감촉이 느껴집니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:111 assets_dev/worlds/mm6/events/maps/6d13.lua:114 assets_dev/worlds/mm6/events/maps/6d13.lua:116
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:124 assets_dev/worlds/mm6/events/maps/6d13.lua:126 assets_dev/worlds/mm6/events/maps/6d13.lua:134
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:136 assets_dev/worlds/mm6/events/maps/6d13.lua:144 assets_dev/worlds/mm6/events/maps/6d13.lua:146
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:154 assets_dev/worlds/mm6/events/maps/6d13.lua:156 assets_dev/worlds/mm6/events/maps/6d13.lua:164
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:166 assets_dev/worlds/mm6/events/maps/6d13.lua:174 assets_dev/worlds/mm6/events/maps/6d13.lua:181
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:189 assets_dev/worlds/mm6/events/maps/6d13.lua:61 assets_dev/worlds/mm6/events/maps/6d13.lua:64
+msgid "Strange tree"
+msgstr "기묘한 나무"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:112 assets_dev/worlds/mm6/events/maps/6d13.lua:62
+msgid "The tree shakes at your touch."
+msgstr "나무에 손을 대자 흔들립니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:80 assets_dev/worlds/mm6/events/maps/6d13.lua:83
+msgid "Nice Flower"
+msgstr "예쁜 꽃"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:81
+msgid "The flowers smell nice."
+msgstr "꽃에서 좋은 향기가 납니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:85 assets_dev/worlds/mm6/events/maps/6d13.lua:88
+msgid "Druid statue"
+msgstr "드루이드 석상"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:86
+msgid "The statue shifts as your touch it."
+msgstr "석상에 손을 대자 움직입니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:101 assets_dev/worlds/mm6/events/maps/6d13.lua:98
+msgid "Sacred Pool"
+msgstr "신성한 연못"
+
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:99
+msgid "The pool shimmers as you touch it."
+msgstr "연못에 손을 대자 물결이 반짝입니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:147 assets_dev/worlds/mm6/events/maps/6d14.lua:151 assets_dev/worlds/mm6/events/maps/6d14.lua:153
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:161 assets_dev/worlds/mm6/events/maps/6d14.lua:163 assets_dev/worlds/mm6/events/maps/6d14.lua:171
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:173 assets_dev/worlds/mm6/events/maps/6d14.lua:181 assets_dev/worlds/mm6/events/maps/6d14.lua:183
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:191 assets_dev/worlds/mm6/events/maps/6d14.lua:193 assets_dev/worlds/mm6/events/maps/6d14.lua:201
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:203 assets_dev/worlds/mm6/events/maps/6d14.lua:211 assets_dev/worlds/mm6/events/maps/6d14.lua:213
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:221 assets_dev/worlds/mm6/events/maps/6d14.lua:223 assets_dev/worlds/mm6/events/maps/6d14.lua:231
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:233 assets_dev/worlds/mm6/events/maps/6d14.lua:241 assets_dev/worlds/mm6/events/maps/6d14.lua:243
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:251 assets_dev/worlds/mm6/events/maps/6d14.lua:253 assets_dev/worlds/mm6/events/maps/6d14.lua:261
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:271 assets_dev/worlds/mm6/events/maps/6d14.lua:273 assets_dev/worlds/mm6/events/maps/6d14.lua:275
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:283 assets_dev/worlds/mm6/events/maps/6d14.lua:285 assets_dev/worlds/mm6/events/maps/6d14.lua:293
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:295 assets_dev/worlds/mm6/events/maps/6d14.lua:303 assets_dev/worlds/mm6/events/maps/6d14.lua:319
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:323 assets_dev/worlds/mm6/events/maps/6d14.lua:325 assets_dev/worlds/mm6/events/maps/6d14.lua:329
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:331 assets_dev/worlds/mm6/events/maps/6d14.lua:335 assets_dev/worlds/mm6/events/maps/6d14.lua:337
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:341 assets_dev/worlds/mm6/events/maps/zddb10.lua:171 assets_dev/worlds/mm6/events/maps/zddb10.lua:188
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:190 assets_dev/worlds/mm6/events/maps/zddb10.lua:288 assets_dev/worlds/mm6/events/maps/zddb10.lua:290
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:307 assets_dev/worlds/mm6/events/maps/zddb10.lua:309 assets_dev/worlds/mm6/events/maps/zddb10.lua:326
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:328 assets_dev/worlds/mm6/events/maps/zddb10.lua:345 assets_dev/worlds/mm6/events/maps/zddb10.lua:347
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:364 assets_dev/worlds/mm6/events/maps/zddb10.lua:366 assets_dev/worlds/mm6/events/maps/zddb10.lua:383
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:385 assets_dev/worlds/mm6/events/maps/zddb10.lua:402 assets_dev/worlds/mm6/events/maps/zddb10.lua:404
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:421
+msgid "Burial niche"
+msgstr "벽감 무덤"
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:148
+msgid "Fumes make you feel sick."
+msgstr "연기 때문에 속이 메스껍습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:155 assets_dev/worlds/mm6/events/maps/6d14.lua:165 assets_dev/worlds/mm6/events/maps/6d14.lua:175
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:185 assets_dev/worlds/mm6/events/maps/6d14.lua:195 assets_dev/worlds/mm6/events/maps/6d14.lua:205
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:215 assets_dev/worlds/mm6/events/maps/6d14.lua:225 assets_dev/worlds/mm6/events/maps/6d14.lua:235
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:245 assets_dev/worlds/mm6/events/maps/6d14.lua:255 assets_dev/worlds/mm6/events/maps/6d14.lua:277
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:287 assets_dev/worlds/mm6/events/maps/6d14.lua:297
+msgid "You find something among the bones."
+msgstr "뼈 사이에서 무언가를 찾아냅니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:160 assets_dev/worlds/mm6/events/maps/6d14.lua:170 assets_dev/worlds/mm6/events/maps/6d14.lua:180
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:190 assets_dev/worlds/mm6/events/maps/6d14.lua:200 assets_dev/worlds/mm6/events/maps/6d14.lua:210
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:220 assets_dev/worlds/mm6/events/maps/6d14.lua:230 assets_dev/worlds/mm6/events/maps/6d14.lua:240
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:250 assets_dev/worlds/mm6/events/maps/6d14.lua:260 assets_dev/worlds/mm6/events/maps/6d14.lua:272
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:282 assets_dev/worlds/mm6/events/maps/6d14.lua:292 assets_dev/worlds/mm6/events/maps/6d14.lua:302
+msgid "The niche is empty."
+msgstr "벽감은 비어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:267 assets_dev/worlds/mm6/events/maps/6d14.lua:269 assets_dev/worlds/mm6/events/maps/6d15.lua:257
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:259
+msgid "Gate"
+msgstr "대문"
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:315 assets_dev/worlds/mm6/events/maps/6d14.lua:317
+msgid "Exit."
+msgstr "출구."
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:68 assets_dev/worlds/mm6/events/maps/6d14.lua:70 assets_dev/worlds/mm6/events/maps/6d14.lua:72
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:74 assets_dev/worlds/mm6/events/maps/6d14.lua:76 assets_dev/worlds/mm6/events/maps/6d14.lua:78
+msgid "Elevator"
+msgstr "승강기"
+
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:100 assets_dev/worlds/mm6/events/maps/6d14.lua:102 assets_dev/worlds/mm6/events/maps/6d14.lua:104
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:106 assets_dev/worlds/mm6/events/maps/6d14.lua:108 assets_dev/worlds/mm6/events/maps/6d14.lua:110
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:112 assets_dev/worlds/mm6/events/maps/6d14.lua:305 assets_dev/worlds/mm6/events/maps/6d14.lua:308
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:310 assets_dev/worlds/mm6/events/maps/6d14.lua:313 assets_dev/worlds/mm6/events/maps/6d14.lua:80
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:82 assets_dev/worlds/mm6/events/maps/6d14.lua:94 assets_dev/worlds/mm6/events/maps/6d14.lua:96
+#: assets_dev/worlds/mm6/events/maps/6d14.lua:98 assets_dev/worlds/mm6/events/maps/zddb10.lua:440 assets_dev/worlds/mm6/events/maps/zddb10.lua:446
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:469 assets_dev/worlds/mm6/events/maps/zddb10.lua:471 assets_dev/worlds/mm6/events/maps/zddb10.lua:473
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:479 assets_dev/worlds/mm6/events/maps/zddb10.lua:70 assets_dev/worlds/mm6/events/maps/zddb10.lua:72
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:23 assets_dev/worlds/mm6/events/maps/zdtl02.lua:25 assets_dev/worlds/mm6/events/maps/zdtl02.lua:27
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:29 assets_dev/worlds/mm6/events/maps/zdtl02.lua:31 assets_dev/worlds/mm6/events/maps/zdtl02.lua:33
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:35 assets_dev/worlds/mm6/events/maps/zdtl02.lua:37 assets_dev/worlds/mm6/events/maps/zdtl02.lua:39
+#: assets_dev/worlds/mm6/events/maps/zdtl02.lua:41
+msgid "Door."
+msgstr "문."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:177 assets_dev/worlds/mm6/events/maps/6d15.lua:185 assets_dev/worlds/mm6/events/maps/6d15.lua:187
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:195 assets_dev/worlds/mm6/events/maps/6d15.lua:197 assets_dev/worlds/mm6/events/maps/6d15.lua:205
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:207 assets_dev/worlds/mm6/events/maps/6d15.lua:215 assets_dev/worlds/mm6/events/maps/6d15.lua:217
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:225 assets_dev/worlds/mm6/events/maps/6d15.lua:227 assets_dev/worlds/mm6/events/maps/6d15.lua:235
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:237 assets_dev/worlds/mm6/events/maps/6d15.lua:245 assets_dev/worlds/mm6/events/maps/6d15.lua:247
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:255
+msgid "Bed"
+msgstr "침대"
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:179 assets_dev/worlds/mm6/events/maps/6d15.lua:189 assets_dev/worlds/mm6/events/maps/6d15.lua:199
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:209 assets_dev/worlds/mm6/events/maps/6d15.lua:219 assets_dev/worlds/mm6/events/maps/6d15.lua:229
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:239 assets_dev/worlds/mm6/events/maps/6d15.lua:249
+msgid "You find something around the bed."
+msgstr "침대 주변에서 무언가를 찾아냅니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:184 assets_dev/worlds/mm6/events/maps/6d15.lua:194 assets_dev/worlds/mm6/events/maps/6d15.lua:204
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:214 assets_dev/worlds/mm6/events/maps/6d15.lua:224 assets_dev/worlds/mm6/events/maps/6d15.lua:234
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:244 assets_dev/worlds/mm6/events/maps/6d15.lua:254
+msgid "The bed(s) are empty."
+msgstr "침대는 비어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:258
+msgid "The gate will not budge."
+msgstr "문은 꼼짝도 하지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d15.lua:66 assets_dev/worlds/mm6/events/maps/6d15.lua:73
+msgid "Something rumbles off in the distance."
+msgstr "멀리서 무언가 우르릉거립니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:109 assets_dev/worlds/mm6/events/maps/6d16.lua:113 assets_dev/worlds/mm6/events/maps/6d16.lua:128
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:132
+msgid "The door is double locked."
+msgstr "문에는 자물쇠가 두 겹으로 걸려 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:211 assets_dev/worlds/mm6/events/maps/6d16.lua:225 assets_dev/worlds/mm6/events/maps/6d16.lua:239
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:253 assets_dev/worlds/mm6/events/maps/6d16.lua:267
+msgid "You are pulled through the door!"
+msgstr "문 너머로 끌려갑니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:364 assets_dev/worlds/mm6/events/maps/6d16.lua:370 assets_dev/worlds/mm6/events/maps/6d16.lua:372
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:377
+msgid "Chest of Drawers"
+msgstr "서랍장"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:366
+msgid "You have found two keys!"
+msgstr "열쇠 두 개를 찾았습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:374
+msgid "You have found a key!"
+msgstr "열쇠를 찾았습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d16.lua:380
+msgid "This door won't open."
+msgstr "이 문은 열리지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:322 assets_dev/worlds/mm6/events/maps/6d17.lua:332
+msgid "Wolf Altar"
+msgstr "늑대 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6d17.lua:345
+msgid "You find a Pearl."
+msgstr "진주를 찾았습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:174 assets_dev/worlds/mm6/events/maps/6d18.lua:200
+msgid "The Door is locked"
+msgstr "문이 잠겨 있습니다"
+
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:496 assets_dev/worlds/mm6/events/maps/6d18.lua:520 assets_dev/worlds/mm6/events/maps/pyramid.lua:568
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:572 assets_dev/worlds/mm6/events/maps/pyramid.lua:574 assets_dev/worlds/mm6/events/maps/pyramid.lua:578
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:580 assets_dev/worlds/mm6/events/maps/pyramid.lua:584 assets_dev/worlds/mm6/events/maps/pyramid.lua:586
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:590 assets_dev/worlds/mm6/events/maps/pyramid.lua:592 assets_dev/worlds/mm6/events/maps/pyramid.lua:596
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:598 assets_dev/worlds/mm6/events/maps/pyramid.lua:602 assets_dev/worlds/mm6/events/maps/pyramid.lua:604
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:608 assets_dev/worlds/mm6/events/maps/pyramid.lua:610 assets_dev/worlds/mm6/events/maps/pyramid.lua:614
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:616 assets_dev/worlds/mm6/events/maps/pyramid.lua:620 assets_dev/worlds/mm6/events/maps/pyramid.lua:622
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:626 assets_dev/worlds/mm6/events/maps/pyramid.lua:628 assets_dev/worlds/mm6/events/maps/pyramid.lua:632
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:634 assets_dev/worlds/mm6/events/maps/pyramid.lua:638
+msgid "Bookcase"
+msgstr "책장"
+
+#: assets_dev/worlds/mm6/events/maps/6d18.lua:499 assets_dev/worlds/mm6/events/maps/6t1.lua:359
+msgid "Found something!"
+msgstr "무언가를 발견했습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:116 assets_dev/worlds/mm6/events/maps/6d19.lua:120 assets_dev/worlds/mm6/events/maps/6d19.lua:122
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:126 assets_dev/worlds/mm6/events/maps/6d19.lua:128 assets_dev/worlds/mm6/events/maps/6d19.lua:132
+msgid "Chandelier"
+msgstr "샹들리에"
+
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:152
+msgid "+50 Intellect permanent."
+msgstr "지능 +50 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/6d19.lua:80
+msgid "Uh oh...."
+msgstr "이런..."
+
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:103 assets_dev/worlds/mm6/events/maps/6d20.lua:107 assets_dev/worlds/mm6/events/maps/6d20.lua:109
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:113 assets_dev/worlds/mm6/events/maps/6d20.lua:115 assets_dev/worlds/mm6/events/maps/6d20.lua:119
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:121 assets_dev/worlds/mm6/events/maps/6d20.lua:125 assets_dev/worlds/mm6/events/maps/6d20.lua:127
+#: assets_dev/worlds/mm6/events/maps/6d20.lua:131 assets_dev/worlds/mm6/events/maps/6d20.lua:133 assets_dev/worlds/mm6/events/maps/6d20.lua:137
+msgid "Barrel"
+msgstr "통"
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:173 assets_dev/worlds/mm6/events/maps/6t1.lua:179 assets_dev/worlds/mm6/events/maps/6t1.lua:181
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:187 assets_dev/worlds/mm6/events/maps/6t1.lua:194 assets_dev/worlds/mm6/events/maps/6t1.lua:200
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:315 assets_dev/worlds/mm6/events/maps/6t1.lua:321 assets_dev/worlds/mm6/events/maps/cd2.lua:333
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:360 assets_dev/worlds/mm6/events/maps/cd2.lua:407 assets_dev/worlds/mm6/events/maps/cd2.lua:414
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:441 assets_dev/worlds/mm6/events/maps/cd2.lua:448 assets_dev/worlds/mm6/events/maps/cd2.lua:450
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:473
+msgid "Sign"
+msgstr "표지판"
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:177
+msgid ""
+"\"A silver sign reads: As the winds blow, the seasons change, and only at the end of all can the doors be opened.\""
+msgstr "은제 표지판에는 이렇게 적혀 있습니다. \"바람이 불고 계절이 바뀌어, 모든 것이 끝에 이르러야 문이 열린다.\""
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:185
+msgid ""
+"\"A copper sign reads: As the winds blow, the seasons change, and only at the end of all can the doors be opened.\""
+msgstr "구리 표지판에는 이렇게 적혀 있습니다. \"바람이 불고 계절이 바뀌어, 모든 것이 끝에 이르러야 문이 열린다.\""
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:198
+msgid ""
+"\"A lapis sign reads: As the winds blow, the seasons change, and only at the end of all can the doors be opened.\""
+msgstr "청금석 표지판에는 이렇게 적혀 있습니다. \"바람이 불고 계절이 바뀌어, 모든 것이 끝에 이르러야 문이 열린다.\""
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:215 assets_dev/worlds/mm6/events/maps/6t1.lua:262 assets_dev/worlds/mm6/events/maps/6t1.lua:278
+msgid "The door clicks."
+msgstr "문에서 딸깍 소리가 납니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:225 assets_dev/worlds/mm6/events/maps/6t1.lua:234 assets_dev/worlds/mm6/events/maps/6t1.lua:255
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:272 assets_dev/worlds/mm6/events/maps/6t1.lua:283
+msgid "Zap!"
+msgstr "찌릿!"
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:319
+msgid ""
+"\"A wooden sign reads: As the winds blow, the seasons change, and only at the end of all can the doors be opened.\""
+msgstr "나무 표지판에는 이렇게 적혀 있습니다. \"바람이 불고 계절이 바뀌어, 모든 것이 끝에 이르러야 문이 열린다.\""
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:331
+msgid "The haunted sounds of tortured souls assail your ears."
+msgstr "고통받는 영혼들의 섬뜩한 비명이 귓가를 때립니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:365
+msgid "Refreshing."
+msgstr "상쾌합니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t1.lua:370
+msgid " +20 Hit points restored."
+msgstr " 생명력 +20 회복."
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:37 assets_dev/worlds/mm6/events/maps/6t2.lua:40
+msgid "Flickering Torch"
+msgstr "깜빡이는 횃불"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:39
+msgid "You pull the torch and it shifts in your hand"
+msgstr "횃불을 당기자 손안에서 움직입니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:55 assets_dev/worlds/mm6/events/maps/6t2.lua:57
+msgid "Full sack"
+msgstr "가득 찬 자루"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:62
+msgid "The skulls seem to sap your might"
+msgstr "해골들이 힘을 빨아들이는 것 같습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:65 assets_dev/worlds/mm6/events/maps/6t2.lua:70
+msgid "Evil Crystal"
+msgstr "사악한 수정"
+
+#: assets_dev/worlds/mm6/events/maps/6t2.lua:69
+msgid "You have destroyed the evil crystal"
+msgstr "사악한 수정을 파괴했습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t3.lua:126 assets_dev/worlds/mm6/events/maps/6t3.lua:133
+msgid "Cell"
+msgstr "감방"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:102 assets_dev/worlds/mm6/events/maps/6t5.lua:127
+msgid "Altar of Might"
+msgstr "힘의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:108 assets_dev/worlds/mm6/events/maps/6t5.lua:125 assets_dev/worlds/mm6/events/maps/6t5.lua:134
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:157 assets_dev/worlds/mm6/events/maps/6t5.lua:175 assets_dev/worlds/mm6/events/maps/6t5.lua:185
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:203 assets_dev/worlds/mm6/events/maps/6t5.lua:213 assets_dev/worlds/mm6/events/maps/6t5.lua:231
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:241 assets_dev/worlds/mm6/events/maps/6t5.lua:263 assets_dev/worlds/mm6/events/maps/sewer.lua:125
+msgid "Ouch!"
+msgstr "아야!"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:119 assets_dev/worlds/mm6/events/maps/6t5.lua:137 assets_dev/worlds/mm6/events/maps/6t5.lua:146
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:160 assets_dev/worlds/mm6/events/maps/6t5.lua:169 assets_dev/worlds/mm6/events/maps/6t5.lua:188
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:197 assets_dev/worlds/mm6/events/maps/6t5.lua:216 assets_dev/worlds/mm6/events/maps/6t5.lua:225
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:244 assets_dev/worlds/mm6/events/maps/6t5.lua:257
+msgid "You kneel at the altar for a moment of silent prayer."
+msgstr "제단 앞에 무릎을 꿇고 잠시 묵도합니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:129 assets_dev/worlds/mm6/events/maps/6t5.lua:149
+msgid "Altar of Life"
+msgstr "생명의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:151 assets_dev/worlds/mm6/events/maps/6t5.lua:177
+msgid "Altar of Endurance"
+msgstr "체력의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:179 assets_dev/worlds/mm6/events/maps/6t5.lua:205
+msgid "Altar of Accuracy"
+msgstr "적중률의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:207 assets_dev/worlds/mm6/events/maps/6t5.lua:233
+msgid "Altar of Speed"
+msgstr "속도의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:235 assets_dev/worlds/mm6/events/maps/6t5.lua:265
+msgid "Altar of Luck"
+msgstr "운의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:267 assets_dev/worlds/mm6/events/maps/6t5.lua:273 assets_dev/worlds/mm6/events/maps/pyramid.lua:496
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:502 assets_dev/worlds/mm6/events/maps/pyramid.lua:504 assets_dev/worlds/mm6/events/maps/pyramid.lua:510
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:512 assets_dev/worlds/mm6/events/maps/pyramid.lua:518 assets_dev/worlds/mm6/events/maps/pyramid.lua:528
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:534 assets_dev/worlds/mm6/events/maps/pyramid.lua:536 assets_dev/worlds/mm6/events/maps/pyramid.lua:542
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:544 assets_dev/worlds/mm6/events/maps/pyramid.lua:550 assets_dev/worlds/mm6/events/maps/pyramid.lua:552
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:558
+msgid "Plaque"
+msgstr "명판"
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:271
+msgid ""
+"\"Life above all, Accuracy before Might, Endurance before Speed, and finally, Luck.\""
+msgstr "무엇보다 생명을, 힘보다 적중률을, 속도보다 체력을, 그리고 마지막으로 운을."
+
+#: assets_dev/worlds/mm6/events/maps/6t5.lua:287 assets_dev/worlds/mm6/events/maps/6t5.lua:297
+msgid "Altar of the Moon"
+msgstr "달의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:173 assets_dev/worlds/mm6/events/maps/6t6.lua:176 assets_dev/worlds/mm6/events/maps/sewer.lua:218
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:222
+msgid "Cylinder"
+msgstr "원통"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:178 assets_dev/worlds/mm6/events/maps/6t6.lua:185 assets_dev/worlds/mm6/events/maps/6t6_mmmerge.lua:10
+msgid "Oracle Memory Crystal"
+msgstr "오라클 기억 수정"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:220 assets_dev/worlds/mm6/events/maps/6t6.lua:228
+msgid "Altar of Fire"
+msgstr "화염의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:224 assets_dev/worlds/mm6/events/maps/6t6.lua:227
+msgid "Trial by Fire"
+msgstr "불의 시련"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:230 assets_dev/worlds/mm6/events/maps/6t6.lua:238
+msgid "Altar of Cold"
+msgstr "냉기의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:234 assets_dev/worlds/mm6/events/maps/6t6.lua:237
+msgid "Trial by Cold"
+msgstr "냉기의 시련"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:240 assets_dev/worlds/mm6/events/maps/6t6.lua:244 assets_dev/worlds/mm6/events/maps/6t6.lua:247
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:248
+msgid "Altar of Pain"
+msgstr "고통의 제단"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:255
+msgid "+10 Fire resistance permanent."
+msgstr "화염 저항 +10 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:262 assets_dev/worlds/mm6/events/maps/6t6.lua:277 assets_dev/worlds/mm6/events/maps/6t6.lua:292
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:307
+msgid "You're not worthy!"
+msgstr "당신은 자격이 없습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:265 assets_dev/worlds/mm6/events/maps/6t6.lua:278
+msgid "Shrine of Air"
+msgstr "공기의 성소"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:270
+msgid "+10 Electric resistance permanent."
+msgstr "전기 저항이 영구적으로 10 증가합니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:280 assets_dev/worlds/mm6/events/maps/6t6.lua:293
+msgid "Shrine of Water"
+msgstr "물의 성소"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:285
+msgid "+10 Cold resistance permanent."
+msgstr "냉기 저항이 영구적으로 10 증가합니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:295 assets_dev/worlds/mm6/events/maps/6t6.lua:308
+msgid "Shrine of Earth"
+msgstr "대지의 성소"
+
+#: assets_dev/worlds/mm6/events/maps/6t6.lua:300 assets_dev/worlds/mm6/events/maps/outb1.lua:268
+msgid "+10 Magic resistance permanent."
+msgstr "마법 저항 +10 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:272 assets_dev/worlds/mm6/events/maps/6t7.lua:400 assets_dev/worlds/mm6/events/maps/6t7.lua:408
+msgid "Baa Head Two"
+msgstr "바의 머리 2"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:274 assets_dev/worlds/mm6/events/maps/6t7.lua:280 assets_dev/worlds/mm6/events/maps/cd2.lua:234
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:242
+msgid "Podium"
+msgstr "연단"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:278
+msgid ""
+"\"Expert Perception is the key and the doors of Baa will let you be.                                                                                                                                                                                                                  The Spiral then each head, talk to Baa or you'll be dead.\""
+msgstr ""
+"전문가 수준의 지각력이 열쇠이며, 그러면 바의 문이 너를 받아들이리라. 나선을 따른 뒤 각 머리에게 말하라. 그렇지 않으면 죽으리라."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:298 assets_dev/worlds/mm6/events/maps/6t7.lua:306
+msgid "Chest Is locked."
+msgstr "상자는 잠겨 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:332 assets_dev/worlds/mm6/events/maps/6t7.lua:336
+msgid "Book Case"
+msgstr "책장"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:394 assets_dev/worlds/mm6/events/maps/6t7.lua:398
+msgid "Baa Head One"
+msgstr "바의 머리 1"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:395
+msgid "Baa One here."
+msgstr "바 하나, 여기 있다."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:403 assets_dev/worlds/mm6/events/maps/6t7.lua:413 assets_dev/worlds/mm6/events/maps/6t7.lua:423
+msgid "Baa!  Baa!"
+msgstr "바! 바!"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:406
+msgid "Baa Two ready."
+msgstr "바 둘, 준비됐다."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:410 assets_dev/worlds/mm6/events/maps/6t7.lua:418
+msgid "Baa Head Three"
+msgstr "바의 머리 3"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:416
+msgid "Baa Three standing by."
+msgstr "바 셋, 대기 중이다."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:420 assets_dev/worlds/mm6/events/maps/6t7.lua:431
+msgid "Baa Head Four"
+msgstr "바의 머리 4"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:426
+msgid "Baa Four is a go."
+msgstr "바 넷, 실행한다."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:433 assets_dev/worlds/mm6/events/maps/6t7.lua:447
+msgid "Almighty Head of Baa."
+msgstr "전능한 바의 머리."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:435
+msgid "You're not worthy of Baa!"
+msgstr "당신은 바를 섬길 자격이 없습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:440
+msgid "\"Follow Baa!  +50,000 Experience.\""
+msgstr "바를 따르라! 경험치 +50,000."
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:446
+msgid "Go forth and spread the word of Baa!"
+msgstr "나아가 바의 말씀을 전파하라!"
+
+#: assets_dev/worlds/mm6/events/maps/6t7.lua:449 assets_dev/worlds/mm6/events/maps/6t7.lua:451
+msgid "Lava pool"
+msgstr "용암 웅덩이"
+
+#: assets_dev/worlds/mm6/events/maps/6t8.lua:149
+msgid "A teleporter!"
+msgstr "순간이동 장치입니다!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:148 assets_dev/worlds/mm6/events/maps/sci-fi.lua:91
+msgid "The door won't budge."
+msgstr "문이 꿈쩍도 하지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:244
+msgid ""
+"\"Etched into the tree a message reads:                                                                                                                                                                                                                              The first is half the forth plus one, better hurry or you'll be done!\""
+msgstr "나무에 글이 새겨져 있습니다. 첫째는 넷째의 절반에 하나를 더한 것. 서두르지 않으면 끝장이다!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:253
+msgid ""
+"\"Etched into the tree a message reads:                                                                                                                                                                                                                              The second is next to the third, oh so pretty like a bird!\""
+msgstr "나무에 글이 새겨져 있습니다. 둘째는 셋째의 옆자리, 새처럼 아름답구나!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:262
+msgid ""
+"\"Etched into the tree a message reads:                                                                                                                                                                                                                              The third is the first of twenty six, A through Z you'll have to mix!\""
+msgstr "나무에 글이 새겨져 있습니다. 셋째는 스물여섯 중 첫 번째. A부터 Z까지 잘 섞어 보아라!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:271
+msgid ""
+"\"Etched into the tree a message reads:                                                                                                                                                                                                                              The fifth is twice the second, five letters in all I reckon!\""
+msgstr "나무에 글이 새겨져 있습니다. 다섯째는 둘째의 두 배. 모두 다섯 글자일 것이다!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:280
+msgid ""
+"\"Etched into the tree a message reads:                                                                                                                                                                                                                              The forth is eight from the end, Archibald really is your friend!\""
+msgstr "나무에 글이 새겨져 있습니다. 넷째는 끝에서 여덟 번째. 아치볼드는 정말 네 친구다!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:286 assets_dev/worlds/mm6/events/maps/cd1.lua:295 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:8
+msgid "Wrong!"
+msgstr "틀렸습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:291
+msgid "\"Who told you!  Alright, you may pass!\""
+msgstr "누가 알려 준 거지! 좋아, 지나가도 된다!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:300 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:14
+msgid "Ok!"
+msgstr "좋아!"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:312 assets_dev/worlds/mm6/events/maps/cd1.lua:319 assets_dev/worlds/mm6/events/maps/cd1.lua:323
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:26
+msgid "Restricted area - Keep out."
+msgstr "제한 구역 - 출입 금지."
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
+msgid "JBARD"
+msgstr "JBARD"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
+msgid "What's the password?"
+msgstr "암호는 무엇입니까?"
+
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
+msgid "jbard"
+msgstr "jbard"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:121 assets_dev/worlds/mm6/events/maps/cd2.lua:123
+msgid "Door "
+msgstr "문 "
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:180 assets_dev/worlds/mm6/events/maps/cd2.lua:189 assets_dev/worlds/mm6/events/maps/cd2.lua:198
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:207 assets_dev/worlds/mm6/events/maps/cd2.lua:216 assets_dev/worlds/mm6/events/maps/cd2.lua:228
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:254 assets_dev/worlds/mm6/events/maps/cd2.lua:267 assets_dev/worlds/mm6/events/maps/cd2.lua:279
+msgid "The way has been cleared"
+msgstr "길이 열렸습니다."
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:236
+msgid "The Book of Liches is destroyed"
+msgstr "리치의 책이 파괴되었습니다."
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:241
+msgid "The Book is destroyed"
+msgstr "책이 파괴되었습니다."
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:350
+msgid "The fires of the dead shall burn forever"
+msgstr "죽은 자들의 불길은 영원히 타오르리라."
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:412 assets_dev/worlds/mm6/events/maps/cd2.lua:446
+msgid "The crimson embers will lead the way"
+msgstr "진홍빛 불씨가 길을 인도할 것입니다."
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:525 assets_dev/worlds/mm6/events/maps/cd2.lua:527
+msgid "Forcefield"
+msgstr "역장"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:526
+msgid "Your way is blocked."
+msgstr "길이 막혀 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:544 assets_dev/worlds/mm6/events/maps/cd2.lua:560 assets_dev/worlds/mm6/events/maps/cd2.lua:576
+#: assets_dev/worlds/mm6/events/maps/cd2_mmmerge.lua:24
+msgid "Steal from the dead?"
+msgstr "죽은 자에게서 훔치시겠습니까?"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:545 assets_dev/worlds/mm6/events/maps/cd2.lua:561 assets_dev/worlds/mm6/events/maps/cd2.lua:577
+#: assets_dev/worlds/mm6/events/maps/cd2_mmmerge.lua:25
+msgid "Steal (Yes/No)?"
+msgstr "훔치겠습니까? (예/아니요)"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:545 assets_dev/worlds/mm6/events/maps/cd2.lua:561 assets_dev/worlds/mm6/events/maps/cd2.lua:577
+#: assets_dev/worlds/mm6/events/maps/cd2_mmmerge.lua:25 assets_dev/worlds/mm6/events/maps/cd3.lua:127 assets_dev/worlds/mm6/events/maps/cd3.lua:249
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:30 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:60
+msgid "Y"
+msgstr "예"
+
+#: assets_dev/worlds/mm6/events/maps/cd2.lua:586
+msgid "How Clever!  +20 Skill points"
+msgstr "영리하군요! 스킬 포인트 +20"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:108 assets_dev/worlds/mm6/events/maps/cd3.lua:131 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:32
+msgid "Guardian of Kriegspire"
+msgstr "크리그스파이어의 수호자"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:110 assets_dev/worlds/mm6/events/maps/cd3.lua:115 assets_dev/worlds/mm6/events/maps/cd3.lua:229
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:234 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:11 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:36
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:42 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:5
+msgid "Get Lost!"
+msgstr "꺼져라!"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:126 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:29
+msgid ""
+"\"The Guardian of Kriegspire proclaims, 'For 50,000 gold, the secret will be revealed!'\""
+msgstr "크리그스파이어의 수호자가 선언합니다. \"금화 50,000을 내면 비밀을 알려 주겠다!\""
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:127 assets_dev/worlds/mm6/events/maps/cd3.lua:249 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:30
+#: assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:60
+msgid "Accept (Yes/No)?"
+msgstr "수락하시겠습니까? (예/아니요)"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:227 assets_dev/worlds/mm6/events/maps/cd3.lua:251 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:62
+msgid "Curator of Kriegspire"
+msgstr "크리그스파이어의 관리인"
+
+#: assets_dev/worlds/mm6/events/maps/cd3.lua:248 assets_dev/worlds/mm6/events/maps/cd3_mmmerge.lua:59
+msgid ""
+"\"The Curator of Kriegspire proclaims, 'For 10,000 gold you shall be healed.'\""
+msgstr "크리그스파이어의 관리인이 선언합니다. \"금화 10,000을 내면 치료해 주겠다.\""
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:125
+msgid "Flush system deactivated"
+msgstr "배출 시스템이 비활성화되었습니다."
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:134
+msgid "Flush system activated."
+msgstr "배출 시스템이 작동했습니다."
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:152
+msgid "The Door Won't Budge"
+msgstr "문이 꿈쩍도 하지 않습니다"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:160
+msgid " +20 Hit Points"
+msgstr " 생명력 +20"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:237
+msgid "Flush sequence complete."
+msgstr "배출 절차가 완료되었습니다."
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:244
+msgid "Flush sequence in progress."
+msgstr "배출 절차가 진행 중입니다."
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:252 assets_dev/worlds/mm6/events/maps/hive.lua:254
+msgid "Protected"
+msgstr "보호됨"
+
+#: assets_dev/worlds/mm6/events/maps/hive.lua:258
+msgid "Warning!  Flush system activated!"
+msgstr "경고! 배출 시스템이 작동했습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:124 assets_dev/worlds/mm6/events/maps/oracle.lua:372 assets_dev/worlds/mm6/events/maps/oracle.lua:437
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:502
+msgid "Insert Memory module to activate Melian."
+msgstr "멜리안을 활성화하려면 메모리 모듈을 삽입하십시오."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:278 assets_dev/worlds/mm6/events/maps/oracle.lua:28 assets_dev/worlds/mm6/events/maps/oracle.lua:308
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:34
+msgid "Panel"
+msgstr "패널"
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:292
+msgid "Power on.  Status:  All systems functional."
+msgstr "전원 켜짐. 상태: 모든 시스템 정상."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:306
+msgid "Power off.  Status:  All systems shut down."
+msgstr "전원 꺼짐. 상태: 모든 시스템 정지."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:32
+msgid "Stand by…"
+msgstr "대기 중..."
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:315 assets_dev/worlds/mm6/events/maps/oracle.lua:380 assets_dev/worlds/mm6/events/maps/oracle.lua:445
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:67
+msgid "\"+100,000 Experience\""
+msgstr "경험치 +100,000"
+
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:114 assets_dev/worlds/mm6/events/maps/oracle.lua:326 assets_dev/worlds/mm6/events/maps/oracle.lua:362
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:391 assets_dev/worlds/mm6/events/maps/oracle.lua:427 assets_dev/worlds/mm6/events/maps/oracle.lua:456
+#: assets_dev/worlds/mm6/events/maps/oracle.lua:492 assets_dev/worlds/mm6/events/maps/oracle.lua:78
+msgid "Memory module restored."
+msgstr "메모리 모듈이 복구되었습니다."
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:102
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            Itotecthothesaip"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: Itotecthothesaip"
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:22
+msgid "+50 Seven Statistic temporary"
+msgstr "7대 능력치 +50 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:46 assets_dev/worlds/mm6/events/maps/outa1.lua:50 assets_dev/worlds/mm6/events/maps/outa1.lua:52
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:66 assets_dev/worlds/mm6/events/maps/outa2.lua:162 assets_dev/worlds/mm6/events/maps/outa2.lua:174
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:40 assets_dev/worlds/mm6/events/maps/outa3.lua:44 assets_dev/worlds/mm6/events/maps/outb1.lua:263
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:273 assets_dev/worlds/mm6/events/maps/outb1.lua:275 assets_dev/worlds/mm6/events/maps/outb1.lua:283
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:285 assets_dev/worlds/mm6/events/maps/outb1.lua:298 assets_dev/worlds/mm6/events/maps/outb2.lua:770
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:781 assets_dev/worlds/mm6/events/maps/outb2.lua:783 assets_dev/worlds/mm6/events/maps/outb2.lua:792
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:794 assets_dev/worlds/mm6/events/maps/outb2.lua:804 assets_dev/worlds/mm6/events/maps/outb3.lua:134
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:147 assets_dev/worlds/mm6/events/maps/outb3.lua:149 assets_dev/worlds/mm6/events/maps/outb3.lua:165
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:167 assets_dev/worlds/mm6/events/maps/outb3.lua:177 assets_dev/worlds/mm6/events/maps/outc1.lua:398
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:407 assets_dev/worlds/mm6/events/maps/outc1.lua:409 assets_dev/worlds/mm6/events/maps/outc1.lua:417
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:419 assets_dev/worlds/mm6/events/maps/outc1.lua:427 assets_dev/worlds/mm6/events/maps/outc1.lua:429
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:437 assets_dev/worlds/mm6/events/maps/outc1.lua:439 assets_dev/worlds/mm6/events/maps/outc1.lua:449
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:451 assets_dev/worlds/mm6/events/maps/outc1.lua:461 assets_dev/worlds/mm6/events/maps/outc2.lua:728
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:738 assets_dev/worlds/mm6/events/maps/outc3.lua:685 assets_dev/worlds/mm6/events/maps/outc3.lua:698
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:454 assets_dev/worlds/mm6/events/maps/outd1.lua:464 assets_dev/worlds/mm6/events/maps/outd1.lua:466
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:469 assets_dev/worlds/mm6/events/maps/outd1.lua:471 assets_dev/worlds/mm6/events/maps/outd1.lua:484
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:486 assets_dev/worlds/mm6/events/maps/outd1.lua:499 assets_dev/worlds/mm6/events/maps/outd2.lua:672
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:685 assets_dev/worlds/mm6/events/maps/outd2.lua:687 assets_dev/worlds/mm6/events/maps/outd2.lua:700
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:378 assets_dev/worlds/mm6/events/maps/outd3.lua:386 assets_dev/worlds/mm6/events/maps/outd3.lua:388
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:393 assets_dev/worlds/mm6/events/maps/outd3.lua:395 assets_dev/worlds/mm6/events/maps/outd3.lua:405
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:533 assets_dev/worlds/mm6/events/maps/oute3.lua:543 assets_dev/worlds/mm6/events/maps/oute3.lua:545
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:555 assets_dev/worlds/mm6/events/maps/oute3.lua:557 assets_dev/worlds/mm6/events/maps/oute3.lua:566
+msgid "Drink from Fountain"
+msgstr "분수에서 물 마시기"
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:61
+msgid "+50 Seven Statistic temporary."
+msgstr "7대 능력치 +50 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outa1.lua:68 assets_dev/worlds/mm6/events/maps/outa1.lua:80 assets_dev/worlds/mm6/events/maps/outb1.lua:300
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:312 assets_dev/worlds/mm6/events/maps/outb3.lua:202 assets_dev/worlds/mm6/events/maps/outb3.lua:231
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:720 assets_dev/worlds/mm6/events/maps/outc3.lua:749 assets_dev/worlds/mm6/events/maps/outd2.lua:732
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:744
+msgid "Pedestal"
+msgstr "받침대"
+
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:165 assets_dev/worlds/mm6/events/maps/outa2.lua:172
+msgid "+100 Power temporary."
+msgstr "파워 +100 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:182
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            nhrh_aherheatvdi"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: nhrh_aherheatvdi"
+
+#: assets_dev/worlds/mm6/events/maps/outa2.lua:42
+msgid "+100 Power temporary"
+msgstr "파워 +100 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:42
+msgid "Rejuvination!"
+msgstr "젊음을 되찾았습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/outa3.lua:52
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _etecpe__ersoede"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: _etecpe__ersoede"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:203
+msgid "You are not a follower of Baa.  Begone!"
+msgstr "당신은 바의 추종자가 아니다. 물러가라!"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:221 assets_dev/worlds/mm6/events/maps/outb1.lua:223
+msgid "Demon Lair"
+msgstr "악마 소굴"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:226
+msgid "You feel Strange."
+msgstr "이상한 기분이 듭니다."
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:252 assets_dev/worlds/mm6/events/maps/outb1_mmmerge.lua:23
+msgid "+30 Level temporary.  Look Out!"
+msgstr "레벨이 일시적으로 30 증가합니다. 조심하십시오!"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:278
+msgid "+40 Armor class temporary."
+msgstr "방어도 +40 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:293
+msgid "+5 Elemental resistance permanent."
+msgstr "원소 저항 +5 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:326
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            t_haat_lt__en_lc"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: t_haat_lt__en_lc"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:58
+msgid "+5000 Experience, -5000 Gold"
+msgstr "경험치 +5000, 골드 -5000"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:59
+msgid "+30 Level temporary"
+msgstr "레벨 +30 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:60
+msgid "+10 Magic resistance permanent"
+msgstr "마법 저항 +10 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:61
+msgid "+40 Armor class temporary"
+msgstr "방어도 +40 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outb1.lua:62
+msgid "+5 Elemental resistance permanent"
+msgstr "원소 저항 +5 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:229 assets_dev/worlds/mm6/events/maps/outb2.lua:292 assets_dev/worlds/mm6/events/maps/outb2.lua:355
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:418 assets_dev/worlds/mm6/events/maps/outb2.lua:481 assets_dev/worlds/mm6/events/maps/outb2.lua:544
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:607 assets_dev/worlds/mm6/events/maps/outc3.lua:170 assets_dev/worlds/mm6/events/maps/outc3.lua:233
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:296 assets_dev/worlds/mm6/events/maps/outc3.lua:359 assets_dev/worlds/mm6/events/maps/outc3.lua:422
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:485 assets_dev/worlds/mm6/events/maps/outc3.lua:548 assets_dev/worlds/mm6/events/maps/outd2.lua:172
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:247 assets_dev/worlds/mm6/events/maps/outd2.lua:310 assets_dev/worlds/mm6/events/maps/outd2.lua:373
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:436 assets_dev/worlds/mm6/events/maps/outd2.lua:499 assets_dev/worlds/mm6/events/maps/outd2.lua:562
+msgid "No one is here.  The Circus has moved."
+msgstr "아무도 없습니다. 서커스단은 떠났습니다."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:74
+msgid "+50 Luck temporary"
+msgstr "운 +50 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:75
+msgid "+5 Magic resistance permanent"
+msgstr "마법 저항 +5 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:754
+msgid "+50 Luck temporary."
+msgstr "운 +50 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:76
+msgid "+5 Intellect and Personality permanent"
+msgstr "지능 및 인격 +5 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:763
+msgid "+5 Magic resistance permanent."
+msgstr "마법 저항 +5 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:77
+msgid "+30 Magic resistance temporary"
+msgstr "마법 저항 +30 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:776
+msgid "+5 Intellect and Personality permanent."
+msgstr "지능 및 인격 +5 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:78
+msgid "+50 Spell points restored"
+msgstr "마나 +50 회복"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:787
+msgid "+30 Magic resistance temporary."
+msgstr "마법 저항 +30 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:802
+msgid "+50 Spell points restored."
+msgstr "마나 +50 회복."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:834
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            hd_scawehSfdewee"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: hd_scawehSfdewee"
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:854
+msgid "+10 Magic permanent"
+msgstr "마법 저항이 영구적으로 10 증가합니다."
+
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:859
+msgid "+3 Magic permanent"
+msgstr "마법 저항이 영구적으로 3 증가합니다."
+
+#: assets_dev/worlds/mm6/events/maps/outb2_1.lua:3
+msgid "Blackshire guard hostility fixup"
+msgstr "블랙샤이어 경비병 적대 상태 보정"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:142
+msgid "+10 Elemental resistance permanent."
+msgstr "원소 저항 +10 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:160
+msgid "+10 Seven statistics permanent."
+msgstr "7대 능력치 +10 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:175
+msgid "+50 Hit points temporary."
+msgstr "생명력 +50 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:179 assets_dev/worlds/mm6/events/maps/outb3.lua:200 assets_dev/worlds/mm6/events/maps/outb3_mmmerge.lua:49
+msgid "Shrine of the Gods"
+msgstr "신들의 성소"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:199 assets_dev/worlds/mm6/events/maps/outb3_mmmerge.lua:48
+msgid "+20 to all stats permanent."
+msgstr "모든 능력치가 영구적으로 20 증가합니다."
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:245
+msgid ""
+"\"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            erbthieaeuu,_o'd\""
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: erbthieaeuu,_o'd"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:44
+msgid "+10 Elemental resistance permanent"
+msgstr "원소 저항 +10 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:45
+msgid "+10 Seven statistics permanent"
+msgstr "7대 능력치 +10 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outb3.lua:46
+msgid "+50 Hit points temporary"
+msgstr "생명력 +50 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:214 assets_dev/worlds/mm6/events/maps/outc1.lua:215 assets_dev/worlds/mm6/events/maps/outc1.lua:216
+msgid "Rockham/Free Haven"
+msgstr "록햄/프리 헤이븐"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:380 assets_dev/worlds/mm6/events/maps/outc1.lua:392 assets_dev/worlds/mm6/events/maps/outc2.lua:722
+msgid "Look Out!"
+msgstr "조심하세요!"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:402
+msgid "+20 Accuracy and Speed temporary."
+msgstr "적중률 및 속도 +20 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:412
+msgid "+20 Armor class temporary."
+msgstr "방어도 +20 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:422
+msgid "+10 Level temporary."
+msgstr "레벨 +10 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:432
+msgid "+30 Might temporary."
+msgstr "힘 +30 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:444
+msgid "+5 Might permanent."
+msgstr "힘 +5 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:456
+msgid "+5 Endurance permanent."
+msgstr "체력 +5 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:496
+msgid ""
+"\"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _ay,enis_nn_ans.\""
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: _ay,enis_nn_ans."
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:85
+msgid "+20 Accuracy and Speed temporary"
+msgstr "적중률 및 속도 +20 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:86
+msgid "+20 Armor class temporary"
+msgstr "방어도 +20 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:87
+msgid "+10 Level temporary"
+msgstr "레벨 +10 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:88
+msgid "+30 Might temporary"
+msgstr "힘 +30 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:89
+msgid "+5 Might permanent"
+msgstr "힘 +5 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outc1.lua:90
+msgid "+5 Endurance permanent"
+msgstr "체력 +5 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:140
+msgid "+25 Hit points restored"
+msgstr "생명력 +25 회복"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:636 assets_dev/worlds/mm6/events/maps/outc2.lua:637 assets_dev/worlds/mm6/events/maps/outc2.lua:638
+msgid "Guild of Water"
+msgstr "물의 길드"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:652 assets_dev/worlds/mm6/events/maps/outc2.lua:653 assets_dev/worlds/mm6/events/maps/outc2.lua:654
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:660 assets_dev/worlds/mm6/events/maps/outc2.lua:661 assets_dev/worlds/mm6/events/maps/outc2.lua:662
+msgid "Rockham"
+msgstr "록햄"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:676 assets_dev/worlds/mm6/events/maps/outc2.lua:677 assets_dev/worlds/mm6/events/maps/outc2.lua:678
+msgid "Whitecap"
+msgstr "화이트 캡"
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:736
+msgid "+25 Hit points restored."
+msgstr "생명력 +25 회복."
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:740 assets_dev/worlds/mm6/events/maps/outc2.lua:743 assets_dev/worlds/mm6/events/maps/oute2.lua:401
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:405 assets_dev/worlds/mm6/events/maps/oute2.lua:407 assets_dev/worlds/mm6/events/maps/oute2.lua:409
+msgid "Drink from Trough."
+msgstr "물통에서 물 마시기."
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:742
+msgid "Hic…"
+msgstr "딸꾹..."
+
+#: assets_dev/worlds/mm6/events/maps/outc2.lua:783
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            lg____gtS_cln;__"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: lg____gtS_cln;__"
+
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:66
+msgid "+2 Endurance permenant"
+msgstr "체력 +2 (영구)"
+
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:693
+msgid "+2 Endurance permenant."
+msgstr "체력이 영구적으로 2 증가합니다."
+
+#: assets_dev/worlds/mm6/events/maps/outc3.lua:763
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            aoflo'h.hbtid_p_"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: aoflo'h.hbtid_p_"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:104
+msgid "+20 Intellect and Personality temporary"
+msgstr "지능 및 인격 +20 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:105
+msgid "+25 Spell points restored"
+msgstr "마나 +25 회복"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:447
+msgid "+20 Intellect and Personality temporary."
+msgstr "지능 및 인격 +20 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:462
+msgid "+25 Spell points restored."
+msgstr "마나 +25 회복."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:468
+msgid "WOW!"
+msgstr "와!"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:479
+msgid "+2 Accuracy permanent."
+msgstr "적중률 +2 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:494
+msgid "+2 Speed permanent."
+msgstr "속도 +2 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:523 assets_dev/worlds/mm6/events/maps/outd1.lua:544
+msgid "Circle of Stones"
+msgstr "돌의 원"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:568 assets_dev/worlds/mm6/events/maps/outd1.lua:582 assets_dev/worlds/mm6/events/maps/outd1.lua:596
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:517 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:12 assets_dev/worlds/mm6/events/maps/oute1.lua:149
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:678
+msgid "The Sword won't budge!"
+msgstr "검은 꼼짝도 하지 않습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/outd1.lua:615
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            nnaifnt_ieif_tu_"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: nnaifnt_ieif_tu_"
+
+#: assets_dev/worlds/mm6/events/maps/outd1_1.lua:3
+msgid "Silver Cove guard hostility fixup"
+msgstr "실버 코브 경비병 적대 상태 보정"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:567 assets_dev/worlds/mm6/events/maps/outd2.lua:568 assets_dev/worlds/mm6/events/maps/outd2.lua:569
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:155 assets_dev/worlds/mm6/events/maps/outd3.lua:156 assets_dev/worlds/mm6/events/maps/outd3.lua:157
+msgid "Ironfist Castle"
+msgstr "아이언피스트 성"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:571 assets_dev/worlds/mm6/events/maps/outd2.lua:572 assets_dev/worlds/mm6/events/maps/outd2.lua:573
+msgid "Freehaven"
+msgstr "프리 헤이븐"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:575 assets_dev/worlds/mm6/events/maps/outd2.lua:576 assets_dev/worlds/mm6/events/maps/outd2.lua:577
+msgid "Circus (Winter)"
+msgstr "서커스(겨울)"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:64
+msgid "+20 Might temporary"
+msgstr "힘 +20 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:662
+msgid "+20 Might temporary."
+msgstr "힘 +20 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:67
+msgid "+20 Spell points restored"
+msgstr "마나 +20 회복"
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:680
+msgid "+2 Intellect permanent."
+msgstr "지능 +2 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:695
+msgid "+2 Personality permanent."
+msgstr "인격 +2 (영구)."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:717 assets_dev/worlds/mm6/events/maps/outd2.lua:730
+msgid "Drink from Fountain of Magic"
+msgstr "마법의 분수에서 마십니다."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:724
+msgid "+20 Spell points restored."
+msgstr "마나 +20 회복."
+
+#: assets_dev/worlds/mm6/events/maps/outd2.lua:752
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            d_re_e_Hpfotyhz_"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: d_re_e_Hpfotyhz_"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:178 assets_dev/worlds/mm6/events/maps/outd3.lua:197 assets_dev/worlds/mm6/events/maps/outd3.lua:444
+#: assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:93
+msgid ""
+"The prince has been kidnapped!  No visitors will be admitted until this crisis has been resolved!"
+msgstr "왕자님이 납치되었습니다! 사태가 해결될 때까지 방문객의 출입을 금합니다!"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:190
+msgid ""
+"\"Well, thanks for sneaking me out of the Castle.  Sorry about the circus thing—I hope I wasn’t too much trouble to find.  I’ll go in myself so no one will see that it was you who kidnapped me.  Thanks again, and goodbye.  I’ll remember this, and I owe you a favor! \""
+msgstr ""
+"성에서 몰래 빼내 줘서 고마워요. 서커스 일은 미안해요. 나를 찾느라 너무 고생하지 않았으면 좋겠군요. 당신이 나를 납치했다는 걸 아무도 눈치채지 못하도록 이제 혼자 들어갈게요. 다시 한번 고맙고, 안녕히 가세요. 이 일은 기억하겠습니다. 신세를 갚을게요!"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:381
+msgid "+10 Speed temporary."
+msgstr "속도 +10 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:391
+msgid "+10 Accuracy temporary."
+msgstr "적중률 +10 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:403
+msgid "+10 Hit Points restored."
+msgstr "생명력 +10 회복."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:424 assets_dev/worlds/mm6/events/maps/outd3.lua:427 assets_dev/worlds/mm6/events/maps/outd3.lua:429
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:431 assets_dev/worlds/mm6/events/maps/outd3.lua:433 assets_dev/worlds/mm6/events/maps/outd3.lua:436
+msgid "Keep Off!"
+msgstr "접근 금지!"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:487 assets_dev/worlds/mm6/events/maps/outd3_mmmerge.lua:86
+msgid "All Hit points restored."
+msgstr "체력을 모두 회복했습니다."
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:546
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _t_staoi_on_oiz_"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: _t_staoi_on_oiz_"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:82
+msgid "+10 Speed temporary"
+msgstr "속도 +10 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:83
+msgid "+10 Accuracy temporary"
+msgstr "적중률 +10 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/outd3.lua:84
+msgid "+10 Hit Points restored"
+msgstr "생명력 +10 회복"
+
+#: assets_dev/worlds/mm6/events/maps/outd3_1.lua:3
+msgid "Castle Ironfist guard hostility fixup"
+msgstr "아이언피스트 성 경비병 적대 상태 보정"
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:120 assets_dev/worlds/mm6/events/maps/oute1.lua:131 assets_dev/worlds/mm6/events/maps/oute1.lua:133
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:141 assets_dev/worlds/mm6/events/maps/oute2.lua:356 assets_dev/worlds/mm6/events/maps/oute2.lua:365
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:367 assets_dev/worlds/mm6/events/maps/oute2.lua:376 assets_dev/worlds/mm6/events/maps/oute2.lua:378
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:389
+msgid "Drink from Fountain."
+msgstr "분수에서 물 마시기."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:126
+msgid "+20 Elemental resistance temporary."
+msgstr "원소 저항 +20 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:130 assets_dev/worlds/mm6/events/maps/oute1.lua:140
+msgid "Refreshing"
+msgstr "상쾌합니다."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:136
+msgid "+20 Magic resistance temporary."
+msgstr "마법 저항 +20 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:163
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            oon_htfdorstusl_"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: oon_htfdorstusl_"
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:36
+msgid "+20 Elemental resistance temporary"
+msgstr "원소 저항 +20 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/oute1.lua:37
+msgid "+20 Magic resistance temporary"
+msgstr "마법 저항 +20 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:178
+msgid "Welcome to Misty Islands"
+msgstr "안개 섬에 오신 것을 환영합니다"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:276 assets_dev/worlds/mm6/events/maps/oute2.lua:287 assets_dev/worlds/mm6/events/maps/oute2.lua:298
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:309 assets_dev/worlds/mm6/events/maps/oute2.lua:320 assets_dev/worlds/mm6/events/maps/oute2.lua:331
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:342 assets_dev/worlds/mm6/events/maps/oute2.lua:353
+msgid "There doesn't seem to be anymore apples."
+msgstr "사과가 더는 남아 있지 않은 것 같습니다."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:371
+msgid "+10 Intellect and Personality temporary."
+msgstr "지능 및 인격 +10 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:384
+msgid "+5 Elemental resistance temporary."
+msgstr "원소 저항 +5 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:394
+msgid "+20 Luck temporary."
+msgstr "운 +20 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:439
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            f_oteh__fe_h__e_"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: f_oteh__fe_h__e_"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:71
+msgid "+10 Spell points restored"
+msgstr "마나 +10 회복"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:72
+msgid "+10 Intellect and Personality temporary"
+msgstr "지능 및 인격 +10 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:73
+msgid "+5 Elemental resistance temporary"
+msgstr "원소 저항 +5 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/oute2.lua:74
+msgid "+20 Luck temporary"
+msgstr "운 +20 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/oute2_1.lua:3
+msgid "Misty Islands guard hostility fixup"
+msgstr "미스트 제도 경비병 적대 상태 보정"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:111
+msgid "+5 Hit points restored"
+msgstr "생명력 +5 회복"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:112
+msgid "+5 Spell points restored"
+msgstr "마나 +5 회복"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:113
+msgid "+10 Might temporary"
+msgstr "힘 +10 (임시)"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:126
+msgid "Welcome to New Sorpigal"
+msgstr "뉴 소피갈에 오신 것을 환영합니다"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:364 assets_dev/worlds/mm6/events/maps/oute3.lua:366
+msgid "Rock"
+msgstr "바위"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:433 assets_dev/worlds/mm6/events/maps/oute3.lua:444 assets_dev/worlds/mm6/events/maps/oute3.lua:455
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:466 assets_dev/worlds/mm6/events/maps/oute3.lua:477 assets_dev/worlds/mm6/events/maps/oute3.lua:488
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:499 assets_dev/worlds/mm6/events/maps/oute3.lua:510 assets_dev/worlds/mm6/events/maps/oute3.lua:521
+msgid "You pick an apple."
+msgstr "사과를 땄습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:541
+msgid "+5 Hit points restored."
+msgstr "생명력 +5 회복."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:553
+msgid "+5 Spell points restored."
+msgstr "마나 +5 회복."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:560
+msgid "+10 Might temporary."
+msgstr "힘 +10 (임시)."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:593 assets_dev/worlds/mm6/events/maps/oute3.lua:600 assets_dev/worlds/mm6/events/maps/oute3.lua:607
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:614 assets_dev/worlds/mm6/events/maps/oute3.lua:621 assets_dev/worlds/mm6/events/maps/oute3.lua:628
+msgid ""
+"Your purse feels much lighter as you foolishly throw your money into the well."
+msgstr "어리석게도 우물에 돈을 던져 넣자 지갑이 훨씬 가벼워졌습니다."
+
+#: assets_dev/worlds/mm6/events/maps/oute3.lua:719
+msgid ""
+"The surface of the obelisk is blood warm to the touch.  A message swims into view as you remove your hand:                                                                                                                                                            _nrh__tf__cehr__"
+msgstr "오벨리스크 표면은 피처럼 따뜻합니다. 손을 떼자 글자가 떠오릅니다: _nrh__tf__cehr__"
+
+#: assets_dev/worlds/mm6/events/maps/oute3_1.lua:3
+msgid "New Sorpigal guard hostility fixup"
+msgstr "뉴 소르피갈 경비병 적대 상태 보정"
+
+#: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43
+msgid "Dimensional Travel"
+msgstr "차원 이동"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:101 assets_dev/worlds/mm6/events/maps/pyramid.lua:112
+msgid "Back Door"
+msgstr "뒷문"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:107 assets_dev/worlds/mm6/events/maps/pyramid.lua:240 assets_dev/worlds/mm6/events/maps/pyramid.lua:410
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:423
+msgid "Door won't budge."
+msgstr "문은 꼼짝도 하지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:146 assets_dev/worlds/mm6/events/maps/pyramid.lua:153
+msgid "Water Temple"
+msgstr "물의 신전"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:162 assets_dev/worlds/mm6/events/maps/pyramid.lua:166 assets_dev/worlds/mm6/events/maps/pyramid.lua:170
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:174 assets_dev/worlds/mm6/events/maps/pyramid.lua:178 assets_dev/worlds/mm6/events/maps/pyramid.lua:182
+msgid "Radiation Damage!"
+msgstr "방사선 피해!"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:187
+msgid "Crystal Skull absorbs radiation damage."
+msgstr "수정 해골이 방사선 피해를 흡수합니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:190 assets_dev/worlds/mm6/events/maps/pyramid.lua:192 assets_dev/worlds/mm6/events/maps/pyramid.lua:260
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:283 assets_dev/worlds/mm6/events/maps/pyramid.lua:285 assets_dev/worlds/mm6/events/maps/pyramid.lua:308
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:310 assets_dev/worlds/mm6/events/maps/pyramid.lua:333 assets_dev/worlds/mm6/events/maps/pyramid.lua:335
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:358 assets_dev/worlds/mm6/events/maps/pyramid.lua:360 assets_dev/worlds/mm6/events/maps/pyramid.lua:383
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:46
+msgid "Cleansing Pool"
+msgstr "정화의 연못"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:198
+msgid "Main Power failed.  Emergency power on."
+msgstr "주 전원 고장. 비상 전원을 가동합니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:216
+msgid "Main Power restored."
+msgstr "주 전원이 복구되었습니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:254
+msgid "Picture"
+msgstr "그림"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:280
+msgid "What is the first mate's code?"
+msgstr "일등 항해사의 암호는 무엇입니까?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:305
+msgid "What is the navigator's code?"
+msgstr "항법사의 암호는 무엇입니까?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:330
+msgid "What is the communication officer's code?"
+msgstr "통신 장교의 암호는 무엇입니까?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:355
+msgid "What is the engineer's code?"
+msgstr "기술 장교의 암호는 무엇입니까?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:380
+msgid "What is the doctor's code?"
+msgstr "의무관의 암호는 무엇입니까?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:417 assets_dev/worlds/mm6/events/maps/pyramid.lua:429
+msgid "Flame Door"
+msgstr "화염의 문"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:441 assets_dev/worlds/mm6/events/maps/pyramid.lua:446 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:120
+msgid "Control Room Entry"
+msgstr "제어실 입구"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:459 assets_dev/worlds/mm6/events/maps/pyramid.lua:476
+msgid "The chest is locked"
+msgstr "상자가 잠겨 있습니다"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:500
+msgid ""
+"Warning!  Sensor array controls are strictly off limits to unauthorized personnel!  Use of the Sign of Sight is restricted to communications technicians only!  A mild electric shock will be transmitted to violators."
+msgstr ""
+"경고! 센서 배열 제어 장치는 허가받지 않은 인원의 사용을 엄격히 금합니다! 시야의 표식은 통신 기술자만 사용할 수 있습니다! 위반자에게 약한 전기 충격이 가해집니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:508
+msgid ""
+"Warning!  Cargo lift controls are strictly off limits to unauthorized personnel!  Use of the Sign of the Scarab is restricted to supply officers only!  A mild electric shock will be transmitted to violators."
+msgstr ""
+"경고! 화물 승강기 제어 장치는 허가받지 않은 인원의 사용을 엄격히 금합니다! 풍뎅이의 표식은 보급 장교만 사용할 수 있습니다! 위반자에게 약한 전기 충격이 가해집니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:516
+msgid "The entrance to the central pyramid lies to the South."
+msgstr "중앙 피라미드 입구는 남쪽에 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:532
+msgid "Only the one bearing the key may speak the code."
+msgstr "열쇠를 지닌 자만 암호를 말할 수 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:540
+msgid "The Well of VARN must be keyed last."
+msgstr "VARN의 우물 암호는 마지막에 입력해야 합니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:548
+msgid "Warning!  Power Fluctuations!  Alert Engineering immediately!"
+msgstr "경고! 전력 변동 발생! 즉시 기술부에 알리십시오!"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:556
+msgid ""
+"\"In case of energy leak, bathe in one of the medicated pools placed for your safety and convenience.\""
+msgstr "에너지 누출이 발생하면 안전과 편의를 위해 마련된 치료용 연못에서 몸을 씻으십시오."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:644
+msgid ""
+"\"With painstaking care, you are able to decipher the message of the hieroglyphs:                                                                                                                                                     Though the Crossing of the Void be a long and arduous journey, the land you find at the end will be sweet and unspoiled by ancestors or the Enemy.  Take heart that your children's children will live in a perfect world free of war, free of famine, and free of fear.  Remember your sacred duty to care for the Ship on her long Voyage and ensure her safe arrival in the Promised Land.  Tend well the Guardian and house it securely away from the ship lest both be lost in a single misfortune.\""
+msgstr ""
+"고된 노력 끝에 상형문자의 내용을 해독했습니다. 공허를 건너는 길은 길고 험난하겠지만, 그 끝에서 만날 땅은 조상이나 적에게 더럽혀지지 않은 풍요로운 곳일 것이다. 너희의 후손이 전쟁과 기근과 공포가 없는 완전한 세상에서 살아갈 것임을 믿어라. 긴 항해 동안 함선을 돌보고 약속의 땅에 안전히 도착하게 하는 것이 너희의 신성한 의무임을 잊지 마라. 한 번의 재난으로 둘을 모두 잃지 않도록 수호자를 잘 보살피되 함선과 떨어진 안전한 곳에 두어라."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:652
+msgid ""
+"\"With painstaking care, you are able to decipher the message of the hieroglyphs, intermixed with diagrams of devils:                                                                                          Remember our Enemy, children, and never underestimate the danger they pose.  Though you will never see one during your journey, you must be forever vigilant against invasion from the Void once the Voyage has ended.  Mighty beyond words, the Enemy is nonetheless vulnerable after a Crossing, for their numbers are small and their defenses weak.  Use the energy weapons carried on the Ship to defeat them, and never, ever engage the Enemy with lesser weapons, or you will surely perish.\""
+msgstr ""
+"고된 노력 끝에 악마 그림과 섞인 상형문자의 내용을 해독했습니다. 아이들아, 우리의 적을 기억하고 그 위험을 절대 얕보지 마라. 항해 중에는 그들을 보지 못하겠지만, 항해가 끝난 뒤 공허에서 침공해 올 가능성에 항상 대비해야 한다. 적은 형언할 수 없이 강하지만, 횡단 직후에는 수가 적고 방어가 약해 취약하다. 함선에 실린 에너지 무기로 그들을 물리쳐라. 절대로 그보다 못한 무기로 맞서지 마라. 그러면 반드시 죽을 것이다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:69 assets_dev/worlds/mm6/events/maps/pyramid.lua:95 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:87
+msgid "Well of VARN"
+msgstr "VARN의 우물"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:262 assets_dev/worlds/mm6/events/maps/pyramid.lua:287 assets_dev/worlds/mm6/events/maps/pyramid.lua:312
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:337 assets_dev/worlds/mm6/events/maps/pyramid.lua:362 assets_dev/worlds/mm6/events/maps/pyramid.lua:71
+#: assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:14 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:51
+msgid "Incorrect."
+msgstr "틀렸습니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:81 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:63
+msgid "The waters part."
+msgstr "물이 갈라집니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:87 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:78
+msgid "Access Denied.  All codes must be entered first."
+msgstr "접근 거부. 먼저 모든 암호를 입력해야 합니다."
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:92 assets_dev/worlds/mm6/events/maps/pyramid_mmmerge.lua:84
+msgid "What is the Captain's code?"
+msgstr "선장의 암호는 무엇입니까?"
+
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:114 assets_dev/worlds/mm6/events/maps/pyramid.lua:116 assets_dev/worlds/mm6/events/maps/pyramid.lua:122
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:124 assets_dev/worlds/mm6/events/maps/pyramid.lua:126 assets_dev/worlds/mm6/events/maps/pyramid.lua:128
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:142 assets_dev/worlds/mm6/events/maps/pyramid.lua:144 assets_dev/worlds/mm6/events/maps/pyramid.lua:238
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:244 assets_dev/worlds/mm6/events/maps/pyramid.lua:408 assets_dev/worlds/mm6/events/maps/pyramid.lua:415
+#: assets_dev/worlds/mm6/events/maps/pyramid.lua:97 assets_dev/worlds/mm6/events/maps/pyramid.lua:99
+msgid "Picture Door"
+msgstr "그림 문"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:220 assets_dev/worlds/mm6/events/maps/sci-fi.lua:222 assets_dev/worlds/mm6/events/maps/sci-fi.lua:224
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:226 assets_dev/worlds/mm6/events/maps/sci-fi.lua:228 assets_dev/worlds/mm6/events/maps/sci-fi.lua:230
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:232 assets_dev/worlds/mm6/events/maps/sci-fi.lua:234 assets_dev/worlds/mm6/events/maps/sci-fi.lua:236
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:238 assets_dev/worlds/mm6/events/maps/sci-fi.lua:240 assets_dev/worlds/mm6/events/maps/sci-fi.lua:244
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:246 assets_dev/worlds/mm6/events/maps/sci-fi.lua:248 assets_dev/worlds/mm6/events/maps/sci-fi.lua:250
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:252 assets_dev/worlds/mm6/events/maps/sci-fi.lua:254 assets_dev/worlds/mm6/events/maps/sci-fi.lua:256
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:554 assets_dev/worlds/mm6/events/maps/sci-fi.lua:556 assets_dev/worlds/mm6/events/maps/sci-fi.lua:558
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:560 assets_dev/worlds/mm6/events/maps/sci-fi.lua:562 assets_dev/worlds/mm6/events/maps/sci-fi.lua:564
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:566 assets_dev/worlds/mm6/events/maps/sci-fi.lua:568 assets_dev/worlds/mm6/events/maps/sci-fi.lua:570
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:572
+msgid "Storage Container"
+msgstr "보관 용기"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:457 assets_dev/worlds/mm6/events/maps/sci-fi.lua:464 assets_dev/worlds/mm6/events/maps/sci-fi.lua:466
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:473 assets_dev/worlds/mm6/events/maps/sci-fi.lua:475 assets_dev/worlds/mm6/events/maps/sci-fi.lua:482
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:484 assets_dev/worlds/mm6/events/maps/sci-fi.lua:491 assets_dev/worlds/mm6/events/maps/sci-fi.lua:493
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:500 assets_dev/worlds/mm6/events/maps/sci-fi.lua:502 assets_dev/worlds/mm6/events/maps/sci-fi.lua:509
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:511 assets_dev/worlds/mm6/events/maps/sci-fi.lua:518 assets_dev/worlds/mm6/events/maps/sci-fi.lua:520
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:527 assets_dev/worlds/mm6/events/maps/sci-fi.lua:529 assets_dev/worlds/mm6/events/maps/sci-fi.lua:537
+#: assets_dev/worlds/mm6/events/maps/sci-fi_mmmerge.lua:20
+msgid "Computer Terminal"
+msgstr "컴퓨터 단말기"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:462
+msgid ""
+"\"Hello and welcome to this self-guided tour of the Varn Planetary Control Facility.  We gladly welcome all visitors.  As you arrive at each key area, be sure to check any of our display screens for more information.  Enjoy your tour!\""
+msgstr ""
+"VARN 행성 제어 시설의 자유 관람에 오신 것을 환영합니다. 모든 방문객을 기쁜 마음으로 맞이합니다. 주요 구역에 도착할 때마다 안내 화면을 확인해 자세한 정보를 살펴보십시오. 즐거운 관람 되십시오!"
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:471
+msgid ""
+"\"This is the main equipment storage and repair facility.  By now, you may have noticed several floating Drone-bots.  They are responsible both for maintaining the key systems of this facility as well as sanitation.  If a unit becomes damaged, it is brought here to be repaired.\""
+msgstr ""
+"이곳은 주요 장비 보관 및 수리 시설입니다. 지금쯤 공중에 떠다니는 드론봇 몇 대를 보셨을 것입니다. 드론봇은 이 시설의 핵심 시스템 유지와 위생 관리를 담당합니다. 장치가 손상되면 이곳으로 옮겨 수리합니다."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:480
+msgid ""
+"\"The room to your left is the main meeting hall.  Visiting dignitaries from around the world have feasted at banquets held in their honor.  In fact, it is said that at his 21st birthday party King Sheridan nearly choked to death on a piece of mogred, but was saved by a serving girl who he later married and made his Queen.  Ahh, l’amour.\""
+msgstr ""
+"왼쪽 방은 중앙 회의장입니다. 세계 각지에서 온 귀빈들을 위한 연회가 이곳에서 열렸습니다. 셰리던 왕은 스물한 번째 생일 연회에서 모그레드 조각이 목에 걸려 죽을 뻔했으나 한 시녀에게 구조되었고, 훗날 그녀와 결혼해 왕비로 삼았다고 합니다. 아, 사랑이란."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:489
+msgid ""
+"\"Chief Engineer Wilson’s Personal Log.  I have locked myself in Storage Room #6 but currently have no means of escape.  The drone-bots have gone mad and have started killing everyone in sight.  I was able to access the main control terminal on Level Four despite warnings of a hazardous leak, and I sent a distress signal, but since we have not had contact with any of the colonies for several weeks, I do not believe that a rescue is possible.  I have also managed to seal this facility so that the drones can not escape.  It is my hope that the colonists will be able to mount some sort of defense by the time my encryption codes are broken.  Tell Emma I love her.  Wilson out.\""
+msgstr ""
+"수석 기술자 윌슨의 개인 기록. 나는 6번 보관실에 몸을 가뒀지만 현재 탈출할 방법이 없다. 드론봇들이 미쳐 눈에 보이는 사람을 모조리 죽이고 있다. 위험 물질 누출 경고에도 4층 중앙 제어 단말기에 접근해 구조 신호를 보냈지만, 몇 주째 어느 식민지와도 연락이 닿지 않아 구조될 가능성은 없어 보인다. 드론들이 탈출하지 못하도록 시설도 봉쇄했다. 내 암호화 코드가 풀릴 때쯤에는 식민지 주민들이 방어 태세를 갖추었기를 바란다. 에마에게 사랑한다고 전해 줘. 윌슨, 통신 종료."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:498
+msgid ""
+"\"We apologize for any inconvenience, but we ask that all personnel evacuate the facility at this time.  Please do not be alarmed.  Thank you.\""
+msgstr "불편을 드려 죄송합니다. 모든 인원은 즉시 시설에서 대피해 주십시오. 당황하지 마십시오. 감사합니다."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:507
+msgid ""
+"\"Before entering the Planetary Reaction Chamber, please request a pair of Safety Goggles from one of our Drones.  During peak hours of operation, this facility can generate enough power to produce a light bright enough to be seen from space.  Please avoid looking directly into the light.\""
+msgstr ""
+"행성 반응실에 들어가기 전에 드론에게 보안경을 요청하십시오. 최대 출력으로 가동할 때 이 시설은 우주에서도 보일 만큼 밝은 빛을 낼 수 있습니다. 빛을 직접 바라보지 마십시오."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:516
+msgid ""
+"\"Alert, environmental controls are offline on Level Four, Sections 18 through 96.  Access restricted to drones until further notice.\""
+msgstr ""
+"경보. 4층 18구역부터 96구역까지 환경 제어 장치가 작동하지 않습니다. 별도 공지가 있을 때까지 드론만 출입할 수 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:525
+msgid ""
+"\"Warning, intruder alert, Level Four, Section.  All drones proceed to Level Four to intercept intruders.  Reactor is offline.  Encryption integrity at 2.064%.  Warning, intruder alert, Level Four…\""
+msgstr ""
+"경고, 침입자 경보. 4층 구역. 모든 드론은 4층으로 이동해 침입자를 저지하십시오. 반응로 정지. 암호화 무결성 2.064%. 경고, 침입자 경보, 4층..."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:535 assets_dev/worlds/mm6/events/maps/sci-fi_mmmerge.lua:16
+msgid ""
+"\"Blaster weapons provide an effective, accurate ranged attack.  To operate the blaster, hold the grip comfortably in your hand, point the barrel at your target, and gently squeeze the trigger.  Should the weapon misfire, do not look into the barrel- give the weapon to an instructor and let them fix the problem.  Never point a blaster at something you do not want to vaporize.\""
+msgstr ""
+"블래스터는 효과적이고 정확한 원거리 공격 수단입니다. 사용하려면 손잡이를 편안하게 잡고 총구를 목표물에 겨눈 뒤 방아쇠를 부드럽게 당기십시오. 불발되더라도 총구 안을 들여다보지 말고 교관에게 맡겨 수리하십시오. 증발시키고 싶지 않은 대상에게는 절대로 블래스터를 겨누지 마십시오."
+
+#: assets_dev/worlds/mm6/events/maps/sci-fi.lua:540 assets_dev/worlds/mm6/events/maps/sci-fi.lua:545 assets_dev/worlds/mm6/events/maps/sci-fi.lua:550
+msgid "It's a short circuit!"
+msgstr "합선입니다!"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:111 assets_dev/worlds/mm6/events/maps/sewer.lua:147 assets_dev/worlds/mm6/events/maps/sewer.lua:230
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:234 assets_dev/worlds/mm6/events/maps/sewer.lua:236 assets_dev/worlds/mm6/events/maps/sewer.lua:240
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:242 assets_dev/worlds/mm6/events/maps/sewer.lua:246 assets_dev/worlds/mm6/events/maps/sewer.lua:248
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:252
+msgid "Sewer Grate"
+msgstr "하수구 철창"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:114 assets_dev/worlds/mm6/events/maps/sewer.lua:135 assets_dev/worlds/mm6/events/maps/sewer.lua:139
+msgid "Something's stashed here!"
+msgstr "무언가가 숨겨져 있습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:46
+msgid "+10 Hit points restored"
+msgstr "생명력 +10 회복"
+
+#: assets_dev/worlds/mm6/events/maps/sewer.lua:101 assets_dev/worlds/mm6/events/maps/sewer.lua:98
+msgid "Torch"
+msgstr "횃불"
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:24 assets_dev/worlds/mm6/events/maps/zddb03.lua:24
+msgid "You find jerked beef in the sack (+10 food)."
+msgstr "자루에서 육포를 찾았습니다. (식량 +10)"
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:29 assets_dev/worlds/mm6/events/maps/zddb03.lua:29
+msgid "The sack is empty."
+msgstr "자루가 비어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:32 assets_dev/worlds/mm6/events/maps/zddb02.lua:40 assets_dev/worlds/mm6/events/maps/zddb03.lua:32
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:40
+msgid "Stew filled bowl."
+msgstr "스튜가 담긴 그릇."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:34
+msgid "The stew tasts good - you feel better (+5 hits)."
+msgstr "스튜가 맛있습니다. 기분이 나아집니다. (체력 +5)"
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:39 assets_dev/worlds/mm6/events/maps/zddb03.lua:39
+msgid "The bowl is empty."
+msgstr "그릇이 비어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:42 assets_dev/worlds/mm6/events/maps/zddb02.lua:44 assets_dev/worlds/mm6/events/maps/zddb03.lua:42
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:44
+msgid "Crates filled with wood chips."
+msgstr "나무 조각이 든 상자."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:43 assets_dev/worlds/mm6/events/maps/zddb03.lua:43
+msgid "There is of nothing of value in the crates."
+msgstr "상자 안에는 가치 있는 것이 없습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:46 assets_dev/worlds/mm6/events/maps/zddb02.lua:54 assets_dev/worlds/mm6/events/maps/zddb03.lua:46
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:54
+msgid "Mead filled barrel."
+msgstr "벌꿀주가 든 통."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:48 assets_dev/worlds/mm6/events/maps/zddb03.lua:48
+msgid "You drink the mead and are feeling good."
+msgstr "벌꿀주를 마시자 기분이 좋아집니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb02.lua:53 assets_dev/worlds/mm6/events/maps/zddb03.lua:53
+msgid "The mead barrel is empty."
+msgstr "벌꿀술 통이 비어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb03.lua:34
+msgid "The stew tastes good - you feel better (+5 hits)."
+msgstr "스튜가 맛있습니다. 기분이 나아집니다. (체력 +5)"
+
+#: assets_dev/worlds/mm6/events/maps/zddb04.lua:23 assets_dev/worlds/mm6/events/maps/zddb04.lua:27
+msgid "Bench"
+msgstr "벤치"
+
+#: assets_dev/worlds/mm6/events/maps/zddb04.lua:26
+msgid "You find a small wooden dowl."
+msgstr "작은 나무못을 찾았습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:27
+msgid "The air smells stale and makes you cough."
+msgstr "공기가 탁해 기침이 납니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:33
+msgid "Poisonous spores force you back."
+msgstr "독성 포자 때문에 뒤로 물러납니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:39 assets_dev/worlds/mm6/events/maps/zddb05.lua:46
+msgid "Crumbling boulder."
+msgstr "부서져 가는 바위."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:41
+msgid "The vent brings in fresh air."
+msgstr "환기구에서 신선한 공기가 들어옵니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:48 assets_dev/worlds/mm6/events/maps/zddb05.lua:51
+msgid "Small switch."
+msgstr "작은 스위치."
+
+#: assets_dev/worlds/mm6/events/maps/zddb05.lua:67
+msgid ""
+"\"A small nymph comes out of a hole in the floor thanking you for clearing the spores, he shakes your hand vigorously then disappears down the hole (which somehow disappears after him). +500 experience.\""
+msgstr ""
+"작은 님프가 바닥 구멍에서 나와 포자를 치워 준 것에 감사하며 힘차게 악수합니다. 그러고는 구멍 속으로 사라지는데, 이상하게도 구멍도 함께 사라집니다. 경험치 +500."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:130 assets_dev/worlds/mm6/events/maps/zddb06.lua:132
+msgid "Boulders."
+msgstr "바위 더미."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:131
+msgid "This cave-in blocks any further access into the mine."
+msgstr "낙석 때문에 광산 안쪽으로 더 들어갈 수 없습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:136 assets_dev/worlds/mm6/events/maps/zddb06.lua:149
+msgid "Small rocks and debris fall from above. "
+msgstr "작은 돌과 잔해가 위에서 떨어집니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:30 assets_dev/worlds/mm6/events/maps/zddb06.lua:58 assets_dev/worlds/mm6/events/maps/zddb06.lua:60
+msgid "Looks like an earthquake hit this mine."
+msgstr "이 광산에 지진이 난 것 같습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:34
+msgid "The mine shakes and shifts around you."
+msgstr "광산이 주위에서 흔들리고 뒤틀립니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:38 assets_dev/worlds/mm6/events/maps/zddb06.lua:46 assets_dev/worlds/mm6/events/maps/zddb06.lua:48
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:56
+msgid "Water filled barrel."
+msgstr "물이 든 통."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:40 assets_dev/worlds/mm6/events/maps/zddb06.lua:50
+msgid "Even though the water is dirty it still refreshes."
+msgstr "물은 더럽지만 그래도 상쾌해집니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:45 assets_dev/worlds/mm6/events/maps/zddb06.lua:55
+msgid "The dirty water leaves a bad taste in your mouth."
+msgstr "더러운 물 때문에 입안에 나쁜 맛이 남습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:59
+msgid "The doors seem stuck."
+msgstr "문들이 걸린 것 같습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:64
+msgid "As you pull the lever rocks fall from above."
+msgstr "레버를 당기자 위에서 돌이 떨어집니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:143 assets_dev/worlds/mm6/events/maps/zddb06.lua:156 assets_dev/worlds/mm6/events/maps/zddb06.lua:72
+msgid "You were fast enough to dodge the bigger rocks."
+msgstr "재빨리 움직여 큰 바위들을 피했습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:76
+msgid "The switch is locked in place."
+msgstr "스위치가 제자리에 고정되어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:111 assets_dev/worlds/mm6/events/maps/zddb06.lua:113 assets_dev/worlds/mm6/events/maps/zddb06.lua:128
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:79 assets_dev/worlds/mm6/events/maps/zddb06.lua:94 assets_dev/worlds/mm6/events/maps/zddb06.lua:96
+msgid "Mine"
+msgstr "광산"
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:100 assets_dev/worlds/mm6/events/maps/zddb06.lua:117 assets_dev/worlds/mm6/events/maps/zddb06.lua:83
+msgid "You mine the gold with no problem."
+msgstr "문제없이 금을 채굴합니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:103 assets_dev/worlds/mm6/events/maps/zddb06.lua:120 assets_dev/worlds/mm6/events/maps/zddb06.lua:86
+msgid "Some loose debris overhead falls on you."
+msgstr "머리 위의 느슨한 잔해가 떨어집니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb06.lua:110 assets_dev/worlds/mm6/events/maps/zddb06.lua:127 assets_dev/worlds/mm6/events/maps/zddb06.lua:93
+msgid "The vein dried up."
+msgstr "광맥이 고갈되었습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:102
+msgid "Hundreds of snakes crawl out of the floor and bite you."
+msgstr "수백 마리의 뱀이 바닥에서 기어 나와 물어뜯습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:108
+msgid "A voice hisses -Walk the path of the snake-."
+msgstr "목소리가 쉭쉭거리며 말합니다. \"뱀의 길을 걸어라.\""
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:121
+msgid ""
+"\"A voice whispers -I am the spirit of the swamp, congratulations, take what you may and leave in peace-\""
+msgstr "목소리가 속삭입니다. 나는 늪의 정령이다. 축하한다. 원하는 것을 가져가고 평안히 떠나라."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:29
+msgid "There is a strong smell of gas pervading the air."
+msgstr "공기 중에 강한 가스 냄새가 퍼져 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:33 assets_dev/worlds/mm6/events/maps/zddb07.lua:41
+msgid "Small glittering pool."
+msgstr "작게 반짝이는 연못."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:35
+msgid "The water cools you down."
+msgstr "물이 몸을 식혀 줍니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:40
+msgid "\"You drink the water, with no effect.\""
+msgstr "물을 마시지만 아무 효과도 없습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:43 assets_dev/worlds/mm6/events/maps/zddb07.lua:78 assets_dev/worlds/mm6/events/maps/zddb10.lua:54
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:58 assets_dev/worlds/mm6/events/maps/zddb10.lua:60 assets_dev/worlds/mm6/events/maps/zddb10.lua:64
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:74 assets_dev/worlds/mm6/events/maps/zddb10.lua:80
+msgid "Switch."
+msgstr "스위치."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:45
+msgid "The torches Ignite and so does the swamp gas."
+msgstr "횃불에 불이 붙으며 늪 가스도 함께 타오릅니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:77
+msgid "The switch does not work."
+msgstr "스위치가 작동하지 않습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb07.lua:82 assets_dev/worlds/mm6/events/maps/zddb07.lua:89 assets_dev/worlds/mm6/events/maps/zddb07.lua:96
+msgid "Swamp gas forces you back couching and gagging."
+msgstr "늪 가스 때문에 기침과 구역질을 하며 뒤로 물러납니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:133 assets_dev/worlds/mm6/events/maps/zddb08.lua:727
+msgid "Table with implements atop."
+msgstr "도구가 놓인 탁자."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:150 assets_dev/worlds/mm6/events/maps/zddb08.lua:181 assets_dev/worlds/mm6/events/maps/zddb08.lua:212
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:243 assets_dev/worlds/mm6/events/maps/zddb08.lua:274 assets_dev/worlds/mm6/events/maps/zddb08.lua:305
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:336 assets_dev/worlds/mm6/events/maps/zddb08.lua:367 assets_dev/worlds/mm6/events/maps/zddb08.lua:398
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:429 assets_dev/worlds/mm6/events/maps/zddb08.lua:460 assets_dev/worlds/mm6/events/maps/zddb08.lua:491
+msgid "You refine the crystal you harvested (+200 to its value)."
+msgstr "채굴한 수정을 정제합니다. (가치 +200)"
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:37 assets_dev/worlds/mm6/events/maps/zddb08.lua:39
+msgid "Shard filled caskets."
+msgstr "수정 조각이 든 관."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:38
+msgid "Barrel is filled with crystal shards (worthless)."
+msgstr "통에는 가치 없는 수정 조각이 가득합니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:41 assets_dev/worlds/mm6/events/maps/zddb08.lua:43
+msgid "Sacks."
+msgstr "자루."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:42
+msgid "The sacks are filled with flawed crystal shards (worthless)."
+msgstr "자루에는 가치 없는 불량 수정 조각이 들어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:101 assets_dev/worlds/mm6/events/maps/zddb08.lua:107 assets_dev/worlds/mm6/events/maps/zddb08.lua:109
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:115 assets_dev/worlds/mm6/events/maps/zddb08.lua:117 assets_dev/worlds/mm6/events/maps/zddb08.lua:123
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:125 assets_dev/worlds/mm6/events/maps/zddb08.lua:131 assets_dev/worlds/mm6/events/maps/zddb08.lua:45
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:51 assets_dev/worlds/mm6/events/maps/zddb08.lua:53 assets_dev/worlds/mm6/events/maps/zddb08.lua:59
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:61 assets_dev/worlds/mm6/events/maps/zddb08.lua:67 assets_dev/worlds/mm6/events/maps/zddb08.lua:69
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:729 assets_dev/worlds/mm6/events/maps/zddb08.lua:732 assets_dev/worlds/mm6/events/maps/zddb08.lua:749
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:75 assets_dev/worlds/mm6/events/maps/zddb08.lua:755 assets_dev/worlds/mm6/events/maps/zddb08.lua:77
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:83 assets_dev/worlds/mm6/events/maps/zddb08.lua:85 assets_dev/worlds/mm6/events/maps/zddb08.lua:91
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:93 assets_dev/worlds/mm6/events/maps/zddb08.lua:99
+msgid "Crystal."
+msgstr "수정."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:103 assets_dev/worlds/mm6/events/maps/zddb08.lua:111 assets_dev/worlds/mm6/events/maps/zddb08.lua:119
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:127 assets_dev/worlds/mm6/events/maps/zddb08.lua:47 assets_dev/worlds/mm6/events/maps/zddb08.lua:55
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:63 assets_dev/worlds/mm6/events/maps/zddb08.lua:71 assets_dev/worlds/mm6/events/maps/zddb08.lua:751
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:79 assets_dev/worlds/mm6/events/maps/zddb08.lua:87 assets_dev/worlds/mm6/events/maps/zddb08.lua:95
+msgid "You mine the crystal in its raw form (+300 gold)."
+msgstr "원석 상태의 수정을 채굴합니다. (금화 +300)"
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:515
+msgid "You see a scattered of refining tools and small crystal shavings."
+msgstr "정제 도구와 작은 수정 부스러기가 흩어져 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:730
+msgid " This razor sharp crystal is too immature to harvest."
+msgstr "이 면도날처럼 날카로운 수정은 아직 채굴하기에 너무 덜 자랐습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:736
+msgid "Someone has gone to a lot of trouble carving all these murals"
+msgstr "누군가 이 벽화들을 새기는 데 엄청난 공을 들였습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:740 assets_dev/worlds/mm6/events/maps/zddb08.lua:743
+msgid "Carved mural."
+msgstr "새겨진 벽화."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:741
+msgid "You study the mural and get a good feeling inside."
+msgstr "벽화를 살펴보자 마음이 편안해집니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb08.lua:746
+msgid "The cabinet is filled with old and broken harvesting tools."
+msgstr "장 안에는 낡고 부서진 채굴 도구가 가득합니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:105 assets_dev/worlds/mm6/events/maps/zddb10.lua:107 assets_dev/worlds/mm6/events/maps/zddb10.lua:109
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:111
+msgid "Chest."
+msgstr "상자."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:119
+msgid "You get a bad feeling from the bones."
+msgstr "뼈에서 불길한 느낌이 듭니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:124 assets_dev/worlds/mm6/events/maps/zddb10.lua:126
+msgid "Iron Maiden"
+msgstr "아이언 메이든"
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:125
+msgid "There's nothing but spikes in the Iron maiden."
+msgstr "아이언 메이든 안에는 가시밖에 없습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:128 assets_dev/worlds/mm6/events/maps/zddb10.lua:140 assets_dev/worlds/mm6/events/maps/zddb10.lua:142
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:155 assets_dev/worlds/mm6/events/maps/zddb10.lua:157 assets_dev/worlds/mm6/events/maps/zddb10.lua:169
+msgid "Button"
+msgstr "버튼"
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:175 assets_dev/worlds/mm6/events/maps/zddb10.lua:199 assets_dev/worlds/mm6/events/maps/zddb10.lua:294
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:313 assets_dev/worlds/mm6/events/maps/zddb10.lua:332 assets_dev/worlds/mm6/events/maps/zddb10.lua:351
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:370 assets_dev/worlds/mm6/events/maps/zddb10.lua:389 assets_dev/worlds/mm6/events/maps/zddb10.lua:408
+msgid "You search the Burial niche and find some gold."
+msgstr "매장 벽감을 뒤져 금화를 찾았습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:178 assets_dev/worlds/mm6/events/maps/zddb10.lua:210 assets_dev/worlds/mm6/events/maps/zddb10.lua:297
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:316 assets_dev/worlds/mm6/events/maps/zddb10.lua:335 assets_dev/worlds/mm6/events/maps/zddb10.lua:354
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:373 assets_dev/worlds/mm6/events/maps/zddb10.lua:392 assets_dev/worlds/mm6/events/maps/zddb10.lua:411
+msgid "The bones seems to charge with electricity !!."
+msgstr "뼈에 전기가 차오르는 것 같습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:181 assets_dev/worlds/mm6/events/maps/zddb10.lua:221 assets_dev/worlds/mm6/events/maps/zddb10.lua:300
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:319 assets_dev/worlds/mm6/events/maps/zddb10.lua:338 assets_dev/worlds/mm6/events/maps/zddb10.lua:357
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:376 assets_dev/worlds/mm6/events/maps/zddb10.lua:395 assets_dev/worlds/mm6/events/maps/zddb10.lua:414
+msgid "These are really old bones...really old."
+msgstr "정말 오래된 뼈입니다... 아주 오래됐습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:184 assets_dev/worlds/mm6/events/maps/zddb10.lua:236 assets_dev/worlds/mm6/events/maps/zddb10.lua:303
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:322 assets_dev/worlds/mm6/events/maps/zddb10.lua:341 assets_dev/worlds/mm6/events/maps/zddb10.lua:360
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:379 assets_dev/worlds/mm6/events/maps/zddb10.lua:398 assets_dev/worlds/mm6/events/maps/zddb10.lua:417
+msgid "You gain knowledge from these ancient bones."
+msgstr "이 고대의 뼈에서 지식을 얻습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:423 assets_dev/worlds/mm6/events/maps/zddb10.lua:428
+msgid "Long dead adventurer."
+msgstr "죽은 지 오래된 모험가."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:425
+msgid "You search the body and find some gold."
+msgstr "시신을 뒤져 금화를 찾았습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:430 assets_dev/worlds/mm6/events/maps/zddb10.lua:433
+msgid "Skeleton in a cage."
+msgstr "우리 안의 해골."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:431
+msgid "The skeleton grabs for you."
+msgstr "해골이 당신을 붙잡으려 합니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:436
+msgid "A strange force reaches out of the wall and grabs you."
+msgstr "벽에서 기묘한 힘이 뻗어 나와 당신을 붙잡습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:450 assets_dev/worlds/mm6/events/maps/zddb10.lua:457 assets_dev/worlds/mm6/events/maps/zddb10.lua:464
+msgid "You find some half decent food in the sack."
+msgstr "자루에서 그럭저럭 먹을 만한 음식을 찾았습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:477
+msgid "A scrawled message on the brick reads   2=1  3=2  1=3"
+msgstr "벽돌에 휘갈겨 쓴 글이 있습니다.  2=1  3=2  1=3"
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:55 assets_dev/worlds/mm6/events/maps/zddb10.lua:61
+msgid "With some muscle you move the switch down."
+msgstr "힘을 써 스위치를 아래로 내립니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:66 assets_dev/worlds/mm6/events/maps/zddb10.lua:68
+msgid "Crates."
+msgstr "상자."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:67
+msgid "The crates are all empty."
+msgstr "상자들은 모두 비어 있습니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:76
+msgid "You flip the switch and hear grating off in the distance."
+msgstr "스위치를 젖히자 멀리서 긁히는 소리가 들립니다."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:118 assets_dev/worlds/mm6/events/maps/zddb10.lua:122 assets_dev/worlds/mm6/events/maps/zddb10.lua:82
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:84
+msgid "Old bones."
+msgstr "오래된 뼈."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:100 assets_dev/worlds/mm6/events/maps/zddb10.lua:103 assets_dev/worlds/mm6/events/maps/zddb10.lua:86
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:93 assets_dev/worlds/mm6/events/maps/zddb10.lua:95 assets_dev/worlds/mm6/events/maps/zddb10.lua:98
+msgid "Wall with missing bricks."
+msgstr "벽돌이 빠진 벽."
+
+#: assets_dev/worlds/mm6/events/maps/zddb10.lua:101 assets_dev/worlds/mm6/events/maps/zddb10.lua:91 assets_dev/worlds/mm6/events/maps/zddb10.lua:96
+msgid "Something slimey moves behind this brick wall."
+msgstr "이 벽돌 벽 뒤에서 끈적한 무언가가 움직입니다."
+
+#: assets_dev/worlds/mm6/events/maps/zdtl01.lua:34 assets_dev/worlds/mm6/events/maps/zdtl01.lua:36
+msgid "Dresser"
+msgstr "서랍장"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:374 assets_dev/worlds/mm6/events/maps/znwc.lua:401
+msgid "Shelves"
+msgstr "선반"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:377 assets_dev/worlds/mm6/events/maps/znwc.lua:408 assets_dev/worlds/mm6/events/maps/znwc.lua:486
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:507 assets_dev/worlds/mm6/events/maps/znwc.lua:541 assets_dev/worlds/mm6/events/maps/znwc.lua:548
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:556 assets_dev/worlds/mm6/events/maps/znwc.lua:568
+msgid "You found something!"
+msgstr "무언가를 찾았습니다!"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:403 assets_dev/worlds/mm6/events/maps/znwc.lua:453
+msgid "Potions for sale"
+msgstr "물약 판매"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:405
+msgid "Not enough gold"
+msgstr "금화가 부족합니다."
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:455 assets_dev/worlds/mm6/events/maps/znwc.lua:477
+msgid "Pantry"
+msgstr "식료품 저장실"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:467
+msgid "Bad Food!"
+msgstr "상한 음식!"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:471
+msgid "Hic!"
+msgstr "딸꾹!"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:479 assets_dev/worlds/mm6/events/maps/znwc.lua:481
+msgid "Counter"
+msgstr "카운터"
+
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:504 assets_dev/worlds/mm6/events/maps/znwc.lua:524 assets_dev/worlds/mm6/events/maps/znwc.lua:538
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:543 assets_dev/worlds/mm6/events/maps/znwc.lua:545 assets_dev/worlds/mm6/events/maps/znwc.lua:550
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:552 assets_dev/worlds/mm6/events/maps/znwc.lua:554 assets_dev/worlds/mm6/events/maps/znwc.lua:559
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:561 assets_dev/worlds/mm6/events/maps/znwc.lua:563 assets_dev/worlds/mm6/events/maps/znwc.lua:565
+#: assets_dev/worlds/mm6/events/maps/znwc.lua:569
+msgid "Desk"
+msgstr "책상"
+
+#: assets_dev/worlds/mm6/world.yml:25
+msgid ""
+"The Kreegan Hive lies in ruins and the demons who preyed on Enroth are broken. The kingdom of the Ironfists can heal at last, and its people will long remember the heroes who walked into the heart of the Hive and returned."
+msgstr ""
+"크리건 하이브는 폐허가 되었고 엔로스를 유린하던 악마들은 무너졌습니다. 아이언피스트 왕국은 마침내 상처를 치유할 수 있게 되었으며, 하이브의 심장부로 걸어 들어가 살아 돌아온 영웅들은 백성들의 기억 속에 오래도록 남을 것입니다."
+
+#: assets_dev/worlds/mm6/events/Global_mm6_mmmerge.lua:318
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to "
+msgstr "파티가 이미 이 퀘스트를 완료했습니다. 자격이 있는 동료들이 다음 직업으로 승급합니다: "
+
+#: assets_dev/worlds/mm6/events/maps/6d08.lua:422
+msgid "dark"
+msgstr "어둠"
