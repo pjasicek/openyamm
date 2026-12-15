@@ -208,6 +208,17 @@ const ItemDefinition *resolveTargetItemDefinition(
     return nullptr;
 }
 
+SpecialItemEnchantKind fireAuraKind(SkillMastery mastery)
+{
+    return mastery == SkillMastery::Normal ? SpecialItemEnchantKind::Fire
+        : mastery == SkillMastery::Expert ? SpecialItemEnchantKind::Flame : SpecialItemEnchantKind::Infernos;
+}
+
+float weaponEnchantSeconds(uint32_t skillLevel, SkillMastery mastery)
+{
+    return mastery == SkillMastery::Grandmaster ? 0.0f : secondsFromHours(float(std::max(1u, skillLevel)));
+}
+
 bool canApplySpellWeaponEnchant(
     const ItemDefinition &itemDefinition,
     const InventoryItem *pInventoryItem,
@@ -2848,6 +2859,7 @@ PartySpellCastResult PartySpellSystem::castSpell(
 
             if (spellId == SpellId::FireAura || spellId == SpellId::VampiricWeapon)
             {
+                const float durationSeconds = weaponEnchantSeconds(skillLevel, skillMastery);
                 if (!canApplySpellWeaponEnchant(*pTargetItemDefinition, pTargetInventoryItem, pTargetEquippedRuntime))
                 {
                     return makeFailureWithRecovery(
@@ -2857,14 +2869,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
                         Engine::tr(SpellFailedText));
                 }
 
-                const SpecialItemEnchantKind enchantKind =
-                    spellId == SpellId::FireAura
-                        ? skillMastery == SkillMastery::Normal
-                            ? SpecialItemEnchantKind::Fire
-                            : skillMastery == SkillMastery::Expert
-                            ? SpecialItemEnchantKind::Flame
-                            : SpecialItemEnchantKind::Infernos
-                        : SpecialItemEnchantKind::Vampiric;
+                const SpecialItemEnchantKind enchantKind = spellId == SpellId::FireAura
+                    ? fireAuraKind(skillMastery) : SpecialItemEnchantKind::Vampiric;
                 const uint16_t enchantId = party.specialItemEnchantTable() != nullptr
                     ? party.specialItemEnchantTable()->findId(enchantKind)
                     : 0;
@@ -2877,11 +2883,6 @@ PartySpellCastResult PartySpellSystem::castSpell(
                         rule->effectKind,
                         Engine::tr(SpellFailedText));
                 }
-
-                const float durationSeconds =
-                    skillMastery == SkillMastery::Grandmaster
-                        ? 0.0f
-                        : secondsFromHours(static_cast<float>(std::max<uint32_t>(1, skillLevel)));
 
                 if (pMutableInventoryItem != nullptr)
                 {
