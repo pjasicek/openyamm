@@ -19590,7 +19590,7 @@ msgstr "奥斯里克"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:104
 msgid "Celebrimbor"
-msgstr "凯勒布里姆伯"
+msgstr "克里布林伯"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:105 assets_dev/engine/data_tables/npc_names.txt:304
@@ -21380,7 +21380,7 @@ msgstr "卡尔文"
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:66
 msgid "Ulysses"
-msgstr "尤利西斯"
+msgstr "尤莉西斯"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:67
@@ -23156,7 +23156,7 @@ msgstr ""
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/items.txt:1330 assets_dev/engine/rulesets/maw/patches/items.txt:74 assets_dev/engine/rulesets/maw/tables/english/potion.txt:60
 msgid "Twilight"
-msgstr "暮光药剂"
+msgstr "暮色斗篷"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/items.txt:1331
@@ -27134,7 +27134,7 @@ msgstr ""
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/items.txt:2029
 msgid "Galahad"
-msgstr "格拉海德"
+msgstr "加拉哈德"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/items.txt:2029
@@ -87241,7 +87241,7 @@ msgstr "伊拉西亚"
 msgid ""
 "After we defeated the Kreegans in Erathia, I abdicated my throne into the regenthood of one of my generals, Morgan Kendal. I have left in his capable hands the task of choosing Erathia's new ruler. I'm sure this seems to be much to give up, but I am first and foremost, the queen of Enroth. We were sailing for there when the cataclysm struck, drawing us here."
 msgstr ""
-"当我们击败了伊拉西亚的克里根人之后，我将自己的王位让给了我的一位将军，摩根·坎道尔。我让他选择伊拉西亚下一个适任的领袖。我知道这看起来像是很大的牺牲，但我可是恩洛斯的第一个皇后。当大灾变降临的时候，我们正好要回到故乡去，这场天灾地变则是将我们吸引了过来。"
+"当我们击败了伊拉西亚的克里根人之后，我将自己的王位让给了我的一位将军，莫根·坎道尔。我让他选择伊拉西亚下一个适任的领袖。我知道这看起来像是很大的牺牲，但我可是恩洛斯的第一个皇后。当大灾变降临的时候，我们正好要回到故乡去，这场天灾地变则是将我们吸引了过来。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1777 assets_dev/engine/events/Global.lua:6166
@@ -97906,7 +97906,7 @@ msgstr ""
 msgid ""
 "(Immunity to disease, insanity, paralysis, poison, sleep, and stone conditions, Endurance +100) Named after its owner and creator, Yoruba is an extremely tough, magic resistant suit of plate mail.  Because of the armor's prohibitive expense, it was built in piecemeal fashion--and it shows.  Different pieces are made of different materials, with the most expensive ones in the breastplate.  There are two puncture holes in the breastplate that the original owner never repaired, possibly for sentimental reasons."
 msgstr ""
-"（免疫疾病、疯狂、麻痹、中毒、睡眠与石化状态，耐力 +100）以主人兼创造者之名命名，“约鲁巴”是一件极其坚韧、抗魔的板甲。由于造价高昂，它是以零散方式打造的——而且看得出来。不同部件由不同材料制成，胸甲最为昂贵。胸甲上有两个原主人从未修补的穿刺孔，或许是出于怀旧之情。"
+"（免疫疾病、疯狂、麻痹、中毒、睡眠与石化状态，耐力 +100）以主人兼创造者之名命名，“余尔波”是一件极其坚韧、抗魔的板甲。由于造价高昂，它是以零散方式打造的——而且看得出来。不同部件由不同材料制成，胸甲最为昂贵。胸甲上有两个原主人从未修补的穿刺孔，或许是出于怀旧之情。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:309
@@ -97926,7 +97926,7 @@ msgstr ""
 #: assets_dev/engine/rulesets/maw/patches/items.txt:317
 msgid ""
 "(Accuracy +80, 18-24 water damage) The Archer's dream.  Ullyses requires no arrows, firing bolts of ice formed when the string is drawn back.  Its origins are unknown, but the style suggests Elvish make."
-msgstr "（准确度 +80，18-24 水系伤害）射手的梦想。“尤利西斯”无需箭矢，拉弓时便会凝聚出冰矢射出。其起源不详，但风格暗示出自精灵之手。"
+msgstr "（准确度 +80，18-24 水系伤害）射手的梦想。“尤莉西斯”无需箭矢，拉弓时便会凝聚出冰矢射出。其起源不详，但风格暗示出自精灵之手。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:318
@@ -97968,7 +97968,7 @@ msgstr ""
 msgid ""
 "(Immunity to stone condition, Half damage from missile attacks, Endurance +100, Earth Resistance -60) One of the first shields to issue from the Kelebrim Foundry, this one bears the simple stamp \"Kelebrim\" on the inside under the hand strap.  It has very powerful enchantments meant to protect from Medusa gazes, but like many grand enchantments, it comes with a flaw.  Kelebrim weakens it's owners resistance to Earth magic."
 msgstr ""
-"（免疫石化状态，远程攻击伤害减半，耐力 +100，土系抗性 -60）凯勒布里姆铸造厂出产的首批盾牌之一，这块盾牌在手带内侧刻有简单的“凯勒布里姆”印记。它带有强大的附魔，旨在抵御美杜莎的目光，但如同许多伟大附魔一样，它也有缺陷。凯勒布里姆削弱了主人对土系魔法的抗性。"
+"（免疫石化状态，远程攻击伤害减半，耐力 +100，土系抗性 -60）克里布林铸造厂出产的首批盾牌之一，这块盾牌在手带内侧刻有简单的“克里布林”印记。它带有强大的附魔，旨在抵御美杜莎的目光，但如同许多伟大附魔一样，它也有缺陷。克里布林削弱了主人对土系魔法的抗性。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:324
@@ -98119,7 +98119,7 @@ msgstr ""
 msgid ""
 "Percival was enchanted by the Archer's Guild in 912 A.S. as the prototype in an enchantment process they were developing at the time.  Unfortunately, a suspicious fire broke out at the guild hall, ruining the development plans and destroying the exotic materials needed to create more Percivals.  The guild never recovered from their losses, and sold Percival to the Elves in 918 A.S..  It has since changed hands many times.  (Special Powers: Speed +40,  Swiftness and Carnage)"
 msgstr ""
-"“珀西瓦尔”于纪元 912 年由弓箭手公会附魔，是他们当时研发的附魔工艺的原型。不幸的是，公会大厅发生了一场可疑的火灾，破坏了研发计划，也摧毁了制造更多珀西瓦尔所需的珍稀材料。公会从此一蹶不振，于纪元 918 年将珀西瓦尔卖给了精灵。此后它多次易手。（特殊能力：速度 +40，迅捷与屠戮）"
+"“帕西佛”于纪元 912 年由弓箭手公会附魔，是他们当时研发的附魔工艺的原型。不幸的是，公会大厅发生了一场可疑的火灾，破坏了研发计划，也摧毁了制造更多帕西佛所需的珍稀材料。公会从此一蹶不振，于纪元 918 年将帕西佛卖给了精灵。此后它多次易手。（特殊能力：速度 +40，迅捷与屠戮）"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:399
@@ -98138,14 +98138,14 @@ msgstr "韧性强化药剂"
 msgid ""
 "Named after an ancient knight, Pellinore fortifies the wearer with an unnatural health so strong that the wearer heals from serious injuries in a matter of hours.  The armor is quite heavy, and protects the wearer from being knocked about during combat.  (Special Powers:  +120 Endurance, Hit Recovery, and Hit Point Regeneration)"
 msgstr ""
-"以古代骑士命名，“佩利诺尔”赋予穿戴者非自然的强健体魄，严重伤势也能在数小时内愈合。这件护甲相当沉重，并保护穿戴者在战斗中不被击倒。（特殊能力：耐力 +120，受击恢复与生命值回复）"
+"以古代骑士命名，“皮里诺”赋予穿戴者非自然的强健体魄，严重伤势也能在数小时内愈合。这件护甲相当沉重，并保护穿戴者在战斗中不被击倒。（特殊能力：耐力 +120，受击恢复与生命值回复）"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:401
 msgid ""
 "Commissioned by King David IV of Erathia during the Timber Wars, Valeria not only shields the user from normal blows, but helps intercept many incoming arrows by magically focusing the wielder's attention on the flight of the missile.  The same enchantment that makes the shielding effect possible also increases the wielder's accuracy enormously.  (Special Powers:  Shielding and +80 Accuracy)"
 msgstr ""
-"“瓦莱里娅”由伊拉西亚国王大卫四世在木材战争期间委托打造。它不仅能抵挡普通攻击，还通过魔法聚焦持用者对箭矢轨迹的注意力，帮助拦截许多来箭。促成这种防护效果的同一附魔也大幅提升持用者的准确度。（特殊能力：护盾与准确度 +80）"
+"“维拉里亚”由伊拉西亚国王大卫四世在木材战争期间委托打造。它不仅能抵挡普通攻击，还通过魔法聚焦持用者对箭矢轨迹的注意力，帮助拦截许多来箭。促成这种防护效果的同一附魔也大幅提升持用者的准确度。（特殊能力：护盾与准确度 +80）"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:402
@@ -98173,7 +98173,7 @@ msgstr ""
 msgid ""
 "Guinevere was created by the Alchemist Guild under the stones of Castle Kriegspire many years ago.  It boosts the magical resources available to its wearer, and eases the use of spells of the Mirrored Path.  (Special Powers:  +100 Spell Points, 'of Light Magic' and 'of Dark Magic')"
 msgstr ""
-"“桂妮薇儿”由炼金师公会在多年前于克里格尖塔城堡的基石之下打造。它提升佩戴者可用的魔法资源，并让镜像之路的法术更易施展。（特殊能力：法术值 +100，光明魔法与暗黑魔法）"
+"“珍妮弗”由炼金师公会在多年前于克里格尖塔城堡的基石之下打造。它提升佩戴者可用的魔法资源，并让镜像之路的法术更易施展。（特殊能力：法术值 +100，光明魔法与暗黑魔法）"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:406
@@ -98187,7 +98187,7 @@ msgstr ""
 msgid ""
 "Though Morgan's origins are unknown, Morgan has had many owners in the last hundred years, all of them unknown before finding the amulet.  The amulet is so mighty, as a matter of fact, that any peasant or child that lays hands on it is sure to become a legend in his own time.  (Special Powers:  +80 Spell Points and 'of Fire, Air, Water, and Earth Magic')"
 msgstr ""
-"尽管“摩根”的起源不详，近百年里它有过许多主人，他们在得到这枚护符前都寂寂无名。事实上，这护符如此强大，任何农夫或孩童一旦得到它，注定会成为自己时代的传奇。（特殊能力：法术值 +80，火焰、空气、水系与土系魔法）"
+"尽管“莫根”的起源不详，近百年里它有过许多主人，他们在得到这枚护符前都寂寂无名。事实上，这护符如此强大，任何农夫或孩童一旦得到它，注定会成为自己时代的传奇。（特殊能力：法术值 +80，火焰、空气、水系与土系魔法）"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:408
@@ -98227,7 +98227,7 @@ msgstr ""
 msgid ""
 "A huge sword meant for the unsubtle, Hercules fills its wielder with the strength of a hundred men.  In keeping with its 'big and stupid' theme, the sword reduces the intelligence of its wielder while held.  (Special Powers:  +100 Might, +60 Endurance, and -30 Intellect)"
 msgstr ""
-"一柄为豪迈之人打造的巨剑，“赫拉克勒斯”让持剑者拥有百人之力。与它“庞大而笨拙”的主题一致，持剑时它会降低持剑者的智力。（特殊能力：力量 +100，耐力 +60，智力 -30）"
+"一柄为豪迈之人打造的巨剑，“赫克拉斯”让持剑者拥有百人之力。与它“庞大而笨拙”的主题一致，持剑时它会降低持剑者的智力。（特殊能力：力量 +100，耐力 +60，智力 -30）"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:413
@@ -101580,25 +101580,25 @@ msgstr "三角"
 #: game/app/GamepadBindings.cpp:32
 msgctxt "gamepad button"
 msgid "Back"
-msgstr "Back"
+msgstr "返回"
 
 # machine translation (Claude), review
 #: game/app/GamepadBindings.cpp:32
 msgctxt "gamepad button"
 msgid "Share"
-msgstr "Share"
+msgstr "分享"
 
 # machine translation (Claude), review
 #: game/app/GamepadBindings.cpp:33
 msgctxt "gamepad button"
 msgid "Options"
-msgstr "Options"
+msgstr "选项"
 
 # machine translation (Claude), review
 #: game/app/GamepadBindings.cpp:33
 msgctxt "gamepad button"
 msgid "Start"
-msgstr "Start"
+msgstr "开始"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1222 game/app/KeyboardBindings.cpp:101
@@ -107264,15 +107264,15 @@ msgstr "火"
 
 #: game/rules/ClassWeapons.cpp:626
 msgid "air"
-msgstr "air"
+msgstr "风"
 
 #: game/rules/ClassWeapons.cpp:628
 msgid "water"
-msgstr "water"
+msgstr "水"
 
 #: game/rules/ClassWeapons.cpp:630
 msgid "earth"
-msgstr "earth"
+msgstr "土"
 
 # machine translation (Claude), review
 #: game/rules/ClassWeapons.cpp:632
