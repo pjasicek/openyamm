@@ -2134,9 +2134,10 @@ void GameplayHudOverlaySupport::renderItemRarityGlow(
     float crest = 0.0f;
     if (enchantmentEdge)
     {
-        // Stagger nearby columns slightly. UI time keeps moving while the inventory pauses the world.
+        // Equipped jewelry has no bag coordinates. Stagger both panels by the icon's logical horizontal position.
         constexpr uint64_t PeriodMs = 2400;
-        const uint64_t delay = (65u * item.gridX) % PeriodMs;
+        const float centerX = scale > 0.0f ? (x + width * 0.5f) / scale : 0.0f;
+        const uint64_t delay = uint64_t(std::max(0.0f, centerX) * 2.0f) % PeriodMs;
         const float phase = float((SDL_GetTicks() + PeriodMs - delay) % PeriodMs) / PeriodMs;
         crest = std::lerp(1.0f + WaveMargin, -WaveMargin, phase);
     }

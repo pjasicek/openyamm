@@ -11215,6 +11215,13 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
 
                         if (!nativePaperdollComposite.has_value())
                         {
+                            if (equippedItemState && isJewelryOverlayEquipmentSlot(*slot))
+                            {
+                                GameplayHudOverlaySupport::renderItemRarityGlow(
+                                    context, *equippedItemState, *itemTexture, iconRect->x, iconRect->y,
+                                    iconRect->width, iconRect->height, iconRect->scale);
+                            }
+
                             if (rotatedCounterClockwise)
                             {
                                 context.submitHudTexturedQuadRotatedCounterClockwise(
