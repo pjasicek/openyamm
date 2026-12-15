@@ -20,6 +20,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/AwardRuntime.h"
 #include "game/gameplay/GameplayInputFrame.h"
+#include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/JournalArcomageRuntime.h"
 #include "game/gameplay/JournalQuestRuntime.h"
 #include "game/events/EvtEnums.h"
@@ -28,6 +29,7 @@
 #include "game/items/ItemEnchantRuntime.h"
 #include "game/items/ItemRuntime.h"
 #include "game/items/PriceCalculator.h"
+#include "game/party/CampaignState.h"
 #include "game/party/LloydsBeaconRuntime.h"
 #include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
@@ -612,6 +614,72 @@ void renderSearchField(
     }
 }
 
+std::optional<GameplayHudTextureHandle> journalServicePin(
+    GameplayScreenRuntime &context, const GameplayJournalMapPin &pin)
+{
+    const HouseTable *pHouses = context.houseTable();
+    if (pin.personal || pin.entrance || pin.id < HouseJournalMapNoteIdBase || !pHouses)
+    {
+        return std::nullopt;
+    }
+
+    const HouseEntry *pHouse = pHouses->get(pin.id - HouseJournalMapNoteIdBase);
+    if (!pHouse)
+    {
+        return std::nullopt;
+    }
+
+    const HouseServiceType service = resolveHouseServiceType(*pHouse);
+    const char *pName = nullptr;
+    switch (service)
+    {
+        case HouseServiceType::TrainingHall: pName = "__map_pin_training__"; break;
+        case HouseServiceType::Shop: pName = "__map_pin_shop__"; break;
+        case HouseServiceType::Transport: pName = "__map_pin_travel__"; break;
+        default: return std::nullopt;
+    }
+
+    GameplayUiRuntime &ui = context.gameplayUiRuntime();
+    const std::optional<GameplayHudTextureHandle> source = ui.ensureHudTextureLoaded("map-pin");
+    if (!source)
+    {
+        return std::nullopt;
+    }
+
+    std::optional<GameplayHudTextureHandle> pinTexture = ui.findCachedDynamicHudTexture(pName, source->textureName);
+    if (!pinTexture)
+    {
+        int width = 0;
+        int height = 0;
+        const std::vector<uint8_t> *pPixels = ui.hudTexturePixels(source->textureName, width, height);
+        if (!pPixels || pPixels->empty())
+        {
+            return std::nullopt;
+        }
+
+        // Remap the red pin's BGRA channels once per service, retaining its dark rim, highlights and alpha.
+        std::vector<uint8_t> pixels = *pPixels;
+        for (size_t i = 0; i + 3 < pixels.size(); i += 4)
+        {
+            const uint8_t red = pixels[i + 2];
+            const uint8_t green = pixels[i + 1];
+            const uint8_t blue = pixels[i];
+            pixels[i] = service == HouseServiceType::TrainingHall ? red : blue;
+            pixels[i + 1] = service == HouseServiceType::TrainingHall ? (red + green) / 2 : red;
+            pixels[i + 2] = service == HouseServiceType::Transport ? red : green;
+        }
+        pinTexture = ui.ensureDynamicHudTexture(pName, width, height, pixels);
+        if (!pinTexture)
+        {
+            return std::nullopt;
+        }
+        ui.setDynamicHudTextureContentSignature(pName, source->textureName);
+    }
+    pinTexture->width = source->width;
+    pinTexture->height = source->height;
+    return pinTexture;
+}
+
 void renderRuntimeMapNotes(
     GameplayScreenRuntime &context,
     const GameplayScreenRuntime::ResolvedHudLayoutElement &mapResolved,
@@ -631,8 +699,13 @@ void renderRuntimeMapNotes(
             const char *pTextureName = pin.entrance
                 ? (highlighted ? MapEntranceMarkerHoverTextureName : MapEntranceMarkerTextureName)
                 : highlighted ? "map-pin2" : pin.personal ? "map-pin-personal" : "map-pin";
-            const std::optional<GameplayScreenRuntime::HudTextureHandle> pinTexture =
-                context.gameplayUiRuntime().ensureHudTextureLoaded(pTextureName);
+            std::optional<GameplayHudTextureHandle> pinTexture = journalServicePin(context, pin);
+            // Enlarge a highlighted service pin so its category stays visible while reading the label.
+            const float scale = pinTexture && highlighted ? mapResolved.scale * 1.3f : mapResolved.scale;
+            if (!pinTexture)
+            {
+                pinTexture = context.gameplayUiRuntime().ensureHudTextureLoaded(pTextureName);
+            }
 
             if (!pinTexture)
             {
@@ -648,8 +721,8 @@ void renderRuntimeMapNotes(
                 mapResolved.height,
                 journalScreen,
                 pMinimapState);
-            const float pinWidth = static_cast<float>(pinTexture->width) * mapResolved.scale;
-            const float pinHeight = static_cast<float>(pinTexture->height) * mapResolved.scale;
+            const float pinWidth = float(pinTexture->width) * scale;
+            const float pinHeight = float(pinTexture->height) * scale;
 
             submitJournalTextureClipped(
                 context,
