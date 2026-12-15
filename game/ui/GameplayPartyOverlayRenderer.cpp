@@ -31,6 +31,7 @@
 #include "game/items/PriceCalculator.h"
 #include "game/party/CampaignState.h"
 #include "game/party/LloydsBeaconRuntime.h"
+#include "game/party/MapTransitionNotes.h"
 #include "game/rules/ClassResources.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/MergedBaseTables.h"
@@ -614,29 +615,33 @@ void renderSearchField(
     }
 }
 
-std::optional<GameplayHudTextureHandle> journalServicePin(
+std::optional<GameplayHudTextureHandle> coloredJournalPin(
     GameplayScreenRuntime &context, const GameplayJournalMapPin &pin)
 {
-    const HouseTable *pHouses = context.houseTable();
-    if (pin.personal || pin.entrance || pin.id < HouseJournalMapNoteIdBase || !pHouses)
+    if (pin.personal || pin.entrance || pin.id < TransitionJournalMapNoteIdBase)
     {
         return std::nullopt;
     }
 
-    const HouseEntry *pHouse = pHouses->get(pin.id - HouseJournalMapNoteIdBase);
-    if (!pHouse)
+    const bool transition = isTransitionJournalMapNote(pin.id);
+    HouseServiceType service = HouseServiceType::None;
+    const char *pName = "__map_pin_transition__";
+    if (!transition)
     {
-        return std::nullopt;
-    }
-
-    const HouseServiceType service = resolveHouseServiceType(*pHouse);
-    const char *pName = nullptr;
-    switch (service)
-    {
-        case HouseServiceType::TrainingHall: pName = "__map_pin_training__"; break;
-        case HouseServiceType::Shop: pName = "__map_pin_shop__"; break;
-        case HouseServiceType::Transport: pName = "__map_pin_travel__"; break;
-        default: return std::nullopt;
+        const HouseTable *pHouses = context.houseTable();
+        const HouseEntry *pHouse = pHouses ? pHouses->get(pin.id - HouseJournalMapNoteIdBase) : nullptr;
+        if (!pHouse)
+        {
+            return std::nullopt;
+        }
+        service = resolveHouseServiceType(*pHouse);
+        switch (service)
+        {
+            case HouseServiceType::TrainingHall: pName = "__map_pin_training__"; break;
+            case HouseServiceType::Shop: pName = "__map_pin_shop__"; break;
+            case HouseServiceType::Transport: pName = "__map_pin_travel__"; break;
+            default: return std::nullopt;
+        }
     }
 
     GameplayUiRuntime &ui = context.gameplayUiRuntime();
@@ -657,16 +662,27 @@ std::optional<GameplayHudTextureHandle> journalServicePin(
             return std::nullopt;
         }
 
-        // Remap the red pin's BGRA channels once per service, retaining its dark rim, highlights and alpha.
+        // Remap the red pin's BGRA channels once per color, retaining its dark rim, highlights and alpha.
         std::vector<uint8_t> pixels = *pPixels;
         for (size_t i = 0; i + 3 < pixels.size(); i += 4)
         {
             const uint8_t red = pixels[i + 2];
             const uint8_t green = pixels[i + 1];
-            const uint8_t blue = pixels[i];
-            pixels[i] = service == HouseServiceType::TrainingHall ? red : blue;
-            pixels[i + 1] = service == HouseServiceType::TrainingHall ? (red + green) / 2 : red;
-            pixels[i + 2] = service == HouseServiceType::Transport ? red : green;
+            if (transition)
+            {
+                pixels[i + 1] = (red + green) / 2;
+            }
+            else if (service == HouseServiceType::TrainingHall)
+            {
+                pixels[i] = red;
+                pixels[i + 1] = (red + green) / 2;
+                pixels[i + 2] = green;
+            }
+            else
+            {
+                pixels[i + 1] = red;
+                pixels[i + 2] = service == HouseServiceType::Transport ? red : green;
+            }
         }
         pinTexture = ui.ensureDynamicHudTexture(pName, width, height, pixels);
         if (!pinTexture)
@@ -699,8 +715,8 @@ void renderRuntimeMapNotes(
             const char *pTextureName = pin.entrance
                 ? (highlighted ? MapEntranceMarkerHoverTextureName : MapEntranceMarkerTextureName)
                 : highlighted ? "map-pin2" : pin.personal ? "map-pin-personal" : "map-pin";
-            std::optional<GameplayHudTextureHandle> pinTexture = journalServicePin(context, pin);
-            // Enlarge a highlighted service pin so its category stays visible while reading the label.
+            std::optional<GameplayHudTextureHandle> pinTexture = coloredJournalPin(context, pin);
+            // Enlarge the highlighted pin so its category stays visible while reading the label.
             const float scale = pinTexture && highlighted ? mapResolved.scale * 1.3f : mapResolved.scale;
             if (!pinTexture)
             {
@@ -1113,8 +1129,10 @@ void renderJournalMapTextFields(
         else if (pActiveNote != nullptr)
         {
             // A door says which dungeon it leads into, by the dungeon's name.
-            context.renderLayoutLabel(*pNoteLayout, *noteResolved,
-                pActiveNote->entrance ? Engine::localize(pActiveNote->text) : pActiveNote->text);
+            const std::string label = isTransitionJournalMapNote(pActiveNote->id)
+                ? Engine::localize(context.mapDisplayName(pActiveNote->text))
+                : pActiveNote->entrance ? Engine::localize(pActiveNote->text) : pActiveNote->text;
+            context.renderLayoutLabel(*pNoteLayout, *noteResolved, label);
         }
         else
         {
