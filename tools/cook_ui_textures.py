@@ -8,8 +8,8 @@
 - Obsidian UI art: sources assets_source/engine/icons_x2/obsidian_*.png; one cooked file each, with mips (the
   UiIllustration profile). About 67 of them are loaded at the first gameplay map load of a session; cooked, nothing
   is decoded or mip-filtered there. Only the HUD uses this art, so assets_dev holds no PNG of it.
-- Portrait face sets (pc01-01..pc01-56, girla01..girla56, ...): sources assets_dev/engine/icons_x2, which keeps the
-  PNGs because menus and character creation read them. One atlas per set, faces_<set>.oytex, with faces_<set>.yml
+- Portrait face sets (pc01-01..pc01-56, 7pc01-01, 9pc01-01, girla01..girla56, ...): sources assets_dev/engine/icons_x2.
+  Menus need frame 01 as a PNG. One atlas per set, faces_<set>.oytex, with faces_<set>.yml
   (in assets_dev, shared by both profiles) listing its frames. The HUD loads a whole set (a party member's portrait)
   on its first frame and cuts each frame out of the atlas blocks as its own texture, without decoding.
 
@@ -44,7 +44,7 @@ PROFILES = {"desktop": ("bc7", ROOT / "assets_dev"), "android": ("astc_4x4", ROO
 # Bump when the cooker's output for the same inputs changes (see cook_surface_textures.COOK_REVISION).
 COOK_REVISION = 2
 FACE_COLUMNS = 8
-FACE_FRAME = re.compile(r"^([a-z]+(?:\d\d-)?)(\d\d)$")
+FACE_FRAME = re.compile(r"^(\d?[a-z]+(?:\d\d-)?)(\d\d)$")
 MIN_FACE_FRAMES = 40
 
 

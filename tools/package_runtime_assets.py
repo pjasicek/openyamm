@@ -308,6 +308,13 @@ def collect_entries(source, *, sprites=None, profile=None, dependencies=None, mo
         entries["licenses/zstd.txt"] = Path(__file__).resolve().parents[1] / "packaging/licenses/zstd.txt"
     if model_textures is not None:
         overlay_model_textures(entries, source, model_textures)
+    # Party creation reads frame 01 as a PNG. The HUD reads every expression from the face atlas.
+    for manifest in (source / "icons_x2").glob("faces_*.yml"):
+        if f"icons_x2/{manifest.stem}.oytex" not in entries:
+            raise ValueError(f"Missing portrait atlas for {manifest}")
+        for frame in yaml.safe_load(manifest.read_text())["frames"]:
+            if not frame.endswith("01"):
+                entries.pop(f"icons_x2/{frame}.png", None)
     if surface_profile is not None:
         select_surface_textures(entries, surface_profile, surface_overlay)
     for name, path in (dependencies or {}).items():

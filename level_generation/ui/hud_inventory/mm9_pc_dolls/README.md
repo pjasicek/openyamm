@@ -56,9 +56,18 @@ All 20 MM9 PCs, donors in `dolls.json` (overview `dolls_overview.png`, helm and 
 Guild faces) into `assets_dev/engine/icons_x2/` and `character_data.txt` rows **9001–9024** (9000 + PC number; MMerge
 rulesets append their own rows from 78, MAW's Lich Troll 2 is 78). Each row is its donor row with the new body, face
 prefix, NPC picture, race (half-orcs Goblin 8, liches 6) and a note; liches are not available at start.
-`install_receipt.json` lists every file. The cooker `tools/cook_ui_textures.py` only matches face sets whose prefix
-starts with a letter, so `9pc` families (like MM7's `7pc`) load as PNGs, as before.
+`install_receipt.json` lists every file in that batch.
 
 In game (`--isolated` run, `doll 1 portrait <id>` / `doll 1 equip`): portraits on the basebar and the dolls in the
 inventory screen with helm and chainmail for PC03, PC04, PC06, PC09, PC14, PC19, PC24; the MAW ruleset scenario
 `tests/scenarios/rulesets/combat_log.yml` passes after the renumbering.
+
+## Additional characters (2026-12-15)
+
+`9PC dolls.zip` supplied PC41 and PC52–59 with their own bodies and hands. PC56 was already installed.
+PC55 shares PC56's four arm layers as supplied. PC53's finger layer was a lossless WebP named PNG and was
+converted to PNG. The unrelated `pc19rhu.png` and duplicate of `pc07lwp1.png` were left out.
+Use `install.py`'s `npc_picture` on frame 01 for guild pictures. The cooker now includes both `9pc` and `7pc`.
+Run `tools/cook_ui_textures.py` for desktop and again with `--profile android`, then `--verify` to check both.
+See [HUD art](../../../../devdocs/ASSET_COOKING_PLAN.md#10-hud-art-obsidian-illustrations-and-portrait-face-sets-implemented-2026-10-11)
+for the release PNG selection.

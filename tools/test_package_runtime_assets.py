@@ -130,6 +130,23 @@ def check_profile_textures():
                 raise AssertionError("An incomplete runtime texture profile was accepted")
 
 
+def check_portrait_selection():
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        icons = root / "engine/icons_x2"
+        icons.mkdir(parents=True)
+        (icons / "faces_9pc41.yml").write_text("frames: [9pc41-01, 9pc41-02]\n")
+        for name in ("faces_9pc41.oytex", "9pc41-01.png", "9pc41-02.png", "9pc41bod.png", "uncooked-02.png"):
+            (icons / name).write_bytes(b"art")
+        output = root / "engine.zip"
+        package(root / "engine", output)
+        with zipfile.ZipFile(output) as archive:
+            assert set(archive.namelist()) == {
+                "icons_x2/faces_9pc41.yml", "icons_x2/faces_9pc41.oytex", "icons_x2/9pc41-01.png",
+                "icons_x2/9pc41bod.png", "icons_x2/uncooked-02.png",
+            }
+
+
 def check_on_request_worlds():
     """A world mounted only on request (world.yml mount: on_request, Kore while it is built) is never packaged."""
     with tempfile.TemporaryDirectory() as directory:
@@ -148,6 +165,7 @@ def check_on_request_worlds():
 
 
 if __name__ == "__main__":
+    check_portrait_selection()
     check_on_request_worlds()
     check_model_selection()
     check_profile_textures()

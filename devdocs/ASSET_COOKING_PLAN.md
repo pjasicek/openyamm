@@ -326,8 +326,9 @@ into `assets_cooked/android/engine/icons_x2` (since 2026-10-15; 72 MB):
   → 31 MB): one `.oytex` each with mips (the `UiIllustration` profile). Only the HUD uses it, so `assets_dev` holds
   the committed desktop cook and no PNG; without the submodule the cook keeps those files as they are. About 67 are preloaded at the first gameplay map load of a session: "shared ui runtime
   initialized" on outc2 went from 1039/1122 ms to 306/307/409 ms.
-- **Portrait face sets** (`pcNN-01..56`, `girla01..56`, ..., 53 sets, 2,968 frames, 102 MB of PNG → 39 MB), cooked
-  from the PNGs in `assets_dev` (committed desktop outputs beside them): one atlas per set, `faces_<set>.oytex` with `faces_<set>.yml` (frame size, columns, frame names). The HUD loads a party
+- **Portrait face sets** (including `pcNN-`, `7pcNN-`, `9pcNN-` and `girla`) cook from the PNGs in
+  `assets_dev/engine/icons_x2`. Keep the full sets there for the cooker and art tools. Commit the desktop
+  `faces_<set>.oytex` and `faces_<set>.yml` (frame size, columns, frame names) beside them. The HUD loads a party
   member's whole set on its first frame and cuts each frame's blocks out as its own texture (no decode, no mips, as
   the `Ui` profile), so expression changes never decode a PNG.
 - **Decode:** the HUD's colour keys and transparent-edge bleed (`Engine::bleedTransparentBgraEdgeColors`, shared with
@@ -338,9 +339,9 @@ into `assets_cooked/android/engine/icons_x2` (since 2026-10-15; 72 MB):
 - **CPU uses** of cooked art (tinted copies, opaque bounds, journal compositing, the hover hit test of art with no
   PNG) decode the texture's cell once with bimg (`decodeCookedTextureRegionBgra`, BC7 or ASTC) into
   `GameplayHudTextureData::bgraPixels`.
-- **Not cooked:** item icons and other icons (CPU paperdoll compositing and hover tests read their PNGs), and the menu
-  screens (`MenuScreenBase`, including character creation portraits) still read PNGs, so every package keeps those
-  `icons_x2` PNGs. Android packages take the ASTC HUD art from the overlay (`overlay_model_textures`).
+- **Release packs** keep the frame 01 PNG for character creation (`MenuScreenBase`). For each face atlas,
+  `package_runtime_assets.py` leaves out the other PNGs listed in its manifest. Paperdolls, item icons and NPC
+  pictures still ship as PNGs. Android packages take the ASTC HUD art from the overlay (`overlay_model_textures`).
 
 ## 11. Effect sprite atlases (implemented 2026-10-12)
 

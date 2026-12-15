@@ -100,3 +100,12 @@ StatsUI	Paperdoll type	Def class	Def voice	Def sex	Available at start	Body X	Bod
 9020	1	45	86	1	-	61	-45	backdoll	9pc20bod	none	pc28LHd	pc28LHu	pc28LHo	pc28RHb	pc07lwp1	pc28lhu	pc28RHd	pc28RHu	9pc20-	0	0	9120	6	MM9 PC20 lich female (body pc28bod)	mm9
 9023	0	45	95	0	-	29	-33	backdolm	9pc23bod	none	pc27LHo	pc27LHu	pc27LHu	pc27RHb	pc07lwp1	pc27lhu	pc27RHd	pc27RHu	9pc23-	0	0	9123	6	MM9 PC23 lich male (body pc27bod)	mm9
 9024	1	45	86	1	-	61	-45	backdoll	9pc24bod	none	pc28LHd	pc28LHu	pc28LHo	pc28RHb	pc07lwp1	pc28lhu	pc28RHd	pc28RHu	9pc24-	0	0	9124	6	MM9 PC24 lich female (body pc28bod)	mm9
+9041	1	0	85	1	x	60	-47	BackElfF	9pc41bod	none	9pc41lhd	9pc41lhu	9pc41lho	9pc41rhb	none	9pc41lhu	9pc41rhd	9pc41rhu	9pc41-	0	0	9141	7	MM9 PC41 elf female (pc20bod layout)	mm9
+9052	0	4	89	0	x	29	-34	backdolm	9pc52bod	none	9pc52lho	9pc52lhu	9pc52lhu	9pc52rhb	none	9pc52lhu	9pc52rhd	9pc52rhu	9pc52-	0	0	9152	0	MM9 PC52 human male (pc09bod layout)	mm9
+9053	0	0	94	0	x	30	-36	BackElfM	9pc53bod	none	9pc53lho	9pc53lhu	9pc53lhu	9pc53rhb	none	9pc53lhu	9pc53rhd	9pc53rhu	9pc53-	0	0	9153	7	MM9 PC53 elf male (pc19bod layout)	mm9
+9054	0	16	88	0	x	30	-33	7backdoll	9pc54bod	none	9pc54lho	9pc54lhu	9pc54lhu	9pc54rhb	none	9pc54lhu	9pc54rhd	9pc54rhu	9pc54-	0	0	9154	8	MM9 PC54 half-orc male (pc13bod layout)	mm9
+9055	0	16	93	0	x	30	-33	backdolm	9pc55bod	none	9pc56lho	9pc56lhu	9pc56lhu	9pc55rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc55-	0	0	9155	0	MM9 PC55 human male (pc01bod layout)	mm9
+9056	0	16	90	0	x	30	-33	backdolm	9pc56bod	none	9pc56lho	9pc56lhu	9pc56lhu	9pc56rhb	none	9pc56lhu	9pc56rhd	9pc56rhu	9pc56-	0	0	9156	0	MM9 PC56 human male (pc01bod layout)	mm9
+9057	0	16	89	0	x	30	-33	backdolm	9pc57bod	none	9pc57lho	9pc57lhu	9pc57lhu	9pc57rhb	none	9pc57lhu	9pc57rhd	9pc57rhu	9pc57-	0	0	9157	0	MM9 PC57 human male (pc01bod layout)	mm9
+9058	0	4	90	0	x	29	-34	backdolm	9pc58bod	none	9pc58lho	9pc58lhu	9pc58lhu	9pc58rhb	none	9pc58lhu	9pc58rhd	9pc58rhu	9pc58-	0	0	9158	0	MM9 PC58 human male (pc05bod layout)	mm9
+9059	0	16	88	0	x	30	-33	backdolm	9pc59bod	none	9pc59lho	9pc59lhu	9pc59lhu	9pc59rhb	none	9pc59lhu	9pc59rhd	9pc59rhu	9pc59-	0	0	9159	0	MM9 PC59 human male (pc13bod layout)	mm9
