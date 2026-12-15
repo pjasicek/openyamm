@@ -2309,6 +2309,17 @@ void forEachAttackElementalDamage(
 }
 }
 
+ElementalDamageRange ItemEnchantRuntime::specialEnchantDamageRange(SpecialItemEnchantKind kind)
+{
+    ElementalDamageRange range;
+    if (const std::optional<ElementalDamageSource> source = specialEnchantElementalDamage(kind))
+    {
+        range.minimum.*source->pElement = source->minimum;
+        range.maximum.*source->pElement = source->maximum;
+    }
+    return range;
+}
+
 ElementalDamageRange ItemEnchantRuntime::characterAttackElementalDamageRange(
     const Character &character,
     CharacterAttackMode attackMode,

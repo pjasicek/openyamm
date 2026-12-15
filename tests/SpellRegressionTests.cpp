@@ -815,6 +815,27 @@ TEST_CASE("divine intervention recovery is shortened by light skill")
     CHECK(result.recoverySeconds == doctest::Approx(0.833333f));
 }
 
+TEST_CASE("Buff preview matches an expert's resistance cast")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    party.member(0)->skills["FireMagic"] = {"FireMagic", 6, SkillMastery::Expert};
+    PartySpellCastRequest request;
+    request.spellId = spellIdValue(SpellId::FireResistance);
+    const auto preview = PartySpellSystem::buffPreview(party, 0, request.spellId);
+    REQUIRE(preview);
+    CHECK(preview->seconds == 6 * 3600);
+    CHECK(preview->power == 12);
+    REQUIRE(PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded());
+    const PartyBuffState *pBuff = party.partyBuff(PartyBuffId::FireResistance);
+    REQUIRE(pBuff);
+    CHECK(pBuff->power == preview->power);
+    CHECK(pBuff->remainingSeconds == preview->seconds);
+}
+
 TEST_CASE("party spell backend haste applies party buff and spends mana")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
