@@ -102077,6 +102077,18 @@ msgid ""
 msgstr ""
 "Todo objeto en el suelo brilla con un tenue destello blanco, para que los hallazgos pequeños se vean en la hierba alta. Los objetos valiosos conservan sus colores."
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1871 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "Hide helmets"
+msgstr "Ocultar cascos"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1888 assets_dev/engine/ui/menu/settings_catalog.yml:368
+msgid ""
+"Show equipped helmets in the jewelry view instead of on the character."
+msgstr ""
+"Mostrar los cascos equipados en la vista de joyas en vez de sobre el personaje."
+
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1808 assets_dev/engine/ui/menu/settings_catalog.yml:360
 msgid "Shops as lists"
@@ -102174,6 +102186,17 @@ msgstr "Texto de combate flotante"
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:212
 msgid "Show damage numbers and combat messages in the world."
 msgstr "Muestra en el mundo los números de daño y los mensajes de combate."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:216
+msgid "Pet damage numbers"
+msgstr "Daño de las mascotas"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:953 assets_dev/engine/ui/menu/settings_catalog.yml:218
+msgid "Include damage dealt and taken by pets in floating combat text."
+msgstr ""
+"Incluye en el texto de combate flotante el daño que infligen y reciben las mascotas."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:222

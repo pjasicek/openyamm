@@ -87492,6 +87492,18 @@ msgid ""
 msgstr ""
 "Gli oggetti a terra scintillano leggermente di bianco per essere visibili anche nell’erba alta. Quelli preziosi mantengono il proprio colore."
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1871 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "Hide helmets"
+msgstr "Nascondi elmi"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1888 assets_dev/engine/ui/menu/settings_catalog.yml:368
+msgid ""
+"Show equipped helmets in the jewelry view instead of on the character."
+msgstr ""
+"Mostra gli elmi equipaggiati insieme ai gioielli anziché sul personaggio."
+
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1808 assets_dev/engine/ui/menu/settings_catalog.yml:360
 msgid "Shops as lists"
 msgstr "Negozi in formato elenco"
@@ -87580,6 +87592,17 @@ msgstr "Testo di combattimento fluttuante"
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:212
 msgid "Show damage numbers and combat messages in the world."
 msgstr "Mostra nel mondo i danni numerici e i messaggi di combattimento."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:216
+msgid "Pet damage numbers"
+msgstr "Danni delle creature"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:953 assets_dev/engine/ui/menu/settings_catalog.yml:218
+msgid "Include damage dealt and taken by pets in floating combat text."
+msgstr ""
+"Mostra i danni inflitti e subiti dalle creature nel testo di combattimento fluttuante."
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:222
 msgid ""

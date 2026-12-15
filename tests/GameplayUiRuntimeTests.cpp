@@ -16,6 +16,7 @@
 #include "game/rules/maw/MawRules.h"
 #include "game/events/EventRuntime.h"
 #include "game/ui/GameplayHudCommon.h"
+#include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/GameplayModalOverlays.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayTransportSchedule.h"
@@ -341,6 +342,40 @@ TEST_CASE("town portal loads every continent's map and starts on the current map
         CHECK_EQ(ui.townPortalDestinations()[0].mapName, "xeen_x1.odm");
         CHECK_EQ(ui.townPortalDestinations()[0].unlockQBitId, 119001u);
     }
+}
+
+TEST_CASE("chest and inventory tints show unidentified items on inspect or Shift and keep broken items red")
+{
+    using namespace OpenYAMM::Game;
+    GameplayInputFrame input;
+    GameSession session;
+    session.bindCurrentGameplayInputFrame(&input);
+    InventoryItem item;
+    item.identified = false;
+    ItemDefinition definition;
+    definition.name = "Fine ring";
+    definition.unidentifiedName = "Ring";
+    definition.identifyRepairDifficulty = 1;
+    const auto tint = [&]()
+    {
+        return GameplayHudOverlaySupport::itemStateTint(&item, &definition,
+            GameplayHudOverlaySupport::showsUnidentifiedItems(session.gameplayScreenRuntime()));
+    };
+
+    CHECK(tint() == 0xffffffffu);
+    input.rightMouseButton.held = true;
+    CHECK(tint() == 0x80ff0000u);
+    input.rightMouseButton.held = false;
+    CHECK(tint() == 0xffffffffu);
+    input.actions[keyboardActionIndex(KeyboardAction::ShowItemStates)].held = true;
+    CHECK(tint() == 0x80ff0000u);
+    item.identified = true;
+    CHECK(tint() == 0xffffffffu);
+    item.identified = false;
+    item.broken = true;
+    CHECK(tint() == 0x800000ffu);
+    input.actions[keyboardActionIndex(KeyboardAction::ShowItemStates)].held = false;
+    CHECK(tint() == 0x800000ffu);
 }
 
 TEST_CASE("the press that opens a chest or dialogue is consumed before the overlay reacts to it")

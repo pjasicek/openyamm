@@ -130,3 +130,27 @@ bases:
   12881: [3.5, 2, 1, 0, 0]  # Three-Section Staff; MAW base of 1664 Emerald Staff
   12882: [3.5, 2, 1, 0, 0]  # Amberbark Staff; MAW base of 81 Priestly Staff
   12883: [6, 2, 1, 0, 0]  # Astral Conduit Staff; MAW base of 865 Wizard Staff
+# Top-rung weapons at the party's level, with their own effects and no random drops.
+artifacts:
+  12500: {drop: 0, base: weapon, dice: 3, two_handed: true, own_effects: true}  # Xeen Slayer Sword
+  12501: {drop: 0, base: weapon, dice: 3, two_handed: false, own_effects: true}  # Elder Long Sword
+  12502: {drop: 0, base: weapon, dice: 3, two_handed: false, own_effects: true}  # Elder Dagger
+  12503: {drop: 0, base: weapon, dice: 3, two_handed: false, own_effects: true}  # Elder Mace
+  12504: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Elder Spear
+  12505: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Elder Staff
+  12506: {drop: 0, base: weapon, dice: 5, two_handed: false, own_effects: true}  # Elder Long Bow
+  12528: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Vespar's Staff
+  12530: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Wyrmfang
+  12808: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Harmony
+  12809: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Whisper
+  12810: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Malice
+  12814: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Sundering
+  12815: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Wyrmcleaver
+  12816: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Axiom
+  12817: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Inferno
+  12818: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Tidebreaker
+  12819: {drop: 0, base: weapon, dice: 4, two_handed: true, own_effects: true}  # Silverbough
+  12820: {drop: 0, base: weapon, dice: 2, two_handed: false, own_effects: true}  # Destiny
+  12821: {drop: 0, base: weapon, dice: 5, two_handed: true, own_effects: true}  # Scorpion
+  12822: {drop: 0, base: weapon, dice: 5, two_handed: true, own_effects: true}  # Tranquility
+  12823: {drop: 0, base: weapon, dice: 2, two_handed: true, own_effects: true}  # Cataclysm

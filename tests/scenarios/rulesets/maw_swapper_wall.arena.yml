@@ -1,0 +1,9 @@
+name: maw_swapper_wall
+world: mm8
+map: d05.blv
+party:
+  position: [3136, 2336, -1056]
+  yaw_degrees: 0
+  invulnerable: true
+monsters:
+  - {monster_id: 253, position: [2286, 1888, -1056]}

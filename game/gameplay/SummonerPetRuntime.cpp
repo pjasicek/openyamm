@@ -683,6 +683,27 @@ size_t memberPetCount(const Party &party, size_t memberIndex)
         { return pet.ownerMemberIndex == memberIndex && isCalledPet(pet.kind); }));
 }
 
+void recordPetDamage(std::vector<GameplayCombatFeedbackEvent> &events, bool fromPet, SummonedPetKind target,
+    const GameplayActorShieldHit &hit, int previousHp, GameplayCombatFeedbackEvent event)
+{
+    if ((!fromPet && target == SummonedPetKind::None) || previousHp <= 0)
+    {
+        return;
+    }
+
+    event.damage = hit.bodyDamage;
+    event.shieldDamage = int(std::lround(hit.shieldDamage));
+    if (event.damage <= 0 && event.shieldDamage <= 0)
+    {
+        return;
+    }
+
+    event.killed = event.damage >= previousHp;
+    event.petDamage = target == SummonedPetKind::None ? GameplayCombatFeedbackEvent::PetDamage::Dealt
+                                                     : GameplayCombatFeedbackEvent::PetDamage::Taken;
+    events.push_back(event);
+}
+
 int summonerPetHitDamage(Party &party, uint32_t sourceActorId, uint32_t targetActorId, int damage,
     CombatDamageType type, bool projectile)
 {

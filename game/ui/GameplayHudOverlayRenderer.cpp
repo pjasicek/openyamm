@@ -27,12 +27,6 @@ namespace
 constexpr uint32_t BrokenItemTintColorAbgr = 0xff0000ffu;
 constexpr uint32_t ShopUnidentifiedItemTintColorAbgr = 0xff00e100u;
 
-enum class ItemTintContext
-{
-    Inventory,
-    ShopInventory,
-};
-
 struct GoldHeapVisual
 {
     const char *pTextureName = "item204";
@@ -81,25 +75,14 @@ PointerRenderInput pointerRenderInput(const GameplayScreenRuntime &view)
     return input;
 }
 
-uint32_t itemTintColorAbgr(
-    const InventoryItem *pItemState,
-    const ItemDefinition *pItemDefinition,
-    ItemTintContext context)
+uint32_t shopItemTint(const InventoryItem &item, const ItemDefinition &definition)
 {
-    if (pItemState == nullptr || pItemDefinition == nullptr)
-    {
-        return 0xffffffffu;
-    }
-
-    const bool isBroken = pItemState->broken;
-    const bool isUnidentified = !pItemState->identified && ItemRuntime::requiresIdentification(*pItemDefinition);
-
-    if (isBroken)
+    if (item.broken)
     {
         return BrokenItemTintColorAbgr;
     }
 
-    if (context == ItemTintContext::ShopInventory && isUnidentified)
+    if (!item.identified && ItemRuntime::requiresIdentification(definition))
     {
         return ShopUnidentifiedItemTintColorAbgr;
     }
@@ -421,6 +404,7 @@ void GameplayHudOverlayRenderer::renderChestPanel(GameplayScreenRuntime &view, i
             pChestView->gridWidth,
             pChestView->gridHeight);
 
+        const bool showUnidentified = GameplayHudOverlaySupport::showsUnidentifiedItems(view);
         for (size_t itemIndex = 0; itemIndex < pChestView->items.size(); ++itemIndex)
         {
             const GameplayChestItemState &item = pChestView->items[itemIndex];
@@ -490,6 +474,9 @@ void GameplayHudOverlayRenderer::renderChestPanel(GameplayScreenRuntime &view, i
                 view, item.item, *itemTexture, itemRect.x, itemRect.y, itemRect.width, itemRect.height,
                 gridMetrics.scale);
             view.submitHudTexturedQuad(*itemTexture, itemRect.x, itemRect.y, itemRect.width, itemRect.height);
+            GameplayHudOverlaySupport::submitItemTintOverlay(
+                view, *itemTexture, itemRect.x, itemRect.y, itemRect.width, itemRect.height, false,
+                GameplayHudOverlaySupport::itemStateTint(&item.item, pItemDefinition, showUnidentified));
 
             if (item.item.stolen)
             {
@@ -599,6 +586,7 @@ void GameplayHudOverlayRenderer::renderInventoryNestedOverlay(
     const GameplayUiController::InventoryNestedOverlayState &overlay = view.inventoryNestedOverlay();
     const bool sellTrashPicking =
         overlay.mode == GameplayUiController::InventoryNestedOverlayMode::ShopSell && overlay.sellTrashPicking;
+    const bool showUnidentified = GameplayHudOverlaySupport::showsUnidentifiedItems(view);
     const size_t activeMemberIndex = view.partyReadOnly()->activeMemberIndex();
     const auto fillRect = [&view](float x, float y, float rectWidth, float rectHeight, uint32_t colorAbgr)
     {
@@ -670,28 +658,28 @@ void GameplayHudOverlayRenderer::renderInventoryNestedOverlay(
                 const InventoryItemScreenRect itemRect =
                     computeInventoryItemScreenRect(gridMetrics, item, itemWidth, itemHeight);
 
-                // OE keeps status tints unchanged between Display, Sell, Identify, and Repair.
-                const ItemTintContext tintContext =
-                    isShopInventory ? ItemTintContext::ShopInventory : ItemTintContext::Inventory;
-                uint32_t tintColor = itemTintColorAbgr(&item, pItemDefinition, tintContext);
-
-                // While picking, what stays is dimmed and faded so that the pick stands out.
-                if (sellTrashPicking && !picked)
-                {
-                    const auto scaled = [tintColor](int shift, uint32_t percent)
-                    {
-                        return (((tintColor >> shift) & 0xffu) * percent / 100u) << shift;
-                    };
-                    tintColor = scaled(24, 60) | scaled(16, 40) | scaled(8, 40) | scaled(0, 40);
-                }
-
-                const bgfx::TextureHandle tintedTextureHandle =
-                    view.gameplayUiRuntime().ensureHudTextureColorModulated(*itemTexture, tintColor);
-
                 GameplayScreenRuntime::HudTextureHandle renderedTexture = *itemTexture;
-                if (bgfx::isValid(tintedTextureHandle))
+                if (isShopInventory)
                 {
-                    renderedTexture.textureHandle = tintedTextureHandle;
+                    uint32_t tintColor = shopItemTint(item, *pItemDefinition);
+
+                    // While picking, what stays is dimmed and faded so that the pick stands out.
+                    if (sellTrashPicking && !picked)
+                    {
+                        const auto scaled = [tintColor](int shift, uint32_t percent)
+                        {
+                            return (((tintColor >> shift) & 0xffu) * percent / 100u) << shift;
+                        };
+                        tintColor = scaled(24, 60) | scaled(16, 40) | scaled(8, 40) | scaled(0, 40);
+                    }
+
+                    const bgfx::TextureHandle tintedTextureHandle =
+                        view.gameplayUiRuntime().ensureHudTextureColorModulated(*itemTexture, tintColor);
+
+                    if (bgfx::isValid(tintedTextureHandle))
+                    {
+                        renderedTexture.textureHandle = tintedTextureHandle;
+                    }
                 }
 
                 // What stays loses its rarity glow too: a bright outline would outshine the pick.
@@ -703,6 +691,12 @@ void GameplayHudOverlayRenderer::renderInventoryNestedOverlay(
                 }
 
                 view.submitHudTexturedQuad(renderedTexture, itemRect.x, itemRect.y, itemRect.width, itemRect.height);
+                if (isChestTransfer)
+                {
+                    GameplayHudOverlaySupport::submitItemTintOverlay(
+                        view, *itemTexture, itemRect.x, itemRect.y, itemRect.width, itemRect.height, false,
+                        GameplayHudOverlaySupport::itemStateTint(&item, pItemDefinition, showUnidentified));
+                }
 
                 if (item.stolen)
                 {

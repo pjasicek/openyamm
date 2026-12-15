@@ -116,3 +116,4 @@ steps:
   - console: {line: "actor pets last", expect_contains: "Attack"}
   - advance_runtime: {seconds: 6.0}
   - assert: {ai_trace: {actor_index: last, event: target, target: fiend, min_count: 1, report: true}}
+  - assert: {pet_looks: {damage_dealt_min: 1}}

@@ -1,5 +1,6 @@
 #include "doctest/doctest.h"
 
+#include "game/ui/CharacterDollLayout.h"
 #include "game/ui/UiLayoutManager.h"
 
 #include <yaml-cpp/yaml.h>
@@ -245,6 +246,37 @@ TEST_CASE("Obsidian layout rejects invalid arc geometry")
     {
         OpenYAMM::Game::UiLayoutManager manager;
         CHECK_FALSE(manager.loadLayoutText("invalid.yml", prefix + arc));
+    }
+}
+
+TEST_CASE("character doll shows a single helmet in the chosen view")
+{
+    using namespace OpenYAMM::Game;
+    UiLayoutManager manager;
+    REQUIRE(manager.loadLayoutText("character.yml", loadLayoutSource("assets_dev/engine/ui/gameplay/character.yml")));
+    const auto *pDoll = manager.findElement("CharacterDollHelmetSlot");
+    const auto *pJewelry = manager.findElement("CharacterDollJewelryHelmetSlot");
+    REQUIRE(pDoll);
+    REQUIRE(pJewelry);
+    for (bool hideHelmets : {false, true})
+    {
+        for (const CharacterDollLayout::Slot &target : CharacterDollLayout::Slots)
+        {
+            const auto *pLayout = manager.findElement(target.layoutId(hideHelmets));
+            REQUIRE(pLayout);
+            CHECK(CharacterDollLayout::visibleSlot(pLayout->normalizedId, true, hideHelmets) == target.slot);
+            if (target.pLayoutWithHelmet != nullptr)
+            {
+                CHECK_FALSE(CharacterDollLayout::visibleSlot(pLayout->normalizedId, true, !hideHelmets));
+            }
+        }
+        for (bool jewelryOpen : {false, true})
+        {
+            const auto doll = CharacterDollLayout::visibleSlot(pDoll->normalizedId, jewelryOpen, hideHelmets);
+            const auto jewelry = CharacterDollLayout::visibleSlot(pJewelry->normalizedId, jewelryOpen, hideHelmets);
+            CHECK((doll == EquipmentSlot::Helm) == !hideHelmets);
+            CHECK((jewelry == EquipmentSlot::Helm) == (hideHelmets && jewelryOpen));
+        }
     }
 }
 

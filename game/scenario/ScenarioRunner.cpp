@@ -8379,6 +8379,7 @@ bool assertSummonedPets(
     return success;
 }
 
+// damage_dealt_min and damage_taken_min consume the combat events the graphical view would have drawn.
 // assert pet_looks: {appear_min, appear_max, fade_min, fade_max, death_min, ward_min, areas: {spell: min}, areas_max:
 // {spell: max}, buffs: {spell: min}, report}: how many of the Summoners' looks this game's world played
 // (SummonerPetLooks::Counts): summoning circles, fades (no death's), deaths, wards begun on a body, Summoning spells'
@@ -8397,9 +8398,8 @@ bool assertPetLooks(
         return true;
     }
 
-    const IGameplayWorldRuntime *pWorld =
-        node.IsMap() && ensureRuntimeDriver(context, failures) ? std::as_const(*context.runtimeDriver).worldRuntime()
-                                                               : nullptr;
+    IGameplayWorldRuntime *pWorld =
+        node.IsMap() && ensureRuntimeDriver(context, failures) ? context.runtimeDriver->worldRuntime() : nullptr;
     const SummonerPetLooks::Counts *pCounts = pWorld != nullptr ? pWorld->petLookCounts() : nullptr;
 
     if (pCounts == nullptr)
@@ -8441,6 +8441,24 @@ bool assertPetLooks(
     atLeast("fade_min", pCounts->fade);
     atLeast("death_min", pCounts->death);
     atLeast("ward_min", pCounts->wardHolds);
+    if (node["damage_dealt_min"] || node["damage_taken_min"])
+    {
+        uint32_t dealt = 0;
+        uint32_t taken = 0;
+        for (const GameplayCombatFeedbackEvent &event : pWorld->drainCombatFeedbackEvents())
+        {
+            if (event.petDamage == GameplayCombatFeedbackEvent::PetDamage::Dealt)
+            {
+                dealt += event.damage;
+            }
+            else if (event.petDamage == GameplayCombatFeedbackEvent::PetDamage::Taken)
+            {
+                taken += event.damage;
+            }
+        }
+        atLeast("damage_dealt_min", dealt);
+        atLeast("damage_taken_min", taken);
+    }
 
     for (const auto &[key, count] : {std::pair<const char *, uint32_t>{"appear_max", pCounts->appear},
              std::pair<const char *, uint32_t>{"fade_max", pCounts->fade}})

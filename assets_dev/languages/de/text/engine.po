@@ -103105,6 +103105,17 @@ msgid ""
 msgstr ""
 "Jeder Gegenstand am Boden glitzert schwach weiß, sodass kleine Funde im hohen Gras auffallen. Wertvolle Gegenstände behalten ihre Farben."
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1871 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "Hide helmets"
+msgstr "Helme ausblenden"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1888 assets_dev/engine/ui/menu/settings_catalog.yml:368
+msgid ""
+"Show equipped helmets in the jewelry view instead of on the character."
+msgstr "Getragene Helme in der Schmuckansicht statt auf der Figur anzeigen."
+
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1808 assets_dev/engine/ui/menu/settings_catalog.yml:360
 msgid "Shops as lists"
@@ -103202,6 +103213,17 @@ msgstr "Schwebender Kampftext"
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:212
 msgid "Show damage numbers and combat messages in the world."
 msgstr "Schadenszahlen und Kampfmeldungen in der Welt anzeigen."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:216
+msgid "Pet damage numbers"
+msgstr "Schadenszahlen für Begleiter"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:953 assets_dev/engine/ui/menu/settings_catalog.yml:218
+msgid "Include damage dealt and taken by pets in floating combat text."
+msgstr ""
+"Zeigt im schwebenden Kampftext auch den Schaden an, den Begleiter verursachen und erleiden."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:222

@@ -21,6 +21,7 @@
 #include <cmath>
 #include <filesystem>
 #include <optional>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -1009,6 +1010,50 @@ TEST_CASE("MAW Enlightenment raised on the skills page grows the spell points at
     bindGameRules(nullptr);
 }
 
+TEST_CASE("MAW solo recovery stacks with Onslaught once for real attacks, previews and spells")
+{
+    RulesetOptions options;
+    options.soloRun = true;
+    MawRules rules(options, MawMapLevels{});
+    const GameRules &game = rules.gameRules();
+    ItemTable items;
+    Character hero = member("DeathKnight", 75);
+    hero.speed = 13;
+    std::mt19937 rng(75);
+    CharacterAttackOnMonster context;
+    context.pCharacter = &hero;
+    context.pItemTable = &items;
+    context.pRng = &rng;
+    SpellEntry spell;
+    spell.id = 23;
+    CharacterSpellCast cast;
+    cast.pCaster = &hero;
+    cast.pItemTable = &items;
+    cast.pSpell = &spell;
+    cast.mastery = SkillMastery::Normal;
+
+    const auto check = [&](int expected)
+    {
+        CharacterAttackResult attack;
+        attack.mode = CharacterAttackMode::Melee;
+        attack.canAttack = true;
+        game.combat.resolveCharacterAttack(attack, context);
+        CHECK(attack.recoverySeconds == doctest::Approx(expected / 60.0));
+        CHECK_EQ(game.combat.characterAttackRecoveryTicks(hero, attack.mode, items, nullptr, nullptr).value(), expected);
+        // A Death Knight's cast takes the melee delay, regardless of the spell's table recovery.
+        CHECK_EQ(game.spells.recoveryTicks(cast, 200), expected);
+    };
+    check(85);
+    CHECK_EQ(game.combat.characterAttackRecoveryTicks(hero, CharacterAttackMode::Blaster, items, nullptr, nullptr),
+        std::optional<int>(34));
+    hero.talentState.onslaughtStacks = 30;
+    hero.talentState.onslaughtSeconds = 60;
+    check(65);
+    hero.className = "Sorcerer";
+    spell.id = 2;
+    CHECK_EQ(game.spells.recoveryTicks(cast, 100), 65);
+}
+
 TEST_CASE("MAW one-hero challenge locks new parties only and leaves dedicated solo runs alone")
 {
     ClassMultiplierEntry entry;
@@ -1042,16 +1087,15 @@ TEST_CASE("MAW one-hero challenge locks new parties only and leaves dedicated so
             cast.pCaster = &hero;
             cast.pSpell = &bolt;
             cast.mastery = SkillMastery::Normal;
-            CHECK_EQ(game.spells.recoveryTicks(cast, 100), alone ? 70 : 100);
+            const double multiplier = rules.options().soloRun ? 0.85 : (alone ? 0.7 : 1.0);
+            CHECK_EQ(game.spells.recoveryTicks(cast, 100), int(std::lround(100 * multiplier)));
             // MAW rounds 90 x 1.105 x 0.7 once, to 70. Rounding the 99.45 ticks first would give 69.
             Character ascended = hero;
             ascended.skills["Learning"] = {"Learning", 7, SkillMastery::Expert};
             cast.pCaster = &ascended;
-            CHECK_EQ(game.spells.recoveryTicks(cast, 90), alone ? 70 : 99);
-            const int ticks = mawCharacterAttackDelay(rules, hero, items, CharacterAttackMode::Melee, 0).delay;
-            const int normal = mawCharacterAttackDelay(
-                rules, seed.members.front(), items, CharacterAttackMode::Melee, 0).delay;
-            CHECK_EQ(ticks, alone ? int(std::lround(0.7 * normal)) : normal);
+            CHECK_EQ(game.spells.recoveryTicks(cast, 90), int(std::lround(99.45 * multiplier)));
+            const int ticks = mawCharacterAttackDelay(rules, hero, items, CharacterAttackMode::Melee, 13).delay;
+            CHECK_EQ(ticks, int(std::lround(100 * multiplier)));
         };
         // A pre-existing party of one stays recruitable.
         check(false);

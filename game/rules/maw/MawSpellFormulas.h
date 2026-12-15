@@ -39,7 +39,7 @@ int mawSpellManaCost(
     bool shamanDiscount = false);
 
 // Regular crowd control keeps its own exponential delay, including when Ascension exceeds the school.
-int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill, double oneHeroMultiplier = 1);
+int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill, double recoveryMultiplier = 1);
 
 // A crowd-control spell (CCMAP, CLASSES_SPELLS_SPEC.md §4.1): its duration in game minutes at Grandmaster, its
 // diminishing-returns group (1 is exempt) and its special rules.

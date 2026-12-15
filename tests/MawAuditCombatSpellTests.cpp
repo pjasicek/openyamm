@@ -1453,13 +1453,54 @@ TEST_CASE("Ethric's Staff spares the Lich class only; Horn of Ros and Ghost Ring
 
     for (int minute = 0; minute < 6; ++minute)
     {
-        party.advanceTimedStates(1.9f);
+        party.advanceTimedStates(60.0f);
+        CHECK(party.hasPartyBuff(PartyBuffId::DetectLife));
+        CHECK(party.hasCharacterBuff(2, CharacterBuffId::Preservation));
         world.advanceGameMinutes(1);
         combat.updateCombat(party, world, 0.016f);
         CHECK(party.hasPartyBuff(PartyBuffId::DetectLife));
         CHECK(party.hasCharacterBuff(2, CharacterBuffId::Preservation));
-        CHECK_GT(party.partyBuff(PartyBuffId::DetectLife)->remainingSeconds, 5.9f);
+        CHECK_EQ(party.partyBuff(PartyBuffId::DetectLife)->remainingSeconds, 180.0f);
     }
+}
+
+TEST_CASE("MAW Feather Fall artifacts protect the whole party while worn")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, installedItemData());
+    Party party = auditParty(rules, {auditMember("Knight", 30), auditMember("Cleric", 30)});
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    Character &wearer = *party.member(1);
+    SUBCASE("Hermes' Sandals")
+    {
+        wearer.equipment.boots = 1331;
+    }
+    SUBCASE("Archangel Wings")
+    {
+        wearer.equipment.cloak = 522;
+    }
+    SUBCASE("Lady's Escort")
+    {
+        wearer.equipment.ring2 = 1338;
+    }
+
+    const CombatRules &combat = rules.gameRules().combat;
+    combat.updateCombat(party, world, 0.016f);
+    REQUIRE(party.hasPartyBuff(PartyBuffId::FeatherFall));
+    party.advanceTimedStates(60.0f);
+    REQUIRE(party.hasPartyBuff(PartyBuffId::FeatherFall));
+    world.advanceGameMinutes(1);
+    combat.updateCombat(party, world, 0.016f);
+    REQUIRE(party.hasPartyBuff(PartyBuffId::FeatherFall));
+    CHECK_EQ(party.partyBuff(PartyBuffId::FeatherFall)->remainingSeconds, 180.0f);
+
+    wearer.equipmentRuntime.boots.broken = true;
+    wearer.equipment.cloak = 0;
+    wearer.equipment.ring2 = 0;
+    party.advanceTimedStates(240.0f);
+    world.advanceGameMinutes(4);
+    combat.updateCombat(party, world, 0.016f);
+    CHECK_FALSE(party.hasPartyBuff(PartyBuffId::FeatherFall));
 }
 
 TEST_CASE("A broken Lichs' weapon is no faster (FITM-2-7)")

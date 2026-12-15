@@ -864,12 +864,7 @@ int MawSpellRules::recoveryTicks(const CharacterSpellCast &cast, int tableTicks)
     const bool normalPath = line != "death_knight" && line != "assassin" && spellId != DragonFear
         && (mawSpellCategory(spellId) != MawSpellCategory::CrowdControl || austerity(m_rules));
     const std::optional<double> slower = m_rules.mapAffix(MawMapAffix::PlayerSpellRecovery);
-    const int slowed = int(mawRound(slower && normalPath ? ticks / (1 - *slower / 100) : ticks));
-
-    // A solo run's Onslaught speeds every recovery, a cast's as a weapon attack's (user, 2026-11-18).
-    return m_rules.options().soloRun
-        ? int(std::lround(slowed * MawSoloTalents::attackRecoveryScale(*cast.pCaster)))
-        : slowed;
+    return int(mawRound(slower && normalPath ? ticks / (1 - *slower / 100) : ticks));
 }
 
 double MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTicks) const
@@ -889,11 +884,11 @@ double MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tabl
         return line == "assassin" ? 2 * delay.delay : delay.delay;
     }
 
-    // The one-hero multiplier precedes rounding. Weapon-paced spells already use their reduced attack delay.
-    const double oneHeroMultiplier = m_rules.gameRules().experience.oneHeroChallenge(caster) ? 0.7 : 1;
+    // Apply the recovery multiplier before rounding. Weapon-paced spells already use their reduced attack delay.
+    const double recoveryMultiplier = m_rules.recoveryMultiplier(caster);
     if (spellId == DragonFear)
     {
-        return mawRound(120 * oneHeroMultiplier);
+        return mawRound(120 * recoveryMultiplier);
     }
 
     // Flame Blast takes half again the breath's delay (zzMaw-Stats.lua:237-239).
@@ -908,12 +903,12 @@ double MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tabl
     if (category == MawSpellCategory::CrowdControl && !austerity(m_rules))
     {
         const double rank = mawAscension(m_rules, caster, MawAscensionUse::CastTime).skill;
-        return mawCrowdControlDelay(tableTicks, rank, cast.skillLevel, oneHeroMultiplier);
+        return mawCrowdControlDelay(tableTicks, rank, cast.skillLevel, recoveryMultiplier);
     }
 
     MawSpellDelayInputs inputs;
     inputs.tableDelay = tableTicks;
-    inputs.oneHeroMultiplier = oneHeroMultiplier;
+    inputs.recoveryMultiplier = recoveryMultiplier;
     inputs.speed = sheetOf(cast).speed.actual;
     if (category != MawSpellCategory::Other)
     {

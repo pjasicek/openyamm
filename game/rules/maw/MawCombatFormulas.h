@@ -159,7 +159,7 @@ struct MawSpellDelayInputs
     double buffScale = 1;
     // Special 40 in any weapon slot.
     bool spellSpeedEnchantment = false;
-    double oneHeroMultiplier = 1;
+    double recoveryMultiplier = 1;
 };
 
 // getSpellDelay (§4.3) before class and map multipliers and the final rounding.

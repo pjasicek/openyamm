@@ -1826,8 +1826,26 @@ elements:
         interactive: true
         asset:
           default: obsidian_reading_surface
-        notes: Overlay view for displaying jewleries, gauntles over the doll view
+        notes: Jewelry, gauntlets and optional helmet over the paperdoll
         children:
+        - id: CharacterDollJewelryHelmetSlot
+          anchor: top_left
+          offset_x: 59
+          offset_y: 20
+          width: 56
+          height: 56
+        - id: CharacterDollGauntletsWithHelmetSlot
+          anchor: top_left
+          offset_x: 21
+          offset_y: 82
+          width: 40
+          height: 72
+        - id: CharacterDollAmuletWithHelmetSlot
+          anchor: top_left
+          offset_x: 112
+          offset_y: 82
+          width: 40
+          height: 72
         - id: CharacterDollGauntletsSlot
           anchor: top_left
           offset_x: 21

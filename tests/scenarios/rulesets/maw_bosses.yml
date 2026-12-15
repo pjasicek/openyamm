@@ -22,8 +22,16 @@ steps:
   # GAPS.md L3.1: a Shadow boss (affix 14) of the family takes the blows...
   - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 14}
   - party_attack: {actor_index: last, count: 30, min_hit_rate: 0.2, report: true}
-  # ...a Swapper (affix 9) swaps places with a hostile monster in reach instead, every time (the map has some).
-  - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 9}
+  # Give the Swapper and its partner two clear spots in sight of the party, away from the Shadow boss.
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 161, yaw_degrees: 0}
+  - spawn_actor: {monster_id: 193, x: -8628, y: -11319, z: 161}
+  - spawn_actor: {monster_id: 195, x: -9228, y: -11319, z: 161, boss_affix: 9}
+  # With the party blocking the return spot, neither monster can move and the boss takes the blows.
+  - set_pose: {map: oute3.odm, x: -9218, y: -11319, z: 161, yaw_degrees: 0}
+  - party_attack: {actor_index: last, count: 10, min_hit_rate: 0.2, report: true}
+  - assert: {actor_visible: {actor_index: last, near: {x: -9228, y: -11319, max_distance: 1}}}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: -8492, y: -11319, max_distance: 1}}}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 161, yaw_degrees: 0}
   - party_attack: {actor_index: last, count: 30, max_hit_rate: 0.0, report: true}
   # GAPS.md L3.2: a Broodlord (affix 15) hatches three C-tier Broodlings when it dies.
   - spawn_actor: {monster_id: 195, near_party: true, boss_affix: 15}

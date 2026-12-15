@@ -78288,6 +78288,15 @@ msgid ""
 "Every item on the ground glints faintly white, so small finds show in tall grass. Valuable items keep their colours."
 msgstr ""
 
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1871 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "Hide helmets"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1888 assets_dev/engine/ui/menu/settings_catalog.yml:368
+msgid ""
+"Show equipped helmets in the jewelry view instead of on the character."
+msgstr ""
+
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1808 assets_dev/engine/ui/menu/settings_catalog.yml:360
 msgid "Shops as lists"
 msgstr ""
@@ -78362,6 +78371,14 @@ msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:212
 msgid "Show damage numbers and combat messages in the world."
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:216
+msgid "Pet damage numbers"
+msgstr ""
+
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:953 assets_dev/engine/ui/menu/settings_catalog.yml:218
+msgid "Include damage dealt and taken by pets in floating combat text."
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:222

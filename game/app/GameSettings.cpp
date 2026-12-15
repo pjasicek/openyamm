@@ -1210,6 +1210,11 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "pet_combat_text"))
+    {
+        parseBoolValue(*value, settings.petCombatText);
+    }
+
     for (const auto &[key, pSpeed] : {std::pair{"turn_based_monster_speed", &settings.turnBasedMonsterSpeed},
              std::pair{"turn_based_party_speed", &settings.turnBasedPartySpeed}})
     {
@@ -1532,6 +1537,11 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         {
             settings.formationsEverywhere = parsed;
         }
+    }
+
+    if (const std::optional<std::string> value = getIniValue(document, "gameplay", "hide_helmets"))
+    {
+        parseBoolValue(*value, settings.hideHelmets);
     }
 
     if (const std::optional<std::string> value = getIniValue(document, "gameplay", "shop_list_view"))
@@ -2940,6 +2950,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("keyboard_interaction_depth", std::clamp(settings.keyboardInteractionDepth, 32, 4096));
     serializer.add("mouse_interaction_depth", std::clamp(settings.mouseInteractionDepth, 32, 4096));
     serializer.add("combat_text", boolValue(settings.combatText));
+    serializer.add("pet_combat_text", boolValue(settings.petCombatText));
     serializer.add("combat_log", combatLogModeValue(settings.combatLog));
     serializer.add("language", settings.language);
     serializer.add("turn_based_monster_speed", turnBasedSpeedValue(settings.turnBasedMonsterSpeed));
@@ -2983,6 +2994,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("fast_attack_repeat", boolValue(settings.fastAttackRepeat));
     serializer.add("formations_everywhere", boolValue(settings.formationsEverywhere));
     serializer.add("shop_list_view", boolValue(settings.shopListView));
+    serializer.add("hide_helmets", boolValue(settings.hideHelmets));
     serializer.add("loot_sparkle", boolValue(settings.lootSparkle));
     serializer.add("context_action_popup", boolValue(settings.contextActionPopup));
     serializer.add("rarity_glow", settings.rarityGlow);

@@ -210,6 +210,12 @@ settings:
   name: Floating combat text
   type: toggle
   desc: Show damage numbers and combat messages in the world.
+- id: pet_combat_text
+  section: interface
+  group: Combat messages
+  name: Pet damage numbers
+  type: toggle
+  desc: Include damage dealt and taken by pets in floating combat text.
 - id: combat_log
   section: interface
   group: Combat messages
@@ -354,6 +360,12 @@ settings:
   name: Sparkle on all loot
   type: toggle
   desc: Every item on the ground glints faintly white, so small finds show in tall grass. Valuable items keep their colours.
+- id: hide_helmets
+  section: interface
+  group: Items
+  name: Hide helmets
+  type: toggle
+  desc: Show equipped helmets in the jewelry view instead of on the character.
 - id: shop_list_view
   section: interface
   group: Items

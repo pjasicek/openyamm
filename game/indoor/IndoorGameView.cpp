@@ -1256,7 +1256,7 @@ void IndoorGameView::updateCombatFeedback(float deltaSeconds)
         m_pIndoorSceneRuntime->worldRuntime().drainCombatFeedbackEvents();
     m_gameSession.gameplayScreenRuntime().updateEnemyHealthBars(elapsedSeconds, events);
     m_combatFloatingText.update(
-        elapsedSeconds, events, m_pIndoorSceneRuntime->worldRuntime().mapActorCount(), m_settings.combatText);
+        elapsedSeconds, events, m_pIndoorSceneRuntime->worldRuntime().mapActorCount(), m_settings);
 }
 
 void IndoorGameView::renderCombatFeedbackOverlay(int width, int height)

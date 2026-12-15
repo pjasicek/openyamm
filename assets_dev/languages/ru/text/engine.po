@@ -102926,6 +102926,17 @@ msgid ""
 msgstr ""
 "Все предметы на земле слабо поблескивают белым, чтобы мелкие находки были видны в высокой траве. Ценные предметы сохраняют свои цвета."
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1871 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "Hide helmets"
+msgstr "Скрыть шлемы"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1888 assets_dev/engine/ui/menu/settings_catalog.yml:368
+msgid ""
+"Show equipped helmets in the jewelry view instead of on the character."
+msgstr "Показывать надетые шлемы в окне украшений, а не на персонаже."
+
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1808 assets_dev/engine/ui/menu/settings_catalog.yml:360
 msgid "Shops as lists"
@@ -103023,6 +103034,17 @@ msgstr "Всплывающий боевой текст"
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:212
 msgid "Show damage numbers and combat messages in the world."
 msgstr "Показывать числа урона и боевые сообщения в мире."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:216
+msgid "Pet damage numbers"
+msgstr "Урон питомцев"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:953 assets_dev/engine/ui/menu/settings_catalog.yml:218
+msgid "Include damage dealt and taken by pets in floating combat text."
+msgstr ""
+"Показывать во всплывающем боевом тексте урон, который питомцы наносят и получают."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:222

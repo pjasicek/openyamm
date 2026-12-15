@@ -16,9 +16,11 @@ OpenYAMM uses the initial roster and reserves its Solo checkbox for dedicated So
 |---|---|---|
 | Class base HP and base SP for mana users | Doubled, with normal per-level growth | Existing Solo rules |
 | Skill points from training | Doubled | Existing Solo rules |
-| Attack and spell recovery time | 70%, applied once even for spells paced by a weapon | Existing talents |
+| Attack and spell recovery time | 70% | 85% permanently, divided by 1.30 at full Onslaught |
 | Event, kill and map-clear XP | One of five shares | Existing Solo share |
 | Austerity chance-based crowd control | Triple duration except Stun | Normal duration |
+
+Weapon-paced spells inherit the attack delay, so both modes apply the recovery bonus once.
 
 `MawExperienceRules::prepareNewParty` marks the starting hero. `Party::recruitmentLocked` keeps companions
 out of the party. Accepted companions wait at the Adventurer's Inn. Double-click a portrait, then click

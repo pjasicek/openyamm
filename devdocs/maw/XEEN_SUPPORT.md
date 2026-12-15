@@ -15,7 +15,7 @@ As MM9: every Xeen number MAW uses lives in one hand-edited file,
 `assets_dev/engine/rulesets/maw/worlds/xeen/balance.yml` (read by `MawMapLevels::loadWorldBalance` whenever the world
 is mounted, exactly as MM9's). `tools/maw/xeen_balance.py` checks it and writes what is derived:
 
-- `item_bases.yml` beside it (`MawItemData::loadWorldBases`), the bases of Xeen's ordinary gear (section 6);
+- `item_bases.yml` beside it (`MawItemData::loadWorldBases`), Xeen's ordinary gear and artifact weapons (section 6);
 - `new_game_continents.yml` beside it: Xeen's new-game card with MAW's four new class lines (section 8);
 - `--draft FILE`: the suggested band and madness level of every map from Xeen's acts (section 2);
 - `--review FILE`: the testers' table (act, Standard party and monster levels, band, madness, natives, placed
@@ -238,8 +238,9 @@ as a fifth world, Supreme from any four"; scenario `tests/scenarios/xeen/maw_new
   `[5.375, 3, 1, 0, 0, 1.1]`, `[6, 0, 0, 59, 60, 1.15]` (`GEM_GEAR` in `xeen_balance.py`, `item_bases.yml`).
 - **The armour ladder** (Xeen U-20, 2026-12-01; 12600-12699): each piece has the slot, skill and AC of its `like`
   engine item and takes that item's MAW base unchanged (`xeen_balance.py` reads `source/items.yml` `armour`).
-- **Artifacts and relics** keep their table values and fixed effects, as MAW's own and MM9's; the Slayer Sword (value
-  0, NoDrop) is untouched.
+- **Artifacts and relics** keep their values and fixed effects, including elemental damage on hit. Weapon damage
+  scales at MAW's top rung with party level, using the Xeen dice count and the MAW handedness of the `like` item.
+  These weapons never enter MAW's random artifact pool. The Slayer Sword stays value 0 and NoDrop.
 - **Shops**: Xeen's houses are MM6-MM8 house types (`house_data` rows 4001+), so MAW's shop rules apply as on MM6-MM8;
   `MawItemRules::shopRerollCost` now knows Xeen's houses (continent 6, the Xeen bank). **Loot**: Xeen rolls its own pool
   plus MM6-MM8's (D-80); MAW's loot rules apply unchanged.

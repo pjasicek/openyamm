@@ -333,7 +333,7 @@ double mawSpellDelay(const MawSpellDelayInputs &inputs)
     const double enchantment = inputs.spellSpeedEnchantment ? 1.1 : 1;
     const double armor = 1 + inputs.armorImpairmentPercent / 100;
     return mawRound(inputs.tableDelay / (1 + haste / 100) * mawAscensionRecoveryMultiplier(inputs.ascensionSkill)
-        / hasteDivisor / enchantment * inputs.oneHeroMultiplier) * armor;
+        / hasteDivisor / enchantment * inputs.recoveryMultiplier) * armor;
 }
 
 double MawAusteritySpellFormula::addAscension(double ascensionSkill) const

@@ -126,6 +126,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.combatText ? "true" : "false";
     }
+    if (id == "pet_combat_text")
+    {
+        return settings.petCombatText ? "true" : "false";
+    }
     if (id == "combat_log")
     {
         return combatLogModeValue(settings.combatLog);
@@ -369,6 +373,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     if (id == "shop_list_view")
     {
         return settings.shopListView ? "true" : "false";
+    }
+    if (id == "hide_helmets")
+    {
+        return settings.hideHelmets ? "true" : "false";
     }
     if (id == "loot_sparkle")
     {
@@ -621,13 +629,14 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.petBarStyle = *style;
         return true;
     }
-    if (id == "combat_text")
+    if (id == "combat_text" || id == "pet_combat_text")
     {
         if (value != "true" && value != "false")
         {
             return false;
         }
-        settings.combatText = value == "true";
+        bool &enabled = id == "combat_text" ? settings.combatText : settings.petCombatText;
+        enabled = value == "true";
         return true;
     }
     if (id == "combat_log")
@@ -1102,13 +1111,14 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.formationsEverywhere = value == "true";
         return true;
     }
-    if (id == "shop_list_view")
+    if (id == "shop_list_view" || id == "hide_helmets")
     {
         if (value != "true" && value != "false")
         {
             return false;
         }
-        settings.shopListView = value == "true";
+        bool &enabled = id == "shop_list_view" ? settings.shopListView : settings.hideHelmets;
+        enabled = value == "true";
         return true;
     }
     if (id == "loot_sparkle")

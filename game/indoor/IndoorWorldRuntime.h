@@ -739,6 +739,7 @@ public:
     // Each frame: a pet's death (its fade and sound) and its ward shown while it holds (SummonerPetLooks::Tracker).
     void showPetLooks(float deltaSeconds);
     bool placeMapActorAt(size_t actorIndex, float x, float y, float footZ, int16_t sectorId, bool inAir = false);
+    void applyMapActorPlacement(size_t actorIndex, const IndoorMoveState &state);
     bool setMapActorPositionAt(size_t actorIndex, float x, float y, float z, bool inAir);
     // Where a living actor could stand at (x, y): the blink's checks without the move (blinkMapActorTo). The sight
     // line to keepSightOf starts at its eye eyeBelowTop under the top of its body there (MM9's eye; none: 70 % of its
@@ -747,10 +748,12 @@ public:
     {
         float footZ = 0.0f;
         int16_t sectorId = -1;
+        size_t floorFaceIndex = static_cast<size_t>(-1);
     };
     std::optional<IndoorActorSpot> checkMapActorSpot(size_t actorIndex, float x, float y, float maxHeightChange,
         const std::optional<std::array<float, 3>> &keepSightOf, bool *pBlockedByParty,
-        std::optional<float> eyeBelowTop, int *pSightChecks, const MonsterEntry *pSpawn = nullptr);
+        std::optional<float> eyeBelowTop, int *pSightChecks, const MonsterEntry *pSpawn = nullptr,
+        const MapActorAiState *pSwap = nullptr);
     bool mapKillProgress(MapKillProgress &progress) const override;
     size_t reviveSlainMonsters(float experienceShare) override;
     std::vector<size_t> spawnMonsters(const GameplayMonsterSpawnRequest &request) override;
@@ -1400,7 +1403,7 @@ private:
     void refreshConditionalMonsterRelations();
     // A hit through the actor's shield (GameplayActorShields::applyHit), the ripple at the source's side of the body.
     GameplayActorShieldHit applyActorShieldHit(size_t actorIndex, int damage, ShieldAttackTier shieldTier,
-        const GameplayWorldPoint &source, const ShieldHitModifiers &shieldModifiers = {});
+        const GameplayWorldPoint &source, const ShieldHitModifiers &shieldModifiers = {}, bool fromPet = false);
     // Monster modifiers (MonsterModifiers): blinks per actor step, a true_aim monster's shots, never_staggers.
     void updateActorModifiers(float deltaSeconds);
     bool blinkMapActor(const GameplayActorModifiers::BlinkRequest &request);

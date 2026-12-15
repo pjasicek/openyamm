@@ -27,6 +27,9 @@ steps:
   - assert: {actor_visible: {actor_index: last, hp: 1080}}
   - advance_runtime: {seconds: 30}
   - assert: {actor_visible: {actor_index: last, hp_below: 1051, report_state: true}}
+  - assert: {pet_looks: {damage_dealt_min: 30}}
+  - damage_actor: {actor_index: last-1, by: monster, amount: 5}
+  - assert: {pet_looks: {damage_taken_min: 5}}
   - load_map: {map: 6d17.blv}
   - damage_actor: {all: true, amount: 100000}
   - set_pose: {map: 6d17.blv, x: -3500, y: 6700, z: 0, yaw_degrees: 0, pitch: 0}
@@ -37,3 +40,6 @@ steps:
   - assert: {actor_visible: {actor_index: last, hp: 1080}}
   - advance_runtime: {seconds: 30}
   - assert: {actor_visible: {actor_index: last, hp_below: 1051, report_state: true}}
+  - assert: {pet_looks: {damage_dealt_min: 30}}
+  - damage_actor: {actor_index: last-1, by: monster, amount: 5}
+  - assert: {pet_looks: {damage_taken_min: 5}}

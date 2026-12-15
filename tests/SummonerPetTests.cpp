@@ -193,6 +193,25 @@ std::vector<SummonedPetKind> petKinds(const Party &party)
 }
 }
 
+TEST_CASE("pet damage feedback skips unrelated fights and fully warded hits")
+{
+    std::vector<GameplayCombatFeedbackEvent> events;
+    recordPetDamage(events, false, SummonedPetKind::None, {.bodyDamage = 10}, 20, {});
+    recordPetDamage(events, false, SummonedPetKind::Beast, {.absorbed = true}, 20, {});
+    CHECK(events.empty());
+    recordPetDamage(events, true, SummonedPetKind::None, {.shieldDamage = 8.0f}, 20, {.actorIndex = 5});
+    recordPetDamage(events, false, SummonedPetKind::Fiend, {.bodyDamage = 20}, 20, {.actorIndex = 6});
+    REQUIRE(events.size() == 2);
+    CHECK(events[0].actorIndex == 5);
+    CHECK(events[0].petDamage == GameplayCombatFeedbackEvent::PetDamage::Dealt);
+    CHECK(events[0].shieldDamage == 8);
+    CHECK(events[1].actorIndex == 6);
+    CHECK(events[1].petDamage == GameplayCombatFeedbackEvent::PetDamage::Taken);
+    CHECK(events[1].damage == 20);
+    CHECK(events[1].killed);
+    CHECK_FALSE(events[1].critical);
+}
+
 TEST_CASE("inspecting a pet reveals every section without Identify Monster")
 {
     Party party = summonerParty(SkillMastery::Normal);

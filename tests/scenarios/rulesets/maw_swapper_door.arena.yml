@@ -1,0 +1,9 @@
+name: maw_swapper_door
+world: mm8
+map: d05.blv
+party:
+  position: [64, 896, 0]
+  yaw_degrees: 0
+  invulnerable: true
+monsters:
+  - {monster_id: 226, position: [760, 896, 0]}

@@ -573,6 +573,7 @@ public:
     EventRuntimeState *eventRuntimeState();
     const EventRuntimeState *eventRuntimeState() const;
     const IGameplayWorldRuntime *worldRuntime() const;
+    IGameplayWorldRuntime *worldRuntime();
     // The baked lighting of the outdoor map the party is on, as the world runtime holds it now; null indoors.
     const OutdoorLightingData *outdoorLightingData();
     // The music track the map plays for the party where it stands: its world.yml music area's or the map's own.
@@ -585,7 +586,6 @@ public:
     std::string takeStatusLines();
 
 private:
-    IGameplayWorldRuntime *worldRuntime();
     // The session's entry for the party's actions on the world: a scenario's attack, activation and item use go
     // through it as the game's do.
     PlayerCommands &playerCommands();

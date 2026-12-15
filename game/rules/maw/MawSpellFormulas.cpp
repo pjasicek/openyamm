@@ -78,9 +78,9 @@ int mawSpellManaCost(
         double(MawMaximumManaCost)));
 }
 
-int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill, double oneHeroMultiplier)
+int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSkill, double recoveryMultiplier)
 {
-    return int(mawRound(tableDelay * std::pow(1.015, ascensionSkill - schoolSkill) * oneHeroMultiplier));
+    return int(mawRound(tableDelay * std::pow(1.015, ascensionSkill - schoolSkill) * recoveryMultiplier));
 }
 
 const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)

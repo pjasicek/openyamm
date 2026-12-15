@@ -282,7 +282,8 @@ and `numbers_as_own` (each pet's numbers are those this game works out from its 
 {appear_min, appear_max, fade_min, fade_max, death_min, ward_min, areas: {spell: min}, areas_max: {spell: max}, buffs:
 {spell: min}, report}}` counts the Summoners' looks this game's world played: summoning circles, fades, deaths, wards
 begun on a body, the Summoning spells' bursts (and the class abilities': Thunderclap's cone) and looks on pets by
-spell.
+spell. In headless runs, `pet_looks` with `damage_dealt_min` or `damage_taken_min` checks the total pet damage
+queued for floating text on the current map since the last such check and consumes the queued combat events.
 
 `wait_until: {until: {<assert>}, timeout_runtime_seconds}` runs the game in quarter seconds until the assert holds (at
 most the timeout, 30 s by default), then checks it once more as an `assert` step: a wait for a condition instead of a

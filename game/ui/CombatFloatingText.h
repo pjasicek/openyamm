@@ -11,10 +11,11 @@
 namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
+struct GameSettings;
 struct GameplayCombatFeedbackEvent;
 
-// The damage numbers over struck monsters, shared by the indoor and outdoor views. Every number has one ivory-gold
-// colour and one size; a critical hit pops (it swells, settles larger than a plain hit, holds, then rises and fades)
+// The damage numbers over struck actors, shared by the indoor and outdoor views.
+// A critical hit pops (it swells, settles larger than a plain hit, holds, then rises and fades)
 // and a hit a raised energy shield took whole is shield blue. The numbers on one monster never pile up: the newest
 // starts at the monster and pushes the older ones up above it, so a whole party's volley reads as a column.
 class CombatFloatingText
@@ -29,7 +30,7 @@ public:
     // Ages the numbers and adds one for each hit in `events` on an actor below `actorCount`; with `enabled` off
     // (the combat text setting) it keeps none.
     void update(float deltaSeconds, const std::vector<GameplayCombatFeedbackEvent> &events, size_t actorCount,
-        bool enabled);
+        const GameSettings &settings);
     void render(const GameplayScreenRuntime &screenRuntime, int width, int height,
         const ProjectWorldPoint &project) const;
 

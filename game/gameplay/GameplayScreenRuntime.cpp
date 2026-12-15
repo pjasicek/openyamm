@@ -409,6 +409,10 @@ void GameplayScreenRuntime::updateEnemyHealthBars(
     m_enemyHealthBars.advance(seconds);
     for (const GameplayCombatFeedbackEvent &event : events)
     {
+        if (event.petDamage != GameplayCombatFeedbackEvent::PetDamage::None)
+        {
+            continue;
+        }
         GameplayActorInspectState state;
         if (worldRuntime()->actorInspectState(event.actorIndex, 0, state))
         {
@@ -5659,7 +5663,7 @@ std::string GameplayScreenRuntime::resolveEquippedItemHudTextureName(
     bool hasRightHandWeapon,
     EquipmentSlot slot)
 {
-    if (!isBodyEquipmentVisualSlot(slot))
+    if (!isBodyEquipmentVisualSlot(slot) || (slot == EquipmentSlot::Helm && settingsSnapshot().hideHelmets))
     {
         return itemDefinition.iconName;
     }
@@ -5756,6 +5760,17 @@ std::optional<GameplayResolvedHudLayoutElement> GameplayScreenRuntime::resolveCh
 
     const float iconWidth = static_cast<float>(texture.width) * resolved->scale;
     const float iconHeight = static_cast<float>(texture.height) * resolved->scale;
+
+    if (slot == EquipmentSlot::Helm && settingsSnapshot().hideHelmets)
+    {
+        const float fit = std::min({1.0f, 0.9f * resolved->width / iconWidth, 0.9f * resolved->height / iconHeight});
+        GameplayResolvedHudLayoutElement rect = *resolved;
+        rect.width = iconWidth * fit;
+        rect.height = iconHeight * fit;
+        rect.x += (resolved->width - rect.width) * 0.5f;
+        rect.y += (resolved->height - rect.height) * 0.5f;
+        return rect;
+    }
 
     if (isBodyEquipmentVisualSlot(slot))
     {

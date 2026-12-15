@@ -1,6 +1,7 @@
 #include "game/ui/CombatFloatingText.h"
 
 #include "engine/Localization.h"
+#include "game/app/GameSettings.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/ui/GameplayUiSkin.h"
@@ -19,8 +20,10 @@ constexpr uint32_t opaqueAbgr(uint32_t red, uint32_t green, uint32_t blue)
     return 0xff000000u | (blue << 16) | (green << 8) | red;
 }
 
-// Every hit's number: a warm ivory gold, never white.
+// Ivory gold for the party, mint for a pet's attack and coral for a hit on a pet.
 constexpr uint32_t DamageColor = opaqueAbgr(250, 226, 150);
+constexpr uint32_t PetDealtColor = opaqueAbgr(154, 244, 191);
+constexpr uint32_t PetTakenColor = opaqueAbgr(255, 145, 122);
 // A hit a raised energy shield took whole, apart from body damage.
 constexpr uint32_t ShieldColor = opaqueAbgr(150, 220, 255);
 // A miss: a pale grey word, quieter than a number.
@@ -124,9 +127,9 @@ void CombatFloatingText::clear()
 }
 
 void CombatFloatingText::update(float deltaSeconds, const std::vector<GameplayCombatFeedbackEvent> &events,
-    size_t actorCount, bool enabled)
+    size_t actorCount, const GameSettings &settings)
 {
-    if (!enabled)
+    if (!settings.combatText)
     {
         m_entries.clear();
         return;
@@ -151,7 +154,9 @@ void CombatFloatingText::update(float deltaSeconds, const std::vector<GameplayCo
     {
         const int amount = event.damage > 0 ? event.damage : event.shieldDamage;
 
-        if (event.actorIndex >= actorCount || (amount <= 0 && !event.miss))
+        using PetDamage = GameplayCombatFeedbackEvent::PetDamage;
+        if (event.actorIndex >= actorCount || (amount <= 0 && !event.miss)
+            || (event.petDamage != PetDamage::None && !settings.petCombatText))
         {
             continue;
         }
@@ -170,13 +175,15 @@ void CombatFloatingText::update(float deltaSeconds, const std::vector<GameplayCo
             continue;
         }
 
+        const uint32_t color = event.petDamage == PetDamage::Dealt ? PetDealtColor
+            : event.petDamage == PetDamage::Taken ? PetTakenColor : DamageColor;
         m_entries.push_back(Entry{
             .actorIndex = event.actorIndex,
             .text = std::to_string(amount),
             .origin = {event.x, event.y, GameplayUiSkin::combatDamageTextOriginZ(event.z, event.height)},
             .ageSeconds = 0.0f,
             .durationSeconds = event.critical ? CriticalSeconds : HitSeconds,
-            .colorAbgr = event.damage > 0 ? DamageColor : ShieldColor,
+            .colorAbgr = event.damage > 0 ? color : ShieldColor,
             .critical = event.critical,
         });
     }

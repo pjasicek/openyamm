@@ -9962,6 +9962,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                         // A solo Summoner's talents on a missile by or on one of its pets.
                         const bool actorSource = projectile.sourceKind
                             == GameplayProjectileService::ProjectileState::SourceKind::Actor;
+                        const size_t sourceIndex = actorSource ? actorIndexForActorId(projectile.sourceId)
+                                                               : static_cast<size_t>(-1);
                         const int hitDamage = actorSource && actorHit.actorIndex < m_mapActorAiStates.size()
                             ? summonerPetHitDamage(m_pParty, m_guestBodies, projectile.sourceId,
                                   m_mapActorAiStates[actorHit.actorIndex].actorId, actorHit.damage,
@@ -9976,23 +9978,25 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                                 projectile.damageType,
                                 false),
                             GameplayProjectileService::projectileShieldTier(projectile),
-                            {projectile.sourceX, projectile.sourceY, projectile.sourceZ}).bodyDamage;
+                            {projectile.sourceX, projectile.sourceY, projectile.sourceZ}, {},
+                            sourceIndex < m_mapActorAiStates.size()
+                                && m_mapActorAiStates[sourceIndex].petKind != SummonedPetKind::None).bodyDamage;
                         const int previousHp = targetActor.hp;
                         targetActor.hp =
                             static_cast<int16_t>(
                                 std::max(0, static_cast<int>(targetActor.hp) - appliedDamage));
 
-                        if (projectile.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Actor)
+                        if (actorSource)
                         {
                             if (actorHit.actorIndex < m_mapActorAiStates.size())
                             {
                                 m_mapActorAiStates[actorHit.actorIndex].lastActorAttackerId = projectile.sourceId;
 
-                                spreadPetHitAggro(actorHit.actorIndex, actorIndexForActorId(projectile.sourceId));
+                                spreadPetHitAggro(actorHit.actorIndex, sourceIndex);
                             }
 
                             noteMm9ActorHit(actorHit.actorIndex, ActorAiTargetKind::Actor,
-                                actorIndexForActorId(projectile.sourceId), previousHp - targetActor.hp);
+                                sourceIndex, previousHp - targetActor.hp);
                         }
 
                         if (previousHp > 0 && targetActor.hp <= 0)
@@ -14954,7 +14958,8 @@ GameplayActorShieldHit IndoorWorldRuntime::applyActorShieldHit(
     int damage,
     ShieldAttackTier shieldTier,
     const GameplayWorldPoint &source,
-    const ShieldHitModifiers &shieldModifiers)
+    const ShieldHitModifiers &shieldModifiers,
+    bool fromPet)
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -15016,16 +15021,6 @@ GameplayActorShieldHit IndoorWorldRuntime::applyActorShieldHit(
 
     const int16_t monsterId = resolveIndoorActorStatsId(pMapDeltaData->actors[actorIndex]);
 
-    if (!m_actorShields.active() && !m_actorModifiers.active())
-    {
-        // The damage counts toward the stagger rules (MonsterModifierSet::stagger).
-        if (actorIndex < m_mapActorAiStates.size())
-        {
-            m_actorModifiers.recordDamage(actorIndex, monsterId, m_mapActorAiStates[actorIndex].actorId, damage);
-        }
-
-        return GameplayActorShieldHit{.bodyDamage = damage};
-    }
     GameplayActorShieldHit hit{.bodyDamage = damage};
 
     if (m_actorShields.active())
@@ -15049,9 +15044,17 @@ GameplayActorShieldHit IndoorWorldRuntime::applyActorShieldHit(
     // rules.
     if (actorIndex < m_mapActorAiStates.size())
     {
-        m_actorModifiers.observeHit(actorIndex, monsterId, m_mapActorAiStates[actorIndex].actorId,
-            {source.x, source.y, source.z}, hit.bodyDamage > 0 || hit.shieldDamage > 0.0f, hit.broke);
-        m_actorModifiers.recordDamage(actorIndex, monsterId, m_mapActorAiStates[actorIndex].actorId, hit.bodyDamage);
+        const MapActorAiState &state = m_mapActorAiStates[actorIndex];
+        if (m_actorShields.active() || m_actorModifiers.active())
+        {
+            m_actorModifiers.observeHit(actorIndex, monsterId, state.actorId,
+                {source.x, source.y, source.z}, hit.bodyDamage > 0 || hit.shieldDamage > 0.0f, hit.broke);
+        }
+        m_actorModifiers.recordDamage(actorIndex, monsterId, state.actorId, hit.bodyDamage);
+        const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+        recordPetDamage(m_combatFeedbackEvents, fromPet, actor.petKind, hit, actor.hp,
+            {.actorIndex = actorIndex, .x = state.preciseX, .y = state.preciseY, .z = state.preciseZ,
+                .height = float(state.collisionHeight)});
     }
 
     return hit;
@@ -15713,7 +15716,8 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
     bool *pBlockedByParty,
     std::optional<float> eyeBelowTop,
     int *pSightChecks,
-    const MonsterEntry *pSpawn)
+    const MonsterEntry *pSpawn,
+    const MapActorAiState *pSwap)
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();
 
@@ -15732,18 +15736,31 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
         return std::nullopt;
     }
 
-    const float radius = pSpawn ? pSpawn->radius : std::max<uint16_t>(aiState.collisionRadius, 8);
+    float radius = pSpawn ? pSpawn->radius : std::max<uint16_t>(aiState.collisionRadius, 8);
+    if (pSwap && m_pGameplayActorService)
+    {
+        radius = m_pGameplayActorService->levelCollisionRadius(radius);
+    }
     const float height = pSpawn ? std::max(float(pSpawn->height), radius * 2 + 2)
                                 : std::max<uint16_t>(aiState.collisionHeight, 16);
     RuntimeGeometryCache &geometry = runtimeGeometryCache();
     const std::vector<IndoorVertex> &vertices = geometry.vertices;
-    const IndoorFloorSample originFloor = sampleIndoorFloor(*m_pIndoorMapData, vertices, aiState.preciseX,
-        aiState.preciseY, aiState.preciseZ + 8.0f, 16.0f, 4096.0f, aiState.sectorId, nullptr,
+    // A swap uses the partner's storey. A walker trading with a flyer needs the floor below it.
+    float probeZ;
+    if (pSwap)
+    {
+        probeZ = pSwap->preciseZ;
+    }
+    else
+    {
+        const IndoorFloorSample origin = sampleIndoorFloor(*m_pIndoorMapData, vertices, aiState.preciseX,
+            aiState.preciseY, aiState.preciseZ + 8.0f, 16.0f, 4096.0f, aiState.sectorId, nullptr,
+            &geometry.geometryCache);
+        probeZ = origin.hasFloor ? origin.height : aiState.preciseZ;
+    }
+    const IndoorFloorSample floor = sampleIndoorFloor(*m_pIndoorMapData, vertices, x, y, probeZ + 1.0f,
+        maxHeightChange, pSwap && pSwap->canFly ? 4096.0f : maxHeightChange, std::nullopt, nullptr,
         &geometry.geometryCache);
-    const float originFloorZ = originFloor.hasFloor ? originFloor.height : aiState.preciseZ;
-    // The floor nearest the actor's own height within maxHeightChange, with headroom for the body.
-    const IndoorFloorSample floor = sampleIndoorFloor(*m_pIndoorMapData, vertices, x, y, originFloorZ + 1.0f,
-        maxHeightChange, maxHeightChange, std::nullopt, nullptr, &geometry.geometryCache);
 
     if (!floor.hasFloor || floor.sectorId < 0 || (!aiState.canFly && !floor.isWalkable))
     {
@@ -15765,9 +15782,9 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
         return std::nullopt;
     }
 
-    // A flyer keeps its height above the floor, below the ceiling.
+    const float flightZ = pSwap ? probeZ : floor.height + (aiState.preciseZ - probeZ);
     const float footZ = aiState.canFly
-        ? std::clamp(floor.height + (aiState.preciseZ - originFloorZ), floor.height, floor.height + headroom - height)
+        ? std::clamp(flightZ, floor.height, floor.height + headroom - height)
         : floor.height;
     const std::optional<int16_t> sectorId = findIndoorSectorForPoint(
         *m_pIndoorMapData, vertices, {x, y, footZ + height * 0.5f}, &geometry.geometryCache, false);
@@ -15807,7 +15824,8 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
     {
         const MapActorAiState &other = m_mapActorAiStates[otherIndex];
 
-        if (otherIndex != actorIndex && pMapDeltaData->actors[otherIndex].hp > 0
+        if (otherIndex != actorIndex && &other != pSwap && pMapDeltaData->actors[otherIndex].hp > 0
+            && (pMapDeltaData->actors[otherIndex].attributes & uint32_t(EvtActorAttribute::Invisible)) == 0
             && other.motionState != ActorAiMotionState::Dead
             && overlaps(other.preciseX, other.preciseY, other.preciseZ, float(other.collisionRadius) + 8.0f,
                 float(std::max<uint16_t>(other.collisionHeight, 1))))
@@ -15849,7 +15867,7 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
         ++*pSightChecks;
     }
 
-    if (!hasIndoorCombatLineOfSight(fromCenter, aiState.sectorId, toCenter, *sectorId))
+    if (!pSwap && !hasIndoorCombatLineOfSight(fromCenter, aiState.sectorId, toCenter, *sectorId))
     {
         return std::nullopt;
     }
@@ -15873,7 +15891,7 @@ std::optional<IndoorWorldRuntime::IndoorActorSpot> IndoorWorldRuntime::checkMapA
         }
     }
 
-    return IndoorActorSpot{footZ, *sectorId};
+    return IndoorActorSpot{footZ, *sectorId, floor.faceIndex};
 }
 
 bool IndoorWorldRuntime::placeMapActorAt(
@@ -15887,8 +15905,7 @@ bool IndoorWorldRuntime::placeMapActorAt(
         return false;
     }
 
-    MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
-    MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+    const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
     const float radius = static_cast<float>(std::max<uint16_t>(aiState.collisionRadius, 8));
     const float height = static_cast<float>(std::max<uint16_t>(aiState.collisionHeight, 16));
     IndoorMovementController &movementController = actorMovementController();
@@ -15902,19 +15919,34 @@ bool IndoorWorldRuntime::placeMapActorAt(
         return false;
     }
 
-    aiState.preciseX = x;
-    aiState.preciseY = y;
-    aiState.preciseZ = floating ? footZ : state.footZ;
+    if (floating)
+    {
+        state.footZ = footZ;
+        state.sectorId = sectorId;
+        state.supportFaceIndex = static_cast<size_t>(-1);
+        state.grounded = false;
+    }
+    applyMapActorPlacement(actorIndex, state);
+    return true;
+}
+
+void IndoorWorldRuntime::applyMapActorPlacement(size_t actorIndex, const IndoorMoveState &state)
+{
+    MapDeltaActor &actor = mapDeltaData()->actors[actorIndex];
+    MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+    aiState.preciseX = state.x;
+    aiState.preciseY = state.y;
+    aiState.preciseZ = state.footZ;
     aiState.velocityX = 0.0f;
     aiState.velocityY = 0.0f;
     aiState.velocityZ = 0.0f;
-    aiState.sectorId = floating ? sectorId : state.sectorId;
+    aiState.sectorId = state.sectorId;
     aiState.eyeSectorId = state.eyeSectorId >= 0 ? state.eyeSectorId : aiState.sectorId;
-    aiState.supportFaceIndex = floating ? static_cast<size_t>(-1) : state.supportFaceIndex;
-    aiState.grounded = !floating && state.grounded;
+    aiState.supportFaceIndex = state.supportFaceIndex;
+    aiState.grounded = state.grounded;
     resetIndoorActorCrowdSteeringState(aiState);
     m_actorPathRuntime.resetActor(actorIndex);
-    movementController.updateActorColliderPosition(
+    actorMovementController().updateActorColliderPosition(
         actorIndex,
         aiState.sectorId,
         aiState.preciseX,
@@ -15924,7 +15956,6 @@ bool IndoorWorldRuntime::placeMapActorAt(
     actor.y = static_cast<int>(std::lround(aiState.preciseY));
     actor.z = static_cast<int>(std::lround(aiState.preciseZ));
     actor.sectorId = aiState.sectorId;
-    return true;
 }
 
 bool IndoorWorldRuntime::setMapActorPosition(size_t actorIndex, float x, float y, float z)
@@ -16067,16 +16098,56 @@ bool IndoorWorldRuntime::swapActorPlaces(size_t actorIndex, std::optional<size_t
         return false;
     }
 
-    const MapActorAiState actor = m_mapActorAiStates[actorIndex];
-
     if (otherActorIndex)
     {
-        const MapActorAiState other = m_mapActorAiStates[*otherActorIndex];
-        const bool moved = placeMapActorAt(actorIndex, other.preciseX, other.preciseY, other.preciseZ, other.sectorId);
-        return placeMapActorAt(*otherActorIndex, actor.preciseX, actor.preciseY, actor.preciseZ, actor.sectorId)
-            || moved;
+        if (!partyAttackActorHasLineOfSight(*otherActorIndex))
+        {
+            return false;
+        }
+
+        const auto landing = [&](size_t index, size_t partner) -> std::optional<IndoorMoveState>
+        {
+            const MapActorAiState &target = m_mapActorAiStates[partner];
+            const std::array<float, 3> party = {partyX(), partyY(), partyFootZ() + PartyTargetHeightOffset};
+            const std::optional<IndoorActorSpot> spot = checkMapActorSpot(index, target.preciseX, target.preciseY,
+                16.0f, party, nullptr, std::nullopt, nullptr, nullptr, &target);
+            if (!spot)
+            {
+                return std::nullopt;
+            }
+
+            IndoorMoveState state = {};
+            state.x = target.preciseX;
+            state.y = target.preciseY;
+            state.footZ = spot->footZ;
+            state.sectorId = spot->sectorId;
+            RuntimeGeometryCache &geometry = runtimeGeometryCache();
+            state.eyeSectorId = findIndoorSectorForPoint(*m_pIndoorMapData, geometry.vertices,
+                {state.x, state.y, state.footZ + m_mapActorAiStates[index].collisionHeight},
+                &geometry.geometryCache, false).value_or(state.sectorId);
+            state.grounded = !m_mapActorAiStates[index].canFly;
+            if (state.grounded)
+            {
+                state.supportFaceIndex = spot->floorFaceIndex;
+            }
+            return state;
+        };
+        const std::optional<IndoorMoveState> first = landing(actorIndex, *otherActorIndex);
+        if (!first)
+        {
+            return false;
+        }
+        const std::optional<IndoorMoveState> second = landing(*otherActorIndex, actorIndex);
+        if (!second)
+        {
+            return false;
+        }
+        applyMapActorPlacement(actorIndex, *first);
+        applyMapActorPlacement(*otherActorIndex, *second);
+        return true;
     }
 
+    const MapActorAiState actor = m_mapActorAiStates[actorIndex];
     // The party's body is larger than most monsters': where it would not fit (in a wall, under a floor) the swap
     // does not happen (OY-177).
     if (!m_pPartyRuntime->partyFitsAt(actor.preciseX, actor.preciseY, actor.preciseZ))
@@ -20101,6 +20172,10 @@ bool IndoorWorldRuntime::updatePetBody(
     if (effects.pendingDamage > 0)
     {
         const int bodyDamage = SummoningSpell::absorbByWard(aiState.petWardHp, effects.pendingDamage);
+        recordPetDamage(m_combatFeedbackEvents, false, actor.petKind,
+            {.bodyDamage = std::min(bodyDamage, actor.hp - 1)}, actor.hp,
+            {.actorIndex = *actorIndex, .x = aiState.preciseX, .y = aiState.preciseY, .z = aiState.preciseZ,
+                .height = float(aiState.collisionHeight)});
         actor.hp = std::max(1, actor.hp - bodyDamage);
     }
 
@@ -20948,7 +21023,7 @@ void IndoorWorldRuntime::applyNonPartyAreaDamageToActor(
         actorIndex,
         applyMonsterDamageEventHooks(actorIndex, resolvedMonsterId, damage, damageType, false),
         shieldTier,
-        sourcePoint).bodyDamage;
+        sourcePoint, {}, killerActorId && petBodyIndex(*killerActorId)).bodyDamage;
     const int previousHp = targetActor.hp;
     targetActor.hp = std::max(0, targetActor.hp - appliedDamage);
 
@@ -21418,7 +21493,7 @@ bool IndoorWorldRuntime::applyActorMeleeAttackToMapActor(
             attackRequest.damageType,
             false),
         shieldAttackTierForDamageType(attackRequest.damageType, false),
-        attackRequest.source).bodyDamage;
+        attackRequest.source, {}, sourceActor.petKind != SummonedPetKind::None).bodyDamage;
 
     const int previousHp = targetActor.hp;
     targetActor.hp = std::max(0, targetActor.hp - appliedDamage);

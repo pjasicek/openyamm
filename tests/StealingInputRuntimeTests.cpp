@@ -1,9 +1,64 @@
+#include "game/app/GameSession.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayInteractionController.h"
+#include "tests/PartySpellTestHarness.h"
 
 #include <doctest/doctest.h>
 
 using namespace OpenYAMM::Game;
+
+TEST_CASE("Ctrl click ignores party summons but still steals from ordinary actors")
+{
+    struct World : OpenYAMM::Tests::PartySpellTestWorldRuntime
+    {
+        bool worldInspectModeActive() const override
+        {
+            return true;
+        }
+
+        GameplayWorldHit pickMouseInteractionTarget(const GameplayWorldPickRequest &) override
+        {
+            return {.hasHit = true, .kind = GameplayWorldHitKind::Actor, .actor = GameplayActorTargetHit{0}};
+        }
+
+        bool tryStealFromActor(size_t, uint32_t, uint32_t) override
+        {
+            ++attempts;
+            return true;
+        }
+
+        int attempts = 0;
+    } world;
+    world.addActor({});
+    GameDataRepository data;
+    GameSettings settings;
+    GameSession session;
+    session.bindDataRepository(&data);
+    session.bindActiveWorldRuntime(&world);
+    session.gameplayScreenRuntime().bindSettings(&settings);
+
+    GameplayInputFrame input = {};
+    input.screenWidth = 1600;
+    input.screenHeight = 900;
+    input.pointerX = 600;
+    input.pointerY = 350;
+    input.leftMouseButton.pressed = true;
+    input.leftMouseButton.held = true;
+    input.keyboardHeld[SDL_SCANCODE_LCTRL] = true;
+    const auto click = [&]()
+    {
+        GameplayInteractionController::updateWorldInteractionFrame(session.gameplayScreenState(),
+            session.overlayInteractionState(), session.gameplayScreenRuntime(), session.gameplaySpellService(),
+            input, {}, false);
+    };
+
+    world.actor(0).summonerMemberIndex = 0;
+    click();
+    CHECK_EQ(world.attempts, 0);
+    world.actor(0).summonerMemberIndex = -1;
+    click();
+    CHECK_EQ(world.attempts, 1);
+}
 
 TEST_CASE("Ctrl and left click steal with a free cursor and with mouse look")
 {

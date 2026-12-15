@@ -9,8 +9,8 @@ This tool
     (tools/maw/xeen_pack_reserve.py) was placed against the installed scene; and that `story_empty` names exactly
     the dungeons whose own load events hide every hostile monster once their quest bits are set (MAW offers no
     reset of those: it would bring nothing back);
-  - writes beside it item_bases.yml (MAW bases of Xeen's ordinary gear: the gem gear on the base of the MM6-MM8 item
-    whose picture it wears) and new_game_continents.yml (Xeen's new-game card with MAW's four new class lines, which
+  - writes beside it item_bases.yml (MAW bases of Xeen's gear and artifact weapons)
+    and new_game_continents.yml (Xeen's new-game card with MAW's four new class lines, which
     ruleset.yml puts in place of the world's own card);
   - with --draft FILE writes the suggested bands and madness levels for every map from Xeen's acts (the curve below),
     to compare with or to start balance.yml from;
@@ -44,8 +44,7 @@ QBITS = (110000, 119999)
 # MAW's four new class lines (Seraphim, Death Knight, Shaman, Elementalist: content/character_selection.yml).
 MAW_NEW_CLASSES = [53, 56, 59, 62]
 # Xeen's ordinary gear (U-1: no new equipment but the gem gear, the armour ladder (U-20), the accessories (U-21) and
-# the weapons (U-22), whose pieces take their like-items' bases in item_bases_text); artifacts and relics keep their
-# table values.
+# the weapons (U-22), whose pieces take their like-items' bases in item_bases_text).
 # Each piece: its tier (source/items.yml `crafted.*.tier`, Xeen's normalized MM6-MM8 tier) and its strength, MM9's
 # figures for its strongest pieces: 1.10, 1.15 at the top tier (D-84 MX-6).
 GEM_GEAR = {12540: (4, 1.10), 12541: (5, 1.10), 12542: (5, 1.10), 12543: (6, 1.15)}
@@ -357,7 +356,8 @@ def item_bases_text(version):
     equipped, armour MAW's mean AC of its slot at that rung (between rungs on the line through the neighbours) with the
     slot's reference AC, and its strength (GEM_GEAR)."""
     engine = read_items(ROOT / "assets_dev/engine/data_tables/items.txt")
-    bases = yaml.safe_load((MAW / "data/items.yml").read_text())["bases"]
+    gear = yaml.safe_load((MAW / "data/items.yml").read_text())
+    bases = gear["bases"]
     ladder_values, references = {}, {}
     for item_id, base in bases.items():
         entry = engine.get(item_id)
@@ -415,6 +415,29 @@ def item_bases_text(version):
         base = list(bases[like])
         lines.append(f"  {item_id}: [{', '.join(f'{value:g}' for value in base)}]  # {spec['name']}; MAW base of "
                      f"{like} {engine[like]['Name']}")
+
+    # MAW skips a weapon entirely without a base or artifact row. Halberds take two hands for damage even when
+    # their equip stat is Weapon1or2, so take handedness from the same MAW peer as the ordinary glaives.
+    ordinary = set(GEM_GEAR) | {spec["id"] for spec in armour.values()}
+    peers = {spec["id"]: spec["like"] for spec in source["artifacts"].values()}
+    lines += ["# Top-rung weapons at the party's level, with their own effects and no random drops.", "artifacts:"]
+    for item_id, item in sorted(items.items()):
+        if item["Equip Stat"] not in WEAPONS or item_id in ordinary:
+            continue
+        like = peers.get(item_id)
+        rolled = re.fullmatch(r"([1-9]\d*)[dD][1-9]\d*", item["Mod1"])
+        if not rolled or item["material"] not in ("Artifact", "Relic"):
+            errors.append(f"Xeen weapon {item_id} {item['Name']} has no MAW damage row")
+            continue
+        if like in bases:
+            two_handed = bool(bases[like][2])
+        elif like in gear["artifacts"]:
+            two_handed = gear["artifacts"][like]["two_handed"]
+        else:
+            errors.append(f"Xeen weapon {item_id} {item['Name']} has no MAW peer for {like}")
+            continue
+        lines.append(f"  {item_id}: {{drop: 0, base: weapon, dice: {rolled[1]}, "
+                     f"two_handed: {str(two_handed).lower()}, own_effects: true}}  # {item['Name']}")
     return "\n".join(lines) + "\n", errors
 
 

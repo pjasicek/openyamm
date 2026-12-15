@@ -1442,7 +1442,8 @@ public:
     // eye; none: 70 % of its height); pSightChecks (optional) counts the sight lines tested.
     std::optional<float> checkMapActorSpot(size_t actorIndex, float x, float y, float maxHeightChange,
         const std::optional<std::array<float, 3>> &keepSightOf, bool *pBlockedByParty,
-        std::optional<float> eyeBelowTop, int *pSightChecks, const MonsterEntry *pSpawn = nullptr);
+        std::optional<float> eyeBelowTop, int *pSightChecks, const MonsterEntry *pSpawn = nullptr,
+        const MapActorState *pSwap = nullptr);
     bool mapKillProgress(MapKillProgress &progress) const override;
     std::vector<size_t> spawnMonsters(const GameplayMonsterSpawnRequest &request) override;
     void bindActorAiTrace(ActorAiTrace *pTrace) override;
@@ -1634,7 +1635,8 @@ private:
     void refreshStoryWeather();
     // A hit through the actor's shield (GameplayActorShields::applyHit), the ripple at the source's side of the body.
     GameplayActorShieldHit applyActorShieldHit(size_t actorIndex, int damage, ShieldAttackTier shieldTier,
-        float sourceX, float sourceY, float sourceZ, const ShieldHitModifiers &shieldModifiers = {});
+        float sourceX, float sourceY, float sourceZ, const ShieldHitModifiers &shieldModifiers = {},
+        bool fromPet = false);
     // Monster modifiers (MonsterModifiers): blinks per actor step, a true_aim monster's shots, never_staggers.
     void updateActorModifiers(float deltaSeconds);
     bool blinkMapActor(const GameplayActorModifiers::BlinkRequest &request);

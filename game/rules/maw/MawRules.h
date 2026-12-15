@@ -254,6 +254,8 @@ public:
     // the party in play, for a hit that names none: runtime only, set on every class update.
     double soloMonsterCut() const;
     void setSoloMonsterCut(double cut);
+    // Shared by weapon attacks and spells. Weapon-paced spells inherit it from their attack delay.
+    double recoveryMultiplier(const Character &member) const;
     // The curve the characters train by: MAW's, or in a solo run MAW's with the solo table's experience surcharge
     // (SoloTalentTable::experienceSurcharge). Monster levels and the continent banks always follow MAW's.
     const MawExperienceCurve &characterCurve() const;

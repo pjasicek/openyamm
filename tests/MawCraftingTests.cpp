@@ -9,6 +9,7 @@
 #include "game/party/Party.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/LootFilter.h"
+#include "game/rules/maw/MawCharacterSheet.h"
 #include "game/rules/maw/MawCraftingRules.h"
 #include "game/rules/maw/MawItemRules.h"
 #include "game/rules/maw/MawRules.h"
@@ -17,11 +18,13 @@
 #include "game/tables/MergedBaseTables.h"
 #include "tests/RegressionGameData.h"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <memory>
+#include <random>
 #include <sstream>
 #include <string>
 
@@ -119,7 +122,7 @@ CraftingContext context(int ownerLevel = 200)
 }
 
 // The engine's items with the rows of other worlds the tests below need, as their worlds' items.txt give them:
-// Hesper's Kreegan arms, an artifact and the Sinew Girdle (World:hesper), and MM9's Peasant Belt.
+// Hesper's Kreegan arms, an artifact and the Sinew Girdle, MM9's Peasant Belt and Xeen's items.
 const ItemTable &itemTableWithWorldItems()
 {
     static const ItemTable table = []()
@@ -160,16 +163,21 @@ const ItemTable &itemTableWithWorldItems()
             "11305\thh_kl_sinew_girdle\tSinew Girdle\t700\tBelt\tMisc\t0\t0\t3\t12\tBelt\t28\t0\t0\t0\t0\tA belt."
             "\thesper\thesper:item/sinew_girdle\t11305\tWorld:hesper\n");
         itemRows.insert(itemRows.end(), worldRows.begin(), worldRows.end());
+        const auto xeen = rows(*assetFileSystem.readTextFile("worlds/xeen/data_tables/items.txt"));
+        itemRows.insert(itemRows.end(), xeen.begin(), xeen.end());
         const std::vector<std::vector<std::string>> randomItemRows =
             rows(*assetFileSystem.readTextFile("engine/data_tables/random_items.txt"));
         ItemTable loaded = {};
         REQUIRE(loaded.load(assetFileSystem, itemRows, randomItemRows));
+        std::string error;
+        REQUIRE_MESSAGE(loaded.loadContentEffectRows(
+            rows(*assetFileSystem.readTextFile("worlds/xeen/data_tables/item_effects.txt")), error), error);
         return loaded;
     }();
     return table;
 }
 
-// MAW's items with MM9's bases and Hesper's (rulesets/maw/worlds/hesper/item_bases.yml, written by Hesper's
+// MAW's items with Xeen's bases, MM9's and Hesper's (rulesets/maw/worlds/hesper/item_bases.yml, written by Hesper's
 // build_world.py) for the rows above.
 MawItemData itemDataWithWorldBases()
 {
@@ -177,6 +185,8 @@ MawItemData itemDataWithWorldBases()
     std::string error;
     REQUIRE_MESSAGE(
         data.loadWorldBases(readSource("assets_dev/engine/rulesets/maw/worlds/mm9/item_bases.yml"), error), error);
+    REQUIRE_MESSAGE(
+        data.loadWorldBases(readSource("assets_dev/engine/rulesets/maw/worlds/xeen/item_bases.yml"), error), error);
     const std::string hesperBases =
         "bases:\n"
         "  11201: [6, 1, 0, 0, 0, 1.25]\n"
@@ -295,6 +305,70 @@ TEST_CASE("MM9's artifact, relic and set weapons have MAW damage and keep their 
     // The Bootcamp's Wooden Sword is a plain base item.
     REQUIRE(data.baseItem(WoodenSword) != nullptr);
     CHECK(damageOf(WoodenSword, 1).has_value());
+}
+
+TEST_CASE("Xeen artifact weapons roll MAW damage and Tidebreaker adds its own Water damage")
+{
+    const ItemTable &items = itemTableWithWorldItems();
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, itemDataWithWorldBases());
+    for (const ItemDefinition &item : items.entries())
+    {
+        if (item.packageId != "xeen" || (item.rarity != ItemRarity::Artifact && item.rarity != ItemRarity::Relic)
+            || (!item.equipStat.starts_with("Weapon") && item.equipStat != "Missile"))
+        {
+            continue;
+        }
+
+        CAPTURE(item.itemId);
+        const MawArtifact *pArtifact = rules.itemData().artifact(item.itemId);
+        REQUIRE(pArtifact != nullptr);
+        CHECK(pArtifact->ownEffects);
+        CHECK_EQ(pArtifact->dropWeight, 0);
+        const std::optional<MawWeaponDamage> damage = rules.itemRules().weaponDamage(item, {}, 1);
+        REQUIRE(damage);
+        CHECK_GT(damage->maximum, damage->minimum);
+    }
+
+    REQUIRE(items.get(12818) != nullptr);
+    Character knight;
+    knight.className = "Knight";
+    knight.equipment.mainHand = 12818;
+    knight.skills["Spear"] = {"Spear", 5, SkillMastery::Expert};
+    rules.itemRules().applyEquippedEnchantEffects(*items.get(12818), {}, nullptr, nullptr, knight, knight);
+    CHECK_EQ(knight.magicalBonuses.might, 25);
+    const CharacterCombatRows rows = mawCombatRows(rules, knight, items, {38, 13, 13});
+    CHECK_GT(rows.meleeMinimumDamage, 7);
+    CHECK_GT(rows.meleeMaximumDamage, rows.meleeMinimumDamage);
+
+    std::mt19937 rng(44);
+    ActorRulesetFacts target;
+    target.level = 1;
+    CharacterAttackOnMonster context;
+    context.pCharacter = &knight;
+    context.pItemTable = &items;
+    context.pTargetFacts = &target;
+    context.minimumDamage = rows.meleeMinimumDamage;
+    context.maximumDamage = rows.meleeMaximumDamage;
+    context.pRng = &rng;
+    int low = 21;
+    int high = 0;
+    for (int i = 0; i < 128; ++i)
+    {
+        CharacterAttackResult attack;
+        attack.mode = CharacterAttackMode::Melee;
+        attack.canAttack = true;
+        attack.attackBonus = rows.meleeAttack;
+        rules.gameRules().combat.resolveCharacterAttack(attack, context);
+        if (attack.hit)
+        {
+            const int water = attack.rulesLateDamage[size_t(CombatDamageType::Water)];
+            low = std::min(low, water);
+            high = std::max(high, water);
+        }
+    }
+    CHECK_GE(low, 10);
+    CHECK_LE(high, 20);
+    CHECK_LT(low, high);
 }
 
 TEST_CASE("the Emerald of Power stays on the map's world and never steps down (DECISIONS H-100)")

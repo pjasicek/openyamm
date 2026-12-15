@@ -468,6 +468,7 @@ struct GameSettings
     int keyboardInteractionDepth = 512;
     int mouseInteractionDepth = 512;
     bool combatText = true;
+    bool petCombatText = true;
     // Turn-based combat plays faster by these factors: the monsters' turns, and the party's attacks in flight
     // (GrayFace MM8Patch TurnBasedSpeed and TurnBasedPartySpeed). The party's own movement stage stays at 1.
     float turnBasedMonsterSpeed = 1.0f;
@@ -563,6 +564,7 @@ struct GameSettings
     // The MM6-MM8 shops' buy screens as MM9's merchant list (one row per kind of item, filtered by tabs) instead of the
     // shelf picture (OY-590). MM9's own merchants always use the list.
     bool shopListView = false;
+    bool hideHelmets = false;
     // Items on the ground worth nothing special glint faintly white too, so small loot shows in tall grass (OY-618).
     // Valuable, artifact, quest and coin sparkles do not depend on it.
     bool lootSparkle = true;

@@ -2045,6 +2045,87 @@ bool GameplayHudOverlaySupport::showsCraftPreview(GameplayScreenRuntime &context
     return mode == "always" || (pInput != nullptr && pInput->action(KeyboardAction::ShowCraftableStats).held);
 }
 
+bool GameplayHudOverlaySupport::showsUnidentifiedItems(const GameplayScreenRuntime &context)
+{
+    const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
+    return pInput != nullptr && (pInput->rightMouseButton.held || pInput->action(KeyboardAction::ShowItemStates).held);
+}
+
+uint32_t GameplayHudOverlaySupport::itemStateTint(
+    const InventoryItem *pItem,
+    const ItemDefinition *pDefinition,
+    bool showUnidentified)
+{
+    constexpr uint32_t BrokenItemTintColorAbgr = 0x800000ffu;
+    constexpr uint32_t UnidentifiedItemTintColorAbgr = 0x80ff0000u;
+
+    if (pItem == nullptr || pDefinition == nullptr)
+    {
+        return 0xffffffffu;
+    }
+
+    if (pItem->broken)
+    {
+        return BrokenItemTintColorAbgr;
+    }
+
+    if (showUnidentified && !pItem->identified && ItemRuntime::requiresIdentification(*pDefinition))
+    {
+        return UnidentifiedItemTintColorAbgr;
+    }
+
+    return 0xffffffffu;
+}
+
+void GameplayHudOverlaySupport::submitItemTintOverlay(
+    GameplayScreenRuntime &context,
+    const GameplayHudTextureHandle &texture,
+    float x,
+    float y,
+    float width,
+    float height,
+    bool rotatedCounterClockwise,
+    uint32_t colorAbgr,
+    const GameplayResolvedHudLayoutElement *pClip)
+{
+    if (colorAbgr == 0xffffffffu)
+    {
+        return;
+    }
+
+    const bgfx::TextureHandle tintedTextureHandle =
+        context.gameplayUiRuntime().ensureHudTextureColor(texture, colorAbgr);
+
+    if (!bgfx::isValid(tintedTextureHandle) || tintedTextureHandle.idx == texture.textureHandle.idx)
+    {
+        return;
+    }
+
+    if (pClip != nullptr)
+    {
+        GameplayHudBatchQuad quad;
+        quad.textureHandle = tintedTextureHandle;
+        quad.x = x;
+        quad.y = y;
+        quad.width = width;
+        quad.height = height;
+        GameplayHudOverlaySupport::clipHudQuad(quad, pClip);
+        context.gameplayUiRuntime().submitHudQuadBatch(std::span<const GameplayHudBatchQuad>(&quad, 1));
+        return;
+    }
+
+    GameplayHudTextureHandle tintedTexture = texture;
+    tintedTexture.textureHandle = tintedTextureHandle;
+
+    if (rotatedCounterClockwise)
+    {
+        context.submitHudTexturedQuadRotatedCounterClockwise(tintedTexture, x, y, width, height);
+        return;
+    }
+
+    context.submitHudTexturedQuad(tintedTexture, x, y, width, height);
+}
+
 void GameplayHudOverlaySupport::renderContrabandMark(
     GameplayScreenRuntime &context, float right, float top, float cellSize)
 {

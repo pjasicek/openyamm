@@ -5374,7 +5374,7 @@ void OutdoorWorldRuntime::initialize(
     m_actorShields.bind(&monsterTable.shields(), &monsterTable);
     m_actorModifiers.bind(&monsterTable.modifiers());
     m_blinkDecorationColliders.clear();
-    if (monsterTable.modifiers().hasBlink() && outdoorDecorationCollisionSet)
+    if (outdoorDecorationCollisionSet)
     {
         m_blinkDecorationColliders = outdoorDecorationCollisionSet->colliders;
     }
@@ -7697,7 +7697,8 @@ GameplayActorShieldHit OutdoorWorldRuntime::applyActorShieldHit(
     float sourceX,
     float sourceY,
     float sourceZ,
-    const ShieldHitModifiers &shieldModifiers)
+    const ShieldHitModifiers &shieldModifiers,
+    bool fromPet)
 {
     // An actor script's self:setInvulnerable: nothing reaches it, shield included (an MM9 script's physical
     // immunity: no physical hit). A raised shield (a Ward boss's) still ripples where the hit meets it.
@@ -7754,12 +7755,6 @@ GameplayActorShieldHit OutdoorWorldRuntime::applyActorShieldHit(
 
     const MapActorState &actor = m_mapActors[actorIndex];
 
-    if (!m_actorShields.active() && !m_actorModifiers.active())
-    {
-        // The damage counts toward the stagger rules (MonsterModifierSet::stagger).
-        m_actorModifiers.recordDamage(actorIndex, actor.monsterId, actor.actorId, damage);
-        return GameplayActorShieldHit{.bodyDamage = damage};
-    }
     GameplayActorShieldHit hit{.bodyDamage = damage};
 
     if (m_actorShields.active())
@@ -7773,9 +7768,15 @@ GameplayActorShieldHit OutdoorWorldRuntime::applyActorShieldHit(
     }
 
     // A blinking monster may blink away from the hit (GameplayActorModifiers).
-    m_actorModifiers.observeHit(actorIndex, actor.monsterId, actor.actorId, {sourceX, sourceY, sourceZ},
-        hit.bodyDamage > 0 || hit.shieldDamage > 0.0f, hit.broke);
+    if (m_actorShields.active() || m_actorModifiers.active())
+    {
+        m_actorModifiers.observeHit(actorIndex, actor.monsterId, actor.actorId, {sourceX, sourceY, sourceZ},
+            hit.bodyDamage > 0 || hit.shieldDamage > 0.0f, hit.broke);
+    }
     m_actorModifiers.recordDamage(actorIndex, actor.monsterId, actor.actorId, hit.bodyDamage);
+    recordPetDamage(m_combatFeedbackEvents, fromPet, actor.petKind, hit, actor.currentHp,
+        {.actorIndex = actorIndex, .x = actor.preciseX, .y = actor.preciseY, .z = actor.preciseZ,
+            .height = float(actor.height)});
     return hit;
 }
 
@@ -8010,16 +8011,36 @@ bool OutdoorWorldRuntime::swapActorPlaces(size_t actorIndex, std::optional<size_
         return false;
     }
 
-    const MapActorState actor = m_mapActors[actorIndex];
-
     if (otherActorIndex)
     {
-        const MapActorState other = m_mapActors[*otherActorIndex];
-        placeMapActor(actorIndex, other.preciseX, other.preciseY, other.preciseZ);
-        placeMapActor(*otherActorIndex, actor.preciseX, actor.preciseY, actor.preciseZ);
+        if (!partyAttackActorHasLineOfSight(*otherActorIndex))
+        {
+            return false;
+        }
+
+        const MapActorState &actor = m_mapActors[actorIndex];
+        const MapActorState &other = m_mapActors[*otherActorIndex];
+        const std::array<float, 3> party = {partyX(), partyY(), partyFootZ() + m_partyCollisionHeight * 0.5f};
+        const std::optional<float> first = checkMapActorSpot(actorIndex, other.preciseX, other.preciseY,
+            0.0f, party, nullptr, std::nullopt, nullptr, nullptr, &other);
+        if (!first)
+        {
+            return false;
+        }
+        const std::optional<float> second = checkMapActorSpot(*otherActorIndex, actor.preciseX, actor.preciseY,
+            0.0f, party, nullptr, std::nullopt, nullptr, nullptr, &actor);
+        if (!second)
+        {
+            return false;
+        }
+        const float x = actor.preciseX;
+        const float y = actor.preciseY;
+        placeMapActor(actorIndex, other.preciseX, other.preciseY, *first);
+        placeMapActor(*otherActorIndex, x, y, *second);
         return true;
     }
 
+    const MapActorState actor = m_mapActors[actorIndex];
     // The acting party's place (another player's, whose own game moves it: teleportParty keeps the order).
     const float x = partyX();
     const float y = partyY();
@@ -8884,7 +8905,8 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
     bool *pBlockedByParty,
     std::optional<float> eyeBelowTop,
     int *pSightChecks,
-    const MonsterEntry *pSpawn)
+    const MonsterEntry *pSpawn,
+    const MapActorState *pSwap)
 {
     if (actorIndex >= m_mapActors.size() || m_pOutdoorMapData == nullptr)
     {
@@ -8914,7 +8936,7 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
         return std::nullopt;
     }
 
-    // The floor under the spot: the highest walkable floor no more than maxHeightChange above the actor's own.
+    // Swaps probe below the partner, blinks up to maxHeightChange above the actor's own floor.
     const auto floorAt = [&](float sampleX, float sampleY, float probeZ, bool &onBModel) -> std::optional<float>
     {
         const OutdoorSupportFloorSample support = sampleOutdoorSupportFloor(
@@ -8929,14 +8951,13 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
         return support.height;
     };
     bool originOnBModel = false;
-    const std::optional<float> originFloor = floorAt(actor.preciseX, actor.preciseY, actor.preciseZ + 8.0f,
-        originOnBModel);
-    const float originFloorZ = originFloor.value_or(actor.preciseZ);
+    const float probeZ = pSwap ? pSwap->preciseZ
+        : floorAt(actor.preciseX, actor.preciseY, actor.preciseZ + 8.0f, originOnBModel).value_or(actor.preciseZ);
     bool destinationOnBModel = false;
     const std::optional<float> destinationFloor =
-        floorAt(x, y, originFloorZ + maxHeightChange + 8.0f, destinationOnBModel);
+        floorAt(x, y, probeZ + maxHeightChange + 8.0f, destinationOnBModel);
 
-    if (!destinationFloor || std::abs(*destinationFloor - originFloorZ) > maxHeightChange + 8.0f)
+    if (!destinationFloor || (!pSwap && std::abs(*destinationFloor - probeZ) > maxHeightChange + 8.0f))
     {
         return std::nullopt;
     }
@@ -8949,9 +8970,8 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
         return std::nullopt;
     }
 
-    // A flyer keeps its height above the floor.
-    const float footZ = canFly ? std::max(*destinationFloor, *destinationFloor + (actor.preciseZ - originFloorZ))
-                               : *destinationFloor;
+    const float flightZ = pSwap ? probeZ : *destinationFloor + (actor.preciseZ - probeZ);
+    const float footZ = canFly ? std::max(*destinationFloor, flightZ) : *destinationFloor;
     constexpr float StepClearance = 4.0f;
     std::vector<size_t> faceIndices;
     collectOutdoorFaceCandidates(x - radius, y - radius, x + radius, y + radius, faceIndices);
@@ -9000,7 +9020,7 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
     {
         const MapActorState &other = m_mapActors[otherIndex];
 
-        if (otherIndex != actorIndex && !other.isDead && other.currentHp > 0
+        if (otherIndex != actorIndex && &other != pSwap && !other.isInvisible && !other.isDead && other.currentHp > 0
             && overlaps(other.preciseX, other.preciseY, other.preciseZ, float(other.radius) + 8.0f,
                 float(std::max<uint16_t>(other.height, 1))))
         {
@@ -9040,7 +9060,7 @@ std::optional<float> OutdoorWorldRuntime::checkMapActorSpot(
         ++*pSightChecks;
     }
 
-    if (!hasClearOutdoorLineOfSight(fromCenter, toCenter))
+    if (!pSwap && !hasClearOutdoorLineOfSight(fromCenter, toCenter))
     {
         return std::nullopt;
     }
@@ -20559,8 +20579,8 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
     }
 
     // A solo Summoner's talents on a hit by or on one of its pets (Mark Prey, Iron Hide, the bond meter).
-    if (pSourceActor != nullptr
-        && (pSourceActor->petKind != SummonedPetKind::None || actor.petKind != SummonedPetKind::None))
+    const bool fromPet = pSourceActor != nullptr && pSourceActor->petKind != SummonedPetKind::None;
+    if (pSourceActor != nullptr && (fromPet || actor.petKind != SummonedPetKind::None))
     {
         damage = summonerPetHitDamage(m_pParty, m_guestBodies, pSourceActor->actorId, actor.actorId,
             damage, damageType, !melee);
@@ -20575,7 +20595,7 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
         pSourceActor != nullptr ? pSourceActor->preciseY : actor.preciseY,
         pSourceActor != nullptr
             ? pSourceActor->preciseZ + static_cast<float>(pSourceActor->height) * 0.5f
-            : actor.preciseZ + static_cast<float>(actor.height) * 0.5f).bodyDamage;
+            : actor.preciseZ + static_cast<float>(actor.height) * 0.5f, {}, fromPet).bodyDamage;
     const int previousHp = actor.currentHp;
     actor.currentHp = std::max(0, actor.currentHp - damage);
 
@@ -20595,7 +20615,7 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
     }
 
     // A pet's hit spreads aggro as a party blow does, no wider.
-    if (pSourceActor != nullptr && pSourceActor->petKind != SummonedPetKind::None && !actor.usesMm9ActorRules)
+    if (fromPet && !actor.usesMm9ActorRules)
     {
         aggroNearbyMapActorFaction(actorIndex, !actor.hostileToParty || actor.angeredByParty,
             pSourceActor->preciseX, pSourceActor->preciseY, pSourceActor->preciseZ);
@@ -20604,8 +20624,7 @@ bool OutdoorWorldRuntime::applyMonsterAttackToMapActor(
     if (actor.currentHp <= 0)
     {
         // A pet's kill is the party's (quests, bounties, statistics and the ruleset's map progress count it).
-        const bool petKill = previousHp > 0 && pSourceActor != nullptr && pSourceActor != &actor
-            && pSourceActor->petKind != SummonedPetKind::None;
+        const bool petKill = previousHp > 0 && fromPet && pSourceActor != &actor;
         actor.killedByParty = actor.killedByParty || petKill;
         beginOutdoorActorDeath(actorIndex);
         const float sourceX = pSourceActor != nullptr ? pSourceActor->preciseX : actor.preciseX;
@@ -25257,6 +25276,10 @@ bool OutdoorWorldRuntime::updatePetBody(
     if (effects.pendingDamage > 0)
     {
         const int bodyDamage = SummoningSpell::absorbByWard(actor.petWardHp, effects.pendingDamage);
+        recordPetDamage(m_combatFeedbackEvents, false, actor.petKind,
+            {.bodyDamage = std::min(bodyDamage, actor.currentHp - 1)}, actor.currentHp,
+            {.actorIndex = *actorIndex, .x = actor.preciseX, .y = actor.preciseY, .z = actor.preciseZ,
+                .height = float(actor.height)});
         actor.currentHp = std::max(1, actor.currentHp - bodyDamage);
     }
 

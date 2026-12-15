@@ -1,0 +1,26 @@
+id: rulesets.maw_swapper_door
+title: A Swapper can only exchange with the Dragonfly after the temple door opens
+world: mm8
+mode: faithful
+tags: [mm8, maw, actors]
+steps:
+  - new_game_flow:
+      start_map: d05.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        members:
+          - {name: Tester, class: Knight, level: 1, skills: [], equipment: {}}
+  - ai_arena: {path: maw_swapper_door.arena.yml}
+  - console: {line: "actor immobile last on"}
+  # The Dragonfly is in the closed alcove at Couatl spawn 2. The party must be able to shoot the swap target.
+  - spawn_actor: {monster_id: 96, x: 300, y: 896, z: 0, boss_affix: 9}
+  - party_attack: {actor_index: last, count: 15, min_hit_rate: 0.1, report: true}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: 760, y: 896, max_distance: 1}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 760, y: 896, min_distance: 300}}}
+  - console: {line: "actor immobile last on"}
+  - set_pose: {map: d05.blv, x: -340, y: 896, z: 0, yaw_degrees: 0}
+  - execute_event: {id: 12}
+  - advance_runtime: {seconds: 6}
+  - set_pose: {map: d05.blv, x: 64, y: 896, z: 0, yaw_degrees: 0}
+  - lua_event: {source: "assert(evt.LineOfSight(64,896,64,760,896,80))"}
+  - party_attack: {actor_index: last, count: 15, max_hit_rate: 0, report: true}

@@ -475,7 +475,7 @@ elements:
     - id: SettingsInterfaceGroup3
       anchor: top_left
       offset_x: 0.0
-      offset_y: 470.1033
+      offset_y: 509.0286
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -492,7 +492,7 @@ elements:
     - id: SettingsInterfaceGroup4
       anchor: top_left
       offset_x: 0.0
-      offset_y: 655.6712
+      offset_y: 694.5965
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -509,7 +509,7 @@ elements:
     - id: SettingsInterfaceGroup5
       anchor: top_left
       offset_x: 0.0
-      offset_y: 864.2727
+      offset_y: 903.198
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -526,7 +526,7 @@ elements:
     - id: SettingsInterfaceGroup6
       anchor: top_left
       offset_x: 0.0
-      offset_y: 1134.8331
+      offset_y: 1173.7584
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -543,7 +543,7 @@ elements:
     - id: SettingsInterfaceGroup7
       anchor: top_left
       offset_x: 0.0
-      offset_y: 1354.9514
+      offset_y: 1432.802
       width: 525.3333
       height: 18.1333
       z_index: 10
@@ -923,10 +923,56 @@ elements:
       asset:
         default: hud_x2/menus/omenu_toggle_off.png
         selected: hud_x2/menus/omenu_toggle_on.png
-    - id: SettingsInterfaceCombatLogLabel
+    - id: SettingsInterfacePetCombatTextLabel
       anchor: top_left
       offset_x: 1.6
       offset_y: 376.4692
+      width: 435.7333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Pet damage numbers
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfacePetCombatTextDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 392.6777
+      width: 435.7333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Include damage dealt and taken by pets in floating combat text.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfacePetCombatTextControl
+      anchor: top_left
+      offset_x: 453.3333
+      offset_y: 374.2528
+      width: 70.4
+      height: 32.158
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_toggle_off.png
+        selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsInterfaceCombatLogLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 415.3945
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -943,7 +989,7 @@ elements:
     - id: SettingsInterfaceCombatLogDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 392.6777
+      offset_y: 431.603
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -961,7 +1007,7 @@ elements:
     - id: SettingsInterfaceCombatLogControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 384.3569
+      offset_y: 423.2822
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -980,7 +1026,7 @@ elements:
     - id: SettingsInterfaceShowHitsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 426.9113
+      offset_y: 465.8366
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -997,7 +1043,7 @@ elements:
     - id: SettingsInterfaceShowHitsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 443.1198
+      offset_y: 482.0451
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1014,7 +1060,7 @@ elements:
     - id: SettingsInterfaceShowHitsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 424.6949
+      offset_y: 463.6202
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1026,7 +1072,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 495.7033
+      offset_y: 534.6286
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1043,7 +1089,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 511.9118
+      offset_y: 550.8371
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1060,7 +1106,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarsControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 497.8326
+      offset_y: 536.7579
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1079,7 +1125,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarValuesLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 534.6286
+      offset_y: 573.5539
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1096,7 +1142,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarValuesDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 550.8371
+      offset_y: 589.7624
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1113,7 +1159,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarValuesControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 536.7579
+      offset_y: 575.6832
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1132,7 +1178,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarDamageTrailLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 573.5539
+      offset_y: 612.4792
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1149,7 +1195,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarDamageTrailDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 589.7624
+      offset_y: 628.6877
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1166,7 +1212,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarDamageTrailControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 571.3376
+      offset_y: 610.2629
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1178,7 +1224,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarEffectsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 612.4792
+      offset_y: 651.4045
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1195,7 +1241,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarEffectsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 628.6877
+      offset_y: 667.613
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1212,7 +1258,7 @@ elements:
     - id: SettingsInterfaceEnemyHealthBarEffectsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 610.2629
+      offset_y: 649.1882
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1224,7 +1270,7 @@ elements:
     - id: SettingsInterfaceQuestMarkersLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 681.2712
+      offset_y: 720.1965
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1241,7 +1287,7 @@ elements:
     - id: SettingsInterfaceQuestMarkersDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 697.4797
+      offset_y: 736.405
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1258,7 +1304,7 @@ elements:
     - id: SettingsInterfaceQuestMarkersControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 679.0549
+      offset_y: 717.9802
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1270,7 +1316,7 @@ elements:
     - id: SettingsInterfaceMapStyleLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 720.1965
+      offset_y: 759.1218
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1287,7 +1333,7 @@ elements:
     - id: SettingsInterfaceMapStyleDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 736.405
+      offset_y: 775.3303
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -1305,7 +1351,7 @@ elements:
     - id: SettingsInterfaceMapStyleControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 728.0842
+      offset_y: 767.0095
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1324,7 +1370,7 @@ elements:
     - id: SettingsInterfaceIndoorMinimapArrowLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 770.6386
+      offset_y: 809.5639
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1341,7 +1387,7 @@ elements:
     - id: SettingsInterfaceIndoorMinimapArrowDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 786.8471
+      offset_y: 825.7724
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -1358,7 +1404,7 @@ elements:
     - id: SettingsInterfaceIndoorMinimapArrowControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 778.5263
+      offset_y: 817.4516
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1377,7 +1423,7 @@ elements:
     - id: SettingsInterfaceContextActionPopupLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 821.0807
+      offset_y: 860.006
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1394,7 +1440,7 @@ elements:
     - id: SettingsInterfaceContextActionPopupDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 837.2892
+      offset_y: 876.2145
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1411,7 +1457,7 @@ elements:
     - id: SettingsInterfaceContextActionPopupControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 818.8644
+      offset_y: 857.7897
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1423,7 +1469,7 @@ elements:
     - id: SettingsInterfacePartyFrameLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 889.8727
+      offset_y: 928.798
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1440,7 +1486,7 @@ elements:
     - id: SettingsInterfacePartyFrameDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 906.0812
+      offset_y: 945.0065
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1457,7 +1503,7 @@ elements:
     - id: SettingsInterfacePartyFrameControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 887.6564
+      offset_y: 926.5817
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1469,7 +1515,7 @@ elements:
     - id: SettingsInterfaceItemButtonsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 928.798
+      offset_y: 967.7233
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1486,7 +1532,7 @@ elements:
     - id: SettingsInterfaceItemButtonsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 945.0065
+      offset_y: 983.9318
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1503,7 +1549,7 @@ elements:
     - id: SettingsInterfaceItemButtonsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 932.3401
+      offset_y: 971.2654
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1515,7 +1561,7 @@ elements:
     - id: SettingsInterfaceQuickItemRingsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 979.2401
+      offset_y: 1018.1654
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1532,7 +1578,7 @@ elements:
     - id: SettingsInterfaceQuickItemRingsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 995.4486
+      offset_y: 1034.3739
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1549,7 +1595,7 @@ elements:
     - id: SettingsInterfaceQuickItemRingsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 982.7822
+      offset_y: 1021.7075
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1561,7 +1607,7 @@ elements:
     - id: SettingsInterfacePetBarStyleLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1029.6822
+      offset_y: 1068.6075
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1578,7 +1624,7 @@ elements:
     - id: SettingsInterfacePetBarStyleDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1045.8907
+      offset_y: 1084.816
       width: 395.2
       height: 34.5504
       z_index: 10
@@ -1596,7 +1642,7 @@ elements:
     - id: SettingsInterfacePetBarStyleControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 1043.3283
+      offset_y: 1082.2536
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1615,7 +1661,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1091.6411
+      offset_y: 1130.5664
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1632,7 +1678,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1107.8496
+      offset_y: 1146.7749
       width: 435.7333
       height: 11.5168
       z_index: 10
@@ -1649,7 +1695,7 @@ elements:
     - id: SettingsInterfacePotionExpiryWarningsControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1089.4248
+      offset_y: 1128.3501
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1661,7 +1707,7 @@ elements:
     - id: SettingsInterfaceRarityGlowLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1160.4331
+      offset_y: 1199.3584
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1678,7 +1724,7 @@ elements:
     - id: SettingsInterfaceRarityGlowDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1176.6416
+      offset_y: 1215.5669
       width: 395.2
       height: 11.5168
       z_index: 10
@@ -1695,7 +1741,7 @@ elements:
     - id: SettingsInterfaceRarityGlowControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 1162.5624
+      offset_y: 1201.4877
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1714,7 +1760,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1199.3584
+      offset_y: 1238.2837
       width: 395.2
       height: 14.0752
       z_index: 10
@@ -1731,7 +1777,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1215.5669
+      offset_y: 1254.4922
       width: 395.2
       height: 23.0336
       z_index: 10
@@ -1749,7 +1795,7 @@ elements:
     - id: SettingsInterfaceCraftPreviewControl
       anchor: top_left
       offset_x: 412.8
-      offset_y: 1207.2461
+      offset_y: 1246.1714
       width: 110.9333
       height: 23.4667
       z_index: 10
@@ -1768,7 +1814,7 @@ elements:
     - id: SettingsInterfaceLootSparkleLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1249.8005
+      offset_y: 1288.7258
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1785,7 +1831,7 @@ elements:
     - id: SettingsInterfaceLootSparkleDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1266.009
+      offset_y: 1304.9343
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1803,7 +1849,53 @@ elements:
     - id: SettingsInterfaceLootSparkleControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1253.3426
+      offset_y: 1292.2679
+      width: 70.4
+      height: 32.158
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_toggle_off.png
+        selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsInterfaceHideHelmetsLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1339.1679
+      width: 435.7333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Hide helmets
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsInterfaceHideHelmetsDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 1355.3764
+      width: 435.7333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Show equipped helmets in the jewelry view instead of on the character.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsInterfaceHideHelmetsControl
+      anchor: top_left
+      offset_x: 453.3333
+      offset_y: 1336.9516
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1815,7 +1907,7 @@ elements:
     - id: SettingsInterfaceShopListViewLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1300.2426
+      offset_y: 1378.0932
       width: 435.7333
       height: 14.0752
       z_index: 10
@@ -1832,7 +1924,7 @@ elements:
     - id: SettingsInterfaceShopListViewDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1316.4511
+      offset_y: 1394.3017
       width: 435.7333
       height: 23.0336
       z_index: 10
@@ -1850,7 +1942,7 @@ elements:
     - id: SettingsInterfaceShopListViewControl
       anchor: top_left
       offset_x: 453.3333
-      offset_y: 1303.7847
+      offset_y: 1381.6353
       width: 70.4
       height: 32.158
       z_index: 10
@@ -1862,7 +1954,7 @@ elements:
     - id: SettingsInterfaceSoloWeaponScaleLabel
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1380.5514
+      offset_y: 1458.402
       width: 382.9333
       height: 14.0752
       z_index: 10
@@ -1879,7 +1971,7 @@ elements:
     - id: SettingsInterfaceSoloWeaponScaleDescription
       anchor: top_left
       offset_x: 1.6
-      offset_y: 1396.7599
+      offset_y: 1474.6105
       width: 382.9333
       height: 23.0336
       z_index: 10
@@ -1896,7 +1988,7 @@ elements:
     - id: SettingsInterfaceSoloWeaponScaleControl
       anchor: top_left
       offset_x: 400.5333
-      offset_y: 1392.1724
+      offset_y: 1470.0231
       width: 88.5333
       height: 16.0
       z_index: 10
@@ -1905,7 +1997,7 @@ elements:
     - id: SettingsInterfaceSoloWeaponScaleValue
       anchor: top_left
       offset_x: 497.0666
-      offset_y: 1394.3058
+      offset_y: 1472.1564
       width: 26.6667
       height: 11.7333
       z_index: 10

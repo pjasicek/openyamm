@@ -1708,7 +1708,9 @@ MawAttackDelay mawCharacterAttackDelay(
             || (pMainHand != nullptr && pMainHand->skillGroup == "Blaster")
             || (pOffHand != nullptr && pOffHand->skillGroup == "Blaster")))
     {
-        return {mawMapAffixAttackDelay(rules, 40), 0.4};
+        // The regular one-hero challenge keeps MAW's fixed blaster delay.
+        const int ticks = mawMapAffixAttackDelay(rules, 40);
+        return {rules.options().soloRun ? int(mawRound(ticks * rules.recoveryMultiplier(character))) : ticks, 0.4};
     }
 
     if (mode == CharacterAttackMode::DragonBreath)
@@ -1841,9 +1843,9 @@ MawAttackDelay mawCharacterAttackDelay(
     // keep their pace and hit for their share instead (user, 2026-12-08).
 
     delay.delay = mawMapAffixAttackDelay(rules, delay.delay);
-    if (rules.gameRules().experience.oneHeroChallenge(character))
+    if (const double multiplier = rules.recoveryMultiplier(character); multiplier != 1.0)
     {
-        delay.delay = std::max(1, int(mawRound(delay.delay * 0.7)));
+        delay.delay = std::max(1, int(mawRound(delay.delay * multiplier)));
     }
     return delay;
 }
@@ -2026,11 +2028,9 @@ std::optional<int> MawCombatRules::characterAttackRecoveryTicks(
     const SpecialItemEnchantTable *pSpecialTable) const
 {
     const CharacterSheetSummary sheet = characterSheet(character, &itemTable, pStandardTable, pSpecialTable);
-    const int delay = mawCharacterAttackDelay(
+    return mawCharacterAttackDelay(
         m_rules, character, itemTable, mode, sheet.speed.actual, m_rules.auraSkill(5, &character))
         .delay;
-    // A solo run's Frenzy talent shortens weapon attacks' recovery while it lasts.
-    return m_rules.options().soloRun ? int(std::lround(delay * MawSoloTalents::attackRecoveryScale(character))) : delay;
 }
 
 void MawCombatRules::resolveCharacterAttack(
@@ -2180,6 +2180,13 @@ void MawCombatRules::resolveCharacterAttack(
 
             attack.rulesElementalDamage.fire +=
                 int(weaponFireAuraDamage(m_rules, character, weapon, true, context.partyCount) * enchantCrit());
+
+            // World artifacts can give fixed elemental rolls in item_effects alongside MAW's scaled on-hit effects.
+            for (const ItemElementalDamage &element : weapon.pItem->contentEffect.elementalDamage)
+            {
+                attack.rulesLateDamage[size_t(artifactHitType(element.element))] +=
+                    std::uniform_int_distribution<int>(element.minimum, element.maximum)(*context.pRng);
+            }
 
             if (const std::optional<MawEnchantRange> range = artifactHitRange(
                     m_rules, character, *context.pItemTable, weapon, context.targetKindFlags, context.partyCount))
@@ -2427,6 +2434,11 @@ MawPowerReport mawPowerReport(
         for (const HeldWeapon &weapon : weapons)
         {
             damage += weaponFireAuraDamage(rules, character, weapon, true, partyCount);
+
+            for (const ItemElementalDamage &element : weapon.pItem->contentEffect.elementalDamage)
+            {
+                damage += (element.minimum + element.maximum) / 2.0;
+            }
 
             if (const std::optional<std::pair<CombatDamageType, double>> enchant =
                     weaponEnchantDamage(rules, character, itemTable, weapon, false, partyCount, nullptr))
@@ -3438,9 +3450,7 @@ void MawCombatRules::updateArtifacts(Party &party, IGameplayWorldRuntime &world)
         }
     }
 
-    // Every 2 seconds (a game minute): the Horn of Ros, carried by anyone, keeps Detect Life on the party and the Ghost
-    // Ring Preservation on its wearer (zzzMaw_Artifacts.lua:728-794). The table's other buffs are Standard's powers of
-    // those artifacts (half missile damage for Shield, armour class for Stoneskin, water walking).
+    // Refresh artifact buffs every game minute (zzzMaw_Artifacts.lua, artifactPartyBuffs and refreshBuff).
     if (m_artifactBuffMinutes < 0 || now - m_artifactBuffMinutes >= 1 || now < m_artifactBuffMinutes)
     {
         m_artifactBuffMinutes = now;
@@ -3453,21 +3463,31 @@ void MawCombatRules::updateArtifacts(Party &party, IGameplayWorldRuntime &world)
 
         // Each tick the buff lasts at least three game minutes more, at Master power 3 unless it is stronger, so it
         // never lapses while the item is held (refreshBuff, zzzMaw_Artifacts.lua:755-762, ITM-A9).
-        constexpr float BuffSeconds = 6.0f;
+        constexpr float BuffSeconds = 3 * 60.0f;
         constexpr int BuffPower = 3;
-        const PartyBuffState *pDetectLife = party.partyBuff(PartyBuffId::DetectLife);
+        const auto refreshPartyBuff = [&party](PartyBuffId id, SpellId spell)
+        {
+            if (const PartyBuffState *pBuff = party.partyBuff(id); pBuff != nullptr && pBuff->power >= BuffPower)
+            {
+                party.applyPartyBuff(id, BuffSeconds, pBuff->power, pBuff->spellId, pBuff->skillLevel,
+                    pBuff->skillMastery, pBuff->casterMemberIndex);
+            }
+            else
+            {
+                party.applyPartyBuff(
+                    id, BuffSeconds, BuffPower, spellIdValue(spell), BuffPower, SkillMastery::Master, 0);
+            }
+        };
 
-        if (horn && pDetectLife != nullptr && pDetectLife->active() && pDetectLife->power >= BuffPower)
+        if (horn)
         {
-            const PartyBuffState held = *pDetectLife;
-            party.applyPartyBuff(PartyBuffId::DetectLife, std::max(held.remainingSeconds, BuffSeconds), held.power,
-                held.spellId, held.skillLevel, held.skillMastery, held.casterMemberIndex);
+            refreshPartyBuff(PartyBuffId::DetectLife, SpellId::DetectLife);
         }
-        else if (horn)
+
+        if (std::any_of(party.members().begin(), party.members().end(),
+                [](const Character &member) { return mawWornItemCount(member, {522, 1331, 1338}) > 0; }))
         {
-            const float remaining = pDetectLife != nullptr ? pDetectLife->remainingSeconds : 0.0f;
-            party.applyPartyBuff(PartyBuffId::DetectLife, std::max(remaining, BuffSeconds), BuffPower,
-                spellIdValue(SpellId::DetectLife), BuffPower, SkillMastery::Master, 0);
+            refreshPartyBuff(PartyBuffId::FeatherFall, SpellId::FeatherFall);
         }
 
         for (size_t index = 0; index < party.members().size(); ++index)

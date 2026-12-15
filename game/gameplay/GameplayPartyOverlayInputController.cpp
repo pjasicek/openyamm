@@ -20,6 +20,7 @@
 #include "game/items/InventoryBags.h"
 #include "game/ui/GameplayBattleOrders.h"
 #include "game/ui/GameplayClassInfoHeader.h"
+#include "game/ui/CharacterDollLayout.h"
 #include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/InventoryBagOverview.h"
 #include "game/items/InventoryItemUseRuntime.h"
@@ -258,39 +259,6 @@ struct CharacterSkillUiData
     std::vector<CharacterSkillUiRow> miscRows;
     std::vector<CharacterSkillUiRow> techRows;
 };
-
-bool isJewelryOverlayEquipmentSlot(EquipmentSlot slot)
-{
-    switch (slot)
-    {
-    case EquipmentSlot::Gauntlets:
-    case EquipmentSlot::Amulet:
-    case EquipmentSlot::Ring1:
-    case EquipmentSlot::Ring2:
-    case EquipmentSlot::Ring3:
-    case EquipmentSlot::Ring4:
-    case EquipmentSlot::Ring5:
-    case EquipmentSlot::Ring6:
-        return true;
-
-    case EquipmentSlot::OffHand:
-    case EquipmentSlot::MainHand:
-    case EquipmentSlot::Bow:
-    case EquipmentSlot::Armor:
-    case EquipmentSlot::Helm:
-    case EquipmentSlot::Belt:
-    case EquipmentSlot::Cloak:
-    case EquipmentSlot::Boots:
-        return false;
-    }
-
-    return false;
-}
-
-bool isVisibleInCharacterDollOverlay(EquipmentSlot slot, bool jewelryOverlayOpen)
-{
-    return jewelryOverlayOpen ? isJewelryOverlayEquipmentSlot(slot) : !isJewelryOverlayEquipmentSlot(slot);
-}
 
 InventoryGridMetrics computeInventoryGridMetrics(
     float x,
@@ -2847,11 +2815,13 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
             {
                 // The jewellery overlay's sockets take an item in hand one by one (the paperdoll's other slots take it
                 // anywhere on the doll).
-                for (const char *pSlotId : {"CharacterDollAmuletSlot", "CharacterDollGauntletsSlot",
-                         "CharacterDollRing1Slot", "CharacterDollRing2Slot", "CharacterDollRing3Slot",
-                         "CharacterDollRing4Slot", "CharacterDollRing5Slot", "CharacterDollRing6Slot"})
+                const bool hideHelmets = context.settingsSnapshot().hideHelmets;
+                for (const CharacterDollLayout::Slot &target : CharacterDollLayout::Slots)
                 {
-                    addLayout(pSlotId);
+                    if (CharacterDollLayout::inJewelryView(target.slot, hideHelmets))
+                    {
+                        addLayout(target.layoutId(hideHelmets));
+                    }
                 }
             }
 
@@ -3347,6 +3317,8 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 }
             }
 
+            const bool hideHelmets = context.settingsSnapshot().hideHelmets;
+            const bool jewelryOpen = context.characterScreenReadOnly().dollJewelryOverlayOpen;
             if (!context.heldInventoryItem().active && !implantsOpen)
             {
                 for (auto it = context.renderedInspectableHudItems().rbegin();
@@ -3354,9 +3326,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                      ++it)
                 {
                     if (it->sourceType != GameplayUiController::ItemInspectSourceType::Equipment
-                        || !isVisibleInCharacterDollOverlay(
-                            it->equipmentSlot,
-                            context.characterScreenReadOnly().dollJewelryOverlayOpen))
+                        || CharacterDollLayout::inJewelryView(it->equipmentSlot, hideHelmets) != jewelryOpen)
                     {
                         continue;
                     }
@@ -3374,47 +3344,16 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 }
             }
 
-            struct CharacterEquipmentSlotTarget
+            for (const CharacterDollLayout::Slot &target : CharacterDollLayout::Slots)
             {
-                const char *pLayoutId;
-                EquipmentSlot slot;
-                bool jewelryOverlayOnly;
-            };
-
-            static constexpr CharacterEquipmentSlotTarget EquipmentSlotTargets[] = {
-                {"CharacterDollBowSlot", EquipmentSlot::Bow, false},
-                {"CharacterDollRightHandSlot", EquipmentSlot::MainHand, false},
-                {"CharacterDollLeftHandSlot", EquipmentSlot::OffHand, false},
-                {"CharacterDollArmorSlot", EquipmentSlot::Armor, false},
-                {"CharacterDollHelmetSlot", EquipmentSlot::Helm, false},
-                {"CharacterDollBeltSlot", EquipmentSlot::Belt, false},
-                {"CharacterDollCloakSlot", EquipmentSlot::Cloak, false},
-                {"CharacterDollBootsSlot", EquipmentSlot::Boots, false},
-                {"CharacterDollAmuletSlot", EquipmentSlot::Amulet, true},
-                {"CharacterDollGauntletsSlot", EquipmentSlot::Gauntlets, true},
-                {"CharacterDollRing1Slot", EquipmentSlot::Ring1, true},
-                {"CharacterDollRing2Slot", EquipmentSlot::Ring2, true},
-                {"CharacterDollRing3Slot", EquipmentSlot::Ring3, true},
-                {"CharacterDollRing4Slot", EquipmentSlot::Ring4, true},
-                {"CharacterDollRing5Slot", EquipmentSlot::Ring5, true},
-                {"CharacterDollRing6Slot", EquipmentSlot::Ring6, true},
-            };
-
-            for (const CharacterEquipmentSlotTarget &target : EquipmentSlotTargets)
-            {
-                if (implantsOpen
-                    || !isVisibleInCharacterDollOverlay(
-                        target.slot, context.characterScreenReadOnly().dollJewelryOverlayOpen))
+                if (implantsOpen || CharacterDollLayout::inJewelryView(target.slot, hideHelmets) != jewelryOpen
+                    || (context.heldInventoryItem().active && !jewelryOpen))
                 {
                     continue;
                 }
 
-                if (context.heldInventoryItem().active && !target.jewelryOverlayOnly)
-                {
-                    continue;
-                }
-
-                const UiLayoutManager::LayoutElement *pLayout = context.findHudLayoutElement(target.pLayoutId);
+                const UiLayoutManager::LayoutElement *pLayout =
+                    context.findHudLayoutElement(target.layoutId(hideHelmets));
 
                 if (pLayout == nullptr)
                 {
@@ -3478,9 +3417,10 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 }
 
                 const std::optional<GameplayResolvedHudLayoutElement> resolved =
-                    context.heldInventoryItem().active && !dynamicRect.has_value()
+                    context.heldInventoryItem().active
+                        && (!dynamicRect.has_value() || target.slot == EquipmentSlot::Helm)
                         ? context.resolveHudLayoutElement(
-                            target.pLayoutId,
+                            pLayout->id,
                             screenWidth,
                             screenHeight,
                             pLayout->width,

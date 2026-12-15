@@ -4702,7 +4702,7 @@ void OutdoorGameView::updateCombatFeedback(float deltaSeconds)
     const std::vector<GameplayCombatFeedbackEvent> events = m_pOutdoorWorldRuntime->drainCombatFeedbackEvents();
     m_gameSession.gameplayScreenRuntime().updateEnemyHealthBars(elapsedSeconds, events);
     m_combatFloatingText.update(
-        elapsedSeconds, events, m_pOutdoorWorldRuntime->mapActorCount(), m_gameSettings.combatText);
+        elapsedSeconds, events, m_pOutdoorWorldRuntime->mapActorCount(), m_gameSettings);
 }
 
 void OutdoorGameView::renderCombatFeedbackOverlay(

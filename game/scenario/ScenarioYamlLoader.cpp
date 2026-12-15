@@ -78,7 +78,7 @@ const std::vector<NestedKeys> AssertBlockKeys = {
         "below_party", "level_with_party", "on_floor", "summon_cooling", "reserved_min", "frenzied", "bodies_linked",
         "numbers_as_own", "matches_host", "tolerance_seconds", "all_bodies", "minimap_dots"}},
     {"pet_looks", {"appear_min", "appear_max", "fade_min", "fade_max", "death_min", "ward_min", "areas",
-        "areas_max", "buffs", "report"}},
+        "areas_max", "buffs", "damage_dealt_min", "damage_taken_min", "report"}},
     {"sound_played", {"sound_id", "min", "max"}},
     {"recovery_progress", {"member_index", "min", "max"}},
     {"condition", {"name", "present", "member_index"}},

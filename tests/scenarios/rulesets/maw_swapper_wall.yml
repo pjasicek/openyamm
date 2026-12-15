@@ -1,0 +1,18 @@
+id: rulesets.maw_swapper_wall
+title: A Swapper stays put when its body would intersect a temple wall
+world: mm8
+mode: faithful
+tags: [mm8, maw, actors]
+steps:
+  - new_game_flow:
+      start_map: d05.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        members:
+          - {name: Tester, class: Knight, level: 1, skills: [], equipment: {}}
+  - ai_arena: {path: maw_swapper_wall.arena.yml}
+  # Face 699 at x=2240 leaves 46 units for the Conscript (radius 43). The Serpentman needs 60.
+  - spawn_actor: {monster_id: 96, x: 3500, y: 2460, z: -1056, boss_affix: 9}
+  - party_attack: {actor_index: last, count: 15, min_hit_rate: 0.1, report: true}
+  - assert: {actor_visible: {actor_index: last-1, near: {x: 2286, y: 1888, max_distance: 1}}}
+  - assert: {actor_visible: {actor_index: last, near: {x: 3500, y: 2460, max_distance: 110}}}

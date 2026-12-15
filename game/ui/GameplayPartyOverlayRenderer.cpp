@@ -7,6 +7,7 @@
 #include "game/items/InventoryBags.h"
 #include "game/ui/GameplayStatisticsScreen.h"
 #include "game/ui/InventoryBagOverview.h"
+#include "game/ui/CharacterDollLayout.h"
 #include "game/ui/GameplayHudOverlaySupport.h"
 #include "game/ui/GameplayClock.h"
 #include "game/ui/RestHourglassAnimation.h"
@@ -86,8 +87,6 @@ constexpr float HudReferenceWidth = 640.0f;
 constexpr float HudReferenceHeight = 480.0f;
 constexpr float MaxUiScale = 8.0f;
 constexpr float HudFontIntegerSnapThreshold = 0.1f;
-constexpr uint32_t BrokenItemTintColorAbgr = 0x800000ffu;
-constexpr uint32_t UnidentifiedItemTintColorAbgr = 0x80ff0000u;
 constexpr int RestSkyFrameCount = 244;
 constexpr int RestDaysPerMonth = 28;
 constexpr int RestMonthsPerYear = 12;
@@ -155,18 +154,6 @@ int outdoorMinimapArrowIndex(float yawRadians)
     return (octant + 7) % 8;
 }
 
-enum class ItemTintContext
-{
-    None,
-    CharacterScreen,
-    // Holding inspect or Show Unidentified Items also tints unidentified items blue.
-    CharacterScreenStates,
-    Held,
-    Equipped,
-    ShopIdentify,
-    ShopRepair,
-};
-
 void renderViewportParchmentSidePanels(GameplayScreenRuntime &view, int width, int height)
 {
     view.renderViewportSidePanels(width, height, "obsidian_reading_surface");
@@ -183,124 +170,6 @@ float snappedHudFontScale(float scale)
     }
 
     return std::max(1.0f, scale);
-}
-
-uint32_t itemTintColorAbgr(
-    const InventoryItem *pItemState,
-    const ItemDefinition *pItemDefinition,
-    ItemTintContext context)
-{
-    if (pItemState == nullptr || pItemDefinition == nullptr)
-    {
-        return 0xffffffffu;
-    }
-
-    const bool isBroken = pItemState->broken;
-    const bool isUnidentified = !pItemState->identified && ItemRuntime::requiresIdentification(*pItemDefinition);
-
-    switch (context)
-    {
-        case ItemTintContext::CharacterScreen:
-            if (isBroken)
-            {
-                return BrokenItemTintColorAbgr;
-            }
-
-            break;
-
-        case ItemTintContext::CharacterScreenStates:
-        case ItemTintContext::Held:
-        case ItemTintContext::Equipped:
-            if (isBroken)
-            {
-                return BrokenItemTintColorAbgr;
-            }
-
-            if (isUnidentified)
-            {
-                return UnidentifiedItemTintColorAbgr;
-            }
-
-            break;
-
-        case ItemTintContext::ShopIdentify:
-            if (isUnidentified)
-            {
-                return UnidentifiedItemTintColorAbgr;
-            }
-
-            break;
-
-        case ItemTintContext::ShopRepair:
-            if (isBroken)
-            {
-                return BrokenItemTintColorAbgr;
-            }
-
-            break;
-
-        case ItemTintContext::None:
-            break;
-    }
-
-    return 0xffffffffu;
-}
-
-ItemTintContext characterScreenTintContext(const GameplayScreenRuntime &context)
-{
-    const GameplayInputFrame *pInput = context.currentGameplayInputFrame();
-    return pInput != nullptr && (pInput->rightMouseButton.held || pInput->action(KeyboardAction::ShowItemStates).held)
-        ? ItemTintContext::CharacterScreenStates
-        : ItemTintContext::CharacterScreen;
-}
-
-void submitItemTintOverlay(
-    GameplayScreenRuntime &context,
-    const GameplayScreenRuntime::HudTextureHandle &texture,
-    float x,
-    float y,
-    float width,
-    float height,
-    bool rotatedCounterClockwise,
-    uint32_t colorAbgr,
-    const GameplayResolvedHudLayoutElement *pClip = nullptr)
-{
-    if (colorAbgr == 0xffffffffu)
-    {
-        return;
-    }
-
-    const bgfx::TextureHandle tintedTextureHandle =
-        context.gameplayUiRuntime().ensureHudTextureColor(texture, colorAbgr);
-
-    if (!bgfx::isValid(tintedTextureHandle) || tintedTextureHandle.idx == texture.textureHandle.idx)
-    {
-        return;
-    }
-
-    if (pClip != nullptr)
-    {
-        GameplayHudBatchQuad quad;
-        quad.textureHandle = tintedTextureHandle;
-        quad.x = x;
-        quad.y = y;
-        quad.width = width;
-        quad.height = height;
-        GameplayHudOverlaySupport::clipHudQuad(quad, pClip);
-        context.gameplayUiRuntime().submitHudQuadBatch(std::span<const GameplayHudBatchQuad>(&quad, 1));
-        return;
-    }
-
-    GameplayScreenRuntime::HudTextureHandle tintedTexture = texture;
-    tintedTexture.textureHandle = tintedTextureHandle;
-
-    if (rotatedCounterClockwise)
-    {
-        context.submitHudTexturedQuadRotatedCounterClockwise(tintedTexture, x, y, width, height);
-        return;
-    }
-
-    context.submitHudTexturedQuad(tintedTexture, x, y, width, height);
 }
 
 uint32_t makeAbgrColor(uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha = 255)
@@ -2272,93 +2141,6 @@ uint32_t equippedItemId(const CharacterEquipment &equipment, EquipmentSlot slot)
     return 0;
 }
 
-std::optional<EquipmentSlot> characterEquipmentSlotForLayoutId(const std::string &layoutId)
-{
-    const std::string normalized = toLowerCopy(layoutId);
-
-    if (normalized == "characterdollbowslot")
-    {
-        return EquipmentSlot::Bow;
-    }
-
-    if (normalized == "characterdollrighthandslot")
-    {
-        return EquipmentSlot::MainHand;
-    }
-
-    if (normalized == "characterdolllefthandslot")
-    {
-        return EquipmentSlot::OffHand;
-    }
-
-    if (normalized == "characterdollarmorslot")
-    {
-        return EquipmentSlot::Armor;
-    }
-
-    if (normalized == "characterdollhelmetslot")
-    {
-        return EquipmentSlot::Helm;
-    }
-
-    if (normalized == "characterdollbeltslot")
-    {
-        return EquipmentSlot::Belt;
-    }
-
-    if (normalized == "characterdollcloakslot")
-    {
-        return EquipmentSlot::Cloak;
-    }
-
-    if (normalized == "characterdollbootsslot")
-    {
-        return EquipmentSlot::Boots;
-    }
-
-    if (normalized == "characterdollamuletslot")
-    {
-        return EquipmentSlot::Amulet;
-    }
-
-    if (normalized == "characterdollgauntletsslot")
-    {
-        return EquipmentSlot::Gauntlets;
-    }
-
-    if (normalized == "characterdollring1slot")
-    {
-        return EquipmentSlot::Ring1;
-    }
-
-    if (normalized == "characterdollring2slot")
-    {
-        return EquipmentSlot::Ring2;
-    }
-
-    if (normalized == "characterdollring3slot")
-    {
-        return EquipmentSlot::Ring3;
-    }
-
-    if (normalized == "characterdollring4slot")
-    {
-        return EquipmentSlot::Ring4;
-    }
-
-    if (normalized == "characterdollring5slot")
-    {
-        return EquipmentSlot::Ring5;
-    }
-
-    if (normalized == "characterdollring6slot")
-    {
-        return EquipmentSlot::Ring6;
-    }
-
-    return std::nullopt;
-}
-
 void logCharacterEquipmentRender(
     const std::string &renderKey,
     const std::string &parentId,
@@ -2719,69 +2501,6 @@ CharacterSkillUiData buildCharacterSkillUiData(
     data.miscRows.insert(data.miscRows.end(), extraMiscRows.begin(), extraMiscRows.end());
     data.rotationOn = spellRules.spellRotation(*pCharacter);
     return data;
-}
-
-bool isBodyEquipmentVisualSlot(EquipmentSlot slot)
-{
-    switch (slot)
-    {
-        case EquipmentSlot::OffHand:
-        case EquipmentSlot::MainHand:
-        case EquipmentSlot::Bow:
-        case EquipmentSlot::Armor:
-        case EquipmentSlot::Helm:
-        case EquipmentSlot::Belt:
-        case EquipmentSlot::Cloak:
-        case EquipmentSlot::Gauntlets:
-        case EquipmentSlot::Boots:
-            return true;
-
-        case EquipmentSlot::Amulet:
-        case EquipmentSlot::Ring1:
-        case EquipmentSlot::Ring2:
-        case EquipmentSlot::Ring3:
-        case EquipmentSlot::Ring4:
-        case EquipmentSlot::Ring5:
-        case EquipmentSlot::Ring6:
-            return false;
-    }
-
-    return false;
-}
-
-bool isJewelryOverlayEquipmentSlot(EquipmentSlot slot)
-{
-    switch (slot)
-    {
-        case EquipmentSlot::Gauntlets:
-        case EquipmentSlot::Amulet:
-        case EquipmentSlot::Ring1:
-        case EquipmentSlot::Ring2:
-        case EquipmentSlot::Ring3:
-        case EquipmentSlot::Ring4:
-        case EquipmentSlot::Ring5:
-        case EquipmentSlot::Ring6:
-            return true;
-
-        case EquipmentSlot::OffHand:
-        case EquipmentSlot::MainHand:
-        case EquipmentSlot::Bow:
-        case EquipmentSlot::Armor:
-        case EquipmentSlot::Helm:
-        case EquipmentSlot::Belt:
-        case EquipmentSlot::Cloak:
-        case EquipmentSlot::Boots:
-            return false;
-    }
-
-    return false;
-}
-
-bool isVisibleInCharacterDollOverlay(EquipmentSlot slot, bool jewelryOverlayOpen)
-{
-    return jewelryOverlayOpen
-        ? isBodyEquipmentVisualSlot(slot) || isJewelryOverlayEquipmentSlot(slot)
-        : !isJewelryOverlayEquipmentSlot(slot);
 }
 
 bool usesAlternateCloakBeltEquippedVariant(EquipmentSlot slot)
@@ -6718,7 +6437,7 @@ void GameplayPartyOverlayRenderer::renderHeldInventoryItem(GameplayScreenRuntime
         static_cast<float>(texture->height) * scale * fraction * pItemDefinition->inventoryDrawScale;
 
     context.submitHudTexturedQuad(*texture, itemX, itemY, itemWidth, itemHeight);
-    submitItemTintOverlay(
+    GameplayHudOverlaySupport::submitItemTintOverlay(
         context,
         *texture,
         itemX,
@@ -6726,7 +6445,7 @@ void GameplayPartyOverlayRenderer::renderHeldInventoryItem(GameplayScreenRuntime
         itemWidth,
         itemHeight,
         false,
-        itemTintColorAbgr(&heldItem.item, pItemDefinition, ItemTintContext::Held));
+        GameplayHudOverlaySupport::itemStateTint(&heldItem.item, pItemDefinition, true));
 }
 
 void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntime &context, int width, int height)
@@ -9729,7 +9448,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             return renderAboveHud ? zIndex >= hudZThreshold : zIndex < hudZThreshold;
         };
     const size_t characterSourceIndex = context.selectedCharacterScreenSourceIndex();
-    const ItemTintContext tintContext = characterScreenTintContext(context);
+    const bool showUnidentified = GameplayHudOverlaySupport::showsUnidentifiedItems(context);
     const bool inspectedCharacterCanAct = pCharacter != nullptr && GameMechanics::canAct(*pCharacter);
 
     CharacterSheetSummary summary = {};
@@ -9983,6 +9702,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
     // Hesper's implants overlay covers the paperdoll as the jewelry one does (only for a character it shows for).
     const bool implantsOverlayShown =
         characterScreen.dollImplantsOverlayOpen && pCharacter != nullptr && pCharacter->showsImplantSockets();
+    const bool hideHelmets = context.settingsSnapshot().hideHelmets;
     const bool dollOverlayOpen = characterScreen.dollJewelryOverlayOpen || implantsOverlayShown;
     const bool useNativePaperdollComposite =
         !isAdventurersInnRoster
@@ -10027,11 +9747,11 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             appendSignatureText(pCharacterDollEntry->rightHandHoldAsset);
 
             const auto appendEquipment =
-                [&appendSignatureNumber, tintContext](uint32_t id, const EquippedItemRuntimeState &state)
+                [&appendSignatureNumber, showUnidentified](uint32_t id, const EquippedItemRuntimeState &state)
                 {
                     appendSignatureNumber(id);
                     appendSignatureNumber(state.broken);
-                    appendSignatureNumber(tintContext == ItemTintContext::CharacterScreenStates && !state.identified);
+                    appendSignatureNumber(showUnidentified && !state.identified);
                 };
             const CharacterEquipment &gear = pCharacter->equipment;
             const CharacterEquipmentRuntimeState &states = pCharacter->equipmentRuntime;
@@ -10039,7 +9759,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             appendEquipment(gear.mainHand, states.mainHand);
             appendEquipment(gear.bow, states.bow);
             appendEquipment(gear.armor, states.armor);
-            appendEquipment(gear.helm, states.helm);
+            appendEquipment(hideHelmets ? 0 : gear.helm, states.helm);
             appendEquipment(gear.belt, states.belt);
             appendEquipment(gear.cloak, states.cloak);
             appendEquipment(gear.gauntlets, states.gauntlets);
@@ -10229,9 +9949,10 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                         continue;
                     }
 
-                    const std::optional<EquipmentSlot> slot = characterEquipmentSlotForLayoutId(pLayout->id);
+                    const std::optional<EquipmentSlot> slot =
+                        CharacterDollLayout::visibleSlot(normalizedLayoutId, false, hideHelmets);
 
-                    if (!slot.has_value() || !isVisibleInCharacterDollOverlay(*slot, false))
+                    if (!slot.has_value())
                     {
                         continue;
                     }
@@ -10300,10 +10021,10 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
 
                     const std::optional<InventoryItem> equippedItemState =
                         party.equippedItem(characterSourceIndex, *slot);
-                    const uint32_t tintColor = itemTintColorAbgr(
+                    const uint32_t tintColor = GameplayHudOverlaySupport::itemStateTint(
                         equippedItemState ? &*equippedItemState : nullptr,
                         pItemDefinition,
-                        tintContext);
+                        showUnidentified);
 
                     if (tintColor != 0xffffffffu)
                     {
@@ -10609,9 +10330,6 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
     for (const std::string &layoutId : orderedCharacterLayoutIds)
     {
         const UiLayoutManager::LayoutElement *pLayout = context.findHudLayoutElement(layoutId);
-        const std::optional<EquipmentSlot> candidateSlot =
-            pLayout != nullptr ? characterEquipmentSlotForLayoutId(pLayout->id) : std::nullopt;
-
         if (pLayout == nullptr
             || !hasVisibleCharacterAncestors(*pLayout)
             || !shouldRenderInCurrentPass(pLayout->zIndex))
@@ -10852,12 +10570,14 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 context.gameplayUiRuntime().ensureSolidHudTextureLoaded("__obsidian_jewelry_edge__", 0xff536977u);
             const std::optional<GameplayHudTextureHandle> slotFill =
                 context.gameplayUiRuntime().ensureSolidHudTextureLoaded("__obsidian_jewelry_slot__", 0xff17211bu);
-            for (const char *pSlotId : {"CharacterDollGauntletsSlot", "CharacterDollAmuletSlot",
-                "CharacterDollRing1Slot", "CharacterDollRing2Slot", "CharacterDollRing3Slot",
-                "CharacterDollRing4Slot", "CharacterDollRing5Slot", "CharacterDollRing6Slot"})
+            for (const CharacterDollLayout::Slot &target : CharacterDollLayout::Slots)
             {
+                if (!CharacterDollLayout::inJewelryView(target.slot, hideHelmets))
+                {
+                    continue;
+                }
                 const std::optional<GameplayResolvedHudLayoutElement> slot =
-                    context.resolveHudLayoutElement(pSlotId, width, height, 0, 0);
+                    context.resolveHudLayoutElement(target.layoutId(hideHelmets), width, height, 0, 0);
                 if (slot && slotBorder && slotFill)
                 {
                     context.submitHudTexturedQuad(*slotBorder, slot->x - slot->scale, slot->y - slot->scale,
@@ -11120,9 +10840,10 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             }
         }
 
-        const std::optional<EquipmentSlot> slot = candidateSlot;
+        const std::optional<EquipmentSlot> slot = CharacterDollLayout::visibleSlot(
+            normalizedLayoutId, characterScreen.dollJewelryOverlayOpen, hideHelmets);
 
-        if (slot.has_value() && pCharacter != nullptr && isVisibleInCharacterDollOverlay(*slot, characterScreen.dollJewelryOverlayOpen))
+        if (slot.has_value() && pCharacter != nullptr)
         {
             const uint32_t equippedId = equippedItemId(pCharacter->equipment, *slot);
             const ItemDefinition *pItemDefinition =
@@ -11180,7 +10901,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                                     iconRect->height);
                             }
 
-                            submitItemTintOverlay(
+                            GameplayHudOverlaySupport::submitItemTintOverlay(
                                 context,
                                 *itemTexture,
                                 iconRect->x,
@@ -11188,14 +10909,15 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                                 iconRect->width,
                                 iconRect->height,
                                 rotatedCounterClockwise,
-                                itemTintColorAbgr(
+                                GameplayHudOverlaySupport::itemStateTint(
                                     equippedItemState ? &*equippedItemState : nullptr,
                                     pItemDefinition,
-                                    tintContext));
+                                    showUnidentified));
                         }
 
                         const bool equipmentSlotInteractive =
-                            !characterScreen.dollJewelryOverlayOpen || isJewelryOverlayEquipmentSlot(*slot);
+                            !characterScreen.dollJewelryOverlayOpen
+                            || CharacterDollLayout::inJewelryView(*slot, hideHelmets);
 
                         if (equipmentSlotInteractive && inspectedCharacterCanAct)
                         {
@@ -11475,7 +11197,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
             // left out and one across an edge is cut there.
             const auto renderBagItems =
                 [&context, &searchQuery, pCharacter, characterSourceIndex, inspectedCharacterCanAct, width,
-                    tintContext](
+                    showUnidentified](
                     const std::vector<InventoryItem> &items,
                     const InventoryGridMetrics &gridMetrics,
                     uint8_t bag,
@@ -11556,7 +11278,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                             GameplayHudOverlaySupport::clipHudQuad(icon, pClip);
                             context.gameplayUiRuntime().submitHudQuadBatch(
                                 std::span<const GameplayHudBatchQuad>(&icon, 1));
-                            submitItemTintOverlay(
+                            GameplayHudOverlaySupport::submitItemTintOverlay(
                                 context,
                                 *itemTexture,
                                 itemRect.x,
@@ -11564,7 +11286,7 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                                 itemRect.width,
                                 itemRect.height,
                                 false,
-                                itemTintColorAbgr(&item, pItemDefinition, tintContext),
+                                GameplayHudOverlaySupport::itemStateTint(&item, pItemDefinition, showUnidentified),
                                 pClip);
                         }
 

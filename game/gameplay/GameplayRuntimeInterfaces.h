@@ -366,6 +366,13 @@ struct GameplayRuntimeActorState
 
 struct GameplayCombatFeedbackEvent
 {
+    enum class PetDamage : uint8_t
+    {
+        None,
+        Dealt,
+        Taken,
+    };
+
     size_t actorIndex = 0;
     int damage = 0;
     // Points a raised energy shield took instead (the body took none): shown as a blue number.
@@ -380,6 +387,7 @@ struct GameplayCombatFeedbackEvent
     bool critical = false;
     // A blow or missile that missed the monster (or did it no harm): "Miss" floats instead of a number.
     bool miss = false;
+    PetDamage petDamage = PetDamage::None;
 };
 
 enum class GameplayActorControlMode : uint8_t

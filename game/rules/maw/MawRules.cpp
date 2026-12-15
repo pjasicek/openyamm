@@ -1,6 +1,7 @@
 #include "game/rules/maw/MawRules.h"
 
 #include "game/rules/maw/MawAuras.h"
+#include "game/rules/maw/MawSoloTalents.h"
 #include "game/rules/maw/MawSpellFormulas.h"
 
 #include "game/events/EvtEnums.h"
@@ -684,6 +685,16 @@ int MawRules::partyStaffResistance() const
 void MawRules::setPartyStaffResistance(int resistance)
 {
     m_pPartyRuntime->staffResistance = resistance;
+}
+
+double MawRules::recoveryMultiplier(const Character &member) const
+{
+    if (m_options.soloRun)
+    {
+        return 0.85 * MawSoloTalents::attackRecoveryScale(member);
+    }
+
+    return m_experience.oneHeroChallenge(member) ? 0.7 : 1.0;
 }
 
 double MawRules::soloMonsterCut() const

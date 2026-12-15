@@ -273,6 +273,38 @@ TEST_CASE("map music defaults to the world's rule, validates its modes and persi
     std::filesystem::remove(path);
 }
 
+TEST_CASE("pet damage numbers default on and persist separately from floating combat text")
+{
+    GameSettings settings = GameSettings::createDefault();
+    CHECK(menuSettingValue(settings, "pet_combat_text") == "true");
+    CHECK_FALSE(setMenuSettingValue(settings, "pet_combat_text", "invalid"));
+    REQUIRE(setMenuSettingValue(settings, "pet_combat_text", "false"));
+    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-pet-text.ini";
+    std::string error;
+    REQUIRE(saveGameSettings(path, settings, error));
+    const std::optional<GameSettings> loaded = loadGameSettings(path, error);
+    std::filesystem::remove(path);
+    REQUIRE(loaded);
+    CHECK(loaded->combatText);
+    CHECK(menuSettingValue(*loaded, "pet_combat_text") == "false");
+}
+
+TEST_CASE("helmets default to the paperdoll and the jewelry view preference persists")
+{
+    GameSettings settings = GameSettings::createDefault();
+    CHECK(menuSettingValue(settings, "hide_helmets") == "false");
+    CHECK_FALSE(setMenuSettingValue(settings, "hide_helmets", "invalid"));
+    REQUIRE(setMenuSettingValue(settings, "hide_helmets", "true"));
+    const std::filesystem::path path = std::filesystem::temp_directory_path() / "openyamm-hide-helmets.ini";
+    std::string error;
+    REQUIRE(saveGameSettings(path, settings, error));
+    const std::optional<GameSettings> loaded = loadGameSettings(path, error);
+    std::filesystem::remove(path);
+    REQUIRE(loaded);
+    CHECK(menuSettingValue(*loaded, "hide_helmets") == "true");
+    CHECK_FALSE(loaded->shopListView);
+}
+
 TEST_CASE("enemy health menu settings validate modes and preserve other options")
 {
     GameSettings settings = GameSettings::createDefault();

@@ -3146,6 +3146,12 @@ GameplayInteractionController::updateWorldInteractionFrame(
         && currentHit.actor
         && pWorldRuntime != nullptr)
     {
+        GameplayRuntimeActorState actor = {};
+        if (!pWorldRuntime->actorRuntimeState(currentHit.actor->actorIndex, actor) || actor.summonerMemberIndex >= 0)
+        {
+            return result;
+        }
+
         TurnBasedCombatRuntime &turnBasedCombatRuntime = runtime.turnBasedCombatRuntime();
         Party *pMutableParty = pWorldRuntime->party();
 

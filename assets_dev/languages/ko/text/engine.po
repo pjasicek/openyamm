@@ -88836,6 +88836,17 @@ msgid ""
 "Every item on the ground glints faintly white, so small finds show in tall grass. Valuable items keep their colours."
 msgstr "바닥의 아이템이 은은한 흰색으로 반짝여 작은 물건도 잘 보입니다. 귀중품은 고유 색을 유지합니다."
 
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1871 assets_dev/engine/ui/menu/settings_catalog.yml:366
+msgid "Hide helmets"
+msgstr "투구 숨기기"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:1888 assets_dev/engine/ui/menu/settings_catalog.yml:368
+msgid ""
+"Show equipped helmets in the jewelry view instead of on the character."
+msgstr "착용한 투구를 캐릭터 대신 장신구 화면에 표시합니다."
+
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:1808 assets_dev/engine/ui/menu/settings_catalog.yml:360
 msgid "Shops as lists"
 msgstr "상점 목록 보기"
@@ -88911,6 +88922,16 @@ msgstr "전투 수치 표시"
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:890 assets_dev/engine/ui/menu/settings_catalog.yml:212
 msgid "Show damage numbers and combat messages in the world."
 msgstr "게임 화면에 피해량 수치와 전투 메시지를 표시합니다."
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:216
+msgid "Pet damage numbers"
+msgstr "소환수 피해량"
+
+# machine translation (Codex), review
+#: assets_dev/engine/ui/gameplay/settings_interface.yml:953 assets_dev/engine/ui/menu/settings_catalog.yml:218
+msgid "Include damage dealt and taken by pets in floating combat text."
+msgstr "전투 수치에 소환수가 주고받은 피해량도 표시합니다."
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:936 assets_dev/engine/ui/menu/settings_catalog.yml:222
 msgid ""
