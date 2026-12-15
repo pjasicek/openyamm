@@ -101663,25 +101663,25 @@ msgstr "三角"
 #: game/app/GamepadBindings.cpp:32
 msgctxt "gamepad button"
 msgid "Back"
-msgstr "Back"
+msgstr "返回"
 
 # machine translation (Claude), review
 #: game/app/GamepadBindings.cpp:32
 msgctxt "gamepad button"
 msgid "Share"
-msgstr "Share"
+msgstr "分享"
 
 # machine translation (Claude), review
 #: game/app/GamepadBindings.cpp:33
 msgctxt "gamepad button"
 msgid "Options"
-msgstr "Options"
+msgstr "选项"
 
 # machine translation (Claude), review
 #: game/app/GamepadBindings.cpp:33
 msgctxt "gamepad button"
 msgid "Start"
-msgstr "Start"
+msgstr "开始"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/menu/settings_catalog.yml:1222 game/app/KeyboardBindings.cpp:101
@@ -107352,15 +107352,15 @@ msgstr "火"
 
 #: game/rules/ClassWeapons.cpp:626
 msgid "air"
-msgstr "air"
+msgstr "风"
 
 #: game/rules/ClassWeapons.cpp:628
 msgid "water"
-msgstr "water"
+msgstr "水"
 
 #: game/rules/ClassWeapons.cpp:630
 msgid "earth"
-msgstr "earth"
+msgstr "土"
 
 # machine translation (Claude), review
 #: game/rules/ClassWeapons.cpp:632
