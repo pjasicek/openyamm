@@ -25,7 +25,6 @@ namespace OpenYAMM::Game
 namespace
 {
 constexpr uint32_t BrokenItemTintColorAbgr = 0xff0000ffu;
-constexpr uint32_t ShopUnidentifiedItemTintColorAbgr = 0xff00e100u;
 
 enum class ItemTintContext
 {
@@ -101,7 +100,7 @@ uint32_t itemTintColorAbgr(
 
     if (context == ItemTintContext::ShopInventory && isUnidentified)
     {
-        return ShopUnidentifiedItemTintColorAbgr;
+        return GameplayHudOverlaySupport::UnidentifiedItemGreenAbgr;
     }
 
     return 0xffffffffu;

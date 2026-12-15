@@ -29,6 +29,8 @@ struct Slot;
 class GameplayHudOverlaySupport
 {
 public:
+    static constexpr uint32_t UnidentifiedItemGreenAbgr = 0xff00e100u;
+
     // Time left on a buff or effect for popups: "1h 5m", "3m 20s", "45s", or "Constant".
     static std::string formatRemainingDuration(float remainingSeconds);
 
