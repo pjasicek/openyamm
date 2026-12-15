@@ -348,6 +348,36 @@ bool isNumberHotkeyNewlyPressed(
         || isScancodeNewlyPressed(input, previousKeyboardState, KeypadNumberHotkeyScancodes[numberIndex]);
 }
 
+// A repeat of the inspected member's number walks the visible buttons, then returns to the member's bags.
+bool cycleInventoryPouch(GameplayScreenRuntime &context, size_t memberIndex)
+{
+    const GameplayUiController::CharacterScreenState &screen = context.characterScreenReadOnly();
+    const Party *pParty = context.partyReadOnly();
+    if (!pParty || !screen.open || screen.page != GameplayUiController::CharacterPage::Inventory
+        || screen.source != GameplayUiController::CharacterScreenSource::Party || screen.alchemyBench.active
+        || context.utilitySpellOverlayReadOnly().active || context.inventoryNestedOverlay().active
+        || memberIndex != context.selectedCharacterScreenSourceIndex())
+    {
+        return false;
+    }
+
+    const std::optional<ItemPouch> current = GameplayHudOverlaySupport::inventoryPouchShown(context);
+    bool next = !current;
+    for (const std::optional<ItemPouch> pouch : GameplayHudOverlaySupport::pouchButtons(*pParty))
+    {
+        if (!pouch)
+        {
+            continue;
+        }
+        if (next)
+        {
+            return GameplayPartyOverlayInputController::togglePouchTab(context, *pouch);
+        }
+        next = pouch == current;
+    }
+    return current && GameplayPartyOverlayInputController::togglePouchTab(context, *current);
+}
+
 bool isHouseOccupantSelectionMode(const EventDialogContent &dialog)
 {
     return !dialog.actions.empty()
@@ -1174,7 +1204,8 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
         // A solo run's number keys drive its action bar (GameplayInputController), not the member selection.
         for (size_t memberIndex = 0; memberIndex < 5 && !context.soloHud(); ++memberIndex)
         {
-            if (isNumberHotkeyNewlyPressed(input, context.previousKeyboardState(), memberIndex) && !bagKeyTaken)
+            if (isNumberHotkeyNewlyPressed(input, context.previousKeyboardState(), memberIndex) && !bagKeyTaken
+                && (shiftHeld || !cycleInventoryPouch(context, memberIndex)))
             {
                 GameplayHudInputController::activatePartyPortrait(context, memberIndex, portraitHotkeyConfig);
             }
