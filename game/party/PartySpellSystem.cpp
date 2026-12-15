@@ -222,37 +222,37 @@ float weaponEnchantSeconds(uint32_t skillLevel, SkillMastery mastery)
 bool canApplySpellWeaponEnchant(
     const ItemDefinition &itemDefinition,
     const InventoryItem *pInventoryItem,
-    const EquippedItemRuntimeState *pEquippedItemRuntime)
+    const EquippedItemRuntimeState *pEquippedItemRuntime,
+    const SpecialItemEnchantTable *pSpecialTable,
+    SpellId spellId,
+    float durationSeconds)
 {
-    const bool isEnchantableWeapon =
-        ItemEnchantRuntime::categoryForItem(itemDefinition) == ItemEnchantCategory::OneHandedWeapon
-        || ItemEnchantRuntime::categoryForItem(itemDefinition) == ItemEnchantCategory::TwoHandedWeapon
-        || ItemEnchantRuntime::categoryForItem(itemDefinition) == ItemEnchantCategory::Missile;
-
-    if (!isEnchantableWeapon)
+    const ItemEnchantCategory category = ItemEnchantRuntime::categoryForItem(itemDefinition);
+    if (category != ItemEnchantCategory::OneHandedWeapon && category != ItemEnchantCategory::TwoHandedWeapon
+        && category != ItemEnchantCategory::Missile)
     {
         return false;
     }
 
-    if (pInventoryItem != nullptr)
+    const auto accepts = [pSpecialTable, spellId, durationSeconds](const auto &item)
     {
-        return !pInventoryItem->broken
-            && pInventoryItem->rarity == ItemRarity::Common
-            && pInventoryItem->specialEnchantId == 0
-            && pInventoryItem->standardEnchantId == 0
-            && pInventoryItem->artifactId == 0;
-    }
+        if (item.broken || item.rarity != ItemRarity::Common || item.standardEnchantId != 0 || item.artifactId != 0)
+        {
+            return false;
+        }
+        if (item.specialEnchantId == 0)
+        {
+            return true;
+        }
 
-    if (pEquippedItemRuntime != nullptr)
-    {
-        return !pEquippedItemRuntime->broken
-            && pEquippedItemRuntime->rarity == ItemRarity::Common
-            && pEquippedItemRuntime->specialEnchantId == 0
-            && pEquippedItemRuntime->standardEnchantId == 0
-            && pEquippedItemRuntime->artifactId == 0;
-    }
-
-    return false;
+        // Zero duration means permanent. Only extend a temporary fire effect.
+        const SpecialItemEnchantEntry *pOld = pSpecialTable ? pSpecialTable->get(item.specialEnchantId) : nullptr;
+        return spellId == SpellId::FireAura && item.temporaryBonusRemainingSeconds > 0.0f && pOld != nullptr
+            && (durationSeconds == 0.0f || durationSeconds > item.temporaryBonusRemainingSeconds)
+            && (pOld->kind == SpecialItemEnchantKind::Fire || pOld->kind == SpecialItemEnchantKind::Flame
+                || pOld->kind == SpecialItemEnchantKind::Infernos);
+    };
+    return pInventoryItem ? accepts(*pInventoryItem) : pEquippedItemRuntime && accepts(*pEquippedItemRuntime);
 }
 
 bool canApplyEnchantItemSpell(const ItemDefinition &itemDefinition, const InventoryItem &item)
@@ -2860,7 +2860,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
             if (spellId == SpellId::FireAura || spellId == SpellId::VampiricWeapon)
             {
                 const float durationSeconds = weaponEnchantSeconds(skillLevel, skillMastery);
-                if (!canApplySpellWeaponEnchant(*pTargetItemDefinition, pTargetInventoryItem, pTargetEquippedRuntime))
+                if (!canApplySpellWeaponEnchant(*pTargetItemDefinition, pTargetInventoryItem, pTargetEquippedRuntime,
+                        party.specialItemEnchantTable(), spellId, durationSeconds))
                 {
                     return makeFailureWithRecovery(
                         PartySpellCastStatus::Failed,

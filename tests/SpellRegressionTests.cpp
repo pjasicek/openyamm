@@ -151,6 +151,58 @@ public:
 };
 }
 
+TEST_CASE("Fire Aura recasts only extend a temporary fire effect")
+{
+    using namespace OpenYAMM::Game;
+    const auto &data = requireRegressionGameData();
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(data);
+    OpenYAMM::Tests::PartySpellTestWorldRuntime world;
+    world.bindParty(&party);
+    party.member(0)->skills["FireMagic"] = {"FireMagic", 6, SkillMastery::Expert};
+    Character &wearer = *party.member(1);
+    wearer.equipment.offHand = findFirstWeaponItemId(data.itemTable);
+    EquippedItemRuntimeState &weapon = wearer.equipmentRuntime.offHand;
+
+    PartySpellCastRequest request;
+    request.spellId = spellIdValue(SpellId::FireAura);
+    request.targetItemMemberIndex = 1;
+    request.targetEquipmentSlot = EquipmentSlot::OffHand;
+    request.applyRecovery = false;
+    request.spendMana = false;
+    const auto cast = [&]() { return PartySpellSystem::castSpell(party, world, data.spellTable, request).succeeded(); };
+    REQUIRE(cast());
+    CHECK(weapon.temporaryBonusRemainingSeconds == 6 * 3600);
+    CHECK_FALSE(cast());
+    weapon.temporaryBonusRemainingSeconds += 1;
+    CHECK_FALSE(cast());
+    CHECK(weapon.temporaryBonusRemainingSeconds == 6 * 3600 + 1);
+    weapon.temporaryBonusRemainingSeconds = 29 * 60;
+    REQUIRE(cast());
+    CHECK(weapon.temporaryBonusRemainingSeconds == 6 * 3600);
+    party.member(0)->skills["FireMagic"] = {"FireMagic", 10, SkillMastery::Grandmaster};
+    REQUIRE(cast());
+    CHECK(weapon.temporaryBonusRemainingSeconds == 0);
+    CHECK_FALSE(cast());
+    weapon.temporaryBonusRemainingSeconds = 60;
+    weapon.specialEnchantId = data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Vampiric);
+    CHECK_FALSE(cast());
+
+    InventoryItem sword;
+    sword.objectDescriptionId = wearer.equipment.offHand;
+    sword.specialEnchantId = data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Fire);
+    sword.temporaryBonusRemainingSeconds = 20 * 60;
+    REQUIRE(party.tryAutoPlaceItemInMemberInventory(1, sword));
+    request.targetEquipmentSlot.reset();
+    request.targetInventoryGridX = 0;
+    request.targetInventoryGridY = 0;
+    party.member(0)->skills["FireMagic"] = {"FireMagic", 6, SkillMastery::Expert};
+    REQUIRE(cast());
+    const InventoryItem *pRenewed = party.memberInventoryItem(1, 0, 0);
+    REQUIRE(pRenewed);
+    CHECK(pRenewed->temporaryBonusRemainingSeconds == 6 * 3600);
+    CHECK(pRenewed->specialEnchantId == data.specialItemEnchantTable.findId(SpecialItemEnchantKind::Flame));
+}
+
 TEST_CASE("Guardian Angel replaces its ward and protects each party's carried gold once")
 {
     using namespace OpenYAMM::Game;
