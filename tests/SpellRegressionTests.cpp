@@ -1426,6 +1426,25 @@ TEST_CASE("heal reports the selected character for portrait spell FX")
     CHECK_GT(pTarget->health, 1);
 }
 
+TEST_CASE("Fly prevents fall damage until the buff expires even when walking")
+{
+    using namespace OpenYAMM::Game;
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(requireRegressionGameData());
+    party.applyPartyBuff(PartyBuffId::Fly, 60.0f, 0, spellIdValue(SpellId::Fly), 10, SkillMastery::Master, 0);
+    OutdoorMovementEffects landing;
+    landing.maxFallDamageDistance = 768.0f;
+    const int health = party.member(0)->health;
+    party.applyMovementEffects(landing);
+    CHECK_EQ(party.member(0)->health, health);
+    CHECK_EQ(party.lastFallDamageDistance(), 0.0f);
+
+    party.advanceTimedStates(60.0f);
+    REQUIRE_FALSE(party.hasPartyBuff(PartyBuffId::Fly));
+    party.applyMovementEffects(landing);
+    CHECK_LT(party.member(0)->health, health);
+    CHECK_EQ(party.lastFallDamageDistance(), landing.maxFallDamageDistance);
+}
+
 TEST_CASE("party spell backend skips character targeting for mastery-wide character buffs")
 {
     struct MasteryWideBuffCase

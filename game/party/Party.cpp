@@ -3579,7 +3579,8 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
         m_lastStatus = Engine::trNoop("burning damage");
     }
 
-    if (effects.maxFallDamageDistance > 0.0f)
+    // Fly protects the party on landing even if they walked off a ledge without taking flight.
+    if (effects.maxFallDamageDistance > 0.0f && !hasPartyBuff(PartyBuffId::Fly))
     {
         m_lastFallDamageDistance = std::max(m_lastFallDamageDistance, effects.maxFallDamageDistance);
 
