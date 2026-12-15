@@ -39,7 +39,7 @@ for a dense near layer beyond that budget; the node layout below would then fill
   similar handful of draws: coarse nodes cover large distant areas with their few low-rank tufts.
 - Nodes are stored depth first and each node's instances sorted by rank, so a node draws a prefix of its range and a
   fully drawn node continues into its first child's range (draws merge).
-- Node bounds include the largest LOD scale and the wind sway.
+- Node bounds include each instance's largest LOD scale and the wind sway.
 
 ### Per frame (CPU, `TerrainDecorationRenderer::collectDraws`)
 
@@ -54,9 +54,11 @@ existing light selection and contiguous-range merging. Visibility is cached as b
 - A tuft fades out (alpha cutoff, as before) while its rank crosses the last 20 % of `keep`; past it, the vertex
   shader collapses the card and skips its lighting, so culled tufts cost no fragments. Inside the full density
   distance every tuft stays whole (the fade compares the rank with the unclamped `(near / d)^2`).
-- Scale `s = min(max_scale, 1 / sqrt(k))`: width `s^1.5`, height `s^0.5`. The card's screen area grows by `s^2`, so
-  coverage stays constant to `near * max_scale`. Height grows less than width so distant tufts read as a denser mat
-  rather than taller plants.
+- Base grass scales by `s = min(max_scale, 1 / sqrt(k))` in footprint, with width `s^1.5` and height `s^0.5`.
+  The card's screen area grows by `s^2`, so coverage stays constant to `near * max_scale`. Height grows less than
+  width so distant tufts read as a denser mat.
+- Flowers, tall variants and undergrowth thin like grass but keep their placed size. Their per-instance scale
+  limit (`i_data2.w`) is 1 so individual plants keep their proportions as the camera approaches.
 - Stones keep their full count and size to their own short distance and then fade by rank.
 
 ### Terrain (fragment shader, `outdoor_terrain_materials.sh`)

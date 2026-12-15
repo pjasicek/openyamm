@@ -144,9 +144,9 @@ size_t chooseVariant(const std::vector<TerrainDecorationVariant> &variants, floa
     return index;
 }
 
-std::array<float, 4> tinted(const std::array<float, 3> &tint, float shade, const std::array<float, 3> &meadow)
+std::array<float, 3> tinted(const std::array<float, 3> &tint, float shade, const std::array<float, 3> &meadow)
 {
-    return {tint[0] * shade * meadow[0], tint[1] * shade * meadow[1], tint[2] * shade * meadow[2], 1.0f};
+    return {tint[0] * shade * meadow[0], tint[1] * shade * meadow[1], tint[2] * shade * meadow[2]};
 }
 
 // The density mask's side: the square root of its size (128 on a classic map).
@@ -220,8 +220,9 @@ void includeBounds(std::array<float, 3> &min, std::array<float, 3> &max, const s
 // What an instance can cover at its largest LOD scale (vs_terrain_decoration): the card's half width (stones:
 // the mesh radius, clumps: plus their lean) plus the wind sway, tilted with the ground.
 void includeInstance(std::array<float, 3> &min, std::array<float, 3> &max, const TerrainDecorationInstance &instance,
-    float maxScale, float clumpLean)
+    float clumpLean)
 {
+    const float maxScale = instance.maxScale;
     // A clump's cards lean outward by up to clumpLean of the instance height (and start a little off its centre).
     const float reach = (instance.sizeWindRank[0] * 0.5f + instance.sizeWindRank[1] * clumpLean)
         * std::pow(maxScale, 1.5f);
@@ -237,8 +238,8 @@ void includeInstance(std::array<float, 3> &min, std::array<float, 3> &max, const
 
 // Stores one mesh kind's instances as a rank quadtree (TerrainDecorationNode), depth first, children in the order
 // (x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1).
-void buildRankTree(const std::vector<TerrainDecorationInstance> &placed, bool stone, bool clump, float maxScale,
-    float clumpLean, TerrainDecorationPlacement &result)
+void buildRankTree(const std::vector<TerrainDecorationInstance> &placed, bool stone, bool clump, float clumpLean,
+    TerrainDecorationPlacement &result)
 {
     if (placed.empty())
     {
@@ -296,7 +297,7 @@ void buildRankTree(const std::vector<TerrainDecorationInstance> &placed, bool st
         for (uint32_t index : own)
         {
             result.instances.push_back(placed[index]);
-            includeInstance(node.range.min, node.range.max, placed[index], maxScale, clumpLean);
+            includeInstance(node.range.min, node.range.max, placed[index], clumpLean);
         }
         node.regionMin = node.range.min;
         node.regionMax = node.range.max;
@@ -747,7 +748,7 @@ void placeUndergrowth(const TerrainDecorationConfig &config,
                  pRule->height * scale * variant.heightScale * (1.0f - moisture * config.meadow.height),
                  pRule->windStrength, rank},
                 tinted(pRule->tint, shade,
-                    outdoorMeadowTint(moisture, config.meadow.dryTint, config.meadow.lushTint)),
+                    outdoorMeadowTint(moisture, config.meadow.dryTint, config.meadow.lushTint)), 1.0f,
                 {normal.x, normal.y, normal.z, float(variant.layer)}});
         }
     }
@@ -1114,7 +1115,8 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
                             uint32_t rankState = hash(state ^ 0xc2b2ae35u);
                             placed.push_back({{px, py, z - 1.5f, yaw},
                                 {rule.width * scale, rule.height * scale, 0.0f, randomUnit(rankState)},
-                                tinted(rule.tint, shade, {1.0f, 1.0f, 1.0f}), {normal.x, normal.y, normal.z, 0.0f}});
+                                tinted(rule.tint, shade, {1.0f, 1.0f, 1.0f}), 1.0f,
+                                {normal.x, normal.y, normal.z, 0.0f}});
                             continue;
                         }
                         // Wildflowers in single-species clusters: the species follows a coarser noise than the
@@ -1182,7 +1184,8 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
                         placed.push_back({{px, py, z - 3.0f, yaw},
                             {rule.width * scale * variant.widthScale, instanceHeight, rule.windStrength,
                              randomUnit(rankState)},
-                            tinted(tint, shade, meadowTint), {normal.x, normal.y, normal.z, float(layer)}});
+                            tinted(tint, shade, meadowTint), pChoices == &variants ? config.lod.maxScale : 1.0f,
+                            {normal.x, normal.y, normal.z, float(layer)}});
                     }
                 }
             }
@@ -1193,7 +1196,7 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
         }
         if (stone)
         {
-            buildRankTree(placed, true, false, 1.0f, 0.0f, result);
+            buildRankTree(placed, true, false, 0.0f, result);
             continue;
         }
         // Clump layers get their own tree: they draw with the clump mesh.
@@ -1207,9 +1210,9 @@ TerrainDecorationPlacement scatterTerrainDecorations(const OutdoorMapData &map,
             }
             return clump;
         });
-        buildRankTree(placed, false, false, config.lod.maxScale, 0.0f, result);
+        buildRankTree(placed, false, false, 0.0f, result);
         const float lean = std::sin(config.clump.leanDegrees * 0.017453293f) * config.clump.cardScale + 0.1f;
-        buildRankTree(clumps, false, true, config.lod.maxScale, lean, result);
+        buildRankTree(clumps, false, true, lean, result);
     }
     placeBushes(config, entities, plantGround, result.mapMinimum, result.mapSize, result.bushes);
     return result;
@@ -1716,7 +1719,8 @@ TerrainDecorationPlacement scatterTerrainDecorationsOnSurface(const TerrainDecor
                 {rule.width * scale * variant.widthScale,
                  rule.height * scale * heightScale * (1.0f - moisture * config.meadow.height), rule.windStrength,
                  randomUnit(rankState)},
-                tinted(tint, shade, meadowTint), {normal[0], normal[1], normal[2], float(layer)}});
+                tinted(tint, shade, meadowTint), pChoices == &variants ? config.lod.maxScale : 1.0f,
+                {normal[0], normal[1], normal[2], float(layer)}});
         }
     }
     PlantGround ground;
@@ -1750,9 +1754,9 @@ TerrainDecorationPlacement scatterTerrainDecorationsOnSurface(const TerrainDecor
         }
         return clump;
     });
-    buildRankTree(placed, false, false, config.lod.maxScale, 0.0f, result);
+    buildRankTree(placed, false, false, 0.0f, result);
     const float lean = std::sin(config.clump.leanDegrees * 0.017453293f) * config.clump.cardScale + 0.1f;
-    buildRankTree(clumps, false, true, config.lod.maxScale, lean, result);
+    buildRankTree(clumps, false, true, lean, result);
     placeBushes(config, surface.entities, ground, result.mapMinimum, result.mapSize, result.bushes);
     return result;
 }

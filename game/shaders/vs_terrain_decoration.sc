@@ -13,9 +13,8 @@ uniform vec4 u_bakedTerrainBounds;
 uniform vec4 u_cameraPosition;
 // x = time, y = full density distance, z = far distance, w = 1 for grass cards, 2 for clumps, 0 for stones.
 uniform vec4 u_terrainDecorationParams;
-// x = largest footprint scale (TerrainDecorationLod::maxScale), y = bit mask of the layers that fade as the camera
-// flies, z = that fade's progress from the camera's height above its own ground (0 on foot, 1 high), w = the camera
-// distance where clumps are down to their first card (TerrainDecorationClump::distance).
+// y = mask of layers that fade overhead, z = fade progress from camera height above ground (0 on foot, 1 high),
+// w = camera distance where clumps are down to their first card (TerrainDecorationClump::distance).
 uniform vec4 u_terrainDecorationLod;
 // Clumps (TerrainDecorationClump): x = cards, y/z = sine and cosine of their outward lean, w = card scale.
 uniform vec4 u_terrainDecorationClump;
@@ -25,8 +24,8 @@ uniform vec4 u_terrainDecorationCutout[64];
 void main()
 {
     // Level of detail (level_generation/terrain/GRASS_LOD.md, terrainDecorationKeep/Scale): beyond the full density
-    // distance an area keeps (near / distance)^2 of its tufts, chosen by their fixed rank, and the survivors grow so
-    // the coverage holds; the last 15 % of the range fades the rest. A tuft whose rank nears the share thins out from
+    // distance an area keeps (near / distance)^2 of its tufts, chosen by their fixed rank. Base grass grows to hold
+    // coverage. The last 15 % of the range fades the rest. A tuft whose rank nears the share thins out from
     // its soft edges inward (the fragment shader raises its alpha cutoff), so nothing pops or sparkles.
     float distance = length(i_data0.xyz - u_cameraPosition.xyz);
     float nearDistance = u_terrainDecorationParams.y;
@@ -36,7 +35,8 @@ void main()
         * (1.0 - smoothstep(farDistance * 0.85, farDistance, distance));
     float rank = i_data1.w;
     float fade = clamp((ratio - rank) / max(min(ratio, 1.0) * 0.2, 0.0001), 0.0, 1.0);
-    float scale = clamp(distance / nearDistance, 1.0, u_terrainDecorationLod.x);
+    // i_data2.w caps growth at 1 for flowers, tall variants, undergrowth and stones.
+    float scale = clamp(distance / nearDistance, 1.0, i_data2.w);
     float seed = fract(sin(dot(i_data0.xy, vec2(0.0129898, 0.078233))) * 43758.5453);
     float yaw = i_data0.w;
     vec3 position = a_position;
@@ -101,7 +101,7 @@ void main()
     v_texcoord0 = texcoord;
     v_texcoord1 = vec4(0.0, 1.0 - u_terrainDecorationParams.w, fade, seed);
     v_depth = gl_Position.w;
-    v_color0 = a_color0 * i_data2;
+    v_color0 = vec4(a_color0.rgb * i_data2.rgb, a_color0.a);
     if (u_terrainDecorationParams.w > 0.5)
     {
         // Grass is shaded by height, darker at the roots and lighter towards the tips, and a share of the tufts have

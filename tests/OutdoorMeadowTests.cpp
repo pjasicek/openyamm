@@ -185,6 +185,7 @@ TEST_CASE("Wildflowers grow in single-species clusters only in families with flo
     {
         yellow += instance.groundNormal[3] == 6.0f;
         white += instance.groundNormal[3] == 7.0f;
+        CHECK(instance.maxScale == (instance.groundNormal[3] == 0.0f ? config.lod.maxScale : 1.0f));
     }
     CHECK(yellow + white > placement.instances.size() / 50);
     CHECK(yellow + white < placement.instances.size() / 3);
@@ -276,6 +277,7 @@ TEST_CASE("Verges grow tall grass along the grass edge and undergrowth rings tre
         if (instance.groundNormal[3] == 11.0f)
         {
             ++ferns;
+            CHECK(instance.maxScale == 1.0f);
             const float distance = std::hypot(instance.positionYaw[0] - float(tree.x),
                 instance.positionYaw[1] - float(tree.y));
             CHECK(distance >= undergrowth.undergrowth.innerRadius - 0.01f);

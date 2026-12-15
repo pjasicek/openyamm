@@ -196,7 +196,8 @@ struct TerrainDecorationInstance
     std::array<float, 4> positionYaw;
     // w = rank in [0, 1): the instance is drawn while its rank is below terrainDecorationKeep.
     std::array<float, 4> sizeWindRank;
-    std::array<float, 4> color;
+    std::array<float, 3> color;
+    float maxScale; // i_data2.w: only base grass grows to compensate for distance thinning.
     std::array<float, 4> groundNormal; // xyz = surface normal; w = tuft texture layer.
 };
 

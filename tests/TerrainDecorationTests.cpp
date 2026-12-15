@@ -1161,6 +1161,7 @@ TEST_CASE("Terrain grass on a surface keeps off walls and water and grows uncut 
         // The wall's cells are 32 units wide: the clearance holds to within one cell.
         CHECK(std::abs(x - 1024.0f) > clearance - 32.0f);
         const bool tall = instance.groundNormal[3] == 1.0f;
+        CHECK(instance.maxScale == (tall ? 1.0f : grass.lod.maxScale));
         if (std::abs(x - 1024.0f) < clearance + grass.verges.distance - 32.0f)
         {
             ++besideWall;
@@ -1204,6 +1205,7 @@ TEST_CASE("Terrain grass on a surface grows undergrowth and bushes round its tre
         if (instance.groundNormal[3] == 2.0f)
         {
             ++ferns;
+            CHECK(instance.maxScale == 1.0f);
             CHECK(distance >= grass.undergrowth.innerRadius - 0.5f);
             CHECK(distance <= grass.undergrowth.outerRadius + 0.5f);
         }

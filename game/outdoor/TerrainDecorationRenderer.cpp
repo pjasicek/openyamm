@@ -185,6 +185,7 @@ bool TerrainDecorationRenderer::initialize(
     m_clumpIndices = bgfx::createIndexBuffer(
         bgfx::copy(clumpFans.data(), uint32_t(clumpFans.size() * sizeof(uint16_t))));
     m_clumpUniform = bgfx::createUniform("u_terrainDecorationClump", bgfx::UniformType::Vec4);
+    static_assert(sizeof(TerrainDecorationInstance) == 16 * sizeof(float));
     bgfx::VertexLayout instanceLayout;
     instanceLayout.begin().add(bgfx::Attrib::TexCoord7, 4, bgfx::AttribType::Float)
         .add(bgfx::Attrib::TexCoord6, 4, bgfx::AttribType::Float)
@@ -470,7 +471,7 @@ void TerrainDecorationRenderer::submit(uint16_t viewId, const TerrainDecorationP
         patch.stone ? 0.0f : patch.clump ? 2.0f : 1.0f};
     // y = layers that fade as the camera flies (bit mask), z = that fade's progress (setCameraAltitude), w = the
     // distance where clumps are down to one card.
-    const float lodParams[4] = {patchLod.maxScale, float(m_overhead.layerMask), m_overheadAmount, m_clump.distance};
+    const float lodParams[4] = {0.0f, float(m_overhead.layerMask), m_overheadAmount, m_clump.distance};
     bgfx::setUniform(m_params, params);
     bgfx::setUniform(m_lodUniform, lodParams);
     if (patch.stone)
